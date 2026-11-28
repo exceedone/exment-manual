@@ -1,7 +1,7 @@
 # Release notes
 * Click [here](/patch_weakness) for the patch / vulnerability list.
 
-## v7.2.9 (2026/11/XX)
+## v7.2.9 (2026/11/29)
 - **Important: please check your backups.** With some combinations of the mysqldump client and the database server (for example the MariaDB client tools from 11.4 with a MySQL 8 server that uses its self-signed certificate, or with a MariaDB server without TLS), backups were saved without the database while the backup was shown as a success (the `.sql` files are 0 bytes). Restoring such a backup empties the database. If `table_definition.sql` in a backup zip is 0 bytes, do not restore that backup. Update to 7.2.9, take a new backup, and check it. On MySQL 8 with local_infile OFF, do not restore with 7.2.8 or earlier; update to 7.2.9 first. See [here](/backup?id=check_backup_db)
 - How to update: the usual update (`composer update` and `php artisan exment:update`). Then take a new backup. See [here](/update)
 1. Backup and restore ([#2352](https://github.com/exceedone/exment/pull/2352))
