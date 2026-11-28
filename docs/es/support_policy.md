@@ -5,7 +5,7 @@ Normalmente, use la versión más reciente. La tabla siguiente muestra el period
 
 | Versión | Más reciente | PHP | Laravel | Base de datos | Contenido de las correcciones | Fecha límite |
 |---|---|---|---|---|---|---|
-| 7.2 (versión más reciente) | 7.2.4 | 8.2 a 8.4 | 12 | MySQL 8.0 o superior, MariaDB 10.11 o superior, SQL Server 13.0 o superior | Errores, funciones pequeñas y seguridad | Hasta que salga la 7.3. Después, 6 meses solo de seguridad |
+| 7.2 (versión más reciente) | 7.2.8 | 8.2 a 8.4 | 12 | MySQL 8.0 o superior, MariaDB 10.11 o superior, SQL Server 13.0 o superior | Errores, funciones pequeñas y seguridad | Hasta que salga la 7.3. Después, 6 meses solo de seguridad |
 | 7.1 | 7.1.3 | 8.2 a 8.4 | 12 | Igual que arriba | Solo seguridad | 2027-03-31 |
 | 7.0 | 7.0.6 | 8.2 a 8.4 | 12 | Igual que arriba | Solo seguridad | 2027-03-31 |
 | 6.2 | 6.2.19 | 8.2 | 10 | Igual que arriba | Solo seguridad | 2027-03-31 |

@@ -5,7 +5,7 @@ Thông thường hãy dùng bản mới nhất. Bảng dưới cho biết mỗi 
 
 | Dòng | Mới nhất | PHP | Laravel | Cơ sở dữ liệu | Nội dung sửa | Đến |
 |---|---|---|---|---|---|---|
-| 7.2 (mới nhất) | 7.2.4 | 8.2 – 8.4 | 12 | MySQL 8.0+, MariaDB 10.11+, SQL Server 13.0+ | Lỗi, tính năng nhỏ, bảo mật | Đến khi phát hành 7.3, sau đó 6 tháng chỉ sửa bảo mật |
+| 7.2 (mới nhất) | 7.2.8 | 8.2 – 8.4 | 12 | MySQL 8.0+, MariaDB 10.11+, SQL Server 13.0+ | Lỗi, tính năng nhỏ, bảo mật | Đến khi phát hành 7.3, sau đó 6 tháng chỉ sửa bảo mật |
 | 7.1 | 7.1.3 | 8.2 – 8.4 | 12 | như trên | Chỉ bảo mật | 2027-03-31 |
 | 7.0 | 7.0.6 | 8.2 – 8.4 | 12 | như trên | Chỉ bảo mật | 2027-03-31 |
 | 6.2 | 6.2.19 | 8.2 | 10 | như trên | Chỉ bảo mật | 2027-03-31 |
