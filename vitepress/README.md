@@ -1,6 +1,6 @@
 # The manual with VitePress (ISS02820)
 
-The pages stay in `../docs` (Markdown, as before). This folder builds them with VitePress. Until the switch, exment.net/docs is still the docsify site of `../docs`.
+The pages stay in `../docs` (Markdown). This folder builds them with VitePress; https://exment.net/docs/ is this site (since 2026-11-22, it replaced docsify).
 
 ```
 cd vitepress
@@ -25,6 +25,6 @@ npm run preview    # http://localhost:4173/docs/
 
 ## Publish (run it yourself, in Git Bash)
 ```
-sh vitepress/deploy.sh          # https://exment.net/docs-vp/ (next to the docsify one, to look at)
-sh vitepress/deploy.sh docs     # https://exment.net/docs/ (the switch; the old files are kept in ~/backup_docs_<time>/)
+sh vitepress/deploy.sh docs     # https://exment.net/docs/ (the current files are kept in ~/backup_docs_<time>/ first)
+sh vitepress/deploy.sh          # https://exment.net/docs-vp/ (to try a build)
 ```
