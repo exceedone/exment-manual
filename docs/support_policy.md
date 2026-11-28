@@ -5,7 +5,7 @@ Please use the latest version. The table shows how long each version line gets f
 
 | Line | Latest | PHP | Laravel | Database | Fixes | Until |
 |---|---|---|---|---|---|---|
-| 7.2 (latest) | 7.2.4 | 8.2 – 8.4 | 12 | MySQL 8.0+, MariaDB 10.11+, SQL Server 13.0+ | Bugs, small features, security | Until 7.3 is released, then 6 months of security fixes only |
+| 7.2 (latest) | 7.2.8 | 8.2 – 8.4 | 12 | MySQL 8.0+, MariaDB 10.11+, SQL Server 13.0+ | Bugs, small features, security | Until 7.3 is released, then 6 months of security fixes only |
 | 7.1 | 7.1.3 | 8.2 – 8.4 | 12 | same | Security only | 2027-03-31 |
 | 7.0 | 7.0.6 | 8.2 – 8.4 | 12 | same | Security only | 2027-03-31 |
 | 6.2 | 6.2.19 | 8.2 | 10 | same | Security only | 2027-03-31 |
