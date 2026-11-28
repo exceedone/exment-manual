@@ -2,11 +2,13 @@
 * Click [here](/patch_weakness) for the patch / vulnerability list.
 
 ## v7.2.9 (2026/11/XX)
-- **Important: please check your backups.** With some combinations of the mysqldump client and the database server (for example the MariaDB client tools from 11.4 with a MySQL 8 server that uses its self-signed certificate, or with a MariaDB server without TLS), backups were saved without the database while the backup was shown as a success (the `.sql` files are 0 bytes). Restoring such a backup empties the database. If `table_definition.sql` in a backup zip is 0 bytes, do not restore that backup. Update to 7.2.9, take a new backup, and check it. See [here](/backup?id=check_backup_db)
+- **Important: please check your backups.** With some combinations of the mysqldump client and the database server (for example the MariaDB client tools from 11.4 with a MySQL 8 server that uses its self-signed certificate, or with a MariaDB server without TLS), backups were saved without the database while the backup was shown as a success (the `.sql` files are 0 bytes). Restoring such a backup empties the database. If `table_definition.sql` in a backup zip is 0 bytes, do not restore that backup. Update to 7.2.9, take a new backup, and check it. On MySQL 8 with local_infile OFF, do not restore with 7.2.8 or earlier; update to 7.2.9 first. See [here](/backup?id=check_backup_db)
 - How to update: the usual update (`composer update` and `php artisan exment:update`). Then take a new backup. See [here](/update)
 1. Backup and restore ([#2352](https://github.com/exceedone/exment/pull/2352))
     - A backup whose mysqldump fails, or writes an empty file, now fails with the reason (the output of the client, with the password masked). A TLS mismatch between the client and the server is told with a hint
     - A restore checks every `.sql` file and the connection of the mysql client before it changes the database. If a check fails, it stops with "Nothing was restored: the database was not changed." A failed import stops the restore and says it stopped midway
+    - Restoring an empty (0-byte) backup zip now stops with the same message. Before, it said success but restored nothing
+    - On MySQL 8 with local_infile OFF (MySQL's default), a restore in 7.2.8 and earlier could empty tables partway: `LOAD DATA LOCAL INFILE` failed after the tables were replaced. 7.2.9 checks this before it changes anything and shows a hint (`local_infile=1` in the server's my.cnf, or the `.env` option `EXMENT_DB_RESTORE_OPTIONS`)
     - A failed scheduled backup is written to the log, and the next run tries again
     - New `.env` settings: `EXMENT_DB_DUMP_OPTIONS` (added to mysqldump) and `EXMENT_DB_RESTORE_OPTIONS` (added to mysql)
     - `exment:backup`, `exment:restore` and `exment:total-update` end with 1 when they fail

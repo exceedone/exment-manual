@@ -121,7 +121,7 @@ php artisan exment:backup --target=database,attachment
 
 - Mở tệp zip của bản sao lưu và xem kích thước của `table_definition.sql` ở cấp trên cùng. **Nếu là 0 byte, bản sao lưu đó không có cơ sở dữ liệu. Đừng khôi phục từ bản đó.**
 - Cập nhật lên v7.2.9, tạo bản sao lưu mới và kiểm tra theo cách tương tự.
-- Từ v7.2.9, khi mysqldump thất bại hoặc chỉ ghi ra tệp trống, việc sao lưu sẽ thất bại kèm lý do và gợi ý. Việc khôi phục kiểm tra mọi tệp và kết nối trước khi thay đổi cơ sở dữ liệu; nếu kiểm tra không đạt, nó dừng lại với thông báo rằng chưa khôi phục gì và cơ sở dữ liệu không thay đổi. Lỗi của sao lưu tự động được ghi vào log.
+- Từ v7.2.9, khi mysqldump thất bại hoặc chỉ ghi ra tệp trống, việc sao lưu sẽ thất bại kèm lý do và gợi ý. Việc khôi phục kiểm tra mọi tệp và kết nối trước khi thay đổi cơ sở dữ liệu; nếu kiểm tra không đạt, nó dừng lại với thông báo rằng chưa khôi phục gì và cơ sở dữ liệu không thay đổi. Lỗi của sao lưu tự động được ghi vào log. Khôi phục từ tệp zip sao lưu trống (0 byte) cũng dừng lại như vậy (trước đây báo thành công nhưng không khôi phục gì).
 
 #### Truyền tùy chọn cho mysqldump và mysql
 Khi cài đặt TLS của trình khách và máy chủ không khớp, bạn có thể thêm tùy chọn trong `.env` (từ v7.2.9).
@@ -136,6 +136,18 @@ EXMENT_DB_RESTORE_OPTIONS=--skip-ssl-verify-server-cert
 - Trình khách MariaDB: `--skip-ssl-verify-server-cert` (hoặc ghi `skip-ssl-verify-server-cert` trong `[client]` của my.cnf)
 - Trình khách MySQL: `--ssl-mode=DISABLED`, hoặc `--ssl-mode=VERIFY_CA --ssl-ca=...` với tệp CA
 - Sau đó, chạy `php artisan config:clear` (hoặc `php artisan config:cache` nếu bạn lưu cấu hình vào cache).
+
+#### MySQL 8 với local_infile là OFF
+Trên MySQL 8, `local_infile` mặc định là OFF. Khi đó, việc khôi phục ở v7.2.8 trở về trước có thể làm trống các bảng giữa chừng: `LOAD DATA LOCAL INFILE` thất bại sau khi các bảng đã bị thay thế. **Trên máy chủ như vậy, đừng khôi phục bằng v7.2.8 trở về trước; hãy cập nhật lên v7.2.9 trước.**
+
+v7.2.9 kiểm tra điều này trước khi thay đổi cơ sở dữ liệu và dừng lại kèm gợi ý nếu không đạt. Trước khi khôi phục, hãy bật `local_infile` trên máy chủ MySQL (ghi vào my.cnf của máy chủ như dưới đây rồi khởi động lại, hoặc chạy `SET GLOBAL local_infile=1;`).
+
+~~~
+[mysqld]
+local_infile=1
+~~~
+
+- Nếu trình khách mysql cũng cần tùy chọn, hãy truyền bằng `EXMENT_DB_RESTORE_OPTIONS` trong `.env` (ví dụ `EXMENT_DB_RESTORE_OPTIONS=--local-infile=1`).
 
 #### Nếu bạn dùng docker-exment
 Trong image PHP của docker-exment, `mysql` và `mysqldump` là trình khách MariaDB. docker-exment mới nhất đưa một tệp cài đặt vào image để trình khách này kết nối được với MySQL và MariaDB của stack. Hãy lấy docker-exment mới nhất (`git pull`) và build lại image PHP (ví dụ `docker compose build php`, rồi `docker compose up -d`). Xem [README của docker-exment](https://github.com/exceedone/docker-exment#the-mysql-and-mysqldump-clients-in-the-php-container).

@@ -121,7 +121,7 @@ php artisan exment:backup --target=database,attachment
 
 - 打开备份的 zip，查看最上层的 `table_definition.sql` 的大小。**如果是 0 字节，该备份中没有数据库。请不要用它还原。**
 - 请更新到 v7.2.9，重新备份，并用同样的方法确认。
-- 从 v7.2.9 起，mysqldump 失败或只生成空文件时，备份会失败，并显示原因和提示。还原会在修改数据库之前确认所有文件和连接，确认失败时会显示没有还原、数据库没有改变，并停止。自动备份失败时会写入日志。
+- 从 v7.2.9 起，mysqldump 失败或只生成空文件时，备份会失败，并显示原因和提示。还原会在修改数据库之前确认所有文件和连接，确认失败时会显示没有还原、数据库没有改变，并停止。自动备份失败时会写入日志。用空的（0 字节）备份 zip 还原时，也会同样停止（以前显示“成功”，但什么都没有还原）。
 
 #### 给 mysqldump・mysql 传递选项
 客户端与服务器的 TLS 设置不一致时，可以在 `.env` 中添加选项（v7.2.9 起）。
@@ -136,6 +136,18 @@ EXMENT_DB_RESTORE_OPTIONS=--skip-ssl-verify-server-cert
 - MariaDB 客户端：`--skip-ssl-verify-server-cert`（也可以在 my.cnf 的 `[client]` 中写 `skip-ssl-verify-server-cert`）
 - MySQL 客户端：`--ssl-mode=DISABLED`，或指定 CA 文件 `--ssl-mode=VERIFY_CA --ssl-ca=...`
 - 修改后请执行 `php artisan config:clear`（使用 `config:cache` 时执行 `php artisan config:cache`）。
+
+#### MySQL 8 中 local_infile 为 OFF 时
+在 MySQL 8 中，`local_infile` 默认为 OFF。在这样的环境中，v7.2.8 及之前的还原，有时会在替换表之后 `LOAD DATA LOCAL INFILE` 失败，导致表在中途被清空。**在这样的服务器上，请不要使用 v7.2.8 及之前的还原，请先升级到 v7.2.9。**
+
+v7.2.9 会在修改数据库之前确认这一点，失败时显示提示并停止。还原之前，请在 MySQL 服务器上将 `local_infile` 设为 ON（如下写入服务器的 my.cnf 并重启，或执行 `SET GLOBAL local_infile=1;`）。
+
+~~~
+[mysqld]
+local_infile=1
+~~~
+
+- 如果 mysql 客户端也需要选项，可以用 `.env` 的 `EXMENT_DB_RESTORE_OPTIONS` 传递（例如 `EXMENT_DB_RESTORE_OPTIONS=--local-infile=1`）。
 
 #### 使用 docker-exment 时
 在 docker-exment 的 PHP 镜像中，`mysql`・`mysqldump` 是 MariaDB 的客户端。最新的 docker-exment 在镜像中放入了设置文件，使该客户端能连接到 stack 中的 MySQL・MariaDB。请获取最新的 docker-exment（`git pull`），并重新构建 PHP 镜像（例如 `docker compose build php` 之后 `docker compose up -d`）。详情请参阅 [docker-exment 的 README](https://github.com/exceedone/docker-exment#the-mysql-and-mysqldump-clients-in-the-php-container)。

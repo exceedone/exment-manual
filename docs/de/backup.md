@@ -121,7 +121,7 @@ Bis v7.2.8 konnte bei manchen Kombinationen aus mysqldump-Client und Datenbankse
 
 - Öffnen Sie die ZIP-Datei der Sicherung und sehen Sie sich die Größe von `table_definition.sql` auf der obersten Ebene an. **Hat sie 0 Byte, ist die Datenbank nicht in dieser Sicherung. Stellen Sie sie nicht wieder her.**
 - Aktualisieren Sie auf v7.2.9, erstellen Sie eine neue Sicherung und prüfen Sie sie auf dieselbe Weise.
-- Ab v7.2.9 schlägt eine Sicherung mit dem Grund und einem Hinweis fehl, wenn mysqldump fehlschlägt oder eine leere Datei schreibt. Eine Wiederherstellung prüft vor jeder Änderung an der Datenbank alle Dateien und die Verbindung; schlägt eine Prüfung fehl, bricht sie mit der Meldung ab, dass nichts wiederhergestellt und die Datenbank nicht geändert wurde. Eine fehlgeschlagene automatische Sicherung wird protokolliert.
+- Ab v7.2.9 schlägt eine Sicherung mit dem Grund und einem Hinweis fehl, wenn mysqldump fehlschlägt oder eine leere Datei schreibt. Eine Wiederherstellung prüft vor jeder Änderung an der Datenbank alle Dateien und die Verbindung; schlägt eine Prüfung fehl, bricht sie mit der Meldung ab, dass nichts wiederhergestellt und die Datenbank nicht geändert wurde. Eine fehlgeschlagene automatische Sicherung wird protokolliert. Die Wiederherstellung aus einer leeren ZIP-Datei (0 Byte) bricht ebenso ab (früher wurde Erfolg gemeldet, aber nichts wiederhergestellt).
 
 #### Optionen für mysqldump und mysql
 Passen die TLS-Einstellungen von Client und Server nicht zusammen, können Sie Optionen in der `.env` ergänzen (ab v7.2.9).
@@ -136,6 +136,18 @@ EXMENT_DB_RESTORE_OPTIONS=--skip-ssl-verify-server-cert
 - MariaDB-Client: `--skip-ssl-verify-server-cert` (oder `skip-ssl-verify-server-cert` unter `[client]` in der my.cnf)
 - MySQL-Client: `--ssl-mode=DISABLED` oder `--ssl-mode=VERIFY_CA --ssl-ca=...` mit der CA-Datei
 - Führen Sie danach `php artisan config:clear` aus (bzw. `php artisan config:cache`, wenn Sie die Konfiguration zwischenspeichern).
+
+#### MySQL 8 mit local_infile OFF
+Bei MySQL 8 ist `local_infile` standardmäßig OFF. Dort konnte eine Wiederherstellung bis v7.2.8 Tabellen mittendrin leeren: `LOAD DATA LOCAL INFILE` schlug fehl, nachdem die Tabellen ersetzt worden waren. **Stellen Sie auf einem solchen Server nicht mit v7.2.8 oder älter wieder her, sondern aktualisieren Sie zuerst auf v7.2.9.**
+
+v7.2.9 prüft dies, bevor die Datenbank geändert wird, und bricht bei einem Fehler mit einem Hinweis ab. Schalten Sie vor der Wiederherstellung `local_infile` auf dem MySQL-Server ein (wie unten in der my.cnf des Servers eintragen und neu starten, oder `SET GLOBAL local_infile=1;` ausführen).
+
+~~~
+[mysqld]
+local_infile=1
+~~~
+
+- Braucht auch der mysql-Client eine Option, übergeben Sie sie mit `EXMENT_DB_RESTORE_OPTIONS` in der `.env` (z. B. `EXMENT_DB_RESTORE_OPTIONS=--local-infile=1`).
 
 #### Wenn Sie docker-exment verwenden
 Im PHP-Image von docker-exment sind `mysql` und `mysqldump` der MariaDB-Client. Das neueste docker-exment legt eine Einstellungsdatei in das Image, damit sich dieser Client mit MySQL und MariaDB des Stacks verbindet. Holen Sie das neueste docker-exment (`git pull`) und bauen Sie das PHP-Image neu (zum Beispiel `docker compose build php`, dann `docker compose up -d`). Siehe die [README von docker-exment](https://github.com/exceedone/docker-exment#the-mysql-and-mysqldump-clients-in-the-php-container).
