@@ -11,6 +11,17 @@ The flow of the setting is as follows.
 2. From [New], decide when (the update timing), which column, and what value, and save ("New addition", "Details of entry items")
 3. The update is done at the timing you decided ("Update execution")
 
+Data update settings are made by system administrators and by people who have the "Table" permission for the table.
+Buttons made in the [Studio](/studio) are also saved as data update settings.
+
+### Which timing to choose
+| What you want | Timing |
+| --- | --- |
+| One button on the details screen sets the status to "Done" | Pressing the button on the data details |
+| Select some rows in the list and change their owner together | Pressing button on the list page |
+| Put a fixed value into new data | Creating new data |
+| Set "Last checked" to today each time the data is changed | Updating data |
+
 > This function was called "Batch data update" before v3.5.0. From v3.5.0, the function was extended.  
 To update with more complex conditions or contents, make a [plugin (button)](/plugin_quickstart_button) or a [plugin (event)](/plugin_quickstart_event).
 
@@ -178,3 +189,26 @@ However, when the update type is "System Value", the values are as follows.
 ### Update conditions
 - The update cannot be run on data that does not meet the conditions set in "Update conditions".  
 - When "Update timing" is "Pressing button on the list page" and you check data that does not meet the conditions and click the update button, an error is shown. In that case, the other data that did meet the conditions is not updated either.
+
+## Example: make a "Done" button
+Say a "Task" table has a select column "Status" (To do, In progress, Done) and a date column "Done on".
+
+1. On the data update settings screen of the task table, press [New].
+2. Enter "Mark as done" as the name, choose "Pressing the button on the data details" as the timing, and enter "Done" as the button label.
+3. Add two rows in the update column settings:
+   - target column "Status", update type "Fixed Value", value "Done"
+   - target column "Done on", update type "System Value", value "Execute Datetime"
+4. In the update conditions, add the condition that "Status" is not "Done" (so that it cannot be pressed on finished tasks).
+5. Press [Submit]. A [Done] button appears on the details screen of the tasks.
+
+## Common problems
+| Problem | Where to look |
+| --- | --- |
+| The button does not appear | Is "Active Flg" YES? Can the user edit the data? On data a workflow does not allow to edit, it appears only when "Show Button for Data Locked by Workflow" is YES |
+| Pressing it in the list gives an error and nothing changes | If any selected record does not meet the update conditions, none of them is updated |
+| You want an input dialog on create or update | The input dialog can be used only with the button timings |
+| You need more complex processing | [Plugin (button)](/plugin_quickstart_button), [plugin (event)](/plugin_quickstart_event) |
+
+## Next
+- [Data copy settings](/copy)
+- [Notifications](/notify)

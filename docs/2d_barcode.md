@@ -8,6 +8,16 @@ The flow until you can use it is as follows.
 3. Press the "Activate" button
 4. Make the PDF of 2D barcodes from the data list
 
+Use it for things you manage with a label, such as equipment and assets. It is set by system administrators and by people who have the "Table" permission for the table.
+
+### 2D barcode or JAN barcode
+| When | Use |
+| --- | --- |
+| You print labels from Exment and stick them on things (equipment, assets, documents) | 2D barcode (this page) |
+| You read the JAN code already printed on products, to find or make data | [JAN barcode](/jancode) |
+
+Only one of the two can be activated for a table.
+
 ## Overview of the 2D Barcode Functionality
 For an overview of the 2D barcode function, see the [official website post](https://exment.net/release_v6-1-0/).
 
@@ -107,3 +117,15 @@ The "2D barcode" part of the button name can be changed with "EXMENT_TEXT_QR_BUT
 - From the Exment dashboard, you can launch the camera screen for reading 2D barcodes.
 
 - For how to add the item "2D/JAN Barcode" to the dashboard, see [Dashboard](/dashboard).
+
+## Common problems
+| Problem | Where to look |
+| --- | --- |
+| Making the label PDF gives an error | Does PHP have the gd extension with FreeType? ([Required PHP extension](#required-php-extension-label-pdf)) |
+| There is no "Activate" button | Did you save the settings first? Is the JAN barcode activated? |
+| The labels do not fit the sheet | Match the [2D barcode layout size](#_2d-barcode-layout-size) to your label sheet |
+| No column is offered in "Display column" | Only auto number columns that are unique and required can be chosen |
+
+## Next
+- [JAN barcode settings](/jancode)
+- Read codes with a smartphone: [Studio](/studio)

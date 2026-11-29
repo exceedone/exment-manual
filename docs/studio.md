@@ -1,10 +1,23 @@
 # Studio
-The Studio makes, changes and shows the screens of the site. As with the apps of kintone, placing parts makes the container of the data (a table), its input screen and its list. The screens made can also be used in the phone app (Exment app).
+The Studio makes, changes and shows the screens of the site. Placing parts makes the container of the data (a table), its input screen and its list. The screens made can also be used in the phone app (Exment app).
+This page is for people who want to build business apps quickly, without programs or the detailed setting screens.
+
+### The Studio or the usual setting screens
+| When | Use |
+| --- | --- |
+| You want a first version quickly and start using it | The Studio |
+| You want to make a table from an Excel or CSV sheet | The Studio ("Make from Excel or CSV") |
+| You want to enter data, take photos and read codes on a phone | The Studio (the phone app) |
+| You need detailed column settings (regular expressions, search index, variables of calc formulas...) | [Custom columns](/column) |
+| You need data linkage, related refinement or detailed settings of detail lines | [Custom form](/form) |
+| You need summary views or views with complex conditions | [Custom view](/view) |
+
+What the Studio makes is the same as what the usual setting screens make. You can change it later on either screen.
 
 Note: the features written here are all in Exment v7.2.1.
 
 ## Getting started
-- The Studio is off at first. When a system administrator turns "Studio" on in "Admin Setting" > "[Feature Management](/feature)", a "Studio" menu appears under "Admin Setting" (the URL is `/studio`).
+- The Studio is off at first. When a system administrator turns "Studio" on in "Admin Setting" > "[Feature Management](/feature)", a "Studio" menu appears (the URL is `/studio`). On a newly installed site it is in "Settings: Data & Screens"; on a site used since an older version it is under "Admin Setting".
 - Of those chosen in Feature Management, the Studio opens for those with the permission to set a table, its forms or its views on any table, and for system administrators.
 
 | To | Permission needed |
@@ -13,7 +26,7 @@ Note: the features written here are all in Exment v7.2.1.
 | Add a screen to a table, change in the Studio | The permission to set the forms of that table |
 | Make buttons, add new items (columns) when changing | The permission to set up that table |
 
-<!-- Screenshot: the list of screens of the Studio (img/studio/studio_index.png). Take it after aa checks the page -->
+<!-- Screenshot: the list of screens of the Studio (img/studio/studio_index.png) -->
 
 ## The list of screens
 Opening the Studio shows the screens of the site on one page.
@@ -122,6 +135,25 @@ Open `/app` in the browser of a phone to use the screens of the Studio as a phon
 - "PC" goes back to the usual pages.
 
 <!-- Screenshot: the list and the input screen of the phone app (img/studio/studio_app.png) -->
+
+## Example: make an app for deals
+1. Open the Studio and press "New app or screen", then "Make a new app".
+2. Enter "Deal" as the name of the app.
+3. Place the parts: One-line text "Deal name" (required), a select part "Status" (Proposal, Quotation, Won, Lost), a select-from-table part "Customer", currency "Amount", date "Expected date" and user "Owner".
+4. Make the first row "2 columns" and put "Deal name" and "Status" side by side.
+5. In "Made with the app", turn on the kanban (column to split by: Status) and the chart (count by: Status).
+6. Check the message shown before saving (what will be made), and save.
+7. Open "Deal" in the menu on the left and enter data. To add items later, press the name of the input screen in the list of screens of the Studio.
+
+## Common problems
+| Problem | Where to look |
+| --- | --- |
+| There is no "Studio" in the menu | Is "Studio" turned on in [Feature Management](/feature), and are you one of the people who may use it? |
+| "Make a new app" cannot be pressed | The system permission "Table" is needed |
+| A calc part cannot be added in the Studio | When changing an existing table, calc parts cannot be added. Add them in [custom columns](/column#calc-formula) |
+| You want to change the detail lines | Open the form in the form settings and change the detail lines (child tables) there |
+| Data imported from Excel is missing | Data can be imported only up to 1,000 rows and 10 MB. Import the rest with [import](/data_import_export) |
+| `/app` does not open on the phone | Is the Studio turned on? Are you logged in? |
 
 ## Related
 - [Feature Management](/feature)

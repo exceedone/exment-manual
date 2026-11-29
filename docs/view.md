@@ -8,6 +8,8 @@ The flow of the setting is as follows.
 2. With [New], choose the kind of view you want to make ("Add new view")  
 3. Enter the setting items and save with [Submit]
 
+"System views", which everyone can use, are made by system administrators and by people who have the "Table" or "View" setting permission for the table. Personal "user views" can be made by others only when they are turned on (see "View permissions" below).
+
 ## View type
 Currently, there are the following kinds.
 
@@ -20,6 +22,17 @@ Currently, there are the following kinds.
 | Gantt chart view | See the data as horizontal bars from the start date to the due date |
 | All data view | A view of the same shape as the normal view, made automatically by the system |
 | Filter view (condition view) | Used only for narrowing down, for example in the conditions of a notification |
+| Unique view | A view of your own, made with a [view plugin](/plugin_quickstart_view) (only when such a plugin is installed) |
+
+### Which one to choose
+| What you want | Kind |
+| --- | --- |
+| See a table, and sort and filter it | Normal view |
+| See counts per person in charge, or monthly totals | Summary view (it can also be a chart on the dashboard) |
+| See plans and due dates as a month | Calendar view |
+| See and move the data by state, such as "To do", "Doing" and "Done" | Kanban view |
+| See the period of work as bars | Gantt chart view |
+| Narrow down notifications or choices by conditions (not shown as a list) | Filter view |
 
 ### View (normal view)
 ![Custom view screen](img/view/view_sample1.png)
@@ -85,8 +98,8 @@ Enter the name of the view.
 #### View permissions
 Decide who can use this view: System View or User View.
 
-- <span class="heading_smaller_than_h5">System View</span>  
-Only the system administrator can set it.  
+- <span class="heading_smaller_than_h5">System View</span>
+It can be set by system administrators and by people who have the "Table" or "View" setting permission for the table.
 All users who have access permission to the table can use this view.
 
 - <span class="heading_smaller_than_h5">User View</span>  
@@ -95,7 +108,8 @@ Only the user who made it can use this view.
 
 Note: a System View cannot be changed to a User View later.  
 A **User View made by the system administrator** can be changed to a System View later.  
-Note: with the [User view disabled](/config?id=user-view-disabled) setting, general users can no longer make views.
+Note: user views can be used only when "Use User View" is YES in the [system settings](/system_setting). It is NO at first.
+Note: [User view disabled](/config?id=user-view-disabled) is the setting of older versions.
 
 
 #### Displayed results
@@ -457,3 +471,29 @@ Note: this button is not shown when creating a new view.
 
 3. Add the users or organizations you want to share with, and click "Submit". The view is now shared.  
 ![Data screen](ja/img/view/view_share3.png)  
+
+## Example: see only the tasks "In progress", by due date
+Say a "Task" table has the columns "Subject", "Owner" (User), "Status" (Select: To do, In progress, Done) and "Due date" (Date).
+
+1. Set the [search index](/column#search-index) of "Status" and "Due date" to YES (they are used in the conditions and sorting).
+2. In the list of views of the task table, press [New] and then "Normal view".
+3. Enter "Tasks in progress" as the view display name.
+4. In "Display column selection", add Subject, Owner and Due date.
+5. In "Data display conditions", add the target column "Status", the condition "Equal" and the search value "In progress".
+6. In "Data sort", add the target column "Due date" and "Asending".
+7. Check how it looks with [Preview] at the top right, then press [Submit].
+8. On the data list screen, switch the view at the top right to "Tasks in progress".
+
+## Common problems
+| Problem | Where to look |
+| --- | --- |
+| A column is not offered as the "target column" of conditions or sorting | Set the [search index](/column#search-index) of the column to YES |
+| Other people cannot see a view you made | A user view belongs to the person who made it. [Share](#sharing-a-custom-view) it, or make a system view |
+| General users cannot make views | Set "Use User View" to YES in the [system settings](/system_setting) |
+| You set "default" to YES but another view opens | Only one view per table can be the default. The one set to YES last is used |
+| There is no [Preview] button | Summary, calendar and filter views have no preview |
+
+## Next
+- [Kanban view](/view_kanban)
+- [Gantt chart view](/view_gantt)
+- [Data list](/data_grid)

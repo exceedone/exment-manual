@@ -8,6 +8,28 @@ What you set here is reflected in the [data form screen](/data_form) of each tab
 - Narrowing down other options by the chosen value: "Related refinement settings" below
 - Switching the form used by conditions: "Form priority settings" below
 
+Forms are made and changed by system administrators and by people who have the form setting permission for the table.
+To change a form just by placing parts, you can also use the [Studio](/studio).
+
+## What you want and the setting to use
+| What you want | Setting |
+| --- | --- |
+| Put items in 2 or 3 columns | The boxes of [Form items](#form-items) |
+| Enter child table data (detail lines) on the same screen | "Available" in [Form block settings](#form-block-settings) |
+| Add headings and explanations | "[Other](#other)" in the candidate list |
+| Show a value without letting users change it | [Field Type](#field-type) such as "View Only" |
+| Fill in the address of the chosen customer automatically | [Data linkage settings](#data-linkage-settings) |
+| Offer only the contacts of the chosen customer | [Related refinement settings](#related-refinement-settings) |
+| Use another form for each department or role | [Form priority settings](#form-priority-settings) |
+| Let people outside the company enter data | [Public form](/publicform) |
+
+## Example: put the items in two columns
+1. In the form list, press [Edit] of the default form.
+2. Press "+" beside the box of "Form items" to make two columns.
+3. Drag items from "Table column" in the candidate list into the left and right boxes (e.g. "Customer name" and "Phone" on the left, "Owner" on the right).
+4. Drag "Heading" from "Other" in the candidate list to the top, and enter "Basic information" with its gear icon.
+5. Press [Submit] at the bottom of the page. Open the screen for new data and check the layout.
+
 ## Page display
 - In the custom table list, check the table you want to set and press "Table Detail Setting" at the top right.  
 ![Custom form page](img/form/form_grid3.png)
@@ -34,6 +56,10 @@ Enter the name of the form.
 - ##### Default form
 Set it to YES to make this form the default form.  
 When the [Form priority settings](/form?id=form-priority-settings) are set, they take priority.
+
+- ##### Check the required columns not on this form
+When YES, a new record made with this form is not saved while a required column that is not on the form is empty. When NO, it is saved with those columns empty. The default is NO.
+When required columns are not placed on the form, the form settings screen shows "Some required columns are not placed". Use NO for a form that has only some of the columns, such as a public form.
 
 - ##### Detailed screen display method
 Choose how the items are shown on the [data detail screen](/data_details): matching the layout of rows and columns decided on this screen, or in a simple single vertical column.  
@@ -199,6 +225,8 @@ See [Data linkage settings](/form?id=data-linkage-settings).
 See [Related refinement settings](/form?id=related-refinement-settings).  
 
 
+<a id="data-linkage-setting"></a>
+
 ## Data linkage settings
 When the form has an item that chooses data of another table, the content of the chosen data can be copied to another item of the form.  
 Example: when "Customer" is chosen in the "Contract" form, the value of "Customer name" in the "Customer" data is copied to "Customer name" in the "Contract" form.
@@ -240,6 +268,8 @@ The dialog closes, and "Already Setting" appears next to the [Data Linkage Setti
 - Press the [Submit] button at the bottom of the page to save the settings.
 
 
+
+<a id="relation-filter-setting"></a>
 
 ## Related refinement settings
 When the column type is "Select (From Table)", "User" or "Organization", the options are narrowed down by what is chosen in another item of the same form. It can be set only when a column of the parent table or of a referenced table of the target table exists in the same form.  
@@ -315,3 +345,17 @@ Deletes a display condition of the form.
 
 ##### ［New］button  
 Adds a new display condition of the form.
+
+## Common problems
+| Problem | Where to look |
+| --- | --- |
+| A column you added is not on the entry screen | Did you place it in the "Form items" of this form? |
+| A required column was saved empty | The required check works only on the columns placed on the form. Place the column, or set "[Check the required columns not on this form](#form-preferences)" to YES |
+| A form with many items cannot be saved | PHP's `max_input_vars` may be too small ([additional php.ini settings](/additional_php_ini)) |
+| The detail lines do not appear | Did you check "Available" for the child table block? (A [relation](/relation) is needed first) |
+| Different users get different forms | Check the conditions of the [form priority settings](#form-priority-settings) |
+| Data linkage does not fill in the value | Is the column chosen in "select column" on the same form? |
+
+## Next
+- [Custom view](/view)
+- [Data registration](/data_form)

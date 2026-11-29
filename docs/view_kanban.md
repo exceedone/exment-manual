@@ -1,6 +1,7 @@
 # Kanban view
 
 Shows records as cards laid out in columns, one per state, and lets a card be dragged from one column to the next.
+This page is for people who manage data that moves through states, such as tasks, inquiries and deals. It is made like any other [custom view](/view), by people who can make views.
 
 ![Kanban view](img/view_kanban/kanban_board.png)
 
@@ -15,6 +16,15 @@ The Exment kanban view can:
 - show an assignee, deadline, labels and a progress bar on the card
 - show the count, the total amount and the average age per column in the header
 - open the record's edit form over the board when a card is clicked
+
+## The smallest setup
+These three steps are enough to start. Add the other settings as you use it.
+
+1. Give the table a "Select" column for the state (e.g. "Status" = To do, In progress, Done), with multiple selection set to NO.
+2. In the list of views, press [New], choose "Kanban view new creation" and enter the view display name.
+3. Choose "Status" in "Column for kanban lanes" and press [Submit].
+
+When you switch the data list to this view, the cards appear in the columns "To do", "In progress" and "Done". Drag a card to the next column, and its "Status" changes.
 
 ## Adding the view
 
@@ -393,6 +403,15 @@ For a table that holds more than several thousand records, the following setting
    Not loading the finished work alone makes a large difference.
 3. **Narrow the view down with the "View Filter".**  
    Limit what is loaded at all - by period, by department.
+
+## Common problems
+| Problem | Where to look |
+| --- | --- |
+| No column is offered in "Column for kanban lanes" | Only select columns with multiple selection set to NO can be chosen |
+| Cards cannot be dragged | Is "[Allow changing values by drag and drop](#allow-changing-values-by-drag-and-drop)" YES? Does the user have edit rights to the data? |
+| "From the statuses of the workflow" is not offered | Is a workflow set for this table? ([Workflow settings](/workflow_setting)) |
+| Many cards make it slow | [For large tables](#for-large-tables) |
+| No assignee avatars or "Unassigned" | Did you set "[Column for the assignee](#column-for-the-assignee)"? |
 
 ## See also
 
