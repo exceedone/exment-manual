@@ -9,6 +9,7 @@
 - 動く環境：PHP 8.2〜8.4、MySQL 5.7.8 以上（おすすめ 8.0）・MariaDB 10.2.7 以上（おすすめ 10.11）・SQL Server 2016 以上。
 - 同梱の公式プラグイン（パッケージ exceedone/exment-plugins-release）は、7.2 と同じものが届きます（公式プラグインは 7.2 と 7.3 の両方で動きます）。使っているプラグインは自動では切りかわりません。「機能の管理」で「このバージョンに更新する」を押してください。詳細は[こちら](/ja/update?id=アップデートと同梱の公式プラグイン)
 - **初めから動きが変わること**
+    - <span class="red bold">並べかえを決めていない一覧は、新しい順（ID の大きい順）になります。</span>どの並べかえでも、最後に ID で並べます（ページをまたいで同じ行が出たり、出なかったりしないように）。前と同じ（古い順）にするときは、システムの設定の「並び順を決めていない一覧」で「古い順」にしてください（[#2414](https://github.com/exceedone/exment/pull/2414)）
     - <span class="red bold">保存したときの通知は、画面の答えを返したあとか、キューで作ります。</span>保存が通知を待たなくなります。`.env` の `EXMENT_NOTIFY_MODE` の初めは `auto` です（`QUEUE_CONNECTION` が `sync` でなければキュー、`sync` なら画面の答えのあと）。前と同じにするときは `EXMENT_NOTIFY_MODE=sync` にしてください。キューを使っているサイトでは、キューのワーカーを動かしてください。詳細は[こちら](/ja/additional_queue)（[#2239](https://github.com/exceedone/exment/pull/2239)・[#2240](https://github.com/exceedone/exment/pull/2240)）
     - <span class="red bold">ログには個人の情報をなるべく残しません。</span>操作の記録には入力の値を残さず（キーだけ、値は `***`）、アプリのログではメールアドレスと SQL の値を伏せます。新しいログのファイルは 0640 で作ります（`EXMENT_LOG_FILE_PERMISSION`）。今までどおり値を残すときは、「ログの管理」で「ログに入力の値を残す」をオンにしてください。詳細は[こちら](/ja/log_management)（[#2142](https://github.com/exceedone/exment/pull/2142)）
     - ログの記録（操作の記録・ログイン・API キーの最後に使った日時）は、画面の答えを返したあとに書きます（`EXMENT_LOG_WRITE_MODE=after_response`。前と同じは `sync`）（[#2228](https://github.com/exceedone/exment/pull/2228)）
@@ -97,6 +98,10 @@
     - **Chatwork に通知**：通知の送り先に Chatwork のルームを選べます。メンションの相手は、ユーザーの列にある Chatwork のアカウント ID から決めます。API トークンは暗号にして保存します。「機能の管理」の `chatwork_notify` で使います（初めは使わない）（[#2372](https://github.com/exceedone/exment/pull/2372)）
     - **送れなかったメールとキュー**：送れなかったメールの一覧（絞りこみ）から、1 通ずつかまとめて送り直せます。キューの状態と失敗したジョブ（やりなおし・消す）も見られます。「機能の管理」の `mail_queue` で使います（初めは使わない。システム管理者だけ）（[#2375](https://github.com/exceedone/exment/pull/2375)）
     - **データのアーカイブ**：大きくなりやすいシステムのテーブル（変更履歴・通知・メールの送信の記録・操作・API・データの閲覧・MCP・ログイン・ブラウザーの記録など）の古い行を圧縮したファイルにし、置いた場所（サーバーか S3）から読み直して確かめてから、データベースから消します。先に件数と大きさを見積もり、画面から元に戻せます（列がなくなっていれば戻しません）。消したアーカイブはゴミ箱に入り、決めた日数のあとに消えます（消す前に知らせ、「消さない（リーガルホールド）」の印があるものは消しません）。どの操作も記録します。「機能の管理」の `data_archive` で使います（初めは使わない）（[#2354](https://github.com/exceedone/exment/pull/2354)）
+        - **ふつうのテーブルのデータ**：テーブルごとに、日付（作成・更新・日付の列）とビューの絞りこみで古いデータをアーカイブできます。添付ファイル・ドキュメント・コメントもいっしょにアーカイブし、いっしょに戻ります。「検索」でアーカイブの中を読み、選んだデータだけを戻せます。子のデータ（1:n）や n:n のリレーションのあるデータ、削除したデータはアーカイブしません（[#2410](https://github.com/exceedone/exment/pull/2410)）
+        - **使っていないテーブルを丸ごと**：テーブルの定義・フォーム・ビュー（一人ひとりのビューも）・データ・添付ファイル・変更履歴・メニューを 1 つのアーカイブにして、テーブルを削除します。戻すとテーブルを作り直します。ほかのテーブルが頼っているとき（リレーション・選ぶ列・ワークフロー・複写など）は断ります。インサイトの「使われていないテーブル」からも開けます（[#2411](https://github.com/exceedone/exment/pull/2411)）
+        - インサイトの「大きいテーブル」からアーカイブの設定へ、「遅いページ」からチューニングの索引の提案へ移れます（[#2413](https://github.com/exceedone/exment/pull/2413)）
+    - **データベースの手入れ**：チューニングの画面に、テーブルの大きさと空き・統計を取った日・使われていない検索の索引を出し、統計の取り直し（ANALYZE）と圧縮（OPTIMIZE。SQL Server は再構成）を動かせます。圧縮は押したときか決めた時間だけで、前に時間と要る空きを見せ、空きが足りないときや 7 日以内のバックアップがないときは止めます。「機能の管理」の `db_maintenance` で使います（初めは使わない）（[#2415](https://github.com/exceedone/exment/pull/2415)）
 1. 機能改善
     - **チューニング・速さ**
         - チューニングの画面に、データの量・変更履歴・削除したデータ・添付ファイル・InnoDB のバッファの項目を足しました（毎晩数えます）。詳細は[こちら](/ja/tuning)（[#2279](https://github.com/exceedone/exment/pull/2279)）
@@ -115,6 +120,10 @@
     - スマホの幅で、「機能の管理」と通知の一覧を、1 行ずつカードで出します（横にスクロールしません）（[#2370](https://github.com/exceedone/exment/pull/2370)）
     - サイトの前のファイアウォールやプロキシが答えたとき（JSON のかわりにページが返ったときも）、Exment のエラーではなく、そのことを 1 回だけ知らせます（[#2370](https://github.com/exceedone/exment/pull/2370)）
     - 新しい版に上げるのにマニュアルの手順が要るときは、そのことを知らせます。バックアップとリストアの前に、mysql のコマンドがあるかを確かめます（[#2353](https://github.com/exceedone/exment/pull/2353)）
+    - **営業**：営業のパックを入れたサイトに、営業のアプリで使う列を足します（[#2365](https://github.com/exceedone/exment/pull/2365)）
+    - **システムの画面**：字を読みやすく・フォーカスを見えるように、表の字の折り返し、保存のボタンを同じ場所に、「よろしいですか？」をほかの画面と同じダイアログに、保存のあとに何を保存したかを知らせる、絞りこみを 1 行に、スマホでもマニュアルを開ける・新しい画面の「?」（[#2396](https://github.com/exceedone/exment/pull/2396)・[#2397](https://github.com/exceedone/exment/pull/2397)・[#2401](https://github.com/exceedone/exment/pull/2401)・[#2402](https://github.com/exceedone/exment/pull/2402)・[#2403](https://github.com/exceedone/exment/pull/2403)・[#2405](https://github.com/exceedone/exment/pull/2405)・[#2408](https://github.com/exceedone/exment/pull/2408)）
+    - **機能の管理**：まだ保存していない変更に印と数を出し、どこからでも保存できます（[#2406](https://github.com/exceedone/exment/pull/2406)）。役割グループの権限の表で長い名前が重ならず、チェックを押しやすくしました（[#2407](https://github.com/exceedone/exment/pull/2407)）。メニューの木でボタンが名前に重ならず、スマホで押しやすくしました（[#2409](https://github.com/exceedone/exment/pull/2409)）
+    - API が使えない設定のとき、API アプリの設定の画面で「権限がありません」でなく、その理由を出します（[#2400](https://github.com/exceedone/exment/pull/2400)）
 1. 不具合修正
     - グラフの凡例が「undefined」になる・折れ線の凡例が灰色になるのを直しました（[#2227](https://github.com/exceedone/exment/pull/2227)・[#2261](https://github.com/exceedone/exment/pull/2261)）
     - ログインの記録のロックが、ロックしたアカウントのものになるようにしました（[#2236](https://github.com/exceedone/exment/pull/2236)）
@@ -128,6 +137,10 @@
     - バックアップ・リストア：空のバックアップは使わず、変える前に `local_infile` を確かめます（[#2356](https://github.com/exceedone/exment/pull/2356)）。PDO の TLS のファイルを mysqldump・mysql にも渡します（[#2361](https://github.com/exceedone/exment/pull/2361)・[#2363](https://github.com/exceedone/exment/pull/2363)）。バックアップはテーブルだけを取り、ビューはリストアのあとに作りなおします（[#2368](https://github.com/exceedone/exment/pull/2368)）。テーブルの定義が途中で切れたバックアップでも、テーブルを残します（[#2374](https://github.com/exceedone/exment/pull/2374)）
     - 「機能の管理」のメンバーの API が、`webapi/user/*`・`webapi/organization/*` まで止めていたのを直しました（[#2377](https://github.com/exceedone/exment/pull/2377)）
     - 使えない同梱のプラグインの警告を、毎回でなく 1 日に 1 回だけログに出し、システム管理者のベルで知らせます。exment.net につながらないときの「お知らせ」の箱も、ログを汚さないようにしました（[#2317](https://github.com/exceedone/exment/pull/2317)）
+    - 機能の管理で「保存」が続けて 2 回送られると、パック（営業など）のメニューが 2 つずつできることがあったのを直しました。保存は 1 回ずつ動き、すでに 2 つになったメニューは、アップデートで 1 つにまとめます（[#2419](https://github.com/exceedone/exment/pull/2419)）
+    - リストアの途中に、ワークフローのバッジ（件数）が 500 になることがあったのを直しました（[#2412](https://github.com/exceedone/exment/pull/2412)）
+    - 新しい版の Exment で取ったバックアップは、リストアしないようにしました（[#2399](https://github.com/exceedone/exment/pull/2399)）
+    - 古い通知の設定の画面で、リンクのタグが文字のまま出ていたのを直しました（[#2398](https://github.com/exceedone/exment/pull/2398)）
 1. セキュリティの強化
     - セキュリティの強化
     - プラグインのメッセージや、エラーのメッセージに入る名前などを、文字として出すようにしました（[#2332](https://github.com/exceedone/exment/pull/2332)・[#2337](https://github.com/exceedone/exment/pull/2337)）
