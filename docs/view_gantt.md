@@ -1,6 +1,7 @@
 # Gantt chart view
 
 Shows records on a timeline, each one as a bar from its start date to its end (due) date.
+This page is for people who want to see the schedule of work or projects as periods. It is made like any other [custom view](/view), by people who can make views.
 
 ## What a gantt chart view is
 
@@ -17,6 +18,13 @@ The Exment gantt chart view can:
 - show the assignee as an avatar
 
 The gantt chart is read only. A bar cannot be dragged on the chart to change its dates; change the dates on the record's edit screen.
+
+## The smallest setup
+1. Give the table a start date and a due date column ("Date" or "Date and Time").
+2. In the list of views, press [New], choose "Gantt chart view new creation" and enter the view display name.
+3. Choose the "Start date column" and the "End (due) date column" and press [Submit].
+
+When you switch the data list to this view, each record is shown as a bar. To see the progress too, choose an integer column in "Progress column (0-100)".
 
 ## Adding the view
 
@@ -160,6 +168,15 @@ Clicking a bar, or the record label on the left side of a row, goes to the recor
 - Only records the logged-in user may view are shown.
 - The [Preview] button on the view setting screen shows the chart before saving (see [Custom views](/view?id=preview)).
 - Gantt chart views cannot be chosen in the "List of data" and "chart" boxes of a dashboard (see [Dashboard](/dashboard)).
+
+## Common problems
+| Problem | Where to look |
+| --- | --- |
+| "Gantt chart view new creation" is not offered | Does the table have a "Date" or "Date and Time" column? |
+| A message says the start and end date columns are needed | Did you choose both columns? Was a chosen column deleted? |
+| A finished task has a red frame | Set the "Progress column" and enter 100. Without it, anything past its due date is overdue |
+| You want to drag a bar to change the dates | This is not possible. Change them on the data edit screen |
+| You want it on the dashboard | Gantt chart views cannot be chosen on the dashboard |
 
 ## See also
 

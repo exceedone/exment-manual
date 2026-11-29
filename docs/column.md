@@ -3,10 +3,29 @@ This page is for making, changing and deleting the columns of a custom table ("c
 
 - How to make a column: read "Settings screen" → "Add new column" → "Save" below, in this order.
 - What types of columns there are: see "Column type" below.
-- The explanation of each item: see "Entry details (common)" and "Detailed explanation of entry items (by column type)" below.  
+- The explanation of each item: see "Entry details (common)" and "Detailed explanation of entry items (by column type)" below.
+
+Columns are made by system administrators and by people who have the "Table" permission for the table.
+
+## Which column type to choose
+| What you want to enter | Column type |
+| --- | --- |
+| Short text, such as a name or a code | One-Line Text |
+| Long text, such as notes | Multiple-Line Text (Text Editor when you also need bold text or tables) |
+| Numbers and amounts | Integer, Decimal, Currency (to calculate from other columns, use a [calc formula](#calc-formula)) |
+| Dates and times | Date, Time, Date and Time |
+| One of a fixed list | Select (From Static Value); Select (Save Value and Label) when the saved value and the shown text differ |
+| Data of another table (e.g. a customer) | Select (From Table) (see also how it differs from [relation settings](/relation)) |
+| Yes or no | YES/NO; Select 2-value to change the saved values and the texts |
+| The person or department in charge | User, Organization |
+| A number given automatically | Auto Number |
+| Files and photos | File, Image |
+
+> The column name and the column type cannot be changed later. If you are not sure, try it in a test table first.
 
 ## Settings screen
-- In the custom table list, check one table you want to set, and press "Table Detail Setting" at the top right.  
+- In the custom table list, check one table you want to set, and press "Table Detail Setting" at the top right.
+  You can also press the list icon ("Custom Column") at the right of the row in the custom table list. The URL is `/column/(table name)`.
 ![Custom column screen](ja/img/column/column_grid4.png)
 - Or, after selecting the table you want to set from the menu, press "Table Detail Setting" at the top right in the same way.  
 Note: the setting that shows the table in the menu is needed beforehand.  
@@ -111,7 +130,8 @@ A form for uploading a file.
 Options for selecting a user of the system.  
 ![Custom view screen](ja/img/column/column_type20.png)
 #### Organization
-Options for selecting an organization of the system.  
+Options for selecting an organization of the system.
+Note: you can choose it only when "[Use organizational management](/system_setting#use-organizational-management)" is YES in the system settings.
 ![Custom view screen](ja/img/column/column_type21.png)
 
 ## Entry details (common)
@@ -155,7 +175,7 @@ The content shown under the input field as an explanation.
 Sets the display order on the list screen of the custom columns.
 
 - ##### Add to the default form and view
-When YES, the column is also added to the default form and view when the column is newly made. It can be set only when the column is newly made. To change it later, change it on the [form screen](/form) and the [view screen](/view).
+On the screen these are two items, "Add to the Default Form" and "Add to the Default View". When YES, the column is also added to the default form or the default view when the column is newly made. It can be set only when the column is newly made. To change it later, change it on the [form screen](/form) and the [view screen](/view).
 
 - ##### Add to the Table Label
 The custom column you make can be added to the heading columns.  
@@ -265,7 +285,32 @@ Note: when pasted inside a text editor, it goes into the text as before. Also, t
 Note: when the screen has several columns with this setting YES, it is added to the first column.
 
 - ##### Approval Multiple Select
-Set it to YES when you want several to be selectable in items of images, files and the option types.  
+Set it to YES when you want several to be selectable in items of images, files and the option types.
+
+### Other items
+Depending on the column type, these items also appear.
+
+| Item | Column types | What it does |
+| --- | --- | --- |
+| Rows | Multiple-Line Text, Text Editor | The height of the input box (rows) |
+| +- Button | Integer | Shows [+] and [-] buttons beside the input box |
+| Use Number Comma String | Integer, Decimal, Currency | Shows the value with thousands separators |
+| Number of decimal places | Decimal, Currency | How many digits after the decimal point are kept |
+| Show as Percent | Decimal | Shows the value as % |
+| Calc Formulas Without Values | Integer, Decimal, Currency (with a calc formula) | Calculates even when a column it uses is empty |
+| Currency Format | Currency | ¥, yen, $, € and so on |
+| Register execution date when saving / when creating | Date, Time, Date and Time | Puts in the date and time of saving (or creating) automatically; users can no longer enter it |
+| Target view | Select (From Table) | Narrows the choices with a [condition view](/view#condition-view) |
+| Key column when importing / exporting | Select (From Table) | The column used instead of the id on import and export ([details](/data_import_export#changing-the-method-of-specifying-parent-table-data)) |
+| Show an "add new" button | Select (From Table) | Shows [Add new] beside the choices, so that a record of the other table can be made with just its name (not shown to people who cannot add data there) |
+| Select1 / Select2 Value and Label | Select 2-value | The saved values and the texts on the screen |
+| Required YES | YES/NO | The data cannot be saved unless it is YES (for an agreement check and so on) |
+| Extensions that allow uploading | File, Image | e.g. `docx,pdf,xlsx` (no dot, separated by commas) |
+| Title for drag and drop zone | File, Image | The pale text shown in the upload area |
+| Column Min / Max Width, Align of custom view | All | The width (px) and the alignment of the column in the data list |
+| Viewing / Editing personal information | Columns of the user table | Whether the user can see or change this column on the user settings screen |
+
+<a id="auto-number-format-of-the-role"></a>
 
 ## Automatic numbering format rules
 When the column type is "Auto Number" and the Auto Number Type (Auto Number) is "Format", numbers can be given automatically by a rule you decide.  
@@ -413,3 +458,18 @@ In that case, the result item is left empty.
 ### Other
 The calc formula logic works when data is entered on the screen.  
 At present it does not work when data is saved by features such as the API and plugins. Thank you for your understanding.
+
+## Common problems
+| Problem | Where to look |
+| --- | --- |
+| You want to change the column name or the column type | They cannot be changed later. Make a new column, move the values with [import and export](/data_import_export), then delete the old column |
+| A column is not offered in the conditions or sorting of a view | Set the [search index](#search-index) of the column to YES |
+| A required column was saved empty | Is the column on the form? Required columns that are not on the form are not checked ([custom form](/form#form-preferences)) |
+| A new column is not on the entry screen | If you made it with "Add to the Default Form" set to NO, add it to the [form](/form) |
+| The choices are many and slow | Set "Narrow down the choices" to YES |
+| A calc formula does not work | It is calculated only when data is entered on the screen; import and the API do not calculate it (see "Other" in [Calc formula](#calc-formula)) |
+
+## Next
+- [Relation settings](/relation)
+- [Custom form](/form)
+- Details of each column type: [Custom column reference](/column_reference)

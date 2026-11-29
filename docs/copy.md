@@ -123,6 +123,15 @@ Note: v7.2.2 and later.
 ## Copying in the same table
 The copy-to table may be the same table. To copy data in the same table without a setting, "Duplicate as new" of the right-click menu of a row of the data list does it too ([Data list](/data_grid)). "Duplicate as new" copies the data of the 1:n child tables as well, as new rows: saving makes new child records, and the original data stays as it is.
 
+## Common problems
+| Problem | Where to look |
+| --- | --- |
+| Saving says all required items of the destination table must be specified | Put every required column of the destination table in the copy column settings |
+| The copy button does not appear | Can the user see the source data and create data in the destination table? |
+| The "copy from" button on the new data screen does not appear | Is "show the button on the new data screen" on? Can the user see the data of the source table? |
+| Files and images are not copied | File and image columns cannot be copied |
+| You also want to copy the child table data | The child table setting (only with the copy button of the details screen) |
+
 ## Related
 - [Data details](/data_details)
 - [Data list](/data_grid)

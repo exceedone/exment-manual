@@ -7,6 +7,8 @@ The flow of the setting is as follows.
 2. Set and save
 3. Press the "Activate" button
 
+Use it to read the JAN code already printed on products, to find or make data. It is set by system administrators and by people who have the "Table" permission for the table. To print labels from Exment, use the [2D barcode settings](/2d_barcode).
+
 ## Overview of the JAN Barcode Functionality
 For an overview of the JAN barcode function, see the [official website post](https://exment.net/release_v6-2-0/).
 
@@ -62,3 +64,14 @@ When the 2D barcode is activated, the "Activate" button of the JAN barcode funct
 - From the Exment dashboard, you can launch the camera screen for reading 2D/JAN barcodes.  
 
 - For how to add the item "2D/JAN Barcode" to the dashboard, see [Dashboard](/dashboard).
+
+## Common problems
+| Problem | Where to look |
+| --- | --- |
+| There is no "Activate" button | Did you save the settings first? Is the 2D barcode activated? (Only one of the two) |
+| After disabling, reading a code still shows data of this table | The JAN barcode links made while it was active are kept |
+| You want to open the camera screen | Add "2D/JAN Barcode" to the dashboard ([Dashboard](/dashboard#_2d-jan-barcode)) |
+
+## Next
+- [2D barcode settings](/2d_barcode)
+- [Dashboard](/dashboard)

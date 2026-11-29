@@ -5,9 +5,71 @@ This page explains how to make, change and delete a table, and the settings of e
 - When you make a table for the first time: read "Create New" → "Details of setting items" → "Save" below, in this order.
 - Settings that use several columns, such as the duplicate check and the text shown in search suggestions: see "Extended settings" below.
 
+Tables are made by system administrators, and by people who have the "Table" permission in a role group.
+
+## How tables, columns, forms and views fit together
+A table has columns, forms and views. After you make a table, set them up in this order.
+
+<svg class="flow" viewBox="0 0 760 300" role="img" aria-label="How a table, its columns, forms, views and data fit together">
+<title>A table holds columns. A form places columns on the entry screen, a view places columns on the list. Data entered with a form is seen in a view</title>
+<defs><marker id="tb1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="head" d="M0 0L10 5L0 10z"/></marker></defs>
+<rect class="box group" x="10" y="10" width="300" height="280" rx="10"/><text class="left" x="26" y="32">Custom table (e.g. Customer)</text>
+<rect class="box main" x="30" y="50" width="260" height="96" rx="8"/><text x="160" y="72">Custom columns</text><text class="sub" x="160" y="98">name, phone, owner...</text><text class="sub" x="160" y="120">type and input rules of each item</text>
+<rect class="box" x="30" y="170" width="260" height="96" rx="8"/><text x="160" y="192">Data</text><text class="sub" x="160" y="218">each customer</text><text class="sub" x="160" y="240">attachments, comments, history</text>
+<rect class="box" x="450" y="30" width="300" height="80" rx="8"/><text x="600" y="56">Custom form</text><text class="sub" x="600" y="82">entry screen: which columns, what layout</text>
+<rect class="box" x="450" y="190" width="300" height="80" rx="8"/><text x="600" y="216">Custom view</text><text class="sub" x="600" y="242">list: which columns, which filters</text>
+<path class="line" marker-end="url(#tb1)" d="M290 80H448"/>
+<path class="line" marker-end="url(#tb1)" d="M290 120C370 120 370 230 448 230"/>
+<path class="line" marker-end="url(#tb1)" d="M600 110V150H160V168"/>
+<text class="sub" x="380" y="142">enter</text>
+<path class="line" marker-end="url(#tb1)" d="M290 250H448"/>
+<text class="sub" x="370" y="266">see</text>
+</svg>
+
+| Order | Setting | Page |
+| --- | --- | --- |
+| 1 | Make the table (this page) | Custom table |
+| 2 | Add the items (columns) | [Custom columns](/column) |
+| 3 | Link it to other tables (when needed) | [Relation settings](/relation) |
+| 4 | Arrange the entry screen | [Custom form](/form) |
+| 5 | Make the ways to see the list | [Custom view](/view) |
+| 6 | Decide who can use it | [Role groups](/role_group) |
+
+> You can also make a table, its columns, a form and a view together by placing parts on a screen ([Studio](/studio)).
+> For common work, a [template](/template) saves you from building it from scratch.
+
+## Example: make a customer table
+1. Open "Custom Table" in the menu on the left and press [New] at the top right.
+2. Enter `customer` in "Table Name" and `Customer` in "Table View Name".
+3. Set "Add Menu" to YES and press [Submit].
+4. After saving, the "Custom Column" screen opens. Add these columns with [New]:
+
+   | Column name | Column view name | Column type | Other settings |
+   | --- | --- | --- | --- |
+   | `customer_name` | Customer name | One-Line Text | Required; Index Enabled set to YES |
+   | `tel` | Phone | One-Line Text | |
+   | `owner` | Owner | User | Show an "assign to me" button |
+
+5. If you set "Add to the Default Form" and "Add to the Default View" to YES when you add a column, it appears on the entry screen and in the list right away.
+6. Open "Customer" in the menu on the left and add one record with [New].
+7. To change how the list looks, make a [view](/view). Decide who can use it in [role groups](/role_group).
+
 ## List
-Press "Custom Table" in the menu.  
-The list of the custom tables that exist now appears.  
+Press "Custom Table" in the menu (the URL is `/table`).
+On a newly installed site it is under "Settings: Data & Screens"; on a site used since an older version it is under "Admin Setting".
+The list of the custom tables that exist now appears.
+
+The icons at the right of each row open these screens:
+
+| Icon | Opens |
+| --- | --- |
+| Pencil | Edit the table |
+| Gears (Extended Settings) | [Extended settings](#extended-settings) |
+| List (Custom Column) | [Custom columns](/column) |
+| Database (Data List) | The data list of the table |
+| Copy (This Table's Copy) | [Copy a table](#copy-a-table) |
+
+The other settings (forms, views, relations and so on) open from "Table Detail Setting" at the top right, after you select one row.
 
 ![Custom table screen](img/table/table_grid.png)
 
@@ -109,9 +171,13 @@ Set it to NO when you do not want it in the search results, for example for a ta
 
 #### Change history version number
 - When "Use Data Revision" is YES, enter as an integer how many change histories are kept (the number of versions).  
-If you enter "200", the first change history is deleted at the 201st update. The default is 100.  
+If you enter "200", the first change history is deleted at the 201st update. The default is 100; you can enter 0 to 500.  
 
 ![Custom table screen](img/table/table_detail13.png)
+
+#### Data Submit Redirect
+- Which screen opens after data of this table is saved, by default: "Match system settings", "List", "View", "Continue editing" or "Continue creating". The default is "Match system settings".
+- The default for the whole system is set in [System settings](/system_setting#data-submit-redirect). On the data entry screen, the user can still choose each time.
 
 #### Optimize list display
 - When YES, the data list screen is shown first, and its rows are loaded automatically after that. For a table with many data or many columns, it shortens the time until the list screen appears. The default is NO.
@@ -220,6 +286,19 @@ The screen changes to the edit screen, where you can change the settings.
 
 ![Custom table screen](img/table/table_delete2.png)
 
+## Copy a table
+You can make a new table from an existing one. This helps when you need several similar tables.
+
+1. In the custom table list, press the copy icon ("This Table's Copy") in the row of the table to copy.
+2. On the "Copy custom table" screen, enter the new "Table Name" (up to 30 characters) and "Table View Name" (up to 40 characters).
+3. To copy the views and forms too, set "Include custom view" and "Include custom form" to YES.
+4. Press [Submit].
+
+- The normal settings, the extended settings and the custom columns are copied. Views and forms are copied only when you choose them.
+- Relations, workflows, notifications, permissions and the other settings are not copied. Set them by hand afterwards.
+- Views that use items of relations or workflows, and user views, are not copied. Child table blocks of forms, form priority settings and public forms are not copied either.
+- System master tables, such as "User" and "Organization", cannot be copied.
+
 
 ## Extended settings
 Here you make the settings that use several columns of a table (the duplicate check, comparing columns, the heading, automatic sharing of data and so on).
@@ -284,6 +363,8 @@ However, at present this check is not done at saving. Select two columns whose t
 
 
 
+<a id="headline-display-column-setting"></a>
+
 ### Heading display column setting
 This setting decides from which columns' values the text (heading) shown in the suggestions of the search bar and in lists of options is made.  
   
@@ -318,6 +399,8 @@ When this is YES, the text "#(id)" is added at the head of the label.
 - The ID can be added only at the head of the label. It cannot be added in other places.  
 
 
+
+<a id="data-share-setting"></a>
 
 ### Data automatic sharing settings
 
@@ -405,6 +488,8 @@ Note: the default for the whole system is "Data Detail", but it can be changed b
 
 ![Screen transition when row is clicked](img/table/row_click1.png)  
 
+<a id="headline-format-setting"></a>
+
 ### Heading format settings
 > This setting appears only if you have enabled [expert mode](/additional_expert).
 
@@ -427,3 +512,17 @@ ${value:user_name}&lt;${value:email}&gt;
 
 #### Other
 - When this heading display format setting is set, the "Heading display column setting" is not used.
+
+## Common problems
+| Problem | Where to look |
+| --- | --- |
+| You want to change the table name | "Table Name" cannot be changed later; the view name can. If you really need another name, make a new table with [Copy a table](#copy-a-table) |
+| A table cannot be deleted | System tables, and tables that are the child of a relation, cannot be deleted. Delete the [relation](/relation) first |
+| A new table is not in the menu | Did you set "Add Menu" to YES? To add it later, use [Menu](/menu). It appears after you reload the browser |
+| Other users cannot open the table | Did you give rights in a [role group](/role_group), or set "All Users Can View" or a similar option to YES? |
+| The search bar does not find the data | Is "Search Enabled" YES, and is the [search index](/column#search-index) of the column YES? |
+| You want to change the text shown when data is chosen | [Heading display column setting](#heading-display-column-setting) |
+
+## Next
+- [Custom columns](/column)
+- [Relation settings](/relation)

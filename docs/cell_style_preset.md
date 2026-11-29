@@ -1,6 +1,7 @@
 # Cell style presets
 
-Save how a cell looks (colour, shape, icon) under a name, and reuse it on any column of any table. The same look is worn by the data list and by the cards of a kanban view.
+Save how a cell looks (colour, shape, icon) under a name, and reuse it on any column of any table. The same look is worn by the data list and by the cards of a kanban view.  
+This page is for administrators who want easier-to-read data lists. Presets are made and changed by system administrators; they are chosen on columns and views by people with the setting permission for the table.
 
 ## What a preset is
 
@@ -35,7 +36,8 @@ Open `(your Exment address)/cell_style_preset` in the browser.
 
 > Note: the URLs are for the default without "/admin" (a site newly installed with v7.2.1 or later). If `ADMIN_ROUTE_PREFIX` in `.env` has a value (an older site has "admin"), add it after the URL of the site (e.g. `http(s)://(Exment URL)/admin/cell_style_preset`). For details, see [Change / delete "admin" included in URL](/additional_prefix).
 
-To reach it at any time, add it to the [menu](/menu) setting.
+On a newly installed site, "Cell style presets" is in "Settings: Data & Screens" in the menu on the left.
+If it is not in the menu, add it with the [menu](/menu) setting.
 
 1. Open "Admin Setting" &gt; "Menu".
 2. Click [New] at the top right.
