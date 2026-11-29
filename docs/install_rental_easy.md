@@ -1,5 +1,6 @@
 # Easy install (rental server)
-How to put Exment on a rental server (Xserver, Sakura Internet and others) by **uploading one file and opening it in the browser**. No SSH and no composer.
+How to put Exment on a rental server (Xserver, Sakura Internet and others) by **uploading one file and opening it in the browser**. No SSH and no composer.  
+It is for people who rent a server and want to install Exment on it themselves.
 
 To install it yourself with SSH, see [Rental server](/install_rental).
 
@@ -51,3 +52,7 @@ To install it yourself with SSH, see [Rental server](/install_rental).
 - **Too many wrong keys**: wait about 10 minutes and enter it again.
 - **To start again**: press "Start again" at the bottom of the page (the Exment files placed are deleted too).
 - For other errors, see [Errors at install](/install_error).
+
+## Next
+- [Installation procedure (easy installation)](/quickstart_easy): the screens that come after the installer
+- [Initial setting](/first_setting)

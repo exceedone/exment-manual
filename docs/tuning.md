@@ -1,5 +1,6 @@
 # Tuning
-Check the settings that make this site faster. "Settings: System" > "Tuning" (the URL is `/tuning`) lists the settings that make Exment faster, with their state now.
+Check the settings that make this site faster. "Settings: System" > "Tuning" (the URL is `/tuning`) lists the settings that make Exment faster, with their state now.  
+It is for system administrators and server administrators. When the site feels slow, open this page first.
 
 Note: this screen is available in Exment v7.2.1 or later.  
 Note: only system administrators can see this screen.
@@ -11,6 +12,12 @@ Note: only system administrators can see this screen.
 - The items with a button can be changed from this page.
 - Ask the server administrator to change the server settings (php.ini, .env).
 - The same items are shown in "To make it faster (optional)" on the installer and in "== Tuning (optional) ==" of `php artisan exment:checkrequire`. They only say "Already set" or "Not set", and never stop the install.
+- At the bottom of the page, the results of the [system requirements check](/server?id=check-system-requirements) (memory, upload limit, file permissions and so on) are shown too.
+
+### An example of the steps
+1. In "Settings Exment can make by itself", check the items shown and press [Make the checked settings].
+2. Of the items marked "Not set (recommended)", ask the server administrator to fix the server settings (php.ini, .env), such as OPcache, debug mode and the queue.
+3. Restart PHP, open this page again, and check that they are "Already set".
 
 ## Settings Exment can set itself (recommended settings)
 The settings Exment can change safely can be checked and set from this page. Only the ones this server needs are shown.
@@ -90,9 +97,12 @@ Redis and the like are faster than files, and needed when several web servers se
 
 ~~~
 # .env (Redis)
-CACHE_STORE=redis
+CACHE_DRIVER=redis
 SESSION_DRIVER=redis
 ~~~
+
+- Depending on `config/cache.php`, the name for the cache is `CACHE_DRIVER` (the Exment boilerplate) or `CACHE_STORE` (the Laravel 11 and later way). The page shows the name this site uses.
+- It needs the redis extension of PHP. Moving sessions to Redis makes everyone log in again.
 
 ### Queue (mails and other background work)
 With the `sync` queue, mails are sent inside the request and the screen waits until they are sent. Set .env as below and keep a queue worker running (supervisor, systemd and so on).
@@ -169,3 +179,11 @@ EXMENT_TUNING_SERVER_ACTIONS=false
 - [System setting](/system_setting)
 - [Server setting](/server)
 - [Redundancy (for advanced users)](/redundant)
+
+## Common problems
+| Problem | Where to look |
+|---|---|
+| It still says "Not set" after php.ini was changed | Was PHP (PHP-FPM, the web server) restarted? Do the PHP of commands and the PHP of the web read different ini files? |
+| A change to `.env` does not take effect | Make the config cache again ([Make the config cache] or `php artisan config:cache`) |
+| The pages of a plugin installed later do not open | Remove the route cache (`php artisan route:clear`). Exment does not use a route cache |
+| There are no buttons | `EXMENT_TUNING_SERVER_ACTIONS=false` in `.env` hides them |
