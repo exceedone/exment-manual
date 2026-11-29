@@ -1,44 +1,61 @@
 # Login settings (SSO)
-Of the settings for logging in to Exment, this page is about single sign-on (SSO).  
-SSO lets users log in to Exment with the account of another service (Google, Office365 and so on).
+Of the settings for logging in to Exment, this page is about single sign-on (SSO). It is for system administrators.  
+SSO lets users log in to Exment with the account of another service (Google, Microsoft 365, your company's identity server and so on).
 
 - The login methods you can use are in "Login method" below.
-- How to open the setting screen is in "Login setting management method" below.
+- The steps for adding a provider are in "Login setting management method" below.
 
 ## Login method
 Besides the standard login, Exment has several login methods.
 
-| Method | What kind of login | Setting page |
-|---|---|---|
-| Standard | Log in with a user and password registered in Exment | - |
-| OAuth | Log in on the screen of a provider registered in advance (Google and so on) | [Single sign-on (OAuth)](/login_oauth) |
-| SAML | Log in on the screen of a provider registered in advance (Keycloak and so on) | [Single sign-on (SAML)](/login_saml) |
-| LDAP | Enter the ID and password of LDAP (Active Directory and so on) on the login page of Exment | [Login settings (LDAP)](/login_ldap) |
+| Method | What kind of login | Use it when | Setting page |
+|---|---|---|---|
+| Standard | Log in with a user and password registered in Exment | You use no other sign-in system | [Login settings](/login_setting) |
+| OAuth | Log in on the screen of a provider registered in advance (Google and so on) | Users have Google, Microsoft 365 or similar accounts | [Single sign-on (OAuth)](/login_oauth) |
+| SAML | Log in on the screen of a provider registered in advance (Keycloak and so on) | Your company has an identity provider (IdP) | [Single sign-on (SAML)](/login_saml) |
+| LDAP | Enter the ID and password of LDAP (Active Directory and so on) on the login page of Exment | Users should use their Active Directory ID and password | [Login settings (LDAP)](/login_ldap) |
+
+With OAuth and SAML, the login screen is on the provider's side. With LDAP, Exment checks the ID and password entered on its own login page against the LDAP server.
+
+<svg class="flow" viewBox="0 0 760 250" role="img" aria-label="How an SSO login goes">
+<title>With OAuth and SAML, the login button of Exment moves to the provider's page, and after the login it comes back to Exment. With LDAP, Exment checks the ID and password with the LDAP server. In every case Exment then finds the user, or makes one</title>
+<defs><marker id="so1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="head" d="M0 0L10 5L0 10z"/></marker></defs>
+<rect class="box" x="10" y="90" width="150" height="70" rx="8"/><text x="85" y="116">Exment</text><text x="85" y="138">login page</text>
+<rect class="box" x="230" y="20" width="200" height="70" rx="8"/><text x="330" y="46">Provider's page</text><text class="sub" x="330" y="68">OAuth, SAML</text>
+<rect class="box" x="230" y="160" width="200" height="70" rx="8"/><text x="330" y="186">LDAP server</text><text class="sub" x="330" y="208">Exment asks it</text>
+<rect class="box main" x="500" y="90" width="250" height="70" rx="8"/><text x="625" y="116">Find the Exment user</text><text class="sub" x="625" y="138">or make one (Create User)</text>
+<path class="line" marker-end="url(#so1)" d="M160 110C195 110 195 55 228 55"/>
+<path class="line" marker-end="url(#so1)" d="M160 140C195 140 195 195 228 195"/>
+<path class="line" marker-end="url(#so1)" d="M430 55C470 55 470 110 498 110"/>
+<path class="line" marker-end="url(#so1)" d="M430 195C470 195 470 140 498 140"/>
+<text class="sub" x="195" y="80">button</text>
+<text class="sub" x="195" y="178">ID, password</text>
+</svg>
 
 ### Standard
 You register a user in the database of Exment, set a password, and log in with that user and password.  
 
 
 ### OAuth
-You log in with single sign-on in the OAuth format.  
-When you press the login button, you move to the login screen of the provider registered in advance and log in there.  
+You log in by single sign-on of the OAuth type.  
+When you press the login button, the login screen of the provider registered in advance opens, and you log in there.  
 
 - [Single sign-on (OAuth)](/login_oauth)
   
-Provider examples:  
+Examples of providers:  
 
 - Google
 - Facebook
-- Office365
+- Office365 (Microsoft 365)
 
 
 ### SAML
-You log in with single sign-on in the SAML format.  
-When you press the login button, you move to the login screen of the provider registered in advance and log in there.  
+You log in by single sign-on of the SAML type.  
+When you press the login button, the login screen of the provider registered in advance opens, and you log in there.  
   
 - [Single sign-on (SAML)](/login_saml)
   
-Provider examples:  
+Examples of providers:  
 
 - OpenAM
 - Keycloak
@@ -46,40 +63,52 @@ Provider examples:
 
 
 ### LDAP
-You log in in the LDAP format.  
-On the login page of Exment, enter the user information in the ID and password fields and press the login button. Exment authenticates by LDAP and takes in the user information.  
+You log in by LDAP.  
+When you enter the user information in the ID and password fields on the login page of Exment and press the login button, the user is authenticated by LDAP and the user information is taken in.  
+Only one LDAP login setting can be active at a time.
   
 - [Login settings (LDAP)](/login_ldap)
   
-Provider examples:  
+Example of a provider:  
 
 - Active Directory
 
 
 ## Login setting management method
+1. As a system administrator, open "Admin Setting" → "Login Setting" in the left menu (the URL is `http(s)://(Exment URL)/login_setting`).
+2. Press "+ New" at the top right.
+3. In "Login Type", choose "OAuth", "SAML" or "LDAP". It cannot be changed after you save.
+4. In "Login Setting Display Name", enter a name to tell it apart in the list.
+5. Enter the items of the method (provider, client ID, certificates, server and so on). See the page of each method:
+    - [Single sign-on (OAuth)](/login_oauth)
+    - [Single sign-on (SAML)](/login_saml)
+    - [Login settings (LDAP)](/login_ldap)
+6. Decide the "User Setting".
 
-- The system administrator opens the following URL.  
-http(s)://(Exment URL)/login_setting  
-Note: you can access it after doing the "system setting change" described above.
+    | Item | What it does |
+    | --- | --- |
+    | Account Search Column | Which column of the user table is used to find the Exment user from the value the provider returns. You choose from the unique columns (email, user code and so on); the default is the email |
+    | Create User | YES: when someone who is not in Exment logs in, the user is made. NO: make the users in Exment beforehand |
+    | Role Setting | Shown when "Create User" is YES. The role groups that a new user gets from the start |
+    | Update User Info | YES: at every login, the Exment user information is updated with the provider's values |
 
-> Note: the URLs are for the default without "/admin" (a site newly installed with v7.2.1 or later). If `ADMIN_ROUTE_PREFIX` in `.env` has a value (a site installed with an older version has "admin"), add it after the URL of the site (e.g. `http(s)://(Exment URL)/admin/oauth/token`). For details, see [Change / delete "admin" included in URL](/additional_prefix).
+7. In "Login Button Setting", decide the name and colours of the button on the login page (OAuth, SAML).
+8. Press "Submit" to save. The login is not active yet.
+9. On the edit screen, press "Login Test" at the top right and check that the login works.
+10. Press "Activate". Now the login can be used on the login page.
 
-- From v7.1.0, you can also open it from "Admin Setting" → "Login Setting" in the left menu.
+> Note: the URLs are for the default without "/admin" (a site newly installed with v7.2.1 or later). If `ADMIN_ROUTE_PREFIX` in `.env` has a value (a site installed with an older version has "admin"), add it after the URL of the site (e.g. `http(s)://(Exment URL)/admin/login_setting`). For details, see [Change / delete "admin" included in URL](/additional_prefix).
+
 - In v7.0 and earlier, add "Login Setting" to the menu.  
 Open the "Admin Setting" > "Menu" page and select the menu type "System Menu". "Login Setting" appears as a target; select it and save.  
 Note: in v7.0 and earlier, "Login Setting" is not shown in the menu by default.
 
 ![Login setting list](img/login/login_setting4.png)  
-
-- To add a new SSO provider, press the "+ New" button at the top right. For what to enter, see the page of each method.  
-    - [Single sign-on (OAuth)](/login_oauth)
-    - [Single sign-on (SAML)](/login_saml)
-    - [Login settings (LDAP)](/login_ldap)
   
 
 ### SSO settings
-The settings of SSO as a whole.  
-Note: shown only when there is at least one enabled SSO.
+The settings of SSO as a whole. They are in "Detail Setting" on the "Login Setting" screen.  
+Note: shown only when there is at least one active SSO.
 
 #### Show default login
 When YES, the login form that uses the ID and password of Exment, and the login button, are shown.  
@@ -90,16 +119,18 @@ Note: if you want users to log in by SAML or OAuth only, set it to NO. The defau
 
 #### Redirect to SSO login
 When YES, a user who opens the login screen moves directly to the login page of SSO, without the login page of Exment being shown.  
-Note: it works when there is only one provider in total by SAML and OAuth.
+Note: this item appears only when "Show Default Login" is NO. It works when there is only one provider in total by SAML and OAuth.
 
 #### Login allowed domain
 Enter this when you want to decide the domains that are allowed to log in. If there are several, enter them separated by line breaks.  
 When a user of a domain other than the ones entered logs in, an error appears.  
 
+Example: to let in only the company's `example.com` accounts, enter `example.com`.
 
 
 ### Disable SSO login settings
-If, for some reason, you want to turn the SSO login settings off by force, make the following setting.
+If, for some reason, you want to turn the SSO login settings off by force, make the following setting.  
+Use it when a wrong SSO setting stops everyone from logging in.
 
 - Open the ".env" file in the folder of the project and add the following.  
 Note: see [Setting value list](/config) for how to edit the setting file.
@@ -108,7 +139,7 @@ Note: see [Setting value list](/config) for how to edit the setting file.
 EXMENT_CUSTOM_LOGIN_DISABLED=true
 ~~~
 
-With this setting, the ordinary login form with ID and password is shown on the login screen.
+With this setting, the ordinary login form with ID and password is shown on the login screen. When you have fixed the setting, remove the line.
 
 
 ### About validation at SSO login
@@ -135,3 +166,19 @@ Note: see [Setting value list](/config) for how to edit the setting file.
 ~~~
 EXMENT_SESSION_EXPIRE_ON_CLOSE=true
 ~~~
+
+## Common problems
+| Problem | Where to look |
+| --- | --- |
+| No SSO button on the login page | Did you press "Activate"? Is "Active Flg" YES in the list? |
+| "The library to execute ... is not set" appears | The `composer require` step on the page of the method ([SAML](/login_saml), [LDAP](/login_ldap), [OAuth](/login_oauth)) |
+| The provider login works, but Exment shows an error | "Create User" is NO and the user is not in Exment, or the data does not pass [About validation at SSO login](#about-validation-at-sso-login) |
+| Accounts of other companies can log in too | Enter the [Login allowed domain](#login-allowed-domain) |
+| A wrong SSO setting stops all logins | [Disable SSO login settings](#disable-sso-login-settings) |
+| A second LDAP cannot be activated | Only one LDAP can be active. Deactivate the other one first |
+
+## Next
+- [Single sign-on (OAuth)](/login_oauth)
+- [Single sign-on (SAML)](/login_saml)
+- [Login settings (LDAP)](/login_ldap)
+- [Two-factor authentication system settings](/login_2factor_setting)
