@@ -1,7 +1,8 @@
 # プロジェクト管理（公式プラグイン）
 
 「プロジェクト管理」は、エクシード・ワンが作り、テストし、サポートしている、Exment の**公式プラグイン**です。  
-プロジェクトとチケット（課題）を、Exment のテーブルの上で管理できます。無料で使えます。
+プロジェクトとチケット（課題）を、Exment のテーブルの上で管理できます。無料で使えます。  
+このページは、プロジェクト管理を入れて設定するシステム管理者と、プロジェクトを進める人のためのページです。はじめての方は、[インストール](#インストール) → [はじめの設定](#はじめの設定) → [使い方](#使い方)の順に読んでください。
 
 - ソースコード・説明：[exceedone/exment-plugins（project-management）](https://github.com/exceedone/exment-plugins/tree/main/project-management)
 - ライセンス：GPL-3.0（Exment と同じ）
@@ -350,3 +351,6 @@ Exment SaaS（`*.exments.com`）では、zip のダウンロードやアップ�
 - [メール送信設定](/ja/mailsend_setting)
 - [通知](/ja/notify)
 - [README（GitHub）](https://github.com/exceedone/exment-plugins/blob/main/project-management/README.md)
+
+## 次のページ
+[サポートデスク](/ja/plugin_support_desk)

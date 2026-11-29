@@ -1,5 +1,6 @@
 # Groupware (official plugin)
-"Groupware" is the **official plugin** for the groupware of Exment. It is free. It has two parts now:
+"Groupware" is the **official plugin** for the groupware of Exment. It is free.  
+This page is for the system administrators who install and set up Groupware, and for the users of its web mail and Office. It has two parts now:
 
 - **Web mail**: a mail program in the browser, like Outlook or Gmail
 - **Office**: open and edit Word (.docx), Excel (.xlsx) and PowerPoint (.pptx) files in an Office that runs in the browser ([ibisOffice](https://github.com/ibisjp/ibis-office) by ibis inc.)
@@ -8,7 +9,7 @@
 - License: GPL-3.0 (the same as Exment). ibisOffice is AGPL-3.0-only ([The licence of ibisOffice](/plugin_groupware?id=the-licence-of-ibisoffice)).
 - Name in the plugin list: Exment Plugin Groupware. The internal name is `ExmentGroupware` and the URL is `/plugins/exment_groupware`.
 
-<!-- Screenshots: web mail (img/plugin_groupware/gw_mail.png) and a file open in Office (img/plugin_groupware/gw_office.png). Take them after d9 checks the page -->
+<!-- Screenshots: web mail (img/plugin_groupware/gw_mail.png) and a file open in Office (img/plugin_groupware/gw_office.png), to be added -->
 
 ## Web mail
 Exment does not run a mail server. Like Outlook, it connects to the server the company already uses over **IMAP** (read) and **SMTP** (send), so the same mailbox stays open in Outlook and on the phone. Nothing is copied into Exment.
@@ -116,7 +117,21 @@ location ^~ /vendor/exment_groupware/ibisoffice/ {
 ## The licence of ibisOffice
 ibisOffice is software of ibis inc. under AGPL-3.0-only and a commercial licence. This plugin runs ibisOffice as it is released (not modified) in its own frame, and does not carry it (it is downloaded from the release of ibis inc.). The editor page and the plugin page show "Powered by ibisOffice".
 
+## Common problems
+| Problem | Where to look |
+| --- | --- |
+| The mail page gives 404 | Is "Mail" set to "Use" in Feature Management? (A new site starts with it off) |
+| Signing in with Microsoft 365 or Google fails | Is the app registered in the plugin settings? Is the redirect URI the same as the one shown on the settings page? |
+| Microsoft 365 cannot send | Has the tenant administrator allowed SMTP AUTH for that user? |
+| A mail server in the company network does not connect | Is the setting that allows mail servers in the internal network turned on? |
+| "Open in Office" is not shown or does not open | Is File sharing on? Is ibisOffice installed? Is the site HTTPS, and does the browser have WebGPU? |
+| The editor stays blank | Is X-Frame-Options `DENY`? (Use `SAMEORIGIN`.) Check `frame-ancestors` and `script-src 'wasm-unsafe-eval'` in the CSP |
+| It waits about 10 seconds every time | Turn on compression and caching in [the web server](#the-web-server) settings |
+
 ## Related
 - [Official plugins](/plugin_official)
 - [File sharing](/file_server)
 - [README (GitHub)](https://github.com/exceedone/exment-plugins/blob/main/groupware/README.md)
+
+## Next
+[Release notes](/release_note)

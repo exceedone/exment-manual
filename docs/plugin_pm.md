@@ -1,7 +1,8 @@
 # Project Management (official plugin)
 
 "Project Management" (「プロジェクト管理」) is an **official plugin** of Exment, made, tested and supported by Exceed One.  
-It manages projects and tickets (issues) on Exment's own tables. It is free.
+It manages projects and tickets (issues) on Exment's own tables. It is free.  
+This page is for the system administrators who install and set it up, and for the people who run projects with it. If you are new, read [Install](#install) → [Getting started](#getting-started) → [How to use](#how-to-use) in this order.
 
 - Source code and docs: [exceedone/exment-plugins (project-management)](https://github.com/exceedone/exment-plugins/tree/main/project-management)
 - License: GPL-3.0 (the same as Exment)
@@ -352,3 +353,6 @@ It is the same plugin. Its name changed from PmPortal (up to 1.2.0) to ExmentPlu
 - [Email sending settings](/mailsend_setting)
 - [Notification](/notify)
 - [README (GitHub)](https://github.com/exceedone/exment-plugins/blob/main/project-management/README.md)
+
+## Next
+[Support Desk](/plugin_support_desk)

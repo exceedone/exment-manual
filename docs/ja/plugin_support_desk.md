@@ -1,11 +1,12 @@
 # サポートデスク（公式プラグイン）
-「サポートデスク」は、IT サポート・ヘルプデスクのための、Exment の**公式プラグイン**です。お客様からの依頼（メール・受付フォーム・電話）と、監視やエラーログで見つけた問題を「チケット」で管理し、**進み具合をお客様とログインなしで共有**します。無料で使えます。
+「サポートデスク」は、IT サポート・ヘルプデスクのための、Exment の**公式プラグイン**です。お客様からの依頼（メール・受付フォーム・電話）と、監視やエラーログで見つけた問題を「チケット」で管理し、**進み具合をお客様とログインなしで共有**します。無料で使えます。  
+このページは、サポートデスクを入れて設定するシステム管理者と、毎日チケットに答える担当者のためのページです。
 
 - ソースコード・説明：[exceedone/exment-plugins（support-desk）](https://github.com/exceedone/exment-plugins/tree/main/support-desk)
 - ライセンス：GPL-3.0（Exment と同じ）
 - プラグインの一覧に出る名前：Exment Plugin Support Desk（サポートデスク）。内部の名前は `ExmentSupportDesk`、URL は `/plugins/exment_support_desk` です。
 
-<!-- 画面写真：担当者の受付箱（img/plugin_support_desk/sd_desk.png）。2b に確かめてもらってから撮る -->
+<!-- 画面写真：担当者の受付箱（img/plugin_support_desk/sd_desk.png）。あとで足す -->
 
 ## できること
 | 分野 | できること |
@@ -71,6 +72,23 @@
 状態は次の 6 つです。
 
 新規 → 対応中 → お客様の返事待ち／保留（社内） → 解決 → 完了
+
+<svg class="flow" viewBox="0 0 760 170" role="img" aria-label="チケットの状態の流れ">
+<title>新規から対応中へ。対応中からお客様の返事待ちか保留へ行き、また対応中へ戻る。対応中から解決、解決から 7 日で完了。お客様が書くと対応中に戻る</title>
+<defs><marker id="sd1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="head" d="M0 0L10 5L0 10z"/></marker></defs>
+<rect class="box" x="10" y="20" width="120" height="60" rx="8"/><text x="70" y="44">新規</text><text class="sub" x="70" y="64">メール・フォーム</text>
+<rect class="box main" x="180" y="20" width="130" height="60" rx="8"/><text x="245" y="44">対応中</text><text class="sub" x="245" y="64">担当者が返信</text>
+<rect class="box" x="180" y="110" width="130" height="50" rx="8"/><text x="245" y="130">返事待ち・保留</text><text class="sub" x="245" y="148">3 日でお願い・7 日で解決</text>
+<rect class="box" x="370" y="20" width="130" height="60" rx="8"/><text x="435" y="44">解決</text><text class="sub" x="435" y="64">満足度を聞く</text>
+<rect class="box" x="560" y="20" width="130" height="60" rx="8"/><text x="625" y="44">完了</text><text class="sub" x="625" y="64">解決から 7 日</text>
+<path class="line" marker-end="url(#sd1)" d="M130 50H178"/>
+<path class="line" marker-end="url(#sd1)" d="M225 80V108"/>
+<path class="line" marker-end="url(#sd1)" d="M265 108V82"/>
+<path class="line" marker-end="url(#sd1)" d="M310 50H368"/>
+<path class="line" marker-end="url(#sd1)" d="M500 50H558"/>
+<path class="line" marker-end="url(#sd1)" d="M435 20V8H245V18"/>
+<text class="sub" x="340" y="14">お客様が書くと対応中へ</text>
+</svg>
 
 - メール・受付フォームで来たチケットは「新規」です。担当者がお客様へ返信すると「対応中」になります。担当者が登録したチケットは、はじめから「対応中」です。
 - 返信欄の「送ったあとの状態」で、送るのと一緒に状態を変えられます（例：お客様に質問したら「お客様の返事待ち」）。
@@ -167,7 +185,21 @@ curl -X POST https://あなたの Exment/support/intake/alert \
 ### ログインなしのページについて
 Exment は、安全のため、プラグインの `config.json` からはログインなしのページを作れないようにしています。ヘルプデスクにはアカウントのないお客様の入口が要るので、このプラグインは Exment が起動するときに `/support/...` のページを自分で登録します。Exment の公開フォームと同じ考え方で、URL の秘密が開けるものだけを見せます。
 
+## よくある問題
+| こまったこと | 見るところ |
+| --- | --- |
+| セットアップの画面が開けない・メニューに出ない | 機能の管理で「サポートデスク：担当者の画面」がオンか。自分の役割グループが選ばれているか |
+| メールがチケットにならない | 「設定」の「受信する」がオンか。「IMAP につながるか試す」が通るか。[タスクスケジュール](/ja/additional_task_schedule)が動いているか（受信は 5 分ごと） |
+| メールで来たチケットが「なりすましの疑い」になる | 「設定」の「差出人の確認」と「受信サーバーの名前」を入れたか |
+| `/support` が開けない | 「サポートデスク：お客様の窓口」と、「設定」の「お客様の窓口（ログインなし）」の「使う」が、どちらもオンか |
+| 担当者が受付箱を使えない | 役割グループ「サポートデスク 担当者」に入れたか。チケットのテーブルを「すべて編集」できるか |
+| SLA の期限が思ったよりあとになる | 「営業時間だけで数える」SLA は、営業時間と祝日だけを数えます。「お客様の返事待ち」の間は止まります |
+| お客様のリンクが開けない | 完了から 30 日たっていないか（「設定」の「リンクの期限」）。確認のコードが要るチケットではないか |
+
 ## 関連項目
 - [公式プラグイン](/ja/plugin_official)
 - [プラグイン](/ja/plugin)
 - [README（GitHub）](https://github.com/exceedone/exment-plugins/blob/main/support-desk/README.md)
+
+## 次のページ
+[Groupware](/ja/plugin_groupware)
