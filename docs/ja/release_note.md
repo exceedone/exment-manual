@@ -87,6 +87,16 @@
     - **かんたんインストール（レンタルサーバー）**：Xserver・さくらなどに、ファイルを 1 つ上げてブラウザーで開くだけで入れられます。サーバーの確認、exment.net からのダウンロードと sha256 の確認、公開しないフォルダーへの配置、データベースの案内のあと、Exment のインストール画面に渡します。詳細は[こちら](/ja/install_rental_easy)（[#2345](https://github.com/exceedone/exment/pull/2345)）
     - **API キーと MCP の画面**：ユーザー設定のボタンを「API キー・MCP」にしました。キーを作る画面は「AI（MCP）からつなぐ」「ほかのシステムから API でつなぐ」「読むだけ」から選び、できることをやさしい言葉で選べます。作ったキーは、コピーのボタンと、キーの入った Claude Desktop・Claude Code などの設定とともに 1 回だけ出します（[#2324](https://github.com/exceedone/exment/pull/2324)・[#2329](https://github.com/exceedone/exment/pull/2329)）
     - **ファイル共有**：フォルダーとファイルの詳細に「権限」のボタンを足し、権限の欄（ワークスペースの一番上はメンバー）にすぐ移れます（[#2331](https://github.com/exceedone/exment/pull/2331)）
+    - **インサイト**：ログから、サイトの使われ方を 1 つの画面にまとめます（使った人の数・よく開くテーブル・ファイル・API と MCP・メール・遅い画面など。期間を選べて、CSV でも取れます）。管理者と「監査」の役割グループが見られます。毎晩 `exment:insights` で数えます。「機能の管理」の `insights` で使います（初めは使わない）（[#2336](https://github.com/exceedone/exment/pull/2336)）
+        - 「セキュリティ」の欄：セキュリティチェックの信号、ログインの失敗とロック・はじめての場所からのログイン、管理者とその権限の変更、2 段階認証とパスワード、API キー（期限が長い・どの IP からでも使える・使っていない）と MCP の断った呼び出し、バックアップ（最後の成功・データベースが入っているか）、署名を確かめていないプラグイン、暗号化の鍵の状態。それぞれ直す画面へのリンクつきで、鍵やパスワードは出しません（[#2336](https://github.com/exceedone/exment/pull/2336)）
+        - **自分のインサイト**：一人ひとりが、自分の使い方（よく開くテーブル・ログインの時間・自分の API キーとその注意・ログイン中のブラウザーなど）を見られます。プラグインがカードを足せます（`myInsightsCard`）。「機能の管理」の `my_insights` で使います（初めは使わない）（[#2338](https://github.com/exceedone/exment/pull/2338)）
+    - **住所・会社・インボイスの入力を助ける**：テキストの列に、次の 3 つを付けられます。それぞれ「機能の管理」で使います（初めは使わない）。設定は「住所・法人番号・インボイス」の画面です（[#2366](https://github.com/exceedone/exment/pull/2366)）
+        - **郵便番号から住所**（`postal_lookup`）：7 けたを入れると、選んだ列に都道府県・市区町村・町域を入れます。住所から郵便番号も探せます。日本郵便の郵便番号データをサーバーに取り込んで使い（`php artisan exment:postal-import`、毎月の自動更新もできる）、外には問い合わせません。日本郵便の API も選べます
+        - **法人番号で会社を探す**（`corporate_lookup`）：名前の一部か法人番号で国税庁の法人番号公表サイトを探し、選んだ会社の名前・ふりがな・法人番号・住所を列に入れます（国税庁のアプリケーション ID が要ります）
+        - **インボイスの登録番号を確かめる**（`invoice_check`）：保存のときに、T＋13 けたの番号が今登録されているか（と、名前が合うか）を確かめ、注意を出すか保存を止めます。確かめられないときは保存を止めません
+    - **Chatwork に通知**：通知の送り先に Chatwork のルームを選べます。メンションの相手は、ユーザーの列にある Chatwork のアカウント ID から決めます。API トークンは暗号にして保存します。「機能の管理」の `chatwork_notify` で使います（初めは使わない）（[#2372](https://github.com/exceedone/exment/pull/2372)）
+    - **送れなかったメールとキュー**：送れなかったメールの一覧（絞りこみ）から、1 通ずつかまとめて送り直せます。キューの状態と失敗したジョブ（やりなおし・消す）も見られます。「機能の管理」の `mail_queue` で使います（初めは使わない。システム管理者だけ）（[#2375](https://github.com/exceedone/exment/pull/2375)）
+    - **データのアーカイブ**：大きくなりやすいシステムのテーブル（変更履歴・通知・メールの送信の記録・操作・API・データの閲覧・MCP・ログイン・ブラウザーの記録など）の古い行を圧縮したファイルにし、置いた場所（サーバーか S3）から読み直して確かめてから、データベースから消します。先に件数と大きさを見積もり、画面から元に戻せます（列がなくなっていれば戻しません）。消したアーカイブはゴミ箱に入り、決めた日数のあとに消えます（消す前に知らせ、「消さない（リーガルホールド）」の印があるものは消しません）。どの操作も記録します。「機能の管理」の `data_archive` で使います（初めは使わない）（[#2354](https://github.com/exceedone/exment/pull/2354)）
 1. 機能改善
     - **チューニング・速さ**
         - チューニングの画面に、データの量・変更履歴・削除したデータ・添付ファイル・InnoDB のバッファの項目を足しました（毎晩数えます）。詳細は[こちら](/ja/tuning)（[#2279](https://github.com/exceedone/exment/pull/2279)）
@@ -100,6 +110,11 @@
     - API キーの「最後に使った日時」の書き込みを、まとめて書けます（`EXMENT_API_KEY_TOUCH_SECONDS`。初めは使わない。キャッシュが Redis・Memcached で呼び出しがとても多いとき向け）（[#2209](https://github.com/exceedone/exment/pull/2209)・[#2218](https://github.com/exceedone/exment/pull/2218)）
     - **Web のインストーラー**：インストール（テーブルを作るなど）を何回かに分けて、進み具合を出しながら進めます。nginx などの前で 504 にならず、止まっても同じブラウザーで続きから進みます（[#2320](https://github.com/exceedone/exment/pull/2320)）
     - PHP 8.4 で、引数の書き方の「非推奨」の警告が出ないようにしました（[#2321](https://github.com/exceedone/exment/pull/2321)）
+    - **Web のインストーラー**：データベースのパスワードを、画面にもう出しません（入れた値も、失敗したときも）。`.env` に `EXMENT_SETUP_TOKEN_SHA256` を書くと、インストールが終わるまで、1 回だけのトークンを入れた人しか進めません（[#2371](https://github.com/exceedone/exment/pull/2371)）
+    - リリース前の版（rc など）を使っているときは、システムの画面で「リリース前の版を使っています（最新の正式版：…）」と出し、古い版への更新をすすめません（[#2370](https://github.com/exceedone/exment/pull/2370)）
+    - スマホの幅で、「機能の管理」と通知の一覧を、1 行ずつカードで出します（横にスクロールしません）（[#2370](https://github.com/exceedone/exment/pull/2370)）
+    - サイトの前のファイアウォールやプロキシが答えたとき（JSON のかわりにページが返ったときも）、Exment のエラーではなく、そのことを 1 回だけ知らせます（[#2370](https://github.com/exceedone/exment/pull/2370)）
+    - 新しい版に上げるのにマニュアルの手順が要るときは、そのことを知らせます。バックアップとリストアの前に、mysql のコマンドがあるかを確かめます（[#2353](https://github.com/exceedone/exment/pull/2353)）
 1. 不具合修正
     - グラフの凡例が「undefined」になる・折れ線の凡例が灰色になるのを直しました（[#2227](https://github.com/exceedone/exment/pull/2227)・[#2261](https://github.com/exceedone/exment/pull/2261)）
     - ログインの記録のロックが、ロックしたアカウントのものになるようにしました（[#2236](https://github.com/exceedone/exment/pull/2236)）
@@ -108,6 +123,10 @@
     - チューニングの画面がすすめる nginx の静的ファイルのキャッシュの決まりに `try_files` を足しました。ファイルでないもの（プラグインのファイルなど）は Exment に回します。この決まりを入れたサイトは、書きなおしてください（[#2295](https://github.com/exceedone/exment/pull/2295)）
     - 保存した人が見られないユーザー・組織を、通知の宛先の列に入れたとき、通知が届かなかったのを直しました（[#2334](https://github.com/exceedone/exment/pull/2334)）
     - カンバンの「列ごとの読み込み件数」の説明を、今の動きに合わせました。管理者の「ユーザーの API キー・MCP」の画面に、正しい題名を出します（[#2347](https://github.com/exceedone/exment/pull/2347)）
+    - プラグインを削除しても、ファイルが残ることがあったのを直しました（クラウドのディスクのサイトなど）（[#2370](https://github.com/exceedone/exment/pull/2370)）
+    - ユーザーのメニューの名前が、明るい背景に白い文字で読めないことがあったのを直しました。読めないプラグインのファイルは、ログに 1 回だけ出します（[#2370](https://github.com/exceedone/exment/pull/2370)）
+    - バックアップ・リストア：空のバックアップは使わず、変える前に `local_infile` を確かめます（[#2356](https://github.com/exceedone/exment/pull/2356)）。PDO の TLS のファイルを mysqldump・mysql にも渡します（[#2361](https://github.com/exceedone/exment/pull/2361)・[#2363](https://github.com/exceedone/exment/pull/2363)）。バックアップはテーブルだけを取り、ビューはリストアのあとに作りなおします（[#2368](https://github.com/exceedone/exment/pull/2368)）。テーブルの定義が途中で切れたバックアップでも、テーブルを残します（[#2374](https://github.com/exceedone/exment/pull/2374)）
+    - 「機能の管理」のメンバーの API が、`webapi/user/*`・`webapi/organization/*` まで止めていたのを直しました（[#2377](https://github.com/exceedone/exment/pull/2377)）
 1. セキュリティの強化
     - セキュリティの強化
     - プラグインのメッセージや、エラーのメッセージに入る名前などを、文字として出すようにしました（[#2332](https://github.com/exceedone/exment/pull/2332)・[#2337](https://github.com/exceedone/exment/pull/2337)）
