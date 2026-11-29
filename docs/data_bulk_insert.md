@@ -1,6 +1,13 @@
 # Batch input of large amount of data
 A function that puts a large amount of data prepared as csv files into a custom table at once, with a command on the server (bulk insert; 1000 records or more are possible).  
 Because speed comes first, detailed error checks are not done.
+It is for administrators who can log in to the server.
+
+| When | Use |
+| --- | --- |
+| Up to 5,000 records, with error checks | [Import on the screen](/data_import_export) |
+| More than 5,000 records, with updates or checks | [Import by command](/data_cmd_import_export) |
+| Tens of thousands of new records, as fast as possible | This page (bulk insert) |
 
 The flow is as follows.
 
@@ -76,3 +83,14 @@ php artisan exment:bulkinsert {folder name}
 
 #### Command execution example
 ![Backup screen](img/bulkinsert/cmd1.png)  
+
+## Common problems
+| Problem | Where to look |
+| --- | --- |
+| Characters are broken | Save the file again in UTF-8 (without BOM) |
+| Data with the same id is not updated | This only adds data. Update with the import [on the screen](/data_import_export) or [by command](/data_cmd_import_export) |
+| A column came in empty | Check that the column names in row 1 start with `value.` and match the column names of the custom columns |
+| Select (From Table) or user columns are not filled | Write the id of the referenced data as the value |
+
+## Next
+[Search](/search)

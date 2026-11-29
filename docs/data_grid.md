@@ -1,5 +1,6 @@
 # List of data
-This page explains the screen that shows the data saved in a table as a list.
+This page explains the screen that shows the data saved in a table as a list.  
+It is for everyone who uses data. Filters, switching views and mass update are explained here too.
 
 - The list shows the data you created and the data you have been given permission for.  
 - When the "permission to edit and view all data" is registered for a user or an organization, all data is shown, regardless of the condition above. For details on permissions, see [Roles and authorities](/permission).
@@ -10,7 +11,7 @@ This page explains the screen that shows the data saved in a table as a list.
 Note: the data list also lets you switch the columns shown, pin columns, group rows, edit in place and so on. See [Data list tools](/data_grid_tools) for details.
 
 ##### Auto refresh  
-The rightmost of the five tool icons at the top right. It reloads the list at the interval you choose (Off, 30 seconds, 1 minute, 5 minutes). See [Data list tools](/data_grid_tools) for details.
+One of the tool icons at the top right. It reloads the list at the interval you choose (Off, 30 seconds, 1 minute, 5 minutes). See [Data list tools](/data_grid_tools) for details.
 
 ##### Filter  
 Narrows down the data list now shown. See "filter" below for details.
@@ -84,3 +85,16 @@ When you select rows with the checkbox at the left of each row, the number of se
 
 - Click the choice of what you want to update: a message asks whether the batch update may be run. Click the confirmation button. The columns specified in the [Batch update settings](/mass_update) change to the update values.
 ![Data screen](img/data/data_grid_mass_update2.png)  
+
+## Common problems
+| Problem | Where to look |
+| --- | --- |
+| Data you expect is not shown | Check your permissions (you see only the data you may see), the filter of the view and the filter of the list. [Reset] clears the filter |
+| A column you want to filter by is not offered | Set "Index Enabled" of that column to YES ([custom columns](/column)) |
+| The ▼ menu has no mass update | Make a [mass update setting](/mass_update) first |
+| The view menu has no "Setting" | It is shown only to people with the administrator permission of the table |
+| Searching for part of a word finds nothing | It is a prefix match at first. "Data search method" in the [system settings](/system_setting) can make it a partial match |
+
+## Next
+- [Data list tools](/data_grid_tools)
+- [Search](/search)

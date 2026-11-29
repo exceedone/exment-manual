@@ -1,5 +1,6 @@
 # Data details
 This page explains the screen that shows the contents of one record. It opens when you click the data you want to see in the [list of data](/data_grid).  
+It is for everyone who uses data. Attaching files, writing comments, going back to an older version and sharing with others are done on this screen too.
 
 - The data list shows what is specified in [Display column selection](/view?id=display-column-selection) of the view setting.  
 - The data details show the items of the form that matched, following the priority order of the [Form priority settings](/form?id=form-priority-settings).  
@@ -110,3 +111,15 @@ Note: it can be used only when you have the "Data sharing" permission in the [ro
 ![Data screen](img/data/data_share3.png)  
 
 Note: when the system administrator sets a notification of "data creation, update, sharing and comment" in the [notification setting](/notify), the users the data was shared with can be notified.
+
+## Common problems
+| Problem | Where to look |
+| --- | --- |
+| "Attachments" or "Comments" are not shown | Check "Use Attachment File" and "Use Comment" of the table ([custom tables](/table)) |
+| "History" is not shown | Set "Use Data Revision" of the table to YES ([custom tables](/table)). Changes made before that are not kept |
+| There is no [Share] button | Check that a role group gives you the "data share" permission ([Role groups and permissions](/role_group)) |
+| You cannot delete someone else's comment | You can delete only your own comments |
+| A mention sent no notification | Check that the person has a user code and may see the data |
+
+## Next
+[Data registration](/data_form)

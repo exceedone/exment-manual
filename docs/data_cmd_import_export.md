@@ -1,5 +1,6 @@
 # Data import / export (command)
-This page explains how to import and export the data of a table with commands on the server.
+This page explains how to import and export the data of a table with commands on the server.  
+It is for administrators who can log in to the server. Run the commands in the folder where Exment is installed (the folder with `artisan`).
 
 | What you want to do | Command | Where to look |
 |---|---|---|
@@ -386,3 +387,15 @@ php artisan exment:document-import {folder name}
 ### After the run is complete
 - When the run is finished, the attachments placed in the "storage/app/document-import" folder have been copied to a place the application can download them from.  
 Delete the files placed in the "storage/app/document-import" folder as needed. (Note: they are not deleted automatically.)
+
+## Common problems
+| Problem | Where to look |
+| --- | --- |
+| It stopped halfway and only part was imported | Data is imported 100 records at a time, so the part before the stop is in. Remove that part from the file, or delete it on the screen, and run again |
+| It says there is not enough memory | Split the file, or use [bulk data insert](/data_bulk_insert) |
+| It says the file is not found | Check that the folder is `storage/app/import/(folder name)` (`file-import` and `document-import` for files) and that the command has only the folder name |
+| The order of the import is wrong | Put a number at the head of the file names (for example `01.client.csv`, `02.estimate.csv`) |
+| Files made by the command cannot be opened from the screen | Run the command as the same user as the web server |
+
+## Next
+[Bulk data insert](/data_bulk_insert)

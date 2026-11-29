@@ -1,5 +1,6 @@
 # Data registration
-This page explains the form screen used when creating new data and when editing data.
+This page explains the form screen used when creating new data and when editing data.  
+It is for the people who enter data. Administrators who want to change the shape of the form, see [custom forms](/form).
 
 - The items shown on the form are decided by the settings of the [custom column setting](/column), the custom form and the [related tables](/relation).  
 - When they are not shown as you expect, correct the settings on the pages above.  
@@ -8,7 +9,8 @@ This page explains the form screen used when creating new data and when editing 
 ![Data screen](img/data/data_form1.png)  
 
 ##### [Move to page] button  
-Switches to the screens for changing the settings of the custom table now shown.
+Switches to the screens for changing the settings of the custom table now shown.  
+On the screen it reads "Table Detail Setting". It is shown only to people who may change the table, columns, forms, views and so on.
 
 ##### [List] button
 Switches to the data list screen.  
@@ -61,3 +63,14 @@ Checking one changes the screen opened after the data is saved.
 
 - After saving with "Continue creating" or "Continue editing" checked, "Continue creating" or "Continue editing" is already checked the next time the form is shown.  
 - From v3.9.1, the default value of the checks can be specified. See [Data Submit Redirect](/system_setting?id=data-submit-redirect) for details.
+
+## Common problems
+| Problem | Where to look |
+| --- | --- |
+| An item you want is not on the form | Add that column to the form in the [custom form](/form) |
+| Saving shows a "required" error | Fill in the items marked as required. Which items are required is set in the [custom columns](/column) |
+| The child table part is not shown | Check that the [relation](/relation) is 1:n or n:n, and that the child table is on the form |
+| After saving, you always go to the same screen | Change the check boxes left of the save button (see the redirect after saving, above) |
+
+## Next
+[Deleted data](/deleted_data)
