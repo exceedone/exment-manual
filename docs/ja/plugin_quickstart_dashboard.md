@@ -55,9 +55,9 @@ https://www.famkruithof.net/uuid/uuidgen
 - plugin_typeは、dashboardと記入してください。  
 - routeは、実行するURLのエンドポイントと、そのHTTPメソッド、Controller内のメソッドを一覧で定義します。
     - uri：ページ表示のためのuriです。実際のURLは、「http(s)://(ExmentのURL)/dashboardbox/plugin/(プラグイン管理画面で設定したURL)/(ダッシュボードの項目のID)/(指定したuri)」になります。  
-    - method：HTTPメソッドです。get,post,put,deleteで記入してください。
+    - method：HTTPメソッドです。get,post,put,patch,deleteで記入してください。
     - function：実行するController内のメソッド
-- routeには必ず、uriが空（""）となるものを含めてください。メニューからプラグインのページに画面遷移するときに、このエンドポイントにアクセスします。
+- uriが空（""）のGETを書かないときは、Exmentが自動で足し、関数「body」を呼びます。
 
 > ※URL は、「/admin」が付かない標準の設定（v7.2.1 以降に新しくインストールしたサイト）の場合です。`.env` の `ADMIN_ROUTE_PREFIX` に値がある場合（前の版で入れたサイトは「admin」）は、サイトの URL のあとにその値を足してください（例：`http(s)://(ExmentのURL)/admin/dashboardbox/plugin/(プラグイン管理画面で設定したURL)/(ダッシュボードの項目のID)/(指定したuri)`）。詳しくは[URLに含む「admin」の変更・削除](/ja/additional_prefix)をご覧ください。
 

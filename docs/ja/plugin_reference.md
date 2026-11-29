@@ -1,12 +1,42 @@
 # プラグインリファレンス
 プラグインを開発する方のためのページです。  
-プラグインの種類ごとに、継承するクラスと、そのクラスで使える関数・プロパティをまとめています。
+プラグインの種類ごとに、継承するクラスと、そのクラスで使える関数・プロパティをまとめています。  
+はじめての方は、[開発者ガイド](/ja/developer)と[はじめてのプラグイン](/ja/plugin_first)を先にご覧ください。
 
 - カスタムテーブル・カスタム列・カスタムデータの関数は、[関数リファレンス](/ja/func_reference)をご覧ください。
 - プラグイン(CRUDページ)のくわしい説明は、[プラグインリファレンス(CRUDページ)](/ja/plugin_reference_crud)をご覧ください。
 - 管理画面ライブラリのクラスは、Exment v7.0.0以降の名前空間(「ExmentAdminCore\Admin」)で書いています。v6.x以前をお使いの場合は、「Encore\Admin」に読み替えてください。くわしくは[更新手順 v7.0.0](/ja/update/v7_0_0)をご覧ください。
 
 
+
+## config.json の項目
+プラグインの zip に入れる `config.json` の項目です。アップロードのとき、Exment がこの内容を読みます。
+
+| 項目 | 必須 | 使う種類 | 説明 |
+| ---- | ---- | ---- | ---- |
+| plugin_name | ○ | すべて | プラグインの名前。英字・数字・`_` で書きます（`-` や空白は使えません）。namespace は `App\Plugins\(この名前のパスカルケース)` になります |
+| plugin_view_name | ○ | すべて | 画面に出す名前 |
+| uuid | ○ | すべて | プラグインを見分ける ID（36 文字）。`plugin_name` と `uuid` が同じなら、アップロードは上書きになります |
+| plugin_type | | すべて | 種類。`page`・`dashboard`・`view`・`crud`・`button`・`event`・`validator`・`batch`・`api`・`import`・`export`・`document`・`script`・`style`・`trigger` のどれか。カンマ区切りでいくつも書けます |
+| description・author・version | | すべて | 説明・作った人・版。一覧に出ます |
+| route | | page・dashboard・api・view | URL と関数の組み合わせの一覧。`uri`・`method`（`get`・`post`・`put`・`patch`・`delete`）・`function` を書きます。`uri` が空の GET を書かないときは、自動で足されます（呼ぶ関数は page・api は `index`、dashboard は `body`、view は `grid`） |
+| uri | | page・api・crud | URL のプラグインの部分。書かないときは、`plugin_name` のスネークケース。あとから画面で変えられます |
+| target_tables | | button・event・validator・import・export・document・view・trigger | 対象のテーブル名（カンマ区切り） |
+| event_triggers | | button・event・trigger | 動くとき。ボタン：`grid_menubutton`・`calendar_menubutton`・`form_menubutton_show`・`form_menubutton_create`・`form_menubutton_edit`。イベント：`loading`・`loaded`・`saving`・`saved`・`deleted`・`workflow_action_executing`・`workflow_action_executed`・`notify_executing`・`notify_executed` |
+| label・icon・button_class | | button・document・export など | ボタンの文字・アイコン・クラス |
+| export_description | | export | エクスポートの画面の説明 |
+| batch_hour・batch_cron | | batch | 毎日動く時刻（0〜23）か、cron の書き方 |
+| command_only | | batch | `true` のときは、決まった時間には動かさず、コマンドだけで動かします |
+| cdns | | script・style | CDN から読むファイルの URL（配列） |
+| all_user_enabled | | page・api・button など | `true` のときは、すべてのユーザーが使えます |
+| requirement | | すべて | 必要なライブラリのチェック。[くわしく](/ja/plugin_quickstart#インストール時に必須ライブラリチェックを行う) |
+| templates | | すべて | `true` のときは、`templates` フォルダーのテンプレートも入れます。[くわしく](/ja/plugin_quickstart#インストール時にテンプレートをインストールする) |
+
+- target_tables・event_triggers・label・icon・batch_hour などは、アップロードのあとの初めの値です。画面で変えられます。
+- 上書きのアップロードでは、有効・無効と、プラグイン独自の設定（`setCustomOptionForm`）は変わりません。config.json に書いた項目は、config.json の値に戻ります。
+- PHP のファイルは、どれも namespace を `App\Plugins\(名前)`（サブフォルダーでは、そのあとにフォルダー名）にします。`resources`・`database`・`templates` のフォルダーと Blade のファイルは、チェックしません。
+- `resources/views` の Blade は `exment_(plugin_name のスネークケース)::` で、`resources/lang` の言語ファイルも同じ名前で読めます。
+- `database/migrations` に Laravel のマイグレーションを入れると、アップロードのときに動きます。ふつうは[カスタムテーブル](/ja/table)（テンプレート）で足ります。
 
 ## PluginBase / プラグイン共通クラス
 

@@ -1,12 +1,42 @@
 # Plug-in reference
 This page is for people who develop plugins.  
-For each type of plugin, it lists the class to inherit and the functions and properties you can use in that class.
+For each type of plugin, it lists the class to inherit and the functions and properties you can use in that class.  
+If you are new, read the [Developer guide](/developer) and [Your first plugin](/plugin_first) first.
 
 - For the functions of custom tables, custom columns and custom data, see the [function reference](/func_reference).
 - For a detailed description of the plugin (CRUD page), see the [Plugin reference (CRUD page)](/plugin_reference_crud).
 - The classes of the admin library are written with the namespace of Exment v7.0.0 or later ("ExmentAdminCore\Admin"). If you are using v6.x or lower, read them as "Encore\Admin". See [Update procedure v7.0.0](/update/v7_0_0) for details.
 
 
+
+## config.json fields
+The fields of the `config.json` in the plugin zip. Exment reads them when the plugin is uploaded.
+
+| Field | Required | Types | Description |
+| ---- | ---- | ---- | ---- |
+| plugin_name | Yes | all | The name of the plugin. Letters, digits and `_` (no `-` or spaces). The namespace is `App\Plugins\(this name in Pascal case)` |
+| plugin_view_name | Yes | all | The name shown on screens |
+| uuid | Yes | all | The ID of the plugin (36 characters). When `plugin_name` and `uuid` are the same, an upload replaces the plugin |
+| plugin_type | | all | The type: one of `page`, `dashboard`, `view`, `crud`, `button`, `event`, `validator`, `batch`, `api`, `import`, `export`, `document`, `script`, `style`, `trigger`. Several can be written, separated by commas |
+| description, author, version | | all | Description, author and version, shown in the list |
+| route | | page, dashboard, api, view | The list of URLs and functions. Write `uri`, `method` (`get`, `post`, `put`, `patch`, `delete`) and `function`. When there is no GET with an empty `uri`, it is added (calling `index` for page and api, `body` for dashboard, `grid` for view) |
+| uri | | page, api, crud | The plugin's part of the URL. When it is left out, `plugin_name` in snake case. It can be changed on the screen later |
+| target_tables | | button, event, validator, import, export, document, view, trigger | The names of the target tables (comma-separated) |
+| event_triggers | | button, event, trigger | When it runs. Button: `grid_menubutton`, `calendar_menubutton`, `form_menubutton_show`, `form_menubutton_create`, `form_menubutton_edit`. Event: `loading`, `loaded`, `saving`, `saved`, `deleted`, `workflow_action_executing`, `workflow_action_executed`, `notify_executing`, `notify_executed` |
+| label, icon, button_class | | button, document, export, etc. | The text, icon and class of the button |
+| export_description | | export | The description on the export screen |
+| batch_hour, batch_cron | | batch | The hour to run every day (0 to 23), or a cron expression |
+| command_only | | batch | When `true`, it does not run on a schedule, only from the command |
+| cdns | | script, style | URLs of files loaded from a CDN (an array) |
+| all_user_enabled | | page, api, button, etc. | When `true`, all users can use it |
+| requirement | | all | A check of required libraries. [Details](/plugin_quickstart#check-the-required-libraries-at-installation) |
+| templates | | all | When `true`, the templates in the `templates` folder are installed too. [Details](/plugin_quickstart#install-a-template-at-installation) |
+
+- target_tables, event_triggers, label, icon, batch_hour and others are the first values after the upload. They can be changed on the screen.
+- When an upload replaces a plugin, the active setting and the plugin's own settings (`setCustomOptionForm`) are kept. The fields written in config.json go back to the values of config.json.
+- Every PHP file has the namespace `App\Plugins\(name)` (in a subfolder, the folder name follows). The folders `resources`, `database` and `templates`, and Blade files, are not checked.
+- The Blade files in `resources/views` are read with `exment_(plugin_name in snake case)::`, and the language files in `resources/lang` with the same name.
+- Laravel migrations in `database/migrations` run when the plugin is uploaded. Usually [custom tables](/table) (in a template) are enough.
 
 ## PluginBase / Plugin common class
 

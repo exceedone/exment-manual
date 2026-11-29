@@ -58,3 +58,14 @@
 .vp-doc img.zoomable:hover { border-color: var(--vp-c-brand-1); box-shadow: var(--vp-shadow-2); }
 .medium-zoom-overlay { z-index: 100; }
 .medium-zoom-image--opened { z-index: 101; border: none; border-radius: 0; box-shadow: var(--vp-shadow-4); }
+
+/* the diagrams of the developer pages (inline SVG): boxes and arrows in the colors of the theme */
+.vp-doc svg.flow { display: block; width: 100%; max-width: 760px; height: auto; margin: 16px auto; }
+.vp-doc svg.flow .box { fill: var(--vp-c-bg-soft); stroke: var(--vp-c-divider); stroke-width: 1.5; }
+.vp-doc svg.flow .box.main { stroke: var(--vp-c-brand-1); stroke-width: 2; }
+.vp-doc svg.flow .box.group { fill: none; stroke: var(--vp-c-text-3); stroke-dasharray: 6 4; }
+.vp-doc svg.flow text { fill: var(--vp-c-text-1); font-family: var(--vp-font-family-base); font-size: 15px; text-anchor: middle; dominant-baseline: middle; }
+.vp-doc svg.flow text.sub { fill: var(--vp-c-text-2); font-size: 12px; }
+.vp-doc svg.flow text.left { text-anchor: start; }
+.vp-doc svg.flow .line { fill: none; stroke: var(--vp-c-text-2); stroke-width: 1.5; }
+.vp-doc svg.flow .head { fill: var(--vp-c-text-2); }

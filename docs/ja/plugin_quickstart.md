@@ -2,6 +2,7 @@
 ## はじめに
 プラグインを開発する方のためのページです。プラグインの種類ごとの作り方へのリンクと、どの種類にも共通する決まり・特別な設定をまとめています。  
 プラグインの機能と、アップロードなどの管理方法は、[プラグイン](/ja/plugin.md)をご参照ください。  
+はじめて作る方は、先に[開発者ガイド](/ja/developer)と[はじめてのプラグイン（10 分）](/ja/plugin_first)をご覧ください。config.json の項目の一覧は、[プラグインリファレンス](/ja/plugin_reference#config-json-の項目)にあります。  
 
 基本の流れは、次のとおりです（くわしくは、種類ごとのページをご覧ください）。
 
@@ -38,7 +39,8 @@ v6.x以前をご利用の場合は、「Encore\Admin」に読み替えてくだ�
 - namespaceは、 **App\Plugins\\(プラグイン名のパスカルケース)** としてください。
     - 例：プラグイン名：testplugin　→ App\Plugins\\Testplugin
     - 例：プラグイン名：customer_list　→ App\Plugins\\CustomerList
-    - 例：プラグイン名：get-user　→ App\Plugins\\GetUser
+- プラグイン名には、英字・数字・`_` を使ってください。`-` や空白は、PHP の namespace に使えないので使えません。
+- サブフォルダーの PHP ファイルは、namespace のあとにフォルダー名を足します（例：`Services` フォルダー → `App\Plugins\CustomerList\Services`）。ちがうと、アップロードのときにエラーになります。`resources`・`database`・`templates` のフォルダーと、Blade のファイルはチェックしません。
 
 
 ## その他、特別な設定方法
