@@ -1,30 +1,32 @@
 # Workflow execution
 The steps for a user to execute the actions of a workflow (apply, approve and so on).  
-The administrator must do the [workflow settings](/workflow_setting) beforehand.
+It is for the people who apply and approve. The administrator must do the [workflow settings](/workflow_setting) beforehand.
+
+## Where to run it
+| When | Use |
+| --- | --- |
+| Apply for or approve one record | The detail page of the data (the steps below) |
+| Find all the data where it is your turn | [Pending tasks](/workflow_task) |
+| Run the same action on many records at once | [Run workflow](/data_grid_tools#run-workflow) in the data list |
 
 ## Workflow implementation
 1. When you open data, the current status and the working users / organizations who take the next action are displayed.
 ![Workflow screen](img/workflow/workflow_data2.png)  
 
 
-2. When the login user has permission to take the next action, action buttons are displayed at the top right of the page.  
+2. When the login user has permission to take the next action, action buttons (for example [Apply], [Approve]) are displayed at the top right of the page.  
 ![Workflow screen](img/workflow/workflow_data1.png)  
 
 
 3. Click a button. The confirmation dialog for executing the action is displayed.  
 ![Workflow screen](img/workflow/workflow_data3.png)  
 
-   - <span class="heading_smaller_than_h5">Action Name</span>  
-   The name of the action executed this time is shown.  
-
-   - <span class="heading_smaller_than_h5">Status</span>  
-   The statuses before and after executing this action are shown.  
-
-   - <span class="heading_smaller_than_h5">Next Work User</span>  
-   The working users / organizations after this action is executed are shown.  
-
-   - <span class="heading_smaller_than_h5">Comment</span>  
-   Enter a comment for executing the action.  
+   | Item | What it is |
+   | --- | --- |
+   | Action Name | The name of the action you execute now |
+   | Status | The status before and after this action (for example Not applied → Applying) |
+   | Next Work User | The users or organizations who take the next action. When the action is set to "Selected by the user who executed the previous action", you choose them here |
+   | Comment | The comment of the action. Depending on the setting it is required, optional or not shown |
 
 4. When the contents are fine, click [Submit]. The action is executed.
 
@@ -35,6 +37,15 @@ Note: depending on the workflow settings, a key mark is shown on the "current st
 
 Note: from v7.1.0, you can also execute the action of several data checked in the data list at once. For details, see [Data list tools](/data_grid_tools?id=run-workflow).
 
+### Example: apply for an expense and get it approved
+This goes through the workflow of the example in [Workflow settings](/workflow_setting#example-an-expense-request-workflow).
+
+1. The applicant adds a record to "Expense request" and saves it. The status is "Not applied".
+2. On the detail page, press [Apply] at the top right, write a comment and press [Submit]. The status becomes "Applying" and the data can no longer be edited.
+3. People in Accounting see a number on the pending task icon (and get a notification, if one is set).
+4. Someone in Accounting opens the data, presses [Approve] and [Submit]. The status becomes "Completed".
+5. To ask for changes, they press [Send back] instead of [Approve]. The status goes back to "Not applied" and the applicant can edit it again.
+
 ## Checking your pending tasks
 The data on which you need to execute an action can be checked across all tables, from the pending task icon at the top right of the page or on the pending task list screen.  
 See [Pending tasks](/workflow_task) for details.
@@ -42,7 +53,8 @@ See [Pending tasks](/workflow_task) for details.
 ## Resetting the workflow of data
 
 The workflow of data in progress can be reset. Do this when the workflow can no longer proceed for some reason.  
-The reset is done by a command. Run the following command in the root directory of the project.
+A reset deletes the workflow record of that data (including the history of its actions) and puts it back to the start status. It cannot be undone.  
+The reset is done by a command on the server. Run the following command in the root directory of the project. The table name is the "Table Name (alphanumeric)", and the ID is the ID of the data.
 
 ~~~
 php artisan exment:workflow-clear (table name) (ID)
@@ -53,3 +65,16 @@ php artisan exment:workflow-clear estimate 6
 # Example: reset the workflow progress of the data with table name "syusseki" and ID "600"
 php artisan exment:workflow-clear syusseki 600
 ~~~
+
+## Common problems
+| Problem | Where to look |
+| --- | --- |
+| No action button is shown | Are you a work user of the current status ("Current work users" on the detail page)? For a Table Only workflow, does the data match the condition of the action? |
+| "This action cannot be performed. Another user may have executed the workflow." | Someone did it first. Open the page again and check the current status |
+| You approved, but the status did not change | The action needs two or more people ("Condition to advance to next status"). The status changes when enough people have done it |
+| You cannot edit the data | The current status has "Cannot Edit Data" (key mark). Ask for it to be sent back, or ask the administrator |
+| "The following working user does not exist" | Ask the administrator to check the work users of the action |
+
+## Next
+- [Pending tasks](/workflow_task)
+- [Workflow settings](/workflow_setting)

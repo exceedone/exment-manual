@@ -1,5 +1,5 @@
 # Workflow setting example
-Examples of workflow settings. Choose the example closest to the flow you want to make, and enter it as shown.  
+Examples of workflow settings, for the system administrators who build workflows. Choose the example closest to the flow you want to make, and enter it as shown.  
 For the meaning of each item, see [Workflow settings](/workflow_setting).
 
 | The flow you want to make | Example |
@@ -13,7 +13,7 @@ For the meaning of each item, see [Workflow settings](/workflow_setting).
 
 
 
-<h2 id="example1"><a href="#/workflow_example?id=example1" data-id="example1" class="anchor"><span>Apply → Approve / Reject</span></a></h2>
+## Apply → Approve / Reject {#example1}
 
 How to set a simple flow where data is applied for, and approved or rejected.
 
@@ -21,6 +21,17 @@ How to set a simple flow where data is applied for, and approved or rejected.
 - A user applies to the administration department
 - The administration department approves the application, or rejects it
 - Approved data cannot be modified afterwards
+
+<svg class="flow" viewBox="0 0 760 210" role="img" aria-label="The flow of Apply → Approve / Reject">
+<title>From Not done, "Apply" leads to Applying; from Applying, "Approve" leads to Completed and "Reject" returns to Not done</title>
+<defs><marker id="we1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="head" d="M0 0L10 5L0 10z"/></marker></defs>
+<rect class="box" x="20" y="50" width="160" height="70" rx="8"/><text x="100" y="74">Not done</text><text class="sub" x="100" y="98">start status</text>
+<rect class="box" x="300" y="50" width="160" height="70" rx="8"/><text x="380" y="74">Applying</text><text class="sub" x="380" y="98">cannot be edited</text>
+<rect class="box main" x="580" y="50" width="160" height="70" rx="8"/><text x="660" y="74">Completed</text><text class="sub" x="660" y="98">cannot be edited</text>
+<path class="line" marker-end="url(#we1)" d="M180 85H298"/><text x="240" y="70">Apply</text><text class="sub" x="240" y="102">created user</text>
+<path class="line" marker-end="url(#we1)" d="M460 85H578"/><text x="520" y="70">Approve</text><text class="sub" x="520" y="102">2 of the group</text>
+<path class="line" style="stroke-dasharray:6 4" marker-end="url(#we1)" d="M380 120V165H100V122"/><text x="240" y="182">Reject</text><text class="sub" x="240" y="200">Administration group, special action</text>
+</svg>
 
 
 ### Step1. Status setting
@@ -60,7 +71,7 @@ Action Name: "Approve"
 Before Status: "Applying"  
 Action Setting > After Status: "Completed"  
 Executable user : "Administration group" (create the organization "Administration group" beforehand)  
-Option Setting > Condition to advance to next status : "2 or more people execute"  
+Option Setting > Condition to advance to next status : "2 or more people execute" (it is completed when two people of the group approve; if one is enough, choose "1 or more people execute")  
 Option Setting > Comment : "Nullable"  
 Option Setting > Special action : not checked  
 
@@ -84,7 +95,7 @@ Option Setting > Special action : checked
 
 
 
-<h2 id="example2"><a href="#/workflow_example?id=example2" data-id="example2" class="anchor"><span>Apply → General manager approval or section manager approval / Reject</span></a></h2>
+## Apply → General manager approval or section manager approval / Reject {#example2}
 
 How to set a flow where the action and the person in charge are divided by the amount of the applied data.
 
@@ -186,7 +197,7 @@ Option Setting > Special action : checked
 
 
 
-<h2 id="example4"><a href="#/workflow_example?id=example4" data-id="example4" class="anchor"><span>Not applied → Check 1 → Check 2 → Completed (obtained from the first execution user information)</span></a></h2>
+## Not applied → Check 1 → Check 2 → Completed (obtained from the first execution user information) {#example4}
 
 How to set the flow "Not applied → Check 1 → Check 2 → Completed". The executable users of the actions are "obtained from the information of the first execution user".
 
@@ -288,7 +299,7 @@ Option Setting > Special action : not checked
 
 
 
-<h2 id="example5"><a href="#/workflow_example?id=example5" data-id="example5" class="anchor"><span>Not applied → Check 1 → Check 2 → Completed (obtained from execution user information)</span></a></h2>
+## Not applied → Check 1 → Check 2 → Completed (obtained from execution user information) {#example5}
 
 How to set the flow "Not applied → Check 1 → Check 2 → Completed". The executable users of the actions are "Obtained from execution user information".
 
@@ -394,7 +405,7 @@ Option Setting > Special action : not checked
 
 
 
-<h2 id="example3"><a href="#/workflow_example?id=example3" data-id="example3" class="anchor"><span>Lock data</span></a></h2>
+## Lock data {#example3}
 
 How to set a flow for locking specific data (so that it cannot be edited or deleted).
 
@@ -439,3 +450,16 @@ Executable user : "Created User"
 Option Setting > Condition to advance to next status : "1 or more people execute"  
 Option Setting > Comment : "Nullable"  
 Option Setting > Special action : checked  
+
+
+## Common problems
+| Problem | Where to look |
+| --- | --- |
+| You entered it as in the example, but the organization is not offered as a work user | Does that organization have rights to see the table ([role groups](/role_group))? |
+| Columns such as "Superior 1" are not offered as work users | In the "User" table, is that column set to "Index Enabled" YES? |
+| In the example that divides by amount, neither action is shown | Does the amount match one of the conditions? Check the border of "or more" and "less than" |
+| The people who reject or send back get no notification | The work users of a "special action" are not counted as work users and get no notification |
+
+## Next
+- [Workflow settings](/workflow_setting) (the meaning of the items)
+- [Workflow execution](/workflow_execution)

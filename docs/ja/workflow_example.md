@@ -1,5 +1,5 @@
 # ワークフロー設定例
-ワークフローの設定例です。作りたい流れに近い例を選んで、そのとおりに入力してください。  
+ワークフローを作るシステム管理者のための、設定の見本です。作りたい流れに近い例を選んで、そのとおりに入力してください。  
 それぞれの項目の意味は、[ワークフロー設定](/ja/workflow_setting)をご覧ください。
 
 | 作りたい流れ | 例 |
@@ -13,7 +13,7 @@
 
 
 
-<h2 id="example1"><a href="#/ja/workflow_example?id=example1" data-id="example1" class="anchor"><span>申請 → 承認・却下</span></a></h2>
+## 申請 → 承認・却下 {#example1}
 
 データを申請して、承認・却下する、シンプルなフローの設定方法です。  
 
@@ -21,6 +21,17 @@
 - ユーザーは、管理部に申請する
 - 管理部は、申請を承認する。もしくは却下する
 - 承認されたデータは、以降修正することはできない
+
+<svg class="flow" viewBox="0 0 760 210" role="img" aria-label="申請 → 承認・却下のフロー">
+<title>未実施から「申請」で申請中へ、申請中から「承認」で完了へ進む。申請中から「却下」で未実施に戻る</title>
+<defs><marker id="we1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="head" d="M0 0L10 5L0 10z"/></marker></defs>
+<rect class="box" x="20" y="50" width="160" height="70" rx="8"/><text x="100" y="74">未実施</text><text class="sub" x="100" y="98">開始ステータス</text>
+<rect class="box" x="300" y="50" width="160" height="70" rx="8"/><text x="380" y="74">申請中</text><text class="sub" x="380" y="98">編集不可</text>
+<rect class="box main" x="580" y="50" width="160" height="70" rx="8"/><text x="660" y="74">完了</text><text class="sub" x="660" y="98">編集不可</text>
+<path class="line" marker-end="url(#we1)" d="M180 85H298"/><text x="240" y="70">申請</text><text class="sub" x="240" y="102">作成ユーザー</text>
+<path class="line" marker-end="url(#we1)" d="M460 85H578"/><text x="520" y="70">承認</text><text class="sub" x="520" y="102">管理グループ 2 人</text>
+<path class="line" style="stroke-dasharray:6 4" marker-end="url(#we1)" d="M380 120V165H100V122"/><text x="240" y="182">却下</text><text class="sub" x="240" y="200">管理グループ・特殊なアクション</text>
+</svg>
 
 
 ### Step1.ステータス設定
@@ -60,7 +71,7 @@
 実行前ステータス：「申請中」  
 アクション設定 > 実行後ステータス：「完了」  
 実行可能ユーザー : 「管理グループ」※あらかじめ、組織「管理グループ」を作成してください  
-オプション設定 > 次のステータスへ進む条件 : 「2人以上実行」  
+オプション設定 > 次のステータスへ進む条件 : 「2人以上実行」（管理グループの 2 人が承認すると完了になります。1 人でよいときは「1人以上実行」にします）  
 オプション設定 > コメント : 「任意」  
 オプション設定 > 特殊なアクション : チェックなし  
 
@@ -84,7 +95,7 @@
 
 
 
-<h2 id="example2"><a href="#/ja/workflow_example?id=example2" data-id="example2" class="anchor"><span>申請 → 部長承認or課長承認・却下</span></a></h2>
+## 申請 → 部長承認or課長承認・却下 {#example2}
 
 申請したデータの金額によって、アクションと担当者を分けるときの設定方法です。    
 
@@ -186,7 +197,7 @@
 
 
 
-<h2 id="example4"><a href="#/ja/workflow_example?id=example4" data-id="example4" class="anchor"><span>未申請 → 確認1 → 確認2 → 完了(最初の実行ユーザー情報から取得)</span></a></h2>
+## 未申請 → 確認1 → 確認2 → 完了(最初の実行ユーザー情報から取得) {#example4}
 
 「未申請 → 確認1 → 確認2 → 完了」のフローの設定方法です。アクションの実行可能ユーザーは、「最初の実行ユーザー情報から取得」とします。   
 
@@ -288,7 +299,7 @@
 
 
 
-<h2 id="example5"><a href="#/ja/workflow_example?id=example5" data-id="example5" class="anchor"><span>未申請 → 確認1 → 確認2 → 完了(実行ユーザー情報から取得)</span></a></h2>
+## 未申請 → 確認1 → 確認2 → 完了(実行ユーザー情報から取得) {#example5}
 
 「未申請 → 確認1 → 確認2 → 完了」のフローの設定方法です。アクションの実行可能ユーザーは、「実行ユーザー情報から取得」とします。   
 
@@ -394,7 +405,7 @@
 
 
 
-<h2 id="example3"><a href="#/ja/workflow_example?id=example3" data-id="example3" class="anchor"><span>データのロック</span></a></h2>
+## データのロック {#example3}
 
 特定のデータをロック(編集・削除不可)したいときの設定方法です。  
 
@@ -440,3 +451,16 @@
 オプション設定 > コメント : 「任意」  
 オプション設定 > 特殊なアクション : チェックあり  
 
+
+
+## よくある問題
+| こまったこと | 見るところ |
+| --- | --- |
+| 例のとおりに入れたのに、実行可能ユーザーに組織が出ない | その組織に、テーブルを見る権限があるか（[役割グループ](/ja/role_group)） |
+| 「上長1」などの列が、実行可能ユーザーの候補に出ない | 「ユーザー」テーブルのその列で、「検索インデックス」を YES にしたか |
+| 金額で分ける例で、どちらのアクションも出ない | 金額が条件のどちらにも合っていないか。条件の「以上」「未満」の境目を確かめてください |
+| 却下・差し戻しの人に、通知が届かない | 「特殊なアクション」にチェックした実行可能ユーザーは、作業ユーザーに入らず、通知も届きません |
+
+## 次のページ
+- [ワークフロー設定](/ja/workflow_setting)（項目の意味）
+- [ワークフロー実施](/ja/workflow_execution)
