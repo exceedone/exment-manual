@@ -1,6 +1,9 @@
 # Organization
 This page explains how to register and manage "organizations", such as the departments and sections of a company, in Exment.  
-When organizations are registered, you can set permissions, forms, workflows and data sharing for each organization.
+When organizations are registered, you can set permissions, forms, workflows and data sharing for each organization.  
+This page is for system administrators and for those who manage users and organizations.
+
+> To use organizations, "Use Organization Management" must be YES in the [system setting](/system_setting).
 
 > Before you set up organizations, we recommend reading [Overview of roles and permissions in Exment](/permission).
 
@@ -11,6 +14,7 @@ This page has the following contents.
 | Register, edit or delete an organization | Organization management |
 | Where the registered organizations are used | Where the organization is used |
 | How far parent and child organizations are included | About organization hierarchy |
+| Share new data automatically with the organization of the person who made it | (For advanced users) Automatic sharing when saving data |
 
 ## Organization management
 How to register, edit and delete organizations.
@@ -30,9 +34,12 @@ Note: when you set "EXMENT_SHOW_ORGANIZATION_TREE=true" in the [config](/config?
 ![Organization management screen](img/organization/organization3.png)
 
 ### Add new organization
-1. On the "Organization" list screen, click the [New] button at the top right of the page.
-2. The new addition screen is displayed. Enter the necessary information.  
-Note: for the item "Parent organization", select the parent of that organization.
+1. On the "Organization" list screen, click the [New] button at the top right.
+2. Enter the organization code, the organization name and so on.  
+In "Parent organization", choose the organization one level above. Leave it empty for the top organization (the company and so on).
+3. Click [Submit].
+
+Making them from the top down makes it easy to choose the parent. Users are put into organizations with "Affiliation settings" on the edit screen of each [user](/user).
 
 ![Organization screen](img/organization/organization4.png)
 
@@ -126,8 +133,9 @@ In the example, the "Sales Manager", who belongs to the Sales Department, the "P
 
 <h4 id="kaisou_syurui">(Advanced) Setting the hierarchy type</h4>
 
-How far the hierarchy is included is set in "System Setting" > "Organization Setting".
+How far the hierarchy is included is set under "Organization Setting" in [Detail Setting] of the system setting: "Organization Tree Setting(Role Group)" for role groups, and "Organization Tree Setting(Data)" for data sharing.
 
+- Parent and child organizations are followed up to 4 levels by default (change it with `EXMENT_ORGANIZATION_DEEPS` in `.env`).
 - The hierarchy can be set only for "Role group" and "Sharing custom data".
 - For "Form Display Condition Setting" and "Workflow", only the organization to which the user belongs is the target.
 
@@ -153,7 +161,7 @@ When custom data is newly created, sharing settings are added to the created dat
 
 - By default, the sharing setting is added only for the "login user".
 - When you change the setting, the sharing setting is also added for the organization to which the login user belongs.
-- This is set in "System Setting" > "Organization Setting".
+- This is set with "Data Share Setting" under "Organization Setting" in [Detail Setting] of the system setting.
 
 ![Automatic sharing settings for custom data](img/organization/custom_table_organization1.png)
 
@@ -171,3 +179,32 @@ When custom data is newly created, it is shared with the login user and **the or
 → As a result, the user "Sales Department 1 User B", who belongs to the organization "Sales Department 1", can also access it.
 
 ![Organization hierarchy](img/organization/organization20.png)
+
+
+##### (3) Login user and your organization (view only)
+When custom data is newly created, the login user gets the edit right, and **the organization the user belongs to** gets the view right only.  
+- **Example**: when "Sales Department 1 User A" creates new data, the others in "Sales Department 1" can see it but cannot change it.
+
+## Example: make the organizations of a company
+A company "Company A" with "Sales" under it, and "Sales Department 1" and "Sales Department 2" under Sales.
+
+1. With [New], make "Company A" (leave the parent empty).
+2. With [New], make "Sales" and choose "Company A" as the parent.
+3. With [New], make "Sales Department 1" and "Sales Department 2" and choose "Sales" as the parent.
+4. Put each user into an organization with "Affiliation settings" on the edit screen of the [user](/user).
+5. To let the data made in Sales Department 1 be seen by everyone in Sales Department 1 and also by the people in Sales above it, choose under "Organization Setting" in [Detail Setting] of the system setting:
+   - "Data Share Setting": "Login user and your organization" (new data is shared with "Sales Department 1" automatically)
+   - "Organization Tree Setting(Data)": "Include parent hierarchy of your organization" (the people in "Sales" and "Company A", the parents of "Sales Department 1", can see it too)
+
+## Common problems
+| Problem | Where to look |
+| --- | --- |
+| "Organization" is not in the menu | Is "Use Organization Management" YES in the system setting? |
+| The list does not show the hierarchy | `EXMENT_SHOW_ORGANIZATION_TREE=true` in `.env` ([configuration values](/config)) |
+| Data was shared with an organization, but people in its child organizations cannot see it | "Organization Tree Setting(Data)" |
+| An organization is in a role group, but people in its child organizations cannot use it | "Organization Tree Setting(Role Group)" |
+| People of child organizations are not covered in forms or workflows | Form switching and workflows cover only the organization the user belongs to |
+| Organizations and users of other companies can be seen | [Settings for external portal sites](/multiuser) |
+
+## Next
+[Role group / Authority setting](/role_group)

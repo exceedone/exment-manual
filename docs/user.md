@@ -1,5 +1,8 @@
 # User / Login user
-This page explains the screens that manage users and login users.
+How to add the people who use Exment and let them log in.  
+This page is for system administrators and for those who manage users.
+
+Adding a "user" alone does not let the person log in. Give the login right and a password, and the user becomes a "login user".
 
 | What you want to do | Where to look |
 |---|---|
@@ -7,6 +10,7 @@ This page explains the screens that manage users and login users.
 | Let a user log in, decide the password | "Login user management" |
 | Set the login for many users at once | "Bulk import of login user information" |
 | Let users see and change their own information | "Viewing and editing personal information by the login user" |
+| Set the language and time zone of a user | [Language and time zone of each user](/user_locale) |
 
 ## Name definition
 ### User
@@ -27,6 +31,7 @@ The flow until a person can log in to Exment is as in the figure above.
 The registered user can now log in to Exment.  
 
 > When the password is entered wrongly a set number of times at login, that user cannot log in for a while.  
+> By default, after 5 wrong tries the user cannot log in for 60 minutes. Change the count and the time with `EXMENT_MAX_ATTEMPTS` and `EXMENT_DECAY_MINUTES` in `.env` (`EXMENT_THROTTLE=false` turns the limit off).
 
 ![User screen](img/user/user_restriction.png)
 
@@ -44,9 +49,11 @@ The list of the users now registered in the system is shown.
 > Note: the URL is for the default setting without "/admin" (a site newly installed with v7.2.1 or later). If `ADMIN_ROUTE_PREFIX` in `.env` has a value (a site installed with an earlier version has "admin"), add that value after the URL of the site (e.g. `http(s)://(Exment URL)/admin/data/user`). For details, see [Change / delete "admin" included in URL](/additional_prefix).
 
 ### Add new user
-- On the "User" list screen, click the [New] button at the top right of the page.
+1. On the "User" list screen, click the [New] button at the top right.
+2. Enter "User Code", "User Name" and "Email". These three are required.
+3. If needed, fill in the affiliation, role group and login settings below, and click [Submit].
 
-- The screen for adding a new user is shown. Enter the necessary items.
+> A person who is not a system administrator needs "Edit data" for "User" under "Master permission setting" of a role group to add or change users ([Role group / Authority setting](/role_group)).
 ![User screen](img/user/user_new1.png)
 
 
@@ -76,6 +83,7 @@ To delete a user, click the [Delete] link of that row.
 ## Login user management
 Manage the login users, for the users made on the screen above.  
 You can add a password, reissue a password, remove the login permission, and so on.  
+A person who is not a system administrator needs the "Manage login user" right of a role group to use this screen.
 
 ### Screen display
 Click "Login user" in the left menu.  
@@ -110,6 +118,10 @@ Enter the password of the login user.
 Shown when "Auto-Create Password" is NO.  
 When this item is YES, an e-mail with the password is sent to the e-mail address of that user.  
 **Note: the [mail setting](/system_setting?id=system-mail-settings) is needed to use this function.**
+
+#### Reset Password
+Shown on the edit screen of a user who is already a login user.  
+When YES, you decide a new password, in the same way as "Automatically generate password" and "Password input" below.
 
 #### Change Password at First Login
 When YES, a screen for changing the password is shown when the user logs in for the first time.  
@@ -240,3 +252,27 @@ The columns that can be entered can be edited and saved by the user.
 
 ![Viewing and editing personal information](ja/img/user/personal_information3.png)
 Note: in the example of the image, "user code" is View Only, and "user name" and "e-mail address" are Editable.
+
+## Example: let a new employee log in
+1. Click [New] under "User" in the left menu.
+2. Enter `u0123` as "User Code", "Hanako Yamada" as "User Name", and the email address.
+3. Choose "Sales" in "Affiliation settings" and "Sales group" in the role group setting.
+4. Set "Login Authorization Granted" to YES and "Auto-Create Password" to YES, and click [Submit].
+5. Ms Yamada gets an email with the password. She logs in with her email address (or user code) and the password.
+
+If the mail setting is not done yet, set "Auto-Create Password" to NO, enter a password and tell it to her yourself. Setting "Change Password at First Login" to YES is safer.
+
+## Common problems
+| Problem | Where to look |
+| --- | --- |
+| The user was added, but cannot log in | Is "Login Authorization Granted" YES under "Login user"? |
+| The user can log in, but sees nothing | Is the user in a role group? ([Role group / Authority setting](/role_group)) |
+| The password email does not arrive | The mail setting in the [system setting](/system_setting?id=system-mail-settings). If it still does not arrive, enter a password and tell it directly |
+| "Cannot log in for a while" is shown | The password was wrong too many times. Wait, or let an administrator reset the password |
+| "Affiliation settings" is not shown | No organization has been made, or "Use Organization Management" is NO in the system setting |
+| Users cannot change their own email address | Set "viewing and editing personal information" of the column in the user table to "Editable" |
+| You want users to log in with SSO (Microsoft, Google and so on) | [Login setting](/login_setting) |
+
+## Next
+- [Organization](/organization)
+- [Role group / Authority setting](/role_group)

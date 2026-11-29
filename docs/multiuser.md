@@ -2,7 +2,18 @@
 This setting makes the places where users and organizations are selected or displayed **"show only the organizations the login user belongs to, and the users who belong to them"**.  
 It is recommended when people from different companies log in to one Exment (for example, a portal site for outside users).
 
-The setting itself is only one item of the System Setting. If you want to know the steps first, see "[Setting method](/multiuser?id=setting-method)" below.
+The setting itself is only one item of the System Setting. If you want to know the steps first, see "[Setting method](/multiuser?id=setting-method)" below.  
+This page is for system administrators who let people outside the company use Exment.
+
+<svg class="flow" viewBox="0 0 760 220" role="img" aria-label="How the user and organization filter works">
+<title>When a person of company A chooses a user column, without the filter everyone of A, B and C is shown. With the filter, only the people of A are shown</title>
+<defs><marker id="mu1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="head" d="M0 0L10 5L0 10z"/></marker></defs>
+<rect class="box main" x="10" y="80" width="170" height="70" rx="8"/><text x="95" y="106">Person of company A</text><text class="sub" x="95" y="128">chooses "Person in charge"</text>
+<rect class="box" x="300" y="20" width="450" height="70" rx="8"/><text x="525" y="46">Not filter (default)</text><text class="sub" x="525" y="68">everyone of A, B and C is in the choices</text>
+<rect class="box" x="300" y="130" width="450" height="70" rx="8"/><text x="525" y="156">Organization to which the logged-in user belongs…</text><text class="sub" x="525" y="178">only company A (and its users) is shown</text>
+<path class="line" marker-end="url(#mu1)" d="M180 105C240 105 240 55 298 55"/>
+<path class="line" marker-end="url(#mu1)" d="M180 125C240 125 240 165 298 165"/>
+</svg>
 
 ## Background
 Originally, Exment was mainly intended for the following uses.
@@ -43,12 +54,12 @@ This page explains the steps to do the following two things.
 
 
 ## Setting method
-1. Go to the System Setting screen and click the "Detail Setting" button at the top right of the screen.
+1. Go to the System Setting screen and click the [Detail Setting] button at the top right of the screen.
 2. Change the "User Organization Filter" item in "Organization Setting" to a suitable setting.
 
 ![Multiple user screen](img/user/multi_user2.png)  
 
-The settings you can choose depend on whether the "use organizations" setting of that Exment is YES.
+The settings you can choose depend on whether "Use Organization Management" is YES in the system setting (when YES the item is called "User Organization Filter", when NO "User Filter").
 
 ### Setting value (for setting using organization)
 With any of the settings, the login user can get only "the organizations that can be got" and "the users who belong to those organizations" (except for "Not filter").
@@ -89,7 +100,7 @@ The options of a custom column "User" also become only the users the login user 
 
 ![Multiple user screen](img/user/multi_user3.png)  
 
-- **Viewing data**: when a column holds a user or organization that the login user cannot get, a text saying that you have no permission to view it is displayed instead of the link of the user or organization.  
+- **Viewing data**: when a column holds a user or organization that the login user cannot get, "(No Permission)" is displayed instead of the link of the user or organization.  
 <span class="red">Note: this is not a function that makes the data itself impossible to view. It only stops the user or organization from being displayed.  
 When this text appears, the data may be shared with users or organizations that are not the intended target. Check the [permission settings of the data](/permission?id=_3-data-unit).</span>
 
@@ -104,3 +115,23 @@ When this text appears, the data may be shared with users or organizations that 
     - Login users who have the "Get All User and Org" permission in the [role group setting](/role_group)
 
 ![Multiple user screen](img/user/multi_user6.png)  
+
+## Example: three vendors enter product information
+The setting for the example in "Background" above (vendor companies A, B and C enter "Product information").
+
+1. In [Organization](/organization), make "Company A", "Company B" and "Company C", and put each company's staff in it.
+2. In a role group, give the vendor staff "Edit Personnel Data" for "Product information" ([Role group / Authority setting](/role_group)).
+3. Under "Organization Setting" in [Detail Setting] of the system setting, set "User Organization Filter" to "Organization to which the logged-in user belongs. And, the users to which they belong", and click [Submit].
+4. Log in as a person of company A, open a new "Product information" record, and check that only people of company A are in the choices of "Person in charge".
+
+For your own staff, give "Get All User and Org" under "System permissions" of a role group, and they can choose everyone as before.
+
+## Common problems
+| Problem | Where to look |
+| --- | --- |
+| "(No Permission)" is shown | A user or organization that cannot be got is in the column. Check whom the data is shared with too ([data unit rights](/permission?id=_3-data-unit)) |
+| Even your own administrators can no longer choose others | Give "Get All User and Org" in a role group (system administrators can always get everyone) |
+| The data of other companies itself can be seen | This setting only limits the display of users and organizations. Limit the data with role groups and sharing |
+
+## Next
+[Overview of roles and authorities](/permission)

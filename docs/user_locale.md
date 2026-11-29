@@ -1,5 +1,12 @@
 # Language and time zone of each user
-From v7.2.4, each user can choose the language of the pages and the time zone. Mails and notifications also use the language and the time zone of the person who receives them.
+From v7.2.4, each user can choose the language of the pages and the time zone. Mails and notifications also use the language and the time zone of the person who receives them.  
+This page is for users and administrators when people of different countries and languages use one Exment.
+
+| You want to | Where to look |
+| --- | --- |
+| Change the language of your pages | Choosing the language |
+| See dates and times in your own time zone | Choosing the time zone |
+| Decide which languages users can choose | Settings for administrators |
 
 ## Choosing the language
 A user can choose the language in any of these places:
@@ -52,3 +59,14 @@ Set these in System Setting → [Detail Setting] (see [System setting](/system_s
 | Use the browser's language when a user has not chosen one | When YES, a user who has not chosen a language sees the pages in the language of the browser (among the languages the users can choose). When NO, in the language of the site. | YES |
 
 The language and the time zone of the site are set as before with `APP_LOCALE` and `APP_TIMEZONE` in `.env`.
+
+## Common problems
+| Problem | Where to look |
+| --- | --- |
+| After the update, some people see the pages in another language | They see the language of their browser. Choose a language yourself, or the administrator sets "Use the browser's language when a user has not chosen one" to NO |
+| The language you want is not in the list | Is it in "Languages the users can choose" of the administrator? |
+| Dates from the API differ from the screen | The API uses the time zone of the site |
+| A chart groups dates differently from your own time | Charts grouped by date and time use the time of the site |
+
+## Next
+[Organization](/organization)

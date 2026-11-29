@@ -1,254 +1,247 @@
 # Role group / Authority setting
 
-A "role group" is the mechanism that decides who may do what (the permissions).  
-This page explains how to create a role group, set its permissions, and put users and organizations in it.
+A "role group" decides who may do what (the permissions).  
+This page is for system administrators and for those who set the rights of users. It shows how to make a role group, set its permissions, and put users and organizations in it.
 
-- With role groups, specific data and pages can be handled only by the users you decide.
-- A newly added user can log in, but cannot use most functions as it is. The system administrator must assign a suitable role group to that user.
+- With role groups, only the users you decide can handle certain data and pages.
+- A newly added user can log in, but can use almost nothing as it is. The system administrator puts the user into the role groups that fit.
 
-> Before you set up role groups, we recommend reading [Overview of roles and permissions in Exment](/permission).
+> Before you set up role groups, read the [overview of roles and permissions](/permission). It shows the whole picture.
 
 ## Image of role group
-You can decide what users can do according to their department and job title.  
-For example, permissions are assigned by department and job title, as in the figure below.
+You can decide what users can do by their department and job title.  
+For example, rights are given by department and job title, as in the figure below.
 ![Role / Authority](ja/img/role/workgroup1.png)
 
 ## List of initial role groups
-The role groups that exist from the time of installation.
+The role groups that are there from the installation.
 ![Role group screen](img/role/role_group2.png)
 
 ### All data manager group
-A role group that can edit and view the data of all tables registered by users.
+Can edit and view the data of all tables made by users.
 
 ### User / organization management group
-A role group that manages the user and organization information and the login user settings.  
-It can also change the users and organizations that belong to role groups.
+Manages users, organizations and login users.  
+It can also change the users and organizations in role groups.
 
 ### Announcement information management group
-A role group that can create, edit and delete data in "Information", which is installed in Exment from the beginning.
+Can add, edit and delete data in the "Information" table that Exment has from the start.
 
 ### General group
-A group for the users who do not fit any of the above.  
-Note: right after installation, no permissions are set for it.
+For the users who fit none of the above.  
+Note: at first it has no rights.
 
 
 ## Role group data structure
-A role group is made of two parts: "(1) Authority setting" and "(2) Users and organizations".
+A role group has two parts: "(1) Authority setting" and "(2) Users and organizations".
 ![Role / Authority](img/role/role_group1.png)
 
 ### (1) Authority setting
-An authority (permission) decides whether an operation may be done in Exment.  
-For example, there are the following permissions.
-##### Management of login users
-The permission to give each user the right to log in, and to reset passwords
-##### Edit all data
-The permission to add, edit and delete all data in a specific table
-##### Viewing data you are in charge of
-The permission to view the data for which you are the person in charge
+A permission decides whether an operation may be done.  
+Some examples are below. Each role group has its own permission settings.
 
-Each role group has its own permission settings.
+##### Management of login users
+The right to let users log in and to reset passwords ("Manage login user" on the screen)
+##### Edit all data
+The right to add, edit and delete all data in a table ("Edit All Data" on the screen)
+##### Viewing data you are in charge of
+The right to view the data you made or that was shared with you ("View Personnel Data" on the screen)
 
 ### (2) Users and organizations
-Set the users and organizations that belong to the role group.  
-When a user set here logs in, the user can do the operations of the permissions of that role group.
+Decide the users and organizations in the role group.  
+When a user here logs in, the user can do what the role group allows. When you add an organization, the users in that organization are covered (whether parent and child organizations count is set with "Organization Tree Setting(Role Group)", see [Organization](/organization)).
 
 ## Setting method
 
 ### Overall flow of settings
-1. Create a role group (the role group name and so on).
-1. Decide what can be done in that role group (the permissions).
-1. Put the users and organizations that belong to the role group in it.
+1. Make a role group (role group name and so on).
+1. Decide what the role group may do (the permissions).
+1. Put users and organizations into it.
 
-<span class="red">Note: set the system administrators on the [System Setting page](/system_setting).</span>
+<span class="red">Note: system administrators are not set with role groups. Set them under "System Administrator" in the [system setting](/system_setting).</span>
 
 ### List
-Click "Role group" in the menu.  
-The list screen of the role groups that have been created is displayed.
+Click "Role group" in the left menu.  
+The list of role groups opens.
 
 ![Role group screen](img/role/role_group2.png)
 
 ### Create new role group
-1. Click the [New] button at the top right of the list screen.
+1. Click the [New] button at the top right of the list.
 ![Role group screen](img/role/role_group3.png)
 
-2. The screen for creating a new role group is displayed. Enter the necessary information and click [Submit].  
+2. On the new screen, enter "Role Group Name", "Role Group View Name" and so on, and click [Submit].
 ![Role group screen](img/role/role_group4.png)
 
-3. After saving, you return to the list screen, and the created role group is displayed.
+3. You are back on the list, and the new role group is shown.
 ![Role group screen](img/role/role_group5.png)
 
 
 ### How to change permission settings
-1. On the role group list screen, click the row of the created role group.  
+1. In the list, click the row of the role group.  
 Or click the [Permission Setting] link.
 ![Role group screen](img/role/role_group6.png)
 
-2. The permission setting screen is displayed. Set the permissions. For the types of permissions, see "Type and list of permissions" below.
+2. On the permission setting screen, check the rights and click [Submit]. See "Type and list of permissions" below for the kinds.
 ![Role group screen](img/role/role_group7.png)
 
 
 ### Type and list of permissions
-The permissions that can be set have the following types.
+These kinds of permissions can be set.
 
-| Type | What it decides |
+| Kind | What it decides |
 |---|---|
-| Whole system | Operations of the whole of Exment |
-| Role group | Operations on role groups |
+| System permissions | The operations of the whole of Exment |
+| Role group | The operations of role groups |
 | Plugin permission setting | Changing the settings of plugins, and using them |
-| Master permission setting | Operations on the tables that manage master data |
-| Table permissions | Operations for each table |
+| Master permission setting | The master tables (users, organizations, notification templates, basic information and so on) |
+| Table permissions | Each table you made |
+
+#### Which right to give (tables)
+| You want the person to | Give |
+| --- | --- |
+| Only view all the data | View All Data |
+| Add, edit and delete all the data | Edit All Data |
+| Only view the data they made or that was shared with them | View Personnel Data |
+| Only edit the data they made or that was shared with them | Edit Personnel Data |
+| Not see it in lists, but choose it in a select column of another table | Access All Data |
+| Also change the settings of the table, such as columns and forms | Custom Table |
 
 
 #### System permissions
-Permissions that decide the operations of the whole of Exment ("Whole system" on the screen).
+Rights for the whole of Exment.
 
 ##### Authority list
-- ##### Custom Table  
-The user can add custom tables, and change and delete all custom tables. The user can also add, change and delete all data in the custom tables.
-- ##### All Data  
-The user can add, change and delete all data in the custom tables.
-- ##### Manage login user  
-The user can manage the users who log in to Exment: giving the right to log in, resetting passwords, and so on.
-- ##### Workflow Settings  
-The user can change the workflow settings.
-- ##### Manage API Application  
-The user can add, change and delete all API applications.
-- ##### API Application  
-The user can add, change and delete only the API applications the user created. Note: the user cannot view, add, change or delete API applications created by other users.
-- ##### Manage Plugin
-The user can add, change and delete all plugins. The user can also use the plugins.
+| On the screen | What it allows |
+| --- | --- |
+| Custom Table | Add custom tables, and change or delete all custom tables. Add, change and delete all the data in them. |
+| All Data | Add, change and delete all the data in custom tables. |
+| Manage login user | Give users a login password and reset passwords.<br>Note: to add or change users, give "Edit data" for "User" under "Master permission setting" below. |
+| Workflow Settings | Change the workflow settings. |
+| Manage API Application | Add, change and delete all API applications. |
+| API Application | Add, change and delete only the API applications you made. Note: you cannot see or change those made by others. |
+| Manage Plugin | Add, change and delete all plugins, and use them. |
+| Get All User and Org | Get all users and organizations, whatever "User Organization Filter" says. Note: shown only when a filter is used in the [settings for external portal sites](/multiuser). |
 
 
 #### Role group
-Permissions that decide the operations on role groups.
+Rights for role groups.
 
 ##### Authority list
-- ##### Manage the entire role group  
-The user can change the settings of the whole role groups: adding, changing and deleting groups, changing the permission settings of groups, and changing the users and organizations.
-- ##### Authority setting change  
-The user can change the permission settings of role groups.
-- ##### User/organization management  
-The user can change the users and organizations registered in role groups.
+| On the screen | What it allows |
+| --- | --- |
+| Manage the entire role group | Add, change and delete groups, change their permissions, and change their users and organizations. |
+| Authority setting change | Change the permissions of role groups. |
+| User/organization management | Change the users and organizations in role groups. |
 
 
 
 #### Plugin permission setting
-You can assign the permissions to access the plugins of Exment.
+Decides who can use each plugin.
 
 ##### Authority list
-- ##### Manage Setting
-For a plugin that has settings, the user can change the settings of this plugin.  
-Note: the user cannot delete or upload plugins. To allow deleting, add "Manage Plugin".
+| On the screen | What it allows |
+| --- | --- |
+| Manage Setting | For a plugin with a settings screen, change its settings.<br>Note: it cannot delete or upload plugins. To delete, give "Manage Plugin". |
+| Access | Use the plugin and open its pages. |
 
-- ##### Access
-The user can actually use the plugin and access its page. What is controlled depends on the type of the plugin.
+What "Access" controls depends on the kind of plugin.
 
-- **Button, document output**: whether the button is shown on the screen is controlled.
-- **Page, dashboard**: whether the page can be accessed is switched.
-- **API**: whether the API can be executed is switched. (When access is not allowed, a 403 error occurs.)
-- **Import, export**: whether the data import and export can be executed is controlled.
-- **Others**: cannot be controlled by role groups. They are executed for all users.
+- **Button, document output**: whether the button is shown.
+- **Page, dashboard**: whether the page can be opened.
+- **API**: whether the API can be run (if not, a 403 error is returned).
+- **Import, export**: whether import or export can be run.
+- **Others**: cannot be controlled by role groups. They run for all users.
 
 
 
 #### Master permission setting
-You can assign the permissions on the tables that manage the master data of Exment.
+Rights for the masters (the tables Exment has from the start, such as users, organizations, notification templates and basic information).
 
 ##### Authority list
-- ##### Master management  
-The user can change the definition of the master. The user can also add, edit and delete master data.
-- ##### View  
-The user can manage the system views of the specified custom table.
-- ##### Edit data  
-The user can add, edit and delete master data.
-- ##### View data  
-The user can view master data. Note: the user cannot edit or delete the data.
+| On the screen | What it allows |
+| --- | --- |
+| Master management | Change the definition of the master, and add, edit and delete its data. |
+| View | Add, change and delete the system views of the master. |
+| Edit data | Add, edit and delete the master data. |
+| View data | View the master data. Note: it cannot edit or delete. |
+| Import | Import master data from a file. Note: the edit right is also needed. |
+| Export | Export master data to a file. Note: the view right is also needed. |
 
 
 
 #### Table permissions
-In Exment, you can create tables to manage data.  
-Permissions can be assigned for each of those tables.  
-For example, they are used as follows.
-- The users of the sales department can edit and view all data of the table "Sales activities".
-- The users of the engineering department can edit and view all data of the table "Engineering management".
-- The users of a partner company can view only the data they have permission for in the table "Order request".
+Rights for each table you made.  
+For example:
+
+- Users in Sales can edit and view all the data of the "Sales activities" table.
+- Users in Engineering can edit and view all the data of the "Technical management" table.
+- Users of a partner company can view only the records of the "Order requests" table they have rights for.
 
 ##### Authority list
-- ##### Custom Table  
-The user can modify the table definition, the forms and so on of the specified custom table.  
-The user can also add, edit and delete all data in the specified custom table.
-- ##### Form  
-The user can add, edit and delete forms of the specified custom table.
-- ##### Public Form Management  
-The user can add, edit and delete public form settings of the specified custom table.  
-Note: shown only when "Use public form" is YES in the System Setting.  
-Note: the user cannot add, edit or delete the forms themselves.
-- ##### View  
-The user can manage the system views of the specified custom table.
-- ##### Edit All Data  
-The permission to add, edit and delete all data in the specified custom table.
-- ##### View All Data  
-The permission to view all data in the specified custom table.  
-Note: the user cannot edit or delete the data.
-- ##### Edit Personnel Data  
-The permission to add, edit and delete the data in the specified custom table for which the login user is set as the person in charge.
-- ##### View Personnel Data  
-The permission to view the data in the specified custom table for which the login user is set as the person in charge.  
-Note: the user cannot edit or delete the data.
-- ##### Data sharing  
-The permission to share the data the user can edit with other users and organizations.
-- ##### Import  
-The user can import data into the specified custom table from a file in csv or Excel format.
-- ##### Export  
-The user can export the data of the specified custom table to a file in csv or Excel format.
-- ##### Show Trashed Data  
-The user can display logically deleted data again. Note: to restore the data, the edit permission for that data is needed.
+| On the screen | What it allows |
+| --- | --- |
+| Custom Table | Change the table definition and forms, or delete the table. Also add, edit and delete all data, and show deleted data again. |
+| Form | Add, edit and delete forms. |
+| Public Form Management | Add, edit and delete public forms.<br>Note: shown only when "Use public form" is YES in the system setting. It cannot add, edit or delete the forms themselves. |
+| View | Add, change and delete system views. |
+| Edit All Data | Add, edit and delete all data. |
+| View All Data | View all data. Note: it cannot edit or delete. |
+| Access All Data | Refer to all data. Note: not shown in menus or lists; only shown when referred to from other tables (choices and so on). It cannot be set together with "Edit Personnel Data" or "View Personnel Data". |
+| Edit Personnel Data | Add, edit and delete the data you made or that others shared with you. |
+| View Personnel Data | View the data you made or that others shared with you. Note: it cannot edit or delete. |
+| Data sharing | Share data with other users and organizations. Note: the edit right for the record is also needed. |
+| Import | Import data from a csv or Excel file. Note: the edit right is also needed. |
+| Export | Export data to a csv or Excel file. Note: the view right is also needed. |
+| Show Trashed Data | Show data that was deleted (soft-deleted). Note: to restore it, the edit right for the record is needed. |
 
 
 ### User / organization setting method
-How to change the users and organizations that belong to a role group.
+How to change the users and organizations in a role group.
 
-- On the list screen, click the user link.
+1. In the list, click the users link.
 ![Role group screen](img/role/role_group8.png)  
-Or click the [User/organization setting] button at the top right of the permission setting screen.  
+Or click the [User/organization setting] button at the top right of the permission setting screen.
 ![Role group screen](img/role/role_group9.png)  
 
-- The user/organization setting screen is displayed. Register the users and organizations that belong to this role group.  
+2. On the user/organization setting screen, choose the users and organizations for this role group, and click [Submit].
 ![Role group screen](img/role/role_group10.png)
 
+You can also put a user into role groups from "Role group" on the user's edit screen ([User / Login user](/user)).
+
 ### Delete
-- On the role group list screen, click the [Delete] link.
+In the list of role groups, click the [Delete] link.
 ![Role group screen](img/role/role_group11.png)
 
 
 ### Others
 
 #### When several role groups are added
-When several role groups are given to one user or one organization, the result is all the permissions of those role groups put together.
+When a user or an organization has several role groups, the rights of all of them are added together.  
+There is no setting that "takes away" a right. If any group gives a stronger right, that right works.
 
-- Example: User A
-    - Role group X
-        - Table 1
-            - Edit Personnel Data
-        - Table 2
-            - View Personnel Data
-        - Table 3
-            - View All Data
-        
-    - Role group Y
-        - Table 1
-            - View All Data
-        - Table 4
-            - Edit Personnel Data
+| | Table 1 | Table 2 | Table 3 | Table 4 |
+| --- | --- | --- | --- | --- |
+| Role group X | Edit Personnel Data | View Personnel Data | View All Data | - |
+| Role group Y | View All Data | - | - | Edit Personnel Data |
+| **User A (in X and Y)** | **View All Data, Edit Personnel Data** | **View Personnel Data** | **View All Data** | **Edit Personnel Data** |
 
-    - <span class="red">→ The final permissions of User A</span>
-        - Table 1
-            - View All Data
-            - Edit Personnel Data
-        - Table 2
-            - View Personnel Data
-        - Table 3
-            - View All Data
-        - Table 4
-            - Edit Personnel Data
+## Example: only Sales can edit "Customer"
+1. With [New], make a role group with Role Group Name "sales" and Role Group View Name "Sales group".
+2. Open [Permission Setting] of "Sales group", check "Edit All Data" and "Export" for "Customer" under "Table permissions", and click [Submit].
+3. With [User/organization setting], choose the organization "Sales" and click [Submit].
+4. In [Permission Setting] of "General group", give "View All Data" for "Customer", and put the other staff in it with [User/organization setting].
+5. Log in as a user in Sales and check that "Customer" can be edited.
+
+## Common problems
+| Problem | Where to look |
+| --- | --- |
+| The user is in the role group, but the table is not shown | Did you give a right for that table in the permission setting? Is it in the [menu](/menu)? |
+| You added an organization, but people in its child organizations cannot use it | "Organization Tree Setting(Role Group)" in the system setting ([Organization](/organization)) |
+| The user cannot add users (even with "Manage login user") | Give "Edit data" for "User" under "Master permission setting" |
+| "Access All Data" cannot be saved | It cannot be set together with "Edit Personnel Data" or "View Personnel Data" |
+| "Access" cannot be set for a plugin | That kind of plugin cannot be controlled by role groups (it runs for all users) |
+| You want to make someone a system administrator | Not a role group: "System Administrator" in the [system setting](/system_setting) |
+
+## Next
+[Settings for external portal sites](/multiuser)
