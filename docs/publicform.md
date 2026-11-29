@@ -5,18 +5,56 @@ You can make questionnaires, inquiry forms, application forms and so on, share t
 - The normal [data form screen](/data_form) needs users prepared beforehand, who log in with an ID and password.
 - With a public form, anyone can enter data without logging in.
 
+This page is for administrators who make public forms.
+
+## How a public form works
+<svg class="flow" viewBox="0 0 760 300" role="img" aria-label="How a public form works">
+<title>A visitor opens the URL of the public form and goes through the entry screen, the confirmation screen (only when used) and the completion screen. The data is saved in the table as the execution user, and completion notifications go to the person who sent it and to the administrator</title>
+<defs><marker id="pfm1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="head" d="M0 0L10 5L0 10z"/></marker></defs>
+<rect class="box" x="30" y="30" width="145" height="70" rx="8"/><text x="102" y="56">Visitor</text><text class="sub" x="102" y="80">not logged in</text>
+<rect class="box" x="215" y="30" width="145" height="70" rx="8"/><text x="287" y="56">Entry screen</text><text class="sub" x="287" y="80">a custom form</text>
+<rect class="box group" x="400" y="30" width="145" height="70" rx="8"/><text x="472" y="56">Confirmation</text><text class="sub" x="472" y="80">only when used</text>
+<rect class="box" x="585" y="30" width="145" height="70" rx="8"/><text x="657" y="56">Completion</text><text class="sub" x="657" y="80">saved here</text>
+<path class="line" marker-end="url(#pfm1)" d="M175 65H213"/>
+<path class="line" marker-end="url(#pfm1)" d="M360 65H398"/>
+<path class="line" marker-end="url(#pfm1)" d="M545 65H583"/>
+<rect class="box group" x="30" y="150" width="330" height="60" rx="8"/><text x="195" y="170">URL of the public form</text><text class="sub" x="195" y="192">http(s)://(Exment URL)/publicform/(UUID)</text>
+<path class="line" marker-end="url(#pfm1)" d="M287 150V102"/>
+<rect class="box main" x="400" y="150" width="330" height="60" rx="8"/><text x="565" y="170">The data is saved in the table</text><text class="sub" x="565" y="192">created and updated by the "execution user"</text>
+<path class="line" marker-end="url(#pfm1)" d="M650 100V148"/>
+<rect class="box" x="400" y="240" width="160" height="50" rx="8"/><text x="480" y="258">Mail to the sender</text><text class="sub" x="480" y="278">to the general user</text>
+<rect class="box" x="570" y="240" width="160" height="50" rx="8"/><text x="650" y="258">Notify the staff</text><text class="sub" x="650" y="278">to the administrator</text>
+<path class="line" marker-end="url(#pfm1)" d="M480 210V238"/>
+<path class="line" marker-end="url(#pfm1)" d="M650 210V238"/>
+</svg>
+
 ## About public form setting specifications
 
 <span class="red bold">For the data entered from a public form, the user who registered the public form setting is recorded as the created user and the updated user.</span>  
 The roles and permissions used on the data entry screen when options of other tables are got or searched are also those of the user who registered the public form setting.
   
 For this reason, avoid having a system administrator register a public form.  
-We recommend setting a new user and role group with the steps of "<a href="#/publicform?id=role_user">User or Role group to set public form</a>" below.
+We recommend setting a new user and role group with the steps of "[User or Role group to set public form](#role_user)" below.
   
 Also, the following tables cannot be the target of a public form.
 - Master tables such as "User" and "Organization"
 - Tables set to "Save Only One Record" in the table setting
 
+## Which settings to use
+The public form setting screen has the tabs "Basic Setting", "Design settings", "Answer confirmation / completion setting", "Error Settings", "CSS / Javascript" and "Option Settings". Use these settings for what you want to do.
+
+| What you want | Setting | Tab |
+| --- | --- | --- |
+| Decide how long the form is open | Publication expiration date | Basic Setting |
+| Match your company logo and colors | Header, form and footer colors, Header Logo | Design settings |
+| Let people check what they entered before sending | Use answer confirmation | Answer confirmation / completion setting |
+| Send a "we got it" mail to the sender | Notify general users of completion (the table needs a column of the type Email) | Answer confirmation / completion setting |
+| Tell the staff that something arrived | Notify administrator of completion | Answer confirmation / completion setting |
+| Get told about errors | Notify an error | Error Settings |
+| Change the look or behavior in detail | Custom CSS, Custom Javascript | CSS / Javascript |
+| Open the form with values already filled in for each person | Make the initial value settable from the URL | Option Settings |
+| Count the visits | Google analytics | Option Settings |
+| Stop robots from sending | Use Google reCAPTCHA (the keys must be set in the system setting) | Option Settings |
 
 ## Setting flow
 Set in the following order. For the detailed steps, see "Setup steps" below.
@@ -48,13 +86,15 @@ composer require arcanedev/no-captcha=^10.1
 ```
 
 ### 2. System setting page
-- Go to "STEP2 Detail Setting" of the [System Setting screen](/system_setting) and set "Use public form" to YES.  
-Note: the default is NO. This is so that you choose explicitly to use public forms.
+1. Open "System Setting" in the left menu and click [Detail Setting] at the top right ([System setting](/system_setting)).
+2. Set "Use public form" to YES.  
+Note: the default is NO, so that you choose to use public forms on purpose.
+3. Click [Save].
 
 ![Custom form screen](img/form/system1.png)
 
 - When you use Google reCAPTCHA, set the "Google reCAPTCHA" item to V2 or V3.  
-When you select it, the items for the site key and the secret key are shown. Set the values copied from the [Google reCAPTCHA admin page](http://www.google.com/recaptcha/admin).  
+When you select it, the items "Google reCAPTCHA site key" and "Google reCAPTCHA secret key" are shown. Set the values copied from the [Google reCAPTCHA admin page](http://www.google.com/recaptcha/admin).  
 Note: after this setting, you select on each public form setting screen whether to use Google reCAPTCHA.  
 Note: when V3 is selected, the score threshold can be changed with the [config](/config?id=score-threshold-of-google-recaptcha-v3) (default 0.5).
 
@@ -65,7 +105,7 @@ Note: when V3 is selected, the score threshold can be changed with the [config](
 - In the [custom form settings](/form), set the items, headings and so on shown on the form. The steps are basically the same as the normal form settings.  
 Note: this setting may be done by someone other than the public form setting user, such as an administrator.
 
-<h3 id="role_user"><a href="#/publicform#role_user" data-id="role_user" class="anchor"><span>4. User or Role group to set public form</span></a></h3>
+### 4. User or Role group to set public form {#role_user}
 Register the user and role group that do the public form settings.  
 The data sent from the public form is treated as registered and updated by this user.
 
@@ -105,22 +145,29 @@ Click the "+ New" button at the top right of this box.
 #### Settings - Basic setting
 ![Custom form screen](img/form/public_form_basic_setting.png)
 
-- ##### Target Form
+##### Target Form
 Select the form to set as the public form. Select the form created in "Custom form settings" above.
 
-- ##### Public form display name
+##### Public form display name
 Enter the display name shown on the list screen and so on.
 
-- ##### Publication expiration date
+##### Publication expiration date
 To decide the period during which the form is public, enter the start date and time and the end date and time.  
 Note: you can also enter only the "start date and time" or only the "end date and time". When neither is entered, the form is always valid.  
+Note: when you enter only a date, it means 0:00 of that day. For the end, enter the next day, or enter the time as well.  
 Note: outside the publication period, this public form cannot be used.
 
 
 #### Settings - Design settings
 ![Custom form screen](img/form/public_form_set_with.png)
 
-Set the design elements, such as whether to use the header and footer, the logo image and texts, and the background color of the form.
+Set the look. The items are:
+
+| Group | Items |
+| --- | --- |
+| Header settings | Use header, Header-Background color, Header Logo (recommended size 200px × 40px), Header string (shown only when there is no logo), Header text color |
+| Form settings | Background color-Outer frame, Background color |
+| Footer settings | Use footer, Footer-Background color, Footer text color |
 
 
 #### Settings - Answer confirmation / Completion setting
@@ -128,7 +175,7 @@ The settings of the "answer confirmation screen" and the "completion screen" sho
 
 ![Custom form screen](img/form/public_form_answer_confirmation_setting.png)
 
-- ##### Use answer confirmation
+##### Use answer confirmation
 When YES, the screens of the user move as follows.
 
 ```
@@ -141,27 +188,26 @@ Note: when NO, the screens of the user move as follows.
 Input screen → Completion screen (data registration)
 ```
 
-- ##### Confirmation Title
+##### Confirmation Title
 Enter the title text of the answer confirmation screen.
 
-- ##### Confirmation Text
+##### Confirmation Text
 Enter the text / HTML shown at the top of the confirmation screen.  
 Note: [parameters](/params) can be used. Scripts cannot be executed.
 
 
-
-- ##### Completion Title
+##### Completion Title
 Enter the title text of the completion screen.
 
-- ##### Completion Text
+##### Completion Text
 Enter the text / HTML shown at the top of the completion screen.  
 Note: [parameters](/params) can be used. Scripts cannot be executed.
 
-- ##### Completion link URL
+##### Completion link URL
 A link can be shown on the completion screen. To move to another screen after the entry, enter the URL of the destination.  
 Note: when "Completion link text" is not entered, the entered URL is shown as the text of the link as it is.
 
-- ##### Completion link Text
+##### Completion link Text
 A link can be shown on the completion screen. To move to another screen after the entry, enter the text shown on the screen as the link.
 
 
@@ -172,14 +218,14 @@ After the registration is finished, an email can be sent to the general user who
 - The notification target is only the email address the general user wrote.
 - To use this function, the custom table needs a column of the column type Email.
 
-- ##### Notify general users of completion
+##### Notify general users of completion
 When YES, the completion notification is enabled.
 
-- ##### Notification Template
+##### Notification Template
 Select the notification template sent to general users. You need to create a new template beforehand in the [notification template settings](/mail).  
 Note: [variables (parameters)](/params) can be used in the notification. With variables, you can add the registered data, the system name, the values the user entered and so on to the subject and body.
 
-- ##### Notification Target
+##### Notification Target
 Select the custom column that holds the email address to notify.  
 Example: when the input items include a "Reply email address" column, select this column as the notification target, and the notification is sent to that email address after the data entry is completed.
 
@@ -188,19 +234,16 @@ Example: when the input items include a "Reply email address" column, select thi
 After the data entry is finished, a notification can be sent to the administrator.  
 Note: it says "administrator", but besides administrators you can also notify users registered in Exment, Slack and so on.
 
-- ##### Notify administrator of completion
+##### Notify administrator of completion
 When YES, the completion notification is enabled.
 
-- ##### Notification Template
+##### Notification Template
 Select the notification template sent to the administrator. You need to create a new template beforehand in the [notification template settings](/mail).  
 Note: [variables (parameters)](/params) can be used in the notification. With variables, you can add the registered data, the system name, the values the user entered and so on to the subject and body.
 
-- ##### Notification Target
+##### Notification Target
 Select the notification target.  
-Note: for the items of the notification target and how to set them, see [Notification action settings](/notify?id=notification-action-settings).
-
-
-
+Note: register at least one notification target. For the items and how to set them, see [Notification action settings](/notify?id=notification-action-settings).
 
 #### Settings - Error Settings
 Controls what happens when an error occurs.
@@ -208,31 +251,31 @@ Controls what happens when an error occurs.
 ![Custom form screen](img/form/public_form_error_setting.png)
 
 
-- ##### Error Title
+##### Error Title
 Enter the title text of the error screen.
 
-- ##### Error Text
+##### Error Text
 Enter the text / HTML shown at the top of the error screen.
 
-- ##### Error link URL
+##### Error link URL
 A link can be shown on the error screen. To move to another screen when an error occurs, enter the URL of the destination.  
 Note: when "Error link text" is not entered, the entered URL is shown as the text of the link as it is.
 
-- ##### Error link Text
+##### Error link Text
 A link can be shown on the error screen. To show a link to another screen when an error occurs, enter the text shown on the screen.
 
 #### Error Notification
-When an error occurs, the administrator can be notified.  
+When an error occurs, the administrator can be notified. On the screen it is shown as "Error notification (administrator)".  
 Note: it says "administrator", but besides administrators you can also notify users registered in Exment, Slack and so on.
 
-- ##### Notify Error
+##### Notify Error
 When YES, the administrator is notified when an error occurs.
 
-- ##### Notification Template
+##### Notification Template
 Select the template sent to the administrator. You need to create a new template beforehand in the [notification template settings](/mail).  
 Note: [variables (parameters)](/params) can be used in the notification. With variables, you can add the registered data, the system name, the values the user entered, the error contents and so on to the subject and body.
 
-- ##### Notification Target
+##### Notification Target
 Select the notification target.  
 Note: for the items of the notification target and how to set them, see [Notification action settings](/notify?id=notification-action-settings).
 
@@ -242,14 +285,14 @@ You can add your own CSS and Javascript.
 
 ![Custom form screen](img/form/public_form_css_javascript.png)
 
-- ##### Custom CSS
+##### Custom CSS
 Write the CSS you want to use directly.  
 Note: the &lt;style&gt; tag is not needed. Write only the contents of the css.
 
-- ##### Plugin (CSS)
+##### Plugin (CSS)
 To apply an installed plugin (CSS) to the public form too, select the name of the plugin.
 
-- ##### Custom Javascript
+##### Custom Javascript
 Write the Javascript you want to use directly.  
 Note: the &lt;script&gt; tag is not needed. Write only the contents of the Javascript.  
 Note: the Javascript is added inside the following jquery.
@@ -262,9 +305,8 @@ Note: the Javascript is added inside the following jquery.
 </script>
 ```
 
-- ##### Plugin (Javascript)
+##### Plugin (Javascript)
 To apply an installed plugin (Javascript) to the public form too, select the name of the plugin.
-
 
 
 #### Settings - Option Setting
@@ -272,13 +314,13 @@ Other option settings.
 
 ![Custom form screen](img/form/public_form_option_setting.png)
 
-- ##### Make the initial value settable from the URL
+##### Make the initial value settable from the URL
 When YES, the values of the query string of the URL can be used as the initial values of the form. For details, see [Set the initial value from the URL](#set-the-initial-value-from-the-url).
 
-- ##### Google Analytics
+##### Google Analytics
 To set Google Analytics on the form, enter the Google Analytics tag that starts with "UA-" or "G-".
 
-- ##### Use Google reCAPTCHA
+##### Use Google reCAPTCHA
 To use Google reCAPTCHA, set YES.  
 Note: it is effective only when the Google reCAPTCHA keys have been entered on the System Setting screen.
 
@@ -294,6 +336,7 @@ Note: the other window is opened by javascript. Depending on the browser setting
 
 #### Activate Public Form
 - To open the form to general users, you need to "activate" it. Save once, open the edit screen again, and click the "Activate" button at the top right of the page.
+- To close the form again, click the "Deactivate" button in the same place.
 
 ![Custom form screen](img/form/public_form_activation_button.png)
 
@@ -310,19 +353,16 @@ A confirmation message like the following is shown. Check carefully that there i
     - When the public form is of a 1:n child table, the data of the parent table is shown and searched as options.
 
 
-
-
 #### After Activation, Display URL etc.
 - When the public form is activated, the following items are added to the basic setting.
 
-- ##### Public Form URL
+##### Public Form URL
 The URL of the public form is shown. Copy this URL and share it with general users by email, on your own site and so on.  
 Note: click the item to copy the URL.
 
-- ##### Execution User
+##### Execution User
 The user who registered the public form. All registration and reference of data from this public form are done with the permissions of this user.  
 Note: even when another user updates the public form setting, the execution user does not change. To change it, log in as another user and create a new public form setting.
-
 
 
 ### 6. Use Public Form
@@ -338,7 +378,7 @@ With a template, you can create a new public form that takes over the setting va
 >The following items must be set by hand.<br />- Header Logo<br />- Google analytics<br />- Use Google reCAPTCHA
 
 #### Export
-Click [Template: Export] on the public form setting screen. The open public form is exported as a template.
+Click [Template - Export] at the top right of the public form setting screen. The open public form is exported as a template.
 
 ![Custom form screen](img/form/public_form_export.png)
 
@@ -358,6 +398,25 @@ Select the template used to create the public form.
 
 ![Custom form screen](img/form/public_form_import2.png)
 
+
+## Example: an inquiry form
+An example from getting inquiries on your website to sending a "we got it" mail to the sender and a notification to the staff.
+
+1. **System setting**: in "System Setting" → [Detail Setting], set "Use public form" to YES and save.
+2. **Table**: make an "Inquiry" table and add these columns ([custom table](/table), [custom column](/column)).
+   - Name (column type "One-Line Text", required)
+   - Email (column type "Email", required)
+   - Message (column type "Multiple-Line Text", required)
+3. **Form**: in [custom form](/form), make a form "Inquiry (public)" and put the three columns on it.
+4. **Notification templates**: in [notification templates](/mail), make "We received your inquiry" for the sender and "A new inquiry" for the staff. In the body you can put the entered values with [parameters](/params) such as `${value:(column name)}`.
+5. **Role group and user**: make a role group "Public form staff" and give it "Public Form Management" and "Edit Personnel Data" on the "Inquiry" table. Make a user "publicform" and put it in this role group ([step 4](#role_user)).
+6. **Public form setting**: log in as "publicform", open the table detail setting of "Inquiry" → form setting, and click [+ New] in "Public Form Settings".
+   - Basic Setting: Target form "Inquiry (public)", Public form display name "Inquiry"
+   - Answer confirmation / completion setting: "Use answer confirmation" YES. "Notify general users of completion" YES, with the template "We received your inquiry" and the target "Email". "Notify administrator of completion" YES, with the template "A new inquiry" and a notification target (such as the organization in charge)
+7. Click [Save], open it again, and check the look with [Preview] at the top right.
+8. Click [Activate] at the top right, and confirm in the dialog that opens.
+9. Click the "Public form URL" now shown in the basic setting to copy it, and use it as a link on your website.
+10. Open the URL yourself and send a test, and check that the data is saved and that both mails arrive.
 
 ## Other Detailed Settings
 
@@ -438,3 +497,19 @@ Other specifications specific to public forms.
 
 - The notification with the trigger "new data creation", which can be registered in "Notification Setting" of the table detail setting, is not sent from a public form.  
 This is because the public form settings have separate notifications "for general users" and "for administrators", and the notification should not be sent twice.
+
+## Common problems
+| Problem | Where to look |
+| --- | --- |
+| "Public Form Settings" is not shown in the table detail setting | Did you set "Use public form" to YES in System Setting → [Detail Setting]? Does the logged-in user have "Public Form Management" on that table? |
+| "You cannot set public forms on this table." is shown | Public forms cannot be made for master tables such as "User" and "Organization", or for tables set to "Save Only One Record" |
+| The URL shows an error page | Did you click "Activate"? Is it inside the publication period? Is the URL right? |
+| A select box (from another table) is empty | Does the execution user have the view permission on the referred table? |
+| The sender gets no mail | Is "Notify general users of completion" YES? Did you choose a column of the type Email as the target? Is [sending mail](/mailsend_setting) set up? |
+| reCAPTCHA is not shown | Did you run `composer require google/recaptcha`? Are the site key and the secret key in the system setting? Is "Use Google reCAPTCHA" YES on the form? |
+| The table's notification (new data) is not sent | It is not sent for data from a public form. Use the completion notifications of the public form |
+
+## Next
+- [Notification templates](/mail)
+- [Notifications](/notify)
+- [Custom form](/form)
