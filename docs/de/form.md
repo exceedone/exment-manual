@@ -118,6 +118,7 @@ Es gibt 2 Arten: „Tabellenspalte“ und „Sonstiges“.
 #### Tabellenspalte  
 Die benutzerdefinierten Spalten, die für die benutzerdefinierte Tabelle eingestellt sind.  
 Durch Ziehen und Ablegen in eine Box der „Formularelemente“ kommen sie ins Datenformular. Das Verhalten hängt vom Typ der benutzerdefinierten Spalte und von den Einstellungen unter [Details der Formularelemente](/de/form?id=Details-der-Formularelemente) ab. Normalerweise lässt sich der Wert des Elements bearbeiten oder anzeigen.
+> ※ Wenn Sie eine Spalte aus dem Formular entfernen, wird ihr Wert nicht verborgen (er ist weiterhin über die API, den CSV-Export, Dokumente usw. sichtbar). Um einen Wert zu verbergen, verwenden Sie verschlüsselte Spalten (ab 7.3) oder [Berechtigungen](/de/permission).  
 
 #### Sonstiges  
 Elemente, die nicht mit Daten verbunden sind und im Formular nur angezeigt werden, zum Beispiel Überschrift, Erläuterung und HTML.  
