@@ -1,7 +1,20 @@
 # LINE integration
 Connect Exment with your company's LINE Official Account.  
 Users can receive Exment notifications on LINE, and execute workflow actions (such as an approval) from the buttons of the notification cards they receive on LINE.  
-This page explains the settings to connect them and how to make notifications.
+This page explains the settings to connect them and how to make notifications. It is for system administrators and the administrators who make notifications.
+
+<svg class="flow" viewBox="0 0 760 190" role="img" aria-label="How LINE integration works">
+<title>Exment sends notifications through the Messaging API of the LINE Official Account to the user's LINE; buttons and link codes come back to Exment by webhook</title>
+<defs><marker id="ln1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="head" d="M0 0L10 5L0 10z"/></marker></defs>
+<rect class="box main" x="10" y="40" width="200" height="90" rx="8"/><text x="110" y="66">Exment</text><text class="sub" x="110" y="90">notifications, safety check</text><text class="sub" x="110" y="110">LINE settings in system settings</text>
+<rect class="box" x="280" y="40" width="200" height="90" rx="8"/><text x="380" y="66">LINE Official Account</text><text class="sub" x="380" y="90">Messaging API</text><text class="sub" x="380" y="110">channel</text>
+<rect class="box" x="550" y="40" width="200" height="90" rx="8"/><text x="650" y="66">The user's LINE</text><text class="sub" x="650" y="90">notification cards</text><text class="sub" x="650" y="110">approve buttons, link code</text>
+<path class="line" marker-end="url(#ln1)" d="M210 70H278"/><text class="sub" x="244" y="60">send</text>
+<path class="line" marker-end="url(#ln1)" d="M480 70H548"/>
+<path class="line" marker-end="url(#ln1)" d="M548 105H482"/>
+<path class="line" marker-end="url(#ln1)" d="M278 105H212"/><text class="sub" x="244" y="124">Webhook</text>
+<text class="sub" x="380" y="170">Each user links their LINE account first</text>
+</svg>
 
 - For the function that checks the safety of employees by LINE and email, see [Safety check](/safety_check).
 - LINE integration is available from v7.0.0.
@@ -419,3 +432,7 @@ The following settings can be changed in the ".env" file. See the [list of set v
 | The "Approve" and "Reject" buttons are not shown on the card | - The "Comment" of the action is "Required"<br />- The "Condition to advance to next status" of the action is 1, and the next work users must be selected after the action (the next status has an action whose "Work User" is "Selected by the user who executed the previous action")<br />- The recipient cannot execute the action, or has already executed it<br />- The data has already been processed<br />- No LINE Flex template is selected | See [Executing workflow actions from LINE](/line?id=executing-workflow-actions-from-line). |
 | A LINE notification triggered by "The Passage of Time" is not sent | - The task schedule is not running<br />- The notification time does not match the server time<br />- It was skipped because of "LINE_DEDUPE_MINUTES" | Check the [task schedule](/additional_task_schedule). You can also run the notification with "php artisan exment:notify" to check. |
 | The "View details" button is not shown | The Exment URL does not start with "https://" | Run Exment at an "https://" URL. |
+
+## Next
+- [Notifications](/notify)
+- [Safety check](/safety_check)

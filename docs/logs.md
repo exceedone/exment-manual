@@ -1,6 +1,7 @@
 # Log
 How to read the records (logs) that Exment keeps, and how to set them.  
-To find out "who did what, and when", look at the operation log. To find the cause of an error, look at the log file.
+To find out "who did what, and when", look at the operation log. To find the cause of an error, look at the log file.  
+It is for system administrators and the people who run the server.
 
 ## Log type
 Exment has two kinds of logs.
@@ -27,8 +28,8 @@ http(s)://(Exment URL)/auth/logs
 
 > Note: the URL is for the default without "/admin" (a site newly installed with v7.2.1 or later). If `ADMIN_ROUTE_PREFIX` in `.env` has a value (an older site has "admin"), add it after the URL of the site (e.g. `http(s)://(Exment URL)/admin/auth/logs`). For details, see [Change / delete "admin" included in URL](/additional_prefix).
 
-- Or add "Operation log" to the menu and open it from there.  
-"Operation log" is not in the menu by default. To add it, open the "Admin Setting" > "Menu" page and select the menu type "System Menu". "Operation log" appears in the target; select it and save.
+- Or open "Operation log" from the menu. On sites newly installed with v7.2.1 or later it is under "Settings: Users & Permissions".  
+If it is not in the menu, add it: open the "Admin Setting" > "Menu" page and select the menu type "System Menu". "Operation log" appears in the target; select it and save.
 
 The operation log list screen is displayed.
 
@@ -273,3 +274,16 @@ Records are written to a log file on the server, mainly when an error occurs.
     - Switch the log file every day
 
 - Set these by following the [Laravel logging manual](https://readouble.com/laravel/12.x/ja/logging.html) (Japanese).
+
+## Common problems
+| Problem | Where to look |
+| --- | --- |
+| "Operation log" is not in the menu | Add it as in "[Confirmation Method](#confirmation-method)" above, or open it by its URL |
+| There are too many operation logs | Delete old logs with "[automatic deletion](#operation-log-automatic-deletion)" |
+| Automatic deletion does not run | Is the [task schedule](/additional_task_schedule) running on the server? |
+| You worry that passwords appear in the log | Some items are saved as "***" (see "[masking](#masking-confidential-information)") |
+| An error is shown but you do not know why | Look at `storage/logs/laravel.log` on the server. See also [Troubleshooting](/troubleshooting) |
+
+## Next
+- [Backup and restore](/backup)
+- [Troubleshooting](/troubleshooting)

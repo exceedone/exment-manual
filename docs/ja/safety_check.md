@@ -2,7 +2,24 @@
 地震や台風などの緊急時に、従業員が無事かどうかを、LINEとメールでたずねる機能です。  
 管理者が画面から送信できます。設定した震度以上の地震が起きたときに、自動で送信することもできます。  
 回答状況は、安否確認管理画面と、安否回答テーブルで確認できます。  
-※安否確認は、v7.0.0より利用できます。
+※安否確認は、v7.0.0より利用できます。  
+このページは、安否確認を準備して送る、システム管理者のためのページです。
+
+<svg class="flow" viewBox="0 0 760 200" role="img" aria-label="安否確認の流れ">
+<title>手動・訓練・地震連動で送信すると、LINE とメールで届き、従業員が回答し、管理者が回答状況を見て、未回答の人に再送する</title>
+<defs><marker id="sc1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="head" d="M0 0L10 5L0 10z"/></marker></defs>
+<rect class="box" x="10" y="60" width="150" height="80" rx="8"/><text x="85" y="86">きっかけ</text><text class="sub" x="85" y="112">手動・訓練・地震連動</text>
+<rect class="box main" x="200" y="60" width="150" height="80" rx="8"/><text x="275" y="86">送信</text><text class="sub" x="275" y="112">全員の「安否回答」を作る</text>
+<rect class="box" x="390" y="20" width="150" height="60" rx="8"/><text x="465" y="42">LINE</text><text class="sub" x="465" y="62">カードのボタン</text>
+<rect class="box" x="390" y="120" width="150" height="60" rx="8"/><text x="465" y="142">メール</text><text class="sub" x="465" y="162">リンクの回答画面</text>
+<rect class="box" x="590" y="60" width="160" height="80" rx="8"/><text x="670" y="86">回答状況を見る</text><text class="sub" x="670" y="112">管理画面・安否回答</text>
+<path class="line" marker-end="url(#sc1)" d="M160 100H198"/>
+<path class="line" marker-end="url(#sc1)" d="M350 90C370 90 370 50 388 50"/>
+<path class="line" marker-end="url(#sc1)" d="M350 110C370 110 370 150 388 150"/>
+<path class="line" marker-end="url(#sc1)" d="M540 50C565 50 565 90 588 90"/>
+<path class="line" marker-end="url(#sc1)" d="M540 150C565 150 565 110 588 110"/>
+<path class="line" marker-end="url(#sc1)" d="M670 140V190H275V142"/><text class="sub" x="472" y="184">未回答の人に再送・終わったら締切</text>
+</svg>
 
 使うまでの流れは、次のとおりです。
 
@@ -36,7 +53,9 @@
 | 地震連動 | 設定した震度以上の地震が発生した場合に、自動で送信されます。 |
 
 ## 事前準備
-使い方によって、必要な準備が変わります。
+まず、システム管理者が「管理者設定」→「[機能の管理](/ja/feature)」で「安否確認」を「使う」にします。新しく入れたサイトでは、初めは「使わない」です（前から安否確認を使っていたサイトは、「使う」のままです）。
+
+ほかの準備は、使い方によって変わります。
 
 | 使い方 | 必要な準備 |
 | --- | --- |
@@ -273,3 +292,7 @@ http(s)://(ExmentのURL)/data/safety_check_answer
 | メールのリンクを開くと、「リンクが無効です。」と表示される | ・メールの送信後に「APP_KEY」が変更された<br />・リンクの一部が欠けている | ［再送］で新しいリンクを送信してください。 |
 | メールのリンクを開けない | 回答用リンクのURLに、社外からアクセスできない（localhostや社内のIPアドレスなど） | [回答用リンク](/ja/safety_check?id=回答用リンク)を確認し、［再送］で新しいリンクを送信してください。 |
 | LINEでメッセージを送信すると、「無効なコマンドです。」と返信される | ・回答ボタンを押していない<br />・「追加回答の受付時間（分）」を過ぎている<br />・安否確認が締め切られている | 回答ボタンを押してから、続けてメッセージを送信してください。メールの回答画面からも、追加回答を入力できます。 |
+
+## 次のページ
+- [LINE連携](/ja/line)
+- [メール送信設定](/ja/mailsend_setting)

@@ -1,301 +1,293 @@
 # Notification / Email sending settings
-This page explains how to set "notifications", which tell users or given email addresses by mail and other means when decided conditions are met.
+This page explains how to set up notifications: Exment tells users, or given email addresses, by mail and other channels when a condition you choose is met.  
+It is for administrators who set up tables.
 
-A notification is made by deciding the following three things.
+## How a notification works
+A notification is made of three things.
+
+<svg class="flow" viewBox="0 0 760 190" role="img" aria-label="How a notification works">
+<title>The trigger decides when, the target and the action decide who and how, and the template gives the subject and body</title>
+<defs><marker id="nt1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="head" d="M0 0L10 5L0 10z"/></marker></defs>
+<rect class="box" x="10" y="30" width="170" height="90" rx="8"/><text x="95" y="56">Notify trigger</text><text class="sub" x="95" y="80">when</text><text class="sub" x="95" y="100">time, save, button and more</text>
+<rect class="box" x="210" y="30" width="170" height="90" rx="8"/><text x="295" y="56">Target view</text><text class="sub" x="295" y="80">which data (optional)</text><text class="sub" x="295" y="100">narrowed by a filter view</text>
+<rect class="box main" x="410" y="30" width="170" height="90" rx="8"/><text x="495" y="56">Notify action</text><text class="sub" x="495" y="80">how, and to whom</text><text class="sub" x="495" y="100">email, alert, Slack and more</text>
+<rect class="box" x="610" y="30" width="140" height="90" rx="8"/><text x="680" y="56">Template</text><text class="sub" x="680" y="80">subject and body</text><text class="sub" x="680" y="100">variables for the data</text>
+<path class="line" marker-end="url(#nt1)" d="M180 75H208"/>
+<path class="line" marker-end="url(#nt1)" d="M380 75H408"/>
+<path class="line" marker-end="url(#nt1)" d="M580 75H608"/>
+<text class="sub" x="380" y="160">One notification can have several actions (for example email and an in-system alert)</text>
+</svg>
 
 | What to decide | Contents | Where to look |
 |---|---|---|
-| Notification trigger | When to notify (when data is created, when a date comes near, and so on) | Notification type |
-| Notification action | By what to notify (email, in-system alert, Slack and so on) and whom to notify (the notification target) | Types of notification actions |
+| Notification trigger | When to notify (when data is created, when a date comes near, and so on) | [Notification type](#notification-type) |
+| Notification action | How to notify (email, in-system alert, Slack and so on) and whom to notify (the notify target) | [Types of notification actions](#types-of-notification-actions) |
 | Notification template | The subject and body | [Notification template](/mail) |
 
-**Note: to send mail with this function, you need to do the [mail settings](/system_setting?id=system-mail-settings).**
+**Note: to send mail with this feature, set up the [mail settings](/system_setting?id=system-mail-settings) first.**
 
+## Which one to choose
+| You want to | Notify Trigger | Notify Action (examples) |
+| --- | --- | --- |
+| Be told when a renewal date or a deadline comes near | The Passage of Time | Email, In-system alert |
+| Be told when data is created, changed or commented on | Data Create/Update | In-system alert, Slack |
+| Send a message only when someone presses a button | Button | Email |
+| Tell the next person at each step of a request | Workflow (made in Step 3 of the [workflow settings](/workflow_setting)) | Email, In-system alert |
+| Be told when someone sends a public form | Made inside the public form settings ([Public form settings](/publicform)) | Email |
+
+| Where it arrives | Notify Action |
+| --- | --- |
+| The person's mailbox | Email |
+| The bell icon at the top right of Exment | In-system alert |
+| A Slack or Teams channel | Slack, Microsoft Teams (needs the [webhook settings](/notify_webhook)) |
+| The person's Teams chat | Teams (personal) ([Teams personal chat](/notify_teams)) |
+| The person's LINE | LINE (needs [LINE integration](/line)) |
 
 ## Notification type
-A notification trigger is what starts a notification: "when to notify". At present there are the following types.
+A notification trigger is what starts a notification: "when to notify". There are these types.
 
 ### Passage of time
-The notification is executed on the day that is a set number of days before (or after) a date registered in the data.  
-Example: when the contract renewal date is "7/31" and "notify 10 days before" is set, a mail is sent on "7/21".  
-**Note: to use this function, the [task schedule](/additional_task_schedule) must be set beforehand.**
+Exment notifies on the day that is a set number of days before (or after) a date saved in the data.  
+Example: when the contract renewal date is "7/31" and you set "10 days before", the mail is sent on "7/21".  
+**Note: this needs the [task schedule](/additional_task_schedule) (a command the server runs at fixed times) to be set up first.**
 
 ### Create / update / share / comment new data
-The notification is executed at the following times. Use it when you want to know about changes of data quickly.
+Exment notifies at the following times. Use it when you want to know about changes quickly. Check boxes decide which of them notify.
 
-- When data is newly created
-- When data is updated
-- When a comment is made on data
-- When a file is attached to data
-- When data is shared
-  
-Note: by default, the login user who did the update and so on is not notified. To change this, set "If the notification target is a logged-in user, skip the notification" in the [config](/config).  
-Note: nothing is notified at data import. This is because a large number of notifications and mails could be sent.
+- Create: data is created
+- Update: data is updated
+- Delete: data is deleted
+- Share: data is shared
+- Comment: a comment is added
+- Attachment: a file is attached
 
+Note: by default the logged-in user who made the change is not notified. To notify that person too, set "Notify the worker" to YES in the notification.  
+Note: nothing is sent when data is imported, because that could send a very large number of notifications and mails.  
+Note: Exment does not notify about the same data again within 5 minutes (change it with `EXMENT_NOTIFY_SAVED_SKIP_MINUTES` in `.env`).
 
 ### Button
-A button for notification is shown on the data details screen.  
-Press the button to send a message to the given users and email addresses.  
-Saved files can also be attached.
+A notification button is shown on the data details screen.  
+Press it to send a message to the chosen users and email addresses.  
+You can also attach saved files.
 
 ![Notification](img/notify/notify_button1.png)  
 ![Notification](img/notify/notify_button3.png)  
 
 ### Workflow execution
-When a workflow is executed, the creator of the data and the next executing users can be notified.
-
+When a workflow action runs, Exment can notify the creator of the data or the next work user.  
+You make this notification in Step 3 of the [workflow settings](/workflow_setting).
 
 ### Public form: when data registration is completed, and on error
-On a public form, when a general user has entered data and when an error has occurred, a notification can be sent to the general user or to the administrator.  
-Note: for public forms, see [Public form settings](/publicform).
-
-
+When someone outside enters data on a public form, or an error happens, Exment can notify that person or the administrator.  
+You make this notification inside the public form settings. See [Public form settings](/publicform).
 
 ## Types of notification actions
-A notification action is "by what to notify". At present there are the following types.  
-On the notification setting screen, you also set the "notification target": whom to notify.
+A notification action is "how to notify". There are these types.  
+On the notification screen you also set the "Notify Target": whom to notify.
 
 ### Email
-Sends mail to specific email addresses.
+Sends a mail.
 
 #### Notify Target (required)
-
-- ##### Administrator
-Sends mail to the system administrators.
-
-- ##### Have the Role User
-Sends mail to the users who have permission for the target data.
-
-- ##### Create User
-Sends mail to the user who created the target data.
-
-- ##### Specified email address
-Sends mail to the email addresses you enter. Several email addresses can be given.
-
-- ##### Email column
-When the data to notify has a custom column "Email", sends mail to that email address.
-
-- ##### User column
-When the data to notify has a custom column "User", sends mail to the users set in that user column.
-
-- ##### Email column inside "Select (from the list of values in another table)"
-When the custom table of the data has a custom column "Select (from the list of values in another table)" and the referenced table has an email column, sends mail to that email address.
-
-- ##### Specified user
-Sends the notification to the selected users.  
-Note: only users who have permission for the table are shown as candidates. Users without permission cannot be notified.
-
-- ##### Specified organization
-Sends the notification to the selected organizations.  
-Note: only organizations that have permission for the table are shown as candidates. Organizations without permission cannot be notified.
-
-
+| Notify Target | Sent to |
+| --- | --- |
+| Administrator | The system administrators |
+| Have the Role User | Users who have rights to the data |
+| Create User | The user who created the data |
+| Specified email address | The addresses you enter, one per line |
+| Specified user | The users you choose. Only users with rights to the table are offered |
+| Specified organization | The organizations you choose. Shown only when organizations are used; only those with rights to the table are offered |
+| (a column name) | The address in an "Email" column of the data. For a "User" column or a "Select from table" column, the email column of the chosen data. Email columns of the parent table can be chosen too |
 
 ### In-system alert
-When a target user logs in, a notification alert is shown on the notification icon at the top right of the page.
+When the target user logs in, an alert is shown on the notification icon at the top right of the page.  
 ![Notification](img/notify/notify_navbar1.png)  
 
 #### Notify Target (required)
-
-- ##### Administrator
-Sends the notification to the system administrators.
-
-- ##### Have the Role User
-Sends the notification to the users who have permission for the target data.
-
-- ##### Create User
-Sends the notification to the user who created the target data.
-
-- ##### User column
-When the data to notify includes a custom column "User", sends the notification to that user.
-
-- ##### Specified user
-Sends the notification to the selected users.  
-Note: only users who have permission for the table are shown as candidates. Users without permission cannot be notified.
-
-- ##### Specified organization
-Sends the notification to the selected organizations.  
-Note: only organizations that have permission for the table are shown as candidates. Organizations without permission cannot be notified.
-
+| Notify Target | Sent to |
+| --- | --- |
+| Administrator | The system administrators |
+| Have the Role User | Users who have rights to the data |
+| Create User | The user who created the data |
+| Specified user, Specified organization | The users or organizations you choose (only those with rights to the table) |
+| (a "User" column name) | The user chosen in that column |
 
 ### Slack
-Sends the notification to Slack.  
-Note: a Webhook URL is needed to notify. For how to get the URL, see [Settings for notifying a Webhook](/notify_webhook).
+Sends a notification to Slack (Notify Action "Slack").  
+Note: you need a webhook URL. See [Settings for notifying a webhook](/notify_webhook) for how to get one.
 
 #### Mention settings
-Mentions (a way of writing that names the other person) can be added to Slack notifications. There are the following settings for mentions.
+You can add mentions (naming people) to a Slack notification.
 
-- ##### Mention to everyone
-Adds "@here", which mentions everyone, to the Slack notification.
-
-- ##### Individual mention
-Adds individual mentions to the Slack notification.  
-The Slack user IDs used for the mentions must be set separately.  
-For how to set the Slack ID, see [How to set the Slack ID](/notify_webhook?id=how-to-set-the-slack-id).
+| Setting | What it does |
+| --- | --- |
+| Notify all members | Adds "@here", which tells every active member of the channel |
+| Notify Target | Adds a mention for each chosen person. Their Slack user IDs must be saved in the user data first ([How to set the Slack ID](/notify_webhook?id=how-to-set-the-slack-id)) |
 
 #### Mention target
-
-- ##### Administrator
-Sends the notification to the system administrators.
-
-- ##### Have the Role User
-Sends the notification to the users who have permission for the target data.
-
-- ##### Create User
-Sends the notification to the user who created the target data.
-
-- ##### User column
-When the data to notify has a custom column "User", sends the mention to the Slack ID set for the users in that user column.
-
+Choose from Administrator, Have the Role User, Create User and "User" columns.  
+You can choose them only after "Slack ID Setting Column(User)" is set in the system settings.
 
 ### Microsoft Teams
-Sends the notification to Microsoft Teams.  
-Note: a Webhook URL is needed to notify. For how to get the URL, see [Settings for notifying a Webhook](/notify_webhook).  
-Note: mentions cannot be added in Microsoft Teams.
-
+Sends a notification to a Microsoft Teams channel (Notify Action "Microsoft Teams").  
+Note: you need a webhook URL. See [Settings for notifying a webhook](/notify_webhook) for how to get one.  
+Note: Microsoft Teams notifications cannot have mentions.  
+Note: to send to a person's own Teams chat, use the action "Teams (personal)". See [Notify a personal Teams chat](/notify_teams).
 
 ### LINE
-Sends the notification from the LINE Official Account to the LINE of the users. It can also be sent in card form (Flex Message).  
-Note: the users who receive the notification must link their LINE account beforehand. For preparing the LINE Official Account and how to link accounts, see [LINE integration](/line).
+Sends a notification from a LINE official account to the user's LINE. It can also be sent as a card (Flex Message).  
+Note: the users who receive it must link their LINE account first. See [LINE integration](/line) for preparing the official account and linking accounts.
 
 #### Notify Target (required)
-As with "In-system alert", select from the system administrators, the users with permission, the user who created the data, a user column, specified users, specified organizations and so on.  
-Note: the notification is not sent to users who have not linked their LINE account.
-
-
-
+As for the in-system alert, choose from Administrator, Have the Role User, Create User, "User" columns, Specified user, Specified organization and so on.  
+Note: users who have not linked a LINE account receive nothing.
 
 ## List screen display
-From v4.2.0, the place of the notification setting screen changed. It is opened from the following places, depending on the type of the notification trigger.
+Where you open the notification settings depends on the trigger (the place changed in v4.2.0).
 
-- Passage of time; create / update / share / comment of data; button  
-→ Click the notification setting button in the table detail setting dialog of the custom table.
+- The Passage of Time, Data Create/Update, Button  
+→ On the custom table's "Table detail settings", press the [Notify Setting] button.
 ![Notification](ja/img/notify/notify_moved1.png)  
 
 - Workflow  
 → Set it in Step 3 of the workflow settings.
 ![Notification](ja/img/notify/notify_moved2.png)  
 
-
 ## Create New
-1. Click the [New] button at the top right of the list screen.
-
-2. The screen for creating a new notification is displayed. Enter the necessary items.  
-Note: for what to enter, see "Setting item details" below.
-
-3. Click the [Submit] button. The notification setting is created.
+1. Press the [New] button at the top right of the notification list.
+2. On the new notification screen, enter what is needed.  
+   See "[Setting item details](#setting-item-details)" below.
+3. Press [Submit]. The notification is created.
 
 ## Edit
-- Click the [Edit] link in the row you want to edit.  
-The edit screen opens, and you can change the settings.
+- Click the [Edit] link of the row you want to change.  
+The edit screen opens and you can change the settings.
 
 ![Notification](img/notify/notify_edit.png)  
 
 ## Duplication
-- Click the [Copy] link in the row you want to copy.  
-The screen for creating a new one opens with the setting values of that row entered.
+- Click the [Copy] link of the row you want to copy.  
+The new screen opens with the settings of that row filled in.
 
 ![Notification](img/notify/notify_copy.png)  
 
 ## Delete
-To delete a notification, click the [Delete] link in its row.
+To delete a notification, click the [Delete] link of its row.
 
 ![Notification](img/notify/notify_delete.png)  
 
+## Example: mail the person in charge 3 days before the due date
+Say a "Deals" table has a date column "Due date" and a user column "Person in charge". Exment mails that person at 8:00, 3 days before the due date.
+
+1. First set up the [task schedule](/additional_task_schedule) on the server, and the [mail settings](/system_setting?id=system-mail-settings).
+2. On "Table detail settings" of "Deals", press [Notify Setting], then [New].
+3. Enter:
+
+   | Item | Value |
+   | --- | --- |
+   | Notify Name | `deal_limit_3days` |
+   | Notify Display Name | 3 days before the due date |
+   | Notify Trigger | The Passage of Time |
+   | Notify Target Date Column | Due date |
+   | Notification date | 3 |
+   | Before and After Notification | Before |
+   | Notification Time | 8 |
+   | Notify Action | Email |
+   | Notify Target | Person in charge |
+   | Notify Mail Template | the template to use (make one first in [Notification template](/mail) if there is none) |
+
+4. Press [Submit].
+5. To try it at once, run `php artisan exment:notify --name=deal_limit_3days` on the server (see "[Running a notification (passage of time) by command](#running-a-notification-passage-of-time-by-command)" below).
+
+> To skip deals that are already done, make a [condition view](/view?id=condition-view) such as "status is not done" and choose it in "Target view".
+
 ## Setting item details
-Set the "notification name", the "notification condition setting" (when to notify) and the "notification action setting" (by what to notify).
+Set the "Notify Name", the "Notify Trigger Setting" (when to notify) and the "Notify Action Setting" (how to notify).
 
 ### Notification name setting
 ![Notification](ja/img/notify/notify_name.png)
 
 #### Notify Name
 - The name of the notification used by the system.  
-It is used, for example, when "just before the notification is executed" or "after the notification is executed" is set in the trigger conditions of a plugin (trigger).
-- Half-width alphanumeric characters and the symbols "-" and "_" can be used.
-- It must be 30 characters or less, and a name used by another notification cannot be used.
+It is used, for example, by plugins (trigger) to run just before or after a notification.
+- Use half-width letters and numbers, "-" and "_".
+- Up to 30 characters. A name used by another notification cannot be used.
 
 #### Notify Display Name
-- The display name of the notification.
+- The name of the notification shown on the screen.
 
 ### Notification condition setting
 
 ![Notification](img/notify/notify_form1.png)  
 
 #### Enforcement trigger
-Select what starts the notification ("Notify Trigger" on the screen). For details, see [Notification type](#notification-type) above.
+Choose what starts the notification ("Notify Trigger"). See [Notification type](#notification-type) above.
 
 #### Target view
-Select the [filter view](/view?id=condition-view) used to narrow down the data to notify.
+Choose a [condition view](/view?id=condition-view) to narrow the data to notify about. Make the filter view first on the custom table settings.
 
 ### Notification condition setting (elapsed time)
 
 #### Date target column
-Select the date custom column that is the base for deciding whether to notify.  
-The types of custom columns that can be selected are "Date" and "Date and time".  
-Note: when the selected custom table has no "Date" or "Date and time" column, no options are shown.
+Choose the date column that decides when to notify ("Notify Target Date Column").  
+Columns of type "Date" and "Date and time" can be chosen, also from the parent table.  
+Note: if the table has no "Date" or "Date and time" column, there is nothing to choose.
 
 #### Notification date
-Enter the number of days for the notification. Enter "0" to notify on the day itself.
+Enter how many days before (or after) to notify. "0" notifies on the day itself.
 
 #### Before and after notification
-Select whether the notification is made "before" or "after" the registered date.  
-Example: when "Notification date" is 7 and "Before and after notification" is "before", the notification is executed 7 days before the date of the specified field.
+Choose whether to notify "Before" or "After" the saved date.  
+Example: with "Notification date" 7 and "Before", Exment notifies 7 days before that date.
 
 #### Notification time
-The hour at which the notification is executed. Enter 0 to 23.  
-Example: when "6" is entered, the notification is executed at 6:00.
-
+The hour to notify, from 0 to 23.  
+Example: "6" notifies at 6:00.
 
 ### Notification condition setting (data creation / update / share / comment)
 
 #### Notification condition setting
-Set the conditions for the notification.
+Check the operations that notify (create, update, delete, share, comment, attachment).  
+With "Notify the worker" set to YES, the person who made the change is notified too when they are a target.
 ![Notification](img/notify/notify_saved.png)  
-
 
 ### Notification condition setting (button)
 
 #### Button display name
-Enter the name of the button shown on the screen.
+Enter the name of the button shown on the screen (up to 40 characters).
 
 ### Notification condition setting (workflow)
 
 #### Executed Status
-Select the statuses for which the notification is sent. The status after the action is executed is used. Note: when empty, all are targets.
+Choose the statuses that send the notification. The status after the action is used. If empty, all statuses are used.
 
 #### Execute Action
-Select the actions for which the notification is sent. Note: when empty, all are targets.
-
+Choose the actions that send the notification. If empty, all actions are used.
 
 ### Notification action settings
 
-Select the actions of the notification. Several can be selected.  
-For details of the actions, see [Types of notification actions](#types-of-notification-actions).
+Choose the actions of the notification. You can add several.  
+See [Types of notification actions](#types-of-notification-actions) for each action.
 
 ![Notification](ja/img/notify/notify_action1.png)  
 
-
 ### LINE Flex template
-When the notify action is "LINE", select the template of the card sent to LINE. When none is selected, the notification is sent as text.  
-For how to create a template, see [LINE integration](/line?id=line-flex-templates).
-
+When the action is "LINE", choose the card template to send to LINE. If none is chosen, plain text is sent.  
+See [LINE integration](/line?id=line-flex-templates) for making templates.
 
 ### Mail template
-Select the template of the notification to send. To use a new template, create it on the notification template screen first.  
-For details of notification templates, see [Notification template](/mail).
-  
-  
->  **When you send a notification with files attached, the attached files are encrypted if you do the setting of [Encrypting attached files at notification](/notify_encript).**
+Choose the template of the notification ("Notify Mail Template"). To use a new template, make it first on the notification template screen.  
+See [Notification template](/mail).
 
+>  **When a notification has attached files, setting up [encryption of attached files](/notify_encript) encrypts them.**
 
 ## When notification takes time
-The notification process takes a very long time, whether by mail or by Webhook.  
-It is a function for advanced users, but with [delayed execution of notifications](/additional_queue), the next process goes on without waiting for the notification to finish.
-
+Sending notifications, by mail or webhook, can take a long time.  
+With [delayed notifications](/additional_queue) (for advanced users), Exment goes on without waiting for the notification to finish.
 
 ## Running a notification (passage of time) by command
-A notification with the trigger "The Passage of Time" can be executed by hand with a command whenever you like, regardless of the "Notification time" setting.  
-Run one of the following commands.
+A "Passage of time" notification can be run by a command whenever you like, whatever its "Notification time".  
+Run one of these commands.
 
 ~~~
 # Specify the notification ID
@@ -305,4 +297,18 @@ php artisan exment:notify 1
 php artisan exment:notify --name=task_limit_date_notify
 ~~~
 
-  
+## Common problems
+| Problem | Where to look |
+| --- | --- |
+| A "Passage of time" notification does not come | Is the task schedule (cron) running on the server ([task schedule](/additional_task_schedule))? Has the "Notification time" come? You can test with the command above |
+| Mail does not arrive | The [mail settings](/system_setting?id=system-mail-settings) and [mail sending settings](/mailsend_setting). Look in the spam folder too |
+| You changed the data yourself and got nothing | By default the person who made the change is not notified. Set "Notify the worker" to YES |
+| Imported data sends nothing | Imports never notify |
+| A user is not offered in "Specified user" | Does that user have rights to the table ([role groups and permissions](/role_group))? |
+| You cannot choose Slack mention targets | Set "Slack ID Setting Column(User)" in the system settings |
+| "This URL cannot be notified" | Exment does not send to its own server or internal addresses. To allow one, put its host name in `EXMENT_NOTIFY_WEBHOOK_ALLOW_HOSTS` in `.env` |
+
+## Next
+- [Notification template](/mail)
+- [Parameter variables](/params) (values you can put in the subject and body)
+- [Settings for notifying a webhook](/notify_webhook)

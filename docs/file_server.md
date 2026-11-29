@@ -2,7 +2,23 @@
 Share folders and files in a workspace per team, with permissions per folder, versions, previews and a trash. It works like a document library of Box or SharePoint.  
 The files are kept where Exment keeps its files (local, S3, Azure, FTP and so on, as set now).
 
-Note: This feature is available in Exment v7.2.1 or later. <!-- TODO: the version File sharing comes in -->
+This page is for system administrators who start using file sharing, and for people who use workspaces.
+
+Note: This feature is available in Exment v7.2.1 or later.
+
+<svg class="flow" viewBox="0 0 760 230" role="img" aria-label="Workspaces, folders, files and permissions">
+<title>A workspace has members and permissions; folders and files take the permissions of their parent; stopping inheritance gives a folder its own permissions; share links give files to people outside</title>
+<defs><marker id="fs1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="head" d="M0 0L10 5L0 10z"/></marker></defs>
+<rect class="box main" x="10" y="20" width="220" height="90" rx="8"/><text x="120" y="46">Workspace</text><text class="sub" x="120" y="70">members (users, organizations)</text><text class="sub" x="120" y="90">view, upload, edit, manage</text>
+<rect class="box" x="290" y="20" width="200" height="80" rx="8"/><text x="390" y="46">Folder</text><text class="sub" x="390" y="72">takes the parent's permissions</text>
+<rect class="box" x="550" y="20" width="200" height="80" rx="8"/><text x="650" y="46">File</text><text class="sub" x="650" y="72">versions, check-out, preview</text>
+<rect class="box" x="290" y="140" width="200" height="70" rx="8"/><text x="390" y="164">Stop inheriting</text><text class="sub" x="390" y="188">own permissions for it</text>
+<rect class="box group" x="550" y="140" width="200" height="70" rx="8"/><text x="650" y="164">External share link</text><text class="sub" x="650" y="188">expiry and password</text>
+<path class="line" marker-end="url(#fs1)" d="M230 60H288"/>
+<path class="line" marker-end="url(#fs1)" d="M490 60H548"/>
+<path class="line" marker-end="url(#fs1)" d="M390 100V138"/>
+<path class="line" marker-end="url(#fs1)" d="M650 100V138"/>
+</svg>
 
 ## Getting started
 File sharing is off at first. When a system administrator turns "File sharing" on in "Admin Setting" > "[Feature Management](/feature)", "File sharing" appears in the side menu. Who may use it (role groups) is also chosen in Feature Management.
@@ -150,6 +166,16 @@ Each view is written to the audit log.
 | `EXMENT_FILE_SERVER_MEILI` | `false` | Whether Meilisearch is used |
 | `EXMENT_FILE_SERVER_AUDIT` | `true` | Whether the audit log is kept |
 | `EXMENT_FILE_SERVER_NOTIFY` | `true` | Whether follow notices are sent |
+
+## Common problems
+| Problem | Where to look |
+| --- | --- |
+| "File sharing" is not in the menu | Is "File sharing" on in [Feature Management](/feature), and are you in a role group that may use it? |
+| You cannot make a workspace | `EXMENT_FILE_SERVER_WORKSPACE_CREATE` in `.env` (with `admin`, only system administrators can) |
+| Someone cannot see a folder | Is that person a member of the workspace? Did the folder stop inheriting permissions? |
+| Office files do not look as they should | See "[Previews](#previews)" above (LibreOffice or Groupware is needed) |
+| A large file cannot be uploaded | The limits in "[Main settings (.env)](#main-settings-env)", and the limits of PHP and the web server |
+| A share link says it cannot be opened | It has expired, been revoked, or reached its limit of opens. Make a new link |
 
 ## Related
 - [Feature Management](/feature)

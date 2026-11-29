@@ -1,7 +1,20 @@
 # LINE連携
 Exmentと、会社のLINE公式アカウントをつなぐ機能です。  
 Exmentの通知をLINEで受け取れます。LINEに届いた通知カードのボタンから、ワークフローのアクション（承認など）も実行できます。  
-このページでは、つなぐための設定と、通知の作り方を説明します。
+このページでは、つなぐための設定と、通知の作り方を説明します。システム管理者と、通知を作る管理者のためのページです。
+
+<svg class="flow" viewBox="0 0 760 190" role="img" aria-label="LINE 連携のしくみ">
+<title>Exment の通知を LINE 公式アカウントの Messaging API で送り、ユーザーの LINE に届く。ボタンや連携コードは Webhook で Exment に戻る</title>
+<defs><marker id="ln1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="head" d="M0 0L10 5L0 10z"/></marker></defs>
+<rect class="box main" x="10" y="40" width="200" height="90" rx="8"/><text x="110" y="66">Exment</text><text class="sub" x="110" y="90">通知・安否確認</text><text class="sub" x="110" y="110">システム設定の LINE設定</text>
+<rect class="box" x="280" y="40" width="200" height="90" rx="8"/><text x="380" y="66">LINE 公式アカウント</text><text class="sub" x="380" y="90">Messaging API</text><text class="sub" x="380" y="110">チャネル</text>
+<rect class="box" x="550" y="40" width="200" height="90" rx="8"/><text x="650" y="66">ユーザーの LINE</text><text class="sub" x="650" y="90">通知カード</text><text class="sub" x="650" y="110">承認ボタン・連携コード</text>
+<path class="line" marker-end="url(#ln1)" d="M210 70H278"/><text class="sub" x="244" y="60">送る</text>
+<path class="line" marker-end="url(#ln1)" d="M480 70H548"/>
+<path class="line" marker-end="url(#ln1)" d="M548 105H482"/>
+<path class="line" marker-end="url(#ln1)" d="M278 105H212"/><text class="sub" x="244" y="124">Webhook</text>
+<text class="sub" x="380" y="170">ユーザーごとに、先に LINE アカウントを連携しておきます</text>
+</svg>
 
 - LINEとメールで従業員の安否を確認する機能は、[安否確認](/ja/safety_check)をご確認ください。
 - LINE連携は、v7.0.0より利用できます。
@@ -417,3 +430,7 @@ http(s)://(ExmentのURL)/data/line_send_log
 | カードに「承認」「却下」ボタンが表示されない | ・アクションの「コメント」が「必須」<br />・「次のステータスへ進む条件」が「1人以上実行」のアクションで、実行後に次の作業ユーザーの選択が必要（次のステータスに「前アクションの実行ユーザーが選択」のアクションがある）<br />・受信者が、そのアクションを実行できない、またはすでに実行済み<br />・データがすでに処理済み<br />・LINE Flexテンプレートを選択していない | [LINEからワークフローのアクションを実行する](/ja/line?id=lineからワークフローのアクションを実行する)を確認してください。 |
 | 「時間の経過」のLINE通知が送信されない | ・タスクスケジュールが動作していない<br />・「通知時間」がサーバーの時刻と合っていない<br />・「LINE_DEDUPE_MINUTES」により送信されなかった | [タスクスケジュール](/ja/additional_task_schedule)を確認してください。「php artisan exment:notify」で通知を実行して確認することもできます。 |
 | 「詳細を見る」ボタンが表示されない | ExmentのURLが「https://」ではない | Exmentを「https://」のURLで運用してください。 |
+
+## 次のページ
+- [通知](/ja/notify)
+- [安否確認](/ja/safety_check)

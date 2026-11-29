@@ -8,7 +8,20 @@
 | 申請・承認のしくみを、まとめて入れる | 同梱テンプレート「申請パック」 |
 | Excelに書いて、複数のテーブルをまとめて作る | インポート - Excelテンプレート |
 
-テンプレートを取り込むと、カスタムテーブルなどを 1 から作る手間が省けます。
+テンプレートを取り込むと、カスタムテーブルなどを 1 から作る手間が省けます。  
+このページは、テーブルを設定するシステム管理者のためのページです。
+
+<svg class="flow" viewBox="0 0 760 170" role="img" aria-label="テンプレートの書き出しと取り込み">
+<title>ある Exment でテーブルなどをエクスポートして zip にし、ほかの Exment でインポートすると、同じテーブル・メニューなどができる。Exment が用意したテンプレートと Excel のファイルからも取り込める</title>
+<defs><marker id="tp1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="head" d="M0 0L10 5L0 10z"/></marker></defs>
+<rect class="box" x="10" y="20" width="200" height="80" rx="8"/><text x="110" y="46">作った Exment</text><text class="sub" x="110" y="72">テーブル・メニュー・ワークフローなど</text>
+<rect class="box" x="280" y="20" width="200" height="80" rx="8"/><text x="380" y="46">テンプレート（zip）</text><text class="sub" x="380" y="72">設定だけ。データは入らない</text>
+<rect class="box main" x="550" y="20" width="200" height="80" rx="8"/><text x="650" y="46">使う Exment</text><text class="sub" x="650" y="72">同じ設定ができる</text>
+<rect class="box group" x="280" y="120" width="200" height="40" rx="8"/><text class="sub" x="380" y="140">用意されたテンプレート・Excel</text>
+<path class="line" marker-end="url(#tp1)" d="M210 60H278"/><text class="sub" x="244" y="50">エクスポート</text>
+<path class="line" marker-end="url(#tp1)" d="M480 60H548"/><text class="sub" x="514" y="50">インポート</text>
+<path class="line" marker-end="url(#tp1)" d="M480 140C520 140 540 100 560 100"/>
+</svg>
 
 ## ページ表示
 - 左メニューより、「テンプレート」を選択します。  
@@ -40,8 +53,9 @@ http(s)://(ExmentのURL)/template
 
 ##### エクスポート対象  
 このテンプレートに入れるものを選択します。テンプレートをインポートすると、ここで選択した項目が、システムに取り込まれます。  
-選択できる対象は、「テーブル」「メニュー」「ダッシュボード」「役割グループ」「ワークフロー」です。  
+選択できる対象は、「テーブル」「メニュー」「ダッシュボード」「役割グループ」「ワークフロー」「通知」です。初めは「テーブル」と「メニュー」が選ばれています。  
 ※「ワークフロー」は、v7.0.0以降で選択できます。  
+※テンプレートには、設定だけが入ります。登録したデータは入りません。データは[データインポート・エクスポート](/ja/data_import_export)で移します。  
 ![テンプレート画面](img/template/template_export1.png)  
 
 ##### エクスポート対象テーブル
@@ -103,7 +117,7 @@ Exmentで用意しているテンプレートと、過去にアップロード�
 ※承認する人は申請のときに選びます。役割グループで決める形ではありません（ワークフローの権限は、ユーザー・組織・作成ユーザー・列で決めるため）。決まった人が承認する形にしたいときは、「[ワークフロー](/ja/workflow_setting)」で「承認」「差し戻し」のアクションの実行者を変えてください。
 ※テーブル・フォーム・ワークフローは、ふつうのカスタムテーブル・ワークフローと同じように直せます。
 
-<h3 id="import-excel"><a href="#/ja/template?id=import-excel" data-id="import-excel" class="anchor"><span>インポート - Excelテンプレート</span></a></h3>
+<h3 id="import-excel"><a href="#import-excel" data-id="import-excel" class="anchor"><span>インポート - Excelテンプレート</span></a></h3>
 
 Excelテンプレートファイルに必要事項を記入して、テーブル設定などをインポートできます。  
 画面で 1 つずつ作るのとちがい、複数のテーブルなどをまとめて作成できます。
@@ -150,3 +164,27 @@ D列「column_type：列種類」を「select_table」に、AD列「options.sele
 - [Excelテンプレートファイル](https://exment.net/downloads/template/exment_template.xlsx)
 
 - [Excelテンプレートファイル - サンプル](https://exment.net/downloads/sample/template/exment_template_sample.xlsx)
+
+## 例：顧客管理のテーブルを、ほかの Exment に移す
+1. 移す元の Exment で「テンプレート」を開きます。
+2. 「エクスポート」に、次のように入れます。
+   - テンプレート名：`customer_manage`
+   - テンプレート表示名：顧客管理
+   - エクスポート対象：「テーブル」「メニュー」
+   - エクスポート対象テーブル：「顧客」「顧客担当者」
+3. ［送信］を押すと、zip ファイルがダウンロードされます。
+4. 移す先の Exment で「テンプレート」を開き、「インポート」の「テンプレートアップロード(zip)」で、その zip を選んで［送信］を押します。
+5. 「顧客」「顧客担当者」のテーブル・列・フォーム・ビューと、メニューができます。役割グループは入れていないので、[役割グループ](/ja/role_group)で権限をつけます。
+
+## よくある問題
+| こまったこと | 見るところ |
+| --- | --- |
+| インポートしたのに、データが入っていない | テンプレートは設定だけです。データは[データインポート・エクスポート](/ja/data_import_export)で移します |
+| 同じ名前のテーブルがすでにある | インポートすると、同じテーブル名(英数字)のテーブルに設定を足します。先にテスト環境で試してください |
+| インポートしたあと、一部の設定が入っていない | 画面に出る「インポートされません」の一覧の項目は、手で設定します |
+| Excel のテンプレートでエラーになる | シート名と列を変えていないか。「計算式」の列は画面で作ります（上の「注意事項」） |
+| インポートしたテーブルを、ほかのユーザーが開けない | [役割グループ](/ja/role_group)で権限をつけます |
+
+## 次のページ
+- [メニュー](/ja/menu)
+- [役割グループ・権限設定](/ja/role_group)

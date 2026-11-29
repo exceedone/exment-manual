@@ -8,7 +8,20 @@ A "template" puts the settings of tables, columns, forms, menus, dashboards and 
 | Add a mechanism for requests and approvals all at once | Bundled template: Request pack |
 | Write in Excel and create several tables at once | Import - Excel template |
 
-When you import a template, you do not need to create custom tables and so on from scratch.
+When you import a template, you do not need to create custom tables and so on from scratch.  
+This page is for system administrators who set up tables.
+
+<svg class="flow" viewBox="0 0 760 170" role="img" aria-label="Exporting and importing a template">
+<title>Export tables and more from one Exment as a zip and import it into another Exment to get the same tables and menus; bundled templates and Excel files can be imported too</title>
+<defs><marker id="tp1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="head" d="M0 0L10 5L0 10z"/></marker></defs>
+<rect class="box" x="10" y="20" width="200" height="80" rx="8"/><text x="110" y="46">Source Exment</text><text class="sub" x="110" y="72">tables, menus, workflows...</text>
+<rect class="box" x="280" y="20" width="200" height="80" rx="8"/><text x="380" y="46">Template (zip)</text><text class="sub" x="380" y="72">settings only, no data</text>
+<rect class="box main" x="550" y="20" width="200" height="80" rx="8"/><text x="650" y="46">Target Exment</text><text class="sub" x="650" y="72">gets the same settings</text>
+<rect class="box group" x="280" y="120" width="200" height="40" rx="8"/><text class="sub" x="380" y="140">bundled templates, Excel</text>
+<path class="line" marker-end="url(#tp1)" d="M210 60H278"/><text class="sub" x="244" y="50">export</text>
+<path class="line" marker-end="url(#tp1)" d="M480 60H548"/><text class="sub" x="514" y="50">import</text>
+<path class="line" marker-end="url(#tp1)" d="M480 140C520 140 540 100 560 100"/>
+</svg>
 
 ## Page display
 - Select "Template" in the left menu.  
@@ -40,8 +53,9 @@ When you do not upload one, the "No Image" image is shown on the template screen
 
 ##### Export Target  
 Select what to put in this template. When the template is imported, the items selected here are taken into the system.  
-The targets you can select are "Table", "Menu", "Dashboard", "Role group" and "Workflow".  
+The targets you can select are "Table", "Menu", "Dashboard", "Role group", "Workflow" and "Notify". "Table" and "Menu" are chosen at first.  
 Note: "Workflow" can be selected in v7.0.0 or later.  
+Note: a template holds settings only, not the data you saved. Move data with [data import and export](/data_import_export).  
 ![Template screen](img/template/template_export1.png)  
 
 ##### Target Tables
@@ -103,7 +117,7 @@ The information of the tables, forms, views, dashboards and so on defined in the
 Note: the approver is chosen at the time of the request. It is not decided by role group (the permissions of a workflow are decided by user, organization, created user or column). To have fixed people approve, change who executes the "承認" (Approve) and "差し戻し" (Send back) actions in "[Workflow](/workflow_setting)".  
 Note: the tables, forms and workflow can be changed in the same way as ordinary custom tables and workflows.
 
-<h3 id="import-excel"><a href="#/template?id=import-excel" data-id="import-excel" class="anchor"><span>Import - Excel template</span></a></h3>
+<h3 id="import-excel"><a href="#import-excel" data-id="import-excel" class="anchor"><span>Import - Excel template</span></a></h3>
 
 You can fill in the necessary items in an Excel template file and import table settings and so on.  
 Unlike creating them one by one on the screen, several tables and so on can be created at once.
@@ -150,3 +164,27 @@ We recommend trying it in a test environment first and then importing it into th
 - [Excel template file](https://exment.net/downloads/template/exment_template.xlsx)
 
 - [Excel template file - sample](https://exment.net/downloads/sample/template/exment_template_sample.xlsx)
+
+## Example: move customer tables to another Exment
+1. On the source Exment, open "Template".
+2. Under "Export", enter:
+   - Template name: `customer_manage`
+   - Template display name: Customer management
+   - Export Target: "Table" and "Menu"
+   - Export target tables: "Customer" and "Customer contact"
+3. Press [Submit]. A zip file is downloaded.
+4. On the target Exment, open "Template", choose the zip in "Template upload (zip)" under "Import", and press [Submit].
+5. The tables "Customer" and "Customer contact", with their columns, forms and views, and the menu are made. Role groups were not included, so give rights in [role groups](/role_group).
+
+## Common problems
+| Problem | Where to look |
+| --- | --- |
+| The import did not bring any data | A template holds settings only. Move data with [data import and export](/data_import_export) |
+| A table with the same name exists | Importing adds the settings to the table with the same table name. Try it in a test environment first |
+| Some settings are missing after the import | Set the items in the "not imported" list on the screen by hand |
+| The Excel template gives an error | Did you change sheet names or columns? Make "calculation" columns on the screen (see the notes above) |
+| Other users cannot open an imported table | Give rights in [role groups](/role_group) |
+
+## Next
+- [Menu](/menu)
+- [Role groups and permissions](/role_group)

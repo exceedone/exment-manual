@@ -2,7 +2,23 @@
 チームごとのワークスペースにフォルダーとファイルを置いて共有します。フォルダーごとの権限・版の管理・プレビュー・ゴミ箱があります。Box や SharePoint のドキュメントライブラリのように使えます。  
 ファイルの中身は、Exment のファイルの保存先（ローカル・S3・Azure・FTP など、今の設定のまま）に置きます。
 
-※この機能は、Exment v7.2.1 以降で使えます。<!-- TODO: ファイル共有が master に入る版に合わせて直す -->
+このページは、ファイル共有を使い始めるシステム管理者と、ワークスペースを使う人のためのページです。
+
+※この機能は、Exment v7.2.1 以降で使えます。
+
+<svg class="flow" viewBox="0 0 760 230" role="img" aria-label="ワークスペース・フォルダー・ファイルと権限">
+<title>ワークスペースにメンバーと権限があり、フォルダーとファイルは親の権限を引き継ぐ。継承をやめると、そこだけの権限になる。社外へは共有リンクで渡す</title>
+<defs><marker id="fs1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="head" d="M0 0L10 5L0 10z"/></marker></defs>
+<rect class="box main" x="10" y="20" width="220" height="90" rx="8"/><text x="120" y="46">ワークスペース</text><text class="sub" x="120" y="70">メンバー（ユーザー・組織）</text><text class="sub" x="120" y="90">閲覧・アップロード・編集・管理</text>
+<rect class="box" x="290" y="20" width="200" height="80" rx="8"/><text x="390" y="46">フォルダー</text><text class="sub" x="390" y="72">親の権限を引き継ぐ</text>
+<rect class="box" x="550" y="20" width="200" height="80" rx="8"/><text x="650" y="46">ファイル</text><text class="sub" x="650" y="72">版・チェックアウト・プレビュー</text>
+<rect class="box" x="290" y="140" width="200" height="70" rx="8"/><text x="390" y="164">権限の継承をやめる</text><text class="sub" x="390" y="188">そのフォルダーだけの権限</text>
+<rect class="box group" x="550" y="140" width="200" height="70" rx="8"/><text x="650" y="164">社外への共有リンク</text><text class="sub" x="650" y="188">期限・パスワード付き</text>
+<path class="line" marker-end="url(#fs1)" d="M230 60H288"/>
+<path class="line" marker-end="url(#fs1)" d="M490 60H548"/>
+<path class="line" marker-end="url(#fs1)" d="M390 100V138"/>
+<path class="line" marker-end="url(#fs1)" d="M650 100V138"/>
+</svg>
 
 ## はじめに使う
 ファイル共有は、はじめは「使わない」です。システム管理者が「管理者設定」→「[機能の管理](/ja/feature)」で「ファイル共有」を「使う」にすると、左のメニューに「ファイル共有」が出ます。使える人（役割グループ）も、機能の管理で選べます。
@@ -150,6 +166,16 @@ Groupware の ibisOffice なら、LibreOffice も Docker も要らず、レン�
 | `EXMENT_FILE_SERVER_MEILI` | `false` | Meilisearch で探すか |
 | `EXMENT_FILE_SERVER_AUDIT` | `true` | 操作の記録を残すか |
 | `EXMENT_FILE_SERVER_NOTIFY` | `true` | フォローのお知らせを送るか |
+
+## よくある問題
+| こまったこと | 見るところ |
+| --- | --- |
+| メニューに「ファイル共有」が出ない | 「[機能の管理](/ja/feature)」で「ファイル共有」が「使う」か。使える役割グループに入っているか |
+| ワークスペースを作れない | `.env` の `EXMENT_FILE_SERVER_WORKSPACE_CREATE`（`admin` のときは、システム管理者だけが作れます） |
+| フォルダーが見えない人がいる | その人がワークスペースのメンバーか。フォルダーの権限の継承をやめていないか |
+| Office のファイルが見た目どおりに出ない | 上の「[プレビュー](#プレビュー)」（LibreOffice か Groupware が必要です） |
+| 大きなファイルがアップロードできない | 「[主な設定（.env）](#主な設定（-env）)」の上限と、PHP・Web サーバーの上限 |
+| 共有リンクで「リンクを開けません」と出る | 期限切れ・取り消し済み・回数の上限のどれかです。新しいリンクを作ります |
 
 ## 関連項目
 - [機能の管理](/ja/feature)

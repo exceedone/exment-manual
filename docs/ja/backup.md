@@ -1,5 +1,6 @@
 # バックアップ・リストア
-Exmentのデータを保存しておく「バックアップ」と、保存したデータで元に戻す「リストア」のしかたです。
+Exmentのデータを保存しておく「バックアップ」と、保存したデータで元に戻す「リストア」のしかたです。  
+システム管理者と、サーバーを管理する人のためのページです。
 
 | したいこと | 見るところ |
 |---|---|
@@ -15,12 +16,29 @@ Exmentのデータを保存しておく「バックアップ」と、保存し�
 - 毎日バックアップを取っておき、予期しない障害に備える。
 - 今ある環境から別の環境に全データを移行する。（実施前に、必ず動作確認をお願いいたします。）
 
-バックアップ対象は、以下の通りです。
+バックアップ対象は、以下の通りです。画面の「バックアップ対象」で、入れるものを選べます。
 - データベース
 - プラグインファイル
 - 添付ファイル
 - ログファイル
 - 設定ファイル
+
+<svg class="flow" viewBox="0 0 760 220" role="img" aria-label="バックアップに入るものと置き場所">
+<title>データベース・プラグイン・添付ファイル・ログ・設定ファイルを 1 つの zip にし、サーバーの storage/app/backup/list に置く。ダウンロードしてほかの場所にも残し、リストアでは zip から元に戻す</title>
+<defs><marker id="bk1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="head" d="M0 0L10 5L0 10z"/></marker></defs>
+<rect class="box group" x="10" y="10" width="230" height="200" rx="10"/><text x="125" y="30">バックアップ対象</text>
+<rect class="box" x="30" y="44" width="190" height="28" rx="6"/><text class="sub" x="125" y="58">データベース</text>
+<rect class="box" x="30" y="76" width="190" height="28" rx="6"/><text class="sub" x="125" y="90">プラグインファイル</text>
+<rect class="box" x="30" y="108" width="190" height="28" rx="6"/><text class="sub" x="125" y="122">添付ファイル</text>
+<rect class="box" x="30" y="140" width="190" height="28" rx="6"/><text class="sub" x="125" y="154">ログファイル</text>
+<rect class="box" x="30" y="172" width="190" height="28" rx="6"/><text class="sub" x="125" y="186">設定ファイル</text>
+<rect class="box main" x="300" y="70" width="200" height="80" rx="8"/><text x="400" y="96">バックアップの zip</text><text class="sub" x="400" y="122">storage/app/backup/list</text>
+<rect class="box" x="560" y="20" width="190" height="70" rx="8"/><text x="655" y="44">ダウンロード</text><text class="sub" x="655" y="68">ほかの場所にも残す</text>
+<rect class="box" x="560" y="130" width="190" height="70" rx="8"/><text x="655" y="154">リストア</text><text class="sub" x="655" y="178">一覧から選ぶ・アップロード</text>
+<path class="line" marker-end="url(#bk1)" d="M240 110H298"/><text class="sub" x="270" y="100">まとめる</text>
+<path class="line" marker-end="url(#bk1)" d="M500 95C530 95 530 55 558 55"/>
+<path class="line" marker-end="url(#bk1)" d="M500 125C530 125 530 165 558 165"/>
+</svg>
 
 ## 注意
 - 別の環境に移行するときは、環境によっては、正常に完了しないことがあります。  
@@ -83,7 +101,16 @@ http(s)://(ExmentのURL)/backup
 定期的にバックアップを取っておくと、データを大きくまちがえて更新してしまったときなどにも、復元できます。  
 **※事前に、[タスクスケジュール](/ja/additional_task_schedule)設定を行う必要があります。**
 
-例として、「夜間3時」に「1日おき」に、「7世代分のバックアップ」を取る設定のしかたです。  
+例として、「夜間3時」に「毎日」、「7世代分のバックアップ」を取る設定のしかたです。  
+
+| 項目 | 入れる値 |
+| --- | --- |
+| 自動バックアップ | YES |
+| バックアップ対象 | すべて |
+| 自動バックアップ実行間隔(日) | 1（「3」なら 3 日ごと） |
+| 自動バックアップ開始時間(時) | 3 |
+| 保存世代数 | 7（古いものから消えます） |
+
 
 - 「バックアップ設定」より、「自動バックアップ」の選択を「YES」にします。
 ![バックアップ画面](img/backup/backup7.png)  
@@ -93,7 +120,7 @@ http(s)://(ExmentのURL)/backup
 
 - その後、ページ下部の［保存］ボタンをクリックします。  
 
-<h3 id="backup_command"><a href="#/ja/backup?id=backup_command" data-id="backup_command" class="anchor"><span>(上級者向け)コマンドによるバックアップ</span></a></h3>
+<h3 id="backup_command"><a href="#backup_command" data-id="backup_command" class="anchor"><span>(上級者向け)コマンドによるバックアップ</span></a></h3>
 
 コマンドでもバックアップできます。プロジェクトのルートディレクトリで、以下のコマンドを実行してください。
 
@@ -115,7 +142,9 @@ php artisan exment:backup --target=database,attachment
 ~~~
 
 
-<h3 id="check_backup_db"><a href="#/ja/backup?id=check_backup_db" data-id="check_backup_db" class="anchor"><span>バックアップに DB が入っているか確かめる</span></a></h3>
+<a id="check-backup-db"></a>
+
+<h3 id="check_backup_db"><a href="#check_backup_db" data-id="check_backup_db" class="anchor"><span>バックアップに DB が入っているか確かめる</span></a></h3>
 
 mysqldump のクライアントとデータベースの組み合わせによっては、v7.2.8 までは、バックアップが「成功」と出ても、データベースが入っていないことがありました（`.sql` のファイルが 0 バイト）。たとえば、MariaDB 11.4 以降のクライアントのツールと、自己署名の証明書を使う MySQL 8、または TLS のない MariaDB の組み合わせです。**このバックアップでリストアすると、データベースが空になります。**
 
@@ -248,7 +277,7 @@ SQLServerを使用している場合、現状Exmentでは画面からのバッ�
 
 
 
-<h3 id="restore_command"><a href="#/ja/backup?id=restore_command" data-id="restore_command" class="anchor"><span>(上級者向け)コマンドによるリストア</span></a></h3>
+<h3 id="restore_command"><a href="#restore_command" data-id="restore_command" class="anchor"><span>(上級者向け)コマンドによるリストア</span></a></h3>
 
 コマンドでもリストアできます。
 
@@ -272,7 +301,7 @@ php artisan exment:restore (zipファイル名)
 php artisan exment:restore (zipファイル名) --yes
 ~~~
 
-<h3 id="change_backup_target"><a href="#/ja/backup?id=change_backup_target" data-id="change_backup_target" class="anchor"><span>(上級者向け)バックアップ先の変更</span></a></h3>
+<h3 id="change_backup_target"><a href="#change_backup_target" data-id="change_backup_target" class="anchor"><span>(上級者向け)バックアップ先の変更</span></a></h3>
 
 通常、バックアップファイルは、Webサーバーの中に置かれます。  
 バックアップファイルを別の場所に置くこともできます。別の場所に置いておけば、Webサーバーが故障して起動できなくなっても、その場所からバックアップファイルをダウンロードして、Exmentを復元できます。
@@ -283,3 +312,18 @@ php artisan exment:restore (zipファイル名) --yes
 ### 注意事項
 - サーバーによっては、バックアップ先を変更できないことがあります。  
 特にレンタルサーバーの場合、**提供会社の設定により、FTPなどを制限している場合がございます**。あらかじめご了承ください。
+
+## よくある問題
+| こまったこと | 見るところ |
+| --- | --- |
+| 自動バックアップが取れていない | サーバーの[タスクスケジュール](/ja/additional_task_schedule)が動いているか。失敗はログに出ます（[ログ](/ja/logs)） |
+| バックアップが「成功」なのに、データベースが入っていない | 上の「[バックアップに DB が入っているか確かめる](#check_backup_db)」 |
+| バックアップ画面にエラーが出る | [トラブルシューティング](/ja/troubleshooting#バックアップ・リストアに失敗する)（mysqldump などの準備） |
+| 大きなバックアップをアップロードできない | 「[容量が大きくてアップロードできない場合](#容量が大きくてアップロードできない場合)」 |
+| リストアのあと、画面がメンテナンス中のまま | [メンテナンスモードの解除](/ja/troubleshooting?id=メンテナンスモードの解除) |
+| SQL Server を使っている | 画面のバックアップは使えません。[バックアップ・リストア（SQL Server）](/ja/backup_sqlserver) |
+| サーバーが壊れたときのために、ほかの場所にも残したい | バックアップをダウンロードしておくか、[ファイルの保存先](/ja/additional_file_saveplace)を変えます |
+
+## 次のページ
+- [アップデート](/ja/update)（アップデートの前に、バックアップを取ってください）
+- [ログ](/ja/logs)
