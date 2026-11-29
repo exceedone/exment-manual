@@ -1,45 +1,64 @@
 # Feature Management
 Decide which features and plugins are used, who may use them, and whether their menus are shown.  
-Exment is used by many sites, so a new feature is off at first. Until a system administrator turns it on, it is not in the menu, and its pages cannot be opened even by their URL. Updating Exment does not change the pages or the menu of your site.
+This page is for system administrators. Exment is used by many sites, so a new feature is off at first. Until a system administrator turns it on, it is not in the menu, and its pages cannot be opened even by their URL. Updating Exment does not change the pages or the menu of your site.
 
 Note: this screen is available in Exment v7.2.1 or later.
 
 ## The page
-Log in as a system administrator and open "Admin Setting" → "Feature Management" (the URL is `/feature`).  
-Only system administrators can open this page.
+1. Log in as a system administrator and open "Settings: System" → "Feature Management" (on sites used since older versions, "Admin Setting" → "Feature Management"; the URL is `/feature`). Only system administrators can open this page.
+2. Turn on "Use" of the feature you want, and decide "Who may use it" and "Menu".
+3. Press [Save] at the bottom of the page.
 
 ![Feature Management (Japanese screen)](ja/img/feature/feature1.png)
 
-The page has two parts: "Features of Exment" at the top and "Plugins" below.
+The page has three parts: "Features of Exment" at the top, "Plugins" below it, and "Free official plugins (bundled with Exment)". The "Manual" link of each row opens the manual of that feature.
+
+### Example: let only the sales department use file sharing
+1. In "Features of Exment", turn on "Use" of "File sharing".
+2. In "Who may use it", choose "Users of the chosen role groups" and choose the role group of the sales department.
+3. Turn on "Show" under "Menu" and press [Save].
+4. "File sharing" appears in the menu of the people in sales. Then create a workspace on the file sharing page and add members (only system administrators can create one). Others do not see the menu; opening the URL shows "You do not have permission to use this feature."
 
 ## Features of Exment
 New features of Exment itself:
 
-| Name | Content |
-| --- | --- |
-| File sharing | Workspaces, folders, versions and share links. Turning it off does not remove the files. (Shown only in versions that have File sharing) |
-| Studio | The list of screens, making screens, and the phone app (/app). For those who may set tables. |
-| Data maintenance | Tidy the data of a table at once (for now: delete the attachments at once). For those who may set tables. (v7.3.0 and later) [Data maintenance](/data_maintenance) |
+| Name | Content | Key |
+| --- | --- | --- |
+| File sharing | Workspaces, folders, versions and share links. Turning it off does not remove the files ([File sharing](/file_server)) | `file_server` |
+| Studio | The list of screens, making screens, and the phone app (/app) ([Studio](/studio)) | `studio` |
+| API keys of the users | The users of the chosen role groups make API keys of their own ([API keys](/api_key)) | `api_keys` |
+| API for the members of organizations and role groups | Read and change the users of an organization and the users and organizations of a role group with the API | `api_members` |
+| MCP (connect from an AI) | An AI such as Claude searches and reads the data the person may see ([MCP server](/mcp)) | `mcp` |
+| Safety check | Asks whether the users are safe, as after an earthquake ([Safety check](/safety_check)) | `safety_check` |
+| Data maintenance | Tidy the data of a table at once (for now: delete the attachments at once). (v7.2.6 and later) [Data maintenance](/data_maintenance) | `data_maintenance` |
+| Teams notifications (personal chat) | Notifications to a person's Teams chat through a Teams workflow ([Teams personal chat](/notify_teams)) | `teams_notify` |
+| Tuning | The check of the settings that make the site faster ([Tuning](/tuning)). **On from the start** | `tuning` |
+| Maintenance mode | Only the system administrators get in, for example while you move data ([Maintenance mode](/maintenance)) | `maintenance_mode` |
+| Scheduled jobs | The jobs the cron runs, their runs and "Run now" ([Scheduled jobs](/scheduled_jobs)) | `scheduled_jobs` |
+| Temporary raise of the API rate limit | Lets a user or an API client make more API requests per minute until a time | `api_rate_raise` |
+
+Note: File sharing is shown only in versions that have it.
 
 For each feature, decide these three.
 
 | Item | Content |
 | --- | --- |
-| Use | Whether the feature is used on this site. It is off at first. |
-| Who may use it | "All users" or "Users of the chosen role groups". With none chosen, only the system administrators can use it. System administrators can always use it. |
-| Menu | Whether to "Show" it in the menu. It is shown only to those who may use it. When there is no menu row, "There is no menu row. Saving makes it." is shown. |
+| Use | Whether the feature is used on this site. It is off at first (only Tuning is on). |
+| Who may use it | "All users" or "Users of the chosen role groups". With none chosen, only the system administrators can use it. System administrators can always use it. Some features do not ask it here (see the note below). |
+| Menu | Whether to "Show" it in the menu. It is shown only to those who may use it. When there is no menu row, "Not in the menu. Saving adds it at the end of "Settings: System"." is shown. |
 
-The "Status" column shows:
+The "Use / Don't use" column shows:
 
 | Status | Meaning |
 | --- | --- |
 | New | No one has decided on the feature yet (it is off). |
-| In use | It is on and can be used. |
+| Active | It is on and can be used. |
 | Not available in this environment | The server keeps it off ([Lock features on the server](/feature?id=lock-features-on-the-server)). It cannot be turned on from this page. |
 | It cannot be used because a feature it needs is off. | A feature that works only with another feature ("Only while "..." is used." is shown), and that feature is off. |
 
-Note: Of the users chosen here, only those who may set tables can use Studio.  
-Note: Whether the API, the public forms and others are used is in the [System setting](/system_setting) as before.
+Note: the list and the making of screens in Studio: only those chosen here who may set tables. The phone app: those chosen here.  
+Note: some features do not ask who may use them. Data maintenance: the users who may set the table. The API for the members: system administrators and those who may manage role groups. Tuning, maintenance mode, scheduled jobs and the temporary raise of the API rate limit: system administrators only. Teams notifications do not ask it either.  
+Note: whether the API, the public forms and others are used is in the [System setting](/system_setting) as before.
 
 <!-- Screenshot: one row of a feature of Exment (Use, Who may use it, Menu) (img/feature/feature_core.png). After #1861 is merged -->
 
@@ -49,12 +68,12 @@ The page does not keep a second copy of their settings: it shows the settings th
 
 | Item | Content |
 | --- | --- |
-| Use | The same as the active flag of the plugin. When it is inactive, "The plugin is inactive" is shown. To change it, use "Change it in the plugin settings" and change it on the [Plugin](/plugin) page. |
-| Who may use it | The same as the "access" permission of the plugin in the role groups. Change it on the [Role group](/role_group) page. |
-| Menu | Whether it is shown in the menu. Only this one is decided on this page. |
+| Use | The same as the active flag of the plugin. When it is inactive, "Inactive" is shown. To change it, use "Change it in the plugin settings" and change it on the [Plugin](/plugin) page. |
+| Who may use it | The same as the "Access" permission of the plugin in the role groups. Changing it here changes the permission of the role groups too ([Role group](/role_group)). |
+| Menu | Whether it is shown in the menu. |
 
-Note: A plugin of a type everyone can use, or a plugin set to "all users can use it", says so.  
-Note: When a plugin has registered features of its own (as a web mail), each of them has a row under the plugin. A feature in a plugin is off at first too. Of those who may use the plugin, the users chosen here can use it.
+Note: a plugin of a type everyone can use, or a plugin set to "all users can use it", says so.  
+Note: when a plugin has registered features of its own (as a web mail), each of them has a row under the plugin. A feature in a plugin is off at first too. Of those who may use the plugin, the users chosen here can use it.
 
 <!-- Screenshot: a plugin row and the rows of the features in it (img/feature/feature_plugin.png). After #1861 is merged -->
 
@@ -68,6 +87,7 @@ Exment comes with free official plugins (Project Management, Support Desk and Gr
 - Updating Exment does not switch the plugins in use by itself. See [Updates and the bundled official plugins](/update?id=updates-and-the-bundled-official-plugins).
 - A plugin installed manually before stays as it is (it is not installed again). Only when the bundled one is newer, it is shown. Once it is replaced by the bundled version, you cannot go back to the manual one.
 - A bundled plugin is installed only after its signature by Exceed One is checked. A plugin whose signature does not match is not listed.
+- **To get the newest version right away**: download the zip of the plugin and the .json of the same name (the version information) from where they are published, upload them in "Install a downloaded version" and press [Check and install]. The signature is checked first. Uploading on the Plugins page does not check the signature and does not keep the previous version.
 - On a site where the provider changes the versions (as a SaaS), "The versions are changed by the provider of this site." is shown without the buttons (`EXMENT_BUNDLED_PLUGINS_UPDATES=false` in `.env`).
 
 #### Notices of security fixes
@@ -94,7 +114,7 @@ Opening the URL of a feature that cannot be used shows one of these messages.
 
 | Message | When |
 | --- | --- |
-| This feature is not used on this site. | The feature is off (or the server keeps it off). System administrators also get a link to Feature Management. |
+| This feature is not used on this site. | The feature is off (or the server keeps it off). System administrators also get an "Open Feature Management" link; others see "If you need it, please contact your administrator." |
 | You do not have permission to use this feature. Please contact your administrator. | The feature is on, but the user is not one of those who may use it. |
 
 Both have a "Back to home" link. From the API, the same message comes back as JSON (404 when the feature is not used, 403 without permission).
@@ -107,31 +127,41 @@ Updating Exment keeps what the site used.
 - The features the site used before the update are on, and look as before.
   - File sharing: the site has at least one workspace
   - Studio: someone has opened the pages of Studio or the phone app (checked in the operation log)
+  - Safety check: the site had the safety check before
 - A feature that only had a menu and was not used is off.
 - The active flag of the plugins and the permissions of the role groups do not change.
 - The features a plugin already had stay on in the sites that had the plugin before.
-- A new installation starts with everything off.
-- A "Feature Management" menu is added under "Admin Setting".
+- A new installation starts with everything off except Tuning.
+- A "Feature Management" menu is added under "Settings: System" (or "Admin Setting").
 
 ## Lock features on the server
 With `EXMENT_FEATURES_LOCKED` in the `.env` of the server, features stay off whatever the system administrators of the site choose.  
-Use it for a service that does not offer them (as a SaaS). Write the keys separated by commas.
+Use it for a service that does not offer them (as a SaaS). Write the keys from the "Key" column of the table in [Features of Exment](/feature?id=features-of-exment), separated by commas.
 
 ~~~
 EXMENT_FEATURES_LOCKED=file_server,studio
 ~~~
 
-| Key | Feature |
-| --- | --- |
-| `file_server` | File sharing |
-| `studio` | Studio (with the phone app) |
-
 A locked feature shows "Not available in this environment" on this page.
 
-Note: After changing `.env` on a server that caches its configuration, run `php artisan config:clear` (or `php artisan config:cache`).
+Note: after changing `.env` on a server that caches its configuration, run `php artisan config:clear` (or `php artisan config:cache`).
 
 ## The order of the rules
 Whether a feature can be used is decided from the top. A lower rule never opens more than the one above it.
+
+<svg class="flow" viewBox="0 0 760 120" role="img" aria-label="The order in which Feature Management decides">
+<title>The server, Use on the site, who may use it, then the permissions inside the feature; only when all pass can it be used</title>
+<defs><marker id="ft1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="head" d="M0 0L10 5L0 10z"/></marker></defs>
+<rect class="box" x="10" y="24" width="150" height="72" rx="8"/><text x="85" y="48">1. Server</text><text class="sub" x="85" y="72">FEATURES_LOCKED</text>
+<rect class="box" x="186" y="24" width="150" height="72" rx="8"/><text x="261" y="48">2. Use</text><text class="sub" x="261" y="72">this page</text>
+<rect class="box" x="362" y="24" width="150" height="72" rx="8"/><text x="437" y="48">3. Who may use it</text><text class="sub" x="437" y="72">role groups</text>
+<rect class="box" x="538" y="24" width="120" height="72" rx="8"/><text x="598" y="48">4. Inside</text><text class="sub" x="598" y="72">table rights etc.</text>
+<rect class="box main" x="684" y="24" width="66" height="72" rx="8"/><text x="717" y="60">Allowed</text>
+<path class="line" marker-end="url(#ft1)" d="M160 60H184"/>
+<path class="line" marker-end="url(#ft1)" d="M336 60H360"/>
+<path class="line" marker-end="url(#ft1)" d="M512 60H536"/>
+<path class="line" marker-end="url(#ft1)" d="M658 60H682"/>
+</svg>
 
 1. **The server**: the features in `EXMENT_FEATURES_LOCKED` cannot be used.
 2. **Use on the site**: no one can use a feature that is off.
@@ -159,6 +189,15 @@ if (!Features::allowed('exment_groupware.mail')) {
 - The pages in `endpoints` show the messages above when the feature cannot be used.
 - With `existing => true`, the feature stays on in the sites that had the plugin before (for a feature the plugin already had).
 - With the key of another feature in `requires`, the feature cannot be used while that one is off.
+- With a page of the manual (or an https:// URL) in `manual`, the row on this page and the help of its pages open it.
+
+## Common problems
+| Problem | Where to look |
+| --- | --- |
+| It is on, but it is not in the menu | Is "Show" under "Menu" on? Is the logged-in user among "Who may use it"? |
+| It says "Not available in this environment" and cannot be changed | `EXMENT_FEATURES_LOCKED` in the `.env` of the server keeps it off. Ask the server administrator |
+| Saving says "The form was cut on the way, so nothing was saved" | PHP's `max_input_vars` is too small ([Changing PHP settings](/additional_php_ini)) |
+| A new version of an official plugin does not appear | It arrives when Exment is updated ([Updates and the bundled official plugins](/update?id=updates-and-the-bundled-official-plugins)) |
 
 ## Related
 - [System setting](/system_setting)

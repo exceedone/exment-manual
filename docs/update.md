@@ -1,5 +1,5 @@
 # Update
-How to bring Exment to a newer version.  
+How to bring Exment to a newer version. This page is for the infrastructure staff who work on the server.  
 See the [release notes](/release_note) for what changed in each version.
 
 ## The steps
@@ -9,13 +9,13 @@ See the [release notes](/release_note) for what changed in each version.
 4. **Check after the update** (including the new versions of the bundled official plugins)
 
 ## 1. Check your current version
-- On the screen: "System Setting" → "System version information" → "Current version"
+- On the screen: "System version information" at the bottom of [Basic Setting] in "System Setting" → "Current version"
 - In a file: the `version` of `exceedone/exment` in `composer.lock`
 
 ## 2. Take a backup
 Take a backup of the data before the update. See [Backup](/backup) for details.
 
-- Log in to Exment as an administrator and open "Admin Setting" → "Backup" in the left menu.
+- Log in to Exment as an administrator and open "Settings: System" → "Backup" in the left menu (on sites used since older versions, "Admin Setting" → "Backup").
 - Press the [Backup] button at the top right. A backup of the data and the attached files is made.
 - Click the backup file and download it.
 
@@ -143,10 +143,9 @@ Please read the pages of every border between your current version and the newes
 When a newer version exists, the dashboard shows this.
 ![Custom table screen](img/update/show_version.png)
 
-The "currently installed version" and the "latest version" are kept in the session, so that they are not looked up on every screen; the values stay until you log out.
+The "currently installed version" and the "latest version" are kept in the cache for a while (about an hour), so that they are not looked up on every screen.
 
-Therefore, **even after an update, the notice "There is a new version" can stay**.  
-Log out and log in again to refresh it.
+Therefore, **even after an update, the notice "There is a new version" can stay for a while**. It goes away with time. To clear it at once, run `php artisan cache:clear` on the server.
 
 ## Updates and the bundled official plugins
 From Exment v7.2.1, the free official plugins (Project management, Support Desk, Groupware) are bundled with Exment (the package exceedone/exment-plugins-release).
@@ -192,3 +191,17 @@ An Exment version is "major . minor . patch" (for example v7.1.0). Which number 
 
 ## Others
 - Installing a development version, going back to an older version, or replacing the program for a while: [development and older versions](/update_tmp)
+
+## Common problems
+| Problem | Where to look |
+|---|---|
+| `composer update` does not find the new version | Right after a release, wait 10 to 20 minutes and run it again |
+| `composer update` stops on Xserver | Use `composer update --ignore-platform-reqs` (see "On a rental server (Xserver, etc.)" above) |
+| The screens look broken after the update | Press Ctrl+F5 in the browser |
+| An error after the update; the site does not open | [Troubleshooting](/troubleshooting). The details of the error are in `storage/logs/laravel.log` |
+| The version does not go up (stays on v6 and so on) | A major version change needs the steps of [Updating from an old version](/update?id=updating-from-an-old-version) |
+
+## Next
+- [Release notes](/release_note)
+- [Auto update](/update_auto)
+- [Support periods](/support_policy)

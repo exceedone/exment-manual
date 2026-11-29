@@ -1,11 +1,15 @@
 # Scheduled jobs
-The jobs that the cron of the server (`php artisan schedule:run`) runs at set times. Open it from "Settings: System" → "Scheduled Jobs" (URL `/scheduled_jobs`).
+The jobs that the cron of the server (`php artisan schedule:run`) runs at set times. Open it from "Settings: System" → "Scheduled Jobs" (URL `/scheduled_jobs`).  
+It is for system administrators. Here you can check that notifications, the automatic backup and the batches of plugins run.
 
 Note: this screen is available in Exment v7.2.6 or later.  
 Note: only system administrators can see this screen.
 
 ## Turn it on
-In [Feature Management](/feature), set "Scheduled jobs" to "Use". It is off at first. While it is off, the page cannot be opened (404).
+1. In [Feature Management](/feature), set "Scheduled jobs" to "Use" and press [Save]. It is off at first. While it is off, the page cannot be opened (404).
+2. Open "Settings: System" → "Scheduled Jobs".
+3. In the cron part, check that the cron runs.
+4. In the list of jobs, look at "Last run" and the recent runs of the job you want to check.
 
 The runs are kept only while the feature is used.
 
@@ -46,3 +50,15 @@ php artisan exment:schedule-status --json   # per job: the last run and the fail
 ~~~
 
 On a SaaS, each tenant sees only its own jobs and runs.
+
+## Common problems
+| Problem | Where to look |
+|---|---|
+| It says the cron has never run schedule:run | The cron of the server is not set. Set it as in [Task Schedule](/additional_task_schedule) |
+| The cron runs, but a job is "Not run" | The reason is shown (for example, its feature is not used). Check [Feature Management](/feature) |
+| "Run now" cannot be pressed | PHP's `proc_open` cannot be used on this server. The cron still runs the jobs |
+| A job ends in "Failed" | Look at the output (the last 4KB) of the recent run and at `storage/logs/laravel.log` |
+
+## Next
+- [Task Schedule](/additional_task_schedule)
+- [Tuning](/tuning)
