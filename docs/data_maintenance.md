@@ -3,7 +3,7 @@ A page where the administrators of a table tidy its data at once. Open "Data Mai
 
 This page is for the administrators of a table.
 
-Note: this page is in Exment v7.2.10 and later.  
+Note: this page is in Exment v7.2.6 and later.  
 Note: turn "Data maintenance" on in [Feature management](/feature). It is off at first.  
 Note: the users who may use it are those with the "Table settings" permission of the table (system administrators included).
 
