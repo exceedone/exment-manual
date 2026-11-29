@@ -7,6 +7,7 @@ Currently, the following processes can run later.
 - Sending mail
 - Sending to Slack
 - Sending to Microsoft Teams
+- Sending to Chatwork ([Notifications to Chatwork](/notify_chatwork))
 
 ## Notes
 - In delayed execution, processes (jobs) are kept in a waiting line called a "queue" and run in a process separate from the screen.
