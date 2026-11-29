@@ -48,6 +48,10 @@
         "link": "/ja/api"
       },
       {
+        "text": "プラグインを作る（開発者向け）",
+        "link": "/ja/developer"
+      },
+      {
         "text": "バックアップする",
         "link": "/ja/backup"
       },
@@ -106,6 +110,10 @@
         "link": "/api"
       },
       {
+        "text": "Build a plugin (developers)",
+        "link": "/developer"
+      },
+      {
         "text": "Back up",
         "link": "/backup"
       },
@@ -162,6 +170,10 @@
       {
         "text": "Kết nối hệ thống khác (API)",
         "link": "/api"
+      },
+      {
+        "text": "Tạo plugin (cho nhà phát triển)",
+        "link": "/developer"
       },
       {
         "text": "Sao lưu",

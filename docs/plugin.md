@@ -4,7 +4,7 @@ This page explains the types of plugins, and how to upload, set, delete and give
 
 - To see how to install one right away, see "[Management method](/plugin?id=management-method)".
 - For the official plugins made by Exceed One, see [Official plugins](/plugin_official).
-- To make a plugin yourself, see [Plugin development method](/plugin_quickstart.md).
+- To make a plugin yourself, see the [Developer guide](/developer) and [Your first plugin in 10 minutes](/plugin_first).
 
 ## What is a plugin
 When the standard functions of Exment are not enough for your business, you can add functions by uploading a program (a zip file) from the screen. This is a "plugin".  
@@ -32,9 +32,12 @@ There are currently the following types of plugins.
 You can add a button to the Exment list screen or form screen, and run a process when it is clicked.  
 ※Please refer to [here](/plugin_quickstart_button) for the implementation method.  
   
-A button can be placed in the following four places.
+A button can be placed in the following five places.
 ##### Menu button on the list screen
 Adds a button at the top of the data list screen and raises an event when it is clicked.
+
+##### Menu button on the calendar view
+Adds a button at the top of the calendar view and raises an event when it is clicked.
 
 ##### Menu button on the data details screen
 Adds a button at the top of the data details screen and raises an event when it is clicked.
@@ -56,6 +59,9 @@ The specific operations are the following.
 
 - ##### At the start of loading
 The process starts at the beginning of the loading of the page. (It is not before all other processing.)
+
+- ##### At the end of loading
+The process starts at the end of the loading of the page.
 
 - ##### Immediately before saving
 The process starts just before the data is saved.
@@ -209,6 +215,8 @@ The plugin screen is displayed.
 ### Plugin management
 Change information such as whether the plugin is active, the trigger of the plugin and the URI of the page.  
 In the list, click the [Edit] link in the row of the plugin you want to change.  
+With [Edit Plugin] on the edit screen, you can also change the files of the plugin on the screen.  
+※With `EXMENT_PLUGIN_UPLOAD_ENABLED=false` in `.env`, uploading plugins and editing their files are turned off. Use it, for example, when several companies share one Exment.  
 ![Plugin screen](img/plugin/plugin_edit1.png)
 
 The plugin management page is displayed.  
@@ -289,4 +297,4 @@ In plugins uploaded with v3.2.0 or later, the default is NO.
 
 
 ## Other
-For how to develop plugins, see [Plugin development method](/plugin_quickstart.md).
+For how to develop plugins, see the [Developer guide](/developer).

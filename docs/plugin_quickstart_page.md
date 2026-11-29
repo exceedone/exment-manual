@@ -74,10 +74,10 @@ https://www.famkruithof.net/uuid/uuidgen
 - For plugin_type, enter page.  
 - route defines a list of URL endpoints to be executed, their HTTP methods, and methods in the controller.  
     - uri: uri for page display. The actual URL is "http(s)://(Exment URL)/plugins/(URL set on the plugin management screen)/(specified uri)".  
-    - method: HTTP method. Please fill in with get, post, put, delete.
+    - method: HTTP method. Please fill in with get, post, put, patch, delete.
     - function: Method in the Controller to execute
     - Example: If the URL set on the plugin management screen is "youtube_search", the uri specified in config.json is "list", and the specified method is "get", "http(s)://(Exment URL)/plugins/youtube_search/list (method: GET)".
-- Be sure to include a route whose uri is empty (""). This endpoint is accessed when the screen moves from the menu to the plugin page.
+- The GET route whose uri is empty ("") is called when the plugin page is opened from the menu. If you do not write it, Exment adds it and calls the function "index".
 
 > Note: the URL is for the default without "/admin" (a site newly installed with v7.2.1 or later). If `ADMIN_ROUTE_PREFIX` in `.env` has a value (an older site has "admin"), add it after the URL of the site (e.g. `http(s)://(Exment URL)/admin/plugins/youtube_search/list`). For details, see [Change / delete "admin" included in URL](/additional_prefix).
 

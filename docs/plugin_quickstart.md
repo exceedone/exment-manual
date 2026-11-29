@@ -1,7 +1,8 @@
 # Plugin creation method
 ## Introduction
 This page is for those who develop plugins. It gathers the links to how to make each type of plugin, and the rules and special settings common to every type.  
-For the functions of plugins and how to manage them, such as uploading, see [Plugin](/plugin).
+For the functions of plugins and how to manage them, such as uploading, see [Plugin](/plugin).  
+If this is your first plugin, read the [Developer guide](/developer) and [Your first plugin in 10 minutes](/plugin_first) first. All the fields of config.json are in the [Plugin reference](/plugin_reference#config-json-fields).
 
 The basic flow is as follows (see the page of each type for details).
 
@@ -38,7 +39,8 @@ Name the namespace of the plugin according to the following rule.
 - The namespace should be **App\Plugins\\(Pascal case of plugin name)**.
     - Example: plugin name "testplugin" → App\Plugins\\Testplugin
     - Example: plugin name "customer_list" → App\Plugins\\CustomerList
-    - Example: plugin name "get-user" → App\Plugins\\GetUser
+- Use letters, digits and `_` in the plugin name. `-` and spaces cannot be used, because a PHP namespace cannot have them.
+- A PHP file in a subfolder adds the folder name after the namespace (e.g. the folder `Services` → `App\Plugins\CustomerList\Services`). If it does not match, the upload stops with an error. The folders `resources`, `database` and `templates`, and Blade files, are not checked.
 
 
 ## Other special settings

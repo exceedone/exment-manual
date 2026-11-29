@@ -55,9 +55,9 @@ https://www.famkruithof.net/uuid/uuidgen
 - plugin_type should be written as dashboard.  
 - route defines a list of URL endpoints to be executed, their HTTP methods, and methods in the controller.  
     - uri: uri for page display. The actual URL is "http(s)://(Exment URL)/dashboardbox/plugin/(URL set on the plugin management screen)/(ID of the dashboard item)/(specified uri)".  
-    - method: HTTP method. Please fill in with get, post, put, delete.
+    - method: HTTP method. Please fill in with get, post, put, patch, delete.
     - function: Method in the Controller to execute
-- Be sure to include a route whose uri is empty (""). This endpoint is accessed when the screen moves from the menu to the plugin page.
+- If you do not write a GET route whose uri is empty (""), Exment adds it and calls the function "body".
 
 > Note: the URL is for the default without "/admin" (a site newly installed with v7.2.1 or later). If `ADMIN_ROUTE_PREFIX` in `.env` has a value (an older site has "admin"), add it after the URL of the site (e.g. `http(s)://(Exment URL)/admin/dashboardbox/plugin/(URL set on the plugin management screen)/(ID of the dashboard item)/(specified uri)`). For details, see [Change / delete "admin" included in URL](/additional_prefix).
 
