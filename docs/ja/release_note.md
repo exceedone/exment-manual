@@ -3,9 +3,9 @@
 
 ## v7.3.0 (2026/xx/xx)
 - <span class="red bold">7.3 の最初の版です。v7.2.8 までの内容をすべて含みます。</span>
-- 更新方法：<span class="red bold">7.2 から上げるときは、`composer update` だけでは上がりません。</span>手順は「[v7.3 へのアップデート](/ja/update/v7_3_0)」をご覧ください（composer.json で exceedone/exment-admin-core を "^2.1.1" にして `composer require ... -W`、zip のサイトは入れかえ）。PHP 8.2 以上、Laravel 12 です。
+- 更新方法：<span class="red bold">7.2 から上げるときは、`composer update` だけでは上がりません。</span>composer で入れたサイトは、`composer require "exceedone/exment:^7.3" "exceedone/exment-admin-core:^2.1" -W` のあと `php artisan exment:update` を実行します（使わなくなった simplesoftwareio/simple-qrcode は自動で外れます）。zip のサイトは入れかえます。くわしくは「[v7.3 へのアップデート](/ja/update/v7_3_0)」をご覧ください。PHP 8.2 以上、Laravel 12 です。
 - 新しいテーブルと、決まった時間に動く処理が増えます。`exment:update`（マイグレーション）を実行し、cron（`php artisan schedule:run`）を動かしたままにしてください。
-- 新しい機能の多くは、初めは使いません。「機能の管理」で使うようにしてください（下に「初めは使わない」と書いたもの）。詳細は[こちら](/ja/feature)
+- <span class="red bold">新しい機能は、すべて初めは使いません。</span>「機能の管理」で使うようにしてください（下に「初めは使わない」と書いたもの）。アップデートのあと、管理者のベルに「新しい機能が使えます」のお知らせが 1 回届きます。詳細は[こちら](/ja/feature)
 - 動く環境：PHP 8.2〜8.4、MySQL 5.7.8 以上（おすすめ 8.0）・MariaDB 10.2.7 以上（おすすめ 10.11）・SQL Server 2016 以上。
 - 同梱の公式プラグイン（パッケージ exceedone/exment-plugins-release）は、7.2 と同じものが届きます（公式プラグインは 7.2 と 7.3 の両方で動きます）。使っているプラグインは自動では切りかわりません。「機能の管理」で「このバージョンに更新する」を押してください。詳細は[こちら](/ja/update?id=アップデートと同梱の公式プラグイン)
 - **初めから動きが変わること**

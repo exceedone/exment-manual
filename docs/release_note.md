@@ -3,9 +3,9 @@
 
 ## v7.3.0 (2026/xx/xx)
 - <span class="red bold">The first version of 7.3. It includes everything up to v7.2.8.</span>
-- How to update: <span class="red bold">from 7.2, `composer update` alone does not reach 7.3.</span> See "[Update to v7.3](/update/v7_3_0)" (require exceedone/exment-admin-core "^2.1.1" and run `composer require ... -W`; a zip site is replaced). PHP 8.2 or later, Laravel 12.
+- How to update: <span class="red bold">from 7.2, `composer update` alone does not reach 7.3.</span> A site installed with composer runs `composer require "exceedone/exment:^7.3" "exceedone/exment-admin-core:^2.1" -W`, then `php artisan exment:update` (simplesoftwareio/simple-qrcode, no longer used, is removed automatically). A zip site is replaced. See "[Update to v7.3](/update/v7_3_0)". PHP 8.2 or later, Laravel 12.
 - There are new tables and new scheduled jobs. Run `exment:update` (the migrations) and keep cron (`php artisan schedule:run`) running.
-- Most new features are off at first. Turn them on in Feature Management (marked "off by default" below). See [here](/feature)
+- <span class="red bold">All new features are off at first.</span> Turn them on in Feature Management (marked "off by default" below). After the update, the administrators get one bell notice "New features are available". See [here](/feature)
 - Requirements: PHP 8.2 to 8.4, MySQL 5.7.8 or later (8.0 recommended), MariaDB 10.2.7 or later (10.11 recommended), SQL Server 2016 or later.
 - 7.3 receives the same bundled official plugin releases as 7.2 (the package exceedone/exment-plugins-release; the official plugins work on both). The plugins in use are not switched by themselves: press "Update to this version" in Feature Management. See [here](/update?id=updates-and-the-bundled-official-plugins)
 - **What changes by default**
