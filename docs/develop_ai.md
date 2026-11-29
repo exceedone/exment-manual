@@ -1,7 +1,7 @@
 # Develop with AI coding tools
 How to build Exment plugins with AI coding tools such as Claude Code, GitHub Copilot and Cursor.  
 The idea is the same with any tool: **give it the right material, never give it secrets, and check what it made yourself.**  
-To see how the official Exment plugins are really built, read [How it is really done](#real-case) (the nine steps, AI sessions with roles, tips and prompts).
+To see how the official Exment plugins are really built, read [How it is really done](#real-case) (the nine steps, people focusing on review, AI sessions with roles, tips and prompts).
 
 ## The flow
 <svg class="flow" viewBox="0 0 760 300" role="img" aria-label="The flow of development with an AI tool">
@@ -138,8 +138,8 @@ The AI writes the code, but the rules are the same as for code written by a pers
 ### The nine steps {#ai-workflow}
 This is the flow used for the official plugins. You can do the same with any plugin.
 
-<svg class="flow" viewBox="0 0 760 312" role="img" aria-label="The nine steps of building with AI">
-<title>1 ask, 2 the AI reads and proposes a plan, 3 you decide, 4 the AI writes code and tests, 5 CI checks, 6 try it in a browser, 7 merge, 8 release, 9 upload and install. If 5 or 6 finds a problem, go back to 4. People do 1, 3, 8 and 9</title>
+<svg class="flow" viewBox="0 0 760 350" role="img" aria-label="The nine steps of building with AI">
+<title>1 ask, 2 the AI reads and proposes a plan, 3 you decide, 4 the AI writes code and tests, 5 CI checks, 6 try it in a browser, 7 merge, 8 release, 9 upload and install. If 5 or 6 finds a problem, go back to 4. The spec, the code and the test results are each reviewed by several people. People do 1, 3, 8 and 9</title>
 <defs><marker id="ai3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="head" d="M0 0L10 5L0 10z"/></marker></defs>
 <rect class="box main" x="10" y="40" width="124" height="72" rx="8"/><text x="72" y="64">① Ask</text><text class="sub" x="72" y="88">what you want</text>
 <rect class="box" x="162" y="40" width="124" height="72" rx="8"/><text x="224" y="64">② Plan</text><text class="sub" x="224" y="88">AI reads, proposes</text>
@@ -160,21 +160,38 @@ This is the flow used for the official plugins. You can do the same with any plu
 <path class="line" marker-end="url(#ai3)" d="M314 206H288"/>
 <path class="line" marker-end="url(#ai3)" d="M680 40V22H528V38"/>
 <text class="sub" x="604" y="10">fails: fix it</text>
-<rect class="box main" x="20" y="184" width="24" height="16" rx="3"/><text class="sub left" x="52" y="192">a person</text>
-<rect class="box" x="20" y="212" width="24" height="16" rx="3"/><text class="sub left" x="52" y="220">AI, CI</text>
-<text class="sub" x="380" y="276">if ⑤ or ⑥ finds a problem, go back to ④ and let the AI fix it</text>
-<text class="sub" x="380" y="298">take a backup before you install on production</text>
+<rect class="box main" x="20" y="170" width="24" height="16" rx="3"/><text class="sub left" x="52" y="178">a person</text>
+<rect class="box" x="20" y="196" width="24" height="16" rx="3"/><text class="sub left" x="52" y="204">AI, CI</text>
+<rect class="box group" x="20" y="222" width="24" height="16" rx="8"/><text class="sub left" x="52" y="230">a review</text>
+<rect class="box group" x="306" y="116" width="140" height="38" rx="12"/><text class="sub" x="376" y="128">spec review</text><text class="sub" x="376" y="143">by several people</text>
+<rect class="box group" x="458" y="250" width="140" height="38" rx="12"/><text class="sub" x="528" y="262">code review</text><text class="sub" x="528" y="277">by several people</text>
+<rect class="box group" x="610" y="250" width="140" height="38" rx="12"/><text class="sub" x="680" y="262">test result review</text><text class="sub" x="680" y="277">by several people</text>
+<text class="sub" x="380" y="312">if ⑤ or ⑥ finds a problem, go back to ④ and let the AI fix it</text>
+<text class="sub" x="380" y="334">take a backup before you install on production</text>
 </svg>
 
 1. **Ask**: write what you want in plain words (for example a GitHub issue). Say who needs it, on which screen, and what the problem is; you get better plans.
 2. **Plan**: the AI reads the Exment source, the manual and the plugin repository, and proposes how to build it. Where there is a choice, ask it to list the options.
-3. **Decide**: the screens, how data is stored, whether the feature starts turned off: **you decide the design**.
+3. **Decide (spec review)**: **several people review** the AI's plan. The screens, how data is stored, whether the feature starts turned off: **people decide the design**.
 4. **Build**: the AI makes a branch, writes the code and the tests, and opens a PR.
 5. **CI**: the tests and static checks run by themselves on the PR. When something fails, the AI reads the log and fixes it.
-6. **Try it**: install it on a test Exment and try it in a browser. A person tries it, or **a separate AI session that only tests**. Try it as a normal user too.
-7. **Merge**: merge when CI passes and the screens are checked.
+6. **Try it**: install it on a test Exment and try it in a browser. A person tries it, or **a separate AI session that only tests**. Try it as a normal user too. **Several people review** the test results (the CI log and the screens).
+7. **Merge (code review)**: **several people review** the diff of the PR; merge when CI passes and the screens are checked.
 8. **Release**: raise the version and push a tag. CI builds the zip (and signs the official plugins). **A person decides when to release.**
 9. **Install**: take a [backup](/backup), then [upload the zip on the plugin screen](/plugin#how-to-install).
+
+### People put their effort into review {#focus-on-review}
+**The AI writes; people check.** The spec, the code and the test results are each **reviewed by several people**. People put their effort into these reviews to raise the quality.
+
+- **Writing has become fast.** The AI writes code and tests in a short time. What takes time is checking that they are right, and that is also what decides the quality.
+- **Different reviewers find different problems.** The eyes of a user, of a developer and of security notice different things. What one person misses, several people find.
+- **The AI's report is material for the review**, not a pass mark.
+
+| Review | When | What to look at |
+| --- | --- | --- |
+| Spec review | when the plan of ② is ready | Is it the right thing? Screens, data, permissions, starting turned off |
+| Code review | when the PR is open | Is the diff small? Permissions, escaping, how secrets are kept, no unrelated changes |
+| Test result review | after ⑤ CI and ⑥ the screens | The CI log and the results on the screens. No failed tests, nothing left untried |
 
 ### Several AI sessions with roles {#ai-roles}
 For larger work, open a few AI sessions and give each a role. A person gives the OK at the important points.
@@ -210,6 +227,7 @@ For larger work, open a few AI sessions and give each a role. A person gives the
 However much you give to the AI, people do these:
 
 - **Decide what to build and how (the design).**
+- **Review the spec, the code and the test results, with several people.**
 - **Approve releases and changes to production.** Production servers and settings change only after a person checks.
 - **Never give the AI passwords, API keys or signing keys.** Do not show it `.env` either.
 - **Review the parts that matter for security yourself**: permissions, login, file uploads, connections to the outside, how secrets are kept.
