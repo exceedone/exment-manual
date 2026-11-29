@@ -1,6 +1,15 @@
 # Release notes
 * Click [here](/patch_weakness) for the patch / vulnerability list.
 
+## v7.2.10 (2026/11/29)
+- How to update: the usual update (`composer update` and `php artisan exment:update`). Then take a new backup and check that `table_definition.sql` in the zip is not empty. See [here](/backup?id=check_backup_db)
+1. Backup and restore
+    - Backups work with a database user that cannot read views (no `SHOW VIEW`, as on many hosted databases): views are left out of the dump and are created again after a restore ([#2367](https://github.com/exceedone/exment/pull/2367))
+    - Restoring an older backup whose dump stopped partway (for example at a view, before 7.2.9) no longer drops the tables that are missing from it: they are kept and their data is loaded, or the restore stops without changing the database if the data does not fit ([#2373](https://github.com/exceedone/exment/pull/2373))
+    - Old backups that contain view definitions with a `DEFINER` restore with a user that has no `SET_USER_ID` ([#2367](https://github.com/exceedone/exment/pull/2367))
+    - When the connection uses a CA file (`MYSQL_ATTR_SSL_CA`), it is passed to mysqldump and mysql as `--ssl-ca` ([#2362](https://github.com/exceedone/exment/pull/2362))
+    - The hint for a TLS mismatch recommends setting the CA first; turning off certificate checks is described only as a last resort ([#2364](https://github.com/exceedone/exment/pull/2364))
+
 ## v7.2.9 (2026/11/29)
 - **Important: please check your backups.** With some combinations of the mysqldump client and the database server (for example the MariaDB client tools from 11.4 with a MySQL 8 server that uses its self-signed certificate, or with a MariaDB server without TLS), backups were saved without the database while the backup was shown as a success (the `.sql` files are 0 bytes). Restoring such a backup empties the database. If `table_definition.sql` in a backup zip is 0 bytes, do not restore that backup. Update to 7.2.9, take a new backup, and check it. On MySQL 8 with local_infile OFF, do not restore with 7.2.8 or earlier; update to 7.2.9 first. See [here](/backup?id=check_backup_db)
 - How to update: the usual update (`composer update` and `php artisan exment:update`). Then take a new backup. See [here](/update)

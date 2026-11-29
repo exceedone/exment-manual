@@ -1,6 +1,15 @@
 # リリースノート
 ※パッチ・脆弱性リストは[こちら](/ja/patch_weakness)
 
+## v7.2.10 (2026/11/29)
+- 更新方法：ふつうのアップデートです（`composer update` と `php artisan exment:update`）。そのあと、バックアップを取り直して、zip の中の `table_definition.sql` が空でないことを確かめてください。詳細は[こちら](/ja/backup?id=check_backup_db)
+1. バックアップ・リストア
+    - ビューを読めない（`SHOW VIEW` がない）データベースのユーザーでも、バックアップできるようにしました。レンタルサーバーなどに多い形です。ビューはバックアップに入れず、リストアのあとに作りなおします（[#2367](https://github.com/exceedone/exment/pull/2367)）
+    - 途中までしか書けていない古いバックアップ（7.2.9 より前に、ビューのところで止まったもの）をリストアしても、入っていないテーブルを消さないようにしました。テーブルは残してデータを入れます。データが合わないときは、データベースを変えずに止まります（[#2373](https://github.com/exceedone/exment/pull/2373)）
+    - ビューの定義に `DEFINER` の入った古いバックアップも、`SET_USER_ID` のないユーザーでリストアできます（[#2367](https://github.com/exceedone/exment/pull/2367)）
+    - 接続に CA のファイル（`MYSQL_ATTR_SSL_CA`）を使っているとき、mysqldump と mysql にも `--ssl-ca` で渡します（[#2362](https://github.com/exceedone/exment/pull/2362)）
+    - 証明書のエラー（TLS の設定が合わないとき）のヒントを、まず CA を指定する形にしました。証明書の確かめをやめるのは、最後の手として書いています（[#2364](https://github.com/exceedone/exment/pull/2364)）
+
 ## v7.2.9 (2026/11/29)
 - **重要：バックアップを確かめてください。** mysqldump のクライアントとデータベースの組み合わせによっては（たとえば、MariaDB 11.4 以降のクライアントのツールと、自己署名の証明書を使う MySQL 8、または TLS のない MariaDB）、バックアップが「成功」と出ても、データベースが入っていないことがありました（`.sql` のファイルが 0 バイト）。このバックアップでリストアすると、データベースが空になります。バックアップの zip の `table_definition.sql` が 0 バイトなら、そのバックアップでリストアしないでください。7.2.9 にアップデートして、バックアップを取り直し、確かめてください。MySQL 8 で local_infile が OFF の環境では、7.2.8 までのリストアは使わず、7.2.9 に上げてから行ってください。詳細は[こちら](/ja/backup?id=check_backup_db)
 - 更新方法：ふつうのアップデートです（`composer update` と `php artisan exment:update`）。そのあと、バックアップを取り直してください。詳細は[こちら](/ja/update)
