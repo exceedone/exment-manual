@@ -1,7 +1,8 @@
 # Pending tasks
 
 This screen lists, from every table, the workflow data (tasks) on which the logged-in user needs to execute an action.  
-You can also check your pending tasks at any time from the icon at the top right of the page.
+You can also check your pending tasks at any time from the icon at the top right of the page.  
+It is for the users who apply and approve.
 
 ![Pending tasks](img/workflow_task/wt_list.png)
 
@@ -60,7 +61,7 @@ http(s)://(Exment URL)/workflow_task
 
 > Note: the URLs are for the default without "/admin" (a site newly installed with v7.2.1 or later). If `ADMIN_ROUTE_PREFIX` in `.env` has a value (a site installed with an older version has "admin"), add that value after the URL of the site (e.g. `http(s)://(Exment URL)/admin/workflow_task`). For details, see [Change / delete "admin" included in URL](/additional_prefix).
 
-To add it to the menu on the left, set menu type "Custom URL" and URI "workflow_task" in [Menu](/menu).
+To add it to the menu on the left, in [Menu](/menu) choose the menu type "System Menu" and then "Pending tasks". Menu type "Custom URL" with the URI "workflow_task" works the same.
 
 ## Screen layout
 
@@ -196,3 +197,16 @@ The following settings can be changed in the ".env" file. See the [settings list
 | EXMENT_WORKFLOW_TASK_NAVBAR | true | If false, the pending task icon at the top right of the page is not shown |
 | EXMENT_WORKFLOW_TASK_NAVBAR_INTERVAL | 300 | The interval (seconds) at which the number on the icon is updated automatically |
 | EXMENT_SAME_ORG_WORKFLOW_NOTIFY | true | If false, the other members of the organization are not notified |
+
+## Common problems
+| Problem | Where to look |
+| --- | --- |
+| Your task is not in the list | Is the workflow set to be used? Are you (or your organization) a work user of the current status? Can you see the data? |
+| You want to see the tasks of other people | The list shows only your own tasks. Filter the data list by the status column instead |
+| The number on the icon does not change at once | Changes by other people show at the next automatic update (every 5 minutes by default) |
+| The icon at the top right is not shown | Is `EXMENT_WORKFLOW_TASK_NAVBAR` set to false in `.env`? |
+| You want a removed task back | [Putting removed tasks back](/workflow_task#putting-removed-tasks-back) |
+
+## Next
+- [Workflow execution](/workflow_execution)
+- [Notifications](/notify) (to tell people when it is their turn)

@@ -1,5 +1,8 @@
 # Workflow settings
-This page explains how to create a "workflow", such as application and approval, and make it usable in tables. The system administrator sets it.
+This page explains how to create a "workflow", such as application and approval, and make it usable in tables.  
+It is for system administrators. For what users do with a finished workflow, see [Workflow execution](/workflow_execution).
+
+If one of the [workflow setting examples](/workflow_example) is close to the flow you want, start from it: it is quicker.
 
 The flow of the settings is as follows.
 
@@ -20,6 +23,19 @@ When you set a workflow in Exment, you can execute a flow such as the following.
 - A user applies to the administration department for expenses
 - The administration department approves the expense application, or rejects it
 - The data of approved expenses cannot be modified afterwards
+
+Drawn with statuses (boxes) and actions (arrows), it looks like this.
+
+<svg class="flow" viewBox="0 0 760 210" role="img" aria-label="An expense request workflow">
+<title>From Not applied, "Apply" leads to Applying; from Applying, "Approve" leads to Completed and "Send back" returns to Not applied</title>
+<defs><marker id="ws1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="head" d="M0 0L10 5L0 10z"/></marker></defs>
+<rect class="box" x="20" y="50" width="160" height="70" rx="8"/><text x="100" y="74">Not applied</text><text class="sub" x="100" y="98">start status</text>
+<rect class="box" x="300" y="50" width="160" height="70" rx="8"/><text x="380" y="74">Applying</text><text class="sub" x="380" y="98">Cannot Edit Data: YES</text>
+<rect class="box main" x="580" y="50" width="160" height="70" rx="8"/><text x="660" y="74">Completed</text><text class="sub" x="660" y="98">last row of the table</text>
+<path class="line" marker-end="url(#ws1)" d="M180 85H298"/><text x="240" y="70">Apply</text><text class="sub" x="240" y="102">created user</text>
+<path class="line" marker-end="url(#ws1)" d="M460 85H578"/><text x="520" y="70">Approve</text><text class="sub" x="520" y="102">Accounting</text>
+<path class="line" style="stroke-dasharray:6 4" marker-end="url(#ws1)" d="M380 120V165H100V122"/><text x="240" y="182">Send back</text><text class="sub" x="240" y="200">Accounting, special action</text>
+</svg>
 
 
 ## Glossary
@@ -58,11 +74,18 @@ Set the statuses of the workflow.
 ![Workflow screen](img/workflow/workflow_status1.png)  
 
 #### Workflow display name ※ required
-- The name of the workflow shown on the screen. Japanese can also be used. (Example: Approval flow)
+- The name of the workflow shown on the screen. Japanese can also be used. Up to 30 characters. (Example: Approval flow)
 
 #### Workflow type ※ required
 - The type of the workflow to create. Select either "Generic" or "Table Only".  
 Note: it cannot be changed after creation.
+
+| When | Choose |
+| --- | --- |
+| You want the same flow (apply → approve and so on) in several tables | Generic |
+| You want the value of a column, such as the amount, to decide where it goes | Table Only |
+| You want the person in a column of the data, such as "Person in charge", to approve | Table Only |
+
 ##### Generic  
 The workflow can be used in several tables.  
 Select this when you want to use only standard statuses and actions, such as "Apply", "Approve" and "Reject".
@@ -94,7 +117,7 @@ The display name set in the status setting is shown.
 #### Status Name  
 The status names set in the status setting are shown.
 #### Grant editing permission  
-When the workflow is executed, the edit permission can be given to the "next working user".
+When the workflow is executed, the "next working user" is given rights to the data: the edit permission when YES, the view permission when NO.
 #### Execution User - Base User ※ required  
 Set the user used as the base when the executable user of an action is "Obtained from execution user information". You can select from "First Execution User", "Execution User" and "Created Data User".
 
@@ -122,6 +145,16 @@ Set the conditions for executing the action and the status after execution. Up t
 
 Select the users, organizations and so on that can execute this action. Click the [Change] button to change the setting.
 ![Workflow screen](img/workflow/workflow_action4.png)  
+
+There are three ways to choose.
+
+| When | Choose |
+| --- | --- |
+| The applicant picks the approver each time | Selected by the user who executed the previous action |
+| The approving users or organizations are always the same | Set in advance |
+| It goes to someone set for each user, such as the applicant's "Manager" | Obtained from execution user information |
+
+Note: the first action (the one that leaves the start status, such as "Apply") can only use "Set in advance". Before the first action there is no "previous action" whose user could choose.
 
 ##### Executable user: Selected by the user who executed the previous action
 The user who executes the action chooses, each time, which user or organization it goes to.
@@ -195,7 +228,7 @@ Note: when a working user is assigned only to "special actions", that user is no
 #### Differences from a normal action
 | Outline | Normal | Special action |
 | ---- | ---- | ---- |
-| Executable user setting | No limit | Only "Set in advance" |
+| Executable user setting | No limit | "Selected by the user who executed the previous action" cannot be used |
 | Notification to the target users | Sent | Not sent |
 | Display in "Current Work Users" | Shown | Not shown |
 | Display in [Pending tasks](/workflow_task) | Shown | Not shown |
@@ -209,6 +242,10 @@ When both the status setting and the action setting are done, the "Setting Compl
 Click it to complete the settings of the workflow.  
 Note: after the setting is completed, the following can no longer be done.
 - Adding, deleting and reordering statuses
+
+Status names, "Cannot Edit Data" and the actions can still be changed after the setting is completed.
+
+If you set "Add Notify" to YES in the confirmation, a notification setting is made that sends an in-system notification to the "next work user" each time the workflow is executed. This item is shown only when you complete the setting; to change it later, use the [Notify](/notify) page.
 
 
 
@@ -227,9 +264,37 @@ Set which workflow is executed in which table.
 
 - To switch workflows by date, enter dates in "Use Start Date" and "Use End Date". Save them so that the periods do not overlap.
 
+- If you change the workflow a table uses, data already in progress goes on with the old workflow.
+
 
 This completes the workflow settings.  
 To actually execute a workflow, see [Workflow execution](/workflow_execution).
+
+### Example: an expense request workflow
+This builds the "Not applied → Applying → Completed" flow of the picture above, from start to end.  
+First make an "Expense request" table and an organization "Accounting".
+
+1. Open "Admin Setting > Workflow" and press [New].
+2. In **Step1. Status setting**, enter the following and save.
+   - Workflow display name: "Expense request flow"
+   - Workflow Type: "Generic"
+   - Start Status Name: "Not applied"
+   - Status row 1: Status Name "Applying", Cannot Edit Data "YES"
+   - Status row 2: Status Name "Completed", Cannot Edit Data "YES" (the last row is the completed status)
+3. In **Step2. Action setting**, enter these three rows and save.
+
+   | Action Name | Before Status | After Status | Work User | Ignore as Work User (special action) |
+   | --- | --- | --- | --- | --- |
+   | Apply | Not applied | Applying | Set in advance > System > Created user | Off |
+   | Approve | Applying | Completed | Set in advance > organization "Accounting" | Off |
+   | Send back | Applying | Not applied | Set in advance > organization "Accounting" | On |
+
+   Make the comment of "Send back" "Required", so that a reason is written.
+4. Press [Setting Complete] at the top right. With "Add Notify" set to YES, the next work users get a notification.
+5. In **Step4. Usage settings**, check the box for the "Expense request" table and save.
+6. Add one record to "Expense request", and check that an [Apply] button is shown at the top right of its detail page.
+
+Other flows (by amount, to the manager, locking data) are in the [workflow setting examples](/workflow_example).
 
 
 
@@ -253,3 +318,20 @@ Example: when "Condition to advance to next status" is 3 people, the base user f
 - For actions with the same "Before Status", "Executable user: Set in advance" and "Executable user: Selected by the user who executed the previous action" cannot be set at the same time. (Except when "Executable user: Set in advance" is made a "special action".)
 
 - For actions with the same "Before Status", "Executable user: Obtained from execution user information" and "Executable user: Selected by the user who executed the previous action" cannot be set at the same time. (Except when "Executable user: Obtained from execution user information" is made a "special action".)
+
+
+## Common problems
+| Problem | Where to look |
+| --- | --- |
+| The user or organization you want is not offered as a work user | Does it have rights to see the table ([role groups](/role_group))? Without them it is not offered |
+| With "Obtained from execution user information", no column can be chosen | In the "User" table, are the "User" / "Organization" columns set to "Index Enabled" YES? |
+| The [Setting Complete] button is not shown | Did you save both the status setting and the action setting? |
+| You want to add a status but cannot | After the setting is completed, statuses cannot be added, deleted or reordered. Make a new workflow |
+| No action button is shown on the data | Is "use" checked in Step4. Usage settings? Is today inside the start and end dates? Is the logged-in user a work user of the action? |
+| "The following working user does not exist" is shown | Does the organization of the work users have members? Does the column used by "Obtained from execution user information" have a value? |
+| A workflow is stuck and cannot go on | [Resetting the workflow of data](/workflow_execution#resetting-the-workflow-of-data) puts that data back to the start |
+
+## Next
+- [Flow designer](/workflow_design) (build and change it as a picture)
+- [Workflow setting examples](/workflow_example)
+- [Workflow execution](/workflow_execution)

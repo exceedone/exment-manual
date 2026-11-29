@@ -1,6 +1,13 @@
 # Flow designer
 
-Creates and edits the statuses and actions of a workflow directly on the flow chart.
+Creates and edits the statuses and actions of a workflow directly on the flow chart.  
+It is for the system administrators who build workflows. The meaning of each item is in [Workflow settings](/workflow_setting).
+
+| When | Use |
+| --- | --- |
+| You want to build or change the flow (what leads where) while seeing it | The flow designer |
+| You want to set filter conditions (the conditions of a branch), such as the amount | The table of step 2 (action setting) |
+| You enter it in the table but want to check it as a picture too | The "Flow Preview" on step 2 |
 
 ![Flow designer](img/workflow_design/wf_designer.png)
 
@@ -236,6 +243,15 @@ A workflow whose setting is already completed may hold several completed statuse
 #### Filter conditions (branches)
 The filter conditions of an action are set on step 2.  
 Saving from the flow designer does not remove them; they appear in the chart as "Condition 1", "Condition 2".
+
+## Common problems
+| Problem | Where to look |
+| --- | --- |
+| [Save] does not save | Open the items to check in the toolbar and fix the messages that say it cannot be saved as it is |
+| [Add status] cannot be chosen | The setting of this workflow is completed. Statuses cannot be added or deleted |
+| A status cannot be deleted ("In use, cannot be deleted") | Data in progress or the history uses it. Rename it instead, or make a new workflow |
+| "This workflow was updated somewhere else." | Reload the page, make your change again and save |
+| [Setting Complete] is not shown | Make the statuses and actions and save once |
 
 ## See also
 
