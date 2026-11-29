@@ -1,5 +1,6 @@
 # Data import / export  
-This page explains the screens for putting the data of a table out to a file (csv, xlsx) (export) and for putting data in from a file (import).
+This page explains the screens for putting the data of a table out to a file (csv, xlsx) (export) and for putting data in from a file (import).  
+It is for people who want to move data from Excel and other places into Exment, and for those who want to use Exment data in a spreadsheet.
 
 | What you want to do | Where to look |
 |---|---|
@@ -8,6 +9,35 @@ This page explains the screens for putting the data of a table out to a file (cs
 | Put data in from a file | "Data import" |
 | Import and export by command | [Data import / export by command](/data_cmd_import_export) |
 | Put in a large amount of data at once by command | [Bulk data insert](/data_bulk_insert) |
+
+## Which way to put data in
+| Way | When it fits | How many | Checks |
+| --- | --- | --- | --- |
+| Import on the screen (this page) | Usually this. No login to the server needed | Up to 5,000 records at a time | The same checks as the screen. The rows with errors are shown |
+| [Import by command](/data_cmd_import_export) | More than 5,000 records, or at a set time | Many (it takes time) | The same checks as the screen |
+| [Bulk data insert](/data_bulk_insert) | Tens of thousands of new records, quickly | Very many | Almost none. It cannot update |
+
+Both file formats can be imported.
+
+| Format | When it fits |
+| --- | --- |
+| Excel (xlsx, recommended) | Importing parent and child tables (1:n) together, or using [Changing the method of specifying parent table data](#changing-the-method-of-specifying-parent-table-data) |
+| CSV | Importing one table only, or using a file made by another system |
+
+## The flow of an import
+<svg class="flow" viewBox="0 0 760 170" role="img" aria-label="The flow of an import on the screen">
+<title>Output the template, write the data, import, and if there are errors fix them and import again</title>
+<defs><marker id="ie1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="head" d="M0 0L10 5L0 10z"/></marker></defs>
+<rect class="box" x="10" y="24" width="160" height="72" rx="8"/><text x="90" y="48">1. Template output</text><text class="sub" x="90" y="72">CSV or Excel</text>
+<rect class="box" x="200" y="24" width="160" height="72" rx="8"/><text x="280" y="48">2. Write the data</text><text class="sub" x="280" y="72">from the 3rd row</text>
+<rect class="box main" x="390" y="24" width="160" height="72" rx="8"/><text x="470" y="48">3. Import</text><text class="sub" x="470" y="72">choose the primary key</text>
+<rect class="box" x="580" y="24" width="170" height="72" rx="8"/><text x="665" y="48">4. Check the result</text><text class="sub" x="665" y="72">the list is reloaded</text>
+<path class="line" marker-end="url(#ie1)" d="M170 60H198"/>
+<path class="line" marker-end="url(#ie1)" d="M360 60H388"/>
+<path class="line" marker-end="url(#ie1)" d="M550 60H578"/>
+<path class="line" marker-end="url(#ie1)" d="M470 96V140H280V98"/>
+<text class="sub" x="375" y="158">If an error message is shown, fix those rows and import again</text>
+</svg>
 
 ## Types of data export / import functions
 - Currently, the export and import functions are of the following kinds.
@@ -102,7 +132,8 @@ Example: a relation setting is saved with "Organization information" and "User i
 
 ### other noteworthy things
 - In both the CSV format and the Excel format, the first row is the column name (alphanumeric) and the second row is the column display name. Please note that the CSV format also has two header rows.  
-- A file output in the CSV format has the character code UTF-8, the line break code LF, and no BOM.  
+- A file output in the CSV format has the character code UTF-8, the line break code LF, and no BOM. If Excel shows broken characters, write `EXMENT_EXPORT_APPEND_CSV_BOM=true` in the `.env` of the server to add a BOM.  
+- Choosing "Export with the date and times in your time zone (...)" in the export menu gives the date and times in your own time zone instead of the time zone of the site ([language and time zone of each user](/user_locale)).  
 - When several sets of data are output because of relation settings, the Excel format has several sheets, and the CSV format puts several csv files into a zip.  
 
 
@@ -184,7 +215,7 @@ The flow is as follows.
 2. Write the data you want to take in into the template ("List of import items")  
 3. Run the import ("Execute data import")
 
-> Currently, for performance reasons, up to 5000 records can be imported at a time.  
+> Currently, for performance reasons, up to 5000 records can be imported at a time (`EXMENT_IMPORT_MAX_ROW_COUNT` in the `.env` of the server changes it).  
 To register more than 5000 records at a time, consider the [bulk data insert](/data_bulk_insert).
 
 ### Method of operation
@@ -262,6 +293,14 @@ For details, check "Primary key type" below.
 
 - When the settings are done, click [Submit] of the dialog.
 
+- You can also choose the following.
+
+  | Item | Content |
+  | --- | --- |
+  | Error Handling | When some rows have errors, choose "Do not capture all data." (import nothing) or "Normal data is captured, but error data is not imported." |
+  | Time zone of the date and times of the file | Choose whether the date and times in the file are in the time zone of the site or in your time zone. Columns of only a date do not change |
+  | Import Plugin | To import a file of your own format, choose an [import plugin](/plugin_quickstart_import) uploaded beforehand |
+
 - When there is a problem in the import data, "Error Message" shows the row number after the header and the contents of the error.
 ![Import error](img/data/data_import8.png)
 Note: the import does not succeed when an item set as "[Required](/column?id=entry-details-common)" in the custom column setting has no value. Check that nothing is missing in the import template file.
@@ -298,7 +337,7 @@ It is easy to use, and easy to fill in beforehand. However, because it is number
 When migrating from one environment to another, we recommend using this system ID, to make clear which data is updated.  
 
 - ##### Unique column  
-A column set as "Unique" in the custom column setting can be selected as the primary key. (Example: e-mail address, user code)    
+A column set to YES for both "Unique" and "Index Enabled" in the custom column setting can be selected as the primary key. (Example: e-mail address, user code, customer code)    
 
 ### Custom column input method when importing
 How to write a value on import differs with the kind of the custom column.  
@@ -323,6 +362,7 @@ Enter the display text or the value of the "Select 2-value" entered on the custo
 Enter the value to register as it is.  
 
 ### Changing the method of specifying parent table data
+<a id="change-of-specification-method-of-data-of-parent-table"></a>
 On import, the columns "Parent Data ID", "Select (From Table)", "User" and "Organization" usually hold the ID of the data of the referenced table. This can be **specified by the value of a custom column instead.**  
 The steps are written below.  
 
@@ -365,3 +405,36 @@ In the example below, the value of "Customer code" of the referenced table "Cust
 
 #### important point
 - Only import in the Excel format is supported. The CSV format is not supported at present.
+
+## Example: import a customer list from CSV
+Say the "Customer" table (table name `client`) has the columns "Customer code" (`client_code`, Unique and Index Enabled are YES) and "Customer name" (`client_name`).
+
+1. In the list of "Customer", press [Import/Export] → [CSV] of the import template output.
+2. Open the downloaded CSV. Row 1 is the column names and row 2 the display names. Keep these two rows and write from row 3. Leave the system columns such as ID empty.
+
+   ~~~
+   id,suuid,parent_id,parent_type,value.client_code,value.client_name,created_at,updated_at,deleted_at
+   ID,System ID(20-length),Parent Data ID,Parent Data Table Name,Customer code,Customer name,Created At,Updated At,Deleted At
+   ,,,,C001,Sample Corporation,,,
+   ,,,,C002,Sample Trading,,,
+   ~~~
+   Note: the number and order of the custom columns differ for each table. Always use a template you output yourself.
+
+3. Save it in UTF-8.
+4. Press [Import/Export] → "Import" and choose the saved CSV in "Import File".
+5. Choose "Customer code" as the primary key and press [Submit]. If data with the same customer code exists it is updated; if not, it is added.
+6. If errors are shown, fix the rows with the numbers in "Error Message" and import again.
+
+## Common problems
+| Problem | Where to look |
+| --- | --- |
+| Broken characters on import, or in the exported file | Save the CSV to import in UTF-8. For exports, see the BOM setting above |
+| An error "Row … : …" is shown | The number counts the rows after the two header rows. Check that required columns are not empty and that choice values match |
+| The column you want as the primary key is not offered | Set "Unique" and "Index Enabled" of that column to YES ([custom columns](/column)) |
+| The same data was added twice | When the primary key column is empty, the row becomes new data. Fill in the primary key first |
+| More than 5,000 records cannot be imported | Split the file, or use [import by command](/data_cmd_import_export) or [bulk data insert](/data_bulk_insert) |
+| CSV or Excel is not in the menu | Check that the [settings](/config#import-export) do not hide them |
+
+## Next
+- [Data import / export (command)](/data_cmd_import_export)
+- [Bulk data insert](/data_bulk_insert)

@@ -1,7 +1,7 @@
 # Data list tools
 
 The display and in-place editing features available on the [list of data](/data_grid) screen.  
-Nothing has to be configured - they are there as soon as a data list is opened.
+Nothing has to be configured - they are there as soon as a data list is opened. This page is for everyone who uses data.
 
 ![Data list](img/data_grid_tools/grid_overview.png)
 
@@ -233,9 +233,19 @@ These features use the existing permissions.
 - Edit and delete entries are shown from the user's rights on the table. A record the user may not change (no right on that record, or locked by a workflow) is refused when the command runs, and nothing is saved.
 - Inline editing and bulk edit obey what the record's edit page obeys (see "Inline editing" above); a record the user may not change is not updated.
 
+## Common problems
+| Problem | Where to look |
+| --- | --- |
+| The columns you chose came back | [Select columns to display] is kept only in the address (URL). Opening the list again from the menu resets it. To always show the same columns, choose them in the [custom view](/view) |
+| Double-clicking does not start editing | You cannot change that column or data, or a workflow locks it (see "Inline editing" above) |
+| Other people's screens do not change | These settings are only yours. To show everyone the same, change the view |
+
 ## See also
 
 - [List of data](/data_grid)
 - [Custom views](/view)
 - [Cell style presets](/cell_style_preset)
 - [Data update settings](/operation)
+
+## Next
+[Data details](/data_details)

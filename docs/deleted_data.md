@@ -1,5 +1,14 @@
 # Deleted data
 This page explains the screen for seeing deleted data as a list, and for putting it back (restoring) or deleting it permanently.
+It is for people who deleted data by mistake, and for those who want to clear away data that is no longer needed.
+
+| What you want to do | Operation | Can it be undone? |
+| --- | --- | --- |
+| Put back data deleted by mistake | [Restore](#restore) | — |
+| Really delete data you no longer need | [Completely deleted](#completely-deleted) | No |
+| Keep the data, delete only its attachments | [Data maintenance](/data_maintenance) | No |
+
+Note: when `EXMENT_DELETE_FORCE_CUSTOM_VALUE=true` is in the `.env` of the server, deleting data deletes it for good at once, and it does not come to this screen.
 
 - Deleted data can be shown only by users who have permission to show deleted data.
 - Users with edit permission can restore data and delete it permanently.  
@@ -66,3 +75,13 @@ Note: only users who have edit permission for the data can delete it permanently
 - To restore deleted data or delete it permanently, the user needs edit permission for that data.
 
 Note: for the permission settings, see [Role group](/role_group).
+
+## Common problems
+| Problem | Where to look |
+| --- | --- |
+| The ▼ menu has no "Deleted Data" | Check that you have the permission to see the table. When `EXMENT_DELETE_FORCE_CUSTOM_VALUE` is true, there is no deleted data |
+| There is no [Restore] or [Permanently Delete] | You need the edit permission of the data |
+| You want back data that was deleted for good | It cannot be done on the screen. It has to come from a [backup](/backup) |
+
+## Next
+[Data maintenance](/data_maintenance)

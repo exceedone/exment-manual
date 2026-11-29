@@ -1,5 +1,5 @@
 # Search
-This page explains how to find data in Exment. There are two main ways to search.
+This page explains how to find data in Exment. It is for everyone who uses data, and for administrators who set up the search. There are two main ways to search.
 
 | Way to search | Range searched |
 |---|---|
@@ -7,6 +7,15 @@ This page explains how to find data in Exment. There are two main ways to search
 | The search on the data list screen (search bar, filter) | The table now open |
 
 - **At first, the search is a forward match** (it finds data that begins with the characters entered). For how to change to a partial match, see "(Supplement) Switch data search to partial match" below.
+- To narrow down by the same conditions every time, save them in a [custom view](/view) instead of searching.
+
+For data to be found, the administrator sets the following.
+
+| Setting | Where | What it does |
+| --- | --- | --- |
+| Search Enabled | [Custom table](/table) | The search bar at the top of the page searches that table |
+| Index Enabled | [Custom column](/column) | The column can be used in filters, view conditions and related data search |
+| Freeword Search Target | [Custom column](/column) (when Index Enabled is YES) | The search bar searches the values of that column |
 
 ## Search with the search bar (free word search)
 At the top of each page is a search bar.  
@@ -184,3 +193,14 @@ You can search by the value of a choice, or by its label.
 ![Search 1](ja/img/search/search20.png)  
 ![Search 1](ja/img/search/search21.png)  
 
+## Common problems
+| Problem | Where to look |
+| --- | --- |
+| A table is not found by the search | Check "Search Enabled" of the table, and "Index Enabled" and "Freeword Search Target" of the columns. Tables you may not see are not shown |
+| Searching for the middle of a word finds nothing | It is a forward match at first. See "(Supplement) Switch data search to partial match" above |
+| Two words separated by a space find nothing | AND search with spaces is not supported. Narrow down column by column with the filter |
+| The search is slow with much data | Use the [full-text search engine (Meilisearch)](/additional_meilisearch) |
+
+## Next
+- [List of data](/data_grid)
+- [Custom view](/view)
