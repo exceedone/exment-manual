@@ -32,6 +32,7 @@
   * [Studio](/de/studio)
   * [Einstellungen der benutzerdefinierten Tabelle](/de/table)
   * [Verwaltung der benutzerdefinierten Spalten](/de/column)
+  * [Verschlüsselte Spalten](/de/column_encrypted)
   * [Relationseinstellungen](/de/relation)
   * [Benutzerdefiniertes Formular](/de/form)
   * [Benutzerdefinierte Ansichten](/de/view)

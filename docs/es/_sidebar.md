@@ -32,6 +32,7 @@
   * [Studio](/es/studio)
   * [Configuración de tablas personalizadas](/es/table)
   * [Gestión de columnas personalizadas](/es/column)
+  * [Columnas cifradas](/es/column_encrypted)
   * [Configuración de relaciones](/es/relation)
   * [Formulario personalizado](/es/form)
   * [Vista personalizada](/es/view)

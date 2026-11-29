@@ -32,6 +32,7 @@
   * [Studio](/vi/studio)
   * [Bảng tùy chỉnh](/vi/table)
   * [Cột tùy chỉnh](/vi/column)
+  * [Cột mã hóa](/vi/column_encrypted)
   * [Thiết lập quan hệ (relation)](/vi/relation)
   * [Form tùy chỉnh](/vi/form)
   * [View tùy chỉnh](/vi/view)

@@ -32,6 +32,7 @@
   * [スタジオ](/ja/studio)
   * [カスタムテーブル](/ja/table)
   * [カスタム列](/ja/column)
+  * [暗号化の列](/ja/column_encrypted)
   * [リレーション設定](/ja/relation)
   * [カスタムフォーム](/ja/form)
   * [カスタムビュー](/ja/view)

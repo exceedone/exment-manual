@@ -32,6 +32,7 @@
   * [Studio](/zh/studio)
   * [自定义表设置](/zh/table)
   * [自定义列管理](/zh/column)
+  * [加密列](/zh/column_encrypted)
   * [关联设置](/zh/relation)
   * [自定义表单](/zh/form)
   * [自定义视图](/zh/view)
