@@ -1,8 +1,36 @@
 # API設定
 ほかのシステムやプログラムから、API（プログラム同士がやりとりするための入口）でExmentのデータを読み書きできます。
-このページでは、APIを使えるようにする設定と、認証（だれとして実行するかを確かめること）のしかたを説明します。
+このページは、ほかのシステムと Exment をつなぎたいシステム管理者と開発者のためのページです。APIを使えるようにする設定と、認証（だれとして実行するかを確かめること）のしかたを説明します。
 
-APIを使うまでの流れは、次のとおりです。
+## どの方法で API を呼ぶか
+API は、いつも「だれか（Exment のユーザー）」として動きます。そのユーザーが画面でできないことは、API でもできません。  
+呼び方は、次の中から選んでください。
+
+| こんなとき | 使うもの | トークン・キー |
+| --- | --- | --- |
+| 自分のスクリプトや AI のツールから、自分の権限で、まず試したい | [API キー](/ja/api_key)（ユーザーが自分で作る。v7.2.1 以降） | `exk_...` のキーをそのまま送る |
+| Claude などの AI から、データを読ませたい | [MCP サーバー](/ja/mcp)（中身は API キーか OAuth のトークン） | 同上 |
+| ほかの Web サービスで、使う人がそれぞれ Exment にログインして使う | [1. 画面ログイン形式](#_1-oauth-2-0-authorization-code-flow-画面ログイン形式) | アクセストークン（期限つき） |
+| 画面を出せないアプリで、ID とパスワードでログインする | [2. パスワード形式](#_2-password-grant-token-パスワード形式) | アクセストークン（期限つき） |
+| 夜間のバッチなど、決まったユーザーで動かす | [3. APIキー形式](#_3-api-key-apiキー形式) か、そのユーザーの [API キー](/ja/api_key) | アクセストークン（期限つき） |
+
+<svg class="flow" viewBox="0 0 760 200" role="img" aria-label="API を呼ぶときの流れ">
+<title>プログラムがトークンかキーを付けて API を呼ぶと、Exment はそのユーザーの権限とスコープを確かめてから、データを返す</title>
+<defs><marker id="ap1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="head" d="M0 0L10 5L0 10z"/></marker></defs>
+<rect class="box" x="10" y="60" width="160" height="80" rx="8"/><text x="90" y="88">プログラム・AI</text><text class="sub" x="90" y="112">ほかのシステム</text>
+<rect class="box" x="210" y="10" width="170" height="64" rx="8"/><text x="295" y="34">トークンを取る</text><text class="sub" x="295" y="56">/oauth/token（OAuth）</text>
+<rect class="box" x="210" y="126" width="170" height="64" rx="8"/><text x="295" y="150">API キー</text><text class="sub" x="295" y="172">exk_...（ユーザーが作る）</text>
+<rect class="box main" x="420" y="50" width="190" height="100" rx="8"/><text x="515" y="76">Exment の API</text><text class="sub" x="515" y="100">/api/...</text><text class="sub" x="515" y="122">ユーザーの権限・スコープ・IP</text>
+<rect class="box" x="650" y="60" width="100" height="80" rx="8"/><text x="700" y="88">データ</text><text class="sub" x="700" y="112">見られる分だけ</text>
+<path class="line" marker-end="url(#ap1)" d="M170 90C190 90 190 42 208 42"/>
+<path class="line" marker-end="url(#ap1)" d="M170 112C190 112 190 158 208 158"/>
+<path class="line" marker-end="url(#ap1)" d="M380 42C400 42 400 80 418 80"/>
+<path class="line" marker-end="url(#ap1)" d="M380 158C400 158 400 122 418 122"/>
+<path class="line" marker-end="url(#ap1)" d="M610 100H648"/>
+</svg>
+
+## OAuth で使うまでの流れ
+OAuth（このページの 3 つの認証方式）で API を使うまでの流れは、次のとおりです。
 
 1. システム設定で「APIを使用する」をYESにします（[システム設定変更](/ja/api?id=システム設定変更)）。
 2. 3種類の認証方式から1つを選び、APIアプリを登録します（[API認証方法](/ja/api?id=api認証方法)）。
@@ -404,7 +432,7 @@ Authorization: Bearer eyJ0eXAiOiJKV1Qi......
 	"last_page_url": "http://localhost/api/data/user?page=1",
 	"next_page_url": null,
 	"path": "http://localhost/api/data/user",
-	"per_page": 15,
+	"per_page": 20,
 	"prev_page_url": null,
 	"to": 1,
 	"total": 1
@@ -412,6 +440,31 @@ Authorization: Bearer eyJ0eXAiOiJKV1Qi......
 ~~~
 
 > ※URL は、「/admin」が付かない標準の設定（v7.2.1 以降に新しくインストールしたサイト）の場合です。`.env` の `ADMIN_ROUTE_PREFIX` に値がある場合（前の版で入れたサイトは「admin」）は、サイトの URL のあとにその値を足してください（例：`http(s)://(ExmentのURL)/admin/oauth/token`）。詳しくは[URLに含む「admin」の変更・削除](/ja/additional_prefix)をご覧ください。
+
+## 例：curl で「顧客」テーブルのデータを読む
+バッチ用のユーザーで、テーブル名 `customer` のデータを読むまでを、通して行う例です。
+
+1. 「管理者設定」→「システム設定」で、「APIを使用する」を YES にして保存します。
+2. [役割グループ](/ja/role_group)を作り、「APIアプリ管理」の権限と、`customer` テーブルの「全データの閲覧」などの権限をつけます。
+3. バッチ用のユーザーを作り、2 の役割グループに入れます。
+4. そのユーザーでログインし、「管理者設定」→「APIアプリ設定」で［新規］を押します。認証形式は「APIキー形式」、アプリ名は「顧客の取り込み」などにして保存します。
+5. 表示された Client ID・Client Secret・APIキーを控えます。
+6. トークンを取ります。
+
+~~~bash
+curl -X POST https://(ExmentのURL)/oauth/token \
+  -H "Content-Type: application/json" \
+  -d '{"grant_type":"api_key","client_id":"(Client ID)","client_secret":"(Client Secret)","api_key":"(APIキー)","scope":"value_read"}'
+~~~
+
+7. 返ってきた `access_token` を付けて、データを読みます。`count` で 1 回に返す件数（最大 100）、`page` でページを決めます。
+
+~~~bash
+curl "https://(ExmentのURL)/api/data/customer?count=50&page=1" \
+  -H "Authorization: Bearer (access_token)"
+~~~
+
+自分の権限で試すだけなら、[API キー](/ja/api_key)を作り、6 をとばして、7 の `(access_token)` のところに `exk_...` のキーを入れても動きます。
 
 ## トークンリフレッシュ
 アクセストークンは、一定の時間がたつと有効期限が切れ、使えなくなります。  
@@ -528,7 +581,7 @@ Authorization: Bearer eyJ0eXAiOiJKV1Qi......
 	"last_page_url": "http://localhost/api/data/user?page=1",
 	"next_page_url": null,
 	"path": "http://localhost/api/data/user",
-	"per_page": 15,
+	"per_page": 20,
 	"prev_page_url": null,
 	"to": 1,
 	"total": 1
@@ -558,6 +611,12 @@ Authorization: Bearer eyJ0eXAiOiJKV1Qi......
 | workflow_execute | ワークフローの実行ができます。 |
 | log | 操作ログの取得ができます。 |
 | plugin | プラグインとして追加されたAPIを利用できます。詳細は[こちら](/ja/plugin_quickstart_api) |
+| user_org_read | 組織に所属するユーザー（と、ユーザーの所属する組織）を取得できます。※1 |
+| user_org_write | 組織に所属するユーザーを取得・追加・削除できます。※1 |
+| role_group_read | 役割グループを取得できます。※1 |
+| role_group_write | 役割グループのユーザー・組織を取得・追加・削除できます。※1 |
+
+※1 [機能の管理](/ja/feature)で「API で組織と役割グループのメンバーを変える」を使う設定にしたときだけ使えます。使えるのは、システム管理者と、役割グループの管理の権限がある人だけです。システムの権限を持つ役割グループは、システム管理者だけが変えられます。
 
 ※複数のスコープを指定する場合、スペース区切りでパラメータに設定してください。  
 
@@ -591,5 +650,32 @@ APIの実行でエラーが発生すると、エラーコードが返却され�
 | 401 | 403 | 公開フォーム用のAPIで、対象のテーブルが公開フォームに含まれていない場合に発生します。 |
 | 402 | 403 | 「1件のみ登録可能」が設定されているテーブルに対し、2件目以降のデータを新規作成しようとした場合に発生します。 |
 
+## 回数と件数の上限
+| 上限 | 初めの値 | 変えるとき（`.env`） |
+| --- | --- | --- |
+| 1 分に呼べる回数（ユーザーごと。API キーはキーごと・IP ごと） | 60 回 | `EXMENT_API_MAX_RATE_LIMIT` |
+| 一覧で 1 回に返す件数 | 20 件（`count` で最大 100 件） | `EXMENT_API_DEFAULT_DATA_COUNT`・`EXMENT_API_MAX_DATA_COUNT` |
+| 1 回で作れる・消せるデータの件数 | 100 件 | `EXMENT_API_MAX_CREATE_COUNT`・`EXMENT_API_MAX_DELETE_COUNT` |
+
+データの取り込みなどで、しばらくだけ回数を増やしたいときは、[機能の管理](/ja/feature)で「API の上限の一時的な引き上げ」を使う設定にします。システム管理者が、ユーザーか API のクライアントごとに、期限（初めは最長 24 時間）つきで回数を増やせます。
+
+API を呼べる IP アドレスは、「管理者設定」→「システム設定」→［詳細設定］の「IPフィルタ設定」の「API」で決められます。
+
+## よくある問題
+| こまったこと | 見るところ |
+| --- | --- |
+| 「APIアプリ設定」がメニューにない・開けない | 「システム設定」の「APIを使用する」が YES か |
+| エラーコード 108（401） | アクセストークンの期限が切れていないか。[トークンリフレッシュ](#トークンリフレッシュ)で取り直す |
+| エラーコード 106（403） | トークンを取ったときの `scope` に、その API のスコープが入っているか（[スコープ一覧](#スコープ一覧)） |
+| エラーコード 101（403） | 実行するユーザーに、そのテーブルの権限があるか |
+| エラーコード 301 | 「IPフィルタ設定」の「API」に、呼び出し元の IP が入っているか |
+| 429 が返る | 1 分に呼べる回数をこえています。少し待つか、[回数と件数の上限](#回数と件数の上限)を見直す |
+| `/oauth/token` が 404 になる | URL に「/admin」が要るサイトではないか（[URLに含む「admin」の変更・削除](/ja/additional_prefix)） |
+
 ## WebAPIリファレンス
 APIのリファレンスは、[APIリファレンス](https://exment.net/reference/ja/webapi.html)をご参照ください。
+
+## 次のページ
+- [API キー](/ja/api_key)
+- [MCP サーバー（AI から使う）](/ja/mcp)
+- 独自の API を足すとき：[API プラグイン](/ja/plugin_quickstart_api)

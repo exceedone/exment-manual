@@ -1,6 +1,15 @@
 # Plugin
 A plugin is a program that adds functions to Exment.
-This page explains the types of plugins, and how to upload, set, delete and give permissions for them.
+This page is for system administrators who install and use plugins. It explains the types of plugins, and how to upload, set, delete and give permissions for them.
+
+## How to install
+| When | What to do |
+| --- | --- |
+| You want Project Management, Support Desk or Groupware | [Official plugins](/plugin_official). From v7.2.1 they come with Exment: just click "Use (install)" in Feature Management |
+| You have a zip of a plugin someone made | [Upload](#plugin-upload) it on this page |
+| You want to build one for your own work | The [Developer guide](/developer) and [Your first plugin in 10 minutes](/plugin_first) |
+
+> A plugin is a program that runs on the server with the same rights as Exment. Install only plugins from people you know and trust.
 
 - To see how to install one right away, see "[Management method](/plugin?id=management-method)".
 - For the official plugins made by Exceed One, see [Official plugins](/plugin_official).
@@ -186,7 +195,7 @@ From now on, please implement with a "button" or an "event".
 
 
 ## Official plugins
-Official plugins are made and supported by Exceed One. Download them from [exceedone/exment-plugins](https://github.com/exceedone/exment-plugins) on GitHub.  
+Official plugins are made and supported by Exceed One. From Exment v7.2.1 they come with Exment and are installed from Feature Management. For an older Exment, download them from the Releases of [exceedone/exment-plugins](https://github.com/exceedone/exment-plugins) on GitHub.  
 For how to install them, see [Official plugins](/plugin_official).
 
 | Plugin | What it does |
@@ -237,14 +246,26 @@ The plugin is executed when a page of a table set here is displayed.
 Set at which operation the plugin is executed.
 The plugin is executed when the operation set here is done.
 
-##### Button heading
-Set the heading shown on the button when "Menu button on List View" or a form menu button ("Menu button on Form Create View", "Menu button on Form Edit View") is displayed.
+##### Button label
+Set the text ("Label") shown on the button when "Menu button on List View" or a form menu button ("Menu button on Form Create View", "Menu button on Form Edit View") is displayed.
 
 ##### Button icon
 Set the icon shown on the button when "Menu button on List View" or a form menu button ("Menu button on Form Create View", "Menu button on Form Edit View") is displayed.
 
 ##### Button class
-Set the class added to the HTML of the button when "Menu button on List View" or a form menu button ("Menu button on Form Create View", "Menu button on Form Edit View") is displayed.
+Set the class ("Button's Class") added to the HTML of the button when "Menu button on List View" or a form menu button ("Menu button on Form Create View", "Menu button on Form Edit View") is displayed.
+
+##### Other items
+Depending on the type of the plugin, these items are shown too.
+
+| Item | Types | What it is |
+| --- | --- | --- |
+| URI | page, API, CRUD page and so on | A part of the URL that opens the plugin. At first it is the plugin name in snake case |
+| Batch execution time(hour) | batch | The batch runs every day at this hour (for example "3" is 3:00) |
+| Batch execution cron | batch | (Advanced) When to run it, written as cron. With a value here, "Batch execution time(hour)" is not used |
+| All user can use | button, document output, page, dashboard, API, import, export | See [Management for each plugin](#management-for-each-plugin) below |
+
+To run a batch at its time, the [task schedule](/quickstart_more#task-schedule) must be set on the server. The edit page also has a button to run the batch now.
 
 ## Remove plugin
 To delete a plugin, click the [Delete] link in the row of that plugin on the list screen.  
@@ -296,5 +317,19 @@ This is the way to let all users use the plugin, without role groups.
 In plugins uploaded with v3.2.0 or later, the default is NO.
 
 
+## Common problems
+| Problem | Where to look |
+| --- | --- |
+| There is no upload form, or uploading does not work | Is `EXMENT_PLUGIN_UPLOAD_ENABLED=false` written in `.env`? |
+| Uploading gives an error | `plugin_name`, `plugin_view_name` and `uuid` in config.json, and the namespace in Plugin.php ([Your first plugin](/plugin_first)) |
+| The button is not shown | Is "Active Flg" YES? Do "target Table" and "Execute Trigger" match? Does the [role group](#role-permission-management) give "Access"? |
+| Opening the page says there is no permission | Give "Access" in a role group, or set "All user can use" to YES |
+| The batch does not run | Is "Active Flg" YES (a batch starts as NO)? Is the task schedule of the server running? |
+| You want to stop it for a while | Do not delete it; set "Active Flg" to NO |
+
 ## Other
 For how to develop plugins, see the [Developer guide](/developer).
+
+## Next
+- [Official plugins](/plugin_official)
+- [Developer guide](/developer)

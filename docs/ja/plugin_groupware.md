@@ -1,5 +1,6 @@
 # Groupware（公式プラグイン）
-「Groupware」は、Exment のグループウェアの**公式プラグイン**です。無料で使えます。今あるのは次の 2 つです。
+「Groupware」は、Exment のグループウェアの**公式プラグイン**です。無料で使えます。  
+このページは、Groupware を入れて設定するシステム管理者と、Web メール・Office を使うユーザーのためのページです。今あるのは次の 2 つです。
 
 - **Web メール**：Outlook・Gmail のような、ブラウザーのメールソフト
 - **Office**：Word（.docx）・Excel（.xlsx）・PowerPoint（.pptx）のファイルを、ブラウザーで動く Office（株式会社アイビスの [ibisOffice](https://github.com/ibisjp/ibis-office)）で開く・編集する
@@ -8,7 +9,7 @@
 - ライセンス：GPL-3.0（Exment と同じ）。ibisOffice は AGPL-3.0-only です（[ibisOffice のライセンス](/ja/plugin_groupware?id=ibisoffice-のライセンス)）。
 - プラグインの一覧に出る名前：Exment Plugin Groupware。内部の名前は `ExmentGroupware`、URL は `/plugins/exment_groupware` です。
 
-<!-- 画面写真：Web メール（img/plugin_groupware/gw_mail.png）と、Office で開いたファイル（img/plugin_groupware/gw_office.png）。d9 に確かめてもらってから撮る -->
+<!-- 画面写真：Web メール（img/plugin_groupware/gw_mail.png）と、Office で開いたファイル（img/plugin_groupware/gw_office.png）。あとで足す -->
 
 ## Web メール
 Exment はメールサーバーを持ちません。Outlook と同じように、会社が今使っているメールサーバーに **IMAP**（受信）と **SMTP**（送信）でつなぎます。メールはサーバーに残るので、Outlook やスマホのメールと並べて使えます。Exment にメールをコピーしません。
@@ -116,7 +117,21 @@ location ^~ /vendor/exment_groupware/ibisoffice/ {
 ## ibisOffice のライセンス
 ibisOffice は株式会社アイビスのソフトウェアで、AGPL-3.0-only と商用ライセンスのデュアルライセンスです。このプラグインは、ibisOffice をリリースのまま（改変せず）別の枠で動かし、プラグインには含めません（アイビスのリリースからダウンロードします）。エディターの画面とプラグインの画面に「Powered by ibisOffice」を出します。
 
+## よくある問題
+| こまったこと | 見るところ |
+| --- | --- |
+| メールの画面が 404 になる | 機能の管理で「メール」を「使う」にしたか（新しく入れたサイトは「使わない」から始まります） |
+| Microsoft 365・Google でサインインできない | プラグインの設定にアプリを登録したか。リダイレクト URI が、設定の画面に出るものと同じか |
+| Microsoft 365 で送れない | テナントの管理者が、そのユーザーの SMTP 認証（SMTP AUTH）を許可しているか |
+| 社内のメールサーバーにつながらない | 設定の「社内のネットワークのメールサーバーを許可する」をオンにしたか |
+| 「Office で開く」が出ない・開かない | ファイル共有が「使う」か。ibisOffice をインストールしたか。HTTPS のサイトで、WebGPU のあるブラウザーか |
+| エディターの画面が空のまま | X-Frame-Options が `DENY` になっていないか（`SAMEORIGIN` にする）。CSP の `frame-ancestors` と `script-src 'wasm-unsafe-eval'` |
+| 開くたびに 10 秒ほど待つ | [Web サーバーの設定](#web-サーバーの設定)で、圧縮とキャッシュを効かせる |
+
 ## 関連項目
 - [公式プラグイン](/ja/plugin_official)
 - [ファイル共有](/ja/file_server)
 - [README（GitHub）](https://github.com/exceedone/exment-plugins/blob/main/groupware/README.md)
+
+## 次のページ
+[リリースノート](/ja/release_note)

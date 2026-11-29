@@ -1,11 +1,12 @@
 # Support Desk (official plugin)
-"Exment Support Desk" is an **official plugin** of Exment for IT support and help desks. Requests from customers (mail, a request form, phone) and problems found by monitoring or error logs are managed as tickets, and **their progress is shared with the customer without login**. It is free.
+"Exment Support Desk" is an **official plugin** of Exment for IT support and help desks. Requests from customers (mail, a request form, phone) and problems found by monitoring or error logs are managed as tickets, and **their progress is shared with the customer without login**. It is free.  
+This page is for the system administrators who install and set up the Support Desk, and for the agents who answer tickets every day.
 
 - Source code and docs: [exceedone/exment-plugins (support-desk)](https://github.com/exceedone/exment-plugins/tree/main/support-desk)
 - License: GPL-3.0 (the same as Exment)
 - Name in the plugin list: Exment Plugin Support Desk（サポートデスク）. The internal name is `ExmentSupportDesk` and the URL is `/plugins/exment_support_desk`.
 
-<!-- Screenshot: the agent desk (img/plugin_support_desk/sd_desk.png). Take it after 2b checks the page -->
+<!-- Screenshot: the agent desk (img/plugin_support_desk/sd_desk.png), to be added -->
 
 ## What it does
 | Area | Content |
@@ -71,6 +72,23 @@ Phone calls, visits and things found in-house are entered from 「チケット�
 There are six statuses:
 
 新規 (new) → 対応中 (open) → お客様の返事待ち (waiting for the customer) / 保留（社内） (on hold, internal) → 解決 (resolved) → 完了 (closed)
+
+<svg class="flow" viewBox="0 0 760 170" role="img" aria-label="The flow of ticket states">
+<title>New goes to In progress. In progress goes to Waiting on the customer or On hold and back. In progress goes to Resolved, and Resolved becomes Closed after 7 days. A message from the customer puts it back to In progress</title>
+<defs><marker id="sd1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="head" d="M0 0L10 5L0 10z"/></marker></defs>
+<rect class="box" x="10" y="20" width="120" height="60" rx="8"/><text x="70" y="44">New</text><text class="sub" x="70" y="64">mail, form</text>
+<rect class="box main" x="180" y="20" width="130" height="60" rx="8"/><text x="245" y="44">In progress</text><text class="sub" x="245" y="64">an agent replied</text>
+<rect class="box" x="180" y="110" width="130" height="50" rx="8"/><text x="245" y="130">Waiting / on hold</text><text class="sub" x="245" y="148">reminder 3 d, resolve 7 d</text>
+<rect class="box" x="370" y="20" width="130" height="60" rx="8"/><text x="435" y="44">Resolved</text><text class="sub" x="435" y="64">asks for a rating</text>
+<rect class="box" x="560" y="20" width="130" height="60" rx="8"/><text x="625" y="44">Closed</text><text class="sub" x="625" y="64">7 days after resolved</text>
+<path class="line" marker-end="url(#sd1)" d="M130 50H178"/>
+<path class="line" marker-end="url(#sd1)" d="M225 80V108"/>
+<path class="line" marker-end="url(#sd1)" d="M265 108V82"/>
+<path class="line" marker-end="url(#sd1)" d="M310 50H368"/>
+<path class="line" marker-end="url(#sd1)" d="M500 50H558"/>
+<path class="line" marker-end="url(#sd1)" d="M435 20V8H245V18"/>
+<text class="sub" x="340" y="14">the customer writes: back to In progress</text>
+</svg>
 
 - Tickets from mail and the request form start as 「新規」. When an agent replies to the customer, the ticket becomes 「対応中」. Tickets entered by agents start as 「対応中」.
 - With 「送ったあとの状態」 (status after sending) in the reply box, the status changes when you send (for example, 「お客様の返事待ち」 after asking the customer a question).
@@ -167,7 +185,21 @@ A system that can pass the original mail (as a Postfix pipe) can POST it to `/su
 ### Pages without login
 For safety, Exment does not let a plugin's `config.json` open a page without login. A help desk needs a door for customers without an account, so this plugin registers `/support/...` itself while Exment starts, the same idea as Exment's public forms: the secret in the URL opens one thing only.
 
+## Common problems
+| Problem | Where to look |
+| --- | --- |
+| The setup page does not open, or it is not in the menu | Is "Support Desk: agent desk" on in Feature Management, with your role group chosen? |
+| Mail does not become tickets | Is receiving on in "設定" (settings)? Does "IMAP につながるか試す" (test IMAP) pass? Is the [task schedule](/additional_task_schedule) running (mail is read every 5 minutes)? |
+| Tickets from mail are marked as possibly spoofed | Did you fill in "差出人の確認" (sender check) and "受信サーバーの名前" (the name of the receiving server) in the settings? |
+| `/support` does not open | Are both "Support Desk: customer portal" and the setting for the customer portal (without login) on? |
+| An agent cannot use the desk | Is the agent in the role group "サポートデスク 担当者"? Can the agent edit all data of the ticket table? |
+| An SLA due time is later than expected | An SLA that counts business hours only counts business hours and holidays; it stops while waiting on the customer |
+| A customer link does not open | Has it been more than 30 days since the ticket was closed? Does the ticket need a confirmation code? |
+
 ## Related
 - [Official plugins](/plugin_official)
 - [Plugin](/plugin)
 - [README (GitHub)](https://github.com/exceedone/exment-plugins/blob/main/support-desk/README.md)
+
+## Next
+[Groupware](/plugin_groupware)

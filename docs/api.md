@@ -1,8 +1,36 @@
 # API Setting
 Other systems and programs can read and write Exment data through the API (the entrance through which programs talk to each other).
-This page explains the settings to make the API usable, and how to authenticate (to check as whom the API is executed).
+This page is for system administrators and developers who want to connect other systems to Exment. It explains the settings to make the API usable, and how to authenticate (to check as whom the API is executed).
 
-The steps until you use the API are as follows.
+## Which way to call the API
+The API always runs as someone: a user of Exment. What that user cannot do on the screen, the API cannot do either.  
+Choose the way to call it:
+
+| When | Use | Token or key |
+| --- | --- | --- |
+| You want to try it first from your own script or an AI tool, with your own rights | [API keys](/api_key) (each user makes them; v7.2.1 or later) | send the `exk_...` key as it is |
+| You want an AI such as Claude to read the data | [MCP server](/mcp) (it uses an API key or an OAuth token) | the same |
+| Another web service, where each person logs in to Exment | [1. Screen login format](#_1-oauth-2-0-authorization-code-flow-screen-login-format) | access token (with a time limit) |
+| An app that cannot show a screen, logging in with ID and password | [2. Password format](#_2-password-grant-token-password-format) | access token (with a time limit) |
+| A night batch or the like, always as one user | [3. API key format](#_3-api-key-api-key-format), or an [API key](/api_key) of that user | access token (with a time limit) |
+
+<svg class="flow" viewBox="0 0 760 200" role="img" aria-label="The flow of an API call">
+<title>A program calls the API with a token or a key; Exment checks the rights and scopes of the user, then returns the data</title>
+<defs><marker id="ap1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="head" d="M0 0L10 5L0 10z"/></marker></defs>
+<rect class="box" x="10" y="60" width="160" height="80" rx="8"/><text x="90" y="88">Program or AI</text><text class="sub" x="90" y="112">another system</text>
+<rect class="box" x="210" y="10" width="170" height="64" rx="8"/><text x="295" y="34">Get a token</text><text class="sub" x="295" y="56">/oauth/token (OAuth)</text>
+<rect class="box" x="210" y="126" width="170" height="64" rx="8"/><text x="295" y="150">API key</text><text class="sub" x="295" y="172">exk_... (made by a user)</text>
+<rect class="box main" x="420" y="50" width="190" height="100" rx="8"/><text x="515" y="76">Exment API</text><text class="sub" x="515" y="100">/api/...</text><text class="sub" x="515" y="122">user rights, scopes, IP</text>
+<rect class="box" x="650" y="60" width="100" height="80" rx="8"/><text x="700" y="88">Data</text><text class="sub" x="700" y="112">only what it may see</text>
+<path class="line" marker-end="url(#ap1)" d="M170 90C190 90 190 42 208 42"/>
+<path class="line" marker-end="url(#ap1)" d="M170 112C190 112 190 158 208 158"/>
+<path class="line" marker-end="url(#ap1)" d="M380 42C400 42 400 80 418 80"/>
+<path class="line" marker-end="url(#ap1)" d="M380 158C400 158 400 122 418 122"/>
+<path class="line" marker-end="url(#ap1)" d="M610 100H648"/>
+</svg>
+
+## The steps with OAuth
+The steps until you use the API with OAuth (the three methods on this page) are as follows.
 
 1. Set "API Available" to YES in the system setting ([Change system settings](/api?id=change-system-settings)).
 2. Choose one of the three authentication methods and register an API application ([API authentication method](/api?id=api-authentication-method)).
@@ -404,7 +432,7 @@ Result:
 	"last_page_url": "http://localhost/api/data/user?page=1",
 	"next_page_url": null,
 	"path": "http://localhost/api/data/user",
-	"per_page": 15,
+	"per_page": 20,
 	"prev_page_url": null,
 	"to": 1,
 	"total": 1
@@ -412,6 +440,31 @@ Result:
 ~~~
 
 > Note: the URLs are for the default without "/admin" (a site newly installed with v7.2.1 or later). If `ADMIN_ROUTE_PREFIX` in `.env` has a value (an older site has "admin"), add it after the URL of the site (e.g. `http(s)://(Exment URL)/admin/oauth/token`). For details, see [Change / delete "admin" included in URL](/additional_prefix).
+
+## Example: read the "customer" table with curl
+This example goes all the way, with a user for batches, until it reads the data of the table named `customer`.
+
+1. In "Admin Setting" → "System Setting", set "API Available" to YES and save.
+2. Make a [role group](/role_group) with the "API Application" permission and a permission on the `customer` table, such as "View All Data".
+3. Make a user for the batch and put it in the role group of step 2.
+4. Log in as that user, open "Admin Setting" → "API Setting" and click [New]. Choose "API Key" as the authentication format, give an app name such as "Customer import", and save.
+5. Copy the Client ID, Client Secret and API key that are shown.
+6. Get a token.
+
+~~~bash
+curl -X POST https://(Exment URL)/oauth/token \
+  -H "Content-Type: application/json" \
+  -d '{"grant_type":"api_key","client_id":"(Client ID)","client_secret":"(Client Secret)","api_key":"(API key)","scope":"value_read"}'
+~~~
+
+7. Read the data with the `access_token` you got. `count` is how many rows come back at once (at most 100), and `page` is the page.
+
+~~~bash
+curl "https://(Exment URL)/api/data/customer?count=50&page=1" \
+  -H "Authorization: Bearer (access_token)"
+~~~
+
+If you only want to try it with your own rights, make an [API key](/api_key), skip step 6, and put the `exk_...` key where `(access_token)` is in step 7.
 
 ## Token refresh
 The access token expires after a certain time and can no longer be used.  
@@ -528,7 +581,7 @@ Result:
 	"last_page_url": "http://localhost/api/data/user?page=1",
 	"next_page_url": null,
 	"path": "http://localhost/api/data/user",
-	"per_page": 15,
+	"per_page": 20,
 	"prev_page_url": null,
 	"to": 1,
 	"total": 1
@@ -558,6 +611,12 @@ For example, you cannot get the information of a table you have no permission fo
 | workflow_execute | You can execute the workflow. |
 | log | You can get operation log. |
 | plugin | You can use the APIs added as plugins. See [here](/plugin_quickstart_api) for details. |
+| user_org_read | You can get the users of an organization (and the organizations of a user). *1 |
+| user_org_write | You can get, add and remove the users of an organization. *1 |
+| role_group_read | You can get the role groups. *1 |
+| role_group_write | You can get, add and remove the users and organizations of a role group. *1 |
+
+*1 Only when "API for the members of organizations and role groups" is turned on in [Feature management](/feature). Only system administrators and people with the permission to manage role groups can use them. A role group that gives the system permission can be changed only by a system administrator.
 
 ※When specifying multiple scopes, set them in the parameter separated by spaces.
 
@@ -591,5 +650,32 @@ This is the list of the error codes and the status codes of the HTTP response.
 | 401 | 403 | Occurs when the target table is not included in the public form in the API for public forms. |
 | 402 | 403 | Occurs when trying to create the second or later data for a table with "Save Only One Record" set. |
 
+## Limits on calls and rows
+| Limit | Default | To change it (`.env`) |
+| --- | --- | --- |
+| Calls per minute (per user; an API key per key and per IP) | 60 | `EXMENT_API_MAX_RATE_LIMIT` |
+| Rows a list returns at once | 20 (up to 100 with `count`) | `EXMENT_API_DEFAULT_DATA_COUNT`, `EXMENT_API_MAX_DATA_COUNT` |
+| Rows one call can create or delete | 100 | `EXMENT_API_MAX_CREATE_COUNT`, `EXMENT_API_MAX_DELETE_COUNT` |
+
+To allow more calls for a while, for example for an import, turn on "Temporary raise of the API rate limit" in [Feature management](/feature). A system administrator can then raise the calls of a user or an API client until a time (by default at most 24 hours).
+
+The IP addresses that may call the API are set in "Admin Setting" → "System Setting" → [Detail Setting], "IP Filter Setting" → "API".
+
+## Common problems
+| Problem | Where to look |
+| --- | --- |
+| "API Setting" is not in the menu or does not open | Is "API Available" YES in the system setting? |
+| Error code 108 (401) | Has the access token expired? Get a new one with a [token refresh](#token-refresh) |
+| Error code 106 (403) | Does the `scope` of the token include the scope of that API? ([Scope list](#scope-list)) |
+| Error code 101 (403) | Does the user have rights on that table? |
+| Error code 301 | Is the caller's IP in "IP Filter Setting" → "API"? |
+| 429 comes back | Too many calls per minute. Wait a little, or see [Limits on calls and rows](#limits-on-calls-and-rows) |
+| `/oauth/token` gives 404 | Does the site need "/admin" in the URL? ([Change / delete "admin" included in URL](/additional_prefix)) |
+
 ## WebAPI reference
 For the API reference, see the [API Reference](https://exment.net/reference/ja/webapi.html).
+
+## Next
+- [API keys](/api_key)
+- [MCP server (use from AI)](/mcp)
+- To add your own API: [API plugin](/plugin_quickstart_api)
