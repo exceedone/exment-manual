@@ -8,12 +8,28 @@
         "link": "/ja/quickstart"
       },
       {
+        "text": "テンプレートから始める",
+        "link": "/ja/template"
+      },
+      {
+        "text": "テーブルと項目を作る",
+        "link": "/ja/table"
+      },
+      {
         "text": "データを入れる・取り込む",
         "link": "/ja/data_import_export"
       },
       {
+        "text": "データを探す",
+        "link": "/ja/search"
+      },
+      {
         "text": "一覧・カンバン・グラフで見る",
         "link": "/ja/view"
+      },
+      {
+        "text": "ダッシュボードにまとめる",
+        "link": "/ja/dashboard"
       },
       {
         "text": "申請と承認を回す",
@@ -36,6 +52,10 @@
         "link": "/ja/permission"
       },
       {
+        "text": "使う人を登録する",
+        "link": "/ja/user"
+      },
+      {
         "text": "ログインのしかたを決める",
         "link": "/ja/login_setting"
       },
@@ -46,6 +66,10 @@
       {
         "text": "ほかのシステムとつなぐ（API）",
         "link": "/ja/api"
+      },
+      {
+        "text": "AI から使う（MCP）",
+        "link": "/ja/mcp"
       },
       {
         "text": "プラグインを作る（開発者向け）",
@@ -70,12 +94,28 @@
         "link": "/quickstart"
       },
       {
+        "text": "Start from a template",
+        "link": "/template"
+      },
+      {
+        "text": "Make tables and items",
+        "link": "/table"
+      },
+      {
         "text": "Put data in, import it",
         "link": "/data_import_export"
       },
       {
+        "text": "Find data",
+        "link": "/search"
+      },
+      {
         "text": "See it as a list, kanban or chart",
         "link": "/view"
+      },
+      {
+        "text": "Put it on a dashboard",
+        "link": "/dashboard"
       },
       {
         "text": "Run requests and approvals",
@@ -98,6 +138,10 @@
         "link": "/permission"
       },
       {
+        "text": "Add the people who use it",
+        "link": "/user"
+      },
+      {
         "text": "Decide how users log in",
         "link": "/login_setting"
       },
@@ -108,6 +152,10 @@
       {
         "text": "Connect other systems (API)",
         "link": "/api"
+      },
+      {
+        "text": "Use it from AI (MCP)",
+        "link": "/mcp"
       },
       {
         "text": "Build a plugin (developers)",

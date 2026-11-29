@@ -270,6 +270,8 @@ EXMENT_COMPOSER_PATH=/usr/local/bin/composer
 - With this, the path to composer is set.
 
 
+<a id="release-maintenance-mode"></a>
+
 ### Canceling maintenance mode
 While a database restore is running, the system is in maintenance mode.  
 When the restore ends, maintenance mode is canceled automatically. If it was not canceled for some reason, cancel it by hand with the following step.
