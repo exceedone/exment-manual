@@ -1,4 +1,6 @@
 # Function reference
+This page is for developers who build plugins. If you are new, read the [developer guide](/developer) and [your first plugin](/plugin_first) first.
+
 > This reference describes only the classes and functions that are especially important for customization, such as plugins.
 
 ## Introduction
@@ -1145,3 +1147,8 @@ The actual file is stored in the storage. The file management table (files) mana
 It manages all kinds of files together: the files uploaded to file columns and image columns, and also attachments, avatar images, the icons and logos of the system, and so on. (Attachments also use a separate table of their own, the document table.)  
 For this reason, setting data in a file column or adding an attachment from a plugin needs slightly more complex code than a normal field.  
 For details, see the "Example of use" sections above and the sample plugins.
+
+## Next
+- [Custom column reference](/column_reference)
+- [Plugin reference](/plugin_reference)
+- [Developer guide](/developer)
