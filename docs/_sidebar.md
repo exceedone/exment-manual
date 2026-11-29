@@ -32,6 +32,7 @@
   * [Studio](/studio)
   * [Custom table](/table)
   * [Custom columns](/column)
+    * [Address and company lookup](/lookup)
   * [Relation settings](/relation)
   * [Custom form](/form)
   * [Custom views](/view)

@@ -32,6 +32,7 @@
   * [スタジオ](/ja/studio)
   * [カスタムテーブル](/ja/table)
   * [カスタム列](/ja/column)
+    * [住所・法人の検索](/ja/lookup)
   * [リレーション設定](/ja/relation)
   * [カスタムフォーム](/ja/form)
   * [カスタムビュー](/ja/view)
