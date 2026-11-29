@@ -127,6 +127,7 @@
     - ユーザーのメニューの名前が、明るい背景に白い文字で読めないことがあったのを直しました。読めないプラグインのファイルは、ログに 1 回だけ出します（[#2370](https://github.com/exceedone/exment/pull/2370)）
     - バックアップ・リストア：空のバックアップは使わず、変える前に `local_infile` を確かめます（[#2356](https://github.com/exceedone/exment/pull/2356)）。PDO の TLS のファイルを mysqldump・mysql にも渡します（[#2361](https://github.com/exceedone/exment/pull/2361)・[#2363](https://github.com/exceedone/exment/pull/2363)）。バックアップはテーブルだけを取り、ビューはリストアのあとに作りなおします（[#2368](https://github.com/exceedone/exment/pull/2368)）。テーブルの定義が途中で切れたバックアップでも、テーブルを残します（[#2374](https://github.com/exceedone/exment/pull/2374)）
     - 「機能の管理」のメンバーの API が、`webapi/user/*`・`webapi/organization/*` まで止めていたのを直しました（[#2377](https://github.com/exceedone/exment/pull/2377)）
+    - 使えない同梱のプラグインの警告を、毎回でなく 1 日に 1 回だけログに出し、システム管理者のベルで知らせます。exment.net につながらないときの「お知らせ」の箱も、ログを汚さないようにしました（[#2317](https://github.com/exceedone/exment/pull/2317)）
 1. セキュリティの強化
     - セキュリティの強化
     - プラグインのメッセージや、エラーのメッセージに入る名前などを、文字として出すようにしました（[#2332](https://github.com/exceedone/exment/pull/2332)・[#2337](https://github.com/exceedone/exment/pull/2337)）

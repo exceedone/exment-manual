@@ -127,6 +127,7 @@
     - The name in the user menu could be white on a light background. A plugin file that cannot be parsed is logged once ([#2370](https://github.com/exceedone/exment/pull/2370))
     - Backup and restore: an empty backup is refused and `local_infile` is checked before any change ([#2356](https://github.com/exceedone/exment/pull/2356)); the TLS files of the PDO options are given to mysqldump and mysql ([#2361](https://github.com/exceedone/exment/pull/2361), [#2363](https://github.com/exceedone/exment/pull/2363)); the backup dumps the tables only and the views are made again after a restore ([#2368](https://github.com/exceedone/exment/pull/2368)); the tables of a backup whose table definition is cut short are kept ([#2374](https://github.com/exceedone/exment/pull/2374))
     - The member API of Feature management no longer takes `webapi/user/*` and `webapi/organization/*` ([#2377](https://github.com/exceedone/exment/pull/2377))
+    - A bundled plugin that cannot be used is logged once a day instead of on every request, and the system administrators get a bell. The news box no longer fills the log when exment.net cannot be reached ([#2317](https://github.com/exceedone/exment/pull/2317))
 1. Security hardening
     - Security hardening
     - Names and other values in the messages of plugins and errors are shown as text ([#2332](https://github.com/exceedone/exment/pull/2332), [#2337](https://github.com/exceedone/exment/pull/2337))
