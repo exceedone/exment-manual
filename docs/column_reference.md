@@ -1,7 +1,7 @@
 # Custom column reference
 
 ## Introduction
-This page describes the internal specifications of custom columns, which you need when customizing Exment with plugins and the like.  
+This page describes the internal specifications of custom columns, which you need when customizing Exment with plugins and the like. It is for developers who read and write data with plugins or the API.  
 
 - For an overview of custom columns, see [Custom columns](/column).
 - For a general overview of the functions, see [Function reference](/func_reference).
@@ -857,3 +857,8 @@ An img tag that links to the file.
 
 #### setValueStrictly - When setting a value
 Under preparation
+
+## Next
+- [Function reference](/func_reference)
+- [API settings](/api)
+- [Developer guide](/developer)

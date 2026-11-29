@@ -1,5 +1,6 @@
 # Parameter variable list
 A list of the "parameter variables", which are replaced by actual values at run time. They are written in the form "${variable name}" ([examples](/params?id=example)).
+This page is for administrators who set up notification mails, automatic numbering and document output.  
 They can be used in the following items.
 
 - Notification template
@@ -163,3 +164,34 @@ Note: when the execution date is 2018/8/9, the ID of the target data is 100 and 
 - ${y}${m:2}${d:2}-${id:5} → 20180809-00100
 - ${now:y}${m:2}${d:2}-${id:4} → 180809-0100
 - ${y}${m:2}${d:2}-${value:user_code} → 20180809-U12345
+
+### Example: a notification mail
+An example of a [notification template](/mail) for a "Project (project)" table with the columns "Project name (project_name)", "Person in charge (user)" and "Due date (due_date)".
+
+Subject:
+~~~
+[${table_view_name}] ${value:project_name} is due soon
+~~~
+
+Body:
+~~~
+Dear ${user:user_name},
+
+${value:project_name} is due on ${value:due_date/format="Y/m/d"}.
+In charge: ${select_table:user.user_name}
+
+Open the data: ${value_url}
+~~~
+
+## Common problems
+| Problem | Where to look |
+| --- | --- |
+| `${...}` is shown as it is | Write the column name (letters and numbers), not its display name. Check the brackets and colons too |
+| The date looks wrong | Add the `format` option (for example `${value:due_date/format="Y/m/d"}`) |
+| Numbers get commas you do not want | Add `disable_number_format=1` |
+| A variable does not work | The variables under "Individual" work only in their own feature |
+
+## Next
+- [Notification template](/mail)
+- [Notification](/notify)
+- [Custom columns (auto number)](/column)

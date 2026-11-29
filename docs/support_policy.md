@@ -1,11 +1,20 @@
 # Support policy (maintained versions)
-Please use the latest version. The table shows how long each version line gets fixes. Use a maintained line only if you cannot move to the latest version yet.
+Please use the latest version. The table shows how long each version line gets fixes. Use a maintained line only if you cannot move to the latest version yet.  
+This page is for the people who run the server and plan the updates.
+
+## Which version to use
+| Your situation | What to do |
+| --- | --- |
+| A new installation | Install the latest version (7.2). [Installation](/quickstart) |
+| You use 7.2 | When a new 7.2.x comes out, update in the usual way. [Update](/update) |
+| You use 7.1 or 7.0 | Until the end date you get security fixes only. Move to 7.2 soon |
+| You use 6.2 | Its framework is no longer supported. Move to v7 by hand. [Update to v7.0.0](/update/v7_0_0) |
 
 ## Fixes by version line
 
 | Line | Latest | PHP | Laravel | Database | Fixes | Until |
 |---|---|---|---|---|---|---|
-| 7.2 (latest) | 7.2.8 | 8.2 – 8.4 | 12 | MySQL 8.0+, MariaDB 10.11+, SQL Server 13.0+ | Bugs, small features, security | Until 7.3 is released, then 6 months of security fixes only |
+| 7.2 (latest) | 7.2.10 | 8.2 – 8.4 | 12 | MySQL 8.0+, MariaDB 10.11+, SQL Server 13.0+ | Bugs, small features, security | Until 7.3 is released, then 6 months of security fixes only |
 | 7.1 | 7.1.3 | 8.2 – 8.4 | 12 | same | Security only | 2027-03-31 |
 | 7.0 | 7.0.6 | 8.2 – 8.4 | 12 | same | Security only | 2027-03-31 |
 | 6.2 | 6.2.19 | 8.2 | 10 | same | Security only | 2027-03-31 |
@@ -38,3 +47,14 @@ Security releases are announced on [What's new on exment.net](https://exment.net
 ## Installation zips
 - Zips of the latest version and the maintained lines are on the [Download page](https://exment.net/en/download/).
 - Zips of earlier versions are on [GitHub Releases](https://github.com/exceedone/exment/releases), under "Assets" of each version (`…_ja.zip` is Japanese, `…_en.zip` is English). Older versions do not include later bug or security fixes.
+
+## Common problems
+| Problem | Where to look |
+| --- | --- |
+| You do not know your version | "System Setting" → "System version infomation" → "Current Version" |
+| PHP is too old to update | Move PHP to 8.2 or later first. [Server settings](/server) |
+| `composer update` does not take 6.2 to 7 | From 6.2 to 7 you need the manual steps. [Update to v7.0.0](/update/v7_0_0) |
+
+## Next
+- [Update](/update)
+- [Release notes](/release_note)
