@@ -1,4 +1,5 @@
 # Notifications to a person's Teams chat
+This page is for administrators in companies that use Teams and want notifications to arrive there.
 
 A notification can go straight to a person's **Teams chat** (Exment 7.2.6 or later).
 Exment sends it to a Teams **workflow** (Power Automate), and the workflow posts it to the person's chat as a bot (Flow bot).
@@ -6,6 +7,17 @@ Exment sends it to a Teams **workflow** (Power Automate), and the workflow posts
 - What is sent: the subject, the body and the link to the data. In Teams it arrives as a card (Adaptive Card): the subject as a bold title, the body with its paragraphs and numbered lists, and an "Open" button
 - The subject and the body of the notification template are used in the language of the person ([User language](/user_locale))
 - The Teams account is the person's **e-mail address** in Exment
+
+<svg class="flow" viewBox="0 0 760 150" role="img" aria-label="How a notification reaches a Teams chat">
+<title>An Exment notification is sent to the URL of a Teams workflow, and the workflow posts it to the person's chat as the Flow bot</title>
+<defs><marker id="tm1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="head" d="M0 0L10 5L0 10z"/></marker></defs>
+<rect class="box" x="10" y="30" width="200" height="80" rx="8"/><text x="110" y="56">Exment notification</text><text class="sub" x="110" y="82">action "Teams (personal)"</text>
+<rect class="box main" x="280" y="30" width="200" height="80" rx="8"/><text x="380" y="56">Teams workflow</text><text class="sub" x="380" y="82">webhook request received</text>
+<rect class="box" x="550" y="30" width="200" height="80" rx="8"/><text x="650" y="56">The person's chat</text><text class="sub" x="650" y="82">a card from the Flow bot</text>
+<path class="line" marker-end="url(#tm1)" d="M210 70H278"/>
+<path class="line" marker-end="url(#tm1)" d="M480 70H548"/>
+<text class="sub" x="380" y="135">The recipient is the Exment user's email address (= the Teams account)</text>
+</svg>
 
 > The way to post to a channel used until now ([Webhook](/notify_webhook), Microsoft Teams) relies on the Office 365 connectors, which Microsoft is retiring. The same workflow can post to a channel too (see "To a channel" below).
 
@@ -30,10 +42,10 @@ The workflow receives JSON in this form. The card (`card`) is made by Exment, so
 ```json
 {
   "to_email": "user1@example.com",
-  "title": "Issue updated (ISS00423)",
+  "title": "Issue updated (No.123)",
   "body": "**Cannot log in**\n\n1. Status changed to In progress",
-  "url": "https://exment.example.com/admin/data/pm_issue/423",
-  "sender": "Seiji Noro",
+  "url": "https://exment.example.com/data/issue/123",
+  "sender": "Alex Smith",
   "locale": "en",
   "card": { "type": "AdaptiveCard", "version": "1.4", "body": [ ... ], "actions": [ ... ] }
 }
@@ -73,3 +85,8 @@ In the workflow, choose **Channel** for "Post in" and the team and channel (no r
 - When the log of Exment (storage/logs) says "the Teams workflow answered …", look at the run history of the workflow (Workflows in Teams → the flow → run history) for the reason
 - When the recipient is not found, check that the e-mail address of the Exment user is the Teams account (the organisation address)
 - When nothing happens, check that "Teams notifications (personal chat)" is set to "Use" in Feature Management and that the address is set in the system setting
+- When the same card is posted to a channel several times, check how many people the notification goes to (it is sent once per person)
+
+## Next
+- [Notifications](/notify)
+- [Settings for notifying a webhook](/notify_webhook) (Slack, Teams channels)

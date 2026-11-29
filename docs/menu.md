@@ -1,5 +1,6 @@
-# menu
-This page explains how to add, reorder, edit and delete the menu shown on the left of the screen.
+# Menu
+This page explains how to add, reorder, edit and delete the menu shown on the left of the screen.  
+It is for system administrators who arrange the menu.
 
 | What you want to do | Where to look |
 |---|---|
@@ -160,3 +161,33 @@ To delete a menu, click the [Delete] link in its row.
 ![Menu screen](img/menu/menu_delete.png)
 
 > On a site installed before v7.2.1, the **operation log list** is not shown in the menu items. If you need it, set it from the list. On a site newly installed with v7.2.1 or later, it is shown under "Settings: Users & Permissions".
+
+## Example: put your tables under a "Sales" group
+After making the tables "Customer" and "Deal", make a "Sales" group in the menu and put them under it.
+
+1. Open the "Menu" screen.
+2. In "New" on the right, enter the following and press [Submit].
+   - Parent ID: ROOT
+   - Menu type: Parent Node
+   - Menu name: `sales`
+   - Menu display name: Sales
+   - Icon: any (for example `fa-briefcase`)
+3. Enter "New" again and press [Submit].
+   - Parent ID: Sales
+   - Menu type: Table Data
+   - Target: Customer (the menu name, display name and icon are filled in for you)
+4. Add "Deal" in the same way as step 3.
+5. Reload the browser. "Sales ▸ Customer, Deal" is in the menu on the left.
+
+## Common problems
+| Problem | Where to look |
+| --- | --- |
+| A menu you added does not show | Reload the browser. Does the person have rights to that table or page? (Menus of pages they cannot open are hidden) |
+| "Menu name" is taken and cannot be saved | The same item is already in the menu. Change the menu name, or use the item that is there |
+| A whole group (parent node) is hidden | It has no menu the person can see, or the person is not in "Role groups that see it" |
+| The menu of a feature is missing | Is the feature set to use in [Feature Management](/feature)? |
+| The order did not change after an update | See "[Arrange in the standard order](#arrange-in-the-standard-order)" above |
+
+## Next
+- [Dashboard](/dashboard)
+- [Role groups and permissions](/role_group)

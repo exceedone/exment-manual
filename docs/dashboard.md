@@ -1,6 +1,20 @@
 # Dashboard
 The dashboard is the screen shown when you log in to Exment, or when you click "HOME" or "the site name shown at the top left".  
-You can freely arrange data lists, charts, calendars and so on, so that the information managed in Exment can be seen at a glance.
+You can freely arrange data lists, charts, calendars and so on, so that the information managed in Exment can be seen at a glance.  
+This page is for people who build dashboards (system administrators for the ones everyone sees).
+
+<svg class="flow" viewBox="0 0 760 210" role="img" aria-label="How a dashboard is built">
+<title>Data of tables and views is shown by items placed in the rows and columns of a dashboard (data list, chart, calendar, system); the filter bar at the top narrows all charts together</title>
+<defs><marker id="db1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="head" d="M0 0L10 5L0 10z"/></marker></defs>
+<rect class="box" x="10" y="60" width="160" height="90" rx="8"/><text x="90" y="86">Tables, views</text><text class="sub" x="90" y="110">the data to show</text><text class="sub" x="90" y="130">(narrowed by views)</text>
+<rect class="box group" x="210" y="10" width="540" height="190" rx="10"/><text class="left" x="226" y="30">Dashboard (rows x columns)</text>
+<rect class="box main" x="230" y="44" width="500" height="34" rx="6"/><text class="sub" x="480" y="61">Filter bar (dashboard filter)</text>
+<rect class="box" x="230" y="92" width="118" height="92" rx="6"/><text x="289" y="124">Data list</text><text class="sub" x="289" y="148">a view as a list</text>
+<rect class="box" x="358" y="92" width="118" height="92" rx="6"/><text x="417" y="124">Chart</text><text class="sub" x="417" y="148">18 chart types</text>
+<rect class="box" x="486" y="92" width="118" height="92" rx="6"/><text x="545" y="124">Calendar</text><text class="sub" x="545" y="148">month or list</text>
+<rect class="box" x="614" y="92" width="116" height="92" rx="6"/><text x="672" y="124">System</text><text class="sub" x="672" y="148">guide, HTML...</text>
+<path class="line" marker-end="url(#db1)" d="M170 105H208"/>
+</svg>
 
 This page has the following contents.
 
@@ -579,3 +593,30 @@ Click a color in the palette or enter RGB values. Use the ↕ control to switch 
 - Changed colors are saved in the chart settings and are visible to all users.
 - Users with view-only permissions cannot change chart colors.
 - Heatmap and Boxplot charts do not support color changes.
+
+## Example: a bar chart of sales per month
+Show the monthly total of a "Sales" table (a date column "Sales date" and a currency column "Amount") as a bar chart.
+
+1. In the "Sales" table, make a [summary view](/view). Choose "Sales date" (year and month) as the group column and the sum of "Amount" as the summary column.
+2. On the dashboard, press [New] at the top right of the column and choose "Chart".
+3. Enter the following and save.
+   - Item display name: Sales per month
+   - Chart Type: Bar chart
+   - Target Table: Sales
+   - Target View: the summary view from step 1
+   - Axis X: Sales date
+   - Axis Y: the sum of Amount
+4. The bar chart appears. Click a bar to filter by that month ([Filtering by clicking a chart](#filtering-by-clicking-a-chart)).
+
+## Common problems
+| Problem | Where to look |
+| --- | --- |
+| The view you want is not in "Target View" | Calendar, kanban, Gantt chart and condition views cannot be chosen. A system dashboard can use system views only |
+| A chart is empty or not what you expected | The X and Y axis items and the kind of view ([Chart settings details](#chart-settings-details)). Use a summary view to add things up |
+| Others cannot see your dashboard | A user dashboard is seen only after you share it ([Sharing the dashboard](#sharing-the-dashboard)) |
+| A data list looks empty to someone | Does that person have rights to the table? Only the data they may see is shown |
+| You cannot change chart colors | You need edit rights. Heatmaps and box plots cannot change colors |
+
+## Next
+- [Custom view](/view)
+- [Menu](/menu)

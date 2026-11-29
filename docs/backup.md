@@ -1,5 +1,6 @@
 # Backup and Restore
-How to take a "backup", which saves the data of Exment, and how to "restore", which brings the data back from a saved backup.
+How to take a "backup", which saves the data of Exment, and how to "restore", which brings the data back from a saved backup.  
+It is for system administrators and the people who run the server.
 
 | What you want to do | Where to look |
 |---|---|
@@ -15,12 +16,29 @@ Backup and restore are used in cases such as the following.
 - Take a backup every day to prepare for unexpected trouble.
 - Move all data from the current environment to another environment. (Be sure to check that it works before doing it.)
 
-The following are backed up.
+The following are backed up. You can choose them in "Target Backup" on the screen.
 - Database
 - Plugin files
 - Attached files
 - Log files
 - Config files
+
+<svg class="flow" viewBox="0 0 760 220" role="img" aria-label="What a backup holds and where it goes">
+<title>The database, plugins, attached files, logs and config files are put in one zip in storage/app/backup/list on the server; download it to keep a copy elsewhere; a restore brings everything back from the zip</title>
+<defs><marker id="bk1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="head" d="M0 0L10 5L0 10z"/></marker></defs>
+<rect class="box group" x="10" y="10" width="230" height="200" rx="10"/><text x="125" y="30">Backup targets</text>
+<rect class="box" x="30" y="44" width="190" height="28" rx="6"/><text class="sub" x="125" y="58">Database</text>
+<rect class="box" x="30" y="76" width="190" height="28" rx="6"/><text class="sub" x="125" y="90">Plugin files</text>
+<rect class="box" x="30" y="108" width="190" height="28" rx="6"/><text class="sub" x="125" y="122">Attached files</text>
+<rect class="box" x="30" y="140" width="190" height="28" rx="6"/><text class="sub" x="125" y="154">Log files</text>
+<rect class="box" x="30" y="172" width="190" height="28" rx="6"/><text class="sub" x="125" y="186">Config files</text>
+<rect class="box main" x="300" y="70" width="200" height="80" rx="8"/><text x="400" y="96">Backup zip</text><text class="sub" x="400" y="122">storage/app/backup/list</text>
+<rect class="box" x="560" y="20" width="190" height="70" rx="8"/><text x="655" y="44">Download</text><text class="sub" x="655" y="68">keep a copy elsewhere</text>
+<rect class="box" x="560" y="130" width="190" height="70" rx="8"/><text x="655" y="154">Restore</text><text class="sub" x="655" y="178">from the list or an upload</text>
+<path class="line" marker-end="url(#bk1)" d="M240 110H298"/><text class="sub" x="270" y="100">zip</text>
+<path class="line" marker-end="url(#bk1)" d="M500 95C530 95 530 55 558 55"/>
+<path class="line" marker-end="url(#bk1)" d="M500 125C530 125 530 165 558 165"/>
+</svg>
 
 ## Caution
 - When you move to another environment, it may not complete correctly, depending on the environment.  
@@ -85,6 +103,14 @@ When backups are taken regularly, the data can be restored even when, for exampl
 
 As an example, here is how to set backups "at 3 at night", "every day", keeping "7 generations of backups".
 
+| Item | Value |
+| --- | --- |
+| Auto Backup | YES |
+| Target Backup | all |
+| Auto Backup Execution Interval(day) | 1 ("3" means every 3 days) |
+| Auto Backup Start Time(hour) | 3 |
+| Number of preservation generations | 7 (the oldest are removed) |
+
 - In "Backup Setting", set "Auto Backup" to "YES".
 ![Backup screen](img/backup/backup7.png)  
 
@@ -93,7 +119,9 @@ As an example, here is how to set backups "at 3 at night", "every day", keeping 
 
 - Then click the [Save] button at the bottom of the page.
 
-<h3 id="backup_command"><a href="#/backup?id=backup_command" data-id="backup_command" class="anchor"><span>(Advanced) Command backup</span></a></h3>
+<a id="backup-command"></a>
+
+<h3 id="backup_command"><a href="#backup_command" data-id="backup_command" class="anchor"><span>(Advanced) Command backup</span></a></h3>
 
 You can also back up by command. Run the following command in the root directory of the project.
 
@@ -115,7 +143,9 @@ php artisan exment:backup --target=database,attachment
 ~~~
 
 
-<h3 id="check_backup_db"><a href="#/backup?id=check_backup_db" data-id="check_backup_db" class="anchor"><span>Check that a backup has the database</span></a></h3>
+<a id="check-backup-db"></a>
+
+<h3 id="check_backup_db"><a href="#check_backup_db" data-id="check_backup_db" class="anchor"><span>Check that a backup has the database</span></a></h3>
 
 Up to v7.2.8, with some combinations of the mysqldump client and the database server, a backup could be saved without the database while it was shown as a success (the `.sql` files are 0 bytes). For example: the MariaDB client tools from 11.4 with a MySQL 8 server that uses its self-signed certificate, or with a MariaDB server without TLS. **Restoring such a backup empties the database.**
 
@@ -206,6 +236,8 @@ The way to restore the data by uploading a backup saved at hand (locally) to Exm
 
 
 
+<a id="if-the-file-size-is-too-large-to-upload"></a>
+
 ### When uploading is not possible due to large capacity
 When you restore by "upload", the restore may fail if the backup file is too large.  
 In that case, restore with one of the following steps.
@@ -248,7 +280,9 @@ For details, see [Backup and restore (SQL Server)](/backup_sqlserver).
 
 
 
-<h3 id="restore_command"><a href="#/backup?id=restore_command" data-id="restore_command" class="anchor"><span>(Advanced) Restore by command</span></a></h3>
+<a id="restore-command"></a>
+
+<h3 id="restore_command"><a href="#restore_command" data-id="restore_command" class="anchor"><span>(Advanced) Restore by command</span></a></h3>
 
 You can also restore by command.
 
@@ -272,7 +306,7 @@ php artisan exment:restore (zip file name)
 php artisan exment:restore (zip file name) --yes
 ~~~
 
-<h3 id="change_backup_target"><a href="#/backup?id=change_backup_target" data-id="change_backup_target" class="anchor"><span>(For advanced users) Change backup destination</span></a></h3>
+<h3 id="change_backup_target"><a href="#change_backup_target" data-id="change_backup_target" class="anchor"><span>(For advanced users) Change backup destination</span></a></h3>
 
 Usually, the backup files are put inside the web server.  
 The backup files can also be put in another place. When they are in another place, even if the web server breaks down and cannot start, you can download the backup files from that place and restore Exment.
@@ -283,3 +317,18 @@ Note: the setting steps have moved to [Changing the file save place](/additional
 ### Notes
 - On some servers, the backup destination cannot be changed.  
 Especially on rental servers, **FTP and so on may be restricted by the settings of the provider**. Please understand this beforehand.
+
+## Common problems
+| Problem | Where to look |
+| --- | --- |
+| Automatic backups are not made | Is the [task schedule](/additional_task_schedule) running on the server? Failures are written to the log ([Logs](/logs)) |
+| A backup says "success" but has no database | See "[Check that a backup has the database](#check_backup_db)" above |
+| The backup screen shows an error | [Troubleshooting](/troubleshooting) (mysqldump and the other tools the server needs) |
+| A large backup cannot be uploaded | "[When uploading is not possible due to large capacity](#when-uploading-is-not-possible-due-to-large-capacity)" |
+| The site stays in maintenance after a restore | [Release maintenance mode](/troubleshooting?id=canceling-maintenance-mode) |
+| You use SQL Server | The screen backup does not work. See [Backup and restore (SQL Server)](/backup_sqlserver) |
+| You want a copy elsewhere in case the server breaks | Download the backups, or change the [file save place](/additional_file_saveplace) |
+
+## Next
+- [Update](/update) (take a backup before an update)
+- [Logs](/logs)

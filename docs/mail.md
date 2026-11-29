@@ -24,6 +24,16 @@ The notification template screen is displayed.
 3. Enter the necessary items.  
 ![Notification template screen](img/mail/mail_new2.png)
 
+| Item | What to enter |
+| --- | --- |
+| Email key name | A name (letters and numbers) that tells the template apart. It must be unique |
+| Email display name | The name shown in the list |
+| Template type | Usually leave it as "Body" |
+| Email subject | The subject. Variables can be used |
+| Email body | The body. Variables can be used |
+| Email from view name | The sender name the receiver sees. If empty, the "Email sender display name" of the system settings is used |
+| Attachments, Custom Attachments | Files added to the mail (see "[Attached files and custom attached files](#attached-files-and-custom-attached-files)" below) |
+
 ### Save
 After entering the settings, click [Save].
 
@@ -63,9 +73,44 @@ Parameter: ${documents}
 
 
 ## Variable rules
-Variables can be used in the "mail subject", the "mail body" and the "mail sender display name".  
+Variables can be used in the "Email subject", the "Email body" and the "Email from view name".  
 With variables, you can put the registered data, the system name and so on in the subject and body.
 
 ### Variable list
 For the parameter variables, see the following page.  
 [Parameter variables](/params)
+
+## Example: a template for a due date reminder
+A template that tells about the due date of a "Deals" table (columns "Deal name" `deal_name` and "Due date" `limit_date`).
+
+| Item | Value |
+| --- | --- |
+| Email key name | `deal_limit` |
+| Email display name | Deal due date reminder |
+| Email subject | `[${system:site_name}] Due soon: ${value:deal_name}` |
+| Email body | as below |
+
+~~~
+Dear ${user:user_name},
+
+The due date of this deal is coming near.
+
+Deal: ${value:deal_name}
+Due date: ${value:limit_date}
+
+${value_url}
+~~~
+
+See [Parameter variables](/params) for the variables you can use (`${user:user_name}`, `${value_url}` and more). Then choose the template in "Notify Mail Template" of the [notification](/notify).
+
+## Common problems
+| Problem | Where to look |
+| --- | --- |
+| A template cannot be deleted | A template used by a notification cannot be deleted. Switch the notification to another template first |
+| A variable arrives as `${...}` | Do the variable name and the column name (letters and numbers) match? ([Parameter variables](/params)) |
+| No file is attached | Attachments work for email notifications only. Is there a file in the data, and is the column name right? |
+| You want another sender name | "Email from view name", or "Email sender display name" in the system settings |
+
+## Next
+- [Notifications](/notify)
+- [Parameter variables](/params)

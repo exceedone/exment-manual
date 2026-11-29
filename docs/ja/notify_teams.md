@@ -1,4 +1,5 @@
 # Teams の個人のチャットに通知する
+Teams を使っている会社で、通知を Teams に届けたい管理者のためのページです。
 
 通知を、その人の **Teams の個人のチャット** に直接送れます（Exment 7.2.6 以降）。
 Exment が Teams の **ワークフロー**（Power Automate）に通知の内容を送り、ワークフローが、その人のチャットにボット（フロー ボット）として投稿します。
@@ -6,6 +7,17 @@ Exment が Teams の **ワークフロー**（Power Automate）に通知の内�
 - 送るのは、件名・本文・データへのリンクです。Teams では、件名が太字の見出しになり、本文は段落・番号つきのリストのまま、「開く」ボタンが付いたカード（Adaptive Card）で届きます
 - 通知のテンプレートの件名と本文を、受け取る人の言語（[ユーザーの言語](/ja/user_locale)）で使います
 - 送り先の Teams のアカウントは、Exment のユーザーの **メールアドレス** です
+
+<svg class="flow" viewBox="0 0 760 150" role="img" aria-label="Teams の個人のチャットに届くまで">
+<title>Exment の通知が、Teams のワークフローの URL に送られ、ワークフローがフロー ボットとして、その人のチャットに投稿する</title>
+<defs><marker id="tm1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="head" d="M0 0L10 5L0 10z"/></marker></defs>
+<rect class="box" x="10" y="30" width="200" height="80" rx="8"/><text x="110" y="56">Exment の通知</text><text class="sub" x="110" y="82">実施アクション「Teams（個人あて）」</text>
+<rect class="box main" x="280" y="30" width="200" height="80" rx="8"/><text x="380" y="56">Teams のワークフロー</text><text class="sub" x="380" y="82">Webhook 要求を受信したとき</text>
+<rect class="box" x="550" y="30" width="200" height="80" rx="8"/><text x="650" y="56">その人のチャット</text><text class="sub" x="650" y="82">フロー ボットからカード</text>
+<path class="line" marker-end="url(#tm1)" d="M210 70H278"/>
+<path class="line" marker-end="url(#tm1)" d="M480 70H548"/>
+<text class="sub" x="380" y="135">送り先は、Exment のユーザーのメールアドレス（＝ Teams のアカウント）</text>
+</svg>
 
 > チャネルに送る今の方法（[Webhook](/ja/notify_webhook) の Microsoft Teams）は、Microsoft が Office 365 コネクタを終わらせる方向です。同じワークフローで、チャネルにも送れます（下の「チャネルに送るとき」）。
 
@@ -30,10 +42,10 @@ Teams の組織の人が作ります（作った人のアカウントで動き�
 ```json
 {
   "to_email": "user1@example.com",
-  "title": "課題が更新されました（ISS00423）",
+  "title": "課題が更新されました（No.123）",
   "body": "**ログインできない**\n\n1. 状態を「対応中」に変えました",
-  "url": "https://exment.example.com/admin/data/pm_issue/423",
-  "sender": "野呂 誠二",
+  "url": "https://exment.example.com/data/issue/123",
+  "sender": "山田 太郎",
   "locale": "ja",
   "card": { "type": "AdaptiveCard", "version": "1.4", "body": [ ... ], "actions": [ ... ] }
 }
@@ -73,3 +85,8 @@ Teams の組織の人が作ります（作った人のアカウントで動き�
 - Exment のログ（storage/logs）に「the Teams workflow answered …」と出ているときは、ワークフローの実行の履歴（Teams のワークフロー → そのフロー → 実行の履歴）で理由を見ます
 - 受信者が見つからないときは、Exment のユーザーのメールアドレスが、Teams のアカウント（組織のメールアドレス）と同じかを確かめます
 - 何も起きないときは、機能の管理で「Teams の通知（個人のチャット）」が「使う」になっているか、システム設定にアドレスが入っているかを確かめます
+- 同じカードが何回もチャネルに投稿されるときは、通知先が何人いるかを確かめます（1 人に 1 回送ります）
+
+## 次のページ
+- [通知](/ja/notify)
+- [Webhookに通知を行う場合の設定](/ja/notify_webhook)（Slack・チャネルの Teams）

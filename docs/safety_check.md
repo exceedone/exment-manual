@@ -2,7 +2,24 @@
 This function checks the safety of employees by LINE and email in an emergency, such as an earthquake or a typhoon.  
 An administrator can send a safety check from the screen, and a safety check can also be sent automatically when an earthquake at or above the set seismic intensity occurs.  
 The answers can be checked on the safety check screen and in the safety check answer table.  
-※ The safety check is available from v7.0.0.
+※ The safety check is available from v7.0.0.  
+This page is for system administrators who prepare and send safety checks.
+
+<svg class="flow" viewBox="0 0 760 200" role="img" aria-label="The flow of a safety check">
+<title>Sent by hand, as a drill or by an earthquake, it reaches people by LINE and email; they answer; the administrator checks the answers and resends to those who have not answered</title>
+<defs><marker id="sc1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="head" d="M0 0L10 5L0 10z"/></marker></defs>
+<rect class="box" x="10" y="60" width="150" height="80" rx="8"/><text x="85" y="86">Start</text><text class="sub" x="85" y="112">manual, drill, earthquake</text>
+<rect class="box main" x="200" y="60" width="150" height="80" rx="8"/><text x="275" y="86">Send</text><text class="sub" x="275" y="112">an answer record per user</text>
+<rect class="box" x="390" y="20" width="150" height="60" rx="8"/><text x="465" y="42">LINE</text><text class="sub" x="465" y="62">buttons on a card</text>
+<rect class="box" x="390" y="120" width="150" height="60" rx="8"/><text x="465" y="142">Email</text><text class="sub" x="465" y="162">answer page from the link</text>
+<rect class="box" x="590" y="60" width="160" height="80" rx="8"/><text x="670" y="86">Check the answers</text><text class="sub" x="670" y="112">safety check screen</text>
+<path class="line" marker-end="url(#sc1)" d="M160 100H198"/>
+<path class="line" marker-end="url(#sc1)" d="M350 90C370 90 370 50 388 50"/>
+<path class="line" marker-end="url(#sc1)" d="M350 110C370 110 370 150 388 150"/>
+<path class="line" marker-end="url(#sc1)" d="M540 50C565 50 565 90 588 90"/>
+<path class="line" marker-end="url(#sc1)" d="M540 150C565 150 565 110 588 110"/>
+<path class="line" marker-end="url(#sc1)" d="M670 140V190H275V142"/><text class="sub" x="472" y="184">resend to those not answered, then close</text>
+</svg>
 
 The steps until you use it are as follows.
 
@@ -36,7 +53,9 @@ A safety check has the following trigger types.
 | JMA Auto | Sent automatically when an earthquake at or above the set seismic intensity occurs. |
 
 ## Preparation
-What you need to prepare depends on how you use it.
+First, a system administrator turns "Safety check" on in "Admin Setting" > "[Feature Management](/feature)". On a new site it is off at first (sites that already used the safety check keep it on).
+
+The other preparation depends on how you use it.
 
 | How you use it | What to prepare |
 | --- | --- |
@@ -273,3 +292,7 @@ The status becomes "Closed", and from then on the safety check can no longer be 
 | Opening the email link shows "This link is invalid." | - "APP_KEY" was changed after the email was sent<br />- A part of the link is missing | Send new links with [Resend]. |
 | The email link cannot be opened | The answer link uses a URL that cannot be accessed from outside the company (localhost, an internal IP address, and so on) | Check [Answer link](/safety_check?id=answer-link), and send new links with [Resend]. |
 | Sending a message on LINE replies "Invalid command." | - No answer button has been pressed<br />- "Additional Response Window (minutes)" has passed<br />- The safety check has been closed | Press an answer button, and then send the message. Additional responses can also be entered on the answer page opened from the email. |
+
+## Next
+- [LINE integration](/line)
+- [Mail sending settings](/mailsend_setting)
