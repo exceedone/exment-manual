@@ -118,6 +118,7 @@ Hay 2 tipos: «Columna de tabla» y «Otros».
 #### Columna de tabla  
 Son los campos de las columnas personalizadas configuradas en la tabla personalizada.  
 Al arrastrarlos y soltarlos en un cuadro de «Campos del formulario», se colocan en el formulario de datos. El comportamiento cambia según el tipo de columna personalizada y los ajustes de [Detalles del campo del formulario](/es/form?id=Detalles-del-campo-del-formulario), pero normalmente se puede editar o mostrar el valor del campo.
+> ※ Quitar una columna del formulario no oculta su valor (se sigue viendo por la API, la exportación CSV, los documentos, etc.). Para ocultar un valor, use columnas cifradas (desde la 7.3) o [permisos](/es/permission).  
 
 #### Otros  
 Son elementos que solo se muestran en el formulario y no están conectados a los datos, como encabezados, textos explicativos y HTML.  
