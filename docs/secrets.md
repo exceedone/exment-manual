@@ -59,7 +59,8 @@ Secrets are not in the backup, so set them yourself in the `.env` of the server 
 - A backup taken before v7.3.1 has neither the list of names nor the fingerprint of `APP_KEY`, so there is no warning.
 - `SECRETS_VAULT_TOKEN` (see "Reading the server's secrets from a service" below) does not start with `EXMENT_`. It is not in a backup and not in the warning's list either: set it yourself on the server you restore to.
 
-<!-- Screenshot: the warning "Secrets the backup did not carry are not in the .env of this server" in the result of a restore -->
+![The end of a restore and its row in the history, with the warning (Japanese screen)](ja/img/secrets/s01c_restore_done_screen.png)
+![The end of a restore and its row in the history, with the warning (Japanese screen)](ja/img/secrets/s01a_restore_history_row.png)
 
 ## Reading the server's secrets from a service
 The server's secrets, such as the database password, are usually written in `.env`. From v7.3.1, you can keep them in a "service of secrets", and Exment reads them from it when it starts. The services are AWS Secrets Manager and HashiCorp Vault.

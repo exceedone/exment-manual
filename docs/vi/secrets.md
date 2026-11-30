@@ -59,7 +59,8 @@ Bí mật không nằm trong bản sao lưu, nên hãy tự đặt chúng vào `
 - Bản sao lưu tạo trước v7.3.1 không có danh sách tên lẫn dấu của `APP_KEY`, nên không có cảnh báo.
 - `SECRETS_VAULT_TOKEN` (xem "Đọc bí mật của máy chủ từ dịch vụ" bên dưới) không bắt đầu bằng `EXMENT_`. Nó không nằm trong bản sao lưu và cũng không có trong danh sách cảnh báo: hãy tự đặt nó trên máy chủ được khôi phục.
 
-<!-- Ảnh màn hình: cảnh báo "Có bí mật không nằm trong bản sao lưu và cũng không có trong .env của máy chủ này" trong kết quả khôi phục -->
+![Màn hình kết thúc khôi phục và dòng lịch sử, có cảnh báo (màn hình tiếng Nhật)](../ja/img/secrets/s01c_restore_done_screen.png)
+![Màn hình kết thúc khôi phục và dòng lịch sử, có cảnh báo (màn hình tiếng Nhật)](../ja/img/secrets/s01a_restore_history_row.png)
 
 ## Đọc bí mật của máy chủ từ dịch vụ
 Bí mật của máy chủ như mật khẩu cơ sở dữ liệu thường được ghi trong `.env`. Từ v7.3.1, bạn có thể để chúng trong một "dịch vụ bí mật", và Exment đọc từ đó khi khởi động. Các dịch vụ dùng được là AWS Secrets Manager và HashiCorp Vault.
