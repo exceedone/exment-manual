@@ -263,7 +263,7 @@ EXMENT_DOCUMENT_FONT_FILE=/var/www/exment/storage/app/fonts/ipaexg.ttf
 - 明細の金額は、数量 × 単価です。小計・消費税・合計は、明細から出します。
 - 人やプラグインが入れた番号・お支払期限は、変えません。
 
-番号の形を変えるときは、サーバー管理者が `config/exment.php` を変えます（`.env` では変えられません）。Exment の設定ファイルをサイトに出していないときは、`php artisan vendor:publish --provider="Exceedone\Exment\ExmentServiceProvider" --tag=config` で `config/exment.php` を作り、`document_layout.number_formats` を書きかえます。書きかえたあと、設定のキャッシュを使っているときは `php artisan config:cache` を実行します。
+番号の形を変えるときは、サーバー管理者が `config/exment.php` を変えます（`.env` では変えられません）。サイトに `config/exment.php` がないときは、`vendor/exceedone/exment/config/exment.php` を `config/exment.php` にコピーしてから、`document_layout.number_formats` を書きかえます。書きかえたあと、設定のキャッシュを使っているときは `php artisan config:cache` を実行します。
 
 ## 上限
 | こと | 上限 |
