@@ -50,7 +50,7 @@ Only system administrators can open the page of the alerts. The URL is `/log_ale
 
 The page has two parts: "Conditions" and "Alerts".
 
-<!-- Screenshot: the page of the alerts ("Conditions" and "Alerts") -->
+![Alerts of the logs (Japanese screen)](ja/img/log_watch/l01_alerts_page.png)
 
 ### Conditions
 | Item | At first | Values |
@@ -68,7 +68,7 @@ The page has two parts: "Conditions" and "Alerts".
 - With "Treat the weekend as night too" on, Saturday and Sunday are night all day.
 - "A change of the permissions of the system" and "Lock" have no conditions. They are always looked for.
 
-<!-- Screenshot: the inputs of "Conditions" -->
+![The conditions of the alerts (Japanese screen)](ja/img/log_watch/l02_conditions.png)
 
 ### Grouping the same alert
 The same kind of alert of the same person (or the same IP address) is told once within "Hours to group the same alert".
@@ -100,7 +100,7 @@ When the first mail of the alerts is sent, the [mail template](/mail) "Alerts of
 ### Alerts
 The lower part of the page lists the latest 300 alerts, newest first. The columns are "When" and "What".
 
-<!-- Screenshot: "Alerts" (a row grouped, with "kept, not told (quiet hours)") -->
+![The records of the alerts (Japanese screen)](ja/img/log_watch/l03_records.png)
 
 The alerts kept are deleted by the log retention of "Log Management", oldest first. The kind is "Alerts of the logs". They are kept 365 days at first. Change the days with "Alerts of the logs: days kept" in the settings of Log Management.
 
@@ -225,7 +225,7 @@ Only system administrators can open the page of the tamper detection. The URL is
 
 The page has three parts: "State", "Result of the last check" and "Cuts".
 
-<!-- Screenshot: the page of the tamper detection ("State", "Result of the last check", "Cuts") -->
+![Tamper detection of the logs (Japanese screen)](ja/img/log_watch/l04_integrity_page.png)
 
 #### State
 | Item | Shown |
@@ -238,7 +238,7 @@ The page has three parts: "State", "Result of the last check" and "Cuts".
 - With syslog, a note about UDP is shown.
 - When there is a key, the [Check now] button is shown. It seals the rows not chained yet, then checks.
 
-<!-- Screenshot: "State" (Key, Where the copies of the logs go, Last check, [Check now]) -->
+![The state (Japanese screen)](ja/img/log_watch/l05_status.png)
 
 #### Result of the last check
 Next to the heading, one of these is shown.
@@ -271,7 +271,7 @@ The table has these columns, a row for each log.
 - Only the counts and the IDs are kept and shown, never the content of the rows.
 - When something is found, the system administrators get the bell ("A change or a deletion of the logs was found"). While it is still found, every check tells them again.
 
-<!-- Screenshot: "Result of the last check" ("No problem" and the table of the logs) -->
+![The result of the last check (Japanese screen)](ja/img/log_watch/l06_last_check.png)
 
 #### Cuts
 When old rows are deleted by the retention of Log Management, a "cut" is left at that place. The check goes on from the cut, so a deletion by the retention is not taken as a deletion.
@@ -281,7 +281,7 @@ When old rows are deleted by the retention of Log Management, a "cut" is left at
 - A cut is left when rows are deleted by the retention of Log Management, or by the automatic deletion of the operation log (including `php artisan exment:log-clear`).
 - The cuts themselves are never deleted.
 
-<!-- Screenshot: the list of "Cuts" -->
+![Cuts (Japanese screen)](ja/img/log_watch/l07_checkpoints.png)
 
 ### What it finds and what it cannot find
 **It finds**
@@ -326,8 +326,8 @@ Taro Yamada (t001) — Changed — Sample Inc. (#12) of "Customers"
 - The system administrators and the people of a role group with the "Audit" permission can open it.
 - It does not need to be turned on in Feature Management.
 
-<!-- Screenshot: the row "Reads and writes of the data" of "Log Management" and its link "See the list" -->
-<!-- Screenshot: the list of the reads and writes of the data (the filters, the sentences, the CSV button) -->
+!["Reads and writes of the data" in log management (Japanese screen)](ja/img/log_watch/l08_log_management_row.png)
+![The list of reads and writes (Japanese screen)](ja/img/log_watch/l09_data_access.png)
 
 ### What the list shows
 | Column | Content |

@@ -50,7 +50,7 @@ Chỉ quản trị viên hệ thống mở được màn hình cảnh báo. URL 
 
 Màn hình có hai phần: "Điều kiện cảnh báo" và "Lịch sử cảnh báo".
 
-<!-- Ảnh chụp màn hình: toàn bộ màn hình cảnh báo ("Điều kiện cảnh báo" và "Lịch sử cảnh báo") -->
+![Cảnh báo nhật ký (màn hình tiếng Nhật)](../ja/img/log_watch/l01_alerts_page.png)
 
 ### Điều kiện cảnh báo
 | Mục | Ban đầu | Giá trị |
@@ -68,7 +68,7 @@ Màn hình có hai phần: "Điều kiện cảnh báo" và "Lịch sử cảnh 
 - Khi bật "Coi thứ Bảy và Chủ nhật cũng là ban đêm", cả ngày thứ Bảy và Chủ nhật được coi là ban đêm.
 - "Thay đổi quyền hệ thống" và "Bị khóa" không có điều kiện để thay đổi. Luôn được kiểm tra.
 
-<!-- Ảnh chụp màn hình: các ô nhập của "Điều kiện cảnh báo" -->
+![Điều kiện cảnh báo (màn hình tiếng Nhật)](../ja/img/log_watch/l02_conditions.png)
 
 ### Gộp cùng một cảnh báo
 Cùng loại cảnh báo của cùng một người (hoặc cùng địa chỉ IP) chỉ được báo 1 lần trong "Thời gian gộp cùng một cảnh báo".
@@ -100,7 +100,7 @@ Khi email cảnh báo đầu tiên được gửi, [mẫu thông báo](/vi/mail)
 ### Lịch sử cảnh báo
 Phần dưới của màn hình hiện 300 cảnh báo mới nhất, mới nhất trước. Các cột là "Thời gian" và "Nội dung".
 
-<!-- Ảnh chụp màn hình: "Lịch sử cảnh báo" (dòng đã gộp, có "đã gộp, không thông báo") -->
+![Bản ghi cảnh báo (màn hình tiếng Nhật)](../ja/img/log_watch/l03_records.png)
 
 Lịch sử cảnh báo được xóa theo thời hạn lưu nhật ký của "Quản lý log", cũ nhất trước. Loại là "Cảnh báo nhật ký". Ban đầu được lưu 365 ngày. Đổi số ngày bằng "Cảnh báo nhật ký: số ngày lưu" trong thiết lập của Quản lý log.
 
@@ -225,7 +225,7 @@ Chỉ quản trị viên hệ thống mở được màn hình phát hiện gi�
 
 Màn hình có ba phần: "Trạng thái", "Kết quả lần kiểm tra cuối" và "Điểm cắt".
 
-<!-- Ảnh chụp màn hình: toàn bộ màn hình phát hiện giả mạo ("Trạng thái", "Kết quả lần kiểm tra cuối", "Điểm cắt") -->
+![Phát hiện giả mạo nhật ký (màn hình tiếng Nhật)](../ja/img/log_watch/l04_integrity_page.png)
 
 #### Trạng thái
 | Mục | Hiển thị |
@@ -238,7 +238,7 @@ Màn hình có ba phần: "Trạng thái", "Kết quả lần kiểm tra cuối"
 - Với syslog, có ghi chú về UDP.
 - Khi có khóa, nút [Kiểm tra ngay] được hiện. Nút này niêm phong các dòng chưa nối rồi kiểm tra.
 
-<!-- Ảnh chụp màn hình: "Trạng thái" (Khóa, Nơi gửi bản sao nhật ký, Lần kiểm tra cuối, [Kiểm tra ngay]) -->
+![Trạng thái (màn hình tiếng Nhật)](../ja/img/log_watch/l05_status.png)
 
 #### Kết quả lần kiểm tra cuối
 Bên cạnh tiêu đề sẽ hiện một trong các mục sau.
@@ -271,7 +271,7 @@ Bảng có các cột sau, mỗi nhật ký một dòng.
 - Chỉ số lượng và ID được lưu và hiển thị, không bao giờ có nội dung dòng.
 - Khi tìm thấy vấn đề, quản trị viên hệ thống nhận chuông ("Đã phát hiện nhật ký bị sửa hoặc bị xóa"). Khi vấn đề vẫn còn, mỗi lần kiểm tra lại báo.
 
-<!-- Ảnh chụp màn hình: "Kết quả lần kiểm tra cuối" ("Không có vấn đề" và bảng theo nhật ký) -->
+![Kết quả kiểm tra lần cuối (màn hình tiếng Nhật)](../ja/img/log_watch/l06_last_check.png)
 
 #### Điểm cắt
 Khi các dòng cũ bị xóa theo thời hạn lưu của Quản lý log, một "điểm cắt" được để lại ở đó. Việc kiểm tra tiếp tục từ điểm cắt, nên việc xóa theo thời hạn lưu không bị coi là xóa.
@@ -281,7 +281,7 @@ Khi các dòng cũ bị xóa theo thời hạn lưu của Quản lý log, một 
 - Điểm cắt được để lại khi xóa theo thời hạn lưu của Quản lý log, hoặc khi tự động xóa nhật ký thao tác (kể cả `php artisan exment:log-clear`).
 - Bản thân điểm cắt không bao giờ bị xóa.
 
-<!-- Ảnh chụp màn hình: danh sách "Điểm cắt" -->
+![Điểm cắt (màn hình tiếng Nhật)](../ja/img/log_watch/l07_checkpoints.png)
 
 ### Phát hiện được gì, không phát hiện được gì
 **Phát hiện được**
@@ -326,8 +326,8 @@ Taro Yamada (t001) — Đã thay đổi — Sample Inc. (#12) của "Khách hàn
 - Quản trị viên hệ thống và người thuộc nhóm vai trò có quyền "Kiểm toán" mở được.
 - Không cần bật trong Quản lý tính năng.
 
-<!-- Ảnh chụp màn hình: dòng "Đọc và ghi dữ liệu" của "Quản lý log" và liên kết "Xem danh sách" -->
-<!-- Ảnh chụp màn hình: toàn bộ danh sách đọc và ghi dữ liệu (bộ lọc, các câu, nút CSV) -->
+!["Đọc và ghi dữ liệu" trong quản lý nhật ký (màn hình tiếng Nhật)](../ja/img/log_watch/l08_log_management_row.png)
+![Danh sách đọc và ghi (màn hình tiếng Nhật)](../ja/img/log_watch/l09_data_access.png)
 
 ### Danh sách hiển thị gì
 | Cột | Nội dung |
