@@ -2,7 +2,7 @@
 Đặt thư mục và tệp vào không gian làm việc (workspace) của từng nhóm để chia sẻ. Có phân quyền theo thư mục, quản lý phiên bản, xem trước và thùng rác. Dùng được giống như thư viện tài liệu của Box hay SharePoint.  
 Nội dung tệp được đặt ở nơi lưu tệp của Exment (máy cục bộ, S3, Azure, FTP…, giữ nguyên thiết lập hiện tại).
 
-※Tính năng này dùng được từ Exment v7.2.1 trở đi. <!-- TODO: sửa theo phiên bản mà chia sẻ tệp được đưa vào master -->
+※Tính năng này dùng được từ Exment v7.2.1 trở đi.
 
 ## Bắt đầu sử dụng
 Chia sẻ tệp ban đầu là "Không sử dụng". Khi quản trị viên hệ thống đặt "Chia sẻ tệp" thành "Sử dụng" ở "Cài đặt quản trị" → "[Quản lý tính năng](/vi/feature)", mục "Chia sẻ tệp" sẽ hiện trên menu bên trái. Người được dùng (nhóm vai trò) cũng chọn được trong Quản lý tính năng.
@@ -100,12 +100,11 @@ Dùng "Tìm kiếm" để tìm theo tên tệp, giá trị cột và chữ trong
 - Bình thường tìm trong cơ sở dữ liệu. Khi đặt `EXMENT_FILE_SERVER_MEILI=true`, sẽ tìm bằng [Meilisearch](/vi/additional_meilisearch) (dùng chỉ mục riêng `exment_files`, khác với tìm kiếm toàn văn của dữ liệu).
 
 ## Phê duyệt, lưu giữ pháp lý, thời hạn lưu giữ
-<!-- TODO: kiểm tra khi P5 (exment PR #1859) được đưa vào -->
 | Tính năng | Nội dung |
 | --- | --- |
 | Phê duyệt | Khi đặt "cần phê duyệt" trong "Quy tắc" của thư mục, tệp đưa vào sẽ thành "Chờ phê duyệt". Cho đến khi được phê duyệt, chỉ người tải lên và người quản lý xem được. Người có quyền Quản lý thực hiện "Phê duyệt" hoặc "Trả lại". |
 | Lưu giữ pháp lý | Khi gắn cho không gian làm việc, thư mục, tệp thì không xóa được nữa. Phiên bản cũ cũng không bị mất. Chỉ quản trị viên hệ thống mới gắn, gỡ được (người có quyền Quản lý chỉ xem). |
-| Thời gian lưu giữ | Khi quyết định số ngày trong cài đặt không gian làm việc, tệp không xóa được trong số ngày đó. Chỉ quản trị viên hệ thống mới quyết định, gỡ được (người có quyền Quản lý chỉ xem). |
+| Thời gian lưu giữ | Khi quyết định số ngày trong cài đặt không gian làm việc, tệp không xóa được trong số ngày đó kể từ ngày tạo. Nếu chọn "Chuyển vào thùng rác" ở "Sau thời gian lưu giữ", tệp đã quá số ngày sẽ tự động được chuyển vào thùng rác trong lần dọn dẹp hằng ngày (trừ tệp đang lưu giữ pháp lý). Chỉ quản trị viên hệ thống mới quyết định, gỡ được (người có quyền Quản lý chỉ xem). |
 | Người có thể tải xuống | Người có quyền thấp hơn quyền đã định thì chỉ xem (xem "Chỉ xem" ở dưới). |
 | Hình mờ (watermark) | Hiển thị tên người đang xem và ngày giờ chồng lên bản xem trước. |
 | Nhật ký thao tác | Ghi lại việc hiển thị, tải xuống, tải lên, xóa, đổi quyền, liên kết chia sẻ, v.v. Xuất được ra CSV. |
