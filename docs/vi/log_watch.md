@@ -393,8 +393,7 @@ Taro Yamada (t001) — Đã thay đổi — Sample Inc. (#12) của "Khách hàn
 | Không mở được danh sách đọc và ghi | Bạn là quản trị viên hệ thống, hoặc thuộc nhóm vai trò có quyền "Kiểm toán" |
 | Danh sách không có "Đọc", "Danh sách", "Xuất" | "Nhật ký thao tác lưu gì" của Quản lý log có là "Mọi yêu cầu (như trước)" không |
 | Dữ liệu chỉ hiện số như "#12" | Dữ liệu đó đã bị xóa vĩnh viễn |
-
-<!-- Kiểm tra: xóa nhật ký thao tác bằng plugin (OperationLogDelete...) hoặc SQL sẽ hiện "Bị xóa": đọc từ mã nguồn. Hãy thử -->
+| Phát hiện giả mạo hiện nhật ký thao tác là "Bị xóa" (xóa bằng plugin hoặc SQL) | Xóa theo thời hạn lưu của Quản lý nhật ký hoặc exment:log-clear sẽ để lại điểm cắt và không bị coi là "Bị xóa". Xóa trực tiếp bằng plugin (như tác vụ xóa nhật ký thao tác) hoặc SQL không để lại điểm cắt, nên hiện là "Bị xóa" |
 
 ## Liên quan
 - [Log](/vi/logs)

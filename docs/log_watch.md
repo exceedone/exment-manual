@@ -393,8 +393,7 @@ Taro Yamada (t001) — Changed — Sample Inc. (#12) of "Customers"
 | The list of the reads and writes does not open | You are a system administrator, or in a role group with the "Audit" permission |
 | "Read", "List" and "Export" are not in the list | "What the operation log keeps" of Log Management is "Every request (as before)" |
 | The data shows only a number such as "#12" | That data was deleted for good |
-
-<!-- Check: deleting the operation log with a plugin (OperationLogDelete...) or SQL shows "Deleted": read from the code. Try it -->
+| Tamper detection shows operation logs as "Deleted" (deleted by a plugin or SQL) | Deleting by the log retention or exment:log-clear leaves a cut and is not "Deleted". Deleting directly with a plugin (such as a batch deleting the operation log) or SQL leaves no cut, so it shows as "Deleted" |
 
 ## Related
 - [Log](/logs)
