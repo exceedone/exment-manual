@@ -148,7 +148,7 @@ Switches between guests and users, and guests extended, brought back or ended. T
 <!-- Screenshot: the "Records" tab (ideally with an "(automatic)" row) -->
 
 ## The notice before the end, and the nightly job
-Every night at 4:10, the job "Guests: tell before a guest ends, end the guests who do not sign in" runs.
+Every night at 4:25, the job "Guests: tell before a guest ends, end the guests who do not sign in" runs.
 
 - 7 days before a guest's end date, the user who invited them is told by mail (once for each end date; after an extension they are told again). When nobody invited them, or that user is gone, the system administrators are told.
 - Guests who have not signed in for "Days without sign-in before a guest ends" are ended. This is kept in the "Records" tab as "(automatic)".

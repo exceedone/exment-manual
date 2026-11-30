@@ -148,7 +148,7 @@ Lịch sử chuyển đổi giữa khách và người dùng, gia hạn, khôi p
 <!-- Ảnh màn hình: tab "Lịch sử" (nên có một dòng "(tự động)") -->
 
 ## Thông báo trước khi hết hạn và tác vụ hằng đêm
-Mỗi đêm lúc 4:10, tác vụ "Khách: báo trước khi hết hạn, kết thúc khách không đăng nhập" chạy.
+Mỗi đêm lúc 4:25, tác vụ "Khách: báo trước khi hết hạn, kết thúc khách không đăng nhập" chạy.
 
 - 7 ngày trước ngày kết thúc của khách, người đã mời được báo qua email (mỗi hạn một lần; sau khi gia hạn sẽ được báo lại). Khi không có người mời, hoặc người đó không còn, quản trị viên hệ thống được báo.
 - Khách không đăng nhập trong "Số ngày không đăng nhập thì kết thúc khách" sẽ bị kết thúc. Việc này được ghi trong tab "Lịch sử" với "(tự động)".
