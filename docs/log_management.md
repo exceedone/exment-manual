@@ -37,7 +37,7 @@ With "Put the old logs in a gzip file a month before they are deleted", the old 
 Logs can be stolen. From Exment 7.3.0 the logs keep as little personal data as they need.
 
 - **Keep the input in the logs** (off by default): off, the operation log (pages, API, MCP) keeps the keys of what was sent with the values as `***`, and the application log masks mail addresses and the values in SQL. On: the values as before (passwords, tokens and secret keys are still masked)
-- **IP address in the logs**: as it is (default), shortened (IPv4 /24, IPv6 /48), or hashed (the same address gives the same text). Audits usually need the address as it is
+- **IP address in the logs**: as it is (default), shortened (IPv4 /24, IPv6 /64), or hashed (the same address gives the same text). Audits usually need the address as it is
 - **Do not keep the body in the mail send log** (off by default: the body is kept as before)
 - A failed login keeps no typed text (it may be a password typed in the wrong field)
 - New log files are made 0640 (`EXMENT_LOG_FILE_PERMISSION` in `.env`; 0660 when cron runs as another user of the group). `php artisan exment:setup-dir` makes storage/logs 02770/0640 and the archive 02700/0600
