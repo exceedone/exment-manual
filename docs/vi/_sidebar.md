@@ -76,6 +76,8 @@
  
 * 【9. Các chức năng tiêu chuẩn khác】
   * [Chia sẻ tệp](/vi/file_server)
+  * [Đồng bộ dữ liệu](/vi/data_sync)
+    * [Connector đồng bộ dữ liệu (Misoca, freee)](/vi/data_sync_connectors)
   * [Mẫu](/vi/template)
   * [Sao lưu / Khôi phục](/vi/backup)
   * [Menu](/vi/menu)
