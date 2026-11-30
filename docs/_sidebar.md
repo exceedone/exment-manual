@@ -86,6 +86,7 @@
   * [LINE integration](/line)
   * [Safety check](/safety_check)
   * [Log](/logs)
+    * [Watching the logs](/log_watch)
 
 * 【10. Function extension】
   * [API setting](/api)

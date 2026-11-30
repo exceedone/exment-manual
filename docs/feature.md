@@ -36,6 +36,8 @@ New features of Exment itself:
 | Maintenance mode | Only the system administrators get in, for example while you move data ([Maintenance mode](/maintenance)) | `maintenance_mode` |
 | Scheduled jobs | The jobs the cron runs, their runs and "Run now" ([Scheduled jobs](/scheduled_jobs)) | `scheduled_jobs` |
 | Temporary raise of the API rate limit | Lets a user or an API client make more API requests per minute until a time | `api_rate_raise` |
+| Alerts of the logs | Every hour, reads the logs of the hour before and tells the system administrators by the bell and by mail of many exports or reads, sign-ins or exports at night, changes of the permissions of the system, and repeated failed sign-ins or locks. (v7.3.1 and later) [Watching the logs](/log_watch) | `log_alerts` |
+| Tamper detection of the logs | Chains the logs of operations, sign-ins, role group changes and data reads and writes with a keyed hash, so that a change or a deletion is found. The key and where the copies go are set on the server. (v7.3.1 and later) [Watching the logs](/log_watch) | `log_integrity` |
 
 Note: File sharing is shown only in versions that have it.
 
@@ -57,7 +59,7 @@ The "Use / Don't use" column shows:
 | It cannot be used because a feature it needs is off. | A feature that works only with another feature ("Only while "..." is used." is shown), and that feature is off. |
 
 Note: the list and the making of screens in Studio: only those chosen here who may set tables. The phone app: those chosen here.  
-Note: some features do not ask who may use them. Data maintenance: the users who may set the table. The API for the members: system administrators and those who may manage role groups. Tuning, maintenance mode, scheduled jobs and the temporary raise of the API rate limit: system administrators only. Teams notifications do not ask it either.  
+Note: some features do not ask who may use them. Data maintenance: the users who may set the table. The API for the members: system administrators and those who may manage role groups. Tuning, maintenance mode, scheduled jobs, the temporary raise of the API rate limit, alerts of the logs and tamper detection of the logs: system administrators only. Teams notifications do not ask it either.  
 Note: whether the API, the public forms and others are used is in the [System setting](/system_setting) as before.
 
 <!-- Screenshot: one row of a feature of Exment (Use, Who may use it, Menu) (img/feature/feature_core.png). After #1861 is merged -->

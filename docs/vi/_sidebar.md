@@ -86,6 +86,7 @@
   * [Liên kết LINE](/vi/line)
   * [Xác nhận an toàn](/vi/safety_check)
   * [Log](/vi/logs)
+    * [Giám sát nhật ký](/vi/log_watch)
 
 * 【10. Mở rộng chức năng】
   * [Cài đặt API](/vi/api)
