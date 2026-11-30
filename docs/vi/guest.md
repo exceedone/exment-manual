@@ -45,7 +45,7 @@ Chỉ quản trị viên hệ thống mở được màn hình khách.
 Phía trên màn hình có "Mời khách", "Quy tắc cho khách" và "Chuyển người dùng thành khách". Bên dưới có 3 tab: "Khách", "Lời mời" và "Lịch sử".
 
 <!-- Ảnh màn hình: menu "Cài đặt: Hệ thống" > "Khách" (sau "Đồng bộ dữ liệu") -->
-<!-- Ảnh màn hình: toàn bộ màn hình khách (3 biểu mẫu phía trên và các tab "Khách", "Lời mời", "Lịch sử") -->
+![Màn hình khách](../ja/img/guest/vi_guest_1_tab_guests.png)
 
 ## Mời khách (quản trị viên hệ thống)
 1. Trong "Mời khách" của màn hình khách, nhập:
@@ -72,8 +72,9 @@ Trạng thái của lời mời:
 
 Tab "Lời mời" cũng hiện các dòng có nhãn "Đặt mật khẩu". Đó là liên kết được gửi khi chuyển người dùng thành khách (xem "Người chỉ đăng nhập bằng SSO hoặc LDAP" ở dưới).
 
-<!-- Ảnh màn hình: các ô nhập của "Mời khách" -->
-<!-- Ảnh màn hình: tab "Lời mời" (trạng thái, và dòng có nhãn "Đặt mật khẩu") -->
+![Mời khách](../ja/img/guest/vi_guest_2_invite.png)
+
+![Tab Lời mời](../ja/img/guest/vi_guest_2_invitations.png)
 
 ## Nhận lời mời (khách)
 1. Mở liên kết trong email mời. Không cần đăng nhập.
@@ -83,7 +84,7 @@ Tab "Lời mời" cũng hiện các dòng có nhãn "Đặt mật khẩu". Đó 
 
 - Khi "Bắt buộc xác thực hai yếu tố cho khách" đang bật (ban đầu là bật), mỗi lần đăng nhập bạn nhập mã được gửi qua email. Kể cả khi trang dùng Google Authenticator, khách luôn nhận mã qua email. Xem [Đăng nhập (xác thực 2 yếu tố)](/vi/login_2factor).
 
-<!-- Ảnh màn hình: màn hình của liên kết mời (tên, mật khẩu, quy định, "Bắt đầu") -->
+![Màn hình liên kết mời](../ja/img/guest/vi_guest_3_invite_link.png)
 
 ## Quy tắc cho khách (quản trị viên hệ thống)
 Đặt trong "Quy tắc cho khách" của màn hình khách rồi nhấn "Lưu". Dòng phía trên hiện "Khách hiện tại: ○, lời mời đang chờ: ○ / tối đa ○".
@@ -100,7 +101,7 @@ Tab "Lời mời" cũng hiện các dòng có nhãn "Đặt mật khẩu". Đó 
 - Giới hạn tính bằng số khách hiện tại cộng số lời mời đang chờ (không tính liên kết "Đặt mật khẩu").
 - Số ngày không đăng nhập tính từ lần đăng nhập cuối; với khách chưa từng đăng nhập thì tính từ ngày trở thành khách. Sau khi gia hạn hoặc khôi phục, tính từ ngày đó.
 
-<!-- Ảnh màn hình: các ô nhập của "Quy tắc cho khách" và dòng hiện số lượng -->
+![Quy tắc cho khách](../ja/img/guest/vi_guest_4_rules.png)
 
 ## Tab "Khách": gia hạn, khôi phục, kết thúc (quản trị viên hệ thống)
 Tab "Khách" hiện tên (địa chỉ email), công ty và "Được đăng nhập đến". Khách đã kết thúc có "(đã kết thúc)".
@@ -128,9 +129,7 @@ Cách gia hạn hoặc khôi phục:
 - Khách đã khôi phục sẽ không bị tác vụ hằng đêm kết thúc cho đến khi "Số ngày không đăng nhập thì kết thúc khách" lại trôi qua kể từ ngày khôi phục.
 - Việc gia hạn, khôi phục và kết thúc được ghi trong tab "Lịch sử".
 
-<!-- Ảnh màn hình: tab "Khách" ("Chuyển thành người dùng", "Kết thúc ngay", "Gia hạn") -->
-<!-- Ảnh màn hình: khi mở "Gia hạn" (hạn mới, lý do) -->
-<!-- Ảnh màn hình: "Khôi phục (đặt hạn mới)" của khách đã kết thúc -->
+![Tab Khách (Gia hạn, Khôi phục)](../ja/img/guest/vi_guest_5_guest_list.png)
 
 ## Tab "Lịch sử" (quản trị viên hệ thống)
 Lịch sử chuyển đổi giữa khách và người dùng, gia hạn, khôi phục và kết thúc khách. Hiện 300 mục mới nhất, mới nhất ở trên.
@@ -145,7 +144,7 @@ Lịch sử chuyển đổi giữa khách và người dùng, gia hạn, khôi p
 
 - Thay đổi nhóm vai trò cũng được ghi trong lịch sử thay đổi quyền.
 
-<!-- Ảnh màn hình: tab "Lịch sử" (nên có một dòng "(tự động)") -->
+![Tab Lịch sử](../ja/img/guest/vi_guest_1_tab_records.png)
 
 ## Thông báo trước khi hết hạn và tác vụ hằng đêm
 Mỗi đêm lúc 4:25, tác vụ "Khách: báo trước khi hết hạn, kết thúc khách không đăng nhập" chạy.
@@ -188,7 +187,7 @@ Không chuyển được khi người dùng là:
 - Không hợp tên miền của "Quy tắc cho khách", hoặc khi số khách đã đạt giới hạn
 - Người chỉ đăng nhập bằng SSO hoặc LDAP và không có địa chỉ email
 
-<!-- Ảnh màn hình: trang kiểm tra của "Chuyển người dùng thành khách" (bảng Mục / Hiện tại / Sau khi chuyển) -->
+![Chuyển người dùng thành khách](../ja/img/guest/vi_guest_6_to_guest_sso.png)
 
 ### Người chỉ đăng nhập bằng SSO hoặc LDAP
 Khách chỉ đăng nhập được bằng mật khẩu của Exment. Vì vậy, khi chuyển người chỉ đăng nhập bằng đăng nhập một lần (SSO) hoặc LDAP thành khách, một liên kết để đặt mật khẩu được gửi qua email.
@@ -212,8 +211,9 @@ Khách chỉ đăng nhập được bằng mật khẩu của Exment. Vì vậy,
 - Không gửi được cho người đã có mật khẩu Exment, hoặc cho khách đã kết thúc (hiện "Người này không cần liên kết đặt mật khẩu").
 
 <!-- Ảnh màn hình: nút "Gửi lại liên kết đặt mật khẩu" trong tab "Khách" và hộp thoại xác nhận -->
-<!-- Ảnh màn hình: trang kiểm tra của người chỉ đăng nhập bằng SSO hoặc LDAP (thông báo về liên kết đặt mật khẩu) -->
-<!-- Ảnh màn hình: màn hình của liên kết "Đặt mật khẩu" (mật khẩu 2 lần, quy định) -->
+![Trang kiểm tra cho người dùng SSO hoặc LDAP](../ja/img/guest/vi_guest_6_to_guest_sso.png)
+
+![Màn hình đặt mật khẩu](../ja/img/guest/vi_guest_8_password_link.png)
 
 ## Chuyển khách thành người dùng (quản trị viên hệ thống)
 Chuyển khách thành người dùng thường, ví dụ người của đối tác đã vào công ty.
@@ -227,7 +227,7 @@ Chuyển khách thành người dùng thường, ví dụ người của đối 
 - Thời hạn và giới hạn của khách được bỏ. Các nơi đã chia sẻ vẫn giữ nguyên.
 - Mọi phiên đăng nhập bị đóng. Khi đăng nhập lại, người đó là người dùng.
 
-<!-- Ảnh màn hình: trang "Chuyển khách thành người dùng" (tên miền, nhóm vai trò, tổ chức, lý do) -->
+![Chuyển khách thành người dùng](../ja/img/guest/vi_guest_7_to_user.png)
 
 ## Mẫu email
 Dùng 3 mẫu email. Chúng được tạo vào lần đầu cần dùng. Có thể sửa nội dung ở màn hình [Mẫu thông báo](/vi/mail).

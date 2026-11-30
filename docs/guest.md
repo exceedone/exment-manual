@@ -45,7 +45,7 @@ Only system administrators can open the guests page.
 At the top of the page are "Invite a guest", "Rules for guests" and "Make a user a guest". Below them are three tabs: "Guests", "Invitations" and "Records".
 
 <!-- Screenshot: the menu "Settings: System" > "Guests" (after "Data Sync") -->
-<!-- Screenshot: the whole guests page (the three forms at the top and the "Guests", "Invitations", "Records" tabs) -->
+![The guests page (Japanese screen)](ja/img/guest/guest_1_tab_guests.png)
 
 ## Invite a guest (system administrators)
 1. In "Invite a guest" on the guests page, enter:
@@ -72,8 +72,9 @@ The states of an invitation:
 
 The "Invitations" tab also shows rows marked "Choose a password". These are the links sent when a user is switched to a guest (see "People who sign in only with SSO or LDAP" below).
 
-<!-- Screenshot: the fields of "Invite a guest" -->
-<!-- Screenshot: the "Invitations" tab (states, and a row marked "Choose a password") -->
+![Invite a guest (Japanese screen)](ja/img/guest/guest_2_invite.png)
+
+![The Invitations tab (Japanese screen)](ja/img/guest/guest_2_invitations.png)
 
 ## Accept an invitation (guests)
 1. Open the link in the invitation mail. You do not need to sign in.
@@ -83,7 +84,7 @@ The "Invitations" tab also shows rows marked "Choose a password". These are the 
 
 - When "Require two-factor authentication for guests" is on (it is on at first), you enter a code sent by mail at each sign-in. Even when the site uses Google Authenticator, a guest always gets the code by mail. See [Login (2-factor authentication)](/login_2factor).
 
-<!-- Screenshot: the page of the invitation link (name, password, terms, "Start") -->
+![The invitation link page (Japanese screen)](ja/img/guest/guest_3_invite_link.png)
 
 ## Rules for guests (system administrators)
 Set them in "Rules for guests" on the guests page and click "Save". The line above shows "Guests now: ○, invitations waiting: ○ / at most ○".
@@ -100,7 +101,7 @@ Set them in "Rules for guests" on the guests page and click "Save". The line abo
 - The limit counts the guests now plus the invitations waiting (the "Choose a password" links are not counted).
 - The days without sign-in count from the last sign-in, or, for a guest who never signed in, from the day they became a guest. After the end date is extended or the guest is brought back, they count from that day.
 
-<!-- Screenshot: the fields of "Rules for guests" and the line with the numbers -->
+![Rules for guests (Japanese screen)](ja/img/guest/guest_4_rules.png)
 
 ## The "Guests" tab: extend, bring back, end (system administrators)
 The "Guests" tab shows the name (mail address), the company and "May sign in until". An ended guest shows "(ended)".
@@ -128,9 +129,7 @@ To extend or bring back:
 - A guest who was brought back is not ended by the nightly job until "Days without sign-in before a guest ends" have passed again from that day.
 - Extending, bringing back and ending are kept in the "Records" tab.
 
-<!-- Screenshot: the "Guests" tab ("Make a user", "End now", "Extend") -->
-<!-- Screenshot: "Extend" opened (new end date, reason) -->
-<!-- Screenshot: "Bring back (with an end date)" for an ended guest -->
+![The Guests tab (Extend, Bring back) (Japanese screen)](ja/img/guest/guest_5_guest_list.png)
 
 ## The "Records" tab (system administrators)
 Switches between guests and users, and guests extended, brought back or ended. The latest 300 are shown, newest first.
@@ -145,7 +144,7 @@ Switches between guests and users, and guests extended, brought back or ended. T
 
 - Changes of role groups are also recorded in the history of permission changes.
 
-<!-- Screenshot: the "Records" tab (ideally with an "(automatic)" row) -->
+![The Records tab (Japanese screen)](ja/img/guest/guest_1_tab_records.png)
 
 ## The notice before the end, and the nightly job
 Every night at 4:25, the job "Guests: tell before a guest ends, end the guests who do not sign in" runs.
@@ -188,7 +187,7 @@ A user cannot be switched when they are:
 - Outside the domains of "Rules for guests", or when the guests have reached the limit
 - A person who signs in only with SSO or LDAP and has no mail address
 
-<!-- Screenshot: the "Make a user a guest" check page (the table of Item / Now / After the switch) -->
+![Make a user a guest (Japanese screen)](ja/img/guest/guest_6_to_guest_sso.png)
 
 ### People who sign in only with SSO or LDAP
 A guest signs in only with a password of Exment. So when a person who signs in only with single sign-on (SSO) or LDAP becomes a guest, a link to choose a password is sent by mail.
@@ -212,8 +211,9 @@ A guest signs in only with a password of Exment. So when a person who signs in o
 - It cannot be sent to a person who already has a password of Exment, or to an ended guest ("This person needs no link to choose a password" is shown).
 
 <!-- Screenshot: "Send the link to choose a password again" in the "Guests" tab, and its confirm dialog -->
-<!-- Screenshot: the check page for a person who signs in only with SSO or LDAP (the note about the password link) -->
-<!-- Screenshot: the page of the "Choose a password" link (password twice, terms) -->
+![Check page for an SSO or LDAP user (Japanese screen)](ja/img/guest/guest_6_to_guest_sso.png)
+
+![The Choose a password page (Japanese screen)](ja/img/guest/guest_8_password_link.png)
 
 ## Make a guest a user (system administrators)
 Make a guest an ordinary user, for example a partner who joined the company.
@@ -227,7 +227,7 @@ Make a guest an ordinary user, for example a partner who joined the company.
 - The end date and limits of a guest are removed. The places shared with them stay.
 - All their open sessions are closed. When they sign in again, they are a user.
 
-<!-- Screenshot: the "Make a guest a user" page (domain, role groups, organizations, reason) -->
+![Make a guest a user (Japanese screen)](ja/img/guest/guest_7_to_user.png)
 
 ## Mail templates
 Three mail templates are used. They are made the first time they are needed. You can change the text on the [Mail templates](/mail) page.
