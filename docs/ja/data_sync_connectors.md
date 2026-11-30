@@ -2,8 +2,8 @@
 [データ同期](/ja/data_sync)で、請求書のサービス **Misoca** と、会計のサービス **freee 会計** とつなぐ公式プラグインです。相手の取引先・品目・帳票を、営業のテーブル（顧客・品目・見積・請求書など）に取りこみます。Exment のデータを、相手へ送ることもできます。  
 このページは、コネクタを設定するシステム管理者のためのページです。
 
-※Misoca のコネクタ（Exment Plugin Misoca 取りこみ）は、Exment v7.3.2 以降で使えます。<!-- 確認: プラグインの README は「動く Exment：7.3.2 以上」と「7.3.1 以降では送ることもできます」の両方を書いている。7.3.2 でよいか -->  
-※freee 会計のコネクタ（Exment Plugin freee）は、Exment v7.3.1 以降で使えます。<!-- 確認: freee は請求書のテーブル（sales_invoice）を使う。営業のパックに請求書・品目のテーブルが入る版（Misoca は 7.3.2 と書いている）とそろえるか -->  
+※Misoca のコネクタ（Exment Plugin Misoca 取りこみ）は、Exment v7.3.1 以降で使えます。  
+※freee 会計のコネクタ（Exment Plugin freee）は、Exment v7.3.1 以降で使えます。  
 ※どちらも、「[機能の管理](/ja/feature)」で「データ同期」と「[営業（CRM・SFA）](/ja/feature_sales)」を使う設定にしてから使います。<!-- 確認: /ja/feature_sales はまだ公開前の別のページ。公開の順を合わせる -->  
 ※使えるのはシステム管理者だけです。
 

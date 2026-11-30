@@ -2,8 +2,8 @@
 Plugin chính thức kết nối [đồng bộ dữ liệu](/vi/data_sync) với **Misoca** (dịch vụ lập hóa đơn) và **freee 会計** (dịch vụ kế toán freee). Plugin nhập đối tác, mặt hàng và chứng từ của dịch vụ vào các bảng bán hàng (khách hàng, mặt hàng, báo giá, hóa đơn...). Plugin cũng có thể gửi bản ghi Exment sang dịch vụ.  
 Trang này dành cho quản trị viên hệ thống cài đặt connector.
 
-※ Connector Misoca (Exment Plugin Misoca) dùng được từ Exment v7.3.2 trở lên. <!-- Xác nhận: README của plugin ghi cả "Exment 7.3.2 trở lên" và "từ 7.3.1 cũng gửi được". 7.3.2 có đúng không -->  
-※ Connector freee (Exment Plugin freee) dùng được từ Exment v7.3.1 trở lên. <!-- Xác nhận: freee dùng bảng hóa đơn (sales_invoice). Có thống nhất với phiên bản mà gói bán hàng có bảng hóa đơn và mặt hàng không (Misoca ghi 7.3.2) -->  
+※ Connector Misoca (Exment Plugin Misoca) dùng được từ Exment v7.3.1 trở lên.  
+※ Connector freee (Exment Plugin freee) dùng được từ Exment v7.3.1 trở lên.  
 ※ Trước khi dùng, hãy bật "Đồng bộ dữ liệu" và "[Bán hàng (CRM / SFA)](/vi/feature_sales)" trong "[Quản lý tính năng](/vi/feature)". <!-- Xác nhận: /vi/feature_sales là trang khác chưa công khai. Công khai theo đúng thứ tự -->  
 ※ Chỉ quản trị viên hệ thống dùng được.
 

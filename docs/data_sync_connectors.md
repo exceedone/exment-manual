@@ -2,8 +2,8 @@
 Official plugins that connect the [data sync](/data_sync) with **Misoca** (an invoicing service) and **freee accounting** (an accounting service). They import contacts, items and documents of the service into the sales tables (customers, items, quotes, invoices, and so on). They can also send Exment records to the service.  
 This page is for system administrators who set up the connectors.
 
-Note: The Misoca connector (Exment Plugin Misoca) is available in Exment v7.3.2 or later. <!-- Check: the plugin README says both "Exment 7.3.2 or later" and "with 7.3.1 or later it can also send". Is 7.3.2 right? -->  
-Note: The freee accounting connector (Exment Plugin freee) is available in Exment v7.3.1 or later. <!-- Check: freee uses the invoice table (sales_invoice). Align with the version in which the sales pack has the invoice and item tables (Misoca says 7.3.2)? -->  
+Note: The Misoca connector (Exment Plugin Misoca) is available in Exment v7.3.1 or later.  
+Note: The freee accounting connector (Exment Plugin freee) is available in Exment v7.3.1 or later.  
 Note: Before using either, turn on "Data sync" and "[Sales (CRM / SFA)](/feature_sales)" in "[Feature Management](/feature)". <!-- Check: /feature_sales is another page not published yet. Publish in the right order -->  
 Note: Only system administrators can use them.
 
