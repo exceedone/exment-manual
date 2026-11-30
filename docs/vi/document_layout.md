@@ -127,7 +127,7 @@ Với bảng có bố cục đang dùng, nút "Chứng từ" hiện ở góc tr�
 
 ![Nút [Chứng từ] của trang dữ liệu](../img/document_layout/vi_d05_documents.png)
 
-<!-- Ảnh màn hình: ví dụ PDF đã phát hành (báo giá có đơn vị phát hành, logo, con dấu, chi tiết và bảng thuế theo thuế suất) -->
+![Ví dụ PDF báo giá đã phát hành](../img/document_layout/vi_d06_quote.png)
 
 Để gửi chứng từ qua email, xem "[Gửi chứng từ qua email](/vi/sales_documents_send)".
 
