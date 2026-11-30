@@ -27,7 +27,9 @@ Turning it on does not make every page dark at once: each person chooses in thei
 | Dark | Always dark |
 
 !["Color mode" in User Setting](img/dark_mode/k02_user_brightness.png)
+
 ![The dashboard in dark mode](img/dark_mode/k03_dashboard.png)
+
 ![A data list in dark mode](img/dark_mode/k04_data_list.png)
 
 ## What stays light

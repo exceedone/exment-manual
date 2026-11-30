@@ -27,7 +27,9 @@ Bật tính năng không làm mọi màn hình tối ngay: mỗi người tự c
 | Tối | Luôn tối |
 
 !["Chế độ màu" trong Cài đặt người dùng](../img/dark_mode/vi_k02_user_brightness.png)
+
 ![Bảng điều khiển ở chế độ tối](../img/dark_mode/vi_k03_dashboard.png)
+
 ![Danh sách dữ liệu ở chế độ tối](../img/dark_mode/vi_k04_data_list.png)
 
 ## Những gì vẫn giữ màu sáng

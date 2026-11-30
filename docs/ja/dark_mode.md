@@ -27,7 +27,9 @@
 | 暗い | いつも暗い画面です |
 
 ![ユーザー設定の「画面の明るさ」](img/dark_mode/k02_user_brightness.png)
+
 ![ダークモードのダッシュボード](img/dark_mode/k03_dashboard.png)
+
 ![ダークモードのデータの一覧](img/dark_mode/k04_data_list.png)
 
 ## 暗くならないもの
