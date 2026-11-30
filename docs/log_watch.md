@@ -13,8 +13,6 @@ Note: The list of the reads and writes of the data does not need to be turned on
 
 For how to read the logs themselves, see [Log](/logs).
 
-<!-- Check: the "Manual" link of Feature Management points to the log_management page (Log Management). When that page is published, decide whether to link this page from it or point the link here -->
-
 ## Alerts of the logs
 Every hour, the logs of the hour before are read. When one of the following is found, the system administrators are told by the bell (the notice at the top of the page) and by mail.
 
@@ -35,8 +33,8 @@ Every hour, the logs of the hour before are read. When one of the following is f
 - An alert tells only the user name and user code, the count and the IP address. No values of the data. The IP address is shown as "IP address in the logs" of Log Management says (shortened or hashed when it is set so).
 
 ### Start using it
-1. In "Settings: System" > "[Feature Management](/feature)", turn on "Alerts of the logs" and press [Save].
-2. Open the page of the alerts (see "Open the page" below).
+1. In "Settings: System" > "[Feature Management](/feature)", turn on "Alerts of the logs", turn on "Show" under "Menu", and press [Save].
+2. Open "Settings: System" > "Alerts of the logs" (see "Open the page" below).
 3. Check the "Conditions", change them if needed, and press [Save].
 4. To get the mail, give the system administrators an email address and finish the [mail send setting](/mailsend_setting).
 
@@ -45,10 +43,10 @@ Only system administrators can open the page of the alerts. The URL is `/log_ale
 
 > Note: This URL is for the standard setting without "/admin". When `ADMIN_ROUTE_PREFIX` of `.env` has a value (sites installed with an older version have "admin"), add it, as in `/admin/log_alerts`. See [Changing or removing "admin" in the URL](/additional_prefix).
 
-- It is not in the menu. Open it by its URL, or by the link in the mail of the alerts.
+- Open it from "Settings: System" > "Alerts of the logs" in the menu. On sites used since older versions, it is under "Admin Setting".
+- The menu row is shown when "Show" under "Menu" of "Alerts of the logs" is turned on in Feature Management and saved.
+- The link in the mail of the alerts also opens it.
 - While "Alerts of the logs" is off, it cannot be opened.
-
-<!-- Check: the pages of the alerts and of the tamper detection have no link in the menu nor on the Log Management page (only the URL and the link in the mail). Is a link planned? -->
 
 The page has two parts: "Conditions" and "Alerts".
 
@@ -104,7 +102,7 @@ The lower part of the page lists the latest 300 alerts, newest first. The column
 
 <!-- Screenshot: "Alerts" (a row grouped, with "kept, not told (quiet hours)") -->
 
-<!-- Check: the alerts kept (the log_alerts table) are not deleted by the retention of Log Management. How should old alerts be handled? -->
+The alerts kept are deleted by the log retention of "Log Management", oldest first. The kind is "Alerts of the logs". They are kept 365 days at first. Change the days with "Alerts of the logs: days kept" in the settings of Log Management.
 
 ### Scheduled job
 | Job | Command | When |
@@ -149,8 +147,8 @@ The key and where the copies of the logs go are set on the server (`.env`). No p
 
 3. Write where the copies of the logs go in `.env` (see "Send copies of the logs" below). It is recommended.
 4. When the configuration cache is used, run `php artisan config:cache` again.
-5. In "Settings: System" > "[Feature Management](/feature)", turn on "Tamper detection of the logs" and press [Save].
-6. Open the page of the tamper detection (`/log_integrity`) and check that "Key" says "Set (1)".
+5. In "Settings: System" > "[Feature Management](/feature)", turn on "Tamper detection of the logs", turn on "Show" under "Menu", and press [Save].
+6. Open "Settings: System" > "Tamper detection of the logs" and check that "Key" says "Set (1)".
 
 <span class="red">Note: The key is a secret. Do not show it to anyone, and do not paste it in a chat or a mail.</span>
 
@@ -221,7 +219,8 @@ EXMENT_LOG_FORWARD_PATH=/mnt/log-copy/exment-log.log
 ### Open the page
 Only system administrators can open the page of the tamper detection. The URL is `/log_integrity` (when `ADMIN_ROUTE_PREFIX` has a value, add it, as in `/admin/log_integrity`).
 
-- It is not in the menu. Open it by its URL.
+- Open it from "Settings: System" > "Tamper detection of the logs" in the menu. On sites used since older versions, it is under "Admin Setting".
+- The menu row is shown when "Show" under "Menu" of "Tamper detection of the logs" is turned on in Feature Management and saved.
 - While "Tamper detection of the logs" is off, it cannot be opened.
 
 The page has three parts: "State", "Result of the last check" and "Cuts".
@@ -263,11 +262,12 @@ The table has these columns, a row for each log.
 | Deleted | The chain has the row, but the row is gone |
 | Chain changed | The chain itself does not follow from the entry before |
 | Old key needed | Rows chained with a key that is no longer set |
-| Old rows not chained | Rows written more than 2 hours ago that are not chained: put in afterwards, or written very late |
+| Old rows not chained | Rows before the end of the chain that are not chained: put in afterwards, or written very late. Rows after the end of the chain are "not sealed yet" and are not counted |
 | Last rows deleted | The last rows were deleted together with their chain |
 | Left | How many are not read yet |
 | IDs of the rows found (first 20) | The IDs of the rows found |
 
+- While the rows already there are being chained after starting, the rows not sealed yet are not counted, so a check raises no alarm.
 - Only the counts and the IDs are kept and shown, never the content of the rows.
 - When something is found, the system administrators get the bell ("A change or a deletion of the logs was found"). While it is still found, every check tells them again.
 
@@ -279,6 +279,7 @@ When old rows are deleted by the retention of Log Management, a "cut" is left at
 - The page lists the latest 50 cuts, newest first. The columns are "When", "Log" and "Deleted up to this ID".
 - A cut you do not know may mean that someone deleted old rows. Compare with the copies sent out of the server.
 - A cut is left when rows are deleted by the retention of Log Management, or by the automatic deletion of the operation log (including `php artisan exment:log-clear`).
+- The cuts themselves are never deleted.
 
 <!-- Screenshot: the list of "Cuts" -->
 
@@ -377,7 +378,7 @@ Taro Yamada (t001) — Changed — Sample Inc. (#12) of "Customers"
 | Problem | What to check |
 |---|---|
 | The page of the alerts or of the tamper detection does not open | The feature is turned on in Feature Management. You signed in as a system administrator |
-| The alerts or the tamper detection are not in the menu | They are not in the menu. Open them by their URL (`/log_alerts`, `/log_integrity`) |
+| The alerts or the tamper detection are not in the menu | "Show" under "Menu" is on in Feature Management. On sites used since older versions, they are under "Admin Setting". The URL (`/log_alerts`, `/log_integrity`) also opens them |
 | The mail of the alerts does not come | The system administrators have an email address. The [mail send setting](/mailsend_setting). Whether the bell came |
 | No alert at all | The scheduled jobs (cron) run. No condition is set to 0 |
 | "Many reads" or "Many exports" never come | "What the operation log keeps" of Log Management is not "Only the requests that change something" |
@@ -387,13 +388,12 @@ Taro Yamada (t001) — Changed — Sample Inc. (#12) of "Customers"
 | It stays "Partway" | With many logs, one run does not read everything. It goes on every night. [Check now] also moves it on |
 | "Old key needed" is shown | The old key was removed when the key was replaced. Write the old key back after the new one |
 | "Deleted" is shown, and you know why | Rows deleted by other means than the retention or the automatic deletion of the operation log (a batch plugin, SQL...) leave no cut, so they are found as deleted |
-| "Old rows not chained" right after starting | The rows already there are chained 5,000 a log every 5 minutes. With many logs, wait until all are chained and check again |
+| "Old rows not chained" is shown | Inside the chain, there are rows put in afterwards or written very late. While the rows already there are being chained after starting (5,000 a log every 5 minutes), the rows not sealed yet are not counted |
 | The copies do not arrive | The value of `EXMENT_LOG_FORWARD_DRIVER`. For `file`, the path and the permission to write. For a syslog server, the host, the port, and that UDP gets through |
 | The list of the reads and writes does not open | You are a system administrator, or in a role group with the "Audit" permission |
 | "Read", "List" and "Export" are not in the list | "What the operation log keeps" of Log Management is "Every request (as before)" |
 | The data shows only a number such as "#12" | That data was deleted for good |
 
-<!-- Check: "Old rows not chained" right after starting is read from the code (the rows already there are chained 5,000 a run; rows older than 2 hours not chained yet are counted by a check). Try it -->
 <!-- Check: deleting the operation log with a plugin (OperationLogDelete...) or SQL shows "Deleted": read from the code. Try it -->
 
 ## Related

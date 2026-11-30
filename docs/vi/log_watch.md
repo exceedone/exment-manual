@@ -13,8 +13,6 @@ Trang này dành cho quản trị viên hệ thống và người quản lý má
 
 Cách xem bản thân nhật ký, xem [Log](/vi/logs).
 
-<!-- Kiểm tra: liên kết "Hướng dẫn" của Quản lý tính năng trỏ đến trang log_management (Quản lý log). Khi trang đó được công khai, quyết định thêm liên kết đến trang này hay đổi liên kết sang trang này -->
-
 ## Cảnh báo nhật ký
 Mỗi giờ, hệ thống đọc nhật ký của 1 giờ trước. Khi tìm thấy một trong các điều sau, quản trị viên hệ thống được báo qua chuông (thông báo ở đầu màn hình) và email.
 
@@ -35,8 +33,8 @@ Mỗi giờ, hệ thống đọc nhật ký của 1 giờ trước. Khi tìm th�
 - Cảnh báo chỉ cho biết tên và mã người dùng, số lần, địa chỉ IP. Không có giá trị của dữ liệu. Địa chỉ IP được hiển thị theo thiết lập "Địa chỉ IP trong log" của Quản lý log (rút gọn hoặc băm nếu đã thiết lập như vậy).
 
 ### Bắt đầu sử dụng
-1. Trong "Cài đặt: Hệ thống" > "[Quản lý tính năng](/vi/feature)", bật "Cảnh báo nhật ký" và nhấn [Lưu].
-2. Mở màn hình cảnh báo (xem "Mở màn hình" bên dưới).
+1. Trong "Cài đặt: Hệ thống" > "[Quản lý tính năng](/vi/feature)", bật "Cảnh báo nhật ký", bật "Hiển thị" ở "Menu" và nhấn [Lưu].
+2. Mở "Cài đặt: Hệ thống" > "Cảnh báo nhật ký" (xem "Mở màn hình" bên dưới).
 3. Kiểm tra "Điều kiện cảnh báo", thay đổi nếu cần rồi nhấn [Lưu].
 4. Để nhận email, hãy nhập địa chỉ email cho các quản trị viên hệ thống và hoàn tất [thiết lập gửi email](/vi/mailsend_setting).
 
@@ -45,10 +43,10 @@ Chỉ quản trị viên hệ thống mở được màn hình cảnh báo. URL 
 
 > ※ URL này dành cho thiết lập chuẩn không có "/admin". Khi `ADMIN_ROUTE_PREFIX` trong `.env` có giá trị (các trang cài từ phiên bản cũ là "admin"), hãy thêm giá trị đó, ví dụ `/admin/log_alerts`. Xem [Thay đổi hoặc bỏ "admin" trong URL](/vi/additional_prefix).
 
-- Màn hình này không có trên menu. Mở bằng URL, hoặc bằng liên kết trong email cảnh báo.
+- Mở từ "Cài đặt: Hệ thống" > "Cảnh báo nhật ký" trên menu. Ở các trang dùng từ phiên bản cũ, mục này nằm dưới "Cài đặt quản trị".
+- Dòng menu hiện khi bật "Hiển thị" ở "Menu" của "Cảnh báo nhật ký" trong Quản lý tính năng và lưu.
+- Cũng mở được bằng liên kết trong email cảnh báo.
 - Khi "Cảnh báo nhật ký" đang tắt, không mở được.
-
-<!-- Kiểm tra: màn hình cảnh báo và phát hiện giả mạo không có liên kết trên menu hay trên màn hình Quản lý log (chỉ có URL và liên kết trong email). Có dự định thêm liên kết không? -->
 
 Màn hình có hai phần: "Điều kiện cảnh báo" và "Lịch sử cảnh báo".
 
@@ -104,7 +102,7 @@ Phần dưới của màn hình hiện 300 cảnh báo mới nhất, mới nhấ
 
 <!-- Ảnh chụp màn hình: "Lịch sử cảnh báo" (dòng đã gộp, có "đã gộp, không thông báo") -->
 
-<!-- Kiểm tra: lịch sử cảnh báo (bảng log_alerts) không bị xóa theo thời hạn lưu của Quản lý log. Xử lý cảnh báo cũ thế nào? -->
+Lịch sử cảnh báo được xóa theo thời hạn lưu nhật ký của "Quản lý log", cũ nhất trước. Loại là "Cảnh báo nhật ký". Ban đầu được lưu 365 ngày. Đổi số ngày bằng "Cảnh báo nhật ký: số ngày lưu" trong thiết lập của Quản lý log.
 
 ### Tác vụ theo lịch
 | Tác vụ | Lệnh | Thời điểm |
@@ -149,8 +147,8 @@ Khóa và nơi gửi bản sao nhật ký được đặt trong cấu hình máy
 
 3. Ghi nơi gửi bản sao nhật ký vào `.env` (xem "Gửi bản sao nhật ký" bên dưới). Nên làm.
 4. Nếu đang dùng bộ nhớ đệm cấu hình, chạy lại `php artisan config:cache`.
-5. Trong "Cài đặt: Hệ thống" > "[Quản lý tính năng](/vi/feature)", bật "Phát hiện giả mạo nhật ký" và nhấn [Lưu].
-6. Mở màn hình phát hiện giả mạo (`/log_integrity`) và kiểm tra "Khóa" hiện "Có (1)".
+5. Trong "Cài đặt: Hệ thống" > "[Quản lý tính năng](/vi/feature)", bật "Phát hiện giả mạo nhật ký", bật "Hiển thị" ở "Menu" và nhấn [Lưu].
+6. Mở "Cài đặt: Hệ thống" > "Phát hiện giả mạo nhật ký" và kiểm tra "Khóa" hiện "Có (1)".
 
 <span class="red">※ Khóa là bí mật. Đừng cho ai xem, và đừng dán vào chat hay email.</span>
 
@@ -221,7 +219,8 @@ EXMENT_LOG_FORWARD_PATH=/mnt/log-copy/exment-log.log
 ### Mở màn hình
 Chỉ quản trị viên hệ thống mở được màn hình phát hiện giả mạo. URL là `/log_integrity` (khi `ADMIN_ROUTE_PREFIX` có giá trị, hãy thêm vào, ví dụ `/admin/log_integrity`).
 
-- Màn hình này không có trên menu. Mở bằng URL.
+- Mở từ "Cài đặt: Hệ thống" > "Phát hiện giả mạo nhật ký" trên menu. Ở các trang dùng từ phiên bản cũ, mục này nằm dưới "Cài đặt quản trị".
+- Dòng menu hiện khi bật "Hiển thị" ở "Menu" của "Phát hiện giả mạo nhật ký" trong Quản lý tính năng và lưu.
 - Khi "Phát hiện giả mạo nhật ký" đang tắt, không mở được.
 
 Màn hình có ba phần: "Trạng thái", "Kết quả lần kiểm tra cuối" và "Điểm cắt".
@@ -263,11 +262,12 @@ Bảng có các cột sau, mỗi nhật ký một dòng.
 | Bị xóa | Chuỗi có dòng đó nhưng dòng không còn |
 | Chuỗi bị sửa | Bản thân chuỗi không nối tiếp từ mục trước |
 | Cần khóa cũ | Dòng được nối bằng khóa không còn được đặt |
-| Dòng cũ chưa nối | Dòng ghi hơn 2 giờ trước mà chưa được nối: được thêm vào sau, hoặc ghi rất muộn |
+| Dòng cũ chưa nối | Dòng nằm trước điểm cuối của chuỗi mà chưa được nối: được thêm vào sau, hoặc ghi rất muộn. Dòng sau điểm cuối của chuỗi là "chưa niêm phong" và không được đếm |
 | Dòng cuối bị xóa | Các dòng cuối bị xóa cùng với chuỗi |
 | Còn lại | Số chưa đọc |
 | ID các dòng tìm thấy (20 đầu tiên) | ID của các dòng tìm thấy |
 
+- Trong lúc các dòng có sẵn đang được nối sau khi bắt đầu, các dòng chưa niêm phong không được đếm, nên việc kiểm tra không báo động.
 - Chỉ số lượng và ID được lưu và hiển thị, không bao giờ có nội dung dòng.
 - Khi tìm thấy vấn đề, quản trị viên hệ thống nhận chuông ("Đã phát hiện nhật ký bị sửa hoặc bị xóa"). Khi vấn đề vẫn còn, mỗi lần kiểm tra lại báo.
 
@@ -279,6 +279,7 @@ Khi các dòng cũ bị xóa theo thời hạn lưu của Quản lý log, một 
 - Màn hình hiện tối đa 50 điểm cắt mới nhất, mới nhất trước. Các cột là "Thời điểm", "Nhật ký" và "Đã xóa đến ID này".
 - Một điểm cắt không rõ nguồn gốc có thể là dấu hiệu ai đó đã xóa dòng cũ. Hãy so sánh với bản sao đã gửi ra ngoài máy chủ.
 - Điểm cắt được để lại khi xóa theo thời hạn lưu của Quản lý log, hoặc khi tự động xóa nhật ký thao tác (kể cả `php artisan exment:log-clear`).
+- Bản thân điểm cắt không bao giờ bị xóa.
 
 <!-- Ảnh chụp màn hình: danh sách "Điểm cắt" -->
 
@@ -377,7 +378,7 @@ Taro Yamada (t001) — Đã thay đổi — Sample Inc. (#12) của "Khách hàn
 | Sự cố | Cần kiểm tra |
 |---|---|
 | Không mở được màn hình cảnh báo hoặc phát hiện giả mạo | Tính năng đã bật trong Quản lý tính năng chưa. Đã đăng nhập bằng quản trị viên hệ thống chưa |
-| Không thấy cảnh báo hoặc phát hiện giả mạo trên menu | Chúng không có trên menu. Mở bằng URL (`/log_alerts`, `/log_integrity`) |
+| Không thấy cảnh báo hoặc phát hiện giả mạo trên menu | "Hiển thị" ở "Menu" trong Quản lý tính năng đã bật chưa. Ở các trang dùng từ phiên bản cũ, chúng nằm dưới "Cài đặt quản trị". Cũng mở được bằng URL (`/log_alerts`, `/log_integrity`) |
 | Không nhận được email cảnh báo | Quản trị viên hệ thống có địa chỉ email chưa. [Thiết lập gửi email](/vi/mailsend_setting). Chuông có đến không |
 | Không có cảnh báo nào | Tác vụ theo lịch (cron) có chạy không. Có điều kiện nào đặt là 0 không |
 | "Đọc nhiều" hoặc "Xuất nhiều" không bao giờ xuất hiện | "Nhật ký thao tác lưu gì" của Quản lý log có đang là "Chỉ các yêu cầu thay đổi dữ liệu" không |
@@ -387,13 +388,12 @@ Taro Yamada (t001) — Đã thay đổi — Sample Inc. (#12) của "Khách hàn
 | Mãi ở trạng thái "Đang dở" | Khi nhật ký nhiều, một lần chạy không đọc hết. Mỗi đêm đọc tiếp. [Kiểm tra ngay] cũng giúp tiến lên |
 | Hiện "Cần khóa cũ" | Khi thay khóa, khóa cũ có bị xóa không. Hãy ghi lại khóa cũ phía sau khóa mới |
 | Hiện "Bị xóa" nhưng bạn biết lý do | Dòng bị xóa bằng cách khác ngoài thời hạn lưu hoặc tự động xóa nhật ký thao tác (plugin batch, SQL...) không để lại điểm cắt, nên bị phát hiện là đã xóa |
-| Hiện "Dòng cũ chưa nối" ngay sau khi bắt đầu | Các dòng có sẵn được nối 5.000 dòng mỗi nhật ký mỗi 5 phút. Khi nhật ký nhiều, hãy đợi nối xong rồi kiểm tra lại |
+| Hiện "Dòng cũ chưa nối" | Bên trong chuỗi có dòng được thêm vào sau hoặc ghi rất muộn. Trong lúc các dòng có sẵn đang được nối sau khi bắt đầu (5.000 dòng mỗi nhật ký mỗi 5 phút), các dòng chưa niêm phong không được đếm |
 | Bản sao không đến | Giá trị `EXMENT_LOG_FORWARD_DRIVER`. Với `file`: đường dẫn và quyền ghi. Với máy chủ syslog: máy chủ, cổng, và UDP có đi qua được không |
 | Không mở được danh sách đọc và ghi | Bạn là quản trị viên hệ thống, hoặc thuộc nhóm vai trò có quyền "Kiểm toán" |
 | Danh sách không có "Đọc", "Danh sách", "Xuất" | "Nhật ký thao tác lưu gì" của Quản lý log có là "Mọi yêu cầu (như trước)" không |
 | Dữ liệu chỉ hiện số như "#12" | Dữ liệu đó đã bị xóa vĩnh viễn |
 
-<!-- Kiểm tra: "Dòng cũ chưa nối" ngay sau khi bắt đầu là đọc từ mã nguồn (dòng có sẵn được nối 5.000 dòng mỗi lần; dòng cũ hơn 2 giờ chưa nối sẽ bị đếm khi kiểm tra). Hãy thử -->
 <!-- Kiểm tra: xóa nhật ký thao tác bằng plugin (OperationLogDelete...) hoặc SQL sẽ hiện "Bị xóa": đọc từ mã nguồn. Hãy thử -->
 
 ## Liên quan
