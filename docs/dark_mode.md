@@ -13,7 +13,7 @@ Note: it works only when the [screen design](/system_setting?id=screen-design) i
 
 Turning it on does not make every page dark at once: each person chooses in their own settings ("Follow the OS" at first).
 
-<!-- Screenshot: the row "Dark mode" in Feature Management -->
+!["Dark mode" in Feature Management](img/dark_mode/k01_feature_row.png)
 
 ## Choose your color mode (users)
 1. Press your name at the top right and open "Setting" (User Setting).
@@ -26,9 +26,9 @@ Turning it on does not make every page dark at once: each person chooses in thei
 | Light | Always light |
 | Dark | Always dark |
 
-<!-- Screenshot: "Color mode" in User Setting -->
-<!-- Screenshot: the dashboard in dark mode -->
-<!-- Screenshot: a data list in dark mode -->
+!["Color mode" in User Setting](img/dark_mode/k02_user_brightness.png)
+![The dashboard in dark mode](img/dark_mode/k03_dashboard.png)
+![A data list in dark mode](img/dark_mode/k04_data_list.png)
 
 ## What stays light
 To stay easy to read, these keep their own colors in dark mode:

@@ -13,7 +13,7 @@ Lưu ý: chỉ hoạt động khi [thiết kế màn hình](/vi/system_setting?i
 
 Bật tính năng không làm mọi màn hình tối ngay: mỗi người tự chọn trong cài đặt của mình (ban đầu là "Theo hệ điều hành").
 
-<!-- Ảnh màn hình: dòng "Chế độ tối" trong Quản lý tính năng -->
+!["Chế độ tối" trong Quản lý tính năng](../img/dark_mode/vi_k01_feature_row.png)
 
 ## Chọn chế độ màu của bạn (người dùng)
 1. Nhấn vào tên của bạn ở góc trên bên phải và mở "Cài đặt" (Cài đặt người dùng).
@@ -26,9 +26,9 @@ Bật tính năng không làm mọi màn hình tối ngay: mỗi người tự c
 | Sáng | Luôn sáng |
 | Tối | Luôn tối |
 
-<!-- Ảnh màn hình: "Chế độ màu" trong Cài đặt người dùng -->
-<!-- Ảnh màn hình: bảng điều khiển ở chế độ tối -->
-<!-- Ảnh màn hình: danh sách dữ liệu ở chế độ tối -->
+!["Chế độ màu" trong Cài đặt người dùng](../img/dark_mode/vi_k02_user_brightness.png)
+![Bảng điều khiển ở chế độ tối](../img/dark_mode/vi_k03_dashboard.png)
+![Danh sách dữ liệu ở chế độ tối](../img/dark_mode/vi_k04_data_list.png)
 
 ## Những gì vẫn giữ màu sáng
 Để dễ nhìn, các mục sau giữ nguyên màu ở chế độ tối:
