@@ -262,7 +262,7 @@ Bảng có các cột sau, mỗi nhật ký một dòng.
 | Bị xóa | Chuỗi có dòng đó nhưng dòng không còn |
 | Chuỗi bị sửa | Bản thân chuỗi không nối tiếp từ mục trước |
 | Cần khóa cũ | Dòng được nối bằng khóa không còn được đặt |
-| Dòng cũ chưa nối | Dòng nằm trước điểm cuối của chuỗi mà chưa được nối: được thêm vào sau, hoặc ghi rất muộn. Dòng sau điểm cuối của chuỗi là "chưa niêm phong" và không được đếm |
+| Dòng cũ chưa nối | Dòng ghi từ hơn 2 giờ trước, nằm trước điểm cuối của chuỗi mà chưa được nối: được thêm vào sau, hoặc ghi rất muộn. Dòng sau điểm cuối của chuỗi là "chưa niêm phong" và không được đếm |
 | Dòng cuối bị xóa | Các dòng cuối bị xóa cùng với chuỗi |
 | Còn lại | Số chưa đọc |
 | ID các dòng tìm thấy (20 đầu tiên) | ID của các dòng tìm thấy |

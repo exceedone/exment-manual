@@ -262,7 +262,7 @@ The table has these columns, a row for each log.
 | Deleted | The chain has the row, but the row is gone |
 | Chain changed | The chain itself does not follow from the entry before |
 | Old key needed | Rows chained with a key that is no longer set |
-| Old rows not chained | Rows before the end of the chain that are not chained: put in afterwards, or written very late. Rows after the end of the chain are "not sealed yet" and are not counted |
+| Old rows not chained | Rows written more than 2 hours ago, before the end of the chain, that are not chained: put in afterwards, or written very late. Rows after the end of the chain are "not sealed yet" and are not counted |
 | Last rows deleted | The last rows were deleted together with their chain |
 | Left | How many are not read yet |
 | IDs of the rows found (first 20) | The IDs of the rows found |
