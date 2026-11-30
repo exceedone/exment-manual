@@ -83,7 +83,16 @@ v7.3.1 から、`EXMENT_` で始まる設定のうち、秘密はバックアッ
 - サービスにない名前は、`.env` の値のままです。
 - サービスの値が空のときも、`.env` の値のままです。
 - `APP_KEY` は、サービスから読みません。
-- ほかの設定を足すときは、設定 `exment.secrets.map` に `['名前' => ['設定のキー', ...]]` の形で書きます。<!-- 確認: exment.secrets.map をサイトでどう足すか（config/exment.php をサイトに置く手順をマニュアルで案内するか） -->
+- ほかの名前を足すときは、`.env` に `EXMENT_SECRETS_MAP="NAME:setting.key,NAME2:setting.key2"` の形で書きます。1 つの名前を 2 つの設定に使うときは、その名前を 2 回書きます。`config/exment.php` を変える必要はありません。
+
+    ```
+    EXMENT_SECRETS_MAP="SMS_TOKEN:services.sms.token"
+    ```
+
+    - 名前は、大文字の英字・数字・`_` で書きます。
+    - 設定のキーには、`.` を 1 つ以上ふくめます。
+    - 秘密そのものの設定（`exment.secrets.*`）は、ここでは決められません。
+    - SaaS（サーバーを運営する会社が管理するサービス）では、運営する会社の設定です。
 
 ### AWS Secrets Manager を使う
 1. Secrets Manager に秘密を 1 つ作り、値（SecretString）を JSON にします。

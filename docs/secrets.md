@@ -83,7 +83,16 @@ Put values in the secret of the service under these names. Only the names found 
 - A name not in the service keeps the value of `.env`.
 - An empty value in the service also keeps the value of `.env`.
 - `APP_KEY` is not read from the service.
-- To add other settings, write them in the setting `exment.secrets.map` as `['NAME' => ['config.key', ...]]`. <!-- 確認: how a site adds exment.secrets.map (whether the manual guides placing config/exment.php on the site) -->
+- To add more names, write them in `.env` as `EXMENT_SECRETS_MAP="NAME:setting.key,NAME2:setting.key2"`. To use one name for two settings, write the name twice. There is no need to change `config/exment.php`.
+
+    ```
+    EXMENT_SECRETS_MAP="SMS_TOKEN:services.sms.token"
+    ```
+
+    - Names are upper-case letters, digits and `_`.
+    - A setting key has at least one `.`.
+    - The settings of the secrets themselves (`exment.secrets.*`) cannot be set here.
+    - On a SaaS (a service whose servers the host manages), this is the host's setting.
 
 ### Using AWS Secrets Manager
 1. Make one secret in Secrets Manager. Its value (SecretString) is JSON.

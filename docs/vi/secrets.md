@@ -83,7 +83,16 @@ Bí mật của máy chủ như mật khẩu cơ sở dữ liệu thường đư
 - Tên không có trong dịch vụ thì giữ giá trị của `.env`.
 - Giá trị trống trong dịch vụ cũng giữ giá trị của `.env`.
 - `APP_KEY` không được đọc từ dịch vụ.
-- Để thêm cài đặt khác, ghi vào cài đặt `exment.secrets.map` theo dạng `['TÊN' => ['config.key', ...]]`. <!-- 確認: exment.secrets.map をサイトでどう足すか（config/exment.php をサイトに置く手順をマニュアルで案内するか） -->
+- Để thêm tên khác, ghi vào `.env` theo dạng `EXMENT_SECRETS_MAP="NAME:setting.key,NAME2:setting.key2"`. Để dùng một tên cho hai cài đặt, ghi tên đó hai lần. Không cần sửa `config/exment.php`.
+
+    ```
+    EXMENT_SECRETS_MAP="SMS_TOKEN:services.sms.token"
+    ```
+
+    - Tên gồm chữ in hoa, số và `_`.
+    - Khóa cài đặt có ít nhất một dấu `.`.
+    - Không thể đặt các cài đặt của chính phần bí mật (`exment.secrets.*`) ở đây.
+    - Với SaaS (dịch vụ mà bên vận hành quản lý máy chủ), đây là cài đặt của bên vận hành.
 
 ### Dùng AWS Secrets Manager
 1. Tạo một bí mật trong Secrets Manager. Giá trị (SecretString) là JSON.
