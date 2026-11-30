@@ -34,7 +34,7 @@ The lines are copied with their item, item code, item name, quantity, unit, unit
 4. The new document (an order) is made and its page opens.
 5. Check it, and change it with [Edit] if needed.
 
-<!-- Screenshot: the data page of a quote with the "Make an order" and "Make an invoice" buttons at the top right -->
+![the data page of a quote with the "Make an order" and "Make an invoice" buttons at the top right](ja/img/sales_documents/06_quote_copy.png)
 
 - The number (Q-202612-0001...), the subtotal, the tax and the total are given by Exment when the new document is saved.
 - The dates (order date, delivery date, invoice date...) are not copied. Open the new document and enter them. <!-- Check: whether a copied document is saved with its required date empty; the year and month of its number are then those of the day of the copy -->
@@ -72,8 +72,8 @@ Choose some delivery notes of one customer and put them into one invoice (a draf
 3. Press "Put the chosen delivery notes into one invoice".
 4. The invoice is saved as a draft and opens in the editor. Check it, save it if you change it, then issue it.
 
-<!-- Screenshot: the list of delivery notes in ExmentSales, with delivery notes checked and "Put the chosen delivery notes into one invoice" -->
-<!-- Screenshot: the lines of the invoice made (a line "Delivered 2026/12/05 (D-202612-0003)" with the lines of that delivery note under it) -->
+![the list of delivery notes in ExmentSales, with delivery notes checked and "Put the chosen delivery notes into one invoice"](ja/img/sales_documents/07_delivery_merge.png)
+![the lines of the invoice made (a line "Delivered 2026/12/05 (D-202612-0003)" with the lines of that delivery note under it)](ja/img/sales_documents/08_merged_lines.png)
 
 The invoice made:
 
@@ -116,7 +116,7 @@ While "Invoice schedules" is off, schedules can still be written, but no invoice
 3. In "Invoice schedule lines", enter the lines of every month (item name, quantity, unit price, tax rate...).
 4. Save.
 
-<!-- Screenshot: the form of "Invoice schedules" (schedule name, customer, start date, invoice day, every how many months, due date, and the lines below) -->
+![the form of "Invoice schedules" (schedule name, customer, start date, invoice day, every how many months, due date, and the lines below)](ja/img/sales_documents/09_schedule_edit.png)
 
 | Field | What to enter |
 |---|---|
@@ -151,7 +151,7 @@ After that, the schedule's "Next invoice date" moves on to the next time (Januar
 
 The person who made the schedule is told in the notices (the bell) at the top: "An invoice was made: (schedule name)". Open the invoice from the link, check it, issue it and [send it by mail](/sales_documents_send).
 
-<!-- Screenshot: the notices at the top of the screen with "An invoice was made: …" -->
+![the notices at the top of the screen with "An invoice was made: …"](ja/img/sales_documents/10_notice.png)
 
 ### The first invoice date
 - While "Next invoice date" is empty, the first one is the invoice day in the month of the start date. If that day is before the start date, it is the invoice day of the next month.  

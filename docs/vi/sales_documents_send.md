@@ -29,8 +29,8 @@ Trang này dành cho người gửi chứng từ, và cho quản trị viên h�
 
 4. Nhấn [Gửi]. Thông báo "Đã gửi đến (địa chỉ)." hiện ra.
 
-<!-- Ảnh màn hình: nút "Chứng từ" trên trang dữ liệu đang mở, thấy "Phát hành và lưu làm tệp đính kèm" và "Gửi qua email" -->
-<!-- Ảnh màn hình: trang "Gửi chứng từ qua email" (ô của chứng từ đã phát hành, các ô nhập, và bảng các lần gửi bên dưới) -->
+![nút "Chứng từ" trên trang dữ liệu đang mở, thấy "Phát hành và lưu làm tệp đính kèm" và "Gửi qua email"](../img/sales_documents/vi_01_document_buttons.png)
+![trang "Gửi chứng từ qua email" (ô của chứng từ đã phát hành, các ô nhập, và bảng các lần gửi bên dưới)](../img/sales_documents/vi_02_send_by_mail.png)
 
 - Chỉ người có quyền sửa dữ liệu mới gửi được (cũng là người phát hành được).
 - Mỗi lần nhấn [Gửi] gửi cho một người nhận và CC. Muốn gửi cho người khác thì gửi thêm lần nữa. Mỗi lần gửi có liên kết riêng.
@@ -58,7 +58,7 @@ Có thể đổi nội dung email trong [mẫu thông báo](/vi/mail) "Gửi ch�
 - Email dạng HTML hay văn bản theo cài đặt định dạng email trong [Thiết lập hệ thống](/vi/system_setting).
 - Liên kết có vai trò như chìa khóa, nên nội dung email không được lưu trong lịch sử gửi email.
 
-<!-- Ảnh màn hình: email người nhận nhận được ("Bạn đã nhận được hóa đơn từ...", nút "Mở hóa đơn", bảng tóm tắt) -->
+![email người nhận nhận được ("Bạn đã nhận được hóa đơn từ...", nút "Mở hóa đơn", bảng tóm tắt)](../img/sales_documents/vi_03_mail_log.png)
 
 ## Trang nhận (màn hình người nhận thấy)
 Khi người nhận nhấn nút trong email, trang nhận mở ra. URL có dạng `https://<URL Exment>/receive/<khóa>`. Không cần đăng nhập.
@@ -68,7 +68,9 @@ Khi người nhận nhấn nút trong email, trang nhận mở ra. URL có dạn
 - Dòng "Liên kết này dùng được đến (ngày)." hiện ra.
 - Phía dưới, chứng từ (khổ A4) được hiển thị nguyên vẹn.
 
-<!-- Ảnh màn hình: trang nhận (bảng tóm tắt, nút tải xuống, ngày hết hạn, chứng từ A4 bên dưới) -->
+![trang nhận (bảng tóm tắt, nút tải xuống, ngày hết hạn, chứng từ A4 bên dưới)](../img/sales_documents/vi_04_receive_page.png)
+
+※ Trong ảnh, khung chứng từ A4 ở dưới bị trắng (công cụ chụp ảnh không vẽ PDF bên trong trang). Màn hình thật có hiện chứng từ.
 
 Liên kết đã hết hạn hoặc đã bị dừng sẽ hiện "Không dùng được liên kết này" và "Liên kết đã hết hạn hoặc đã bị dừng. Vui lòng liên hệ người gửi." Không hiện gì của chứng từ.
 
@@ -113,7 +115,7 @@ Các phần trên là tính năng của chính Exment. Khi cài plugin chính th
   - Mỗi lần chọn được tối đa 100 chứng từ.
 - **Trạng thái trong danh sách**: có thể lọc theo Bản nháp, Đã phát hành, Đã gửi, Đã mở, Đã thanh toán. Chứng từ có lần gửi cuối đã được mở hoặc tải xuống là "Đã mở".
 
-<!-- Ảnh màn hình: danh sách chứng từ của ExmentSales (các nút trạng thái, ô đánh dấu, nút "Gửi mục đã chọn qua email") -->
+![danh sách chứng từ của ExmentSales (các nút trạng thái, ô đánh dấu, nút "Gửi mục đã chọn qua email")](../img/sales_documents/vi_05_sales_list.png)
 
 ## Cài đặt cho quản trị viên
 - **Gửi email**: bảo đảm Exment gửi được email ([Thiết lập gửi email](/vi/mailsend_setting)).

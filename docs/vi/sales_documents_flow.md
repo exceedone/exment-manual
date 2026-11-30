@@ -34,7 +34,7 @@ Các dòng được sao chép gồm mặt hàng, mã hàng, tên hàng, số lư
 4. Chứng từ mới (đơn hàng) được tạo và trang của nó mở ra.
 5. Kiểm tra, và sửa bằng [Chỉnh sửa] nếu cần.
 
-<!-- Ảnh màn hình: trang dữ liệu của một báo giá với các nút "Tạo đơn đặt hàng" và "Tạo hóa đơn" ở góc trên bên phải -->
+![trang dữ liệu của một báo giá với các nút "Tạo đơn đặt hàng" và "Tạo hóa đơn" ở góc trên bên phải](../img/sales_documents/vi_06_quote_copy.png)
 
 - Số chứng từ (Q-202612-0001...), tạm tính, thuế và tổng được Exment điền khi lưu chứng từ mới.
 - Các ngày (ngày đặt hàng, ngày giao hàng, ngày hóa đơn...) không được sao chép. Hãy mở chứng từ mới và nhập. <!-- Cần xác nhận: chứng từ sao chép có được lưu khi ngày bắt buộc còn trống không; khi đó năm tháng trong số chứng từ là ngày sao chép -->
@@ -72,8 +72,8 @@ Chọn một số phiếu giao hàng của cùng một khách hàng và gộp v�
 3. Nhấn "Gộp các phiếu giao hàng đã chọn vào một hóa đơn".
 4. Hóa đơn được lưu dưới dạng bản nháp và mở trong màn hình soạn. Kiểm tra, nếu sửa thì lưu, rồi phát hành.
 
-<!-- Ảnh màn hình: danh sách phiếu giao hàng của ExmentSales, đã đánh dấu các phiếu và nút "Gộp các phiếu giao hàng đã chọn vào một hóa đơn" -->
-<!-- Ảnh màn hình: các dòng của hóa đơn đã gộp (dòng "Giao ngày 2026/12/05 (D-202612-0003)" và các dòng của phiếu đó bên dưới) -->
+![danh sách phiếu giao hàng của ExmentSales, đã đánh dấu các phiếu và nút "Gộp các phiếu giao hàng đã chọn vào một hóa đơn"](../img/sales_documents/vi_07_delivery_merge.png)
+![các dòng của hóa đơn đã gộp (dòng "Giao ngày 2026/12/05 (D-202612-0003)" và các dòng của phiếu đó bên dưới)](../img/sales_documents/vi_08_merged_lines.png)
 
 Hóa đơn được tạo:
 
@@ -116,7 +116,7 @@ Khi "Tự động tạo hóa đơn" tắt, vẫn soạn được lịch nhưng k
 3. Trong "Chi tiết tự động tạo hóa đơn", nhập các dòng của mỗi tháng (tên hàng, số lượng, đơn giá, thuế suất...).
 4. Lưu.
 
-<!-- Ảnh màn hình: biểu mẫu "Tự động tạo hóa đơn" (tên lịch, khách hàng, ngày bắt đầu, ngày lập hóa đơn, mấy tháng một lần, hạn thanh toán, và các dòng bên dưới) -->
+![biểu mẫu "Tự động tạo hóa đơn" (tên lịch, khách hàng, ngày bắt đầu, ngày lập hóa đơn, mấy tháng một lần, hạn thanh toán, và các dòng bên dưới)](../img/sales_documents/vi_09_schedule_edit.png)
 
 | Mục | Nội dung |
 |---|---|
@@ -151,7 +151,7 @@ Sau đó, "Ngày lập hóa đơn kế tiếp" của lịch chuyển sang lần 
 
 Người tạo lịch được báo trong thông báo (chuông) ở phía trên: "Đã tạo hóa đơn tự động: (tên lịch)". Mở hóa đơn từ liên kết, kiểm tra, phát hành rồi [gửi qua email](/vi/sales_documents_send).
 
-<!-- Ảnh màn hình: thông báo ở phía trên màn hình với "Đã tạo hóa đơn tự động: …" -->
+![thông báo ở phía trên màn hình với "Đã tạo hóa đơn tự động: …"](../img/sales_documents/vi_10_notice.png)
 
 ### Ngày lập hóa đơn đầu tiên
 - Khi "Ngày lập hóa đơn kế tiếp" còn trống, lần đầu là ngày lập hóa đơn trong tháng của ngày bắt đầu. Nếu ngày đó trước ngày bắt đầu thì lần đầu là ngày lập hóa đơn của tháng sau.  

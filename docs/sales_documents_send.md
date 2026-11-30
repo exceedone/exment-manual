@@ -29,8 +29,8 @@ Note: Only documents **issued** from the "Documents" button can be sent. A docum
 
 4. Press [Send]. "Sent to (address)." shows.
 
-<!-- Screenshot: the "Documents" button of a data page opened, with "Issue and keep as an attachment" and "Send by mail" -->
-<!-- Screenshot: the "Send documents by mail" page (the box of an issued document, the fields, and the table of sendings below) -->
+![the "Documents" button of a data page opened, with "Issue and keep as an attachment" and "Send by mail"](ja/img/sales_documents/01_document_buttons.png)
+![the "Send documents by mail" page (the box of an issued document, the fields, and the table of sendings below)](ja/img/sales_documents/02_send_by_mail.png)
 
 - Only people who may change the record can send (the same people who can issue).
 - One [Send] mails one receiver and the CC. To send to someone else, send again. Each sending has its own link.
@@ -58,7 +58,7 @@ You can change the mail in the [mail template](/mail) "Sending a document". The 
 - Whether the mail is HTML or text follows the mail format in [System Setting](/system_setting).
 - The link works as a key, so the body of the mail is not kept in the mail send log.
 
-<!-- Screenshot: the mail the receiver gets ("You have received an invoice from...", the "Open the invoice" button, the summary table) -->
+![the mail the receiver gets ("You have received an invoice from...", the "Open the invoice" button, the summary table)](ja/img/sales_documents/03_mail_log.png)
 
 ## The receiving page (what the receiver sees)
 When the receiver presses the button in the mail, the receiving page opens. Its URL looks like `https://<Exment URL>/receive/<key>`. No sign-in is needed.
@@ -68,7 +68,9 @@ When the receiver presses the button in the mail, the receiving page opens. Its 
 - "This link can be used until (date)." shows.
 - Below, the document (A4) is shown as it is.
 
-<!-- Screenshot: the receiving page (summary table, download button, the date, the A4 document below) -->
+![the receiving page (summary table, download button, the date, the A4 document below)](ja/img/sales_documents/04_receive_page.png)
+
+Note: in the screenshot the frame of the A4 document at the bottom is white (the tool that took it does not draw a PDF inside a page). The real page shows the document.
 
 A link that has expired or was stopped shows "This link cannot be used" and "The link has expired or was stopped. Please ask the sender." Nothing of the document is shown.
 
@@ -113,7 +115,7 @@ Everything above is in Exment itself. With the official plugin "Exment Plugin Sa
   - Up to 100 can be chosen at once.
 - **The state in the list**: the list can be narrowed to Draft, Issued, Sent, Opened and Paid. A document whose last sending was opened or downloaded is "Opened".
 
-<!-- Screenshot: the list of documents in ExmentSales (the state buttons, the checkboxes, "Send the chosen by mail") -->
+![the list of documents in ExmentSales (the state buttons, the checkboxes, "Send the chosen by mail")](ja/img/sales_documents/05_sales_list.png)
 
 ## Settings for administrators
 - **Sending mail**: make sure Exment can send mail ([Mail send setting](/mailsend_setting)).
