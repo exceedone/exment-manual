@@ -47,6 +47,7 @@
   * [データ](/ja/data)
   * [データ一覧](/ja/data_grid)
   * [データ一覧の操作ツール](/ja/data_grid_tools)
+  * [スマホ・タブレットの画面](/ja/mobile)
   * [データ詳細](/ja/data_details)  
   * [データ登録](/ja/data_form)
   * [削除済データ](/ja/deleted_data)

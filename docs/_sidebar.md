@@ -47,6 +47,7 @@
   * [Data](/data)
   * [List of data](/data_grid)
   * [Data list tools](/data_grid_tools)
+  * [Phones and tablets](/mobile)
   * [Data details](/data_details)
   * [Data registration](/data_form)
   * [Deleted data](/deleted_data)

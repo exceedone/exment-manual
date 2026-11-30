@@ -20,6 +20,7 @@ Màn hình được chia thành "Tính năng của Exment" ở trên và "Plugin
 | Chia sẻ tệp | Workspace, thư mục, quản lý phiên bản, liên kết chia sẻ, v.v. Chuyển sang không sử dụng thì tệp cũng không bị xóa. (Chỉ hiện ở các phiên bản có chia sẻ tệp) |
 | Studio | Danh sách màn hình, tạo màn hình và ứng dụng điện thoại (/app). Người dùng được là người thiết lập được bảng. |
 | Bảo trì dữ liệu | Sắp xếp dữ liệu của bảng cùng lúc (hiện tại là xóa hàng loạt tệp đính kèm). Người dùng được là người thiết lập được bảng. (từ v7.3.0 trở đi) [Bảo trì dữ liệu](/vi/data_maintenance) |
+| Màn hình điện thoại và máy tính bảng | Với thiết kế màn hình "Hiện đại", màn hình hẹp hơn 768px (điện thoại, máy tính bảng dựng đứng) dễ dùng hơn, danh sách hiển thị dạng thẻ. (từ v7.3.1 trở đi) [Màn hình điện thoại và máy tính bảng](/vi/mobile) |
 
 Với mỗi tính năng, bạn quyết định 3 mục sau.
 
