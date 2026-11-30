@@ -184,7 +184,17 @@ Bên dưới "Nơi áp dụng", màn hình hiện "Lần ghi gần nhất: thờ
 ### Apache ở sau bộ cân bằng tải
 Khi ở sau bộ cân bằng tải, Apache cần thiết lập `mod_remoteip`. Nếu không, Apache chỉ thấy IP của bộ cân bằng tải.
 
-<!-- 確認: có đưa ví dụ thiết lập mod_remoteip (RemoteIPHeader / RemoteIPTrustedProxy) không. Mã nguồn và tệp ngôn ngữ chỉ nói là cần mod_remoteip -->
+Ví dụ như sau (cách nạp module khác nhau tùy máy chủ; ghi dải địa chỉ IP của bộ cân bằng tải vào `RemoteIPInternalProxy`):
+
+```apache
+LoadModule remoteip_module modules/mod_remoteip.so
+RemoteIPHeader X-Forwarded-For
+# địa chỉ của bộ cân bằng tải (ví dụ: hãy ghi của bạn)
+RemoteIPInternalProxy 10.0.0.0/8
+```
+
+- Với proxy không dùng địa chỉ nội bộ, hãy dùng `RemoteIPTrustedProxy`.
+- Sau khi ghi, hãy nạp lại Apache.
 
 ## Màn hình khi bị chặn
 - Với màn hình và đăng nhập, hiện màn hình 403 giống bộ lọc IP với "Địa chỉ IP không được phép."

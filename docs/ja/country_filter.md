@@ -184,7 +184,17 @@ ADMIN_TRUST_PROXY_IPS=192.0.2.10,192.0.2.11
 ### ロードバランサーの後ろの Apache
 ロードバランサーの後ろでは、Apache に `mod_remoteip` の設定がいります。設定がないと、Apache にはロードバランサーの IP しか見えません。
 
-<!-- 確認: mod_remoteip の設定の例（RemoteIPHeader / RemoteIPTrustedProxy）を載せるか。コードと言語ファイルには「mod_remoteip が要る」とだけある -->
+たとえば、次のように書きます（モジュールの読みこみの書き方は、サーバーによって違います。`RemoteIPInternalProxy` には、ロードバランサーの IP アドレスの範囲を書きます）。
+
+```apache
+LoadModule remoteip_module modules/mod_remoteip.so
+RemoteIPHeader X-Forwarded-For
+# ロードバランサーのアドレス（例です。自分のものを書きます）
+RemoteIPInternalProxy 10.0.0.0/8
+```
+
+- インターネットのロードバランサーなど、内向きでないアドレスのときは `RemoteIPTrustedProxy` を使います。
+- 書いたあとは、Apache を読みこみなおします。
 
 ## 止めたときの画面
 - 画面とログインでは、IP フィルターと同じ 403 の画面に「許可されていないIPアドレスです。」と出ます。

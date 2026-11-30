@@ -184,7 +184,17 @@ Under "Applied in", the page shows "Last written: date (... lines)" and the resu
 ### Apache behind a load balancer
 Behind a load balancer, Apache needs `mod_remoteip`. Without it, Apache sees only the IP of the load balancer.
 
-<!-- 確認: whether to show an example of mod_remoteip (RemoteIPHeader / RemoteIPTrustedProxy). The code and the language files only say that mod_remoteip is needed -->
+For example (how a module is loaded differs by server; write the address range of your load balancer in `RemoteIPInternalProxy`):
+
+```apache
+LoadModule remoteip_module modules/mod_remoteip.so
+RemoteIPHeader X-Forwarded-For
+# the addresses of the load balancer (an example: write yours)
+RemoteIPInternalProxy 10.0.0.0/8
+```
+
+- For a proxy that is not on an internal address, use `RemoteIPTrustedProxy` instead.
+- Reload Apache after writing it.
 
 ## The page shown when stopped
 - For the pages and the login, the same 403 page as the IP filter shows "Unauthorized IP address."
