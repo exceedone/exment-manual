@@ -25,7 +25,7 @@ Trang này dành cho quản trị viên hệ thống cài đặt đồng bộ d�
 1. Đăng nhập bằng quản trị viên hệ thống.
 2. Mở "Cài đặt: Hệ thống" > "Đồng bộ dữ liệu" (URL là `/sync`).
 
-<!-- Ảnh màn hình: màn hình đồng bộ dữ liệu (danh sách có một kết nối và hai ánh xạ) -->
+![màn hình đồng bộ dữ liệu (danh sách có một kết nối và hai ánh xạ)](../img/data_sync/vi_01_list.png)
 
 Phía trên màn hình có nút cho từng connector dùng được (ví dụ [+ Misoca]). Nếu không có nút và hiện "Không có connector.", hãy cài plugin connector.
 
@@ -62,7 +62,7 @@ Với connector dùng OAuth 2.0 (Misoca, freee...), bạn kết nối từ màn 
 5. Màn hình chuyển sang dịch vụ kia. Đăng nhập và cho phép ứng dụng.
 6. Quay lại Exment, hiện "Đã kết nối.". Màn hình kết nối hiện "Đã kết nối: … (phạm vi: …)".
 
-<!-- Ảnh màn hình: "Kết nối (OAuth)" trên màn hình kết nối (URL gọi lại, thời điểm kết nối, ô chọn phạm vi, nút [Kết nối]) -->
+!["Kết nối (OAuth)" trên màn hình kết nối (URL gọi lại, thời điểm kết nối, ô chọn phạm vi, nút (Kết nối))](../img/data_sync/vi_02_connect_freee.png)
 
 - Token được mã hóa khi lưu, giống bí mật. Không lưu vào phần cài đặt.
 - Hãy cho phép trong vòng 10 phút sau khi nhấn [Kết nối], và làm đến cuối trên cùng một trình duyệt.
@@ -84,7 +84,7 @@ Với connector dùng OAuth 2.0 (Misoca, freee...), bạn kết nối từ màn 
 | Khi bị xóa ở dịch vụ | "Chỉ đánh dấu (giữ dữ liệu trong Exment)", "Xóa cả dữ liệu trong Exment (vào thùng rác)". Với "Mỗi ngày một lần tìm mục đã xóa", mỗi ngày tìm một lần các mục đã bị xóa ở dịch vụ |
 | Khác | "Giữ thời gian tạo và cập nhật như dịch vụ", "Đồng bộ tự động theo lịch" |
 
-<!-- Ảnh màn hình: màn hình ánh xạ (đơn vị, bảng, ánh xạ trường, khoảng thời gian, quy tắc) -->
+![màn hình ánh xạ (đơn vị, bảng, ánh xạ trường, khoảng thời gian, quy tắc)](../img/data_sync/vi_04_mapping_invoices.png)
 
 - Giá trị không đọc được (người dùng không có trong Exment, ngày không hợp lệ...) được để trống và ghi lại trong lần chạy.
 - Nếu mục của dịch vụ có tệp đính kèm, chúng được lưu làm tệp đính kèm của bản ghi. Tệp cùng tên không thêm hai lần.
@@ -114,7 +114,7 @@ Màn hình chuyển sang trang của lần chạy. Trong khi chạy, tải lại
 | Đã xóa | Đã bị xóa ở dịch vụ nên được đưa vào thùng rác |
 | Lỗi | Không ghi được. "Không nhập được hoặc cần sửa tay" hiện ID ở dịch vụ và lý do |
 
-<!-- Ảnh màn hình: trang của một lần chạy (bảng số và "Không nhập được hoặc cần sửa tay") -->
+![trang của một lần chạy (bảng số và "Không nhập được hoặc cần sửa tay")](../img/data_sync/vi_06_run_invoices.png)
 
 - Lần chạy kết thúc với "Thành công", "Lỗi một phần" hoặc "Thất bại".
 - Mục không ghi được sẽ được đọc lại ở lần chạy sau.
@@ -148,7 +148,7 @@ Ví dụ: trong Exment đã có khách hàng cùng tên với một đối tác 
 4. Nhấn [Lưu]. Hiện "Đã quyết định :count mục. Lần chạy tiếp theo sẽ ghi chúng.".
 5. Nhấn [Đồng bộ ngay] hoặc chờ theo lịch. Các mục đã quyết định được ghi và rời khỏi danh sách.
 
-<!-- Ảnh màn hình: "Chờ xác nhận" trên màn hình ánh xạ (các mục và ô chọn "Quyết định") -->
+!["Chờ xác nhận" trên màn hình ánh xạ (các mục và ô chọn "Quyết định")](../img/data_sync/vi_05_reviews_misoca.png)
 
 - Mục đã quyết định hiện "Đã quyết định" cho đến lần chạy sau.
 - Sau khi quyết định, lần chạy sau đọc lại ánh xạ từ đầu. Mục có giá trị giống lần trước là "Không đổi" và không ghi lại.
@@ -166,8 +166,8 @@ Gửi từng bản ghi Exment sang dịch vụ kia. **Bản ghi chỉ được g
    - Ghi chú màu vàng (lý do không gửi được, điều cần chú ý)
 4. Nếu đúng, nhấn [Gửi]. Màn hình quay lại bản ghi và hiện thông báo như "Đã gửi (đã tạo mới trong dịch vụ).".
 
-<!-- Ảnh màn hình: nút [Gửi] trên trang chi tiết bản ghi, với menu đang mở -->
-<!-- Ảnh màn hình: trang thử ("Tạo mới", bảng tóm tắt, nút [Gửi]) -->
+![nút (Gửi) trên trang chi tiết bản ghi, với menu đang mở](../img/data_sync/vi_07_record_send.png)
+![trang thử ("Tạo mới", bảng tóm tắt, nút (Gửi))](../img/data_sync/vi_08_export_try_misoca.png)
 
 - Nút [Gửi] chỉ hiện khi là "Tạo mới" hoặc "Cập nhật bản ghi trong dịch vụ".
 - Bản ghi đã gửi giữ ID ở dịch vụ. Từ lần thứ hai, bản ghi trong dịch vụ được cập nhật (không tạo lại). Nếu giá trị giống lần gửi trước, không gửi.

@@ -53,7 +53,7 @@ Each plugin has its own page (`/plugins/exment_misoca` for Misoca, `/plugins/exm
 5. On the data sync page, run [Dry run] first, in this order: contacts, items, estimates, invoices, delivery slips. Check the numbers and the errors, then press [Sync now].
 6. To keep importing, check "Sync on the schedule" on the mappings.
 
-<!-- Screenshot: the Misoca plugin page (how to start, callback URL, [Make the import mappings]) -->
+![the Misoca plugin page (how to start, callback URL, (Make the import mappings))](ja/img/data_sync/09_plugin_misoca.png)
 
 ### Send to Misoca
 - The connection must be connected with "Read and write (export too)". With "Read only", the [Send] button is not shown.
@@ -107,7 +107,7 @@ When the deals mapping imports, the state of the invoices sent from Exment follo
 5. To import, first check the numbers with [Dry run], then press [Sync now].
 6. To send, use [Send] on the details page of a customer, an item or an invoice (send the customer first).
 
-<!-- Screenshot: the freee accounting plugin page (how to connect, callback URL, [Make the mappings]) -->
+![the freee accounting plugin page (how to connect, callback URL, (Make the mappings))](ja/img/data_sync/09_plugin_freee.png)
 
 ### Things to know
 - Do not change the company ID after connecting. If records are linked with the previous company, a message says the company ID has changed since you connected, and it cannot be used. Set it back, or make another connection.

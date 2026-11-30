@@ -25,7 +25,7 @@ The data sync has three parts.
 1. Log in as a system administrator.
 2. Open "Settings: System" > "Data sync" (on a site used since an older version, "Admin Setting" > "Data sync"; the URL is `/sync`).
 
-<!-- Screenshot: the data sync page (a list with one connection and two mappings) -->
+![the data sync page (a list with one connection and two mappings)](ja/img/data_sync/01_list.png)
 
 At the top of the page there is a button for each connector you can use (for example [+ Misoca]). If there is no button and "No connector is available." is shown, install a connector plugin.
 
@@ -62,7 +62,7 @@ For connectors that use OAuth 2.0 (Misoca, freee accounting, and others), you co
 5. You are taken to the screen of the service. Log in there and allow the app.
 6. You come back to Exment and "Connected." is shown. The connection page shows "Connected: … (scopes: …)".
 
-<!-- Screenshot: "Connect (OAuth)" on the connection page (callback URL, connected time, scope check boxes, [Connect] button) -->
+!["Connect (OAuth)" on the connection page (callback URL, connected time, scope check boxes, (Connect) button)](ja/img/data_sync/02_connect_freee.png)
 
 - The tokens are kept encrypted, like the secrets. They are not put in the settings.
 - Allow the app within 10 minutes after pressing [Connect], and finish in the same browser.
@@ -84,7 +84,7 @@ For connectors that use OAuth 2.0 (Misoca, freee accounting, and others), you co
 | Deleted in the service | "Mark only (keep the data in Exment)", "Delete the data in Exment too (to the trash)". With "Look for deleted items once a day", items deleted in the service are looked for once a day |
 | Other | "Keep the created and updated times of the service", "Sync on the schedule" |
 
-<!-- Screenshot: the mapping page (unit, table, field mapping, interval, rules) -->
+![the mapping page (unit, table, field mapping, interval, rules)](ja/img/data_sync/04_mapping_invoices.png)
 
 - A value that cannot be read (a user not in Exment, a date that is not a date) is left empty, and this is written in the run.
 - If an item of the service has attachments, they are kept as attachments of the record. A file of the same name is not added twice.
@@ -114,7 +114,7 @@ You are taken to the page of the run. While it runs, reload the page to see how 
 | Deleted | Gone from the service, so moved to the trash |
 | Errors | Could not be written. "Not imported or to fix by hand" shows the ID in the service and the reason |
 
-<!-- Screenshot: the page of a run (the table of numbers and "Not imported or to fix by hand") -->
+![the page of a run (the table of numbers and "Not imported or to fix by hand")](ja/img/data_sync/06_run_invoices.png)
 
 - A run ends as "Succeeded", "Partly failed" or "Failed".
 - An item that could not be written is read again by the next run.
@@ -148,7 +148,7 @@ Example: a customer with the same name as a contact of the service is already in
 4. Press [Save]. ":count decided. The next run writes them." is shown.
 5. Press [Sync now], or wait for the schedule. The items decided are written and leave the list.
 
-<!-- Screenshot: "Waiting for review" on the mapping page (items and the "Decision" select) -->
+!["Waiting for review" on the mapping page (items and the "Decision" select)](ja/img/data_sync/05_reviews_misoca.png)
 
 - An item decided shows "Decided" until the next run.
 - After a decision, the next run reads the mapping again from the start. Items with the same values as before are "Unchanged" and not written again.
@@ -166,8 +166,8 @@ Send Exment records to the other service, one at a time. **A record is sent only
    - Yellow notes (why it cannot be sent, things to be careful about)
 4. If it is right, press [Send]. You go back to the record, and a message such as "Sent (created in the service)." is shown.
 
-<!-- Screenshot: the [Send] button on the record details page, with its menu open -->
-<!-- Screenshot: the trial page ("Creates a new one", the summary table, the [Send] button) -->
+![the (Send) button on the record details page, with its menu open](ja/img/data_sync/07_record_send.png)
+![the trial page ("Creates a new one", the summary table, the (Send) button)](ja/img/data_sync/08_export_try_misoca.png)
 
 - The [Send] button is shown only for "Creates a new one" and "Updates the one in the service".
 - A record sent keeps its ID in the service. From the second time, the one in the service is updated (not made again). If the values are the same as last sent, nothing is sent.

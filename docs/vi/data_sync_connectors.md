@@ -55,7 +55,7 @@ Mỗi plugin có trang riêng (Misoca: `/plugins/exment_misoca`, freee: `/plugin
 5. Trên màn hình đồng bộ dữ liệu, chạy [Chạy thử] trước, theo thứ tự: đối tác, mặt hàng, báo giá, hóa đơn, phiếu giao hàng. Kiểm tra số lượng và lỗi rồi nhấn [Đồng bộ ngay].
 6. Để tiếp tục nhập định kỳ, đánh dấu "Đồng bộ tự động theo lịch" ở các ánh xạ.
 
-<!-- Ảnh màn hình: trang plugin Misoca (cách bắt đầu, URL gọi lại, [Make the import mappings]) -->
+![trang plugin Misoca (cách bắt đầu, URL gọi lại, (Make the import mappings))](../img/data_sync/vi_09_plugin_misoca.png)
 
 ### Gửi sang Misoca
 - Kết nối phải được kết nối với "Read and write (export too)". Với "Read only", nút [Gửi] không hiện.
@@ -109,7 +109,7 @@ Khi ánh xạ giao dịch được nhập, trạng thái của các hóa đơn g
 5. Để nhập, trước tiên xem số lượng bằng [Chạy thử], rồi nhấn [Đồng bộ ngay].
 6. Để gửi, dùng [Gửi] trên trang chi tiết của khách hàng, mặt hàng hoặc hóa đơn (gửi khách hàng trước).
 
-<!-- Ảnh màn hình: trang plugin freee (cách kết nối, URL gọi lại, [Make the mappings]) -->
+![trang plugin freee (cách kết nối, URL gọi lại, (Make the mappings))](../img/data_sync/vi_09_plugin_freee.png)
 
 ### Cần biết
 - Đừng đổi ID công ty sau khi đã kết nối. Nếu đã có bản ghi liên kết với công ty trước, sẽ có thông báo ID công ty khác với lúc kết nối và không dùng được. Hãy đặt lại như cũ hoặc tạo kết nối khác.
