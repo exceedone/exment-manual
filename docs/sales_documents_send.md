@@ -119,7 +119,7 @@ Everything above is in Exment itself. With the official plugin "Exment Plugin Sa
 
 ## Settings for administrators
 - **Sending mail**: make sure Exment can send mail ([Mail send setting](/mailsend_setting)).
-- **Document layouts and issuer**: to issue documents, a document layout must be active and the issuer (company name and so on) registered. <!-- Check: the name of the manual page for document layouts and the issuer (none yet) -->
+- **Document layouts and issuer**: to issue documents, a document layout must be active and the issuer (company name and so on) registered. See [Document layouts](/document_layout) and [Issuers](/document_issuer).
 - **URL of the receiving page**: the receiving page is at `/receive/`, outside the admin pages (`/admin`). Receivers open it from the internet, so do not block this URL in the web server, reverse proxy or WAF. Exment's IP address restriction of the screens does not apply to this page.
 - The `receive` part can be changed with `EXMENT_DOCUMENT_RECEIVE_PATH` in `.env`.
 - The receiving page is returned so that search engines do not list it.
