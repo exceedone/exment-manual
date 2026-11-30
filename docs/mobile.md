@@ -43,7 +43,8 @@ The data lists and the tables of the dashboard show one "card" for each row. You
 - Tables of the dashboard that load later, and tables after you move to another page, also become cards.
 - For columns you can edit in place, the pen button is always shown, big enough for a finger.
 
-<!-- Check: the cards are for "data lists" and "dashboard tables". Check on a real device whether the lists of the settings pages (such as the list of users, the same kind of table) also become cards -->
+- The lists of the settings pages (tables, role groups, plugins, login settings and others) become cards in the same way.
+- The menu that opens with a long press (right click) on a cell (filter, copy, delete and others) is shown at the bottom of the screen.
 
 <!-- Screenshot: a data list on a phone (375px wide) as cards: column names and values, the check box and the row's buttons on top -->
 <!-- Screenshot: the dashboard on a phone (375px wide), with a table box shown as cards -->
@@ -77,7 +78,7 @@ Forms, such as adding and editing data, are in one column.
 - The margins at the left and right are smaller, so the fields are wider.
 - The buttons at the bottom of the form, such as [Save], stay at the bottom of the screen while you scroll.
 
-<!-- Check: the buttons that stay at the bottom use CSS :has(). Do they fail on some older browsers? -->
+Note: on older browsers (Safari 15.3 or earlier, Firefox 120 or earlier), [Save] and the other buttons do not stay at the bottom; they are shown at the end of the form. They work the same.
 
 <!-- Screenshot: editing data on a phone (375px wide): one column, the names above the fields, [Save] at the bottom -->
 
@@ -94,11 +95,9 @@ The left menu opens over the page. It no longer pushes the page aside.
 
 ## The top of the screen (header)
 - The header is one line (about 56px high).
-- The site logo is not shown in the header.
+- The site logo is not shown in the header or in the opened menu.
 - The search field fills the free space of the header.
 - A long page title wraps.
-
-<!-- Check: the logo is hidden in the header. Check on a real device whether it is shown in the menu -->
 
 <!-- Screenshot: the header on a phone (375px wide): the menu button and the search field -->
 

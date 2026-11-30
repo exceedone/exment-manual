@@ -43,7 +43,8 @@ Danh sách dữ liệu và bảng của bảng điều khiển hiển thị mỗ
 - Bảng của bảng điều khiển được tải sau, và bảng sau khi chuyển sang trang khác, cũng thành dạng thẻ.
 - Với cột sửa trực tiếp được, nút bút chì luôn hiện, đủ lớn để chạm bằng ngón tay.
 
-<!-- Cần xác nhận: dạng thẻ áp dụng cho "danh sách dữ liệu" và "bảng của bảng điều khiển". Kiểm tra trên thiết bị thật xem danh sách của các màn hình cài đặt (như danh sách người dùng, cùng kiểu bảng) có thành dạng thẻ không -->
+- Danh sách của các màn hình cài đặt (bảng, nhóm vai trò, plugin, cài đặt đăng nhập...) cũng thành dạng thẻ như vậy.
+- Menu mở ra khi nhấn giữ (nhấp chuột phải) vào một ô (lọc, sao chép, xóa...) hiện ở phía dưới màn hình.
 
 <!-- Ảnh màn hình: danh sách dữ liệu trên điện thoại (rộng 375px) dạng thẻ: tên cột và giá trị, ô chọn và các nút của dòng ở trên -->
 <!-- Ảnh màn hình: bảng điều khiển trên điện thoại (rộng 375px), hộp bảng hiển thị dạng thẻ -->
@@ -77,7 +78,7 @@ Các màn hình nhập như đăng ký và sửa dữ liệu hiển thị thành
 - Lề trái và phải nhỏ lại, ô nhập rộng hơn.
 - Các nút ở cuối biểu mẫu như [Lưu] luôn nằm ở đáy màn hình khi bạn cuộn.
 
-<!-- Cần xác nhận: các nút nằm ở đáy dùng CSS :has(). Có trình duyệt cũ nào không hoạt động không? -->
+Lưu ý: trên trình duyệt cũ (Safari 15.3 trở về trước, Firefox 120 trở về trước), [Lưu] và các nút khác không nằm cố định ở đáy mà hiện ở cuối biểu mẫu. Vẫn dùng được như bình thường.
 
 <!-- Ảnh màn hình: sửa dữ liệu trên điện thoại (rộng 375px): một cột, tên mục ở trên ô nhập, [Lưu] ở đáy -->
 
@@ -94,11 +95,9 @@ Menu bên trái mở đè lên trang. Menu không còn đẩy trang sang bên.
 
 ## Phần trên của màn hình (header)
 - Header nằm trên một dòng (cao khoảng 56px).
-- Logo của trang không hiện trong header.
+- Logo của trang không hiện trong header, cũng không hiện trong menu khi mở.
 - Ô tìm kiếm trải rộng ra phần trống của header.
 - Tên trang dài sẽ xuống dòng.
-
-<!-- Cần xác nhận: logo bị ẩn trong header. Kiểm tra trên thiết bị thật xem logo có hiện trong menu không -->
 
 <!-- Ảnh màn hình: header trên điện thoại (rộng 375px): nút menu và ô tìm kiếm -->
 
