@@ -4,7 +4,7 @@ This page is for people who write the documents, and for system administrators w
 
 Note: This feature is available in Exment v7.3.1 or later.  
 Note: Turn on "Sales (CRM / SFA)" in [Feature Management](/feature). For the monthly invoices, also turn on "Invoice schedules".  
-Note: What this page marks "ExmentSales" needs the official plugin "Exment Plugin Sales" (ExmentSales). The rest is in Exment itself. <!-- Check: the version ExmentSales is published with, and the Exment version it needs (its README says 7.3.2 or later) -->
+Note: What this page marks "ExmentSales" needs the official plugin "Exment Plugin Sales" (ExmentSales). The rest is in Exment itself.
 
 | What | Where |
 |---|---|
@@ -42,7 +42,7 @@ The lines are copied with their item, item code, item name, quantity, unit, unit
 - After the copy, the two documents are separate data. Changing one does not change the other.
 - The button labels show in the user's language ("受注にする" in Japanese, "Make an order" in English...). A label the site changed stays as the site wrote it.
 - What is copied, and the buttons, can be changed in [Data copy settings](/copy). The lines are copied by the copies named "Copy the lines", used by the copies of the documents.
-- A site that used "Sales (CRM / SFA)" on v7.3.0 gets these copies once when it is updated to v7.3.1. A copy the site removed is not put back. <!-- Check: when a site updated from 7.3.0 gets the copies and the "Invoice schedules" tables (is there a migration for the update?) -->
+- A site that used "Sales (CRM / SFA)" on v7.3.0 gets these copies once when it is updated to v7.3.1. A copy the site removed is not put back.
 
 ### Copy with ExmentSales
 The ExmentSales editor shows "Make an order", "Make a delivery note", "Make an invoice" and "Make a receipt" at the top. Pressing one makes the next document and opens it in the editor ("Copied. Check it and save it.").  

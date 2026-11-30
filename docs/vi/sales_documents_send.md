@@ -102,7 +102,7 @@ Dừng liên kết khi gửi nhầm, hoặc khi đã gửi lại bản mới.
 Liên kết đã dừng không bật lại được. Muốn gửi lại thì gửi lần mới.
 
 ## Gửi từ plugin chứng từ (ExmentSales)
-Các phần trên là tính năng của chính Exment. Khi cài plugin chính thức "Exment Plugin Sales" (ExmentSales), bạn còn có thể: <!-- Cần xác nhận: phiên bản phát hành ExmentSales, phiên bản Exment cần có (README ghi 7.3.2 trở lên), và cách đưa lên trang plugin chính thức -->
+Các phần trên là tính năng của chính Exment. Khi cài plugin chính thức "Exment Plugin Sales" (ExmentSales), bạn còn có thể:
 
 - **Gửi từ màn hình soạn**: "Gửi qua email" ở phía trên màn hình soạn mở trang "Gửi chứng từ qua email" ở trên.
 - **Gửi nhiều cùng lúc từ danh sách**: đánh dấu các chứng từ trong danh sách và nhấn "Gửi mục đã chọn qua email".
