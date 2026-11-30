@@ -135,6 +135,7 @@ These mail templates are used. They are made the first time they are needed. You
 |---|---|
 | Review of permissions | A review starts (to the reviewers) |
 | Review of permissions: due soon | Before the due date (to the reviewers who still have users not decided) |
+
 - The people of an organization with no reviewer go to the system administrators (the system administrators of the system setting and the people with the "System" permission by a role group).
 - Each template is made once, in the language of the time it is made, and the same text goes to everybody.
 

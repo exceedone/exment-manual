@@ -135,6 +135,7 @@ Các mẫu thông báo sau được dùng. Chúng được tạo vào lần đ�
 |---|---|
 | Yêu cầu rà soát quyền | Khi bắt đầu đợt rà soát (gửi người rà soát) |
 | Rà soát quyền: sắp đến hạn | Trước hạn (gửi người rà soát còn người dùng chưa quyết định) |
+
 - Người thuộc tổ chức không có người rà soát sẽ được gửi cho quản trị viên hệ thống (quản trị viên hệ thống trong thiết lập hệ thống và những người có quyền "Hệ thống" qua nhóm vai trò).
 - Mỗi mẫu chỉ được tạo một lần, bằng ngôn ngữ lúc tạo, và cùng một nội dung được gửi cho mọi người.
 
