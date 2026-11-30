@@ -104,6 +104,8 @@ The lower part of the page lists the latest 300 alerts, newest first. The column
 
 The alerts kept are deleted by the log retention of "Log Management", oldest first. The kind is "Alerts of the logs". They are kept 365 days at first. Change the days with "Alerts of the logs: days kept" in the settings of Log Management.
 
+!["Alerts of the logs: days kept" in log management (Japanese screen)](ja/img/log_watch/l10_alert_retention.png)
+
 ### Scheduled job
 | Job | Command | When |
 |---|---|---|

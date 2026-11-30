@@ -104,6 +104,8 @@ Phần dưới của màn hình hiện 300 cảnh báo mới nhất, mới nhấ
 
 Lịch sử cảnh báo được xóa theo thời hạn lưu nhật ký của "Quản lý log", cũ nhất trước. Loại là "Cảnh báo nhật ký". Ban đầu được lưu 365 ngày. Đổi số ngày bằng "Cảnh báo nhật ký: số ngày lưu" trong thiết lập của Quản lý log.
 
+!["Cảnh báo nhật ký: số ngày lưu" trong quản lý nhật ký (màn hình tiếng Nhật)](../ja/img/log_watch/l10_alert_retention.png)
+
 ### Tác vụ theo lịch
 | Tác vụ | Lệnh | Thời điểm |
 |---|---|---|
