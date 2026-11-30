@@ -216,7 +216,8 @@ php artisan exment:app-key forget-previous
 ```
 
 - Khi có nhiều máy chủ web, hoặc worker của hàng đợi chạy trên máy chủ khác, hãy làm cho `.env` giống nhau trên mọi máy chủ (cùng `APP_KEY` và `APP_PREVIOUS_KEYS`; [Dự phòng](/vi/redundant)). `rotate`, `forget-previous` và `rollback` nhắc điều này khi kết thúc.
-- Nếu dùng [Meilisearch](/vi/additional_meilisearch), khi đổi `APP_KEY`, Exment bị xem là một Exment khác ([tên chỉ mục Meilisearch](/vi/config)). <!-- 確認: APP_KEY を入れかえたあと、Meilisearch のインデックスをどう使い続けるか（インデックスの持ち主のしるしは APP_KEY から作ったまま。exment:app-key は何もしない） -->
+- Nếu dùng [Meilisearch](/vi/additional_meilisearch), vẫn dùng tiếp được. Dấu chủ sở hữu của chỉ mục được tạo từ `APP_KEY`; dấu tạo bằng khóa trước (`APP_PREVIOUS_KEYS`) được xem là của Exment này và được tạo lại bằng khóa hiện tại (`migrate` cũng làm việc này).
+- Nếu nhật ký lưu địa chỉ IP dưới dạng băm, cùng một địa chỉ IP sẽ cho giá trị khác nhau trước và sau khi đổi khóa (không thể đối chiếu bản ghi trước với bản ghi sau theo IP).
 
 ### Đọc kết quả status
 
@@ -275,7 +276,7 @@ php artisan exment:app-key rollback
 
 - `APP_KEY` quay về khóa đầu tiên của `APP_PREVIOUS_KEYS`. `APP_KEY` hiện tại được đặt đầu tiên trong `APP_PREVIOUS_KEYS`, nên giá trị ghi bằng khóa mới vẫn đọc được.
 - Không dùng được khi `APP_PREVIOUS_KEYS` trống. Khi đó, hãy quay lại thủ công bằng các bản sao `.env` giữ trong `storage/app/exment/app_key/`. Sau `forget-previous`, các bản sao cũng đã bị xóa nên không quay lại được.
-- Sau khi quay lại, hãy khởi động lại worker của hàng đợi... như bước 3. <!-- 確認: rollback のあとの再起動（コマンドは rotate のときだけ案内を出す） -->
+- Sau khi quay lại, hãy khởi động lại worker của hàng đợi... như bước 3.
 
 ### Trang mà PHP không ghi được .env
 Ở trang mà PHP không ghi được `.env`, như một số dịch vụ đám mây, `rotate`, `forget-previous` và `rollback` dừng và không thay đổi gì (".env cannot be written by PHP here ..."). Quản trị viên máy chủ sửa `.env`.

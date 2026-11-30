@@ -216,7 +216,8 @@ php artisan exment:app-key forget-previous
 ```
 
 - With more than one web server, or a queue worker on another server, make `.env` the same on every server (the same `APP_KEY` and `APP_PREVIOUS_KEYS`; [Redundancy](/redundant)). `rotate`, `forget-previous` and `rollback` remind you of this when they end.
-- If you use [Meilisearch](/additional_meilisearch), changing `APP_KEY` makes Exment count as another Exment ([Meilisearch index name](/config)). <!-- 確認: how to keep using the Meilisearch index after APP_KEY is changed (the owner mark of the index is still made from APP_KEY; exment:app-key does nothing about it) -->
+- If you use [Meilisearch](/additional_meilisearch), it keeps working. The owner mark of the index is made from `APP_KEY`; a mark made with a key before (`APP_PREVIOUS_KEYS`) is taken as this Exment's and made again with the key of now (`migrate` does it too).
+- If the logs keep IP addresses as a hash, the same IP address gives a different value before and after the key change (records from before cannot be matched with later ones by IP).
 
 ### Reading status
 
@@ -275,7 +276,7 @@ php artisan exment:app-key rollback
 
 - `APP_KEY` goes back to the first key of `APP_PREVIOUS_KEYS`. The current `APP_KEY` goes first in `APP_PREVIOUS_KEYS`, so values written with the new key are still read.
 - It cannot be used when `APP_PREVIOUS_KEYS` is empty. Then go back by hand, with the copies of `.env` kept in `storage/app/exment/app_key/`. After `forget-previous` the copies are gone too, so you cannot go back.
-- After going back, restart the queue workers and so on, as in step 3. <!-- 確認: the restart after rollback (the command shows the hint only for rotate) -->
+- After going back, restart the queue workers and so on, as in step 3.
 
 ### Sites where PHP cannot write .env
 On sites where PHP cannot write `.env`, such as some cloud services, `rotate`, `forget-previous` and `rollback` stop and change nothing (".env cannot be written by PHP here ..."). The server administrator changes `.env`.

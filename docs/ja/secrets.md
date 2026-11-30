@@ -216,7 +216,8 @@ php artisan exment:app-key forget-previous
 ```
 
 - Web サーバーが何台もあるときや、キューのワーカーを別のサーバーで動かしているときは、どのサーバーの `.env` も同じにします（同じ `APP_KEY` と `APP_PREVIOUS_KEYS`。[冗長化](/ja/redundant)）。`rotate`・`forget-previous`・`rollback` は、終わったときにこのことを知らせます。
-- [Meilisearch](/ja/additional_meilisearch) を使っているときは、`APP_KEY` を変えると、別の Exment とみなされます（[Meilisearchのインデックス名](/ja/config)）。<!-- 確認: APP_KEY を入れかえたあと、Meilisearch のインデックスをどう使い続けるか（インデックスの持ち主のしるしは APP_KEY から作ったまま。exment:app-key は何もしない） -->
+- [Meilisearch](/ja/additional_meilisearch) を使っているときも、そのまま使えます。インデックスの持ち主のしるしは `APP_KEY` から作りますが、前の鍵（`APP_PREVIOUS_KEYS`）で作ったしるしは、この Exment のものとして、今の鍵で作りなおします（`migrate` のときにも作りなおします）。
+- ログの IP アドレスを「ハッシュ」で残しているときは、鍵を変えた前と後で、同じ IP アドレスでも別の値になります（前の記録と並べて、同じ人かどうかは見分けられなくなります）。
 
 ### status の見方
 
@@ -275,7 +276,7 @@ php artisan exment:app-key rollback
 
 - `APP_KEY` を `APP_PREVIOUS_KEYS` の先頭の鍵に戻します。今の `APP_KEY` は `APP_PREVIOUS_KEYS` の先頭に入れるので、新しい鍵で書いた値も読めます。
 - `APP_PREVIOUS_KEYS` が空のときは使えません。そのときは、`storage/app/exment/app_key/` に残した `.env` の写しを見て、手で戻します。`forget-previous` のあとは写しも消えているので、戻せません。
-- 戻したあとも、手順の 3. のように、キューのワーカーなどを再起動します。<!-- 確認: rollback のあとの再起動（コマンドは rotate のときだけ案内を出す） -->
+- 戻したあとも、手順の 3. のように、キューのワーカーなどを再起動します。
 
 ### PHP が .env を書けないサイト
 クラウドのサービスなど、PHP が `.env` を書けないサイトでは、`rotate`・`forget-previous`・`rollback` は何も変えずに止まります（「.env cannot be written by PHP here ...」）。サーバーの管理者が、`.env` を書きかえます。
