@@ -262,6 +262,8 @@ EXMENT_DOCUMENT_FONT_FILE=/var/www/exment/storage/app/fonts/ipaexg.ttf
 
 - Without it, the PDF is made with `cid0jp`: on a computer without a Japanese font, the Japanese text may not show.
 - On Exment SaaS, the host sets it.
+- **Documents in Vietnamese and other languages**: a Japanese font has no accented Vietnamese letters. From Exment v7.3.1, a font can be set for each language. For Vietnamese, write a font with those letters (such as Noto Sans) in `EXMENT_DOCUMENT_FONT_FILE_VI` (other languages: `EXMENT_DOCUMENT_FONT_FILE_EN`, `_ZH_CN`...; a language without its own uses `EXMENT_DOCUMENT_FONT_FILE`). A letter the font has not is logged as a warning.
+- In v7.3.0, a PDF of a Vietnamese document may miss some letters.
 
 ## Numbers and amounts (sales pack)
 While "Document layouts" is on, the tables of the sales pack (quote, order, delivery note, invoice, receipt) get these values when saved:

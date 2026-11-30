@@ -262,6 +262,8 @@ EXMENT_DOCUMENT_FONT_FILE=/var/www/exment/storage/app/fonts/ipaexg.ttf
 
 - Nếu không đặt, PDF được tạo bằng `cid0jp`: trên máy tính không có phông tiếng Nhật, chữ tiếng Nhật có thể không hiện.
 - Với Exment SaaS, nhà cung cấp sẽ đặt.
+- **Chứng từ tiếng Việt và các ngôn ngữ khác**: phông tiếng Nhật không có các chữ tiếng Việt có dấu. Từ Exment v7.3.1, có thể đặt phông cho từng ngôn ngữ. Với tiếng Việt, ghi phông có các chữ có dấu (như Noto Sans) vào `EXMENT_DOCUMENT_FONT_FILE_VI` (ngôn ngữ khác: `EXMENT_DOCUMENT_FONT_FILE_EN`, `_ZH_CN`...; ngôn ngữ không có phông riêng dùng `EXMENT_DOCUMENT_FONT_FILE`). Chữ mà phông không có sẽ được ghi cảnh báo vào log.
+- Ở v7.3.0, PDF của chứng từ tiếng Việt có thể bị thiếu một số chữ.
 
 ## Số và số tiền (gói bán hàng)
 Khi "Bố cục chứng từ" đang bật, các bảng của gói bán hàng (báo giá, đơn hàng, phiếu giao hàng, hóa đơn, biên lai) nhận các giá trị sau khi lưu:
