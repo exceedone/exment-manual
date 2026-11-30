@@ -63,6 +63,7 @@
   * [組織](/ja/organization)
   * [役割グループ・権限設定](/ja/role_group)
   * [外部ポータルサイト向け設定](/ja/multiuser)
+  * [ゲスト（社外の人）](/ja/guest)
  
 * 【7. ワークフロー】
   * [ワークフロー設定](/ja/workflow_setting)
