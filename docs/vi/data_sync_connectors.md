@@ -41,6 +41,7 @@ Mỗi plugin có trang riêng (Misoca: `/plugins/exment_misoca`, freee: `/plugin
 - Số tiền mỗi dòng và tạm tính, thuế, tổng của chứng từ do Exment tính khi lưu. Nếu tổng khác với Misoca, điều này được ghi lại (việc nhập vẫn tiếp tục). Hãy kiểm tra cách làm tròn.
 - PDF của Misoca được giữ làm tệp đính kèm của chứng từ, "Misoca_<số>.pdf". Cùng một PDF không lưu hai lần.
 - Trạng thái hóa đơn lấy từ "đã gửi" và "đã thanh toán" trong Misoca. Nếu trạng thái hiện tại trong Exment cùng nghĩa, trạng thái đó được giữ.
+- Bản ghi đã thay đổi trong Misoca được ghi lại bằng giá trị của Misoca, kể cả khi đã sửa trong Exment. Các dòng của chứng từ cũng được tạo lại như trong Misoca. Hãy sửa trong Misoca, không sửa trong Exment.
 
 ### Cách bắt đầu
 1. Đăng ký ứng dụng trên Misoca. URL gọi lại như sau (cũng hiện trên trang plugin):
@@ -94,8 +95,8 @@ Mỗi plugin có trang riêng (Misoca: `/plugins/exment_misoca`, freee: `/plugin
 
 ### Nhập trạng thái thanh toán
 Khi ánh xạ giao dịch được nhập, trạng thái của các hóa đơn gửi từ Exment theo thanh toán trong freee.
-- Đã thanh toán xong trong freee → hóa đơn thành đã thanh toán (`paid`).
-- Thanh toán một phần → thanh toán một phần (`partially_paid`). <!-- Xác nhận: tên trạng thái hiện trên màn hình (tên hiển thị của "trạng thái" trong bảng hóa đơn của gói bán hàng) -->
+- Đã thanh toán xong trong freee → "Trạng thái" của hóa đơn thành "Đã thanh toán" (`paid`).
+- Thanh toán một phần → "Thanh toán một phần" (`partially_paid`).
 - Giao dịch không gửi từ Exment thì không được nhập (có ghi chú trong lần chạy).
 
 ### Cách bắt đầu

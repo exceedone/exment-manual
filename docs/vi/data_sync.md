@@ -88,7 +88,7 @@ Với connector dùng OAuth 2.0 (Misoca, freee...), bạn kết nối từ màn 
 
 - Giá trị không đọc được (người dùng không có trong Exment, ngày không hợp lệ...) được để trống và ghi lại trong lần chạy.
 - Nếu mục của dịch vụ có tệp đính kèm, chúng được lưu làm tệp đính kèm của bản ghi. Tệp cùng tên không thêm hai lần.
-<!-- Xác nhận: với ánh xạ mà connector tự ghi bản ghi (Misoca, freee), engine không dùng "Khi thay đổi ở cả hai bên" (theo quy tắc của connector). Có ghi rõ không -->
+- Với ánh xạ mà connector tự ghi bản ghi (Misoca, freee...), quy tắc "Khi thay đổi ở cả hai bên" không được dùng. Bản ghi đã thay đổi trong Exment được xử lý theo quy tắc của connector (xem [Connector đồng bộ dữ liệu (Misoca, freee)](/vi/data_sync_connectors)).
 
 ## Chạy thử và đồng bộ
 Mỗi dòng ánh xạ trong danh sách có các nút.
@@ -126,7 +126,7 @@ Màn hình chuyển sang trang của lần chạy. Trong khi chạy, tải lại
 2. Xác nhận "Bật" đã được đánh dấu ở kết nối.
 
 - Đồng bộ theo lịch chạy các ánh xạ đã đến giờ, mỗi 5 phút. Cron của máy chủ (`schedule:run`) phải đang chạy. Màn hình "[Tác vụ theo lịch](/vi/scheduled_jobs)" hiện mục đồng bộ dữ liệu.
-- Mỗi lần chạy được chia thành từng phần 200 mục và chạy trên hàng đợi. Nếu không có worker hàng đợi (`QUEUE_CONNECTION=sync`), lần chạy chạy đến hết bên trong trang hoặc lệnh. <!-- Xác nhận: có khuyên chạy worker hàng đợi không -->
+- Mỗi lần chạy được chia thành từng phần 200 mục và chạy trên hàng đợi. Nếu không có worker hàng đợi (`QUEUE_CONNECTION=sync`), lần chạy chạy đến hết bên trong trang hoặc lệnh. Khi đó, trang mà bạn đã nhấn [Đồng bộ ngay] sẽ phải chờ đến khi chạy xong. Khi có nhiều mục, chúng tôi khuyên nên chạy worker hàng đợi (xem [Thực hiện trễ xử lý thông báo](/vi/additional_queue)).
 - Khi thất bại liên tiếp, thời gian chờ đến lần chạy sau dài hơn (tối đa một ngày). Trở lại bình thường khi chạy thành công.
 - Khi lần chạy kết thúc với "Thất bại" hoặc "Lỗi một phần", quản trị viên hệ thống nhận thông báo (chuông). Với chạy thử, chỉ gửi khi "Thất bại".
 - Cũng có thể chạy bằng lệnh: `php artisan exment:sync` (chạy các ánh xạ đã đến giờ).

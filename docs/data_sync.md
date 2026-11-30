@@ -88,7 +88,7 @@ For connectors that use OAuth 2.0 (Misoca, freee accounting, and others), you co
 
 - A value that cannot be read (a user not in Exment, a date that is not a date) is left empty, and this is written in the run.
 - If an item of the service has attachments, they are kept as attachments of the record. A file of the same name is not added twice.
-<!-- Check: for a mapping whose connector writes the records itself (Misoca, freee accounting), the engine does not use "Changed on both sides" (the connector's own rules apply). Should the page say so? -->
+- For a mapping whose connector writes the records itself (Misoca, freee accounting and so on), "Changed on both sides" is not used. What happens to records changed in Exment follows the rules of the connector (see [Data sync connectors (Misoca, freee)](/data_sync_connectors)).
 
 ## Dry run and sync
 Each mapping row in the list has buttons.
@@ -126,7 +126,7 @@ You are taken to the page of the run. While it runs, reload the page to see how 
 2. Check that "On" is checked on the connection.
 
 - The scheduled sync starts the mappings whose time has come, every 5 minutes. The server's cron (`schedule:run`) must be running. "Data sync: run the mappings whose time has come" is shown on the "[Scheduled Jobs](/scheduled_jobs)" page.
-- A run is split into parts of 200 items and runs on the queue. Without a queue worker (`QUEUE_CONNECTION=sync`), it runs to the end inside the page or the command. <!-- Check: recommend running a queue worker? -->
+- A run is split into parts of 200 items and runs on the queue. Without a queue worker (`QUEUE_CONNECTION=sync`), it runs to the end inside the page or the command. Then the page where you pressed [Sync now] waits until the run ends. When there are many items, we recommend running a queue worker (see [Delayed execution of notification processing](/additional_queue)).
 - When runs fail in a row, the wait until the next run gets longer (one day at most). It goes back after a run succeeds.
 - When a run ends as "Failed" or "Partly failed", the system administrators get a notification (the bell). For a dry run, only "Failed" sends it.
 - You can also run it with a command: `php artisan exment:sync` (starts the mappings whose time has come).

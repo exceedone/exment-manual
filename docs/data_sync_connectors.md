@@ -39,6 +39,7 @@ Each plugin has its own page (`/plugins/exment_misoca` for Misoca, `/plugins/exm
 - The amount of each line and the subtotal, tax and total of a document are computed by Exment when it is saved. If the total differs from Misoca's, this is written in the run (the import goes on). Check how fractions are rounded.
 - The PDF of Misoca is kept as an attachment of the document, "Misoca_<number>.pdf". The same PDF is not kept twice.
 - The state of an invoice comes from "submitted" and "paid" in Misoca. If the current state in Exment means the same, it is kept.
+- A record changed in Misoca is written again with the values of Misoca, even if it was changed in Exment. The lines of a document are also made again as in Misoca. Make changes in Misoca, not in Exment.
 
 ### How to start
 1. Register an application on Misoca. The callback URL is (also shown on the plugin page):
@@ -92,8 +93,8 @@ Each plugin has its own page (`/plugins/exment_misoca` for Misoca, `/plugins/exm
 
 ### Importing the payment state
 When the deals mapping imports, the state of the invoices sent from Exment follows the payments in freee.
-- Settled in freee → the invoice becomes paid (`paid`).
-- Partly paid → partially paid (`partially_paid`). <!-- Check: the names of the states shown on the screen (the display names of "status" of the invoice table of the sales pack) -->
+- Settled in freee → the "Status" of the invoice becomes "Paid" (`paid`).
+- Partly paid → "Partly paid" (`partially_paid`).
 - Deals not sent from Exment are not imported (a note is written in the run).
 
 ### How to start
