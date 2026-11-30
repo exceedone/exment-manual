@@ -77,7 +77,7 @@ The parts you can fill are:
 
 ![New layout (choosing the table)](img/document_layout/d03_layout_new.png)
 
-<!-- Screenshot: New layout (the kind of document and the columns chosen for each part) -->
+![The kind of document and the column of each part](img/document_layout/d03b_layout_new_step2.png)
 
 ### Make the documents of the sales pack at once
 When the site has the tables of "Sales (CRM / SFA)" (quote, order, delivery note, invoice, receipt) and one of them has no layout yet, the list shows the [Make the documents of the sales pack] button.  
