@@ -13,14 +13,13 @@ Chỉ quản trị viên hệ thống mới mở được trang này.
 2. Mở trang "Cài đặt hệ thống" và nhấn nút [Cài đặt hệ thống] ở góc trên bên phải.
 3. Trong danh sách, nhấn "Bên phát hành chứng từ" (URL là `/admin/document_issuer`).
 
-<!-- Xác nhận: mở từ nút [Cài đặt hệ thống] (danh sách ô) ở góc trên bên phải của trang Cài đặt hệ thống có đúng không? Không có trong menu bên trái -->
+Lưu ý: từ Exment v7.3.1, khi bật hiển thị "Menu" trong Quản lý tính năng, menu "Cài đặt: Hệ thống" có các dòng "Bố cục chứng từ" và "Bên phát hành chứng từ".
 
 Trang hiện "Những gì mỗi chứng từ còn thiếu" ở trên và "Bên phát hành chứng từ" ở dưới.
 
 - Hiện chỉ có một đơn vị phát hành (đơn vị phát hành mặc định). Đơn vị lưu đầu tiên là đơn vị mặc định.
 - Mọi bố cục đều dùng đơn vị phát hành mặc định này.
 
-<!-- Xác nhận: hiện chỉ có một đơn vị phát hành (mã "default"). Bố cục có thể ghi mã khác ở "issuer", nhưng không tạo được đơn vị thứ hai trên màn hình. Cách viết này có ổn không? -->
 <!-- Ảnh màn hình: trang Bên phát hành chứng từ ("Những gì mỗi chứng từ còn thiếu" ở trên, các trường nhập ở dưới) -->
 
 ## Những gì mỗi chứng từ còn thiếu
@@ -62,8 +61,6 @@ Khi đủ sẽ hiện "Đã đủ", còn thiếu thì hiện "Còn thiếu: …"
 - Điều kiện thanh toán được dùng cho bảng hóa đơn của "Bán hàng (CRM / SFA)" ([Bán hàng (CRM / SFA)](/vi/feature_sales)). Khi khách hàng có điều kiện riêng, điều kiện đó được dùng trước.
 - Hạn thanh toán do người hoặc plugin nhập không bao giờ bị đổi.
 
-<!-- Xác nhận: điều kiện thanh toán và ngày chốt của khách hàng (sales_customer) được dùng trước điều kiện của đơn vị phát hành (DocumentAutoValues), trong khi trợ giúp trên màn hình ghi "điều kiện theo từng khách hàng sẽ có ở bước sau". Tài liệu nên theo bên nào? -->
-
 ### Logo và con dấu
 | Mục | Nội dung |
 |---|---|
@@ -77,7 +74,6 @@ Khi đủ sẽ hiện "Đã đủ", còn thiếu thì hiện "Còn thiếu: …"
 - Khi đặt ảnh mới hoặc bỏ ảnh rồi lưu, tệp ảnh cũ bị xóa.
 - Con dấu nên là PNG nền trong suốt (mẫu hóa đơn và biên lai đóng con dấu đè lên tên, hơi trong suốt).
 
-<!-- Xác nhận: "con dấu nên là PNG nền trong suốt" là lời khuyên, không phải quy tắc của mã (con dấu đè được vẽ hơi trong suốt bằng opacity). Giữ lại được không? -->
 <!-- Ảnh màn hình: phần "Logo và con dấu" của trang Bên phát hành chứng từ (logo, con dấu, nhóm vai trò được dùng con dấu) -->
 
 ## Bố cục nào dùng đơn vị phát hành nào

@@ -34,7 +34,7 @@ Only system administrators can open the layouts page.
 2. Open the "System Setting" page and press the [System Setting] button at the top right.
 3. In the list, press "Document layouts" (the URL is `/admin/document_layout`).
 
-<!-- Check: is it opened from the [System Setting] button (the tile list) at the top right of the System Setting page? It is not in the left menu -->
+Note: from Exment v7.3.1, with "Menu" shown in Feature Management, "Settings: System" in the menu has the rows "Document layouts" and "Document issuer".
 <!-- Screenshot: the list of the [System Setting] button with "Document layouts" and "Document issuer" -->
 
 The list has these columns.
@@ -239,11 +239,21 @@ To use `embedded`, the server administrator writes the place of the font file (T
 EXMENT_DOCUMENT_FONT_FILE=/path/to/font.ttf
 ```
 
-- Use a Japanese font that may be redistributed (an OFL font, e.g. Noto Sans JP or IPAex Gothic).
+- Use a Japanese font whose license allows embedding it in PDFs (IPAex Gothic, Noto Sans JP...).
 - The font is converted the first time it is used and kept in `storage/app/document_fonts`. Make this folder writable.
 - When the font file is missing or cannot be read, the PDF is made with `cid0jp` even for `embedded` (no error).
 
-<!-- Check: no font file is bundled with Exment (the place is set in .env). Should we name a recommended font and where to put it? -->
+We recommend **IPAex Gothic** (`ipaexg.ttf`). Its license (IPA Font License) lets it be embedded in PDFs.
+
+1. Put the TrueType file of IPAex Gothic (`ipaexg.ttf`) on the server (for example `storage/app/fonts/ipaexg.ttf`). The web server only needs to read it.
+2. Write its place in `.env`:
+
+```
+EXMENT_DOCUMENT_FONT_FILE=/var/www/exment/storage/app/fonts/ipaexg.ttf
+```
+
+- Without it, the PDF is made with `cid0jp`: on a computer without a Japanese font, the Japanese text may not show.
+- On Exment SaaS, the host sets it.
 
 ## Numbers and amounts (sales pack)
 While "Document layouts" is on, the tables of the sales pack (quote, order, delivery note, invoice, receipt) get these values when saved:
@@ -253,7 +263,7 @@ While "Document layouts" is on, the tables of the sales pack (quote, order, deli
 - The amount of a line is quantity × unit price. The subtotal, tax and total come from the lines.
 - A number or a due date entered by a person or a plugin is never changed.
 
-<!-- Check: number_formats is a config value (not in .env). Should the manual say how to set it? -->
+To change the form of the numbers, the server administrator changes `config/exment.php` (not `.env`). If the site has no copy of Exment's config file yet, make `config/exment.php` with `php artisan vendor:publish --provider="Exceedone\Exment\ExmentServiceProvider" --tag=config`, then change `document_layout.number_formats`. If the config is cached, run `php artisan config:cache` afterwards.
 
 ## Limits
 | Item | Limit |

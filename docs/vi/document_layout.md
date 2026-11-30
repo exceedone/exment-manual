@@ -34,7 +34,7 @@ Chỉ quản trị viên hệ thống mới mở được trang bố cục.
 2. Mở trang "Cài đặt hệ thống" và nhấn nút [Cài đặt hệ thống] ở góc trên bên phải.
 3. Trong danh sách, nhấn "Bố cục chứng từ" (URL là `/admin/document_layout`).
 
-<!-- Xác nhận: mở từ nút [Cài đặt hệ thống] (danh sách ô) ở góc trên bên phải của trang Cài đặt hệ thống có đúng không? Không có trong menu bên trái -->
+Lưu ý: từ Exment v7.3.1, khi bật hiển thị "Menu" trong Quản lý tính năng, menu "Cài đặt: Hệ thống" có các dòng "Bố cục chứng từ" và "Bên phát hành chứng từ".
 <!-- Ảnh màn hình: danh sách của nút [Cài đặt hệ thống] có "Bố cục chứng từ" và "Bên phát hành chứng từ" -->
 
 Danh sách có các cột sau.
@@ -239,11 +239,21 @@ Ví dụ báo giá (tên bảng và tên cột chỉ là ví dụ).
 EXMENT_DOCUMENT_FONT_FILE=/path/to/font.ttf
 ```
 
-- Hãy dùng phông tiếng Nhật được phép phân phối lại (phông OFL, ví dụ Noto Sans JP hoặc IPAex Gothic).
+- Hãy dùng phông tiếng Nhật có giấy phép cho phép nhúng vào PDF (IPAex Gothic, Noto Sans JP...).
 - Phông được chuyển đổi trong lần dùng đầu tiên và lưu ở `storage/app/document_fonts`. Hãy cho phép ghi vào thư mục này.
 - Khi không có hoặc không đọc được tệp phông, PDF được tạo bằng `cid0jp` kể cả khi chọn `embedded` (không báo lỗi).
 
-<!-- Xác nhận: Exment không kèm tệp phông (vị trí đặt trong .env). Có nên ghi phông khuyên dùng và nơi đặt không? -->
+Khuyến nghị dùng **IPAex Gothic** (`ipaexg.ttf`). Giấy phép IPA Font cho phép nhúng phông này vào PDF.
+
+1. Đặt tệp TrueType của IPAex Gothic (`ipaexg.ttf`) lên máy chủ (ví dụ `storage/app/fonts/ipaexg.ttf`). Máy chủ web chỉ cần đọc được.
+2. Ghi vị trí đó vào `.env`:
+
+```
+EXMENT_DOCUMENT_FONT_FILE=/var/www/exment/storage/app/fonts/ipaexg.ttf
+```
+
+- Nếu không đặt, PDF được tạo bằng `cid0jp`: trên máy tính không có phông tiếng Nhật, chữ tiếng Nhật có thể không hiện.
+- Với Exment SaaS, nhà cung cấp sẽ đặt.
 
 ## Số và số tiền (gói bán hàng)
 Khi "Bố cục chứng từ" đang bật, các bảng của gói bán hàng (báo giá, đơn hàng, phiếu giao hàng, hóa đơn, biên lai) nhận các giá trị sau khi lưu:
@@ -253,7 +263,7 @@ Khi "Bố cục chứng từ" đang bật, các bảng của gói bán hàng (b�
 - Thành tiền của một dòng là số lượng × đơn giá. Tạm tính, thuế và tổng được tính từ các dòng.
 - Số hoặc hạn thanh toán do người hoặc plugin nhập không bao giờ bị đổi.
 
-<!-- Xác nhận: number_formats là giá trị config (không có trong .env). Có nên ghi cách đặt không? -->
+Để đổi dạng số, quản trị viên máy chủ sửa `config/exment.php` (không đổi được bằng `.env`). Nếu trang chưa có bản sao tệp cấu hình của Exment, tạo `config/exment.php` bằng `php artisan vendor:publish --provider="Exceedone\Exment\ExmentServiceProvider" --tag=config`, rồi sửa `document_layout.number_formats`. Nếu đang dùng bộ nhớ đệm cấu hình, chạy `php artisan config:cache` sau đó.
 
 ## Giới hạn
 | Mục | Giới hạn |

@@ -13,14 +13,13 @@ Only system administrators can open the issuer page.
 2. Open the "System Setting" page and press the [System Setting] button at the top right.
 3. In the list, press "Document issuer" (the URL is `/admin/document_issuer`).
 
-<!-- Check: is it opened from the [System Setting] button (the tile list) at the top right of the System Setting page? It is not in the left menu -->
+Note: from Exment v7.3.1, with "Menu" shown in Feature Management, "Settings: System" in the menu has the rows "Document layouts" and "Document issuer".
 
 The page shows "What each document still needs" at the top and "Document issuer" under it.
 
 - There is one issuer now (the default issuer). The first one saved is the default issuer.
 - Every layout uses this default issuer.
 
-<!-- Check: only one issuer now (code "default"). A layout may name another code in "issuer", but a second one cannot be made on the screen. Is this wording right for the manual? -->
 <!-- Screenshot: the Document issuer page ("What each document still needs" at the top, the fields under it) -->
 
 ## What each document still needs
@@ -62,8 +61,6 @@ It shows "Ready" when all are there, and "Missing: …" otherwise.
 - The payment term is used by the invoice table of "Sales (CRM / SFA)" ([Sales (CRM / SFA)](/feature_sales)). When the customer has its own payment term, that one is used first.
 - A due date entered by a person or a plugin is never changed.
 
-<!-- Check: the payment term and closing day of the customer (sales_customer) come before the term of the issuer (DocumentAutoValues), while the help on the screen says "the terms of each customer come in a later step". Which should the manual follow? -->
-
 ### Logo and seal
 | Item | What it is |
 |---|---|
@@ -77,7 +74,6 @@ It shows "Ready" when all are there, and "Missing: …" otherwise.
 - When you set a new image or remove it and save, the file of the old image is deleted.
 - A PNG with a transparent background is best for the seal (the invoice and receipt presets press the seal over the name, a little transparent).
 
-<!-- Check: "a transparent PNG is best for the seal" is advice, not a rule of the code (an overlapping seal is drawn a little transparent with opacity). OK to keep? -->
 <!-- Screenshot: "Logo and seal" of the Document issuer page (logo, seal, role groups that may use the seal) -->
 
 ## Which layout uses which issuer

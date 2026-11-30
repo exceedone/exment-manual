@@ -34,7 +34,7 @@
 2. 「システム設定」の画面を開き、右上の［システム設定］ボタンを押します。
 3. 出てきた一覧から「帳票のレイアウト」を押します（URL は `/admin/document_layout`）。
 
-<!-- 確認: 「システム設定」の画面の右上の［システム設定］ボタン（一覧のボタン）から開く、で合っているか。左のメニューには出ない -->
+※Exment v7.3.1 からは、機能の管理で「メニュー」を表示にすると、メニューの「設定：システム」に「帳票のレイアウト」と「発行元の設定」の行が出ます。
 <!-- 画面の写真: 「システム設定」の右上のボタンの一覧に「帳票のレイアウト」「発行元の設定」が出ているところ -->
 
 一覧には、次の列が出ます。
@@ -239,11 +239,21 @@
 EXMENT_DOCUMENT_FONT_FILE=/path/to/font.ttf
 ```
 
-- 再配布できる日本語のフォント（OFL のもの。例：Noto Sans JP・IPAex ゴシック）を使ってください。
+- PDF に入れてよい（埋めこみを許す）ライセンスの日本語フォントを使ってください（IPAex ゴシック・Noto Sans JP など）。
 - フォントは、はじめて使うときに作りなおして、`storage/app/document_fonts` に置きます。このフォルダーに書きこめるようにしてください。
 - フォントのファイルがない・読めないときは、`embedded` でも `cid0jp` で作ります（エラーにはなりません）。
 
-<!-- 確認: 本体にフォントのファイルは入っていない（.env で場所を決める）、で合っているか。おすすめのフォントと置き場所を書くか -->
+おすすめは **IPAex ゴシック**（`ipaexg.ttf`）です。IPA フォントライセンスで、PDF に入れることができます。
+
+1. IPAex ゴシックの TrueType のファイル（`ipaexg.ttf`）を、サーバーに置きます（例：`storage/app/fonts/ipaexg.ttf`）。Web サーバーが読めれば十分です。
+2. `.env` に、その場所を書きます。
+
+```
+EXMENT_DOCUMENT_FONT_FILE=/var/www/exment/storage/app/fonts/ipaexg.ttf
+```
+
+- 設定しないときは、`cid0jp` で作ります。PDF を開くパソコンに日本語のフォントがないと、日本語が出ないことがあります。
+- Exment SaaS では、ホストが設定します。
 
 ## 番号と金額（営業のパック）
 「帳票のレイアウト」を使う設定のあいだ、営業のパックのテーブル（見積・受注・納品書・請求書・領収書）は、保存のときに次の値が入ります。
@@ -253,7 +263,7 @@ EXMENT_DOCUMENT_FONT_FILE=/path/to/font.ttf
 - 明細の金額は、数量 × 単価です。小計・消費税・合計は、明細から出します。
 - 人やプラグインが入れた番号・お支払期限は、変えません。
 
-<!-- 確認: number_formats は config の値（.env では変えられない）。マニュアルで設定のしかたを書くか -->
+番号の形を変えるときは、サーバー管理者が `config/exment.php` を変えます（`.env` では変えられません）。Exment の設定ファイルをサイトに出していないときは、`php artisan vendor:publish --provider="Exceedone\Exment\ExmentServiceProvider" --tag=config` で `config/exment.php` を作り、`document_layout.number_formats` を書きかえます。書きかえたあと、設定のキャッシュを使っているときは `php artisan config:cache` を実行します。
 
 ## 上限
 | こと | 上限 |
