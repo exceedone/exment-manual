@@ -44,7 +44,7 @@ Danh sách dữ liệu và bảng của bảng điều khiển hiển thị mỗ
 - Với cột sửa trực tiếp được, nút bút chì luôn hiện, đủ lớn để chạm bằng ngón tay.
 
 - Danh sách của các màn hình cài đặt (bảng, nhóm vai trò, plugin, cài đặt đăng nhập...) cũng thành dạng thẻ như vậy.
-- Menu mở ra khi nhấn giữ (nhấp chuột phải) vào một ô (lọc, sao chép, xóa...) hiện ở phía dưới màn hình.
+- Menu mở ra khi nhấn giữ (nhấp chuột phải) vào một ô (lọc, sao chép, xóa...) hiện ở phía dưới màn hình (một số trình duyệt, như Safari trên iPhone, không mở menu khi nhấn giữ).
 
 <!-- Ảnh màn hình: danh sách dữ liệu trên điện thoại (rộng 375px) dạng thẻ: tên cột và giá trị, ô chọn và các nút của dòng ở trên -->
 <!-- Ảnh màn hình: bảng điều khiển trên điện thoại (rộng 375px), hộp bảng hiển thị dạng thẻ -->

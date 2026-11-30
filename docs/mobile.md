@@ -44,7 +44,7 @@ The data lists and the tables of the dashboard show one "card" for each row. You
 - For columns you can edit in place, the pen button is always shown, big enough for a finger.
 
 - The lists of the settings pages (tables, role groups, plugins, login settings and others) become cards in the same way.
-- The menu that opens with a long press (right click) on a cell (filter, copy, delete and others) is shown at the bottom of the screen.
+- The menu that opens with a long press (right click) on a cell (filter, copy, delete and others) is shown at the bottom of the screen (some browsers, such as Safari on iPhone, do not open it with a long press).
 
 <!-- Screenshot: a data list on a phone (375px wide) as cards: column names and values, the check box and the row's buttons on top -->
 <!-- Screenshot: the dashboard on a phone (375px wide), with a table box shown as cards -->
