@@ -4,11 +4,13 @@ This page is for system administrators who set up the connectors.
 
 Note: The Misoca connector (Exment Plugin Misoca) is available in Exment v7.3.1 or later.  
 Note: The freee accounting connector (Exment Plugin freee) is available in Exment v7.3.1 or later.  
-Note: Before using either, turn on "Data sync" and "[Sales (CRM / SFA)](/feature_sales)" in "[Feature Management](/feature)". <!-- Check: /feature_sales is another page not published yet. Publish in the right order -->  
+Note: Before using either, turn on "Data sync" and "[Sales (CRM / SFA)](/feature_sales)" in "[Feature Management](/feature)".
 Note: Only system administrators can use them.
 
 ## Install
-The connectors are [plugins](/plugin). When the plugin is installed and enabled, the data sync page shows a button to make a connection ([+ Misoca], [+ freee 会計]). <!-- Check: how to install (bundled with Exment, from the marketplace, or by uploading a zip). Add them to the list of official plugins (/plugin_official)? -->
+The connectors are [plugins](/plugin). When the plugin is installed and enabled, the data sync page shows a button to make a connection ([+ Misoca], [+ freee 会計]).
+
+The Misoca and freee connectors are [official plugins](/plugin_official) bundled with Exment (Exment v7.3.1 or later). Install them with [Use (install)] in "Free official plugins (bundled with Exment)" of Feature Management.
 
 Each plugin has its own page (`/plugins/exment_misoca` for Misoca, `/plugins/exment_freee` for freee accounting). The page shows how to start, the callback URL, and a button that makes the mappings in one go.
 
@@ -69,7 +71,7 @@ Each plugin has its own page (`/plugins/exment_misoca` for Misoca, `/plugins/exm
 - "Contacts to check" on the plugin page is for older Exment. From v7.3.1, use "Waiting for review" on the mapping page.
 - If you connected from the plugin page on an older Exment, connect again with [Connect again] on the connection page after upgrading to v7.3.1 or later. Change the callback URL to the one above, too.
 
-<!-- Check: the plugin README says it has not been checked against the real Misoca yet (names of the contact fields, meaning of the document states, rounding). Will that be done before publishing? -->
+<!-- Before publishing: check against the real Misoca (the names of the client fields, the meaning of the states of the documents, rounding), after the dry run; fix this page then -->
 
 ## freee accounting
 ### What goes where

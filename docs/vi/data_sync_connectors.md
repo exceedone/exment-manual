@@ -4,11 +4,13 @@ Trang này dành cho quản trị viên hệ thống cài đặt connector.
 
 ※ Connector Misoca (Exment Plugin Misoca) dùng được từ Exment v7.3.1 trở lên.  
 ※ Connector freee (Exment Plugin freee) dùng được từ Exment v7.3.1 trở lên.  
-※ Trước khi dùng, hãy bật "Đồng bộ dữ liệu" và "[Bán hàng (CRM / SFA)](/vi/feature_sales)" trong "[Quản lý tính năng](/vi/feature)". <!-- Xác nhận: /vi/feature_sales là trang khác chưa công khai. Công khai theo đúng thứ tự -->  
+※ Trước khi dùng, hãy bật "Đồng bộ dữ liệu" và "[Bán hàng (CRM / SFA)](/vi/feature_sales)" trong "[Quản lý tính năng](/vi/feature)".
 ※ Chỉ quản trị viên hệ thống dùng được.
 
 ## Cài đặt
-Connector là [plugin](/vi/plugin). Khi đã cài và bật plugin, màn hình đồng bộ dữ liệu hiện nút tạo kết nối ([+ Misoca], [+ freee 会計]). <!-- Xác nhận: cách cài (kèm theo Exment, từ marketplace, hay tải zip lên). Có thêm vào danh sách plugin chính thức (/vi/plugin_official) không -->
+Connector là [plugin](/vi/plugin). Khi đã cài và bật plugin, màn hình đồng bộ dữ liệu hiện nút tạo kết nối ([+ Misoca], [+ freee 会計]).
+
+Connector Misoca và freee là [plugin chính thức](/vi/plugin_official) đi kèm Exment (Exment v7.3.1 trở lên). Cài bằng nút [Dùng (cài đặt)] ở mục "Plugin chính thức miễn phí (đi kèm Exment)" trong Quản lý tính năng.
 
 Mỗi plugin có trang riêng (Misoca: `/plugins/exment_misoca`, freee: `/plugins/exment_freee`). Trang hiện cách bắt đầu, URL gọi lại và nút tạo các ánh xạ một lần.
 
@@ -71,7 +73,7 @@ Mỗi plugin có trang riêng (Misoca: `/plugins/exment_misoca`, freee: `/plugin
 - Mục "Contacts to check" trên trang plugin dành cho Exment cũ. Từ v7.3.1, hãy dùng "Chờ xác nhận" trên màn hình ánh xạ.
 - Nếu trước đây bạn kết nối từ trang plugin trên Exment cũ, sau khi nâng lên v7.3.1 trở lên hãy kết nối lại bằng [Kết nối lại] trên màn hình kết nối. Đồng thời đổi URL gọi lại thành URL ở trên.
 
-<!-- Xác nhận: README của plugin ghi chưa kiểm tra với Misoca thật (tên trường của đối tác, ý nghĩa trạng thái chứng từ, làm tròn). Có hoàn thành trước khi công khai không -->
+<!-- Trước khi công khai: kiểm tra với Misoca thật (tên trường đối tác, ý nghĩa trạng thái chứng từ, làm tròn) sau lần chạy thử; sửa trang này khi đó -->
 
 ## freee 会計
 ### Cái gì vào đâu

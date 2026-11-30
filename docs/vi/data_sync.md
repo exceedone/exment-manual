@@ -46,7 +46,7 @@ Phía trên màn hình có nút cho từng connector dùng được (ví dụ [+
 ### Bí mật
 - Bí mật được mã hóa khi lưu. Sau khi lưu, không bao giờ hiện trên màn hình hay ghi vào log. Màn hình chỉ hiện "Đã đặt (không hiện)" hoặc "Chưa đặt".
 - Để thay đổi, nhập giá trị mới rồi lưu. Nếu lưu khi ô để trống, giá trị hiện tại được giữ. Để xóa, đánh dấu "Xóa" rồi lưu.
-- Nếu chưa đặt `DATA_ENCRYPTION_KEYS` (khóa mã hóa) trong `.env`, bí mật được mã hóa bằng `APP_KEY`. `APP_KEY` có trong bản sao lưu, nên có thể đọc bí mật từ bản sao lưu. Màn hình sẽ hiện thông báo màu vàng. Chúng tôi khuyên nên đặt `DATA_ENCRYPTION_KEYS`. <!-- Xác nhận: có thêm liên kết đến trang giải thích DATA_ENCRYPTION_KEYS (mã hóa cột) không -->
+- Nếu chưa đặt `DATA_ENCRYPTION_KEYS` (khóa mã hóa) trong `.env`, bí mật được mã hóa bằng `APP_KEY`. `APP_KEY` có trong bản sao lưu, nên có thể đọc bí mật từ bản sao lưu. Màn hình sẽ hiện thông báo màu vàng. Chúng tôi khuyên nên đặt `DATA_ENCRYPTION_KEYS`.  ([Mã hóa cột](/vi/column_encrypted))
 
 ## Kết nối bằng OAuth (v7.3.1 trở lên)
 Với connector dùng OAuth 2.0 (Misoca, freee...), bạn kết nối từ màn hình kết nối. Các bước giống nhau cho mọi connector.

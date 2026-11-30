@@ -46,7 +46,7 @@ At the top of the page there is a button for each connector you can use (for exa
 ### Secrets
 - Secrets are kept encrypted. After you save them, they are never shown on a page or written to a log. The page shows only "Set (not shown)" or "Not set".
 - To change one, enter the new value and save. If you save with the box empty, the current value is kept. To remove it, check "Clear" and save.
-- If `DATA_ENCRYPTION_KEYS` (the encryption key) is not set in `.env`, secrets are encrypted with `APP_KEY`. `APP_KEY` is in a backup, so the secrets can be read from a backup. A yellow notice is shown on the page. We recommend setting `DATA_ENCRYPTION_KEYS`. <!-- Check: add a link to the page that explains DATA_ENCRYPTION_KEYS (encrypted columns)? -->
+- If `DATA_ENCRYPTION_KEYS` (the encryption key) is not set in `.env`, secrets are encrypted with `APP_KEY`. `APP_KEY` is in a backup, so the secrets can be read from a backup. A yellow notice is shown on the page. We recommend setting `DATA_ENCRYPTION_KEYS`.  ([Encrypted columns](/column_encrypted))
 
 ## Connect with OAuth (v7.3.1 or later)
 For connectors that use OAuth 2.0 (Misoca, freee accounting, and others), you connect from the connection page. The steps are the same for every connector.
