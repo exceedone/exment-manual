@@ -91,7 +91,7 @@ The table under each document on the "Send documents by mail" page lists its sen
 | Downloaded | When it was first downloaded, and how many times |
 
 - "Opened" is counted when the receiving page is shown in the receiver's browser. A mail virus scanner that reads the link first is not counted.
-- Each opening and download is recorded with its time and where it came from (IP address and browser). The IP address is kept as the log settings say. <!-- Check: the page to link for the log settings (LogPrivacy) -->
+- Each opening and download is recorded with its time and where it came from (IP address and browser). The IP address is kept as the setting "IP address in the logs" of [Log Management](/log_management#personal-data-in-the-logs) says.
 - Only people who may change the record can open this page, since it shows the receivers' addresses and when they opened.
 - The "Status" column of the record (Sent...) does not change by itself when you send. Change it by hand if needed.
 

@@ -91,7 +91,7 @@ Bảng dưới mỗi chứng từ trên trang "Gửi chứng từ qua email" li�
 | Đã tải xuống | Thời điểm tải lần đầu và số lần tải |
 
 - "Đã mở" được tính khi trang nhận hiện ra trong trình duyệt của người nhận. Việc chương trình quét virus của email đọc trước liên kết không được tính.
-- Mỗi lần mở và tải được ghi lại thời điểm và nơi truy cập (địa chỉ IP và trình duyệt). Địa chỉ IP được lưu theo cài đặt log. <!-- Cần xác nhận: trang hướng dẫn cài đặt log (LogPrivacy) để liên kết -->
+- Mỗi lần mở và tải được ghi lại thời điểm và nơi truy cập (địa chỉ IP và trình duyệt). Địa chỉ IP được lưu theo cài đặt "IP address in the logs" trong [Log Management](/log_management#personal-data-in-the-logs).
 - Chỉ người có quyền sửa dữ liệu mới mở được trang này, vì trang hiện địa chỉ email người nhận và thời điểm họ mở.
 - Cột "Trạng thái" của dữ liệu (Đã gửi...) không tự đổi khi gửi. Hãy đổi bằng tay nếu cần.
 

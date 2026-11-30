@@ -37,7 +37,8 @@ Các dòng được sao chép gồm mặt hàng, mã hàng, tên hàng, số lư
 ![trang dữ liệu của một báo giá với các nút "Tạo đơn đặt hàng" và "Tạo hóa đơn" ở góc trên bên phải](../img/sales_documents/vi_06_quote_copy.png)
 
 - Số chứng từ (Q-202612-0001...), tạm tính, thuế và tổng được Exment điền khi lưu chứng từ mới.
-- Các ngày (ngày đặt hàng, ngày giao hàng, ngày hóa đơn...) không được sao chép. Hãy mở chứng từ mới và nhập. <!-- Cần xác nhận: chứng từ sao chép có được lưu khi ngày bắt buộc còn trống không; khi đó năm tháng trong số chứng từ là ngày sao chép -->
+- Các ngày (ngày đặt hàng, ngày giao hàng, ngày hóa đơn...) không được sao chép. Chứng từ mới được tạo với ngày còn trống. Hãy nhập ngày bằng [Chỉnh sửa] rồi lưu (trên màn hình chỉnh sửa, không lưu được nếu chưa nhập ngày).
+- Năm và tháng trong số chứng từ là của ngày sao chép. Nhập ngày sau đó cũng không làm thay đổi số.
 - Người nhấn được nút là người xem được chứng từ gốc và tạo được chứng từ tiếp theo.
 - Sau khi sao chép, hai chứng từ là dữ liệu riêng. Sửa một bên không làm thay đổi bên kia.
 - Tên nút hiện theo ngôn ngữ của người dùng ("Make an order" bằng tiếng Anh, "Tạo đơn đặt hàng" bằng tiếng Việt...). Tên nút mà trang web đã đổi thì giữ nguyên.

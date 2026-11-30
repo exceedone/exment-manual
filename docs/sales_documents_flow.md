@@ -37,7 +37,8 @@ The lines are copied with their item, item code, item name, quantity, unit, unit
 ![the data page of a quote with the "Make an order" and "Make an invoice" buttons at the top right](ja/img/sales_documents/06_quote_copy.png)
 
 - The number (Q-202612-0001...), the subtotal, the tax and the total are given by Exment when the new document is saved.
-- The dates (order date, delivery date, invoice date...) are not copied. Open the new document and enter them. <!-- Check: whether a copied document is saved with its required date empty; the year and month of its number are then those of the day of the copy -->
+- The dates (order date, delivery date, invoice date...) are not copied. The new document is made with its date empty. Enter the date with [Edit] and save (on the edit page, it cannot be saved without the date).
+- The year and month of the number are those of the day of the copy. Entering the date later does not change the number.
 - The buttons can be pressed by people who can see the document and make the next one.
 - After the copy, the two documents are separate data. Changing one does not change the other.
 - The button labels show in the user's language ("受注にする" in Japanese, "Make an order" in English...). A label the site changed stays as the site wrote it.
