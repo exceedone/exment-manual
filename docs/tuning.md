@@ -171,7 +171,7 @@ When the logs in the database are big and no log database is set yet, the page a
 
 ## Other settings for speed
 ### Charts of list views (EXMENT_CHART_LIST_MAX_ROWS)
-A chart of a list view draws one point per row. By default (`0`) it reads all the rows. When a large table needs too much memory or time, set a limit in `.env` (for example 1000). Over the limit, it says to use a chart of a summary view. Make charts of large tables with summary views.
+A chart of a list view draws one point per row. By default it reads up to 5,000 rows (`5000`, from v7.3.0; before, the default was `0`, which reads all the rows). Change the limit in `.env` (for example 1000; `0` for no limit). Over the limit, it says to use a chart of a summary view. Make charts of large tables with summary views.
 
 ~~~
 # .env (to set a limit)
