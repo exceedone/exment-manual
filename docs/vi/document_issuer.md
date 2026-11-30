@@ -15,12 +15,16 @@ Chỉ quản trị viên hệ thống mới mở được trang này.
 
 Lưu ý: từ Exment v7.3.1, khi bật hiển thị "Menu" trong Quản lý tính năng, menu "Cài đặt: Hệ thống" có các dòng "Bố cục chứng từ" và "Bên phát hành chứng từ".
 
+![Menu "Cài đặt: Hệ thống"](../ja/img/document_layout/d09_731_menu_system.png)
+
 Trang hiện "Những gì mỗi chứng từ còn thiếu" ở trên và "Bên phát hành chứng từ" ở dưới.
 
 - Hiện chỉ có một đơn vị phát hành (đơn vị phát hành mặc định). Đơn vị lưu đầu tiên là đơn vị mặc định.
 - Mọi bố cục đều dùng đơn vị phát hành mặc định này.
 
-<!-- Ảnh màn hình: trang Bên phát hành chứng từ ("Những gì mỗi chứng từ còn thiếu" ở trên, các trường nhập ở dưới) -->
+![Trang Bên phát hành chứng từ](../img/document_layout/vi_d07_issuer.png)
+
+![Những gì mỗi chứng từ còn thiếu](../img/document_layout/vi_d07a_issuer_missing.png)
 
 ## Những gì mỗi chứng từ còn thiếu
 Với mỗi loại chứng từ, trang hiện những mục đơn vị phát hành chưa có. Chứng từ phát hành khi còn thiếu sẽ để trống mục đó.
@@ -37,9 +41,7 @@ Khi đủ sẽ hiện "Đã đủ", còn thiếu thì hiện "Còn thiếu: …"
 
 ## Đặt đơn vị phát hành
 1. Trên trang đơn vị phát hành, nhập các mục dưới đây.
-2. Nhấn [Lưu].
-
-<!-- Xác nhận: tên nút lưu (nút mặc định của WidgetForm: [Gửi] hay [Lưu]?) -->
+2. Nhấn [Save].
 
 ### Công ty
 | Mục | Nội dung |
@@ -74,7 +76,7 @@ Khi đủ sẽ hiện "Đã đủ", còn thiếu thì hiện "Còn thiếu: …"
 - Khi đặt ảnh mới hoặc bỏ ảnh rồi lưu, tệp ảnh cũ bị xóa.
 - Con dấu nên là PNG nền trong suốt (mẫu hóa đơn và biên lai đóng con dấu đè lên tên, hơi trong suốt).
 
-<!-- Ảnh màn hình: phần "Logo và con dấu" của trang Bên phát hành chứng từ (logo, con dấu, nhóm vai trò được dùng con dấu) -->
+![Logo và con dấu](../img/document_layout/vi_d08_logo_seal.png)
 
 ## Bố cục nào dùng đơn vị phát hành nào
 - Khối đơn vị phát hành (`issuer`) và khối con dấu (`seal`) của bố cục in đơn vị phát hành mặc định.

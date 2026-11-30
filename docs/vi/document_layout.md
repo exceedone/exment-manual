@@ -35,7 +35,10 @@ Chỉ quản trị viên hệ thống mới mở được trang bố cục.
 3. Trong danh sách, nhấn "Bố cục chứng từ" (URL là `/admin/document_layout`).
 
 Lưu ý: từ Exment v7.3.1, khi bật hiển thị "Menu" trong Quản lý tính năng, menu "Cài đặt: Hệ thống" có các dòng "Bố cục chứng từ" và "Bên phát hành chứng từ".
-<!-- Ảnh màn hình: danh sách của nút [Cài đặt hệ thống] có "Bố cục chứng từ" và "Bên phát hành chứng từ" -->
+
+![Menu "Cài đặt: Hệ thống"](../ja/img/document_layout/d09_731_menu_system.png)
+
+![Danh sách Cài đặt hệ thống](../img/document_layout/vi_d01_system_tiles.png)
 
 Danh sách có các cột sau.
 
@@ -47,7 +50,7 @@ Danh sách có các cột sau.
 | Ngày cập nhật | Lần lưu cuối |
 | (nút) | [Kích hoạt] hoặc [Về bản nháp] |
 
-<!-- Ảnh màn hình: danh sách bố cục chứng từ (tên, bảng, trạng thái, ngày cập nhật, nút [Kích hoạt] / [Về bản nháp]) -->
+![Danh sách bố cục chứng từ](../img/document_layout/vi_d02_layout_list.png)
 
 ## Tạo bố cục mới
 Bố cục được tạo từ mẫu có sẵn (preset) của một loại chứng từ. Bạn chỉ cần chọn cột của bảng cho từng phần.
@@ -72,6 +75,8 @@ Các phần có thể chọn:
 - Thông tin đơn vị phát hành hiển thị theo loại chứng từ: số đăng ký trên phiếu giao hàng, hóa đơn và biên lai; tài khoản ngân hàng chỉ trên hóa đơn.
 - Trên hóa đơn và biên lai, con dấu được đóng đè lên tên đơn vị phát hành (các loại khác: ở bên phải, dưới đơn vị phát hành).
 
+![Bố cục mới (chọn bảng)](../img/document_layout/vi_d03_layout_new.png)
+
 <!-- Ảnh màn hình: Bố cục mới (loại chứng từ và cột chọn cho từng phần) -->
 
 ### Tạo cùng lúc chứng từ của gói bán hàng
@@ -93,7 +98,9 @@ Nhấn tên bố cục trong danh sách để mở trang sửa. Bảng và trạ
 - Khi lưu, bố cục đang dùng trở về bản nháp, và nút trên trang dữ liệu biến mất. Hãy nhấn [Kích hoạt] lại.
 - [Xóa] xóa bố cục. Các chứng từ đã phát hành (tệp đính kèm) vẫn được giữ.
 
-<!-- Ảnh màn hình: trang sửa bố cục (tên, tên nút, bố cục (JSON), và lỗi hiện kèm số dòng) -->
+![Sửa bố cục](../img/document_layout/vi_d04_layout_edit.png)
+
+![Lỗi hiện kèm số dòng](../img/document_layout/vi_d04b_layout_edit_error.png)
 
 ### Xem trước
 Ở cuối trang sửa, nhập ID của một dữ liệu của bảng vào "ID dữ liệu để xem trước" và nhấn [Xem trước]. PDF mở trong tab mới.  
@@ -118,7 +125,8 @@ Với bảng có bố cục đang dùng, nút "Chứng từ" hiện ở góc tr�
 - Dữ liệu đã xóa (trong thùng rác) không có nút.
 - Tên tệp PDF theo `file_name` của bố cục. Nếu không có, tên là `document.pdf`.
 
-<!-- Ảnh màn hình: nút [Chứng từ] của trang dữ liệu khi mở ra (tên nút, [Xem trước], [Phát hành và lưu làm tệp đính kèm]) -->
+![Nút [Chứng từ] của trang dữ liệu](../img/document_layout/vi_d05_documents.png)
+
 <!-- Ảnh màn hình: ví dụ PDF đã phát hành (báo giá có đơn vị phát hành, logo, con dấu, chi tiết và bảng thuế theo thuế suất) -->
 
 Để gửi chứng từ qua email, xem "[Gửi chứng từ qua email](/vi/sales_documents_send)".

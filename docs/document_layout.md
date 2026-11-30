@@ -35,7 +35,10 @@ Only system administrators can open the layouts page.
 3. In the list, press "Document layouts" (the URL is `/admin/document_layout`).
 
 Note: from Exment v7.3.1, with "Menu" shown in Feature Management, "Settings: System" in the menu has the rows "Document layouts" and "Document issuer".
-<!-- Screenshot: the list of the [System Setting] button with "Document layouts" and "Document issuer" -->
+
+!["Settings: System" in the menu](ja/img/document_layout/d09_731_menu_system.png)
+
+![The System Setting list](img/document_layout/d01_system_tiles.png)
 
 The list has these columns.
 
@@ -47,7 +50,7 @@ The list has these columns.
 | Updated at | When it was last saved |
 | (button) | [Make active] or [Back to draft] |
 
-<!-- Screenshot: the list of document layouts (name, table, state, updated at, and the [Make active] / [Back to draft] buttons) -->
+![The list of document layouts](img/document_layout/d02_layout_list.png)
 
 ## Make a new layout
 A layout is made from a preset of a kind of document. You only choose which column of the table goes in each part.
@@ -72,6 +75,8 @@ The parts you can fill are:
 - What the issuer shows follows the kind: the registration number on delivery notes, invoices and receipts; the bank account on invoices only.
 - On invoices and receipts, the seal is pressed over the name of the issuer (on the other kinds, it is under the issuer on the right).
 
+![New layout (choosing the table)](img/document_layout/d03_layout_new.png)
+
 <!-- Screenshot: New layout (the kind of document and the columns chosen for each part) -->
 
 ### Make the documents of the sales pack at once
@@ -93,7 +98,9 @@ Press the name of a layout in the list to open the edit page. The table and the 
 - Saving makes an active layout a draft again, and its button goes away from the data pages. Press [Make active] again.
 - [Delete] deletes the layout. The documents issued (attachments) stay.
 
-<!-- Screenshot: the edit page of a layout (name, button label, layout (JSON), and mistakes shown with their line numbers) -->
+![Editing a layout](img/document_layout/d04_layout_edit.png)
+
+![A mistake shown with its line number](img/document_layout/d04b_layout_edit_error.png)
 
 ### Preview
 At the bottom of the edit page, enter the ID of a record of the table in "ID of the record to preview" and press [Preview]. The PDF opens in a new tab.  
@@ -118,8 +125,9 @@ For a table with an active layout, the "Documents" button shows at the top right
 - Deleted records (in the trash) have no button.
 - The file name of the PDF follows the `file_name` of the layout. Without it, it is `document.pdf`.
 
-<!-- Screenshot: the [Documents] button of the data page opened (button label, [Preview], [Issue and keep as an attachment]) -->
-<!-- Screenshot: an example of an issued PDF (a quote with the issuer, logo, seal, lines and the table of the tax by rate) -->
+![The [Documents] button of the data page](img/document_layout/d05_documents.png)
+
+![An example of a quote PDF](img/document_layout/d06_quote.png)
 
 To send a document by mail, see "[Send documents by mail](/sales_documents_send)".
 

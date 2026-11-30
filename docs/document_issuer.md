@@ -15,12 +15,16 @@ Only system administrators can open the issuer page.
 
 Note: from Exment v7.3.1, with "Menu" shown in Feature Management, "Settings: System" in the menu has the rows "Document layouts" and "Document issuer".
 
+!["Settings: System" in the menu](ja/img/document_layout/d09_731_menu_system.png)
+
 The page shows "What each document still needs" at the top and "Document issuer" under it.
 
 - There is one issuer now (the default issuer). The first one saved is the default issuer.
 - Every layout uses this default issuer.
 
-<!-- Screenshot: the Document issuer page ("What each document still needs" at the top, the fields under it) -->
+![The Document issuer page](img/document_layout/d07_issuer.png)
+
+![What each document still needs](img/document_layout/d07a_issuer_missing.png)
 
 ## What each document still needs
 For each kind of document, the page shows what the issuer does not have yet. A document issued without it shows that item empty.
@@ -38,8 +42,6 @@ It shows "Ready" when all are there, and "Missing: …" otherwise.
 ## Set the issuer
 1. On the issuer page, fill in the items below.
 2. Press [Save].
-
-<!-- Check: the label of the save button (the default button of WidgetForm: [Submit] or [Save]?) -->
 
 ### Company
 | Item | What it is |
@@ -74,7 +76,7 @@ It shows "Ready" when all are there, and "Missing: …" otherwise.
 - When you set a new image or remove it and save, the file of the old image is deleted.
 - A PNG with a transparent background is best for the seal (the invoice and receipt presets press the seal over the name, a little transparent).
 
-<!-- Screenshot: "Logo and seal" of the Document issuer page (logo, seal, role groups that may use the seal) -->
+![Logo and seal](img/document_layout/d08_logo_seal.png)
 
 ## Which layout uses which issuer
 - The "issuer" block (`issuer`) and the seal block (`seal`) of a layout print the default issuer.
