@@ -21,7 +21,14 @@ A guest views and edits data like a user. But the settings made for "everyone" d
 | API keys and app passwords (WebDAV) | Cannot be made |
 | How to sign in | A password of Exment only. Not with single sign-on (SSO) or LDAP |
 
-<!-- To check: whether a guest can be chosen in "Share" of data, and what they see after it -->
+### Sharing one record
+As with users, you can give a guest records one by one with "Share" on a data page.
+
+1. Put the guest in a role group that has "View" (only their own and shared data) on that table. For a table where the guest is in no role group, the guest is not offered as a share target.
+2. In "Share" on the data page, choose the guest under "View" or "Edit".
+
+- The guest sees only the shared records. The other records of the table stay hidden.
+- A record shared to "Edit" can be changed by the guest.
 
 - A guest whose end date has passed, or who was ended, is signed out at the next page. API tokens they got before stop working too.
 - Guests are not among the targets of the notifications and workflows of a table for "all users".

@@ -21,7 +21,14 @@ Khách xem và sửa dữ liệu giống như người dùng. Nhưng các thiế
 | Khóa API, mật khẩu ứng dụng (WebDAV) | Không tạo được |
 | Cách đăng nhập | Chỉ bằng mật khẩu của Exment. Không đăng nhập bằng đăng nhập một lần (SSO) hay LDAP |
 
-<!-- Cần kiểm tra: có chọn được khách trong "Chia sẻ" dữ liệu không, và sau đó khách thấy gì -->
+### Chia sẻ từng bản ghi
+Giống như với người dùng, bạn có thể chia sẻ từng bản ghi cho khách bằng "Chia sẻ" trên trang dữ liệu.
+
+1. Thêm khách vào một nhóm vai trò có quyền "Xem" (chỉ dữ liệu của mình và dữ liệu được chia sẻ) trên bảng đó. Với bảng mà khách không thuộc nhóm vai trò nào, khách không xuất hiện trong danh sách người nhận chia sẻ.
+2. Trong "Chia sẻ" trên trang dữ liệu, chọn khách ở mục "Xem" hoặc "Sửa".
+
+- Khách chỉ thấy các bản ghi được chia sẻ. Các bản ghi khác của bảng vẫn bị ẩn.
+- Bản ghi được chia sẻ với quyền "Sửa" thì khách có thể sửa.
 
 - Khách đã quá ngày kết thúc, hoặc đã bị kết thúc, sẽ bị đăng xuất ở trang tiếp theo. Token API đã lấy trước đó cũng không dùng được nữa.
 - Khách không nằm trong đối tượng của thông báo và quy trình của bảng dành cho "mọi người dùng".
