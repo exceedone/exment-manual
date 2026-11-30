@@ -36,6 +36,8 @@ New features of Exment itself:
 | Maintenance mode | Only the system administrators get in, for example while you move data ([Maintenance mode](/maintenance)) | `maintenance_mode` |
 | Scheduled jobs | The jobs the cron runs, their runs and "Run now" ([Scheduled jobs](/scheduled_jobs)) | `scheduled_jobs` |
 | Temporary raise of the API rate limit | Lets a user or an API client make more API requests per minute until a time | `api_rate_raise` |
+| Review of accounts not used | Tells the users who have not signed in for a long time, and stops the account if it is still not used. Also stopping and bringing back by hand, and leaving dates (v7.3.1 or later) ([Accounts not used](/account_inactivity)) | `account_inactivity` |
+| Periodic review of permissions | The people chosen for each organization review the users' role groups, organizations and so on: keep, remove or change (v7.3.1 or later) ([Review of permissions](/access_review)) | `access_review` |
 
 Note: File sharing is shown only in versions that have it.
 
@@ -57,7 +59,7 @@ The "Use / Don't use" column shows:
 | It cannot be used because a feature it needs is off. | A feature that works only with another feature ("Only while "..." is used." is shown), and that feature is off. |
 
 Note: the list and the making of screens in Studio: only those chosen here who may set tables. The phone app: those chosen here.  
-Note: some features do not ask who may use them. Data maintenance: the users who may set the table. The API for the members: system administrators and those who may manage role groups. Tuning, maintenance mode, scheduled jobs and the temporary raise of the API rate limit: system administrators only. Teams notifications do not ask it either.  
+Note: some features do not ask who may use them. Data maintenance: the users who may set the table. The API for the members: system administrators and those who may manage role groups. Tuning, maintenance mode, scheduled jobs, the temporary raise of the API rate limit and the review of accounts not used: system administrators only. The periodic review of permissions: system administrators and the people who have users to review. Teams notifications do not ask it either.  
 Note: whether the API, the public forms and others are used is in the [System setting](/system_setting) as before.
 
 <!-- Screenshot: one row of a feature of Exment (Use, Who may use it, Menu) (img/feature/feature_core.png). After #1861 is merged -->
