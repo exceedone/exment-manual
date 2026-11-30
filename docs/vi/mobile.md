@@ -18,7 +18,7 @@ Trang này dành cho quản trị viên hệ thống bật tính năng này, và
 - Người không thuộc "Người được sử dụng" vẫn thấy màn hình như trước.
 - Đây không phải là "ứng dụng điện thoại (/app)" của Studio. Tính năng này làm cho các màn hình thường ngày của Exment vừa với điện thoại ([Studio](/vi/studio?id=ứng-dụng-điện-thoại-exment-app)).
 
-<!-- Ảnh màn hình: dòng "Màn hình điện thoại và máy tính bảng" trong Quản lý tính năng ("Sử dụng" và "Người được sử dụng") -->
+!["Màn hình điện thoại và máy tính bảng" trong Quản lý tính năng (màn hình tiếng Nhật)](../ja/img/mobile/m01_feature_row_pc.png)
 
 ## Độ rộng màn hình có thay đổi
 Màn hình chỉ thay đổi khi màn hình **hẹp hơn 768px**.
@@ -46,8 +46,8 @@ Danh sách dữ liệu và bảng của bảng điều khiển hiển thị mỗ
 - Danh sách của các màn hình cài đặt (bảng, nhóm vai trò, plugin, cài đặt đăng nhập...) cũng thành dạng thẻ như vậy.
 - Menu mở ra khi nhấn giữ (nhấp chuột phải) vào một ô (lọc, sao chép, xóa...) hiện ở phía dưới màn hình (một số trình duyệt, như Safari trên iPhone, không mở menu khi nhấn giữ).
 
-<!-- Ảnh màn hình: danh sách dữ liệu trên điện thoại (rộng 375px) dạng thẻ: tên cột và giá trị, ô chọn và các nút của dòng ở trên -->
-<!-- Ảnh màn hình: bảng điều khiển trên điện thoại (rộng 375px), hộp bảng hiển thị dạng thẻ -->
+![Danh sách dữ liệu dạng thẻ (màn hình tiếng Nhật)](../ja/img/mobile/m02_list_cards_375.png)
+![Bảng điều khiển dạng thẻ (màn hình tiếng Nhật)](../ja/img/mobile/m03_dashboard_cards_375.png)
 
 ### Các nút của danh sách: gom vào "…"
 Các nút ở phía trên bên phải danh sách (xuất, view, v.v.) được gom vào một nút [...]. Nhấn [...] để hiện. Nhấn lần nữa để ẩn.
@@ -55,7 +55,8 @@ Các nút ở phía trên bên phải danh sách (xuất, view, v.v.) được g
 - Nút [Tạo mới] không bị gom, luôn hiện.
 - Ô tìm kiếm nhanh luôn hiện.
 
-<!-- Ảnh màn hình: phần trên của danh sách trên điện thoại (rộng 375px): [Tạo mới], [...] và tìm kiếm nhanh; cả khi đã mở [...] -->
+![Phần trên của danh sách và [...] (màn hình tiếng Nhật)](../ja/img/mobile/m04_list_tools_375.png)
+![Phần trên của danh sách và [...] (màn hình tiếng Nhật)](../ja/img/mobile/m04b_list_more_open_375.png)
 
 ## Đủ lớn để chạm bằng ngón tay
 Nút và ô nhập đủ lớn để chạm bằng ngón tay (từ **44px** trở lên).
@@ -80,7 +81,8 @@ Các màn hình nhập như đăng ký và sửa dữ liệu hiển thị thành
 
 Lưu ý: trên trình duyệt cũ (Safari 15.3 trở về trước, Firefox 120 trở về trước), [Lưu] và các nút khác không nằm cố định ở đáy mà hiện ở cuối biểu mẫu. Vẫn dùng được như bình thường.
 
-<!-- Ảnh màn hình: sửa dữ liệu trên điện thoại (rộng 375px): một cột, tên mục ở trên ô nhập, [Lưu] ở đáy -->
+![Biểu mẫu một cột, [Lưu] ở dưới (màn hình tiếng Nhật)](../ja/img/mobile/m05_edit_one_column_375.png)
+![Biểu mẫu một cột, [Lưu] ở dưới (màn hình tiếng Nhật)](../ja/img/mobile/m05c_edit_save_kept_375.png)
 
 ## Menu bên trái
 Menu bên trái mở đè lên trang. Menu không còn đẩy trang sang bên.
@@ -91,7 +93,7 @@ Menu bên trái mở đè lên trang. Menu không còn đẩy trang sang bên.
 
 - Mỗi dòng của menu cao từ 44px trở lên.
 
-<!-- Ảnh màn hình: menu bên trái đang mở trên điện thoại (rộng 375px), phần bên phải tối đi -->
+![Menu bên trái đang mở (màn hình tiếng Nhật)](../ja/img/mobile/m06_menu_open_375.png)
 
 ## Phần trên của màn hình (header)
 - Header nằm trên một dòng (cao khoảng 56px).
@@ -99,7 +101,7 @@ Menu bên trái mở đè lên trang. Menu không còn đẩy trang sang bên.
 - Ô tìm kiếm trải rộng ra phần trống của header.
 - Tên trang dài sẽ xuống dòng.
 
-<!-- Ảnh màn hình: header trên điện thoại (rộng 375px): nút menu và ô tìm kiếm -->
+![Header (màn hình tiếng Nhật)](../ja/img/mobile/m07_header_375.png)
 
 ## Bảng điều khiển
 - Hộp bảng hiển thị dạng thẻ (xem "Danh sách dữ liệu: dạng thẻ" ở trên).

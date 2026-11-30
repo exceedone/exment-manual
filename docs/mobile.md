@@ -18,7 +18,7 @@ Note: It works only when the [Screen design](/system_setting?id=screen-design) i
 - People who are not among those who may use it see the same screens as before.
 - This is not the "phone app (/app)" of Studio. This feature fits the usual screens of Exment to a phone ([Studio](/studio?id=phone-app-exment-app)).
 
-<!-- Screenshot: the row "Phones and tablets" in Feature Management ("Use" and "Who may use it") -->
+!["Phones and tablets" in Feature Management (Japanese screen)](ja/img/mobile/m01_feature_row_pc.png)
 
 ## Screen widths that change
 The screens change only when the screen is **narrower than 768px**.
@@ -46,8 +46,8 @@ The data lists and the tables of the dashboard show one "card" for each row. You
 - The lists of the settings pages (tables, role groups, plugins, login settings and others) become cards in the same way.
 - The menu that opens with a long press (right click) on a cell (filter, copy, delete and others) is shown at the bottom of the screen (some browsers, such as Safari on iPhone, do not open it with a long press).
 
-<!-- Screenshot: a data list on a phone (375px wide) as cards: column names and values, the check box and the row's buttons on top -->
-<!-- Screenshot: the dashboard on a phone (375px wide), with a table box shown as cards -->
+![A data list as cards (Japanese screen)](ja/img/mobile/m02_list_cards_375.png)
+![The dashboard with cards (Japanese screen)](ja/img/mobile/m03_dashboard_cards_375.png)
 
 ### The buttons of a list: behind "…"
 The buttons at the top right of a list (export, views and so on) are put together behind one [...] button. Press [...] to show them. Press it again to hide them.
@@ -55,7 +55,8 @@ The buttons at the top right of a list (export, views and so on) are put togethe
 - The [New] button is not put away; it is always shown.
 - The quick search field is always shown.
 
-<!-- Screenshot: the top of a list on a phone (375px wide): [New], [...] and the quick search; also with [...] opened -->
+![The top of a list and [...] (Japanese screen)](ja/img/mobile/m04_list_tools_375.png)
+![The top of a list and [...] (Japanese screen)](ja/img/mobile/m04b_list_more_open_375.png)
 
 ## Big enough for a finger
 Buttons and fields become big enough for a finger (**44px** or more).
@@ -80,7 +81,8 @@ Forms, such as adding and editing data, are in one column.
 
 Note: on older browsers (Safari 15.3 or earlier, Firefox 120 or earlier), [Save] and the other buttons do not stay at the bottom; they are shown at the end of the form. They work the same.
 
-<!-- Screenshot: editing data on a phone (375px wide): one column, the names above the fields, [Save] at the bottom -->
+![A form in one column, [Save] at the bottom (Japanese screen)](ja/img/mobile/m05_edit_one_column_375.png)
+![A form in one column, [Save] at the bottom (Japanese screen)](ja/img/mobile/m05c_edit_save_kept_375.png)
 
 ## The left menu
 The left menu opens over the page. It no longer pushes the page aside.
@@ -91,7 +93,7 @@ The left menu opens over the page. It no longer pushes the page aside.
 
 - Each line of the menu is 44px or more high.
 
-<!-- Screenshot: the left menu opened on a phone (375px wide), with the dark area on the right -->
+![The left menu opened (Japanese screen)](ja/img/mobile/m06_menu_open_375.png)
 
 ## The top of the screen (header)
 - The header is one line (about 56px high).
@@ -99,7 +101,7 @@ The left menu opens over the page. It no longer pushes the page aside.
 - The search field fills the free space of the header.
 - A long page title wraps.
 
-<!-- Screenshot: the header on a phone (375px wide): the menu button and the search field -->
+![The header (Japanese screen)](ja/img/mobile/m07_header_375.png)
 
 ## Dashboard
 - Table boxes are shown as cards (see "Data lists: cards" above).
