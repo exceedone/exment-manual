@@ -16,6 +16,7 @@
   * [Update](/update)
   * [Additional settings](/quickstart_more)
   * [Tuning](/tuning)
+  * [When Exment feels slow](/performance)
   * [Security check](/security_check)
   * [Scheduled jobs](/scheduled_jobs)
   * [Maintenance mode](/maintenance)

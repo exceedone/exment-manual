@@ -16,6 +16,7 @@
   * [アップデート](/ja/update)
   * [追加設定](/ja/quickstart_more)
   * [チューニング](/ja/tuning)
+  * [遅いと思ったら、この順で見る](/ja/performance)
   * [セキュリティチェック](/ja/security_check)
   * [決まった時間の処理](/ja/scheduled_jobs)
   * [メンテナンスモード](/ja/maintenance)
