@@ -262,7 +262,7 @@ EXMENT_DOCUMENT_FONT_FILE=/var/www/exment/storage/app/fonts/ipaexg.ttf
 
 - 設定しないときは、`cid0jp` で作ります。PDF を開くパソコンに日本語のフォントがないと、日本語が出ないことがあります。
 - Exment SaaS では、ホストが設定します。
-- **ベトナム語などの帳票**：日本語のフォントには、ベトナム語の記号のついた字がありません。Exment v7.3.1 からは、言語ごとにフォントを決められます。ベトナム語は、Noto Sans など記号のついた字のあるフォントを `EXMENT_DOCUMENT_FONT_FILE_VI` に書きます（ほかの言語は `EXMENT_DOCUMENT_FONT_FILE_EN`・`_ZH_CN` など。書かない言語は `EXMENT_DOCUMENT_FONT_FILE` を使います）。フォントにない字があると、ログに警告が出ます。
+- **ベトナム語などの帳票**：日本語のフォントには、ベトナム語の記号のついた字がありません。Exment v7.3.1 からは、言語ごとにフォントを決められます。使うのは、帳票の言語（レイアウトの言語。ないときはサイトの言語）のフォントで、見る人の言語ではありません。ベトナム語は、Noto Sans など記号のついた字のあるフォントを `EXMENT_DOCUMENT_FONT_FILE_VI` に書きます。ベトナム語と日本語がまざる帳票には、両方の字のあるフォントを使ってください（ほかの言語は `EXMENT_DOCUMENT_FONT_FILE_EN`・`_ZH_CN` など。書かない言語は `EXMENT_DOCUMENT_FONT_FILE` を使います）。フォントにない字があると、ログに警告が出ます。
 - v7.3.0 では、ベトナム語の帳票の PDF で、字が欠けることがあります。
 
 ## 番号と金額（営業のパック）
