@@ -38,8 +38,8 @@ Chỉ quản trị viên hệ thống mở được màn hình này.
 
 Màn hình gồm "Trạng thái hiện tại" ở trên và "Cài đặt" ở dưới.
 
-<!-- Ảnh màn hình: dòng "Giới hạn truy cập theo quốc gia" trong Quản lý tính năng -->
-<!-- Ảnh màn hình: toàn bộ màn hình "Giới hạn truy cập theo quốc gia" ("Trạng thái hiện tại" và "Cài đặt") -->
+!["Giới hạn truy cập theo quốc gia" trong Quản lý tính năng (màn hình tiếng Nhật)](../ja/img/country_filter/c01_feature_row.png)
+![Màn hình giới hạn truy cập theo quốc gia (màn hình tiếng Nhật)](../ja/img/country_filter/c02_page.png)
 
 ## Trạng thái hiện tại
 | Mục | Nội dung |
@@ -51,7 +51,7 @@ Màn hình gồm "Trạng thái hiện tại" ở trên và "Cài đặt" ở d�
 
 Nhấn [Tải lại ngay] để tải lại dữ liệu quốc gia ngay.
 
-<!-- Ảnh màn hình: bảng "Trạng thái hiện tại" và [Tải lại ngay] -->
+![Trạng thái hiện tại (màn hình tiếng Nhật)](../ja/img/country_filter/c03_status.png)
 
 ## Chuẩn bị dữ liệu quốc gia
 Khi chưa có dữ liệu, danh sách quốc gia trống và không chặn gì cả. Hãy tải dữ liệu trước.
@@ -89,7 +89,7 @@ Khi chưa có dữ liệu, danh sách quốc gia trống và không chặn gì c
 - Ghi IP cố định của công ty hoặc chi nhánh vào đây để tránh bị chặn khỏi hệ thống.
 - Tên quốc gia hiện theo ngôn ngữ của màn hình (trên máy chủ mà PHP không có intl, hiện bằng mã 2 chữ như `JP`).
 
-<!-- Ảnh màn hình: phần "Cài đặt" (quốc gia, IP không rõ quốc gia, IP luôn cho phép, phạm vi chặn, nơi áp dụng) -->
+![Cài đặt (màn hình tiếng Nhật)](../ja/img/country_filter/c04_settings.png)
 
 ## Để không tự chặn mình
 Khi lưu, Exment kiểm tra xem cài đặt có chặn địa chỉ IP của chính người lưu không.
@@ -101,7 +101,8 @@ Khi lưu, Exment kiểm tra xem cài đặt có chặn địa chỉ IP của ch�
 ※ Việc kiểm tra này chỉ làm khi "Phạm vi chặn" là "Tất cả: màn hình, đăng nhập và API" hoặc "Màn hình và đăng nhập". Không kiểm tra với "Chỉ đăng nhập" và "Chỉ API".  
 ※ Không kiểm tra khi chưa có dữ liệu quốc gia (khi đó không chặn gì).
 
-<!-- Ảnh màn hình: thông báo khi IP của mình sẽ bị chặn và ô "Tôi biết địa chỉ IP của mình sẽ bị chặn và vẫn muốn lưu" -->
+![Khi địa chỉ IP của bạn bị chặn (màn hình tiếng Nhật)](../ja/img/country_filter/c05a_self_blocked_error.png)
+![Khi địa chỉ IP của bạn bị chặn (màn hình tiếng Nhật)](../ja/img/country_filter/c05b_confirm_self.png)
 
 ## Khi bị chặn khỏi hệ thống
 Nếu cài đặt sai làm cả quản trị viên hệ thống cũng không vào được, hãy tắt giới hạn trên máy chủ. Làm một trong hai cách.
@@ -174,7 +175,7 @@ Bên dưới "Nơi áp dụng", màn hình hiện "Lần ghi gần nhất: thờ
 | máy chủ không chấp nhận Require trong .htaccess nên đã khôi phục lại (...) | Sau khi ghi, trang trả về 500 hoặc không phản hồi. Hãy kiểm tra `AllowOverride` |
 | Dải IP của các quốc gia được phép quá nhiều (..., tối đa ...). ... | Vượt giới hạn nên không ghi; Exment sẽ chặn |
 
-<!-- Ảnh màn hình: "Nơi áp dụng" và "Lần ghi gần nhất" -->
+![Nơi áp dụng và lần ghi cuối (màn hình tiếng Nhật)](../ja/img/country_filter/c06_target_last.png)
 
 ### Giới hạn
 - Apache đọc `.htaccess` ở mỗi yêu cầu, tệp lớn sẽ làm chậm. Tối đa ghi 5.000 dải (đổi bằng `EXMENT_COUNTRY_FILTER_HTACCESS_MAX` trong `.env`).
@@ -190,7 +191,7 @@ Khi ở sau bộ cân bằng tải, Apache cần thiết lập `mod_remoteip`. N
 - Với API, trả về 403 và JSON có mã lỗi `301` (địa chỉ IP không được phép).
 - Khi `.htaccess` chặn, hiện màn hình 403 của Apache.
 
-<!-- Ảnh màn hình: màn hình khi bị chặn ("Địa chỉ IP không được phép.") -->
+![Màn hình khi truy cập bị chặn (màn hình tiếng Nhật)](../ja/img/country_filter/c07b_stopped_exment.png)
 
 ## Lệnh và .env
 ### Lệnh

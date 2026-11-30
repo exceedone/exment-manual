@@ -38,8 +38,8 @@ Only system administrators can open this page.
 
 The page has "State" at the top and "Settings" below.
 
-<!-- Screenshot: the "Access by country" line in Feature Management -->
-<!-- Screenshot: the whole "Access by country" page ("State" and "Settings") -->
+!["Access by country" in Feature Management (Japanese screen)](ja/img/country_filter/c01_feature_row.png)
+![The page of access by country (Japanese screen)](ja/img/country_filter/c02_page.png)
 
 ## State
 | Item | Meaning |
@@ -51,7 +51,7 @@ The page has "State" at the top and "Settings" below.
 
 Press [Take it again now] to take the data of the countries at once.
 
-<!-- Screenshot: the "State" table and [Take it again now] -->
+![The state (Japanese screen)](ja/img/country_filter/c03_status.png)
 
 ## Get the data of the countries
 Without the data, no country appears in the list and nothing is stopped. Take the data first.
@@ -89,7 +89,7 @@ Without the data, no country appears in the list and nothing is stopped. Take th
 - Put the fixed IPs of your offices there to avoid being shut out.
 - Country names are shown in the language of the page (on a server whose PHP has no intl, as two-letter codes such as `JP`).
 
-<!-- Screenshot: the "Settings" area (countries, unknown countries, addresses that always pass, where to stop, applied in) -->
+![The settings (Japanese screen)](ja/img/country_filter/c04_settings.png)
 
 ## Not shutting yourself out
 When you save, Exment checks whether the settings would stop your own IP address.
@@ -101,7 +101,8 @@ When you save, Exment checks whether the settings would stop your own IP address
 Note: This check is made when "Where to stop" is "The pages, the login and the API" or "The pages and the login". It is not made for "The login only" or "The API only".  
 Note: It is not made when there is no data of the countries (nothing is stopped then).
 
-<!-- Screenshot: the message when your own IP would be stopped, and the checkbox "Save, knowing that my IP address will be stopped" -->
+![When your own IP address would be stopped (Japanese screen)](ja/img/country_filter/c05a_self_blocked_error.png)
+![When your own IP address would be stopped (Japanese screen)](ja/img/country_filter/c05b_confirm_self.png)
 
 ## When you are shut out
 If a wrong setting keeps even the system administrators out, turn the filter off on the server. Do one of these.
@@ -174,7 +175,7 @@ Under "Applied in", the page shows "Last written: date (... lines)" and the resu
 | the server did not take the Require of .htaccess, so it was put back (...) | After writing, the site answered 500 or did not answer. Check `AllowOverride` |
 | The ranges of the countries allowed are too many (..., at most ...). ... | Over the limit, so nothing is written; Exment stops the requests |
 
-<!-- Screenshot: "Applied in" and "Last written" -->
+![Applied in, and last written (Japanese screen)](ja/img/country_filter/c06_target_last.png)
 
 ### The limit
 - Apache reads `.htaccess` at every request, and a large file slows it down. At most 5,000 ranges are written (change with `EXMENT_COUNTRY_FILTER_HTACCESS_MAX` in `.env`).
@@ -190,7 +191,7 @@ Behind a load balancer, Apache needs `mod_remoteip`. Without it, Apache sees onl
 - For the API, a 403 with a JSON of error code `301` (IP address not allowed) is returned.
 - When `.htaccess` stops the request, Apache's 403 page is shown.
 
-<!-- Screenshot: the page shown when stopped ("Unauthorized IP address.") -->
+![The page shown when an access is stopped (Japanese screen)](ja/img/country_filter/c07b_stopped_exment.png)
 
 ## Commands and .env
 ### Commands
