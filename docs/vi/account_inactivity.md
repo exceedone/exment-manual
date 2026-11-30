@@ -51,8 +51,8 @@ Chỉ quản trị viên hệ thống mới mở được màn hình này (quả
 
 Từ trên xuống, màn hình có "Quy tắc", "Tạm dừng tài khoản", "Chú ý" (chỉ khi có người), "Tài khoản đã tạm dừng và tài khoản đã thông báo" và "Nhật ký".
 
-<!-- Ảnh màn hình: menu "Cài đặt: Hệ thống" > "Tài khoản không dùng" (dưới "Khách") -->
-<!-- Ảnh màn hình: toàn bộ màn hình Tài khoản không sử dụng -->
+!["Tài khoản không dùng" trên menu (màn hình tiếng Nhật)](../ja/img/account_inactivity/a01_menu.png)
+![Màn hình tài khoản không dùng (màn hình tiếng Nhật)](../ja/img/account_inactivity/a02_page.png)
 
 ## Quy tắc
 Thiết lập trong "Quy tắc" rồi bấm [Lưu].
@@ -71,7 +71,7 @@ Thiết lập trong "Quy tắc" rồi bấm [Lưu].
 - Sau khi lưu, những người trong "Người dùng không đếm" được hiện bằng mã người dùng. Người không tìm thấy sẽ không được giữ lại.
 - Xử lý hằng đêm chạy từ đêm của ngày bật tính năng. Nếu giá trị ban đầu không phù hợp, hãy lưu "Quy tắc" ngay sau khi bật.
 
-<!-- Ảnh màn hình: các ô nhập của "Quy tắc" -->
+![Quy tắc (màn hình tiếng Nhật)](../ja/img/account_inactivity/a03_rules.png)
 
 ## Ngày nghỉ việc
 Tạo một cột ngày ("Ngày" hoặc "Ngày giờ") trong bảng người dùng và nhập ngày nghỉ việc.
@@ -98,7 +98,8 @@ Tạo một cột ngày ("Ngày" hoặc "Ngày giờ") trong bảng người dù
 - **Mỗi đêm chỉ tạm dừng đến giới hạn.** Giới hạn là 5 người hoặc 5% số người có thể đăng nhập, lấy số nhỏ hơn (ít nhất 1 người).
 - **Nếu vượt giới hạn, không tạm dừng ai.** Quản trị viên hệ thống nhận email "Quá nhiều người đã quá ngày nghỉ việc: không tạm dừng ai". Trong thời gian còn vượt giới hạn, email này được gửi mỗi đêm. Hãy kiểm tra cột ngày nghỉ việc và các ngày trong đó.
 
-<!-- Ảnh màn hình: cột ngày nghỉ việc, lựa chọn khi đã quá ngày nghỉ việc, và ô đánh dấu xác nhận số người -->
+![Ngày nghỉ việc (màn hình tiếng Nhật)](../ja/img/account_inactivity/a04_leaving.png)
+![Ngày nghỉ việc (màn hình tiếng Nhật)](../ja/img/account_inactivity/a04b_leaving_confirm_full.png)
 
 ## Chú ý
 Mục "Chú ý" chỉ hiện khi có những người sau.
@@ -110,7 +111,7 @@ Mục "Chú ý" chỉ hiện khi có những người sau.
 
 Người đã nghỉ việc có thể chỉ bị gỡ khỏi tổ chức mà vẫn đăng nhập được. Quyết định có tạm dừng hay không bằng "Tạm dừng tài khoản" ở trên.
 
-<!-- Ảnh màn hình: mục "Chú ý" (một dòng ngày nghỉ việc và một dòng không thuộc tổ chức) -->
+![Chú ý (màn hình tiếng Nhật)](../ja/img/account_inactivity/a05_attention.png)
 
 ## Tạm dừng tài khoản thủ công
 1. Trong "Tạm dừng tài khoản", nhập địa chỉ email hoặc mã người dùng vào "Người dùng".
@@ -123,7 +124,7 @@ Không thể tạm dừng khi:
 - là tài khoản của chính mình ("Không thể tạm dừng tài khoản của chính mình.")
 - là quản trị viên hệ thống cuối cùng ("Đây là quản trị viên hệ thống cuối cùng nên không thể tạm dừng."), tức là không còn quản trị viên hệ thống nào khác chưa bị tạm dừng
 
-<!-- Ảnh màn hình: các ô nhập của "Tạm dừng tài khoản" -->
+![Tạm dừng tài khoản (màn hình tiếng Nhật)](../ja/img/account_inactivity/a06_suspend.png)
 
 ## Khôi phục tài khoản
 "Tài khoản đã tạm dừng và tài khoản đã thông báo" liệt kê những người đã bị tạm dừng và đã được thông báo. Trạng thái là "Đã tạm dừng" hoặc "Đã thông báo".
@@ -134,7 +135,7 @@ Không thể tạm dừng khi:
 - Khi khôi phục, dấu "Đã thông báo" cũng bị xóa. Nhưng "lần sử dụng cuối" không thay đổi. Nếu người đó vẫn không đăng nhập, đêm tới sẽ lại được thông báo và sau số ngày đã đặt sẽ lại bị tạm dừng. Sau khi khôi phục, hãy nhờ người đó đăng nhập.
 - Khóa API không được khôi phục. Hãy nhờ người đó tạo lại.
 
-<!-- Ảnh màn hình: danh sách "Tài khoản đã tạm dừng và tài khoản đã thông báo" và nút [Khôi phục] -->
+![Tài khoản đã dừng và đã thông báo (màn hình tiếng Nhật)](../ja/img/account_inactivity/a07_list.png)
 
 ## Nhật ký
 Nhật ký việc tạm dừng, khôi phục và thông báo. Hiện 300 mục mới nhất.
@@ -147,7 +148,7 @@ Nhật ký việc tạm dừng, khôi phục và thông báo. Hiện 300 mục m
 | Người thực hiện | Người đã làm. "(tự động)" với xử lý hằng đêm |
 | Lý do | Lý do đã nhập. Khi tạm dừng tự động, ví dụ "Không sử dụng trong ... ngày (tự động)" |
 
-<!-- Ảnh màn hình: danh sách "Nhật ký" (nên có dòng "(tự động)") -->
+![Bản ghi (màn hình tiếng Nhật)](../ja/img/account_inactivity/a08_log.png)
 
 ## Xử lý hằng đêm
 Mỗi đêm lúc 4:20, xử lý "Tài khoản không sử dụng: thông báo và tạm dừng" chạy. Xử lý này thông báo, tạm dừng, và tạm dừng theo ngày nghỉ việc.

@@ -28,8 +28,8 @@ Note: It is off at first. A system administrator turns on "Periodic review of pe
 
 - A reviewer who is not a system administrator also sees "Review of permissions" in the menu (and its parent "Settings: System") while an open review gives them people to review. People with nobody to review do not see it.
 
-<!-- Screenshot: the menu "Settings: System" > "Review of permissions" (below "Accounts not used") -->
-<!-- Screenshot: the whole page (Start a review, Periodic review, Reviews) -->
+!["Review of permissions" in the menu (Japanese screen)](ja/img/access_review/r01_menu.png)
+![The page of reviews of permissions (Japanese screen)](ja/img/access_review/r02_page.png)
 
 ## Starting a review (system administrators)
 1. In "Start a review", enter:
@@ -55,7 +55,7 @@ The users who may sign in now are written down. Guests and stopped accounts ([Ac
 - The reviewers entered are kept and used for the next reviews (also those started automatically).
 - On a site that does not use organizations, "Reviewer of each organization" is not shown, and the system administrators review everyone.
 
-<!-- Screenshot: the "Start a review" form (Name, Due date, Reviewer of each organization) -->
+![Start a review (Japanese screen)](ja/img/access_review/r03_start.png)
 
 ## Deciding (reviewers and system administrators)
 The page of a review lists the users given to you, one per row. System administrators see everyone and a "Reviewer" column.
@@ -75,7 +75,8 @@ The page of a review lists the users given to you, one per row. System administr
 | Remove | The access should go (a comment is required) |
 | Change | The permissions should be changed (a comment is required) |
 
-<!-- Screenshot: the page of a review (user rows, Keep / Remove / Change, Comment, [Save]) -->
+![A review (Japanese screen)](ja/img/access_review/r04_review_page.png)
+![A review (Japanese screen)](ja/img/access_review/r04b_review_table.png)
 
 ## Acting on the decisions (system administrators)
 The review changes no permission. A system administrator looks at the decisions and changes the permissions.
@@ -86,7 +87,7 @@ The review changes no permission. A system administrator looks at the decisions 
 
 While it is off, the row shows instead: "To stop the account, turn on "Review of accounts not used" in Feature Management (a stopped account is brought back on its page)."
 
-<!-- Screenshot: the [Stop] button on a "Remove" row -->
+![A "remove" row (Japanese screen)](ja/img/access_review/r05_remove_row.png)
 
 ## Closing a review (system administrators)
 1. Press [Close the review] on the page of the review.
@@ -121,7 +122,7 @@ Set "Periodic review" and press [Save].
 - An automatic review is named "Periodic review (date)". Its reviewers are the last "Reviewer of each organization".
 - The reminder is sent once per review, when the due date is closer than the days set. It goes to the reviewers who still have users not decided (also for reviews started by hand; never for a review without a due date).
 
-<!-- Screenshot: the "Periodic review" form -->
+![Periodic reviews (Japanese screen)](ja/img/access_review/r06_schedule.png)
 
 ## The nightly job
 Every night at 4:40, the job "Review of permissions: start on schedule and remind before the due date" runs. It starts the automatic reviews and sends the reminders.

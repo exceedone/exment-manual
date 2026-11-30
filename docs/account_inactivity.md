@@ -51,8 +51,8 @@ Only system administrators can open this page (the system administrators of the 
 
 From the top, the page has "Rules", "Stop an account", "Attention" (only when there is someone), "Accounts stopped and accounts told" and "Records".
 
-<!-- Screenshot: the menu "Settings: System" > "Accounts not used" (below "Guests") -->
-<!-- Screenshot: the whole page of Accounts not used -->
+!["Accounts not used" in the menu (Japanese screen)](ja/img/account_inactivity/a01_menu.png)
+![The page of accounts not used (Japanese screen)](ja/img/account_inactivity/a02_page.png)
 
 ## Rules
 Set the rules in "Rules" and press [Save].
@@ -71,7 +71,7 @@ Set the rules in "Rules" and press [Save].
 - The people in "Users not counted" are shown by their user code after saving. A person who is not found is not kept.
 - The nightly job runs from the night of the day you turn the feature on. If the values at first do not suit you, save "Rules" right after turning it on.
 
-<!-- Screenshot: the "Rules" form -->
+![The rules (Japanese screen)](ja/img/account_inactivity/a03_rules.png)
 
 ## Leaving date
 Make a date column ("Date" or "Date and time") in the users table and enter the leaving dates.
@@ -98,7 +98,8 @@ So that a wrong column does not stop everyone:
 - **The night stops at most a limit.** The limit is 5, or 5% of the people who may sign in, the smaller (at least 1).
 - **Over the limit, nobody is stopped.** The system administrators get the mail "Too many people past their leaving date: nobody was stopped". While it is over the limit, this mail comes every night. Check the column and the dates in it.
 
-<!-- Screenshot: the leaving date column, the action, and the check to confirm the number -->
+![Leaving dates (Japanese screen)](ja/img/account_inactivity/a04_leaving.png)
+![Leaving dates (Japanese screen)](ja/img/account_inactivity/a04b_leaving_confirm_full.png)
 
 ## Attention
 "Attention" is shown only when there are such people.
@@ -110,7 +111,7 @@ So that a wrong column does not stop everyone:
 
 A person who left may only have been taken out of the organizations and can still sign in. Decide whether to stop them with "Stop an account" above.
 
-<!-- Screenshot: "Attention" (a row for a leaving date and a row for no organization) -->
+![Attention (Japanese screen)](ja/img/account_inactivity/a05_attention.png)
 
 ## Stopping an account by hand
 1. In "Stop an account", enter the mail address or user code in "User".
@@ -123,7 +124,7 @@ You cannot stop:
 - your own account ("You cannot stop your own account.")
 - the last system administrator ("This is the last system administrator, so it cannot be stopped."), that is, when no other system administrator who is not stopped remains
 
-<!-- Screenshot: the "Stop an account" form -->
+![Stop an account (Japanese screen)](ja/img/account_inactivity/a06_suspend.png)
 
 ## Bringing an account back
 "Accounts stopped and accounts told" lists the people stopped and told. The state is "Stopped" or "Told".
@@ -134,7 +135,7 @@ You cannot stop:
 - Bringing back also clears "Told". But "the last use" does not change. If the person still does not sign in, they are told again the next night and stopped again after the days. Ask the person to sign in after you bring them back.
 - The API keys are not brought back. Ask the person to make new ones.
 
-<!-- Screenshot: the list "Accounts stopped and accounts told" with [Bring back] -->
+![Accounts stopped and told (Japanese screen)](ja/img/account_inactivity/a07_list.png)
 
 ## Records
 The records of stopping, bringing back and telling. The newest 300 are shown.
@@ -147,7 +148,7 @@ The records of stopping, bringing back and telling. The newest 300 are shown.
 | By | Who did it. "(automatic)" for the nightly job |
 | Reason | The reason entered. For an automatic stop, such as "Not used for ... days (automatic)" |
 
-<!-- Screenshot: the "Records" list (with an "(automatic)" row if possible) -->
+![Records (Japanese screen)](ja/img/account_inactivity/a08_log.png)
 
 ## The nightly job
 Every night at 4:20, the job "Accounts not used: tell and stop" runs. It tells, stops, and stops at the leaving dates.
