@@ -1,5 +1,5 @@
 # Guests (people from outside)
-Let people from outside, such as customers and partners, sign in to Exment as "guests". A guest sees only what is given to them by name. You invite a guest by mail, or switch an existing user to a guest. A guest may sign in only until an end date.  
+Let people from outside, such as customers and partners, sign in to Exment as "guests". A guest sees only what is given to them by name. You invite a guest by mail, or switch an existing user to a guest. A guest always has an end date.  
 This page is for system administrators who invite and manage guests, and for the guests who are invited.
 
 Note: This feature is available in Exment v7.3.1 or later.  
@@ -27,30 +27,32 @@ A guest views and edits data like a user. But the settings made for "everyone" d
 - Guests are not among the targets of the notifications and workflows of a table for "all users".
 
 ## Open the guests page
-Only system administrators can open the guests page, and only while "Guests (people from outside)" is on.
+Only system administrators can open the guests page.
 
 1. Sign in as a system administrator.
-2. Open `https://<Exment URL>/admin/guests`.
+2. Open "Settings: System" > "Guests" (on sites used since older versions, it is under "Admin Setting"; the URL is `/admin/guests`).
 
-<!-- To check: the guests page is not in the menu. Decide whether there is a way from the menu, or add one -->
+- "Guests" is in the menu right after "Data Sync". It is shown only while "Guests (people from outside)" is on. If it is not in the menu, save [Feature Management](/feature) and it is added at the end of "Settings: System".
+- While "Guests (people from outside)" is off, the URL answers 404.
 
-The page has five parts, from the top: "Invite a guest", "Rules for guests", "Make a user a guest", "Invitations" and "Guests".
+At the top of the page are "Invite a guest", "Rules for guests" and "Make a user a guest". Below them are three tabs: "Guests", "Invitations" and "Records".
 
-<!-- Screenshot: the whole guests page ("Invite a guest", "Rules for guests", "Make a user a guest", "Invitations", "Guests") -->
+<!-- Screenshot: the menu "Settings: System" > "Guests" (after "Data Sync") -->
+<!-- Screenshot: the whole guests page (the three forms at the top and the "Guests", "Invitations", "Records" tabs) -->
 
 ## Invite a guest (system administrators)
 1. In "Invite a guest" on the guests page, enter:
    - Mail address (required)
    - Company
    - Why
-   - May sign in until (optional): when empty, 90 days from the day the person becomes a guest.
+   - May sign in until (90 days if empty): when empty, 90 days from the day the person becomes a guest.
 2. Click "Send the invitation".
-3. The invitation appears in "Invitations" with the state "Waiting".
+3. The invitation appears in the "Invitations" tab with the state "Waiting".
 
 - The link in the mail works once, for 7 days.
 - If you invite the same mail address again, the earlier link stops working.
 - A mail address that is a user already cannot be invited (upper and lower case are the same address). To make a user a guest, use "Make a user a guest" below.
-- An invitation still waiting can be revoked with "Revoke" in "Invitations". Its link stops working.
+- An invitation still waiting can be revoked with "Revoke" in the "Invitations" tab. Its link stops working.
 
 The states of an invitation:
 
@@ -61,7 +63,10 @@ The states of an invitation:
 | Expired | 7 days have passed |
 | Revoked | It was revoked, or a new invitation was sent to the same address |
 
-<!-- Screenshot: the fields of "Invite a guest" and the "Invitations" list -->
+The "Invitations" tab also shows rows marked "Choose a password". These are the links sent when a user is switched to a guest (see "People who sign in only with SSO or LDAP" below).
+
+<!-- Screenshot: the fields of "Invite a guest" -->
+<!-- Screenshot: the "Invitations" tab (states, and a row marked "Choose a password") -->
 
 ## Accept an invitation (guests)
 1. Open the link in the invitation mail. You do not need to sign in.
@@ -69,9 +74,8 @@ The states of an invitation:
 3. Check "I agree to the terms" and click "Start".
 4. You are back at the sign-in page. Sign in with your mail address and password.
 
-- When "Require two-factor authentication for guests" is on (it is on at first), you enter a code at each sign-in. See [Login (2-factor authentication)](/login_2factor).
+- When "Require two-factor authentication for guests" is on (it is on at first), you enter a code sent by mail at each sign-in. Even when the site uses Google Authenticator, a guest always gets the code by mail. See [Login (2-factor authentication)](/login_2factor).
 
-<!-- To check: the method of the two factors follows the site setting (mail when none). Check what a guest gets on a site that uses Google Authenticator -->
 <!-- Screenshot: the page of the invitation link (name, password, terms, "Start") -->
 
 ## Rules for guests (system administrators)
@@ -83,28 +87,64 @@ Set them in "Rules for guests" on the guests page and click "Save". The line abo
 | Mail domains that may not be invited | One a line, such as the domain of your company | Empty |
 | Guests at most | Guests are not counted as users | Empty (as many as the users) |
 | Days without sign-in before a guest ends | A guest who has not signed in for this many days is ended by the nightly job. 0: never | 90 |
-| Require two-factor authentication for guests | A guest enters a code at each sign-in, even when the site does not use two-factor authentication | On |
+| Require two-factor authentication for guests | A guest enters a code sent by mail at each sign-in, even when the site does not use two-factor authentication | On |
 
-- The domains and the limit are checked when you invite and when you switch a user to a guest. The domains are checked again when the invitation is accepted.
-- The limit counts the guests now plus the invitations waiting.
-- The days without sign-in count from the last sign-in, or, for a guest who never signed in, from the day they became a guest.
+- The domains and the limit are checked when you invite, when you switch a user to a guest, and when you bring back an ended guest. When you extend, only the domains are checked. The domains are checked again when the invitation is accepted.
+- The limit counts the guests now plus the invitations waiting (the "Choose a password" links are not counted).
+- The days without sign-in count from the last sign-in, or, for a guest who never signed in, from the day they became a guest. After the end date is extended or the guest is brought back, they count from that day.
 
 <!-- Screenshot: the fields of "Rules for guests" and the line with the numbers -->
 
-## The list of guests, and ending a guest (system administrators)
-"Guests" shows the name (mail address), the company and "May sign in until". An ended guest shows "(ended)".
+## The "Guests" tab: extend, bring back, end (system administrators)
+The "Guests" tab shows the name (mail address), the company and "May sign in until". An ended guest shows "(ended)".
 
-- "End now" sets the end date to now. The guest cannot sign in from the next page.
-- "Make a user" switches the guest to an ordinary user (see "Make a guest a user" below).
+Each guest has these buttons:
 
-<!-- To check: there is no way in the list to extend the end date or to bring back an ended guest (the mail before the end says "extend the end date on the Guests page"). Decide how, and write it -->
-<!-- Screenshot: the "Guests" list ("Make a user", "End now") -->
+| Button | What it does |
+|---|---|
+| Make a user | Switches the guest to an ordinary user (see "Make a guest a user" below) |
+| End now | Sets the end date to now. The guest cannot sign in from the next page (only for guests not ended) |
+| Extend | Sets a later end date (guests not ended) |
+| Bring back (with an end date) | Brings an ended guest back with a new end date. They can sign in again |
+| Send the link to choose a password again | Shown only for a guest who has no password of Exment yet (SSO or LDAP only, not ended). Mails a new link (see "People who sign in only with SSO or LDAP" below) |
+
+To extend or bring back:
+
+1. Click "Extend" (for an ended guest, "Bring back (with an end date)").
+2. Choose the "New end date" (required). At first it shows 90 days after the current end date (or after today, if it has passed). It must be after tomorrow.
+3. Enter the "Reason" (required).
+4. Click "Extend" ("Bring back (with an end date)") again.
+
+- The mail 7 days before the end is sent again before the new end date.
+- When extending and when bringing back, the domains of the current "Rules for guests" are checked. A guest whose domain may not be invited now cannot be extended ("People of the domain "…" cannot be guests under the rules for guests." is shown).
+- The limit is checked only when bringing back.
+- A guest who was brought back is not ended by the nightly job until "Days without sign-in before a guest ends" have passed again from that day.
+- Extending, bringing back and ending are kept in the "Records" tab.
+
+<!-- Screenshot: the "Guests" tab ("Make a user", "End now", "Extend") -->
+<!-- Screenshot: "Extend" opened (new end date, reason) -->
+<!-- Screenshot: "Bring back (with an end date)" for an ended guest -->
+
+## The "Records" tab (system administrators)
+Switches between guests and users, and guests extended, brought back or ended. The latest 300 are shown, newest first.
+
+| Column | Meaning |
+|---|---|
+| When | The date and time |
+| Name | Whom it is about |
+| What | "User → guest", "Guest → user", "Extended (new end date)", "Ended" or "Password link sent". "brought back" is added when a guest was brought back |
+| By | Who did it. "(automatic)" when the nightly job ended the guest |
+| Reason | The reason entered |
+
+- Changes of role groups are also recorded in the history of permission changes.
+
+<!-- Screenshot: the "Records" tab (ideally with an "(automatic)" row) -->
 
 ## The notice before the end, and the nightly job
 Every night at 4:10, the job "Guests: tell before a guest ends, end the guests who do not sign in" runs.
 
-- 7 days before a guest's end date, the user who invited them is told by mail (once a guest). When nobody invited them, or that user is gone, the system administrators are told.
-- Guests who have not signed in for "Days without sign-in before a guest ends" are ended.
+- 7 days before a guest's end date, the user who invited them is told by mail (once for each end date; after an extension they are told again). When nobody invited them, or that user is gone, the system administrators are told.
+- Guests who have not signed in for "Days without sign-in before a guest ends" are ended. This is kept in the "Records" tab as "(automatic)".
 
 This job needs the scheduled jobs (cron) to be set up. See [Scheduled jobs](/scheduled_jobs). The command is `php artisan exment:guest-daily`. While "Guests (people from outside)" is off, it does nothing.
 
@@ -114,7 +154,7 @@ Make someone a guest, for example a person who left and now works on contract.
 1. In "Make a user a guest" on the guests page, enter a mail address or user code and click "Check".
 2. The next page shows what the person has now. For each item, choose what happens "After the switch".
 3. If you chose "Give to someone else" for any item, enter a mail address or user code in "User to give them to" (another person, not a guest).
-4. Enter the "Reason" (required). You can also enter the company and "May sign in until" (when empty, 90 days).
+4. Enter the "Reason" (required). You can also enter the company and "May sign in until" (90 days if empty).
 5. Click "Make a guest".
 
 | Item | Choices (bold: the default) |
@@ -131,9 +171,7 @@ Make someone a guest, for example a person who left and now works on contract.
 - Even if role groups or organizations are kept, a guest cannot use the "everyone" settings or system permissions.
 - All their open sessions are closed.
 - Up to 5,000 records in charge can be given to someone else. If there are more, give some of them by hand first. No notifications are sent when records are given.
-- The switch is recorded with who, when, why and what was taken off. Changes of role groups are also recorded in the history of permission changes.
-
-<!-- To check: where the record of the switches can be seen on screen (the logs page or other) -->
+- The switch is kept in the "Records" tab.
 
 A user cannot be switched when they are:
 
@@ -141,16 +179,39 @@ A user cannot be switched when they are:
 - Yourself
 - Already a guest
 - Outside the domains of "Rules for guests", or when the guests have reached the limit
+- A person who signs in only with SSO or LDAP and has no mail address
 
-Note: A person who signed in with single sign-on (SSO) or LDAP also becomes a guest. But a guest can sign in only with a password of Exment.
-
-<!-- To check: how a person who signed in only with SSO or LDAP gets a password of Exment after becoming a guest -->
 <!-- Screenshot: the "Make a user a guest" check page (the table of Item / Now / After the switch) -->
+
+### People who sign in only with SSO or LDAP
+A guest signs in only with a password of Exment. So when a person who signs in only with single sign-on (SSO) or LDAP becomes a guest, a link to choose a password is sent by mail.
+
+1. The check page shows "This person signs in only with single sign-on (SSO) or LDAP. …".
+2. After you click "Make a guest", "The person is now a guest. A link to choose a password was sent by mail." is shown.
+3. The person opens the link in the mail. It works once, for 7 days.
+4. "Choose the password you sign in with as a guest." is shown. They enter the password twice, check "I agree to the terms" and click "Start".
+5. They sign in with their mail address and the new password.
+
+- A person with no mail address cannot be switched. Add a mail address first.
+- If the mail cannot be sent, "The person is now a guest, but the mail with the link to choose a password could not be sent." is shown. The switch is done. Check [the mail settings](/mailsend_setting), then send the link again as below.
+- When the guest ends ("End now", ended by the nightly job, or switched back to a user), the unused links stop working. A link of an ended guest does not work.
+
+**Send the link again** (the mail did not arrive, or 7 days have passed)
+
+1. In the "Guests" tab, click "Send the link to choose a password again" for the person.
+2. "A new link is sent and the old one stops working. Send it?" is shown. Click OK to send.
+3. A new link (once, for 7 days) is mailed, and the old links stop working. It is kept in the "Records" tab as "Password link sent".
+
+- It cannot be sent to a person who already has a password of Exment, or to an ended guest ("This person needs no link to choose a password" is shown).
+
+<!-- Screenshot: "Send the link to choose a password again" in the "Guests" tab, and its confirm dialog -->
+<!-- Screenshot: the check page for a person who signs in only with SSO or LDAP (the note about the password link) -->
+<!-- Screenshot: the page of the "Choose a password" link (password twice, terms) -->
 
 ## Make a guest a user (system administrators)
 Make a guest an ordinary user, for example a partner who joined the company.
 
-1. In the "Guests" list on the guests page, click "Make a user" for the person.
+1. In the "Guests" tab, click "Make a user" for the person.
 2. "Domain of the email address" is shown. Check that it is your company's.
 3. Check the role groups and organizations to give.
 4. "Ask for a new password at the next sign-in" is on at first.
@@ -162,19 +223,22 @@ Make a guest an ordinary user, for example a partner who joined the company.
 <!-- Screenshot: the "Make a guest a user" page (domain, role groups, organizations, reason) -->
 
 ## Mail templates
-Two mail templates are used. They are made the first time they are needed. You can change the text on the [Mail templates](/mail) page.
+Three mail templates are used. They are made the first time they are needed. You can change the text on the [Mail templates](/mail) page.
 
 | Template | When |
 |---|---|
 | Invitation of a guest | When an invitation is sent |
+| Guest: choose a password | When a person who signs in only with SSO or LDAP becomes a guest |
 | A guest ends soon | 7 days before a guest's end date, to the user who invited them |
 
-- The body of the invitation mail (with its link) is not kept in the history of sent mails.
+- The bodies of the invitation mail and the password mail (with their links) are not kept in the history of sent mails.
 - To send mail, [the mail settings](/mailsend_setting) are needed.
 
 ## Limits
-- Only system administrators invite, switch and end guests.
+- Only system administrators invite, switch, extend and end guests.
+- A guest always has an end date. A guest without one cannot be made.
 - A guest signs in only with a password of Exment.
+- A guest's two-factor code is always sent by mail.
 - A guest cannot make API keys or app passwords.
 - When the server setting `EXMENT_GUEST_MAX` (in `.env`) has a number, "Guests at most" cannot be more than it.
 
@@ -185,9 +249,13 @@ Two mail templates are used. They are made the first time they are needed. You c
 | "People of the domain "…" cannot be guests under the rules for guests" | The domains in "Rules for guests" |
 | "The guests have reached the limit (○)" | End guests no longer needed, revoke waiting invitations, or change the limit |
 | The invitation link shows "This link of an invitation cannot be used" | It was used, 7 days have passed, or it was revoked. Send a new invitation. It is also shown while "Guests (people from outside)" is off |
-| A guest sees "Guest sign-in is not available now, or it has expired" | Is "Guests (people from outside)" on? Has the end date passed? Was the guest ended? Does the guest sign in with SSO or LDAP? |
+| A guest sees "Guest sign-in is not available now, or it has expired" | Is "Guests (people from outside)" on? Has the end date passed (you can bring the guest back in the "Guests" tab)? Does the guest sign in with SSO or LDAP? |
+| "The new end date must be after tomorrow." | Choose a new end date after tomorrow when extending or bringing back |
+| "This person has no mail address, so the link to choose a password cannot be sent." | Add a mail address to the person first |
 | The invitation link returns 429 | It was opened many times in a short time. Wait a minute |
-| The guests page returns 403 | Are you a system administrator? Is "Guests (people from outside)" on? |
+| The guests page returns 404 | Is "Guests (people from outside)" on? |
+| The guests page returns 403 | Are you signed in as a system administrator? |
+| "Guests" is not in the menu | Is "Guests (people from outside)" on? Save [Feature Management](/feature) to add it to the menu |
 | The mail before the end does not arrive | Do the scheduled jobs (cron) run? The mail settings |
 | "A system administrator cannot be made a guest" | Take them out of the system administrators in the system settings first |
 
@@ -201,5 +269,6 @@ Two mail templates are used. They are made the first time they are needed. You c
 - [Login (2-factor authentication)](/login_2factor)
 - [API keys](/api_key)
 - [Mail templates](/mail)
+- [Mail settings](/mailsend_setting)
 - [Scheduled jobs](/scheduled_jobs)
 - [System settings](/system_setting)
