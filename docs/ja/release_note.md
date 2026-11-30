@@ -23,6 +23,7 @@
     - フォームのトークンの期限が切れて保存できなかったときは、エラーの画面でなく、もとの画面にもどって「ページの有効期限が切れました」と出し、入力した値をもどします（パスワードなどはもどしません）。スクリプトからの呼び出しには 419 を返しますメッセージは、使う人の言語で出します（[#2308](https://github.com/exceedone/exment/pull/2308)・[#2311](https://github.com/exceedone/exment/pull/2311)・[#2328](https://github.com/exceedone/exment/pull/2328)）
     - 古いメニューの項目「通知」（「設定：データと画面」の下）は、アップデートで消えます（`remove_old_notify_menu`）。通知の設定の画面（/notify）は、今までどおり開けます（[#2294](https://github.com/exceedone/exment/pull/2294)）
     - メニューのグループ「ITサポート」の名前を「サポートデスク」にしました（同梱のプラグインも ExmentSupportDesk になりました。新しいサイト。今のサイトは、プラグインが 1 回だけ名前を変えます）（[#2299](https://github.com/exceedone/exment/pull/2299)・[#2322](https://github.com/exceedone/exment/pull/2322)）
+    - `${file:列名}` は、ファイルと画像の列だけに使えます。ほかの種類の列を書くと空になります。
 - **プラグイン・カスタムスクリプトをお使いの方へ**
     - 画面の土台（exment-admin-core）が 2.x（2.1.1 以上）になり、古い JavaScript のライブラリが無くなりました（ISS02862）。公式のプラグインは対応ずみです。ご自分で作ったプラグイン・カスタムスクリプトは、次をたしかめてください。
     - **メッセージは文字として出ます**：`admin_info()`・`admin_success()`・`admin_warning()`・`admin_error()`（`*_once()` も）・`admin_toastr()` のメッセージは、HTML ではなく文字として出ます。HTML（`<br>`・リンクなど）を使うときは `admin_html_message()` で包み、中の値は `e()` で囲んでください。包まないと、タグがそのまま文字で出ます。詳細は「[v7.3 へのアップデート](/ja/update/v7_3_0)」（[#2337](https://github.com/exceedone/exment/pull/2337)・[#2339](https://github.com/exceedone/exment/pull/2339)）
