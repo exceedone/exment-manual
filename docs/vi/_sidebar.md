@@ -76,6 +76,7 @@
  
 * 【9. Các chức năng tiêu chuẩn khác】
   * [Chia sẻ tệp](/vi/file_server)
+  * [Chia sẻ tệp qua WebDAV](/vi/file_server_webdav)
   * [Mẫu](/vi/template)
   * [Sao lưu / Khôi phục](/vi/backup)
   * [Menu](/vi/menu)

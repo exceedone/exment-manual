@@ -76,6 +76,7 @@
  
 * 【9. Other standard functions】
   * [File sharing](/file_server)
+  * [File sharing in WebDAV](/file_server_webdav)
   * [Template](/template)
   * [Backup](/backup)
   * [Menu](/menu)

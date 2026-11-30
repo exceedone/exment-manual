@@ -76,6 +76,7 @@
  
 * 【9. その他標準機能】
   * [ファイル共有](/ja/file_server)
+  * [ファイル共有を WebDAV で開く](/ja/file_server_webdav)
   * [テンプレート](/ja/template)
   * [バックアップ・リストア](/ja/backup)
   * [メニュー](/ja/menu)
