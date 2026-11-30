@@ -119,7 +119,7 @@ Các phần trên là tính năng của chính Exment. Khi cài plugin chính th
 
 ## Cài đặt cho quản trị viên
 - **Gửi email**: bảo đảm Exment gửi được email ([Thiết lập gửi email](/vi/mailsend_setting)).
-- **Bố cục chứng từ và đơn vị phát hành**: để phát hành chứng từ, cần có bố cục chứng từ đang hiệu lực và đã đăng ký đơn vị phát hành (tên công ty...). <!-- Cần xác nhận: tên trang hướng dẫn về bố cục chứng từ và đơn vị phát hành (chưa có) -->
+- **Bố cục chứng từ và đơn vị phát hành**: để phát hành chứng từ, cần có bố cục chứng từ đang hiệu lực và đã đăng ký đơn vị phát hành (tên công ty...). Xem [Bố cục chứng từ](/vi/document_layout) và [Đơn vị phát hành](/vi/document_issuer).
 - **URL của trang nhận**: trang nhận nằm ở `/receive/`, ngoài trang quản trị (`/admin`). Người nhận mở từ internet, nên đừng chặn URL này ở máy chủ web, reverse proxy hay WAF. Giới hạn địa chỉ IP cho các màn hình của Exment không áp dụng cho trang này.
 - Có thể đổi phần `receive` bằng `EXMENT_DOCUMENT_RECEIVE_PATH` trong `.env`.
 - Trang nhận được trả về với cài đặt để công cụ tìm kiếm không đưa vào kết quả.
