@@ -77,7 +77,7 @@ Các phần có thể chọn:
 
 ![Bố cục mới (chọn bảng)](../img/document_layout/vi_d03_layout_new.png)
 
-<!-- Ảnh màn hình: Bố cục mới (loại chứng từ và cột chọn cho từng phần) -->
+![Loại chứng từ và cột cho từng phần](../img/document_layout/vi_d03b_layout_new_step2.png)
 
 ### Tạo cùng lúc chứng từ của gói bán hàng
 Khi site có các bảng của "Bán hàng (CRM / SFA)" (báo giá, đơn hàng, phiếu giao hàng, hóa đơn, biên lai) và có bảng chưa có bố cục, danh sách hiện nút [Tạo chứng từ của gói bán hàng].  
