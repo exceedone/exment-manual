@@ -44,7 +44,7 @@ Only system administrators can open the guests page.
 
 At the top of the page are "Invite a guest", "Rules for guests" and "Make a user a guest". Below them are three tabs: "Guests", "Invitations" and "Records".
 
-<!-- Screenshot: the menu "Settings: System" > "Guests" (after "Data Sync") -->
+!["Settings: System" > "Guests" in the menu (Japanese screen)](ja/img/guest/guest_menu_row.png)
 ![The guests page (Japanese screen)](ja/img/guest/guest_1_tab_guests.png)
 
 ## Invite a guest (system administrators)
@@ -210,7 +210,9 @@ A guest signs in only with a password of Exment. So when a person who signs in o
 
 - It cannot be sent to a person who already has a password of Exment, or to an ended guest ("This person needs no link to choose a password" is shown).
 
-<!-- Screenshot: "Send the link to choose a password again" in the "Guests" tab, and its confirm dialog -->
+![Send the link to choose a password again (Japanese screen)](ja/img/guest/guest_password_link_button.png)
+
+![Send the link to choose a password again (Japanese screen)](ja/img/guest/guest_password_link_confirm.png)
 ![Check page for an SSO or LDAP user (Japanese screen)](ja/img/guest/guest_6_to_guest_sso.png)
 
 ![The Choose a password page (Japanese screen)](ja/img/guest/guest_8_password_link.png)

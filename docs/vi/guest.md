@@ -44,7 +44,7 @@ Chỉ quản trị viên hệ thống mở được màn hình khách.
 
 Phía trên màn hình có "Mời khách", "Quy tắc cho khách" và "Chuyển người dùng thành khách". Bên dưới có 3 tab: "Khách", "Lời mời" và "Lịch sử".
 
-<!-- Ảnh màn hình: menu "Cài đặt: Hệ thống" > "Khách" (sau "Đồng bộ dữ liệu") -->
+!["Cài đặt: Hệ thống" > "Khách" trên menu (màn hình tiếng Nhật)](../ja/img/guest/guest_menu_row.png)
 ![Màn hình khách](../ja/img/guest/vi_guest_1_tab_guests.png)
 
 ## Mời khách (quản trị viên hệ thống)
@@ -210,7 +210,9 @@ Khách chỉ đăng nhập được bằng mật khẩu của Exment. Vì vậy,
 
 - Không gửi được cho người đã có mật khẩu Exment, hoặc cho khách đã kết thúc (hiện "Người này không cần liên kết đặt mật khẩu").
 
-<!-- Ảnh màn hình: nút "Gửi lại liên kết đặt mật khẩu" trong tab "Khách" và hộp thoại xác nhận -->
+![Gửi lại liên kết đặt mật khẩu (màn hình tiếng Nhật)](../ja/img/guest/guest_password_link_button.png)
+
+![Gửi lại liên kết đặt mật khẩu (màn hình tiếng Nhật)](../ja/img/guest/guest_password_link_confirm.png)
 ![Trang kiểm tra cho người dùng SSO hoặc LDAP](../ja/img/guest/vi_guest_6_to_guest_sso.png)
 
 ![Màn hình đặt mật khẩu](../ja/img/guest/vi_guest_8_password_link.png)
