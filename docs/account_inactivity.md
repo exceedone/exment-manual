@@ -19,7 +19,7 @@ Note: It is off at first. A system administrator turns on "Review of accounts no
 - the day the user was made
 - the last use of an API key (when "For accounts that use API keys, a day the key was used counts as a sign-in" is on; on at first)
 
-The counting starts from the first night the nightly job runs after the feature is turned on. Until "Days without signing in before telling" (90 at first) have passed since that night, nobody is told or stopped.  
+The counting starts from the first night the nightly job runs after the feature is turned on. Until "Days without signing in before telling" (90 at first) have passed since that night, nobody is told or stopped. When the job has not run for 7 days or more (for example while the feature was off), the counting starts again from the night it runs.  
 The record of sign-ins is kept from v7.3.0. So a site updated from v7.2 does not tell everybody on the first night either.
 
 These people are not counted:

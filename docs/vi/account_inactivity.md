@@ -19,7 +19,7 @@ Trang này dành cho quản trị viên hệ thống.
 - ngày tạo người dùng
 - lần cuối dùng khóa API (khi bật "Với tài khoản dùng khóa API, ngày có dùng khóa cũng được tính là đã đăng nhập"; ban đầu bật)
 
-Việc đếm bắt đầu từ đêm đầu tiên xử lý hằng đêm chạy sau khi bật tính năng. Cho đến khi "Số ngày không đăng nhập trước khi thông báo" (ban đầu 90 ngày) trôi qua kể từ đêm đó, không ai được thông báo và không ai bị tạm dừng.  
+Việc đếm bắt đầu từ đêm đầu tiên xử lý hằng đêm chạy sau khi bật tính năng. Cho đến khi "Số ngày không đăng nhập trước khi thông báo" (ban đầu 90 ngày) trôi qua kể từ đêm đó, không ai được thông báo và không ai bị tạm dừng. Nếu xử lý không chạy từ 7 ngày trở lên (ví dụ khi tính năng bị tắt), việc đếm bắt đầu lại từ đêm xử lý chạy lại.  
 Bản ghi đăng nhập được lưu từ v7.3.0. Vì vậy, site cập nhật từ v7.2 cũng không thông báo cho mọi người vào đêm đầu tiên.
 
 Những người sau không được đếm:
