@@ -11,7 +11,7 @@ Trang này dành cho quản trị viên hệ thống bắt đầu rà soát, và
 2. Những người dùng hiện có thể đăng nhập được ghi lại như tại thời điểm bắt đầu.
 3. Người dùng được giao cho "người rà soát" đã chỉ định cho từng tổ chức. Người rà soát được thông báo qua email.
 4. Người rà soát chọn "Giữ nguyên / Gỡ bỏ / Thay đổi" cho những người dùng được giao.
-5. Quản trị viên hệ thống điều chỉnh quyền dựa trên các quyết định. Người dùng được quyết định "Gỡ bỏ" có thể bị tạm dừng ngay từ màn hình này.
+5. Quản trị viên hệ thống điều chỉnh quyền dựa trên các quyết định. Người dùng được quyết định "Gỡ bỏ" có thể bị tạm dừng ngay từ màn hình này (khi "Rà soát tài khoản không sử dụng" đang bật).
 6. Quản trị viên hệ thống đóng đợt rà soát. Các đợt đã đóng được hiển thị trong báo cáo kiểm toán CNTT.
 
 **Bản thân việc rà soát không thay đổi quyền.** Người thay đổi quyền là quản trị viên hệ thống.
@@ -81,10 +81,10 @@ Màn hình của đợt rà soát liệt kê những người dùng được gia
 Việc rà soát không thay đổi quyền. Quản trị viên hệ thống xem các quyết định và điều chỉnh quyền.
 
 - Với "Thay đổi", hãy sửa [nhóm vai trò](/vi/role_group) hoặc [tổ chức](/vi/organization).
-- Dòng được quyết định "Gỡ bỏ" có nút [Tạm dừng]. Nút này tạm dừng tài khoản đó. Lý do là "“Gỡ bỏ” trong đợt rà soát quyền “(tên đợt rà soát)”" kèm ghi chú. Về tài khoản đã tạm dừng, xem [Tài khoản không sử dụng](/vi/account_inactivity).
+- Dòng được quyết định "Gỡ bỏ" có nút [Tạm dừng]. Nút này chỉ hiện khi "Rà soát tài khoản không sử dụng" đang bật trong [Quản lý tính năng](/vi/feature), vì tài khoản đã dừng được khôi phục trên màn hình đó. Nút này tạm dừng tài khoản đó. Lý do là "“Gỡ bỏ” trong đợt rà soát quyền “(tên đợt rà soát)”" kèm ghi chú. Về tài khoản đã tạm dừng, xem [Tài khoản không sử dụng](/vi/account_inactivity).
 - Người dùng đã bị tạm dừng có dấu "Đã tạm dừng".
 
-<!-- Xác nhận: nút [Tạm dừng] hoạt động cả khi "Rà soát tài khoản không sử dụng" đang tắt, nhưng để khôi phục cần màn hình "Tài khoản không dùng". Xác nhận có nên khuyên bật cả hai tính năng -->
+Khi tính năng này tắt, dòng đó hiện thay vào: "Để dừng tài khoản, hãy bật "Rà soát tài khoản không sử dụng" trong Quản lý tính năng (tài khoản đã dừng được khôi phục trên màn hình đó)."
 
 <!-- Ảnh màn hình: nút [Tạm dừng] ở dòng "Gỡ bỏ" -->
 

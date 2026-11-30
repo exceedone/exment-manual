@@ -19,7 +19,8 @@ Note: It is off at first. A system administrator turns on "Review of accounts no
 - the day the user was made
 - the last use of an API key (when "For accounts that use API keys, a day the key was used counts as a sign-in" is on; on at first)
 
-<!-- Check: the record of sign-ins (login_logs) is kept from v7.3.0. Sign-ins before that are not in "the last sign-in". Confirm how to word this for sites updated from v7.2 -->
+The counting starts from the first night the nightly job runs after the feature is turned on. Until "Days without signing in before telling" (90 at first) have passed since that night, nobody is told or stopped.  
+The record of sign-ins is kept from v7.3.0. So a site updated from v7.2 does not tell everybody on the first night either.
 
 These people are not counted:
 
@@ -181,7 +182,7 @@ These mail templates are used. They are made the first time they are needed. You
 | "This is the last system administrator, so it cannot be stopped." | No other system administrator who is not stopped remains. Make another system administrator first |
 | "You cannot stop your own account." | Ask another system administrator |
 | "That user was not found." | Check the mail address or user code |
-| Many people were told the first night | The first night tells everyone past the days. They are stopped only after "Days after telling before stopping". To never stop, set it to 0 |
+| Many people were told on the night "Days without signing in before telling" had passed after turning it on | The people who have not used it since the counting started are told together on that night. They are stopped only after "Days after telling before stopping". To never stop, set it to 0 |
 | People past their leaving date are not stopped | Is the action "Stop (automatic)"? Is the number over the limit (the administrators get a mail)? Is it the leaving date itself? Are the scheduled jobs (cron) running? |
 | The mail does not arrive | The mail send setting. Does the person have a mail address? Are the scheduled jobs (cron) running? |
 | The page says "This feature is not used on this site." | Is "Review of accounts not used" on? |

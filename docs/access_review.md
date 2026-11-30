@@ -11,7 +11,7 @@ Note: It is off at first. A system administrator turns on "Periodic review of pe
 2. The users who may sign in now are written down as they are when it starts.
 3. The users are given to the "reviewer" chosen for each organization. The reviewers are told by mail.
 4. The reviewers decide keep, remove or change for the users given to them.
-5. A system administrator changes the permissions from the decisions. A user decided "Remove" can be stopped from this page.
+5. A system administrator changes the permissions from the decisions. A user decided "Remove" can be stopped from this page (while "Review of accounts not used" is on).
 6. A system administrator closes the review. Closed reviews are in the IT audit report.
 
 **The review itself changes no permission.** A system administrator changes them.
@@ -81,10 +81,10 @@ The page of a review lists the users given to you, one per row. System administr
 The review changes no permission. A system administrator looks at the decisions and changes the permissions.
 
 - For "Change", change the [role groups](/role_group) or [organizations](/organization).
-- A row decided "Remove" has a [Stop] button. It stops that account. The reason is '"Remove" in the review of permissions "(name of the review)"' and the comment. For stopped accounts, see [Accounts not used](/account_inactivity).
+- A row decided "Remove" has a [Stop] button. The button is shown only while "Review of accounts not used" is on in [Feature Management](/feature), because a stopped account is brought back on its page. It stops that account. The reason is '"Remove" in the review of permissions "(name of the review)"' and the comment. For stopped accounts, see [Accounts not used](/account_inactivity).
 - A stopped user has a "Stopped" mark.
 
-<!-- Check: [Stop] works even while "Review of accounts not used" is off, but bringing the account back needs the "Accounts not used" page. Confirm whether to tell users to turn both on -->
+While it is off, the row shows instead: "To stop the account, turn on "Review of accounts not used" in Feature Management (a stopped account is brought back on its page)."
 
 <!-- Screenshot: the [Stop] button on a "Remove" row -->
 

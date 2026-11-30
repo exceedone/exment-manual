@@ -19,7 +19,8 @@ Trang này dành cho quản trị viên hệ thống.
 - ngày tạo người dùng
 - lần cuối dùng khóa API (khi bật "Với tài khoản dùng khóa API, ngày có dùng khóa cũng được tính là đã đăng nhập"; ban đầu bật)
 
-<!-- Xác nhận: bản ghi đăng nhập (login_logs) được lưu từ v7.3.0. Các lần đăng nhập trước đó không nằm trong "lần đăng nhập cuối". Xác nhận cách viết cho các site cập nhật từ v7.2 -->
+Việc đếm bắt đầu từ đêm đầu tiên xử lý hằng đêm chạy sau khi bật tính năng. Cho đến khi "Số ngày không đăng nhập trước khi thông báo" (ban đầu 90 ngày) trôi qua kể từ đêm đó, không ai được thông báo và không ai bị tạm dừng.  
+Bản ghi đăng nhập được lưu từ v7.3.0. Vì vậy, site cập nhật từ v7.2 cũng không thông báo cho mọi người vào đêm đầu tiên.
 
 Những người sau không được đếm:
 
@@ -181,7 +182,7 @@ Các mẫu thông báo sau được dùng. Chúng được tạo vào lần đ�
 | Hiện "Đây là quản trị viên hệ thống cuối cùng nên không thể tạm dừng." | Không còn quản trị viên hệ thống nào khác chưa bị tạm dừng. Hãy tạo thêm quản trị viên hệ thống trước |
 | Hiện "Không thể tạm dừng tài khoản của chính mình." | Hãy nhờ quản trị viên hệ thống khác |
 | Hiện "Không tìm thấy người dùng này." | Kiểm tra địa chỉ email hoặc mã người dùng |
-| Đêm đầu tiên có nhiều người nhận thông báo | Đêm đầu tiên thông báo cho tất cả những người đã quá số ngày. Họ chỉ bị tạm dừng sau "Số ngày từ khi thông báo đến khi tạm dừng". Nếu không muốn tạm dừng, đặt số ngày này là 0 |
+| Nhiều người nhận thông báo vào đêm "Số ngày không đăng nhập trước khi thông báo" vừa trôi qua sau khi bật | Những người chưa sử dụng lần nào kể từ khi bắt đầu đếm được thông báo cùng lúc vào đêm đó. Họ chỉ bị tạm dừng sau "Số ngày từ khi thông báo đến khi tạm dừng". Nếu không muốn tạm dừng, đặt số ngày này là 0 |
 | Người đã quá ngày nghỉ việc không bị tạm dừng | Lựa chọn có phải "Tạm dừng (tự động)" không? Số người có vượt giới hạn không (quản trị viên nhận email)? Có phải đúng ngày nghỉ việc không? Tác vụ theo lịch (cron) có chạy không? |
 | Không nhận được email | Thiết lập gửi email. Người đó có địa chỉ email không? Tác vụ theo lịch (cron) có chạy không? |
 | Màn hình hiện "Tính năng này không được sử dụng trên trang này." | "Rà soát tài khoản không sử dụng" có đang bật không? |
