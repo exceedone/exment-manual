@@ -53,7 +53,7 @@ Secrets are not in the backup, so set them yourself in the `.env` of the server 
 | Secrets the backup did not carry are not in the .env of this server: (names). ... | Set the named secrets in `.env`. Without them, the features that use them may not work |
 | The APP_KEY is not the one of the site the backup was taken on. ... | Set the `APP_KEY` of the site the backup was taken on in `.env` |
 
-- The warnings are shown in the result of the restore and written to the log.
+- A restore with either warning ends as "Warning", not "Succeeded". Restored from the screen, the end screen says plainly that some values may not be read. The names of the missing secrets and the rest are in the history of the backups and the log, after signing in.
 - A name counts as set when `.env` has it (also in the form `export NAME=...`) or when it is in the environment of the server. An empty value or a commented-out line counts as not set.
 - The `APP_KEY` warning is also shown for a backup taken without "Config files".
 - A backup taken before v7.3.1 has neither the list of names nor the fingerprint of `APP_KEY`, so there is no warning.

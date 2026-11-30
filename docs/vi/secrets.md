@@ -53,7 +53,7 @@ Bí mật không nằm trong bản sao lưu, nên hãy tự đặt chúng vào `
 | Có bí mật không nằm trong bản sao lưu và cũng không có trong .env của máy chủ này: (tên). ... | Đặt các bí mật có tên đó vào `.env`. Nếu không, các chức năng dùng chúng có thể không chạy |
 | APP_KEY khác với APP_KEY của trang đã tạo bản sao lưu. ... | Đặt `APP_KEY` của trang đã tạo bản sao lưu vào `.env` |
 
-- Cảnh báo hiện trong kết quả khôi phục và được ghi vào log.
+- Lần khôi phục có một trong hai cảnh báo sẽ kết thúc là "Cảnh báo", không phải "Thành công". Khi khôi phục từ màn hình, màn hình cuối nói rõ rằng có thể một số giá trị không đọc được. Tên các bí mật còn thiếu và chi tiết khác xem trong lịch sử sao lưu và log sau khi đăng nhập.
 - Một tên được xem là "có" khi `.env` có nó (kể cả dạng `export NAME=...`) hoặc khi nó có trong biến môi trường của máy chủ. Giá trị trống hoặc dòng đã comment được xem là "không có".
 - Cảnh báo về `APP_KEY` cũng hiện với bản sao lưu không chọn "Tệp cấu hình".
 - Bản sao lưu tạo trước v7.3.1 không có danh sách tên lẫn dấu của `APP_KEY`, nên không có cảnh báo.
