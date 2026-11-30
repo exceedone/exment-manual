@@ -166,7 +166,9 @@ These mail templates are used. They are made the first time they are needed. You
 - Sending mail needs the [Mail send setting](/mailsend_setting).
 - A person without a mail address gets no mail. They are still counted as "Told", and stopped after the days.
 
-<!-- Check: "Accounts not used (administrators)" goes only to the system administrators of the system setting, while "Stopping at the leaving dates held" also goes to people with the "System" permission by a role group (the code differs). Confirm whether to write the difference -->
+- "System administrators" in the table are the system administrators of the system setting and the people with the "System" permission by a role group (the people of its organizations too).
+- When an account is stopped (by the night or by hand), the person gets no mail. It is kept in "Records".
+- Each template is made once, in the language of the time it is made, and the same text goes to everybody. For another language, change the text on the [Mail template](/mail) page.
 
 ## When the feature is turned off
 - The page and menu cannot be used, and the nightly job does nothing.

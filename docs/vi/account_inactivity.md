@@ -166,7 +166,9 @@ Các mẫu thông báo sau được dùng. Chúng được tạo vào lần đ�
 - Để gửi email, cần [Thiết lập gửi email](/vi/mailsend_setting).
 - Người không có địa chỉ email sẽ không nhận được email. Tuy vậy vẫn được tính là "Đã thông báo" và sẽ bị tạm dừng sau số ngày đã đặt.
 
-<!-- Xác nhận: "Danh sách tài khoản không sử dụng (quản trị viên)" chỉ gửi cho quản trị viên hệ thống trong thiết lập hệ thống, còn "Đã hoãn tạm dừng theo ngày nghỉ việc" gửi cả cho người có quyền "Hệ thống" qua nhóm vai trò (mã nguồn khác nhau). Xác nhận có nên viết rõ sự khác biệt -->
+- "Quản trị viên hệ thống" trong bảng là quản trị viên hệ thống trong thiết lập hệ thống và những người có quyền "Hệ thống" qua nhóm vai trò (cả người trong các tổ chức của nhóm).
+- Khi tài khoản bị tạm dừng (do xử lý ban đêm hay làm bằng tay), người đó không nhận email. Việc này được lưu trong "Bản ghi".
+- Mỗi mẫu chỉ được tạo một lần, bằng ngôn ngữ lúc tạo, và cùng một nội dung được gửi cho mọi người. Muốn dùng ngôn ngữ khác, hãy sửa nội dung ở màn hình [Mẫu thông báo](/vi/mail).
 
 ## Khi tắt tính năng
 - Màn hình và menu không dùng được, xử lý hằng đêm không làm gì.

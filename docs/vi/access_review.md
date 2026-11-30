@@ -26,7 +26,7 @@ Trang này dành cho quản trị viên hệ thống bắt đầu rà soát, và
 - Khách không mở được.
 - Khi tắt, mở URL sẽ hiện "Tính năng này không được sử dụng trên trang này." (404).
 
-<!-- Xác nhận: với người rà soát không phải quản trị viên hệ thống, mục "Rà soát quyền" có hiện dưới "Cài đặt: Hệ thống" không (menu cha có hiện không) -->
+- Người rà soát không phải quản trị viên hệ thống cũng thấy "Rà soát quyền" trên menu (cùng menu cha "Cài đặt: Hệ thống") khi có người được giao cho họ trong một đợt rà soát đang mở. Người không được giao ai thì không thấy.
 
 <!-- Ảnh màn hình: menu "Cài đặt: Hệ thống" > "Rà soát quyền" (dưới "Tài khoản không dùng") -->
 <!-- Ảnh màn hình: toàn bộ màn hình (Bắt đầu rà soát, Rà soát định kỳ, Danh sách rà soát) -->
@@ -135,6 +135,8 @@ Các mẫu thông báo sau được dùng. Chúng được tạo vào lần đ�
 |---|---|
 | Yêu cầu rà soát quyền | Khi bắt đầu đợt rà soát (gửi người rà soát) |
 | Rà soát quyền: sắp đến hạn | Trước hạn (gửi người rà soát còn người dùng chưa quyết định) |
+- Người thuộc tổ chức không có người rà soát sẽ được gửi cho quản trị viên hệ thống (quản trị viên hệ thống trong thiết lập hệ thống và những người có quyền "Hệ thống" qua nhóm vai trò).
+- Mỗi mẫu chỉ được tạo một lần, bằng ngôn ngữ lúc tạo, và cùng một nội dung được gửi cho mọi người.
 
 - Để gửi email, cần [Thiết lập gửi email](/vi/mailsend_setting).
 

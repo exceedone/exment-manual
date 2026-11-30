@@ -26,7 +26,7 @@ Note: It is off at first. A system administrator turns on "Periodic review of pe
 - Guests cannot open it.
 - While it is off, the URL shows "This feature is not used on this site." (404).
 
-<!-- Check: for a reviewer who is not a system administrator, whether "Review of permissions" shows under "Settings: System" (whether the parent menu is shown too) -->
+- A reviewer who is not a system administrator also sees "Review of permissions" in the menu (and its parent "Settings: System") while an open review gives them people to review. People with nobody to review do not see it.
 
 <!-- Screenshot: the menu "Settings: System" > "Review of permissions" (below "Accounts not used") -->
 <!-- Screenshot: the whole page (Start a review, Periodic review, Reviews) -->
@@ -135,6 +135,8 @@ These mail templates are used. They are made the first time they are needed. You
 |---|---|
 | Review of permissions | A review starts (to the reviewers) |
 | Review of permissions: due soon | Before the due date (to the reviewers who still have users not decided) |
+- The people of an organization with no reviewer go to the system administrators (the system administrators of the system setting and the people with the "System" permission by a role group).
+- Each template is made once, in the language of the time it is made, and the same text goes to everybody.
 
 - Sending mail needs the [Mail send setting](/mailsend_setting).
 
