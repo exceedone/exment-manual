@@ -17,6 +17,7 @@
   * [Thiết lập bổ sung](/vi/quickstart_more)
   * [Tinh chỉnh hiệu năng](/vi/tuning)
   * [Kiểm tra bảo mật](/vi/security_check)
+  * [Giới hạn truy cập theo quốc gia](/vi/country_filter)
   * [Tác vụ theo lịch](/vi/scheduled_jobs)
   * [Chế độ bảo trì](/vi/maintenance)
   * [(Dành cho người dùng nâng cao) Dự phòng](/vi/redundant)

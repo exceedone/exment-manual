@@ -17,6 +17,7 @@
   * [Additional settings](/quickstart_more)
   * [Tuning](/tuning)
   * [Security check](/security_check)
+  * [Access by country](/country_filter)
   * [Scheduled jobs](/scheduled_jobs)
   * [Maintenance mode](/maintenance)
   * [(For advanced users) Redundancy](/redundant)

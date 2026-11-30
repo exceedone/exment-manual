@@ -17,6 +17,7 @@
   * [追加設定](/ja/quickstart_more)
   * [チューニング](/ja/tuning)
   * [セキュリティチェック](/ja/security_check)
+  * [国別のアクセス制限](/ja/country_filter)
   * [決まった時間の処理](/ja/scheduled_jobs)
   * [メンテナンスモード](/ja/maintenance)
   * [(上級者向け)冗長化](/ja/redundant)

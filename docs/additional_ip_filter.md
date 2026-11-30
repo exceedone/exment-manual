@@ -36,4 +36,8 @@ EXMENT_DISABLE_IP_FILTER=true
 ~~~
 
 
+#### Limit access by country
+You can also limit access by the country of the IP address (v7.3.1 or later). See [Access by country](/country_filter).
+
+
 [←Back to list of additional settings](/quickstart_more)
