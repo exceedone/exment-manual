@@ -148,7 +148,7 @@ SECRETS_VAULT_TOKEN=(token của Vault)
 | Cảnh báo | Đọc được nhưng không có tên nào Exment dùng (`DB_PASSWORD`...) |
 | NG | Không đọc được. Lý do được hiển thị |
 
-<!-- Ảnh màn hình: dòng "Nơi lưu bí mật của máy chủ" của Kiểm tra bảo mật -->
+!["Nơi lưu bí mật của máy chủ" trong kiểm tra bảo mật (màn hình tiếng Nhật)](../ja/img/secrets/s02_security_check_row.png)
 
 ### Cache cấu hình (config:cache)
 Cache cấu hình tạo bằng `php artisan config:cache` không bao giờ chứa bí mật đọc từ dịch vụ.

@@ -148,7 +148,7 @@ SECRETS_VAULT_TOKEN=(the token of Vault)
 | Warning | Read, but it has none of the names Exment uses (`DB_PASSWORD` and the like) |
 | NG | Not read. The reason is shown |
 
-<!-- Screenshot: the row "Where the secrets of the server are" of the Security check -->
+!["Where the secrets of the server are" in the security check (Japanese screen)](ja/img/secrets/s02_security_check_row.png)
 
 ### The config cache (config:cache)
 The config cache made by `php artisan config:cache` never holds the secrets read from the service.

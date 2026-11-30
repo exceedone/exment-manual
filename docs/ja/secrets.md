@@ -148,7 +148,7 @@ SECRETS_VAULT_TOKEN=(Vault のトークン)
 | 警告 | 読めるが、Exment が使う名前（`DB_PASSWORD` など）が 1 つもない |
 | NG | 読めない。理由も出ます |
 
-<!-- 画面の写真: セキュリティチェックの「サーバーの秘密の置き場所」の行 -->
+![セキュリティチェックの「サーバーの秘密の置き場所」](img/secrets/s02_security_check_row.png)
 
 ### 設定のキャッシュ（config:cache）
 `php artisan config:cache` で作る設定のキャッシュには、サービスから読んだ秘密を書きません。
