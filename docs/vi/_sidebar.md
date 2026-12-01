@@ -51,6 +51,7 @@
   * [Dữ liệu](/vi/data)
   * [Danh sách dữ liệu](/vi/data_grid)
   * [Công cụ thao tác trên danh sách dữ liệu](/vi/data_grid_tools)
+  * [Màn hình điện thoại và máy tính bảng](/vi/mobile)
   * [Chi tiết dữ liệu](/vi/data_details)
   * [Đăng ký dữ liệu](/vi/data_form)
   * [Dữ liệu đã xóa](/vi/deleted_data)

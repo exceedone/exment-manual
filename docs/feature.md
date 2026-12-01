@@ -43,6 +43,7 @@ New features of Exment itself:
 | Periodic review of permissions | The people chosen for each organization review the users' role groups, organizations and so on: keep, remove or change (v7.3.1 or later) ([Review of permissions](/access_review)) | `access_review` |
 | Alerts of the logs | Every hour, reads the logs of the hour before and tells the system administrators by the bell and by mail of many exports or reads, sign-ins or exports at night, changes of the permissions of the system, and repeated failed sign-ins or locks. (v7.3.1 and later) [Watching the logs](/log_watch) | `log_alerts` |
 | Tamper detection of the logs | Chains the logs of operations, sign-ins, role group changes and data reads and writes with a keyed hash, so that a change or a deletion is found. The key and where the copies go are set on the server. (v7.3.1 and later) [Watching the logs](/log_watch) | `log_integrity` |
+| Phones and tablets | With the "Modern" screen design, screens narrower than 768px (phones, tablets held upright) are easier to use, with the lists as cards ([Phones and tablets](/mobile)). (v7.3.1 and later) | `mobile_layout` |
 
 Note: File sharing is shown only in versions that have it.
 
