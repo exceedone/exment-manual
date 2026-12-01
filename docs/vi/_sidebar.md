@@ -12,6 +12,7 @@
   * [Thiết lập ban đầu](/vi/first_setting)
   * [Thiết lập hệ thống](/vi/system_setting)
   * [Quản lý tính năng](/vi/feature)
+  * [Thống nhất biểu tượng](/vi/icon_set)
   * [Thông tin cơ bản](/vi/base_info)
   * [Cập nhật phiên bản](/vi/update)
   * [Thiết lập bổ sung](/vi/quickstart_more)

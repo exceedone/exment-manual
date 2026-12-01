@@ -12,6 +12,7 @@
   * [Initial setting](/first_setting)
   * [System setting](/system_setting)
   * [Feature Management](/feature)
+  * [One icon set](/icon_set)
   * [Basic information](/base_info)
   * [Update](/update)
   * [Additional settings](/quickstart_more)
