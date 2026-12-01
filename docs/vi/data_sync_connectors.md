@@ -41,7 +41,7 @@ Mỗi plugin có trang riêng (Misoca: `/plugins/exment_misoca`, freee: `/plugin
 - Số, ngày, tiêu đề và ghi chú được giữ như trong Misoca. Số được lưu cùng bản ghi, nên Exment không cấp số.
 - Thuế suất lấy từ loại thuế của Misoca (10%, giảm 8%, 8%, 5%, miễn thuế). Loại thuế không biết thì thuế suất của dòng đó để trống và được ghi lại trong lần chạy.
 - Số tiền mỗi dòng và tạm tính, thuế, tổng của chứng từ do Exment tính khi lưu. Nếu tổng khác với Misoca, điều này được ghi lại (việc nhập vẫn tiếp tục). Hãy kiểm tra cách làm tròn.
-- PDF của Misoca được giữ làm tệp đính kèm của chứng từ, "Misoca_<số>.pdf". Cùng một PDF không lưu hai lần.
+- PDF của Misoca được giữ làm tệp đính kèm của chứng từ, "Misoca_&lt;số&gt;.pdf". Cùng một PDF không lưu hai lần.
 - Trạng thái hóa đơn lấy từ "đã gửi" và "đã thanh toán" trong Misoca. Nếu trạng thái hiện tại trong Exment cùng nghĩa, trạng thái đó được giữ.
 - Bản ghi đã thay đổi trong Misoca được ghi lại bằng giá trị của Misoca, kể cả khi đã sửa trong Exment. Các dòng của chứng từ cũng được tạo lại như trong Misoca. Hãy sửa trong Misoca, không sửa trong Exment.
 
