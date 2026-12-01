@@ -1,8 +1,8 @@
 # Release notes
 * Click [here](/patch_weakness) for the patch / vulnerability list.
 
-## v7.3.0 (2026/xx/xx)
-- <span class="red bold">The first version of 7.3. It includes everything up to v7.2.8.</span>
+## v7.3.0 (2026/12/01)
+- <span class="red bold">The first version of 7.3. It includes everything up to v7.2.10.</span>
 - How to update: <span class="red bold">from 7.2, `composer update` alone does not reach 7.3.</span> A site installed with composer runs `composer require "exceedone/exment:^7.3" "exceedone/exment-admin-core:^2.1" -W`, then `php artisan exment:update` (simplesoftwareio/simple-qrcode, no longer used, is removed automatically). A zip site is replaced. See "[Update to v7.3](/update/v7_3_0)". PHP 8.2 or later, Laravel 12.
 - There are new tables and new scheduled jobs. Run `exment:update` (the migrations) and keep cron (`php artisan schedule:run`) running.
 - <span class="red bold">All new features are off at first.</span> Turn them on in Feature Management (marked "off by default" below). After the update, the administrators get one bell notice "New features are available". See [here](/feature)

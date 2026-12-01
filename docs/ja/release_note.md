@@ -1,8 +1,8 @@
 # リリースノート
 ※パッチ・脆弱性リストは[こちら](/ja/patch_weakness)
 
-## v7.3.0 (2026/xx/xx)
-- <span class="red bold">7.3 の最初の版です。v7.2.8 までの内容をすべて含みます。</span>
+## v7.3.0 (2026/12/01)
+- <span class="red bold">7.3 の最初の版です。v7.2.10 までの内容をすべて含みます。</span>
 - 更新方法：<span class="red bold">7.2 から上げるときは、`composer update` だけでは上がりません。</span>composer で入れたサイトは、`composer require "exceedone/exment:^7.3" "exceedone/exment-admin-core:^2.1" -W` のあと `php artisan exment:update` を実行します（使わなくなった simplesoftwareio/simple-qrcode は自動で外れます）。zip のサイトは入れかえます。くわしくは「[v7.3 へのアップデート](/ja/update/v7_3_0)」をご覧ください。PHP 8.2 以上、Laravel 12 です。
 - 新しいテーブルと、決まった時間に動く処理が増えます。`exment:update`（マイグレーション）を実行し、cron（`php artisan schedule:run`）を動かしたままにしてください。
 - <span class="red bold">新しい機能は、すべて初めは使いません。</span>「機能の管理」で使うようにしてください（下に「初めは使わない」と書いたもの）。アップデートのあと、管理者のベルに「新しい機能が使えます」のお知らせが 1 回届きます。詳細は[こちら](/ja/feature)
