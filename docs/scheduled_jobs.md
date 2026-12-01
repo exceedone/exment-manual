@@ -31,6 +31,13 @@ Shows when `schedule:run` last ran. When it has not run for more than 10 minutes
 
 The last 20 runs of each job are kept. Change the number with `EXMENT_SCHEDULED_JOBS_KEEP_RUNS` in `.env`.
 
+### Many sites on one server (v7.3.1 or later)
+When many sites run on one server (a SaaS, for example), they all start their daily jobs at the same second. With `EXMENT_SCHEDULE_SPREAD_MINUTES=10` in `.env` (0, the default, is off), the daily and hourly jobs of each site start 0 to 10 minutes later (at most 59).
+- The shift of a site is always the same. It comes from `APP_URL`, or from `EXMENT_SCHEDULE_SPREAD_SEED` when it is set.
+- The jobs every few minutes or every minute, and the batches of plugins, are not shifted.
+- This list shows the shifted times.
+- A daily job set near midnight can start after midnight, on the next date. None of Exment's daily jobs is after 23:00.
+
 ## When a job keeps failing
 A job that failed 3 times in a row is shown in red, and the system administrators are told once, by a notice at the top of the page and a mail. A successful run resets it, and the next run of failures is told again. Change the number with `EXMENT_SCHEDULED_JOBS_ALERT_FAILURES` in `.env`.
 

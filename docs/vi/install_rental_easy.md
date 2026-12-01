@@ -5,6 +5,7 @@ Cách cài Exment lên máy chủ thuê (Xserver, Sakura Internet, v.v.) chỉ b
 
 ## Cần có
 - PHP 8.2 trở lên (chọn trong trang quản lý máy chủ)
+    - Từ v7.3.1, phần kiểm tra máy chủ hiện ⚠ (vẫn cài tiếp được) khi hỗ trợ bảo mật của PHP sẽ kết thúc trong vòng 120 ngày hoặc đã kết thúc. Hỗ trợ bảo mật của PHP 8.2 kết thúc ngày 2026-12-31: nếu máy chủ có, hãy chọn 8.3 trở lên.
 - Một cơ sở dữ liệu **trống**: MySQL 8.0 trở lên, hoặc MariaDB 10.11 trở lên
 - FTP, hoặc trình quản lý tệp của máy chủ (để tải lên và mở tệp)
 - Khoảng 400 MB dung lượng trống

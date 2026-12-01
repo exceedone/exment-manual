@@ -122,7 +122,7 @@ Sau khi xây dựng môi trường xong, hãy cài đặt ứng dụng Exment th
 
 ## Môi trường hoạt động
 ### Máy chủ
-- PHP 8.2 trở lên (`^8.2.0`. Exment7.0.0 yêu cầu PHP8.2 trở lên, theo yêu cầu của Laravel12 mà Exment đang sử dụng)
+- PHP 8.2 trở lên (`^8.2.0`. Exment7.0.0 yêu cầu PHP8.2 trở lên, theo yêu cầu của Laravel12 mà Exment đang sử dụng). Hỗ trợ bảo mật của PHP 8.2 kết thúc ngày 2026-12-31, nên chúng tôi khuyên dùng 8.3 trở lên
 - Laravel12.X (từ Exment7.0.0, phiên bản Laravel đã được đổi thành 12.X)
 - ※Với Exment v6.x: PHP 8.2, Laravel10.X.
 - Cơ sở dữ liệu: một trong các loại sau
