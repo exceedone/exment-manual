@@ -89,6 +89,7 @@
   * [帳票のレイアウト](/ja/document_layout)
     * [発行元](/ja/document_issuer)
   * [バックアップ・リストア](/ja/backup)
+  * [秘密の守り方（APP_KEY）](/ja/secrets)
   * [メニュー](/ja/menu)
   * [ダッシュボード](/ja/dashboard)
   * [通知テンプレート](/ja/mail)
@@ -150,3 +151,4 @@
     * [Docurain(PDF出力)](/ja/plugin_quickstart_docurain)
   * [プラグインリファレンス](/ja/plugin_reference)
   * [プラグインリファレンス(CRUDページ)](/ja/plugin_reference_crud)
+  * [プラグインの秘密と APP_KEY](/ja/plugin_app_key)

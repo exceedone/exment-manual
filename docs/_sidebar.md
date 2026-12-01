@@ -89,6 +89,7 @@
   * [Document layouts](/document_layout)
     * [Issuers](/document_issuer)
   * [Backup](/backup)
+  * [Protecting secrets (APP_KEY)](/secrets)
   * [Menu](/menu)
   * [Dashboard](/dashboard)
   * [Mail template](/mail)
@@ -150,3 +151,4 @@
     * [Docurain(PDF output)](/plugin_quickstart_docurain)
   * [Plugin reference](/plugin_reference)
   * [Plugin reference (CRUD page)](/plugin_reference_crud)
+  * [Plugin secrets and APP_KEY](/plugin_app_key)
