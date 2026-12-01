@@ -1,6 +1,11 @@
 # Release notes
 * Click [here](/patch_weakness) for the patch / vulnerability list.
 
+## v7.3.1 (2026/12/02)
+- A fix only. Update with `composer update` (or replace a zip site), then `php artisan exment:update`.
+- **Fix**
+    - In a true/false (boolean) column whose values are text (for example 「確認済」 / 「未確認」), a condition "equals" always matched and "not equal" never did. This affected data update buttons, workflow branches, notifications and the other conditions checked on a record. They are compared as text again, as in 6.2. Yes/No columns and true/false columns with number values are unchanged ([#2436](https://github.com/exceedone/exment/issues/2436), [#2487](https://github.com/exceedone/exment/pull/2487))
+
 ## v7.3.0 (2026/12/01)
 - <span class="red bold">The first version of 7.3. It includes everything up to v7.2.10.</span>
 - How to update: <span class="red bold">from 7.2, `composer update` alone does not reach 7.3.</span> A site installed with composer runs `composer require "exceedone/exment:^7.3" "exceedone/exment-admin-core:^2.1" -W`, then `php artisan exment:update` (simplesoftwareio/simple-qrcode, no longer used, is removed automatically). A zip site is replaced. See "[Update to v7.3](/update/v7_3_0)". PHP 8.2 or later, Laravel 12.
