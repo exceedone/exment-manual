@@ -90,6 +90,7 @@
   * [Notification](/notify)
     * [Teams personal chat](/notify_teams)
     * [Chatwork](/notify_chatwork)
+    * [LINE WORKS notifications](/notify_lineworks)
   * [LINE integration](/line)
   * [Safety check](/safety_check)
   * [Log](/logs)
