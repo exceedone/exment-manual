@@ -129,8 +129,6 @@ Với bảng có bố cục đang dùng, nút "Chứng từ" hiện ở góc tr�
 
 ![Ví dụ PDF báo giá đã phát hành](../img/document_layout/vi_d06_quote.png)
 
-Để gửi chứng từ qua email, xem "[Gửi chứng từ qua email](/vi/sales_documents_send)".
-
 ## Cách viết bố cục
 Bố cục là một đối tượng JSON. Bố cục tạo từ mẫu có sẵn đã có đủ nội dung; chỉ sửa phần cần thiết.
 
@@ -321,7 +319,5 @@ Khi "Bố cục chứng từ" đang bật, các bảng của gói bán hàng (b�
 - [Đơn vị phát hành](/vi/document_issuer)
 - [Quản lý tính năng](/vi/feature)
 - [Bán hàng (CRM / SFA)](/vi/feature_sales)
-- [Sao chép, gộp và tạo chứng từ hằng tháng](/vi/sales_documents_flow)
-- [Gửi chứng từ qua email](/vi/sales_documents_send)
 - [Nhóm vai trò / Thiết lập quyền](/vi/role_group)
 - [Cài đặt hệ thống](/vi/system_setting)

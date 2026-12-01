@@ -129,8 +129,6 @@
 
 ![見積書の PDF の例](img/document_layout/d06_quote.png)
 
-帳票をメールで送るときは、「[帳票をメールで送る](/ja/sales_documents_send)」をご覧ください。
-
 ## レイアウトの書きかた
 レイアウトは、1 つの JSON のオブジェクトです。ひな形から作ると、はじめから入っています。直したいところだけ書きかえてください。
 
@@ -321,7 +319,5 @@ EXMENT_DOCUMENT_FONT_FILE=/var/www/exment/storage/app/fonts/ipaexg.ttf
 - [発行元](/ja/document_issuer)
 - [機能の管理](/ja/feature)
 - [営業（CRM・SFA）](/ja/feature_sales)
-- [帳票を写す・まとめる・毎月作る](/ja/sales_documents_flow)
-- [帳票をメールで送る](/ja/sales_documents_send)
 - [役割グループ・権限設定](/ja/role_group)
 - [システム設定](/ja/system_setting)

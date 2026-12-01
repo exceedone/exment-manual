@@ -113,5 +113,4 @@ It shows "Ready" when all are there, and "Missing: …" otherwise.
 - [Document layouts](/document_layout)
 - [Feature Management](/feature)
 - [Sales (CRM / SFA)](/feature_sales)
-- [Send documents by mail](/sales_documents_send)
 - [Role group / Authority setting](/role_group)

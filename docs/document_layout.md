@@ -129,8 +129,6 @@ For a table with an active layout, the "Documents" button shows at the top right
 
 ![An example of a quote PDF](img/document_layout/d06_quote.png)
 
-To send a document by mail, see "[Send documents by mail](/sales_documents_send)".
-
 ## Writing a layout
 A layout is one JSON object. A layout made from a preset has it all already; change only what you need.
 
@@ -321,7 +319,5 @@ To change the form of the numbers, the server administrator changes `config/exme
 - [Issuers](/document_issuer)
 - [Feature Management](/feature)
 - [Sales (CRM / SFA)](/feature_sales)
-- [Copy, put together and make documents every month](/sales_documents_flow)
-- [Send documents by mail](/sales_documents_send)
 - [Role group / Authority setting](/role_group)
 - [System setting](/system_setting)

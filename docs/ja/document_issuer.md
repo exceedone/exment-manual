@@ -113,5 +113,4 @@
 - [帳票のレイアウト](/ja/document_layout)
 - [機能の管理](/ja/feature)
 - [営業（CRM・SFA）](/ja/feature_sales)
-- [帳票をメールで送る](/ja/sales_documents_send)
 - [役割グループ・権限設定](/ja/role_group)

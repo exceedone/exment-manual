@@ -19,14 +19,14 @@
     - パスワードの長さの上限を 64 文字にしました（前は 32 文字。`EXMENT_PASSWORD_RULE_MAX` など）（[#2201](https://github.com/exceedone/exment/pull/2201)）
     - ダッシュボードのグラフが Chart.js 4 になります（下の「プラグイン・カスタムスクリプトをお使いの方へ」）（[#2213](https://github.com/exceedone/exment/pull/2213)）
     - 一覧のビューのグラフは、初めは 5000 行までを描きます（`EXMENT_CHART_LIST_MAX_ROWS`。v7.2.10 は制限なし）。大きなテーブルでもグラフが重くならないようにするためです。今までどおり全部の行を描くときは、`.env` に `EXMENT_CHART_LIST_MAX_ROWS=0` を書いてください
-    - <span class="red bold">左のメニューで、下にメニューがある項目は、横に出します。</span>マウスを乗せるか押すと、メニューの右に出ます（たたんだメニューでも同じ。キーボードでも使えます）。スマホなど指で操作する画面では、今までどおり下に開きます。「システム設定」の「メニューの開き方（初めの値）」と、ログインユーザー設定の「メニューの開き方」で、「下に開く（今まで）」にもどせます（ISS02958）（[#2310](https://github.com/exceedone/exment/pull/2310)）
+    - <span class="red bold">左のメニューで、下にメニューがある項目は、横に出します。</span>マウスを乗せるか押すと、メニューの右に出ます（たたんだメニューでも同じ。キーボードでも使えます）。スマホなど指で操作する画面では、今までどおり下に開きます。「システム設定」の「メニューの開き方（初めの値）」と、ログインユーザー設定の「メニューの開き方」で、「下に開く（今まで）」にもどせます（[#2310](https://github.com/exceedone/exment/pull/2310)）
     - 画面やコマンドで取ったバックアップは、初めは「保存世代数」に数えません（自動のバックアップだけを数えます）。前と同じにするときは、バックアップの設定の「手で取ったバックアップも世代数に入れる」をオンにしてください（[#2304](https://github.com/exceedone/exment/pull/2304)）
     - フォームのトークンの期限が切れて保存できなかったときは、エラーの画面でなく、もとの画面にもどって「ページの有効期限が切れました」と出し、入力した値をもどします（パスワードなどはもどしません）。スクリプトからの呼び出しには 419 を返しますメッセージは、使う人の言語で出します（[#2308](https://github.com/exceedone/exment/pull/2308)・[#2311](https://github.com/exceedone/exment/pull/2311)・[#2328](https://github.com/exceedone/exment/pull/2328)）
     - 古いメニューの項目「通知」（「設定：データと画面」の下）は、アップデートで消えます（`remove_old_notify_menu`）。通知の設定の画面（/notify）は、今までどおり開けます（[#2294](https://github.com/exceedone/exment/pull/2294)）
     - メニューのグループ「ITサポート」の名前を「サポートデスク」にしました（同梱のプラグインも ExmentSupportDesk になりました。新しいサイト。今のサイトは、プラグインが 1 回だけ名前を変えます）（[#2299](https://github.com/exceedone/exment/pull/2299)・[#2322](https://github.com/exceedone/exment/pull/2322)）
     - `${file:列名}` は、ファイルと画像の列だけに使えます。ほかの種類の列を書くと空になります。
 - **プラグイン・カスタムスクリプトをお使いの方へ**
-    - 画面の土台（exment-admin-core）が 2.x（2.1.1 以上）になり、古い JavaScript のライブラリが無くなりました（ISS02862）。公式のプラグインは対応ずみです。ご自分で作ったプラグイン・カスタムスクリプトは、次をたしかめてください。
+    - 画面の土台（exment-admin-core）が 2.x（2.1.1 以上）になり、古い JavaScript のライブラリが無くなりました。公式のプラグインは対応ずみです。ご自分で作ったプラグイン・カスタムスクリプトは、次をたしかめてください。
     - **メッセージは文字として出ます**：`admin_info()`・`admin_success()`・`admin_warning()`・`admin_error()`（`*_once()` も）・`admin_toastr()` のメッセージは、HTML ではなく文字として出ます。HTML（`<br>`・リンクなど）を使うときは `admin_html_message()` で包み、中の値は `e()` で囲んでください。包まないと、タグがそのまま文字で出ます。詳細は「[v7.3 へのアップデート](/ja/update/v7_3_0)」（[#2337](https://github.com/exceedone/exment/pull/2337)・[#2339](https://github.com/exceedone/exment/pull/2339)）
     - **Chart.js 2 → 4**：グローバルの `Chart` を Chart.js 2 の書き方で使っているときは、Chart.js 4 の書き方に変えてください（`Chart.defaults.global`・`scales.xAxes` / `yAxes`・`scaleLabel`・`tooltips`・`chart.chart`・`getElementAtEvent`・`_model` / `_index` など。Chart.js 3・4 の移行ガイドを見てください）（[#2213](https://github.com/exceedone/exment/pull/2213)）
     - **iCheck**：読み込まなくなりました。チェックボックスはふつうの `change` のイベントで受けてください（`ifChanged`・`ifToggled`・`.iCheck(...)` は使えません）（[#2216](https://github.com/exceedone/exment/pull/2216)・[#2251](https://github.com/exceedone/exment/pull/2251)）
@@ -35,7 +35,7 @@
     - **slimScroll・Bootstrap 3 の残り**：無くなりました。`.slimScrollDiv` に向けた CSS は効きません（[#2214](https://github.com/exceedone/exment/pull/2214)・[#2259](https://github.com/exceedone/exment/pull/2259)）
     - 通知のイベント：あとで作る通知のベルは、Laravel の `NotificationSending`・`NotificationSent` を通りません（[#2240](https://github.com/exceedone/exment/pull/2240)）
 1. 機能追加
-    - **ログの管理**（ISS02839）
+    - **ログの管理**
         - 「ログの管理」の画面：ログの種類ごとの残す期間、ログインの記録（絞りこみ・CSV）、アプリのログの重さと日ごとのファイル、ログのダウンロード。詳細は[こちら](/ja/log_management)（[#2128](https://github.com/exceedone/exment/pull/2128)・[#2138](https://github.com/exceedone/exment/pull/2138)）
         - 役割グループのシステムの権限に「監査」（ログと IT 監査のレポートを見る）を足しました（[#2128](https://github.com/exceedone/exment/pull/2128)）
         - 古いログを、月と種類ごとに 1 つの gzip にまとめて残せます（このサーバーか、バックアップのディスク・S3）（初めは使わない）（[#2139](https://github.com/exceedone/exment/pull/2139)）
@@ -44,7 +44,7 @@
         - ブラウザーのログ：画面のエラー・失敗した通信・開いた画面（選んだとき）。「機能の管理」の `browser_log` で使います（初めは使わない）（[#2231](https://github.com/exceedone/exment/pull/2231)）
         - MCP の呼び出しのログ。「機能の管理」の `mcp_log` で使います（初めは使わない）（[#2254](https://github.com/exceedone/exment/pull/2254)）
         - ログのテーブルを別のデータベースに置けます（`EXMENT_LOG_DB_CONNECTION`・`php artisan exment:log-db --copy`）。ログが大きくなると、「ログの管理」とセキュリティチェックで知らせます（`EXMENT_LOG_SIZE_WARN_MB`、初めは 1024 MB）（[#2246](https://github.com/exceedone/exment/pull/2246)）
-    - **IT 監査のレポート**（ISS02840）：アカウント・使っていないアカウント・管理者・ログイン・API キー・外への共有・公開フォーム・ログの残す期間・役割グループの権限とメンバー・テーブルごとの権限・データを読んだ人と変えた人・MCP の呼び出し・セキュリティの状態を、1 つのレポートにします（CSV・PDF）。毎月か四半期ごとに作って知らせることもでき（初めは使わない）、PDF ごとの SHA-256 でたしかめられます（[#2215](https://github.com/exceedone/exment/pull/2215)・[#2219](https://github.com/exceedone/exment/pull/2219)・[#2220](https://github.com/exceedone/exment/pull/2220)・[#2238](https://github.com/exceedone/exment/pull/2238)・[#2250](https://github.com/exceedone/exment/pull/2250)）
+    - **IT 監査のレポート**：アカウント・使っていないアカウント・管理者・ログイン・API キー・外への共有・公開フォーム・ログの残す期間・役割グループの権限とメンバー・テーブルごとの権限・データを読んだ人と変えた人・MCP の呼び出し・セキュリティの状態を、1 つのレポートにします（CSV・PDF）。毎月か四半期ごとに作って知らせることもでき（初めは使わない）、PDF ごとの SHA-256 でたしかめられます（[#2215](https://github.com/exceedone/exment/pull/2215)・[#2219](https://github.com/exceedone/exment/pull/2219)・[#2220](https://github.com/exceedone/exment/pull/2220)・[#2238](https://github.com/exceedone/exment/pull/2238)・[#2250](https://github.com/exceedone/exment/pull/2250)）
     - **セキュリティ**
         - **列の暗号化**：テキスト・複数行テキスト・メール・URL の列を、暗号にして保存できます。画面・変更履歴・API・MCP・エクスポートでは伏せて出し（****1234）、「暗号化した値を見る」権限があれば見られます（見たことは記録します）。全文検索には送りません。鍵は `DATA_ENCRYPTION_KEYS`（APP_KEY とは別。`php artisan exment:data-key generate` で作り、バックアップとは別に保管してください）。「機能の管理」の `encrypted_columns` で使います（初めは使わない）。詳細は[こちら](/ja/column)（[#2264](https://github.com/exceedone/exment/pull/2264)・[#2265](https://github.com/exceedone/exment/pull/2265)・[#2266](https://github.com/exceedone/exment/pull/2266)）
         - 暗号化の鍵を、AWS KMS・AWS Secrets Manager・HashiCorp Vault から取れます（`EXMENT_DATA_KEY_PROVIDER`。AWS には `aws/aws-sdk-php` を入れてください）。メールの OAuth・LINE WORKS の秘密の値も、この鍵で守ります。詳細は[こちら](/ja/data_key_provider)（[#2287](https://github.com/exceedone/exment/pull/2287)・[#2288](https://github.com/exceedone/exment/pull/2288)）
@@ -62,9 +62,9 @@
         - **LINE WORKS**：LINE WORKS（API 2.0 のボット）のチャンネルか、一人ひとりに通知できます。「機能の管理」の `lineworks_notify` で使います（初めは使わない）。詳細は[こちら](/ja/notify_lineworks)（[#2267](https://github.com/exceedone/exment/pull/2267)）
         - **メールの OAuth 2.0**：Microsoft 365・Google のメールを、OAuth 2.0 で送れます（Microsoft 365 の SMTP の基本認証の終わりに向けて）。「機能の管理」の `mail_oauth` で使います（初めは使わない）。詳細は[こちら](/ja/mailsend_setting)（[#2248](https://github.com/exceedone/exment/pull/2248)）
         - キューのメールは、失敗すると 3 回までやりなおします。2 段階認証とパスワードの再設定のメールは、すぐ送ります。送れなかったメールは記録して、管理者と送った人に知らせます（[#2212](https://github.com/exceedone/exment/pull/2212)）
-    - **データ同期**（ISS00113）：外のサービスのデータを、テーブルに取り込みます（7.3 は取り込みだけ）。「データ同期」の画面で、接続・対応づけ・ためしの実行・実行の記録を扱います。つなぐ先（コネクタ）はプラグインが足します。「機能の管理」の `data_sync` で使います（初めは使わない）（[#2280](https://github.com/exceedone/exment/pull/2280)・[#2283](https://github.com/exceedone/exment/pull/2283)）
-    - **ゴミ箱**（ISS00147）：すべてのテーブルの削除したデータを 1 つの画面で見て、もどすか、完全に消せます。「機能の管理」の `trash` で使います（初めは使わない）。テーブルごとに「削除したデータを残す日数」を決めると、古いものをアーカイブしてから消します（初めは消さない）。詳細は[こちら](/ja/trash)（[#2222](https://github.com/exceedone/exment/pull/2222)・[#2226](https://github.com/exceedone/exment/pull/2226)・[#2230](https://github.com/exceedone/exment/pull/2230)）
-    - **言語ごとの名前**：テーブル・列・ビュー・メニュー・フォーム・フォームのブロック・ダッシュボード・ボックスに、言語ごとの名前をつけられます。ユーザーには、その人の言語の名前で出します。詳細は[こちら](/ja/name_locales)（[#2137](https://github.com/exceedone/exment/pull/2137)・[#2172](https://github.com/exceedone/exment/pull/2172)）
+    - **データ同期**：外のサービスのデータを、テーブルに取り込みます（7.3 は取り込みだけ）。「データ同期」の画面で、接続・対応づけ・ためしの実行・実行の記録を扱います。つなぐ先（コネクタ）はプラグインが足します。「機能の管理」の `data_sync` で使います（初めは使わない）（[#2280](https://github.com/exceedone/exment/pull/2280)・[#2283](https://github.com/exceedone/exment/pull/2283)）
+    - **ゴミ箱**：すべてのテーブルの削除したデータを 1 つの画面で見て、もどすか、完全に消せます。「機能の管理」の `trash` で使います（初めは使わない）。テーブルごとに「削除したデータを残す日数」を決めると、古いものをアーカイブしてから消します（初めは消さない）。詳細は[こちら](/ja/trash)（[#2222](https://github.com/exceedone/exment/pull/2222)・[#2226](https://github.com/exceedone/exment/pull/2226)・[#2230](https://github.com/exceedone/exment/pull/2230)）
+    - **言語ごとの名前**：テーブル・列・ビュー・メニュー・フォーム・フォームのブロック・ダッシュボード・ボックスに、言語ごとの名前をつけられます。ユーザーには、その人の言語の名前で出します。（[#2137](https://github.com/exceedone/exment/pull/2137)・[#2172](https://github.com/exceedone/exment/pull/2172)）
     - **データの一覧・フォーム**
         - 一覧のその場の編集を、システム全体かビューごとに止められます。Yes/No の列も、その場とまとめて編集できます（[#2199](https://github.com/exceedone/exment/pull/2199)）
         - データのフォームで、子のテーブルの行をコピーできます。フォームの 1:n のブロックで「並び順の列」を選ぶと、上下に動かせます（[#2207](https://github.com/exceedone/exment/pull/2207)、[#1595](https://github.com/exceedone/exment/issues/1595)）
@@ -76,15 +76,15 @@
     - **Studio・デザイン**：1 件だけのテーブルの印、カンバン・グラフの項目の検索用の索引、値と表示名を選ぶ部品（[#2284](https://github.com/exceedone/exment/pull/2284)）。Studio の画面の題名、ファイル共有のメンバーの選び方とリンクのコピー（[#2281](https://github.com/exceedone/exment/pull/2281)・[#2282](https://github.com/exceedone/exment/pull/2282)）。モダンのデザインで、ダッシュボードの一覧の操作を左に出します（[#2285](https://github.com/exceedone/exment/pull/2285)）
     - スマホでも通知のベルを出します（[#2292](https://github.com/exceedone/exment/pull/2292)）
     - Exment を使うアプリケーションが、決まった時間の処理と、もどさない設定を足せます（`CoreExtensions::addSchedule`・`addRestoreRule`）（[#2104](https://github.com/exceedone/exment/pull/2104)・[#2107](https://github.com/exceedone/exment/pull/2107)）
-    - **Web フォームをかんたんに作る**（ISS02942）
+    - **Web フォームをかんたんに作る**
         - データの一覧とテーブルの設定のメニューに「Web フォームを作る」を足しました。1 つの画面の 3 つの手順（入れてもらう項目・知らせる人と送ったあとの文・公開する）で、公開フォームを作って公開します（[#2305](https://github.com/exceedone/exment/pull/2305)）
         - 公開すると、フォームの URL と、Web サイトに貼るコード（1 行の script。高さはフォームに合わせて変わる）を、コピーのボタンと貼ったときの見え方つきで出します。貼ったフォームには、ヘッダーとフッターを出しません（[#2300](https://github.com/exceedone/exment/pull/2300)・[#2305](https://github.com/exceedone/exment/pull/2305)）
         - プラグインなどが、コードから公開フォームを作れます（`PublicFormService`。決まった値・1 時間に送れる数・項目ごとの必須）（[#2300](https://github.com/exceedone/exment/pull/2300)）
-    - **バックアップ・リストアの進み具合と履歴**（ISS02943）
+    - **バックアップ・リストアの進み具合と履歴**
         - バックアップとリストアの、段階ごとの進み具合（％・残りのおおよその時間）、実行の履歴、くわしいログ（ダウンロードもできる。パスワードなどは伏せる）を画面で見られます。終わったら、システム管理者にベル（とメール）で知らせます。同時に 1 つしか動きません（[#2301](https://github.com/exceedone/exment/pull/2301)・[#2302](https://github.com/exceedone/exment/pull/2302)）
         - リストアの前に、今のデータを「beforerestore＋日時」の名前でバックアップします（初めはオン。`exment:restore --backup-first`）。バックアップのファイルが壊れていないか（sha256 と中身）を、データベースを置きかえる前に確かめます。置きかわるもの（テーブルの数・フォルダーごとのファイル・作ったときの版）を先に出します（[#2303](https://github.com/exceedone/exment/pull/2303)）
         - バックアップの数と合わせた大きさ、ディスクの空きを出し、空きが少ないと知らせます。速くしました（大きなテーブルの読み方・すでに圧縮されたファイル・同じファイルを書かない）（[#2303](https://github.com/exceedone/exment/pull/2303)・[#2304](https://github.com/exceedone/exment/pull/2304)・[#2306](https://github.com/exceedone/exment/pull/2306)）
-    - **左のメニューを横に出す**（ISS02958）：上の「初めから動きが変わること」をご覧ください（[#2310](https://github.com/exceedone/exment/pull/2310)）
+    - **左のメニューを横に出す**：上の「初めから動きが変わること」をご覧ください（[#2310](https://github.com/exceedone/exment/pull/2310)）
     - **ガントチャート**：親データ（1:n の親）でまとめられます。スマホの幅では、週ごとのリストで見られます（[#2298](https://github.com/exceedone/exment/pull/2298)）
     - **営業（CRM・SFA）**：「機能の管理」で「営業」を使うにすると、顧客・顧客の担当者・商談・見積・見積の明細・契約と、新しいテーブル「活動」（訪問・電話・メール・次の一手）、商談を段階ごとに並べるカンバン（見込みの金額の合計つき）、営業のダッシュボードをまとめて入れます（初めは使わない）。途中で止まった入れ方は、もう一度使うにすると続きから終わらせます（[#2341](https://github.com/exceedone/exment/pull/2341)・[#2342](https://github.com/exceedone/exment/pull/2342)・[#2348](https://github.com/exceedone/exment/pull/2348)）
         - 営業の帳票：品目・受注・納品書・請求書・領収書と、受注・納品書・請求書の明細の 8 つのテーブルを足しました。見積から受注・納品書・請求書を作れます。番号（月ごとの連番）・支払期日（顧客の締め日と支払いの条件から）・明細の金額・小計・消費税・合計（税込）は、保存したときにサーバーが計算します。消費税は税率ごとに 1 回だけ端数を処理します（[#2394](https://github.com/exceedone/exment/pull/2394)・[#2422](https://github.com/exceedone/exment/pull/2422)・[#2429](https://github.com/exceedone/exment/pull/2429)）

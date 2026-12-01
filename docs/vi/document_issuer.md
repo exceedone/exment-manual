@@ -113,5 +113,4 @@ Khi đủ sẽ hiện "Đã đủ", còn thiếu thì hiện "Còn thiếu: …"
 - [Bố cục chứng từ](/vi/document_layout)
 - [Quản lý tính năng](/vi/feature)
 - [Bán hàng (CRM / SFA)](/vi/feature_sales)
-- [Gửi chứng từ qua email](/vi/sales_documents_send)
 - [Nhóm vai trò / Thiết lập quyền](/vi/role_group)
