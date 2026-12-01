@@ -18,6 +18,7 @@
   * [Additional settings](/quickstart_more)
   * [Tuning](/tuning)
   * [Security check](/security_check)
+    * [Where the encryption keys are](/data_key_provider)
   * [Scheduled jobs](/scheduled_jobs)
   * [Log Management](/log_management)
   * [Maintenance mode](/maintenance)

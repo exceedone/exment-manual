@@ -18,6 +18,7 @@
   * [追加設定](/ja/quickstart_more)
   * [チューニング](/ja/tuning)
   * [セキュリティチェック](/ja/security_check)
+    * [暗号化の鍵の置き場所](/ja/data_key_provider)
   * [決まった時間の処理](/ja/scheduled_jobs)
   * [ログの管理](/ja/log_management)
   * [メンテナンスモード](/ja/maintenance)
