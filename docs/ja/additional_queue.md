@@ -7,6 +7,7 @@ Exment は、ふつうはすべての処理をその場で実行します（同�
 - メール送信
 - Slack送信
 - Microsoft Teams送信
+- Chatwork送信（[Chatwork に通知する](/ja/notify_chatwork)）
 
 ## 注意点
 - 遅延実行では、処理（ジョブ）を「キュー」という順番待ちの場所にためておき、画面とは別のプロセスで実行します。
