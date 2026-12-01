@@ -14,6 +14,7 @@
   * [機能の管理](/ja/feature)
   * [営業（CRM・SFA）](/ja/feature_sales)
   * [ダークモード](/ja/dark_mode)
+  * [アイコンの統一](/ja/icon_set)
   * [基本情報](/ja/base_info)
   * [アップデート](/ja/update)
   * [追加設定](/ja/quickstart_more)

@@ -14,6 +14,7 @@
   * [Quản lý tính năng](/vi/feature)
   * [Bán hàng (CRM / SFA)](/vi/feature_sales)
   * [Chế độ tối](/vi/dark_mode)
+  * [Thống nhất biểu tượng](/vi/icon_set)
   * [Thông tin cơ bản](/vi/base_info)
   * [Cập nhật phiên bản](/vi/update)
   * [Thiết lập bổ sung](/vi/quickstart_more)
