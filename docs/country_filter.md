@@ -2,7 +2,7 @@
 Exment looks up the country of the IP address and lets through only the access from the countries you choose. For example, you can let the site be used only from Japan.  
 This page is for the system administrators of Exment and the administrators of the server.
 
-Note: This feature is available in Exment v7.3.1 or later.  
+Note: This feature is available in Exment v7.3.2 or later.  
 Note: It is off at first. A system administrator turns on "Access by country" in "Settings: System" > "[Feature Management](/feature)". Then choose the countries on the page described here and turn it on.
 
 ## How it works

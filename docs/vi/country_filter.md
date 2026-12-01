@@ -2,7 +2,7 @@
 Exment xem quốc gia của địa chỉ IP và chỉ cho phép truy cập từ các quốc gia bạn chọn. Ví dụ, bạn có thể chỉ cho dùng trang từ Nhật Bản.  
 Trang này dành cho quản trị viên hệ thống của Exment và quản trị viên máy chủ.
 
-※ Tính năng này dùng được từ Exment v7.3.1 trở lên.  
+※ Tính năng này dùng được từ Exment v7.3.2 trở lên.  
 ※ Ban đầu tính năng này tắt. Quản trị viên hệ thống bật "Giới hạn truy cập theo quốc gia" trong "Cài đặt: Hệ thống" > "[Quản lý tính năng](/vi/feature)". Sau đó, chọn quốc gia trên màn hình được mô tả ở trang này và bật lên.
 
 ## Cách hoạt động

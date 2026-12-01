@@ -37,7 +37,7 @@ EXMENT_DISABLE_IP_FILTER=true
 
 
 #### Giới hạn truy cập theo quốc gia
-Bạn cũng có thể giới hạn truy cập theo quốc gia của địa chỉ IP (từ v7.3.1 trở đi). Xem [Giới hạn truy cập theo quốc gia](/vi/country_filter).
+Bạn cũng có thể giới hạn truy cập theo quốc gia của địa chỉ IP (từ v7.3.2 trở đi). Xem [Giới hạn truy cập theo quốc gia](/vi/country_filter).
 
 
 [←Quay lại danh sách thiết lập bổ sung](/vi/quickstart_more)

@@ -37,7 +37,7 @@ EXMENT_DISABLE_IP_FILTER=true
 
 
 #### 国でアクセスを制限する
-IP アドレスの国で、アクセスを制限することもできます（v7.3.1 以降）。くわしくは[国別のアクセス制限](/ja/country_filter)をご覧ください。
+IP アドレスの国で、アクセスを制限することもできます（v7.3.2 以降）。くわしくは[国別のアクセス制限](/ja/country_filter)をご覧ください。
 
 
 [←追加設定一覧へ戻る](/ja/quickstart_more)
