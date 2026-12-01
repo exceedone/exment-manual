@@ -21,7 +21,7 @@ Màn hình được chia thành "Tính năng của Exment" ở trên và "Plugin
 | Studio | Danh sách màn hình, tạo màn hình và ứng dụng điện thoại (/app). Người dùng được là người thiết lập được bảng. |
 | Bảo trì dữ liệu | Sắp xếp dữ liệu của bảng cùng lúc (hiện tại là xóa hàng loạt tệp đính kèm). Người dùng được là người thiết lập được bảng. (từ v7.3.0 trở đi) [Bảo trì dữ liệu](/vi/data_maintenance) |
 | Bán hàng (CRM / SFA) | Thêm các bảng, view, dashboard, menu và nhóm vai trò cho khách hàng, cơ hội bán hàng, báo giá, hợp đồng và hoạt động. Ai được dùng do nhóm vai trò được thêm quyết định. (từ v7.3.0 trở đi) [Bán hàng (CRM / SFA)](/vi/feature_sales) |
-| Mục yêu thích của menu | Đánh dấu ☆ các mục của menu bên trái để đưa lên đầu, tìm kiếm menu, và giữ các nhóm đang mở (v7.3.1 trở đi) ([Menu](/vi/menu)) |
+| Mục yêu thích của menu | Đánh dấu ☆ các mục của menu bên trái để đưa lên đầu, tìm kiếm menu, và giữ các nhóm đang mở (v7.3.2 trở đi) ([Menu](/vi/menu)) |
 
 Với mỗi tính năng, bạn quyết định 3 mục sau.
 

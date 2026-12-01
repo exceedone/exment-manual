@@ -50,7 +50,7 @@ Site mà thứ tự không đổi dù đã cập nhật (site đã sắp xếp l
 ## Quản lý menu
 Cách thêm, sắp xếp lại, chỉnh sửa và xóa menu.  
 
-### Mục yêu thích và tìm kiếm menu (v7.3.1 trở đi)
+### Mục yêu thích và tìm kiếm menu (v7.3.2 trở đi)
 Khi bật "Mục yêu thích của menu" trong [Quản lý tính năng](/vi/feature) (`menu_favorites`, lúc đầu không sử dụng), menu bên trái có thêm các phần sau. Có thể cho tất cả người dùng, hoặc cho các nhóm vai trò đã chọn.
 
 - **Mục yêu thích**: mỗi mục của menu bên trái có ☆ (hiện khi đưa chuột lên mục, và luôn hiện trên màn hình cảm ứng). Bấm vào để đưa mục đó vào "Mục yêu thích" ở đầu menu, theo thứ tự đã bấm, tối đa 10 mục. Bấm lại để bỏ.
