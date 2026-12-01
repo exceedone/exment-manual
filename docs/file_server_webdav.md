@@ -2,7 +2,7 @@
 Open the workspaces of [file sharing](/file_server) from the Windows Explorer or the macOS Finder, like a network drive. You can open, add, rename, move and remove files. Word and Excel files open on the drive and are saved there.  
 This page is for system administrators who turn WebDAV on, and for people who open file sharing from their computer.
 
-Note: This feature is available in Exment v7.3.1 or later.  
+Note: This feature is available in Exment v7.3.2 or later.  
 Note: It is off at first. A system administrator turns on both "File sharing" and "File server in WebDAV" in "Admin Setting" > "[Feature Management](/feature)".
 
 ## What you can do

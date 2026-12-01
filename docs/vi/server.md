@@ -130,7 +130,7 @@ Sau khi xây dựng môi trường xong, hãy cài đặt ứng dụng Exment th
     - MariaDB 10.11 trở lên
     - SQL Server 13.0.0 trở lên
 - Phần mở rộng gd của PHP (có FreeType, dùng được `imagettftext`): dùng cho PDF nhãn mã vạch 2 chiều. Nếu không có, việc tạo PDF nhãn sẽ báo lỗi. Cách kiểm tra và cách cài vui lòng xem [Thiết lập mã vạch 2 chiều](/vi/2d_barcode).
-- Các phần mở rộng dom, xmlreader, xmlwriter, simplexml, iconv, curl và mbstring của PHP: dùng cho [chia sẻ tệp qua WebDAV](/vi/file_server_webdav) (v7.3.1 trở lên). Exment vốn đã cần tất cả các phần mở rộng này cho tệp Excel và PDF (không cần cài thêm).
+- Các phần mở rộng dom, xmlreader, xmlwriter, simplexml, iconv, curl và mbstring của PHP: dùng cho [chia sẻ tệp qua WebDAV](/vi/file_server_webdav) (v7.3.2 trở lên). Exment vốn đã cần tất cả các phần mở rộng này cho tệp Excel và PDF (không cần cài thêm).
 
 ### Trình duyệt đã kiểm tra hoạt động
 - Google Chrome

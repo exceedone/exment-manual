@@ -2,7 +2,7 @@
 Mở các không gian làm việc (workspace) của [chia sẻ tệp](/vi/file_server) từ Windows Explorer hoặc Finder của Mac, giống như một ổ đĩa mạng. Bạn có thể mở, thêm, đổi tên, di chuyển và xóa tệp. Tệp Word và Excel được mở trên ổ đĩa và lưu lại ở đó.  
 Trang này dành cho quản trị viên hệ thống bật WebDAV, và cho người dùng muốn mở chia sẻ tệp từ máy tính.
 
-※ Tính năng này dùng được từ Exment v7.3.1 trở lên.  
+※ Tính năng này dùng được từ Exment v7.3.2 trở lên.  
 ※ Ban đầu tính năng này tắt. Quản trị viên hệ thống bật cả "Chia sẻ tệp" và "Máy chủ tệp qua WebDAV" trong "Cài đặt hệ thống" > "[Quản lý tính năng](/vi/feature)".
 
 ## Những gì có thể làm

@@ -151,7 +151,7 @@ Mỗi lần xem đều được ghi vào nhật ký thao tác.
 | `EXMENT_FILE_SERVER_NOTIFY` | `true` | Có gửi thông báo theo dõi không |
 
 ## Mục liên quan
-- [Mở chia sẻ tệp bằng WebDAV](/vi/file_server_webdav) (v7.3.1 trở lên)
+- [Mở chia sẻ tệp bằng WebDAV](/vi/file_server_webdav) (v7.3.2 trở lên)
 - [Quản lý tính năng](/vi/feature)
 - [Thiết lập nơi lưu tệp](/vi/additional_file_saveplace)
 - [Lịch tác vụ](/vi/additional_task_schedule)

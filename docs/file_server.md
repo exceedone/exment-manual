@@ -177,7 +177,7 @@ Each view is written to the audit log.
 | A share link says it cannot be opened | It has expired, been revoked, or reached its limit of opens. Make a new link |
 
 ## Related
-- [Open file sharing in WebDAV](/file_server_webdav) (v7.3.1 or later)
+- [Open file sharing in WebDAV](/file_server_webdav) (v7.3.2 or later)
 - [Feature Management](/feature)
 - [File save place](/additional_file_saveplace)
 - [Task schedule](/additional_task_schedule)
