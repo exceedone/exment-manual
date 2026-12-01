@@ -256,6 +256,27 @@ Plugin riêng "Exment Plugin PM Backlog 連携" (`ExmentPMBacklog`, 0.2.0) nhậ
 - Tệp lớn hơn 20 MB ở lại Backlog (lần chạy ghi tên). Trang Wiki hoặc tệp chia sẻ đã xóa trong Backlog vẫn còn trong Exment.
 - **Địa chỉ cũ và mới** (từ phiên bản sau): 「旧 URL と新 URL の対応表（CSV）」 ở trang kết nối liệt kê địa chỉ trong Backlog và địa chỉ trong Exment của từng công việc, trang Wiki và tệp chia sẻ đã nhập. Dùng để sửa các liên kết cũ sau khi chuyển.
 
+#### Chuyển Git của Backlog (từ phiên bản sau)
+Exment không giữ mã nguồn. Các kho Git của dự án Backlog được chuyển, cùng lịch sử, nhánh và thẻ, sang một dịch vụ Git khác (GitHub, GitLab, Gitea, v.v.), và Exment giữ lại những gì không thể chuyển cùng mã nguồn.
+
+1. Ở trang kết nối, mở 「Git のリポジトリを移す」 (chuyển các kho Git). Trang liệt kê các kho của dự án Backlog với địa chỉ clone, và các lệnh để chuyển từng kho.
+2. Tạo một kho trống trên dịch vụ Git mới.
+3. Trên một máy truy cập được cả Backlog và dịch vụ mới, chạy các lệnh được hiển thị, ví dụ:
+
+    ```
+    git clone --mirror https://example.backlog.com/git/PROJECT/web.git web.git
+    cd web.git
+    git push --mirror git@github.com:your-org/web.git
+    ```
+
+    Với kho dùng Git LFS, chọn 「Git LFS を使っているリポジトリのコマンドも出す」 (hiển thị cả lệnh cho Git LFS): `git lfs fetch --all` và `git lfs push --all` được thêm vào.
+4. Nhập địa chỉ mới vào 「移した先の URL」 (nơi đã chuyển đến) rồi lưu. Dùng dạng `https://…` hoặc `git@host:owner/repo.git`, không bao giờ chứa mật khẩu hay token. Khi dự án Exment đã có kho Git trong Quản lý dự án, kho đó được gợi ý với 「これを使う」 (dùng cái này).
+5. Người đã có bản sao thì trỏ về nơi mới: `git remote set-url origin` theo sau là địa chỉ mới.
+6. Kết nối webhook của dịch vụ mới với dự án Exment (xem "AI và Git" trong "Bắt đầu sử dụng"). Từ đó, các commit và pull request ghi khóa công việc sẽ hiện trong lịch sử của công việc.
+
+- **Pull request**: khi dự án Exment dùng Wiki, các pull request của từng kho được giữ trong Wiki cùng bình luận: một trang "Git: (kho)" và, bên dưới, một trang cho mỗi pull request (trạng thái, nhánh, người tạo, thời gian, công việc, mô tả và bình luận). Không giữ phần khác biệt (diff); hãy đọc mã trong kho mới. Pull request thay đổi trong Backlog được ghi lại.
+- **Địa chỉ cũ và mới**: bảng (CSV) cũng liệt kê trang và địa chỉ clone trong Backlog của từng kho cùng nơi đã chuyển đến, quy tắc cho commit và tệp (`…/commit/*` và `…/blob/*`, `*` giữ nguyên), và từng pull request cùng trang Wiki của nó. Kho chưa chuyển thì địa chỉ mới để trống.
+
 ## Cập nhật
 - Tải tệp zip phiên bản mới và tải lên giống như khi cài. Plugin được thay thế; dữ liệu vẫn giữ nguyên.
 - Bằng quản trị viên hệ thống, mở 「⚙ 設定」 của Quản lý dự án và xem 「データ構造の更新」 (cập nhật cấu trúc dữ liệu). Khi cần cập nhật, chỉ riêng quản trị viên thấy 「データ構造の更新があります」 (có cập nhật cấu trúc dữ liệu) ở phía trên màn hình (từ 1.6.4). Bấm vào thì màn hình cài đặt mở ra.
