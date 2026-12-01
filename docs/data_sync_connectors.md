@@ -39,7 +39,7 @@ Each plugin has its own page (`/plugins/exment_misoca` for Misoca, `/plugins/exm
 - Numbers, dates, subjects and notes are kept as in Misoca. The number is saved with the record, so Exment does not give a number.
 - The tax rate comes from the tax type of Misoca (10 %, reduced 8 %, 8 %, 5 %, exempt). An unknown tax type leaves the rate of that line empty, and this is written in the run.
 - The amount of each line and the subtotal, tax and total of a document are computed by Exment when it is saved. If the total differs from Misoca's, this is written in the run (the import goes on). Check how fractions are rounded.
-- The PDF of Misoca is kept as an attachment of the document, "Misoca_<number>.pdf". The same PDF is not kept twice.
+- The PDF of Misoca is kept as an attachment of the document, "Misoca_&lt;number&gt;.pdf". The same PDF is not kept twice.
 - The state of an invoice comes from "submitted" and "paid" in Misoca. If the current state in Exment means the same, it is kept.
 - A record changed in Misoca is written again with the values of Misoca, even if it was changed in Exment. The lines of a document are also made again as in Misoca. Make changes in Misoca, not in Exment.
 
