@@ -86,6 +86,7 @@
   * [File sharing](/file_server)
   * [Data sync](/data_sync)
     * [Data sync connectors (Misoca, freee)](/data_sync_connectors)
+  * [File sharing in WebDAV](/file_server_webdav)
   * [Template](/template)
   * [Document layouts](/document_layout)
     * [Issuers](/document_issuer)

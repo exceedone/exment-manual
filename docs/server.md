@@ -119,6 +119,7 @@ When the environment is ready, install the Exment application by one of the foll
     - MariaDB 10.11 or higher
     - SQL Server 13.0.0 or higher
 - The gd extension of PHP (with FreeType; `imagettftext` must be usable): used for the PDF of 2D barcode labels. Without it, making the label PDF ends in an error. See [2D Barcode settings](/2d_barcode) for how to check and install it.
+- The dom, xmlreader, xmlwriter, simplexml, iconv, curl and mbstring extensions of PHP: used by [file sharing in WebDAV](/file_server_webdav) (v7.3.1 or later). Exment already needed all of them for Excel files and PDF (nothing new to install).
 
 ### Operation check browser
 - Google Chrome
