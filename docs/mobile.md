@@ -2,7 +2,7 @@
 Make Exment easier to use on phones and tablets. When the screen is narrower than 768px, the data lists become cards, and buttons and fields become big enough for a finger. The left menu opens over the page.  
 This page is for system administrators who turn this feature on, and for people who use Exment on a phone or tablet.
 
-Note: This feature is available in Exment v7.3.1 or later.  
+Note: This feature is available in Exment v7.3.2 or later.  
 Note: It is off at first. A system administrator turns on "Phones and tablets" in "Settings: System" > "[Feature Management](/feature)".  
 Note: It works only when the [Screen design](/system_setting?id=screen-design) is "Modern". With "Classic", nothing changes even when it is on.
 

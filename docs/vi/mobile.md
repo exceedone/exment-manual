@@ -2,7 +2,7 @@
 Giúp dùng Exment dễ hơn trên điện thoại và máy tính bảng. Khi màn hình hẹp hơn 768px, danh sách dữ liệu hiển thị dạng thẻ, nút và ô nhập đủ lớn để chạm bằng ngón tay. Menu bên trái mở đè lên trang.  
 Trang này dành cho quản trị viên hệ thống bật tính năng này, và cho người dùng Exment trên điện thoại hoặc máy tính bảng.
 
-※ Tính năng này dùng được từ Exment v7.3.1 trở lên.  
+※ Tính năng này dùng được từ Exment v7.3.2 trở lên.  
 ※ Ban đầu tính năng này tắt. Quản trị viên hệ thống bật "Màn hình điện thoại và máy tính bảng" trong "Cài đặt: Hệ thống" > "[Quản lý tính năng](/vi/feature)".  
 ※ Tính năng chỉ hoạt động khi [Thiết kế màn hình](/vi/system_setting?id=screen-design-thiết-kế-màn-hình) là "Hiện đại". Với "Cổ điển", dù bật cũng không có gì thay đổi.
 

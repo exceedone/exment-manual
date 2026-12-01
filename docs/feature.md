@@ -36,7 +36,7 @@ New features of Exment itself:
 | Maintenance mode | Only the system administrators get in, for example while you move data ([Maintenance mode](/maintenance)) | `maintenance_mode` |
 | Scheduled jobs | The jobs the cron runs, their runs and "Run now" ([Scheduled jobs](/scheduled_jobs)) | `scheduled_jobs` |
 | Temporary raise of the API rate limit | Lets a user or an API client make more API requests per minute until a time | `api_rate_raise` |
-| Phones and tablets | With the "Modern" screen design, screens narrower than 768px (phones, tablets held upright) are easier to use, with the lists as cards ([Phones and tablets](/mobile)). (v7.3.1 and later) | `mobile_layout` |
+| Phones and tablets | With the "Modern" screen design, screens narrower than 768px (phones, tablets held upright) are easier to use, with the lists as cards ([Phones and tablets](/mobile)). (v7.3.2 and later) | `mobile_layout` |
 
 Note: File sharing is shown only in versions that have it.
 
