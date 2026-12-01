@@ -2,8 +2,8 @@
 How Exment protects "secrets" such as the database password and the keys used for encryption, and what the people who manage the server do.  
 This page is for the people who manage the Exment server.
 
-Note: This feature is available in Exment v7.3.1 or later.  
-Note: Nothing here is switched in "[Feature Management](/feature)". What a backup holds changes when you update to v7.3.1. Reading secrets from a service and changing APP_KEY work only when you set them up or run the commands.
+Note: This feature is available in Exment v7.3.2 or later.  
+Note: Nothing here is switched in "[Feature Management](/feature)". What a backup holds changes when you update to v7.3.2. Reading secrets from a service and changing APP_KEY work only when you set them up or run the commands.
 
 | What you want to do | Where to look |
 |---|---|
@@ -16,7 +16,7 @@ Note: Nothing here is switched in "[Feature Management](/feature)". What a backu
 ## Backups and secrets
 ### Secrets not put in a backup
 "Config files" of a [backup](/backup) holds the settings of `.env` that start with `EXMENT_`, and `APP_KEY`, `APP_LOCALE` and `APP_TIMEZONE`.  
-From v7.3.1, the secrets among the `EXMENT_` settings are not put in a backup. These are the names that end with:
+From v7.3.2, the secrets among the `EXMENT_` settings are not put in a backup. These are the names that end with:
 
 | End of the name | Example |
 |---|---|
@@ -56,14 +56,14 @@ Secrets are not in the backup, so set them yourself in the `.env` of the server 
 - A restore with either warning ends as "Warning", not "Succeeded". Restored from the screen, the end screen says plainly that some values may not be read. The names of the missing secrets and the rest are in the history of the backups and the log, after signing in.
 - A name counts as set when `.env` has it (also in the form `export NAME=...`) or when it is in the environment of the server. An empty value or a commented-out line counts as not set.
 - The `APP_KEY` warning is also shown for a backup taken without "Config files".
-- A backup taken before v7.3.1 has neither the list of names nor the fingerprint of `APP_KEY`, so there is no warning.
+- A backup taken before v7.3.2 has neither the list of names nor the fingerprint of `APP_KEY`, so there is no warning.
 - `SECRETS_VAULT_TOKEN` (see "Reading the server's secrets from a service" below) does not start with `EXMENT_`. It is not in a backup and not in the warning's list either: set it yourself on the server you restore to.
 
 ![The end of a restore and its row in the history, with the warning (Japanese screen)](ja/img/secrets/s01c_restore_done_screen.png)
 ![The end of a restore and its row in the history, with the warning (Japanese screen)](ja/img/secrets/s01a_restore_history_row.png)
 
 ## Reading the server's secrets from a service
-The server's secrets, such as the database password, are usually written in `.env`. From v7.3.1, you can keep them in a "service of secrets", and Exment reads them from it when it starts. The services are AWS Secrets Manager and HashiCorp Vault.
+The server's secrets, such as the database password, are usually written in `.env`. From v7.3.2, you can keep them in a "service of secrets", and Exment reads them from it when it starts. The services are AWS Secrets Manager and HashiCorp Vault.
 
 - At first they are read from `.env` (`EXMENT_SECRETS_PROVIDER=env`). Unless you set it up, nothing changes.
 - The settings go in the `.env` of the server (or its environment). They are not set on a screen.

@@ -2,7 +2,7 @@
 プラグインがパスワードやトークンなどの秘密を持つときに、`APP_KEY` の入れかえ（`php artisan exment:app-key`）に合わせてすることを説明します。  
 このページは、プラグインを作る人のためのページです。入れかえの手順は、[秘密の守り方](/ja/secrets?id=app_key-を入れかえる)を見てください。
 
-※この機能は、Exment v7.3.1 以降で使えます。
+※この機能は、Exment v7.3.2 以降で使えます。
 
 ## どのプラグインも、どちらかをします
 `APP_KEY` を入れかえたあと、前の鍵（`APP_PREVIOUS_KEYS`）を消す前に、Exment はプラグインの秘密が全部新しい鍵に移ったかを確かめます。  
@@ -33,7 +33,7 @@
 プラグインのフォルダーに `AppKeySecrets.php` を置き、クラス `App\Plugins\(プラグインの名前)\AppKeySecrets` を作ります。名前は、`plugin_name` のパスカルケースです。
 
 - static のメソッド `appKeySecrets(\Closure $convert, bool $dryRun): array` を作ります。
-- インターフェース `Exceedone\Exment\Services\Encryption\AppKeyMigratable` を付けます。v7.3.1 より前の Exment でも動かすプラグインは、インターフェースを付けずに、メソッドだけでもかまいません（前の版には、このインターフェースがありません）。
+- インターフェース `Exceedone\Exment\Services\Encryption\AppKeyMigratable` を付けます。v7.3.2 より前の Exment でも動かすプラグインは、インターフェースを付けずに、メソッドだけでもかまいません（前の版には、このインターフェースがありません）。
 
 ### メソッドですること
 1. 自分の秘密を 1 つずつ `$convert` に渡します。
@@ -95,7 +95,7 @@ class AppKeySecrets implements AppKeyMigratable
 ```
 
 ## パスワードの設定は trydecrypt() で読む
-プラグインの設定のパスワードの欄（`EncPassword`）は、v7.3.1 では、今までどおり `encrypt()` で保存します。
+プラグインの設定のパスワードの欄（`EncPassword`）は、v7.3.2 では、今までどおり `encrypt()` で保存します。
 
 - 読むときは、`decrypt()` でなく `trydecrypt()` を使ってください。`trydecrypt()` は、今の形の秘密も、前の形も読めます。読めないときは `null` を返します。
 - 後の版で、この欄を暗号化した列の鍵で保存する予定です。そうなると、`decrypt()` では読めません。

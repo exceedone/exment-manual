@@ -2,8 +2,8 @@
 Cách Exment bảo vệ các "bí mật" như mật khẩu cơ sở dữ liệu và khóa dùng để mã hóa, và những việc người quản lý máy chủ cần làm.  
 Trang này dành cho người quản lý máy chủ Exment.
 
-※ Tính năng này dùng được từ Exment v7.3.1 trở lên.  
-※ Không có mục nào ở đây được bật/tắt trong "[Quản lý tính năng](/vi/feature)". Nội dung của bản sao lưu thay đổi khi bạn cập nhật lên v7.3.1. Việc đọc bí mật từ dịch vụ và việc đổi APP_KEY chỉ hoạt động khi bạn cài đặt hoặc chạy lệnh.
+※ Tính năng này dùng được từ Exment v7.3.2 trở lên.  
+※ Không có mục nào ở đây được bật/tắt trong "[Quản lý tính năng](/vi/feature)". Nội dung của bản sao lưu thay đổi khi bạn cập nhật lên v7.3.2. Việc đọc bí mật từ dịch vụ và việc đổi APP_KEY chỉ hoạt động khi bạn cài đặt hoặc chạy lệnh.
 
 | Việc muốn làm | Xem ở đâu |
 |---|---|
@@ -16,7 +16,7 @@ Trang này dành cho người quản lý máy chủ Exment.
 ## Sao lưu và bí mật
 ### Bí mật không được đưa vào bản sao lưu
 "Tệp cấu hình" của [bản sao lưu](/vi/backup) chứa các cài đặt trong `.env` bắt đầu bằng `EXMENT_`, cùng `APP_KEY`, `APP_LOCALE` và `APP_TIMEZONE`.  
-Từ v7.3.1, các bí mật trong số cài đặt `EXMENT_` không được đưa vào bản sao lưu. Đó là các tên kết thúc bằng:
+Từ v7.3.2, các bí mật trong số cài đặt `EXMENT_` không được đưa vào bản sao lưu. Đó là các tên kết thúc bằng:
 
 | Phần cuối của tên | Ví dụ |
 |---|---|
@@ -56,14 +56,14 @@ Bí mật không nằm trong bản sao lưu, nên hãy tự đặt chúng vào `
 - Lần khôi phục có một trong hai cảnh báo sẽ kết thúc là "Cảnh báo", không phải "Thành công". Khi khôi phục từ màn hình, màn hình cuối nói rõ rằng có thể một số giá trị không đọc được. Tên các bí mật còn thiếu và chi tiết khác xem trong lịch sử sao lưu và log sau khi đăng nhập.
 - Một tên được xem là "có" khi `.env` có nó (kể cả dạng `export NAME=...`) hoặc khi nó có trong biến môi trường của máy chủ. Giá trị trống hoặc dòng đã comment được xem là "không có".
 - Cảnh báo về `APP_KEY` cũng hiện với bản sao lưu không chọn "Tệp cấu hình".
-- Bản sao lưu tạo trước v7.3.1 không có danh sách tên lẫn dấu của `APP_KEY`, nên không có cảnh báo.
+- Bản sao lưu tạo trước v7.3.2 không có danh sách tên lẫn dấu của `APP_KEY`, nên không có cảnh báo.
 - `SECRETS_VAULT_TOKEN` (xem "Đọc bí mật của máy chủ từ dịch vụ" bên dưới) không bắt đầu bằng `EXMENT_`. Nó không nằm trong bản sao lưu và cũng không có trong danh sách cảnh báo: hãy tự đặt nó trên máy chủ được khôi phục.
 
 ![Màn hình kết thúc khôi phục và dòng lịch sử, có cảnh báo (màn hình tiếng Nhật)](../ja/img/secrets/s01c_restore_done_screen.png)
 ![Màn hình kết thúc khôi phục và dòng lịch sử, có cảnh báo (màn hình tiếng Nhật)](../ja/img/secrets/s01a_restore_history_row.png)
 
 ## Đọc bí mật của máy chủ từ dịch vụ
-Bí mật của máy chủ như mật khẩu cơ sở dữ liệu thường được ghi trong `.env`. Từ v7.3.1, bạn có thể để chúng trong một "dịch vụ bí mật", và Exment đọc từ đó khi khởi động. Các dịch vụ dùng được là AWS Secrets Manager và HashiCorp Vault.
+Bí mật của máy chủ như mật khẩu cơ sở dữ liệu thường được ghi trong `.env`. Từ v7.3.2, bạn có thể để chúng trong một "dịch vụ bí mật", và Exment đọc từ đó khi khởi động. Các dịch vụ dùng được là AWS Secrets Manager và HashiCorp Vault.
 
 - Ban đầu đọc từ `.env` (`EXMENT_SECRETS_PROVIDER=env`). Nếu không cài đặt thì không có gì thay đổi.
 - Cài đặt được ghi trong `.env` của máy chủ (hoặc biến môi trường). Không cài đặt trên màn hình.

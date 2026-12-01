@@ -200,7 +200,7 @@ php artisan exment:update
 
 - After the restore, you are signed out automatically. Log in with the ID and password of a user that was backed up.
 
-- From v7.3.1, "Config files" does not hold the secrets of `.env` (`EXMENT_` keys, passwords, tokens and the like). When you restore to another server, set them in the `.env` of that server. See [Protecting secrets](/secrets).
+- From v7.3.2, "Config files" does not hold the secrets of `.env` (`EXMENT_` keys, passwords, tokens and the like). When you restore to another server, set them in the `.env` of that server. See [Protecting secrets](/secrets).
 
 - From v4.1.0, Exment is in maintenance mode while a restore is running.  
 When the restore ends, maintenance mode is released automatically. If maintenance mode is not released for some reason, release it with the steps of [Canceling maintenance mode](/troubleshooting?id=canceling-maintenance-mode).

@@ -2,7 +2,7 @@
 Những việc một plugin giữ bí mật như mật khẩu hoặc token cần làm để có thể đổi `APP_KEY` (`php artisan exment:app-key`).  
 Trang này dành cho người làm plugin. Về các bước đổi `APP_KEY`, xem [Bảo vệ bí mật](/vi/secrets?id=đổi-app_key).
 
-※ Tính năng này dùng được từ Exment v7.3.1 trở lên.
+※ Tính năng này dùng được từ Exment v7.3.2 trở lên.
 
 ## Mọi plugin làm một trong hai việc
 Sau khi đổi `APP_KEY`, trước khi bỏ các khóa cũ (`APP_PREVIOUS_KEYS`), Exment kiểm tra xem mọi bí mật của plugin đã chuyển sang khóa mới chưa.  
@@ -33,7 +33,7 @@ Thêm một dòng vào `config.json`.
 Đặt `AppKeySecrets.php` vào thư mục của plugin, với lớp `App\Plugins\(tên plugin)\AppKeySecrets`. Tên là `plugin_name` viết theo PascalCase.
 
 - Lớp có phương thức static `appKeySecrets(\Closure $convert, bool $dryRun): array`.
-- Lớp implement interface `Exceedone\Exment\Services\Encryption\AppKeyMigratable`. Plugin cũng chạy trên Exment trước v7.3.1 có thể chỉ có phương thức, không cần interface (các phiên bản trước không có interface này).
+- Lớp implement interface `Exceedone\Exment\Services\Encryption\AppKeyMigratable`. Plugin cũng chạy trên Exment trước v7.3.2 có thể chỉ có phương thức, không cần interface (các phiên bản trước không có interface này).
 
 ### Phương thức làm gì
 1. Giao từng bí mật của mình cho `$convert`.
@@ -95,7 +95,7 @@ class AppKeySecrets implements AppKeyMigratable
 ```
 
 ## Đọc cài đặt mật khẩu bằng trydecrypt()
-Ở v7.3.1, các trường mật khẩu trong cài đặt của plugin (`EncPassword`) vẫn được lưu bằng `encrypt()` như trước.
+Ở v7.3.2, các trường mật khẩu trong cài đặt của plugin (`EncPassword`) vẫn được lưu bằng `encrypt()` như trước.
 
 - Hãy đọc bằng `trydecrypt()`, không phải `decrypt()`. `trydecrypt()` đọc được cả dạng bí mật hiện tại lẫn dạng cũ. Nếu không đọc được, nó trả về `null`.
 - Dự kiến ở phiên bản sau, các trường này sẽ được lưu bằng khóa của các cột mã hóa. Khi đó `decrypt()` sẽ không đọc được.

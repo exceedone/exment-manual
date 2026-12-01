@@ -170,7 +170,7 @@ php artisan exment:update
 
 - Sau khi khôi phục, bạn sẽ tự động bị đăng xuất. Hãy đăng nhập bằng ID và mật khẩu của người dùng đã được sao lưu.  
 
-- Từ v7.3.1, "Tệp cấu hình" không chứa các bí mật của `.env` (khóa, mật khẩu, token `EXMENT_`...). Khi khôi phục sang máy chủ khác, hãy đặt chúng vào `.env` của máy chủ đó. Xem [Bảo vệ bí mật](/vi/secrets).
+- Từ v7.3.2, "Tệp cấu hình" không chứa các bí mật của `.env` (khóa, mật khẩu, token `EXMENT_`...). Khi khôi phục sang máy chủ khác, hãy đặt chúng vào `.env` của máy chủ đó. Xem [Bảo vệ bí mật](/vi/secrets).
 
 - Từ v4.1.0, trong khi đang khôi phục, hệ thống ở chế độ bảo trì.  
 Khi khôi phục xong, chế độ bảo trì tự động được hủy. Nếu chẳng may vì lý do nào đó chế độ bảo trì không được hủy, hãy hủy chế độ bảo trì theo các bước ở [Hủy chế độ bảo trì](/vi/troubleshooting).

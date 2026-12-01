@@ -2,7 +2,7 @@
 What a plugin that keeps secrets such as passwords or tokens does so that `APP_KEY` can be changed (`php artisan exment:app-key`).  
 This page is for the people who make plugins. For the steps of changing `APP_KEY`, see [Protecting secrets](/secrets?id=changing-app_key).
 
-Note: This feature is available in Exment v7.3.1 or later.
+Note: This feature is available in Exment v7.3.2 or later.
 
 ## Every plugin does one of two things
 After `APP_KEY` is changed, and before the old keys (`APP_PREVIOUS_KEYS`) are forgotten, Exment checks that every secret of the plugins has moved to the new key.  
@@ -33,7 +33,7 @@ Add one line to `config.json`.
 Put `AppKeySecrets.php` in the plugin's folder, with the class `App\Plugins\(plugin name)\AppKeySecrets`. The name is `plugin_name` in PascalCase.
 
 - It has a static method `appKeySecrets(\Closure $convert, bool $dryRun): array`.
-- It implements the interface `Exceedone\Exment\Services\Encryption\AppKeyMigratable`. A plugin that also runs on an Exment before v7.3.1 may have the method alone, without the interface (earlier versions do not have the interface).
+- It implements the interface `Exceedone\Exment\Services\Encryption\AppKeyMigratable`. A plugin that also runs on an Exment before v7.3.2 may have the method alone, without the interface (earlier versions do not have the interface).
 
 ### What the method does
 1. It hands each of its secrets to `$convert`.
@@ -95,7 +95,7 @@ class AppKeySecrets implements AppKeyMigratable
 ```
 
 ## Read password settings with trydecrypt()
-The password fields of a plugin's settings (`EncPassword`) are still saved with `encrypt()` in v7.3.1.
+The password fields of a plugin's settings (`EncPassword`) are still saved with `encrypt()` in v7.3.2.
 
 - Read them with `trydecrypt()`, not `decrypt()`. `trydecrypt()` reads both the current forms of secrets and the earlier form. It returns `null` when it cannot read the value.
 - A later version is planned to save these fields with the keys of the encrypted columns. `decrypt()` would not read them then.
