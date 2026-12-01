@@ -1,9 +1,9 @@
 # Data sync
 Import the data of other services into Exment tables on a schedule. You can also use it to move from another service to Exment.  
-From v7.3.1 you can also connect with OAuth, let a person decide on data that could not be matched for sure (waiting for review), and send Exment data to the other service (send).  
+From v7.3.2 you can also connect with OAuth, let a person decide on data that could not be matched for sure (waiting for review), and send Exment data to the other service (send).  
 This page is for system administrators who set up the data sync.
 
-Note: The data sync is available in Exment v7.3.0 or later. "Connect with OAuth", "Waiting for review" and "Send" are available in Exment v7.3.1 or later.  
+Note: The data sync is available in Exment v7.3.0 or later. "Connect with OAuth", "Waiting for review" and "Send" are available in Exment v7.3.2 or later.  
 Note: It is off at first. A system administrator turns on "Data sync" in "Settings: System" > "[Feature Management](/feature)".  
 Note: Only system administrators can use it.  
 Note: The part for each service is added by a plugin (a connector). For the Misoca and freee accounting connectors, see [Data sync connectors (Misoca, freee)](/data_sync_connectors).
@@ -48,7 +48,7 @@ At the top of the page there is a button for each connector you can use (for exa
 - To change one, enter the new value and save. If you save with the box empty, the current value is kept. To remove it, check "Clear" and save.
 - If `DATA_ENCRYPTION_KEYS` (the encryption key) is not set in `.env`, secrets are encrypted with `APP_KEY`. `APP_KEY` is in a backup, so the secrets can be read from a backup. A yellow notice is shown on the page. We recommend setting `DATA_ENCRYPTION_KEYS`.  ([Encrypted columns](/column_encrypted))
 
-## Connect with OAuth (v7.3.1 or later)
+## Connect with OAuth (v7.3.2 or later)
 For connectors that use OAuth 2.0 (Misoca, freee accounting, and others), you connect from the connection page. The steps are the same for every connector.
 
 1. The "Connect (OAuth)" part of the connection page shows the **Callback URL**.
@@ -131,7 +131,7 @@ You are taken to the page of the run. While it runs, reload the page to see how 
 - When a run ends as "Failed" or "Partly failed", the system administrators get a notification (the bell). For a dry run, only "Failed" sends it.
 - You can also run it with a command: `php artisan exment:sync` (starts the mappings whose time has come).
 
-## Waiting for review (v7.3.1 or later)
+## Waiting for review (v7.3.2 or later)
 When a connector cannot tell for sure whether an item is the same as a record, it does not merge them by itself: the item is **waiting for review**.  
 Example: a customer with the same name as a contact of the service is already in Exment.
 
@@ -155,7 +155,7 @@ Example: a customer with the same name as a contact of the service is already in
 - A dry run counts the items waiting for review but does not add them to the list.
 - What is written when you choose a record already in Exment depends on the connector. With Misoca and freee accounting, the current values of that record are kept, and only the empty ones are filled from the service.
 
-## Send from Exment (v7.3.1 or later)
+## Send from Exment (v7.3.2 or later)
 Send Exment records to the other service, one at a time. **A record is sent only when a person checks it and presses [Send].** Nothing is sent automatically.
 
 1. Open the details page of the record to send.

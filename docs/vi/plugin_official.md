@@ -6,7 +6,7 @@ Plugin chính thức là các plugin miễn phí của Exment do Exceed One phá
 | [Quản lý dự án](/vi/plugin_pm) | Dự án và công việc (ticket), bảng, biểu đồ Gantt, wiki, tệp |
 | [Bộ phận hỗ trợ](/vi/plugin_support_desk) | Help desk: quản lý yêu cầu qua email, biểu mẫu tiếp nhận, điện thoại bằng ticket và chia sẻ tiến độ với khách hàng không cần đăng nhập |
 | [Groupware](/vi/plugin_groupware) | Web mail, và mở/sửa tệp Office của chia sẻ tệp trên trình duyệt |
-| [Connector Misoca và freee](/vi/data_sync_connectors) | Đồng bộ dữ liệu chứng từ, đối tác của Misoca và đối tác, giao dịch của freee với gói bán hàng của Exment (v7.3.1 trở lên) |
+| [Connector Misoca và freee](/vi/data_sync_connectors) | Đồng bộ dữ liệu chứng từ, đối tác của Misoca và đối tác, giao dịch của freee với gói bán hàng của Exment (v7.3.2 trở lên) |
 
 ## Cách cài đặt
 ### Exment v7.2.1 trở đi

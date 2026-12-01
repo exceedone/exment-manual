@@ -2,15 +2,15 @@
 Official plugins that connect the [data sync](/data_sync) with **Misoca** (an invoicing service) and **freee accounting** (an accounting service). They import contacts, items and documents of the service into the sales tables (customers, items, quotes, invoices, and so on). They can also send Exment records to the service.  
 This page is for system administrators who set up the connectors.
 
-Note: The Misoca connector (Exment Plugin Misoca) is available in Exment v7.3.1 or later.  
-Note: The freee accounting connector (Exment Plugin freee) is available in Exment v7.3.1 or later.  
+Note: The Misoca connector (Exment Plugin Misoca) is available in Exment v7.3.2 or later.  
+Note: The freee accounting connector (Exment Plugin freee) is available in Exment v7.3.2 or later.  
 Note: Before using either, turn on "Data sync" and "[Sales (CRM / SFA)](/feature_sales)" in "[Feature Management](/feature)".
 Note: Only system administrators can use them.
 
 ## Install
 The connectors are [plugins](/plugin). When the plugin is installed and enabled, the data sync page shows a button to make a connection ([+ Misoca], [+ freee 会計]).
 
-The Misoca and freee connectors are [official plugins](/plugin_official) bundled with Exment (Exment v7.3.1 or later). Install them with [Use (install)] in "Free official plugins (bundled with Exment)" of Feature Management.
+The Misoca and freee connectors are [official plugins](/plugin_official) bundled with Exment (Exment v7.3.2 or later). Install them with [Use (install)] in "Free official plugins (bundled with Exment)" of Feature Management.
 
 Each plugin has its own page (`/plugins/exment_misoca` for Misoca, `/plugins/exment_freee` for freee accounting). The page shows how to start, the callback URL, and a button that makes the mappings in one go.
 
@@ -68,8 +68,8 @@ Each plugin has its own page (`/plugins/exment_misoca` for Misoca, `/plugins/exm
 ### Things to know
 - When Misoca says there are too many calls, the connector waits as long as Misoca says. When run from a page it does not wait long, and says that Misoca is busy. Wait a little and try again.
 - The tokens are renewed automatically. If they cannot be renewed, "The connection to Misoca has ended." is shown. Press [Connect again] on the connection page.
-- "Contacts to check" on the plugin page is for older Exment. From v7.3.1, use "Waiting for review" on the mapping page.
-- If you connected from the plugin page on an older Exment, connect again with [Connect again] on the connection page after upgrading to v7.3.1 or later. Change the callback URL to the one above, too.
+- "Contacts to check" on the plugin page is for older Exment. From v7.3.2, use "Waiting for review" on the mapping page.
+- If you connected from the plugin page on an older Exment, connect again with [Connect again] on the connection page after upgrading to v7.3.2 or later. Change the callback URL to the one above, too.
 
 <!-- Before publishing: check against the real Misoca (the names of the client fields, the meaning of the states of the documents, rounding), after the dry run; fix this page then -->
 

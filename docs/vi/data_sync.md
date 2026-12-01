@@ -1,9 +1,9 @@
 # Đồng bộ dữ liệu
 Nhập dữ liệu của dịch vụ khác vào bảng Exment theo lịch. Bạn cũng có thể dùng tính năng này khi chuyển từ dịch vụ khác sang Exment.  
-Từ v7.3.1, bạn còn có thể kết nối bằng OAuth, để người dùng quyết định các dữ liệu chưa thể ghép chắc chắn (chờ xác nhận), và gửi dữ liệu Exment sang dịch vụ kia (gửi).  
+Từ v7.3.2, bạn còn có thể kết nối bằng OAuth, để người dùng quyết định các dữ liệu chưa thể ghép chắc chắn (chờ xác nhận), và gửi dữ liệu Exment sang dịch vụ kia (gửi).  
 Trang này dành cho quản trị viên hệ thống cài đặt đồng bộ dữ liệu.
 
-※ Đồng bộ dữ liệu dùng được từ Exment v7.3.0 trở lên. "Kết nối bằng OAuth", "Chờ xác nhận" và "Gửi" dùng được từ Exment v7.3.1 trở lên.  
+※ Đồng bộ dữ liệu dùng được từ Exment v7.3.0 trở lên. "Kết nối bằng OAuth", "Chờ xác nhận" và "Gửi" dùng được từ Exment v7.3.2 trở lên.  
 ※ Ban đầu tính năng này tắt. Quản trị viên hệ thống bật "Đồng bộ dữ liệu" trong "Cài đặt: Hệ thống" > "[Quản lý tính năng](/vi/feature)".  
 ※ Chỉ quản trị viên hệ thống dùng được.  
 ※ Phần dành cho từng dịch vụ được thêm bằng plugin (connector). Về connector của Misoca và freee, xem [Connector đồng bộ dữ liệu (Misoca, freee)](/vi/data_sync_connectors).
@@ -48,7 +48,7 @@ Phía trên màn hình có nút cho từng connector dùng được (ví dụ [+
 - Để thay đổi, nhập giá trị mới rồi lưu. Nếu lưu khi ô để trống, giá trị hiện tại được giữ. Để xóa, đánh dấu "Xóa" rồi lưu.
 - Nếu chưa đặt `DATA_ENCRYPTION_KEYS` (khóa mã hóa) trong `.env`, bí mật được mã hóa bằng `APP_KEY`. `APP_KEY` có trong bản sao lưu, nên có thể đọc bí mật từ bản sao lưu. Màn hình sẽ hiện thông báo màu vàng. Chúng tôi khuyên nên đặt `DATA_ENCRYPTION_KEYS`.  ([Mã hóa cột](/vi/column_encrypted))
 
-## Kết nối bằng OAuth (v7.3.1 trở lên)
+## Kết nối bằng OAuth (v7.3.2 trở lên)
 Với connector dùng OAuth 2.0 (Misoca, freee...), bạn kết nối từ màn hình kết nối. Các bước giống nhau cho mọi connector.
 
 1. Phần "Kết nối (OAuth)" của màn hình kết nối hiện **URL gọi lại**.
@@ -131,7 +131,7 @@ Màn hình chuyển sang trang của lần chạy. Trong khi chạy, tải lại
 - Khi lần chạy kết thúc với "Thất bại" hoặc "Lỗi một phần", quản trị viên hệ thống nhận thông báo (chuông). Với chạy thử, chỉ gửi khi "Thất bại".
 - Cũng có thể chạy bằng lệnh: `php artisan exment:sync` (chạy các ánh xạ đã đến giờ).
 
-## Chờ xác nhận (v7.3.1 trở lên)
+## Chờ xác nhận (v7.3.2 trở lên)
 Khi connector không thể biết chắc một mục có phải là bản ghi đã có hay không, nó không tự gộp: mục đó **chờ xác nhận**.  
 Ví dụ: trong Exment đã có khách hàng cùng tên với một đối tác của dịch vụ.
 
@@ -155,7 +155,7 @@ Ví dụ: trong Exment đã có khách hàng cùng tên với một đối tác 
 - Chạy thử có đếm số mục chờ xác nhận nhưng không thêm vào danh sách.
 - Khi chọn một bản ghi đã có trong Exment, việc ghi gì phụ thuộc connector. Với Misoca và freee, giá trị hiện tại của bản ghi được giữ, chỉ các ô trống được điền từ dịch vụ.
 
-## Gửi từ Exment (v7.3.1 trở lên)
+## Gửi từ Exment (v7.3.2 trở lên)
 Gửi từng bản ghi Exment sang dịch vụ kia. **Bản ghi chỉ được gửi khi người dùng kiểm tra rồi nhấn [Gửi].** Không gửi tự động.
 
 1. Mở trang chi tiết của bản ghi cần gửi.

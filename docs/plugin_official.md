@@ -7,7 +7,7 @@ This page is for system administrators who install and update the official plugi
 | [Project Management](/plugin_pm) | Projects and issues (tickets), boards, Gantt charts, wiki and files |
 | [Support Desk](/plugin_support_desk) | A help desk: requests by mail, a form or phone as tickets, with their progress shared with the customer without login |
 | [Groupware](/plugin_groupware) | Web mail, and opening and editing Office files of File sharing in the browser |
-| [Misoca and freee connectors](/data_sync_connectors) | Data sync of the documents and clients of Misoca, and the partners and deals of freee, with the sales pack of Exment (v7.3.1 or later) |
+| [Misoca and freee connectors](/data_sync_connectors) | Data sync of the documents and clients of Misoca, and the partners and deals of freee, with the sales pack of Exment (v7.3.2 or later) |
 
 ## Install
 ### Exment v7.2.1 or later

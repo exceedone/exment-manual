@@ -2,15 +2,15 @@
 Plugin chính thức kết nối [đồng bộ dữ liệu](/vi/data_sync) với **Misoca** (dịch vụ lập hóa đơn) và **freee 会計** (dịch vụ kế toán freee). Plugin nhập đối tác, mặt hàng và chứng từ của dịch vụ vào các bảng bán hàng (khách hàng, mặt hàng, báo giá, hóa đơn...). Plugin cũng có thể gửi bản ghi Exment sang dịch vụ.  
 Trang này dành cho quản trị viên hệ thống cài đặt connector.
 
-※ Connector Misoca (Exment Plugin Misoca) dùng được từ Exment v7.3.1 trở lên.  
-※ Connector freee (Exment Plugin freee) dùng được từ Exment v7.3.1 trở lên.  
+※ Connector Misoca (Exment Plugin Misoca) dùng được từ Exment v7.3.2 trở lên.  
+※ Connector freee (Exment Plugin freee) dùng được từ Exment v7.3.2 trở lên.  
 ※ Trước khi dùng, hãy bật "Đồng bộ dữ liệu" và "[Bán hàng (CRM / SFA)](/vi/feature_sales)" trong "[Quản lý tính năng](/vi/feature)".
 ※ Chỉ quản trị viên hệ thống dùng được.
 
 ## Cài đặt
 Connector là [plugin](/vi/plugin). Khi đã cài và bật plugin, màn hình đồng bộ dữ liệu hiện nút tạo kết nối ([+ Misoca], [+ freee 会計]).
 
-Connector Misoca và freee là [plugin chính thức](/vi/plugin_official) đi kèm Exment (Exment v7.3.1 trở lên). Cài bằng nút [Dùng (cài đặt)] ở mục "Plugin chính thức miễn phí (đi kèm Exment)" trong Quản lý tính năng.
+Connector Misoca và freee là [plugin chính thức](/vi/plugin_official) đi kèm Exment (Exment v7.3.2 trở lên). Cài bằng nút [Dùng (cài đặt)] ở mục "Plugin chính thức miễn phí (đi kèm Exment)" trong Quản lý tính năng.
 
 Mỗi plugin có trang riêng (Misoca: `/plugins/exment_misoca`, freee: `/plugins/exment_freee`). Trang hiện cách bắt đầu, URL gọi lại và nút tạo các ánh xạ một lần.
 
@@ -70,8 +70,8 @@ Mỗi plugin có trang riêng (Misoca: `/plugins/exment_misoca`, freee: `/plugin
 ### Cần biết
 - Khi Misoca báo gọi quá nhiều, connector chờ theo thời gian Misoca yêu cầu. Khi chạy từ màn hình, connector không chờ lâu mà báo Misoca đang bận. Hãy chờ một chút rồi thử lại.
 - Token được tự động làm mới. Nếu không làm mới được, sẽ có thông báo kết nối với Misoca đã hết. Hãy nhấn [Kết nối lại] trên màn hình kết nối.
-- Mục "Contacts to check" trên trang plugin dành cho Exment cũ. Từ v7.3.1, hãy dùng "Chờ xác nhận" trên màn hình ánh xạ.
-- Nếu trước đây bạn kết nối từ trang plugin trên Exment cũ, sau khi nâng lên v7.3.1 trở lên hãy kết nối lại bằng [Kết nối lại] trên màn hình kết nối. Đồng thời đổi URL gọi lại thành URL ở trên.
+- Mục "Contacts to check" trên trang plugin dành cho Exment cũ. Từ v7.3.2, hãy dùng "Chờ xác nhận" trên màn hình ánh xạ.
+- Nếu trước đây bạn kết nối từ trang plugin trên Exment cũ, sau khi nâng lên v7.3.2 trở lên hãy kết nối lại bằng [Kết nối lại] trên màn hình kết nối. Đồng thời đổi URL gọi lại thành URL ở trên.
 
 <!-- Trước khi công khai: kiểm tra với Misoca thật (tên trường đối tác, ý nghĩa trạng thái chứng từ, làm tròn) sau lần chạy thử; sửa trang này khi đó -->
 
