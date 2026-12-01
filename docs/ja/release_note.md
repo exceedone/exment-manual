@@ -64,7 +64,7 @@
         - キューのメールは、失敗すると 3 回までやりなおします。2 段階認証とパスワードの再設定のメールは、すぐ送ります。送れなかったメールは記録して、管理者と送った人に知らせます（[#2212](https://github.com/exceedone/exment/pull/2212)）
     - **データ同期**：外のサービスのデータを、テーブルに取り込みます（7.3 は取り込みだけ）。「データ同期」の画面で、接続・対応づけ・ためしの実行・実行の記録を扱います。つなぐ先（コネクタ）はプラグインが足します。「機能の管理」の `data_sync` で使います（初めは使わない）（[#2280](https://github.com/exceedone/exment/pull/2280)・[#2283](https://github.com/exceedone/exment/pull/2283)）
     - **ゴミ箱**：すべてのテーブルの削除したデータを 1 つの画面で見て、もどすか、完全に消せます。「機能の管理」の `trash` で使います（初めは使わない）。テーブルごとに「削除したデータを残す日数」を決めると、古いものをアーカイブしてから消します（初めは消さない）。詳細は[こちら](/ja/trash)（[#2222](https://github.com/exceedone/exment/pull/2222)・[#2226](https://github.com/exceedone/exment/pull/2226)・[#2230](https://github.com/exceedone/exment/pull/2230)）
-    - **言語ごとの名前**：テーブル・列・ビュー・メニュー・フォーム・フォームのブロック・ダッシュボード・ボックスに、言語ごとの名前をつけられます。ユーザーには、その人の言語の名前で出します。（[#2137](https://github.com/exceedone/exment/pull/2137)・[#2172](https://github.com/exceedone/exment/pull/2172)）
+    - **言語ごとの名前**：テーブル・列・ビュー・メニュー・フォーム・フォームのブロック・ダッシュボード・ボックスに、言語ごとの名前をつけられます。ユーザーには、その人の言語の名前で出します。詳細は[こちら](/ja/name_locales)（[#2137](https://github.com/exceedone/exment/pull/2137)・[#2172](https://github.com/exceedone/exment/pull/2172)）
     - **データの一覧・フォーム**
         - 一覧のその場の編集を、システム全体かビューごとに止められます。Yes/No の列も、その場とまとめて編集できます（[#2199](https://github.com/exceedone/exment/pull/2199)）
         - データのフォームで、子のテーブルの行をコピーできます。フォームの 1:n のブロックで「並び順の列」を選ぶと、上下に動かせます（[#2207](https://github.com/exceedone/exment/pull/2207)、[#1595](https://github.com/exceedone/exment/issues/1595)）
