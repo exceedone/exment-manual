@@ -2,7 +2,7 @@
 Có thể dùng các màn hình của giao diện modern với màu tối, dễ chịu cho mắt vào ban đêm hoặc trong phòng tối.
 Trang này dành cho quản trị viên hệ thống bật tính năng và cho người sử dụng.
 
-Lưu ý: tính năng này dùng được từ Exment v7.3.1.
+Lưu ý: tính năng này dùng được từ Exment v7.3.2.
 Lưu ý: ban đầu tính năng ở trạng thái tắt. Quản trị viên hệ thống bật "Chế độ tối" trong "Cài đặt: Hệ thống" > "[Quản lý tính năng](/vi/feature)".
 Lưu ý: chỉ hoạt động khi [thiết kế màn hình](/vi/system_setting?id=screen-design-thiết-kế-màn-hình) là "Hiện đại". Với "Cổ điển" thì không thay đổi.
 

@@ -2,7 +2,7 @@
 The pages of the modern design can be used in dark colors, easier on the eyes at night or in a dark room.
 This page is for the system administrators who turn it on, and for the people who use it.
 
-Note: this feature is available from Exment v7.3.1.
+Note: this feature is available from Exment v7.3.2.
 Note: it is off at first. A system administrator turns on "Dark mode" in "Settings: System" > "[Feature Management](/feature)".
 Note: it works only when the [screen design](/system_setting?id=screen-design) is "Modern". With "Classic" nothing changes.
 
