@@ -144,7 +144,7 @@ There are two kinds: "Table Column" and "Other".
 #### Table column  
 The items of the custom columns set on the custom table.  
 Drag and drop one into a box of "Form Items", and it is placed on the data form. The behavior differs by the type of the custom column and the settings of [Form item details](/form?id=form-item-details), but usually the value of the item can be edited or shown.
-> Note: removing a column from a form does not hide its value (it can still be seen through the API, CSV export, documents and so on). To hide a value, use encrypted columns (from 7.3) or [permissions](/permission).  
+> Note: removing a column from a form does not hide its value (it can still be seen through the API, CSV export, documents and so on). To hide a value, use [encrypted columns (from 7.3)](/column_encrypted) or [permissions](/permission).  
 
 #### Other  
 Items that are only shown on the form and are not connected to data, such as headings, explanations and HTML.  
