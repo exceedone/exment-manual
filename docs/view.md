@@ -82,6 +82,11 @@ In the dialog, click the button of the kind you want to make.
 #### View display name
 Enter the name of the view.  
 
+#### Names in other languages (v7.3.0 or later)
+The view settings page has the field "Names in other languages", with one field for each language a user can choose (not the language of the site).  
+A user who has chosen a language sees the name in that language. When it is empty, the name entered above is shown.  
+See [Names in each language](/name_locales).
+
 #### View permissions
 Decide who can use this view: System View or User View.
 

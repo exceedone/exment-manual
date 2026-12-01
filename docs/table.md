@@ -42,6 +42,11 @@ Tables imported by a template also appear in this list.
 
 ![Custom table screen](img/table/table_detail2.png)  
 
+#### Names in other languages (v7.3.0 or later)
+The table settings page has the field "Names in other languages", with one field for each language a user can choose (not the language of the site).  
+A user who has chosen a language sees the name in that language. When it is empty, the name entered above is shown.  
+See [Names in each language](/name_locales).
+
 #### Description
 - A description of the table.
 
