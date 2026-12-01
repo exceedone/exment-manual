@@ -175,6 +175,14 @@ If you enter "200", the first change history is deleted at the 201st update. The
 
 ![Custom table screen](img/table/table_detail13.png)
 
+#### Days to keep deleted data
+- Enter, as a number, how many days after deletion the data is deleted for good. Empty or 0 means it is never deleted automatically. The default is empty.
+- When you enter days, data deleted more than that many days ago is saved in an archive and then deleted for good every night.
+- User, organization, comment and document tables do not have this setting.
+- For details, see [Trash](/trash).
+
+Note: available in v7.3.0 and later.
+
 #### Data Submit Redirect
 - Which screen opens after data of this table is saved, by default: "Match system settings", "List", "View", "Continue editing" or "Continue creating". The default is "Match system settings".
 - The default for the whole system is set in [System settings](/system_setting#data-submit-redirect). On the data entry screen, the user can still choose each time.
