@@ -24,7 +24,7 @@ Trang này dành cho người gửi chứng từ, và cho quản trị viên h�
 | Địa chỉ email người nhận | Bắt buộc. Một địa chỉ |
 | Tên người nhận | Tên trong email. Để trống: người nhận ghi trên chứng từ |
 | CC | Các địa chỉ khác, cách nhau bằng dấu phẩy, tối đa 10 |
-| Tiêu đề | Để trống: "Bạn đã nhận được hóa đơn từ <công ty>." |
+| Tiêu đề | Để trống: "Bạn đã nhận được hóa đơn từ &lt;công ty&gt;." |
 | Số ngày dùng được liên kết | Ban đầu là 30; từ 1 đến 365. Liên kết dùng được đến hết ngày cuối cùng |
 
 4. Nhấn [Gửi]. Thông báo "Đã gửi đến (địa chỉ)." hiện ra.

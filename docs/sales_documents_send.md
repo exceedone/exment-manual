@@ -24,7 +24,7 @@ Note: Only documents **issued** from the "Documents" button can be sent. A docum
 | Mail address to send to | Required. One address |
 | Name of the receiver | The name in the mail. Empty: the addressee of the document |
 | CC | Other addresses, separated by commas, up to 10 |
-| Subject | Empty: "You have received an invoice from <company>." |
+| Subject | Empty: "You have received an invoice from &lt;company&gt;." |
 | Days the link can be used | 30 at first; 1 to 365. The link works until the end of the last day |
 
 4. Press [Send]. "Sent to (address)." shows.
