@@ -2,7 +2,7 @@
 Các biểu tượng của giao diện modern có thể dùng chung một bộ (Lucide). Nét của các biểu tượng có cùng độ dày, màn hình trông gọn gàng hơn.
 Trang này dành cho quản trị viên hệ thống bật tính năng này.
 
-※ Tính năng này dùng được từ Exment v7.3.1.
+※ Tính năng này dùng được từ Exment v7.3.2.
 ※ Ban đầu tính năng tắt. Khi tắt, biểu tượng vẫn như trước (Font Awesome).
 ※ Chỉ hoạt động khi [thiết kế màn hình](/vi/system_setting) là "Modern". Với "Classic" thì không thay đổi.
 

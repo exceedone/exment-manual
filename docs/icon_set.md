@@ -2,7 +2,7 @@
 The icons of the modern design can all come from one set (Lucide). The lines of the icons have one width, and the pages look tidier.
 This page is for the system administrators who turn the feature on.
 
-* This feature is available in Exment v7.3.1 or later.
+* This feature is available in Exment v7.3.2 or later.
 * It is off at first. While it is off, the icons are the same as before (Font Awesome).
 * It works only when the [design of the screens](/system_setting?id=screen-design) is "Modern". With "Classic", nothing changes.
 
