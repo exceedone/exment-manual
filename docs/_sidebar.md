@@ -82,6 +82,8 @@
  
 * 【9. Other standard functions】
   * [File sharing](/file_server)
+  * [Data sync](/data_sync)
+    * [Data sync connectors (Misoca, freee)](/data_sync_connectors)
   * [Template](/template)
   * [Document layouts](/document_layout)
     * [Issuers](/document_issuer)

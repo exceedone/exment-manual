@@ -7,6 +7,7 @@
 | [プロジェクト管理](/ja/plugin_pm) | プロジェクトと課題（チケット）・ボード・ガントチャート・Wiki・ファイル |
 | [サポートデスク](/ja/plugin_support_desk) | ヘルプデスク。メール・受付フォーム・電話の依頼をチケットで管理し、進み具合をお客様とログインなしで共有 |
 | [Groupware](/ja/plugin_groupware) | Web メールと、ファイル共有の Office ファイルをブラウザーで開く・編集する |
+| [Misoca・freee 会計のコネクタ](/ja/data_sync_connectors) | データ同期で、Misoca の帳票・取引先と、freee 会計の取引先・取引を、Exment の営業パックとつなぐ（v7.3.1 以降） |
 
 ## 入れ方
 ### Exment v7.2.1 以降

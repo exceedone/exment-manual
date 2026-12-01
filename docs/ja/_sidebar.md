@@ -82,6 +82,8 @@
  
 * 【9. その他標準機能】
   * [ファイル共有](/ja/file_server)
+  * [データ同期](/ja/data_sync)
+    * [データ同期のコネクタ（Misoca・freee）](/ja/data_sync_connectors)
   * [テンプレート](/ja/template)
   * [帳票のレイアウト](/ja/document_layout)
     * [発行元](/ja/document_issuer)
