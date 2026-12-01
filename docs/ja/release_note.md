@@ -1,6 +1,11 @@
 # リリースノート
 ※パッチ・脆弱性リストは[こちら](/ja/patch_weakness)
 
+## v7.3.1 (2026/12/xx)
+- 不具合の直し 1 件だけの版です。`composer update`（zip で入れたサイトは差しかえ）のあと、`php artisan exment:update` を動かしてください。
+- **不具合の修正**
+    - 真偽値（boolean）の列で、真・偽の値が文字（例「確認済」「未確認」）のとき、条件の「合致する」がいつも一致し、「合致しない」が一致しなかった。データ更新のボタン、ワークフローの分岐、通知など、データ 1 件ずつに見る条件に出ていました。6.2 と同じく文字として比べるように戻しました。2 値（Yes/No）の列と、値が数字の真偽値の列は変わりません（[#2436](https://github.com/exceedone/exment/issues/2436)、[#2487](https://github.com/exceedone/exment/pull/2487)）
+
 ## v7.3.0 (2026/12/01)
 - <span class="red bold">7.3 の最初の版です。v7.2.10 までの内容をすべて含みます。</span>
 - 更新方法：<span class="red bold">7.2 から上げるときは、`composer update` だけでは上がりません。</span>composer で入れたサイトは、`composer require "exceedone/exment:^7.3" "exceedone/exment-admin-core:^2.1" -W` のあと `php artisan exment:update` を実行します（使わなくなった simplesoftwareio/simple-qrcode は自動で外れます）。zip のサイトは入れかえます。くわしくは「[v7.3 へのアップデート](/ja/update/v7_3_0)」をご覧ください。PHP 8.2 以上、Laravel 12 です。
