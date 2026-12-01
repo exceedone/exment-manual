@@ -13,6 +13,7 @@
   * [System setting](/system_setting)
   * [Feature Management](/feature)
   * [Sales (CRM / SFA) (v7.3.0 and later)](/feature_sales)
+  * [Dark mode](/dark_mode)
   * [Basic information](/base_info)
   * [Update](/update)
   * [Additional settings](/quickstart_more)
