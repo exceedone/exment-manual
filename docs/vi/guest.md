@@ -2,7 +2,7 @@
 Cho phép người bên ngoài như khách hàng, đối tác đăng nhập vào Exment với tư cách "khách". Khách chỉ thấy những gì được chia sẻ đích danh cho họ. Bạn mời khách qua email, hoặc chuyển một người dùng hiện có thành khách. Khách luôn có ngày kết thúc.  
 Trang này dành cho quản trị viên hệ thống mời và quản lý khách, và cho người được mời làm khách.
 
-※ Tính năng này dùng được từ Exment v7.3.1 trở lên.  
+※ Tính năng này dùng được từ Exment v7.3.2 trở lên.  
 ※ Ban đầu tính năng này tắt. Quản trị viên hệ thống bật "Khách (người bên ngoài)" trong "Cài đặt: Hệ thống" > "[Quản lý tính năng](/vi/feature)". Khi chưa bật, khách không thể đăng nhập (kể cả khách đã đăng ký).
 
 ## Khách làm được gì, không làm được gì

@@ -2,7 +2,7 @@
 Let people from outside, such as customers and partners, sign in to Exment as "guests". A guest sees only what is given to them by name. You invite a guest by mail, or switch an existing user to a guest. A guest always has an end date.  
 This page is for system administrators who invite and manage guests, and for the guests who are invited.
 
-Note: This feature is available in Exment v7.3.1 or later.  
+Note: This feature is available in Exment v7.3.2 or later.  
 Note: It is off at first. A system administrator turns on "Guests (people from outside)" in "Settings: System" > "[Feature Management](/feature)". While it is off, guests cannot sign in (guests already registered cannot sign in either).
 
 ## What a guest can and cannot do
