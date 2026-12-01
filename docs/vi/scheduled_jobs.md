@@ -27,7 +27,7 @@ Màn hình hiện thời điểm `schedule:run` chạy lần cuối. Khi đã kh
 
 Với mỗi tác vụ, 20 lần chạy gần nhất được giữ lại. Số lần này đổi được bằng `EXMENT_SCHEDULED_JOBS_KEEP_RUNS` trong `.env`.
 
-### Nhiều site trên một máy chủ (v7.3.1 trở đi)
+### Nhiều site trên một máy chủ (v7.3.2 trở đi)
 Khi nhiều site chạy trên một máy chủ (ví dụ SaaS), tất cả bắt đầu tác vụ hằng ngày cùng một giây. Với `EXMENT_SCHEDULE_SPREAD_MINUTES=10` trong `.env` (mặc định 0 là tắt), tác vụ hằng ngày và hằng giờ của mỗi site bắt đầu chậm hơn 0 đến 10 phút (tối đa 59).
 - Độ lệch của mỗi site luôn giống nhau. Nó được tính từ `APP_URL`, hoặc từ `EXMENT_SCHEDULE_SPREAD_SEED` nếu có.
 - Tác vụ vài phút một lần hoặc mỗi phút, và batch của plugin, không bị dời.
