@@ -257,6 +257,27 @@ A separate plugin, "Exment Plugin PM Backlog 連携" (`ExmentPMBacklog`, 0.2.0),
 - Files bigger than 20 MB stay in Backlog (the run says which). A Wiki page or a shared file deleted in Backlog stays in Exment.
 - **Old and new addresses** (a later version): 「旧 URL と新 URL の対応表（CSV）」 on the page of a connection lists the address in Backlog and the address in Exment of each imported issue, Wiki page and shared file. Use it to put old links right after a move.
 
+#### Moving Backlog's Git (a later version)
+Exment keeps no code. The Backlog project's Git repositories are moved, with their history, branches and tags, to another Git service (GitHub, GitLab, Gitea and so on), and Exment keeps what cannot move with the code.
+
+1. On the page of a connection, open 「Git のリポジトリを移す」 (move the Git repositories). It lists the repositories of the Backlog project with their clone addresses, and the commands that move each one.
+2. Make an empty repository on the new Git service.
+3. On a computer that can reach both Backlog and the new service, run the commands shown, for example:
+
+    ```
+    git clone --mirror https://example.backlog.com/git/PROJECT/web.git web.git
+    cd web.git
+    git push --mirror git@github.com:your-org/web.git
+    ```
+
+    For a repository that uses Git LFS, choose 「Git LFS を使っているリポジトリのコマンドも出す」 (also show the commands for Git LFS): `git lfs fetch --all` and `git lfs push --all` are added.
+4. Enter the new address in 「移した先の URL」 (where it was moved to) and save. Use the form `https://…` or `git@host:owner/repo.git`, never with a password or a token in it. When the Exment project already has its Git repository in Project Management, it is offered with 「これを使う」 (use this).
+5. Developers who have a copy point it at the new place: `git remote set-url origin` followed by the new address.
+6. Connect the new service's webhook to the Exment project (see "AI and Git" in "Getting started"). From then on, commits and pull requests that name an issue key show in the issue's history.
+
+- **Pull requests**: while the Exment project uses the Wiki, the pull requests of each repository are kept in the Wiki with their comments: a page "Git: (repository)" and, under it, a page per pull request (state, branches, author, times, the issue, the description and the comments). The diff is not kept; read the code in the new repository. A pull request changed in Backlog is written again.
+- **Old and new addresses**: the table (CSV) also lists each repository's page and clone addresses in Backlog with where it was moved to, a rule for its commits and files (`…/commit/*` and `…/blob/*`, where `*` is kept), and each pull request with its page in the Wiki. A repository not moved yet has its new address empty.
+
 ## Update
 - Download the zip of the newer version and upload it the same way as the install. The plugin is replaced; your data stays.
 - As a system administrator, open 「⚙ 設定」 in Project Management and look at 「データ構造の更新」 (Update data structure). When an update is needed, administrators see 「データ構造の更新があります」 at the top of the screen (from 1.6.4); it opens the settings.
