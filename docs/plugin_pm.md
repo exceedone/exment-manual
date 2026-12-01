@@ -252,6 +252,10 @@ A separate plugin, "Exment Plugin PM Backlog 連携" (`ExmentPMBacklog`, 0.2.0),
 - An assignee who is not in Exment, or not a member of the project, is left empty, and the name is kept in 「移行元の担当者」 (source assignee).
 - An issue deleted in Backlog is not deleted from Exment; a comment is left on it.
 - System administrators get a bell when the sync starts failing and when it works again.
+- **Wiki pages** (a later version): while the Exment project uses the Wiki, the Backlog project's Wiki pages are imported too. A name with "/" becomes a page under another page, and the tags, attachments, images, author and time are kept. Backlog is the master here too: a page changed in Exment is overwritten when the page changes in Backlog.
+- **Shared files** (a later version): while the Exment project uses Files and has a workspace of file sharing, the Backlog project's shared files are imported into the folder "Backlog" of the workspace, in Backlog's folders. A file changed in Backlog becomes a new version of the same file.
+- Files bigger than 20 MB stay in Backlog (the run says which). A Wiki page or a shared file deleted in Backlog stays in Exment.
+- **Old and new addresses** (a later version): 「旧 URL と新 URL の対応表（CSV）」 on the page of a connection lists the address in Backlog and the address in Exment of each imported issue, Wiki page and shared file. Use it to put old links right after a move.
 
 ## Update
 - Download the zip of the newer version and upload it the same way as the install. The plugin is replaced; your data stays.
