@@ -72,6 +72,8 @@
   * [Role group / Authority setting](/role_group)
   * [Multiuser](/multiuser)
   * [Guests (people from outside)](/guest)
+  * [Accounts not used](/account_inactivity)
+  * [Review of permissions](/access_review)
  
 * 【7. Workflow】
   * [Workflow settings](/workflow_setting)
