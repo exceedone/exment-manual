@@ -1,7 +1,7 @@
 # Release notes
 * Click [here](/patch_weakness) for the patch / vulnerability list.
 
-## v7.3.1 (2026/12/xx)
+## v7.3.2 (2026/12/xx)
 - <span class="red bold">It includes everything up to v7.3.0.</span> How to update: `composer update` and `php artisan exment:update` (a zip site is replaced). There are new tables and new scheduled jobs: run `exment:update` and keep cron (`php artisan schedule:run`) running.
 - <span class="red bold">All new features are off at first.</span> Turn them on in Feature Management (the key is shown after each one below). See [here](/feature)
 - **What changes by default**
