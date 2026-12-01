@@ -32,6 +32,7 @@
   * [스튜디오](/ko/studio)
   * [사용자 정의 테이블 설정](/ko/table)
   * [사용자 정의 열 관리](/ko/column)
+  * [암호화 열](/ko/column_encrypted)
   * [관계 설정](/ko/relation)
   * [사용자 정의 폼](/ko/form)
   * [사용자 정의 뷰](/ko/view)

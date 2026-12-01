@@ -33,6 +33,7 @@
   * [Custom table](/table)
   * [Custom columns](/column)
     * [Address and company lookup](/lookup)
+  * [Encrypted columns](/column_encrypted)
   * [Relation settings](/relation)
   * [Custom form](/form)
   * [Custom views](/view)

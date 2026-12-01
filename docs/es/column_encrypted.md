@@ -1,0 +1,93 @@
+# Columnas cifradas
+Los valores de una columna personalizada se pueden guardar cifrados en la base de datos. Las pantallas, la exportación CSV, la API y MCP los muestran ocultos (como `****8765`). Solo quien tiene el permiso ve el valor real, con el botón «Mostrar».  
+Úselas para valores que solo deben ver algunas personas, como números de teléfono, de cuenta bancaria o de identificación.
+
+※ Esta función está disponible desde Exment v7.3.0.
+
+## Qué hace y qué no
+| | Columna cifrada |
+| --- | --- |
+| Tipos de columna | Texto de una línea, texto de varias líneas, correo electrónico, URL |
+| Valor en las pantallas (lista, detalle) | Oculto (`****8765`). Quien tiene el permiso ve el botón «Mostrar» |
+| Exportación CSV / Excel | Oculto |
+| API / MCP | Oculto |
+| Búsqueda, orden, totales | No disponible (búsqueda parcial, orden, totales, gráficos, cálculos, búsqueda de texto completo) |
+| Opciones incompatibles | Índice de búsqueda, único, selección múltiple |
+| Edición en la lista | No disponible (se edita en el formulario de datos) |
+
+## Primero: crear una clave
+La clave no es `APP_KEY`. Se guarda en `DATA_ENCRYPTION_KEYS` del .env, nunca en la base de datos.
+
+1. Ejecute en el servidor (muestra una clave nueva; no escribe el .env):
+```
+php artisan exment:data-key generate
+```
+2. Póngala en `DATA_ENCRYPTION_KEYS` del .env.
+```
+DATA_ENCRYPTION_KEYS="k1:(la clave mostrada)"
+```
+3. **Guarde una copia de la clave en un lugar seguro fuera del servidor.** Si se pierde la clave, los valores cifrados no se podrán leer nunca más.
+
+Las claves también se pueden guardar en AWS KMS, AWS Secrets Manager o Vault (`EXMENT_DATA_KEY_PROVIDER`). Vea los comentarios de `config/exment.php`.
+
+## Activar la función
+1. Como administrador del sistema, abra [Gestión de funciones](/es/feature).
+2. Active «Usar» en «Columnas cifradas» (clave `encrypted_columns`) y pulse [Guardar].
+
+## Cifrar una columna
+1. En la configuración de las [columnas personalizadas](/es/column), abra la columna (o cree una nueva).
+2. Ponga «Guardar cifrado» en SÍ.
+3. Elija «Caracteres visibles al ocultar» (de 0 a 4; al principio, 4). Con 4 se muestran los 4 últimos caracteres, como `****8765`. Con 0, solo `****`. Un valor corto (no más largo que el doble de ese número) se oculta entero.
+4. Pulse [Guardar].
+
+## El permiso «Ver valores cifrados»
+Para ver el valor real, se necesita el permiso «Ver valores cifrados» (`custom_value_reveal`) de un [grupo de roles](/es/role_group). Está entre los permisos de tabla y los permisos de maestro (se muestra mientras «Columnas cifradas» está activada en Gestión de funciones).
+
+- Quien tiene el permiso ve el botón «Mostrar» (icono de ojo) junto al valor oculto. Al pulsarlo, el valor real se ve un rato (al principio, 30 segundos, `EXMENT_ENCRYPTED_REVEAL_SECONDS`) y luego vuelve a ocultarse.
+- También se necesita permiso para leer los datos.
+- Cada pulsación queda en el registro de acceso a los datos como «Valor cifrado mostrado» ([Registros](/es/logs)).
+- Los administradores del sistema siempre pueden verlo.
+- Con la API, `GET (URL de Exment)/admin/api/data/(nombre de tabla)/(id)/reveal/(nombre de columna)` devuelve el valor real (se necesitan el mismo permiso y el ámbito de API `value_read` o `value_write`). También queda registrado.
+
+## Introducir datos e importar CSV
+- En el formulario de datos, el cuadro de una columna cifrada está vacío (el valor oculto aparece en gris claro). **Si se guarda con el cuadro vacío, el valor no cambia.** Escriba el valor nuevo completo solo cuando quiera cambiarlo.
+- Escribir el valor oculto (como `****8765`) no cambia el valor. Importar un CSV exportado tal cual no borra los valores de las columnas cifradas.
+- Un valor oculto que no es el actual (por ejemplo `****1111`) se rechaza como error.
+
+## Búsqueda, orden y listas
+La base de datos solo tiene el texto cifrado, por lo que una columna cifrada no se puede usar para:
+
+- Búsqueda (búsqueda parcial, filtros de vistas, búsqueda de texto completo). Los valores de las columnas cifradas no se envían al servidor de búsqueda de texto completo (Meilisearch).
+- Orden, totales, gráficos, cálculos
+
+Las listas muestran el valor oculto, y la columna no se puede editar en la lista.  
+Un plugin o un script que lee los datos obtiene el valor real.
+
+## Activar o quitar el cifrado más tarde
+- Al poner «Guardar cifrado» en SÍ en una columna con valores, los valores se cifran en segundo plano (la cola). NO los vuelve a convertir. Los valores del historial de cambios se convierten igual.
+- Durante la conversión, los valores se leen con normalidad.
+- Sin un worker de cola, se convierten al guardar la columna. Para una tabla grande es mejor este comando en el servidor:
+```
+php artisan exment:encrypt-column (nombre de tabla) (nombre de columna)
+```
+- Desactivar «Columnas cifradas» en Gestión de funciones no cambia las columnas ya cifradas (se leen y se cifran al guardar). Para volver atrás, ponga «Guardar cifrado» de la columna en NO.
+
+## Claves, copia de seguridad y restauración
+- Una [copia de seguridad](/es/backup) guarda `APP_KEY` y los ajustes `EXMENT_` del .env, pero no `DATA_ENCRYPTION_KEYS`. Con la copia sola no se pueden leer las columnas cifradas.
+- **Al restaurar (también en otro servidor), ponga las mismas `DATA_ENCRYPTION_KEYS` en el .env.** Sin ellas, las columnas cifradas muestran «(no se puede leer: sin clave)».
+- Cambiar `APP_KEY` no afecta a las columnas cifradas (otros ajustes cifrados hay que volver a configurarlos).
+- Para cambiar la clave:
+  1. Cree una clave nueva con `php artisan exment:data-key generate` y póngala **al principio** de `DATA_ENCRYPTION_KEYS` (deje la antigua detrás). Ejemplo: `DATA_ENCRYPTION_KEYS="k2:(clave nueva),k1:(clave antigua)"`
+  2. Ejecute `php artisan exment:data-key rotate` para volver a cifrar con la nueva los valores de la antigua.
+  3. Compruebe con `php artisan exment:data-key status` que ningún valor usa la clave antigua y luego quítela.
+
+## Parámetros de notificaciones y documentos
+- `${file:nombre de columna}` solo funciona con los adjuntos de las columnas «Archivo» e «Imagen». Cualquier otra columna (también las cifradas) da un valor vacío ([Parámetros](/es/params)).
+
+## Problemas frecuentes
+- No aparece «Guardar cifrado»: compruebe que «Columnas cifradas» está activada en Gestión de funciones y que el tipo de columna es texto de una línea, texto de varias líneas, correo electrónico o URL.
+- Al guardar sale «No hay clave de cifrado»: haga «Primero: crear una clave» de arriba.
+- Un valor muestra «(no se puede leer ahora: no se llega al servicio de claves)»: las claves están en un servicio como AWS KMS y no se llega a él. Hasta entonces no se pueden guardar valores de columnas cifradas.
+
+## Página siguiente
+[Formulario personalizado](/es/form)
