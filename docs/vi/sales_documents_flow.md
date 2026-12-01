@@ -2,7 +2,7 @@
 Sao chép các chứng từ của [Bán hàng (CRM / SFA)](/vi/feature_sales) (báo giá, đơn hàng, phiếu giao hàng, hóa đơn, biên lai) sang chứng từ tiếp theo, và để Exment tự tạo hóa đơn hằng tháng.  
 Trang này dành cho người soạn chứng từ, và cho quản trị viên hệ thống cài đặt các tính năng này.
 
-※ Tính năng này dùng được từ Exment v7.3.1 trở lên.  
+※ Tính năng này dùng được từ Exment v7.3.2 trở lên.  
 ※ Hãy bật "Bán hàng (CRM / SFA)" trong [Quản lý tính năng](/vi/feature). Với hóa đơn hằng tháng, bật thêm "Tự động tạo hóa đơn".  
 ※ Phần được ghi "ExmentSales" trong trang này cần plugin chính thức "Exment Plugin Sales" (ExmentSales). Phần còn lại là tính năng của chính Exment.
 
@@ -43,7 +43,7 @@ Các dòng được sao chép gồm mặt hàng, mã hàng, tên hàng, số lư
 - Sau khi sao chép, hai chứng từ là dữ liệu riêng. Sửa một bên không làm thay đổi bên kia.
 - Tên nút hiện theo ngôn ngữ của người dùng ("Make an order" bằng tiếng Anh, "Tạo đơn đặt hàng" bằng tiếng Việt...). Tên nút mà trang web đã đổi thì giữ nguyên.
 - Có thể đổi nội dung sao chép và các nút trong [Cài đặt sao chép dữ liệu](/vi/copy). Các dòng được sao chép bởi các cài đặt "Sao chép các dòng", được dùng từ cài đặt sao chép chứng từ.
-- Trang web đã dùng "Bán hàng (CRM / SFA)" ở v7.3.0 sẽ nhận các cài đặt sao chép này một lần khi cập nhật lên v7.3.1. Cài đặt mà trang web đã xóa thì không được thêm lại.
+- Trang web đã dùng "Bán hàng (CRM / SFA)" ở v7.3.0 sẽ nhận các cài đặt sao chép này một lần khi cập nhật lên v7.3.2. Cài đặt mà trang web đã xóa thì không được thêm lại.
 
 ### Sao chép bằng ExmentSales
 Màn hình soạn của ExmentSales có các nút "Tạo đơn đặt hàng", "Tạo phiếu giao hàng", "Tạo hóa đơn" và "Tạo biên nhận" ở phía trên. Nhấn nút sẽ tạo chứng từ tiếp theo và mở nó trong màn hình soạn ("Đã sao chép. Hãy kiểm tra rồi lưu.").  

@@ -2,7 +2,7 @@
 Gửi báo giá, hóa đơn, phiếu giao hàng, biên lai... đã phát hành cho khách hàng qua email. Email không đính kèm PDF mà chứa **liên kết để nhận chứng từ**. Người nhận mở liên kết, xem chứng từ và tải PDF, không cần đăng nhập. Thời điểm mở và tải xuống được ghi lại trong Exment.  
 Trang này dành cho người gửi chứng từ, và cho quản trị viên hệ thống bật tính năng này.
 
-※ Tính năng này dùng được từ Exment v7.3.1 trở lên.  
+※ Tính năng này dùng được từ Exment v7.3.2 trở lên.  
 ※ Ban đầu tính năng này tắt. Quản trị viên hệ thống bật cả "Bố cục chứng từ" và "Gửi chứng từ qua email" trong "Cài đặt hệ thống" > "[Quản lý tính năng](/vi/feature)".  
 ※ Chỉ gửi được chứng từ đã **phát hành** từ nút "Chứng từ". Chứng từ chỉ xem trước thì không gửi được.
 
@@ -139,7 +139,7 @@ Các phần trên là tính năng của chính Exment. Khi cài plugin chính th
 |---|---|
 | Nút "Chứng từ" không có "Gửi qua email" | Đã bật cả "Bố cục chứng từ" và "Gửi chứng từ qua email" chưa. Dữ liệu đã có chứng từ phát hành chưa. Bạn có quyền sửa dữ liệu không |
 | Hiện "Chưa có chứng từ nào được phát hành." | Phát hành trước bằng "Chứng từ" > "Phát hành và lưu làm tệp đính kèm" |
-| Hiện "Chứng từ này được phát hành trước khi có chức năng gửi. Hãy phát hành lại rồi gửi." | Chứng từ được phát hành trước v7.3.1. Phát hành lại và gửi bản mới |
+| Hiện "Chứng từ này được phát hành trước khi có chức năng gửi. Hãy phát hành lại rồi gửi." | Chứng từ được phát hành trước v7.3.2. Phát hành lại và gửi bản mới |
 | Hiện "Không có tệp của chứng từ đã phát hành." | PDF đã phát hành (tệp đính kèm) đã bị mất. Phát hành lại |
 | Hiện "CC tối đa 10 địa chỉ." | Giảm CC xuống 10 địa chỉ trở xuống |
 | Hiện "Địa chỉ email "…" không hợp lệ." | Sửa địa chỉ người nhận hoặc CC |

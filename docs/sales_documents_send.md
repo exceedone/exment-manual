@@ -2,7 +2,7 @@
 Send issued quotes, invoices, delivery notes, receipts and other documents to your customers by mail. The mail does not carry the PDF: it carries a **link to receive the document**. The receiver opens the link, sees the document and downloads its PDF, with no sign-in. When it was opened and downloaded is recorded in Exment.  
 This page is for people who send documents, and for system administrators who turn the feature on.
 
-Note: This feature is available in Exment v7.3.1 or later.  
+Note: This feature is available in Exment v7.3.2 or later.  
 Note: It is off at first. A system administrator turns on both "Document layouts" and "Send documents by mail" in "Admin Setting" > "[Feature Management](/feature)".  
 Note: Only documents **issued** from the "Documents" button can be sent. A document only previewed cannot.
 
@@ -139,7 +139,7 @@ Everything above is in Exment itself. With the official plugin "Exment Plugin Sa
 |---|---|
 | "Send by mail" is not in the "Documents" button | Both "Document layouts" and "Send documents by mail" are on. A document of the record has been issued. You may change the record |
 | "No document has been issued yet." shows | Issue one first with "Documents" > "Issue and keep as an attachment" |
-| "This document was issued before documents could be sent. Issue it again, then send it." shows | It was issued before v7.3.1. Issue it again and send the new one |
+| "This document was issued before documents could be sent. Issue it again, then send it." shows | It was issued before v7.3.2. Issue it again and send the new one |
 | "The file of the issued document is not there." shows | The issued PDF (attachment) is gone. Issue it again |
 | "At most 10 addresses in CC." shows | Use 10 CC addresses or fewer |
 | "The mail address "…" is not valid." shows | Fix the address or the CC |
