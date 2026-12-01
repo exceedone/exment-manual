@@ -1,7 +1,7 @@
 # Release notes
 * Click [here](/patch_weakness) for the patch / vulnerability list.
 
-## v7.3.1 (2026/12/xx)
+## v7.3.1 (2026/12/02)
 - A fix only. Update with `composer update` (or replace a zip site), then `php artisan exment:update`.
 - **Fix**
     - In a true/false (boolean) column whose values are text (for example 「確認済」 / 「未確認」), a condition "equals" always matched and "not equal" never did. This affected data update buttons, workflow branches, notifications and the other conditions checked on a record. They are compared as text again, as in 6.2. Yes/No columns and true/false columns with number values are unchanged ([#2436](https://github.com/exceedone/exment/issues/2436), [#2487](https://github.com/exceedone/exment/pull/2487))
