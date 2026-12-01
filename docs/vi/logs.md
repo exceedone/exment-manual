@@ -2,6 +2,8 @@
 Trang này giải thích cách xem và cách thiết lập các bản ghi (log) mà Exment lưu lại.  
 Khi muốn tra "ai, lúc nào, đã làm gì" thì xem nhật ký thao tác. Khi muốn tìm nguyên nhân của lỗi thì xem tệp log.
 
+※ Từ v7.3.1, có thể dùng cảnh báo nhật ký, phát hiện giả mạo nhật ký và danh sách đọc và ghi dữ liệu. Xem [Giám sát nhật ký](/vi/log_watch).
+
 ## Các loại log
 Exment có 2 loại log.
 
