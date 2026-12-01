@@ -79,6 +79,8 @@
 * 【9. その他標準機能】
   * [ファイル共有](/ja/file_server)
   * [テンプレート](/ja/template)
+  * [帳票のレイアウト](/ja/document_layout)
+    * [発行元](/ja/document_issuer)
   * [バックアップ・リストア](/ja/backup)
   * [メニュー](/ja/menu)
   * [ダッシュボード](/ja/dashboard)

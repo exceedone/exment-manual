@@ -79,6 +79,8 @@
 * 【9. Other standard functions】
   * [File sharing](/file_server)
   * [Template](/template)
+  * [Document layouts](/document_layout)
+    * [Issuers](/document_issuer)
   * [Backup](/backup)
   * [Menu](/menu)
   * [Dashboard](/dashboard)

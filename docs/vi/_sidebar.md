@@ -78,6 +78,8 @@
 * 【9. Các chức năng tiêu chuẩn khác】
   * [Chia sẻ tệp](/vi/file_server)
   * [Mẫu](/vi/template)
+  * [Bố cục chứng từ](/vi/document_layout)
+    * [Đơn vị phát hành](/vi/document_issuer)
   * [Sao lưu / Khôi phục](/vi/backup)
   * [Menu](/vi/menu)
   * [Dashboard](/vi/dashboard)
