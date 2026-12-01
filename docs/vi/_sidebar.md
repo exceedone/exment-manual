@@ -87,6 +87,8 @@
   * [Đồng bộ dữ liệu](/vi/data_sync)
     * [Connector đồng bộ dữ liệu (Misoca, freee)](/vi/data_sync_connectors)
   * [Chia sẻ tệp qua WebDAV](/vi/file_server_webdav)
+  * [Gửi chứng từ qua email](/vi/sales_documents_send)
+  * [Sao chép, gộp và tạo chứng từ hằng tháng](/vi/sales_documents_flow)
   * [Mẫu](/vi/template)
   * [Bố cục chứng từ](/vi/document_layout)
     * [Đơn vị phát hành](/vi/document_issuer)

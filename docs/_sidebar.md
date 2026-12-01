@@ -91,6 +91,8 @@
   * [Data sync](/data_sync)
     * [Data sync connectors (Misoca, freee)](/data_sync_connectors)
   * [File sharing in WebDAV](/file_server_webdav)
+  * [Send documents by mail](/sales_documents_send)
+  * [Copy, put together and make documents every month](/sales_documents_flow)
   * [Template](/template)
   * [Document layouts](/document_layout)
     * [Issuers](/document_issuer)
