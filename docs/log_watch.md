@@ -7,7 +7,7 @@ Three features that do more than keep the logs: they watch them.
 
 This page is for system administrators and for the people who manage the server.
 
-Note: This feature is available in Exment v7.3.1 or later.  
+Note: This feature is available in Exment v7.3.2 or later.  
 Note: "Alerts of the logs" and "Tamper detection of the logs" are off at first. A system administrator turns them on in "Settings: System" > "[Feature Management](/feature)". Both are for the system administrators only ("Who may use it" is not set for them).  
 Note: The list of the reads and writes of the data does not need to be turned on in Feature Management.
 

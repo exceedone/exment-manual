@@ -7,7 +7,7 @@ Ba tính năng không chỉ "lưu" nhật ký mà còn "giám sát" nhật ký.
 
 Trang này dành cho quản trị viên hệ thống và người quản lý máy chủ.
 
-※ Tính năng này dùng được từ Exment v7.3.1 trở lên.  
+※ Tính năng này dùng được từ Exment v7.3.2 trở lên.  
 ※ "Cảnh báo nhật ký" và "Phát hiện giả mạo nhật ký" ban đầu tắt. Quản trị viên hệ thống bật chúng trong "Cài đặt: Hệ thống" > "[Quản lý tính năng](/vi/feature)". Cả hai chỉ dành cho quản trị viên hệ thống (không chọn "Người được sử dụng").  
 ※ Danh sách đọc và ghi dữ liệu không cần bật trong Quản lý tính năng.
 

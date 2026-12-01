@@ -20,8 +20,8 @@ Màn hình được chia thành "Tính năng của Exment" ở trên và "Plugin
 | Chia sẻ tệp | Workspace, thư mục, quản lý phiên bản, liên kết chia sẻ, v.v. Chuyển sang không sử dụng thì tệp cũng không bị xóa. (Chỉ hiện ở các phiên bản có chia sẻ tệp) |
 | Studio | Danh sách màn hình, tạo màn hình và ứng dụng điện thoại (/app). Người dùng được là người thiết lập được bảng. |
 | Bảo trì dữ liệu | Sắp xếp dữ liệu của bảng cùng lúc (hiện tại là xóa hàng loạt tệp đính kèm). Người dùng được là người thiết lập được bảng. (từ v7.3.0 trở đi) [Bảo trì dữ liệu](/vi/data_maintenance) |
-| Cảnh báo nhật ký | Mỗi giờ, xem nhật ký của 1 giờ trước và báo cho quản trị viên hệ thống qua chuông và email khi có: xuất hoặc đọc dữ liệu số lượng lớn, đăng nhập hoặc xuất vào ban đêm, thay đổi quyền hệ thống, đăng nhập thất bại liên tiếp hoặc bị khóa. Chỉ quản trị viên hệ thống dùng được. Khóa: `log_alerts`. (từ v7.3.1 trở đi) [Giám sát nhật ký](/vi/log_watch) |
-| Phát hiện giả mạo nhật ký | Nối nhật ký thao tác, đăng nhập, thay đổi nhóm vai trò và đọc/ghi dữ liệu bằng hàm băm có khóa để phát hiện việc sửa hoặc xóa. Khóa và nơi gửi bản sao được đặt trong cấu hình máy chủ. Chỉ quản trị viên hệ thống dùng được. Khóa: `log_integrity`. (từ v7.3.1 trở đi) [Giám sát nhật ký](/vi/log_watch) |
+| Cảnh báo nhật ký | Mỗi giờ, xem nhật ký của 1 giờ trước và báo cho quản trị viên hệ thống qua chuông và email khi có: xuất hoặc đọc dữ liệu số lượng lớn, đăng nhập hoặc xuất vào ban đêm, thay đổi quyền hệ thống, đăng nhập thất bại liên tiếp hoặc bị khóa. Chỉ quản trị viên hệ thống dùng được. Khóa: `log_alerts`. (từ v7.3.2 trở đi) [Giám sát nhật ký](/vi/log_watch) |
+| Phát hiện giả mạo nhật ký | Nối nhật ký thao tác, đăng nhập, thay đổi nhóm vai trò và đọc/ghi dữ liệu bằng hàm băm có khóa để phát hiện việc sửa hoặc xóa. Khóa và nơi gửi bản sao được đặt trong cấu hình máy chủ. Chỉ quản trị viên hệ thống dùng được. Khóa: `log_integrity`. (từ v7.3.2 trở đi) [Giám sát nhật ký](/vi/log_watch) |
 
 Với mỗi tính năng, bạn quyết định 3 mục sau.
 
