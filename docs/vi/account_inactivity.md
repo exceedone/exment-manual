@@ -3,7 +3,7 @@ Gửi email thông báo cho người dùng lâu không đăng nhập. Nếu tài
 Nếu chọn một cột làm ngày nghỉ việc, những người đã quá ngày nghỉ việc có thể được hiện trong danh sách hoặc bị tạm dừng tự động. Người không thuộc tổ chức nào cũng được hiện trong danh sách.  
 Trang này dành cho quản trị viên hệ thống.
 
-※ Tính năng này dùng được từ Exment v7.3.1 trở lên.  
+※ Tính năng này dùng được từ Exment v7.3.2 trở lên.  
 ※ Ban đầu tính năng này tắt. Quản trị viên hệ thống bật "Rà soát tài khoản không sử dụng" trong "Cài đặt: Hệ thống" > "[Quản lý tính năng](/vi/feature)" (khóa `account_inactivity`). Khi chưa bật, màn hình này không mở được và xử lý hằng đêm không làm gì.
 
 ## Cách hoạt động

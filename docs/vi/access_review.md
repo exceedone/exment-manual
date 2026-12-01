@@ -3,7 +3,7 @@
 Có thể dùng cho việc "rà soát quyền truy cập định kỳ" mà các cuộc kiểm toán như ISMS yêu cầu.  
 Trang này dành cho quản trị viên hệ thống bắt đầu rà soát, và cho người rà soát (trưởng bộ phận, v.v.).
 
-※ Tính năng này dùng được từ Exment v7.3.1 trở lên.  
+※ Tính năng này dùng được từ Exment v7.3.2 trở lên.  
 ※ Ban đầu tính năng này tắt. Quản trị viên hệ thống bật "Rà soát quyền định kỳ" trong "Cài đặt: Hệ thống" > "[Quản lý tính năng](/vi/feature)" (khóa `access_review`).
 
 ## Cách hoạt động

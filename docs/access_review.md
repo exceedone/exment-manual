@@ -3,7 +3,7 @@ Review the users and their permissions regularly. Who is in which role group and
 It can be used for the "regular review of access rights" that audits such as ISMS ask for.  
 This page is for the system administrators who start a review, and for the reviewers (heads of departments and so on).
 
-Note: This feature is available in Exment v7.3.1 or later.  
+Note: This feature is available in Exment v7.3.2 or later.  
 Note: It is off at first. A system administrator turns on "Periodic review of permissions" in "Settings: System" > "[Feature Management](/feature)" (key `access_review`).
 
 ## How it works

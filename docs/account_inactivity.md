@@ -3,7 +3,7 @@ Tell the users who have not signed in for a long time by mail. If an account is 
 If you choose a column for the leaving date, the people past their leaving date can be listed or stopped automatically. The people in no organization are listed too.  
 This page is for system administrators.
 
-Note: This feature is available in Exment v7.3.1 or later.  
+Note: This feature is available in Exment v7.3.2 or later.  
 Note: It is off at first. A system administrator turns on "Review of accounts not used" in "Settings: System" > "[Feature Management](/feature)" (key `account_inactivity`). While it is off, the page does not open and the nightly job does nothing.
 
 ## How it works
