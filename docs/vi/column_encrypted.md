@@ -26,9 +26,9 @@ php artisan exment:data-key generate
 ```
 DATA_ENCRYPTION_KEYS="k1:(khóa đã in ra)"
 ```
-3. **Hãy giữ một bản sao của khóa ở nơi an toàn, tách khỏi máy chủ.** Nếu mất khóa, sẽ không bao giờ đọc lại được các giá trị đã mã hóa.
+3. **Hãy giữ một bản sao của khóa ở nơi an toàn, tách khỏi máy chủ.** Nếu mất khóa, sẽ không bao giờ đọc lại được các giá trị đã mã hóa (xem "[Giữ bản sao khóa tách khỏi máy chủ](/vi/column_encrypted?id=giữ-bản-sao-khóa-tách-khỏi-máy-chủ)" ở dưới).
 
-Khóa cũng có thể đặt ở AWS KMS, AWS Secrets Manager hoặc Vault (`EXMENT_DATA_KEY_PROVIDER`). Xem phần chú thích trong `config/exment.php`.
+Khóa cũng có thể đặt ở AWS KMS, AWS Secrets Manager hoặc Vault (`EXMENT_DATA_KEY_PROVIDER`). Xem "[Where the encryption keys are](/data_key_provider)" (tiếng Anh).
 
 ## Bật tính năng
 1. Đăng nhập bằng quản trị viên hệ thống, mở [Quản lý tính năng](/vi/feature).
@@ -38,7 +38,8 @@ Khóa cũng có thể đặt ở AWS KMS, AWS Secrets Manager hoặc Vault (`EXM
 1. Trong thiết lập [cột tùy chỉnh](/vi/column), mở cột cần mã hóa (khi tạo mới cũng vậy).
 2. Đặt "Lưu ở dạng mã hóa" thành YES.
 3. Chọn "Số ký tự hiện khi che" (0 đến 4, ban đầu là 4). Với 4, hiện 4 ký tự cuối như `****8765`. Với 0, chỉ hiện `****`. Giá trị ngắn (không dài hơn hai lần số đó) được che toàn bộ.
-4. Bấm [Lưu].
+4. Khi mã hóa một cột lần đầu, đánh dấu "Bản sao khóa" (từ v7.3.3; xem "[Giữ bản sao khóa tách khỏi máy chủ](/vi/column_encrypted?id=giữ-bản-sao-khóa-tách-khỏi-máy-chủ)" ở dưới).
+5. Bấm [Lưu].
 
 ## Quyền "Xem giá trị đã mã hóa"
 Để xem giá trị thật, cần quyền "Xem giá trị đã mã hóa" (`custom_value_reveal`) của [nhóm vai trò](/vi/role_group). Quyền này có trong quyền bảng và quyền master (hiện khi "Mã hóa cột" đang bật trong Quản lý tính năng).
@@ -80,6 +81,49 @@ php artisan exment:encrypt-column (tên bảng) (tên cột)
   1. Tạo khóa mới bằng `php artisan exment:data-key generate` và đặt nó **ở đầu** `DATA_ENCRYPTION_KEYS` (giữ khóa cũ ở phía sau). Ví dụ: `DATA_ENCRYPTION_KEYS="k2:(khóa mới),k1:(khóa cũ)"`
   2. Chạy `php artisan exment:data-key rotate` để mã hóa lại các giá trị của khóa cũ bằng khóa mới.
   3. Kiểm tra bằng `php artisan exment:data-key status` rằng không còn giá trị nào dùng khóa cũ, rồi bỏ khóa cũ.
+
+## Giữ bản sao khóa tách khỏi máy chủ
+Nếu mất khóa, giá trị đã mã hóa không thể đọc lại. Bản sao lưu của Exment không chứa khóa. Để phòng khi máy chủ hỏng, hãy giữ một bản sao khóa bên ngoài máy chủ và các bản sao lưu của nó.
+
+※ Việc xác nhận khi mã hóa lần đầu, `export` và `import` có từ Exment v7.3.3.
+
+### Xác nhận khi mã hóa một cột lần đầu
+Khi đặt "Lưu ở dạng mã hóa" của một cột thành YES lần đầu, mục "Bản sao khóa" hiện ra. Nếu chưa đánh dấu "Đã lưu bản sao khóa ở nơi an toàn bên ngoài máy chủ" thì không lưu được.  
+Cột đã mã hóa thì không hỏi lại, và khi tắt mã hóa cũng không hỏi. Ai đã đánh dấu và lúc nào được ghi lại.
+
+### Tạo bản sao (export)
+Chạy lệnh sau trên máy chủ. Lệnh ghi khóa vào một tệp được khóa bằng cụm mật khẩu.
+```
+php artisan exment:data-key export --file=/a/place/apart/keys.json
+```
+- Cụm mật khẩu (từ 12 ký tự) được hỏi hai lần. Không hiện trên màn hình.
+- Khi chạy bằng script, dùng `--passphrase-env=(tên biến môi trường)` để truyền tên của biến môi trường chứa cụm mật khẩu. **Không bao giờ nhận cụm mật khẩu trên dòng lệnh.**
+- Nếu tệp cùng tên đã có thì không ghi đè. Nếu tệp nằm trong thư mục của Exment thì có cảnh báo.
+- Exment không giữ cụm mật khẩu và bản sao. Không có cụm mật khẩu thì không đọc được bản sao.
+
+### Nơi giữ bản sao và cụm mật khẩu
+- Chuyển tệp bản sao ra khỏi máy chủ. Không để trên máy chủ, cũng không để trong các bản sao lưu của nó.
+- Giữ cụm mật khẩu ở nơi khác với tệp bản sao.
+- Ví dụ: trình quản lý mật khẩu, hoặc phương tiện không nối mạng (như USB).
+
+### Lấy lại khóa từ bản sao (import)
+```
+php artisan exment:data-key import --file=/path/keys.json
+```
+- Lệnh hỏi cụm mật khẩu và in ra dòng để đưa vào .env (`DATA_ENCRYPTION_KEYS="..."`). Lệnh không ghi vào .env. Hãy đưa dòng đó vào .env (nếu đang lưu cấu hình vào bộ nhớ đệm thì chạy thêm `php artisan config:cache`).
+- Với `--check`, lệnh chỉ cho biết bản sao có chứa các khóa hiện tại hay không.
+```
+php artisan exment:data-key import --file=/path/keys.json --check
+```
+
+### Đổi khóa thì tạo lại bản sao
+Sau khi tạo và thêm khóa bằng `generate`, hoặc đổi khóa bằng `rotate`, hãy tạo lại bản sao bằng `export`. Bản sao cũ không có khóa mới.
+
+### Khuyến nghị: dịch vụ khóa
+Nếu đặt khóa ở dịch vụ khóa như AWS KMS, AWS Secrets Manager hoặc HashiCorp Vault, dịch vụ giữ khóa và các bản sao của nó ([Where the encryption keys are](/data_key_provider), tiếng Anh). Khi đó `export` không chạy (giữ bản sao theo cách của dịch vụ).
+
+### Kiểm tra bảo mật
+Khi khóa nằm trong .env và có cột mã hóa, mục "Bản sao khóa mã hóa" của [Kiểm tra bảo mật](/vi/security_check) hiện cảnh báo cho đến khi tạo bản sao bằng `export`. Khi dùng dịch vụ khóa, hoặc không có cột mã hóa, mục này đạt.
 
 ## Tham số của thông báo và tài liệu
 - `${file:tên cột}` chỉ dùng được cho tệp đính kèm của cột "Tệp" và "Hình ảnh". Các cột khác (kể cả cột mã hóa) cho giá trị trống ([Tham số](/vi/params)).
