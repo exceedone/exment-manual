@@ -22,6 +22,7 @@
   * [決まった時間の処理](/ja/scheduled_jobs)
   * [ログの管理](/ja/log_management)
   * [メンテナンスモード](/ja/maintenance)
+  * [サイトのデザイン（段 1）](/ja/site_theme)
   * [(上級者向け)冗長化](/ja/redundant)
   * [メール送信設定](/ja/mailsend_setting)
 
