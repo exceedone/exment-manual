@@ -118,7 +118,7 @@ Có 2 loại: "Cột của bảng" và "Khác".
 #### Table column (Cột của bảng)  
 Các mục là cột tùy chỉnh đã đặt cho bảng tùy chỉnh.  
 Khi kéo và thả vào ô của "Mục form", mục được đặt trên form dữ liệu. Cách hoạt động khác nhau tùy theo loại cột tùy chỉnh và thiết lập ở [Chi tiết mục form](/vi/form?id=chi-tiết-mục-form), nhưng thông thường bạn chỉnh sửa hoặc xem được giá trị của mục.
-> ※ Bỏ một cột khỏi form không làm ẩn giá trị của cột đó (vẫn xem được qua API, xuất CSV, tài liệu, v.v.). Để ẩn giá trị, hãy dùng cột mã hóa (từ 7.3) hoặc [quyền](/vi/permission).  
+> ※ Bỏ một cột khỏi form không làm ẩn giá trị của cột đó (vẫn xem được qua API, xuất CSV, tài liệu, v.v.). Để ẩn giá trị, hãy dùng [cột mã hóa (từ 7.3)](/vi/column_encrypted) hoặc [quyền](/vi/permission).  
 
 #### Other (Khác)  
 Các mục không gắn với dữ liệu, chỉ để hiện trên form, như tiêu đề, văn bản giải thích, HTML.  

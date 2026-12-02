@@ -36,6 +36,8 @@ New features of Exment itself:
 | Maintenance mode | Only the system administrators get in, for example while you move data ([Maintenance mode](/maintenance)) | `maintenance_mode` |
 | Scheduled jobs | The jobs the cron runs, their runs and "Run now" ([Scheduled jobs](/scheduled_jobs)) | `scheduled_jobs` |
 | Temporary raise of the API rate limit | Lets a user or an API client make more API requests per minute until a time | `api_rate_raise` |
+| Sales (CRM / SFA) | Turns on and adds the tables, views, dashboard, menu and role group for customers, deals, quotes, contracts and activities. Who may use them is set by the role group it adds. (v7.3.0 and later) [Sales (CRM / SFA)](/feature_sales) | `sales` |
+| Trash | See the deleted data of all tables on one page, restore it or delete it for good. For those with the "View deleted data" permission and so on. (v7.3.0 and later) [Trash](/trash) | `trash` |
 | Review of accounts not used | Tells the users who have not signed in for a long time, and stops the account if it is still not used. Also stopping and bringing back by hand, and leaving dates (v7.3.2 or later) ([Accounts not used](/account_inactivity)) | `account_inactivity` |
 | Periodic review of permissions | The people chosen for each organization review the users' role groups, organizations and so on: keep, remove or change (v7.3.2 or later) ([Review of permissions](/access_review)) | `access_review` |
 

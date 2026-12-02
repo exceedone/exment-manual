@@ -104,6 +104,11 @@ Tables imported by a template also appear in this list.
 
 ![Custom table screen](img/table/table_detail2.png)  
 
+#### Names in other languages (v7.3.0 or later)
+The table settings page has the field "Names in other languages", with one field for each language a user can choose (not the language of the site).  
+A user who has chosen a language sees the name in that language. When it is empty, the name entered above is shown.  
+See [Names in each language](/name_locales).
+
 #### Description
 - A description of the table.
 
@@ -174,6 +179,14 @@ Set it to NO when you do not want it in the search results, for example for a ta
 If you enter "200", the first change history is deleted at the 201st update. The default is 100; you can enter 0 to 500.  
 
 ![Custom table screen](img/table/table_detail13.png)
+
+#### Days to keep deleted data
+- Enter, as a number, how many days after deletion the data is deleted for good. Empty or 0 means it is never deleted automatically. The default is empty.
+- When you enter days, data deleted more than that many days ago is saved in an archive and then deleted for good every night.
+- User, organization, comment and document tables do not have this setting.
+- For details, see [Trash](/trash).
+
+Note: available in v7.3.0 and later.
 
 #### Data Submit Redirect
 - Which screen opens after data of this table is saved, by default: "Match system settings", "List", "View", "Continue editing" or "Continue creating". The default is "Match system settings".
