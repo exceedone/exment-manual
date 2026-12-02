@@ -2,7 +2,7 @@
 ※パッチ・脆弱性リストは[こちら](/ja/patch_weakness)
 
 ## v7.3.2 (2026/12/xx)
-- <span class="red bold">v7.3.0 までの内容をすべて含みます。</span>更新方法：`composer update` のあと `php artisan exment:update` を実行します（zip のサイトは入れかえます）。新しいテーブルと、決まった時間に動く処理が増えます。`exment:update` を実行し、cron（`php artisan schedule:run`）を動かしたままにしてください。
+- <span class="red bold">v7.3.1 までの内容をすべて含みます。</span>更新方法：`composer update` のあと `php artisan exment:update` を実行します（zip のサイトは入れかえます）。新しいテーブルと、決まった時間に動く処理が増えます。`exment:update` を実行し、cron（`php artisan schedule:run`）を動かしたままにしてください。
 - <span class="red bold">新しい機能は、すべて初めは使いません。</span>「機能の管理」で使うようにしてください（下のそれぞれの後ろに、キーを書きました）。詳細は[こちら](/ja/feature)
 - **初めから動きが変わること**
     - <span class="red bold">バックアップに `.env` の秘密を入れなくなりました。</span>「設定ファイル」を選んだときも、`EXMENT_` の鍵・パスワード・トークン（名前の終わりが `_KEYS`・`_SECRET`・`_PASSWORD`・`_TOKEN` など）は入れません。鍵の名前（`_KEY` だけで終わるもの）と APP_KEY は入れます。バックアップには、入れなかった秘密の名前だけを書きます（値は書きません）。ほかのサーバーへ復元するときは、そのサーバーの `.env` に書いてください。復元のときに、足りない秘密の名前と、APP_KEY がバックアップのものと違うことを知らせます。APP_KEY はバックアップに入っているので、バックアップはデータベースと同じように大切に扱ってください（[#2468](https://github.com/exceedone/exment/pull/2468)）
@@ -48,10 +48,13 @@
     - ダッシュボードのシステムのボックス（お知らせ・ガイドラインなど）で、同じブラウザーでほかの人やほかの言語の中身が、1 分ほど出ることがありました（[#2477](https://github.com/exceedone/exment/pull/2477)）
     - `exment:restore` が、復元のあと、画面と同じ注意（設定ファイルを飛ばしたこと・テーブルの定義が途中で切れていること）を出します（[#2483](https://github.com/exceedone/exment/pull/2483)）
     - テーブルの定義が途中で切れた古いバックアップ（v7.2.9 より前）を、テーブルの設定から足りないテーブルを作り直して復元できるようにしました。確かめたことと変えたことは、復元のログに残ります（[#2490](https://github.com/exceedone/exment/pull/2490)）
-    - 真偽値の列の値が文字のとき、条件でいつも当てはまっていました（[#2488](https://github.com/exceedone/exment/pull/2488)）
     - クラウドのストレージ（S3 など）の添付を、画面のスクリプトから読めませんでした（プレビューなど）。`?stream=1` で頼まれた小さいファイル（`EXMENT_FILE_STREAM_MAX_BYTES`、初めは 20MB）は、サーバーを通して送ります（[#2494](https://github.com/exceedone/exment/pull/2494)）
     - 列の暗号化：鍵をなくすと暗号化したデータを読めないことと、鍵の写しをサーバーの外に取っておくことを、画面で知らせます（[#2491](https://github.com/exceedone/exment/pull/2491)）
     - 機能の管理のページを短くして、検索できるようにしました（[#2489](https://github.com/exceedone/exment/pull/2489)）
+## v7.3.1 (2026/12/02)
+- 不具合の直し 1 件だけの版です。`composer update`（zip で入れたサイトは差しかえ）のあと、`php artisan exment:update` を動かしてください。
+- **不具合の修正**
+    - 真偽値（boolean）の列で、真・偽の値が文字（例「確認済」「未確認」）のとき、条件の「合致する」がいつも一致し、「合致しない」が一致しなかった。データ更新のボタン、ワークフローの分岐、通知など、データ 1 件ずつに見る条件に出ていました。6.2 と同じく文字として比べるように戻しました。2 値（Yes/No）の列と、値が数字の真偽値の列は変わりません（[#2436](https://github.com/exceedone/exment/issues/2436)、[#2487](https://github.com/exceedone/exment/pull/2487)）
 
 ## v7.3.0 (2026/12/01)
 - <span class="red bold">7.3 の最初の版です。v7.2.10 までの内容をすべて含みます。</span>
@@ -116,7 +119,7 @@
         - キューのメールは、失敗すると 3 回までやりなおします。2 段階認証とパスワードの再設定のメールは、すぐ送ります。送れなかったメールは記録して、管理者と送った人に知らせます（[#2212](https://github.com/exceedone/exment/pull/2212)）
     - **データ同期**：外のサービスのデータを、テーブルに取り込みます（7.3 は取り込みだけ）。「データ同期」の画面で、接続・対応づけ・ためしの実行・実行の記録を扱います。つなぐ先（コネクタ）はプラグインが足します。「機能の管理」の `data_sync` で使います（初めは使わない）（[#2280](https://github.com/exceedone/exment/pull/2280)・[#2283](https://github.com/exceedone/exment/pull/2283)）
     - **ゴミ箱**：すべてのテーブルの削除したデータを 1 つの画面で見て、もどすか、完全に消せます。「機能の管理」の `trash` で使います（初めは使わない）。テーブルごとに「削除したデータを残す日数」を決めると、古いものをアーカイブしてから消します（初めは消さない）。詳細は[こちら](/ja/trash)（[#2222](https://github.com/exceedone/exment/pull/2222)・[#2226](https://github.com/exceedone/exment/pull/2226)・[#2230](https://github.com/exceedone/exment/pull/2230)）
-    - **言語ごとの名前**：テーブル・列・ビュー・メニュー・フォーム・フォームのブロック・ダッシュボード・ボックスに、言語ごとの名前をつけられます。ユーザーには、その人の言語の名前で出します。（[#2137](https://github.com/exceedone/exment/pull/2137)・[#2172](https://github.com/exceedone/exment/pull/2172)）
+    - **言語ごとの名前**：テーブル・列・ビュー・メニュー・フォーム・フォームのブロック・ダッシュボード・ボックスに、言語ごとの名前をつけられます。ユーザーには、その人の言語の名前で出します。詳細は[こちら](/ja/name_locales)（[#2137](https://github.com/exceedone/exment/pull/2137)・[#2172](https://github.com/exceedone/exment/pull/2172)）
     - **データの一覧・フォーム**
         - 一覧のその場の編集を、システム全体かビューごとに止められます。Yes/No の列も、その場とまとめて編集できます（[#2199](https://github.com/exceedone/exment/pull/2199)）
         - データのフォームで、子のテーブルの行をコピーできます。フォームの 1:n のブロックで「並び順の列」を選ぶと、上下に動かせます（[#2207](https://github.com/exceedone/exment/pull/2207)、[#1595](https://github.com/exceedone/exment/issues/1595)）

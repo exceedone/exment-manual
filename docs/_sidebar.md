@@ -43,6 +43,7 @@
   * [Kanban view](/view_kanban)
   * [Gantt chart view](/view_gantt)
   * [Cell style presets](/cell_style_preset)
+  * [Names in each language](/name_locales)
   * [Operation](/operation)
   * [Data copy settings](/copy)
   * [2D Barcode settings](/2d_barcode)

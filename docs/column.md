@@ -63,6 +63,11 @@ id,suuid,parent_id,parent_type,created_at,updated_at,deleted_at,created_user,upd
 ### Column View Name
 The name of the column shown on the screen.
 
+### Names in other languages (v7.3.0 or later)
+The column settings page has the field "Names in other languages", with one field for each language a user can choose (not the language of the site).  
+A user who has chosen a language sees the name in that language. When it is empty, the name entered above is shown.  
+See [Names in each language](/name_locales).
+
 ## Column type
 The type of the column. The type chosen here decides the shape of the input field when data is entered.
 

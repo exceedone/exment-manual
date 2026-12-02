@@ -2,7 +2,7 @@
 * Click [here](/patch_weakness) for the patch / vulnerability list.
 
 ## v7.3.2 (2026/12/xx)
-- <span class="red bold">It includes everything up to v7.3.0.</span> How to update: `composer update` and `php artisan exment:update` (a zip site is replaced). There are new tables and new scheduled jobs: run `exment:update` and keep cron (`php artisan schedule:run`) running.
+- <span class="red bold">It includes everything up to v7.3.1.</span> How to update: `composer update` and `php artisan exment:update` (a zip site is replaced). There are new tables and new scheduled jobs: run `exment:update` and keep cron (`php artisan schedule:run`) running.
 - <span class="red bold">All new features are off at first.</span> Turn them on in Feature Management (the key is shown after each one below). See [here](/feature)
 - **What changes by default**
     - <span class="red bold">A backup no longer holds the secrets of `.env`.</span> With "Config files" chosen, the `EXMENT_` keys, passwords and tokens (names ending in `_KEYS`, `_SECRET`, `_PASSWORD`, `_TOKEN` and the like) are left out. Names of keys (a bare `_KEY`) and APP_KEY stay. The backup lists the names it left out (never the values). When you restore to another server, set them in that server's `.env`: the restore names the ones that are missing, and warns when the APP_KEY is not the one of the backup. Keep backups as carefully as the database, since APP_KEY is still in them ([#2468](https://github.com/exceedone/exment/pull/2468))
@@ -48,10 +48,13 @@
     - The system boxes of the dashboard (news, guideline...) could show another user's or another language's content in the same browser for a minute ([#2477](https://github.com/exceedone/exment/pull/2477))
     - `exment:restore` prints the same notes as the screen after a restore (config files skipped, a table definition cut short) ([#2483](https://github.com/exceedone/exment/pull/2483))
     - An older backup (before v7.2.9) whose table definition stopped part way can be restored: the missing tables are made again from the table settings, and what was checked and changed is written to the log of the restore ([#2490](https://github.com/exceedone/exment/pull/2490))
-    - A true/false column with text values always matched in conditions ([#2488](https://github.com/exceedone/exment/pull/2488))
     - An attachment kept in a cloud storage (S3 and others) could not be read by a script of the page (a preview, for example). A small file asked with `?stream=1` (`EXMENT_FILE_STREAM_MAX_BYTES`, 20 MB at first) is sent through the server ([#2494](https://github.com/exceedone/exment/pull/2494))
     - Encrypted columns: the screens say that encrypted data cannot be read if the key is lost, and to keep a copy of the key apart from the server ([#2491](https://github.com/exceedone/exment/pull/2491))
     - Feature management: a shorter page that can be searched ([#2489](https://github.com/exceedone/exment/pull/2489))
+## v7.3.1 (2026/12/02)
+- A fix only. Update with `composer update` (or replace a zip site), then `php artisan exment:update`.
+- **Fix**
+    - In a true/false (boolean) column whose values are text (for example 「確認済」 / 「未確認」), a condition "equals" always matched and "not equal" never did. This affected data update buttons, workflow branches, notifications and the other conditions checked on a record. They are compared as text again, as in 6.2. Yes/No columns and true/false columns with number values are unchanged ([#2436](https://github.com/exceedone/exment/issues/2436), [#2487](https://github.com/exceedone/exment/pull/2487))
 
 ## v7.3.0 (2026/12/01)
 - <span class="red bold">The first version of 7.3. It includes everything up to v7.2.10.</span>
@@ -116,7 +119,7 @@
         - Queued mails are retried up to 3 times. The mails of 2-step verification and password reset are sent at once. Mails that could not be sent are recorded, and the administrators and the sender are told ([#2212](https://github.com/exceedone/exment/pull/2212))
     - **Data sync**: brings the data of outside services into tables (import only in 7.3). The "Data sync" page has the connections, the mappings, dry runs and the records of the runs. The connectors come from plugins. Feature Management → `data_sync` (off by default) ([#2280](https://github.com/exceedone/exment/pull/2280), [#2283](https://github.com/exceedone/exment/pull/2283))
     - **Trash**: the deleted data of all tables on one page, to restore or delete for good. Feature Management → `trash` (off by default). With "Days to keep deleted data" on a table, older deleted data is archived and then deleted (never by default). See [here](/trash) ([#2222](https://github.com/exceedone/exment/pull/2222), [#2226](https://github.com/exceedone/exment/pull/2226), [#2230](https://github.com/exceedone/exment/pull/2230))
-    - **Names per language** for tables, columns, views, menus, forms, form blocks, dashboards and boxes. Users see the name in their language. ([#2137](https://github.com/exceedone/exment/pull/2137), [#2172](https://github.com/exceedone/exment/pull/2172))
+    - **Names per language** for tables, columns, views, menus, forms, form blocks, dashboards and boxes. Users see the name in their language. See [here](/name_locales) ([#2137](https://github.com/exceedone/exment/pull/2137), [#2172](https://github.com/exceedone/exment/pull/2172))
     - **Data lists and forms**
         - The inline edit of the data list can be turned off for the whole system or per view. Yes/No columns can be edited inline and in bulk ([#2199](https://github.com/exceedone/exment/pull/2199))
         - In the data form, the rows of a child table can be copied; with a "sort order column" in the form's 1:n block, they can be moved up and down ([#2207](https://github.com/exceedone/exment/pull/2207), [#1595](https://github.com/exceedone/exment/issues/1595))
