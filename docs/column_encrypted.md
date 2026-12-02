@@ -26,9 +26,9 @@ php artisan exment:data-key generate
 ```
 DATA_ENCRYPTION_KEYS="k1:(the key printed)"
 ```
-3. **Keep a copy of the key in a safe place away from the server.** If the key is lost, the encrypted values can never be read again.
+3. **Keep a copy of the key in a safe place away from the server.** If the key is lost, the encrypted values can never be read again (see "[Keep a copy of the keys apart from the server](/column_encrypted?id=keep-a-copy-of-the-keys-apart-from-the-server)" below).
 
-The keys can also be kept in AWS KMS, AWS Secrets Manager or Vault (`EXMENT_DATA_KEY_PROVIDER`). See the comments in `config/exment.php`.
+The keys can also be kept in AWS KMS, AWS Secrets Manager or Vault (`EXMENT_DATA_KEY_PROVIDER`). See "[Where the encryption keys are](/data_key_provider)".
 
 ## Turn the feature on
 1. As a system administrator, open [Feature Management](/feature).
@@ -38,7 +38,8 @@ The keys can also be kept in AWS KMS, AWS Secrets Manager or Vault (`EXMENT_DATA
 1. In the [custom column](/column) settings, open the column (or make a new one).
 2. Set "Store encrypted" to YES.
 3. Choose "Characters shown when masked" (0 to 4, 4 at first). With 4, the last 4 characters are shown, like `****8765`. With 0, only `****`. A short value (not longer than twice that number) is masked whole.
-4. Press [Save].
+4. The first time a column is encrypted, check "Copy of the key" (v7.3.3 or later; see "[Keep a copy of the keys apart from the server](/column_encrypted?id=keep-a-copy-of-the-keys-apart-from-the-server)" below).
+5. Press [Save].
 
 ## The permission "Show encrypted values"
 To see the real value, a person needs the permission "Show encrypted values" (`custom_value_reveal`) of a [role group](/role_group). It is in the table permissions and the master permissions (shown while "Encrypted columns" is on in Feature Management).
@@ -80,6 +81,49 @@ php artisan exment:encrypt-column (table name) (column name)
   1. Make a new key with `php artisan exment:data-key generate` and put it **first** in `DATA_ENCRYPTION_KEYS` (keep the old one after it). Example: `DATA_ENCRYPTION_KEYS="k2:(new key),k1:(old key)"`
   2. Run `php artisan exment:data-key rotate` to encrypt the values of the old key again with the new one.
   3. Check with `php artisan exment:data-key status` that no value uses the old key, then remove the old key.
+
+## Keep a copy of the keys apart from the server
+An encrypted value cannot be read again if its key is lost. A backup of Exment does not hold the keys. In case the server breaks, keep a copy of the keys apart from the server and its backups.
+
+Note: the check the first time a column is encrypted, `export` and `import` are available in Exment v7.3.3 and later.
+
+### The check the first time a column is encrypted
+The first time "Store encrypted" of a column is set to YES, the field "Copy of the key" is shown. The column cannot be saved until "A copy of the key is kept in a safe place apart from the server" is checked.  
+A column already encrypted is not asked again, and turning encryption off is not asked. Who checked it and when is kept.
+
+### Make a copy (export)
+Run this on the server. It writes the keys to a file locked with a passphrase.
+```
+php artisan exment:data-key export --file=/a/place/apart/keys.json
+```
+- The passphrase (12 characters or more) is asked twice. It is not shown.
+- For a script, give `--passphrase-env=(name of an environment variable)`: the name of an environment variable that holds the passphrase. **The passphrase is never taken on the command line.**
+- A file that is there already is not written over. A warning is shown when the file is in the folder of Exment.
+- Exment keeps neither the passphrase nor the copy. Without the passphrase, the copy cannot be read.
+
+### Where to keep the copy and the passphrase
+- Move the file of the copy off the server. Keep it neither on the server nor in its backups.
+- Keep the passphrase apart from the file of the copy.
+- For example, keep them in a password manager or on an offline medium (such as a USB memory).
+
+### Get the keys back from a copy (import)
+```
+php artisan exment:data-key import --file=/path/keys.json
+```
+- It asks the passphrase and prints the line for .env (`DATA_ENCRYPTION_KEYS="..."`). It does not write .env. Put the line in .env (then run `php artisan config:cache` if the configuration is cached).
+- With `--check`, it only tells whether the copy has the keys of now.
+```
+php artisan exment:data-key import --file=/path/keys.json --check
+```
+
+### Make a new copy after the keys change
+After a key is made and added with `generate`, or the keys are changed with `rotate`, make a copy again with `export`. The old copy does not have the new key.
+
+### Recommended: a key service
+When the keys are kept in a key service such as AWS KMS, AWS Secrets Manager or HashiCorp Vault, the service keeps the keys and their copies ([Where the encryption keys are](/data_key_provider)). Then `export` refuses to run (the copies are kept by the service's own way).
+
+### Security check
+When the keys are in .env and there is an encrypted column, "Copy of the encryption keys" in the [Security check](/security_check) shows a warning until a copy is made with `export`. With a key service, or with no encrypted column, it passes.
 
 ## Parameters of notifications and documents
 - `${file:column name}` works only for the attachments of "File" and "Image" columns. Any other column (encrypted ones too) gives an empty value ([Parameters](/params)).
