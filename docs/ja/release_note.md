@@ -7,6 +7,7 @@
 - **初めから動きが変わること**
     - <span class="red bold">バックアップに `.env` の秘密を入れなくなりました。</span>「設定ファイル」を選んだときも、`EXMENT_` の鍵・パスワード・トークン（名前の終わりが `_KEYS`・`_SECRET`・`_PASSWORD`・`_TOKEN` など）は入れません。鍵の名前（`_KEY` だけで終わるもの）と APP_KEY は入れます。バックアップには、入れなかった秘密の名前だけを書きます（値は書きません）。ほかのサーバーへ復元するときは、そのサーバーの `.env` に書いてください。復元のときに、足りない秘密の名前と、APP_KEY がバックアップのものと違うことを知らせます。APP_KEY はバックアップに入っているので、バックアップはデータベースと同じように大切に扱ってください（[#2468](https://github.com/exceedone/exment/pull/2468)）
     - バックアップと復元で、MySQL のパスワードを `mysqldump`・`mysql` のコマンドの行に書かなくなりました。PHP のユーザーだけが読めるファイルで渡し、すぐに消します（[#2468](https://github.com/exceedone/exment/pull/2468)）
+    - <span class="red bold">バックアップで、データベースの書き出し（`mysqldump`）が途中で止まったら、バックアップを失敗にします。</span>今までは、途中までのファイルのまま「成功」になり、あとで復元できないことがありました。失敗の画面の文に、その回のログの場所を出します（[#2493](https://github.com/exceedone/exment/pull/2493)）
     - テーブルや列の説明、列の選択肢を変えると、ほかの言語の前の訳を消します。どの言語でも新しい文が出ます（[#2455](https://github.com/exceedone/exment/pull/2455)）
     - APP_KEY で守る値（2 段階認証の鍵・SSO と LDAP の秘密・パスワードの列・パスワードの設定など）を、1 か所で読み書きするようにしました。暗号の鍵をサービス（AWS KMS・Secrets Manager・Vault）から取るサイトでは、サービスにつながらないあいだは、APP_KEY で代わりに保存せず、保存できないようにしました（[#2470](https://github.com/exceedone/exment/pull/2470)）
 1. 新しい機能
@@ -46,6 +47,11 @@
     - 確認のダイアログ（バックアップ・メンテナンス・決まった時間の処理・ゲストなど）の取り消しのボタンが、どの言語でも「Cancel」でした（[#2473](https://github.com/exceedone/exment/pull/2473)）
     - ダッシュボードのシステムのボックス（お知らせ・ガイドラインなど）で、同じブラウザーでほかの人やほかの言語の中身が、1 分ほど出ることがありました（[#2477](https://github.com/exceedone/exment/pull/2477)）
     - `exment:restore` が、復元のあと、画面と同じ注意（設定ファイルを飛ばしたこと・テーブルの定義が途中で切れていること）を出します（[#2483](https://github.com/exceedone/exment/pull/2483)）
+    - テーブルの定義が途中で切れた古いバックアップ（v7.2.9 より前）を、テーブルの設定から足りないテーブルを作り直して復元できるようにしました。確かめたことと変えたことは、復元のログに残ります（[#2490](https://github.com/exceedone/exment/pull/2490)）
+    - 真偽値の列の値が文字のとき、条件でいつも当てはまっていました（[#2488](https://github.com/exceedone/exment/pull/2488)）
+    - クラウドのストレージ（S3 など）の添付を、画面のスクリプトから読めませんでした（プレビューなど）。`?stream=1` で頼まれた小さいファイル（`EXMENT_FILE_STREAM_MAX_BYTES`、初めは 20MB）は、サーバーを通して送ります（[#2494](https://github.com/exceedone/exment/pull/2494)）
+    - 列の暗号化：鍵をなくすと暗号化したデータを読めないことと、鍵の写しをサーバーの外に取っておくことを、画面で知らせます（[#2491](https://github.com/exceedone/exment/pull/2491)）
+    - 機能の管理のページを短くして、検索できるようにしました（[#2489](https://github.com/exceedone/exment/pull/2489)）
 
 ## v7.3.0 (2026/12/01)
 - <span class="red bold">7.3 の最初の版です。v7.2.10 までの内容をすべて含みます。</span>

@@ -7,6 +7,7 @@
 - **What changes by default**
     - <span class="red bold">A backup no longer holds the secrets of `.env`.</span> With "Config files" chosen, the `EXMENT_` keys, passwords and tokens (names ending in `_KEYS`, `_SECRET`, `_PASSWORD`, `_TOKEN` and the like) are left out. Names of keys (a bare `_KEY`) and APP_KEY stay. The backup lists the names it left out (never the values). When you restore to another server, set them in that server's `.env`: the restore names the ones that are missing, and warns when the APP_KEY is not the one of the backup. Keep backups as carefully as the database, since APP_KEY is still in them ([#2468](https://github.com/exceedone/exment/pull/2468))
     - The MySQL password is no longer on the command line of `mysqldump` and `mysql` (backup, restore). It is passed in a file only the PHP user can read, deleted right after ([#2468](https://github.com/exceedone/exment/pull/2468))
+    - <span class="red bold">A backup now fails when the database dump (`mysqldump`) stops part way.</span> Before, a file cut short was kept as a "successful" backup, which later could not be restored. The error on the screen tells where the log of the run is ([#2493](https://github.com/exceedone/exment/pull/2493))
     - When the description of a table or a column, or the choices of a column, are changed, their old translations in other languages are removed, so every language shows the new text ([#2455](https://github.com/exceedone/exment/pull/2455))
     - The values kept with APP_KEY (2-step verification keys, SSO and LDAP secrets, password columns, password settings...) are read and written in one place. Where the encryption keys come from a service (AWS KMS, Secrets Manager, Vault), a secret is not saved while the service cannot be reached, instead of being saved with APP_KEY ([#2470](https://github.com/exceedone/exment/pull/2470))
 1. New features
@@ -46,6 +47,11 @@
     - The cancel button of confirm dialogs (backups, maintenance, scheduled jobs, guests...) was "Cancel" in every language ([#2473](https://github.com/exceedone/exment/pull/2473))
     - The system boxes of the dashboard (news, guideline...) could show another user's or another language's content in the same browser for a minute ([#2477](https://github.com/exceedone/exment/pull/2477))
     - `exment:restore` prints the same notes as the screen after a restore (config files skipped, a table definition cut short) ([#2483](https://github.com/exceedone/exment/pull/2483))
+    - An older backup (before v7.2.9) whose table definition stopped part way can be restored: the missing tables are made again from the table settings, and what was checked and changed is written to the log of the restore ([#2490](https://github.com/exceedone/exment/pull/2490))
+    - A true/false column with text values always matched in conditions ([#2488](https://github.com/exceedone/exment/pull/2488))
+    - An attachment kept in a cloud storage (S3 and others) could not be read by a script of the page (a preview, for example). A small file asked with `?stream=1` (`EXMENT_FILE_STREAM_MAX_BYTES`, 20 MB at first) is sent through the server ([#2494](https://github.com/exceedone/exment/pull/2494))
+    - Encrypted columns: the screens say that encrypted data cannot be read if the key is lost, and to keep a copy of the key apart from the server ([#2491](https://github.com/exceedone/exment/pull/2491))
+    - Feature management: a shorter page that can be searched ([#2489](https://github.com/exceedone/exment/pull/2489))
 
 ## v7.3.0 (2026/12/01)
 - <span class="red bold">The first version of 7.3. It includes everything up to v7.2.10.</span>
