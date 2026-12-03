@@ -168,7 +168,7 @@ EXMENT_SESSION_EXPIRE_ON_CLOSE=true
 ~~~
 
 ## よくある問題
-| こまったこと | 見るところ |
+| 症状 | 確認すること |
 | --- | --- |
 | ログイン画面に SSO のボタンが出ない | ［有効化する］を押したか。一覧の「有効フラグ」が YES か |
 | 「（方式）を実行するためのライブラリが設定されていません」と出る | 方式ごとのページの、`composer require` の手順（[SAML](/ja/login_saml)・[LDAP](/ja/login_ldap)・[OAuth](/ja/login_oauth)） |

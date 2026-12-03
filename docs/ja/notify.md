@@ -298,7 +298,7 @@ php artisan exment:notify --name=task_limit_date_notify
 ~~~
 
 ## よくある問題
-| こまったこと | 見るところ |
+| 症状 | 確認すること |
 | --- | --- |
 | 「時間の経過」の通知が来ない | サーバーのタスクスケジュール（cron）が動いているか（[タスクスケジュール](/ja/additional_task_schedule)）。「通知時間」の時間になっているか。上のコマンドで試せます |
 | メールが届かない | [メール設定](/ja/system_setting#システムメール設定)と、[メール送信設定](/ja/mailsend_setting)。迷惑メールのフォルダーも見てください |

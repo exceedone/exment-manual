@@ -91,7 +91,7 @@ CACHE_DRIVER=redis #Laravel 11 以降の書き方の config/cache.php では CAC
 - `.env` を変えたあと、設定のキャッシュを使っているときは、`php artisan config:cache` で作り直します。
 
 ## よくある問題
-| こまったこと | 見るところ |
+| 症状 | 確認すること |
 | --- | --- |
 | ときどきログアウトされる | セッションが Redis になっているか（`SESSION_DRIVER=redis`）。全部の Web サーバーで `APP_KEY` が同じか |
 | 添付ファイルが開けたり、開けなかったりする | `EXMENT_DRIVER_EXMENT=s3` が全部の Web サーバーに入っているか |

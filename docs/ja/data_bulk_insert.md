@@ -85,7 +85,7 @@ php artisan exment:bulkinsert {フォルダ名}
 ![バックアップ画面](img/bulkinsert/cmd1.png)  
 
 ## よくある問題
-| こまったこと | 見るところ |
+| 症状 | 確認すること |
 | --- | --- |
 | 文字化けした | ファイルを UTF-8（BOM なし）で保存し直します |
 | 同じ id のデータが更新されない | この機能は追加だけです。更新は[画面](/ja/data_import_export)か[コマンド](/ja/data_cmd_import_export)のインポートで行います |
