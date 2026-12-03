@@ -23,6 +23,8 @@ https://slack.com/services/new/incoming-webhook
 4. コピーした Webhook URL を、Exment の通知設定に貼り付けます。
 
 ## Microsoft Teams取得手順
+> **この方法で使う Office 365 コネクタ（Incoming Webhook）は、Microsoft が廃止を進めています。** これから設定する場合は、Teams のワークフロー（Power Automate）を使う方法をおすすめします。実施アクション「Teams（個人あて）」で、ユーザー個人のチャットにも、チャネルにも送信できます（[Teams の個人のチャットに通知する](/ja/notify_teams)の「[チャネルに送るとき](/ja/notify_teams?id=チャネルに送るとき)」）。以下は、すでにコネクタを使っている場合の手順です。
+
 1. Teams を開き、通知したいチームの「チームを管理」をクリックします。  
 ![通知](img/notify/notify_teams1.png)  
 

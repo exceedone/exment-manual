@@ -23,6 +23,8 @@ Then click "Add Incoming Webhook Integration".
 4. Paste the copied Webhook URL into the notification setting of Exment.
 
 ## Microsoft Teams acquisition procedure
+> **The Office 365 connector (Incoming Webhook) used by this method is being retired by Microsoft.** For a new setup, use a Teams workflow (Power Automate) instead: the notify action "Teams (personal)" sends to a user's chat and also to a channel (see "[To a channel](/notify_teams?id=to-a-channel)" in [Notifications to a person's Teams chat](/notify_teams)). The steps below are for a connector already in use.
+
 1. Open Teams and click "Manage team" for the team you want to notify.  
 ![Notification](img/notify/notify_teams1.png)  
 

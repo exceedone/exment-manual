@@ -22,6 +22,8 @@ Sau đó bấm "Add Incoming Webhook Integration".
 4. Dán Webhook URL đã sao chép vào cài đặt thông báo của Exment.
 
 ## Cách lấy Webhook URL của Microsoft Teams
+> **Office 365 connector (Incoming Webhook) dùng trong cách này đang được Microsoft ngừng cung cấp.** Khi thiết lập mới, hãy dùng quy trình Teams (Power Automate): hành động thông báo "Teams (cá nhân)" gửi được vào chat của người dùng và cả vào kênh (xem "[Khi gửi vào kênh](/vi/notify_teams?id=khi-gửi-vào-kênh)" trong [Gửi thông báo vào chat cá nhân trên Teams](/vi/notify_teams)). Các bước dưới đây dành cho trường hợp đang dùng connector.
+
 1. Mở Teams và bấm "Manage team" (quản lý nhóm) của nhóm muốn nhận thông báo.  
 ![Thông báo](../img/notify/notify_teams1.png)  
 
