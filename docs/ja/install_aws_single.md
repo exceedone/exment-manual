@@ -1,11 +1,11 @@
 # AWSによる環境構築-シングル構成
-AWS の Amazon Linux2 に、Exment を入れる手順です。  
-Web サーバーのインストールから始めて、何もないところから作ります。  
-この手順は、**シンプルな、Web サーバー 1 台の構成**です。  
-※冗長化した（Web サーバーを複数台にした）AWS の構成は、[AWSによる環境構築-冗長構成](/ja/install_aws)をご覧ください。
+AWS の Amazon Linux2 に Exment をインストールする手順です。  
+Web サーバーのインストールから始めて、新しい環境を一から構築します。  
+この手順は、**Web サーバー 1 台のシンプルな構成**です。  
+※冗長化した（Web サーバーを複数台にした）AWS の構成については、[AWSによる環境構築-冗長構成](/ja/install_aws)をご覧ください。
 
 ## 環境
-このページの手順は、次の環境で作っています。
+このページの手順は、次の環境で検証しています。
 - Amazon Linux 2
 - Apache 2.4.53
 - PHP 8.2.x
@@ -16,17 +16,17 @@ Web サーバーのインストールから始めて、何もないところか�
 
 - お使いの環境やバージョンによっては、この手順どおりに設定できないことがあります。ご了承ください。
 
-- このページには、Exment を Linux で動かすための手順だけを書いています。  
-SSH・データベースの作成・Linux のコマンドなど、一般的な IT の知識は書いていません。ご了承ください。
+- このページでは、Exment を Linux で動作させるための手順のみを説明しています。  
+SSH、データベースの作成、Linux のコマンドなど、一般的な IT の知識については説明していません。ご了承ください。
 
-- インストールでエラーが出たときは、[トラブルシューティング](/ja/troubleshooting)をご覧ください。
+- インストール中にエラーが発生した場合は、[トラブルシューティング](/ja/troubleshooting)をご覧ください。
 
 
 ## Linuxによるインストール手順
 
 ### MySQL(任意)
-必要な方だけ行ってください。MySQL サーバーを別に作るときに、MySQL をインストールする手順です。  
-※AWS RDS など、外部のサービスを使うときは、MySQL サーバー側の手順はいりません。  
+必要な場合のみ実施してください。MySQL サーバーを別途構築する場合に、MySQL をインストールする手順です。  
+※AWS RDS などの外部サービスを使用する場合、MySQL サーバー側の手順は不要です。  
 ※手順は、[MySQLインストール手順](/ja/install_mysql)のページに移動しました。
 
 ### Redis(任意)
@@ -35,40 +35,40 @@ SSH・データベースの作成・Linux のコマンドなど、一般的な I
 
 ### Webサーバー
 
-- はじめに、パッケージを新しくします。
+- 最初に、パッケージを更新します。
 
 ~~~
 sudo yum -y update
 ~~~
 
-- インストールできる PHP のバージョンを確かめます。  
-※PHP8.2 以外のバージョンが有効(enabled)になっているときは、無効にしておいてください。
+- インストール可能な PHP のバージョンを確認します。  
+※PHP8.2 以外のバージョンが有効(enabled)になっている場合は、無効にしてください。
 
 ~~~
 sudo amazon-linux-extras | grep php
 ~~~
 
-- 「php8.2」があることを確かめたら、インストールします。
+- 「php8.2」があることを確認し、インストールします。
 
 ~~~
 sudo amazon-linux-extras install -y php8.2
 ~~~
 
-- そのほかの必要なライブラリをインストールします。
+- その他の必要なライブラリをインストールします。
 
 ~~~
 sudo yum install -y httpd git
 sudo yum -y install php-pecl-zip.x86_64 php-xml.x86_64 php-mbstring.x86_64 php-gd.x86_64 php-sodium.x86_64 php-dom.x86_64
 ~~~
 
-- 次のコマンドを実行し、Apache を起動して、自動で起動するように設定します。
+- 次のコマンドを実行し、Apache を起動して自動起動を設定します。
 
 ~~~
 sudo systemctl start httpd
 sudo systemctl enable httpd
 ~~~
 
-- swap 領域（メモリが足りないときに使うディスクの領域）を作ります。
+- スワップ領域（メモリが不足したときに使用するディスク領域）を作成します。
 
 ~~~
 sudo dd if=/dev/zero of=/swapfile bs=1M count=1024
@@ -77,7 +77,7 @@ sudo mkswap /swapfile
 sudo swapon /swapfile
 ~~~
 
-- composerをインストールします。
+- Composer をインストールします。
 
 ~~~
 cd ~
@@ -87,14 +87,14 @@ php -r "unlink('composer-setup.php');"
 sudo mv composer.phar /usr/local/bin/composer
 ~~~
 
-- php.ini を、必要に合わせて直します。  
-とくに、[PHP設定値変更](/ja/additional_php_ini)にある、メモリ使用量の変更・タイムアウト時間変更などを行うときは、このファイルを直してください。
+- 必要に応じて php.ini を修正します。  
+特に、[PHP設定値変更](/ja/additional_php_ini)で説明しているメモリ使用量やタイムアウト時間の変更などを行う場合は、このファイルを修正してください。
 
 ~~~
 sudo vi /etc/php.ini
 ~~~
 
-- httpd.conf を直します。
+- httpd.conf を修正します。
 
 ~~~
 sudo vi /etc/httpd/conf/httpd.conf
@@ -111,13 +111,13 @@ sudo vi /etc/httpd/conf/httpd.conf
 </VirtualHost>
 ~~~
 
-- apache を再起動します。
+- Apache を再起動します。
 
 ~~~
 sudo systemctl restart httpd
 ~~~
 
-- ファイルの許可設定を行います。以下のコマンドを実行します。
+- ファイルのアクセス権を設定します。以下のコマンドを実行します。
 
 ~~~
 # ec2-userユーザーを、apacheグループに追加する
@@ -125,8 +125,8 @@ sudo usermod -a -G apache ec2-user
 ~~~
 
 - **(MySQLを同サーバーにインストールしない場合のみ)**  
-MySQL を同じサーバーにインストールしないときも、mysql コマンドを実行できるように、mysql クライアントをインストールする必要があります。  
-※MySQL を同じサーバーにインストールするときは、この手順を飛ばしてください。
+MySQL を同じサーバーにインストールしない場合でも mysql コマンドを実行できるように、mysql クライアントをインストールする必要があります。  
+※MySQL を同じサーバーにインストールする場合は、この手順をスキップしてください。
 
 ~~~
 sudo rpm -ivh https://dev.mysql.com/get/mysql84-community-release-el7-2.noarch.rpm
@@ -141,8 +141,8 @@ sudo yum -y module disable mysql
 sudo yum -y install mysql-community-client
 ~~~
 
-- Exment をサーバーに置きます。最新の Exment のファイルをダウンロードして、展開します。  
-※これは、かんたんインストールの手順です。手動インストールのときは、[手動インストール](/ja/quickstart_manual)のページを見て置いてください。
+- Exment をサーバーに配置します。最新の Exment のファイルをダウンロードして展開します。  
+※これは、かんたんインストールの場合の手順です。手動インストールの場合は、[手動インストール](/ja/quickstart_manual)のページを参照してファイルを配置してください。
 
 ~~~
 cd /var/www
@@ -152,7 +152,7 @@ sudo rm exment.zip -f
 cd exment
 ~~~
 
-- ファイルの許可設定を行います。以下のコマンドを実行します。
+- ファイルのアクセス権を設定します。以下のコマンドを実行します。
 
 ~~~
 # 最低限の権限を追加する
@@ -169,7 +169,7 @@ sudo php artisan exment:setup-dir
 
 
 #### Webサーバー 設定変更時
-- Exment をアップデートしたとき、PHP ファイルを更新したとき、設定値を変えたときは、次のコマンドを実行してください。
+- Exment のアップデート後、PHP ファイルを更新した場合、設定値を変更した場合は、次のコマンドを実行してください。
 
 ~~~
 sudo systemctl restart php-fpm
@@ -179,12 +179,12 @@ sudo systemctl restart php-fpm
 
 ## PHPバージョンアップ時の対応
 PHP のバージョンを変えるときは、次の手順でバージョンアップしてください。  
-※バージョンアップ作業中は、Exmentにアクセスできなくなります。  
-※下記の例は、PHP8.0からPHP8.2へアップデートするための手順です。  
-※Amazon Linux 2のExtras Library(amazon-linux-extras)を用いて、PHPのインストールを行っている前提です。  
-※環境や導入時期、バージョンやインストール方法によって、バージョンアップ方法は異なる場合があります。  
+※バージョンアップ作業中は、Exment にアクセスできません。  
+※以下は、PHP 8.0 から PHP 8.2 へバージョンアップする手順の例です。  
+※Amazon Linux 2 の Extras Library(amazon-linux-extras)を使用して PHP をインストールしていることが前提です。  
+※環境、導入時期、バージョン、インストール方法によって、バージョンアップの方法が異なる場合があります。  
 
-- amazon-linux-extras パッケージがインストールされていることを確かめます。
+- amazon-linux-extras パッケージがインストールされていることを確認します。
 
 ~~~
 which amazon-linux-extras
@@ -192,40 +192,40 @@ which amazon-linux-extras
 # sudo yum install -y amazon-linux-extras
 ~~~
 
-- PHP のバージョンと、Extras Library のトピックを確かめます。  
-※次の 3 つを確かめてください。PHP のバージョンが 8.0.X であること。PHP8.0 のトピックが enabled であること。PHP8.2 のトピックがあること。
+- PHP のバージョンと Extras Library のトピックを確認します。  
+※次の 3 点を確認してください：PHP のバージョンが 8.0.X であること、PHP8.0 のトピックが enabled であること、PHP8.2 のトピックが存在すること。
 
 ~~~
 php -v
 amazon-linux-extras | grep php
 ~~~
 
-- PHP8.0のトピックを無効にします。  
+- PHP8.0 のトピックを無効にします。  
 
 ~~~
 sudo amazon-linux-extras disable php8.0
 ~~~
 
-- PHPフォルダーを空にします。  
+- インストール済みの PHP パッケージを削除します。  
 
 ~~~
 sudo yum -y remove php\*
 ~~~
 
-- PHP8.2 のトピックを有効にしてから、インストールします。
+- PHP8.2 のトピックを有効にして、インストールします。
 
 ~~~
 sudo amazon-linux-extras enable php8.2
 sudo amazon-linux-extras install -y php8.2
 ~~~
 
-- PHPの拡張機能をインストールします。  
+- PHP の拡張機能をインストールします。  
 
 ~~~
 sudo yum -y install php-xml.x86_64 php-mbstring.x86_64 php-gd.x86_64 php-sodium.x86_64 php-dom.x86_64
 ~~~
 
-- PHP のバージョンが 8.2.X になっていること、PHP8.0 のトピックが disabled、PHP8.2 のトピックが enabled になっていることを確かめます。
+- PHP のバージョンが 8.2.X になっていること、PHP8.0 のトピックが disabled、PHP8.2 のトピックが enabled になっていることを確認します。
 
 ~~~
 php -v
