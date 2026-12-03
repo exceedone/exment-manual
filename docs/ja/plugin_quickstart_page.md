@@ -1,5 +1,5 @@
 ## プラグイン(ページ)
-Exmentに新しい画面を作成することができます。  
+Exmentに新しい画面を追加できます。  
 標準の機能とは全く異なるページを使いたい場合にご利用ください。  
 このページでは、YouTubeを検索するページを例に、プラグイン(ページ)の作り方を説明します。  
 
@@ -69,7 +69,7 @@ v6.x以前をご利用の場合は、「Encore\Admin」に読み替えてくだ�
 
 - plugin_nameは、半角英数で記入してください。
 - uuidは、32文字列+ハイフンの、合計36文字の文字列です。プラグインを一意にするために使用します。  
-以下のURLなどから、作成を行ってください。  
+以下のURLなどで生成してください。  
 https://www.famkruithof.net/uuid/uuidgen
 - plugin_typeは、pageと記入してください。  
 - routeは、実行するURLのエンドポイントと、そのHTTPメソッド、Controller内のメソッドを一覧で定義します。
@@ -77,9 +77,9 @@ https://www.famkruithof.net/uuid/uuidgen
     - method：HTTPメソッドです。get,post,put,patch,deleteで記入してください。
     - function：実行するController内のメソッド
     - 例：プラグイン管理画面で設定したURLを「youtube_search」、config.jsonで指定したuriが「list」、指定したmethodが「get」の場合、「http(s)://(ExmentのURL)/plugins/youtube_search/list（メソッド：GET）」。
-- uriが空（""）のGETは、メニューからプラグインのページを開いたときに呼ばれます。書かないときは、Exmentが自動で足し、関数「index」を呼びます。
+- uriが空（""）のGETは、メニューからプラグインのページを開いたときに呼び出されます。定義しない場合は、Exmentが自動で追加し、関数「index」を呼び出します。
 
-> ※URL は、「/admin」が付かない標準の設定（v7.2.1 以降に新しくインストールしたサイト）の場合です。`.env` の `ADMIN_ROUTE_PREFIX` に値がある場合（前の版で入れたサイトは「admin」）は、サイトの URL のあとにその値を足してください（例：`http(s)://(ExmentのURL)/admin/plugins/youtube_search/list`）。詳しくは[URLに含む「admin」の変更・削除](/ja/additional_prefix)をご覧ください。
+> ※URL は、「/admin」が付かない標準の設定（v7.2.1 以降に新規インストールしたサイト）の場合です。`.env` の `ADMIN_ROUTE_PREFIX` に値が設定されている場合（それより前のバージョンでインストールしたサイトは「admin」）は、サイトの URL のあとにその値を追加してください（例：`http(s)://(ExmentのURL)/admin/plugins/youtube_search/list`）。詳しくは[URLに含む「admin」の変更・削除](/ja/additional_prefix)をご覧ください。
 
 ### Pluginファイル作成
 
@@ -250,7 +250,7 @@ zipファイル名は、「(plugin_name).zip」にしてください。
 
 ### その他
 - 特定のID値のデータ詳細を表示したい場合、config.jsonのrouteに以下のような記述を追加してください。  
-「{id}」のようにuriを指定することができます。  
+「{id}」のようにuriを指定できます。  
 
 ~~~ json
 
