@@ -136,7 +136,7 @@ The command does the following, in order. If a step fails, it shows the error an
 1. Checks that Meilisearch answers, that the master key is right and that the version is v1.10 or later
 1. ".env": changes "QUEUE_CONNECTION" from sync to database, and adds "MEILISEARCH_REINDEX_QUEUE=meili-reindex"
 1. Creates the queue tables (jobs, failed_jobs) when they are missing, and runs "php artisan migrate"
-1. Saves the system settings: host, master key, index name, real-time sync (YES), periodic index repair (YES), repair time
+1. Saves the items of the "Full-text Search Settings" screen: host, master key, index name, real-time sync (YES), periodic index repair (YES), repair time
 1. Builds the index. When it is done, turns global search to YES
 1. Checks the connection ("php artisan exment:meili-health --failed") and asks the running queue workers to restart ("php artisan queue:restart")
 
@@ -150,7 +150,7 @@ The command does the following, in order. If a step fails, it shows the error an
 |--skip-env|Does not change ".env". Write what it shows yourself.|
 |--skip-index|Only saves the settings, and does not build the index. Global search stays NO.|
 
-> The master key is looked for in "--key-file", the environment variable "MEILI_MASTER_KEY", "--key" and the value saved in the system settings, in this order. If there is none, the command asks for it.
+> The master key is looked for in "--key-file", the environment variable "MEILI_MASTER_KEY", "--key" and the saved setting value, in this order. If there is none, the command asks for it.
 > The command does not register the queue worker or the scheduler. Do "[3. Register the queue worker](#_3-register-the-queue-worker)" and "[4. Set the scheduler](#_4-set-the-scheduler)" of Installing by hand.
 
 ### For AWS and rental servers
@@ -216,7 +216,7 @@ sudo chmod 600 /etc/meilisearch.conf
 Since "openssl rand -hex 16" generates a character string of 32 characters, this condition is satisfied.
 
 - Execute the following command and check the generated master key.  
-**Please be sure to keep this key, because you will enter it in the System settings of Exment later.**
+**Please be sure to keep this key, because you will enter it on the "Full-text Search Settings" screen of Exment in a later step.**
 
 ```
 sudo grep MASTER_KEY /etc/meilisearch.conf
@@ -285,7 +285,7 @@ C:\meilisearch\meilisearch.exe --version
 ```
 
 - Execute the following command to generate a master key of 32 characters.  
-**Please be sure to keep this key, because you will enter it in the System settings of Exment later.**
+**Please be sure to keep this key, because you will enter it on the "Full-text Search Settings" screen of Exment in a later step.**
 
 ```
 $key = -join (1..32 | ForEach-Object { '0123456789abcdef'[(Get-Random -Maximum 16)] })
@@ -339,7 +339,7 @@ composer require meilisearch/meilisearch-php
 
 ### .env settings
 - Open the ".env" file from the Exment folder and write the following settings.  
-The connection to the Meilisearch server and the main switches are set on the System settings screen in a later step, not in the ".env".
+The connection to the Meilisearch server and the main switches are set on the "Full-text Search Settings" screen in a later step, not in the ".env".
 
 ```
 #Queue driver. If it remains the default value "sync", the process on the screen will be blocked
@@ -377,8 +377,9 @@ php artisan config:clear
 ```
 
 ### System settings
-- Log in to Exment as a system administrator, open the menu "Admin Setting > System Setting", and switch to "Detail Setting".
-- In "Meilisearch (full-text search) settings", set the following items and save.  
+- Log in to Exment as a system administrator, and open the menu "Settings: System > Full-text Search Settings".  
+*In Exment v7.2 and earlier, open the menu "Admin Setting > System Setting", switch to "Detail Setting", and set them in "Meilisearch (full-text search) settings" shown there.
+- On the "Meilisearch (full-text search) settings" screen, set the following items and save.  
 ![Meilisearch (full-text search) settings in System settings](img/meilisearch/meilisearch_system1.png)  
 
 |Item|Value to set|
@@ -498,7 +499,7 @@ schtasks /create /tn "ExmentScheduler" /sc minute /mo 1 /ru SYSTEM /f /tr "C:\ph
 
 
 ## Setting the items of the screen in the .env
-The items of "Meilisearch (full-text search) settings" can also be set in the ".env" instead of the System settings screen, for example when the settings are deployed automatically. The setting keys are as follows.
+The items of "Meilisearch (full-text search) settings" can also be set in the ".env" instead of the screen, for example when the settings are deployed automatically. The setting keys are as follows.
 
 |Item|Setting key of the ".env"|
 |---|---|
@@ -512,7 +513,7 @@ The items of "Meilisearch (full-text search) settings" can also be set in the ".
 |Repair time (HH:MM)|MEILISEARCH_REPAIR_AT|
 |Search filter columns|MEILISEARCH_FILTER_MODE ("Auto + Custom" is override, "Custom only" is manual)|
 
-<span class="red">*The "Detail Setting" screen of System settings writes all of the above items to the database every time it is saved, even the items you did not change. After that, the values saved on the screen take priority, and the values in the ".env" are ignored for those items.</span>  
+<span class="red">*The "Meilisearch (full-text search) settings" screen writes all of the above items to the database every time it is saved, even the items you did not change. After that, the values saved on the screen take priority, and the values in the ".env" are ignored for those items.</span>  
 When you manage these items in the ".env", keep the following in mind.
 
 - "Enable Global Search via Meilisearch", "Real-time index sync", "Scheduled index repair" and "Search filter columns" cannot be saved empty. Once the screen has been saved, these four items always use the value on the screen, so change them on the screen.
@@ -545,11 +546,11 @@ The screens related to Meilisearch are as follows.
 
 |Screen|URL|Contents|
 |---|---|---|
-|System Setting|/system|From "Meilisearch (full-text search) settings" in "Detail Setting", set the connection destination, the master key and each flag.|
+|Full-text Search Settings|/meili_setting|On the "Meilisearch (full-text search) settings" screen, set the connection destination, the master key and each flag. (In Exment v7.2 and earlier, set them in "Detail Setting" of /system.)|
 |Search Filter Setting|/meili-filter|Set the narrowing-down conditions displayed in the sidebar of the search result page.|
 |Search Dictionary Setting|/meili-dictionary|Set synonyms and stop words.|
 
-*"Search Filter Setting" and "Search Dictionary Setting" are not displayed in the menu by default. Access them directly from the URLs above, or add them as system menus in [Menu settings](/menu). These two are offered as choices in the menu settings only when "MEILISEARCH_GLOBAL_SEARCH" is true.
+*"Full-text Search Settings" is displayed in the menu "Settings: System" ("Admin Setting" on sites installed with an earlier version). "Search Filter Setting" and "Search Dictionary Setting" are not displayed in the menu by default. Access them directly from the URLs above, or add them as system menus in [Menu settings](/menu). These two are offered as choices in the menu settings only when "MEILISEARCH_GLOBAL_SEARCH" is true.
 
 - On the "Search Filter Setting" screen, select a table and a column, and set the filter type (equality or range), add/exclude, alias, and so on.  
 ![Search Filter Setting](img/meilisearch/meilisearch_filter1.png)  
@@ -655,7 +656,7 @@ php artisan exment:meili-settings --show
 
 ## When updating the system or changing the settings
 Since the queue worker is a long-lived process, it will not reflect changes in the code or the settings unless it is restarted.  
-When you have updated Exment, or when you have changed the settings of Meilisearch (the setting values starting with "MEILISEARCH_" in the ".env", or "Meilisearch (full-text search) settings" in "System Setting (Detail Setting)"), execute the following command and restart the queue worker.
+When you have updated Exment, or when you have changed the settings of Meilisearch (the setting values starting with "MEILISEARCH_" in the ".env", or the items of the "Meilisearch (full-text search) settings" screen), execute the following command and restart the queue worker.
 
 - For Linux
 
@@ -673,7 +674,7 @@ C:\nssm\nssm.exe restart ExmentMeiliWorker
 ## If it does not work properly
 |Symptom|Possible cause|
 |---|---|
-|The contents are not reflected even though you changed the ".env"|The value saved in "Admin Setting > System Setting (Detail Setting)" takes priority. Please check the settings on the screen.|
+|The contents are not reflected even though you changed the ".env"|The value saved in "Settings: System > Full-text Search Settings" takes priority. Please check the settings on the screen.|
 |The queue worker does not start|The tables for the queue (jobs and failed_jobs) have not been created. Please refer to "Create the tables" in "2. Exment settings" and create the tables.|
 |The search results do not change even after updating data|"MEILISEARCH_REALTIME_SYNC" is false, or the queue worker has stopped. Please check the status of the service, and the failed jobs with "php artisan exment:meili-health --failed".|
 |The search results do not change even after changing the column settings|The process of recreating the index has not been completed. Please check whether "gave up after 3 attempts" is output to the log, and execute "php artisan exment:meili-index".|
@@ -683,7 +684,7 @@ C:\nssm\nssm.exe restart ExmentMeiliWorker
 |There is a difference in the data after an import or a bulk deletion, or a table whose "Search Enabled" was changed to NO is still displayed in the search results|Documents are missing from, or remain in, the index. Please execute "php artisan exment:meili-reconcile" without specifying "--table".|
 |The automatic repair is not executed|The setting of the scheduler has not been performed, or "MEILISEARCH_REPAIR_ENABLED" is false.|
 |The Meilisearch service repeats starting and stopping (Linux)|"WorkingDirectory=/var/lib/meilisearch" is not described in the service configuration file.|
-|"Meilisearch index '(index name)' belongs to another Exment installation" is output by a command or to the log|The configured index is used by another Exment as its owner. This occurs when another Exment uses the same index name on the same Meilisearch server, or when "APP_KEY" in the ".env" has been changed. In this state, the "exment:meili-index" and "exment:meili-reconcile" commands result in an error, and data updates are not reflected in the index. Searches are performed using the database.<br />Change "Index name" in "System Setting (Detail Setting)" to a name not used by any other Exment and save it, then execute "php artisan exment:meili-index" and restart the queue worker. If the cause is a change of "APP_KEY", restoring the original "APP_KEY" value also solves it.|
+|"Meilisearch index '(index name)' belongs to another Exment installation" is output by a command or to the log|The configured index is used by another Exment as its owner. This occurs when another Exment uses the same index name on the same Meilisearch server, or when "APP_KEY" in the ".env" has been changed. In this state, the "exment:meili-index" and "exment:meili-reconcile" commands result in an error, and data updates are not reflected in the index. Searches are performed using the database.<br />Change "Index name" on the "Full-text Search Settings" screen to a name not used by any other Exment and save it, then execute "php artisan exment:meili-index" and restart the queue worker. If the cause is a change of "APP_KEY", restoring the original "APP_KEY" value also solves it.|
 
 - For Linux, you can check the error contents of Meilisearch with the following command.
 

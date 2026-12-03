@@ -196,7 +196,7 @@ EXMENT_FILTER_SEARCH_FULL=true
 
 #### About the settings of the full-text search engine (Meilisearch)
 The following setting values beginning with "MEILISEARCH_" are the settings for using the full-text search engine "Meilisearch". Please check [here](/additional_meilisearch) for details.
-<span class="red">※Among these, we recommend setting "MEILISEARCH_HOST", "MEILISEARCH_KEY", "MEILISEARCH_INDEX", "MEILISEARCH_GLOBAL_SEARCH", "MEILISEARCH_REALTIME_SYNC", "MEILISEARCH_BATCH_SIZE", "MEILISEARCH_REPAIR_ENABLED", "MEILISEARCH_REPAIR_AT" and "MEILISEARCH_FILTER_MODE" from the menu "Admin Setting > System Setting (Detail Setting)". Once that screen is saved, the values on the screen take priority over the ".env" for these items, and changes in the ".env" are no longer reflected. For the points to note when setting them in the ".env", please check [here](/additional_meilisearch?id=setting-the-items-of-the-screen-in-the-env).</span>
+<span class="red">※Among these, we recommend setting "MEILISEARCH_HOST", "MEILISEARCH_KEY", "MEILISEARCH_INDEX", "MEILISEARCH_GLOBAL_SEARCH", "MEILISEARCH_REALTIME_SYNC", "MEILISEARCH_BATCH_SIZE", "MEILISEARCH_REPAIR_ENABLED", "MEILISEARCH_REPAIR_AT" and "MEILISEARCH_FILTER_MODE" from the menu "Settings: System > Full-text Search Settings" (in v7.2 and earlier, "Admin Setting > System Setting (Detail Setting)"). Once that screen is saved, the values on the screen take priority over the ".env" for these items, and changes in the ".env" are no longer reflected. For the points to note when setting them in the ".env", please check [here](/additional_meilisearch?id=setting-the-items-of-the-screen-in-the-env).</span>
 ※The setting values other than the above can be set only in the ".env".
 
 
