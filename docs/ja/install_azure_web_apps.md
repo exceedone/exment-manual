@@ -1,14 +1,14 @@
 # (上級者向け、ベータ版)Azure Web Appsによる環境構築
 <span class="red bold">※このページは、Exment v7.0.0より前のバージョン(Laravel6、PHP7.4)を前提とした古い手順です。Exment v7.0.0(PHP8.2以上、Laravel12)では、このままの手順ではインストールできません。インストール手順は[手動インストール](/ja/quickstart_manual)をご確認ください。</span>  
-本ページでは、Azure Web AppsでExmentを構築する手順を記載します。  
-Azure Web AppsならびにMySQLを作成し、実行するための手順です。
+このページでは、Azure Web Apps で Exment を構築する手順を説明します。  
+Azure Web Apps と MySQL を作成し、Exment を実行するまでの手順です。
 
 ## 注意点
 
-- ご利用の環境やバージョンなどにより、本手順では正常に設定できない場合がございます。ご了承ください。
+- お使いの環境やバージョンによっては、この手順どおりに設定できない場合があります。ご了承ください。
 
-- 本手順では、ExmentをAzure Web Appsで動作させるための手順のみの記載となります。  
-Azure Web Appsの一般的なIT系のナレッジについては記載致しておりません。ご了承ください。  
+- このページでは、Exment を Azure Web Apps で動作させるための手順のみを説明しています。  
+Azure Web Apps に関する一般的な IT の知識については説明していません。ご了承ください。  
 
 ## 手順
 
@@ -23,9 +23,9 @@ Azure Web Appsの一般的なIT系のナレッジについては記載致して�
 (要画像)
 
 
-- 左メニューより、「拡張機能」→「Composer」を選択し、composerをインストールします。
+- 左メニューで「拡張機能」→「Composer」を選択し、Composer をインストールします。
 
-- 左メニューより、「高度なツール」を選択し、「移動」を選択します。
+- 左メニューで「高度なツール」を選択し、「移動」を選択します。
 
 - KuduのGUIで、以下のパスに移動します。
 D:\home\site
@@ -73,11 +73,11 @@ VPCを、以下の設定で作成します。
 - 先ほど作成したVPCに、ルートテーブルが自動作成されています。  
 Nameを編集することができます。(例 : exment-rt)
 
-- そのルートテーブルを選択し、ページ下部タブの「ルート」より、以下を追加します。
+- そのルートテーブルを選択し、ページ下部の「ルート」タブで以下を追加します。
     - 送信先 : 0.0.0.0/0
     - ターゲット : Internet Gateway(上記で作成したインターネットゲートウェイ)
 
-- ページ下部タブの「サブネットの関連付け」より、パブリックサブネットA、パブリックサブネットBを追加します。
+- ページ下部の「サブネットの関連付け」タブで、パブリックサブネットAとパブリックサブネットBを追加します。
 
 
 ### セキュリティグループ
@@ -134,28 +134,28 @@ Nameを編集することができます。(例 : exment-rt)
 
 
 ### AWS S3
-- AWS S3のバケット作成、IAM作成を行います。  
+- AWS S3 のバケットと IAM を作成します。  
 ※参考：[超簡単！LaravelでS3を利用する手順](https://qiita.com/tiwu_official/items/ecb115a92ebfebf6a92f)  
-上記URLの「S3用のIAMを作成」「Bucketの作成」を実施してください  
-※バケットは、「添付ファイル用」「バックアップファイル用」「プラグイン用」「テンプレート用」の4種類作成してくだい
+上記 URL の「S3用のIAMを作成」「Bucketの作成」を実施してください  
+※バケットは、「添付ファイル用」「バックアップファイル用」「プラグイン用」「テンプレート用」の 4 種類を作成してください
 
 
 ### MySQL
-> このマニュアルでは、Amazon RDSを使用したMySQLの作成設定を記載していますが、インスタンスを個別に作成し、MySQLをインストールし、各Webサーバーからアクセスする方法でも構築できます。
+> このマニュアルでは、Amazon RDS を使用して MySQL を作成する設定を記載しています。インスタンスを個別に作成して MySQL をインストールし、各 Web サーバーからアクセスする方法でも構築できます。
 
 - エンジン : MySQL
 - バージョン : 5.7.26
 - インスタンス識別子 : 任意 (例 : exment-db)
 - DB インスタンスクラス : 任意 (例 : db.t2.micro)
-- ユーザー名、パスワード : 各自に設定
-- Virtual Private Cloud : 先ほど作成したVP
+- ユーザー名、パスワード : 任意に設定
+- Virtual Private Cloud : 先ほど作成したVPC
 - 追加の接続設定
     - VPC セキュリティグループ : セキュリティグループ-MySQL
     - アベイラビリティーゾーン : 指定なし
 
 
 ### Redis
-> このマニュアルでは、ElastiCacheを使用したRedisの作成設定を記載していますが、インスタンスを個別に作成し、Redisをインストールし、各Webサーバーからアクセスする方法でも構築できます。
+> このマニュアルでは、ElastiCache を使用して Redis を作成する設定を記載しています。インスタンスを個別に作成して Redis をインストールし、各 Web サーバーからアクセスする方法でも構築できます。
 
 - クラスターエンジン : Redis
 - 名前 : 任意 (例 : exment-redis)
@@ -170,7 +170,7 @@ Nameを編集することができます。(例 : exment-rt)
 
 
 ### EC2
-EC2インスタンスを2種類作成します。(踏み台サーバー、Webサーバー1台。2台目のWebサーバーは、後ほど複製します)
+EC2 インスタンスを 2 種類作成します（踏み台サーバーと Web サーバー 1 台。2 台目の Web サーバーは後で複製します）。
 
 #### 踏み台サーバー
 - AMI : Amazon Linux 2 AMI x86
@@ -198,7 +198,7 @@ EC2インスタンスを2種類作成します。(踏み台サーバー、Webサ
 #### Webサーバー-Aへ接続
 - SSHで、**踏み台サーバー**に接続します。
 
-- EC2インスタンスに接続を行うために必要なkey(ここでは「exment_key.pem」とします)を、踏み台サーバーに転送します。
+- EC2 インスタンスへの接続に必要なキー（ここでは「exment_key.pem」とします）を、踏み台サーバーに転送します。
 
 - 以下のコマンドを実行し、SSHキーの権限を変更します。
 
@@ -206,7 +206,7 @@ EC2インスタンスを2種類作成します。(踏み台サーバー、Webサ
 chmod 700 exment_key.pem
 ~~~
 
-- 以下のコマンドを実行し、WebサーバーAへSSH接続を実施します。
+- 以下のコマンドを実行し、Web サーバー A に SSH で接続します。
 
 ~~~
 ssh -i ~/exment_key.pem ec2-user@(WebサーバーAのプライベートIPアドレス)
@@ -214,7 +214,7 @@ ssh -i ~/exment_key.pem ec2-user@(WebサーバーAのプライベートIPアド�
 
 #### Webサーバー設定
 
-- 以下のコマンドを実行し、パッケージ更新、必要ソフトウェアのインストールなどを行います。
+- 以下のコマンドを実行し、パッケージの更新や必要なソフトウェアのインストールを行います。
 
 ~~~
 sudo yum -y update
@@ -223,14 +223,14 @@ sudo yum install -y httpd mysql
 sudo yum -y install php-pecl-zip.x86_64 php-xml.x86_64 php-mbstring.x86_64 php-gd.x86_64
 ~~~
 
-- 以下のコマンドを実行し、Apacheを起動、自動起動設定します。
+- 以下のコマンドを実行し、Apache を起動して自動起動を設定します。
 
 ~~~
 sudo systemctl start httpd
 sudo systemctl enable httpd
 ~~~
 
-- swap領域を作成します。
+- スワップ領域を作成します。
 
 ~~~
 sudo dd if=/dev/zero of=/swapfile bs=1M count=1024
@@ -239,13 +239,13 @@ sudo mkswap /swapfile
 sudo swapon /swapfile
 ~~~
 
-- php7.4へのパスを通します。コマンドで、php7.4を実行できるようになります。
+- php7.4 へのパスを通します。これで、php コマンドで php7.4 を実行できるようになります。
 
 ~~~
 sudo ln -s /usr/bin/php74 /usr/bin/php
 ~~~
 
-- composerをインストールします。
+- Composer をインストールします。
 ~~~
 cd ~
 php -r "copy('https://getcomposer.org/installer', 'composer-setup.php');"
@@ -254,7 +254,7 @@ php -r "unlink('composer-setup.php');"
 sudo mv composer.phar /usr/local/bin/composer
 ~~~
 
-- httpd.confを修正します。
+- httpd.conf を修正します。
 
 ~~~
 sudo vi /etc/httpd/conf/httpd.conf
@@ -271,12 +271,12 @@ sudo vi /etc/httpd/conf/httpd.conf
 </VirtualHost>
 ~~~
 
-- apacheを再起動します。
+- Apache を再起動します。
 ~~~
 sudo systemctl restart httpd
 ~~~
 
-- Exmentをサーバーに配置します。最新のExmentファイルをダウンロードし、展開します。  
+- Exment をサーバーに配置します。最新の Exment ファイルをダウンロードして展開します。  
 ~~~
 cd /var/www
 sudo wget https://exment.net/downloads/ja/exment.zip
@@ -285,7 +285,7 @@ sudo rm exment.zip -f
 cd exment
 ~~~
 
-- ファイルの許可設定を行います。以下のコマンドを実行します。
+- ファイルのアクセス権を設定します。以下のコマンドを実行します。
 
 ~~~
 sudo usermod -a -G apache ec2-user
@@ -294,7 +294,7 @@ find /var/www -type f -exec sudo chmod 0664 {} \;
 sudo chown -R ec2-user:apache /var/www/exment
 ~~~
 
-- MySQL接続し、データベースを作成します。
+- MySQL に接続し、データベースを作成します。
 
 ~~~
 mysql -u (MySQLのユーザー名) -p(パスワード名) -h (ホスト名)
@@ -302,7 +302,7 @@ mysql -u (MySQLのユーザー名) -p(パスワード名) -h (ホスト名)
 create database exment;
 ~~~
 
-- Redis接続と、AWS S3接続を行うために、以下のコマンドを実行します。
+- Redis と AWS S3 に接続するために、以下のコマンドを実行します。
 
 ~~~
 cd /var/www/exment
@@ -310,7 +310,7 @@ composer require league/flysystem-aws-s3-v3 ~3.0
 composer require predis/predis
 ~~~
 
-- .envファイルを編集します。
+- .env ファイルを編集します。
 
 ~~~
 
@@ -340,10 +340,10 @@ AWS_BUCKET_PLUGIN=(プラグインで使用するAWS S3のバケット)
 ADMIN_HTTPS=true
 ~~~
 
-- 手元のPCのブラウザで、作成したWebサーバーのIPアドレスを入力し、Exmentの初期インストールを完了させます。
+- 手元の PC のブラウザーで、作成した Web サーバーの IP アドレスにアクセスし、Exment の初期インストールを完了させます。
 
 #### Webサーバー 設定変更時
-- Exmentアップデート後や、PHPファイルを更新した場合、設定値を変更した場合は、以下のコマンドを実行してください。
+- Exment のアップデート後、PHP ファイルを更新した場合、設定値を変更した場合は、以下のコマンドを実行してください。
 
 ~~~
 sudo systemctl restart php-fpm
@@ -352,17 +352,17 @@ sudo systemctl restart php-fpm
 
 #### WebサーバーのAMI設定
 
-今後のWebサーバー冗長化などのために、WebサーバーのAMIを作成します。
+今後の Web サーバーの冗長化などに備えて、Web サーバーの AMI を作成します。
 
-- AWS ConsoleのEC2メニューにて、「アクション」→「イメージ」→「イメージの作成」をクリックします。
+- AWS Console の EC2 メニューで、「アクション」→「イメージ」→「イメージの作成」をクリックします。
 
-- イメージ名など(例 : exment-ami)を入力し、イメージを作成します。
+- イメージ名など（例 : exment-ami）を入力し、イメージを作成します。
 
-- 数分後、左メニューの「AMI」より、先ほど設定したイメージが作成されています。
+- 数分後、左メニューの「AMI」に、先ほど設定したイメージが作成されます。
 
 
 #### AMIより、WebサーバーB作成
-- 左メニューの「AMI」より、上記で作成したイメージを選択し、「起動」ボタンをクリックします。
+- 左メニューの「AMI」で、上記で作成したイメージを選択し、「起動」ボタンをクリックします。
 
 以下の設定で、Webサーバーを作成します。
   - インスタンスサイズ : 任意 (例 : t2.micro)
@@ -382,6 +382,6 @@ sudo systemctl restart php-fpm
 - アベイラビリティーゾーン : すべて選択
 - セキュリティグループ : セキュリティグループ-Web
 - ターゲットグループ : 任意 (例 : exment-alb-tg)
-- ターゲットグループインスタンス : 作成したWebサーバー2種類を選択肢、「登録済」に追加
+- ターゲットグループインスタンス : 作成した Web サーバー 2 台を選択し、「登録済」に追加
 
-設定完了後、ロードバランサーのDNS経由で、Webサーバーにアクセスできるようになります。
+設定が完了すると、ロードバランサーの DNS 経由で Web サーバーにアクセスできるようになります。
