@@ -318,7 +318,7 @@ v3.2.0以降でアップロードしたプラグインでは、既定ではNOに
 
 
 ## よくある問題
-| こまったこと | 見るところ |
+| 症状 | 確認すること |
 | --- | --- |
 | アップロードの画面が出ない・アップロードできない | `.env` に `EXMENT_PLUGIN_UPLOAD_ENABLED=false` が書かれていないか |
 | アップロードでエラーになる | config.json の `plugin_name`・`plugin_view_name`・`uuid` と、Plugin.php の namespace（[はじめてのプラグイン](/ja/plugin_first#_3-アップロードする)） |
