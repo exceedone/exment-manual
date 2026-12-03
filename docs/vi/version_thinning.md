@@ -21,6 +21,8 @@ Mở "Cài đặt: Hệ thống" → "Tỉa bớt phiên bản" (URL là `/admin
 ### Chính sách
 Chính sách của toàn trang.
 
+![Màn hình tỉa bớt (chính sách)](../ja/img/version_thinning/top.png)
+
 | Mục | Mô tả |
 |---|---|
 | Cách tỉa | Chọn một trong ba cách bên dưới |
@@ -44,6 +46,8 @@ Khi lưu một chính sách sẽ xóa nhiều phiên bản hơn hiện tại, m�
 ### Chính sách của từng bảng
 Mỗi bảng có thể có chính sách riêng thay cho chính sách của toàn trang. Ví dụ: bảng hợp đồng giữ lại tất cả phiên bản cũ.
 
+![Chính sách của từng bảng](../ja/img/version_thinning/tables.png)
+
 | Lựa chọn | Hoạt động |
 |---|---|
 | Giống toàn trang | Theo chính sách ở trên |
@@ -57,6 +61,8 @@ Khi lưu nhiều bảng cùng lúc, nếu có dù chỉ một phiên bản hiệ
 ### Thử (chạy thử)
 Nút "Thử" cho xem trước chính sách hiện tại sẽ xóa bao nhiêu phiên bản của bao nhiêu tệp, bao nhiêu dung lượng (và mất mấy đêm). Không có gì thay đổi. Tệp đính kèm và máy chủ tệp được tính riêng.
 
+![Thử](../ja/img/version_thinning/preview.png)
+
 Nút "Chạy ngay" chạy công việc của đêm một lần ngay bây giờ.
 
 ### Thùng rác
@@ -68,18 +74,26 @@ Các phiên bản cũ đang dùng bao nhiêu dung lượng. Được tính mỗi
 - Kích thước theo bảng, theo không gian làm việc, theo người tạo (lớn trước)
 - Bản ghi theo tháng (số và kích thước đã chuyển vào thùng rác, đã xóa hẳn, đã khôi phục)
 
+![Dung lượng](../ja/img/version_thinning/storage.png)
+
 Kích thước của các phiên bản cũ tạo trước v7.3.3 được đọc dần mỗi đêm. Cho đến khi xong, số "phiên bản chưa đọc kích thước" sẽ được hiện.
 
 ### Nhật ký
 Nhật ký của các đêm, và của việc chạy và khôi phục bằng tay (khi nào, bao nhiêu bản, bao nhiêu dung lượng, ai). Cột "Theo chính sách nào" cho biết các phiên bản bị xóa theo chính sách nào (toàn trang, tên bảng, thư mục) và số lượng.
+
+![Nhật ký](../ja/img/version_thinning/log.png)
 
 ## Dấu "giữ lại"
 Hãy đánh dấu "giữ lại" cho phiên bản quan trọng hoặc phiên bản phải giữ theo luật. Phiên bản có dấu này không bị xóa bởi bất kỳ chính sách nào.
 - **Tệp đính kèm**: trên màn hình dữ liệu, bấm "Phiên bản n" của tệp đính kèm để mở danh sách phiên bản cũ, rồi bấm "Giữ lại". Người có quyền xóa dữ liệu đó có thể đánh dấu.
 - **Máy chủ tệp**: trong danh sách "Phiên bản" của tệp, bấm nút ghim. Người có quyền quản lý tệp đó có thể đánh dấu.
 
+![Phiên bản cũ của tệp đính kèm và "giữ lại"](../ja/img/version_thinning/attachment_versions.png)
+
 ## Chính sách của thư mục trong máy chủ tệp
 Trong máy chủ tệp, mỗi thư mục có thể có chính sách riêng. Trong "Quy tắc" của thư mục, chọn "Phiên bản cũ của các tệp trong thư mục này" rồi lưu (các lựa chọn giống như của bảng).
+
+![Chính sách của thư mục](../ja/img/version_thinning/folder_policy.png)
 
 Chỉ quản trị viên hệ thống đặt được (giống giữ pháp lý và thời hạn lưu giữ, vì nó xóa phiên bản tệp của mọi người trong các thư mục bên dưới). Quản trị viên của không gian làm việc chỉ xem được. Mỗi lần thay đổi được ghi vào nhật ký kiểm toán của máy chủ tệp với loại "cài đặt", kèm chính sách trước và sau.
 

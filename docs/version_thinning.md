@@ -21,6 +21,8 @@ Open "Settings: System" → "Thinning of versions" (the URL is `/admin/version_t
 ### Policy
 The policy of the whole site.
 
+![The page of the thinning (policy)](ja/img/version_thinning/top.png)
+
 | Item | Description |
 |---|---|
 | Mode | One of the three below |
@@ -44,6 +46,8 @@ When you save a policy that removes more versions than now, it first shows how m
 ### Policies of the tables
 A table can have its own policy over the one of the site. For example, the table of contracts keeps all its older versions.
 
+![Policies of the tables](ja/img/version_thinning/tables.png)
+
 | Choice | Behavior |
 |---|---|
 | As the site | Follows the policy above |
@@ -57,6 +61,8 @@ When several tables are saved at once, the check comes up whenever a version tha
 ### Try (dry run)
 "Try" shows first how many versions of how many files, and how much storage, the policy of now would remove (and how many nights it takes). Nothing changes. Attachments and the file server are counted apart.
 
+![Try](ja/img/version_thinning/preview.png)
+
 "Run now" runs the night's work once, now.
 
 ### Trash
@@ -68,18 +74,26 @@ How much storage the older versions use. It is counted every night, and also by 
 - The size by table, by workspace and by creator (largest first)
 - A record by month (versions moved to the trash and their size, deleted for good, put back)
 
+![Storage](ja/img/version_thinning/storage.png)
+
 The sizes of older versions made before v7.3.3 are read a little every night. Until that ends, the number of "versions whose size is not read yet" is shown.
 
 ### Record
 The record of the nights, and of the runs and the putting back done by hand (when, how many, how much, who). The column "By whose policy" shows by which policy the versions were removed (the site, the name of a table, folders) and how many.
+
+![Record](ja/img/version_thinning/log.png)
 
 ## The mark "keep"
 Mark "keep" an important version, or one the law tells you to keep. A marked version is never removed by any policy.
 - **Attachments**: on the page of the data, click "Version n" of the attachment to open the list of older versions, and click "Keep". Those who may delete the data can mark it.
 - **File server**: in the list of "Versions" of the file, click the pin button. Those who may manage the file can mark it.
 
+![Older versions of an attachment and "keep"](ja/img/version_thinning/attachment_versions.png)
+
 ## Policies of the folders of the file server
 In the file server, a folder can have its own policy. In the "Rules" of the folder, choose "Older versions of the files in this folder" and save (the choices are the same as for a table).
+
+![The policy of a folder](ja/img/version_thinning/folder_policy.png)
 
 Only the system administrators set it (as the legal hold and the retention: it removes the versions of the files of everyone in the folders below). The managers of the workspace see it read only. Each change is in the audit log of the file server as "settings", with the policy before and after.
 
