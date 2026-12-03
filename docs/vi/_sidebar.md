@@ -82,7 +82,7 @@
   * [Bố cục chứng từ](/vi/document_layout)
     * [Đơn vị phát hành](/vi/document_issuer)
   * [Sao lưu / Khôi phục](/vi/backup)
-  * [Tỉa bớt phiên bản](/vi/version_thinning)
+  * [Tinh giản phiên bản](/vi/version_thinning)
   * [Menu](/vi/menu)
   * [Dashboard](/vi/dashboard)
   * [Mẫu thông báo](/vi/mail)
