@@ -66,7 +66,7 @@ ADMIN_TRUST_PROXY_HEADERS=HEADER_X_FORWARDED_AWS_ELB
     }
 ```
 
-- ※確かめるために、リクエストの値・ヘッダーの値を出したいときは、ルートフォルダの「.env」に次の行を足します。storage/logs/laravel.log に出ます。
+- ※確かめるために、リクエストの値・ヘッダーの値を出したいときは、ルートフォルダーの「.env」に次の行を足します。storage/logs/laravel.log に出ます。
 
 ```
 EXMENT_DEBUG_MODE_REQUEST=1

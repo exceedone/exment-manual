@@ -37,9 +37,9 @@ Exment では、エンドポイント（URL の入り口）を変えることで
 
 ## ページ作成
 利用者向けサイトは、基本的に、ふつうの Laravel のシステム開発と同じ構成・手順で作ります。  
-下の画像は、Laravel のルートフォルダの構成です。このうち、主に次のフォルダに、phpファイルを作っていきます。
+下の画像は、Laravel のルートフォルダーの構成です。このうち、主に次のフォルダーに、phpファイルを作っていきます。
 
-| フォルダ | 置くもの |
+| フォルダー | 置くもの |
 |---|---|
 | app/Http/Controllers | コントローラー |
 | routes | エンドポイント情報 |
@@ -77,7 +77,7 @@ Route::get('/', [\App\Http\Controllers\IndexController::class, 'index']);
 ~~~
 
 #### Controller：コントローラー
-app/Http/Controllers フォルダに、IndexController.php を作り、次のように書きます。
+app/Http/Controllers フォルダーに、IndexController.php を作り、次のように書きます。
 
 - CustomTable：Exmentの「カスタムテーブル」に当たる Model です。
 - CustomTable::getEloquent('information')->getValueModel()：Exmentのテーブルのデータ用の Model です。ユーザーが入力した各データを表します。

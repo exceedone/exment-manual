@@ -42,9 +42,9 @@ Exmentの開発・運用会社である株式会社カジトリは、Docurainの
 ![Docurain](img/docurain/docurain_setting4.png)  
 
 
-5. 解凍したフォルダ内の「documents」フォルダ内に、帳票の元となるExcelファイルを配置します。
+5. 解凍したフォルダー内の「documents」フォルダー内に、帳票の元となるExcelファイルを配置します。
 複数の帳票をDocurainで作成する場合、複数のExcelファイルをdocumentsに配置してください。
-※フォルダパスは、「(プロジェクトルートフォルダ)/storage/app/plugins/Docurain/documents」になります。
+※フォルダーパスは、「(プロジェクトルートフォルダー)/storage/app/plugins/Docurain/documents」になります。
 ※帳票の作成方法は、以下の「テンプレートExcelファイル作成」をご確認ください。
 
 ![Docurain](img/docurain/docurain_setting5.png)  
