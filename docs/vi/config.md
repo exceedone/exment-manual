@@ -196,7 +196,7 @@ EXMENT_FILTER_SEARCH_FULL=true
 
 #### Về thiết lập của công cụ tìm kiếm toàn văn (Meilisearch)
 Các giá trị thiết lập bắt đầu bằng "MEILISEARCH_" dưới đây là thiết lập khi dùng công cụ tìm kiếm toàn văn "Meilisearch". Chi tiết vui lòng xem [tại đây](/vi/additional_meilisearch).
-<span class="red">※Trong số này, khuyến nghị thiết lập "MEILISEARCH_HOST", "MEILISEARCH_KEY", "MEILISEARCH_INDEX", "MEILISEARCH_GLOBAL_SEARCH", "MEILISEARCH_REALTIME_SYNC", "MEILISEARCH_BATCH_SIZE", "MEILISEARCH_REPAIR_ENABLED", "MEILISEARCH_REPAIR_AT", "MEILISEARCH_FILTER_MODE" từ menu "Cài đặt quản trị > Cài đặt hệ thống (cài đặt chi tiết)". Sau khi lưu màn hình này, với các mục đó giá trị trên màn hình được ưu tiên hơn ".env", và thay đổi trong ".env" không còn được áp dụng. Lưu ý khi thiết lập bằng ".env", vui lòng xem [tại đây](/vi/additional_meilisearch?id=thiết-lập-các-mục-của-màn-hình-bằng-env).</span>
+<span class="red">※Trong số này, khuyến nghị thiết lập "MEILISEARCH_HOST", "MEILISEARCH_KEY", "MEILISEARCH_INDEX", "MEILISEARCH_GLOBAL_SEARCH", "MEILISEARCH_REALTIME_SYNC", "MEILISEARCH_BATCH_SIZE", "MEILISEARCH_REPAIR_ENABLED", "MEILISEARCH_REPAIR_AT", "MEILISEARCH_FILTER_MODE" từ menu "Cài đặt: Hệ thống > Cài đặt tìm kiếm toàn văn" (ở v7.2 trở về trước là "Cài đặt quản trị > Cài đặt hệ thống (cài đặt chi tiết)"). Sau khi lưu màn hình này, với các mục đó giá trị trên màn hình được ưu tiên hơn ".env", và thay đổi trong ".env" không còn được áp dụng. Lưu ý khi thiết lập bằng ".env", vui lòng xem [tại đây](/vi/additional_meilisearch?id=thiết-lập-các-mục-của-màn-hình-bằng-env).</span>
 ※Các giá trị thiết lập khác ngoài những mục trên chỉ thiết lập được bằng ".env".
 
 
