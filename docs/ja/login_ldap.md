@@ -35,32 +35,26 @@ composer require directorytree/ldaprecord
 ※Exment v7.0.0以降で使用するライブラリです。Exment v6.x以前をご利用の場合は、代わりに「composer require adldap2/adldap2-laravel」を実行してください。  
 
 
-### Linux(CentOS)の場合
+### Linuxの場合
 
 > パッケージの追加が必要なため、レンタルサーバーなどでは導入できない場合があります。
 
-1. 次のコマンドを実行して、パッケージをインストールします。  
-※先に、[Linuxによる環境構築](/ja/install_linux)などで行っている、epel の更新と rpm のインストールを済ませてください。
+1. 次のコマンドを実行して、PHP の LDAP 拡張をインストールします。パッケージ名は、OS と PHP のバージョンに合わせてください。
 
 ```
-sudo dnf install php-ldap
+# Amazon Linux 2023（PHP 8.3 の場合）
+sudo dnf install php8.3-ldap
+# Ubuntu（PHP 8.3 の場合）
+sudo apt install php8.3-ldap
 ```
 
-2. php.ini ファイルを開きます。  
-※php.ini ファイルの場所は、サーバーの環境によって異なります。
+2. パッケージでインストールした場合、LDAP 拡張を読み込む設定ファイル（Amazon Linux 2023 は `/etc/php.d/20-ldap.ini`、Ubuntu は `ldap.ini`）も追加されるため、php.ini の変更は不要です。`php -m` に「ldap」が表示されることを確認してください。
 
-3. 次の記述を追加します。
-
-```
-extension=ldap.so
-```
-
-
-4. 次のコマンドを実行します。
+3. 次のコマンドを実行します（Web サーバーの再起動は、環境に合わせてください。例：php-fpm と Apache の場合）。
 
 ```
 composer require directorytree/ldaprecord
-sudo service httpd restart
+sudo systemctl restart php-fpm httpd
 ```
 ※Exment v7.0.0以降で使用するライブラリです。Exment v6.x以前をご利用の場合は、代わりに「composer require adldap2/adldap2-laravel」を実行してください。  
 
@@ -136,9 +130,7 @@ YES の場合、Exment のユーザーを新規作成するときに、役割グ
 YES の場合、再度ログインしたときに、ユーザー名などのユーザー情報を更新します。
 
 
-- データを 1 回以上保存すると、「有効化する」ボタンと「ログインテスト」ボタンが表示されます。
-
-- 有効フラグを YES にすると、ログイン画面に SSO 認証用のボタンが表示されます。  
+- 「有効化する」ボタンで有効にすると、ログイン画面に SSO 認証用のボタンが表示されます（「有効化とログインテスト」を参照）。  
 
 (Active Directory の場合)
 
