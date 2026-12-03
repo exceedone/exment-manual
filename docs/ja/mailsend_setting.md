@@ -143,7 +143,7 @@ Set-CASMailbox -Identity "<送るメールボックス>" -SmtpClientAuthenticati
 ![システム設定画面](img/system_setting/system_setting_mail_testmail.png)
 
 ### コマンドから実行
-プロジェクトのルートフォルダで、次のコマンドを実行してください。
+プロジェクトのルートフォルダーで、次のコマンドを実行してください。
 
 ~~~
 php artisan exment:notifytest --to=(メール送信先)

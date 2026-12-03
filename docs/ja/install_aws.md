@@ -327,7 +327,7 @@ cd exment
 sudo chmod 0775 /var/www/exment
 sudo chown -R ec2-user:apache /var/www/exment
 
-# 以下のコマンドを実行し、フォルダの権限を付与する。1もしくは2を実施する
+# 以下のコマンドを実行し、フォルダーの権限を付与する。1もしくは2を実施する
 # 1. かんたんインストールの場合
 sudo php artisan exment:setup-dir --easy=1
 # 2. 手動インストールの場合

@@ -230,7 +230,7 @@ composer require socialiteproviders/microsoft-graph
 ### (任意)アバター取得のための開発
 ※この独自プロバイダの作成は、アバターを取得するための任意の手順です。アバターを取得しない場合は、作成する必要はありません。
 
-- アバターを取得するために、既存のプロバイダを継承したクラスを 2 つ、フォルダ「app/Socialite」に作成します。※フォルダ「app/Socialite」がない場合は、作成してください。  
+- アバターを取得するために、既存のプロバイダを継承したクラスを 2 つ、フォルダー「app/Socialite」に作成します。※フォルダー「app/Socialite」がない場合は、作成してください。  
 1 つ目は、MicrosoftGraphProvider.php です。インタフェース ProviderAvatar を implements し、getAvatar を実装します。  
 getAvatar メソッドには、アバターを取得するための API の処理を記述してください。取得に使用する URL やエンドポイントは、各 OAuth プロバイダでご確認ください。  
 以下は、Microsoft Graph の例です。

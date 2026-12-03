@@ -64,7 +64,7 @@ Exment v7.2.2以降では、スクリプトを 1 回実行するだけで、下�
 |AWS・Azure・レンタルサーバー|下の「AWS・レンタルサーバーの場合」|
 
 ### Linuxの場合
-systemdを使用するサーバー(Ubuntu・Debian・RHEL・Amazon Linuxなど。AWSのEC2も含みます)で、Exmentのフォルダに移動し、以下のコマンドを実行します。
+systemdを使用するサーバー(Ubuntu・Debian・RHEL・Amazon Linuxなど。AWSのEC2も含みます)で、Exmentのフォルダーに移動し、以下のコマンドを実行します。
 
 ```
 cd /var/www/exment
@@ -82,15 +82,15 @@ sudo sh vendor/exceedone/exment/resources/meilisearch/install-meilisearch.sh
 
 |オプション|内容|
 |---|---|
-|--exment-dir=フォルダ|Exmentのフォルダです。既定値は、現在のフォルダです。|
-|--user=ユーザー|WebサーバーがPHPを実行するユーザーです(www-data・apache・nginxなど)。既定値は、「storage」フォルダの所有者です。|
+|--exment-dir=フォルダー|Exmentのフォルダーです。既定値は、現在のフォルダーです。|
+|--user=ユーザー|WebサーバーがPHPを実行するユーザーです(www-data・apache・nginxなど)。既定値は、「storage」フォルダーの所有者です。|
 |--php=パス|phpコマンドのパスです。Webサーバーと同じバージョンのphpを指定してください(例: --php=/usr/bin/php8.3)。既定値は、PATHにあるphpです。|
 |--version=バージョン|Meilisearchのバージョンです。既定値は「v1.10.3」です。|
 |--index=名前|インデックス名です。既定値は「exment_global」です。|
 |--no-cron|スケジューラをcrontabに追加しません。すでに別の方法でスケジューラを実行している場合に指定します。|
 
 ### Windowsの場合
-PowerShellを「管理者として実行」で開き、Exmentのフォルダで以下のコマンドを実行します。
+PowerShellを「管理者として実行」で開き、Exmentのフォルダーで以下のコマンドを実行します。
 ※「C:\php\php.exe」は、IISで使用しているphpのパスに変更してください。
 
 ```
@@ -106,12 +106,12 @@ powershell -ExecutionPolicy Bypass -File vendor\exceedone\exment\resources\meili
 1. タスクスケジューラへの、タスク「ExmentScheduler」(1分ごとにphp artisan schedule:run)の登録
 
 > NSSMは、「-Nssm」でパスを指定するか、PATHもしくは「C:\nssm\nssm.exe」に配置してください。どちらもない場合、wingetがあれば自動でインストールします。
-> そのほかのオプション: 「-ExmentDir」(Exmentのフォルダ)、「-Version」(Meilisearchのバージョン)、「-InstallDir」(Meilisearchのフォルダ)、「-Index」(インデックス名)、「-NoScheduler」(タスクを登録しない)、「-NoDefenderExclusion」(Windows Defenderの設定を変えない)
+> そのほかのオプション: 「-ExmentDir」(Exmentのフォルダー)、「-Version」(Meilisearchのバージョン)、「-InstallDir」(Meilisearchのフォルダー)、「-Index」(インデックス名)、「-NoScheduler」(タスクを登録しない)、「-NoDefenderExclusion」(Windows Defenderの設定を変えない)
 
 ### Dockerの場合
 [docker-exment](https://github.com/exceedone/docker-exment)をお使いの場合は、「docker-compose.meilisearch.yml」を追加するだけで、Meilisearch・キューワーカ・スケジューラのコンテナが起動します。
 
-- docker-exmentのフォルダの「.env」に、16文字以上のマスターキーを記入します(例: 「openssl rand -hex 16」で生成した値)。
+- docker-exmentのフォルダーの「.env」に、16文字以上のマスターキーを記入します(例: 「openssl rand -hex 16」で生成した値)。
 
 ```
 EXMENT_DOCKER_MEILISEARCH_MASTER_KEY=(マスターキー)
@@ -125,7 +125,7 @@ docker compose -f docker-compose.yml -f docker-compose.mysql.yml -f docker-compo
 ```
 
 ### Exmentの設定だけを行う場合
-Meilisearchがすでに動いている場合(別のサーバーに用意した場合など)は、Exmentのフォルダで以下のコマンドを実行します。手で入れる場合の「[2. Exmentの設定](#_2-exmentの設定)」を、まとめて行います。
+Meilisearchがすでに動いている場合(別のサーバーに用意した場合など)は、Exmentのフォルダーで以下のコマンドを実行します。手で入れる場合の「[2. Exmentの設定](#_2-exmentの設定)」を、まとめて行います。
 
 ```
 php artisan exment:meili-setup --host=http://127.0.0.1:7700 --key-file=/etc/meilisearch.conf
@@ -155,7 +155,7 @@ php artisan exment:meili-setup --host=http://127.0.0.1:7700 --key-file=/etc/meil
 
 ### AWS・レンタルサーバーの場合
 - **AWS(EC2)・Azureの仮想マシンなど**: Linux・Windowsのサーバーと同じく、上のスクリプトを使用できます。セキュリティグループなどで、ポート7700を外部に公開しないでください。
-- **レンタルサーバー(Xserverなど)**: 常時実行するプログラムを動かせないため、Meilisearchをレンタルサーバーの中で動かすことはできません。Meilisearchは、常時実行できる別のサーバー(AWSのEC2など)に置き、Exmentのサーバーからのみ接続できるように設定します。そのうえで、Exmentのフォルダで「php artisan exment:meili-setup --host=(Meilisearchの接続先)」を実行してください。キューワーカは常時実行できないため、cronで1分ごとに実行します。詳細は[通知処理の遅延実行](/ja/additional_queue)をご確認ください。
+- **レンタルサーバー(Xserverなど)**: 常時実行するプログラムを動かせないため、Meilisearchをレンタルサーバーの中で動かすことはできません。Meilisearchは、常時実行できる別のサーバー(AWSのEC2など)に置き、Exmentのサーバーからのみ接続できるように設定します。そのうえで、Exmentのフォルダーで「php artisan exment:meili-setup --host=(Meilisearchの接続先)」を実行してください。キューワーカは常時実行できないため、cronで1分ごとに実行します。詳細は[通知処理の遅延実行](/ja/additional_queue)をご確認ください。
 
 
 ## 手で入れる場合
@@ -189,7 +189,7 @@ chmod +x /tmp/meilisearch && sudo mv /tmp/meilisearch /usr/local/bin/meilisearch
 meilisearch --version
 ```
 
-- 以下のコマンドを実行し、Meilisearch実行用のユーザーと、データ保存先のフォルダを作成します。
+- 以下のコマンドを実行し、Meilisearch実行用のユーザーと、データ保存先のフォルダーを作成します。
 
 ```
 sudo useradd -r -s /usr/sbin/nologin meilisearch
@@ -250,7 +250,7 @@ EOF
 ```
 
 > 「WorkingDirectory=/var/lib/meilisearch」の記載は必須です。  
-Meilisearchはカレントディレクトリに一時フォルダを作成するため、この記載がない場合、「Permission denied」が発生し、サービスの起動と停止を繰り返します。
+Meilisearchはカレントディレクトリに一時フォルダーを作成するため、この記載がない場合、「Permission denied」が発生し、サービスの起動と停止を繰り返します。
 
 - 以下のコマンドを実行し、サービスの自動起動を有効にしたうえで、Meilisearchを起動します。
 
@@ -270,7 +270,7 @@ NSSM(Non-Sucking Service Manager)と、タスクスケジューラを使用す�
 PowerShellを「管理者として実行」で開き、以下のコマンドを実行してください。  
 ※お使いの環境にあわせて、パスを変更してください。
 
-- 以下のコマンドを実行し、フォルダの作成と、Meilisearchのバイナリファイルのダウンロードを行います。
+- 以下のコマンドを実行し、フォルダーの作成と、Meilisearchのバイナリファイルのダウンロードを行います。
 
 ```
 New-Item -ItemType Directory -Force C:\meilisearch
@@ -294,7 +294,7 @@ $key
 
 > 「Get-Random -Count 32」は同じ値を重複して取得しないため、16種類しかない16進数の文字では、16文字のキーしか生成できません。使用しないでください。
 
-- [NSSM公式サイト](https://nssm.cc/download)より、NSSMをダウンロードし、「C:\nssm\」フォルダに「nssm.exe」を配置します。  
+- [NSSM公式サイト](https://nssm.cc/download)より、NSSMをダウンロードし、「C:\nssm\」フォルダーに「nssm.exe」を配置します。  
 ※「winget install nssm」コマンドでインストールすることもできます。
 
 - 以下のコマンドを実行し、MeilisearchをWindowsサービスとして登録します。
@@ -317,7 +317,7 @@ PowerShellを開きなおした場合、変数の内容が失われているた�
 Invoke-RestMethod http://127.0.0.1:7700/health
 ```
 
-- 以下のコマンドを実行し、インデックスの保存先フォルダを、Windows Defenderのスキャン対象から除外します。  
+- 以下のコマンドを実行し、インデックスの保存先フォルダーを、Windows Defenderのスキャン対象から除外します。  
 ※スキャン対象に含まれる場合、インデックスの作成・更新が遅くなる場合があります。
 
 ```
@@ -331,14 +331,14 @@ Meilisearchサーバーの準備ができましたら、Exment側の設定を行
 以下の手順は、Linux・Windowsで共通です。
 
 ### ライブラリのインストール
-- Exmentのフォルダで、以下のコマンドを実行します。
+- Exmentのフォルダーで、以下のコマンドを実行します。
 
 ```
 composer require meilisearch/meilisearch-php
 ```
 
 ### .envの設定
-- Exmentのフォルダより、「.env」ファイルを開き、以下の設定を記入します。  
+- Exmentのフォルダーより、「.env」ファイルを開き、以下の設定を記入します。  
 Meilisearchサーバーへの接続情報や主要な設定は、「.env」ではなく、後の手順でシステム設定画面から設定します。
 
 ```
@@ -362,7 +362,7 @@ php artisan queue:failed-table
 php artisan migrate
 ```
 
-> 「jobs」「failed_jobs」テーブルは、Laravelのプロジェクト作成時に含まれるマイグレーションで作成される場合があります。「database/migrations」フォルダを確認し、次のとおり実行してください。
+> 「jobs」「failed_jobs」テーブルは、Laravelのプロジェクト作成時に含まれるマイグレーションで作成される場合があります。「database/migrations」フォルダーを確認し、次のとおり実行してください。
 > - 「create_jobs_table」を含むファイルがある場合(Laravel 11以降で作成したプロジェクト): 両テーブルは標準のマイグレーションで作成されるため、「queue:table」「queue:failed-table」は実行せず、「php artisan migrate」のみ実行します。
 > - 「create_failed_jobs_table」を含むファイルのみがある場合: 「queue:table」と「php artisan migrate」を実行します。
 > - どちらもない場合: 上記3つのコマンドをすべて実行します。
@@ -427,7 +427,7 @@ php artisan exment:meili-health
 
 ### Linuxの場合
 - 以下のコマンドを実行します。  
-※「/var/www/exment」はExmentのインストール先フォルダ、「/usr/bin/php」はphpコマンドのパスです。お使いの環境にあわせて変更してください。
+※「/var/www/exment」はExmentのインストール先フォルダー、「/usr/bin/php」はphpコマンドのパスです。お使いの環境にあわせて変更してください。
 
 ```
 sudo tee /etc/systemd/system/exment-meili-worker.service > /dev/null << 'EOF'
@@ -463,7 +463,7 @@ systemctl status exment-meili-worker --no-pager
 
 ### Windowsの場合
 - 以下のコマンドを実行します。  
-※「C:\inetpub\exment」はExmentのインストール先フォルダ、「C:\php\php.exe」はphpコマンドのパスです。お使いの環境にあわせて変更してください。
+※「C:\inetpub\exment」はExmentのインストール先フォルダー、「C:\php\php.exe」はphpコマンドのパスです。お使いの環境にあわせて変更してください。
 
 ```
 C:\nssm\nssm.exe install ExmentMeiliWorker C:\php\php.exe

@@ -266,12 +266,12 @@ class Plugin extends PluginDashboardBase
 ※URLフルパスを取得したい場合、admin_url($this->getDashboardUri('エンドポイント名'))を使用してください。
 
 #### (任意)ビューについて
-ビューを分離する場合、bladeファイルはフォルダ「resources/views」以下に保存してください。  
+ビューを分離する場合、bladeファイルはフォルダー「resources/views」以下に保存してください。  
 
 #### (任意)css、js、それ以外の静的ファイルについて
-- cssファイルは、フォルダ「public/css」に配置してください。  
-- jsファイルは、フォルダ「public/js」に配置してください。  
-- それ以外のファイル(画像ファイルなど)は、フォルダ「public/assets」に配置してください。  
+- cssファイルは、フォルダー「public/css」に配置してください。  
+- jsファイルは、フォルダー「public/js」に配置してください。  
+- それ以外のファイル(画像ファイルなど)は、フォルダー「public/assets」に配置してください。  
 
 ### zipに圧縮
 上記2ファイルを最小構成として、zipに圧縮します。  

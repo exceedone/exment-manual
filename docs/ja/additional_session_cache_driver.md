@@ -51,7 +51,7 @@ systemctl start redis.service
 ~~~
 
 #### Webサーバー側
-**(1) 次のコマンドを、プロジェクトのルートフォルダで実行します。**
+**(1) 次のコマンドを、プロジェクトのルートフォルダーで実行します。**
 
 ~~~
 composer require predis/predis

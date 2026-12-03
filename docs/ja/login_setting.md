@@ -127,7 +127,7 @@ EXMENT_SESSION_EXPIRE_ON_CLOSE=true
 ## パスワードリセットコマンド
 コマンドで、ユーザーのパスワードをリセットできます。画面からログインできなくなったシステム管理者のアカウントを復旧する場合にも使用できます。
 
-- サーバーにログインし、Exment のフォルダで、次のコマンドを実行します。
+- サーバーにログインし、Exment のフォルダーで、次のコマンドを実行します。
 
 ~~~
 php artisan exment:resetpassword --email=foobar@test.com --password=P@ssw0rd!

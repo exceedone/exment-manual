@@ -62,7 +62,7 @@ EXMENT_DRIVER_PLUGIN=s3
 Exmentをはじめてインストールしたバージョンが、v3.0.8未満の場合は、次の修正が必要です。  
 (はじめてインストールしたバージョンがわからない場合は、念のためご確認ください)
 
-- プロジェクトのルートフォルダの、「config/exment.php」を開きます。
+- プロジェクトのルートフォルダーの、「config/exment.php」を開きます。
 
 - 以下のような記述を探します。
 
@@ -378,9 +378,9 @@ Exmentは、標準でFTPやAmazon S3などのドライバに対応していま�
 ここでは、標準では対応していない独自のドライバを使用する方法を説明します。  
 
 ### 前提
-- ※Exmentでは、前述の「ファイルの種類(添付ファイル、バックアップ、プラグイン、テンプレート)」ごとに、ルートフォルダを分ける必要があります。  
+- ※Exmentでは、前述の「ファイルの種類(添付ファイル、バックアップ、プラグイン、テンプレート)」ごとに、ルートフォルダーを分ける必要があります。  
 
-- 使用するファイルシステムにルートフォルダを分ける機能がない場合は、アップロード先を変更する、またはファイルの種類ごとにアプリケーションを作成する、といった対応が必要になります。
+- 使用するファイルシステムにルートフォルダーを分ける機能がない場合は、アップロード先を変更する、またはファイルの種類ごとにアプリケーションを作成する、といった対応が必要になります。
 
 ### 利用条件
 Exmentでは、[Laravelのファイルシステム](https://readouble.com/laravel/12.x/ja/filesystem.html)の機能を使用して、独自のドライバを管理します。  
@@ -401,7 +401,7 @@ composer require spatie/flysystem-dropbox:^3.1
 以下のファイルを追加・追記します。
 
 - ##### アダプタ
-"app/Exment/Driver"フォルダを新規作成し、ファイル"ExmentAdapterDropbox.php"を作成します。
+"app/Exment/Driver"フォルダーを新規作成し、ファイル"ExmentAdapterDropbox.php"を作成します。
 
 ``` php
 <?php
@@ -492,7 +492,7 @@ Dropboxでは、Spatie\FlysystemDropbox\DropboxAdapter がこのインターフ�
 ```
 
 - ##### アクセストークンの取得
-Dropboxのアクセストークンは短期（約 4 時間）で切れるため、リフレッシュトークンから取得します。"app/Exment/Driver"フォルダに、ファイル"DropboxTokenProvider.php"を作成します。
+Dropboxのアクセストークンは短期（約 4 時間）で切れるため、リフレッシュトークンから取得します。"app/Exment/Driver"フォルダーに、ファイル"DropboxTokenProvider.php"を作成します。
 
 ``` php
 <?php
@@ -542,7 +542,7 @@ class DropboxTokenProvider implements TokenProvider
 ```
 
 - ##### フック
-"app/Exment"フォルダの"bootstrap.php"に、以下を追記します。
+"app/Exment"フォルダーの"bootstrap.php"に、以下を追記します。
 
 ``` php
 <?php
@@ -554,7 +554,7 @@ class DropboxTokenProvider implements TokenProvider
 ```
 
 - ##### 設定値
-"config"フォルダの"filesystems.php"の"disks"に、以下を追記します。
+"config"フォルダーの"filesystems.php"の"disks"に、以下を追記します。
 
 ``` php
     'dropbox' => [
@@ -566,7 +566,7 @@ class DropboxTokenProvider implements TokenProvider
 ```
 
 - ##### .envファイル
-ルートフォルダの".env"に、以下を追記します。  
+ルートフォルダーの".env"に、以下を追記します。  
 ※アプリキー・アプリシークレット・リフレッシュトークンの取得方法は、下記の「参考：Dropboxのアプリとリフレッシュトークンの取得方法」をご確認ください。
 
 ```
