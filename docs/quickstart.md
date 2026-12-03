@@ -62,7 +62,7 @@ For the detailed requirements and settings, see [Server settings](/server). Ther
 Install it with the steps you chose in "Choose how to install" above.
 
 - The zip of the latest version, and the older versions and their SHA-256, are on the [download page](https://exment.net/en/download/).
-- The installation screen has four parts: language and time zone, "Database Settings", "Check System Requirements" and "Initial Data Installation". At the end you press [Execute Install].
+- The installation screen has four parts: language and time zone, "Database Settings", "Check System Requirements" and "Initial Data Installation". At the end you press [Execute Install]; the "Installing" screen appears and shows the progress, and when it is done the initial setting screen appears ([Installing screen](/quickstart_easy#installing-screen)).
 - In a new installation of v7.2.1 or later, the URL has no "/admin" (for example `http://localhost`). If you want it, set it in "Value in front of the URLs" on the installation screen ([admin in the URL](/additional_prefix)).
 
 ## 3. Make the initial settings

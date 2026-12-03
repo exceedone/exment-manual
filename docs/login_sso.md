@@ -160,7 +160,7 @@ In that case, fix it as follows.
 
 
 - With the first settings, even if you close the browser while logged in, you stay logged in until a certain time (120 minutes) has passed.  
-From v3.6.0, you can have users logged out automatically when the browser is closed. Open the ".env" file and add the following.  
+You can have users logged out automatically when the browser is closed. Open the ".env" file and add the following.  
 Note: see [Setting value list](/config) for how to edit the setting file.
 
 ~~~
