@@ -149,10 +149,10 @@ class Plugin extends PluginViewBase
         });
 
         // Khi cài đặt bộ lọc (thu hẹp dữ liệu)
-        static::setFilterFields($form, $this->custom_table);
+        $this->setFilterFields($form);
 
         // Khi cài đặt sắp xếp
-        static::setSortFields($form, $this->custom_table);
+        $this->setSortFields($form);
     }
     
     
