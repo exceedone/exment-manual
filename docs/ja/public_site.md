@@ -1,9 +1,9 @@
 # 利用者向けサイト構築
 
-開発する方のためのページです。  
-Exment では、エンドポイント（URL の入り口）を変えることで、Exment のサイトのほかに、開発者が自分で作った、一般ユーザー向けのサイト（利用者向けサイト）を作れます。
+開発者向けのページです。  
+Exment では、エンドポイント（URL の入り口）を変更することで、Exment のサイトとは別に、開発者が独自に開発した一般ユーザー向けのサイト（利用者向けサイト）を構築できます。
 
-このページでは、例として、Exment の「お知らせ」テーブルのデータを扱う、次のページを作ります。
+このページでは例として、Exment の「お知らせ」テーブルのデータを扱う、次のページを作成します。
 
 - お知らせデータの一覧
 - お知らせデータの詳細表示
@@ -11,11 +11,11 @@ Exment では、エンドポイント（URL の入り口）を変えることで
 - お知らせデータの編集
 - お知らせデータの削除
 
-作る順番は、次のとおりです。
+作成の手順は、次のとおりです。
 
-1. アクセスできるかを確かめる
-2. 一覧のページを作る（ルーティング → コントローラー → ビュー）
-3. 詳細・新規作成・編集・削除のページを、順に足していく
+1. アクセスできるかを確認する
+2. 一覧のページを作成する（ルーティング → コントローラー → ビュー）
+3. 詳細・新規作成・編集・削除のページを、順に追加する
 
 ![利用者向けサイト構築画面](img/public_site/public_site1.png)
 
@@ -27,7 +27,7 @@ Exment では、エンドポイント（URL の入り口）を変えることで
 | 「/admin」 | 管理者サイト(Exment) |
 | 「/」 | 利用者向けサイト |
 
-- 利用者向けサイトを「/」に置くには、`.env` の `ADMIN_ROUTE_PREFIX` を「admin」にしてください。v7.2.1 以降の新しいインストールは、標準では Exment が「/」にあるためです。くわしくは[URLに含む「admin」の変更・削除](/ja/additional_prefix)をご覧ください。
+- 利用者向けサイトを「/」に配置するには、`.env` の `ADMIN_ROUTE_PREFIX` を「admin」に設定してください。v7.2.1 以降に新規インストールした環境では、初期状態で Exment が「/」に配置されているためです。詳しくは[URLに含む「admin」の変更・削除](/ja/additional_prefix)をご覧ください。
 
 ■エンドポイント「/」
 ![利用者向けサイト構築画面](img/public_site/public_site2.png)
@@ -36,20 +36,20 @@ Exment では、エンドポイント（URL の入り口）を変えることで
 ![利用者向けサイト構築画面](img/public_site/public_site3.png)
 
 ## ページ作成
-利用者向けサイトは、基本的に、ふつうの Laravel のシステム開発と同じ構成・手順で作ります。  
-下の画像は、Laravel のルートフォルダーの構成です。このうち、主に次のフォルダーに、phpファイルを作っていきます。
+利用者向けサイトは、基本的に通常の Laravel のシステム開発と同じ構成・手順で作成します。  
+下の画像は、Laravel のルートフォルダーの構成です。このうち、主に次のフォルダーに PHP ファイルを作成します。
 
 | フォルダー | 置くもの |
 |---|---|
 | app/Http/Controllers | コントローラー |
 | routes | エンドポイント情報 |
-| resources/views | ビュー。blade記法で書きます |
-| public | css、js、画像など |
+| resources/views | ビュー。Blade 記法で記述します |
+| public | CSS・JavaScript・画像など |
 
 ![利用者向けサイト構築画面](img/public_site/public_site4.png)
 
 #### routes：ルーティング
-routes/web.php に、一覧ページのルーティングを、次のように書きます。  
+routes/web.php に、一覧ページのルーティングを次のように記述します。  
 ※そのほかのルーティングの書き方は、[Laravel のルーティングの説明](https://readouble.com/laravel/8.x/ja/routing.html)をご覧ください。
 
 ~~~
@@ -77,10 +77,10 @@ Route::get('/', [\App\Http\Controllers\IndexController::class, 'index']);
 ~~~
 
 #### Controller：コントローラー
-app/Http/Controllers フォルダーに、IndexController.php を作り、次のように書きます。
+app/Http/Controllers フォルダーに IndexController.php を作成し、次のように記述します。
 
-- CustomTable：Exmentの「カスタムテーブル」に当たる Model です。
-- CustomTable::getEloquent('information')->getValueModel()：Exmentのテーブルのデータ用の Model です。ユーザーが入力した各データを表します。
+- CustomTable：Exment の「カスタムテーブル」に相当する Model です。
+- CustomTable::getEloquent('information')->getValueModel()：Exment のテーブルのデータ用の Model です。ユーザーが入力した各データを表します。
 
 ※そのほかのコントローラーの書き方は、[Laravel のコントローラーの説明](https://readouble.com/laravel/8.x/ja/controllers.html)をご覧ください。
 
@@ -106,9 +106,9 @@ class IndexController extends BaseController
 ~~~
 
 #### view：ビュー
-ビューは、2 つのファイルを作ります。共通の枠（_layout.blade.php）と、一覧の中身（index.blade.php）です。
+ビューとして、共通のレイアウト（_layout.blade.php）と一覧の内容（index.blade.php）の 2 つのファイルを作成します。
 
-resources/viewsに、_layout.blade.phpを作成し、以下のように記載します。  
+resources/views に _layout.blade.php を作成し、次のように記述します。  
 ~~~
 <!DOCTYPE html>
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
@@ -157,7 +157,7 @@ resources/viewsに、_layout.blade.phpを作成し、以下のように記載し
 
 ~~~
 
-resources/viewsに、index.blade.phpを作成し、以下のように記載します。  
+resources/views に index.blade.php を作成し、次のように記述します。  
 ※そのほかの Blade の書き方は、[Laravel の Blade の説明](https://readouble.com/laravel/8.x/ja/blade.html)をご覧ください。
 
 ~~~
@@ -196,13 +196,13 @@ resources/viewsに、index.blade.phpを作成し、以下のように記載し�
 ~~~
 
 #### 結果表示
-ここまでが正しくできていれば、次のように、Exmentの「お知らせ」テーブルのデータの一覧が表示されます。  
-※「新規作成する」「詳細」のリンクは、この時点ではまだ開けません。このあとで作ります。
+ここまでの手順が正しければ、次のように Exment の「お知らせ」テーブルのデータ一覧が表示されます。  
+※「新規作成する」「詳細」のリンクは、この時点ではまだ開けません。以降の手順で作成します。
 
 ![利用者向けサイト構築画面](img/public_site/public_site5.png)
 
 #### データ詳細画面作成
-データ詳細画面を作ります。次の 3 つのファイルに、書き足します。
+データ詳細画面を作成します。次の 3 つのファイルに追記します。
 
 routes/web.php
 ~~~
@@ -211,7 +211,7 @@ Route::get('/{id}', [\App\Http\Controllers\IndexController::class, 'show']);
 ~~~
 
 
-app/Http/Controllers/IndexController.php（index関数の下に追記）
+app/Http/Controllers/IndexController.php（index 関数の下に追記）
 ~~~
   //詳細画面
     public function show(Request $request, $id){
@@ -276,12 +276,12 @@ resources/views/show.blade.php（新規作成）
 ~~~
 
 #### 結果表示
-正しくできていれば、次のように、Exmentの「お知らせ」テーブルの、指定した ID のデータの詳細が表示されます。
+正しく作成できていれば、次のように Exment の「お知らせ」テーブルから、指定した ID のデータの詳細が表示されます。
 
 ![利用者向けサイト構築画面](img/public_site/public_site6.png)
 
 #### データ新規作成画面
-データ新規作成画面を作ります。次の 3 つのファイルに、書き足します。
+データ新規作成画面を作成します。次の 3 つのファイルに追記します。
 
 routes/web.php（詳細ページより上に記載する）
 ~~~
@@ -290,7 +290,7 @@ Route::get('/create', [\App\Http\Controllers\IndexController::class, 'create']);
 Route::post('/', [\App\Http\Controllers\IndexController::class, 'store']);
 ~~~
 
-app/Http/Controllers/IndexController.php（show関数の下に追記）
+app/Http/Controllers/IndexController.php（show 関数の下に追記）
 ~~~
     //新規画面
     public function create(Request $request){
@@ -380,12 +380,12 @@ resources/views/create.blade.php（新規作成）
 
 
 #### 結果表示
-正しくできていれば、次のように、Exmentの「お知らせ」テーブルにデータを追加するページが表示されます。
+正しく作成できていれば、次のように Exment の「お知らせ」テーブルにデータを追加するページが表示されます。
 
 ![利用者向けサイト構築画面](img/public_site/public_site7.png)
 
 #### データ編集画面
-データ編集画面を作ります。次の 5 つのファイルに、書き足します（または書き換えます）。
+データ編集画面を作成します。次の 5 つのファイルに追記します（または書き換えます）。
 
 routes/web.php（詳細ページより上に記載する）
 ~~~
@@ -395,7 +395,7 @@ Route::put('/{id}', [\App\Http\Controllers\IndexController::class, 'update']);
 ~~~
 
 
-app/Http/Controllers/IndexController.php（store関数の下に追記）
+app/Http/Controllers/IndexController.php（store 関数の下に追記）
 ~~~
  // 編集画面
     public function edit(Request $request, $id){
@@ -507,7 +507,7 @@ resources/views/edit.blade.php（新規作成）
 @endsection
 ~~~
 
-resources/views/show.blade.php（一覧に戻る のdivタグの上に追加）
+resources/views/show.blade.php（「一覧に戻る」の div タグの上に追加）
 ~~~
     <div>
         <a href="{{asset('/edit/' . $item->id)}}">編集</a>  
@@ -524,7 +524,7 @@ resources/views/index.blade.php（td タグの中身を書き換え）
 ![利用者向けサイト構築画面](img/public_site/public_site8.png)
 
 #### データ削除画面
-データを削除できるようにします。次の 4 つのファイルに、書き足します（または書き換えます）。
+データを削除できるようにします。次の 4 つのファイルに追記します（または書き換えます）。
 
 routes/web.php
 ~~~
@@ -532,7 +532,7 @@ routes/web.php
 Route::get('/delete/{id}', [\App\Http\Controllers\IndexController::class, 'delete']);
 ~~~
 
-app/Http/Controllers/IndexController.php（update関数の下に追記）
+app/Http/Controllers/IndexController.php（update 関数の下に追記）
 ~~~
 // 削除実施
     public function delete(Request $request, $id){
@@ -547,7 +547,7 @@ app/Http/Controllers/IndexController.php（update関数の下に追記）
     }
 ~~~
 
-resources/views/show.blade.php（１つ目の div タグの中身を書き換え）
+resources/views/show.blade.php（1 つ目の div タグの中身を書き換え）
 ~~~
     <div>
         <a href="{{asset('/edit/' . $item->id)}}">編集</a>
