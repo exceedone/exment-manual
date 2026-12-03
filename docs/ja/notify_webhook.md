@@ -10,17 +10,23 @@ Slack や Microsoft Teams に通知を送信するには、「Webhook URL」が�
 | 任意の URL に JSON で送信する（v7.3.0 以降） | [JSON の Webhook](/ja/notify_webhook?id=json-の-webhook) |
 
 ## Slack取得手順
-1. 次の URL を開きます。  
-https://slack.com/services/new/incoming-webhook  
+Slack アプリを作成して、Incoming Webhook（着信 Webhook）を追加します。  
+> 下の画像は以前の Slack の画面です。いまの画面とは異なる場合があります。
 
-2. 通知先のチャンネルを選択し、  
-「Incoming Webhook  インテグレーションの追加」をクリックします。  
+1. 次の URL を開き、Slack にサインインします。  
+https://api.slack.com/apps  
+
+2. 「Create New App」をクリックし、アプリ名と通知先のワークスペースを指定して、Slack アプリを作成します。すでに作成したアプリを使うこともできます。
+
+3. アプリの設定画面で「Incoming Webhooks」を開き、「Activate Incoming Webhooks」をオンにします。
+
+4. 「Add New Webhook to Workspace」をクリックし、通知先のチャンネルを選んで、アプリの投稿を許可します。  
 ![通知](img/notify/notify_slack1.png)  
 
-3. Webhook URL が作成されるので、コピーします。  
+5. 「Webhook URLs for Your Workspace」に Webhook URL が作成されるので、コピーします。  
 ![通知](img/notify/notify_slack2.png)  
 
-4. コピーした Webhook URL を、Exment の通知設定に貼り付けます。
+6. コピーした Webhook URL を、Exment の通知設定に貼り付けます。
 
 ## Microsoft Teams取得手順
 > **この方法で使う Office 365 コネクタ（Incoming Webhook）は、Microsoft が廃止を進めています。** これから設定する場合は、Teams のワークフロー（Power Automate）を使う方法をおすすめします。実施アクション「Teams（個人あて）」で、ユーザー個人のチャットにも、チャネルにも送信できます（[Teams の個人のチャットに通知する](/ja/notify_teams)の「[チャネルに送るとき](/ja/notify_teams?id=チャネルに送るとき)」）。以下は、すでにコネクタを使っている場合の手順です。

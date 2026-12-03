@@ -45,12 +45,13 @@ XAMPP は、PHP・Apache・MySQL を一括でインストールできるソフ�
 ![XAMPPインストール画面](img/xampp_mac/xampp_mac8.png)
 
 ### 環境変数追加
-ターミナルから mysql を実行するには、ターミナルの設定ファイル .bash_profile に Path を追記します。
+ターミナルから mysql を実行するには、ターミナルの設定ファイルに Path を追記します。  
+macOS Catalina（10.15）以降の標準のシェルは zsh なので、設定ファイルは ~/.zprofile です。bash を使っている場合は、~/.bash_profile に同じ行を追記してください。
 
-1. 次のコマンドで、.bash_profile を開きます。
+1. 次のコマンドで、~/.zprofile を開きます。
 
 ~~~
-vi .bash_profile
+vi ~/.zprofile
 ~~~
 
 2. キーボードの i キーを押して、入力モード（左下に INSERT と表示されます）に切り替えます。次に、以下のように Path を入力します。
@@ -63,10 +64,10 @@ export PATH="/Applications/XAMPP/xamppfiles/bin:$PATH"
 3. キーボードの Esc キーを押してから :wq と入力し、保存して閉じます。  
 ![XAMPPインストール画面](img/xampp_mac/mysql_mac2.png)
 
-4. 最後に、次のコマンドで .bash_profile を読み込み、Path を反映します。
+4. 最後に、次のコマンドで ~/.zprofile を読み込み、Path を反映します。
 
 ~~~
-source ~/.bash_profile
+source ~/.zprofile
 ~~~
 
 #### データベースを作成
@@ -107,7 +108,6 @@ http://localhost/phpmyadmin/index.php
 </VirtualHost>
 
 <Directory "/Applications/XAMPP/local/exment/public">
-  Allow from all
   AllowOverride All
   Require all granted
 </Directory>  

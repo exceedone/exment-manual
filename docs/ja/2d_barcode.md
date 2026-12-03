@@ -58,7 +58,7 @@ ID列、または自動採番列（ユニーク（一意）かつ必須である
 二次元バーコードのレイアウトサイズを設定します。 
 下の表をご覧ください。
 
-| Case | Cell width | Cell height | Margin right | Margin top | Column per page | Row per page | Column spacing | Row spacing |
+| Case | Cell width | Cell height | Margin left | Margin top | Column per page | Row per page | Columnn spacing | Row spacing |
 | ---- | ---- | ---- | ---- | ---- | ---- | ---- | ---- | ---- |
 | 2x5 | 84 | 52 | 17 | 10.5 | 2 | 5 | 8 | 4 |
 | 2x6 | 83.8 | 42.3 | 19.3 | 21.5 | 2 | 6 | 3.8 | 0 |

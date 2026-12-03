@@ -33,7 +33,7 @@
 次のURLなどで生成できます。  
 https://www.famkruithof.net/uuid/uuidgen
 - plugin_typeは、documentと記入してください。  
-- file_nameは、出力する際のファイル名です。[パラメータ変数](/ja/params)を使用できます。
+- filenameは、出力する際のファイル名です。[パラメータ変数](/ja/params)を使用できます。
 - target_tablesは、出力対象となるテーブルです。複数ある場合、カンマ区切りで入力してください。
 - labelは、ドキュメント出力ボタンのラベルです。
 - iconは、ドキュメント出力ボタンのアイコンです。

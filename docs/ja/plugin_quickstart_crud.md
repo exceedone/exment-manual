@@ -134,7 +134,7 @@ class Plugin extends PluginCrudBase
             ['key' => 'ID', 'label' => 'ID', 'primary' => true, 'grid' => 1, 'show' => 1, 'edit' => 1],
             ['key' => 'Name', 'label' => '都市名', 'grid' => 2,'show' => 2, 'create' => 1, 'edit' => 2],
             ['key' => 'CountryCode', 'label' => '国コード', 'grid' => 3, 'show' => 3, 'create' => 2,'edit' => 3],
-            ['key' => 'Population', 'label' => '人工', 'show' => 5, 'create' => 4,'edit' => 5],
+            ['key' => 'Population', 'label' => '人口', 'show' => 5, 'create' => 4,'edit' => 5],
         ];
     }
 

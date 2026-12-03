@@ -9,7 +9,7 @@
 「見積書（Excel）を契約テーブルと契約明細テーブルにインポートする」プラグインを例に、作成手順を説明します。
 
 - 見積書のヘッダ部分には契約テーブルの情報、明細部分には契約明細テーブルの情報が書かれているものとします。
-- 前提として、PHP、フレームワーク[Laravel](http://laravel.jp/)、PHPでExcelを操作するためのライブラリ[PhpSpreadsheet](https://github.com/PHPOffice/PhpSpreadsheet)の知識が必要です。
+- 前提として、PHP、フレームワーク[Laravel](https://readouble.com/laravel/12.x/ja/)、PHPでExcelを操作するためのライブラリ[PhpSpreadsheet](https://github.com/PHPOffice/PhpSpreadsheet)の知識が必要です。
 
 ### config.json作成
 - 以下のconfig.jsonファイルを作成します。  

@@ -50,7 +50,7 @@ Exment では、エンドポイント（URL の入り口）を変更すること
 
 #### routes：ルーティング
 routes/web.php に、一覧ページのルーティングを次のように記述します。  
-※そのほかのルーティングの書き方は、[Laravel のルーティングの説明](https://readouble.com/laravel/8.x/ja/routing.html)をご覧ください。
+※そのほかのルーティングの書き方は、[Laravel のルーティングの説明](https://readouble.com/laravel/12.x/ja/routing.html)をご覧ください。
 
 ~~~
 <?php
@@ -82,7 +82,7 @@ app/Http/Controllers フォルダーに IndexController.php を作成し、次�
 - CustomTable：Exment の「カスタムテーブル」に相当する Model です。
 - CustomTable::getEloquent('information')->getValueModel()：Exment のテーブルのデータ用の Model です。ユーザーが入力した各データを表します。
 
-※そのほかのコントローラーの書き方は、[Laravel のコントローラーの説明](https://readouble.com/laravel/8.x/ja/controllers.html)をご覧ください。
+※そのほかのコントローラーの書き方は、[Laravel のコントローラーの説明](https://readouble.com/laravel/12.x/ja/controllers.html)をご覧ください。
 
 ~~~
 <?php
@@ -158,7 +158,7 @@ resources/views に _layout.blade.php を作成し、次のように記述しま
 ~~~
 
 resources/views に index.blade.php を作成し、次のように記述します。  
-※そのほかの Blade の書き方は、[Laravel の Blade の説明](https://readouble.com/laravel/8.x/ja/blade.html)をご覧ください。
+※そのほかの Blade の書き方は、[Laravel の Blade の説明](https://readouble.com/laravel/12.x/ja/blade.html)をご覧ください。
 
 ~~~
 @extends('_layout')

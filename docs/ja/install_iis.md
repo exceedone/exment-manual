@@ -52,8 +52,8 @@ Windows Server の管理、データベースの作成、コマンドの操作�
 ### PHP の準備
 PHP をダウンロードしてインストールします
 1. https://windows.php.net/download/ にアクセスします
-2. \[PHP 8.2\] の \[VC15 x64 Non Thread Safe\] の ZIP ファイルをダウンロードします  
-   > Windows 10 環境で 32 ビット版 Windows を使用している場合は、\[VC15 x86 Non Thread Safe \] の ZIP ファイルをダウンロードしてください
+2. \[PHP 8.2\] の \[VS16 x64 Non Thread Safe\] の ZIP ファイルをダウンロードします  
+   > Windows 10 環境で 32 ビット版 Windows を使用している場合は、\[VS16 x86 Non Thread Safe \] の ZIP ファイルをダウンロードしてください
 3. ダウンロードした ZIP ファイルを右クリックしてプロパティを表示し、\[全般\] タブの\[セキュリティ\] にある「ブロックの解除」にチェックを入れて \[OK\] をクリックします  
    ![ブロックの解除](img/iis/iis_s04.png)
 4. ZIP ファイルの内容を適当なフォルダー（例 C:\PHP）に展開します
@@ -268,9 +268,9 @@ Exment に必要な PHP ライブラリー管理ツール (Composer) をイン�
    ![Default Web Site](img/iis/iis_s11.png)
 5. 以下のように仮想ディレクトリを構成します  
    例ではエイリアス (Exment にアクセスするための URL のパス) を "exment" としています  
-   物理パスには、Exment の ZIP ファイルを展開したフォルダーのパス (例 C:\exment) を設定します
+   物理パスには、Exment の ZIP ファイルを展開したフォルダーの中の public フォルダーのパス (例 C:\exment\public) を設定します
    - エイリアス： exment  
-   - 物理パス：C:\Exment\public  
+   - 物理パス：C:\exment\public  
    ![仮想ディレクトリの追加](img/iis/iis_s12.png)
 6. "index.php" を既定のファイルに追加します  
    \[Default Web Site\] を選択し、\[既定のドキュメント\]をダブルクリックで開きます  
@@ -308,8 +308,6 @@ Exment に必要な PHP ライブラリー管理ツール (Composer) をイン�
     - 後続の規則の処理を停止する：ON
 13. \[操作\] ペインで \[適用\] をクリックします
 14. 「変更内容は正常に保存されました」と表示されたら \[規則に戻る\] をクリックします
-
-<!-- この後の手順要確認 -->
 
 15. Laravel から書き込みができるように、フォルダーのアクセス権を設定します
     Exment の ZIP を展開して仮想ディレクトリを構成したフォルダーに、IIS の実行ユーザー (IIS_IUSRS) の書き込み権限を付与します  
@@ -425,8 +423,8 @@ PHP のバージョンを変えるときは、次の手順でバージョンア�
 - 新しい PHP をダウンロードします。  
 
    1. https://windows.php.net/download/ にアクセスします
-   2. \[PHP 8.2\] の \[VC15 x64 Non Thread Safe\] の ZIP ファイルをダウンロードします  
-      > Windows 10 環境で 32 ビット版 Windows を使用している場合は、\[VC15 x86 Non Thread Safe \] の ZIP ファイルをダウンロードしてください
+   2. \[PHP 8.2\] の \[VS16 x64 Non Thread Safe\] の ZIP ファイルをダウンロードします  
+      > Windows 10 環境で 32 ビット版 Windows を使用している場合は、\[VS16 x86 Non Thread Safe \] の ZIP ファイルをダウンロードしてください
    3. ZIP ファイルの内容を、以前の PHP と同じパスに展開します。  
    ※ 環境変数で PATH が通っていることが前提です。  
 

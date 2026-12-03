@@ -7,7 +7,7 @@ Hãy dùng khi bạn muốn có chức năng khác hẳn với các chế độ 
 ## Mở đầu
 Trang plugin của Exment được phát triển bằng 2 thứ sau.
 
-- Framework PHP [Laravel](http://laravel.jp/)
+- Framework PHP [Laravel](https://laravel.com/docs/12.x)
 - Thư viện màn hình quản trị [exment-admin-core](https://github.com/exceedone/exment-admin-core) (thư viện dựa trên laravel-admin / open-admin; từ v6.x trở về trước là laravel-admin)
 
 Đặc biệt, chúng tôi khuyên người phát triển nên có kiến thức về Laravel.

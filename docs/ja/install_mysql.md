@@ -133,7 +133,7 @@ net start MySQL84
 ## MySQL設定(Linux)
 Linux に MySQL をインストールする手順です。  
 ※必要に応じて、コマンドの先頭に sudo を付けてください。  
-※インストール先が CentOS8・RHEL8 などの場合は、yum ではなく dnf コマンドを使用してください。
+※ここでは、AlmaLinux 9・Rocky Linux 9・RHEL 9 の場合の手順を説明します。
 
 MySQL5.7 がインストール済みかどうかによって、手順が異なります。
 
@@ -147,7 +147,7 @@ MySQL5.7 がインストール済みかどうかによって、手順が異な�
 ~~~
 sudo killall mysqld; sudo killall mysqld_safe;
 sudo rpm -e --nodeps mysql57-community-release
-sudo yum remove mysql mysql-server mysql-client mysql-common mysql-devel mysql-community-client-plugins -y
+sudo dnf remove mysql mysql-server mysql-client mysql-common mysql-devel mysql-community-client-plugins -y
 ~~~
 
 - MySQL8.4 をインストールして起動します。
@@ -162,36 +162,11 @@ Linux localhost.localdomain 5.14.0-503.11.1.el9_5.x86_64 #1 SMP PREEMPT_DYNAMIC 
 
 ~~~
 sudo rpm -ivh https://dev.mysql.com/get/mysql84-community-release-el9-2.noarch.rpm
-~~~
-
-~~~
-# CENTOS STREAMの場合
-
-rpm -ivh https://dev.mysql.com/get/mysql84-community-release-el9-2.noarch.rpm
-rpm --import https://repo.mysql.com/RPM-GPG-KEY-mysql-2023
-dnf clean packages
-dnf update -y
-
-# mysql-community-serverをインストールし起動する
-dnf install mysql-community-server -y
-systemctl start mysqld
-systemctl enable mysqld
-~~~
-
-~~~
-# CENTOS8の場合
-sudo rpm -ivh https://dev.mysql.com/get/mysql84-community-release-el8-2.noarch.rpm
 sudo rpm --import https://repo.mysql.com/RPM-GPG-KEY-mysql-2023
 
-# こちらを実施時して、mysql-community-serverが存在するかを確認します
-sudo yum search mysql-community-server
-
-# 上記コマンドで「Error: Unable to find a match: mysql-community-server」のような存在しない旨のメッセージが出た場合は、先に下記のコマンドを実施してください
-sudo yum -y module disable mysql
-
-# mysql-community-serverをインストールし起動する
-sudo yum -y install mysql-community-server
-sudo systemctl enable mysqld.service
+# mysql-community-serverをインストールし、自動起動を有効にする
+sudo dnf -y install mysql-community-server
+sudo systemctl enable mysqld
 ~~~
 
 - my.cnfを修正します。
@@ -223,37 +198,11 @@ Linux localhost.localdomain 5.14.0-503.11.1.el9_5.x86_64 #1 SMP PREEMPT_DYNAMIC 
 
 ~~~
 sudo rpm -ivh https://dev.mysql.com/get/mysql84-community-release-el9-2.noarch.rpm
-~~~
-
-~~~
-# CENTOSSTREAMの場合
-
-rpm -ivh https://dev.mysql.com/get/mysql84-community-release-el9-2.noarch.rpm
-rpm --import https://repo.mysql.com/RPM-GPG-KEY-mysql-2023
-dnf clean packages
-dnf update -y
-
-# mysql-community-serverをインストールし起動する
-dnf install mysql-community-server -y
-systemctl start mysqld
-systemctl enable mysqld
-~~~
-
-
-~~~
-# CENTOS 8の場合
-sudo rpm -ivh https://dev.mysql.com/get/mysql84-community-release-el8-2.noarch.rpm
 sudo rpm --import https://repo.mysql.com/RPM-GPG-KEY-mysql-2023
 
-# こちらを実施時して、mysql-community-serverが存在するかを確認します
-sudo yum search mysql-community-server
-
-# 上記コマンドで「Error: Unable to find a match: mysql-community-server」のような存在しない旨のメッセージが出た場合は、先に下記のコマンドを実施してください
-sudo yum -y module disable mysql
-
-# mysql-community-serverをインストールし起動する
-sudo yum -y install mysql-community-server
-sudo systemctl enable mysqld.service
+# mysql-community-serverをインストールし、自動起動を有効にする
+sudo dnf -y install mysql-community-server
+sudo systemctl enable mysqld
 sudo systemctl start mysqld
 ~~~
 
@@ -266,23 +215,6 @@ cat /var/log/mysqld.log | grep -i 'temporary password'
 
 #以下のようなログが出力されるので、パスワードを確認する
 2025-03-25T04:35:28.567119Z 6 [Note] [MY-010454] [Server] A temporary password is generated for root@localhost: et5k>Y.b0eJ.
-~~~
-
-- (任意)パスワードポリシーを無効化します。
-
-~~~
-vi /etc/my.cnf
-
-#以下のvalidate_passwordを追加
-[mysqld]
-validate_password=OFF
-~~~
-
-
-- MySQLを再起動します。
-
-~~~
-sudo systemctl restart mysqld
 ~~~
 
 - MySQL の初期設定を行います。以下のコマンドを実行します。
@@ -307,6 +239,12 @@ Reload privilege tables now? : y #privilegeテーブルを再読込
 
 ~~~
 mysql -u root -p(パスワード)
+~~~
+- (任意)パスワードポリシーを無効化します。ログインした状態で、次のコマンドを実行します。  
+※MySQL 8.4 では、パスワードポリシーはコンポーネント（validate_password）で動いています。my.cnf に「validate_password=OFF」と書くと、MySQL が起動しなくなります。
+
+~~~
+UNINSTALL COMPONENT 'file://component_validate_password';
 ~~~
 - my.cnfを修正します。
 

@@ -3,7 +3,7 @@ Exmentに、新しいAPIを追加するプラグインです。
 [APIリファレンス](https://exment.net/reference/ja/webapi.html)にない機能を追加したいときにご利用ください。
 
 ## はじめに
-ExmentのAPIプラグインは、PHPのフレームワーク[Laravel](http://laravel.jp/) を使用して開発します。  
+ExmentのAPIプラグインは、PHPのフレームワーク[Laravel](https://readouble.com/laravel/12.x/ja/) を使用して開発します。  
 APIの開発を行う場合には、特にLaravelの知識がある方が開発することをおすすめします。
 
 ## 作成方法
