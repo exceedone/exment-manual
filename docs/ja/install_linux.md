@@ -11,10 +11,10 @@ Web サーバーのインストールから始めて、新しい環境を一か�
 
 ## 環境
 このページの手順は、次の環境で検証しています。  
-- Red Hat Enterprise Linux release 8.6
-- Apache 2.4.37
-- PHP 8.2.x
-- MySQL 8
+- AlmaLinux 9.9・Rocky Linux 9.9（Red Hat Enterprise Linux 9 互換）
+- Apache 2.4.62
+- PHP 8.3.x（Remi リポジトリ）
+- MySQL 8.4
 
 ## 注意点
 
@@ -50,42 +50,42 @@ dnf install -y wget firewalld unzip git
 - Remi リポジトリの構成パッケージと、その利用に必要な EPEL をインストールします。
 
 ~~~
-dnf install -y https://dl.fedoraproject.org/pub/epel/epel-release-latest-8.noarch.rpm  
-dnf install -y https://rpms.remirepo.net/enterprise/remi-release-8.rpm
+dnf install -y https://dl.fedoraproject.org/pub/epel/epel-release-latest-9.noarch.rpm  
+dnf install -y https://rpms.remirepo.net/enterprise/remi-release-9.rpm
 ~~~
 
 - PHP パッケージで使用するリポジトリを切り替えます。
 
 ~~~
 dnf module reset php -y
-dnf module enable php:remi-8.2 -y
+dnf module enable php:remi-8.3 -y
 ~~~
 
 - 現在有効な PHP パッケージと、利用可能な PHP パッケージの一覧を確認します。  
-remi-8.2 に [e] が付いていれば問題ありません。
+remi-8.3 に [e] が付いていれば問題ありません。
 
 ~~~
 dnf module list php
 ~~~
 
-- PHP と関連ライブラリをインストールします。
+- Apache・PHP と関連ライブラリをインストールします。
 
 ~~~
-dnf install php php-cli php-common php-mbstring php-mysqli php-dom php-gd php-zip php-sodium -y
+dnf install -y httpd php php-cli php-common php-fpm php-mbstring php-mysqlnd php-xml php-gd php-zip php-sodium php-intl php-bcmath php-opcache
 ~~~
 
-- PHP のバージョンが 8.2 になっていることを確認します。  
+- PHP のバージョンが 8.3 になっていることを確認します。  
 
 ~~~
 php -v
 ~~~
 
-- Apache を起動し、自動起動を設定します。
+- php-fpm と Apache を起動し、自動起動を設定します。  
+RHEL 9 系では、Apache は php-fpm を通して PHP を動かします。
 
 ~~~
-systemctl enable httpd.service
-systemctl start httpd.service
-service httpd start
+systemctl enable php-fpm httpd
+systemctl start php-fpm httpd
 ~~~
 
 - ファイアウォールを設定します。  
@@ -137,17 +137,16 @@ vi /etc/httpd/conf/httpd.conf
 <VirtualHost *:80>
   DocumentRoot /var/www/exment/public
   <Directory /var/www/exment/public>
-    Allow from all
     AllowOverride All
     Require all granted
   </Directory>
 </VirtualHost>
 ~~~
 
-- Apache を再起動します。
+- php-fpm と Apache を再起動します。php.ini を変更したときも、php-fpm の再起動が必要です。
 
 ~~~
-service httpd restart
+systemctl restart php-fpm httpd
 ~~~
 
 - (推奨)ログインユーザーを apache グループに追加します。これにより、ログインユーザーが exment フォルダー内のファイルを自由に編集できるようになります。グループの変更は、SSH で再接続した後に反映されます。  
@@ -162,13 +161,8 @@ MySQL を同じサーバーにインストールしない場合でも mysql コ�
 ※MySQL を同じサーバーにインストールする場合は、この手順をスキップしてください。
 
 ~~~
-rpm -ivh https://dev.mysql.com/get/mysql84-community-release-el8-2.noarch.rpm
+rpm -ivh https://dev.mysql.com/get/mysql84-community-release-el9-2.noarch.rpm
 rpm --import https://repo.mysql.com/RPM-GPG-KEY-mysql-2023
-
-# こちらを実施時して、mysql-community-clientが存在するかを確認します
-dnf search mysql-community-client
-# 上記コマンドで「Error: Unable to find a match: mysql-community-client」のような存在しない旨のメッセージが出た場合は、先に下記のコマンドを実施してください
-dnf -y module disable mysql
 
 # mysql-community-clientインストール
 dnf -y install mysql-community-client

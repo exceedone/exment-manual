@@ -13,23 +13,29 @@ Redis サーバー側の手順と、Web サーバー側の手順があります�
 ※AWS Redis など外部のサービスを使用する場合は、Redis サーバー側の手順は不要です。Web サーバー側のみ設定してください。
 
 #### Redisサーバー側
-> CentOS で設定する場合の手順です。
+> AlmaLinux 9・Rocky Linux 9・RHEL 9 で設定する場合の手順です。  
+> Amazon Linux 2023・Ubuntu の場合は、パッケージ名・設定ファイル・サービス名を次の表のように読み替えてください。
+
+| OS | インストールのコマンド | 設定ファイル | サービス名 |
+| ---- | ---- | ---- | ---- |
+| AlmaLinux 9・Rocky Linux 9・RHEL 9 | `dnf install -y redis` | /etc/redis/redis.conf | redis |
+| Amazon Linux 2023 | `dnf install -y redis6` | /etc/redis6/redis6.conf | redis6 |
+| Ubuntu 24.04 | `apt install -y redis-server` | /etc/redis/redis.conf | redis-server |
 
 **(1) 次のコマンドを実行します。**
 
 ~~~
-yum -y install epel-release
-yum install -y redis
+dnf install -y redis
 systemctl enable redis
 ~~~
 
 **(2) 次のコマンドを実行し、Redis の設定を変更します。**
 
 ~~~
-vi /etc/redis.conf
+vi /etc/redis/redis.conf
 
 ####bindの記載を以下のように変更
-#bind 127.0.0.1
+#bind 127.0.0.1 -::1
 bind 0.0.0.0
 ~~~
 
@@ -44,10 +50,16 @@ firewall-cmd --zone=from_webserver --add-service=redis
 firewall-cmd --reload
 ~~~
 
+※Ubuntu の場合は、ufw で次のように設定します。Amazon Linux 2023 を EC2 で使う場合は、セキュリティグループで設定します。
+
+~~~
+ufw allow from 192.168.137.0/24 to any port 6379 proto tcp
+~~~
+
 **(4) サービスを開始します。**
 
 ~~~
-systemctl start redis.service
+systemctl start redis
 ~~~
 
 #### Webサーバー側

@@ -68,7 +68,7 @@ class Plugin extends PluginBatchBase{
 ~~~
 - namespaceは、**App\Plugins\\(プラグイン名のパスカルケース)** としてください。[詳細はこちら](/ja/plugin_quickstart#プラグイン名のnamespace)
 
-- プラグイン管理画面で登録したトリガーの条件に合致したときに、プラグインが呼び出され、Plugin.php内のexecute関数が実行されます。
+- プラグイン画面で設定した「バッチの実行時間(時)」または「バッチ実行cron」のタイミングになったとき、または`php artisan exment:batch`コマンドを実行したときに、プラグインが呼び出され、Plugin.php内のexecute関数が実行されます。詳しくは、下の[バッチの起動方法](#バッチの起動方法)をご確認ください。
 
 - Pluginクラスは、クラスPluginBatchBaseを継承しています。  
 

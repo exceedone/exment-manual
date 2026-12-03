@@ -4,7 +4,7 @@ Exmentに新しい画面を追加できます。
 このページでは、YouTubeを検索するページを例に、プラグイン(ページ)の作り方を説明します。  
 
 ## はじめに
-Exmentのプラグインページは、PHPのフレームワーク[Laravel](http://laravel.jp/)、ならびに管理画面ライブラリ[exment-admin-core](https://github.com/exceedone/exment-admin-core)(laravel-admin / open-adminをベースとしたライブラリ、v6.x以前はlaravel-admin)を使用して開発します。  
+Exmentのプラグインページは、PHPのフレームワーク[Laravel](https://readouble.com/laravel/12.x/ja/)、ならびに管理画面ライブラリ[exment-admin-core](https://github.com/exceedone/exment-admin-core)(laravel-admin / open-adminをベースとしたライブラリ、v6.x以前はlaravel-admin)を使用して開発します。  
 ページの開発を行う場合には、特にLaravelの知識がある方が開発することをおすすめします。
 
 ※管理画面ライブラリのクラスは、Exment v7.0.0以降の名前空間(「ExmentAdminCore\Admin」)で記載しています。  

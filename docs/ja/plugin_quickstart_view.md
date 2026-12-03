@@ -7,7 +7,7 @@
 ## はじめに
 Exmentのプラグインページは、次の2つを使って開発します。
 
-- PHPのフレームワーク[Laravel](http://laravel.jp/)
+- PHPのフレームワーク[Laravel](https://readouble.com/laravel/12.x/ja/)
 - 管理画面ライブラリ[exment-admin-core](https://github.com/exceedone/exment-admin-core)(laravel-admin / open-adminをベースとしたライブラリ、v6.x以前はlaravel-admin)
 
 特に、Laravelの知識がある方が開発することをおすすめします。

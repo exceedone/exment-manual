@@ -11,7 +11,7 @@ Excel形式のほか、その他のフォーマットでも出力できます。
 
 ## 作成方法(通常)
 ここでは例として、お知らせ情報をヘッダーなしのcsv形式で一覧出力するプラグインを作成します。  
-※前提として、PHPおよびフレームワーク[Laravel](http://laravel.jp/)の知識が必要です。
+※前提として、PHPおよびフレームワーク[Laravel](https://readouble.com/laravel/12.x/ja/)の知識が必要です。
 
 ### config.json作成
 - 以下のconfig.jsonファイルを作成します。  
@@ -187,8 +187,8 @@ class Plugin extends PluginExportExcel
         }
     
         // 枠の設定
-        $laseRow = $column - 1;
-        $sheet->getStyle("A2:D{$laseRow}")->applyFromArray([
+        $lastRow = $column - 1;
+        $sheet->getStyle("A2:D{$lastRow}")->applyFromArray([
             'borders' => [
                 'outside'=>[
                     'borderStyle'=>\PhpOffice\PhpSpreadsheet\Style\Border::BORDER_THIN
@@ -200,7 +200,7 @@ class Plugin extends PluginExportExcel
         ]);
         
         // 印刷範囲の設定
-        $sheet->getPageSetup()->setPrintArea("A1:D{$laseRow}");
+        $sheet->getPageSetup()->setPrintArea("A1:D{$lastRow}");
         ///// 独自の実装処理---ここまで
 
 

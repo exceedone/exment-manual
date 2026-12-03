@@ -10,17 +10,23 @@ This page explains how to get a Webhook URL, and the setting for mentioning a pa
 | Send JSON to any URL (v7.3.0 and later) | [JSON webhook](/notify_webhook?id=json-webhook) |
 
 ## Slack acquisition procedure
-1. Open the following URL.  
-https://slack.com/services/new/incoming-webhook  
+Create a Slack app and add an incoming webhook to it.  
+> The images below show earlier Slack screens. The current screens may differ.
 
-2. Select the channel to notify.  
-Then click "Add Incoming Webhook Integration".  
+1. Open the following URL and sign in to Slack.  
+https://api.slack.com/apps  
+
+2. Click "Create New App", enter the app name and choose the workspace to notify, and create the Slack app. You can also use an app you already created.
+
+3. On the app settings page, open "Incoming Webhooks" and turn on "Activate Incoming Webhooks".
+
+4. Click "Add New Webhook to Workspace", select the channel to notify, and allow the app to post.  
 ![Notification](img/notify/notify_slack1.png)  
 
-3. A Webhook URL is created. Copy it.  
+5. A Webhook URL is created under "Webhook URLs for Your Workspace". Copy it.  
 ![Notification](img/notify/notify_slack2.png)  
 
-4. Paste the copied Webhook URL into the notification setting of Exment.
+6. Paste the copied Webhook URL into the notification setting of Exment.
 
 ## Microsoft Teams acquisition procedure
 > **The Office 365 connector (Incoming Webhook) used by this method is being retired by Microsoft.** For a new setup, use a Teams workflow (Power Automate) instead: the notify action "Teams (personal)" sends to a user's chat and also to a channel (see "[To a channel](/notify_teams?id=to-a-channel)" in [Notifications to a person's Teams chat](/notify_teams)). The steps below are for a connector already in use.
