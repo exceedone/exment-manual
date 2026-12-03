@@ -4,29 +4,29 @@ Exmentに、独自のCRUDページを追加します。
 ※管理画面ライブラリのクラスは、Exment v7.0.0以降の名前空間(「ExmentAdminCore\Admin」)で記載しています。v6.x以前をご利用の場合は、「Encore\Admin」に読み替えてください。詳細は[こちら](/ja/update/v7_0_0)をご確認ください。  
 
 ## CRUDとは
-CRUDは、Create(作成)、Read(表示)、Update(更新)、Delete(削除)のことです。
-このプラグインは、これにList(一覧)を加えた「CRUD + List」の画面づくりに特化しています。
+CRUDは、Create(作成)、Read(表示)、Update(更新)、Delete(削除)の頭文字です。
+このプラグインは、これにList(一覧)を加えた「CRUD + List」の画面作成に特化しています。
 
-- 画面の構成は、Exmentのカスタムデータの一覧・詳細・新規作成・更新・削除とほとんど同じです。必要最低限の開発だけで作れます。
+- 画面の構成は、Exmentのカスタムデータの一覧・詳細・新規作成・更新・削除とほぼ同じです。必要最低限の開発で作成できます。
 - 外部データ（例：他のデータベースエンジン、WordPress、SharePointリスト、他社Webデータベース、会計システムなど）を、Exmentに取り込まずに、Exmentの画面で管理できます。
-- 開発するのは、データの取得・追加といった内部処理だけです。UI部分の開発は基本的に不要なので、[プラグイン(ページ)](/ja/plugin_quickstart_page)の開発と比べて、開発工数が大幅に減ります。
+- 開発が必要なのは、データの取得・追加といった内部処理のみです。UI部分の開発は基本的に不要なため、[プラグイン(ページ)](/ja/plugin_quickstart_page)の開発と比べて、開発工数を大幅に削減できます。
 
 ![CRUD](img/crud/crud1.png)  
 
-## 主なできること
-- 外部データ（例：他のデータベースエンジン、WordPress、SharePointリスト、他社Webデータベース、会計システムなど）を、Exmentにデータを取り込むことなく、Exmentの画面で管理可能にする
+## 主な機能
+- 外部データ（例：他のデータベースエンジン、WordPress、SharePointリスト、他社Webデータベース、会計システムなど）を、Exmentに取り込まずにExmentの画面で管理
 - Exmentの複数テーブルを自由に結合・絞り込み・並べ替えして表示
-- データ一覧・表示・新規作成・編集・削除を、機能や権限によって実行可否を制御
-- データ一覧は、外部サービスに合わせ、「すべてのデータを一覧表示」「20件・50件・100件毎に件数を分けてページネーション表示」の両方に対応
-- 複数のエンドポイントに対応。1つのプラグインで、複数のエンドポイントを設定し、それぞれのエンドポイントでCRUD表示
-- 認証設定可能。「キー」「ID・パスワード」もしくは「OAuth認証」に対応。これらの設定値があり、認証されている場合のみ、CRUDページにアクセスできるよう制御可能
+- データ一覧・表示・新規作成・編集・削除の実行可否を、機能や権限によって制御
+- データ一覧は、外部サービスに合わせ、「すべてのデータを一覧表示」「20件・50件・100件ごとに分けてページネーション表示」の両方に対応
+- 複数のエンドポイントに対応。1つのプラグインで複数のエンドポイントを設定し、エンドポイントごとにCRUD表示
+- 認証を設定可能。「キー」「ID・パスワード」または「OAuth認証」に対応。これらの設定値があり、認証されている場合のみCRUDページにアクセスできるように制御可能
 
 ## 作成方法(必要最小限)
 ここでは、「Exmentとは別のMySQLのデータベース『world』のデータを、Exmentで一覧・表示・作成・更新・削除する」画面を例に、作成手順を説明します。
 
 ### 事前準備
-先に、次の2つを行ってください。
-- 外部データベースを作成します。このプラグインでは、MySQLのサンプルデータベース「world」を使います。[公式サイト](https://dev.mysql.com/doc/index-other.html)からzipをダウンロードして解凍し、中のSQLを、お使いのMySQL（またはMariaDB）環境で実行してください。
+事前に、次の2つを実施してください。
+- 外部データベースを作成します。このプラグインでは、MySQLのサンプルデータベース「world」を使用します。[公式サイト](https://dev.mysql.com/doc/index-other.html)からzipをダウンロードして解凍し、含まれているSQLを、お使いのMySQL（またはMariaDB）環境で実行してください。
 ![MySQLダウンロード画面](img/plugin/plugin_event1.png)  
 
 - config/database.phpを開き、connectionsに以下を追加します。
@@ -73,8 +73,8 @@ CRUDは、Create(作成)、Read(表示)、Update(更新)、Delete(削除)のこ�
 ~~~
 
 - plugin_nameは、半角英数で記入してください。
-- uuidは、プラグインを見分けるための文字列です。32文字とハイフンで、合計36文字です。ほかのプラグインと同じ値にならないようにします。  
-次のURLなどで作れます。  
+- uuidは、プラグインを一意に識別するための文字列です。32文字とハイフンを合わせた36文字で、ほかのプラグインと重複しない値を指定します。  
+次のURLなどで生成できます。  
 https://www.famkruithof.net/uuid/uuidgen
 - uriには、このプラグインにアクセスするためのURIを記入してください。
 （未指定の場合はplugin_nameから生成されます）
@@ -269,15 +269,15 @@ class Plugin extends PluginCrudBase
     - "edit"は、編集画面に表示する項目に設定します。表示順を整数で記入してください。
 
 - (6) 関数getPaginateは、データの一覧をページネーション形式で取得する関数です。  
-取得したデータを、LengthAwarePaginator形式で返却してください。
-一覧の各要素は連想配列にし、そのキーは、getFieldDefinitionsで設定したキーと同じにしてください。
+取得したデータを、LengthAwarePaginator形式で返してください。
+一覧の各要素は連想配列とし、キーはgetFieldDefinitionsで設定したキーと同じにしてください。
 ※画面で検索を行った場合、引数$optionsに値が設定されます。詳細は[プラグインリファレンス](/ja/plugin_reference_crud)をご確認ください。
 
 - (7) 関数getDataは、データ詳細(1件のデータ)を取得します。  
-データは連想配列にし、そのキーは、getFieldDefinitionsで設定したキーと同じにしてください。
+データは連想配列とし、キーはgetFieldDefinitionsで設定したキーと同じにしてください。
 
 - (8) 関数setFormは、新規作成時ならびに編集時のフォームを設定します。  
-フォームを自由な形にしたい場合に、この関数を実装してください。
+フォームを自由に構成する場合に、この関数を実装してください。
 ※この関数を実装しない場合、関数getFieldDefinitionsで"create"もしくは"edit"を設定した項目が画面に表示されます。
 
 - (9) 関数postCreateは、新規作成画面で保存したときに呼び出されます。ここで、新しいデータを登録してください。
@@ -309,4 +309,4 @@ v6.x以前をご利用の場合は、「Plugin.php」内の「ExmentAdminCore\Ad
 | WordPress | REST APIを使用し、指定のWordpressサイトの投稿を一覧表示・詳細表示します。 | - | [WordPress連携](https://github.com/exment-git/plugin-sample/tree/main/crud/wordpress) |
 | WordPresses | REST APIを使用し、複数のWordpressサイトの投稿を一覧表示・詳細表示します。複数のエンドポイントに対応し、画面からボタンで対象サイトを切り替えます。 | - | [複数サイトのWordPress連携](https://github.com/exment-git/plugin-sample/tree/main/crud/wordpresses) |
 | WordPressPost | REST APIを使用し、指定のWordpressサイトの投稿を一覧表示・詳細表示します。また、事前設定したアクセスキーを使用し、投稿の追加・編集・削除も実施します。 | ID・パスワード | [WordPress投稿](https://github.com/exment-git/plugin-sample/tree/main/crud/wordpress_post) |
-| OtherExment | 別サーバーのExmentとRest API連携し、データを取得を実施します。 | OAuth | [他のExmentとREST API連携](https://github.com/exment-git/plugin-sample/tree/main/crud/other_exment) |
+| OtherExment | 別サーバーのExmentとREST APIで連携し、データを取得します。 | OAuth | [他のExmentとREST API連携](https://github.com/exment-git/plugin-sample/tree/main/crud/other_exment) |
