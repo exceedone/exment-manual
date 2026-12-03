@@ -1,5 +1,5 @@
 # (上級者向け、ベータ版)AWSによる環境構築-冗長構成
-AWS の Amazon Linux2 に Exment をインストールする手順です。  
+AWS の Amazon Linux 2023 に Exment をインストールする手順です。  
 Web サーバーのインストールから始め、ゼロから環境を構築します。  
 この手順は、**Web サーバーを冗長化した（複数台にした）構成**です。  
 ※シンプルな 1 台の構成は、[AWSによる環境構築-シングル構成](/ja/install_aws_single)をご覧ください。
@@ -25,17 +25,17 @@ Web サーバーのインストールから始め、ゼロから環境を構築�
 - Amazon RDS
     - MySQL 8.4.x
 - Amazon ElastiCache
-    - Redis 5.0.5
-- Amazon Linux2-A
-    - amzn2-ami-hvm-2.0.20191116.0-x86_64-gp2
-    - Apache 2.4.41
-    - PHP 8.2.x
-- Amazon Linux2-B
-    - amzn2-ami-hvm-2.0.20191116.0-x86_64-gp2
-    - Apache 2.4.41
-    - PHP 8.2.x
-- Amazon Linux2-踏み台
-    - amzn2-ami-hvm-2.0.20191116.0-x86_64-gp2
+    - Redis OSS 7.1
+- Amazon Linux 2023-A
+    - 最新の Amazon Linux 2023 AMI
+    - Apache 2.4.x
+    - PHP 8.3.x（php-fpm）
+- Amazon Linux 2023-B
+    - 最新の Amazon Linux 2023 AMI
+    - Apache 2.4.x
+    - PHP 8.3.x（php-fpm）
+- Amazon Linux 2023-踏み台
+    - 最新の Amazon Linux 2023 AMI
 - Amazon Elastic Load Balancing
     - Application Load Balancer
 
@@ -51,7 +51,7 @@ AWS・SSH・データベースの作成・Linux のコマンドなど、一般�
 
 - インストール中にエラーが発生した場合は、[トラブルシューティング](/ja/troubleshooting)をご覧ください。
 
-- この手順は、[AWSチュートリアル](https://docs.aws.amazon.com/ja_jp/AWSEC2/latest/UserGuide/ec2-lamp-amazon-linux-2.html#setting-file-permissions-2)をもとに作成しています。
+- この手順は、[AWSチュートリアル](https://docs.aws.amazon.com/ja_jp/linux/al2023/ug/ec2-lamp-amazon-linux-2023.html)をもとに作成しています。
 
 ## 手順
 
@@ -160,9 +160,9 @@ Name は編集できます。(例 : exment-rt)
 MySQL をサーバーにインストールする方法は、[MySQLインストール手順](/ja/install_mysql)をご覧ください。
 
 - エンジン : MySQL
-- バージョン : 8.0.x
+- バージョン : 8.4.x
 - インスタンス識別子 : 任意 (例 : exment-db)
-- DB インスタンスクラス : 任意 (例 : db.t2.micro)
+- DB インスタンスクラス : 任意 (例 : db.t4g.micro)
 - ユーザー名、パスワード : 各自に設定
 - Virtual Private Cloud : 先ほど作成したVPC
 - 追加の接続設定
@@ -174,11 +174,11 @@ MySQL をサーバーにインストールする方法は、[MySQLインスト�
 > ここでは、ElastiCache で Redis を作成する場合の設定を記載しています。別途インスタンスを作成して Redis をインストールし、各 Web サーバーから接続する構成でも構築できます。  
 ※Redis をサーバーにインストールする方法は、[セッション・キャッシュのドライバ変更](/ja/additional_session_cache_driver)のページに移動しました。
 
-- クラスターエンジン : Redis
+- クラスターエンジン : Redis OSS
 - 名前 : 任意 (例 : exment-redis)
-- エンジンバージョンの互換性 : 5.0.5
+- エンジンバージョンの互換性 : 7.1
 - ポート : 6379
-- ノードタイプ : 任意 (例 : cache.t2.micro)
+- ノードタイプ : 任意 (例 : cache.t4g.micro)
 - サブネットグループ : 新規作成
     - 名前 : 任意 (例 : exment-redis-subnet)
     - VPC : 先ほど作成したVPC
@@ -191,8 +191,8 @@ EC2 インスタンスを 2 種類作成します。(踏み台サーバーと、
 踏み台サーバーは、Web サーバーに SSH で接続する際に経由するサーバーです。
 
 #### 踏み台サーバー
-- AMI : Amazon Linux 2 AMI x86
-- インスタンスサイズ : 任意 (例 : t2.nano)
+- AMI : Amazon Linux 2023 AMI（64 ビット (x86)、最新のもの）
+- インスタンスサイズ : 任意 (例 : t3.nano)
 - インスタンス数 : 1
 - ネットワーク : 先ほど作成したVPC
 - サブネット : 任意
@@ -201,8 +201,8 @@ EC2 インスタンスを 2 種類作成します。(踏み台サーバーと、
 - セキュリティグループ : セキュリティグループ-SSH
 
 #### Webサーバー
-- AMI : Amazon Linux 2 AMI x86
-- インスタンスサイズ : 任意 (例 : t2.micro)
+- AMI : Amazon Linux 2023 AMI（64 ビット (x86)、最新のもの）
+- インスタンスサイズ : 任意 (例 : t3.micro)
 - インスタンス数 : 1
 - ネットワーク : 先ほど作成したVPC
 - サブネット : パブリックサブネットA
@@ -235,17 +235,19 @@ ssh -i ~/exment_key.pem ec2-user@(WebサーバーAのプライベートIPアド�
 - 次のコマンドを実行し、パッケージを更新して、必要なソフトウェアをインストールします。
 
 ~~~
-sudo yum -y update
-sudo amazon-linux-extras install -y php8.2
-sudo yum install -y httpd mysql
-sudo yum -y install php-pecl-zip.x86_64 php-xml.x86_64 php-mbstring.x86_64 php-gd.x86_64 php-sodium.x86_64 php-dom.x86_64
+sudo dnf -y update
+sudo dnf -y install httpd wget unzip mariadb1011-client-utils
+sudo dnf -y install php8.3 php8.3-fpm php8.3-mysqlnd php8.3-pdo php8.3-gd php8.3-mbstring php8.3-xml php8.3-intl php8.3-zip php8.3-bcmath php8.3-opcache php8.3-sodium
 ~~~
 
-- 次のコマンドを実行し、Apache を起動して、自動起動を有効にします。
+※PHP は、Exment 7.3 の動作環境（[サーバー](/ja/server?id=動作環境)）に合わせて 8.3 を入れます。`mariadb1011-client-utils` で、`mysql` と `mysqldump` のコマンドが入ります（Exment のバックアップで使います）。
+
+- 次のコマンドを実行し、php-fpm と Apache を起動して、自動起動を有効にします。  
+Amazon Linux 2023 では、Apache は php-fpm を通して PHP を動かします。
 
 ~~~
-sudo systemctl start httpd
-sudo systemctl enable httpd
+sudo systemctl start php-fpm httpd
+sudo systemctl enable php-fpm httpd
 ~~~
 
 - swap 領域（メモリ不足時に使用するディスク領域）を作成します。
@@ -255,6 +257,19 @@ sudo dd if=/dev/zero of=/swapfile bs=1M count=1024
 sudo chmod 600 /swapfile
 sudo mkswap /swapfile
 sudo swapon /swapfile
+~~~
+
+- PHP の設定値を、Exment の推奨値に変更します（[サーバー](/ja/server?id=推奨設定)の「推奨設定」）。次のコマンドで設定ファイルを作り、php-fpm を再起動します。
+
+~~~
+sudo tee /etc/php.d/99-exment.ini <<'EOF'
+memory_limit = 512M
+max_input_vars = 3000
+upload_max_filesize = 10M
+post_max_size = 10M
+max_execution_time = 180
+EOF
+sudo systemctl restart php-fpm
 ~~~
 
 - composerをインストールします。
@@ -276,7 +291,6 @@ sudo vi /etc/httpd/conf/httpd.conf
 <VirtualHost *:80>
   DocumentRoot /var/www/exment/public
   <Directory /var/www/exment/public>
-    Allow from all
     AllowOverride All
     Require all granted
   </Directory>
@@ -367,7 +381,7 @@ php artisan exment:setup-dir --easy_clear=1
 ~~~
 
 #### Webサーバー 設定変更時
-- Exment をアップデートしたとき、PHP ファイルを更新したとき、設定値を変更したときは、次のコマンドを実行してください。
+- Exment をアップデートしたとき、PHP ファイルを更新したとき、設定値を変更したときは、次のコマンドを実行してください。PHP は php-fpm で動いているため、php-fpm を再起動します。
 
 ~~~
 sudo systemctl restart php-fpm
@@ -389,7 +403,7 @@ Web サーバーの冗長化などに備えて、Web サーバーの AMI（サ�
 - 左メニューの「AMI」で、先ほど作成したイメージを選択し、「起動」ボタンをクリックします。
 
 次の設定で、Web サーバーを作成します。
-  - インスタンスサイズ : 任意 (例 : t2.micro)
+  - インスタンスサイズ : 任意 (例 : t3.micro)
   - インスタンス数 : 1
   - ネットワーク : 先ほど作成したVPC
   - サブネット : パブリックサブネットB
