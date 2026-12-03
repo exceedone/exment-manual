@@ -42,6 +42,9 @@
 | Slack・Teams のチャネル | Slack通知・Microsoft Teams通知（[Webhook の設定](/ja/notify_webhook)が必要） |
 | ユーザー個人の Teams のチャット | Teams（個人あて）（[Teams の個人のチャット](/ja/notify_teams)） |
 | ユーザーの LINE | LINE通知（[LINE連携](/ja/line)が必要） |
+| LINE WORKS のトークルーム・ユーザー個人 | LINE WORKS（トークルーム）・LINE WORKS（個人あて）（[LINE WORKS に通知する](/ja/notify_lineworks)） |
+| Chatwork のルーム | Chatwork（[Chatwork に通知する](/ja/notify_chatwork)） |
+| 任意の URL（Zapier・n8n・Power Automate・自作のプログラムなど） | Webhook（JSON）（[Webhook の設定](/ja/notify_webhook)） |
 
 ## 通知トリガーの種類
 通知トリガーは、「いつ通知するか」のきっかけです。次の種類があります。
@@ -75,6 +78,7 @@
 
 ### ワークフロー実行
 ワークフローのアクションを実行したときに、データの作成者や、次の作業ユーザーに通知できます。  
+この通知の通知対象は、「システム管理者」「作成者」「次の作業ユーザー」（次のアクションを実行するユーザー）「作業実施者」（アクションを実行したユーザー）「指定のユーザー」「指定の組織」から選択します。「権限のあるユーザー」は選択できません。  
 この通知は、[ワークフロー設定](/ja/workflow_setting)の Step3 で作成します。
 
 ### 公開フォーム データ登録完了時、エラー時

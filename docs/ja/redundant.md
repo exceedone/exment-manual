@@ -84,7 +84,7 @@ REDIS_PORT=6379 #redisのポート番号
 #REDIS_CLIENT=predis #predis/predis を使うとき
 
 ###キャッシュ
-CACHE_DRIVER=redis #Laravel 11 以降の書き方の config/cache.php では CACHE_STORE=redis
+CACHE_DRIVER=redis #Exment の config/cache.php は CACHE_DRIVER を読みます（自分で config/cache.php を Laravel 11 以降の形にした場合は CACHE_STORE=redis）
 ~~~
 
 - ファイル保存先の詳しい設定は、[ファイル保存先変更](/ja/additional_file_saveplace)をご覧ください。

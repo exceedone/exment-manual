@@ -18,7 +18,6 @@ Exment では、[ログイン設定](/ja/login_setting)でシングルサイン�
 #### 注意点
 - Exmentでは、[Socialite](https://github.com/laravel/socialite)でシングルサインオン処理を実装しています。
 - **このマニュアルは、OAuthに詳しい方向けの手順です。各プロバイダのClient IDやClient Secretの作成方法などは、それぞれの資料をご参照ください。**
-- <span class="red">v3.0.16以下で、Googleログインができない方は、[こちらの手順](/ja/patch/sso_google)で、対応を行ってください。</span>
 
 #### 参考リンク
 - [オープンソースWebデータベース『Exment』で、GoogleアカウントによるSSOに対応する](https://qiita.com/hirossyi73/items/70dcc35305a96abace08)
