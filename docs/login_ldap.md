@@ -35,32 +35,26 @@ composer require directorytree/ldaprecord
 ※This is the library used in Exment v7.0.0 or later. If you use Exment v6.x or lower, run "composer require adldap2/adldap2-laravel" instead.  
 
 
-### For Linux (CentOS)
+### For Linux
 
 > A package has to be added, so this may not be possible on a rental server and the like.
 
-1. Run the following command to install the package.  
-※First finish the update of epel and the installation of rpm, which are done in [Environment construction using Linux](/install_linux) and so on.
+1. Run the following command to install the LDAP extension of PHP. Use the package name for your OS and PHP version.
 
 ```
-sudo dnf install php-ldap
+# Amazon Linux 2023 (PHP 8.3)
+sudo dnf install php8.3-ldap
+# Ubuntu (PHP 8.3)
+sudo apt install php8.3-ldap
 ```
 
-2. Open the php.ini file.  
-※The place of the php.ini file depends on how the server was installed.
+2. A package also adds the file that loads the LDAP extension (`/etc/php.d/20-ldap.ini` on Amazon Linux 2023, `ldap.ini` on Ubuntu), so php.ini does not need to be changed. Check that `php -m` shows "ldap".
 
-3. Add the following.
-
-```
-extension=ldap.so
-```
-
-
-4. Run the following commands.
+3. Run the following commands (restart the web server in the way of your environment; the example is php-fpm and Apache).
 
 ```
 composer require directorytree/ldaprecord
-sudo service httpd restart
+sudo systemctl restart php-fpm httpd
 ```
 ※This is the library used in Exment v7.0.0 or later. If you use Exment v6.x or lower, run "composer require adldap2/adldap2-laravel" instead.  
 
@@ -136,9 +130,7 @@ If YES, the new Exment user can be linked to role groups when it is created.
 If YES, user information such as the user name is updated when the user logs in again.
 
 
-- After you save the data once or more, the "Activate" button and the "Login Test" button are shown.
-
-- When the active flag is YES, a button for SSO authentication is shown on the login screen.  
+- When the login is turned on with the "Activate" button, a button for SSO authentication is shown on the login screen (see "Activation and login test").  
 
 (For Active Directory)
 
