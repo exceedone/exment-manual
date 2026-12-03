@@ -19,11 +19,13 @@
 | uuid | ○ | すべて | プラグインを見分ける ID（36 文字）。`plugin_name` と `uuid` が同じなら、アップロードは上書きになります |
 | plugin_type | | すべて | 種類。`page`・`dashboard`・`view`・`crud`・`button`・`event`・`validator`・`batch`・`api`・`import`・`export`・`document`・`script`・`style`・`trigger` のどれか。カンマ区切りでいくつも書けます |
 | description・author・version | | すべて | 説明・作った人・版。一覧に出ます |
-| route | | page・dashboard・api・view | URL と関数の組み合わせの一覧。`uri`・`method`（`get`・`post`・`put`・`patch`・`delete`）・`function` を書きます。`uri` が空の GET を書かないときは、自動で足されます（呼ぶ関数は page・api は `index`、dashboard は `body`、view は `grid`） |
+| route | | page・dashboard・api・view | URL と関数の組み合わせの一覧。`uri`・`method`（`get`・`post`・`put`・`patch`・`delete`。配列でいくつも書けます）・`function` を書きます。`uri` が空の GET を書かないときは、自動で足されます（呼ぶ関数は page・api は `index`、dashboard は `body`、view は `grid`）。1 つの URL ごとに、`middleware`（登録済みのミドルウェアの別名）と `middleware_except`（下の行と同じ値）も書けます |
+| middleware_except | | page・dashboard・api・view・crud | 外すミドルウェア。`admin.morph`・`admin.bootstrap`・`admin.bootstrap2`・`admin.pjax` だけを書けます（ほかの値は無視されます）。JSON だけを返す URL を速くするときに使います。ログインや権限、ログのミドルウェアは外せません |
 | uri | | page・api・crud | URL のプラグインの部分。書かないときは、`plugin_name` のスネークケース。あとから画面で変えられます |
 | target_tables | | button・event・validator・import・export・document・view・trigger | 対象のテーブル名（カンマ区切り） |
 | event_triggers | | button・event・trigger | 動くとき。ボタン：`grid_menubutton`・`calendar_menubutton`・`form_menubutton_show`・`form_menubutton_create`・`form_menubutton_edit`。イベント：`loading`・`loaded`・`saving`・`saved`・`deleted`・`workflow_action_executing`・`workflow_action_executed`・`notify_executing`・`notify_executed` |
 | label・icon・button_class | | button・document・export など | ボタンの文字・アイコン・クラス |
+| export_types | | export | 出力できる範囲。`all`（すべてのデータ）・`current_page`（表示中のページ）。書かないときは両方です |
 | export_description | | export | エクスポートの画面の説明 |
 | batch_hour・batch_cron | | batch | 毎日動く時刻（0〜23）か、cron の書き方 |
 | command_only | | batch | `true` のときは、決まった時間には動かさず、コマンドだけで動かします |
@@ -33,9 +35,11 @@
 | templates | | すべて | `true` のときは、`templates` フォルダーのテンプレートも入れます。[くわしく](/ja/plugin_quickstart#インストール時にテンプレートをインストールする) |
 
 - target_tables・event_triggers・label・icon・batch_hour などは、アップロードのあとの初めの値です。画面で変えられます。
-- 上書きのアップロードでは、有効・無効と、プラグイン独自の設定（`setCustomOptionForm`）は変わりません。config.json に書いた項目は、config.json の値に戻ります。
-- PHP のファイルは、どれも namespace を `App\Plugins\(名前)`（サブフォルダーでは、そのあとにフォルダー名）にします。`resources`・`database`・`templates` のフォルダーと Blade のファイルは、チェックしません。
-- `resources/views` の Blade は `exment_(plugin_name のスネークケース)::` で、`resources/lang` の言語ファイルも同じ名前で読めます。
+- 新しく入れたプラグインは、有効の状態で始まります。ただし、種類がバッチだけのプラグインは、無効の状態で始まります。
+- 上書きのアップロードでは、有効・無効と、プラグイン独自の設定（`setCustomOptionForm`）は変わりません。config.json に書いた項目は、config.json の値に戻ります。`templates` のテンプレートも、管理者が変えたテーブル・ビュー・フォームなどを残して入れます。
+- PHP のファイルは、どれも namespace を `App\Plugins\(名前)`（サブフォルダーでは、そのあとにフォルダー名）にします。`resources`・`database`・`templates` のフォルダー、Blade のファイル、ionCube で暗号化したファイルは、チェックしません。
+- `resources/views` の Blade は `exment_(plugin_name のスネークケース)::` で、`resources/lang` の言語ファイルも同じ名前で読めます。ページ・ダッシュボード・ボタン・ビュー・CRUDページのクラスでは、`$this->pluginView('Blade の名前', $data)` と書くと、この名前を付けずに Blade を読めます。
+- 種類を 1 つだけ書いたときは、クラスのファイルを `Plugin.php` にします。カンマ区切りでいくつも書いたときは、種類ごとに `PluginPage.php`・`PluginBatch.php` のように分けます（独自の設定は `PluginSetting.php`。[PluginSettingBase](#pluginsettingbase) をご覧ください）。
 - `database/migrations` に Laravel のマイグレーションを入れると、アップロードのときに動きます。ふつうは[カスタムテーブル](/ja/table)（テンプレート）で足ります。
 
 ## PluginBase / プラグイン共通クラス
@@ -126,7 +130,9 @@
 なし
 
 ##### 戻り値
-なし
+| 種類 | 説明 |
+| ---- | ---- |
+| bool,int,null | コマンドの終了コードになります。何も返さないときと true は 0（成功）、false は 1（失敗）、数値はその値です |
 
 ---
 
@@ -146,20 +152,35 @@
 | 名前 | 種類 | 説明 |
 | ---- | ---- | ---- |
 | custom_table | CustomTable | カスタムテーブルのインスタンス |
-| custom_value | CustomValue | 詳細画面でボタンが押下された場合に、そのページのカスタムデータのEloquentインスタンス |
-| selected_custom_values | array | 一覧画面でボタンが押下された場合に、選択されたカスタムデータのEloquentインスタンスの配列 |
+| custom_value | CustomValue | 詳細画面でボタンが押された場合に、そのページのカスタムデータのEloquentインスタンス |
+| selected_custom_values | Collection | 一覧画面でボタンが押された場合に、選択されたカスタムデータのEloquentインスタンスのコレクション（選択がないときは空） |
 
 
 ### 関数一覧
 
 #### execute
-ボタン押下時の処理を実行します。実行したい処理を、こちらの関数内に記載してください。
+ボタンが押されたときの処理を実行します。実行したい処理を、こちらの関数内に記載してください。
 
 ##### 引数
 なし
 
 ##### 戻り値
+| 種類 | 説明 |
+| ---- | ---- |
+| mixed | 何も返さないときは、「実行しました」と表示します。false はエラー、配列は画面への応答（`result`・`toastr`・`swaltext`・`redirect` など）、RedirectResponse はその URL への移動、Response はそのまま返します |
+
+---
+
+#### enableRender
+ボタンを表示するかどうかを返します。データの状態によってボタンを出さないときに使います。
+
+##### 引数
 なし
+
+##### 戻り値
+| 種類 | 説明 |
+| ---- | ---- |
+| bool | false のときは、ボタンを表示しません。初期値は true |
 
 ---
 
@@ -300,6 +321,34 @@
 
 ---
 
+#### (protected)called
+Excel のテンプレート（document.xlsx）を読み込んだ直後、データの値を書き込む前に呼び出される関数です。  
+シートに独自の値を足すときに使います。
+
+##### 引数
+| 名前 | 種類 | 説明 |
+| ---- | ---- | ---- |
+| $spreadsheet | \PhpOffice\PhpSpreadsheet\Spreadsheet | 出力中のブック |
+
+##### 戻り値
+なし
+
+---
+
+#### (protected)saving
+データの値を書き込んだあと、ファイルを保存する直前に呼び出される関数です。  
+書き込んだ結果に手を加えるときに使います。
+
+##### 引数
+| 名前 | 種類 | 説明 |
+| ---- | ---- | ---- |
+| $spreadsheet | \PhpOffice\PhpSpreadsheet\Spreadsheet | 出力中のブック |
+
+##### 戻り値
+なし
+
+---
+
 
 
 
@@ -318,12 +367,15 @@
 | custom_value | CustomValue | カスタムデータのEloquentインスタンス（カスタムデータに関わらないイベントの時はnull） |
 | isCreate | bool | 新規作成データかどうか |
 | isDelete | bool | 削除済データかどうか |
+| isForceDelete | bool | 完全に削除するデータかどうか（deleted のイベント） |
+| workflow_action | WorkflowAction | 実行したワークフローのアクション（ワークフローのイベントのときだけ） |
+| notify | Notify | 実行した通知（通知のイベントのときだけ） |
 
 ##### PluginOptionEvent（PluginOptionBaseを継承）
 | 名前 | 種類 | 説明 |
 | ---- | ---- | ---- |
 | is_modal | bool | イベントが発生したページがモーダルフォームかどうか |
-| event_type | PluginEventType | イベントの種類<br>（loading：ロード時、saving：保存前、saved：保存後、workflow_action_executing：ワークフロー実行直前、workflow_action_executed：ワークフロー実行直後、notify_executing：通知実行直前、notify_executed：通知実行後） |
+| event_type | PluginEventType | イベントの種類<br>（loading：読み込み時、loaded：読み込み後、saving：保存前、saved：保存後、deleted：削除後、workflow_action_executing：ワークフロー実行直前、workflow_action_executed：ワークフロー実行直後、notify_executing：通知実行直前、notify_executed：通知実行後） |
 | page_type | PluginPageType | イベントが発生したページの種類<br>（list：一覧画面、create：新規作成画面、edit：編集画面、show：詳細画面） |
 
 
@@ -392,19 +444,22 @@
 
 #### execute
 エクスポート処理として呼び出される関数です。  
-こちらの関数に、エクスポート処理を実装してください。
+こちらの関数に、エクスポート処理を実装してください。抽象関数のため、必ず定義します。
 
 ##### 引数
 なし
 
 ##### 戻り値
-なし
+| 種類 | 説明 |
+| ---- | ---- |
+| string,mixed | 作ったファイルの一時パス（`getTmpFullPath()` で取得したパスなど）。このファイルがダウンロードされ、そのあと自動で削除されます |
 
 ---
 
 
 #### getFileName
 エクスポート処理の結果としてダウンロードされるファイルの名前を設定する関数です。  
+抽象関数のため、必ず定義します。戻り値の型 `: string` も書いてください（`public function getFileName(): string`）。
 
 ##### 引数
 なし
@@ -413,6 +468,19 @@
 | 種類 | 説明 |
 | ---- | ---- |
 | string | エクスポート結果のダウンロードファイル名 |
+
+
+---
+
+#### そのほかに使える関数
+execute の中で使える関数です。
+
+| 名前 | 戻り値 | 説明 |
+| ---- | ---- | ---- |
+| (protected)getData() | array | 出力するデータ。1 件ごとに、列名（`id`・`value.列名`・`created_at` など）をキーにした連想配列 |
+| (protected)getViewData() | array | 今のビューの列で出力するデータ。1 件ごとの連想配列です |
+| (protected)getRecords() | Collection | 出力するカスタムデータのコレクション |
+| getTmpFullPath() | string | 一時ファイルのフルパス。呼ぶたびに同じパスを返します |
 
 
 ---
@@ -532,6 +600,71 @@ jsファイルのパスを取得する関数です。
 
 ---
 
+#### getCssJsUrl
+public フォルダーのファイルの URL を取得する関数です。URL の末尾には、プラグインの版（`?ver=版`）が付きます。
+
+##### 引数
+| 名前 | 種類 | 説明 |
+| ---- | ---- | ---- |
+| fileName | string | public フォルダーからのファイルのパス |
+| asPublicForm | bool | 公開フォームの画面で使う URL にするときは true。（初期値は false） |
+
+##### 戻り値
+| 種類 | 説明 |
+| ---- | ---- |
+| string,null | ファイルの URL。公開フォームの画面でないのに asPublicForm を true にしたときは null |
+
+
+---
+
+
+
+## PluginSettingBase
+種類をいくつも持つプラグインで、プラグイン独自の設定を定義するための抽象クラスです。  
+`PluginSetting.php` にこのクラスを継承したクラスを作り、`useCustomOption` を true にして、`setCustomOptionForm` を定義してください。  
+種類が 1 つだけのプラグインでは使いません（その種類のクラスに定義します）。
+
+- namespace Exceedone\Exment\Services\Plugin
+- trait Exceedone\Exment\Services\Plugin\PluginBase
+
+##### プロパティ
+なし
+
+---
+
+
+
+## PluginTriggerBase
+プラグイン(トリガー)のクラスです。ボタンとイベントの両方で動くプラグインを作るときに継承します。  
+config.json の `event_triggers` に、ボタンの値とイベントの値を混ぜて書けます。
+
+- namespace Exceedone\Exment\Services\Plugin
+- trait Exceedone\Exment\Services\Plugin\PluginBase
+- trait Exceedone\Exment\Services\Plugin\PluginEventTrait
+- trait Exceedone\Exment\Services\Plugin\PluginButtonTrait
+
+##### プロパティ
+| 名前 | 種類 | 説明 |
+| ---- | ---- | ---- |
+| custom_table | CustomTable | カスタムテーブルのインスタンス |
+| custom_value | CustomValue | カスタムデータのEloquentインスタンス |
+| isCreate | bool | 新規作成データかどうか |
+| workflow_action | WorkflowAction | 実行したワークフローのアクション（ワークフローのイベントのときだけ） |
+| notify | Notify | 実行した通知（通知のイベントのときだけ） |
+
+### 関数一覧
+
+#### execute
+ボタンが押されたとき、またはイベントが発生したときに実行したい処理を、こちらの関数内に記載してください。
+
+##### 引数
+なし
+
+##### 戻り値
+なし
+
+---
+
 
 
 ## PluginValidatorBase
@@ -548,7 +681,7 @@ jsファイルのパスを取得する関数です。
 | original_value | CustomValue | カスタムデータの変更前インスタンス |
 | input_value | array | 画面入力値を格納した連想配列（キー：列名、値：入力値） |
 | called_type | ValidateCalledType | 呼び出し元の種類<br>（form：フォーム、import：インポート、api：API） |
-| messages | array | エラーメッセージを格納します<br>（キー：列名、値：エラーメッセージ※複数ある場合は配列） |
+| messages | array | (protected)エラーメッセージを格納します<br>（キー：列名、値：エラーメッセージ※複数ある場合は配列）。キーの頭には、自動で「value.」が付きます |
 
 
 ### 関数一覧
@@ -562,7 +695,7 @@ jsファイルのパスを取得する関数です。
 ##### 戻り値
 | 種類 | 説明 |
 | ---- | ---- |
-| boolean | バリデーションの結果（true：正常、false：エラーあり） |
+| boolean | バリデーションの結果（true：正常、false：エラーあり）。false のときに、messages のエラーメッセージを表示します |
 
 #### validateDestroy
 カスタムデータ削除前に、バリデーションを実行します。実行したい処理は、こちらの関数内に記載してください。
@@ -570,12 +703,12 @@ jsファイルのパスを取得する関数です。
 ##### 引数
 | 名前 | 種類 | 説明 |
 | ---- | ---- | ---- |
-| $custom_value | CustomValue | カスタムデータのインスタンス  |
+| $model | CustomValue | 削除するカスタムデータのインスタンス  |
 
 ##### 戻り値
 | 種類 | 説明 |
 | ---- | ---- |
-| array | バリデーションの結果とメッセージ（true：正常、false：エラーあり） |
+| array,false,null | バリデーションの結果とメッセージ（`status` が false のときは削除しません）。false を返すと、決まったエラーメッセージで削除を止めます。何も返さないときは、削除します |
 
 ~~~ php
         [
@@ -604,8 +737,8 @@ jsファイルのパスを取得する関数です。
 | ---- | ---- | ---- |
 | custom_table | CustomTable | カスタムテーブルのインスタンス |
 | custom_view | CustomView | カスタムビューのインスタンス |
-| useBox | bool | 一覧にボタンを表示するか |
-| useBoxButtons | array | どのボタンを表示するか<br>（newButton：新規、menuButton：メニュー、viewButton：ビュー） |
+| useBox | bool | 一覧を枠（ビューの名前とボタンのある Box）で囲むかどうか。false のときは、grid の内容だけを表示します（ボタンも出ません）。初期値は true |
+| useBoxButtons | array | 枠に表示するボタン<br>（newButton：新規、menuButton：メニュー、viewButton：ビュー）。初期値は 3 つすべて |
 
 
 ### 関数一覧
@@ -625,11 +758,25 @@ jsファイルのパスを取得する関数です。
 
 #### setViewOptionForm
 ビュー独自の設定を定義します。詳細は[こちら](/ja/plugin_quickstart#プラグイン設定画面で独自の設定を行う)をご参照ください。  
+引数は参照渡し（`&`）ではありません。`public function setViewOptionForm($form)` と書いてください。
 
 ##### 引数
 | 名前 | 種類 | 説明 |
 | ---- | ---- | ---- |
-| &$form | \ExmentAdminCore\Admin\Form | 管理画面ライブラリ(exment-admin-core、v6.x以前はlaravel-admin)のフォームインスタンス |
+| $form | \ExmentAdminCore\Admin\Form | 管理画面ライブラリ(exment-admin-core、v6.x以前はlaravel-admin)のフォームインスタンス |
+
+##### 戻り値
+なし
+
+---
+
+#### setColumnFields・setFilterFields・setSortFields
+setViewOptionForm の中で呼ぶと、ふつうのビューと同じ「表示する列」「絞り込み」「並べ替え」の設定欄をフォームに足します。
+
+##### 引数
+| 名前 | 種類 | 説明 |
+| ---- | ---- | ---- |
+| &$form | \ExmentAdminCore\Admin\Form | 設定のフォーム |
 
 ##### 戻り値
 なし
@@ -675,6 +822,7 @@ jsファイルのパスを取得する関数です。
 | ---- | ---- |
 | key | データ取得やHTMLの各要素のnameなどに設定する、項目名。英数字で入力してください |
 | label | 一覧画面などの項目名に使用する文言 |
+| primary | キーの項目に true を設定。必ず 1 つだけ設定してください |
 | grid | 一覧画面で表示する項目に設定。表示順に整数を記入してください |
 | show | 詳細画面で表示する項目に設定。表示順に整数を記入してください |
 | create | 新規作成画面で表示する項目に設定。表示順に整数を記入してください |
