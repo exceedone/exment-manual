@@ -4,6 +4,7 @@
 ## v7.3.3 (2026/12/xx)
 - Update with `composer update` (or replace a zip site), then run `php artisan exment:update`. The database is updated.
 - Requirements: tested on PHP 8.3 and 8.4. <span class="red bold">PHP 8.5 is supported from Exment 7.4 (7.3.x cannot be installed on PHP 8.5).</span> PHP 8.2's security support ends on December 31, 2026 ([Requirements](/server)).
+- Docker ([docker-exment](https://github.com/exceedone/docker-exment)): the MariaDB container is 10.11 instead of 10.4, and the PHP image is on Debian 13. The nginx, redis and phpMyAdmin images are fixed to a version line ([Docker setup](/install_docker)). The data of a MariaDB container is upgraded when 10.11 first starts on it; take a backup before.
 - <span class="red bold">New features are off at first.</span> Turn them on in [Feature management](/feature).
 - **New features**
     - Site design (themes): choose a theme on [Appearance] and set its colors and logo. The left menu is split into the settings and the daily screens. The first theme is the official plugin "Corporate" ([Site design](/site_theme)). Off at first
