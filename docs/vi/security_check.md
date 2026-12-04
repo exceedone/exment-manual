@@ -27,7 +27,7 @@ Khi cài đặt, trên màn hình "Kiểm tra yêu cầu hệ thống" cũng hi�
 | Những thứ không được để lộ ra bên ngoài | Đặt để `.env`, `.git`, `storage`, `vendor` không mở được từ trình duyệt (phải là 403 hoặc 404) |
 | Mật khẩu của quản trị viên hệ thống | Không dùng mật khẩu để nguyên như lúc đầu, hoặc mật khẩu giống mã người dùng. Đổi ở "Cài đặt" của menu người dùng ở góc trên bên phải |
 | Xác thực hai yếu tố | Ngoài mật khẩu, xác nhận đăng nhập bằng mã của email hoặc ứng dụng xác thực ([Thiết lập đăng nhập](/vi/login_setting)) |
-| Bản sao khóa mã hóa | Khi khóa nằm trong .env và có cột mã hóa, kiểm tra đã tạo bản sao khóa chưa. Có cảnh báo cho đến khi tạo bản sao bằng `php artisan exment:data-key export`. Nếu mất khóa, giá trị đã mã hóa không đọc được, và bản sao lưu của Exment không chứa khóa ([Giữ bản sao khóa tách khỏi máy chủ](/vi/column_encrypted?id=giữ-bản-sao-khóa-tách-khỏi-máy-chủ)). Từ v7.3.3 |
+| Bản sao khóa mã hóa | Khi khóa nằm trong .env và có cột mã hóa, kiểm tra đã tạo bản sao khóa chưa. Có cảnh báo cho đến khi tạo bản sao bằng `php artisan exment:data-key export`. Nếu mất khóa, giá trị đã mã hóa không đọc được, và bản sao lưu của Exment không chứa khóa ([Giữ bản sao khóa tách khỏi máy chủ](/vi/column_encrypted?id=giữ-bản-sao-khóa-tách-khỏi-máy-chủ)). Từ v7.4.0 |
 
 ### Ví dụ thiết lập header bảo mật
 Thêm các dòng sau vào máy chủ Web. Thêm xong thì nạp lại máy chủ Web (.htaccess của Apache có hiệu lực ngay), rồi kiểm tra lại trên màn hình này.

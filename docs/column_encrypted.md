@@ -38,7 +38,7 @@ The keys can also be kept in AWS KMS, AWS Secrets Manager or Vault (`EXMENT_DATA
 1. In the [custom column](/column) settings, open the column (or make a new one).
 2. Set "Store encrypted" to YES.
 3. Choose "Characters shown when masked" (0 to 4, 4 at first). With 4, the last 4 characters are shown, like `****8765`. With 0, only `****`. A short value (not longer than twice that number) is masked whole.
-4. The first time a column is encrypted, check "Copy of the key" (v7.3.3 or later; see "[Keep a copy of the keys apart from the server](/column_encrypted?id=keep-a-copy-of-the-keys-apart-from-the-server)" below).
+4. The first time a column is encrypted, check "Copy of the key" (v7.4.0 or later; see "[Keep a copy of the keys apart from the server](/column_encrypted?id=keep-a-copy-of-the-keys-apart-from-the-server)" below).
 5. Press [Save].
 
 ## The permission "Show encrypted values"
@@ -85,7 +85,7 @@ php artisan exment:encrypt-column (table name) (column name)
 ## Keep a copy of the keys apart from the server
 An encrypted value cannot be read again if its key is lost. A backup of Exment does not hold the keys. In case the server breaks, keep a copy of the keys apart from the server and its backups.
 
-Note: the check the first time a column is encrypted, `export` and `import` are available in Exment v7.3.3 and later.
+Note: the check the first time a column is encrypted, `export` and `import` are available in Exment v7.4.0 and later.
 
 ### The check the first time a column is encrypted
 The first time "Store encrypted" of a column is set to YES, the field "Copy of the key" is shown. The column cannot be saved until "A copy of the key is kept in a safe place apart from the server" is checked.  

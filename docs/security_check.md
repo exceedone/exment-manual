@@ -34,7 +34,7 @@ When you save the initial setting and something should be fixed right away, this
 | Versions of Exment and the plugins | Keep Exment and the official plugins up to date: Exment by the [update](/update), the official plugins in [Feature Management](/feature) |
 | Versions of PHP and the database | Use versions that still get security fixes (PHP 8.3 or later, MySQL 8.0, MariaDB 10.11, SQL Server 2016 or later) |
 | The session cookie | The login cookie cannot be read by JavaScript, is not sent with requests from other sites, and is sent only over https when the site uses https |
-| Copy of the encryption keys | When the keys are in .env and there is an encrypted column, whether a copy of the keys was made. A warning is shown until a copy is made with `php artisan exment:data-key export`. A value cannot be read if its key is lost, and a backup of Exment does not hold the keys ([Keep a copy of the keys apart from the server](/column_encrypted?id=keep-a-copy-of-the-keys-apart-from-the-server)). From v7.3.3 |
+| Copy of the encryption keys | When the keys are in .env and there is an encrypted column, whether a copy of the keys was made. A warning is shown until a copy is made with `php artisan exment:data-key export`. A value cannot be read if its key is lost, and a backup of Exment does not hold the keys ([Keep a copy of the keys apart from the server](/column_encrypted?id=keep-a-copy-of-the-keys-apart-from-the-server)). From v7.4.0 |
 
 ### Examples of the security headers
 Add these lines to the web server. Then reload the web server (an Apache .htaccess works as it is), and check again on this page.

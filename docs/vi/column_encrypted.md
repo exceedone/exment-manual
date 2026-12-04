@@ -38,7 +38,7 @@ Khóa cũng có thể đặt ở AWS KMS, AWS Secrets Manager hoặc Vault (`EXM
 1. Trong thiết lập [cột tùy chỉnh](/vi/column), mở cột cần mã hóa (khi tạo mới cũng vậy).
 2. Đặt "Lưu ở dạng mã hóa" thành YES.
 3. Chọn "Số ký tự hiện khi che" (0 đến 4, ban đầu là 4). Với 4, hiện 4 ký tự cuối như `****8765`. Với 0, chỉ hiện `****`. Giá trị ngắn (không dài hơn hai lần số đó) được che toàn bộ.
-4. Khi mã hóa một cột lần đầu, đánh dấu "Bản sao khóa" (từ v7.3.3; xem "[Giữ bản sao khóa tách khỏi máy chủ](/vi/column_encrypted?id=giữ-bản-sao-khóa-tách-khỏi-máy-chủ)" ở dưới).
+4. Khi mã hóa một cột lần đầu, đánh dấu "Bản sao khóa" (từ v7.4.0; xem "[Giữ bản sao khóa tách khỏi máy chủ](/vi/column_encrypted?id=giữ-bản-sao-khóa-tách-khỏi-máy-chủ)" ở dưới).
 5. Bấm [Lưu].
 
 ## Quyền "Xem giá trị đã mã hóa"
@@ -85,7 +85,7 @@ php artisan exment:encrypt-column (tên bảng) (tên cột)
 ## Giữ bản sao khóa tách khỏi máy chủ
 Nếu mất khóa, giá trị đã mã hóa không thể đọc lại. Bản sao lưu của Exment không chứa khóa. Để phòng khi máy chủ hỏng, hãy giữ một bản sao khóa bên ngoài máy chủ và các bản sao lưu của nó.
 
-※ Việc xác nhận khi mã hóa lần đầu, `export` và `import` có từ Exment v7.3.3.
+※ Việc xác nhận khi mã hóa lần đầu, `export` và `import` có từ Exment v7.4.0.
 
 ### Xác nhận khi mã hóa một cột lần đầu
 Khi đặt "Lưu ở dạng mã hóa" của một cột thành YES lần đầu, mục "Bản sao khóa" hiện ra. Nếu chưa đánh dấu "Đã lưu bản sao khóa ở nơi an toàn bên ngoài máy chủ" thì không lưu được.  
