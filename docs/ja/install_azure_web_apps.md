@@ -1,7 +1,7 @@
 # (上級者向け、ベータ版)Azure Web Appsによる環境構築
 Azure App Service（Web Apps）の Linux と、Azure Database for MySQL に Exment をインストールする手順です。
 
-> **この手順は、2026 年 12 月時点の Microsoft のドキュメントをもとに書いたもので、まだ実際の Azure のサブスクリプションでは試していません。** 本番で使うときは、仮想マシン（Linux）に[Linuxによる環境構築](/ja/install_linux)の手順で入れるか、[Docker](/ja/install_docker)を使う方法が、確かめ済みの方法です。
+> **この手順は、実際の Azure のサブスクリプションで 1 回試しました（2026 年 12 月：Exment 7.3.1、App Service Linux PHP 8.3 の Basic B1、Azure Database for MySQL フレキシブル サーバー 8.4 のバースト可能 B1ms）。** インストール・10MB のファイルのアップロード・コマンドからのバックアップは動きました。Basic のプランでは、画面と決まった時間の処理が遅くなりました（手順 7）。本番で使うときは、仮想マシン（Linux）に[Linuxによる環境構築](/ja/install_linux)の手順で入れるか、[Docker](/ja/install_docker)を使う方法が、確かめ済みの方法です。
 
 全体の流れは次のとおりです。
 
@@ -75,7 +75,8 @@ Azure ポータルで「App Service」→「作成」→「Web アプリ」を�
 - ランタイム スタック : PHP 8.3
 - オペレーティング システム : Linux
 - 地域 : 任意（MySQL と同じ地域にします）
-- 料金プラン : Basic 以上
+- 料金プラン : Basic 以上  
+※Basic B1 で試したところ、画面が開くまでに 2 秒〜60 秒あまり、`php artisan` の 1 回の起動に 1〜2 分半かかりました。Exment のファイルが `/home`（ネットワークのストレージ）にあるためです。実際に使うときは、上の料金プランも考えてください（どれだけ速くなるかは確かめていません）。
 
 作ったあと、Web アプリの「設定」→「構成」→「全般設定」で、次のように設定します。
 
@@ -94,7 +95,7 @@ Exment（Laravel）は、`public` フォルダーを Web の入り口にしま�
 nginx の設定ファイル（`/etc/nginx/sites-available/default`）を直接書きかえても、再起動で元に戻ります。そこで、設定ファイルを Exment のフォルダーに置いておき、起動するたびにコピーするようにします。
 
 **(1) Exment のルートフォルダーに、`default` という名前のファイルを作ります。**  
-次の内容は、Microsoft のサンプル（[laravel-tasks の default](https://github.com/Azure-Samples/laravel-tasks/blob/main/default)）に、アップロードできるファイルの大きさ（`client_max_body_size`）を足したものです。nginx は、初期値では 1MB より大きいファイルを受け付けません。Exment の推奨値（10MB）に合わせて、手順 4 の `upload_max_filesize`・`post_max_size` と同じ大きさにしてください。
+次の内容は、Microsoft のサンプル（[laravel-tasks の default](https://github.com/Azure-Samples/laravel-tasks/blob/main/default)）に、アップロードできるファイルの大きさ（`client_max_body_size`）を足したものです。nginx は、初期値では 1MB より大きいファイルを受け付けません。Exment の推奨値（10MB）までのファイルをアップロードするには、ファイルより少し大きくします（送るデータには、ほかの入力の値も入るため）。試したところ、`10M` ではちょうど 10MB（10,485,760 バイト）のファイルが「413」で断られ、`20M` では受け付けられました。手順 4 の `post_max_size` も同じ値にしてください。
 
 ~~~
 server {
@@ -104,7 +105,7 @@ server {
     index  index.php index.html index.htm;
     server_name  example.com www.example.com;
     port_in_redirect off;
-    client_max_body_size 10M;
+    client_max_body_size 20M;
 
     location / {
         index  index.php index.html index.htm hostingstart.html;
@@ -186,7 +187,7 @@ mkdir ini
 echo "memory_limit = 512M" >> ini/exment.ini
 echo "max_input_vars = 3000" >> ini/exment.ini
 echo "upload_max_filesize = 10M" >> ini/exment.ini
-echo "post_max_size = 10M" >> ini/exment.ini
+echo "post_max_size = 20M" >> ini/exment.ini
 echo "max_execution_time = 180" >> ini/exment.ini
 ~~~
 
@@ -242,6 +243,8 @@ composer require exceedone/exment=^7.0 -W
 php artisan vendor:publish --provider="Exceedone\Exment\ExmentServiceProvider"
 php artisan passport:keys
 ~~~
+
+※試したところ、PC から Azure の MySQL につながらないとき、PC での `php artisan` のコマンド（`composer require` の最後の `package:discover` など）が、数分止まることがありました。そのときは、コマンドの前に `DB_HOST=127.0.0.1` を付けて動かしてください（例：`DB_HOST=127.0.0.1 php artisan passport:keys`）。そのコマンドのあいだだけ値が変わり、`.env` は変わりません。
 
 最後に、手順 3 の `default` のファイルを、このフォルダー（`artisan` と同じ場所）に置きます。
 
@@ -333,14 +336,14 @@ zip exment-schedule.zip run.sh settings.job
 - トリガー : スケジュール済み（Scheduled）
 - CRON 式 : `0 * * * * *`
 
-**(5) 動いているか確かめます。** WebJob の「ログ」で、毎分動いているかを確かめます。Exment の側では、`.env` に `EXMENT_DEBUG_MODE_SCHEDULE=true` を足すと、`storage/logs/laravel.log` に毎分ログが出ます（[タスクスケジュール](/ja/additional_task_schedule)の「ログ出力」）。確かめたら、この設定は消してください。
+**(5) 動いているか確かめます。** WebJob の「ログ」で、毎分動いているかを確かめます。Exment の側では、`.env` に `EXMENT_DEBUG_MODE_SCHEDULE=true` を足すと、`storage/logs/laravel.log` に毎分ログが出ます（[タスクスケジュール](/ja/additional_task_schedule)の「ログ出力」）。確かめたら、この設定は消してください。SSH で `echo` を使って足すときは、先に `.env` の最後の行が改行で終わっているかを確かめてください（インストールのあとは改行がないことがあり、そのままだと最後の行につながってしまいます）。
 
 この方法の注意点です。
 
 - **常時接続（Always On）が必要です**（手順 2）。オフだと、20 分アクセスがないとアプリが止まり、WebJob も動きません。常時接続は Basic 以上の料金プランで使えます。
 - スケジュールで動く WebJob は、Web アプリを複数台にしても、そのうち 1 台だけで動きます（同じ処理が 2 回動くことはありません）。
 - デプロイを GitHub などのソース管理につないでいるときは、ポータルから WebJob を追加できません。その場合は、`run.sh` と `settings.job` を Exment のフォルダーの `App_Data/jobs/triggered/exment-schedule/` に置いて、一緒にデプロイします。
-- この方法は、まだ実際の Azure で確かめていません。WebJob が Exment の PHP・ファイル・アプリ設定を使えるかは、上の (5) で必ず確かめてください。**うまく動かないときは、小さな Linux の仮想マシンか Docker で、cron から `php artisan schedule:run` を動かしてください。** その場合、添付ファイルなどを App Service の `/home` に置いていると、ほかのサーバーからは読めないため、手順 8 の Azure Blob Storage に置く必要があります。
+- 試した結果（Basic B1）：WebJob から、Exment の PHP・ファイル・`.env` を使って `php artisan schedule:run` を動かせ、Exment の処理も動きました。ただ、`php artisan` の 1 回の起動に 1〜2 分半かかり（ファイルが `/home` のネットワークのストレージにあるため）、1 回が 2〜4 分続いて次の回が待たされるので、処理は 3〜4 分おきにしか動きませんでした。お使いのプランで何分おきに動くかを、上の (5) で確かめてください。**毎分動かす必要があるときは、小さな Linux の仮想マシンか Docker で、cron から `php artisan schedule:run` を動かしてください。** その場合、添付ファイルなどを App Service の `/home` に置いていると、ほかのサーバーからは読めないため、手順 8 の Azure Blob Storage に置く必要があります。
 
 ### 8. ファイル・セッション（スケールアウトするとき）
 
@@ -364,8 +367,8 @@ Web アプリを複数台にする（スケールアウトする）ときは、�
 ~~~
 
 ### バックアップ
-App Service の PHP の環境には、`mysql`・`mysqldump` のコマンドが入っていません。そのため、Exment の画面からのバックアップ・リストア（[バックアップ](/ja/backup)）は、データベースの部分が動かない見込みです。  
-データベースは、Azure Database for MySQL の自動バックアップを使ってください（初期値で毎日取られ、7 日間残ります。1〜35 日に変えられます。任意の時点に戻せます）。添付ファイルなどは、`/home/site/wwwroot/storage` を別に保存するか、Azure Blob Storage に置いてください。
+App Service の PHP の環境には、`mysql`・`mysqldump` のコマンドが入っています（2026 年 12 月時点で MariaDB 10.11 のクライアント）。試したところ、MySQL 8.4 に対して `php artisan exment:backup` のバックアップがエラーなしで終わりました（リストアは試していません）。[バックアップ](/ja/backup)を見てください。  
+あわせてデータベースは、Azure Database for MySQL の自動バックアップを使ってください（初期値で毎日取られ、7 日間残ります。1〜35 日に変えられます。任意の時点に戻せます）。添付ファイルなどは、`/home/site/wwwroot/storage` を別に保存するか、Azure Blob Storage に置いてください。
 
 ### アップデート
 Exment をアップデートするときは、手元のフォルダーで `composer update` を実行し、手順 5 と同じように zip にしてデプロイしたあと、SSH で次のコマンドを実行します（[アップデート](/ja/update)）。
@@ -385,12 +388,12 @@ php artisan exment:update --force
 | Exment の画面でなく、App Service の初期のページや 404 が出る | 手順 3 のスタートアップ コマンドが保存されているか、`/home/site/wwwroot/default` があるか、`default` の改行コードが LF か。ログ ストリームで起動のログを確かめます |
 | 「413 Request Entity Too Large」が出る | `default` の `client_max_body_size` と、手順 4 の `upload_max_filesize`・`post_max_size` |
 | `PHP_INI_SCAN_DIR` を足したら、すべて 404 になった | 値が `/usr/local/etc/php/conf.d:/home/site/ini` のように、もともとのフォルダーを `:` で区切って残しているか |
-| php.ini の値が変わらない | `/home/site/ini` に .ini があるか、Web アプリを再起動したか。SSH の `php -i` で値を確かめます |
+| php.ini の値が変わらない | `/home/site/ini` に .ini があるか、Web アプリを再起動したか。SSH にはアプリ設定が渡らないため、SSH の `php -i` は `/home/site/ini` を読みません。`PHP_INI_SCAN_DIR=/usr/local/etc/php/conf.d:/home/site/ini php -i` で確かめます |
 | 「Connections using insecure transport are prohibited」が出る | `MYSQL_ATTR_SSL_CA=/etc/ssl/certs/ca-certificates.crt` が `.env` かアプリ設定にあるか |
 | データベースにつながらない（時間切れ） | MySQL のネットワークの設定（Azure サービスからのアクセスの許可、または VNet 統合）。ファイアウォールの変更は、反映まで 5 分ほどかかることがあります |
 | 画面の URL が http になる・ログインのあとで戻ってしまう | `APP_URL` が https か、`ADMIN_HTTPS`・`ADMIN_USE_APP_URL`・`ADMIN_TRUST_PROXY_IPS`（[リバースプロキシ](/ja/additional_reverse_proxy)） |
 | 「No application encryption key has been specified.」などのエラー | `APP_KEY` が `.env` かアプリ設定にあるか |
 | 通知・自動バックアップが動かない | 常時接続がオンか、`WEBSITE_SKIP_RUNNING_KUDUAGENT=false` か、WebJob のログ、`EXMENT_DEBUG_MODE_SCHEDULE=true` のログ（手順 7） |
-| 画面からのバックアップが失敗する | `mysqldump` がないためです。データベースは Azure Database for MySQL の自動バックアップを使います（上の「バックアップ」） |
+| バックアップが失敗する | `storage/app/backup-runs` のログ。データベースは、Azure Database for MySQL の自動バックアップも使えます（上の「バックアップ」） |
 | SSH で変えたファイルが、再起動で元に戻った | `/home` の外のファイルは残りません。設定は `/home` の下に置き、起動のたびに使うものはスタートアップ コマンドでコピーします |
 | ログに `GET /robots933456.txt` の 404 が出る | App Service が動いているかを確かめるためのもので、問題ありません |
