@@ -24,6 +24,8 @@ This is on the [Basic Setting] screen. Decide the basic information of the site,
 
 > ※In v7.3.3 and later, when "Site design (stage 1)" is set to "Use" in [Feature management](/feature), the site logo, the site logo (small), the site favicon (ico), the site skin, the site menu layout and the screen design are changed in "Appearance", not on this screen. The values are the same settings. See [Site design (Appearance and themes)](/site_theme).
 
+![The note on "Appearance" in the system settings](img/system_setting/system_setting_moved_to_appearance.png)
+
 - The menu layout (the shape of the menu) of Exment has two types: "Default" and "Small Icon".  
 See the images below for the difference.
 - The menu layout shown at first is decided in [Site menu layout](/system_setting?id=site-menu-layout). You can also switch it each time by pressing the place in the red frame in the image.

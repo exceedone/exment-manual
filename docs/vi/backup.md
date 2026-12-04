@@ -176,6 +176,8 @@ Khi khôi phục xong, chế độ bảo trì tự động được hủy. Nếu
 - Từ v7.3.3, khi khôi phục từ màn hình đã chạy đến cuối nhưng một số bước bị lỗi, thông báo của lần chạy đó (ví dụ: các bảng của Exment chưa đủ nên cần chạy `php artisan exment:update`) hoặc "Quá trình khôi phục đã chạy đến cuối, nhưng có bước bị lỗi. Hãy xem nhật ký (log) của lần chạy." sẽ hiển thị, và trang chi tiết của lần chạy đó sẽ mở ra. Hãy xử lý theo nội dung hiển thị.
 - Các migration mà lần khôi phục đã chạy được ghi vào nhật ký của lần chạy đó (từ v7.3.3).
 
+![Trang của lần khôi phục kết thúc có lỗi](img/backup/restore_ended_with_errors.png)
+
 
 ### Chọn từ danh sách bản sao lưu
 Đây là cách chọn tệp cần khôi phục từ danh sách các bản sao lưu đã thực hiện trước đây để phục hồi dữ liệu.  
@@ -290,6 +292,8 @@ Cũng có thể đặt tệp sao lưu ở nơi khác. Nếu đặt ở nơi khá
 ### Khi hiển thị "Không đọc được view …" trước khi sao lưu
 ※Thông báo từ v7.3.3.
 
+![Cảnh báo về view (nhật ký thực thi)](img/backup/view_unreadable.png)
+
 Trên MySQL và MariaDB, view của cơ sở dữ liệu lưu người dùng đã tạo ra nó (DEFINER). Ở site đã chuyển sang máy chủ khác hoặc người dùng cơ sở dữ liệu khác, người dùng đó có thể không tồn tại và view không đọc được. Từ v7.3.3, các view được kiểm tra trước khi sao lưu, và view không đọc được sẽ hiển thị cảnh báo. Việc sao lưu vẫn tiếp tục mà không gồm view (từ v7.2.9, bản sao lưu không gồm view).
 
 - **View của Exment** (`view_workflow_start`, `view_workflow_value_unions`): màn hình quy trình có thể không mở được. Chạy lệnh sau trên máy chủ để tạo lại view bằng người dùng cơ sở dữ liệu hiện tại.
@@ -305,3 +309,5 @@ Từ v7.3.3, view của Exment được tạo với `SQL SECURITY INVOKER` (ch�
 ### Khi hiển thị "Thiếu bảng nhật ký thực thi"
 Nếu màn hình sao lưu hiển thị "Thiếu bảng nhật ký thực thi" (bảng backup_runs), cơ sở dữ liệu chưa ở dạng của phiên bản hiện tại. Hãy chạy `php artisan exment:update` trên máy chủ (từ v7.3.3, màn hình cũng hiển thị lệnh này).  
 Sau khi chạy `php artisan exment:update` cho bản sao lưu của v6 đã khôi phục, các lần chạy trước đó vẫn hiển thị trong "Lịch sử chạy", và trang chi tiết vẫn mở được (từ v7.3.3).
+
+![Khi thiếu bảng nhật ký thực thi](img/backup/no_runs_table.png)

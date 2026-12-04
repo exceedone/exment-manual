@@ -30,12 +30,18 @@ Theme chỉ được áp dụng cho màn hình site (màn hình đăng nhập c�
 1. Trong [Quản lý tính năng](/vi/feature), đặt "Thiết kế site (giai đoạn 1)" thành "Sử dụng".
 2. Mục "Giao diện" được thêm vào cuối "Cài đặt quản trị" của menu bên trái (URL `/appearance`).
 
+![Quản lý chức năng: "Thiết kế site (giai đoạn 1)"](img/site_theme/feature_site_design.png)
+
 Chỉ bật tính năng thì giao diện chưa thay đổi. Thay đổi duy nhất là menu bên trái được tách làm hai (xem "Menu bên trái" bên dưới). Giao diện của màn hình site thay đổi khi chọn theme khác "Chuẩn".
 
 > ※Ở site đã sắp xếp menu theo thứ tự chuẩn, "Cài đặt quản trị" có thể mang tên "Cài đặt: Hệ thống".
 
 ## Menu bên trái
 Khi bật tính năng, menu bên trái được tách làm hai. Bản thân thiết lập menu không thay đổi.
+
+![Menu bên trái của site](img/site_theme/menu_site.png)
+
+![Menu bên trái của màn hình quản trị](img/site_theme/menu_admin.png)
 
 - Màn hình quản trị chỉ hiển thị các mục cài đặt.
 - Màn hình site chỉ hiển thị các mục dùng hằng ngày.
@@ -52,6 +58,8 @@ Các thư mục Exment tạo sẵn ("Quản lý dữ liệu chủ", "Cài đặt
 
 ## Giao diện: Theme
 Chọn theme của màn hình site tại "Cài đặt quản trị" → "Giao diện" → "Theme".
+
+![Giao diện: Theme](img/site_theme/appearance_theme.png)
 
 - Các theme có thể chọn được liệt kê. Dòng đầu tiên là "Chuẩn".
 - Mỗi theme hiển thị tên, mô tả, theme cha và nguồn ("Đi kèm", "Thư mục của máy chủ" hoặc "Plugin").
@@ -84,6 +92,8 @@ Theme vẫn dùng được. Nhà phát triển theme nên kiểm tra view đã t
 ## Giao diện: Thiết kế màn hình và màu
 Khi bật tính năng, các thiết lập sau về giao diện của site được thay đổi tại "Thiết kế màn hình và màu" của "Giao diện", không phải trong [cài đặt hệ thống](/vi/system_setting).
 
+![Giao diện: Thiết kế màn hình và màu](img/site_theme/appearance_design.png)
+
 - Site logo (Logo của trang)
 - Site logo (small) (Logo của trang - nhỏ)
 - Site favicon (ico)
@@ -98,6 +108,12 @@ Màu nền và hình nền của màn hình đăng nhập vẫn được thay đ
 
 ## Theme chính thức Corporate
 Plugin theme do Exceedone cung cấp (tên plugin `ExmentThemeCorporate`). Tạo giao diện cho site công ty hoặc cổng thông tin nội bộ.
+
+![Bảng điều khiển với Corporate](img/site_theme/corporate_dashboard.png)
+
+![Màn hình đăng nhập với Corporate](img/site_theme/corporate_login.png)
+
+![Bảng điều khiển với Corporate (điện thoại)](img/site_theme/corporate_dashboard_phone.png)
 
 - Tông màu xanh đậm
 - Menu bên trái màu xanh navy và header màu trắng
@@ -190,6 +206,8 @@ Plugin theme được kiểm tra trước khi cài đặt. Nếu có vấn đề
 - Không có view không được phép thay thế
 - `css` là danh sách tệp `.css` trong `assets/`
 - `variables` không có biến hoặc giá trị không dùng được
+
+![Hiển thị khi tải lên theme có vấn đề](img/site_theme/upload_check.png)
 
 ### Biến CSS
 Thiết kế hiện đại giữ màu, phông chữ, khoảng cách và độ bo góc trong các biến CSS. Theme thay đổi giá trị của chúng.

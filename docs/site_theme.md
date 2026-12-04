@@ -30,12 +30,18 @@ A theme is applied to the site screens only (the login page also gets the theme'
 1. In [Feature management](/feature), set "Site design (stage 1)" to "Use".
 2. "Appearance" is added at the end of "Admin Setting" in the left menu (URL `/appearance`).
 
+![Feature management: "Site design (stage 1)"](img/site_theme/feature_site_design.png)
+
 Turning the feature on does not change the look. The only change is that the left menu is split in two (see "Left menu" below). The look of the site screens changes when you choose a theme other than "Standard".
 
 > ※On a site whose menu was arranged in the standard order, "Admin Setting" may be named "Settings: System".
 
 ## Left menu
 With the feature on, the left menu is split in two. The menu settings themselves are not changed.
+
+![The left menu of the site](img/site_theme/menu_site.png)
+
+![The left menu of the admin screens](img/site_theme/menu_admin.png)
 
 - The admin screens show only the items of the settings.
 - The site screens show only the items used in daily work.
@@ -52,6 +58,8 @@ The folders Exment makes from the start ("Manage Master", "Admin Setting" and so
 
 ## Appearance: Theme
 Choose the theme of the site screens in "Admin Setting" → "Appearance" → "Theme".
+
+![Appearance: Theme](img/site_theme/appearance_theme.png)
 
 - The themes you can choose are listed. The first row is "Standard".
 - For each theme, its name, description, parent theme and source ("Bundled", "Folder of the server" or "Plugin") are shown.
@@ -84,6 +92,8 @@ The theme can still be used. The theme's developer should check the changed view
 ## Appearance: Screen design and colors
 With the feature on, the following settings of the look of the site are changed in "Screen design and colors" of "Appearance", not in the [system settings](/system_setting).
 
+![Appearance: Screen design and colors](img/site_theme/appearance_design.png)
+
 - Site logo
 - Site logo (small)
 - Site favicon (ico)
@@ -98,6 +108,12 @@ The background color and image of the login page are still changed in the [login
 
 ## Official theme Corporate
 A theme plugin provided by Exceedone (plugin name `ExmentThemeCorporate`). It gives the site the look of a company site or an internal portal.
+
+![The dashboard with Corporate](img/site_theme/corporate_dashboard.png)
+
+![The login page with Corporate](img/site_theme/corporate_login.png)
+
+![The dashboard with Corporate (smartphone)](img/site_theme/corporate_dashboard_phone.png)
 
 - Deep blue colors
 - A navy left menu and a white header
@@ -190,6 +206,8 @@ A theme plugin is checked before it is installed. If there is a problem, it is n
 - It has no view that may not be replaced
 - `css` is a list of `.css` files in `assets/`
 - `variables` has no variable or value that cannot be used
+
+![What is shown when a theme with a problem is uploaded](img/site_theme/upload_check.png)
 
 ### CSS variables
 The modern design keeps its colors, fonts, spacing and corner radius in CSS variables. A theme changes their values.
