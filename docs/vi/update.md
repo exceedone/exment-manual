@@ -131,6 +131,7 @@ Vui lòng xem trang của mọi mốc nằm giữa phiên bản hiện tại và
 | v5.0.x trở xuống → v6.0.0 trở lên | [Cập nhật lên v6.0](/update/v6_0_php8) |
 | <span class="red bold">v6.x trở xuống → v7.0.0 trở lên</span> | <span class="red bold">[Cập nhật lên v7.0](/update/v7_0_0)</span> (phiên bản Laravel và namespace của thư viện màn hình quản trị thay đổi) |
 | <span class="red bold">v7.2.x trở xuống → v7.3.0 trở lên</span> | <span class="red bold">[Cập nhật lên v7.3](/vi/update/v7_3_0)</span> (thư viện màn hình quản trị lên 2.x: chỉ `composer update` thì vẫn ở v7.2) |
+| <span class="red bold">v7.3.x trở xuống → v7.4.0 trở lên</span> | <span class="red bold">[Cập nhật lên v7.4](/vi/update/v7_4_0)</span> (Laravel 13, PHP 8.3 trở lên, thư viện màn hình quản trị 3.x) |
 
 - Mỗi phiên bản được sửa lỗi đến khi nào, vui lòng xem [thời hạn hỗ trợ](/vi/support_policy).
 
