@@ -25,6 +25,7 @@ Hiện nay plugin có các loại sau.
 - [Xuất](/vi/plugin?id=xuất)
 - [Xuất tài liệu](/vi/plugin?id=xuất-tài-liệu)
 - [Docurain (xuất PDF)](/vi/plugin?id=docurain)
+- [Theme](/vi/plugin?id=theme)
 - [Trigger ※không khuyến nghị](/vi/plugin?id=trigger)
 
 
@@ -172,6 +173,11 @@ Mẫu gốc là định dạng Excel, và đầu ra là định dạng PDF.
 ※Cách cài đặt vui lòng xem [tại đây](/vi/plugin_quickstart_docurain).
 
 ![Docurain](../img/docurain/docurain_setting11.png)
+
+#### Theme
+Thay đổi giao diện của màn hình site (màu, stylesheet, khung màn hình). Không cần lớp PHP: gồm các tệp `theme.json`, `views/` và `assets/`.  
+`theme.json` và các tệp khác được kiểm tra khi tải lên, trước khi cài đặt; theme có vấn đề sẽ không được cài đặt. Chọn theme đã cài đặt trong "Giao diện".  
+※Dùng được từ v7.3.3, khi đã bật "Thiết kế site (giai đoạn 1)". Xem [Thiết kế site (Giao diện và theme)](/vi/site_theme).
 
 #### Trigger
 ※Từ v3.2.0, loại này không còn được khuyến nghị.  

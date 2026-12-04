@@ -20,6 +20,7 @@
   * [Kiểm tra bảo mật](/vi/security_check)
   * [Tác vụ theo lịch](/vi/scheduled_jobs)
   * [Chế độ bảo trì](/vi/maintenance)
+  * [Thiết kế site (Giao diện và theme)](/vi/site_theme)
   * [(Dành cho người dùng nâng cao) Dự phòng](/vi/redundant)
   * [Thiết lập gửi email](/vi/mailsend_setting)
 

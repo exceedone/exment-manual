@@ -136,6 +136,7 @@ Slack の通知に、メンション（特定の相手を指名する機能）�
 Microsoft Teams のチャネルに通知を送信します（実施アクション「Microsoft Teams通知」）。  
 ※通知を送るには、Webhook の URL が必要です。URL の取り方は、[Webhookに通知を行う場合の設定](/ja/notify_webhook)をご覧ください。  
 ※Microsoft Teams では、メンションは付けられません。  
+※v7.3.3 以降は、Webhook URL に Teams のワークフロー（Power Automate）の URL も使用できます。詳しくは[Microsoft Teams のワークフローの URL](/ja/notify_webhook?id=microsoft-teams-のワークフローの-url)をご覧ください。  
 ※ユーザー個人の Teams のチャットに送信する場合は、実施アクション「Teams（個人あて）」を使用します。詳しくは[Teams の個人のチャットに通知する](/ja/notify_teams)をご覧ください。
 
 ### LINE通知

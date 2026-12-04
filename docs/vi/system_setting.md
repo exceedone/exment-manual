@@ -18,6 +18,8 @@ Bấm nút ở góc trên bên phải rồi chọn trong hộp thoại hiện ra
 ## Thông tin cơ bản của trang
 Đặt các thông tin cơ bản của trang, như tên, logo và kiểu menu.
 
+> ※Từ v7.3.3, khi "Thiết kế site (giai đoạn 1)" được đặt thành "Sử dụng" trong [Quản lý tính năng](/vi/feature), Site logo, Site logo (small), Site favicon (ico), Site skin, Site menu layout và Screen design được thay đổi ở "Giao diện", không phải ở màn hình này. Giá trị là cùng một thiết lập. Xem [Thiết kế site (Giao diện và theme)](/vi/site_theme).
+
 - Bố cục menu (kiểu menu) của Exment có 2 loại: "Tiêu chuẩn" và "Biểu tượng nhỏ".  
 Sự khác nhau vui lòng xem ở các hình dưới đây.  
 - Bố cục menu hiện ra lúc đầu được đặt ở [Bố cục menu của trang](/vi/system_setting?id=site-menu-layout-bố-cục-menu-của-trang). Bạn cũng chuyển được mỗi lần bằng cách bấm vào chỗ có khung đỏ trong hình.
