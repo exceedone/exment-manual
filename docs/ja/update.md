@@ -130,7 +130,8 @@ php artisan exment:update
 | v4.4.x 以下 → v5.0.0 以上 | [v5.0 へのアップデート](/ja/update/v5_0_php8) |
 | v5.0.x 以下 → v6.0.0 以上 | [v6.0 へのアップデート](/ja/update/v6_0_php8) |
 | <span class="red bold">v6.x 以下 → v7.0.0 以上</span> | <span class="red bold">[v7.0 へのアップデート](/ja/update/v7_0_0)</span>（Laravel のバージョンと、管理画面のライブラリの名前空間が変わります） |
-| <span class="red bold">v7.2.x 以下 → v7.3.0 以上</span> | <span class="red bold">[v7.3 へのアップデート](/ja/update/v7_3_0)</span>（管理画面のライブラリが 2.x になります。`composer update` だけでは v7.2 のままです） |
+| <span class="red bold">v7.2.x 以下 → v7.3.0 以上</span> | <span class="red bold">[v7.3 へのアップデート](/ja/update/v7_3_0)</span>（管理画面のライブラリが 2.x になります。`composer update` だけでは v7.2 のままです） 
+| <span class="red bold">v7.3.x 以下 → v7.4.0 以上</span> | <span class="red bold">[v7.4 へのアップデート](/ja/update/v7_4_0)</span>（Laravel 13・PHP 8.3 以上・管理画面のライブラリ 3.x になります） |
 
 - 各バージョンのサポート期間は、[サポートの期間](/ja/support_policy)をご覧ください。
 
