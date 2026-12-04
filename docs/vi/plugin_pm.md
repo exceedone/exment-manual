@@ -251,6 +251,10 @@ Plugin riêng "Exment Plugin PM Backlog 連携" (`ExmentPMBacklog`, 0.2.0) nhậ
 - Người phụ trách không có trong Exment, hoặc không phải thành viên của dự án, được để trống, và tên được giữ ở 「移行元の担当者」 (người phụ trách ở nơi gốc).
 - Công việc bị xóa trong Backlog không bị xóa khỏi Exment; một bình luận được để lại.
 - Khi đồng bộ bắt đầu thất bại và khi hoạt động lại, quản trị viên hệ thống được báo bằng chuông.
+- **Trang Wiki** (từ phiên bản sau): khi dự án Exment dùng Wiki, các trang Wiki của dự án Backlog cũng được nhập. Tên có "/" trở thành trang con của trang khác; thẻ, tệp đính kèm, hình ảnh, người viết và thời gian cũng được giữ. Ở đây Backlog cũng là bản gốc: trang sửa trong Exment bị ghi đè khi trang đó thay đổi trong Backlog.
+- **Tệp chia sẻ** (từ phiên bản sau): khi dự án Exment dùng Tệp và có không gian làm việc của chia sẻ tệp, các tệp chia sẻ của dự án Backlog được nhập vào thư mục "Backlog" của không gian làm việc, giữ nguyên thư mục của Backlog. Tệp thay đổi trong Backlog trở thành phiên bản mới của cùng tệp.
+- Tệp lớn hơn 20 MB ở lại Backlog (lần chạy ghi tên). Trang Wiki hoặc tệp chia sẻ đã xóa trong Backlog vẫn còn trong Exment.
+- **Địa chỉ cũ và mới** (từ phiên bản sau): 「旧 URL と新 URL の対応表（CSV）」 ở trang kết nối liệt kê địa chỉ trong Backlog và địa chỉ trong Exment của từng công việc, trang Wiki và tệp chia sẻ đã nhập. Dùng để sửa các liên kết cũ sau khi chuyển.
 
 ## Cập nhật
 - Tải tệp zip phiên bản mới và tải lên giống như khi cài. Plugin được thay thế; dữ liệu vẫn giữ nguyên.
