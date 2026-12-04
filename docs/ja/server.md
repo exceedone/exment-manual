@@ -111,7 +111,9 @@ GRANT ALL PRIVILEGES ON exment_database.* TO 'exment_user'@'localhost';
 
 ## 動作環境
 ### サーバー
-- PHP 8.2以上（`^8.2.0`。Exment 7.0.0 から、使っている Laravel 12 の要件に合わせ、PHP 8.2 以上が必要です）。PHP 8.2 の安全のためのサポートは 2026-12-31 までなので、8.3 以上をおすすめします
+- PHP 8.2 以上（`^8.2.0`）。Exment 7.0.0 から、Laravel 12 の要件に合わせて PHP 8.2 以上が必要です。
+    - <span class="red bold">PHP 8.2 のセキュリティサポートは 2026 年 12 月 31 日に終了します。</span>PHP 8.3 以上（8.4 を推奨）への更新をお願いします。Exment 7.3.x は、PHP 8.3・8.4 で動作を確認しています。
+    - PHP を更新したあとは、Exment のフォルダーで `composer install` を実行し、画面が表示されることを確認してください。
 - Laravel 12.X（Exment 7.0.0 から、Laravel の版が 12.X になりました）
 - ※Exment v6.x の場合は、PHP 8.2、Laravel 10.X です。
 - データベース：以下のいずれか
