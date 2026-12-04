@@ -1,42 +1,396 @@
 # (上級者向け、ベータ版)Azure Web Appsによる環境構築
-<span class="red bold">※このページは、Exment v7.0.0より前のバージョン(Laravel6、PHP7.4)を前提とした古い手順です。Exment v7.0.0(PHP8.2以上、Laravel12)では、このままの手順ではインストールできません。インストール手順は[手動インストール](/ja/quickstart_manual)をご確認ください。</span>  
+Azure App Service（Web Apps）の Linux と、Azure Database for MySQL に Exment をインストールする手順です。
 
-> **この手順は、Exment v7 では確認していません。** Azure で Exment を動かす場合は、仮想マシン（Linux）に[Linuxによる環境構築](/ja/install_linux)の手順でインストールするか、[Docker](/ja/install_docker)を使う方法をおすすめします。
+> **この手順は、2026 年 12 月時点の Microsoft のドキュメントをもとに書いたもので、まだ実際の Azure のサブスクリプションでは試していません。** 本番で使うときは、仮想マシン（Linux）に[Linuxによる環境構築](/ja/install_linux)の手順で入れるか、[Docker](/ja/install_docker)を使う方法が、確かめ済みの方法です。
 
-このページでは、Azure Web Apps で Exment を構築する手順を説明します。  
-Azure Web Apps と MySQL を作成し、Exment を実行するまでの手順です。
+全体の流れは次のとおりです。
+
+1. MySQL を作る
+2. Web アプリを作る
+3. ドキュメントルートを public にする
+4. PHP の設定をする
+5. Exment を置く
+6. インストールする
+7. 決まった時間の処理（スケジュール）を設定する
+8. ファイル・セッションの置き場所を決める（スケールアウトするとき）
+
+## 構成
+このページでは、次の構成で作ります。
+
+- Azure App Service（Linux）
+    - ランタイム : PHP 8.3（Exment 7.3 の[動作環境](/ja/server?id=動作環境)は PHP 8.2 以上、8.3 がおすすめです）
+    - Web サーバー : nginx（App Service の PHP の環境に入っています）
+    - 料金プラン : Basic 以上（「常時接続（Always On）」を使うため）
+- Azure Database for MySQL - フレキシブル サーバー
+    - MySQL 8.4（8.0 も使えますが、Azure の標準サポートは 2027-01-31 までです）
+- 必要なときだけ
+    - Azure Blob Storage（添付ファイルなどの置き場所）
+    - Azure Managed Redis（セッション・キャッシュの置き場所。Web アプリを複数台にするとき）
+
+App Service では、`/home` の下だけが残るフォルダーです（再起動しても消えず、複数台で共有されます）。Exment は `/home/site/wwwroot` に置きます。それ以外の場所に加えた変更は、再起動で消えます。
 
 ## 注意点
 
-- お使いの環境やバージョンによっては、この手順どおりに設定できない場合があります。ご了承ください。
-
-- このページでは、Exment を Azure Web Apps で動作させるための手順のみを説明しています。  
-Azure Web Apps に関する一般的な IT の知識については説明していません。ご了承ください。  
+- お使いの環境やバージョンによっては、この手順どおりに設定できないことがあります。ご了承ください。
+- このページでは、Exment を Azure App Service で動かすための手順だけを書いています。Azure の操作・SSH・データベースなど、一般的な IT の知識については書いていません。ご了承ください。
+- コマンドの `<resource-group-name>`・`<app-name>` は、お使いのリソースグループ名・Web アプリ名に置きかえてください。`az` のコマンドは、[Azure Cloud Shell](https://shell.azure.com) などで実行します。
+- インストール中にエラーが出たときは、[トラブルシューティング](/ja/troubleshooting)と、このページの「[困ったとき](/ja/install_azure_web_apps?id=困ったとき)」をご覧ください。
+- この手順は、Microsoft の[チュートリアル: MySQL と Redis を使った PHP アプリ](https://learn.microsoft.com/ja-jp/azure/app-service/tutorial-php-mysql-app)と[PHP アプリの構成](https://learn.microsoft.com/ja-jp/azure/app-service/configure-language-php?pivots=platform-linux)をもとに作っています。
 
 ## 手順
 
-### MySQL作成
-- Azureポータルで、MySQLを作成します。
+### 1. MySQL を作る
+Azure ポータルで「Azure Database for MySQL フレキシブル サーバー」を作ります。
 
+- バージョン : 8.4
+- コンピューティングとストレージ : 任意（小さく始めるときは、バースト可能の B1ms など）
+- 管理者のユーザー名・パスワード : 各自で設定
+- ネットワーク : 次のどちらか
+    - **パブリック アクセス**：「Azure 内の任意の Azure サービスにこのサーバーへのパブリック アクセスを許可する」をオンにします。※この設定は、ほかのお客様のサブスクリプションを含む、Azure からのすべての接続を許可します。ユーザーとパスワードで、使える人を必ず限ってください。
+    - **プライベート アクセス（VNet 統合）**：MySQL を仮想ネットワークの中に置きます。Web アプリにも、同じ仮想ネットワークへの「VNet 統合」が必要です。
 
+※Web アプリを作る画面の「データベース」タブで「MySQL - フレキシブル サーバー」を選ぶと、Web アプリ・仮想ネットワーク・MySQL（プライベート）をまとめて作ることもできます（Microsoft のチュートリアルの方法です）。
 
-### Azure Web Apps
-- Azureポータルで、Azure Web Appsを作成します。  
-その後、Azureのリソースにアクセスします。
-(要画像)
+Azure Database for MySQL は、初期値で暗号化した接続（TLS 1.2）だけを受け付けます（`require_secure_transport = ON`）。このままの設定で使います。
 
+#### Exment 用のデータベースとユーザー
+MySQL に接続して、Exment 用の**空の**データベースと、そのデータベースを使えるユーザーを作ります。手元のパソコンから接続するときは、ファイアウォールの規則に手元の IP アドレスを足してから、次のように接続します（証明書のファイルは [DigiCert Global Root G2](https://cacerts.digicert.com/DigiCertGlobalRootG2.crt.pem) です）。
 
-- 左メニューで「拡張機能」→「Composer」を選択し、Composer をインストールします。
+~~~
+mysql -h (サーバー名).mysql.database.azure.com -u (管理者のユーザー名) -p --ssl-mode=REQUIRED --ssl-ca=DigiCertGlobalRootG2.crt.pem
+~~~
 
-- 左メニューで「高度なツール」を選択し、「移動」を選択します。
+~~~sql
+CREATE DATABASE exment_database CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+CREATE USER 'exment_user'@'%' IDENTIFIED BY '(パスワード)';
+GRANT ALL PRIVILEGES ON exment_database.* TO 'exment_user'@'%';
+~~~
 
-- KuduのGUIで、以下のパスに移動します。
-D:\home\site
+※Web アプリと同じ仮想ネットワークの中にしか MySQL がないときは、手順 6 の SSH から接続してもかまいません。
 
-- 以下のコマンドを実行します。
+### 2. Web アプリを作る
+Azure ポータルで「App Service」→「作成」→「Web アプリ」を選び、次の設定で作ります。
 
-```
-composer create-project laravel/laravel  --prefer-dist . "6.*" 
-composer require exceedone/exment
+- 公開 : コード
+- ランタイム スタック : PHP 8.3
+- オペレーティング システム : Linux
+- 地域 : 任意（MySQL と同じ地域にします）
+- 料金プラン : Basic 以上
+
+作ったあと、Web アプリの「設定」→「構成」→「全般設定」で、次のように設定します。
+
+- 常時接続（Always on） : オン  
+※オフ（初期値）のままだと、20 分アクセスがないとアプリが止まり、手順 7 の決まった時間の処理が動きません。常時接続は Basic 以上の料金プランで使えます。
+- HTTPS のみ : オン
+
+Azure CLI で設定するときは、次のコマンドです。
+
+~~~
+az webapp config set --resource-group <resource-group-name> --name <app-name> --always-on true
+~~~
+
+### 3. ドキュメントルートを public にする
+Exment（Laravel）は、`public` フォルダーを Web の入り口にします。App Service の PHP の環境は nginx で動いていて、初期の設定では `/home/site/wwwroot` が入り口になっています。  
+nginx の設定ファイル（`/etc/nginx/sites-available/default`）を直接書きかえても、再起動で元に戻ります。そこで、設定ファイルを Exment のフォルダーに置いておき、起動するたびにコピーするようにします。
+
+**(1) Exment のルートフォルダーに、`default` という名前のファイルを作ります。**  
+次の内容は、Microsoft のサンプル（[laravel-tasks の default](https://github.com/Azure-Samples/laravel-tasks/blob/main/default)）に、アップロードできるファイルの大きさ（`client_max_body_size`）を足したものです。nginx は、初期値では 1MB より大きいファイルを受け付けません。Exment の推奨値（10MB）に合わせて、手順 4 の `upload_max_filesize`・`post_max_size` と同じ大きさにしてください。
+
+~~~
+server {
+    listen 8080;
+    listen [::]:8080;
+    root /home/site/wwwroot/public;
+    index  index.php index.html index.htm;
+    server_name  example.com www.example.com;
+    port_in_redirect off;
+    client_max_body_size 10M;
+
+    location / {
+        index  index.php index.html index.htm hostingstart.html;
+        try_files $uri $uri/ /index.php?$args;
+    }
+
+    location = /50x.html {
+        root   /html/;
+    }
+
+    # Disable .git directory
+    location ~ /\.git {
+        deny all;
+        access_log off;
+        log_not_found off;
+    }
+
+    location ~ [^/]\.php(/|$) {
+        fastcgi_split_path_info ^(.+?\.php)(|/.*)$;
+        fastcgi_pass 127.0.0.1:9000;
+        include fastcgi_params;
+        fastcgi_param HTTP_PROXY "";
+        fastcgi_param SCRIPT_FILENAME $document_root$fastcgi_script_name;
+        fastcgi_param PATH_INFO $fastcgi_path_info;
+        fastcgi_param QUERY_STRING $query_string;
+        fastcgi_intercept_errors on;
+        fastcgi_connect_timeout         300;
+        fastcgi_send_timeout           3600;
+        fastcgi_read_timeout           3600;
+        fastcgi_buffer_size 128k;
+        fastcgi_buffers 4 256k;
+        fastcgi_busy_buffers_size 256k;
+        fastcgi_temp_file_write_size 256k;
+    }
+}
+~~~
+
+※このファイルは、改行コードを LF にして保存してください（Windows の CRLF のままだと、うまく動かないことがあります）。
+
+**(2) スタートアップ コマンドを設定します。**  
+Web アプリの「設定」→「構成」→「スタック設定」の「スタートアップ コマンド」に、次のコマンドを入れて保存します。
+
+~~~
+cp /home/site/wwwroot/default /etc/nginx/sites-available/default && service nginx reload
+~~~
+
+Azure CLI で設定するときは、次のコマンドです。
+
+~~~
+az webapp config set --resource-group <resource-group-name> --name <app-name> --startup-file "cp /home/site/wwwroot/default /etc/nginx/sites-available/default && service nginx reload"
+~~~
+
+`default` のファイルは、手順 5 で Exment と一緒に置きます。
+
+### 4. PHP の設定をする
+
+#### 拡張機能
+App Service の PHP 8.3 の環境には、Exment に必要な拡張機能（gd（FreeType 付き）・mbstring・intl・zip・bcmath・pdo_mysql・sodium・opcache など）が、はじめから入っています。  
+入っている拡張機能は、手順 6 の SSH で `php -m` を実行して確かめられます。
+
+#### php.ini の設定値
+Exment の[推奨設定](/ja/server?id=推奨設定)に合わせて、php.ini の値を変えます。`/home/site/ini` に .ini のファイルを置き、そのフォルダーを読むように設定します。
+
+**(1) アプリ設定 `PHP_INI_SCAN_DIR` を追加します。**  
+次のコマンドを実行します（ポータルの「設定」→「環境変数」→「アプリ設定」で追加してもかまいません）。
+
+~~~
+az webapp config appsettings set --resource-group <resource-group-name> --name <app-name> --settings PHP_INI_SCAN_DIR="/usr/local/etc/php/conf.d:/home/site/ini"
+~~~
+
+※`/usr/local/etc/php/conf.d` は、もともとの設定のフォルダーです。消さずに、`:` で区切って `/home/site/ini` を足します。もともとのフォルダーを消すと、nginx が 404 を返すようになります。
+
+**(2) SSH で .ini のファイルを作ります。**  
+Web アプリの「開発ツール」→「SSH」→「移動」で SSH を開き、次のコマンドを実行します。SSH には vi などのエディターがないため、`echo` でファイルに書きます。
+
+~~~
+cd /home/site
+mkdir ini
+echo "memory_limit = 512M" >> ini/exment.ini
+echo "max_input_vars = 3000" >> ini/exment.ini
+echo "upload_max_filesize = 10M" >> ini/exment.ini
+echo "post_max_size = 10M" >> ini/exment.ini
+echo "max_execution_time = 180" >> ini/exment.ini
+~~~
+
+**(3) Web アプリを再起動します**（「概要」の「再起動」）。
+
+### 5. Exment を置く
+App Service に Exment のファイルを置きます。ここでは、手元のパソコンで Exment のフォルダーを作り、zip にしてデプロイする方法を説明します。
+
+#### (1) 手元で Exment のフォルダーを作る
+手元のパソコンに PHP 8.3 と composer を入れ、[手動インストール](/ja/quickstart_manual)の手順で、Exment のフォルダーを作ります。  
+※App Service と同じ PHP のバージョン（8.3）で作ってください。
+
+~~~
+composer create-project "laravel/laravel=12.*" exment
+cd exment
+~~~
+
+続けて、`.env` を開いて次の値を変えます。それ以外の値（言語・タイムゾーンなど）は、[手動インストール](/ja/quickstart_manual)の「.env変更」と同じです。**`.env` の変更は、次の `composer require` の前に行ってください。**
+
+~~~
+APP_URL=https://(Web アプリ名).azurewebsites.net
+
+DB_CONNECTION=mysql
+DB_HOST=(サーバー名).mysql.database.azure.com
+DB_PORT=3306
+DB_DATABASE=exment_database
+DB_USERNAME=exment_user
+DB_PASSWORD=(パスワード)
+# Azure Database for MySQL に、暗号化した接続でつなぐための証明書（App Service に入っています）
+MYSQL_ATTR_SSL_CA=/etc/ssl/certs/ca-certificates.crt
+
+APP_TIMEZONE=Asia/Tokyo
+APP_LOCALE=ja
+
+SESSION_DRIVER=file
+CACHE_STORE=file
+QUEUE_CONNECTION=sync
+
+# App Service では、HTTPS をロードバランサーで受けて、Web アプリには HTTP で届きます
+ADMIN_HTTPS=true
+ADMIN_USE_APP_URL=true
+ADMIN_TRUST_PROXY_IPS=*
+~~~
+
+- `ADMIN_HTTPS` などの意味は、[リバースプロキシを採用している場合の設定](/ja/additional_reverse_proxy)をご覧ください。
+- `MYSQL_ATTR_SSL_CA` は、Laravel 12 の `config/database.php` が読む設定です。手元のパソコンにはこのファイルがないことがあるため、手元では Exment のデータベースの処理を動かさないでください。
+
+続けて、Exment を入れます。
+
+~~~
+composer config --no-plugins allow-plugins.kylekatarnls/update-helper true
+composer require exceedone/exment=^7.0 -W
 php artisan vendor:publish --provider="Exceedone\Exment\ExmentServiceProvider"
-```
+php artisan passport:keys
+~~~
+
+最後に、手順 3 の `default` のファイルを、このフォルダー（`artisan` と同じ場所）に置きます。
+
+#### (2) .env の値をアプリ設定にする（任意）
+パスワードなどの秘密を zip に入れたくないときは、`.env` の値を、Web アプリの「アプリ設定」に入れることもできます。アプリ設定は環境変数として PHP に渡され、保存するときは暗号化されます。Laravel は、同じ名前の環境変数があるときは、`.env` よりも環境変数を使います。
+
+~~~
+az webapp config appsettings set --resource-group <resource-group-name> --name <app-name> --settings DB_PASSWORD="(パスワード)"
+~~~
+
+- アプリ設定を変えると、Web アプリが再起動します。
+- **APP_KEY** は、データの暗号化に使う鍵です。`composer create-project` のときに `.env` に入ります。アプリ設定に入れるときは、`.env` の値をそのまま写してください。空のときは、手元で `php artisan key:generate --show` を実行して作った値を入れます。**インストールのあとで APP_KEY を変えると、暗号化したデータが読めなくなります。**
+- 手順 7 の決まった時間の処理が、アプリ設定の値を読めるかは、まだ確かめていません。はじめは `.env` に書いておくことをおすすめします。
+
+#### (3) zip にしてデプロイする
+Exment のフォルダーの**中身**を zip にします（フォルダーそのものは入れません。zip を開いたとき、いちばん上に `artisan` や `public` が見えるようにします）。Windows では、WSL や Git Bash などで次のコマンドを実行します。
+
+~~~
+cd exment
+zip -r ../exment.zip .
+~~~
+
+次のコマンドで、App Service にデプロイします。中身は `/home/site/wwwroot` に展開され、Web アプリが再起動します。
+
+~~~
+az webapp deploy --resource-group <resource-group-name> --name <app-name> --src-path ../exment.zip
+~~~
+
+- zip のデプロイは、初期値ではビルド（`composer install`）をしません。上の手順では `vendor` も zip に入っているので、このままでかまいません（アプリ設定 `SCM_DO_BUILD_DURING_DEPLOYMENT=true` にすると、デプロイのときに `composer install` が動きます）。
+- zip の大きさの上限は 2,048 MB です。
+- GitHub Actions など、ほかのデプロイの方法でもかまいません。
+
+※[かんたんインストール](/ja/quickstart_easy)用の zip（`https://exment.net/downloads/ja/exment.zip`）を使うこともできます。展開すると `exment` フォルダーができるので、その中に `default` を置き、`exment` フォルダーの中身を zip にしてデプロイします。
+
+### 6. インストールする
+Web アプリの「開発ツール」→「SSH」→「移動」で SSH を開き、次のコマンドを実行します。
+
+~~~
+cd /home/site/wwwroot
+php artisan exment:install
+~~~
+
+インストールが終わったら、ブラウザーで `https://(Web アプリ名).azurewebsites.net` を開き、[初期設定](/ja/first_setting)を行います。
+
+- かんたんインストール用の zip を使ったときは、SSH のコマンドの代わりに、ブラウザーで Web アプリの URL を開き、画面の案内（[かんたんインストール](/ja/quickstart_easy)）にそってインストールします。
+- SSH の中で変えたファイルのうち、残るのは `/home` の下だけです。
+- 権限のエラー（Permission denied）が出たときは、SSH で `php artisan exment:setup-dir` を実行してください（[ファイルパーミッション設定](/ja/server?id=ファイルパーミッション設定)）。
+
+### 7. 決まった時間の処理（スケジュール）
+Exment の通知・自動バックアップなどには、`php artisan schedule:run` を毎分動かす設定が必要です（[タスクスケジュール](/ja/additional_task_schedule)）。  
+App Service（Linux）には cron がないため、App Service の **WebJobs**（決まった時間に動くスクリプト）を使います。
+
+**(1) アプリ設定を追加します。** Linux で WebJobs を使うときは、`WEBSITE_SKIP_RUNNING_KUDUAGENT` を `false` にします。
+
+~~~
+az webapp config appsettings set --resource-group <resource-group-name> --name <app-name> --settings WEBSITE_SKIP_RUNNING_KUDUAGENT=false
+~~~
+
+**(2) 手元で、次の 2 つのファイルを作ります。** どちらも改行コードは LF にします。
+
+`run.sh`
+
+~~~
+#!/bin/bash
+cd /home/site/wwwroot
+php artisan schedule:run
+~~~
+
+`settings.job`（毎分 0 秒に動かす設定です。WebJobs の CRON は、先頭に「秒」があります）
+
+~~~
+{
+    "schedule": "0 * * * * *"
+}
+~~~
+
+**(3) 2 つのファイルを zip にします。** zip のいちばん上に `run.sh` と `settings.job` があるようにします。`run.sh` には実行の権限を付けます。
+
+~~~
+chmod +x run.sh
+zip exment-schedule.zip run.sh settings.job
+~~~
+
+**(4) WebJob を追加します。** Web アプリの「設定」→「WebJobs」→「追加」で、次のように入れます。
+
+- 名前 : 任意（例 : exment-schedule）
+- ファイルのアップロード : 作った zip
+- 種類 : トリガー（Triggered）
+- トリガー : スケジュール済み（Scheduled）
+- CRON 式 : `0 * * * * *`
+
+**(5) 動いているか確かめます。** WebJob の「ログ」で、毎分動いているかを確かめます。Exment の側では、`.env` に `EXMENT_DEBUG_MODE_SCHEDULE=true` を足すと、`storage/logs/laravel.log` に毎分ログが出ます（[タスクスケジュール](/ja/additional_task_schedule)の「ログ出力」）。確かめたら、この設定は消してください。
+
+この方法の注意点です。
+
+- **常時接続（Always On）が必要です**（手順 2）。オフだと、20 分アクセスがないとアプリが止まり、WebJob も動きません。常時接続は Basic 以上の料金プランで使えます。
+- スケジュールで動く WebJob は、Web アプリを複数台にしても、そのうち 1 台だけで動きます（同じ処理が 2 回動くことはありません）。
+- デプロイを GitHub などのソース管理につないでいるときは、ポータルから WebJob を追加できません。その場合は、`run.sh` と `settings.job` を Exment のフォルダーの `App_Data/jobs/triggered/exment-schedule/` に置いて、一緒にデプロイします。
+- この方法は、まだ実際の Azure で確かめていません。WebJob が Exment の PHP・ファイル・アプリ設定を使えるかは、上の (5) で必ず確かめてください。**うまく動かないときは、小さな Linux の仮想マシンか Docker で、cron から `php artisan schedule:run` を動かしてください。** その場合、添付ファイルなどを App Service の `/home` に置いていると、ほかのサーバーからは読めないため、手順 8 の Azure Blob Storage に置く必要があります。
+
+### 8. ファイル・セッション（スケールアウトするとき）
+
+#### ファイル
+添付ファイル・バックアップ・テンプレート・プラグインは、初期値では Exment のフォルダーの `storage` の下（`/home/site/wwwroot/storage`）に保存します。`/home` は再起動しても消えず、Web アプリを複数台にしても共有されるので、このままでも使えます。  
+Azure Blob Storage に置きたいときは、[ファイル保存先の変更](/ja/additional_file_saveplace)の「Azure Blob」の手順で設定してください。
+
+#### セッション・キャッシュ
+Web アプリが 1 台のときは、`SESSION_DRIVER=file`・`CACHE_STORE=file` のままでかまいません。  
+Web アプリを複数台にする（スケールアウトする）ときは、セッションとキャッシュを Redis に置くことをおすすめします。Azure では Azure Managed Redis を使います。設定は[セッション・キャッシュのドライバ変更](/ja/additional_session_cache_driver)の「Webサーバー側」をご覧ください。
+
+- App Service の PHP の環境には、Redis の拡張機能（phpredis）が入っています。
+- Azure Managed Redis は、暗号化した接続（TLS）でつなぎます。Microsoft のチュートリアルでは、ポートを 10000 にして、`config/database.php` の Redis の接続に `'scheme' => 'tls',` を足しています。Exment では、セッションが使う `default` と、キャッシュが使う `cache` の両方に足します。
+
+~~~php
+        'default' => [
+            'scheme' => 'tls',
+            'url' => env('REDIS_URL'),
+            'host' => env('REDIS_HOST', '127.0.0.1'),
+            // （以下はそのまま）
+~~~
+
+### バックアップ
+App Service の PHP の環境には、`mysql`・`mysqldump` のコマンドが入っていません。そのため、Exment の画面からのバックアップ・リストア（[バックアップ](/ja/backup)）は、データベースの部分が動かない見込みです。  
+データベースは、Azure Database for MySQL の自動バックアップを使ってください（初期値で毎日取られ、7 日間残ります。1〜35 日に変えられます。任意の時点に戻せます）。添付ファイルなどは、`/home/site/wwwroot/storage` を別に保存するか、Azure Blob Storage に置いてください。
+
+### アップデート
+Exment をアップデートするときは、手元のフォルダーで `composer update` を実行し、手順 5 と同じように zip にしてデプロイしたあと、SSH で次のコマンドを実行します（[アップデート](/ja/update)）。
+
+~~~
+cd /home/site/wwwroot
+php artisan exment:update --force
+~~~
+
+※デプロイの前に、サーバーの `.env` と `storage` を保存しておいてください。手元の古い `.env` や `storage` で、サーバーのものを上書きしないように注意してください。
+
+## 困ったとき
+ログは、Web アプリの「監視」→「App Service ログ」で「アプリケーション ログ」をファイル システムにすると、「ログ ストリーム」で見られます。Exment のログは `/home/site/wwwroot/storage/logs/laravel.log` にも出ます。
+
+| 症状 | 確認すること |
+| --- | --- |
+| Exment の画面でなく、App Service の初期のページや 404 が出る | 手順 3 のスタートアップ コマンドが保存されているか、`/home/site/wwwroot/default` があるか、`default` の改行コードが LF か。ログ ストリームで起動のログを確かめます |
+| 「413 Request Entity Too Large」が出る | `default` の `client_max_body_size` と、手順 4 の `upload_max_filesize`・`post_max_size` |
+| `PHP_INI_SCAN_DIR` を足したら、すべて 404 になった | 値が `/usr/local/etc/php/conf.d:/home/site/ini` のように、もともとのフォルダーを `:` で区切って残しているか |
+| php.ini の値が変わらない | `/home/site/ini` に .ini があるか、Web アプリを再起動したか。SSH の `php -i` で値を確かめます |
+| 「Connections using insecure transport are prohibited」が出る | `MYSQL_ATTR_SSL_CA=/etc/ssl/certs/ca-certificates.crt` が `.env` かアプリ設定にあるか |
+| データベースにつながらない（時間切れ） | MySQL のネットワークの設定（Azure サービスからのアクセスの許可、または VNet 統合）。ファイアウォールの変更は、反映まで 5 分ほどかかることがあります |
+| 画面の URL が http になる・ログインのあとで戻ってしまう | `APP_URL` が https か、`ADMIN_HTTPS`・`ADMIN_USE_APP_URL`・`ADMIN_TRUST_PROXY_IPS`（[リバースプロキシ](/ja/additional_reverse_proxy)） |
+| 「No application encryption key has been specified.」などのエラー | `APP_KEY` が `.env` かアプリ設定にあるか |
+| 通知・自動バックアップが動かない | 常時接続がオンか、`WEBSITE_SKIP_RUNNING_KUDUAGENT=false` か、WebJob のログ、`EXMENT_DEBUG_MODE_SCHEDULE=true` のログ（手順 7） |
+| 画面からのバックアップが失敗する | `mysqldump` がないためです。データベースは Azure Database for MySQL の自動バックアップを使います（上の「バックアップ」） |
+| SSH で変えたファイルが、再起動で元に戻った | `/home` の外のファイルは残りません。設定は `/home` の下に置き、起動のたびに使うものはスタートアップ コマンドでコピーします |
+| ログに `GET /robots933456.txt` の 404 が出る | App Service が動いているかを確かめるためのもので、問題ありません |
