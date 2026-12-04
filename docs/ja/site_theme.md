@@ -37,6 +37,10 @@ Exment の画面を、次の 2 つに分けて扱います。
 ## 左メニュー
 機能を有効にすると、左メニューが 2 つに分かれます。メニューの設定そのものは変更されません。
 
+![サイトの画面の左メニュー](img/site_theme/menu_site.png)
+
+![管理画面の左メニュー](img/site_theme/menu_admin.png)
+
 - 管理画面では、設定の項目だけが表示されます。
 - サイトの画面では、日常の業務で使用する項目だけが表示されます。
 - 項目は、リンク先の URL で振り分けます。テーブルのデータ・ほかのサイトへのリンク・プラグインのページは、サイトの画面に表示されます。
@@ -52,6 +56,8 @@ Exment が初めから作成するフォルダー（「マスター管理」「�
 
 ## 外観：テーマ
 「管理者設定」→「外観」の「テーマ」で、サイトの画面のテーマを選択します。
+
+![外観：テーマ](img/site_theme/appearance_theme.png)
 
 - 選択できるテーマが一覧で表示されます。最初の行は「標準」です。
 - 各テーマについて、名前・説明・親のテーマ・提供元（「同梱」「サーバーのフォルダー」「プラグイン」）が表示されます。
@@ -84,6 +90,8 @@ EXMENT_SITE_THEME=ExmentThemeCorporate
 ## 外観：画面のデザインと色
 機能を有効にすると、サイトの見た目にかかわる次の設定は、[システム設定](/ja/system_setting)ではなく「外観」の「画面のデザインと色」で変更します。
 
+![外観：画面のデザインと色](img/site_theme/appearance_design.png)
+
 - サイトロゴ
 - サイトロゴ(小)
 - サイトファビコン(ico)
@@ -98,6 +106,12 @@ EXMENT_SITE_THEME=ExmentThemeCorporate
 
 ## 公式テーマ Corporate（企業）
 エクシード・ワンが提供するテーマのプラグインです（プラグイン名 `ExmentThemeCorporate`）。会社のサイトや社内ポータル向けの見た目にします。
+
+![Corporate のダッシュボード](img/site_theme/corporate_dashboard.png)
+
+![Corporate のログイン画面](img/site_theme/corporate_login.png)
+
+![Corporate のダッシュボード（スマートフォン）](img/site_theme/corporate_dashboard_phone.png)
 
 - 濃い青を基調とした色
 - 紺色の左メニューと、白いヘッダー
