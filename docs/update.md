@@ -131,6 +131,7 @@ Please read the pages of every border between your current version and the newes
 | v5.0.x or lower → v6.0.0 or higher | [Update to v6.0](/update/v6_0_php8) |
 | <span class="red bold">v6.x or lower → v7.0.0 or higher</span> | <span class="red bold">[Update to v7.0](/update/v7_0_0)</span> (the Laravel version and the namespace of the admin library change) |
 | <span class="red bold">v7.2.x or lower → v7.3.0 or higher</span> | <span class="red bold">[Update to v7.3](/update/v7_3_0)</span> (the library of the admin screens becomes 2.x: `composer update` alone stays on v7.2) |
+| <span class="red bold">v7.3.x or lower → v7.4.0 or higher</span> | <span class="red bold">[Update to v7.4](/update/v7_4_0)</span> (Laravel 13, PHP 8.3 or higher, the library of the admin screens 3.x) |
 
 - For how long each version gets fixes, see the [support policy](/support_policy).
 

@@ -111,8 +111,8 @@ GRANT ALL PRIVILEGES ON exment_database.* TO 'exment_user'@'localhost';
 
 ## 動作環境
 ### サーバー
-- PHP 8.2以上（`^8.2.0`。Exment 7.0.0 から、使っている Laravel 12 の要件に合わせ、PHP 8.2 以上が必要です）。PHP 8.2 の安全のためのサポートは 2026-12-31 までなので、8.3 以上をおすすめします
-- Laravel 12.X（Exment 7.0.0 から、Laravel の版が 12.X になりました）
+- PHP 8.3以上（Exment 7.4.0 から。Laravel 13 の要件です）。Exment 7.0.0〜7.3.x は PHP 8.2 以上です。PHP 8.2 のセキュリティサポートは 2026-12-31 までなので、8.3 以上をおすすめします
+- Laravel 13.X（Exment 7.4.0 から）。Exment 7.0.0〜7.3.x は Laravel 12.X です
 - ※Exment v6.x の場合は、PHP 8.2、Laravel 10.X です。
 - データベース：以下のいずれか
     - MySQL 8.0以上
