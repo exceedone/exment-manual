@@ -639,6 +639,14 @@ Please check [Pending tasks](/workflow_task?id=notifying-the-other-members-of-th
 - Setting key : EXMENT_API_MAX_RATE_LIMIT
 - Default value : 60
 - Role : The upper limit of the number of API accesses per minute, for each user (for each IP address if not authenticated). If the limit is exceeded, a 429 error (Too Many Requests) is returned. Please check [here](/additional_429_too_many) for details.
+- v7.3.3 or later: when it is not set, the value of "API rate limit (per minute)" on the system settings screen is used (60 when empty). When it is set, it wins over the screen.
+
+#### Whether the screen can change the API rate limit
+* Available from v7.3.3.
+
+- Setting key : EXMENT_API_MAX_RATE_LIMIT_SETTING
+- Default value : true
+- Role : With false, "API rate limit (per minute)" is not shown on the system settings screen and its value is not used (for a shared server such as a SaaS, so that a tenant cannot raise it). The screen value cannot be larger than "EXMENT_API_MAX_RATE_LIMIT_CEILING".
 
 #### Get data label
 - Setting key : EXMENT_API_APPEND_LABEL

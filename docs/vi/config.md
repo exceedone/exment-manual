@@ -639,6 +639,14 @@ Chi tiết vui lòng xem [công việc chờ xử lý](/vi/workflow_task?id=thô
 - Khóa thiết lập : EXMENT_API_MAX_RATE_LIMIT
 - Giá trị mặc định : 60
 - Vai trò : Giới hạn số lần truy cập API mỗi phút cho mỗi người dùng (nếu chưa xác thực thì theo từng địa chỉ IP). Khi vượt quá giới hạn, sẽ xảy ra lỗi 429 (Too Many Requests). Chi tiết vui lòng xem [tại đây](/vi/additional_429_too_many).
+- Từ v7.3.3: khi không thiết lập, giá trị "Giới hạn số lần gọi API (mỗi phút)" trên màn hình cài đặt hệ thống được dùng (để trống là 60). Khi có thiết lập, giá trị này được ưu tiên hơn màn hình.
+
+#### Có cho thay đổi giới hạn API trên màn hình không
+※ Dùng được từ v7.3.3.
+
+- Khóa thiết lập : EXMENT_API_MAX_RATE_LIMIT_SETTING
+- Giá trị mặc định : true
+- Vai trò : Đặt false thì không hiển thị "Giới hạn số lần gọi API (mỗi phút)" trên màn hình cài đặt hệ thống và không dùng giá trị đó (cho máy chủ dùng chung như SaaS, để từng tenant không tăng được). Giá trị trên màn hình không thể lớn hơn "EXMENT_API_MAX_RATE_LIMIT_CEILING".
 
 #### label của dữ liệu
 - Khóa thiết lập : EXMENT_API_APPEND_LABEL

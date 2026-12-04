@@ -6,6 +6,18 @@ This page explains why, and how to change the limit on the number of accesses.
 - If the limit is exceeded, a 429 Too Many Requests error is returned.
 - This is because the framework that Exment uses (Laravel) limits a large number of requests.
 
+### Setting it on the screen
+* Available in Exment v7.3.3 or later.
+
+**(1)** Log in as a system administrator and open "Settings: System" → "System Setting".
+
+**(2)** Enter the most requests per minute in "API rate limit (per minute)" and click [Save]. When it is empty, the default 60 is used.
+
+- When "EXMENT_API_MAX_RATE_LIMIT" is set in the ".env" file, it is used. The screen shows its value and cannot change it. To set it on the screen, remove "EXMENT_API_MAX_RATE_LIMIT" from ".env".
+- A server (for example a SaaS) may hide the item ("EXMENT_API_MAX_RATE_LIMIT_SETTING" is false). When "EXMENT_API_MAX_RATE_LIMIT_CEILING" is set, the value cannot be larger than it.
+
+The way with ".env" below also works in v7.3.2 and earlier.
+
 ### Setting procedure 
 **(1)** Open the ".env" file in the project folder.
 
