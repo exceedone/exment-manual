@@ -1,6 +1,6 @@
 # プラグイン(イベント)
-Exmentの画面で特定の操作（データの保存、ワークフローの実行など）をしたときに実行され、値の更新などの処理を行うことができます。  
-このページでは、プラグイン(イベント)の作り方を説明します。config.jsonとPlugin.phpを作り、zipに圧縮してアップロードします。  
+Exmentの画面で特定の操作（データの保存、ワークフローの実行など）をしたときに実行されるプラグインです。値の更新などの処理を行えます。  
+このページでは、プラグイン(イベント)の作成方法を説明します。config.jsonとPlugin.phpを作成し、zipに圧縮してアップロードします。  
 
 > この機能は、v3.2.0より追加されました。
 
@@ -37,12 +37,12 @@ Exmentの画面で特定の操作（データの保存、ワークフローの�
 ~~~
 
 - plugin_nameは、半角英数で記入してください。
-- uuidは、32文字列+ハイフンの、合計36文字の文字列です。プラグインを一意にするために使用します。  
-以下のURLなどから、作成を行ってください。  
+- uuidは、32文字列+ハイフンの、合計36文字の文字列です。プラグインを一意に識別するために使用します。  
+以下のURLなどで生成してください。  
 https://www.famkruithof.net/uuid/uuidgen
 - plugin_typeは、eventと記入してください。  
-- event_triggersを最初から指定する場合、「イベントの種類」の名前を、カンマ区切りで入力してください。
-- target_tablesを最初から指定する場合、カスタムテーブルのテーブル名を、カンマ区切りで入力してください。
+- event_triggersをあらかじめ指定する場合は、「イベントの種類」の名前を、カンマ区切りで入力してください。
+- target_tablesをあらかじめ指定する場合は、カスタムテーブルのテーブル名を、カンマ区切りで入力してください。
 
 
 ### PHPファイル作成
@@ -67,11 +67,11 @@ class Plugin extends PluginEventBase
 ~~~
 - namespaceは、**App\Plugins\\(プラグイン名のパスカルケース)**としてください。[詳細はこちら](/ja/plugin_quickstart#プラグイン名のnamespace)
 
-- プラグイン管理画面で登録した、トリガーの条件に合致した場合に、プラグインが呼び出され、Plugin.php内のexecute関数が実行されます。  
+- プラグイン管理画面で登録したトリガーの条件に合致した場合に、プラグインが呼び出され、Plugin.php内のexecute関数が実行されます。  
 
 - Pluginクラスは、クラスPluginEventBaseを継承しています。  
-PluginEventBaseは、呼び出し元のカスタムテーブル$custom_table、テーブル値$custom_valueなどのプロパティを所有しており、  
-execute関数が呼び出された時点で、そのプロパティに値が代入されます。  
+PluginEventBaseは、呼び出し元のカスタムテーブル$custom_table、テーブル値$custom_valueなどのプロパティを持っています。  
+execute関数が呼び出された時点で、これらのプロパティに値が代入されています。  
 プロパティの詳細については、[プラグインリファレンス](/ja/plugin_reference.md)をご参照ください。  
 
 ### zipに圧縮
@@ -85,12 +85,12 @@ zipファイル名は、「(plugin_name).zip」にしてください。
 
 ### サンプルプラグイン
 [外部データベース連携](https://github.com/exment-git/plugin-sample/tree/main/event/PluginSyncCity)  
-- カスタムデータの保存を行った際に、外部データベースとの連携を行うサンプルです。  
+- カスタムデータを保存したときに、外部データベースと連携するサンプルです。  
 - Exmentの都市テーブルで追加・更新・削除を行うと、外部データベースのcityテーブルに反映されます。  
 - 事前準備として、以下の処理を順に実行してください。
     1. Exmentの管理者設定→テンプレートから、[テンプレート](https://exment.net/downloads/sample/template/city_template.zip)をインポートします。  
-    2. 外部データベースを作成します。本プラグインではMySQLのサンプルデータベース「world」を利用しています。[公式サイト](https://dev.mysql.com/doc/index-other.html)からzipをダウンロードした上で、お使いのMySQL（またはMariaDB）環境で解凍したSQLを実行してください。
+    2. 外部データベースを作成します。本プラグインではMySQLのサンプルデータベース「world」を利用しています。[公式サイト](https://dev.mysql.com/doc/index-other.html)からzipをダウンロードして解凍し、お使いのMySQL（またはMariaDB）環境でSQLを実行してください。
 ![MySQLダウンロード画面](img/plugin/plugin_event1.png)  
     3. Exmentの管理者設定→プラグインから、[プラグイン](https://github.com/exment-git/plugin-sample/tree/main/event/PluginSyncCity)をアップロードします。  
-    4. プラグインの設定画面を開き、2.で設定した外部データベースの接続情報を入力→保存してください。    
+    4. プラグインの設定画面を開き、2.で設定した外部データベースの接続情報を入力して保存してください。    
 ![プラグイン設定画面](img/plugin/plugin_event2.png)  

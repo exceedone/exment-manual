@@ -19,11 +19,13 @@ The fields of the `config.json` in the plugin zip. Exment reads them when the pl
 | uuid | Yes | all | The ID of the plugin (36 characters). When `plugin_name` and `uuid` are the same, an upload replaces the plugin |
 | plugin_type | | all | The type: one of `page`, `dashboard`, `view`, `crud`, `button`, `event`, `validator`, `batch`, `api`, `import`, `export`, `document`, `script`, `style`, `trigger`. Several can be written, separated by commas |
 | description, author, version | | all | Description, author and version, shown in the list |
-| route | | page, dashboard, api, view | The list of URLs and functions. Write `uri`, `method` (`get`, `post`, `put`, `patch`, `delete`) and `function`. When there is no GET with an empty `uri`, it is added (calling `index` for page and api, `body` for dashboard, `grid` for view) |
+| route | | page, dashboard, api, view | The list of URLs and functions. Write `uri`, `method` (`get`, `post`, `put`, `patch`, `delete`; an array for several) and `function`. When there is no GET with an empty `uri`, it is added (calling `index` for page and api, `body` for dashboard, `grid` for view). Each URL can also have `middleware` (alias names of registered middleware) and `middleware_except` (the same values as the next row) |
+| middleware_except | | page, dashboard, api, view, crud | Middleware to leave out. Only `admin.morph`, `admin.bootstrap`, `admin.bootstrap2` and `admin.pjax` can be written (other values are ignored). Use it to make URLs that return only JSON faster. The middleware for login, permissions and logs cannot be left out |
 | uri | | page, api, crud | The plugin's part of the URL. When it is left out, `plugin_name` in snake case. It can be changed on the screen later |
 | target_tables | | button, event, validator, import, export, document, view, trigger | The names of the target tables (comma-separated) |
 | event_triggers | | button, event, trigger | When it runs. Button: `grid_menubutton`, `calendar_menubutton`, `form_menubutton_show`, `form_menubutton_create`, `form_menubutton_edit`. Event: `loading`, `loaded`, `saving`, `saved`, `deleted`, `workflow_action_executing`, `workflow_action_executed`, `notify_executing`, `notify_executed` |
 | label, icon, button_class | | button, document, export, etc. | The text, icon and class of the button |
+| export_types | | export | What can be exported: `all` (all data), `current_page` (the page shown). Both when it is left out |
 | export_description | | export | The description on the export screen |
 | batch_hour, batch_cron | | batch | The hour to run every day (0 to 23), or a cron expression |
 | command_only | | batch | When `true`, it does not run on a schedule, only from the command |
@@ -33,9 +35,11 @@ The fields of the `config.json` in the plugin zip. Exment reads them when the pl
 | templates | | all | When `true`, the templates in the `templates` folder are installed too. [Details](/plugin_quickstart#install-a-template-at-installation) |
 
 - target_tables, event_triggers, label, icon, batch_hour and others are the first values after the upload. They can be changed on the screen.
-- When an upload replaces a plugin, the active setting and the plugin's own settings (`setCustomOptionForm`) are kept. The fields written in config.json go back to the values of config.json.
-- Every PHP file has the namespace `App\Plugins\(name)` (in a subfolder, the folder name follows). The folders `resources`, `database` and `templates`, and Blade files, are not checked.
-- The Blade files in `resources/views` are read with `exment_(plugin_name in snake case)::`, and the language files in `resources/lang` with the same name.
+- A newly installed plugin starts active. A plugin whose only type is batch starts inactive.
+- When an upload replaces a plugin, the active setting and the plugin's own settings (`setCustomOptionForm`) are kept. The fields written in config.json go back to the values of config.json. The templates in `templates` are installed keeping the tables, views, forms and other items that the administrator changed.
+- Every PHP file has the namespace `App\Plugins\(name)` (in a subfolder, the folder name follows). The folders `resources`, `database` and `templates`, Blade files, and files encoded with ionCube are not checked.
+- The Blade files in `resources/views` are read with `exment_(plugin_name in snake case)::`, and the language files in `resources/lang` with the same name. In the classes of page, dashboard, button, view and CRUD page, `$this->pluginView('blade name', $data)` reads a Blade file without writing this name.
+- With one type, the class file is `Plugin.php`. With several types separated by commas, write one file for each type, such as `PluginPage.php` and `PluginBatch.php` (the plugin's own settings go in `PluginSetting.php`; see [PluginSettingBase](#pluginsettingbase)).
 - Laravel migrations in `database/migrations` run when the plugin is uploaded. Usually [custom tables](/table) (in a template) are enough.
 
 ## PluginBase / Plugin common class
@@ -127,7 +131,9 @@ Runs the batch. Describe the processing you want to execute in this function.
 None
 
 ##### Return value
-None
+| Type | Description |
+| ---- | ---- |
+| bool,int,null | Becomes the exit code of the command. Nothing or true is 0 (success), false is 1 (failure), and a number is that number |
 
 ---
 
@@ -148,7 +154,7 @@ See [here](/plugin_quickstart_button) for details.
 | ---- | ---- | ---- |
 | custom_table | CustomTable | Instance of custom table |
 | custom_value | CustomValue | Eloquent instance of custom data for the page when the button is pressed on the details screen |
-| selected_custom_values | array | An array of Eloquent instances of the selected custom data when the button is pressed on the list screen |
+| selected_custom_values | Collection | A collection of Eloquent instances of the selected custom data when the button is pressed on the list screen (empty when nothing is selected) |
 
 ### Function list
 
@@ -159,7 +165,22 @@ Executes the process when the button is pressed. Please describe the process you
 None
 
 ##### Return value
+| Type | Description |
+| ---- | ---- |
+| mixed | With nothing, "Executed" is shown. false is an error, an array is the response to the screen (`result`, `toastr`, `swaltext`, `redirect` and others), a RedirectResponse moves to its URL, and a Response is returned as it is |
+
+---
+
+#### enableRender
+Returns whether to show the button. Use it to hide the button depending on the data.
+
+##### argument
 None
+
+##### Return value
+| Type | Description |
+| ---- | ---- |
+| bool | When false, the button is not shown. Initial value is true |
 
 ---
 
@@ -300,6 +321,34 @@ None
 
 ---
 
+#### (protected)called
+Called just after the Excel template (document.xlsx) is loaded, before the values of the data are written.  
+Use it to add your own values to the sheets.
+
+##### argument
+| Name | Type | Description |
+| ---- | ---- | ---- |
+| $spreadsheet | \PhpOffice\PhpSpreadsheet\Spreadsheet | The workbook being output |
+
+##### Return value
+None
+
+---
+
+#### (protected)saving
+Called after the values of the data are written, just before the file is saved.  
+Use it to change the written result.
+
+##### argument
+| Name | Type | Description |
+| ---- | ---- | ---- |
+| $spreadsheet | \PhpOffice\PhpSpreadsheet\Spreadsheet | The workbook being output |
+
+##### Return value
+None
+
+---
+
 
 
 ## PluginEventBase
@@ -317,13 +366,16 @@ See [here](/plugin_quickstart_event) for details.
 | custom_value | CustomValue | Eloquent instance of custom data (null for events not related to custom data) |
 | isCreate | bool | Whether it is newly created data |
 | isDelete | bool | Whether it is deleted data |
+| isForceDelete | bool | Whether the data is deleted completely (the deleted event) |
+| workflow_action | WorkflowAction | The workflow action that ran (only for workflow events) |
+| notify | Notify | The notification that ran (only for notification events) |
 
 
 ##### PluginOptionEvent(Inheriting PluginOptionBase)
 | Name | Type | Description |
 | ---- | ---- | ---- |
 | is_modal | bool | Whether the page where the event occurred is a modal form |
-| event_type | PluginEventType | Event type<br>(loading: on load, saving: before saving, saved: after saving, workflow_action_executing: just before the workflow runs, workflow_action_executed: just after the workflow runs, notify_executing: just before the notification runs, notify_executed: after the notification runs) |
+| event_type | PluginEventType | Event type<br>(loading: on load, loaded: after loading, saving: before saving, saved: after saving, deleted: after deleting, workflow_action_executing: just before the workflow runs, workflow_action_executed: just after the workflow runs, notify_executing: just before the notification runs, notify_executed: after the notification runs) |
 | page_type | PluginPageType | The type of page where the event occurred<br>(list: list screen, create: create screen, edit: edit screen, show: details screen) |
 
 
@@ -391,19 +443,22 @@ A function that sets the view provider.
 
 #### execute
 This function is called as an export process.  
-Please implement the export process in this function.
+Please implement the export process in this function. It is abstract, so it must be defined.
 
 ##### argument
 None
 
 ##### Return value
-None
+| Type | Description |
+| ---- | ---- |
+| string,mixed | The temporary path of the file made (such as a path from `getTmpFullPath()`). This file is downloaded and then deleted automatically |
 
 ---
 
 
 #### getFileName
-A function that sets the name of the file downloaded as the result of the export process.
+A function that sets the name of the file downloaded as the result of the export process.  
+It is abstract, so it must be defined. Write the return type `: string` too (`public function getFileName(): string`).
 
 ##### argument
 None
@@ -412,6 +467,19 @@ None
 | Type | Description |
 | ---- | ---- |
 | string | Name of the download file of the export result |
+
+
+---
+
+#### Other functions you can use
+Functions you can use in execute.
+
+| Name | Return value | Description |
+| ---- | ---- | ---- |
+| (protected)getData() | array | The data to export. For each record, an associative array keyed by column name (`id`, `value.column_name`, `created_at` and others) |
+| (protected)getViewData() | array | The data to export with the columns of the current view. An associative array for each record |
+| (protected)getRecords() | Collection | The collection of custom data to export |
+| getTmpFullPath() | string | The full path of a temporary file. It returns the same path each time |
 
 
 ---
@@ -523,6 +591,72 @@ A function to get the path of js files.
 | ---- | ---- |
 | array | Array of js file paths |
 
+
+---
+
+#### getCssJsUrl
+A function to get the URL of a file in the public folder. The version of the plugin (`?ver=version`) is added to the end of the URL.
+
+##### argument
+| Name | Type | Description |
+| ---- | ---- | ---- |
+| fileName | string | The path of the file from the public folder |
+| asPublicForm | bool | true for a URL used on a public form screen. (Initial value is false) |
+
+##### Return value
+| Type | Description |
+| ---- | ---- |
+| string,null | The URL of the file. null when asPublicForm is true but the screen is not a public form |
+
+
+---
+
+
+
+## PluginSettingBase
+An abstract class for defining the plugin's own settings in a plugin with several types.  
+Make a class that inherits this class in `PluginSetting.php`, set `useCustomOption` to true, and define `setCustomOptionForm`.  
+It is not used in a plugin with one type (define them in the class of that type).
+
+- namespace Exceedone\Exment\Services\Plugin
+- trait Exceedone\Exment\Services\Plugin\PluginBase
+
+##### Property
+None
+
+---
+
+
+
+## PluginTriggerBase
+The class of the plugin (trigger). Inherit it for a plugin that runs both as a button and on events.  
+In `event_triggers` of config.json, the values of buttons and of events can be mixed.
+
+- namespace Exceedone\Exment\Services\Plugin
+- trait Exceedone\Exment\Services\Plugin\PluginBase
+- trait Exceedone\Exment\Services\Plugin\PluginEventTrait
+- trait Exceedone\Exment\Services\Plugin\PluginButtonTrait
+
+##### Property
+| Name | Type | Description |
+| ---- | ---- | ---- |
+| custom_table | CustomTable | Custom table instance |
+| custom_value | CustomValue | Eloquent instance of custom data |
+| isCreate | bool | Whether it is newly created data |
+| workflow_action | WorkflowAction | The workflow action that ran (only for workflow events) |
+| notify | Notify | The notification that ran (only for notification events) |
+
+### Function list
+
+#### execute
+Describe the process you want to execute when the button is pressed or an event occurs in this function.
+
+##### argument
+None
+
+##### Return value
+None
+
 ---
 
 
@@ -541,7 +675,7 @@ See [here](/plugin_quickstart_validate) for details.
 | original_value | CustomValue | Instance of the custom data before the change |
 | input_value | array | Associative array storing screen input values (key: column name, value: input value) |
 | called_type | ValidateCalledType | Caller type <br> (form: form, import: import, api: API) |
-| messages | array | Stores error messages<br>(key: column name, value: error message * array if there are multiple) |
+| messages | array | (protected) Stores error messages<br>(key: column name, value: error message * array if there are multiple). "value." is added to the start of each key automatically |
 
 
 ### Function list
@@ -555,7 +689,7 @@ None
 ##### Return value
 | Type | Description |
 | ---- | ---- |
-| boolean | Validation result (true: normal, false: error) |
+| boolean | Validation result (true: normal, false: error). When false, the error messages in messages are shown |
 
 #### validateDestroy
 Performs validation before custom data is deleted. Describe the processing you want to execute in this function.
@@ -563,12 +697,12 @@ Performs validation before custom data is deleted. Describe the processing you w
 ##### argument
 | Name | Type | Description |
 | ---- | ---- | ---- |
-| $custom_value | CustomValue | Instance of custom data  |
+| $model | CustomValue | Instance of the custom data to delete  |
 
 ##### Return value
 | Type | Description |
 | ---- | ---- |
-| array | Validation result and message (true: normal, false: error) |
+| array,false,null | Validation result and message (when `status` is false, the data is not deleted). Returning false stops the deletion with a fixed error message. Returning nothing lets the deletion go on |
 
 ~~~ php
         [
@@ -594,8 +728,8 @@ See [here](/plugin_quickstart_view) for details.
 | ---- | ---- | ---- |
 | custom_table | CustomTable | Custom table instance |
 | custom_view | CustomView | Custom view instance |
-| useBox | bool | Whether to display a button in the list |
-| useBoxButtons | array | Which buttons to display<br>(newButton: New, menuButton: Menu, viewButton: View) |
+| useBox | bool | Whether to put the list in a frame (a Box with the view name and buttons). When false, only the content of grid is shown (with no buttons). Initial value is true |
+| useBoxButtons | array | The buttons shown on the frame<br>(newButton: New, menuButton: Menu, viewButton: View). Initial value is all three |
 
 
 ### Function list
@@ -616,11 +750,25 @@ None
 
 #### setViewOptionForm
 Defines view-specific settings. See [here](/plugin_quickstart?id=make-your-own-settings-on-the-plugin-settings-screen) for details.  
+The argument is not passed by reference (`&`). Write `public function setViewOptionForm($form)`.
 
 ##### argument
 | Name | Type | Description |
 | ---- | ---- | ---- |
-| &$form | \ExmentAdminCore\Admin\Form | form instance of the admin library (exment-admin-core; laravel-admin in v6.x or earlier) |
+| $form | \ExmentAdminCore\Admin\Form | form instance of the admin library (exment-admin-core; laravel-admin in v6.x or earlier) |
+
+##### Return value
+None
+
+---
+
+#### setColumnFields, setFilterFields, setSortFields
+Called in setViewOptionForm, they add the same "columns to show", "filter" and "sort" settings as a normal view to the form.
+
+##### argument
+| Name | Type | Description |
+| ---- | ---- | ---- |
+| &$form | \ExmentAdminCore\Admin\Form | The form of the settings |
 
 ##### Return value
 None
@@ -666,6 +814,7 @@ None
 | ---- | ---- |
 | key | Item name, used when retrieving data and as the name of each HTML element. Enter alphanumeric characters |
 | label | Text used as the item name on the list screen and other screens |
+| primary | Set true for the key item. Set it on exactly one item |
 | grid | Set for items displayed on the list screen. Enter an integer for the display order |
 | show | Set for items displayed on the details screen. Enter an integer for the display order |
 | create | Set for items displayed on the create screen. Enter an integer for the display order |
