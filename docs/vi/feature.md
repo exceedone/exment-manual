@@ -21,6 +21,8 @@ Màn hình được chia thành "Tính năng của Exment" ở trên và "Plugin
 | Studio | Danh sách màn hình, tạo màn hình và ứng dụng điện thoại (/app). Người dùng được là người thiết lập được bảng. |
 | Bảo trì dữ liệu | Sắp xếp dữ liệu của bảng cùng lúc (hiện tại là xóa hàng loạt tệp đính kèm). Người dùng được là người thiết lập được bảng. (từ v7.3.0 trở đi) [Bảo trì dữ liệu](/vi/data_maintenance) |
 | Bán hàng (CRM / SFA) | Thêm các bảng, view, dashboard, menu và nhóm vai trò cho khách hàng, cơ hội bán hàng, báo giá, hợp đồng và hoạt động. Ai được dùng do nhóm vai trò được thêm quyết định. (từ v7.3.0 trở đi) [Bán hàng (CRM / SFA)](/vi/feature_sales) |
+| Rà soát tài khoản không sử dụng | Thông báo cho người dùng lâu không đăng nhập, và tạm dừng tài khoản nếu vẫn không được sử dụng. Cũng tạm dừng, khôi phục thủ công và kiểm tra ngày nghỉ việc. Chỉ quản trị viên hệ thống. Khóa `account_inactivity`. (từ v7.3.2 trở đi) [Tài khoản không sử dụng](/vi/account_inactivity) |
+| Rà soát quyền định kỳ | Người được chỉ định cho từng tổ chức rà soát nhóm vai trò, tổ chức, v.v. của người dùng: Giữ nguyên / Gỡ bỏ / Thay đổi. Khóa `access_review`. (từ v7.3.2 trở đi) [Rà soát quyền](/vi/access_review) |
 
 Với mỗi tính năng, bạn quyết định 3 mục sau.
 

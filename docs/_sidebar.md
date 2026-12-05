@@ -70,6 +70,8 @@
   * [Organization](/organization)
   * [Role group / Authority setting](/role_group)
   * [Multiuser](/multiuser)
+  * [Accounts not used](/account_inactivity)
+  * [Review of permissions](/access_review)
  
 * 【7. Workflow】
   * [Workflow settings](/workflow_setting)
