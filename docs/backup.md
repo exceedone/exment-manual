@@ -260,6 +260,23 @@ In that case, restore with one of the following steps.
 - The backup file you put there has been added to the backup list. Restore with the steps of "Select from backup list" above.
 
 
+### Restoring a backup of an older version (v7.3.2 or later)
+- A backup taken by an older version (such as v6.2) can be restored as it is. After the restore, the database is brought to the form of this version.
+- Some backups of older versions have a table definition that stops half way: the database tool stopped while the backup was made. Then the tables of the custom tables are made again from the table settings in the backup before their data is loaded, and their index columns are made as the columns say.
+- When the backup was converted, "The backup was converted to fit this version (n changes)" is shown at the end. What was done is in the log of the run.
+- A backup that really lacks something (for example, no table settings) is stopped as before, with "Nothing was restored: the database was not changed."
+
+### When it does not work, send the log of the run
+When a backup or a restore does not work, send the log of that run with your inquiry. It has what was checked, what was converted, and where and why it stopped, in one file. The log has only the names of tables and columns and counts. It has no value of the data, no password and nothing of .env.
+
+- On the screen (system administrators): in "Run history" of the backup page, press [Download the log] of the run. The page of the detailed log has [Download the log] too.
+- On the server: the log of each run is in `storage/app/backup-runs/` (`<id>.log`). A run from the command shows where it is on the line "Log: ..." at the end.
+- To show the log on the screen of the command too, add `-v`.
+
+```
+php artisan exment:restore 20261202120000 -v
+```
+
 ### When an error is shown on the backup screen or by the command
 A message like the following may be shown on the backup screen or by the command.
 
