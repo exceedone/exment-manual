@@ -7,6 +7,9 @@ Exment は、ふつうはすべての処理をその場で実行します（同�
 - メール送信
 - Slack送信
 - Microsoft Teams送信
+- Chatwork送信（[Chatwork に通知する](/ja/notify_chatwork)）
+- Webhook（JSON）送信（v7.3.0 以降）
+- データを保存したときの通知の、送る相手を探して送る処理（v7.3.0 以降。[通知を送るとき](#通知を送るとき)）
 
 ## 注意点
 - 遅延実行では、処理（ジョブ）を「キュー」という順番待ちの場所にためておき、画面とは別のプロセスで実行します。
@@ -54,6 +57,47 @@ php artisan queue:listen
 
 > queue:listen をバックグラウンドでずっと動かし続けるには、[Supervisor](https://readouble.com/laravel/12.x/ja/queues.html#supervisor-configuration)のようなプロセスモニタ（ワーカが止まっていないかを見張るしくみ）が必要です。
 
+### ワーカーを動かし続ける（Supervisor・systemd）
+ワーカーが止まったら自動で動きなおすように、プロセスモニタで動かします。`--max-time=3600`（1 時間）と `--memory=192`（192 MB）で、ワーカーはときどき入れかわり、メモリーがたまりません。ワーカーは、Web と同じユーザー（www-data など）で動かします。
+
+Supervisor の例（`/etc/supervisor/conf.d/exment-queue.conf`）：
+```
+[program:exment-queue]
+command=/usr/bin/php8.3 artisan queue:work --sleep=3 --tries=3 --timeout=120 --memory=192 --max-time=3600
+directory=/(Exmentのルートディレクトリ)
+user=www-data
+autostart=true
+autorestart=true
+stopwaitsecs=130
+stdout_logfile=/var/log/exment-queue.log
+```
+
+systemd の例（`/etc/systemd/system/exment-queue.service`）：
+```
+[Unit]
+Description=Exment queue worker
+After=network.target
+
+[Service]
+User=www-data
+WorkingDirectory=/(Exmentのルートディレクトリ)
+ExecStart=/usr/bin/php8.3 artisan queue:work --sleep=3 --tries=3 --timeout=120 --memory=192 --max-time=3600
+Restart=always
+RestartSec=5
+Nice=10
+
+[Install]
+WantedBy=multi-user.target
+```
+`systemctl enable --now exment-queue` で動かします。
+
+### ワーカーが動いているかを確かめる（v7.3.0 から）
+`QUEUE_CONNECTION` を sync 以外にしているとき、Exment は 5 分ごとに小さな仕事をキューに入れ、ワーカーが片づけた時刻を残します（スケジュールの `php artisan schedule:run` が毎分動いている必要があります）。
+
+- 15 分たっても片づかないときは、「[セキュリティチェック](/ja/security_check)」の「キューのワーカー」が NG になります。ワーカーが止まっているか、追いついていません。
+- `php artisan exment:queue-heartbeat --status` でも確かめられます。
+- `QUEUE_CONNECTION=sync`（初期値）のときは、何もしません。
+
 ### ワーカーを動かし続けられないとき（レンタルサーバーなど）
 レンタルサーバーなどで、ワーカーを動かし続けられないときは、cron で毎分、たまったジョブを片付けます（`--stop-when-empty` でジョブがなくなったら終わり、`--max-time=50` で次の cron までに終わります）。php は、Web と同じ版をフルパスで書いてください。
 
@@ -63,6 +107,24 @@ php artisan queue:listen
 
 それもできないときは、`QUEUE_CONNECTION=sync`（インストールしたときの値）のままにしてください。
 
+## 通知を送るとき
+※この設定は、Exment v7.3.0 以降で使えます。
+
+データを保存したときの通知（作成・更新・コメント・添付ファイル）は、保存の画面の答えを待たせずに、あとから送ります。通知を受ける人が多いときも、保存は速く終わります。送る相手と中身は、前と同じです。  
+いつ送るかは、.env の `EXMENT_NOTIFY_MODE` で決めます。
+
+| EXMENT_NOTIFY_MODE | いつ送るか |
+|---|---|
+| 書かない（auto） | `QUEUE_CONNECTION` が sync でなければ queue、sync なら after_response（画面の操作）・sync（コマンド） |
+| queue | キューのワーカーが送ります |
+| after_response | 同じ PHP のプロセスが、画面に答えを返したあとで送ります |
+| sync | 保存の中で送ります（v7.2 までと同じ） |
+
+- **`QUEUE_CONNECTION` を sync 以外にしたら、ワーカーを必ず動かしてください**（[設定手順](#設定手順)）。ワーカーが止まっていると、保存の通知も、メール・Slack・Teams・Webhook も送られません。
+- after_response では、答えを返したあとも、そのプロセス（php-fpm のワーカーなど）は通知を送り終わるまでふさがります。通知を受ける人がとても多く、同時の保存も多いときは、queue にしてください。
+- 共有・削除の通知は、今までどおり、その場で送ります。
+- コマンド（データのインポートなど）からの保存は、auto のとき、その場で送ります。
+
 ## システムのアップデート時
 キューワーカは、長い時間動き続けるプロセスです。再起動しないかぎり、新しいコードは使われません。  
 そのため、システムをアップデートするときは、ワーカを再起動してください。queue:restart コマンドで、すべてのワーカを穏やかに再起動できます。
@@ -70,6 +132,9 @@ php artisan queue:listen
 ```
 php artisan queue:restart
 ```
+
+- ワーカーを Supervisor・systemd で動かしているときは、`supervisorctl restart exment-queue` や `systemctl restart exment-queue` で動かしなおしても、同じです（こちらのほうが確かです）。
+- v7.3.0 から、Exment のキャッシュを消す処理（設定の保存・`php artisan exment:update`）は、queue:restart の合図を消しません。前の版では、アップデートのあとに queue:restart を動かしても、キャッシュを消すと合図が消えて、ワーカーが古いコードのまま動き続けることがありました。前の版では、アップデートが終わってから最後に queue:restart を動かしてください。
 
 
 ## 実行中ジョブの確認
