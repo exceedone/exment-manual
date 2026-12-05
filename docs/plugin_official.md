@@ -7,6 +7,10 @@ This page is for system administrators who install and update the official plugi
 | [Project Management](/plugin_pm) | Projects and issues (tickets), boards, Gantt charts, wiki and files |
 | [Support Desk](/plugin_support_desk) | A help desk: requests by mail, a form or phone as tickets, with their progress shared with the customer without login |
 | [Groupware](/plugin_groupware) | Web mail, and opening and editing Office files of File sharing in the browser |
+| [Assets](/plugin_assets) | The numbers of assets, lending and returning, stocktakes (QR), maintenance dates (being prepared for release) |
+| [Requests and approvals](/plugin_requests) | Your requests, the approval inbox (the workflow of Exment), expense totals (being prepared for release) |
+| [HR](/plugin_hr) | A directory with limited fields, the page of an employee (personal fields only for self, manager and HR), HR numbers and procedures (being prepared for release) |
+| [General affairs](/plugin_ga) | The deadlines of contracts, documents, inspections and asset maintenance on one home (being prepared for release) |
 
 ## Install
 ### Exment v7.2.1 or later

@@ -109,6 +109,10 @@
       * [プロジェクト管理](/ja/plugin_pm)
       * [サポートデスク](/ja/plugin_support_desk)
       * [Groupware](/ja/plugin_groupware)
+      * [資産の管理](/ja/plugin_assets)
+      * [申請と承認](/ja/plugin_requests)
+      * [人事](/ja/plugin_hr)
+      * [総務](/ja/plugin_ga)
   
 * 【11. リファレンス】
   * [リリースノート](/ja/release_note)

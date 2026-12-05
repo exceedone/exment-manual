@@ -109,6 +109,10 @@
       * [Project Management](/plugin_pm)
       * [Support Desk](/plugin_support_desk)
       * [Groupware](/plugin_groupware)
+      * [Assets](/plugin_assets)
+      * [Requests and approvals](/plugin_requests)
+      * [HR](/plugin_hr)
+      * [General affairs](/plugin_ga)
   
 * 【11. Reference】
   * [Release notes](/release_note)
