@@ -165,6 +165,13 @@ From here on, the [Detail Setting] screen.
 Select one of "5", "10" and "20".
 - The initial value is "5".
 
+#### Opening the menu (default)
+- How an item of the left menu with items under it opens. From v7.3.0.
+  - **To the side** (the initial value): the items are shown at the right of the menu when the mouse is over the item or it is clicked, also with the menu folded. With the keyboard: Enter or → opens them, ↑↓ choose, Esc or ← closes them.
+  - **Below (as before)**: a click opens them below the item.
+- Each user can choose in "Opening the menu" of the login user settings; their choice is used then.
+- On a phone or other touch screen, or a narrow screen, they always open below.
+
 #### Date and time display format
 - You can choose the display format of dates from three types: "Default（Y-m-d H:i:s）", "Custom（Y/m/d H:i:s）" and "Local（Y年m月d日 H時i分s秒）". The initial value is "Default（Y-m-d H:i:s）".
 
@@ -267,6 +274,8 @@ See [Use of the full-text search engine (Meilisearch)](/additional_meilisearch) 
 Set the IP addresses that are allowed to communicate, separately for "Web Page" and "API", as a fixed IP (example: 12.3.5.6) or in the range format (example: 123.4.5.0/24). Put several on separate lines.  
 If not set, all IP addresses are allowed.  
 See [IP filter](/additional_ip_filter) for details.
+From 7.3.0 you can also choose users, organizations and role groups exempt from the IP filter (see "Users exempt from the IP filter" in [IP filter](/additional_ip_filter)).  
+Who may use the API is chosen here too (see "Who may use the API" in [API settings](/api)).
 
 ## Password policy
 

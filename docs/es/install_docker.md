@@ -15,10 +15,10 @@ La imagen de Docker se ha hecho a partir del [repositorio docker de oreno4649](h
 
 ## Entorno
 Los pasos de esta página se han preparado con el entorno siguiente.  
-- nginx, última versión
-- PHP 8.2.XX
-- Debian
-- MySQL 8.4.XX
+- nginx 1.30
+- PHP 8.3 (por defecto; para PHP 8.4, ponga `EXMENT_DOCKER_PHP_VERSION=8.4` en `.env`)
+- Debian 13 (trixie)
+- MySQL 8.4 / MariaDB 10.11 / SQL Server 2022
 
 ## Puntos de atención
 
