@@ -68,7 +68,7 @@ class Plugin extends PluginBatchBase{
 ~~~
 - The namespace should be **App\Plugins\\(plugin name in Pascal case)**. [Click here for details](/plugin_quickstart?id=plugin-name-namespace)
 
-- When the conditions of the trigger registered on the plugin management screen are met, the plugin is called and the execute function in Plugin.php runs.
+- At the time set in "Batch execution time(hour)" or "Batch execution cron" on the plugin screen, or when the `php artisan exment:batch` command is run, the plugin is called and the execute function in Plugin.php runs. For details, see [How to start a batch](#how-to-start-a-batch) below.
 
 - The Plugin class extends the class PluginBatchBase.  
 

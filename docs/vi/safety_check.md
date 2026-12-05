@@ -16,7 +16,7 @@ Trình tự cho đến khi dùng được như sau.
 
 ## Cơ chế của xác nhận an toàn
 - Mỗi lần gửi xác nhận an toàn, 1 dữ liệu "Sự kiện xác nhận an toàn" được tạo.
-- Đồng thời, với mọi người dùng, dữ liệu "Câu trả lời xác nhận an toàn" có tình trạng an toàn là "not_answered" (chưa trả lời) được tạo.
+- Đồng thời, với mỗi người dùng nhận, dữ liệu "Câu trả lời xác nhận an toàn" có tình trạng an toàn là "not_answered" (chưa trả lời) được tạo. Ban đầu, mọi người dùng đều là người nhận; có thể thu hẹp bằng "Tổ chức nhận", "Chế độ xem nhận" và "Người dùng bị loại trừ" trong cài đặt xác nhận an toàn.
 - Từng người dùng được gửi bằng các cách sau. Người dùng nhận cả LINE và email thì trả lời từ bên nào cũng được.
 
 | Cách gửi | Đối tượng gửi | Cách trả lời |
@@ -63,8 +63,8 @@ Những thứ sau được tạo.
 ※Nếu không được tạo, hãy chạy "php artisan exment:patchdata line_safety_check".
 
 ## Cài đặt xác nhận an toàn
-1. Bấm "Cài đặt quản trị" → "Cài đặt hệ thống" ở menu bên trái, rồi chuyển sang [Cài đặt chi tiết] bằng nút ở góc trên bên phải.
-2. Ở "Cài đặt xác nhận an toàn" (bên dưới "Cài đặt LINE"), thiết lập các mục sau rồi bấm [Lưu].
+1. Bấm "Cài đặt: Hệ thống" → "Cài đặt xác nhận an toàn" ở menu bên trái (URL là `/admin/safety_check_setting`). Cũng mở được từ "Cài đặt người nhận" trên màn hình Quản lý xác nhận an toàn.
+2. Thiết lập các mục sau rồi bấm [Lưu].
 
 ![Cài đặt xác nhận an toàn](../img/safety_check/safety_check_setting.png)
 
@@ -76,8 +76,13 @@ Những thứ sau được tạo.
 | Thời gian nhận phản hồi bổ sung (phút) | Thời gian (phút) mà tin nhắn gửi tiếp sau khi bấm nút trả lời trên LINE được ghi là "trả lời bổ sung". Mỗi lần gửi trả lời bổ sung, thời gian nhận được kéo dài thêm.<br />Giá trị ban đầu: 60 |
 | Phạm vi lấy lịch sử động đất (phút) | Thông tin động đất đã quá khoảng thời gian này (phút) kể từ lúc công bố sẽ không làm gửi tự động. Việc này tránh gửi hàng loạt cho các trận động đất trong quá khứ ngay sau khi bật tính năng, hoặc sau khi task schedule bị dừng. Thông thường hãy giữ nguyên "10".<br />Giá trị ban đầu: 10 |
 | Khoảng cách gửi lại thủ công (phút) | Thời gian (phút) từ sau khi chạy [Gửi lại] đến khi chạy được [Gửi lại] lần tiếp theo. Nếu là 0 thì không giới hạn.<br />Giá trị ban đầu: 5 |
+| Thời hạn liên kết trả lời qua email (ngày) | Số ngày có thể dùng liên kết trả lời trong email kể từ khi gửi. Liên kết của xác nhận an toàn đã kết thúc thì không dùng được, kể cả khi còn hạn. Người chưa trả lời có liên kết đã hết hạn sẽ nhận liên kết mới bằng [Gửi lại]. Nếu là 0 thì không có thời hạn (tối đa 3650).<br />Giá trị ban đầu: 7 |
+| Tổ chức nhận | Chỉ gửi cho người dùng thuộc các tổ chức đã chọn (bao gồm tổ chức cấp dưới). Nếu để trống thì gửi cho mọi người dùng. Khi không dùng tổ chức, hoặc khi tất cả tổ chức đã chọn bị xóa, cũng gửi cho mọi người dùng. |
+| Chế độ xem nhận | Khi chọn một chế độ xem của bảng người dùng, chỉ gửi cho người dùng khớp điều kiện của chế độ xem đó (ví dụ: "Loại hình tuyển dụng" là "Nhân viên"). Nếu để trống thì không thu hẹp. Không chọn được chế độ xem tổng hợp. |
+| Người dùng bị loại trừ | Không gửi cho những người dùng đã chọn (ví dụ: người đã nghỉ việc, người ngoài công ty). |
 
-※Với các mục số ngoài "Khoảng cách gửi lại thủ công (phút)", nếu lưu 0 hoặc để trống thì giá trị ban đầu được dùng.
+※Với các mục số ngoài "Khoảng cách gửi lại thủ công (phút)" và "Thời hạn liên kết trả lời qua email (ngày)", nếu lưu 0 hoặc để trống thì giá trị ban đầu được dùng.  
+※"Tổ chức nhận", "Chế độ xem nhận" và "Người dùng bị loại trừ" dùng được từ Exment v7.3.0. Khi kết hợp, chỉ gửi cho người dùng khớp tất cả điều kiện.
 
 ## Thiết lập email
 
@@ -132,7 +137,7 @@ http(s)://(URL của Exment)/safety_check
 
 ![Gửi mới](../img/safety_check/safety_check_send.png)
 
-- **"Diễn tập" cũng được gửi cho mọi người dùng**. Cũng được tính vào số tin nhắn của LINE.
+- **"Diễn tập" cũng được gửi cho tất cả người dùng nhận**. Cũng được tính vào số tin nhắn của LINE.
 - **Đừng bấm [Gửi] nhiều lần**. Cho đến khi lần gửi trước của cùng người dùng đó hoàn tất (tối đa 10 phút), không gửi được xác nhận an toàn mới. Nếu hiển thị "Đang trong quá trình gửi. Vui lòng chờ một lát rồi tải lại trang." thì lần gửi trước đang được xử lý. Hãy chờ một lát rồi tải lại màn hình.
 - Khi số người dùng nhiều, có thể mất thời gian đến khi gửi xong.
 
@@ -182,7 +187,7 @@ Người dùng có đăng ký địa chỉ email nhận được email có ghi l
 3. Khi hiển thị "Đã ghi nhận câu trả lời của bạn" là đã trả lời xong.
 
 - Mở lại cùng liên kết đó sẽ thấy câu trả lời hiện tại. Cho đến khi xác nhận an toàn được kết thúc, vẫn đổi được câu trả lời.
-- Liên kết trả lời không có thời hạn hiệu lực. Khi xác nhận an toàn được kết thúc thì không trả lời được nữa.
+- Thời hạn của liên kết trả lời do "Thời hạn liên kết trả lời qua email (ngày)" trong cài đặt xác nhận an toàn quyết định (ban đầu 7 ngày). Khi liên kết hết hạn hoặc xác nhận an toàn được kết thúc thì không trả lời được nữa. Người chưa trả lời có liên kết đã hết hạn sẽ nhận liên kết mới bằng [Gửi lại].
 - **Đừng chuyển tiếp email xác nhận an toàn cho người khác**. Ai biết liên kết cũng trả lời được với tư cách người dùng đó.
 - Kể cả khi đã làm [thiết lập lọc IP](/vi/additional_ip_filter), màn hình trả lời vẫn mở được từ ngoài công ty.
 
@@ -246,7 +251,7 @@ Tạo [view tùy chỉnh](/vi/view) cho bảng Câu trả lời xác nhận an t
 Bấm [Gửi lại], rồi bấm [Xác nhận] ở hộp thoại xác nhận. Thông báo "Đã bắt đầu gửi lại." hiển thị.
 
 - LINE và email được gửi lại **chỉ cho người dùng chưa trả lời**. Người dùng đã trả lời không được gửi.
-- Người dùng được thêm sau lần gửi đầu cũng được gửi, và "Số người đối tượng" được cập nhật.
+- Người dùng được thêm, hoặc trở thành người nhận, sau lần gửi đầu cũng được gửi, và "Số người đối tượng" được cập nhật. Người dùng không còn là người nhận sau lần gửi đầu thì không được gửi lại.
 - Việc gửi lại cũng được làm sau khi màn hình hiển thị.
 
 ![Gửi lại](../img/safety_check/safety_check_resend.png)

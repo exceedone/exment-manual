@@ -166,14 +166,15 @@ Bạn đặt được cách hiện tiêu đề cho từng mục.
 (Được ưu tiên hơn thiết lập của toàn bộ form)
 
 ##### Field Type (Loại trường)
-Đặt cách hiện trên màn hình form dữ liệu. Có 4 loại sau.
+Đặt cách hiện trên màn hình form dữ liệu. Có 5 loại sau (mặc định là "Tiêu chuẩn").
 
 | Loại | Trông thế nào trên màn hình | Người dùng đổi giá trị | Dùng từ trường tính toán và thiết lập liên kết dữ liệu |
 |---|---|---|---|
+| Tiêu chuẩn | Hiện như ô nhập thông thường | Được | Được |
 | Chỉ đọc | Hiện mờ (màu xám) | Không được | Được |
 | Chỉ hiển thị | Hiện dưới dạng văn bản | Không được | Không được |
 | Trường ẩn | Không hiện (được thêm vào dưới dạng trường ẩn (hidden)) | - | Được |
-| Ẩn | Không hiện (được thêm trong nội bộ hệ thống ngay trước khi lưu) | - | - |
+| Tham số nội bộ | Không hiện (được thêm trong nội bộ hệ thống ngay trước khi lưu) | - | - |
 
 - Chỉ đọc:  
 Khi đánh dấu, người dùng không đổi được giá trị. Chỉ hệ thống, trường tính toán và [thiết lập liên kết dữ liệu](/vi/form?id=thiết-lập-liên-kết-dữ-liệu) mới đổi và lấy được giá trị.  
@@ -187,7 +188,7 @@ Khi đặt, mục hiện dưới dạng văn bản trên form như sau.
 Khi đánh dấu, mục không hiện trên màn hình mà được thêm vào dưới dạng trường ẩn (hidden).  
 Dùng thiết lập này khi muốn dùng mục trong trường tính toán hoặc [thiết lập liên kết dữ liệu](/vi/form?id=thiết-lập-liên-kết-dữ-liệu) nhưng không muốn hiện trên màn hình.  
 
-- Ẩn:  
+- Tham số nội bộ:  
 Khi đánh dấu, mục không được thêm vào màn hình. Nó được thêm trong nội bộ hệ thống ngay trước khi lưu dữ liệu.  
 Vì không có trên màn hình nên không dùng được trong trường tính toán và thiết lập liên kết dữ liệu.  
 Hãy dùng thiết lập này cho các mục không muốn bị giả mạo hay sửa, như giá trị tham số nội bộ.
