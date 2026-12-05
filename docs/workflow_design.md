@@ -156,18 +156,19 @@ The main checks are as follows.
 | The workflow name is longer than 30 characters. It cannot be saved as it is. | The name is 30 characters at most |
 | Please select the workflow type. / Please select the target table. | Choose the workflow type, and the table for a "Table Only" workflow |
 | The start status name is empty. It cannot be saved as is. | Give the start status a name |
-| No action starts from "...". | Nothing leads out of the start status |
-| There is no status. / There is no action. | Add at least one status and one action |
-| Please set at least one completed status. | Exactly one status must be the completed status |
+| No action starts from "...". Please connect it to the first status. | Nothing leads out of the start status |
+| There is no status. Please add at least one. / There is no action. Please add at least one. | Add at least one status and one action |
+| Please set at least one completed status. | No status is the completed status. Set one status as the completed status |
+| Only one status can be the completed status. | More than one status is the completed status. Keep one and clear the others |
 | No action reaches "...". | A status cannot be reached from anywhere |
 | "..." has no outgoing action and is not a completed status. | A dead end |
-| Status before / after execution is not set on action "...". | Pick both statuses of the action |
+| Status before execution is not set on action "...". / Status after execution is not set on action "...". | Pick both statuses of the action |
 | Action "..." refers to a deleted status. | The arrow points at a status that no longer exists |
 | There is a row with no action name. It cannot be saved as is. | Every action needs a name |
 | The action name of "..." is longer than 30 characters. | An action name is 30 characters at most |
 | Action "..." has the same status before and after execution. It cannot be saved as is. | An arrow back to the same status is not allowed |
 | Executable user is not set on action "...". It cannot be saved as is. | Say who may run it |
-| The number of people in "Condition to advance to next status" on action "..." must be a number from 0 to 10. | Fix the number of people |
+| The number of people in "Condition to advance to next status" on action "..." must be a number from 0 to 10. It cannot be saved as is. | Fix the number of people |
 
 Messages about the user setting of an action are also shown when "Special action" is combined with "Selected by the user who executed the previous action", when the first action uses that option or anything other than "Set in advance", and when it is mixed with other settings in the same status.
 

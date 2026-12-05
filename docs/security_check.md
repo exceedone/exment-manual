@@ -34,6 +34,7 @@ When you save the initial setting and something should be fixed right away, this
 | Versions of Exment and the plugins | Keep Exment and the official plugins up to date: Exment by the [update](/update), the official plugins in [Feature Management](/feature) |
 | Versions of PHP and the database | Use versions that still get security fixes (PHP 8.3 or later, MySQL 8.0, MariaDB 10.11, SQL Server 2016 or later) |
 | The session cookie | The login cookie cannot be read by JavaScript, is not sent with requests from other sites, and is sent only over https when the site uses https |
+| Where the keys of the encryption are | When the keys of the encrypted columns are kept in a key service (AWS KMS, Secrets Manager, Vault), the keys can be read from it now ([Where the keys of the encryption are](/data_key_provider)). From v7.3.0 |
 
 ### Examples of the security headers
 Add these lines to the web server. Then reload the web server (an Apache .htaccess works as it is), and check again on this page.

@@ -15,10 +15,10 @@ Docker 이미지는 [oreno4649 님의 docker 리포지토리](https://github.com
 
 ## 환경
 이 페이지의 절차는 다음 환경에서 만들었습니다.  
-- nginx 최신 버전
-- PHP 8.2.XX
-- Debian
-- MySQL 8.4.XX
+- nginx 1.30
+- PHP 8.3 (기본값. PHP 8.4를 쓰려면 `.env`에 `EXMENT_DOCKER_PHP_VERSION=8.4`)
+- Debian 13 (trixie)
+- MySQL 8.4 / MariaDB 10.11 / SQL Server 2022
 
 ## 주의점
 

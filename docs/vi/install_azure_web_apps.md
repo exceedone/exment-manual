@@ -1,387 +1,399 @@
 # (Dành cho người dùng nâng cao, bản beta) Dựng môi trường bằng Azure Web Apps
-<span class="red bold">※Trang này là các bước cũ, dựa trên phiên bản trước Exment v7.0.0 (Laravel6, PHP7.4). Với Exment v7.0.0 (PHP8.2 trở lên, Laravel12), không thể cài đặt nếu làm nguyên theo các bước này. Các bước cài đặt vui lòng xem [Cài đặt thủ công](/vi/quickstart_manual).</span>  
-Trang này ghi các bước dựng Exment bằng Azure Web Apps.  
-Đây là các bước tạo Azure Web Apps và MySQL rồi chạy.
+Đây là các bước cài Exment trên Azure App Service (Web Apps) chạy Linux, cùng với Azure Database for MySQL.
+
+> **Các bước này đã được chạy thử một lần trên một subscription Azure thực tế (tháng 12 năm 2026: Exment 7.3.1, App Service Linux PHP 8.3 gói Basic B1, Azure Database for MySQL Flexible Server 8.4 Burstable B1ms).** Việc cài đặt, tải lên tệp 10MB và sao lưu bằng lệnh đã chạy được. Ở gói Basic, màn hình và xử lý định kỳ bị chậm (xem bước 7). Khi dùng cho môi trường production, cách đã được kiểm tra là cài lên máy ảo (Linux) theo [Xây dựng môi trường trên Linux](/vi/install_linux), hoặc dùng [Docker](/vi/install_docker).
+
+Trình tự chung như sau.
+
+1. Tạo MySQL
+2. Tạo Web app
+3. Đặt thư mục gốc tài liệu (document root) là `public`
+4. Thiết lập PHP
+5. Đặt Exment lên Web app
+6. Cài đặt
+7. Thiết lập xử lý định kỳ (scheduler)
+8. Quyết định nơi lưu tệp và phiên (khi scale out)
+
+## Cấu hình
+Trang này dựng theo cấu hình sau.
+
+- Azure App Service (Linux)
+    - Runtime: PHP 8.3 ([môi trường hoạt động](/vi/server?id=môi-trường-hoạt-động) của Exment 7.3 là PHP 8.2 trở lên, khuyến nghị 8.3)
+    - Máy chủ Web: nginx (có sẵn trong môi trường PHP của App Service)
+    - Gói giá: Basic trở lên (để dùng "Always on")
+- Azure Database for MySQL - Flexible Server
+    - MySQL 8.4 (cũng dùng được 8.0, nhưng hỗ trợ tiêu chuẩn của Azure cho 8.0 kết thúc vào 2027-01-31)
+- Chỉ khi cần
+    - Azure Blob Storage (nơi lưu tệp đính kèm và các tệp khác)
+    - Azure Managed Redis (nơi lưu phiên và bộ nhớ đệm, khi chạy Web app trên nhiều instance)
+
+Trong App Service, chỉ các thư mục dưới `/home` là được giữ lại (không mất khi khởi động lại, và được dùng chung giữa các instance). Đặt Exment vào `/home/site/wwwroot`. Các thay đổi ở nơi khác sẽ mất khi khởi động lại.
 
 ## Lưu ý
 
-- Tùy theo môi trường và phiên bản bạn dùng, có thể không thiết lập được bình thường theo các bước này. Mong bạn thông cảm.
-
-- Các bước này chỉ ghi các bước để chạy Exment trên Azure Web Apps.  
-Các kiến thức IT chung về Azure Web Apps không được ghi ở đây. Mong bạn thông cảm.  
+- Tùy môi trường và phiên bản đang dùng, có thể không thiết lập được đúng như các bước này. Mong bạn thông cảm.
+- Trang này chỉ ghi các bước để chạy Exment trên Azure App Service. Không giải thích các kiến thức IT chung như thao tác Azure, SSH, cơ sở dữ liệu. Mong bạn thông cảm.
+- Trong các lệnh, hãy thay `<resource-group-name>` và `<app-name>` bằng tên resource group và tên Web app của bạn. Chạy các lệnh `az` ở [Azure Cloud Shell](https://shell.azure.com) hoặc nơi tương tự.
+- Nếu có lỗi khi cài đặt, vui lòng xem [Xử lý sự cố](/vi/troubleshooting) và mục "[Khi gặp sự cố](/vi/install_azure_web_apps?id=khi-gặp-sự-cố)" của trang này.
+- Các bước này dựa trên [Hướng dẫn: Ứng dụng PHP với MySQL và Redis](https://learn.microsoft.com/en-us/azure/app-service/tutorial-php-mysql-app) và [Cấu hình ứng dụng PHP](https://learn.microsoft.com/en-us/azure/app-service/configure-language-php?pivots=platform-linux) của Microsoft.
 
 ## Các bước
 
-### Tạo MySQL
-- Tạo MySQL trên Azure Portal.
+### 1. Tạo MySQL
+Trên Azure portal, tạo "Azure Database for MySQL flexible server".
 
+- Phiên bản: 8.4
+- Compute + storage: tùy ý (khi bắt đầu nhỏ, ví dụ Burstable B1ms)
+- Tên người dùng và mật khẩu quản trị: tự đặt
+- Mạng: một trong hai cách sau
+    - **Public access**: bật "Allow public access from any Azure service within Azure to this server". ※Thiết lập này cho phép mọi kết nối từ Azure, kể cả từ subscription của khách hàng khác. Hãy luôn giới hạn người được kết nối bằng tên người dùng và mật khẩu.
+    - **Private access (VNet integration)**: đặt MySQL bên trong mạng ảo. Web app cũng cần "VNet integration" với cùng mạng ảo đó.
 
+※Nếu chọn "MySQL - Flexible Server" ở tab "Database" của màn hình tạo Web app, bạn cũng có thể tạo cùng lúc Web app, mạng ảo và MySQL (private) (đây là cách trong hướng dẫn của Microsoft).
 
-### Azure Web Apps
-- Tạo Azure Web Apps trên Azure Portal.  
-Sau đó, truy cập vào resource của Azure.
-(cần hình ảnh)
+Mặc định, Azure Database for MySQL chỉ nhận kết nối được mã hóa (TLS 1.2) (`require_secure_transport = ON`). Hãy giữ nguyên thiết lập này.
 
-
-- Từ menu bên trái, chọn "Extensions" → "Composer" và cài composer.
-
-- Từ menu bên trái, chọn "Advanced Tools" rồi chọn "Go".
-
-- Trong GUI của Kudu, chuyển đến đường dẫn sau.
-D:\home\site
-
-- Chạy các lệnh sau.
-
-```
-composer create-project laravel/laravel  --prefer-dist . "6.*" 
-composer require exceedone/exment
-php artisan vendor:publish --provider="Exceedone\Exment\ExmentServiceProvider"
-```
-
-
-
-### VPC
-Tạo VPC với thiết lập sau.
-
-- Tên : tùy ý (ví dụ : exment-vpc)
-- IPv4 CIDR block : XXX.XXX.0.0/16 (ví dụ : 172.32.0.0/16)
-- IPv6 CIDR block : không có
-- Tenancy : Default
-- Nếu DNS resolution và DNS hostnames đang tắt, hãy đổi từng mục thành "Enabled"
-
-### Subnet
-Tạo subnet với thiết lập sau.
-
-#### Public subnet A
-- Tên : tùy ý (ví dụ : exment-subnet-public1)
-- VPC : VPC đã tạo ở trên
-- Availability Zone : ap-northeast-1a
-- IPv4 CIDR block : XXX.XXX.1.0/24 (ví dụ : 172.32.1.0/24)
-
-#### Public subnet B
-- Tên : tùy ý (ví dụ : exment-subnet-public2)
-- VPC : VPC đã tạo ở trên
-- Availability Zone : ap-northeast-1c
-- IPv4 CIDR block : XXX.XXX.2.0/24 (ví dụ : 172.32.2.0/24)
-
-
-### Internet gateway
-- Tên : tùy ý (ví dụ : exment-igw)
-- Sau khi tạo, attach vào VPC vừa tạo
-
-### Route table
-- Trong VPC vừa tạo, route table đã được tạo tự động.  
-Có thể sửa Name. (ví dụ : exment-rt)
-
-- Chọn route table đó, từ tab "Routes" phía dưới trang, thêm nội dung sau.
-    - Destination : 0.0.0.0/0
-    - Target : Internet Gateway (Internet gateway đã tạo ở trên)
-
-- Từ tab "Subnet associations" phía dưới trang, thêm public subnet A và public subnet B.
-
-
-### Security group
-Tạo các security group với thiết lập sau.
-
-#### Security group-SSH
-- Tên : tùy ý (ví dụ : exment-sg-ssh)
-- Mô tả : tùy ý (ví dụ : exment-sg-ssh)
-- VPC : VPC đã tạo ở trên
-
-■Sau khi tạo, thêm inbound rule
-- Type : SSH
-- Port : 22
-- Source : địa chỉ IP thực hiện kết nối SSH
-- VPC : VPC đã tạo ở trên
-
-#### Security group-SSH private
-- Tên : tùy ý (ví dụ : exment-sg-ssh-private)
-- Mô tả : tùy ý (ví dụ : exment-sg-ssh-private)
-- VPC : VPC đã tạo ở trên
-
-■Sau khi tạo, thêm inbound rule
-- Type : SSH
-- Port : 22
-- Source :  (group ID của "Security group-SSH")
-- VPC : VPC đã tạo ở trên
-
-#### Security group-Web
-- Tên : tùy ý (ví dụ : exment-sg-web)
-- Mô tả : tùy ý (ví dụ : exment-sg-web)
-
-■Sau khi tạo, thêm inbound rule
-- Type : HTTP
-- Port : 80
-- Source : 0.0.0.0/0, ::/0
-
-#### Security group-MySQL
-- Tên : tùy ý (ví dụ : exment-sg-mysql)
-- Mô tả : tùy ý (ví dụ : exment-sg-mysql)
-
-■Sau khi tạo, thêm inbound rule
-- Type : MYSQL/Aurora
-- Port : 3306
-- Source : (group ID của "Security group-Web")
-
-#### Security group-Redis
-- Tên : tùy ý (ví dụ : exment-sg-redis)
-- Mô tả : tùy ý (ví dụ : exment-sg-redis)
-
-■Sau khi tạo, thêm inbound rule
-- Type : Custom TCP Rule
-- Port : 6379
-- Source : (group ID của "Security group-Web")
-
-
-### AWS S3
-- Tạo bucket của AWS S3 và tạo IAM.  
-※Tham khảo: [超簡単！LaravelでS3を利用する手順](https://qiita.com/tiwu_official/items/ecb115a92ebfebf6a92f) (tiếng Nhật)  
-Hãy làm phần "S3用のIAMを作成" (tạo IAM cho S3) và "Bucketの作成" (tạo bucket) ở URL trên  
-※Hãy tạo 4 loại bucket: "dùng cho tệp đính kèm", "dùng cho tệp sao lưu", "dùng cho plugin", "dùng cho template"
-
-
-### MySQL
-> Tài liệu này ghi thiết lập tạo MySQL bằng Amazon RDS, nhưng cũng có thể dựng bằng cách tạo riêng một instance, cài MySQL và truy cập từ từng máy chủ Web.
-
-- Engine : MySQL
-- Version : 5.7.26
-- DB instance identifier : tùy ý (ví dụ : exment-db)
-- DB instance class : tùy ý (ví dụ : db.t2.micro)
-- Tên người dùng, mật khẩu : tự đặt
-- Virtual Private Cloud : VPC vừa tạo
-- Thiết lập kết nối bổ sung
-    - VPC security group : Security group-MySQL
-    - Availability Zone : không chỉ định
-
-
-### Redis
-> Tài liệu này ghi thiết lập tạo Redis bằng ElastiCache, nhưng cũng có thể dựng bằng cách tạo riêng một instance, cài Redis và truy cập từ từng máy chủ Web.
-
-- Cluster engine : Redis
-- Tên : tùy ý (ví dụ : exment-redis)
-- Engine version compatibility : 5.0.5
-- Port : 6379
-- Node type : tùy ý (ví dụ : cache.t2.micro)
-- Subnet group : tạo mới
-    - Tên : tùy ý (ví dụ : exment-redis-subnet)
-    - VPC : VPC vừa tạo
-    - Subnet : nhập tất cả thông tin
-- Security group : Security group-Redis
-
-
-### EC2
-Tạo 2 loại EC2 instance. (Máy chủ trung gian và 1 máy chủ Web. Máy chủ Web thứ 2 sẽ được nhân bản sau)
-
-#### Máy chủ trung gian
-- AMI : Amazon Linux 2 AMI x86
-- Instance size : tùy ý (ví dụ : t2.nano)
-- Số instance : 1
-- Network : VPC vừa tạo
-- Subnet : tùy ý
-- Auto-assign Public IP : Enable
-- Tag : key-Name, value-tùy ý (ví dụ : exment-step)
-- Security group : Security group-SSH
-
-#### Máy chủ Web
-- AMI : Amazon Linux 2 AMI x86
-- Instance size : tùy ý (ví dụ : t2.micro)
-- Số instance : 1
-- Network : VPC vừa tạo
-- Subnet : Public subnet A
-- Auto-assign Public IP : Enable
-- Tag : key-Name, value-tùy ý (ví dụ : exment-web1)
-- Security group : Security group-SSH private, Security group-Web
-
-
-### Máy chủ Web-A
-
-#### Kết nối đến máy chủ Web-A
-- Kết nối đến **máy chủ trung gian** bằng SSH.
-
-- Chuyển key cần để kết nối đến EC2 instance (ở đây gọi là "exment_key.pem") lên máy chủ trung gian.
-
-- Chạy lệnh sau để đổi quyền của SSH key.
+#### Cơ sở dữ liệu và người dùng cho Exment
+Kết nối tới MySQL và tạo một cơ sở dữ liệu **trống** cho Exment, cùng người dùng có thể dùng cơ sở dữ liệu đó. Khi kết nối từ máy tính của bạn, trước hết thêm địa chỉ IP của máy vào quy tắc tường lửa, rồi kết nối như sau (tệp chứng chỉ là [DigiCert Global Root G2](https://cacerts.digicert.com/DigiCertGlobalRootG2.crt.pem)).
 
 ~~~
-chmod 700 exment_key.pem
+mysql -h (tên máy chủ).mysql.database.azure.com -u (tên người dùng quản trị) -p --ssl-mode=REQUIRED --ssl-ca=DigiCertGlobalRootG2.crt.pem
 ~~~
 
-- Chạy lệnh sau để kết nối SSH đến máy chủ Web A.
-
-~~~
-ssh -i ~/exment_key.pem ec2-user@(địa chỉ IP private của máy chủ Web A)
-~~~
-
-#### Thiết lập máy chủ Web
-
-- Chạy các lệnh sau để cập nhật package, cài các phần mềm cần thiết, v.v.
-
-~~~
-sudo yum -y update
-sudo amazon-linux-extras install -y php7.4
-sudo yum install -y httpd mysql
-sudo yum -y install php-pecl-zip.x86_64 php-xml.x86_64 php-mbstring.x86_64 php-gd.x86_64
+~~~sql
+CREATE DATABASE exment_database CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+CREATE USER 'exment_user'@'%' IDENTIFIED BY '(mật khẩu)';
+GRANT ALL PRIVILEGES ON exment_database.* TO 'exment_user'@'%';
 ~~~
 
-- Chạy các lệnh sau để khởi động Apache và thiết lập tự khởi động.
+※Nếu MySQL chỉ có thể truy cập từ bên trong mạng ảo của Web app, bạn cũng có thể kết nối từ SSH ở bước 6.
+
+### 2. Tạo Web app
+Trên Azure portal, chọn "App Service" → "Create" → "Web App", và tạo với các thiết lập sau.
+
+- Publish: Code
+- Runtime stack: PHP 8.3
+- Operating system: Linux
+- Region: tùy ý (cùng region với MySQL)
+- Gói giá: Basic trở lên  
+※Khi thử ở Basic B1, một màn hình mất từ 2 đến hơn 60 giây để mở, và một lần khởi động `php artisan` mất 1 đến 2,5 phút, vì các tệp của Exment nằm trên bộ nhớ mạng của `/home`. Khi dùng thực tế, hãy cân nhắc gói cao hơn (chúng tôi chưa kiểm tra nhanh hơn bao nhiêu).
+
+Sau khi tạo, mở "Settings" → "Configuration" → "General settings" của Web app và thiết lập như sau.
+
+- Always on: On  
+※Nếu để Off (mặc định), ứng dụng sẽ dừng sau 20 phút không có truy cập, và xử lý định kỳ ở bước 7 sẽ không chạy. Always on dùng được ở gói giá Basic trở lên.
+- HTTPS Only: On
+
+Khi thiết lập bằng Azure CLI, dùng lệnh sau.
 
 ~~~
-sudo systemctl start httpd
-sudo systemctl enable httpd
+az webapp config set --resource-group <resource-group-name> --name <app-name> --always-on true
 ~~~
 
-- Tạo vùng swap.
+### 3. Đặt thư mục gốc tài liệu là `public`
+Exment (Laravel) dùng thư mục `public` làm lối vào của trang Web. Môi trường PHP của App Service chạy bằng nginx, và mặc định lối vào là `/home/site/wwwroot`.  
+Nếu sửa trực tiếp tệp cấu hình nginx (`/etc/nginx/sites-available/default`), nó sẽ trở lại như cũ khi khởi động lại. Vì vậy, hãy để tệp cấu hình trong thư mục Exment và sao chép nó mỗi lần ứng dụng khởi động.
+
+**(1) Tạo tệp tên `default` trong thư mục gốc của Exment.**  
+Nội dung sau là mẫu của Microsoft ([default của laravel-tasks](https://github.com/Azure-Samples/laravel-tasks/blob/main/default)), có thêm kích thước tệp có thể tải lên (`client_max_body_size`). Mặc định, nginx không nhận tệp lớn hơn 1MB. Để tải lên tệp đến giá trị khuyến nghị của Exment (10MB), hãy đặt lớn hơn tệp một chút, vì yêu cầu còn chứa các giá trị khác của biểu mẫu. Khi thử, với `10M` thì tệp đúng 10MB (10.485.760 byte) bị từ chối với "413", còn với `20M` thì được nhận. Hãy đặt `post_max_size` ở bước 4 cùng giá trị.
 
 ~~~
-sudo dd if=/dev/zero of=/swapfile bs=1M count=1024
-sudo chmod 600 /swapfile
-sudo mkswap /swapfile
-sudo swapon /swapfile
+server {
+    listen 8080;
+    listen [::]:8080;
+    root /home/site/wwwroot/public;
+    index  index.php index.html index.htm;
+    server_name  example.com www.example.com;
+    port_in_redirect off;
+    client_max_body_size 20M;
+
+    location / {
+        index  index.php index.html index.htm hostingstart.html;
+        try_files $uri $uri/ /index.php?$args;
+    }
+
+    location = /50x.html {
+        root   /html/;
+    }
+
+    # Disable .git directory
+    location ~ /\.git {
+        deny all;
+        access_log off;
+        log_not_found off;
+    }
+
+    location ~ [^/]\.php(/|$) {
+        fastcgi_split_path_info ^(.+?\.php)(|/.*)$;
+        fastcgi_pass 127.0.0.1:9000;
+        include fastcgi_params;
+        fastcgi_param HTTP_PROXY "";
+        fastcgi_param SCRIPT_FILENAME $document_root$fastcgi_script_name;
+        fastcgi_param PATH_INFO $fastcgi_path_info;
+        fastcgi_param QUERY_STRING $query_string;
+        fastcgi_intercept_errors on;
+        fastcgi_connect_timeout         300;
+        fastcgi_send_timeout           3600;
+        fastcgi_read_timeout           3600;
+        fastcgi_buffer_size 128k;
+        fastcgi_buffers 4 256k;
+        fastcgi_busy_buffers_size 256k;
+        fastcgi_temp_file_write_size 256k;
+    }
+}
 ~~~
 
-- Tạo đường dẫn đến php7.4. Nhờ đó có thể chạy php7.4 bằng lệnh.
+※Hãy lưu tệp này với ký tự xuống dòng LF (nếu để CRLF của Windows, có thể không chạy đúng).
+
+**(2) Thiết lập lệnh khởi động (startup command).**  
+Ở "Settings" → "Configuration" → "Stack settings" của Web app, nhập lệnh sau vào "Startup Command" rồi lưu.
 
 ~~~
-sudo ln -s /usr/bin/php74 /usr/bin/php
+cp /home/site/wwwroot/default /etc/nginx/sites-available/default && service nginx reload
 ~~~
 
-- Cài composer.
-~~~
-cd ~
-php -r "copy('https://getcomposer.org/installer', 'composer-setup.php');"
-php composer-setup.php
-php -r "unlink('composer-setup.php');"
-sudo mv composer.phar /usr/local/bin/composer
-~~~
-
-- Sửa httpd.conf.
+Khi thiết lập bằng Azure CLI, dùng lệnh sau.
 
 ~~~
-sudo vi /etc/httpd/conf/httpd.conf
-
-# Thêm nội dung sau vào cuối tệp
-
-<VirtualHost *:80>
-  DocumentRoot /var/www/exment/public
-  <Directory /var/www/exment/public>
-    Allow from all
-    AllowOverride All
-    Require all granted
-  </Directory>
-</VirtualHost>
+az webapp config set --resource-group <resource-group-name> --name <app-name> --startup-file "cp /home/site/wwwroot/default /etc/nginx/sites-available/default && service nginx reload"
 ~~~
 
-- Khởi động lại apache.
+Tệp `default` sẽ được đặt lên cùng với Exment ở bước 5.
+
+### 4. Thiết lập PHP
+
+#### Extension
+Môi trường PHP 8.3 của App Service đã có sẵn các extension mà Exment cần (gd (có FreeType), mbstring, intl, zip, bcmath, pdo_mysql, sodium, opcache, v.v.).  
+Bạn có thể kiểm tra các extension đã cài bằng cách chạy `php -m` trong SSH ở bước 6.
+
+#### Giá trị php.ini
+Đổi các giá trị php.ini theo [thiết lập khuyến nghị](/vi/server?id=thiết-lập-khuyến-nghị) của Exment. Đặt một tệp .ini vào `/home/site/ini`, và thiết lập để PHP đọc thư mục đó.
+
+**(1) Thêm app setting `PHP_INI_SCAN_DIR`.**  
+Chạy lệnh sau (cũng có thể thêm ở "Settings" → "Environment variables" → "App settings" trên portal).
+
 ~~~
-sudo systemctl restart httpd
+az webapp config appsettings set --resource-group <resource-group-name> --name <app-name> --settings PHP_INI_SCAN_DIR="/usr/local/etc/php/conf.d:/home/site/ini"
 ~~~
 
-- Đặt Exment lên máy chủ. Tải tệp Exment mới nhất và giải nén.  
+※`/usr/local/etc/php/conf.d` là thư mục cấu hình ban đầu. Đừng xóa nó; hãy thêm `/home/site/ini` phía sau, ngăn cách bằng `:`. Nếu xóa thư mục ban đầu, nginx sẽ trả về 404.
+
+**(2) Tạo tệp .ini trong SSH.**  
+Mở SSH bằng "Development Tools" → "SSH" → "Go" của Web app, và chạy các lệnh sau. Trong SSH không có trình soạn thảo như vi, nên ghi tệp bằng `echo`.
+
 ~~~
-cd /var/www
-sudo wget https://exment.net/downloads/ja/exment.zip
-sudo unzip exment.zip
-sudo rm exment.zip -f
+cd /home/site
+mkdir ini
+echo "memory_limit = 512M" >> ini/exment.ini
+echo "max_input_vars = 3000" >> ini/exment.ini
+echo "upload_max_filesize = 10M" >> ini/exment.ini
+echo "post_max_size = 20M" >> ini/exment.ini
+echo "max_execution_time = 180" >> ini/exment.ini
+~~~
+
+**(3) Khởi động lại Web app** ("Restart" ở "Overview").
+
+### 5. Đặt Exment lên Web app
+Đặt các tệp của Exment lên App Service. Ở đây, bạn tạo thư mục Exment trên máy tính của mình, nén thành zip rồi deploy.
+
+#### (1) Tạo thư mục Exment trên máy tính
+Cài PHP 8.3 và composer trên máy tính, rồi tạo thư mục Exment theo các bước của [Cài đặt thủ công](/vi/quickstart_manual).  
+※Hãy dùng cùng phiên bản PHP với App Service (8.3).
+
+~~~
+composer create-project "laravel/laravel=12.*" exment
 cd exment
 ~~~
 
-- Thiết lập quyền cho tệp. Chạy các lệnh sau.
+Tiếp theo, mở `.env` và đổi các giá trị sau. Các giá trị khác (ngôn ngữ, múi giờ, v.v.) giống mục "Thay đổi .env" của [Cài đặt thủ công](/vi/quickstart_manual). **Hãy đổi `.env` trước lệnh `composer require` ở dưới.**
 
 ~~~
-sudo usermod -a -G apache ec2-user
-sudo chmod 2775 /var/www/exment && find /var/www/exment -type d -exec sudo chmod 2775 {} \;
-find /var/www -type f -exec sudo chmod 0664 {} \;
-sudo chown -R ec2-user:apache /var/www/exment
-~~~
+APP_URL=https://(tên Web app).azurewebsites.net
 
-- Kết nối MySQL và tạo cơ sở dữ liệu.
+DB_CONNECTION=mysql
+DB_HOST=(tên máy chủ).mysql.database.azure.com
+DB_PORT=3306
+DB_DATABASE=exment_database
+DB_USERNAME=exment_user
+DB_PASSWORD=(mật khẩu)
+# Chứng chỉ để kết nối tới Azure Database for MySQL bằng kết nối được mã hóa (có sẵn trong App Service)
+MYSQL_ATTR_SSL_CA=/etc/ssl/certs/ca-certificates.crt
 
-~~~
-mysql -u (tên người dùng MySQL) -p(mật khẩu) -h (tên host)
-// Chạy như lệnh MySQL
-create database exment;
-~~~
+APP_TIMEZONE=Asia/Tokyo
+APP_LOCALE=ja
 
-- Để kết nối Redis và AWS S3, chạy các lệnh sau.
+SESSION_DRIVER=file
+CACHE_STORE=file
+QUEUE_CONNECTION=sync
 
-~~~
-cd /var/www/exment
-composer require league/flysystem-aws-s3-v3 ~3.0
-composer require predis/predis
-~~~
-
-- Sửa tệp .env.
-
-~~~
-
-# Thay đổi các giá trị thiết lập đã có
-CACHE_STORE=redis #Khi đổi nơi lưu cache. Sửa thành redis
-SESSION_DRIVER=redis #Khi đổi nơi lưu cache. Sửa thành redis
-REDIS_CLIENT=predis #Dùng "predis" đã cài ở trên để kết nối Redis
-REDIS_HOST=127.0.0.1 #Tên host của redis
-REDIS_PASSWORD=XXXXXX #Mật khẩu của redis, chỉ ghi khi đã đặt
-REDIS_PORT=6379 #Số cổng của redis, chỉ ghi khi không phải 6379
-
-
-# Thêm mới các giá trị thiết lập
-EXMENT_DRIVER_EXMENT=s3
-EXMENT_DRIVER_BACKUP=s3
-EXMENT_DRIVER_TEMPLATE=s3
-EXMENT_DRIVER_PLUGIN=s3
-AWS_ACCESS_KEY_ID=(access key của S3)
-AWS_SECRET_ACCESS_KEY=(secret access key của S3)
-AWS_DEFAULT_REGION=(region của S3. Ví dụ: ap-northeast-1)
-AWS_BUCKET_EXMENT=(bucket AWS S3 dùng cho tệp đính kèm)
-AWS_BUCKET_BACKUP=(bucket AWS S3 dùng cho sao lưu)
-AWS_BUCKET_TEMPLATE=(bucket AWS S3 dùng cho template)
-AWS_BUCKET_PLUGIN=(bucket AWS S3 dùng cho plugin)
-
-# Khi load balancer là HTTPS, kết nối giữa ELB và EC2 là HTTP
+# Trong App Service, HTTPS được nhận ở bộ cân bằng tải, và yêu cầu đến Web app bằng HTTP
 ADMIN_HTTPS=true
+ADMIN_USE_APP_URL=true
+ADMIN_TRUST_PROXY_IPS=*
 ~~~
 
-- Trên trình duyệt của máy tính của bạn, nhập địa chỉ IP của máy chủ Web đã tạo và hoàn tất cài đặt ban đầu của Exment.
+- Về ý nghĩa của `ADMIN_HTTPS` và các giá trị khác, vui lòng xem [Thiết lập khi dùng reverse proxy](/vi/additional_reverse_proxy).
+- `MYSQL_ATTR_SSL_CA` là thiết lập được `config/database.php` của Laravel 12 đọc. Máy tính của bạn có thể không có tệp này, nên đừng chạy các xử lý cơ sở dữ liệu của Exment trên máy tính.
 
-#### Khi đổi thiết lập máy chủ Web
-- Sau khi cập nhật Exment, khi đã cập nhật tệp PHP hoặc đổi giá trị thiết lập, hãy chạy lệnh sau.
+Tiếp theo, cài Exment.
 
 ~~~
-sudo systemctl restart php-fpm
+composer config --no-plugins allow-plugins.kylekatarnls/update-helper true
+composer require exceedone/exment=^7.0 -W
+php artisan vendor:publish --provider="Exceedone\Exment\ExmentServiceProvider"
+php artisan passport:keys
 ~~~
 
+※Khi thử, nếu PC không kết nối được MySQL của Azure, các lệnh `php artisan` trên PC (như `package:discover` ở cuối `composer require`) đôi khi dừng vài phút. Khi đó, hãy chạy lệnh với `DB_HOST=127.0.0.1` ở phía trước (ví dụ `DB_HOST=127.0.0.1 php artisan passport:keys`). Giá trị chỉ đổi trong lệnh đó, `.env` không đổi.
 
-#### Thiết lập AMI của máy chủ Web
+Cuối cùng, đặt tệp `default` ở bước 3 vào thư mục này (cùng chỗ với `artisan`).
 
-Tạo AMI của máy chủ Web, dùng cho việc làm dự phòng máy chủ Web sau này, v.v.
+#### (2) Đưa giá trị .env vào app settings (tùy chọn)
+Nếu không muốn đưa thông tin bí mật như mật khẩu vào zip, bạn có thể đưa các giá trị của `.env` vào "App settings" của Web app. App settings được truyền cho PHP dưới dạng biến môi trường, và được mã hóa khi lưu. Khi có biến môi trường cùng tên, Laravel dùng biến môi trường thay cho `.env`.
 
-- Ở menu EC2 của AWS Console, bấm "Actions" → "Image" → "Create Image".
+~~~
+az webapp config appsettings set --resource-group <resource-group-name> --name <app-name> --settings DB_PASSWORD="(mật khẩu)"
+~~~
 
-- Nhập tên image, v.v. (ví dụ : exment-ami) và tạo image.
+- Khi đổi app settings, Web app sẽ khởi động lại.
+- **APP_KEY** là khóa dùng để mã hóa dữ liệu. Nó được ghi vào `.env` khi chạy `composer create-project`. Khi đưa vào app settings, hãy sao chép nguyên giá trị trong `.env`. Nếu trống, hãy dùng giá trị tạo bằng `php artisan key:generate --show` trên máy tính. **Nếu đổi APP_KEY sau khi cài đặt, dữ liệu đã mã hóa sẽ không đọc được nữa.**
+- Chúng tôi chưa kiểm tra xử lý định kỳ ở bước 7 có đọc được giá trị của app settings hay không. Lúc đầu, khuyến nghị ghi các giá trị vào `.env`.
 
-- Sau vài phút, image vừa thiết lập sẽ được tạo ở "AMIs" trong menu bên trái.
+#### (3) Nén zip và deploy
+Nén **nội dung** của thư mục Exment thành zip (không đưa chính thư mục vào: khi mở zip, `artisan` và `public` phải nằm ở cấp trên cùng). Trên Windows, chạy các lệnh sau bằng WSL, Git Bash hoặc tương tự.
 
+~~~
+cd exment
+zip -r ../exment.zip .
+~~~
 
-#### Tạo máy chủ Web B từ AMI
-- Từ "AMIs" trong menu bên trái, chọn image đã tạo ở trên và bấm nút "Launch".
+Deploy lên App Service bằng lệnh sau. Nội dung được giải nén vào `/home/site/wwwroot`, và Web app khởi động lại.
 
-Tạo máy chủ Web với thiết lập sau.
-  - Instance size : tùy ý (ví dụ : t2.micro)
-  - Số instance : 1
-  - Network : VPC vừa tạo
-  - Subnet : Public subnet B
-  - Auto-assign Public IP : Enable
-  - Tag : key-Name, value-tùy ý (ví dụ : exment-web2)
-  - Security group : Security group-SSH private, Security group-Web
+~~~
+az webapp deploy --resource-group <resource-group-name> --name <app-name> --src-path ../exment.zip
+~~~
 
+- Mặc định, deploy bằng zip không chạy build (`composer install`). Ở các bước trên, `vendor` đã có trong zip nên cứ để như vậy (nếu đặt app setting `SCM_DO_BUILD_DURING_DEPLOYMENT=true`, `composer install` sẽ chạy khi deploy).
+- Giới hạn kích thước zip là 2.048 MB.
+- Cũng có thể dùng cách deploy khác, như GitHub Actions.
 
-### Amazon Elastic Load Balancing
-- Loại load balancer : Application Load Balancer
-- Tên : tùy ý (ví dụ : exment-alb)
-- Listener : HTTP hoặc HTTPS
-- VPC : VPC đã tạo
-- Availability Zone : chọn tất cả
-- Security group : Security group-Web
-- Target group : tùy ý (ví dụ : exment-alb-tg)
-- Instance của target group : chọn 2 máy chủ Web đã tạo và thêm vào "Registered"
+※Bạn cũng có thể dùng zip cho [Cài đặt đơn giản](/vi/quickstart_easy) (`https://exment.net/downloads/ja/exment.zip`). Khi giải nén sẽ có thư mục `exment`. Đặt `default` vào đó, nén nội dung của thư mục `exment` thành zip rồi deploy.
 
-Sau khi thiết lập xong, có thể truy cập máy chủ Web thông qua DNS của load balancer.
+### 6. Cài đặt
+Mở SSH bằng "Development Tools" → "SSH" → "Go" của Web app, và chạy các lệnh sau.
+
+~~~
+cd /home/site/wwwroot
+php artisan exment:install
+~~~
+
+Sau khi cài đặt xong, mở `https://(tên Web app).azurewebsites.net` trên trình duyệt và thực hiện [thiết lập ban đầu](/vi/first_setting).
+
+- Nếu dùng zip cho cài đặt đơn giản, thay vì chạy lệnh trong SSH, hãy mở URL của Web app trên trình duyệt và cài đặt theo hướng dẫn trên màn hình ([Cài đặt đơn giản](/vi/quickstart_easy)).
+- Trong các tệp bạn đổi trong SSH, chỉ những tệp dưới `/home` được giữ lại.
+- Nếu có lỗi quyền (Permission denied), hãy chạy `php artisan exment:setup-dir` trong SSH ([Thiết lập quyền truy cập tệp](/vi/server?id=thiết-lập-quyền-truy-cập-tệp)).
+
+### 7. Xử lý định kỳ (scheduler)
+Thông báo, sao lưu tự động và các chức năng khác của Exment cần `php artisan schedule:run` chạy mỗi phút ([Lịch tác vụ](/vi/additional_task_schedule)).  
+App Service (Linux) không có cron, nên hãy dùng **WebJobs** của App Service (script chạy vào thời điểm định sẵn).
+
+**(1) Thêm app setting.** Khi dùng WebJobs trên Linux, đặt `WEBSITE_SKIP_RUNNING_KUDUAGENT` là `false`.
+
+~~~
+az webapp config appsettings set --resource-group <resource-group-name> --name <app-name> --settings WEBSITE_SKIP_RUNNING_KUDUAGENT=false
+~~~
+
+**(2) Trên máy tính, tạo 2 tệp sau.** Cả hai đều dùng ký tự xuống dòng LF.
+
+`run.sh`
+
+~~~
+#!/bin/bash
+cd /home/site/wwwroot
+php artisan schedule:run
+~~~
+
+`settings.job` (chạy vào giây 0 của mỗi phút. CRON của WebJobs có trường "giây" ở đầu)
+
+~~~
+{
+    "schedule": "0 * * * * *"
+}
+~~~
+
+**(3) Nén 2 tệp thành zip.** `run.sh` và `settings.job` phải nằm ở cấp trên cùng của zip. Cấp quyền thực thi cho `run.sh`.
+
+~~~
+chmod +x run.sh
+zip exment-schedule.zip run.sh settings.job
+~~~
+
+**(4) Thêm WebJob.** Ở "Settings" → "WebJobs" → "Add" của Web app, nhập như sau.
+
+- Name: tùy ý (ví dụ: exment-schedule)
+- File Upload: tệp zip đã tạo
+- Type: Triggered
+- Triggers: Scheduled
+- CRON Expression: `0 * * * * *`
+
+**(5) Kiểm tra xem có chạy không.** Ở "Logs" của WebJob, kiểm tra xem nó có chạy mỗi phút không. Về phía Exment, nếu thêm `EXMENT_DEBUG_MODE_SCHEDULE=true` vào `.env`, log sẽ được ghi vào `storage/logs/laravel.log` mỗi phút (mục "Xuất log" của [Lịch tác vụ](/vi/additional_task_schedule)). Sau khi kiểm tra, hãy xóa thiết lập này. Nếu thêm dòng bằng `echo` trong SSH, trước tiên hãy kiểm tra dòng cuối của `.env` có kết thúc bằng xuống dòng không (sau khi cài đặt có thể không có; khi đó giá trị mới sẽ bị nối vào dòng cuối).
+
+Lưu ý về cách này:
+
+- **Cần bật Always on** (bước 2). Nếu Off, ứng dụng dừng sau 20 phút không có truy cập, và WebJob cũng không chạy. Always on dùng được ở gói giá Basic trở lên.
+- WebJob chạy theo lịch chỉ chạy trên một instance, kể cả khi Web app chạy trên nhiều instance (cùng một xử lý không chạy hai lần).
+- Khi việc deploy được nối với source control như GitHub, không thể thêm WebJob từ portal. Khi đó, hãy đặt `run.sh` và `settings.job` vào `App_Data/jobs/triggered/exment-schedule/` trong thư mục Exment và deploy cùng.
+- Kết quả thử (Basic B1): WebJob chạy được `php artisan schedule:run` với PHP, tệp và `.env` của Exment, và các xử lý của Exment đã chạy. Nhưng một lần khởi động `php artisan` mất 1 đến 2,5 phút (các tệp nằm trên bộ nhớ mạng của `/home`), nên một lần chạy kéo dài 2 đến 4 phút, lần sau phải chờ, và xử lý chỉ chạy mỗi 3 đến 4 phút. Hãy kiểm tra ở bước (5) trên xem với gói của bạn nó chạy mấy phút một lần. **Nếu cần chạy mỗi phút, hãy chạy `php artisan schedule:run` bằng cron trên một máy ảo Linux nhỏ hoặc bằng Docker.** Khi đó, tệp đính kèm và các tệp khác để trong `/home` của App Service sẽ không đọc được từ máy chủ khác, nên cần để chúng trong Azure Blob Storage (bước 8).
+
+### 8. Tệp và phiên (khi scale out)
+
+#### Tệp
+Mặc định, tệp đính kèm, bản sao lưu, template và plugin được lưu dưới `storage` của thư mục Exment (`/home/site/wwwroot/storage`). `/home` được giữ lại khi khởi động lại và được dùng chung khi Web app chạy trên nhiều instance, nên có thể dùng nguyên như vậy.  
+Nếu muốn lưu vào Azure Blob Storage, hãy thiết lập theo các bước "Azure Blob" của [Thay đổi nơi lưu tệp](/vi/additional_file_saveplace).
+
+#### Phiên và bộ nhớ đệm
+Khi Web app chạy trên một instance, để `SESSION_DRIVER=file` và `CACHE_STORE=file` là được.  
+Khi chạy Web app trên nhiều instance (scale out), khuyến nghị lưu phiên và bộ nhớ đệm vào Redis. Trên Azure, hãy dùng Azure Managed Redis. Về thiết lập, vui lòng xem "Phía máy chủ Web" của [Thay đổi driver phiên và bộ nhớ đệm](/vi/additional_session_cache_driver).
+
+- Môi trường PHP của App Service có sẵn extension Redis (phpredis).
+- Azure Managed Redis được kết nối bằng kết nối mã hóa (TLS). Trong hướng dẫn của Microsoft, cổng là 10000, và `'scheme' => 'tls',` được thêm vào kết nối Redis trong `config/database.php`. Với Exment, hãy thêm vào cả `default` (phiên dùng) và `cache` (bộ nhớ đệm dùng).
+
+~~~php
+        'default' => [
+            'scheme' => 'tls',
+            'url' => env('REDIS_URL'),
+            'host' => env('REDIS_HOST', '127.0.0.1'),
+            // (phần còn lại giữ nguyên)
+~~~
+
+### Sao lưu
+Môi trường PHP của App Service có lệnh `mysql` và `mysqldump` (client MariaDB 10.11, tại thời điểm tháng 12 năm 2026). Khi thử, sao lưu bằng `php artisan exment:backup` với MySQL 8.4 đã xong không có lỗi (chưa thử khôi phục). Xem [Sao lưu](/vi/backup).  
+Ngoài ra, với cơ sở dữ liệu, hãy dùng sao lưu tự động của Azure Database for MySQL (mặc định chạy mỗi ngày và giữ 7 ngày; có thể đổi thành 1 đến 35 ngày; có thể khôi phục về bất kỳ thời điểm nào). Với tệp đính kèm và các tệp khác, hãy lưu riêng `/home/site/wwwroot/storage`, hoặc để chúng trong Azure Blob Storage.
+
+### Cập nhật
+Khi cập nhật Exment, chạy `composer update` trong thư mục trên máy tính, nén zip và deploy giống bước 5, rồi chạy các lệnh sau trong SSH ([Cập nhật](/vi/update)).
+
+~~~
+cd /home/site/wwwroot
+php artisan exment:update --force
+~~~
+
+※Trước khi deploy, hãy lưu lại `.env` và `storage` trên máy chủ. Cẩn thận đừng ghi đè chúng bằng `.env` hoặc `storage` cũ trên máy tính.
+
+## Khi gặp sự cố
+Về log, mở "Monitoring" → "App Service logs" của Web app, đặt "Application logging" là File System, rồi có thể xem ở "Log stream". Log của Exment cũng được ghi vào `/home/site/wwwroot/storage/logs/laravel.log`.
+
+| Hiện tượng | Điều cần kiểm tra |
+| --- | --- |
+| Hiện trang mặc định của App Service hoặc 404 thay vì màn hình Exment | Lệnh khởi động ở bước 3 đã được lưu chưa, có `/home/site/wwwroot/default` không, `default` có dùng xuống dòng LF không. Kiểm tra log khởi động trong log stream |
+| Hiện "413 Request Entity Too Large" | `client_max_body_size` trong `default`, và `upload_max_filesize`, `post_max_size` ở bước 4 |
+| Sau khi thêm `PHP_INI_SCAN_DIR`, mọi trang đều 404 | Giá trị có giữ thư mục ban đầu, ngăn cách bằng `:`, như `/usr/local/etc/php/conf.d:/home/site/ini` không |
+| Giá trị php.ini không đổi | Có tệp .ini trong `/home/site/ini` không, đã khởi động lại Web app chưa. SSH không nhận app settings, nên `php -i` trong SSH không đọc `/home/site/ini`. Kiểm tra bằng `PHP_INI_SCAN_DIR=/usr/local/etc/php/conf.d:/home/site/ini php -i` |
+| Hiện "Connections using insecure transport are prohibited" | `MYSQL_ATTR_SSL_CA=/etc/ssl/certs/ca-certificates.crt` có trong `.env` hoặc app settings không |
+| Không kết nối được cơ sở dữ liệu (hết thời gian chờ) | Thiết lập mạng của MySQL (cho phép truy cập từ dịch vụ Azure, hoặc VNet integration). Thay đổi tường lửa có thể mất khoảng 5 phút mới có hiệu lực |
+| URL trên màn hình thành http, hoặc bị đưa về sau khi đăng nhập | `APP_URL` có phải https không, và `ADMIN_HTTPS`, `ADMIN_USE_APP_URL`, `ADMIN_TRUST_PROXY_IPS` ([Reverse proxy](/vi/additional_reverse_proxy)) |
+| Lỗi như "No application encryption key has been specified." | `APP_KEY` có trong `.env` hoặc app settings không |
+| Thông báo hoặc sao lưu tự động không chạy | Always on đã bật chưa, `WEBSITE_SKIP_RUNNING_KUDUAGENT=false` chưa, log của WebJob, và log của `EXMENT_DEBUG_MODE_SCHEDULE=true` (bước 7) |
+| Sao lưu bị lỗi | Log trong `storage/app/backup-runs`. Với cơ sở dữ liệu, cũng có thể dùng sao lưu tự động của Azure Database for MySQL (mục "Sao lưu" ở trên) |
+| Tệp đã đổi trong SSH trở lại như cũ sau khi khởi động lại | Tệp ngoài `/home` không được giữ lại. Hãy để thiết lập dưới `/home`, và sao chép những gì cần mỗi lần khởi động bằng lệnh khởi động |
+| Log có 404 cho `GET /robots933456.txt` | App Service dùng nó để kiểm tra ứng dụng có đang chạy không. Không có vấn đề gì |

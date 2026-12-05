@@ -19,15 +19,19 @@ Trang này giải thích các hàm do Exment tự định nghĩa.
 Đây là class cơ sở của từng model.
 
 - namespace Exceedone\Exment\Model
-- extends Exceedone\Exment\Model\ModelBase
+- extends Illuminate\Database\Eloquent\Model
 
 ### Thuộc tính
 
 | Tên | Kiểu | Mô tả |
 | ---- | ---- | ---- |
 | id | string (số nguyên) | ID |
-| created_user | CustomValue(user) | Instance người dùng đã tạo dữ liệu |
-| updated_user | CustomValue(user) | Instance người dùng đã cập nhật dữ liệu |
+| created_user_id | string (số nguyên) | ID của người dùng đã tạo dữ liệu (ID của dữ liệu tùy chỉnh "user") |
+| updated_user_id | string (số nguyên) | ID của người dùng đã cập nhật dữ liệu (ID của dữ liệu tùy chỉnh "user") |
+| created_user | string | Tên của người dùng đã tạo dữ liệu |
+| updated_user | string | Tên của người dùng đã cập nhật dữ liệu |
+| created_user_value | CustomValue(user) | Instance người dùng đã tạo dữ liệu |
+| updated_user_value | CustomValue(user) | Instance người dùng đã cập nhật dữ liệu |
 
 
 
@@ -156,7 +160,7 @@ Class của bảng tùy chỉnh.
 | Tên | Kiểu | Mô tả |
 | ---- | ---- | ---- |
 | table_name | string | Tên bảng (chữ và số) |
-| table_view_name | string | Tên hiển thị của cột |
+| table_view_name | string | Tên hiển thị của bảng |
 | description | string | Mô tả |
 
 
@@ -179,17 +183,18 @@ Danh sách các thuộc tính được định nghĩa là đối tượng HasMan
 #### (static)getEloquent
 Lấy đối tượng của bảng tùy chỉnh.  
 $obj làm khóa có thể là id, table_name, CustomTable, CustomColumn, CustomValue.  
-Trong cùng request, thông tin bảng tùy chỉnh đã lấy được giữ trong bộ nhớ, nên không cần lấy lại.
+Trong cùng request, thông tin bảng tùy chỉnh đã lấy được giữ trong bộ nhớ, nên gọi lại cũng không truy vấn cơ sở dữ liệu lần nữa.
 
 ##### Tham số
 | Tên | Kiểu | Mô tả |
 | ---- | ---- | ---- |
 | $obj | mixed | Giá trị khóa muốn lấy (id, table_name, CustomTable, CustomColumn, CustomValue) |
+| $withs | array | Mảng tên các relation cần tải cùng. Giá trị ban đầu là mảng rỗng |
 
 ##### Giá trị trả về
 | Kiểu | Mô tả |
 | ---- | ---- |
-| CustomTable | Thông tin của bảng tùy chỉnh đã lấy |
+| CustomTable or null | Bảng tùy chỉnh đã lấy. null nếu không tìm thấy |
 
 ##### Ví dụ sử dụng
 
@@ -212,13 +217,13 @@ Lưu ý: Model của dữ liệu tùy chỉnh dựa trên class CustomValue, và
 ##### Tham số
 | Tên | Kiểu | Mô tả |
 | ---- | ---- | ---- |
-| $id | string,int | id, khi muốn lấy model của dữ liệu tùy chỉnh có ID chỉ định. Giá trị ban đầu là null |
-| $withTrashed | bool | true khi muốn lấy model đã bị xóa. Giá trị ban đầu là false |
+| $id | string,int,CustomValue | id, khi muốn lấy một dữ liệu tùy chỉnh cụ thể. Nếu bỏ qua (null), trả về một model mới rỗng. Nếu truyền CustomValue, trả về chính nó. Giá trị ban đầu là null |
+| $withTrashed | bool | true khi muốn lấy cả dữ liệu đã bị xóa. Giá trị ban đầu là false |
 
 ##### Giá trị trả về
 | Kiểu | Mô tả |
 | ---- | ---- |
-| CustomValue | Đối tượng của dữ liệu tùy chỉnh (class động kế thừa nó) |
+| CustomValue or null | Đối tượng của dữ liệu tùy chỉnh (class động kế thừa nó). null nếu chỉ định $id mà không tìm thấy dữ liệu |
 
 ##### Ví dụ sử dụng
 
@@ -348,7 +353,6 @@ use Exceedone\Exment\Enums\Permission;
 ---
 
 #### hasPermissionEditData
----
 Xác định xem người dùng đăng nhập có quyền chỉnh sửa id chỉ định của bảng chỉ định hay không.  
 
 ##### Tham số
@@ -368,7 +372,7 @@ Xác định xem người dùng đăng nhập có quyền chỉnh sửa id chỉ
 use Exceedone\Exment\Model\CustomTable;
 use Exceedone\Exment\Enums\Permission;
 
-// Xác định xem người dùng đăng nhập có quyền hiển thị với dữ liệu id 5 của bảng "Doanh thu" hay không
+// Xác định xem người dùng đăng nhập có quyền chỉnh sửa với dữ liệu id 5 của bảng "Doanh thu" hay không
 \Log::debug(CustomTable::getEloquent('sale')->hasPermissionEditData(5));
 
 ~~~
@@ -412,7 +416,7 @@ Danh sách các thuộc tính được định nghĩa là đối tượng belong
 
 #### (static)getEloquent
 Lấy đối tượng cột tùy chỉnh.  
-$obj làm khóa có thể là id, column_name, CustomColumn.  
+$column_obj làm khóa có thể là id, column_name, CustomColumn.  
 Trong cùng request, thông tin cột tùy chỉnh đã lấy được giữ trong bộ nhớ, nên không cần lấy lại.
 
 ##### Tham số
@@ -446,7 +450,7 @@ $column = CustomColumn::getEloquent('body', 'information');
 
 
 #### getIndexColumnName
-Khi cột đó bật chỉ mục tìm kiếm, lấy tên INDEX của cơ sở dữ liệu.
+Với cột đã bật chỉ mục tìm kiếm, lấy tên của cột chỉ mục (cột ảo) trong cơ sở dữ liệu. Dùng cột này trong truy vấn để tìm kiếm bằng chỉ mục.
 
 ##### Tham số
 | Tên | Kiểu | Mô tả |
@@ -456,7 +460,7 @@ Khi cột đó bật chỉ mục tìm kiếm, lấy tên INDEX của cơ sở d�
 ##### Giá trị trả về
 | Kiểu | Mô tả |
 | ---- | ---- |
-| string | Tên chỉ mục. |
+| string | Tên của cột ảo ("column_" + suuid của cột) |
 
 ##### Ví dụ sử dụng
 
@@ -539,7 +543,7 @@ Ví dụ, khi loại cột tùy chỉnh là "Lựa chọn (từ bảng khác)" v
 ##### Tham số
 | Tên | Kiểu | Mô tả |
 | ---- | ---- | ---- |
-| $column | CustomColumn,string,int | Một trong các loại: instance của CustomColumn, column_name, id |
+| $column | CustomColumn,string,int | Một trong các loại: instance của CustomColumn, column_name, id. Nếu nối các column_name bằng dấu phẩy (ví dụ: 'client,client_name'), giá trị được đọc qua dữ liệu đã chọn ở cột "lựa chọn từ bảng khác" |
 | $valueType | bool or \Exceedone\Exment\Enums\ValueType | Trả về theo nội dung sau. <br />- Không có tham số, false hoặc ValueType::VALUE: trả về dạng value  <br /> - true hoặc ValueType::TEXT: trả về dạng text <br />- ValueType::HTML : trả về dạng html <br />- ValueType::PURE_VALUE : trả về dạng pureValue <br /><br />Lưu ý: về nội dung của pureValue, value, text, html, vui lòng xem [tại đây](/vi/column_reference). |
 | $options | array | Tùy chọn của cách lấy |
 
@@ -569,19 +573,21 @@ $priority = $value->getValue('priority', ValueType::TEXT); // Bình thường
 Gán giá trị, với khóa là cột tùy chỉnh đã chỉ định.  
 Lưu ý: trong Exment, giá trị nhập vào dữ liệu tùy chỉnh được lưu ở cột "value" của cơ sở dữ liệu dưới kiểu json.  
 Ngoài ra, trong instance của CustomValue, thuộc tính value đó được cast thành mảng kết hợp.  
-Hàm này là xử lý gán giá trị vào cột value bằng cách chỉ định khóa.
+Hàm này là xử lý gán giá trị vào cột value bằng cách chỉ định khóa.  
+Lưu ý: tên cột tùy chỉnh không có trong bảng sẽ bị bỏ qua.  
+Lưu ý: giá trị không được kiểm tra (validation). Để kiểm tra trước khi gán, hãy dùng [setValueStrictly](#setvaluestrictly).
 
 ##### Tham số
 | Tên | Kiểu | Mô tả |
 | ---- | ---- | ---- |
-| $key | string | Tên cột tùy chỉnh |
-| $val | mixed | Giá trị cần gán |
+| $key | string,array | Tên cột tùy chỉnh. Nếu truyền mảng "tên cột tùy chỉnh => giá trị", các giá trị được gán cùng lúc |
+| $val | mixed | Giá trị cần gán (khi $key là chuỗi). Giá trị ban đầu là null |
 | $forgetIfNull | bool | Khi $val là null, có xóa khóa khỏi mảng kết hợp hay không. Giá trị ban đầu là false |
 
 ##### Giá trị trả về
 | Kiểu | Mô tả |
 | ---- | ---- |
-| CustomValue | Instance của CustomValue (magic method)) |
+| CustomValue | Chính instance của CustomValue (có thể dùng để gọi nối tiếp các phương thức) |
 
 
 ##### Ví dụ sử dụng
@@ -617,7 +623,7 @@ Khi có lỗi validation, \Illuminate\Validation\ValidationException được n�
 ##### Giá trị trả về
 | Kiểu | Mô tả |
 | ---- | ---- |
-| CustomValue | Instance của CustomValue (magic method)) |
+| CustomValue | Chính instance của CustomValue (có thể dùng để gọi nối tiếp các phương thức) |
 
 
 ##### Ví dụ sử dụng
@@ -649,9 +655,12 @@ catch(ValidationException $ex){
 
 #### getLabel
 Lấy chuỗi tiêu đề của dữ liệu tùy chỉnh.  
+Lưu ý: tiêu đề được giữ trong instance sau lần lấy đầu tiên, và từ lần gọi thứ hai trở đi trả về cùng giá trị.
 
 ##### Tham số
-Không có
+| Tên | Kiểu | Mô tả |
+| ---- | ---- | ---- |
+| $label_columns | string,null | Định dạng của tiêu đề, là chuỗi dùng [biến tham số](/vi/params) (ví dụ: '${value:code} ${value:name}'). Nếu bỏ qua (null), dùng thiết lập [cột hiển thị tiêu đề](/vi/table?id=thiết-lập-cột-hiển-thị-tiêu-đề) của bảng. Giá trị ban đầu là null |
 
 ##### Giá trị trả về
 | Kiểu | Mô tả |
@@ -730,6 +739,11 @@ Thực hiện thông báo bằng email.
 | $params['cc'] | string | CC của email. Nếu có nhiều thì cách nhau bằng dấu phẩy |
 | $params['bcc'] | string | BCC của email. Nếu có nhiều thì cách nhau bằng dấu phẩy |
 
+##### Giá trị trả về
+| Kiểu | Mô tả |
+| ---- | ---- |
+| Exceedone\Exment\Notifications\SenderBase | Đối tượng gửi đã dùng để gửi |
+
 
 ##### Ví dụ sử dụng
 
@@ -795,6 +809,11 @@ Hiển thị thông báo ở header phía trên bên phải của trang.
 | $params['mail_template'] | MailTemplate or string or id | Thông tin mẫu thông báo |
 | $params['subject'] | string | Tiêu đề |
 | $params['body'] | string | Nội dung |
+
+##### Giá trị trả về
+| Kiểu | Mô tả |
+| ---- | ---- |
+| Exceedone\Exment\Notifications\SenderBase | Đối tượng gửi đã dùng để gửi |
 
 
 ##### Ví dụ sử dụng
@@ -866,6 +885,13 @@ Gửi thông báo đến Slack.
 | $params['subject'] | string | Tiêu đề |
 | $params['body'] | string | Nội dung |
 
+##### Giá trị trả về
+| Kiểu | Mô tả |
+| ---- | ---- |
+| Exceedone\Exment\Notifications\SenderBase | Đối tượng gửi đã dùng để gửi |
+
+Lưu ý: để an toàn, webhook đến chính máy chủ Exment hoặc đến địa chỉ trong mạng nội bộ (như IP riêng) sẽ không được gửi, và một cảnh báo được ghi vào log. Để gửi đến host như vậy, hãy thêm tên host vào EXMENT_NOTIFY_WEBHOOK_ALLOW_HOSTS trong .env.
+
 
 ##### Ví dụ sử dụng
 
@@ -934,6 +960,13 @@ Gửi thông báo đến Microsoft Teams.
 | $params['subject'] | string | Tiêu đề |
 | $params['body'] | string | Nội dung |
 
+##### Giá trị trả về
+| Kiểu | Mô tả |
+| ---- | ---- |
+| Exceedone\Exment\Notifications\SenderBase | Đối tượng gửi đã dùng để gửi |
+
+Lưu ý: để an toàn, webhook đến chính máy chủ Exment hoặc đến địa chỉ trong mạng nội bộ (như IP riêng) sẽ không được gửi, và một cảnh báo được ghi vào log. Để gửi đến host như vậy, hãy thêm tên host vào EXMENT_NOTIFY_WEBHOOK_ALLOW_HOSTS trong .env.
+
 
 ##### Ví dụ sử dụng
 
@@ -992,7 +1025,7 @@ Class quản lý các loại tệp đã tải lên Exment (tệp của cột t�
 | Tên | Kiểu | Mô tả |
 | ---- | ---- | ---- |
 | uuid | string | Chuỗi duy nhất để quản lý tệp. Vì tên tệp gốc có thể trùng nhau, Exment gắn uuid cho mọi tệp. |
-| file_type | integer | Loại tệp (1: cột tùy chỉnh, 2: tệp đính kèm, 3: avatar, 4: hệ thống, 5: hình ảnh của biểu mẫu, 6: biểu mẫu công khai) |
+| file_type | string | Loại tệp (1: cột tùy chỉnh, 2: tệp đính kèm, 3: avatar, 4: hệ thống, 5: hình ảnh của biểu mẫu, 6: biểu mẫu công khai, 8: logo và con dấu của bên phát hành chứng từ). Giá trị là các hằng số của \Exceedone\Exment\Enums\FileType. 7 và 50 đến 99 được dành riêng cho Exment SaaS và plugin |
 | local_dirname | string | Tên thư mục nơi tệp được lưu |
 | local_filename | string | Tên tệp được lưu (thường là uuid + phần mở rộng) |
 | filename | string | Tên tệp gốc vào lúc tải lên |
@@ -1013,13 +1046,13 @@ Trả về URL để truy cập tệp.
 ##### Tham số
 | Tên | Kiểu | Mô tả |
 | ---- | ---- | ---- |
-| $path | string | Đường dẫn tương đối của tệp |
+| $path | string | Đường dẫn tương đối của tệp, hoặc uuid |
 | $options | array | Mảng kết hợp chỉ định cách lấy. <br />asApi : true khi muốn lấy URL của API. Giá trị ban đầu là false  |
 
 ##### Giá trị trả về
 | Kiểu | Mô tả |
 | ---- | ---- |
-| string | URL của tệp |
+| string or null | URL của tệp. null nếu không tìm thấy tệp |
 
 ##### Ví dụ sử dụng
 
@@ -1043,11 +1076,11 @@ Lưu nội dung tệp vào storage và thêm dữ liệu vào bảng quản lý 
 ##### Tham số
 | Tên | Kiểu | Mô tả |
 | ---- | ---- | ---- |
-| $file_type | integer | Loại tệp (chi tiết xem phần thuộc tính) |
+| $file_type | string,null | Loại tệp (hằng số của FileType; chi tiết xem phần thuộc tính) |
 | $content | mixed | Nội dung tệp. Có thể chỉ định UploadedFile, String (chuỗi ghi vào tệp), v.v. |
 | $dirname | string | Tên thư mục lưu tệp |
-| $filename | string | Tên tệp gốc |
-| $options | array | Mảng kết hợp chỉ định các tùy chọn khi lưu.  |
+| $name | string | Tên tệp hiển thị trên màn hình và dùng khi tải xuống (được lưu vào filename) |
+| $options | array | Mảng kết hợp chỉ định các tùy chọn khi lưu.<br />override : true để ghi đè tệp có cùng tên tệp trong cùng thư mục, nếu có. Giá trị ban đầu là false (luôn lưu thành tệp mới)<br />options : giá trị lưu vào cột options của bảng quản lý tệp |
 
 ##### Giá trị trả về
 | Kiểu | Mô tả |
@@ -1060,20 +1093,20 @@ Lưu ý: xem saveCustomValue, saveDocumentModel.
 ---
 
 #### saveCustomValue
-Thêm thông tin của CustomValue vào dữ liệu của bảng quản lý tệp.
+Thêm thông tin của CustomValue vào dữ liệu của bảng quản lý tệp, rồi lưu.  
+Lưu ý: khi chỉ định $custom_column, các tệp cũ gắn với cùng cột của cùng dữ liệu sẽ bị xóa (thay thế). Để giữ tệp cũ, hãy dùng saveCustomValueAndColumn($custom_value_id, $custom_column, $custom_table, false).
 
 ##### Tham số
 | Tên | Kiểu | Mô tả |
 | ---- | ---- | ---- |
-| $custom_value_id | integer | ID của CustomValue |
-| $custom_column | mixed | Khi loại tệp là cột tùy chỉnh: instance của CustomColumn / ID của dữ liệu đối tượng / tên cột (chữ và số) |
-| $custom_table | mixed | Instance của CustomTable |
-| $replace | bool | true khi thay toàn bộ các tệp gắn với cột đã chỉ định. Giá trị ban đầu là false |
+| $custom_value_id | string,int | ID của CustomValue |
+| $custom_column | CustomColumn,string,int,null | Khi loại tệp là cột tùy chỉnh: instance của CustomColumn / ID của cột tùy chỉnh / tên cột (chữ và số). Giá trị ban đầu là null |
+| $custom_table | CustomTable | Instance của CustomTable. Giá trị ban đầu là null |
 
 ##### Giá trị trả về
 | Kiểu | Mô tả |
 | ---- | ---- |
-| File | Instance của bảng quản lý tệp |
+| File | Chính instance của bảng quản lý tệp |
 
 ##### Ví dụ sử dụng
 
@@ -1102,7 +1135,7 @@ $custom_value->save();
 
 
 #### saveDocumentModel
-Tạo thông tin tài liệu từ dữ liệu của bảng quản lý tệp.
+Tạo thông tin tài liệu (tệp đính kèm) từ dữ liệu của bảng quản lý tệp. Hãy gọi sau khi đã lưu tệp.
 
 ##### Tham số
 | Tên | Kiểu | Mô tả |
@@ -1113,7 +1146,7 @@ Tạo thông tin tài liệu từ dữ liệu của bảng quản lý tệp.
 ##### Giá trị trả về
 | Kiểu | Mô tả |
 | ---- | ---- |
-| File | Instance của dữ liệu đã thêm vào bảng tài liệu |
+| CustomValue(document) | Instance của dữ liệu (dữ liệu tùy chỉnh) đã thêm vào bảng tài liệu |
 
 ##### Ví dụ sử dụng
 
