@@ -20,6 +20,7 @@
   * [セキュリティチェック](/ja/security_check)
     * [暗号化の鍵の置き場所](/ja/data_key_provider)
   * [決まった時間の処理](/ja/scheduled_jobs)
+  * [業務の自動化](/ja/automation)
   * [ログの管理](/ja/log_management)
   * [メンテナンスモード](/ja/maintenance)
   * [(上級者向け)冗長化](/ja/redundant)
@@ -62,6 +63,7 @@
   * [インポート・エクスポート（コマンド）](/ja/data_cmd_import_export)
   * [インポート（大量データ）](/ja/data_bulk_insert)
   * [検索](/ja/search)
+    * [添付ファイルの中身の検索](/ja/search_file_text)
 
 * 【6. ユーザー・組織・役割グループ】
   * [役割・権限の概要](/ja/permission)
