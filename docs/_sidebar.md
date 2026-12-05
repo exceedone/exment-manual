@@ -21,6 +21,7 @@
     * [Where the encryption keys are](/data_key_provider)
   * [Scheduled jobs](/scheduled_jobs)
   * [Log Management](/log_management)
+  * [Design document](/design_document)
   * [Maintenance mode](/maintenance)
   * [(For advanced users) Redundancy](/redundant)
   * [Mailsend_setting](/mailsend_setting)

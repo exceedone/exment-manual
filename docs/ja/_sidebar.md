@@ -21,6 +21,7 @@
     * [暗号化の鍵の置き場所](/ja/data_key_provider)
   * [決まった時間の処理](/ja/scheduled_jobs)
   * [ログの管理](/ja/log_management)
+  * [設計書を出す](/ja/design_document)
   * [メンテナンスモード](/ja/maintenance)
   * [(上級者向け)冗長化](/ja/redundant)
   * [メール送信設定](/ja/mailsend_setting)
