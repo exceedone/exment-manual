@@ -12,6 +12,24 @@ Chỉ quản trị viên hệ thống mới mở được màn hình này.
 
 Màn hình được chia thành "Tính năng của Exment" ở trên và "Plugin" ở dưới.
 
+### Phân loại (thẻ)
+※ Từ Exment v7.3.3.
+
+Vì có nhiều tính năng, "Tính năng của Exment" được chia thành 4 thẻ. Thẻ không có tính năng nào sẽ không hiện.
+
+| Thẻ | Các tính năng bên trong |
+| --- | --- |
+| Tính năng cốt lõi | Các tính năng của chính Exment (chia sẻ tệp, Studio, thùng rác, quản lý nhật ký...) |
+| Liên kết bên ngoài | Các tính năng kết nối với dịch vụ khác (thông báo tới Teams, LINE WORKS, Chatwork, Webhook, đồng bộ dữ liệu, API). Dữ liệu được gửi ra ngoài trang, hãy kiểm tra nơi nhận trước khi bật. |
+| Tính năng AI | Các tính năng đưa dữ liệu cho AI, hoặc để AI đọc và ghi dữ liệu (trợ lý AI, AI-OCR, MCP...). Dữ liệu được gửi tới dịch vụ AI. |
+| Quản lý plugin | Các plugin đã cài và tính năng của chúng |
+
+- Dù chuyển thẻ, các lựa chọn ở mọi thẻ được lưu cùng lúc bằng [Lưu].
+- Thẻ đã thay đổi mà chưa lưu sẽ có dấu.
+- Ô tìm kiếm phía trên tìm trong tính năng của mọi thẻ (trong lúc đó, nội dung của tất cả các thẻ đều hiện).
+- Thẻ đã mở được ghi nhớ trong khi thẻ trình duyệt còn mở. `#core`, `#integration`, `#ai`, `#plugin` trong URL sẽ mở thẻ đó.
+- Người làm plugin có thể chọn thẻ cho tính năng của mình bằng `category` của `Features::register()`.
+
 ## Tính năng của Exment
 Đây là các tính năng mới của bản thân Exment. Hiện có các tính năng sau.
 
