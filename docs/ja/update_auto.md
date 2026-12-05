@@ -1,11 +1,11 @@
 # (上級者向け)自動アップデート
-Exment の新しい版が出たときに、自動でアップデートするための設定です。  
-サーバーに、毎日決まった時間に動く処理（定期更新処理）を登録しておきます。
+Exment の新しいバージョンがリリースされたときに、自動でアップデートするための設定です。  
+毎日決まった時刻に実行される処理（定期実行処理）を、サーバーに登録します。
 
-- ふつうのアップデートのしかたや、どの範囲の版まで上がるかは、[アップデート](/ja/update)をご覧ください。
+- 通常のアップデート手順や、アップデートされるバージョンの範囲については、[アップデート](/ja/update)をご覧ください。
 
 ## 自動アップデート仕様
-登録した処理は、毎回、次のことを行います。
+登録した処理は、実行のたびに次のことを行います。
 
 - Web APIを実行し、Exmentの最新バージョン情報(1)を取得する
 - インストールされているExmentのバージョン(2)を取得する
@@ -13,17 +13,17 @@ Exment の新しい版が出たときに、自動でアップデートするた�
 - なお、(2)が「dev」からはじまるバージョンであれば、アップデートは行わない
 
 ## 設定方法
-Linux と Windows で、手順が違います。
+Linux と Windows で手順が異なります。
 
-| サーバー | 見るところ | 使うもの |
+| サーバー | 参照先 | 使用するもの |
 |---|---|---|
 | Linux（さくらインターネット、XServer を含む） | 設定手順(Linux) | アップデートバッチ、ExmentAutoUpdate.bash、jq、cron |
 | Windows | 設定手順(Windows) | アップデートバッチ、ExmentAutoUpdate.exe、タスクスケジューラ |
 
 ### 設定手順(Linux)
-**(1) アップデートバッチを置く**
+**(1) アップデートバッチを配置する**
 
-[アップデートバッチ](/ja/update)をダウンロードし、Exment のプロジェクトフォルダーに置きます。  
+[アップデートバッチ](/ja/update)をダウンロードし、Exment のプロジェクトフォルダーに配置します。  
 環境に合わせて、次のファイルをダウンロードしてください。
 
 - さくらインターネットの場合 : ExmentUpdateLinuxSakura.sh
@@ -35,27 +35,27 @@ Linux と Windows で、手順が違います。
 
 **(2) 更新チェック用のバッチをダウンロードする**
 
-次のコマンドを、Exment のプロジェクトのルートディレクトリで実行します。
+Exment のプロジェクトのルートディレクトリで、次のコマンドを実行します。
 
 ~~~
 wget https://exment.net/downloads/cmd/ExmentAutoUpdate.bash
 chmod 775 ExmentAutoUpdate.bash
 ~~~
 
-**(3) 「jq」を入れる**
+**(3) 「jq」をインストールする**
 
-「jq」というライブラリを使います。次のコマンドで、「jq」コマンドが入っているかを確かめます。
+「jq」というライブラリを使用します。次のコマンドで、「jq」コマンドがインストールされているかを確認します。
 
 ```
 jq --help
 ```
 
-- 「コマンドがありません」のような表示が出た場合は、jq コマンドが入っていません。  
-[公式ドキュメントの方法](https://stedolan.github.io/jq/download/)で、jq コマンドをインストールしてください。
+- 「コマンドがありません」などと表示された場合は、jq コマンドがインストールされていません。  
+[公式ドキュメントの方法](https://jqlang.org/download/)で、jq コマンドをインストールしてください。
 
-**(4) アップデートバッチに、composer の場所を書く**
+**(4) アップデートバッチに、composer のパスを記述する**
 
-composer のパスを調べます。次のコマンドを任意のパスで実行し、結果をコピーします。
+composer のパスを調べます。任意のディレクトリで次のコマンドを実行し、結果をコピーします。
 
 ```
 which composer
@@ -64,7 +64,7 @@ which composer
 ```
 
 ダウンロードしたExmentUpdateLinux.sh(または、ExmentUpdateLinuxSakura.sh、ExmentUpdateLinuxXserver.sh)を編集します。  
-ファイルの中の composer_path の値を、「which composer」の結果に変えます。
+ファイル内の composer_path の値を、「which composer」の結果に書き換えます。
 
 ```
 # composer_path=''
@@ -80,7 +80,7 @@ composer_path='/home/xxx/usr/local/bin/composer'
 crontab -e
 ~~~
 
-Cron の設定画面が出るので、次の内容を書きます。
+cron の設定画面が表示されるので、次の内容を記述します。
 
 ~~~
 
@@ -93,7 +93,7 @@ Cron の設定画面が出るので、次の内容を書きます。
 
 #### 以下、XServerの場合、追加で実施
 
-- 次のコマンドを実行し、HOME パスを調べます。
+- 次のコマンドを実行し、HOME のパスを調べます。
 
 ```
 echo $HOME
@@ -101,8 +101,8 @@ echo $HOME
 # /home/xxx
 ```
 
-- そのあと、ダウンロードしたExmentUpdateLinuxXserver.shを編集します。  
-home_path の値を、「echo $HOME」の結果に変えます。
+- 次に、ダウンロードしたExmentUpdateLinuxXserver.shを編集します。  
+home_path の値を、「echo $HOME」の結果に書き換えます。
 
 ```
 # home_path=''
@@ -112,20 +112,20 @@ home_path='/home/xxx'
 
 
 #### 設定完了
-- これで、毎日決まった時間に ExmentAutoUpdate.bash が動きます。最新版があれば、自動でバージョンアップします。
-- 自動アップデートの実行ログは、storage/logs/ExmentAutoUpdate.log に残ります。
+- 以上で、毎日決まった時刻に ExmentAutoUpdate.bash が実行されます。最新バージョンがあれば、自動でアップデートされます。
+- 自動アップデートの実行ログは、storage/logs/ExmentAutoUpdate.log に出力されます。
 
 
 
 
 ### 設定手順(Windows)
-**(1) アップデートバッチと、自動アップデートのプログラムを置く**
+**(1) アップデートバッチと、自動アップデートのプログラムを配置する**
 
-1. [アップデートバッチ ExmentUpdateWindows.bat](https://exment.net/downloads/cmd/ExmentUpdateWindows.bat)をダウンロードし、Exment のプロジェクトフォルダーに置きます。
+1. [アップデートバッチ ExmentUpdateWindows.bat](https://exment.net/downloads/cmd/ExmentUpdateWindows.bat)をダウンロードし、Exment のプロジェクトフォルダーに配置します。
 
-2. [こちら](https://exment.net/downloads/cmd/ExmentAutoUpdateWindows.zip)から、自動アップデートプログラムの zip をダウンロードします。
+2. [こちら](https://exment.net/downloads/cmd/ExmentAutoUpdateWindows.zip)から、自動アップデートプログラムの zip ファイルをダウンロードします。
 
-3. ダウンロードした zip ファイルを解凍し、Exment のプロジェクトフォルダーに、"ExmentAutoUpdateWindows"フォルダーごと置きます。
+3. ダウンロードした zip ファイルを解凍し、"ExmentAutoUpdateWindows"フォルダーごと、Exment のプロジェクトフォルダーに配置します。
 
 ```
 # フォルダ階層(一部)
@@ -147,42 +147,42 @@ home_path='/home/xxx'
 2. タスクスケジューラで、「タスクの作成」をクリックします。  
 ![Windowsタスクスケジューラ設定](img/quickstart/task_windows6.png)
 
-3. 「全般」タブで、次のように設定します。（「名前」は任意の名称です）  
+3. 「全般」タブで、次のように設定します。（「名前」は任意です）  
 ![Windowsタスクスケジューラ設定](img/quickstart/task_windows1.png)
 
-4. 「トリガー」タブをクリックします。トリガーを作成します。  
+4. 「トリガー」タブをクリックし、トリガーを作成します。  
     (1)「新規」ボタンをクリックします。  
-    そのあと、次のように入力します。  
+    次に、以下のように入力します。  
     - タスクの開始：スケジュールに従う
-    - 開始：開始する日付の、実行時間
+    - 開始：開始する日付と実行時刻
     - 間隔：1日
     - 「有効」にチェック  
-    終わったら「OK」をクリックします。  
+    入力が終わったら「OK」をクリックします。  
 ![Windowsタスクスケジューラ設定](img/quickstart/task_update_windows1.png)
 
 5. 「操作」タブで、「新規」ボタンをクリックします。  
-そのあと、次のように入力します。
+次に、以下のように入力します。
     - 操作：プログラムの開始
-    - プログラム/スクリプト：配置した「ExmentAutoUpdate.exe」までのパス
+    - プログラム/スクリプト：配置した「ExmentAutoUpdate.exe」のパス
 
     ![Windowsタスクスケジューラ設定](img/quickstart/task_update_windows2.png)
 
-6. ノート PC の場合は、「条件」タブで、「コンピューターをAC電源で使用している場合のみタスクを開始する」のチェックを外します。  
+6. ノート PC の場合は、「条件」タブで「コンピューターをAC電源で使用している場合のみタスクを開始する」のチェックを外します。  
 ![Windowsタスクスケジューラ設定](img/quickstart/task_windows9.png)
 
-7. ここまで設定したら、OK をクリックします。  
-そのあと、ユーザーの資格情報を入力する画面が出るので、パスワードを入力してください。  
+7. ここまで設定したら、「OK」をクリックします。  
+ユーザーの資格情報を入力する画面が表示されるので、パスワードを入力してください。  
 ![Windowsタスクスケジューラ設定](img/quickstart/task_windows7.png)
 
-8. 設定が終わったら、「タスク スケジューラ ライブラリ」で、作ったタスクを選び、「実行」をクリックしてください。  
+8. 設定が終わったら、「タスク スケジューラ ライブラリ」で作成したタスクを選択し、「実行」をクリックしてください。  
 ![Windowsタスクスケジューラ設定](img/quickstart/task_windows8.png)
 
-これで設定完了です。
+以上で設定は完了です。
 
 
 
 
 
 #### 設定完了
-- これで、毎日決まった時間に ExmentAutoUpdate.exe が動きます。最新版があれば、自動でバージョンアップします。
+- 以上で、毎日決まった時刻に ExmentAutoUpdate.exe が実行されます。最新バージョンがあれば、自動でアップデートされます。
 

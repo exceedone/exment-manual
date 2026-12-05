@@ -67,7 +67,7 @@ Note: a dashboard set to "NO" can also be shown by selecting it from the list.
 Note: "Default" can be "YES" for only one dashboard.  
 When "YES" is set for two or more dashboards, all except the one set to "YES" last change to "NO".
 
-#### Select number of columns
+#### Dashboard Row (n)
 Select the number of columns shown in each row of the dashboard.  
 Up to 4 columns can be shown in one row.  
 Note: when the number of columns increases, the display area of each one becomes smaller.
