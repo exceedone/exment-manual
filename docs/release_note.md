@@ -1,6 +1,11 @@
 # Release notes
 * Click [here](/patch_weakness) for the patch / vulnerability list.
 
+## v7.3.2 (TBD)
+- <span class="red bold">It includes a security fix.</span> Run `php artisan exment:update` after `composer update` (replace the files when you installed by zip).
+1. Security
+    - Laravel's vulnerability (CVE-2026-142612, [GHSA-8h64-cpq2-9h2g](https://github.com/advisories/GHSA-8h64-cpq2-9h2g)): a crafted JSON request body could keep the CPU of the server busy for a long time. Exment now requires Laravel 12.74.0 or later. <span class="red bold">Run `composer update` so that Laravel is 12.74.0 or later.</span> ([#2518](https://github.com/exceedone/exment/pull/2518))
+
 ## v7.3.1 (2026/12/02)
 - A fix only. Update with `composer update` (or replace a zip site), then `php artisan exment:update`.
 - **Fix**
@@ -155,6 +160,11 @@
 1. Security hardening
     - Security hardening
     - Names and other values in the messages of plugins and errors are shown as text ([#2332](https://github.com/exceedone/exment/pull/2332), [#2337](https://github.com/exceedone/exment/pull/2337))
+
+## v7.2.11 (TBD)
+- <span class="red bold">A security release.</span> Run `php artisan exment:update` after `composer update` (replace the files when you installed by zip).
+1. Security
+    - Laravel's vulnerability (CVE-2026-142612, [GHSA-8h64-cpq2-9h2g](https://github.com/advisories/GHSA-8h64-cpq2-9h2g)): a crafted JSON request body could keep the CPU of the server busy for a long time. Exment now requires Laravel 12.74.0 or later. <span class="red bold">Run `composer update` so that Laravel is 12.74.0 or later.</span> ([#2520](https://github.com/exceedone/exment/pull/2520))
 
 ## v7.2.10 (2026/11/29)
 - How to update: the usual update (`composer update` and `php artisan exment:update`). Then take a new backup and check that `table_definition.sql` in the zip is not empty. See [here](/backup?id=check_backup_db)
@@ -539,6 +549,12 @@
     - Passwords hashed with a hashing cost different from the current setting are now re-hashed automatically at login. Details [here](/update/v7_0_0)
     - Changed "Reload" on the data list to "Auto refresh" (off / 30 seconds / 1 minute / 5 minutes). Details [here](/data_grid_tools?id=auto-refresh)
     - Changed the location of the admin library assets (CSS, JavaScript, etc.) from "public/vendor/laravel-admin" to "public/vendor/open-admin". Details [here](/update/v7_0_0)
+
+## v6.2.21 (TBD)
+- <span class="red bold">A security release.</span> Run `php artisan exment:update` after `composer update` (replace the files when you installed by zip).
+1. Security
+    - Laravel's vulnerability (CVE-2026-142612, [GHSA-8h64-cpq2-9h2g](https://github.com/advisories/GHSA-8h64-cpq2-9h2g)): a crafted JSON request body could keep the CPU of the server busy for a long time. Laravel 10, which v6 uses, is past its end of life and gets no fix. Exment now adds up the lengths of the keys of the input (with their nested prefixes) before anything else reads them, and refuses a request with more than 20 MB of keys with 413 (`LimitInputKeyBytes`). Ordinary pages, the API and file uploads are not affected. A request of 4 MB that used 2.5 seconds of CPU is now refused in 6 ms ([#2521](https://github.com/exceedone/exment/pull/2521)).
+    - Run `composer update` as well (the latest Laravel 10.48). <span class="red bold">v6 gets security fixes only, until 2027-03-31.</span> We recommend updating to v7.
 
 ## v6.2.16 (2026/11/17)
 - This version contains vulnerability fixes. We recommend updating if you use v6.2.15 or lower.
