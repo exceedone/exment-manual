@@ -1,50 +1,50 @@
 # SQL Serverインストール手順
-Exment のデータベースに、SQL Server を使うための手順です。
+Exment のデータベースとして SQL Server を使用するための手順です。
 
-- <span class="red bold">※現在、バックアップ・リストア機能に非対応です。</span>
-- 手順は、OS やバージョン、インストールした時期などによって、違う場合があります。
+- <span class="red bold">※現在、バックアップ・リストア機能には対応していません。</span>
+- 手順は、OS やバージョン、インストールの時期などによって異なる場合があります。
 
 ## 手順の流れ
-1. **SQL Server を用意する**（インストール、データベースとユーザーの作成）… 「SQL Server設定」
-2. **つながるかを確かめる** … 「接続確認」
-3. **Exment からつなぐ**（PHP のドライバーを入れて、Exment をインストールする）… 「Exment設定」
+1. **SQL Server を準備する**（インストール、データベースとユーザーの作成）… 「SQL Server設定」
+2. **接続できるかを確認する** … 「接続確認」
+3. **Exment から接続する**（PHP のドライバーをインストールし、Exment をインストールする）… 「Exment設定」
 
 ## SQL Server設定
 
 ### SQL Serverインストール
 1. 次のサイトから、SQL Server をダウンロードします。  
-※エディションは、用途や事業の規模などに合わせて選んでください。  
+※エディションは、用途や事業の規模などに合わせて選択してください。  
 [SQL Serverダウンロード](https://www.microsoft.com/ja-jp/sql-server/sql-server-downloads)  
 
 2. ダウンロードしたファイルを実行し、インストールを進めます。  
 ![SQL Server インストール](img/database/sqlserver1.png)  
 
-3. インストールが終わります。
+3. インストールが完了します。
 
 ### SQL Server Management Studio(GUIツール)インストール
-SQL Server Management Studio は、SQL Server を画面で操作するためのツールです。
+SQL Server Management Studio は、SQL Server を GUI で操作するためのツールです。
 
 - 次のサイトを開きます。  
-「使用できる言語」から「日本語」をクリックして、ツールをダウンロードし、インストールしてください。  
+「使用できる言語」の「日本語」をクリックしてツールをダウンロードし、インストールしてください。  
 https://docs.microsoft.com/ja-jp/sql/ssms/download-sql-server-management-studio-ssms?view=sql-server-ver15#available-languages
 
 
 
 ### 追加設定(Windows)
-※現在、WindowsにSQL Serverをインストールした場合に、下記の設定が必要なことを確認しています。
+※現在、Windows に SQL Server をインストールした場合は、以下の設定が必要であることを確認しています。
 
 1. Windows のスタートメニューから、「SQL Server 構成マネージャー」を開きます。  
 ![SQL Server インストール](img/database/sqlserver5.png)  
 
-2. 左のメニューで、「SQL Serverネットワークの構成」→「(エディション名)のプロトコル」をクリックします。そのあと、「TCP/IP」を右クリックし、「有効にする」をクリックします。  
+2. 左のメニューで、「SQL Serverネットワークの構成」→「(エディション名)のプロトコル」をクリックします。次に、「TCP/IP」を右クリックし、「有効にする」をクリックします。  
 ![SQL Server インストール](img/database/sqlserver6.png)  
 ![SQL Server インストール](img/database/sqlserver7.png)  
 ![SQL Server インストール](img/database/sqlserver8.png)  
 
-3. スタートメニューのボタンをクリックし、「サービス」と入力して、表示された「サービス」アプリを実行します。  
+3. スタートメニューのボタンをクリックして「サービス」と入力し、表示された「サービス」アプリを実行します。  
 ![SQL Server インストール](img/database/sqlserver11.png)  
 
-4. サービスの一覧から「SQL Server (エディション名)」を選び、「サービスの再起動」をクリックします。  
+4. サービスの一覧から「SQL Server (エディション名)」を選択し、「サービスの再起動」をクリックします。  
 ![SQL Server インストール](img/database/sqlserver12.png)  
 
 
@@ -56,22 +56,22 @@ https://docs.microsoft.com/ja-jp/sql/ssms/download-sql-server-management-studio-
 ![SQL Server インストール](img/database/sqlserver14.png)  
 
 #### データベース作成
-1. 左のメニューで、「データベース」フォルダーを右クリックし、「新しいデータベース」をクリックします。  
+1. 左のメニューで「データベース」フォルダーを右クリックし、「新しいデータベース」をクリックします。  
 ![SQL Server インストール](img/database/sqlserver15.png)  
 
-2. 任意のデータベース名を入力し、OK をクリックします。  
+2. 任意のデータベース名を入力し、「OK」をクリックします。  
 ![SQL Server インストール](img/database/sqlserver16.png)  
 
 #### ユーザー追加
-1. 左のメニューで、「セキュリティ」→「ログイン」を右クリックし、「新しいログイン」を選びます。  
+1. 左のメニューで「セキュリティ」→「ログイン」を右クリックし、「新しいログイン」を選択します。  
 ![SQL Server インストール](img/database/sqlserver17.png)  
 
-2. ログイン名とパスワードを入力し、「SQL Server 認証」を選びます。「パスワード ポリシー」は、チェックを外すことをおすすめします。（所属する会社・組織などのポリシーに従ってください。）  
+2. ログイン名とパスワードを入力し、「SQL Server 認証」を選択します。「パスワード ポリシー」のチェックは外すことをおすすめします。（所属する会社・組織などのポリシーに従ってください。）  
 ![SQL Server インストール](img/database/sqlserver18.png)    
 
-3. 左上の「ユーザー マッピング」を選びます。  
-「このログインにマップされたユーザー」のデータベースの一覧で、先ほど作ったデータベースを選びます。  
-「データベース ロール メンバーシップ」で、次のものを選びます。
+3. 左上の「ユーザー マッピング」を選択します。  
+「このログインにマップされたユーザー」のデータベース一覧で、先ほど作成したデータベースを選択します。  
+「データベース ロール メンバーシップ」で、次のロールを選択します。
    - db_backupoperator
    - db_ddladmin
    - db_datawriter
@@ -81,29 +81,29 @@ https://docs.microsoft.com/ja-jp/sql/ssms/download-sql-server-management-studio-
 
    ![SQL Server インストール](img/database/sqlserver19.png)    
 
-4. すべて終わったら、OK をクリックします。
+4. 設定が終わったら、「OK」をクリックします。
 
 #### サーバーログイン設定
-1. 左のメニューで、左上のサーバーを右クリックし、「プロパティ」を選びます。  
+1. 左のメニューで、左上のサーバーを右クリックし、「プロパティ」を選択します。  
 ![SQL Server インストール](img/database/sqlserver20.png) 
 
-2. 「セキュリティ」メニューで、「サーバー認証」に「SQL Server 認証モードと Windows 認証モード」を選び、OK をクリックします。
+2. 「セキュリティ」メニューの「サーバー認証」で「SQL Server 認証モードと Windows 認証モード」を選択し、「OK」をクリックします。
 
-3. スタートメニューのボタンをクリックし、「サービス」と入力して、表示された「サービス」アプリを実行します。  
+3. スタートメニューのボタンをクリックして「サービス」と入力し、表示された「サービス」アプリを実行します。  
 ![SQL Server インストール](img/database/sqlserver11.png)  
 
-4. 「サービス」アプリで、もう一度「SQL Server (エディション名)」を選び、「サービスの再起動」をクリックします。  
+4. 「サービス」アプリで、再度「SQL Server (エディション名)」を選択し、「サービスの再起動」をクリックします。  
 ![SQL Server インストール](img/database/sqlserver12.png)  
 
 #### ポート確認
-- 「SQL Server 構成マネージャー」で、「TCP/IP」を右クリックし、「プロパティ」をクリックします。  
-そのあと、「IPアドレス」タブを開き、いちばん下の「TCP 動的ポート」の値を確かめます。（あとで、Exment のデータベース設定で使います。）  
+- 「SQL Server 構成マネージャー」で「TCP/IP」を右クリックし、「プロパティ」をクリックします。  
+次に、「IPアドレス」タブを開き、いちばん下の「TCP 動的ポート」の値を確認します。（この値は、後で Exment のデータベース設定で使用します。）  
 ![SQL Server インストール](img/database/sqlserver9.png)  
 ![SQL Server インストール](img/database/sqlserver10.png)  
 
 
 ## 接続確認
-SQL Server につながるかを確かめます。
+SQL Server に接続できるかを確認します。
 
 1. 「SQL Server Management Studio」を実行します。  
 ![SQL Server インストール](img/database/sqlserver13.png)  
@@ -116,19 +116,19 @@ SQL Server につながるかを確かめます。
 
     ![SQL Server インストール](img/database/sqlserver22.png)  
 
-3. 正常にログインできることを確かめます。  
-設定が正しく終わっていないと、エラーが出ます。
+3. 正常にログインできることを確認します。  
+設定が正しく完了していない場合は、エラーが表示されます。
 
 
 ## Exment設定
-Exment から SQL Server につなぐための、環境づくりと設定を行います。
+Exment から SQL Server に接続するための環境構築と設定を行います。
 
 ### ドライバのインストール
-ドライバー（PHP から SQL Server につなぐための部品）を入れます。Exment を入れているサーバーの OS によって、手順が違います。
+PHP から SQL Server に接続するためのドライバーをインストールします。手順は、Exment をインストールしているサーバーの OS によって異なります。
 
 #### Windows
 1. 次のコマンドを実行します。  
-結果にファイルパスが出るので、メモします。
+結果にファイルパスが表示されるので、控えておきます。
 
 ```
 php -i | find "extension_dir"
@@ -137,20 +137,20 @@ extension_dir => C:\xampp\php\ext => C:\xampp\php\ext
 ```
 
 
-2. 次のサイトから、PHP から Microsoft SQL Server につなぐためのドライバーをダウンロードします。  
+2. 次のサイトから、PHP から Microsoft SQL Server に接続するためのドライバーをダウンロードします。  
 https://docs.microsoft.com/ja-jp/sql/connect/php/download-drivers-php-sql-server?view=sql-server-ver15
 
-3. ダウンロードした EXE ファイルを実行します。次のようなダイアログが出ます。  
+3. ダウンロードした EXE ファイルを実行すると、次のようなダイアログが表示されます。  
 ![SQL Server インストール](img/database/sqlserver2.png)
 
-4. 手順 1 でメモしたファイルパスを貼り付け、「OK」をクリックします。  
+4. 手順 1 で控えたファイルパスを貼り付け、「OK」をクリックします。  
 ![SQL Server インストール](img/database/sqlserver3.png)
 
-5. SQL Server につなぐための dll ファイルが、PHP の拡張ライブラリのフォルダーに置かれます。  
+5. SQL Server に接続するための dll ファイルが、PHP の拡張ライブラリのフォルダーに配置されます。  
 ![SQL Server インストール](img/database/sqlserver4.png)
 
-6. php.ini ファイルを開き、ファイルの最後に、次の内容を書きます。  
-※ファイル名は、コメントの内容に合わせて変えてください。
+6. php.ini ファイルを開き、ファイルの末尾に次の内容を追記します。  
+※ファイル名は、コメントの説明に合わせて変更してください。
 
 ```
 extension=php_pdo_sqlsrv_82_ts_x64.dll
@@ -159,21 +159,21 @@ extension=php_pdo_sqlsrv_82_ts_x64.dll
 # "x64"部分：コマンド「php -v」を実施時に、1行目に「x64」が含まれていれば「x64」を、そうでなければ「x86」を記入
 ```
 
-7. PHP を再起動します。これで、Windows での設定は終わりです。
+7. PHP を再起動します。以上で、Windows での設定は完了です。
 
 
 #### Linux
 
-[こちら](https://docs.microsoft.com/ja-jp/sql/connect/php/installation-tutorial-linux-mac?view=sql-server-ver15)の手順のとおりに、それぞれの OS に、ODBC ドライバーと PHP ドライバーをインストールしてください。
+[こちら](https://docs.microsoft.com/ja-jp/sql/connect/php/installation-tutorial-linux-mac?view=sql-server-ver15)の手順に従って、各 OS に ODBC ドライバーと PHP ドライバーをインストールしてください。
 
 
 ### Exment設定
-- このあとは、[インストール手順](/ja/quickstart)のとおりに、インストールを進めてください。
+- 以降は、[インストール手順](/ja/quickstart)に従ってインストールを進めてください。
 
-- データベース設定の画面では、次の値を入力してください。
-    - データベースの種類 : SQL Server
-    - データベースのホスト名 : サーバー名
-    - データベースのポート番号 : TCP/IP画面で確認したポート番号
-    - Exment用データベース名 : 作成したデータベース名
-    - Exment用データベースのユーザー名 : 作成したユーザー名
-    - Exment用データベースのパスワード : 作成したユーザーのパスワード
+- 「データベース設定」画面では、次の値を入力してください。
+    - データベース種類 : SQL Server
+    - ホスト名 : サーバー名
+    - ポート : TCP/IP画面で確認したポート番号
+    - データベース : 作成したデータベース名
+    - ユーザー名 : 作成したユーザー名
+    - パスワード : 作成したユーザーのパスワード
