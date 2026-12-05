@@ -11,10 +11,10 @@ The overall flow is as follows.
 
 ## Environment
 The steps on this page were made with the following environment.  
-- Red Hat Enterprise Linux release 8.6
-- Apache 2.4.37
-- PHP 8.2.x
-- MySQL 8
+- AlmaLinux 9.9, Rocky Linux 9.9 (compatible with Red Hat Enterprise Linux 9)
+- Apache 2.4.62
+- PHP 8.3.x (Remi repository)
+- MySQL 8.4
 
 ## Important point
 
@@ -50,42 +50,42 @@ dnf install -y wget firewalld unzip git
 - Install the configuration package of the Remi repository and the EPEL needed to use it.
 
 ~~~
-dnf install -y https://dl.fedoraproject.org/pub/epel/epel-release-latest-8.noarch.rpm  
-dnf install -y https://rpms.remirepo.net/enterprise/remi-release-8.rpm
+dnf install -y https://dl.fedoraproject.org/pub/epel/epel-release-latest-9.noarch.rpm  
+dnf install -y https://rpms.remirepo.net/enterprise/remi-release-9.rpm
 ~~~
 
 - Switch the repository used for the php packages.
 
 ~~~
 dnf module reset php -y
-dnf module enable php:remi-8.2 -y
+dnf module enable php:remi-8.3 -y
 ~~~
 
 - Check the list of the PHP packages in use now and the ones available.  
-It is OK if remi-8.2 has [e].
+It is OK if remi-8.3 has [e].
 
 ~~~
 dnf module list php
 ~~~
 
-- Install php and the related libraries.
+- Install Apache, php and the related libraries.
 
 ~~~
-dnf install php php-cli php-common php-mbstring php-mysqli php-dom php-gd php-zip php-sodium -y
+dnf install -y httpd php php-cli php-common php-fpm php-mbstring php-mysqlnd php-xml php-gd php-zip php-sodium php-intl php-bcmath php-opcache
 ~~~
 
-- Check that the PHP version is 8.2.  
+- Check that the PHP version is 8.3.  
 
 ~~~
 php -v
 ~~~
 
-- Set Apache to start.
+- Start php-fpm and Apache, and set them to start automatically.  
+On RHEL 9 and compatible OSs, Apache runs PHP through php-fpm.
 
 ~~~
-systemctl enable httpd.service
-systemctl start httpd.service
-service httpd start
+systemctl enable php-fpm httpd
+systemctl start php-fpm httpd
 ~~~
 
 - Set the firewall.  
@@ -137,17 +137,16 @@ vi /etc/httpd/conf/httpd.conf
 <VirtualHost *:80>
   DocumentRoot /var/www/exment/public
   <Directory /var/www/exment/public>
-    Allow from all
     AllowOverride All
     Require all granted
   </Directory>
 </VirtualHost>
 ~~~
 
-- Restart apache.
+- Restart php-fpm and Apache. When you change php.ini, you also need to restart php-fpm.
 
 ~~~
-service httpd restart
+systemctl restart php-fpm httpd
 ~~~
 
 - (Recommended) Add the login user to the apache group. Then the login user can freely edit the files in the exment folder. The group takes effect after you reconnect by SSH.  
@@ -162,13 +161,8 @@ Even when MySQL is not installed on the same server, the mysql client must be in
 Note: if you install MySQL on the same server, skip this step.
 
 ~~~
-rpm -ivh https://dev.mysql.com/get/mysql84-community-release-el8-2.noarch.rpm
+rpm -ivh https://dev.mysql.com/get/mysql84-community-release-el9-2.noarch.rpm
 rpm --import https://repo.mysql.com/RPM-GPG-KEY-mysql-2023
-
-# Run this to check whether mysql-community-client exists
-dnf search mysql-community-client
-# If the command above shows a message that it does not exist, such as "Error: Unable to find a match: mysql-community-client", run the following command first
-dnf -y module disable mysql
 
 # Install mysql-community-client
 dnf -y install mysql-community-client

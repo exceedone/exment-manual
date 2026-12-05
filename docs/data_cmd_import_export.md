@@ -195,10 +195,6 @@ Note: the files in the folder are imported in order of name. Therefore, when the
     2. "(custom table name).(sequence number).csv"   Example: client.1.csv, client.002.csv
     3. "(sequence number).(custom table name).csv"   Example: 01.client.csv, 02.estimate.csv
 
-- <span class="small">Before v3.8.0, a file named "<span class="bold">sequence number<span class="red">#</span>(custom table name).csv</span>" could also be imported.  
-In v3.8.0, [the library used on import was changed](/ja/update/v3_8) (Japanese), so a file with this name can no longer be imported.  
-To import with sequence numbers, change the name to the format "<span class="bold">sequence number<span class="red">.</span>(custom table name).csv</span>" and import.</span>
-
 ### Method of operation
 
 - Make a working folder in the following place on the server. A folder name that shows what this work is about, or a date, is recommended.  

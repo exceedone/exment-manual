@@ -42,6 +42,9 @@ A notification is made of three things.
 | A Slack or Teams channel | Slack, Microsoft Teams (needs the [webhook settings](/notify_webhook)) |
 | The person's Teams chat | Teams (personal) ([Teams personal chat](/notify_teams)) |
 | The person's LINE | LINE (needs [LINE integration](/line)) |
+| A LINE WORKS talk room, or the person's LINE WORKS | LINE WORKS (channel), LINE WORKS (personal) ([Notify LINE WORKS](/notify_lineworks)) |
+| A Chatwork room | Chatwork ([Notifications to Chatwork](/notify_chatwork)) |
+| Any URL (Zapier, n8n, Power Automate, your own program, and so on) | Webhook (JSON) ([Settings for notifying Webhook](/notify_webhook)) |
 
 ## Notification type
 A notification trigger is what starts a notification: "when to notify". There are these types.
@@ -75,6 +78,7 @@ You can also attach saved files.
 
 ### Workflow execution
 When a workflow action runs, Exment can notify the creator of the data or the next work user.  
+The notify target of this notification is chosen from "Administrator", "Create User", "Next Work User" (the user who runs the next action), "Action execution user" (the user who ran the action), "Specified user" and "Specified organization". "Have the Role User" cannot be chosen.  
 You make this notification in Step 3 of the [workflow settings](/workflow_setting).
 
 ### Public form: when data registration is completed, and on error

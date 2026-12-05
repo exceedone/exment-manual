@@ -194,10 +194,6 @@ Trước tiên, tạo tệp dùng để nhập. Chi tiết vui lòng xem [Xuất
     2. "(tên của bảng tùy chỉnh).(số thứ tự).csv"   ※Ví dụ: client.1.csv, client.002.csv
     3. "(số thứ tự).(tên của bảng tùy chỉnh).csv"   ※Ví dụ: 01.client.csv, 02.estimate.csv
 
-- <span class="small">Trước v3.8.0, cũng nhập được với tên tệp "<span class="bold">số thứ tự<span class="red">#</span>(tên của bảng tùy chỉnh).csv</span>".  
-Ở v3.8.0, do [thay đổi thư viện dùng khi nhập](/ja/update/v3_8) (tiếng Nhật), không còn nhập được với tên tệp này.  
-Khi thêm số thứ tự để nhập, hãy đổi sang dạng "<span class="bold">số thứ tự<span class="red">.</span>(tên của bảng tùy chỉnh).csv</span>" rồi nhập.</span>
-
 ### Cách thao tác
 
 - Tạo thư mục làm việc ở vị trí sau trên máy chủ. Tên thư mục nên là tên cho biết nội dung công việc lần này, hoặc ngày tháng, v.v.  

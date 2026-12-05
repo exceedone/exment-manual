@@ -192,14 +192,15 @@ You can decide how the heading is shown for each item.
 (It takes priority over the setting of the whole form)
 
 ##### Field Type
-Decide how the item is shown on the data form screen. There are the following four.
+Decide how the item is shown on the data form screen. There are the following five (the default is "Standard").
 
 | Type | How it looks on the screen | The user changes the value | Used from calculated fields and data linkage settings |
 |---|---|---|---|
+| Standard | Shown as a normal input field | Can | Can |
 | Read Only | Shown grayed out | Cannot | Can |
 | View Only | Shown as text | Cannot | Cannot |
 | Hidden Field | Not shown (added as a hidden field) | - | Can |
-| Hide | Not shown (added inside the system just before saving) | - | - |
+| Internal | Not shown (added inside the system just before saving) | - | - |
 
 - Read Only:  
 When checked, the user cannot change the value. The value can be changed and read only from the system, calculated fields and the [Data linkage settings](/form?id=data-linkage-settings).  
@@ -213,7 +214,7 @@ When set, it is shown as text on the form, as below.
 When checked, the item is not shown on the screen and is added as a hidden field.  
 Use this setting when you want to use the item in calculated fields and the [Data linkage settings](/form?id=data-linkage-settings) but do not want to show it on the screen.  
 
-- Hide:  
+- Internal:  
 When checked, the item is not added to the screen. It is added inside the system just before the data is saved.  
 Because it is not on the screen, it cannot be used in calculated fields or data linkage settings.  
 Use this setting for items you do not want tampered with or changed, such as internal parameter values.
