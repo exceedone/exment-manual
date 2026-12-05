@@ -149,5 +149,6 @@
     * [エクスポート](/ja/plugin_quickstart_export)
     * [ドキュメント](/ja/plugin_quickstart_document)
     * [Docurain(PDF出力)](/ja/plugin_quickstart_docurain)
+    * [列の種類](/ja/plugin_quickstart_column)
   * [プラグインリファレンス](/ja/plugin_reference)
   * [プラグインリファレンス(CRUDページ)](/ja/plugin_reference_crud)
