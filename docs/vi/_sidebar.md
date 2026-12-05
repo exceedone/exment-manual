@@ -78,6 +78,8 @@
  
 * 【9. Các chức năng tiêu chuẩn khác】
   * [Chia sẻ tệp](/vi/file_server)
+  * [Gửi chứng từ qua email](/vi/sales_documents_send)
+  * [Sao chép, gộp và tạo chứng từ hằng tháng](/vi/sales_documents_flow)
   * [Mẫu](/vi/template)
   * [Bố cục chứng từ](/vi/document_layout)
     * [Đơn vị phát hành](/vi/document_issuer)

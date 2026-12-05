@@ -83,6 +83,8 @@
  
 * 【9. その他標準機能】
   * [ファイル共有](/ja/file_server)
+  * [帳票をメールで送る](/ja/sales_documents_send)
+  * [帳票を写す・まとめる・毎月作る](/ja/sales_documents_flow)
   * [テンプレート](/ja/template)
   * [帳票のレイアウト](/ja/document_layout)
     * [発行元](/ja/document_issuer)

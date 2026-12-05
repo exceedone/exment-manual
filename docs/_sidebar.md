@@ -83,6 +83,8 @@
  
 * 【9. Other standard functions】
   * [File sharing](/file_server)
+  * [Send documents by mail](/sales_documents_send)
+  * [Copy, put together and make documents every month](/sales_documents_flow)
   * [Template](/template)
   * [Document layouts](/document_layout)
     * [Issuers](/document_issuer)
