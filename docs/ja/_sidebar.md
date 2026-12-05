@@ -102,6 +102,7 @@
   * [API設定](/ja/api)
   * [API キー](/ja/api_key)
   * [API の上限の一時的な引き上げ](/ja/api_rate_raise)
+  * [API で組織・役割グループのメンバーを変える](/ja/api_members)
   * [MCP サーバー（AI から使う）](/ja/mcp)
   * [プラグイン](/ja/plugin)
     * [公式プラグイン](/ja/plugin_official)

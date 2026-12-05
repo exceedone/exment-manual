@@ -626,7 +626,7 @@ For example, you cannot get the information of a table you have no permission fo
 | role_group_read | You can get the role groups. *1 |
 | role_group_write | You can get, add and remove the users and organizations of a role group. *1 |
 
-*1 Only when "API for the members of organizations and role groups" is turned on in [Feature management](/feature). Only system administrators and people with the permission to manage role groups can use them. A role group that gives the system permission can be changed only by a system administrator.
+*1 Only when "API for the members of organizations and role groups" is turned on in [Feature management](/feature) (see [API for members](/api_members)). Only system administrators and people with the permission to manage role groups can use them. A role group that gives the system permission can be changed only by a system administrator.
 
 ※When specifying multiple scopes, set them in the parameter separated by spaces.
 
