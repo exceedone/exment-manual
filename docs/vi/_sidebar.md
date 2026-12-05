@@ -65,6 +65,7 @@
   * [Tổ chức](/vi/organization)
   * [Nhóm vai trò / Thiết lập quyền](/vi/role_group)
   * [Thiết lập cho site cổng thông tin bên ngoài (khi xây dựng hệ thống có người dùng của nhiều tổ chức đăng nhập)](/vi/multiuser)
+  * [Khách (người bên ngoài)](/vi/guest)
  
 * 【7. Workflow】
   * [Thiết lập workflow](/vi/workflow_setting)

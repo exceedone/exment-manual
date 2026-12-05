@@ -70,6 +70,7 @@
   * [Organization](/organization)
   * [Role group / Authority setting](/role_group)
   * [Multiuser](/multiuser)
+  * [Guests (people from outside)](/guest)
  
 * 【7. Workflow】
   * [Workflow settings](/workflow_setting)
