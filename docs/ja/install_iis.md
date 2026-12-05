@@ -1,8 +1,8 @@
 # Windows Server による環境構築
-Windows Server の IIS（Windows に付いている Web サーバー）に、Exment を入れる手順です。  
-Web サーバーのインストールから始めて、何もないところから作ります。
+Windows Server の IIS（Windows に標準で搭載されている Web サーバー）に Exment をインストールする手順です。  
+Web サーバーのインストールから始めて、新しい環境を一から構築します。
 
-大きな流れは、次のとおりです。
+全体の流れは次のとおりです。
 
 1. Webサーバー（IIS）をインストールする
 2. PHP を準備する
@@ -12,48 +12,48 @@ Web サーバーのインストールから始めて、何もないところか�
 6. Exment をダウンロードして、実行の準備をする
 
 ## 環境
-このページの手順は、次の環境で作っています。
+このページの手順は、次の環境で検証しています。
 - Windows Server 2019 Standard 日本語版
 - IIS 10
 - PHP 8.2.X
 - MySQL 8.4.X
 
-検証のために Windows 10 を使うときの違いは、そのつど書いています。
+検証用に Windows 10 を使用する場合の違いは、該当する手順ごとに記載しています。
 
 ## 注意点
 
 - お使いの環境やバージョンによっては、この手順どおりに設定できないことがあります。ご了承ください。
 
-- このページには、Exment を Windows Server で動かすための手順だけを書いています。  
-Windows Server の管理・データベースの作成・コマンドなど、一般的な IT の知識は書いていません。ご了承ください。
+- このページでは、Exment を Windows Server で動作させるための手順のみを説明しています。  
+Windows Server の管理、データベースの作成、コマンドの操作など、一般的な IT の知識については説明していません。ご了承ください。
 
-- **この手順には、管理者の権限が必要です。必要に合わせて、コマンドプロンプト・PowerShell・実行ファイルを「管理者として実行」（またはユーザーアカウント制御で昇格）してください**。
+- **この手順には管理者権限が必要です。必要に応じて、コマンドプロンプト、PowerShell、実行ファイルを「管理者として実行」（またはユーザーアカウント制御で昇格）してください**。
 
 ## Windows Server によるインストール手順
 
 > 作業を始める前に、Windows Server のエクスプローラーで、「ファイル名拡張子」を表示する設定にしておくことをおすすめします
 
 ### Webサーバー（IIS）のインストール
-サーバーで IIS の機能が有効になっていないときは、はじめに IIS の機能をインストールします。
+サーバーで IIS の機能が有効になっていない場合は、最初に IIS の機能をインストールします。
 1. サーバー マネージャーの \[管理\] から \[役割と機能の追加\] ウィザードを開きます  
    ![役割と機能の追加](img/iis/iis_s01.png)
-2. \[インストールの種類\] は「役割ベースまたは機能ベースのインストール」を選択して、\[サーバーの選択\] は IIS をインストールするサーバー（通常は作業しているサーバー）を選択して進めます。
+2. \[インストールの種類\] で「役割ベースまたは機能ベースのインストール」を選択します。\[サーバーの選択\] で IIS をインストールするサーバー（通常は作業中のサーバー）を選択して進めます。
 3. \[サーバーの役割\] では「Web サーバー(IIS)」を選択し、表示される機能の追加も行います  
    ![Webサーバーの追加](img/iis/iis_s02.png)
 4. \[機能の選択\]・\[Web サーバーの役割 (IIS)\] の画面はそのまま次に進めます
 5. \[役割サービスの選択\] で \[アプリケーション開発\] を展開し、「CGI」にチェックを入れて、次に進みます  
    ![CGIの追加](img/iis/iis_s03.png)  
-   その他の役割（認証や圧縮など）は必要に応じて役割を追加してください（Exment 自体の動作には追加の必要はありません）
+   その他の役割（認証や圧縮など）は、必要に応じて追加してください（Exment の動作自体には必要ありません）
 6. \[インストール オプションの確認\] で「インストール」をクリックし、インストールが完了するのを待ちます
-7. インストールが完了したらブラウザー (Internet Explorer など) を起動し、http://localhost にアクセスして IIS の既定のページが表示できることを確認します
+7. インストールが完了したらブラウザー (Internet Explorer など) を起動し、http://localhost にアクセスして IIS の既定のページが表示されることを確認します
 
 > Windows 10 にインストールする場合は、\[コントロール パネル\] - \[プログラム\] -\[プログラムと機能\] - \[Windows の機能の有効化または無効化] で「インターネット インフォメーション サービス」を有効にし、\[アプリケーション開発機能\] で「CGI」を有効にしてください。
 
 ### PHP の準備
-PHP をダウンロードし、インストールします
+PHP をダウンロードしてインストールします
 1. https://windows.php.net/download/ にアクセスします
-2. \[PHP 8.2\] の \[VC15 x64 Non Thread Safe\] の ZIP ファイルをダウンロードします  
-   > Windows 10 環境で 32 ビット版 Windows を利用している場合は、\[VC15 x86 Non Thread Safe \] の ZIP ファイルをダウンロードしてください
+2. \[PHP 8.2\] の \[VS16 x64 Non Thread Safe\] の ZIP ファイルをダウンロードします  
+   > Windows 10 環境で 32 ビット版 Windows を使用している場合は、\[VS16 x86 Non Thread Safe \] の ZIP ファイルをダウンロードしてください
 3. ダウンロードした ZIP ファイルを右クリックしてプロパティを表示し、\[全般\] タブの\[セキュリティ\] にある「ブロックの解除」にチェックを入れて \[OK\] をクリックします  
    ![ブロックの解除](img/iis/iis_s04.png)
 4. ZIP ファイルの内容を適当なフォルダー（例 C:\PHP）に展開します
@@ -103,10 +103,10 @@ PHP をダウンロードし、インストールします
         ```
         を
         ```
-        upload_tmp_dir = "任意の作業用フォルダのパス" (例 upload_tmp_dir = "C:\Temp")
+        upload_tmp_dir = "任意の作業用フォルダーのパス" (例 upload_tmp_dir = "C:\Temp")
         ```
         に変更 (行頭の ; を取ってコメントを外します)  
-        ※指定したフォルダはファイルアップロード時の一時的な保管場所になります。
+        ※指定したフォルダーは、ファイルをアップロードするときの一時的な保管場所になります。
     4. ファイルの末尾に、以下の記述を追加します。
         ```
         extension=php_fileinfo.dll
@@ -118,12 +118,12 @@ PHP をダウンロードし、インストールします
     ```
     ![PHP の実行](img/iis/iis_php01.png)
 
-    Visual C++ 14.0 ランタイムが見つからないというエラーになる場合は、[最新のサポートされる Visual C++ のダウンロード
+    Visual C++ 14.0 ランタイムが見つからないというエラーが表示される場合は、[最新のサポートされる Visual C++ のダウンロード
 ](https://support.microsoft.com/ja-jp/help/2977003/the-latest-supported-visual-c-downloads) からVisual Studio 2015、2017 および 2019 用の Visual C++ 再頒布可能パッケージ (vc_redist.x64.exe) をダウンロード・インストールしてください  
     ![vc_redist](img/iis/VCredist_01.png)
 
 ### MySQL のインストール
-Exment で利用する MySQL をインストールして初期構成します  
+Exment で使用する MySQL をインストールし、初期設定を行います  
 ここでは MySQL 8.4.X をインストールしています
 
 1. [MySQL Community Downloads](https://dev.mysql.com/downloads/mysql/) のページにアクセスします
@@ -131,7 +131,7 @@ Exment で利用する MySQL をインストールして初期構成します
    ![MySQL Community Downloads](img/iis/iis_mysql01.png)
 3. \[Select Version\] で "8.4.X" を選択し、\[Select Operating System\] で "Microsoft Windows" を選択し、\[Select OS Version\] で "Windows (x86, 64bit)" を選択します
    ![ダウンロードの選択](img/iis/iis_mysql02.png)  
-   > Windows 10 環境で 32 ビット版 Windows を利用している場合は、\[Select OS Version\] で "Windows (x86, 32bit)" を選択してください
+   > Windows 10 環境で 32 ビット版 Windows を使用している場合は、\[Select OS Version\] で "Windows (x86, 32bit)" を選択してください
 4. \[Other Downloads\] の "ZIP Archive" の欄の \[Download\] ボタンをクリックし、mysql-8.4.xx-winx64.zip ファイルをダウンロードします
    ![ダウンロード](img/iis/iis_mysql03.png)
 5. \[Login Now or Sign Up for a free account.\] が表示されたら、一番下の \[No thanks, just start my download.\] をクリックします。ダウンロードが開始されます
@@ -146,7 +146,7 @@ Exment で利用する MySQL をインストールして初期構成します
     ```
     ![MySQL の初期化](img/iis/iis_mysql06.png)
 
-    Visual C++ 12.0 ランタイムが見つからないというエラーになる場合は、[最新のサポートされる Visual C++ のダウンロード
+    Visual C++ 12.0 ランタイムが見つからないというエラーが表示される場合は、[最新のサポートされる Visual C++ のダウンロード
 ](https://support.microsoft.com/ja-jp/help/2977003/the-latest-supported-visual-c-downloads) を参照して、\[Update for Visual C++ 2013 Redistributable Package\](https://support.microsoft.com/ja-jp/help/4032938/update-for-visual-c-2013-redistributable-package) から日本語版 (Japanese) の Visual Studio 2013 用 Microsoft Visual C++ 再頒布可能パッケージ (vc_redist.x64.exe) をダウンロード・インストールしてください  
     ![vc_redist](img/iis/VCredist_02.png)
 10. 以下のコマンドを実行して MySQL の起動を確認します。"mysqld: ready for connections." が表示されれば正しく起動できています
@@ -155,7 +155,7 @@ Exment で利用する MySQL をインストールして初期構成します
     ```
     ![MySQL の起動](img/iis/iis_mysql07.png)
 11. Ctrl + C を押して MySQL をいったん停止します
-12. MySQL を Windows のサービスとしてインストールします。サービスとしてインストールすることで、Windows の起動時に自動的に MySQL が実行されます
+12. MySQL を Windows のサービスとしてインストールします。サービスとしてインストールすると、Windows の起動時に MySQL が自動的に起動します
     ```
     mysqld --install
     ```
@@ -165,35 +165,35 @@ Exment で利用する MySQL をインストールして初期構成します
     net start mysql
     ```
     ![サービスの開始](img/iis/iis_mysql09.png)
-14. MySQL を利用するための管理者 (root) パスワードの初期値を確認します  
-    MySQL を展開したフォルダーが C:\MySQL の場合、C:\MySQL\mysql-8.4.xx-winx64\data に拡張子が .err のファイルがありますので、これをメモ帳などのテキスト エディタで開きます  
+14. MySQL の管理者 (root) パスワードの初期値を確認します  
+    MySQL を展開したフォルダーが C:\MySQL の場合、C:\MySQL\mysql-8.4.xx-winx64\data に拡張子が .err のファイルがあります。このファイルをメモ帳などのテキスト エディターで開きます  
     > 下図の場合は ExmentServer2.err というファイル名です  
     ![err ファイル](img/iis/iis_mysql10.png)
-15. ファイルの先頭近くに "\[Note\] A temporary password is generated for root@localhost:" と書かれた行があります (下図の赤下線)。この後に書かれている文字列 (下図では 1fyr*IXeC2%w) が初期パスワードです。このパスワードを控えておいてください
+15. ファイルの先頭付近に "\[Note\] A temporary password is generated for root@localhost:" と書かれた行があります (下図の赤下線)。その後ろの文字列 (下図では 1fyr*IXeC2%w) が初期パスワードです。このパスワードを控えておいてください
     ![初期パスワード](img/iis/iis_mysql11.png)
 16. 管理者コマンドプロンプトに戻り、以下のコマンドを実行して MySQL の初期設定を行います
     ```
     mysql_secure_installation
     ```
-    1. "Enter password for user root:" と尋ねられるので、控えておいた初期パスワードを入力して Enter を押します
+    1. "Enter password for user root:" と表示されたら、控えておいた初期パスワードを入力して Enter を押します
     2. "The existing password for the user account root has expired. Please set a new password." と表示されます  
-       "New password:" と新しいパスワードを尋ねられますので、新しいパスワードを入力して Enter を押し、"Re-enter new password: と確認されるので、もう一度新しいパスワードを入力して Enter を押します
-       > パスワードは強力で推測されにくいものを使用してください。8文字以上・大文字/小文字/数字/記号のうち3種以上を使用・辞書にあるような単語をそのまま使わない、の要件を満たすことをお勧めします
-    3. VALIDATE PASSWORD PLUGIN を利用するか確認されます  
+       "New password:" と表示されたら、新しいパスワードを入力して Enter を押します。続けて "Re-enter new password: と表示されたら、もう一度新しいパスワードを入力して Enter を押します
+       > パスワードには、強力で推測されにくいものを使用してください。8 文字以上であること、大文字・小文字・数字・記号のうち 3 種類以上を含むこと、辞書にある単語をそのまま使わないこと、の要件を満たすことをお勧めします
+    3. VALIDATE PASSWORD PLUGIN を使用するかどうかを確認されます  
        強力で推測されにくいパスワードを設定した場合は、"y" 以外のキーを入力して Enter を押します
-    4. "Change the password for root ?" と尋ねられるので、"y" 以外のキーを入力して Enter を押します
+    4. "Change the password for root ?" と表示されたら、"y" 以外のキーを入力して Enter を押します
     5. 残りの確認にはすべて "y" を入力して Enter を押します
     6. "All done!" と表示されたら初期設定完了です
 17. 以下のコマンドを実行し、MySQL にログインします
     ```
     mysql -u root -p
     ```
-18. "Enter password:" とパスワードを尋ねられるので、先ほど設定したパスワードを入力して Enter を押します
+18. "Enter password:" と表示されたら、先ほど設定したパスワードを入力して Enter を押します
     ![MySQL login](img/iis/iis_mysql12.png)
 19. "MySQL>" プロンプトが表示されたら、以下のコマンドを順に実行します
-    > ここでは Exment で利用する MySQL ユーザーを "exment_user"、そのパスワードを "M!p3~S$W7fLm" としています  
-      実際のユーザー名・パスワードはご自身で決めてください (パスワードは強力で推測されにくいものを使用してください)  
-      このユーザー名とパスワードは、Exment の初期設定で利用します
+    > ここでは、Exment で使用する MySQL ユーザーを "exment_user"、そのパスワードを "M!p3~S$W7fLm" としています  
+      実際のユーザー名とパスワードはご自身で決めてください (パスワードには強力で推測されにくいものを使用してください)  
+      このユーザー名とパスワードは、Exment の初期設定で使用します
     ```
     CREATE DATABASE exment_database;
     CREATE USER 'exment_user' IDENTIFIED BY 'M!p3~S$W7fLm';
@@ -206,10 +206,10 @@ Exment で利用する MySQL をインストールして初期構成します
     ```
 
 ### IIS の準備
-Exment を実行するための IIS の準備を行います
+Exment を実行するために IIS を準備します
 1. URL Rewrite モジュールを導入します。  
    https://www.iis.net/downloads/microsoft/url-rewrite にアクセスし、\[Install this extention\] をクリックします
-2. urlrewrite2.exe がダウンロードされるので実行し、画面のガイダンスにしたがってインストールします
+2. ダウンロードされた urlrewrite2.exe を実行し、画面の指示に従ってインストールします
    1. \[インストール\] をクリックします  
       ![インストール](img/iis/IIS_WebPI01.png)
    2.  \[同意する\] をクリックします  
@@ -234,7 +234,7 @@ Exment を実行するための IIS の準備を行います
 8. 確認メッセージが表示されたら \[はい\] をクリックします
 
 ### Composer のインストール
-Exment で必要となる PHP ライブラリー管理ツール (Composer) をインストールします
+Exment に必要な PHP ライブラリー管理ツール (Composer) をインストールします
 1. [Composer のダウンロードページ (https://getcomposer.org/download/)](https://getcomposer.org/download/) にアクセスし、"Download and run Composer-Setup.exe - it will install the latest composer version whenever it is executed" と書かれている部分から Composer-Setup.exe をダウンロードします  
    ![Composerのダウンロードページ](img/iis/iis_composer01.png)
 2.  ダウンロードした Composer-Setup.exe を実行します
@@ -246,11 +246,11 @@ Exment で必要となる PHP ライブラリー管理ツール (Composer) を�
    ![Composerのインストール](img/iis/iis_composer04.png)
 6. "PHP Configration Error" が表示されたら、\[Create a php,ini file\] または \[Update this php.ini\] にチェックを入れて次に進みます  
    ![Composerのインストール](img/iis/iis_composer05.png)
-7. "Proxy Settings" では、インターネット接続で使用するプロキシを指定します。プロキシを使用していない場合はそのまま次に進みます  
+7. "Proxy Settings" では、インターネット接続に使用するプロキシを指定します。プロキシを使用していない場合は、そのまま次に進みます  
    ![Composerのインストール](img/iis/iis_composer06.png)
-8. 確認画面が表示されるので、\[Install\] をクリックします  
+8. 確認画面が表示されたら、\[Install\] をクリックします  
    ![Composerのインストール](img/iis/iis_composer07.png)
-9. "Information" が表示されたらそのまま次に進みます  
+9. "Information" が表示されたら、そのまま次に進みます  
     ![Composerのインストール](img/iis/iis_composer08.png)
 10. \[Finish\] をクリックして完了します  
     ![Composerのインストール](img/iis/iis_composer09.png)
@@ -262,15 +262,15 @@ Exment で必要となる PHP ライブラリー管理ツール (Composer) を�
    ![ブロックの解除](img/iis/iis_exment01.png)
 3. ZIP ファイル内の exment フォルダーの内容を適当なフォルダー（例 C:\exment）に展開します  
    ![Exment の展開](img/iis/iis_exment02.png)  
-   **「inetpub\wwwroot」フォルダのすぐ下には、決して展開しないでください。データベースの設定値や、メールのパスワードなどが書かれた設定ファイルなどが外から見えるようになり、重大な情報流出につながります**
+   **「inetpub\wwwroot」フォルダーの直下には、決して展開しないでください。データベースの設定値やメールのパスワードなどが書かれた設定ファイルが外部から閲覧できる状態になり、重大な情報漏えいにつながります**
 4. 仮想ディレクトリを作成します  
    インターネット インフォメーション サービス (IIS) マネージャーを開き、\[接続\] ペインで \[(サーバー名)\] - \[サイト\] と展開し、\[Default Web Site\] を右クリックして \[仮想ディレクトリの追加\] を選択します  
    ![Default Web Site](img/iis/iis_s11.png)
 5. 以下のように仮想ディレクトリを構成します  
    例ではエイリアス (Exment にアクセスするための URL のパス) を "exment" としています  
-   物理パスには Exment の ZIP ファイルを展開したフォルダーのパス (例 C:\exment) を設定します
+   物理パスには、Exment の ZIP ファイルを展開したフォルダーの中の public フォルダーのパス (例 C:\exment\public) を設定します
    - エイリアス： exment  
-   - 物理パス：C:\Exment\public  
+   - 物理パス：C:\exment\public  
    ![仮想ディレクトリの追加](img/iis/iis_s12.png)
 6. "index.php" を既定のファイルに追加します  
    \[Default Web Site\] を選択し、\[既定のドキュメント\]をダブルクリックで開きます  
@@ -278,8 +278,8 @@ Exment で必要となる PHP ライブラリー管理ツール (Composer) を�
 7. \[操作\] ペインで \[追加\] をクリックします
 8. index.php を追加します  
    ![index.php の追加](img/iis/iis_s14.png)
-9.  Web.config に URL 置き換え (Rewrite) のルールを追加します  
-   \[接続\] ペインで「4.」で追加した仮想ディレクトリ (例では exment) 選択し、\[URL書き換え\] をダブルクリックで開きます  
+9.  Web.config に URL 書き換え (Rewrite) の規則を追加します  
+   \[接続\] ペインで「4.」で追加した仮想ディレクトリ (例では exment) を選択し、\[URL書き換え\] をダブルクリックで開きます  
    ![仮想ディレクトリ ホーム](img/iis/iis_s15.png)
 10. \[操作\] ペインで \[規則の追加\] をクリックします  
    ![URL 書き換え](img/iis/iis_s16.png)
@@ -309,10 +309,8 @@ Exment で必要となる PHP ライブラリー管理ツール (Composer) を�
 13. \[操作\] ペインで \[適用\] をクリックします
 14. 「変更内容は正常に保存されました」と表示されたら \[規則に戻る\] をクリックします
 
-<!-- この後の手順要確認 -->
-
-15. Laravel から書き込みできるよう、フォルダーのアクセス権を設定します
-    Exment の ZIP を展開して仮想ディレクトリを構成したフォルダーに、IIS の実行ユーザー (IIS_IUSRS) の書き込み権限を与えます  
+15. Laravel から書き込みができるように、フォルダーのアクセス権を設定します
+    Exment の ZIP を展開して仮想ディレクトリを構成したフォルダーに、IIS の実行ユーザー (IIS_IUSRS) の書き込み権限を付与します  
     > 例では C:\exment
     
     ![フォルダーを開く](img/iis/iis_s19.png)
@@ -345,24 +343,24 @@ Exment で必要となる PHP ライブラリー管理ツール (Composer) を�
     7. \[OK\] を2回クリックしてプロパティを閉じます
 -->
 
-17.  ブラウザ (Chrome または Microsoft Edge) を起動し、http://localhost/(仮想ディレクトリのエイリアス) にアクセスします (例 http://localhost/exment。`ADMIN_ROUTE_PREFIX` に「admin」があるサイトは http://localhost/exment/admin)  
+17.  ブラウザー (Chrome または Microsoft Edge) を起動し、http://localhost/(仮想ディレクトリのエイリアス) にアクセスします (例 http://localhost/exment。`ADMIN_ROUTE_PREFIX` に「admin」が設定されているサイトでは http://localhost/exment/admin)  
     Exment のインストール ページが表示されます。
-> Exment は Internet Explorer での表示に対応していません。Exment へのアクセスには Chrome または Microsoft Edge を利用してください
+> Exment は Internet Explorer に対応していません。Exment へのアクセスには Chrome または Microsoft Edge を使用してください
 
-   1. Languageが\[日本語\] 、Timezoneが\[(GMT+09:00)日本\]になっていることを確認し、\[subumit\] をクリックします
+   1. Language が \[日本語\]、Timezone が \[(GMT+09:00)日本\] になっていることを確認し、\[次へ\] をクリックします
    ![インストール手順](img/iis/iis_s22.png)
 
-   2. 作成済のデータベースに関する設定を入力し\[送信\]をクリックします
+   2. 作成済みのデータベースの設定を入力し、\[送信\] をクリックします
    > 例では、<br />データベース\[exment_database\] <br />ユーザー名\[exment_user\] <br />パスワード\[M!p3~S$W7fLm\] 
 
    ![インストール手順](img/iis/iis_s23.png)
 
    3. \[インストール実行\] をクリックします  
    ![インストール手順](img/iis/iis_s24.png)
-   正常にインストールが完了している場合、Exment初期設定画面が表示されます。  
-   初期設定に関しては、[こちら](/ja/first_setting.md?id=初期設定画面)をご覧ください。
+   インストールが正常に完了すると、Exment の初期設定画面が表示されます。  
+   初期設定については、[こちら](/ja/first_setting.md?id=初期設定画面)をご覧ください。
 
-18.  インストールが完了したら、exment フォルダーに設定していたアクセス権限を解除します
+18.  インストールが完了したら、exment フォルダーに設定したアクセス権限を解除します
 
    1. exment フォルダーを右クリックし、\[プロパティ\] を選択します
    > 例では C:\exment  
@@ -372,19 +370,19 @@ Exment で必要となる PHP ライブラリー管理ツール (Composer) を�
    ![アクセス許可の編集](img/iis/iis_s25.png)
    5. \[OK\] を2回クリックしてプロパティを閉じます   
 
-19.  いくつかのフォルダに、書き込みアクセス権限を追加します。追加するフォルダ・ファイルは以下です。
+19.  一部のフォルダーとファイルに、書き込みアクセス権限を追加します。対象は次のとおりです。
 
-| 種類 | ファイル・フォルダ名 | 必要となる機能 |
+| 種類 | ファイル・フォルダー名 | 必要となる機能 |
 | ---- | ---- | ---- |
-| フォルダ | storage | 全機能 |
-| フォルダ | bootstrap/cache | 全機能 |
+| フォルダー | storage | 全機能 |
+| フォルダー | bootstrap/cache | 全機能 |
 | ファイル | .env | かんたんインストール、リストア |
-| フォルダ | config | かんたんインストール、リストア |
-| フォルダ | app | かんたんインストール |
-| フォルダ | public | かんたんインストール |
-| フォルダ | resources | かんたんインストール |
+| フォルダー | config | かんたんインストール、リストア |
+| フォルダー | app | かんたんインストール |
+| フォルダー | public | かんたんインストール |
+| フォルダー | resources | かんたんインストール |
 
-以下の例は、storageフォルダーに権限を追加する手順です。
+以下は、storage フォルダーに権限を追加する手順の例です。
 
    1. storage フォルダーを右クリックし、\[プロパティ\] を選択します
    > 例では C:\exment\storage
@@ -397,7 +395,7 @@ Exment で必要となる PHP ライブラリー管理ツール (Composer) を�
     ![アクセス許可の編集](img/iis/iis_s26.png)
    7. \[OK\] を2回クリックしてプロパティを閉じます
 
-20.  アップロードファイルを一時的に保管できるように、php.iniのupload_tmp_dirで指定したフォルダーに対する書き込みアクセス権限を追加します
+20.  アップロードされたファイルを一時的に保管できるように、php.ini の upload_tmp_dir で指定したフォルダーに書き込みアクセス権限を追加します
    1. 該当フォルダーを右クリックし、\[プロパティ\] を選択します
    > 例では C:\Temp
    2. \[セキュリティ\] タブを開き、\[編集\] をクリックします
@@ -409,31 +407,31 @@ Exment で必要となる PHP ライブラリー管理ツール (Composer) を�
     ![アクセス許可の編集](img/iis/iis_s27.png)
    7. \[OK\] を2回クリックしてプロパティを閉じます
 
-   > インストール後の初期設定に関しては、[こちら](/ja/first_setting.md?id=初期設定画面)をご覧ください
+   > インストール後の初期設定については、[こちら](/ja/first_setting.md?id=初期設定画面)をご覧ください
 
    
 ## PHPバージョンアップ時の対応
 PHP のバージョンを変えるときは、次の手順でバージョンアップしてください。  
-※バージョンアップ作業中は、Exmentにアクセスできなくなります。  
-※下記の例は、PHP7.4からPHP8.2へアップデートするための手順です。  
-※環境や導入時期、バージョンやインストール方法によって、バージョンアップ方法は異なる場合があります。  
+※バージョンアップ作業中は、Exment にアクセスできません。  
+※以下は、PHP 7.4 から PHP 8.2 へバージョンアップする手順の例です。  
+※環境、導入時期、バージョン、インストール方法によって、バージョンアップの方法が異なる場合があります。  
 
-- はじめに、IIS を止めます。
+- 最初に、IIS を停止します。
 
-- いま使っている PHP の実行フォルダをバックアップします。フォルダの名前を変える、別の場所にコピーするなど、好きな方法でかまいません。
+- 現在使用している PHP の実行フォルダーをバックアップします。フォルダー名の変更や別の場所へのコピーなど、方法は問いません。
 
-- 新しいPHPをダウンロードします。  
+- 新しい PHP をダウンロードします。  
 
    1. https://windows.php.net/download/ にアクセスします
-   2. \[PHP 8.2\] の \[VC15 x64 Non Thread Safe\] の ZIP ファイルをダウンロードします  
-      > Windows 10 環境で 32 ビット版 Windows を利用している場合は、\[VC15 x86 Non Thread Safe \] の ZIP ファイルをダウンロードしてください
-   3. ZIP ファイルの内容を前のPHPと同じパスに展開します。  
-   ※ 環境変数でPATHが通っていることが前提です。  
+   2. \[PHP 8.2\] の \[VS16 x64 Non Thread Safe\] の ZIP ファイルをダウンロードします  
+      > Windows 10 環境で 32 ビット版 Windows を使用している場合は、\[VS16 x86 Non Thread Safe \] の ZIP ファイルをダウンロードしてください
+   3. ZIP ファイルの内容を、以前の PHP と同じパスに展開します。  
+   ※ 環境変数で PATH が通っていることが前提です。  
 
-- バックアップしておいた前のバージョンの PHP フォルダから、新しいバージョンの PHP フォルダに、php.ini ファイルをコピーします。
+- バックアップした以前のバージョンの PHP フォルダーから、新しいバージョンの PHP フォルダーに php.ini ファイルをコピーします。
 
-- 必要なら、php.ini ファイルを直します。
-   1. "Dynamic Extension" セクションのGDライブラリがコメント化されている場合は有効にしてください。
+- 必要に応じて、php.ini ファイルを修正します。
+   1. "Dynamic Extension" セクションの GD ライブラリがコメントアウトされている場合は、有効にしてください。
         ```
         ;extension=gd
         ```
@@ -443,11 +441,11 @@ PHP のバージョンを変えるときは、次の手順でバージョンア�
         ```
         に変更 (行頭の ; を取ってコメントを外します)
 
-   ※ 元のPHPバージョンによってはextension=gd2になっている場合があります。extension=gdに変更してください。  
+   ※ 元の PHP のバージョンによっては、extension=gd2 になっている場合があります。extension=gd に変更してください。  
 
-- IISを起動します。  
+- IIS を起動します。  
 
-- コマンドプロンプトなどで、PHP のバージョンが 8.2.X になっていることを確かめます。
+- コマンドプロンプトなどで、PHP のバージョンが 8.2.X になっていることを確認します。
 
 ~~~
 php -v
