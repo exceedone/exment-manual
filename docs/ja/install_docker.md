@@ -15,10 +15,10 @@ Docker イメージは、[oreno4649氏によるdockerリポジトリ](https://gi
 
 ## 環境
 このページの手順は、次の環境で作成しています。  
-- nginx 最新版
-- PHP 8.2.XX
-- Debian
-- MySQL 8.4.XX
+- nginx 1.30
+- PHP 8.3（初めの値。PHP 8.4 にするときは `.env` に `EXMENT_DOCKER_PHP_VERSION=8.4`）
+- Debian 13（trixie）
+- MySQL 8.4・MariaDB 10.11・SQL Server 2022
 
 ## 注意点
 
