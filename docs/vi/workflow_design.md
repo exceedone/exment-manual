@@ -149,18 +149,19 @@ Các nội dung kiểm tra chính như sau.
 | Tên quy trình làm việc vượt quá 30 ký tự. Không thể lưu ở trạng thái này. | Tên tối đa 30 ký tự |
 | Vui lòng chọn loại quy trình làm việc. / Vui lòng chọn bảng đích. | Chọn loại workflow và, với "Chỉ dùng cho bảng", chọn bảng đối tượng |
 | Chưa nhập tên trạng thái bắt đầu. Không thể lưu ở trạng thái này. | Hãy nhập tên của trạng thái bắt đầu |
-| Không có hành động nào bắt đầu từ "○○". | Không có mũi tên đi tiếp từ trạng thái bắt đầu |
-| Chưa có trạng thái nào. / Chưa có hành động nào. | Hãy thêm ít nhất 1 trạng thái và 1 hành động |
-| Vui lòng thiết lập ít nhất một trạng thái hoàn thành. | Trạng thái hoàn thành phải đúng 1 cái |
+| Không có hành động nào bắt đầu từ "○○". Vui lòng kết nối với trạng thái đầu tiên. | Không có mũi tên đi tiếp từ trạng thái bắt đầu |
+| Chưa có trạng thái nào. Vui lòng thêm ít nhất một trạng thái. / Chưa có hành động nào. Vui lòng thêm ít nhất một hành động. | Hãy thêm ít nhất 1 trạng thái và 1 hành động |
+| Vui lòng thiết lập ít nhất một trạng thái hoàn thành. | Chưa có trạng thái hoàn thành nào. Hãy đặt 1 trạng thái làm trạng thái hoàn thành |
+| Chỉ có thể thiết lập một trạng thái hoàn thành. | Có từ 2 trạng thái hoàn thành trở lên. Hãy giữ lại 1 và bỏ các trạng thái còn lại |
 | Không có hành động nào dẫn đến "○○". | Có trạng thái không thể đến được từ đâu cả |
 | "○○" không có hành động đi ra và cũng không phải trạng thái hoàn thành. | Có trạng thái bị cụt đường |
-| Chưa thiết lập trạng thái trước khi thực thi / trạng thái sau khi thực thi cho hành động "○○". | Chọn cả trạng thái trước và sau của hành động |
+| Chưa thiết lập trạng thái trước khi thực thi cho hành động "○○". / Chưa thiết lập trạng thái sau khi thực thi (cài đặt hành động) cho hành động "○○". | Chọn cả trạng thái trước và sau của hành động |
 | Hành động "○○" đang tham chiếu đến một trạng thái đã bị xóa. | Mũi tên đang hướng đến trạng thái không tồn tại |
 | Có dòng chưa nhập tên hành động. Không thể lưu ở trạng thái này. | Mọi hành động đều cần có tên |
 | Tên hành động của "○○" vượt quá 30 ký tự. | Tên hành động tối đa 30 ký tự |
 | Hành động "○○" có trạng thái trước và sau khi thực thi giống nhau. Không thể lưu ở trạng thái này. | Không thể đặt mũi tên quay về cùng trạng thái |
 | Chưa thiết lập người dùng có thể thực thi cho hành động "○○". Không thể lưu ở trạng thái này. | Hãy thiết lập ai được thực hiện |
-| Số người trong "Điều kiện chuyển sang trạng thái tiếp theo" của hành động "○○" phải là số từ 0 đến 10. | Hãy sửa số người |
+| Số người trong "Điều kiện chuyển sang trạng thái tiếp theo" của hành động "○○" phải là số từ 0 đến 10. Không thể lưu ở trạng thái này. | Hãy sửa số người |
 
 Về người dùng có thể thực thi của hành động, thông báo cũng hiển thị trong các trường hợp: kết hợp "Hành động đặc biệt" với "Do người thực thi hành động trước chọn"; ở hành động đầu tiên, chỉ định "Do người thực thi hành động trước chọn" hoặc thứ khác ngoài "Thiết lập trước"; ở cùng trạng thái trước khi thực thi, dùng "Do người thực thi hành động trước chọn" cùng với thiết lập khác.
 

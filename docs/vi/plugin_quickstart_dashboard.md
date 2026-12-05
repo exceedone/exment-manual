@@ -4,7 +4,7 @@ Hãy dùng khi muốn có trang riêng làm một mục của bảng điều khi
 Trang này giải thích cách làm plugin (Bảng điều khiển), lấy ví dụ là các nút chấm công giờ vào ca và tan ca.  
 
 ## Mở đầu
-Trang plugin của Exment được phát triển bằng framework PHP [Laravel](http://laravel.jp/) và thư viện màn hình quản trị [exment-admin-core](https://github.com/exceedone/exment-admin-core) (thư viện dựa trên laravel-admin / open-admin; ở v6.x trở về trước là laravel-admin).  
+Trang plugin của Exment được phát triển bằng framework PHP [Laravel](https://laravel.com/docs/12.x) và thư viện màn hình quản trị [exment-admin-core](https://github.com/exceedone/exment-admin-core) (thư viện dựa trên laravel-admin / open-admin; ở v6.x trở về trước là laravel-admin).  
 Khi phát triển trang, nên để người có kiến thức về Laravel phát triển.
 
 ## Cách tạo

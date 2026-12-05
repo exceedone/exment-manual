@@ -52,15 +52,18 @@ Có 4 quyền. Quyền ở trên làm được mọi việc của quyền ở d�
 - Khi "Check out (đang chỉnh sửa)", người khác không thể sửa hoặc xóa tệp đó. Khi xong, hãy "Check in (kết thúc chỉnh sửa)". Người có quyền Quản lý có thể "Hủy check out".
 
 ## Xem trước
-Ảnh, video, âm thanh, PDF và văn bản xem được trên màn hình. Tệp Office (docx, xlsx, pptx) hiển thị khác nhau tùy theo sự chuẩn bị của máy chủ.
+Ảnh, video, âm thanh, PDF và văn bản xem được trên màn hình. Tệp Office (docx, xlsx, pptx) xem được bằng các cách sau.
 
-| Chuẩn bị của máy chủ | Cách hiển thị tệp Office |
-| --- | --- |
-| Có LibreOffice (`EXMENT_FILE_SERVER_SOFFICE_PATH`) | Chuyển thành PDF rồi hiển thị. |
-| Có plugin chính thức "Groupware" | "Mở bằng Office" mở chỉ đọc bằng Office trên trình duyệt (ibisOffice). Nếu có cả LibreOffice thì chuyển bằng tab. |
-| Không có cả hai | Chỉ hiển thị chữ trong tệp. Để xem đúng như hình thức, hãy tải xuống. |
+### Mở bằng Office của Groupware (khuyên dùng)
+Có plugin chính thức "Groupware" thì "Mở bằng Office" mở tệp chỉ đọc bằng Office trên trình duyệt (ibisOffice). Không cần LibreOffice hay Docker, và dùng được cả trên máy chủ thuê. Về việc chuẩn bị và thiết lập máy chủ Web, vui lòng xem [Groupware](/vi/plugin_groupware).
 
-Với ibisOffice của Groupware, không cần LibreOffice hay Docker, và dùng được cả trên máy chủ thuê. Về việc chuẩn bị và thiết lập máy chủ Web, vui lòng xem [Groupware](/vi/plugin_groupware).
+Nếu không có cả Groupware lẫn LibreOffice bên dưới thì chỉ hiển thị chữ trong tệp. Để xem đúng như hình thức, hãy tải xuống.
+
+### Tùy chọn: chuyển thành PDF trên máy chủ rồi hiển thị (LibreOffice)
+Khi muốn chuyển tệp Office thành PDF trên máy chủ rồi hiển thị, hãy thiết lập một trong các cách sau (nếu có cả hai thì dùng máy chuyển đổi). Nếu có cả Groupware thì chuyển bằng tab.
+
+- **Máy chuyển đổi trong mạng nội bộ (Gotenberg và LibreOffice)**: ghi URL vào `EXMENT_FILE_SERVER_SOFFICE_URL` (ví dụ: `http://office:3000`; `docker-compose.office.yml` của docker-exment). Tệp Office có thể đi đọc URL bên ngoài, nên hãy đặt nó trong mạng không ra được bên ngoài.
+- **LibreOffice trên cùng máy chủ**: ghi vị trí của soffice vào `EXMENT_FILE_SERVER_SOFFICE_PATH`.
 
 ※Các tệp html, svg… vì lý do an toàn không hiển thị trên màn hình, chỉ tải xuống được.
 
@@ -125,7 +128,7 @@ Mỗi lần xem đều được ghi vào nhật ký thao tác.
 - **Xử lý hằng ngày**: việc tự động xóa thùng rác chạy bằng `php artisan exment:file-server-purge` (3:30 mỗi ngày). Hãy thiết lập [lịch tác vụ](/vi/additional_task_schedule).
 - **Hàng đợi (queue)**: ảnh thu nhỏ, xem trước và trích chữ chạy trên hàng đợi.
 - **Trích chữ lại**: `php artisan exment:file-server-index` trích chữ của các tệp chưa làm và tạo lại chỉ mục của Meilisearch.
-- **Phần mềm khác** (cái nào không có thì vẫn chạy được): LibreOffice (xem trước Office), pdftotext (chữ của PDF), tesseract (OCR), Meilisearch (tìm nhanh).
+- **Phần mềm khác** (cái nào không có thì vẫn chạy được): LibreOffice (chuyển tệp Office thành PDF để hiển thị; không cần khi dùng Office của Groupware), pdftotext (chữ của PDF), tesseract (OCR), Meilisearch (tìm nhanh).
 - **Chạy LibreOffice không có mạng**: tệp Office có thể đi đọc URL bên ngoài. Ghi lệnh đặt trước LibreOffice vào `EXMENT_FILE_SERVER_SOFFICE_PREFIX` thì chuyển đổi được mà không có mạng (ví dụ: `unshare -rn`, `firejail --net=none --quiet`). Hãy kiểm tra trước xem lệnh đó có dùng được trên máy chủ không.
 - **Giới hạn tải lên**: tệp lớn được gửi theo từng phần. Mỗi tệp tối đa 2 GB (`EXMENT_FILE_SERVER_MAX_FILE_SIZE`), mỗi người được để dở tối đa 20 lượt tải lên (`EXMENT_FILE_SERVER_MAX_UPLOADS`), tổng của chúng tối đa 10 GB (`EXMENT_FILE_SERVER_MAX_UPLOAD_BYTES`). Lượt tải lên đang dở cũng được tính vào dung lượng của không gian làm việc. Lượt nào 60 phút không có gì gửi đến thì không tính, và bị xóa khi người đó bắt đầu lượt tiếp theo.
 
@@ -142,6 +145,7 @@ Mỗi lần xem đều được ghi vào nhật ký thao tác.
 | `EXMENT_FILE_SERVER_SHARE_PATH` | `share` | Phần đầu của URL liên kết chia sẻ |
 | `EXMENT_FILE_SERVER_SHARE_PASSWORD_MIN` | `8` | Số ký tự ngắn nhất của mật khẩu liên kết chia sẻ |
 | `EXMENT_FILE_SERVER_SHARE_WEB_IP_FILTER` | `false` | Có áp dụng bộ lọc IP của Web cho cả liên kết chia sẻ không |
+| `EXMENT_FILE_SERVER_SOFFICE_URL` | không có | URL của máy chuyển đổi trong mạng nội bộ (Gotenberg và LibreOffice). Được dùng trước SOFFICE_PATH |
 | `EXMENT_FILE_SERVER_SOFFICE_PATH` | không có | Vị trí của LibreOffice (soffice) |
 | `EXMENT_FILE_SERVER_SOFFICE_PREFIX` | không có | Lệnh đặt trước LibreOffice (để chạy không có mạng) |
 | `EXMENT_FILE_SERVER_PDFTOTEXT_PATH` | không có | Vị trí của pdftotext |

@@ -20,6 +20,7 @@ Khi cài đặt, trên màn hình "Kiểm tra yêu cầu hệ thống" cũng hi�
 |---|---|
 | Quyền của các tệp quan trọng | `.env` và bộ nhớ đệm cấu hình có chứa các bí mật như mật khẩu cơ sở dữ liệu. Đặt để những người dùng khác của máy chủ không đọc được (640, v.v.). storage cũng không để ở dạng ai cũng đọc ghi được |
 | Chế độ gỡ lỗi (APP_DEBUG) | Ở chế độ gỡ lỗi, nội dung chi tiết của lỗi hiện trên màn hình. Ở môi trường production, hãy tắt |
+| Hiển thị lỗi PHP (display_errors) | Lỗi PHP xảy ra trước khi Exment nhận yêu cầu sẽ hiện trên màn hình kèm đường dẫn tệp. Ở môi trường production, hãy đặt Off (`display_errors = Off` trong php.ini hoặc `public/.user.ini`) |
 | Khóa ứng dụng (APP_KEY) | Khóa dùng để mã hóa và ký phiên. Cần giá trị được tạo riêng cho từng trang |
 | Môi trường (APP_ENV) | Trang production thì đặt là `production` |
 | https | Dùng https để mật khẩu và dữ liệu không bị đọc trên đường truyền. Cài chứng chỉ vào máy chủ Web và đặt `APP_URL` trong `.env` thành URL bắt đầu bằng `https://` |
@@ -27,6 +28,11 @@ Khi cài đặt, trên màn hình "Kiểm tra yêu cầu hệ thống" cũng hi�
 | Những thứ không được để lộ ra bên ngoài | Đặt để `.env`, `.git`, `storage`, `vendor` không mở được từ trình duyệt (phải là 403 hoặc 404) |
 | Mật khẩu của quản trị viên hệ thống | Không dùng mật khẩu để nguyên như lúc đầu, hoặc mật khẩu giống mã người dùng. Đổi ở "Cài đặt" của menu người dùng ở góc trên bên phải |
 | Xác thực hai yếu tố | Ngoài mật khẩu, xác nhận đăng nhập bằng mã của email hoặc ứng dụng xác thực ([Thiết lập đăng nhập](/vi/login_setting)) |
+| Nơi gửi Webhook | Không gửi Webhook thông báo đến địa chỉ thuộc mạng nội bộ của máy chủ (`EXMENT_NOTIFY_WEBHOOK_DENY_PRIVATE=true` trong `.env`). Trang cố ý gửi vào nội bộ thì để nguyên |
+| Phiên bản Exment và plugin | Cập nhật Exment và các plugin chính thức lên phiên bản mới: Exment bằng [cập nhật](/vi/update), plugin chính thức ở [Quản lý chức năng](/vi/feature) |
+| Phiên bản PHP và cơ sở dữ liệu | Dùng phiên bản vẫn còn nhận bản sửa bảo mật (PHP 8.3 trở lên, MySQL 8.0, MariaDB 10.11, SQL Server 2016 trở lên) |
+| Cookie phiên | Cookie đăng nhập không đọc được từ JavaScript, không gửi kèm yêu cầu từ trang khác, và chỉ gửi qua https khi trang dùng https |
+| Nơi đặt khóa mã hóa | Khi khóa của các cột mã hóa được đặt ở dịch vụ khóa (AWS KMS, Secrets Manager, Vault), kiểm tra hiện có đọc được từ đó không ([Nơi đặt khóa mã hóa](/data_key_provider), tiếng Anh). Từ v7.3.0 |
 
 ### Ví dụ thiết lập header bảo mật
 Thêm các dòng sau vào máy chủ Web. Thêm xong thì nạp lại máy chủ Web (.htaccess của Apache có hiệu lực ngay), rồi kiểm tra lại trên màn hình này.

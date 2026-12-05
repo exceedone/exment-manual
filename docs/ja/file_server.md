@@ -68,15 +68,18 @@
 - 「チェックアウト（編集中にする）」にすると、ほかの人はそのファイルを変更・削除できません。終わったら「チェックイン（編集を終える）」にします。管理の権限がある人は「チェックアウトを解除」できます。
 
 ## プレビュー
-画像・動画・音声・PDF・テキストは、画面で見られます。Office のファイル（docx・xlsx・pptx）は、サーバーの準備で見え方が変わります。
+画像・動画・音声・PDF・テキストは、画面で見られます。Office のファイル（docx・xlsx・pptx）は、次の方法で見られます。
 
-| サーバーの準備 | Office のファイルの見え方 |
-| --- | --- |
-| LibreOffice がある（`EXMENT_FILE_SERVER_SOFFICE_PATH`） | PDF にして表示します。 |
-| 公式プラグイン「Groupware」がある | 「Office で開く」で、ブラウザーの Office（ibisOffice）で読み取り専用で開けます。LibreOffice もあれば、タブで切り替えます。 |
-| どちらもない | ファイルの中の文字だけを表示します。見た目どおりに見るにはダウンロードしてください。 |
+### Groupware の Office で開く（おすすめ）
+公式プラグイン「Groupware」があると、「Office で開く」で、ブラウザーの Office（ibisOffice）で読み取り専用で開けます。LibreOffice も Docker も要らず、レンタルサーバーでも使えます。準備と Web サーバーの設定は [Groupware](/ja/plugin_groupware?id=web-サーバーの設定) をご覧ください。
 
-Groupware の ibisOffice なら、LibreOffice も Docker も要らず、レンタルサーバーでも使えます。準備と Web サーバーの設定は [Groupware](/ja/plugin_groupware?id=web-サーバーの設定) をご覧ください。
+Groupware も、下の LibreOffice もない場合は、ファイルの中の文字だけを表示します。見た目どおりに見るにはダウンロードしてください。
+
+### 任意：サーバーで PDF にして表示する（LibreOffice）
+Office のファイルをサーバーで PDF に変換して表示したい場合は、次のどちらかを設定します（両方ある場合は変換サーバーを使います）。Groupware もある場合は、タブで切り替えます。
+
+- **社内の変換サーバー（Gotenberg と LibreOffice）**：`EXMENT_FILE_SERVER_SOFFICE_URL` に URL を設定します（例：`http://office:3000`。docker-exment の `docker-compose.office.yml`）。Office のファイルは外の URL を読みにいくことがあるため、外に出られないネットワークに置いてください。
+- **同じサーバーの LibreOffice**：`EXMENT_FILE_SERVER_SOFFICE_PATH` に soffice の場所を設定します。
 
 ※html・svg などは、安全のため画面には出さず、ダウンロードだけです。
 
@@ -141,7 +144,7 @@ Groupware の ibisOffice なら、LibreOffice も Docker も要らず、レン�
 - **毎日の処理**：ゴミ箱の自動の削除は、`php artisan exment:file-server-purge`（毎日 3:30）で動きます。[タスクスケジュール](/ja/additional_task_schedule)を設定してください。
 - **キュー**：サムネイル・プレビュー・文字の取り出しは、キューで動きます。
 - **文字の取り出しをやり直す**：`php artisan exment:file-server-index` で、まだのファイルの文字を取り出し、Meilisearch の索引を作り直します。
-- **ほかのソフト**（どれも、なくても動きます）：LibreOffice（Office のプレビュー）・pdftotext（PDF の文字）・tesseract（OCR）・Meilisearch（速い検索）。
+- **ほかのソフト**（どれも、なくても動きます）：LibreOffice（Office のファイルを PDF にして表示。Groupware の Office で開く場合は不要）・pdftotext（PDF の文字）・tesseract（OCR）・Meilisearch（速い検索）。
 - **LibreOffice をネットワークなしで動かす**：Office のファイルは外の URL を読みにいくことがあります。`EXMENT_FILE_SERVER_SOFFICE_PREFIX` に、LibreOffice の前に付けるコマンドを書くと、ネットワークなしで変換できます（例：`unshare -rn`、`firejail --net=none --quiet`）。サーバーでそのコマンドが使えるか、先に確かめてください。
 - **アップロードの上限**：大きいファイルは分けて送ります。1 つのファイルは 2 GB まで（`EXMENT_FILE_SERVER_MAX_FILE_SIZE`）、1 人が途中にしておけるアップロードは 20 個まで（`EXMENT_FILE_SERVER_MAX_UPLOADS`）、その合計は 10 GB まで（`EXMENT_FILE_SERVER_MAX_UPLOAD_BYTES`）です。途中のアップロードもワークスペースの容量に数えます。60 分なにも届かないものは数えず、その人が次に始めるときに消します。
 
@@ -158,6 +161,7 @@ Groupware の ibisOffice なら、LibreOffice も Docker も要らず、レン�
 | `EXMENT_FILE_SERVER_SHARE_PATH` | `share` | 共有リンクの URL の最初の部分 |
 | `EXMENT_FILE_SERVER_SHARE_PASSWORD_MIN` | `8` | 共有リンクのパスワードの最短の文字数 |
 | `EXMENT_FILE_SERVER_SHARE_WEB_IP_FILTER` | `false` | 共有リンクにも Web の IP フィルターを当てるか |
+| `EXMENT_FILE_SERVER_SOFFICE_URL` | なし | 社内の変換サーバー（Gotenberg と LibreOffice）の URL。SOFFICE_PATH より先に使います |
 | `EXMENT_FILE_SERVER_SOFFICE_PATH` | なし | LibreOffice（soffice）の場所 |
 | `EXMENT_FILE_SERVER_SOFFICE_PREFIX` | なし | LibreOffice の前に付けるコマンド（ネットワークなしで動かす） |
 | `EXMENT_FILE_SERVER_PDFTOTEXT_PATH` | なし | pdftotext の場所 |
@@ -172,7 +176,7 @@ Groupware の ibisOffice なら、LibreOffice も Docker も要らず、レン�
 | メニューに「ファイル共有」が出ない | 「[機能の管理](/ja/feature)」で「ファイル共有」が「使う」か。使える役割グループに入っているか |
 | ワークスペースを作れない | `.env` の `EXMENT_FILE_SERVER_WORKSPACE_CREATE`（`admin` のときは、システム管理者だけが作れます） |
 | フォルダーが見えない人がいる | その人がワークスペースのメンバーか。フォルダーの権限の継承をやめていないか |
-| Office のファイルが見た目どおりに出ない | 上の「[プレビュー](#プレビュー)」（LibreOffice か Groupware が必要です） |
+| Office のファイルが見た目どおりに出ない | 上の「[プレビュー](#プレビュー)」（Groupware（または LibreOffice）が必要です） |
 | 大きなファイルがアップロードできない | 「[主な設定（.env）](#主な設定（-env）)」の上限と、PHP・Web サーバーの上限 |
 | 共有リンクで「リンクを開けません」と出る | 期限切れ・取り消し済み・回数の上限のどれかです。新しいリンクを作ります |
 
