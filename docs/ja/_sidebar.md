@@ -151,3 +151,4 @@
     * [Docurain(PDF出力)](/ja/plugin_quickstart_docurain)
   * [プラグインリファレンス](/ja/plugin_reference)
   * [プラグインリファレンス(CRUDページ)](/ja/plugin_reference_crud)
+  * [プラグインの秘密と APP_KEY](/ja/plugin_app_key)
