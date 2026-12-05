@@ -270,6 +270,8 @@ See [Use of the full-text search engine (Meilisearch)](/additional_meilisearch) 
 Set the IP addresses that are allowed to communicate, separately for "Web Page" and "API", as a fixed IP (example: 12.3.5.6) or in the range format (example: 123.4.5.0/24). Put several on separate lines.  
 If not set, all IP addresses are allowed.  
 See [IP filter](/additional_ip_filter) for details.
+From 7.3.0 you can also choose users, organizations and role groups exempt from the IP filter (see "Users exempt from the IP filter" in [IP filter](/additional_ip_filter)).  
+Who may use the API is chosen here too (see "Who may use the API" in [API settings](/api)).
 
 ## Password policy
 
