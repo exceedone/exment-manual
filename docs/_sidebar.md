@@ -149,5 +149,6 @@
     * [Export](/plugin_quickstart_export)
     * [Document](/plugin_quickstart_document)
     * [Docurain(PDF output)](/plugin_quickstart_docurain)
+    * [Column type](/plugin_quickstart_column)
   * [Plugin reference](/plugin_reference)
   * [Plugin reference (CRUD page)](/plugin_reference_crud)
