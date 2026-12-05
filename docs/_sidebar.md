@@ -102,6 +102,7 @@
   * [API setting](/api)
   * [API keys](/api_key)
   * [API rate limit raises](/api_rate_raise)
+  * [API for members](/api_members)
   * [MCP server (use from AI)](/mcp)
   * [Plugin](/plugin)
     * [Official plugins](/plugin_official)
