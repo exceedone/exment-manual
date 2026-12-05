@@ -21,15 +21,19 @@ This page explains the functions that Exment defines by itself.
 The base class of each model.
 
 - namespace Exceedone\Exment\Model
-- extends Exceedone\Exment\Model\ModelBase
+- extends Illuminate\Database\Eloquent\Model
 
 ### Property
 
 | Name | Type | Description |
 | ---- | ---- | ---- |
 | id | string (integer) | ID |
-| created_user | CustomValue(user) | The user instance that created the data |
-| updated_user | CustomValue(user) | The user instance that updated the data |
+| created_user_id | string (integer) | The ID of the user who created the data (the ID of the custom data "user") |
+| updated_user_id | string (integer) | The ID of the user who updated the data (the ID of the custom data "user") |
+| created_user | string | The name of the user who created the data |
+| updated_user | string | The name of the user who updated the data |
+| created_user_value | CustomValue(user) | The user instance that created the data |
+| updated_user_value | CustomValue(user) | The user instance that updated the data |
 
 
 
@@ -158,7 +162,7 @@ The class of a custom table.
 | Name | Type | Description |
 | ---- | ---- | ---- |
 | table_name | string | Table name (alphanumeric) |
-| table_view_name | string | Column display name |
+| table_view_name | string | Table display name |
 | description | string | Description |
 
 
@@ -181,17 +185,18 @@ The list of properties defined as Laravel HasMany objects.
 #### (static)getEloquent
 Gets the object of a custom table.  
 The key, $obj, can be an id, a table_name, a CustomTable, a CustomColumn or a CustomValue.  
-Custom table information already obtained within the request is kept in memory, so it does not need to be obtained again.
+Custom table information already obtained within the request is kept in memory, so calling it again does not query the database again.
 
 ##### argument
 | Name | Type | Description |
 | ---- | ---- | ---- |
 | $obj | mixed | The key value to get by (id, table_name, CustomTable, CustomColumn, CustomValue) |
+| $withs | array | The names of the relations to load with it. The default is an empty array |
 
 ##### Return value
 | Type | Description |
 | ---- | ---- |
-| CustomTable | The information of the custom table obtained |
+| CustomTable or null | The custom table obtained. null when it is not found |
 
 ##### Example of use
 
@@ -214,13 +219,13 @@ Note: the Model of custom data is based on the class CustomValue and is instanti
 ##### argument
 | Name | Type | Description |
 | ---- | ---- | ---- |
-| $id | string,int | To get the model of a specific custom data ID, that id. The default is null |
-| $withTrashed | bool | true to get a deleted model. The default is false |
+| $id | string,int,CustomValue | To get a specific custom data, its id. When omitted (null), a new empty model is returned. When a CustomValue is given, it is returned as it is. The default is null |
+| $withTrashed | bool | true to get deleted data too. The default is false |
 
 ##### Return value
 | Type | Description |
 | ---- | ---- |
-| CustomValue | The object of the custom data (of the dynamic class that extends it) |
+| CustomValue or null | The object of the custom data (of the dynamic class that extends it). null when $id is given and the data is not found |
 
 ##### Example of use
 
@@ -350,7 +355,6 @@ use Exceedone\Exment\Enums\Permission;
 ---
 
 #### hasPermissionEditData
----
 Checks whether the login user has the permission to edit the specified id of the specified table.  
 
 ##### argument
@@ -370,7 +374,7 @@ Checks whether the login user has the permission to edit the specified id of the
 use Exceedone\Exment\Model\CustomTable;
 use Exceedone\Exment\Enums\Permission;
 
-// Check whether the login user has the view permission for the data with id 5 of the "sale" table
+// Check whether the login user has the edit permission for the data with id 5 of the "sale" table
 \Log::debug(CustomTable::getEloquent('sale')->hasPermissionEditData(5));
 
 ~~~
@@ -414,7 +418,7 @@ The list of properties defined as Laravel belongsTo objects.
 
 #### (static)getEloquent
 Gets a custom column object.  
-The key, $obj, can be an id, a column_name or a CustomColumn.  
+The key, $column_obj, can be an id, a column_name or a CustomColumn.  
 Custom column information already obtained within the request is kept in memory, so it does not need to be obtained again.
 
 ##### argument
@@ -448,7 +452,7 @@ $column = CustomColumn::getEloquent('body', 'information');
 
 
 #### getIndexColumnName
-When the search index is enabled for the column, gets the INDEX name of the database.
+For a column with the search index enabled, gets the name of its index column (a virtual column) in the database. Use this column in a query to search with the index.
 
 ##### argument
 | Name | Type | Description |
@@ -458,7 +462,7 @@ When the search index is enabled for the column, gets the INDEX name of the data
 ##### Return value
 | Type | Description |
 | ---- | ---- |
-| string | The index name. |
+| string | The name of the virtual column ("column_" + the suuid of the column) |
 
 ##### Example of use
 
@@ -541,7 +545,7 @@ For example, when the custom column type is "Select (From Table)" and $valueType
 ##### argument
 | Name | Type | Description |
 | ---- | ---- | ---- |
-| $column | CustomColumn,string,int | One of a CustomColumn instance, a column_name and an id |
+| $column | CustomColumn,string,int | One of a CustomColumn instance, a column_name and an id. With column_names separated by commas (e.g. 'client,client_name'), the value is read through the record selected in a "select from another table" column |
 | $valueType | bool or \Exceedone\Exment\Enums\ValueType | Returned as follows. <br />- No argument, false or ValueType::VALUE: returned as value  <br /> - true or ValueType::TEXT: returned as text <br />- ValueType::HTML: returned as html <br />- ValueType::PURE_VALUE: returned as pureValue <br /><br />Note: for what pureValue, value, text and html are, see [here](/column_reference). |
 | $options | array | Options of how to get the value |
 
@@ -571,19 +575,21 @@ $priority = $value->getValue('priority', ValueType::TEXT); // Normal
 Assigns a value, with the specified custom column as the key.  
 Note: in Exment, the values entered in custom data are saved in the "value" column of the database as the json type.  
 In a CustomValue instance, that value property is cast to an associative array.  
-This function assigns a value to the value column under the specified key.
+This function assigns a value to the value column under the specified key.  
+Note: a custom column name that the table does not have is ignored.  
+Note: the value is not validated. To validate it before assigning it, use [setValueStrictly](#setvaluestrictly).
 
 ##### argument
 | Name | Type | Description |
 | ---- | ---- | ---- |
-| $key | string | The custom column name |
-| $val | mixed | The value to assign |
+| $key | string,array | The custom column name. With an array of "custom column name => value", the values are assigned together |
+| $val | mixed | The value to assign (when $key is a string). The default is null |
 | $forgetIfNull | bool | Whether to remove the key from the associative array when $val is null. The default is false |
 
 ##### Return value
 | Type | Description |
 | ---- | ---- |
-| CustomValue | The CustomValue instance (magic method) |
+| CustomValue | The CustomValue instance itself (can be used for method chaining) |
 
 
 ##### Example of use
@@ -619,7 +625,7 @@ When a validation error occurs, \Illuminate\Validation\ValidationException is th
 ##### Return value
 | Type | Description |
 | ---- | ---- |
-| CustomValue | The CustomValue instance (magic method) |
+| CustomValue | The CustomValue instance itself (can be used for method chaining) |
 
 
 ##### Example of use
@@ -651,9 +657,12 @@ catch(ValidationException $ex){
 
 #### getLabel
 Gets the label string of the custom data.  
+Note: the label is kept in the instance once it is made, and the same value is returned from the second call on.
 
 ##### argument
-None
+| Name | Type | Description |
+| ---- | ---- | ---- |
+| $label_columns | string,null | The format of the label, as a string with [parameters](/params) (e.g. '${value:code} ${value:name}'). When omitted (null), the [heading display column](/table?id=heading-display-column-setting) setting of the table is used. The default is null |
 
 ##### Return value
 | Type | Description |
@@ -732,6 +741,11 @@ Sends an email notification.
 | $params['cc'] | string | Email CC. Separate several with commas |
 | $params['bcc'] | string | Email BCC. Separate several with commas |
 
+##### Return value
+| Type | Description |
+| ---- | ---- |
+| Exceedone\Exment\Notifications\SenderBase | The sender object used to send it |
+
 
 ##### Example of use
 
@@ -797,6 +811,11 @@ Shows a header notification at the top right of the page.
 | $params['mail_template'] | MailTemplate or string or id | The notification template information |
 | $params['subject'] | string | Subject |
 | $params['body'] | string | Body |
+
+##### Return value
+| Type | Description |
+| ---- | ---- |
+| Exceedone\Exment\Notifications\SenderBase | The sender object used to send it |
 
 
 ##### Example of use
@@ -868,6 +887,13 @@ Sends a notification to Slack.
 | $params['subject'] | string | Subject |
 | $params['body'] | string | Body |
 
+##### Return value
+| Type | Description |
+| ---- | ---- |
+| Exceedone\Exment\Notifications\SenderBase | The sender object used to send it |
+
+Note: for safety, a webhook to the Exment server itself or to an internal network address (such as a private IP) is not sent, and a warning is written to the log. To send to such a host, add the host name to EXMENT_NOTIFY_WEBHOOK_ALLOW_HOSTS in .env.
+
 
 ##### Example of use
 
@@ -936,6 +962,13 @@ Sends a notification to Microsoft Teams.
 | $params['subject'] | string | Subject |
 | $params['body'] | string | Body |
 
+##### Return value
+| Type | Description |
+| ---- | ---- |
+| Exceedone\Exment\Notifications\SenderBase | The sender object used to send it |
+
+Note: for safety, a webhook to the Exment server itself or to an internal network address (such as a private IP) is not sent, and a warning is written to the log. To send to such a host, add the host name to EXMENT_NOTIFY_WEBHOOK_ALLOW_HOSTS in .env.
+
 
 ##### Example of use
 
@@ -994,7 +1027,7 @@ The class that manages the various files uploaded to Exment (files of file colum
 | Name | Type | Description |
 | ---- | ---- | ---- |
 | uuid | string | A unique string that manages the file. Original file names can be duplicated, so Exment gives a uuid to every file. |
-| file_type | integer | The type of the file (1: custom column, 2: attachment, 3: avatar, 4: system, 5: form image, 6: public form) |
+| file_type | string | The type of the file (1: custom column, 2: attachment, 3: avatar, 4: system, 5: form image, 6: public form, 8: the logo and the seal of the issuer of documents). The values are the constants of \Exceedone\Exment\Enums\FileType. 7 and 50 to 99 are reserved for Exment SaaS and plugins |
 | local_dirname | string | The name of the directory where the file is saved |
 | local_filename | string | The saved file name (usually uuid + extension) |
 | filename | string | The original file name at the time of the upload |
@@ -1015,13 +1048,13 @@ Returns the URL for accessing the file.
 ##### argument
 | Name | Type | Description |
 | ---- | ---- | ---- |
-| $path | string | The relative path of the file |
+| $path | string | The relative path of the file, or its uuid |
 | $options | array | An associative array that specifies how to get it. <br />asApi : true to get the URL of the API. The default is false  |
 
 ##### Return value
 | Type | Description |
 | ---- | ---- |
-| string | The URL of the file |
+| string or null | The URL of the file. null when the file is not found |
 
 ##### Example of use
 
@@ -1045,11 +1078,11 @@ Saves the file contents to the storage and adds the data to the file management 
 ##### argument
 | Name | Type | Description |
 | ---- | ---- | ---- |
-| $file_type | integer | The type of the file (see the properties for details) |
-| $content | mixed | The file contents. You can specify an UploadedFile, a String (the string to write to the file), etc. |
+| $file_type | string,null | The type of the file (a FileType constant; see the properties for details) |
+| $content | mixed | The file contents. You can specify an UploadedFile, a string (the contents to write to the file), etc. |
 | $dirname | string | The name of the directory to save the file in |
-| $filename | string | The original file name |
-| $options | array | An associative array that specifies the options for saving.  |
+| $name | string | The file name shown on the screen and used for downloads (saved as filename) |
+| $options | array | An associative array that specifies the options for saving.<br />override : true to overwrite the file with the same file name in the same directory, if there is one. The default is false (always saved as a new file)<br />options : the value saved in the options column of the file management table |
 
 ##### Return value
 | Type | Description |
@@ -1062,20 +1095,20 @@ Note: see saveCustomValue and saveDocumentModel.
 ---
 
 #### saveCustomValue
-Adds the information of a CustomValue to the data of the file management table.
+Adds the information of a CustomValue to the data of the file management table, and saves it.  
+Note: when $custom_column is given, the old files tied to the same column of the same data are deleted (replaced). To keep the old files, use saveCustomValueAndColumn($custom_value_id, $custom_column, $custom_table, false).
 
 ##### argument
 | Name | Type | Description |
 | ---- | ---- | ---- |
-| $custom_value_id | integer | The ID of the CustomValue |
-| $custom_column | mixed | When the file type is custom column: the CustomColumn instance / the ID of the target data / the column name (alphanumeric) |
-| $custom_table | mixed | The CustomTable instance |
-| $replace | bool | true to replace all the files tied to the specified column. The default is false |
+| $custom_value_id | string,int | The ID of the CustomValue |
+| $custom_column | CustomColumn,string,int,null | When the file type is custom column: the CustomColumn instance / the ID of the custom column / the column name (alphanumeric). The default is null |
+| $custom_table | CustomTable | The CustomTable instance. The default is null |
 
 ##### Return value
 | Type | Description |
 | ---- | ---- |
-| File | The instance of the file management table |
+| File | The instance of the file management table itself |
 
 ##### Example of use
 
@@ -1104,7 +1137,7 @@ $custom_value->save();
 
 
 #### saveDocumentModel
-Creates the document information from the data of the file management table.
+Creates the document (attachment) information from the data of the file management table. Call it after the file is saved.
 
 ##### argument
 | Name | Type | Description |
@@ -1115,7 +1148,7 @@ Creates the document information from the data of the file management table.
 ##### Return value
 | Type | Description |
 | ---- | ---- |
-| File | The instance of the data added to the document table |
+| CustomValue(document) | The instance of the data (custom data) added to the document table |
 
 ##### Example of use
 

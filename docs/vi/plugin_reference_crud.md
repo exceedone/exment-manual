@@ -27,7 +27,8 @@ Lớp trừu tượng của plugin (trang CRUD). Khi phát triển plugin trang 
 | ---- | ---- | ---- |
 | title | string | Tiêu đề hiển thị ở các trang |
 | description | string | Mô tả hiển thị ở các trang |
-| icon | string | Biểu tượng hiển thị ở các trang |
+| icon | string | Biểu tượng hiển thị ở các trang. Khi viết `icon` trong config.json, giá trị đó được ưu tiên |
+| gridClass, showClass, createClass, editClass, deleteClass | string | Tên các lớp tạo màn hình danh sách, chi tiết, tạo mới, chỉnh sửa và xóa. Khi muốn thay đổi nhiều màn hình, đổi sang lớp kế thừa `PluginCrud\CrudGrid`, v.v. |
 
 
 ### Danh sách hàm
@@ -163,8 +164,8 @@ Mỗi phần tử của danh sách phải là mảng kết hợp, và các khóa
 | Tên | Kiểu | Mô tả |
 | ---- | ---- | ---- |
 | $options | array | Các tùy chọn dùng khi hiển thị màn hình danh sách |
-| $options['per_page'] | int | Số dữ liệu hiển thị trên 1 trang |
-| $options['page'] | int | Số trang |
+| $options['per_page'] | int | Số dữ liệu hiển thị trên 1 trang. Không có khi chưa chọn trên màn hình |
+| $options['page'] | int | Số trang. Mặc định là 1 |
 | $options['query'] | string | Chuỗi tìm kiếm khi thực hiện tìm kiếm |
 
 
@@ -293,7 +294,7 @@ Mỗi phần tử của danh sách phải là mảng kết hợp, và các khóa
 
 
 #### getChunkCount
-Trả về số dữ liệu lấy trong một lần khi lấy danh sách dữ liệu theo dạng phân trang.  
+Khi xuất toàn bộ dữ liệu, trả về số dữ liệu lấy trong mỗi lần gọi getPaginate (được truyền vào `$options['per_page']`).  
 
 ##### Tham số
 Không có
@@ -371,12 +372,12 @@ Các phần tử của dữ liệu phải là mảng kết hợp, và các khóa
 
 #### ★postCreate
 Tạo mới dữ liệu.  
-Hãy trả về giá trị khóa của dữ liệu đã tạo.  
+Hãy trả về giá trị khóa của dữ liệu đã tạo. Sau khi lưu, màn hình chi tiết của dữ liệu đó được mở.  
 
 ##### Tham số
 | Tên | Kiểu | Mô tả |
 | ---- | ---- | ---- |
-| $posts | array | Dữ liệu người dùng đã nhập. Mảng kết hợp. |
+| $posts | array | Dữ liệu người dùng đã nhập. Mảng kết hợp. Chỉ gồm các mục có "create" trong getFieldDefinitions (không gồm mục "primary"). Các mục thêm trong setForm cũng hãy định nghĩa trong getFieldDefinitions. |
 | $options | array | Hiện chưa dùng. Tham số dành sẵn. |
 
 
@@ -427,13 +428,13 @@ Hãy trả về giá trị khóa của dữ liệu đã tạo.
 
 #### ★putEdit
 Chỉnh sửa dữ liệu.  
-Hãy trả về giá trị khóa của dữ liệu đã chỉnh sửa.  
+Hãy trả về giá trị khóa của dữ liệu đã chỉnh sửa. Sau khi lưu, màn hình chi tiết của dữ liệu đó được mở.  
 
 ##### Tham số
 | Tên | Kiểu | Mô tả |
 | ---- | ---- | ---- |
 | $id | string | Giá trị khóa của dữ liệu cần chỉnh sửa |
-| $posts | array | Dữ liệu người dùng đã nhập. Mảng kết hợp. |
+| $posts | array | Dữ liệu người dùng đã nhập. Mảng kết hợp. Chỉ gồm các mục có "edit" trong getFieldDefinitions (không gồm mục "primary"). |
 | $options | array | Hiện chưa dùng. Tham số dành sẵn. |
 
 
@@ -484,6 +485,7 @@ Hãy trả về giá trị khóa của dữ liệu đã chỉnh sửa.
 
 #### ★delete
 Xóa dữ liệu.  
+Hàm này được gọi cho từng mục từ hàm deletes (kể cả khi xóa nhiều dữ liệu cùng lúc ở màn hình danh sách). Giá trị trả về không được dùng.  
 
 ##### Tham số
 | Tên | Kiểu | Mô tả |
@@ -529,7 +531,8 @@ Không có
 
 #### enableCreate
 Xác định có tạo mới được hay không và trả về kiểu boolean.  
-Nếu dịch vụ liên kết không hỗ trợ tạo mới, hoặc không cho một số người dùng tạo mới, hãy trả về false.
+Nếu dịch vụ liên kết không hỗ trợ tạo mới, hoặc không cho một số người dùng tạo mới, hãy trả về false.  
+※ Hàm này chỉ ẩn nút và liên kết. Mở trực tiếp URL thì không bị chặn, nên khi cần, hãy kiểm tra cả trong postCreate, putEdit và delete.  
 
 ##### Tham số
 | Tên | Kiểu | Mô tả |
@@ -547,7 +550,8 @@ Nếu dịch vụ liên kết không hỗ trợ tạo mới, hoặc không cho m
 
 #### enableEditAll
 Xác định có chỉnh sửa được hay không và trả về kiểu boolean.  
-Nếu dịch vụ liên kết không hỗ trợ chỉnh sửa, hoặc không cho một số người dùng chỉnh sửa, hãy trả về false.
+Nếu dịch vụ liên kết không hỗ trợ chỉnh sửa, hoặc không cho một số người dùng chỉnh sửa, hãy trả về false.  
+※ Hàm này chỉ ẩn nút và liên kết. Mở trực tiếp URL thì không bị chặn, nên khi cần, hãy kiểm tra cả trong postCreate, putEdit và delete.  
 
 ##### Tham số
 | Tên | Kiểu | Mô tả |
@@ -565,12 +569,13 @@ Nếu dịch vụ liên kết không hỗ trợ chỉnh sửa, hoặc không cho
 
 #### enableEdit
 Xác định có chỉnh sửa được dữ liệu đã chỉ định hay không và trả về kiểu boolean.  
-Nếu dịch vụ liên kết không hỗ trợ chỉnh sửa, hoặc không cho một số người dùng chỉnh sửa, hãy trả về false.
+Nếu dịch vụ liên kết không hỗ trợ chỉnh sửa, hoặc không cho một số người dùng chỉnh sửa, hãy trả về false.  
+※ Hàm này chỉ ẩn nút và liên kết. Mở trực tiếp URL thì không bị chặn, nên khi cần, hãy kiểm tra cả trong postCreate, putEdit và delete.  
 
 ##### Tham số
 | Tên | Kiểu | Mô tả |
 | ---- | ---- | ---- |
-| $value | mixed | Giá trị tương ứng với ID. |
+| $value | mixed | Ở màn hình danh sách là dữ liệu của hàng đó. Ở màn hình chi tiết và chỉnh sửa là giá trị khóa. |
 | $options | array | Hiện chưa dùng. Tham số dành sẵn. |
 
 
@@ -585,7 +590,8 @@ Nếu dịch vụ liên kết không hỗ trợ chỉnh sửa, hoặc không cho
 
 #### enableDeleteAll
 Xác định có xóa dữ liệu được hay không và trả về kiểu boolean.  
-Nếu dịch vụ liên kết không hỗ trợ xóa, hoặc không cho một số người dùng xóa, hãy trả về false.
+Nếu dịch vụ liên kết không hỗ trợ xóa, hoặc không cho một số người dùng xóa, hãy trả về false.  
+※ Hàm này chỉ ẩn nút và liên kết. Mở trực tiếp URL thì không bị chặn, nên khi cần, hãy kiểm tra cả trong postCreate, putEdit và delete.  
 
 ##### Tham số
 | Tên | Kiểu | Mô tả |
@@ -602,12 +608,13 @@ Nếu dịch vụ liên kết không hỗ trợ xóa, hoặc không cho một s�
 
 #### enableDelete
 Xác định có xóa được dữ liệu đã chỉ định hay không và trả về kiểu boolean.  
-Nếu dịch vụ liên kết không hỗ trợ xóa, hoặc không cho một số người dùng xóa, hãy trả về false.
+Nếu dịch vụ liên kết không hỗ trợ xóa, hoặc không cho một số người dùng xóa, hãy trả về false.  
+※ Hàm này chỉ ẩn nút và liên kết. Mở trực tiếp URL thì không bị chặn, nên khi cần, hãy kiểm tra cả trong postCreate, putEdit và delete.  
 
 ##### Tham số
 | Tên | Kiểu | Mô tả |
 | ---- | ---- | ---- |
-| $value | mixed | Giá trị tương ứng với ID. |
+| $value | mixed | Ở màn hình danh sách là dữ liệu của hàng đó. Ở màn hình chi tiết và chỉnh sửa là giá trị khóa. |
 | $options | array | Hiện chưa dùng. Tham số dành sẵn. |
 
 
@@ -835,7 +842,8 @@ Viết hàm này khi muốn tự tạo biểu mẫu nhập dữ liệu trên mà
 
 
 #### validate
-Hàm dùng khi muốn định nghĩa kiểm tra hợp lệ trước khi lưu dữ liệu trên màn hình CREATE (tạo mới dữ liệu) hoặc màn hình EDIT (chỉnh sửa dữ liệu).
+Hàm dùng khi muốn định nghĩa kiểm tra hợp lệ trước khi lưu dữ liệu trên màn hình CREATE (tạo mới dữ liệu) hoặc màn hình EDIT (chỉnh sửa dữ liệu).  
+Khi không định nghĩa, các quy tắc (`rules`) đặt cho các mục của biểu mẫu trong setForm sẽ được kiểm tra. Khi có lỗi, màn hình nhập được hiển thị lại.
 
 ##### Tham số
 
@@ -844,13 +852,13 @@ Hàm dùng khi muốn định nghĩa kiểm tra hợp lệ trước khi lưu d�
 | $form | \ExmentAdminCore\Admin\Widgets\Form | Biểu mẫu nhập |
 | $values | array | Giá trị người dùng đã nhập |
 | $isCreate | bool | true nếu là tạo mới |
-| $id | string | Giá trị khóa |
+| $id | string | Giá trị khóa. null khi tạo mới |
 
 
 ##### Giá trị trả về
 | Kiểu | Mô tả |
 | ---- | ---- |
-| Một trong các kiểu sau<br/>array<br/>\Illuminate\Support\MessageBag<br/>\Exceedone\Exment\Validator\ExmentCustomValidator | Kết quả kiểm tra hợp lệ |
+| Một trong các kiểu sau<br/>array<br/>\Illuminate\Support\MessageBag<br/>\Exceedone\Exment\Validator\ExmentCustomValidator | Kết quả kiểm tra hợp lệ. Là lỗi khi mảng có từ 1 mục trở lên, khi any() của MessageBag là true, hoặc khi fails() của ExmentCustomValidator là true |
 
 
 ##### Ví dụ
@@ -940,3 +948,38 @@ Hàm dùng khi muốn định nghĩa kiểm tra hợp lệ trước khi lưu d�
 
 ---
 
+## Các hàm khác
+Các hàm định nghĩa khi cần, và các hàm có thể dùng trong plugin.
+
+##### Các hàm định nghĩa để thay đổi cách hoạt động
+
+| Hàm | Mô tả |
+| ---- | ---- |
+| enableShow($value): bool | Có hiển thị liên kết đến màn hình chi tiết hay không. Giá trị mặc định: true. $value giống như ở enableEdit |
+| enableAccessCrud(array $options = []): bool | Có dùng được toàn bộ trang CRUD hay không. Khi là false, mọi màn hình đều hiển thị lỗi (nội dung của getCannotAccessTitle và getCannotAccessMessage). Giá trị mặc định: true |
+| getCannotAccessTitle(array $options = []): ?string<br>getCannotAccessMessage(array $options = []): ?string | Tiêu đề và nội dung hiển thị khi enableAccessCrud là false |
+| enableOAuthLogoutButton(array $options = []): bool | Có hiển thị nút đăng xuất khi loại xác thực là oauth hay không. Giá trị mặc định: true |
+| getAllEndpoints(): ?Collection | Khi một plugin dùng nhiều endpoint (`plugins/(uri)/(endpoint)`), trả về danh sách các endpoint đó. Giá trị mặc định: null (không có endpoint) |
+| deletes(array $ids, array $options = []) | Được gọi khi xóa dữ liệu. Mặc định gọi delete cho từng mục |
+| callbackGrid(Grid $grid) | Được gọi sau khi tạo grid của danh sách |
+| callbackGridAction($actions) | Được gọi khi tạo các thao tác (chi tiết, chỉnh sửa, xóa) của mỗi hàng trong danh sách |
+| callbackShow($id, WidgetForm $form, Box $box) | Được gọi sau khi tạo màn hình chi tiết |
+| callbackCreate(WidgetForm $form, Box $box)<br>callbackEdit($id, WidgetForm $form, Box $box) | Được gọi sau khi tạo màn hình tạo mới hoặc màn hình chỉnh sửa |
+| setGridColumnDifinition(Grid $grid, string $key, string $label) | Thêm một cột của danh sách. Mặc định là `$grid->column($key, $label)` |
+| setShowColumnDifinition(WidgetForm $form, string $key, string $label) | Thêm một mục của màn hình chi tiết. Mặc định là `$form->display($key, $label)` |
+| setCreateColumnDifinition(WidgetForm $form, string $key, string $label)<br>setEditColumnDifinition(WidgetForm $form, string $key, string $label) | Khi không định nghĩa setForm, thêm một mục của màn hình tạo mới hoặc chỉnh sửa. Mặc định là `$form->text($key, $label)` |
+| setFormPrimaryDifinition(WidgetForm $form, string $key, string $label) | Thêm mục "primary" của màn hình tạo mới hoặc chỉnh sửa. Mặc định là `$form->display($key, $label)` |
+
+##### Các hàm dùng trong plugin
+
+| Hàm | Mô tả |
+| ---- | ---- |
+| getAuthKey(): ?string | Khi loại xác thực là key, trả về khóa truy cập đã nhập ở màn hình cài đặt plugin |
+| getAuthIdPassword(): array | Khi loại xác thực là id_password, trả về ID và mật khẩu đã nhập ở màn hình cài đặt plugin dưới dạng `['id' => ..., 'password' => ...]` |
+| getOauthAccessToken(): ?string | Khi loại xác thực là oauth, trả về access token của người dùng đã đăng nhập |
+| getFullUrl(...$endpoint): string | Trả về URL của trang CRUD này (gồm endpoint hiện tại) nối với các tham số |
+| getRootFullUrl(...$endpoint): string | Trả về URL của plugin (không gồm endpoint) nối với các tham số |
+| getEndpoint() | Trả về endpoint hiện tại |
+| getPrimaryKey(): string | Trả về khóa của mục có "primary" trong getFieldDefinitions |
+
+---
