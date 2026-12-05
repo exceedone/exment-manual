@@ -83,6 +83,7 @@
  
 * 【9. Other standard functions】
   * [File sharing](/file_server)
+  * [File sharing in WebDAV](/file_server_webdav)
   * [Template](/template)
   * [Document layouts](/document_layout)
     * [Issuers](/document_issuer)

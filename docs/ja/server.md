@@ -121,6 +121,7 @@ GRANT ALL PRIVILEGES ON exment_database.* TO 'exment_user'@'localhost';
     - MariaDB 10.11以上
     - SQL Server 13.0.0以上
 - PHP の gd 拡張（FreeType 付き。`imagettftext` が使えること）：二次元バーコードのラベルの PDF に使います。ないと、ラベルの PDF を作るときにエラーになります。確かめ方と入れ方は[二次元バーコード設定](/ja/2d_barcode)をご覧ください。
+- PHP の dom・xmlreader・xmlwriter・simplexml・iconv・curl・mbstring 拡張：[ファイル共有を WebDAV で開く](/ja/file_server_webdav)（v7.3.2 以降）で使います。どれも、Excel の読み書きや PDF のために、前から Exment に必要な拡張です（新しく入れるものはありません）。
 
 ### 動作確認ブラウザ
 - Google Chrome
