@@ -1,6 +1,6 @@
 # プラグイン(インポート)
 カスタムデータへのインポート処理を、独自に実装するプラグインです。
-既存システムで出力したファイルなどをExmentに取り込む場合に、おすすめです。
+既存システムで出力したファイルなどをExmentに取り込む場合におすすめです。
 
 ![インポート実装例](img/plugin/plugin_import2.png)   
 
@@ -9,7 +9,7 @@
 「見積書（Excel）を契約テーブルと契約明細テーブルにインポートする」プラグインを例に、作成手順を説明します。
 
 - 見積書のヘッダ部分には契約テーブルの情報、明細部分には契約明細テーブルの情報が書かれているものとします。
-- 前提として、PHP、フレームワーク[Laravel](http://laravel.jp/)、PHPでExcelを操作するためのライブラリ[PhpSpreadsheet](https://github.com/PHPOffice/PhpSpreadsheet)の知識が必要です。
+- 前提として、PHP、フレームワーク[Laravel](https://readouble.com/laravel/12.x/ja/)、PHPでExcelを操作するためのライブラリ[PhpSpreadsheet](https://github.com/PHPOffice/PhpSpreadsheet)の知識が必要です。
 
 ### config.json作成
 - 以下のconfig.jsonファイルを作成します。  
@@ -30,8 +30,8 @@
 ~~~
 
 - plugin_name : プラグイン名です。半角英数で記入してください。
-- uuid : プラグインを見分けるための文字列です。32文字とハイフンで、合計36文字です。ほかのプラグインと同じ値にならないようにします。  
-次のURLなどで作れます。  
+- uuid : プラグインを識別するための文字列です。32文字とハイフンを合わせた、合計36文字です。ほかのプラグインと重複しない値を指定してください。  
+次のURLなどで生成できます。  
 https://www.famkruithof.net/uuid/uuidgen
 - plugin_type : importと記入してください。  
 - target_tables : インポート対象のテーブル名を記入してください。  
@@ -129,13 +129,13 @@ class Plugin extends PluginImportBase{
 
 
 ### インポートの実行方法
-1. プラグイン管理画面で登録したtarget_tablesの画面で、インポートダイアログを開きます。インポートプラグインの選択欄が表示されます。
-2. 登録したプラグインを選択して、送信ボタンを押します。Plugin.phpのexecute関数の内容で、インポート処理が実行されます。
+1. プラグイン管理画面で設定した対象テーブル（target_tables）の画面で、インポートダイアログを開きます。インポートプラグインの選択欄が表示されます。
+2. 登録したプラグインを選択して、「送信」ボタンをクリックします。Plugin.phpのexecute関数の内容で、インポート処理が実行されます。
 ![インポートダイアログ](img/plugin/plugin_import1.png)  
 
 
 ### サンプルプラグイン
-※このサンプルプラグインを使うには、テンプレート設定で、「製品販売会社用テンプレート」を追加してください。
+※このサンプルプラグインを使用するには、テンプレート設定で「製品販売会社用テンプレート」を追加してください。
 [契約データのインポートプラグイン](https://github.com/exment-git/plugin-sample/tree/main/import/PluginImportContract)  
 [契約データの取込ファイル](https://exment.net/downloads/sample/plugin/PluginImportContract/contract_sample.xlsx)  
 

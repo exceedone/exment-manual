@@ -100,7 +100,7 @@ The information of the tables, forms, views, dashboards and so on defined in the
 
 | What it adds | Contents |
 |---|---|
-| Tables | Approval request (ringi), Expense claim (lines: date, account, paid to, amount, receipt), Business trip request, Payment request, Leave request |
+| Tables | Approval request (ringi), Expense claim (lines: date, account, paid to, amount, receipt; from v7.3.0 also a **total** of the lines), Business trip request, Payment request, Leave request |
 | Workflow "Requests and approvals (standard)" | Shared by the five requests. "下書き" (Draft) → [申請] (Apply) → "申請中" (Applying) → [承認] (Approve) → "承認済み" (Approved; it can no longer be edited) / [差し戻し] (Send back; comment required) → "差し戻し" (Sent back) → [再申請] (Apply again) → "申請中" (Applying) |
 | Role groups | Applicants (make and edit their own requests), Approvers (see all requests) |
 | Menu | Requests & approvals ▸ Pending tasks, Approval request (ringi), Expense claim, Business trip request, Payment request, Leave request |
@@ -116,6 +116,44 @@ The information of the tables, forms, views, dashboards and so on defined in the
 
 Note: the approver is chosen at the time of the request. It is not decided by role group (the permissions of a workflow are decided by user, organization, created user or column). To have fixed people approve, change who executes the "承認" (Approve) and "差し戻し" (Send back) actions in "[Workflow](/workflow_setting)".  
 Note: the tables, forms and workflow can be changed in the same way as ordinary custom tables and workflows.
+
+### Bundled template: Sales pack
+(From v7.3.0.) Customers, deals, quotes and contracts. Import "Sales pack" from "Install template".
+
+| What it adds | Contents |
+|---|---|
+| Tables | Customers (lines: contacts), deals (stage: lead → proposal → quote → won / lost, expected amount, expected close date, probability), quotes (lines: item, quantity, unit, unit price, amount), contracts (start, end, auto renewal, amount, document) |
+| Calculation | The **amount** of a quote line is quantity × unit price; the **total** of a quote adds up its lines (filled in as you type) |
+| Role group | Sales (see, make and edit everything) |
+| Menu | Sales & customers ▸ Customers, Deals, Quotes, Contracts (shown only to Sales and system administrators) |
+
+Note: from v7.3.2 the sales pack also has activities, items, orders, delivery notes, invoices, receipts and scheduled invoices (orders, delivery notes, invoices and scheduled invoices with lines).
+
+After importing, put the sales staff in **Sales** in "Role Group".
+
+### Bundled template: Asset pack
+(From v7.3.0.) A register of assets and equipment, requests to buy, move or dispose of them, stocktaking and lending.
+
+| What it adds | Contents |
+|---|---|
+| Tables | Assets (asset no., category, location, managing department, user, purchase date and price, status, photo), asset requests (purchase / transfer / disposal), stocktaking (lines: asset, result found / missing / damaged), lending (lent on, due, returned on) |
+| 2D barcodes | The asset table uses 2D barcodes (QR). Make them with [二次元バーコード新規作成] on the list and stick them on the assets; scanning one opens its asset ([2D barcode](/2d_barcode)) |
+| Workflow "資産の申請（標準）" | Asset requests only. The same flow as the Request pack; the approver is chosen when submitting |
+| Role groups | Asset managers (see, make and edit everything), Asset users (see assets and lending, make asset requests) |
+| Menu | Assets ▸ Assets, Asset requests, Stocktaking, Lending (shown only to the two role groups and system administrators) |
+
+※An approved request does not change the status of the asset by itself; an asset manager updates it.
+
+### Bundled template: HR pack
+(From v7.3.0.) A staff list and the procedures for joining, leaving and transfers.
+
+| What it adds | Contents |
+|---|---|
+| Tables | Staff (staff no., user, department, position, employment type, joined on, extension, work location, status active / on leave / left), joining & leaving (type, person, date, status to do / in progress / done; lines: task, assignee, due, done) |
+| Role groups | HR & general affairs (see, make and edit everything), Staff (see the staff list) |
+| Menu | HR & general affairs ▸ Staff, Joining & leaving (shown only to the two role groups and system administrators) |
+
+The staff list is a table of its own linked by a "User" column; no column is added to the login users. For someone without a user yet (before joining), write the name in "Person".
 
 <h3 id="import-excel"><a href="#import-excel" data-id="import-excel" class="anchor"><span>Import - Excel template</span></a></h3>
 

@@ -516,19 +516,17 @@ string type in the format "2021-04-21 12:24:00"
 
 #### getValue - When getting data
 
-- ##### pureValue
-Date and time in "yyyy-MM-dd HH:mm:ss" format.  Example: 2020-05-01 21:31:00
-
-- ##### value
-Carbon object
+- ##### pureValue,value
+A date and time string in "yyyy-MM-dd HH:mm:ss" format.  Example: 2020-05-01 21:31:00
 
 - ##### text,html
-Date and time in "yyyy-MM-dd HH:mm:ss" format.  However, if a format is specified, the value is returned in that format.
+Date and time in "yyyy-MM-dd HH:mm:ss" format. If a format is specified, the value is returned in that format.  
+From v7.3.0, the value is converted to the time zone of the user who sees the data (the database keeps the time zone of the site).
 
 
 #### setValueStrictly - When setting a value
 Set as a date and time string or a Carbon object  
-Note: We recommend setting date and time strings in "yyyy-MM-dd HH:ii:ss" format. The value is converted automatically with a Carbon object, and other formats have not currently been tested.
+Note: We recommend setting date and time strings in "yyyy-MM-dd HH:mm:ss" format. The value is converted automatically with a Carbon object, and other formats have not currently been tested.
 
 ``` php
 // OK(1)
@@ -539,7 +537,7 @@ $value->setValueStrictly(['datetime' => \Carbon\Carbon::now()]);
 
 #### API - When setting a value
 Set as a date and time string  
-Note: We recommend setting date and time strings in "yyyy-MM-dd HH:ii:ss" format. The value is converted automatically with a Carbon object, and other formats have not currently been tested.
+Note: We recommend setting date and time strings in "yyyy-MM-dd HH:mm:ss" format. The value is converted automatically with a Carbon object, and other formats have not currently been tested.
 
 ``` json
 // OK
@@ -721,7 +719,7 @@ Note: When multiple selection is allowed, set the value as an array
 // OK
 {
   "value":{
-    "select_table2": ["3", "4", "6"]
+    "select_tables": ["3", "4", "6"]
   }
 }
 ```
@@ -731,6 +729,24 @@ Same as select_table.
 
 ### organization : Organization
 Same as select_table.
+
+### auto_number : Auto number
+
+#### Database type
+string type
+
+#### getValue - When getting data
+
+- ##### pureValue,value,text,html
+The numbered string.
+
+#### setValueStrictly - When setting a value
+Usually not set. When the data is saved with this value empty, a number is given automatically by the settings of the custom column ("Auto Number Type": Format, Random(25-Length), Random(UUID)).  
+Note: when a value is already set, no number is given.
+
+#### API - When setting a value
+Same as setValueStrictly.
+
 
 
 ### yesno : YES/NO
@@ -836,7 +852,7 @@ An a tag that links to the file. The text of the tag is the file name of the upl
 
 
 #### setValueStrictly - When setting a value
-Under preparation
+Under preparation. For how to save a file, see the File class in the [Function reference](/func_reference).
 
 
 ### image : Image
@@ -856,7 +872,19 @@ The URL that links to the file.
 An img tag that links to the file.
 
 #### setValueStrictly - When setting a value
-Under preparation
+Under preparation. For how to save a file, see the File class in the [Function reference](/func_reference).
+
+
+## Encrypted columns (v7.3.0 and later)
+A column with the custom column option "Store encrypted" (option key: encrypted) set to YES keeps its values encrypted in the database. For the settings and the permission, see [Encrypted columns](/column_encrypted).  
+The column type stays the same; the values are handled as follows.
+
+- Column types that can be encrypted: text, textarea, email, url
+- Database: the encrypted string is saved.
+- getValue: pureValue and value return the decrypted original value. text and html return a masked value such as `****8765` (html adds a "Show" button for users with the permission).
+- setValueStrictly and the API: set the original value as it is. It is encrypted when saved. If a masked value (`****8765`) is set, the value does not change.
+- When data is read with the API, the masked value is returned. The original value can be read with `GET (Exment URL)/admin/api/data/(table name)/(id)/reveal/(column name)` (the permission "Show encrypted values" and the scope `value_read` or `value_write` are needed).
+- It cannot be used with the search index, unique or multiple selection. Partial-match search, sorting and totals are not available.
 
 ## Next
 - [Function reference](/func_reference)
