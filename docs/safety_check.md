@@ -102,6 +102,9 @@ The following items are created.
 
 ※ For the numeric items other than "Manual Resend Interval (minutes)" and "Mail Answer Link Expiry (days)", if 0 or an empty value is saved, the initial value is used.  
 ※ "Target Organizations", "Target View" and "Excluded Users" are available in Exment v7.3.0 or later. When they are combined, it is sent to the users who match all of them.
+- The same recipients are used for manual or drill sending, [Resend], and the automatic sending on an earthquake (exment:safetywatch).
+- Users who are not recipients get no answer data, and are not counted as "not answered".
+- A user removed from the recipients after a send is not sent a resend. Their earlier answer data stays.
 
 ## Mail settings
 
@@ -151,8 +154,9 @@ http(s)://(Exment URL)/safety_check
 ### Sending manually or as a drill
 1. Enter the title of the safety check in "Title" of "Send New" (example: Typhoon No. 15 safety check).
 2. Select "Manual" or "Drill" in "Trigger Type".
-3. Click [Send]. "Started sending the safety check." is shown, and an "Open" safety check is added to the list.
-4. The safety check is sent after the screen is shown. When the sending is finished, "Sent Count" and "Target Count" on the list are updated. Reload the screen to check them.
+3. Before sending, "Recipients: N users" is shown. The "Recipient settings" link opens the settings screen (v7.3.0 and later).
+4. Click [Send]. "Started sending the safety check." is shown, and an "Open" safety check is added to the list.
+5. The safety check is sent after the screen is shown. When the sending is finished, "Sent Count" and "Target Count" on the list are updated. Reload the screen to check them.
 
 ![Send New](img/safety_check/safety_check_send.png)
 

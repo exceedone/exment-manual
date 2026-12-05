@@ -1,7 +1,7 @@
 # (Dành cho người dùng nâng cao, bản beta) Dựng môi trường bằng Azure Web Apps
 Đây là các bước cài Exment trên Azure App Service (Web Apps) chạy Linux, cùng với Azure Database for MySQL.
 
-> **Các bước này được viết dựa trên tài liệu của Microsoft tại thời điểm tháng 12 năm 2026, và chưa được chạy thử trên một subscription Azure thực tế.** Khi dùng cho môi trường production, cách đã được kiểm tra là cài lên máy ảo (Linux) theo [Xây dựng môi trường trên Linux](/vi/install_linux), hoặc dùng [Docker](/vi/install_docker).
+> **Các bước này đã được chạy thử một lần trên một subscription Azure thực tế (tháng 12 năm 2026: Exment 7.3.1, App Service Linux PHP 8.3 gói Basic B1, Azure Database for MySQL Flexible Server 8.4 Burstable B1ms).** Việc cài đặt, tải lên tệp 10MB và sao lưu bằng lệnh đã chạy được. Ở gói Basic, màn hình và xử lý định kỳ bị chậm (xem bước 7). Khi dùng cho môi trường production, cách đã được kiểm tra là cài lên máy ảo (Linux) theo [Xây dựng môi trường trên Linux](/vi/install_linux), hoặc dùng [Docker](/vi/install_docker).
 
 Trình tự chung như sau.
 
@@ -75,7 +75,8 @@ Trên Azure portal, chọn "App Service" → "Create" → "Web App", và tạo v
 - Runtime stack: PHP 8.3
 - Operating system: Linux
 - Region: tùy ý (cùng region với MySQL)
-- Gói giá: Basic trở lên
+- Gói giá: Basic trở lên  
+※Khi thử ở Basic B1, một màn hình mất từ 2 đến hơn 60 giây để mở, và một lần khởi động `php artisan` mất 1 đến 2,5 phút, vì các tệp của Exment nằm trên bộ nhớ mạng của `/home`. Khi dùng thực tế, hãy cân nhắc gói cao hơn (chúng tôi chưa kiểm tra nhanh hơn bao nhiêu).
 
 Sau khi tạo, mở "Settings" → "Configuration" → "General settings" của Web app và thiết lập như sau.
 
@@ -94,7 +95,7 @@ Exment (Laravel) dùng thư mục `public` làm lối vào của trang Web. Môi
 Nếu sửa trực tiếp tệp cấu hình nginx (`/etc/nginx/sites-available/default`), nó sẽ trở lại như cũ khi khởi động lại. Vì vậy, hãy để tệp cấu hình trong thư mục Exment và sao chép nó mỗi lần ứng dụng khởi động.
 
 **(1) Tạo tệp tên `default` trong thư mục gốc của Exment.**  
-Nội dung sau là mẫu của Microsoft ([default của laravel-tasks](https://github.com/Azure-Samples/laravel-tasks/blob/main/default)), có thêm kích thước tệp có thể tải lên (`client_max_body_size`). Mặc định, nginx không nhận tệp lớn hơn 1MB. Hãy đặt theo giá trị khuyến nghị của Exment (10MB), bằng với `upload_max_filesize` và `post_max_size` ở bước 4.
+Nội dung sau là mẫu của Microsoft ([default của laravel-tasks](https://github.com/Azure-Samples/laravel-tasks/blob/main/default)), có thêm kích thước tệp có thể tải lên (`client_max_body_size`). Mặc định, nginx không nhận tệp lớn hơn 1MB. Để tải lên tệp đến giá trị khuyến nghị của Exment (10MB), hãy đặt lớn hơn tệp một chút, vì yêu cầu còn chứa các giá trị khác của biểu mẫu. Khi thử, với `10M` thì tệp đúng 10MB (10.485.760 byte) bị từ chối với "413", còn với `20M` thì được nhận. Hãy đặt `post_max_size` ở bước 4 cùng giá trị.
 
 ~~~
 server {
@@ -104,7 +105,7 @@ server {
     index  index.php index.html index.htm;
     server_name  example.com www.example.com;
     port_in_redirect off;
-    client_max_body_size 10M;
+    client_max_body_size 20M;
 
     location / {
         index  index.php index.html index.htm hostingstart.html;
@@ -186,7 +187,7 @@ mkdir ini
 echo "memory_limit = 512M" >> ini/exment.ini
 echo "max_input_vars = 3000" >> ini/exment.ini
 echo "upload_max_filesize = 10M" >> ini/exment.ini
-echo "post_max_size = 10M" >> ini/exment.ini
+echo "post_max_size = 20M" >> ini/exment.ini
 echo "max_execution_time = 180" >> ini/exment.ini
 ~~~
 
@@ -242,6 +243,8 @@ composer require exceedone/exment=^7.0 -W
 php artisan vendor:publish --provider="Exceedone\Exment\ExmentServiceProvider"
 php artisan passport:keys
 ~~~
+
+※Khi thử, nếu PC không kết nối được MySQL của Azure, các lệnh `php artisan` trên PC (như `package:discover` ở cuối `composer require`) đôi khi dừng vài phút. Khi đó, hãy chạy lệnh với `DB_HOST=127.0.0.1` ở phía trước (ví dụ `DB_HOST=127.0.0.1 php artisan passport:keys`). Giá trị chỉ đổi trong lệnh đó, `.env` không đổi.
 
 Cuối cùng, đặt tệp `default` ở bước 3 vào thư mục này (cùng chỗ với `artisan`).
 
@@ -333,14 +336,14 @@ zip exment-schedule.zip run.sh settings.job
 - Triggers: Scheduled
 - CRON Expression: `0 * * * * *`
 
-**(5) Kiểm tra xem có chạy không.** Ở "Logs" của WebJob, kiểm tra xem nó có chạy mỗi phút không. Về phía Exment, nếu thêm `EXMENT_DEBUG_MODE_SCHEDULE=true` vào `.env`, log sẽ được ghi vào `storage/logs/laravel.log` mỗi phút (mục "Xuất log" của [Lịch tác vụ](/vi/additional_task_schedule)). Sau khi kiểm tra, hãy xóa thiết lập này.
+**(5) Kiểm tra xem có chạy không.** Ở "Logs" của WebJob, kiểm tra xem nó có chạy mỗi phút không. Về phía Exment, nếu thêm `EXMENT_DEBUG_MODE_SCHEDULE=true` vào `.env`, log sẽ được ghi vào `storage/logs/laravel.log` mỗi phút (mục "Xuất log" của [Lịch tác vụ](/vi/additional_task_schedule)). Sau khi kiểm tra, hãy xóa thiết lập này. Nếu thêm dòng bằng `echo` trong SSH, trước tiên hãy kiểm tra dòng cuối của `.env` có kết thúc bằng xuống dòng không (sau khi cài đặt có thể không có; khi đó giá trị mới sẽ bị nối vào dòng cuối).
 
 Lưu ý về cách này:
 
 - **Cần bật Always on** (bước 2). Nếu Off, ứng dụng dừng sau 20 phút không có truy cập, và WebJob cũng không chạy. Always on dùng được ở gói giá Basic trở lên.
 - WebJob chạy theo lịch chỉ chạy trên một instance, kể cả khi Web app chạy trên nhiều instance (cùng một xử lý không chạy hai lần).
 - Khi việc deploy được nối với source control như GitHub, không thể thêm WebJob từ portal. Khi đó, hãy đặt `run.sh` và `settings.job` vào `App_Data/jobs/triggered/exment-schedule/` trong thư mục Exment và deploy cùng.
-- Cách này chưa được kiểm tra trên Azure thực tế. Hãy nhất định kiểm tra ở bước (5) trên xem WebJob có dùng được PHP, tệp và app settings của Exment không. **Nếu không chạy, hãy chạy `php artisan schedule:run` bằng cron trên một máy ảo Linux nhỏ hoặc bằng Docker.** Khi đó, tệp đính kèm và các tệp khác để trong `/home` của App Service sẽ không đọc được từ máy chủ khác, nên cần để chúng trong Azure Blob Storage (bước 8).
+- Kết quả thử (Basic B1): WebJob chạy được `php artisan schedule:run` với PHP, tệp và `.env` của Exment, và các xử lý của Exment đã chạy. Nhưng một lần khởi động `php artisan` mất 1 đến 2,5 phút (các tệp nằm trên bộ nhớ mạng của `/home`), nên một lần chạy kéo dài 2 đến 4 phút, lần sau phải chờ, và xử lý chỉ chạy mỗi 3 đến 4 phút. Hãy kiểm tra ở bước (5) trên xem với gói của bạn nó chạy mấy phút một lần. **Nếu cần chạy mỗi phút, hãy chạy `php artisan schedule:run` bằng cron trên một máy ảo Linux nhỏ hoặc bằng Docker.** Khi đó, tệp đính kèm và các tệp khác để trong `/home` của App Service sẽ không đọc được từ máy chủ khác, nên cần để chúng trong Azure Blob Storage (bước 8).
 
 ### 8. Tệp và phiên (khi scale out)
 
@@ -364,8 +367,8 @@ Khi chạy Web app trên nhiều instance (scale out), khuyến nghị lưu phi�
 ~~~
 
 ### Sao lưu
-Môi trường PHP của App Service không có lệnh `mysql` và `mysqldump`. Vì vậy, phần cơ sở dữ liệu của sao lưu và khôi phục từ màn hình Exment ([Sao lưu](/vi/backup)) dự kiến sẽ không chạy.  
-Với cơ sở dữ liệu, hãy dùng sao lưu tự động của Azure Database for MySQL (mặc định chạy mỗi ngày và giữ 7 ngày; có thể đổi thành 1 đến 35 ngày; có thể khôi phục về bất kỳ thời điểm nào). Với tệp đính kèm và các tệp khác, hãy lưu riêng `/home/site/wwwroot/storage`, hoặc để chúng trong Azure Blob Storage.
+Môi trường PHP của App Service có lệnh `mysql` và `mysqldump` (client MariaDB 10.11, tại thời điểm tháng 12 năm 2026). Khi thử, sao lưu bằng `php artisan exment:backup` với MySQL 8.4 đã xong không có lỗi (chưa thử khôi phục). Xem [Sao lưu](/vi/backup).  
+Ngoài ra, với cơ sở dữ liệu, hãy dùng sao lưu tự động của Azure Database for MySQL (mặc định chạy mỗi ngày và giữ 7 ngày; có thể đổi thành 1 đến 35 ngày; có thể khôi phục về bất kỳ thời điểm nào). Với tệp đính kèm và các tệp khác, hãy lưu riêng `/home/site/wwwroot/storage`, hoặc để chúng trong Azure Blob Storage.
 
 ### Cập nhật
 Khi cập nhật Exment, chạy `composer update` trong thư mục trên máy tính, nén zip và deploy giống bước 5, rồi chạy các lệnh sau trong SSH ([Cập nhật](/vi/update)).
@@ -385,12 +388,12 @@ Về log, mở "Monitoring" → "App Service logs" của Web app, đặt "Applic
 | Hiện trang mặc định của App Service hoặc 404 thay vì màn hình Exment | Lệnh khởi động ở bước 3 đã được lưu chưa, có `/home/site/wwwroot/default` không, `default` có dùng xuống dòng LF không. Kiểm tra log khởi động trong log stream |
 | Hiện "413 Request Entity Too Large" | `client_max_body_size` trong `default`, và `upload_max_filesize`, `post_max_size` ở bước 4 |
 | Sau khi thêm `PHP_INI_SCAN_DIR`, mọi trang đều 404 | Giá trị có giữ thư mục ban đầu, ngăn cách bằng `:`, như `/usr/local/etc/php/conf.d:/home/site/ini` không |
-| Giá trị php.ini không đổi | Có tệp .ini trong `/home/site/ini` không, đã khởi động lại Web app chưa. Kiểm tra giá trị bằng `php -i` trong SSH |
+| Giá trị php.ini không đổi | Có tệp .ini trong `/home/site/ini` không, đã khởi động lại Web app chưa. SSH không nhận app settings, nên `php -i` trong SSH không đọc `/home/site/ini`. Kiểm tra bằng `PHP_INI_SCAN_DIR=/usr/local/etc/php/conf.d:/home/site/ini php -i` |
 | Hiện "Connections using insecure transport are prohibited" | `MYSQL_ATTR_SSL_CA=/etc/ssl/certs/ca-certificates.crt` có trong `.env` hoặc app settings không |
 | Không kết nối được cơ sở dữ liệu (hết thời gian chờ) | Thiết lập mạng của MySQL (cho phép truy cập từ dịch vụ Azure, hoặc VNet integration). Thay đổi tường lửa có thể mất khoảng 5 phút mới có hiệu lực |
 | URL trên màn hình thành http, hoặc bị đưa về sau khi đăng nhập | `APP_URL` có phải https không, và `ADMIN_HTTPS`, `ADMIN_USE_APP_URL`, `ADMIN_TRUST_PROXY_IPS` ([Reverse proxy](/vi/additional_reverse_proxy)) |
 | Lỗi như "No application encryption key has been specified." | `APP_KEY` có trong `.env` hoặc app settings không |
 | Thông báo hoặc sao lưu tự động không chạy | Always on đã bật chưa, `WEBSITE_SKIP_RUNNING_KUDUAGENT=false` chưa, log của WebJob, và log của `EXMENT_DEBUG_MODE_SCHEDULE=true` (bước 7) |
-| Sao lưu từ màn hình bị lỗi | Không có `mysqldump`. Với cơ sở dữ liệu, hãy dùng sao lưu tự động của Azure Database for MySQL (mục "Sao lưu" ở trên) |
+| Sao lưu bị lỗi | Log trong `storage/app/backup-runs`. Với cơ sở dữ liệu, cũng có thể dùng sao lưu tự động của Azure Database for MySQL (mục "Sao lưu" ở trên) |
 | Tệp đã đổi trong SSH trở lại như cũ sau khi khởi động lại | Tệp ngoài `/home` không được giữ lại. Hãy để thiết lập dưới `/home`, và sao chép những gì cần mỗi lần khởi động bằng lệnh khởi động |
 | Log có 404 cho `GET /robots933456.txt` | App Service dùng nó để kiểm tra ứng dụng có đang chạy không. Không có vấn đề gì |

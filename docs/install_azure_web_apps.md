@@ -1,7 +1,7 @@
 # (For advanced users, beta version) Environment construction with Azure Web Apps
 These are the steps to put Exment on Azure App Service (Web Apps) on Linux, with Azure Database for MySQL.
 
-> **These steps were written from Microsoft's documentation as of December 2026, and have not yet been run on a real Azure subscription.** For production, the checked ways are to install Exment on a virtual machine (Linux) with [Environment construction using Linux](/install_linux), or to use [Docker](/install_docker).
+> **These steps were tried once on a real Azure subscription (December 2026: Exment 7.3.1, App Service Linux PHP 8.3 Basic B1, Azure Database for MySQL Flexible Server 8.4 Burstable B1ms).** The installation, the upload of 10MB files, and the backup from the command worked. On the Basic plan, the screens and the scheduled tasks were slow (see step 7). For production, the checked ways are to install Exment on a virtual machine (Linux) with [Environment construction using Linux](/install_linux), or to use [Docker](/install_docker).
 
 The overall flow is as follows.
 
@@ -75,7 +75,8 @@ In the Azure portal, select "App Service" → "Create" → "Web App", and create
 - Runtime stack: PHP 8.3
 - Operating system: Linux
 - Region: any (the same region as MySQL)
-- Pricing plan: Basic or higher
+- Pricing plan: Basic or higher  
+Note: in our check on Basic B1, a screen took from 2 to more than 60 seconds to open, and one start of `php artisan` took 1 to 2.5 minutes, because the files of Exment are on the network storage of `/home`. For real use, consider a higher plan (we have not checked how much faster it is).
 
 After creating it, open "Settings" → "Configuration" → "General settings" of the web app and set the following.
 
@@ -94,7 +95,7 @@ Exment (Laravel) uses the `public` folder as the entrance of the web site. The P
 If you edit the nginx configuration file (`/etc/nginx/sites-available/default`) directly, it goes back to the original when the app restarts. So keep a configuration file in the Exment folder, and copy it every time the app starts.
 
 **(1) In the root folder of Exment, create a file named `default`.**  
-The following content is Microsoft's sample ([default of laravel-tasks](https://github.com/Azure-Samples/laravel-tasks/blob/main/default)) with the size of files that can be uploaded (`client_max_body_size`) added. By default, nginx does not accept files larger than 1MB. Match it to the recommended value of Exment (10MB), the same size as `upload_max_filesize` and `post_max_size` in step 4.
+The following content is Microsoft's sample ([default of laravel-tasks](https://github.com/Azure-Samples/laravel-tasks/blob/main/default)) with the size of files that can be uploaded (`client_max_body_size`) added. By default, nginx does not accept files larger than 1MB. To upload files up to the recommended value of Exment (10MB), set it a little larger than the file, because the request also carries the other form values. In our check, with `10M` a file of exactly 10MB (10,485,760 bytes) was refused with "413", and with `20M` it was accepted. Use the same value for `post_max_size` in step 4.
 
 ~~~
 server {
@@ -104,7 +105,7 @@ server {
     index  index.php index.html index.htm;
     server_name  example.com www.example.com;
     port_in_redirect off;
-    client_max_body_size 10M;
+    client_max_body_size 20M;
 
     location / {
         index  index.php index.html index.htm hostingstart.html;
@@ -186,7 +187,7 @@ mkdir ini
 echo "memory_limit = 512M" >> ini/exment.ini
 echo "max_input_vars = 3000" >> ini/exment.ini
 echo "upload_max_filesize = 10M" >> ini/exment.ini
-echo "post_max_size = 10M" >> ini/exment.ini
+echo "post_max_size = 20M" >> ini/exment.ini
 echo "max_execution_time = 180" >> ini/exment.ini
 ~~~
 
@@ -242,6 +243,8 @@ composer require exceedone/exment=^7.0 -W
 php artisan vendor:publish --provider="Exceedone\Exment\ExmentServiceProvider"
 php artisan passport:keys
 ~~~
+
+Note: in our check, when the PC could not connect to the MySQL of Azure, `php artisan` commands on the PC (such as `package:discover` at the end of `composer require`) sometimes stopped for several minutes. In that case, run the command with `DB_HOST=127.0.0.1` in front of it (for example `DB_HOST=127.0.0.1 php artisan passport:keys`). This changes the value only for that command, not in `.env`.
 
 Finally, put the `default` file of step 3 in this folder (the same place as `artisan`).
 
@@ -333,14 +336,14 @@ zip exment-schedule.zip run.sh settings.job
 - Triggers: Scheduled
 - CRON Expression: `0 * * * * *`
 
-**(5) Check that it runs.** In the "Logs" of the WebJob, check that it runs every minute. On the Exment side, if you add `EXMENT_DEBUG_MODE_SCHEDULE=true` to `.env`, a log is written to `storage/logs/laravel.log` every minute ("Log output" in [Task schedule](/additional_task_schedule)). After checking, remove this setting.
+**(5) Check that it runs.** In the "Logs" of the WebJob, check that it runs every minute. On the Exment side, if you add `EXMENT_DEBUG_MODE_SCHEDULE=true` to `.env`, a log is written to `storage/logs/laravel.log` every minute ("Log output" in [Task schedule](/additional_task_schedule)). After checking, remove this setting. If you add the line with `echo` in SSH, first check that the last line of `.env` ends with a line break (after the installation it may not; then the new value is joined to the last line).
 
 Notes on this way:
 
 - **Always on is required** (step 2). If it is Off, the app is unloaded after 20 minutes without requests, and the WebJob does not run either. Always on is available in the Basic pricing plan and higher.
 - A scheduled WebJob runs on only one of the instances, even when the web app runs on several instances (the same task does not run twice).
 - When the deployment is connected to source control such as GitHub, you cannot add a WebJob from the portal. In that case, put `run.sh` and `settings.job` in `App_Data/jobs/triggered/exment-schedule/` of the Exment folder and deploy them together.
-- This way has not been checked on real Azure yet. Be sure to check with (5) above that the WebJob can use the PHP, files, and app settings of Exment. **If it does not work, run `php artisan schedule:run` from cron on a small Linux virtual machine or with Docker.** In that case, files such as attachments kept in `/home` of App Service cannot be read from the other server, so they need to be kept in Azure Blob Storage (step 8).
+- Result of our check (Basic B1): the WebJob could run `php artisan schedule:run` with the PHP, files, and `.env` of Exment, and the tasks of Exment ran. But one start of `php artisan` took 1 to 2.5 minutes (the files are on the network storage of `/home`), so a run lasted 2 to 4 minutes, the next run waited for it, and the tasks ran only every 3 to 4 minutes. Check with (5) above how often it runs on your plan. **If it must run every minute, run `php artisan schedule:run` from cron on a small Linux virtual machine or with Docker.** In that case, files such as attachments kept in `/home` of App Service cannot be read from the other server, so they need to be kept in Azure Blob Storage (step 8).
 
 ### 8. Files and sessions (when you scale out)
 
@@ -364,8 +367,8 @@ When you run the web app on several instances (scale out), we recommend keeping 
 ~~~
 
 ### Backup
-The PHP environment of App Service does not include the `mysql` and `mysqldump` commands. So the database part of the backup and restore from the Exment screen ([Backup](/backup)) is not expected to work.  
-For the database, use the automatic backups of Azure Database for MySQL (taken every day by default and kept for 7 days; you can change it to 1 to 35 days; you can restore to any point in time). Save attachments and other files by copying `/home/site/wwwroot/storage` separately, or keep them in Azure Blob Storage.
+The PHP environment of App Service includes the `mysql` and `mysqldump` commands (the MariaDB 10.11 client, as of December 2026). In our check, a backup with `php artisan exment:backup` against MySQL 8.4 finished without errors (we did not try the restore). See [Backup](/backup).  
+In addition, for the database, use the automatic backups of Azure Database for MySQL (taken every day by default and kept for 7 days; you can change it to 1 to 35 days; you can restore to any point in time). Save attachments and other files by copying `/home/site/wwwroot/storage` separately, or keep them in Azure Blob Storage.
 
 ### Update
 To update Exment, run `composer update` in the folder on your PC, zip and deploy it in the same way as step 5, and then run the following commands in SSH ([Update](/update)).
@@ -385,12 +388,12 @@ For logs, open "Monitoring" → "App Service logs" of the web app, set "Applicat
 | The default page of App Service or 404 appears instead of the Exment screen | Whether the startup command of step 3 is saved, whether `/home/site/wwwroot/default` exists, and whether `default` has LF line endings. Check the startup logs in the log stream |
 | "413 Request Entity Too Large" appears | `client_max_body_size` in `default`, and `upload_max_filesize` and `post_max_size` of step 4 |
 | After adding `PHP_INI_SCAN_DIR`, everything returns 404 | Whether the value keeps the original folder, separated by `:`, as in `/usr/local/etc/php/conf.d:/home/site/ini` |
-| The php.ini values do not change | Whether the .ini file is in `/home/site/ini`, and whether you restarted the web app. Check the values with `php -i` in SSH |
+| The php.ini values do not change | Whether the .ini file is in `/home/site/ini`, and whether you restarted the web app. SSH does not get the app settings, so `php -i` in SSH does not read `/home/site/ini`. Check with `PHP_INI_SCAN_DIR=/usr/local/etc/php/conf.d:/home/site/ini php -i` |
 | "Connections using insecure transport are prohibited" appears | Whether `MYSQL_ATTR_SSL_CA=/etc/ssl/certs/ca-certificates.crt` is in `.env` or app settings |
 | Cannot connect to the database (timeout) | The network settings of MySQL (access allowed from Azure services, or VNet integration). Firewall changes can take about 5 minutes to take effect |
 | The URLs on the screen become http, or you are sent back after logging in | Whether `APP_URL` is https, and `ADMIN_HTTPS`, `ADMIN_USE_APP_URL`, `ADMIN_TRUST_PROXY_IPS` ([Reverse proxy](/additional_reverse_proxy)) |
 | An error such as "No application encryption key has been specified." | Whether `APP_KEY` is in `.env` or app settings |
 | Notifications or automatic backups do not run | Whether Always on is On, whether `WEBSITE_SKIP_RUNNING_KUDUAGENT=false`, the WebJob logs, and the log of `EXMENT_DEBUG_MODE_SCHEDULE=true` (step 7) |
-| Backup from the screen fails | `mysqldump` is not available. For the database, use the automatic backups of Azure Database for MySQL ("Backup" above) |
+| Backup fails | The log in `storage/app/backup-runs`. For the database, you can also use the automatic backups of Azure Database for MySQL ("Backup" above) |
 | Files you changed in SSH went back after a restart | Files outside `/home` are not kept. Put settings under `/home`, and copy what is needed at every start with the startup command |
 | 404 for `GET /robots933456.txt` appears in the log | App Service uses it to check that the app is running. It is not a problem |
