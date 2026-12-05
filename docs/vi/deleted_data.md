@@ -62,7 +62,7 @@ Trang này giải thích màn hình xem danh sách dữ liệu đã xóa, đưa 
 
 
 #### Thiết lập quyền
-- Để hiển thị dữ liệu đã xóa, người dùng cần có quyền hiển thị dữ liệu đó.
+- Để hiển thị dữ liệu đã xóa, người dùng cần có quyền "Show Trashed Data" (Hiển thị dữ liệu đã xóa) hoặc quyền quản lý bảng của bảng đó.
 - Để khôi phục hoặc xóa vĩnh viễn dữ liệu đã xóa, người dùng cần có quyền chỉnh sửa dữ liệu đó.
 
 ※Về thiết lập quyền, vui lòng xem [Nhóm vai trò](/vi/role_group).

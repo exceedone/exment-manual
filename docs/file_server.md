@@ -68,15 +68,18 @@ There are four permissions. A higher one can do all that the lower ones can.
 - "Check out" stops others from changing or deleting the file until you "Check in". Users with Manage can "Discard check out".
 
 ## Previews
-Images, video, audio, PDF and text are shown on the page. How Office files (docx, xlsx, pptx) are shown depends on the server.
+Images, video, audio, PDF and text are shown on the page. Office files (docx, xlsx, pptx) can be seen in the following ways.
 
-| On the server | Office files |
-| --- | --- |
-| LibreOffice (`EXMENT_FILE_SERVER_SOFFICE_PATH`) | Shown as a PDF. |
-| The official plugin "Groupware" | "Open in Office" opens it read-only in the browser's Office (ibisOffice). With LibreOffice too, tabs switch between them. |
-| Neither | Only the text in the file is shown. Download it to see the layout. |
+### Open in Groupware's Office (recommended)
+With the official plugin "Groupware", "Open in Office" opens the file read-only in the browser's Office (ibisOffice). Neither LibreOffice nor Docker is needed, and it works on rental servers. For the setup and the web server settings, see [Groupware](/plugin_groupware?id=the-web-server).
 
-With Groupware's ibisOffice, neither LibreOffice nor Docker is needed, and it works on rental servers. For the setup and the web server settings, see [Groupware](/plugin_groupware?id=the-web-server).
+With neither Groupware nor the LibreOffice below, only the text in the file is shown. Download it to see the layout.
+
+### Optional: show it as a PDF made on the server (LibreOffice)
+To show Office files as a PDF on the server, set one of the following (if both are set, the converter is used). With Groupware too, tabs switch between them.
+
+- **A converter in your network (Gotenberg with LibreOffice)**: set its URL in `EXMENT_FILE_SERVER_SOFFICE_URL` (e.g. `http://office:3000`; `docker-compose.office.yml` of docker-exment). Office files may load URLs from outside, so put it on a network that cannot go out.
+- **LibreOffice on the same server**: set where soffice is in `EXMENT_FILE_SERVER_SOFFICE_PATH`.
 
 Note: html, svg and similar files are not shown on the page for safety; they can only be downloaded.
 
@@ -142,7 +145,7 @@ Each view is written to the audit log.
 - **Daily job**: files kept in the trash past their days are deleted by `php artisan exment:file-server-purge` (daily at 3:30). Set up the [task schedule](/additional_task_schedule).
 - **Queue**: thumbnails, previews and text extraction run on the queue.
 - **Extract text again**: `php artisan exment:file-server-index` extracts the text of files not done yet and rebuilds the Meilisearch index.
-- **Other software** (all optional): LibreOffice (Office previews), pdftotext (text of PDF), tesseract (OCR), Meilisearch (faster search).
+- **Other software** (all optional): LibreOffice (to show Office files as a PDF; not needed when you use Groupware's Office), pdftotext (text of PDF), tesseract (OCR), Meilisearch (faster search).
 - **LibreOffice without the network**: Office files may load URLs from outside. Put a command before LibreOffice in `EXMENT_FILE_SERVER_SOFFICE_PREFIX` to convert without the network (e.g. `unshare -rn`, `firejail --net=none --quiet`). Check first that the command works on the server.
 - **Upload limits**: large files are sent in parts. A file is up to 2 GB (`EXMENT_FILE_SERVER_MAX_FILE_SIZE`), a user may have up to 20 uploads not finished (`EXMENT_FILE_SERVER_MAX_UPLOADS`), up to 10 GB together (`EXMENT_FILE_SERVER_MAX_UPLOAD_BYTES`). Uploads not finished count toward the space of the workspace. One with nothing sent for 60 minutes is not counted, and is removed when the user starts another.
 
@@ -159,6 +162,7 @@ Each view is written to the audit log.
 | `EXMENT_FILE_SERVER_SHARE_PATH` | `share` | The first part of the URL of a share link |
 | `EXMENT_FILE_SERVER_SHARE_PASSWORD_MIN` | `8` | The shortest password of a share link |
 | `EXMENT_FILE_SERVER_SHARE_WEB_IP_FILTER` | `false` | Whether share links take the web IP filter too |
+| `EXMENT_FILE_SERVER_SOFFICE_URL` | none | URL of a converter in your network (Gotenberg with LibreOffice). Used before SOFFICE_PATH |
 | `EXMENT_FILE_SERVER_SOFFICE_PATH` | none | Where LibreOffice (soffice) is |
 | `EXMENT_FILE_SERVER_SOFFICE_PREFIX` | none | A command put before LibreOffice (to run it without the network) |
 | `EXMENT_FILE_SERVER_PDFTOTEXT_PATH` | none | Where pdftotext is |
@@ -173,7 +177,7 @@ Each view is written to the audit log.
 | "File sharing" is not in the menu | Is "File sharing" on in [Feature Management](/feature), and are you in a role group that may use it? |
 | You cannot make a workspace | `EXMENT_FILE_SERVER_WORKSPACE_CREATE` in `.env` (with `admin`, only system administrators can) |
 | Someone cannot see a folder | Is that person a member of the workspace? Did the folder stop inheriting permissions? |
-| Office files do not look as they should | See "[Previews](#previews)" above (LibreOffice or Groupware is needed) |
+| Office files do not look as they should | See "[Previews](#previews)" above (Groupware (or LibreOffice) is needed) |
 | A large file cannot be uploaded | The limits in "[Main settings (.env)](#main-settings-env)", and the limits of PHP and the web server |
 | A share link says it cannot be opened | It has expired, been revoked, or reached its limit of opens. Make a new link |
 

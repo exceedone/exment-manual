@@ -8,10 +8,10 @@ Mở tệp ".env" trong thư mục của dự án và thêm vào theo dạng "kh
 
 ~~~
 #Ví dụ 1
-EXMENT_API=false
+EXMENT_NOTIFY_NAVBAR=false
 
 #Ví dụ 2
-EXMENT_FILTER_SEARCH_FULL=true
+EXMENT_SEARCH_KEEP_DEFAULT_VIEW=true
 ~~~
 
 ※Không để khoảng trắng trước và sau dấu "=".
@@ -98,6 +98,37 @@ EXMENT_FILTER_SEARCH_FULL=true
 - Vai trò : Khi đặt là true, phần xử lý lỗi do package Exment thêm vào sẽ bị tắt.
 
 
+#### Thêm ngôn ngữ người dùng có thể chọn
+- Khóa thiết lập : EXMENT_SYSTEM_LOCALE_OPTIONS
+- Giá trị mặc định : (không có)
+- Vai trò : Các ngôn ngữ thêm vào danh sách người dùng có thể chọn (tiếng Nhật, tiếng Anh và các ngôn ngữ có sẵn trong Exment), phân cách bằng dấu phẩy (ví dụ: fr,de). Chỉ thêm được các ngôn ngữ đã có bản dịch văn bản hiển thị của Exment.
+
+#### Dùng ngôn ngữ của trình duyệt
+- Khóa thiết lập : EXMENT_LOCALE_FROM_BROWSER
+- Giá trị mặc định : (không có)
+- Vai trò : Có dùng ngôn ngữ của trình duyệt cho người dùng chưa chọn ngôn ngữ hay không. Nếu không thiết lập, theo cài đặt hệ thống (cài đặt chi tiết) (mặc định là bật). Nếu đặt true hoặc false, giá trị này được ưu tiên hơn cài đặt hệ thống.
+
+#### Các chức năng máy chủ luôn tắt
+- Khóa thiết lập : EXMENT_FEATURES_LOCKED
+- Giá trị mặc định : (không có)
+- Vai trò : Khóa của các chức năng không thể dùng, dù quản trị viên chọn gì trong [Quản lý chức năng](/vi/feature), phân cách bằng dấu phẩy (ví dụ: file_server,studio). Dùng khi có chức năng không cung cấp (ví dụ SaaS).
+
+#### Cho phép tải lên plugin và sửa mã
+- Khóa thiết lập : EXMENT_PLUGIN_UPLOAD_ENABLED
+- Giá trị mặc định : true
+- Vai trò : Khi là false, không thể tải lên plugin, cài đặt từ market hay sửa mã plugin. Plugin chạy mã PHP trên máy chủ, nên khi nhiều site dùng chung một máy chủ, nên đặt false và để người quản lý máy chủ đặt plugin.
+
+#### Thay đổi thiết lập toàn máy chủ từ màn hình tinh chỉnh
+- Khóa thiết lập : EXMENT_TUNING_SERVER_ACTIONS
+- Giá trị mặc định : true
+- Vai trò : Khi là false, các nút của màn hình [Tinh chỉnh](/vi/tuning) không thể thay đổi thiết lập của toàn máy chủ (tạo hoặc xóa cache cấu hình). Hãy đặt false khi nhiều site dùng chung một máy chủ.
+
+#### Các đường dẫn vẫn phản hồi khi bảo trì
+- Khóa thiết lập : EXMENT_MAINTENANCE_EXEMPT_PATHS
+- Giá trị mặc định : /,/up
+- Vai trò : Các đường dẫn vẫn phản hồi kể cả khi bảo trì (khớp chính xác, chỉ GET và HEAD), phân cách bằng dấu phẩy. Dùng cho health check của load balancer. ("/" chỉ chuyển sang màn hình đăng nhập.)
+
+
 ### Đăng nhập
 #### Hiển thị nhà cung cấp đăng nhập mặc định
 - Khóa thiết lập : EXMENT_SHOW_DEFAULT_LOGIN_PROVIDER
@@ -133,7 +164,7 @@ EXMENT_FILTER_SEARCH_FULL=true
 #### Không dùng logo ở header của màn hình đăng nhập
 - Khóa thiết lập : EXMENT_DISABLE_LOGIN_HEADER_LOGO
 - Giá trị mặc định : false
-- Vai trò : Khi là true, dù đã thiết lập logo trong cài đặt hệ thống của Exment, màn hình đăng nhập vẫn không dùng header.
+- Vai trò : Khi là true, dù đã thiết lập logo trong cài đặt hệ thống của Exment, màn hình đăng nhập vẫn không hiển thị logo đó.
 
 #### Sử dụng xác thực hai yếu tố
 - Khóa thiết lập : EXMENT_LOGIN_USE_2FACTOR
@@ -156,9 +187,99 @@ EXMENT_FILTER_SEARCH_FULL=true
 - Vai trò : Khi là true, giới hạn địa chỉ IP trong cài đặt hệ thống bị buộc vô hiệu hóa. Dùng khi bạn thiết lập sai giới hạn địa chỉ IP và không truy cập được nữa, v.v. Chi tiết vui lòng xem [tại đây](/vi/additional_ip_filter).
 
 
+#### Số ký tự tối thiểu của mật khẩu
+- Khóa thiết lập : EXMENT_PASSWORD_RULE_MIN
+- Giá trị mặc định : 8
+- Vai trò : Số ký tự tối thiểu của mật khẩu.  
+※Không dùng khi bật "Mật khẩu phức tạp" trong cài đặt đăng nhập (khi đó tối thiểu 12 ký tự).
+
+#### Số ký tự tối đa của mật khẩu
+- Khóa thiết lập : EXMENT_PASSWORD_RULE_MAX
+- Giá trị mặc định : 64
+- Vai trò : Số ký tự tối đa của mật khẩu.
+
+#### Ký tự dùng được trong mật khẩu
+- Khóa thiết lập : EXMENT_PASSWORD_RULE
+- Giá trị mặc định : ^[ -~]+$
+- Vai trò : Biểu thức chính quy cho các ký tự mật khẩu được dùng. Mặc định là chữ, số, ký hiệu và khoảng trắng nửa độ rộng.  
+※Không dùng khi bật "Mật khẩu phức tạp" trong cài đặt đăng nhập.
+
+#### Chính sách mật khẩu khuyến nghị cho site mới
+- Khóa thiết lập : EXMENT_PASSWORD_POLICY_NEW_SITE
+- Giá trị mặc định : false
+- Vai trò : Khi là true, site được khởi tạo mới sẽ bắt đầu với chính sách mật khẩu khuyến nghị (mật khẩu phức tạp, đổi mật khẩu ở lần đăng nhập đầu, không dùng lại 5 mật khẩu gần nhất). Site đã có không thay đổi. Quản trị viên có thể thay đổi sau.
+
+#### Ghi quốc gia, khu vực trong email xác thực 2 bước
+- Khóa thiết lập : EXMENT_LOGIN_LOCATION_HEADERS
+- Giá trị mặc định : false
+- Vai trò : Khi là true, quốc gia và khu vực được đọc từ header do CDN phía trước site (CloudFront, Cloudflare) gắn vào, và ghi trong email xác thực 2 bước.  
+※Chỉ thiết lập khi có CDN luôn gắn các header này. Nếu không có CDN, ai cũng có thể gửi các header này.
+
+#### Đơn vị đếm địa chỉ IPv6
+- Khóa thiết lập : EXMENT_IPV6_LIMIT_PREFIX
+- Giá trị mặc định : 64
+- Vai trò : Khi đếm số lần đăng nhập thất bại và giới hạn số lần truy cập (như API), địa chỉ IPv6 được đếm theo mạng có độ dài prefix này (người dùng có thể đổi địa chỉ trong /64 của mình). Đặt 128 thì đếm theo từng địa chỉ.
+
+
+### Bảo mật
+#### X-Frame-Options của màn hình quản trị
+- Khóa thiết lập : EXMENT_X_FRAME_OPTIONS
+- Giá trị mặc định : SAMEORIGIN
+- Vai trò : SAMEORIGIN: site khác không thể hiển thị màn hình quản trị trong frame. DENY: cấm hiển thị trong frame hoàn toàn. Để trống: không gửi header. (Biểu mẫu công khai không có header này nên có thể nhúng vào site khác.)
+
+#### Thẻ và thuộc tính được phép trong HTML
+- Khóa thiết lập : EXMENT_HTML_ALLOWED, EXMENT_HTML_ALLOWED_ATTRIBUTES, EXMENT_CSS_ALLOWED_PROPERTIES, EXMENT_HTML_ALLOWED_EDITOR
+- Giá trị mặc định : (không có. Dùng danh sách mặc định của Exment)
+- Vai trò : Thay đổi, theo định dạng của HTML Purifier, các thẻ (EXMENT_HTML_ALLOWED), thuộc tính (EXMENT_HTML_ALLOWED_ATTRIBUTES) và thuộc tính CSS (EXMENT_CSS_ALLOWED_PROPERTIES) được giữ lại khi hiển thị HTML như cột tùy chỉnh "Trình soạn thảo", và các thẻ dùng được trong trình soạn thảo (TinyMCE) (EXMENT_HTML_ALLOWED_EDITOR). Nếu không thiết lập, dùng danh sách mặc định chỉ cho phép các thẻ an toàn.  
+<span class="red">※Cho phép các thẻ như script hay iframe sẽ gây ra lỗ hổng. Thông thường không thiết lập.</span>
+
+#### URL của site dùng cho kiểm tra bảo mật
+- Khóa thiết lập : EXMENT_SITE_PROBE_URL
+- Giá trị mặc định : (không có)
+- Vai trò : URL mà [kiểm tra bảo mật](/vi/security_check) dùng để kiểm tra các trang của site (header, các tệp không được nhìn thấy từ bên ngoài). Nếu không thiết lập, dùng APP_URL. Thiết lập khi chính máy chủ không kết nối được tới APP_URL (ví dụ trong container; với docker-exment là http://web).
+
+#### Khóa của cột mã hóa
+- Khóa thiết lập : DATA_ENCRYPTION_KEYS
+- Giá trị mặc định : (không có)
+- Vai trò : Khóa dùng cho [cột mã hóa](/vi/column_encrypted). Ghi theo dạng "id:khóa", phân cách bằng dấu phẩy; khóa đầu tiên dùng để mã hóa. Có thể tạo khóa bằng "php artisan exment:data-key generate". Đây là khóa khác với APP_KEY.  
+<span class="red">※Nếu mất khóa, không thể đọc lại các giá trị đã mã hóa. Hãy giữ bản sao ở nơi an toàn.</span>
+
+#### Nơi lấy khóa của cột mã hóa
+- Khóa thiết lập : EXMENT_DATA_KEY_PROVIDER
+- Giá trị mặc định : env
+- Vai trò : Nơi đọc khóa của cột mã hóa: env (DATA_ENCRYPTION_KEYS), aws_kms, aws_secrets_manager hoặc vault. Các giá trị thiết lập cần cho từng loại, xem [tại đây](/data_key_provider).
+
+#### Thời gian hiển thị giá trị đã mã hóa (giây)
+- Khóa thiết lập : EXMENT_ENCRYPTED_REVEAL_SECONDS
+- Giá trị mặc định : 30
+- Vai trò : Số giây giá trị của cột mã hóa được hiển thị bằng nút "Hiển thị" trước khi bị che lại.
+
+
+### Nhật ký
+#### Quyền của tệp nhật ký
+- Khóa thiết lập : EXMENT_LOG_FILE_PERMISSION
+- Giá trị mặc định : 0640
+- Vai trò : Quyền (hệ bát phân) của tệp nhật ký ứng dụng mới tạo. Khi cron chạy bằng người dùng khác với web server và ghi vào cùng tệp, hãy đặt 0660. Chi tiết xem [tại đây](/log_management).
+
+#### Cách ghi nhật ký
+- Khóa thiết lập : EXMENT_LOG_WRITE_MODE
+- Giá trị mặc định : after_response
+- Vai trò : Thời điểm ghi nhật ký thao tác, lịch sử đăng nhập và lần dùng gần nhất của khóa API: after_response (sau khi trả phản hồi), queue (chạy bằng hàng đợi, khi QUEUE_CONNECTION khác sync) hoặc sync (ghi ngay, như trước đây). Bản ghi không ghi được sẽ được lưu ở storage/logs/exment-log-fallback.log.
+
+#### Cơ sở dữ liệu của nhật ký
+- Khóa thiết lập : EXMENT_LOG_DB_CONNECTION
+- Giá trị mặc định : (không có)
+- Vai trò : Tên kết nối trong config/database.php để lưu các bảng nhật ký (login_logs, permission_change_logs, browser_logs, data_access_logs, data_access_daily). Nếu không thiết lập, dùng kết nối mặc định. Với site đã có các bảng này, hãy chạy "php artisan exment:log-db --copy" sau khi thiết lập.
+
+#### Dung lượng cảnh báo của nhật ký (MB)
+- Khóa thiết lập : EXMENT_LOG_SIZE_WARN_MB
+- Giá trị mặc định : 1024
+- Vai trò : Khi toàn bộ nhật ký (bảng, tệp, lưu trữ) vượt quá dung lượng này (MB), hiển thị cảnh báo ở màn hình quản lý nhật ký và kiểm tra bảo mật. 0: không cảnh báo.
+
+
 ### Tìm kiếm
 #### Khớp toàn bộ khi tìm kiếm
-> Đã đổi sang thay đổi từ màn hình cài đặt hệ thống.
+> Đã đổi sang thay đổi từ màn hình cài đặt hệ thống. Khóa thiết lập cũ "EXMENT_FILTER_SEARCH_FULL" hiện không còn được dùng.
 
 
 #### Có giữ bộ lọc hay không khi chuyển từ màn hình tìm kiếm sang màn hình danh sách
@@ -196,7 +317,7 @@ EXMENT_FILTER_SEARCH_FULL=true
 
 #### Về thiết lập của công cụ tìm kiếm toàn văn (Meilisearch)
 Các giá trị thiết lập bắt đầu bằng "MEILISEARCH_" dưới đây là thiết lập khi dùng công cụ tìm kiếm toàn văn "Meilisearch". Chi tiết vui lòng xem [tại đây](/vi/additional_meilisearch).
-<span class="red">※Trong số này, khuyến nghị thiết lập "MEILISEARCH_HOST", "MEILISEARCH_KEY", "MEILISEARCH_INDEX", "MEILISEARCH_GLOBAL_SEARCH", "MEILISEARCH_REALTIME_SYNC", "MEILISEARCH_BATCH_SIZE", "MEILISEARCH_REPAIR_ENABLED", "MEILISEARCH_REPAIR_AT", "MEILISEARCH_FILTER_MODE" từ menu "Cài đặt quản trị > Cài đặt hệ thống (cài đặt chi tiết)". Sau khi lưu màn hình này, với các mục đó giá trị trên màn hình được ưu tiên hơn ".env", và thay đổi trong ".env" không còn được áp dụng. Lưu ý khi thiết lập bằng ".env", vui lòng xem [tại đây](/vi/additional_meilisearch?id=thiết-lập-các-mục-của-màn-hình-bằng-env).</span>
+<span class="red">※Trong số này, khuyến nghị thiết lập "MEILISEARCH_HOST", "MEILISEARCH_KEY", "MEILISEARCH_INDEX", "MEILISEARCH_GLOBAL_SEARCH", "MEILISEARCH_REALTIME_SYNC", "MEILISEARCH_BATCH_SIZE", "MEILISEARCH_REPAIR_ENABLED", "MEILISEARCH_REPAIR_AT", "MEILISEARCH_FILTER_MODE" từ menu "Cài đặt: Hệ thống > Cài đặt tìm kiếm toàn văn" (ở v7.2 trở về trước là "Cài đặt quản trị > Cài đặt hệ thống (cài đặt chi tiết)"). Sau khi lưu màn hình này, với các mục đó giá trị trên màn hình được ưu tiên hơn ".env", và thay đổi trong ".env" không còn được áp dụng. Lưu ý khi thiết lập bằng ".env", vui lòng xem [tại đây](/vi/additional_meilisearch?id=thiết-lập-các-mục-của-màn-hình-bằng-env).</span>
 ※Các giá trị thiết lập khác ngoài những mục trên chỉ thiết lập được bằng ".env".
 
 
@@ -362,12 +483,39 @@ Chi tiết vui lòng xem [tại đây](/vi/mailsend_setting).
 - Khóa thiết lập : EXMENT_ARCHIVE_MAIL_ATTACHMENT
 - Giá trị mặc định : false
 - Vai trò : Khi đặt là true, lúc gửi tệp đính kèm bằng email từ màn hình, tệp đính kèm được nén zip có mã hóa rồi gửi.  
-Mật khẩu giải mã được gửi riêng.
+Mật khẩu giải mã được gửi riêng.  
+※Khóa thiết lập cũ "ARCHIVE_MAIL_ATTACHMENT" vẫn dùng được.
 
 #### Bỏ qua thông báo khi đối tượng nhận thông báo là người dùng đang đăng nhập
 - Khóa thiết lập : EXMENT_NOTIFY_SKIP_SELF_TARGET
 - Giá trị mặc định : true
 - Vai trò : Khi là true, lúc thông báo, nếu đối tượng nhận thông báo là chính người dùng đang đăng nhập thì thông báo bị bỏ qua. Khi là false, thông báo cũng được gửi cho chính người dùng đang đăng nhập.
+
+#### Chu kỳ cập nhật biểu tượng thông báo (giây)
+- Khóa thiết lập : EXMENT_NOTIFY_NAVBAR_INTERVAL
+- Giá trị mặc định : 60
+- Vai trò : Chu kỳ (giây) biểu tượng thông báo ở góc trên bên phải header kiểm tra thông báo mới. Giá trị nhỏ hơn 30 được coi là 30. Các tab đang mở trong cùng trình duyệt dùng chung một lần kiểm tra, và tab đang ẩn không kiểm tra.
+
+#### Thời điểm tạo thông báo khi lưu
+- Khóa thiết lập : EXMENT_NOTIFY_MODE
+- Giá trị mặc định : (không có. Tự động quyết định như bên dưới)
+- Vai trò : Thời điểm tạo thông báo khi lưu dữ liệu: queue (chạy bằng queue worker), after_response (sau khi trả phản hồi, trong cùng tiến trình) hoặc sync (chờ khi lưu, như trước v7.3). Nếu không thiết lập: queue khi QUEUE_CONNECTION khác sync; nếu là sync thì after_response khi lưu từ màn hình và sync trong lệnh. Chi tiết xem [tại đây](/vi/additional_queue).
+
+#### Số ngày lưu email gửi thất bại
+- Khóa thiết lập : EXMENT_MAIL_QUEUE_KEEP_DAYS
+- Giá trị mặc định : 30
+- Vai trò : Khi dùng màn hình "Email thất bại và hàng đợi", số ngày lưu (đã mã hóa) email không gửi được. Trong thời gian lưu, có thể gửi lại từ màn hình.
+
+#### Cấm gửi webhook tới mạng riêng
+- Khóa thiết lập : EXMENT_NOTIFY_WEBHOOK_DENY_PRIVATE
+- Giá trị mặc định : false
+- Vai trò : Webhook (Slack, Teams, v.v.) không bao giờ được gửi tới chính máy chủ hay địa chỉ link-local. Khi là true, cấm cả gửi tới mạng riêng (10/8, 172.16/12, 192.168/16, fc00::/7). Dùng cho dịch vụ dùng chung bởi nhiều người dùng.
+
+#### Các host được phép gửi webhook
+- Khóa thiết lập : EXMENT_NOTIFY_WEBHOOK_ALLOW_HOSTS
+- Giá trị mặc định : (không có)
+- Vai trò : Tên host được phép gửi webhook dù địa chỉ bị cấm như trên, phân cách bằng dấu phẩy (ví dụ: localhost,chat.internal).
+
 
 ### Quy trình làm việc
 
@@ -451,17 +599,24 @@ Chi tiết vui lòng xem [công việc chờ xử lý](/vi/workflow_task?id=thô
 #### Số thông tin động đất lấy về
 - Khóa thiết lập : EXMENT_SAFETY_CHECK_FEED_LIMIT
 - Giá trị mặc định : 10
-- Vai trò : Số thông tin động đất mới nhất lấy về trong 1 lần kiểm tra (mỗi phút). Thiết lập trong khoảng 1～100.
+- Vai trò : Số thông tin động đất mới nhất lấy về trong 1 lần kiểm tra. Thiết lập trong khoảng 1～100. (Chu kỳ kiểm tra được thiết lập bằng "EXMENT_SAFETY_CHECK_WATCH_INTERVAL".)
+
+#### Chu kỳ kiểm tra thông tin động đất (phút)
+- Khóa thiết lập : EXMENT_SAFETY_CHECK_WATCH_INTERVAL
+- Giá trị mặc định : 5
+- Vai trò : Chu kỳ (phút) kiểm tra thông tin động đất: 1, 5, 10 hoặc 15. Giá trị khác được coi là 5.
+
 
 ### API
 
 #### Bật / tắt API
-> Đã đổi sang thay đổi từ màn hình cài đặt hệ thống.
+> Đã đổi sang thay đổi từ màn hình cài đặt hệ thống. Khóa thiết lập "EXMENT_API" chỉ được dùng làm giá trị ban đầu khi chưa có giá trị lưu trong cài đặt hệ thống.
 
 #### Số dữ liệu lấy mặc định của API
 - Khóa thiết lập : EXMENT_API_DEFAULT_DATA_COUNT
 - Giá trị mặc định : 20
-- Vai trò : Số dữ liệu lấy về khi không dùng count trong API lấy danh sách dữ liệu.
+- Vai trò : Số dữ liệu lấy về khi không chỉ định count trong API lấy danh sách dữ liệu.  
+※Khóa thiết lập cũ "API_DEFAULT_DATA_COUNT" vẫn dùng được.
 
 #### Giới hạn số dữ liệu lấy danh sách của API
 - Khóa thiết lập : EXMENT_API_MAX_DATA_COUNT
@@ -489,6 +644,68 @@ Chi tiết vui lòng xem [công việc chờ xử lý](/vi/workflow_task?id=thô
 - Khóa thiết lập : EXMENT_API_APPEND_LABEL
 - Giá trị mặc định : false
 - Vai trò : Khi đặt là true, cột label được đưa vào kết quả khi lấy danh sách dữ liệu, hoặc khi tạo mới hay cập nhật dữ liệu.
+
+
+#### Số ngày hiệu lực tối đa của khóa API
+- Khóa thiết lập : EXMENT_API_KEY_MAX_DAYS
+- Giá trị mặc định : 365
+- Vai trò : Số ngày hiệu lực tối đa của [khóa API](/vi/api_key) (tối đa 365).
+
+#### Số ngày hiệu lực tối đa của khóa API của người dùng SSO
+- Khóa thiết lập : EXMENT_API_KEY_MAX_DAYS_SSO
+- Giá trị mặc định : 30
+- Vai trò : Số ngày hiệu lực tối đa của khóa API do người dùng đăng nhập bằng SSO tạo. Được đặt ngắn hơn vì Exment không được báo khi IdP dừng người dùng.
+
+#### Số khóa API mỗi người dùng
+- Khóa thiết lập : EXMENT_API_KEY_MAX_PER_USER
+- Giá trị mặc định : 10
+- Vai trò : Số khóa API tối đa một người dùng có thể có cùng lúc.
+
+#### Bắt buộc chứng chỉ máy khách cho khóa API
+- Khóa thiết lập : ADMIN_API_KEY_REQUIRE_CLIENT_CERT
+- Giá trị mặc định : false
+- Vai trò : Khi là true, không khóa API nào dùng được nếu không có chứng chỉ máy khách. Chứng chỉ được đọc từ header ADMIN_API_CLIENT_CERT_HEADER. Chi tiết xem [tại đây](/vi/api_key).
+
+#### Header của chứng chỉ máy khách
+- Khóa thiết lập : ADMIN_API_CLIENT_CERT_HEADER
+- Giá trị mặc định : (không có)
+- Vai trò : Tên header mà máy chủ phía trước (nginx, ALB, v.v.) dùng để chuyển chứng chỉ máy khách đã kiểm tra: dấu vân tay SHA-256, hoặc PEM đã mã hóa URL (ví dụ X-Amzn-Mtls-Clientcert của ALB). Chỉ đọc từ proxy tin cậy (ADMIN_TRUST_PROXY_IPS).  
+<span class="red">※Máy chủ phía trước phải luôn ghi đè header này (để trống khi không kiểm tra chứng chỉ).</span>
+
+#### Kiểm tra nghiêm ngặt Content-Type của API
+- Khóa thiết lập : EXMENT_API_STRICT_CONTENT_TYPE
+- Giá trị mặc định : false
+- Vai trò : Khi là true, POST, PUT hoặc PATCH tới API và MCP có Content-Type khác application/json (hoặc multipart/form-data với API tệp đính kèm) sẽ bị lỗi 415.
+
+#### Đếm lượt gọi API theo độ nặng
+- Khóa thiết lập : EXMENT_API_RATE_COST
+- Giá trị mặc định : false
+- Vai trò : Khi là true, giới hạn truy cập API được đếm bằng điểm theo độ nặng của mỗi lần gọi (danh sách dữ liệu là 1 + 1 cho mỗi 50 dòng, v.v.). log: giới hạn như trước, điểm được đếm song song, và máy khách vượt giới hạn tính theo điểm được ghi vào nhật ký. false: mỗi lần gọi tính là 1.
+
+#### Thời gian tối đa tạm thời nâng giới hạn API
+- Khóa thiết lập : EXMENT_API_RATE_RAISE_MAX_HOURS
+- Giá trị mặc định : 24
+- Vai trò : Thời gian tối đa (giờ) quản trị viên hệ thống có thể nâng giới hạn truy cập của người dùng hoặc máy khách API ở màn hình "Tạm thời nâng giới hạn API".
+
+#### Mức trần khi tạm thời nâng giới hạn (lượt/phút)
+- Khóa thiết lập : EXMENT_API_MAX_RATE_LIMIT_CEILING
+- Giá trị mặc định : (không có. Không giới hạn)
+- Vai trò : Số lượt truy cập mỗi phút tối đa mà việc tạm thời nâng giới hạn API có thể cho phép. Dùng để giới hạn việc nâng, ví dụ trên SaaS.
+
+#### Số bản ghi trả về mỗi lần gọi MCP
+- Khóa thiết lập : EXMENT_MCP_MAX_ROWS
+- Giá trị mặc định : 50
+- Vai trò : Số bản ghi tối đa một lần gọi công cụ của [máy chủ MCP](/vi/mcp) trả về (tối đa 100).
+
+#### Số lần gọi MCP mỗi phút
+- Khóa thiết lập : EXMENT_MCP_CALLS_PER_MINUTE
+- Giá trị mặc định : 60
+- Vai trò : Số lần tối đa một người dùng có thể gọi máy chủ MCP trong 1 phút.
+
+#### Thời gian tối đa tìm dữ liệu MCP (giây)
+- Khóa thiết lập : EXMENT_MCP_SEARCH_SECONDS
+- Giá trị mặc định : 0
+- Vai trò : Thời gian tối đa (giây) search_data của MCP đọc dữ liệu. Sau đó trả về dữ liệu đã đọc và next_cursor để đọc tiếp. 0: không giới hạn (chỉ giới hạn thời gian của PHP).
 
 
 ### Danh sách (grid)
@@ -596,7 +813,7 @@ Chi tiết vui lòng xem [công việc chờ xử lý](/vi/workflow_task?id=thô
 #### Số ký tự tối đa của cột tùy chỉnh "Văn bản nhiều dòng", "Trình soạn thảo"
 - Khóa thiết lập : EXMENT_CHAR_LENGTH_LIMIT_COUNT
 - Giá trị mặc định : 63999
-- Vai trò : Số ký tự tối đa mà hệ thống cho phép thiết lập với cột tùy chỉnh "Văn bản nhiều dòng", "Trình soạn thảo"
+- Vai trò : Số ký tự tối đa có thể nhập vào cột tùy chỉnh "Văn bản nhiều dòng", "Trình soạn thảo". Đây cũng là giới hạn trên của "Số ký tự tối đa" của cột tùy chỉnh "Văn bản 1 dòng".
 
 #### Không dùng xóa logic, luôn xóa vật lý
 - Khóa thiết lập : EXMENT_DELETE_FORCE_CUSTOM_VALUE
@@ -642,6 +859,32 @@ Chi tiết vui lòng xem [công việc chờ xử lý](/vi/workflow_task?id=thô
     - 1 hoặc không thiết lập: class được đặt ở container cha của các thông tin tùy chọn như tệp đính kèm, bình luận
     - 2 : class được đặt ở container hiển thị các mục của cột tùy chỉnh
     - 3 : class được đặt ở cả 1 và 2 ở trên
+
+#### Số phiên bản cũ của tệp đính kèm được giữ
+- Khóa thiết lập : EXMENT_DOCUMENT_VERSION_LIMIT
+- Giá trị mặc định : 10
+- Vai trò : Khi thay thế tệp đính kèm, tệp cũ được giữ làm phiên bản cũ. Đây là số phiên bản cũ tối đa được giữ cho mỗi tệp đính kèm; phiên bản cũ nhất bị xóa trước. 0: không giữ.
+
+#### Số ngày giữ bản lưu trữ của dữ liệu đã xóa
+- Khóa thiết lập : EXMENT_DELETED_ARCHIVE_KEEP_DAYS
+- Giá trị mặc định : 365
+- Vai trò : Số ngày giữ bản lưu trữ của dữ liệu đã xóa vĩnh viễn khỏi [thùng rác](/trash). 0: giữ mãi.
+
+#### Nơi lưu bản lưu trữ của dữ liệu đã xóa
+- Khóa thiết lập : EXMENT_DELETED_ARCHIVE_DISK
+- Giá trị mặc định : (không có)
+- Vai trò : Ổ đĩa (disk) nơi sao chép các tệp của bản lưu trữ. Nếu không thiết lập, dùng cùng nơi lưu với tệp đính kèm.
+
+#### Thư mục của bản lưu trữ dữ liệu đã xóa
+- Khóa thiết lập : EXMENT_DELETED_ARCHIVE_FOLDER
+- Giá trị mặc định : archives/deleted
+- Vai trò : Thư mục trong nơi lưu bản lưu trữ.
+
+#### Phông chữ nhúng vào chứng từ
+- Khóa thiết lập : EXMENT_DOCUMENT_FONT_FILE
+- Giá trị mặc định : (không có)
+- Vai trò : Tệp phông TrueType được nhúng bởi [bố cục chứng từ](/vi/document_layout) có "font": "embedded" (chỉ nhúng các ký tự được dùng). Nếu không thiết lập, không nhúng phông vào PDF và dùng phông CID cid0jp.
+
 
 ### Thiết lập tổ chức
 
@@ -732,6 +975,16 @@ Chi tiết vui lòng xem [công việc chờ xử lý](/vi/workflow_task?id=thô
 - Giá trị mặc định : false
 - Vai trò : Khi đặt là true, chức năng thông báo phiên bản mới nhất hiển thị trên bảng điều khiển bị tắt.
 
+#### Số dòng tối đa của biểu đồ từ view danh sách
+- Khóa thiết lập : EXMENT_CHART_LIST_MAX_ROWS
+- Giá trị mặc định : 5000
+- Vai trò : Biểu đồ từ view danh sách vẽ mỗi dòng thành một điểm. Đây là số dòng tối đa được đọc; nếu nhiều hơn sẽ hiển thị thông báo. 0: không giới hạn. Với bảng lớn, hãy tạo biểu đồ bằng view tổng hợp.
+
+#### Thời gian giữ kết quả tổng hợp của biểu đồ (giây)
+- Khóa thiết lập : EXMENT_DASHBOARD_CACHE_SECONDS
+- Giá trị mặc định : 0
+- Vai trò : Số giây giữ kết quả tổng hợp của biểu đồ từ view tổng hợp. 0: tổng hợp mỗi lần hiển thị. Mỗi người dùng có kết quả riêng, và khi lưu hoặc xóa dữ liệu sẽ tổng hợp lại.
+
 #### Thay đổi màu của biểu đồ trên bảng điều khiển
 - Khóa thiết lập : EXMENT_CHART_BG_COLOR
 - Giá trị mặc định : #FF6384,#36A2EB,#FFCE56,#339900,#FF6633,#CC0099
@@ -797,6 +1050,56 @@ Vì có bối cảnh như trên, <span class="red">thiết lập này do bạn t
 Với storage như vậy, khi tải tệp, người dùng được chuyển hướng đến URL tạm thời của storage và trình duyệt tải tệp trực tiếp từ storage.  
 ※Thời hạn hiệu lực được kiểm tra lúc bắt đầu tải, nên dù hết thời hạn trong khi đang tải thì việc tải cũng không bị ngắt. Tuy nhiên, khi tiếp tục lại một lần tải bị ngắt do lỗi mạng, v.v., nếu đã hết thời hạn thì sẽ thất bại.
 
+
+
+#### Kích thước tối đa của tệp trên cloud storage gửi qua máy chủ
+- Khóa thiết lập : EXMENT_FILE_STREAM_MAX_BYTES
+- Giá trị mặc định : 20971520 (20MB)
+- Vai trò : Khi JavaScript của màn hình đọc tệp trên cloud storage (ví dụ xem trước tệp đính kèm), storage không cho màn hình đọc trực tiếp (CORS), nên tệp đến kích thước này (byte) được gửi qua máy chủ. Tệp lớn hơn được gửi trực tiếp từ storage. 0: không gửi qua máy chủ.
+
+
+### Chia sẻ tệp
+Các giá trị thiết lập chính của [chia sẻ tệp](/vi/file_server) (ai có thể tạo workspace, giới hạn tải lên, liên kết chia sẻ, xem trước, tìm kiếm, ghi nhật ký thao tác, v.v.) xem mục "Thiết lập chính (.env)" ở trang chia sẻ tệp. Các giá trị thiết lập khác như sau.
+
+| Khóa thiết lập | Giá trị mặc định | Vai trò |
+|----|----|----|
+| EXMENT_FILE_SERVER_REQUEST_MAX_FILES | 100 | Số tệp một liên kết nhận tệp nhận được (0: không giới hạn) |
+| EXMENT_FILE_SERVER_REQUEST_MAX_BYTES | 1073741824 (1GB) | Tổng dung lượng một liên kết nhận tệp nhận được (byte; 0: không giới hạn) |
+| EXMENT_FILE_SERVER_REQUEST_MAX_FILE_SIZE | 104857600 (100MB) | Kích thước tối đa của một tệp liên kết nhận tệp nhận (byte; 0: không giới hạn) |
+| EXMENT_FILE_SERVER_REQUEST_DENY_EXTENSIONS | (không có) | Các phần mở rộng liên kết nhận tệp từ chối (phân cách bằng dấu phẩy). Nếu không thiết lập, dùng danh sách mặc định của Exment |
+| EXMENT_FILE_SERVER_REQUEST_ALLOW_EXTENSIONS | (không có) | Chỉ nhận các phần mở rộng này (phân cách bằng dấu phẩy). Nếu không thiết lập, nhận tất cả trừ các phần mở rộng bị từ chối |
+| EXMENT_FILE_SERVER_ZIP_MAX_BYTES | 2147483648 (2GB) | Kích thước tối đa của thư mục tải xuống dạng zip (byte; 0: không giới hạn) |
+| EXMENT_FILE_SERVER_PREVIEW_MAX_PIXELS | 20000000 | Số pixel tối đa của ảnh được tạo thumbnail (0: không giới hạn) |
+| EXMENT_FILE_SERVER_PREVIEW_MAX_BYTES | 104857600 (100MB) | Kích thước tối đa của tệp được tạo bản xem trước bằng Imagick hoặc LibreOffice (byte; 0: không giới hạn) |
+| EXMENT_FILE_SERVER_SOFFICE_TIMEOUT | 120 | Thời gian chờ khi chuyển sang PDF bằng LibreOffice (giây) |
+| EXMENT_FILE_SERVER_SOFFICE_MAX_PDF_BYTES | 209715200 (200MB) | Kích thước tối đa của PDF nhận từ máy chủ chuyển đổi (byte) |
+| EXMENT_FILE_SERVER_TEXT_MAX_CHARS | 1000000 | Số ký tự tối đa lấy ra từ một tệp để tìm kiếm |
+| EXMENT_FILE_SERVER_TEXT_TIMEOUT | 120 | Thời gian chờ khi lấy văn bản từ tệp (giây) |
+| EXMENT_FILE_SERVER_OCR_LANG | jpn+eng | Ngôn ngữ dùng cho OCR (tesseract) |
+| EXMENT_FILE_SERVER_OCR_MAX_PAGES | 10 | Số trang tối đa của PDF được đọc bằng OCR |
+| EXMENT_FILE_SERVER_MEILI_INDEX | exment_files | Tên index khi tìm bằng Meilisearch |
+| EXMENT_FILE_SERVER_AUDIT_DAYS | 0 | Số ngày giữ nhật ký thao tác (0: giữ tất cả) |
+| EXMENT_FILE_SERVER_NOTIFY_MAIL | true | Có gửi thông báo cho người theo dõi qua email hay không |
+
+
+### Sao lưu
+Các giá trị thiết lập của [sao lưu và khôi phục](/vi/backup).
+
+| Khóa thiết lập | Giá trị mặc định | Vai trò |
+|----|----|----|
+| EXMENT_DB_DUMP_OPTIONS | (không có) | Tùy chọn thêm vào mysqldump (sao lưu), phân cách bằng khoảng trắng. Ví dụ: --skip-ssl-verify-server-cert |
+| EXMENT_DB_RESTORE_OPTIONS | (không có) | Tùy chọn thêm vào mysql (khôi phục), phân cách bằng khoảng trắng |
+| EXMENT_BACKUP_EXCLUDE_DATA_TABLES | (không có) | Các bảng không sao lưu dữ liệu (phân cách bằng dấu phẩy; định nghĩa bảng vẫn được sao lưu). Mã bưu chính (postal_codes) luôn bị loại trừ |
+| EXMENT_BACKUP_USE_QUEUE | true | Có chạy sao lưu từ màn hình bằng hàng đợi khi queue worker đang chạy hay không (khôi phục luôn chạy tại nơi được yêu cầu) |
+| EXMENT_BACKUP_JOB_TIMEOUT | 21600 | Thời gian tối đa của sao lưu chạy bằng hàng đợi (giây) |
+| EXMENT_BACKUP_STALE_MINUTES | 30 | Lần chạy không cập nhật tiến độ trong thời gian này (phút) được coi là đã dừng, và có thể bắt đầu lần chạy khác |
+| EXMENT_BACKUP_KEEP_RUNS | 100 | Số lần chạy giữ trong lịch sử (kèm nhật ký) |
+| EXMENT_BACKUP_LOG_MAX_BYTES | 1048576 | Kích thước tối đa nhật ký của một lần chạy (byte); sau đó chỉ ghi cảnh báo và lỗi |
+| EXMENT_BACKUP_NOTIFY | true | Có báo kết quả cho quản trị viên hệ thống hay không (biểu tượng thông báo và email) |
+| EXMENT_BACKUP_KEEP_SAFETY | 3 | Số bản sao lưu tự tạo trước khi khôi phục được giữ lại |
+| EXMENT_BACKUP_SKIP_UNCHANGED | true | Khi khôi phục, không ghi lại tệp giống hệt (kích thước và hash) |
+| EXMENT_BACKUP_LOW_FREE_BYTES | 1073741824 (1GB) | Hiển thị dung lượng trống ít khi dung lượng trống của nơi sao lưu thấp hơn giá trị này (hoặc gấp đôi bản sao lưu lớn nhất) |
+| EXMENT_BACKUP_VERIFY | true | Có kiểm tra bản sao lưu trước khi khôi phục hay không (sha256 và đọc mọi mục) |
 
 
 ### Biểu mẫu công khai (Google reCAPTCHA)
@@ -870,6 +1173,17 @@ Với storage như vậy, khi tải tệp, người dùng được chuyển hư�
 
 
 
+#### Số lần chạy được giữ của mỗi tác vụ theo lịch
+- Khóa thiết lập : EXMENT_SCHEDULED_JOBS_KEEP_RUNS
+- Giá trị mặc định : 20
+- Vai trò : Số lần chạy gần nhất của mỗi tác vụ được giữ ở màn hình [Tác vụ theo lịch](/vi/scheduled_jobs).
+
+#### Số lần thất bại trước khi báo tác vụ theo lịch
+- Khóa thiết lập : EXMENT_SCHEDULED_JOBS_ALERT_FAILURES
+- Giá trị mặc định : 3
+- Vai trò : Tác vụ thất bại liên tiếp số lần này sẽ hiển thị màu đỏ, và quản trị viên hệ thống được báo một lần (biểu tượng thông báo và email).
+
+
 ### Debug và dành cho nhà phát triển
 
 #### Chế độ chuyên gia
@@ -896,6 +1210,11 @@ Với storage như vậy, khi tải tệp, người dùng được chuyển hư�
 - Vai trò : Lúc Exment chạy SQL và "EXMENT_DEBUG_MODE_SQL" là true, khi đặt giá trị này là true thì danh sách các hàm gọi cũng được ghi vào log cùng với câu SQL. ※Dùng cho phát triển.
 
 
+#### Chế độ debug (xuất log SQL - hiển thị 1 hàm)
+- Khóa thiết lập : EXMENT_DEBUG_MODE_SQLFUNCTION1
+- Giá trị mặc định : false
+- Vai trò : Khi "EXMENT_DEBUG_MODE_SQL" là true, đặt true sẽ ghi vào log chỉ một hàm gọi cùng với câu SQL. ※Dùng cho phát triển.
+
 #### Chế độ debug (ghi log lập lịch)
 - Khóa thiết lập : EXMENT_DEBUG_MODE_SCHEDULE
 - Giá trị mặc định : false
@@ -904,21 +1223,21 @@ Với storage như vậy, khi tải tệp, người dùng được chuyển hư�
 ### Mã vạch 2D
 #### Tên hiển thị của nút (tiếng Nhật)
 - Khóa thiết lập : EXMENT_TEXT_QR_BUTTON_JA
-- Giá trị mặc định : (không có)
-- Vai trò : Thiết lập tên hiển thị tiếng Nhật của "二次元バーコード" ở phần tạo mới mã vạch 2D và tải xuống mã vạch 2D. Nếu không chỉ định thì là "二次元バーコード".
+- Giá trị mặc định : 二次元バーコード
+- Vai trò : Thiết lập tên hiển thị tiếng Nhật của "二次元バーコード" ở phần tạo mới mã vạch 2D và tải xuống mã vạch 2D.
 
 #### Tên hiển thị của nút (tiếng Anh)
 - Khóa thiết lập : EXMENT_TEXT_QR_BUTTON_EN
-- Giá trị mặc định : (không có)
-- Vai trò : Thiết lập tên hiển thị tiếng Anh của "二次元バーコード" ở phần tạo mới mã vạch 2D và tải xuống mã vạch 2D. Nếu không chỉ định thì là "2D barcode".
+- Giá trị mặc định : 2D barcode
+- Vai trò : Thiết lập tên hiển thị tiếng Anh của "二次元バーコード" ở phần tạo mới mã vạch 2D và tải xuống mã vạch 2D.
 
 ### Mã vạch 2D/JAN
 #### Tên hiển thị của nút (tiếng Nhật)
 - Khóa thiết lập : EXMENT_TEXT_SCAN_BUTTON_JA
-- Giá trị mặc định : (không có)
-- Vai trò : Thiết lập tên hiển thị tiếng Nhật của "二次元／JANバーコード" ở nút quét mã vạch 2D/JAN. Nếu không chỉ định thì là "二次元／JANバーコード".
+- Giá trị mặc định : 二次元／JANバーコード
+- Vai trò : Thiết lập tên hiển thị tiếng Nhật của "二次元／JANバーコード" ở nút quét mã vạch 2D/JAN.
 
 #### Tên hiển thị của nút (tiếng Anh)
 - Khóa thiết lập : EXMENT_TEXT_SCAN_BUTTON_EN
-- Giá trị mặc định : (không có)
-- Vai trò : Thiết lập tên hiển thị tiếng Anh của "二次元／JANバーコード" ở nút quét mã vạch 2D/JAN. Nếu không chỉ định thì là "2D barcode／JANcode".
+- Giá trị mặc định : 2D barcode／JANcode
+- Vai trò : Thiết lập tên hiển thị tiếng Anh của "二次元／JANバーコード" ở nút quét mã vạch 2D/JAN.

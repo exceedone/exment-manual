@@ -50,7 +50,7 @@ Hình dưới là cấu trúc thư mục gốc của Laravel. Trong đó, chủ 
 
 #### routes: Routing
 Viết routing của trang danh sách vào routes/web.php như sau.  
-※ Về các cách viết routing khác, vui lòng xem [giải thích về routing của Laravel](https://readouble.com/laravel/8.x/ja/routing.html).
+※ Về các cách viết routing khác, vui lòng xem [giải thích về routing của Laravel](https://laravel.com/docs/12.x/routing).
 
 ~~~
 <?php
@@ -82,7 +82,7 @@ Tạo IndexController.php trong thư mục app/Http/Controllers và viết như 
 - CustomTable: Model tương ứng với "bảng tùy chỉnh" của Exment.
 - CustomTable::getEloquent('information')->getValueModel(): Model dùng cho dữ liệu của bảng trong Exment. Nó biểu thị từng dữ liệu người dùng đã nhập.
 
-※ Về các cách viết controller khác, vui lòng xem [giải thích về controller của Laravel](https://readouble.com/laravel/8.x/ja/controllers.html).
+※ Về các cách viết controller khác, vui lòng xem [giải thích về controller của Laravel](https://laravel.com/docs/12.x/controllers).
 
 ~~~
 <?php
@@ -158,7 +158,7 @@ Tạo _layout.blade.php trong resources/views và viết như sau.
 ~~~
 
 Tạo index.blade.php trong resources/views và viết như sau.  
-※ Về các cách viết Blade khác, vui lòng xem [giải thích về Blade của Laravel](https://readouble.com/laravel/8.x/ja/blade.html).
+※ Về các cách viết Blade khác, vui lòng xem [giải thích về Blade của Laravel](https://laravel.com/docs/12.x/blade).
 
 ~~~
 @extends('_layout')

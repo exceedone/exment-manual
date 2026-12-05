@@ -149,10 +149,10 @@ class Plugin extends PluginViewBase
         });
 
         // When setting the filter (narrowing down)
-        static::setFilterFields($form, $this->custom_table);
+        $this->setFilterFields($form);
 
         // When setting the sort
-        static::setSortFields($form, $this->custom_table);
+        $this->setSortFields($form);
     }
     
     
