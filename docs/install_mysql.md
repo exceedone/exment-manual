@@ -133,7 +133,7 @@ net start MySQL84
 ## MySQL settings (Linux)
 These are the steps to install MySQL on Linux.  
 Note: add sudo to the beginning of the commands if necessary.  
-Note: if the installation destination is CentOS8, RHEL8 or the like, use the dnf command instead of yum.
+Note: these are the steps for AlmaLinux 9, Rocky Linux 9 and RHEL 9.
 
 The steps differ depending on whether MySQL5.7 is already installed.
 
@@ -147,7 +147,7 @@ The steps differ depending on whether MySQL5.7 is already installed.
 ~~~
 sudo killall mysqld; sudo killall mysqld_safe;
 sudo rpm -e --nodeps mysql57-community-release
-sudo yum remove mysql mysql-server mysql-client mysql-common mysql-devel mysql-community-client-plugins -y
+sudo dnf remove mysql mysql-server mysql-client mysql-common mysql-devel mysql-community-client-plugins -y
 ~~~
 
 - Install and start MySQL8.4.
@@ -162,37 +162,11 @@ Linux localhost.localdomain 5.14.0-503.11.1.el9_5.x86_64 #1 SMP PREEMPT_DYNAMIC 
 
 ~~~
 sudo rpm -ivh https://dev.mysql.com/get/mysql84-community-release-el9-2.noarch.rpm
-~~~
-<div style="margin-left: 2em;">as above.</div><br>
-
-~~~
-# For CENTOS STREAM
-
-rpm -ivh https://dev.mysql.com/get/mysql84-community-release-el9-2.noarch.rpm
-rpm --import https://repo.mysql.com/RPM-GPG-KEY-mysql-2023
-dnf clean packages
-dnf update -y
-
-# Install and start mysql-community-server
-dnf install mysql-community-server -y
-systemctl start mysqld
-systemctl enable mysqld
-~~~
-
-~~~
-# For CENTOS8
-sudo rpm -ivh https://dev.mysql.com/get/mysql84-community-release-el8-2.noarch.rpm
 sudo rpm --import https://repo.mysql.com/RPM-GPG-KEY-mysql-2023
 
-# Run this to check whether mysql-community-server exists
-sudo yum search mysql-community-server
-
-# If the command above shows a message that it does not exist, such as "Error: Unable to find a match: mysql-community-server", run the following command first
-sudo yum -y module disable mysql
-
-# Install and start mysql-community-server
-sudo yum -y install mysql-community-server
-sudo systemctl enable mysqld.service
+# Install mysql-community-server and enable automatic start
+sudo dnf -y install mysql-community-server
+sudo systemctl enable mysqld
 ~~~
 
 - Edit my.cnf.
@@ -224,38 +198,11 @@ Linux localhost.localdomain 5.14.0-503.11.1.el9_5.x86_64 #1 SMP PREEMPT_DYNAMIC 
 
 ~~~
 sudo rpm -ivh https://dev.mysql.com/get/mysql84-community-release-el9-2.noarch.rpm
-~~~
-<div style="margin-left: 2em;">as above.</div><br>
-
-~~~
-# For CENTOSSTREAM
-
-rpm -ivh https://dev.mysql.com/get/mysql84-community-release-el9-2.noarch.rpm
-rpm --import https://repo.mysql.com/RPM-GPG-KEY-mysql-2023
-dnf clean packages
-dnf update -y
-
-# Install and start mysql-community-server
-dnf install mysql-community-server -y
-systemctl start mysqld
-systemctl enable mysqld
-~~~
-
-
-~~~
-# For CENTOS 8
-sudo rpm -ivh https://dev.mysql.com/get/mysql84-community-release-el8-2.noarch.rpm
 sudo rpm --import https://repo.mysql.com/RPM-GPG-KEY-mysql-2023
 
-# Run this to check whether mysql-community-server exists
-sudo yum search mysql-community-server
-
-# If the command above shows a message that it does not exist, such as "Error: Unable to find a match: mysql-community-server", run the following command first
-sudo yum -y module disable mysql
-
-# Install and start mysql-community-server
-sudo yum -y install mysql-community-server
-sudo systemctl enable mysqld.service
+# Install mysql-community-server and enable automatic start
+sudo dnf -y install mysql-community-server
+sudo systemctl enable mysqld
 sudo systemctl start mysqld
 ~~~
 
@@ -268,23 +215,6 @@ cat /var/log/mysqld.log | grep -i 'temporary password'
 
 #A log like the following is shown, so check the password
 2025-03-25T04:35:28.567119Z 6 [Note] [MY-010454] [Server] A temporary password is generated for root@localhost: et5k>Y.b0eJ.
-~~~
-
-- (Optional) Disable the password policy.
-
-~~~
-vi /etc/my.cnf
-
-#Add the following validate_password
-[mysqld]
-validate_password=OFF
-~~~
-
-
-- Restart MySQL.
-
-~~~
-sudo systemctl restart mysqld
 ~~~
 
 - Do the initial settings of MySQL. Run the following command.
@@ -309,6 +239,12 @@ Reload privilege tables now? : y #Reload the privilege tables
 
 ~~~
 mysql -u root -p(password)
+~~~
+- (Optional) Disable the password policy. While logged in, run the following command.  
+Note: in MySQL 8.4, the password policy works as a component (validate_password). If you write "validate_password=OFF" in my.cnf, MySQL does not start.
+
+~~~
+UNINSTALL COMPONENT 'file://component_validate_password';
 ~~~
 - Edit my.cnf.
 

@@ -4,7 +4,7 @@ Use this when you want to use your own page as a dashboard item.
 This page explains how to make a plugin (dashboard), with buttons for clocking in and out as the example.
 
 ## Introduction
-Exment plugin pages are developed using the PHP framework [Laravel](http://laravel.jp/) and the admin library [exment-admin-core](https://github.com/exceedone/exment-admin-core) (based on laravel-admin / open-admin; laravel-admin in v6.x or earlier).  
+Exment plugin pages are developed using the PHP framework [Laravel](https://laravel.com/docs/12.x) and the admin library [exment-admin-core](https://github.com/exceedone/exment-admin-core) (based on laravel-admin / open-admin; laravel-admin in v6.x or earlier).  
 When developing a page, it is recommended that people with knowledge of Laravel develop it.  
 
 ## How to make

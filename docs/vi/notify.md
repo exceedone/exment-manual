@@ -44,6 +44,8 @@ Cũng có thể đính kèm tệp đã lưu.
 ### Thực hiện quy trình làm việc
 Khi quy trình làm việc được thực hiện, có thể thông báo cho người tạo dữ liệu hoặc người thực hiện tiếp theo.
 
+Đối tượng nhận thông báo này được chọn từ "Quản trị viên hệ thống", "Người tạo", "Người xử lý tiếp theo" (người dùng thực hiện hành động tiếp theo), "Người thực hiện" (người dùng đã thực hiện hành động), "Người dùng chỉ định" và "Tổ chức chỉ định". Không thể chọn "Người dùng có quyền".
+
 
 ### Biểu mẫu công khai: khi đăng ký dữ liệu xong, khi có lỗi
 Với biểu mẫu công khai, khi người dùng thông thường nhập dữ liệu và khi xảy ra lỗi, có thể gửi thông báo cho người dùng thông thường hoặc quản trị viên.  

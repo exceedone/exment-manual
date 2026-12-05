@@ -8,10 +8,10 @@ Open the ".env" file in the project folder and add a line in the form "setting k
 
 ~~~
 #Example.1
-EXMENT_API=false
+EXMENT_NOTIFY_NAVBAR=false
 
 #Example.2
-EXMENT_FILTER_SEARCH_FULL=true
+EXMENT_SEARCH_KEEP_DEFAULT_VIEW=true
 ~~~
 
 ※Please do not put a space before or after "=".
@@ -98,6 +98,37 @@ EXMENT_FILTER_SEARCH_FULL=true
 - Role : Set to true to disable the error handling added by the Exment package.
 
 
+#### Additional languages users can choose
+- Setting key : EXMENT_SYSTEM_LOCALE_OPTIONS
+- Default value : (None)
+- Role : Languages to add to the ones users can choose (Japanese, English and the languages included in Exment), separated by commas (e.g. fr,de). Only languages for which the display texts of Exment are translated are added.
+
+#### Use the language of the browser
+- Setting key : EXMENT_LOCALE_FROM_BROWSER
+- Default value : (None)
+- Role : Whether the language of the browser is used for a user who has not chosen a language. If not set, the system setting (advanced settings) decides (on by default). If set to true or false, this value takes priority over the system setting.
+
+#### Features the server keeps off
+- Setting key : EXMENT_FEATURES_LOCKED
+- Default value : (None)
+- Role : The keys of the features that cannot be used, whatever the administrators choose in [Feature management](/feature), separated by commas (e.g. file_server,studio). Used when some features are not offered (a SaaS, for example).
+
+#### Allow uploading plugins and editing their code
+- Setting key : EXMENT_PLUGIN_UPLOAD_ENABLED
+- Default value : true
+- Role : If false, plugins cannot be uploaded, installed from the market or have their code edited. A plugin runs PHP code on the server, so when several sites share one server, setting false and having the server operator place the plugins is recommended.
+
+#### Change server-wide settings from the tuning page
+- Setting key : EXMENT_TUNING_SERVER_ACTIONS
+- Default value : true
+- Role : If false, the buttons of the [Tuning](/tuning) page cannot change settings of the whole server (making or removing the config cache). Set false when several sites share one server.
+
+#### Paths answered during maintenance
+- Setting key : EXMENT_MAINTENANCE_EXEMPT_PATHS
+- Default value : /,/up
+- Role : The paths answered even during maintenance (exact match, GET and HEAD only), separated by commas. Used for the health check of a load balancer. ("/" only redirects to the login page.)
+
+
 ### Login
 #### Default login provider display
 - Setting key : EXMENT_SHOW_DEFAULT_LOGIN_PROVIDER
@@ -133,7 +164,7 @@ EXMENT_FILTER_SEARCH_FULL=true
 #### Login page header logo unused
 - Setting key : EXMENT_DISABLE_LOGIN_HEADER_LOGO
 - Default value : false
-- Role : If true, the header is not used on the login page, even if a logo is set in the Exment system setting.
+- Role : If true, the logo is not shown on the login page, even if a logo is set in the Exment system setting.
 
 #### Use two-factor authentication
 - Setting key : EXMENT_LOGIN_USE_2FACTOR
@@ -156,9 +187,99 @@ EXMENT_FILTER_SEARCH_FULL=true
 - Role : If true, the IP address restriction of the system setting is forcibly disabled. Use it, for example, when you can no longer access Exment because the IP address restriction was set wrongly. Please check [here](/additional_ip_filter) for details.
 
 
+#### Minimum password length
+- Setting key : EXMENT_PASSWORD_RULE_MIN
+- Default value : 8
+- Role : The minimum number of characters of a password.  
+※Not used when "Complex Password" is on in the login settings (then at least 12 characters).
+
+#### Maximum password length
+- Setting key : EXMENT_PASSWORD_RULE_MAX
+- Default value : 64
+- Role : The maximum number of characters of a password.
+
+#### Characters allowed in a password
+- Setting key : EXMENT_PASSWORD_RULE
+- Default value : ^[ -~]+$
+- Role : A regular expression of the characters a password may use. By default, half-width letters, digits, symbols and spaces.  
+※Not used when "Complex Password" is on in the login settings.
+
+#### Recommended password policy for a new site
+- Setting key : EXMENT_PASSWORD_POLICY_NEW_SITE
+- Default value : false
+- Role : If true, a site initialized from now on starts with the recommended password policy (complex passwords, a change at the first login, and no reuse of the last 5 passwords). An existing site is not changed. Administrators can change the policy later.
+
+#### Show the country and region in the mails of 2-step verification
+- Setting key : EXMENT_LOGIN_LOCATION_HEADERS
+- Default value : false
+- Role : If true, the country and region are read from the headers set by the CDN in front of the site (CloudFront, Cloudflare) and written in the mails of 2-step verification.  
+※Set this only when a CDN that always sets these headers is in front of the site. Without one, anyone can send these headers.
+
+#### Unit for counting IPv6 addresses
+- Setting key : EXMENT_IPV6_LIMIT_PREFIX
+- Default value : 64
+- Role : For the login failure count and the rate limits (such as the API), an IPv6 address is counted as its network of this prefix length (a client can take a new address within its /64). 128 counts each address.
+
+
+### Security
+#### X-Frame-Options of the admin pages
+- Setting key : EXMENT_X_FRAME_OPTIONS
+- Default value : SAMEORIGIN
+- Role : SAMEORIGIN: other sites cannot show the admin pages in a frame. DENY: no frame at all. Empty: the header is not sent. (Public forms do not get it, so they can be embedded in other sites.)
+
+#### Tags and attributes allowed in HTML
+- Setting key : EXMENT_HTML_ALLOWED, EXMENT_HTML_ALLOWED_ATTRIBUTES, EXMENT_CSS_ALLOWED_PROPERTIES, EXMENT_HTML_ALLOWED_EDITOR
+- Default value : (None. The default lists of Exment are used)
+- Role : Changes, in the format of HTML Purifier, the tags (EXMENT_HTML_ALLOWED), attributes (EXMENT_HTML_ALLOWED_ATTRIBUTES) and CSS properties (EXMENT_CSS_ALLOWED_PROPERTIES) kept when HTML such as the custom column "Text Editor" is shown, and the tags the editor (TinyMCE) can use (EXMENT_HTML_ALLOWED_EDITOR). If not set, default lists that allow only safe tags are used.  
+<span class="red">※Allowing tags such as script or iframe causes vulnerabilities. Normally, do not set these.</span>
+
+#### URL of the site for the security check
+- Setting key : EXMENT_SITE_PROBE_URL
+- Default value : (None)
+- Role : The URL the [security check](/security_check) uses to request pages of the site (headers, files that must not be seen from outside). If not set, APP_URL is used. Set it when the server itself cannot reach APP_URL (in a container, for example; http://web for docker-exment).
+
+#### Keys of the encrypted columns
+- Setting key : DATA_ENCRYPTION_KEYS
+- Default value : (None)
+- Role : The keys used by [encrypted columns](/column_encrypted). Write "id:key" pairs separated by commas; the first key encrypts. A key can be made with "php artisan exment:data-key generate". These keys are separate from APP_KEY.  
+<span class="red">※If a key is lost, the values encrypted with it cannot be read again. Keep a copy in a safe place.</span>
+
+#### Where the keys of the encrypted columns come from
+- Setting key : EXMENT_DATA_KEY_PROVIDER
+- Default value : env
+- Role : Where the keys of the encrypted columns are read from: env (DATA_ENCRYPTION_KEYS), aws_kms, aws_secrets_manager or vault. For the settings each one needs, see [here](/data_key_provider).
+
+#### Time an encrypted value stays shown (seconds)
+- Setting key : EXMENT_ENCRYPTED_REVEAL_SECONDS
+- Default value : 30
+- Role : The seconds a value of an encrypted column shown with the "Show" button stays shown before it is masked again.
+
+
+### Logs
+#### Permission of the log files
+- Setting key : EXMENT_LOG_FILE_PERMISSION
+- Default value : 0640
+- Role : The mode (octal) of a new file of the application log. When cron runs as a user other than the web server and writes the same file, set 0660. For details, see [here](/log_management).
+
+#### How the logs are written
+- Setting key : EXMENT_LOG_WRITE_MODE
+- Default value : after_response
+- Role : When the operation log, the login history and the last use of API keys are written: after_response (after the response is sent), queue (by the queue, when QUEUE_CONNECTION is not sync) or sync (at once, as before). A record that cannot be written is kept in storage/logs/exment-log-fallback.log.
+
+#### Database of the logs
+- Setting key : EXMENT_LOG_DB_CONNECTION
+- Default value : (None)
+- Role : A connection name of config/database.php for the log tables (login_logs, permission_change_logs, browser_logs, data_access_logs, data_access_daily). If not set, the default connection is used. On a site that already has the tables, run "php artisan exment:log-db --copy" after setting it.
+
+#### Warning size of the logs (MB)
+- Setting key : EXMENT_LOG_SIZE_WARN_MB
+- Default value : 1024
+- Role : When all the logs (tables, files, archives) are larger than this size (MB), a warning is shown on the log management page and in the security check. 0: no warning.
+
+
 ### Search
 #### Full text match when searching
-> This is now changed from the system setting screen.
+> This is now changed from the system setting screen. The former setting key "EXMENT_FILTER_SEARCH_FULL" is no longer used.
 
 
 #### With or without filter when transitioning from the search page to the list page
@@ -196,7 +317,7 @@ EXMENT_FILTER_SEARCH_FULL=true
 
 #### About the settings of the full-text search engine (Meilisearch)
 The following setting values beginning with "MEILISEARCH_" are the settings for using the full-text search engine "Meilisearch". Please check [here](/additional_meilisearch) for details.
-<span class="red">※Among these, we recommend setting "MEILISEARCH_HOST", "MEILISEARCH_KEY", "MEILISEARCH_INDEX", "MEILISEARCH_GLOBAL_SEARCH", "MEILISEARCH_REALTIME_SYNC", "MEILISEARCH_BATCH_SIZE", "MEILISEARCH_REPAIR_ENABLED", "MEILISEARCH_REPAIR_AT" and "MEILISEARCH_FILTER_MODE" from the menu "Admin Setting > System Setting (Detail Setting)". Once that screen is saved, the values on the screen take priority over the ".env" for these items, and changes in the ".env" are no longer reflected. For the points to note when setting them in the ".env", please check [here](/additional_meilisearch?id=setting-the-items-of-the-screen-in-the-env).</span>
+<span class="red">※Among these, we recommend setting "MEILISEARCH_HOST", "MEILISEARCH_KEY", "MEILISEARCH_INDEX", "MEILISEARCH_GLOBAL_SEARCH", "MEILISEARCH_REALTIME_SYNC", "MEILISEARCH_BATCH_SIZE", "MEILISEARCH_REPAIR_ENABLED", "MEILISEARCH_REPAIR_AT" and "MEILISEARCH_FILTER_MODE" from the menu "Settings: System > Full-text Search Settings" (in v7.2 and earlier, "Admin Setting > System Setting (Detail Setting)"). Once that screen is saved, the values on the screen take priority over the ".env" for these items, and changes in the ".env" are no longer reflected. For the points to note when setting them in the ".env", please check [here](/additional_meilisearch?id=setting-the-items-of-the-screen-in-the-env).</span>
 ※The setting values other than the above can be set only in the ".env".
 
 
@@ -362,12 +483,39 @@ Please check [here](/mailsend_setting) for details.
 - Setting key : EXMENT_ARCHIVE_MAIL_ATTACHMENT
 - Default value : false
 - Role : By setting to true, when an attachment is sent by mail from the screen, the attachment is zip-encrypted and sent.  
-The password for decryption is sent separately.
+The password for decryption is sent separately.  
+※The former setting key "ARCHIVE_MAIL_ATTACHMENT" can still be used.
 
 #### If the notification target is a logged-in user, skip the notification
 - Setting key : EXMENT_NOTIFY_SKIP_SELF_TARGET
 - Default value : true
 - Role : If true, a notification is skipped when its target is the logged-in user himself or herself. If false, the logged-in user is also notified.
+
+#### Refresh interval of the notification icon (seconds)
+- Setting key : EXMENT_NOTIFY_NAVBAR_INTERVAL
+- Default value : 60
+- Role : How often (seconds) the notification icon at the top right of the header checks for new notifications. A value below 30 is treated as 30. The open tabs of one browser share one check, and a hidden tab does not check.
+
+#### When the notifications of a save are made
+- Setting key : EXMENT_NOTIFY_MODE
+- Default value : (None. Decided automatically as below)
+- Role : When the notifications of a saved record are made: queue (by the queue worker), after_response (after the response is sent, in the same process) or sync (while the save waits, as before v7.3). If not set: queue when QUEUE_CONNECTION is not sync; otherwise after_response for a save from the screen and sync in a command. For details, see [here](/additional_queue).
+
+#### Days a failed mail is kept
+- Setting key : EXMENT_MAIL_QUEUE_KEEP_DAYS
+- Default value : 30
+- Role : While the "Failed Mails and Queue" page is used, the days a mail that could not be sent is kept (encrypted). While it is kept, it can be sent again from the page.
+
+#### Refuse webhooks to private networks
+- Setting key : EXMENT_NOTIFY_WEBHOOK_DENY_PRIVATE
+- Default value : false
+- Role : Webhooks (Slack, Teams and so on) are never sent to the server itself or to link-local addresses. If true, private networks (10/8, 172.16/12, 192.168/16, fc00::/7) are refused too. Used on a service shared by many users.
+
+#### Hosts webhooks may be sent to
+- Setting key : EXMENT_NOTIFY_WEBHOOK_ALLOW_HOSTS
+- Default value : (None)
+- Role : Host names webhooks may be sent to even though their address is refused as above, separated by commas (e.g. localhost,chat.internal).
+
 
 ### Workflow
 
@@ -451,17 +599,24 @@ Please check [Pending tasks](/workflow_task?id=notifying-the-other-members-of-th
 #### Number of earthquake information records to get
 - Setting key : EXMENT_SAFETY_CHECK_FEED_LIMIT
 - Default value : 10
-- Role : The number of the latest earthquake information records obtained in one check (every minute). Set a value from 1 to 100.
+- Role : The number of the latest earthquake information records obtained in one check. Set a value from 1 to 100. (The interval of the checks is set with "EXMENT_SAFETY_CHECK_WATCH_INTERVAL".)
+
+#### Interval of checking earthquake information (minutes)
+- Setting key : EXMENT_SAFETY_CHECK_WATCH_INTERVAL
+- Default value : 5
+- Role : How often (minutes) the earthquake information is checked: 1, 5, 10 or 15. Any other value is treated as 5.
+
 
 ### API
 
 #### API enabled / disabled
-> This is now changed from the system setting screen.
+> This is now changed from the system setting screen. The setting key "EXMENT_API" is only used as the initial value while no value is saved in the system settings.
 
 #### Standard number of API acquisitions
 - Setting key : EXMENT_API_DEFAULT_DATA_COUNT
 - Default value : 20
-- Role : The number of records obtained when count is not used in getting a data list with the API.
+- Role : The number of records obtained when count is not given in getting a data list with the API.  
+※The former setting key "API_DEFAULT_DATA_COUNT" can still be used.
 
 #### API list Maximum number of acquisitions
 - Setting key : EXMENT_API_MAX_DATA_COUNT
@@ -489,6 +644,68 @@ Please check [Pending tasks](/workflow_task?id=notifying-the-other-members-of-th
 - Setting key : EXMENT_API_APPEND_LABEL
 - Default value : false
 - Role : By setting to true, the label column can be included when a data list is obtained, or when data is created or updated.
+
+
+#### Longest validity of an API key (days)
+- Setting key : EXMENT_API_KEY_MAX_DAYS
+- Default value : 365
+- Role : The longest validity, in days, of an [API key](/api_key) (up to 365).
+
+#### Longest validity of an API key of an SSO user (days)
+- Setting key : EXMENT_API_KEY_MAX_DAYS_SSO
+- Default value : 30
+- Role : The longest validity, in days, of an API key made by a user who logged in with SSO. It is shorter because Exment is not told when the IdP stops the user.
+
+#### API keys per user
+- Setting key : EXMENT_API_KEY_MAX_PER_USER
+- Default value : 10
+- Role : The most API keys one user can have at the same time.
+
+#### Require a client certificate for API keys
+- Setting key : ADMIN_API_KEY_REQUIRE_CLIENT_CERT
+- Default value : false
+- Role : If true, no API key works without a client certificate. The certificate is read from the header of ADMIN_API_CLIENT_CERT_HEADER. For details, see [here](/api_key).
+
+#### Header of the client certificate
+- Setting key : ADMIN_API_CLIENT_CERT_HEADER
+- Default value : (None)
+- Role : The name of the header in which the front server (nginx, ALB, etc.) gives the client certificate it checked: its SHA-256 fingerprint, or the URL-encoded PEM (e.g. X-Amzn-Mtls-Clientcert of ALB). It is read only from a trusted proxy (ADMIN_TRUST_PROXY_IPS).  
+<span class="red">※The front server must always set (overwrite) this header, empty when it did not check a certificate.</span>
+
+#### Check the Content-Type of the API strictly
+- Setting key : EXMENT_API_STRICT_CONTENT_TYPE
+- Default value : false
+- Role : If true, a POST, PUT or PATCH to the API and MCP whose Content-Type is not application/json (or multipart/form-data for the attachment API) gets a 415 error.
+
+#### Count API calls by their weight
+- Setting key : EXMENT_API_RATE_COST
+- Default value : false
+- Role : If true, the rate limits of the API are counted in points by the weight of each call (a data list is 1 + 1 for every 50 rows, and so on). log: limited as before, the points are counted beside, and a client over the limit in points is logged. false: every call counts as 1.
+
+#### Longest temporary raise of the API rate limit
+- Setting key : EXMENT_API_RATE_RAISE_MAX_HOURS
+- Default value : 24
+- Role : The longest time (hours) a system administrator can raise the rate limit of a user or an API client on the "Temporary raise of the API rate limit" page.
+
+#### Ceiling of a temporary raise (requests per minute)
+- Setting key : EXMENT_API_MAX_RATE_LIMIT_CEILING
+- Default value : (None. No ceiling)
+- Role : The most requests per minute a temporary raise of the API rate limit may give. Used to limit raises, on a SaaS for example.
+
+#### Records returned by one MCP call
+- Setting key : EXMENT_MCP_MAX_ROWS
+- Default value : 50
+- Role : The most records one tool call of the [MCP server](/mcp) returns (up to 100).
+
+#### MCP calls per minute
+- Setting key : EXMENT_MCP_CALLS_PER_MINUTE
+- Default value : 60
+- Role : The most calls one user can make to the MCP server per minute.
+
+#### Longest time of an MCP data search (seconds)
+- Setting key : EXMENT_MCP_SEARCH_SECONDS
+- Default value : 0
+- Role : The longest time (seconds) search_data of MCP reads records. Then it answers with what it has read and next_cursor to read on. 0: no limit (only the time limit of PHP).
 
 
 ### List (grid)
@@ -596,7 +813,7 @@ Please check [Pending tasks](/workflow_task?id=notifying-the-other-members-of-th
 #### Maximum number of characters of the custom columns "Multi-line text" and "Editor"
 - Setting key : EXMENT_CHAR_LENGTH_LIMIT_COUNT
 - Default value : 63999
-- Role : The maximum number of characters of the custom columns "Multiple-Line Text" and "Text Editor" that can be set as the system
+- Role : The maximum number of characters that can be entered in the custom columns "Multiple-Line Text" and "Text Editor". It is also the upper limit of "Max length" of the custom column "One-Line Text".
 
 #### Always perform physical deletion without using logical deletion
 - Setting key : EXMENT_DELETE_FORCE_CUSTOM_VALUE
@@ -642,6 +859,32 @@ Please check [Pending tasks](/workflow_task?id=notifying-the-other-members-of-th
     - 1 OR no setting: the class is set on the parent container of the option information, such as attachments and comments
     - 2 : the class is set on the container that displays the custom column items
     - 3 : the class is set on both 1 and 2 above
+
+#### Older versions kept of an attachment
+- Setting key : EXMENT_DOCUMENT_VERSION_LIMIT
+- Default value : 10
+- Role : When an attachment is replaced, the file it had is kept as an older version. This is the most older versions kept per attachment; the oldest are deleted first. 0 keeps none.
+
+#### Days the archive of deleted data is kept
+- Setting key : EXMENT_DELETED_ARCHIVE_KEEP_DAYS
+- Default value : 365
+- Role : The days the archive of data deleted for good from the [trash](/trash) is kept. 0: kept forever.
+
+#### Where the archive of deleted data is stored
+- Setting key : EXMENT_DELETED_ARCHIVE_DISK
+- Default value : (None)
+- Role : The disk the files of the archive are copied to. If not set, the same disk as the attachments.
+
+#### Folder of the archive of deleted data
+- Setting key : EXMENT_DELETED_ARCHIVE_FOLDER
+- Default value : archives/deleted
+- Role : The folder in the disk of the archive.
+
+#### Font embedded in documents
+- Setting key : EXMENT_DOCUMENT_FONT_FILE
+- Default value : (None)
+- Role : The TrueType font file embedded by a [document layout](/document_layout) with "font": "embedded" (only the letters used are embedded). If not set, no font is embedded and the CID font cid0jp is used.
+
 
 ### Organization settings
 
@@ -732,6 +975,16 @@ Please check [Pending tasks](/workflow_task?id=notifying-the-other-members-of-th
 - Default value : false
 - Role : By setting to true, the latest version notice displayed on the dashboard is disabled.
 
+#### Max rows of a chart of a list view
+- Setting key : EXMENT_CHART_LIST_MAX_ROWS
+- Default value : 5000
+- Role : A chart of a list view draws one point per row. This is the most rows it reads; when there are more, it says so. 0: no limit. For a large table, make the chart with a summary view.
+
+#### Time the aggregation of a chart is kept (seconds)
+- Setting key : EXMENT_DASHBOARD_CACHE_SECONDS
+- Default value : 0
+- Role : The seconds the aggregation of a chart of a summary view is kept. 0: aggregated on every display. Each user has their own, and saving or deleting a record aggregates again.
+
 #### Change the color of the dashboard graph display
 - Setting key : EXMENT_CHART_BG_COLOR
 - Default value : #FF6384,#36A2EB,#FFCE56,#339900,#FF6633,#CC0099
@@ -797,6 +1050,56 @@ Because of this background, <span class="red">please make this setting at your o
 With such a storage, downloading a file redirects to the temporary URL of the storage, and the browser downloads the file directly from the storage.  
 ※The validity period is checked when the download starts, so a download is not interrupted even if the validity period passes during the download. However, resuming a download that was interrupted, for example by a communication error, fails if the validity period has passed.
 
+
+
+#### Max size of a cloud storage file sent through the server
+- Setting key : EXMENT_FILE_STREAM_MAX_BYTES
+- Default value : 20971520 (20MB)
+- Role : When JavaScript of a page reads a file of a cloud storage (the preview of an attachment, for example), the storage does not let the page read it (CORS), so a file up to this size (bytes) is sent through the server. A larger file is sent from the storage. 0: never through the server.
+
+
+### File sharing
+For the main settings of [file sharing](/file_server) (who can make a workspace, upload limits, share links, preview, search, audit and so on), see "Main settings (.env)" on the file sharing page. The other settings are as follows.
+
+| Setting key | Default value | Role |
+|----|----|----|
+| EXMENT_FILE_SERVER_REQUEST_MAX_FILES | 100 | Files one request link takes (0: no limit) |
+| EXMENT_FILE_SERVER_REQUEST_MAX_BYTES | 1073741824 (1GB) | Total size one request link takes (bytes; 0: no limit) |
+| EXMENT_FILE_SERVER_REQUEST_MAX_FILE_SIZE | 104857600 (100MB) | Largest file a request link takes (bytes; 0: no limit) |
+| EXMENT_FILE_SERVER_REQUEST_DENY_EXTENSIONS | (None) | Extensions a request link refuses (comma separated). If not set, the default list of Exment |
+| EXMENT_FILE_SERVER_REQUEST_ALLOW_EXTENSIONS | (None) | The only extensions a request link takes (comma separated). If not set, all but the refused ones |
+| EXMENT_FILE_SERVER_ZIP_MAX_BYTES | 2147483648 (2GB) | Largest folder downloaded as a zip (bytes; 0: no limit) |
+| EXMENT_FILE_SERVER_PREVIEW_MAX_PIXELS | 20000000 | Largest image a thumbnail is made of, in pixels (0: no limit) |
+| EXMENT_FILE_SERVER_PREVIEW_MAX_BYTES | 104857600 (100MB) | Largest file made into a preview by Imagick or LibreOffice (bytes; 0: no limit) |
+| EXMENT_FILE_SERVER_SOFFICE_TIMEOUT | 120 | Timeout of the conversion to PDF by LibreOffice (seconds) |
+| EXMENT_FILE_SERVER_SOFFICE_MAX_PDF_BYTES | 209715200 (200MB) | Largest PDF taken from the converter (bytes) |
+| EXMENT_FILE_SERVER_TEXT_MAX_CHARS | 1000000 | Most characters taken from one file for the search |
+| EXMENT_FILE_SERVER_TEXT_TIMEOUT | 120 | Timeout of taking the text out of a file (seconds) |
+| EXMENT_FILE_SERVER_OCR_LANG | jpn+eng | Languages of the OCR (tesseract) |
+| EXMENT_FILE_SERVER_OCR_MAX_PAGES | 10 | Most pages of a PDF read by the OCR |
+| EXMENT_FILE_SERVER_MEILI_INDEX | exment_files | Index name when searching with Meilisearch |
+| EXMENT_FILE_SERVER_AUDIT_DAYS | 0 | Days the audit lines are kept (0: keep all) |
+| EXMENT_FILE_SERVER_NOTIFY_MAIL | true | Whether the notices to followers are also sent by mail |
+
+
+### Backup
+Settings of [backup and restore](/backup).
+
+| Setting key | Default value | Role |
+|----|----|----|
+| EXMENT_DB_DUMP_OPTIONS | (None) | Options added to mysqldump (backup), separated by spaces. e.g. --skip-ssl-verify-server-cert |
+| EXMENT_DB_RESTORE_OPTIONS | (None) | Options added to mysql (restore), separated by spaces |
+| EXMENT_BACKUP_EXCLUDE_DATA_TABLES | (None) | Tables whose rows are not backed up (comma separated; their definition is). The postal codes (postal_codes) are never in a backup |
+| EXMENT_BACKUP_USE_QUEUE | true | Whether a backup from the screen runs in the queue when a queue worker runs (a restore always runs where it is asked) |
+| EXMENT_BACKUP_JOB_TIMEOUT | 21600 | Longest time of a backup in the queue (seconds) |
+| EXMENT_BACKUP_STALE_MINUTES | 30 | A run without progress for this long (minutes) is treated as stopped, and another may start |
+| EXMENT_BACKUP_KEEP_RUNS | 100 | Runs kept in the history (with their logs) |
+| EXMENT_BACKUP_LOG_MAX_BYTES | 1048576 | Size of the log of a run (bytes); after that, only warnings and errors |
+| EXMENT_BACKUP_NOTIFY | true | Whether the result is told to the system administrators (the notification icon and a mail) |
+| EXMENT_BACKUP_KEEP_SAFETY | 3 | Backups made before a restore that are kept |
+| EXMENT_BACKUP_SKIP_UNCHANGED | true | A restore does not write again a file that is the same (size and hash) |
+| EXMENT_BACKUP_LOW_FREE_BYTES | 1073741824 (1GB) | The free space of the backup disk is shown as low under this (or two of the largest backup) |
+| EXMENT_BACKUP_VERIFY | true | Whether a backup is checked before it is restored (its sha256, every entry read) |
 
 
 ### Public form (Google reCAPTCHA)
@@ -870,6 +1173,17 @@ With such a storage, downloading a file redirects to the temporary URL of the st
 
 
 
+#### Runs kept of each scheduled job
+- Setting key : EXMENT_SCHEDULED_JOBS_KEEP_RUNS
+- Default value : 20
+- Role : How many of the last runs of each job are kept on the [Scheduled Jobs](/scheduled_jobs) page.
+
+#### Failures before a scheduled job alerts
+- Setting key : EXMENT_SCHEDULED_JOBS_ALERT_FAILURES
+- Default value : 3
+- Role : A job whose last runs failed this many times in a row is shown in red, and the system administrators are told once (the notification icon and a mail).
+
+
 ### For debug and developers
 
 #### Expert mode
@@ -896,6 +1210,11 @@ With such a storage, downloading a file redirects to the temporary URL of the st
 - Role : When Exment runs SQL and "EXMENT_DEBUG_MODE_SQL" is true, setting this to true outputs the list of the calling functions to the log together with the SQL statement. ※For development.
 
 
+#### Debug mode (SQL log output - one function)
+- Setting key : EXMENT_DEBUG_MODE_SQLFUNCTION1
+- Default value : false
+- Role : When "EXMENT_DEBUG_MODE_SQL" is true, setting this to true logs only one calling function together with the SQL statement. ※For development.
+
 #### Debug mode (Scheduling log output))
 - Setting key : EXMENT_DEBUG_MODE_SCHEDULE
 - Default value : false
@@ -904,21 +1223,21 @@ With such a storage, downloading a file redirects to the temporary URL of the st
 ### 2D Barcode
 #### Button Display Name (Japanese)
 - Setting key : EXMENT_TEXT_QR_BUTTON_JA
-- Default value : (None)
-- Role : Sets the Japanese display name of "2D barcode" for creating a new 2D barcode and downloading 2D barcodes. If it is not specified, "二次元バーコード" is used.
+- Default value : 二次元バーコード
+- Role : Sets the Japanese display name of "2D barcode" for creating a new 2D barcode and downloading 2D barcodes.
 
 #### Button Display Name (English)
 - Setting key : EXMENT_TEXT_QR_BUTTON_EN
-- Default value : (None)
-- Role : Sets the English display name of "2D barcode" for creating a new 2D barcode and downloading 2D barcodes. If it is not specified, "2D barcode" is used.
+- Default value : 2D barcode
+- Role : Sets the English display name of "2D barcode" for creating a new 2D barcode and downloading 2D barcodes.
 
 ### 2D/JAN Barcode
 #### Button Display Name (Japanese)
 - Setting key : EXMENT_TEXT_SCAN_BUTTON_JA
-- Default value : (None)
-- Role : Sets the Japanese display name of "2D barcode/JANcode" on the button for reading 2D/JAN barcodes. If it is not specified, "二次元／JANバーコード" is used.
+- Default value : 二次元／JANバーコード
+- Role : Sets the Japanese display name of "2D barcode/JANcode" on the button for reading 2D/JAN barcodes.
 
 #### Button Display Name (English)
 - Setting key : EXMENT_TEXT_SCAN_BUTTON_EN
-- Default value : (None)
-- Role : Sets the English display name of "2D barcode/JANcode" on the button for reading 2D/JAN barcodes. If it is not specified, "2D barcode／JANcode" is used.
+- Default value : 2D barcode／JANcode
+- Role : Sets the English display name of "2D barcode/JANcode" on the button for reading 2D/JAN barcodes.

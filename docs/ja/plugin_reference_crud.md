@@ -27,7 +27,8 @@ CRUDページのクラスで使える関数・プロパティをまとめてい�
 | ---- | ---- | ---- |
 | title | string | 各ページに表示するタイトル |
 | description | string | 各ページに表示する説明文 |
-| icon | string | 各ページに表示するアイコン |
+| icon | string | 各ページに表示するアイコン。config.json に `icon` を書いたときは、そちらが優先されます |
+| gridClass・showClass・createClass・editClass・deleteClass | string | 一覧・詳細・新規作成・編集・削除の画面を作るクラスの名前。画面を大きく変えたいときに、`PluginCrud\CrudGrid` などを継承したクラスに変えます |
 
 
 ### 関数一覧
@@ -78,8 +79,8 @@ CRUDページのクラスで使える関数・プロパティをまとめてい�
 
 
 #### getAuthType
-CRUDページの認証種類文字列を返却します。  
-※Exmentのログインとは別に、このCRUDページにアクセスするための認証を設定することができます。アクセスしたいサービスの種類によって、認証種類を設定してください。
+CRUDページの認証の種類を表す文字列を返却します。  
+※Exmentのログインとは別に、このCRUDページにアクセスするための認証を設定できます。アクセスしたいサービスの種類によって、認証種類を設定してください。
 
 
 ##### 認証種類
@@ -88,7 +89,7 @@ CRUDページの認証種類文字列を返却します。
 | (null) | 認証なし | CRUDページ専用の認証を行わない場合です。既定値です。 |
 | key | アクセスキー | プラグインの設定ページにて、アクセスキーを設定します。アクセスキーが入力されていなかった場合、エラーが表示されます。 |
 | id_password | IDパスワード | プラグインの設定ページにて、IDとパスワードを設定します。IDとパスワードが入力されていなかった場合、エラーが表示されます。 |
-| oauth | OAuth | ログイン設定画面にて、OAuth設定を行います。ユーザーがCRUDページにアクセスを行う時に、OAuthログインを行います。OAuthログインが実行できた場合のみ、CRUDページにアクセスできます。ならびに、アクセストークンも使用できます。 |
+| oauth | OAuth | ログイン設定画面にて、OAuth設定を行います。ユーザーがCRUDページにアクセスするときに、OAuthでログインします。ログインできた場合のみ、CRUDページにアクセスできます。また、アクセストークンも使えます。 |
 
 
 
@@ -163,9 +164,9 @@ CRUDページの認証種類文字列を返却します。
 | 名前 | 種類 | 説明 |
 | ---- | ---- | ---- |
 | $options | array | 一覧画面表示で使用するオプション |
-| $options['per_page'] | int | 1ページで表示する件数 |
-| $options['page'] | int | ページ番号 |
-| $options['query'] | string | 検索を実施する際の検索文字列 |
+| $options['per_page'] | int | 1ページで表示する件数。画面で選んでいないときは入りません |
+| $options['page'] | int | ページ番号。初期値は 1 |
+| $options['query'] | string | 検索するときの検索文字列 |
 
 
 ##### 戻り値
@@ -238,7 +239,7 @@ CRUDページの認証種類文字列を返却します。
 | 名前 | 種類 | 説明 |
 | ---- | ---- | ---- |
 | $options | array | 一覧画面表示で使用するオプション |
-| $options['query'] | string | 検索を実施する際の検索文字列 |
+| $options['query'] | string | 検索するときの検索文字列 |
 
 
 ##### 戻り値
@@ -293,7 +294,7 @@ CRUDページの認証種類文字列を返却します。
 
 
 #### getChunkCount
-データの一覧をページネーション形式で取得する際、一度に取得する件数を返却します。  
+エクスポートで全件を出力するときに、getPaginate を 1 回呼ぶごとに取得する件数を返却します（`$options['per_page']` に入ります）。  
 
 ##### 引数
 なし
@@ -370,13 +371,13 @@ CRUDページの認証種類文字列を返却します。
 ---
 
 #### ★postCreate
-データの新規作成を実施します。  
-戻り値には、作成したデータのキー値を返却してください。  
+データを新規作成します。  
+戻り値には、作成したデータのキー値を返却してください。保存のあと、そのデータの詳細画面に移ります。  
 
 ##### 引数
 | 名前 | 種類 | 説明 |
 | ---- | ---- | ---- |
-| $posts | array | ユーザーが入力したデータ。連想配列。 |
+| $posts | array | ユーザーが入力したデータ。連想配列。getFieldDefinitionsで"create"を設定した項目だけが入ります（"primary"の項目は入りません）。setFormで独自に足した項目も、getFieldDefinitionsに定義してください。 |
 | $options | array | 現在未使用。予約引数。 |
 
 
@@ -426,14 +427,14 @@ CRUDページの認証種類文字列を返却します。
 ---
 
 #### ★putEdit
-データの編集を実施します。  
-戻り値には、編集したデータのキー値を返却してください。  
+データを編集します。  
+戻り値には、編集したデータのキー値を返却してください。保存のあと、そのデータの詳細画面に移ります。  
 
 ##### 引数
 | 名前 | 種類 | 説明 |
 | ---- | ---- | ---- |
-| $id | string | 編集を実施する対象のキー値 |
-| $posts | array | ユーザーが入力したデータ。連想配列。 |
+| $id | string | 編集するデータのキー値 |
+| $posts | array | ユーザーが入力したデータ。連想配列。getFieldDefinitionsで"edit"を設定した項目だけが入ります（"primary"の項目は入りません）。 |
 | $options | array | 現在未使用。予約引数。 |
 
 
@@ -483,12 +484,13 @@ CRUDページの認証種類文字列を返却します。
 ---
 
 #### ★delete
-データの削除を実施します。  
+データを削除します。  
+この関数は、関数deletesから1件ずつ呼ばれます（一覧画面でまとめて削除したときも同じです）。戻り値は使われません。  
 
 ##### 引数
 | 名前 | 種類 | 説明 |
 | ---- | ---- | ---- |
-| $id | string | 削除を実施する対象のキー値 |
+| $id | string | 削除するデータのキー値 |
 | $options | array | 現在未使用。予約引数。 |
 
 
@@ -528,8 +530,9 @@ CRUDページの認証種類文字列を返却します。
 ---
 
 #### enableCreate
-新規作成を実施できるかどうかを判定し、boolean型で返却します。  
-連携サービスが新規作成に対応していない場合や、ユーザーによって新規作成を行わせない場合は、falseを返却してください。
+新規作成できるかどうかを判定し、boolean型で返却します。  
+連携サービスが新規作成に対応していない場合や、一部のユーザーに新規作成させない場合は、falseを返却してください。  
+※ボタンやリンクを出さないだけです。URLを直接開いたときは止まらないため、必要なときは、postCreate・putEdit・deleteの中でも確認してください。  
 
 ##### 引数
 | 名前 | 種類 | 説明 |
@@ -546,8 +549,9 @@ CRUDページの認証種類文字列を返却します。
 
 
 #### enableEditAll
-編集を実施できるかどうかを判定し、boolean型で返却します。  
-連携サービスが編集に対応していない場合や、ユーザーによって編集を行わせない場合は、falseを返却してください。
+編集できるかどうかを判定し、boolean型で返却します。  
+連携サービスが編集に対応していない場合や、一部のユーザーに編集させない場合は、falseを返却してください。  
+※ボタンやリンクを出さないだけです。URLを直接開いたときは止まらないため、必要なときは、postCreate・putEdit・deleteの中でも確認してください。  
 
 ##### 引数
 | 名前 | 種類 | 説明 |
@@ -564,13 +568,14 @@ CRUDページの認証種類文字列を返却します。
 
 
 #### enableEdit
-指定のデータに対し、データ編集を実施できるかどうかを判定し、boolean型で返却します。  
-連携サービスが編集に対応していない場合や、ユーザーによって編集を行わせない場合は、falseを返却してください。
+指定のデータを編集できるかどうかを判定し、boolean型で返却します。  
+連携サービスが編集に対応していない場合や、一部のユーザーに編集させない場合は、falseを返却してください。  
+※ボタンやリンクを出さないだけです。URLを直接開いたときは止まらないため、必要なときは、postCreate・putEdit・deleteの中でも確認してください。  
 
 ##### 引数
 | 名前 | 種類 | 説明 |
 | ---- | ---- | ---- |
-| $value | mixed | IDに該当する値。 |
+| $value | mixed | 一覧画面では、その行のデータ。詳細画面・編集画面では、キー値。 |
 | $options | array | 現在未使用。予約引数。 |
 
 
@@ -584,8 +589,9 @@ CRUDページの認証種類文字列を返却します。
 
 
 #### enableDeleteAll
-データ削除を実施できるかどうかを判定し、boolean型で返却します。  
-連携サービスが削除に対応していない場合や、ユーザーによって削除を行わせない場合は、falseを返却してください。
+削除できるかどうかを判定し、boolean型で返却します。  
+連携サービスが削除に対応していない場合や、一部のユーザーに削除させない場合は、falseを返却してください。  
+※ボタンやリンクを出さないだけです。URLを直接開いたときは止まらないため、必要なときは、postCreate・putEdit・deleteの中でも確認してください。  
 
 ##### 引数
 | 名前 | 種類 | 説明 |
@@ -601,13 +607,14 @@ CRUDページの認証種類文字列を返却します。
 ---
 
 #### enableDelete
-指定のデータに対し、データ削除を実施できるかどうかを判定し、boolean型で返却します。  
-連携サービスが削除に対応していない場合や、ユーザーによって削除を行わせない場合は、falseを返却してください。
+指定のデータを削除できるかどうかを判定し、boolean型で返却します。  
+連携サービスが削除に対応していない場合や、一部のユーザーに削除させない場合は、falseを返却してください。  
+※ボタンやリンクを出さないだけです。URLを直接開いたときは止まらないため、必要なときは、postCreate・putEdit・deleteの中でも確認してください。  
 
 ##### 引数
 | 名前 | 種類 | 説明 |
 | ---- | ---- | ---- |
-| $value | mixed | IDに該当する値。 |
+| $value | mixed | 一覧画面では、その行のデータ。詳細画面・編集画面では、キー値。 |
 | $options | array | 現在未使用。予約引数。 |
 
 
@@ -621,8 +628,8 @@ CRUDページの認証種類文字列を返却します。
 
 
 #### enableExport
-データエクスポートを実施できるかどうかを判定し、boolean型で返却します。  
-データエクスポートは、場合によって、サービスのすべてのデータの取得を実施します。そのため、大量データの取得などに注意してください。
+データをエクスポートできるかどうかを判定し、boolean型で返却します。  
+データエクスポートは、場合によって、サービスのすべてのデータを取得します。データが多いときは注意してください。
 
 ##### 引数
 | 名前 | 種類 | 説明 |
@@ -640,7 +647,7 @@ CRUDページの認証種類文字列を返却します。
 
 
 #### enableFreewordSearch
-データ検索を実施できるかどうかを判定し、boolean型で返却します。  
+データを検索できるかどうかを判定し、boolean型で返却します。  
 
 ##### 引数
 | 名前 | 種類 | 説明 |
@@ -787,7 +794,7 @@ CREATE(データ新規作成)画面もしくはEDIT(データ編集)画面で、
 
 
 #### setForm
-CREATE(データ新規作成)画面もしくはEDIT(データ編集)画面で、データの入力フォームを独自に作成する場合に作成します。  
+CREATE(データ新規作成)画面もしくはEDIT(データ編集)画面で、データの入力フォームを独自に作成する場合に定義します。  
 ※記法は、基本的に管理画面ライブラリ「exment-admin-core」の[フォーム](https://github.com/exceedone/exment-admin-core/blob/master/docs/en/model-form-fields.md)の追加する方式です(元となった[laravel-adminのフォーム](https://laravel-admin.org/docs/en/model-form-fields)と同様です)。入力方法については、該当のページをご確認ください。  
 ※本関数を定義しない場合(nullを返した場合)は、getFieldDefinitions関数で、CREATE画面では"create"項目、EDIT画面では"edit"項目が定義されている列が、1行テキスト形式で表示されます。
 
@@ -835,7 +842,8 @@ CREATE(データ新規作成)画面もしくはEDIT(データ編集)画面で、
 
 
 #### validate
-CREATE(データ新規作成)画面もしくはEDIT(データ編集)画面で、データの保存前にバリデーションを定義する場合の関数です。
+CREATE(データ新規作成)画面もしくはEDIT(データ編集)画面で、データの保存前にバリデーションを定義する場合の関数です。  
+定義しない場合は、setFormでフォームの項目に設定したルール(`rules`)でチェックします。エラーがある場合は、入力画面に戻ります。
 
 ##### 引数
 
@@ -844,13 +852,13 @@ CREATE(データ新規作成)画面もしくはEDIT(データ編集)画面で、
 | $form | \ExmentAdminCore\Admin\Widgets\Form | 入力フォーム |
 | $values | array | ユーザーの入力値 |
 | $isCreate | bool | 新規作成の場合true |
-| $id | string | キー値 |
+| $id | string | キー値。新規作成の場合はnull |
 
 
 ##### 戻り値
 | 種類 | 説明 |
 | ---- | ---- |
-| 以下のいずれか<br/>array<br/>\Illuminate\Support\MessageBag<br/>\Exceedone\Exment\Validator\ExmentCustomValidator | バリデーション結果 |
+| 以下のいずれか<br/>array<br/>\Illuminate\Support\MessageBag<br/>\Exceedone\Exment\Validator\ExmentCustomValidator | バリデーション結果。配列はエラーが1件以上、MessageBagはany()がtrue、ExmentCustomValidatorはfails()がtrueのときにエラーとします |
 
 
 ##### 例
@@ -940,3 +948,38 @@ CREATE(データ新規作成)画面もしくはEDIT(データ編集)画面で、
 
 ---
 
+## そのほかの関数
+必要な場合に定義する関数と、プラグインの中で使える関数です。
+
+##### 定義して動きを変える関数
+
+| 関数 | 説明 |
+| ---- | ---- |
+| enableShow($value): bool | 詳細画面へのリンクを出すかどうか。既定値：true。$value は enableEdit と同じです |
+| enableAccessCrud(array $options = []): bool | CRUDページ全体を使えるかどうか。false のときは、すべての画面でエラー（getCannotAccessTitle・getCannotAccessMessage の文言）を表示します。既定値：true |
+| getCannotAccessTitle(array $options = []): ?string<br>getCannotAccessMessage(array $options = []): ?string | enableAccessCrud が false のときに表示する見出しと本文 |
+| enableOAuthLogoutButton(array $options = []): bool | 認証種類が oauth のときに、ログアウトのボタンを表示するかどうか。既定値：true |
+| getAllEndpoints(): ?Collection | 1つのプラグインで、いくつものエンドポイント（`plugins/(uri)/(エンドポイント)`）を使う場合に、その一覧を返却します。既定値：null（エンドポイントなし） |
+| deletes(array $ids, array $options = []) | まとめて削除するときに呼ばれます。既定では、1件ずつ delete を呼びます |
+| callbackGrid(Grid $grid) | 一覧のグリッドを作ったあとに呼ばれます |
+| callbackGridAction($actions) | 一覧の各行の操作（詳細・編集・削除）を作るときに呼ばれます |
+| callbackShow($id, WidgetForm $form, Box $box) | 詳細画面を作ったあとに呼ばれます |
+| callbackCreate(WidgetForm $form, Box $box)<br>callbackEdit($id, WidgetForm $form, Box $box) | 新規作成画面・編集画面を作ったあとに呼ばれます |
+| setGridColumnDifinition(Grid $grid, string $key, string $label) | 一覧の1列を追加します。既定では `$grid->column($key, $label)` |
+| setShowColumnDifinition(WidgetForm $form, string $key, string $label) | 詳細画面の1項目を追加します。既定では `$form->display($key, $label)` |
+| setCreateColumnDifinition(WidgetForm $form, string $key, string $label)<br>setEditColumnDifinition(WidgetForm $form, string $key, string $label) | setForm を定義しない場合に、新規作成画面・編集画面の1項目を追加します。既定では `$form->text($key, $label)` |
+| setFormPrimaryDifinition(WidgetForm $form, string $key, string $label) | 新規作成画面・編集画面の、"primary"の項目を追加します。既定では `$form->display($key, $label)` |
+
+##### プラグインの中で使う関数
+
+| 関数 | 説明 |
+| ---- | ---- |
+| getAuthKey(): ?string | 認証種類が key のときに、プラグインの設定画面で入力したアクセスキーを返却します |
+| getAuthIdPassword(): array | 認証種類が id_password のときに、プラグインの設定画面で入力したIDとパスワードを `['id' => ..., 'password' => ...]` で返却します |
+| getOauthAccessToken(): ?string | 認証種類が oauth のときに、ログインしたユーザーのアクセストークンを返却します |
+| getFullUrl(...$endpoint): string | このCRUDページ(今のエンドポイントを含む)のURLに、引数をつないだURLを返却します |
+| getRootFullUrl(...$endpoint): string | エンドポイントを含まない、プラグインのURLに引数をつないだURLを返却します |
+| getEndpoint() | 今のエンドポイントを返却します |
+| getPrimaryKey(): string | getFieldDefinitionsで"primary"を設定した項目のキーを返却します |
+
+---
