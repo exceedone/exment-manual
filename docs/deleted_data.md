@@ -71,7 +71,7 @@ Note: only users who have edit permission for the data can delete it permanently
 
 
 #### Authority settings
-- To show deleted data, the user needs permission to show that data.
+- To show deleted data, the user needs the "Show Trashed Data" or the "Custom Table" (table management) permission of that table.
 - To restore deleted data or delete it permanently, the user needs edit permission for that data.
 
 Note: for the permission settings, see [Role group](/role_group).
@@ -79,7 +79,7 @@ Note: for the permission settings, see [Role group](/role_group).
 ## Common problems
 | Problem | Where to look |
 | --- | --- |
-| The ▼ menu has no "Deleted Data" | Check that you have the permission to see the table. When `EXMENT_DELETE_FORCE_CUSTOM_VALUE` is true, there is no deleted data |
+| The ▼ menu has no "Deleted Data" | Check that you have the "Show Trashed Data" or the "Custom Table" (table management) permission of that table. When `EXMENT_DELETE_FORCE_CUSTOM_VALUE` is true, there is no deleted data |
 | There is no [Restore] or [Permanently Delete] | You need the edit permission of the data |
 | You want back data that was deleted for good | It cannot be done on the screen. It has to come from a [backup](/backup) |
 

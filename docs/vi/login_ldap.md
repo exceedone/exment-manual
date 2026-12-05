@@ -35,32 +35,26 @@ composer require directorytree/ldaprecord
 ※ Đây là thư viện dùng từ Exment v7.0.0 trở đi. Nếu bạn dùng Exment v6.x trở về trước, hãy chạy "composer require adldap2/adldap2-laravel" thay thế.  
 
 
-### Trường hợp Linux (CentOS)
+### Trường hợp Linux
 
 > Vì cần thêm package nên trên máy chủ thuê, v.v. có thể không cài được.
 
-1. Chạy lệnh sau để cài package.  
-※ Trước đó, hãy hoàn tất việc cập nhật epel và cài rpm, là các việc đã làm ở [Xây dựng môi trường trên Linux](/vi/install_linux), v.v.
+1. Chạy lệnh sau để cài extension LDAP của PHP. Hãy dùng tên package phù hợp với hệ điều hành và phiên bản PHP.
 
 ```
-sudo dnf install php-ldap
+# Amazon Linux 2023 (PHP 8.3)
+sudo dnf install php8.3-ldap
+# Ubuntu (PHP 8.3)
+sudo apt install php8.3-ldap
 ```
 
-2. Mở tệp php.ini.  
-※ Vị trí của tệp php.ini khác nhau tùy cách cài đặt máy chủ.
+2. Khi cài bằng package, tệp nạp extension LDAP (`/etc/php.d/20-ldap.ini` trên Amazon Linux 2023, `ldap.ini` trên Ubuntu) cũng được thêm vào, nên không cần sửa php.ini. Hãy kiểm tra `php -m` có hiển thị "ldap".
 
-3. Thêm dòng sau.
-
-```
-extension=ldap.so
-```
-
-
-4. Chạy lệnh sau.
+3. Chạy lệnh sau (khởi động lại máy chủ web theo môi trường của bạn; ví dụ là php-fpm và Apache).
 
 ```
 composer require directorytree/ldaprecord
-sudo service httpd restart
+sudo systemctl restart php-fpm httpd
 ```
 ※ Đây là thư viện dùng từ Exment v7.0.0 trở đi. Nếu bạn dùng Exment v6.x trở về trước, hãy chạy "composer require adldap2/adldap2-laravel" thay thế.  
 
@@ -136,9 +130,7 @@ Khi là YES, có thể gắn người dùng với nhóm vai trò khi tạo mới
 Khi là YES, thông tin người dùng như tên người dùng sẽ được cập nhật khi đăng nhập lần nữa.
 
 
-- Sau khi lưu dữ liệu ít nhất 1 lần, nút "Kích hoạt" và nút "Kiểm tra đăng nhập" sẽ hiển thị.
-
-- Khi đặt cờ kích hoạt là YES, nút xác thực SSO sẽ hiển thị ở màn hình đăng nhập.  
+- Khi bật đăng nhập bằng nút "Kích hoạt", nút xác thực SSO sẽ hiển thị ở màn hình đăng nhập (xem "Kích hoạt và kiểm tra đăng nhập").  
 
 (Trường hợp Active Directory)
 

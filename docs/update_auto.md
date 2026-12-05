@@ -51,7 +51,7 @@ jq --help
 ```
 
 - If something like "command not found" is shown, the jq command is not installed.  
-Install the jq command in [the way of the official document](https://stedolan.github.io/jq/download/).
+Install the jq command in [the way of the official document](https://jqlang.org/download/).
 
 **(4) Write the place of composer in the update batch**
 
