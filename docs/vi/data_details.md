@@ -39,6 +39,8 @@ Khi bấm [Thay thế] bên cạnh tệp đã đính kèm rồi chọn tệp, t�
 Tệp trước được giữ lại làm "phiên bản cũ". Khi bấm vào chữ như "Phiên bản 2" hiển thị bên cạnh tệp đã thay thế, danh sách các phiên bản cũ hiện ra và có thể mở từ đó.  
 
 - Mỗi tệp đính kèm giữ được tối đa 10 phiên bản cũ. Phần vượt quá sẽ bị xóa, từ cái cũ nhất. Số này đổi được bằng `EXMENT_DOCUMENT_VERSION_LIMIT` trong `.env`.  
+- Người thêm được tệp đính kèm thì thay thế được (có quyền sửa dữ liệu, và bảng dùng tệp đính kèm). Ở trang đặt [EXMENT_FILE_DELETE_USERONLY (English)](/config) là `true` trong `.env`, chỉ người đã tải tệp đó lên mới thay thế được.  
+- Khi thay thế, thông báo được gửi giống như khi thêm tệp đính kèm.  
 - Khi xóa tệp đính kèm, các phiên bản cũ của nó cũng bị xóa cùng.  
 
 ## Bình luận
