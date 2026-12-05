@@ -3,6 +3,8 @@ How to read the records (logs) that Exment keeps, and how to set them.
 To find out "who did what, and when", look at the operation log. To find the cause of an error, look at the log file.  
 It is for system administrators and the people who run the server.
 
+Note: From v7.3.2, the alerts of the logs, the tamper detection of the logs and the list of the reads and writes of the data can be used. See [Watching the logs](/log_watch).
+
 ## Log type
 Exment has two kinds of logs.
 
