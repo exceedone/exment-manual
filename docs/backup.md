@@ -269,6 +269,21 @@ When this error appears, the settings needed for backup and restore may not have
 Check [Troubleshooting](/troubleshooting?id=backup-restore-fails) and change the server settings.
 
 
+### Restoring a backup of v6 on v7
+* Available in v7.3.2 or later.
+
+A backup taken on v6 can be restored as it is on a server with a new install of v7 (no need to restore it on a v6 server and update it to v7).
+
+1. On the v6 server, update Exment to v6.2.20 or later and take a backup (every target).
+2. Install Exment v7.3.2 or later on the new server and finish the initial settings.
+3. Upload the zip of the backup on the backup screen and restore it, or put the zip in `storage/app/backup/list` and run `php artisan exment:restore <file name without .zip>`.
+4. After the restore you are signed out. Log in with a user and password of v6.
+
+- **APP_KEY**: the APP_KEY in the backup is written to .env of the new server by the restore. Values encrypted on v6 can be read. No need to copy it.
+- **The warning "the setting files of the backup were not restored"**: v6 and v7 use different versions of Laravel, so the config files are not restored. If you changed config, make the same changes on the new server.
+- **Plugins**: their files and data are restored. In v7 the library of the admin screens and its namespace changed: see [Update procedure v7.0.0](/update/v7_0_0) and check that they work.
+- **v7.2.x and earlier**: on a server made from the Laravel 12 skeleton (such as the zip of exment.net), the update of the database after the restore may stop because the users table is already there. With v7.2.x or earlier, restore on the v6 server first and then update it to v7.
+
 ### When you initialize custom data and so on after a restore
 After a restore, you can refresh the saved custom data and so on of Exment and create the data from scratch.  
 For details, see [Refreshing custom data](/refresh_data).
