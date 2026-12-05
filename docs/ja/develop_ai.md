@@ -1,18 +1,18 @@
 # AI のコーディングツールで開発する
-Claude Code・GitHub Copilot・Cursor などの AI のコーディングツールで、Exment のプラグインを作る方法です。  
-どのツールでも考え方は同じです。**正しい資料を読ませる・秘密を渡さない・できたものを自分で確かめる**、の 3 つです。  
-Exment の公式プラグインを実際にどう作っているかは、[実際の作り方](#real-case)をご覧ください（9 つの手順・人はレビューに集中・役割を分けた AI・コツ・頼み方のひな形）。
+Claude Code・GitHub Copilot・Cursor などの AI コーディングツールを使って、Exment のプラグインを開発する方法を説明します。  
+どのツールでも、基本の考え方は同じです。**正しい資料を読み込ませる・機密情報を渡さない・生成されたものを自分で確認する**の 3 点です。  
+Exment の公式プラグインを実際にどのように開発しているかは、[実際の作り方](#real-case)をご覧ください（9 つの手順・人はレビューに集中・役割を分けた AI・コツ・依頼文のひな形）。
 
 ## 全体の流れ
-<svg class="flow" viewBox="0 0 760 300" role="img" aria-label="AI のツールでの開発の流れ">
-<title>あなたが AI のツールに頼み、AI は Exment のソースとマニュアルを読んでプラグインのコードを書く。チェックと手元の Exment での試しを通ったらアップロードする。うまく動かないときは直してもらう</title>
+<svg class="flow" viewBox="0 0 760 300" role="img" aria-label="AI ツールでの開発の流れ">
+<title>あなたが AI ツールに依頼し、AI は Exment のソースとマニュアルを読んでプラグインのコードを書く。チェックと手元の Exment での動作確認を通ったらアップロードする。うまく動かないときは修正を依頼する</title>
 <defs><marker id="ai1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="head" d="M0 0L10 5L0 10z"/></marker></defs>
-<rect class="box" x="10" y="110" width="130" height="72" rx="8"/><text x="75" y="134">あなた</text><text class="sub" x="75" y="158">頼む・見直す</text>
-<rect class="box" x="190" y="10" width="180" height="62" rx="8"/><text x="280" y="32">読ませるもの</text><text class="sub" x="280" y="54">Exment のソース・マニュアル</text>
+<rect class="box" x="10" y="110" width="130" height="72" rx="8"/><text x="75" y="134">あなた</text><text class="sub" x="75" y="158">依頼・レビュー</text>
+<rect class="box" x="190" y="10" width="180" height="62" rx="8"/><text x="280" y="32">読み込ませる資料</text><text class="sub" x="280" y="54">Exment のソース・マニュアル</text>
 <rect class="box main" x="190" y="110" width="180" height="72" rx="8"/><text x="280" y="134">AI のコーディング</text><text x="280" y="158">ツール</text>
 <rect class="box" x="410" y="110" width="150" height="72" rx="8"/><text x="485" y="134">プラグインの</text><text x="485" y="158">コード</text>
 <rect class="box" x="600" y="10" width="150" height="72" rx="8"/><text x="675" y="34">チェック</text><text class="sub" x="675" y="58">php -l・PHPStan</text>
-<rect class="box" x="600" y="110" width="150" height="72" rx="8"/><text x="675" y="134">手元で試す</text><text class="sub" x="675" y="158">Docker の Exment</text>
+<rect class="box" x="600" y="110" width="150" height="72" rx="8"/><text x="675" y="134">手元で動作確認</text><text class="sub" x="675" y="158">Docker の Exment</text>
 <rect class="box" x="600" y="210" width="150" height="62" rx="8"/><text x="675" y="232">アップロード</text><text class="sub" x="675" y="254">本番は最後に</text>
 <path class="line" marker-end="url(#ai1)" d="M140 136H188"/>
 <path class="line" marker-end="url(#ai1)" d="M188 158H142"/>
@@ -22,12 +22,12 @@ Exment の公式プラグインを実際にどう作っているかは、[実際
 <path class="line" marker-end="url(#ai1)" d="M675 82V108"/>
 <path class="line" marker-end="url(#ai1)" d="M675 182V208"/>
 <path class="line" marker-end="url(#ai1)" d="M600 166H585V288H75V184"/>
-<text class="sub" x="330" y="272">うまく動かないときは、エラーを見せて直してもらう</text>
+<text class="sub" x="330" y="272">うまく動かないときは、エラーを伝えて修正を依頼する</text>
 </svg>
 
 ## 1. AI に正しい資料を読ませる
-AI は、Exment のことをよく知りません。古い書き方や、ない関数を書くことがあります。  
-自分のサイトと**同じ版の Exment のソース**を手元に置き、読ませてください。
+AI は、Exment について十分な知識を持っていません。古い書き方をしたり、存在しない関数を使ったりすることがあります。  
+自分のサイトと**同じバージョンの Exment のソース**を手元に用意し、AI に読み込ませてください。
 
 ~~~bash
 mkdir exment-dev && cd exment-dev
@@ -39,19 +39,19 @@ git clone --depth 1 https://github.com/exment-git/plugin-sample.git plugin-sampl
 mkdir HelloExment
 ~~~
 
-AI に読ませるとよいもの：
+AI に読み込ませるとよい資料：
 
-| もの | 場所 |
+| 資料 | 場所 |
 | --- | --- |
 | プラグインの種類 | `exment/src/Enums/PluginType.php` |
 | 種類ごとに継承するクラス | `exment/src/Services/Plugin/Plugin*Base.php` |
 | config.json のチェック | `exment/src/Services/Plugin/PluginInstaller.php`・`exment/src/Validator/PluginNamespaceRule.php` |
-| 本体の開発のしかた | `exment/docs/development.md` |
-| このマニュアル | [はじめてのプラグイン](/ja/plugin_first)・[プラグイン作成方法](/ja/plugin_quickstart)・[プラグインリファレンス](/ja/plugin_reference)。もとの Markdown は [exceedone/exment-manual](https://github.com/exceedone/exment-manual) の `docs/ja/` にあります |
+| 本体の開発方法 | `exment/docs/development.md` |
+| このマニュアル | [はじめてのプラグイン](/ja/plugin_first)・[プラグイン作成方法](/ja/plugin_quickstart)・[プラグインリファレンス](/ja/plugin_reference)。元の Markdown は [exceedone/exment-manual](https://github.com/exceedone/exment-manual) の `docs/ja/` にあります |
 | 見本 | `plugin-sample/`・公式プラグインの [exceedone/exment-plugins](https://github.com/exceedone/exment-plugins) |
 
 ## 2. 頼み方のひな形
-そのままコピーして、`（ ）` を書きかえて使えます。
+そのままコピーし、`（ ）` の部分を書き換えて使ってください。
 
 ~~~text
 Exment のプラグインを作ってください。
@@ -73,7 +73,7 @@ Exment のプラグインを作ってください。
 ~~~
 
 ## 3. プラグインのリポジトリーに置く指示のファイル
-AI のツールの多くは、リポジトリーに置いた指示のファイルを毎回読みます。読むファイルの名前は、ツールによってちがいます（例：Claude Code は `CLAUDE.md`、GitHub Copilot は `.github/copilot-instructions.md`、`AGENTS.md` を読むツールもあります）。同じ中身を置いてください。
+AI ツールの多くは、リポジトリーに置いた指示ファイルを毎回読み込みます。読み込むファイル名はツールによって異なります（例：Claude Code は `CLAUDE.md`、GitHub Copilot は `.github/copilot-instructions.md`。`AGENTS.md` を読み込むツールもあります）。それぞれのファイルに同じ内容を記載してください。
 
 ~~~markdown
 # このリポジトリー
@@ -94,62 +94,62 @@ Exment のプラグイン「HelloExment」（種類：page）。
 ~~~
 
 ## 4. AI が書いたものを確かめる
-AI が書いたコードは、人が書いたコードと同じように見直してください。
+AI が書いたコードも、人が書いたコードと同じようにレビューしてください。
 
-1. **動く前のチェック**：`php -l` と PHPStan（[おすすめの開発環境](/ja/develop_environment#コードのチェック)）。
-2. **手元で試す**：手元の Exment（Docker）にアップロードし、ふつうのユーザーでも試します。見られないはずのデータが見えないかも確かめます。
-3. **目で見るところ**
-   - config.json の必須の項目と、namespace。
+1. **実行前のチェック**：`php -l` と PHPStan（[おすすめの開発環境](/ja/develop_environment#コードのチェック)）。
+2. **手元で試す**：手元の Exment（Docker）にアップロードし、一般ユーザーでも動作を確認します。閲覧できないはずのデータが表示されないことも確認します。
+3. **目視で確認する箇所**
+   - config.json の必須項目と namespace。
    - 権限：`getValueQuery()`・`hasPermission()` を使っているか。DB を直接読んでいないか。
    - CSRF：フォームに `@csrf` があるか。
    - エスケープ：エスケープしない Blade の書き方（`{!! !!}`）がないか。
-   - 秘密：キーやパスワードがコードに書かれていないか。
-   - ない関数を使っていないか（エラーにならなくても、ソースで確かめる）。
-4. **本番は最後に**：手元で動いてから、本番にアップロードします。
+   - 機密情報：キーやパスワードがコードに書かれていないか。
+   - 存在しない関数を使っていないか（エラーにならなくても、ソースで確認する）。
+4. **本番は最後に**：手元で動作を確認してから、本番環境にアップロードします。
 
 ## 5. AI に渡してはいけないもの
 - API のキー・パスワード・`.env` の中身・本番のデータベースの中身。
-- お客様や社員の名前・メールアドレスなどの、本当のデータ。試すときは、作ったデータを使ってください。
-- AI のツールの設定で、ファイルを送ってよい範囲や、コマンドを動かしてよい範囲を決めておいてください。
+- お客様や社員の氏名・メールアドレスなどの実データ。試すときは、テスト用に作成したデータを使ってください。
+- AI ツールの設定で、ファイルを送信してよい範囲やコマンドを実行してよい範囲を決めておいてください。
 
 ## 実際の作り方：Exment の公式プラグインも Claude で作っています {#real-case}
-Exment の公式プラグインは、エクシード・ワンの代表が **Claude Code** で作っています。コードは公開のリポジトリー [exceedone/exment-plugins](https://github.com/exceedone/exment-plugins) にあり、だれでも中身と進み方を見られます。
+Exment の公式プラグインは、エクシード・ワンの代表が **Claude Code** で開発しています。コードは公開リポジトリー [exceedone/exment-plugins](https://github.com/exceedone/exment-plugins) にあり、だれでもコードと開発の経過を閲覧できます。
 
-数字で見ると、次のとおりです（2026-11-29 に GitHub で数えました）。
+数字で見ると、次のとおりです（2026-11-29 時点、GitHub で集計）。
 
 | | 数 |
 | --- | --- |
 | 公式プラグイン | **7 つ**（ExmentPM・ExmentPMBacklog・ExmentSupportDesk・ExmentGroupware・ExmentCRM・ExmentAttachmentExport・ExmentKintone） |
 | この 30 日にマージした PR | **263** |
 | この 30 日のリリース | **59**（そのうち ExmentPM が 34。タグは `ExmentPM-v1.11.0` のような形） |
-| CI で動くテストのスクリプト | **78** |
+| CI で実行するテストスクリプト | **78** |
 
-AI が書いても、決まりは人が書くときと同じです。
+AI が書く場合でも、ルールは人が書く場合と同じです。
 
-- **変更はすべて PR を通ります。** main に直接は入れません。
-- **PR ごとに CI が自動で動きます**（[.github/workflows](https://github.com/exceedone/exment-plugins/tree/main/.github/workflows)）。
-  - `check`：PHP 8.2 と 8.3 で全部の PHP を `php -l`、各プラグインの config.json を確かめる
-  - `php-cs-fixer`：書き方を Exment 本体とそろえる
-  - `phpstan`：Exment 7 を入れて、静的に確かめる
-  - `exmentpm-script`：画面の JavaScript を `node --check` で読み、プラグインごとのテスト（PHP と Node.js）を動かす。日本語と英語の言葉がそろっているかも確かめる
-  - `No internal references`：公開のリポジトリーに、社内の課題の番号や人の名前が入っていないか
-- **リリースは署名つきです。** 版のタグを付けると、CI が zip を作って GitHub の Releases に置きます。Exment に同梱する公式プラグインは、そのリリースの情報（zip の sha256 など）に Ed25519 で署名します。Exment は、信頼する鍵で署名されたリリースだけを表示・インストールします。**署名の鍵は人が管理し、AI には見せません。**
+- **変更はすべて PR を経由します。** main ブランチに直接は反映しません。
+- **PR ごとに CI が自動で実行されます**（[.github/workflows](https://github.com/exceedone/exment-plugins/tree/main/.github/workflows)）。
+  - `check`：PHP 8.2 と 8.3 ですべての PHP ファイルに `php -l` を実行し、各プラグインの config.json を検証する
+  - `php-cs-fixer`：コードスタイルを Exment 本体とそろえる
+  - `phpstan`：Exment 7 をインストールして静的解析する
+  - `exmentpm-script`：画面の JavaScript を `node --check` で構文チェックし、プラグインごとのテスト（PHP と Node.js）を実行する。日本語と英語の文言がそろっているかも確認する
+  - `No internal references`：公開リポジトリーに、社内の課題番号や個人名が含まれていないかを確認する
+- **リリースには署名が付きます。** バージョンのタグを付けると、CI が zip を作成して GitHub の Releases に公開します。Exment に同梱する公式プラグインでは、そのリリースの情報（zip の sha256 など）に Ed25519 で署名します。Exment は、信頼する鍵で署名されたリリースだけを表示・インストールします。**署名の鍵は人が管理し、AI には見せません。**
 
 ### 9 つの手順 {#ai-workflow}
-公式プラグインで使っている流れです。どのプラグインでも、同じようにできます。
+公式プラグインの開発で使っている流れです。どのプラグインにも同じように適用できます。
 
 <svg class="flow" viewBox="0 0 760 350" role="img" aria-label="AI で作るときの 9 つの手順">
-<title>1 頼む、2 AI が読んで計画を出す、3 あなたが決める、4 AI がコードとテストを書く、5 CI が確かめる、6 画面で試す、7 マージ、8 リリース、9 アップロードして入れる。5 と 6 で問題があれば 4 にもどる。仕様・コード・テストの結果は、それぞれ複数人でレビューする。1・3・8・9 は人がする</title>
+<title>1 依頼する、2 AI が資料を読んで計画を出す、3 あなたが決める、4 AI がコードとテストを書く、5 CI で確認する、6 画面で試す、7 マージ、8 リリース、9 アップロードしてインストールする。5 と 6 で問題があれば 4 に戻る。仕様・コード・テストの結果は、それぞれ複数人でレビューする。1・3・8・9 は人が行う</title>
 <defs><marker id="ai3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="head" d="M0 0L10 5L0 10z"/></marker></defs>
-<rect class="box main" x="10" y="40" width="124" height="72" rx="8"/><text x="72" y="64">① 頼む</text><text class="sub" x="72" y="88">やりたいことを書く</text>
+<rect class="box main" x="10" y="40" width="124" height="72" rx="8"/><text x="72" y="64">① 依頼する</text><text class="sub" x="72" y="88">やりたいことを書く</text>
 <rect class="box" x="162" y="40" width="124" height="72" rx="8"/><text x="224" y="64">② 計画</text><text class="sub" x="224" y="88">AI が読んで考える</text>
 <rect class="box main" x="314" y="40" width="124" height="72" rx="8"/><text x="376" y="64">③ 決める</text><text class="sub" x="376" y="88">あなたが選ぶ</text>
 <rect class="box" x="466" y="40" width="124" height="72" rx="8"/><text x="528" y="64">④ 書く</text><text class="sub" x="528" y="88">AI がコードとテスト</text>
 <rect class="box" x="618" y="40" width="124" height="72" rx="8"/><text x="680" y="64">⑤ CI</text><text class="sub" x="680" y="88">テスト・チェック</text>
 <rect class="box" x="618" y="170" width="124" height="72" rx="8"/><text x="680" y="194">⑥ 画面で試す</text><text class="sub" x="680" y="218">人か、試す係の AI</text>
 <rect class="box" x="466" y="170" width="124" height="72" rx="8"/><text x="528" y="194">⑦ マージ</text><text class="sub" x="528" y="218">CI が通ったら</text>
-<rect class="box main" x="314" y="170" width="124" height="72" rx="8"/><text x="376" y="194">⑧ リリース</text><text class="sub" x="376" y="218">版を上げて zip に</text>
-<rect class="box main" x="162" y="170" width="124" height="72" rx="8"/><text x="224" y="194">⑨ 入れる</text><text class="sub" x="224" y="218">zip をアップロード</text>
+<rect class="box main" x="314" y="170" width="124" height="72" rx="8"/><text x="376" y="194">⑧ リリース</text><text class="sub" x="376" y="218">バージョン更新・zip</text>
+<rect class="box main" x="162" y="170" width="124" height="72" rx="8"/><text x="224" y="194">⑨ インストール</text><text class="sub" x="224" y="218">zip をアップロード</text>
 <path class="line" marker-end="url(#ai3)" d="M134 76H160"/>
 <path class="line" marker-end="url(#ai3)" d="M286 76H312"/>
 <path class="line" marker-end="url(#ai3)" d="M438 76H464"/>
@@ -159,55 +159,55 @@ AI が書いても、決まりは人が書くときと同じです。
 <path class="line" marker-end="url(#ai3)" d="M466 206H440"/>
 <path class="line" marker-end="url(#ai3)" d="M314 206H288"/>
 <path class="line" marker-end="url(#ai3)" d="M680 40V22H528V38"/>
-<text class="sub" x="604" y="10">通らなければ直す</text>
-<rect class="box main" x="20" y="170" width="24" height="16" rx="3"/><text class="sub left" x="52" y="178">人がする</text>
+<text class="sub" x="604" y="10">失敗したら修正</text>
+<rect class="box main" x="20" y="170" width="24" height="16" rx="3"/><text class="sub left" x="52" y="178">人が行う</text>
 <rect class="box" x="20" y="196" width="24" height="16" rx="3"/><text class="sub left" x="52" y="204">AI・CI</text>
 <rect class="box group" x="20" y="222" width="24" height="16" rx="8"/><text class="sub left" x="52" y="230">レビュー</text>
 <rect class="box group" x="306" y="116" width="140" height="38" rx="12"/><text class="sub" x="376" y="128">仕様のレビュー</text><text class="sub" x="376" y="143">複数人で確認</text>
 <rect class="box group" x="458" y="250" width="140" height="38" rx="12"/><text class="sub" x="528" y="262">コードのレビュー</text><text class="sub" x="528" y="277">複数人で確認</text>
 <rect class="box group" x="610" y="250" width="140" height="38" rx="12"/><text class="sub" x="680" y="262">テスト結果のレビュー</text><text class="sub" x="680" y="277">複数人で確認</text>
-<text class="sub" x="380" y="312">⑤・⑥ で問題があれば、④ にもどって AI が直します</text>
-<text class="sub" x="380" y="334">本番に入れる前に、バックアップを取ります</text>
+<text class="sub" x="380" y="312">⑤・⑥ で問題があれば、④ に戻って AI が修正します</text>
+<text class="sub" x="380" y="334">本番環境にインストールする前に、バックアップを取ります</text>
 </svg>
 
-1. **頼む**：やりたいことを、ふつうの言葉で書きます（GitHub の Issue など）。「だれが・どの画面で・何に困っているか」を書くと、よい案が出ます。
-2. **計画**：AI が、Exment 本体のソースとマニュアル、プラグインのリポジトリーを読み、作り方の案を出します。選べるところがあれば、案を並べてもらいます。
-3. **決める（仕様のレビュー）**：AI の案を**複数人でレビュー**し、画面の形・データの持ち方・初めは止めておくかなど、**設計は人が決めます**。
-4. **書く**：AI がブランチを作り、コードとテストを書いて、PR を出します。
-5. **CI**：PR を出すと、テストと静的なチェックが自動で動きます。落ちたら、AI がログを読んで直します。
-6. **画面で試す**：テスト用の Exment に入れて、ブラウザーで試します。人が試すか、**試すことだけをする別の AI のセッション**に頼みます。ふつうのユーザーでも試します。テストの結果（CI のログと画面）は、**複数人でレビュー**します。
-7. **マージ（コードのレビュー）**：PR の差分を**複数人でレビュー**し、CI が通り、画面で確かめたらマージします。
-8. **リリース**：版を上げて、タグを付けます。CI が zip を作ります（公式プラグインは署名もします）。**リリースしてよいかは人が決めます。**
-9. **入れる**：[バックアップ](/ja/backup)を取ってから、[プラグインの画面で zip をアップロード](/ja/plugin#どうやって入れるか)します。
+1. **依頼する**：実現したいことを、普段の言葉で書きます（GitHub の Issue など）。「だれが・どの画面で・何に困っているか」を書くと、よい案が出やすくなります。
+2. **計画**：AI が Exment 本体のソースとマニュアル、プラグインのリポジトリーを読み、実装方針の案を出します。選択肢があるところは、複数の案を並べてもらいます。
+3. **決める（仕様のレビュー）**：AI の案を**複数人でレビュー**します。画面の構成・データの持ち方・初期状態で無効にしておくかなど、**設計は人が決めます**。
+4. **書く**：AI がブランチを作成し、コードとテストを書いて PR を作成します。
+5. **CI**：PR を作成すると、テストと静的チェックが自動で実行されます。失敗した場合は、AI がログを読んで修正します。
+6. **画面で試す**：テスト用の Exment にインストールし、ブラウザーで動作を確認します。人が確認するか、**テストだけを担当する別の AI セッション**に依頼します。一般ユーザーでも確認します。テストの結果（CI のログと画面）は、**複数人でレビュー**します。
+7. **マージ（コードのレビュー）**：PR の差分を**複数人でレビュー**し、CI が通って画面での確認も済んだらマージします。
+8. **リリース**：バージョンを上げてタグを付けます。CI が zip を作成します（公式プラグインには署名も付けます）。**リリースしてよいかどうかは人が判断します。**
+9. **インストール**：[バックアップ](/ja/backup)を取ってから、[プラグインの画面で zip をアップロード](/ja/plugin#どうやって入れるか)します。
 
 ### 人は、レビューに力を集中する {#focus-on-review}
-**AI が書き、人が確かめます。** 仕様・コード・テストの結果は、それぞれ**複数の人がレビュー**します。人の力は、このレビューに集めて、品質を上げます。
+**AI が書き、人が確認します。** 仕様・コード・テストの結果は、それぞれ**複数人でレビュー**します。人の力をこのレビューに集中させて、品質を高めます。
 
-- **書くのは速くなりました。** AI はコードもテストも短い時間で書きます。時間がかかるのは、それが正しいかを確かめるところです。品質を決めるのも、そこです。
-- **見る人がちがうと、見つかる問題もちがいます。** 使う人の目・作りの目・安全の目では、気づくことがちがいます。1 人では見落とすものも、何人かで見ると見つかります。
-- **AI の報告は、レビューの材料です。** 合格の印ではありません。
+- **書く作業は速くなりました。** AI はコードもテストも短時間で書きます。時間がかかるのは、それが正しいかを確認する工程です。品質を左右するのも、この工程です。
+- **レビューする人が違えば、見つかる問題も違います。** 利用者の視点・設計の視点・セキュリティの視点では、気づくことが異なります。1 人では見落とす問題も、複数人で見れば見つかります。
+- **AI の報告は、レビューの材料です。** 合格の証明ではありません。
 
 | レビュー | いつ | 見ること |
 | --- | --- | --- |
-| 仕様のレビュー | ② の案が出たら | 作るものが合っているか。画面・データ・権限・初めは止めておくか |
-| コードのレビュー | PR が出たら | 差分が小さいか。権限・エスケープ・秘密の扱い。関係ないところを変えていないか |
-| テスト結果のレビュー | ⑤ CI・⑥ 画面のあと | CI のログと画面の結果。落ちたテストや、試していないところがないか |
+| 仕様のレビュー | ② の案が出たら | 作るものが要件に合っているか。画面・データ・権限・初期状態で無効にしておくか |
+| コードのレビュー | PR が出たら | 差分が小さいか。権限・エスケープ・機密情報の扱い。無関係な箇所を変更していないか |
+| テスト結果のレビュー | ⑤ CI・⑥ 画面のあと | CI のログと画面の結果。失敗したテストや、確認していない箇所がないか |
 
 ### 役割を分けた、いくつもの AI のセッション {#ai-roles}
-大きな作業は、AI のセッションをいくつか開いて、役割を分けると進めやすくなります。人は、大事なところで OK を出します。
+大きな作業では、AI のセッションを複数開いて役割を分けると、進めやすくなります。重要な判断は、人が承認します。
 
 <svg class="flow" viewBox="0 0 760 344" role="img" aria-label="役割を分けた AI のセッション">
-<title>あなたは、まとめ役の AI に頼み、報告を受ける。まとめ役は、書く AI と試す AI に頼む。書く AI は PR を出し、GitHub の CI が判定する。試す AI はそのブランチをテスト用の Exment で試す。リリースと本番は、あなたが OK したときだけ。鍵とパスワードは人だけが持つ</title>
+<title>あなたはまとめ役の AI に依頼し、報告を受ける。まとめ役は、書く AI と試す AI に作業を依頼する。書く AI は PR を作成し、GitHub の CI が判定する。試す AI はそのブランチをテスト用の Exment で試す。リリースと本番環境への反映は、あなたが承認したときだけ。鍵とパスワードは人だけが持つ</title>
 <defs><marker id="ai4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="head" d="M0 0L10 5L0 10z"/></marker></defs>
 <rect class="box" x="10" y="20" width="200" height="72" rx="8"/><text x="110" y="44">鍵・パスワード</text><text class="sub" x="110" y="68">人だけが持つ・AI に渡さない</text>
 <rect class="box main" x="280" y="20" width="200" height="72" rx="8"/><text x="380" y="44">あなた</text><text class="sub" x="380" y="68">設計・リリース・本番に OK</text>
 <rect class="box" x="550" y="20" width="200" height="72" rx="8"/><text x="650" y="44">リリース・本番</text><text class="sub" x="650" y="68">人が OK したときだけ</text>
-<rect class="box" x="280" y="140" width="200" height="72" rx="8"/><text x="380" y="164">まとめ役の AI</text><text class="sub" x="380" y="188">計画・頼み分け・報告</text>
+<rect class="box" x="280" y="140" width="200" height="72" rx="8"/><text x="380" y="164">まとめ役の AI</text><text class="sub" x="380" y="188">計画・作業の割り振り・報告</text>
 <rect class="box" x="10" y="260" width="200" height="72" rx="8"/><text x="110" y="284">書く AI</text><text class="sub" x="110" y="308">ブランチでコードとテスト</text>
 <rect class="box" x="280" y="260" width="200" height="72" rx="8"/><text x="380" y="284">GitHub</text><text class="sub" x="380" y="308">PR・CI（テストが判定）</text>
 <rect class="box" x="550" y="260" width="200" height="72" rx="8"/><text x="650" y="284">試す AI</text><text class="sub" x="650" y="308">テスト用の Exment で画面</text>
 <path class="line" marker-start="url(#ai4)" marker-end="url(#ai4)" d="M380 94V138"/>
-<text class="sub left" x="390" y="116">頼む・報告</text>
+<text class="sub left" x="390" y="116">依頼・報告</text>
 <path class="line" marker-end="url(#ai4)" d="M480 56H548"/>
 <text class="sub" x="514" y="46">OK</text>
 <path class="line" marker-start="url(#ai4)" marker-end="url(#ai4)" d="M278 176H110V258"/>
@@ -218,31 +218,31 @@ AI が書いても、決まりは人が書くときと同じです。
 <text class="sub" x="514" y="286">ブランチ</text>
 </svg>
 
-- **まとめ役**：やることを分けて、ほかのセッションに頼み、結果をまとめてあなたに報告します。
-- **書く係**：ブランチで、コードとテストを書いて PR を出します。
-- **試す係**：テスト用の Exment で、ブラウザーから画面を試すことだけをします。書いた係とは別の目で見るので、見落としが減ります。
-- 同時に動かすセッションは、パソコンのメモリーに合わせて少なめにします。同じ手元の環境を使うときは、ファイルを丸ごと置きかえず、差分だけを当てます。
+- **まとめ役**：作業を分割してほかのセッションに依頼し、結果をまとめてあなたに報告します。
+- **書く係**：ブランチでコードとテストを書き、PR を作成します。
+- **試す係**：テスト用の Exment で、ブラウザーから画面の動作を確認することだけを担当します。書いた係とは別の視点で確認するため、見落としが減ります。
+- 同時に動かすセッションの数は、パソコンのメモリーに合わせて少なめにします。同じ手元の環境を共有する場合は、ファイルを丸ごと置き換えず、差分だけを適用します。
 
 ### 人がすること {#human-role}
-AI にたくさん任せても、次のことは人がします。
+AI に多くを任せる場合でも、次のことは人が行います。
 
 - **何を作るか、どう作るか（設計）を決める。**
 - **仕様・コード・テストの結果を、複数人でレビューする。**
-- **リリースと、本番の変更に OK を出す。** 本番のサーバーや設定は、人が確かめてから変えます。
-- **パスワード・API のキー・署名の鍵を AI に渡さない。** `.env` も見せません。
-- **安全にかかわるところを自分で見る**：権限・ログイン・ファイルのアップロード・外へのつなぎ・秘密の扱い。
-- **バックアップを取る。** 入れる前に、データとファイルのバックアップを取ります。
+- **リリースと本番環境の変更を承認する。** 本番のサーバーや設定は、人が確認してから変更します。
+- **パスワード・API キー・署名の鍵を AI に渡さない。** `.env` の内容も見せません。
+- **セキュリティにかかわる箇所を自分で確認する**：権限・ログイン・ファイルのアップロード・外部との接続・機密情報の扱い。
+- **バックアップを取る。** インストールの前に、データとファイルのバックアップを取ります。
 
 ### 使ってわかったコツ {#ai-tips}
-- **1 つの PR に 1 つの話題。** 小さい PR は見直しやすく、CI も早く終わります。
-- **小さい差分で頼む。** 「関係ないところは変えない」「ファイルを丸ごと書き直さない」と書きます。
-- **決まりはリポジトリーの `CLAUDE.md`・`AGENTS.md` に書く。** AI は毎回それを読みます。
-- **判定は CI に任せる。** 「動きました」より、CI が通ったかを見ます。
-- **AI の報告は「言っていること」です。確かめてください。** テストのログ・画面・差分を、自分の目で見ます。テストが途中で止まっただけなのに「通った」に見えることもあります。
-- **メールは本当に送らない。** 試すときは `MAIL_MAILER=log`（ログに書くだけ）にし、メールアドレスは `user@example.invalid` のような、届かないドメインを使います。
-- **公開のリポジトリーでは、ふつうの言葉で書く。** 社内の課題の番号・人やお客様の名前を、コード・コメント・PR に書きません。
+- **1 つの PR には 1 つの話題だけ。** 小さい PR はレビューしやすく、CI も早く終わります。
+- **小さい差分で依頼する。** 「関係ないところは変えない」「ファイルを丸ごと書き直さない」と指示に書きます。
+- **ルールはリポジトリーの `CLAUDE.md`・`AGENTS.md` に書く。** AI は毎回それを読み込みます。
+- **判定は CI に任せる。** 「動きました」という報告より、CI が通ったかどうかを確認します。
+- **AI の報告は「AI の主張」にすぎません。必ず確認してください。** テストのログ・画面・差分を、自分の目で確認します。テストが途中で止まっただけなのに「通った」ように見えることもあります。
+- **メールは実際には送信しない。** 試すときは `MAIL_MAILER=log`（ログに書き出すだけ）にし、メールアドレスには `user@example.invalid` のような届かないドメインを使います。
+- **公開リポジトリーでは、一般的な表現で書く。** 社内の課題番号・個人名・お客様の名前を、コード・コメント・PR に書きません。
 
-`CLAUDE.md` の例です（公式プラグインのリポジトリーの決まりを、短くしたものです）。
+`CLAUDE.md` の例です（公式プラグインのリポジトリーのルールを簡略化したものです）。
 
 ~~~markdown
 # このリポジトリー
@@ -267,7 +267,7 @@ Exment のプラグイン。プラグインごとにフォルダーがある。
 ~~~
 
 ### そのまま使える頼み方 {#ai-prompts}
-新しいプラグインを作り始めるとき（Claude Code の例。`（ ）` を書きかえます）：
+新しいプラグインの開発を始めるとき（Claude Code の例。`（ ）` の部分を書き換えます）：
 
 ~~~text
 Exment の新しいプラグインを作りたいです。まだコードは書かないでください。
@@ -282,7 +282,7 @@ Exment の版：（例：7.2.9）。ソースは ../exment、見本は ../plugin
 4. 最後に、変えたファイル・動かしたテストとその結果・画面での試し方を書いてください。通っていないものは、通っていないと書いてください。
 ~~~
 
-バグを直して、テストを足すとき：
+バグを修正し、テストを追加するとき：
 
 ~~~text
 バグを直してください。
@@ -299,24 +299,24 @@ Exment の版：（例：7.2.9）。ソースは ../exment、見本は ../plugin
 ~~~
 
 ## 開発と、データの作業はちがう
-AI から Exment を使う方法は、2 つあります。目的で分けてください。
+AI から Exment を使う方法は 2 つあります。目的に応じて使い分けてください。
 
 | | 開発（このページ） | データの作業 |
 | --- | --- | --- |
-| すること | プラグインのコードを書く | Exment のデータを探す・まとめる |
-| AI が読むもの | Exment のソース・マニュアル・自分のコード | Exment のデータ（その人の権限の中だけ） |
-| つなぎ方 | つながない（手元のファイルだけ） | [MCP サーバー](/ja/mcp)・[API](/ja/api) |
+| すること | プラグインのコードを書く | Exment のデータを検索・集計する |
+| AI が読むもの | Exment のソース・マニュアル・自分のコード | Exment のデータ（そのユーザーの権限の範囲内だけ） |
+| 接続方法 | 接続しない（手元のファイルだけ） | [MCP サーバー](/ja/mcp)・[API](/ja/api) |
 
 ### MCP サーバー
-Exment には、AI からつなげる MCP サーバーが入っています（v7.2.1 以降）。いまの版でできるのは、**読むことだけ**です。
+Exment には、AI から接続できる MCP サーバーが組み込まれています（v7.2.1 以降）。現在のバージョンでできるのは、**データの読み取りだけ**です。
 
 <svg class="flow" viewBox="0 0 760 230" role="img" aria-label="MCP のしくみの図">
-<title>MCP に対応した AI が API キーで Exment の MCP サーバーにつなぎ、その人の権限の中のデータを読む。使ったツールは操作ログに残る</title>
+<title>MCP に対応した AI が API キーで Exment の MCP サーバーに接続し、そのユーザーの権限の範囲内のデータを読み取る。使用したツールは操作ログに記録される</title>
 <defs><marker id="ai2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="head" d="M0 0L10 5L0 10z"/></marker></defs>
 <rect class="box" x="10" y="40" width="180" height="80" rx="8"/><text x="100" y="68">MCP に対応した AI</text><text class="sub" x="100" y="94">AI のクライアント</text>
-<rect class="box main" x="270" y="40" width="170" height="80" rx="8"/><text x="355" y="68">MCP サーバー</text><text class="sub" x="355" y="94">/api/mcp・読むだけ</text>
-<rect class="box" x="530" y="40" width="220" height="80" rx="8"/><text x="640" y="68">Exment のデータ</text><text class="sub" x="640" y="94">キーのユーザーの権限の中だけ</text>
-<rect class="box" x="270" y="160" width="170" height="56" rx="8"/><text x="355" y="182">操作ログ</text><text class="sub" x="355" y="202">使ったツールが残る</text>
+<rect class="box main" x="270" y="40" width="170" height="80" rx="8"/><text x="355" y="68">MCP サーバー</text><text class="sub" x="355" y="94">/api/mcp・読み取り専用</text>
+<rect class="box" x="530" y="40" width="220" height="80" rx="8"/><text x="640" y="68">Exment のデータ</text><text class="sub" x="640" y="94">キーのユーザーの権限の範囲内</text>
+<rect class="box" x="270" y="160" width="170" height="56" rx="8"/><text x="355" y="182">操作ログ</text><text class="sub" x="355" y="202">使用したツールを記録</text>
 <path class="line" marker-end="url(#ai2)" d="M190 72H268"/>
 <path class="line" marker-end="url(#ai2)" d="M268 96H192"/>
 <text class="sub" x="230" y="58">API キー</text>
@@ -325,10 +325,10 @@ Exment には、AI からつなげる MCP サーバーが入っています（v7
 <path class="line" marker-end="url(#ai2)" d="M355 120V158"/>
 </svg>
 
-- つなぐには [API キー](/ja/api_key)を使います。キーは、必要な範囲（例：`value_read`）とテーブルだけにしぼってください。
-- 開発のあいだは、本番ではなく手元の Exment につなぐと安心です。
+- 接続には [API キー](/ja/api_key)を使います。キーのスコープ（例：`value_read`）とテーブルは、必要なものだけに絞ってください。
+- 開発中は、本番環境ではなく手元の Exment に接続すると安全です。
 - くわしくは [MCP サーバー（AI から使う）](/ja/mcp)をご覧ください。
 
 ## 次のページ
-- 種類ごとの作り方：[プラグイン作成方法](/ja/plugin_quickstart)
+- 種類ごとの作成方法：[プラグイン作成方法](/ja/plugin_quickstart)
 - [プラグインリファレンス](/ja/plugin_reference)

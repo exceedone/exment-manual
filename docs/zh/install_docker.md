@@ -15,10 +15,10 @@ Docker 镜像是以 [oreno4649 先生的 docker 仓库](https://github.com/oreno
 
 ## 环境
 本页的步骤是在下面的环境中编写的。  
-- nginx 最新版
-- PHP 8.2.XX
-- Debian
-- MySQL 8.4.XX
+- nginx 1.30
+- PHP 8.3（默认值。使用 PHP 8.4 时，在 `.env` 中设置 `EXMENT_DOCKER_PHP_VERSION=8.4`）
+- Debian 13（trixie）
+- MySQL 8.4 / MariaDB 10.11 / SQL Server 2022
 
 ## 注意事项
 

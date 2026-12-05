@@ -117,6 +117,7 @@ Rights for the whole of Exment.
 | Custom Table | Add custom tables, and change or delete all custom tables. Add, change and delete all the data in them. |
 | All Data | Add, change and delete all the data in custom tables. |
 | Manage login user | Give users a login password and reset passwords.<br>Note: to add or change users, give "Edit data" for "User" under "Master permission setting" below. |
+| Audit | Read the logs and the IT audit report (nothing can be changed). (v7.3.0 or later) |
 | Workflow Settings | Change the workflow settings. |
 | Manage API Application | Add, change and delete all API applications. |
 | API Application | Add, change and delete only the API applications you made. Note: you cannot see or change those made by others. |
@@ -167,6 +168,7 @@ Rights for the masters (the tables Exment has from the start, such as users, org
 | View data | View the master data. Note: it cannot edit or delete. |
 | Import | Import master data from a file. Note: the edit right is also needed. |
 | Export | Export master data to a file. Note: the view right is also needed. |
+| Show encrypted values | See the real value of an encrypted column with the "Show" button. Each time is recorded in the data access log. Note: the view right is also needed. (v7.3.0 or later) |
 
 
 
@@ -194,6 +196,7 @@ For example:
 | Import | Import data from a csv or Excel file. Note: the edit right is also needed. |
 | Export | Export data to a csv or Excel file. Note: the view right is also needed. |
 | Show Trashed Data | Show data that was deleted (soft-deleted). Note: to restore it, the edit right for the record is needed. |
+| Show encrypted values | See the real value of an encrypted column with the "Show" button. Each time is recorded in the data access log. Note: the view right is also needed. (v7.3.0 or later) |
 
 
 ### User / organization setting method
