@@ -1,5 +1,5 @@
 # (Dành cho người dùng nâng cao, bản beta) Dựng môi trường bằng AWS - Cấu hình dự phòng
-Đây là các bước cài Exment trên Amazon Linux2 của AWS.  
+Đây là các bước cài Exment trên Amazon Linux 2023 của AWS.  
 Bắt đầu từ việc cài máy chủ Web, dựng từ chỗ chưa có gì.  
 Các bước này dành cho **cấu hình máy chủ Web dự phòng (nhiều máy)**.  
 ※Với cấu hình đơn giản 1 máy, vui lòng xem [Dựng môi trường bằng AWS - Cấu hình đơn](/vi/install_aws_single).
@@ -25,17 +25,17 @@ Các bước ở trang này được dựng với cấu hình sau.
 - Amazon RDS
     - MySQL 8.4.x
 - Amazon ElastiCache
-    - Redis 5.0.5
-- Amazon Linux2-A
-    - amzn2-ami-hvm-2.0.20191116.0-x86_64-gp2
-    - Apache 2.4.41
-    - PHP 8.2.x
-- Amazon Linux2-B
-    - amzn2-ami-hvm-2.0.20191116.0-x86_64-gp2
-    - Apache 2.4.41
-    - PHP 8.2.x
-- Amazon Linux2-máy chủ trung gian (bastion)
-    - amzn2-ami-hvm-2.0.20191116.0-x86_64-gp2
+    - Redis OSS 7.1
+- Amazon Linux 2023-A
+    - AMI Amazon Linux 2023 mới nhất
+    - Apache 2.4.x
+    - PHP 8.3.x (php-fpm)
+- Amazon Linux 2023-B
+    - AMI Amazon Linux 2023 mới nhất
+    - Apache 2.4.x
+    - PHP 8.3.x (php-fpm)
+- Amazon Linux 2023-máy chủ trung gian (bastion)
+    - AMI Amazon Linux 2023 mới nhất
 - Amazon Elastic Load Balancing
     - Application Load Balancer
 
@@ -51,7 +51,7 @@ Các kiến thức IT chung như AWS, SSH, tạo cơ sở dữ liệu, lệnh Li
 
 - Khi có lỗi trong lúc cài đặt, vui lòng xem [Xử lý sự cố](/vi/troubleshooting).
 
-- Các bước này được soạn dựa trên [hướng dẫn của AWS](https://docs.aws.amazon.com/ja_jp/AWSEC2/latest/UserGuide/ec2-lamp-amazon-linux-2.html#setting-file-permissions-2).
+- Các bước này được soạn dựa trên [hướng dẫn của AWS](https://docs.aws.amazon.com/linux/al2023/ug/ec2-lamp-amazon-linux-2023.html).
 
 ## Các bước
 
@@ -160,9 +160,9 @@ Hãy làm phần "S3用のIAMを作成" (tạo IAM cho S3) và "Bucketの作成"
 Cách cài MySQL lên máy chủ vui lòng xem [Các bước cài đặt MySQL](/vi/install_mysql).
 
 - Engine : MySQL
-- Version : 8.0.x
+- Version : 8.4.x
 - DB instance identifier : tùy ý (ví dụ : exment-db)
-- DB instance class : tùy ý (ví dụ : db.t2.micro)
+- DB instance class : tùy ý (ví dụ : db.t4g.micro)
 - Tên người dùng, mật khẩu : tự đặt
 - Virtual Private Cloud : VPC vừa tạo
 - Thiết lập kết nối bổ sung
@@ -174,11 +174,11 @@ Cách cài MySQL lên máy chủ vui lòng xem [Các bước cài đặt MySQL](
 > Ở đây ghi thiết lập khi tạo Redis bằng ElastiCache. Cũng có thể dựng bằng cách tạo riêng một instance, cài Redis và kết nối từ từng máy chủ Web.  
 ※Cách cài Redis lên máy chủ đã được chuyển sang trang [Thay đổi driver của session và cache](/vi/additional_session_cache_driver).
 
-- Cluster engine : Redis
+- Cluster engine : Redis OSS
 - Tên : tùy ý (ví dụ : exment-redis)
-- Engine version compatibility : 5.0.5
+- Engine version compatibility : 7.1
 - Port : 6379
-- Node type : tùy ý (ví dụ : cache.t2.micro)
+- Node type : tùy ý (ví dụ : cache.t4g.micro)
 - Subnet group : tạo mới
     - Tên : tùy ý (ví dụ : exment-redis-subnet)
     - VPC : VPC vừa tạo
@@ -191,8 +191,8 @@ Tạo 2 loại EC2 instance. (Máy chủ trung gian và 1 máy chủ Web. Máy c
 Máy chủ trung gian (bastion) là máy chủ được kết nối trước khi kết nối SSH đến máy chủ Web.
 
 #### Máy chủ trung gian
-- AMI : Amazon Linux 2 AMI x86
-- Instance size : tùy ý (ví dụ : t2.nano)
+- AMI : Amazon Linux 2023 AMI (64-bit (x86), bản mới nhất)
+- Instance size : tùy ý (ví dụ : t3.nano)
 - Số instance : 1
 - Network : VPC vừa tạo
 - Subnet : tùy ý
@@ -201,8 +201,8 @@ Máy chủ trung gian (bastion) là máy chủ được kết nối trước khi
 - Security group : Security group-SSH
 
 #### Máy chủ Web
-- AMI : Amazon Linux 2 AMI x86
-- Instance size : tùy ý (ví dụ : t2.micro)
+- AMI : Amazon Linux 2023 AMI (64-bit (x86), bản mới nhất)
+- Instance size : tùy ý (ví dụ : t3.micro)
 - Số instance : 1
 - Network : VPC vừa tạo
 - Subnet : Public subnet A
@@ -235,17 +235,19 @@ ssh -i ~/exment_key.pem ec2-user@(địa chỉ IP private của máy chủ Web A
 - Chạy các lệnh sau để cập nhật package và cài các phần mềm cần thiết.
 
 ~~~
-sudo yum -y update
-sudo amazon-linux-extras install -y php8.2
-sudo yum install -y httpd mysql
-sudo yum -y install php-pecl-zip.x86_64 php-xml.x86_64 php-mbstring.x86_64 php-gd.x86_64 php-sodium.x86_64 php-dom.x86_64
+sudo dnf -y update
+sudo dnf -y install httpd wget unzip mariadb1011-client-utils
+sudo dnf -y install php8.3 php8.3-fpm php8.3-mysqlnd php8.3-pdo php8.3-gd php8.3-mbstring php8.3-xml php8.3-intl php8.3-zip php8.3-bcmath php8.3-opcache php8.3-sodium
 ~~~
 
-- Chạy các lệnh sau để khởi động Apache và thiết lập tự khởi động.
+※Cài PHP 8.3 cho phù hợp với môi trường hoạt động của Exment 7.3 ([Máy chủ](/vi/server?id=môi-trường-hoạt-động)). `mariadb1011-client-utils` cung cấp lệnh `mysql` và `mysqldump` (Exment dùng khi sao lưu).
+
+- Chạy các lệnh sau để khởi động php-fpm và Apache, và thiết lập tự khởi động.  
+Trên Amazon Linux 2023, Apache chạy PHP thông qua php-fpm.
 
 ~~~
-sudo systemctl start httpd
-sudo systemctl enable httpd
+sudo systemctl start php-fpm httpd
+sudo systemctl enable php-fpm httpd
 ~~~
 
 - Tạo vùng swap (vùng đĩa được dùng khi thiếu bộ nhớ).
@@ -255,6 +257,19 @@ sudo dd if=/dev/zero of=/swapfile bs=1M count=1024
 sudo chmod 600 /swapfile
 sudo mkswap /swapfile
 sudo swapon /swapfile
+~~~
+
+- Đổi các giá trị thiết lập của PHP thành giá trị khuyến nghị cho Exment ("Thiết lập khuyến nghị" ở trang [Máy chủ](/vi/server?id=thiết-lập-khuyến-nghị)). Chạy các lệnh sau để tạo tệp thiết lập và khởi động lại php-fpm.
+
+~~~
+sudo tee /etc/php.d/99-exment.ini <<'EOF'
+memory_limit = 512M
+max_input_vars = 3000
+upload_max_filesize = 10M
+post_max_size = 10M
+max_execution_time = 180
+EOF
+sudo systemctl restart php-fpm
 ~~~
 
 - Cài composer.
@@ -276,7 +291,6 @@ sudo vi /etc/httpd/conf/httpd.conf
 <VirtualHost *:80>
   DocumentRoot /var/www/exment/public
   <Directory /var/www/exment/public>
-    Allow from all
     AllowOverride All
     Require all granted
   </Directory>
@@ -367,7 +381,7 @@ php artisan exment:setup-dir --easy_clear=1
 ~~~
 
 #### Khi đổi thiết lập máy chủ Web
-- Khi đã cập nhật Exment, cập nhật tệp PHP hoặc đổi giá trị thiết lập, hãy chạy lệnh sau.
+- Khi đã cập nhật Exment, cập nhật tệp PHP hoặc đổi giá trị thiết lập, hãy chạy lệnh sau. PHP chạy trên php-fpm nên cần khởi động lại php-fpm.
 
 ~~~
 sudo systemctl restart php-fpm
@@ -389,7 +403,7 @@ Tạo AMI (image của máy chủ) của máy chủ Web, dùng khi làm dự ph�
 - Ở "AMIs" trong menu bên trái, chọn image đã tạo ở trên và bấm nút "Launch".
 
 Tạo máy chủ Web với thiết lập sau.
-  - Instance size : tùy ý (ví dụ : t2.micro)
+  - Instance size : tùy ý (ví dụ : t3.micro)
   - Số instance : 1
   - Network : VPC vừa tạo
   - Subnet : Public subnet B

@@ -1,387 +1,399 @@
 # (For advanced users, beta version) Environment construction with Azure Web Apps
-<span class="red bold">Note: this page is an old procedure for versions before Exment v7.0.0 (Laravel6, PHP7.4). Exment v7.0.0 (PHP8.2 or later, Laravel12) cannot be installed by these steps as they are. For the installation steps, see [manual installation](/quickstart_manual).</span>  
-This page describes the steps to build Exment with Azure Web Apps.  
-These are the steps to create and run Azure Web Apps and MySQL.
+These are the steps to put Exment on Azure App Service (Web Apps) on Linux, with Azure Database for MySQL.
 
-## Important point
+> **These steps were tried once on a real Azure subscription (December 2026: Exment 7.3.1, App Service Linux PHP 8.3 Basic B1, Azure Database for MySQL Flexible Server 8.4 Burstable B1ms).** The installation, the upload of 10MB files, and the backup from the command worked. On the Basic plan, the screens and the scheduled tasks were slow (see step 7). For production, the checked ways are to install Exment on a virtual machine (Linux) with [Environment construction using Linux](/install_linux), or to use [Docker](/install_docker).
 
-- Depending on your environment and versions, you may not be able to set up correctly by these steps. Please understand.
+The overall flow is as follows.
 
-- This page only describes the steps to run Exment on Azure Web Apps.  
-General IT knowledge about Azure Web Apps is not written. Please understand.  
+1. Create MySQL
+2. Create the web app
+3. Make `public` the document root
+4. Set up PHP
+5. Put Exment on the web app
+6. Install
+7. Set up the scheduled tasks (scheduler)
+8. Decide where files and sessions go (when you scale out)
 
-## Procedure
+## Configuration
+This page builds the following configuration.
 
-### Create MySQL
-- Create MySQL in the Azure portal.
+- Azure App Service (Linux)
+    - Runtime: PHP 8.3 (the [requirements](/server?id=operating-environment) of Exment 7.3 are PHP 8.2 or later; 8.3 is recommended)
+    - Web server: nginx (included in the PHP environment of App Service)
+    - Pricing plan: Basic or higher (to use "Always on")
+- Azure Database for MySQL - Flexible Server
+    - MySQL 8.4 (8.0 can also be used, but Azure standard support for it ends on 2027-01-31)
+- Only when needed
+    - Azure Blob Storage (where attachments and other files are kept)
+    - Azure Managed Redis (where sessions and cache are kept, when you run more than one instance of the web app)
 
+In App Service, only the folders under `/home` are kept (they are not lost when the app restarts, and they are shared by all instances). Put Exment in `/home/site/wwwroot`. Changes made in any other place are lost when the app restarts.
 
+## Notes
 
-### Azure Web Apps
-- Create Azure Web Apps in the Azure portal.  
-After that, access the Azure resource.
-(image needed)
+- Depending on your environment and versions, you may not be able to set things up exactly as written here. Thank you for your understanding.
+- This page describes only the steps to run Exment on Azure App Service. It does not explain general IT knowledge such as using Azure, SSH, or databases. Thank you for your understanding.
+- In the commands, replace `<resource-group-name>` and `<app-name>` with the names of your resource group and web app. Run the `az` commands in [Azure Cloud Shell](https://shell.azure.com) or a similar place.
+- If an error occurs during the installation, see [Troubleshooting](/troubleshooting) and "[When something goes wrong](/install_azure_web_apps?id=when-something-goes-wrong)" on this page.
+- These steps are based on Microsoft's [Tutorial: PHP app with MySQL and Redis](https://learn.microsoft.com/en-us/azure/app-service/tutorial-php-mysql-app) and [Configure a PHP app](https://learn.microsoft.com/en-us/azure/app-service/configure-language-php?pivots=platform-linux).
 
+## Steps
 
-- From the left menu, select "Extensions" → "Composer" and install composer.
+### 1. Create MySQL
+In the Azure portal, create an "Azure Database for MySQL flexible server".
 
-- From the left menu, select "Advanced Tools" and select "Go".
+- Version: 8.4
+- Compute + storage: any (to start small, for example Burstable B1ms)
+- Admin user name and password: set your own
+- Networking: one of the following
+    - **Public access**: turn on "Allow public access from any Azure service within Azure to this server". Note: this setting allows all connections from Azure, including connections from the subscriptions of other customers. Be sure to limit who can connect with the user name and password.
+    - **Private access (VNet integration)**: MySQL is placed inside a virtual network. The web app also needs "VNet integration" with the same virtual network.
 
-- In the Kudu GUI, move to the following path.
-D:\home\site
+Note: if you select "MySQL - Flexible Server" on the "Database" tab of the screen that creates the web app, you can also create the web app, a virtual network, and MySQL (private) together (this is the way in Microsoft's tutorial).
 
-- Run the following commands.
+By default, Azure Database for MySQL accepts only encrypted connections (TLS 1.2) (`require_secure_transport = ON`). Keep this setting.
 
-```
-composer create-project laravel/laravel  --prefer-dist . "6.*" 
-composer require exceedone/exment
-php artisan vendor:publish --provider="Exceedone\Exment\ExmentServiceProvider"
-```
-
-
-
-### VPC
-Create a VPC with the following settings.
-
-- Name : any (example : exment-vpc)
-- IPv4 CIDR block : XXX.XXX.0.0/16 (example : 172.32.0.0/16)
-- IPv6 CIDR block : none
-- Tenancy : default
-- If DNS resolution and DNS hostnames are disabled, change each to "Enabled"
-
-### Subnet
-Create the subnets with the following settings.
-
-#### Public subnet A
-- Name : any (example : exment-subnet-public1)
-- VPC : the VPC created above
-- Availability Zone : ap-northeast-1a
-- IPv4 CIDR block : XXX.XXX.1.0/24 (example : 172.32.1.0/24)
-
-#### Public subnet B
-- Name : any (example : exment-subnet-public2)
-- VPC : the VPC created above
-- Availability Zone : ap-northeast-1c
-- IPv4 CIDR block : XXX.XXX.2.0/24 (example : 172.32.2.0/24)
-
-
-### Internet Gateway
-- Name : any (example : exment-igw)
-- After creating it, attach it to the VPC created earlier
-
-### Route table
-- A route table has been created automatically in the VPC you made earlier.  
-You can edit its Name. (example : exment-rt)
-
-- Select that route table and, from "Routes" of the tabs at the bottom of the page, add the following.
-    - Destination : 0.0.0.0/0
-    - Target : Internet Gateway (the internet gateway created above)
-
-- From "Subnet associations" of the tabs at the bottom of the page, add public subnet A and public subnet B.
-
-
-### Security Group
-Create the security groups with the following settings.
-
-#### Security Group - SSH
-- Name : any (example : exment-sg-ssh)
-- Description : any (example : exment-sg-ssh)
-- VPC : the VPC created above
-
-After creating it, add an inbound rule
-- Type : SSH
-- Port : 22
-- Source : the IP address that connects by SSH
-- VPC : the VPC created above
-
-#### Security Group - SSH Private
-- Name : any (example : exment-sg-ssh-private)
-- Description : any (example : exment-sg-ssh-private)
-- VPC : the VPC created above
-
-After creating it, add an inbound rule
-- Type : SSH
-- Port : 22
-- Source :  (the group ID of "Security Group - SSH")
-- VPC : the VPC created above
-
-#### Security Group-Web
-- Name : any (example : exment-sg-web)
-- Description : any (example : exment-sg-web)
-
-After creating it, add an inbound rule
-- Type : HTTP
-- Port : 80
-- Source : 0.0.0.0/0, ::/0
-
-#### Security Group - MySQL
-- Name : any (example : exment-sg-mysql)
-- Description : any (example : exment-sg-mysql)
-
-After creating it, add an inbound rule
-- Type : MYSQL/Aurora
-- Port : 3306
-- Source : (the group ID of "Security Group-Web")
-
-#### Security Group - Redis
-- Name : any (example : exment-sg-redis)
-- Description : any (example : exment-sg-redis)
-
-After creating it, add an inbound rule
-- Type : Custom TCP Rule
-- Port : 6379
-- Source : (the group ID of "Security Group-Web")
-
-
-### AWS S3
-- Create the AWS S3 buckets and the IAM.  
-Note: reference: [Super easy! Steps to use S3 with Laravel](https://qiita.com/tiwu_official/items/ecb115a92ebfebf6a92f) (Japanese)  
-Do "Create the IAM for S3" and "Create the bucket" of the URL above  
-Note: create four kinds of buckets: "for attachments", "for backup files", "for plugins" and "for templates"
-
-
-### MySQL
-> This manual describes the settings for creating MySQL with Amazon RDS, but you can also build it by creating a separate instance, installing MySQL on it and accessing it from each web server.
-
-- Engine : MySQL
-- Version : 5.7.26
-- Instance identifier : any (example : exment-db)
-- DB instance class : any (example : db.t2.micro)
-- User name, password : set your own
-- Virtual Private Cloud : the VPC created earlier
-- Additional connectivity configuration
-    - VPC security group : Security Group - MySQL
-    - Availability Zone : no preference
-
-
-### Redis
-> This manual describes the settings for creating Redis with ElastiCache, but you can also build it by creating a separate instance, installing Redis on it and accessing it from each web server.
-
-- Cluster engine : Redis
-- Name : any (example : exment-redis)
-- Engine version compatibility : 5.0.5
-- Port : 6379
-- Node type : any (example : cache.t2.micro)
-- Subnet group : create new
-    - Name : any (example : exment-redis-subnet)
-    - VPC : the VPC created earlier
-    - Subnets : enter all the information
-- Security group : Security Group - Redis
-
-
-### EC2
-Create two kinds of EC2 instances. (A springboard server and one web server. The second web server is copied later)
-
-#### Springboard server
-- AMI : Amazon Linux 2 AMI x86
-- Instance size : any (example : t2.nano)
-- Number of instances : 1
-- Network : the VPC created earlier
-- Subnet : any
-- Auto-assign public IP : Enable
-- Tag : key - Name, value - any (example : exment-step)
-- Security group : Security Group - SSH
-
-#### Web server
-- AMI : Amazon Linux 2 AMI x86
-- Instance size : any (example : t2.micro)
-- Number of instances : 1
-- Network : the VPC created earlier
-- Subnet : public subnet A
-- Auto-assign public IP : Enable
-- Tag : key - Name, value - any (example : exment-web1)
-- Security group : Security Group - SSH Private, Security Group-Web
-
-
-### Web server-A
-
-#### Connect to web server-A
-- Connect to the **springboard server** by SSH.
-
-- Transfer the key needed to connect to the EC2 instance (here, "exment_key.pem") to the springboard server.
-
-- Run the following command to change the permissions of the SSH key.
+#### Database and user for Exment
+Connect to MySQL and create an **empty** database for Exment and a user that can use it. To connect from your own PC, first add the IP address of your PC to the firewall rules, then connect as follows (the certificate file is [DigiCert Global Root G2](https://cacerts.digicert.com/DigiCertGlobalRootG2.crt.pem)).
 
 ~~~
-chmod 700 exment_key.pem
+mysql -h (server name).mysql.database.azure.com -u (admin user name) -p --ssl-mode=REQUIRED --ssl-ca=DigiCertGlobalRootG2.crt.pem
 ~~~
 
-- Run the following command to connect to web server A by SSH.
-
-~~~
-ssh -i ~/exment_key.pem ec2-user@(private IP address of web server A)
-~~~
-
-#### Web server settings
-
-- Run the following commands to update the packages, install the required software and so on.
-
-~~~
-sudo yum -y update
-sudo amazon-linux-extras install -y php7.4
-sudo yum install -y httpd mysql
-sudo yum -y install php-pecl-zip.x86_64 php-xml.x86_64 php-mbstring.x86_64 php-gd.x86_64
+~~~sql
+CREATE DATABASE exment_database CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+CREATE USER 'exment_user'@'%' IDENTIFIED BY '(password)';
+GRANT ALL PRIVILEGES ON exment_database.* TO 'exment_user'@'%';
 ~~~
 
-- Run the following commands to start Apache and set it to start automatically.
+Note: if MySQL can be reached only from inside the virtual network of the web app, you can also connect from the SSH session of step 6.
+
+### 2. Create the web app
+In the Azure portal, select "App Service" → "Create" → "Web App", and create it with the following settings.
+
+- Publish: Code
+- Runtime stack: PHP 8.3
+- Operating system: Linux
+- Region: any (the same region as MySQL)
+- Pricing plan: Basic or higher  
+Note: in our check on Basic B1, a screen took from 2 to more than 60 seconds to open, and one start of `php artisan` took 1 to 2.5 minutes, because the files of Exment are on the network storage of `/home`. For real use, consider a higher plan (we have not checked how much faster it is).
+
+After creating it, open "Settings" → "Configuration" → "General settings" of the web app and set the following.
+
+- Always on: On  
+Note: if it stays Off (the default), the app is unloaded after 20 minutes without requests, and the scheduled tasks of step 7 do not run. Always on is available in the Basic pricing plan and higher.
+- HTTPS Only: On
+
+To set it with the Azure CLI, use the following command.
 
 ~~~
-sudo systemctl start httpd
-sudo systemctl enable httpd
+az webapp config set --resource-group <resource-group-name> --name <app-name> --always-on true
 ~~~
 
-- Create swap space.
+### 3. Make `public` the document root
+Exment (Laravel) uses the `public` folder as the entrance of the web site. The PHP environment of App Service runs on nginx, and by default its entrance is `/home/site/wwwroot`.  
+If you edit the nginx configuration file (`/etc/nginx/sites-available/default`) directly, it goes back to the original when the app restarts. So keep a configuration file in the Exment folder, and copy it every time the app starts.
+
+**(1) In the root folder of Exment, create a file named `default`.**  
+The following content is Microsoft's sample ([default of laravel-tasks](https://github.com/Azure-Samples/laravel-tasks/blob/main/default)) with the size of files that can be uploaded (`client_max_body_size`) added. By default, nginx does not accept files larger than 1MB. To upload files up to the recommended value of Exment (10MB), set it a little larger than the file, because the request also carries the other form values. In our check, with `10M` a file of exactly 10MB (10,485,760 bytes) was refused with "413", and with `20M` it was accepted. Use the same value for `post_max_size` in step 4.
 
 ~~~
-sudo dd if=/dev/zero of=/swapfile bs=1M count=1024
-sudo chmod 600 /swapfile
-sudo mkswap /swapfile
-sudo swapon /swapfile
+server {
+    listen 8080;
+    listen [::]:8080;
+    root /home/site/wwwroot/public;
+    index  index.php index.html index.htm;
+    server_name  example.com www.example.com;
+    port_in_redirect off;
+    client_max_body_size 20M;
+
+    location / {
+        index  index.php index.html index.htm hostingstart.html;
+        try_files $uri $uri/ /index.php?$args;
+    }
+
+    location = /50x.html {
+        root   /html/;
+    }
+
+    # Disable .git directory
+    location ~ /\.git {
+        deny all;
+        access_log off;
+        log_not_found off;
+    }
+
+    location ~ [^/]\.php(/|$) {
+        fastcgi_split_path_info ^(.+?\.php)(|/.*)$;
+        fastcgi_pass 127.0.0.1:9000;
+        include fastcgi_params;
+        fastcgi_param HTTP_PROXY "";
+        fastcgi_param SCRIPT_FILENAME $document_root$fastcgi_script_name;
+        fastcgi_param PATH_INFO $fastcgi_path_info;
+        fastcgi_param QUERY_STRING $query_string;
+        fastcgi_intercept_errors on;
+        fastcgi_connect_timeout         300;
+        fastcgi_send_timeout           3600;
+        fastcgi_read_timeout           3600;
+        fastcgi_buffer_size 128k;
+        fastcgi_buffers 4 256k;
+        fastcgi_busy_buffers_size 256k;
+        fastcgi_temp_file_write_size 256k;
+    }
+}
 ~~~
 
-- Set the path to php7.4. Then php7.4 can be run by the command.
+Note: save this file with LF line endings (with the CRLF line endings of Windows, it may not work).
+
+**(2) Set the startup command.**  
+In "Settings" → "Configuration" → "Stack settings" of the web app, enter the following command in "Startup Command" and save.
 
 ~~~
-sudo ln -s /usr/bin/php74 /usr/bin/php
+cp /home/site/wwwroot/default /etc/nginx/sites-available/default && service nginx reload
 ~~~
 
-- Install composer.
-~~~
-cd ~
-php -r "copy('https://getcomposer.org/installer', 'composer-setup.php');"
-php composer-setup.php
-php -r "unlink('composer-setup.php');"
-sudo mv composer.phar /usr/local/bin/composer
-~~~
-
-- Edit httpd.conf.
+To set it with the Azure CLI, use the following command.
 
 ~~~
-sudo vi /etc/httpd/conf/httpd.conf
-
-# Add the following to the end
-
-<VirtualHost *:80>
-  DocumentRoot /var/www/exment/public
-  <Directory /var/www/exment/public>
-    Allow from all
-    AllowOverride All
-    Require all granted
-  </Directory>
-</VirtualHost>
+az webapp config set --resource-group <resource-group-name> --name <app-name> --startup-file "cp /home/site/wwwroot/default /etc/nginx/sites-available/default && service nginx reload"
 ~~~
 
-- Restart apache.
+You put the `default` file on the web app together with Exment in step 5.
+
+### 4. Set up PHP
+
+#### Extensions
+The PHP 8.3 environment of App Service already includes the extensions that Exment needs (gd (with FreeType), mbstring, intl, zip, bcmath, pdo_mysql, sodium, opcache, and others).  
+You can check the installed extensions by running `php -m` in the SSH session of step 6.
+
+#### php.ini values
+Change the php.ini values to match the [recommended settings](/server?id=recommended-settings) of Exment. Put an .ini file in `/home/site/ini`, and set PHP to read that folder.
+
+**(1) Add the app setting `PHP_INI_SCAN_DIR`.**  
+Run the following command (you can also add it in "Settings" → "Environment variables" → "App settings" in the portal).
+
 ~~~
-sudo systemctl restart httpd
+az webapp config appsettings set --resource-group <resource-group-name> --name <app-name> --settings PHP_INI_SCAN_DIR="/usr/local/etc/php/conf.d:/home/site/ini"
 ~~~
 
-- Place Exment on the server. Download the latest Exment file and extract it.  
+Note: `/usr/local/etc/php/conf.d` is the original configuration folder. Do not remove it; add `/home/site/ini` after it, separated by `:`. If you remove the original folder, nginx returns 404.
+
+**(2) Create the .ini file in SSH.**  
+Open SSH with "Development Tools" → "SSH" → "Go" of the web app, and run the following commands. There is no editor such as vi in SSH, so write the file with `echo`.
+
 ~~~
-cd /var/www
-sudo wget https://exment.net/downloads/en/exment.zip
-sudo unzip exment.zip
-sudo rm exment.zip -f
+cd /home/site
+mkdir ini
+echo "memory_limit = 512M" >> ini/exment.ini
+echo "max_input_vars = 3000" >> ini/exment.ini
+echo "upload_max_filesize = 10M" >> ini/exment.ini
+echo "post_max_size = 20M" >> ini/exment.ini
+echo "max_execution_time = 180" >> ini/exment.ini
+~~~
+
+**(3) Restart the web app** ("Restart" in "Overview").
+
+### 5. Put Exment on the web app
+Put the Exment files on App Service. Here, you make the Exment folder on your own PC, zip it, and deploy it.
+
+#### (1) Make the Exment folder on your PC
+Install PHP 8.3 and composer on your PC, and make the Exment folder with the steps of [Manual installation](/quickstart_manual).  
+Note: use the same PHP version as App Service (8.3).
+
+~~~
+composer create-project "laravel/laravel=12.*" exment
 cd exment
 ~~~
 
-- Set the file permissions. Run the following commands.
+Then open `.env` and change the following values. The other values (language, time zone, and so on) are the same as in ".env change" of [Manual installation](/quickstart_manual). **Change `.env` before the following `composer require`.**
 
 ~~~
-sudo usermod -a -G apache ec2-user
-sudo chmod 2775 /var/www/exment && find /var/www/exment -type d -exec sudo chmod 2775 {} \;
-find /var/www -type f -exec sudo chmod 0664 {} \;
-sudo chown -R ec2-user:apache /var/www/exment
-~~~
+APP_URL=https://(web app name).azurewebsites.net
 
-- Connect to MySQL and create the database.
+DB_CONNECTION=mysql
+DB_HOST=(server name).mysql.database.azure.com
+DB_PORT=3306
+DB_DATABASE=exment_database
+DB_USERNAME=exment_user
+DB_PASSWORD=(password)
+# Certificate to connect to Azure Database for MySQL with an encrypted connection (included in App Service)
+MYSQL_ATTR_SSL_CA=/etc/ssl/certs/ca-certificates.crt
 
-~~~
-mysql -u (MySQL user name) -p(password) -h (host name)
-// Run as a MySQL command
-create database exment;
-~~~
+APP_TIMEZONE=Asia/Tokyo
+APP_LOCALE=ja
 
-- Run the following commands to connect to Redis and AWS S3.
+SESSION_DRIVER=file
+CACHE_STORE=file
+QUEUE_CONNECTION=sync
 
-~~~
-cd /var/www/exment
-composer require league/flysystem-aws-s3-v3 ~3.0
-composer require predis/predis
-~~~
-
-- Edit the .env file.
-
-~~~
-
-# Change the existing setting values
-CACHE_STORE=redis #To change where the cache is saved. Rewrite to redis
-SESSION_DRIVER=redis #To change where the cache is saved. Rewrite to redis
-REDIS_CLIENT=predis #Connect to Redis with "predis" installed above
-REDIS_HOST=127.0.0.1 #redis host name
-REDIS_PASSWORD=XXXXXX #redis password, write it only if one is set
-REDIS_PORT=6379 #redis port number, write it only if it is not 6379
-
-
-# Add new setting values
-EXMENT_DRIVER_EXMENT=s3
-EXMENT_DRIVER_BACKUP=s3
-EXMENT_DRIVER_TEMPLATE=s3
-EXMENT_DRIVER_PLUGIN=s3
-AWS_ACCESS_KEY_ID=(S3 access key)
-AWS_SECRET_ACCESS_KEY=(S3 secret access key)
-AWS_DEFAULT_REGION=(S3 region. Example: ap-northeast-1)
-AWS_BUCKET_EXMENT=(AWS S3 bucket used for attachments)
-AWS_BUCKET_BACKUP=(AWS S3 bucket used for backups)
-AWS_BUCKET_TEMPLATE=(AWS S3 bucket used for templates)
-AWS_BUCKET_PLUGIN=(AWS S3 bucket used for plugins)
-
-# When the load balancer uses HTTPS and the communication between ELB and EC2 uses HTTP
+# In App Service, HTTPS is received by the load balancer, and requests reach the web app by HTTP
 ADMIN_HTTPS=true
+ADMIN_USE_APP_URL=true
+ADMIN_TRUST_PROXY_IPS=*
 ~~~
 
-- In the browser of your own PC, enter the IP address of the web server you made and finish the initial installation of Exment.
+- For the meaning of `ADMIN_HTTPS` and the others, see [Settings when using a reverse proxy](/additional_reverse_proxy).
+- `MYSQL_ATTR_SSL_CA` is a setting read by `config/database.php` of Laravel 12. Your PC may not have this file, so do not run the database processing of Exment on your PC.
 
-#### When changing web server settings
-- After updating Exment, or when you have updated PHP files or changed setting values, run the following command.
+Then install Exment.
 
 ~~~
-sudo systemctl restart php-fpm
+composer config --no-plugins allow-plugins.kylekatarnls/update-helper true
+composer require exceedone/exment=^7.0 -W
+php artisan vendor:publish --provider="Exceedone\Exment\ExmentServiceProvider"
+php artisan passport:keys
 ~~~
 
+Note: in our check, when the PC could not connect to the MySQL of Azure, `php artisan` commands on the PC (such as `package:discover` at the end of `composer require`) sometimes stopped for several minutes. In that case, run the command with `DB_HOST=127.0.0.1` in front of it (for example `DB_HOST=127.0.0.1 php artisan passport:keys`). This changes the value only for that command, not in `.env`.
 
-#### Web server AMI settings
+Finally, put the `default` file of step 3 in this folder (the same place as `artisan`).
 
-Create an AMI of the web server, for making the web servers redundant later and so on.
+#### (2) Put the .env values in app settings (optional)
+If you do not want to put secrets such as passwords in the zip, you can put the `.env` values in the "App settings" of the web app instead. App settings are passed to PHP as environment variables, and they are encrypted when stored. When an environment variable with the same name exists, Laravel uses it instead of `.env`.
 
-- In the EC2 menu of the AWS Console, click "Actions" → "Image" → "Create image".
+~~~
+az webapp config appsettings set --resource-group <resource-group-name> --name <app-name> --settings DB_PASSWORD="(password)"
+~~~
 
-- Enter the image name and so on (example : exment-ami) and create the image.
+- When you change app settings, the web app restarts.
+- **APP_KEY** is the key used to encrypt data. It is put in `.env` by `composer create-project`. To put it in app settings, copy the value of `.env` as it is. If it is empty, use a value made with `php artisan key:generate --show` on your PC. **If you change APP_KEY after the installation, encrypted data can no longer be read.**
+- We have not checked yet whether the scheduled tasks of step 7 can read the values of app settings. At first, we recommend writing them in `.env`.
 
-- After a few minutes, the image you just set is created in "AMIs" of the left menu.
+#### (3) Zip and deploy
+Zip the **contents** of the Exment folder (not the folder itself: when you open the zip, `artisan` and `public` should be at the top). On Windows, run the following commands in WSL, Git Bash, or similar.
 
+~~~
+cd exment
+zip -r ../exment.zip .
+~~~
 
-#### Create web server B from AMI
-- From "AMIs" of the left menu, select the image made above and click the "Launch" button.
+Deploy it to App Service with the following command. The contents are extracted to `/home/site/wwwroot`, and the web app restarts.
 
-Create a web server with the following settings.
-  - Instance size : any (example : t2.micro)
-  - Number of instances : 1
-  - Network : the VPC created earlier
-  - Subnet : public subnet B
-  - Auto-assign public IP : Enable
-  - Tag : key - Name, value - any (example : exment-web2)
-  - Security group : Security Group - SSH Private, Security Group-Web
+~~~
+az webapp deploy --resource-group <resource-group-name> --name <app-name> --src-path ../exment.zip
+~~~
 
+- By default, zip deployment does not run a build (`composer install`). In the steps above, `vendor` is in the zip, so this is fine (if you set the app setting `SCM_DO_BUILD_DURING_DEPLOYMENT=true`, `composer install` runs during deployment).
+- The size limit of the zip is 2,048 MB.
+- Other ways of deployment, such as GitHub Actions, are also fine.
 
-### Amazon Elastic Load Balancing
-- Load balancer type : Application Load Balancer
-- Name : any (example : exment-alb)
-- Listener : HTTP or HTTPS
-- VPC : the VPC you created
-- Availability Zones : select all
-- Security group : Security Group-Web
-- Target group : any (example : exment-alb-tg)
-- Target group instances : select the two web servers you created and add them to "Registered"
+Note: you can also use the zip for [Easy installation](/quickstart_easy) (`https://exment.net/downloads/en/exment.zip`). When you extract it, an `exment` folder is made. Put `default` in it, zip the contents of the `exment` folder, and deploy it.
 
-When the settings are done, the web servers can be accessed through the DNS of the load balancer.
+### 6. Install
+Open SSH with "Development Tools" → "SSH" → "Go" of the web app, and run the following commands.
+
+~~~
+cd /home/site/wwwroot
+php artisan exment:install
+~~~
+
+When the installation is finished, open `https://(web app name).azurewebsites.net` in the browser and do the [initial settings](/first_setting).
+
+- If you used the zip for easy installation, open the URL of the web app in the browser instead of running the SSH commands, and install by following the screen ([Easy installation](/quickstart_easy)).
+- Of the files you change in SSH, only those under `/home` are kept.
+- If a permission error (Permission denied) appears, run `php artisan exment:setup-dir` in SSH ([File permission settings](/server?id=file-permission-settings)).
+
+### 7. Scheduled tasks (scheduler)
+Notifications, automatic backups, and other features of Exment need `php artisan schedule:run` to run every minute ([Task schedule](/additional_task_schedule)).  
+App Service (Linux) has no cron, so use **WebJobs** of App Service (scripts that run at set times).
+
+**(1) Add an app setting.** To use WebJobs on Linux, set `WEBSITE_SKIP_RUNNING_KUDUAGENT` to `false`.
+
+~~~
+az webapp config appsettings set --resource-group <resource-group-name> --name <app-name> --settings WEBSITE_SKIP_RUNNING_KUDUAGENT=false
+~~~
+
+**(2) On your PC, make the following 2 files.** Use LF line endings for both.
+
+`run.sh`
+
+~~~
+#!/bin/bash
+cd /home/site/wwwroot
+php artisan schedule:run
+~~~
+
+`settings.job` (runs at second 0 of every minute. The CRON of WebJobs has "seconds" at the beginning)
+
+~~~
+{
+    "schedule": "0 * * * * *"
+}
+~~~
+
+**(3) Zip the 2 files.** `run.sh` and `settings.job` should be at the top of the zip. Give `run.sh` the execute permission.
+
+~~~
+chmod +x run.sh
+zip exment-schedule.zip run.sh settings.job
+~~~
+
+**(4) Add the WebJob.** In "Settings" → "WebJobs" → "Add" of the web app, enter the following.
+
+- Name: any (for example: exment-schedule)
+- File Upload: the zip you made
+- Type: Triggered
+- Triggers: Scheduled
+- CRON Expression: `0 * * * * *`
+
+**(5) Check that it runs.** In the "Logs" of the WebJob, check that it runs every minute. On the Exment side, if you add `EXMENT_DEBUG_MODE_SCHEDULE=true` to `.env`, a log is written to `storage/logs/laravel.log` every minute ("Log output" in [Task schedule](/additional_task_schedule)). After checking, remove this setting. If you add the line with `echo` in SSH, first check that the last line of `.env` ends with a line break (after the installation it may not; then the new value is joined to the last line).
+
+Notes on this way:
+
+- **Always on is required** (step 2). If it is Off, the app is unloaded after 20 minutes without requests, and the WebJob does not run either. Always on is available in the Basic pricing plan and higher.
+- A scheduled WebJob runs on only one of the instances, even when the web app runs on several instances (the same task does not run twice).
+- When the deployment is connected to source control such as GitHub, you cannot add a WebJob from the portal. In that case, put `run.sh` and `settings.job` in `App_Data/jobs/triggered/exment-schedule/` of the Exment folder and deploy them together.
+- Result of our check (Basic B1): the WebJob could run `php artisan schedule:run` with the PHP, files, and `.env` of Exment, and the tasks of Exment ran. But one start of `php artisan` took 1 to 2.5 minutes (the files are on the network storage of `/home`), so a run lasted 2 to 4 minutes, the next run waited for it, and the tasks ran only every 3 to 4 minutes. Check with (5) above how often it runs on your plan. **If it must run every minute, run `php artisan schedule:run` from cron on a small Linux virtual machine or with Docker.** In that case, files such as attachments kept in `/home` of App Service cannot be read from the other server, so they need to be kept in Azure Blob Storage (step 8).
+
+### 8. Files and sessions (when you scale out)
+
+#### Files
+By default, attachments, backups, templates, and plugins are saved under `storage` of the Exment folder (`/home/site/wwwroot/storage`). `/home` is kept when the app restarts and is shared when the web app runs on several instances, so you can use it as it is.  
+To keep them in Azure Blob Storage, set it up with the "Azure Blob" steps of [Change the file save place](/additional_file_saveplace).
+
+#### Sessions and cache
+When the web app runs on one instance, `SESSION_DRIVER=file` and `CACHE_STORE=file` are fine.  
+When you run the web app on several instances (scale out), we recommend keeping sessions and cache in Redis. On Azure, use Azure Managed Redis. For the settings, see "Web server side" of [Change the session and cache driver](/additional_session_cache_driver).
+
+- The PHP environment of App Service includes the Redis extension (phpredis).
+- Azure Managed Redis is connected with an encrypted connection (TLS). In Microsoft's tutorial, the port is 10000, and `'scheme' => 'tls',` is added to the Redis connection in `config/database.php`. For Exment, add it to both `default` (used by sessions) and `cache` (used by the cache).
+
+~~~php
+        'default' => [
+            'scheme' => 'tls',
+            'url' => env('REDIS_URL'),
+            'host' => env('REDIS_HOST', '127.0.0.1'),
+            // (the rest stays as it is)
+~~~
+
+### Backup
+The PHP environment of App Service includes the `mysql` and `mysqldump` commands (the MariaDB 10.11 client, as of December 2026). In our check, a backup with `php artisan exment:backup` against MySQL 8.4 finished without errors (we did not try the restore). See [Backup](/backup).  
+In addition, for the database, use the automatic backups of Azure Database for MySQL (taken every day by default and kept for 7 days; you can change it to 1 to 35 days; you can restore to any point in time). Save attachments and other files by copying `/home/site/wwwroot/storage` separately, or keep them in Azure Blob Storage.
+
+### Update
+To update Exment, run `composer update` in the folder on your PC, zip and deploy it in the same way as step 5, and then run the following commands in SSH ([Update](/update)).
+
+~~~
+cd /home/site/wwwroot
+php artisan exment:update --force
+~~~
+
+Note: before deploying, save the `.env` and `storage` on the server. Take care not to overwrite them with an old `.env` or `storage` from your PC.
+
+## When something goes wrong
+For logs, open "Monitoring" → "App Service logs" of the web app, set "Application logging" to File System, and then you can see them in "Log stream". The logs of Exment are also written to `/home/site/wwwroot/storage/logs/laravel.log`.
+
+| Symptom | What to check |
+| --- | --- |
+| The default page of App Service or 404 appears instead of the Exment screen | Whether the startup command of step 3 is saved, whether `/home/site/wwwroot/default` exists, and whether `default` has LF line endings. Check the startup logs in the log stream |
+| "413 Request Entity Too Large" appears | `client_max_body_size` in `default`, and `upload_max_filesize` and `post_max_size` of step 4 |
+| After adding `PHP_INI_SCAN_DIR`, everything returns 404 | Whether the value keeps the original folder, separated by `:`, as in `/usr/local/etc/php/conf.d:/home/site/ini` |
+| The php.ini values do not change | Whether the .ini file is in `/home/site/ini`, and whether you restarted the web app. SSH does not get the app settings, so `php -i` in SSH does not read `/home/site/ini`. Check with `PHP_INI_SCAN_DIR=/usr/local/etc/php/conf.d:/home/site/ini php -i` |
+| "Connections using insecure transport are prohibited" appears | Whether `MYSQL_ATTR_SSL_CA=/etc/ssl/certs/ca-certificates.crt` is in `.env` or app settings |
+| Cannot connect to the database (timeout) | The network settings of MySQL (access allowed from Azure services, or VNet integration). Firewall changes can take about 5 minutes to take effect |
+| The URLs on the screen become http, or you are sent back after logging in | Whether `APP_URL` is https, and `ADMIN_HTTPS`, `ADMIN_USE_APP_URL`, `ADMIN_TRUST_PROXY_IPS` ([Reverse proxy](/additional_reverse_proxy)) |
+| An error such as "No application encryption key has been specified." | Whether `APP_KEY` is in `.env` or app settings |
+| Notifications or automatic backups do not run | Whether Always on is On, whether `WEBSITE_SKIP_RUNNING_KUDUAGENT=false`, the WebJob logs, and the log of `EXMENT_DEBUG_MODE_SCHEDULE=true` (step 7) |
+| Backup fails | The log in `storage/app/backup-runs`. For the database, you can also use the automatic backups of Azure Database for MySQL ("Backup" above) |
+| Files you changed in SSH went back after a restart | Files outside `/home` are not kept. Put settings under `/home`, and copy what is needed at every start with the startup command |
+| 404 for `GET /robots933456.txt` appears in the log | App Service uses it to check that the app is running. It is not a problem |

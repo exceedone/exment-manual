@@ -55,7 +55,7 @@ When you want to delete a column, press the [Delete] link of its row.
 **<span style="color: red; ">Note: however, the columns installed by the system cannot be deleted.</span>**
 
 
-## Entry details (common)
+## Column names
 - Column Name (alphanumeric): the name of the column used in the system. Enter it with alphanumeric characters, "-" or "\_". It can be set only once and cannot be changed.  
 **Note: the following names cannot be used.**  
 id,suuid,parent_id,parent_type,created_at,updated_at,deleted_at,created_user,updated_user,deleted_user
@@ -239,8 +239,8 @@ When YES, options that are not registered in the column settings can also be ent
 
 - ##### Initial value type (Date, Time, Date and Time, User)
 You can decide the type of the initial value when data is newly added.  
-- For Date, Time, and Date and Time columns, [Specified date and time] or [the date and time of the data entry] can be set as the initial value.  
-- For User columns, [Specified user] or [Login user] can be set as the initial value.
+- For Date columns, [Specified date] or [Data entry date]; for Time columns, [Specified time] or [Data entry implementation time]; for Date and Time columns, [Specified date and time], [Data entry date and time (including time)] or [Data entry date (time is 00:00:00)] can be set as the initial value.  
+- For User columns, [Specified user (currently ID must be specified)] or [Login user] can be set as the initial value.
 
 - ##### Select Target Table (Select (From Table))
 Decide the table shown as the candidates of the options.  
