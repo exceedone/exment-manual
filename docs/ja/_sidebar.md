@@ -87,6 +87,7 @@
   * [帳票のレイアウト](/ja/document_layout)
     * [発行元](/ja/document_issuer)
   * [バックアップ・リストア](/ja/backup)
+  * [版の間引き](/ja/version_thinning)
   * [メニュー](/ja/menu)
   * [ダッシュボード](/ja/dashboard)
   * [通知テンプレート](/ja/mail)
