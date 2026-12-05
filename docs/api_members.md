@@ -17,7 +17,7 @@ Read, add and remove **the users of an organization** and **the users and organi
 ## Who may use it
 - System administrators, and users with the role group permission "all" or "users and organizations". Others get `403`.
 - **A role group with the system permission** (the group of the system administrators) can be changed by system administrators only.
-- The calls are in the [operation log](/log). After a change the caches of the permissions are cleared as on the pages: an added user has the permission from the next call.
+- The calls are in the [operation log](/logs). After a change the caches of the permissions are cleared as on the pages: an added user has the permission from the next call.
 
 ## The users of an organization
 | Method | URL | What |
