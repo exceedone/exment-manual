@@ -301,6 +301,8 @@ php artisan exment:restore (zipファイル名)
 php artisan exment:restore (zipファイル名) --yes
 ~~~
 
+v7.3.2 から、リストアのあと、コマンドでも画面と同じ注意を出します。バックアップの設定ファイルを飛ばしたこと、バックアップのテーブルの定義が途中で切れていること（そのテーブルは残します）です。
+
 <h3 id="change_backup_target"><a href="#change_backup_target" data-id="change_backup_target" class="anchor"><span>(上級者向け)バックアップ先の変更</span></a></h3>
 
 通常、バックアップファイルは、Webサーバーの中に置かれます。  

@@ -272,6 +272,8 @@ php artisan exment:restore (tên tệp zip)
 php artisan exment:restore (tên tệp zip) --yes
 ~~~
 
+Từ v7.3.2, sau khi khôi phục, lệnh cũng in ra các lưu ý giống trên màn hình: đã bỏ qua tệp cấu hình của bản sao lưu, và định nghĩa bảng của bản sao lưu bị cắt ngắn (các bảng đó được giữ lại).
+
 <h3 id="change_backup_target"><a href="#/vi/backup?id=change_backup_target" data-id="change_backup_target" class="anchor"><span>(Dành cho người dùng nâng cao) Thay đổi nơi lưu bản sao lưu</span></a></h3>
 
 Thông thường, tệp sao lưu được đặt bên trong máy chủ Web.  
