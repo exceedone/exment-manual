@@ -9,19 +9,27 @@ Trang này giải thích cách lấy Webhook URL và thiết lập để gắn m
 | Gắn mention cho người dùng trong thông báo Slack | [Cách thiết lập Slack ID](/vi/notify_webhook?id=cách-thiết-lập-slack-id) |
 
 ## Cách lấy Webhook URL của Slack
-1. Mở URL sau.  
-https://slack.com/services/new/incoming-webhook  
+Tạo một ứng dụng Slack (Slack app) và thêm Incoming Webhook cho ứng dụng đó.  
+> Các hình bên dưới là màn hình Slack trước đây. Màn hình hiện tại có thể khác.
 
-2. Chọn kênh (channel) nhận thông báo.  
-Sau đó bấm "Add Incoming Webhook Integration".  
+1. Mở URL sau và đăng nhập Slack.  
+https://api.slack.com/apps  
+
+2. Bấm "Create New App", nhập tên ứng dụng và chọn workspace nhận thông báo để tạo ứng dụng Slack. Cũng có thể dùng ứng dụng đã tạo trước đó.
+
+3. Trên trang cài đặt của ứng dụng, mở "Incoming Webhooks" và bật "Activate Incoming Webhooks".
+
+4. Bấm "Add New Webhook to Workspace", chọn kênh (channel) nhận thông báo và cho phép ứng dụng đăng tin.  
 ![Thông báo](../img/notify/notify_slack1.png)  
 
-3. Webhook URL được tạo, hãy sao chép.  
+5. Webhook URL được tạo trong mục "Webhook URLs for Your Workspace", hãy sao chép.  
 ![Thông báo](../img/notify/notify_slack2.png)  
 
-4. Dán Webhook URL đã sao chép vào cài đặt thông báo của Exment.
+6. Dán Webhook URL đã sao chép vào cài đặt thông báo của Exment.
 
 ## Cách lấy Webhook URL của Microsoft Teams
+> **Office 365 connector (Incoming Webhook) dùng trong cách này đang được Microsoft ngừng cung cấp.** Khi thiết lập mới, hãy dùng quy trình Teams (Power Automate): hành động thông báo "Teams (cá nhân)" gửi được vào chat của người dùng và cả vào kênh (xem "[Khi gửi vào kênh](/vi/notify_teams?id=khi-gửi-vào-kênh)" trong [Gửi thông báo vào chat cá nhân trên Teams](/vi/notify_teams)). Các bước dưới đây dành cho trường hợp đang dùng connector.
+
 1. Mở Teams và bấm "Manage team" (quản lý nhóm) của nhóm muốn nhận thông báo.  
 ![Thông báo](../img/notify/notify_teams1.png)  
 

@@ -128,6 +128,12 @@ Note: when the same menu item is already registered, the name overlaps and canno
 Enter the name shown in the left menu.  
 Note: when the menu type is "System Menu", "Plugin" or "Table Data", it is filled in automatically when "Target" is selected.
 
+#### Names in other languages (v7.3.0 or later)
+The settings page of a menu item (open it with [Edit] in the list) has the field "Names in other languages", with one field for each language a user can choose (not the language of the site).  
+A user who has chosen a language sees the name in that language. When it is empty, the name entered above is shown.  
+Note: the add form of the list does not have it. Enter the names on the edit page.  
+See [Names in each language](/name_locales).
+
 #### icon
 Enter the icon shown in the left menu.  
 Note: when the menu type is "System Menu", "Plugin" or "Table Data", it is filled in automatically when "Target" is selected.

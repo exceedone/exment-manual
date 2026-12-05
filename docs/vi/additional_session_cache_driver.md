@@ -13,23 +13,29 @@ Có các bước phía máy chủ Redis và các bước phía máy chủ Web.
 ※Khi dùng dịch vụ bên ngoài như AWS Redis, không cần các bước phía máy chủ Redis. Chỉ thiết lập phía máy chủ Web.
 
 #### Phía máy chủ Redis
-> Đây là các bước khi thiết lập trên CentOS.
+> Đây là các bước khi thiết lập trên AlmaLinux 9, Rocky Linux 9 và RHEL 9.  
+> Với Amazon Linux 2023 và Ubuntu, hãy đọc tên package, tệp thiết lập và tên dịch vụ theo bảng sau.
+
+| Hệ điều hành | Lệnh cài đặt | Tệp thiết lập | Tên dịch vụ |
+| ---- | ---- | ---- | ---- |
+| AlmaLinux 9, Rocky Linux 9, RHEL 9 | `dnf install -y redis` | /etc/redis/redis.conf | redis |
+| Amazon Linux 2023 | `dnf install -y redis6` | /etc/redis6/redis6.conf | redis6 |
+| Ubuntu 24.04 | `apt install -y redis-server` | /etc/redis/redis.conf | redis-server |
 
 **(1) Chạy các lệnh sau.**
 
 ~~~
-yum -y install epel-release
-yum install -y redis
+dnf install -y redis
 systemctl enable redis
 ~~~
 
 **(2) Chạy lệnh sau và thay đổi thiết lập của Redis.**
 
 ~~~
-vi /etc/redis.conf
+vi /etc/redis/redis.conf
 
 ####Sửa dòng bind như sau
-#bind 127.0.0.1
+#bind 127.0.0.1 -::1
 bind 0.0.0.0
 ~~~
 
@@ -44,10 +50,16 @@ firewall-cmd --zone=from_webserver --add-service=redis
 firewall-cmd --reload
 ~~~
 
+※Với Ubuntu, hãy thiết lập bằng ufw như sau. Khi dùng Amazon Linux 2023 trên EC2, hãy thiết lập ở security group.
+
+~~~
+ufw allow from 192.168.137.0/24 to any port 6379 proto tcp
+~~~
+
 **(4) Khởi động dịch vụ.**
 
 ~~~
-systemctl start redis.service
+systemctl start redis
 ~~~
 
 #### Phía máy chủ Web

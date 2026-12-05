@@ -55,13 +55,18 @@ When you want to delete a column, press the [Delete] link of its row.
 **<span style="color: red; ">Note: however, the columns installed by the system cannot be deleted.</span>**
 
 
-## Entry details (common)
+## Column names
 - Column Name (alphanumeric): the name of the column used in the system. Enter it with alphanumeric characters, "-" or "\_". It can be set only once and cannot be changed.  
 **Note: the following names cannot be used.**  
 id,suuid,parent_id,parent_type,created_at,updated_at,deleted_at,created_user,updated_user,deleted_user
 
 ### Column View Name
 The name of the column shown on the screen.
+
+### Names in other languages (v7.3.0 or later)
+The column settings page has the field "Names in other languages", with one field for each language a user can choose (not the language of the site).  
+A user who has chosen a language sees the name in that language. When it is empty, the name entered above is shown.  
+See [Names in each language](/name_locales).
 
 ## Column type
 The type of the column. The type chosen here decides the shape of the input field when data is entered.
@@ -234,8 +239,8 @@ When YES, options that are not registered in the column settings can also be ent
 
 - ##### Initial value type (Date, Time, Date and Time, User)
 You can decide the type of the initial value when data is newly added.  
-- For Date, Time, and Date and Time columns, [Specified date and time] or [the date and time of the data entry] can be set as the initial value.  
-- For User columns, [Specified user] or [Login user] can be set as the initial value.
+- For Date columns, [Specified date] or [Data entry date]; for Time columns, [Specified time] or [Data entry implementation time]; for Date and Time columns, [Specified date and time], [Data entry date and time (including time)] or [Data entry date (time is 00:00:00)] can be set as the initial value.  
+- For User columns, [Specified user (currently ID must be specified)] or [Login user] can be set as the initial value.
 
 - ##### Select Target Table (Select (From Table))
 Decide the table shown as the candidates of the options.  
@@ -345,6 +350,34 @@ Note: when very many "search indexes" are set on one table, creating and updatin
 The "search indexes" that can be set on one table are up to 10 as a recommendation and up to 20 as the maximum.  
 Note: the upper limit of search indexes can be changed by a [setting value](/config?id=number-of-search-indexes).
 
+
+## Store encrypted (7.3.0)
+
+A one-line text, multi-line text, email or URL column can keep its values encrypted in the database. The database or a backup file alone cannot read them.
+
+### Before you use it
+1. Run `php artisan exment:data-key generate` on the server and put the line it prints in `DATA_ENCRYPTION_KEYS` of `.env`.
+    - The key is not in the database and not in a backup. **If the key is lost, the encrypted values cannot be read again.** Keep a copy of it in a safe place apart from the server.
+2. Turn on "Encrypted columns" in Feature management (off at first).
+3. Set "Store encrypted" of the column to YES. The values already there are encrypted in the background (to do it at once: `php artisan exment:encrypt-column table_name column_name`). NO converts them back.
+
+### What it cannot do
+An encrypted column cannot be used for a partial search, sorting, totals, charts, formulas or the full-text search, and cannot be used with "Search index", "Unique" or "Multiple".
+
+### How it is shown
+- Lists, the detail page, revisions, the API, AI (MCP), notifications and exports show it masked, as `****1234` (0 to 4 last characters, a setting of the column).
+- A user with the role group permission "Show encrypted values" gets an eye button that shows the real value for a while. Each time is recorded in the data access log. The API has `GET api/data/{table}/{id}/reveal/{column}` (the same permission and log).
+- The edit form never shows the real value. Left empty, the value stays as it is.
+
+### Export and import
+- An exported file has the masked values (`****1234`). **Importing it again changes nothing** (a masked value equal to the masked form of the value there now is taken as "not changed").
+- **To change a value, enter the whole new value.** A masked value that is not the masked form of the value there now (such as `****0000`) makes that row an error.
+
+### Rotating the key
+Make a new key with `exment:data-key generate`, put it first in `DATA_ENCRYPTION_KEYS`, and run `php artisan exment:data-key rotate`: the values of the old keys are encrypted again with it. `php artisan exment:data-key status` shows how many values each key has. Remove an old key only when it has 0.
+
+### Where the keys are
+Besides `.env`, the keys can be kept in AWS KMS, Secrets Manager or HashiCorp Vault, so the files of the server alone do not give them. See "[Where the encryption keys are](/data_key_provider)".
 
 ## Use in labels
 > In v1.3.0, this setting method was changed to the [extended settings of the custom table](/table?id=heading-display-column-setting).

@@ -39,14 +39,148 @@ Exment が使うデータベースのテーブルの定義です。開発する�
 | method| | NO| varchar(10)| | | 実行メソッド|
 | ip| | NO| varchar(255)| | | IPアドレス|
 | input| | NO| text| | | 入力情報・クエリ|
+| created_at| NULL| YES| timestamp| MUL| | 作成日時|
+| updated_at| NULL| YES| timestamp| | | 更新日時|
+
+### INDEX情報
+| INDEX名 | INDEX列 | UNIQUE |コメント | 
+|---|---|---|---|
+| admin_operation_log_created_at_index| created_at| | |
+| admin_operation_log_user_id_index| user_id| | |
+| PRIMARY| id| UNIQUE| |
+
+## api_rate_raises
+APIの回数制限を一時的に上げる設定を管理するテーブルです。
+### テーブル定義
+| 列名 | デフォルト | NULL | 型 | キー | その他 | コメント 
+|---|---|---|---|---|---|---|
+| id| | NO| bigint(20) unsigned| PRI| auto_increment| 主キー|
+| target_type| | NO| varchar(16)| | | 対象の種類(user、client)|
+| target_id| | NO| varchar(100)| | | ユーザーまたはAPIクライアントのID|
+| per_minute| | NO| int(10) unsigned| | | 1分あたりの回数|
+| expires_at| | NO| datetime| MUL| | 有効期限|
+| reason| NULL| YES| varchar(1000)| | | 理由|
+| created_user_id| NULL| YES| bigint(20) unsigned| | | 作成ユーザーID|
 | created_at| NULL| YES| timestamp| | | 作成日時|
 | updated_at| NULL| YES| timestamp| | | 更新日時|
 
 ### INDEX情報
 | INDEX名 | INDEX列 | UNIQUE |コメント | 
 |---|---|---|---|
-| admin_operation_log_user_id_index| user_id| | |
 | PRIMARY| id| UNIQUE| |
+| api_rate_raises_expires_at_index| expires_at| | |
+
+## audit_reports
+作成したIT監査レポート(PDF)の記録を管理するテーブルです。
+### テーブル定義
+| 列名 | デフォルト | NULL | 型 | キー | その他 | コメント 
+|---|---|---|---|---|---|---|
+| id| | NO| bigint(20) unsigned| PRI| auto_increment| 主キー|
+| period_from| | NO| date| | | 対象期間(開始)|
+| period_to| | NO| date| | | 対象期間(終了)|
+| source| | NO| varchar(16)| | | 作成元(page、schedule)|
+| sha256| | NO| char(64)| MUL| | ファイルのSHA-256|
+| size| 0| NO| int(10) unsigned| | | サイズ(バイト)|
+| file| NULL| YES| varchar(128)| | | 保管したファイル(NULL：ハッシュだけ)|
+| made_user_id| NULL| YES| int(10) unsigned| | | 作成したユーザーID(NULL：ジョブ)|
+| created_at| NULL| YES| timestamp| MUL| | 作成日時|
+
+### INDEX情報
+| INDEX名 | INDEX列 | UNIQUE |コメント | 
+|---|---|---|---|
+| PRIMARY| id| UNIQUE| |
+| audit_reports_created_at_index| created_at| | |
+| audit_reports_sha256_index| sha256| | |
+
+## backup_runs
+バックアップと復元の実行状況・結果を管理するテーブルです。
+### テーブル定義
+| 列名 | デフォルト | NULL | 型 | キー | その他 | コメント 
+|---|---|---|---|---|---|---|
+| id| | NO| bigint(20) unsigned| PRI| auto_increment| 主キー|
+| uuid| | NO| varchar(36)| UNI| | 一意なランダム文字列|
+| kind| | NO| varchar(16)| MUL| | 種類(backup、restore)|
+| triggered_by| | NO| varchar(16)| | | 実行元(screen、command、schedule)|
+| status| | NO| varchar(16)| MUL| | 状態(queued、running、succeeded、warning、failed、stalled)|
+| stage| NULL| YES| varchar(32)| | | 今の段階|
+| progress| 0| NO| tinyint(3) unsigned| | | 進み具合(%)|
+| stage_done| 0| NO| bigint(20) unsigned| | | 今の段階で済んだ量|
+| stage_total| 0| NO| bigint(20) unsigned| | | 今の段階の全体の量|
+| stages| NULL| YES| longtext| | | 段階ごとの記録(JSON)|
+| targets| NULL| YES| longtext| | | 対象(JSON)|
+| file_name| NULL| YES| varchar(100)| | | バックアップファイル名(.zipなし)|
+| file_size| NULL| YES| bigint(20) unsigned| | | ファイルサイズ(バイト)|
+| sha256| NULL| YES| varchar(64)| | | バックアップファイルのSHA-256|
+| warnings| 0| NO| int(10) unsigned| | | 警告の数|
+| errors| 0| NO| int(10) unsigned| | | エラーの数|
+| message| NULL| YES| text| | | メッセージ|
+| log_path| NULL| YES| varchar(255)| | | 詳しいログのパス|
+| heartbeat_at| NULL| YES| timestamp| | | 最後に動いていた日時|
+| started_at| NULL| YES| timestamp| | | 開始日時|
+| finished_at| NULL| YES| timestamp| | | 終了日時|
+| created_user_id| NULL| YES| int(10) unsigned| | | 作成ユーザーID|
+| created_at| NULL| YES| timestamp| | | 作成日時|
+| updated_at| NULL| YES| timestamp| | | 更新日時|
+
+### INDEX情報
+| INDEX名 | INDEX列 | UNIQUE |コメント | 
+|---|---|---|---|
+| PRIMARY| id| UNIQUE| |
+| backup_runs_kind_created_at_index| kind,created_at| | |
+| backup_runs_status_index| status| | |
+| backup_runs_uuid_unique| uuid| UNIQUE| |
+
+## browser_logs
+ブラウザーのログ(スクリプトのエラー、失敗したリクエスト、開いたページ)を管理するテーブルです。入力した値や本文は保存しません。  
+ログ用のデータベース接続(EXMENT_LOG_DB_CONNECTION)を設定したときは、そちらのデータベースに作られます。
+### テーブル定義
+| 列名 | デフォルト | NULL | 型 | キー | その他 | コメント 
+|---|---|---|---|---|---|---|
+| id| | NO| bigint(20) unsigned| PRI| auto_increment| 主キー|
+| base_user_id| NULL| YES| int(10) unsigned| MUL| | ユーザーID|
+| kind| | NO| varchar(16)| MUL| | 種類(error、request、page)|
+| path| NULL| YES| varchar(255)| | | パス|
+| status| NULL| YES| smallint(5) unsigned| | | HTTPステータス(0：応答なし)|
+| duration_ms| NULL| YES| int(10) unsigned| | | かかった時間(ミリ秒)|
+| message| NULL| YES| varchar(500)| | | エラーのメッセージ|
+| source| NULL| YES| varchar(255)| | | 発生場所(スクリプトと行)|
+| count| 1| NO| int(10) unsigned| | | 同じエラーの回数|
+| tab| NULL| YES| varchar(16)| | | ブラウザーのタブの印|
+| browser| NULL| YES| varchar(50)| | | ブラウザー|
+| os| NULL| YES| varchar(50)| | | OS|
+| screen| NULL| YES| varchar(20)| | | 画面のサイズ|
+| lang| NULL| YES| varchar(20)| | | 言語|
+| created_at| NULL| YES| timestamp| MUL| | 作成日時|
+
+### INDEX情報
+| INDEX名 | INDEX列 | UNIQUE |コメント | 
+|---|---|---|---|
+| PRIMARY| id| UNIQUE| |
+| browser_logs_base_user_id_created_at_index| base_user_id,created_at| | |
+| browser_logs_created_at_index| created_at| | |
+| browser_logs_kind_created_at_index| kind,created_at| | |
+
+## cell_style_presets
+一覧の値の見た目(セルのスタイル)のプリセットを管理するテーブルです。
+### テーブル定義
+| 列名 | デフォルト | NULL | 型 | キー | その他 | コメント 
+|---|---|---|---|---|---|---|
+| id| | NO| int(10) unsigned| PRI| auto_increment| 主キー|
+| suuid| | NO| varchar(20)| MUL| | 20桁のランダム文字列|
+| preset_name| | NO| varchar(40)| | | プリセット名|
+| column_types| NULL| YES| longtext| | | 使える列種類(JSON。空：すべて)|
+| options| NULL| YES| longtext| | | スタイルの設定|
+| order| 0| NO| int(10) unsigned| | | 並び順|
+| created_at| NULL| YES| timestamp| | | 作成日時|
+| updated_at| NULL| YES| timestamp| | | 更新日時|
+| created_user_id| NULL| YES| int(10) unsigned| | | 作成ユーザーID|
+| updated_user_id| NULL| YES| int(10) unsigned| | | 更新ユーザーID|
+
+### INDEX情報
+| INDEX名 | INDEX列 | UNIQUE |コメント | 
+|---|---|---|---|
+| PRIMARY| id| UNIQUE| |
+| cell_style_presets_suuid_index| suuid| | |
 
 ## conditions
 各種条件を保存するPolymorphicテーブルです。フォーム優先度設定、データ更新設定、ワークフローアクション等の条件を保存します。
@@ -552,6 +686,7 @@ Exment が使うデータベースのテーブルの定義です。開発する�
 | view_kind_type| 0| NO| int(11)| | | ビューの種類(*)|
 | view_view_name| | NO| varchar(40)| | | ビュー表示名|
 | default_flg| 0| NO| tinyint(1)| | | 1：既定のビュー|
+| order| 0| NO| int(11)| | | 表示順|
 | options| NULL| YES| longtext| | | 各種オプション設定(別表)|
 | custom_options| NULL| YES| longtext| | | プラグインで使用するオプション設定|
 | created_at| NULL| YES| timestamp| | | 作成日時|
@@ -825,6 +960,118 @@ Exment が使うデータベースのテーブルの定義です。開発する�
 
 *) 1：ガイドライン、2：Exment新着情報一覧、3：エディター、4：HTML
 
+## data_access_daily
+データの読み書きの日ごとの件数を管理するテーブルです。ITの監査レポートが読みます。  
+ログ用のデータベース接続(EXMENT_LOG_DB_CONNECTION)を設定したときは、そちらのデータベースに作られます。
+### テーブル定義
+| 列名 | デフォルト | NULL | 型 | キー | その他 | コメント 
+|---|---|---|---|---|---|---|
+| id| | NO| bigint(20) unsigned| PRI| auto_increment| 主キー|
+| date| | NO| date| MUL| | 日付|
+| base_user_id| NULL| YES| int(10) unsigned| | | ユーザーID|
+| custom_table_id| | NO| int(10) unsigned| | | カスタムテーブルのID|
+| kind| | NO| varchar(16)| | | 種類|
+| via| | NO| varchar(8)| | | 経路|
+| count| | NO| int(10) unsigned| | | 件数|
+
+### INDEX情報
+| INDEX名 | INDEX列 | UNIQUE |コメント | 
+|---|---|---|---|
+| PRIMARY| id| UNIQUE| |
+| data_access_daily_date_base_user_id_index| date,base_user_id| | |
+| data_access_daily_date_custom_table_id_index| date,custom_table_id| | |
+
+## data_access_logs
+データの読み書き(閲覧、一覧、作成、更新、削除、復元など)の記録を管理するテーブルです。  
+ログ用のデータベース接続(EXMENT_LOG_DB_CONNECTION)を設定したときは、そちらのデータベースに作られます。
+### テーブル定義
+| 列名 | デフォルト | NULL | 型 | キー | その他 | コメント 
+|---|---|---|---|---|---|---|
+| id| | NO| bigint(20) unsigned| PRI| auto_increment| 主キー|
+| base_user_id| NULL| YES| int(10) unsigned| MUL| | ユーザーID|
+| custom_table_id| | NO| int(10) unsigned| MUL| | カスタムテーブルのID|
+| record_id| NULL| YES| bigint(20) unsigned| | | データのID(NULL：一覧)|
+| custom_view_id| NULL| YES| int(10) unsigned| | | 一覧のビューのID|
+| custom_column_id| NULL| YES| int(10) unsigned| | | 暗号化した値を表示した列のID|
+| kind| | NO| varchar(16)| | | 種類(read、list、export、create、update、delete、restore、force_delete)|
+| via| | NO| varchar(8)| | | 経路(page、api、mcp、system)|
+| ip| NULL| YES| varchar(64)| | | IPアドレス|
+| created_at| NULL| YES| timestamp| MUL| | 作成日時|
+
+### INDEX情報
+| INDEX名 | INDEX列 | UNIQUE |コメント | 
+|---|---|---|---|
+| PRIMARY| id| UNIQUE| |
+| data_access_logs_base_user_id_created_at_index| base_user_id,created_at| | |
+| data_access_logs_created_at_index| created_at| | |
+| data_access_logs_custom_table_id_record_id_created_at_index| custom_table_id,record_id,created_at| | |
+
+## data_archives
+データアーカイブ(古い行をファイルに書き出したもの)を管理するテーブルです。
+### テーブル定義
+| 列名 | デフォルト | NULL | 型 | キー | その他 | コメント 
+|---|---|---|---|---|---|---|
+| id| | NO| bigint(20) unsigned| PRI| auto_increment| 主キー|
+| uuid| | NO| varchar(36)| UNI| | 一意なランダム文字列|
+| kind| 'system'| NO| varchar(16)| | | 種類(system)|
+| source| | NO| varchar(64)| MUL| | 対象(ログ・テーブル)|
+| custom_table_id| NULL| YES| int(10) unsigned| | | カスタムテーブルのID|
+| date_column| NULL| YES| varchar(64)| | | 日付で選ぶ列|
+| before| NULL| YES| datetime| | | この日時より古い行が対象|
+| range_from| NULL| YES| datetime| | | 行の範囲(開始)|
+| range_to| NULL| YES| datetime| | | 行の範囲(終了)|
+| row_count| 0| NO| bigint(20) unsigned| | | 行数|
+| deleted_count| 0| NO| bigint(20) unsigned| | | 削除した行数|
+| restored_count| 0| NO| bigint(20) unsigned| | | 復元した行数|
+| bytes| 0| NO| bigint(20) unsigned| | | サイズ(バイト)|
+| disk| | NO| varchar(16)| | | 保管先(local、backup)|
+| path| NULL| YES| varchar(255)| | | ファイルのパス|
+| sha256| NULL| YES| varchar(64)| | | ファイルのSHA-256|
+| ids_hash| NULL| YES| varchar(64)| | | アーカイブした行のIDのSHA-256|
+| exment_version| NULL| YES| varchar(32)| | | Exmentのバージョン|
+| status| | NO| varchar(16)| MUL| | 状態(writing、verified、completed、restored、failed)|
+| warning| 0| NO| tinyint(1)| | | 1：警告あり|
+| message| NULL| YES| text| | | メッセージ|
+| legal_hold| 0| NO| tinyint(1)| | | 1：リーガルホールド|
+| deleted_at| NULL| YES| datetime| MUL| | ごみ箱に入れた日時|
+| purge_at| NULL| YES| datetime| MUL| | 完全に消す予定の日時|
+| purge_notified_at| NULL| YES| datetime| | | 消す前に知らせた日時|
+| created_user_id| NULL| YES| int(10) unsigned| | | 作成ユーザーID|
+| created_at| NULL| YES| timestamp| | | 作成日時|
+| updated_at| NULL| YES| timestamp| | | 更新日時|
+
+### INDEX情報
+| INDEX名 | INDEX列 | UNIQUE |コメント | 
+|---|---|---|---|
+| PRIMARY| id| UNIQUE| |
+| data_archives_deleted_at_index| deleted_at| | |
+| data_archives_purge_at_index| purge_at| | |
+| data_archives_source_index| source| | |
+| data_archives_status_index| status| | |
+| data_archives_uuid_unique| uuid| UNIQUE| |
+
+## data_archive_events
+データアーカイブの操作ごとの記録を管理するテーブルです。  
+ログ用のデータベース接続(EXMENT_LOG_DB_CONNECTION)を設定したときは、そちらのデータベースに作られます。
+### テーブル定義
+| 列名 | デフォルト | NULL | 型 | キー | その他 | コメント 
+|---|---|---|---|---|---|---|
+| id| | NO| bigint(20) unsigned| PRI| auto_increment| 主キー|
+| data_archive_id| NULL| YES| bigint(20) unsigned| MUL| | データアーカイブのID|
+| source| NULL| YES| varchar(64)| | | 対象|
+| action| | NO| varchar(16)| | | 操作(preview、archive、verify、restore など)|
+| rows| NULL| YES| bigint(20) unsigned| | | 行数|
+| detail| NULL| YES| varchar(500)| | | 詳細|
+| user_id| NULL| YES| int(10) unsigned| | | ユーザーID|
+| created_at| NULL| YES| timestamp| MUL| | 作成日時|
+
+### INDEX情報
+| INDEX名 | INDEX列 | UNIQUE |コメント | 
+|---|---|---|---|
+| PRIMARY| id| UNIQUE| |
+| data_archive_events_created_at_index| created_at| | |
+| data_archive_events_data_archive_id_index| data_archive_id| | |
+
 ## data_share_authoritables
 ### テーブル定義
 | 列名 | デフォルト | NULL | 型 | キー | その他 | コメント 
@@ -848,6 +1095,160 @@ Exment が使うデータベースのテーブルの定義です。開発する�
 | data_share_authoritables_authoritable_user_org_type_index| authoritable_user_org_type| | |
 | data_share_authoritables_parent_type_parent_id_index| parent_type,parent_id| | |
 | PRIMARY| id| UNIQUE| |
+
+## deleted_archives
+完全に削除したデータのアーカイブを管理するテーブルです。あとで確認・復元できるように、削除の直前に保存します。
+### テーブル定義
+| 列名 | デフォルト | NULL | 型 | キー | その他 | コメント 
+|---|---|---|---|---|---|---|
+| id| | NO| bigint(20) unsigned| PRI| auto_increment| 主キー|
+| custom_table_id| NULL| YES| int(10) unsigned| MUL| | カスタムテーブルのID|
+| custom_table_name| | NO| varchar(256)| | | テーブル名(英数字)|
+| value_id| | NO| bigint(20) unsigned| | | データのID|
+| value| NULL| YES| longtext| | | データの値とシステム列(JSON)|
+| children| NULL| YES| longtext| | | 子テーブル(1対多)のデータ(JSON)|
+| comments| NULL| YES| longtext| | | コメント(JSON)|
+| revisions| NULL| YES| longtext| | | 変更履歴(JSON)|
+| files| NULL| YES| longtext| | | ファイルとその保管場所(JSON)|
+| deleted_at| NULL| YES| timestamp| | | ごみ箱に入れた日時|
+| archived_at| NULL| YES| timestamp| MUL| | アーカイブした日時|
+| archived_by| NULL| YES| int(10) unsigned| | | アーカイブしたユーザーID(NULL：スケジュール)|
+| purge_after| NULL| YES| date| MUL| | アーカイブを消してよい日(NULL：残す)|
+| created_at| NULL| YES| timestamp| | | 作成日時|
+| updated_at| NULL| YES| timestamp| | | 更新日時|
+
+### INDEX情報
+| INDEX名 | INDEX列 | UNIQUE |コメント | 
+|---|---|---|---|
+| PRIMARY| id| UNIQUE| |
+| deleted_archives_archived_at_index| archived_at| | |
+| deleted_archives_custom_table_id_value_id_index| custom_table_id,value_id| | |
+| deleted_archives_purge_after_index| purge_after| | |
+
+## document_issuers
+帳票(テンプレートなしの帳票)に印字する発行元を管理するテーブルです。
+### テーブル定義
+| 列名 | デフォルト | NULL | 型 | キー | その他 | コメント 
+|---|---|---|---|---|---|---|
+| id| | NO| int(10) unsigned| PRI| auto_increment| 主キー|
+| code| | NO| varchar(32)| UNI| | コード(レイアウトから指定する名前)|
+| name| | NO| varchar(200)| | | 名前|
+| postal_code| NULL| YES| varchar(16)| | | 郵便番号|
+| address| NULL| YES| varchar(500)| | | 住所|
+| tel| NULL| YES| varchar(32)| | | 電話番号|
+| fax| NULL| YES| varchar(32)| | | FAX番号|
+| email| NULL| YES| varchar(255)| | | Eメールアドレス|
+| registration_number| NULL| YES| varchar(14)| | | 適格請求書発行事業者の登録番号|
+| bank_account| NULL| YES| text| | | 振込先|
+| logo_file_uuid| NULL| YES| varchar(36)| | | ロゴのファイル(files.uuid)|
+| seal_file_uuid| NULL| YES| varchar(36)| | | 印影のファイル(files.uuid)|
+| is_default| 0| NO| tinyint(1)| | | 1：既定の発行元|
+| order| 0| NO| int(11)| | | 並び順|
+| options| NULL| YES| longtext| | | 各種オプション設定|
+| created_user_id| NULL| YES| int(10) unsigned| | | 作成ユーザーID|
+| updated_user_id| NULL| YES| int(10) unsigned| | | 更新ユーザーID|
+| created_at| NULL| YES| timestamp| | | 作成日時|
+| updated_at| NULL| YES| timestamp| | | 更新日時|
+
+### INDEX情報
+| INDEX名 | INDEX列 | UNIQUE |コメント | 
+|---|---|---|---|
+| PRIMARY| id| UNIQUE| |
+| document_issuers_code_unique| code| UNIQUE| |
+
+## document_issues
+レイアウトから発行した帳票(PDF)の記録を管理するテーブルです。発行したものを、あとで確かめられるようにSHA-256を残します。
+### テーブル定義
+| 列名 | デフォルト | NULL | 型 | キー | その他 | コメント 
+|---|---|---|---|---|---|---|
+| id| | NO| bigint(20) unsigned| PRI| auto_increment| 主キー|
+| document_layout_id| | NO| bigint(20) unsigned| MUL| | レイアウトのID|
+| custom_table_id| | NO| int(10) unsigned| MUL| | カスタムテーブルのID|
+| custom_value_id| | NO| bigint(20) unsigned| | | データのID|
+| file_uuid| | NO| varchar(36)| MUL| | 添付ファイル(files.uuid)|
+| file_name| | NO| varchar(255)| | | ファイル名|
+| sha256| | NO| char(64)| MUL| | PDFのSHA-256|
+| size| | NO| int(10) unsigned| | | サイズ(バイト)|
+| pages| | NO| int(10) unsigned| | | ページ数|
+| issued_user_id| NULL| YES| int(10) unsigned| | | 発行したユーザーID|
+| created_at| NULL| YES| timestamp| | | 作成日時|
+| updated_at| NULL| YES| timestamp| | | 更新日時|
+
+### INDEX情報
+| INDEX名 | INDEX列 | UNIQUE |コメント | 
+|---|---|---|---|
+| PRIMARY| id| UNIQUE| |
+| document_issues_custom_table_id_custom_value_id_index| custom_table_id,custom_value_id| | |
+| document_issues_document_layout_id_index| document_layout_id| | |
+| document_issues_file_uuid_index| file_uuid| | |
+| document_issues_sha256_index| sha256| | |
+
+## document_layouts
+帳票(テンプレートなしの帳票)のレイアウトを管理するテーブルです。
+### テーブル定義
+| 列名 | デフォルト | NULL | 型 | キー | その他 | コメント 
+|---|---|---|---|---|---|---|
+| id| | NO| bigint(20) unsigned| PRI| auto_increment| 主キー|
+| uuid| | NO| varchar(36)| UNI| | 一意なランダム文字列|
+| name| | NO| varchar(100)| | | 名前|
+| custom_table_id| | NO| int(10) unsigned| MUL| | カスタムテーブルのID|
+| definition| | NO| longtext| | | レイアウトの定義(JSON)|
+| status| 'draft'| NO| varchar(16)| MUL| | 状態(draft：下書き、active：有効)|
+| button_label| NULL| YES| varchar(100)| | | ボタンのラベル|
+| source| 'screen'| NO| varchar(16)| | | 最後に保存した場所(screen、import、mcp)|
+| options| NULL| YES| longtext| | | 各種オプション設定|
+| activated_user_id| NULL| YES| int(10) unsigned| | | 有効にしたユーザーID|
+| activated_at| NULL| YES| datetime| | | 有効にした日時|
+| created_user_id| NULL| YES| int(10) unsigned| | | 作成ユーザーID|
+| updated_user_id| NULL| YES| int(10) unsigned| | | 更新ユーザーID|
+| created_at| NULL| YES| timestamp| | | 作成日時|
+| updated_at| NULL| YES| timestamp| | | 更新日時|
+
+### INDEX情報
+| INDEX名 | INDEX列 | UNIQUE |コメント | 
+|---|---|---|---|
+| PRIMARY| id| UNIQUE| |
+| document_layouts_custom_table_id_index| custom_table_id| | |
+| document_layouts_status_index| status| | |
+| document_layouts_uuid_unique| uuid| UNIQUE| |
+
+## document_number_sequences
+帳票の番号(書類の種類・期間ごとの最後の番号)を管理するテーブルです。
+### テーブル定義
+| 列名 | デフォルト | NULL | 型 | キー | その他 | コメント 
+|---|---|---|---|---|---|---|
+| id| | NO| int(10) unsigned| PRI| auto_increment| 主キー|
+| sequence_key| | NO| varchar(64)| MUL| | 書類の種類(quote、invoice など)|
+| period| ''| NO| varchar(8)| | | 番号を1に戻す期間(例：202612、2026。空：戻さない)|
+| last_number| 0| NO| int(10) unsigned| | | 最後の番号|
+| created_at| NULL| YES| timestamp| | | 作成日時|
+| updated_at| NULL| YES| timestamp| | | 更新日時|
+
+### INDEX情報
+| INDEX名 | INDEX列 | UNIQUE |コメント | 
+|---|---|---|---|
+| PRIMARY| id| UNIQUE| |
+| document_number_sequences_sequence_key_period_unique| sequence_key,period| UNIQUE| |
+
+## document_versions
+添付ファイル(ドキュメント)を差し替えたときの、前の版を管理するテーブルです。
+### テーブル定義
+| 列名 | デフォルト | NULL | 型 | キー | その他 | コメント 
+|---|---|---|---|---|---|---|
+| id| | NO| bigint(20) unsigned| PRI| auto_increment| 主キー|
+| document_id| | NO| bigint(20) unsigned| MUL| | ドキュメントのデータID|
+| version_no| | NO| int(10) unsigned| | | 版の番号|
+| file_uuid| | NO| varchar(64)| | | その版のファイル(files.uuid)|
+| document_name| NULL| YES| varchar(1024)| | | ドキュメント名|
+| created_at| NULL| YES| timestamp| | | 作成日時|
+| updated_at| NULL| YES| timestamp| | | 更新日時|
+| created_user_id| NULL| YES| bigint(20) unsigned| | | 作成ユーザーID|
+
+### INDEX情報
+| INDEX名 | INDEX列 | UNIQUE |コメント | 
+|---|---|---|---|
+| PRIMARY| id| UNIQUE| |
+| document_versions_document_id_version_no_unique| document_id,version_no| UNIQUE| |
 
 ## email_code_verifies
 ### テーブル定義
@@ -913,6 +1314,453 @@ Exment が使うデータベースのテーブルの定義です。開発する�
 | files_local_filename_index| local_filename| | |
 | files_parent_type_parent_id_index| parent_type,parent_id| | |
 | PRIMARY| uuid| UNIQUE| |
+
+## file_audit_logs
+ファイルサーバーの操作(閲覧、ダウンロード、共有、削除など)の記録を管理するテーブルです。
+### テーブル定義
+| 列名 | デフォルト | NULL | 型 | キー | その他 | コメント 
+|---|---|---|---|---|---|---|
+| id| | NO| bigint(20) unsigned| PRI| auto_increment| 主キー|
+| workspace_id| NULL| YES| int(10) unsigned| MUL| | ワークスペースのID|
+| node_id| NULL| YES| int(10) unsigned| MUL| | フォルダー・ファイルのID(file_nodes)|
+| node_name| NULL| YES| varchar(255)| | | その時のフォルダー・ファイルの名前|
+| user_id| NULL| YES| int(10) unsigned| MUL| | ユーザーID(NULL：システム、またはリンクから)|
+| link_id| NULL| YES| int(10) unsigned| | | 共有リンクのID|
+| action| | NO| varchar(30)| MUL| | 操作|
+| detail| NULL| YES| text| | | 詳細|
+| ip| NULL| YES| varchar(45)| | | IPアドレス|
+| user_agent| NULL| YES| varchar(255)| | | ユーザーエージェント|
+| created_at| | NO| datetime| MUL| | 作成日時|
+
+### INDEX情報
+| INDEX名 | INDEX列 | UNIQUE |コメント | 
+|---|---|---|---|
+| PRIMARY| id| UNIQUE| |
+| file_audit_logs_action_index| action| | |
+| file_audit_logs_created_at_index| created_at| | |
+| file_audit_logs_node_id_index| node_id| | |
+| file_audit_logs_user_id_index| user_id| | |
+| file_audit_logs_workspace_id_index| workspace_id| | |
+
+## file_comments
+ファイルサーバーのファイルへのコメントを管理するテーブルです。
+### テーブル定義
+| 列名 | デフォルト | NULL | 型 | キー | その他 | コメント 
+|---|---|---|---|---|---|---|
+| id| | NO| int(10) unsigned| PRI| auto_increment| 主キー|
+| workspace_id| | NO| int(10) unsigned| MUL| | ワークスペースのID|
+| node_id| | NO| int(10) unsigned| MUL| | フォルダー・ファイルのID(file_nodes)|
+| body| | NO| text| | | 本文|
+| mentions| NULL| YES| text| | | @で呼んだユーザーのID(JSON)|
+| created_at| NULL| YES| timestamp| | | 作成日時|
+| updated_at| NULL| YES| timestamp| | | 更新日時|
+| created_user_id| NULL| YES| int(10) unsigned| | | 作成ユーザーID|
+| updated_user_id| NULL| YES| int(10) unsigned| | | 更新ユーザーID|
+
+### INDEX情報
+| INDEX名 | INDEX列 | UNIQUE |コメント | 
+|---|---|---|---|
+| PRIMARY| id| UNIQUE| |
+| file_comments_node_id_index| node_id| | |
+| file_comments_workspace_id_index| workspace_id| | |
+
+## file_data_links
+ファイルサーバーのファイル・フォルダーとExmentのデータのつながりを管理するテーブルです。
+### テーブル定義
+| 列名 | デフォルト | NULL | 型 | キー | その他 | コメント 
+|---|---|---|---|---|---|---|
+| id| | NO| int(10) unsigned| PRI| auto_increment| 主キー|
+| workspace_id| | NO| int(10) unsigned| MUL| | ワークスペースのID|
+| node_id| | NO| int(10) unsigned| MUL| | フォルダー・ファイルのID(file_nodes)|
+| table_name| | NO| varchar(256)| MUL| | テーブル名(英数字)|
+| data_id| | NO| int(10) unsigned| | | データのID|
+| created_at| NULL| YES| timestamp| | | 作成日時|
+| updated_at| NULL| YES| timestamp| | | 更新日時|
+| created_user_id| NULL| YES| int(10) unsigned| | | 作成ユーザーID|
+| updated_user_id| NULL| YES| int(10) unsigned| | | 更新ユーザーID|
+
+### INDEX情報
+| INDEX名 | INDEX列 | UNIQUE |コメント | 
+|---|---|---|---|
+| PRIMARY| id| UNIQUE| |
+| file_data_links_node_id_index| node_id| | |
+| file_data_links_node_id_table_name_data_id_unique| node_id,table_name,data_id| UNIQUE| |
+| file_data_links_table_name_data_id_index| table_name,data_id| | |
+| file_data_links_workspace_id_index| workspace_id| | |
+
+## file_favorites
+ファイルサーバーのお気に入りを管理するテーブルです。
+### テーブル定義
+| 列名 | デフォルト | NULL | 型 | キー | その他 | コメント 
+|---|---|---|---|---|---|---|
+| id| | NO| int(10) unsigned| PRI| auto_increment| 主キー|
+| user_id| | NO| int(10) unsigned| MUL| | ユーザーID|
+| node_id| | NO| int(10) unsigned| MUL| | フォルダー・ファイルのID(file_nodes)|
+| created_at| NULL| YES| timestamp| | | 作成日時|
+| updated_at| NULL| YES| timestamp| | | 更新日時|
+
+### INDEX情報
+| INDEX名 | INDEX列 | UNIQUE |コメント | 
+|---|---|---|---|
+| PRIMARY| id| UNIQUE| |
+| file_favorites_node_id_index| node_id| | |
+| file_favorites_user_id_node_id_unique| user_id,node_id| UNIQUE| |
+
+## file_follows
+ファイルサーバーのフォロー(変更を知らせる)を管理するテーブルです。
+### テーブル定義
+| 列名 | デフォルト | NULL | 型 | キー | その他 | コメント 
+|---|---|---|---|---|---|---|
+| id| | NO| int(10) unsigned| PRI| auto_increment| 主キー|
+| workspace_id| | NO| int(10) unsigned| MUL| | ワークスペースのID|
+| node_id| NULL| YES| int(10) unsigned| MUL| | フォルダー・ファイルのID(NULL：ワークスペース)|
+| user_id| | NO| int(10) unsigned| MUL| | ユーザーID|
+| created_at| NULL| YES| timestamp| | | 作成日時|
+| updated_at| NULL| YES| timestamp| | | 更新日時|
+
+### INDEX情報
+| INDEX名 | INDEX列 | UNIQUE |コメント | 
+|---|---|---|---|
+| PRIMARY| id| UNIQUE| |
+| file_follows_node_id_index| node_id| | |
+| file_follows_user_id_index| user_id| | |
+| file_follows_workspace_id_index| workspace_id| | |
+| file_follows_workspace_id_node_id_user_id_unique| workspace_id,node_id,user_id| UNIQUE| |
+
+## file_metadata_fields
+ファイルサーバーのワークスペースの列(メタデータ)を管理するテーブルです。
+### テーブル定義
+| 列名 | デフォルト | NULL | 型 | キー | その他 | コメント 
+|---|---|---|---|---|---|---|
+| id| | NO| int(10) unsigned| PRI| auto_increment| 主キー|
+| workspace_id| | NO| int(10) unsigned| MUL| | ワークスペースのID|
+| name| | NO| varchar(64)| | | 列名(英数字)|
+| label| | NO| varchar(256)| | | 表示名|
+| field_type| | NO| varchar(20)| | | 種類(text、textarea、number、date、select、multiselect、boolean)|
+| options| NULL| YES| text| | | 選択肢(1行に1つ)|
+| required| 0| NO| tinyint(1)| | | 1：必須|
+| default_value| NULL| YES| varchar(1000)| | | 初期値|
+| show_in_list| 1| NO| tinyint(1)| | | 1：一覧に表示する|
+| order| 0| NO| int(10) unsigned| | | 並び順|
+| created_at| NULL| YES| timestamp| | | 作成日時|
+| updated_at| NULL| YES| timestamp| | | 更新日時|
+| created_user_id| NULL| YES| int(10) unsigned| | | 作成ユーザーID|
+| updated_user_id| NULL| YES| int(10) unsigned| | | 更新ユーザーID|
+
+### INDEX情報
+| INDEX名 | INDEX列 | UNIQUE |コメント | 
+|---|---|---|---|
+| PRIMARY| id| UNIQUE| |
+| file_metadata_fields_workspace_id_index| workspace_id| | |
+| file_metadata_fields_workspace_id_name_unique| workspace_id,name| UNIQUE| |
+
+## file_nodes
+ファイルサーバーのフォルダーとファイルを管理するテーブルです。
+### テーブル定義
+| 列名 | デフォルト | NULL | 型 | キー | その他 | コメント 
+|---|---|---|---|---|---|---|
+| id| | NO| int(10) unsigned| PRI| auto_increment| 主キー|
+| suuid| | NO| varchar(20)| MUL| | 20桁のランダム文字列|
+| workspace_id| | NO| int(10) unsigned| MUL| | ワークスペースのID|
+| parent_id| NULL| YES| int(10) unsigned| MUL| | 親フォルダーのID(NULL：ワークスペースの最上位)|
+| node_type| | NO| varchar(10)| | | 種類(folder、file)|
+| name| | NO| varchar(255)| | | 名前|
+| has_unique_permissions| 0| NO| tinyint(1)| | | 1：独自の権限を持つ(0：親の権限)|
+| current_version_id| NULL| YES| int(10) unsigned| | | 今の版のID(ファイルのみ)|
+| size| 0| NO| bigint(20) unsigned| | | サイズ(バイト)|
+| mime_type| NULL| YES| varchar(255)| | | MIMEタイプ|
+| checked_out_user_id| NULL| YES| int(10) unsigned| | | チェックアウトしたユーザーID|
+| checked_out_at| NULL| YES| datetime| | | チェックアウトした日時|
+| trashed_at| NULL| YES| datetime| MUL| | ごみ箱に入れた日時|
+| trashed_user_id| NULL| YES| int(10) unsigned| | | ごみ箱に入れたユーザーID|
+| trash_root_id| NULL| YES| int(10) unsigned| MUL| | 一緒にごみ箱に入ったフォルダーのID|
+| created_at| NULL| YES| timestamp| | | 作成日時|
+| updated_at| NULL| YES| timestamp| | | 更新日時|
+| created_user_id| NULL| YES| int(10) unsigned| | | 作成ユーザーID|
+| updated_user_id| NULL| YES| int(10) unsigned| | | 更新ユーザーID|
+| metadata| NULL| YES| text| | | 列(メタデータ)の値(JSON)|
+| legal_hold| 0| NO| tinyint(1)| | | 1：リーガルホールド|
+| requires_approval| 0| NO| tinyint(1)| | | 1：入れたファイルに承認が要る(フォルダー)|
+| approval_status| NULL| YES| varchar(10)| MUL| | 承認の状態(draft、approved、rejected)|
+| approval_user_id| NULL| YES| int(10) unsigned| | | 承認したユーザーID|
+| approval_at| NULL| YES| datetime| | | 承認した日時|
+| approval_comment| NULL| YES| varchar(1000)| | | 承認のコメント|
+
+### INDEX情報
+| INDEX名 | INDEX列 | UNIQUE |コメント | 
+|---|---|---|---|
+| PRIMARY| id| UNIQUE| |
+| file_nodes_approval_status_index| approval_status| | |
+| file_nodes_parent_id_index| parent_id| | |
+| file_nodes_suuid_index| suuid| | |
+| file_nodes_trash_root_id_index| trash_root_id| | |
+| file_nodes_trashed_at_index| trashed_at| | |
+| file_nodes_workspace_id_index| workspace_id| | |
+| file_nodes_workspace_id_parent_id_trashed_at_index| workspace_id,parent_id,trashed_at| | |
+
+## file_node_texts
+ファイルサーバーの検索のために、ファイルから取り出した文字を管理するテーブルです。
+### テーブル定義
+| 列名 | デフォルト | NULL | 型 | キー | その他 | コメント 
+|---|---|---|---|---|---|---|
+| id| | NO| int(10) unsigned| PRI| auto_increment| 主キー|
+| node_id| | NO| int(10) unsigned| UNI| | フォルダー・ファイルのID(file_nodes)|
+| version_id| NULL| YES| int(10) unsigned| | | 版のID|
+| content| NULL| YES| longtext| | | 取り出した文字|
+| status| | NO| varchar(10)| | | 状態(done、none、failed)|
+| method| NULL| YES| varchar(20)| | | 取り出し方(text、office、pdf、ocr)|
+| created_at| NULL| YES| timestamp| | | 作成日時|
+| updated_at| NULL| YES| timestamp| | | 更新日時|
+
+### INDEX情報
+| INDEX名 | INDEX列 | UNIQUE |コメント | 
+|---|---|---|---|
+| PRIMARY| id| UNIQUE| |
+| file_node_texts_node_id_unique| node_id| UNIQUE| |
+
+## file_node_versions
+ファイルサーバーのファイルの版を管理するテーブルです。
+### テーブル定義
+| 列名 | デフォルト | NULL | 型 | キー | その他 | コメント 
+|---|---|---|---|---|---|---|
+| id| | NO| int(10) unsigned| PRI| auto_increment| 主キー|
+| node_id| | NO| int(10) unsigned| MUL| | フォルダー・ファイルのID(file_nodes)|
+| version_no| | NO| int(10) unsigned| | | 版の番号|
+| path| | NO| varchar(512)| | | 保管場所のパス|
+| size| 0| NO| bigint(20) unsigned| | | サイズ(バイト)|
+| mime_type| NULL| YES| varchar(255)| | | MIMEタイプ|
+| hash| NULL| YES| varchar(64)| | | ハッシュ値|
+| comment| NULL| YES| varchar(1000)| | | コメント|
+| thumbnail_path| NULL| YES| varchar(512)| | | サムネイルのパス|
+| preview_path| NULL| YES| varchar(512)| | | プレビュー(PDF)のパス|
+| rendition_status| NULL| YES| varchar(10)| | | プレビューの状態(NULL：未作成、done、none、failed)|
+| created_at| NULL| YES| timestamp| | | 作成日時|
+| updated_at| NULL| YES| timestamp| | | 更新日時|
+| created_user_id| NULL| YES| int(10) unsigned| | | 作成ユーザーID|
+| updated_user_id| NULL| YES| int(10) unsigned| | | 更新ユーザーID|
+
+### INDEX情報
+| INDEX名 | INDEX列 | UNIQUE |コメント | 
+|---|---|---|---|
+| PRIMARY| id| UNIQUE| |
+| file_node_versions_node_id_index| node_id| | |
+| file_node_versions_node_id_version_no_unique| node_id,version_no| UNIQUE| |
+
+## file_path_histories
+ファイルサーバーのフォルダー・ファイルの以前のパスを管理するテーブルです。名前の変更や移動のあとも、前のリンクで開けるようにします。
+### テーブル定義
+| 列名 | デフォルト | NULL | 型 | キー | その他 | コメント 
+|---|---|---|---|---|---|---|
+| id| | NO| int(10) unsigned| PRI| auto_increment| 主キー|
+| workspace_id| | NO| int(10) unsigned| MUL| | ワークスペースのID|
+| node_id| NULL| YES| int(10) unsigned| MUL| | フォルダー・ファイルのID(NULL：ワークスペース自身の前の名前)|
+| path_key| | NO| char(64)| MUL| | パスのSHA-256|
+| path| | NO| text| | | パス|
+| created_at| NULL| YES| datetime| | | 作成日時|
+
+### INDEX情報
+| INDEX名 | INDEX列 | UNIQUE |コメント | 
+|---|---|---|---|
+| PRIMARY| id| UNIQUE| |
+| file_path_histories_node_id_index| node_id| | |
+| file_path_histories_path_key_index| path_key| | |
+| file_path_histories_workspace_id_index| workspace_id| | |
+
+## file_permissions
+ファイルサーバーのワークスペース・フォルダーの権限を管理するテーブルです。
+### テーブル定義
+| 列名 | デフォルト | NULL | 型 | キー | その他 | コメント 
+|---|---|---|---|---|---|---|
+| id| | NO| int(10) unsigned| PRI| auto_increment| 主キー|
+| workspace_id| | NO| int(10) unsigned| MUL| | ワークスペースのID|
+| node_id| NULL| YES| int(10) unsigned| MUL| | フォルダー・ファイルのID(NULL：ワークスペースのメンバー)|
+| target_type| | NO| varchar(20)| MUL| | 対象の種類(user、organization)|
+| target_id| | NO| int(10) unsigned| | | ユーザーまたは組織のID|
+| level| | NO| tinyint(3) unsigned| | | 権限(1：閲覧、2：アップロード、3：編集、4：管理)|
+| created_at| NULL| YES| timestamp| | | 作成日時|
+| updated_at| NULL| YES| timestamp| | | 更新日時|
+| created_user_id| NULL| YES| int(10) unsigned| | | 作成ユーザーID|
+| updated_user_id| NULL| YES| int(10) unsigned| | | 更新ユーザーID|
+
+### INDEX情報
+| INDEX名 | INDEX列 | UNIQUE |コメント | 
+|---|---|---|---|
+| PRIMARY| id| UNIQUE| |
+| file_permissions_node_id_index| node_id| | |
+| file_permissions_target_type_target_id_index| target_type,target_id| | |
+| file_permissions_workspace_id_index| workspace_id| | |
+
+## file_share_links
+ファイルサーバーの共有リンク(外部への共有・ファイルの受け取り)を管理するテーブルです。
+### テーブル定義
+| 列名 | デフォルト | NULL | 型 | キー | その他 | コメント 
+|---|---|---|---|---|---|---|
+| id| | NO| int(10) unsigned| PRI| auto_increment| 主キー|
+| token| | NO| varchar(64)| UNI| | トークンのSHA-256|
+| token_encrypted| NULL| YES| text| | | 暗号化したトークン(URLを再表示するため)|
+| workspace_id| | NO| int(10) unsigned| MUL| | ワークスペースのID|
+| node_id| | NO| int(10) unsigned| MUL| | フォルダー・ファイルのID(file_nodes)|
+| kind| | NO| varchar(10)| | | 種類(share：共有、request：受け取り)|
+| password_hash| NULL| YES| varchar(255)| | | パスワードのハッシュ|
+| expires_at| NULL| YES| datetime| | | 有効期限|
+| allow_download| 1| NO| tinyint(1)| | | 1：ダウンロードを許可する|
+| max_access| NULL| YES| int(10) unsigned| | | 開ける回数の上限(NULL：上限なし)|
+| access_count| 0| NO| int(10) unsigned| | | 開かれた回数|
+| message| NULL| YES| varchar(1000)| | | メッセージ|
+| revoked_at| NULL| YES| datetime| | | 無効にした日時|
+| revoked_user_id| NULL| YES| int(10) unsigned| | | 無効にしたユーザーID|
+| last_accessed_at| NULL| YES| datetime| | | 最後に開かれた日時|
+| created_at| NULL| YES| timestamp| | | 作成日時|
+| updated_at| NULL| YES| timestamp| | | 更新日時|
+| created_user_id| NULL| YES| int(10) unsigned| | | 作成ユーザーID|
+| updated_user_id| NULL| YES| int(10) unsigned| | | 更新ユーザーID|
+| received_count| 0| NO| int(10) unsigned| | | 受け取ったファイルの数|
+| received_bytes| 0| NO| bigint(20) unsigned| | | 受け取ったサイズ(バイト)|
+
+### INDEX情報
+| INDEX名 | INDEX列 | UNIQUE |コメント | 
+|---|---|---|---|
+| PRIMARY| id| UNIQUE| |
+| file_share_links_node_id_index| node_id| | |
+| file_share_links_token_unique| token| UNIQUE| |
+| file_share_links_workspace_id_index| workspace_id| | |
+
+## file_upload_sessions
+ファイルサーバーの分割アップロードの途中の状態を管理するテーブルです。
+### テーブル定義
+| 列名 | デフォルト | NULL | 型 | キー | その他 | コメント 
+|---|---|---|---|---|---|---|
+| id| | NO| varchar(40)| PRI| | アップロードのID|
+| workspace_id| | NO| int(10) unsigned| | | ワークスペースのID|
+| parent_id| NULL| YES| int(10) unsigned| | | 入れる先のフォルダーのID|
+| user_id| | NO| int(10) unsigned| | | ユーザーID|
+| name| | NO| varchar(255)| | | ファイル名|
+| relative_path| NULL| YES| varchar(1024)| | | フォルダーごとのアップロードでの相対パス|
+| total_size| | NO| bigint(20) unsigned| | | 全体のサイズ(バイト)|
+| received_size| 0| NO| bigint(20) unsigned| | | 受け取ったサイズ(バイト)|
+| comment| NULL| YES| varchar(1000)| | | コメント|
+| created_at| NULL| YES| timestamp| | | 作成日時|
+| updated_at| NULL| YES| timestamp| | | 更新日時|
+
+### INDEX情報
+| INDEX名 | INDEX列 | UNIQUE |コメント | 
+|---|---|---|---|
+| PRIMARY| id| UNIQUE| |
+
+## file_workspaces
+ファイルサーバーのワークスペースを管理するテーブルです。
+### テーブル定義
+| 列名 | デフォルト | NULL | 型 | キー | その他 | コメント 
+|---|---|---|---|---|---|---|
+| id| | NO| int(10) unsigned| PRI| auto_increment| 主キー|
+| suuid| | NO| varchar(20)| MUL| | 20桁のランダム文字列|
+| name| | NO| varchar(256)| | | ワークスペース名|
+| description| NULL| YES| text| | | 説明|
+| quota_bytes| NULL| YES| bigint(20) unsigned| | | 容量の上限(バイト。NULL：上限なし)|
+| trash_days| 30| NO| int(10) unsigned| | | ごみ箱に残す日数(0：手で消すまで)|
+| version_limit| 50| NO| int(10) unsigned| | | ファイルごとに残す版の数|
+| created_at| NULL| YES| timestamp| | | 作成日時|
+| updated_at| NULL| YES| timestamp| | | 更新日時|
+| deleted_at| NULL| YES| timestamp| | | 削除日時|
+| created_user_id| NULL| YES| int(10) unsigned| | | 作成ユーザーID|
+| updated_user_id| NULL| YES| int(10) unsigned| | | 更新ユーザーID|
+| deleted_user_id| NULL| YES| int(10) unsigned| | | 削除ユーザーID|
+| retention_days| NULL| YES| int(10) unsigned| | | 作ってから消せない日数(NULL：決まりなし)|
+| retention_action| 'keep'| NO| varchar(10)| | | 保持期間のあと(keep：残す、delete：ごみ箱へ)|
+| legal_hold| 0| NO| tinyint(1)| | | 1：リーガルホールド(何も消せない)|
+| watermark| 0| NO| tinyint(1)| | | 1：プレビューに透かしを入れる|
+| download_level| 1| NO| tinyint(3) unsigned| | | ダウンロードに要る権限(1：閲覧、3：編集)|
+
+### INDEX情報
+| INDEX名 | INDEX列 | UNIQUE |コメント | 
+|---|---|---|---|
+| PRIMARY| id| UNIQUE| |
+| file_workspaces_suuid_index| suuid| | |
+
+## insight_daily
+「インサイト」画面のための日ごとの数値を管理するテーブルです。毎晩ログから作ります。
+### テーブル定義
+| 列名 | デフォルト | NULL | 型 | キー | その他 | コメント 
+|---|---|---|---|---|---|---|
+| id| | NO| bigint(20) unsigned| PRI| auto_increment| 主キー|
+| date| | NO| date| MUL| | 日付|
+| metric| | NO| varchar(40)| MUL| | 指標|
+| key| ''| NO| varchar(191)| | | キー(テーブル、結果、ツールなど。空：キーなし)|
+| value| 0| NO| bigint(20)| | | 値|
+
+### INDEX情報
+| INDEX名 | INDEX列 | UNIQUE |コメント | 
+|---|---|---|---|
+| PRIMARY| id| UNIQUE| |
+| insight_daily_date_metric_key_unique| date,metric,key| UNIQUE| |
+| insight_daily_metric_date_index| metric,date| | |
+
+## jan_codes
+データとJANコード(バーコード)の対応を管理するテーブルです。
+### テーブル定義
+| 列名 | デフォルト | NULL | 型 | キー | その他 | コメント 
+|---|---|---|---|---|---|---|
+| id| | NO| int(10) unsigned| PRI| auto_increment| 主キー|
+| table_id| | NO| int(10) unsigned| MUL| | カスタムテーブルのID|
+| target_id| | NO| int(10) unsigned| | | 対象データのID|
+| jan_code| | NO| varchar(40)| | | JANコード|
+| created_at| NULL| YES| timestamp| | | 作成日時|
+| updated_at| NULL| YES| timestamp| | | 更新日時|
+| created_user_id| NULL| YES| int(10) unsigned| | | 作成ユーザーID|
+| updated_user_id| NULL| YES| int(10) unsigned| | | 更新ユーザーID|
+
+### INDEX情報
+| INDEX名 | INDEX列 | UNIQUE |コメント | 
+|---|---|---|---|
+| PRIMARY| id| UNIQUE| |
+| jan_codes_table_id_foreign| table_id| | |
+
+## line_account_links
+ユーザーとLINEアカウントの連携を管理するテーブルです。
+### テーブル定義
+| 列名 | デフォルト | NULL | 型 | キー | その他 | コメント 
+|---|---|---|---|---|---|---|
+| id| | NO| bigint(20) unsigned| PRI| auto_increment| 主キー|
+| user_id| | NO| bigint(20) unsigned| UNI| | ユーザーID|
+| line_user_id| NULL| YES| varchar(255)| UNI| | LINEのユーザーID|
+| line_link_code| NULL| YES| varchar(255)| | | 連携用のコード|
+| line_link_code_expires_at| NULL| YES| timestamp| | | 連携用コードの有効期限|
+| linked_at| NULL| YES| timestamp| | | 連携した日時|
+| created_at| NULL| YES| timestamp| | | 作成日時|
+| updated_at| NULL| YES| timestamp| | | 更新日時|
+
+### INDEX情報
+| INDEX名 | INDEX列 | UNIQUE |コメント | 
+|---|---|---|---|
+| PRIMARY| id| UNIQUE| |
+| line_account_links_line_user_id_unique| line_user_id| UNIQUE| |
+| line_account_links_user_id_unique| user_id| UNIQUE| |
+
+## login_logs
+ログインの記録(誰が・いつ・どこから・どの方法で・結果)を管理するテーブルです。  
+ログ用のデータベース接続(EXMENT_LOG_DB_CONNECTION)を設定したときは、そちらのデータベースに作られます。
+### テーブル定義
+| 列名 | デフォルト | NULL | 型 | キー | その他 | コメント 
+|---|---|---|---|---|---|---|
+| id| | NO| bigint(20) unsigned| PRI| auto_increment| 主キー|
+| login_user_id| NULL| YES| int(10) unsigned| | | ログインユーザーID|
+| base_user_id| NULL| YES| int(10) unsigned| MUL| | ユーザーID|
+| login_name| NULL| YES| varchar(256)| | | 入力されたログイン名|
+| provider| NULL| YES| varchar(32)| | | ログインの種類(pure、oauth、saml、ldap)|
+| provider_name| NULL| YES| varchar(64)| | | ログイン設定の名前|
+| result| | NO| varchar(16)| MUL| | 結果(success、failure、lockout、logout)|
+| failure_reason| NULL| YES| varchar(32)| | | 失敗の理由|
+| ip| NULL| YES| varchar(64)| | | IPアドレス|
+| user_agent| NULL| YES| varchar(512)| | | ユーザーエージェント|
+| created_at| NULL| YES| timestamp| MUL| | 作成日時|
+
+### INDEX情報
+| INDEX名 | INDEX列 | UNIQUE |コメント | 
+|---|---|---|---|
+| PRIMARY| id| UNIQUE| |
+| login_logs_base_user_id_created_at_index| base_user_id,created_at| | |
+| login_logs_created_at_index| created_at| | |
+| login_logs_result_created_at_index| result,created_at| | |
 
 ## login_settings
 SSO認証や2段階認証などの拡張ログイン設定を管理するテーブルです。
@@ -1004,6 +1852,126 @@ SSO認証や2段階認証などの拡張ログイン設定を管理するテー�
 | login_users_base_user_id_index| base_user_id| | |
 | login_users_login_type_index| login_type| | |
 | PRIMARY| id| UNIQUE| |
+
+## mail_failed_contents
+送れなかったメールを、送り直せるように管理するテーブルです。
+### テーブル定義
+| 列名 | デフォルト | NULL | 型 | キー | その他 | コメント 
+|---|---|---|---|---|---|---|
+| id| | NO| bigint(20) unsigned| PRI| auto_increment| 主キー|
+| mail_send_log_id| | NO| bigint(20) unsigned| MUL| | メール送信ログのID|
+| content| NULL| YES| longtext| | | メールの内容(暗号化。NULL：保存しない)|
+| reason| NULL| YES| varchar(32)| | | 保存しない理由(no_body、password、expired、resent)|
+| tries| 1| NO| int(10) unsigned| | | 送った回数|
+| resent_at| NULL| YES| datetime| | | 送り直した日時|
+| resent_by| NULL| YES| varchar(32)| | | 送り直したユーザーID|
+| created_at| NULL| YES| timestamp| MUL| | 作成日時|
+| updated_at| NULL| YES| timestamp| | | 更新日時|
+
+### INDEX情報
+| INDEX名 | INDEX列 | UNIQUE |コメント | 
+|---|---|---|---|
+| PRIMARY| id| UNIQUE| |
+| mail_failed_contents_created_at_index| created_at| | |
+| mail_failed_contents_mail_send_log_id_index| mail_send_log_id| | |
+
+## mcp_logs
+MCPの呼び出しの記録を管理するテーブルです。  
+ログ用のデータベース接続(EXMENT_LOG_DB_CONNECTION)を設定したときは、そちらのデータベースに作られます。
+### テーブル定義
+| 列名 | デフォルト | NULL | 型 | キー | その他 | コメント 
+|---|---|---|---|---|---|---|
+| id| | NO| bigint(20) unsigned| PRI| auto_increment| 主キー|
+| base_user_id| NULL| YES| int(10) unsigned| MUL| | ユーザーID|
+| method| NULL| YES| varchar(50)| | | JSON-RPCのメソッド|
+| tool| NULL| YES| varchar(100)| MUL| | ツール名|
+| status| | NO| varchar(16)| MUL| | 結果(ok、tool_error、error、refused)|
+| reason| NULL| YES| varchar(255)| | | エラー・拒否の理由|
+| rpc_code| NULL| YES| int(11)| | | JSON-RPCのエラーコード|
+| duration_ms| NULL| YES| int(10) unsigned| | | かかった時間(ミリ秒)|
+| result_bytes| NULL| YES| int(10) unsigned| | | 応答のサイズ(バイト)|
+| args| NULL| YES| varchar(1000)| | | 引数(秘密の値は伏せる)|
+| ip| NULL| YES| varchar(45)| | | IPアドレス|
+| created_at| NULL| YES| timestamp| MUL| | 作成日時|
+
+### INDEX情報
+| INDEX名 | INDEX列 | UNIQUE |コメント | 
+|---|---|---|---|
+| PRIMARY| id| UNIQUE| |
+| mcp_logs_base_user_id_created_at_index| base_user_id,created_at| | |
+| mcp_logs_created_at_index| created_at| | |
+| mcp_logs_status_created_at_index| status,created_at| | |
+| mcp_logs_tool_created_at_index| tool,created_at| | |
+
+## meili_dictionaries
+Meilisearch検索の辞書(同義語・ストップワード)を管理するテーブルです。
+### テーブル定義
+| 列名 | デフォルト | NULL | 型 | キー | その他 | コメント 
+|---|---|---|---|---|---|---|
+| id| | NO| int(10) unsigned| PRI| auto_increment| 主キー|
+| type| 'synonym'| NO| varchar(20)| | | 種類(synonym：同義語、stopword：ストップワード)|
+| word| | NO| varchar(255)| | | 語|
+| synonyms| NULL| YES| text| | | 同義語(カンマか改行で区切る)|
+| order| 0| NO| int(11)| | | 並び順|
+| enabled| 1| NO| tinyint(1)| | | 1：有効|
+| created_at| NULL| YES| timestamp| | | 作成日時|
+| updated_at| NULL| YES| timestamp| | | 更新日時|
+| created_user_id| NULL| YES| int(10) unsigned| | | 作成ユーザーID|
+| updated_user_id| NULL| YES| int(10) unsigned| | | 更新ユーザーID|
+
+### INDEX情報
+| INDEX名 | INDEX列 | UNIQUE |コメント | 
+|---|---|---|---|
+| PRIMARY| id| UNIQUE| |
+
+## meili_filter_settings
+Meilisearch検索の絞り込み(フィルター)に使う列の設定を管理するテーブルです。
+### テーブル定義
+| 列名 | デフォルト | NULL | 型 | キー | その他 | コメント 
+|---|---|---|---|---|---|---|
+| id| | NO| int(10) unsigned| PRI| auto_increment| 主キー|
+| custom_table_id| | NO| int(10) unsigned| MUL| | カスタムテーブルのID|
+| column_name| | NO| varchar(40)| | | 列名(英数字)|
+| alias| NULL| YES| varchar(40)| | | 別名。同じ別名の列は1つのフィルターにまとめます|
+| filter_type| 'equality'| NO| varchar(20)| | | フィルターの種類(equality：一致、range：範囲)|
+| mode| 'include'| NO| varchar(20)| | | include：含める、exclude：除く|
+| view_label| NULL| YES| varchar(255)| | | 表示名|
+| order| 0| NO| int(11)| | | 並び順|
+| enabled| 1| NO| tinyint(1)| | | 1：有効|
+| created_at| NULL| YES| timestamp| | | 作成日時|
+| updated_at| NULL| YES| timestamp| | | 更新日時|
+| created_user_id| NULL| YES| int(10) unsigned| | | 作成ユーザーID|
+| updated_user_id| NULL| YES| int(10) unsigned| | | 更新ユーザーID|
+
+### INDEX情報
+| INDEX名 | INDEX列 | UNIQUE |コメント | 
+|---|---|---|---|
+| PRIMARY| id| UNIQUE| |
+| meili_filter_settings_custom_table_id_column_name_unique| custom_table_id,column_name| UNIQUE| |
+
+## meili_saved_searches
+Meilisearch検索の保存した検索条件を管理するテーブルです。
+### テーブル定義
+| 列名 | デフォルト | NULL | 型 | キー | その他 | コメント 
+|---|---|---|---|---|---|---|
+| id| | NO| int(10) unsigned| PRI| auto_increment| 主キー|
+| name| | NO| varchar(100)| | | 名前|
+| owner_user_id| | NO| int(10) unsigned| MUL| | 持ち主のユーザーID|
+| query| NULL| YES| text| | | 検索キーワード|
+| filters| NULL| YES| longtext| | | 絞り込み条件(JSON)|
+| share_type| 'personal'| NO| varchar(20)| | | 共有の範囲(personal、all、role_group、organization)|
+| share_targets| NULL| YES| longtext| | | 共有先の役割グループ・組織のID(JSON)|
+| order| 0| NO| int(11)| | | 並び順|
+| created_at| NULL| YES| timestamp| | | 作成日時|
+| updated_at| NULL| YES| timestamp| | | 更新日時|
+| created_user_id| NULL| YES| int(10) unsigned| | | 作成ユーザーID|
+| updated_user_id| NULL| YES| int(10) unsigned| | | 更新ユーザーID|
+
+### INDEX情報
+| INDEX名 | INDEX列 | UNIQUE |コメント | 
+|---|---|---|---|
+| PRIMARY| id| UNIQUE| |
+| meili_saved_searches_owner_user_id_index| owner_user_id| | |
 
 ## migrations
 データベースのマイグレーション状況を管理するテーブルです。  
@@ -1162,6 +2130,7 @@ SSO認証や2段階認証などの拡張ログイン設定を管理するテー�
 | user_id| NULL| YES| int(11)| MUL| | |
 | name| | NO| varchar(255)| | | |
 | secret| | NO| varchar(100)| | | |
+| provider| NULL| YES| varchar(255)| | | |
 | redirect| | NO| text| | | |
 | personal_access_client| | NO| tinyint(1)| | | |
 | password_client| | NO| tinyint(1)| | | |
@@ -1226,7 +2195,7 @@ SSO認証や2段階認証などの拡張ログイン設定を管理するテー�
 | PRIMARY| id| UNIQUE| |
 
 ## password_resets
-パスワードリセット実行時の一時データを管理します。
+以前のパスワードリセット用のテーブルです。Laravel 9 以前の構成で作ったアプリにだけあり、今の Exment は使いません。今は password_reset_tokens を使います。
 ### テーブル定義
 | 列名 | デフォルト | NULL | 型 | キー | その他 | コメント 
 |---|---|---|---|---|---|---|
@@ -1238,6 +2207,46 @@ SSO認証や2段階認証などの拡張ログイン設定を管理するテー�
 | INDEX名 | INDEX列 | UNIQUE |コメント | 
 |---|---|---|---|
 | password_resets_email_index| email| | |
+
+## password_reset_tokens
+パスワードリセット実行時の一時データを管理します。Exment はこのテーブルを使います。
+### テーブル定義
+| 列名 | デフォルト | NULL | 型 | キー | その他 | コメント 
+|---|---|---|---|---|---|---|
+| email| | NO| varchar(255)| PRI| | Eメールアドレス|
+| token| | NO| varchar(255)| | | 一時的なアクセストークン|
+| created_at| NULL| YES| timestamp| | | 作成日時|
+
+### INDEX情報
+| INDEX名 | INDEX列 | UNIQUE |コメント | 
+|---|---|---|---|
+| PRIMARY| email| UNIQUE| |
+
+## permission_change_logs
+役割グループの変更(権限・メンバーの追加と削除)の記録を管理するテーブルです。  
+ログ用のデータベース接続(EXMENT_LOG_DB_CONNECTION)を設定したときは、そちらのデータベースに作られます。
+### テーブル定義
+| 列名 | デフォルト | NULL | 型 | キー | その他 | コメント 
+|---|---|---|---|---|---|---|
+| id| | NO| bigint(20) unsigned| PRI| auto_increment| 主キー|
+| role_group_id| NULL| YES| int(10) unsigned| MUL| | 役割グループID|
+| role_group_name| NULL| YES| varchar(256)| | | その時の役割グループ名|
+| change| | NO| varchar(16)| | | 変更(added、removed)|
+| kind| | NO| varchar(16)| | | 種類(group、permission、member)|
+| role_type| NULL| YES| varchar(8)| | | 権限の種類(0：システム、1：テーブル、3：プラグイン)|
+| target_type| NULL| YES| varchar(32)| | | メンバーの種類(user、organization)|
+| target_id| NULL| YES| int(10) unsigned| | | 対象のテーブル・プラグイン・ユーザー・組織のID|
+| permission| NULL| YES| varchar(64)| | | 権限|
+| changed_user_id| NULL| YES| int(10) unsigned| | | 変更したユーザーID(NULL：ジョブ・コマンド)|
+| source| NULL| YES| varchar(32)| | | 変更元(page、api、plugin など)|
+| created_at| NULL| YES| timestamp| MUL| | 作成日時|
+
+### INDEX情報
+| INDEX名 | INDEX列 | UNIQUE |コメント | 
+|---|---|---|---|
+| PRIMARY| id| UNIQUE| |
+| permission_change_logs_created_at_index| created_at| | |
+| permission_change_logs_role_group_id_created_at_index| role_group_id,created_at| | |
 
 ## plugins
 プラグインを管理するテーブルです。
@@ -1286,6 +2295,34 @@ SSO認証や2段階認証などの拡張ログイン設定を管理するテー�
 | all_user_enabled| ページ、トリガー、ドキュメント、API、ダッシュボード、インポート、エクスポート、ボタン| 1：すべてのユーザーが利用可能| 
 | export_types| エクスポート| エクスポートの種類| 
 | export_description| エクスポート| 説明文| 
+
+## postal_codes
+サーバーに取り込んだ日本郵便の郵便番号データを管理するテーブルです。
+### テーブル定義
+| 列名 | デフォルト | NULL | 型 | キー | その他 | コメント 
+|---|---|---|---|---|---|---|
+| id| | NO| bigint(20) unsigned| PRI| auto_increment| 主キー|
+| import_id| | NO| int(10) unsigned| MUL| | 取り込みのID|
+| kind| 1| NO| tinyint(3) unsigned| | | 1：地域(KEN_ALL)、2：事業所(JIGYOSYO)|
+| postal_code| | NO| varchar(7)| | | 郵便番号|
+| jis_code| NULL| YES| varchar(5)| | | 全国地方公共団体コード|
+| prefecture| | NO| varchar(10)| | | 都道府県|
+| city| | NO| varchar(100)| | | 市区町村|
+| town| NULL| YES| varchar(255)| | | 町域|
+| town_note| NULL| YES| varchar(255)| | | 町域の注記|
+| street| NULL| YES| varchar(255)| | | 番地(事業所)|
+| office_name| NULL| YES| varchar(255)| | | 事業所名|
+| prefecture_kana| NULL| YES| varchar(20)| | | 都道府県(カナ)|
+| city_kana| NULL| YES| varchar(100)| | | 市区町村(カナ)|
+| town_kana| NULL| YES| varchar(255)| | | 町域(カナ)|
+| office_kana| NULL| YES| varchar(255)| | | 事業所名(カナ)|
+| search_text| NULL| YES| varchar(500)| | | 住所での検索用の文字|
+
+### INDEX情報
+| INDEX名 | INDEX列 | UNIQUE |コメント | 
+|---|---|---|---|
+| PRIMARY| id| UNIQUE| |
+| postal_codes_import_id_postal_code_index| import_id,postal_code| | |
 
 ## public_forms
 ### テーブル定義
@@ -1355,7 +2392,7 @@ SSO認証や2段階認証などの拡張ログイン設定を管理するテー�
 |---|---|---|---|---|---|---|
 | id| | NO| int(10) unsigned| PRI| auto_increment| 主キー|
 | suuid| | NO| varchar(20)| MUL| | 20桁のランダム文字列|
-| revisionable_type| | NO| varchar(255)| | | 対象テーブル名(英数字)|
+| revisionable_type| | NO| varchar(255)| MUL| | 対象テーブル名(英数字)|
 | revisionable_id| | NO| int(11)| MUL| | 対象データID|
 | revision_no| 0| NO| int(10) unsigned| | | リビジョンNo|
 | key| | NO| varchar(255)| MUL| | 対象項目キー|
@@ -1373,6 +2410,7 @@ SSO認証や2段階認証などの拡張ログイン設定を管理するテー�
 | PRIMARY| id| UNIQUE| |
 | revisions_key_index| key| | |
 | revisions_revisionable_id_revisionable_type_index| revisionable_id,revisionable_type| | |
+| revisions_revisionable_type_created_at_index| revisionable_type,created_at| | |
 | revisions_suuid_index| suuid| | |
 
 ## role_groups
@@ -1383,6 +2421,7 @@ SSO認証や2段階認証などの拡張ログイン設定を管理するテー�
 | id| | NO| int(10) unsigned| PRI| auto_increment| 主キー|
 | role_group_name| | NO| varchar(256)| UNI| | 役割グループ名(英数字)|
 | role_group_view_name| | NO| varchar(256)| | | 役割グループ表示名|
+| role_group_order| 0| NO| int(11)| MUL| | 並び順|
 | description| NULL| YES| varchar(1000)| | | 説明|
 | created_at| NULL| YES| timestamp| | | 作成日時|
 | updated_at| NULL| YES| timestamp| | | 更新日時|
@@ -1394,6 +2433,7 @@ SSO認証や2段階認証などの拡張ログイン設定を管理するテー�
 |---|---|---|---|
 | PRIMARY| id| UNIQUE| |
 | role_groups_role_group_name_unique| role_group_name| UNIQUE| |
+| role_groups_role_group_order_index| role_group_order| | |
 
 ## role_group_permissions
 役割グループの子テーブル。権限設定を管理します。
@@ -1443,6 +2483,145 @@ SSO認証や2段階認証などの拡張ログイン設定を管理するテー�
 | role_group_user_organizations_role_group_target_id_index| role_group_target_id| | |
 | role_group_user_organizations_role_group_user_org_type_index| role_group_user_org_type| | |
 
+## scheduled_job_runs
+スケジュール実行するジョブの実行結果を管理するテーブルです。ジョブごとに直近の分だけを残します。
+### テーブル定義
+| 列名 | デフォルト | NULL | 型 | キー | その他 | コメント 
+|---|---|---|---|---|---|---|
+| id| | NO| bigint(20) unsigned| PRI| auto_increment| 主キー|
+| job_key| | NO| varchar(191)| MUL| | ジョブ名(例：exment:schedule)|
+| command| NULL| YES| varchar(1000)| | | コマンド|
+| started_at| NULL| YES| datetime| | | 開始日時|
+| finished_at| NULL| YES| datetime| | | 終了日時|
+| duration_ms| NULL| YES| bigint(20) unsigned| | | かかった時間(ミリ秒)|
+| result| | NO| varchar(16)| | | 結果(running、success、failed、skipped)|
+| exit_code| NULL| YES| int(11)| | | 終了コード|
+| output_tail| NULL| YES| text| | | 出力の末尾(4KBまで)|
+| triggered_by| 'system'| NO| varchar(32)| | | 実行したもの(system、またはユーザーID)|
+
+### INDEX情報
+| INDEX名 | INDEX列 | UNIQUE |コメント | 
+|---|---|---|---|
+| PRIMARY| id| UNIQUE| |
+| scheduled_job_runs_job_key_id_index| job_key,id| | |
+
+## sync_connections
+データ同期の、ほかのサービスへの接続を管理するテーブルです。
+### テーブル定義
+| 列名 | デフォルト | NULL | 型 | キー | その他 | コメント 
+|---|---|---|---|---|---|---|
+| id| | NO| int(10) unsigned| PRI| auto_increment| 主キー|
+| name| | NO| varchar(100)| | | 名前|
+| connector| | NO| varchar(40)| | | コネクターの種類|
+| settings| NULL| YES| longtext| | | 設定(JSON)|
+| secrets| NULL| YES| longtext| | | 秘密の値(1つずつ暗号化、JSON)|
+| enabled| 0| NO| tinyint(1)| | | 1：有効|
+| created_at| NULL| YES| timestamp| | | 作成日時|
+| updated_at| NULL| YES| timestamp| | | 更新日時|
+| created_user_id| NULL| YES| int(10) unsigned| | | 作成ユーザーID|
+| updated_user_id| NULL| YES| int(10) unsigned| | | 更新ユーザーID|
+
+### INDEX情報
+| INDEX名 | INDEX列 | UNIQUE |コメント | 
+|---|---|---|---|
+| PRIMARY| id| UNIQUE| |
+
+## sync_links
+データ同期の、相手の項目とデータの対応を管理するテーブルです。
+### テーブル定義
+| 列名 | デフォルト | NULL | 型 | キー | その他 | コメント 
+|---|---|---|---|---|---|---|
+| id| | NO| bigint(20) unsigned| PRI| auto_increment| 主キー|
+| sync_mapping_id| | NO| int(10) unsigned| MUL| | 対応設定のID|
+| remote_id| | NO| varchar(191)| | | 相手の項目のID|
+| custom_value_id| NULL| YES| bigint(20) unsigned| | | データのID|
+| remote_url| NULL| YES| text| | | 相手の項目のURL|
+| remote_updated_at| NULL| YES| timestamp| | | 相手での更新日時|
+| local_updated_at| NULL| YES| timestamp| | | Exmentでの更新日時|
+| hash| NULL| YES| varchar(64)| | | 内容のハッシュ|
+| remote_deleted_at| NULL| YES| timestamp| | | 相手で消えた日時|
+| created_at| NULL| YES| timestamp| | | 作成日時|
+| updated_at| NULL| YES| timestamp| | | 更新日時|
+
+### INDEX情報
+| INDEX名 | INDEX列 | UNIQUE |コメント | 
+|---|---|---|---|
+| PRIMARY| id| UNIQUE| |
+| sync_links_sync_mapping_id_custom_value_id_index| sync_mapping_id,custom_value_id| | |
+| sync_links_sync_mapping_id_remote_id_unique| sync_mapping_id,remote_id| UNIQUE| |
+
+## sync_mappings
+データ同期の、相手の単位とテーブルの対応を管理するテーブルです。
+### テーブル定義
+| 列名 | デフォルト | NULL | 型 | キー | その他 | コメント 
+|---|---|---|---|---|---|---|
+| id| | NO| int(10) unsigned| PRI| auto_increment| 主キー|
+| sync_connection_id| | NO| int(10) unsigned| MUL| | 接続のID|
+| name| | NO| varchar(100)| | | 名前|
+| remote_object| | NO| varchar(255)| | | 相手の単位|
+| remote_label| NULL| YES| varchar(255)| | | 相手の単位の表示名|
+| custom_table_id| | NO| int(10) unsigned| | | カスタムテーブルのID|
+| direction| 'import'| NO| varchar(16)| | | 向き(import)|
+| interval_minutes| 30| NO| int(10) unsigned| | | 実行の間隔(分)|
+| conflict_rule| 'remote'| NO| varchar(16)| | | 競合したとき(remote、local、newer)|
+| delete_rule| 'mark'| NO| varchar(16)| | | 相手で消えたとき(mark、delete)|
+| field_map| NULL| YES| longtext| | | 項目の対応(JSON)|
+| options| NULL| YES| longtext| | | 各種オプション設定|
+| enabled| 0| NO| tinyint(1)| | | 1：有効|
+| cursor| NULL| YES| text| | | 前回の続きの位置|
+| next_run_at| NULL| YES| timestamp| | | 次に実行する日時|
+| last_run_at| NULL| YES| timestamp| | | 最後に実行した日時|
+| failures| 0| NO| int(10) unsigned| | | 続けて失敗した回数|
+| deletes_checked_at| NULL| YES| timestamp| | | 削除を確かめた日時|
+| created_at| NULL| YES| timestamp| | | 作成日時|
+| updated_at| NULL| YES| timestamp| | | 更新日時|
+
+### INDEX情報
+| INDEX名 | INDEX列 | UNIQUE |コメント | 
+|---|---|---|---|
+| PRIMARY| id| UNIQUE| |
+| sync_mappings_sync_connection_id_index| sync_connection_id| | |
+
+## sync_runs
+データ同期の実行結果を管理するテーブルです。
+### テーブル定義
+| 列名 | デフォルト | NULL | 型 | キー | その他 | コメント 
+|---|---|---|---|---|---|---|
+| id| | NO| bigint(20) unsigned| PRI| auto_increment| 主キー|
+| sync_mapping_id| | NO| int(10) unsigned| MUL| | 対応設定のID|
+| dry_run| 0| NO| tinyint(1)| | | 1：試しの実行|
+| trigger| | NO| varchar(16)| | | 実行のきっかけ(schedule、manual)|
+| status| | NO| varchar(16)| | | 状態(running、succeeded、partial、failed)|
+| counts| NULL| YES| longtext| | | 件数(JSON)|
+| message| NULL| YES| text| | | メッセージ|
+| cursor| NULL| YES| text| | | 続きの位置|
+| started_at| NULL| YES| timestamp| | | 開始日時|
+| finished_at| NULL| YES| timestamp| | | 終了日時|
+| created_user_id| NULL| YES| int(10) unsigned| | | 作成ユーザーID|
+
+### INDEX情報
+| INDEX名 | INDEX列 | UNIQUE |コメント | 
+|---|---|---|---|
+| PRIMARY| id| UNIQUE| |
+| sync_runs_sync_mapping_id_index| sync_mapping_id| | |
+
+## sync_run_errors
+データ同期の実行で起きたエラーを管理するテーブルです。
+### テーブル定義
+| 列名 | デフォルト | NULL | 型 | キー | その他 | コメント 
+|---|---|---|---|---|---|---|
+| id| | NO| bigint(20) unsigned| PRI| auto_increment| 主キー|
+| sync_run_id| | NO| bigint(20) unsigned| MUL| | 実行のID|
+| remote_id| NULL| YES| varchar(191)| | | 相手の項目のID|
+| message| | NO| text| | | エラーのメッセージ|
+| created_at| NULL| YES| timestamp| | | 作成日時|
+
+### INDEX情報
+| INDEX名 | INDEX列 | UNIQUE |コメント | 
+|---|---|---|---|
+| PRIMARY| id| UNIQUE| |
+| sync_run_errors_sync_run_id_index| sync_run_id| | |
+
 ## systems
 システム設定を管理するテーブルです。
 ### テーブル定義
@@ -1459,6 +2638,40 @@ SSO認証や2段階認証などの拡張ログイン設定を管理するテー�
 | INDEX名 | INDEX列 | UNIQUE |コメント | 
 |---|---|---|---|
 | PRIMARY| system_name| UNIQUE| |
+
+## user_api_keys
+ユーザーのAPIキーを管理するテーブルです。キーそのものは保存せず、ハッシュだけを保存します。
+### テーブル定義
+| 列名 | デフォルト | NULL | 型 | キー | その他 | コメント 
+|---|---|---|---|---|---|---|
+| id| | NO| bigint(20) unsigned| PRI| auto_increment| 主キー|
+| user_id| | NO| bigint(20) unsigned| MUL| | ユーザーID|
+| login_user_id| NULL| YES| bigint(20) unsigned| | | ログインユーザーID|
+| name| | NO| varchar(256)| | | 名前|
+| key_prefix| | NO| varchar(32)| | | キーの先頭の文字(見分けるため)|
+| key_hash| | NO| varchar(64)| UNI| | キーのSHA-256|
+| scopes| | NO| text| | | APIのスコープ(JSON)|
+| tables| NULL| YES| text| | | 使えるテーブル(JSON。NULL：すべて)|
+| allowed_ips| NULL| YES| text| | | 許可するIPアドレス(1行に1つ。空：制限なし)|
+| client_cert_fingerprint| NULL| YES| varchar(64)| | | 必要なクライアント証明書のフィンガープリント|
+| expires_at| | NO| datetime| | | 有効期限|
+| last_used_at| NULL| YES| datetime| | | 最後に使った日時|
+| last_used_ip| NULL| YES| varchar(64)| | | 最後に使ったIPアドレス|
+| use_count| 0| NO| bigint(20) unsigned| | | 使った回数|
+| last_refused_at| NULL| YES| datetime| | | 最後に拒否した日時|
+| last_refused_reason| NULL| YES| varchar(32)| | | 最後に拒否した理由|
+| revoked_at| NULL| YES| datetime| | | 無効にした日時|
+| revoked_user_id| NULL| YES| bigint(20) unsigned| | | 無効にしたユーザーID|
+| created_at| NULL| YES| timestamp| | | 作成日時|
+| updated_at| NULL| YES| timestamp| | | 更新日時|
+| created_user_id| NULL| YES| bigint(20) unsigned| | | 作成ユーザーID|
+
+### INDEX情報
+| INDEX名 | INDEX列 | UNIQUE |コメント | 
+|---|---|---|---|
+| PRIMARY| id| UNIQUE| |
+| user_api_keys_key_hash_unique| key_hash| UNIQUE| |
+| user_api_keys_user_id_index| user_id| | |
 
 ## user_settings
 ログインユーザー毎の設定を管理するテーブルです。
@@ -1493,6 +2706,7 @@ SSO認証や2段階認証などの拡張ログイン設定を管理するテー�
 | options| NULL| YES| longtext| | | 各種オプション設定(別表)|
 | created_at| NULL| YES| timestamp| | | 作成日時|
 | updated_at| NULL| YES| timestamp| | | 更新日時|
+| deleted_at| NULL| YES| timestamp| | | 削除日時|
 | created_user_id| NULL| YES| int(10) unsigned| | | 作成ユーザーID|
 | updated_user_id| NULL| YES| int(10) unsigned| | | 更新ユーザーID|
 
@@ -1628,6 +2842,28 @@ SSO認証や2段階認証などの拡張ログイン設定を管理するテー�
 | workflow_tables_custom_table_id_foreign| custom_table_id| | |
 | workflow_tables_workflow_id_index| workflow_id| | |
 
+## workflow_task_reads
+ワークフローの未処理の作業を、ユーザーごとに既読にしたか・一覧から外したかを管理するテーブルです。
+### テーブル定義
+| 列名 | デフォルト | NULL | 型 | キー | その他 | コメント 
+|---|---|---|---|---|---|---|
+| id| | NO| int(10) unsigned| PRI| auto_increment| 主キー|
+| target_user_id| | NO| int(10) unsigned| MUL| | ユーザーID|
+| custom_table_id| | NO| int(10) unsigned| MUL| | カスタムテーブルのID|
+| morph_id| | NO| bigint(20) unsigned| | | 対象データのID|
+| hidden_flg| 0| NO| tinyint(1)| | | 1：一覧から外した|
+| created_at| NULL| YES| timestamp| | | 作成日時|
+| updated_at| NULL| YES| timestamp| | | 更新日時|
+| created_user_id| NULL| YES| int(10) unsigned| | | 作成ユーザーID|
+| updated_user_id| NULL| YES| int(10) unsigned| | | 更新ユーザーID|
+
+### INDEX情報
+| INDEX名 | INDEX列 | UNIQUE |コメント | 
+|---|---|---|---|
+| PRIMARY| id| UNIQUE| |
+| wf_task_reads_table_morph| custom_table_id,morph_id| | |
+| wf_task_reads_user_table_morph| target_user_id,custom_table_id,morph_id| UNIQUE| |
+
 ## workflow_values
 個々のデータに対するワークフローの実行履歴を管理するテーブルです。
 ### テーブル定義
@@ -1646,7 +2882,7 @@ SSO認証や2段階認証などの拡張ログイン設定を管理するテー�
 | latest_flg| 0| NO| tinyint(1)| MUL| | 1：最新データ|
 | created_at| NULL| YES| timestamp| | | 作成日時|
 | updated_at| NULL| YES| timestamp| | | 更新日時|
-| created_user_id| NULL| YES| int(10) unsigned| | | 作成ユーザーID|
+| created_user_id| NULL| YES| int(10) unsigned| MUL| | 作成ユーザーID|
 | updated_user_id| NULL| YES| int(10) unsigned| | | 更新ユーザーID|
 
 ### INDEX情報
@@ -1654,6 +2890,7 @@ SSO認証や2段階認証などの拡張ログイン設定を管理するテー�
 |---|---|---|---|
 | PRIMARY| id| UNIQUE| |
 | workflow_values_action_executed_flg_index| action_executed_flg| | |
+| workflow_values_created_user_id_index| created_user_id| | |
 | workflow_values_latest_flg_index| latest_flg| | |
 | workflow_values_morph_type_morph_id_index| morph_type,morph_id| | |
 | workflow_values_suuid_index| suuid| | |
