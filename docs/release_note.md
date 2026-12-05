@@ -1,6 +1,11 @@
 # Release notes
 * Click [here](/patch_weakness) for the patch / vulnerability list.
 
+## v7.3.1 (2026/12/02)
+- A fix only. Update with `composer update` (or replace a zip site), then `php artisan exment:update`.
+- **Fix**
+    - In a true/false (boolean) column whose values are text (for example 「確認済」 / 「未確認」), a condition "equals" always matched and "not equal" never did. This affected data update buttons, workflow branches, notifications and the other conditions checked on a record. They are compared as text again, as in 6.2. Yes/No columns and true/false columns with number values are unchanged ([#2436](https://github.com/exceedone/exment/issues/2436), [#2487](https://github.com/exceedone/exment/pull/2487))
+
 ## v7.3.0 (2026/12/01)
 - <span class="red bold">The first version of 7.3. It includes everything up to v7.2.10.</span>
 - How to update: <span class="red bold">from 7.2, `composer update` alone does not reach 7.3.</span> A site installed with composer runs `composer require "exceedone/exment:^7.3" "exceedone/exment-admin-core:^2.1" -W`, then `php artisan exment:update` (simplesoftwareio/simple-qrcode, no longer used, is removed automatically). A zip site is replaced. See "[Update to v7.3](/update/v7_3_0)". PHP 8.2 or later, Laravel 12.
@@ -64,7 +69,7 @@
         - Queued mails are retried up to 3 times. The mails of 2-step verification and password reset are sent at once. Mails that could not be sent are recorded, and the administrators and the sender are told ([#2212](https://github.com/exceedone/exment/pull/2212))
     - **Data sync**: brings the data of outside services into tables (import only in 7.3). The "Data sync" page has the connections, the mappings, dry runs and the records of the runs. The connectors come from plugins. Feature Management → `data_sync` (off by default) ([#2280](https://github.com/exceedone/exment/pull/2280), [#2283](https://github.com/exceedone/exment/pull/2283))
     - **Trash**: the deleted data of all tables on one page, to restore or delete for good. Feature Management → `trash` (off by default). With "Days to keep deleted data" on a table, older deleted data is archived and then deleted (never by default). See [here](/trash) ([#2222](https://github.com/exceedone/exment/pull/2222), [#2226](https://github.com/exceedone/exment/pull/2226), [#2230](https://github.com/exceedone/exment/pull/2230))
-    - **Names per language** for tables, columns, views, menus, forms, form blocks, dashboards and boxes. Users see the name in their language. ([#2137](https://github.com/exceedone/exment/pull/2137), [#2172](https://github.com/exceedone/exment/pull/2172))
+    - **Names per language** for tables, columns, views, menus, forms, form blocks, dashboards and boxes. Users see the name in their language. See [here](/name_locales) ([#2137](https://github.com/exceedone/exment/pull/2137), [#2172](https://github.com/exceedone/exment/pull/2172))
     - **Data lists and forms**
         - The inline edit of the data list can be turned off for the whole system or per view. Yes/No columns can be edited inline and in bulk ([#2199](https://github.com/exceedone/exment/pull/2199))
         - In the data form, the rows of a child table can be copied; with a "sort order column" in the form's 1:n block, they can be moved up and down ([#2207](https://github.com/exceedone/exment/pull/2207), [#1595](https://github.com/exceedone/exment/issues/1595))

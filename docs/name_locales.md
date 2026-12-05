@@ -1,5 +1,5 @@
 # Names in each language (v7.3.0 or later)
-From v7.3.0, tables, columns, views and menus can have a name in each language.  
+From v7.3.0, tables, columns, views, menus, forms, form blocks, dashboards and dashboard boxes can have a name in each language.  
 The name in the language of the site is the name as before. The names in other languages may be left empty.
 
 ## Where to enter them
@@ -9,6 +9,8 @@ These setting pages have the field "Names in other languages":
 - Column settings (custom columns)
 - View settings (custom views)
 - The edit page of a menu (Menu → [Edit])
+- Form settings (the name of the form, and the name of each block of the form)
+- The settings of a dashboard and of each box of a dashboard
 
 There is one field for each language a user can choose. There is no field for the language of the site.  
 When a field is empty, the name as before is shown.  
@@ -39,12 +41,7 @@ The API and MCP also give the names in other languages, read only, in `name_loca
 ## Templates
 When a template that has `lang/<locale>/lang.json` is imported, the tables, columns and views get the names in every language of the template, not only in the language of the person who imports it.
 
-## Not yet
-These are planned for a later version:
-
-- Forms and the blocks of forms
-- Dashboards and the boxes of dashboards
-
-The templates of notifications and mails are not included.
+## Not included
+The templates of notifications and mails do not have names in each language.
 
 Related: [Language and time zone of each user](/user_locale)

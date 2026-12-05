@@ -27,7 +27,8 @@ An abstract class for plugins (CRUD pages). When developing a CRUD page plugin, 
 | ---- | ---- | ---- |
 | title | string | Title displayed on each page |
 | description | string | Description displayed on each page |
-| icon | string | Icon displayed on each page |
+| icon | string | Icon displayed on each page. When `icon` is written in config.json, that one is used |
+| gridClass, showClass, createClass, editClass, deleteClass | string | The names of the classes that make the list, details, create, edit and delete pages. To change a page a lot, set a class that inherits `PluginCrud\CrudGrid` or another of them |
 
 
 ### Function list
@@ -163,8 +164,8 @@ Note: Implement this function when the function enablePaginate returns true.
 | Name | Type | Description |
 | ---- | ---- | ---- |
 | $options | array | Options used to display the list screen |
-| $options['per_page'] | int | Number of items displayed per page |
-| $options['page'] | int | Page number |
+| $options['per_page'] | int | Number of items displayed per page. Not set when it is not chosen on the screen |
+| $options['page'] | int | Page number. Default is 1 |
 | $options['query'] | string | Search string when a search is performed |
 
 
@@ -293,7 +294,7 @@ Note: Implement this function when the function enablePaginate returns false.
 
 
 #### getChunkCount
-Returns the number of items retrieved at a time when retrieving the data list in paginated form.  
+When all data is exported, returns the number of items retrieved by each call of getPaginate (it is passed as `$options['per_page']`).  
 
 ##### argument
 None
@@ -371,12 +372,12 @@ Each element of the data should be an associative array, and the keys of that as
 
 #### ★postCreate
 Creates new data.  
-Return the key value of the created data as the return value.  
+Return the key value of the created data as the return value. After saving, the details page of that data opens.  
 
 ##### argument
 | Name | Type | Description |
 | ---- | ---- | ---- |
-| $posts | array | Data entered by the user. Associative array. |
+| $posts | array | Data entered by the user. Associative array. Only the items with "create" in getFieldDefinitions are included (not the "primary" item). Define in getFieldDefinitions the items you add in setForm too. |
 | $options | array | Currently unused. Reserved argument. |
 
 
@@ -427,13 +428,13 @@ Return the key value of the created data as the return value.
 
 #### ★putEdit
 Edits data.  
-Return the key value of the edited data as the return value.  
+Return the key value of the edited data as the return value. After saving, the details page of that data opens.  
 
 ##### argument
 | Name | Type | Description |
 | ---- | ---- | ---- |
 | $id | string | Key value of the data to edit |
-| $posts | array | Data entered by the user. Associative array. |
+| $posts | array | Data entered by the user. Associative array. Only the items with "edit" in getFieldDefinitions are included (not the "primary" item). |
 | $options | array | Currently unused. Reserved argument. |
 
 
@@ -484,6 +485,7 @@ Return the key value of the edited data as the return value.
 
 #### ★delete
 Deletes data.  
+This function is called for each item from the function deletes (also when data is deleted together on the list page). The return value is not used.  
 
 ##### argument
 | Name | Type | Description |
@@ -529,7 +531,8 @@ None
 
 #### enableCreate
 Determines whether new data can be created, and returns a boolean.  
-Return false if the linked service does not support creation, or if you do not want users to create data.
+Return false if the linked service does not support creation, or if you do not want users to create data.  
+Note: This only hides the buttons and links. Opening the URL directly is not stopped, so check in postCreate, putEdit and delete too when needed.  
 
 ##### argument
 | Name | Type | Description |
@@ -547,7 +550,8 @@ Return false if the linked service does not support creation, or if you do not w
 
 #### enableEditAll
 Determines whether data can be edited, and returns a boolean.  
-Return false if the linked service does not support editing, or if you do not want users to edit data.
+Return false if the linked service does not support editing, or if you do not want users to edit data.  
+Note: This only hides the buttons and links. Opening the URL directly is not stopped, so check in postCreate, putEdit and delete too when needed.  
 
 ##### argument
 | Name | Type | Description |
@@ -565,12 +569,13 @@ Return false if the linked service does not support editing, or if you do not wa
 
 #### enableEdit
 Determines whether the specified data can be edited, and returns a boolean.  
-Return false if the linked service does not support editing, or if you do not want users to edit data.
+Return false if the linked service does not support editing, or if you do not want users to edit data.  
+Note: This only hides the buttons and links. Opening the URL directly is not stopped, so check in postCreate, putEdit and delete too when needed.  
 
 ##### argument
 | Name | Type | Description |
 | ---- | ---- | ---- |
-| $value | mixed | Value corresponding to the ID. |
+| $value | mixed | On the list page, the data of the row. On the details page and the edit page, the key value. |
 | $options | array | Currently unused. Reserved argument. |
 
 
@@ -585,7 +590,8 @@ Return false if the linked service does not support editing, or if you do not wa
 
 #### enableDeleteAll
 Determines whether data can be deleted, and returns a boolean.  
-Return false if the linked service does not support deletion, or if you do not want users to delete data.
+Return false if the linked service does not support deletion, or if you do not want users to delete data.  
+Note: This only hides the buttons and links. Opening the URL directly is not stopped, so check in postCreate, putEdit and delete too when needed.  
 
 ##### argument
 | Name | Type | Description |
@@ -602,12 +608,13 @@ Return false if the linked service does not support deletion, or if you do not w
 
 #### enableDelete
 Determines whether the specified data can be deleted, and returns a boolean.  
-Return false if the linked service does not support deletion, or if you do not want users to delete data.
+Return false if the linked service does not support deletion, or if you do not want users to delete data.  
+Note: This only hides the buttons and links. Opening the URL directly is not stopped, so check in postCreate, putEdit and delete too when needed.  
 
 ##### argument
 | Name | Type | Description |
 | ---- | ---- | ---- |
-| $value | mixed | Value corresponding to the ID. |
+| $value | mixed | On the list page, the data of the row. On the details page and the edit page, the key value. |
 | $options | array | Currently unused. Reserved argument. |
 
 
@@ -835,7 +842,8 @@ Note: If this function is not defined (or returns null), the columns that have "
 
 
 #### validate
-A function for defining validation before data is saved on the CREATE (data creation) page or the EDIT (data edit) page.
+A function for defining validation before data is saved on the CREATE (data creation) page or the EDIT (data edit) page.  
+When it is not defined, the rules (`rules`) set on the form items in setForm are checked. When there are errors, the input page is shown again.
 
 ##### argument
 
@@ -844,13 +852,13 @@ A function for defining validation before data is saved on the CREATE (data crea
 | $form | \ExmentAdminCore\Admin\Widgets\Form | Input form |
 | $values | array | Values entered by the user |
 | $isCreate | bool | true when creating new data |
-| $id | string | Key value |
+| $id | string | Key value. null when creating |
 
 
 ##### Return value
 | Type | Description |
 | ---- | ---- |
-| One of the following<br/>array<br/>\Illuminate\Support\MessageBag<br/>\Exceedone\Exment\Validator\ExmentCustomValidator | Validation result |
+| One of the following<br/>array<br/>\Illuminate\Support\MessageBag<br/>\Exceedone\Exment\Validator\ExmentCustomValidator | Validation result. It is an error when an array has one or more items, when any() of a MessageBag is true, or when fails() of an ExmentCustomValidator is true |
 
 
 ##### Example
@@ -937,5 +945,41 @@ A function for defining validation before data is saved on the CREATE (data crea
         return $errors;
     }
 ```
+
+---
+
+## Other functions
+Functions to define when needed, and functions you can use in the plugin.
+
+##### Functions to define to change the behavior
+
+| Function | Description |
+| ---- | ---- |
+| enableShow($value): bool | Whether to show the link to the details page. Default: true. $value is the same as in enableEdit |
+| enableAccessCrud(array $options = []): bool | Whether the whole CRUD page can be used. When false, every page shows an error (the text of getCannotAccessTitle and getCannotAccessMessage). Default: true |
+| getCannotAccessTitle(array $options = []): ?string<br>getCannotAccessMessage(array $options = []): ?string | The title and text shown when enableAccessCrud is false |
+| enableOAuthLogoutButton(array $options = []): bool | Whether to show the logout button when the authentication type is oauth. Default: true |
+| getAllEndpoints(): ?Collection | When one plugin uses several endpoints (`plugins/(uri)/(endpoint)`), returns the list of them. Default: null (no endpoints) |
+| deletes(array $ids, array $options = []) | Called when data is deleted together. By default, it calls delete for each item |
+| callbackGrid(Grid $grid) | Called after the grid of the list is made |
+| callbackGridAction($actions) | Called when the actions of each row of the list (show, edit, delete) are made |
+| callbackShow($id, WidgetForm $form, Box $box) | Called after the details page is made |
+| callbackCreate(WidgetForm $form, Box $box)<br>callbackEdit($id, WidgetForm $form, Box $box) | Called after the create page or the edit page is made |
+| setGridColumnDifinition(Grid $grid, string $key, string $label) | Adds a column of the list. By default `$grid->column($key, $label)` |
+| setShowColumnDifinition(WidgetForm $form, string $key, string $label) | Adds an item of the details page. By default `$form->display($key, $label)` |
+| setCreateColumnDifinition(WidgetForm $form, string $key, string $label)<br>setEditColumnDifinition(WidgetForm $form, string $key, string $label) | When setForm is not defined, adds an item of the create page or the edit page. By default `$form->text($key, $label)` |
+| setFormPrimaryDifinition(WidgetForm $form, string $key, string $label) | Adds the "primary" item of the create page or the edit page. By default `$form->display($key, $label)` |
+
+##### Functions to use in the plugin
+
+| Function | Description |
+| ---- | ---- |
+| getAuthKey(): ?string | When the authentication type is key, returns the access key entered on the plugin settings page |
+| getAuthIdPassword(): array | When the authentication type is id_password, returns the ID and password entered on the plugin settings page as `['id' => ..., 'password' => ...]` |
+| getOauthAccessToken(): ?string | When the authentication type is oauth, returns the access token of the logged-in user |
+| getFullUrl(...$endpoint): string | Returns the URL of this CRUD page (with the current endpoint) joined with the arguments |
+| getRootFullUrl(...$endpoint): string | Returns the URL of the plugin, without the endpoint, joined with the arguments |
+| getEndpoint() | Returns the current endpoint |
+| getPrimaryKey(): string | Returns the key of the item with "primary" in getFieldDefinitions |
 
 ---

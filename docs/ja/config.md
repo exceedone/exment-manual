@@ -1,17 +1,17 @@
 # Exment設定値一覧
-Exment(ならびに関連ライブラリ)では、プロジェクトのフォルダ内にある「.env」ファイルを書き換えることで、内部の設定を変更できます。  
+Exment(ならびに関連ライブラリ)では、プロジェクトのフォルダー内にある「.env」ファイルを書き換えることで、内部の設定を変更できます。  
 このページは、「.env」ファイルで使える設定値の一覧です。項目ごとに、設定キー・既定値・役割を記載しています。  
 
 ## 設定方法
-プロジェクトのフォルダにある「.env」ファイルを開き、次のように「設定キー=値」の形で追記してください。  
+プロジェクトのフォルダーにある「.env」ファイルを開き、次のように「設定キー=値」の形で追記してください。  
 ※すでに同じ名前のキーがある場合は、その値を書き換えてください。
 
 ~~~
 #例1
-EXMENT_API=false
+EXMENT_NOTIFY_NAVBAR=false
 
 #例2
-EXMENT_FILTER_SEARCH_FULL=true
+EXMENT_SEARCH_KEEP_DEFAULT_VIEW=true
 ~~~
 
 ※「=」の前後にはスペースを入れないようにしてください。
@@ -98,6 +98,37 @@ EXMENT_FILTER_SEARCH_FULL=true
 - 役割 : trueにすることで、Exmentパッケージで付与しているエラーハンドリングを無効化します。
 
 
+#### ユーザーが選べる言語の追加
+- 設定キー : EXMENT_SYSTEM_LOCALE_OPTIONS
+- 既定値 : (なし)
+- 役割 : ユーザーが選べる言語(日本語・英語と、Exmentに含まれる言語)に追加する言語を、カンマ区切りで記入します。(例：fr,de)Exmentの表示文字の翻訳が用意されている言語のみ追加されます。
+
+#### ブラウザの言語を使用する
+- 設定キー : EXMENT_LOCALE_FROM_BROWSER
+- 既定値 : (なし)
+- 役割 : 言語を選んでいないユーザーに、ブラウザの言語を使用するかどうかです。未設定の場合は、システム設定(詳細設定)の設定に従います(初期値は「使用する」)。true・falseを設定した場合は、システム設定よりもこの値が優先されます。
+
+#### サーバーで使用不可にする機能
+- 設定キー : EXMENT_FEATURES_LOCKED
+- 既定値 : (なし)
+- 役割 : [機能の管理](/ja/feature)で、管理者が何を選んでも使用できないようにする機能のキーを、カンマ区切りで記入します。(例：file_server,studio)提供しない機能がある場合(SaaSなど)に使用します。
+
+#### プラグインのアップロード・コード編集を許可する
+- 設定キー : EXMENT_PLUGIN_UPLOAD_ENABLED
+- 既定値 : true
+- 役割 : falseにすると、プラグインのアップロード、マーケットからのインストール、コード編集ができなくなります。プラグインはサーバー上でPHPのコードを実行するため、1つのサーバーを複数のサイトで共有する場合は、falseにして、サーバーの管理者がプラグインを配置することを推奨します。
+
+#### チューニング画面からサーバー全体の設定を変更する
+- 設定キー : EXMENT_TUNING_SERVER_ACTIONS
+- 既定値 : true
+- 役割 : falseにすると、[チューニング](/ja/tuning)画面のボタンから、サーバー全体に関わる設定(設定のキャッシュの作成・削除)を変更できなくなります。1つのサーバーを複数のサイトで共有する場合は、falseにしてください。
+
+#### メンテナンス中も応答するパス
+- 設定キー : EXMENT_MAINTENANCE_EXEMPT_PATHS
+- 既定値 : /,/up
+- 役割 : メンテナンス中でも応答するパス(完全一致。GET・HEADのみ)を、カンマ区切りで記入します。ロードバランサーのヘルスチェックに使用します。(「/」は、ログイン画面へ移動するだけです)
+
+
 ### ログイン
 #### デフォルトログインプロバイダ表示
 - 設定キー : EXMENT_SHOW_DEFAULT_LOGIN_PROVIDER
@@ -133,7 +164,7 @@ EXMENT_FILTER_SEARCH_FULL=true
 #### ログイン画面のヘッダーロゴ未使用
 - 設定キー : EXMENT_DISABLE_LOGIN_HEADER_LOGO
 - 既定値 : false
-- 役割 : trueの場合、Exmentのシステム設定でロゴを設定していても、ログイン画面でヘッダーを使用しません。
+- 役割 : trueの場合、Exmentのシステム設定でロゴを設定していても、ログイン画面にそのロゴを表示しません。
 
 #### 2段階認証を使用する
 - 設定キー : EXMENT_LOGIN_USE_2FACTOR
@@ -156,9 +187,99 @@ EXMENT_FILTER_SEARCH_FULL=true
 - 役割 : trueの場合、システム設定のIPアドレス制限を強制的に無効にします。IPアドレス制限の設定を誤り、アクセスできなくなった場合などに使用します。詳細は[こちら](/ja/additional_ip_filter)をご確認ください。
 
 
+#### パスワードの最小文字数
+- 設定キー : EXMENT_PASSWORD_RULE_MIN
+- 既定値 : 8
+- 役割 : パスワードの最小文字数です。  
+※ログイン設定で「複雑なパスワード」を有効にしている場合は使用されません(12文字以上になります)。
+
+#### パスワードの最大文字数
+- 設定キー : EXMENT_PASSWORD_RULE_MAX
+- 既定値 : 64
+- 役割 : パスワードの最大文字数です。
+
+#### パスワードに使用できる文字
+- 設定キー : EXMENT_PASSWORD_RULE
+- 既定値 : ^[ -~]+$
+- 役割 : パスワードに使用できる文字を、正規表現で記入します。初期値は、半角の英数字・記号・スペースです。  
+※ログイン設定で「複雑なパスワード」を有効にしている場合は使用されません。
+
+#### 新しいサイトで推奨のパスワードポリシーを使用する
+- 設定キー : EXMENT_PASSWORD_POLICY_NEW_SITE
+- 既定値 : false
+- 役割 : trueの場合、新しく初期設定を行うサイトで、推奨のパスワードポリシー(複雑なパスワード、初回ログイン時のパスワード変更、直近5回のパスワードの再使用禁止)を有効にします。すでにあるサイトの設定は変わりません。あとから管理者が変更できます。
+
+#### 2段階認証のメールにアクセス元の国・地域を記載する
+- 設定キー : EXMENT_LOGIN_LOCATION_HEADERS
+- 既定値 : false
+- 役割 : trueの場合、サイトの前段にあるCDN(CloudFront・Cloudflare)が付けるヘッダーから、アクセス元の国・地域を読み取り、2段階認証のメールに記載します。  
+※これらのヘッダーを必ず付けるCDNを使用している場合のみ設定してください。CDNがない場合、だれでもこのヘッダーを送信できます。
+
+#### IPv6アドレスを数える単位
+- 設定キー : EXMENT_IPV6_LIMIT_PREFIX
+- 既定値 : 64
+- 役割 : ログイン失敗回数の計測と、APIなどのアクセス回数の上限で、IPv6アドレスを、このプレフィックス長のネットワーク単位で数えます(利用者は/64の中でアドレスを変えられるためです)。128にすると、アドレスごとに数えます。
+
+
+### セキュリティ
+#### 管理画面のX-Frame-Options
+- 設定キー : EXMENT_X_FRAME_OPTIONS
+- 既定値 : SAMEORIGIN
+- 役割 : SAMEORIGINの場合、他のサイトは管理画面をフレーム内に表示できません。DENYの場合、フレームでの表示をすべて禁止します。空にした場合、ヘッダーを送信しません。(公開フォームには付けないため、他のサイトに埋め込めます)
+
+#### HTMLで許可するタグ・属性
+- 設定キー : EXMENT_HTML_ALLOWED、EXMENT_HTML_ALLOWED_ATTRIBUTES、EXMENT_CSS_ALLOWED_PROPERTIES、EXMENT_HTML_ALLOWED_EDITOR
+- 既定値 : (なし。Exmentの既定の一覧を使用)
+- 役割 : カスタム列「エディタ」などのHTMLを表示する際に残すタグ(EXMENT_HTML_ALLOWED)・属性(EXMENT_HTML_ALLOWED_ATTRIBUTES)・CSSのプロパティ(EXMENT_CSS_ALLOWED_PROPERTIES)と、エディタ(TinyMCE)で使用できるタグ(EXMENT_HTML_ALLOWED_EDITOR)を、HTML Purifierの形式で変更します。未設定の場合、安全なタグのみを許可する既定の一覧を使用します。  
+<span class="red">※scriptやiframeなどを許可すると、脆弱性の原因になります。通常は設定しないでください。</span>
+
+#### セキュリティチェックで確認するサイトのURL
+- 設定キー : EXMENT_SITE_PROBE_URL
+- 既定値 : (なし)
+- 役割 : [セキュリティチェック](/ja/security_check)が、サイトのページ(ヘッダーや、外から見えてはいけないファイル)を確認する際のURLです。未設定の場合は、APP_URLを使用します。サーバー自身からAPP_URLに接続できない場合(コンテナの中など。docker-exmentでは http://web)に設定します。
+
+#### 列の暗号化の鍵
+- 設定キー : DATA_ENCRYPTION_KEYS
+- 既定値 : (なし)
+- 役割 : [列の暗号化](/ja/column_encrypted)で使用する鍵です。「ID:鍵」の形で、カンマ区切りで記入し、先頭の鍵で暗号化します。鍵は「php artisan exment:data-key generate」で作成できます。APP_KEYとは別の鍵です。  
+<span class="red">※鍵をなくすと、暗号化した値は読めなくなります。安全な場所に控えを保管してください。</span>
+
+#### 列の暗号化の鍵の取得先
+- 設定キー : EXMENT_DATA_KEY_PROVIDER
+- 既定値 : env
+- 役割 : 列の暗号化の鍵を取得する場所です。env(DATA_ENCRYPTION_KEYS)・aws_kms・aws_secrets_manager・vaultのいずれかを設定します。それぞれに必要な設定値は、[こちら](/ja/data_key_provider)をご確認ください。
+
+#### 暗号化した値を表示しておく時間(秒)
+- 設定キー : EXMENT_ENCRYPTED_REVEAL_SECONDS
+- 既定値 : 30
+- 役割 : 暗号化した列の値を「表示」ボタンで表示してから、再び伏せるまでの時間(秒)です。
+
+
+### ログ
+#### ログファイルの権限
+- 設定キー : EXMENT_LOG_FILE_PERMISSION
+- 既定値 : 0640
+- 役割 : 新しく作成するアプリケーションログのファイルの権限(8進数)です。cronをWebサーバーとは別のユーザーで実行し、同じファイルに書き込む場合は、0660にしてください。詳細は[こちら](/ja/log_management)をご確認ください。
+
+#### ログの書き込み方法
+- 設定キー : EXMENT_LOG_WRITE_MODE
+- 既定値 : after_response
+- 役割 : 操作ログ・ログイン履歴・APIキーの最終使用日時を書き込むタイミングです。after_response(レスポンスを返した後)・queue(キューで実行。QUEUE_CONNECTIONがsync以外の場合)・sync(すぐに書き込む。以前の動作)のいずれかを設定します。書き込めなかった記録は、storage/logs/exment-log-fallback.log に保存されます。
+
+#### ログのデータベース
+- 設定キー : EXMENT_LOG_DB_CONNECTION
+- 既定値 : (なし)
+- 役割 : ログのテーブル(login_logs・permission_change_logs・browser_logs・data_access_logs・data_access_daily)を保存する、config/database.php の接続名です。未設定の場合は、既定の接続を使用します。すでにテーブルがあるサイトでは、設定した後に「php artisan exment:log-db --copy」を実行してください。
+
+#### ログの容量の警告(MB)
+- 設定キー : EXMENT_LOG_SIZE_WARN_MB
+- 既定値 : 1024
+- 役割 : ログ全体(テーブル・ファイル・アーカイブ)がこの容量(MB)を超えると、ログの管理画面とセキュリティチェックで警告を表示します。0の場合、警告しません。
+
+
 ### 検索
 #### 検索時全文一致
-> システム設定画面から変更するように変更になりました。
+> システム設定画面から変更するように変更になりました。以前の設定キー「EXMENT_FILTER_SEARCH_FULL」は、現在は使用されません。
 
 
 #### 検索画面から一覧画面へ遷移時の、フィルタ有無
@@ -196,7 +317,7 @@ EXMENT_FILTER_SEARCH_FULL=true
 
 #### 全文検索エンジン(Meilisearch)の設定について
 以下の「MEILISEARCH_」で始まる設定値は、全文検索エンジン「Meilisearch」を使用する場合の設定です。詳細は[こちら](/ja/additional_meilisearch)をご確認ください。
-<span class="red">※このうち、「MEILISEARCH_HOST」「MEILISEARCH_KEY」「MEILISEARCH_INDEX」「MEILISEARCH_GLOBAL_SEARCH」「MEILISEARCH_REALTIME_SYNC」「MEILISEARCH_BATCH_SIZE」「MEILISEARCH_REPAIR_ENABLED」「MEILISEARCH_REPAIR_AT」「MEILISEARCH_FILTER_MODE」は、メニュー「管理者設定 > システム設定(詳細設定)」から設定することを推奨します。この画面を保存すると、これらの項目は画面の値が「.env」よりも優先され、「.env」の変更は反映されなくなります。「.env」で設定する場合の注意点は、[こちら](/ja/additional_meilisearch?id=画面の項目をenvで設定する)をご確認ください。</span>
+<span class="red">※このうち、「MEILISEARCH_HOST」「MEILISEARCH_KEY」「MEILISEARCH_INDEX」「MEILISEARCH_GLOBAL_SEARCH」「MEILISEARCH_REALTIME_SYNC」「MEILISEARCH_BATCH_SIZE」「MEILISEARCH_REPAIR_ENABLED」「MEILISEARCH_REPAIR_AT」「MEILISEARCH_FILTER_MODE」は、メニュー「設定：システム > 全文検索設定」から設定することを推奨します（v7.2 以前は「管理者設定 > システム設定(詳細設定)」）。この画面を保存すると、これらの項目は画面の値が「.env」よりも優先され、「.env」の変更は反映されなくなります。「.env」で設定する場合の注意点は、[こちら](/ja/additional_meilisearch?id=画面の項目をenvで設定する)をご確認ください。</span>
 ※上記以外の設定値は、「.env」でのみ設定することができます。
 
 
@@ -362,12 +483,39 @@ manualの場合、「検索フィルター設定」画面で追加した列の�
 - 設定キー : EXMENT_ARCHIVE_MAIL_ATTACHMENT
 - 既定値 : false
 - 役割 : trueにすることで、画面からメールで添付ファイルを送信する場合に、添付ファイルをzip暗号化し送信します。  
-復号化パスワードは別途送信されます。
+復号化パスワードは別途送信されます。  
+※以前の設定キー「ARCHIVE_MAIL_ATTACHMENT」も、引き続き使用できます。
 
 #### 通知対象がログインユーザーだった場合、通知をスキップする
 - 設定キー : EXMENT_NOTIFY_SKIP_SELF_TARGET
 - 既定値 : true
 - 役割 : trueの場合、通知時、通知対象がログインユーザー自身だった場合、通知をスキップします。falseの場合、ログインユーザー自身にも通知を行います。
+
+#### 通知アイコンの更新間隔(秒)
+- 設定キー : EXMENT_NOTIFY_NAVBAR_INTERVAL
+- 既定値 : 60
+- 役割 : ヘッダー右上の通知アイコンで、新しい通知を確認する間隔(秒)です。30未満の値を設定した場合は、30秒になります。同じブラウザで開いている複数のタブは1回の確認を共有し、表示していないタブは確認しません。
+
+#### 保存時の通知を作成するタイミング
+- 設定キー : EXMENT_NOTIFY_MODE
+- 既定値 : (なし。下記の自動判定)
+- 役割 : データ保存時の通知を作成するタイミングです。queue(キューワーカーで実行)・after_response(レスポンスを返した後に、同じプロセスで実行)・sync(保存の完了を待って実行。v7.3より前の動作)のいずれかを設定します。未設定の場合、QUEUE_CONNECTIONがsync以外ならqueue、syncなら画面からの保存ではafter_response、コマンドではsyncになります。詳細は[こちら](/ja/additional_queue)をご確認ください。
+
+#### 送信できなかったメールの保存日数
+- 設定キー : EXMENT_MAIL_QUEUE_KEEP_DAYS
+- 既定値 : 30
+- 役割 : 「メールの再送とキュー」画面を使用している場合に、送信できなかったメールを(暗号化して)保存する日数です。保存している間は、画面から再送信できます。
+
+#### Webhookでプライベートネットワークへの送信を禁止する
+- 設定キー : EXMENT_NOTIFY_WEBHOOK_DENY_PRIVATE
+- 既定値 : false
+- 役割 : Slack・Teamsなどのwebhookは、サーバー自身とリンクローカルのアドレスには送信しません。trueにすると、プライベートネットワーク(10/8・172.16/12・192.168/16・fc00::/7)への送信も禁止します。複数の利用者で共有するサービスで使用します。
+
+#### Webhookの送信を許可するホスト
+- 設定キー : EXMENT_NOTIFY_WEBHOOK_ALLOW_HOSTS
+- 既定値 : (なし)
+- 役割 : 上記で禁止されるアドレスであっても、webhookの送信を許可するホスト名を、カンマ区切りで記入します。(例：localhost,chat.internal)
+
 
 ### ワークフロー
 
@@ -451,17 +599,24 @@ manualの場合、「検索フィルター設定」画面で追加した列の�
 #### 地震情報の取得件数
 - 設定キー : EXMENT_SAFETY_CHECK_FEED_LIMIT
 - 既定値 : 10
-- 役割 : 1回の確認(毎分)で取得する、最新の地震情報の件数です。1～100の範囲で設定します。
+- 役割 : 1回の確認で取得する、最新の地震情報の件数です。1～100の範囲で設定します。(確認の間隔は「EXMENT_SAFETY_CHECK_WATCH_INTERVAL」で設定します)
+
+#### 地震情報の確認間隔(分)
+- 設定キー : EXMENT_SAFETY_CHECK_WATCH_INTERVAL
+- 既定値 : 5
+- 役割 : 地震情報を確認する間隔(分)です。1・5・10・15のいずれかを設定します。それ以外の値は、5として扱われます。
+
 
 ### API
 
 #### API有効・無効
-> システム設定画面から変更するように変更になりました。
+> システム設定画面から変更するように変更になりました。設定キー「EXMENT_API」は、システム設定に値が保存されていない場合の初期値としてのみ使用されます。
 
 #### APIの標準取得件数
 - 設定キー : EXMENT_API_DEFAULT_DATA_COUNT
 - 既定値 ： 20
-- 役割 : APIのデータ一覧取得で、countを未使用のときのデータ取得件数です。
+- 役割 : APIのデータ一覧取得で、countを指定しない場合のデータ取得件数です。  
+※以前の設定キー「API_DEFAULT_DATA_COUNT」も、引き続き使用できます。
 
 #### APIの一覧取得件数上限
 - 設定キー : EXMENT_API_MAX_DATA_COUNT
@@ -489,6 +644,68 @@ manualの場合、「検索フィルター設定」画面で追加した列の�
 - 設定キー : EXMENT_API_APPEND_LABEL
 - 既定値 ： false
 - 役割 : trueにすることで、データ一覧取得、もしくはデータ新規作成・更新の実行時に、label列を含めることができます。
+
+
+#### APIキーの有効期限の最長日数
+- 設定キー : EXMENT_API_KEY_MAX_DAYS
+- 既定値 : 365
+- 役割 : [APIキー](/ja/api_key)の有効期限の最長日数です(365日まで)。
+
+#### SSOユーザーのAPIキーの有効期限の最長日数
+- 設定キー : EXMENT_API_KEY_MAX_DAYS_SSO
+- 既定値 : 30
+- 役割 : SSOでログインしたユーザーが作成するAPIキーの、有効期限の最長日数です。IdPでユーザーを停止しても、Exmentには伝わらないため、短くしています。
+
+#### 1ユーザーが持てるAPIキーの数
+- 設定キー : EXMENT_API_KEY_MAX_PER_USER
+- 既定値 : 10
+- 役割 : 1人のユーザーが同時に持てる、APIキーの数の上限です。
+
+#### APIキーにクライアント証明書を必須にする
+- 設定キー : ADMIN_API_KEY_REQUIRE_CLIENT_CERT
+- 既定値 : false
+- 役割 : trueにすると、クライアント証明書がない場合、すべてのAPIキーが使用できなくなります。証明書は、ADMIN_API_CLIENT_CERT_HEADERのヘッダーから受け取ります。詳細は[こちら](/ja/api_key)をご確認ください。
+
+#### クライアント証明書のヘッダー
+- 設定キー : ADMIN_API_CLIENT_CERT_HEADER
+- 既定値 : (なし)
+- 役割 : 前段のサーバー(nginx・ALBなど)が確認したクライアント証明書を受け取る、ヘッダーの名前です。値は、証明書のSHA-256のフィンガープリント、またはURLエンコードしたPEM(例：ALBのX-Amzn-Mtls-Clientcert)です。信頼するプロキシ(ADMIN_TRUST_PROXY_IPS)からのリクエストでのみ読み取ります。  
+<span class="red">※前段のサーバーでは、このヘッダーを必ず上書きしてください(証明書を確認しなかった場合は空にします)。</span>
+
+#### APIのContent-Typeを厳密に確認する
+- 設定キー : EXMENT_API_STRICT_CONTENT_TYPE
+- 既定値 : false
+- 役割 : trueにすると、APIとMCPへのPOST・PUT・PATCHで、Content-Typeがapplication/json(添付ファイルのAPIでは、multipart/form-dataも可)以外の場合、415エラーになります。
+
+#### APIのアクセス回数を処理の重さで数える
+- 設定キー : EXMENT_API_RATE_COST
+- 既定値 : false
+- 役割 : trueの場合、APIのアクセス回数の上限を、処理の重さに応じたポイントで数えます(データ一覧は1＋50件ごとに1、など)。logの場合、上限はこれまでどおりで、ポイントも数え、ポイントで上限を超えたクライアントをログに記録します。falseの場合、すべての呼び出しを1回と数えます。
+
+#### APIのアクセス回数上限の一時的な引き上げの最長時間
+- 設定キー : EXMENT_API_RATE_RAISE_MAX_HOURS
+- 既定値 : 24
+- 役割 : 「API の上限の一時的な引き上げ」画面で、システム管理者がユーザーやAPIクライアントのアクセス回数の上限を引き上げられる、最長の時間(時間)です。
+
+#### 一時的な引き上げで設定できる、1分あたりのアクセス回数の上限
+- 設定キー : EXMENT_API_MAX_RATE_LIMIT_CEILING
+- 既定値 : (なし。上限なし)
+- 役割 : 「API の上限の一時的な引き上げ」で設定できる、1分あたりのアクセス回数の上限です。SaaSなどで、引き上げの範囲を制限する場合に使用します。
+
+#### MCPで1回に返す件数
+- 設定キー : EXMENT_MCP_MAX_ROWS
+- 既定値 : 50
+- 役割 : [MCPサーバー](/ja/mcp)の1回のツールの呼び出しで返す、データの最大件数です(100件まで)。
+
+#### MCPの1分あたりの呼び出し回数
+- 設定キー : EXMENT_MCP_CALLS_PER_MINUTE
+- 既定値 : 60
+- 役割 : 1人のユーザーが、1分間にMCPサーバーを呼び出せる回数の上限です。
+
+#### MCPのデータ検索の最長時間(秒)
+- 設定キー : EXMENT_MCP_SEARCH_SECONDS
+- 既定値 : 0
+- 役割 : MCPのsearch_dataでデータを読み込む最長の時間(秒)です。この時間を超えると、それまでに読み込んだデータと、続きを読むためのnext_cursorを返します。0の場合、制限はありません(PHPの実行時間のみ)。
 
 
 ### 一覧(グリッド)
@@ -596,7 +813,7 @@ manualの場合、「検索フィルター設定」画面で追加した列の�
 #### カスタム列「複数行テキスト」「エディタ」の最大文字数
 - 設定キー : EXMENT_CHAR_LENGTH_LIMIT_COUNT
 - 既定値 : 63999
-- 役割 : システムとして設定できる、カスタム列「複数行テキスト」「エディタ」の最大文字数
+- 役割 : カスタム列「複数行テキスト」「エディタ」で入力できる最大文字数です。カスタム列「1行テキスト」の「最大文字数」に設定できる上限にもなります。
 
 #### 論理削除を利用せず、常に物理削除を行う
 - 設定キー : EXMENT_DELETE_FORCE_CUSTOM_VALUE
@@ -643,12 +860,38 @@ manualの場合、「検索フィルター設定」画面で追加した列の�
     - 2 : カスタム列の項目を表示しているコンテナにクラスが設定される
     - 3 : 上記1と2の両方にクラスが設定される
 
+#### 添付ファイルの以前の版を保持する数
+- 設定キー : EXMENT_DOCUMENT_VERSION_LIMIT
+- 既定値 : 10
+- 役割 : 添付ファイルを差し替えた場合に、元のファイルを以前の版として保持する数(添付ファイルごと)です。超えた場合は、古い版から削除します。0の場合、保持しません。
+
+#### 完全に削除したデータのアーカイブの保存日数
+- 設定キー : EXMENT_DELETED_ARCHIVE_KEEP_DAYS
+- 既定値 : 365
+- 役割 : [ごみ箱](/ja/trash)から完全に削除したデータのアーカイブを保存する日数です。0の場合、削除しません。
+
+#### 完全に削除したデータのアーカイブの保存先
+- 設定キー : EXMENT_DELETED_ARCHIVE_DISK
+- 既定値 : (なし)
+- 役割 : アーカイブにコピーする添付ファイルの保存先(ディスク)です。未設定の場合は、添付ファイルと同じ保存先です。
+
+#### 完全に削除したデータのアーカイブのフォルダー
+- 設定キー : EXMENT_DELETED_ARCHIVE_FOLDER
+- 既定値 : archives/deleted
+- 役割 : アーカイブの保存先の中の、フォルダーの名前です。
+
+#### 帳票に埋め込むフォント
+- 設定キー : EXMENT_DOCUMENT_FONT_FILE
+- 既定値 : (なし)
+- 役割 : [帳票レイアウト](/ja/document_layout)で「"font": "embedded"」を指定したレイアウトが埋め込む、TrueTypeフォントのファイルです(使用する文字のみ埋め込みます)。未設定の場合は、PDFにフォントを埋め込まず、CIDフォント(cid0jp)を使用します。
+
+
 ### 組織設定
 
 #### 組織一覧ページで階層表示を行う
 - 設定キー : EXMENT_SHOW_ORGANIZATION_TREE
 - 既定値 : false
-- 役割 : trueにすることで、組織一覧ページで、組織の階層表示が出来るようになります。
+- 役割 : trueにすることで、組織一覧ページで、組織を階層で表示できるようになります。
 
 #### 組織の階層数
 - 設定キー : EXMENT_ORGANIZATION_DEEPS
@@ -732,6 +975,16 @@ manualの場合、「検索フィルター設定」画面で追加した列の�
 - 既定値 : false
 - 役割 : trueにすることで、ダッシュボードに表示される、最新バージョン通知機能を無効にします。
 
+#### 一覧ビューのグラフで読み込む最大行数
+- 設定キー : EXMENT_CHART_LIST_MAX_ROWS
+- 既定値 : 5000
+- 役割 : 一覧ビューのグラフは、1行を1つの点として描きます。読み込む行数の上限で、超えた場合はその旨を表示します。0の場合、上限はありません。大きいテーブルのグラフは、集計ビューで作成してください。
+
+#### グラフの集計結果を保持する時間(秒)
+- 設定キー : EXMENT_DASHBOARD_CACHE_SECONDS
+- 既定値 : 0
+- 役割 : 集計ビューのグラフの集計結果を保持する時間(秒)です。0の場合、表示のたびに集計します。保持はユーザーごとで、データの保存・削除時には集計しなおします。
+
 #### ダッシュボードのグラフ表示の色を変更
 - 設定キー : EXMENT_CHART_BG_COLOR
 - 既定値 : #FF6384,#36A2EB,#FFCE56,#339900,#FF6633,#CC0099
@@ -778,10 +1031,10 @@ manualの場合、「検索フィルター設定」画面で追加した列の�
 - 既定値 : local
 - 役割 : 添付ファイル、バックアップ、テンプレート、プラグインの保存先(ローカル、FTP、SFTP、Amazon S3、Azure Blobなど)を、それぞれ変更します。保存先ごとに必要な設定値(AWS_BUCKET_EXMENTなど)を含め、詳細は[こちら](/ja/additional_file_saveplace)をご確認ください。
 
-#### 7-Zipのフォルダ(Windows)
+#### 7-Zipのフォルダー(Windows)
 - 設定キー : EXMENT_7ZIP_DIR
 - 既定値 : C:\Program Files\7-Zip
-- 役割 : Windowsのサーバーで、「メールの添付ファイル暗号化」(EXMENT_ARCHIVE_MAIL_ATTACHMENT)を使用する場合に、パスワード付きzipの作成に使用する、7-Zipのインストール先フォルダです。「7z.exe」があるフォルダを記入します。
+- 役割 : Windowsのサーバーで、「メールの添付ファイル暗号化」(EXMENT_ARCHIVE_MAIL_ATTACHMENT)を使用する場合に、パスワード付きzipの作成に使用する、7-Zipのインストール先フォルダーです。「7z.exe」があるフォルダーを記入します。
 
 #### 添付ファイルをクリックした時に、ブラウザ上で表示する拡張子の変更
 - 設定キー : EXMENT_FILE_DOWNLOAD_INLINE_EXTENSIONS
@@ -797,6 +1050,56 @@ manualの場合、「検索フィルター設定」画面で追加した列の�
 このようなストレージの場合、ファイルのダウンロード時は、ストレージの一時URLへリダイレクトされ、ブラウザがストレージから直接ファイルをダウンロードします。  
 ※有効期限はダウンロードの開始時に確認されるため、ダウンロード中に有効期限を過ぎても、ダウンロードは中断されません。ただし、通信エラーなどで中断したダウンロードを再開する場合、有効期限を過ぎていると失敗します。
 
+
+
+#### クラウドストレージのファイルをサーバー経由で送るサイズの上限
+- 設定キー : EXMENT_FILE_STREAM_MAX_BYTES
+- 既定値 : 20971520 (20MB)
+- 役割 : 添付ファイルのプレビューなど、画面のJavaScriptがクラウドストレージのファイルを読み込む場合、ストレージは画面からの読み込みを許可しない(CORS)ため、このサイズ(バイト)まではサーバーを経由して送ります。超えるファイルは、ストレージから直接送ります。0の場合、サーバーを経由しません。
+
+
+### ファイル共有
+[ファイル共有](/ja/file_server)の主な設定値(ワークスペースを作れる人、アップロードの上限、共有リンク、プレビュー、検索、操作の記録など)は、ファイル共有のページの「主な設定（.env）」をご確認ください。そのほかの設定値は、次のとおりです。
+
+| 設定キー | 既定値 | 役割 |
+|----|----|----|
+| EXMENT_FILE_SERVER_REQUEST_MAX_FILES | 100 | 受け取り用のリンク1つで受け取れるファイル数(0は上限なし) |
+| EXMENT_FILE_SERVER_REQUEST_MAX_BYTES | 1073741824 (1GB) | 受け取り用のリンク1つで受け取れる合計サイズ(バイト。0は上限なし) |
+| EXMENT_FILE_SERVER_REQUEST_MAX_FILE_SIZE | 104857600 (100MB) | 受け取り用のリンクで受け取る1ファイルの最大サイズ(バイト。0は上限なし) |
+| EXMENT_FILE_SERVER_REQUEST_DENY_EXTENSIONS | (なし) | 受け取り用のリンクで受け取らない拡張子(カンマ区切り)。未設定の場合は、Exmentの既定の一覧 |
+| EXMENT_FILE_SERVER_REQUEST_ALLOW_EXTENSIONS | (なし) | 受け取り用のリンクで受け取る拡張子(カンマ区切り)。未設定の場合は、受け取らない拡張子以外すべて |
+| EXMENT_FILE_SERVER_ZIP_MAX_BYTES | 2147483648 (2GB) | zipでダウンロードできるフォルダーの最大サイズ(バイト。0は上限なし) |
+| EXMENT_FILE_SERVER_PREVIEW_MAX_PIXELS | 20000000 | サムネイルを作成する画像の最大ピクセル数(0は上限なし) |
+| EXMENT_FILE_SERVER_PREVIEW_MAX_BYTES | 104857600 (100MB) | Imagick・LibreOfficeでプレビューを作成するファイルの最大サイズ(バイト。0は上限なし) |
+| EXMENT_FILE_SERVER_SOFFICE_TIMEOUT | 120 | LibreOfficeでPDFに変換する際のタイムアウト(秒) |
+| EXMENT_FILE_SERVER_SOFFICE_MAX_PDF_BYTES | 209715200 (200MB) | 変換サーバーから受け取るPDFの最大サイズ(バイト) |
+| EXMENT_FILE_SERVER_TEXT_MAX_CHARS | 1000000 | 検索のために、1ファイルから取り出す最大文字数 |
+| EXMENT_FILE_SERVER_TEXT_TIMEOUT | 120 | ファイルから文字を取り出す際のタイムアウト(秒) |
+| EXMENT_FILE_SERVER_OCR_LANG | jpn+eng | OCR(tesseract)で使用する言語 |
+| EXMENT_FILE_SERVER_OCR_MAX_PAGES | 10 | OCRで読み取るPDFの最大ページ数 |
+| EXMENT_FILE_SERVER_MEILI_INDEX | exment_files | Meilisearchで検索する場合の、インデックス名 |
+| EXMENT_FILE_SERVER_AUDIT_DAYS | 0 | 操作の記録を保存する日数(0はすべて保存) |
+| EXMENT_FILE_SERVER_NOTIFY_MAIL | true | フォローのお知らせを、メールでも送信するか |
+
+
+### バックアップ
+[バックアップ・リストア](/ja/backup)の設定値です。
+
+| 設定キー | 既定値 | 役割 |
+|----|----|----|
+| EXMENT_DB_DUMP_OPTIONS | (なし) | mysqldump(バックアップ)に追加するオプション(スペース区切り)。例：--skip-ssl-verify-server-cert |
+| EXMENT_DB_RESTORE_OPTIONS | (なし) | mysql(リストア)に追加するオプション(スペース区切り) |
+| EXMENT_BACKUP_EXCLUDE_DATA_TABLES | (なし) | データをバックアップしないテーブル(カンマ区切り。テーブルの定義はバックアップします)。郵便番号(postal_codes)は常に対象外 |
+| EXMENT_BACKUP_USE_QUEUE | true | キューワーカーが動いている場合に、画面からのバックアップをキューで実行するか(リストアは常に、要求した処理の中で実行) |
+| EXMENT_BACKUP_JOB_TIMEOUT | 21600 | キューで実行するバックアップの最長時間(秒) |
+| EXMENT_BACKUP_STALE_MINUTES | 30 | 進行状況がこの時間(分)更新されない実行は、止まったものとみなし、別の実行を開始できる |
+| EXMENT_BACKUP_KEEP_RUNS | 100 | 履歴に残す実行の数(ログを含む) |
+| EXMENT_BACKUP_LOG_MAX_BYTES | 1048576 | 1回の実行のログの最大サイズ(バイト)。超えた後は、警告とエラーのみ記録 |
+| EXMENT_BACKUP_NOTIFY | true | 結果をシステム管理者に知らせるか(通知アイコンとメール) |
+| EXMENT_BACKUP_KEEP_SAFETY | 3 | リストアの前に自動で作成するバックアップを、保持する数 |
+| EXMENT_BACKUP_SKIP_UNCHANGED | true | リストアで、サイズとハッシュが同じファイルは書き込みなおさない |
+| EXMENT_BACKUP_LOW_FREE_BYTES | 1073741824 (1GB) | バックアップ先の空き容量がこれ(または最大のバックアップ2つ分)を下回ると、少ないと表示 |
+| EXMENT_BACKUP_VERIFY | true | リストアの前に、バックアップを検証するか(sha256の確認と、すべての項目の読み込み) |
 
 
 ### 公開フォーム(Google reCAPTCHA)
@@ -870,6 +1173,17 @@ manualの場合、「検索フィルター設定」画面で追加した列の�
 
 
 
+#### 決まった時間の処理の履歴の件数
+- 設定キー : EXMENT_SCHEDULED_JOBS_KEEP_RUNS
+- 既定値 : 20
+- 役割 : [決まった時間の処理](/ja/scheduled_jobs)画面で、処理ごとに保存する、直近の実行の件数です。
+
+#### 決まった時間の処理の失敗を知らせる回数
+- 設定キー : EXMENT_SCHEDULED_JOBS_ALERT_FAILURES
+- 既定値 : 3
+- 役割 : 処理がこの回数続けて失敗した場合、赤で表示し、システム管理者に1回知らせます(通知アイコンとメール)。
+
+
 ### デバッグ・開発者向け
 
 #### エキスパートモード
@@ -896,6 +1210,11 @@ manualの場合、「検索フィルター設定」画面で追加した列の�
 - 役割 : ExmentでSQLを実行時で、「EXMENT_DEBUG_MODE_SQL」がtrueのときに、trueにすることで、SQL文と同時に、呼び出し元の関数一覧をログ出力することができます。※開発用です。
 
 
+#### デバッグモード(SQLログ出力 - 関数1つ表示)
+- 設定キー : EXMENT_DEBUG_MODE_SQLFUNCTION1
+- 既定値 : false
+- 役割 : 「EXMENT_DEBUG_MODE_SQL」がtrueのときに、trueにすることで、SQL文と同時に、呼び出し元の関数を1つだけログに出力します。※開発用です。
+
 #### デバッグモード(スケジューリングログ出力)
 - 設定キー : EXMENT_DEBUG_MODE_SCHEDULE
 - 既定値 ： false
@@ -904,21 +1223,21 @@ manualの場合、「検索フィルター設定」画面で追加した列の�
 ### 二次元バーコード
 #### ボタン表示名（日本語）
 - 設定キー : EXMENT_TEXT_QR_BUTTON_JA
-- 既定値 : (なし)
-- 役割 : 二次元バーコード新規作成、二次元バーコードダウンロードの「二次元バーコード」の日本語表示名を設定します。特に指定がない場合は「二次元バーコード」とします。
+- 既定値 : 二次元バーコード
+- 役割 : 二次元バーコード新規作成、二次元バーコードダウンロードの「二次元バーコード」の日本語表示名を設定します。
 
 #### ボタン表示名（英語）
 - 設定キー : EXMENT_TEXT_QR_BUTTON_EN
-- 既定値 : (なし)
-- 役割 : 二次元バーコード新規作成、二次元バーコードダウンロードの「二次元バーコード」の英語表示名を設定します。特に指定がない場合は「2D barcode」とします。
+- 既定値 : 2D barcode
+- 役割 : 二次元バーコード新規作成、二次元バーコードダウンロードの「二次元バーコード」の英語表示名を設定します。
 
 ### 二次元／JANバーコード
 #### ボタン表示名（日本語）
 - 設定キー : EXMENT_TEXT_SCAN_BUTTON_JA
-- 既定値 : (なし)
-- 役割 : 二次元／JANバーコード読込ボタンの「二次元／JANバーコード」の日本語表示名を設定します。特に指定がない場合は「二次元／JANバーコード」とします。
+- 既定値 : 二次元／JANバーコード
+- 役割 : 二次元／JANバーコード読込ボタンの「二次元／JANバーコード」の日本語表示名を設定します。
 
 #### ボタン表示名（英語）
 - 設定キー : EXMENT_TEXT_SCAN_BUTTON_EN
-- 既定値 : (なし)
-- 役割 : 二次元／JANバーコード読込ボタンの「二次元／JANバーコード」の英語表示名を設定します。特に指定がない場合は「2D barcode／JANcode」とします。
+- 既定値 : 2D barcode／JANcode
+- 役割 : 二次元／JANバーコード読込ボタンの「二次元／JANバーコード」の英語表示名を設定します。
