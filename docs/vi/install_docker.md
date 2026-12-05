@@ -15,10 +15,10 @@ Docker image được tạo dựa trên [repository docker của oreno4649](http
 
 ## Môi trường
 Các bước ở trang này được dựng với môi trường sau.  
-- nginx bản mới nhất
-- PHP 8.2.XX
-- Debian
-- MySQL 8.4.XX
+- nginx 1.30
+- PHP 8.3 (mặc định; để dùng PHP 8.4, đặt `EXMENT_DOCKER_PHP_VERSION=8.4` trong `.env`)
+- Debian 13 (trixie)
+- MySQL 8.4 / MariaDB 10.11 / SQL Server 2022
 
 ## Lưu ý
 

@@ -136,7 +136,7 @@ Lệnh này chạy theo thứ tự sau. Nếu giữa chừng có lỗi, lệnh s
 1. Kiểm tra rằng kết nối được với Meilisearch, master key đúng, và phiên bản là v1.10 trở lên
 1. Thiết lập ".env": nếu "QUEUE_CONNECTION" là sync thì đổi thành database, và thêm "MEILISEARCH_REINDEX_QUEUE=meili-reindex"
 1. Tạo các bảng của queue (jobs, failed_jobs) nếu chưa có, và chạy "php artisan migrate"
-1. Lưu thiết lập hệ thống: host, master key, tên chỉ mục, đồng bộ theo thời gian thực (YES), sửa chữa chỉ mục định kỳ (YES), thời điểm sửa chữa
+1. Lưu các mục của màn hình "Cài đặt tìm kiếm toàn văn": host, master key, tên chỉ mục, đồng bộ theo thời gian thực (YES), sửa chữa chỉ mục định kỳ (YES), thời điểm sửa chữa
 1. Tạo chỉ mục. Khi xong, đặt tìm kiếm toàn cục thành YES
 1. Kiểm tra trạng thái kết nối ("php artisan exment:meili-health --failed") và ra chỉ thị khởi động lại các queue worker đang chạy ("php artisan queue:restart")
 
@@ -150,7 +150,7 @@ Lệnh này chạy theo thứ tự sau. Nếu giữa chừng có lỗi, lệnh s
 |--skip-env|Không thay đổi ".env". Hãy tự ghi nội dung được hiển thị.|
 |--skip-index|Chỉ lưu thiết lập, không tạo chỉ mục. Tìm kiếm toàn cục vẫn là NO.|
 
-> Master key được tìm theo thứ tự: "--key-file", biến môi trường "MEILI_MASTER_KEY", "--key", giá trị đã lưu trong thiết lập hệ thống. Nếu không có ở đâu thì lệnh sẽ yêu cầu nhập.
+> Master key được tìm theo thứ tự: "--key-file", biến môi trường "MEILI_MASTER_KEY", "--key", giá trị thiết lập đã lưu. Nếu không có ở đâu thì lệnh sẽ yêu cầu nhập.
 > Lệnh này không đăng ký queue worker và scheduler. Hãy làm phần "[3. Đăng ký queue worker](#_3-Đăng-ký-queue-worker)" và "[4. Thiết lập scheduler](#_4-thiết-lập-scheduler)" của cách cài bằng tay.
 
 ### Với AWS và máy chủ thuê
@@ -216,7 +216,7 @@ sudo chmod 600 /etc/meilisearch.conf
 "openssl rand -hex 16" tạo ra chuỗi 32 ký tự nên đáp ứng điều kiện này.
 
 - Chạy lệnh sau để xem master key đã được tạo.  
-**Key này sẽ được nhập vào "Cài đặt hệ thống" của Exment ở bước sau, vì vậy nhất định hãy ghi lại.**
+**Key này sẽ được nhập vào màn hình "Cài đặt tìm kiếm toàn văn" của Exment ở bước sau, vì vậy nhất định hãy ghi lại.**
 
 ```
 sudo grep MASTER_KEY /etc/meilisearch.conf
@@ -285,7 +285,7 @@ C:\meilisearch\meilisearch.exe --version
 ```
 
 - Chạy các lệnh sau để tạo master key 32 ký tự.  
-**Key này sẽ được nhập vào "Cài đặt hệ thống" của Exment ở bước sau, vì vậy nhất định hãy ghi lại.**
+**Key này sẽ được nhập vào màn hình "Cài đặt tìm kiếm toàn văn" của Exment ở bước sau, vì vậy nhất định hãy ghi lại.**
 
 ```
 $key = -join (1..32 | ForEach-Object { '0123456789abcdef'[(Get-Random -Maximum 16)] })
@@ -339,7 +339,7 @@ composer require meilisearch/meilisearch-php
 
 ### Thiết lập .env
 - Mở tệp ".env" trong thư mục của Exment và ghi các thiết lập sau.  
-Thông tin kết nối đến máy chủ Meilisearch và các thiết lập chính không đặt ở ".env" mà được đặt từ màn hình thiết lập hệ thống ở bước sau.
+Thông tin kết nối đến máy chủ Meilisearch và các thiết lập chính không đặt ở ".env" mà được đặt từ màn hình "Cài đặt tìm kiếm toàn văn" ở bước sau.
 
 ```
 #Queue driver. Nếu vẫn để giá trị ban đầu là sync (xử lý đồng bộ) thì xử lý của màn hình sẽ bị chặn
@@ -377,8 +377,9 @@ php artisan config:clear
 ```
 
 ### Cài đặt hệ thống
-- Đăng nhập Exment bằng quản trị viên hệ thống, mở menu "Cài đặt quản trị > Cài đặt hệ thống" và chuyển sang "Cài đặt chi tiết".
-- Ở "Cài đặt Meilisearch (tìm kiếm toàn văn)", thiết lập các mục sau rồi lưu.  
+- Đăng nhập Exment bằng quản trị viên hệ thống và mở menu "Cài đặt: Hệ thống > Cài đặt tìm kiếm toàn văn".  
+※Ở Exment v7.2 trở về trước, hãy mở menu "Cài đặt quản trị > Cài đặt hệ thống", chuyển sang "Cài đặt chi tiết" và thiết lập ở "Cài đặt Meilisearch (tìm kiếm toàn văn)" được hiển thị ở đó.
+- Ở màn hình "Cài đặt Meilisearch (tìm kiếm toàn văn)", thiết lập các mục sau rồi lưu.  
 ![Cài đặt Meilisearch (tìm kiếm toàn văn) trong cài đặt hệ thống](../img/meilisearch/meilisearch_system1.png)  
 
 |Mục|Giá trị cần đặt|
@@ -498,7 +499,7 @@ schtasks /create /tn "ExmentScheduler" /sc minute /mo 1 /ru SYSTEM /f /tr "C:\ph
 
 
 ## Thiết lập các mục của màn hình bằng .env
-Các mục của "Cài đặt Meilisearch (tìm kiếm toàn văn)" cũng có thể được thiết lập bằng ".env" thay cho màn hình thiết lập hệ thống, ví dụ khi phân phối thiết lập tự động. Các khóa thiết lập như sau.
+Các mục của "Cài đặt Meilisearch (tìm kiếm toàn văn)" cũng có thể được thiết lập bằng ".env" thay cho màn hình, ví dụ khi phân phối thiết lập tự động. Các khóa thiết lập như sau.
 
 |Mục|Khóa thiết lập trong ".env"|
 |---|---|
@@ -512,7 +513,7 @@ Các mục của "Cài đặt Meilisearch (tìm kiếm toàn văn)" cũng có th
 |Thời điểm sửa chữa (HH:MM)|MEILISEARCH_REPAIR_AT|
 |Cột dùng cho bộ lọc tìm kiếm|MEILISEARCH_FILTER_MODE ("Tự động + Tùy chỉnh" là override, "Chỉ tùy chỉnh" là manual)|
 
-<span class="red">※Mỗi lần lưu, màn hình "Cài đặt chi tiết" của cài đặt hệ thống ghi tất cả các mục trên vào cơ sở dữ liệu, kể cả những mục không thay đổi. Từ đó trở đi, với các mục này, giá trị đã lưu ở màn hình được ưu tiên và giá trị trong ".env" bị bỏ qua.</span>  
+<span class="red">※Mỗi lần lưu, màn hình "Cài đặt Meilisearch (tìm kiếm toàn văn)" ghi tất cả các mục trên vào cơ sở dữ liệu, kể cả những mục không thay đổi. Từ đó trở đi, với các mục này, giá trị đã lưu ở màn hình được ưu tiên và giá trị trong ".env" bị bỏ qua.</span>  
 Khi quản lý các mục này bằng ".env", hãy lưu ý các điểm sau.
 
 - "Bật tìm kiếm toàn cục bằng Meilisearch", "Đồng bộ chỉ mục theo thời gian thực", "Sửa chữa chỉ mục định kỳ" và "Cột dùng cho bộ lọc tìm kiếm" không thể lưu ở trạng thái trống. Chỉ cần lưu màn hình một lần, 4 mục này sẽ luôn dùng giá trị của màn hình, vì vậy hãy thay đổi ở màn hình.
@@ -545,11 +546,11 @@ Các màn hình liên quan đến Meilisearch như sau.
 
 |Màn hình|URL|Nội dung|
 |---|---|---|
-|Cài đặt hệ thống|/system|Thiết lập địa chỉ kết nối, master key và các cờ ở "Cài đặt Meilisearch (tìm kiếm toàn văn)" trong "Cài đặt chi tiết".|
+|Cài đặt tìm kiếm toàn văn|/meili_setting|Thiết lập địa chỉ kết nối, master key và các cờ ở màn hình "Cài đặt Meilisearch (tìm kiếm toàn văn)". (Ở Exment v7.2 trở về trước, thiết lập ở "Cài đặt chi tiết" của /system.)|
 |Cài đặt bộ lọc tìm kiếm|/meili-filter|Thiết lập các điều kiện thu hẹp hiển thị ở sidebar của màn hình kết quả tìm kiếm.|
 |Cài đặt từ điển tìm kiếm|/meili-dictionary|Thiết lập từ đồng nghĩa (synonym) và từ dừng (stop word).|
 
-※"Cài đặt bộ lọc tìm kiếm" và "Cài đặt từ điển tìm kiếm" ban đầu không hiển thị trong menu. Hãy truy cập trực tiếp bằng URL ở trên, hoặc thêm làm menu hệ thống ở [thiết lập menu](/vi/menu). Hai mục này chỉ hiển thị trong các lựa chọn của thiết lập menu khi "MEILISEARCH_GLOBAL_SEARCH" là true.
+※"Cài đặt tìm kiếm toàn văn" được hiển thị trong menu "Cài đặt: Hệ thống" ("Cài đặt quản trị" ở các trang đã cài bằng phiên bản cũ hơn). "Cài đặt bộ lọc tìm kiếm" và "Cài đặt từ điển tìm kiếm" ban đầu không hiển thị trong menu. Hãy truy cập trực tiếp bằng URL ở trên, hoặc thêm làm menu hệ thống ở [thiết lập menu](/vi/menu). Hai mục này chỉ hiển thị trong các lựa chọn của thiết lập menu khi "MEILISEARCH_GLOBAL_SEARCH" là true.
 
 - Ở "Cài đặt bộ lọc tìm kiếm", chọn bảng và cột, rồi thiết lập loại bộ lọc (khớp chính xác, khoảng), thêm/loại trừ, bí danh, v.v.  
 ![Cài đặt bộ lọc tìm kiếm](../img/meilisearch/meilisearch_filter1.png)  
@@ -655,7 +656,7 @@ php artisan exment:meili-settings --show
 
 ## Khi cập nhật hệ thống và khi đổi thiết lập
 Queue worker là process chạy trong thời gian dài, nên nếu không khởi động lại thì thay đổi của mã nguồn và thiết lập không được phản ánh.  
-Khi đã cập nhật Exment, hoặc khi đã đổi thiết lập của Meilisearch (các giá trị thiết lập bắt đầu bằng "MEILISEARCH_" trong ".env", hoặc "Cài đặt Meilisearch (tìm kiếm toàn văn)" trong "Cài đặt hệ thống (cài đặt chi tiết)"), hãy chạy lệnh sau để khởi động lại queue worker.
+Khi đã cập nhật Exment, hoặc khi đã đổi thiết lập của Meilisearch (các giá trị thiết lập bắt đầu bằng "MEILISEARCH_" trong ".env", hoặc các mục của màn hình "Cài đặt Meilisearch (tìm kiếm toàn văn)"), hãy chạy lệnh sau để khởi động lại queue worker.
 
 - Với Linux
 
@@ -673,7 +674,7 @@ C:\nssm\nssm.exe restart ExmentMeiliWorker
 ## Khi không hoạt động tốt
 |Hiện tượng|Nguyên nhân có thể|
 |---|---|
-|Sửa ".env" mà không được phản ánh|Giá trị đã lưu ở "Cài đặt quản trị > Cài đặt hệ thống (cài đặt chi tiết)" đang được ưu tiên. Hãy kiểm tra thiết lập trên màn hình.|
+|Sửa ".env" mà không được phản ánh|Giá trị đã lưu ở "Cài đặt: Hệ thống > Cài đặt tìm kiếm toàn văn" đang được ưu tiên. Hãy kiểm tra thiết lập trên màn hình.|
 |Queue worker không khởi động|Các bảng dùng cho queue (jobs, failed_jobs) chưa được tạo. Hãy xem phần "Tạo bảng" của "2. Thiết lập Exment" và tạo bảng.|
 |Cập nhật dữ liệu mà kết quả tìm kiếm không đổi|"MEILISEARCH_REALTIME_SYNC" là false, hoặc queue worker đang dừng. Hãy kiểm tra trạng thái dịch vụ, và kiểm tra các job thất bại bằng "php artisan exment:meili-health --failed".|
 |Đổi thiết lập cột mà kết quả tìm kiếm không đổi|Xử lý tạo lại chỉ mục chưa hoàn tất. Hãy kiểm tra xem log có ghi "gave up after 3 attempts" không, rồi chạy "php artisan exment:meili-index".|
@@ -683,7 +684,7 @@ C:\nssm\nssm.exe restart ExmentMeiliWorker
 |Sau khi nhập hoặc xóa hàng loạt, dữ liệu có khác biệt, hoặc bảng đã đổi "Cho phép tìm kiếm" thành NO vẫn hiện trong kết quả tìm kiếm|Document trong chỉ mục bị thiếu hoặc còn sót. Hãy chạy "php artisan exment:meili-reconcile" mà không chỉ định "--table".|
 |Tự động sửa không được chạy|Chưa thiết lập scheduler, hoặc "MEILISEARCH_REPAIR_ENABLED" là false.|
 |Dịch vụ Meilisearch lặp lại việc khởi động rồi dừng (Linux)|Tệp thiết lập của dịch vụ không có dòng "WorkingDirectory=/var/lib/meilisearch".|
-|Kết quả chạy lệnh hoặc log ghi "Meilisearch index '(tên chỉ mục)' belongs to another Exment installation"|Chỉ mục đang được thiết lập đang được một Exment khác dùng với tư cách chủ sở hữu. Xảy ra khi một Exment khác dùng cùng tên chỉ mục trên cùng máy chủ Meilisearch, hoặc khi đã đổi "APP_KEY" trong ".env". Ở trạng thái này, các lệnh "exment:meili-index" và "exment:meili-reconcile" báo lỗi, và nội dung cập nhật dữ liệu cũng không được phản ánh vào chỉ mục. Ngoài ra, việc tìm kiếm được thực hiện bằng cơ sở dữ liệu.<br />Hãy đổi "Tên chỉ mục" trong "Cài đặt hệ thống (cài đặt chi tiết)" thành tên không trùng với Exment khác rồi lưu, sau đó chạy "php artisan exment:meili-index" và khởi động lại queue worker. Nếu nguyên nhân là do đã đổi "APP_KEY" thì đưa "APP_KEY" về giá trị cũ cũng giải quyết được.|
+|Kết quả chạy lệnh hoặc log ghi "Meilisearch index '(tên chỉ mục)' belongs to another Exment installation"|Chỉ mục đang được thiết lập đang được một Exment khác dùng với tư cách chủ sở hữu. Xảy ra khi một Exment khác dùng cùng tên chỉ mục trên cùng máy chủ Meilisearch, hoặc khi đã đổi "APP_KEY" trong ".env". Ở trạng thái này, các lệnh "exment:meili-index" và "exment:meili-reconcile" báo lỗi, và nội dung cập nhật dữ liệu cũng không được phản ánh vào chỉ mục. Ngoài ra, việc tìm kiếm được thực hiện bằng cơ sở dữ liệu.<br />Hãy đổi "Tên chỉ mục" ở màn hình "Cài đặt tìm kiếm toàn văn" thành tên không trùng với Exment khác rồi lưu, sau đó chạy "php artisan exment:meili-index" và khởi động lại queue worker. Nếu nguyên nhân là do đã đổi "APP_KEY" thì đưa "APP_KEY" về giá trị cũ cũng giải quyết được.|
 
 - Với Linux, có thể xem nội dung lỗi của Meilisearch bằng lệnh sau.
 

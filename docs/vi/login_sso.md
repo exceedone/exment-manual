@@ -129,7 +129,7 @@ Khi đó, hãy sửa như sau.
 
 
 - Với thiết lập lúc đầu, dù đóng trình duyệt khi đang đăng nhập, trạng thái đăng nhập vẫn tiếp tục cho đến khi qua một khoảng thời gian nhất định (120 phút).  
-Từ v3.6.0 trở đi, bạn đặt được để tự động đăng xuất khi đóng trình duyệt. Hãy mở tệp ".env" rồi thêm như sau.  
+Bạn đặt được để tự động đăng xuất khi đóng trình duyệt. Hãy mở tệp ".env" rồi thêm như sau.  
 ※Cách sửa tệp thiết lập vui lòng xem [Danh sách giá trị thiết lập](/vi/config).
 
 ~~~
