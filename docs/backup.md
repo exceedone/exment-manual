@@ -203,6 +203,11 @@ php artisan exment:update
 - From v4.1.0, Exment is in maintenance mode while a restore is running.  
 When the restore ends, maintenance mode is released automatically. If maintenance mode is not released for some reason, release it with the steps of [Canceling maintenance mode](/troubleshooting?id=canceling-maintenance-mode).
 
+- From v7.3.3, when a restore from the screen ran to the end but some steps had errors, the message of that run (e.g. the tables of Exment are not complete and `php artisan exment:update` needs to be run) or "The restore went to the end, but some steps failed. See the record (log) of the run." is shown, and the page of that run opens. Follow what is shown.
+- The migrations a restore ran are written to the log of that run (v7.3.3 and later).
+
+![The page of a restore that ended with errors](img/backup/restore_ended_with_errors.png)
+
 
 ### Select from backup list
 The way to restore the data by selecting the file to restore from the list of backups taken in the past.
@@ -318,6 +323,29 @@ Note: the setting steps have moved to [Changing the file save place](/additional
 - On some servers, the backup destination cannot be changed.  
 Especially on rental servers, **FTP and so on may be restricted by the settings of the provider**. Please understand this beforehand.
 
+### When "The view … cannot be read" is shown before a backup
+※A message of v7.3.3 and later.
+
+![The warning of a view (the record of the run)](img/backup/view_unreadable.png)
+
+On MySQL and MariaDB, a view of the database keeps the user who made it (DEFINER). On a site moved to another server or another database user, that user may not exist, and the view cannot be read. From v7.3.3, the views are checked before a backup, and a warning is shown for a view that cannot be read. The backup goes on without the views (since v7.2.9, a backup does not include the views).
+
+- **A view of Exment** (`view_workflow_start`, `view_workflow_value_unions`): the workflow screens may not open. Run the following command on the server to make the views again as the current database user.
+
+~~~
+php artisan exment:update
+~~~
+
+- **Another view**: if you do not need it, delete it from the database.
+
+From v7.3.3, the views of Exment are made with `SQL SECURITY INVOKER` (run with the rights of the user who reads them), so they can be read even when the user who made them does not exist. Existing views are made again when `php artisan exment:update` is run or when a backup is restored.
+
+### When "The table of the runs is missing" is shown
+If the backup screen shows "The table of the runs is missing", the structure of the database does not match the current version. Run `php artisan exment:update` on the server (from v7.3.3, the screen shows this command too).  
+After `php artisan exment:update` following a restore of a backup of v6, the runs before are still shown in "Run history", and their pages open (v7.3.3 and later).
+
+![When the table of the runs is missing](img/backup/no_runs_table.png)
+
 ## Common problems
 | Problem | Where to look |
 | --- | --- |
@@ -326,6 +354,8 @@ Especially on rental servers, **FTP and so on may be restricted by the settings 
 | The backup screen shows an error | [Troubleshooting](/troubleshooting) (mysqldump and the other tools the server needs) |
 | A large backup cannot be uploaded | "[When uploading is not possible due to large capacity](#when-uploading-is-not-possible-due-to-large-capacity)" |
 | The site stays in maintenance after a restore | [Release maintenance mode](/troubleshooting?id=canceling-maintenance-mode) |
+| "The view … cannot be read" is shown before a backup | "[When "The view … cannot be read" is shown before a backup](#when-the-view-cannot-be-read-is-shown-before-a-backup)" above |
+| "The table of the runs is missing" is shown | "[When "The table of the runs is missing" is shown](#when-the-table-of-the-runs-is-missing-is-shown)" above |
 | You use SQL Server | The screen backup does not work. See [Backup and restore (SQL Server)](/backup_sqlserver) |
 | You want a copy elsewhere in case the server breaks | Download the backups, or change the [file save place](/additional_file_saveplace) |
 

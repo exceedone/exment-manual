@@ -22,6 +22,7 @@
   * [Scheduled jobs](/scheduled_jobs)
   * [Log Management](/log_management)
   * [Maintenance mode](/maintenance)
+  * [Site design (Appearance and themes)](/site_theme)
   * [(For advanced users) Redundancy](/redundant)
   * [Mailsend_setting](/mailsend_setting)
 
