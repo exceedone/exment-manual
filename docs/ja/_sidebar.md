@@ -22,6 +22,8 @@
   * [決まった時間の処理](/ja/scheduled_jobs)
   * [業務の自動化](/ja/automation)
   * [テーマの設定できる値](/ja/theme_settings)
+  * [契約の期限と集計](/ja/contract_app)
+  * [営業の見通し](/ja/sales_app)
   * [ログの管理](/ja/log_management)
   * [権限の見直し（棚卸し）](/ja/access_review)
   * [国別のアクセス制限](/ja/country_filter)
