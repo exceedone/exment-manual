@@ -63,7 +63,7 @@ php artisan queue:listen
 Supervisor の例（`/etc/supervisor/conf.d/exment-queue.conf`）：
 ```
 [program:exment-queue]
-command=/usr/bin/php8.3 artisan queue:work --sleep=3 --tries=3 --timeout=120 --memory=192 --max-time=3600
+command=/usr/bin/php8.3 artisan queue:work --queue=default,meili-reindex --sleep=3 --tries=3 --timeout=120 --memory=192 --max-time=3600
 directory=/(Exmentのルートディレクトリ)
 user=www-data
 autostart=true
@@ -81,7 +81,7 @@ After=network.target
 [Service]
 User=www-data
 WorkingDirectory=/(Exmentのルートディレクトリ)
-ExecStart=/usr/bin/php8.3 artisan queue:work --sleep=3 --tries=3 --timeout=120 --memory=192 --max-time=3600
+ExecStart=/usr/bin/php8.3 artisan queue:work --queue=default,meili-reindex --sleep=3 --tries=3 --timeout=120 --memory=192 --max-time=3600
 Restart=always
 RestartSec=5
 Nice=10
@@ -102,8 +102,10 @@ WantedBy=multi-user.target
 レンタルサーバーなどで、ワーカーを動かし続けられないときは、cron で毎分、たまったジョブを片付けます（`--stop-when-empty` でジョブがなくなったら終わり、`--max-time=50` で次の cron までに終わります）。php は、Web と同じ版をフルパスで書いてください。
 
 ```
-* * * * * cd /(Exmentのルートディレクトリ) && nice -n 15 /usr/bin/php8.3 artisan queue:work --stop-when-empty --max-time=50 >> /dev/null 2>&1
+* * * * * cd /(Exmentのルートディレクトリ) && nice -n 15 /usr/bin/php8.3 artisan queue:work --queue=default,meili-reindex --stop-when-empty --max-time=50 >> /dev/null 2>&1
 ```
+
+> `--queue=default,meili-reindex` の「meili-reindex」は、全文検索（Meilisearch）のインデックスを作り直すときのキューです（`php artisan exment:meili-setup` が `.env` の `MEILISEARCH_REINDEX_QUEUE` に設定します）。書かないと、このキューの仕事がいつまでも動かず、エラーも出ません。Meilisearch を使わないときも、そのままで問題ありません。`.env` でキューの名前を変えたときは、その名前にしてください。
 
 それもできないときは、`QUEUE_CONNECTION=sync`（インストールしたときの値）のままにしてください。
 
