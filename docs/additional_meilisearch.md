@@ -105,7 +105,8 @@ The script does the following.
 1. Registers the queue worker as the service "ExmentMeiliWorker"
 1. Registers the task "ExmentScheduler" (php artisan schedule:run every minute) in the Task Scheduler
 
-> For NSSM, give its path with "-Nssm", or put it in PATH or at "C:\nssm\nssm.exe". If neither is there and winget is, the script installs it.
+> The script of Exment v7.3.4 and later installs nothing else: Meilisearch and the queue worker are tasks of the Task Scheduler, run as SYSTEM when Windows starts and started again within a minute when they stop. Services that an older script made with NSSM are stopped and removed, and the tasks take their place (the master key is kept; it is now in "C:\meilisearch\config.toml").
+> The script of v7.3.3 and earlier uses NSSM: give its path with "-Nssm", or put it in PATH or at "C:\nssm\nssm.exe". Windows Server 2019 and 2022 have no winget: get it from the [NSSM website](https://nssm.cc/download) by hand (the site is sometimes hard to reach).
 > Other options: "-ExmentDir" (the folder of Exment), "-Version" (the Meilisearch version), "-InstallDir" (the folder of Meilisearch), "-Index" (the index name), "-NoScheduler" (does not register the task), "-NoDefenderExclusion" (does not change Windows Defender)
 
 ### For Docker
@@ -123,6 +124,10 @@ EXMENT_DOCKER_MEILISEARCH_MASTER_KEY=(master key)
 docker compose -f docker-compose.yml -f docker-compose.mysql.yml -f docker-compose.meilisearch.yml up -d
 docker compose -f docker-compose.yml -f docker-compose.mysql.yml -f docker-compose.meilisearch.yml exec -u www-data php php artisan exment:meili-setup
 ```
+
+- With the latest docker-exment and the key in ".env", `make mysql-up` also uses "docker-compose.meilisearch.yml", and `make meili-setup` waits for MySQL before it sets up Exment. Start and stop every day with `make mysql-up` and `make down` as before (Meilisearch starts and stops with them).
+- Without make, **always give the three files**: starting with only "docker-compose.yml" and "docker-compose.mysql.yml" makes the php container again without the network of Meilisearch, and it cannot reach Meilisearch.
+- Right after the start, MySQL may not be up yet ("Connection refused"). Exment v7.3.4 and later wait up to 60 seconds (`--wait-db`); with an earlier version, wait about 30 seconds first.
 
 ### Setting up only Exment
 When Meilisearch already runs (for example on another server), run the following in the folder of Exment. It does all of "[2. Exment settings](#_2-exment-settings)" of Installing by hand.
@@ -155,7 +160,8 @@ The command does the following, in order. If a step fails, it shows the error an
 
 ### For AWS and rental servers
 - **AWS (EC2), Azure virtual machines and others**: use the scripts above, as for any Linux or Windows server. Do not open port 7700 to the outside in the security group or elsewhere.
-- **Rental servers (Xserver and others)**: programs that keep running are not allowed, so Meilisearch cannot run on the rental server. Put Meilisearch on another server that can keep it running (such as AWS EC2), reachable only from the server of Exment. Then run "php artisan exment:meili-setup --host=(where Meilisearch is)" in the folder of Exment. The queue worker cannot keep running either, so run it from cron every minute. For details, see [Delayed execution of notifications](/additional_queue).
+- **Rental servers (Xserver and others)**: programs that keep running are not allowed, so Meilisearch cannot run on the rental server. Put Meilisearch on another server that can keep it running (such as AWS EC2), reachable only from the server of Exment. Then run "php artisan exment:meili-setup --host=(where Meilisearch is)" in the folder of Exment. The queue worker cannot keep running either, so run it from cron every minute. For details, see [Delayed execution of notifications](/additional_queue). Always add `--queue=default,meili-reindex` to the cron line (without it, the rebuild of the index never runs).
+  - <span class="red">With Meilisearch on another server, the master key goes over the Internet.</span> Over http it can be read: put a reverse proxy (nginx and others) in front of Meilisearch for **https**, and allow only the IP address of the Exment server. Keep that Meilisearch for this Exment only, with a master key not used for other sites or other purposes.
 
 
 ## Installing by hand
