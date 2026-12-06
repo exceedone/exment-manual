@@ -28,6 +28,7 @@
   * [人事の見通し](/ja/hr_app)
   * [経費の見通し](/ja/expense_app)
   * [総務パックと総務の見通し](/ja/general_app)
+  * [設計書の書き出し](/ja/site_spec)
   * [ログの管理](/ja/log_management)
   * [権限の見直し（棚卸し）](/ja/access_review)
   * [国別のアクセス制限](/ja/country_filter)
