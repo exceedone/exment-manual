@@ -21,6 +21,10 @@
 - **Fixes**
     - Backup runs: when the server could not read the log file of a run, the page of the run showed an error. It now says that the log file cannot be read ([#2535](https://github.com/exceedone/exment/pull/2535))
     - A label in the layout settings of 2D barcodes
+<!-- only when an rc2 is made (exment #2573, a candidate). Remove the 3 lines below when rc1 is released as it is -->
+    - Restore: with a backup whose table definitions have Japanese, a column or a line of the log of a restore on the command line could be cut inside a character ([#2563](https://github.com/exceedone/exment/pull/2563))
+    - A site installed for development (a branch) was told of a version that `composer update` cannot reach ([#2560](https://github.com/exceedone/exment/pull/2560))
+    - The script that installs Meilisearch checks the download against its sha256. On a server with SELinux on (RHEL, Rocky and so on), Meilisearch could fail to start ([#2556](https://github.com/exceedone/exment/pull/2556), [#2572](https://github.com/exceedone/exment/pull/2572))
 - **Official plugins**: the name of the Corporate theme in the language of the screen. The cache of ExmentPM prepared for 7.4 (no change on 7.3.x)
 - **New settings**: `EXMENT_SITE_THEME` (the theme decided by the server), `EXMENT_AI_ENABLE` (false hides the AI features in Feature management), `EXMENT_API_MAX_RATE_LIMIT_SETTING` (false hides the API rate limit on the system settings) ([Configuration](/config))
 - PhpSpreadsheet 1.30.9 or later is required (1.29.x is blocked by security advisories in composer)
