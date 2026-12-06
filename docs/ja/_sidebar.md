@@ -21,6 +21,8 @@
     * [暗号化の鍵の置き場所](/ja/data_key_provider)
   * [決まった時間の処理](/ja/scheduled_jobs)
   * [ログの管理](/ja/log_management)
+  * [権限の見直し（棚卸し）](/ja/access_review)
+  * [国別のアクセス制限](/ja/country_filter)
   * [メンテナンスモード](/ja/maintenance)
   * [(上級者向け)冗長化](/ja/redundant)
   * [メール送信設定](/ja/mailsend_setting)
