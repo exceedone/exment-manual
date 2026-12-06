@@ -374,6 +374,17 @@ YESにすると、検索バーに文字列を入力して検索するときの�
 ### 鍵の入れ替え
 新しい鍵を `exment:data-key generate` で作成し、`DATA_ENCRYPTION_KEYS` の先頭に追加してから、`php artisan exment:data-key rotate` を実行します。古い鍵で暗号化された値が、新しい鍵で暗号化し直されます。`php artisan exment:data-key status` で、鍵ごとの値の件数を確認できます。古い鍵は、件数が 0 になってから削除してください。
 
+### 鍵の控え
+※Exment v7.4.0 以降。
+
+暗号化した値は、鍵（`DATA_ENCRYPTION_KEYS`）をなくすと二度と読めません。Exment のバックアップには鍵は入りません。
+
+- 列を初めて暗号化するときは、「鍵の控えを、サーバーの外の安全な場所に保存しました」にチェックを入れないと保存できません。
+- `php artisan exment:data-key export --file=（保存する場所）` で、パスフレーズで鍵をかけた控えを作ります。パスフレーズは画面に出さずに 2 回聞かれます。控えは Exment のフォルダーの外に置いてください。
+- `php artisan exment:data-key import --file=（控え）` で控えを開き、`.env` に書く 1 行を出します（`.env` は書きかえません）。`--check` を付けると、控えに今の鍵が入っているかだけを確かめます。
+- AWS KMS・Secrets Manager・Vault などの鍵のサービスを使うときは、サービスが鍵を持つので、`export` は使えません。
+- [セキュリティの点検](/ja/security_check)の「暗号化の鍵の控え」が、控えを作るまで注意を出します。
+
 ### 鍵の置き場所
 鍵は、`.env` のほかに、AWS KMS・Secrets Manager・HashiCorp Vault に保管できます。これにより、サーバーのファイルが盗まれても、鍵そのものは取り出せません。詳しくは「[暗号化の鍵の置き場所](/ja/data_key_provider)」をご覧ください。
 
