@@ -22,6 +22,8 @@
   * [決まった時間の処理](/ja/scheduled_jobs)
   * [業務の自動化](/ja/automation)
   * [テーマの設定できる値](/ja/theme_settings)
+  * [権限の見直し](/ja/access_review)
+  * [国別のアクセス制限](/ja/country_filter)
   * [ログの管理](/ja/log_management)
   * [メンテナンスモード](/ja/maintenance)
   * [(上級者向け)冗長化](/ja/redundant)
