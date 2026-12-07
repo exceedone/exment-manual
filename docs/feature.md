@@ -38,6 +38,7 @@ New features of Exment itself:
 | Temporary raise of the API rate limit | Lets a user or an API client make more API requests per minute until a time | `api_rate_raise` |
 | Sales (CRM / SFA) | Turns on and adds the tables, views, dashboard, menu and role group for customers, deals, quotes, contracts and activities. Who may use them is set by the role group it adds. (v7.3.0 and later) [Sales (CRM / SFA)](/feature_sales) | `sales` |
 | Trash | See the deleted data of all tables on one page, restore it or delete it for good. For those with the "View deleted data" permission and so on. (v7.3.0 and later) [Trash](/trash) | `trash` |
+| Phones and tablets | With the "Modern" screen design, screens narrower than 768px (phones, tablets held upright) are easier to use, with the lists as cards ([Phones and tablets](/mobile)). (v7.3.2 and later) | `mobile_layout` |
 
 Note: File sharing is shown only in versions that have it.
 
