@@ -6,9 +6,9 @@
 | 機能の管理の名前 | 入るもの | 上で動く業務アプリ |
 | --- | --- | --- |
 | [営業（CRM・SFA）](/ja/feature_sales) | 顧客・担当者・案件・見積・受注・納品・請求・入金・活動、営業のダッシュボード | [営業（ExmentCRM）](/ja/plugin_crm)・[帳票（ExmentSales）](/ja/plugin_sales) |
-| 資産管理 | 資産・貸し出し・棚卸し・保守 | [資産の管理](/ja/plugin_assets)・[総務](/ja/plugin_ga) |
-| 契約管理 | 契約・更新の期限 | [総務](/ja/plugin_ga) |
-| 総務（Exment 7.4） | 点検の予定・届け出と更新の期限 | [総務](/ja/plugin_ga) |
+| [資産管理](/ja/pack_asset) | 資産・貸し出し・棚卸し・申請・保守 | [資産の管理](/ja/plugin_assets)・[総務](/ja/plugin_ga) |
+| [契約管理](/ja/pack_contract) | 契約・改定と覚書・終了と解約の期限 | [総務](/ja/plugin_ga) |
+| [総務](/ja/pack_general)（Exment 7.4） | 施設・備品の予約・点検の予定・届け出と更新の期限 | [総務](/ja/plugin_ga) |
 | 人事 | 社員名簿・入退社の手続き・やること | [人事](/ja/plugin_hr) |
 | 申請・承認 | 稟議・経費精算・出張・支払い・休暇 | [申請と承認](/ja/plugin_requests) |
 
