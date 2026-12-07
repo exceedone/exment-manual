@@ -44,6 +44,7 @@
 - Exment 7.0 이상(PHP 8.2 이상)
 - 메일로 알리는 기능을 사용할 때는 Exment의 메일 전송 설정이 필요합니다([메일 전송 설정](/ko/mailsend_setting)). 벨 알림만이라면 설정은 필요 없습니다.
 - 화면은 Exment 사용자의 언어(일본어·영어·독일어·스페인어·한국어·베트남어·중국어〈간체〉)로 나옵니다.
+- 화면의 스크립트와 스타일은 `public/exment-pm/` 아래의 파일로, 브라우저가 1년 동안 보관합니다(플러그인이 그곳에 `.htaccess`와 `web.config`를 씁니다). Apache는 mod_headers 또는 mod_expires가 필요합니다(Ubuntu: `sudo a2enmod headers && sudo systemctl reload apache2`). nginx의 경우 설정에 `location /exment-pm/ { expires 1y; }`를 추가하세요.
 
 ## 설치
 ※Exment v7.2.1 이상에서는 프로젝트 관리가 Exment와 함께 들어 있습니다. 다운로드와 업로드는 필요 없으며, "관리자 설정" → "기능 관리"의 "무료 공식 플러그인"에서 "사용(설치)"을 누릅니다. 그 뒤 "[3. 초기 설정](/ko/plugin_pm)"으로 진행해 주십시오. 기능 관리에서 설치한 시점에는 왼쪽 메뉴에 "프로젝트 관리"가 아직 없습니다(초기 설정 뒤에 나옵니다). 자세한 내용은 [공식 플러그인](/ko/plugin_official)을 참조하십시오.

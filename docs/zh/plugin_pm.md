@@ -44,6 +44,7 @@
 - Exment 7.0 及以上版本（PHP 8.2 及以上版本）
 - 使用邮件通知功能时，需要设置 Exment 的邮件发送（[邮件发送设置](/zh/mailsend_setting)）。只使用铃铛通知时不需要设置。
 - 画面会以 Exment 用户的语言（日语、英语、德语、西班牙语、韩语、越南语、简体中文）显示。
+- 画面的脚本和样式是 `public/exment-pm/` 下的文件，浏览器会保存一年（插件会在那里写入 `.htaccess` 和 `web.config`）。Apache 需要 mod_headers 或 mod_expires（Ubuntu：`sudo a2enmod headers && sudo systemctl reload apache2`）。使用 nginx 时，请在配置中加入 `location /exment-pm/ { expires 1y; }`。
 
 ## 安装
 ※Exment v7.2.1 及以上版本中，项目管理随 Exment 一起提供。不需要下载和上传，在“管理员设置”→“功能管理”的“免费官方插件”中点击“使用（安装）”即可。之后请进入“[3. 初始设置](/zh/plugin_pm)”。刚从功能管理安装时，左侧菜单中还没有“项目管理”（初始设置之后才会出现）。详情请参阅[官方插件](/zh/plugin_official)。
