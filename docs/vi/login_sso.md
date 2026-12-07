@@ -94,7 +94,7 @@ Không ghi gì từ Exment sang dịch vụ khác.
 ### Khi xung đột và khi bị xóa
 - Khi "Cập nhật thông tin người dùng" là YES, giá trị của dịch vụ khác ghi đè giá trị đã sửa trong Exment. Khi là NO, sau khi tạo thì giữ nguyên giá trị của Exment.
 - Dù xóa hoặc dừng người dùng ở dịch vụ khác, người dùng Exment vẫn còn nguyên. Người đó không đăng nhập được bằng SSO nữa, nhưng đăng nhập bằng mật khẩu và khóa API có thể vẫn còn. Với người đã nghỉ việc, hãy dừng hoặc xóa người dùng đăng nhập trong Exment.
-- Tổ chức được đưa vào từ hệ thống khác bằng [nhập dữ liệu](/vi/data_import_export) hoặc [đổi thành viên tổ chức và nhóm vai trò bằng API](/vi/api_members).
+- Tổ chức được đưa vào từ hệ thống khác bằng [nhập dữ liệu](/vi/data_import_export) hoặc [đổi thành viên tổ chức và nhóm vai trò bằng API](/api_members).
 
 ### Cách dừng và log
 - Khi "Vô hiệu hóa" một cài đặt đăng nhập, việc đăng nhập bằng phương thức đó và việc tạo, cập nhật người dùng sẽ dừng. Người dùng đã tạo vẫn được giữ.
