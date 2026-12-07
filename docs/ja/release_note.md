@@ -1,6 +1,34 @@
 # リリースノート
 ※パッチ・脆弱性リストは[こちら](/ja/patch_weakness)
 
+## v7.3.3 (2026/12/xx)
+- `composer update`（zip で入れたサイトは差しかえ）のあと、`php artisan exment:update` を実行してください。データベースの更新があります。
+- 動く環境：PHP 8.3・8.4 で動作を確認しています。<span class="red bold">PHP 8.5 には Exment 7.4 から対応します（7.3.x は PHP 8.5 ではインストールできません）。</span>PHP 8.2 のセキュリティサポートは 2026 年 12 月 31 日に終了します（[動作環境](/ja/server)）。
+- Docker（[docker-exment](https://github.com/exceedone/docker-exment)）：MariaDB のコンテナを 10.4 から 10.11 に、PHP のイメージを Debian 13 にしました。nginx・redis・phpMyAdmin のイメージは版を決めました（[Dockerによる環境構築](/ja/install_docker)）。MariaDB の今のデータは、10.11 が初めて動くときに更新されます。前にバックアップを取ってください
+- <span class="red bold">新しい機能は、初めは使いません。</span>「[機能の管理](/ja/feature)」で使うようにしてください。
+- **新しい機能**
+    - サイトのデザイン（テーマ）：［外観］でテーマを選び、色やロゴを設定します。左のメニューは「設定」と「日々の業務」に分かれます。最初のテーマとして公式プラグイン「企業（Corporate）」を用意しました。初めは使いません
+    - 添付ファイルの前のバージョンの自動の間引き：添付ファイルとファイル共有の古いバージョンを、決めたルールで毎晩ごみ箱へ移します。初めは使いません
+    - 機能の管理を「基本」「連携」「AI」「プラグイン」のタブに分けました
+    - API のアクセス回数の上限を、システム設定の画面で決められます。空か 0 のときは 60 です。.env の `EXMENT_API_MAX_RATE_LIMIT` があれば、そちらが優先です（[#2533](https://github.com/exceedone/exment/pull/2533)、[APIで429エラーが発生時](/ja/additional_429_too_many)）
+    - Teams のチャンネルへの通知で、Power Automate のワークフローの URL も使えます。今までの Webhook の URL もそのまま使えます
+- **改善**
+    - MySQL・MariaDB で、Exment のビューを「SQL SECURITY INVOKER」で作ります。サーバーの移行などで、ビューを作ったデータベースのユーザーがいなくなっても、ワークフローの画面やバックアップが止まりません。`php artisan exment:update` でビューを作り直します
+    - 読めないビューがあるときは、バックアップの前に警告を出します（バックアップは続けます）
+    - リストアがエラーで終わったときは、何が起きたかと実行の記録を表示します。リストアのログに、実行したマイグレーションを記録します。v6 のバックアップをリストアしたあとも、実行の履歴を表示します（[#2531](https://github.com/exceedone/exment/pull/2531)）
+    - データベースの更新の案内を「php artisan exment:update」にそろえました（[#2538](https://github.com/exceedone/exment/pull/2538)）
+    - 一覧の並びかえを速くしました。テーマの名前と説明を、画面の言語で表示します（[#2536](https://github.com/exceedone/exment/pull/2536)）
+- **不具合の修正**
+    - バックアップの実行の記録：ログのファイルをサーバーが読めないとき、実行の詳細の画面がエラーになっていました。「ログのファイルを読めません」と表示するようにしました（[#2535](https://github.com/exceedone/exment/pull/2535)）
+    - 2 次元バーコードのレイアウトの設定の表示を直しました
+<!-- rc2 を作るときだけ（exment #2573 の候補）。rc1 のまま出すときは、次の 3 行を消す -->
+    - リストア：日本語のテーブル定義のあるバックアップで、列や、コマンドのリストアのログの行が、文字の途中で切れることがありました（[#2563](https://github.com/exceedone/exment/pull/2563)）
+    - 開発用の入れ方（ブランチ）のサイトで、`composer update` で届かない版のお知らせが出ていました（[#2560](https://github.com/exceedone/exment/pull/2560)）
+    - Meilisearch を入れるスクリプト：ダウンロードしたファイルを sha256 で確かめます。SELinux の有効なサーバー（RHEL・Rocky など）で、Meilisearch が起動しないことがありました（[#2556](https://github.com/exceedone/exment/pull/2556)、[#2572](https://github.com/exceedone/exment/pull/2572)）
+- **公式プラグイン**：企業テーマの名前を画面の言語で表示します。ExmentPM のキャッシュを、7.4 に向けて直しました（7.3.x での動きは変わりません）
+- **設定の追加**：`EXMENT_SITE_THEME`（テーマをサーバーで決める）、`EXMENT_AI_ENABLE`（false で AI の機能を機能の管理に出さない）、`EXMENT_API_MAX_RATE_LIMIT_SETTING`（false で API の上限をシステム設定に出さない）（[Exment設定値一覧](/ja/config)）
+- PhpSpreadsheet は 1.30.9 以上が必要です（1.29 系は、セキュリティの勧告のため composer で入りません）
+
 ## v7.3.2 (2026/12/xx)
 - <span class="red bold">v7.3.1 までの内容をすべて含みます。</span>更新方法：`composer update` のあと `php artisan exment:update` を実行します（zip のサイトは入れかえます）。新しいテーブルと、決まった時間に動く処理が増えます。`exment:update` を実行し、cron（`php artisan schedule:run`）を動かしたままにしてください。
 - <span class="red bold">脆弱性の対応を含みます。</span>`composer update` のあと、`php artisan exment:update` を動かしてください（zip で入れたサイトは差しかえ）。

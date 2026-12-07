@@ -1,6 +1,34 @@
 # Release notes
 * Click [here](/patch_weakness) for the patch / vulnerability list.
 
+## v7.3.3 (2026/12/xx)
+- Update with `composer update` (or replace a zip site), then run `php artisan exment:update`. The database is updated.
+- Requirements: tested on PHP 8.3 and 8.4. <span class="red bold">PHP 8.5 is supported from Exment 7.4 (7.3.x cannot be installed on PHP 8.5).</span> PHP 8.2's security support ends on December 31, 2026 ([Requirements](/server)).
+- Docker ([docker-exment](https://github.com/exceedone/docker-exment)): the MariaDB container is 10.11 instead of 10.4, and the PHP image is on Debian 13. The nginx, redis and phpMyAdmin images are fixed to a version line ([Docker setup](/install_docker)). The data of a MariaDB container is upgraded when 10.11 first starts on it; take a backup before.
+- <span class="red bold">New features are off at first.</span> Turn them on in [Feature management](/feature).
+- **New features**
+    - Site design (themes): choose a theme on [Appearance] and set its colors and logo. The left menu is split into the settings and the daily screens. The first theme is the official plugin "Corporate". Off at first
+    - Automatic thinning of older file versions: older versions of attachments and of the file server go to the trash every night by a policy. Off at first
+    - Feature management is shown in the tabs Core, Integrations, AI and Plugins
+    - The API rate limit can be set on the system settings screen; empty or 0 means 60. `EXMENT_API_MAX_RATE_LIMIT` in .env wins when set ([#2533](https://github.com/exceedone/exment/pull/2533), [When the API returns 429](/additional_429_too_many))
+    - Teams channel notifications accept a Power Automate workflow URL too. Webhook URLs work as before
+- **Improvements**
+    - On MySQL and MariaDB, the views of Exment are made with "SQL SECURITY INVOKER": the workflow screens and the backup do not stop when the database user who made them is gone (after a move, for example). `php artisan exment:update` makes them again
+    - A view that cannot be read is shown as a warning before a backup (the backup goes on)
+    - A restore that ends with errors shows what happened and the record of the run; the restore log lists the migrations it ran; the run history is shown after restoring a v6 backup ([#2531](https://github.com/exceedone/exment/pull/2531))
+    - The hint to update the database says "php artisan exment:update" everywhere ([#2538](https://github.com/exceedone/exment/pull/2538))
+    - Faster sorting of lists. The names and descriptions of themes in the language of the screen ([#2536](https://github.com/exceedone/exment/pull/2536))
+- **Fixes**
+    - Backup runs: when the server could not read the log file of a run, the page of the run showed an error. It now says that the log file cannot be read ([#2535](https://github.com/exceedone/exment/pull/2535))
+    - A label in the layout settings of 2D barcodes
+<!-- only when an rc2 is made (exment #2573, a candidate). Remove the 3 lines below when rc1 is released as it is -->
+    - Restore: with a backup whose table definitions have Japanese, a column or a line of the log of a restore on the command line could be cut inside a character ([#2563](https://github.com/exceedone/exment/pull/2563))
+    - A site installed for development (a branch) was told of a version that `composer update` cannot reach ([#2560](https://github.com/exceedone/exment/pull/2560))
+    - The script that installs Meilisearch checks the download against its sha256. On a server with SELinux on (RHEL, Rocky and so on), Meilisearch could fail to start ([#2556](https://github.com/exceedone/exment/pull/2556), [#2572](https://github.com/exceedone/exment/pull/2572))
+- **Official plugins**: the name of the Corporate theme in the language of the screen. The cache of ExmentPM prepared for 7.4 (no change on 7.3.x)
+- **New settings**: `EXMENT_SITE_THEME` (the theme decided by the server), `EXMENT_AI_ENABLE` (false hides the AI features in Feature management), `EXMENT_API_MAX_RATE_LIMIT_SETTING` (false hides the API rate limit on the system settings) ([Configuration](/config))
+- PhpSpreadsheet 1.30.9 or later is required (1.29.x is blocked by security advisories in composer)
+
 ## v7.3.2 (2026/12/xx)
 - <span class="red bold">It includes everything up to v7.3.1.</span> How to update: `composer update` and `php artisan exment:update` (a zip site is replaced). There are new tables and new scheduled jobs: run `exment:update` and keep cron (`php artisan schedule:run`) running.
 - <span class="red bold">It includes a security fix.</span> Run `php artisan exment:update` after `composer update` (replace the files when you installed by zip).
