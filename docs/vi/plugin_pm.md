@@ -44,6 +44,7 @@ Mọi người: nhận thông báo qua chuông, email → xem tiến độ bằn
 - Exment 7.0 trở lên (PHP 8.2 trở lên)
 - Để dùng chức năng thông báo qua email, cần cài đặt gửi email của Exment ([Cài đặt gửi email](/vi/mailsend_setting)). Nếu chỉ dùng thông báo chuông thì không cần cài đặt.
 - Màn hình hiện theo ngôn ngữ của người dùng Exment (tiếng Nhật, tiếng Anh, tiếng Đức, tiếng Tây Ban Nha, tiếng Hàn, tiếng Việt, tiếng Trung giản thể).
+- Script và style của màn hình là các tệp trong `public/exment-pm/`, trình duyệt giữ chúng một năm (plugin ghi `.htaccess` và `web.config` vào đó). Apache cần mod_headers hoặc mod_expires (Ubuntu: `sudo a2enmod headers && sudo systemctl reload apache2`). Với nginx, hãy thêm `location /exment-pm/ { expires 1y; }` vào cấu hình.
 
 ## Cài đặt
 ※Từ Exment v7.2.1, Quản lý dự án đi kèm Exment. Không cần tải xuống hay tải lên: bấm "Sử dụng (cài đặt)" ở "Plugin chính thức miễn phí" của "Cài đặt quản trị" → "Quản lý tính năng". Sau đó chuyển sang "[3. Thiết lập ban đầu](/vi/plugin_pm)". Ngay sau khi cài từ Quản lý tính năng, menu bên trái chưa có "Quản lý dự án" (sẽ hiện sau khi thiết lập ban đầu). Chi tiết vui lòng xem [Plugin chính thức](/vi/plugin_official).
