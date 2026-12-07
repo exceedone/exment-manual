@@ -44,6 +44,7 @@ Everyone: get notices by bell and mail → see the progress on the Gantt chart a
 - Exment 7.0 or later (PHP 8.2 or later)
 - To send notices by mail, Exment's mail sending settings are needed ([Email sending settings](/mailsend_setting)). Bell notices alone need no settings.
 - The screens are in the user's language in Exment (Japanese, English, German, Spanish, Korean, Vietnamese, Simplified Chinese).
+- The script and style of the screens are files under `public/exment-pm/` that browsers keep a year (the plugin writes a `.htaccess` and a `web.config` there). Apache needs mod_headers or mod_expires (Ubuntu: `sudo a2enmod headers && sudo systemctl reload apache2`). With nginx, add `location /exment-pm/ { expires 1y; }` to its config.
 
 ## Install
 ※From Exment v7.2.1, Project Management comes with Exment. No download or upload is needed: press "Use (install)" in "Free official plugins" of "Admin Setting" > "Feature Management", then go on to "[3. First-time setup](/plugin_pm)". Right after installing from Feature Management, there is no "Project Management" in the left menu yet (it appears after the first-time setup). See [Official plugins](/plugin_official) for details.
