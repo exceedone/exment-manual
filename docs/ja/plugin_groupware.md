@@ -1,6 +1,6 @@
 # Groupware（公式プラグイン）
 「Groupware」は、Exment のグループウェアの**公式プラグイン**です。無料で利用できます。  
-このページは、Groupware をインストール・設定するシステム管理者と、Web メール・Office を利用するユーザー向けです。現在提供している機能は、次の 2 つです。
+このページは、Groupware をインストール・設定するシステム管理者と、Web メール・Office・チャット・カレンダーを利用するユーザー向けです。現在提供している機能は、次のとおりです。
 
 - **Web メール**：Outlook・Gmail のような、ブラウザーで使うメールソフト
 - **Office**：Word（.docx）・Excel（.xlsx）・PowerPoint（.pptx）のファイルを、ブラウザー上で動作する Office（株式会社アイビスの [ibisOffice](https://github.com/ibisjp/ibis-office)）で閲覧・編集する

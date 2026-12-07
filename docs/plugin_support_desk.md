@@ -1,57 +1,72 @@
 # Support Desk (official plugin)
-"Exment Support Desk" is an **official plugin** of Exment for IT support and help desks. Requests from customers (mail, a request form, phone) and problems found by monitoring or error logs are managed as tickets, and **their progress is shared with the customer without login**. It is free.  
-This page is for the system administrators who install and set up the Support Desk, and for the agents who answer tickets every day.
+"Support Desk" is an **official plugin** of Exment for IT support and help desks. Requests from customers (mail, a request form, phone) and problems found by monitoring or error logs are managed as "tickets", and **their progress is shared with the customer without login**. It is free.  
+This page is for the system administrators who install and set up Support Desk, and for the agents who answer tickets every day.
 
 - Source code and docs: [exceedone/exment-plugins (support-desk)](https://github.com/exceedone/exment-plugins/tree/main/support-desk)
 - License: GPL-3.0 (the same as Exment)
-- Name in the plugin list: Exment Plugin Support Desk（サポートデスク）. The internal name is `ExmentSupportDesk` and the URL is `/plugins/exment_support_desk`.
+- Name in the plugin list: Exment Plugin Support Desk (Support Desk). The internal name is `ExmentSupportDesk` and the URL is `/plugins/exment_support_desk`.
 
-<!-- Screenshot: the agent desk (img/plugin_support_desk/sd_desk.png), to be added -->
+![The agent's boxes](ja/img/plugin_support_desk/sd_desk.png)
 
 ## What it does
-| Area | Content |
+| Area | What it does |
 | --- | --- |
-| Agent desk | A dedicated three-pane desk (queues with counts, the ticket list, the conversation and properties) that switches tickets without reloading. Keyboard shortcuts (`J`/`K` up and down, `R` reply, `N` internal note, `Ctrl+Enter` send, `A` assign to me, `E` resolve, `?` list), drafts saved automatically, dark mode, phone layout |
-| Intake | **Mail** (IMAP every 5 minutes; ISO-2022-JP, Shift_JIS and attachments), a **request form** (no login, FAQ suggested first), **phone and visits** (entered by agents), **monitoring and error logs** (API; the same error is one ticket with a count), **IT asset expiry** (tickets made when maintenance, licenses, domains or certificates near their end) |
-| Conversation | Replies reach the customer by mail; their reply goes into the same ticket. Quoted text is taken off. **Internal notes** are not shown to the customer. **Canned replies** and **knowledge suggestions** beside the reply box |
-| No double work | The page shows when another agent is writing a reply to the same ticket |
-| Sharing with customers | **Links without login** (one ticket per link, expiry and revoking, access log). For important tickets, a **one-time code** (6 digits by mail). Customers who log in use the **customer portal** (a company's manager sees all the company's tickets) |
-| SLA | First reply and resolution targets per customer and priority, **counted in business hours and holidays**, **paused while waiting for the customer**. Agents are told when a target is near or past |
-| Automation | Assignment per kind or to the agent with the fewest open tickets. A reminder while waiting → resolved → closed automatically. A satisfaction survey (5 levels) when resolved |
-| Knowledge (FAQ) | Published articles appear on the customer FAQ page and the request form. Draft one from a ticket with one click |
+| Agent screen | A dedicated **box screen** (the kinds of boxes with counts, the ticket list, and the conversation and fields: 3 columns). Switching tickets does not reload the page. Keyboard shortcuts (`J`/`K` up and down, `R` reply, `N` internal note, `Ctrl+Enter` send, `A` assign to me, `E` resolve, `?` list), drafts saved automatically, dark mode, phone layout |
+| Intake | **Mail** (received by IMAP every 5 minutes; ISO-2022-JP, Shift_JIS and attachments are supported), a **request form** (no login; FAQ is shown first), **phone and visits** (entered by agents), **monitoring and error logs** (API; the same error becomes one ticket with a count), **IT asset dates** (a ticket is made automatically when the end of maintenance, a license, a domain or a certificate comes near) |
+| Conversation | A reply to the customer reaches them by mail, and when the customer replies to that mail, it is added to the same ticket. Quoted text is removed automatically. **Internal notes** are not shown to the customer. **Templates** and **knowledge suggestions** are shown beside the reply box |
+| No double work | When another agent is writing a reply to the same ticket, the screen shows it |
+| Sharing with customers | **Links without login** (only that one ticket can be seen; expiry and revoking; a record of views). For important tickets, a **verification code** (6 digits by mail). Customers who log in can use the **customer portal** (a company's administrator can see all the company's tickets) |
+| SLA | Set the targets for the first reply and for resolution per customer and per priority. **It is counted with business hours and holidays**, and **the clock stops while waiting for the customer's reply**. Agents are told when a due time is near or past |
+| Automation | Assigns automatically to the agent of each kind, or to the agent with the fewest open tickets. A reminder while waiting for a reply → resolved automatically → closed automatically. When a ticket is resolved, the customer is asked for a rating (5 levels) |
+| Knowledge (FAQ) | Published articles are shown on the FAQ page for customers and on the request form. You can make a draft article from a ticket with one click |
 | IT assets | Register the customer's PCs, servers, licenses and more, and link them to tickets |
-| Reports | Intake, resolution, SLA rate, time to first reply, satisfaction and more. **Work time per customer against the contract** (for monthly reports), CSV |
-| Search | Partial match on subject, body, conversation, mail and number. Spaces mean AND; tags can be AND or OR |
-| Customizing | Every table is an Exment table, so fields, screens, lists, workflows and the API can be changed on Exment's pages. A ticket board (kanban) comes with it |
+| Reports | Intake, resolution, SLA rate, time to first reply, satisfaction and more. **Work time per customer compared with the contract hours** (for monthly reports), CSV |
+| Search | Partial match on subject, body, conversation, mail and number. A space means AND; for tags you can choose AND or OR |
+| Customizing | Every table is an Exment table, so fields, screens, lists, workflows and the API can be changed on Exment's screens. A ticket board (kanban) is also included |
+
+## Companies and teams it fits
+- In-house IT departments, and companies that look after the IT of their customers (MSPs, maintenance companies), that want to take questions, requests and failures at one desk.
+- Teams where requests by mail get lost, nobody knows who answered, or it is hard to tell customers the progress.
+- Teams that want to see the alerts of monitoring (Zabbix, Mackerel and others) and the customers' IT assets (PCs, servers, licenses) together with the tickets.
+
+## Flow of the work
+```
+Customer: asks by mail, request form or phone (monitoring alerts are also taken automatically)
+  → A new ticket in the boxes (kind, customer, SLA and assignee are decided automatically)
+Agent: replies / writes an internal note → waits for the customer's reply (the SLA clock stops)
+  → sets it to resolved → asks the customer for a rating → closed automatically after a while
+Customer: sees the progress at any time with the link without login or the customer portal
+Administrator: sees intake, resolution, SLA rate and work time per customer in the reports
+```
 
 ## Requirements
-- Exment 7.0 or later (PHP 8.2 or later). No extra PHP extension.
-- Receiving mail needs a mailbox for requests (IMAP). Sending uses Exment's [email sending settings](/mailsend_setting).
-- The automation (receiving mail, SLA, waiting, closing, asset expiry) runs every 5 minutes. Set up the [task schedule](/additional_task_schedule).
+- Exment 7.0 or later (PHP 8.2 or later). No extra PHP extension is needed.
+- To receive mail, a mailbox for requests (IMAP) is needed. Sending uses Exment's [Email sending settings](/mailsend_setting).
+- The automatic jobs (receiving mail, SLA, waiting for replies, closing, asset dates) run every 5 minutes. Set up the [task schedule](/additional_task_schedule).
 - The screens are in Japanese only.
 
 ## Install
-1. Install the plugin: from Feature Management on Exment v7.2.1 or later, by uploading the zip on older ones. See [Official plugins](/plugin_official).
-2. On Exment v7.2.1 or later, turn on "Support Desk: agent desk" in "Admin Setting" > "[Feature Management](/feature)" (the setup page does not open while it is off). Choose the role groups that may use the desk. To use the customer door (`/support`), mail intake and tickets from monitoring, turn on "Support Desk: customer portal" too (it works only while the desk is on).
-   - On a new site both are off at first. Sites that used Support Desk before Feature Management keep both on.
-   - Setting the desk to "Don't use" also removes "サポートデスク" from the menu. The tables (tickets and so on) stay as data and can still be opened as ordinary Exment tables: by URL (such as `/data/sd_ticket`) or from "Admin Setting" > "Custom Table". To show them in the menu, add them in "Admin Setting" > "Menu". To hide them, remove the table permissions in the role groups.
-3. Open "サポートデスク" in the menu (or `/plugins/exment_support_desk`) and press "セットアップする" (set up). Tables, menus, permissions, SLA, kinds, canned replies and sample FAQ are made.
-   - The left menu has one entry, "サポートデスク", which opens the desk. Tickets (table), knowledge, customers, contacts, IT assets and canned replies open from the bar at the top of the desk; every table (kinds and SLA too) from "テーブル・権限" (tables and permissions) in "設定".
-   - The "ITサポート" folder of 1.0.6 and before (the desk and 8 tables) is folded into that one entry the first time the desk is opened after the update to 1.0.7. Menus an administrator added stay.
-4. In "設定" (settings), enter the mailbox for requests (IMAP) and the address of the desk, save, and press "IMAP につながるか試す" (test IMAP). To receive mail, also enter "差出人の確認" (sender check) and "受信サーバーの名前" (the name of the receiving server: the first name in Authentication-Results of received mail). Until then, tickets from mail are marked "possibly spoofed".
-5. Put agents in the role group "サポートデスク 担当者". Customers who log in go in "サポートデスク お客様", linked by "Exment のユーザー" of "お客様の担当者".
-6. Tell customers the URL of the desk (`https://your-exment/support`).
+1. Install the plugin. On Exment v7.2.1 or later, install it from "Feature Management"; on older versions, upload the zip. See [Official plugins and packs](/plugin_official).
+2. On Exment v7.2.1 or later, turn on "Support Desk: agent desk" in "Admin Setting" > "[Feature Management](/feature)" (while it is off, the setup screen does not open either). You can choose the role groups that may use the agent screen. To use the customer portal (`/support`), mail intake and tickets from monitoring, also turn on "Support Desk: customer portal" (it works only while the agent screen is on).
+   - On a newly installed site, both are off at first. On sites that used Support Desk before Feature Management came, both stay on.
+   - When the agent screen is set to "Not in use", "Support Desk" is not shown in the menu either. The tables (tickets and so on) stay as data, and can be opened as ordinary Exment tables by URL (such as `/data/sd_ticket`) or from "Admin Setting" > "Custom Table". To show them in the menu, add the tables in "Admin Setting" > "Menu". To hide them, remove the table permissions in the role groups.
+3. Open "Support Desk" in the menu (or `/plugins/exment_support_desk`) and click "Set up". Tables, menus, permissions, SLA, kinds and templates are made, and also sample FAQ.
+   - The left menu has only one item, "Support Desk" (it opens the boxes). The ticket table, knowledge, customers, contacts, IT assets and templates open from the menu at the top of the boxes, and every table (ticket kinds and SLA too) opens from "Tables and permissions" in "Settings".
+   - The "ITサポート" (IT support) folder of 1.0.6 and before (the boxes and 8 tables) is put together into one item the first time the boxes are opened after the update to 1.0.7. Menus an administrator added stay.
+4. In "Settings", enter the mailbox for requests (IMAP) and the address of the desk, save, and click "Test the IMAP connection". To receive mail, also enter "Sender check" and "Receiving server name" (the first name in Authentication-Results of received mail). Until you enter them, tickets from mail are marked "possible spoofing".
+5. Add the agents to the role group "Support Desk agents" (サポートデスク 担当者). Add customers who log in to "Support Desk customers" (サポートデスク お客様), and link them with "Exment user" of "Customer contacts".
+6. Tell the customers the URL of the desk (`https://your-exment/support`).
 
 ## How to use
 
-### The desk
-Open "サポートデスク" in the menu to see the desk (受付箱). It has three panes.
+### Boxes
+Open "Support Desk" in the menu to see the boxes. The screen has 3 columns.
 
-| Pane | Content |
+| Column | Content |
 | --- | --- |
-| Left | The queues with counts: 対応が必要 (needs action), 自分の担当 (mine), 担当者なし (unassigned), お客様から返事 (customer replied), SLA 注意・超過 (SLA near or past), お客様の返事待ち (waiting for the customer), 保留 (on hold), 監視・エラー (monitoring and errors), 解決 (resolved), 完了 (closed), すべて (all). Below them: whether mail intake is on or off, and when the automation last ran |
-| Middle | The ticket list. Search by subject, body, conversation, mail and number. Filter by status, priority, assignee, customer, kind and tags, and sort by due date, priority, newest, oldest or last update. Select several tickets to change their status, priority or assignee at once |
-| Right | The conversation of the selected ticket and the reply box. Beside them: the fields (status, priority, assignee, kind, customer, tags, 「お客様に見せる」 show to the customer, 「開くときに確認のコード」 code to open), the SLA, the customer, the customer link, knowledge, files, other tickets of the same customer, and merging |
+| Left | The kinds of boxes with counts: To do, Mine, Unassigned, Customer replied, SLA at risk / breached, Waiting for customer, On hold, Monitoring / errors, Resolved, Closed, All. At the bottom: whether mail intake is on or off, and when the automatic jobs last ran |
+| Middle | The ticket list. Search by subject, body, conversation, mail and number. You can choose filters (status, priority, assignee, customer, kind, tags) and the order (due soonest, priority, newest, oldest, last updated). Select several tickets to change their status, priority or assignee at once |
+| Right | The conversation of the selected ticket and the reply box. To the right of them: the fields (status, priority, assignee, kind, customer, tags, "Show to the customer", "Verification code to open"), SLA, the customer, the customer link, knowledge, files, tickets of the same customer, and merging |
 
 | Key | Action |
 | --- | --- |
@@ -60,25 +75,25 @@ Open "サポートデスク" in the menu to see the desk (受付箱). It has thr
 | `R` | Reply to the customer |
 | `N` | Internal note |
 | `Ctrl` + `Enter` | Send |
-| `A` | Assign to me |
+| `A` | Make yourself the assignee |
 | `E` | Resolve |
-| `\` | Show or hide the right pane |
+| `\` | Open or close the right column |
 | `?` | List of shortcuts |
 | `Esc` | Close, or leave the input |
 
-Phone calls, visits and things found in-house are entered from 「チケット」 (ticket) in the top bar (choose 「受付のメール」 to send the customer the number and the link).
+Requests by phone or visit and problems found in-house are entered from "Tickets" in the menu at the top (choose "Confirmation mail" to send the customer the ticket number and the link).
 
 ### The ticket flow
-There are six statuses:
+There are these 6 statuses.
 
-新規 (new) → 対応中 (open) → お客様の返事待ち (waiting for the customer) / 保留（社内） (on hold, internal) → 解決 (resolved) → 完了 (closed)
+New → Open → Waiting for customer / On hold (internal) → Resolved → Closed
 
-<svg class="flow" viewBox="0 0 760 170" role="img" aria-label="The flow of ticket states">
-<title>New goes to In progress. In progress goes to Waiting on the customer or On hold and back. In progress goes to Resolved, and Resolved becomes Closed after 7 days. A message from the customer puts it back to In progress</title>
+<svg class="flow" viewBox="0 0 760 170" role="img" aria-label="The flow of ticket statuses">
+<title>New goes to Open. Open goes to Waiting for customer or On hold, and comes back to Open. Open goes to Resolved, and Resolved becomes Closed after 7 days. When the customer writes, it goes back to Open</title>
 <defs><marker id="sd1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="head" d="M0 0L10 5L0 10z"/></marker></defs>
 <rect class="box" x="10" y="20" width="120" height="60" rx="8"/><text x="70" y="44">New</text><text class="sub" x="70" y="64">mail, form</text>
-<rect class="box main" x="180" y="20" width="130" height="60" rx="8"/><text x="245" y="44">In progress</text><text class="sub" x="245" y="64">an agent replied</text>
-<rect class="box" x="180" y="110" width="130" height="50" rx="8"/><text x="245" y="130">Waiting / on hold</text><text class="sub" x="245" y="148">reminder 3 d, resolve 7 d</text>
+<rect class="box main" x="180" y="20" width="130" height="60" rx="8"/><text x="245" y="44">Open</text><text class="sub" x="245" y="64">an agent replies</text>
+<rect class="box" x="180" y="110" width="130" height="50" rx="8"/><text x="245" y="130">Waiting / on hold</text><text class="sub" x="245" y="148">remind 3 d, resolve 7 d</text>
 <rect class="box" x="370" y="20" width="130" height="60" rx="8"/><text x="435" y="44">Resolved</text><text class="sub" x="435" y="64">asks for a rating</text>
 <rect class="box" x="560" y="20" width="130" height="60" rx="8"/><text x="625" y="44">Closed</text><text class="sub" x="625" y="64">7 days after resolved</text>
 <path class="line" marker-end="url(#sd1)" d="M130 50H178"/>
@@ -87,114 +102,221 @@ There are six statuses:
 <path class="line" marker-end="url(#sd1)" d="M310 50H368"/>
 <path class="line" marker-end="url(#sd1)" d="M500 50H558"/>
 <path class="line" marker-end="url(#sd1)" d="M435 20V8H245V18"/>
-<text class="sub" x="340" y="14">the customer writes: back to In progress</text>
+<text class="sub" x="340" y="14">the customer writes: back to Open</text>
 </svg>
 
-- Tickets from mail and the request form start as 「新規」. When an agent replies to the customer, the ticket becomes 「対応中」. Tickets entered by agents start as 「対応中」.
-- With 「送ったあとの状態」 (status after sending) in the reply box, the status changes when you send (for example, 「お客様の返事待ち」 after asking the customer a question).
-- When the customer writes on a ticket that is 「お客様の返事待ち」, 「解決」 or 「完了」, it goes back to 「対応中」. If they write more than 14 days after it was closed, a new ticket is made that points to the old one.
-- If the customer does not answer a ticket in 「お客様の返事待ち」, a reminder mail is sent 3 days after the last reply, and the ticket is resolved after 7 days.
-- A ticket can also be resolved with the `E` key, with the status in the right pane, or with 「解決しました」 (it is solved) on the customer's link page. When it is resolved, the customer is asked for a rating (5 levels).
-- 7 days after 「解決」, the ticket becomes 「完了」.
-- The numbers of days are set in 「自動で進める」 (automation) in 「設定」 (0 turns the step off).
+- Tickets from mail and the request form are "New". When an agent replies to the customer, the ticket becomes "Open". Tickets entered by agents are "Open" from the start.
+- With "Status after sending" in the reply box, you can change the status when you send (for example, set "Waiting for customer" after you ask the customer a question).
+- When the customer writes on a ticket that is "Waiting for customer", "Resolved" or "Closed", it goes back to "Open". If they write more than 14 days after it was closed, a new ticket is made that points to the old ticket.
+- If there is no answer while the ticket is "Waiting for customer", a reminder mail is sent 3 days after the last reply, and the ticket is set to "Resolved" after 7 days.
+- You can also set "Resolved" with the `E` key, with the status in the right column, or with "It is solved" on the customer's link. When it is resolved, the customer is asked for a rating (5 levels).
+- 7 days after "Resolved", the ticket becomes "Closed".
+- The numbers of days can be changed in "Automation" in "Settings" (0 means it does not move on automatically).
 
 ### Replies and internal notes
-- 「お客様へ返信」 (reply to the customer) reaches the customer by mail. The ticket number is put at the head of the subject (for example `[SUP-00012]`), and the progress link is included. You can add CC.
-- 「社内メモ」 (internal notes) are not shown to the customer, and no mail is sent.
-- Each reply can carry the work time (minutes). It is added up per customer and compared with the contract hours.
-- When the customer simply replies to the mail, the reply goes into the same ticket, found by the number in the subject or by the mail it answers (Message-ID). Quoted text is taken off. A reply from someone who is not the requester, a CC or a person of the same company does not go into the ticket.
-- The page shows when another agent is writing a reply to the same ticket.
+
+![The conversation of a ticket (the customer's message, internal note, reply)](ja/img/plugin_support_desk/sd_ticket.png)
+- What you send with "Reply to customer" in the reply box reaches the customer by mail. The ticket number is put at the head of the subject (for example `[SUP-00012]`), and the progress link is included. You can also add CC.
+- An "Internal note" is not shown to the customer, and no mail is sent.
+- For each reply, you can enter the work time (minutes). It is added up per customer and compared with the contract hours.
+- When the customer simply replies, the mail is added to the same ticket, found by the ticket number in the subject or by which mail it answers (Message-ID). Quoted text is removed. Mail from someone who is not the requester, a CC or a person of the same company is not added to the ticket.
+- When another agent is writing a reply to the same ticket, the screen shows it.
 
 ### Assignment
-- Choose the person in 「担当者」 (assignee) in the right pane. The `A` key assigns the ticket to you. When you send a reply or an internal note on a ticket with no assignee, you become the assignee.
-- For automatic assignment, choose in 「担当者の決め方」 (how to assign) in 「設定」:
-    - 種類ごとの「最初の担当者」 (the first assignee of the kind; default): the person set on the ticket's kind.
-    - 種類で決まらなければ、対応中が少ない人 (else the agent with the fewest open tickets): among the role group 「サポートデスク 担当者」, the person with the fewest tickets that are not finished.
-    - 自動では決めない (do not assign automatically)
+- Choose in "Assignee" in the right column. The `A` key makes you the assignee. When you send a reply or an internal note on a ticket with no assignee, the user who sent it becomes the assignee.
+- To assign automatically, choose in "How the assignee is chosen" in "Settings".
+    - The "first assignee" of each category (default): the assignee set for each kind of ticket.
+    - If the category does not decide, the person with the fewest open tickets: in the role group "Support Desk agents", the agent with the fewest tickets that are not closed.
+    - Do not choose automatically
 
 ### Due times (SLA)
-- Each ticket gets 「最初の返事の期限」 (first reply due) and 「解決の期限」 (resolution due). The targets are set in the 「SLA」 table, per priority (緊急 urgent, 高 high, 中 normal, 低 low): the first reply in minutes, resolution in hours.
-- When the customer has no SLA, the SLA marked 「標準にする」 (default) is used. The setup adds 「標準」 (standard, counted in business hours only) and 「プレミアム（24 時間）」 (premium, 24 hours).
-- An SLA with 「営業時間だけで数える」 (business hours only) counts only the business days, hours and holidays of 「営業時間（SLA の時計）」 (business hours, the SLA clock) in 「設定」. Japanese holidays for this year and next year are added at setup. Add year-end holidays and so on yourself.
-- While the ticket is 「お客様の返事待ち」, the clock stops, and the resolution due time is moved later by the time it was stopped.
+- Each ticket has a "First reply due" and a "Resolution due". The targets are set in the "SLA" table, per priority (Urgent, High, Normal, Low). The first reply is in minutes, and resolution is in hours.
+- When the customer has no SLA, the SLA marked "Default" is used. The setup makes "Standard" (counts business hours only) and "Premium (24 hours)".
+- An SLA with "Count business hours only" is counted with the business days, hours and holidays in "Business hours (SLA clock)" in "Settings". Japanese holidays for this year and next year are added at setup. Add the New Year holidays and so on by hand.
+- While the ticket is "Waiting for customer", the clock stops, and the resolution due time is moved later by the time it was stopped.
 - When little time is left (less than a quarter of the whole time, or less than 30 minutes) and when the due time has passed, the assignee is told by bell and mail. When there is no assignee, all agents are told.
 
-### Canned replies and knowledge
-- Choose from 「定型文…」 (canned replies) in the reply box to put the text in the body. `{name}` (the customer's name), `{ticket_no}`, `{subject}` and `{link}` are replaced with the ticket's values. If the canned reply has a status, 「送ったあとの状態」 changes too. Add canned replies from 「定型文」 in the top bar.
-- 「ナレッジ」 (knowledge) in the right pane shows articles that match the subject, and you can search. Click one to put it in the reply: the title and link for a published article, the body for others.
-- 「このチケットからナレッジを作る」 (make knowledge from this ticket) makes a draft article.
+### Templates and knowledge
+- Choose from "Templates…" in the reply box to put the text in the body. `{name}` (the customer's name), `{ticket_no}`, `{subject}` and `{link}` are replaced with the values of the ticket. If the template has a status, "Status after sending" changes too. Add templates from "Templates" in the menu at the top.
+- "Knowledge" in the right column shows articles that match the subject. You can also search. Click an article to put it in the reply: the title and link for a published article, the body for others.
+- "Make knowledge from this ticket" makes a draft article.
 
 ### The customer side
-The customer door is `https://your-exment/support` (while both "Support Desk: customer portal" and 「使う」 (use) in 「お客様の窓口（ログインなし）」 (customer door, no login) in 「設定」 are on).
+The customer portal is `https://your-exment/support` (when both "Support Desk: customer portal" and "Use" in "Customer portal (no login)" in "Settings" are on).
 
 | URL | Content |
 | --- | --- |
-| `/support` | The top of the door: search the FAQ, make a request, see my requests |
-| `/support/request` | The request form (no login). Name, email address, subject and content are required; up to 5 files (10 MB each) |
+| `/support` | The top page of the portal. Search the FAQ, make a request, and check your requests |
+| `/support/request` | The request form (no login). Name, email address, subject and content are required. Up to 5 files (up to 10 MB each) |
 | `/support/faq` | The published knowledge (FAQ) |
-| `/support/mine` | See my requests. Enter an email address to get a link to the list of requests by mail (valid for 7 days) |
-| `/support/t/…` | The page of one ticket, opened from the link in the mail |
+| `/support/mine` | Check your requests. Enter your email address, and a link to the list of your requests comes by mail (valid for 7 days) |
+| `/support/t/…` | The page of one ticket. Open it from the link in the mail |
 
-- The ticket page shows how far the ticket has got (受付 received, 対応中, 解決, 完了) and the conversation (internal notes are not shown). The customer can send a reply and files, and press 「解決しました」.
-- The link stops opening 30 days after the ticket is closed (「リンクの期限」 link expiry in 「設定」).
-- A ticket with 「開くときに確認のコード」 on in the right pane opens only with a 6-digit code sent to the registered address.
-- When a customer who logs in (role group 「サポートデスク お客様」) opens "サポートデスク", they see the list of their requests (`/plugins/exment_support_desk/my`). A contact with 「お客様の管理者」 (customer manager) sees all the company's requests.
+- On the ticket page, the customer sees how far it has got (received, open, resolved, closed) and the conversation (internal notes are not shown). They can send a reply and files, and click "It is solved".
+- The link stops opening 30 days after the ticket is closed ("Link expiry" in "Settings").
+- A ticket with "Verification code to open" on in the right column opens only after entering a 6-digit code sent to the registered email address.
+- When a customer who logs in (role group "Support Desk customers") opens "Support Desk", they see the list of their requests (`/plugins/exment_support_desk/my`). A customer contact who is a "Customer administrator" sees all the requests of the company.
 
 ### Mail intake
-- In 「メールで受け付ける（IMAP）」 (receive by mail) in 「設定」, turn on 「受信する」 (receive), and enter the IMAP server, port and encryption (SSL/TLS or STARTTLS), user name, password and folder. The password is stored encrypted.
-- Mail is received every 5 minutes (up to 50 mails at a time), or at once with 「いますぐ受信する」 (receive now). Unread mail is read and marked as read.
-- Mail in ISO-2022-JP and Shift_JIS and attachments (up to 20 per mail) are taken in.
-- A new mail becomes a 「新規」 ticket, and the customer gets a receipt mail (number and link). "Re:" and the like are taken off the subject. If the text has words such as 「至急」「緊急」「止まって」 (urgent, stopped), the priority is set to 「高」 (high).
-- If the sender's address is a registered contact, the ticket belongs to that customer. If not, it goes to the customer whose 「メールのドメイン」 (mail domains) match the address's domain, and a contact is made. For unknown senders, 「知らない差出人」 (unknown senders) chooses between making a ticket (with no customer) and not taking the mail in.
-- For replies by mail and for mail that may be spoofed, see "Replies and internal notes" above and "Safety" below.
+- In "Receive mail (IMAP)" in "Settings", turn on "Receive", and enter the IMAP server, port, encryption (SSL/TLS or STARTTLS), user name, password and folder. The password is stored encrypted.
+- Mail is received every 5 minutes (up to 50 mails at a time). You can also receive by hand with "Receive now". Unread mail is taken in and marked as read.
+- Mail in ISO-2022-JP and Shift_JIS, and attachments (up to 20 per mail), can be taken in.
+- A new mail becomes a "New" ticket, and the customer gets a confirmation mail (ticket number and link). "Re:" and the like are removed from the subject. If the body has words such as 「至急」, 「緊急」 or 「止まって」 (urgent, emergency, stopped), the priority is set to "High".
+- If the sender's address is a registered contact, the ticket belongs to that customer. If not, it goes to the customer whose "Mail domains" match the domain of the address, and a contact is made. For mail from unknown senders, choose in "Unknown senders" whether to make a ticket (with no customer) or not to take it in.
+- For how reply mail and mail that may be spoofed are handled, see "Replies and internal notes" above and "Rules for safety" below.
 
 ## Tickets from monitoring and error logs
-Monitoring can make tickets through the API. The key is on the settings page.
+Tickets are made from the notices of Zabbix, Mackerel, Prometheus Alertmanager and Azure Monitor, and from the error logs of applications (from 1.1.0). The same problem is put into one ticket with a count, and a recovery notice can also close it.
 
+```
+A monitoring tool sends an alert
+  → /support/intake/alert (received with the key of the sender)
+  → If an open ticket for the same problem exists, count and write a note / if not, a new ticket (not shown to the customer at first)
+  → Link the IT asset by host name or IP address (the asset's customer becomes the ticket's customer)
+  → A recovery notice writes a "Recovered" note (resolved or closed, depending on the settings)
+```
+
+There is one URL to send to: `https://your-exment/support/intake/alert`. It works only while both "Support Desk: agent desk" and "Support Desk: customer portal" are on in Feature Management (404 while they are off).
+
+### 1. Make a sender
+
+![The senders of "Tickets from monitoring and error logs" in the settings](ja/img/plugin_support_desk/sd_source.png)
+1. In "Settings" of Support Desk > "Tickets from monitoring and error logs" > "Senders", choose the monitoring tool, enter a name, and press [Add sender].
+2. The "Key" and the "Signing secret" are shown only once. Write them down. Support Desk keeps only their hashes. If you lose them, press [Make the key again].
+3. Decide the settings of the sender, set it to "Use" and save. A sender just made is "Not in use".
+
+| Setting | What it is | First value |
+| --- | --- | --- |
+| Use | Whether to receive with this key | Not in use |
+| Recovery notices | Only write "Recovered" / write it and set "Resolved" / write it and set "Closed" | Only write |
+| Flapping | If it happens again within these minutes after resolved or closed, open the same ticket again instead of making a new one (tag "Flapping"). 0 turns this off | 30 minutes |
+| IT assets | Find the IT asset by host name or IP address and link it to the ticket | Link |
+| Signature | Do not accept notices without a signature (generic and Zabbix only) | Also accept without a signature |
+| Sender IP | Accept only from the addresses and ranges written (for example `192.0.2.0/24`). If empty, from anywhere | Empty |
+
+- There are 4 ways to send the key: the header `X-SD-Key`, `Authorization: Bearer`, Basic authentication in the URL (`https://sd:key@your-exment/support/intake/alert`), and `?key=` in the URL. A key in the URL may stay in the access log, so also limit the sender IP.
+- When you delete a sender, its key stops working at once. The tickets already made stay.
+- The same problem is put into one ticket, and a note is written at the 2nd, 10th, 100th and 1000th time.
+
+### 2. Zabbix (6.0 or later)
+1. In Zabbix "Alerts" > "Media types" > "Create media type", choose the type "Webhook", and paste the content of the plugin's `support-desk/tools/zabbix/exment-support-desk-webhook.js` into the script.
+2. In the parameters, enter `sd_url` (the URL above), `sd_key` (the key), `sd_secret` (the signing secret; empty if not used), and `{EVENT.VALUE}`, `{EVENT.ID}`, `{TRIGGER.ID}`, `{ALERT.SUBJECT}`, `{ALERT.MESSAGE}`, `{HOST.HOST}`, `{HOST.IP}`, `{EVENT.SEVERITY}`, `{EVENT.NSEVERITY}`, `{EVENT.TAGS}`, `{EVENT.OPDATA}` and so on (for the list of names, see [the plugin's docs](https://github.com/exceedone/exment-plugins/tree/main/support-desk#2-zabbix60-以降)). When the customer is fixed, put the customer code in `customer`.
+3. When "Process tags" is on, the Zabbix problem gets the tag `sd_ticket` (the ticket number).
+4. Make "Problem" and "Problem recovery" in the message templates, and send them with "Operations" and "Recovery operations" of an action.
+
+What counts as the same problem: the trigger ID.
+
+### 3. Mackerel
+1. In Mackerel "Channels" > "Notification groups", make a Webhook channel.
+2. In the URL, enter `https://sd:key@your-exment/support/intake/alert` (Basic authentication) or `…/support/intake/alert?key=key`. The Mackerel Webhook has no signature, so it is safer to write Mackerel's sending addresses in the sender IP.
+3. The content to notify is "Alerts". Other notices, such as tests, do nothing when received.
+
+What counts as the same problem: the host (when there is no host, such as for external monitoring, the kind of alert) and the name of the monitor. A notice with `status` `ok`, or with `isOpen` `false`, counts as a recovery.
+
+### 4. Prometheus Alertmanager
+```yaml
+receivers:
+  - name: exment-support-desk
+    webhook_configs:
+      - url: https://your-exment/support/intake/alert
+        send_resolved: true
+        http_config:
+          authorization:
+            type: Bearer
+            credentials: key
+```
+The alerts in one notice (up to 50) are handled one by one. What counts as the same problem is the `fingerprint` of the alert. The host is read from the label `instance` (without the port), `host`, `hostname` or `nodename`; the subject from the annotation `summary` (`alertname` if there is none); the severity from the label `severity`; and the customer from the label `customer`.
+
+### 5. Azure Monitor
+1. Add a Webhook action to an "Action group". The URI is `https://your-exment/support/intake/alert?key=key`. Set "Enable the common alert schema" to "Yes".
+2. Use that action group in the alert rule.
+
+What counts as the same problem: the alert rule and the target resource. A notice with `monitorCondition` `Resolved` counts as a recovery. The severity is Sev0 → Urgent, Sev1 → High, Sev2 → Normal, Sev3 and Sev4 → Low.
+
+### 6. Generic (JSON) and application logs
 ~~~sh
 curl -X POST https://your-exment/support/intake/alert \
-  -H "X-SD-Key: (the key on the settings page)" \
+  -H "X-SD-Key: key" \
   -H "Content-Type: application/json" \
   -d '{"title":"Disk full on web01","source":"web01.example.co.jp","severity":"error","detail":"/var 98%"}'
 ~~~
 
 | Field | Meaning |
 | --- | --- |
-| `title` (required) | Subject (`message` also works) |
-| `source` | Where it happened (`host` also works). When its domain matches a customer's mail domain, the ticket belongs to that customer |
-| `severity` | Becomes the priority (`level` also works): critical, emergency, alert, fatal → urgent; error, high → high; others → normal |
-| `fingerprint` | Marks the same error (made from the source and the subject when missing) |
+| `title` (required) | Subject (`message` is also accepted) |
+| `source` | Where it happened (host name, URL). If its domain is the same as a customer's "Mail domains", the ticket belongs to that customer. It is also used to find the IT asset |
+| `ip` | IP address (used to find the IT asset) |
+| `severity` | critical, error, warning, info and so on. It becomes the priority |
+| `status` | `resolved`, `ok`, `recovered` and so on count as a recovery |
+| `fingerprint` | A mark to put the same problem together (when missing, it is made from the source and the subject without numbers) |
 | `detail` | Body |
 | `customer` | Customer code |
+| `url` | The URL of the monitoring screen (http and https only) |
 
-A system that can pass the original mail (as a Postfix pipe) can POST it to `/support/intake/mail` (the same key).
+### 7. Signature (generic and Zabbix)
+When "Signature" of the sender is on, notices without these 2 headers, notices that do not match, and notices more than 5 minutes before or after are not accepted.
+- `X-SD-Timestamp`: the time of sending (UNIX time in seconds)
+- `X-SD-Signature`: `sha256=` and the hex of the HMAC-SHA256 of "time + `.` + body" with the signing secret
 
-- Tickets from monitoring are hidden from the customer at first.
-- When "Support Desk: customer portal" is off in Feature Management, `/support/intake/alert` and `/support/intake/mail` return 404.
+### 8. Linking IT assets
+When the "Name" of an IT asset is the same as the host name or the first part of the host name (`web01` of `web01.example.co.jp`), or when the IP address or the host name is written as one word in "Location / IP address", that asset is linked to the ticket.
 
-## Safety
-- Customer links are long numbers that cannot be guessed, and only their hashes are stored. A link shows that one ticket only (no internal notes, other customers or agents' addresses).
-- One-time codes last 10 minutes, 5 tries, once. Per link, codes can be sent 5 times an hour and wrong codes are allowed 10 times a day (beyond that, the link's code cannot be used until the next day).
-- A ticket number in a subject adds the mail to that ticket only from the requester, CC or the same company.
-- By default (recommended), only mail that passed the receiving server's check (DMARC, or DKIM / SPF aligned with the From domain) is trusted. Mail that cannot be checked is taken in as "possibly spoofed": no Cc is added and no contact is made; a reply to an existing ticket becomes an internal note hidden from the customer (tag "要確認"). The setting can be changed to "suspect only mail that failed the check".
-- The request form does not show a link on the page after sending: it mails the link to the address entered. Until that link is opened, the ticket has the tag "メール未確認" and no contact is made.
+### The older shared key
+The single key of 1.0.9 and before ("Shared key" in the settings) is used for the mail intake `/support/intake/mail`. It can be POSTed from a system that can send the original mail as it is, such as a Postfix pipe. On sites that used it before, alerts are still accepted as before (without the new behavior such as recovery). "Do not accept alerts with the shared key" stops this. On a newly set up site, they are not accepted from the start.
+
+## Importing IT assets from monitoring tools (data sync)
+
+![A data sync connection (Mackerel → IT assets)](ja/img/plugin_support_desk/sd_asset_sync.png)
+With "Data sync" of Exment 7.3 or later, the hosts of Mackerel and Zabbix can be imported as IT assets (from 1.1.0; it does not appear on Exment 7.2).
+
+### What is synced in which direction
+| Tool | Direction | What is imported | Fields of the IT asset |
+| --- | --- | --- | --- |
+| Mackerel | Mackerel → Exment | Hosts (services and roles too) | Only what the tool knows, such as name, IP address, OS, model, serial and sync state |
+| Zabbix | Zabbix → Exment | Hosts (host groups too) | The same |
+
+Fields written by people, such as customer, user and notes, are not changed. Nothing is written from Exment to the tools.
+
+### Settings
+1. In "Admin Setting" > "Feature Management", turn on "Data sync".
+2. On the data sync screen, make a "Connection". Mackerel needs an API key, and Zabbix needs the URL and an API token. Read-only rights are enough for both (the key values are not written in the manual; make them on the admin screen of each tool).
+3. Make a "Mapping" and set its target to the IT asset table.
+4. First, check with "Dry run" which assets it links to, then set it to "Use".
+
+### How it links, when changes collide, and when things are deleted
+- The first setting is "Link only" to the IT assets that already exist. The order of search is: the asset linked before → serial number → asset number → name (the FQDN, or its first part) → IP address.
+- When 2 or more assets match, it does not link and writes this in the result of the sync. A person should fix it.
+- With "Make new IT assets", an asset is made for a host that matches no asset. The customer can be decided with a table of "group = customer code" (host groups in Zabbix, services in Mackerel).
+- The asset of a host removed from the tool (including hosts turned off in Zabbix and retired in Mackerel) is not deleted; it gets the mark "Sync state: Retired".
+
+### Interval, running by hand, stopping and the log
+- The sync runs every 5 minutes, following the rules of data sync (the [task schedule](/additional_task_schedule) is needed). To run it at once, press [Sync now] on the data sync screen.
+- To stop it, set that mapping to "Not in use". To stop everything, turn off "Data sync" in Feature Management. The imported assets stay.
+- The results (the number imported, assets not linked, errors) can be seen in the run records on the data sync screen.
+
+## Rules for safety
+- Customer links use long strings that cannot be guessed, and only their hashes are stored in the database. A link shows only that one ticket (internal notes, other customers and the agents' email addresses are not shown).
+- A verification code is valid for 10 minutes, can be entered up to 5 times, and can be used only once. Per link, codes can be sent up to 5 times an hour, and wrong entries are allowed up to 10 times a day (beyond that, the code of that link cannot be used until the next day).
+- Even if a ticket number is in the subject, mail from someone who is not the requester, a CC or a person of the same company is not added to that ticket.
+- The default (recommended) of the sender check is "Trust only mail that passed the receiving server's check (DMARC, or DKIM / SPF aligned with the From domain)". Mail that cannot be checked is taken in as "possible spoofing": no Cc is added and no contact is made. A reply to an existing ticket becomes an internal note that the customer cannot see (tag "要確認", needs checking). The setting can be changed to "Suspect only mail that failed the check".
+- The request form does not show the link on the page after sending; it sends the link by mail to the address entered. Until that link is opened, the ticket has the tag "メール未確認" (mail not confirmed), and no contact is made.
 - Auto-replies, bounces and mail from its own address are not taken in.
-- Opening a satisfaction link does not save a rating.
-- Only users who may "edit all" of the ticket table (such as the role group "サポートデスク 担当者") can use the agent desk. "Edit own data only" is not enough.
+- Only opening a satisfaction link does not save an answer.
+- Only users with the permission "Edit all data" on the ticket table (such as the role group "Support Desk agents") can use the agent screen. The permission "Edit own data" is not enough.
 
-### Pages without login
-For safety, Exment does not let a plugin's `config.json` open a page without login. A help desk needs a door for customers without an account, so this plugin registers `/support/...` itself while Exment starts, the same idea as Exment's public forms: the secret in the URL opens one thing only.
+### About pages without login
+For safety, Exment does not let a plugin's `config.json` make pages without login. A help desk needs an entrance for customers who have no account, so this plugin registers the `/support/...` pages by itself when Exment starts. It is the same idea as Exment's public forms: only what can be opened with the secret value in the URL is shown.
 
 ## Common problems
-| Problem | Where to look |
+| Problem | What to check |
 | --- | --- |
-| The setup page does not open, or it is not in the menu | Is "Support Desk: agent desk" on in Feature Management, with your role group chosen? |
-| Mail does not become tickets | Is receiving on in "設定" (settings)? Does "IMAP につながるか試す" (test IMAP) pass? Is the [task schedule](/additional_task_schedule) running (mail is read every 5 minutes)? |
-| Tickets from mail are marked as possibly spoofed | Did you fill in "差出人の確認" (sender check) and "受信サーバーの名前" (the name of the receiving server) in the settings? |
-| `/support` does not open | Are both "Support Desk: customer portal" and the setting for the customer portal (without login) on? |
-| An agent cannot use the desk | Is the agent in the role group "サポートデスク 担当者"? Can the agent edit all data of the ticket table? |
-| An SLA due time is later than expected | An SLA that counts business hours only counts business hours and holidays; it stops while waiting on the customer |
-| A customer link does not open | Has it been more than 30 days since the ticket was closed? Does the ticket need a confirmation code? |
+| The setup screen does not open, or it is not in the menu | Is "Support Desk: agent desk" on in Feature Management? Is your role group chosen? |
+| Mail does not become tickets | Is "Receive" on in "Settings"? Does "Test the IMAP connection" pass? Is the [task schedule](/additional_task_schedule) running (mail is received every 5 minutes)? |
+| Tickets from mail are marked "possible spoofing" | Did you enter "Sender check" and "Receiving server name" in "Settings"? |
+| `/support` does not open | Are both "Support Desk: customer portal" and "Use" in "Customer portal (no login)" in "Settings" on? |
+| An agent cannot use the boxes | Is the agent in the role group "Support Desk agents"? Does the agent have the permission "Edit all data" on the ticket table? |
+| An SLA due time is later than expected | An SLA with "Count business hours only" is counted with business hours and holidays. The clock stops while "Waiting for customer" |
+| A customer link does not open | Have 30 days passed since it was closed ("Link expiry" in "Settings")? Does the ticket need a verification code? |
 
 ## Related
 - [Official plugins](/plugin_official)
