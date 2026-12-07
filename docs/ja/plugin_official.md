@@ -45,7 +45,7 @@
 | kintone 連携（ExmentKintone） | kintone → Exment | kintone のアプリのレコードを、Exment のテーブルに取りこむ | [kintone 連携](/ja/plugin_kintone) |
 | Misoca 取りこみ（ExmentMisoca） | 両方 | Misoca の取引先・品目・見積書・請求書・納品書を営業パックへ。Exment から Misoca へ送る | [Misoca 取りこみ](/ja/plugin_misoca) |
 | freee（ExmentFreee） | 両方 | freee 会計と取引先・品目をやりとりし、請求書を売上の取引として送り、入金の状態を取りこむ | [freee](/ja/plugin_freee) |
-| Backlog の取りこみ（プロジェクト管理の ExmentPMBacklog） | Backlog → Exment | 課題・コメント・添付・Wiki・共有ファイルを、プロジェクト管理へ | [プロジェクト管理](/ja/plugin_pm) |
+| Backlog の取りこみ（プロジェクト管理の ExmentPMBacklog） | Backlog → Exment | 課題・コメント・添付・Wiki・共有ファイルを、プロジェクト管理へ | [Backlog の取りこみ](/ja/plugin_pm_backlog) |
 | 監視のアラートと資産の同期（サポートデスク） | 監視 → Exment | Zabbix・Mackerel などのアラートをチケットに、ホストを IT 資産に | [サポートデスク](/ja/plugin_support_desk) |
 | ユーザーと組織（Exment 本体） | 外 → Exment | LDAP・Active Directory・OAuth（Microsoft 365 / Entra ID・Google）・SAML で、ログインのときにユーザーを作る・更新する | [SSO認証設定](/ja/login_sso) |
 
