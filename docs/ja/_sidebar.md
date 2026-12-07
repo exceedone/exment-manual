@@ -27,6 +27,7 @@
   * [メンテナンスモード](/ja/maintenance)
   * [(上級者向け)冗長化](/ja/redundant)
   * [メール送信設定](/ja/mailsend_setting)
+  * [メールの再送とキュー](/ja/mail_queue)
 
 * 【3. ログイン設定】
   * [ログイン設定](/ja/login_setting)
