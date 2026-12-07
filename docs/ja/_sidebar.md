@@ -114,6 +114,8 @@
         * [資産管理パック](/ja/pack_asset)
         * [契約管理パック](/ja/pack_contract)
         * [総務パック](/ja/pack_general)
+        * [人事パック](/ja/pack_hr)
+        * [申請・承認パック](/ja/pack_request)
       * [プロジェクト管理](/ja/plugin_pm)
       * [サポートデスク](/ja/plugin_support_desk)
       * [Groupware](/ja/plugin_groupware)
