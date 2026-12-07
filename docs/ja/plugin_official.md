@@ -18,7 +18,7 @@
 | --- | --- | --- | --- | --- |
 | [プロジェクト管理](/ja/plugin_pm)（ExmentPM） | プロジェクトと課題（チケット）・ボード・ガントチャート・Wiki・ファイル・Backlog からの取りこみ | なし（自分でテーブルを作る） | 1.12 | 無料 |
 | [サポートデスク](/ja/plugin_support_desk)（ExmentSupportDesk） | IT サポートと問い合わせの窓口。メール受付・ログインなしの進み具合の共有・顧客ポータル・SLA・ナレッジ・監視のアラートの受け口 | なし（自分でテーブルを作る） | 1.3 | 無料 |
-| [Groupware](/ja/plugin_groupware)（ExmentGroupware） | Web メール、ファイル共有の Office ファイルをブラウザーで開く・編集する | なし | 0.6 | 無料 |
+| [Groupware](/ja/plugin_groupware)（ExmentGroupware） | Web メール・Office ファイルをブラウザーで開く・編集する・チャット（通話）・カレンダーの連携（ICS・Google・Microsoft 365） | なし | 0.6 | 無料 |
 | [営業](/ja/plugin_crm)（ExmentCRM） | ホーム・パイプライン・案件の詳細・今日の訪問とフォロー・予実 | 営業パック | 0.1 | 無料 |
 | [帳票](/ja/plugin_sales)（ExmentSales） | 見積・注文請書・納品書・請求書・領収書を、左で入力して右の A4 で見ながら作る | 営業パック | 0.1 | 無料 |
 | [資産の管理](/ja/plugin_assets) | 資産の数・貸し出しと返却・棚卸し（QR）・保守の期限 | 資産パック | 公開の準備中 | 無料 |
