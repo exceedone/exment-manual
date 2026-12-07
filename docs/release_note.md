@@ -7,8 +7,8 @@
 - Docker ([docker-exment](https://github.com/exceedone/docker-exment)): the MariaDB container is 10.11 instead of 10.4, and the PHP image is on Debian 13. The nginx, redis and phpMyAdmin images are fixed to a version line ([Docker setup](/install_docker)). The data of a MariaDB container is upgraded when 10.11 first starts on it; take a backup before.
 - <span class="red bold">New features are off at first.</span> Turn them on in [Feature management](/feature).
 - **New features**
-    - Site design (themes): choose a theme on [Appearance] and set its colors and logo. The left menu is split into the settings and the daily screens. The first theme is the official plugin "Corporate" ([Site design](/site_theme)). Off at first
-    - Automatic thinning of older file versions: older versions of attachments and of the file server go to the trash every night by a policy ([Version thinning](/version_thinning)). Off at first
+    - Site design (themes): choose a theme on [Appearance] and set its colors and logo. The left menu is split into the settings and the daily screens. The first theme is the official plugin "Corporate". Off at first
+    - Automatic thinning of older file versions: older versions of attachments and of the file server go to the trash every night by a policy. Off at first
     - Feature management is shown in the tabs Core, Integrations, AI and Plugins
     - The API rate limit can be set on the system settings screen; empty or 0 means 60. `EXMENT_API_MAX_RATE_LIMIT` in .env wins when set ([#2533](https://github.com/exceedone/exment/pull/2533), [When the API returns 429](/additional_429_too_many))
     - Teams channel notifications accept a Power Automate workflow URL too. Webhook URLs work as before
