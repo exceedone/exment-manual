@@ -107,6 +107,7 @@
   * [LINE連携](/ja/line)
   * [安否確認](/ja/safety_check)
   * [ログ](/ja/logs)
+    * [ログの見張り](/ja/log_watch)
 
 * 【10. 機能拡張】
   * [API設定](/ja/api)

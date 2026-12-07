@@ -25,6 +25,8 @@ Màn hình được chia thành "Tính năng của Exment" ở trên và "Plugin
 | Giới hạn truy cập theo quốc gia | Chỉ cho phép truy cập từ các quốc gia đã chọn, theo quốc gia của địa chỉ IP. (từ v7.3.2 trở đi) [Giới hạn truy cập theo quốc gia](/vi/country_filter) |
 | Rà soát tài khoản không sử dụng | Thông báo cho người dùng lâu không đăng nhập, và tạm dừng tài khoản nếu vẫn không được sử dụng. Cũng tạm dừng, khôi phục thủ công và kiểm tra ngày nghỉ việc. Chỉ quản trị viên hệ thống. Khóa `account_inactivity`. (từ v7.3.2 trở đi) [Tài khoản không sử dụng](/vi/account_inactivity) |
 | Rà soát quyền định kỳ | Người được chỉ định cho từng tổ chức rà soát nhóm vai trò, tổ chức, v.v. của người dùng: Giữ nguyên / Gỡ bỏ / Thay đổi. Khóa `access_review`. (từ v7.3.2 trở đi) [Rà soát quyền](/vi/access_review) |
+| Cảnh báo nhật ký | Mỗi giờ, xem nhật ký của 1 giờ trước và báo cho quản trị viên hệ thống qua chuông và email khi có: xuất hoặc đọc dữ liệu số lượng lớn, đăng nhập hoặc xuất vào ban đêm, thay đổi quyền hệ thống, đăng nhập thất bại liên tiếp hoặc bị khóa. Chỉ quản trị viên hệ thống dùng được. Khóa: `log_alerts`. (từ v7.3.2 trở đi) [Giám sát nhật ký](/vi/log_watch) |
+| Phát hiện giả mạo nhật ký | Nối nhật ký thao tác, đăng nhập, thay đổi nhóm vai trò và đọc/ghi dữ liệu bằng hàm băm có khóa để phát hiện việc sửa hoặc xóa. Khóa và nơi gửi bản sao được đặt trong cấu hình máy chủ. Chỉ quản trị viên hệ thống dùng được. Khóa: `log_integrity`. (từ v7.3.2 trở đi) [Giám sát nhật ký](/vi/log_watch) |
 
 Với mỗi tính năng, bạn quyết định 3 mục sau.
 

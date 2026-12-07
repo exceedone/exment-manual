@@ -42,6 +42,8 @@ New features of Exment itself:
 | Access by country | Lets in only the access from the countries chosen, by the country of the IP address ([Access by country](/country_filter)) | `country_filter` |
 | Review of accounts not used | Tells the users who have not signed in for a long time, and stops the account if it is still not used. Also stopping and bringing back by hand, and leaving dates (v7.3.2 or later) ([Accounts not used](/account_inactivity)) | `account_inactivity` |
 | Periodic review of permissions | The people chosen for each organization review the users' role groups, organizations and so on: keep, remove or change (v7.3.2 or later) ([Review of permissions](/access_review)) | `access_review` |
+| Alerts of the logs | Every hour, reads the logs of the hour before and tells the system administrators by the bell and by mail of many exports or reads, sign-ins or exports at night, changes of the permissions of the system, and repeated failed sign-ins or locks. (v7.3.2 and later) [Watching the logs](/log_watch) | `log_alerts` |
+| Tamper detection of the logs | Chains the logs of operations, sign-ins, role group changes and data reads and writes with a keyed hash, so that a change or a deletion is found. The key and where the copies go are set on the server. (v7.3.2 and later) [Watching the logs](/log_watch) | `log_integrity` |
 
 Note: File sharing is shown only in versions that have it.
 
