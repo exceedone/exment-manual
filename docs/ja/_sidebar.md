@@ -126,6 +126,8 @@
       * [申請と承認](/ja/plugin_requests)
       * [人事](/ja/plugin_hr)
       * [総務](/ja/plugin_ga)
+      * [添付ファイルの一括ダウンロード](/ja/plugin_attachment_export)
+      * [企業テーマ](/ja/plugin_theme_corporate)
       * [データ同期](/ja/sync)
         * [kintone 連携](/ja/plugin_kintone)
         * [Misoca 取りこみ](/ja/plugin_misoca)
