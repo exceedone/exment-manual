@@ -31,4 +31,4 @@ Labels with a QR code that opens the page of the asset, its number and name, up 
 ![QR labels](img/plugin_apps/assets_7-labels.png)
 
 ## Maintenance dates
-The asset pack has no maintenance column. An administrator presses "Add the column 'Next maintenance'" on the home to add a date column to the assets (a column of that name that is there is used).
+The asset pack has no maintenance column. An administrator presses 'Add the column "Next maintenance"' on the home to add a date column to the assets (a column of that name that is there is used).

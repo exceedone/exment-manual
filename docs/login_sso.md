@@ -74,6 +74,36 @@ Example of a provider:
 - Active Directory
 
 
+## Sync of users and organizations
+This section explains how Exment users are made and updated when people log in with OAuth (Microsoft 365, Entra ID, Google and others), SAML or LDAP (Active Directory). There is no way to sync with the users and organizations of other services at set times.
+
+### What is synced in which direction
+| Other service | Direction | Exment | When |
+| --- | --- | --- | --- |
+| Users (name, email address and other mapped fields) | → | Users | At login. When "Create User" is YES, users who are not there are made. When "Update User Info" is YES, the user is updated at every login from the second one |
+| Avatar | → | Avatar of the login user | When the user is made, and when "Update User Info" is YES |
+| (none) | → | Role groups | Only when a user is newly made, the user is put in the role groups of "Role Setting". They are not changed later |
+| Organizations, groups, departments | — | Organizations | Not synced |
+
+Nothing is written from Exment to the other service.
+
+### Interval and running by hand
+- It runs only when that person logs in. There is no way to run it at set times (directory sync, SCIM).
+- The information of people who do not log in is not updated.
+
+### When changes collide, and when things are deleted
+- When "Update User Info" is YES, the values of the other service overwrite the values changed in Exment. When it is NO, the Exment values stay after the user is made.
+- Even if a user is deleted or stopped in the other service, the Exment user stays as it is. That person can no longer log in by SSO, but login with a password and API keys may still remain. For people who left, also stop or delete the login user in Exment.
+- Put organizations in from other systems with [Data import](/data_import_export) or [API for the members of organizations and role groups](/api_members).
+
+### How to stop it, and the log
+- When you "Deactivate" a login setting, login by that method and the making and updating of users stop. The users already made stay.
+- When a user is made, and whether each login succeeded, are kept in the login records of the log management.
+
+### Keys and permissions
+- Each method needs a client ID and secret (OAuth), the certificate of the IdP (SAML), or the bind user and password (LDAP). Make the values on the admin screen of the other service, following the steps on the page of each method.
+- System administrators can use the login setting screen.
+
 ## Login setting management method
 1. As a system administrator, open "Admin Setting" → "Login Setting" in the left menu (the URL is `http(s)://(Exment URL)/login_setting`).
 2. Press "+ New" at the top right.
@@ -92,8 +122,8 @@ Example of a provider:
     | Role Setting | Shown when "Create User" is YES. The role groups that a new user gets from the start |
     | Update User Info | YES: at every login, the Exment user information is updated with the provider's values |
 
-7. In "Login Button Setting", decide the name and colours of the button on the login page (OAuth, SAML).
-8. Press "Submit" to save. The login is not active yet.
+7. In "Login Button Setting", decide the name and colors of the button on the login page (OAuth, SAML).
+8. Click "Submit" to save. The login is not active yet.
 9. On the edit screen, press "Login Test" at the top right and check that the login works.
 10. Press "Activate". Now the login can be used on the login page.
 
@@ -125,7 +155,7 @@ Note: this item appears only when "Show Default Login" is NO. It works when ther
 Enter this when you want to decide the domains that are allowed to log in. If there are several, enter them separated by line breaks.  
 When a user of a domain other than the ones entered logs in, an error appears.  
 
-Example: to let in only the company's `example.com` accounts, enter `example.com`.
+Example: to allow only the accounts of the company's `example.co.jp`, enter `example.co.jp`.
 
 
 ### Disable SSO login settings
