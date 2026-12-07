@@ -19,6 +19,7 @@
   * [Update](/update)
   * [Additional settings](/quickstart_more)
   * [Tuning](/tuning)
+  * [When Exment feels slow](/performance)
   * [Security check](/security_check)
     * [Where the encryption keys are](/data_key_provider)
   * [Access by country](/country_filter)

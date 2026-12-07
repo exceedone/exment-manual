@@ -19,6 +19,7 @@
   * [アップデート](/ja/update)
   * [追加設定](/ja/quickstart_more)
   * [チューニング](/ja/tuning)
+  * [遅いと思ったら、この順で見る](/ja/performance)
   * [セキュリティチェック](/ja/security_check)
     * [暗号化の鍵の置き場所](/ja/data_key_provider)
   * [国別のアクセス制限](/ja/country_filter)

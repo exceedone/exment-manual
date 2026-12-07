@@ -19,6 +19,7 @@
   * [Cập nhật phiên bản](/vi/update)
   * [Thiết lập bổ sung](/vi/quickstart_more)
   * [Tinh chỉnh hiệu năng](/vi/tuning)
+  * [Khi thấy Exment chậm](/vi/performance)
   * [Kiểm tra bảo mật](/vi/security_check)
   * [Giới hạn truy cập theo quốc gia](/vi/country_filter)
   * [Tác vụ theo lịch](/vi/scheduled_jobs)
