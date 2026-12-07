@@ -13,6 +13,24 @@ Note: this screen is available in Exment v7.2.1 or later.
 
 The page has three parts: "Features of Exment" at the top, "Plugins" below it, and "Free official plugins (bundled with Exment)". The "Manual" link of each row opens the manual of that feature.
 
+### Categories (tabs)
+* Exment v7.3.3 or later.
+
+There are many features, so "Features of Exment" is shown in four tabs. A tab with no feature is not shown.
+
+| Tab | Features in it |
+| --- | --- |
+| Core | The features of Exment itself (file sharing, Studio, the trash, log management and more) |
+| Integrations | The features that connect to other services (notifications to Teams, LINE WORKS, Chatwork and webhooks, data sync, the API). Data goes outside the site: check where it goes before you turn one on. |
+| AI | The features that give data to an AI, or let an AI read and write data (the AI assistant, AI-OCR, MCP and more). Data is sent to the AI service. |
+| Plugins | The plugins installed, and their features |
+
+- The choices of every tab are saved together by [Save].
+- A tab changed and not saved yet is marked.
+- The search above looks in the features of every tab (all the tabs show their contents meanwhile).
+- The tab you opened is remembered while the browser tab is open. `#core`, `#integration`, `#ai` and `#plugin` in the URL open that tab.
+- Plugin developers can choose the tab of their feature with `category` of `Features::register()` ([For plugin developers](/feature?id=for-plugin-developers)).
+
 ### Example: let only the sales department use file sharing
 1. In "Features of Exment", turn on "Use" of "File sharing".
 2. In "Who may use it", choose "Users of the chosen role groups" and choose the role group of the sales department.
