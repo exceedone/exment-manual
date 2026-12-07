@@ -27,7 +27,10 @@ https://dbushell.com/Nestable/
 #### PhpSpreadsheet
 https://github.com/phpoffice/phpspreadsheet
 
-#### SpOut
+#### OpenSpout (từ v7.4)
+https://github.com/openspout/openspout
+
+#### SpOut (đến v7.3)
 https://github.com/box/spout
 
 #### TinyMCE
