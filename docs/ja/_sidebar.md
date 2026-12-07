@@ -97,6 +97,7 @@
   * [ファイル共有](/ja/file_server)
   * [帳票をメールで送る](/ja/sales_documents_send)
   * [帳票を写す・まとめる・毎月作る](/ja/sales_documents_flow)
+  * [ファイル共有を WebDAV で開く](/ja/file_server_webdav)
   * [テンプレート](/ja/template)
   * [帳票のレイアウト](/ja/document_layout)
     * [発行元](/ja/document_issuer)
