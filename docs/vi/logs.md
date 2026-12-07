@@ -62,6 +62,11 @@ Query string của HTTP request, hoặc giá trị POST.
 Ngày giờ đã thao tác.
 
 
+- ##### Qua (v7.3.2 trở đi)
+Thao tác đi qua AI được đánh dấu: "AI (MCP)" với máy chủ MCP của Exment, "AI" với trợ lý AI hoặc công cụ AI tự báo như vậy. Để trống với thao tác của người trên màn hình hoặc xử lý của hệ thống. Người dùng và quyền vẫn là của API key hoặc của lần đăng nhập, như trước.  
+Công cụ AI gọi API (bằng API key hoặc token OAuth) có thể gửi header `X-Exment-Via: ai` (hoặc `mcp`). Header này chỉ được đọc với API, không bao giờ đọc trên màn hình.  
+Dấu này cũng hiện cạnh "Người cập nhật" khi so sánh lịch sử thay đổi của dữ liệu.
+
 ### Khác
 - Trong "Dữ liệu nhập/Truy vấn", giá trị của các mục sau là thông tin mật, nên được thay bằng chuỗi "***" (che) rồi mới lưu.
     - password

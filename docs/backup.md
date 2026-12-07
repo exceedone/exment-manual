@@ -345,6 +345,8 @@ php artisan exment:restore (zip file name)
 php artisan exment:restore (zip file name) --yes
 ~~~
 
+From v7.3.2, after a restore the command prints the same notes as the screen: that the config files of the backup were skipped, and that the table definition of the backup is cut short (its tables are kept).
+
 <h3 id="change_backup_target"><a href="#change_backup_target" data-id="change_backup_target" class="anchor"><span>(For advanced users) Change backup destination</span></a></h3>
 
 Usually, the backup files are put inside the web server.  
