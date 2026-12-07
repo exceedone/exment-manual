@@ -230,6 +230,23 @@ Khi đó, hãy khôi phục theo một trong hai cách sau.
 - Tệp sao lưu đã đặt được thêm vào danh sách bản sao lưu. Hãy khôi phục theo các bước ở "Chọn từ danh sách bản sao lưu" ở trên.
 
 
+### Khôi phục bản sao lưu của phiên bản cũ (từ v7.3.2)
+- Bản sao lưu tạo bằng phiên bản cũ (như v6.2) có thể khôi phục như vậy. Sau khi khôi phục, cơ sở dữ liệu được chuyển sang dạng của phiên bản này.
+- Một số bản sao lưu của phiên bản cũ có phần định nghĩa bảng bị dừng giữa chừng (công cụ cơ sở dữ liệu dừng lại khi tạo bản sao lưu). Khi đó, bảng của các bảng tùy chỉnh được tạo lại từ thiết lập bảng có trong bản sao lưu rồi mới nạp dữ liệu; các cột chỉ mục cũng được tạo theo thiết lập của cột.
+- Khi bản sao lưu đã được chuyển đổi, cuối cùng sẽ hiện "Bản sao lưu đã được chuyển đổi cho phù hợp với phiên bản này (n chỗ)". Những gì đã làm được ghi trong nhật ký của lần chạy.
+- Bản sao lưu thật sự thiếu (ví dụ không có thiết lập bảng) vẫn dừng như trước, với thông báo "Chưa khôi phục gì: cơ sở dữ liệu không thay đổi."
+
+### Khi không thành công, hãy gửi nhật ký của lần chạy
+Khi sao lưu hoặc khôi phục không thành công, hãy gửi nhật ký của lần chạy đó khi liên hệ. Trong một tệp có những gì đã kiểm tra, đã chuyển đổi, và dừng ở đâu, vì sao. Nhật ký chỉ có tên bảng, tên cột và số lượng; không có giá trị của dữ liệu, mật khẩu hay nội dung .env.
+
+- Trên màn hình (quản trị viên hệ thống): ở "Lịch sử chạy" của màn hình sao lưu, nhấn [Tải nhật ký] của lần chạy đó. Màn hình nhật ký chi tiết cũng có [Tải nhật ký].
+- Trên máy chủ: nhật ký của từng lần chạy nằm ở `storage/app/backup-runs/` (`<số>.log`). Khi chạy bằng lệnh, cuối cùng dòng "Nhật ký: ..." cho biết vị trí.
+- Để hiện nhật ký cả trên màn hình của lệnh, thêm `-v`.
+
+```
+php artisan exment:restore 20261202120000 -v
+```
+
 ### Khi màn hình sao lưu hoặc lệnh hiển thị lỗi
 Màn hình sao lưu hoặc lệnh có thể hiển thị thông báo như sau.
 
