@@ -13,6 +13,7 @@
   * [システム設定](/ja/system_setting)
   * [機能の管理](/ja/feature)
   * [ダークモード](/ja/dark_mode)
+  * [アイコンの統一](/ja/icon_set)
   * [営業（CRM・SFA）](/ja/feature_sales)
   * [基本情報](/ja/base_info)
   * [アップデート](/ja/update)

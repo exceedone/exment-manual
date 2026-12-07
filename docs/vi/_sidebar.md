@@ -13,6 +13,7 @@
   * [Thiết lập hệ thống](/vi/system_setting)
   * [Quản lý tính năng](/vi/feature)
   * [Chế độ tối](/vi/dark_mode)
+  * [Thống nhất biểu tượng](/vi/icon_set)
   * [Bán hàng (CRM / SFA)](/vi/feature_sales)
   * [Thông tin cơ bản](/vi/base_info)
   * [Cập nhật phiên bản](/vi/update)
