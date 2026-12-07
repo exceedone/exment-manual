@@ -28,6 +28,7 @@
   * [権限の見直し（棚卸し）](/ja/access_review)
   * [国別のアクセス制限](/ja/country_filter)
   * [メンテナンスモード](/ja/maintenance)
+  * [サイトのデザイン（外観・テーマ）](/ja/site_theme)
   * [(上級者向け)冗長化](/ja/redundant)
   * [メール送信設定](/ja/mailsend_setting)
   * [メールの再送とキュー](/ja/mail_queue)
