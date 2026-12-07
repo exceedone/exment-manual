@@ -2,8 +2,12 @@
 ※パッチ・脆弱性リストは[こちら](/ja/patch_weakness)
 
 ## v7.3.4 (2026/12/xx)
-- `composer update`（zip で入れたサイトは差しかえ）のあと、`php artisan exment:update` を実行してください。データベースの更新があります（同梱パックの明細を表の形にします）。
+- `composer update`（zip で入れたサイトは差しかえ）のあと、`php artisan exment:update` を実行してください。データベースの更新があります（同梱パックの明細を表の形にします）。コマンドを実行できないときは、システム管理者でログインして、ダッシュボードの「更新する」ボタンからも更新できます（7.3.4 から。下の「更新とリストア」）。
 - 新しい機能は増えません。画面を速くする直しと、不具合の修正の版です。
+- **更新とリストア（コマンドがいらなくなります）**
+    - 古い版のバックアップ（v6 など）をリストアしたあと、`php artisan exment:update` と同じ処理を自動で行います。終わると、リストアの進み具合とログに「リストアのあとの更新（php artisan exment:update と同じ処理）も済みました。」と出ます。自動の更新が失敗したときだけ、サーバーでの実行を案内します（[#2649](https://github.com/exceedone/exment/pull/2649)）
+    - リストアしたバックアップのテーブル（v6 の `failed_jobs` など）に行があっても、リストアが途中で止まらないようにしました。行はそのまま残ります（[#2649](https://github.com/exceedone/exment/pull/2649)）
+    - ファイルを新しい版に入れかえて、データベースの更新がまだのときは、システム管理者のダッシュボードに「更新が残っています」と「更新する」ボタンを出します。押すと、メンテナンス中にしてから `php artisan exment:update` と同じ処理を行います。ほかの利用者には出ません（[#2650](https://github.com/exceedone/exment/pull/2650)）
 - <span class="red bold">人事パックを入れているかたへ：権限の見直しのお願い</span>
     - 同梱のテンプレート「人事パック」の役割グループ「社員」は、これまで社員名簿のすべての行とすべての項目（社員番号・雇用形態・入社日・状態・備考など）を見られる設定でした。7.3.4 から、新しく入れる人事パックでは、社員名簿などのテーブルを見られるのは役割グループ「人事・総務」だけになります（[#2543](https://github.com/exceedone/exment/pull/2543)）
     - すでに人事パックを入れているサイトの権限は、自動では変わりません。次のどちらかで見直してください。
@@ -38,7 +42,7 @@
     - 開発用の入れ方（ブランチ）のサイトで、`composer update` で届かない版のお知らせが出ていました（[#2560](https://github.com/exceedone/exment/pull/2560)）
     - Meilisearch を入れるスクリプト：ダウンロードしたファイルを sha256 で確かめます。SELinux の有効なサーバー（RHEL・Rocky など）で、Meilisearch が起動しないことがありました（[#2556](https://github.com/exceedone/exment/pull/2556)、[#2572](https://github.com/exceedone/exment/pull/2572)）
 
-## v7.3.3 (2026/12/xx)
+## v7.3.3 (2026/12/07)
 - <span class="red bold">v7.3.2 は単独では公開していません。</span>v7.3.3 に、下の v7.3.2 の内容をすべて含みます。7.3.1 から上げるときも、`composer update` のあと `php artisan exment:update` を実行してください。
 - `composer update`（zip で入れたサイトは差しかえ）のあと、`php artisan exment:update` を実行してください。データベースの更新があります。
 - 動く環境：PHP 8.3・8.4 で動作を確認しています。<span class="red bold">PHP 8.5 には Exment 7.4 から対応します（7.3.x は PHP 8.5 ではインストールできません）。</span>PHP 8.2 のセキュリティサポートは 2026 年 12 月 31 日に終了します（[動作環境](/ja/server)）。

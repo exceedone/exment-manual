@@ -1,7 +1,48 @@
 # Release notes
 * Click [here](/patch_weakness) for the patch / vulnerability list.
 
-## v7.3.3 (2026/12/xx)
+## v7.3.4 (2026/12/xx)
+- Update with `composer update` (or replace a zip site), then run `php artisan exment:update`. The database is updated (the lines of the bundled packs become tables). If you cannot run the command, log in as a system administrator and use the "Update" button on the dashboard (from 7.3.4; see "Updating and restoring" below).
+- No new features: a version of faster pages and fixes.
+- <span class="red bold">If you use the HR pack: please review its permissions</span>
+    - In the bundled HR pack, the role group "Staff" could see every row and every field of the staff list (staff number, employment type, start date, status, notes and so on). From 7.3.4, a newly installed HR pack lets only the role group "HR / General affairs" see the staff list and the other tables of the pack ([#2543](https://github.com/exceedone/exment/pull/2543)).
+    - The permissions of a site that already has the HR pack do not change by themselves. Review them in one of these ways:
+        1. Admin settings → Role groups → open "Staff" and remove "View all data" of the staff list.
+        2. To let the staff see each other's names, departments and extensions, use the directory of the official plugin "Exment Plugin HR" (it shows only the name, department, position, extension and place of work).
+    - If other role groups can also see the staff list, check those settings too.
+- **Updating and restoring (no command needed)**
+    - After a backup of an older version (v6 and so on) is restored, the same as `php artisan exment:update` runs by itself. When it is done, the progress and the log of the restore say "The update after the restore (the same as php artisan exment:update) is done too." Only when it fails does the restore tell you to run the command on the server ([#2649](https://github.com/exceedone/exment/pull/2649)).
+    - A restore no longer stops when a table of the backup (such as `failed_jobs` of v6) has rows; the rows are kept ([#2649](https://github.com/exceedone/exment/pull/2649)).
+    - When the files are replaced with a new version and the database is not updated yet, the dashboard of the system administrators shows "An update is waiting" with an "Update" button. It puts the site in maintenance and runs the same as `php artisan exment:update`. Other users do not see it ([#2650](https://github.com/exceedone/exment/pull/2650)).
+- **Changes in behavior**
+    - The lines of the bundled packs (the lines of quotes, orders, delivery notes and invoices, the contacts of customers, the lines of expenses and stocktaking, the to-dos of HR procedures) are entered as a table (one line per row). On a site that already has the packs, `exment:update` changes them to tables. A form block that a person set to "table form" stays as it is ([#2544](https://github.com/exceedone/exment/pull/2544), [#2569](https://github.com/exceedone/exment/pull/2569)).
+    - The Japanese words of the screens are now everyday IT and business words; some screen names change in Japanese ([#2528](https://github.com/exceedone/exment/pull/2528)).
+    - Texts that were shown in Japanese in any language (the weekdays of the operation log deletion, the LDAP settings, the settings of the external database plugins, the dashboard guidelines, the LINE tables and so on) are shown in the user's language ([#2541](https://github.com/exceedone/exment/pull/2541)).
+- **Improvements (speed)**
+    - Attachments and avatar images: the browser keeps them for 10 minutes, and after that only asks whether they changed (if not, the storage is not read). Sites on S3 and other cloud storage no longer read the same image on every page. The redirect (302) to S3 is also kept for a while ([#2640](https://github.com/exceedone/exment/pull/2640), [#2642](https://github.com/exceedone/exment/pull/2642)).
+    - The response of an attachment has the time of each step (database, permissions, storage and so on) in Server-Timing: see where the time goes in the browser's developer tools (Network → Timing) ([#2642](https://github.com/exceedone/exment/pull/2642)).
+    - Dashboard: the count of the pager of a list box is kept for 60 seconds; the rows are read every time ([#2630](https://github.com/exceedone/exment/pull/2630)).
+    - Security check and Insights: the page opens at once, and the items come one by one with the progress. The results are kept for 10 minutes; "Check again" checks again ([#2614](https://github.com/exceedone/exment/pull/2614)).
+    - Security check: the site's check of itself waits less (2 to 3 seconds) and tries only once when there is no answer. When `APP_URL` in .env is empty, or is `http://localhost` while the site is opened at another address, it is not checked and the page says so. The result of the check of the administrator's password is kept (it is checked again when the password changes) ([#2626](https://github.com/exceedone/exment/pull/2626), [#2628](https://github.com/exceedone/exment/pull/2628)).
+    - Faster pages (fewer reads): Performance tuning, Insights, the IT audit report, Scheduled jobs, Feature management, My insights and the packs of Feature management ([#2616](https://github.com/exceedone/exment/pull/2616), [#2618](https://github.com/exceedone/exment/pull/2618), [#2620](https://github.com/exceedone/exment/pull/2620), [#2623](https://github.com/exceedone/exment/pull/2623), [#2624](https://github.com/exceedone/exment/pull/2624)).
+    - The Performance tuning page also checks that `LOG_LEVEL` is not left at `debug` or `info`, and that the number of PHP-FPM children is not too large for the CPUs ([#2638](https://github.com/exceedone/exment/pull/2638)).
+- **Improvements (others)**
+    - The backup page shows whether the last backup was written to the end; if not, it tells you not to use that backup (backups before 7.3.2 show "not checked") ([#2504](https://github.com/exceedone/exment/pull/2504)).
+    - Preparing for 7.4: `php artisan exment:prepare-74` prepares composer.json for 7.4. 7.4 needs PHP 8.3 or later. Without `--write`, it changes nothing and shows what would change ([#2574](https://github.com/exceedone/exment/pull/2574)).
+    - Easy setup of Meilisearch: NSSM is no longer needed on Windows Server (it runs with the Windows Task Scheduler). `php artisan exment:meili-setup` waits for the database (`--wait-db`) ([#2611](https://github.com/exceedone/exment/pull/2611), [#2613](https://github.com/exceedone/exment/pull/2613)).
+- **Fixes**
+    - Insights: pressing a period button ("last 30 days" and so on) left the charts empty; the same on the page of your own API keys ([#2635](https://github.com/exceedone/exment/pull/2635)).
+    - The notification list and its filters, and the caution of the OAuth settings, showed keys (`exment::exment.…`) instead of words; the screen-reader text of the split button was in English ([#2554](https://github.com/exceedone/exment/pull/2554)).
+    - After the first preview of an Office file, the time limit of that process was not set back ([#2546](https://github.com/exceedone/exment/pull/2546)).
+    - Files: a file that cannot be read from the storage is a 404 (it was an error), and deleting the data goes on when the file cannot be deleted from the storage ([#2542](https://github.com/exceedone/exment/pull/2542)).
+    - After the language was changed and saved in the personal settings, the menu and the top bar stayed in the old language ([#2542](https://github.com/exceedone/exment/pull/2542)).
+    - With several sites on one server, the API rate limit was counted across the sites ([#2542](https://github.com/exceedone/exment/pull/2542)).
+    - The switches of lists and screens showed as plain check boxes for a moment; the link text of a document is now the real file name ([#2542](https://github.com/exceedone/exment/pull/2542)).
+    - Restore: with a backup whose table definitions have Japanese, columns and lines of the log of a command restore could be cut in the middle of a character ([#2563](https://github.com/exceedone/exment/pull/2563)).
+    - A site installed from a development branch showed the notice of a version that `composer update` cannot reach ([#2560](https://github.com/exceedone/exment/pull/2560)).
+    - The Meilisearch install script checks the downloaded file with sha256. On servers with SELinux enabled (RHEL, Rocky and so on), Meilisearch could fail to start ([#2556](https://github.com/exceedone/exment/pull/2556), [#2572](https://github.com/exceedone/exment/pull/2572)).
+
+## v7.3.3 (2026/12/07)
 - <span class="red bold">v7.3.2 was not released on its own.</span> v7.3.3 includes everything of v7.3.2 below. From 7.3.1 too, run `php artisan exment:update` after `composer update`.
 - Update with `composer update` (or replace a zip site), then run `php artisan exment:update`. The database is updated.
 - Requirements: tested on PHP 8.3 and 8.4. <span class="red bold">PHP 8.5 is supported from Exment 7.4 (7.3.x cannot be installed on PHP 8.5).</span> PHP 8.2's security support ends on December 31, 2026 ([Requirements](/server)).
