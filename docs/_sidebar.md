@@ -77,6 +77,7 @@
   * [Multiuser](/multiuser)
   * [Accounts not used](/account_inactivity)
   * [Review of permissions](/access_review)
+  * [Guests (people from outside)](/guest)
  
 * 【7. Workflow】
   * [Workflow settings](/workflow_setting)

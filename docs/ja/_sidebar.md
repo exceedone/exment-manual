@@ -81,6 +81,7 @@
   * [外部ポータルサイト向け設定](/ja/multiuser)
   * [使っていないアカウント](/ja/account_inactivity)
   * [権限の見直し（棚卸し）](/ja/access_review)
+  * [ゲスト（社外の人）](/ja/guest)
  
 * 【7. ワークフロー】
   * [ワークフロー設定](/ja/workflow_setting)

@@ -72,6 +72,7 @@
   * [Thiết lập cho site cổng thông tin bên ngoài (khi xây dựng hệ thống có người dùng của nhiều tổ chức đăng nhập)](/vi/multiuser)
   * [Tài khoản không sử dụng](/vi/account_inactivity)
   * [Rà soát quyền](/vi/access_review)
+  * [Khách (người bên ngoài)](/vi/guest)
  
 * 【7. Workflow】
   * [Thiết lập workflow](/vi/workflow_setting)
