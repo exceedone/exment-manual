@@ -17,9 +17,19 @@ Before you add a provider on the login setting screen, you need to run commands 
 
 1. Run the following command in the root directory of Exment.
 
+v7.4 and later:
+
+~~~
+composer require onelogin/php-saml
+~~~
+
+Up to v7.3:
+
 ~~~
 composer require aacotroneo/laravel-saml2
 ~~~
+
+※v7.4 also works with the package of v7.3. When you use signatures, check that the signature algorithm of the IdP matches (SHA-256 by default).
 
 2. Create an application for Exment at each SAML provider.  
 ※The callback URL is as follows.  

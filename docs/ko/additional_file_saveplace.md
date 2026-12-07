@@ -291,9 +291,19 @@ AWS_BUCKET_PLUGIN=exment_plugin
 
 - 다음 명령을 실행합니다.
 
+v7.4 이후:
+
+~~~
+composer require azure-oss/storage-blob-flysystem
+~~~
+
+v7.3까지:
+
 ~~~
 composer require league/flysystem-azure-blob-storage ~3.0
 ~~~
+
+※v7.4는 v7.3까지의 패키지가 설치된 상태에서도 동작합니다. 교체할 때는 먼저 `composer remove league/flysystem-azure-blob-storage`를 실행합니다. 설정(.env)은 바뀌지 않습니다.
 
 - "config/filesystems.php"를 열고 "disks.azure"의 설정값을 확인합니다.  
 없으면 다음 설정을 추가합니다.

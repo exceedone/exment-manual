@@ -17,9 +17,19 @@ Exment では、[ログイン設定](/ja/login_setting)でシングルサイン�
 
 1. 次のコマンドを、Exment のルートディレクトリで実行します。
 
+v7.4 以降：
+
+~~~
+composer require onelogin/php-saml
+~~~
+
+v7.3 まで：
+
 ~~~
 composer require aacotroneo/laravel-saml2
 ~~~
+
+※v7.4 では、v7.3 までの部品が入ったままでも動きます。署名を使うときは、IdP の署名のアルゴリズムが合っているか（既定は SHA-256）を確かめてください。
 
 2. 各 SAML プロバイダで、Exment 用のアプリケーションを作成します。  
 ※callback URL は次のとおりです。  

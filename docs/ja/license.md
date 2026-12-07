@@ -18,7 +18,7 @@ https://laravel.com/
 #### Laravel Passport
 https://github.com/laravel/passport
 
-#### Laravel Uuid
+#### Laravel Uuid（v7.3 まで）
 https://github.com/webpatser/laravel-uuid
 
 #### Nestable
