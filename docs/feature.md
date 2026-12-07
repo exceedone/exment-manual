@@ -39,6 +39,7 @@ New features of Exment itself:
 | Sales (CRM / SFA) | Turns on and adds the tables, views, dashboard, menu and role group for customers, deals, quotes, contracts and activities. Who may use them is set by the role group it adds. (v7.3.0 and later) [Sales (CRM / SFA)](/feature_sales) | `sales` |
 | Trash | See the deleted data of all tables on one page, restore it or delete it for good. For those with the "View deleted data" permission and so on. (v7.3.0 and later) [Trash](/trash) | `trash` |
 | Phones and tablets | With the "Modern" screen design, screens narrower than 768px (phones, tablets held upright) are easier to use, with the lists as cards ([Phones and tablets](/mobile)). (v7.3.2 and later) | `mobile_layout` |
+| Access by country | Lets in only the access from the countries chosen, by the country of the IP address ([Access by country](/country_filter)) | `country_filter` |
 
 Note: File sharing is shown only in versions that have it.
 
