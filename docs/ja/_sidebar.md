@@ -125,6 +125,10 @@
       * [申請と承認](/ja/plugin_requests)
       * [人事](/ja/plugin_hr)
       * [総務](/ja/plugin_ga)
+      * [データ同期](/ja/sync)
+        * [kintone 連携](/ja/plugin_kintone)
+        * [Misoca 取りこみ](/ja/plugin_misoca)
+        * [freee](/ja/plugin_freee)
   
 * 【11. リファレンス】
   * [リリースノート](/ja/release_note)
