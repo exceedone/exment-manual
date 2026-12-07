@@ -91,6 +91,7 @@
     * [Đơn vị phát hành](/vi/document_issuer)
   * [Sao lưu / Khôi phục](/vi/backup)
   * [Bảo vệ bí mật (APP_KEY)](/vi/secrets)
+  * [Tinh giản phiên bản](/vi/version_thinning)
   * [Menu](/vi/menu)
   * [Dashboard](/vi/dashboard)
   * [Mẫu thông báo](/vi/mail)

@@ -95,6 +95,7 @@
   * [Document layouts](/document_layout)
     * [Issuers](/document_issuer)
   * [Backup](/backup)
+  * [Thinning of versions](/version_thinning)
   * [Menu](/menu)
   * [Dashboard](/dashboard)
   * [Mail template](/mail)
