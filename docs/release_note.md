@@ -1,7 +1,7 @@
 # Release notes
 * Click [here](/patch_weakness) for the patch / vulnerability list.
 
-## v7.3.3 (2026/12/xx)
+## v7.3.3 (2026/12/07)
 - <span class="red bold">v7.3.2 was not released on its own.</span> v7.3.3 includes everything of v7.3.2 below. From 7.3.1 too, run `php artisan exment:update` after `composer update`.
 - Update with `composer update` (or replace a zip site), then run `php artisan exment:update`. The database is updated.
 - Requirements: tested on PHP 8.3 and 8.4. <span class="red bold">PHP 8.5 is supported from Exment 7.4 (7.3.x cannot be installed on PHP 8.5).</span> PHP 8.2's security support ends on December 31, 2026 ([Requirements](/server)).
