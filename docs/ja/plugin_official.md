@@ -47,7 +47,7 @@
 | freee（ExmentFreee） | 両方 | freee 会計と取引先・品目をやりとりし、請求書を売上の取引として送り、入金の状態を取りこむ | [freee](/ja/plugin_freee) |
 | Backlog の取りこみ（プロジェクト管理の ExmentPMBacklog） | Backlog → Exment | 課題・コメント・添付・Wiki・共有ファイルを、プロジェクト管理へ | [プロジェクト管理](/ja/plugin_pm) |
 | 監視のアラートと資産の同期（サポートデスク） | 監視 → Exment | Zabbix・Mackerel などのアラートをチケットに、ホストを IT 資産に | [サポートデスク](/ja/plugin_support_desk) |
-| ユーザーと組織（Exment 本体） | 外 → Exment | LDAP・Active Directory・OAuth（Microsoft 365 / Entra ID・Google）・SAML で、ログインのときにユーザーを作る・更新する | [SSO認証設定](/ja/login_sso) |
+| ユーザーと組織（Exment 本体） | 外 → Exment | LDAP・Active Directory・OAuth（Microsoft 365 / Entra ID・Google）・SAML で、ログインのときにユーザーを作る・更新する（組織と、決まった時間の同期はない） | [SSO認証設定](/ja/login_sso) |
 
 ## 見た目・道具
 | プラグイン | できること | 版 | ページ |
