@@ -117,6 +117,7 @@
         * [人事パック](/ja/pack_hr)
         * [申請・承認パック](/ja/pack_request)
       * [プロジェクト管理](/ja/plugin_pm)
+        * [Backlog の取りこみ](/ja/plugin_pm_backlog)
       * [サポートデスク](/ja/plugin_support_desk)
       * [Groupware](/ja/plugin_groupware)
       * [営業（CRM）](/ja/plugin_crm)

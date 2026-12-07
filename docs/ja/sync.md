@@ -8,7 +8,7 @@
 | kintone（ExmentKintone） | kintone → Exment | [kintone 連携](/ja/plugin_kintone) |
 | Misoca（ExmentMisoca） | 両方 | [Misoca 取りこみ](/ja/plugin_misoca) |
 | freee 会計（ExmentFreee） | 両方 | [freee](/ja/plugin_freee) |
-| Backlog（プロジェクト管理の ExmentPMBacklog） | Backlog → Exment | [プロジェクト管理](/ja/plugin_pm) |
+| Backlog（プロジェクト管理の ExmentPMBacklog） | Backlog → Exment | [Backlog の取りこみ](/ja/plugin_pm_backlog) |
 | Mackerel・Zabbix（サポートデスク） | 監視の道具 → Exment | [サポートデスク](/ja/plugin_support_desk) |
 
 コネクタが 1 つも入っていないと、「使えるコネクタがありません」と出ます。
