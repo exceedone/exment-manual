@@ -39,13 +39,14 @@
     - Meilisearch を入れるスクリプト：ダウンロードしたファイルを sha256 で確かめます。SELinux の有効なサーバー（RHEL・Rocky など）で、Meilisearch が起動しないことがありました（[#2556](https://github.com/exceedone/exment/pull/2556)、[#2572](https://github.com/exceedone/exment/pull/2572)）
 
 ## v7.3.3 (2026/12/xx)
+- <span class="red bold">v7.3.2 は単独では公開していません。</span>v7.3.3 に、下の v7.3.2 の内容をすべて含みます。7.3.1 から上げるときも、`composer update` のあと `php artisan exment:update` を実行してください。
 - `composer update`（zip で入れたサイトは差しかえ）のあと、`php artisan exment:update` を実行してください。データベースの更新があります。
 - 動く環境：PHP 8.3・8.4 で動作を確認しています。<span class="red bold">PHP 8.5 には Exment 7.4 から対応します（7.3.x は PHP 8.5 ではインストールできません）。</span>PHP 8.2 のセキュリティサポートは 2026 年 12 月 31 日に終了します（[動作環境](/ja/server)）。
 - Docker（[docker-exment](https://github.com/exceedone/docker-exment)）：MariaDB のコンテナを 10.4 から 10.11 に、PHP のイメージを Debian 13 にしました。nginx・redis・phpMyAdmin のイメージは版を決めました（[Dockerによる環境構築](/ja/install_docker)）。MariaDB の今のデータは、10.11 が初めて動くときに更新されます。前にバックアップを取ってください
 - <span class="red bold">新しい機能は、初めは使いません。</span>「[機能の管理](/ja/feature)」で使うようにしてください。
 - **新しい機能**
-    - サイトのデザイン（テーマ）：［外観］でテーマを選び、色やロゴを設定します。左のメニューは「設定」と「日々の業務」に分かれます。最初のテーマとして公式プラグイン「企業（Corporate）」を用意しました（[サイトのデザイン](/ja/site_theme)）。初めは使いません
-    - 添付ファイルの前のバージョンの自動の間引き：添付ファイルとファイル共有の古いバージョンを、決めたルールで毎晩ごみ箱へ移します（[版の間引き](/ja/version_thinning)）。初めは使いません
+    - [サイトのデザイン（テーマ）](/ja/site_theme)：［外観］でテーマを選び、色やロゴを設定します。左のメニューは「設定」と「日々の業務」に分かれます。最初のテーマとして公式プラグイン「企業（Corporate）」を用意しました。初めは使いません
+    - [添付ファイルの前のバージョンの自動の間引き](/ja/version_thinning)：添付ファイルとファイル共有の古いバージョンを、決めたルールで毎晩ごみ箱へ移します。初めは使いません
     - 機能の管理を「基本」「連携」「AI」「プラグイン」のタブに分けました
     - API のアクセス回数の上限を、システム設定の画面で決められます。空か 0 のときは 60 です。.env の `EXMENT_API_MAX_RATE_LIMIT` があれば、そちらが優先です（[#2533](https://github.com/exceedone/exment/pull/2533)、[APIで429エラーが発生時](/ja/additional_429_too_many)）
     - Teams のチャンネルへの通知で、Power Automate のワークフローの URL も使えます。今までの Webhook の URL もそのまま使えます
@@ -58,13 +59,63 @@
 - **不具合の修正**
     - バックアップの実行の記録：ログのファイルをサーバーが読めないとき、実行の詳細の画面がエラーになっていました。「ログのファイルを読めません」と表示するようにしました（[#2535](https://github.com/exceedone/exment/pull/2535)）
     - 2 次元バーコードのレイアウトの設定の表示を直しました
-<!-- rc2 を作るときだけ（exment #2573 の候補）。rc1 のまま出すときは、次の 3 行を消す -->
-    - リストア：日本語のテーブル定義のあるバックアップで、列や、コマンドのリストアのログの行が、文字の途中で切れることがありました（[#2563](https://github.com/exceedone/exment/pull/2563)）
-    - 開発用の入れ方（ブランチ）のサイトで、`composer update` で届かない版のお知らせが出ていました（[#2560](https://github.com/exceedone/exment/pull/2560)）
-    - Meilisearch を入れるスクリプト：ダウンロードしたファイルを sha256 で確かめます。SELinux の有効なサーバー（RHEL・Rocky など）で、Meilisearch が起動しないことがありました（[#2556](https://github.com/exceedone/exment/pull/2556)、[#2572](https://github.com/exceedone/exment/pull/2572)）
 - **公式プラグイン**：企業テーマの名前を画面の言語で表示します。ExmentPM のキャッシュを、7.4 に向けて直しました（7.3.x での動きは変わりません）
 - **設定の追加**：`EXMENT_SITE_THEME`（テーマをサーバーで決める）、`EXMENT_AI_ENABLE`（false で AI の機能を機能の管理に出さない）、`EXMENT_API_MAX_RATE_LIMIT_SETTING`（false で API の上限をシステム設定に出さない）（[Exment設定値一覧](/ja/config)）
 - PhpSpreadsheet は 1.30.9 以上が必要です（1.29 系は、セキュリティの勧告のため composer で入りません）
+
+## v7.3.2（単独では公開せず、v7.3.3 に含めて公開）
+- <span class="red bold">v7.3.1 までの内容をすべて含みます。</span>更新方法：`composer update` のあと `php artisan exment:update` を実行します（zip のサイトは入れかえます）。新しいテーブルと、決まった時間に動く処理が増えます。`exment:update` を実行し、cron（`php artisan schedule:run`）を動かしたままにしてください。
+- <span class="red bold">脆弱性の対応を含みます。</span>`composer update` のあと、`php artisan exment:update` を動かしてください（zip で入れたサイトは差しかえ）。
+- <span class="red bold">新しい機能は、すべて初めは使いません。</span>「機能の管理」で使うようにしてください（下のそれぞれの後ろに、キーを書きました）。詳細は[こちら](/ja/feature)
+- **初めから動きが変わること**
+    - <span class="red bold">バックアップに `.env` の秘密を入れなくなりました。</span>「設定ファイル」を選んだときも、`EXMENT_` の鍵・パスワード・トークン（名前の終わりが `_KEYS`・`_SECRET`・`_PASSWORD`・`_TOKEN` など）は入れません。鍵の名前（`_KEY` だけで終わるもの）と APP_KEY は入れます。バックアップには、入れなかった秘密の名前だけを書きます（値は書きません）。ほかのサーバーへ復元するときは、そのサーバーの `.env` に書いてください。復元のときに、足りない秘密の名前と、APP_KEY がバックアップのものと違うことを知らせます。APP_KEY はバックアップに入っているので、バックアップはデータベースと同じように大切に扱ってください（[#2468](https://github.com/exceedone/exment/pull/2468)）
+    - バックアップと復元で、MySQL のパスワードを `mysqldump`・`mysql` のコマンドの行に書かなくなりました。PHP のユーザーだけが読めるファイルで渡し、すぐに消します（[#2468](https://github.com/exceedone/exment/pull/2468)）
+    - <span class="red bold">バックアップで、データベースの書き出し（`mysqldump`）が途中で止まったら、バックアップを失敗にします。</span>今までは、途中までのファイルのまま「成功」になり、あとで復元できないことがありました。失敗の画面の文に、その回のログの場所を出します（[#2493](https://github.com/exceedone/exment/pull/2493)）
+    - テーブルや列の説明、列の選択肢を変えると、ほかの言語の前の訳を消します。どの言語でも新しい文が出ます（[#2455](https://github.com/exceedone/exment/pull/2455)）
+    - APP_KEY で守る値（2 段階認証の鍵・SSO と LDAP の秘密・パスワードの列・パスワードの設定など）を、1 か所で読み書きするようにしました。暗号の鍵をサービス（AWS KMS・Secrets Manager・Vault）から取るサイトでは、サービスにつながらないあいだは、APP_KEY で代わりに保存せず、保存できないようにしました（[#2470](https://github.com/exceedone/exment/pull/2470)）
+1. セキュリティの強化
+    - Laravel の脆弱性（CVE-2026-142612、[GHSA-8h64-cpq2-9h2g](https://github.com/advisories/GHSA-8h64-cpq2-9h2g)）の対応：細工した JSON の本文で、サーバーの CPU を長く使わせられるものです。Exment が使う Laravel を 12.74.0 以上にしました。<span class="red bold">`composer update` をして、Laravel を 12.74.0 以上にしてください。</span>（[#2518](https://github.com/exceedone/exment/pull/2518)）
+1. 新しい機能
+    - **[ゲスト](/ja/guest)**（お客様・取引先など社外の人）：ログインして、名前で渡されたものだけを見ます。「全員」に渡したものは見えません。メールでの招待（1 回だけ使えるリンク）、ユーザーとゲストの切りかえ、決まり（メールのドメイン・いられる期間など）、延長と戻すこと、終わる 1 週間前のメール、ゲストの仕事のひきつぎ。機能の管理 → `guest`（初めは使わない）（[#2430](https://github.com/exceedone/exment/pull/2430)・[#2439](https://github.com/exceedone/exment/pull/2439)・[#2447](https://github.com/exceedone/exment/pull/2447)・[#2448](https://github.com/exceedone/exment/pull/2448)・[#2450](https://github.com/exceedone/exment/pull/2450)・[#2454](https://github.com/exceedone/exment/pull/2454)）
+    - **[ファイル共有を WebDAV で](/ja/file_server_webdav)**：ファイル共有のフォルダーを、エクスプローラー・Finder・WebDAV のアプリから、アプリのパスワードで開けます。読む・書く（アップロード・新しいフォルダー・移動・コピー・削除）・ロック・ファイルの一部。https だけです。機能の管理 → `file_server_dav`（初めは使わない）（[#2442](https://github.com/exceedone/exment/pull/2442)・[#2444](https://github.com/exceedone/exment/pull/2444)・[#2445](https://github.com/exceedone/exment/pull/2445)・[#2446](https://github.com/exceedone/exment/pull/2446)・[#2479](https://github.com/exceedone/exment/pull/2479)）
+    - **ユーザーと権限の見直し**
+        - [使っていないアカウント](/ja/account_inactivity)：90 日ログインしていない人にメールで知らせ、そのあと 30 日使わなければアカウントを止めます（日数は変えられます）。手で止めること・理由をつけて戻すこと。退職日：ユーザーの日付の列で、アカウントを止めるか一覧に出します。機能の管理 → `account_inactivity`（初めは使わない）（[#2457](https://github.com/exceedone/exment/pull/2457)・[#2459](https://github.com/exceedone/exment/pull/2459)）
+        - [権限の定期の見直し](/ja/access_review)：組織ごとに決めた人が、担当のユーザーの役割グループと組織を見直します（そのまま・外す・変える）。機能の管理 → `access_review`（初めは使わない）（[#2458](https://github.com/exceedone/exment/pull/2458)）
+    - **[国別のアクセス制限](/ja/country_filter)**：IP アドレスの国で、選んだ国だけが使えるようにします（画面・ログイン・API。地域のレジストリが公開している表を、毎日とりこみます）。Apache の `.htaccess` にも書けます。自分を締め出さないように、保存の前に自分のアドレスをたしかめます。`php artisan exment:country-filter --disable` と `EXMENT_COUNTRY_FILTER_DISABLED=true` でも止められます。機能の管理 → `country_filter`（初めは使わない）（[#2466](https://github.com/exceedone/exment/pull/2466)・[#2467](https://github.com/exceedone/exment/pull/2467)）
+    - **[ログを見張る](/ja/log_watch)**
+        - ログの警告：1 時間ごとに、多いエクスポートや閲覧、夜のログインやエクスポート、システムの権限の変更、ログインの失敗やロックの続きを、システム管理者にベルとメールで知らせます。機能の管理 → `log_alerts`（初めは使わない）（[#2461](https://github.com/exceedone/exment/pull/2461)）
+        - ログの改ざんの検知：ログを鍵つきのハッシュでつなぎ、変えた行・消した行を見つけます。syslog やファイルへの写しも送れます。機能の管理 → `log_integrity`（初めは使わない）（[#2462](https://github.com/exceedone/exment/pull/2462)）
+        - データの読み書きを、「ログの管理」で文の一覧として見られます（[#2464](https://github.com/exceedone/exment/pull/2464)）
+        - 操作の記録と変更の履歴に、AI（MCP など）を通したものの印をつけます（[#2484](https://github.com/exceedone/exment/pull/2484)）
+        - システムパフォーマンスログを、「ログの管理」で決めた日数のあとに消せます（決めるまでは今までどおり残します）（[#2485](https://github.com/exceedone/exment/pull/2485)）
+    - **[サーバーの秘密](/ja/secrets)**
+        - データベースのパスワード・メールのパスワード・暗号の鍵などのサーバーの秘密を、Exment が動き出すときに AWS Secrets Manager や HashiCorp Vault から取れます（`EXMENT_SECRETS_PROVIDER`）（[#2469](https://github.com/exceedone/exment/pull/2469)）
+        - `php artisan exment:app-key`：`status`・`migrate`・`rotate`・`forget-previous`・`rollback`。APP_KEY を、それで守る値（プラグインの秘密も）といっしょに変えます（[#2471](https://github.com/exceedone/exment/pull/2471)・[#2472](https://github.com/exceedone/exment/pull/2472)）
+    - **[営業の帳票](/ja/sales_documents_send)**（営業パックと帳票のレイアウトといっしょに）
+        - 発行した帳票を、受け取りのリンクをつけてメールで送ります。機能の管理 → `document_delivery`（初めは使わない）（[#2449](https://github.com/exceedone/exment/pull/2449)）
+        - 予定から、毎月の請求書を作ります。機能の管理 → `invoice_schedule`（初めは使わない）（[#2451](https://github.com/exceedone/exment/pull/2451)）
+        - 帳票を次の帳票にコピーします（見積から受注、請求から領収など）（[#2452](https://github.com/exceedone/exment/pull/2452)）
+        - 見積の明細・レイアウト・古いパックの名前を、サイトとそれぞれの人の言語で出します。古い形のパックで、テーブルや列が足りないときに知らせます（[#2475](https://github.com/exceedone/exment/pull/2475)）
+    - **[データ連携](/ja/sync)**：OAuth 2.0 でつなぐコネクター（Misoca・freee など）を、データ連携の画面で設定します。人が決めるまで待つ項目、ためしてから相手のサービスへ送る機能もあります（[#2435](https://github.com/exceedone/exment/pull/2435)・[#2437](https://github.com/exceedone/exment/pull/2437)・[#2438](https://github.com/exceedone/exment/pull/2438)）
+    - **モダンなデザイン**
+        - メニューのお気に入り：左のメニューの項目に星、メニューの検索、開いたグループを覚える。機能の管理 → `menu_favorites`（初めは使わない）（[#2456](https://github.com/exceedone/exment/pull/2456)）
+        - [ダークモード](/ja/dark_mode)：それぞれの人が、明るい・暗い・OS に合わせる、から選びます。機能の管理 → `dark_mode`（初めは使わない）（[#2460](https://github.com/exceedone/exment/pull/2460)）
+        - サイト全体で 1 つの[アイコンのセット](/ja/icon_set)。機能の管理 → `icon_set`（初めは使わない）（[#2478](https://github.com/exceedone/exment/pull/2478)）
+        - [スマホ・タブレット](/ja/mobile)：左のメニューを画面の上に出し、項目を大きく。機能の管理 → `mobile_layout`（初めは使わない）（[#2465](https://github.com/exceedone/exment/pull/2465)）
+    - コピーのボタンの名前を、テーブルや列の名前と同じく、使う人の言語で出します（[#2453](https://github.com/exceedone/exment/pull/2453)）
+    - 帳票のレイアウトと発行元が、機能を使っているあいだ、左のメニュー（設定：システム）に出ます（[#2474](https://github.com/exceedone/exment/pull/2474)）
+    - 1 台のサーバーに多くのサイトがあるとき（SaaS など）、毎日・毎時の処理を数分ずつずらして始められます（`EXMENT_SCHEDULE_SPREAD_MINUTES`。初めは 0）（[#2463](https://github.com/exceedone/exment/pull/2463)）
+    - インストーラーが、PHP のセキュリティサポートの終わりを知らせます（PHP 8.2：2026-12-31）（[#2486](https://github.com/exceedone/exment/pull/2486)）
+1. 不具合修正
+    - ベトナム語などの帳票で、一部の文字が四角になっていました。言語ごとにフォントを使います（[#2476](https://github.com/exceedone/exment/pull/2476)・[#2441](https://github.com/exceedone/exment/pull/2441)）
+    - 確認のダイアログの文に引用符があると、画面のスクリプトが止まっていました。新しいテーブルの「全データ」のビューの名前を、言語ごとにつけます。帳票を、その帳票の言語で印刷します（[#2443](https://github.com/exceedone/exment/pull/2443)）
+    - 確認のダイアログ（バックアップ・メンテナンス・決まった時間の処理・ゲストなど）の取り消しのボタンが、どの言語でも「Cancel」でした（[#2473](https://github.com/exceedone/exment/pull/2473)）
+    - ダッシュボードのシステムのボックス（お知らせ・ガイドラインなど）で、同じブラウザーでほかの人やほかの言語の中身が、1 分ほど出ることがありました（[#2477](https://github.com/exceedone/exment/pull/2477)）
+    - `exment:restore` が、復元のあと、画面と同じ注意（設定ファイルを飛ばしたこと・テーブルの定義が途中で切れていること）を出します（[#2483](https://github.com/exceedone/exment/pull/2483)）
+    - テーブルの定義が途中で切れた古いバックアップ（v7.2.9 より前）を、テーブルの設定から足りないテーブルを作り直して復元できるようにしました。確かめたことと変えたことは、復元のログに残ります（[#2490](https://github.com/exceedone/exment/pull/2490)）
+    - クラウドのストレージ（S3 など）の添付を、画面のスクリプトから読めませんでした（プレビューなど）。`?stream=1` で頼まれた小さいファイル（`EXMENT_FILE_STREAM_MAX_BYTES`、初めは 20MB）は、サーバーを通して送ります（[#2494](https://github.com/exceedone/exment/pull/2494)）
+    - 列の暗号化：鍵をなくすと暗号化したデータを読めないことと、鍵の写しをサーバーの外に取っておくことを、画面で知らせます（[#2491](https://github.com/exceedone/exment/pull/2491)）
+    - 機能の管理のページを短くして、検索できるようにしました（[#2489](https://github.com/exceedone/exment/pull/2489)）
 
 ## v7.3.1 (2026/12/02)
 - 不具合の直し 1 件だけの版です。`composer update`（zip で入れたサイトは差しかえ）のあと、`php artisan exment:update` を動かしてください。
@@ -220,6 +271,11 @@
 1. セキュリティの強化
     - セキュリティの強化
     - プラグインのメッセージや、エラーのメッセージに入る名前などを、文字として出すようにしました（[#2332](https://github.com/exceedone/exment/pull/2332)・[#2337](https://github.com/exceedone/exment/pull/2337)）
+
+## v7.2.11 (未定)
+- <span class="red bold">脆弱性の対応の版です。</span>`composer update` のあと、`php artisan exment:update` を動かしてください（zip で入れたサイトは差しかえ）。
+1. セキュリティの強化
+    - Laravel の脆弱性（CVE-2026-142612、[GHSA-8h64-cpq2-9h2g](https://github.com/advisories/GHSA-8h64-cpq2-9h2g)）の対応：細工した JSON の本文で、サーバーの CPU を長く使わせられるものです。Exment が使う Laravel を 12.74.0 以上にしました。<span class="red bold">`composer update` をして、Laravel を 12.74.0 以上にしてください。</span>（[#2520](https://github.com/exceedone/exment/pull/2520)）
 
 ## v7.2.10 (2026/11/29)
 - 更新方法：ふつうのアップデートです（`composer update` と `php artisan exment:update`）。そのあと、バックアップを取り直して、zip の中の `table_definition.sql` が空でないことを確かめてください。詳細は[こちら](/ja/backup?id=check_backup_db)
@@ -604,6 +660,12 @@
     - パスワードのハッシュ化コストが現在の設定と異なるパスワードを、ログイン時に自動的に再ハッシュ化するように変更　詳細は[こちら](/ja/update/v7_0_0)
     - データ一覧の「再読込」を「自動更新」(オフ・30秒・1分・5分)に変更　詳細は[こちら](/ja/data_grid_tools?id=自動更新)
     - 管理画面ライブラリのアセット(CSS・JavaScriptなど)の配置先を、「public/vendor/laravel-admin」から「public/vendor/open-admin」に変更　詳細は[こちら](/ja/update/v7_0_0)
+
+## v6.2.21 (未定)
+- <span class="red bold">脆弱性の対応の版です。</span>`composer update` のあと、`php artisan exment:update` を動かしてください（zip で入れたサイトは差しかえ）。
+1. セキュリティの強化
+    - Laravel の脆弱性（CVE-2026-142612、[GHSA-8h64-cpq2-9h2g](https://github.com/advisories/GHSA-8h64-cpq2-9h2g)）の対応：細工した JSON の本文で、サーバーの CPU を長く使わせられるものです。v6 が使う Laravel 10 はサポートが終わっていて直りません。そこで Exment が、入力を読むほかの処理より先に、入力のキーの長さ（入れ子の接頭辞を含む）を合計し、20 MB を超える要求を 413（大きすぎる）で断るようにしました（`LimitInputKeyBytes`）。ふつうの画面・API・ファイルのアップロードには関わりません。4 MB の要求で CPU を 2.5 秒使っていたものが、6 ms で断られるようになります（[#2521](https://github.com/exceedone/exment/pull/2521)）
+    - あわせて、`composer update` もしてください（Laravel 10 の最新の 10.48 系にします）。<span class="red bold">v6 は 2027-03-31 まで脆弱性の対応だけを続けます。</span>v7 へのアップデートをおすすめします。
 
 ## v6.2.16 (2026/11/17)
 - 脆弱性の修正の版です。v6.2.15 以下をお使いの方は、更新をおすすめします。

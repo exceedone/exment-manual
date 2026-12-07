@@ -200,8 +200,15 @@ php artisan exment:update
 
 - After the restore, you are signed out automatically. Log in with the ID and password of a user that was backed up.
 
+- From v7.3.2, "Config files" does not hold the secrets of `.env` (`EXMENT_` keys, passwords, tokens and the like). When you restore to another server, set them in the `.env` of that server. See [Protecting secrets](/secrets).
+
 - From v4.1.0, Exment is in maintenance mode while a restore is running.  
 When the restore ends, maintenance mode is released automatically. If maintenance mode is not released for some reason, release it with the steps of [Canceling maintenance mode](/troubleshooting?id=canceling-maintenance-mode).
+
+- From v7.3.3, when a restore from the screen ran to the end but some steps had errors, the message of that run (e.g. the tables of Exment are not complete and `php artisan exment:update` needs to be run) or "The restore went to the end, but some steps failed. See the record (log) of the run." is shown, and the page of that run opens. Follow what is shown.
+- The migrations a restore ran are written to the log of that run (v7.3.3 and later).
+
+![The page of a restore that ended with errors](img/backup/restore_ended_with_errors.png)
 
 
 ### Select from backup list
@@ -260,6 +267,23 @@ In that case, restore with one of the following steps.
 - The backup file you put there has been added to the backup list. Restore with the steps of "Select from backup list" above.
 
 
+### Restoring a backup of an older version (v7.3.2 or later)
+- A backup taken by an older version (such as v6.2) can be restored as it is. After the restore, the database is brought to the form of this version.
+- Some backups of older versions have a table definition that stops half way: the database tool stopped while the backup was made. Then the tables of the custom tables are made again from the table settings in the backup before their data is loaded, and their index columns are made as the columns say.
+- When the backup was converted, "The backup was converted to fit this version (n changes)" is shown at the end. What was done is in the log of the run.
+- A backup that really lacks something (for example, no table settings) is stopped as before, with "Nothing was restored: the database was not changed."
+
+### When it does not work, send the log of the run
+When a backup or a restore does not work, send the log of that run with your inquiry. It has what was checked, what was converted, and where and why it stopped, in one file. The log has only the names of tables and columns and counts. It has no value of the data, no password and nothing of .env.
+
+- On the screen (system administrators): in "Run history" of the backup page, press [Download the log] of the run. The page of the detailed log has [Download the log] too.
+- On the server: the log of each run is in `storage/app/backup-runs/` (`<id>.log`). A run from the command shows where it is on the line "Log: ..." at the end.
+- To show the log on the screen of the command too, add `-v`.
+
+```
+php artisan exment:restore 20261202120000 -v
+```
+
 ### When an error is shown on the backup screen or by the command
 A message like the following may be shown on the backup screen or by the command.
 
@@ -268,6 +292,21 @@ A message like the following may be shown on the backup screen or by the command
 When this error appears, the settings needed for backup and restore may not have been made on the server.  
 Check [Troubleshooting](/troubleshooting?id=backup-restore-fails) and change the server settings.
 
+
+### Restoring a backup of v6 on v7
+* Available in v7.3.2 or later.
+
+A backup taken on v6 can be restored as it is on a server with a new install of v7 (no need to restore it on a v6 server and update it to v7).
+
+1. On the v6 server, update Exment to v6.2.20 or later and take a backup (every target).
+2. Install Exment v7.3.2 or later on the new server and finish the initial settings.
+3. Upload the zip of the backup on the backup screen and restore it, or put the zip in `storage/app/backup/list` and run `php artisan exment:restore <file name without .zip>`.
+4. After the restore you are signed out. Log in with a user and password of v6.
+
+- **APP_KEY**: the APP_KEY in the backup is written to .env of the new server by the restore. Values encrypted on v6 can be read. No need to copy it.
+- **The warning "the setting files of the backup were not restored"**: v6 and v7 use different versions of Laravel, so the config files are not restored. If you changed config, make the same changes on the new server.
+- **Plugins**: their files and data are restored. In v7 the library of the admin screens and its namespace changed: see [Update procedure v7.0.0](/update/v7_0_0) and check that they work.
+- **v7.2.x and earlier**: on a server made from the Laravel 12 skeleton (such as the zip of exment.net), the update of the database after the restore may stop because the users table is already there. With v7.2.x or earlier, restore on the v6 server first and then update it to v7.
 
 ### When you initialize custom data and so on after a restore
 After a restore, you can refresh the saved custom data and so on of Exment and create the data from scratch.  
@@ -306,6 +345,8 @@ php artisan exment:restore (zip file name)
 php artisan exment:restore (zip file name) --yes
 ~~~
 
+From v7.3.2, after a restore the command prints the same notes as the screen: that the config files of the backup were skipped, and that the table definition of the backup is cut short (its tables are kept).
+
 <h3 id="change_backup_target"><a href="#change_backup_target" data-id="change_backup_target" class="anchor"><span>(For advanced users) Change backup destination</span></a></h3>
 
 Usually, the backup files are put inside the web server.  
@@ -318,6 +359,29 @@ Note: the setting steps have moved to [Changing the file save place](/additional
 - On some servers, the backup destination cannot be changed.  
 Especially on rental servers, **FTP and so on may be restricted by the settings of the provider**. Please understand this beforehand.
 
+### When "The view … cannot be read" is shown before a backup
+※A message of v7.3.3 and later.
+
+![The warning of a view (the record of the run)](img/backup/view_unreadable.png)
+
+On MySQL and MariaDB, a view of the database keeps the user who made it (DEFINER). On a site moved to another server or another database user, that user may not exist, and the view cannot be read. From v7.3.3, the views are checked before a backup, and a warning is shown for a view that cannot be read. The backup goes on without the views (since v7.2.9, a backup does not include the views).
+
+- **A view of Exment** (`view_workflow_start`, `view_workflow_value_unions`): the workflow screens may not open. Run the following command on the server to make the views again as the current database user.
+
+~~~
+php artisan exment:update
+~~~
+
+- **Another view**: if you do not need it, delete it from the database.
+
+From v7.3.3, the views of Exment are made with `SQL SECURITY INVOKER` (run with the rights of the user who reads them), so they can be read even when the user who made them does not exist. Existing views are made again when `php artisan exment:update` is run or when a backup is restored.
+
+### When "The table of the runs is missing" is shown
+If the backup screen shows "The table of the runs is missing", the structure of the database does not match the current version. Run `php artisan exment:update` on the server (from v7.3.3, the screen shows this command too).  
+After `php artisan exment:update` following a restore of a backup of v6, the runs before are still shown in "Run history", and their pages open (v7.3.3 and later).
+
+![When the table of the runs is missing](img/backup/no_runs_table.png)
+
 ## Common problems
 | Problem | Where to look |
 | --- | --- |
@@ -326,6 +390,8 @@ Especially on rental servers, **FTP and so on may be restricted by the settings 
 | The backup screen shows an error | [Troubleshooting](/troubleshooting) (mysqldump and the other tools the server needs) |
 | A large backup cannot be uploaded | "[When uploading is not possible due to large capacity](#when-uploading-is-not-possible-due-to-large-capacity)" |
 | The site stays in maintenance after a restore | [Release maintenance mode](/troubleshooting?id=canceling-maintenance-mode) |
+| "The view … cannot be read" is shown before a backup | "[When "The view … cannot be read" is shown before a backup](#when-the-view-cannot-be-read-is-shown-before-a-backup)" above |
+| "The table of the runs is missing" is shown | "[When "The table of the runs is missing" is shown](#when-the-table-of-the-runs-is-missing-is-shown)" above |
 | You use SQL Server | The screen backup does not work. See [Backup and restore (SQL Server)](/backup_sqlserver) |
 | You want a copy elsewhere in case the server breaks | Download the backups, or change the [file save place](/additional_file_saveplace) |
 

@@ -58,8 +58,10 @@ php artisan queue:listen
 Khi không thể để worker chạy liên tục, ví dụ trên máy chủ thuê, hãy dùng cron để mỗi phút xử lý các job đã dồn lại (`--stop-when-empty` kết thúc khi hết job, `--max-time=50` kết thúc trước lần cron tiếp theo). Hãy ghi php bằng đường dẫn đầy đủ, cùng phiên bản với Web.
 
 ```
-* * * * * cd /(thư mục gốc của Exment) && nice -n 15 /usr/bin/php8.3 artisan queue:work --stop-when-empty --max-time=50 >> /dev/null 2>&1
+* * * * * cd /(thư mục gốc của Exment) && nice -n 15 /usr/bin/php8.3 artisan queue:work --queue=default,meili-reindex --stop-when-empty --max-time=50 >> /dev/null 2>&1
 ```
+
+> "meili-reindex" trong `--queue=default,meili-reindex` là hàng đợi dựng lại chỉ mục của tìm kiếm toàn văn (Meilisearch); `php artisan exment:meili-setup` đặt nó vào `MEILISEARCH_REINDEX_QUEUE` trong `.env`. Nếu thiếu, các việc của hàng đợi này sẽ không bao giờ chạy và cũng không báo lỗi. Khi không dùng Meilisearch, cứ để nguyên. Nếu đã đổi tên hàng đợi trong `.env`, hãy dùng tên đó.
 
 Nếu cách đó cũng không làm được, hãy giữ nguyên `QUEUE_CONNECTION=sync` (giá trị khi cài đặt).
 

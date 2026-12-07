@@ -1,107 +1,167 @@
 # Groupware (official plugin)
 "Groupware" is the **official plugin** for the groupware of Exment. It is free.  
-This page is for the system administrators who install and set up Groupware, and for the users of its web mail and Office. It has two parts now:
+This page is for the system administrators who install and set up Groupware, and for the users of its web mail and Office. It has the following features now.
 
 - **Web mail**: a mail program in the browser, like Outlook or Gmail
-- **Office**: open and edit Word (.docx), Excel (.xlsx) and PowerPoint (.pptx) files in an Office that runs in the browser ([ibisOffice](https://github.com/ibisjp/ibis-office) by ibis inc.)
+- **Office**: see and edit Word (.docx), Excel (.xlsx) and PowerPoint (.pptx) files with an Office that runs in the browser ([ibisOffice](https://github.com/ibisjp/ibis-office) by ibis inc.)
+- **Chat**: talk in group rooms and rooms for two people. Voice calls for up to 4 people too (turned on in Feature Management)
+- **Calendar links**: export your calendar as ICS. Read other calendars (an ICS URL, Google Calendar, a Microsoft 365 calendar)
 
 - Source code and docs: [exceedone/exment-plugins (groupware)](https://github.com/exceedone/exment-plugins/tree/main/groupware)
-- License: GPL-3.0 (the same as Exment). ibisOffice is AGPL-3.0-only ([The licence of ibisOffice](/plugin_groupware?id=the-licence-of-ibisoffice)).
+- License: GPL-3.0 (the same as Exment). ibisOffice is AGPL-3.0-only ([The license of ibisOffice](/plugin_groupware)).
 - Name in the plugin list: Exment Plugin Groupware. The internal name is `ExmentGroupware` and the URL is `/plugins/exment_groupware`.
 
-<!-- Screenshots: web mail (img/plugin_groupware/gw_mail.png) and a file open in Office (img/plugin_groupware/gw_office.png), to be added -->
+<!-- Screenshots: web mail (img/plugin_groupware/gw_mail.png) and a file opened in Office (img/plugin_groupware/gw_office.png). To be added later -->
 
 ## Web mail
-Exment does not run a mail server. Like Outlook, it connects to the server the company already uses over **IMAP** (read) and **SMTP** (send), so the same mailbox stays open in Outlook and on the phone. Nothing is copied into Exment.
+Exment does not have a mail server. Like Outlook, it connects to the mail server the company uses now with **IMAP** (receive) and **SMTP** (send). The mail stays on the server, so you can also use Outlook and the mail app of your phone. Mail is not copied into Exment.
 
-- Folders, list (newest first, 50 a page), reading pane, search (subject, sender, recipient, body; Japanese works), unread and flagged filters, flags, move (also by dragging onto a folder), junk, delete to the trash, new folders.
-- New, reply, reply all, forward (with attachments), Cc and Bcc, attachments (up to 25 MB a mail), simple formatting, signature, drafts. `Ctrl+Enter` sends.
-- Several accounts per user. The unread count of each inbox is checked every minute.
-- Japanese mail (ISO-2022-JP, Shift_JIS) as it is.
+- Folders, list (newest first, 50 per page), reading pane, search (subject, sender, recipient, body; Japanese works too), filters for unread and flagged, flags, move (also by dragging to a folder), junk mail, delete to the trash, making folders
+- New, reply, reply all, forward (with attachments), Cc / Bcc, attachments (up to 25 MB per mail), simple formatting, signature, drafts. `Ctrl+Enter` sends
+- One user can use several accounts. The unread count of the inbox is checked every minute.
+- Japanese mail (ISO-2022-JP, Shift_JIS) is shown as it is.
 
 | Service | Sign-in | Servers |
 | --- | --- | --- |
-| Xserver | password (user name = the mail address) | `sv****.xserver.jp`, IMAP 993 / SMTP 465 (SSL) |
-| KAGOYA | password (user name = the mail account name) | IMAP `m***.kagoya.net` 993, SMTP `smtp.kagoya.net` 465 (SSL) |
-| Microsoft 365 | sign in with Microsoft (OAuth 2.0) | `outlook.office365.com` 993, `smtp.office365.com` 587 (STARTTLS) |
-| Gmail / Google Workspace | sign in with Google (OAuth 2.0), or an app password | `imap.gmail.com` 993, `smtp.gmail.com` 465 |
-| Others | password | any IMAP / SMTP server |
+| Xserver | Password (the user name is the mail address) | `sv****.xserver.jp`, IMAP 993 / SMTP 465 (SSL) |
+| KAGOYA | Password (the user name is the mail account name) | IMAP `m***.kagoya.net` 993, SMTP `smtp.kagoya.net` 465 (SSL) |
+| Microsoft 365 | Sign in with Microsoft (OAuth 2.0) | `outlook.office365.com` 993, `smtp.office365.com` 587 (STARTTLS) |
+| Gmail / Google Workspace | Sign in with Google (OAuth 2.0), or an app password | `imap.gmail.com` 993, `smtp.gmail.com` 465 |
+| Others | Password | Any IMAP / SMTP server |
 
-### Microsoft 365 and Google
-A system administrator registers an app once and enters it in the plugin's settings ("Admin Setting" > "Plugin" > "Exment Plugin Groupware" > settings). The settings page shows the redirect URI to register (`…/plugins/exment_groupware/mail/oauth/callback`).
+### When you use Microsoft 365 or Google
+A system administrator registers an app once and enters its information in the plugin settings ("Admin Setting" > "Plugin" > "Exment Plugin Groupware" > "Settings"). The redirect URI to register (`…/plugins/exment_groupware/mail/oauth/callback`) is shown on the settings screen.
 
-- Microsoft: make a web app in "App registrations" of the Azure portal, with the delegated permissions of Office 365 Exchange Online `IMAP.AccessAsUser.All` and `SMTP.Send`, and `offline_access openid email profile`. The tenant administrator must allow SMTP AUTH for the user.
-- Google: make an OAuth client ID (web application) in the Google Cloud console, with the scope `https://mail.google.com/`. For a Google Workspace used inside the company, an "internal" app needs no review by Google.
+- Microsoft: make a web app in "App registrations" of the Azure portal. The delegated permissions of Office 365 Exchange Online `IMAP.AccessAsUser.All` and `SMTP.Send`, and `offline_access openid email profile` are needed. Also, the tenant administrator must allow SMTP authentication (SMTP AUTH) for the user.
+- Google: make an OAuth client ID (web application) in the Google Cloud console. The scope is `https://mail.google.com/`. For a Google Workspace used inside the company, if you make the app "Internal", no review by Google is needed.
 
 ### How to use
-1. Open "メール" (Mail) in the side menu (or `/plugins/exment_groupware/mail`).
-2. Press "アカウントを追加する" (add an account) and choose the service.
-3. For Xserver, KAGOYA and others, enter the password. For Microsoft 365 and Google, press "サインイン" (sign in) and log in on their page.
+1. Open "Mail" in the left menu (or `/plugins/exment_groupware/mail`).
+2. Click "Add an account" and choose the service.
+3. For Xserver, KAGOYA and others, enter the password. For Microsoft 365 and Google, click "Sign in" and log in on their screen.
 
 ### Security
-- Passwords and tokens are stored encrypted with the app key (`APP_KEY`).
-- HTML mail is cleaned on the server and shown in a frame without scripts. Images from outside are not loaded until "画像を表示" (show images) is pressed.
-- Only public addresses on the mail ports can be used. For a mail server in the company network, the administrator turns on "社内のネットワークのメールサーバーを許可する" (allow mail servers in the company network) in the settings.
+- Passwords and tokens are stored encrypted with the application key (`APP_KEY`).
+- HTML mail is shown in a frame where scripts do not run, after the dangerous parts are removed on the server. Outside images are not loaded until you click "Show images".
+- Only mail ports of addresses on the internet can be used. To connect to a mail server in the company network, the administrator turns on "Allow mail servers on the internal network" in the settings.
 
 ## Office
 ### Files in File sharing
-The page of a Word, Excel or PowerPoint file of the [File sharing](/file_server) gets an "Open in Office" button.
+When you show a Word, Excel or PowerPoint file in [File sharing](/file_server), the "Open in Office" button is shown.
 
-- It opens the editor in a new tab. **Save** adds a new version of the file (older ones stay in the version history).
-- While the file is open for editing it is **checked out**, so nobody else can change it. It is checked in when the editor is closed. A user who may only view the file, or a file someone else has checked out, opens read-only.
-- A save after someone else saved in between is refused, so nothing is overwritten.
-- When the server has no LibreOffice, the editor is shown read-only in the preview of the file page. **LibreOffice is not needed** (ibisOffice runs in the browser).
-- Close (× at the top right) checks the file in and leaves the editor: a tab opened by "Open in Office" is closed, otherwise the file page comes back (0.4.4 or later). The preview has no Close.
-- **An empty file** (0 bytes, such as Windows makes with New > Word document) opens as a new document of the kind its extension says (docx, xlsx, pptx). Saving makes it a real document under that name (0.4.4 or later; before, it opened as a spreadsheet).
+- Click it to open the editor in a new tab. When you **save**, it is saved as a new version of the file (older versions stay in the version history).
+- While it is open for editing, it is **checked out**, and other users cannot change it. It is checked in when you close the editor. Users who can only view, and files checked out by another user, open read-only.
+- If another user saved while you were editing, your save is not accepted, so nothing is lost by overwriting.
+- When the server has no LibreOffice, the editor is put read-only in the preview area of the file screen. **LibreOffice is not needed** (ibisOffice runs in the browser).
+- Click the close button (×) at the top right to check in and leave the editor. A tab opened with "Open in Office" is closed; otherwise, you go back to the file screen (0.4.4 or later). The preview has no close button.
+- **An empty file** (0 bytes, such as one made with "New → Word document" in Windows) opens as a new document of the kind its extension says (docx, xlsx, pptx). When you save it, it becomes a real document with that name (0.4.4 or later; before that, it opened as a spreadsheet).
 
-### Attachments of records
-Word, Excel and PowerPoint files attached to records can also be seen in the browser's Office (as the files of issues, wiki pages and projects of Project Management). This works without File sharing.
+### Attachments of data
+Word, Excel and PowerPoint files attached to data can also be seen with the Office in the browser (such as the files of issues, wiki pages and projects of Project Management). This works even without File sharing.
 
-- Only those who may download the file can see it.
-- Users who may edit the record get "編集する" (Edit). Saving replaces the content of the attachment and keeps its address. A comment on the record says who edited it, with a link to the previous content.
-- On Exment v7.2.1 or later, the previous content is kept as an older version of the attachment ("Version n") ([Replace and older versions](/data_details)): up to 10 per attachment (`EXMENT_DOCUMENT_VERSION_LIMIT`), the oldest deleted first, and all deleted with the attachment.
-- On older Exment, the previous content stays as a separate file, opened only from the link in the comment. It is not deleted when the attachment is deleted.
-- Only attachments can be edited (not the values of file columns). With `EXMENT_FILE_DELETE_USERONLY` set to `true`, only the uploader of the file can. A save takes up to 50 MB (or Exment's upload limit, if smaller).
+- Only users who can download the file can see it.
+- Users who can edit the data see "Edit". When you save, the content of the attachment is updated, and the URL does not change. A comment is left on the data with the user who edited it and a link to the previous content.
+- On Exment v7.2.1 or later, the previous content stays as an "Older versions" entry of the attachment ("Version n") ([Replacing and older versions](/data_details)). Up to 10 are kept per attachment (`EXMENT_DOCUMENT_VERSION_LIMIT`). Beyond the limit, the oldest are deleted first, and they are deleted together with the attachment.
+- On older versions of Exment, the previous content stays as a separate file, and can be opened only from the link in the comment. This file is not deleted when the attachment is deleted.
+- Only attachments can be edited (not the values of file columns). On a site where `EXMENT_FILE_DELETE_USERONLY` is `true`, only the user who uploaded the file can edit it. A file of up to 50 MB can be saved (or Exment's upload limit, if it is smaller).
+
+## Chat
+Talk in group rooms and in rooms for two people. It is not used at first. Turn on **Chat** in "Admin Setting" > "Feature Management", and it opens from "Chat" in the menu.
+
+### Companies it fits
+- Those who want to do in-house contact inside Exment, more easily than by mail. Those who do not want to put their data in an outside chat service.
+
+### What it does
+- **Rooms**: in a group room, the person who made it (the owner) decides the name and the members. Anyone can leave. There is one room for two people between each two people.
+- **Messages**: line breaks, `code`, **bold**, links. `@name` stands out for that person, and in groups `@all` can also be used. Ctrl+Enter sends.
+- **Files**: attach or paste them (up to 10, up to 25 MB each). Only the members of the room can open them.
+- **Read and unread**: "read by n" is shown under your own messages, and the unread count in the list of rooms.
+- **Notices**: the bell rings for one-to-one messages and for messages with your name (or `@all`). If Project Management (ExmentPM) is there, they are also sent by mail or Teams as its "Notices" setting says. "Turn off notifications" stops the notices of that room.
+- **How long to keep**: the owner of a room can decide how long messages are kept (30 days to 5 years, or forever). The plugin's batch deletes old ones, with their files, every 5 minutes.
+- **Calls**: turn on **Calls** in Feature Management, and [Call] in a room starts a voice call for up to 4 people. Camera and screen sharing can also be used. Browsers connect to each other directly (WebRTC, encrypted), and nothing is recorded. You can also start a call from a calendar event, in the room of the people of that event.
+
+### How it works, and permissions
+- New messages are checked every 3 seconds while you look at the page, every 30 seconds while another tab is open, and the checks stop after 30 minutes with no action. No new server is needed (it also works on Exment SaaS).
+- Only the members can read a room.
+- The users need a role group with the "Access" permission for Groupware (without it, they get 403).
+
+## Calendar links
+You can see your calendar in other calendar software (export), and read other calendars into the Exment calendar. It is not used at first. Turn on **Calendar links (ICS)** in "Admin Setting" > "Feature Management" (the calendar is needed), and [Links] appears in the calendar toolbar.
+
+### What is synced in which direction
+| Action | Direction | Content | When |
+| --- | --- | --- | --- |
+| ICS export | Exment → calendar software ("From URL" of Google Calendar, Outlook, iPhone and others) | The person's events and the events they join. From 30 days before to 365 days ahead. Repeating events are expanded one by one | When the software reads the URL |
+| Other calendars (ICS URL) | Other calendar → Exment | Events from 30 days before to 180 days ahead | Every 15 minutes, and [Read now] |
+| Google Calendar, Microsoft 365 calendar | Google / Microsoft → Exment | The main calendar of that account (read only) | Every 15 minutes, and [Read now] |
+
+- Events read in belong to that person, and cannot be changed in Exment. Nothing is written from Exment to other calendars.
+- Other people see only "Busy" (the first setting), or also the subject and the place, as the display setting of the link says.
+- With the export URL, only what a person who is not logged in would see on that person's calendar is shown ("Everyone" events with subject and place, others as "Busy" and so on).
+
+### Settings
+1. In the calendar, [Links] > [Make an address] makes the export URL (`https://(site)/gw-calendar/ics/(token).ics`). Register it in your calendar software.
+2. To read another calendar, use [Add a calendar] and enter the name, the ICS URL and how to show it to other people (up to 10 per person).
+3. To read Google or Microsoft calendars, a system administrator registers an app with Google or Microsoft, and enters the client ID and the secret in the plugin settings (such as "Calendar: read Google Calendar"). Users sign in with [Connect Google] or [Connect Microsoft].
+
+### Interval and running by hand
+- Other calendars are read every 15 minutes, a little apart from each other (by the plugin's batch `php artisan exment:batch --name=ExmentGroupware --param1=calendar`, and after the calendar screen is opened). To read at once, press [Read now].
+- For Google, only what changed is read.
+
+### When changes collide, and when things are deleted
+- The other calendar is the master. Events deleted in the other calendar are also deleted from Exment the next time it is read.
+- When it cannot be read, the reason is kept on that link, and the next read waits longer (up to 4 hours). A calendar that cannot be read never makes the screen show an error.
+
+### How to stop it, and the log
+- To stop one calendar, delete that link on the [Links] screen. When you no longer want others to know the export URL, also handle it on the [Links] screen.
+- To stop everything, turn off "Calendar links (ICS)" in Feature Management.
+- Whether each link could be read or not is shown per link on the [Links] screen.
+
+### Keys and permissions
+- The URLs of other calendars and the Google and Microsoft tokens are stored encrypted, and are not shown on the screen or in the logs (only the host name is shown on the screen).
+- Google asks only for `calendar.readonly`, and Microsoft only for `Calendars.Read` and `offline_access` (read only).
+- Other calendars are read only from internet addresses on ports 80, 443, 8080 and 8443. HTTP proxies are not used.
+- The export URL may not work when there is a route cache (`php artisan route:cache`). On a site that caches routes, make the cache again after installing the plugin.
 
 ## Feature Management (Exment v7.2.1 or later)
-- The web mail is one row, "メール" (`exment_groupware.mail`), in "Admin Setting" > "[Feature Management](/feature)". A system administrator turns it on or off and chooses the role groups that may use it.
-- Sites that had the plugin before keep it on after updating. **On a new site it starts off**, so turn on "メール" in Feature Management (while it is off, the mail page returns 404).
-- Office follows the File sharing feature: when File sharing is off, "Open in Office" of File sharing does not open.
+- The web mail is shown in "Admin Setting" > "[Feature Management](/feature)" as "Mail" (`exment_groupware.mail`). A system administrator chooses whether to use it, and the role groups that may use it.
+- Sites that had this plugin installed before keep it "Use" after the update. **On a newly installed site, it is "Don't use" at first**. Set "Mail" to "Use" in Feature Management (while it is "Don't use", the mail screen gives 404).
+- Office follows the setting of the File sharing feature. When File sharing is "Don't use", "Open in Office" of File sharing cannot be used.
 
 ## Requirements
-- Exment 7.1 or later (checked on 7.1 and 7.2) and PHP 8.2 or later. The web mail and record attachments work on both.
-- Opening files of File sharing needs an Exment with File sharing (v7.2.1 or later). Without it, only that part does nothing.
-- Installing ibisOffice needs the `zip` extension of PHP and a writable `public/` of the site (about 125 MB).
-- Office needs a browser with WebGPU (Chrome, Edge, or Safari 26 or later) and a site on HTTPS.
-- Neither LibreOffice nor Docker is needed. It works on rental servers such as XServer (the server only hands out the files; Office runs in the browser).
+- Exment 7.1 or later (checked on 7.1 and 7.2) and PHP 8.2 or later. Web mail and attachments of data work on both versions.
+- To open files of File sharing, an Exment with File sharing (v7.2.1 or later) is needed. Without it, only that part does not work.
+- To install ibisOffice, the PHP `zip` extension and a writable `public/` of the site (about 125 MB) are needed.
+- To use Office, a browser with WebGPU (Chrome, Edge, or Safari 26 or later) and an HTTPS site are needed.
+- LibreOffice and Docker are not needed. It also works on rental servers such as XServer (the server only sends the files; Office runs in the browser).
 
 ## Install
-1. Install the plugin: from Feature Management on Exment v7.2.1 or later, by uploading the zip on older ones. See [Official plugins](/plugin_official).
-2. To use Office, open the plugin page (`/plugins/exment_groupware`) as a system administrator and press "ibisOffice 0.8.9 をインストールする" (install ibisOffice). The release of ibisOffice (about 40 MB, 125 MB unpacked) is downloaded, checked against its fixed SHA-256 and put in `public/vendor/exment_groupware/ibisoffice/` of the site.
+1. Install the plugin. On Exment v7.2.1 or later, install it from "Feature Management"; on older versions, upload the zip. See [Official plugins](/plugin_official) for details.
+2. To use Office, open the plugin screen (`/plugins/exment_groupware`) as a system administrator and click "Install ibisOffice 0.8.9". The release of ibisOffice (about 40 MB, 125 MB after unpacking) is downloaded, checked against the fixed SHA-256, and put in `public/vendor/exment_groupware/ibisoffice/` of the site.
 
-On a site with several web servers, or where `public/` cannot be written, serve the unpacked release elsewhere and enter the URL of the folder with `index.html` in "ibisOffice の場所（URL）" of the plugin's settings.
+If there are several web servers, or `public/` cannot be written, publish the unpacked release in another place. Then enter the URL of the folder with `index.html` in "ibisOffice location (URL)" of the plugin settings.
 
-### The web server
-The editor is large (the `.wasm` is 92 MB, about 24 MB gzipped). Sent compressed and kept by the browser, it is downloaded only once; otherwise every opening can wait about 10 seconds.
+### Web server settings
+The editor is large (the `.wasm` is 92 MB, about 24 MB with gzip). Send it compressed and let the browser cache it, and it is downloaded only the first time. Without these settings, you may wait about 10 seconds each time you open it.
 
-**Apache (rental servers such as XServer included)**
-- From 0.4.4 the installer writes `.gz` copies of the large files and `public/vendor/exment_groupware/ibisoffice/.htaccess`: the `.wasm` type, a year's cache, and the `.gz` copies to browsers that accept gzip (`mod_deflate` when a copy is missing).
-- Every rule sits in an `IfModule`, so a missing module is skipped. Check only that `.htaccess` is allowed there (`AllowOverride All`, which Exment's own `.htaccess` needs as well).
-- An ibisOffice installed by 0.4.3 or older gets the copies and the `.htaccess` when you install it again from the plugin page after updating to 0.4.4.
+**Apache (rental servers such as XServer too)**
+- From 0.4.4, the install makes `.gz` copies of the large files and `public/vendor/exment_groupware/ibisoffice/.htaccess`. The `.htaccess` sets the MIME type of `.wasm`, a cache of 1 year, and sending the `.gz` copies to browsers that accept gzip (compressing with `mod_deflate` when there is no copy).
+- Every setting is written inside `IfModule`, so settings for modules that do not exist are ignored. So check only that `.htaccess` works (`AllowOverride All`; Exment's own `.htaccess` needs it too).
+- For ibisOffice installed with 0.4.3 or older, update to 0.4.4 and install it again on the plugin screen; the copies and the `.htaccess` are made.
 
 **nginx**
-nginx does not read `.htaccess`. Add this to the site and reload:
+nginx does not read `.htaccess`. Add the following to the site settings, and reload the settings.
 
 ```nginx
 # inside the site's server { }, before location /
 location ^~ /vendor/exment_groupware/ibisoffice/ {
-    gzip_static on;            # the .gz copies written at install
-    gzip on;                   # compress anything without one
+    gzip_static on;            # send the .gz copies written at install
+    gzip on;                   # compress files without a copy on the fly
     gzip_types application/wasm text/javascript application/javascript text/css application/json image/svg+xml;
     types { application/wasm wasm; }
     expires 1y;
     add_header Cache-Control "public, max-age=31536000, immutable" always;
-    # add_header here drops the server { } ones: repeat them
+    # add_header inside location drops the ones in server { }, so write them again
     add_header X-Frame-Options SAMEORIGIN always;
     add_header X-Content-Type-Options nosniff always;
     add_header Referrer-Policy strict-origin-when-cross-origin always;
@@ -110,23 +170,23 @@ location ^~ /vendor/exment_groupware/ibisoffice/ {
 ```
 
 **Any web server**
-- **X-Frame-Options must be `SAMEORIGIN`, not `DENY`**. The editor is an `iframe` of the same site, and with `DENY` the browser refuses it (the screen stays empty). Set a Content-Security-Policy `frame-ancestors` to `'self'` as well.
+- **Set X-Frame-Options to `SAMEORIGIN`, not `DENY`.** The editor is shown in an `iframe` of the same site, so with `DENY` the browser refuses to show it (the screen stays blank). Also set `frame-ancestors` of Content-Security-Policy to `'self'`.
 - A site with a Content-Security-Policy needs `script-src 'self' 'wasm-unsafe-eval'`.
-- No COOP / COEP headers are needed.
+- COOP and COEP headers are not needed.
 
-## The licence of ibisOffice
-ibisOffice is software of ibis inc. under AGPL-3.0-only and a commercial licence. This plugin runs ibisOffice as it is released (not modified) in its own frame, and does not carry it (it is downloaded from the release of ibis inc.). The editor page and the plugin page show "Powered by ibisOffice".
+## The license of ibisOffice
+ibisOffice is software of ibis inc., under a dual license: AGPL-3.0-only and a commercial license. This plugin runs ibisOffice as it is released (not changed) in a separate frame, and does not include it in the plugin itself (it is downloaded from the release of ibis inc.). The editor screen and the plugin screen show "Powered by ibisOffice".
 
 ## Common problems
-| Problem | Where to look |
+| Problem | What to check |
 | --- | --- |
-| The mail page gives 404 | Is "Mail" set to "Use" in Feature Management? (A new site starts with it off) |
-| Signing in with Microsoft 365 or Google fails | Is the app registered in the plugin settings? Is the redirect URI the same as the one shown on the settings page? |
-| Microsoft 365 cannot send | Has the tenant administrator allowed SMTP AUTH for that user? |
-| A mail server in the company network does not connect | Is the setting that allows mail servers in the internal network turned on? |
-| "Open in Office" is not shown or does not open | Is File sharing on? Is ibisOffice installed? Is the site HTTPS, and does the browser have WebGPU? |
-| The editor stays blank | Is X-Frame-Options `DENY`? (Use `SAMEORIGIN`.) Check `frame-ancestors` and `script-src 'wasm-unsafe-eval'` in the CSP |
-| It waits about 10 seconds every time | Turn on compression and caching in [the web server](#the-web-server) settings |
+| The mail screen gives 404 | Is "Mail" set to "Use" in Feature Management? (On a newly installed site, it is "Don't use" at first) |
+| Cannot sign in with Microsoft 365 or Google | Is the app registered in the plugin settings? Is the redirect URI the same as the one shown on the settings screen? |
+| Cannot send with Microsoft 365 | Has the tenant administrator allowed SMTP authentication (SMTP AUTH) for that user? |
+| Cannot connect to the mail server in the company | Is "Allow mail servers on the internal network" on in the settings? |
+| "Open in Office" is not shown or does not open | Is File sharing set to "Use"? Is ibisOffice installed? Is the site HTTPS, and does the browser support WebGPU? |
+| The editor screen stays blank | Is X-Frame-Options `DENY`? (Set it to `SAMEORIGIN`.) Check `frame-ancestors` and `script-src 'wasm-unsafe-eval'` of the CSP |
+| You wait about 10 seconds every time you open it | Turn on compression and caching in [Web server settings](#web-server-settings) |
 
 ## Related
 - [Official plugins](/plugin_official)
