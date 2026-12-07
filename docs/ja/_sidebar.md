@@ -76,6 +76,8 @@
   * [組織](/ja/organization)
   * [役割グループ・権限設定](/ja/role_group)
   * [外部ポータルサイト向け設定](/ja/multiuser)
+  * [使っていないアカウント](/ja/account_inactivity)
+  * [権限の見直し（棚卸し）](/ja/access_review)
  
 * 【7. ワークフロー】
   * [ワークフロー設定](/ja/workflow_setting)

@@ -23,6 +23,8 @@ Màn hình được chia thành "Tính năng của Exment" ở trên và "Plugin
 | Bán hàng (CRM / SFA) | Thêm các bảng, view, dashboard, menu và nhóm vai trò cho khách hàng, cơ hội bán hàng, báo giá, hợp đồng và hoạt động. Ai được dùng do nhóm vai trò được thêm quyết định. (từ v7.3.0 trở đi) [Bán hàng (CRM / SFA)](/vi/feature_sales) |
 | Màn hình điện thoại và máy tính bảng | Với thiết kế màn hình "Hiện đại", màn hình hẹp hơn 768px (điện thoại, máy tính bảng dựng đứng) dễ dùng hơn, danh sách hiển thị dạng thẻ. (từ v7.3.2 trở đi) [Màn hình điện thoại và máy tính bảng](/vi/mobile) |
 | Giới hạn truy cập theo quốc gia | Chỉ cho phép truy cập từ các quốc gia đã chọn, theo quốc gia của địa chỉ IP. (từ v7.3.2 trở đi) [Giới hạn truy cập theo quốc gia](/vi/country_filter) |
+| Rà soát tài khoản không sử dụng | Thông báo cho người dùng lâu không đăng nhập, và tạm dừng tài khoản nếu vẫn không được sử dụng. Cũng tạm dừng, khôi phục thủ công và kiểm tra ngày nghỉ việc. Chỉ quản trị viên hệ thống. Khóa `account_inactivity`. (từ v7.3.2 trở đi) [Tài khoản không sử dụng](/vi/account_inactivity) |
+| Rà soát quyền định kỳ | Người được chỉ định cho từng tổ chức rà soát nhóm vai trò, tổ chức, v.v. của người dùng: Giữ nguyên / Gỡ bỏ / Thay đổi. Khóa `access_review`. (từ v7.3.2 trở đi) [Rà soát quyền](/vi/access_review) |
 
 Với mỗi tính năng, bạn quyết định 3 mục sau.
 
