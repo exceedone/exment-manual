@@ -34,7 +34,6 @@
     - 個人の設定で言語を変えて保存したとき、メニューと上の帯が前の言語のまま残っていました（[#2542](https://github.com/exceedone/exment/pull/2542)）
     - 1 つのサーバーに複数のサイトがあるとき、API の回数の上限がサイトをまたいで数えられていました（[#2542](https://github.com/exceedone/exment/pull/2542)）
     - 一覧と画面のスイッチが、ふつうのチェックボックスで一瞬見えていました。文書のリンクの字を、本当のファイル名にしました（[#2542](https://github.com/exceedone/exment/pull/2542)）
-<!-- 7.3.3 を rc1 のまま出すときだけ（rc2 を作れば 7.3.3 に入る。exment #2573）。rc2 を作ったら、次の 3 行を消す -->
     - リストア：日本語のテーブル定義のあるバックアップで、列や、コマンドのリストアのログの行が、文字の途中で切れることがありました（[#2563](https://github.com/exceedone/exment/pull/2563)）
     - 開発用の入れ方（ブランチ）のサイトで、`composer update` で届かない版のお知らせが出ていました（[#2560](https://github.com/exceedone/exment/pull/2560)）
     - Meilisearch を入れるスクリプト：ダウンロードしたファイルを sha256 で確かめます。SELinux の有効なサーバー（RHEL・Rocky など）で、Meilisearch が起動しないことがありました（[#2556](https://github.com/exceedone/exment/pull/2556)、[#2572](https://github.com/exceedone/exment/pull/2572)）
