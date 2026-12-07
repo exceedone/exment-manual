@@ -1,6 +1,44 @@
 # リリースノート
 ※パッチ・脆弱性リストは[こちら](/ja/patch_weakness)
 
+## v7.3.4 (2026/12/xx)
+- `composer update`（zip で入れたサイトは差しかえ）のあと、`php artisan exment:update` を実行してください。データベースの更新があります（同梱パックの明細を表の形にします）。
+- 新しい機能は増えません。画面を速くする直しと、不具合の修正の版です。
+- <span class="red bold">人事パックを入れているかたへ：権限の見直しのお願い</span>
+    - 同梱のテンプレート「人事パック」の役割グループ「社員」は、これまで社員名簿のすべての行とすべての項目（社員番号・雇用形態・入社日・状態・備考など）を見られる設定でした。7.3.4 から、新しく入れる人事パックでは、社員名簿などのテーブルを見られるのは役割グループ「人事・総務」だけになります（[#2543](https://github.com/exceedone/exment/pull/2543)）
+    - すでに人事パックを入れているサイトの権限は、自動では変わりません。次のどちらかで見直してください。
+        1. 管理者設定 → 役割グループ →「社員」を開き、「社員名簿」の「全データの閲覧」を外す。
+        2. 社員どうしで名前・所属・内線などを見られるようにしたいときは、公式プラグイン「Exment Plugin HR（人事）」の名簿を使う（名前・所属・役職・内線・勤務地だけを出します）。
+    - 社員名簿のテーブルを、ほかの役割グループにも見せている場合は、その設定も確かめてください。
+- **初めから動きが変わること**
+    - 同梱パックの明細（見積・受注・納品書・請求書の明細、顧客の担当者、経費の明細、棚卸の明細、人事の手続きのやること）を、表の形（1 行に 1 つの明細）で入力します。前からパックを入れているサイトも、`exment:update` のときに表の形にします。フォームの「フォームをテーブル形式にする」を人が設定したブロックは、そのままです（[#2544](https://github.com/exceedone/exment/pull/2544)、[#2569](https://github.com/exceedone/exment/pull/2569)）
+    - 画面の日本語を、ふだんの IT・仕事の言葉にそろえました。一部の画面の名前が変わります（「決まった時間の処理」→「スケジュール処理」、「版の間引き」→「バージョンの間引き」など）（[#2528](https://github.com/exceedone/exment/pull/2528)）
+    - 画面に日本語のまま出ていた字（操作ログの削除の曜日、LDAP の設定、外部データベースのプラグインの設定、ダッシュボードのガイドライン、LINE のテーブルなど）を、使う人の言語で出します（[#2541](https://github.com/exceedone/exment/pull/2541)）
+- **改善（速さ）**
+    - 添付ファイルとアバターの画像：ブラウザーが 10 分取っておき、そのあとは変わったかだけを確かめます（変わっていなければ、ストレージを読みません）。S3 などのクラウドのストレージを使うサイトでは、ページを開くたびに同じ画像を読みに行かなくなります。S3 へ送る返事（302）も、しばらく取っておきます（[#2640](https://github.com/exceedone/exment/pull/2640)、[#2642](https://github.com/exceedone/exment/pull/2642)）
+    - 添付ファイルの返事に、段ごとの時間（データベース・権限・ストレージなど）を付けます。ブラウザーの開発ツール（Network の Timing）で、どこで時間がかかっているかを見られます（[#2642](https://github.com/exceedone/exment/pull/2642)）
+    - ダッシュボード：一覧のボックスのページ送りの件数を 60 秒取っておきます。表示する行は毎回読みます（[#2630](https://github.com/exceedone/exment/pull/2630)）
+    - セキュリティチェックとインサイト：ページをすぐに出し、項目を 1 つずつ、進み具合といっしょに出します。結果は 10 分取っておき、「もう一度確かめる」で確かめ直せます（[#2614](https://github.com/exceedone/exment/pull/2614)）
+    - セキュリティチェック：サイトが自分を確かめるときの待ち時間を短くし（2〜3 秒）、答えないときは 1 回だけにしました。.env の `APP_URL` が空のときや、`http://localhost` のまま別のアドレスで開いているときは、確かめずにその旨を出します。管理者のパスワードの確かめの結果を取っておきます（パスワードを変えると確かめ直します）（[#2626](https://github.com/exceedone/exment/pull/2626)、[#2628](https://github.com/exceedone/exment/pull/2628)）
+    - 次のページを速くしました（読むのを 1 回にまとめた）：パフォーマンスの調整、インサイト、IT 監査のレポート、スケジュール処理、機能の管理、自分のインサイト、機能の管理のパック（[#2616](https://github.com/exceedone/exment/pull/2616)、[#2618](https://github.com/exceedone/exment/pull/2618)、[#2620](https://github.com/exceedone/exment/pull/2620)、[#2623](https://github.com/exceedone/exment/pull/2623)、[#2624](https://github.com/exceedone/exment/pull/2624)）
+    - パフォーマンスの調整のページで、`LOG_LEVEL` が `debug`・`info` のままになっていないかと、PHP-FPM の子の数が CPU の数にくらべて多すぎないかも確かめます（[#2638](https://github.com/exceedone/exment/pull/2638)）
+- **改善（そのほか）**
+    - バックアップの画面で、最後のバックアップが最後まで書けたかを出します。書けていないときは、そのバックアップを使わないよう知らせます（7.3.2 より前のバックアップは「確かめていません」）（[#2504](https://github.com/exceedone/exment/pull/2504)）
+    - 7.4 への準備：`php artisan exment:prepare-74` で、composer.json を 7.4 向けに直す準備ができます。7.4 は PHP 8.3 以上が必要です。`--write` を付けないときは、何も変えずに変わるところだけを出します（[#2574](https://github.com/exceedone/exment/pull/2574)）
+    - Meilisearch のかんたん導入：Windows Server で NSSM がいらなくなりました（Windows のタスクスケジューラーで動かします）。`php artisan exment:meili-setup` は、データベースが起きるのを待ちます（`--wait-db`）（[#2611](https://github.com/exceedone/exment/pull/2611)、[#2613](https://github.com/exceedone/exment/pull/2613)）
+- **不具合の修正**
+    - インサイト：期間のボタン（「直近 30 日」など）を押すと、グラフが空になっていました。自分の API キーの画面も同じでした（[#2635](https://github.com/exceedone/exment/pull/2635)）
+    - 通知の一覧と絞りこみ、OAuth の設定の注意で、言葉の代わりにキー（`exment::exment.…`）が出ていました。分割ボタンの読み上げの字が英語でした（[#2554](https://github.com/exceedone/exment/pull/2554)）
+    - Office のファイルを初めてプレビューしたあと、その処理の時間の上限が戻っていませんでした（[#2546](https://github.com/exceedone/exment/pull/2546)）
+    - ファイル：ストレージから読めないファイルは 404 にします（前はエラー）。ストレージから消せなかったときも、データの削除を続けます（[#2542](https://github.com/exceedone/exment/pull/2542)）
+    - 個人の設定で言語を変えて保存したとき、メニューと上の帯が前の言語のまま残っていました（[#2542](https://github.com/exceedone/exment/pull/2542)）
+    - 1 つのサーバーに複数のサイトがあるとき、API の回数の上限がサイトをまたいで数えられていました（[#2542](https://github.com/exceedone/exment/pull/2542)）
+    - 一覧と画面のスイッチが、ふつうのチェックボックスで一瞬見えていました。文書のリンクの字を、本当のファイル名にしました（[#2542](https://github.com/exceedone/exment/pull/2542)）
+<!-- 7.3.3 を rc1 のまま出すときだけ（rc2 を作れば 7.3.3 に入る。exment #2573）。rc2 を作ったら、次の 3 行を消す -->
+    - リストア：日本語のテーブル定義のあるバックアップで、列や、コマンドのリストアのログの行が、文字の途中で切れることがありました（[#2563](https://github.com/exceedone/exment/pull/2563)）
+    - 開発用の入れ方（ブランチ）のサイトで、`composer update` で届かない版のお知らせが出ていました（[#2560](https://github.com/exceedone/exment/pull/2560)）
+    - Meilisearch を入れるスクリプト：ダウンロードしたファイルを sha256 で確かめます。SELinux の有効なサーバー（RHEL・Rocky など）で、Meilisearch が起動しないことがありました（[#2556](https://github.com/exceedone/exment/pull/2556)、[#2572](https://github.com/exceedone/exment/pull/2572)）
+
 ## v7.3.3 (2026/12/xx)
 - `composer update`（zip で入れたサイトは差しかえ）のあと、`php artisan exment:update` を実行してください。データベースの更新があります。
 - 動く環境：PHP 8.3・8.4 で動作を確認しています。<span class="red bold">PHP 8.5 には Exment 7.4 から対応します（7.3.x は PHP 8.5 ではインストールできません）。</span>PHP 8.2 のセキュリティサポートは 2026 年 12 月 31 日に終了します（[動作環境](/ja/server)）。
