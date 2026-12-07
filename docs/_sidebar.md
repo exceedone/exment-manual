@@ -177,3 +177,4 @@
     * [Docurain(PDF output)](/plugin_quickstart_docurain)
   * [Plugin reference](/plugin_reference)
   * [Plugin reference (CRUD page)](/plugin_reference_crud)
+  * [Plugin secrets and APP_KEY](/plugin_app_key)
