@@ -261,6 +261,21 @@ Sau khi khôi phục, có thể làm mới (refresh) dữ liệu tùy chỉnh, v
 Chi tiết vui lòng xem [Làm mới dữ liệu tùy chỉnh](/vi/refresh_data).
 
 
+### Khôi phục bản sao lưu của v6 lên v7
+※ Dùng được từ v7.3.2.
+
+Có thể khôi phục nguyên bản sao lưu lấy ở v6 lên máy chủ mới cài v7 (không cần khôi phục trên máy chủ v6 rồi nâng cấp lên v7).
+
+1. Trên máy chủ v6, nâng Exment lên v6.2.20 trở lên rồi sao lưu (tất cả đối tượng).
+2. Cài Exment v7.3.2 trở lên trên máy chủ mới và hoàn tất thiết lập ban đầu.
+3. Tải tệp zip sao lưu lên màn hình sao lưu rồi khôi phục, hoặc đặt tệp zip vào `storage/app/backup/list` rồi chạy `php artisan exment:restore <tên tệp không có .zip>`.
+4. Sau khi khôi phục sẽ tự động đăng xuất. Hãy đăng nhập bằng người dùng và mật khẩu của v6.
+
+- **APP_KEY**: APP_KEY trong bản sao lưu được ghi vào .env của máy chủ mới khi khôi phục. Các giá trị mã hóa ở v6 vẫn đọc được. Không cần sao chép.
+- **Cảnh báo "không khôi phục tệp cấu hình"**: v6 và v7 dùng phiên bản Laravel khác nhau nên tệp config không được khôi phục. Nếu đã sửa config, hãy sửa lại tương tự trên máy chủ mới.
+- **Plugin**: tệp và dữ liệu được khôi phục. Ở v7, thư viện màn hình quản trị và namespace đã thay đổi: xem [Quy trình cập nhật v7.0.0](/update/v7_0_0) và kiểm tra plugin có chạy không.
+- **v7.2.x trở về trước**: trên máy chủ tạo từ khung Laravel 12 (như tệp zip của exment.net), việc cập nhật cơ sở dữ liệu sau khi khôi phục có thể dừng vì bảng users đã tồn tại. Với v7.2.x trở về trước, hãy khôi phục trên máy chủ v6 trước rồi nâng cấp lên v7.
+
 ### Khi dùng SQL Server
 Khi dùng SQLServer, hiện tại Exment chưa hỗ trợ sao lưu / khôi phục từ màn hình. Bạn cần làm thủ công.  
 Chi tiết vui lòng xem [Sao lưu / Khôi phục (SQL Server)](/vi/backup_sqlserver).
