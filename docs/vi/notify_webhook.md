@@ -6,6 +6,7 @@ Trang này giải thích cách lấy Webhook URL và thiết lập để gắn m
 |---|---|
 | Thông báo tới Slack | [Cách lấy Webhook URL của Slack](/vi/notify_webhook?id=cách-lấy-webhook-url-của-slack) |
 | Thông báo tới Microsoft Teams | [Cách lấy Webhook URL của Microsoft Teams](/vi/notify_webhook?id=cách-lấy-webhook-url-của-microsoft-teams) |
+| Thông báo tới kênh Microsoft Teams qua quy trình (từ v7.3.3) | [URL của quy trình Microsoft Teams](/vi/notify_webhook?id=url-của-quy-trình-microsoft-teams) |
 | Gắn mention cho người dùng trong thông báo Slack | [Cách thiết lập Slack ID](/vi/notify_webhook?id=cách-thiết-lập-slack-id) |
 
 ## Cách lấy Webhook URL của Slack
@@ -27,8 +28,24 @@ https://api.slack.com/apps
 
 6. Dán Webhook URL đã sao chép vào cài đặt thông báo của Exment.
 
+## URL của quy trình Microsoft Teams
+※Dùng được từ v7.3.3.
+
+Webhook URL của hành động thông báo "Microsoft Teams" có thể là URL của quy trình Teams (Power Automate). Bạn vẫn thông báo được vào kênh sau khi Office 365 connector (Incoming Webhook) ngừng cung cấp.
+
+1. Trong Teams, mở "Quy trình làm việc" (Workflows) từ "…" (Tùy chọn khác) của kênh muốn thông báo.
+2. Chọn mẫu "Đăng lên kênh khi nhận được yêu cầu webhook" (Post to a channel when a webhook request is received).
+3. Kiểm tra tên và kết nối của quy trình, chọn nhóm và kênh, rồi thêm quy trình.
+4. Sao chép URL được hiển thị.
+5. Trong thiết lập thông báo của Exment, chọn hành động thông báo "Microsoft Teams" và dán URL vào Webhook URL.
+
+- Exment chọn định dạng theo tên máy chủ của URL. Với `*.logic.azure.com`, `*.powerplatform.com`, `*.powerautomate.com` và `*.flow.microsoft.com`, hệ thống gửi Adaptive Card (tiêu đề in đậm, nội dung chia đoạn; thẻ HTML được loại bỏ).
+- Với URL khác (URL của connector), hệ thống gửi theo định dạng như trước. Connector đang dùng vẫn hoạt động mà không cần thay đổi.
+- Ai biết URL của quy trình cũng có thể đăng vào kênh. Hãy quản lý để URL không bị lộ ra ngoài.
+- Để gửi vào chat cá nhân của người dùng, dùng hành động thông báo "Teams (cá nhân)" ([Gửi thông báo vào chat cá nhân trên Teams](/vi/notify_teams)).
+
 ## Cách lấy Webhook URL của Microsoft Teams
-> **Office 365 connector (Incoming Webhook) dùng trong cách này đang được Microsoft ngừng cung cấp.** Khi thiết lập mới, hãy dùng quy trình Teams (Power Automate): hành động thông báo "Teams (cá nhân)" gửi được vào chat của người dùng và cả vào kênh (xem "[Khi gửi vào kênh](/vi/notify_teams?id=khi-gửi-vào-kênh)" trong [Gửi thông báo vào chat cá nhân trên Teams](/vi/notify_teams)). Các bước dưới đây dành cho trường hợp đang dùng connector.
+> **Office 365 connector (Incoming Webhook) dùng trong cách này đang được Microsoft ngừng cung cấp.** Khi thiết lập mới, hãy dùng quy trình Teams (Power Automate). Từ v7.3.3, hành động thông báo "Microsoft Teams" gửi được tới quy trình (xem "[URL của quy trình Microsoft Teams](/vi/notify_webhook?id=url-của-quy-trình-microsoft-teams)" ở trên). Hành động thông báo "Teams (cá nhân)" cũng gửi được vào chat của người dùng và cả vào kênh (xem "[Khi gửi vào kênh](/vi/notify_teams?id=khi-gửi-vào-kênh)" trong [Gửi thông báo vào chat cá nhân trên Teams](/vi/notify_teams)). Các bước dưới đây dành cho trường hợp đang dùng connector.
 
 1. Mở Teams và bấm "Manage team" (quản lý nhóm) của nhóm muốn nhận thông báo.  
 ![Thông báo](../img/notify/notify_teams1.png)  

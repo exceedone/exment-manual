@@ -154,6 +154,7 @@ Khi dữ liệu của đối tượng thông báo có cột tùy chỉnh "Ngư�
 Gửi thông báo đến Microsoft Teams.  
 ※ Để thông báo, cần URL của Webhook. Về cách lấy URL, vui lòng xem [Thiết lập khi thông báo đến Webhook](/vi/notify_webhook).  
 ※ Với Microsoft Teams, không thể thêm mention.
+※ Từ v7.3.3, Webhook URL cũng có thể là URL của quy trình Teams (Power Automate). Xem [URL của quy trình Microsoft Teams](/vi/notify_webhook?id=url-của-quy-trình-microsoft-teams).
 
 
 ### LINE

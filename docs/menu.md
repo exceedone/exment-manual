@@ -51,6 +51,18 @@ On a site whose order did not change with the update (a site where the menus wer
 ## Menu management
 How to add, reorder, edit and delete menus.
 
+### Favorites and the search of the menu (v7.3.2 or later)
+When "Menu favorites" is used in [Feature Management](/feature) (`menu_favorites`, off at first), the left menu gets these. They can be for every user, or for the role groups chosen.
+
+- **Favorites**: each item of the left menu has a ☆ (it shows when the mouse is over the item, and always on a touch screen). Press it to put the item under "Favorites" at the top of the menu, in the order you marked them, up to 10. Press it again to take it off.
+    - Favorites are kept in your user settings, so they are the same on every computer.
+    - An item with items under it (a group) cannot be a favorite.
+    - An item you can no longer see (permissions, a feature turned off, a removed menu item) is not shown.
+- **Search**: a box at the top of the menu narrows the items by name and opens the groups of the items it finds. Esc clears it.
+- **Groups kept open**: when the menu opens its groups below, the groups you opened are opened again on the next page (kept in the browser).
+
+When the feature is off, nothing changes.
+
 ### List screen display
 Click "Menu" in the left menu.  
 Or open the following URL.  

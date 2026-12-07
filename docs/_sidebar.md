@@ -12,16 +12,21 @@
   * [Initial setting](/first_setting)
   * [System setting](/system_setting)
   * [Feature Management](/feature)
+  * [Dark mode](/dark_mode)
+  * [One icon set](/icon_set)
   * [Sales (CRM / SFA) (v7.3.0 and later)](/feature_sales)
   * [Basic information](/base_info)
   * [Update](/update)
   * [Additional settings](/quickstart_more)
   * [Tuning](/tuning)
+  * [When Exment feels slow](/performance)
   * [Security check](/security_check)
     * [Where the encryption keys are](/data_key_provider)
+  * [Access by country](/country_filter)
   * [Scheduled jobs](/scheduled_jobs)
   * [Log Management](/log_management)
   * [Maintenance mode](/maintenance)
+  * [Site design (Appearance and themes)](/site_theme)
   * [(For advanced users) Redundancy](/redundant)
   * [Mailsend_setting](/mailsend_setting)
 
@@ -53,6 +58,7 @@
   * [Data](/data)
   * [List of data](/data_grid)
   * [Data list tools](/data_grid_tools)
+  * [Phones and tablets](/mobile)
   * [Data details](/data_details)
   * [Data registration](/data_form)
   * [Deleted data](/deleted_data)
@@ -70,6 +76,9 @@
   * [Organization](/organization)
   * [Role group / Authority setting](/role_group)
   * [Multiuser](/multiuser)
+  * [Accounts not used](/account_inactivity)
+  * [Review of permissions](/access_review)
+  * [Guests (people from outside)](/guest)
  
 * 【7. Workflow】
   * [Workflow settings](/workflow_setting)
@@ -83,10 +92,14 @@
  
 * 【9. Other standard functions】
   * [File sharing](/file_server)
+  * [Send documents by mail](/sales_documents_send)
+  * [Copy, put together and make documents every month](/sales_documents_flow)
+  * [File sharing in WebDAV](/file_server_webdav)
   * [Template](/template)
   * [Document layouts](/document_layout)
     * [Issuers](/document_issuer)
   * [Backup](/backup)
+  * [Thinning of versions](/version_thinning)
   * [Menu](/menu)
   * [Dashboard](/dashboard)
   * [Mail template](/mail)
@@ -97,6 +110,7 @@
   * [LINE integration](/line)
   * [Safety check](/safety_check)
   * [Log](/logs)
+    * [Watching the logs](/log_watch)
 
 * 【10. Function extension】
   * [API setting](/api)
@@ -170,3 +184,4 @@
     * [Docurain(PDF output)](/plugin_quickstart_docurain)
   * [Plugin reference](/plugin_reference)
   * [Plugin reference (CRUD page)](/plugin_reference_crud)
+  * [Plugin secrets and APP_KEY](/plugin_app_key)

@@ -34,6 +34,7 @@ There are currently the following types of plugins.
 - [export](#export)
 - [document output](#document-output)
 - [Docurain(PDF output)](#docurain)
+- [theme](#theme)
 - [trigger ※not recommended](#trigger)
 
 
@@ -187,6 +188,11 @@ The template is in Excel format, and the output is in PDF format.
 ※Please refer to [here](/plugin_quickstart_docurain) for the implementation method.
 
 ![Docurain](img/docurain/docurain_setting11.png)
+
+#### theme
+Changes the look of the site screens (colors, stylesheets, the frame of the screen). It needs no PHP class: it is made of the files `theme.json`, `views/` and `assets/`.  
+`theme.json` and the other files are checked on upload, before it is installed, and a theme with problems is not installed. Choose an installed theme in "Appearance".  
+※Available in v7.3.3 and later, with "Site design (stage 1)" turned on. See [Site design (Appearance and themes)](/site_theme).
 
 #### trigger
 ※Deprecated from v3.2.0.  

@@ -12,6 +12,24 @@ Chỉ quản trị viên hệ thống mới mở được màn hình này.
 
 Màn hình được chia thành "Tính năng của Exment" ở trên và "Plugin" ở dưới.
 
+### Phân loại (thẻ)
+※ Từ Exment v7.3.3.
+
+Vì có nhiều tính năng, "Tính năng của Exment" được chia thành 4 thẻ. Thẻ không có tính năng nào sẽ không hiện.
+
+| Thẻ | Các tính năng bên trong |
+| --- | --- |
+| Tính năng cốt lõi | Các tính năng của chính Exment (chia sẻ tệp, Studio, thùng rác, quản lý nhật ký...) |
+| Liên kết bên ngoài | Các tính năng kết nối với dịch vụ khác (thông báo tới Teams, LINE WORKS, Chatwork, Webhook, đồng bộ dữ liệu, API). Dữ liệu được gửi ra ngoài trang, hãy kiểm tra nơi nhận trước khi bật. |
+| Tính năng AI | Các tính năng đưa dữ liệu cho AI, hoặc để AI đọc và ghi dữ liệu (trợ lý AI, AI-OCR, MCP...). Dữ liệu được gửi tới dịch vụ AI. |
+| Quản lý plugin | Các plugin đã cài và tính năng của chúng |
+
+- Dù chuyển thẻ, các lựa chọn ở mọi thẻ được lưu cùng lúc bằng [Lưu].
+- Thẻ đã thay đổi mà chưa lưu sẽ có dấu.
+- Ô tìm kiếm phía trên tìm trong tính năng của mọi thẻ (trong lúc đó, nội dung của tất cả các thẻ đều hiện).
+- Thẻ đã mở được ghi nhớ trong khi thẻ trình duyệt còn mở. `#core`, `#integration`, `#ai`, `#plugin` trong URL sẽ mở thẻ đó.
+- Người làm plugin có thể chọn thẻ cho tính năng của mình bằng `category` của `Features::register()`.
+
 ## Tính năng của Exment
 Đây là các tính năng mới của bản thân Exment. Hiện có các tính năng sau.
 
@@ -21,6 +39,13 @@ Màn hình được chia thành "Tính năng của Exment" ở trên và "Plugin
 | Studio | Danh sách màn hình, tạo màn hình và ứng dụng điện thoại (/app). Người dùng được là người thiết lập được bảng. |
 | Bảo trì dữ liệu | Sắp xếp dữ liệu của bảng cùng lúc (hiện tại là xóa hàng loạt tệp đính kèm). Người dùng được là người thiết lập được bảng. (từ v7.3.0 trở đi) [Bảo trì dữ liệu](/vi/data_maintenance) |
 | Bán hàng (CRM / SFA) | Thêm các bảng, view, dashboard, menu và nhóm vai trò cho khách hàng, cơ hội bán hàng, báo giá, hợp đồng và hoạt động. Ai được dùng do nhóm vai trò được thêm quyết định. (từ v7.3.0 trở đi) [Bán hàng (CRM / SFA)](/vi/feature_sales) |
+| Màn hình điện thoại và máy tính bảng | Với thiết kế màn hình "Hiện đại", màn hình hẹp hơn 768px (điện thoại, máy tính bảng dựng đứng) dễ dùng hơn, danh sách hiển thị dạng thẻ. (từ v7.3.2 trở đi) [Màn hình điện thoại và máy tính bảng](/vi/mobile) |
+| Giới hạn truy cập theo quốc gia | Chỉ cho phép truy cập từ các quốc gia đã chọn, theo quốc gia của địa chỉ IP. (từ v7.3.2 trở đi) [Giới hạn truy cập theo quốc gia](/vi/country_filter) |
+| Rà soát tài khoản không sử dụng | Thông báo cho người dùng lâu không đăng nhập, và tạm dừng tài khoản nếu vẫn không được sử dụng. Cũng tạm dừng, khôi phục thủ công và kiểm tra ngày nghỉ việc. Chỉ quản trị viên hệ thống. Khóa `account_inactivity`. (từ v7.3.2 trở đi) [Tài khoản không sử dụng](/vi/account_inactivity) |
+| Rà soát quyền định kỳ | Người được chỉ định cho từng tổ chức rà soát nhóm vai trò, tổ chức, v.v. của người dùng: Giữ nguyên / Gỡ bỏ / Thay đổi. Khóa `access_review`. (từ v7.3.2 trở đi) [Rà soát quyền](/vi/access_review) |
+| Cảnh báo nhật ký | Mỗi giờ, xem nhật ký của 1 giờ trước và báo cho quản trị viên hệ thống qua chuông và email khi có: xuất hoặc đọc dữ liệu số lượng lớn, đăng nhập hoặc xuất vào ban đêm, thay đổi quyền hệ thống, đăng nhập thất bại liên tiếp hoặc bị khóa. Chỉ quản trị viên hệ thống dùng được. Khóa: `log_alerts`. (từ v7.3.2 trở đi) [Giám sát nhật ký](/vi/log_watch) |
+| Phát hiện giả mạo nhật ký | Nối nhật ký thao tác, đăng nhập, thay đổi nhóm vai trò và đọc/ghi dữ liệu bằng hàm băm có khóa để phát hiện việc sửa hoặc xóa. Khóa và nơi gửi bản sao được đặt trong cấu hình máy chủ. Chỉ quản trị viên hệ thống dùng được. Khóa: `log_integrity`. (từ v7.3.2 trở đi) [Giám sát nhật ký](/vi/log_watch) |
+| Mục yêu thích của menu | Đánh dấu ☆ các mục của menu bên trái để đưa lên đầu, tìm kiếm menu, và giữ các nhóm đang mở (v7.3.2 trở đi) ([Menu](/vi/menu)) |
 
 Với mỗi tính năng, bạn quyết định 3 mục sau.
 
@@ -127,6 +152,8 @@ EXMENT_FEATURES_LOCKED=file_server,studio
 | `file_server` | Chia sẻ tệp |
 | `studio` | Studio (gồm cả ứng dụng điện thoại) |
 | `sales` | Bán hàng (CRM / SFA) |
+| `country_filter` | Giới hạn truy cập theo quốc gia |
+| `menu_favorites` | Mục yêu thích của menu |
 
 Tính năng đã cố định sẽ hiện "Không khả dụng trong môi trường này" trên màn hình này.
 
