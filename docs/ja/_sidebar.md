@@ -107,7 +107,7 @@
   * [API で組織・役割グループのメンバーを変える](/ja/api_members)
   * [MCP サーバー（AI から使う）](/ja/mcp)
   * [プラグイン](/ja/plugin)
-    * [公式プラグイン](/ja/plugin_official)
+    * [公式プラグインとパックの一覧](/ja/plugin_official)
       * [プロジェクト管理](/ja/plugin_pm)
       * [サポートデスク](/ja/plugin_support_desk)
       * [Groupware](/ja/plugin_groupware)
