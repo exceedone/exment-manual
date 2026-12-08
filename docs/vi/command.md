@@ -60,7 +60,7 @@ Trên trang đã nhập lại cùng một template (với tên bảng khác) cho
 php artisan exment:check-template-views {--fix} {--table=tên_bảng}
 ```
 
-- `php artisan exment:check-template-views` chỉ kiểm tra, không thay đổi gì. Với mỗi bảng, lệnh hiển thị các dòng trỏ tới cột của bảng khác, các dòng có cùng một cột bị lặp, và các bảng không có biểu mẫu hoặc view toàn bộ dữ liệu. Nếu không có vấn đề, lệnh hiển thị "No problems found."
+- `php artisan exment:check-template-views` chỉ kiểm tra, không thay đổi gì. Với mỗi bảng, lệnh hiển thị các dòng trỏ tới cột của bảng khác, các dòng có cùng một cột bị lặp, và các bảng có cột nhưng không có biểu mẫu hoặc view toàn bộ dữ liệu (trừ các bảng hệ thống; nếu biểu mẫu hoặc view của bảng khác chứa các cột của bảng đó, lệnh cũng hiển thị chúng như biểu mẫu hoặc view có lẽ là của bảng đó). Nếu không có vấn đề, lệnh hiển thị "No problems found."
 - Khi thêm `--fix`, lệnh chỉ sửa những gì có thể sửa an toàn. Lệnh xóa các dòng trỏ tới cột của bảng khác và các dòng bị lặp (giữ lại dòng đầu tiên), và tạo biểu mẫu và view toàn bộ dữ liệu còn thiếu theo cùng cách như với một bảng mới. Những gì đã sửa được hiển thị trên màn hình và ghi vào log. Hãy sao lưu trước. Có thể giới hạn bảng bằng `--table=tên_bảng`.
 - Biểu mẫu và view đã chuyển sang bảng mới sẽ không được đưa về bảng gốc, vì không rõ chúng thuộc bảng nào. Chúng được hiển thị là "needs a person" (cần người kiểm tra), kèm số, tên và bảng có lẽ là bảng gốc. Sau `--fix` chúng sẽ không còn hiển thị, vì vậy hãy lưu lại nội dung đã hiển thị và, nếu cần, tạo lại biểu mẫu và view trong bảng gốc.
 

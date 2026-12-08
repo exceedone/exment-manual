@@ -60,7 +60,7 @@ On a site that, up to 7.3.5, imported the same template again (with other table 
 php artisan exment:check-template-views {--fix} {--table=table_name}
 ```
 
-- `php artisan exment:check-template-views` only checks; it changes nothing. For each table, it shows the rows that point to a column of another table, the rows where the same column is repeated, and the tables that have no form or no "All data" view. When there is no problem, it shows "No problems found."
+- `php artisan exment:check-template-views` only checks; it changes nothing. For each table, it shows the rows that point to a column of another table, the rows where the same column is repeated, and the tables with columns that have no form or no "All data" view (system tables are not shown; when a form or view of another table holds the columns of such a table, it is shown as where its form or view probably is). When there is no problem, it shows "No problems found."
 - With `--fix`, it fixes only what can be fixed safely. It deletes the rows that point to a column of another table and the repeated rows (the first one is kept), and creates the missing forms and "All data" views in the same way as for a new table. What it fixed is shown on the screen and written to the log. Take a backup first. `--table=table_name` limits it to one table.
 - Forms and views that moved to the new table are not moved back to the original table, because it is not clear which table they belonged to. They are shown as "needs a person" (something a person must check), with their number, their name and the table they probably came from. After `--fix` they are no longer shown, so keep what was shown, and if needed, make the forms and views again in the original table.
 

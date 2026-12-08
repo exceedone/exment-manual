@@ -60,7 +60,7 @@ php artisan exment:checkrequire
 php artisan exment:check-template-views {--fix} {--table=表名}
 ```
 
-- `php artisan exment:check-template-views` 只做检查，不做任何更改。按表显示指向其他表的列的行、同一列重复的行，以及没有表单或全部数据视图的表。没有问题时显示“No problems found.”。
+- `php artisan exment:check-template-views` 只做检查，不做任何更改。按表显示指向其他表的列的行、同一列重复的行，以及有列但没有表单或全部数据视图的表（系统表除外；如果其他表的表单或视图含有该表的列，也会将其作为推测的原表单或视图显示）。没有问题时显示“No problems found.”。
 - 加上 `--fix` 后，只修复可以安全修复的内容。删除指向其他表的列的行和重复的行（保留第一个），并以与新表相同的方式创建缺少的表单和全部数据视图。修复的内容会显示在画面上并写入日志。请事先做好备份。可以用 `--table=表名` 限定表。
 - 已移到新表的表单和视图，不会移回原来的表，因为无法确定它们原本属于哪个表。它们会作为“needs a person”（需要人工确认的内容）显示编号、名称以及推测的原表。执行 `--fix` 后将不再显示，因此请保存显示的内容，必要时在原表中重新创建表单和视图。
 
