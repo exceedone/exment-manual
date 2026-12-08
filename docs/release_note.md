@@ -1,11 +1,11 @@
 # Release notes
 * Click [here](/patch_weakness) for the patch / vulnerability list.
 
-## v7.3.6 (draft: the date is set on the release day)
+## v7.3.6 (2026/12/09)
 - Update with `composer update` (or replace a zip site), then run `php artisan exment:update`. The database is updated (the repeated columns of the "All data" views are removed). If you cannot run the command, log in as a system administrator and use the "Update" button on the dashboard.
 - No new features: a version of fixes and of a lighter load on the server.
 - <span class="red bold">If your site imported the same template again (with other table names) up to 7.3.5</span>
-    - The forms and views of the earlier table may have moved to the new table, and their columns may be lined up two or three times. After updating to 7.3.6, run `php artisan exment:check-template-views` to check. It changes nothing and shows the rows and the tables with problems. `--fix` fixes only what can be fixed safely (take a backup first). For details, see "Check forms and views broken by a template import" in the [command list](/command) ([#2705](https://github.com/exceedone/exment/pull/2705)).
+    - The forms and views of the earlier table may have moved to the new table, and their columns may be lined up two or three times. After updating to 7.3.6, run `php artisan exment:check-template-views` to check. It changes nothing and shows the rows and the tables with problems. `--fix` fixes only what can be fixed safely (take a backup first). For details, see "Check forms and views broken by a template import" in the [command list](/command) ([#2705](https://github.com/exceedone/exment/pull/2705), [#2707](https://github.com/exceedone/exment/pull/2707), [#2709](https://github.com/exceedone/exment/pull/2709)).
 - **Security**
     - SAML sign-out: the answer of the IdP (LogoutResponse) is also accepted by POST (the HTTP-POST binding; it was a 405 error). The answer is checked: the issuer, the destination, the status, the signature, and that it answers the request this site sent. When it cannot be confirmed, the session of this site still ends, and the login page says that the sign-out at the IdP could not be confirmed ([#2693](https://github.com/exceedone/exment/pull/2693)).
 - **Improvements**
