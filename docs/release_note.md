@@ -1,7 +1,7 @@
 # Release notes
 * Click [here](/patch_weakness) for the patch / vulnerability list.
 
-## v7.3.4 (2026/12/xx)
+## v7.3.4 (2026/12/08)
 - Update with `composer update` (or replace a zip site), then run `php artisan exment:update`. The database is updated (the lines of the bundled packs become tables). If you cannot run the command, log in as a system administrator and use the "Update" button on the dashboard (from 7.3.4; see "Updating and restoring" below).
 - No new features: a version of faster pages and fixes.
 - <span class="red bold">If you use the HR pack: please review its permissions</span>
@@ -10,6 +10,8 @@
         1. Admin settings → Role groups → open "Staff" and remove "View all data" of the staff list.
         2. To let the staff see each other's names, departments and extensions, use the directory of the official plugin "Exment Plugin HR" (it shows only the name, department, position, extension and place of work).
     - If other role groups can also see the staff list, check those settings too.
+- **Security**
+    - Sites that sign in with SAML: a fix in the processing of the sign-in. Sites that use SAML should update to 7.3.4.
 - **Updating and restoring (no command needed)**
     - After a backup of an older version (v6 and so on) is restored, the same as `php artisan exment:update` runs by itself. When it is done, the progress and the log of the restore say "The update after the restore (the same as php artisan exment:update) is done too." Only when it fails does the restore tell you to run the command on the server ([#2649](https://github.com/exceedone/exment/pull/2649)).
     - A restore no longer stops when a table of the backup (such as `failed_jobs` of v6) has rows; the rows are kept ([#2649](https://github.com/exceedone/exment/pull/2649)).
