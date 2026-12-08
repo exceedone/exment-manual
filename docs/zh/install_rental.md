@@ -41,8 +41,6 @@ SSH、创建数据库、Linux 命令等一般的 IT 知识没有写。请谅解�
 ### Xserver 的情况
 ※已在 X10 套餐上确认可以运行。
 
-<iframe width="560" height="420" src="https://www.youtube.com/embed/RB6i0F2fev0" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-
 **(1) 创建 MySQL**
 
 请事先创建好 Exment 用的 MySQL。
