@@ -17,6 +17,18 @@
     - The "All data" view and the form of a new table could show the same column twice. The repeated columns there now are removed by `exment:update` ([#2704](https://github.com/exceedone/exment/pull/2704)).
     - Queue workers: a later job could use data as an earlier job had read it. The data is read again for each job ([#2704](https://github.com/exceedone/exment/pull/2704)).
 
+## v7.3.5 (2026/12/08)
+- Update with `composer update` (or replace a zip site), then run `php artisan exment:update`.
+- Security fixes on top of v7.3.4.
+- **Security**
+    - Webhook destinations: a stricter check of the host.
+    - Login: the lockout after failed logins lasts as configured.
+    - Forms: read-only columns are kept on the server too.
+- **Fixes**
+    - A site without the key files of the API (for example restored from a backup of v6 that had the API on) no longer shows 500 on every page; `exment:install` and `exment:update` (also the update after a restore) make the keys when missing ([#2685](https://github.com/exceedone/exment/pull/2685)).
+    - The logo, the small logo and the favicon are no longer a broken link after logging in and out ([#2686](https://github.com/exceedone/exment/pull/2686), [#2688](https://github.com/exceedone/exment/pull/2688)).
+    - SAML sign-out: the request sent to the identity provider names the user and the session again ([#2677](https://github.com/exceedone/exment/pull/2677)).
+
 ## v7.3.4 (2026/12/08)
 - Update with `composer update` (or replace a zip site), then run `php artisan exment:update`. The database is updated (the lines of the bundled packs become tables). If you cannot run the command, log in as a system administrator and use the "Update" button on the dashboard (from 7.3.4; see "Updating and restoring" below).
 - No new features: a version of faster pages and fixes.
