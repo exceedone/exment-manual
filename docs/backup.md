@@ -179,6 +179,17 @@ local_infile=1
 
 - If the mysql client needs an option too, pass it with `EXMENT_DB_RESTORE_OPTIONS` in `.env` (e.g. `EXMENT_DB_RESTORE_OPTIONS=--local-infile=1`).
 
+#### Restoring a backup of a site that used the API (up to v7.3.4)
+Without the key files of the API (`storage/oauth-private.key`, `storage/oauth-public.key`), every page answers 500 and `php artisan` stops. From v7.3.5 the update after a restore makes the keys. Up to v7.3.4, make them in the folder of Exment (where `artisan` is); access tokens issued before stop working:
+
+~~~
+openssl genrsa -out storage/oauth-private.key 4096
+openssl rsa -in storage/oauth-private.key -pubout -out storage/oauth-public.key
+chmod 600 storage/oauth-private.key
+~~~
+
+Make them readable by the user of the web server (`chown`).
+
 #### If you use docker-exment
 In the PHP image of docker-exment, `mysql` and `mysqldump` are the MariaDB client. The newest docker-exment puts a setting file in the image so that this client connects to the stack's MySQL and MariaDB. Get the latest docker-exment (`git pull`) and rebuild the PHP image (for example `docker compose build php`, then `docker compose up -d`). See the [README of docker-exment](https://github.com/exceedone/docker-exment#the-mysql-and-mysqldump-clients-in-the-php-container).
 
