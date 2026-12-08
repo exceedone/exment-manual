@@ -53,6 +53,17 @@ Einzelheiten finden Sie [hier](/de/server) unter „Systemanforderungen prüfen�
 php artisan exment:checkrequire
 ```
 
+### Durch einen Vorlagenimport beschädigte Formulare und Ansichten prüfen
+Auf einer Website, die bis 7.3.5 dieselbe Vorlage (mit anderen Tabellennamen) noch einmal importiert hat, können Formulare und Ansichten der früheren Tabelle in die neue Tabelle gewandert sein, und ihre Spalten können zwei- oder dreimal hintereinander stehen. Der Administrator einer solchen Website sollte nach dem Update auf 7.3.6 oder 7.4.0 den folgenden Befehl ausführen.
+
+```
+php artisan exment:check-template-views {--fix} {--table=Tabellenname}
+```
+
+- `php artisan exment:check-template-views` prüft nur und ändert nichts. Für jede Tabelle zeigt er die Zeilen, die auf eine Spalte einer anderen Tabelle verweisen, die Zeilen, in denen dieselbe Spalte doppelt vorkommt, und die Tabellen ohne Formular oder ohne Ansicht aller Daten. Gibt es kein Problem, erscheint „No problems found.“
+- Mit `--fix` wird nur das behoben, was sich sicher beheben lässt. Die Zeilen, die auf eine Spalte einer anderen Tabelle verweisen, und die doppelten Zeilen (die erste bleibt erhalten) werden gelöscht, und fehlende Formulare und Ansichten aller Daten werden auf dieselbe Weise wie für eine neue Tabelle angelegt. Was behoben wurde, erscheint auf dem Bildschirm und im Log. Erstellen Sie vorher eine Sicherung. Mit `--table=Tabellenname` lässt sich der Befehl auf eine Tabelle beschränken.
+- Formulare und Ansichten, die in die neue Tabelle gewandert sind, werden nicht in die ursprüngliche Tabelle zurückverschoben, weil nicht sicher ist, zu welcher Tabelle sie gehörten. Sie werden als „needs a person“ (von einer Person zu prüfen) mit Nummer, Name und der vermutlichen ursprünglichen Tabelle angezeigt. Nach `--fix` werden sie nicht mehr angezeigt. Bewahren Sie die Ausgabe daher auf und legen Sie die Formulare und Ansichten bei Bedarf in der ursprünglichen Tabelle neu an.
+
 
 
 ## Datenimport, Datenexport und Löschen von Daten
