@@ -210,6 +210,18 @@ php artisan exment:update
 
 - リストアで実行したマイグレーションは、その実行のログに記録されます（v7.3.3 以降）。
 
+- **MySQL 8 で `local_infile` が OFF のとき**：MySQL 8 の初期設定では `local_infile` が OFF で、リストアはデータベースを変える前に止まり、そのことを表示します（v7.2.9 以降）。リストアの前に、MySQL のサーバーの my.cnf の `[mysqld]` に `local_infile=1` を書いて再起動するか、`SET GLOBAL local_infile=1;` を実行してください。mysql のクライアントにもオプションが要るときは、`.env` の `EXMENT_DB_RESTORE_OPTIONS`（例：`EXMENT_DB_RESTORE_OPTIONS=--local-infile=1`）で渡します。v7.2.8 以前では、このときリストアの途中でテーブルが空になることがあるので、先に v7.2.9 以降に上げてください。
+
+- **API を使っていたサイトのバックアップをリストアしたとき（v7.3.4 まで）**：API の鍵のファイル（`storage/oauth-private.key`・`storage/oauth-public.key`）がないと、すべての画面が 500 エラーになり、`php artisan` のコマンドも動きません。v7.3.5 以降は、リストアのあとの更新で鍵を作るので、この問題は起きません。v7.3.4 までのときは、Exment のフォルダー（artisan のあるところ）で次を実行して鍵を作ってください（鍵を作りなおすので、それまでの API のアクセストークンは使えなくなります）。
+
+~~~
+openssl genrsa -out storage/oauth-private.key 4096
+openssl rsa -in storage/oauth-private.key -pubout -out storage/oauth-public.key
+chmod 600 storage/oauth-private.key
+~~~
+
+  鍵のファイルは、Web サーバーのユーザー（apache・www-data・nginx など）が読めるようにしてください（`chown`）。
+
 
 ### バックアップ一覧から選択
 過去に実施したバックアップ一覧から、リストアするファイルを選択して、データを復元する方法です。  
