@@ -9,6 +9,82 @@
 - <span class="red bold">Phone numbers, mail addresses and the like in the MCP answers become "＊＊＊".</span> Masking is on by default, also on a site that was updated. Turn off the patterns the AI should read on the page "BYO AI: masking".
 - To use an AI worker "On the server", install the package with `composer require anthropic-ai/sdk` and make `retry_after` of the queue longer than an AI work ("On the server" in [BYO AI: AI agents](/byo_ai)).
 
+## v7.4.0 (2026/XX/XX)
+- <span class="red bold">The first version of 7.4. Exment moves to Laravel 13 and needs PHP 8.3 or higher.</span> It has all the fixes up to v7.3.7.
+- How to update: <span class="red bold">from 7.3, `composer update` alone does not update Exment.</span> On a composer site, change `composer.json` for 7.4 (v7.3.6 and later: `php artisan exment:prepare-74 --write`), run `composer update -W`, then `php artisan exment:update`. On a zip site, replace the files and press the "Update" button on the dashboard. <span class="red bold">Before the update, always read "[Update to v7.4](/update/v7_4_0)".</span>
+- The database is updated (new tables, columns and menus). Run `exment:update` and keep cron (`php artisan schedule:run`) running.
+- <span class="red bold">Every new feature is off at first.</span> The update does not change the screens or the menus. Turn on the features to use in [Feature Management](/feature). The API, and the users' API keys and MCP, also work only on a site that turned them on.
+- Sites that log in with SAML need `onelogin/php-saml` (see "Requirements change" below).
+- Use the latest version of each official plugin.
+
+### Requirements change
+- **Laravel 13**, **PHP 8.3 to 8.5** (8.4 recommended). Exment cannot be updated to 7.4 on PHP 8.2: update PHP first ([#2516](https://github.com/exceedone/exment/pull/2516)).
+- **Database: MySQL 8.0 or higher, MariaDB 10.11 or higher** (SQL Server 2016 or higher, no change). On an older database, `exment:update`, `exment:install` and the "Update" button of the dashboard stop without changing anything, and show the version required and yours ([#2648](https://github.com/exceedone/exment/pull/2648), [#2657](https://github.com/exceedone/exment/pull/2657), [#2699](https://github.com/exceedone/exment/pull/2699)).
+- **exceedone/exment-admin-core 3.x** (`^3.0`), the library of the admin screens ([#2516](https://github.com/exceedone/exment/pull/2516)).
+- **PhpSpreadsheet 2** (`^2.4.10`; 1.x cannot be installed on PHP 8.5). Reading Excel and CSV files uses openspout instead of spout, which is no longer developed ([#2646](https://github.com/exceedone/exment/pull/2646), [#2659](https://github.com/exceedone/exment/pull/2659)).
+- **The SAML login uses `onelogin/php-saml`**: `aacotroneo/laravel-saml2`, no longer developed, is not used any more. A SAML site needs `onelogin/php-saml` (it is not in the composer.json of Exment). The settings do not change ([#2654](https://github.com/exceedone/exment/pull/2654)).
+- **Files on Azure use `azure-oss/storage-blob-flysystem`**: `league/flysystem-azure-blob-storage` still works, but changing it is recommended ([#2653](https://github.com/exceedone/exment/pull/2653)).
+- Packages not used are taken out (`webpatser/laravel-uuid`, `kylekatarnls/update-helper`, `lcobucci/jwt`, `fzaninotto/faker`, `intervention/image`) ([#2647](https://github.com/exceedone/exment/pull/2647), [#2652](https://github.com/exceedone/exment/pull/2652)).
+- Installers: the one-command installer for Linux servers and the CloudFormation and Azure templates (Ubuntu 24.04) are for 7.4 ([#2369](https://github.com/exceedone/exment/pull/2369), [#2390](https://github.com/exceedone/exment/pull/2390)).
+
+### New features (off at first)
+- **Automations**: started by a record created or updated, a workflow, a set time or a button on the page of a record, they update values, create records, notify and call Webhooks in order. With a trial run and the log of the runs ([#2549](https://github.com/exceedone/exment/pull/2549), [#2551](https://github.com/exceedone/exment/pull/2551), [#2552](https://github.com/exceedone/exment/pull/2552), [#2553](https://github.com/exceedone/exment/pull/2553), [#2555](https://github.com/exceedone/exment/pull/2555)).
+- **Search of the contents of attachments**: the text inside attachments and file columns can be searched, also without Meilisearch, in the database (a full-text index on MySQL). The files attached before are read a few at a time ([#2550](https://github.com/exceedone/exment/pull/2550), [#2564](https://github.com/exceedone/exment/pull/2564)).
+- **[Meilisearch](/additional_meilisearch)**: the settings page shows the state, what to fix and the commands to install it. On a server where no worker may stay running, it works with cron only. The address of a Meilisearch given by the server is not shown ([#2561](https://github.com/exceedone/exment/pull/2561), [#2562](https://github.com/exceedone/exment/pull/2562), [#2592](https://github.com/exceedone/exment/pull/2592)).
+- **[1:1 relations](/relation)**: "one child per parent" on a 1:n relation ([#2565](https://github.com/exceedone/exment/pull/2565)).
+- **Packs**
+    - [Contract pack](/pack_contract): contracts with their amendments and memoranda, notices before the end, application → legal check → decision ([#2567](https://github.com/exceedone/exment/pull/2567)).
+    - [General affairs pack](/pack_general): bookings of rooms and equipment, the deadlines of licenses, insurance and filings, the inspection schedules ([#2590](https://github.com/exceedone/exment/pull/2590), [#2594](https://github.com/exceedone/exment/pull/2594)).
+    - [The asset, HR, request and contract packs](/pack) are installed from Feature Management too, as the sales pack. [Update the pack] adds only the missing tables and columns; [Undo the last update] removes only what holds no data. What people changed is kept. A pack is made in the language of the site (`APP_LOCALE`) ([#2595](https://github.com/exceedone/exment/pull/2595), [#2596](https://github.com/exceedone/exment/pull/2596), [#2637](https://github.com/exceedone/exment/pull/2637)).
+    - Pages of the packs: contracts, sales outlook, assets, people, expenses and general affairs, each on one page. Only the records the viewer may read are counted. Columns for these pages are added to the asset, HR and request packs ([#2585](https://github.com/exceedone/exment/pull/2585) to [#2589](https://github.com/exceedone/exment/pull/2589), [#2591](https://github.com/exceedone/exment/pull/2591), [#2593](https://github.com/exceedone/exment/pull/2593)).
+    - The width of a column in a table of lines (auto, narrow, normal, wide) is set in the form. The lines of the invoice schedules of the sales pack are entered as a table too ([#2548](https://github.com/exceedone/exment/pull/2548), [#2607](https://github.com/exceedone/exment/pull/2607)).
+- **Apps made from MCP**: the AI gives a plan (plan_…), a person checks it, and then the tables, columns, views, menus, relations, sample rows, workflows and notifications are made as planned. Only with a key of a system administrator and its scopes. Nothing there is changed or removed. What MCP made can be undone in Feature Management where it holds no data ([MCP server](/mcp)) ([#2600](https://github.com/exceedone/exment/pull/2600) to [#2603](https://github.com/exceedone/exment/pull/2603), [#2605](https://github.com/exceedone/exment/pull/2605), [#2606](https://github.com/exceedone/exment/pull/2606), [#2660](https://github.com/exceedone/exment/pull/2660), [#2665](https://github.com/exceedone/exment/pull/2665), [#2675](https://github.com/exceedone/exment/pull/2675)).
+- **Features of AI**: a feature that gives data to an AI (MCP and others) asks for the agreement to the AI data policy the first time it is turned on ([#2505](https://github.com/exceedone/exment/pull/2505)).
+- **Design document**: what the site is made of (tables and columns, relations, forms, views, workflows, notifications, permissions...) as an Excel, PDF or Markdown document. No secret values ([#2597](https://github.com/exceedone/exment/pull/2597), [#2598](https://github.com/exceedone/exment/pull/2598)).
+- **Record templates**: a parent and its children copied with [Create from a template] on the new record page ([#2599](https://github.com/exceedone/exment/pull/2599)).
+- **[Plugins in templates](/template)**: a template export can carry plugins. The import installs only the signed ones, or the ones a system administrator chooses ([#2662](https://github.com/exceedone/exment/pull/2662), [#2731](https://github.com/exceedone/exment/pull/2731)).
+- **[Notifications](/notify)**: a notification of a child table can go to the people of the user and organization columns of the parent record ([#2664](https://github.com/exceedone/exment/pull/2664)).
+- **Two people saving the same record**: the one who saves later sees who changed which columns and when, and may [Overwrite anyway] with the values entered kept. The API checks it when If-Match (ETag) is sent ([#2420](https://github.com/exceedone/exment/pull/2420)).
+- **A copy of the encryption keys**: the first time a column is encrypted, the copy of the key is confirmed. `exment:data-key export` / `import` make and open a copy locked with a passphrase ([#2503](https://github.com/exceedone/exment/pull/2503)).
+- **[2-step verification](/login_2factor_setting)**: the validity of the code, a grace period before the registration and the days a browser is remembered are set on the login settings page (at first as before) ([#2727](https://github.com/exceedone/exment/pull/2727), [#2739](https://github.com/exceedone/exment/pull/2739)).
+- **[Limit of the failed sign-ins](/login_setting)**: the number of failures in a row and the lock time are set on the login settings page ([#2582](https://github.com/exceedone/exment/pull/2582)).
+- **[API rate limit](/additional_429_too_many)**: a limit of the whole site, a limit of the writes, fixed limits for some users or clients, and charts of the calls. The ceiling of a SaaS cannot be passed ([#2580](https://github.com/exceedone/exment/pull/2580), [#2581](https://github.com/exceedone/exment/pull/2581), [#2583](https://github.com/exceedone/exment/pull/2583)).
+- **[Review of permissions](/access_review)**: wide permissions of the whole site and API keys not used are marked; a review can be downloaded as a CSV file ([#2575](https://github.com/exceedone/exment/pull/2575)).
+- **[Access by country](/country_filter)**: the daily checks are kept and shown; an address allowed from any country that is not used is reported ([#2576](https://github.com/exceedone/exment/pull/2576)).
+- **[Log Management](/log_management)**: the important operations of the last 7 days. While the tamper detection is used, the operation logs cannot be deleted from the page ([#2577](https://github.com/exceedone/exment/pull/2577)).
+- **[Security check](/security_check)**: secrets not changed for a year (APP_KEY and others) and API keys to change are reported ([#2578](https://github.com/exceedone/exment/pull/2578)).
+- **Performance advice**: the use of the pages is counted (routes, tables, views and numbers only), and the advice of the [Tuning](/tuning) page is ordered by how much it helps ([#2632](https://github.com/exceedone/exment/pull/2632), [#2633](https://github.com/exceedone/exment/pull/2633)).
+- **Storage usage**: the breakdown of the database, attachments, backups, logs and temporary files, and the deletion of old temporary files left behind ([#2735](https://github.com/exceedone/exment/pull/2735)).
+- **[Left menu](/menu)**: "Used last" under the favorites; an emoji for a table in place of its icon ([#2579](https://github.com/exceedone/exment/pull/2579), [#2584](https://github.com/exceedone/exment/pull/2584)).
+- **Theme settings**: the company name, the footer links and the other values of a theme are set on the appearance page ([Site design](/site_theme)) ([#2571](https://github.com/exceedone/exment/pull/2571)).
+- **[Data sync](/sync)**: the trial and the log of an export show each field before and after. The values of secret columns are masked ([#2502](https://github.com/exceedone/exment/pull/2502)).
+- **[Days before a new version is told](/system_setting)**: a new version is not told until that many days have passed since its release (0 at first: as before) ([#2566](https://github.com/exceedone/exment/pull/2566)).
+- **Update and install**
+    - The "Update" button of the dashboard takes a backup first, and does not update when the backup fails. Afterwards it names the backup. A hosting service can hide the button with `EXMENT_PENDING_UPDATE_BUTTON=false` ([#2661](https://github.com/exceedone/exment/pull/2661), [#2671](https://github.com/exceedone/exment/pull/2671), [#2678](https://github.com/exceedone/exment/pull/2678)).
+    - `php artisan exment:install` makes the keys of the API and says how to run the queue ([#2663](https://github.com/exceedone/exment/pull/2663)).
+
+### Improvements
+- Summary views: the groups are read once, so large summaries are faster ([#2517](https://github.com/exceedone/exment/pull/2517)).
+- Lists: for a table slow to count, the count of the page links is kept a minute ([#2634](https://github.com/exceedone/exment/pull/2634)).
+- My insights and the packs: the tables of the site are read once ([#2622](https://github.com/exceedone/exment/pull/2622)).
+
+### Fixes
+- Without the keys of the API (`storage/oauth-*.key`), every artisan command stopped. The keys are read when they are used ([#2645](https://github.com/exceedone/exment/pull/2645)).
+- After logging out, the browser's Back button showed the pages before. The pages of a signed-in user are not kept by the browser ([#2699](https://github.com/exceedone/exment/pull/2699)).
+- Signing in with a stopped account showed no reason. The login page now shows it (ID and password, SAML, OAuth) ([#2699](https://github.com/exceedone/exment/pull/2699)).
+- The "MCP log" could not be turned on in Feature Management ([#2699](https://github.com/exceedone/exment/pull/2699)).
+- The export of the "current page" failed on the parent table of an n:n relation ([#2702](https://github.com/exceedone/exment/pull/2702)).
+- A template import says when the tables its plugins need are missing ([#2703](https://github.com/exceedone/exment/pull/2703)).
+- Insights: the charts were left empty after a period button ([#2636](https://github.com/exceedone/exment/pull/2636)).
+- Plugin upload: a zip made by Windows PowerShell (with `\` between folders) is installed. A broken zip, a zip without `config.json` and a broken PHP file are reported as such ([#2733](https://github.com/exceedone/exment/pull/2733), [#2741](https://github.com/exceedone/exment/pull/2741), [#2760](https://github.com/exceedone/exment/pull/2760), [#2762](https://github.com/exceedone/exment/pull/2762)).
+
+### For developers (plugins and customizations)
+- What changes in 7.4 (Laravel 13, the `…ByColumnAndRow` functions gone in PhpSpreadsheet 2, no objects in the cache and the session, the packages Exment no longer includes): see "4. For plugins and customizations" in "[Update to v7.4](/update/v7_4_0)".
+- Plugin type "column": a plugin can add a column type. It can be chosen only while "Column types (plugins)" is on in Feature Management ([#2608](https://github.com/exceedone/exment/pull/2608)).
+- `SchemaUpdates`: one service for updates of tables and columns (preview, record, undo where no data is), for plugins too (the data structure update of ExmentPM, for example) ([#2604](https://github.com/exceedone/exment/pull/2604)).
+- ScreenExtensions `data_show.tools`: buttons on the page of a record ([#2609](https://github.com/exceedone/exment/pull/2609)).
+- `CoreExtensions::addStorageUsageSection()`: a section at the top of the storage usage page ([#2735](https://github.com/exceedone/exment/pull/2735)).
+
 ## v7.3.7 (2026/12/10)
 - Update with `composer update` (or replace a zip site), then run `php artisan exment:update`. The database is not updated.
 - No new features: a version of fixes and of a lighter boot of each request. The 7.2 maintenance version v7.2.12 is released on the same day.

@@ -9,6 +9,82 @@
 - <span class="red bold">MCP の答えの電話番号・メールアドレスなどが「＊＊＊」になります。</span>伏せ字は初期値で「使う」です（更新したサイトも同じです）。AI に読ませたい形は、「BYO AI：伏せ字」の画面でオフにしてください。
 - 「サーバーで自動」の AI 作業者を使うときは、`composer require anthropic-ai/sdk` でパッケージを入れ、キューの `retry_after` を AI の作業の時間より長くしてください（[BYO AI：AI エージェント](/ja/byo_ai)の「サーバーで自動」）。
 
+## v7.4.0 (2026/XX/XX)
+- <span class="red bold">7.4 の最初の版です。Laravel 13 になり、PHP 8.3 以上が必要です。</span>v7.3.7 までの修正をすべて含みます。
+- 更新方法：<span class="red bold">7.3 から上げるときは、`composer update` だけでは上がりません。</span>composer で入れたサイトは、`composer.json` を 7.4 用に書きかえて（v7.3.6 以降は `php artisan exment:prepare-74 --write`）、`composer update -W` のあと `php artisan exment:update` を実行します。zip のサイトは入れかえて、ダッシュボードの「更新する」ボタンを押します。<span class="red bold">上げる前に、かならず「[v7.4 へのアップデート](/ja/update/v7_4_0)」をお読みください。</span>
+- データベースの更新があります（新しいテーブル・列・メニュー）。`exment:update` を実行し、cron（`php artisan schedule:run`）を動かしたままにしてください。
+- <span class="red bold">新しい機能は、すべて初めは使いません。</span>アップデートしても、画面やメニューは変わりません。使う機能は「[機能の管理](/ja/feature)」で使うにしてください。API と、ユーザーの API キー・MCP も、使う設定にしたサイトだけで使えます。
+- SAML でログインしているサイトは、`onelogin/php-saml` が必要です（下の「動く環境が変わります」）。
+- 公式プラグインは、それぞれの最新版をお使いください。
+
+### 動く環境が変わります
+- **Laravel 13**・**PHP 8.3〜8.5**（8.4 を推奨）。PHP 8.2 では 7.4 に上げられません。先に PHP を上げてください（[#2516](https://github.com/exceedone/exment/pull/2516)）
+- **データベース：MySQL 8.0 以上・MariaDB 10.11 以上**（SQL Server 2016 以上は変わりません）。古いデータベースでは、`exment:update`・`exment:install` とダッシュボードの「更新する」ボタンが、何も変えずに止まり、必要な版と今の版を出します（[#2648](https://github.com/exceedone/exment/pull/2648)、[#2657](https://github.com/exceedone/exment/pull/2657)、[#2699](https://github.com/exceedone/exment/pull/2699)）
+- **管理画面のライブラリ exceedone/exment-admin-core 3.x**（`^3.0`）（[#2516](https://github.com/exceedone/exment/pull/2516)）
+- **PhpSpreadsheet 2**（`^2.4.10`。1.x は PHP 8.5 で入らないため）。Excel・CSV の読みこみは、開発の止まった spout の代わりに openspout を使います（[#2646](https://github.com/exceedone/exment/pull/2646)、[#2659](https://github.com/exceedone/exment/pull/2659)）
+- **SAML のログインは `onelogin/php-saml`**：開発の止まった `aacotroneo/laravel-saml2` を使わなくなりました。SAML のサイトは `onelogin/php-saml` を入れてください（Exment の composer.json には入っていません）。設定は変わりません（[#2654](https://github.com/exceedone/exment/pull/2654)）
+- **ファイルの保存場所 Azure は `azure-oss/storage-blob-flysystem`**：今までの `league/flysystem-azure-blob-storage` でも動きますが、入れかえをおすすめします（[#2653](https://github.com/exceedone/exment/pull/2653)）
+- 使っていないパッケージを外しました（`webpatser/laravel-uuid`・`kylekatarnls/update-helper`・`lcobucci/jwt`・`fzaninotto/faker`・`intervention/image`）（[#2647](https://github.com/exceedone/exment/pull/2647)、[#2652](https://github.com/exceedone/exment/pull/2652)）
+- インストーラー：Linux のサーバーに 1 つのコマンドで入れるインストーラーと、CloudFormation・Azure のテンプレート（Ubuntu 24.04）が 7.4 用になりました（[#2369](https://github.com/exceedone/exment/pull/2369)、[#2390](https://github.com/exceedone/exment/pull/2390)）
+
+### 新しい機能（初めは使いません）
+- **業務の自動化**：データの作成・更新、ワークフロー、決まった時刻、データの画面のボタンをきっかけに、値の更新・データの作成・通知・Webhook を順に行います。試しに動かす・動いた記録つき（[#2549](https://github.com/exceedone/exment/pull/2549)、[#2551](https://github.com/exceedone/exment/pull/2551)、[#2552](https://github.com/exceedone/exment/pull/2552)、[#2553](https://github.com/exceedone/exment/pull/2553)、[#2555](https://github.com/exceedone/exment/pull/2555)）
+- **添付ファイルの中身の検索**：添付ファイルとファイル列の中身の文字も検索できます。Meilisearch がなくても、データベースで探せます（MySQL は全文検索の索引）。前から付いていたファイルも、少しずつ読みこめます（[#2550](https://github.com/exceedone/exment/pull/2550)、[#2564](https://github.com/exceedone/exment/pull/2564)）
+- **[Meilisearch](/ja/additional_meilisearch)**：設定の画面に、今の状態と直すところ・入れ方のコマンドが出ます。常駐のワーカーを置けないサーバーでは、cron だけで動かせます。サーバーが決めた Meilisearch のアドレスは、画面に出しません（[#2561](https://github.com/exceedone/exment/pull/2561)、[#2562](https://github.com/exceedone/exment/pull/2562)、[#2592](https://github.com/exceedone/exment/pull/2592)）
+- **[1 対 1 のリレーション](/ja/relation)**：1 対多のリレーションに「子は 1 件まで」の設定（[#2565](https://github.com/exceedone/exment/pull/2565)）
+- **パック**
+    - [契約管理パック](/ja/pack_contract)：契約と改定・覚書、終了日の前の知らせ、申請 → 法務の確認 → 決裁（[#2567](https://github.com/exceedone/exment/pull/2567)）
+    - [総務パック](/ja/pack_general)：施設・備品の予約、許認可・保険・官公庁への届け出の期限、点検の予定（[#2590](https://github.com/exceedone/exment/pull/2590)、[#2594](https://github.com/exceedone/exment/pull/2594)）
+    - [資産・人事・申請・契約管理のパック](/ja/pack)も、営業と同じく機能の管理で入れられます。足りない表と列だけを足す［パックを更新］と、データの入っていないものだけ消す［最後の更新を元に戻す］。人が変えたところは変えません。パックは、サイトの言語（`APP_LOCALE`）で作ります（[#2595](https://github.com/exceedone/exment/pull/2595)、[#2596](https://github.com/exceedone/exment/pull/2596)、[#2637](https://github.com/exceedone/exment/pull/2637)）
+    - パックの画面：「契約の期限と集計」「営業の見通し」「資産の見通し」「人事の見通し」「経費の見通し」「総務の見通し」。パックの表を 1 つの画面にまとめます。見る人が読めるデータだけを数えます。資産・人事・経費のパックに、この画面のための列を足しました（[#2585](https://github.com/exceedone/exment/pull/2585)〜[#2589](https://github.com/exceedone/exment/pull/2589)、[#2591](https://github.com/exceedone/exment/pull/2591)、[#2593](https://github.com/exceedone/exment/pull/2593)）
+    - 明細の表の列の幅（自動・狭い・普通・広い）をフォームで決められます。営業パックの明細と請求の予定の明細は、表の形で入力します（[#2548](https://github.com/exceedone/exment/pull/2548)、[#2607](https://github.com/exceedone/exment/pull/2607)）
+- **MCP からアプリを作る**：AI が案（plan_…）を出し、人が確かめてから、その案のとおりにテーブル・列・ビュー・メニュー・リレーション・試しのデータ・ワークフロー・通知を作ります。システム管理者のキーで、スコープを付けたときだけ。今あるものは変えず、何も消しません。MCP で作ったものは、機能の管理で、データの入っていないものだけ元に戻せます（[MCP サーバー](/ja/mcp)）（[#2600](https://github.com/exceedone/exment/pull/2600)〜[#2603](https://github.com/exceedone/exment/pull/2603)、[#2605](https://github.com/exceedone/exment/pull/2605)、[#2606](https://github.com/exceedone/exment/pull/2606)、[#2660](https://github.com/exceedone/exment/pull/2660)、[#2665](https://github.com/exceedone/exment/pull/2665)、[#2675](https://github.com/exceedone/exment/pull/2675)）
+- **AI の機能**：MCP など AI にデータを渡す機能は、初めて使うときに AI のデータの方針への同意が要ります（[#2505](https://github.com/exceedone/exment/pull/2505)）
+- **設計書の書き出し**：今のサイトの作り（テーブルと列・リレーション・フォーム・ビュー・ワークフロー・通知・権限など）を Excel・PDF・Markdown の設計書に。秘密の値は出しません（[#2597](https://github.com/exceedone/exment/pull/2597)、[#2598](https://github.com/exceedone/exment/pull/2598)）
+- **レコードのテンプレート**：親と子のデータを、新しく作る画面の［テンプレートから作る］で写して使えます（[#2599](https://github.com/exceedone/exment/pull/2599)）
+- **[テンプレートにプラグインを入れる](/ja/template)**：テンプレートの書き出しにプラグインを含められます。取りこむときは、署名のあるものか、システム管理者が選んだものだけを入れます（[#2662](https://github.com/exceedone/exment/pull/2662)、[#2731](https://github.com/exceedone/exment/pull/2731)）
+- **[通知](/ja/notify)**：子のテーブルの通知を、親のデータのユーザー・組織の列の人に送れます（[#2664](https://github.com/exceedone/exment/pull/2664)）
+- **同じデータを 2 人が直したとき**：あとから保存した人に、だれがいつどの列を変えたかを見せ、入力した値を残したまま［それでも上書きする］を選べます。API は If-Match（ETag）を送ったときにも確かめます（[#2420](https://github.com/exceedone/exment/pull/2420)）
+- **暗号化の鍵の控え**：列を初めて暗号化するときに鍵の控えを確かめます。パスフレーズで鍵をかけた控えを `exment:data-key export` / `import` で作る・開くことができます（[#2503](https://github.com/exceedone/exment/pull/2503)）
+- **[2 段階認証](/ja/login_2factor_setting)**：コードの有効な時間、登録までの猶予の日数、ブラウザーを覚える日数をログイン設定の画面で決められます（初めは今までどおり）（[#2727](https://github.com/exceedone/exment/pull/2727)、[#2739](https://github.com/exceedone/exment/pull/2739)）
+- **[ログインの失敗の制限](/ja/login_setting)**：続けて失敗できる回数と止める時間を、ログイン設定の画面で決められます（[#2582](https://github.com/exceedone/exment/pull/2582)）
+- **[API の上限](/ja/additional_429_too_many)**：サイト全体の上限、書き込みの上限、相手ごとの決まった上限、使った回数のグラフ。SaaS の天井は超えられません（[#2580](https://github.com/exceedone/exment/pull/2580)、[#2581](https://github.com/exceedone/exment/pull/2581)、[#2583](https://github.com/exceedone/exment/pull/2583)）
+- **[権限の見直し](/ja/access_review)**：サイト全体の強い権限を持つ人と、使っていない API キーに印を付けます。見直しを CSV で出せます（[#2575](https://github.com/exceedone/exment/pull/2575)）
+- **[国別のアクセス制限](/ja/country_filter)**：毎日の確認の記録を画面に出します。「国に関係なく許す IP」が使われていないと知らせます（[#2576](https://github.com/exceedone/exment/pull/2576)）
+- **[ログの管理](/ja/log_management)**：最近 7 日の重要な操作を一覧で出します。改ざんの検知を使っているときは、操作ログを画面から削除できません（[#2577](https://github.com/exceedone/exment/pull/2577)）
+- **[セキュリティチェック](/ja/security_check)**：1 年変えていない秘密の値（APP_KEY など）と、入れかえる API キーを知らせます（[#2578](https://github.com/exceedone/exment/pull/2578)）
+- **パフォーマンスの助言**：ページの使われ方を数えて（ルート・テーブル・ビューと数だけ）、[チューニング](/ja/tuning)の画面の助言を、効く順に出します（[#2632](https://github.com/exceedone/exment/pull/2632)、[#2633](https://github.com/exceedone/exment/pull/2633)）
+- **ストレージの使用量**：データベース・添付ファイル・バックアップ・ログ・一時ファイルの内訳を出し、残った古い一時ファイルを消せます（[#2735](https://github.com/exceedone/exment/pull/2735)）
+- **[左のメニュー](/ja/menu)**：お気に入りの下に「最近使ったもの」を出します。テーブルのアイコンの代わりに絵文字を出せます（[#2579](https://github.com/exceedone/exment/pull/2579)、[#2584](https://github.com/exceedone/exment/pull/2584)）
+- **テーマの設定**：テーマの会社名・フッターのリンクなどを、外観の画面で入れられます（[サイトのデザイン](/ja/site_theme)）（[#2571](https://github.com/exceedone/exment/pull/2571)）
+- **[データ連携](/ja/sync)**：送る前の試しと送った記録に、項目ごとの前と後の値を出します。秘密の列の値は伏せます（[#2502](https://github.com/exceedone/exment/pull/2502)）
+- **[新しい版を知らせるまでの日数](/ja/system_setting)**：新しい版が出てから、決めた日数がたつまでは知らせません（初めは 0 ＝今までどおり）（[#2566](https://github.com/exceedone/exment/pull/2566)）
+- **更新とインストール**
+    - ダッシュボードの「更新する」ボタンは、先にバックアップを取り、取れないときは更新しません。終わったら、取ったバックアップの名前を出します。ホスティングなどでボタンを出さないときは `EXMENT_PENDING_UPDATE_BUTTON=false`（[#2661](https://github.com/exceedone/exment/pull/2661)、[#2671](https://github.com/exceedone/exment/pull/2671)、[#2678](https://github.com/exceedone/exment/pull/2678)）
+    - `php artisan exment:install` が API の鍵を作り、キューの動かし方を出します（[#2663](https://github.com/exceedone/exment/pull/2663)）
+
+### 改善
+- 集計のビュー：グループを 1 回だけ読むようにして、件数の多い集計を速くしました（[#2517](https://github.com/exceedone/exment/pull/2517)）
+- 一覧：数えるのに時間のかかるテーブルでは、ページ送りの件数を 1 分取っておきます（[#2634](https://github.com/exceedone/exment/pull/2634)）
+- マイインサイトとパック：サイトのテーブルを 1 回だけ読みます（[#2622](https://github.com/exceedone/exment/pull/2622)）
+
+### 不具合の修正
+- API の鍵（`storage/oauth-*.key`）がないとき、すべての artisan のコマンドが止まっていました。鍵は、使うときに読みます（[#2645](https://github.com/exceedone/exment/pull/2645)）
+- ログアウトしたあと、ブラウザーの「戻る」で前の画面が見えていました。ログインしている人の画面は、ブラウザーに残しません（[#2699](https://github.com/exceedone/exment/pull/2699)）
+- 止めたアカウントでログインしたとき、理由が出ていませんでした。ログインの画面に理由を出します（ID とパスワード・SAML・OAuth）（[#2699](https://github.com/exceedone/exment/pull/2699)）
+- 機能の管理で、「MCP のログ」を使うにできませんでした（[#2699](https://github.com/exceedone/exment/pull/2699)）
+- 多対多（n:n）のリレーションの親のテーブルで、「今のページ」のエクスポートがエラーになっていました（[#2702](https://github.com/exceedone/exment/pull/2702)）
+- テンプレートのプラグインが必要とするテーブルがないとき、そのことを出します（[#2703](https://github.com/exceedone/exment/pull/2703)）
+- インサイト：期間のボタンを押すと、グラフが空になっていました（[#2636](https://github.com/exceedone/exment/pull/2636)）
+- プラグインのアップロード：Windows の PowerShell で作った zip（フォルダーの区切りが `\`）を入れられるようにしました。zip が壊れているとき・`config.json` がないとき・PHP のファイルが壊れているときは、そのとおりに知らせます（[#2733](https://github.com/exceedone/exment/pull/2733)、[#2741](https://github.com/exceedone/exment/pull/2741)、[#2760](https://github.com/exceedone/exment/pull/2760)、[#2762](https://github.com/exceedone/exment/pull/2762)）
+
+### プラグイン・カスタマイズをお使いの方へ
+- 7.4 で変わる点（Laravel 13、PhpSpreadsheet 2 の `…ByColumnAndRow` の関数がないこと、キャッシュ・セッションにオブジェクトを保存しないこと、Exment が含めなくなったパッケージ）は、「[v7.4 へのアップデート](/ja/update/v7_4_0)」の「4. プラグイン・カスタマイズをお使いの方へ」をご覧ください。
+- プラグインの種類「列の種類」：プラグインで新しい列の種類を足せます。機能の管理の「列の種類（プラグイン）」を使うにしたときだけ選べます（[#2608](https://github.com/exceedone/exment/pull/2608)）
+- `SchemaUpdates`：テーブルと列の更新を、先に見せる・記録する・データのないものだけ元に戻す、1 つのしくみ。プラグインも使えます（ExmentPM のデータ構造の更新など）（[#2604](https://github.com/exceedone/exment/pull/2604)）
+- ScreenExtensions の `data_show.tools`：データの画面にボタンを足せます（[#2609](https://github.com/exceedone/exment/pull/2609)）
+- `CoreExtensions::addStorageUsageSection()`：ストレージの使用量の画面の上に、欄を足せます（[#2735](https://github.com/exceedone/exment/pull/2735)）
+
 ## v7.3.7 (2026/12/10)
 - `composer update`（zip で入れたサイトは差しかえ）のあと、`php artisan exment:update` を実行してください。データベースの更新はありません。
 - 新しい機能は増えません。不具合の修正と、ページを開くときの負担を減らす直しの版です。同じ日に、7.2 の保守の版 v7.2.12 も公開します。
