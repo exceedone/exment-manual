@@ -47,6 +47,7 @@ New features of Exment itself:
 | API keys of the users | The users of the chosen role groups make API keys of their own ([API keys](/api_key)) | `api_keys` |
 | API for the members of organizations and role groups | Read and change the users of an organization and the users and organizations of a role group with the API | `api_members` |
 | MCP (connect from an AI) | An AI such as Claude searches and reads the data the person may see ([MCP server](/mcp)) | `mcp` |
+| BYO AI: AI agents | In a step of a workflow (or from a plugin), the AI people already use writes drafts; people check them and move on. v7.5.0 or later ([BYO AI: AI agents](/byo_ai)) | `ai_agent` |
 | Safety check | Asks whether the users are safe, as after an earthquake ([Safety check](/safety_check)) | `safety_check` |
 | Data maintenance | Tidy the data of a table at once (for now: delete the attachments at once). (v7.2.6 and later) [Data maintenance](/data_maintenance) | `data_maintenance` |
 | Teams notifications (personal chat) | Notifications to a person's Teams chat through a Teams workflow ([Teams personal chat](/notify_teams)) | `teams_notify` |

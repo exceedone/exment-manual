@@ -107,6 +107,7 @@ MCP の記録を有効にしている場合は、IT 監査のレポートに「M
 
 ## 関連項目
 - [API キー](/ja/api_key)
+- [BYO AI：AI エージェント](/ja/byo_ai)（v7.5.0 以降。いつもの AI に作業を任せる・伏せ字）
 - [機能の管理](/ja/feature)
 - [API設定](/ja/api)
 - [AI のコーディングツールで開発する](/ja/develop_ai)

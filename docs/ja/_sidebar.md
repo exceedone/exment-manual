@@ -122,6 +122,7 @@
   * [API の上限の一時的な引き上げ](/ja/api_rate_raise)
   * [API で組織・役割グループのメンバーを変える](/ja/api_members)
   * [MCP サーバー（AI から使う）](/ja/mcp)
+  * [BYO AI：AI エージェント](/ja/byo_ai)
   * [プラグイン](/ja/plugin)
     * [公式プラグインとパックの一覧](/ja/plugin_official)
       * [パック](/ja/pack)
