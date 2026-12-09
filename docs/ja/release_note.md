@@ -22,7 +22,7 @@
 - **データベース：MySQL 8.0 以上・MariaDB 10.11 以上**（SQL Server 2016 以上は変わりません）。古いデータベースでは、`exment:update`・`exment:install` とダッシュボードの「更新する」ボタンが、何も変えずに止まり、必要な版と今の版を出します（[#2648](https://github.com/exceedone/exment/pull/2648)、[#2657](https://github.com/exceedone/exment/pull/2657)、[#2699](https://github.com/exceedone/exment/pull/2699)）
 - **管理画面のライブラリ exceedone/exment-admin-core 3.x**（`^3.0`）（[#2516](https://github.com/exceedone/exment/pull/2516)）
 - **PhpSpreadsheet 2**（`^2.4.10`。1.x は PHP 8.5 で入らないため）。Excel・CSV の読みこみは、開発の止まった spout の代わりに openspout を使います（[#2646](https://github.com/exceedone/exment/pull/2646)、[#2659](https://github.com/exceedone/exment/pull/2659)）
-- **SAML のログインは `onelogin/php-saml`**：開発の止まった `aacotroneo/laravel-saml2` を使わなくなりました。SAML のサイトは `onelogin/php-saml` を入れてください（Exment の composer.json には入っていません）。設定は変わりません（[#2654](https://github.com/exceedone/exment/pull/2654)）
+- **SAML のログインは `onelogin/php-saml`**：開発の止まった `aacotroneo/laravel-saml2` を使わなくなりました。SAML のサイトは `onelogin/php-saml` を入れてください（`composer require onelogin/php-saml:^4.3`。Exment の composer.json では `suggest` に書いてあるだけなので、自動では入りません）。設定は変わりません（[#2654](https://github.com/exceedone/exment/pull/2654)、[#2778](https://github.com/exceedone/exment/pull/2778)）
 - **ファイルの保存場所 Azure は `azure-oss/storage-blob-flysystem`**：今までの `league/flysystem-azure-blob-storage` でも動きますが、入れかえをおすすめします（[#2653](https://github.com/exceedone/exment/pull/2653)）
 - 使っていないパッケージを外しました（`webpatser/laravel-uuid`・`kylekatarnls/update-helper`・`lcobucci/jwt`・`fzaninotto/faker`・`intervention/image`）（[#2647](https://github.com/exceedone/exment/pull/2647)、[#2652](https://github.com/exceedone/exment/pull/2652)）
 - インストーラー：Linux のサーバーに 1 つのコマンドで入れるインストーラーと、CloudFormation・Azure のテンプレート（Ubuntu 24.04）が 7.4 用になりました（[#2369](https://github.com/exceedone/exment/pull/2369)、[#2390](https://github.com/exceedone/exment/pull/2390)）
@@ -54,7 +54,7 @@
 - **[ログの管理](/ja/log_management)**：最近 7 日の重要な操作を一覧で出します。改ざんの検知を使っているときは、操作ログを画面から削除できません（[#2577](https://github.com/exceedone/exment/pull/2577)）
 - **[セキュリティチェック](/ja/security_check)**：1 年変えていない秘密の値（APP_KEY など）と、入れかえる API キーを知らせます（[#2578](https://github.com/exceedone/exment/pull/2578)）
 - **パフォーマンスの助言**：ページの使われ方を数えて（ルート・テーブル・ビューと数だけ）、[チューニング](/ja/tuning)の画面の助言を、効く順に出します（[#2632](https://github.com/exceedone/exment/pull/2632)、[#2633](https://github.com/exceedone/exment/pull/2633)）
-- **ストレージの使用量**：データベース・添付ファイル・バックアップ・ログ・一時ファイルの内訳を出し、残った古い一時ファイルを消せます（[#2735](https://github.com/exceedone/exment/pull/2735)）
+- **ストレージの使用量**：データベース・添付ファイル・バックアップ・ログ・一時ファイルの内訳を出し、残った古い一時ファイルを消せます。機能の管理の「マニュアル」のリンクから、説明のページを開けます（[#2735](https://github.com/exceedone/exment/pull/2735)、[#2778](https://github.com/exceedone/exment/pull/2778)）
 - **[左のメニュー](/ja/menu)**：お気に入りの下に「最近使ったもの」を出します。テーブルのアイコンの代わりに絵文字を出せます（[#2579](https://github.com/exceedone/exment/pull/2579)、[#2584](https://github.com/exceedone/exment/pull/2584)）
 - **テーマの設定**：テーマの会社名・フッターのリンクなどを、外観の画面で入れられます（[サイトのデザイン](/ja/site_theme)）（[#2571](https://github.com/exceedone/exment/pull/2571)）
 - **[データ連携](/ja/sync)**：送る前の試しと送った記録に、項目ごとの前と後の値を出します。秘密の列の値は伏せます（[#2502](https://github.com/exceedone/exment/pull/2502)）
@@ -66,7 +66,6 @@
 ### 改善
 - 集計のビュー：グループを 1 回だけ読むようにして、件数の多い集計を速くしました（[#2517](https://github.com/exceedone/exment/pull/2517)）
 - 一覧：数えるのに時間のかかるテーブルでは、ページ送りの件数を 1 分取っておきます（[#2634](https://github.com/exceedone/exment/pull/2634)）
-- マイインサイトとパック：サイトのテーブルを 1 回だけ読みます（[#2622](https://github.com/exceedone/exment/pull/2622)）
 
 ### 不具合の修正
 - API の鍵（`storage/oauth-*.key`）がないとき、すべての artisan のコマンドが止まっていました。鍵は、使うときに読みます（[#2645](https://github.com/exceedone/exment/pull/2645)）
@@ -75,7 +74,7 @@
 - 機能の管理で、「MCP のログ」を使うにできませんでした（[#2699](https://github.com/exceedone/exment/pull/2699)）
 - 多対多（n:n）のリレーションの親のテーブルで、「今のページ」のエクスポートがエラーになっていました（[#2702](https://github.com/exceedone/exment/pull/2702)）
 - テンプレートのプラグインが必要とするテーブルがないとき、そのことを出します（[#2703](https://github.com/exceedone/exment/pull/2703)）
-- インサイト：期間のボタンを押すと、グラフが空になっていました（[#2636](https://github.com/exceedone/exment/pull/2636)）
+- 英語の画面で、左のメニューの長い名前（「Settings: Users & Permissions」など）が、右の矢印の下に重なっていました。長い名前は 2 行に折り返します（[#2782](https://github.com/exceedone/exment/pull/2782)）
 - プラグインのアップロード：Windows の PowerShell で作った zip（フォルダーの区切りが `\`）を入れられるようにしました。zip が壊れているとき・`config.json` がないとき・PHP のファイルが壊れているときは、そのとおりに知らせます（[#2733](https://github.com/exceedone/exment/pull/2733)、[#2741](https://github.com/exceedone/exment/pull/2741)、[#2760](https://github.com/exceedone/exment/pull/2760)、[#2762](https://github.com/exceedone/exment/pull/2762)）
 
 ### プラグイン・カスタマイズをお使いの方へ
@@ -84,6 +83,7 @@
 - `SchemaUpdates`：テーブルと列の更新を、先に見せる・記録する・データのないものだけ元に戻す、1 つのしくみ。プラグインも使えます（ExmentPM のデータ構造の更新など）（[#2604](https://github.com/exceedone/exment/pull/2604)）
 - ScreenExtensions の `data_show.tools`：データの画面にボタンを足せます（[#2609](https://github.com/exceedone/exment/pull/2609)）
 - `CoreExtensions::addStorageUsageSection()`：ストレージの使用量の画面の上に、欄を足せます（[#2735](https://github.com/exceedone/exment/pull/2735)）
+- `CoreExtensions::addScheduleIdleCheck()`：プラグインやアプリが足したスケジュールのジョブに「することがない」を返す確かめを付けると、そのときは `schedule:run` がジョブを始めません（Exment のジョブと同じ。`EXMENT_SCHEDULE_SKIP_IDLE=false` で止められます）（[#2713](https://github.com/exceedone/exment/pull/2713)）
 
 ## v7.3.7 (2026/12/10)
 - `composer update`（zip で入れたサイトは差しかえ）のあと、`php artisan exment:update` を実行してください。データベースの更新はありません。

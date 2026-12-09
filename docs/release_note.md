@@ -22,7 +22,7 @@
 - **Database: MySQL 8.0 or higher, MariaDB 10.11 or higher** (SQL Server 2016 or higher, no change). On an older database, `exment:update`, `exment:install` and the "Update" button of the dashboard stop without changing anything, and show the version required and yours ([#2648](https://github.com/exceedone/exment/pull/2648), [#2657](https://github.com/exceedone/exment/pull/2657), [#2699](https://github.com/exceedone/exment/pull/2699)).
 - **exceedone/exment-admin-core 3.x** (`^3.0`), the library of the admin screens ([#2516](https://github.com/exceedone/exment/pull/2516)).
 - **PhpSpreadsheet 2** (`^2.4.10`; 1.x cannot be installed on PHP 8.5). Reading Excel and CSV files uses openspout instead of spout, which is no longer developed ([#2646](https://github.com/exceedone/exment/pull/2646), [#2659](https://github.com/exceedone/exment/pull/2659)).
-- **The SAML login uses `onelogin/php-saml`**: `aacotroneo/laravel-saml2`, no longer developed, is not used any more. A SAML site needs `onelogin/php-saml` (it is not in the composer.json of Exment). The settings do not change ([#2654](https://github.com/exceedone/exment/pull/2654)).
+- **The SAML login uses `onelogin/php-saml`**: `aacotroneo/laravel-saml2`, no longer developed, is not used any more. A SAML site needs `onelogin/php-saml` (`composer require onelogin/php-saml:^4.3`; the composer.json of Exment only lists it in `suggest`, so it is not installed by itself). The settings do not change ([#2654](https://github.com/exceedone/exment/pull/2654), [#2778](https://github.com/exceedone/exment/pull/2778)).
 - **Files on Azure use `azure-oss/storage-blob-flysystem`**: `league/flysystem-azure-blob-storage` still works, but changing it is recommended ([#2653](https://github.com/exceedone/exment/pull/2653)).
 - Packages not used are taken out (`webpatser/laravel-uuid`, `kylekatarnls/update-helper`, `lcobucci/jwt`, `fzaninotto/faker`, `intervention/image`) ([#2647](https://github.com/exceedone/exment/pull/2647), [#2652](https://github.com/exceedone/exment/pull/2652)).
 - Installers: the one-command installer for Linux servers and the CloudFormation and Azure templates (Ubuntu 24.04) are for 7.4 ([#2369](https://github.com/exceedone/exment/pull/2369), [#2390](https://github.com/exceedone/exment/pull/2390)).
@@ -54,7 +54,7 @@
 - **[Log Management](/log_management)**: the important operations of the last 7 days. While the tamper detection is used, the operation logs cannot be deleted from the page ([#2577](https://github.com/exceedone/exment/pull/2577)).
 - **[Security check](/security_check)**: secrets not changed for a year (APP_KEY and others) and API keys to change are reported ([#2578](https://github.com/exceedone/exment/pull/2578)).
 - **Performance advice**: the use of the pages is counted (routes, tables, views and numbers only), and the advice of the [Tuning](/tuning) page is ordered by how much it helps ([#2632](https://github.com/exceedone/exment/pull/2632), [#2633](https://github.com/exceedone/exment/pull/2633)).
-- **Storage usage**: the breakdown of the database, attachments, backups, logs and temporary files, and the deletion of old temporary files left behind ([#2735](https://github.com/exceedone/exment/pull/2735)).
+- **Storage usage**: the breakdown of the database, attachments, backups, logs and temporary files, and the deletion of old temporary files left behind. The "Manual" link in Feature Management opens its page ([#2735](https://github.com/exceedone/exment/pull/2735), [#2778](https://github.com/exceedone/exment/pull/2778)).
 - **[Left menu](/menu)**: "Used last" under the favorites; an emoji for a table in place of its icon ([#2579](https://github.com/exceedone/exment/pull/2579), [#2584](https://github.com/exceedone/exment/pull/2584)).
 - **Theme settings**: the company name, the footer links and the other values of a theme are set on the appearance page ([Site design](/site_theme)) ([#2571](https://github.com/exceedone/exment/pull/2571)).
 - **[Data sync](/sync)**: the trial and the log of an export show each field before and after. The values of secret columns are masked ([#2502](https://github.com/exceedone/exment/pull/2502)).
@@ -66,7 +66,6 @@
 ### Improvements
 - Summary views: the groups are read once, so large summaries are faster ([#2517](https://github.com/exceedone/exment/pull/2517)).
 - Lists: for a table slow to count, the count of the page links is kept a minute ([#2634](https://github.com/exceedone/exment/pull/2634)).
-- My insights and the packs: the tables of the site are read once ([#2622](https://github.com/exceedone/exment/pull/2622)).
 
 ### Fixes
 - Without the keys of the API (`storage/oauth-*.key`), every artisan command stopped. The keys are read when they are used ([#2645](https://github.com/exceedone/exment/pull/2645)).
@@ -75,7 +74,7 @@
 - The "MCP log" could not be turned on in Feature Management ([#2699](https://github.com/exceedone/exment/pull/2699)).
 - The export of the "current page" failed on the parent table of an n:n relation ([#2702](https://github.com/exceedone/exment/pull/2702)).
 - A template import says when the tables its plugins need are missing ([#2703](https://github.com/exceedone/exment/pull/2703)).
-- Insights: the charts were left empty after a period button ([#2636](https://github.com/exceedone/exment/pull/2636)).
+- On the English screens, a long name in the left menu ("Settings: Users & Permissions" and others) ran under the arrow on the right. A long name now wraps to a second line ([#2782](https://github.com/exceedone/exment/pull/2782)).
 - Plugin upload: a zip made by Windows PowerShell (with `\` between folders) is installed. A broken zip, a zip without `config.json` and a broken PHP file are reported as such ([#2733](https://github.com/exceedone/exment/pull/2733), [#2741](https://github.com/exceedone/exment/pull/2741), [#2760](https://github.com/exceedone/exment/pull/2760), [#2762](https://github.com/exceedone/exment/pull/2762)).
 
 ### For developers (plugins and customizations)
@@ -84,6 +83,7 @@
 - `SchemaUpdates`: one service for updates of tables and columns (preview, record, undo where no data is), for plugins too (the data structure update of ExmentPM, for example) ([#2604](https://github.com/exceedone/exment/pull/2604)).
 - ScreenExtensions `data_show.tools`: buttons on the page of a record ([#2609](https://github.com/exceedone/exment/pull/2609)).
 - `CoreExtensions::addStorageUsageSection()`: a section at the top of the storage usage page ([#2735](https://github.com/exceedone/exment/pull/2735)).
+- `CoreExtensions::addScheduleIdleCheck()`: a plugin or an application tells whether a scheduled job it added has nothing to do; then `schedule:run` does not start it, as with the jobs of Exment (`EXMENT_SCHEDULE_SKIP_IDLE=false` turns it off) ([#2713](https://github.com/exceedone/exment/pull/2713)).
 
 ## v7.3.7 (2026/12/10)
 - Update with `composer update` (or replace a zip site), then run `php artisan exment:update`. The database is not updated.
