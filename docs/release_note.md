@@ -1,6 +1,34 @@
 # Release notes
 * Click [here](/patch_weakness) for the patch / vulnerability list.
 
+## v7.3.6 (2026/12/09)
+- Update with `composer update` (or replace a zip site), then run `php artisan exment:update`. The database is updated (the repeated columns of the "All data" views are removed). If you cannot run the command, log in as a system administrator and use the "Update" button on the dashboard.
+- No new features: a version of fixes and of a lighter load on the server.
+- <span class="red bold">If your site imported the same template again (with other table names) up to 7.3.5</span>
+    - The forms and views of the earlier table may have moved to the new table, and their columns may be lined up two or three times. After updating to 7.3.6, run `php artisan exment:check-template-views` to check. It changes nothing and shows the rows and the tables with problems. `--fix` fixes only what can be fixed safely (take a backup first). For details, see "Check forms and views broken by a template import" in the [command list](/command) ([#2705](https://github.com/exceedone/exment/pull/2705), [#2707](https://github.com/exceedone/exment/pull/2707), [#2709](https://github.com/exceedone/exment/pull/2709)).
+- **Security**
+    - SAML sign-out: the answer of the IdP (LogoutResponse) is also accepted by POST (the HTTP-POST binding; it was a 405 error). The answer is checked: the issuer, the destination, the status, the signature, and that it answers the request this site sent. When it cannot be confirmed, the session of this site still ends, and the login page says that the sign-out at the IdP could not be confirmed ([#2693](https://github.com/exceedone/exment/pull/2693)).
+- **Improvements**
+    - Scheduled jobs: a job with nothing to do is not started (the maintenance check, the seal of the logs, the data sync, and batch plugins that say they have nothing to do). On a small server, the load on the CPU every five minutes is lower. To keep the old behavior, write `EXMENT_SCHEDULE_SKIP_IDLE=false` in .env ([#2700](https://github.com/exceedone/exment/pull/2700)).
+    - Preparing for 7.4: `php artisan exment:prepare-74` also sets `exceedone/exment-admin-core` to `^3.0`. Before, `composer update -W` stopped with a version conflict ([#2697](https://github.com/exceedone/exment/pull/2697)).
+- **Fixes**
+    - Backup: the working folder of a backup that was stopped or failed (by a time limit, the memory limit and so on) stayed and kept using the disk. Such folders are removed ([#2694](https://github.com/exceedone/exment/pull/2694)).
+    - Template import: an imported table could take over a form or a view of another table. The forms and views of the import are now made new ([#2704](https://github.com/exceedone/exment/pull/2704)).
+    - The "All data" view and the form of a new table could show the same column twice. The repeated columns there now are removed by `exment:update` ([#2704](https://github.com/exceedone/exment/pull/2704)).
+    - Queue workers: a later job could use data as an earlier job had read it. The data is read again for each job ([#2704](https://github.com/exceedone/exment/pull/2704)).
+
+## v7.3.5 (2026/12/08)
+- Update with `composer update` (or replace a zip site), then run `php artisan exment:update`.
+- Security fixes on top of v7.3.4.
+- **Security**
+    - Webhook destinations: a stricter check of the host.
+    - Login: the lockout after failed logins lasts as configured.
+    - Forms: read-only columns are kept on the server too.
+- **Fixes**
+    - A site without the key files of the API (for example restored from a backup of v6 that had the API on) no longer shows 500 on every page; `exment:install` and `exment:update` (also the update after a restore) make the keys when missing ([#2685](https://github.com/exceedone/exment/pull/2685)).
+    - The logo, the small logo and the favicon are no longer a broken link after logging in and out ([#2686](https://github.com/exceedone/exment/pull/2686), [#2688](https://github.com/exceedone/exment/pull/2688)).
+    - SAML sign-out: the request sent to the identity provider names the user and the session again ([#2677](https://github.com/exceedone/exment/pull/2677)).
+
 ## v7.3.4 (2026/12/08)
 - Update with `composer update` (or replace a zip site), then run `php artisan exment:update`. The database is updated (the lines of the bundled packs become tables). If you cannot run the command, log in as a system administrator and use the "Update" button on the dashboard (from 7.3.4; see "Updating and restoring" below).
 - No new features: a version of faster pages and fixes.
