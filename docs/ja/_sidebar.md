@@ -25,6 +25,7 @@
   * [国別のアクセス制限](/ja/country_filter)
   * [決まった時間の処理](/ja/scheduled_jobs)
   * [ログの管理](/ja/log_management)
+  * [ストレージの使用量](/ja/storage_usage)
   * [インサイト](/ja/insights)
   * [権限の見直し（棚卸し）](/ja/access_review)
   * [国別のアクセス制限](/ja/country_filter)

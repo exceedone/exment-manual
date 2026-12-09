@@ -65,6 +65,7 @@ New features of Exment itself:
 | Alerts of the logs | Every hour, reads the logs of the hour before and tells the system administrators by the bell and by mail of many exports or reads, sign-ins or exports at night, changes of the permissions of the system, and repeated failed sign-ins or locks. (v7.3.2 and later) [Watching the logs](/log_watch) | `log_alerts` |
 | Tamper detection of the logs | Chains the logs of operations, sign-ins, role group changes and data reads and writes with a keyed hash, so that a change or a deletion is found. The key and where the copies go are set on the server. (v7.3.2 and later) [Watching the logs](/log_watch) | `log_integrity` |
 | Site design (stage 1) | Separates the admin screens from the site screens and splits the left menu in two. In "Appearance", set the theme of the site screens and the logos, the skin and the screen design. For system administrators. (v7.3.3 and later) [Site design (Appearance and themes)](/site_theme) | `site_theme` |
+| Storage usage | The breakdown of the storage the site uses (database, attachments, backups, logs, temporary files), the largest tables and folders, and the deletion of the old temporary files left behind. For system administrators. (v7.4.0 and later) [Storage usage](/storage_usage) | `storage_usage` |
 
 Note: File sharing is shown only in versions that have it.
 
