@@ -9,6 +9,9 @@ A page to see how the storage of the site is used (the database, attachments, ba
 2. Open "Settings: System" → "Storage usage". The menu item is right after "Log Management".
 
 ## Breakdown
+
+![Storage usage (Japanese screen)](ja/img/storage_usage/storage_usage1.png)
+
 The storage the site uses is shown by these items, with their sizes and the total.
 
 | Item | What it is |
@@ -42,6 +45,9 @@ These 4 folders are shown as "temporary files", each with its size, number of fi
 When a process stops midway (a time or memory limit, a stopped worker...), these files can remain and keep using the disk.
 
 ## Deleting the old temporary files
+
+![Confirming the deletion of old temporary files (Japanese screen)](ja/img/storage_usage/storage_usage2.png)
+
 Press [Delete the old temporary files (about ...)] and confirm. <span class="red bold">Deleted files cannot be brought back.</span>
 
 Only what meets all these conditions is deleted:
