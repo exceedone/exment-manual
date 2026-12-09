@@ -20,8 +20,10 @@ Exment では、[ログイン設定](/ja/login_setting)でシングルサイン�
 v7.4 以降：
 
 ~~~
-composer require onelogin/php-saml
+composer require "onelogin/php-saml:^4.3"
 ~~~
+
+※Exment の composer.json では `suggest` に書いてあるだけなので、このコマンドで入れてください（7.4 の zip には入っています）。
 
 v7.3 まで：
 
