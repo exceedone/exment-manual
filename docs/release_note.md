@@ -9,7 +9,7 @@
 - <span class="red bold">Phone numbers, mail addresses and the like in the MCP answers become "＊＊＊".</span> Masking is on by default, also on a site that was updated. Turn off the patterns the AI should read on the page "BYO AI: masking".
 - To use an AI worker "On the server", install the package with `composer require anthropic-ai/sdk` and make `retry_after` of the queue longer than an AI work ("On the server" in [BYO AI: AI agents](/byo_ai)).
 
-## v7.3.7 (2026/12/XX)
+## v7.3.7 (2026/12/10)
 - Update with `composer update` (or replace a zip site), then run `php artisan exment:update`. The database is not updated.
 - No new features: a version of fixes and of a lighter boot of each request. The 7.2 maintenance version v7.2.12 is released on the same day.
 - <span class="red bold">If a read-only calc-formula column was saved empty (or with its old value) on 7.3.5 or 7.3.6</span>
@@ -330,7 +330,7 @@
     - Security hardening
     - Names and other values in the messages of plugins and errors are shown as text ([#2332](https://github.com/exceedone/exment/pull/2332), [#2337](https://github.com/exceedone/exment/pull/2337))
 
-## v7.2.12 (2026/12/XX)
+## v7.2.12 (2026/12/10)
 - A maintenance version of 7.2. Run `php artisan exment:update` after `composer update` (replace the files when you installed by zip). The database is not updated.
 - <span class="red bold">If a read-only calc-formula column was saved empty (or with its old value) on 7.2.11</span>: after updating to 7.2.12, open such a record and save it again (or edit a value the formula reads); the result of the formula is saved.
 1. Fixes (the same fixes as v7.3.7)
