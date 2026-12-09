@@ -1,6 +1,14 @@
 # Release notes
 * Click [here](/patch_weakness) for the patch / vulnerability list.
 
+## v7.5.0 (draft: the date is set on the release day)
+- **BYO AI: AI agents** ([BYO AI: AI agents](/byo_ai)). Off by default.
+    - In a step of a workflow (or from a plugin), the AI people already use (Claude and others) writes drafts. People connect their own AI through MCP, take the work and give a plan; Exment checks and writes it; people check it on the page of the data, correct it and move on. It can be undone.
+    - The settings of the AI workers, the "Description for the workers" of the workflow actions, the API key scope "Do the work of AI workers", the list of the AI works (system administrators and Audit).
+    - "Not given to AI" of a column, "Hidden from AI" of a table, and masking. They work for the plain MCP answers too.
+- <span class="red bold">Phone numbers, mail addresses and the like in the MCP answers become "＊＊＊".</span> Masking is on by default, also on a site that was updated. Turn off the patterns the AI should read on the page "BYO AI: masking".
+- To use an AI worker "On the server", install the package with `composer require anthropic-ai/sdk` and make `retry_after` of the queue longer than an AI work ("On the server" in [BYO AI: AI agents](/byo_ai)).
+
 ## v7.3.6 (2026/12/09)
 - Update with `composer update` (or replace a zip site), then run `php artisan exment:update`. The database is updated (the repeated columns of the "All data" views are removed). If you cannot run the command, log in as a system administrator and use the "Update" button on the dashboard.
 - No new features: a version of fixes and of a lighter load on the server.
