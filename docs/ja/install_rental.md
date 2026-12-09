@@ -19,7 +19,7 @@ Xserver と、さくらインターネットの手順を説明します。
 
 ## レンタルサーバーで構築を行う際の注意点
 - Exment には、次の環境が必要です。
-    1. PHP 8.2以上
+    1. PHP 8.2以上（<span class="red">PHP 8.2 のセキュリティサポートは 2026 年 12 月 31 日に終了します。Exment 7.4 からは PHP 8.3 以上が必要です。</span>レンタルサーバーの管理画面で PHP 8.3 以上を選べるか、事前にご確認ください）
     1. MySQL 8.0以上(推奨：8.4)  
     または MariaDB 10.11以上  
   <span class="red">特に MySQL のバージョンは、レンタルサーバーによっては条件を満たしていない場合があります。  
@@ -40,8 +40,6 @@ SSH、データベースの作成、Linux のコマンドなど、一般的な I
 
 ### Xserverの場合
 ※X10プランで動作確認を行っています。
-
-<iframe width="560" height="420" src="https://www.youtube.com/embed/RB6i0F2fev0" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 
 **(1) MySQL データベースを作成する**
 

@@ -105,7 +105,8 @@ Das Skript erledigt Folgendes.
 1. Eintragen des Dienstes „ExmentMeiliWorker“ für den Queue-Worker
 1. Eintragen der Aufgabe „ExmentScheduler“ (php artisan schedule:run jede Minute) in der Aufgabenplanung
 
-> Für NSSM geben Sie den Pfad mit „-Nssm“ an oder legen es in den PATH oder nach „C:\nssm\nssm.exe“. Wenn es an keinem dieser Orte liegt und winget vorhanden ist, wird es automatisch installiert.
+> Das Skript ab Exment v7.3.4 installiert nichts weiter: Meilisearch und der Queue-Worker sind Aufgaben der Aufgabenplanung, laufen als SYSTEM beim Start von Windows und werden innerhalb einer Minute neu gestartet, wenn sie anhalten. Dienste, die ein älteres Skript mit NSSM angelegt hat, werden beendet und entfernt; die Aufgaben treten an ihre Stelle (der Master-Key bleibt erhalten, jetzt in „C:\meilisearch\config.toml“).
+> Das Skript bis v7.3.3 verwendet NSSM: Geben Sie den Pfad mit „-Nssm“ an oder legen Sie es in den PATH oder nach „C:\nssm\nssm.exe“. Windows Server 2019 und 2022 haben kein winget: Laden Sie es von der [NSSM-Website](https://nssm.cc/download) von Hand herunter (die Website ist manchmal schwer erreichbar).
 > Weitere Optionen: „-ExmentDir“ (Ordner von Exment), „-Version“ (Version von Meilisearch), „-InstallDir“ (Ordner von Meilisearch), „-Index“ (Indexname), „-NoScheduler“ (Aufgabe nicht eintragen), „-NoDefenderExclusion“ (Einstellungen von Windows Defender nicht ändern)
 
 ### Mit Docker
@@ -123,6 +124,10 @@ EXMENT_DOCKER_MEILISEARCH_MASTER_KEY=(Master-Key)
 docker compose -f docker-compose.yml -f docker-compose.mysql.yml -f docker-compose.meilisearch.yml up -d
 docker compose -f docker-compose.yml -f docker-compose.mysql.yml -f docker-compose.meilisearch.yml exec -u www-data php php artisan exment:meili-setup
 ```
+
+- Mit dem aktuellen docker-exment und dem Key in „.env“ verwendet `make mysql-up` auch „docker-compose.meilisearch.yml“, und `make meili-setup` wartet auf MySQL, bevor es Exment einrichtet. Starten und stoppen Sie täglich wie bisher mit `make mysql-up` und `make down` (Meilisearch startet und stoppt mit).
+- Ohne make **geben Sie immer die drei Dateien an**: Mit nur „docker-compose.yml“ und „docker-compose.mysql.yml“ wird der php-Container ohne das Netzwerk von Meilisearch neu erstellt und erreicht Meilisearch nicht.
+- Direkt nach dem Start läuft MySQL eventuell noch nicht („Connection refused“). Ab Exment v7.3.4 wird bis zu 60 Sekunden gewartet (`--wait-db`); bei älteren Versionen warten Sie vorher etwa 30 Sekunden.
 
 ### Nur Exment einstellen
 Wenn Meilisearch bereits läuft (zum Beispiel auf einem anderen Server), führen Sie im Ordner von Exment den folgenden Befehl aus. Er erledigt „[2. Exment einstellen](/de/additional_meilisearch?id=2.-Exment-einstellen)“ der Installation von Hand in einem Zug.
@@ -155,7 +160,8 @@ Dieser Befehl arbeitet in der folgenden Reihenfolge. Tritt unterwegs ein Fehler 
 
 ### AWS und Mietserver
 - **AWS (EC2), virtuelle Maschinen von Azure usw.**: Wie bei Linux- und Windows-Servern können Sie das Skript oben verwenden. Machen Sie den Port 7700 nicht nach außen zugänglich, zum Beispiel über die Sicherheitsgruppe.
-- **Mietserver (Xserver usw.)**: Dort können Sie keine Programme laufen lassen, die ständig ausgeführt werden. Deshalb kann Meilisearch nicht auf dem Mietserver laufen. Legen Sie Meilisearch auf einen anderen Server, auf dem es ständig laufen kann (zum Beispiel EC2 von AWS), und stellen Sie es so ein, dass eine Verbindung nur vom Server von Exment möglich ist. Führen Sie danach im Ordner von Exment „php artisan exment:meili-setup --host=(Verbindungsziel von Meilisearch)“ aus. Der Queue-Worker kann nicht ständig laufen. Deshalb führen Sie ihn mit cron jede Minute aus. Einzelheiten stehen unter [Verzögerte Ausführung der Benachrichtigungen](/de/additional_queue).
+- **Mietserver (Xserver usw.)**: Dort können Sie keine Programme laufen lassen, die ständig ausgeführt werden. Deshalb kann Meilisearch nicht auf dem Mietserver laufen. Legen Sie Meilisearch auf einen anderen Server, auf dem es ständig laufen kann (zum Beispiel EC2 von AWS), und stellen Sie es so ein, dass eine Verbindung nur vom Server von Exment möglich ist. Führen Sie danach im Ordner von Exment „php artisan exment:meili-setup --host=(Verbindungsziel von Meilisearch)“ aus. Der Queue-Worker kann nicht ständig laufen. Deshalb führen Sie ihn mit cron jede Minute aus. Einzelheiten stehen unter [Verzögerte Ausführung der Benachrichtigungen](/de/additional_queue). Fügen Sie der cron-Zeile immer `--queue=default,meili-reindex` hinzu (sonst läuft der Neuaufbau des Index nie).
+  - <span class="red">Mit Meilisearch auf einem anderen Server geht der Master-Key über das Internet.</span> Über http kann er gelesen werden: Setzen Sie einen Reverse-Proxy (nginx usw.) für **https** vor Meilisearch und erlauben Sie nur die IP-Adresse des Exment-Servers. Verwenden Sie dieses Meilisearch nur für dieses Exment, mit einem Master-Key, der nicht für andere Websites oder Zwecke dient.
 
 
 ## Installation von Hand

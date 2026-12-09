@@ -233,7 +233,7 @@ YESにすると、新規登録時にのみ入力できる列になります。�
 - ##### 自由に入力可能にする(選択肢)
 YESにすると、列設定に登録していない選択肢も、自由に入力して登録できるようになります。  
 
-![カスタム列画面](img/column/free_input.gif)
+<video muted playsinline controls preload="metadata" width="1150" height="200" aria-label="カスタム列画面" style="max-width:100%;height:auto"><source src="/media/column/free_input_ja.mp4" type="video/mp4"><track kind="captions" srclang="ja" label="日本語" src="/docs/media/column/free_input_ja.vtt" default></video>
 
 >[ラジオボタン・チェックボックス形式で表示](/ja/column#radio_buttom)をYESにしている場合、この設定は使用できません。
 
@@ -436,7 +436,7 @@ YESにすると、検索バーに文字列を入力して検索するときの�
 ![検索インデックス](img/column/calc6.png)  
 
 - 設定後、データ入力画面で、計算式が実行されます。(以下例は、列3に、列1 × 列2 を設定)
-![検索インデックス](img/column/calc7.gif)  
+<video muted playsinline controls preload="metadata" width="670" height="470" aria-label="検索インデックス" style="max-width:100%;height:auto"><source src="/media/column/calc7_ja.mp4" type="video/mp4"><track kind="captions" srclang="ja" label="日本語" src="/docs/media/column/calc7_ja.vtt" default></video>  
 
 
 ### 使用できる式・変数

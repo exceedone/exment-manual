@@ -1,6 +1,180 @@
 # Release notes
 * Click [here](/patch_weakness) for the patch / vulnerability list.
 
+## v7.5.0 (draft: the date is set on the release day)
+- **BYO AI: AI agents** ([BYO AI: AI agents](/byo_ai)). Off by default.
+    - In a step of a workflow (or from a plugin), the AI people already use (Claude and others) writes drafts. People connect their own AI through MCP, take the work and give a plan; Exment checks and writes it; people check it on the page of the data, correct it and move on. It can be undone.
+    - The settings of the AI workers, the "Description for the workers" of the workflow actions, the API key scope "Do the work of AI workers", the list of the AI works (system administrators and Audit).
+    - "Not given to AI" of a column, "Hidden from AI" of a table, and masking. They work for the plain MCP answers too.
+- <span class="red bold">Phone numbers, mail addresses and the like in the MCP answers become "＊＊＊".</span> Masking is on by default, also on a site that was updated. Turn off the patterns the AI should read on the page "BYO AI: masking".
+- To use an AI worker "On the server", install the package with `composer require anthropic-ai/sdk` and make `retry_after` of the queue longer than an AI work ("On the server" in [BYO AI: AI agents](/byo_ai)).
+
+## v7.3.7 (2026/12/10)
+- Update with `composer update` (or replace a zip site), then run `php artisan exment:update`. The database is not updated.
+- No new features: a version of fixes and of a lighter boot of each request. The 7.2 maintenance version v7.2.12 is released on the same day.
+- <span class="red bold">If a read-only calc-formula column was saved empty (or with its old value) on 7.3.5 or 7.3.6</span>
+    - After updating to 7.3.7, open such a record and save it again (or edit a value the formula reads); the result of the formula is saved.
+- **Fixes**
+    - Forms: a calc-formula column shown read-only was not saved with the result of its formula (empty on a new record, the old value on an edit; a regression of 7.3.5). At save, the server now works it out from the values sent. The value sent for the column itself is still not used, so a read-only column cannot be set by hand. A formula that cannot be worked out (a value it reads is empty) keeps the current value ([#2743](https://github.com/exceedone/exment/pull/2743)).
+    - Forms: the +/- buttons of a number field changed the value but did not recalculate the calc-formula columns that use it (typing a value did). They now recalculate, also in the rows of a child table (and rows added later) ([#2756](https://github.com/exceedone/exment/pull/2756)).
+    - Custom columns: a column saved with the search index off kept freeword search on. A column without the index is now saved with freeword search off, and the column list shows the freeword mark only when the index is on ([#2755](https://github.com/exceedone/exment/issues/2755), [#2763](https://github.com/exceedone/exment/pull/2763)).
+    - Plugins and templates: the temporary folder of an install or an import was named after the second only. Two operations in the same second (a plugin installed while a template is imported, for example) shared it, and the first to finish deleted the files of the other. The name is now unique to each operation, and the empty folder is removed afterwards ([#2667](https://github.com/exceedone/exment/pull/2667), [#2772](https://github.com/exceedone/exment/pull/2772)).
+- **Improvements**
+    - Fewer reads on each request: the class of each plugin is made once at boot, and the language folders, the menu titles and the plugin files are looked up once ([#2716](https://github.com/exceedone/exment/pull/2716)).
+    - `php artisan exment:update` and `php artisan cache:clear` start without loading the views and routes of the plugins, so a plugin that stops PHP cannot stop the commands that bring a site back ([#2716](https://github.com/exceedone/exment/pull/2716)).
+    - Avatars: the browser keeps a user's avatar for a day (it was 10 minutes). It is still private, and the login is still checked when the browser asks again. Other files keep the 10 minutes ([#2718](https://github.com/exceedone/exment/pull/2718)).
+    - For applications built on Exment: `CoreExtensions::addScheduleIdleCheck()` tells the scheduler when a job added with `CoreExtensions::addSchedule()` has nothing to do; such a job is then not started (`EXMENT_SCHEDULE_SKIP_IDLE`) ([#2712](https://github.com/exceedone/exment/pull/2712)).
+
+## v7.3.6 (2026/12/09)
+- Update with `composer update` (or replace a zip site), then run `php artisan exment:update`. The database is updated (the repeated columns of the "All data" views are removed). If you cannot run the command, log in as a system administrator and use the "Update" button on the dashboard.
+- No new features: a version of fixes and of a lighter load on the server.
+- <span class="red bold">If your site imported the same template again (with other table names) up to 7.3.5</span>
+    - The forms and views of the earlier table may have moved to the new table, and their columns may be lined up two or three times. After updating to 7.3.6, run `php artisan exment:check-template-views` to check. It changes nothing and shows the rows and the tables with problems. `--fix` fixes only what can be fixed safely (take a backup first). For details, see "Check forms and views broken by a template import" in the [command list](/command) ([#2705](https://github.com/exceedone/exment/pull/2705), [#2707](https://github.com/exceedone/exment/pull/2707), [#2709](https://github.com/exceedone/exment/pull/2709)).
+- **Security**
+    - SAML sign-out: the answer of the IdP (LogoutResponse) is also accepted by POST (the HTTP-POST binding; it was a 405 error). The answer is checked: the issuer, the destination, the status, the signature, and that it answers the request this site sent. When it cannot be confirmed, the session of this site still ends, and the login page says that the sign-out at the IdP could not be confirmed ([#2693](https://github.com/exceedone/exment/pull/2693)).
+- **Improvements**
+    - Scheduled jobs: a job with nothing to do is not started (the maintenance check, the seal of the logs, the data sync, and batch plugins that say they have nothing to do). On a small server, the load on the CPU every five minutes is lower. To keep the old behavior, write `EXMENT_SCHEDULE_SKIP_IDLE=false` in .env ([#2700](https://github.com/exceedone/exment/pull/2700)).
+    - Preparing for 7.4: `php artisan exment:prepare-74` also sets `exceedone/exment-admin-core` to `^3.0`. Before, `composer update -W` stopped with a version conflict ([#2697](https://github.com/exceedone/exment/pull/2697)).
+- **Fixes**
+    - Backup: the working folder of a backup that was stopped or failed (by a time limit, the memory limit and so on) stayed and kept using the disk. Such folders are removed ([#2694](https://github.com/exceedone/exment/pull/2694)).
+    - Template import: an imported table could take over a form or a view of another table. The forms and views of the import are now made new ([#2704](https://github.com/exceedone/exment/pull/2704)).
+    - The "All data" view and the form of a new table could show the same column twice. The repeated columns there now are removed by `exment:update` ([#2704](https://github.com/exceedone/exment/pull/2704)).
+    - Queue workers: a later job could use data as an earlier job had read it. The data is read again for each job ([#2704](https://github.com/exceedone/exment/pull/2704)).
+
+## v7.3.5 (2026/12/08)
+- Update with `composer update` (or replace a zip site), then run `php artisan exment:update`.
+- Security fixes on top of v7.3.4.
+- **Security**
+    - Webhook destinations: a stricter check of the host.
+    - Login: the lockout after failed logins lasts as configured.
+    - Forms: read-only columns are kept on the server too.
+- **Fixes**
+    - A site without the key files of the API (for example restored from a backup of v6 that had the API on) no longer shows 500 on every page; `exment:install` and `exment:update` (also the update after a restore) make the keys when missing ([#2685](https://github.com/exceedone/exment/pull/2685)).
+    - The logo, the small logo and the favicon are no longer a broken link after logging in and out ([#2686](https://github.com/exceedone/exment/pull/2686), [#2688](https://github.com/exceedone/exment/pull/2688)).
+    - SAML sign-out: the request sent to the identity provider names the user and the session again ([#2677](https://github.com/exceedone/exment/pull/2677)).
+
+## v7.3.4 (2026/12/08)
+- Update with `composer update` (or replace a zip site), then run `php artisan exment:update`. The database is updated (the lines of the bundled packs become tables). If you cannot run the command, log in as a system administrator and use the "Update" button on the dashboard (from 7.3.4; see "Updating and restoring" below).
+- No new features: a version of faster pages and fixes.
+- <span class="red bold">If you use the HR pack: please review its permissions</span>
+    - In the bundled HR pack, the role group "Staff" could see every row and every field of the staff list (staff number, employment type, start date, status, notes and so on). From 7.3.4, a newly installed HR pack lets only the role group "HR / General affairs" see the staff list and the other tables of the pack ([#2543](https://github.com/exceedone/exment/pull/2543)).
+    - The permissions of a site that already has the HR pack do not change by themselves. Review them in one of these ways:
+        1. Admin settings → Role groups → open "Staff" and remove "View all data" of the staff list.
+        2. To let the staff see each other's names, departments and extensions, use the directory of the official plugin "Exment Plugin HR" (it shows only the name, department, position, extension and place of work).
+    - If other role groups can also see the staff list, check those settings too.
+- **Security**
+    - Sites that sign in with SAML: a fix in the processing of the sign-in. Sites that use SAML should update to 7.3.4.
+- **Updating and restoring (no command needed)**
+    - After a backup of an older version (v6 and so on) is restored, the same as `php artisan exment:update` runs by itself. When it is done, the progress and the log of the restore say "The update after the restore (the same as php artisan exment:update) is done too." Only when it fails does the restore tell you to run the command on the server ([#2649](https://github.com/exceedone/exment/pull/2649)).
+    - A restore no longer stops when a table of the backup (such as `failed_jobs` of v6) has rows; the rows are kept ([#2649](https://github.com/exceedone/exment/pull/2649)).
+    - When the files are replaced with a new version and the database is not updated yet, the dashboard of the system administrators shows "An update is waiting" with an "Update" button. It puts the site in maintenance and runs the same as `php artisan exment:update`. Other users do not see it ([#2650](https://github.com/exceedone/exment/pull/2650)).
+- **Changes in behavior**
+    - The lines of the bundled packs (the lines of quotes, orders, delivery notes and invoices, the contacts of customers, the lines of expenses and stocktaking, the to-dos of HR procedures) are entered as a table (one line per row). On a site that already has the packs, `exment:update` changes them to tables. A form block that a person set to "table form" stays as it is ([#2544](https://github.com/exceedone/exment/pull/2544), [#2569](https://github.com/exceedone/exment/pull/2569)).
+    - The Japanese words of the screens are now everyday IT and business words; some screen names change in Japanese ([#2528](https://github.com/exceedone/exment/pull/2528)).
+    - Texts that were shown in Japanese in any language (the weekdays of the operation log deletion, the LDAP settings, the settings of the external database plugins, the dashboard guidelines, the LINE tables and so on) are shown in the user's language ([#2541](https://github.com/exceedone/exment/pull/2541)).
+- **Improvements (speed)**
+    - Attachments and avatar images: the browser keeps them for 10 minutes, and after that only asks whether they changed (if not, the storage is not read). Sites on S3 and other cloud storage no longer read the same image on every page. The redirect (302) to S3 is also kept for a while ([#2640](https://github.com/exceedone/exment/pull/2640), [#2642](https://github.com/exceedone/exment/pull/2642)).
+    - The response of an attachment has the time of each step (database, permissions, storage and so on) in Server-Timing: see where the time goes in the browser's developer tools (Network → Timing) ([#2642](https://github.com/exceedone/exment/pull/2642)).
+    - Dashboard: the count of the pager of a list box is kept for 60 seconds; the rows are read every time ([#2630](https://github.com/exceedone/exment/pull/2630)).
+    - Security check and Insights: the page opens at once, and the items come one by one with the progress. The results are kept for 10 minutes; "Check again" checks again ([#2614](https://github.com/exceedone/exment/pull/2614)).
+    - Security check: the site's check of itself waits less (2 to 3 seconds) and tries only once when there is no answer. When `APP_URL` in .env is empty, or is `http://localhost` while the site is opened at another address, it is not checked and the page says so. The result of the check of the administrator's password is kept (it is checked again when the password changes) ([#2626](https://github.com/exceedone/exment/pull/2626), [#2628](https://github.com/exceedone/exment/pull/2628)).
+    - Faster pages (fewer reads): Performance tuning, Insights, the IT audit report, Scheduled jobs, Feature management, My insights and the packs of Feature management ([#2616](https://github.com/exceedone/exment/pull/2616), [#2618](https://github.com/exceedone/exment/pull/2618), [#2620](https://github.com/exceedone/exment/pull/2620), [#2623](https://github.com/exceedone/exment/pull/2623), [#2624](https://github.com/exceedone/exment/pull/2624)).
+    - The Performance tuning page also checks that `LOG_LEVEL` is not left at `debug` or `info`, and that the number of PHP-FPM children is not too large for the CPUs ([#2638](https://github.com/exceedone/exment/pull/2638)).
+- **Improvements (others)**
+    - The backup page shows whether the last backup was written to the end; if not, it tells you not to use that backup (backups before 7.3.2 show "not checked") ([#2504](https://github.com/exceedone/exment/pull/2504)).
+    - Preparing for 7.4: `php artisan exment:prepare-74` prepares composer.json for 7.4. 7.4 needs PHP 8.3 or later. Without `--write`, it changes nothing and shows what would change ([#2574](https://github.com/exceedone/exment/pull/2574)).
+    - Easy setup of Meilisearch: NSSM is no longer needed on Windows Server (it runs with the Windows Task Scheduler). `php artisan exment:meili-setup` waits for the database (`--wait-db`) ([#2611](https://github.com/exceedone/exment/pull/2611), [#2613](https://github.com/exceedone/exment/pull/2613)).
+- **Fixes**
+    - Insights: pressing a period button ("last 30 days" and so on) left the charts empty; the same on the page of your own API keys ([#2635](https://github.com/exceedone/exment/pull/2635)).
+    - The notification list and its filters, and the caution of the OAuth settings, showed keys (`exment::exment.…`) instead of words; the screen-reader text of the split button was in English ([#2554](https://github.com/exceedone/exment/pull/2554)).
+    - After the first preview of an Office file, the time limit of that process was not set back ([#2546](https://github.com/exceedone/exment/pull/2546)).
+    - Files: a file that cannot be read from the storage is a 404 (it was an error), and deleting the data goes on when the file cannot be deleted from the storage ([#2542](https://github.com/exceedone/exment/pull/2542)).
+    - After the language was changed and saved in the personal settings, the menu and the top bar stayed in the old language ([#2542](https://github.com/exceedone/exment/pull/2542)).
+    - With several sites on one server, the API rate limit was counted across the sites ([#2542](https://github.com/exceedone/exment/pull/2542)).
+    - The switches of lists and screens showed as plain check boxes for a moment; the link text of a document is now the real file name ([#2542](https://github.com/exceedone/exment/pull/2542)).
+    - Restore: with a backup whose table definitions have Japanese, columns and lines of the log of a command restore could be cut in the middle of a character ([#2563](https://github.com/exceedone/exment/pull/2563)).
+    - A site installed from a development branch showed the notice of a version that `composer update` cannot reach ([#2560](https://github.com/exceedone/exment/pull/2560)).
+    - The Meilisearch install script checks the downloaded file with sha256. On servers with SELinux enabled (RHEL, Rocky and so on), Meilisearch could fail to start ([#2556](https://github.com/exceedone/exment/pull/2556), [#2572](https://github.com/exceedone/exment/pull/2572)).
+
+## v7.3.3 (2026/12/07)
+- <span class="red bold">v7.3.2 was not released on its own.</span> v7.3.3 includes everything of v7.3.2 below. From 7.3.1 too, run `php artisan exment:update` after `composer update`.
+- Update with `composer update` (or replace a zip site), then run `php artisan exment:update`. The database is updated.
+- Requirements: tested on PHP 8.3 and 8.4. <span class="red bold">PHP 8.5 is supported from Exment 7.4 (7.3.x cannot be installed on PHP 8.5).</span> PHP 8.2's security support ends on December 31, 2026 ([Requirements](/server)).
+- Docker ([docker-exment](https://github.com/exceedone/docker-exment)): the MariaDB container is 10.11 instead of 10.4, and the PHP image is on Debian 13. The nginx, redis and phpMyAdmin images are fixed to a version line ([Docker setup](/install_docker)). The data of a MariaDB container is upgraded when 10.11 first starts on it; take a backup before.
+- <span class="red bold">New features are off at first.</span> Turn them on in [Feature management](/feature).
+- **New features**
+    - [Site design (themes)](/site_theme): choose a theme on [Appearance] and set its colors and logo. The left menu is split into the settings and the daily screens. The first theme is the official plugin "Corporate". Off at first
+    - [Automatic thinning of older file versions](/version_thinning): older versions of attachments and of the file server go to the trash every night by a policy. Off at first
+    - Feature management is shown in the tabs Core, Integrations, AI and Plugins
+    - The API rate limit can be set on the system settings screen; empty or 0 means 60. `EXMENT_API_MAX_RATE_LIMIT` in .env wins when set ([#2533](https://github.com/exceedone/exment/pull/2533), [When the API returns 429](/additional_429_too_many))
+    - Teams channel notifications accept a Power Automate workflow URL too. Webhook URLs work as before
+- **Improvements**
+    - On MySQL and MariaDB, the views of Exment are made with "SQL SECURITY INVOKER": the workflow screens and the backup do not stop when the database user who made them is gone (after a move, for example). `php artisan exment:update` makes them again
+    - A view that cannot be read is shown as a warning before a backup (the backup goes on)
+    - A restore that ends with errors shows what happened and the record of the run; the restore log lists the migrations it ran; the run history is shown after restoring a v6 backup ([#2531](https://github.com/exceedone/exment/pull/2531))
+    - The hint to update the database says "php artisan exment:update" everywhere ([#2538](https://github.com/exceedone/exment/pull/2538))
+    - Faster sorting of lists. The names and descriptions of themes in the language of the screen ([#2536](https://github.com/exceedone/exment/pull/2536))
+- **Fixes**
+    - Backup runs: when the server could not read the log file of a run, the page of the run showed an error. It now says that the log file cannot be read ([#2535](https://github.com/exceedone/exment/pull/2535))
+    - A label in the layout settings of 2D barcodes
+- **Official plugins**: the name of the Corporate theme in the language of the screen. The cache of ExmentPM prepared for 7.4 (no change on 7.3.x)
+- **New settings**: `EXMENT_SITE_THEME` (the theme decided by the server), `EXMENT_AI_ENABLE` (false hides the AI features in Feature management), `EXMENT_API_MAX_RATE_LIMIT_SETTING` (false hides the API rate limit on the system settings) ([Configuration](/config))
+- PhpSpreadsheet 1.30.9 or later is required (1.29.x is blocked by security advisories in composer)
+
+## v7.3.2 (not released on its own: released in v7.3.3)
+- <span class="red bold">It includes everything up to v7.3.1.</span> How to update: `composer update` and `php artisan exment:update` (a zip site is replaced). There are new tables and new scheduled jobs: run `exment:update` and keep cron (`php artisan schedule:run`) running.
+- <span class="red bold">It includes a security fix.</span> Run `php artisan exment:update` after `composer update` (replace the files when you installed by zip).
+- <span class="red bold">All new features are off at first.</span> Turn them on in Feature Management (the key is shown after each one below). See [here](/feature)
+- **What changes by default**
+    - <span class="red bold">A backup no longer holds the secrets of `.env`.</span> With "Config files" chosen, the `EXMENT_` keys, passwords and tokens (names ending in `_KEYS`, `_SECRET`, `_PASSWORD`, `_TOKEN` and the like) are left out. Names of keys (a bare `_KEY`) and APP_KEY stay. The backup lists the names it left out (never the values). When you restore to another server, set them in that server's `.env`: the restore names the ones that are missing, and warns when the APP_KEY is not the one of the backup. Keep backups as carefully as the database, since APP_KEY is still in them ([#2468](https://github.com/exceedone/exment/pull/2468))
+    - The MySQL password is no longer on the command line of `mysqldump` and `mysql` (backup, restore). It is passed in a file only the PHP user can read, deleted right after ([#2468](https://github.com/exceedone/exment/pull/2468))
+    - <span class="red bold">A backup now fails when the database dump (`mysqldump`) stops part way.</span> Before, a file cut short was kept as a "successful" backup, which later could not be restored. The error on the screen tells where the log of the run is ([#2493](https://github.com/exceedone/exment/pull/2493))
+    - When the description of a table or a column, or the choices of a column, are changed, their old translations in other languages are removed, so every language shows the new text ([#2455](https://github.com/exceedone/exment/pull/2455))
+    - The values kept with APP_KEY (2-step verification keys, SSO and LDAP secrets, password columns, password settings...) are read and written in one place. Where the encryption keys come from a service (AWS KMS, Secrets Manager, Vault), a secret is not saved while the service cannot be reached, instead of being saved with APP_KEY ([#2470](https://github.com/exceedone/exment/pull/2470))
+1. Security
+    - Laravel's vulnerability (CVE-2026-142612, [GHSA-8h64-cpq2-9h2g](https://github.com/advisories/GHSA-8h64-cpq2-9h2g)): a crafted JSON request body could keep the CPU of the server busy for a long time. Exment now requires Laravel 12.74.0 or later. <span class="red bold">Run `composer update` so that Laravel is 12.74.0 or later.</span> ([#2518](https://github.com/exceedone/exment/pull/2518))
+1. New features
+    - **[Guests](/guest)** (people from outside, such as customers and partners): they sign in and see only what is given to them by name, never what is given to everyone. Invitations by mail with a link used once, switching a user to a guest and back, rules (mail domains, how long a guest may stay...), extending and bringing back, a mail a week before a guest ends, and handing over a guest's work. Feature Management → `guest` (off by default) ([#2430](https://github.com/exceedone/exment/pull/2430), [#2439](https://github.com/exceedone/exment/pull/2439), [#2447](https://github.com/exceedone/exment/pull/2447), [#2448](https://github.com/exceedone/exment/pull/2448), [#2450](https://github.com/exceedone/exment/pull/2450), [#2454](https://github.com/exceedone/exment/pull/2454))
+    - **[File sharing in WebDAV](/file_server_webdav)**: the folders of file sharing can be opened in Explorer, Finder or a WebDAV app with an app password. Read, write (upload, new folder, move, copy, delete), locks, and parts of a file. Only over https. Feature Management → `file_server_dav` (off by default) ([#2442](https://github.com/exceedone/exment/pull/2442), [#2444](https://github.com/exceedone/exment/pull/2444), [#2445](https://github.com/exceedone/exment/pull/2445), [#2446](https://github.com/exceedone/exment/pull/2446), [#2479](https://github.com/exceedone/exment/pull/2479))
+    - **Review of users and permissions**
+        - [Accounts not used](/account_inactivity): a person who has not signed in for 90 days is told by mail, and the account is stopped 30 days later if it is still not used (both can be changed). Stopping and bringing back by hand, with a reason. Leaving dates: a date column of the users can stop the account or list it. Feature Management → `account_inactivity` (off by default) ([#2457](https://github.com/exceedone/exment/pull/2457), [#2459](https://github.com/exceedone/exment/pull/2459))
+        - [Periodic review of permissions](/access_review): the people chosen for each organization review the role groups and organizations of their users (keep, remove, change). Feature Management → `access_review` (off by default) ([#2458](https://github.com/exceedone/exment/pull/2458))
+    - **[Access by country](/country_filter)**: only the countries chosen may use the site (the pages, the login, the API), by the country of the IP address (the public tables of the regional registries, updated every day). It can also be written into Apache's `.htaccess`. Ways not to shut yourself out: your own address is checked before saving, `php artisan exment:country-filter --disable`, and `EXMENT_COUNTRY_FILTER_DISABLED=true`. Feature Management → `country_filter` (off by default) ([#2466](https://github.com/exceedone/exment/pull/2466), [#2467](https://github.com/exceedone/exment/pull/2467))
+    - **[Watching the logs](/log_watch)**
+        - Alerts of the logs: every hour, the system administrators are told (bell and mail) of many exports or reads, sign-ins or exports at night, changes of the system permissions, and repeated failed sign-ins or locks. Feature Management → `log_alerts` (off by default) ([#2461](https://github.com/exceedone/exment/pull/2461))
+        - Tamper detection of the logs: the logs are chained with a keyed hash, so a changed or deleted row is found. Copies can be sent to syslog or a file. Feature Management → `log_integrity` (off by default) ([#2462](https://github.com/exceedone/exment/pull/2462))
+        - The reads and writes of the data, as a list of sentences in Log Management ([#2464](https://github.com/exceedone/exment/pull/2464))
+        - The operation log and the change history mark what came through an AI (MCP and the like) ([#2484](https://github.com/exceedone/exment/pull/2484))
+        - The system performance log can be deleted after a number of days, set in Log Management (kept as before until set) ([#2485](https://github.com/exceedone/exment/pull/2485))
+    - **[Secrets of the server](/secrets)**
+        - The database password, the mail password, the encryption keys and other secrets of the server can come from AWS Secrets Manager or HashiCorp Vault when Exment starts (`EXMENT_SECRETS_PROVIDER`) ([#2469](https://github.com/exceedone/exment/pull/2469))
+        - `php artisan exment:app-key`: `status`, `migrate`, `rotate`, `forget-previous` and `rollback`, to change APP_KEY with the values kept with it (plugins' own secrets included) ([#2471](https://github.com/exceedone/exment/pull/2471), [#2472](https://github.com/exceedone/exment/pull/2472))
+    - **[Sales documents](/sales_documents_send)** (with the sales pack and document layouts)
+        - Send an issued document by mail with a link to receive it. Feature Management → `document_delivery` (off by default) ([#2449](https://github.com/exceedone/exment/pull/2449))
+        - Invoices made every month from a schedule. Feature Management → `invoice_schedule` (off by default) ([#2451](https://github.com/exceedone/exment/pull/2451))
+        - Copy a document into the next one (a quote into an order, an invoice into a receipt...) ([#2452](https://github.com/exceedone/exment/pull/2452))
+        - The lines of a quote, the layouts and the names of older packs in the language of the site and of each user, and a notice when a pack of an older form lacks tables or columns ([#2475](https://github.com/exceedone/exment/pull/2475))
+    - **[Data sync](/sync)**: connectors that sign in with OAuth 2.0 (Misoca, freee...) are set on the pages of the data sync; items can wait for a person to decide; a record can be sent to the service after a try ([#2435](https://github.com/exceedone/exment/pull/2435), [#2437](https://github.com/exceedone/exment/pull/2437), [#2438](https://github.com/exceedone/exment/pull/2438))
+    - **The modern design**
+        - Menu favorites: a star on the items of the left menu, a search of the menu, and groups kept open. Feature Management → `menu_favorites` (off by default) ([#2456](https://github.com/exceedone/exment/pull/2456))
+        - [Dark mode](/dark_mode): each user chooses light, dark or the setting of the OS. Feature Management → `dark_mode` (off by default) ([#2460](https://github.com/exceedone/exment/pull/2460))
+        - One [icon set](/icon_set) for the whole site. Feature Management → `icon_set` (off by default) ([#2478](https://github.com/exceedone/exment/pull/2478))
+        - [Phones and tablets](/mobile): the left menu over the page, larger items. Feature Management → `mobile_layout` (off by default) ([#2465](https://github.com/exceedone/exment/pull/2465))
+    - The labels of the copy buttons are shown in the language of the user, as the names of tables and columns ([#2453](https://github.com/exceedone/exment/pull/2453))
+    - Document layouts and the document issuer have rows in the left menu (Settings: System) while the feature is on ([#2474](https://github.com/exceedone/exment/pull/2474))
+    - Several sites on one server (a SaaS) can start their daily and hourly jobs a few minutes apart (`EXMENT_SCHEDULE_SPREAD_MINUTES`, 0 by default) ([#2463](https://github.com/exceedone/exment/pull/2463))
+    - The installer warns when the security support of the PHP is ending (PHP 8.2: 2026-12-31) ([#2486](https://github.com/exceedone/exment/pull/2486))
+1. Fixes
+    - A document in Vietnamese and other languages printed some letters as boxes: each language now has its own font ([#2476](https://github.com/exceedone/exment/pull/2476), [#2441](https://github.com/exceedone/exment/pull/2441))
+    - A confirm dialog whose words held a quote stopped the script of the page; the "all data" view of a new table is named in each language; a document is printed in its own language ([#2443](https://github.com/exceedone/exment/pull/2443))
+    - The cancel button of confirm dialogs (backups, maintenance, scheduled jobs, guests...) was "Cancel" in every language ([#2473](https://github.com/exceedone/exment/pull/2473))
+    - The system boxes of the dashboard (news, guideline...) could show another user's or another language's content in the same browser for a minute ([#2477](https://github.com/exceedone/exment/pull/2477))
+    - `exment:restore` prints the same notes as the screen after a restore (config files skipped, a table definition cut short) ([#2483](https://github.com/exceedone/exment/pull/2483))
+    - An older backup (before v7.2.9) whose table definition stopped part way can be restored: the missing tables are made again from the table settings, and what was checked and changed is written to the log of the restore ([#2490](https://github.com/exceedone/exment/pull/2490))
+    - An attachment kept in a cloud storage (S3 and others) could not be read by a script of the page (a preview, for example). A small file asked with `?stream=1` (`EXMENT_FILE_STREAM_MAX_BYTES`, 20 MB at first) is sent through the server ([#2494](https://github.com/exceedone/exment/pull/2494))
+    - Encrypted columns: the screens say that encrypted data cannot be read if the key is lost, and to keep a copy of the key apart from the server ([#2491](https://github.com/exceedone/exment/pull/2491))
+    - Feature management: a shorter page that can be searched ([#2489](https://github.com/exceedone/exment/pull/2489))
+
 ## v7.3.1 (2026/12/02)
 - A fix only. Update with `composer update` (or replace a zip site), then `php artisan exment:update`.
 - **Fix**
@@ -155,6 +329,27 @@
 1. Security hardening
     - Security hardening
     - Names and other values in the messages of plugins and errors are shown as text ([#2332](https://github.com/exceedone/exment/pull/2332), [#2337](https://github.com/exceedone/exment/pull/2337))
+
+## v7.2.12 (2026/12/10)
+- A maintenance version of 7.2. Run `php artisan exment:update` after `composer update` (replace the files when you installed by zip). The database is not updated.
+- <span class="red bold">If a read-only calc-formula column was saved empty (or with its old value) on 7.2.11</span>: after updating to 7.2.12, open such a record and save it again (or edit a value the formula reads); the result of the formula is saved.
+1. Fixes (the same fixes as v7.3.7)
+    - Forms: a calc-formula column shown read-only was not saved with the result of its formula (a regression of 7.2.11). At save, the server now works it out from the values sent ([#2744](https://github.com/exceedone/exment/pull/2744))
+    - Forms: the +/- buttons of a number field recalculate the calc-formula columns that use it, also in the rows of a child table ([#2757](https://github.com/exceedone/exment/pull/2757))
+    - Custom columns: a column without the search index is saved with freeword search off, and the column list shows the freeword mark only when the index is on ([#2755](https://github.com/exceedone/exment/issues/2755), [#2767](https://github.com/exceedone/exment/pull/2767))
+    - Plugins and templates: the temporary folder of an install or an import is unique to each operation, so two operations in the same second no longer delete each other's files; the empty folder is removed afterwards ([#2769](https://github.com/exceedone/exment/pull/2769), [#2773](https://github.com/exceedone/exment/pull/2773))
+
+## v7.2.11 (2026/12/08)
+- <span class="red bold">A security release.</span> Run `php artisan exment:update` after `composer update` (replace the files when you installed by zip).
+1. Security
+    - Laravel's vulnerability (CVE-2026-142612, [GHSA-8h64-cpq2-9h2g](https://github.com/advisories/GHSA-8h64-cpq2-9h2g)): a crafted JSON request body could keep the CPU of the server busy for a long time. Exment now requires Laravel 12.74.0 or later. <span class="red bold">Run `composer update` so that Laravel is 12.74.0 or later.</span> ([#2520](https://github.com/exceedone/exment/pull/2520))
+    - Sites that sign in with SAML: a fix in the processing of the sign-in.
+    - Webhook destinations: a stricter check of the host.
+    - Login: the lockout after failed logins lasts as configured.
+    - Forms: read-only columns are kept on the server too.
+2. Fixes
+    - The member API feature no longer takes `webapi/user/*` and `webapi/organization/*`.
+    - The logo, the small logo and the favicon are no longer a broken link after logging in and out ([#2686](https://github.com/exceedone/exment/pull/2686), [#2687](https://github.com/exceedone/exment/pull/2687))
 
 ## v7.2.10 (2026/11/29)
 - How to update: the usual update (`composer update` and `php artisan exment:update`). Then take a new backup and check that `table_definition.sql` in the zip is not empty. See [here](/backup?id=check_backup_db)
@@ -539,6 +734,12 @@
     - Passwords hashed with a hashing cost different from the current setting are now re-hashed automatically at login. Details [here](/update/v7_0_0)
     - Changed "Reload" on the data list to "Auto refresh" (off / 30 seconds / 1 minute / 5 minutes). Details [here](/data_grid_tools?id=auto-refresh)
     - Changed the location of the admin library assets (CSS, JavaScript, etc.) from "public/vendor/laravel-admin" to "public/vendor/open-admin". Details [here](/update/v7_0_0)
+
+## v6.2.21 (TBD)
+- <span class="red bold">A security release.</span> Run `php artisan exment:update` after `composer update` (replace the files when you installed by zip).
+1. Security
+    - Laravel's vulnerability (CVE-2026-142612, [GHSA-8h64-cpq2-9h2g](https://github.com/advisories/GHSA-8h64-cpq2-9h2g)): a crafted JSON request body could keep the CPU of the server busy for a long time. Laravel 10, which v6 uses, is past its end of life and gets no fix. Exment now adds up the lengths of the keys of the input (with their nested prefixes) before anything else reads them, and refuses a request with more than 20 MB of keys with 413 (`LimitInputKeyBytes`). Ordinary pages, the API and file uploads are not affected. A request of 4 MB that used 2.5 seconds of CPU is now refused in 6 ms ([#2521](https://github.com/exceedone/exment/pull/2521)).
+    - Run `composer update` as well (the latest Laravel 10.48). <span class="red bold">v6 gets security fixes only, until 2027-03-31.</span> We recommend updating to v7.
 
 ## v6.2.16 (2026/11/17)
 - This version contains vulnerability fixes. We recommend updating if you use v6.2.15 or lower.

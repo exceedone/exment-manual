@@ -136,6 +136,7 @@ You can choose them only after "Slack ID Setting Column(User)" is set in the sys
 Sends a notification to a Microsoft Teams channel (Notify Action "Microsoft Teams").  
 Note: you need a webhook URL. See [Settings for notifying a webhook](/notify_webhook) for how to get one.  
 Note: Microsoft Teams notifications cannot have mentions.  
+Note: from v7.3.3, the webhook URL can also be the URL of a Teams workflow (Power Automate). See [URL of a Microsoft Teams workflow](/notify_webhook?id=url-of-a-microsoft-teams-workflow).  
 Note: to send to a person's own Teams chat, use the action "Teams (personal)". See [Notify a personal Teams chat](/notify_teams).
 
 ### LINE

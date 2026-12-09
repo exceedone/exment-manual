@@ -6,6 +6,7 @@ Slack や Microsoft Teams に通知を送信するには、「Webhook URL」が�
 |---|---|
 | Slack に通知する | [Slack取得手順](/ja/notify_webhook?id=slack取得手順) |
 | Microsoft Teams に通知する | [Microsoft Teams取得手順](/ja/notify_webhook?id=microsoft-teams取得手順) |
+| Microsoft Teams のチャネルに、ワークフローで通知する（v7.3.3 以降） | [Microsoft Teams のワークフローの URL](/ja/notify_webhook?id=microsoft-teams-のワークフローの-url) |
 | Slack の通知で、ユーザーにメンションを付ける | [Slack ID設定方法](/ja/notify_webhook?id=slack-id設定方法) |
 | 任意の URL に JSON で送信する（v7.3.0 以降） | [JSON の Webhook](/ja/notify_webhook?id=json-の-webhook) |
 
@@ -28,8 +29,24 @@ https://api.slack.com/apps
 
 6. コピーした Webhook URL を、Exment の通知設定に貼り付けます。
 
+## Microsoft Teams のワークフローの URL
+※v7.3.3 以降で使用できます。
+
+実施アクション「Microsoft Teams通知」の Webhook URL に、Teams のワークフロー（Power Automate）の URL を入力できます。Office 365 コネクタ（Incoming Webhook）の廃止後も、チャネルに通知できます。
+
+1. Teams で、通知したいチャネルの「…」（その他のオプション）から「ワークフロー」を開きます。
+2. テンプレート「Webhook 要求を受信したらチャネルに投稿する」（Post to a channel when a webhook request is received）を選択します。
+3. ワークフローの名前と接続を確認し、通知先のチームとチャネルを選択して、ワークフローを追加します。
+4. 表示された URL をコピーします。
+5. Exment の通知設定で、実施アクション「Microsoft Teams通知」を選択し、コピーした URL を Webhook URL に貼り付けます。
+
+- Exment は URL のホスト名で送信の形式を切り替えます。ホスト名が `*.logic.azure.com`・`*.powerplatform.com`・`*.powerautomate.com`・`*.flow.microsoft.com` の場合は、Adaptive Card（件名を太字の見出し、本文を段落にしたカード。HTML のタグは除きます）として送信します。
+- それ以外の URL（これまでのコネクタの URL）には、これまでと同じ形式で送信します。使用中のコネクタの設定は、変更しなくてもそのまま動作します。
+- ワークフローの URL を知っている人は、だれでもそのチャネルに投稿できます。URL は外部に漏れないよう管理してください。
+- ユーザー個人のチャットに送信する場合は、実施アクション「Teams（個人あて）」を使用します（[Teams の個人のチャットに通知する](/ja/notify_teams)）。
+
 ## Microsoft Teams取得手順
-> **この方法で使う Office 365 コネクタ（Incoming Webhook）は、Microsoft が廃止を進めています。** これから設定する場合は、Teams のワークフロー（Power Automate）を使う方法をおすすめします。実施アクション「Teams（個人あて）」で、ユーザー個人のチャットにも、チャネルにも送信できます（[Teams の個人のチャットに通知する](/ja/notify_teams)の「[チャネルに送るとき](/ja/notify_teams?id=チャネルに送るとき)」）。以下は、すでにコネクタを使っている場合の手順です。
+> **この方法で使う Office 365 コネクタ（Incoming Webhook）は、Microsoft が廃止を進めています。** これから設定する場合は、Teams のワークフロー（Power Automate）を使う方法をおすすめします。v7.3.3 以降は、上の「[Microsoft Teams のワークフローの URL](/ja/notify_webhook?id=microsoft-teams-のワークフローの-url)」の手順で、実施アクション「Microsoft Teams通知」のままワークフローに送信できます。また、実施アクション「Teams（個人あて）」で、ユーザー個人のチャットにも、チャネルにも送信できます（[Teams の個人のチャットに通知する](/ja/notify_teams)の「[チャネルに送るとき](/ja/notify_teams?id=チャネルに送るとき)」）。以下は、すでにコネクタを使っている場合の手順です。
 
 1. Teams を開き、通知したいチームの「チームを管理」をクリックします。  
 ![通知](img/notify/notify_teams1.png)  

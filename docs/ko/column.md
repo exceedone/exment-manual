@@ -208,7 +208,7 @@ YES로 하면 열을 새로 만들 때 기본 폼·뷰에도 그 열을 추가�
 - ##### 자유 입력 허용(선택 (고정 값))
 YES로 하면 열 설정에 등록하지 않은 선택지도 자유롭게 입력하여 등록할 수 있게 됩니다.  
 
-![사용자 정의 열 화면](../ja/img/column/free_input.gif)
+<video muted playsinline controls preload="metadata" width="1150" height="200" aria-label="사용자 정의 열 화면" style="max-width:100%;height:auto"><source src="/media/column/free_input_en.mp4" type="video/mp4"><track kind="captions" srclang="en" label="English" src="/docs/media/column/free_input_en.vtt" default></video>
 
 >[라디오 버튼·체크박스 형식으로 표시](/ko/column?id=radio_buttom)를 YES로 한 경우에는 이 설정은 할 수 없습니다.
 
@@ -385,7 +385,7 @@ YES로 하면 검색 바에 문자열을 넣어 검색을 할 때 검색 대상�
 ![검색 인덱스](../ja/img/column/calc6.png)  
 
 - 설정한 뒤 데이터 입력 화면에서 계산식이 실행됩니다. (다음 예는 열 3에 열 1 × 열 2를 설정)
-![검색 인덱스](../ja/img/column/calc7.gif)  
+<video muted playsinline controls preload="metadata" width="670" height="470" aria-label="검색 인덱스" style="max-width:100%;height:auto"><source src="/media/column/calc7_en.mp4" type="video/mp4"><track kind="captions" srclang="en" label="English" src="/docs/media/column/calc7_en.vtt" default></video>  
 
 
 ### 쓸 수 있는 식·변수

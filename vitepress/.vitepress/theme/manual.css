@@ -69,3 +69,10 @@
 .vp-doc svg.flow text.left { text-anchor: start; }
 .vp-doc svg.flow .line { fill: none; stroke: var(--vp-c-text-2); stroke-width: 1.5; }
 .vp-doc svg.flow .head { fill: var(--vp-c-text-2); }
+
+/* the button over a video that starts muted (theme/index.ts addSoundButtons) */
+.vp-doc .video-sound-box { position: relative; display: inline-block; max-width: 100%; }
+.vp-doc .video-sound-box video { display: block; max-width: 100%; height: auto; }
+.vp-doc .video-sound { position: absolute; top: 8px; left: 8px; z-index: 2; display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border: 0; border-radius: 999px; background: rgba(15, 30, 60, .82); color: #fff; font-size: 13px; font-weight: 700; line-height: 1.3; cursor: pointer; }
+.vp-doc .video-sound:hover { background: rgba(15, 30, 60, .95); }
+.vp-doc .video-sound:focus-visible { outline: 3px solid #ffd54a; outline-offset: 2px; }

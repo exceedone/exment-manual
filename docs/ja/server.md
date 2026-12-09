@@ -112,6 +112,7 @@ GRANT ALL PRIVILEGES ON exment_database.* TO 'exment_user'@'localhost';
 ## 動作環境
 ### サーバー
 - PHP 8.3以上（Exment 7.4.0 から。Laravel 13 の要件です）。Exment 7.0.0〜7.3.x は PHP 8.2 以上です。PHP 8.2 のセキュリティサポートは 2026-12-31 までなので、8.3 以上をおすすめします
+    - PHP を更新したあとは、Exment のフォルダーで `composer install` を実行し、画面が表示されることを確認してください。
 - Laravel 13.X（Exment 7.4.0 から）。Exment 7.0.0〜7.3.x は Laravel 12.X です
 - ※Exment v6.x の場合は、PHP 8.2、Laravel 10.X です。
 - データベース：以下のいずれか
@@ -119,6 +120,7 @@ GRANT ALL PRIVILEGES ON exment_database.* TO 'exment_user'@'localhost';
     - MariaDB 10.11以上
     - SQL Server 13.0.0以上
 - PHP の gd 拡張（FreeType 付き。`imagettftext` が使えること）：二次元バーコードのラベルの PDF に使います。ないと、ラベルの PDF を作るときにエラーになります。確かめ方と入れ方は[二次元バーコード設定](/ja/2d_barcode)をご覧ください。
+- PHP の dom・xmlreader・xmlwriter・simplexml・iconv・curl・mbstring 拡張：[ファイル共有を WebDAV で開く](/ja/file_server_webdav)（v7.3.2 以降）で使います。どれも、Excel の読み書きや PDF のために、前から Exment に必要な拡張です（新しく入れるものはありません）。
 
 ### 動作確認ブラウザ
 - Google Chrome

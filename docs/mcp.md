@@ -107,6 +107,7 @@ Only the counts and the tools, never the arguments. It can be downloaded as CSV 
 
 ## Related
 - [API keys](/api_key)
+- [BYO AI: AI agents](/byo_ai) (v7.5.0 or later: let your own AI do part of the work, masking)
 - [Feature Management](/feature)
 - [API setting](/api)
 - [Developing with AI coding tools](/develop_ai)

@@ -41,8 +41,6 @@ Trang này không viết về kiến thức IT chung như SSH, tạo cơ sở d�
 ### Trường hợp Xserver
 ※ Đã kiểm tra hoạt động với gói X10.
 
-<iframe width="560" height="420" src="https://www.youtube.com/embed/RB6i0F2fev0" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-
 **(1) Tạo MySQL**
 
 Tạo trước MySQL cho Exment.

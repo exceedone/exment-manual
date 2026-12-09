@@ -233,7 +233,7 @@ When data is saved in the form, the value of the first column is saved in the da
 - ##### Make it freely input (Select (From Static Value))
 When YES, options that are not registered in the column settings can also be entered freely and saved.  
 
-![Custom column screen](ja/img/column/free_input.gif)
+<video muted playsinline controls preload="metadata" width="1150" height="200" aria-label="Custom column screen" style="max-width:100%;height:auto"><source src="/media/column/free_input_en.mp4" type="video/mp4"><track kind="captions" srclang="en" label="English" src="/docs/media/column/free_input_en.vtt" default></video>
 
 >When [Displayed in radio button / check box format](/column?id=radio_buttom) is YES, this setting cannot be used.
 
@@ -438,7 +438,7 @@ Note: the variables that can be entered are described later.
 ![Search index](ja/img/column/calc6.png)  
 
 - After the setting, the formula runs on the data entry screen. (In the example below, column 1 × column 2 is set on column 3)
-![Search index](ja/img/column/calc7.gif)  
+<video muted playsinline controls preload="metadata" width="670" height="470" aria-label="Search index" style="max-width:100%;height:auto"><source src="/media/column/calc7_en.mp4" type="video/mp4"><track kind="captions" srclang="en" label="English" src="/docs/media/column/calc7_en.vtt" default></video>  
 
 
 ### Formulas and variables that can be used

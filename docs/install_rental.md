@@ -41,8 +41,6 @@ It does not cover general IT knowledge such as SSH, creating a database, or Linu
 ### For Xserver
 ※Operation has been confirmed with the X10 plan.
 
-<iframe width="560" height="420" src="https://www.youtube.com/embed/RB6i0F2fev0" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-
 **(1) Create MySQL**
 
 Create a MySQL for Exment in advance.

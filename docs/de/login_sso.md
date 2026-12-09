@@ -1,19 +1,36 @@
 # Anmeldeeinstellungen (SSO)
-Diese Seite behandelt von den Einstellungen für die Anmeldung bei Exment das Single Sign-on (SSO).  
-Mit SSO melden Sie sich mit dem Konto eines anderen Dienstes (Google, Office365 usw.) bei Exment an.
+Diese Seite behandelt von den Anmeldeeinstellungen von Exment das Single Sign-on (SSO). Sie richtet sich an Systemadministratoren.  
+Mit SSO können Sie sich mit dem Konto eines externen Dienstes (Google, Microsoft 365, ein interner Authentifizierungsserver usw.) bei Exment anmelden.
 
 - Die nutzbaren Anmeldearten stehen unten unter „Anmeldearten“.
-- Wie Sie den Einstellungsbildschirm öffnen, steht unten unter „So verwalten Sie die Anmeldeeinstellungen“.
+- Wie Sie einen Provider hinzufügen, steht unten unter „So verwalten Sie die Anmeldeeinstellungen“.
 
 ## Anmeldearten
 Exment hat neben der Standardanmeldung noch weitere Anmeldearten.
 
-| Art | Wie die Anmeldung abläuft | Seite mit den Einstellungen |
-|---|---|---|
-| Standard | Anmeldung mit dem Benutzer und dem Passwort, die in Exment gespeichert sind | - |
-| OAuth | Anmeldung im Bildschirm eines vorher eingetragenen Providers (Google usw.) | [Single Sign-on (OAuth)](/de/login_oauth) |
-| SAML | Anmeldung im Bildschirm eines vorher eingetragenen Providers (Keycloak usw.) | [Single Sign-on (SAML)](/de/login_saml) |
-| LDAP | Auf der Anmeldeseite von Exment geben Sie ID und Passwort von LDAP (Active Directory usw.) ein | [Anmeldeeinstellungen (LDAP)](/de/login_ldap) |
+| Art | Wie die Anmeldung abläuft | Wofür vor allem | Seite mit den Einstellungen |
+|---|---|---|---|
+| Standard | Anmeldung mit dem Benutzer und dem Passwort, die in Exment gespeichert sind | Wenn Sie keine andere Authentifizierung verwenden | [Anmeldeeinstellungen](/de/login_setting) |
+| OAuth | Anmeldung im Bildschirm eines eingetragenen Providers (Google usw.) | Wenn Sie Konten von Google, Microsoft 365 usw. verwenden | [Single Sign-on (OAuth)](/de/login_oauth) |
+| SAML | Anmeldung im Bildschirm eines eingetragenen Providers (Keycloak usw.) | Wenn es im Unternehmen einen Authentifizierungsserver (IdP) gibt | [Single Sign-on (SAML)](/de/login_saml) |
+| LDAP | Auf der Anmeldeseite von Exment geben Sie ID und Passwort von LDAP (Active Directory usw.) ein | Wenn Sie ID und Passwort des internen Active Directory verwenden | [Anmeldeeinstellungen (LDAP)](/de/login_ldap) |
+
+Bei OAuth und SAML erscheint der Anmeldebildschirm beim Provider. Bei LDAP prüft Exment die ID und das Passwort, die im Anmeldebildschirm von Exment eingegeben wurden, beim LDAP-Server.
+
+<svg class="flow" viewBox="0 0 760 250" role="img" aria-label="Ablauf der Anmeldung mit SSO">
+<title>Bei OAuth und SAML führt die Anmeldeschaltfläche von Exment zum Bildschirm des Providers und nach der Anmeldung zurück zu Exment. Bei LDAP prüft Exment ID und Passwort beim LDAP-Server. In allen Fällen wird der Benutzer in Exment gesucht oder angelegt, und dann wird angemeldet</title>
+<defs><marker id="so1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="head" d="M0 0L10 5L0 10z"/></marker></defs>
+<rect class="box" x="10" y="90" width="150" height="70" rx="8"/><text x="85" y="116">Anmeldebildschirm</text><text x="85" y="138">von Exment</text>
+<rect class="box" x="230" y="20" width="200" height="70" rx="8"/><text x="330" y="46">Bildschirm des Providers</text><text class="sub" x="330" y="68">OAuth, SAML</text>
+<rect class="box" x="230" y="160" width="200" height="70" rx="8"/><text x="330" y="186">LDAP-Server</text><text class="sub" x="330" y="208">Exment prüft</text>
+<rect class="box main" x="500" y="90" width="250" height="70" rx="8"/><text x="625" y="116">Benutzer in Exment suchen</text><text class="sub" x="625" y="138">sonst anlegen (Benutzer erstellen)</text>
+<path class="line" marker-end="url(#so1)" d="M160 110C195 110 195 55 228 55"/>
+<path class="line" marker-end="url(#so1)" d="M160 140C195 140 195 195 228 195"/>
+<path class="line" marker-end="url(#so1)" d="M430 55C470 55 470 110 498 110"/>
+<path class="line" marker-end="url(#so1)" d="M430 195C470 195 470 140 498 140"/>
+<text class="sub" x="195" y="80">Schaltfläche</text>
+<text class="sub" x="195" y="178">ID, Passwort</text>
+</svg>
 
 ### Standard
 Bei dieser Art legen Sie den Benutzer in der Datenbank von Exment an, setzen ein Passwort und melden sich mit diesem Benutzer und Passwort an.  
@@ -29,7 +46,7 @@ Nach dem Klick auf die Anmeldeschaltfläche kommen Sie zum Anmeldebildschirm des
 
 - Google
 - Facebook
-- Office365
+- Office365 (Microsoft 365)
 
 
 ### SAML
@@ -47,7 +64,8 @@ Nach dem Klick auf die Anmeldeschaltfläche kommen Sie zum Anmeldebildschirm des
 
 ### LDAP
 Die Anmeldung im LDAP-Format.  
-Auf der Anmeldeseite von Exment geben Sie die Benutzerdaten in die Felder für ID und Passwort ein und klicken auf die Anmeldeschaltfläche. Dann wird über LDAP authentifiziert, und die Benutzerdaten werden übernommen.  
+Wenn Sie auf der Anmeldeseite von Exment ID und Passwort eingeben und auf die Anmeldeschaltfläche klicken, wird über LDAP authentifiziert, und die Benutzerdaten werden übernommen.  
+Es kann nur eine LDAP-Anmeldeeinstellung aktiv sein.
   
 - [Anmeldeeinstellungen (LDAP)](/de/login_ldap)
   
@@ -56,33 +74,74 @@ Auf der Anmeldeseite von Exment geben Sie die Benutzerdaten in die Felder für I
 - Active Directory
 
 
+## Synchronisierung von Benutzern und Organisationen
+Hier steht, wie Benutzer in Exment angelegt und aktualisiert werden, wenn sich jemand über OAuth (Microsoft 365, Entra ID, Google usw.), SAML oder LDAP (Active Directory) anmeldet. Eine Synchronisierung mit Benutzern und Organisationen anderer Dienste zu festen Zeiten gibt es nicht.
+
+### Was in welche Richtung synchronisiert wird
+| Anderer Dienst | Richtung | Exment | Wann |
+| --- | --- | --- | --- |
+| Benutzer (Name, E-Mail-Adresse usw., die zugeordneten Felder) | → | Benutzer | Bei der Anmeldung. Wenn „Benutzer erstellen“ auf YES steht, werden fehlende Personen angelegt. Wenn „Benutzerinformationen aktualisieren“ auf YES steht, wird ab der zweiten Anmeldung bei jeder Anmeldung aktualisiert |
+| Avatar | → | Avatar des Anmeldebenutzers | Beim Anlegen und wenn „Benutzerinformationen aktualisieren“ auf YES steht |
+| (keine) | → | Rollengruppe | Nur beim Anlegen eines neuen Benutzers wird er in die Rollengruppe aus „Rollengruppen-Einstellungen“ aufgenommen. Später wird nichts geändert |
+| Organisationen, Gruppen, Zugehörigkeit | — | Organisationen | Werden nicht synchronisiert |
+
+Von Exment in andere Dienste wird nichts geschrieben.
+
+### Abstände und Start von Hand
+- Es läuft nur, wenn sich die Person anmeldet. Einen Ablauf zu festen Zeiten (Verzeichnissynchronisierung, SCIM) gibt es nicht.
+- Die Angaben von Personen, die sich nicht anmelden, werden nicht aktualisiert.
+
+### Bei Konflikten und Löschungen
+- Wenn „Benutzerinformationen aktualisieren“ auf YES steht, überschreiben die Werte des anderen Dienstes die Werte, die in Exment geändert wurden. Bei NO bleiben nach dem Anlegen die Werte von Exment.
+- Wenn Sie einen Benutzer im anderen Dienst löschen oder sperren, bleibt der Benutzer in Exment erhalten. Die Person kann sich nicht mehr über SSO anmelden, aber die Anmeldung mit Passwort und API-Schlüssel können bestehen bleiben. Sperren oder löschen Sie bei ausgeschiedenen Personen auch den Anmeldebenutzer in Exment.
+- Organisationen übernehmen Sie aus anderen Systemen mit dem [Datenimport](/de/data_import_export) oder mit der [API für die Mitglieder von Organisationen und Rollengruppen](/api_members).
+
+### Anhalten und Protokolle
+- Wenn Sie eine Anmeldeeinstellung „deaktivieren“, enden die Anmeldung über diese Art sowie das Anlegen und Aktualisieren von Benutzern. Bereits angelegte Benutzer bleiben erhalten.
+- Das Anlegen von Benutzern und der Erfolg oder Misserfolg von Anmeldungen werden in den Anmeldeprotokollen der Protokollverwaltung festgehalten.
+
+### Schlüssel und Berechtigungen
+- Je nach Art brauchen Sie Client-ID und Secret (OAuth), das Zertifikat des IdP (SAML) oder Bind-Benutzer und Passwort (LDAP). Die Werte erstellen Sie in der Verwaltung des anderen Dienstes, wie auf der Seite der jeweiligen Art beschrieben.
+- Die Seite der Anmeldeeinstellungen können Systemadministratoren nutzen.
+
 ## So verwalten Sie die Anmeldeeinstellungen
+1. Öffnen Sie als Systemadministrator im linken Menü „Administratoreinstellungen“ → „Anmeldeeinstellungen“ (die URL ist `http(s)://(ExmentのURL)/login_setting`, also die URL von Exment und `/login_setting`).
+2. Klicken Sie oben rechts auf [+ Neu].
+3. Wählen Sie unter „Anmeldetyp“ „OAuth“, „SAML“ oder „LDAP“. Nach dem Speichern lässt sich das nicht mehr ändern.
+4. Geben Sie unter „Anzeigename der Anmeldeeinstellung“ einen Namen ein, an dem Sie die Einstellung in der Liste erkennen.
+5. Geben Sie die Felder der jeweiligen Art ein (Provider, Client-ID, Zertifikat, Server usw.). Was Sie eingeben, steht auf der Seite der jeweiligen Art.
+    - [Single Sign-on (OAuth)](/de/login_oauth)
+    - [Single Sign-on (SAML)](/de/login_saml)
+    - [Anmeldeeinstellungen (LDAP)](/de/login_ldap)
+6. Legen Sie die „Benutzereinstellungen“ fest.
 
-- Der Systemadministrator öffnet die folgende URL.  
-http(s)://(URL von Exment)/login_setting  
-※Der Zugriff ist möglich, nachdem Sie die oben beschriebene „Änderung der Systemeinstellungen“ vorgenommen haben.
+    | Feld | Inhalt |
+    | --- | --- |
+    | Spalte für die Kontosuche | Die Spalte des Benutzers in Exment, die mit dem Wert vom Provider verglichen wird. Sie wählen sie aus den eindeutigen Spalten der Benutzertabelle (E-Mail-Adresse, Benutzercode usw.). Anfangswert ist die E-Mail-Adresse |
+    | Benutzer erstellen | YES: Wenn sich ein Benutzer anmeldet, den es in Exment nicht gibt, wird er angelegt. NO: Der Benutzer muss vorher in Exment angelegt werden |
+    | Rollengruppen-Einstellungen | Erscheint, wenn „Benutzer erstellen“ auf YES steht. Die Rollengruppe, die neu angelegte Benutzer am Anfang erhalten |
+    | Benutzerinformationen aktualisieren | YES: Bei jeder Anmeldung werden die Benutzerinformationen in Exment mit den Werten des Providers aktualisiert |
 
-> ※Die URL gilt für die Standardeinstellung ohne „/admin“ (Websites, die ab v7.2.1 neu installiert wurden). Wenn `ADMIN_ROUTE_PREFIX` in `.env` einen Wert hat (bei Websites aus früheren Versionen ist es „admin“), hängen Sie diesen Wert an die URL der Website an (Beispiel: `http(s)://(URL von Exment)/admin/oauth/token`). Einzelheiten stehen unter [„admin“ in der URL ändern oder entfernen](/de/additional_prefix).
+7. Legen Sie unter „Einstellungen der Anmeldeschaltfläche“ Name und Farbe der Schaltfläche im Anmeldebildschirm fest (OAuth, SAML).
+8. Klicken Sie zum Speichern auf [Senden]. Zu diesem Zeitpunkt ist die Einstellung noch nicht aktiv.
+9. Klicken Sie oben rechts im Bearbeitungsbildschirm auf [Anmeldetest] und prüfen Sie, ob die Anmeldung funktioniert.
+10. Wenn Sie auf [Aktivieren] klicken, lässt sich die Anmeldung im Anmeldebildschirm verwenden.
 
-- Ab v7.1.0 öffnen Sie die Seite auch im linken Menü über „Administratoreinstellungen“ → „Anmeldeeinstellungen“.
+> ※Die URL gilt für die Standardeinstellung ohne „/admin“ (Websites, die ab v7.2.1 neu installiert wurden). Wenn `ADMIN_ROUTE_PREFIX` in `.env` einen Wert hat (bei Websites aus früheren Versionen ist es „admin“), hängen Sie diesen Wert an die URL der Website an (Beispiel: `http(s)://(ExmentのURL)/admin/login_setting`). Einzelheiten stehen unter [„admin“ in der URL ändern oder entfernen](/de/additional_prefix).
+
 - Bis v7.0 nehmen Sie die „Anmeldeeinstellungen“ ins Menü auf.  
 Öffnen Sie die Seite „Administratoreinstellungen“ > „Menü“ und wählen Sie den Menütyp „Systemmenü“. Unter Ziel erscheint „Anmeldeeinstellungen“. Wählen Sie es und speichern Sie.  
 ※Bis v7.0 stehen die „Anmeldeeinstellungen“ in der Standardeinstellung nicht im Menü.
 
 ![Liste der Anmeldeeinstellungen](../img/login/login_setting4.png)  
-
-- Um einen neuen SSO-Provider hinzuzufügen, klicken Sie oben rechts auf die Schaltfläche „+ Neu“. Was Sie eingeben, steht auf der Seite der jeweiligen Art.  
-    - [Single Sign-on (OAuth)](/de/login_oauth)
-    - [Single Sign-on (SAML)](/de/login_saml)
-    - [Anmeldeeinstellungen (LDAP)](/de/login_ldap)
   
 
 ### SSO-Einstellungen
-Die Einstellungen für SSO insgesamt.  
+Die Einstellungen für SSO insgesamt. Sie stehen im Bildschirm „Anmeldeeinstellungen“ unter „Detaileinstellungen“.  
 ※Sie erscheinen nur, wenn mindestens 1 aktives SSO vorhanden ist.
 
 #### Standardanmeldung anzeigen
-Bei YES erscheinen das Anmeldeformular mit ID und Passwort von Exment und die Anmeldeschaltfläche.  
+Bei YES erscheinen das Anmeldeformular mit ID und Passwort von Exment und die Anmeldeschaltflächen.  
 ※Wenn die Anmeldung nur über SAML oder OAuth möglich sein soll, wählen Sie NO. Dann erscheint das Standard-Anmeldeformular für Benutzer-ID und Passwort nicht mehr.
 
 ![SSO-Anmeldebildschirm](../img/quickstart/sso1.png)
@@ -90,16 +149,18 @@ Bei YES erscheinen das Anmeldeformular mit ID und Passwort von Exment und die An
 
 #### Zur SSO-Anmeldung weiterleiten
 Bei YES kommt der Benutzer beim Öffnen des Anmeldebildschirms direkt zur Anmeldeseite des SSO, ohne dass die Anmeldeseite von Exment erscheint.  
-※Das wirkt nur, wenn es insgesamt genau 1 Provider für SAML und OAuth gibt.
+※Dieses Feld erscheint nur, wenn „Standardanmeldung anzeigen“ auf NO steht. Es wirkt nur, wenn es insgesamt genau 1 Provider für SAML und OAuth gibt.
 
 #### Zulässige Domains
 Hier tragen Sie die Domains ein, wenn Sie festlegen möchten, welche Domains sich anmelden dürfen. Mehrere Domains trennen Sie durch Zeilenumbrüche.  
 Wenn sich ein Benutzer einer anderen Domain anmeldet, erscheint ein Fehler.  
 
+Beispiel: Wenn nur Konten der internen Domain `example.co.jp` erlaubt sein sollen, geben Sie `example.co.jp` ein.
 
 
 ### SSO-Anmeldung deaktivieren
-Wenn Sie die Einstellungen der SSO-Anmeldung aus irgendeinem Grund zwangsweise deaktivieren möchten, nehmen Sie die folgende Einstellung vor.
+Wenn Sie die Einstellungen der SSO-Anmeldung aus irgendeinem Grund zwangsweise deaktivieren möchten, nehmen Sie die folgende Einstellung vor.  
+Das hilft zum Beispiel, wenn sich wegen einer falschen SSO-Einstellung niemand mehr anmelden kann.
 
 - Öffnen Sie die Datei „.env“ im Ordner des Projekts und ergänzen Sie Folgendes.  
 ※Wie Sie die Konfigurationsdatei ändern, steht in der [Liste der Einstellungswerte](/de/config).
@@ -108,7 +169,7 @@ Wenn Sie die Einstellungen der SSO-Anmeldung aus irgendeinem Grund zwangsweise d
 EXMENT_CUSTOM_LOGIN_DISABLED=true
 ~~~
 
-Mit dieser Einstellung erscheint im Anmeldebildschirm das normale Anmeldeformular mit ID und Passwort.
+Mit dieser Einstellung erscheint im Anmeldebildschirm das normale Anmeldeformular mit ID und Passwort. Wenn die Korrektur erledigt ist, löschen Sie diese Zeile wieder.
 
 
 ### Validierung bei der SSO-Anmeldung
@@ -129,11 +190,25 @@ Beheben Sie das dann wie folgt.
 
 
 - In der Anfangseinstellung bleibt der Anmeldestatus erhalten, bis eine bestimmte Zeit (120 Minuten) vorbei ist, auch wenn Sie den Browser angemeldet schließen.  
-Ab v3.6.0 können Sie einstellen, dass beim Schließen des Browsers automatisch abgemeldet wird. Öffnen Sie die Datei „.env“ und ergänzen Sie Folgendes.  
+Sie können einstellen, dass beim Schließen des Browsers automatisch abgemeldet wird. Öffnen Sie die Datei „.env“ und ergänzen Sie Folgendes.  
 ※Wie Sie die Konfigurationsdatei ändern, steht in der [Liste der Einstellungswerte](/de/config).
 
 ~~~
 EXMENT_SESSION_EXPIRE_ON_CLOSE=true
 ~~~
 
+## Häufige Probleme
+| Problem | Was Sie prüfen |
+| --- | --- |
+| Im Anmeldebildschirm erscheint keine SSO-Schaltfläche | Ob Sie auf [Aktivieren] geklickt haben. Ob „Aktiv“ in der Liste auf YES steht |
+| Es erscheint „Die Bibliothek zum Ausführen von (Art) ist nicht eingerichtet.“ | Die Schritte mit `composer require` auf der Seite der jeweiligen Art ([SAML](/de/login_saml), [LDAP](/de/login_ldap), [OAuth](/de/login_oauth)) |
+| Die Anmeldung beim Provider klappt, aber Exment zeigt einen Fehler | „Benutzer erstellen“ steht auf NO, und den Benutzer gibt es in Exment nicht. Oder die Regeln unter [Validierung bei der SSO-Anmeldung](#validierung-bei-der-sso-anmeldung) sind nicht erfüllt |
+| Auch Konten anderer Firmen können sich anmelden | Legen Sie [Zulässige Domains](#zulässige-domains) fest |
+| Wegen einer falschen SSO-Einstellung kann sich niemand anmelden | [SSO-Anmeldung deaktivieren](#sso-anmeldung-deaktivieren) |
+| Ein zweites LDAP lässt sich nicht aktivieren | Es kann nur ein LDAP aktiv sein. Deaktivieren Sie zuerst das andere LDAP |
 
+## Nächste Seite
+- [Single Sign-on (OAuth)](/de/login_oauth)
+- [Single Sign-on (SAML)](/de/login_saml)
+- [Anmeldeeinstellungen (LDAP)](/de/login_ldap)
+- [Zwei-Faktor-Authentifizierung, Systemeinstellungen](/de/login_2factor_setting)
