@@ -9,6 +9,22 @@
 - <span class="red bold">Phone numbers, mail addresses and the like in the MCP answers become "＊＊＊".</span> Masking is on by default, also on a site that was updated. Turn off the patterns the AI should read on the page "BYO AI: masking".
 - To use an AI worker "On the server", install the package with `composer require anthropic-ai/sdk` and make `retry_after` of the queue longer than an AI work ("On the server" in [BYO AI: AI agents](/byo_ai)).
 
+## v7.3.7 (2026/12/XX)
+- Update with `composer update` (or replace a zip site), then run `php artisan exment:update`. The database is not updated.
+- No new features: a version of fixes and of a lighter boot of each request. The 7.2 maintenance version v7.2.12 is released on the same day.
+- <span class="red bold">If a read-only calc-formula column was saved empty (or with its old value) on 7.3.5 or 7.3.6</span>
+    - After updating to 7.3.7, open such a record and save it again (or edit a value the formula reads); the result of the formula is saved.
+- **Fixes**
+    - Forms: a calc-formula column shown read-only was not saved with the result of its formula (empty on a new record, the old value on an edit; a regression of 7.3.5). At save, the server now works it out from the values sent. The value sent for the column itself is still not used, so a read-only column cannot be set by hand. A formula that cannot be worked out (a value it reads is empty) keeps the current value ([#2743](https://github.com/exceedone/exment/pull/2743)).
+    - Forms: the +/- buttons of a number field changed the value but did not recalculate the calc-formula columns that use it (typing a value did). They now recalculate, also in the rows of a child table (and rows added later) ([#2756](https://github.com/exceedone/exment/pull/2756)).
+    - Custom columns: a column saved with the search index off kept freeword search on. A column without the index is now saved with freeword search off, and the column list shows the freeword mark only when the index is on ([#2755](https://github.com/exceedone/exment/issues/2755), [#2763](https://github.com/exceedone/exment/pull/2763)).
+    - Plugins and templates: the temporary folder of an install or an import was named after the second only. Two operations in the same second (a plugin installed while a template is imported, for example) shared it, and the first to finish deleted the files of the other. The name is now unique to each operation, and the empty folder is removed afterwards ([#2667](https://github.com/exceedone/exment/pull/2667), [#2772](https://github.com/exceedone/exment/pull/2772)).
+- **Improvements**
+    - Fewer reads on each request: the class of each plugin is made once at boot, and the language folders, the menu titles and the plugin files are looked up once ([#2716](https://github.com/exceedone/exment/pull/2716)).
+    - `php artisan exment:update` and `php artisan cache:clear` start without loading the views and routes of the plugins, so a plugin that stops PHP cannot stop the commands that bring a site back ([#2716](https://github.com/exceedone/exment/pull/2716)).
+    - Avatars: the browser keeps a user's avatar for a day (it was 10 minutes). It is still private, and the login is still checked when the browser asks again. Other files keep the 10 minutes ([#2718](https://github.com/exceedone/exment/pull/2718)).
+    - For applications built on Exment: `CoreExtensions::addScheduleIdleCheck()` tells the scheduler when a job added with `CoreExtensions::addSchedule()` has nothing to do; such a job is then not started (`EXMENT_SCHEDULE_SKIP_IDLE`) ([#2712](https://github.com/exceedone/exment/pull/2712)).
+
 ## v7.3.6 (2026/12/09)
 - Update with `composer update` (or replace a zip site), then run `php artisan exment:update`. The database is updated (the repeated columns of the "All data" views are removed). If you cannot run the command, log in as a system administrator and use the "Update" button on the dashboard.
 - No new features: a version of fixes and of a lighter load on the server.
@@ -314,10 +330,26 @@
     - Security hardening
     - Names and other values in the messages of plugins and errors are shown as text ([#2332](https://github.com/exceedone/exment/pull/2332), [#2337](https://github.com/exceedone/exment/pull/2337))
 
-## v7.2.11 (TBD)
+## v7.2.12 (2026/12/XX)
+- A maintenance version of 7.2. Run `php artisan exment:update` after `composer update` (replace the files when you installed by zip). The database is not updated.
+- <span class="red bold">If a read-only calc-formula column was saved empty (or with its old value) on 7.2.11</span>: after updating to 7.2.12, open such a record and save it again (or edit a value the formula reads); the result of the formula is saved.
+1. Fixes (the same fixes as v7.3.7)
+    - Forms: a calc-formula column shown read-only was not saved with the result of its formula (a regression of 7.2.11). At save, the server now works it out from the values sent ([#2744](https://github.com/exceedone/exment/pull/2744))
+    - Forms: the +/- buttons of a number field recalculate the calc-formula columns that use it, also in the rows of a child table ([#2757](https://github.com/exceedone/exment/pull/2757))
+    - Custom columns: a column without the search index is saved with freeword search off, and the column list shows the freeword mark only when the index is on ([#2755](https://github.com/exceedone/exment/issues/2755), [#2767](https://github.com/exceedone/exment/pull/2767))
+    - Plugins and templates: the temporary folder of an install or an import is unique to each operation, so two operations in the same second no longer delete each other's files; the empty folder is removed afterwards ([#2769](https://github.com/exceedone/exment/pull/2769), [#2773](https://github.com/exceedone/exment/pull/2773))
+
+## v7.2.11 (2026/12/08)
 - <span class="red bold">A security release.</span> Run `php artisan exment:update` after `composer update` (replace the files when you installed by zip).
 1. Security
     - Laravel's vulnerability (CVE-2026-142612, [GHSA-8h64-cpq2-9h2g](https://github.com/advisories/GHSA-8h64-cpq2-9h2g)): a crafted JSON request body could keep the CPU of the server busy for a long time. Exment now requires Laravel 12.74.0 or later. <span class="red bold">Run `composer update` so that Laravel is 12.74.0 or later.</span> ([#2520](https://github.com/exceedone/exment/pull/2520))
+    - Sites that sign in with SAML: a fix in the processing of the sign-in.
+    - Webhook destinations: a stricter check of the host.
+    - Login: the lockout after failed logins lasts as configured.
+    - Forms: read-only columns are kept on the server too.
+2. Fixes
+    - The member API feature no longer takes `webapi/user/*` and `webapi/organization/*`.
+    - The logo, the small logo and the favicon are no longer a broken link after logging in and out ([#2686](https://github.com/exceedone/exment/pull/2686), [#2687](https://github.com/exceedone/exment/pull/2687))
 
 ## v7.2.10 (2026/11/29)
 - How to update: the usual update (`composer update` and `php artisan exment:update`). Then take a new backup and check that `table_definition.sql` in the zip is not empty. See [here](/backup?id=check_backup_db)
