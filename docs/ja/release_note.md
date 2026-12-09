@@ -9,6 +9,22 @@
 - <span class="red bold">MCP の答えの電話番号・メールアドレスなどが「＊＊＊」になります。</span>伏せ字は初期値で「使う」です（更新したサイトも同じです）。AI に読ませたい形は、「BYO AI：伏せ字」の画面でオフにしてください。
 - 「サーバーで自動」の AI 作業者を使うときは、`composer require anthropic-ai/sdk` でパッケージを入れ、キューの `retry_after` を AI の作業の時間より長くしてください（[BYO AI：AI エージェント](/ja/byo_ai)の「サーバーで自動」）。
 
+## v7.3.7 (2026/12/10)
+- `composer update`（zip で入れたサイトは差しかえ）のあと、`php artisan exment:update` を実行してください。データベースの更新はありません。
+- 新しい機能は増えません。不具合の修正と、ページを開くときの負担を減らす直しの版です。同じ日に、7.2 の保守の版 v7.2.12 も公開します。
+- <span class="red bold">7.3.5・7.3.6 で、読み取り専用の計算式の列が空のまま（または前の値のまま）保存されたかたへ</span>
+    - 7.3.7 に上げたあと、そのデータを開いてもう一度保存すると（または計算式が使う列の値を直すと）、計算の結果が保存されます。
+- **不具合の修正**
+    - フォーム：読み取り専用で表示している計算式の列が、計算の結果で保存されていませんでした（新しいデータでは空、編集では前の値のまま。7.3.5 からの不具合）。保存のとき、サーバーで、送られた値から計算します。この列に送られた値はそのまま使わないので、読み取り専用の列を手で変えることはできません。計算に使う値が空で計算できないときは、今の値のままです（[#2743](https://github.com/exceedone/exment/pull/2743)）
+    - フォーム：数値の列の +/- ボタンを押しても、その列を使う計算式の列が計算し直されていませんでした（値を入力したときは計算されていました）。子テーブルの行（あとで足した行も）でも計算します（[#2756](https://github.com/exceedone/exment/pull/2756)）
+    - 列の設定：検索インデックスをオフにして保存した列で、フリーワード検索がオンのまま残っていました。インデックスがオフの列は、フリーワード検索もオフで保存します。列の一覧でも、インデックスがオンの列だけにフリーワード検索の印を出します（[#2755](https://github.com/exceedone/exment/issues/2755)、[#2763](https://github.com/exceedone/exment/pull/2763)）
+    - プラグインとテンプレート：インストールや取り込みの一時フォルダーの名前が、時刻（秒）だけでした。同じ秒に 2 つの操作をすると（プラグインのインストールとテンプレートの取り込みなど）、先に終わった操作が、もう一方のファイルを消していました。名前を操作ごとに違うものにし、終わったあとは空のフォルダーも消します（[#2667](https://github.com/exceedone/exment/pull/2667)、[#2772](https://github.com/exceedone/exment/pull/2772)）
+- **改善**
+    - ページを開くたびの読みこみを減らしました。プラグインのクラスは起動のときに 1 回だけ作り、言語のフォルダー・メニューの名前・プラグインのファイルは 1 回だけ調べます（[#2716](https://github.com/exceedone/exment/pull/2716)）
+    - `php artisan exment:update` と `php artisan cache:clear` は、プラグインのビューとルートを読まずに始まります。PHP を止めてしまうプラグインがあっても、サイトを戻すためのコマンドは止まりません（[#2716](https://github.com/exceedone/exment/pull/2716)）
+    - アバター：ブラウザーが、ユーザーのアバターを 1 日取っておきます（前は 10 分）。ほかの人とは共有せず、もう一度読むときもログインを確かめます。ほかのファイルは 10 分のままです（[#2718](https://github.com/exceedone/exment/pull/2718)）
+    - Exment の上に作るアプリケーション向け：`CoreExtensions::addScheduleIdleCheck()` で、`CoreExtensions::addSchedule()` で足した処理に「することがない」ことを伝えられます。することがないときは、スケジュール処理が起動しません（`EXMENT_SCHEDULE_SKIP_IDLE`）（[#2712](https://github.com/exceedone/exment/pull/2712)）
+
 ## v7.3.6 (2026/12/09)
 - `composer update`（zip で入れたサイトは差しかえ）のあと、`php artisan exment:update` を実行してください。データベースの更新があります（「全データ」ビューで重なった列を消します）。コマンドを実行できないときは、システム管理者でログインして、ダッシュボードの「更新する」ボタンからも更新できます。
 - 新しい機能は増えません。不具合の修正と、サーバーの負担を減らす直しの版です。
@@ -314,10 +330,26 @@
     - セキュリティの強化
     - プラグインのメッセージや、エラーのメッセージに入る名前などを、文字として出すようにしました（[#2332](https://github.com/exceedone/exment/pull/2332)・[#2337](https://github.com/exceedone/exment/pull/2337)）
 
-## v7.2.11 (未定)
+## v7.2.12 (2026/12/10)
+- 7.2 の保守の版です。`composer update` のあと、`php artisan exment:update` を動かしてください（zip で入れたサイトは差しかえ）。データベースの更新はありません。
+- <span class="red bold">7.2.11 で、読み取り専用の計算式の列が空のまま（または前の値のまま）保存されたかたへ</span>：7.2.12 に上げたあと、そのデータを開いてもう一度保存すると（または計算式が使う列の値を直すと）、計算の結果が保存されます。
+1. 不具合の修正（v7.3.7 と同じ直しです）
+    - フォーム：読み取り専用で表示している計算式の列が、計算の結果で保存されていませんでした（7.2.11 からの不具合）。保存のとき、サーバーで、送られた値から計算します（[#2744](https://github.com/exceedone/exment/pull/2744)）
+    - フォーム：数値の列の +/- ボタンを押したとき、その列を使う計算式の列を計算し直します。子テーブルの行でも同じです（[#2757](https://github.com/exceedone/exment/pull/2757)）
+    - 列の設定：検索インデックスをオフにした列は、フリーワード検索もオフで保存します。列の一覧でも、インデックスがオンの列だけにフリーワード検索の印を出します（[#2755](https://github.com/exceedone/exment/issues/2755)、[#2767](https://github.com/exceedone/exment/pull/2767)）
+    - プラグインとテンプレート：インストールや取り込みの一時フォルダーの名前を操作ごとに違うものにし、同じ秒の 2 つの操作が、おたがいのファイルを消さないようにしました。終わったあとは空のフォルダーも消します（[#2769](https://github.com/exceedone/exment/pull/2769)、[#2773](https://github.com/exceedone/exment/pull/2773)）
+
+## v7.2.11 (2026/12/08)
 - <span class="red bold">脆弱性の対応の版です。</span>`composer update` のあと、`php artisan exment:update` を動かしてください（zip で入れたサイトは差しかえ）。
 1. セキュリティの強化
     - Laravel の脆弱性（CVE-2026-142612、[GHSA-8h64-cpq2-9h2g](https://github.com/advisories/GHSA-8h64-cpq2-9h2g)）の対応：細工した JSON の本文で、サーバーの CPU を長く使わせられるものです。Exment が使う Laravel を 12.74.0 以上にしました。<span class="red bold">`composer update` をして、Laravel を 12.74.0 以上にしてください。</span>（[#2520](https://github.com/exceedone/exment/pull/2520)）
+    - SAML でサインインするサイト：サインインの処理を直しました。
+    - Webhook の送り先：ホストの確かめを厳しくしました。
+    - ログイン：ログインの失敗のあとのロックが、設定したとおりの時間続くようにしました。
+    - フォーム：読み取り専用の列を、サーバーの側でも変えないようにしました。
+2. 不具合の修正
+    - メンバーの API の機能が、`webapi/user/*` と `webapi/organization/*` を取らないようにしました。
+    - ログアウトして、もう一度ログインしたあと、ロゴ・小さいロゴ・ファビコンが表示されなくなっていました（[#2686](https://github.com/exceedone/exment/pull/2686)、[#2687](https://github.com/exceedone/exment/pull/2687)）
 
 ## v7.2.10 (2026/11/29)
 - 更新方法：ふつうのアップデートです（`composer update` と `php artisan exment:update`）。そのあと、バックアップを取り直して、zip の中の `table_definition.sql` が空でないことを確かめてください。詳細は[こちら](/ja/backup?id=check_backup_db)
