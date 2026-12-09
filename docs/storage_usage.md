@@ -10,7 +10,7 @@ A page to see how the storage of the site is used (the database, attachments, ba
 
 ## Breakdown
 
-![Storage usage (Japanese screen)](ja/img/storage_usage/storage_usage1.png)
+![Storage usage](img/storage_usage/storage_usage1.png)
 
 The storage the site uses is shown by these items, with their sizes and the total.
 
@@ -46,7 +46,7 @@ When a process stops midway (a time or memory limit, a stopped worker...), these
 
 ## Deleting the old temporary files
 
-![Confirming the deletion of old temporary files (Japanese screen)](ja/img/storage_usage/storage_usage2.png)
+![Confirming the deletion of old temporary files](img/storage_usage/storage_usage2.png)
 
 Press [Delete the old temporary files (about ...)] and confirm. <span class="red bold">Deleted files cannot be brought back.</span>
 
