@@ -124,6 +124,42 @@ $run = AiAgents::requestOf($ticket, 'Support reply draft', \Exment::user(), [
 - In the tests of a plugin, `AiAgentFake::complete($run, ['values' => [...], 'comment' => '...'])` does the work without an AI, through the same check and writing as an AI.
 - While the feature is off, it throws `AiAgentException` (`feature_off`).
 
+## Stop, narrow and count (management)
+*Exment v7.5.0 and later.*
+
+### Stop at once
+On the page "BYO AI: AI workers", [Stop all of BYO AI] stops the work of AI on the site at once. You can write a reason.
+
+- No new work starts, and the works waiting are given back to people with the reason "stopped".
+- Through MCP from your own AI too, the AI tools answer that they are stopped.
+- The system administrators are told with the bell, and it is kept in the operation log. [Resume BYO AI] turns it back.
+- Each AI worker can be stopped too ([Stop] in the list, or on its edit page). Nobody can ask a stopped AI worker for work, and its works waiting go back to people.
+
+### The AI allowed (system administrators)
+Set on [BYO AI: guard] (URL `/ai_guard`). Nothing is narrowed by default.
+
+- The AI apps connecting through MCP: a list of names (Claude, ChatGPT and so on; the start of the name). An app not in the list is either refused or let through with a flag. A flagged work shows the flag on its page.
+- The providers and models of the server: only those chosen are used. When no model may be used, the work goes back to people.
+
+### People and roles
+- The "System" permissions of a role group have "BYO AI: manage the AI workers". With it, people can make, change, stop and resume the AI workers, see their works and how much data was given to AI, and choose AI workers as the workers of a workflow (with the workflow settings). The guard and the masking stay with the system administrators.
+- People with "Audit" see the works and how much data was given to AI.
+- "Who may undo or stop its work" in the settings of an AI worker narrows who may undo what it wrote or stop its work (empty: whoever may edit the row).
+
+### How much was given to AI
+[BYO AI: data given to AI] (URL `/ai_usage`) shows how much data was given to AI by day, AI worker, person, AI app and table, and as CSV.
+
+- Counted: calls, rows, values, size (KB), tokens (on the server only), what was masked, and the calls of apps not in the list. Never the data itself.
+- Each work shows its own counts too.
+- Kept 400 days.
+
+### Daily limits
+On [BYO AI: guard], set daily limits of the data given to AI (0: none, the default).
+
+- The whole site (MB), each AI worker (rows), each person (rows).
+- When a limit is reached, until 0:00 the MCP tools that read data answer that the limit is reached, and the works on the server go back to people with the reason "daily_limit". The tools that plan and write still work.
+- A call may go a little past a limit.
+
 ## Records
 - Each work keeps what made it, the data, who asked, the AI worker, how it works, who took it and when, the plan, the data referred to, how many were masked and the result.
 - The values the AI wrote are in the change history and in the operation log, marked "AI". The author is the user of the AI worker; who asked is on the work and in the operation log.
