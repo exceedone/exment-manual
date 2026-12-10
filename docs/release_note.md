@@ -9,6 +9,22 @@
 - <span class="red bold">Phone numbers, mail addresses and the like in the MCP answers become "＊＊＊".</span> Masking is on by default, also on a site that was updated. Turn off the patterns the AI should read on the page "BYO AI: masking".
 - To use an AI worker "On the server", install the package with `composer require anthropic-ai/sdk` and make `retry_after` of the queue longer than an AI work ("On the server" in [BYO AI: AI agents](/byo_ai)).
 
+## v7.3.8 (2026/12/10)
+- Update with `composer update` (or replace a zip site), then run `php artisan exment:update`. The database is not updated.
+- No new features: fixes for read-only columns in forms (since 7.3.5) and for the login lock. The 7.2 maintenance version v7.2.13 is released on the same day.
+- <span class="red bold">Important: on 7.3.5 to 7.3.7, a table whose form shows a file or image column read-only could not be saved at all (new or edit; nothing is shown on the screen). Please update soon.</span>
+- <span class="red bold">If a read-only column was saved empty (or with its old value) on 7.3.5 to 7.3.7</span>
+    - Calc formulas with "Calculate empty as 0" or with %, ^ or functions, records made by copy or "Copy from", and records sent from public forms with URL values. After updating to 7.3.8, open such a record and save it again.
+- **Fixes**
+    - Forms: a read-only calc column follows "Calculate empty as 0", and a formula the server cannot work out (%, ^, functions) keeps the result shown in the browser ([#2784](https://github.com/exceedone/exment/pull/2784))
+    - Forms: a record with a read-only file, image or multiple-file column can be saved again ([#2791](https://github.com/exceedone/exment/pull/2791))
+    - Forms: a read-only date and time column shifted by the time difference on every save when the user's time zone differed from the site's ([#2791](https://github.com/exceedone/exment/pull/2791))
+    - Forms: a read-only column lost its value with the list's "Copy", with "Copy from", and in public forms with URL values; the server now rebuilds the value from the source record or the URL ([#2793](https://github.com/exceedone/exment/pull/2793))
+    - Login: a successful 2-step verification and a password change or reset clear the count of failed logins. `php artisan exment:login-unlock {user code or email}` (`--all` for everyone) lets an administrator unlock a user ([#2786](https://github.com/exceedone/exment/pull/2786))
+- **Notes**
+    - Since 7.3.5, a login lock lasts `EXMENT_DECAY_MINUTES` minutes (default 60; earlier versions read the value as seconds, so it was 1 minute). Set a smaller value for a shorter lock.
+    - Since 7.3.5, values that form scripts or script plugins put into read-only columns are not saved (calc formulas and data links are not affected). Use a column that is not read-only for such values.
+
 ## v7.3.7 (2026/12/10)
 - Update with `composer update` (or replace a zip site), then run `php artisan exment:update`. The database is not updated.
 - No new features: a version of fixes and of a lighter boot of each request. The 7.2 maintenance version v7.2.12 is released on the same day.
@@ -329,6 +345,20 @@
 1. Security hardening
     - Security hardening
     - Names and other values in the messages of plugins and errors are shown as text ([#2332](https://github.com/exceedone/exment/pull/2332), [#2337](https://github.com/exceedone/exment/pull/2337))
+
+## v7.2.13 (2026/12/10)
+- A maintenance version of 7.2. Update with `composer update` (or replace a zip site), then run `php artisan exment:update`. The database is not updated.
+- <span class="red bold">Important: on 7.2.11 and 7.2.12, when a form showed a file or image column read-only, the other values of the record were not saved (the screen moved on and the file stayed). Please update soon.</span>
+- <span class="red bold">If a read-only column was saved empty (or with its old value) on 7.2.11 or 7.2.12</span>: after updating to 7.2.13, open such a record and save it again.
+1. Fixes (the same as v7.3.8)
+    - Forms: a read-only calc column follows "Calculate empty as 0", and a formula the server cannot work out (%, ^, functions) keeps the result shown in the browser ([#2785](https://github.com/exceedone/exment/pull/2785))
+    - Forms: a record with a read-only file or image column is saved with its other values ([#2792](https://github.com/exceedone/exment/pull/2792))
+    - Forms: a read-only date and time column shifted on save when the user's time zone differed from the site's (earlier 7.2 versions shifted it on the first save) ([#2792](https://github.com/exceedone/exment/pull/2792))
+    - Forms: a read-only column lost its value with the list's "Copy", with "Copy from", and in public forms with URL values ([#2794](https://github.com/exceedone/exment/pull/2794))
+    - Login: a successful 2-step verification and a password change or reset clear the count of failed logins; `php artisan exment:login-unlock` was added ([#2787](https://github.com/exceedone/exment/pull/2787))
+1. Notes
+    - Since 7.2.11, a login lock lasts `EXMENT_DECAY_MINUTES` minutes (default 60; it was 1 minute before).
+    - Since 7.2.11, values that form scripts or script plugins put into read-only columns are not saved (calc formulas and data links are not affected).
 
 ## v7.2.12 (2026/12/10)
 - A maintenance version of 7.2. Run `php artisan exment:update` after `composer update` (replace the files when you installed by zip). The database is not updated.
