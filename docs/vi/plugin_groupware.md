@@ -65,6 +65,12 @@ Tệp Word, Excel, PowerPoint đính kèm vào dữ liệu cũng xem được b�
 - Với Exment cũ hơn, nội dung trước được giữ thành tệp riêng, chỉ mở được từ liên kết trong bình luận. Xóa tệp đính kèm thì tệp này cũng không bị xóa.
 - Chỉ sửa được tệp đính kèm (giá trị của cột tệp không thuộc đối tượng). Với site có `EXMENT_FILE_DELETE_USERONLY` là `true`, chỉ người đã tải tệp lên mới sửa được. Dung lượng lưu được tối đa 50MB (nếu giới hạn tải lên của Exment nhỏ hơn thì theo giới hạn đó).
 
+### Tải phông chữ
+Khi mở Office lần đầu, ibisOffice đề nghị tải khoảng 100MB phông chữ (phông tiếng Nhật như BIZ UD Gothic / Mincho, IPAmj Mincho và Add Character GJ Mincho của Cơ quan Kỹ thuật số cho chữ Hán hiếm và tên người; và Noto CJK tiếng Hàn). Các phông này giúp tài liệu hiển thị và in đúng như lúc được tạo, kể cả trên máy tính không có các phông đó.
+
+- Không tải thì Office vẫn dùng được. Chữ được hiển thị bằng phông của máy tính nên bố cục có thể hơi khác. Có thể tải sau từ Help → Setup (セットアップ).
+- Phông chữ được tải từ trang GitHub của ibisOffice (không phải từ máy chủ Exment) và chỉ được lưu trong trình duyệt (IndexedDB), theo từng trình duyệt và từng site. Không lưu gì trên máy chủ. Xóa dữ liệu của site trong trình duyệt thì phông chữ cũng bị xóa.
+
 ## Trò chuyện
 Nói chuyện trong phòng nhóm hoặc phòng 2 người. Ban đầu không dùng. Khi bật **Trò chuyện** ở "Cài đặt quản trị" → "Quản lý tính năng", có thể mở từ "Trò chuyện" trong menu.
 
