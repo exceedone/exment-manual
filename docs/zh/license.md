@@ -18,7 +18,7 @@ https://laravel.com/
 #### Laravel Passport
 https://github.com/laravel/passport
 
-#### Laravel Uuid
+#### Laravel Uuid（至 v7.3）
 https://github.com/webpatser/laravel-uuid
 
 #### Nestable
@@ -27,7 +27,10 @@ https://dbushell.com/Nestable/
 #### PhpSpreadsheet
 https://github.com/phpoffice/phpspreadsheet
 
-#### SpOut
+#### OpenSpout （v7.4 起）
+https://github.com/openspout/openspout
+
+#### SpOut （至 v7.3）
 https://github.com/box/spout
 
 #### TinyMCE

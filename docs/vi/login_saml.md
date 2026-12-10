@@ -17,9 +17,19 @@ Trước khi thêm nhà cung cấp ở màn hình cài đặt đăng nhập, c�
 
 1. Chạy lệnh sau trong thư mục gốc của Exment.
 
+Từ v7.4:
+
+~~~
+composer require onelogin/php-saml
+~~~
+
+Đến v7.3:
+
 ~~~
 composer require aacotroneo/laravel-saml2
 ~~~
+
+※v7.4 vẫn chạy với gói của v7.3. Khi dùng chữ ký, hãy kiểm tra thuật toán chữ ký của IdP có khớp không (mặc định là SHA-256).
 
 2. Tạo ứng dụng dùng cho Exment ở từng nhà cung cấp SAML.  
 ※ callback URL như sau.  

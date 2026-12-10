@@ -17,9 +17,19 @@ Exment에서는 [로그인 설정](/ko/login_setting)에서 싱글 사인온을 
 
 1. 다음 명령을 Exment의 루트 디렉터리에서 실행합니다.
 
+v7.4 이후:
+
+~~~
+composer require onelogin/php-saml
+~~~
+
+v7.3까지:
+
 ~~~
 composer require aacotroneo/laravel-saml2
 ~~~
+
+※v7.4는 v7.3까지의 패키지가 설치된 상태에서도 동작합니다. 서명을 사용할 때는 IdP의 서명 알고리즘이 맞는지(기본값 SHA-256) 확인하십시오.
 
 2. 각 SAML 공급자에서 Exment용 애플리케이션을 만듭니다.  
 ※ callback URL은 다음과 같습니다.  

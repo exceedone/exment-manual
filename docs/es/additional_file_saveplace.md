@@ -291,9 +291,19 @@ Por eso, el navegador del usuario tiene que poder conectarse a Amazon S3 (a su p
 
 - Ejecute el siguiente comando.
 
+Desde v7.4:
+
+~~~
+composer require azure-oss/storage-blob-flysystem
+~~~
+
+Hasta v7.3:
+
 ~~~
 composer require league/flysystem-azure-blob-storage ~3.0
 ~~~
+
+※v7.4 también funciona con el paquete de v7.3. Para cambiarlo, ejecute primero `composer remove league/flysystem-azure-blob-storage`. La configuración (.env) no cambia.
 
 - Abra "config/filesystems.php" y compruebe los valores de configuración de "disks.azure".  
 Si no existen, añada la siguiente configuración.

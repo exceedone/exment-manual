@@ -122,10 +122,9 @@ Sau khi xây dựng môi trường xong, hãy cài đặt ứng dụng Exment th
 
 ## Môi trường hoạt động
 ### Máy chủ
-- PHP 8.2 trở lên (`^8.2.0`). Exment 7.0.0 yêu cầu PHP 8.2 trở lên, theo yêu cầu của Laravel 12.
-    - <span class="red bold">Hỗ trợ bảo mật của PHP 8.2 kết thúc vào ngày 31/12/2026.</span> Vui lòng nâng cấp lên PHP 8.3 trở lên (khuyến nghị 8.4). Exment 7.3.x đã được kiểm tra trên PHP 8.3 và 8.4. PHP 8.5 dự kiến được hỗ trợ từ Exment 7.4 (không thể cài đặt 7.3.x trên PHP 8.5).
+- PHP 8.3 trở lên (từ Exment 7.4.0, theo yêu cầu của Laravel 13). Exment 7.0.0 đến 7.3.x yêu cầu PHP 8.2 trở lên
     - Sau khi nâng cấp PHP, hãy chạy `composer install` trong thư mục Exment và kiểm tra các màn hình hiển thị được.
-- Laravel12.X (từ Exment7.0.0, phiên bản Laravel đã được đổi thành 12.X)
+- Laravel 13.X (từ Exment 7.4.0). Exment 7.0.0 đến 7.3.x dùng Laravel 12.X
 - ※Với Exment v6.x: PHP 8.2, Laravel10.X.
 - Cơ sở dữ liệu: một trong các loại sau
     - MySQL 8.0 trở lên

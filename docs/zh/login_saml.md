@@ -17,9 +17,19 @@
 
 1. 在 Exment 的根目录执行下面的命令。
 
+v7.4 及以后：
+
+~~~
+composer require onelogin/php-saml
+~~~
+
+至 v7.3：
+
 ~~~
 composer require aacotroneo/laravel-saml2
 ~~~
+
+※v7.4 在保留 v7.3 的包时也能运行。使用签名时，请确认 IdP 的签名算法是否一致（默认为 SHA-256）。
 
 2. 在各 SAML 提供商中创建 Exment 用的应用程序。  
 ※callback URL 如下。  
