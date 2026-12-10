@@ -65,6 +65,12 @@ Word, Excel and PowerPoint files attached to data can also be seen with the Offi
 - On older versions of Exment, the previous content stays as a separate file, and can be opened only from the link in the comment. This file is not deleted when the attachment is deleted.
 - Only attachments can be edited (not the values of file columns). On a site where `EXMENT_FILE_DELETE_USERONLY` is `true`, only the user who uploaded the file can edit it. A file of up to 50 MB can be saved (or Exment's upload limit, if it is smaller).
 
+### Downloading fonts
+When you open Office for the first time, ibisOffice offers to download about 100 MB of fonts (Japanese fonts such as BIZ UD Gothic / Mincho, and IPAmj Mincho and the Digital Agency's Add Character GJ Mincho for rare kanji and names; and Korean Noto CJK). They make documents look and print as they were made, also on a PC that does not have these fonts.
+
+- Office works without them. The characters are drawn with the fonts of the PC, so the layout may differ slightly. You can download them later from Help → Setup (セットアップ).
+- The fonts are downloaded from ibisOffice's site on GitHub (not from the Exment server) and kept only in the browser (IndexedDB), for each browser and each site. Nothing is stored on the server. Clearing the browser's site data removes them.
+
 ## Chat
 Talk in group rooms and in rooms for two people. It is not used at first. Turn on **Chat** in "Admin Setting" > "Feature Management", and it opens from "Chat" in the menu.
 
