@@ -9,6 +9,18 @@
 - <span class="red bold">MCP の答えの電話番号・メールアドレスなどが「＊＊＊」になります。</span>伏せ字は初期値で「使う」です（更新したサイトも同じです）。AI に読ませたい形は、「BYO AI：伏せ字」の画面でオフにしてください。
 - 「サーバーで自動」の AI 作業者を使うときは、`composer require anthropic-ai/sdk` でパッケージを入れ、キューの `retry_after` を AI の作業の時間より長くしてください（[BYO AI：AI エージェント](/ja/byo_ai)の「サーバーで自動」）。
 
+## v7.3.9 (2026/12/10)
+- `composer update`（zip で入れたサイトは差しかえ）のあと、`php artisan exment:update` を実行してください。データベースの更新はありません。
+- 新しい機能は増えません。7.3.8 の上に不具合の修正と、7.4 へ上げる準備（`php artisan exment:prepare-74`）の直しを足した版です。
+- <span class="red bold">【重要】データをごみ箱に削除して元に戻すとき、データを保存し直さなくなりました。値はそのまま残ります（これまでは、20 けたの整数が丸められたり、空の値が 0 になったりすることがありました）。</span>
+- **不具合の修正**
+    - ごみ箱への削除と元に戻すで、データの値が変わらないようにしました。データを保存し直しません（[#2831](https://github.com/exceedone/exment/pull/2831)）
+    - `EXMENT_MAIL_SETTING_ENV_FORCE=true` のとき、システム設定を保存すると、保存してあるメールサーバーの値が空になっていました（[#2842](https://github.com/exceedone/exment/pull/2842)）。この設定がオンのあいだメールは送れていましたが、あとでオフにするとメールサーバーの設定が残っていませんでした。
+- **7.4 へ上げる準備（`php artisan exment:prepare-74`）**
+    - はじめにデータベースの版を確かめます（[#2800](https://github.com/exceedone/exment/pull/2800)）
+    - SAML のパッケージ aacotroneo/laravel-saml2 を onelogin/php-saml ^4.3 に置きかえます（[#2812](https://github.com/exceedone/exment/pull/2812)）
+    - `config.platform.php` が 8.3.0 より低いときは 8.3.0 に上げます（[#2829](https://github.com/exceedone/exment/pull/2829)）。7.3.8 以前から 7.4 へ上げるときは、`composer update -W` の前に `composer config platform.php 8.3.0` を実行するか、先に 7.3.9 に上げてください。
+
 ## v7.3.8 (2026/12/10)
 - `composer update`（zip で入れたサイトは差しかえ）のあと、`php artisan exment:update` を実行してください。データベースの更新はありません。
 - 新しい機能は増えません。7.3.5 からのフォームの読み取り専用の列の不具合と、ログインのロックを直した版です。同じ日に、7.2 の保守の版 v7.2.13 も公開します。

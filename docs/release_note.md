@@ -9,6 +9,18 @@
 - <span class="red bold">Phone numbers, mail addresses and the like in the MCP answers become "＊＊＊".</span> Masking is on by default, also on a site that was updated. Turn off the patterns the AI should read on the page "BYO AI: masking".
 - To use an AI worker "On the server", install the package with `composer require anthropic-ai/sdk` and make `retry_after` of the queue longer than an AI work ("On the server" in [BYO AI: AI agents](/byo_ai)).
 
+## v7.3.9 (2026/12/10)
+- Update with `composer update` (or replace a zip site), then run `php artisan exment:update`. The database is not updated.
+- No new features: fixes on top of v7.3.8, and a smoother way up to 7.4 (`php artisan exment:prepare-74`).
+- <span class="red bold">Important: deleting a record to the trash and restoring it no longer saves the record again, so its values stay exactly as they were (before, a 20-digit integer could be rounded and an empty value could become 0).</span>
+- **Fixes**
+    - Trash and restore keep the values of a record; the record is not saved again ([#2831](https://github.com/exceedone/exment/pull/2831))
+    - With `EXMENT_MAIL_SETTING_ENV_FORCE=true`, saving the system settings no longer empties the saved mail server values ([#2842](https://github.com/exceedone/exment/pull/2842)). Mail kept working while the setting was on, but turning it off later left no mail server.
+- **Getting ready for 7.4 (`php artisan exment:prepare-74`)**
+    - Checks the database version first ([#2800](https://github.com/exceedone/exment/pull/2800))
+    - Replaces the SAML package aacotroneo/laravel-saml2 with onelogin/php-saml ^4.3 ([#2812](https://github.com/exceedone/exment/pull/2812))
+    - Raises `config.platform.php` to 8.3.0 when it is lower ([#2829](https://github.com/exceedone/exment/pull/2829)). From 7.3.8 or earlier, run `composer config platform.php 8.3.0` before `composer update -W`, or update to 7.3.9 first.
+
 ## v7.3.8 (2026/12/10)
 - Update with `composer update` (or replace a zip site), then run `php artisan exment:update`. The database is not updated.
 - No new features: fixes for read-only columns in forms (since 7.3.5) and for the login lock. The 7.2 maintenance version v7.2.13 is released on the same day.
