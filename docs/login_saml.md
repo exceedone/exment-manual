@@ -20,8 +20,10 @@ Before you add a provider on the login setting screen, you need to run commands 
 v7.4 and later:
 
 ~~~
-composer require onelogin/php-saml
+composer require "onelogin/php-saml:^4.3"
 ~~~
+
+※The composer.json of Exment only lists it in `suggest`, so install it with this command (the zip of 7.4 has it).
 
 Up to v7.3:
 
