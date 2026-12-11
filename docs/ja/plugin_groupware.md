@@ -11,7 +11,63 @@
 - ライセンス：GPL-3.0（Exment と同じ）。ibisOffice は AGPL-3.0-only です（[ibisOffice のライセンス](/ja/plugin_groupware?id=ibisoffice-のライセンス)）。
 - プラグイン一覧での表示名：Exment Plugin Groupware。内部名は `ExmentGroupware`、URL は `/plugins/exment_groupware` です。
 
-<!-- 画面写真：Web メール（img/plugin_groupware/gw_mail.png）と、Office で開いたファイル（img/plugin_groupware/gw_office.png）。あとで足す -->
+## はじめての方へ
+システム管理者が入れて、使う機能をオンにすると、ユーザーはメニューから使えます。
+
+<svg class="flow" viewBox="0 0 760 200" role="img" aria-label="Groupware を使いはじめるまで">
+<title>機能の管理で入れる → メール・チャット・カレンダーをオン → 使える役割グループを選ぶ → Microsoft 365・Google の登録 → メールのアカウントを足す → Office でファイルを開く → チャットで話す → カレンダーをつなぐ</title>
+<defs><marker id="gw0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="head" d="M0 0L10 5L0 10z"/></marker></defs>
+<rect class="box group" x="6" y="14" width="748" height="66" rx="10"/>
+<text class="left" x="18" y="38">システム</text>
+<text class="left" x="18" y="56">管理者</text>
+<rect class="box main" x="160" y="22" width="125" height="50" rx="8"/>
+<text x="222" y="38" style="font-size:13px">機能の管理で</text>
+<text x="222" y="56" style="font-size:13px">入れる</text>
+<rect class="box" x="315" y="22" width="125" height="50" rx="8"/>
+<text x="378" y="38" style="font-size:13px">メール・チャット・</text>
+<text x="378" y="56" style="font-size:13px">カレンダーをオン</text>
+<path class="line" marker-end="url(#gw0)" d="M285 47H313"/>
+<rect class="box" x="470" y="22" width="125" height="50" rx="8"/>
+<text x="532" y="38" style="font-size:13px">使える</text>
+<text x="532" y="56" style="font-size:13px">役割グループを選ぶ</text>
+<path class="line" marker-end="url(#gw0)" d="M440 47H468"/>
+<rect class="box" x="625" y="22" width="125" height="50" rx="8"/>
+<text x="688" y="38" style="font-size:13px">Microsoft 365・</text>
+<text x="688" y="56" style="font-size:13px">Google の登録</text>
+<path class="line" marker-end="url(#gw0)" d="M595 47H623"/>
+<rect class="box group" x="6" y="92" width="748" height="66" rx="10"/>
+<text class="left" x="18" y="125">ユーザー</text>
+<rect class="box" x="160" y="100" width="125" height="50" rx="8"/>
+<text x="222" y="116" style="font-size:13px">メールの</text>
+<text x="222" y="134" style="font-size:13px">アカウントを足す</text>
+<rect class="box" x="315" y="100" width="125" height="50" rx="8"/>
+<text x="378" y="116" style="font-size:13px">Office で</text>
+<text x="378" y="134" style="font-size:13px">ファイルを開く</text>
+<path class="line" marker-end="url(#gw0)" d="M285 125H313"/>
+<rect class="box" x="470" y="100" width="125" height="50" rx="8"/>
+<text x="532" y="116" style="font-size:13px">チャットで</text>
+<text x="532" y="134" style="font-size:13px">話す</text>
+<path class="line" marker-end="url(#gw0)" d="M440 125H468"/>
+<rect class="box" x="625" y="100" width="125" height="50" rx="8"/>
+<text x="688" y="116" style="font-size:13px">カレンダーを</text>
+<text x="688" y="134" style="font-size:13px">つなぐ</text>
+<path class="line" marker-end="url(#gw0)" d="M595 125H623"/>
+<path class="line" marker-end="url(#gw0)" d="M688 72V86H222V98"/>
+<text class="sub" x="380" y="186">Microsoft 365・Google の登録は、そのサインインを使うときだけです</text>
+</svg>
+
+## やりたいことから探す
+| やりたいこと | 見るところ |
+| --- | --- |
+| 今のメールを、ブラウザーで読み書きする | [Web メール](/ja/plugin_groupware?id=Web-メール) |
+| Microsoft 365・Gmail のメールをつなぐ | [Microsoft 365・Google を使うとき](/ja/plugin_groupware?id=Microsoft-365・Google-を使うとき) |
+| Word・Excel・PowerPoint を、ダウンロードせずに開く・直す | [Office](/ja/plugin_groupware?id=Office) |
+| 社内の連絡をチャットでする・声で話す | [チャット](/ja/plugin_groupware?id=チャット) |
+| Exment の予定を、ほかのカレンダーで見る | [カレンダーの連携](/ja/plugin_groupware?id=カレンダーの連携) |
+| Google カレンダー・Microsoft 365 の予定を、Exment に読みこむ | [カレンダーの連携](/ja/plugin_groupware?id=カレンダーの連携) |
+| うまく動かない | [よくある問題](/ja/plugin_groupware?id=よくある問題) |
+
+<!-- 画面写真：Web メール（img/plugin_groupware/gw_mail.png）・Office で開いたファイル（gw_office.png）・チャット（gw_chat.png）・カレンダーの連携（gw_calendar.png）。あとで足す -->
 
 ## Web メール
 Exment はメールサーバーを持ちません。Outlook と同様に、社内で現在使用しているメールサーバーに **IMAP**（受信）と **SMTP**（送信）で接続します。メールはサーバーに残るため、Outlook やスマートフォンのメールアプリと併用できます。Exment にメールはコピーされません。
