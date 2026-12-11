@@ -13,6 +13,62 @@ This page is for the system administrators who install and set up Groupware, and
 
 <!-- Screenshots: web mail (img/plugin_groupware/gw_mail.png) and a file opened in Office (img/plugin_groupware/gw_office.png). To be added later -->
 
+## For first-time users
+When the system admin puts it in and turns on the features, users open them from the menu.
+
+<svg class="flow" viewBox="0 0 760 200" role="img" aria-label="Getting started with Groupware">
+<title>Put it in fromFeature Mgmt. → Turn on mail,chat, calendar → Choose therole groups → Register apps(M365, Google) → Add a mailaccount → Open filesin Office → Talk inchat → Linkcalendars</title>
+<defs><marker id="gw0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="head" d="M0 0L10 5L0 10z"/></marker></defs>
+<rect class="box group" x="6" y="14" width="748" height="66" rx="10"/>
+<text class="left" x="18" y="38">System</text>
+<text class="left" x="18" y="56">admin</text>
+<rect class="box main" x="160" y="22" width="125" height="50" rx="8"/>
+<text x="222" y="38" style="font-size:13px">Put it in from</text>
+<text x="222" y="56" style="font-size:13px">Feature Mgmt.</text>
+<rect class="box" x="315" y="22" width="125" height="50" rx="8"/>
+<text x="378" y="38" style="font-size:13px">Turn on mail,</text>
+<text x="378" y="56" style="font-size:13px">chat, calendar</text>
+<path class="line" marker-end="url(#gw0)" d="M285 47H313"/>
+<rect class="box" x="470" y="22" width="125" height="50" rx="8"/>
+<text x="532" y="38" style="font-size:13px">Choose the</text>
+<text x="532" y="56" style="font-size:13px">role groups</text>
+<path class="line" marker-end="url(#gw0)" d="M440 47H468"/>
+<rect class="box" x="625" y="22" width="125" height="50" rx="8"/>
+<text x="688" y="38" style="font-size:13px">Register apps</text>
+<text x="688" y="56" style="font-size:13px">(M365, Google)</text>
+<path class="line" marker-end="url(#gw0)" d="M595 47H623"/>
+<rect class="box group" x="6" y="92" width="748" height="66" rx="10"/>
+<text class="left" x="18" y="125">Users</text>
+<rect class="box" x="160" y="100" width="125" height="50" rx="8"/>
+<text x="222" y="116" style="font-size:13px">Add a mail</text>
+<text x="222" y="134" style="font-size:13px">account</text>
+<rect class="box" x="315" y="100" width="125" height="50" rx="8"/>
+<text x="378" y="116" style="font-size:13px">Open files</text>
+<text x="378" y="134" style="font-size:13px">in Office</text>
+<path class="line" marker-end="url(#gw0)" d="M285 125H313"/>
+<rect class="box" x="470" y="100" width="125" height="50" rx="8"/>
+<text x="532" y="116" style="font-size:13px">Talk in</text>
+<text x="532" y="134" style="font-size:13px">chat</text>
+<path class="line" marker-end="url(#gw0)" d="M440 125H468"/>
+<rect class="box" x="625" y="100" width="125" height="50" rx="8"/>
+<text x="688" y="116" style="font-size:13px">Link</text>
+<text x="688" y="134" style="font-size:13px">calendars</text>
+<path class="line" marker-end="url(#gw0)" d="M595 125H623"/>
+<path class="line" marker-end="url(#gw0)" d="M688 72V86H222V98"/>
+<text class="sub" x="380" y="186">Registering for Microsoft 365 or Google is needed only to sign in with them</text>
+</svg>
+
+## Find by what you want to do
+| What you want to do | Where to look |
+| --- | --- |
+| Read and write your current mail in the browser | [Web mail](/plugin_groupware?id=Web-mail) |
+| Connect Microsoft 365 or Gmail mail | [When you use Microsoft 365 or Google](/plugin_groupware?id=When-you-use-Microsoft-365-or-Google) |
+| Open and edit Word, Excel and PowerPoint without downloading | [Office](/plugin_groupware?id=Office) |
+| Talk in chat, or by voice | [Chat](/plugin_groupware?id=Chat) |
+| See Exment events in another calendar | [Calendar links](/plugin_groupware?id=Calendar-links) |
+| Read Google Calendar or Microsoft 365 events into Exment | [Calendar links](/plugin_groupware?id=Calendar-links) |
+| Something does not work | [Common problems](/plugin_groupware?id=Common-problems) |
+
 ## Web mail
 Exment does not have a mail server. Like Outlook, it connects to the mail server the company uses now with **IMAP** (receive) and **SMTP** (send). The mail stays on the server, so you can also use Outlook and the mail app of your phone. Mail is not copied into Exment.
 

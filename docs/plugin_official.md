@@ -3,15 +3,58 @@ The official plugins are free plugins of Exment, made, tested and supported by E
 A pack is a set of business tables, views and dashboards that comes with Exment itself. It is added when you turn it on in "Feature Management". Many official plugins are business apps that work on top of a pack.  
 This page is for system administrators who choose, install and update the official plugins and packs.
 
+## Choose by what you want to do
+| What you want to do | What to use |
+| --- | --- |
+| Run projects and issues (tickets) as a team | [Project Management](/plugin_pm) |
+| Take questions, requests and incidents at one desk | [Support Desk](/plugin_support_desk) |
+| Use mail, Office files, chat and calendars inside Exment | [Groupware](/plugin_groupware) |
+| Get Exment notices on LINE, and approve from LINE | [LINE integration](/line) (Exment itself) |
+| Keep sales deals, quotes and invoices together | The sales pack, with [Sales](/plugin_crm) and [Documents](/plugin_sales) |
+| Run requests and approvals | The request pack, with [Requests](/plugin_requests) |
+| Bring in data from kintone, Misoca, freee or Backlog | [Data sync](/sync), and the "Sync and integration" table below |
+
 ## How to choose
 Choose by the work you want to do. For a business app plugin, add its pack first (this is written in "Getting started" of the plugin).
 
-```
-Decide the work you want to do
-  → Add the pack ("Use" in "Feature Management": tables, views, dashboard)
-  → Install the business app plugin (the work screens on top of the pack)
-  → To connect to an outside service, install a sync or integration plugin
-```
+<svg class="flow" viewBox="0 0 760 278" role="img" aria-label="The order to put in official plugins and packs">
+<title>Decide thework to do → Choose in thetables below → Put in the pack(Feature Management) → Put in thebusiness app plugin → Put the usersin role groups → Put in the sync orintegration plugin → Run itand check</title>
+<defs><marker id="of1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="head" d="M0 0L10 5L0 10z"/></marker></defs>
+<rect class="box group" x="6" y="14" width="748" height="66" rx="10"/>
+<text class="left" x="18" y="47">Decide</text>
+<rect class="box main" x="160" y="22" width="280" height="50" rx="8"/>
+<text x="300" y="38" style="font-size:13px">Decide the</text>
+<text x="300" y="56" style="font-size:13px">work to do</text>
+<rect class="box" x="470" y="22" width="280" height="50" rx="8"/>
+<text x="610" y="38" style="font-size:13px">Choose in the</text>
+<text x="610" y="56" style="font-size:13px">tables below</text>
+<path class="line" marker-end="url(#of1)" d="M440 47H468"/>
+<rect class="box group" x="6" y="92" width="748" height="66" rx="10"/>
+<text class="left" x="18" y="125">System admin</text>
+<rect class="box" x="160" y="100" width="177" height="50" rx="8"/>
+<text x="248" y="116" style="font-size:13px">Put in the pack</text>
+<text x="248" y="134" style="font-size:13px">(Feature Management)</text>
+<rect class="box" x="367" y="100" width="177" height="50" rx="8"/>
+<text x="455" y="116" style="font-size:13px">Put in the</text>
+<text x="455" y="134" style="font-size:13px">business app plugin</text>
+<path class="line" marker-end="url(#of1)" d="M337 125H365"/>
+<rect class="box" x="573" y="100" width="177" height="50" rx="8"/>
+<text x="662" y="116" style="font-size:13px">Put the users</text>
+<text x="662" y="134" style="font-size:13px">in role groups</text>
+<path class="line" marker-end="url(#of1)" d="M543 125H571"/>
+<rect class="box group" x="6" y="170" width="748" height="66" rx="10"/>
+<text class="left" x="18" y="203">To connect</text>
+<rect class="box" x="160" y="178" width="280" height="50" rx="8"/>
+<text x="300" y="194" style="font-size:13px">Put in the sync or</text>
+<text x="300" y="212" style="font-size:13px">integration plugin</text>
+<rect class="box" x="470" y="178" width="280" height="50" rx="8"/>
+<text x="610" y="194" style="font-size:13px">Run it</text>
+<text x="610" y="212" style="font-size:13px">and check</text>
+<path class="line" marker-end="url(#of1)" d="M440 203H468"/>
+<path class="line" marker-end="url(#of1)" d="M610 72V86H248V98"/>
+<path class="line" marker-end="url(#of1)" d="M662 150V164H300V176"/>
+<text class="sub" x="380" y="264">Plugins that need no pack (Project Management, Support Desk, Groupware) skip the pack</text>
+</svg>
 
 ## Business apps
 | Plugin | What it does | Pack it uses | Version | Price |
@@ -47,6 +90,7 @@ For how to add, update and undo a pack, see [Packs](/pack).
 | freee (ExmentFreee) | Both | Exchanges contacts and items with freee Accounting, sends invoices as sales deals, and imports the payment status | [freee](/plugin_freee) |
 | Backlog import (ExmentPMBacklog of Project Management) | Backlog → Exment | Brings issues, comments, attachments, wiki and shared files into Project Management | [Backlog import](/plugin_pm_backlog) |
 | Monitoring alerts and asset sync (Support Desk) | Monitoring → Exment | Alerts of Zabbix, Mackerel and others as tickets, and hosts as IT assets | [Support Desk](/plugin_support_desk) |
+| LINE integration (Exment itself) | Both | Sends Exment notices to LINE. Approve with the buttons on the LINE card | [LINE integration](/line) |
 | Users and organizations (Exment itself) | Outside → Exment | With LDAP, Active Directory, OAuth (Microsoft 365 / Entra ID, Google) or SAML, makes or updates the user at login (there is no sync of organizations, and no sync at set times) | [SSO login settings](/login_sso) |
 
 ## Look and tools
