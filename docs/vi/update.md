@@ -27,7 +27,8 @@ Tùy theo phiên bản hiện tại và phiên bản muốn nâng lên.
 
 | Phiên bản hiện tại | Việc cần làm |
 |---|---|
-| **v7.x** (lên bản v7 mới hơn) | "[Cập nhật thông thường](/vi/update?id=Cập-nhật-thông-thường)" ở dưới. <span class="red bold">Nhưng từ v7.2.x lên v7.3.0 trở lên: xem [Cập nhật lên v7.3](/vi/update/v7_3_0)</span> (chỉ `composer update` thì vẫn ở v7.2). <span class="red bold">Từ v7.3.x lên v8.0.0 trở lên: xem [Cập nhật lên v8.0](/vi/update/v8_0_0)</span> (v8.0 cần PHP 8.3 trở lên và Laravel 13: chỉ `composer update` thì vẫn ở v7.3) |
+| **v7.x** (lên bản v7 mới hơn) | "[Cập nhật thông thường](/vi/update?id=Cập-nhật-thông-thường)" ở dưới. <span class="red bold">Nhưng từ v7.2.x lên v7.3.0 trở lên: xem [Cập nhật lên v7.3](/vi/update/v7_3_0)</span> (chỉ `composer update` thì vẫn ở v7.2) |
+| <span class="red bold">**Từ v7.3.x lên v8.0.0 trở lên**</span> | <span class="red bold">3 bước trong [Cập nhật lên v8.0](/vi/update/v8_0_0)</span> (v8.0 cần PHP 8.3 trở lên và Laravel 13: chỉ `composer update` thì vẫn ở v7.3. v7.4 đã đổi tên thành v8.0) |
 | **v6.x trở xuống** | Trước tiên làm theo "[Nâng từ phiên bản cũ](/vi/update?id=Nâng-từ-phiên-bản-cũ)" ở dưới |
 
 - Khi nâng từ v7.0.x lên v7.1.0 trở lên, <span class="red bold">thiết kế màn hình sẽ chuyển thành "Modern".</span> Để quay lại giao diện cũ, hãy chọn "Classic" ở [Screen design](/vi/system_setting?id=screen-design-thiết-kế-màn-hình) trong thiết lập hệ thống.

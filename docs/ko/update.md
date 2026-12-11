@@ -27,7 +27,8 @@ Exment를 새 버전으로 하는 절차입니다.
 
 | 지금의 버전 | 할 일 |
 |---|---|
-| **v7.x**(v7 안에서 새롭게 한다) | 아래의 "[일반 업데이트](/ko/update?id=일반-업데이트)"로 올라갑니다. <span class="red bold">단, v7.2.x에서 v7.3.0 이상은 "[v7.3으로 업데이트](/ko/update/v7_3_0)"</span>(`composer update`만으로는 v7.2 그대로입니다). <span class="red bold">v7.3.x에서 v8.0.0 이상은 "[v8.0로 업데이트](/ko/update/v8_0_0)"</span>를 보십시오(PHP 8.3 이상·Laravel 13이 되므로 `composer update`만으로는 v7.3 그대로입니다) |
+| **v7.x**(v7 안에서 새롭게 한다) | 아래의 "[일반 업데이트](/ko/update?id=일반-업데이트)"로 올라갑니다. <span class="red bold">단, v7.2.x에서 v7.3.0 이상은 "[v7.3으로 업데이트](/ko/update/v7_3_0)"</span>(`composer update`만으로는 v7.2 그대로입니다) |
+| <span class="red bold">**v7.3.x → v8.0.0 이상**</span> | <span class="red bold">"[v8.0로 업데이트](/ko/update/v8_0_0)"의 3단계</span>로 올리십시오(PHP 8.3 이상·Laravel 13이 되므로 `composer update`만으로는 v7.3 그대로입니다. v7.4는 v8.0가 되었습니다) |
 | **v6.x 이하** | 먼저 아래의 "[오래된 버전에서 올릴 때](/ko/update?id=오래된-버전에서-올릴-때)"의 절차가 필요합니다 |
 
 - v7.0.x에서 v7.1.0 이상으로 올리면 <span class="red bold">화면 디자인이 "모던"으로 바뀝니다.</span> 이전의 겉모습으로 되돌리려면 [시스템 설정](/ko/system_setting)의 "화면 디자인"에서 "클래식"을 고르십시오.

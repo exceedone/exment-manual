@@ -27,7 +27,8 @@
 
 | 现在的版本 | 要做的事 |
 |---|---|
-| **v7.x**（在 v7 之内升级） | 用下面的“[普通的更新](/zh/update?id=普通的更新)”升级。<span class="red bold">但从 v7.2.x 升到 v7.3.0 以上，请参阅“[更新到 v7.3](/zh/update/v7_3_0)”</span>（仅靠 `composer update` 会停留在 v7.2）。<span class="red bold">从 v7.3.x 升到 v8.0.0 以上，请参阅“[更新到 v8.0](/zh/update/v8_0_0)”</span>（v8.0 需要 PHP 8.3 以上和 Laravel 13，仅靠 `composer update` 会停留在 v7.3） |
+| **v7.x**（在 v7 之内升级） | 用下面的“[普通的更新](/zh/update?id=普通的更新)”升级。<span class="red bold">但从 v7.2.x 升到 v7.3.0 以上，请参阅“[更新到 v7.3](/zh/update/v7_3_0)”</span>（仅靠 `composer update` 会停留在 v7.2） |
+| <span class="red bold">**从 v7.3.x 升到 v8.0.0 以上**</span> | <span class="red bold">按“[更新到 v8.0](/zh/update/v8_0_0)”的 3 个步骤</span>升级（v8.0 需要 PHP 8.3 以上和 Laravel 13，仅靠 `composer update` 会停留在 v7.3。v7.4 已改名为 v8.0） |
 | **v6.x 以下** | 需要先进行下面的“[从旧版本升级时](/zh/update?id=从旧版本升级时)”的步骤 |
 
 - 从 v7.0.x 升级到 v7.1.0 以上时，<span class="red bold">页面设计会变为“现代”。</span>要恢复以前的外观，请在“系统设置”的[页面设计](/zh/system_setting)中选择“经典”。
