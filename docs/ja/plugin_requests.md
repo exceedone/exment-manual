@@ -15,10 +15,36 @@
 - 経費の今月・先月の合計を、申請者は自分の分、承認者は全体で見たいところ。
 
 ## 仕事の流れ
-```
-申請者：ホームの［新しい申請］→ 申請の画面で入れて申請する → ホームで状態（申請中・差し戻し・承認済み）を見る
-承認者：ホームの承認の受け箱 →［開く］→ データの画面のワークフローのボタンで承認する／差し戻す
-```
+<svg class="flow" viewBox="0 0 760 174" role="img" aria-label="仕事の流れ">
+<title>ホームの［新しい申請］ → 入れて申請する → ホームで状態を見る → ホームの承認の受け箱 → ［開く］ → 承認する／差し戻す</title>
+<defs><marker id="wf2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="head" d="M0 0L10 5L0 10z"/></marker></defs>
+<rect class="box group" x="6" y="14" width="748" height="66" rx="10"/>
+<text class="left" x="18" y="47">申請者</text>
+<rect class="box main" x="160" y="22" width="150" height="50" rx="8"/>
+<text x="235" y="38" style="font-size:13px">ホームの</text>
+<text x="235" y="56" style="font-size:13px">［新しい申請］</text>
+<rect class="box" x="340" y="22" width="150" height="50" rx="8"/>
+<text x="415" y="38" style="font-size:13px">入れて</text>
+<text x="415" y="56" style="font-size:13px">申請する</text>
+<path class="line" marker-end="url(#wf2)" d="M310 47H338"/>
+<rect class="box" x="520" y="22" width="150" height="50" rx="8"/>
+<text x="595" y="38" style="font-size:13px">ホームで</text>
+<text x="595" y="56" style="font-size:13px">状態を見る</text>
+<path class="line" marker-end="url(#wf2)" d="M490 47H518"/>
+<rect class="box group" x="6" y="92" width="748" height="66" rx="10"/>
+<text class="left" x="18" y="125">承認者</text>
+<rect class="box" x="160" y="100" width="150" height="50" rx="8"/>
+<text x="235" y="116" style="font-size:13px">ホームの</text>
+<text x="235" y="134" style="font-size:13px">承認の受け箱</text>
+<rect class="box" x="340" y="100" width="150" height="50" rx="8"/>
+<text x="415" y="125">［開く］</text>
+<path class="line" marker-end="url(#wf2)" d="M310 125H338"/>
+<rect class="box" x="520" y="100" width="150" height="50" rx="8"/>
+<text x="595" y="116" style="font-size:13px">承認する／</text>
+<text x="595" y="134" style="font-size:13px">差し戻す</text>
+<path class="line" marker-end="url(#wf2)" d="M490 125H518"/>
+<path class="line" marker-end="url(#wf2)" d="M595 72V86H235V98"/>
+</svg>
 
 ## 動作要件
 - Exment 7.3.0 以上（PHP 8.2 以上）

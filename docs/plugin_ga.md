@@ -18,10 +18,25 @@ Every table shows only the rows the person can see.
 - Companies where the general affairs people want to check, every morning on one screen, the deadlines of contracts, filings, inspections and asset maintenance.
 
 ## Flow of the work
-```
-Every morning: open the general affairs home → deal with the late and near items from the top
-  → update contracts on the screens of the contract management pack, inspections and filings on the general affairs pack, maintenance on the asset management pack
-```
+<svg class="flow" viewBox="0 0 760 122" role="img" aria-label="Flow of the work">
+<title>Open the generalaffairs home → Deal with lateand near items → Update contracts,inspections, filings</title>
+<defs><marker id="wf4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="head" d="M0 0L10 5L0 10z"/></marker></defs>
+<rect class="box group" x="6" y="14" width="748" height="66" rx="10"/>
+<text class="left" x="18" y="38">General affairs</text>
+<text class="left" x="18" y="56">(every morning)</text>
+<rect class="box main" x="160" y="22" width="150" height="50" rx="8"/>
+<text x="235" y="38" style="font-size:13px">Open the general</text>
+<text x="235" y="56" style="font-size:13px">affairs home</text>
+<rect class="box" x="340" y="22" width="150" height="50" rx="8"/>
+<text x="415" y="38" style="font-size:13px">Deal with late</text>
+<text x="415" y="56" style="font-size:13px">and near items</text>
+<path class="line" marker-end="url(#wf4)" d="M310 47H338"/>
+<rect class="box" x="520" y="22" width="150" height="50" rx="8"/>
+<text x="595" y="38" style="font-size:13px">Update contracts,</text>
+<text x="595" y="56" style="font-size:13px">inspections, filings</text>
+<path class="line" marker-end="url(#wf4)" d="M490 47H518"/>
+<text class="sub" x="380" y="108">Updates are made on the screens of the contract, general affairs and asset packs</text>
+</svg>
 
 ## Requirements
 - Exment 7.3.0 or later (PHP 8.2 or later)
