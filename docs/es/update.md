@@ -27,7 +27,8 @@ Depende de la versión actual y de la versión a la que quiere subir.
 
 | Versión actual | Qué hacer |
 |---|---|
-| **v7.x** (pasar a una más nueva dentro de v7) | Se sube con la «[Actualización normal](/es/update?id=Actualización-normal)» de más abajo. <span class="red bold">Pero de v7.2.x a v7.3.0 o superior: consulte [Actualización a v7.3](/es/update/v7_3_0)</span> (solo con `composer update` se queda en v7.2). <span class="red bold">De v7.3.x a v8.0.0 o superior: consulte [Actualización a v8.0](/es/update/v8_0_0)</span> (v8.0 necesita PHP 8.3 o posterior y Laravel 13: solo con `composer update` se queda en v7.3) |
+| **v7.x** (pasar a una más nueva dentro de v7) | Se sube con la «[Actualización normal](/es/update?id=Actualización-normal)» de más abajo. <span class="red bold">Pero de v7.2.x a v7.3.0 o superior: consulte [Actualización a v7.3](/es/update/v7_3_0)</span> (solo con `composer update` se queda en v7.2) |
+| <span class="red bold">**De v7.3.x a v8.0.0 o superior**</span> | <span class="red bold">Los 3 pasos de [Actualización a v8.0](/es/update/v8_0_0)</span> (v8.0 necesita PHP 8.3 o posterior y Laravel 13: solo con `composer update` se queda en v7.3. v7.4 pasó a llamarse v8.0) |
 | **v6.x o inferior** | Antes hacen falta los pasos de «[Al subir desde una versión antigua](/es/update?id=Al-subir-desde-una-versión-antigua)», más abajo |
 
 - Al subir de v7.0.x a v7.1.0 o superior, <span class="red bold">el diseño de pantalla cambia a «Moderno».</span> Para volver al aspecto anterior, elija «Clásico» en el Diseño de pantalla de la [Configuración del sistema](/es/system_setting).
