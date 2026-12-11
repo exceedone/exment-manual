@@ -27,7 +27,7 @@ Exment を新しいバージョンにアップデートする手順を説明し�
 
 | 現在のバージョン | 手順 |
 |---|---|
-| **v7.x**（v7 の中でアップデートする） | 下記の「[ふつうのアップデート](/ja/update?id=ふつうのアップデート)」でアップデートできます。<span class="red bold">ただし、v7.2.x から v7.3.0 以上にする場合は「[v7.3 へのアップデート](/ja/update/v7_3_0)」</span>をご覧ください（`composer update` だけでは v7.2 のままです） |
+| **v7.x**（v7 の中でアップデートする） | 下記の「[ふつうのアップデート](/ja/update?id=ふつうのアップデート)」でアップデートできます。<span class="red bold">ただし、v7.2.x から v7.3.0 以上にする場合は「[v7.3 へのアップデート](/ja/update/v7_3_0)」</span>をご覧ください（`composer update` だけでは v7.2 のままです）。<span class="red bold">v7.3.x から v7.4.0 以上にする場合は「[v7.4 へのアップデート](/ja/update/v7_4_0)」</span>をご覧ください（PHP 8.3 以上・Laravel 13 になるため、`composer update` だけでは v7.3 のままです） |
 | **v6.x 以下** | 先に、下記の「[古い版から上げるとき](/ja/update?id=古い版から上げるとき)」の手順が必要です |
 
 - v7.0.x から v7.1.0 以上にアップデートすると、<span class="red bold">画面のデザインが「モダン」に変わります。</span>以前の表示に戻す場合は、「システム設定」の[画面のデザイン](/ja/system_setting?id=画面のデザイン)で「クラシック」を選択してください。
@@ -131,6 +131,7 @@ php artisan exment:update
 | v5.0.x 以下 → v6.0.0 以上 | [v6.0 へのアップデート](/ja/update/v6_0_php8) |
 | <span class="red bold">v6.x 以下 → v7.0.0 以上</span> | <span class="red bold">[v7.0 へのアップデート](/ja/update/v7_0_0)</span>（Laravel のバージョンと、管理画面のライブラリの名前空間が変わります） |
 | <span class="red bold">v7.2.x 以下 → v7.3.0 以上</span> | <span class="red bold">[v7.3 へのアップデート](/ja/update/v7_3_0)</span>（管理画面のライブラリが 2.x になります。`composer update` だけでは v7.2 のままです） |
+| <span class="red bold">v7.3.x 以下 → v7.4.0 以上</span> | <span class="red bold">[v7.4 へのアップデート](/ja/update/v7_4_0)</span>（PHP 8.3 以上・Laravel 13 になります。`composer update` だけでは v7.3 のままです） |
 
 - 各バージョンのサポート期間は、[サポートの期間](/ja/support_policy)をご覧ください。
 
