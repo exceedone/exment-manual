@@ -52,6 +52,16 @@ Besides the packs, Exment itself has pages that count and show the tables of the
 <path class="line" marker-end="url(#wf5)" d="M688 72V86H235V98"/>
 </svg>
 
+## Find by what you want to do
+| What you want to do | Where to look |
+| --- | --- |
+| Add a pack | [Add](/pack?id=Add) |
+| Stop using it | [Turn it off](/pack?id=Turn-it-off) |
+| Update the pack after an Exment update | [Update](/pack?id=Update) |
+| Undo a pack update | [Undo](/pack?id=Undo) |
+| Choose a business app that runs on it | [Official plugins and packs](/plugin_official) |
+| Something does not work | [FAQ](/pack?id=FAQ) |
+
 ## Add
 1. Open "Admin Setting" → "Feature Management".
 2. Set the row of the pack you want to "Use", and save.

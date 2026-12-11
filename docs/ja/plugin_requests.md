@@ -46,6 +46,16 @@
 <path class="line" marker-end="url(#wf2)" d="M595 72V86H235V98"/>
 </svg>
 
+## やりたいことから探す
+| やりたいこと | 見るところ |
+| --- | --- |
+| はじめて入れる | [入れ方](/ja/plugin_requests?id=入れ方) |
+| 申請する・自分の申請の状態を見る | [ホーム](/ja/plugin_requests?id=ホーム) |
+| 承認する・差し戻す | [承認の受け箱](/ja/plugin_requests?id=承認の受け箱) |
+| 申請の種類（稟議・経費など）を知る | [申請・承認パック](/ja/pack_request) |
+| 新しい版にする・元に戻す | [更新と元に戻す](/ja/plugin_requests?id=更新と元に戻す) |
+| うまく動かない | [よくある質問](/ja/plugin_requests?id=よくある質問) |
+
 ## 動作要件
 - Exment 7.3.0 以上（PHP 8.2 以上）
 - [申請・承認パック](/ja/pack_request)（機能の管理の「申請・承認」）

@@ -46,6 +46,15 @@ This page is for system administrators who install and set up the documents scre
 <text class="sub" x="380" y="108">The issued document is kept as an attachment of the data</text>
 </svg>
 
+## Find by what you want to do
+| What you want to do | Where to look |
+| --- | --- |
+| Put it in for the first time | [Install and first settings](/plugin_sales?id=Install-and-first-settings) |
+| Make a quote | [Make a quote](/plugin_sales?id=Make-a-quote) |
+| Make an invoice | [Make an invoice](/plugin_sales?id=Make-an-invoice) |
+| Update, or undo | [Update and undo](/plugin_sales?id=Update-and-undo) |
+| Something does not work | [FAQ](/plugin_sales?id=FAQ) |
+
 ## Requirements
 - Exment 7.3.1 or later (the document tables of the sales pack, and [Document layouts](/document_layout))
 

@@ -52,6 +52,16 @@ This page is for system administrators who install and set up the sales app, and
 <path class="line" marker-end="url(#wf0)" d="M688 72V86H235V98"/>
 </svg>
 
+## Find by what you want to do
+| What you want to do | Where to look |
+| --- | --- |
+| Put it in for the first time | [Install](/plugin_crm?id=Install), [First settings](/plugin_crm?id=First-settings) |
+| See target, actual and forecast | [See the numbers on the home](/plugin_crm?id=See-the-numbers-on-the-home) |
+| Move a deal to the next stage | [Change the stage on the pipeline](/plugin_crm?id=Change-the-stage-on-the-pipeline) |
+| Record activities, make quotes | [Add activities and quotes on the deal page](/plugin_crm?id=Add-activities-and-quotes-on-the-deal-page) |
+| Update, or undo | [Update and undo](/plugin_crm?id=Update-and-undo) |
+| Something does not work | [FAQ](/plugin_crm?id=FAQ) |
+
 ## Requirements
 - Exment 7.3.0 or later (PHP 8.2 or later)
 - [Sales pack](/feature_sales) ("Sales (CRM / SFA)" in Feature Management)

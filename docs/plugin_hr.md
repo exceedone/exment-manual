@@ -50,6 +50,16 @@ An official plugin that turns the tables of the HR pack (staff list, joining and
 <path class="line" marker-end="url(#wf3)" d="M415 150V164H235V176"/>
 </svg>
 
+## Find by what you want to do
+| What you want to do | Where to look |
+| --- | --- |
+| Put it in for the first time | [Install](/plugin_hr?id=Install) |
+| Know who sees which fields | [Who sees what](/plugin_hr?id=Who-sees-what) |
+| See numbers, joinings, leavings, procedures | [HR home](/plugin_hr?id=HR-home) |
+| Set the managers | [The manager column](/plugin_hr?id=The-manager-column) |
+| Update, or undo | [Update and undo](/plugin_hr?id=Update-and-undo) |
+| Something does not work | [FAQ](/plugin_hr?id=FAQ) |
+
 ## Requirements
 - Exment 7.3.0 or later (PHP 8.2 or later)
 - [HR pack](/pack_hr) ("HR" in Feature Management)
