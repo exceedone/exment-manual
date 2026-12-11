@@ -11,8 +11,6 @@ This page is for the system administrators who install and set up Groupware, and
 - License: GPL-3.0 (the same as Exment). ibisOffice is AGPL-3.0-only ([The license of ibisOffice](/plugin_groupware)).
 - Name in the plugin list: Exment Plugin Groupware. The internal name is `ExmentGroupware` and the URL is `/plugins/exment_groupware`.
 
-<!-- Screenshots: web mail (img/plugin_groupware/gw_mail.png) and a file opened in Office (img/plugin_groupware/gw_office.png). To be added later -->
-
 ## For first-time users
 When the system admin puts it in and turns on the features, users open them from the menu.
 
@@ -96,12 +94,16 @@ A system administrator registers an app once and enters its information in the p
 2. Click "Add an account" and choose the service.
 3. For Xserver, KAGOYA and others, enter the password. For Microsoft 365 and Google, click "Sign in" and log in on their screen.
 
+![The inbox of web mail](img/plugin_groupware/gw_mail.png)
+
 ### Security
 - Passwords and tokens are stored encrypted with the application key (`APP_KEY`).
 - HTML mail is shown in a frame where scripts do not run, after the dangerous parts are removed on the server. Outside images are not loaded until you click "Show images".
 - Only mail ports of addresses on the internet can be used. To connect to a mail server in the company network, the administrator turns on "Allow mail servers on the internal network" in the settings.
 
 ## Office
+![A Word file opened in Office (ibisOffice)](img/plugin_groupware/gw_office.png)
+
 ### Files in File sharing
 When you show a Word, Excel or PowerPoint file in [File sharing](/file_server), the "Open in Office" button is shown.
 
@@ -129,6 +131,8 @@ When you open Office for the first time, ibisOffice offers to download about 100
 
 ## Chat
 Talk in group rooms and in rooms for two people. It is not used at first. Turn on **Chat** in "Admin Setting" > "Feature Management", and it opens from "Chat" in the menu.
+
+![A group room in chat](img/plugin_groupware/gw_chat.png)
 
 ### Companies it fits
 - Those who want to do in-house contact inside Exment, more easily than by mail. Those who do not want to put their data in an outside chat service.
@@ -165,6 +169,8 @@ You can see your calendar in other calendar software (export), and read other ca
 1. In the calendar, [Links] > [Make an address] makes the export URL (`https://(site)/gw-calendar/ics/(token).ics`). Register it in your calendar software.
 2. To read another calendar, use [Add a calendar] and enter the name, the ICS URL and how to show it to other people (up to 10 per person).
 3. To read Google or Microsoft calendars, a system administrator registers an app with Google or Microsoft, and enters the client ID and the secret in the plugin settings (such as "Calendar: read Google Calendar"). Users sign in with [Connect Google] or [Connect Microsoft].
+
+![The [Links] screen of the calendar](img/plugin_groupware/gw_calendar.png)
 
 ### Interval and running by hand
 - Other calendars are read every 15 minutes, a little apart from each other (by the plugin's batch `php artisan exment:batch --name=ExmentGroupware --param1=calendar`, and after the calendar screen is opened). To read at once, press [Read now].
