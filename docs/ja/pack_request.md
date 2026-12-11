@@ -20,12 +20,37 @@
 - 承認の記録と、添付した領収書・請求書を、あとから探せるように残したいところ。
 
 ## 仕事の流れ
-```
-申請者：申請を作る（稟議・経費精算と明細・出張・支払い・休暇）→ 申請する（申請中）
-承認者：知らせを受ける → 内容を見て承認する／差し戻す
-  → 差し戻されたら申請者が直して、もう一度申請する
-経理・総務：承認済みの経費精算・支払い申請を見て処理する
-```
+<svg class="flow" viewBox="0 0 760 278" role="img" aria-label="仕事の流れ">
+<title>申請を作る（稟議・経費など） → 申請する → 知らせを受ける → 承認する／差し戻す → 承認済みを見る → 処理する</title>
+<defs><marker id="wf10" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="head" d="M0 0L10 5L0 10z"/></marker></defs>
+<rect class="box group" x="6" y="14" width="748" height="66" rx="10"/>
+<text class="left" x="18" y="47">申請者</text>
+<rect class="box main" x="160" y="22" width="150" height="50" rx="8"/>
+<text x="235" y="38" style="font-size:13px">申請を作る</text>
+<text x="235" y="56" style="font-size:13px">（稟議・経費など）</text>
+<rect class="box" x="340" y="22" width="150" height="50" rx="8"/>
+<text x="415" y="47">申請する</text>
+<path class="line" marker-end="url(#wf10)" d="M310 47H338"/>
+<rect class="box group" x="6" y="92" width="748" height="66" rx="10"/>
+<text class="left" x="18" y="125">承認者</text>
+<rect class="box" x="160" y="100" width="150" height="50" rx="8"/>
+<text x="235" y="116" style="font-size:13px">知らせを</text>
+<text x="235" y="134" style="font-size:13px">受ける</text>
+<rect class="box" x="340" y="100" width="150" height="50" rx="8"/>
+<text x="415" y="116" style="font-size:13px">承認する／</text>
+<text x="415" y="134" style="font-size:13px">差し戻す</text>
+<path class="line" marker-end="url(#wf10)" d="M310 125H338"/>
+<rect class="box group" x="6" y="170" width="748" height="66" rx="10"/>
+<text class="left" x="18" y="203">経理・総務</text>
+<rect class="box" x="160" y="178" width="150" height="50" rx="8"/>
+<text x="235" y="203">承認済みを見る</text>
+<rect class="box" x="340" y="178" width="150" height="50" rx="8"/>
+<text x="415" y="203">処理する</text>
+<path class="line" marker-end="url(#wf10)" d="M310 203H338"/>
+<path class="line" marker-end="url(#wf10)" d="M415 72V86H235V98"/>
+<path class="line" marker-end="url(#wf10)" d="M415 150V164H235V176"/>
+<text class="sub" x="380" y="264">差し戻されたら、申請者が直して、もう一度申請します</text>
+</svg>
 
 ## 最初の設定
 1. 申請する人を役割グループ「申請者」に、承認する人を「承認者」に入れます。

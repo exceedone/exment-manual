@@ -20,13 +20,37 @@
 - Salesforce などの専用のサービスほどの費用をかけず、自社の Exment で営業を回したいところ。
 
 ## 仕事の流れ
-```
-問い合わせ → 案件を作る（段階：問い合わせ）
-  → 提案・見積（見積は案件のページから作る）→ 段階を「見積」へ
-  → 受注（受注日と金額を確かめる）／失注（失注の理由を選ぶ）
-  → 契約を作る → 活動とフォローを足していく
-マネージャー：ホームで予実・見込み・期限をすぎたフォローを見る
-```
+<svg class="flow" viewBox="0 0 760 174" role="img" aria-label="仕事の流れ">
+<title>問い合わせから案件を作る → 提案・見積（案件から作る） → 受注／失注（理由を選ぶ） → 契約を作り、活動とフォローを足す → ホームで予実・見込みを見る → 期限をすぎたフォローを見る</title>
+<defs><marker id="wf0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="head" d="M0 0L10 5L0 10z"/></marker></defs>
+<rect class="box group" x="6" y="14" width="748" height="66" rx="10"/>
+<text class="left" x="18" y="47">営業</text>
+<rect class="box main" x="160" y="22" width="125" height="50" rx="8"/>
+<text x="222" y="38" style="font-size:13px">問い合わせから</text>
+<text x="222" y="56" style="font-size:13px">案件を作る</text>
+<rect class="box" x="315" y="22" width="125" height="50" rx="8"/>
+<text x="378" y="38" style="font-size:13px">提案・見積</text>
+<text x="378" y="56" style="font-size:13px">（案件から作る）</text>
+<path class="line" marker-end="url(#wf0)" d="M285 47H313"/>
+<rect class="box" x="470" y="22" width="125" height="50" rx="8"/>
+<text x="532" y="38" style="font-size:13px">受注／失注</text>
+<text x="532" y="56" style="font-size:13px">（理由を選ぶ）</text>
+<path class="line" marker-end="url(#wf0)" d="M440 47H468"/>
+<rect class="box" x="625" y="22" width="125" height="50" rx="8"/>
+<text x="688" y="38" style="font-size:13px">契約を作り、活動</text>
+<text x="688" y="56" style="font-size:13px">とフォローを足す</text>
+<path class="line" marker-end="url(#wf0)" d="M595 47H623"/>
+<rect class="box group" x="6" y="92" width="748" height="66" rx="10"/>
+<text class="left" x="18" y="125">マネージャー</text>
+<rect class="box" x="160" y="100" width="150" height="50" rx="8"/>
+<text x="235" y="116" style="font-size:13px">ホームで予実・</text>
+<text x="235" y="134" style="font-size:13px">見込みを見る</text>
+<rect class="box" x="340" y="100" width="150" height="50" rx="8"/>
+<text x="415" y="116" style="font-size:13px">期限をすぎた</text>
+<text x="415" y="134" style="font-size:13px">フォローを見る</text>
+<path class="line" marker-end="url(#wf0)" d="M310 125H338"/>
+<path class="line" marker-end="url(#wf0)" d="M688 72V86H235V98"/>
+</svg>
 
 ## 動作要件
 - Exment 7.3.0 以上（PHP 8.2 以上）
