@@ -46,6 +46,16 @@ An official plugin that shows, in one app, the status of your requests, the appr
 <path class="line" marker-end="url(#wf2)" d="M595 72V86H235V98"/>
 </svg>
 
+## Find by what you want to do
+| What you want to do | Where to look |
+| --- | --- |
+| Put it in for the first time | [Install](/plugin_requests?id=Install) |
+| Submit a request, see its status | [Home](/plugin_requests?id=Home) |
+| Approve or send back | [Approval inbox](/plugin_requests?id=Approval-inbox) |
+| Know the request types (ringi, expenses…) | [Request and approval pack](/pack_request) |
+| Update, or undo | [Update and undo](/plugin_requests?id=Update-and-undo) |
+| Something does not work | [FAQ](/plugin_requests?id=FAQ) |
+
 ## Requirements
 - Exment 7.3.0 or later (PHP 8.2 or later)
 - [Requests and approvals pack](/pack_request) ("Requests and approvals" in Feature Management)

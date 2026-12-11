@@ -38,6 +38,16 @@ Every table shows only the rows the person can see.
 <text class="sub" x="380" y="108">Updates are made on the screens of the contract, general affairs and asset packs</text>
 </svg>
 
+## Find by what you want to do
+| What you want to do | Where to look |
+| --- | --- |
+| Put it in for the first time | [Install and first settings](/plugin_ga?id=Install-and-first-settings) |
+| Deal with items near or past their date | [How to use](/plugin_ga?id=How-to-use) |
+| Manage contracts | [Contract management pack](/pack_contract) |
+| Manage inspections, filings, bookings | [General affairs pack](/pack_general) |
+| Update, or undo | [Update and undo](/plugin_ga?id=Update-and-undo) |
+| Something does not work | [FAQ](/plugin_ga?id=FAQ) |
+
 ## Requirements
 - Exment 7.3.0 or later (PHP 8.2 or later)
 - Contracts and documents are tables of the [contract management pack](/pack_contract), inspection schedules of the [general affairs pack](/pack_general) (both Exment 7.4), and asset maintenance of the [asset management pack](/pack_asset). On Exment 7.3, only the tables that are there (such as asset maintenance) are shown.
