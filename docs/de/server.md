@@ -97,6 +97,8 @@ Als Datenbank für Exment brauchen Sie eine der folgenden.
 - MariaDB 10.11 oder höher
 - SQL Server 13.0.0 oder höher (die automatische Sicherung und Wiederherstellung wird derzeit nicht unterstützt)
 
+Bei MySQL und MariaDB muss `local_infile` auf dem Server ON sein (`local_infile=1` unter `[mysqld]` in my.cnf oder `SET GLOBAL local_infile=1;`). Die Wiederherstellung lädt die Daten der benutzerdefinierten Tabellen mit `LOAD DATA LOCAL INFILE`; bei MySQL 8 ist es standardmäßig OFF, und dann bricht die Wiederherstellung ab, bevor sie die Datenbank ändert. Die Client-Seite (PDO-Option `PDO::MYSQL_ATTR_LOCAL_INFILE`) schaltet Exment selbst ein. Siehe [MySQL](/de/install_mysql) und [Sicherung](/de/backup).
+
 ### Aufbau der Datenbankumgebung
 - Wenn Sie noch keinen Datenbankserver haben, bereiten Sie ihn zuerst vor.  
 Die Schritte stehen auf den folgenden Seiten.  

@@ -97,6 +97,8 @@ La base de datos de Exment tiene que ser una de estas.
 - MariaDB 10.11 o superior
 - SQL Server 13.0.0 o superior (por ahora no admite la copia de seguridad ni la restauración automáticas)
 
+En MySQL y MariaDB, `local_infile` debe estar en ON en el servidor (`local_infile=1` en `[mysqld]` de my.cnf, o `SET GLOBAL local_infile=1;`). La restauración carga los datos de las tablas personalizadas con `LOAD DATA LOCAL INFILE`; en MySQL 8 está en OFF de forma predeterminada, y entonces la restauración se detiene antes de cambiar la base de datos. Exment activa por sí mismo el lado del cliente (la opción de PDO `PDO::MYSQL_ATTR_LOCAL_INFILE`). Consulte [MySQL](/es/install_mysql) y [Copia de seguridad](/es/backup).
+
 ### Preparación del entorno de la base de datos
 - Si todavía no tiene un servidor de base de datos, prepárelo antes.  
 Para ver los pasos, consulte estas páginas.  
