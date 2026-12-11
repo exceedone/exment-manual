@@ -28,6 +28,34 @@ A plugin that imports the contacts, items, estimates, invoices and delivery slip
 - Exment 7.3.1 or later (data sync and the document tables of the sales pack). "Data sync" and "Sales (CRM / SFA)" are on in Feature Management.
 
 ## Settings
+<svg class="flow" viewBox="0 0 760 174" role="img" aria-label="The flow when you set it up the first time">
+<title>Register an app(callback URL) → Make the Misocaconnection → Allow it with[Connect] → Make theimport mappings → Customers → items→ documents</title>
+<defs><marker id="mic1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="head" d="M0 0L10 5L0 10z"/></marker></defs>
+<rect class="box group" x="6" y="14" width="748" height="66" rx="10"/>
+<text class="left" x="18" y="47">Misoca</text>
+<rect class="box main" x="160" y="22" width="128" height="50" rx="8"/>
+<text x="224" y="38" style="font-size:13px">Register an app</text>
+<text x="224" y="56" style="font-size:13px">(callback URL)</text>
+<rect class="box group" x="6" y="92" width="748" height="66" rx="10"/>
+<text class="left" x="18" y="125">Exment</text>
+<rect class="box" x="160" y="100" width="125" height="50" rx="8"/>
+<text x="222" y="116" style="font-size:13px">Make the Misoca</text>
+<text x="222" y="134" style="font-size:13px">connection</text>
+<rect class="box" x="315" y="100" width="125" height="50" rx="8"/>
+<text x="378" y="116" style="font-size:13px">Allow it with</text>
+<text x="378" y="134" style="font-size:13px">[Connect]</text>
+<path class="line" marker-end="url(#mic1)" d="M285 125H313"/>
+<rect class="box" x="470" y="100" width="125" height="50" rx="8"/>
+<text x="532" y="116" style="font-size:13px">Make the</text>
+<text x="532" y="134" style="font-size:13px">import mappings</text>
+<path class="line" marker-end="url(#mic1)" d="M440 125H468"/>
+<rect class="box" x="625" y="100" width="125" height="50" rx="8"/>
+<text x="688" y="116" style="font-size:13px">Customers → items</text>
+<text x="688" y="134" style="font-size:13px">→ documents</text>
+<path class="line" marker-end="url(#mic1)" d="M595 125H623"/>
+<path class="line" marker-end="url(#mic1)" d="M224 72V86H222V98"/>
+</svg>
+
 1. Register an app on the Misoca screen (Applications). The callback URL is the "Callback URL" shown on the connection screen of data sync (for example `https://(site)/sync/oauth/callback/misoca`).
 2. In "Data sync", make a connection to "Misoca", and enter the application ID and the secret.
 3. Press [Connect] on the connection screen, and allow it on the Misoca screen. For import only, use read only (`read`); to also send, use `read write`.
