@@ -10,6 +10,7 @@ This page is for system administrators who choose, install and update the offici
 | Take questions, requests and incidents at one desk | [Support Desk](/plugin_support_desk) |
 | Use mail, Office files, chat and calendars inside Exment | [Groupware](/plugin_groupware) |
 | Get Exment notices on LINE, and approve from LINE | [LINE integration](/line) (Exment itself) |
+| Send messages to customers on LINE (broadcasts, step messages) | [SNS tool](/plugin_sns) |
 | Keep sales deals, quotes and invoices together | The sales pack, with [Sales](/plugin_crm) and [Documents](/plugin_sales) |
 | Run requests and approvals | The request pack, with [Requests](/plugin_requests) |
 | Bring in data from kintone, Misoca, freee or Backlog | [Data sync](/sync), and the "Sync and integration" table below |
@@ -62,6 +63,7 @@ Choose by the work you want to do. For a business app plugin, add its pack first
 | [Project Management](/plugin_pm) (ExmentPM) | Projects and issues (tickets), boards, Gantt charts, wiki, files, import from Backlog | None (it makes its own tables) | 1.12 | Free |
 | [Support Desk](/plugin_support_desk) (ExmentSupportDesk) | A desk for IT support and inquiries. Requests by mail, progress shared without login, a customer portal, SLA, knowledge, an intake for monitoring alerts | None (it makes its own tables) | 1.3 | Free |
 | [Groupware](/plugin_groupware) (ExmentGroupware) | Web mail, opening and editing Office files in the browser, chat (calls), calendar links (ICS, Google, Microsoft 365) | None | 0.6 | Free |
+| [SNS tool](/plugin_sns) (ExmentSns) | Messages to customers through your SNS accounts (LINE Official Account today; Meta, X and Google coming soon): friends, tags, templates, a message to one friend, broadcasts narrowed by tags, step messages, opt-out, logs, a dashboard | None (it makes its own tables) | 0.2 (Exment 7.3.3 or later) | Free |
 | [Sales](/plugin_crm) (ExmentCRM) | Home, pipeline, deal details, today's visits and follow-ups, budget and actual | Sales pack | 0.1 | Free |
 | [Documents](/plugin_sales) (ExmentSales) | Make quotes, order confirmations, delivery notes, invoices and receipts: enter on the left and see the A4 page on the right | Sales pack | 0.1 | Free |
 | [Assets](/plugin_assets) | The numbers of assets, lending and returning, stocktakes (QR), maintenance dates | Asset pack | Being prepared for release | Free |

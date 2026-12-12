@@ -194,4 +194,4 @@ ibisOffice 是 ibis 株式会社的软件，采用 AGPL-3.0-only 和商业许可
 - [README（GitHub）](https://github.com/exceedone/exment-plugins/blob/main/groupware/README.md)
 
 ## 下一页
-[发行说明](/release_note)
+[SNS 工具](/zh/plugin_sns)

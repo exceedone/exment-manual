@@ -194,4 +194,4 @@ ibisOffice ist Software der ibis inc. und doppelt lizenziert: AGPL-3.0-only und 
 - [README (GitHub)](https://github.com/exceedone/exment-plugins/blob/main/groupware/README.md)
 
 ## Nächste Seite
-[Versionshinweise](/release_note)
+[SNS-Werkzeug](/de/plugin_sns)
