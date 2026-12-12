@@ -25,6 +25,7 @@
   * [Access by country](/country_filter)
   * [Scheduled jobs](/scheduled_jobs)
   * [Log Management](/log_management)
+  * [Storage usage](/storage_usage)
   * [Maintenance mode](/maintenance)
   * [Site design (Appearance and themes)](/site_theme)
   * [(For advanced users) Redundancy](/redundant)
