@@ -194,4 +194,4 @@ ibisOffice는 주식회사 ibis의 소프트웨어이며, AGPL-3.0-only와 상�
 - [README(GitHub)](https://github.com/exceedone/exment-plugins/blob/main/groupware/README.md)
 
 ## 다음 페이지
-[릴리스 노트](/release_note)
+[SNS 도구](/ko/plugin_sns)

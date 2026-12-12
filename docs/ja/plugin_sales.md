@@ -23,12 +23,37 @@
 - インボイス制度に合う請求書（登録番号・税率ごとの消費税）を、顧客・案件のデータと一緒に残したいところ。
 
 ## 仕事の流れ
-```
-見積を作る（顧客・明細を入れる、右の A4 で確かめる）→ 保存（番号が決まる）
-  → 受注したら注文請書・納品書
-  → 「保存して請求書も作る」で請求書（お支払期限は顧客のきまりから）
-  → PDF を確かめる → データの画面の「帳票」のボタンで発行して添付に残す
-```
+<svg class="flow" viewBox="0 0 760 122" role="img" aria-label="仕事の流れ">
+<title>見積を作る（A4 で確かめる） → 受注したら注文請書・納品書 → 「保存して請求書も作る」 → PDF を確かめて発行する</title>
+<defs><marker id="wf1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="head" d="M0 0L10 5L0 10z"/></marker></defs>
+<rect class="box group" x="6" y="14" width="748" height="66" rx="10"/>
+<text class="left" x="18" y="47">営業・事務</text>
+<rect class="box main" x="160" y="22" width="125" height="50" rx="8"/>
+<text x="222" y="38" style="font-size:13px">見積を作る</text>
+<text x="222" y="56" style="font-size:13px">（A4 で確かめる）</text>
+<rect class="box" x="315" y="22" width="125" height="50" rx="8"/>
+<text x="378" y="38" style="font-size:13px">受注したら</text>
+<text x="378" y="56" style="font-size:13px">注文請書・納品書</text>
+<path class="line" marker-end="url(#wf1)" d="M285 47H313"/>
+<rect class="box" x="470" y="22" width="125" height="50" rx="8"/>
+<text x="532" y="38" style="font-size:13px">「保存して請求書</text>
+<text x="532" y="56" style="font-size:13px">も作る」</text>
+<path class="line" marker-end="url(#wf1)" d="M440 47H468"/>
+<rect class="box" x="625" y="22" width="125" height="50" rx="8"/>
+<text x="688" y="38" style="font-size:13px">PDF を確かめて</text>
+<text x="688" y="56" style="font-size:13px">発行する</text>
+<path class="line" marker-end="url(#wf1)" d="M595 47H623"/>
+<text class="sub" x="380" y="108">発行した帳票は、データの添付に残ります</text>
+</svg>
+
+## やりたいことから探す
+| やりたいこと | 見るところ |
+| --- | --- |
+| はじめて入れる | [入れ方と最初の設定](/ja/plugin_sales?id=入れ方と最初の設定) |
+| 見積を作る | [見積を作る](/ja/plugin_sales?id=見積を作る) |
+| 請求書を作る | [請求書を作る](/ja/plugin_sales?id=請求書を作る) |
+| 新しい版にする・元に戻す | [更新と元に戻す](/ja/plugin_sales?id=更新と元に戻す) |
+| うまく動かない | [よくある質問](/ja/plugin_sales?id=よくある質問) |
 
 ## 動作要件
 - Exment 7.3.1 以上（営業パックの帳票のテーブルと、[帳票のレイアウト](/ja/document_layout)）

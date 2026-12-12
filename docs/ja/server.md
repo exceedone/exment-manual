@@ -83,6 +83,8 @@ Exment のデータベースには、次のどれかが必要です。
 - MariaDB 10.11以上
 - SQL Server 13.0.0以上（画面からの自動のバックアップ・リストアには対応していません。[SQL Server のバックアップ・リストア](/ja/backup_sqlserver)の手順で行います）
 
+MySQL・MariaDB では、サーバーで `local_infile` を ON にしてください（my.cnf の `[mysqld]` に `local_infile=1`、または `SET GLOBAL local_infile=1;`）。リストアは、カスタムテーブルのデータを `LOAD DATA LOCAL INFILE` で入れます。MySQL 8 では初期値が OFF で、そのままだとリストアはデータベースを変える前に止まります。クライアント側（PDO のオプション `PDO::MYSQL_ATTR_LOCAL_INFILE`）は Exment が自分で ON にします。[MySQL](/ja/install_mysql)・[バックアップ](/ja/backup)もご覧ください。
+
 ### データベース環境構築
 データベースサーバーをまだ用意していないときは、先に用意してください（すでにあるときは、いりません）。手順は、次のページをご覧ください。
 

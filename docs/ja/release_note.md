@@ -11,15 +11,11 @@
 
 ## v7.3.9 (2026/12/10)
 - `composer update`（zip で入れたサイトは差しかえ）のあと、`php artisan exment:update` を実行してください。データベースの更新はありません。
-- 新しい機能は増えません。7.3.8 の上に不具合の修正と、7.4 へ上げる準備（`php artisan exment:prepare-74`）の直しを足した版です。
+- 新しい機能は増えません。7.3.8 の上に不具合の修正を足した版です。
 - <span class="red bold">【重要】データをごみ箱に削除して元に戻すとき、データを保存し直さなくなりました。値はそのまま残ります（これまでは、20 けたの整数が丸められたり、空の値が 0 になったりすることがありました）。</span>
 - **不具合の修正**
     - ごみ箱への削除と元に戻すで、データの値が変わらないようにしました。データを保存し直しません（[#2831](https://github.com/exceedone/exment/pull/2831)）
     - `EXMENT_MAIL_SETTING_ENV_FORCE=true` のとき、システム設定を保存すると、保存してあるメールサーバーの値が空になっていました（[#2842](https://github.com/exceedone/exment/pull/2842)）。この設定がオンのあいだメールは送れていましたが、あとでオフにするとメールサーバーの設定が残っていませんでした。
-- **7.4 へ上げる準備（`php artisan exment:prepare-74`）**
-    - はじめにデータベースの版を確かめます（[#2800](https://github.com/exceedone/exment/pull/2800)）
-    - SAML のパッケージ aacotroneo/laravel-saml2 を onelogin/php-saml ^4.3 に置きかえます（[#2812](https://github.com/exceedone/exment/pull/2812)）
-    - `config.platform.php` が 8.3.0 より低いときは 8.3.0 に上げます（[#2829](https://github.com/exceedone/exment/pull/2829)）。7.3.8 以前から 7.4 へ上げるときは、`composer update -W` の前に `composer config platform.php 8.3.0` を実行するか、先に 7.3.9 に上げてください。
 
 ## v7.3.8 (2026/12/10)
 - `composer update`（zip で入れたサイトは差しかえ）のあと、`php artisan exment:update` を実行してください。データベースの更新はありません。
@@ -62,7 +58,6 @@
     - SAML のサインアウト：IdP からの答え（LogoutResponse）を POST（HTTP-POST バインディング）でも受けます（今までは 405 のエラーでした）。受けた答えは、発行者・あて先・状態・署名と、こちらが送った要求への答えであることを確かめます。確かめられないときも、このサイトのセッションは終わり、ログインの画面に「IdP でのサインアウトを確かめられませんでした」と出します（[#2693](https://github.com/exceedone/exment/pull/2693)）
 - **改善**
     - スケジュール処理：することのない処理は、起動しません（メンテナンスの確認、ログの封印、データ同期、することがないと答えるバッチのプラグイン）。小さいサーバーで、5 分ごとの CPU の負担が減ります。今までどおりにするときは、.env に `EXMENT_SCHEDULE_SKIP_IDLE=false` と書きます（[#2700](https://github.com/exceedone/exment/pull/2700)）
-    - 7.4 への準備：`php artisan exment:prepare-74` が、`exceedone/exment-admin-core` も `^3.0` にします。今までは、`composer update -W` が版のぶつかりで止まっていました（[#2697](https://github.com/exceedone/exment/pull/2697)）
 - **不具合の修正**
     - バックアップ：時間やメモリーの上限などで止まった・失敗したバックアップの作業用のフォルダーが残り、ディスクを使い続けていました。残ったフォルダーを消します（[#2694](https://github.com/exceedone/exment/pull/2694)）
     - テンプレートの取り込み：ほかのテーブルのフォームやビューを、取り込んだテーブルが取ってしまうことがありました。取り込むフォームとビューは、新しく作ります（[#2704](https://github.com/exceedone/exment/pull/2704)）
@@ -110,7 +105,6 @@
     - パフォーマンスの調整のページで、`LOG_LEVEL` が `debug`・`info` のままになっていないかと、PHP-FPM の子の数が CPU の数にくらべて多すぎないかも確かめます（[#2638](https://github.com/exceedone/exment/pull/2638)）
 - **改善（そのほか）**
     - バックアップの画面で、最後のバックアップが最後まで書けたかを出します。書けていないときは、そのバックアップを使わないよう知らせます（7.3.2 より前のバックアップは「確かめていません」）（[#2504](https://github.com/exceedone/exment/pull/2504)）
-    - 7.4 への準備：`php artisan exment:prepare-74` で、composer.json を 7.4 向けに直す準備ができます。7.4 は PHP 8.3 以上が必要です。`--write` を付けないときは、何も変えずに変わるところだけを出します（[#2574](https://github.com/exceedone/exment/pull/2574)）
     - Meilisearch のかんたん導入：Windows Server で NSSM がいらなくなりました（Windows のタスクスケジューラーで動かします）。`php artisan exment:meili-setup` は、データベースが起きるのを待ちます（`--wait-db`）（[#2611](https://github.com/exceedone/exment/pull/2611)、[#2613](https://github.com/exceedone/exment/pull/2613)）
 - **不具合の修正**
     - インサイト：期間のボタン（「直近 30 日」など）を押すと、グラフが空になっていました。自分の API キーの画面も同じでした（[#2635](https://github.com/exceedone/exment/pull/2635)）

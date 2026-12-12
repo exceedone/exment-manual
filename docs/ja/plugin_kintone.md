@@ -30,6 +30,34 @@ Exment から kintone へは、何も書きません。
 - サーバーから kintone のサブドメインへ https でつながること。
 
 ## 設定
+<svg class="flow" viewBox="0 0 760 174" role="img" aria-label="はじめて設定するときの流れ">
+<title>API トークンを用意する → プラグインを入れデータ同期をオン → kintone の接続を作る → アプリからテーブルを作る → テスト実行 →今すぐ同期</title>
+<defs><marker id="kic1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="head" d="M0 0L10 5L0 10z"/></marker></defs>
+<rect class="box group" x="6" y="14" width="748" height="66" rx="10"/>
+<text class="left" x="18" y="47">kintone</text>
+<rect class="box main" x="160" y="22" width="128" height="50" rx="8"/>
+<text x="224" y="38" style="font-size:13px">API トークンを</text>
+<text x="224" y="56" style="font-size:13px">用意する</text>
+<rect class="box group" x="6" y="92" width="748" height="66" rx="10"/>
+<text class="left" x="18" y="125">Exment</text>
+<rect class="box" x="160" y="100" width="125" height="50" rx="8"/>
+<text x="222" y="116" style="font-size:13px">プラグインを入れ</text>
+<text x="222" y="134" style="font-size:13px">データ同期をオン</text>
+<rect class="box" x="315" y="100" width="125" height="50" rx="8"/>
+<text x="378" y="116" style="font-size:13px">kintone の</text>
+<text x="378" y="134" style="font-size:13px">接続を作る</text>
+<path class="line" marker-end="url(#kic1)" d="M285 125H313"/>
+<rect class="box" x="470" y="100" width="125" height="50" rx="8"/>
+<text x="532" y="116" style="font-size:13px">アプリから</text>
+<text x="532" y="134" style="font-size:13px">テーブルを作る</text>
+<path class="line" marker-end="url(#kic1)" d="M440 125H468"/>
+<rect class="box" x="625" y="100" width="125" height="50" rx="8"/>
+<text x="688" y="116" style="font-size:13px">テスト実行 →</text>
+<text x="688" y="134" style="font-size:13px">今すぐ同期</text>
+<path class="line" marker-end="url(#kic1)" d="M595 125H623"/>
+<path class="line" marker-end="url(#kic1)" d="M224 72V86H222V98"/>
+</svg>
+
 1. プラグインを入れ、「管理者設定」→「機能の管理」で「データ同期」をオンにします。
 2. 「データ同期」→「kintone」で接続を作ります。サブドメイン・アプリの ID と、API トークン（アプリごと、カンマで区切る）か、ユーザーのログイン名とパスワードを入れて、［接続テスト］を押します。
 3. このプラグインの画面（`/plugins/exment_kintone`）でアプリからテーブルを作るか、「データ同期」で今あるテーブルにマッピングを足します。プラグインで作ったマッピングは、自動の同期がオフです。

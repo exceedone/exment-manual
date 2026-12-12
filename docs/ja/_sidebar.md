@@ -135,6 +135,7 @@
         * [Backlog の取りこみ](/ja/plugin_pm_backlog)
       * [サポートデスク](/ja/plugin_support_desk)
       * [Groupware](/ja/plugin_groupware)
+      * [SNS ツール](/ja/plugin_sns)
       * [営業（CRM）](/ja/plugin_crm)
       * [帳票（Sales）](/ja/plugin_sales)
       * [資産の管理](/ja/plugin_assets)

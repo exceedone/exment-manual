@@ -11,15 +11,11 @@
 
 ## v7.3.9 (2026/12/10)
 - Update with `composer update` (or replace a zip site), then run `php artisan exment:update`. The database is not updated.
-- No new features: fixes on top of v7.3.8, and a smoother way up to 7.4 (`php artisan exment:prepare-74`).
+- No new features: fixes on top of v7.3.8.
 - <span class="red bold">Important: deleting a record to the trash and restoring it no longer saves the record again, so its values stay exactly as they were (before, a 20-digit integer could be rounded and an empty value could become 0).</span>
 - **Fixes**
     - Trash and restore keep the values of a record; the record is not saved again ([#2831](https://github.com/exceedone/exment/pull/2831))
     - With `EXMENT_MAIL_SETTING_ENV_FORCE=true`, saving the system settings no longer empties the saved mail server values ([#2842](https://github.com/exceedone/exment/pull/2842)). Mail kept working while the setting was on, but turning it off later left no mail server.
-- **Getting ready for 7.4 (`php artisan exment:prepare-74`)**
-    - Checks the database version first ([#2800](https://github.com/exceedone/exment/pull/2800))
-    - Replaces the SAML package aacotroneo/laravel-saml2 with onelogin/php-saml ^4.3 ([#2812](https://github.com/exceedone/exment/pull/2812))
-    - Raises `config.platform.php` to 8.3.0 when it is lower ([#2829](https://github.com/exceedone/exment/pull/2829)). From 7.3.8 or earlier, run `composer config platform.php 8.3.0` before `composer update -W`, or update to 7.3.9 first.
 
 ## v7.3.8 (2026/12/10)
 - Update with `composer update` (or replace a zip site), then run `php artisan exment:update`. The database is not updated.
@@ -62,7 +58,6 @@
     - SAML sign-out: the answer of the IdP (LogoutResponse) is also accepted by POST (the HTTP-POST binding; it was a 405 error). The answer is checked: the issuer, the destination, the status, the signature, and that it answers the request this site sent. When it cannot be confirmed, the session of this site still ends, and the login page says that the sign-out at the IdP could not be confirmed ([#2693](https://github.com/exceedone/exment/pull/2693)).
 - **Improvements**
     - Scheduled jobs: a job with nothing to do is not started (the maintenance check, the seal of the logs, the data sync, and batch plugins that say they have nothing to do). On a small server, the load on the CPU every five minutes is lower. To keep the old behavior, write `EXMENT_SCHEDULE_SKIP_IDLE=false` in .env ([#2700](https://github.com/exceedone/exment/pull/2700)).
-    - Preparing for 7.4: `php artisan exment:prepare-74` also sets `exceedone/exment-admin-core` to `^3.0`. Before, `composer update -W` stopped with a version conflict ([#2697](https://github.com/exceedone/exment/pull/2697)).
 - **Fixes**
     - Backup: the working folder of a backup that was stopped or failed (by a time limit, the memory limit and so on) stayed and kept using the disk. Such folders are removed ([#2694](https://github.com/exceedone/exment/pull/2694)).
     - Template import: an imported table could take over a form or a view of another table. The forms and views of the import are now made new ([#2704](https://github.com/exceedone/exment/pull/2704)).
@@ -110,7 +105,6 @@
     - The Performance tuning page also checks that `LOG_LEVEL` is not left at `debug` or `info`, and that the number of PHP-FPM children is not too large for the CPUs ([#2638](https://github.com/exceedone/exment/pull/2638)).
 - **Improvements (others)**
     - The backup page shows whether the last backup was written to the end; if not, it tells you not to use that backup (backups before 7.3.2 show "not checked") ([#2504](https://github.com/exceedone/exment/pull/2504)).
-    - Preparing for 7.4: `php artisan exment:prepare-74` prepares composer.json for 7.4. 7.4 needs PHP 8.3 or later. Without `--write`, it changes nothing and shows what would change ([#2574](https://github.com/exceedone/exment/pull/2574)).
     - Easy setup of Meilisearch: NSSM is no longer needed on Windows Server (it runs with the Windows Task Scheduler). `php artisan exment:meili-setup` waits for the database (`--wait-db`) ([#2611](https://github.com/exceedone/exment/pull/2611), [#2613](https://github.com/exceedone/exment/pull/2613)).
 - **Fixes**
     - Insights: pressing a period button ("last 30 days" and so on) left the charts empty; the same on the page of your own API keys ([#2635](https://github.com/exceedone/exment/pull/2635)).

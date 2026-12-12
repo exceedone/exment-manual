@@ -40,6 +40,18 @@ Set up in this order. Only step 5 is done by each user who receives notification
 | 6 | [Create LINE Flex templates](/line?id=line-flex-templates) (when you send cards) | Administrator |
 | 7 | [Set up notifications](/line?id=setting-up-line-notifications) | Administrator |
 
+## Find by what you want to do
+| What you want to do | Where to look |
+| --- | --- |
+| Set it up for the first time | [Setup flow](/line?id=Setup-flow) |
+| Link your own LINE (users) | [Linking a LINE account](/line?id=Linking-a-LINE-account) |
+| Notify on LINE when data is made | [Example 1: Notify when data is created or updated](/line?id=Example-1:-Notify-when-data-is-created-or-updated) |
+| Remind on LINE the day before a deadline | [Example 3: Remind the day before a deadline](/line?id=Example-3:-Remind-the-day-before-a-deadline) |
+| Send notices as cards | [LINE Flex templates](/line?id=LINE-Flex-templates) |
+| Approve with a button in LINE | [Executing workflow actions from LINE](/line?id=Executing-workflow-actions-from-LINE) |
+| Check the messages sent | [LINE send log](/line?id=LINE-send-log) |
+| Messages do not arrive, or it does not work | [Troubleshooting](/line?id=Troubleshooting) |
+
 ## Requirements
 - A LINE Official Account with the Messaging API (the way a program sends and receives LINE messages) enabled is required. Messages from Exment are sent from this account.
 - The LINE platform must be able to access the Exment Webhook URL. Publish Exment at an "https://" URL that can be accessed from the internet and has a valid SSL certificate.

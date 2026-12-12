@@ -15,14 +15,52 @@ This page is for system administrators who add, update and undo packs. For the b
 Besides the packs, Exment itself has pages that count and show the tables of the packs ("Sales outlook", "Asset outlook", "HR outlook", "Expense outlook", "General affairs outlook", "Contract deadlines and totals"). Turn these on in Feature Management too.
 
 ## Flow of the work
-```
-System administrator: set the pack to "Use" in Feature Management and save
-  → only what is missing is added (tables, views, dashboards, menus, notices, role groups)
-  → put the users in the role group of the pack (e.g. "Sales")
-  → if needed, install the business app (official plugin) that works on it
-When Exment is updated: if "Update the pack" is shown in Feature Management, check what it adds and press it
-  → if it does not fit well, "Undo the last update"
-```
+<svg class="flow" viewBox="0 0 760 174" role="img" aria-label="Flow of the work">
+<title>Set it to &quot;Use&quot;(Feature Mgmt.) → Only what ismissing is added → Put the usersin the role group → Install the app(if needed) → &quot;Update the pack&quot;is shown → Check what it adds,then press it → If it does not fit,undo it</title>
+<defs><marker id="wf5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="head" d="M0 0L10 5L0 10z"/></marker></defs>
+<rect class="box group" x="6" y="14" width="748" height="66" rx="10"/>
+<text class="left" x="18" y="47">First time</text>
+<rect class="box main" x="160" y="22" width="125" height="50" rx="8"/>
+<text x="222" y="38" style="font-size:13px">Set it to &quot;Use&quot;</text>
+<text x="222" y="56" style="font-size:13px">(Feature Mgmt.)</text>
+<rect class="box" x="315" y="22" width="125" height="50" rx="8"/>
+<text x="378" y="38" style="font-size:13px">Only what is</text>
+<text x="378" y="56" style="font-size:13px">missing is added</text>
+<path class="line" marker-end="url(#wf5)" d="M285 47H313"/>
+<rect class="box" x="470" y="22" width="125" height="50" rx="8"/>
+<text x="532" y="38" style="font-size:13px">Put the users</text>
+<text x="532" y="56" style="font-size:13px">in the role group</text>
+<path class="line" marker-end="url(#wf5)" d="M440 47H468"/>
+<rect class="box" x="625" y="22" width="125" height="50" rx="8"/>
+<text x="688" y="38" style="font-size:13px">Install the app</text>
+<text x="688" y="56" style="font-size:13px">(if needed)</text>
+<path class="line" marker-end="url(#wf5)" d="M595 47H623"/>
+<rect class="box group" x="6" y="92" width="748" height="66" rx="10"/>
+<text class="left" x="18" y="116">After an</text>
+<text class="left" x="18" y="134">Exment update</text>
+<rect class="box" x="160" y="100" width="150" height="50" rx="8"/>
+<text x="235" y="116" style="font-size:13px">&quot;Update the pack&quot;</text>
+<text x="235" y="134" style="font-size:13px">is shown</text>
+<rect class="box" x="340" y="100" width="150" height="50" rx="8"/>
+<text x="415" y="116" style="font-size:13px">Check what it adds,</text>
+<text x="415" y="134" style="font-size:13px">then press it</text>
+<path class="line" marker-end="url(#wf5)" d="M310 125H338"/>
+<rect class="box" x="520" y="100" width="150" height="50" rx="8"/>
+<text x="595" y="116" style="font-size:13px">If it does not fit,</text>
+<text x="595" y="134" style="font-size:13px">undo it</text>
+<path class="line" marker-end="url(#wf5)" d="M490 125H518"/>
+<path class="line" marker-end="url(#wf5)" d="M688 72V86H235V98"/>
+</svg>
+
+## Find by what you want to do
+| What you want to do | Where to look |
+| --- | --- |
+| Add a pack | [Add](/pack?id=Add) |
+| Stop using it | [Turn it off](/pack?id=Turn-it-off) |
+| Update the pack after an Exment update | [Update](/pack?id=Update) |
+| Undo a pack update | [Undo](/pack?id=Undo) |
+| Choose a business app that runs on it | [Official plugins and packs](/plugin_official) |
+| Something does not work | [FAQ](/pack?id=FAQ) |
 
 ## Add
 1. Open "Admin Setting" → "Feature Management".

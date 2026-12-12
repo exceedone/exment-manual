@@ -18,8 +18,10 @@ Trước khi thêm nhà cung cấp ở màn hình cài đặt đăng nhập, c�
 1. Chạy lệnh sau trong thư mục gốc của Exment.
 
 ~~~
-composer require aacotroneo/laravel-saml2
+composer require -W onelogin/php-saml:^4.6 robrichards/xmlseclibs:^4.0.2
 ~~~
+
+> ※Lệnh này dành cho Exment v7.3.10 và v7.2.14 trở lên. Các phiên bản trước dùng `aacotroneo/laravel-saml2`. Trang dùng SAML ở phiên bản trước hãy chuyển sang onelogin/php-saml 4.6 theo các bước trong [Cập nhật](/vi/update).
 
 2. Tạo ứng dụng dùng cho Exment ở từng nhà cung cấp SAML.  
 ※ callback URL như sau.  
