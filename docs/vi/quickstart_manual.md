@@ -32,7 +32,10 @@ Khi máy chủ đã sẵn sàng, hãy thiết lập ứng dụng Exment.
 ~~~
 composer create-project "laravel/laravel=12.*" (tên dự án)
 cd (tên dự án)
+composer config audit.ignore PKSA-2q83-1815-s24b
 ~~~
+
+- Lệnh `composer config audit.ignore PKSA-2q83-1815-s24b` cần khi dùng Composer 2.9 trở lên. Bước kiểm tra bảo mật các gói phụ thuộc của Composer 2.9 trở lên chặn thư viện PDF cũ mà Exment dùng (tecnickcom/tcpdf 6) vì cảnh báo `PKSA-2q83-1815-s24b`, nên lệnh `composer require exceedone/exment` ở sau dừng với lỗi. Cảnh báo này liên quan đến việc tải tệp từ Internet vào PDF; Exment không dùng chức năng đó. Lệnh này chỉ bỏ qua đúng cảnh báo này. Khi Exment chuyển sang thư viện PDF mới thì không cần nữa.
 
 
 ### Sửa .env

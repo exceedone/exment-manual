@@ -203,7 +203,10 @@ App Service に Exment のファイルを置きます。ここでは、手元の
 ~~~
 composer create-project "laravel/laravel=12.*" exment
 cd exment
+composer config audit.ignore PKSA-2q83-1815-s24b
 ~~~
+
+- `composer config audit.ignore PKSA-2q83-1815-s24b` は、Composer 2.9 以上で要ります。Composer 2.9 以上は、依存パッケージのセキュリティの確かめ（`PKSA-2q83-1815-s24b`）で、Exment が使う古い PDF のライブラリー（tecnickcom/tcpdf 6）を入れず、あとの `composer require exceedone/exment` がエラーで止まります。これは PDF にインターネット上のファイルを読みこむ機能の問題で、Exment はこの機能を使いません。このコマンドは、この 1 件だけを確かめから外します。Exment が新しい PDF のライブラリーに移ったら要らなくなります。
 
 続けて、`.env` を開いて次の値を変えます。それ以外の値（言語・タイムゾーンなど）は、[手動インストール](/ja/quickstart_manual)の「.env変更」と同じです。**`.env` の変更は、次の `composer require` の前に行ってください。**
 
