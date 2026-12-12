@@ -32,7 +32,10 @@ When the server is ready, set up the Exment app.
 ~~~
 composer create-project "laravel/laravel=12.*" (Project name)
 cd (Project name)
+composer config audit.ignore PKSA-2q83-1815-s24b
 ~~~
+
+- `composer config audit.ignore PKSA-2q83-1815-s24b` is needed with Composer 2.9 or later. The security check of dependencies in Composer 2.9 or later blocks the old PDF library that Exment uses (tecnickcom/tcpdf 6) because of the advisory `PKSA-2q83-1815-s24b`, and the later `composer require exceedone/exment` stops with an error. The advisory is about loading files from the internet into a PDF; Exment does not use that feature. This command skips only this one advisory. It is no longer needed once Exment moves to the new PDF library.
 
 
 ### .env change
