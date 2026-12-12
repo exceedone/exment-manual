@@ -29,6 +29,34 @@ Backlog のプロジェクトの課題・コメント・添付ファイル・Wik
 - サーバーから Backlog のスペースへ https でつながること
 
 ## 設定
+<svg class="flow" viewBox="0 0 760 174" role="img" aria-label="はじめて設定するときの流れ">
+<title>API キーを用意する → プラグインを入れる → つながりを追加する → 状態・ユーザーを割り付ける → 今すぐ同期 →自動に</title>
+<defs><marker id="pmc1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="head" d="M0 0L10 5L0 10z"/></marker></defs>
+<rect class="box group" x="6" y="14" width="748" height="66" rx="10"/>
+<text class="left" x="18" y="47">Backlog</text>
+<rect class="box main" x="160" y="22" width="128" height="50" rx="8"/>
+<text x="224" y="38" style="font-size:13px">API キーを</text>
+<text x="224" y="56" style="font-size:13px">用意する</text>
+<rect class="box group" x="6" y="92" width="748" height="66" rx="10"/>
+<text class="left" x="18" y="125">Exment</text>
+<rect class="box" x="160" y="100" width="125" height="50" rx="8"/>
+<text x="222" y="116" style="font-size:13px">プラグインを</text>
+<text x="222" y="134" style="font-size:13px">入れる</text>
+<rect class="box" x="315" y="100" width="125" height="50" rx="8"/>
+<text x="378" y="116" style="font-size:13px">つながりを</text>
+<text x="378" y="134" style="font-size:13px">追加する</text>
+<path class="line" marker-end="url(#pmc1)" d="M285 125H313"/>
+<rect class="box" x="470" y="100" width="125" height="50" rx="8"/>
+<text x="532" y="116" style="font-size:13px">状態・ユーザーを</text>
+<text x="532" y="134" style="font-size:13px">割り付ける</text>
+<path class="line" marker-end="url(#pmc1)" d="M440 125H468"/>
+<rect class="box" x="625" y="100" width="125" height="50" rx="8"/>
+<text x="688" y="116" style="font-size:13px">今すぐ同期 →</text>
+<text x="688" y="134" style="font-size:13px">自動に</text>
+<path class="line" marker-end="url(#pmc1)" d="M595 125H623"/>
+<path class="line" marker-end="url(#pmc1)" d="M224 72V86H222V98"/>
+</svg>
+
 1. プラグインを入れます（[公式プラグインとパックの一覧](/ja/plugin_official)）。プラグインのテーブル `pmbl_connections`・`pmbl_links`・`pmbl_runs` ができます。
 2. 「Backlog 連携」（`/plugins/exment_pm_backlog`）を開き、［つながりを追加］を押します。Backlog のスペースの URL・API キー・プロジェクトキー・取りこみ先の Exment のプロジェクト・間隔（初めは 30 分、5 分以上）を入れます。
 3. 「割り付け」で、Backlog の状態・種別・優先度・カテゴリー・マイルストーン・完了理由とユーザーを、Exment のものに合わせます。［読み直して、足りない状態・種別・カテゴリー・マイルストーンを作る］も使えます。ユーザーはメールアドレスで合わせ、合わない人は画面で選びます。

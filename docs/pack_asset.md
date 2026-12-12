@@ -20,12 +20,41 @@ Notices:
 - Companies that want to do the stocktake once or twice a year on the screen (QR), not on paper.
 
 ## Flow of the work
-```
-Register an asset (also its photo, warranty end and next maintenance date)
-  → lend it (borrower, planned return date) → return it (return date) / if late, a notice the next day
-  → to get a new asset, make an "Asset request" → approval
-  → make a stocktake → in its lines, mark each asset as "found, not found, wrong place"
-```
+<svg class="flow" viewBox="0 0 760 252" role="img" aria-label="Flow of the work">
+<title>Register an asset(photo, maintenance) → Lend it(planned return) → Return it / a noticethe day after late → &quot;Asset request&quot; → Approval → Make astocktake → Found, not found,wrong place</title>
+<defs><marker id="wf6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="head" d="M0 0L10 5L0 10z"/></marker></defs>
+<rect class="box group" x="6" y="14" width="748" height="66" rx="10"/>
+<text class="left" x="18" y="47">Assets</text>
+<rect class="box main" x="160" y="22" width="150" height="50" rx="8"/>
+<text x="235" y="38" style="font-size:13px">Register an asset</text>
+<text x="235" y="56" style="font-size:13px">(photo, maintenance)</text>
+<rect class="box" x="340" y="22" width="150" height="50" rx="8"/>
+<text x="415" y="38" style="font-size:13px">Lend it</text>
+<text x="415" y="56" style="font-size:13px">(planned return)</text>
+<path class="line" marker-end="url(#wf6)" d="M310 47H338"/>
+<rect class="box" x="520" y="22" width="150" height="50" rx="8"/>
+<text x="595" y="38" style="font-size:13px">Return it / a notice</text>
+<text x="595" y="56" style="font-size:13px">the day after late</text>
+<path class="line" marker-end="url(#wf6)" d="M490 47H518"/>
+<rect class="box group" x="6" y="92" width="748" height="66" rx="10"/>
+<text class="left" x="18" y="125">To get one</text>
+<rect class="box" x="160" y="100" width="150" height="50" rx="8"/>
+<text x="235" y="125">&quot;Asset request&quot;</text>
+<rect class="box" x="340" y="100" width="150" height="50" rx="8"/>
+<text x="415" y="125">Approval</text>
+<path class="line" marker-end="url(#wf6)" d="M310 125H338"/>
+<rect class="box group" x="6" y="170" width="748" height="66" rx="10"/>
+<text class="left" x="18" y="203">Stocktake</text>
+<rect class="box" x="160" y="178" width="150" height="50" rx="8"/>
+<text x="235" y="194" style="font-size:13px">Make a</text>
+<text x="235" y="212" style="font-size:13px">stocktake</text>
+<rect class="box" x="340" y="178" width="150" height="50" rx="8"/>
+<text x="415" y="194" style="font-size:13px">Found, not found,</text>
+<text x="415" y="212" style="font-size:13px">wrong place</text>
+<path class="line" marker-end="url(#wf6)" d="M310 203H338"/>
+<path class="line" marker-end="url(#wf6)" d="M595 72V86H235V98"/>
+<path class="line" marker-end="url(#wf6)" d="M415 150V164H235V176"/>
+</svg>
 
 ## First settings
 1. Put the users in the role group of the pack ("Admin Setting" → "Role group").

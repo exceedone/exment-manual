@@ -42,6 +42,30 @@ Có 3 cách. Cả 3 đều làm cùng các việc (sao lưu → lấy chương t
 | **B. Bằng lệnh** | Muốn tự chạy từng bước |
 | **C. Cập nhật tự động** | Muốn tự động lên bản mới mỗi ngày ([cập nhật tự động](/vi/update_auto)) |
 
+**Chạy một lần trước (Composer 2.9 trở lên)**
+
+Chạy lệnh sau một lần trong thư mục Exment (thư mục gốc của dự án). Cần cho cả A, B và C.
+
+~~~
+composer config audit.ignore PKSA-2q83-1815-s24b
+~~~
+
+- Bước kiểm tra bảo mật các gói phụ thuộc của Composer 2.9 trở lên chặn thư viện PDF cũ mà Exment dùng (tecnickcom/tcpdf 6) vì cảnh báo `PKSA-2q83-1815-s24b`, nên `composer update` dừng với lỗi. Cảnh báo này liên quan đến việc tải tệp từ Internet vào PDF; Exment không dùng chức năng đó. Lệnh này chỉ bỏ qua đúng cảnh báo này. Khi Exment chuyển sang thư viện PDF mới thì không cần nữa; hướng dẫn cập nhật lúc đó sẽ cho biết khi nào gỡ bỏ.
+
+**Trang dùng SAML và trang tạo từ exment-boilerplate (từ v7.3.10 và v7.2.14)**
+
+Trước khi cập nhật lên v7.3.10 / v7.2.14 trở lên, hãy chạy một lần các lệnh sau trong thư mục Exment. Trang tạo từ exment-boilerplate cũng cần làm dù không dùng SAML, vì `composer.json` của trang có `onelogin/php-saml` ^3.11 và `aacotroneo/laravel-saml2`. Cần cho cả A, B và C.
+
+~~~
+composer remove --no-update aacotroneo/laravel-saml2
+composer require -W onelogin/php-saml:^4.6 robrichards/xmlseclibs:^4.0.2
+~~~
+
+- Theo các thông báo bảo mật của dự án gốc, Exment dùng onelogin/php-saml 4.6 (với robrichards/xmlseclibs 4.0.2) cho SAML. Khi `composer.json` còn yêu cầu thư viện cũ, `composer update` không cài Exment mới.
+- Sau đó, chạy `composer update` và `php artisan exment:update` (hoặc batch cập nhật) như thường lệ.
+- Trên Xserver, thêm `--ignore-platform-reqs` vào hai lệnh (xem B).
+- Nếu IdP mã hóa assertion bằng RSA-1.5 key transport, hãy chuyển sang RSA-OAEP (onelogin/php-saml 4.6 mặc định không nhận RSA-1.5).
+
 #### A. Batch cập nhật (khuyến nghị)
 **(1) Tải batch (chỉ lần đầu)**
 

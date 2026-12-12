@@ -30,6 +30,34 @@ Nothing is written from Exment to kintone.
 - The server can connect to the kintone subdomain by https.
 
 ## Settings
+<svg class="flow" viewBox="0 0 760 174" role="img" aria-label="The flow when you set it up the first time">
+<title>Prepare theAPI tokens → Install, turn ondata sync → Make the kintoneconnection → Make tablesfrom the apps → Dry run →Sync now</title>
+<defs><marker id="kic1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="head" d="M0 0L10 5L0 10z"/></marker></defs>
+<rect class="box group" x="6" y="14" width="748" height="66" rx="10"/>
+<text class="left" x="18" y="47">kintone</text>
+<rect class="box main" x="160" y="22" width="128" height="50" rx="8"/>
+<text x="224" y="38" style="font-size:13px">Prepare the</text>
+<text x="224" y="56" style="font-size:13px">API tokens</text>
+<rect class="box group" x="6" y="92" width="748" height="66" rx="10"/>
+<text class="left" x="18" y="125">Exment</text>
+<rect class="box" x="160" y="100" width="125" height="50" rx="8"/>
+<text x="222" y="116" style="font-size:13px">Install, turn on</text>
+<text x="222" y="134" style="font-size:13px">data sync</text>
+<rect class="box" x="315" y="100" width="125" height="50" rx="8"/>
+<text x="378" y="116" style="font-size:13px">Make the kintone</text>
+<text x="378" y="134" style="font-size:13px">connection</text>
+<path class="line" marker-end="url(#kic1)" d="M285 125H313"/>
+<rect class="box" x="470" y="100" width="125" height="50" rx="8"/>
+<text x="532" y="116" style="font-size:13px">Make tables</text>
+<text x="532" y="134" style="font-size:13px">from the apps</text>
+<path class="line" marker-end="url(#kic1)" d="M440 125H468"/>
+<rect class="box" x="625" y="100" width="125" height="50" rx="8"/>
+<text x="688" y="116" style="font-size:13px">Dry run →</text>
+<text x="688" y="134" style="font-size:13px">Sync now</text>
+<path class="line" marker-end="url(#kic1)" d="M595 125H623"/>
+<path class="line" marker-end="url(#kic1)" d="M224 72V86H222V98"/>
+</svg>
+
 1. Install the plugin, and turn on "Data sync" in "Admin Setting" > "Feature Management".
 2. Make a connection in "Data sync" > "kintone". Enter the subdomain, the app ID, and either API tokens (one per app, separated by commas) or a user's login name and password, and press [Connection test].
 3. On the screen of this plugin (`/plugins/exment_kintone`), make a table from an app, or add a mapping to an existing table in "Data sync". A mapping made by the plugin has automatic sync turned off.

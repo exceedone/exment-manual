@@ -131,6 +131,7 @@
         * [Backlog import](/plugin_pm_backlog)
       * [Support Desk](/plugin_support_desk)
       * [Groupware](/plugin_groupware)
+      * [SNS tool](/plugin_sns)
       * [Sales (CRM)](/plugin_crm)
       * [Documents (Sales)](/plugin_sales)
       * [Assets](/plugin_assets)

@@ -11,7 +11,61 @@ This page is for the system administrators who install and set up Groupware, and
 - License: GPL-3.0 (the same as Exment). ibisOffice is AGPL-3.0-only ([The license of ibisOffice](/plugin_groupware)).
 - Name in the plugin list: Exment Plugin Groupware. The internal name is `ExmentGroupware` and the URL is `/plugins/exment_groupware`.
 
-<!-- Screenshots: web mail (img/plugin_groupware/gw_mail.png) and a file opened in Office (img/plugin_groupware/gw_office.png). To be added later -->
+## For first-time users
+When the system admin puts it in and turns on the features, users open them from the menu.
+
+<svg class="flow" viewBox="0 0 760 200" role="img" aria-label="Getting started with Groupware">
+<title>Put it in fromFeature Mgmt. → Turn on mail,chat, calendar → Choose therole groups → Register apps(M365, Google) → Add a mailaccount → Open filesin Office → Talk inchat → Linkcalendars</title>
+<defs><marker id="gw0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="head" d="M0 0L10 5L0 10z"/></marker></defs>
+<rect class="box group" x="6" y="14" width="748" height="66" rx="10"/>
+<text class="left" x="18" y="38">System</text>
+<text class="left" x="18" y="56">admin</text>
+<rect class="box main" x="160" y="22" width="125" height="50" rx="8"/>
+<text x="222" y="38" style="font-size:13px">Put it in from</text>
+<text x="222" y="56" style="font-size:13px">Feature Mgmt.</text>
+<rect class="box" x="315" y="22" width="125" height="50" rx="8"/>
+<text x="378" y="38" style="font-size:13px">Turn on mail,</text>
+<text x="378" y="56" style="font-size:13px">chat, calendar</text>
+<path class="line" marker-end="url(#gw0)" d="M285 47H313"/>
+<rect class="box" x="470" y="22" width="125" height="50" rx="8"/>
+<text x="532" y="38" style="font-size:13px">Choose the</text>
+<text x="532" y="56" style="font-size:13px">role groups</text>
+<path class="line" marker-end="url(#gw0)" d="M440 47H468"/>
+<rect class="box" x="625" y="22" width="125" height="50" rx="8"/>
+<text x="688" y="38" style="font-size:13px">Register apps</text>
+<text x="688" y="56" style="font-size:13px">(M365, Google)</text>
+<path class="line" marker-end="url(#gw0)" d="M595 47H623"/>
+<rect class="box group" x="6" y="92" width="748" height="66" rx="10"/>
+<text class="left" x="18" y="125">Users</text>
+<rect class="box" x="160" y="100" width="125" height="50" rx="8"/>
+<text x="222" y="116" style="font-size:13px">Add a mail</text>
+<text x="222" y="134" style="font-size:13px">account</text>
+<rect class="box" x="315" y="100" width="125" height="50" rx="8"/>
+<text x="378" y="116" style="font-size:13px">Open files</text>
+<text x="378" y="134" style="font-size:13px">in Office</text>
+<path class="line" marker-end="url(#gw0)" d="M285 125H313"/>
+<rect class="box" x="470" y="100" width="125" height="50" rx="8"/>
+<text x="532" y="116" style="font-size:13px">Talk in</text>
+<text x="532" y="134" style="font-size:13px">chat</text>
+<path class="line" marker-end="url(#gw0)" d="M440 125H468"/>
+<rect class="box" x="625" y="100" width="125" height="50" rx="8"/>
+<text x="688" y="116" style="font-size:13px">Link</text>
+<text x="688" y="134" style="font-size:13px">calendars</text>
+<path class="line" marker-end="url(#gw0)" d="M595 125H623"/>
+<path class="line" marker-end="url(#gw0)" d="M688 72V86H222V98"/>
+<text class="sub" x="380" y="186">Registering for Microsoft 365 or Google is needed only to sign in with them</text>
+</svg>
+
+## Find by what you want to do
+| What you want to do | Where to look |
+| --- | --- |
+| Read and write your current mail in the browser | [Web mail](/plugin_groupware?id=Web-mail) |
+| Connect Microsoft 365 or Gmail mail | [When you use Microsoft 365 or Google](/plugin_groupware?id=When-you-use-Microsoft-365-or-Google) |
+| Open and edit Word, Excel and PowerPoint without downloading | [Office](/plugin_groupware?id=Office) |
+| Talk in chat, or by voice | [Chat](/plugin_groupware?id=Chat) |
+| See Exment events in another calendar | [Calendar links](/plugin_groupware?id=Calendar-links) |
+| Read Google Calendar or Microsoft 365 events into Exment | [Calendar links](/plugin_groupware?id=Calendar-links) |
+| Something does not work | [Common problems](/plugin_groupware?id=Common-problems) |
 
 ## Web mail
 Exment does not have a mail server. Like Outlook, it connects to the mail server the company uses now with **IMAP** (receive) and **SMTP** (send). The mail stays on the server, so you can also use Outlook and the mail app of your phone. Mail is not copied into Exment.
@@ -40,12 +94,16 @@ A system administrator registers an app once and enters its information in the p
 2. Click "Add an account" and choose the service.
 3. For Xserver, KAGOYA and others, enter the password. For Microsoft 365 and Google, click "Sign in" and log in on their screen.
 
+![The inbox of web mail](img/plugin_groupware/gw_mail.png)
+
 ### Security
 - Passwords and tokens are stored encrypted with the application key (`APP_KEY`).
 - HTML mail is shown in a frame where scripts do not run, after the dangerous parts are removed on the server. Outside images are not loaded until you click "Show images".
 - Only mail ports of addresses on the internet can be used. To connect to a mail server in the company network, the administrator turns on "Allow mail servers on the internal network" in the settings.
 
 ## Office
+![A Word file opened in Office (ibisOffice)](img/plugin_groupware/gw_office.png)
+
 ### Files in File sharing
 When you show a Word, Excel or PowerPoint file in [File sharing](/file_server), the "Open in Office" button is shown.
 
@@ -73,6 +131,8 @@ When you open Office for the first time, ibisOffice offers to download about 100
 
 ## Chat
 Talk in group rooms and in rooms for two people. It is not used at first. Turn on **Chat** in "Admin Setting" > "Feature Management", and it opens from "Chat" in the menu.
+
+![A group room in chat](img/plugin_groupware/gw_chat.png)
 
 ### Companies it fits
 - Those who want to do in-house contact inside Exment, more easily than by mail. Those who do not want to put their data in an outside chat service.
@@ -109,6 +169,8 @@ You can see your calendar in other calendar software (export), and read other ca
 1. In the calendar, [Links] > [Make an address] makes the export URL (`https://(site)/gw-calendar/ics/(token).ics`). Register it in your calendar software.
 2. To read another calendar, use [Add a calendar] and enter the name, the ICS URL and how to show it to other people (up to 10 per person).
 3. To read Google or Microsoft calendars, a system administrator registers an app with Google or Microsoft, and enters the client ID and the secret in the plugin settings (such as "Calendar: read Google Calendar"). Users sign in with [Connect Google] or [Connect Microsoft].
+
+![The [Links] screen of the calendar](img/plugin_groupware/gw_calendar.png)
 
 ### Interval and running by hand
 - Other calendars are read every 15 minutes, a little apart from each other (by the plugin's batch `php artisan exment:batch --name=ExmentGroupware --param1=calendar`, and after the calendar screen is opened). To read at once, press [Read now].
@@ -200,4 +262,4 @@ ibisOffice is software of ibis inc., under a dual license: AGPL-3.0-only and a c
 - [README (GitHub)](https://github.com/exceedone/exment-plugins/blob/main/groupware/README.md)
 
 ## Next
-[Release notes](/release_note)
+[SNS tool](/plugin_sns)

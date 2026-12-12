@@ -18,8 +18,10 @@ Bevor Sie im Bildschirm Anmeldeeinstellungen einen Anbieter hinzufügen, müssen
 1. Führen Sie den folgenden Befehl im Stammverzeichnis von Exment aus.
 
 ~~~
-composer require aacotroneo/laravel-saml2
+composer require -W onelogin/php-saml:^4.6 robrichards/xmlseclibs:^4.0.2
 ~~~
+
+> ※Dieser Befehl gilt ab Exment v7.3.10 und v7.2.14. Frühere Versionen nutzten `aacotroneo/laravel-saml2`. Websites, die SAML mit einer früheren Version nutzen, wechseln mit den Schritten unter [Aktualisierung](/de/update) zu onelogin/php-saml 4.6.
 
 2. Legen Sie beim jeweiligen SAML-Anbieter eine Anwendung für Exment an.  
 ※Die callback URL lautet wie folgt.  

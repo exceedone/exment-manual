@@ -18,8 +18,10 @@ Exment에서는 [로그인 설정](/ko/login_setting)에서 싱글 사인온을 
 1. 다음 명령을 Exment의 루트 디렉터리에서 실행합니다.
 
 ~~~
-composer require aacotroneo/laravel-saml2
+composer require -W onelogin/php-saml:^4.6 robrichards/xmlseclibs:^4.0.2
 ~~~
+
+> ※Exment v7.3.10·v7.2.14 이상용 명령입니다. 이전 버전은 `aacotroneo/laravel-saml2`를 사용했습니다. 이전 버전에서 SAML을 쓰는 사이트는 [업데이트](/ko/update)의 절차로 onelogin/php-saml 4.6으로 바꾸세요.
 
 2. 각 SAML 공급자에서 Exment용 애플리케이션을 만듭니다.  
 ※ callback URL은 다음과 같습니다.  

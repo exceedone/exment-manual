@@ -18,8 +18,10 @@
 1. 在 Exment 的根目录执行下面的命令。
 
 ~~~
-composer require aacotroneo/laravel-saml2
+composer require -W onelogin/php-saml:^4.6 robrichards/xmlseclibs:^4.0.2
 ~~~
+
+> ※此命令适用于 Exment v7.3.10・v7.2.14 及以后。以前的版本使用 `aacotroneo/laravel-saml2`。在以前的版本中使用 SAML 的站点，请按照[更新](/zh/update)的步骤改为 onelogin/php-saml 4.6。
 
 2. 在各 SAML 提供商中创建 Exment 用的应用程序。  
 ※callback URL 如下。  

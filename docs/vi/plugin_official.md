@@ -19,6 +19,7 @@ Quyết định nghiệp vụ muốn làm
 | [Quản lý dự án](/vi/plugin_pm) (ExmentPM) | Dự án và công việc (ticket), bảng, biểu đồ Gantt, wiki, tệp, nhập từ Backlog | Không có (tự tạo bảng) | 1.12 | Miễn phí |
 | [Bộ phận hỗ trợ](/vi/plugin_support_desk) (ExmentSupportDesk) | Bộ phận hỗ trợ IT và tiếp nhận yêu cầu. Tiếp nhận qua email, chia sẻ tiến độ không cần đăng nhập, cổng khách hàng, SLA, kho kiến thức, tiếp nhận cảnh báo giám sát | Không có (tự tạo bảng) | 1.3 | Miễn phí |
 | [Groupware](/vi/plugin_groupware) (ExmentGroupware) | Web mail, mở và sửa tệp Office trên trình duyệt, chat (gọi), liên kết lịch (ICS, Google, Microsoft 365) | Không có | 0.6 | Miễn phí |
+| [Công cụ SNS](/vi/plugin_sns) (ExmentSns) | Gửi tin nhắn đến khách hàng qua tài khoản mạng xã hội (hiện là Tài khoản LINE chính thức; Meta, X và Google đang chuẩn bị): bạn bè, thẻ, mẫu tin nhắn, gửi cho một người, gửi hàng loạt theo thẻ, tin nhắn theo bước, từ chối nhận, nhật ký, bảng điều khiển | Không có (tự tạo bảng) | 0.2 (Exment 7.3.3 trở lên) | Miễn phí |
 | [Bán hàng](/vi/plugin_crm) (ExmentCRM) | Trang chủ, pipeline, chi tiết cơ hội, lượt thăm và việc theo dõi hôm nay, kế hoạch và thực tế | Gói bán hàng | 0.1 | Miễn phí |
 | [Chứng từ](/vi/plugin_sales) (ExmentSales) | Tạo báo giá, xác nhận đơn hàng, phiếu giao hàng, hóa đơn, biên lai: nhập ở bên trái, xem bản A4 ở bên phải | Gói bán hàng | 0.1 | Miễn phí |
 | [Quản lý tài sản](/vi/plugin_assets) | Số lượng tài sản, cho mượn và trả, kiểm kê (QR), hạn bảo trì | Gói tài sản | Đang chuẩn bị phát hành | Miễn phí |

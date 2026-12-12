@@ -15,14 +15,52 @@
 パックのほかに、本体には、パックの表を集計して見せる画面（「営業の見通し」「資産の見通し」「人事の見通し」「経費の見通し」「総務の見通し」「契約の期限と集計」）があります。これも機能の管理で使うにします。
 
 ## 仕事の流れ
-```
-システム管理者：機能の管理でパックを「使う」にして保存する
-  → 足りないものだけが入る（テーブル・ビュー・ダッシュボード・メニュー・通知・役割グループ）
-  → 使う人を、パックの役割グループ（例：「営業」）に入れる
-  → 必要なら、上で動く業務アプリ（公式プラグイン）を入れる
-Exment を更新したとき：機能の管理に「パックを更新」が出たら、足すものを確かめて押す
-  → うまく合わないときは「最後の更新を元に戻す」
-```
+<svg class="flow" viewBox="0 0 760 174" role="img" aria-label="仕事の流れ">
+<title>機能の管理で「使う」にする → 足りないものだけが入る → 使う人を役割グループに → 業務アプリを入れる（必要なら） → 「パックを更新」が出る → 足すものを確かめて押す → 合わないときは元に戻す</title>
+<defs><marker id="wf5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="head" d="M0 0L10 5L0 10z"/></marker></defs>
+<rect class="box group" x="6" y="14" width="748" height="66" rx="10"/>
+<text class="left" x="18" y="47">はじめて</text>
+<rect class="box main" x="160" y="22" width="125" height="50" rx="8"/>
+<text x="222" y="38" style="font-size:13px">機能の管理で</text>
+<text x="222" y="56" style="font-size:13px">「使う」にする</text>
+<rect class="box" x="315" y="22" width="125" height="50" rx="8"/>
+<text x="378" y="38" style="font-size:13px">足りないもの</text>
+<text x="378" y="56" style="font-size:13px">だけが入る</text>
+<path class="line" marker-end="url(#wf5)" d="M285 47H313"/>
+<rect class="box" x="470" y="22" width="125" height="50" rx="8"/>
+<text x="532" y="38" style="font-size:13px">使う人を</text>
+<text x="532" y="56" style="font-size:13px">役割グループに</text>
+<path class="line" marker-end="url(#wf5)" d="M440 47H468"/>
+<rect class="box" x="625" y="22" width="125" height="50" rx="8"/>
+<text x="688" y="38" style="font-size:13px">業務アプリを</text>
+<text x="688" y="56" style="font-size:13px">入れる（必要なら）</text>
+<path class="line" marker-end="url(#wf5)" d="M595 47H623"/>
+<rect class="box group" x="6" y="92" width="748" height="66" rx="10"/>
+<text class="left" x="18" y="116">Exment の</text>
+<text class="left" x="18" y="134">更新のあと</text>
+<rect class="box" x="160" y="100" width="150" height="50" rx="8"/>
+<text x="235" y="116" style="font-size:13px">「パックを更新」</text>
+<text x="235" y="134" style="font-size:13px">が出る</text>
+<rect class="box" x="340" y="100" width="150" height="50" rx="8"/>
+<text x="415" y="116" style="font-size:13px">足すものを</text>
+<text x="415" y="134" style="font-size:13px">確かめて押す</text>
+<path class="line" marker-end="url(#wf5)" d="M310 125H338"/>
+<rect class="box" x="520" y="100" width="150" height="50" rx="8"/>
+<text x="595" y="116" style="font-size:13px">合わないときは</text>
+<text x="595" y="134" style="font-size:13px">元に戻す</text>
+<path class="line" marker-end="url(#wf5)" d="M490 125H518"/>
+<path class="line" marker-end="url(#wf5)" d="M688 72V86H235V98"/>
+</svg>
+
+## やりたいことから探す
+| やりたいこと | 見るところ |
+| --- | --- |
+| パックを入れる | [入れる](/ja/pack?id=入れる) |
+| 使うのをやめる | [使わないにする](/ja/pack?id=使わないにする) |
+| Exment を更新したあと、パックも新しくする | [更新する](/ja/pack?id=更新する) |
+| パックの更新を取り消す | [元に戻す](/ja/pack?id=元に戻す) |
+| パックの上で動く業務アプリを選ぶ | [公式プラグインとパックの一覧](/ja/plugin_official) |
+| うまく動かない | [よくある質問](/ja/pack?id=よくある質問) |
 
 ## 入れる
 1. 「管理者設定」→「機能の管理」を開きます。

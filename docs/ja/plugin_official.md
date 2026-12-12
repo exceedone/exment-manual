@@ -3,15 +3,59 @@
 パックは、Exment 本体に入っている業務のテーブル・ビュー・ダッシュボードのまとまりです。「機能の管理」で使うと入ります。多くの公式プラグインは、パックの上で動く業務アプリです。  
 このページは、公式プラグインとパックを選んで入れる・更新するシステム管理者のためのページです。
 
+## やりたいことから選ぶ
+| やりたいこと | 使うもの |
+| --- | --- |
+| プロジェクトと課題（チケット）を、チームで進めたい | [プロジェクト管理](/ja/plugin_pm) |
+| 問い合わせ・依頼・障害を、1 つの窓口で受けたい | [サポートデスク](/ja/plugin_support_desk) |
+| メール・Office のファイル・チャット・カレンダーを、Exment の中で使いたい | [Groupware](/ja/plugin_groupware) |
+| Exment の知らせを LINE で受け取り、LINE から承認したい | [LINE連携](/ja/line)（Exment 本体） |
+| お客さまに LINE でメッセージを送りたい（一斉配信・ステップ配信） | [SNS ツール](/ja/plugin_sns) |
+| 営業の案件・見積・請求をまとめたい | 営業パック と [営業](/ja/plugin_crm)・[帳票](/ja/plugin_sales) |
+| 申請と承認を回したい | 申請パック と [申請と承認](/ja/plugin_requests) |
+| kintone・Misoca・freee・Backlog のデータを取りこみたい | [データ同期](/ja/sync) と、下の「同期・連携」の表 |
+
 ## 選び方
 どの業務をしたいかで選びます。業務アプリのプラグインは、先にそのパックを入れてください（プラグインの「最初の設定」に書いてあります）。
 
-```
-やりたい業務を決める
-  → パックを入れる（「機能の管理」で「使う」：テーブル・ビュー・ダッシュボード）
-  → 業務アプリのプラグインを入れる（パックの上の、仕事の画面）
-  → 外のサービスとつなぐなら、同期・連携のプラグインを入れる
-```
+<svg class="flow" viewBox="0 0 760 278" role="img" aria-label="公式プラグインとパックを入れる順番">
+<title>やりたい業務を決める → このページの表で選ぶ → パックを入れる（機能の管理） → 業務アプリのプラグインを入れる → 使う人を役割グループに入れる → 同期・連携のプラグインを入れる → 動かして確かめる</title>
+<defs><marker id="of1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="head" d="M0 0L10 5L0 10z"/></marker></defs>
+<rect class="box group" x="6" y="14" width="748" height="66" rx="10"/>
+<text class="left" x="18" y="47">決める</text>
+<rect class="box main" x="160" y="22" width="280" height="50" rx="8"/>
+<text x="300" y="38" style="font-size:13px">やりたい業務を</text>
+<text x="300" y="56" style="font-size:13px">決める</text>
+<rect class="box" x="470" y="22" width="280" height="50" rx="8"/>
+<text x="610" y="38" style="font-size:13px">このページの</text>
+<text x="610" y="56" style="font-size:13px">表で選ぶ</text>
+<path class="line" marker-end="url(#of1)" d="M440 47H468"/>
+<rect class="box group" x="6" y="92" width="748" height="66" rx="10"/>
+<text class="left" x="18" y="125">システム管理者</text>
+<rect class="box" x="160" y="100" width="177" height="50" rx="8"/>
+<text x="248" y="116" style="font-size:13px">パックを入れる</text>
+<text x="248" y="134" style="font-size:13px">（機能の管理）</text>
+<rect class="box" x="367" y="100" width="177" height="50" rx="8"/>
+<text x="455" y="116" style="font-size:13px">業務アプリの</text>
+<text x="455" y="134" style="font-size:13px">プラグインを入れる</text>
+<path class="line" marker-end="url(#of1)" d="M337 125H365"/>
+<rect class="box" x="573" y="100" width="177" height="50" rx="8"/>
+<text x="662" y="116" style="font-size:13px">使う人を</text>
+<text x="662" y="134" style="font-size:13px">役割グループに入れる</text>
+<path class="line" marker-end="url(#of1)" d="M543 125H571"/>
+<rect class="box group" x="6" y="170" width="748" height="66" rx="10"/>
+<text class="left" x="18" y="203">外とつなぐとき</text>
+<rect class="box" x="160" y="178" width="280" height="50" rx="8"/>
+<text x="300" y="194" style="font-size:13px">同期・連携の</text>
+<text x="300" y="212" style="font-size:13px">プラグインを入れる</text>
+<rect class="box" x="470" y="178" width="280" height="50" rx="8"/>
+<text x="610" y="194" style="font-size:13px">動かして</text>
+<text x="610" y="212" style="font-size:13px">確かめる</text>
+<path class="line" marker-end="url(#of1)" d="M440 203H468"/>
+<path class="line" marker-end="url(#of1)" d="M610 72V86H248V98"/>
+<path class="line" marker-end="url(#of1)" d="M662 150V164H300V176"/>
+<text class="sub" x="380" y="264">パックの要らないプラグイン（プロジェクト管理・サポートデスク・Groupware）は、パックを飛ばします</text>
+</svg>
 
 ## 業務アプリ
 | プラグイン | できること | 使うパック | 版 | 料金 |
@@ -19,6 +63,7 @@
 | [プロジェクト管理](/ja/plugin_pm)（ExmentPM） | プロジェクトと課題（チケット）・ボード・ガントチャート・Wiki・ファイル・Backlog からの取りこみ | なし（自分でテーブルを作る） | 1.12 | 無料 |
 | [サポートデスク](/ja/plugin_support_desk)（ExmentSupportDesk） | IT サポートと問い合わせの窓口。メール受付・ログインなしの進み具合の共有・顧客ポータル・SLA・ナレッジ・監視のアラートの受け口 | なし（自分でテーブルを作る） | 1.3 | 無料 |
 | [Groupware](/ja/plugin_groupware)（ExmentGroupware） | Web メール・Office ファイルをブラウザーで開く・編集する・チャット（通話）・カレンダーの連携（ICS・Google・Microsoft 365） | なし | 0.6 | 無料 |
+| [SNS ツール](/ja/plugin_sns)（ExmentSns） | SNS のアカウントで、お客さまにメッセージを届ける（いまは LINE 公式アカウント、Meta・X・Google は準備中）：友だち・タグ・メッセージの型・1 人への送信・タグでしぼった一斉配信・ステップ配信・配信の停止・送信の記録・ダッシュボード | なし（自分でテーブルを作る） | 0.2（Exment 7.3.3 以降） | 無料 |
 | [営業](/ja/plugin_crm)（ExmentCRM） | ホーム・パイプライン・案件の詳細・今日の訪問とフォロー・予実 | 営業パック | 0.1 | 無料 |
 | [帳票](/ja/plugin_sales)（ExmentSales） | 見積・注文請書・納品書・請求書・領収書を、左で入力して右の A4 で見ながら作る | 営業パック | 0.1 | 無料 |
 | [資産の管理](/ja/plugin_assets) | 資産の数・貸し出しと返却・棚卸し（QR）・保守の期限 | 資産パック | 公開の準備中 | 無料 |
@@ -47,6 +92,7 @@
 | freee（ExmentFreee） | 両方 | freee 会計と取引先・品目をやりとりし、請求書を売上の取引として送り、入金の状態を取りこむ | [freee](/ja/plugin_freee) |
 | Backlog の取りこみ（プロジェクト管理の ExmentPMBacklog） | Backlog → Exment | 課題・コメント・添付・Wiki・共有ファイルを、プロジェクト管理へ | [Backlog の取りこみ](/ja/plugin_pm_backlog) |
 | 監視のアラートと資産の同期（サポートデスク） | 監視 → Exment | Zabbix・Mackerel などのアラートをチケットに、ホストを IT 資産に | [サポートデスク](/ja/plugin_support_desk) |
+| LINE連携（Exment 本体） | 両方 | Exment の通知を LINE に送る。LINE のカードのボタンから承認する | [LINE連携](/ja/line) |
 | ユーザーと組織（Exment 本体） | 外 → Exment | LDAP・Active Directory・OAuth（Microsoft 365 / Entra ID・Google）・SAML で、ログインのときにユーザーを作る・更新する（組織と、決まった時間の同期はない） | [SSO認証設定](/ja/login_sso) |
 
 ## 見た目・道具

@@ -97,6 +97,8 @@ Exment 的数据库需要下面的任意一种。
 - MariaDB 10.11 以上
 - SQL Server 13.0.0 以上（目前不支持自动备份和还原）
 
+使用 MySQL・MariaDB 时，请在服务器上将 `local_infile` 设为 ON（在 my.cnf 的 `[mysqld]` 中写入 `local_infile=1`，或执行 `SET GLOBAL local_infile=1;`）。还原时使用 `LOAD DATA LOCAL INFILE` 导入自定义表的数据；MySQL 8 默认是 OFF，此时还原会在更改数据库之前停止。客户端一侧（PDO 选项 `PDO::MYSQL_ATTR_LOCAL_INFILE`）由 Exment 自行开启。另请参阅 [MySQL](/zh/install_mysql) 和 [备份](/zh/backup)。
+
 ### 搭建数据库环境
 - 还没有准备数据库服务器时，请先准备。  
 步骤请看下面的页面。  

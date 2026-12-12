@@ -18,8 +18,10 @@ Antes de añadir el proveedor en la pantalla de configuración de inicio de sesi
 1. Ejecute el siguiente comando en el directorio raíz de Exment.
 
 ~~~
-composer require aacotroneo/laravel-saml2
+composer require -W onelogin/php-saml:^4.6 robrichards/xmlseclibs:^4.0.2
 ~~~
+
+> ※Este comando es para Exment v7.3.10 y v7.2.14 o posterior. Las versiones anteriores usaban `aacotroneo/laravel-saml2`. Los sitios que usan SAML con una versión anterior pasan a onelogin/php-saml 4.6 con los pasos de [Actualización](/es/update).
 
 2. En cada proveedor de SAML, cree una aplicación para Exment.  
 ※ La callback URL es la siguiente.  
