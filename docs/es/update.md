@@ -51,6 +51,20 @@ composer config audit.ignore PKSA-2q83-1815-s24b
 
 - La comprobación de seguridad de dependencias de Composer 2.9 o posterior bloquea, por el aviso `PKSA-2q83-1815-s24b`, la biblioteca PDF antigua que usa Exment (tecnickcom/tcpdf 6), y `composer update` se detiene con un error. El aviso trata de cargar archivos de internet en un PDF; Exment no usa esa función. Este comando excluye de la comprobación solo este aviso. Dejará de ser necesario cuando Exment pase a la nueva biblioteca PDF; las notas de actualización indicarán cuándo quitarlo.
 
+**Sitios con SAML y sitios creados con exment-boilerplate (desde v7.3.10 y v7.2.14)**
+
+Antes de actualizar a v7.3.10 / v7.2.14 o posterior, ejecute una vez lo siguiente en la carpeta de Exment. Los sitios creados con exment-boilerplate lo necesitan aunque no usen SAML, porque su `composer.json` incluye `onelogin/php-saml` ^3.11 y `aacotroneo/laravel-saml2`. Es necesario para A, B y C.
+
+~~~
+composer remove --no-update aacotroneo/laravel-saml2
+composer require -W onelogin/php-saml:^4.6 robrichards/xmlseclibs:^4.0.2
+~~~
+
+- Por avisos de seguridad de los proyectos originales, Exment usa onelogin/php-saml 4.6 (con robrichards/xmlseclibs 4.0.2) para SAML. Mientras `composer.json` pida las bibliotecas antiguas, `composer update` no instala el nuevo Exment.
+- Después, ejecute `composer update` y `php artisan exment:update` (o el script de actualización) como de costumbre.
+- En Xserver, añada `--ignore-platform-reqs` a los dos comandos (vea B).
+- Si su IdP cifra las aserciones con transporte de clave RSA-1.5, cámbielo a RSA-OAEP (onelogin/php-saml 4.6 no acepta RSA-1.5 de forma predeterminada).
+
 #### A. Script de actualización (recomendado)
 **(1) Descargar el script (solo la primera vez)**
 

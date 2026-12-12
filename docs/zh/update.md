@@ -51,6 +51,20 @@ composer config audit.ignore PKSA-2q83-1815-s24b
 
 - Composer 2.9 及以上版本的依赖包安全检查，会因安全公告 `PKSA-2q83-1815-s24b` 而阻止 Exment 使用的旧 PDF 库（tecnickcom/tcpdf 6），`composer update` 会报错停止。该公告涉及把互联网上的文件读入 PDF 的功能，Exment 不使用此功能。此命令只把这一条公告排除在检查之外。Exment 换用新的 PDF 库后就不再需要，届时会在更新说明中告知何时删除。
 
+**使用 SAML 的站点和由 exment-boilerplate 创建的站点（从 v7.3.10・v7.2.14 起）**
+
+升级到 v7.3.10・v7.2.14 或更高版本之前，请在 Exment 的文件夹中执行一次以下命令。由 exment-boilerplate 创建的站点即使不使用 SAML 也需要执行，因为其 `composer.json` 中写有 `onelogin/php-saml` ^3.11 和 `aacotroneo/laravel-saml2`。A・B・C 任何方法都需要。
+
+~~~
+composer remove --no-update aacotroneo/laravel-saml2
+composer require -W onelogin/php-saml:^4.6 robrichards/xmlseclibs:^4.0.2
+~~~
+
+- 根据上游的安全公告，Exment 的 SAML 使用 onelogin/php-saml 4.6（配合 robrichards/xmlseclibs 4.0.2）。在 `composer.json` 仍要求旧库期间，`composer update` 不会安装新的 Exment。
+- 之后，照常执行 `composer update` 和 `php artisan exment:update`（或更新批处理）。
+- 在 Xserver 上，请在两条命令后加上 `--ignore-platform-reqs`（参见 B）。
+- 如果 IdP 使用 RSA-1.5 密钥传输加密断言，请改为 RSA-OAEP（onelogin/php-saml 4.6 默认不接受 RSA-1.5）。
+
 #### A. 更新批处理（推荐）
 **(1) 下载批处理（只在第 1 次）**
 

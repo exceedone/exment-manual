@@ -51,6 +51,20 @@ composer config audit.ignore PKSA-2q83-1815-s24b
 
 - Die Sicherheitsprüfung der Abhängigkeiten in Composer 2.9 oder neuer sperrt wegen des Hinweises `PKSA-2q83-1815-s24b` die alte PDF-Bibliothek, die Exment nutzt (tecnickcom/tcpdf 6), und `composer update` bricht mit einem Fehler ab. Der Hinweis betrifft das Laden von Dateien aus dem Internet in ein PDF; diese Funktion nutzt Exment nicht. Der Befehl nimmt nur diesen einen Hinweis von der Prüfung aus. Sobald Exment auf die neue PDF-Bibliothek umsteigt, wird er nicht mehr gebraucht; die Hinweise zur Aktualisierung sagen dann, wann Sie ihn entfernen.
 
+**SAML-Websites und Websites aus exment-boilerplate (ab v7.3.10 und v7.2.14)**
+
+Bevor Sie auf v7.3.10 / v7.2.14 oder neuer aktualisieren, führen Sie im Exment-Ordner einmal Folgendes aus. Websites aus exment-boilerplate brauchen das auch ohne SAML, weil ihre `composer.json` `onelogin/php-saml` ^3.11 und `aacotroneo/laravel-saml2` enthält. Es wird für A, B und C benötigt.
+
+~~~
+composer remove --no-update aacotroneo/laravel-saml2
+composer require -W onelogin/php-saml:^4.6 robrichards/xmlseclibs:^4.0.2
+~~~
+
+- Wegen Sicherheitshinweisen der Upstream-Projekte nutzt Exment für SAML onelogin/php-saml 4.6 (mit robrichards/xmlseclibs 4.0.2). Solange die `composer.json` die alten Bibliotheken verlangt, installiert `composer update` das neue Exment nicht.
+- Danach führen Sie wie gewohnt `composer update` und `php artisan exment:update` aus (oder das Update-Skript).
+- Auf Xserver ergänzen Sie bei beiden Befehlen `--ignore-platform-reqs` (siehe B).
+- Verschlüsselt Ihr IdP Assertions mit RSA-1.5-Schlüsseltransport, stellen Sie ihn auf RSA-OAEP um (onelogin/php-saml 4.6 akzeptiert RSA-1.5 standardmäßig nicht).
+
 #### A. Update-Skript (empfohlen)
 **(1) Das Skript herunterladen (nur beim ersten Mal)**
 
