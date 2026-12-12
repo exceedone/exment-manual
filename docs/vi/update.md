@@ -41,6 +41,16 @@ Có 3 cách. Cả 3 đều làm cùng các việc (sao lưu → lấy chương t
 | **B. Bằng lệnh** | Muốn tự chạy từng bước |
 | **C. Cập nhật tự động** | Muốn tự động lên bản mới mỗi ngày ([cập nhật tự động](/vi/update_auto)) |
 
+**Chạy một lần trước (Composer 2.9 trở lên)**
+
+Chạy lệnh sau một lần trong thư mục Exment (thư mục gốc của dự án). Cần cho cả A, B và C.
+
+~~~
+composer config audit.ignore PKSA-2q83-1815-s24b
+~~~
+
+- Bước kiểm tra bảo mật các gói phụ thuộc của Composer 2.9 trở lên chặn thư viện PDF cũ mà Exment dùng (tecnickcom/tcpdf 6) vì cảnh báo `PKSA-2q83-1815-s24b`, nên `composer update` dừng với lỗi. Cảnh báo này liên quan đến việc tải tệp từ Internet vào PDF; Exment không dùng chức năng đó. Lệnh này chỉ bỏ qua đúng cảnh báo này. Khi Exment chuyển sang thư viện PDF mới thì không cần nữa; hướng dẫn cập nhật lúc đó sẽ cho biết khi nào gỡ bỏ.
+
 #### A. Batch cập nhật (khuyến nghị)
 **(1) Tải batch (chỉ lần đầu)**
 
