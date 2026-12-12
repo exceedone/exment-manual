@@ -41,6 +41,16 @@ There are three ways. All of them do the same things (backup → get the new pro
 | **B. By commands** | You want to run each step yourself |
 | **C. The auto update** | You want new versions installed every day by themselves ([auto update](/update_auto)) |
 
+**Once, before you update (Composer 2.9 or later)**
+
+Run this once in the Exment folder (the root of the project). It is needed for A, B and C.
+
+~~~
+composer config audit.ignore PKSA-2q83-1815-s24b
+~~~
+
+- The security check of dependencies in Composer 2.9 or later blocks the old PDF library that Exment uses (tecnickcom/tcpdf 6) because of the advisory `PKSA-2q83-1815-s24b`, and `composer update` stops with an error. The advisory is about loading files from the internet into a PDF; Exment does not use that feature. This command skips only this one advisory. It is no longer needed once Exment moves to the new PDF library; the update notes will say when to remove it.
+
 #### A. The update batch (recommended)
 **(1) Download the batch (the first time only)**
 

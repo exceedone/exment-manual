@@ -41,6 +41,16 @@ Hay 3 métodos. En todos se hace lo mismo (copia de seguridad → obtener el pro
 | **B. Hacerlo con comandos** | Quiere ejecutar cada paso usted mismo |
 | **C. Actualización automática** | Quiere pasar a la versión nueva automáticamente, cada día ([Actualización automática](/es/update_auto)) |
 
+**Una vez, antes de actualizar (Composer 2.9 o posterior)**
+
+Ejecute esto una vez en la carpeta de Exment (la raíz del proyecto). Hace falta para A, B y C.
+
+~~~
+composer config audit.ignore PKSA-2q83-1815-s24b
+~~~
+
+- La comprobación de seguridad de dependencias de Composer 2.9 o posterior bloquea, por el aviso `PKSA-2q83-1815-s24b`, la biblioteca PDF antigua que usa Exment (tecnickcom/tcpdf 6), y `composer update` se detiene con un error. El aviso trata de cargar archivos de internet en un PDF; Exment no usa esa función. Este comando excluye de la comprobación solo este aviso. Dejará de ser necesario cuando Exment pase a la nueva biblioteca PDF; las notas de actualización indicarán cuándo quitarlo.
+
 #### A. Script de actualización (recomendado)
 **(1) Descargar el script (solo la primera vez)**
 

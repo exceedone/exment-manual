@@ -41,6 +41,16 @@
 | **B. 用命令进行** | 想自己一个一个地执行 |
 | **C. 自动更新** | 想每天自动升级到新版本（[自动更新](/zh/update_auto)） |
 
+**事先执行一次（Composer 2.9 及以上）**
+
+在 Exment 的文件夹（项目根目录）中执行一次以下命令。A、B、C 都需要。
+
+~~~
+composer config audit.ignore PKSA-2q83-1815-s24b
+~~~
+
+- Composer 2.9 及以上版本的依赖包安全检查，会因安全公告 `PKSA-2q83-1815-s24b` 而阻止 Exment 使用的旧 PDF 库（tecnickcom/tcpdf 6），`composer update` 会报错停止。该公告涉及把互联网上的文件读入 PDF 的功能，Exment 不使用此功能。此命令只把这一条公告排除在检查之外。Exment 换用新的 PDF 库后就不再需要，届时会在更新说明中告知何时删除。
+
 #### A. 更新批处理（推荐）
 **(1) 下载批处理（只在第 1 次）**
 
