@@ -200,4 +200,4 @@ ibisOffice là phần mềm của ibis inc., có giấy phép kép: AGPL-3.0-onl
 - [README (GitHub)](https://github.com/exceedone/exment-plugins/blob/main/groupware/README.md)
 
 ## Trang tiếp theo
-[Ghi chú phát hành](/release_note)
+[Công cụ SNS](/vi/plugin_sns)

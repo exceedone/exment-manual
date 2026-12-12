@@ -106,6 +106,7 @@
         * [从 Backlog 导入](/zh/plugin_pm_backlog)
       * [支持服务台](/zh/plugin_support_desk)
       * [Groupware](/zh/plugin_groupware)
+      * [SNS 工具](/zh/plugin_sns)
       * [销售](/zh/plugin_crm)
       * [单据](/zh/plugin_sales)
       * [资产管理](/zh/plugin_assets)
