@@ -18,8 +18,10 @@ Exment では、[ログイン設定](/ja/login_setting)でシングルサイン�
 1. 次のコマンドを、Exment のルートディレクトリで実行します。
 
 ~~~
-composer require aacotroneo/laravel-saml2
+composer require -W onelogin/php-saml:^4.6 robrichards/xmlseclibs:^4.0.2
 ~~~
+
+> ※Exment v7.3.10・v7.2.14 以降のコマンドです。前の版は `aacotroneo/laravel-saml2` を使っていました。前の版で SAML を使っているサイトは、[アップデート](/ja/update)の手順で onelogin/php-saml 4.6 に切り替えてください。
 
 2. 各 SAML プロバイダで、Exment 用のアプリケーションを作成します。  
 ※callback URL は次のとおりです。  

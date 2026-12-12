@@ -51,6 +51,20 @@ composer config audit.ignore PKSA-2q83-1815-s24b
 
 - Composer 2.9 以上は、依存パッケージのセキュリティの確かめ（`PKSA-2q83-1815-s24b`）で、Exment が使う古い PDF のライブラリー（tecnickcom/tcpdf 6）を入れず、`composer update` がエラーで止まります。これは PDF にインターネット上のファイルを読みこむ機能の問題で、Exment はこの機能を使いません。このコマンドは、この 1 件だけを確かめから外します。Exment が新しい PDF のライブラリーに移ったら要らなくなります（外す時期は、そのときの更新の案内でお知らせします）。
 
+**SAML を使うサイトと、exment-boilerplate から作ったサイト（v7.3.10・v7.2.14 から）**
+
+v7.3.10・v7.2.14 以降に上げる前に、Exment のフォルダーで次のコマンドを 1 回だけ実行してください。exment-boilerplate から作ったサイトは、SAML を使っていなくても要ります（`composer.json` に `onelogin/php-saml` ^3.11 と `aacotroneo/laravel-saml2` が書かれているためです）。A・B・C のどれでも要ります。
+
+~~~
+composer remove --no-update aacotroneo/laravel-saml2
+composer require -W onelogin/php-saml:^4.6 robrichards/xmlseclibs:^4.0.2
+~~~
+
+- 上流のセキュリティ情報に合わせて、Exment は SAML に onelogin/php-saml 4.6（robrichards/xmlseclibs 4.0.2）を使います。`composer.json` が古いライブラリーを求めているあいだは、`composer update` で新しい Exment が入りません。
+- このあと、いつもどおり `composer update` と `php artisan exment:update`（またはアップデートバッチ）を実行してください。
+- Xserver では、2 つのコマンドに `--ignore-platform-reqs` を付けてください（B を参照）。
+- IdP がアサーションを RSA-1.5 の鍵の受け渡しで暗号化している場合は、RSA-OAEP に切り替えてください（onelogin/php-saml 4.6 は、初期設定で RSA-1.5 を受け付けません）。
+
 #### A. アップデートバッチ（おすすめ）
 **(1) バッチをダウンロードする（初回のみ）**
 
