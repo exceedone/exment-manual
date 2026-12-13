@@ -1,7 +1,7 @@
 # アップデート
 Exment を新しいバージョンにアップデートする手順を説明します。このページは、サーバーで作業するインフラ担当者向けです。  
 各バージョンの変更内容は、[リリースノート](/ja/release_note)をご覧ください。  
-覚えるコマンドは `php artisan exment:update` だけです。版ごとの使い方と `exment:upgrade` との違いは、[Exment の更新（update と upgrade）](/ja/update_vs_upgrade)をご覧ください。
+覚えるコマンドは `php artisan exment:update` だけです。版ごとの使い方は、[Exment の更新（update と upgrade）](/ja/update_vs_upgrade)をご覧ください。
 
 ## アップデートの流れ
 1. **現在のバージョンを確認する**
@@ -98,7 +98,7 @@ composer config audit.ignore PKSA-2q83-1815-s24b
   上の 1 行は、注文書から古い部品を消し、新しい部品に書きかえてから、アップデートしています。  
   一度流せば注文書が新しくなるので、次からは、いつもの composer update で新しい版になります。
 
-  > 次の 7.3.11 では、注文書が古いままでも上がれるように、Exment の側を変える予定です。
+  > 次の 7.3.12 では、注文書が古いままでも上がれるように、Exment の側を変える予定です。
 
 - SAML ログインで、IdP がアサーションを RSA-1.5 で暗号化している場合は、先に IdP の設定を RSA-OAEP に切り替えてください。
 - `composer config audit.ignore PKSA-2q83-1815-s24b` は、Composer 2.9 以降で PDF のライブラリのセキュリティ情報のために composer update が止まらないようにする設定です（Exment はその機能を使っていません）。
@@ -176,7 +176,7 @@ php artisan exment:update
 ~~~
 
 - 新しいバージョンの公開直後は、まだ取得できない場合があります。その場合は、10〜20 分待ってから、もう一度実行してください。
-- 版ごとに `--force` が要るか、`exment:upgrade` を使うときはいつかは、[Exment の更新（update と upgrade）](/ja/update_vs_upgrade)の早見表をご覧ください。
+- 版ごとに `--force` が要るかは、[Exment の更新（update と upgrade）](/ja/update_vs_upgrade)の早見表をご覧ください。
 - 本番環境（`APP_ENV=production`）では、データベースを更新する前に確認のメッセージが表示されます。対話できない環境（スクリプト・cron・CI）で実行する場合は、`php artisan exment:update --force` を使用してください。
 
 **レンタルサーバー（Xserver など）のとき**
