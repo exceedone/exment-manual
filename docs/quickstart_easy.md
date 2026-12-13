@@ -62,7 +62,7 @@ Example 3 (XServer): $HOME/domain.com.foobar/exment/
 <a href="https://exment.net/downloads/en/exment_v4_4_2.zip" target="_blank">[Exment zip file (the last version that runs on PHP 7.4: v4.4.2)]</a>
 
 ## Installation of initial data
-Install Exment by following the guidance on the screen. There are four screens; the top of each shows where you are, such as "(1/4)".
+Install Exment by following the guidance on the screen. There are four screens to fill in; the top of each shows where you are, such as "(1/4)". After you press [Execute Install], the "Installing" screen appears and shows the progress (v7.3.0 or later).
 
 <svg class="flow" viewBox="0 0 760 130" role="img" aria-label="The screens of the installation">
 <title>Language and time zone, Database Settings, Check System Requirements, Initial Data Installation, then the initial setting screen</title>
@@ -125,6 +125,12 @@ This is the "Initial Data Installation" screen.
 
 > **Optional: password hashing cost**  
 > Passwords are hashed with bcrypt, and the default of the cost (rounds) is 12. To change it, add `BCRYPT_ROUNDS` to ".env". See [Manual installation](/quickstart_manual) for an example.
+
+### Installing screen
+When you press [Execute Install], the "Installing" screen appears. The installation goes on in several parts, and the screen shows the progress in this order: "Preparing the files" → "Creating the tables" → "Adding the initial data" → "Finishing". When it is done, the next screen appears by itself.
+
+- If you close the screen or it stops answering, open the URL of this site again in **the same browser**: the installation usually goes on from where it stopped. If you open it in another browser, "An install started in another browser is going on." is shown.
+- If "The install stopped." is shown, fix the reason, then press [Run again]. The details are written to `storage/logs/laravel.log` on the server. If it stopped while creating the tables, you may have to delete the tables created half way by hand.
 
 ### Setting completed
 When the installation is finished, the initial setting screen appears. Go on to the [Initial setting](/first_setting).

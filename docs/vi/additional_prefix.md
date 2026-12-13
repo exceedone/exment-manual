@@ -45,4 +45,19 @@ Hãy đổi cả các URL đã đăng ký ở hệ thống khác (xác thực v�
 | Plugin (trang) | (URL của Exment)/plugins/(URL) | (URL của Exment)/admin/plugins/(URL) | (URL của Exment)/admin184628/plugins/(URL) |
 
 
+### Ba tiền tố trên trang thiết lập (từ v8.0.0)
+Trang thiết lập của v8.0.0 có ba ô cho tiền tố của URL.
+
+| Ô | Ban đầu | `.env` |
+| ---- | ---- | ---- |
+| Site công khai | (trống) | `EXMENT_PUBLIC_ROUTE_PREFIX` |
+| Màn hình | `app` (ví dụ `http://localhost/app`) | `ADMIN_ROUTE_PREFIX` |
+| Cài đặt | `admin` (để dành cho phiên bản sau; chưa dùng) | `EXMENT_MANAGE_ROUTE_PREFIX` |
+
+- Trang cài bằng trang này có API tách khỏi màn hình, ở `/api` và `/oauth` (`EXMENT_API_ROUTE_PREFIX=` để trống).
+- Trang cập nhật từ v7.3 giữ nguyên mọi URL, kể cả API (`/admin/api` trên trang có "admin"). Khi `.env` không có `EXMENT_API_ROUTE_PREFIX`, API vẫn ở dưới `ADMIN_ROUTE_PREFIX` như trước.
+- Với `app`, hãy thêm `/app` vào URL màn hình trong hướng dẫn này (ví dụ `(URL Exment)/app/auth/login`).
+- Tiền tố của site công khai được biểu mẫu công khai dùng khi tính năng "Site công khai" đang bật ([Quản lý tính năng](/vi/feature)).
+- Không dùng được các từ Exment đang dùng (`api`, `oauth`, `publicform`, `forms`, `install`, `files`, v.v.).
+
 [←Quay lại danh sách thiết lập bổ sung](/vi/quickstart_more)

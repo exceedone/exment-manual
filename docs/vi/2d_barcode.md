@@ -48,7 +48,7 @@ Có thể chọn cột ID hoặc cột đánh số tự động (phải là duy 
 Thiết lập kích thước bố cục của mã vạch 2D. 
 Vui lòng xem bảng dưới đây.
 
-| Case | Cell width | Cell height | Margin right | Margin top | Column per page | Row per page | Column spacing | Row spacing |
+| Case | Chiều rộng ô | Chiều cao ô | Lề trái | Lề trên | Số cột mỗi trang | Số hàng mỗi trang | Khoảng cách cột | Khoảng cách hàng |
 | ---- | ---- | ---- | ---- | ---- | ---- | ---- | ---- | ---- |
 | 2x5 | 84 | 52 | 17 | 10.5 | 2 | 5 | 8 | 4 |
 | 2x6 | 83.8 | 42.3 | 19.3 | 21.5 | 2 | 6 | 3.8 | 0 |

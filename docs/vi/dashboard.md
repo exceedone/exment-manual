@@ -53,7 +53,7 @@ Khi có nhiều dashboard, dashboard được hiển thị đầu tiên khi mở
 ※ Chỉ có thể đặt "Mặc định" là "YES" cho một dashboard duy nhất.  
 Nếu đặt "YES" cho từ 2 dashboard trở lên, tất cả các dashboard khác ngoài dashboard được đặt "YES" sau cùng sẽ bị đổi thành "NO".
 
-#### Select number of columns (Chọn số cột)
+#### Bảng điều khiển - Hàng (n)
 Chọn số cột hiển thị trên mỗi hàng của dashboard.  
 Có thể hiển thị tối đa 4 cột trên một hàng.  
 ※ Khi tăng số cột, diện tích hiển thị của mỗi cột nhỏ đi.  

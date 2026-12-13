@@ -78,8 +78,8 @@ Excel や CSV から、データをまとめて入れます。一覧をファイ
 **🚀 [チューニング](/ja/tuning)**　`NEW（7.2.1）`  
 設定すると速くなる項目と、今の状態を一覧で見ます。いくつかは、この画面のボタンで変えられます。
 
-**🛡️ [セキュリティ（2 段階認証・IP の制限・セキュリティチェック）](/ja/security_check)**　`NEW（7.2.1）`  
-[2 段階認証](/ja/login_2factor)・[IP フィルター](/ja/additional_ip_filter) に加えて、7.2.1 からは、あぶない設定がないかを画面で確かめられます。
+**🛡️ [セキュリティ（二要素認証・IP の制限・セキュリティチェック）](/ja/security_check)**　`NEW（7.2.1）`  
+[二要素認証](/ja/login_2factor)・[IP フィルター](/ja/additional_ip_filter) に加えて、7.2.1 からは、あぶない設定がないかを画面で確かめられます。
 
 **💾 [バックアップ・リストア](/ja/backup)**　`標準`  
 データとファイルを保存して、あとで元に戻せます。決まった時間に自動でも保存できます。
@@ -104,7 +104,7 @@ Excel や CSV から、データをまとめて入れます。一覧をファイ
 | 社外の人に入力してもらう | [公開フォーム](/ja/publicform) |
 | ユーザーと組織を登録する | [ユーザー](/ja/user)・[組織](/ja/organization) |
 | だれが何を見られるか決める | [権限の概要](/ja/permission)・[役割グループ](/ja/role_group) |
-| ログインのしかたを決める（SSO・2 段階認証） | [ログイン設定](/ja/login_setting)・[2 段階認証](/ja/login_2factor) |
+| ログインのしかたを決める（SSO・二要素認証） | [ログイン設定](/ja/login_setting)・[二要素認証](/ja/login_2factor) |
 | ファイルをチームで共有する | [ファイル共有](/ja/file_server) |
 | 使う機能を選ぶ | [機能の管理](/ja/feature) |
 | ほかのシステムとつなぐ | [API](/ja/api)・[API キー](/ja/api_key) |
@@ -246,16 +246,16 @@ Exment（エクスメント）は、**ノーコードで自社の業務アプリ
             <div class="col-sm-6 tile">
                 <a href="#/ja/login_2factor_setting">
                     <div class="tile-inner">
-                        <h5>2段階認証設定</h5>
-                        <p>2段階認証の、管理者側の設定方法です。</p>
+                        <h5>二要素認証設定</h5>
+                        <p>二要素認証の、管理者側の設定方法です。</p>
                     </div>
                 </a>
             </div>
             <div class="col-sm-6 tile">
                 <a href="#/ja/login_2factor">
                     <div class="tile-inner">
-                        <h5>ログイン(2段階認証)</h5>
-                        <p>2段階認証を使用してのログイン手順を記載しております。</p>
+                        <h5>ログイン(二要素認証)</h5>
+                        <p>二要素認証を使用してのログイン手順を記載しております。</p>
                     </div>
                 </a>
             </div>

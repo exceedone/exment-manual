@@ -4,7 +4,7 @@ Hãy dùng khi muốn có trang hoàn toàn khác với chức năng chuẩn.
 Trang này giải thích cách làm plugin (Trang), lấy ví dụ là trang tìm kiếm YouTube.  
 
 ## Mở đầu
-Trang plugin của Exment được phát triển bằng framework PHP [Laravel](http://laravel.jp/) và thư viện màn hình quản trị [exment-admin-core](https://github.com/exceedone/exment-admin-core) (thư viện dựa trên laravel-admin / open-admin; ở v6.x trở về trước là laravel-admin).  
+Trang plugin của Exment được phát triển bằng framework PHP [Laravel](https://laravel.com/docs/12.x) và thư viện màn hình quản trị [exment-admin-core](https://github.com/exceedone/exment-admin-core) (thư viện dựa trên laravel-admin / open-admin; ở v6.x trở về trước là laravel-admin).  
 Khi phát triển trang, nên để người có kiến thức về Laravel phát triển.
 
 ※Các class của thư viện màn hình quản trị được ghi bằng namespace của Exment v7.0.0 trở đi ("ExmentAdminCore\Admin").  

@@ -52,8 +52,8 @@ If the IIS feature is not enabled on the server, first install the IIS feature.
 ### Preparing PHP
 Download and install PHP
 1. Access https://windows.php.net/download/
-2. Download the ZIP file of \[VC15 x64 Non Thread Safe\] of \[PHP 8.2\]  
-   > If you use a 32-bit version of Windows in a Windows 10 environment, download the ZIP file of \[VC15 x86 Non Thread Safe \]
+2. Download the ZIP file of \[VS16 x64 Non Thread Safe\] of \[PHP 8.2\]  
+   > If you use a 32-bit version of Windows in a Windows 10 environment, download the ZIP file of \[VS16 x86 Non Thread Safe \]
 3. Right-click the downloaded ZIP file and show its properties, check "Unblock" in \[Security\] on the \[General\] tab and click \[OK\]  
    ![Unblock](img/iis/iis_s04.png)
 4. Extract the contents of the ZIP file to a suitable folder (example: C:\PHP)
@@ -266,9 +266,9 @@ Install the PHP library management tool (Composer) that Exment needs
    ![Default Web Site](img/iis/iis_s11.png)
 5. Configure the virtual directory as follows  
    In the example, the alias (the path of the URL for accessing Exment) is "exment"  
-   For the physical path, set the path of the folder where you extracted the Exment ZIP file (example: C:\exment)
+   For the physical path, set the path of the public folder in the folder where you extracted the Exment ZIP file (example: C:\exment\public)
    - Alias: exment  
-   - Physical path: C:\Exment\public  
+   - Physical path: C:\exment\public  
    ![Add Virtual Directory](img/iis/iis_s12.png)
 6. Add "index.php" to the default documents  
    Select \[Default Web Site\] and open \[Default Document\] by double-clicking it  
@@ -306,8 +306,6 @@ Install the PHP library management tool (Composer) that Exment needs
     - Stop processing of subsequent rules: ON
 13. In the \[Actions\] pane, click \[Apply\]
 14. When "The changes have been successfully saved" is shown, click \[Back to Rules\]
-
-<!-- The steps after this need checking -->
 
 15. Set the access rights of the folder so that Laravel can write to it
     Give the write permission of the IIS run user (IIS_IUSRS) to the folder where you extracted the Exment ZIP and configured the virtual directory  
@@ -423,8 +421,8 @@ Note: the way to upgrade may differ depending on the environment, the time of in
 - Download the new PHP.  
 
    1. Access https://windows.php.net/download/
-   2. Download the ZIP file of \[VC15 x64 Non Thread Safe\] of \[PHP 8.2\]  
-      > If you use a 32-bit version of Windows in a Windows 10 environment, download the ZIP file of \[VC15 x86 Non Thread Safe \]
+   2. Download the ZIP file of \[VS16 x64 Non Thread Safe\] of \[PHP 8.2\]  
+      > If you use a 32-bit version of Windows in a Windows 10 environment, download the ZIP file of \[VS16 x86 Non Thread Safe \]
    3. Extract the contents of the ZIP file to the same path as the previous PHP.  
    Note: this assumes that the PATH is set in the environment variables.  
 

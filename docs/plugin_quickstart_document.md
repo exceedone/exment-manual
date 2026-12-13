@@ -33,7 +33,7 @@ The template they are based on is made in Excel format. The output file is also 
 You can make one at the following URL, for example.  
 https://www.famkruithof.net/uuid/uuidgen
 - Enter document for plugin_type.  
-- file_name is the file name used for the output. You can use [parameter variables](/params).
+- filename is the file name used for the output. You can use [parameter variables](/params).
 - target_tables is the table(s) to output from. If there are several, separate them with commas.
 - label is the label of the button for the document output.
 - icon is the icon of the button for the document output.

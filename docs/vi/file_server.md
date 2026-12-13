@@ -2,7 +2,7 @@
 Đặt thư mục và tệp vào không gian làm việc (workspace) của từng nhóm để chia sẻ. Có phân quyền theo thư mục, quản lý phiên bản, xem trước và thùng rác. Dùng được giống như thư viện tài liệu của Box hay SharePoint.  
 Nội dung tệp được đặt ở nơi lưu tệp của Exment (máy cục bộ, S3, Azure, FTP…, giữ nguyên thiết lập hiện tại).
 
-※Tính năng này dùng được từ Exment v7.2.1 trở đi. <!-- TODO: sửa theo phiên bản mà chia sẻ tệp được đưa vào master -->
+※Tính năng này dùng được từ Exment v7.2.1 trở đi.
 
 ## Bắt đầu sử dụng
 Chia sẻ tệp ban đầu là "Không sử dụng". Khi quản trị viên hệ thống đặt "Chia sẻ tệp" thành "Sử dụng" ở "Cài đặt quản trị" → "[Quản lý tính năng](/vi/feature)", mục "Chia sẻ tệp" sẽ hiện trên menu bên trái. Người được dùng (nhóm vai trò) cũng chọn được trong Quản lý tính năng.
@@ -52,15 +52,18 @@ Có 4 quyền. Quyền ở trên làm được mọi việc của quyền ở d�
 - Khi "Check out (đang chỉnh sửa)", người khác không thể sửa hoặc xóa tệp đó. Khi xong, hãy "Check in (kết thúc chỉnh sửa)". Người có quyền Quản lý có thể "Hủy check out".
 
 ## Xem trước
-Ảnh, video, âm thanh, PDF và văn bản xem được trên màn hình. Tệp Office (docx, xlsx, pptx) hiển thị khác nhau tùy theo sự chuẩn bị của máy chủ.
+Ảnh, video, âm thanh, PDF và văn bản xem được trên màn hình. Tệp Office (docx, xlsx, pptx) xem được bằng các cách sau.
 
-| Chuẩn bị của máy chủ | Cách hiển thị tệp Office |
-| --- | --- |
-| Có LibreOffice (`EXMENT_FILE_SERVER_SOFFICE_PATH`) | Chuyển thành PDF rồi hiển thị. |
-| Có plugin chính thức "Groupware" | "Mở bằng Office" mở chỉ đọc bằng Office trên trình duyệt (ibisOffice). Nếu có cả LibreOffice thì chuyển bằng tab. |
-| Không có cả hai | Chỉ hiển thị chữ trong tệp. Để xem đúng như hình thức, hãy tải xuống. |
+### Mở bằng Office của Groupware (khuyên dùng)
+Có plugin chính thức "Groupware" thì "Mở bằng Office" mở tệp chỉ đọc bằng Office trên trình duyệt (ibisOffice). Không cần LibreOffice hay Docker, và dùng được cả trên máy chủ thuê. Về việc chuẩn bị và thiết lập máy chủ Web, vui lòng xem [Groupware](/vi/plugin_groupware).
 
-Với ibisOffice của Groupware, không cần LibreOffice hay Docker, và dùng được cả trên máy chủ thuê. Về việc chuẩn bị và thiết lập máy chủ Web, vui lòng xem [Groupware](/vi/plugin_groupware).
+Nếu không có cả Groupware lẫn LibreOffice bên dưới thì chỉ hiển thị chữ trong tệp. Để xem đúng như hình thức, hãy tải xuống.
+
+### Tùy chọn: chuyển thành PDF trên máy chủ rồi hiển thị (LibreOffice)
+Khi muốn chuyển tệp Office thành PDF trên máy chủ rồi hiển thị, hãy thiết lập một trong các cách sau (nếu có cả hai thì dùng máy chuyển đổi). Nếu có cả Groupware thì chuyển bằng tab.
+
+- **Máy chuyển đổi trong mạng nội bộ (Gotenberg và LibreOffice)**: ghi URL vào `EXMENT_FILE_SERVER_SOFFICE_URL` (ví dụ: `http://office:3000`; `docker-compose.office.yml` của docker-exment). Tệp Office có thể đi đọc URL bên ngoài, nên hãy đặt nó trong mạng không ra được bên ngoài.
+- **LibreOffice trên cùng máy chủ**: ghi vị trí của soffice vào `EXMENT_FILE_SERVER_SOFFICE_PATH`.
 
 ※Các tệp html, svg… vì lý do an toàn không hiển thị trên màn hình, chỉ tải xuống được.
 
@@ -100,12 +103,11 @@ Dùng "Tìm kiếm" để tìm theo tên tệp, giá trị cột và chữ trong
 - Bình thường tìm trong cơ sở dữ liệu. Khi đặt `EXMENT_FILE_SERVER_MEILI=true`, sẽ tìm bằng [Meilisearch](/vi/additional_meilisearch) (dùng chỉ mục riêng `exment_files`, khác với tìm kiếm toàn văn của dữ liệu).
 
 ## Phê duyệt, lưu giữ pháp lý, thời hạn lưu giữ
-<!-- TODO: kiểm tra khi P5 (exment PR #1859) được đưa vào -->
 | Tính năng | Nội dung |
 | --- | --- |
 | Phê duyệt | Khi đặt "cần phê duyệt" trong "Quy tắc" của thư mục, tệp đưa vào sẽ thành "Chờ phê duyệt". Cho đến khi được phê duyệt, chỉ người tải lên và người quản lý xem được. Người có quyền Quản lý thực hiện "Phê duyệt" hoặc "Trả lại". |
 | Lưu giữ pháp lý | Khi gắn cho không gian làm việc, thư mục, tệp thì không xóa được nữa. Phiên bản cũ cũng không bị mất. Chỉ quản trị viên hệ thống mới gắn, gỡ được (người có quyền Quản lý chỉ xem). |
-| Thời gian lưu giữ | Khi quyết định số ngày trong cài đặt không gian làm việc, tệp không xóa được trong số ngày đó. Chỉ quản trị viên hệ thống mới quyết định, gỡ được (người có quyền Quản lý chỉ xem). |
+| Thời gian lưu giữ | Khi quyết định số ngày trong cài đặt không gian làm việc, tệp không xóa được trong số ngày đó kể từ ngày tạo. Nếu chọn "Chuyển vào thùng rác" ở "Sau thời gian lưu giữ", tệp đã quá số ngày sẽ tự động được chuyển vào thùng rác trong lần dọn dẹp hằng ngày (trừ tệp đang lưu giữ pháp lý). Chỉ quản trị viên hệ thống mới quyết định, gỡ được (người có quyền Quản lý chỉ xem). |
 | Người có thể tải xuống | Người có quyền thấp hơn quyền đã định thì chỉ xem (xem "Chỉ xem" ở dưới). |
 | Hình mờ (watermark) | Hiển thị tên người đang xem và ngày giờ chồng lên bản xem trước. |
 | Nhật ký thao tác | Ghi lại việc hiển thị, tải xuống, tải lên, xóa, đổi quyền, liên kết chia sẻ, v.v. Xuất được ra CSV. |
@@ -126,7 +128,7 @@ Mỗi lần xem đều được ghi vào nhật ký thao tác.
 - **Xử lý hằng ngày**: việc tự động xóa thùng rác chạy bằng `php artisan exment:file-server-purge` (3:30 mỗi ngày). Hãy thiết lập [lịch tác vụ](/vi/additional_task_schedule).
 - **Hàng đợi (queue)**: ảnh thu nhỏ, xem trước và trích chữ chạy trên hàng đợi.
 - **Trích chữ lại**: `php artisan exment:file-server-index` trích chữ của các tệp chưa làm và tạo lại chỉ mục của Meilisearch.
-- **Phần mềm khác** (cái nào không có thì vẫn chạy được): LibreOffice (xem trước Office), pdftotext (chữ của PDF), tesseract (OCR), Meilisearch (tìm nhanh).
+- **Phần mềm khác** (cái nào không có thì vẫn chạy được): LibreOffice (chuyển tệp Office thành PDF để hiển thị; không cần khi dùng Office của Groupware), pdftotext (chữ của PDF), tesseract (OCR), Meilisearch (tìm nhanh).
 - **Chạy LibreOffice không có mạng**: tệp Office có thể đi đọc URL bên ngoài. Ghi lệnh đặt trước LibreOffice vào `EXMENT_FILE_SERVER_SOFFICE_PREFIX` thì chuyển đổi được mà không có mạng (ví dụ: `unshare -rn`, `firejail --net=none --quiet`). Hãy kiểm tra trước xem lệnh đó có dùng được trên máy chủ không.
 - **Giới hạn tải lên**: tệp lớn được gửi theo từng phần. Mỗi tệp tối đa 2 GB (`EXMENT_FILE_SERVER_MAX_FILE_SIZE`), mỗi người được để dở tối đa 20 lượt tải lên (`EXMENT_FILE_SERVER_MAX_UPLOADS`), tổng của chúng tối đa 10 GB (`EXMENT_FILE_SERVER_MAX_UPLOAD_BYTES`). Lượt tải lên đang dở cũng được tính vào dung lượng của không gian làm việc. Lượt nào 60 phút không có gì gửi đến thì không tính, và bị xóa khi người đó bắt đầu lượt tiếp theo.
 
@@ -143,6 +145,7 @@ Mỗi lần xem đều được ghi vào nhật ký thao tác.
 | `EXMENT_FILE_SERVER_SHARE_PATH` | `share` | Phần đầu của URL liên kết chia sẻ |
 | `EXMENT_FILE_SERVER_SHARE_PASSWORD_MIN` | `8` | Số ký tự ngắn nhất của mật khẩu liên kết chia sẻ |
 | `EXMENT_FILE_SERVER_SHARE_WEB_IP_FILTER` | `false` | Có áp dụng bộ lọc IP của Web cho cả liên kết chia sẻ không |
+| `EXMENT_FILE_SERVER_SOFFICE_URL` | không có | URL của máy chuyển đổi trong mạng nội bộ (Gotenberg và LibreOffice). Được dùng trước SOFFICE_PATH |
 | `EXMENT_FILE_SERVER_SOFFICE_PATH` | không có | Vị trí của LibreOffice (soffice) |
 | `EXMENT_FILE_SERVER_SOFFICE_PREFIX` | không có | Lệnh đặt trước LibreOffice (để chạy không có mạng) |
 | `EXMENT_FILE_SERVER_PDFTOTEXT_PATH` | không có | Vị trí của pdftotext |
@@ -152,6 +155,7 @@ Mỗi lần xem đều được ghi vào nhật ký thao tác.
 | `EXMENT_FILE_SERVER_NOTIFY` | `true` | Có gửi thông báo theo dõi không |
 
 ## Mục liên quan
+- [Mở chia sẻ tệp bằng WebDAV](/vi/file_server_webdav) (v7.3.2 trở lên)
 - [Quản lý tính năng](/vi/feature)
 - [Thiết lập nơi lưu tệp](/vi/additional_file_saveplace)
 - [Lịch tác vụ](/vi/additional_task_schedule)

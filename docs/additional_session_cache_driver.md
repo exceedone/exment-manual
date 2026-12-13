@@ -13,23 +13,29 @@ There are steps on the Redis server side and steps on the Web server side.
 Note: When you use an external service such as AWS Redis, the Redis server side steps are not needed. Set only the Web server side.
 
 #### Redis server side
-> This is the procedure for setting on CentOS.
+> This is the procedure for setting on AlmaLinux 9, Rocky Linux 9 and RHEL 9.  
+> For Amazon Linux 2023 and Ubuntu, read the package name, the setting file and the service name as in the following table.
+
+| OS | Install command | Setting file | Service name |
+| ---- | ---- | ---- | ---- |
+| AlmaLinux 9, Rocky Linux 9, RHEL 9 | `dnf install -y redis` | /etc/redis/redis.conf | redis |
+| Amazon Linux 2023 | `dnf install -y redis6` | /etc/redis6/redis6.conf | redis6 |
+| Ubuntu 24.04 | `apt install -y redis-server` | /etc/redis/redis.conf | redis-server |
 
 **(1) Run the following commands.**
 
 ~~~
-yum -y install epel-release
-yum install -y redis
+dnf install -y redis
 systemctl enable redis
 ~~~
 
 **(2) Run the following command and change the Redis settings.**
 
 ~~~
-vi /etc/redis.conf
+vi /etc/redis/redis.conf
 
 ####Change the bind line as follows
-#bind 127.0.0.1
+#bind 127.0.0.1 -::1
 bind 0.0.0.0
 ~~~
 
@@ -44,10 +50,16 @@ firewall-cmd --zone=from_webserver --add-service=redis
 firewall-cmd --reload
 ~~~
 
+Note: on Ubuntu, set it with ufw as follows. When you use Amazon Linux 2023 on EC2, set it in the security group.
+
+~~~
+ufw allow from 192.168.137.0/24 to any port 6379 proto tcp
+~~~
+
 **(4) Start the service.**
 
 ~~~
-systemctl start redis.service
+systemctl start redis
 ~~~
 
 #### Web server side

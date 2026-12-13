@@ -1,15 +1,17 @@
 # Dựng môi trường bằng AWS - Cấu hình đơn
-Đây là các bước cài Exment trên Amazon Linux2 của AWS.  
+Đây là các bước cài Exment trên Amazon Linux 2023 của AWS.  
 Bắt đầu từ việc cài máy chủ Web, dựng từ chỗ chưa có gì.  
 Các bước này dành cho **cấu hình đơn giản với 1 máy chủ Web**.  
 ※Với cấu hình AWS dự phòng (nhiều máy chủ Web), vui lòng xem [Dựng môi trường bằng AWS - Cấu hình dự phòng](/vi/install_aws).
 
 ## Môi trường
 Các bước ở trang này được dựng với môi trường sau.
-- Amazon Linux 2
-- Apache 2.4.53
-- PHP 8.2.x
-- MySQL 8.4.x
+- Amazon Linux 2023
+    - AMI Amazon Linux 2023 mới nhất (64-bit (x86))
+    - Loại instance : tùy ý (ví dụ : t3.micro)
+- Apache 2.4.x
+- PHP 8.3.x (php-fpm)
+- MySQL 8.4.x (trên máy chủ khác, như Amazon RDS)
 
 
 ## Lưu ý
@@ -20,6 +22,8 @@ Các bước ở trang này được dựng với môi trường sau.
 Các kiến thức IT chung như SSH, tạo cơ sở dữ liệu, lệnh Linux không được ghi ở đây. Mong bạn thông cảm.
 
 - Khi có lỗi trong lúc cài đặt, vui lòng xem [Xử lý sự cố](/vi/troubleshooting).
+
+- Các bước này được soạn dựa trên [hướng dẫn của AWS](https://docs.aws.amazon.com/linux/al2023/ug/ec2-lamp-amazon-linux-2023.html).
 
 
 ## Các bước cài đặt trên Linux
@@ -35,37 +39,22 @@ Chỉ làm khi cần. Đây là các bước cài MySQL khi dựng riêng máy c
 
 ### Máy chủ Web
 
-- Trước tiên, cập nhật package.
+- Chạy các lệnh sau để cập nhật package và cài các phần mềm cần thiết.
 
 ~~~
-sudo yum -y update
+sudo dnf -y update
+sudo dnf -y install httpd wget unzip mariadb1011-client-utils
+sudo dnf -y install php8.3 php8.3-fpm php8.3-mysqlnd php8.3-pdo php8.3-gd php8.3-mbstring php8.3-xml php8.3-intl php8.3-zip php8.3-bcmath php8.3-opcache php8.3-sodium
 ~~~
 
-- Kiểm tra các phiên bản PHP có thể cài.  
-※Nếu phiên bản khác PHP8.2 đang được bật (enabled), hãy tắt đi.
+※Cài PHP 8.3 cho phù hợp với môi trường hoạt động của Exment 7.3 ([Máy chủ](/vi/server?id=môi-trường-hoạt-động)). `mariadb1011-client-utils` cung cấp lệnh `mysql` và `mysqldump` (Exment dùng khi sao lưu). Dù không cài MySQL trên cùng máy chủ, vẫn cần các lệnh này.
+
+- Chạy các lệnh sau để khởi động php-fpm và Apache, và thiết lập tự khởi động.  
+Trên Amazon Linux 2023, Apache chạy PHP thông qua php-fpm.
 
 ~~~
-sudo amazon-linux-extras | grep php
-~~~
-
-- Sau khi kiểm tra rằng có "php8.2", hãy cài đặt.
-
-~~~
-sudo amazon-linux-extras install -y php8.2
-~~~
-
-- Cài các thư viện cần thiết khác.
-
-~~~
-sudo yum install -y httpd git
-sudo yum -y install php-pecl-zip.x86_64 php-xml.x86_64 php-mbstring.x86_64 php-gd.x86_64 php-sodium.x86_64 php-dom.x86_64
-~~~
-
-- Chạy các lệnh sau để khởi động Apache và thiết lập tự khởi động.
-
-~~~
-sudo systemctl start httpd
-sudo systemctl enable httpd
+sudo systemctl start php-fpm httpd
+sudo systemctl enable php-fpm httpd
 ~~~
 
 - Tạo vùng swap (vùng đĩa được dùng khi thiếu bộ nhớ).
@@ -87,11 +76,18 @@ php -r "unlink('composer-setup.php');"
 sudo mv composer.phar /usr/local/bin/composer
 ~~~
 
-- Sửa php.ini khi cần.  
-Đặc biệt, khi thay đổi lượng bộ nhớ sử dụng, thời gian timeout, v.v. nêu ở [Thay đổi giá trị thiết lập PHP](/vi/additional_php_ini), hãy sửa tệp này.
+- Đổi các giá trị thiết lập của PHP thành giá trị khuyến nghị cho Exment ("Thiết lập khuyến nghị" ở trang [Máy chủ](/vi/server?id=thiết-lập-khuyến-nghị)). Chạy các lệnh sau để tạo tệp thiết lập và khởi động lại php-fpm.  
+Khi thay đổi lượng bộ nhớ sử dụng, thời gian timeout, v.v. nêu ở [Thay đổi giá trị thiết lập PHP](/vi/additional_php_ini), cũng hãy sửa tệp này.
 
 ~~~
-sudo vi /etc/php.ini
+sudo tee /etc/php.d/99-exment.ini <<'EOF'
+memory_limit = 512M
+max_input_vars = 3000
+upload_max_filesize = 10M
+post_max_size = 10M
+max_execution_time = 180
+EOF
+sudo systemctl restart php-fpm
 ~~~
 
 - Sửa httpd.conf.
@@ -104,7 +100,6 @@ sudo vi /etc/httpd/conf/httpd.conf
 <VirtualHost *:80>
   DocumentRoot /var/www/exment/public
   <Directory /var/www/exment/public>
-    Allow from all
     AllowOverride All
     Require all granted
   </Directory>
@@ -124,23 +119,6 @@ sudo systemctl restart httpd
 sudo usermod -a -G apache ec2-user
 ~~~
 
-- **(Chỉ khi không cài MySQL trên cùng máy chủ)**  
-Dù không cài MySQL trên cùng máy chủ, vẫn cần cài mysql client để chạy được lệnh mysql.  
-※Khi cài MySQL trên cùng máy chủ, hãy bỏ qua bước này.
-
-~~~
-sudo rpm -ivh https://dev.mysql.com/get/mysql84-community-release-el7-2.noarch.rpm
-sudo rpm --import https://repo.mysql.com/RPM-GPG-KEY-mysql-2023
-
-# Chạy lệnh này để kiểm tra xem có mysql-community-client không
-sudo yum search mysql-community-client
-# Nếu lệnh trên hiện thông báo không tồn tại như "Error: Unable to find a match: mysql-community-client", hãy chạy lệnh dưới đây trước
-sudo yum -y module disable mysql
-
-# Cài mysql-community-client
-sudo yum -y install mysql-community-client
-~~~
-
 - Đặt Exment lên máy chủ. Tải tệp Exment mới nhất và giải nén.  
 ※Đây là các bước của cách cài đặt đơn giản. Với cài đặt thủ công, hãy xem trang [Cài đặt thủ công](/vi/quickstart_manual) để đặt.
 
@@ -158,7 +136,6 @@ cd exment
 # Thêm quyền tối thiểu
 sudo chmod 0775 /var/www/exment
 sudo chown -R ec2-user:apache /var/www/exment
-sudo setfacl -m u:apache:rwx -R /var/www/exment
 
 # Chạy lệnh sau để cấp quyền cho thư mục. Thực hiện 1 hoặc 2
 # 1. Với cài đặt đơn giản
@@ -167,9 +144,17 @@ sudo php artisan exment:setup-dir --easy=1
 sudo php artisan exment:setup-dir
 ~~~
 
+- Trên trình duyệt của máy tính bạn, mở địa chỉ IP của máy chủ Web vừa tạo và hoàn tất cài đặt ban đầu của Exment.
+
+- ※Nếu đã cài bằng cách cài đặt đơn giản, hãy chạy lệnh sau sau khi hoàn tất cài đặt ban đầu. Lệnh này trả lại các quyền chỉ cần trong lúc cài đặt.
+
+~~~
+php artisan exment:setup-dir --easy_clear=1
+~~~
+
 
 #### Khi đổi thiết lập máy chủ Web
-- Khi đã cập nhật Exment, cập nhật tệp PHP hoặc đổi giá trị thiết lập, hãy chạy lệnh sau.
+- Khi đã cập nhật Exment, cập nhật tệp PHP hoặc đổi giá trị thiết lập, hãy chạy lệnh sau. PHP chạy trên php-fpm nên cần khởi động lại php-fpm.
 
 ~~~
 sudo systemctl restart php-fpm
@@ -180,61 +165,41 @@ sudo systemctl restart php-fpm
 ## Xử lý khi nâng phiên bản PHP
 Khi đổi phiên bản PHP, hãy nâng phiên bản theo các bước sau.  
 ※Trong lúc nâng phiên bản, không truy cập được Exment.  
-※Ví dụ dưới đây là các bước nâng từ PHP8.0 lên PHP8.2.  
-※Giả định rằng PHP được cài bằng Extras Library (amazon-linux-extras) của Amazon Linux 2.  
+※Ví dụ dưới đây là các bước nâng từ PHP 8.2 lên PHP 8.3 trên Amazon Linux 2023. Với phiên bản khác, các bước giống nhau: hãy đổi "8.2" và "8.3" trong lệnh cho phù hợp.  
+※Trên Amazon Linux 2023, mỗi phiên bản PHP có package riêng (php8.2, php8.3, v.v.). Mỗi lúc chỉ cài được 1 phiên bản, nên hãy gỡ phiên bản cũ rồi mới cài phiên bản mới.  
+※Không thể đổi trực tiếp máy chủ Amazon Linux 2 thành Amazon Linux 2023. Hãy tạo mới máy chủ Amazon Linux 2023, cài Exment theo các bước ở trang này, rồi chuyển dữ liệu bằng [Sao lưu](/vi/backup).  
 ※Cách nâng phiên bản có thể khác nhau tùy theo môi trường, thời điểm đưa vào, phiên bản và cách cài đặt.  
 
-- Kiểm tra rằng package amazon-linux-extras đã được cài.
-
-~~~
-which amazon-linux-extras
-# Nếu chưa được cài, hãy cài bằng lệnh dưới đây.
-# sudo yum install -y amazon-linux-extras
-~~~
-
-- Kiểm tra phiên bản PHP và các topic của Extras Library.  
-※Hãy kiểm tra 3 điều sau. Phiên bản PHP là 8.0.X. Topic PHP8.0 là enabled. Có topic PHP8.2.
+- Kiểm tra phiên bản PHP hiện tại và các package PHP đã cài.
 
 ~~~
 php -v
-amazon-linux-extras | grep php
+rpm -qa 'php*'
 ~~~
 
-- Tắt topic PHP8.0.  
+- Gỡ các package PHP 8.2 đã cài.  
+※Các giá trị thiết lập ghi trong `/etc/php.d/99-exment.ini` vẫn còn sau khi gỡ.
 
 ~~~
-sudo amazon-linux-extras disable php8.0
+sudo dnf -y remove 'php8.2*'
 ~~~
 
-- Làm trống thư mục PHP.  
+- Cài PHP 8.3 và các extension cần thiết.
 
 ~~~
-sudo yum -y remove php\*
+sudo dnf -y install php8.3 php8.3-fpm php8.3-mysqlnd php8.3-pdo php8.3-gd php8.3-mbstring php8.3-xml php8.3-intl php8.3-zip php8.3-bcmath php8.3-opcache php8.3-sodium
 ~~~
 
-- Bật topic PHP8.2 rồi cài đặt.
-
-~~~
-sudo amazon-linux-extras enable php8.2
-sudo amazon-linux-extras install -y php8.2
-~~~
-
-- Cài các extension của PHP.  
-
-~~~
-sudo yum -y install php-xml.x86_64 php-mbstring.x86_64 php-gd.x86_64 php-sodium.x86_64 php-dom.x86_64
-~~~
-
-- Kiểm tra rằng phiên bản PHP là 8.2.X, topic PHP8.0 là disabled và topic PHP8.2 là enabled.
+- Kiểm tra rằng phiên bản PHP là 8.3.X.
 
 ~~~
 php -v
-amazon-linux-extras | grep php
 ~~~
 
-- Chạy các lệnh sau.
+- Chạy các lệnh sau. Khi gỡ php-fpm, thiết lập tự khởi động cũng bị tắt, nên hãy bật lại.
 
 ~~~
+sudo systemctl enable php-fpm
 sudo systemctl restart php-fpm
 sudo systemctl restart httpd
 ~~~

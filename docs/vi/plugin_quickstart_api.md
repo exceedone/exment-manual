@@ -3,7 +3,7 @@
 Hãy dùng khi muốn thêm chức năng không có trong [tài liệu tham khảo API](https://exment.net/reference/ja/webapi.html).
 
 ## Mở đầu
-Plugin API của Exment được phát triển bằng framework PHP [Laravel](http://laravel.jp/).  
+Plugin API của Exment được phát triển bằng framework PHP [Laravel](https://laravel.com/docs/12.x).  
 Khi phát triển API, chúng tôi đặc biệt khuyên người phát triển nên có kiến thức về Laravel.
 
 ## Cách tạo

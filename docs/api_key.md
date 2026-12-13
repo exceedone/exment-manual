@@ -31,7 +31,7 @@ This page is for users who want to use Exment from their own scripts or AI tools
 | Name | A name that tells what the key is for |
 | What it can do | "Read only" (me, table_read, view_read, value_read, workflow_read, notify_read), "For MCP" (what the tools of the [MCP server](/mcp) read), or "Choose" to pick the scopes |
 | Tables | All the tables you can see, or only the chosen tables. With chosen tables, only the API of those tables and your own information (me) can be called |
-| Allowed IP addresses | One per line (ranges allowed). Empty: from anywhere (the site-wide API IP filter still applies) |
+| Allowed IP addresses | One per line (ranges allowed). IPv4 and IPv6 (from 7.3.0: `2001:db8::/32`, `2001:db8:1:2::/64`). Empty: from anywhere (the site-wide API IP filter still applies) |
 | End date | 7, 30, 90 (default), 180 or 365 days. People who log in with SSO: at most 30 days |
 | Client certificate | With the SHA-256 fingerprint of a certificate, the key works only with that certificate (the front web server checks it) |
 | Current password | Enter your password when you make a key. People who log in with SSO sign in again shortly before |

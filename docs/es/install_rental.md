@@ -41,8 +41,6 @@ No explica conocimientos generales de informática, como SSH, la creación de ba
 ### En Xserver
 ※ El funcionamiento se ha comprobado con el plan X10.
 
-<iframe width="560" height="420" src="https://www.youtube.com/embed/RB6i0F2fev0" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-
 **(1) Crear el MySQL**
 
 Cree antes el MySQL para Exment.

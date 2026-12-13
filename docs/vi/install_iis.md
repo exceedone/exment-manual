@@ -52,8 +52,8 @@ Nếu chức năng IIS chưa được bật trên máy chủ, trước tiên hã
 ### Chuẩn bị PHP
 Tải và cài PHP
 1. Truy cập https://windows.php.net/download/
-2. Tải tệp ZIP \[VC15 x64 Non Thread Safe\] của \[PHP 8.2\]  
-   > Nếu dùng Windows bản 32 bit trong môi trường Windows 10, hãy tải tệp ZIP \[VC15 x86 Non Thread Safe \]
+2. Tải tệp ZIP \[VS16 x64 Non Thread Safe\] của \[PHP 8.2\]  
+   > Nếu dùng Windows bản 32 bit trong môi trường Windows 10, hãy tải tệp ZIP \[VS16 x86 Non Thread Safe \]
 3. Bấm chuột phải vào tệp ZIP đã tải để mở Properties, đánh dấu "Unblock" ở \[Security\] trong tab \[General\] rồi bấm \[OK\]  
    ![Unblock](../img/iis/iis_s04.png)
 4. Giải nén nội dung tệp ZIP vào một thư mục thích hợp (ví dụ C:\PHP)
@@ -266,9 +266,9 @@ Cài công cụ quản lý thư viện PHP (Composer) mà Exment cần
    ![Default Web Site](../img/iis/iis_s11.png)
 5. Cấu hình virtual directory như sau  
    Trong ví dụ, alias (đường dẫn của URL để truy cập Exment) là "exment"  
-   Ở physical path, đặt đường dẫn của thư mục đã giải nén tệp ZIP của Exment (ví dụ C:\exment)
+   Ở physical path, đặt đường dẫn của thư mục public trong thư mục đã giải nén tệp ZIP của Exment (ví dụ C:\exment\public)
    - Alias: exment  
-   - Physical path: C:\Exment\public  
+   - Physical path: C:\exment\public  
    ![Add Virtual Directory](../img/iis/iis_s12.png)
 6. Thêm "index.php" vào default document  
    Chọn \[Default Web Site\] rồi bấm đúp để mở \[Default Document\]  
@@ -306,8 +306,6 @@ Cài công cụ quản lý thư viện PHP (Composer) mà Exment cần
     - Stop processing of subsequent rules: ON
 13. Ở pane \[Actions\], bấm \[Apply\]
 14. Khi "The changes have been successfully saved" hiện ra, bấm \[Back to Rules\]
-
-<!-- Các bước sau đây cần kiểm tra lại -->
 
 15. Thiết lập quyền truy cập của thư mục để Laravel ghi được
     Cấp quyền ghi cho người dùng chạy IIS (IIS_IUSRS) đối với thư mục đã giải nén ZIP của Exment và đã cấu hình virtual directory  
@@ -423,8 +421,8 @@ Khi đổi phiên bản PHP, hãy nâng phiên bản theo các bước sau.
 - Tải PHP mới.  
 
    1. Truy cập https://windows.php.net/download/
-   2. Tải tệp ZIP \[VC15 x64 Non Thread Safe\] của \[PHP 8.2\]  
-      > Nếu dùng Windows bản 32 bit trong môi trường Windows 10, hãy tải tệp ZIP \[VC15 x86 Non Thread Safe \]
+   2. Tải tệp ZIP \[VS16 x64 Non Thread Safe\] của \[PHP 8.2\]  
+      > Nếu dùng Windows bản 32 bit trong môi trường Windows 10, hãy tải tệp ZIP \[VS16 x86 Non Thread Safe \]
    3. Giải nén nội dung tệp ZIP vào cùng đường dẫn với PHP trước đó.  
    ※ Giả định rằng PATH đã được thiết lập bằng biến môi trường.  
 

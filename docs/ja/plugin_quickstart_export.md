@@ -2,16 +2,16 @@
 カスタムデータ一覧のエクスポートを、独自に実装するプラグインです。
 独自のフォーマットのファイルをエクスポートする場合や、特殊な変換処理を行う場合にご利用ください。
 
-> この機能は、v3.2.0より追加されました。
+> この機能は、v3.2.0で追加されました。
 
 ## 出力形式について
-Excelのほか、それ以外のフォーマットでも出力できます。
-※Excel形式の場合は、処理をより最適化しています。
+Excel形式のほか、その他のフォーマットでも出力できます。
+※Excel形式の場合は、より最適化された処理で出力します。
 
 
 ## 作成方法(通常)
-ここでは例として、お知らせ情報を、ヘッダーなしのcsv形式で一覧出力するプラグインを作成します。  
-※前提として、PHP及びフレームワーク[Laravel](http://laravel.jp/)の知識が必要になります。
+ここでは例として、お知らせ情報をヘッダーなしのcsv形式で一覧出力するプラグインを作成します。  
+※前提として、PHPおよびフレームワーク[Laravel](https://readouble.com/laravel/12.x/ja/)の知識が必要です。
 
 ### config.json作成
 - 以下のconfig.jsonファイルを作成します。  
@@ -33,8 +33,8 @@ Excelのほか、それ以外のフォーマットでも出力できます。
 ~~~
 
 - plugin_name : プラグイン名です。半角英数で記入してください。
-- uuid : プラグインを見分けるための文字列です。32文字とハイフンで、合計36文字です。ほかのプラグインと同じ値にならないようにします。  
-次のURLなどで作れます。  
+- uuid : プラグインを一意に識別するための文字列です。32文字とハイフンを合わせた36文字で、ほかのプラグインと重複しない値を指定します。  
+次のURLなどで生成できます。  
 https://www.famkruithof.net/uuid/uuidgen
 - plugin_type : exportと記入してください。  
 - target_tables : エクスポート対象のテーブル名を記入してください。複数ある場合、カンマ区切りで入力してください。  
@@ -42,7 +42,7 @@ https://www.famkruithof.net/uuid/uuidgen
 - icon : エクスポートのダイアログに表示するアイコンです。    
 - export_description : エクスポートのダイアログに表示する説明文です。
 
-※target_tables、label、icon、export_descriptionは後から画面で変更できます。
+※target_tables、label、icon、export_descriptionは、後から画面で変更できます。
 
 
 ### PHPファイル作成
@@ -105,7 +105,7 @@ class Plugin extends PluginExportBase
 ~~~
 - namespaceは、**App\Plugins\\(プラグイン名のパスカルケース)** としてください。[詳細はこちら](/ja/plugin_quickstart#プラグイン名のnamespace)
 
-- Pluginクラスは、クラスPluginExportBaseを継承する必要があります。  
+- Pluginクラスは、クラスPluginExportBaseを継承してください。  
 
 ### zipに圧縮
 上記2ファイルを最小構成として、zipに圧縮します。  
@@ -119,8 +119,8 @@ class Plugin extends PluginExportBase
 ※アップロード方法は、[プラグイン](/ja/plugin)をご参照ください。  
 
 
-### エクポートの実行方法
-- プラグイン管理画面で登録したtarget_tablesの画面で、「インポート・エクスポート」ボタンをクリックすると、アップロードしたプラグインの選択欄が表示されます。  
+### エクスポートの実行方法
+- プラグイン管理画面で登録したtarget_tablesの画面で、「インポート・エクスポート」ボタンをクリックすると、アップロードしたプラグインが選択肢に表示されます。  
 
 ![エクスポートダイアログ](img/plugin/plugin_export1.png)  
 
@@ -130,11 +130,11 @@ class Plugin extends PluginExportBase
 
 
 ## 作成方法(Excel)
-Excel形式で出力する場合も、基本的な手順は同じです。PHPファイルの作成だけ、より便利に実装できます。
+Excel形式で出力する場合も、基本的な手順は同じです。PHPファイルの作成のみ、より簡単に実装できます。
 ※「PHPファイル作成」以外の手順は、「作成方法(通常)」と同じです。
 ※PHPでExcelを操作するためのライブラリ[PhpSpreadsheet](https://github.com/PHPOffice/PhpSpreadsheet)を使用しています。 
   
-ここでは例として、以下のサンプルテンプレートファイルに合わせて、お知らせ情報をエクスポートする手順を記載します。  
+ここでは例として、以下のサンプルテンプレートファイルに合わせてお知らせ情報をエクスポートする手順を説明します。  
 
 ![エクスポートダイアログ](img/plugin/plugin_export2.png)  
 
@@ -187,8 +187,8 @@ class Plugin extends PluginExportExcel
         }
     
         // 枠の設定
-        $laseRow = $column - 1;
-        $sheet->getStyle("A2:D{$laseRow}")->applyFromArray([
+        $lastRow = $column - 1;
+        $sheet->getStyle("A2:D{$lastRow}")->applyFromArray([
             'borders' => [
                 'outside'=>[
                     'borderStyle'=>\PhpOffice\PhpSpreadsheet\Style\Border::BORDER_THIN
@@ -200,7 +200,7 @@ class Plugin extends PluginExportExcel
         ]);
         
         // 印刷範囲の設定
-        $sheet->getPageSetup()->setPrintArea("A1:D{$laseRow}");
+        $sheet->getPageSetup()->setPrintArea("A1:D{$lastRow}");
         ///// 独自の実装処理---ここまで
 
 
@@ -229,7 +229,7 @@ class Plugin extends PluginExportExcel
     - template.xlsx(テンプレートファイルを含める場合)
 
 ### その他の制約
-- PhpSpreadSheetの最新版(2022/02/25現在)である1.22.0では、以下の内容には対応していません。テンプレートには含めないようにお願いします。  
+- PhpSpreadSheetの最新版(2022/02/25現在)である1.22.0では、以下の内容には対応していません。テンプレートには含めないでください。  
     - 挿入する図形
     - グラフ
     - 「テーブルとして書式設定」を行う表

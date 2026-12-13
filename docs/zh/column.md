@@ -208,7 +208,7 @@ id,suuid,parent_id,parent_type,created_at,updated_at,deleted_at,created_user,upd
 - ##### 允许自由输入(选项（固定值）)
 设为 YES 后，没有登记在列设置中的选项也可以自由输入并登记。  
 
-![自定义列页面](../ja/img/column/free_input.gif)
+<video muted playsinline controls preload="metadata" width="1150" height="200" aria-label="自定义列页面" style="max-width:100%;height:auto"><source src="/media/column/free_input_en.mp4" type="video/mp4"><track kind="captions" srclang="en" label="English" src="/docs/media/column/free_input_en.vtt" default></video>
 
 >把[以单选按钮/复选框形式显示](/zh/column?id=radio_buttom)设为 YES 时，不能进行这个设置。
 
@@ -385,7 +385,7 @@ id,suuid,parent_id,parent_type,created_at,updated_at,deleted_at,created_user,upd
 ![搜索索引](../ja/img/column/calc6.png)  
 
 - 设置后，在数据输入页面中会执行计算公式。（下面的例子是在列 3 中设置了列 1 × 列 2）
-![搜索索引](../ja/img/column/calc7.gif)  
+<video muted playsinline controls preload="metadata" width="670" height="470" aria-label="搜索索引" style="max-width:100%;height:auto"><source src="/media/column/calc7_en.mp4" type="video/mp4"><track kind="captions" srclang="en" label="English" src="/docs/media/column/calc7_en.vtt" default></video>  
 
 
 ### 可以使用的公式和变量

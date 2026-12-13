@@ -33,7 +33,7 @@ Template gốc được tạo ở định dạng Excel. Tệp xuất ra cũng �
 Có thể tạo ở URL sau, v.v.  
 https://www.famkruithof.net/uuid/uuidgen
 - plugin_type: hãy nhập document.  
-- file_name là tên tệp khi xuất. Có thể dùng [biến tham số](/vi/params).
+- filename là tên tệp khi xuất. Có thể dùng [biến tham số](/vi/params).
 - target_tables là bảng đối tượng xuất. Nếu có nhiều bảng, hãy nhập cách nhau bằng dấu phẩy.
 - label là nhãn của nút dùng để xuất tài liệu.
 - icon là biểu tượng của nút dùng để xuất tài liệu.

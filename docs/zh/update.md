@@ -28,6 +28,7 @@
 | 现在的版本 | 要做的事 |
 |---|---|
 | **v7.x**（在 v7 之内升级） | 用下面的“[普通的更新](/zh/update?id=普通的更新)”升级。<span class="red bold">但从 v7.2.x 升到 v7.3.0 以上，请参阅“[更新到 v7.3](/zh/update/v7_3_0)”</span>（仅靠 `composer update` 会停留在 v7.2） |
+| <span class="red bold">**从 v7.3.x 升到 v8.0.0 以上**</span> | <span class="red bold">按“[更新到 v8.0](/zh/update/v8_0_0)”的 3 个步骤</span>升级（v8.0 需要 PHP 8.3 以上和 Laravel 13，仅靠 `composer update` 会停留在 v7.3。v7.4 已改名为 v8.0） |
 | **v6.x 以下** | 需要先进行下面的“[从旧版本升级时](/zh/update?id=从旧版本升级时)”的步骤 |
 
 - 从 v7.0.x 升级到 v7.1.0 以上时，<span class="red bold">页面设计会变为“现代”。</span>要恢复以前的外观，请在“系统设置”的[页面设计](/zh/system_setting)中选择“经典”。
@@ -40,6 +41,30 @@
 | **A. 更新批处理（推荐）** | 只想在服务器上执行 1 个文件 |
 | **B. 用命令进行** | 想自己一个一个地执行 |
 | **C. 自动更新** | 想每天自动升级到新版本（[自动更新](/zh/update_auto)） |
+
+**事先执行一次（Composer 2.9 及以上）**
+
+在 Exment 的文件夹（项目根目录）中执行一次以下命令。A、B、C 都需要。
+
+~~~
+composer config audit.ignore PKSA-2q83-1815-s24b
+~~~
+
+- Composer 2.9 及以上版本的依赖包安全检查，会因安全公告 `PKSA-2q83-1815-s24b` 而阻止 Exment 使用的旧 PDF 库（tecnickcom/tcpdf 6），`composer update` 会报错停止。该公告涉及把互联网上的文件读入 PDF 的功能，Exment 不使用此功能。此命令只把这一条公告排除在检查之外。Exment 换用新的 PDF 库后就不再需要，届时会在更新说明中告知何时删除。
+
+**使用 SAML 的站点和由 exment-boilerplate 创建的站点（从 v7.3.10・v7.2.14 起）**
+
+升级到 v7.3.10・v7.2.14 或更高版本之前，请在 Exment 的文件夹中执行一次以下命令。由 exment-boilerplate 创建的站点即使不使用 SAML 也需要执行，因为其 `composer.json` 中写有 `onelogin/php-saml` ^3.11 和 `aacotroneo/laravel-saml2`。A・B・C 任何方法都需要。
+
+~~~
+composer remove --no-update aacotroneo/laravel-saml2
+composer require -W onelogin/php-saml:^4.6 robrichards/xmlseclibs:^4.0.2 laravel/socialite:5.30.0
+~~~
+
+- 根据上游的安全公告，Exment 的 SAML 使用 onelogin/php-saml 4.6（配合 robrichards/xmlseclibs 4.0.2）。在 `composer.json` 仍要求旧库期间，`composer update` 不会安装新的 Exment。
+- 之后，照常执行 `composer update` 和 `php artisan exment:update`（或更新批处理）。
+- 在 Xserver 上，请在两条命令后加上 `--ignore-platform-reqs`（参见 B）。
+- 如果 IdP 使用 RSA-1.5 密钥传输加密断言，请改为 RSA-OAEP（onelogin/php-saml 4.6 默认不接受 RSA-1.5）。
 
 #### A. 更新批处理（推荐）
 **(1) 下载批处理（只在第 1 次）**
@@ -131,6 +156,7 @@ php artisan exment:update
 | v5.0.x 以下 → v6.0.0 以上 | [更新到 v6.0](/update/v6_0_php8)（英语） |
 | <span class="red bold">v6.x 以下 → v7.0.0 以上</span> | <span class="red bold">[更新到 v7.0](/update/v7_0_0)（英语）</span>（Laravel 的版本和管理页面的库的命名空间会改变） |
 | <span class="red bold">v7.2.x 以下 → v7.3.0 以上</span> | <span class="red bold">[更新到 v7.3](/zh/update/v7_3_0)</span>（管理页面的库变为 2.x，仅靠 `composer update` 会停留在 v7.2） |
+| <span class="red bold">v7.3.x 以下 → v8.0.0 以上</span> | <span class="red bold">[更新到 v8.0](/zh/update/v8_0_0)</span>（需要 PHP 8.3 以上和 Laravel 13，仅靠 `composer update` 会停留在 v7.3） |
 
 - 哪个版本修正到什么时候，请看[支持期限](/zh/support_policy)。
 

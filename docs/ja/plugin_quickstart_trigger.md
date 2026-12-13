@@ -1,12 +1,12 @@
 # プラグイン(トリガー)
 
 > v3.2.0より、「プラグイン(トリガー)」は非推奨になりました。  
-これから作るときは、[プラグイン(ボタン)](/ja/plugin_quickstart_button)、または[プラグイン(イベント)](/ja/plugin_quickstart_event)で作ってください。  
+新しく作成する場合は、[プラグイン(ボタン)](/ja/plugin_quickstart_button)または[プラグイン(イベント)](/ja/plugin_quickstart_event)を使用してください。  
 
 
-プラグイン(トリガー)は、Exment の画面で特定の操作をしたときに動くプラグインです。値の更新などの処理ができます。  
+プラグイン(トリガー)は、Exmentの画面で特定の操作をしたときに実行されるプラグインです。値の更新などの処理を行えます。  
 また、一覧画面やフォーム画面にボタンを追加し、クリックしたときに処理を行うこともできます。  
-このページでは、トリガーの種類と、作り方（config.json と Plugin.php を作り、zip にまとめる）を説明します。  
+このページでは、トリガーの種類と作成方法（config.jsonとPlugin.phpを作成し、zipに圧縮する）を説明します。  
 
 
 ## トリガーの種類
@@ -27,7 +27,7 @@
 ## 作成方法
 
 ### config.json作成
-- 次の config.json ファイルを作ります。  
+- 以下のconfig.jsonファイルを作成します。  
 
 ~~~ json
 {
@@ -43,17 +43,17 @@
 }
 ~~~
 
-- plugin_name は、半角英数で書いてください。
-- uuid は、32 文字 + ハイフンの、合計 36 文字の文字列です。プラグインを 1 つに見分けるために使います。  
-次の URL などで作ってください。  
+- plugin_nameは、半角英数で記入してください。
+- uuidは、32文字列+ハイフンの、合計36文字の文字列です。プラグインを一意に識別するために使用します。  
+以下のURLなどで生成してください。  
 https://www.famkruithof.net/uuid/uuidgen
-- plugin_type は、trigger と書いてください。  
-- event_triggers を最初から指定する場合は、上の「トリガーの種類」の「名前」を、カンマ区切りで書いてください。
-- target_tables を最初から指定する場合は、カスタムテーブルのテーブル名を、カンマ区切りで書いてください。
+- plugin_typeは、triggerと記入してください。  
+- event_triggersをあらかじめ指定する場合は、上の「トリガーの種類」の「名前」を、カンマ区切りで記入してください。
+- target_tablesをあらかじめ指定する場合は、カスタムテーブルのテーブル名を、カンマ区切りで記入してください。
 
 
 ### PHPファイル作成
-- 次のような PHP ファイルを作ります。名前は「Plugin.php」としてください。
+- 以下のようなPHPファイルを作成します。名前は「Plugin.php」としてください。
 
 ~~~ php
 <?php
@@ -74,15 +74,15 @@ class Plugin extends PluginTriggerBase
 ~~~
 - namespaceは、**App\Plugins\\(プラグイン名のパスカルケース)**としてください。[詳細はこちら](/ja/plugin_quickstart#プラグイン名のnamespace)
 
-- プラグイン管理画面で登録したトリガーの条件に合ったときに、プラグインが呼び出され、Plugin.php の execute 関数が実行されます。  
+- プラグイン管理画面で登録したトリガーの条件に合致したときに、プラグインが呼び出され、Plugin.php内のexecute関数が実行されます。  
 
-- Plugin クラスは、クラス PluginTriggerBase を継承しています。  
-PluginTriggerBase は、呼び出し元のカスタムテーブル $custom_table、テーブル値 $custom_value などのプロパティを持っています。  
-execute 関数が呼び出された時点で、これらのプロパティに値が入っています。  
-プロパティのくわしい内容は、[プラグインリファレンス](plugin_reference.md)をご参照ください。  
+- Pluginクラスは、クラスPluginTriggerBaseを継承しています。  
+PluginTriggerBaseは、呼び出し元のカスタムテーブル$custom_table、テーブル値$custom_valueなどのプロパティを持っています。  
+execute関数が呼び出された時点で、これらのプロパティに値が代入されています。  
+プロパティの詳細については、[プラグインリファレンス](plugin_reference.md)をご参照ください。  
 
 ### zipに圧縮
-上の 2 つのファイルを最小の構成として、zip に圧縮します。  
+上記2ファイルを最小構成として、zipに圧縮します。  
 zipファイル名は、「(plugin_name).zip」にしてください。  
 - PluginDemoTrigger.zip
     - config.json

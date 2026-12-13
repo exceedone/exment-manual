@@ -51,7 +51,7 @@ jq --help
 ```
 
 - Nếu hiện thông báo kiểu "không có lệnh" thì lệnh jq chưa được cài.  
-Hãy cài lệnh jq theo [cách trong tài liệu chính thức](https://stedolan.github.io/jq/download/).
+Hãy cài lệnh jq theo [cách trong tài liệu chính thức](https://jqlang.org/download/).
 
 **(4) Ghi vị trí của composer vào batch cập nhật**
 

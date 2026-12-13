@@ -9,7 +9,7 @@ Nên dùng khi nhập vào Exment các tệp xuất từ hệ thống có sẵn,
 Chúng tôi giải thích các bước tạo, lấy ví dụ là plugin "nhập báo giá (Excel) vào bảng hợp đồng và bảng chi tiết hợp đồng".
 
 - Giả sử phần đầu (header) của báo giá ghi thông tin của bảng hợp đồng, phần chi tiết ghi thông tin của bảng chi tiết hợp đồng.
-- Điều kiện tiên quyết: cần có kiến thức về PHP, framework [Laravel](http://laravel.jp/) và thư viện thao tác Excel bằng PHP [PhpSpreadsheet](https://github.com/PHPOffice/PhpSpreadsheet).
+- Điều kiện tiên quyết: cần có kiến thức về PHP, framework [Laravel](https://laravel.com/docs/12.x) và thư viện thao tác Excel bằng PHP [PhpSpreadsheet](https://github.com/PHPOffice/PhpSpreadsheet).
 
 ### Tạo config.json
 - Tạo tệp config.json như sau.  

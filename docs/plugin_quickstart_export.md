@@ -187,8 +187,8 @@ class Plugin extends PluginExportExcel
         }
     
         // Set the borders
-        $laseRow = $column - 1;
-        $sheet->getStyle("A2:D{$laseRow}")->applyFromArray([
+        $lastRow = $column - 1;
+        $sheet->getStyle("A2:D{$lastRow}")->applyFromArray([
             'borders' => [
                 'outside'=>[
                     'borderStyle'=>\PhpOffice\PhpSpreadsheet\Style\Border::BORDER_THIN
@@ -200,7 +200,7 @@ class Plugin extends PluginExportExcel
         ]);
         
         // Set the print area
-        $sheet->getPageSetup()->setPrintArea("A1:D{$laseRow}");
+        $sheet->getPageSetup()->setPrintArea("A1:D{$lastRow}");
         ///// Your own implementation --- to here
 
 

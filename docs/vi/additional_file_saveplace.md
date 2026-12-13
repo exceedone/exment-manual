@@ -387,14 +387,14 @@ Exment dùng chức năng [hệ thống tệp của Laravel](https://readouble.c
 Vì vậy, chỉ những dịch vụ có sẵn hệ thống tệp của Laravel mới dùng được cho việc quản lý tệp của Exment. (Hoặc bạn cần tự chuẩn bị driver.)
 
 ### Cách phát triển
-Ở đây, lấy ví dụ cách đặt nơi tải tệp lên là Dropbox.  
-※Về thiết lập phía Dropbox, vui lòng xem [Tham khảo: cách lấy access token của Dropbox](#tham-khảo-cách-lấy-access-token-của-dropbox).  
+Ở đây, lấy ví dụ cách đặt nơi tải tệp lên là Dropbox (cách viết cho Exment v7.x và Flysystem 3).  
+※Về thiết lập phía Dropbox, vui lòng xem [Tham khảo: app Dropbox và refresh token](#tham-khảo-app-dropbox-và-refresh-token).  
 
 #### Lấy các package cần thiết
 Thêm package cần để quản lý Dropbox bằng Laravel.
 
 ```
-composer require spatie/flysystem-dropbox=^2.0.5
+composer require spatie/flysystem-dropbox:^3.1
 ```
 
 #### Tạo và thêm vào tệp
@@ -408,20 +408,19 @@ Tạo mới thư mục "app/Exment/Driver" và tạo tệp "ExmentAdapterDropbox
 
 namespace App\Exment\Driver;
 
+use Spatie\Dropbox\Client;
 use Spatie\FlysystemDropbox\DropboxAdapter;
-
 use Exceedone\Exment\Model\File;
-use Exceedone\Exment\Enums\Driver;
 use Exceedone\Exment\Storage\Adapter\ExmentAdapterInterface2;
 use Exceedone\Exment\Storage\Adapter\AdapterTrait;
 
-// (1) Kế thừa DropboxAdapter. ※DropboxAdapter kế thừa \League\Flysystem\Adapter\AbstractAdapter
-// (2) Triển khai ExmentAdapterInterface hoặc ExmentAdapterInterface2
+// (1) Kế thừa DropboxAdapter (class triển khai League\Flysystem\FilesystemAdapter)
+// (2) Triển khai ExmentAdapterInterface2
 class ExmentAdapterDropbox extends DropboxAdapter implements ExmentAdapterInterface2
 {
-    //(3) use AdapterTrait
+    // (3) use AdapterTrait
     use AdapterTrait;
-    
+
     /**
      * (4) Lấy URL của tệp. Về cơ bản, hãy dùng nguyên xử lý dưới đây
      */
@@ -429,7 +428,7 @@ class ExmentAdapterDropbox extends DropboxAdapter implements ExmentAdapterInterf
     {
         return File::getUrl($path);
     }
-    
+
     /**
      * (5) Phương thức được gọi khi tạo instance của adapter
      */
@@ -437,67 +436,111 @@ class ExmentAdapterDropbox extends DropboxAdapter implements ExmentAdapterInterf
     {
         $mergeConfig = static::getConfig($config);
 
-        $client = new \Spatie\Dropbox\Client(array_get($mergeConfig, 'token'));
+        // Lấy access token ngắn hạn từ refresh token
+        $tokenProvider = new DropboxTokenProvider(
+            array_get($mergeConfig, 'app_key'),
+            array_get($mergeConfig, 'app_secret'),
+            array_get($mergeConfig, 'refresh_token')
+        );
+        $client = new Client($tokenProvider);
 
-        // Let's teach Flysystem to interact with Dropdox,
-        // thanks to an adapter made by Spatie as usual.
-        $driver = new self($client);
-        return $driver;
+        // Tách thư mục con dưới thư mục của app cho từng loại tệp (ví dụ: exment/, backup/)
+        return new self($client, array_get($mergeConfig, 'prefix', ''));
     }
 
-
     /**
-     * (6) Merge tệp thiết lập
-     * @param string $mergeFrom chuỗi 'exment', 'backup', 'plugin', 'template'
+     * (6) Khóa và giá trị cần merge vào giá trị thiết lập
+     * @param string $mergeFrom một trong 'exment', 'backup', 'plugin', 'template'
      */
-    public static function getMergeConfigKeys(string $mergeFrom, array $options = []) : array{
+    public static function getMergeConfigKeys(string $mergeFrom, array $options = []): array
+    {
         return [
-            'token' => config('filesystems.disks.dropbox.access_token_' . $mergeFrom),
+            'prefix' => $mergeFrom,
         ];
     }
 
     /**
-     * (7) Lấy thông tin thiết lập
-     * *Mục cần có từ Exment5.0.0*
-     *
-     * @param array $config
-     * @return array
+     * (7) Lấy giá trị thiết lập đã merge
      */
-    public static function getConfig($config) : array
+    public static function getConfig($config): array
     {
         $mergeFrom = array_get($config, 'mergeFrom');
-        $mergeConfig = static::mergeFileConfig('filesystems.disks.dropbox', "filesystems.disks.$mergeFrom", $mergeFrom); // Chỉ đổi phần "dropbox" thành tên adapter của bạn
-        return $mergeConfig;
+        // Chỉ đổi phần "dropbox" thành tên adapter bạn đã tạo
+        return static::mergeFileConfig('filesystems.disks.dropbox', "filesystems.disks.$mergeFrom", $mergeFrom);
     }
 }
-
 ```
 
 ```
-(1) Ở tệp adapter, hãy kế thừa \League\Flysystem\Adapter\AbstractAdapter.  
-Với Dropbox, \Spatie\FlysystemDropbox\DropboxAdapter đã kế thừa class trên, nên hãy kế thừa class đó.　　
+(1) Adapter hãy kế thừa một class triển khai League\Flysystem\FilesystemAdapter.
+Với Dropbox, Spatie\FlysystemDropbox\DropboxAdapter đã triển khai interface này, nên hãy kế thừa class đó.
 
-(2) Hãy triển khai \Exceedone\Exment\Storage\Adapter\ExmentAdapterInterface2 hoặc \Exceedone\Exment\Storage\Adapter\ExmentAdapterInterface.  
-※ExmentAdapterInterface và ExmentAdapterInterface2 chỉ khác nhau ở chỗ tham số và giá trị trả về của hàm getUrl có khai báo kiểu rõ ràng hay không.  
+(2) Hãy triển khai \Exceedone\Exment\Storage\Adapter\ExmentAdapterInterface2.
 
-(3) Hãy use AdapterTrait.  
+(3) Hãy use AdapterTrait.
 
-(4) Về cơ bản, hãy dùng nguyên xử lý đã ghi.  
+(4) Về cơ bản, hãy dùng nguyên xử lý đã ghi.
 
-(5) Phương thức được gọi khi tạo instance của adapter. Về cơ bản, hãy triển khai theo cách tạo instance của dịch vụ tệp của bạn.    
+(5) Phương thức được gọi khi tạo instance của adapter. Hãy triển khai theo cách tạo instance của dịch vụ tệp mà bạn sử dụng.
 
-(6) Thiết lập các cặp khóa và giá trị thiết lập cần merge vào thông tin thiết lập, dưới dạng mảng kết hợp.  
+(6) Trả về các cặp khóa và giá trị cần merge vào giá trị thiết lập, dưới dạng mảng kết hợp. Trong ví dụ này, tên loại tệp (exment, backup, plugin, template) được dùng làm tên thư mục con dưới thư mục của app (prefix).
 
-(7) Trả về thông tin thiết lập đã merge. Về cơ bản, hãy chỉ đổi phần "dropbox" thành tên adapter của bạn rồi sao chép nguyên.
-  ※Đây là mục cần có từ Exment5.0.0.
+(7) Trả về giá trị thiết lập đã merge. Về cơ bản, hãy chỉ đổi phần "dropbox" thành tên adapter bạn đã tạo rồi dùng nguyên.
 
-※Với Exment, cần tách thư mục gốc cho từng "loại tệp (tệp đính kèm, sao lưu, plugin, mẫu)" đã nêu ở trên.  
-Với Dropbox, không có chức năng tách thư mục gốc trong cùng một app.  
-Vì vậy, cần tạo app DropBox riêng cho từng loại tệp.  
-Xử lý merge này dùng để phân chia các access token, được tạo riêng cho từng loại tệp, làm giá trị thiết lập.
+※Với Exment, cần tách thư mục gốc cho từng "loại tệp (tệp đính kèm, sao lưu, plugin, mẫu)" đã nêu ở trên.
+Trong ví dụ này, dùng một app Dropbox và tách thành thư mục cho từng loại tệp (exment/, backup/, plugin/, template/).
 ```
 
-    
+- ##### Lấy access token
+Access token của Dropbox là ngắn hạn (hết hạn sau khoảng 4 giờ), nên sẽ lấy từ refresh token. Tạo tệp "DropboxTokenProvider.php" trong thư mục "app/Exment/Driver".
+
+``` php
+<?php
+
+namespace App\Exment\Driver;
+
+use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\Http;
+use Spatie\Dropbox\TokenProvider;
+
+/**
+ * Lấy access token ngắn hạn của Dropbox (hết hạn sau khoảng 4 giờ) từ refresh token,
+ * và lưu cache đến trước khi hết hạn một chút
+ */
+class DropboxTokenProvider implements TokenProvider
+{
+    public function __construct(
+        protected string $appKey,
+        protected string $appSecret,
+        protected string $refreshToken
+    ) {
+    }
+
+    public function getToken(): string
+    {
+        $cacheKey = 'exment_dropbox_token_' . sha1($this->appKey . $this->refreshToken);
+        $token = Cache::get($cacheKey);
+        if (is_string($token) && $token !== '') {
+            return $token;
+        }
+
+        $response = Http::asForm()
+            ->withBasicAuth($this->appKey, $this->appSecret)
+            ->post('https://api.dropboxapi.com/oauth2/token', [
+                'grant_type' => 'refresh_token',
+                'refresh_token' => $this->refreshToken,
+            ])
+            ->throw()
+            ->json();
+
+        $token = (string) $response['access_token'];
+        // Dùng đến 5 phút trước khi hết hạn
+        Cache::put($cacheKey, $token, max(60, intval($response['expires_in'] ?? 14400) - 300));
+        return $token;
+    }
+}
+```
+
 - ##### Hook
 Thêm nội dung sau vào "bootstrap.php" trong thư mục "app/Exment".
 
@@ -505,30 +548,26 @@ Thêm nội dung sau vào "bootstrap.php" trong thư mục "app/Exment".
 <?php
 // Chạy phương thức \Exceedone\Exment\Enums\Driver::extend
 // Tham số thứ nhất: tên khóa của adapter
-// Tham số thứ hai: đường dẫn của Adapter đã triển khai
+// Tham số thứ hai: tên class của Adapter đã triển khai
 \Exceedone\Exment\Enums\Driver::extend('dropbox', \App\Exment\Driver\ExmentAdapterDropbox::class);
 
 ```
 
-    
 - ##### Giá trị thiết lập
-Thêm nội dung sau vào "filesystems.php" trong thư mục "config".  
-Vì cần tách app Dropbox cho từng loại tệp, hãy thiết lập token cho từng loại tệp.
+Thêm nội dung sau vào "disks" trong "filesystems.php" của thư mục "config".
 
 ``` php
     'dropbox' => [
         'driver' => 'dropbox',
-        'access_token_exment' => env('DROPBOX_ACCESS_TOKEN_EXMENT'),
-        'access_token_backup' => env('DROPBOX_ACCESS_TOKEN_BACKUP'),
-        'access_token_plugin' => env('DROPBOX_ACCESS_TOKEN_PLUGIN'),
-        'access_token_template' => env('DROPBOX_ACCESS_TOKEN_TEMPLATE'),
+        'app_key' => env('DROPBOX_APP_KEY'),
+        'app_secret' => env('DROPBOX_APP_SECRET'),
+        'refresh_token' => env('DROPBOX_REFRESH_TOKEN'),
     ],
 ```
 
-    
 - ##### Tệp .env
 Thêm nội dung sau vào ".env" ở thư mục gốc.  
-※Cách lấy access token, vui lòng xem "Tham khảo: cách lấy access token của Dropbox" bên dưới.
+※Cách lấy app key, app secret và refresh token, vui lòng xem "Tham khảo: app Dropbox và refresh token" bên dưới.
 
 ```
 # Phần dưới, chỉ thêm những dòng cần thiết
@@ -537,12 +576,9 @@ EXMENT_DRIVER_BACKUP=dropbox
 EXMENT_DRIVER_TEMPLATE=dropbox
 EXMENT_DRIVER_PLUGIN=dropbox
 
-# Phần dưới, chỉ thêm những dòng cần thiết. Ghi access token
-DROPBOX_ACCESS_TOKEN_EXMENT=XXXXXX
-DROPBOX_ACCESS_TOKEN_BACKUP=YYYYYY
-DROPBOX_ACCESS_TOKEN_TEMPLATE=ZZZZZZ
-DROPBOX_ACCESS_TOKEN_PLUGIN=VVVVVV
-
+DROPBOX_APP_KEY=XXXXXX
+DROPBOX_APP_SECRET=YYYYYY
+DROPBOX_REFRESH_TOKEN=ZZZZZZ
 ```
 
 Như vậy là đã triển khai xong.
@@ -603,7 +639,7 @@ Bấm vào dịch vụ ở góc trên bên trái của màn hình console, rồi
 
 
 
-## Tham khảo: cách lấy access token của Dropbox
+## Tham khảo: app Dropbox và refresh token
 - Truy cập [App Console](https://www.dropbox.com/developers/apps) của Dropbox.
 
 - Bấm "Create App".
@@ -621,11 +657,23 @@ Bấm vào dịch vụ ở góc trên bên trái của màn hình console, rồi
     - files.content.read
 ![Hướng dẫn tạo Dropbox](../ja/img/quickstart/saveplace_dropbox_6.png)  
 
-- Ở menu "Generated access token" của "OAuth 2" trong tab Settings, bấm nút "Generate".
-![Hướng dẫn tạo Dropbox](../ja/img/quickstart/saveplace_dropbox_3.png)  
+- Ghi lại "App key" và "App secret" trong tab Settings. Đặt lần lượt vào `DROPBOX_APP_KEY` và `DROPBOX_APP_SECRET`.  
+※Access token tạo bằng "Generated access token" trong tab Settings sẽ hết hạn sau thời gian ngắn, nên không dùng.
 
-- Access token được tạo mới. Hãy ghi giá trị này vào tệp thiết lập.
-![Hướng dẫn tạo Dropbox](../ja/img/quickstart/saveplace_dropbox_4.png)  
+- Mở URL sau bằng trình duyệt (`APP_KEY` là app key đã ghi lại), rồi bấm "Allow" (Cho phép). Ghi lại mã truy cập (access code) được hiển thị.
+
+```
+https://www.dropbox.com/oauth2/authorize?client_id=APP_KEY&response_type=code&token_access_type=offline
+```
+
+- Lấy refresh token từ mã truy cập đã ghi lại. Đặt giá trị `refresh_token` trong kết quả vào `DROPBOX_REFRESH_TOKEN` (mã truy cập chỉ dùng được một lần).
+
+```
+curl https://api.dropboxapi.com/oauth2/token \
+  -d code=ACCESS_CODE \
+  -d grant_type=authorization_code \
+  -u APP_KEY:APP_SECRET
+```
 
 
 [←Quay lại danh sách thiết lập bổ sung](/vi/quickstart_more)

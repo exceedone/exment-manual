@@ -476,10 +476,10 @@ Kiểu string có dạng "15:53:00"
 #### getValue - khi lấy dữ liệu
 
 - ##### pureValue,value
-Ngày có dạng "HH:mm:ss".  Ví dụ: 21:31:00
+Giờ có dạng "HH:mm:ss".  Ví dụ: 21:31:00
 
 - ##### text,html
-Ngày có dạng "HH:mm:ss".  
+Giờ có dạng "HH:mm:ss".  
 
 #### setValueStrictly - khi đặt giá trị
 Đặt bằng chuỗi giờ  
@@ -516,19 +516,17 @@ Kiểu string có dạng "2021-04-21 12:24:00"
 
 #### getValue - khi lấy dữ liệu
 
-- ##### pureValue
-Ngày có dạng "yyyy-MM-dd HH:mm:ss".  Ví dụ: 2020-05-01 21:31:00
-
-- ##### value
-Đối tượng kiểu Carbon
+- ##### pureValue,value
+Chuỗi ngày giờ có dạng "yyyy-MM-dd HH:mm:ss".  Ví dụ: 2020-05-01 21:31:00
 
 - ##### text,html
-Ngày có dạng "yyyy-MM-dd HH:mm:ss".  Tuy nhiên, nếu đã chỉ định định dạng thì trả về theo định dạng đó.
+Ngày giờ có dạng "yyyy-MM-dd HH:mm:ss". Nếu đã chỉ định định dạng thì trả về theo định dạng đó.  
+Từ v7.3.0, giá trị được chuyển sang múi giờ của người dùng đang xem dữ liệu (cơ sở dữ liệu lưu theo múi giờ của trang).
 
 
 #### setValueStrictly - khi đặt giá trị
 Đặt bằng chuỗi ngày giờ hoặc đối tượng Carbon  
-Lưu ý: nên đặt chuỗi ngày giờ theo dạng "yyyy-MM-dd HH:ii:ss". Giá trị được chuyển đổi tự động bằng đối tượng Carbon, và hiện chưa kiểm tra hoạt động với các dạng khác dạng trên.
+Lưu ý: nên đặt chuỗi ngày giờ theo dạng "yyyy-MM-dd HH:mm:ss". Giá trị được chuyển đổi tự động bằng đối tượng Carbon, và hiện chưa kiểm tra hoạt động với các dạng khác dạng trên.
 
 ``` php
 // OK(1)
@@ -539,7 +537,7 @@ $value->setValueStrictly(['datetime' => \Carbon\Carbon::now()]);
 
 #### API - khi đặt giá trị
 Đặt bằng chuỗi ngày giờ  
-Lưu ý: nên đặt chuỗi ngày giờ theo dạng "yyyy-MM-dd HH:ii:ss". Giá trị được chuyển đổi tự động bằng đối tượng Carbon, và hiện chưa kiểm tra hoạt động với các dạng khác dạng trên.
+Lưu ý: nên đặt chuỗi ngày giờ theo dạng "yyyy-MM-dd HH:mm:ss". Giá trị được chuyển đổi tự động bằng đối tượng Carbon, và hiện chưa kiểm tra hoạt động với các dạng khác dạng trên.
 
 ``` json
 // OK
@@ -721,7 +719,7 @@ Lưu ý: khi cài đặt cho phép chọn nhiều, đặt theo dạng mảng
 // OK
 {
   "value":{
-    "select_table2": ["3", "4", "6"]
+    "select_tables": ["3", "4", "6"]
   }
 }
 ```
@@ -731,6 +729,24 @@ Giống với select_table.
 
 ### organization : Tổ chức
 Giống với select_table.
+
+### auto_number : Đánh số tự động
+
+#### Kiểu trong cơ sở dữ liệu
+Kiểu string
+
+#### getValue - khi lấy dữ liệu
+
+- ##### pureValue,value,text,html
+Chuỗi đã được đánh số.
+
+#### setValueStrictly - khi đặt giá trị
+Thông thường không cần đặt. Khi lưu dữ liệu mà giá trị này đang trống, số được đánh tự động theo thiết lập của cột tùy chỉnh ("Loại đánh số tự động": Định dạng, Ngẫu nhiên (25 ký tự), Ngẫu nhiên (UUID)).  
+Lưu ý: nếu đã có giá trị thì không đánh số.
+
+#### API - khi đặt giá trị
+Giống với setValueStrictly.
+
 
 
 ### yesno : YES/NO
@@ -836,7 +852,7 @@ Thẻ a của liên kết đến tệp. Nhãn của thẻ là tên tệp của t
 
 
 #### setValueStrictly - khi đặt giá trị
-Đang điều chỉnh
+Đang chuẩn bị. Về cách lưu tệp, vui lòng xem class File trong [Tham chiếu hàm](/vi/func_reference).
 
 
 ### image : Hình ảnh
@@ -856,4 +872,16 @@ URL của liên kết đến tệp.
 Thẻ img của liên kết đến tệp.
 
 #### setValueStrictly - khi đặt giá trị
-Đang điều chỉnh
+Đang chuẩn bị. Về cách lưu tệp, vui lòng xem class File trong [Tham chiếu hàm](/vi/func_reference).
+
+## Cột mã hóa (từ v7.3.0)
+Cột có tùy chọn "Lưu ở dạng mã hóa" (khóa tùy chọn: encrypted) được đặt là YES sẽ lưu giá trị đã mã hóa trong cơ sở dữ liệu. Về thiết lập và quyền, vui lòng xem [Cột mã hóa](/vi/column_encrypted).  
+Loại cột vẫn giữ nguyên; giá trị được xử lý như sau.
+
+- Loại cột có thể mã hóa: text, textarea, email, url
+- Cơ sở dữ liệu: lưu chuỗi đã mã hóa.
+- getValue: pureValue và value trả về giá trị gốc đã giải mã. text và html trả về giá trị đã che như `****8765` (html thêm nút "Hiện" cho người dùng có quyền).
+- setValueStrictly và API: đặt nguyên giá trị gốc. Giá trị được mã hóa khi lưu. Nếu đặt giá trị đã che (`****8765`), giá trị không thay đổi.
+- Khi lấy dữ liệu bằng API, giá trị đã che được trả về. Có thể lấy giá trị gốc bằng `GET (URL của Exment)/admin/api/data/(tên bảng)/(id)/reveal/(tên cột)` (cần quyền "Xem giá trị đã mã hóa" và scope `value_read` hoặc `value_write`).
+- Không thể dùng cùng chỉ mục tìm kiếm, duy nhất (unique) hoặc chọn nhiều. Không thể tìm kiếm khớp một phần, sắp xếp hay tổng hợp.
+

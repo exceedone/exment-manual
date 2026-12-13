@@ -18,18 +18,22 @@ ExmentはPHPを使用したオープンソースシステムです。次のも�
 
 
 ## ModelBase / モデルの基底クラス
-各モデルの基底クラスになります。
+各モデルの基底クラスです。
 
 - namespace Exceedone\Exment\Model
-- extends Exceedone\Exment\Model\ModelBase
+- extends Illuminate\Database\Eloquent\Model
 
 ### プロパティ
 
 | 名前 | 種類 | 説明 |
 | ---- | ---- | ---- |
 | id | string(整数) | ID |
-| created_user | CustomValue(user) | データを作成したユーザーインスタンス |
-| updated_user | CustomValue(user) | データを更新したユーザーインスタンス |
+| created_user_id | string(整数) | データを作成したユーザーのID（カスタムデータ「ユーザー」のID） |
+| updated_user_id | string(整数) | データを更新したユーザーのID（カスタムデータ「ユーザー」のID） |
+| created_user | string | データを作成したユーザーの名前 |
+| updated_user | string | データを更新したユーザーの名前 |
+| created_user_value | CustomValue(user) | データを作成したユーザーのインスタンス |
+| updated_user_value | CustomValue(user) | データを更新したユーザーのインスタンス |
 
 
 
@@ -58,7 +62,7 @@ ExmentはPHPを使用したオープンソースシステムです。次のも�
 
 #### \Exment::user()
 ログインしているユーザー情報を取得します。  
-※LoginUserの関数ではございませんが、便宜上こちらに記載しております。
+※LoginUserの関数ではありませんが、便宜上ここに記載しています。
 
 ##### 引数
 なし
@@ -80,7 +84,7 @@ $login_user = \Exment::user();
 ---
 
 #### getUserId
-カスタムデータ「ユーザー」のIDを返却します。
+カスタムデータ「ユーザー」のIDを返します。
 
 ##### 引数
 なし
@@ -137,7 +141,7 @@ Exmentでは、ユーザーに関するDBテーブルとして、「カスタム
 このような場合、$login_user->idと、$login_user->getUserId()のIDが異なってきます。  
 
 ~~~ php
-// 例：adminユーザーが、LDAPによるログインを実施した場合
+// 例：adminユーザーが、LDAPでログインした場合
 
 $login_user = \Exment::user();
 \Log::debug($login_user->id); //Ex.3
@@ -158,7 +162,7 @@ $login_user = \Exment::user();
 | 名前 | 種類 | 説明 |
 | ---- | ---- | ---- |
 | table_name | string | テーブル名(英数字) |
-| table_view_name | string | カラム表示名 |
+| table_view_name | string | テーブル表示名 |
 | description | string | 説明文 |
 
 
@@ -180,18 +184,19 @@ LaravelのHasManyオブジェクトとして定義しているプロパティ一
 
 #### (static)getEloquent
 カスタムテーブルのオブジェクトを取得します。  
-キーとなる$objは、id、table_name、CustomTable、CustomColumn、CustomValueを使用できます。  
-そのリクエスト内で、すでに取得済みのカスタムテーブル情報は、メモリ上に保持するため、再度取得する必要がありません。
+キーとなる$objには、id、table_name、CustomTable、CustomColumn、CustomValueを使用できます。  
+同じリクエストの中で一度取得したカスタムテーブルはメモリーに保持されるため、何度呼び出してもデータベースへの問い合わせは増えません。
 
 ##### 引数
 | 名前 | 種類 | 説明 |
 | ---- | ---- | ---- |
-| $obj | mixed | 取得を行いたいキー値（id、table_name、CustomTable、CustomColumn、CustomValue） |
+| $obj | mixed | 取得したいテーブルのキー値（id、table_name、CustomTable、CustomColumn、CustomValue） |
+| $withs | array | あわせて読み込むリレーション名の配列。初期値は空の配列 |
 
 ##### 戻り値
 | 種類 | 説明 |
 | ---- | ---- |
-| CustomTable | 取得したカスタムテーブルの情報 |
+| CustomTable or null | 取得したカスタムテーブル。見つからない場合はnull |
 
 ##### 使用例
 
@@ -214,13 +219,13 @@ $user = CustomTable::getEloquent(4);
 ##### 引数
 | 名前 | 種類 | 説明 |
 | ---- | ---- | ---- |
-| $id | string,int | 指定のカスタムデータIDのモデルを取得したい場合、そのid。初期値はnull |
-| $withTrashed | bool | 削除済みのモデルを取得したい場合はtrue。初期値はfalse |
+| $id | string,int,CustomValue | 特定のカスタムデータを取得したい場合、そのid。省略した場合(null)は、新しい空のモデルを返します。CustomValueを渡した場合は、そのまま返します。初期値はnull |
+| $withTrashed | bool | 削除済みのデータも取得したい場合はtrue。初期値はfalse |
 
 ##### 戻り値
 | 種類 | 説明 |
 | ---- | ---- |
-| CustomValue | カスタムデータ(を継承した、動的なクラス)のオブジェクト |
+| CustomValue or null | カスタムデータ(を継承した、動的なクラス)のオブジェクト。$idを指定してデータが見つからない場合はnull |
 
 ##### 使用例
 
@@ -350,7 +355,6 @@ use Exceedone\Exment\Enums\Permission;
 ---
 
 #### hasPermissionEditData
----
 ログインユーザーが、指定のテーブルの指定のidを編集する権限を持っているかどうかを判定します。  
 
 ##### 引数
@@ -370,7 +374,7 @@ use Exceedone\Exment\Enums\Permission;
 use Exceedone\Exment\Model\CustomTable;
 use Exceedone\Exment\Enums\Permission;
 
-// ログインユーザーが、「売上」テーブルのid5のデータに表示権限があるかどうかの判定
+// ログインユーザーが、「売上」テーブルのid5のデータに編集権限があるかどうかの判定
 \Log::debug(CustomTable::getEloquent('sale')->hasPermissionEditData(5));
 
 ~~~
@@ -414,8 +418,8 @@ LaravelのbelongsToオブジェクトとして定義しているプロパティ�
 
 #### (static)getEloquent
 カスタム列オブジェクトを取得します。  
-キーとなる$objは、id、column_name、CustomColumnを使用できます。  
-そのリクエスト内で、すでに取得済みのカスタム列情報は、メモリ上に保持するため、再度取得する必要がありません。
+キーとなる$column_objには、id、column_name、CustomColumnを使用できます。  
+同じリクエストの中で一度取得したカスタム列はメモリーに保持されるため、何度呼び出してもデータベースへの問い合わせは増えません。
 
 ##### 引数
 | 名前 | 種類 | 説明 |
@@ -448,17 +452,17 @@ $column = CustomColumn::getEloquent('body', 'information');
 
 
 #### getIndexColumnName
-その列が検索インデックスを有効にしていた場合、データベースのINDEX名を取得します。
+検索インデックスを有効にした列について、データベース上のインデックス用の列（仮想列）の名前を取得します。クエリでこの列を条件にすると、インデックスを使って検索できます。
 
 ##### 引数
 | 名前 | 種類 | 説明 |
 | ---- | ---- | ---- |
-| $alterColumn | bool | その列の仮想列がデータベースに存在しなかった場合、仮想列を作成するかどうか。初期値はtrue |
+| $alterColumn | bool | 仮想列がデータベースにない場合に、仮想列を作成するかどうか。初期値はtrue |
 
 ##### 戻り値
 | 種類 | 説明 |
 | ---- | ---- |
-| string | インデックス名です。 |
+| string | 仮想列の名前（「column_」＋列のsuuid） |
 
 ##### 使用例
 
@@ -484,7 +488,7 @@ $query->where($title->getIndexColumnName(), 'LIKE', 'Exment%')
 ## CustomValue / カスタムデータ
 カスタムデータのクラスです。  
 ※このクラスは抽象クラスです。このクラスをbaseとし、各カスタムテーブルごとに、クラスが動的に生成されます。
-各テーブルごとのカスタムデータクラスを取得したい場合は、[CustomTableクラスのgetValueModel](#getvaluemodel)をご参照ください。
+各テーブルごとのカスタムデータクラスを取得したい場合は、[CustomTableクラスのgetValueModel](#getvaluemodel)をご覧ください。
 
 - namespace Exceedone\Exment\Model
 - extends Exceedone\Exment\Model\ModelBase
@@ -535,14 +539,14 @@ CustomTable::getEloquent('information')
 #### getValue
 指定したカスタム列をキーとして、保存している値を取得します。  
 ※引数$valueTypeの内容によって、戻り値の型や内容が異なります。  
-例えば、カスタム列種類が「選択肢（他のテーブルから取得）」の場合、$valueTypeがfalseの場合、選択したデータのオブジェクトを返却します。  
-**※カスタム列種類毎の返却値は、[こちら](/ja/column_reference)をご確認ください。**  
+例えば、カスタム列種類が「選択肢 (他のテーブルの値一覧から選択)」で$valueTypeがfalseのときは、選択したデータのオブジェクトを返します。  
+**※カスタム列種類ごとの戻り値は、[カスタム列リファレンス](/ja/column_reference)をご覧ください。**  
 
 ##### 引数
 | 名前 | 種類 | 説明 |
 | ---- | ---- | ---- |
-| $column | CustomColumn,string,int | CustomColumnのインスタンス,column_name,idのいずれか |
-| $valueType | bool or \Exceedone\Exment\Enums\ValueType | 以下の内容で返却する。 <br />・引数なし、false、ValueType::VALUEのいずれか：valueとして返却  <br /> ・true、ValueType::TEXTのいずれか：textとして返却 <br />・ValueType::HTML ： htmlとして返却 <br />・ValueType::PURE_VALUE ： pureValueとして返却 <br /><br />※pureValue,value,text,htmlの内容については[こちら](/ja/column_reference)をご確認ください。 |
+| $column | CustomColumn,string,int | CustomColumnのインスタンス,column_name,idのいずれか。column_nameをカンマ区切りで並べると(例：'client,client_name')、選択肢(他のテーブル)の参照先の値をたどって取得します |
+| $valueType | bool or \Exceedone\Exment\Enums\ValueType | 戻り値の形式です。 <br />・省略、false、ValueType::VALUEのいずれか：valueを返します  <br /> ・true、ValueType::TEXTのいずれか：textを返します <br />・ValueType::HTML ： htmlを返します <br />・ValueType::PURE_VALUE ： pureValueを返します <br /><br />※pureValue、value、text、htmlの内容は[カスタム列リファレンス](/ja/column_reference)をご覧ください。 |
 | $options | array | 取得方法のオプション |
 
 ##### 戻り値
@@ -569,21 +573,23 @@ $priority = $value->getValue('priority', ValueType::TEXT); // 通常
 
 #### setValue
 指定したカスタム列をキーとして、値を代入します。  
-※Exmentでは、カスタムデータに記入した値は、データベースの"value"列にjson型として保存します。  
-また、CustomValueインスタンスでは、そのvalueプロパティは連想配列にキャストされています。  
-この関数では、value列に、キーを指定して値を代入する処理です。
+※Exmentでは、カスタムデータに入力した値を、データベースの"value"列にjson型で保存します。  
+CustomValueインスタンスでは、このvalueプロパティは連想配列にキャストされています。  
+この関数は、value列の指定したキーに値を代入します。  
+※そのテーブルにないカスタム列名を指定した場合、その値は無視されます。  
+※値のチェック(バリデーション)は行いません。チェックしてから代入したい場合は、[setValueStrictly](#setvaluestrictly)を使用してください。
 
 ##### 引数
 | 名前 | 種類 | 説明 |
 | ---- | ---- | ---- |
-| $key | string | カスタム列名 |
-| $val | mixed | 代入する値 |
+| $key | string,array | カスタム列名。「カスタム列名 => 値」の配列を渡すと、まとめて代入します |
+| $val | mixed | 代入する値($keyが文字列の場合)。初期値はnull |
 | $forgetIfNull | bool | $valがnullの場合、連想配列からキーを削除するかどうか。初期値はfalse |
 
 ##### 戻り値
 | 種類 | 説明 |
 | ---- | ---- |
-| CustomValue | CustomValueインスタンス(マジックメソッド)) |
+| CustomValue | CustomValueインスタンス自身(メソッドチェーンに使えます) |
 
 
 ##### 使用例
@@ -606,7 +612,7 @@ $value->save();
 > 3.4.3より実装
 
 指定したカスタム列と値の配列を、オブジェクトに代入します。  
-※値の代入前に、バリデーションを実施します。  
+※値を代入する前に、バリデーション(値のチェック)を行います。  
 バリデーションエラーが発生した場合、\Illuminate\Validation\ValidationExceptionが発生します。  
 
 
@@ -619,7 +625,7 @@ $value->save();
 ##### 戻り値
 | 種類 | 説明 |
 | ---- | ---- |
-| CustomValue | CustomValueインスタンス(マジックメソッド)) |
+| CustomValue | CustomValueインスタンス自身(メソッドチェーンに使えます) |
 
 
 ##### 使用例
@@ -651,9 +657,12 @@ catch(ValidationException $ex){
 
 #### getLabel
 カスタムデータの見出し文字列を取得します。  
+※一度取得した見出しはインスタンスに保持され、2回目以降は同じ値を返します。
 
 ##### 引数
-なし
+| 名前 | 種類 | 説明 |
+| ---- | ---- | ---- |
+| $label_columns | string,null | 見出しの書式。[パラメータ変数](/ja/params)を使った文字列で指定します(例：'${value:code} ${value:name}')。省略した場合(null)は、テーブルの[見出し表示列](/ja/table?id=見出し表示列設定)の設定を使用します。初期値はnull |
 
 ##### 戻り値
 | 種類 | 説明 |
@@ -706,7 +715,7 @@ $value->getUrl(['tag' => true]); // <a href="http://localhost/data/information/1
 
 
 ## NotifyService / 通知サービス
-通知を実施する時に呼び出すサービスです。
+通知を送るときに使うサービスです。
 
 - namespace Exceedone\Exment\Services
 
@@ -715,13 +724,13 @@ $value->getUrl(['tag' => true]); // <a href="http://localhost/data/information/1
 
 
 #### (static)notifyMail
-メール通知を実施します。
+メールで通知します。
 
 
 ##### 引数
 | 名前 | 種類 | 説明 |
 | ---- | ---- | ---- |
-| $params | array | 通知パラメータ。キーと説明は下記 |
+| $params | array | 通知パラメータ。キーと説明は以下のとおりです |
 | $params['prms'] | array | 件名と本文で置き換える、キー・値の配列 |
 | $params['user'] | CustomValue(user) or string | メール送信先のユーザーオブジェクト、もしくはメールアドレス |
 | $params['custom_value'] | CustomValue | メール送信対象のカスタムデータ |
@@ -731,6 +740,11 @@ $value->getUrl(['tag' => true]); // <a href="http://localhost/data/information/1
 | $params['to'] | string | メール送信先。複数の場合はカンマ区切り |
 | $params['cc'] | string | メールCC。複数の場合はカンマ区切り |
 | $params['bcc'] | string | メールBCC。複数の場合はカンマ区切り |
+
+##### 戻り値
+| 種類 | 説明 |
+| ---- | ---- |
+| Exceedone\Exment\Notifications\SenderBase | 送信に使用した送信オブジェクト |
 
 
 ##### 使用例
@@ -784,19 +798,24 @@ $value->getUrl(['tag' => true]); // <a href="http://localhost/data/information/1
 
 
 #### (static)notifyNavbar
-ページ右上のヘッダー通知を表示します。
+画面右上のヘッダーに通知を表示します。
 
 
 ##### 引数
 | 名前 | 種類 | 説明 |
 | ---- | ---- | ---- |
-| $params | array | 通知パラメータ。キーと説明は下記 |
+| $params | array | 通知パラメータ。キーと説明は以下のとおりです |
 | $params['prms'] | array | 件名と本文で置き換える、キー・値の配列 |
 | $params['user'] | CustomValue(user) | 通知送信先のユーザーオブジェクト |
 | $params['custom_value'] | CustomValue | 通知対象のカスタムデータ |
 | $params['mail_template'] | MailTemplate or string or id | 通知テンプレート情報 |
 | $params['subject'] | string | 件名 |
 | $params['body'] | string | 本文 |
+
+##### 戻り値
+| 種類 | 説明 |
+| ---- | ---- |
+| Exceedone\Exment\Notifications\SenderBase | 送信に使用した送信オブジェクト |
 
 
 ##### 使用例
@@ -858,7 +877,7 @@ Slackに通知を送信します。
 ##### 引数
 | 名前 | 種類 | 説明 |
 | ---- | ---- | ---- |
-| $params | array | 通知パラメータ。キーと説明は下記 |
+| $params | array | 通知パラメータ。キーと説明は以下のとおりです |
 | $params['webhook_url'] | string | WebHookのURL |
 | $params['webhook_name'] | string | Slackに投稿する名前 |
 | $params['webhook_icon'] | string | Slackに投稿するアイコン |
@@ -867,6 +886,13 @@ Slackに通知を送信します。
 | $params['mail_template'] | MailTemplate or string or id | 通知テンプレート情報 |
 | $params['subject'] | string | 件名 |
 | $params['body'] | string | 本文 |
+
+##### 戻り値
+| 種類 | 説明 |
+| ---- | ---- |
+| Exceedone\Exment\Notifications\SenderBase | 送信に使用した送信オブジェクト |
+
+※安全のため、Exmentのサーバー自身や社内ネットワークのアドレス(プライベートIPなど)へのWebHookは送信されず、ログに警告が記録されます。このようなホストに送信したい場合は、.envのEXMENT_NOTIFY_WEBHOOK_ALLOW_HOSTSにホスト名を追加してください。
 
 
 ##### 使用例
@@ -928,13 +954,20 @@ Microsoft Teamsに通知を送信します。
 ##### 引数
 | 名前 | 種類 | 説明 |
 | ---- | ---- | ---- |
-| $params | array | 通知パラメータ。キーと説明は下記 |
+| $params | array | 通知パラメータ。キーと説明は以下のとおりです |
 | $params['webhook_url'] | string | WebHookのURL |
 | $params['prms'] | array | 件名と本文で置き換える、キー・値の配列 |
 | $params['custom_value'] | CustomValue | 通知対象のカスタムデータ |
 | $params['mail_template'] | MailTemplate or string or id | 通知テンプレート情報 |
 | $params['subject'] | string | 件名 |
 | $params['body'] | string | 本文 |
+
+##### 戻り値
+| 種類 | 説明 |
+| ---- | ---- |
+| Exceedone\Exment\Notifications\SenderBase | 送信に使用した送信オブジェクト |
+
+※安全のため、Exmentのサーバー自身や社内ネットワークのアドレス(プライベートIPなど)へのWebHookは送信されず、ログに警告が記録されます。このようなホストに送信したい場合は、.envのEXMENT_NOTIFY_WEBHOOK_ALLOW_HOSTSにホスト名を追加してください。
 
 
 ##### 使用例
@@ -984,7 +1017,7 @@ Microsoft Teamsに通知を送信します。
 
 
 ## File / ファイル管理クラス
-Exmentにアップロードされた各種ファイル（ファイル列や画像列のファイル、添付ファイル、アバター画像etc...）を管理するクラスです。
+Exmentにアップロードされた各種ファイル（ファイル列や画像列のファイル、添付ファイル、アバター画像など）を管理するクラスです。
 
 - namespace Exceedone\Exment\Model
 - extends Exceedone\Exment\Model\ModelBase
@@ -994,7 +1027,7 @@ Exmentにアップロードされた各種ファイル（ファイル列や画�
 | 名前 | 種類 | 説明 |
 | ---- | ---- | ---- |
 | uuid | string | ファイルを管理する一意な文字列です。元のファイル名は重複する可能性があるため、Exmentではすべてのファイルにuuidを付与しています。 |
-| file_type | integer | ファイルの種類（1：カスタム列、2：添付ファイル、3：アバター、4：システム、5：フォーム画像、6：公開フォーム） |
+| file_type | string | ファイルの種類（1：カスタム列、2：添付ファイル、3：アバター、4：システム、5：フォーム画像、6：公開フォーム、8：帳票の発行元のロゴ・印影）。値は\Exceedone\Exment\Enums\FileTypeの定数です。7と50～99はExment SaaSやプラグイン用に予約されています |
 | local_dirname | string | ファイルが保存されているディレクトリの名前 |
 | local_filename | string | 保存されているファイル名（通常はuuid＋拡張子） |
 | filename | string | アップロードした時点の本来のファイル名 |
@@ -1010,18 +1043,18 @@ Exmentにアップロードされた各種ファイル（ファイル列や画�
 ### 関数一覧
 
 #### (static)getUrl
-ファイルにアクセスするためのURLを返却します。
+ファイルにアクセスするためのURLを返します。
 
 ##### 引数
 | 名前 | 種類 | 説明 |
 | ---- | ---- | ---- |
-| $path | string | ファイルの相対パス |
+| $path | string | ファイルの相対パス、またはuuid |
 | $options | array | 取得方法を指定する連想配列です。 <br />asApi : APIのURLを取得したい場合true。初期値はfalse  |
 
 ##### 戻り値
 | 種類 | 説明 |
 | ---- | ---- |
-| string | ファイルのURL |
+| string or null | ファイルのURL。ファイルが見つからない場合はnull |
 
 ##### 使用例
 
@@ -1045,11 +1078,11 @@ $url = File::getUrl($file_path);
 ##### 引数
 | 名前 | 種類 | 説明 |
 | ---- | ---- | ---- |
-| $file_type | integer | ファイルの種類（詳細はプロパティ参照） |
-| $content | mixed | ファイルコンテンツ。UploadedFileやString（ファイルに書き込む文字列）等を指定できます。 |
+| $file_type | string,null | ファイルの種類（FileTypeの定数。詳細はプロパティ参照） |
+| $content | mixed | ファイルコンテンツ。UploadedFileや文字列（ファイルに書き込む内容）などを指定できます。 |
 | $dirname | string | ファイルを保存するディレクトリの名前 |
-| $filename | string | 元のファイル名 |
-| $options | array | 保存時のオプションを指定する連想配列です。  |
+| $name | string | 画面の表示やダウンロードで使うファイル名（filenameとして保存されます） |
+| $options | array | 保存時のオプションを指定する連想配列です。<br />override : 同じディレクトリに同じファイル名のファイルがあるとき、そのファイルを上書きする場合true。初期値はfalse(常に新しいファイルとして保存)<br />options : ファイル管理テーブルのoptions列に保存する値 |
 
 ##### 戻り値
 | 種類 | 説明 |
@@ -1062,20 +1095,20 @@ $url = File::getUrl($file_path);
 ---
 
 #### saveCustomValue
-ファイル管理テーブルのデータにCustomValueの情報を付加します。
+ファイル管理テーブルのデータにCustomValueの情報を付加して、保存します。  
+※$custom_columnを指定した場合、同じデータの同じ列に紐づいていた古いファイルは削除されます（洗い替え）。古いファイルを残したい場合は、saveCustomValueAndColumn($custom_value_id, $custom_column, $custom_table, false)を使用してください。
 
 ##### 引数
 | 名前 | 種類 | 説明 |
 | ---- | ---- | ---- |
-| $custom_value_id | integer | CustomValueのID |
-| $custom_column | mixed | ファイル種類がカスタム列の場合にCustomColumnのインスタンス／対象データのID／列名(英数字) |
-| $custom_table | mixed | CustomTableのインスタンス |
-| $replace | bool | 指定された列に紐づいているファイルをすべて洗い替える場合はtrue。初期値はfalse |
+| $custom_value_id | string,int | CustomValueのID |
+| $custom_column | CustomColumn,string,int,null | ファイル種類がカスタム列の場合に、CustomColumnのインスタンス／カスタム列のID／列名(英数字)。初期値はnull |
+| $custom_table | CustomTable | CustomTableのインスタンス。初期値はnull |
 
 ##### 戻り値
 | 種類 | 説明 |
 | ---- | ---- |
-| File | ファイル管理テーブルのインスタンス |
+| File | ファイル管理テーブルのインスタンス自身 |
 
 ##### 使用例
 
@@ -1104,7 +1137,7 @@ $custom_value->save();
 
 
 #### saveDocumentModel
-ファイル管理テーブルのデータからドキュメント情報を作成します。
+ファイル管理テーブルのデータから、添付ファイルのドキュメント情報を作成します。ファイルを保存したあとに呼び出してください。
 
 ##### 引数
 | 名前 | 種類 | 説明 |
@@ -1115,7 +1148,7 @@ $custom_value->save();
 ##### 戻り値
 | 種類 | 説明 |
 | ---- | ---- |
-| File | ドキュメントテーブルに追加したデータのインスタンス |
+| CustomValue(document) | ドキュメントテーブルに追加したデータ(カスタムデータ)のインスタンス |
 
 ##### 使用例
 

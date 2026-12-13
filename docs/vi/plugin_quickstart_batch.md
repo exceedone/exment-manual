@@ -68,7 +68,7 @@ class Plugin extends PluginBatchBase{
 ~~~
 - namespace hãy đặt là **App\Plugins\\(tên plugin viết theo kiểu Pascal case)**. [Chi tiết xem tại đây](/vi/plugin_quickstart?id=namespace-của-tên-plugin)
 
-- Khi khớp với điều kiện của trigger đã đăng ký trên màn hình quản lý plugin, plugin được gọi và hàm execute trong Plugin.php được chạy.
+- Vào thời điểm đã cài đặt ở "Thời gian chạy batch (giờ)" hoặc "Cron chạy batch" trên màn hình plugin, hoặc khi chạy lệnh `php artisan exment:batch`, plugin được gọi và hàm execute trong Plugin.php được chạy. Chi tiết xem [Cách khởi động batch](#cách-khởi-động-batch) ở dưới.
 
 - Class Plugin kế thừa class PluginBatchBase.  
 

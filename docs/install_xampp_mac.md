@@ -45,12 +45,13 @@ Go in this order.
 ![XAMPP installation screen](img/xampp_mac/xampp_mac8.png)
 
 ### Add environment variable
-To run mysql from the terminal, add the Path to .bash_profile, the setting file of the terminal.
+To run mysql from the terminal, add the Path to the setting file of the terminal.  
+On macOS Catalina (10.15) and later, the default shell is zsh, so the setting file is ~/.zprofile. If you use bash, add the same line to ~/.bash_profile.
 
-1. Open .bash_profile with the following command.
+1. Open ~/.zprofile with the following command.
 
 ~~~
-vi .bash_profile
+vi ~/.zprofile
 ~~~
 
 2. On the screen that opens, press i on the keyboard to enter the input mode (INSERT is shown at the lower left). Then enter the Path as follows.
@@ -63,10 +64,10 @@ export PATH="/Applications/XAMPP/xamppfiles/bin:$PATH"
 3. To save and close, press Esc on the keyboard, then type :wq.  
 ![XAMPP installation screen](img/xampp_mac/mysql_mac2.png)
 
-4. Finally, load .bash_profile with the following command, so that the Path takes effect.
+4. Finally, load ~/.zprofile with the following command, so that the Path takes effect.
 
 ~~~
-source ~/.bash_profile
+source ~/.zprofile
 ~~~
 
 #### Create database
@@ -107,7 +108,6 @@ So we strongly recommend the settings that prevent this problem. Set them with t
 </VirtualHost>
 
 <Directory "/Applications/XAMPP/local/exment/public">
-  Allow from all
   AllowOverride All
   Require all granted
 </Directory>  

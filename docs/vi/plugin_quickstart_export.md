@@ -11,7 +11,7 @@ Lưu ý: với định dạng Excel, xử lý được tối ưu hơn.
 
 ## Cách tạo (thông thường)
 Ở đây, chúng ta tạo plugin xuất danh sách thông tin thông báo theo định dạng csv không có header làm ví dụ.  
-Lưu ý: điều kiện tiên quyết là cần có kiến thức về PHP và framework [Laravel](http://laravel.jp/).
+Lưu ý: điều kiện tiên quyết là cần có kiến thức về PHP và framework [Laravel](https://laravel.com/docs/12.x).
 
 ### Tạo config.json
 - Tạo tệp config.json như sau.  
@@ -187,8 +187,8 @@ class Plugin extends PluginExportExcel
         }
     
         // Cài đặt đường viền
-        $laseRow = $column - 1;
-        $sheet->getStyle("A2:D{$laseRow}")->applyFromArray([
+        $lastRow = $column - 1;
+        $sheet->getStyle("A2:D{$lastRow}")->applyFromArray([
             'borders' => [
                 'outside'=>[
                     'borderStyle'=>\PhpOffice\PhpSpreadsheet\Style\Border::BORDER_THIN
@@ -200,7 +200,7 @@ class Plugin extends PluginExportExcel
         ]);
         
         // Cài đặt vùng in
-        $sheet->getPageSetup()->setPrintArea("A1:D{$laseRow}");
+        $sheet->getPageSetup()->setPrintArea("A1:D{$lastRow}");
         ///// Xử lý tự viết --- đến đây
 
 

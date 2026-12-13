@@ -47,6 +47,52 @@ function convertLinks(text) {
   })
 }
 
+// the docsify links written in HTML ("<a href=\"#/ja/concept\">", "#/vi/publicform?id=role_user"):
+// VitePress takes "#/..." as an anchor of the same page, so a click went nowhere. They become
+// the page in the new form, relative to the page that has them ("concept.html",
+// "../vi/publicform.html#role_user"). A page without a language ("#/release_note") is the page
+// of the same language when it is there (the reader reads that language), else the root one.
+const LANGS = ['ja', 'vi', 'zh', 'ko', 'de', 'es']
+function convertHashLinks(text, rel) {
+  const parts = rel.split(/[\\/]/)
+  const lang = LANGS.includes(parts[0]) ? parts[0] : ''
+  const dir = dirname(join(src, rel))
+  return text.replace(/href=(["'])#\/([^"']*)\1/g, (all, quote, target) => {
+    let rest = target
+    let id = ''
+    const q = rest.indexOf('?')
+    if (q >= 0) {
+      const m = rest.slice(q + 1).match(/(?:^|&)id=([^&]*)/)
+      if (m) {
+        try {
+          id = decodeURIComponent(m[1])
+        } catch (e) {
+          id = m[1]
+        }
+      }
+      rest = rest.slice(0, q)
+    }
+    rest = rest.replace(/\.md$/, '').replace(/\/$/, '/index')
+    if (rest === '' || rest === 'README') {
+      rest = 'index'
+    }
+    rest = rest.replace(/(^|\/)README$/, '$1index')
+    rest = rest.replace(/(^|\/)([^\/]+)$/, (m0, d, name) => d + (Object.prototype.hasOwnProperty.call(moved, name) ? moved[name] : name))
+    if (lang && !LANGS.includes(rest.split('/')[0]) && existsSync(join(docs, lang, (rest === 'index' ? 'README' : rest) + '.md'))) {
+      rest = lang + '/' + rest
+    }
+    let href = relative(dir, join(src, rest + '.html')).split('\\').join('/')
+    if (!href.startsWith('.')) {
+      href = './' + href
+    }
+    // an anchor written in the page itself ('<h3 id="role_user">') stays as it is; else the heading text
+    const page = join(docs, (rest === 'index' ? 'README' : rest.replace(/(^|\/)index$/, '$1README')) + '.md')
+    const own = id && existsSync(page) && readFileSync(page, 'utf8').includes(`id="${id}"`)
+    const slug = own ? id : slugify(id)
+    return `href=${quote}${href}${slug ? '#' + slug : ''}${quote}`
+  })
+}
+
 // "{{" outside code (fenced and inline) as entities
 function escapeMustache(text) {
   const out = []
@@ -110,7 +156,7 @@ walk(docs, (path) => {
   }
   mkdirSync(dirname(to), { recursive: true })
   if (path.endsWith('.md')) {
-    writeFileSync(to, escapeMustache(convertLinks(bustZip(dropScripts(readFileSync(path, 'utf8'))))))
+    writeFileSync(to, escapeMustache(convertHashLinks(convertLinks(bustZip(dropScripts(readFileSync(path, 'utf8')))), rel)))
   } else {
     cpSync(path, to)
   }
@@ -184,4 +230,16 @@ if (existsSync(overlay)) {
 
 mkdirSync(join(here, '.vitepress'), { recursive: true })
 writeFileSync(join(here, '.vitepress', 'sidebar.json'), JSON.stringify(bars, null, 2))
+
+// a docsify link left in a page (an anchor "#/..." that goes nowhere) stops the build
+const left = []
+walk(src, (path) => {
+  if (path.endsWith('.md') && /href=["']#\//.test(readFileSync(path, 'utf8'))) {
+    left.push(relative(src, path))
+  }
+})
+if (left.length) {
+  console.error('docsify links "#/..." left in: ' + left.join(', '))
+  process.exit(1)
+}
 console.log('prepared', relative(here, src))

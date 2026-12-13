@@ -81,6 +81,15 @@ Sau khi làm một trong các cách trên, nhấp "Gửi". Mẫu đã chọn, ho
 Thông tin về bảng, biểu mẫu, view, bảng điều khiển, v.v. định nghĩa trong mẫu được cài vào hệ thống.
 
 
+### Plugin trong mẫu (từ v8.0.0)
+Khi bật "Plugin trong mẫu" (`template_plugins`) trong [Quản lý tính năng](/vi/feature) (ban đầu tắt):
+
+- **Xuất**: chọn các plugin mà bảng dùng (plugin sự kiện, v.v.). Chúng được đưa vào tệp zip.
+- **Nhập**: các plugin trong zip được liệt kê. Chỉ cài khi quản trị viên hệ thống đánh dấu "Cài cả plugin" và xác nhận danh sách (kể cả plugin chính thức có chữ ký). Bằng lệnh: `php artisan exment:template-import (tệp zip) --with-plugins`.
+- Plugin là chương trình chạy trên trang. Chỉ cài plugin không có chữ ký từ mẫu bạn tin cậy.
+- Nơi tắt tải plugin lên (`EXMENT_PLUGIN_UPLOAD_ENABLED=false`) thì không cài gì. Khi nhập sẽ cho biết plugin nào bị bỏ qua.
+- Plugin đã có trên trang với cùng phiên bản hoặc mới hơn thì không cài lại.
+
 ### Mẫu đi kèm "Gói yêu cầu"
 (Từ v7.2.1) Đây là mẫu đưa vào tờ trình phê duyệt, thanh toán chi phí, yêu cầu công tác, yêu cầu thanh toán, đơn xin nghỉ phép, cùng với quy trình làm việc phê duyệt. Chọn "Gói yêu cầu" từ "Cài đặt mẫu" rồi nhập.
 

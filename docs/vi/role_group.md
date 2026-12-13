@@ -108,6 +108,8 @@ Có thể thêm bảng tùy chỉnh, cũng như thay đổi và xóa tất cả 
 Có thể thêm, thay đổi và xóa tất cả dữ liệu trong các bảng tùy chỉnh.
 - ##### User login setting (Thiết lập đăng nhập của người dùng)  
 Có thể quản lý những người dùng đăng nhập vào Exment. Có thể cấp quyền đăng nhập, đặt lại mật khẩu, v.v.
+- ##### Audit (Kiểm toán)  
+Có thể xem log và báo cáo kiểm toán IT (không thể thay đổi). (Từ v7.3.0)
 - ##### Workflow setting (Thiết lập workflow)  
 Có thể thay đổi thiết lập workflow.
 - ##### Manage all API apps (Quản lý toàn bộ ứng dụng API)  
@@ -162,6 +164,8 @@ Có thể quản lý các System view của bảng tùy chỉnh được chỉ �
 Có thể thêm, chỉnh sửa và xóa dữ liệu master.
 - ##### View data (Xem dữ liệu)  
 Có thể xem dữ liệu master. ※Không thể chỉnh sửa hoặc xóa dữ liệu.
+- ##### Show encrypted values (Xem giá trị đã mã hóa)  
+Có thể xem giá trị thật của cột đã mã hóa bằng nút "Hiện". Mỗi lần xem đều được ghi vào nhật ký truy cập dữ liệu. ※Cần có quyền xem đối với dữ liệu đó. (Từ v7.3.0)
 
 
 
@@ -203,6 +207,8 @@ Có thể nhập (import) dữ liệu từ tệp định dạng csv hoặc Excel
 Có thể xuất (export) dữ liệu của bảng tùy chỉnh được chỉ định ra tệp định dạng csv hoặc Excel.  
 - ##### Show Trashed Data (Hiển thị dữ liệu đã xóa)  
 Có thể hiển thị lại các dữ liệu đã bị xóa logic. ※Để khôi phục dữ liệu, cần có quyền chỉnh sửa đối với dữ liệu đó.  
+- ##### Show encrypted values (Xem giá trị đã mã hóa)  
+Có thể xem giá trị thật của cột đã mã hóa bằng nút "Hiện". Mỗi lần xem đều được ghi vào nhật ký truy cập dữ liệu. ※Cần có quyền xem đối với dữ liệu đó. (Từ v7.3.0)
 
 
 ### Cách thiết lập người dùng / tổ chức

@@ -33,7 +33,7 @@ The steps until you use it are as follows.
 
 ## How the safety check works
 - Each time a safety check is sent, one data record is created in "Safety Check Events".
-- At the same time, one data record of "Safety Check Answers" is created for every user, with the answer status "not_answered" (not answered yet).
+- At the same time, one data record of "Safety Check Answers" is created for each target user, with the answer status "not_answered" (not answered yet). At first every user is a target; "Target Organizations", "Target View" and "Excluded Users" of the safety check settings narrow them down.
 - The safety check is sent to each user as follows. Users who receive both LINE and email can answer from either of them.
 
 | Method | Sent to | How to answer |
@@ -82,8 +82,8 @@ The following items are created.
 ※ If they are not created, run "php artisan exment:patchdata line_safety_check".
 
 ## Safety check settings
-1. Click "Admin Setting" > "System Setting" in the left menu, and switch to [Detail Setting] with the button at the top right.
-2. Set the following items in "Safety Check Settings" (below "LINE Setting") and click [Save].
+1. Click "Settings: System" > "Safety Check Settings" in the left menu (the URL is `/admin/safety_check_setting`). It also opens from "Recipient settings" on the safety check screen.
+2. Set the following items and click [Save].
 
 ![Safety Check Settings](img/safety_check/safety_check_setting.png)
 
@@ -95,8 +95,16 @@ The following items are created.
 | Additional Response Window (minutes) | How long (minutes) messages sent after pressing an answer button on LINE are recorded as "additional responses". The window is extended each time an additional response is sent.<br />Initial value: 60 |
 | Earthquake History Range (minutes) | No safety check is sent automatically for earthquake information issued more than this number of minutes ago. This prevents mass sending for past earthquakes right after the function is enabled or after the task schedule has stopped. Normally, leave it at "10".<br />Initial value: 10 |
 | Manual Resend Interval (minutes) | How long (minutes) after [Resend] is executed until it can be executed again. 0 means no limit.<br />Initial value: 5 |
+| Mail Answer Link Expiry (days) | How many days the answer link in the mail can be used after it is sent. The link of a closed safety check cannot be used even within this period. Users who have not answered and whose link has expired get a new link with [Resend]. 0 means no expiry (at most 3650).<br />Initial value: 7 |
+| Target Organizations | Sends only to the users who belong to the selected organizations (including their child organizations). When empty, it is sent to every user. It is also sent to every user when organizations are not used, or when all the selected organizations have been deleted. |
+| Target View | When a view of the user table is selected, sends only to the users that match the conditions of that view (e.g. "Employment type" is "Employee"). When empty, it does not narrow down. A summary view cannot be selected. |
+| Excluded Users | The selected users never receive it (e.g. users who have left, external users). |
 
-※ For the numeric items other than "Manual Resend Interval (minutes)", if 0 or an empty value is saved, the initial value is used.
+※ For the numeric items other than "Manual Resend Interval (minutes)" and "Mail Answer Link Expiry (days)", if 0 or an empty value is saved, the initial value is used.  
+※ "Target Organizations", "Target View" and "Excluded Users" are available in Exment v7.3.0 or later. When they are combined, it is sent to the users who match all of them.
+- The same recipients are used for manual or drill sending, [Resend], and the automatic sending on an earthquake (exment:safetywatch).
+- Users who are not recipients get no answer data, and are not counted as "not answered".
+- A user removed from the recipients after a send is not sent a resend. Their earlier answer data stays.
 
 ## Mail settings
 
@@ -146,12 +154,13 @@ http(s)://(Exment URL)/safety_check
 ### Sending manually or as a drill
 1. Enter the title of the safety check in "Title" of "Send New" (example: Typhoon No. 15 safety check).
 2. Select "Manual" or "Drill" in "Trigger Type".
-3. Click [Send]. "Started sending the safety check." is shown, and an "Open" safety check is added to the list.
-4. The safety check is sent after the screen is shown. When the sending is finished, "Sent Count" and "Target Count" on the list are updated. Reload the screen to check them.
+3. Before sending, "Recipients: N users" is shown. The "Recipient settings" link opens the settings screen (v7.3.0 and later).
+4. Click [Send]. "Started sending the safety check." is shown, and an "Open" safety check is added to the list.
+5. The safety check is sent after the screen is shown. When the sending is finished, "Sent Count" and "Target Count" on the list are updated. Reload the screen to check them.
 
 ![Send New](img/safety_check/safety_check_send.png)
 
-- **A drill is also sent to all users**. Its LINE messages are also counted toward the message limit.
+- **A drill is also sent to all the target users**. Its LINE messages are also counted toward the message limit.
 - **Do not click [Send] repeatedly**. A new safety check cannot be sent until the previous sending executed by the same user is finished (up to 10 minutes). If "A send is already in progress. Please wait a moment and refresh the page." is shown, the previous safety check is still being sent. Wait a moment and refresh the page.
 - When there are many users, sending may take time.
 
@@ -201,7 +210,7 @@ Users who have an email address receive an email that contains the answer link.
 3. When "Your answer has been recorded" is shown, the answer is complete.
 
 - When you open the same link again, the current answer is shown. You can change the answer until the safety check is closed.
-- The answer link has no expiration date. Users cannot answer after the safety check is closed.
+- The answer link expires after "Mail Answer Link Expiry (days)" of the safety check settings (7 days at first). Users cannot answer after the link expires or after the safety check is closed. Users who have not answered and whose link has expired get a new link with [Resend].
 - **Do not forward the safety check email to others**. Anyone who knows the link can answer as that user.
 - Even if the [IP filter settings](/additional_ip_filter) are used, the answer page can be opened from outside the company.
 
@@ -265,7 +274,7 @@ On the list of the safety check screen, you can execute [Resend] and [Close] for
 Click [Resend], and click [Confirm] in the confirmation dialog. "Started resending." is shown.
 
 - LINE and email are sent again **only to the users who have not answered yet**. Nothing is sent to the users who have already answered.
-- Users added after the first sending also receive it, and "Target Count" is updated.
+- Users added after the first sending, or who became targets after it, also receive it, and "Target Count" is updated. Users who stopped being targets after the first sending do not receive it again.
 - Resending is also executed after the screen is shown.
 
 ![Resend](img/safety_check/safety_check_resend.png)

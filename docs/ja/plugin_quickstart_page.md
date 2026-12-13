@@ -1,10 +1,10 @@
 ## プラグイン(ページ)
-Exmentに新しい画面を作成することができます。  
+Exmentに新しい画面を追加できます。  
 標準の機能とは全く異なるページを使いたい場合にご利用ください。  
 このページでは、YouTubeを検索するページを例に、プラグイン(ページ)の作り方を説明します。  
 
 ## はじめに
-Exmentのプラグインページは、PHPのフレームワーク[Laravel](http://laravel.jp/)、ならびに管理画面ライブラリ[exment-admin-core](https://github.com/exceedone/exment-admin-core)(laravel-admin / open-adminをベースとしたライブラリ、v6.x以前はlaravel-admin)を使用して開発します。  
+Exmentのプラグインページは、PHPのフレームワーク[Laravel](https://readouble.com/laravel/12.x/ja/)、ならびに管理画面ライブラリ[exment-admin-core](https://github.com/exceedone/exment-admin-core)(laravel-admin / open-adminをベースとしたライブラリ、v6.x以前はlaravel-admin)を使用して開発します。  
 ページの開発を行う場合には、特にLaravelの知識がある方が開発することをおすすめします。
 
 ※管理画面ライブラリのクラスは、Exment v7.0.0以降の名前空間(「ExmentAdminCore\Admin」)で記載しています。  
@@ -69,7 +69,7 @@ v6.x以前をご利用の場合は、「Encore\Admin」に読み替えてくだ�
 
 - plugin_nameは、半角英数で記入してください。
 - uuidは、32文字列+ハイフンの、合計36文字の文字列です。プラグインを一意にするために使用します。  
-以下のURLなどから、作成を行ってください。  
+以下のURLなどで生成してください。  
 https://www.famkruithof.net/uuid/uuidgen
 - plugin_typeは、pageと記入してください。  
 - routeは、実行するURLのエンドポイントと、そのHTTPメソッド、Controller内のメソッドを一覧で定義します。
@@ -77,9 +77,9 @@ https://www.famkruithof.net/uuid/uuidgen
     - method：HTTPメソッドです。get,post,put,patch,deleteで記入してください。
     - function：実行するController内のメソッド
     - 例：プラグイン管理画面で設定したURLを「youtube_search」、config.jsonで指定したuriが「list」、指定したmethodが「get」の場合、「http(s)://(ExmentのURL)/plugins/youtube_search/list（メソッド：GET）」。
-- uriが空（""）のGETは、メニューからプラグインのページを開いたときに呼ばれます。書かないときは、Exmentが自動で足し、関数「index」を呼びます。
+- uriが空（""）のGETは、メニューからプラグインのページを開いたときに呼び出されます。定義しない場合は、Exmentが自動で追加し、関数「index」を呼び出します。
 
-> ※URL は、「/admin」が付かない標準の設定（v7.2.1 以降に新しくインストールしたサイト）の場合です。`.env` の `ADMIN_ROUTE_PREFIX` に値がある場合（前の版で入れたサイトは「admin」）は、サイトの URL のあとにその値を足してください（例：`http(s)://(ExmentのURL)/admin/plugins/youtube_search/list`）。詳しくは[URLに含む「admin」の変更・削除](/ja/additional_prefix)をご覧ください。
+> ※URL は、「/admin」が付かない標準の設定（v7.2.1 以降に新規インストールしたサイト）の場合です。`.env` の `ADMIN_ROUTE_PREFIX` に値が設定されている場合（それより前のバージョンでインストールしたサイトは「admin」）は、サイトの URL のあとにその値を追加してください（例：`http(s)://(ExmentのURL)/admin/plugins/youtube_search/list`）。詳しくは[URLに含む「admin」の変更・削除](/ja/additional_prefix)をご覧ください。
 
 ### Pluginファイル作成
 
@@ -231,12 +231,12 @@ class Plugin extends PluginPageBase
 
 
 #### (任意)ビューについて
-ビューを分離する場合、bladeファイルはフォルダ「resources/views」以下に保存してください。  
+ビューを分離する場合、bladeファイルはフォルダー「resources/views」以下に保存してください。  
 
 #### (任意)css、js、それ以外の静的ファイルについて
-- cssファイルは、フォルダ「public/css」に配置してください。  
-- jsファイルは、フォルダ「public/js」に配置してください。  
-- それ以外のファイル(画像ファイルなど)は、フォルダ「public/assets」に配置してください。  
+- cssファイルは、フォルダー「public/css」に配置してください。  
+- jsファイルは、フォルダー「public/js」に配置してください。  
+- それ以外のファイル(画像ファイルなど)は、フォルダー「public/assets」に配置してください。  
 
 
 ### zipに圧縮
@@ -250,7 +250,7 @@ zipファイル名は、「(plugin_name).zip」にしてください。
 
 ### その他
 - 特定のID値のデータ詳細を表示したい場合、config.jsonのrouteに以下のような記述を追加してください。  
-「{id}」のようにuriを指定することができます。  
+「{id}」のようにuriを指定できます。  
 
 ~~~ json
 

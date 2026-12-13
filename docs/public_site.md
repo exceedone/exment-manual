@@ -50,7 +50,7 @@ The image below shows the structure of the root folder of Laravel. You will make
 
 #### routes: routing
 Write the routing of the list page in routes/web.php as follows.  
-Note: For other ways to write routing, see the [Laravel description of routing](https://readouble.com/laravel/8.x/ja/routing.html) (in Japanese).
+Note: For other ways to write routing, see the [Laravel description of routing](https://laravel.com/docs/12.x/routing).
 
 ~~~
 <?php
@@ -82,7 +82,7 @@ Make IndexController.php in the app/Http/Controllers folder and write it as foll
 - CustomTable: the Model for a "custom table" of Exment.
 - CustomTable::getEloquent('information')->getValueModel(): the Model for the data of an Exment table. It stands for each piece of data that users entered.
 
-Note: For other ways to write controllers, see the [Laravel description of controllers](https://readouble.com/laravel/8.x/ja/controllers.html) (in Japanese).
+Note: For other ways to write controllers, see the [Laravel description of controllers](https://laravel.com/docs/12.x/controllers).
 
 ~~~
 <?php
@@ -158,7 +158,7 @@ Make _layout.blade.php in resources/views and write it as follows.
 ~~~
 
 Make index.blade.php in resources/views and write it as follows.  
-Note: For other ways to write Blade, see the [Laravel description of Blade](https://readouble.com/laravel/8.x/ja/blade.html) (in Japanese).
+Note: For other ways to write Blade, see the [Laravel description of Blade](https://laravel.com/docs/12.x/blade).
 
 ~~~
 @extends('_layout')

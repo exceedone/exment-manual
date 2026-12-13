@@ -1,55 +1,55 @@
 # XAMPPによる環境構築
-XAMPP を使って、Windows のパソコンに Exment を動かす環境を作る手順です。  
-XAMPP は、PHP・Apache・MySQL をまとめて入れられるソフトです。開発用の環境をはじめから作るときに、おすすめしています。
+XAMPP を使用して、Windows のパソコンに Exment の動作環境を構築する手順です。  
+XAMPP は、PHP・Apache・MySQL を一括でインストールできるソフトウェアです。開発用の環境を一から構築する場合におすすめします。
 
 ## 注意点
-- **XAMPPでのインストールは、開発・検証としてのみご利用ください。本番環境としては利用しないことをおすすめします。** 
+- **XAMPP を使用したインストールは、開発・検証用途にのみご利用ください。本番環境での利用はおすすめしません。** 
 
 ## インストール手順
-次の順に進めます。
+次の順序で進めます。
 
-1. XAMPP を入れて、Apache と MySQL を動かす
-2. mysql のコマンドを使えるようにする（環境変数）
-3. データベースを作る
-4. Exment 用の URL を作る（サブドメイン設定）
+1. XAMPP をインストールし、Apache と MySQL を起動する
+2. mysql コマンドを使用できるようにする（環境変数）
+3. データベースを作成する
+4. Exment 用の URL を設定する（サブドメイン設定）
 5. Exment をインストールする
 
 ### XAMPPインストール手順
 1. 次のサイトから、XAMPP をダウンロードします。  
 [XAMPPダウンロード](https://www.apachefriends.org/jp/download.html)
 
-2. 「PHP8.2」以上のものを選んで、ダウンロードしてください。  
+2. 「PHP8.2」以上のバージョンを選択してダウンロードしてください。  
 ![XAMPPインストール画面](img/xampp/xampp_win.png)
 
 3. XAMPP のインストールを進めます。  
 ![XAMPPインストール画面](img/xampp/xampp1.png)
 
-4. 途中で、XAMPP のコンポーネントを選ぶ画面が出ます。Apache、MySQL を選びます。  
+4. 途中で、XAMPP のコンポーネントを選択する画面が表示されます。Apache と MySQL を選択します。  
 「phpMyAdmin」にもチェックを付けます。  
-※それ以外は、任意にチェックを行ってください  
-そのあと、「Next」をクリックします。  
+※それ以外は任意で選択してください  
+その後、「Next」をクリックします。  
 ![XAMPPインストール画面](img/xampp/xampp2.png)
 
-5. あとは画面のとおりに進めて、インストールを終わらせます。
+5. 以降は画面の指示に従って進め、インストールを完了させます。
 
-6. インストールが終わったら、XAMPP コントロールパネルを起動します。  
+6. インストールが完了したら、XAMPP コントロールパネルを起動します。  
 ![XAMPPインストール画面](img/xampp/xampp3.png)
 
-7. いちばん上の「Apache」と「MySQL」の行の、「Start」をクリックします。  
+7. 上部にある「Apache」と「MySQL」の行の「Start」をクリックします。  
 ![XAMPPインストール画面](img/xampp/xampp4.png)
 
-8. ファイアウォールの設定が出た場合は、「許可」をクリックします。  
+8. ファイアウォールの設定画面が表示された場合は、「許可」をクリックします。  
 ![XAMPPインストール画面](img/xampp/xampp5.png)
 
-9. これで Apache が動きます。  
+9. これで Apache が起動します。  
 ![XAMPPインストール画面](img/xampp/xampp6.png)
 
 #### 【注意点】
-- OS を再起動したときは、もう一度 XAMPP コントロールパネルを起動して、Apache を起動し直す必要があります。
+- OS を再起動した場合は、もう一度 XAMPP コントロールパネルを起動し、Apache を起動し直す必要があります。
 
 
 ### 環境変数追加
-コマンドプロンプトから mysql を実行するには、「環境変数」にパスを通す必要があります。
+コマンドプロンプトから mysql を実行するには、環境変数にパスを通す必要があります。
 
 1. エクスプローラーで「PC」を右クリックし、「プロパティ」をクリックします。  
 ![MySQL環境変数](img/xampp/mysql_command1.png)
@@ -71,10 +71,10 @@ C:\xampp\mysql\bin
 
 ![MySQL環境変数](img/xampp/mysql_command5.png)
 
-6. 入力したら、開いているダイアログをすべて「OK」で閉じます。
+6. 入力が終わったら、開いているダイアログをすべて「OK」で閉じます。
 
 ##### XAMPP配下のMysqlを実行する場合
-- XAMPP の中の Mysql を実行する場合は、[Exmentインストール](#exmentインストール)の手順のときに、実行ファイルがあるフォルダーまでのパスを、Exment のルートディレクトリにある .env に追加してください。
+- XAMPP 配下の MySQL を実行する場合は、[Exmentインストール](#exmentインストール)の手順で、実行ファイルがあるフォルダーのパスを Exment のルートディレクトリにある .env に追加してください。
 
 ~~~
 #例  
@@ -91,20 +91,20 @@ EXMENT_MYSQL_BIN_DIR="C:/xampp/mysql/bin"
 3. 「データベースを作成する」行で、任意のデータベース名を英数字で入力し、「作成」をクリックします。  
 ![MySQL環境変数](img/xampp/phpmyadmin2.png)
 
-これで、データベースができました。
+これで、データベースが作成されました。
 
 
 ### サブドメイン設定
-ふつうの設定では、"C:\xampp\htdocs"フォルダーの中に Exment のプロジェクトファイルを置くと、Exment を使えます。  
-しかし、そのままだと、たとえば[http://localhost/exment/.env](http://localhost/exment/.env)の URL を開くと、データベースの情報を含む設定ファイルが画面に表示されてしまうなど、大きな問題があります。  
-そのため、この問題が起きないようにする設定を、強くおすすめします。次の手順で設定してください。
+通常の設定では、"C:\xampp\htdocs" フォルダーの中に Exment のプロジェクトファイルを配置すると、Exment を使用できます。  
+しかし、そのままでは、たとえば [http://localhost/exment/.env](http://localhost/exment/.env) の URL にアクセスすると、データベースの情報を含む設定ファイルが画面に表示されてしまうなど、重大な問題があります。  
+そのため、この問題を防ぐための設定を強くおすすめします。次の手順で設定してください。
 
-1. フォルダー「C:\xampp」に、フォルダー「local」を作ります。  
+1. フォルダー「C:\xampp」の中に、フォルダー「local」を作成します。  
 ![サブドメイン設定](img/xampp/subdomain1.png)
 
-2. "C:\xampp\apache\conf\extra\httpd-vhosts.conf"を開きます。
+2. "C:\xampp\apache\conf\extra\httpd-vhosts.conf" を開きます。
 
-3. ファイルの最後に、次の記述を追加します。**※DocumentRootの末尾に「/public」が必要になります**  
+3. ファイルの末尾に、次の記述を追加します。**※DocumentRoot の末尾に「/public」が必要です**  
 
 ~~~
 <VirtualHost *:80>
@@ -124,26 +124,26 @@ EXMENT_MYSQL_BIN_DIR="C:/xampp/mysql/bin"
 </Directory>
 ~~~
 
-4. "C:\WINDOWS\system32\drivers\etc\hosts"を開き、次のように編集します。  
-※このファイルは直接編集できません。デスクトップなどにコピーして編集したあと、元の場所に上書きしてください。  
+4. "C:\WINDOWS\system32\drivers\etc\hosts" を開き、次のように編集します。  
+※このファイルは直接編集できません。デスクトップなどにコピーして編集した後、元の場所に上書きしてください。  
 
 ~~~
 127.0.0.1       localhost
 127.0.0.1       exment.localapp
 ~~~
 
-5. XAMPP コントロールパネルで、Apache を再起動します。「Apache」行の「Stop」ボタンをクリックしたあと、もう一度「Start」をクリックしてください。  
+5. XAMPP コントロールパネルで Apache を再起動します。「Apache」行の「Stop」ボタンをクリックした後、もう一度「Start」をクリックしてください。  
 ![XAMPPインストール画面](img/xampp/xampp7.png)
 
-6. これで、次の URL で Exment を開けるようになります。  
+6. これで、次の URL で Exment にアクセスできるようになります。  
 http://exment.localapp
 
 ### Exmentインストール
-Exment の[インストール手順](/ja/quickstart)のとおりに、Exment をインストールします。  
-Exment のインストールは、通常"C:\xampp\local"フォルダーの中で行います。  
-ここでは、"C:\xampp\local\exment"フォルダーの中にインストールしたものとします。  
+Exment の[インストール手順](/ja/quickstart)に従って、Exment をインストールします。  
+Exment は、通常 "C:\xampp\local" フォルダーの中にインストールします。  
+ここでは、"C:\xampp\local\exment" フォルダーの中にインストールしたものとします。  
 
-- インストールの途中に、データベースの設定を入力する画面があります。次のように入力してください。
+- インストールの途中で、データベースの設定を入力する画面が表示されます。次のように入力してください。
     - データベース種類：MariaDB
     - ホスト名：127.0.0.1
     - ポート：3306
@@ -152,48 +152,48 @@ Exment のインストールは、通常"C:\xampp\local"フォルダーの中で
     - パスワード：(空欄)
 
 ## PHPバージョンアップ時の対応
-PHP のバージョンを変えるときは、次の手順で行ってください。
+PHP のバージョンを変更する場合は、次の手順で行ってください。
 
-- バージョンアップの作業中は、Exment にアクセスできなくなります。
-- 下の例は、PHP7.4 から PHP8.2 へアップデートする手順です。XAMPP 全体はアップデートせずに、PHP だけを置きかえる方法です。
-- 環境や導入した時期、バージョンやインストールの方法によって、手順が違う場合があります。
+- バージョンアップの作業中は、Exment にアクセスできません。
+- 以下は、PHP7.4 から PHP8.2 へバージョンアップする手順の例です。XAMPP 全体はアップデートせず、PHP だけを置き換えます。
+- 環境、導入時期、バージョン、インストール方法によって、手順が異なる場合があります。
 
-1. 作業の準備として、Apache と MySQL を止め、XAMPP コントロールパネルを終了します。
+1. 作業の準備として、Apache と MySQL を停止し、XAMPP コントロールパネルを終了します。
 
-2. いま使っている XAMPP の中の PHP フォルダー（デフォルトはC:\xampp\php）と Apache フォルダー（デフォルトはC:\xampp\apache）をバックアップします。フォルダーの名前を変える、別の場所にコピーするなど、お好きな方法でかまいません。
+2. 現在使用している XAMPP の PHP フォルダー（既定は C:\xampp\php）と Apache フォルダー（既定は C:\xampp\apache）をバックアップします。フォルダー名の変更や別の場所へのコピーなど、方法は問いません。
 
 3. 新しい XAMPP を、ZIP 形式でダウンロードします。  
 
    1. [XAMPPダウンロード](https://www.apachefriends.org/jp/download.html) にアクセスします
-   2. OSや使用したいPHPのバージョンに合わせてファイルをダウンロードします。  
-      > その際、installer.exeではなくzipファイルを選択してください。（解凍できる環境があれば7zファイルでも構いません）
+   2. OS と使用する PHP のバージョンに合ったファイルをダウンロードします。  
+      > その際、installer.exe ではなく zip ファイルを選択してください。（解凍できる環境があれば 7z ファイルでもかまいません）
       ![XAMPPダウンロード画面](img/xampp/xampp8.png)
 
-   3. ZIP ファイルを解凍して、展開されたフォルダ直下にあるPHPフォルダとApacheフォルダをXAMPP配下にコピーします。  
+   3. ZIP ファイルを解凍し、展開されたフォルダーの直下にある PHP フォルダーと Apache フォルダーを XAMPP 配下にコピーします。  
 
-4. 必要なら、php.ini ファイルを直します。  
-※元の ini ファイルを変えていた場合は、新しい ini ファイルにも同じ変更が必要です。バックアップした php.ini と新しい php.ini を比べて、設定値などを追加してください。  
+4. 必要に応じて、php.ini ファイルを修正します。  
+※元の ini ファイルを変更していた場合は、新しい ini ファイルにも同じ変更が必要です。バックアップした php.ini と新しい php.ini を比較し、設定値などを追加してください。  
 
 5. XAMPP コントロールパネルを起動します。
 
-6. Apache の config ボタンを押して、プルダウンから「Apache(httpd-xampp.conf)」を選びます。 
+6. Apache の「Config」ボタンをクリックし、プルダウンから「Apache(httpd-xampp.conf)」を選択します。 
    ![XAMPP選択画面](img/xampp/xampp9.png)
 
 7. httpd-xampp.conf を編集します。 
-   1. 最初に"php7_module"をすべて"php_module"に置き換えてください。
-   2. 残りの"php7"をすべて"php8"に置き換えてください。
+   1. 最初に、"php7_module" をすべて "php_module" に置き換えてください。
+   2. 次に、残りの "php7" をすべて "php8" に置き換えてください。
    ![httpd-xampp.conf編集画面](img/xampp/xampp10.png)
 
-8. Shell ボタンを押してコマンドの画面を開き、PHP のバージョンが新しくなったことを確かめます。
+8. 「Shell」ボタンをクリックしてコマンド画面を開き、PHP のバージョンが新しくなったことを確認します。
 
 ~~~
 php -v
 ~~~
 
-9. 「Apache」と「MySQL」行の、「Start」をクリックします。  
+9. 「Apache」と「MySQL」の行の「Start」をクリックします。  
 
    > 「Apache」の「Start」時にエラーが発生することがあります。  
-   その際は、同じ行の右側にある「Logs」→「Apache(error.log)」を開いてください。  
-   ログの最新行に「PHP Warning: 'vcruntime140.dll'...」と出力されていたら、「Visual C++ 再頒布可能パッケージ」をインストールする必要があります。  
-   [Microsoftのダウンロードサイト](https://visualstudio.microsoft.com/ja/downloads/) にアクセスして、一番下までスクロール→「その他の Tools、Frameworks、そして Redistributables」を開きます。	  
-   「Microsoft Visual C++ Redistributable for Visual Studio 2022」のダウンロードボタンをクリックしてインストーラーを入手→ 実行してください。  
+   その場合は、同じ行の右側にある「Logs」→「Apache(error.log)」を開いてください。  
+   ログの最新行に「PHP Warning: 'vcruntime140.dll'...」と出力されている場合は、「Visual C++ 再頒布可能パッケージ」をインストールする必要があります。  
+   [Microsoftのダウンロードサイト](https://visualstudio.microsoft.com/ja/downloads/) にアクセスし、一番下までスクロールして「その他の Tools、Frameworks、そして Redistributables」を開きます。	  
+   「Microsoft Visual C++ Redistributable for Visual Studio 2022」のダウンロードボタンをクリックし、入手したインストーラーを実行してください。  

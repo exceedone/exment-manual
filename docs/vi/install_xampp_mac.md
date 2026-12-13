@@ -45,12 +45,13 @@ Tiến hành theo thứ tự sau.
 ![Màn hình cài đặt XAMPP](../img/xampp_mac/xampp_mac8.png)
 
 ### Thêm biến môi trường
-Để chạy mysql từ Terminal, hãy ghi thêm Path vào tệp thiết lập .bash_profile của Terminal.
+Để chạy mysql từ Terminal, hãy ghi thêm Path vào tệp thiết lập của Terminal.  
+Từ macOS Catalina (10.15) trở đi, shell mặc định là zsh, nên tệp thiết lập là ~/.zprofile. Nếu dùng bash, hãy ghi thêm cùng dòng đó vào ~/.bash_profile.
 
-1. Mở .bash_profile bằng lệnh sau.
+1. Mở ~/.zprofile bằng lệnh sau.
 
 ~~~
-vi .bash_profile
+vi ~/.zprofile
 ~~~
 
 2. Ở màn hình vừa mở, bấm phím i trên bàn phím để vào chế độ nhập (phía dưới bên trái hiển thị INSERT). Sau đó nhập Path như sau.
@@ -63,10 +64,10 @@ export PATH="/Applications/XAMPP/xamppfiles/bin:$PATH"
 3. Để lưu và đóng, bấm phím Esc trên bàn phím rồi nhập :wq.  
 ![Màn hình cài đặt XAMPP](../img/xampp_mac/mysql_mac2.png)
 
-4. Cuối cùng, dùng lệnh sau để nạp .bash_profile và áp dụng Path.
+4. Cuối cùng, dùng lệnh sau để nạp ~/.zprofile và áp dụng Path.
 
 ~~~
-source ~/.bash_profile
+source ~/.zprofile
 ~~~
 
 #### Tạo cơ sở dữ liệu
@@ -107,7 +108,6 @@ Vì vậy, chúng tôi đặc biệt khuyến nghị thiết lập để vấn �
 </VirtualHost>
 
 <Directory "/Applications/XAMPP/local/exment/public">
-  Allow from all
   AllowOverride All
   Require all granted
 </Directory>  

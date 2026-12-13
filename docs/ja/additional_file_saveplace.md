@@ -1,19 +1,19 @@
 # (上級者向け)ファイルの保存先変更
 添付ファイルやバックアップなどのファイルを、Webサーバー以外の場所(FTPやAmazon S3など)に保存するための設定です。  
-標準の設定では、添付ファイルはWebサーバー上に保存されます。たとえば、次のようなときに、保存先を変更します。
+標準の設定では、添付ファイルはWebサーバー上に保存されます。たとえば、次のような場合に保存先を変更します。
 
 - バックアップファイルを、FTPに保存する
-- 冗長化を行うため、ファイルをAWS S3に保存する
+- 冗長化のため、ファイルをAWS S3に保存する
 
 設定は、次の順に行います。
 
-1. 保存先を変えたい「ファイルの種類」と、使いたい「アップロード先(ドライバ)」を決めます。
+1. 保存先を変更したい「ファイルの種類」と、使用する「アップロード先(ドライバ)」を決めます。
 2. 「共通設定」で、ファイルの種類ごとに、ドライバを指定します。
 3. 「ドライバごとの設定」で、接続先の情報を設定します。
 
 ## ファイルの種類
-現在Exmentでは、次のファイルの種類があります。保存先は、種類ごとに決められます。  
-※キー名は、このあとの設定で使います。
+現在Exmentでは、次のファイルの種類があります。保存先は、種類ごとに設定できます。  
+※キー名は、以降の設定で使用します。
 
 | ファイルの種類 | 内容 | キー名 |
 | ---- | ---- | ---- |
@@ -25,7 +25,7 @@
 
 ## アップロード先(ドライバ)の種類
 現在Exmentでは、次のアップロード先(ドライバ)に対応しています。  
-※キー名は、このあとの設定で使います。
+※キー名は、以降の設定で使用します。
 
 | アップロード先(ドライバ) | 保存する場所 | キー名 |
 | ---- | ---- | ---- |
@@ -62,7 +62,7 @@ EXMENT_DRIVER_PLUGIN=s3
 Exmentをはじめてインストールしたバージョンが、v3.0.8未満の場合は、次の修正が必要です。  
 (はじめてインストールしたバージョンがわからない場合は、念のためご確認ください)
 
-- プロジェクトのルートフォルダの、「config/exment.php」を開きます。
+- プロジェクトのルートフォルダーの、「config/exment.php」を開きます。
 
 - 以下のような記述を探します。
 
@@ -100,8 +100,8 @@ Exmentをはじめてインストールしたバージョンが、v3.0.8未満�
 ~~~
 
 ### (1 推奨)ドライバごとの設定 - configと.env設定
-configに書く内容は最低限にして、設定値は.envに書く方法です。  
-設定値をファイルの種類のあいだで使い回せるので、比較的かんたんに設定できます。
+configへの記述は最小限にとどめ、設定値は.envに記述する方法です。  
+設定値をファイルの種類間で共通化できるため、比較的簡単に設定できます。
 
 #### FTP
 
@@ -220,7 +220,7 @@ SFTP_ROOT_PLUGIN=/var/foo/exment/sftp/plugin
 
 #### Amazon S3
 - 事前に[AWS S3のバケット作成、IAM作成](#s3用のiamを作成)を行います。  
-※複数のファイルの種類を対応させる場合、ファイルの種類ごとにバケットを分けて作成してください
+※複数のファイルの種類に対応させる場合は、ファイルの種類ごとにバケットを分けて作成してください
 
 - 以下のコマンドを実行します。
 
@@ -287,7 +287,7 @@ AWS_BUCKET_PLUGIN=exment_plugin
 
 #### Azure Blob
 - AzureのBlobを作成します。  
-※複数のファイルの種類を対応させる場合、ファイルの種類ごとにコンテナを分けて作成してください
+※複数のファイルの種類に対応させる場合は、ファイルの種類ごとにコンテナを分けて作成してください
 
 - 以下のコマンドを実行します。
 
@@ -374,161 +374,200 @@ AZURE_STORAGE_CONTAINER_PLUGIN=exment_plugin
 
 
 ## (上級者・開発者向け)独自のドライバ追加
-Exmentは、標準で、FTPやAmazon S3といったドライバに対応しています。  
-ここでは、標準では対応していない、独自のドライバを使う方法を説明します。  
+Exmentは、標準でFTPやAmazon S3などのドライバに対応しています。  
+ここでは、標準では対応していない独自のドライバを使用する方法を説明します。  
 
 ### 前提
-- ※Exmentでは、前述の「ファイルの種類(添付ファイル、バックアップ、プラグイン、テンプレート)」ごとに、ルートフォルダを分ける必要があります。  
+- ※Exmentでは、前述の「ファイルの種類(添付ファイル、バックアップ、プラグイン、テンプレート)」ごとに、ルートフォルダーを分ける必要があります。  
 
-- 使用するファイルシステムで、ルートフォルダを分ける機能がない場合、アップロード先を変更する、ファイルの種類ごとのアプリケーションを作成する、といった対応が必要になります。
+- 使用するファイルシステムにルートフォルダーを分ける機能がない場合は、アップロード先を変更する、またはファイルの種類ごとにアプリケーションを作成する、といった対応が必要になります。
 
 ### 利用条件
 Exmentでは、[Laravelのファイルシステム](https://readouble.com/laravel/12.x/ja/filesystem.html)の機能を使用して、独自のドライバを管理します。  
 そのため、Laravelのファイルシステムが用意されているサービスのみ、Exmentのファイル管理に対応します。(もしくは、ご自身でドライバを準備する必要があります。)
 
 ### 開発方法
-ここでは例として、ファイルのアップロード先をDropboxにする方法を説明します。  
-※Dropbox側の設定については[参考：Dropboxのアクセストークン取得方法](#参考：dropboxのアクセストークン取得方法)をご覧ください。  
+ここでは例として、ファイルのアップロード先をDropboxにする方法を説明します（Exment v7.x・Flysystem 3 の書き方です）。  
+※Dropbox側の設定については[参考：Dropboxのアプリとリフレッシュトークンの取得方法](#参考：dropboxのアプリとリフレッシュトークンの取得方法)をご覧ください。  
 
 #### 必要なパッケージの取得
 LaravelでDropboxを管理するために必要なパッケージを追加します。
 
 ```
-composer require spatie/flysystem-dropbox=^2.0.5
+composer require spatie/flysystem-dropbox:^3.1
 ```
 
 #### ファイルの作成・追記
 以下のファイルを追加・追記します。
 
 - ##### アダプタ
-"app/Exment/Driver"フォルダを新規作成し、ファイル"ExmentAdapterDropbox.php"を作成します。
+"app/Exment/Driver"フォルダーを新規作成し、ファイル"ExmentAdapterDropbox.php"を作成します。
 
 ``` php
 <?php
 
 namespace App\Exment\Driver;
 
+use Spatie\Dropbox\Client;
 use Spatie\FlysystemDropbox\DropboxAdapter;
-
 use Exceedone\Exment\Model\File;
-use Exceedone\Exment\Enums\Driver;
 use Exceedone\Exment\Storage\Adapter\ExmentAdapterInterface2;
 use Exceedone\Exment\Storage\Adapter\AdapterTrait;
 
-// (1) DropboxAdapterを継承。※DropboxAdapterは、\League\Flysystem\Adapter\AbstractAdapterを継承
-// (2) ExmentAdapterInterface もしくは ExmentAdapterInterface2を継承
+// (1) DropboxAdapter（League\Flysystem\FilesystemAdapter を実装したクラス）を継承
+// (2) ExmentAdapterInterface2 を実装
 class ExmentAdapterDropbox extends DropboxAdapter implements ExmentAdapterInterface2
 {
-    //(3)AdapterTraitをuseする
+    // (3) AdapterTrait を use する
     use AdapterTrait;
-    
+
     /**
-     * (4)ファイルのURLを取得。基本的には、下記の処理をそのまま使用してください
+     * (4) ファイルの URL を取得。基本的には、下記の処理をそのまま使用してください
      */
     public function getUrl(string $path): string
     {
         return File::getUrl($path);
     }
-    
+
     /**
-     * (5) アダプタのインスタンス時に呼び出されるメソッド
+     * (5) アダプタのインスタンス化の際に呼び出されるメソッド
      */
     public static function getAdapter($app, $config, $driverKey)
     {
         $mergeConfig = static::getConfig($config);
 
-        $client = new \Spatie\Dropbox\Client(array_get($mergeConfig, 'token'));
+        // 短期のアクセストークンを、リフレッシュトークンから取得する
+        $tokenProvider = new DropboxTokenProvider(
+            array_get($mergeConfig, 'app_key'),
+            array_get($mergeConfig, 'app_secret'),
+            array_get($mergeConfig, 'refresh_token')
+        );
+        $client = new Client($tokenProvider);
 
-        // Let's teach Flysystem to interact with Dropdox,
-        // thanks to an adapter made by Spatie as usual.
-        $driver = new self($client);
-        return $driver;
+        // ファイルの種類ごとに、アプリのフォルダの下のフォルダを分ける（例：exment/、backup/）
+        return new self($client, array_get($mergeConfig, 'prefix', ''));
     }
 
-
     /**
-     * (6) 設定ファイルのマージ
-     * @param string $mergeFrom 'exment', 'backup', 'plugin', 'template' 文字列
+     * (6) 設定値にマージするキーと値
+     * @param string $mergeFrom 'exment', 'backup', 'plugin', 'template' のいずれか
      */
-    public static function getMergeConfigKeys(string $mergeFrom, array $options = []) : array{
+    public static function getMergeConfigKeys(string $mergeFrom, array $options = []): array
+    {
         return [
-            'token' => config('filesystems.disks.dropbox.access_token_' . $mergeFrom),
+            'prefix' => $mergeFrom,
         ];
     }
 
     /**
-     * (7) 設定情報の取得
-     * *Exment5.0.0より必要な項目*
-     *
-     * @param array $config
-     * @return array
+     * (7) マージ済みの設定値を取得
      */
-    public static function getConfig($config) : array
+    public static function getConfig($config): array
     {
         $mergeFrom = array_get($config, 'mergeFrom');
-        $mergeConfig = static::mergeFileConfig('filesystems.disks.dropbox', "filesystems.disks.$mergeFrom", $mergeFrom); // "dropbox"の部分のみ、ご記載のアダプタ名に変更してください
-        return $mergeConfig;
+        // "dropbox" の部分のみ、作成したアダプタの名前に変更してください
+        return static::mergeFileConfig('filesystems.disks.dropbox', "filesystems.disks.$mergeFrom", $mergeFrom);
     }
 }
-
 ```
 
 ```
-(1) アダプタファイルでは、\League\Flysystem\Adapter\AbstractAdapterを継承するようにしてください。  
-Dropboxでは、\Spatie\FlysystemDropbox\DropboxAdapterが上記クラスを継承しているので、そちらを継承してください。　　
+(1) アダプタは、League\Flysystem\FilesystemAdapter を実装したクラスを継承してください。
+Dropboxでは、Spatie\FlysystemDropbox\DropboxAdapter がこのインターフェースを実装しているので、そちらを継承します。
 
-(2) \Exceedone\Exment\Storage\Adapter\ExmentAdapterInterface2 もしくは \Exceedone\Exment\Storage\Adapter\ExmentAdapterInterface を実装してください。  
-※ExmentAdapterInterfaceとExmentAdapterInterface2は、関数getUrlの引数と戻り値に、型の明示化が行われているかどうかのみ、異なります。  
+(2) \Exceedone\Exment\Storage\Adapter\ExmentAdapterInterface2 を実装してください。
 
-(3)AdapterTraitをuseしてください。  
+(3) AdapterTrait を use してください。
 
-(4)基本的には、記載の処理をそのまま使用してください。  
+(4) 基本的には、記載の処理をそのまま使用してください。
 
-(5)アダプタのインスタンス化の際に呼び出されるメソッドです。基本的に、各自のファイルサービスのインスタンス化方法に従い、実装を行ってください。    
+(5) アダプタのインスタンス化の際に呼び出されるメソッドです。使用するファイルサービスのインスタンス化の方法に従って実装してください。
 
-(6)設定情報にマージするキー値と設定値のペアを連想配列で設定します。  
+(6) 設定値にマージするキーと値のペアを、連想配列で返します。この例では、ファイルの種類（exment・backup・plugin・template）の名前を、アプリのフォルダの下のフォルダ名（prefix）にしています。
 
-(7)マージ済の設定情報を返します。基本的に、"dropbox"の部分のみ、ご記載のアダプタ名に変更し、そのままコピペを行ってください。
-  ※Exment5.0.0より必要となった項目です。
+(7) マージ済みの設定値を返します。基本的に、"dropbox" の部分のみ作成したアダプタの名前に変更し、そのまま使用してください。
 
-※Exmentでは、前述の「ファイルの種類(添付ファイル、バックアップ、プラグイン、テンプレート)」ごとに、ルートフォルダを分ける必要があります。  
-Dropboxの場合、同一のアプリで、ルートフォルダを分ける機能はありません。  
-そのため、ファイルの種類ごとに、個別のDropBoxアプリを作成する必要があります。  
-このマージ処理では、ファイルの種類ごとにそれぞれ作成されるアクセストークンを、設定値として振り分けるための処理になります。
+※Exmentでは、前述の「ファイルの種類(添付ファイル、バックアップ、プラグイン、テンプレート)」ごとに、ルートフォルダを分ける必要があります。
+この例では、1 つの Dropbox アプリの中で、ファイルの種類ごとのフォルダ（exment/・backup/・plugin/・template/）に分けています。
 ```
 
-    
+- ##### アクセストークンの取得
+Dropboxのアクセストークンは短期（約 4 時間）で切れるため、リフレッシュトークンから取得します。"app/Exment/Driver"フォルダーに、ファイル"DropboxTokenProvider.php"を作成します。
+
+``` php
+<?php
+
+namespace App\Exment\Driver;
+
+use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\Http;
+use Spatie\Dropbox\TokenProvider;
+
+/**
+ * Dropbox の短期のアクセストークン（約 4 時間で切れる）を、リフレッシュトークンから取得し、
+ * 切れる少し前までキャッシュする
+ */
+class DropboxTokenProvider implements TokenProvider
+{
+    public function __construct(
+        protected string $appKey,
+        protected string $appSecret,
+        protected string $refreshToken
+    ) {
+    }
+
+    public function getToken(): string
+    {
+        $cacheKey = 'exment_dropbox_token_' . sha1($this->appKey . $this->refreshToken);
+        $token = Cache::get($cacheKey);
+        if (is_string($token) && $token !== '') {
+            return $token;
+        }
+
+        $response = Http::asForm()
+            ->withBasicAuth($this->appKey, $this->appSecret)
+            ->post('https://api.dropboxapi.com/oauth2/token', [
+                'grant_type' => 'refresh_token',
+                'refresh_token' => $this->refreshToken,
+            ])
+            ->throw()
+            ->json();
+
+        $token = (string) $response['access_token'];
+        // 切れる 5 分前まで使う
+        Cache::put($cacheKey, $token, max(60, intval($response['expires_in'] ?? 14400) - 300));
+        return $token;
+    }
+}
+```
+
 - ##### フック
-"app/Exment"フォルダの"bootstrap.php"に、以下を追記します。
+"app/Exment"フォルダーの"bootstrap.php"に、以下を追記します。
 
 ``` php
 <?php
 // \Exceedone\Exment\Enums\Driver::extendメソッド実行
 // 第一引数：アダプタのキー名
-// 第二引数：実装したAdapterのパス
+// 第二引数：実装したAdapterのクラス名
 \Exceedone\Exment\Enums\Driver::extend('dropbox', \App\Exment\Driver\ExmentAdapterDropbox::class);
 
 ```
 
-    
 - ##### 設定値
-"config"フォルダの"filesystems.php"に、以下を追記します。  
-ファイルの種類ごとに、Dropboxのアプリを分ける必要があるため、ファイルの種類ごとのトークンを設定します。
+"config"フォルダーの"filesystems.php"の"disks"に、以下を追記します。
 
 ``` php
     'dropbox' => [
         'driver' => 'dropbox',
-        'access_token_exment' => env('DROPBOX_ACCESS_TOKEN_EXMENT'),
-        'access_token_backup' => env('DROPBOX_ACCESS_TOKEN_BACKUP'),
-        'access_token_plugin' => env('DROPBOX_ACCESS_TOKEN_PLUGIN'),
-        'access_token_template' => env('DROPBOX_ACCESS_TOKEN_TEMPLATE'),
+        'app_key' => env('DROPBOX_APP_KEY'),
+        'app_secret' => env('DROPBOX_APP_SECRET'),
+        'refresh_token' => env('DROPBOX_REFRESH_TOKEN'),
     ],
 ```
 
-    
 - ##### .envファイル
-ルートフォルダの".env"に、以下を追記します。  
-※アクセストークンの取得方法は、下記の「参考：Dropboxのアクセストークン取得方法」をご確認ください。
+ルートフォルダーの".env"に、以下を追記します。  
+※アプリキー・アプリシークレット・リフレッシュトークンの取得方法は、下記の「参考：Dropboxのアプリとリフレッシュトークンの取得方法」をご確認ください。
 
 ```
 # 以下、必要なもののみ追記
@@ -537,15 +576,12 @@ EXMENT_DRIVER_BACKUP=dropbox
 EXMENT_DRIVER_TEMPLATE=dropbox
 EXMENT_DRIVER_PLUGIN=dropbox
 
-# 以下、必要なもののみ追記。アクセストークンを記載する
-DROPBOX_ACCESS_TOKEN_EXMENT=XXXXXX
-DROPBOX_ACCESS_TOKEN_BACKUP=YYYYYY
-DROPBOX_ACCESS_TOKEN_TEMPLATE=ZZZZZZ
-DROPBOX_ACCESS_TOKEN_PLUGIN=VVVVVV
-
+DROPBOX_APP_KEY=XXXXXX
+DROPBOX_APP_SECRET=YYYYYY
+DROPBOX_REFRESH_TOKEN=ZZZZZZ
 ```
 
-これで、実装完了です。
+以上で実装は完了です。
 
 
 ## 参考：AWS S3の作成方法
@@ -584,7 +620,7 @@ Amazon Simple Storage Service (Amazon S3) の作成方法について、簡単�
 
 #### バケットの作成
 
-- ユーザーを作成した後はバケットの作成を行います。  
+- ユーザーの作成後、バケットを作成します。  
 コンソール画面左上のサービスをクリックして、「ストレージ」→「S3」を選択してください。
 ![S3作成ガイド](img/quickstart/saveplace_s3_10.png)  
 
@@ -603,29 +639,41 @@ Amazon Simple Storage Service (Amazon S3) の作成方法について、簡単�
 
 
 
-## 参考：Dropboxのアクセストークン取得方法
+## 参考：Dropboxのアプリとリフレッシュトークンの取得方法
 - Dropboxの[App Console](https://www.dropbox.com/developers/apps)にアクセスします。
 
 - 「Create App」をクリックします。
 ![Dropbox作成ガイド](img/quickstart/saveplace_dropbox_1.png)  
 
-- 「2. Choose the type of access you need」を「App folder」にして、「3. Name your app」を任意の名称を入力し、「Create app」をクリックします。
+- 「2. Choose the type of access you need」を「App folder」にして、「3. Name your app」に任意の名称を入力して、「Create app」をクリックします。
 ![Dropbox作成ガイド](img/quickstart/saveplace_dropbox_2.png)  
 
-- アプリが新規作成されます。その後、Permissions権限を変更します。Permissionsタブをクリックします。
+- アプリが新規作成されます。続いて権限を変更するため、Permissionsタブをクリックします。
 ![Dropbox作成ガイド](img/quickstart/saveplace_dropbox_5.png)  
 
-- 以下の内容にチェックを追加します。設定が完了したら、Submitをクリックしてください。
+- 以下の項目にチェックを入れます。設定が完了したら、Submitをクリックしてください。
     - files.metadata.write
     - files.content.write
     - files.content.read
 ![Dropbox作成ガイド](img/quickstart/saveplace_dropbox_6.png)  
 
-- Settingsタブの「OAuth 2」の「Generated access token」メニューにて、「Generate」ボタンをクリックします。
-![Dropbox作成ガイド](img/quickstart/saveplace_dropbox_3.png)  
+- Settingsタブの「App key」と「App secret」を控えます。それぞれ `DROPBOX_APP_KEY`・`DROPBOX_APP_SECRET` に設定します。  
+※Settingsタブの「Generated access token」で作成できるアクセストークンは、短期間で切れるため使用しません。
 
-- アクセストークンが新規作成されます。この値を設定ファイルに記入してください。
-![Dropbox作成ガイド](img/quickstart/saveplace_dropbox_4.png)  
+- ブラウザーで次の URL を開き（`APP_KEY` は控えたアプリキー）、「許可」をクリックします。表示されたアクセスコードを控えます。
+
+```
+https://www.dropbox.com/oauth2/authorize?client_id=APP_KEY&response_type=code&token_access_type=offline
+```
+
+- 控えたアクセスコードから、リフレッシュトークンを取得します。結果の `refresh_token` の値を、`DROPBOX_REFRESH_TOKEN` に設定します（アクセスコードは 1 回だけ使えます）。
+
+```
+curl https://api.dropboxapi.com/oauth2/token \
+  -d code=アクセスコード \
+  -d grant_type=authorization_code \
+  -u APP_KEY:APP_SECRET
+```
 
 
 [←追加設定一覧へ戻る](/ja/quickstart_more)

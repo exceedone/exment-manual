@@ -1,10 +1,10 @@
 ## プラグイン(ダッシュボード)
-Exmentのダッシュボードに、新しい画面を作成することができます。  
+Exmentのダッシュボードに、新しい画面を追加できます。  
 ダッシュボードのアイテムとして、独自のページを使用したい場合にご利用ください。  
 このページでは、出退勤の打刻のボタンを例に、プラグイン(ダッシュボード)の作り方を説明します。  
 
 ## はじめに
-Exmentのプラグインページは、PHPのフレームワーク[Laravel](http://laravel.jp/)、ならびに管理画面ライブラリ[exment-admin-core](https://github.com/exceedone/exment-admin-core)(laravel-admin / open-adminをベースとしたライブラリ、v6.x以前はlaravel-admin)を使用して開発します。  
+Exmentのプラグインページは、PHPのフレームワーク[Laravel](https://readouble.com/laravel/12.x/ja/)、ならびに管理画面ライブラリ[exment-admin-core](https://github.com/exceedone/exment-admin-core)(laravel-admin / open-adminをベースとしたライブラリ、v6.x以前はlaravel-admin)を使用して開発します。  
 ページの開発を行う場合には、特にLaravelの知識がある方が開発することをおすすめします。
 
 ## 作成方法
@@ -13,7 +13,7 @@ Exmentのプラグインページは、PHPのフレームワーク[Laravel](http
 ここではサンプルとして、以下のページを作成します。
 - ユーザーの出退勤を管理するためのテーブルを作成する。    
 - ダッシュボードに、出退勤、休憩開始、休憩終了のボタンを表示する。   
-- ボタンをクリックすることで、クリックした時刻をデータにセットする。
+- ボタンをクリックすると、クリックした時刻をデータに設定する。
   
 ![ダッシュボード](img/plugin/plugin_dashboard1.png)   
 
@@ -50,16 +50,16 @@ Exmentのプラグインページは、PHPのフレームワーク[Laravel](http
 
 - plugin_nameは、半角英数で記入してください。
 - uuidは、32文字列+ハイフンの、合計36文字の文字列です。プラグインを一意にするために使用します。  
-以下のURLなどから、作成を行ってください。  
+以下のURLなどで生成してください。  
 https://www.famkruithof.net/uuid/uuidgen
 - plugin_typeは、dashboardと記入してください。  
 - routeは、実行するURLのエンドポイントと、そのHTTPメソッド、Controller内のメソッドを一覧で定義します。
     - uri：ページ表示のためのuriです。実際のURLは、「http(s)://(ExmentのURL)/dashboardbox/plugin/(プラグイン管理画面で設定したURL)/(ダッシュボードの項目のID)/(指定したuri)」になります。  
     - method：HTTPメソッドです。get,post,put,patch,deleteで記入してください。
     - function：実行するController内のメソッド
-- uriが空（""）のGETを書かないときは、Exmentが自動で足し、関数「body」を呼びます。
+- uriが空（""）のGETを定義しない場合は、Exmentが自動で追加し、関数「body」を呼び出します。
 
-> ※URL は、「/admin」が付かない標準の設定（v7.2.1 以降に新しくインストールしたサイト）の場合です。`.env` の `ADMIN_ROUTE_PREFIX` に値がある場合（前の版で入れたサイトは「admin」）は、サイトの URL のあとにその値を足してください（例：`http(s)://(ExmentのURL)/admin/dashboardbox/plugin/(プラグイン管理画面で設定したURL)/(ダッシュボードの項目のID)/(指定したuri)`）。詳しくは[URLに含む「admin」の変更・削除](/ja/additional_prefix)をご覧ください。
+> ※URL は、「/admin」が付かない標準の設定（v7.2.1 以降に新規インストールしたサイト）の場合です。`.env` の `ADMIN_ROUTE_PREFIX` に値が設定されている場合（それより前のバージョンでインストールしたサイトは「admin」）は、サイトの URL のあとにその値を追加してください（例：`http(s)://(ExmentのURL)/admin/dashboardbox/plugin/(プラグイン管理画面で設定したURL)/(ダッシュボードの項目のID)/(指定したuri)`）。詳しくは[URLに含む「admin」の変更・削除](/ja/additional_prefix)をご覧ください。
 
 ### Pluginファイル作成
 
@@ -266,12 +266,12 @@ class Plugin extends PluginDashboardBase
 ※URLフルパスを取得したい場合、admin_url($this->getDashboardUri('エンドポイント名'))を使用してください。
 
 #### (任意)ビューについて
-ビューを分離する場合、bladeファイルはフォルダ「resources/views」以下に保存してください。  
+ビューを分離する場合、bladeファイルはフォルダー「resources/views」以下に保存してください。  
 
 #### (任意)css、js、それ以外の静的ファイルについて
-- cssファイルは、フォルダ「public/css」に配置してください。  
-- jsファイルは、フォルダ「public/js」に配置してください。  
-- それ以外のファイル(画像ファイルなど)は、フォルダ「public/assets」に配置してください。  
+- cssファイルは、フォルダー「public/css」に配置してください。  
+- jsファイルは、フォルダー「public/js」に配置してください。  
+- それ以外のファイル(画像ファイルなど)は、フォルダー「public/assets」に配置してください。  
 
 ### zipに圧縮
 上記2ファイルを最小構成として、zipに圧縮します。  
@@ -284,7 +284,7 @@ zipファイル名は、「(plugin_name).zip」にしてください。
 
 ### その他
 - 特定のID値のデータ詳細を表示したい場合、config.jsonのrouteに以下のような記述を追加してください。  
-「{id}」のようにuriを指定することができます。  
+「{id}」のようにuriを指定できます。  
 
 ~~~ json
 

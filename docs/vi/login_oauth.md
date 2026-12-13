@@ -18,7 +18,6 @@ Các bước của mục 1 thay đổi tùy theo nhà cung cấp bạn dùng.
 #### Lưu ý
 - Exment thực hiện xử lý đăng nhập một lần bằng [Socialite](https://github.com/laravel/socialite).
 - **Tài liệu này viết các bước dành cho người đã hiểu rõ OAuth. Về cách tạo Client ID, Client Secret của từng nhà cung cấp, v.v., vui lòng tham khảo tài liệu của từng nơi.**
-- <span class="red">Nếu bạn dùng v3.0.16 trở xuống và không đăng nhập được bằng Google, hãy xử lý theo [các bước này](/patch/sso_google).</span>
 
 #### Liên kết tham khảo
 - [Hỗ trợ SSO bằng tài khoản Google trên cơ sở dữ liệu Web mã nguồn mở "Exment"](https://qiita.com/hirossyi73/items/70dcc35305a96abace08)

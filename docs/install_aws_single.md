@@ -1,15 +1,17 @@
 # Environment construction with AWS - single configuration
-These are the steps to put Exment on Amazon Linux2 of AWS.  
+These are the steps to put Exment on Amazon Linux 2023 of AWS.  
 They start from installing the web server and build everything from nothing.  
 These steps are for **a simple configuration with one web server**.  
 Note: for a redundant AWS configuration (with several web servers), see [Environment construction with AWS - redundant configuration](/install_aws).
 
 ## Environment
 The steps on this page were made with the following environment.
-- Amazon Linux 2
-- Apache 2.4.53
-- PHP 8.2.x
-- MySQL 8.4.x
+- Amazon Linux 2023
+    - The latest Amazon Linux 2023 AMI (64-bit (x86))
+    - Instance type : any (example : t3.micro)
+- Apache 2.4.x
+- PHP 8.3.x (php-fpm)
+- MySQL 8.4.x (on another server, such as Amazon RDS)
 
 
 ## Important point
@@ -20,6 +22,8 @@ The steps on this page were made with the following environment.
 General IT knowledge such as SSH, creating a database and Linux commands is not written. Please understand.
 
 - If an error occurs during installation, see [Troubleshooting](/troubleshooting).
+
+- These steps are based on the [AWS tutorial](https://docs.aws.amazon.com/linux/al2023/ug/ec2-lamp-amazon-linux-2023.html).
 
 
 ## Installation instructions using Linux
@@ -35,37 +39,22 @@ Note: the steps have moved to the [Driver change of session cache](/additional_s
 
 ### Web server
 
-- First, bring the packages up to date.
+- Run the following commands to bring the packages up to date and install the required software.
 
 ~~~
-sudo yum -y update
+sudo dnf -y update
+sudo dnf -y install httpd wget unzip mariadb1011-client-utils
+sudo dnf -y install php8.3 php8.3-fpm php8.3-mysqlnd php8.3-pdo php8.3-gd php8.3-mbstring php8.3-xml php8.3-intl php8.3-zip php8.3-bcmath php8.3-opcache php8.3-sodium
 ~~~
 
-- Check the PHP versions that can be installed.  
-Note: if a version other than PHP8.2 is enabled, disable it.
+Note: PHP 8.3 is installed to match the requirements of Exment 7.3 ([Server](/server?id=operating-environment)). `mariadb1011-client-utils` gives the `mysql` and `mysqldump` commands (Exment uses them for backups). These commands are needed even when MySQL is not installed on the same server.
+
+- Run the following commands to start php-fpm and Apache and set them to start automatically.  
+On Amazon Linux 2023, Apache runs PHP through php-fpm.
 
 ~~~
-sudo amazon-linux-extras | grep php
-~~~
-
-- After checking that "php8.2" is there, install it.
-
-~~~
-sudo amazon-linux-extras install -y php8.2
-~~~
-
-- Install the other required libraries.
-
-~~~
-sudo yum install -y httpd git
-sudo yum -y install php-pecl-zip.x86_64 php-xml.x86_64 php-mbstring.x86_64 php-gd.x86_64 php-sodium.x86_64 php-dom.x86_64
-~~~
-
-- Run the following commands to start Apache and set it to start automatically.
-
-~~~
-sudo systemctl start httpd
-sudo systemctl enable httpd
+sudo systemctl start php-fpm httpd
+sudo systemctl enable php-fpm httpd
 ~~~
 
 - Create swap space (disk space used when memory is not enough).
@@ -87,11 +76,18 @@ php -r "unlink('composer-setup.php');"
 sudo mv composer.phar /usr/local/bin/composer
 ~~~
 
-- Edit php.ini as you need.  
-In particular, edit this file when you change the memory amount, the timeout time and so on described in [PHP setting value change](/additional_php_ini).
+- Change the PHP setting values to the values recommended for Exment ("Recommended settings" of [Server](/server?id=recommended-settings)). Make a settings file with the following commands and restart php-fpm.  
+Edit this file also when you change the memory amount, the timeout time and so on described in [PHP setting value change](/additional_php_ini).
 
 ~~~
-sudo vi /etc/php.ini
+sudo tee /etc/php.d/99-exment.ini <<'EOF'
+memory_limit = 512M
+max_input_vars = 3000
+upload_max_filesize = 10M
+post_max_size = 10M
+max_execution_time = 180
+EOF
+sudo systemctl restart php-fpm
 ~~~
 
 - Edit httpd.conf.
@@ -104,7 +100,6 @@ sudo vi /etc/httpd/conf/httpd.conf
 <VirtualHost *:80>
   DocumentRoot /var/www/exment/public
   <Directory /var/www/exment/public>
-    Allow from all
     AllowOverride All
     Require all granted
   </Directory>
@@ -124,23 +119,6 @@ sudo systemctl restart httpd
 sudo usermod -a -G apache ec2-user
 ~~~
 
-- **(Only if MySQL is not installed on the same server)**  
-Even when MySQL is not installed on the same server, the mysql client must be installed so that the mysql command can be run.  
-Note: if you install MySQL on the same server, skip this step.
-
-~~~
-sudo rpm -ivh https://dev.mysql.com/get/mysql84-community-release-el7-2.noarch.rpm
-sudo rpm --import https://repo.mysql.com/RPM-GPG-KEY-mysql-2023
-
-# Run this to check whether mysql-community-client exists
-sudo yum search mysql-community-client
-# If the command above shows a message that it does not exist, such as "Error: Unable to find a match: mysql-community-client", run the following command first
-sudo yum -y module disable mysql
-
-# Install mysql-community-client
-sudo yum -y install mysql-community-client
-~~~
-
 - Place Exment on the server. Download the latest Exment file and extract it.  
 Note: these are the steps of the easy installation. For a manual installation, place it by following the [manual installation](/quickstart_manual) page.
 
@@ -158,7 +136,6 @@ cd exment
 # Add the minimum permissions
 sudo chmod 0775 /var/www/exment
 sudo chown -R ec2-user:apache /var/www/exment
-sudo setfacl -m u:apache:rwx -R /var/www/exment
 
 # Run the following command to give the permissions of the folders. Do 1 or 2
 # 1. For the easy installation
@@ -167,9 +144,17 @@ sudo php artisan exment:setup-dir --easy=1
 sudo php artisan exment:setup-dir
 ~~~
 
+- In the browser of your own PC, open the IP address of the web server you made and finish the initial installation of Exment.
+
+- Note: if you installed by the easy installation, run the following command when the initial installation is finished. It puts back the permissions that are needed only during installation.
+
+~~~
+php artisan exment:setup-dir --easy_clear=1
+~~~
+
 
 #### When changing web server settings
-- When you have updated Exment, updated PHP files or changed setting values, run the following command.
+- When you have updated Exment, updated PHP files or changed setting values, run the following command. PHP runs on php-fpm, so restart php-fpm.
 
 ~~~
 sudo systemctl restart php-fpm
@@ -180,61 +165,41 @@ sudo systemctl restart php-fpm
 ## Correspondence when upgrading PHP version
 When you change the PHP version, upgrade by the following steps.  
 Note: Exment cannot be accessed during the upgrade work.  
-Note: the example below is the steps for updating from PHP8.0 to PHP8.2.  
-Note: it assumes that PHP was installed with the Extras Library of Amazon Linux 2 (amazon-linux-extras).  
+Note: the example below is the steps for updating from PHP 8.2 to PHP 8.3 on Amazon Linux 2023. For other versions, the steps are the same: read "8.2" and "8.3" in the commands as your versions.  
+Note: on Amazon Linux 2023, each PHP version has its own packages (php8.2, php8.3 and so on). Only one version can be installed at a time, so remove the old version before installing the new one.  
+Note: a server on Amazon Linux 2 cannot be changed to Amazon Linux 2023 as it is. Create a new Amazon Linux 2023 server, install Exment with the steps on this page, and then move the data with [Backup](/backup).  
 Note: the way to upgrade may differ depending on the environment, the time of installation, the version and the way of installation.  
 
-- Check that the amazon-linux-extras package is installed.
-
-~~~
-which amazon-linux-extras
-# If it is not installed, install it with the command below.
-# sudo yum install -y amazon-linux-extras
-~~~
-
-- Check the PHP version and the topics of the Extras Library.  
-Note: check these three. The PHP version is 8.0.X. The PHP8.0 topic is enabled. There is a PHP8.2 topic.
+- Check the current PHP version and the installed PHP packages.
 
 ~~~
 php -v
-amazon-linux-extras | grep php
+rpm -qa 'php*'
 ~~~
 
-- Disable the PHP8.0 topic.  
+- Remove the installed PHP 8.2 packages.  
+Note: the setting values written in `/etc/php.d/99-exment.ini` stay after the removal.
 
 ~~~
-sudo amazon-linux-extras disable php8.0
+sudo dnf -y remove 'php8.2*'
 ~~~
 
-- Empty the PHP folder.  
+- Install PHP 8.3 and the required extensions.
 
 ~~~
-sudo yum -y remove php\*
+sudo dnf -y install php8.3 php8.3-fpm php8.3-mysqlnd php8.3-pdo php8.3-gd php8.3-mbstring php8.3-xml php8.3-intl php8.3-zip php8.3-bcmath php8.3-opcache php8.3-sodium
 ~~~
 
-- Enable the PHP8.2 topic and then install it.
-
-~~~
-sudo amazon-linux-extras enable php8.2
-sudo amazon-linux-extras install -y php8.2
-~~~
-
-- Install the PHP extensions.  
-
-~~~
-sudo yum -y install php-xml.x86_64 php-mbstring.x86_64 php-gd.x86_64 php-sodium.x86_64 php-dom.x86_64
-~~~
-
-- Check that the PHP version is 8.2.X, that the PHP8.0 topic is disabled and that the PHP8.2 topic is enabled.
+- Check that the PHP version is 8.3.X.
 
 ~~~
 php -v
-amazon-linux-extras | grep php
 ~~~
 
-- Run the following commands.
+- Run the following commands. Removing php-fpm also turns off its automatic start, so turn it on again.
 
 ~~~
+sudo systemctl enable php-fpm
 sudo systemctl restart php-fpm
 sudo systemctl restart httpd
 ~~~

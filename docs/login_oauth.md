@@ -18,7 +18,6 @@ Step 1 depends on the provider you use.
 #### important point
 - Exment implements the single sign-on processing with [Socialite](https://github.com/laravel/socialite).
 - **This manual is for those who are familiar with OAuth. For how to create the Client ID and Client Secret of each provider, please refer to their documents.**
-- <span class="red">If you are on v3.0.16 or lower and cannot log in with Google, please follow [these steps](/patch/sso_google).</span>
 
 #### Reference links
 - [Supporting SSO with a Google account in the open source web database "Exment"](https://qiita.com/hirossyi73/items/70dcc35305a96abace08)

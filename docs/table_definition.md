@@ -39,14 +39,148 @@ A table that stores the operation log.
 | method| | NO| varchar(10)| | | Executed method|
 | ip| | NO| varchar(255)| | | IP address|
 | input| | NO| text| | | Input information / query|
+| created_at| NULL| YES| timestamp| MUL| | Created date and time|
+| updated_at| NULL| YES| timestamp| | | Updated date and time|
+
+### INDEX infomation
+| INDEX name | INDEX column | UNIQUE |Comment | 
+|---|---|---|---|
+| admin_operation_log_created_at_index| created_at| | |
+| admin_operation_log_user_id_index| user_id| | |
+| PRIMARY| id| UNIQUE| |
+
+## api_rate_raises
+A table that manages the temporary raises of the API rate limit.
+### Table definition
+| Column name | Default | NULL | Type | Key | Other | Comment 
+|---|---|---|---|---|---|---|
+| id| | NO| bigint(20) unsigned| PRI| auto_increment| Primary key|
+| target_type| | NO| varchar(16)| | | Target type (user, client)|
+| target_id| | NO| varchar(100)| | | ID of the user or API client|
+| per_minute| | NO| int(10) unsigned| | | Requests per minute|
+| expires_at| | NO| datetime| MUL| | Expiry date and time|
+| reason| NULL| YES| varchar(1000)| | | Reason|
+| created_user_id| NULL| YES| bigint(20) unsigned| | | Created user ID|
 | created_at| NULL| YES| timestamp| | | Created date and time|
 | updated_at| NULL| YES| timestamp| | | Updated date and time|
 
 ### INDEX infomation
 | INDEX name | INDEX column | UNIQUE |Comment | 
 |---|---|---|---|
-| admin_operation_log_user_id_index| user_id| | |
 | PRIMARY| id| UNIQUE| |
+| api_rate_raises_expires_at_index| expires_at| | |
+
+## audit_reports
+A table that keeps the record of the IT audit reports (PDF) made.
+### Table definition
+| Column name | Default | NULL | Type | Key | Other | Comment 
+|---|---|---|---|---|---|---|
+| id| | NO| bigint(20) unsigned| PRI| auto_increment| Primary key|
+| period_from| | NO| date| | | Period (from)|
+| period_to| | NO| date| | | Period (to)|
+| source| | NO| varchar(16)| | | Source (page, schedule)|
+| sha256| | NO| char(64)| MUL| | SHA-256 of the file|
+| size| 0| NO| int(10) unsigned| | | Size (bytes)|
+| file| NULL| YES| varchar(128)| | | File kept (NULL: only its hash)|
+| made_user_id| NULL| YES| int(10) unsigned| | | ID of the user who made it (NULL: the job)|
+| created_at| NULL| YES| timestamp| MUL| | Created date and time|
+
+### INDEX infomation
+| INDEX name | INDEX column | UNIQUE |Comment | 
+|---|---|---|---|
+| PRIMARY| id| UNIQUE| |
+| audit_reports_created_at_index| created_at| | |
+| audit_reports_sha256_index| sha256| | |
+
+## backup_runs
+A table that keeps the runs of the backup and the restore, their progress and result.
+### Table definition
+| Column name | Default | NULL | Type | Key | Other | Comment 
+|---|---|---|---|---|---|---|
+| id| | NO| bigint(20) unsigned| PRI| auto_increment| Primary key|
+| uuid| | NO| varchar(36)| UNI| | Unique random string|
+| kind| | NO| varchar(16)| MUL| | Kind (backup, restore)|
+| triggered_by| | NO| varchar(16)| | | Run from (screen, command, schedule)|
+| status| | NO| varchar(16)| MUL| | Status (queued, running, succeeded, warning, failed, stalled)|
+| stage| NULL| YES| varchar(32)| | | Current stage|
+| progress| 0| NO| tinyint(3) unsigned| | | Progress (%)|
+| stage_done| 0| NO| bigint(20) unsigned| | | Units done in the current stage|
+| stage_total| 0| NO| bigint(20) unsigned| | | Total units of the current stage|
+| stages| NULL| YES| longtext| | | Record of each stage (JSON)|
+| targets| NULL| YES| longtext| | | Targets (JSON)|
+| file_name| NULL| YES| varchar(100)| | | Backup file name (without .zip)|
+| file_size| NULL| YES| bigint(20) unsigned| | | File size (bytes)|
+| sha256| NULL| YES| varchar(64)| | | SHA-256 of the backup file|
+| warnings| 0| NO| int(10) unsigned| | | Number of warnings|
+| errors| 0| NO| int(10) unsigned| | | Number of errors|
+| message| NULL| YES| text| | | Message|
+| log_path| NULL| YES| varchar(255)| | | Path of the detailed log|
+| heartbeat_at| NULL| YES| timestamp| | | Last heartbeat|
+| started_at| NULL| YES| timestamp| | | Start date and time|
+| finished_at| NULL| YES| timestamp| | | End date and time|
+| created_user_id| NULL| YES| int(10) unsigned| | | Created user ID|
+| created_at| NULL| YES| timestamp| | | Created date and time|
+| updated_at| NULL| YES| timestamp| | | Updated date and time|
+
+### INDEX infomation
+| INDEX name | INDEX column | UNIQUE |Comment | 
+|---|---|---|---|
+| PRIMARY| id| UNIQUE| |
+| backup_runs_kind_created_at_index| kind,created_at| | |
+| backup_runs_status_index| status| | |
+| backup_runs_uuid_unique| uuid| UNIQUE| |
+
+## browser_logs
+A table that keeps the log of the browsers (script errors, failed requests, pages opened). Values typed and bodies are never kept.  
+When a database connection for the logs is set (EXMENT_LOG_DB_CONNECTION), it is made in that database.
+### Table definition
+| Column name | Default | NULL | Type | Key | Other | Comment 
+|---|---|---|---|---|---|---|
+| id| | NO| bigint(20) unsigned| PRI| auto_increment| Primary key|
+| base_user_id| NULL| YES| int(10) unsigned| MUL| | User ID|
+| kind| | NO| varchar(16)| MUL| | Kind (error, request, page)|
+| path| NULL| YES| varchar(255)| | | Path|
+| status| NULL| YES| smallint(5) unsigned| | | HTTP status (0: no answer)|
+| duration_ms| NULL| YES| int(10) unsigned| | | Duration (milliseconds)|
+| message| NULL| YES| varchar(500)| | | Error message|
+| source| NULL| YES| varchar(255)| | | Where (script and line)|
+| count| 1| NO| int(10) unsigned| | | Number of the same error|
+| tab| NULL| YES| varchar(16)| | | Mark of the browser tab|
+| browser| NULL| YES| varchar(50)| | | Browser|
+| os| NULL| YES| varchar(50)| | | OS|
+| screen| NULL| YES| varchar(20)| | | Screen size|
+| lang| NULL| YES| varchar(20)| | | Language|
+| created_at| NULL| YES| timestamp| MUL| | Created date and time|
+
+### INDEX infomation
+| INDEX name | INDEX column | UNIQUE |Comment | 
+|---|---|---|---|
+| PRIMARY| id| UNIQUE| |
+| browser_logs_base_user_id_created_at_index| base_user_id,created_at| | |
+| browser_logs_created_at_index| created_at| | |
+| browser_logs_kind_created_at_index| kind,created_at| | |
+
+## cell_style_presets
+A table that manages the presets of the look of the values in lists (cell styles).
+### Table definition
+| Column name | Default | NULL | Type | Key | Other | Comment 
+|---|---|---|---|---|---|---|
+| id| | NO| int(10) unsigned| PRI| auto_increment| Primary key|
+| suuid| | NO| varchar(20)| MUL| | Random string of 20 characters|
+| preset_name| | NO| varchar(40)| | | Preset name|
+| column_types| NULL| YES| longtext| | | Column types it can be used for (JSON; empty: all)|
+| options| NULL| YES| longtext| | | Style settings|
+| order| 0| NO| int(10) unsigned| | | Order|
+| created_at| NULL| YES| timestamp| | | Created date and time|
+| updated_at| NULL| YES| timestamp| | | Updated date and time|
+| created_user_id| NULL| YES| int(10) unsigned| | | Created user ID|
+| updated_user_id| NULL| YES| int(10) unsigned| | | Updated user ID|
+
+### INDEX infomation
+| INDEX name | INDEX column | UNIQUE |Comment | 
+|---|---|---|---|
+| PRIMARY| id| UNIQUE| |
+| cell_style_presets_suuid_index| suuid| | |
 
 ## conditions
 A polymorphic table that stores various conditions. It stores the conditions of the form priority setting, the Mass Update Setting, workflow actions and so on.
@@ -552,6 +686,7 @@ A table that manages custom views.
 | view_kind_type| 0| NO| int(11)| | | Type of the view (*)|
 | view_view_name| | NO| varchar(40)| | | View display name|
 | default_flg| 0| NO| tinyint(1)| | | 1: Default view|
+| order| 0| NO| int(11)| | | Order|
 | options| NULL| YES| longtext| | | Option settings (see the table below)|
 | custom_options| NULL| YES| longtext| | | Option settings used by plugins|
 | created_at| NULL| YES| timestamp| | | Created date and time|
@@ -825,6 +960,118 @@ A child table of the dashboard. It manages the items shown in the dashboard.
 
 *) 1: Guideline, 2: Exment new arrival information list, 3: Editor, 4: HTML
 
+## data_access_daily
+A table that keeps the daily counts of the reads and writes of the data, read by the IT audit report.  
+When a database connection for the logs is set (EXMENT_LOG_DB_CONNECTION), it is made in that database.
+### Table definition
+| Column name | Default | NULL | Type | Key | Other | Comment 
+|---|---|---|---|---|---|---|
+| id| | NO| bigint(20) unsigned| PRI| auto_increment| Primary key|
+| date| | NO| date| MUL| | Date|
+| base_user_id| NULL| YES| int(10) unsigned| | | User ID|
+| custom_table_id| | NO| int(10) unsigned| | | ID of the custom table|
+| kind| | NO| varchar(16)| | | Kind|
+| via| | NO| varchar(8)| | | Via|
+| count| | NO| int(10) unsigned| | | Count|
+
+### INDEX infomation
+| INDEX name | INDEX column | UNIQUE |Comment | 
+|---|---|---|---|
+| PRIMARY| id| UNIQUE| |
+| data_access_daily_date_base_user_id_index| date,base_user_id| | |
+| data_access_daily_date_custom_table_id_index| date,custom_table_id| | |
+
+## data_access_logs
+A table that keeps the record of the reads and writes of the data (read, list, create, update, delete, restore...).  
+When a database connection for the logs is set (EXMENT_LOG_DB_CONNECTION), it is made in that database.
+### Table definition
+| Column name | Default | NULL | Type | Key | Other | Comment 
+|---|---|---|---|---|---|---|
+| id| | NO| bigint(20) unsigned| PRI| auto_increment| Primary key|
+| base_user_id| NULL| YES| int(10) unsigned| MUL| | User ID|
+| custom_table_id| | NO| int(10) unsigned| MUL| | ID of the custom table|
+| record_id| NULL| YES| bigint(20) unsigned| | | ID of the data (NULL: a list)|
+| custom_view_id| NULL| YES| int(10) unsigned| | | ID of the view of a list|
+| custom_column_id| NULL| YES| int(10) unsigned| | | ID of the column whose encrypted value was shown|
+| kind| | NO| varchar(16)| | | Kind (read, list, export, create, update, delete, restore, force_delete)|
+| via| | NO| varchar(8)| | | Via (page, api, mcp, system)|
+| ip| NULL| YES| varchar(64)| | | IP address|
+| created_at| NULL| YES| timestamp| MUL| | Created date and time|
+
+### INDEX infomation
+| INDEX name | INDEX column | UNIQUE |Comment | 
+|---|---|---|---|
+| PRIMARY| id| UNIQUE| |
+| data_access_logs_base_user_id_created_at_index| base_user_id,created_at| | |
+| data_access_logs_created_at_index| created_at| | |
+| data_access_logs_custom_table_id_record_id_created_at_index| custom_table_id,record_id,created_at| | |
+
+## data_archives
+A table that manages the data archives (old rows written out to a file).
+### Table definition
+| Column name | Default | NULL | Type | Key | Other | Comment 
+|---|---|---|---|---|---|---|
+| id| | NO| bigint(20) unsigned| PRI| auto_increment| Primary key|
+| uuid| | NO| varchar(36)| UNI| | Unique random string|
+| kind| 'system'| NO| varchar(16)| | | Kind (system)|
+| source| | NO| varchar(64)| MUL| | Source (a log or table)|
+| custom_table_id| NULL| YES| int(10) unsigned| | | ID of the custom table|
+| date_column| NULL| YES| varchar(64)| | | Column of the date used to pick the rows|
+| before| NULL| YES| datetime| | | Rows older than this date and time|
+| range_from| NULL| YES| datetime| | | Range of the rows (from)|
+| range_to| NULL| YES| datetime| | | Range of the rows (to)|
+| row_count| 0| NO| bigint(20) unsigned| | | Number of rows|
+| deleted_count| 0| NO| bigint(20) unsigned| | | Number of rows deleted|
+| restored_count| 0| NO| bigint(20) unsigned| | | Number of rows restored|
+| bytes| 0| NO| bigint(20) unsigned| | | Size (bytes)|
+| disk| | NO| varchar(16)| | | Where it is kept (local, backup)|
+| path| NULL| YES| varchar(255)| | | Path of the file|
+| sha256| NULL| YES| varchar(64)| | | SHA-256 of the file|
+| ids_hash| NULL| YES| varchar(64)| | | SHA-256 of the IDs archived|
+| exment_version| NULL| YES| varchar(32)| | | Exment version|
+| status| | NO| varchar(16)| MUL| | Status (writing, verified, completed, restored, failed)|
+| warning| 0| NO| tinyint(1)| | | 1: With a warning|
+| message| NULL| YES| text| | | Message|
+| legal_hold| 0| NO| tinyint(1)| | | 1: Legal hold|
+| deleted_at| NULL| YES| datetime| MUL| | Date and time put in the trash|
+| purge_at| NULL| YES| datetime| MUL| | Date and time it is to be removed for good|
+| purge_notified_at| NULL| YES| datetime| | | Date and time the removal was announced|
+| created_user_id| NULL| YES| int(10) unsigned| | | Created user ID|
+| created_at| NULL| YES| timestamp| | | Created date and time|
+| updated_at| NULL| YES| timestamp| | | Updated date and time|
+
+### INDEX infomation
+| INDEX name | INDEX column | UNIQUE |Comment | 
+|---|---|---|---|
+| PRIMARY| id| UNIQUE| |
+| data_archives_deleted_at_index| deleted_at| | |
+| data_archives_purge_at_index| purge_at| | |
+| data_archives_source_index| source| | |
+| data_archives_status_index| status| | |
+| data_archives_uuid_unique| uuid| UNIQUE| |
+
+## data_archive_events
+A table that keeps the record of every step of the data archives.  
+When a database connection for the logs is set (EXMENT_LOG_DB_CONNECTION), it is made in that database.
+### Table definition
+| Column name | Default | NULL | Type | Key | Other | Comment 
+|---|---|---|---|---|---|---|
+| id| | NO| bigint(20) unsigned| PRI| auto_increment| Primary key|
+| data_archive_id| NULL| YES| bigint(20) unsigned| MUL| | ID of the data archive|
+| source| NULL| YES| varchar(64)| | | Source|
+| action| | NO| varchar(16)| | | Action (preview, archive, verify, restore, ...)|
+| rows| NULL| YES| bigint(20) unsigned| | | Number of rows|
+| detail| NULL| YES| varchar(500)| | | Detail|
+| user_id| NULL| YES| int(10) unsigned| | | User ID|
+| created_at| NULL| YES| timestamp| MUL| | Created date and time|
+
+### INDEX infomation
+| INDEX name | INDEX column | UNIQUE |Comment | 
+|---|---|---|---|
+| PRIMARY| id| UNIQUE| |
+| data_archive_events_created_at_index| created_at| | |
+| data_archive_events_data_archive_id_index| data_archive_id| | |
+
 ## data_share_authoritables
 ### Table definition
 | Column name | Default | NULL | Type | Key | Other | Comment 
@@ -848,6 +1095,160 @@ A child table of the dashboard. It manages the items shown in the dashboard.
 | data_share_authoritables_authoritable_user_org_type_index| authoritable_user_org_type| | |
 | data_share_authoritables_parent_type_parent_id_index| parent_type,parent_id| | |
 | PRIMARY| id| UNIQUE| |
+
+## deleted_archives
+A table that keeps the archive of the data deleted for good, written just before it is deleted so that it can be looked at or restored later.
+### Table definition
+| Column name | Default | NULL | Type | Key | Other | Comment 
+|---|---|---|---|---|---|---|
+| id| | NO| bigint(20) unsigned| PRI| auto_increment| Primary key|
+| custom_table_id| NULL| YES| int(10) unsigned| MUL| | ID of the custom table|
+| custom_table_name| | NO| varchar(256)| | | Table name (alphanumeric)|
+| value_id| | NO| bigint(20) unsigned| | | ID of the data|
+| value| NULL| YES| longtext| | | Values and system columns of the data (JSON)|
+| children| NULL| YES| longtext| | | Data of the child tables (1:n) (JSON)|
+| comments| NULL| YES| longtext| | | Comments (JSON)|
+| revisions| NULL| YES| longtext| | | Revisions (JSON)|
+| files| NULL| YES| longtext| | | Files and where their copies are (JSON)|
+| deleted_at| NULL| YES| timestamp| | | Date and time put in the trash|
+| archived_at| NULL| YES| timestamp| MUL| | Archived date and time|
+| archived_by| NULL| YES| int(10) unsigned| | | ID of the user who archived it (NULL: the scheduler)|
+| purge_after| NULL| YES| date| MUL| | Date after which the archive may be removed (NULL: kept)|
+| created_at| NULL| YES| timestamp| | | Created date and time|
+| updated_at| NULL| YES| timestamp| | | Updated date and time|
+
+### INDEX infomation
+| INDEX name | INDEX column | UNIQUE |Comment | 
+|---|---|---|---|
+| PRIMARY| id| UNIQUE| |
+| deleted_archives_archived_at_index| archived_at| | |
+| deleted_archives_custom_table_id_value_id_index| custom_table_id,value_id| | |
+| deleted_archives_purge_after_index| purge_after| | |
+
+## document_issuers
+A table that manages the issuers printed on the documents (forms without templates).
+### Table definition
+| Column name | Default | NULL | Type | Key | Other | Comment 
+|---|---|---|---|---|---|---|
+| id| | NO| int(10) unsigned| PRI| auto_increment| Primary key|
+| code| | NO| varchar(32)| UNI| | Code (the name a layout uses)|
+| name| | NO| varchar(200)| | | Name|
+| postal_code| NULL| YES| varchar(16)| | | Postal code|
+| address| NULL| YES| varchar(500)| | | Address|
+| tel| NULL| YES| varchar(32)| | | Phone number|
+| fax| NULL| YES| varchar(32)| | | Fax number|
+| email| NULL| YES| varchar(255)| | | Email address|
+| registration_number| NULL| YES| varchar(14)| | | Registration number of a qualified invoice issuer|
+| bank_account| NULL| YES| text| | | Bank account|
+| logo_file_uuid| NULL| YES| varchar(36)| | | Logo file (files.uuid)|
+| seal_file_uuid| NULL| YES| varchar(36)| | | Seal file (files.uuid)|
+| is_default| 0| NO| tinyint(1)| | | 1: Default issuer|
+| order| 0| NO| int(11)| | | Order|
+| options| NULL| YES| longtext| | | Option settings|
+| created_user_id| NULL| YES| int(10) unsigned| | | Created user ID|
+| updated_user_id| NULL| YES| int(10) unsigned| | | Updated user ID|
+| created_at| NULL| YES| timestamp| | | Created date and time|
+| updated_at| NULL| YES| timestamp| | | Updated date and time|
+
+### INDEX infomation
+| INDEX name | INDEX column | UNIQUE |Comment | 
+|---|---|---|---|
+| PRIMARY| id| UNIQUE| |
+| document_issuers_code_unique| code| UNIQUE| |
+
+## document_issues
+A table that keeps the record of the documents (PDF) issued from a layout, with their SHA-256 so that a copy can be checked later.
+### Table definition
+| Column name | Default | NULL | Type | Key | Other | Comment 
+|---|---|---|---|---|---|---|
+| id| | NO| bigint(20) unsigned| PRI| auto_increment| Primary key|
+| document_layout_id| | NO| bigint(20) unsigned| MUL| | ID of the layout|
+| custom_table_id| | NO| int(10) unsigned| MUL| | ID of the custom table|
+| custom_value_id| | NO| bigint(20) unsigned| | | ID of the data|
+| file_uuid| | NO| varchar(36)| MUL| | Attachment (files.uuid)|
+| file_name| | NO| varchar(255)| | | File name|
+| sha256| | NO| char(64)| MUL| | SHA-256 of the PDF|
+| size| | NO| int(10) unsigned| | | Size (bytes)|
+| pages| | NO| int(10) unsigned| | | Number of pages|
+| issued_user_id| NULL| YES| int(10) unsigned| | | ID of the user who issued it|
+| created_at| NULL| YES| timestamp| | | Created date and time|
+| updated_at| NULL| YES| timestamp| | | Updated date and time|
+
+### INDEX infomation
+| INDEX name | INDEX column | UNIQUE |Comment | 
+|---|---|---|---|
+| PRIMARY| id| UNIQUE| |
+| document_issues_custom_table_id_custom_value_id_index| custom_table_id,custom_value_id| | |
+| document_issues_document_layout_id_index| document_layout_id| | |
+| document_issues_file_uuid_index| file_uuid| | |
+| document_issues_sha256_index| sha256| | |
+
+## document_layouts
+A table that manages the layouts of the documents (forms without templates).
+### Table definition
+| Column name | Default | NULL | Type | Key | Other | Comment 
+|---|---|---|---|---|---|---|
+| id| | NO| bigint(20) unsigned| PRI| auto_increment| Primary key|
+| uuid| | NO| varchar(36)| UNI| | Unique random string|
+| name| | NO| varchar(100)| | | Name|
+| custom_table_id| | NO| int(10) unsigned| MUL| | ID of the custom table|
+| definition| | NO| longtext| | | Definition of the layout (JSON)|
+| status| 'draft'| NO| varchar(16)| MUL| | Status (draft, active)|
+| button_label| NULL| YES| varchar(100)| | | Button label|
+| source| 'screen'| NO| varchar(16)| | | Where it was saved last (screen, import, mcp)|
+| options| NULL| YES| longtext| | | Option settings|
+| activated_user_id| NULL| YES| int(10) unsigned| | | ID of the user who made it active|
+| activated_at| NULL| YES| datetime| | | Activated date and time|
+| created_user_id| NULL| YES| int(10) unsigned| | | Created user ID|
+| updated_user_id| NULL| YES| int(10) unsigned| | | Updated user ID|
+| created_at| NULL| YES| timestamp| | | Created date and time|
+| updated_at| NULL| YES| timestamp| | | Updated date and time|
+
+### INDEX infomation
+| INDEX name | INDEX column | UNIQUE |Comment | 
+|---|---|---|---|
+| PRIMARY| id| UNIQUE| |
+| document_layouts_custom_table_id_index| custom_table_id| | |
+| document_layouts_status_index| status| | |
+| document_layouts_uuid_unique| uuid| UNIQUE| |
+
+## document_number_sequences
+A table that manages the numbers of the documents (the last number given for each kind of document and period).
+### Table definition
+| Column name | Default | NULL | Type | Key | Other | Comment 
+|---|---|---|---|---|---|---|
+| id| | NO| int(10) unsigned| PRI| auto_increment| Primary key|
+| sequence_key| | NO| varchar(64)| MUL| | Kind of document (quote, invoice, ...)|
+| period| ''| NO| varchar(8)| | | Period the numbers start again from 1 (e.g. 202612, 2026; empty: never)|
+| last_number| 0| NO| int(10) unsigned| | | Last number|
+| created_at| NULL| YES| timestamp| | | Created date and time|
+| updated_at| NULL| YES| timestamp| | | Updated date and time|
+
+### INDEX infomation
+| INDEX name | INDEX column | UNIQUE |Comment | 
+|---|---|---|---|
+| PRIMARY| id| UNIQUE| |
+| document_number_sequences_sequence_key_period_unique| sequence_key,period| UNIQUE| |
+
+## document_versions
+A table that keeps the older versions of an attachment (document) when it is replaced.
+### Table definition
+| Column name | Default | NULL | Type | Key | Other | Comment 
+|---|---|---|---|---|---|---|
+| id| | NO| bigint(20) unsigned| PRI| auto_increment| Primary key|
+| document_id| | NO| bigint(20) unsigned| MUL| | Data ID of the document|
+| version_no| | NO| int(10) unsigned| | | Version number|
+| file_uuid| | NO| varchar(64)| | | File of that version (files.uuid)|
+| document_name| NULL| YES| varchar(1024)| | | Document name|
+| created_at| NULL| YES| timestamp| | | Created date and time|
+| updated_at| NULL| YES| timestamp| | | Updated date and time|
+| created_user_id| NULL| YES| bigint(20) unsigned| | | Created user ID|
+
+### INDEX infomation
+| INDEX name | INDEX column | UNIQUE |Comment | 
+|---|---|---|---|
+| PRIMARY| id| UNIQUE| |
+| document_versions_document_id_version_no_unique| document_id,version_no| UNIQUE| |
 
 ## email_code_verifies
 ### Table definition
@@ -913,6 +1314,453 @@ A table that manages the uploaded files.
 | files_local_filename_index| local_filename| | |
 | files_parent_type_parent_id_index| parent_type,parent_id| | |
 | PRIMARY| uuid| UNIQUE| |
+
+## file_audit_logs
+A table that keeps the record of the actions on the file server (viewed, downloaded, shared, removed...).
+### Table definition
+| Column name | Default | NULL | Type | Key | Other | Comment 
+|---|---|---|---|---|---|---|
+| id| | NO| bigint(20) unsigned| PRI| auto_increment| Primary key|
+| workspace_id| NULL| YES| int(10) unsigned| MUL| | ID of the workspace|
+| node_id| NULL| YES| int(10) unsigned| MUL| | ID of the folder or file (file_nodes)|
+| node_name| NULL| YES| varchar(255)| | | Name of the folder or file at that time|
+| user_id| NULL| YES| int(10) unsigned| MUL| | User ID (NULL: the system, or via a link)|
+| link_id| NULL| YES| int(10) unsigned| | | ID of the share link|
+| action| | NO| varchar(30)| MUL| | Action|
+| detail| NULL| YES| text| | | Detail|
+| ip| NULL| YES| varchar(45)| | | IP address|
+| user_agent| NULL| YES| varchar(255)| | | User agent|
+| created_at| | NO| datetime| MUL| | Created date and time|
+
+### INDEX infomation
+| INDEX name | INDEX column | UNIQUE |Comment | 
+|---|---|---|---|
+| PRIMARY| id| UNIQUE| |
+| file_audit_logs_action_index| action| | |
+| file_audit_logs_created_at_index| created_at| | |
+| file_audit_logs_node_id_index| node_id| | |
+| file_audit_logs_user_id_index| user_id| | |
+| file_audit_logs_workspace_id_index| workspace_id| | |
+
+## file_comments
+A table that manages the comments on the files of the file server.
+### Table definition
+| Column name | Default | NULL | Type | Key | Other | Comment 
+|---|---|---|---|---|---|---|
+| id| | NO| int(10) unsigned| PRI| auto_increment| Primary key|
+| workspace_id| | NO| int(10) unsigned| MUL| | ID of the workspace|
+| node_id| | NO| int(10) unsigned| MUL| | ID of the folder or file (file_nodes)|
+| body| | NO| text| | | Body|
+| mentions| NULL| YES| text| | | IDs of the users mentioned with @ (JSON)|
+| created_at| NULL| YES| timestamp| | | Created date and time|
+| updated_at| NULL| YES| timestamp| | | Updated date and time|
+| created_user_id| NULL| YES| int(10) unsigned| | | Created user ID|
+| updated_user_id| NULL| YES| int(10) unsigned| | | Updated user ID|
+
+### INDEX infomation
+| INDEX name | INDEX column | UNIQUE |Comment | 
+|---|---|---|---|
+| PRIMARY| id| UNIQUE| |
+| file_comments_node_id_index| node_id| | |
+| file_comments_workspace_id_index| workspace_id| | |
+
+## file_data_links
+A table that manages the links between the files or folders of the file server and the data of Exment.
+### Table definition
+| Column name | Default | NULL | Type | Key | Other | Comment 
+|---|---|---|---|---|---|---|
+| id| | NO| int(10) unsigned| PRI| auto_increment| Primary key|
+| workspace_id| | NO| int(10) unsigned| MUL| | ID of the workspace|
+| node_id| | NO| int(10) unsigned| MUL| | ID of the folder or file (file_nodes)|
+| table_name| | NO| varchar(256)| MUL| | Table name (alphanumeric)|
+| data_id| | NO| int(10) unsigned| | | ID of the data|
+| created_at| NULL| YES| timestamp| | | Created date and time|
+| updated_at| NULL| YES| timestamp| | | Updated date and time|
+| created_user_id| NULL| YES| int(10) unsigned| | | Created user ID|
+| updated_user_id| NULL| YES| int(10) unsigned| | | Updated user ID|
+
+### INDEX infomation
+| INDEX name | INDEX column | UNIQUE |Comment | 
+|---|---|---|---|
+| PRIMARY| id| UNIQUE| |
+| file_data_links_node_id_index| node_id| | |
+| file_data_links_node_id_table_name_data_id_unique| node_id,table_name,data_id| UNIQUE| |
+| file_data_links_table_name_data_id_index| table_name,data_id| | |
+| file_data_links_workspace_id_index| workspace_id| | |
+
+## file_favorites
+A table that manages the favorites of the file server.
+### Table definition
+| Column name | Default | NULL | Type | Key | Other | Comment 
+|---|---|---|---|---|---|---|
+| id| | NO| int(10) unsigned| PRI| auto_increment| Primary key|
+| user_id| | NO| int(10) unsigned| MUL| | User ID|
+| node_id| | NO| int(10) unsigned| MUL| | ID of the folder or file (file_nodes)|
+| created_at| NULL| YES| timestamp| | | Created date and time|
+| updated_at| NULL| YES| timestamp| | | Updated date and time|
+
+### INDEX infomation
+| INDEX name | INDEX column | UNIQUE |Comment | 
+|---|---|---|---|
+| PRIMARY| id| UNIQUE| |
+| file_favorites_node_id_index| node_id| | |
+| file_favorites_user_id_node_id_unique| user_id,node_id| UNIQUE| |
+
+## file_follows
+A table that manages the follows of the file server (users told of the changes).
+### Table definition
+| Column name | Default | NULL | Type | Key | Other | Comment 
+|---|---|---|---|---|---|---|
+| id| | NO| int(10) unsigned| PRI| auto_increment| Primary key|
+| workspace_id| | NO| int(10) unsigned| MUL| | ID of the workspace|
+| node_id| NULL| YES| int(10) unsigned| MUL| | ID of the folder or file (NULL: the workspace)|
+| user_id| | NO| int(10) unsigned| MUL| | User ID|
+| created_at| NULL| YES| timestamp| | | Created date and time|
+| updated_at| NULL| YES| timestamp| | | Updated date and time|
+
+### INDEX infomation
+| INDEX name | INDEX column | UNIQUE |Comment | 
+|---|---|---|---|
+| PRIMARY| id| UNIQUE| |
+| file_follows_node_id_index| node_id| | |
+| file_follows_user_id_index| user_id| | |
+| file_follows_workspace_id_index| workspace_id| | |
+| file_follows_workspace_id_node_id_user_id_unique| workspace_id,node_id,user_id| UNIQUE| |
+
+## file_metadata_fields
+A table that manages the columns (metadata) of the workspaces of the file server.
+### Table definition
+| Column name | Default | NULL | Type | Key | Other | Comment 
+|---|---|---|---|---|---|---|
+| id| | NO| int(10) unsigned| PRI| auto_increment| Primary key|
+| workspace_id| | NO| int(10) unsigned| MUL| | ID of the workspace|
+| name| | NO| varchar(64)| | | Column name (alphanumeric)|
+| label| | NO| varchar(256)| | | Display name|
+| field_type| | NO| varchar(20)| | | Type (text, textarea, number, date, select, multiselect, boolean)|
+| options| NULL| YES| text| | | Choices (one per line)|
+| required| 0| NO| tinyint(1)| | | 1: Required|
+| default_value| NULL| YES| varchar(1000)| | | Default value|
+| show_in_list| 1| NO| tinyint(1)| | | 1: Shown in the list|
+| order| 0| NO| int(10) unsigned| | | Order|
+| created_at| NULL| YES| timestamp| | | Created date and time|
+| updated_at| NULL| YES| timestamp| | | Updated date and time|
+| created_user_id| NULL| YES| int(10) unsigned| | | Created user ID|
+| updated_user_id| NULL| YES| int(10) unsigned| | | Updated user ID|
+
+### INDEX infomation
+| INDEX name | INDEX column | UNIQUE |Comment | 
+|---|---|---|---|
+| PRIMARY| id| UNIQUE| |
+| file_metadata_fields_workspace_id_index| workspace_id| | |
+| file_metadata_fields_workspace_id_name_unique| workspace_id,name| UNIQUE| |
+
+## file_nodes
+A table that manages the folders and files of the file server.
+### Table definition
+| Column name | Default | NULL | Type | Key | Other | Comment 
+|---|---|---|---|---|---|---|
+| id| | NO| int(10) unsigned| PRI| auto_increment| Primary key|
+| suuid| | NO| varchar(20)| MUL| | Random string of 20 characters|
+| workspace_id| | NO| int(10) unsigned| MUL| | ID of the workspace|
+| parent_id| NULL| YES| int(10) unsigned| MUL| | ID of the parent folder (NULL: top of the workspace)|
+| node_type| | NO| varchar(10)| | | Type (folder, file)|
+| name| | NO| varchar(255)| | | Name|
+| has_unique_permissions| 0| NO| tinyint(1)| | | 1: Has its own permissions (0: those of its parent)|
+| current_version_id| NULL| YES| int(10) unsigned| | | ID of the current version (files only)|
+| size| 0| NO| bigint(20) unsigned| | | Size (bytes)|
+| mime_type| NULL| YES| varchar(255)| | | MIME type|
+| checked_out_user_id| NULL| YES| int(10) unsigned| | | ID of the user who checked it out|
+| checked_out_at| NULL| YES| datetime| | | Checked-out date and time|
+| trashed_at| NULL| YES| datetime| MUL| | Date and time put in the trash|
+| trashed_user_id| NULL| YES| int(10) unsigned| | | ID of the user who put it in the trash|
+| trash_root_id| NULL| YES| int(10) unsigned| MUL| | ID of the folder it was put in the trash with|
+| created_at| NULL| YES| timestamp| | | Created date and time|
+| updated_at| NULL| YES| timestamp| | | Updated date and time|
+| created_user_id| NULL| YES| int(10) unsigned| | | Created user ID|
+| updated_user_id| NULL| YES| int(10) unsigned| | | Updated user ID|
+| metadata| NULL| YES| text| | | Values of the columns (metadata) (JSON)|
+| legal_hold| 0| NO| tinyint(1)| | | 1: Legal hold|
+| requires_approval| 0| NO| tinyint(1)| | | 1: Files put in it need an approval (folders)|
+| approval_status| NULL| YES| varchar(10)| MUL| | Approval status (draft, approved, rejected)|
+| approval_user_id| NULL| YES| int(10) unsigned| | | ID of the approving user|
+| approval_at| NULL| YES| datetime| | | Approval date and time|
+| approval_comment| NULL| YES| varchar(1000)| | | Approval comment|
+
+### INDEX infomation
+| INDEX name | INDEX column | UNIQUE |Comment | 
+|---|---|---|---|
+| PRIMARY| id| UNIQUE| |
+| file_nodes_approval_status_index| approval_status| | |
+| file_nodes_parent_id_index| parent_id| | |
+| file_nodes_suuid_index| suuid| | |
+| file_nodes_trash_root_id_index| trash_root_id| | |
+| file_nodes_trashed_at_index| trashed_at| | |
+| file_nodes_workspace_id_index| workspace_id| | |
+| file_nodes_workspace_id_parent_id_trashed_at_index| workspace_id,parent_id,trashed_at| | |
+
+## file_node_texts
+A table that manages the text taken from the files, for the search of the file server.
+### Table definition
+| Column name | Default | NULL | Type | Key | Other | Comment 
+|---|---|---|---|---|---|---|
+| id| | NO| int(10) unsigned| PRI| auto_increment| Primary key|
+| node_id| | NO| int(10) unsigned| UNI| | ID of the folder or file (file_nodes)|
+| version_id| NULL| YES| int(10) unsigned| | | ID of the version|
+| content| NULL| YES| longtext| | | Text taken from the file|
+| status| | NO| varchar(10)| | | Status (done, none, failed)|
+| method| NULL| YES| varchar(20)| | | Method (text, office, pdf, ocr)|
+| created_at| NULL| YES| timestamp| | | Created date and time|
+| updated_at| NULL| YES| timestamp| | | Updated date and time|
+
+### INDEX infomation
+| INDEX name | INDEX column | UNIQUE |Comment | 
+|---|---|---|---|
+| PRIMARY| id| UNIQUE| |
+| file_node_texts_node_id_unique| node_id| UNIQUE| |
+
+## file_node_versions
+A table that manages the versions of the files of the file server.
+### Table definition
+| Column name | Default | NULL | Type | Key | Other | Comment 
+|---|---|---|---|---|---|---|
+| id| | NO| int(10) unsigned| PRI| auto_increment| Primary key|
+| node_id| | NO| int(10) unsigned| MUL| | ID of the folder or file (file_nodes)|
+| version_no| | NO| int(10) unsigned| | | Version number|
+| path| | NO| varchar(512)| | | Path where it is kept|
+| size| 0| NO| bigint(20) unsigned| | | Size (bytes)|
+| mime_type| NULL| YES| varchar(255)| | | MIME type|
+| hash| NULL| YES| varchar(64)| | | Hash|
+| comment| NULL| YES| varchar(1000)| | | Comment|
+| thumbnail_path| NULL| YES| varchar(512)| | | Path of the thumbnail|
+| preview_path| NULL| YES| varchar(512)| | | Path of the preview (PDF)|
+| rendition_status| NULL| YES| varchar(10)| | | Status of the preview (NULL: not made yet, done, none, failed)|
+| created_at| NULL| YES| timestamp| | | Created date and time|
+| updated_at| NULL| YES| timestamp| | | Updated date and time|
+| created_user_id| NULL| YES| int(10) unsigned| | | Created user ID|
+| updated_user_id| NULL| YES| int(10) unsigned| | | Updated user ID|
+
+### INDEX infomation
+| INDEX name | INDEX column | UNIQUE |Comment | 
+|---|---|---|---|
+| PRIMARY| id| UNIQUE| |
+| file_node_versions_node_id_index| node_id| | |
+| file_node_versions_node_id_version_no_unique| node_id,version_no| UNIQUE| |
+
+## file_path_histories
+A table that keeps the paths the folders and files of the file server had before they were renamed or moved, so that the old links still open them.
+### Table definition
+| Column name | Default | NULL | Type | Key | Other | Comment 
+|---|---|---|---|---|---|---|
+| id| | NO| int(10) unsigned| PRI| auto_increment| Primary key|
+| workspace_id| | NO| int(10) unsigned| MUL| | ID of the workspace|
+| node_id| NULL| YES| int(10) unsigned| MUL| | ID of the folder or file (NULL: an old name of the workspace)|
+| path_key| | NO| char(64)| MUL| | SHA-256 of the path|
+| path| | NO| text| | | Path|
+| created_at| NULL| YES| datetime| | | Created date and time|
+
+### INDEX infomation
+| INDEX name | INDEX column | UNIQUE |Comment | 
+|---|---|---|---|
+| PRIMARY| id| UNIQUE| |
+| file_path_histories_node_id_index| node_id| | |
+| file_path_histories_path_key_index| path_key| | |
+| file_path_histories_workspace_id_index| workspace_id| | |
+
+## file_permissions
+A table that manages the permissions of the workspaces and folders of the file server.
+### Table definition
+| Column name | Default | NULL | Type | Key | Other | Comment 
+|---|---|---|---|---|---|---|
+| id| | NO| int(10) unsigned| PRI| auto_increment| Primary key|
+| workspace_id| | NO| int(10) unsigned| MUL| | ID of the workspace|
+| node_id| NULL| YES| int(10) unsigned| MUL| | ID of the folder or file (NULL: members of the workspace)|
+| target_type| | NO| varchar(20)| MUL| | Target type (user, organization)|
+| target_id| | NO| int(10) unsigned| | | ID of the user or organization|
+| level| | NO| tinyint(3) unsigned| | | Level (1: view, 2: upload, 3: edit, 4: manage)|
+| created_at| NULL| YES| timestamp| | | Created date and time|
+| updated_at| NULL| YES| timestamp| | | Updated date and time|
+| created_user_id| NULL| YES| int(10) unsigned| | | Created user ID|
+| updated_user_id| NULL| YES| int(10) unsigned| | | Updated user ID|
+
+### INDEX infomation
+| INDEX name | INDEX column | UNIQUE |Comment | 
+|---|---|---|---|
+| PRIMARY| id| UNIQUE| |
+| file_permissions_node_id_index| node_id| | |
+| file_permissions_target_type_target_id_index| target_type,target_id| | |
+| file_permissions_workspace_id_index| workspace_id| | |
+
+## file_share_links
+A table that manages the share links of the file server (sharing with people outside, and taking files from them).
+### Table definition
+| Column name | Default | NULL | Type | Key | Other | Comment 
+|---|---|---|---|---|---|---|
+| id| | NO| int(10) unsigned| PRI| auto_increment| Primary key|
+| token| | NO| varchar(64)| UNI| | SHA-256 of the token|
+| token_encrypted| NULL| YES| text| | | Encrypted token (to show the URL again)|
+| workspace_id| | NO| int(10) unsigned| MUL| | ID of the workspace|
+| node_id| | NO| int(10) unsigned| MUL| | ID of the folder or file (file_nodes)|
+| kind| | NO| varchar(10)| | | Kind (share, request)|
+| password_hash| NULL| YES| varchar(255)| | | Hash of the password|
+| expires_at| NULL| YES| datetime| | | Expiry date and time|
+| allow_download| 1| NO| tinyint(1)| | | 1: Download allowed|
+| max_access| NULL| YES| int(10) unsigned| | | Maximum number of opens (NULL: no limit)|
+| access_count| 0| NO| int(10) unsigned| | | Number of opens|
+| message| NULL| YES| varchar(1000)| | | Message|
+| revoked_at| NULL| YES| datetime| | | Revoked date and time|
+| revoked_user_id| NULL| YES| int(10) unsigned| | | ID of the user who revoked it|
+| last_accessed_at| NULL| YES| datetime| | | Last opened date and time|
+| created_at| NULL| YES| timestamp| | | Created date and time|
+| updated_at| NULL| YES| timestamp| | | Updated date and time|
+| created_user_id| NULL| YES| int(10) unsigned| | | Created user ID|
+| updated_user_id| NULL| YES| int(10) unsigned| | | Updated user ID|
+| received_count| 0| NO| int(10) unsigned| | | Number of files received|
+| received_bytes| 0| NO| bigint(20) unsigned| | | Size received (bytes)|
+
+### INDEX infomation
+| INDEX name | INDEX column | UNIQUE |Comment | 
+|---|---|---|---|
+| PRIMARY| id| UNIQUE| |
+| file_share_links_node_id_index| node_id| | |
+| file_share_links_token_unique| token| UNIQUE| |
+| file_share_links_workspace_id_index| workspace_id| | |
+
+## file_upload_sessions
+A table that manages the uploads in parts of the file server while they run.
+### Table definition
+| Column name | Default | NULL | Type | Key | Other | Comment 
+|---|---|---|---|---|---|---|
+| id| | NO| varchar(40)| PRI| | ID of the upload|
+| workspace_id| | NO| int(10) unsigned| | | ID of the workspace|
+| parent_id| NULL| YES| int(10) unsigned| | | ID of the destination folder|
+| user_id| | NO| int(10) unsigned| | | User ID|
+| name| | NO| varchar(255)| | | File name|
+| relative_path| NULL| YES| varchar(1024)| | | Relative path when a folder is uploaded|
+| total_size| | NO| bigint(20) unsigned| | | Total size (bytes)|
+| received_size| 0| NO| bigint(20) unsigned| | | Size received (bytes)|
+| comment| NULL| YES| varchar(1000)| | | Comment|
+| created_at| NULL| YES| timestamp| | | Created date and time|
+| updated_at| NULL| YES| timestamp| | | Updated date and time|
+
+### INDEX infomation
+| INDEX name | INDEX column | UNIQUE |Comment | 
+|---|---|---|---|
+| PRIMARY| id| UNIQUE| |
+
+## file_workspaces
+A table that manages the workspaces of the file server.
+### Table definition
+| Column name | Default | NULL | Type | Key | Other | Comment 
+|---|---|---|---|---|---|---|
+| id| | NO| int(10) unsigned| PRI| auto_increment| Primary key|
+| suuid| | NO| varchar(20)| MUL| | Random string of 20 characters|
+| name| | NO| varchar(256)| | | Workspace name|
+| description| NULL| YES| text| | | Description|
+| quota_bytes| NULL| YES| bigint(20) unsigned| | | Quota (bytes; NULL: no limit)|
+| trash_days| 30| NO| int(10) unsigned| | | Days kept in the trash (0: until removed by hand)|
+| version_limit| 50| NO| int(10) unsigned| | | Versions kept for each file|
+| created_at| NULL| YES| timestamp| | | Created date and time|
+| updated_at| NULL| YES| timestamp| | | Updated date and time|
+| deleted_at| NULL| YES| timestamp| | | Deleted date and time|
+| created_user_id| NULL| YES| int(10) unsigned| | | Created user ID|
+| updated_user_id| NULL| YES| int(10) unsigned| | | Updated user ID|
+| deleted_user_id| NULL| YES| int(10) unsigned| | | Deleted user ID|
+| retention_days| NULL| YES| int(10) unsigned| | | Days a file cannot be removed after it was made (NULL: no rule)|
+| retention_action| 'keep'| NO| varchar(10)| | | After the retention (keep, delete: to the trash)|
+| legal_hold| 0| NO| tinyint(1)| | | 1: Legal hold (nothing can be removed)|
+| watermark| 0| NO| tinyint(1)| | | 1: Watermark on the previews|
+| download_level| 1| NO| tinyint(3) unsigned| | | Level needed to download (1: view, 3: edit)|
+
+### INDEX infomation
+| INDEX name | INDEX column | UNIQUE |Comment | 
+|---|---|---|---|
+| PRIMARY| id| UNIQUE| |
+| file_workspaces_suuid_index| suuid| | |
+
+## insight_daily
+A table that keeps the daily numbers for the "Insights" page, made every night from the logs.
+### Table definition
+| Column name | Default | NULL | Type | Key | Other | Comment 
+|---|---|---|---|---|---|---|
+| id| | NO| bigint(20) unsigned| PRI| auto_increment| Primary key|
+| date| | NO| date| MUL| | Date|
+| metric| | NO| varchar(40)| MUL| | Metric|
+| key| ''| NO| varchar(191)| | | Key (a table, result, tool...; empty: no key)|
+| value| 0| NO| bigint(20)| | | Value|
+
+### INDEX infomation
+| INDEX name | INDEX column | UNIQUE |Comment | 
+|---|---|---|---|
+| PRIMARY| id| UNIQUE| |
+| insight_daily_date_metric_key_unique| date,metric,key| UNIQUE| |
+| insight_daily_metric_date_index| metric,date| | |
+
+## jan_codes
+A table that manages the JAN codes (barcodes) linked to the data.
+### Table definition
+| Column name | Default | NULL | Type | Key | Other | Comment 
+|---|---|---|---|---|---|---|
+| id| | NO| int(10) unsigned| PRI| auto_increment| Primary key|
+| table_id| | NO| int(10) unsigned| MUL| | ID of the custom table|
+| target_id| | NO| int(10) unsigned| | | ID of the target data|
+| jan_code| | NO| varchar(40)| | | JAN code|
+| created_at| NULL| YES| timestamp| | | Created date and time|
+| updated_at| NULL| YES| timestamp| | | Updated date and time|
+| created_user_id| NULL| YES| int(10) unsigned| | | Created user ID|
+| updated_user_id| NULL| YES| int(10) unsigned| | | Updated user ID|
+
+### INDEX infomation
+| INDEX name | INDEX column | UNIQUE |Comment | 
+|---|---|---|---|
+| PRIMARY| id| UNIQUE| |
+| jan_codes_table_id_foreign| table_id| | |
+
+## line_account_links
+A table that manages the links between users and LINE accounts.
+### Table definition
+| Column name | Default | NULL | Type | Key | Other | Comment 
+|---|---|---|---|---|---|---|
+| id| | NO| bigint(20) unsigned| PRI| auto_increment| Primary key|
+| user_id| | NO| bigint(20) unsigned| UNI| | User ID|
+| line_user_id| NULL| YES| varchar(255)| UNI| | LINE user ID|
+| line_link_code| NULL| YES| varchar(255)| | | Code for linking|
+| line_link_code_expires_at| NULL| YES| timestamp| | | Expiry of the code for linking|
+| linked_at| NULL| YES| timestamp| | | Linked date and time|
+| created_at| NULL| YES| timestamp| | | Created date and time|
+| updated_at| NULL| YES| timestamp| | | Updated date and time|
+
+### INDEX infomation
+| INDEX name | INDEX column | UNIQUE |Comment | 
+|---|---|---|---|
+| PRIMARY| id| UNIQUE| |
+| line_account_links_line_user_id_unique| line_user_id| UNIQUE| |
+| line_account_links_user_id_unique| user_id| UNIQUE| |
+
+## login_logs
+A table that keeps the record of the logins (who, when, from where, how, and the result).  
+When a database connection for the logs is set (EXMENT_LOG_DB_CONNECTION), it is made in that database.
+### Table definition
+| Column name | Default | NULL | Type | Key | Other | Comment 
+|---|---|---|---|---|---|---|
+| id| | NO| bigint(20) unsigned| PRI| auto_increment| Primary key|
+| login_user_id| NULL| YES| int(10) unsigned| | | Login user ID|
+| base_user_id| NULL| YES| int(10) unsigned| MUL| | User ID|
+| login_name| NULL| YES| varchar(256)| | | Login name typed|
+| provider| NULL| YES| varchar(32)| | | Login type (pure, oauth, saml, ldap)|
+| provider_name| NULL| YES| varchar(64)| | | Name of the login setting|
+| result| | NO| varchar(16)| MUL| | Result (success, failure, lockout, logout)|
+| failure_reason| NULL| YES| varchar(32)| | | Reason of the failure|
+| ip| NULL| YES| varchar(64)| | | IP address|
+| user_agent| NULL| YES| varchar(512)| | | User agent|
+| created_at| NULL| YES| timestamp| MUL| | Created date and time|
+
+### INDEX infomation
+| INDEX name | INDEX column | UNIQUE |Comment | 
+|---|---|---|---|
+| PRIMARY| id| UNIQUE| |
+| login_logs_base_user_id_created_at_index| base_user_id,created_at| | |
+| login_logs_created_at_index| created_at| | |
+| login_logs_result_created_at_index| result,created_at| | |
 
 ## login_settings
 A table that manages the extended login settings, such as SSO authentication and two-factor authentication.
@@ -1004,6 +1852,126 @@ A table that manages the login information of users.
 | login_users_base_user_id_index| base_user_id| | |
 | login_users_login_type_index| login_type| | |
 | PRIMARY| id| UNIQUE| |
+
+## mail_failed_contents
+A table that keeps the mails that could not be sent, so that they can be sent again.
+### Table definition
+| Column name | Default | NULL | Type | Key | Other | Comment 
+|---|---|---|---|---|---|---|
+| id| | NO| bigint(20) unsigned| PRI| auto_increment| Primary key|
+| mail_send_log_id| | NO| bigint(20) unsigned| MUL| | ID of the mail send log|
+| content| NULL| YES| longtext| | | The mail (encrypted; NULL: not kept)|
+| reason| NULL| YES| varchar(32)| | | Why it is not kept (no_body, password, expired, resent)|
+| tries| 1| NO| int(10) unsigned| | | Number of tries|
+| resent_at| NULL| YES| datetime| | | Resent date and time|
+| resent_by| NULL| YES| varchar(32)| | | ID of the user who sent it again|
+| created_at| NULL| YES| timestamp| MUL| | Created date and time|
+| updated_at| NULL| YES| timestamp| | | Updated date and time|
+
+### INDEX infomation
+| INDEX name | INDEX column | UNIQUE |Comment | 
+|---|---|---|---|
+| PRIMARY| id| UNIQUE| |
+| mail_failed_contents_created_at_index| created_at| | |
+| mail_failed_contents_mail_send_log_id_index| mail_send_log_id| | |
+
+## mcp_logs
+A table that keeps the log of the MCP calls.  
+When a database connection for the logs is set (EXMENT_LOG_DB_CONNECTION), it is made in that database.
+### Table definition
+| Column name | Default | NULL | Type | Key | Other | Comment 
+|---|---|---|---|---|---|---|
+| id| | NO| bigint(20) unsigned| PRI| auto_increment| Primary key|
+| base_user_id| NULL| YES| int(10) unsigned| MUL| | User ID|
+| method| NULL| YES| varchar(50)| | | JSON-RPC method|
+| tool| NULL| YES| varchar(100)| MUL| | Tool name|
+| status| | NO| varchar(16)| MUL| | Status (ok, tool_error, error, refused)|
+| reason| NULL| YES| varchar(255)| | | Reason of the error or refusal|
+| rpc_code| NULL| YES| int(11)| | | JSON-RPC error code|
+| duration_ms| NULL| YES| int(10) unsigned| | | Duration (milliseconds)|
+| result_bytes| NULL| YES| int(10) unsigned| | | Size of the answer (bytes)|
+| args| NULL| YES| varchar(1000)| | | Arguments (secrets masked)|
+| ip| NULL| YES| varchar(45)| | | IP address|
+| created_at| NULL| YES| timestamp| MUL| | Created date and time|
+
+### INDEX infomation
+| INDEX name | INDEX column | UNIQUE |Comment | 
+|---|---|---|---|
+| PRIMARY| id| UNIQUE| |
+| mcp_logs_base_user_id_created_at_index| base_user_id,created_at| | |
+| mcp_logs_created_at_index| created_at| | |
+| mcp_logs_status_created_at_index| status,created_at| | |
+| mcp_logs_tool_created_at_index| tool,created_at| | |
+
+## meili_dictionaries
+A table that manages the dictionary (synonyms and stop words) of the Meilisearch search.
+### Table definition
+| Column name | Default | NULL | Type | Key | Other | Comment 
+|---|---|---|---|---|---|---|
+| id| | NO| int(10) unsigned| PRI| auto_increment| Primary key|
+| type| 'synonym'| NO| varchar(20)| | | Type (synonym, stopword)|
+| word| | NO| varchar(255)| | | Word|
+| synonyms| NULL| YES| text| | | Synonyms (separated by commas or new lines)|
+| order| 0| NO| int(11)| | | Order|
+| enabled| 1| NO| tinyint(1)| | | 1: Enabled|
+| created_at| NULL| YES| timestamp| | | Created date and time|
+| updated_at| NULL| YES| timestamp| | | Updated date and time|
+| created_user_id| NULL| YES| int(10) unsigned| | | Created user ID|
+| updated_user_id| NULL| YES| int(10) unsigned| | | Updated user ID|
+
+### INDEX infomation
+| INDEX name | INDEX column | UNIQUE |Comment | 
+|---|---|---|---|
+| PRIMARY| id| UNIQUE| |
+
+## meili_filter_settings
+A table that manages the columns used for the filters of the Meilisearch search.
+### Table definition
+| Column name | Default | NULL | Type | Key | Other | Comment 
+|---|---|---|---|---|---|---|
+| id| | NO| int(10) unsigned| PRI| auto_increment| Primary key|
+| custom_table_id| | NO| int(10) unsigned| MUL| | ID of the custom table|
+| column_name| | NO| varchar(40)| | | Column name (alphanumeric)|
+| alias| NULL| YES| varchar(40)| | | Alias. Columns with the same alias are put in one filter|
+| filter_type| 'equality'| NO| varchar(20)| | | Filter type (equality, range)|
+| mode| 'include'| NO| varchar(20)| | | include, exclude|
+| view_label| NULL| YES| varchar(255)| | | Display name|
+| order| 0| NO| int(11)| | | Order|
+| enabled| 1| NO| tinyint(1)| | | 1: Enabled|
+| created_at| NULL| YES| timestamp| | | Created date and time|
+| updated_at| NULL| YES| timestamp| | | Updated date and time|
+| created_user_id| NULL| YES| int(10) unsigned| | | Created user ID|
+| updated_user_id| NULL| YES| int(10) unsigned| | | Updated user ID|
+
+### INDEX infomation
+| INDEX name | INDEX column | UNIQUE |Comment | 
+|---|---|---|---|
+| PRIMARY| id| UNIQUE| |
+| meili_filter_settings_custom_table_id_column_name_unique| custom_table_id,column_name| UNIQUE| |
+
+## meili_saved_searches
+A table that manages the saved searches of the Meilisearch search.
+### Table definition
+| Column name | Default | NULL | Type | Key | Other | Comment 
+|---|---|---|---|---|---|---|
+| id| | NO| int(10) unsigned| PRI| auto_increment| Primary key|
+| name| | NO| varchar(100)| | | Name|
+| owner_user_id| | NO| int(10) unsigned| MUL| | User ID of the owner|
+| query| NULL| YES| text| | | Search keyword|
+| filters| NULL| YES| longtext| | | Filter conditions (JSON)|
+| share_type| 'personal'| NO| varchar(20)| | | Share scope (personal, all, role_group, organization)|
+| share_targets| NULL| YES| longtext| | | IDs of the role groups or organizations shared with (JSON)|
+| order| 0| NO| int(11)| | | Order|
+| created_at| NULL| YES| timestamp| | | Created date and time|
+| updated_at| NULL| YES| timestamp| | | Updated date and time|
+| created_user_id| NULL| YES| int(10) unsigned| | | Created user ID|
+| updated_user_id| NULL| YES| int(10) unsigned| | | Updated user ID|
+
+### INDEX infomation
+| INDEX name | INDEX column | UNIQUE |Comment | 
+|---|---|---|---|
+| PRIMARY| id| UNIQUE| |
+| meili_saved_searches_owner_user_id_index| owner_user_id| | |
 
 ## migrations
 A table that manages the state of the database migrations.  
@@ -1162,6 +2130,7 @@ A table that stores the notification data shown in the navigation bar and the no
 | user_id| NULL| YES| int(11)| MUL| | |
 | name| | NO| varchar(255)| | | |
 | secret| | NO| varchar(100)| | | |
+| provider| NULL| YES| varchar(255)| | | |
 | redirect| | NO| text| | | |
 | personal_access_client| | NO| tinyint(1)| | | |
 | password_client| | NO| tinyint(1)| | | |
@@ -1226,7 +2195,7 @@ A table that stores the password change history.
 | PRIMARY| id| UNIQUE| |
 
 ## password_resets
-Manages the temporary data used when a password reset is run.
+The former table for password resets. Only an application made from a Laravel 9 or older skeleton has it, and Exment no longer uses it: it uses password_reset_tokens.
 ### Table definition
 | Column name | Default | NULL | Type | Key | Other | Comment 
 |---|---|---|---|---|---|---|
@@ -1238,6 +2207,46 @@ Manages the temporary data used when a password reset is run.
 | INDEX name | INDEX column | UNIQUE |Comment | 
 |---|---|---|---|
 | password_resets_email_index| email| | |
+
+## password_reset_tokens
+Manages the temporary data used when a password reset is run. Exment uses this table.
+### Table definition
+| Column name | Default | NULL | Type | Key | Other | Comment 
+|---|---|---|---|---|---|---|
+| email| | NO| varchar(255)| PRI| | Email address|
+| token| | NO| varchar(255)| | | Temporary access token|
+| created_at| NULL| YES| timestamp| | | Created date and time|
+
+### INDEX infomation
+| INDEX name | INDEX column | UNIQUE |Comment | 
+|---|---|---|---|
+| PRIMARY| email| UNIQUE| |
+
+## permission_change_logs
+A table that keeps the history of the changes of the role groups (permissions and members added or removed).  
+When a database connection for the logs is set (EXMENT_LOG_DB_CONNECTION), it is made in that database.
+### Table definition
+| Column name | Default | NULL | Type | Key | Other | Comment 
+|---|---|---|---|---|---|---|
+| id| | NO| bigint(20) unsigned| PRI| auto_increment| Primary key|
+| role_group_id| NULL| YES| int(10) unsigned| MUL| | Role group ID|
+| role_group_name| NULL| YES| varchar(256)| | | Name of the role group at that time|
+| change| | NO| varchar(16)| | | Change (added, removed)|
+| kind| | NO| varchar(16)| | | Kind (group, permission, member)|
+| role_type| NULL| YES| varchar(8)| | | Permission type (0: system, 1: table, 3: plugin)|
+| target_type| NULL| YES| varchar(32)| | | Member type (user, organization)|
+| target_id| NULL| YES| int(10) unsigned| | | ID of the table, plugin, user or organization|
+| permission| NULL| YES| varchar(64)| | | Permission|
+| changed_user_id| NULL| YES| int(10) unsigned| | | ID of the user who changed it (NULL: a job or the console)|
+| source| NULL| YES| varchar(32)| | | Source (page, api, plugin, ...)|
+| created_at| NULL| YES| timestamp| MUL| | Created date and time|
+
+### INDEX infomation
+| INDEX name | INDEX column | UNIQUE |Comment | 
+|---|---|---|---|
+| PRIMARY| id| UNIQUE| |
+| permission_change_logs_created_at_index| created_at| | |
+| permission_change_logs_role_group_id_created_at_index| role_group_id,created_at| | |
 
 ## plugins
 A table that manages plugins.
@@ -1286,6 +2295,34 @@ A table that manages plugins.
 | all_user_enabled| Page, Trigger, Document, API, Dashboard, Import, Export, Button| 1: All user can use| 
 | export_types| Export| Export Type| 
 | export_description| Export| Description| 
+
+## postal_codes
+A table that keeps the postal code data of Japan Post imported to the server.
+### Table definition
+| Column name | Default | NULL | Type | Key | Other | Comment 
+|---|---|---|---|---|---|---|
+| id| | NO| bigint(20) unsigned| PRI| auto_increment| Primary key|
+| import_id| | NO| int(10) unsigned| MUL| | ID of the import|
+| kind| 1| NO| tinyint(3) unsigned| | | 1: Area (KEN_ALL), 2: Office (JIGYOSYO)|
+| postal_code| | NO| varchar(7)| | | Postal code|
+| jis_code| NULL| YES| varchar(5)| | | Local government code|
+| prefecture| | NO| varchar(10)| | | Prefecture|
+| city| | NO| varchar(100)| | | City|
+| town| NULL| YES| varchar(255)| | | Town|
+| town_note| NULL| YES| varchar(255)| | | Note of the town|
+| street| NULL| YES| varchar(255)| | | Street (office)|
+| office_name| NULL| YES| varchar(255)| | | Office name|
+| prefecture_kana| NULL| YES| varchar(20)| | | Prefecture (kana)|
+| city_kana| NULL| YES| varchar(100)| | | City (kana)|
+| town_kana| NULL| YES| varchar(255)| | | Town (kana)|
+| office_kana| NULL| YES| varchar(255)| | | Office name (kana)|
+| search_text| NULL| YES| varchar(500)| | | Text for the search by address|
+
+### INDEX infomation
+| INDEX name | INDEX column | UNIQUE |Comment | 
+|---|---|---|---|
+| PRIMARY| id| UNIQUE| |
+| postal_codes_import_id_postal_code_index| import_id,postal_code| | |
 
 ## public_forms
 ### Table definition
@@ -1355,7 +2392,7 @@ A table that stores the update history.
 |---|---|---|---|---|---|---|
 | id| | NO| int(10) unsigned| PRI| auto_increment| Primary key|
 | suuid| | NO| varchar(20)| MUL| | Random string of 20 characters|
-| revisionable_type| | NO| varchar(255)| | | Target table name (alphanumeric)|
+| revisionable_type| | NO| varchar(255)| MUL| | Target table name (alphanumeric)|
 | revisionable_id| | NO| int(11)| MUL| | ID of the target data|
 | revision_no| 0| NO| int(10) unsigned| | | Revision No|
 | key| | NO| varchar(255)| MUL| | Key of the target item|
@@ -1373,6 +2410,7 @@ A table that stores the update history.
 | PRIMARY| id| UNIQUE| |
 | revisions_key_index| key| | |
 | revisions_revisionable_id_revisionable_type_index| revisionable_id,revisionable_type| | |
+| revisions_revisionable_type_created_at_index| revisionable_type,created_at| | |
 | revisions_suuid_index| suuid| | |
 
 ## role_groups
@@ -1383,6 +2421,7 @@ A table that manages role groups.
 | id| | NO| int(10) unsigned| PRI| auto_increment| Primary key|
 | role_group_name| | NO| varchar(256)| UNI| | Role group name (alphanumeric)|
 | role_group_view_name| | NO| varchar(256)| | | Role group display name|
+| role_group_order| 0| NO| int(11)| MUL| | Order|
 | description| NULL| YES| varchar(1000)| | | Description|
 | created_at| NULL| YES| timestamp| | | Created date and time|
 | updated_at| NULL| YES| timestamp| | | Updated date and time|
@@ -1394,6 +2433,7 @@ A table that manages role groups.
 |---|---|---|---|
 | PRIMARY| id| UNIQUE| |
 | role_groups_role_group_name_unique| role_group_name| UNIQUE| |
+| role_groups_role_group_order_index| role_group_order| | |
 
 ## role_group_permissions
 A child table of the role group. It manages the permission settings.
@@ -1443,6 +2483,145 @@ A child table of the role group. It manages the users and organizations that bel
 | role_group_user_organizations_role_group_target_id_index| role_group_target_id| | |
 | role_group_user_organizations_role_group_user_org_type_index| role_group_user_org_type| | |
 
+## scheduled_job_runs
+A table that keeps the runs of the scheduled jobs. Only the last runs of each job are kept.
+### Table definition
+| Column name | Default | NULL | Type | Key | Other | Comment 
+|---|---|---|---|---|---|---|
+| id| | NO| bigint(20) unsigned| PRI| auto_increment| Primary key|
+| job_key| | NO| varchar(191)| MUL| | Job name (e.g. exment:schedule)|
+| command| NULL| YES| varchar(1000)| | | Command|
+| started_at| NULL| YES| datetime| | | Start date and time|
+| finished_at| NULL| YES| datetime| | | End date and time|
+| duration_ms| NULL| YES| bigint(20) unsigned| | | Duration (milliseconds)|
+| result| | NO| varchar(16)| | | Result (running, success, failed, skipped)|
+| exit_code| NULL| YES| int(11)| | | Exit code|
+| output_tail| NULL| YES| text| | | Last part of the output (up to 4 KB)|
+| triggered_by| 'system'| NO| varchar(32)| | | Run by (system, or a user ID)|
+
+### INDEX infomation
+| INDEX name | INDEX column | UNIQUE |Comment | 
+|---|---|---|---|
+| PRIMARY| id| UNIQUE| |
+| scheduled_job_runs_job_key_id_index| job_key,id| | |
+
+## sync_connections
+A table that manages the connections to other services for the data sync.
+### Table definition
+| Column name | Default | NULL | Type | Key | Other | Comment 
+|---|---|---|---|---|---|---|
+| id| | NO| int(10) unsigned| PRI| auto_increment| Primary key|
+| name| | NO| varchar(100)| | | Name|
+| connector| | NO| varchar(40)| | | Connector type|
+| settings| NULL| YES| longtext| | | Settings (JSON)|
+| secrets| NULL| YES| longtext| | | Secrets (each encrypted, JSON)|
+| enabled| 0| NO| tinyint(1)| | | 1: Enabled|
+| created_at| NULL| YES| timestamp| | | Created date and time|
+| updated_at| NULL| YES| timestamp| | | Updated date and time|
+| created_user_id| NULL| YES| int(10) unsigned| | | Created user ID|
+| updated_user_id| NULL| YES| int(10) unsigned| | | Updated user ID|
+
+### INDEX infomation
+| INDEX name | INDEX column | UNIQUE |Comment | 
+|---|---|---|---|
+| PRIMARY| id| UNIQUE| |
+
+## sync_links
+A table that manages the links of the items of the other service to the records, for the data sync.
+### Table definition
+| Column name | Default | NULL | Type | Key | Other | Comment 
+|---|---|---|---|---|---|---|
+| id| | NO| bigint(20) unsigned| PRI| auto_increment| Primary key|
+| sync_mapping_id| | NO| int(10) unsigned| MUL| | ID of the mapping|
+| remote_id| | NO| varchar(191)| | | ID of the item on the other side|
+| custom_value_id| NULL| YES| bigint(20) unsigned| | | ID of the data|
+| remote_url| NULL| YES| text| | | URL of the item on the other side|
+| remote_updated_at| NULL| YES| timestamp| | | Updated date and time on the other side|
+| local_updated_at| NULL| YES| timestamp| | | Updated date and time in Exment|
+| hash| NULL| YES| varchar(64)| | | Hash of the content|
+| remote_deleted_at| NULL| YES| timestamp| | | Date and time deleted on the other side|
+| created_at| NULL| YES| timestamp| | | Created date and time|
+| updated_at| NULL| YES| timestamp| | | Updated date and time|
+
+### INDEX infomation
+| INDEX name | INDEX column | UNIQUE |Comment | 
+|---|---|---|---|
+| PRIMARY| id| UNIQUE| |
+| sync_links_sync_mapping_id_custom_value_id_index| sync_mapping_id,custom_value_id| | |
+| sync_links_sync_mapping_id_remote_id_unique| sync_mapping_id,remote_id| UNIQUE| |
+
+## sync_mappings
+A table that manages the mappings of the units of the other service to the tables, for the data sync.
+### Table definition
+| Column name | Default | NULL | Type | Key | Other | Comment 
+|---|---|---|---|---|---|---|
+| id| | NO| int(10) unsigned| PRI| auto_increment| Primary key|
+| sync_connection_id| | NO| int(10) unsigned| MUL| | ID of the connection|
+| name| | NO| varchar(100)| | | Name|
+| remote_object| | NO| varchar(255)| | | Unit of the other service|
+| remote_label| NULL| YES| varchar(255)| | | Display name of the unit|
+| custom_table_id| | NO| int(10) unsigned| | | ID of the custom table|
+| direction| 'import'| NO| varchar(16)| | | Direction (import)|
+| interval_minutes| 30| NO| int(10) unsigned| | | Interval (minutes)|
+| conflict_rule| 'remote'| NO| varchar(16)| | | On a conflict (remote, local, newer)|
+| delete_rule| 'mark'| NO| varchar(16)| | | When deleted on the other side (mark, delete)|
+| field_map| NULL| YES| longtext| | | Field mapping (JSON)|
+| options| NULL| YES| longtext| | | Option settings|
+| enabled| 0| NO| tinyint(1)| | | 1: Enabled|
+| cursor| NULL| YES| text| | | Position to continue from|
+| next_run_at| NULL| YES| timestamp| | | Next run date and time|
+| last_run_at| NULL| YES| timestamp| | | Last run date and time|
+| failures| 0| NO| int(10) unsigned| | | Failures in a row|
+| deletes_checked_at| NULL| YES| timestamp| | | Date and time the deletes were checked|
+| created_at| NULL| YES| timestamp| | | Created date and time|
+| updated_at| NULL| YES| timestamp| | | Updated date and time|
+
+### INDEX infomation
+| INDEX name | INDEX column | UNIQUE |Comment | 
+|---|---|---|---|
+| PRIMARY| id| UNIQUE| |
+| sync_mappings_sync_connection_id_index| sync_connection_id| | |
+
+## sync_runs
+A table that keeps the runs of the data sync.
+### Table definition
+| Column name | Default | NULL | Type | Key | Other | Comment 
+|---|---|---|---|---|---|---|
+| id| | NO| bigint(20) unsigned| PRI| auto_increment| Primary key|
+| sync_mapping_id| | NO| int(10) unsigned| MUL| | ID of the mapping|
+| dry_run| 0| NO| tinyint(1)| | | 1: Dry run|
+| trigger| | NO| varchar(16)| | | Trigger (schedule, manual)|
+| status| | NO| varchar(16)| | | Status (running, succeeded, partial, failed)|
+| counts| NULL| YES| longtext| | | Counts (JSON)|
+| message| NULL| YES| text| | | Message|
+| cursor| NULL| YES| text| | | Position to continue from|
+| started_at| NULL| YES| timestamp| | | Start date and time|
+| finished_at| NULL| YES| timestamp| | | End date and time|
+| created_user_id| NULL| YES| int(10) unsigned| | | Created user ID|
+
+### INDEX infomation
+| INDEX name | INDEX column | UNIQUE |Comment | 
+|---|---|---|---|
+| PRIMARY| id| UNIQUE| |
+| sync_runs_sync_mapping_id_index| sync_mapping_id| | |
+
+## sync_run_errors
+A table that keeps the errors of the runs of the data sync.
+### Table definition
+| Column name | Default | NULL | Type | Key | Other | Comment 
+|---|---|---|---|---|---|---|
+| id| | NO| bigint(20) unsigned| PRI| auto_increment| Primary key|
+| sync_run_id| | NO| bigint(20) unsigned| MUL| | ID of the run|
+| remote_id| NULL| YES| varchar(191)| | | ID of the item on the other side|
+| message| | NO| text| | | Error message|
+| created_at| NULL| YES| timestamp| | | Created date and time|
+
+### INDEX infomation
+| INDEX name | INDEX column | UNIQUE |Comment | 
+|---|---|---|---|
+| PRIMARY| id| UNIQUE| |
+| sync_run_errors_sync_run_id_index| sync_run_id| | |
+
 ## systems
 A table that manages the system settings.
 ### Table definition
@@ -1459,6 +2638,40 @@ A table that manages the system settings.
 | INDEX name | INDEX column | UNIQUE |Comment | 
 |---|---|---|---|
 | PRIMARY| system_name| UNIQUE| |
+
+## user_api_keys
+A table that manages the API keys of the users. Only the hash of a key is kept, not the key itself.
+### Table definition
+| Column name | Default | NULL | Type | Key | Other | Comment 
+|---|---|---|---|---|---|---|
+| id| | NO| bigint(20) unsigned| PRI| auto_increment| Primary key|
+| user_id| | NO| bigint(20) unsigned| MUL| | User ID|
+| login_user_id| NULL| YES| bigint(20) unsigned| | | Login user ID|
+| name| | NO| varchar(256)| | | Name|
+| key_prefix| | NO| varchar(32)| | | First characters of the key (to tell keys apart)|
+| key_hash| | NO| varchar(64)| UNI| | SHA-256 of the key|
+| scopes| | NO| text| | | API scopes (JSON)|
+| tables| NULL| YES| text| | | Tables it may use (JSON; NULL: all)|
+| allowed_ips| NULL| YES| text| | | Allowed IP addresses (one per line; empty: any)|
+| client_cert_fingerprint| NULL| YES| varchar(64)| | | Fingerprint of the client certificate needed|
+| expires_at| | NO| datetime| | | Expiry date and time|
+| last_used_at| NULL| YES| datetime| | | Last used date and time|
+| last_used_ip| NULL| YES| varchar(64)| | | Last used IP address|
+| use_count| 0| NO| bigint(20) unsigned| | | Number of uses|
+| last_refused_at| NULL| YES| datetime| | | Last refused date and time|
+| last_refused_reason| NULL| YES| varchar(32)| | | Reason of the last refusal|
+| revoked_at| NULL| YES| datetime| | | Revoked date and time|
+| revoked_user_id| NULL| YES| bigint(20) unsigned| | | ID of the user who revoked it|
+| created_at| NULL| YES| timestamp| | | Created date and time|
+| updated_at| NULL| YES| timestamp| | | Updated date and time|
+| created_user_id| NULL| YES| bigint(20) unsigned| | | Created user ID|
+
+### INDEX infomation
+| INDEX name | INDEX column | UNIQUE |Comment | 
+|---|---|---|---|
+| PRIMARY| id| UNIQUE| |
+| user_api_keys_key_hash_unique| key_hash| UNIQUE| |
+| user_api_keys_user_id_index| user_id| | |
 
 ## user_settings
 A table that manages the settings of each login user.
@@ -1493,6 +2706,7 @@ A table that manages the workflow settings.
 | options| NULL| YES| longtext| | | Option settings (see the table below)|
 | created_at| NULL| YES| timestamp| | | Created date and time|
 | updated_at| NULL| YES| timestamp| | | Updated date and time|
+| deleted_at| NULL| YES| timestamp| | | Deleted date and time|
 | created_user_id| NULL| YES| int(10) unsigned| | | Created user ID|
 | updated_user_id| NULL| YES| int(10) unsigned| | | Updated user ID|
 
@@ -1628,6 +2842,28 @@ A child table of the workflow setting. It manages the usage settings.
 | workflow_tables_custom_table_id_foreign| custom_table_id| | |
 | workflow_tables_workflow_id_index| workflow_id| | |
 
+## workflow_task_reads
+A table that manages, for each user, the pending workflow tasks already seen or taken off the list.
+### Table definition
+| Column name | Default | NULL | Type | Key | Other | Comment 
+|---|---|---|---|---|---|---|
+| id| | NO| int(10) unsigned| PRI| auto_increment| Primary key|
+| target_user_id| | NO| int(10) unsigned| MUL| | User ID|
+| custom_table_id| | NO| int(10) unsigned| MUL| | ID of the custom table|
+| morph_id| | NO| bigint(20) unsigned| | | ID of the target data|
+| hidden_flg| 0| NO| tinyint(1)| | | 1: Taken off the list|
+| created_at| NULL| YES| timestamp| | | Created date and time|
+| updated_at| NULL| YES| timestamp| | | Updated date and time|
+| created_user_id| NULL| YES| int(10) unsigned| | | Created user ID|
+| updated_user_id| NULL| YES| int(10) unsigned| | | Updated user ID|
+
+### INDEX infomation
+| INDEX name | INDEX column | UNIQUE |Comment | 
+|---|---|---|---|
+| PRIMARY| id| UNIQUE| |
+| wf_task_reads_table_morph| custom_table_id,morph_id| | |
+| wf_task_reads_user_table_morph| target_user_id,custom_table_id,morph_id| UNIQUE| |
+
 ## workflow_values
 A table that manages the workflow execution history of each data.
 ### Table definition
@@ -1646,7 +2882,7 @@ A table that manages the workflow execution history of each data.
 | latest_flg| 0| NO| tinyint(1)| MUL| | 1: Latest data|
 | created_at| NULL| YES| timestamp| | | Created date and time|
 | updated_at| NULL| YES| timestamp| | | Updated date and time|
-| created_user_id| NULL| YES| int(10) unsigned| | | Created user ID|
+| created_user_id| NULL| YES| int(10) unsigned| MUL| | Created user ID|
 | updated_user_id| NULL| YES| int(10) unsigned| | | Updated user ID|
 
 ### INDEX infomation
@@ -1654,6 +2890,7 @@ A table that manages the workflow execution history of each data.
 |---|---|---|---|
 | PRIMARY| id| UNIQUE| |
 | workflow_values_action_executed_flg_index| action_executed_flg| | |
+| workflow_values_created_user_id_index| created_user_id| | |
 | workflow_values_latest_flg_index| latest_flg| | |
 | workflow_values_morph_type_morph_id_index| morph_type,morph_id| | |
 | workflow_values_suuid_index| suuid| | |

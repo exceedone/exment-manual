@@ -40,6 +40,8 @@ Press [Replace] next to an attached file and select a file: the attachment is re
 The previous file remains as an "older version". Press the label such as "Version 2" shown next to the replaced file to see the list of older versions; you can open them from there.  
 
 - Up to 10 older versions remain for one attachment. Beyond that, the oldest ones are removed. The number can be changed with `EXMENT_DOCUMENT_VERSION_LIMIT` in `.env`.  
+- Those who may add attachments can replace them (with the permission to edit the data, on a table that uses attachments). On a site with [EXMENT_FILE_DELETE_USERONLY](/config) set to `true` in `.env`, only the user who uploaded the attachment can.  
+- Replacing sends the same notification as adding an attachment.  
 - When an attachment is deleted, its older versions are removed with it.  
 
 ## comment

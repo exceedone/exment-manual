@@ -1,5 +1,5 @@
 # (For advanced users, beta version) Environment construction with AWS - Redundant configuration
-These are the steps to put Exment on Amazon Linux2 of AWS.  
+These are the steps to put Exment on Amazon Linux 2023 of AWS.  
 They start from installing the web server and build everything from nothing.  
 These steps are for **a configuration with redundant web servers (several web servers)**.  
 Note: for a simple configuration with one server, see [Environment construction with AWS - single configuration](/install_aws_single).
@@ -25,17 +25,17 @@ The steps on this page were made with the following configuration.
 - Amazon RDS
     - MySQL 8.4.x
 - Amazon ElastiCache
-    - Redis 5.0.5
-- Amazon Linux2-A
-    - amzn2-ami-hvm-2.0.20191116.0-x86_64-gp2
-    - Apache 2.4.41
-    - PHP 8.2.x
-- Amazon Linux2-B
-    - amzn2-ami-hvm-2.0.20191116.0-x86_64-gp2
-    - Apache 2.4.41
-    - PHP 8.2.x
-- Amazon Linux2-springboard
-    - amzn2-ami-hvm-2.0.20191116.0-x86_64-gp2
+    - Redis OSS 7.1
+- Amazon Linux 2023-A
+    - The latest Amazon Linux 2023 AMI
+    - Apache 2.4.x
+    - PHP 8.3.x (php-fpm)
+- Amazon Linux 2023-B
+    - The latest Amazon Linux 2023 AMI
+    - Apache 2.4.x
+    - PHP 8.3.x (php-fpm)
+- Amazon Linux 2023-springboard
+    - The latest Amazon Linux 2023 AMI
 - Amazon Elastic Load Balancing
     - Application Load Balancer
 
@@ -51,7 +51,7 @@ General IT knowledge such as AWS, SSH, creating a database and Linux commands is
 
 - If an error occurs during installation, see [Troubleshooting](/troubleshooting).
 
-- These steps are based on the [AWS tutorial](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-lamp-amazon-linux-2.html#setting-file-permissions-2).
+- These steps are based on the [AWS tutorial](https://docs.aws.amazon.com/linux/al2023/ug/ec2-lamp-amazon-linux-2023.html).
 
 ## Procedure
 
@@ -160,9 +160,9 @@ Note: create four kinds of buckets: "for attachments", "for backup files", "for 
 For how to install MySQL on a server, see the [MySQL installation procedure](/install_mysql).
 
 - Engine : MySQL
-- Version : 8.0.x
+- Version : 8.4.x
 - Instance identifier : any (example : exment-db)
-- DB instance class : any (example : db.t2.micro)
+- DB instance class : any (example : db.t4g.micro)
 - User name, password : set your own
 - Virtual Private Cloud : the VPC created earlier
 - Additional connectivity configuration
@@ -174,11 +174,11 @@ For how to install MySQL on a server, see the [MySQL installation procedure](/in
 > This section describes the settings for creating Redis with ElastiCache. You can also build it by creating a separate instance, installing Redis on it and connecting from each web server.  
 Note: how to install Redis on a server has moved to the [Driver change of session cache](/additional_session_cache_driver) page.
 
-- Cluster engine : Redis
+- Cluster engine : Redis OSS
 - Name : any (example : exment-redis)
-- Engine version compatibility : 5.0.5
+- Engine version compatibility : 7.1
 - Port : 6379
-- Node type : any (example : cache.t2.micro)
+- Node type : any (example : cache.t4g.micro)
 - Subnet group : create new
     - Name : any (example : exment-redis-subnet)
     - VPC : the VPC created earlier
@@ -191,8 +191,8 @@ Create two kinds of EC2 instances. (A springboard server and one web server. The
 The springboard server is the server you connect to first when you connect to a web server by SSH.
 
 #### Springboard server
-- AMI : Amazon Linux 2 AMI x86
-- Instance size : any (example : t2.nano)
+- AMI : Amazon Linux 2023 AMI (64-bit (x86), the latest one)
+- Instance size : any (example : t3.nano)
 - Number of instances : 1
 - Network : the VPC created earlier
 - Subnet : any
@@ -201,8 +201,8 @@ The springboard server is the server you connect to first when you connect to a 
 - Security group : Security Group - SSH
 
 #### Web server
-- AMI : Amazon Linux 2 AMI x86
-- Instance size : any (example : t2.micro)
+- AMI : Amazon Linux 2023 AMI (64-bit (x86), the latest one)
+- Instance size : any (example : t3.micro)
 - Number of instances : 1
 - Network : the VPC created earlier
 - Subnet : public subnet A
@@ -235,17 +235,19 @@ ssh -i ~/exment_key.pem ec2-user@(private IP address of web server A)
 - Run the following commands to bring the packages up to date and install the required software.
 
 ~~~
-sudo yum -y update
-sudo amazon-linux-extras install -y php8.2
-sudo yum install -y httpd mysql
-sudo yum -y install php-pecl-zip.x86_64 php-xml.x86_64 php-mbstring.x86_64 php-gd.x86_64 php-sodium.x86_64 php-dom.x86_64
+sudo dnf -y update
+sudo dnf -y install httpd wget unzip mariadb1011-client-utils
+sudo dnf -y install php8.3 php8.3-fpm php8.3-mysqlnd php8.3-pdo php8.3-gd php8.3-mbstring php8.3-xml php8.3-intl php8.3-zip php8.3-bcmath php8.3-opcache php8.3-sodium
 ~~~
 
-- Run the following commands to start Apache and set it to start automatically.
+Note: PHP 8.3 is installed to match the requirements of Exment 7.3 ([Server](/server?id=operating-environment)). `mariadb1011-client-utils` gives the `mysql` and `mysqldump` commands (Exment uses them for backups).
+
+- Run the following commands to start php-fpm and Apache and set them to start automatically.  
+On Amazon Linux 2023, Apache runs PHP through php-fpm.
 
 ~~~
-sudo systemctl start httpd
-sudo systemctl enable httpd
+sudo systemctl start php-fpm httpd
+sudo systemctl enable php-fpm httpd
 ~~~
 
 - Create swap space (disk space used when memory is not enough).
@@ -255,6 +257,19 @@ sudo dd if=/dev/zero of=/swapfile bs=1M count=1024
 sudo chmod 600 /swapfile
 sudo mkswap /swapfile
 sudo swapon /swapfile
+~~~
+
+- Change the PHP setting values to the values recommended for Exment ("Recommended settings" of [Server](/server?id=recommended-settings)). Make a settings file with the following commands and restart php-fpm.
+
+~~~
+sudo tee /etc/php.d/99-exment.ini <<'EOF'
+memory_limit = 512M
+max_input_vars = 3000
+upload_max_filesize = 10M
+post_max_size = 10M
+max_execution_time = 180
+EOF
+sudo systemctl restart php-fpm
 ~~~
 
 - Install composer.
@@ -276,7 +291,6 @@ sudo vi /etc/httpd/conf/httpd.conf
 <VirtualHost *:80>
   DocumentRoot /var/www/exment/public
   <Directory /var/www/exment/public>
-    Allow from all
     AllowOverride All
     Require all granted
   </Directory>
@@ -367,7 +381,7 @@ php artisan exment:setup-dir --easy_clear=1
 ~~~
 
 #### When changing web server settings
-- When you have updated Exment, updated PHP files or changed setting values, run the following command.
+- When you have updated Exment, updated PHP files or changed setting values, run the following command. PHP runs on php-fpm, so restart php-fpm.
 
 ~~~
 sudo systemctl restart php-fpm
@@ -389,7 +403,7 @@ Create an AMI (a server image) of the web server, for example for making the web
 - In "AMIs" of the left menu, select the image made above and click the "Launch" button.
 
 Create a web server with the following settings.
-  - Instance size : any (example : t2.micro)
+  - Instance size : any (example : t3.micro)
   - Number of instances : 1
   - Network : the VPC created earlier
   - Subnet : public subnet B

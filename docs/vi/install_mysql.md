@@ -133,7 +133,7 @@ net start MySQL84
 ## Thiết lập MySQL (Linux)
 Đây là các bước cài MySQL trên Linux.  
 ※Nếu cần, hãy thêm sudo vào đầu lệnh.  
-※Khi nơi cài đặt là CentOS8, RHEL8, v.v., hãy dùng lệnh dnf thay cho yum.
+※Ở đây giải thích các bước cho AlmaLinux 9, Rocky Linux 9 và RHEL 9.
 
 Các bước khác nhau tùy theo việc MySQL5.7 đã được cài hay chưa.
 
@@ -147,7 +147,7 @@ Các bước khác nhau tùy theo việc MySQL5.7 đã được cài hay chưa.
 ~~~
 sudo killall mysqld; sudo killall mysqld_safe;
 sudo rpm -e --nodeps mysql57-community-release
-sudo yum remove mysql mysql-server mysql-client mysql-common mysql-devel mysql-community-client-plugins -y
+sudo dnf remove mysql mysql-server mysql-client mysql-common mysql-devel mysql-community-client-plugins -y
 ~~~
 
 - Cài MySQL8.4 và khởi động.
@@ -162,37 +162,11 @@ Linux localhost.localdomain 5.14.0-503.11.1.el9_5.x86_64 #1 SMP PREEMPT_DYNAMIC 
 
 ~~~
 sudo rpm -ivh https://dev.mysql.com/get/mysql84-community-release-el9-2.noarch.rpm
-~~~
-<div style="margin-left: 2em;">như trên.</div><br>
-
-~~~
-# Với CENTOS STREAM
-
-rpm -ivh https://dev.mysql.com/get/mysql84-community-release-el9-2.noarch.rpm
-rpm --import https://repo.mysql.com/RPM-GPG-KEY-mysql-2023
-dnf clean packages
-dnf update -y
-
-# Cài mysql-community-server và khởi động
-dnf install mysql-community-server -y
-systemctl start mysqld
-systemctl enable mysqld
-~~~
-
-~~~
-# Với CENTOS8
-sudo rpm -ivh https://dev.mysql.com/get/mysql84-community-release-el8-2.noarch.rpm
 sudo rpm --import https://repo.mysql.com/RPM-GPG-KEY-mysql-2023
 
-# Chạy lệnh này để kiểm tra xem có mysql-community-server không
-sudo yum search mysql-community-server
-
-# Nếu lệnh trên hiện thông báo không tồn tại như "Error: Unable to find a match: mysql-community-server", hãy chạy lệnh dưới đây trước
-sudo yum -y module disable mysql
-
-# Cài mysql-community-server và khởi động
-sudo yum -y install mysql-community-server
-sudo systemctl enable mysqld.service
+# Cài mysql-community-server và bật tự khởi động
+sudo dnf -y install mysql-community-server
+sudo systemctl enable mysqld
 ~~~
 
 - Sửa my.cnf.
@@ -224,38 +198,11 @@ Linux localhost.localdomain 5.14.0-503.11.1.el9_5.x86_64 #1 SMP PREEMPT_DYNAMIC 
 
 ~~~
 sudo rpm -ivh https://dev.mysql.com/get/mysql84-community-release-el9-2.noarch.rpm
-~~~
-<div style="margin-left: 2em;">như trên.</div><br>
-
-~~~
-# Với CENTOSSTREAM
-
-rpm -ivh https://dev.mysql.com/get/mysql84-community-release-el9-2.noarch.rpm
-rpm --import https://repo.mysql.com/RPM-GPG-KEY-mysql-2023
-dnf clean packages
-dnf update -y
-
-# Cài mysql-community-server và khởi động
-dnf install mysql-community-server -y
-systemctl start mysqld
-systemctl enable mysqld
-~~~
-
-
-~~~
-# Với CENTOS 8
-sudo rpm -ivh https://dev.mysql.com/get/mysql84-community-release-el8-2.noarch.rpm
 sudo rpm --import https://repo.mysql.com/RPM-GPG-KEY-mysql-2023
 
-# Chạy lệnh này để kiểm tra xem có mysql-community-server không
-sudo yum search mysql-community-server
-
-# Nếu lệnh trên hiện thông báo không tồn tại như "Error: Unable to find a match: mysql-community-server", hãy chạy lệnh dưới đây trước
-sudo yum -y module disable mysql
-
-# Cài mysql-community-server và khởi động
-sudo yum -y install mysql-community-server
-sudo systemctl enable mysqld.service
+# Cài mysql-community-server và bật tự khởi động
+sudo dnf -y install mysql-community-server
+sudo systemctl enable mysqld
 sudo systemctl start mysqld
 ~~~
 
@@ -268,23 +215,6 @@ cat /var/log/mysqld.log | grep -i 'temporary password'
 
 #Log như sau được xuất ra, hãy xem mật khẩu
 2025-03-25T04:35:28.567119Z 6 [Note] [MY-010454] [Server] A temporary password is generated for root@localhost: et5k>Y.b0eJ.
-~~~
-
-- (Tùy chọn) Tắt chính sách mật khẩu.
-
-~~~
-vi /etc/my.cnf
-
-#Thêm validate_password như sau
-[mysqld]
-validate_password=OFF
-~~~
-
-
-- Khởi động lại MySQL.
-
-~~~
-sudo systemctl restart mysqld
 ~~~
 
 - Thiết lập ban đầu cho MySQL. Chạy lệnh sau.
@@ -309,6 +239,12 @@ Reload privilege tables now? : y #Đọc lại bảng privilege
 
 ~~~
 mysql -u root -p(mật khẩu)
+~~~
+- (Tùy chọn) Tắt chính sách mật khẩu. Khi đang đăng nhập, hãy chạy lệnh sau.  
+※Trong MySQL 8.4, chính sách mật khẩu hoạt động dưới dạng component (validate_password). Nếu ghi "validate_password=OFF" vào my.cnf, MySQL sẽ không khởi động được.
+
+~~~
+UNINSTALL COMPONENT 'file://component_validate_password';
 ~~~
 - Sửa my.cnf.
 

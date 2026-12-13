@@ -36,7 +36,7 @@ Khi muốn xóa cột, hãy bấm liên kết [Xóa] ở dòng đó.
 **<span style="color: red; ">※Tuy nhiên, không xóa được các cột do hệ thống cài đặt sẵn.</span>**
 
 
-## Chi tiết các mục nhập (chung)
+## Tên của cột
 - Tên cột (chữ và số): tên của cột dùng trong hệ thống. Nhập bằng chữ cái, chữ số, hoặc "-", "\_". Chỉ đặt được 1 lần và không đổi được.  
 **※Không dùng được các tên sau.**  
 id,suuid,parent_id,parent_type,created_at,updated_at,deleted_at,created_user,updated_user,deleted_user
@@ -208,14 +208,14 @@ Khi lưu dữ liệu trên form, giá trị của cột thứ 1 được lưu v�
 - ##### Allow free input (Cho phép nhập tự do) (Choice)
 Đặt thành YES thì cả lựa chọn chưa đăng ký trong thiết lập cột cũng nhập tự do và đăng ký được.  
 
-![Màn hình cột tùy chỉnh](../ja/img/column/free_input.gif)
+<video muted playsinline controls preload="metadata" width="1150" height="200" aria-label="Màn hình cột tùy chỉnh" style="max-width:100%;height:auto"><source src="/media/column/free_input_en.mp4" type="video/mp4"><track kind="captions" srclang="en" label="English" src="/docs/media/column/free_input_en.vtt" default></video>
 
 >Khi [Hiển thị dạng nút radio / hộp kiểm](/vi/column?id=radio_buttom) đang là YES thì không dùng được thiết lập này.
 
 - ##### Initial value type (Loại giá trị ban đầu) (Date, Time, Date and time, User)
 Bạn đặt được loại của giá trị ban đầu khi đăng ký mới dữ liệu.  
-・Với cột Ngày, Giờ, Ngày và giờ, đặt được [Ngày giờ chỉ định] hoặc [ngày giờ nhập dữ liệu] làm giá trị ban đầu.  
-・Với cột Người dùng, đặt được [người dùng chỉ định] hoặc [Người dùng đăng nhập] làm giá trị ban đầu.
+・Với cột Ngày, đặt được [Ngày chỉ định] hoặc [Ngày nhập dữ liệu]; với cột Giờ, đặt được [Giờ chỉ định] hoặc [Giờ nhập dữ liệu]; với cột Ngày và giờ, đặt được [Ngày giờ chỉ định], [Ngày giờ nhập dữ liệu (bao gồm giờ)] hoặc [Ngày nhập dữ liệu (giờ là 00:00:00)] làm giá trị ban đầu.  
+・Với cột Người dùng, đặt được [Người dùng chỉ định (hiện cần chỉ định ID)] hoặc [Người dùng đăng nhập] làm giá trị ban đầu.
 
 - ##### Target table (Bảng đối tượng) (Choice (select from a list of values in another table))
 Đặt bảng có dữ liệu sẽ hiện ra làm lựa chọn.  
@@ -385,7 +385,7 @@ Khi nhập các mục trên màn hình nhập dữ liệu, giá trị được t
 ![Công thức tính](../ja/img/column/calc6.png)  
 
 - Sau khi đặt, công thức tính được chạy trên màn hình nhập dữ liệu. (Ví dụ dưới đây đặt cột 1 × cột 2 cho cột 3)
-![Công thức tính](../ja/img/column/calc7.gif)  
+<video muted playsinline controls preload="metadata" width="670" height="470" aria-label="Công thức tính" style="max-width:100%;height:auto"><source src="/media/column/calc7_en.mp4" type="video/mp4"><track kind="captions" srclang="en" label="English" src="/docs/media/column/calc7_en.vtt" default></video>  
 
 
 ### Công thức và biến có thể sử dụng

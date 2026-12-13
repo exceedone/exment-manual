@@ -58,8 +58,10 @@ php artisan queue:listen
 En un servidor de alquiler u otro lugar donde no se puede mantener el worker en marcha, se despachan con cron, cada minuto, los trabajos acumulados (con `--stop-when-empty` termina cuando no quedan trabajos, y con `--max-time=50` termina antes del cron siguiente). Escriba php con la ruta completa y con la misma versión que usa la web.
 
 ```
-* * * * * cd /(directorio raíz de Exment) && nice -n 15 /usr/bin/php8.3 artisan queue:work --stop-when-empty --max-time=50 >> /dev/null 2>&1
+* * * * * cd /(directorio raíz de Exment) && nice -n 15 /usr/bin/php8.3 artisan queue:work --queue=default,meili-reindex --stop-when-empty --max-time=50 >> /dev/null 2>&1
 ```
+
+> «meili-reindex» en `--queue=default,meili-reindex` es la cola que reconstruye el índice de la búsqueda de texto completo (Meilisearch); `php artisan exment:meili-setup` la define como `MEILISEARCH_REINDEX_QUEUE` en `.env`. Sin ella, los trabajos de esa cola nunca se ejecutan y no aparece ningún error. Si no usa Meilisearch, déjelo así. Si cambió el nombre de la cola en `.env`, use ese nombre.
 
 Si tampoco se puede hacer eso, deje `QUEUE_CONNECTION=sync` (el valor de la instalación).
 

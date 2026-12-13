@@ -387,14 +387,14 @@ Exment manages your own drivers with the function of the [Laravel file system](h
 Therefore, the Exment file management supports only services for which a Laravel file system is provided. (Otherwise, you need to prepare the driver yourself.)
 
 ### How to develop
-As an example, this section explains how to make Dropbox the upload destination of files.  
-※For the settings on the Dropbox side, see [Reference: How to get a Dropbox access token](/additional_file_saveplace?id=reference-how-to-get-a-dropbox-access-token).  
+As an example, this section explains how to make Dropbox the upload destination of files (written for Exment v7.x and Flysystem 3).  
+※For the settings on the Dropbox side, see [Reference: Dropbox app and refresh token](/additional_file_saveplace?id=reference-dropbox-app-and-refresh-token).  
 
 #### Getting the required package
 Add the package needed to manage Dropbox with Laravel.
 
 ```
-composer require spatie/flysystem-dropbox=^2.0.5
+composer require spatie/flysystem-dropbox:^3.1
 ```
 
 #### Creating and adding to files
@@ -408,20 +408,19 @@ Create a new "app/Exment/Driver" folder, and create the file "ExmentAdapterDropb
 
 namespace App\Exment\Driver;
 
+use Spatie\Dropbox\Client;
 use Spatie\FlysystemDropbox\DropboxAdapter;
-
 use Exceedone\Exment\Model\File;
-use Exceedone\Exment\Enums\Driver;
 use Exceedone\Exment\Storage\Adapter\ExmentAdapterInterface2;
 use Exceedone\Exment\Storage\Adapter\AdapterTrait;
 
-// (1) Extend DropboxAdapter. ※DropboxAdapter extends \League\Flysystem\Adapter\AbstractAdapter
-// (2) Implement ExmentAdapterInterface or ExmentAdapterInterface2
+// (1) Extend DropboxAdapter (a class that implements League\Flysystem\FilesystemAdapter)
+// (2) Implement ExmentAdapterInterface2
 class ExmentAdapterDropbox extends DropboxAdapter implements ExmentAdapterInterface2
 {
-    //(3) Use AdapterTrait
+    // (3) Use AdapterTrait
     use AdapterTrait;
-    
+
     /**
      * (4) Get the URL of the file. Basically, use the process below as it is
      */
@@ -429,7 +428,7 @@ class ExmentAdapterDropbox extends DropboxAdapter implements ExmentAdapterInterf
     {
         return File::getUrl($path);
     }
-    
+
     /**
      * (5) The method called when the adapter is instantiated
      */
@@ -437,67 +436,111 @@ class ExmentAdapterDropbox extends DropboxAdapter implements ExmentAdapterInterf
     {
         $mergeConfig = static::getConfig($config);
 
-        $client = new \Spatie\Dropbox\Client(array_get($mergeConfig, 'token'));
+        // Get a short-lived access token from the refresh token
+        $tokenProvider = new DropboxTokenProvider(
+            array_get($mergeConfig, 'app_key'),
+            array_get($mergeConfig, 'app_secret'),
+            array_get($mergeConfig, 'refresh_token')
+        );
+        $client = new Client($tokenProvider);
 
-        // Let's teach Flysystem to interact with Dropdox,
-        // thanks to an adapter made by Spatie as usual.
-        $driver = new self($client);
-        return $driver;
+        // Use a separate folder under the app folder for each file type (e.g. exment/, backup/)
+        return new self($client, array_get($mergeConfig, 'prefix', ''));
     }
 
-
     /**
-     * (6) Merging the setting file
-     * @param string $mergeFrom the string 'exment', 'backup', 'plugin' or 'template'
+     * (6) The keys and values to merge into the setting values
+     * @param string $mergeFrom one of 'exment', 'backup', 'plugin' or 'template'
      */
-    public static function getMergeConfigKeys(string $mergeFrom, array $options = []) : array{
+    public static function getMergeConfigKeys(string $mergeFrom, array $options = []): array
+    {
         return [
-            'token' => config('filesystems.disks.dropbox.access_token_' . $mergeFrom),
+            'prefix' => $mergeFrom,
         ];
     }
 
     /**
-     * (7) Getting the setting information
-     * *Required from Exment5.0.0*
-     *
-     * @param array $config
-     * @return array
+     * (7) Get the merged setting values
      */
-    public static function getConfig($config) : array
+    public static function getConfig($config): array
     {
         $mergeFrom = array_get($config, 'mergeFrom');
-        $mergeConfig = static::mergeFileConfig('filesystems.disks.dropbox', "filesystems.disks.$mergeFrom", $mergeFrom); // Change only the "dropbox" part to the name of your adapter
-        return $mergeConfig;
+        // Change only the "dropbox" part to the name of the adapter you created
+        return static::mergeFileConfig('filesystems.disks.dropbox', "filesystems.disks.$mergeFrom", $mergeFrom);
     }
 }
-
 ```
 
 ```
-(1) In the adapter file, extend \League\Flysystem\Adapter\AbstractAdapter.  
-For Dropbox, \Spatie\FlysystemDropbox\DropboxAdapter extends that class, so extend it.  
+(1) The adapter must extend a class that implements League\Flysystem\FilesystemAdapter.
+For Dropbox, Spatie\FlysystemDropbox\DropboxAdapter implements this interface, so extend it.
 
-(2) Implement \Exceedone\Exment\Storage\Adapter\ExmentAdapterInterface2 or \Exceedone\Exment\Storage\Adapter\ExmentAdapterInterface.  
-※ExmentAdapterInterface and ExmentAdapterInterface2 differ only in whether the argument and the return value of the function getUrl have explicit types.  
+(2) Implement \Exceedone\Exment\Storage\Adapter\ExmentAdapterInterface2.
 
-(3) Use AdapterTrait.  
+(3) Use AdapterTrait.
 
-(4) Basically, use the process as written.  
+(4) Basically, use the process as written.
 
-(5) This method is called when the adapter is instantiated. Basically, implement it according to how your file service is instantiated.  
+(5) This method is called when the adapter is instantiated. Implement it according to how the file service you use is instantiated.
 
-(6) Set the pairs of key and value to merge into the setting information, as an associative array.  
+(6) Returns the pairs of key and value to merge into the setting values, as an associative array. In this example, the name of the file type (exment, backup, plugin, template) is used as the name of the folder under the app folder (prefix).
 
-(7) Returns the merged setting information. Basically, change only the "dropbox" part to the name of your adapter, and copy and paste the rest as it is.
-  ※This item has been required from Exment5.0.0.
+(7) Returns the merged setting values. Basically, change only the "dropbox" part to the name of the adapter you created, and use the rest as it is.
 
-※In Exment, the root folder must be separate for each of the "file types (attachments, backup, plugin, template)" described above.  
-Dropbox has no function to separate root folders within one app.  
-Therefore, you need to create a separate Dropbox app for each file type.  
-This merge process assigns the access token created for each file type as a setting value.
+※In Exment, the root folder must be separate for each of the "file types (attachments, backup, plugin, template)" described above.
+In this example, one Dropbox app is used, and the files are separated into a folder for each file type (exment/, backup/, plugin/, template/).
 ```
 
-    
+- ##### Getting the access token
+Dropbox access tokens are short-lived (they expire in about 4 hours), so get them from the refresh token. Create the file "DropboxTokenProvider.php" in the "app/Exment/Driver" folder.
+
+``` php
+<?php
+
+namespace App\Exment\Driver;
+
+use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\Http;
+use Spatie\Dropbox\TokenProvider;
+
+/**
+ * Get a short-lived Dropbox access token (it expires in about 4 hours) from the refresh token,
+ * and cache it until shortly before it expires
+ */
+class DropboxTokenProvider implements TokenProvider
+{
+    public function __construct(
+        protected string $appKey,
+        protected string $appSecret,
+        protected string $refreshToken
+    ) {
+    }
+
+    public function getToken(): string
+    {
+        $cacheKey = 'exment_dropbox_token_' . sha1($this->appKey . $this->refreshToken);
+        $token = Cache::get($cacheKey);
+        if (is_string($token) && $token !== '') {
+            return $token;
+        }
+
+        $response = Http::asForm()
+            ->withBasicAuth($this->appKey, $this->appSecret)
+            ->post('https://api.dropboxapi.com/oauth2/token', [
+                'grant_type' => 'refresh_token',
+                'refresh_token' => $this->refreshToken,
+            ])
+            ->throw()
+            ->json();
+
+        $token = (string) $response['access_token'];
+        // Use it until 5 minutes before it expires
+        Cache::put($cacheKey, $token, max(60, intval($response['expires_in'] ?? 14400) - 300));
+        return $token;
+    }
+}
+```
+
 - ##### Hook
 Add the following to "bootstrap.php" in the "app/Exment" folder.
 
@@ -505,30 +548,26 @@ Add the following to "bootstrap.php" in the "app/Exment" folder.
 <?php
 // Run the \Exceedone\Exment\Enums\Driver::extend method
 // First argument: the key name of the adapter
-// Second argument: the path of the Adapter you implemented
+// Second argument: the class name of the Adapter you implemented
 \Exceedone\Exment\Enums\Driver::extend('dropbox', \App\Exment\Driver\ExmentAdapterDropbox::class);
 
 ```
 
-    
 - ##### Setting values
-Add the following to "filesystems.php" in the "config" folder.  
-A separate Dropbox app is needed for each file type, so set a token for each file type.
+Add the following to "disks" in "filesystems.php" in the "config" folder.
 
 ``` php
     'dropbox' => [
         'driver' => 'dropbox',
-        'access_token_exment' => env('DROPBOX_ACCESS_TOKEN_EXMENT'),
-        'access_token_backup' => env('DROPBOX_ACCESS_TOKEN_BACKUP'),
-        'access_token_plugin' => env('DROPBOX_ACCESS_TOKEN_PLUGIN'),
-        'access_token_template' => env('DROPBOX_ACCESS_TOKEN_TEMPLATE'),
+        'app_key' => env('DROPBOX_APP_KEY'),
+        'app_secret' => env('DROPBOX_APP_SECRET'),
+        'refresh_token' => env('DROPBOX_REFRESH_TOKEN'),
     ],
 ```
 
-    
 - ##### .env file
 Add the following to ".env" in the root folder.  
-※For how to get the access tokens, see "Reference: How to get a Dropbox access token" below.
+※For how to get the app key, the app secret and the refresh token, see "Reference: Dropbox app and refresh token" below.
 
 ```
 # Add only the ones you need
@@ -537,12 +576,9 @@ EXMENT_DRIVER_BACKUP=dropbox
 EXMENT_DRIVER_TEMPLATE=dropbox
 EXMENT_DRIVER_PLUGIN=dropbox
 
-# Add only the ones you need. Write the access tokens
-DROPBOX_ACCESS_TOKEN_EXMENT=XXXXXX
-DROPBOX_ACCESS_TOKEN_BACKUP=YYYYYY
-DROPBOX_ACCESS_TOKEN_TEMPLATE=ZZZZZZ
-DROPBOX_ACCESS_TOKEN_PLUGIN=VVVVVV
-
+DROPBOX_APP_KEY=XXXXXX
+DROPBOX_APP_SECRET=YYYYYY
+DROPBOX_REFRESH_TOKEN=ZZZZZZ
 ```
 
 The implementation is now complete.
@@ -603,7 +639,7 @@ Click Services at the top left of the console screen and select "Storage" → "S
 
 
 
-## Reference: How to get a Dropbox access token
+## Reference: Dropbox app and refresh token
 - Go to the Dropbox [App Console](https://www.dropbox.com/developers/apps).
 
 - Click "Create App".
@@ -621,11 +657,23 @@ Click Services at the top left of the console screen and select "Storage" → "S
     - files.content.read
 ![Dropbox creation guide](ja/img/quickstart/saveplace_dropbox_6.png)  
 
-- In the "Generated access token" menu of "OAuth 2" on the Settings tab, click the "Generate" button.
-![Dropbox creation guide](ja/img/quickstart/saveplace_dropbox_3.png)  
+- Write down the "App key" and the "App secret" on the Settings tab. Set them to `DROPBOX_APP_KEY` and `DROPBOX_APP_SECRET`.  
+※The access token that you can create with "Generated access token" on the Settings tab expires after a short time, so do not use it.
 
-- The access token is created. Write this value in the setting file.
-![Dropbox creation guide](ja/img/quickstart/saveplace_dropbox_4.png)
+- Open the following URL in a browser (`APP_KEY` is the app key you wrote down), and click "Allow". Write down the access code that is displayed.
+
+```
+https://www.dropbox.com/oauth2/authorize?client_id=APP_KEY&response_type=code&token_access_type=offline
+```
+
+- Get the refresh token from the access code you wrote down. Set the value of `refresh_token` in the result to `DROPBOX_REFRESH_TOKEN` (the access code can be used only once).
+
+```
+curl https://api.dropboxapi.com/oauth2/token \
+  -d code=ACCESS_CODE \
+  -d grant_type=authorization_code \
+  -u APP_KEY:APP_SECRET
+```
 
 
 [←Back to list of additional settings](/quickstart_more)
