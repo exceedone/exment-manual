@@ -1,6 +1,7 @@
 # Update
 How to bring Exment to a newer version. This page is for the infrastructure staff who work on the server.  
-See the [release notes](/release_note) for what changed in each version.
+See the [release notes](/release_note) for what changed in each version.  
+Which one to run, `php artisan exment:update` or `php artisan exment:upgrade`: see [update and upgrade](/update_vs_upgrade).
 
 ## The steps
 1. **Check your current version**
@@ -174,6 +175,7 @@ php artisan exment:update
 ~~~
 
 - Right after a release, the newest version may not be found yet. Wait 10 to 20 minutes and run the commands again.
+- `php artisan exment:update` does only the finishing step after the new program is in (the database update and the rest). On v7.3.11 / v7.2.15 or later, `php artisan exment:upgrade --force` alone does everything from `composer update` to the finishing step ([update and upgrade](/update_vs_upgrade)).
 - On a production site (`APP_ENV=production`), a question asks you to confirm before the database is changed. Where there is no terminal (scripts, cron, CI), use `php artisan exment:update --force`.
 
 **On a rental server (Xserver, etc.)**

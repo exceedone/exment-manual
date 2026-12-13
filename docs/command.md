@@ -18,6 +18,7 @@ php artisan exment:install
 ### Update
 This is a command to update Exment manually.  
 Please check [here](/update) for details.  
+For `php artisan exment:upgrade` (from v7.3.11 and v7.2.15: everything from `composer update` to the finishing step in one) and how it differs, see [update and upgrade](/update_vs_upgrade).  
 ※An update needs other work besides this command. When you update, basically follow the steps of the page linked above.
 
 ```
