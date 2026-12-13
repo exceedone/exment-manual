@@ -110,7 +110,7 @@ From 7.3.10 or earlier, the usual steps are enough:
 **If the version does not become 7.3.11**, run this one line on the server, in the Exment folder (where artisan is):
 
 ~~~
-composer config audit.ignore PKSA-2q83-1815-s24b && composer remove --no-update aacotroneo/laravel-saml2 && composer remove --dev --no-update laravel/pint && composer require --no-update "exceedone/exment:^7.3.10" "onelogin/php-saml:^4.6" "robrichards/xmlseclibs:^4.0.2" && composer update -W && php artisan exment:update --force
+composer config audit.ignore PKSA-2q83-1815-s24b && composer remove --no-update aacotroneo/laravel-saml2 && composer remove --dev --no-update laravel/pint && composer require --no-update "exceedone/exment:^7.3.10" "onelogin/php-saml:^4.6" "robrichards/xmlseclibs:^4.0.2" && composer update && php artisan exment:update --force
 ~~~
 
 **If, after 7.3.11, the SAML login says it is stopped (or the dashboard shows a red notice)**, run this once in the same folder:
@@ -127,7 +127,7 @@ php artisan exment:upgrade --force
 - **Composer 2.9 or later**: from 7.3.9 or earlier, the plain composer update may still stop (the old SAML library and a development tool have security advisories). Then use the one line above (the same steps as the 7.3.10 notice).
 - On a server whose updates are done by its operator, `exment:upgrade` is off (`EXMENT_UPGRADE_COMMAND`).
 - Windows PowerShell 5.1 has no "&&": run the commands between the "&&" one by one.
-- On Xserver, add `--ignore-platform-reqs` (`php artisan exment:upgrade --force --ignore-platform-reqs`, or `composer update -W --ignore-platform-reqs` in the one line).
+- On Xserver, add `--ignore-platform-reqs` (`php artisan exment:upgrade --force --ignore-platform-reqs`, or `composer update --ignore-platform-reqs` in the one line).
 - If it does not work, please [contact us](https://exceedone.co.jp/en/contact-us/) with the message that was shown.
 
 </details>
@@ -570,6 +570,52 @@ No matter how you installed Exment, if the version is still 7.3.9 or earlier (7.
 1. Security hardening
     - Security hardening
     - Names and other values in the messages of plugins and errors are shown as text ([#2332](https://github.com/exceedone/exment/pull/2332), [#2337](https://github.com/exceedone/exment/pull/2337))
+
+## v7.2.15 (2026/12/XX)
+<span class="red bold">How to update</span>
+
+From 7.2.14 or earlier (the site stays on 7.2; it does not move to 7.3):
+
+1. Take a backup.
+2. Sites installed from the zip: first replace the files with the 7.2.15 zip. Sites installed with composer: run your usual `composer update`.
+3. Run `php artisan exment:update --force`.
+4. Check that the version is 7.2.15 (log in as a system administrator → "System Setting" in the left menu → "Current Version" under "System version information").
+
+**If the version does not become 7.2.15**, run this one line on the server, in the Exment folder (where artisan is):
+
+~~~
+composer config audit.ignore PKSA-2q83-1815-s24b && composer remove --no-update aacotroneo/laravel-saml2 && composer remove --dev --no-update laravel/pint && composer require --no-update "exceedone/exment:~7.2.15" "onelogin/php-saml:^4.6" "robrichards/xmlseclibs:^4.0.2" && composer update && php artisan exment:update --force
+~~~
+
+**If, after 7.2.15, the SAML login says it is stopped (or the dashboard shows a red notice)**, run this once in the same folder:
+
+~~~
+php artisan exment:upgrade --force
+~~~
+
+<details>
+<summary>Details</summary>
+
+- **What `php artisan exment:upgrade --force` does**: the same as on 7.3.11. It writes `"exceedone/exment": "~7.2.15"` in composer.json, so the site stays on 7.2. `--dry-run` shows what it would do and changes nothing.
+- **Why the SAML login may be stopped**: while composer.json still has the old SAML packages (`aacotroneo/laravel-saml2`, `onelogin/php-saml` 3.x), the SAML login is stopped and the login screen and the dashboard tell the administrators. **Password login still works.** Sites without SAML login see nothing.
+- **Composer 2.9 or later**: from 7.2.13 or earlier, the plain composer update may still stop (the old SAML library and a development tool have security advisories). Then use the one line above.
+- On a server whose updates are done by its operator, `exment:upgrade` is off (`EXMENT_UPGRADE_COMMAND`).
+- Windows PowerShell 5.1 has no "&&": run the commands between the "&&" one by one.
+- On Xserver, add `--ignore-platform-reqs` (`php artisan exment:upgrade --force --ignore-platform-reqs`, or `composer update --ignore-platform-reqs` in the one line).
+- If it does not work, please [contact us](https://exceedone.co.jp/en/contact-us/) with the message that was shown.
+
+</details>
+
+- No database migration.
+1. Updating
+    - `composer update` now reaches 7.2.15 even when composer.json still has the old SAML packages. While they remain, the SAML login is stopped and the administrators are told what to run; password login still works ([#3014](https://github.com/exceedone/exment/pull/3014))
+    - New command `php artisan exment:upgrade --force`: updates the site to the newest 7.2 version in one step ([#3014](https://github.com/exceedone/exment/pull/3014))
+    - Dashboard and security check: a yellow notice on the dashboard when composer.json pins Exment to one version; `laravel/pint` and the `audit.ignore` setting are shown as cautions in the security check ([#3014](https://github.com/exceedone/exment/pull/3014))
+    - SAML: the command shown to install the SAML library also fixes `laravel/socialite` to 5.30.0 ([#3014](https://github.com/exceedone/exment/pull/3014))
+1. Fixes
+    - SAML single logout: an IdP that comes back with HTTP-POST no longer gets an error (405). On 7.2, the HTTP-Redirect binding is still recommended ([#2977](https://github.com/exceedone/exment/pull/2977))
+    - Backup: `php artisan exment:backup` fails with a clear message when the file cannot be saved in the backup folder ([#3015](https://github.com/exceedone/exment/pull/3015))
+    - Restore: the site keeps its own `EXMENT_DB_DUMP_OPTIONS` and `EXMENT_DB_RESTORE_OPTIONS` ([#2998](https://github.com/exceedone/exment/pull/2998))
 
 ## v7.2.14 (2026/12/13)
 <span class="red bold">Important: how to update (the same for every site)</span>
