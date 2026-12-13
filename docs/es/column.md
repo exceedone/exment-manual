@@ -134,7 +134,7 @@ Vea «[Índice de búsqueda](/es/column?id=Índice-de-búsqueda-1)», más abajo
 
 - ##### Incluir en la búsqueda de texto libre
 Aparece cuando el índice de búsqueda está en YES.  
-Vea «[Incluir en la búsqueda de texto libre](/es/column?id=フリーワード検索対象詳細)», más abajo.  
+Vea «[Incluir en la búsqueda de texto libre](/es/column#フリーワード検索対象詳細)», más abajo.  
 
 - ##### Único
 Si lo pone en YES, al registrar un dato no se puede registrar el mismo valor que tiene otro dato. Si quiere evitar los duplicados con la combinación de varias columnas, vea la configuración de clave única compuesta en [Configuración de tablas personalizadas](/es/table).  
@@ -210,7 +210,7 @@ Si lo pone en YES, también se pueden introducir y registrar libremente opciones
 
 <video muted playsinline controls preload="metadata" width="1150" height="200" aria-label="Pantalla de columnas personalizadas" style="max-width:100%;height:auto"><source src="/media/column/free_input_en.mp4" type="video/mp4"><track kind="captions" srclang="en" label="English" src="/docs/media/column/free_input_en.vtt" default></video>
 
->Si [Mostrar como botones de opción / casillas de verificación](/es/column?id=radio_buttom) está en YES, este ajuste no se puede usar.
+>Si [Mostrar como botones de opción / casillas de verificación](/es/column#radio_buttom) está en YES, este ajuste no se puede usar.
 
 - ##### Tipo de valor inicial (Fecha, Hora, Fecha y hora, Usuario)
 Puede decidir el tipo del valor inicial al registrar un dato nuevo.  

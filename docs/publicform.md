@@ -135,7 +135,9 @@ Note: when V3 is selected, the score threshold can be changed with the [config](
 - In the [custom form settings](/form), set the items, headings and so on shown on the form. The steps are basically the same as the normal form settings.  
 Note: this setting may be done by someone other than the public form setting user, such as an administrator.
 
-### 4. User or Role group to set public form {#role_user}
+<a id="role_user"></a>
+
+### 4. User or Role group to set public form
 Register the user and role group that do the public form settings.  
 The data sent from the public form is treated as registered and updated by this user.
 

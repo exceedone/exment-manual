@@ -29,7 +29,7 @@ http(s)://(ExmentのURL)/data/organization
 
 > ※URL は、頭の付かない形で書いています。v8.0 のセットアップの画面で新しく入れたサイトは `/app` を足します（例：`http(s)://(ExmentのURL)/app/data/organization`）。v7.2.1 より前に入れたサイトは `/admin` を足します（例：`http(s)://(ExmentのURL)/admin/data/organization`）。v7.2.1〜v7.3 で入れたサイトは、このままです。アップデートしても URL は変わりません。詳しくは[URLに含む「admin」の変更・削除](/ja/additional_prefix)をご覧ください。
   
-※[設定値](/ja/config#組織一覧ページで階層表示を行う)で「EXMENT_SHOW_ORGANIZATION_TREE=true」とすると、階層が表示されます。
+※[設定値](/ja/config?id=組織一覧ページで階層表示を行う)で「EXMENT_SHOW_ORGANIZATION_TREE=true」とすると、階層が表示されます。
 
 ![組織管理画面](img/organization/organization3.png)
 
@@ -143,7 +143,7 @@ Exmentでは、下の図のように、組織に親子の階層を設定でき�
 
 
 ### データ共有設定
-[カスタムデータのデータ共有設定](/ja/data_details#データ共有)を使用すると、ほかの組織もそのデータにアクセスできるようになります。
+[カスタムデータのデータ共有設定](/ja/data_details?id=データ共有)を使用すると、ほかの組織もそのデータにアクセスできるようになります。
 
 ![組織階層](img/organization/organization5.png)
 ![組織階層](img/organization/organization6.png)
@@ -200,7 +200,7 @@ Exmentでは、下の図のように、組織に親子の階層を設定でき�
 | 症状 | 確認すること |
 | --- | --- |
 | メニューに「組織」が表示されない | システム設定の「組織管理を使用する」が YES か |
-| 一覧で階層が表示されない | `.env` に `EXMENT_SHOW_ORGANIZATION_TREE=true` を設定しているか（[設定値](/ja/config#組織一覧ページで階層表示を行う)） |
+| 一覧で階層が表示されない | `.env` に `EXMENT_SHOW_ORGANIZATION_TREE=true` を設定しているか（[設定値](/ja/config?id=組織一覧ページで階層表示を行う)） |
 | 組織に共有したのに、子組織のユーザーが閲覧できない | 「組織階層設定(データ)」 |
 | 役割グループに組織を設定したのに、子組織のユーザーが使用できない | 「組織階層設定(役割グループ)」 |
 | フォームやワークフローで、子組織のユーザーが対象にならない | フォームの切り替えとワークフローは、所属している組織のみが対象です |

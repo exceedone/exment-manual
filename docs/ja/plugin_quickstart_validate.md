@@ -93,7 +93,7 @@ class Plugin extends PluginValidatorBase
 }
 ~~~
 
-- namespaceは、**App\Plugins\\(プラグイン名のパスカルケース)** としてください。[詳細はこちら](/ja/plugin_quickstart#プラグイン名のnamespace)
+- namespaceは、**App\Plugins\\(プラグイン名のパスカルケース)** としてください。[詳細はこちら](/ja/plugin_quickstart?id=プラグイン名のnamespace)
 
 - **保存するとき**：プラグイン管理画面で設定した「対象テーブル」のデータを保存する直前に、プラグインが呼び出され、Plugin.php内のvalidate関数が実行されます。
     - validate関数がtrueを返した場合、処理はそのまま続行されます。

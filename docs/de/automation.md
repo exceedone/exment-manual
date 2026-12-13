@@ -45,7 +45,7 @@ Drücken Sie in der Liste [Neu].
 Wählen Sie oben links auf der Seite unter „Durch Auswahl erstellen“ den Auslöser und die Aktionen aus den Listen. Daraus entsteht unten die „Definition (JSON)“. Wenn Sie [Speichern] drücken, zeigt „Als Sätze“ rechts, was die Automatisierung tut.
 
 1. Geben Sie den „Name“ ein (bis 200 Zeichen).
-2. Wählen Sie den „Auslöser“ ([Auslöser](#auslöser)).
+2. Wählen Sie den „Auslöser“ ([Auslöser](?id=auslöser)).
 3. Fügen Sie mit [+ Werte ändern], [+ Datensatz erstellen], [+ Webhook senden] und [+ Benachrichtigung senden] Aktionen hinzu. Die Aktionen laufen von oben nach unten (bis 20).
 4. Drücken Sie [Speichern]. Nach dem Speichern bleibt sie „Inaktiv“.
 

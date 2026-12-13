@@ -71,7 +71,7 @@ There are four permissions. A higher one can do all that the lower ones can.
 Images, video, audio, PDF and text are shown on the page. Office files (docx, xlsx, pptx) can be seen in the following ways.
 
 ### Open in Groupware's Office (recommended)
-With the official plugin "Groupware", "Open in Office" opens the file read-only in the browser's Office (ibisOffice). Neither LibreOffice nor Docker is needed, and it works on rental servers. For the setup and the web server settings, see [Groupware](/plugin_groupware?id=the-web-server).
+With the official plugin "Groupware", "Open in Office" opens the file read-only in the browser's Office (ibisOffice). Neither LibreOffice nor Docker is needed, and it works on rental servers. For the setup and the web server settings, see [Groupware](/plugin_groupware?id=web-server-settings).
 
 With neither Groupware nor the LibreOffice below, only the text in the file is shown. Download it to see the layout.
 

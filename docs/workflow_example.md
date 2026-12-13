@@ -13,7 +13,9 @@ For the meaning of each item, see [Workflow settings](/workflow_setting).
 
 
 
-## Apply → Approve / Reject {#example1}
+<a id="example1"></a>
+
+## Apply → Approve / Reject
 
 How to set a simple flow where data is applied for, and approved or rejected.
 
@@ -95,7 +97,9 @@ Option Setting > Special action : checked
 
 
 
-## Apply → General manager approval or section manager approval / Reject {#example2}
+<a id="example2"></a>
+
+## Apply → General manager approval or section manager approval / Reject
 
 How to set a flow where the action and the person in charge are divided by the amount of the applied data.
 
@@ -197,7 +201,9 @@ Option Setting > Special action : checked
 
 
 
-## Not applied → Check 1 → Check 2 → Completed (obtained from the first execution user information) {#example4}
+<a id="example4"></a>
+
+## Not applied → Check 1 → Check 2 → Completed (obtained from the first execution user information)
 
 How to set the flow "Not applied → Check 1 → Check 2 → Completed". The executable users of the actions are "obtained from the information of the first execution user".
 
@@ -299,7 +305,9 @@ Option Setting > Special action : not checked
 
 
 
-## Not applied → Check 1 → Check 2 → Completed (obtained from execution user information) {#example5}
+<a id="example5"></a>
+
+## Not applied → Check 1 → Check 2 → Completed (obtained from execution user information)
 
 How to set the flow "Not applied → Check 1 → Check 2 → Completed". The executable users of the actions are "Obtained from execution user information".
 
@@ -405,7 +413,9 @@ Option Setting > Special action : not checked
 
 
 
-## Lock data {#example3}
+<a id="example3"></a>
+
+## Lock data
 
 How to set a flow for locking specific data (so that it cannot be edited or deleted).
 

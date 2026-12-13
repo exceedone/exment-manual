@@ -65,7 +65,7 @@ Nach der Auswahl erscheinen die Felder für den Websiteschlüssel und den Geheim
 - In den [Einstellungen für benutzerdefinierte Formulare](/de/form) legen Sie die Felder, Überschriften usw. fest, die im Formular erscheinen. Die Schritte sind im Grunde dieselben wie bei der normalen Formulareinstellung.  
 ※ Diese Einstellung darf auch jemand anderes vornehmen als der Benutzer für öffentliche Formulare, zum Beispiel ein Administrator.
 
-<h3 id="role_user"><a href="#/de/publicform#role_user" data-id="role_user" class="anchor"><span>4. Benutzer und Rollengruppe für die Einstellung öffentlicher Formulare einrichten</span></a></h3>
+<h3 id="role_user"><a href="#/de/publicform?id=role_user" data-id="role_user" class="anchor"><span>4. Benutzer und Rollengruppe für die Einstellung öffentlicher Formulare einrichten</span></a></h3>
 Registrieren Sie den Benutzer und die Rollengruppe, die öffentliche Formulare einstellen.  
 Daten, die über das öffentliche Formular gesendet werden, gelten als von diesem Benutzer registriert und aktualisiert.
 

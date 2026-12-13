@@ -31,7 +31,7 @@ http(s)://(ExmentのURL)/saml/login/(後ほど追加するSAML名)/acs
 
 > ※URL は、頭の付かない形で書いています。v8.0 のセットアップの画面で新しく入れたサイトは `/app` を足します（例：`http(s)://(ExmentのURL)/app/saml/login/(後ほど追加するSAML名)/acs`）。v7.2.1 より前に入れたサイトは `/admin` を足します（例：`http(s)://(ExmentのURL)/admin/saml/login/(後ほど追加するSAML名)/acs`）。v7.2.1〜v7.3 で入れたサイトは、このままです。アップデートしても URL は変わりません。詳しくは[URLに含む「admin」の変更・削除](/ja/additional_prefix)をご覧ください。
 
-3. [画面での設定](#画面での設定)を行います。
+3. [画面での設定](?id=画面での設定)を行います。
 
 
 ## 画面での設定

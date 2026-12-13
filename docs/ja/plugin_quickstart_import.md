@@ -112,7 +112,7 @@ class Plugin extends PluginImportBase{
     
 }
 ~~~
-- namespaceは、**App\Plugins\\(プラグイン名のパスカルケース)** としてください。[詳細はこちら](/ja/plugin_quickstart#プラグイン名のnamespace)
+- namespaceは、**App\Plugins\\(プラグイン名のパスカルケース)** としてください。[詳細はこちら](/ja/plugin_quickstart?id=プラグイン名のnamespace)
 
 - Pluginクラスは、クラスPluginImportBaseを継承する必要があります。  
 

@@ -65,7 +65,7 @@ composer require arcanedev/no-captcha=^10.1
 - 在[自定义表单设置](/zh/form)中，设置表单上显示的项目、标题等。步骤基本上和通常的表单设置相同。  
 ※这项设置也可以由管理员等公开表单设置用户以外的人进行。
 
-<h3 id="role_user"><a href="#/zh/publicform#role_user" data-id="role_user" class="anchor"><span>4. 进行公开表单设置的用户与角色组的设置</span></a></h3>
+<h3 id="role_user"><a href="#/zh/publicform?id=role_user" data-id="role_user" class="anchor"><span>4. 进行公开表单设置的用户与角色组的设置</span></a></h3>
 登记进行公开表单设置的用户和角色组。  
 从公开表单提交的数据，会被当作这个用户登记和更新的数据。
 

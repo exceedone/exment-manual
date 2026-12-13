@@ -636,10 +636,10 @@
 
 ## v7.2.1 (2026/11/23)
 - <span class="red bold">v7.2.1 is the first public release of 7.2. It includes everything of v7.2.0 below (v7.2.0 was withdrawn).</span>
-- <span class="red bold">The left menu is grouped by area of work ("Admin Setting" becomes three groups: "Settings: Data & Screens", "Settings: Users & Permissions", "Settings: System"). On an updated site only the menus still where Exment put them move; menus you moved stay.</span> See [here](/menu?id=the-menu-from-v721)
+- <span class="red bold">The left menu is grouped by area of work ("Admin Setting" becomes three groups: "Settings: Data & Screens", "Settings: Users & Permissions", "Settings: System"). On an updated site only the menus still where Exment put them move; menus you moved stay.</span> See [here](/menu?id=the-menu-from-v7-2-1)
 - How to update: run `composer update`, then `php artisan exment:update`, and press Ctrl+F5 (super reload) in the browser. Details [here](/update)
 1. New features
-    - The left menu is grouped by area of work (parent nodes), in the order of the [feature map](https://exment.net/en/feature-map/): Dashboard, Groupware (File sharing, Mail), Requests & approvals, Projects, IT support, Master, Settings: Data & Screens, Settings: Users & Permissions, Settings: System. See [here](/menu?id=the-menu-from-v721)
+    - The left menu is grouped by area of work (parent nodes), in the order of the [feature map](https://exment.net/en/feature-map/): Dashboard, Groupware (File sharing, Mail), Requests & approvals, Projects, IT support, Master, Settings: Data & Screens, Settings: Users & Permissions, Settings: System. See [here](/menu?id=the-menu-from-v7-2-1)
         - The menus of the official plugins go under their group (Project Management → Projects, IT Support → IT support, Groupware's Mail → Groupware).
         - A group with nothing to show is not shown (the menus of features turned off in Feature management do not show).
         - A site whose menu did not change (arranged by someone, for example) can use [Arrange in the standard order] on the "Menu" screen (with undo). See [here](/menu?id=arrange-in-the-standard-order)
@@ -705,7 +705,7 @@
         - Groupware makes the "Mail" menu in the side menu when it is installed.
         - On a site whose provider manages the versions (as a SaaS), `EXMENT_BUNDLED_PLUGINS_UPDATES=false` in `.env` hides the buttons that change the version.
     - Notices of new features: after Exment is updated with new features, the system administrators are told on the home and by a bell notification (they are off at first) ([#1867](https://github.com/exceedone/exment/pull/1867))
-    - Attachments of a record can be replaced. The previous file is kept as an older version; press "Version n" to see the earlier files (up to 10 per attachment; change it with `EXMENT_DOCUMENT_VERSION_LIMIT` in `.env`) ([#1866](https://github.com/exceedone/exment/pull/1866)). Details [here](/data_details?id=replace-and-older-versions-v720-or-later)
+    - Attachments of a record can be replaced. The previous file is kept as an older version; press "Version n" to see the earlier files (up to 10 per attachment; change it with `EXMENT_DOCUMENT_VERSION_LIMIT` in `.env`) ([#1866](https://github.com/exceedone/exment/pull/1866)). Details [here](/data_details?id=replace-and-older-versions-v7-2-0-or-later)
     - Dashboard aggregation cache: with a number of seconds in `EXMENT_DASHBOARD_CACHE_SECONDS` in `.env`, the results of the charts of summary views are kept per viewer (default `0` = off). Saving or deleting a record aggregates again ([#1852](https://github.com/exceedone/exment/pull/1852))
     - The number of rows a chart of a list view reads can be limited with `EXMENT_CHART_LIST_MAX_ROWS` in `.env` (default `0`: no limit, as before). Over the limit, it says "use a chart of a summary view" ([#1852](https://github.com/exceedone/exment/pull/1852), [#1877](https://github.com/exceedone/exment/pull/1877)). Details [here](/tuning?id=charts-of-list-views-exment_chart_list_max_rows)
 1. Improvements
@@ -852,7 +852,7 @@
 1. Improvements
     - The mask targets of the values recorded in the operation log can now be changed in the config file. Details [here](/logs)
     - The score threshold can now be set for Google reCAPTCHA v3 of public forms. Details [here](/config?id=score-threshold-of-google-recaptcha-v3)
-    - Added "Step3. Notify setting" to the workflow settings, which now consist of Steps 1 to 4. Details [here](/workflow_setting?id=step3notify-setting)
+    - Added "Step3. Notify setting" to the workflow settings, which now consist of Steps 1 to 4. Details [here](/workflow_setting?id=step3-notify-setting)
 1. Specification changes
     - <span class="red bold">Changed the Google reCAPTCHA library from "arcanedev/no-captcha" to "google/recaptcha". If you use reCAPTCHA in public forms, you need to run "composer require google/recaptcha".</span> Details [here](/update/v7_0_0)
     - The API rate limit (throttle) is now applied on Laravel 12 as well

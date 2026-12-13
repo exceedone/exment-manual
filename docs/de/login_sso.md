@@ -203,7 +203,7 @@ EXMENT_SESSION_EXPIRE_ON_CLOSE=true
 | Im Anmeldebildschirm erscheint keine SSO-Schaltfläche | Ob Sie auf [Aktivieren] geklickt haben. Ob „Aktiv“ in der Liste auf YES steht |
 | Es erscheint „Die Bibliothek zum Ausführen von (Art) ist nicht eingerichtet.“ | Die Schritte mit `composer require` auf der Seite der jeweiligen Art ([SAML](/de/login_saml), [LDAP](/de/login_ldap), [OAuth](/de/login_oauth)) |
 | Die Anmeldung beim Provider klappt, aber Exment zeigt einen Fehler | „Benutzer erstellen“ steht auf NO, und den Benutzer gibt es in Exment nicht. Oder die Regeln unter [Validierung bei der SSO-Anmeldung](#validierung-bei-der-sso-anmeldung) sind nicht erfüllt |
-| Auch Konten anderer Firmen können sich anmelden | Legen Sie [Zulässige Domains](#zulässige-domains) fest |
+| Auch Konten anderer Firmen können sich anmelden | Legen Sie [Zulässige Domains](?id=zulässige-domains) fest |
 | Wegen einer falschen SSO-Einstellung kann sich niemand anmelden | [SSO-Anmeldung deaktivieren](#sso-anmeldung-deaktivieren) |
 | Ein zweites LDAP lässt sich nicht aktivieren | Es kann nur ein LDAP aktiv sein. Deaktivieren Sie zuerst das andere LDAP |
 

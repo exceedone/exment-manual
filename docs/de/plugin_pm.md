@@ -363,7 +363,7 @@ Es gibt schon Tabellen mit denselben Namen. Geben Sie „Präfix für Tabellenna
 Mit 1.4.0 hat sich die Adresse von `/plugins/pm_portal` zu `/plugins/exment_pm` geändert (bei Websites mit „/admin“ in der URL von `/admin/plugins/pm_portal` zu `/admin/plugins/exment_pm`). Links und Lesezeichen zur alten Adresse führen zu „404 not found“. Menü, Glocke und neu gesendete E-Mails verwenden die neue Adresse. Links im Text von Aufgaben, in Kommentaren und im Wiki lassen sich mit `tools/rewrite-old-links.php` aus der [README](https://github.com/exceedone/exment-plugins/blob/main/project-management/README.md) umschreiben.
 
 ### Das Plugin hat einen anderen Namen (PmPortal, ExmentPluginPM)
-Es ist dasselbe Plugin. Der Name hat sich geändert: PmPortal (bis 1.2.0) → ExmentPluginPM (1.3.0) → ExmentPM (ab 1.4.0). Wenn Sie ein Exment, in dem noch der alte Name installiert ist, auf 1.4.0 bringen, lesen Sie [Wechsel auf 1.4.0](/de/plugin_pm?id=wechsel-auf-140-wenn-pmportal-oder-exmentpluginpm-installiert-ist).
+Es ist dasselbe Plugin. Der Name hat sich geändert: PmPortal (bis 1.2.0) → ExmentPluginPM (1.3.0) → ExmentPM (ab 1.4.0). Wenn Sie ein Exment, in dem noch der alte Name installiert ist, auf 1.4.0 bringen, lesen Sie [Wechsel auf 1.4.0](/de/plugin_pm?id=wechsel-auf-1-4-0-wenn-pmportal-oder-exmentpluginpm-installiert-ist).
 
 ## Verwandte Themen
 - [Plugin](/de/plugin)

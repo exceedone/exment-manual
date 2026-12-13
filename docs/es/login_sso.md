@@ -202,9 +202,9 @@ EXMENT_SESSION_EXPIRE_ON_CLOSE=true
 | --- | --- |
 | El botón de SSO no aparece en la pantalla de inicio de sesión | Si ha pulsado [Habilitar]. Si «Activo» está en YES en la lista |
 | Aparece «No se ha configurado la biblioteca necesaria para ejecutar (método)» | Los pasos de `composer require` de la página de cada método ([SAML](/es/login_saml), [LDAP](/es/login_ldap), [OAuth](/es/login_oauth)) |
-| Se inicia sesión en el proveedor, pero Exment da un error | «Crear usuario» está en NO y el usuario no existe en Exment. O no se cumplen las reglas de [Validación al iniciar sesión con SSO](#validación-al-iniciar-sesión-con-sso) |
+| Se inicia sesión en el proveedor, pero Exment da un error | «Crear usuario» está en NO y el usuario no existe en Exment. O no se cumplen las reglas de [Validación al iniciar sesión con SSO](?id=validación-al-iniciar-sesión-con-sso) |
 | También se puede iniciar sesión con cuentas de otras empresas | Configure los [Dominios permitidos](#dominios-permitidos) |
-| Por un error en la configuración del SSO, nadie puede iniciar sesión | [Desactivar la configuración del inicio de sesión SSO](#desactivar-la-configuración-del-inicio-de-sesión-sso) |
+| Por un error en la configuración del SSO, nadie puede iniciar sesión | [Desactivar la configuración del inicio de sesión SSO](?id=desactivar-la-configuración-del-inicio-de-sesión-sso) |
 | No se puede activar un segundo LDAP | Solo se puede activar 1 LDAP. Desactive antes el otro LDAP |
 
 ## Página siguiente

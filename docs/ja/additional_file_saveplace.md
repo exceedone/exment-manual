@@ -398,7 +398,7 @@ Exmentでは、[Laravelのファイルシステム](https://readouble.com/larave
 
 ### 開発方法
 ここでは例として、ファイルのアップロード先をDropboxにする方法を説明します（Exment v7.x・Flysystem 3 の書き方です）。  
-※Dropbox側の設定については[参考：Dropboxのアプリとリフレッシュトークンの取得方法](#参考：dropboxのアプリとリフレッシュトークンの取得方法)をご覧ください。  
+※Dropbox側の設定については[参考：Dropboxのアプリとリフレッシュトークンの取得方法](?id=参考：dropboxのアプリとリフレッシュトークンの取得方法)をご覧ください。  
 
 #### 必要なパッケージの取得
 LaravelでDropboxを管理するために必要なパッケージを追加します。

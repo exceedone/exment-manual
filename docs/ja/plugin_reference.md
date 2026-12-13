@@ -31,8 +31,8 @@
 | command_only | | batch | `true` のときは、決まった時間には動かさず、コマンドだけで動かします |
 | cdns | | script・style | CDN から読むファイルの URL（配列） |
 | all_user_enabled | | page・api・button など | `true` のときは、すべてのユーザーが使えます |
-| requirement | | すべて | 必要なライブラリのチェック。[くわしく](/ja/plugin_quickstart#インストール時に必須ライブラリチェックを行う) |
-| templates | | すべて | `true` のときは、`templates` フォルダーのテンプレートも入れます。[くわしく](/ja/plugin_quickstart#インストール時にテンプレートをインストールする) |
+| requirement | | すべて | 必要なライブラリのチェック。[くわしく](/ja/plugin_quickstart?id=インストール時に必須ライブラリチェックを行う) |
+| templates | | すべて | `true` のときは、`templates` フォルダーのテンプレートも入れます。[くわしく](/ja/plugin_quickstart?id=インストール時にテンプレートをインストールする) |
 
 - target_tables・event_triggers・label・icon・batch_hour などは、アップロードのあとの初めの値です。画面で変えられます。
 - 新しく入れたプラグインは、有効の状態で始まります。ただし、種類がバッチだけのプラグインは、無効の状態で始まります。
@@ -57,7 +57,7 @@
 ### 関数一覧
 
 #### setCustomOptionForm
-プラグイン独自の設定を定義します。詳細は[こちら](/ja/plugin_quickstart#プラグイン設定画面で独自の設定を行う)をご参照ください。  
+プラグイン独自の設定を定義します。詳細は[こちら](/ja/plugin_quickstart?id=プラグイン設定画面で独自の設定を行う)をご参照ください。  
 
 ##### 引数
 | 名前 | 種類 | 説明 |
@@ -68,7 +68,7 @@
 なし
 
 ##### 使用例
-[こちら](/ja/plugin_quickstart#プラグイン設定画面で独自の設定を行う)をご参照ください。
+[こちら](/ja/plugin_quickstart?id=プラグイン設定画面で独自の設定を行う)をご参照ください。
 
 ---
 
@@ -757,7 +757,7 @@ config.json の `event_triggers` に、ボタンの値とイベントの値を�
 ---
 
 #### setViewOptionForm
-ビュー独自の設定を定義します。詳細は[こちら](/ja/plugin_quickstart#プラグイン設定画面で独自の設定を行う)をご参照ください。  
+ビュー独自の設定を定義します。詳細は[こちら](/ja/plugin_quickstart?id=プラグイン設定画面で独自の設定を行う)をご参照ください。  
 引数は参照渡し（`&`）ではありません。`public function setViewOptionForm($form)` と書いてください。
 
 ##### 引数

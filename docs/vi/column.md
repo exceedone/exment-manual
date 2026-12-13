@@ -134,7 +134,7 @@ Vui lòng xem mục "[Chỉ mục tìm kiếm](/vi/column?id=chỉ-mục-tìm-ki
 
 - ##### Free word search target (Đối tượng tìm kiếm từ khóa tự do)
 Hiện ra khi "Chỉ mục tìm kiếm" là YES.  
-Vui lòng xem mục "[Đối tượng tìm kiếm tự do](/vi/column?id=free_word_search_target)" ở dưới.  
+Vui lòng xem mục "[Đối tượng tìm kiếm tự do](/vi/column#free_word_search_target)" ở dưới.  
 
 - ##### Unique (Duy nhất)
 Đặt thành YES thì khi đăng ký dữ liệu, không đăng ký được giá trị giống với dữ liệu khác. Khi muốn ngăn trùng lặp theo tổ hợp của nhiều cột, vui lòng xem [Thiết lập khóa duy nhất kết hợp](/vi/table.md?id=thiết-lập-khóa-duy-nhất-kết-hợp).  
@@ -210,7 +210,7 @@ Khi lưu dữ liệu trên form, giá trị của cột thứ 1 được lưu v�
 
 <video muted playsinline controls preload="metadata" width="1150" height="200" aria-label="Màn hình cột tùy chỉnh" style="max-width:100%;height:auto"><source src="/media/column/free_input_en.mp4" type="video/mp4"><track kind="captions" srclang="en" label="English" src="/docs/media/column/free_input_en.vtt" default></video>
 
->Khi [Hiển thị dạng nút radio / hộp kiểm](/vi/column?id=radio_buttom) đang là YES thì không dùng được thiết lập này.
+>Khi [Hiển thị dạng nút radio / hộp kiểm](/vi/column#radio_buttom) đang là YES thì không dùng được thiết lập này.
 
 - ##### Initial value type (Loại giá trị ban đầu) (Date, Time, Date and time, User)
 Bạn đặt được loại của giá trị ban đầu khi đăng ký mới dữ liệu.  

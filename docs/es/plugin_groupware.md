@@ -186,7 +186,7 @@ ibisOffice es un software de ibis inc. con doble licencia: AGPL-3.0-only y licen
 | No se puede conectar al servidor de correo interno | Si "Permitir servidores de correo de la red interna" está activado en la configuración |
 | "Abrir en Office" no aparece o no se abre | Si Archivos compartidos está en "Usar". Si ibisOffice está instalado. Si usa un sitio con HTTPS y un navegador con WebGPU |
 | La pantalla del editor se queda en blanco | Si X-Frame-Options es `DENY` (póngalo en `SAMEORIGIN`). `frame-ancestors` y `script-src 'wasm-unsafe-eval'` de CSP |
-| Hay que esperar unos 10 segundos cada vez que se abre | Active la compresión y la caché en la [configuración del servidor web](#configuración-del-servidor-web) |
+| Hay que esperar unos 10 segundos cada vez que se abre | Active la compresión y la caché en la [configuración del servidor web](?id=configuración-del-servidor-web) |
 
 ## Temas relacionados
 - [Plugins oficiales](/es/plugin_official)
