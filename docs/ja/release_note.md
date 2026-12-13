@@ -24,6 +24,12 @@
     composer config audit.ignore PKSA-2q83-1815-s24b && composer remove --no-update aacotroneo/laravel-saml2 && composer remove --dev --no-update laravel/pint && composer require --no-update "exceedone/exment:^7.3.10" "onelogin/php-saml:^4.6" "robrichards/xmlseclibs:^4.0.2" && composer update && php artisan exment:update
     ~~~
 
+    7.2 用（7.2.14 へ）：
+
+    ~~~
+    composer config audit.ignore PKSA-2q83-1815-s24b && composer remove --no-update aacotroneo/laravel-saml2 && composer remove --dev --no-update laravel/pint && composer require --no-update "exceedone/exment:~7.2.14" "onelogin/php-saml:^4.6" "robrichards/xmlseclibs:^4.0.2" && composer update && php artisan exment:update
+    ~~~
+
 4. ブラウザで開いて、いつもどおり使えるか確かめる
 
 <details>
@@ -412,6 +418,12 @@
 1. バックアップを取る
 2. サーバーに入り（SSH など）、Exment のフォルダー（artisan のある所）に移る（例：`cd /var/www/exment`）
 3. 次の 1 行を貼って Enter
+
+    7.3 用（7.3.10 へ）：
+
+    ~~~
+    composer config audit.ignore PKSA-2q83-1815-s24b && composer remove --no-update aacotroneo/laravel-saml2 && composer remove --dev --no-update laravel/pint && composer require --no-update "exceedone/exment:^7.3.10" "onelogin/php-saml:^4.6" "robrichards/xmlseclibs:^4.0.2" && composer update && php artisan exment:update
+    ~~~
 
     7.2 用（7.2.14 へ）：
 
