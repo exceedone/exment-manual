@@ -97,6 +97,8 @@ Exment yêu cầu một trong các hệ quản trị cơ sở dữ liệu sau.
 - MariaDB 10.11 trở lên
 - SQL Server 13.0.0 trở lên (hiện chưa hỗ trợ sao lưu và khôi phục tự động)
 
+Với MySQL và MariaDB, cần bật `local_infile` (ON) trên máy chủ (`local_infile=1` trong `[mysqld]` của my.cnf, hoặc `SET GLOBAL local_infile=1;`). Việc khôi phục nạp dữ liệu của các bảng tùy chỉnh bằng `LOAD DATA LOCAL INFILE`; trên MySQL 8 giá trị mặc định là OFF, khi đó việc khôi phục sẽ dừng trước khi thay đổi cơ sở dữ liệu. Phía client (tùy chọn PDO `PDO::MYSQL_ATTR_LOCAL_INFILE`) do Exment tự bật. Xem thêm [MySQL](/vi/install_mysql) và [Sao lưu](/vi/backup).
+
 ### Xây dựng môi trường cơ sở dữ liệu
 - Nếu chưa thiết lập máy chủ cơ sở dữ liệu, hãy xây dựng máy chủ cơ sở dữ liệu.  
 Về cách xây dựng, vui lòng xem các liên kết dưới đây.  

@@ -123,6 +123,7 @@
         * [Nhập từ Backlog](/vi/plugin_pm_backlog)
       * [Bộ phận hỗ trợ](/vi/plugin_support_desk)
       * [Groupware](/vi/plugin_groupware)
+      * [Công cụ SNS](/vi/plugin_sns)
       * [Bán hàng](/vi/plugin_crm)
       * [Chứng từ](/vi/plugin_sales)
       * [Quản lý tài sản](/vi/plugin_assets)

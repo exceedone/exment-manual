@@ -30,14 +30,72 @@ This page is for the system administrators who install and set up Support Desk, 
 - Teams that want to see the alerts of monitoring (Zabbix, Mackerel and others) and the customers' IT assets (PCs, servers, licenses) together with the tickets.
 
 ## Flow of the work
-```
-Customer: asks by mail, request form or phone (monitoring alerts are also taken automatically)
-  → A new ticket in the boxes (kind, customer, SLA and assignee are decided automatically)
-Agent: replies / writes an internal note → waits for the customer's reply (the SLA clock stops)
-  → sets it to resolved → asks the customer for a rating → closed automatically after a while
-Customer: sees the progress at any time with the link without login or the customer portal
-Administrator: sees intake, resolution, SLA rate and work time per customer in the reports
-```
+<svg class="flow" viewBox="0 0 760 356" role="img" aria-label="The flow of work in Support Desk">
+<title>Asks by mail, therequest form or phone → Monitoring alertscome in too → Makes aticket → Sets the type, customer,SLA and assignee → Replies, writesinternal notes → Waits for thecustomer → Resolves it → Sees progress by thelink or the portal → Answers thesatisfaction → Closedautomatically later</title>
+<defs><marker id="sd0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="head" d="M0 0L10 5L0 10z"/></marker></defs>
+<rect class="box group" x="6" y="14" width="748" height="66" rx="10"/>
+<text class="left" x="18" y="47">Customer</text>
+<rect class="box main" x="160" y="22" width="280" height="50" rx="8"/>
+<text x="300" y="38" style="font-size:13px">Asks by mail, the</text>
+<text x="300" y="56" style="font-size:13px">request form or phone</text>
+<rect class="box" x="470" y="22" width="280" height="50" rx="8"/>
+<text x="610" y="38" style="font-size:13px">Monitoring alerts</text>
+<text x="610" y="56" style="font-size:13px">come in too</text>
+<path class="line" marker-end="url(#sd0)" d="M440 47H468"/>
+<rect class="box group" x="6" y="92" width="748" height="66" rx="10"/>
+<text class="left" x="18" y="116">Support Desk</text>
+<text class="left" x="18" y="134">(automatic)</text>
+<rect class="box" x="160" y="100" width="280" height="50" rx="8"/>
+<text x="300" y="116" style="font-size:13px">Makes a</text>
+<text x="300" y="134" style="font-size:13px">ticket</text>
+<rect class="box" x="470" y="100" width="280" height="50" rx="8"/>
+<text x="610" y="116" style="font-size:13px">Sets the type, customer,</text>
+<text x="610" y="134" style="font-size:13px">SLA and assignee</text>
+<path class="line" marker-end="url(#sd0)" d="M440 125H468"/>
+<rect class="box group" x="6" y="170" width="748" height="66" rx="10"/>
+<text class="left" x="18" y="203">Agent</text>
+<rect class="box" x="160" y="178" width="177" height="50" rx="8"/>
+<text x="248" y="194" style="font-size:13px">Replies, writes</text>
+<text x="248" y="212" style="font-size:13px">internal notes</text>
+<rect class="box" x="367" y="178" width="177" height="50" rx="8"/>
+<text x="455" y="194" style="font-size:13px">Waits for the</text>
+<text x="455" y="212" style="font-size:13px">customer</text>
+<path class="line" marker-end="url(#sd0)" d="M337 203H365"/>
+<rect class="box" x="573" y="178" width="177" height="50" rx="8"/>
+<text x="662" y="203">Resolves it</text>
+<path class="line" marker-end="url(#sd0)" d="M543 203H571"/>
+<rect class="box group" x="6" y="248" width="748" height="66" rx="10"/>
+<text class="left" x="18" y="281">Customer</text>
+<rect class="box" x="160" y="256" width="177" height="50" rx="8"/>
+<text x="248" y="272" style="font-size:13px">Sees progress by the</text>
+<text x="248" y="290" style="font-size:13px">link or the portal</text>
+<rect class="box" x="367" y="256" width="177" height="50" rx="8"/>
+<text x="455" y="272" style="font-size:13px">Answers the</text>
+<text x="455" y="290" style="font-size:13px">satisfaction</text>
+<path class="line" marker-end="url(#sd0)" d="M337 281H365"/>
+<rect class="box" x="573" y="256" width="177" height="50" rx="8"/>
+<text x="662" y="272" style="font-size:13px">Closed</text>
+<text x="662" y="290" style="font-size:13px">automatically later</text>
+<path class="line" marker-end="url(#sd0)" d="M543 281H571"/>
+<path class="line" marker-end="url(#sd0)" d="M610 72V86H300V98"/>
+<path class="line" marker-end="url(#sd0)" d="M610 150V164H248V176"/>
+<path class="line" marker-end="url(#sd0)" d="M662 228V242H248V254"/>
+<text class="sub" x="380" y="342">Admin: sees intake, resolution, SLA rate and work time per customer in the reports</text>
+</svg>
+
+## Find by what you want to do
+| What you want to do | Where to look |
+| --- | --- |
+| Put it in for the first time | [Install](/plugin_support_desk?id=Install) |
+| Turn mail requests into tickets | [Mail intake](/plugin_support_desk?id=Mail-intake) |
+| Reply to a ticket, write internal notes | [Boxes](/plugin_support_desk?id=Boxes), [Replies and internal notes](/plugin_support_desk?id=Replies-and-internal-notes) |
+| Set due times for the reply and the fix (SLA) | [Due times (SLA)](/plugin_support_desk?id=Due-times-(SLA)) |
+| Let customers see the progress | [The customer side](/plugin_support_desk?id=The-customer-side) |
+| Show answers on the FAQ page | [Templates and knowledge](/plugin_support_desk?id=Templates-and-knowledge) |
+| Turn monitoring alerts into tickets | [Tickets from monitoring and error logs](/plugin_support_desk?id=Tickets-from-monitoring-and-error-logs) |
+| Bring in IT assets from monitoring tools | [Importing IT assets from monitoring tools (data sync)](/plugin_support_desk?id=Importing-IT-assets-from-monitoring-tools-(data-sync)) |
+| Something does not work | [Common problems](/plugin_support_desk?id=Common-problems) |
+
 
 ## Requirements
 - Exment 7.0 or later (PHP 8.2 or later). No extra PHP extension is needed.

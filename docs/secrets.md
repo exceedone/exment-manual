@@ -157,6 +157,10 @@ The config cache made by `php artisan config:cache` never holds the secrets read
 - While `config:cache`, `optimize` or `config:show` runs, the secrets of the service are not applied.
 - With a config cache, the secrets of the service are applied in memory each time Exment starts.
 
+## APP_KEY at install (v8.0.0 or later)
+- The install (the setup page and `php artisan exment:install`) makes a new `APP_KEY` when the key in `.env` is empty or is a key shipped in an older download zip. A site already installed is not changed.
+- On a site whose `APP_KEY` is still a shipped one, system administrators see a warning on the dashboard and in the [Security check](/security_check), with the steps: take a backup (`php artisan exment:backup`), then run `php artisan exment:app-key rotate` and `php artisan exment:app-key migrate`. When `php artisan exment:app-key status` shows nothing left, run `php artisan exment:app-key forget-previous`. Everyone signs in again. See "Changing APP_KEY" below.
+
 ## Changing APP_KEY
 When the people who know `APP_KEY` change, or when your rules say to change it regularly, change it with `php artisan exment:app-key`.  
 If you change only `APP_KEY` with `php artisan key:generate`, the values encrypted with the old `APP_KEY` can no longer be read. `exment:app-key` keeps the old `APP_KEY` readable while it moves the values to the new key.

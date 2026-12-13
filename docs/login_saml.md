@@ -18,8 +18,12 @@ Before you add a provider on the login setting screen, you need to run commands 
 1. Run the following command in the root directory of Exment.
 
 ~~~
-composer require aacotroneo/laravel-saml2
+composer require -W onelogin/php-saml:^4.6 robrichards/xmlseclibs:^4.0.2 laravel/socialite:5.30.0
 ~~~
+
+> ※Give `laravel/socialite:5.30.0` with it. robrichards/xmlseclibs 4, which onelogin/php-saml 4.6 uses, works only with phpseclib 3, while laravel/socialite 5.30.1 and later work only with phpseclib 4. Without it, the command stops with "Your requirements could not be resolved" on a newly installed Exment 8.0. guzzlehttp/guzzle becomes 7.x then; Exment works with both 7.x and 8.x.
+
+> ※This command is for Exment v7.3.10 and v7.2.14 or later. Earlier versions used `aacotroneo/laravel-saml2`. Sites that use SAML on an earlier version switch to onelogin/php-saml 4.6 with the steps of [Update](/update).
 
 2. Create an application for Exment at each SAML provider.  
 ※The callback URL is as follows.  
