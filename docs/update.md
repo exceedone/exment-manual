@@ -58,7 +58,7 @@ Before you update to v7.3.10 / v7.2.14 or later, run the following once in the f
 
 ~~~
 composer remove --no-update aacotroneo/laravel-saml2
-composer require -W onelogin/php-saml:^4.6 robrichards/xmlseclibs:^4.0.2
+composer require -W onelogin/php-saml:^4.6 robrichards/xmlseclibs:^4.0.2 laravel/socialite:5.30.0
 ~~~
 
 - For upstream security advisories, Exment uses onelogin/php-saml 4.6 (with robrichards/xmlseclibs 4.0.2) for SAML. While `composer.json` asks for the old libraries, `composer update` does not install the new Exment.
