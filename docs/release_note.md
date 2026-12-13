@@ -107,22 +107,20 @@ From 7.3.10 or earlier, the usual steps are enough:
 2. Run your usual `composer update` (sites installed from the zip: replace the files), then `php artisan exment:update --force`.
 3. Check that the version is 7.3.11 (log in as a system administrator → "System Setting" in the left menu → "Current Version" under "System version information").
 
-**If the version does not change, or the SAML login says it is stopped**, run this once on the server, in the Exment folder (where artisan is):
+**If the version does not become 7.3.11**, run this one line on the server, in the Exment folder (where artisan is):
+
+~~~
+composer config audit.ignore PKSA-2q83-1815-s24b && composer remove --no-update aacotroneo/laravel-saml2 && composer remove --dev --no-update laravel/pint && composer require --no-update "exceedone/exment:^7.3.10" "onelogin/php-saml:^4.6" "robrichards/xmlseclibs:^4.0.2" && composer update -W && php artisan exment:update --force
+~~~
+
+**If, after 7.3.11, the SAML login says it is stopped (or the dashboard shows a red notice)**, run this once in the same folder:
 
 ~~~
 php artisan exment:upgrade --force
 ~~~
 
-This command comes with 7.3.11. If the site is still on 7.3.10 or earlier and the command is not there, use the one line under "Details".
-
 <details>
 <summary>Details</summary>
-
-- **The one line (when `exment:upgrade` cannot be used)**
-
-    ~~~
-    composer config audit.ignore PKSA-2q83-1815-s24b && composer remove --no-update aacotroneo/laravel-saml2 && composer remove --dev --no-update laravel/pint && composer require --no-update "exceedone/exment:^7.3.10" "onelogin/php-saml:^4.6" "robrichards/xmlseclibs:^4.0.2" && composer update -W && php artisan exment:update --force
-    ~~~
 
 - **What `php artisan exment:upgrade --force` does**: it checks the server first, keeps a copy of composer.json and composer.lock, changes in composer.json only what is needed (the same as the one line above), takes the Exment backup, runs `composer update` and `php artisan exment:update --force`. If composer fails, composer.json and composer.lock are put back. `--dry-run` shows what it would do and changes nothing.
 - **Why the SAML login may be stopped**: a site whose composer.json still has the old SAML packages (`aacotroneo/laravel-saml2`, `onelogin/php-saml` 3.x) now moves up to 7.3.11 with `composer update`. While the old SAML packages remain, the SAML login is stopped, and the login screen and the dashboard tell the administrators to run `php artisan exment:upgrade --force`. **Password login still works.** Sites without SAML login see nothing.
