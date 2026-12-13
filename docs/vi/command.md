@@ -78,7 +78,7 @@ php artisan exment:export (tên bảng)
 
 ### Xuất dữ liệu (chế độ chunk)
 Chạy việc xuất dữ liệu (chế độ chunk, xuất chia nhỏ) bằng lệnh.  
-Chi tiết vui lòng xem [tại đây](/vi/data_cmd_import_export?id=export_chunk).
+Chi tiết vui lòng xem [tại đây](/vi/data_cmd_import_export#export_chunk).
 
 ```
 php artisan exment:chunkexport (tên bảng)
@@ -96,7 +96,7 @@ php artisan exment:import {tên thư mục}
 
 ### Nhập dữ liệu - nhập tệp đính kèm của cột hình ảnh và cột tệp
 Có thể lưu hàng loạt tệp đính kèm vào các cột có loại cột tùy chỉnh "Hình ảnh", "Tệp" của Exment.  
-Chi tiết vui lòng xem [tại đây](/vi/data_cmd_import_export?id=import_file).
+Chi tiết vui lòng xem [tại đây](/vi/data_cmd_import_export#import_file).
 
 ```
 php artisan exment:file-import {tên thư mục}
@@ -105,7 +105,7 @@ php artisan exment:file-import {tên thư mục}
 
 ### Nhập dữ liệu - danh sách tài liệu (tệp đính kèm)
 Có thể lưu hàng loạt tệp vào phần tài liệu (tệp đính kèm) của dữ liệu tùy chỉnh được chỉ định.  
-Chi tiết vui lòng xem [tại đây](/vi/data_cmd_import_export?id=import_document).
+Chi tiết vui lòng xem [tại đây](/vi/data_cmd_import_export#import_document).
 
 ```
 php artisan exment:document-import {tên thư mục}
@@ -167,7 +167,7 @@ php artisan exment:log-clear --keep-days=180 --force
 
 ### Sao lưu
 Chạy việc sao lưu của Exment. Chức năng này tương đương với chức năng sao lưu chạy từ màn hình.  
-Chi tiết vui lòng xem [tại đây](/vi/backup?id=backup_command).  
+Chi tiết vui lòng xem [tại đây](/vi/backup#backup_command).  
 
 ```
 php artisan exment:backup
@@ -175,7 +175,7 @@ php artisan exment:backup
 
 ### Khôi phục
 Chạy việc khôi phục của Exment. Chức năng này tương đương với chức năng khôi phục chạy từ màn hình.  
-Chi tiết vui lòng xem [tại đây](/vi/backup?id=restore_command).  
+Chi tiết vui lòng xem [tại đây](/vi/backup#restore_command).  
 
 ```
 php artisan exment:restore (tên tệp zip)

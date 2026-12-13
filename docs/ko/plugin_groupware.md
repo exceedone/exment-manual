@@ -8,7 +8,7 @@
 - **캘린더 연동**: 내 캘린더를 ICS로 내보내기. 다른 캘린더(ICS의 URL·Google 캘린더·Microsoft 365의 일정표)를 가져오기
 
 - 소스 코드·설명: [exceedone/exment-plugins(groupware)](https://github.com/exceedone/exment-plugins/tree/main/groupware)
-- 라이선스: GPL-3.0(Exment와 같음). ibisOffice는 AGPL-3.0-only입니다([ibisOffice의 라이선스](#ibisoffice의-라이선스)).
+- 라이선스: GPL-3.0(Exment와 같음). ibisOffice는 AGPL-3.0-only입니다([ibisOffice의 라이선스](?id=ibisoffice의-라이선스)).
 - 플러그인 목록에 표시되는 이름: Exment Plugin Groupware. 내부 이름은 `ExmentGroupware`, URL은 `/plugins/exment_groupware` 입니다.
 
 <!-- 화면 사진: 웹 메일(img/plugin_groupware/gw_mail.png)과, Office로 연 파일(img/plugin_groupware/gw_office.png). 나중에 추가 -->
@@ -186,7 +186,7 @@ ibisOffice는 주식회사 ibis의 소프트웨어이며, AGPL-3.0-only와 상�
 | 사내 메일 서버에 연결할 수 없음 | 설정의 "내부 네트워크의 메일 서버 허용"을 켰는지 |
 | "Office에서 열기"가 표시되지 않음·열리지 않음 | 파일 공유가 "사용"으로 되어 있는지. ibisOffice를 설치했는지. HTTPS 사이트에서 WebGPU를 지원하는 브라우저를 쓰고 있는지 |
 | 편집기 화면이 빈 채로 있음 | X-Frame-Options가 `DENY` 로 되어 있지 않은지(`SAMEORIGIN` 으로 함). CSP의 `frame-ancestors` 와 `script-src 'wasm-unsafe-eval'` |
-| 열 때마다 10초쯤 기다림 | [웹 서버의 설정](#웹-서버의-설정)에서 압축과 캐시를 켭니다 |
+| 열 때마다 10초쯤 기다림 | [웹 서버의 설정](?id=웹-서버의-설정)에서 압축과 캐시를 켭니다 |
 
 ## 관련 항목
 - [공식 플러그인](/ko/plugin_official)

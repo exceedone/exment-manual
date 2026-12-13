@@ -120,7 +120,7 @@ class Plugin extends PluginApiBase
 }
 ~~~
 
-- (1) namespaceは、**App\Plugins\\(プラグイン名のパスカルケース)** としてください。[詳細はこちら](/ja/plugin_quickstart#プラグイン名のnamespace)
+- (1) namespaceは、**App\Plugins\\(プラグイン名のパスカルケース)** としてください。[詳細はこちら](/ja/plugin_quickstart?id=プラグイン名のnamespace)
 
 また、クラス名は「Plugin」とし、PluginApiBaseを継承してください。
 

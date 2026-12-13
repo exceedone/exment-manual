@@ -7,8 +7,8 @@ Có 2 cách cài.
 
 | Cách cài | Phù hợp khi |
 |---|---|
-| [Cách cài đơn giản](#cách-cài-đơn-giản) | Exment v7.2.2 trở lên. Muốn cài chỉ bằng một lần chạy script |
-| [Khi cài bằng tay](#khi-cài-bằng-tay) | Muốn thiết lập mà không dùng script. Muốn kiểm tra nội dung thiết lập |
+| [Cách cài đơn giản](?id=cách-cài-đơn-giản) | Exment v7.2.2 trở lên. Muốn cài chỉ bằng một lần chạy script |
+| [Khi cài bằng tay](?id=khi-cài-bằng-tay) | Muốn thiết lập mà không dùng script. Muốn kiểm tra nội dung thiết lập |
 
 Có thể dùng các chức năng sau.
 
@@ -51,7 +51,7 @@ Có thể dùng các chức năng sau.
 
 
 ## Cách cài đơn giản
-Từ Exment v7.2.2 trở lên, chỉ cần chạy script 1 lần là làm được gộp các bước 1–4 của phần [Khi cài bằng tay](#khi-cài-bằng-tay) ở dưới. Script có thể chạy bao nhiêu lần cũng không sao (master key và thiết lập đã có sẽ được dùng nguyên như cũ).
+Từ Exment v7.2.2 trở lên, chỉ cần chạy script 1 lần là làm được gộp các bước 1–4 của phần [Khi cài bằng tay](?id=khi-cài-bằng-tay) ở dưới. Script có thể chạy bao nhiêu lần cũng không sao (master key và thiết lập đã có sẽ được dùng nguyên như cũ).
 
 Hãy xem phần phù hợp với môi trường của bạn.
 
@@ -60,7 +60,7 @@ Hãy xem phần phù hợp với môi trường của bạn.
 |Máy chủ Linux (kể cả EC2 của AWS, v.v.)|"Với Linux" ở dưới|
 |Máy chủ Windows|"Với Windows" ở dưới|
 |docker-exment|"Với Docker" ở dưới|
-|Meilisearch đã chạy sẵn (ví dụ đã chuẩn bị trên máy chủ khác)|[Khi chỉ thiết lập Exment](#khi-chỉ-thiết-lập-exment)|
+|Meilisearch đã chạy sẵn (ví dụ đã chuẩn bị trên máy chủ khác)|[Khi chỉ thiết lập Exment](?id=khi-chỉ-thiết-lập-exment)|
 |AWS, Azure, máy chủ thuê|"Với AWS và máy chủ thuê" ở dưới|
 
 ### Với Linux
@@ -74,7 +74,7 @@ sudo sh vendor/exceedone/exment/resources/meilisearch/install-meilisearch.sh
 Script làm các việc sau.
 
 1. Cài Meilisearch ("/usr/local/bin/meilisearch"), tạo người dùng để chạy, tạo "/etc/meilisearch.conf" có ghi master key mới (chỉ root đọc được), đăng ký dịch vụ "meilisearch" (chỉ lắng nghe ở 127.0.0.1:7700)
-1. Thiết lập Exment ("php artisan exment:meili-setup". Nội dung vui lòng xem [Khi chỉ thiết lập Exment](#khi-chỉ-thiết-lập-exment))
+1. Thiết lập Exment ("php artisan exment:meili-setup". Nội dung vui lòng xem [Khi chỉ thiết lập Exment](?id=khi-chỉ-thiết-lập-exment))
 1. Đăng ký dịch vụ queue worker "exment-meili-worker"
 1. Thêm scheduler (php artisan schedule:run) vào crontab của người dùng máy chủ Web
 
@@ -130,7 +130,7 @@ docker compose -f docker-compose.yml -f docker-compose.mysql.yml -f docker-compo
 - Ngay sau khi khởi động, MySQL có thể chưa sẵn sàng ("Connection refused"). Exment v7.3.4 trở đi chờ tối đa 60 giây (`--wait-db`); với phiên bản cũ hơn, hãy chờ khoảng 30 giây trước.
 
 ### Khi chỉ thiết lập Exment
-Khi Meilisearch đã chạy sẵn (ví dụ đã chuẩn bị trên máy chủ khác), hãy chạy lệnh sau trong thư mục của Exment. Lệnh này làm gộp phần "[2. Thiết lập Exment](#_2-thiết-lập-exment)" của cách cài bằng tay.
+Khi Meilisearch đã chạy sẵn (ví dụ đã chuẩn bị trên máy chủ khác), hãy chạy lệnh sau trong thư mục của Exment. Lệnh này làm gộp phần "[2. Thiết lập Exment](?id=_2-thiết-lập-exment)" của cách cài bằng tay.
 
 ```
 php artisan exment:meili-setup --host=http://127.0.0.1:7700 --key-file=/etc/meilisearch.conf
@@ -156,7 +156,7 @@ Lệnh này chạy theo thứ tự sau. Nếu giữa chừng có lỗi, lệnh s
 |--skip-index|Chỉ lưu thiết lập, không tạo chỉ mục. Tìm kiếm toàn cục vẫn là NO.|
 
 > Master key được tìm theo thứ tự: "--key-file", biến môi trường "MEILI_MASTER_KEY", "--key", giá trị thiết lập đã lưu. Nếu không có ở đâu thì lệnh sẽ yêu cầu nhập.
-> Lệnh này không đăng ký queue worker và scheduler. Hãy làm phần "[3. Đăng ký queue worker](#_3-Đăng-ký-queue-worker)" và "[4. Thiết lập scheduler](#_4-thiết-lập-scheduler)" của cách cài bằng tay.
+> Lệnh này không đăng ký queue worker và scheduler. Hãy làm phần "[3. Đăng ký queue worker](?id=_3-Đăng-ký-queue-worker)" và "[4. Thiết lập scheduler](?id=_4-thiết-lập-scheduler)" của cách cài bằng tay.
 
 ### Với AWS và máy chủ thuê
 - **AWS (EC2), máy ảo của Azure, v.v.**: giống như máy chủ Linux và Windows, có thể dùng script ở trên. Đừng công khai cổng 7700 ra bên ngoài bằng security group, v.v.
@@ -333,7 +333,7 @@ Add-MpPreference -ExclusionPath "C:\meilisearch\data.ms"
 
 ## 2. Thiết lập Exment
 Khi máy chủ Meilisearch đã sẵn sàng, hãy thiết lập phía Exment.  
-※Bước này cũng có thể làm gộp bằng "php artisan exment:meili-setup". Chi tiết vui lòng xem [Khi chỉ thiết lập Exment](#khi-chỉ-thiết-lập-exment).  
+※Bước này cũng có thể làm gộp bằng "php artisan exment:meili-setup". Chi tiết vui lòng xem [Khi chỉ thiết lập Exment](?id=khi-chỉ-thiết-lập-exment).  
 Các bước dưới đây giống nhau cho Linux và Windows.
 
 ### Cài đặt thư viện
@@ -401,10 +401,10 @@ php artisan config:clear
 |Cột dùng cho bộ lọc tìm kiếm|Để nguyên "Tự động + Tùy chỉnh".|
 
 > Giá trị lưu ở màn hình này được giữ trong cơ sở dữ liệu và được ưu tiên hơn giá trị thiết lập trong ".env". Khóa API chính được mã hóa khi lưu.  
-> Các mục này cũng có thể được thiết lập bằng ".env" thay cho màn hình. Chi tiết vui lòng xem [Thiết lập các mục của màn hình bằng .env](#thiết-lập-các-mục-của-màn-hình-bằng-env).
+> Các mục này cũng có thể được thiết lập bằng ".env" thay cho màn hình. Chi tiết vui lòng xem [Thiết lập các mục của màn hình bằng .env](?id=thiết-lập-các-mục-của-màn-hình-bằng-env).
 
 > Một chỉ mục chỉ dùng được cho một Exment. Exment dùng chỉ mục đầu tiên sẽ được ghi là chủ sở hữu trong chỉ mục có tên "(tên chỉ mục)__owner". (Giá trị được ghi là giá trị nhận dạng tạo từ "APP_KEY" trong ".env")  
-> Nếu nhiều Exment dùng chung một máy chủ Meilisearch, hãy đặt "Tên chỉ mục" khác nhau cho từng Exment. Không thể dùng chỉ mục mà Exment khác đã được ghi là chủ sở hữu. Chi tiết vui lòng xem [Khi không hoạt động tốt](#khi-không-hoạt-động-tốt).
+> Nếu nhiều Exment dùng chung một máy chủ Meilisearch, hãy đặt "Tên chỉ mục" khác nhau cho từng Exment. Không thể dùng chỉ mục mà Exment khác đã được ghi là chủ sở hữu. Chi tiết vui lòng xem [Khi không hoạt động tốt](?id=khi-không-hoạt-động-tốt).
 
 ### Tạo chỉ mục
 - Chạy lệnh sau để tạo chỉ mục từ nội dung của cơ sở dữ liệu.  

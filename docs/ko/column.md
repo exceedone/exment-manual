@@ -134,7 +134,7 @@ id,suuid,parent_id,parent_type,created_at,updated_at,deleted_at,created_user,upd
 
 - ##### 자유어 검색 대상
 검색 인덱스가 YES인 경우에 표시됩니다.  
-아래의 "[자유어 검색 대상](/ko/column?id=フリーワード検索対象詳細)"을 참조하십시오.  
+아래의 "[자유어 검색 대상](/ko/column#フリーワード検索対象詳細)"을 참조하십시오.  
 
 - ##### 고유
 YES로 하면 데이터를 등록할 때 다른 데이터와 같은 값을 등록할 수 없게 됩니다. 여러 열의 조합으로 중복을 막고 싶을 때는 [사용자 정의 테이블 설정](/ko/table)의 "복합 고유 키 설정"을 참조하십시오.  
@@ -210,7 +210,7 @@ YES로 하면 열 설정에 등록하지 않은 선택지도 자유롭게 입력
 
 <video muted playsinline controls preload="metadata" width="1150" height="200" aria-label="사용자 정의 열 화면" style="max-width:100%;height:auto"><source src="/media/column/free_input_en.mp4" type="video/mp4"><track kind="captions" srclang="en" label="English" src="/docs/media/column/free_input_en.vtt" default></video>
 
->[라디오 버튼·체크박스 형식으로 표시](/ko/column?id=radio_buttom)를 YES로 한 경우에는 이 설정은 할 수 없습니다.
+>[라디오 버튼·체크박스 형식으로 표시](/ko/column#radio_buttom)를 YES로 한 경우에는 이 설정은 할 수 없습니다.
 
 - ##### 초기값 종류(날짜, 시각, 날짜 및 시각, 사용자)
 데이터를 새로 등록할 때의 초기값의 종류를 정할 수 있습니다.  

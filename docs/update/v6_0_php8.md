@@ -279,7 +279,7 @@ php artisan view:clear
 
 ### What to do if you have changed the file save destination
 If you have changed [the file save location](/additional_file_saveplace), additional work may be required.   
-[Click here](#what-to-do-if-you-have-changed-the-file-save-location---details) Please check the detailed procedure.
+[Click here](?id=what-to-do-if-you-have-changed-the-file-save-location---details) Please check the detailed procedure.
 
 ## Update completed
 The update is now complete.   
