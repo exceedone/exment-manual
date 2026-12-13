@@ -124,7 +124,27 @@ No matter how you installed Exment, if the version is still 7.3.9 or earlier (7.
 <details>
 <summary>Details</summary>
 
-- Sites made from exment-boilerplate on GitHub (the usual installation) list the old SAML library (aacotroneo/laravel-saml2), so composer update alone does not bring the new version. The line swaps it for the new library.
+- **Why does the usual update not bring 7.3.10?**
+
+  Exment runs on many "parts" (libraries) put together.
+
+  - **composer.json** … the **order sheet** of your site: it says which parts to use, and which range of versions of each.
+  - **composer update** … reads the order sheet and installs **the newest combination that satisfies every condition at the same time**. It does not rewrite the order sheet itself.
+
+  In 7.3.10, the parts for the SAML login were replaced with new ones, for security.  
+  But the order sheet of a site made earlier still says "use the old SAML parts".
+
+  - Order sheet: "use the old SAML parts"
+  - Exment 7.3.10: "needs the new SAML parts"
+
+  Both cannot be true at once, so composer **picks 7.3.9, which satisfies both, and finishes without any error**.  
+  However many times you run composer update, the order sheet is the same, so the result is the same.
+
+  The one line above removes the old parts from the order sheet, writes in the new ones, and then updates.  
+  After you run it once, the order sheet is new, and from then on the usual composer update brings new versions.
+
+  > In the next version, 7.3.11, we plan to change Exment so that it can move up even when the order sheet is old.
+
 - If your SAML IdP encrypts assertions with RSA-1.5, switch the IdP to RSA-OAEP first.
 - `composer config audit.ignore PKSA-2q83-1815-s24b` keeps composer update from stopping on Composer 2.9 or later because of an advisory of the PDF library (Exment does not use the affected feature).
 - The development tool laravel/pint is removed because, on PHP 8.2 (including sites made from the exment.net zip), it stops composer update on Composer 2.9 or later.
@@ -525,7 +545,27 @@ No matter how you installed Exment, if the version is still 7.3.9 or earlier (7.
 <details>
 <summary>Details</summary>
 
-- Sites made from exment-boilerplate on GitHub (the usual installation) list the old SAML library (aacotroneo/laravel-saml2), so composer update alone does not bring the new version. The line swaps it for the new library.
+- **Why does the usual update not bring 7.3.10?**
+
+  Exment runs on many "parts" (libraries) put together.
+
+  - **composer.json** … the **order sheet** of your site: it says which parts to use, and which range of versions of each.
+  - **composer update** … reads the order sheet and installs **the newest combination that satisfies every condition at the same time**. It does not rewrite the order sheet itself.
+
+  In 7.3.10, the parts for the SAML login were replaced with new ones, for security.  
+  But the order sheet of a site made earlier still says "use the old SAML parts".
+
+  - Order sheet: "use the old SAML parts"
+  - Exment 7.3.10: "needs the new SAML parts"
+
+  Both cannot be true at once, so composer **picks 7.3.9, which satisfies both, and finishes without any error**.  
+  However many times you run composer update, the order sheet is the same, so the result is the same.
+
+  The one line above removes the old parts from the order sheet, writes in the new ones, and then updates.  
+  After you run it once, the order sheet is new, and from then on the usual composer update brings new versions.
+
+  > In the next version, 7.3.11, we plan to change Exment so that it can move up even when the order sheet is old.
+
 - If your SAML IdP encrypts assertions with RSA-1.5, switch the IdP to RSA-OAEP first.
 - `composer config audit.ignore PKSA-2q83-1815-s24b` keeps composer update from stopping on Composer 2.9 or later because of an advisory of the PDF library (Exment does not use the affected feature).
 - The development tool laravel/pint is removed because, on PHP 8.2 (including sites made from the exment.net zip), it stops composer update on Composer 2.9 or later.
