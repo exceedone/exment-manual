@@ -99,6 +99,8 @@
 - To use an AI worker "On the server", install the package with `composer require anthropic-ai/sdk` and make `retry_after` of the queue longer than an AI work ("On the server" in [BYO AI: AI agents](/byo_ai)).
 
 ## v7.3.11 (2026/12/14)
+> <span class="red bold">If you run the update files (ExmentUpdateLinux.sh and so on) automatically (with cron or Task Scheduler)</span>: files downloaded before December 14, 2026 may stop just before the last step, the database update. Overwrite the file with the new one and run it once yourself (or run `php artisan exment:update --force` once). See [If you update automatically](/update_auto_force).
+
 <span class="red bold">How to update</span>
 
 From 7.3.10 or earlier, the usual steps are enough. **For most sites, steps 1 to 3 below are all you need.** The command to run is `php artisan exment:update --force`. Use `exment:upgrade` only if the dashboard shows a red notice after step 3.
@@ -572,6 +574,8 @@ No matter how you installed Exment, if the version is still 7.3.9 or earlier (7.
     - Names and other values in the messages of plugins and errors are shown as text ([#2332](https://github.com/exceedone/exment/pull/2332), [#2337](https://github.com/exceedone/exment/pull/2337))
 
 ## v7.2.15 (2026/12/14)
+> <span class="red bold">If you run the update files (ExmentUpdateLinux.sh and so on) automatically (with cron or Task Scheduler)</span>: files downloaded before December 14, 2026 may stop just before the last step, the database update. Overwrite the file with the new one and run it once yourself (or run `php artisan exment:update --force` once). See [If you update automatically](/update_auto_force).
+
 <span class="red bold">How to update</span>
 
 From 7.2.14 or earlier (the site stays on 7.2; it does not move to 7.3). **For most sites, steps 1 to 4 below are all you need.** The command to run is `php artisan exment:update --force`. Use `exment:upgrade` only if the dashboard shows a red notice after step 4.
