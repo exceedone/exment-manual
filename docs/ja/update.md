@@ -57,7 +57,7 @@ v7.3.10・v7.2.14 以降に上げる前に、Exment のフォルダーで次の�
 
 ~~~
 composer remove --no-update aacotroneo/laravel-saml2
-composer require -W onelogin/php-saml:^4.6 robrichards/xmlseclibs:^4.0.2
+composer require -W onelogin/php-saml:^4.6 robrichards/xmlseclibs:^4.0.2 laravel/socialite:5.30.0
 ~~~
 
 - 上流のセキュリティ情報に合わせて、Exment は SAML に onelogin/php-saml 4.6（robrichards/xmlseclibs 4.0.2）を使います。`composer.json` が古いライブラリーを求めているあいだは、`composer update` で新しい Exment が入りません。

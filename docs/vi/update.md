@@ -57,7 +57,7 @@ Trước khi cập nhật lên v7.3.10 / v7.2.14 trở lên, hãy chạy một l
 
 ~~~
 composer remove --no-update aacotroneo/laravel-saml2
-composer require -W onelogin/php-saml:^4.6 robrichards/xmlseclibs:^4.0.2
+composer require -W onelogin/php-saml:^4.6 robrichards/xmlseclibs:^4.0.2 laravel/socialite:5.30.0
 ~~~
 
 - Theo các thông báo bảo mật của dự án gốc, Exment dùng onelogin/php-saml 4.6 (với robrichards/xmlseclibs 4.0.2) cho SAML. Khi `composer.json` còn yêu cầu thư viện cũ, `composer update` không cài Exment mới.
