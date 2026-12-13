@@ -9,7 +9,7 @@
 - <span class="red bold">MCP の答えの電話番号・メールアドレスなどが「＊＊＊」になります。</span>伏せ字は初期値で「使う」です（更新したサイトも同じです）。AI に読ませたい形は、「BYO AI：伏せ字」の画面でオフにしてください。
 - 「サーバーで自動」の AI 作業者を使うときは、`composer require anthropic-ai/sdk` でパッケージを入れ、キューの `retry_after` を AI の作業の時間より長くしてください（[BYO AI：AI エージェント](/ja/byo_ai)の「サーバーで自動」）。
 
-## v7.3.12 (2026/12/XX)
+## v7.3.12 (2026/12/14)
 > <span class="red bold">アップデート用のファイル（ExmentUpdateLinux.sh など）を自動で（cron・タスク スケジューラで）動かしている方へ</span>：exment.net の今のファイル（ExmentUpdateLinux.sh・ExmentUpdateLinuxSakura.sh・ExmentUpdateLinuxXserver.sh・ExmentUpdateWindows.bat。2 行目が v1.4.0 以上）に置きかえてください。2026 年 12 月 14 日より前にダウンロードしたファイルでは、データベースの更新の手前で止まることがあります。詳しくは[自動で更新している方へ](/ja/update_auto_force)をご覧ください。
 
 この版は、取り下げた 7.3.11 に代わる版です。7.3.11 を入れた方も、いつもどおり（下の手順で）更新してください。
@@ -472,7 +472,7 @@ composer config audit.ignore PKSA-2q83-1815-s24b && composer remove --no-update 
     - セキュリティの強化
     - プラグインのメッセージや、エラーのメッセージに入る名前などを、文字として出すようにしました（[#2332](https://github.com/exceedone/exment/pull/2332)・[#2337](https://github.com/exceedone/exment/pull/2337)）
 
-## v7.2.16 (2026/12/XX)
+## v7.2.16 (2026/12/14)
 > <span class="red bold">アップデート用のファイル（ExmentUpdateLinux.sh など）を自動で（cron・タスク スケジューラで）動かしている方へ</span>：exment.net の今のファイル（ExmentUpdateLinux.sh・ExmentUpdateLinuxSakura.sh・ExmentUpdateLinuxXserver.sh・ExmentUpdateWindows.bat。2 行目が v1.4.0 以上）に置きかえてください。2026 年 12 月 14 日より前にダウンロードしたファイルでは、データベースの更新の手前で止まることがあります。詳しくは[自動で更新している方へ](/ja/update_auto_force)をご覧ください。
 
 この版は、取り下げた 7.2.15 に代わる版です。7.2.15 を入れた方も、いつもどおり（下の手順で）更新してください。

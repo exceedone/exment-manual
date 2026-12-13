@@ -9,7 +9,7 @@
 - <span class="red bold">Phone numbers, mail addresses and the like in the MCP answers become "＊＊＊".</span> Masking is on by default, also on a site that was updated. Turn off the patterns the AI should read on the page "BYO AI: masking".
 - To use an AI worker "On the server", install the package with `composer require anthropic-ai/sdk` and make `retry_after` of the queue longer than an AI work ("On the server" in [BYO AI: AI agents](/byo_ai)).
 
-## v7.3.12 (2026/12/XX)
+## v7.3.12 (2026/12/14)
 > <span class="red bold">If you run the update files (ExmentUpdateLinux.sh and so on) automatically (with cron or Task Scheduler)</span>: replace them with the current files from exment.net (ExmentUpdateLinux.sh, ExmentUpdateLinuxSakura.sh, ExmentUpdateLinuxXserver.sh, ExmentUpdateWindows.bat; line 2 says v1.4.0 or later). Files downloaded before December 14, 2026 may stop just before the database update. See [If you update automatically](/update_auto_force).
 
 This version replaces 7.3.11, which was withdrawn. If you installed 7.3.11, just update as usual (the steps below).
@@ -472,7 +472,7 @@ No matter how you installed Exment, if the version is still 7.3.9 or earlier (7.
     - Security hardening
     - Names and other values in the messages of plugins and errors are shown as text ([#2332](https://github.com/exceedone/exment/pull/2332), [#2337](https://github.com/exceedone/exment/pull/2337))
 
-## v7.2.16 (2026/12/XX)
+## v7.2.16 (2026/12/14)
 > <span class="red bold">If you run the update files (ExmentUpdateLinux.sh and so on) automatically (with cron or Task Scheduler)</span>: replace them with the current files from exment.net (ExmentUpdateLinux.sh, ExmentUpdateLinuxSakura.sh, ExmentUpdateLinuxXserver.sh, ExmentUpdateWindows.bat; line 2 says v1.4.0 or later). Files downloaded before December 14, 2026 may stop just before the database update. See [If you update automatically](/update_auto_force).
 
 This version replaces 7.2.15, which was withdrawn. If you installed 7.2.15, just update as usual (the steps below).
