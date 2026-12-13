@@ -95,6 +95,15 @@ After doing one of the above, click "Submit". The selected template, or the uplo
 The information of the tables, forms, views, dashboards and so on defined in the template is installed in the system.
 
 
+### Plugins in templates (v8.0.0 or later)
+When "Plugins in templates" (`template_plugins`) is turned on in [Feature Management](/feature) (off at first):
+
+- **Export**: choose the plugins the tables use (event plugins and so on). They are put in the zip.
+- **Import**: the plugins in the zip are listed. They are installed only when a system administrator checks "Install the plugins too" and confirms the list (signed official plugins too). With the command: `php artisan exment:template-import (zip file) --with-plugins`.
+- A plugin is a program that runs on the site. Install plugins that are not signed only from a template you trust.
+- Nothing is installed where plugin uploads are off (`EXMENT_PLUGIN_UPLOAD_ENABLED=false`). The import says which plugins were left out.
+- A plugin whose version on the site is the same or newer is not installed again.
+
 ### Bundled template: Request pack
 (From v7.2.1) A template that adds approval requests (ringi), expense claims, business trip requests, payment requests and leave requests, together with an approval workflow. Select "Request pack" in "Install Template" and import it.
 
