@@ -12,7 +12,7 @@
 ## v7.3.11 (2026/12/14)
 <span class="red bold">アップデートの手順</span>
 
-7.3.10 以前からは、いつもの手順で上がります。
+7.3.10 以前からは、いつもの手順で上がります。**ふつうは下の 1〜3 だけで終わりです。**使うコマンドは `php artisan exment:update --force` です。`exment:upgrade` は、3 のあとダッシュボードに赤いお知らせが出たときだけ使います。
 
 1. バックアップを取る
 2. いつもの `composer update`（zip で入れたサイトは差しかえ）のあと、`php artisan exment:update --force`
@@ -46,7 +46,7 @@ php artisan exment:upgrade --force
 - データベースの更新はありません。
 1. アップデート
     - composer.json に古い SAML の部品が残っていても、`composer update` で新しい版に上がるようにしました。残っているあいだは SAML ログインを止め、管理者に実行するコマンドをお知らせします。パスワードでのログインは使えます（[#3010](https://github.com/exceedone/exment/pull/3010)）
-    - 新しいコマンド `php artisan exment:upgrade --force`：そのサイトの系列のいちばん新しい版に、1 回で上げます（[#3007](https://github.com/exceedone/exment/pull/3007)）
+    - 新しいコマンド `php artisan exment:upgrade --force`：SAML ログインを使っているサイトで、ダッシュボードに赤いお知らせが出たときだけ、一度実行します。古い SAML の部品が新しいものに入れかわります（[#3007](https://github.com/exceedone/exment/pull/3007)）
     - ダッシュボードとセキュリティチェック：composer.json で Exment の版が 1 つに固定されているときは、ダッシュボードに黄色のお知らせを出します。`laravel/pint` と `audit.ignore` の設定は、セキュリティチェックで注意として出します（[#3004](https://github.com/exceedone/exment/pull/3004)）
     - SAML：SAML のライブラリを入れるコマンドの案内で、`laravel/socialite` を 5.30.0 にそろえます（[#2981](https://github.com/exceedone/exment/pull/2981)）
 1. セキュリティチェック
@@ -485,7 +485,7 @@ php artisan exment:upgrade --force
 ## v7.2.15 (2026/12/14)
 <span class="red bold">アップデートの手順</span>
 
-7.2.14 以前からは、次の手順で上がります（7.2 のままです。7.3 にはなりません）。
+7.2.14 以前からは、次の手順で上がります（7.2 のままです。7.3 にはなりません）。**ふつうは下の 1〜4 だけで終わりです。**使うコマンドは `php artisan exment:update --force` です。`exment:upgrade` は、4 のあとダッシュボードに赤いお知らせが出たときだけ使います。
 
 1. バックアップを取る
 2. zip で入れたサイトは、先に 7.2.15 の zip で差しかえる。composer で入れたサイトは、いつもの `composer update`
@@ -520,7 +520,7 @@ php artisan exment:upgrade --force
 - データベースの更新はありません。
 1. アップデート
     - composer.json に古い SAML の部品が残っていても、`composer update` で 7.2.15 に上がるようにしました。残っているあいだは SAML ログインを止め、管理者に実行するコマンドをお知らせします。パスワードでのログインは使えます（[#3014](https://github.com/exceedone/exment/pull/3014)）
-    - 新しいコマンド `php artisan exment:upgrade --force`：7.2 のいちばん新しい版に、1 回で上げます（[#3014](https://github.com/exceedone/exment/pull/3014)）
+    - 新しいコマンド `php artisan exment:upgrade --force`：SAML ログインを使っているサイトで、ダッシュボードに赤いお知らせが出たときだけ、一度実行します。古い SAML の部品が新しいものに入れかわります（7.2 のままです）（[#3014](https://github.com/exceedone/exment/pull/3014)）
     - ダッシュボードとセキュリティチェック：composer.json で Exment の版が 1 つに固定されているときは、ダッシュボードに黄色のお知らせを出します。`laravel/pint` と `audit.ignore` の設定は、セキュリティチェックで注意として出します（[#3014](https://github.com/exceedone/exment/pull/3014)）
     - SAML：SAML のライブラリを入れるコマンドの案内で、`laravel/socialite` を 5.30.0 にそろえます（[#3014](https://github.com/exceedone/exment/pull/3014)）
 1. 不具合の修正
