@@ -1,7 +1,7 @@
 # Update
 How to bring Exment to a newer version. This page is for the infrastructure staff who work on the server.  
 See the [release notes](/release_note) for what changed in each version.  
-The one command to remember is `php artisan exment:update`. For what to run on each version and how `exment:upgrade` differs, see [Updating Exment (update and upgrade)](/update_vs_upgrade).
+The one command to remember is `php artisan exment:update`. For what to run on each version, see [Updating Exment (update and upgrade)](/update_vs_upgrade).
 
 ## The steps
 1. **Check your current version**
@@ -98,7 +98,7 @@ No matter how you installed Exment, if the version is still 7.3.9 or earlier (7.
   The one line above removes the old parts from the order sheet, writes in the new ones, and then updates.  
   After you run it once, the order sheet is new, and from then on the usual composer update brings new versions.
 
-  > In the next version, 7.3.11, we plan to change Exment so that it can move up even when the order sheet is old.
+  > In the next version, 7.3.12, we plan to change Exment so that it can move up even when the order sheet is old.
 
 - If your SAML IdP encrypts assertions with RSA-1.5, switch the IdP to RSA-OAEP first.
 - `composer config audit.ignore PKSA-2q83-1815-s24b` keeps composer update from stopping on Composer 2.9 or later because of an advisory of the PDF library (Exment does not use the affected feature).
@@ -176,7 +176,7 @@ php artisan exment:update
 ~~~
 
 - Right after a release, the newest version may not be found yet. Wait 10 to 20 minutes and run the commands again.
-- Whether your version needs `--force`, and when to use `exment:upgrade`: see the quick answer in [Updating Exment (update and upgrade)](/update_vs_upgrade).
+- Whether your version needs `--force`: see the quick answer in [Updating Exment (update and upgrade)](/update_vs_upgrade).
 - On a production site (`APP_ENV=production`), a question asks you to confirm before the database is changed. Where there is no terminal (scripts, cron, CI), use `php artisan exment:update --force`.
 
 **On a rental server (Xserver, etc.)**
