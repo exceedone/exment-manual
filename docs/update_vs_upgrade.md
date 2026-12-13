@@ -12,10 +12,10 @@ Run it after your usual `composer update` (sites installed from the zip: after r
 
 | Your version | What to run |
 |---|---|
-| **7.3.12, 7.2.16, 8.0 or later** | Your usual `composer update`, then `php artisan exment:update`. If old parts remain, this command fixes them itself |
-| **Only 7.3.11 and 7.2.15** | Your usual `composer update`, then `php artisan exment:update --force`. Only if the dashboard shows a **red notice**: `php artisan exment:upgrade --force`, once |
-| **7.3.10, 7.2.14 or earlier** | Once, the first time: "[the one line](/update_vs_upgrade?id=The-one-line)" below. After that, as in the row of the version you reached |
+| **7.3.12, 7.2.16, 8.0 or later** (from the next versions) | Your usual `composer update`, then `php artisan exment:update`. If old parts remain, this command fixes them itself |
+| **7.3.10, 7.2.14 or earlier** | Once, the first time: "[the one line](/update_vs_upgrade?id=The-one-line)" below. After that, your usual `composer update`, then `php artisan exment:update --force` |
 
+- If you installed 7.3.11 or 7.2.15: moving up to the next version (7.3.12 / 7.2.16) is enough. If the dashboard shows a red notice before then, run `php artisan exment:upgrade --force` once.
 - Afterwards, check the version: log in as a system administrator → "System Setting" in the left menu → "Current Version" under "System version information".
 
 ### The one line
@@ -30,27 +30,24 @@ composer config audit.ignore PKSA-2q83-1815-s24b && composer remove --no-update 
 For 7.2 (the site stays on 7.2):
 
 ~~~
-composer config audit.ignore PKSA-2q83-1815-s24b && composer remove --no-update aacotroneo/laravel-saml2 && composer remove --dev --no-update laravel/pint && composer require --no-update "exceedone/exment:~7.2.15" "onelogin/php-saml:^4.6" "robrichards/xmlseclibs:^4.0.2" && composer update && php artisan exment:update --force
+composer config audit.ignore PKSA-2q83-1815-s24b && composer remove --no-update aacotroneo/laravel-saml2 && composer remove --dev --no-update laravel/pint && composer require --no-update "exceedone/exment:~7.2.14" "onelogin/php-saml:^4.6" "robrichards/xmlseclibs:^4.0.2" && composer update && php artisan exment:update --force
 ~~~
 
 ## What --force means
 It goes on without asking "Go on?". **From 7.3.12, 7.2.16 and 8.0, `exment:update` does not ask, so it is not needed** (adding it does no harm).
 
-- On 7.3.11 / 7.2.15 or earlier, a production site (`APP_ENV=production` in `.env`, which every site installed from the screen has) is asked "Update the database now?", and where nobody can answer (a script, cron, the auto update, SSH without a terminal) it stops without changing anything. So add `--force` on those versions.
+- On 7.3.10 / 7.2.14 or earlier, a production site (`APP_ENV=production` in `.env`, which every site installed from the screen has) is asked "Update the database now?", and where nobody can answer (a script, cron, the auto update, SSH without a terminal) it stops without changing anything. So add `--force` on those versions.
 
 ## Notes for some servers
-- **Xserver**: use `composer update --ignore-platform-reqs` instead of `composer update` (with `exment:upgrade`: `php artisan exment:upgrade --force --ignore-platform-reqs`). If `php` over SSH is a different version from the PHP chosen on the control panel, give the full path of PHP, like `/usr/bin/php8.3 artisan exment:update`.
+- **Xserver**: use `composer update --ignore-platform-reqs` instead of `composer update`. If `php` over SSH is a different version from the PHP chosen on the control panel, give the full path of PHP, like `/usr/bin/php8.3 artisan exment:update`.
 - **Windows PowerShell 5.1**: there is no "&&". For "the one line", run the commands between the "&&" one by one, in order.
 
 ## FAQ
-**Q. Why are there two names, exment:update and exment:upgrade?**  
-A. `exment:upgrade` was added in 7.3.11 and 7.2.15 to fix old parts (it fixes the order sheet and runs `composer update` and `exment:update` in one). From 7.3.12, 7.2.16 and 8.0, `exment:update` does the same itself, so `exment:update` is all you need to remember. `exment:upgrade` stays as another name for the same work. You never need to run both.
-
 **Q. It says "Command "exment:upgrade" is not defined."**  
-A. 7.3.10 / 7.2.14 or earlier has no `exment:upgrade`. Use "the one line" above.
+A. 7.3.10 / 7.2.14 or earlier has no `exment:upgrade`: `exment:update` is the one to use. If the usual steps do not raise the version, use "the one line" above. From 7.3.12 too, `exment:update` is the only one, and it fixes the old parts itself.
 
 **Q. Exment SaaS?**  
-A. Nothing to do: the operator updates the sites (`exment:upgrade` is off there).
+A. Nothing to do: the operator updates the sites.
 
 **Q. Docker?**  
 A. Run the commands in the PHP container as `www-data`. If you start it with `docker compose -f ...`, add the same `-f` options ([Install with Docker](/install_docker)).
