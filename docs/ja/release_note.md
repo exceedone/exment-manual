@@ -9,7 +9,7 @@
 - <span class="red bold">MCP の答えの電話番号・メールアドレスなどが「＊＊＊」になります。</span>伏せ字は初期値で「使う」です（更新したサイトも同じです）。AI に読ませたい形は、「BYO AI：伏せ字」の画面でオフにしてください。
 - 「サーバーで自動」の AI 作業者を使うときは、`composer require anthropic-ai/sdk` でパッケージを入れ、キューの `retry_after` を AI の作業の時間より長くしてください（[BYO AI：AI エージェント](/ja/byo_ai)の「サーバーで自動」）。
 
-## v7.3.11 (2026/12/XX)
+## v7.3.11 (2026/12/14)
 <span class="red bold">アップデートの手順</span>
 
 7.3.10 以前からは、いつもの手順で上がります。
@@ -482,7 +482,7 @@ php artisan exment:upgrade --force
     - セキュリティの強化
     - プラグインのメッセージや、エラーのメッセージに入る名前などを、文字として出すようにしました（[#2332](https://github.com/exceedone/exment/pull/2332)・[#2337](https://github.com/exceedone/exment/pull/2337)）
 
-## v7.2.15 (2026/12/XX)
+## v7.2.15 (2026/12/14)
 <span class="red bold">アップデートの手順</span>
 
 7.2.14 以前からは、次の手順で上がります（7.2 のままです。7.3 にはなりません）。

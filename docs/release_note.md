@@ -9,7 +9,7 @@
 - <span class="red bold">Phone numbers, mail addresses and the like in the MCP answers become "＊＊＊".</span> Masking is on by default, also on a site that was updated. Turn off the patterns the AI should read on the page "BYO AI: masking".
 - To use an AI worker "On the server", install the package with `composer require anthropic-ai/sdk` and make `retry_after` of the queue longer than an AI work ("On the server" in [BYO AI: AI agents](/byo_ai)).
 
-## v7.3.11 (2026/12/XX)
+## v7.3.11 (2026/12/14)
 <span class="red bold">How to update</span>
 
 From 7.3.10 or earlier, the usual steps are enough:
@@ -482,7 +482,7 @@ No matter how you installed Exment, if the version is still 7.3.9 or earlier (7.
     - Security hardening
     - Names and other values in the messages of plugins and errors are shown as text ([#2332](https://github.com/exceedone/exment/pull/2332), [#2337](https://github.com/exceedone/exment/pull/2337))
 
-## v7.2.15 (2026/12/XX)
+## v7.2.15 (2026/12/14)
 <span class="red bold">How to update</span>
 
 From 7.2.14 or earlier (the site stays on 7.2; it does not move to 7.3):
