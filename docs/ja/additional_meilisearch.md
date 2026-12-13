@@ -100,12 +100,13 @@ powershell -ExecutionPolicy Bypass -File vendor\exceedone\exment\resources\meili
 
 スクリプトは、以下の処理を行います。
 
-1. Meilisearchのインストール(「C:\meilisearch」)、新しいマスターキーの作成(「C:\meilisearch\master-key.txt」。AdministratorsとSYSTEMのみ読み取り可能)、NSSMによるサービス「Meilisearch」の登録、インデックスの保存先のWindows Defenderのスキャン対象からの除外
+1. Meilisearchのインストール(「C:\meilisearch」)、新しいマスターキーの作成(「C:\meilisearch\config.toml」。AdministratorsとSYSTEMのみ読み取り可能)、タスクスケジューラへのタスク「Meilisearch」の登録、インデックスの保存先のWindows Defenderのスキャン対象からの除外
 1. Exmentの設定(「php artisan exment:meili-setup」)
-1. キューワーカのサービス「ExmentMeiliWorker」の登録
+1. タスクスケジューラへの、キューワーカのタスク「ExmentMeiliWorker」の登録
 1. タスクスケジューラへの、タスク「ExmentScheduler」(1分ごとにphp artisan schedule:runを実行)の登録
 
-> NSSMは、「-Nssm」でパスを指定するか、PATHの通ったフォルダーまたは「C:\nssm\nssm.exe」に配置してください。いずれもない場合、wingetが利用できれば自動でインストールします。
+> Exment v7.3.4 以降のスクリプトは、ほかのソフトを入れません。Meilisearch とキューワーカは、タスクスケジューラのタスクとして、Windows の起動時に SYSTEM で動き、止まっても 1 分以内にまた動きます。前のスクリプトが NSSM で作ったサービスがあれば、止めて消してから、タスクに置きかえます（マスターキーはそのまま使います）。
+> v7.3.3 以前のスクリプトは、NSSM を使います。「-Nssm」でパスを指定するか、PATHの通ったフォルダーまたは「C:\nssm\nssm.exe」に配置してください。Windows Server 2019・2022 には winget がないため、[NSSM公式サイト](https://nssm.cc/download)から手で入れてください（サイトがつながりにくいことがあります）。
 > そのほかのオプション: 「-ExmentDir」(Exmentのフォルダー)、「-Version」(Meilisearchのバージョン)、「-InstallDir」(Meilisearchのフォルダー)、「-Index」(インデックス名)、「-NoScheduler」(タスクを登録しない)、「-NoDefenderExclusion」(Windows Defenderの設定を変更しない)
 
 ### Dockerの場合
@@ -117,12 +118,22 @@ powershell -ExecutionPolicy Bypass -File vendor\exceedone\exment\resources\meili
 EXMENT_DOCKER_MEILISEARCH_MASTER_KEY=(マスターキー)
 ```
 
-- 以下のコマンドを実行してコンテナを起動し、Exmentの設定を行います。
+- 以下のコマンドを実行してコンテナを起動し、Exmentの設定を行います（新しい docker-exment）。「.env」にマスターキーがあると、`make mysql-up` が「docker-compose.meilisearch.yml」も自動で使います。`make meili-setup` は、MySQL が起動するのを待ってから設定します。
+
+```
+make mysql-up
+make meili-setup
+```
+
+- 毎日の起動・停止も、これまでどおり `make mysql-up`・`make down` で行えます（Meilisearch も一緒に起動・停止します）。
+- make を使わずに docker compose を直接実行するときは、**いつも 3 つのファイル**を指定してください。「docker-compose.yml」と「docker-compose.mysql.yml」の 2 つだけで起動すると、php のコンテナが Meilisearch のネットワークなしで作り直され、Meilisearch につながらなくなります。
 
 ```
 docker compose -f docker-compose.yml -f docker-compose.mysql.yml -f docker-compose.meilisearch.yml up -d
 docker compose -f docker-compose.yml -f docker-compose.mysql.yml -f docker-compose.meilisearch.yml exec -u www-data php php artisan exment:meili-setup
 ```
+
+> 起動の直後に `exment:meili-setup` を実行すると、MySQL がまだ起動しておらず「Connection refused」になることがあります。Exment v7.3.4 以降は、最大 60 秒待ちます（`--wait-db` で変更できます）。それより前の版では、30 秒ほど待ってから実行してください。
 
 ### Exmentの設定だけを行う場合
 Meilisearchがすでに動作している場合(別のサーバーに用意した場合など)は、Exmentのフォルダーで以下のコマンドを実行します。手で入れる場合の「[2. Exmentの設定](#_2-exmentの設定)」をまとめて実行します。
@@ -155,7 +166,8 @@ php artisan exment:meili-setup --host=http://127.0.0.1:7700 --key-file=/etc/meil
 
 ### AWS・レンタルサーバーの場合
 - **AWS(EC2)・Azureの仮想マシンなど**: Linux・Windowsのサーバーと同様に、上記のスクリプトを使用できます。セキュリティグループなどで、ポート7700を外部に公開しないでください。
-- **レンタルサーバー(Xserverなど)**: 常駐するプログラムを実行できないため、Meilisearchをレンタルサーバー上で動作させることはできません。Meilisearchは常駐できる別のサーバー(AWSのEC2など)に配置し、Exmentのサーバーからのみ接続できるように設定します。そのうえで、Exmentのフォルダーで「php artisan exment:meili-setup --host=(Meilisearchの接続先)」を実行してください。キューワーカも常駐できないため、cronで1分ごとに実行します。詳細は[通知処理の遅延実行](/ja/additional_queue)をご確認ください。
+- **レンタルサーバー(Xserverなど)**: 常駐するプログラムを実行できないため、Meilisearchをレンタルサーバー上で動作させることはできません。Meilisearchは常駐できる別のサーバー(AWSのEC2など)に配置し、Exmentのサーバーからのみ接続できるように設定します。そのうえで、Exmentのフォルダーで「php artisan exment:meili-setup --host=(Meilisearchの接続先)」を実行してください。キューワーカも常駐できないため、cronで1分ごとに実行します。cron の行には、必ず `--queue=default,meili-reindex` を付けてください（付けないと、インデックスを作り直す仕事が動きません）。詳細は[通知処理の遅延実行](/ja/additional_queue)をご確認ください。
+  - <span class="red">別のサーバーの Meilisearch には、インターネット越しにマスターキーを送ることになります。</span>http のままだとキーが読まれるおそれがあるため、Meilisearch の前にリバースプロキシ（nginx など）を置いて **https** にし、Exment のサーバーの IP アドレスだけを許可してください。Meilisearch はこの Exment 専用にし、マスターキーをほかのサイトやほかの用途と分けてください。
 
 
 ## 手で入れる場合

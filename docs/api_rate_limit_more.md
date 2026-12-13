@@ -1,8 +1,8 @@
-# API rate limit (settings added in v7.4)
-Exment v7.4.0 adds the following to the API rate limit.  
+# API rate limit (settings added in v8.0)
+Exment v8.0.0 adds the following to the API rate limit.  
 The limit you had (requests per minute, [When the API returns 429](/additional_429_too_many)) works as before.
 
-Note: the features of this page are available in Exment v7.4.0 and later.
+Note: the features of this page are available in Exment v8.0.0 and later.
 
 ## A separate limit for writing
 You can set a limit only for the calls that write (creating, updating and deleting data: anything but GET). Writing is heavier than reading, so you can allow many reads and fewer writes.

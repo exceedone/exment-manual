@@ -144,7 +144,7 @@ Cột được đặt "Chỉ mục tìm kiếm" có một cột riêng và một
 
 ## Các thiết lập khác liên quan đến tốc độ
 ### Biểu đồ của view danh sách (EXMENT_CHART_LIST_MAX_ROWS)
-Biểu đồ của view danh sách vẽ 1 điểm cho mỗi dòng. Với giá trị ban đầu (`0`), tất cả các dòng được đọc. Khi bảng lớn và không đủ bộ nhớ hoặc thời gian, bạn đặt được giới hạn trong `.env` (ví dụ: 1000). Khi vượt giới hạn, sẽ hiện thông báo yêu cầu dùng biểu đồ của view tổng hợp. Với bảng lớn, hãy tạo biểu đồ bằng view tổng hợp.
+Biểu đồ của view danh sách vẽ 1 điểm cho mỗi dòng. Giá trị ban đầu là `5000`, đọc tối đa 5.000 dòng (từ v7.3.0; trước đó giá trị ban đầu là `0`, đọc tất cả các dòng). Bạn đổi được giới hạn trong `.env` (ví dụ: 1000; `0` là không giới hạn). Khi vượt giới hạn, sẽ hiện thông báo yêu cầu dùng biểu đồ của view tổng hợp. Với bảng lớn, hãy tạo biểu đồ bằng view tổng hợp.
 
 ~~~
 # .env (khi đặt giới hạn)

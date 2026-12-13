@@ -1,8 +1,8 @@
-# Giới hạn số lần truy cập API (cài đặt mới từ v7.4)
-Từ Exment v7.4.0, có thể làm thêm các việc sau với giới hạn số lần truy cập API.  
+# Giới hạn số lần truy cập API (cài đặt mới từ v8.0)
+Từ Exment v8.0.0, có thể làm thêm các việc sau với giới hạn số lần truy cập API.  
 Giới hạn trước đây (số lần mỗi phút, [Khi API trả về lỗi 429](/vi/additional_429_too_many)) vẫn dùng như cũ.
 
-※Các tính năng trong trang này dùng được từ Exment v7.4.0 trở đi.
+※Các tính năng trong trang này dùng được từ Exment v8.0.0 trở đi.
 
 ## Giới hạn riêng cho việc ghi
 Có thể đặt giới hạn chỉ cho các lần gọi ghi dữ liệu (tạo, cập nhật, xóa dữ liệu: mọi lần gọi trừ GET). Việc ghi nặng hơn việc đọc, nên có thể cho đọc nhiều và ghi ít hơn.

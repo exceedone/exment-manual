@@ -170,8 +170,15 @@ php artisan exment:update
 
 - Sau khi khôi phục, bạn sẽ tự động bị đăng xuất. Hãy đăng nhập bằng ID và mật khẩu của người dùng đã được sao lưu.  
 
+- Từ v7.3.2, "Tệp cấu hình" không chứa các bí mật của `.env` (khóa, mật khẩu, token `EXMENT_`...). Khi khôi phục sang máy chủ khác, hãy đặt chúng vào `.env` của máy chủ đó. Xem [Bảo vệ bí mật](/vi/secrets).
+
 - Từ v4.1.0, trong khi đang khôi phục, hệ thống ở chế độ bảo trì.  
 Khi khôi phục xong, chế độ bảo trì tự động được hủy. Nếu chẳng may vì lý do nào đó chế độ bảo trì không được hủy, hãy hủy chế độ bảo trì theo các bước ở [Hủy chế độ bảo trì](/vi/troubleshooting).
+
+- Từ v7.3.3, khi khôi phục từ màn hình đã chạy đến cuối nhưng một số bước bị lỗi, thông báo của lần chạy đó (ví dụ: các bảng của Exment chưa đủ nên cần chạy `php artisan exment:update`) hoặc "Quá trình khôi phục đã chạy đến cuối, nhưng có bước bị lỗi. Hãy xem nhật ký (log) của lần chạy." sẽ hiển thị, và trang chi tiết của lần chạy đó sẽ mở ra. Hãy xử lý theo nội dung hiển thị.
+- Các migration mà lần khôi phục đã chạy được ghi vào nhật ký của lần chạy đó (từ v7.3.3).
+
+![Trang của lần khôi phục kết thúc có lỗi](img/backup/restore_ended_with_errors.png)
 
 
 ### Chọn từ danh sách bản sao lưu
@@ -228,6 +235,23 @@ Khi đó, hãy khôi phục theo một trong hai cách sau.
 - Tệp sao lưu đã đặt được thêm vào danh sách bản sao lưu. Hãy khôi phục theo các bước ở "Chọn từ danh sách bản sao lưu" ở trên.
 
 
+### Khôi phục bản sao lưu của phiên bản cũ (từ v7.3.2)
+- Bản sao lưu tạo bằng phiên bản cũ (như v6.2) có thể khôi phục như vậy. Sau khi khôi phục, cơ sở dữ liệu được chuyển sang dạng của phiên bản này.
+- Một số bản sao lưu của phiên bản cũ có phần định nghĩa bảng bị dừng giữa chừng (công cụ cơ sở dữ liệu dừng lại khi tạo bản sao lưu). Khi đó, bảng của các bảng tùy chỉnh được tạo lại từ thiết lập bảng có trong bản sao lưu rồi mới nạp dữ liệu; các cột chỉ mục cũng được tạo theo thiết lập của cột.
+- Khi bản sao lưu đã được chuyển đổi, cuối cùng sẽ hiện "Bản sao lưu đã được chuyển đổi cho phù hợp với phiên bản này (n chỗ)". Những gì đã làm được ghi trong nhật ký của lần chạy.
+- Bản sao lưu thật sự thiếu (ví dụ không có thiết lập bảng) vẫn dừng như trước, với thông báo "Chưa khôi phục gì: cơ sở dữ liệu không thay đổi."
+
+### Khi không thành công, hãy gửi nhật ký của lần chạy
+Khi sao lưu hoặc khôi phục không thành công, hãy gửi nhật ký của lần chạy đó khi liên hệ. Trong một tệp có những gì đã kiểm tra, đã chuyển đổi, và dừng ở đâu, vì sao. Nhật ký chỉ có tên bảng, tên cột và số lượng; không có giá trị của dữ liệu, mật khẩu hay nội dung .env.
+
+- Trên màn hình (quản trị viên hệ thống): ở "Lịch sử chạy" của màn hình sao lưu, nhấn [Tải nhật ký] của lần chạy đó. Màn hình nhật ký chi tiết cũng có [Tải nhật ký].
+- Trên máy chủ: nhật ký của từng lần chạy nằm ở `storage/app/backup-runs/` (`<số>.log`). Khi chạy bằng lệnh, cuối cùng dòng "Nhật ký: ..." cho biết vị trí.
+- Để hiện nhật ký cả trên màn hình của lệnh, thêm `-v`.
+
+```
+php artisan exment:restore 20261202120000 -v
+```
+
 ### Khi màn hình sao lưu hoặc lệnh hiển thị lỗi
 Màn hình sao lưu hoặc lệnh có thể hiển thị thông báo như sau.
 
@@ -241,6 +265,21 @@ Vui lòng xem [Xử lý sự cố](/vi/troubleshooting) và đổi thiết lập
 Sau khi khôi phục, có thể làm mới (refresh) dữ liệu tùy chỉnh, v.v. của Exment đã lưu và tạo dữ liệu từ đầu.  
 Chi tiết vui lòng xem [Làm mới dữ liệu tùy chỉnh](/vi/refresh_data).
 
+
+### Khôi phục bản sao lưu của v6 lên v7
+※ Dùng được từ v7.3.2.
+
+Có thể khôi phục nguyên bản sao lưu lấy ở v6 lên máy chủ mới cài v7 (không cần khôi phục trên máy chủ v6 rồi nâng cấp lên v7).
+
+1. Trên máy chủ v6, nâng Exment lên v6.2.20 trở lên rồi sao lưu (tất cả đối tượng).
+2. Cài Exment v7.3.2 trở lên trên máy chủ mới và hoàn tất thiết lập ban đầu.
+3. Tải tệp zip sao lưu lên màn hình sao lưu rồi khôi phục, hoặc đặt tệp zip vào `storage/app/backup/list` rồi chạy `php artisan exment:restore <tên tệp không có .zip>`.
+4. Sau khi khôi phục sẽ tự động đăng xuất. Hãy đăng nhập bằng người dùng và mật khẩu của v6.
+
+- **APP_KEY**: APP_KEY trong bản sao lưu được ghi vào .env của máy chủ mới khi khôi phục. Các giá trị mã hóa ở v6 vẫn đọc được. Không cần sao chép.
+- **Cảnh báo "không khôi phục tệp cấu hình"**: v6 và v7 dùng phiên bản Laravel khác nhau nên tệp config không được khôi phục. Nếu đã sửa config, hãy sửa lại tương tự trên máy chủ mới.
+- **Plugin**: tệp và dữ liệu được khôi phục. Ở v7, thư viện màn hình quản trị và namespace đã thay đổi: xem [Quy trình cập nhật v7.0.0](/update/v7_0_0) và kiểm tra plugin có chạy không.
+- **v7.2.x trở về trước**: trên máy chủ tạo từ khung Laravel 12 (như tệp zip của exment.net), việc cập nhật cơ sở dữ liệu sau khi khôi phục có thể dừng vì bảng users đã tồn tại. Với v7.2.x trở về trước, hãy khôi phục trên máy chủ v6 trước rồi nâng cấp lên v7.
 
 ### Khi dùng SQL Server
 Khi dùng SQLServer, hiện tại Exment chưa hỗ trợ sao lưu / khôi phục từ màn hình. Bạn cần làm thủ công.  
@@ -272,6 +311,8 @@ php artisan exment:restore (tên tệp zip)
 php artisan exment:restore (tên tệp zip) --yes
 ~~~
 
+Từ v7.3.2, sau khi khôi phục, lệnh cũng in ra các lưu ý giống trên màn hình: đã bỏ qua tệp cấu hình của bản sao lưu, và định nghĩa bảng của bản sao lưu bị cắt ngắn (các bảng đó được giữ lại).
+
 <h3 id="change_backup_target"><a href="#/vi/backup?id=change_backup_target" data-id="change_backup_target" class="anchor"><span>(Dành cho người dùng nâng cao) Thay đổi nơi lưu bản sao lưu</span></a></h3>
 
 Thông thường, tệp sao lưu được đặt bên trong máy chủ Web.  
@@ -283,3 +324,26 @@ Cũng có thể đặt tệp sao lưu ở nơi khác. Nếu đặt ở nơi khá
 ### Những điều cần lưu ý
 - Tùy máy chủ mà có thể không đổi được nơi lưu bản sao lưu.  
 Đặc biệt với máy chủ thuê, **do thiết lập của công ty cung cấp, FTP, v.v. có thể bị hạn chế**. Mong bạn thông cảm.
+
+### Khi hiển thị "Không đọc được view …" trước khi sao lưu
+※Thông báo từ v7.3.3.
+
+![Cảnh báo về view (nhật ký thực thi)](img/backup/view_unreadable.png)
+
+Trên MySQL và MariaDB, view của cơ sở dữ liệu lưu người dùng đã tạo ra nó (DEFINER). Ở site đã chuyển sang máy chủ khác hoặc người dùng cơ sở dữ liệu khác, người dùng đó có thể không tồn tại và view không đọc được. Từ v7.3.3, các view được kiểm tra trước khi sao lưu, và view không đọc được sẽ hiển thị cảnh báo. Việc sao lưu vẫn tiếp tục mà không gồm view (từ v7.2.9, bản sao lưu không gồm view).
+
+- **View của Exment** (`view_workflow_start`, `view_workflow_value_unions`): màn hình quy trình có thể không mở được. Chạy lệnh sau trên máy chủ để tạo lại view bằng người dùng cơ sở dữ liệu hiện tại.
+
+~~~
+php artisan exment:update
+~~~
+
+- **View khác**: nếu không cần, hãy xóa khỏi cơ sở dữ liệu.
+
+Từ v7.3.3, view của Exment được tạo với `SQL SECURITY INVOKER` (chạy bằng quyền của người đọc), nên đọc được kể cả khi người dùng đã tạo ra nó không tồn tại. Các view hiện có được tạo lại khi chạy `php artisan exment:update` hoặc khi khôi phục.
+
+### Khi hiển thị "Thiếu bảng nhật ký thực thi"
+Nếu màn hình sao lưu hiển thị "Thiếu bảng nhật ký thực thi" (bảng backup_runs), cơ sở dữ liệu chưa ở dạng của phiên bản hiện tại. Hãy chạy `php artisan exment:update` trên máy chủ (từ v7.3.3, màn hình cũng hiển thị lệnh này).  
+Sau khi chạy `php artisan exment:update` cho bản sao lưu của v6 đã khôi phục, các lần chạy trước đó vẫn hiển thị trong "Lịch sử chạy", và trang chi tiết vẫn mở được (từ v7.3.3).
+
+![Khi thiếu bảng nhật ký thực thi](img/backup/no_runs_table.png)

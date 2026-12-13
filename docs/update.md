@@ -28,6 +28,7 @@ It depends on your current version and the version you want.
 | Current version | What to do |
 |---|---|
 | **v7.x** (a newer v7) | The "[usual update](/update?id=The-usual-update)" below. <span class="red bold">But v7.2.x → v7.3.0 or higher: see [Update to v7.3](/update/v7_3_0)</span> (`composer update` alone stays on v7.2) |
+| <span class="red bold">**v7.3.x → v8.0.0 or higher**</span> | <span class="red bold">The 3 steps of [Update to v8.0](/update/v8_0_0)</span> (v8.0 needs PHP 8.3 or later and Laravel 13: `composer update` alone stays on v7.3. v7.4 was renamed v8.0) |
 | **v6.x or lower** | First the steps in "[Updating from an old version](/update?id=Updating-from-an-old-version)" below |
 
 - From v7.0.x to v7.1.0 or higher, <span class="red bold">the screen design becomes "Modern".</span> To go back to the previous look, select "Classic" in the [Screen design](/system_setting?id=screen-design) of the system setting.
@@ -40,6 +41,30 @@ There are three ways. All of them do the same things (backup → get the new pro
 | **A. The update batch (recommended)** | You want to run one file on the server |
 | **B. By commands** | You want to run each step yourself |
 | **C. The auto update** | You want new versions installed every day by themselves ([auto update](/update_auto)) |
+
+**Once, before you update (Composer 2.9 or later)**
+
+Run this once in the Exment folder (the root of the project). It is needed for A, B and C.
+
+~~~
+composer config audit.ignore PKSA-2q83-1815-s24b
+~~~
+
+- The security check of dependencies in Composer 2.9 or later blocks the old PDF library that Exment uses (tecnickcom/tcpdf 6) because of the advisory `PKSA-2q83-1815-s24b`, and `composer update` stops with an error. The advisory is about loading files from the internet into a PDF; Exment does not use that feature. This command skips only this one advisory. It is no longer needed once Exment moves to the new PDF library; the update notes will say when to remove it.
+
+**SAML sites and sites made from exment-boilerplate (from v7.3.10 and v7.2.14)**
+
+Before you update to v7.3.10 / v7.2.14 or later, run the following once in the folder of Exment. Sites made from exment-boilerplate need it even without SAML, because their `composer.json` lists `onelogin/php-saml` ^3.11 and `aacotroneo/laravel-saml2`. It is needed for A, B and C.
+
+~~~
+composer remove --no-update aacotroneo/laravel-saml2
+composer require -W onelogin/php-saml:^4.6 robrichards/xmlseclibs:^4.0.2 laravel/socialite:5.30.0
+~~~
+
+- For upstream security advisories, Exment uses onelogin/php-saml 4.6 (with robrichards/xmlseclibs 4.0.2) for SAML. While `composer.json` asks for the old libraries, `composer update` does not install the new Exment.
+- Then run `composer update` and `php artisan exment:update` (or the update batch) as usual.
+- On Xserver, add `--ignore-platform-reqs` to the two commands (see B).
+- If your IdP encrypts assertions with RSA-1.5 key transport, switch it to RSA-OAEP (onelogin/php-saml 4.6 does not accept RSA-1.5 by default).
 
 #### A. The update batch (recommended)
 **(1) Download the batch (the first time only)**
@@ -131,6 +156,7 @@ Please read the pages of every border between your current version and the newes
 | v5.0.x or lower → v6.0.0 or higher | [Update to v6.0](/update/v6_0_php8) |
 | <span class="red bold">v6.x or lower → v7.0.0 or higher</span> | <span class="red bold">[Update to v7.0](/update/v7_0_0)</span> (the Laravel version and the namespace of the admin library change) |
 | <span class="red bold">v7.2.x or lower → v7.3.0 or higher</span> | <span class="red bold">[Update to v7.3](/update/v7_3_0)</span> (the library of the admin screens becomes 2.x: `composer update` alone stays on v7.2) |
+| <span class="red bold">v7.3.x or lower → v8.0.0 or higher</span> | <span class="red bold">[Update to v8.0](/update/v8_0_0)</span> (PHP 8.3 or later and Laravel 13: `composer update` alone stays on v7.3) |
 
 - For how long each version gets fixes, see the [support policy](/support_policy).
 

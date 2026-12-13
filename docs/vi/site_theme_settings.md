@@ -1,9 +1,9 @@
 # Cài đặt của theme (tên công ty, liên kết ở chân trang, v.v.)
 Tùy theme, có thể thay đổi tên công ty, liên kết ở chân trang, v.v. ngay trên màn hình.  
-※Tính năng này dùng được từ Exment v7.4.0 trở đi. Để dùng theme ("Giao diện"), hãy bật "Thiết kế site" trong Quản lý chức năng.
+※Tính năng này dùng được từ Exment v8.0.0 trở đi. Để dùng theme ("Giao diện"), hãy bật "Thiết kế site" trong Quản lý chức năng.
 
 ## Cài đặt
-1. Đăng nhập bằng quản trị viên hệ thống, mở "Cài đặt: Hệ thống" → "Giao diện".
+1. Đăng nhập bằng quản trị viên hệ thống, mở "Quản trị: Giao diện" → "Giao diện" (trang đã cập nhật từ v7.3: "Cài đặt: Hệ thống" → "Giao diện" cho đến khi sắp xếp menu theo các nhóm của 8.0).
 2. Nếu theme đang dùng có giá trị cài đặt được, ô "Cài đặt của theme" sẽ hiện ra.
 3. Nhập giá trị và bấm [Lưu].
 

@@ -53,6 +53,17 @@ Para más detalles, consulte "Comprobación de los requisitos del sistema" en [e
 php artisan exment:checkrequire
 ```
 
+### Comprobar los formularios y las vistas dañados por una importación de plantillas
+En un sitio que, hasta la 7.3.5, importó otra vez la misma plantilla (con otros nombres de tabla), los formularios y las vistas de la tabla anterior pueden haber pasado a la tabla nueva, y sus columnas pueden aparecer dos o tres veces seguidas. El administrador de un sitio así debe ejecutar el siguiente comando después de actualizar a la 7.3.6 o a la 7.4.0.
+
+```
+php artisan exment:check-template-views {--fix} {--table=nombre_de_tabla}
+```
+
+- `php artisan exment:check-template-views` solo comprueba y no cambia nada. Para cada tabla, muestra las filas que apuntan a una columna de otra tabla, las filas en las que se repite la misma columna y las tablas con columnas que no tienen formulario o vista de todos los datos (no las tablas del sistema; si un formulario o una vista de otra tabla contiene las columnas de esa tabla, se muestra como su formulario o vista probable). Si no hay problemas, muestra «No problems found.».
+- Con `--fix`, corrige solo lo que se puede corregir con seguridad. Elimina las filas que apuntan a una columna de otra tabla y las filas repetidas (se conserva la primera), y crea los formularios y las vistas de todos los datos que faltan de la misma manera que para una tabla nueva. Lo que se corrigió se muestra en pantalla y en el log. Haga antes una copia de seguridad. Con `--table=nombre_de_tabla` puede limitarlo a una tabla.
+- Los formularios y las vistas que pasaron a la tabla nueva no se devuelven a la tabla original, porque no se sabe con certeza a qué tabla pertenecían. Se muestran como «needs a person» (lo debe comprobar una persona), con su número, su nombre y la tabla de la que probablemente vienen. Después de `--fix` ya no se muestran, así que guarde lo que se mostró y, si hace falta, vuelva a crear los formularios y las vistas en la tabla original.
+
 
 
 ## Importación, exportación y eliminación de datos

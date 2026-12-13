@@ -58,8 +58,10 @@ php artisan queue:listen
 임대 서버 등에서 워커를 계속 움직일 수 없을 때는 cron으로 매분 쌓인 작업을 처리합니다(`--stop-when-empty`로 작업이 없어지면 끝나고, `--max-time=50`으로 다음 cron 전에 끝납니다). php는 Web과 같은 버전을 전체 경로로 적으십시오.
 
 ```
-* * * * * cd /(Exment의 루트 디렉터리) && nice -n 15 /usr/bin/php8.3 artisan queue:work --stop-when-empty --max-time=50 >> /dev/null 2>&1
+* * * * * cd /(Exment의 루트 디렉터리) && nice -n 15 /usr/bin/php8.3 artisan queue:work --queue=default,meili-reindex --stop-when-empty --max-time=50 >> /dev/null 2>&1
 ```
+
+> `--queue=default,meili-reindex`의 "meili-reindex"는 전문 검색(Meilisearch)의 인덱스를 다시 만드는 큐입니다. `php artisan exment:meili-setup`이 `.env`의 `MEILISEARCH_REINDEX_QUEUE`에 설정합니다. 없으면 이 큐의 작업이 영영 실행되지 않고, 오류도 나오지 않습니다. Meilisearch를 쓰지 않을 때도 그대로 두면 됩니다. `.env`에서 큐 이름을 바꿨다면 그 이름을 쓰십시오.
 
 그것도 할 수 없을 때는 `QUEUE_CONNECTION=sync`(설치했을 때의 값) 그대로 두십시오.
 

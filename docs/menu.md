@@ -48,8 +48,40 @@ On a site whose order did not change with the update (a site where the menus wer
 - Only system administrators can use it.
 
 
+### The menu from v8.0.0
+A site newly installed with v8.0.0 puts the settings in eight groups. A group with nothing the user may see is not shown.
+
+| Group | Main items (shown only while their feature is on) |
+| ---- | ---- |
+| Admin: Data | Custom Table, Studio, Template, Cell Style Preset, Mail Template, Document layouts, Document issuer, Full-text Search Settings |
+| Admin: Users & Permissions | Login user, Role group, Login Settings, Guests, Accounts not used, Review of permissions, API App Settings, Access by country |
+| Admin: Automation | Workflow, Automations, Scheduled Jobs, Data Sync |
+| Admin: Appearance | Appearance, Menu |
+| Admin: Plugins | Plugin |
+| Admin: Settings | System settings, Feature management, Safety Check Settings, Tuning, Maintenance Mode, Table Storage Conversion |
+| Admin: Logs & Audit | Log Management, Operation Log, Alerts of the logs, Tamper detection of the logs, Insights, Security Check |
+| Admin: Tools | Backup, Thinning of older file versions, Storage usage, Failed Mails and Queue |
+
+- The trash is at the top, just before "Master". The safety check goes into the HR group when the site has one.
+- A group made by Exment with only one item the user may see is shown as that item.
+- **A site updated from v7.3**: the menu stays as it is. On the "Menu" page, [Arrange in the standard order] also offers [Arrange in the admin groups of 8.0], with the list of what moves. Menus you made, table menus and plugin menus stay where they are, and no menu is removed. [Undo] puts the menu back.
+- The update to v8.0 changes the names and icons, and moves the trash and the safety check, only for the menus that are still as Exment made them. A name, icon, place or order you changed stays.
+- The names of plugins, and of the menus that plugins and packs make, are shown in the language of the user ([Names in each language (v7.3.0 or later)](/name_locales)).
+
 ## Menu management
 How to add, reorder, edit and delete menus.
+
+### Favorites and the search of the menu (v7.3.2 or later)
+When "Menu favorites" is used in [Feature Management](/feature) (`menu_favorites`, off at first), the left menu gets these. They can be for every user, or for the role groups chosen.
+
+- **Favorites**: each item of the left menu has a ☆ (it shows when the mouse is over the item, and always on a touch screen). Press it to put the item under "Favorites" at the top of the menu, in the order you marked them, up to 10. Press it again to take it off.
+    - Favorites are kept in your user settings, so they are the same on every computer.
+    - An item with items under it (a group) cannot be a favorite.
+    - An item you can no longer see (permissions, a feature turned off, a removed menu item) is not shown.
+- **Search**: a box at the top of the menu narrows the items by name and opens the groups of the items it finds. Esc clears it.
+- **Groups kept open**: when the menu opens its groups below, the groups you opened are opened again on the next page (kept in the browser).
+
+When the feature is off, nothing changes.
 
 ### List screen display
 Click "Menu" in the left menu.  

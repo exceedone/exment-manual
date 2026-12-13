@@ -1,9 +1,9 @@
 # Theme settings (company name, footer links and more)
 Some themes let you change values such as the company name or the links of the footer from the screen.  
-Note: available in Exment v7.4.0 and later. To use themes ("Appearance"), turn on "Site design" in Feature management.
+Note: available in Exment v8.0.0 and later. To use themes ("Appearance"), turn on "Site design" in Feature management.
 
 ## Setting them
-1. Log in as a system administrator and open "Settings: System" → "Appearance".
+1. Log in as a system administrator and open "Admin: Appearance" → "Appearance" (on a site updated from v7.3, "Settings: System" → "Appearance" until you arrange the menu into the groups of 8.0).
 2. When the theme in use has values you can set, a "Theme settings" box appears.
 3. Enter the values and press [Save].
 

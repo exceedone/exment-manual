@@ -15,10 +15,10 @@ The Docker image is made from the [docker repository by oreno4649](https://githu
 
 ## Environment
 The steps on this page were made with the following environment.  
-- nginx latest version
-- PHP 8.2.XX
-- Debian
-- MySQL 8.4.XX
+- nginx 1.30
+- PHP 8.3 (the default; set `EXMENT_DOCKER_PHP_VERSION=8.4` in `.env` for PHP 8.4)
+- Debian 13 (trixie)
+- MySQL 8.4 / MariaDB 10.11 / SQL Server 2022
 
 ## Important point
 

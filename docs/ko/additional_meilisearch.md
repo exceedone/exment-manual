@@ -105,7 +105,8 @@ powershell -ExecutionPolicy Bypass -File vendor\exceedone\exment\resources\meili
 1. 큐 워커의 서비스 "ExmentMeiliWorker"의 등록
 1. 작업 스케줄러에 작업 "ExmentScheduler"(1분마다 php artisan schedule:run)를 등록
 
-> NSSM은 "-Nssm"으로 경로를 지정하거나, PATH 또는 "C:\nssm\nssm.exe"에 두십시오. 둘 다 없는 경우 winget이 있으면 자동으로 설치합니다.
+> Exment v7.3.4 이후의 스크립트는 다른 소프트웨어를 설치하지 않습니다. Meilisearch와 큐 워커는 작업 스케줄러의 작업으로, Windows 시작 시 SYSTEM으로 실행되고 멈추면 1분 안에 다시 실행됩니다. 이전 스크립트가 NSSM으로 만든 서비스가 있으면 멈추고 삭제한 뒤 작업으로 바꿉니다(마스터 키는 그대로 쓰며, 이제 "C:\meilisearch\config.toml"에 있습니다).
+> v7.3.3 이전의 스크립트는 NSSM을 씁니다. "-Nssm"으로 경로를 지정하거나 PATH 또는 "C:\nssm\nssm.exe"에 두십시오. Windows Server 2019·2022에는 winget이 없으므로 [NSSM 공식 사이트](https://nssm.cc/download)에서 직접 받으십시오(사이트에 접속하기 어려울 때가 있습니다).
 > 그 밖의 옵션: "-ExmentDir"(Exment 폴더), "-Version"(Meilisearch의 버전), "-InstallDir"(Meilisearch 폴더), "-Index"(인덱스 이름), "-NoScheduler"(작업을 등록하지 않음), "-NoDefenderExclusion"(Windows Defender의 설정을 바꾸지 않음)
 
 ### Docker의 경우
@@ -123,6 +124,10 @@ EXMENT_DOCKER_MEILISEARCH_MASTER_KEY=(마스터 키)
 docker compose -f docker-compose.yml -f docker-compose.mysql.yml -f docker-compose.meilisearch.yml up -d
 docker compose -f docker-compose.yml -f docker-compose.mysql.yml -f docker-compose.meilisearch.yml exec -u www-data php php artisan exment:meili-setup
 ```
+
+- 최신 docker-exment에서 ".env"에 마스터 키가 있으면 `make mysql-up`이 "docker-compose.meilisearch.yml"도 자동으로 쓰고, `make meili-setup`은 MySQL이 시작되기를 기다린 뒤 설정합니다. 매일 시작·정지도 지금처럼 `make mysql-up`·`make down`으로 하면 됩니다(Meilisearch도 함께 시작·정지합니다).
+- make 없이 docker compose를 직접 실행할 때는 **항상 3개의 파일**을 지정하십시오. "docker-compose.yml"과 "docker-compose.mysql.yml" 2개만으로 시작하면 php 컨테이너가 Meilisearch의 네트워크 없이 다시 만들어져 Meilisearch에 연결되지 않습니다.
+- 시작 직후에는 MySQL이 아직 준비되지 않아 "Connection refused"가 될 수 있습니다. Exment v7.3.4 이후는 최대 60초 기다립니다(`--wait-db`). 이전 버전에서는 30초쯤 기다린 뒤 실행하십시오.
 
 ### Exment 설정만 하는 경우
 Meilisearch가 이미 움직이고 있는 경우(다른 서버에 준비한 경우 등)에는 Exment 폴더에서 아래 명령을 실행합니다. 수동으로 설치하는 경우의 "[2. Exment 설정](/ko/additional_meilisearch?id=_2-exment-설정)"을 한꺼번에 합니다.
@@ -155,7 +160,8 @@ php artisan exment:meili-setup --host=http://127.0.0.1:7700 --key-file=/etc/meil
 
 ### AWS·임대 서버의 경우
 - **AWS(EC2)·Azure의 가상 머신 등**: Linux·Windows 서버와 마찬가지로 위의 스크립트를 쓸 수 있습니다. 보안 그룹 등에서 포트 7700을 외부에 공개하지 마십시오.
-- **임대 서버(Xserver 등)**: 상시 실행하는 프로그램을 움직일 수 없으므로 Meilisearch를 임대 서버 안에서 움직일 수는 없습니다. Meilisearch는 상시 실행할 수 있는 다른 서버(AWS의 EC2 등)에 두고, Exment 서버에서만 접속할 수 있도록 설정합니다. 그런 다음 Exment 폴더에서 "php artisan exment:meili-setup --host=(Meilisearch의 접속 대상)"을 실행하십시오. 큐 워커는 상시 실행할 수 없으므로 cron으로 1분마다 실행합니다. 자세한 내용은 [알림 처리의 지연 실행](/ko/additional_queue)을 확인하십시오.
+- **임대 서버(Xserver 등)**: 상시 실행하는 프로그램을 움직일 수 없으므로 Meilisearch를 임대 서버 안에서 움직일 수는 없습니다. Meilisearch는 상시 실행할 수 있는 다른 서버(AWS의 EC2 등)에 두고, Exment 서버에서만 접속할 수 있도록 설정합니다. 그런 다음 Exment 폴더에서 "php artisan exment:meili-setup --host=(Meilisearch의 접속 대상)"을 실행하십시오. 큐 워커는 상시 실행할 수 없으므로 cron으로 1분마다 실행합니다. 자세한 내용은 [알림 처리의 지연 실행](/ko/additional_queue)을 확인하십시오. cron 줄에는 반드시 `--queue=default,meili-reindex`를 붙이십시오(없으면 인덱스를 다시 만드는 작업이 실행되지 않습니다).
+  - <span class="red">다른 서버의 Meilisearch에는 인터넷을 통해 마스터 키를 보내게 됩니다.</span> http로는 키를 읽힐 수 있으므로 Meilisearch 앞에 리버스 프록시(nginx 등)를 두어 **https**로 하고, Exment 서버의 IP 주소만 허용하십시오. Meilisearch는 이 Exment 전용으로 하고, 마스터 키를 다른 사이트나 다른 용도와 나누십시오.
 
 
 ## 수동으로 설치하는 경우

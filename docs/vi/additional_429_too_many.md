@@ -6,6 +6,18 @@ Trang này giải thích lý do và cách thay đổi giới hạn số lần tr
 - Khi vượt quá giới hạn, sẽ xảy ra lỗi 429 Too Many Requests.
 - Lý do là framework mà Exment sử dụng (Laravel) giới hạn số lượng lớn request.
 
+### Thiết lập trên màn hình
+※ Dùng được từ Exment v7.3.3.
+
+**(1)** Đăng nhập bằng quản trị viên hệ thống và mở "Cài đặt: Hệ thống" → "Cài đặt hệ thống".
+
+**(2)** Nhập số lần truy cập tối đa mỗi phút vào "Giới hạn số lần gọi API (mỗi phút)" rồi bấm [Lưu]. Để trống thì dùng giá trị ban đầu 60.
+
+- Nếu tệp ".env" có "EXMENT_API_MAX_RATE_LIMIT" thì giá trị đó được dùng. Màn hình hiển thị giá trị đó và không thay đổi được. Để thiết lập trên màn hình, hãy xóa "EXMENT_API_MAX_RATE_LIMIT" khỏi ".env".
+- Máy chủ (ví dụ SaaS) có thể ẩn mục này ("EXMENT_API_MAX_RATE_LIMIT_SETTING" là false). Khi có "EXMENT_API_MAX_RATE_LIMIT_CEILING", không thể đặt lớn hơn giá trị đó.
+
+Cách thiết lập bằng ".env" dưới đây cũng dùng được ở v7.3.2 trở về trước.
+
 ### Các bước thiết lập 
 **(1)** Mở tệp ".env" trong thư mục của dự án.
 
