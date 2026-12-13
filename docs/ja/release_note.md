@@ -99,8 +99,6 @@
 - 「サーバーで自動」の AI 作業者を使うときは、`composer require anthropic-ai/sdk` でパッケージを入れ、キューの `retry_after` を AI の作業の時間より長くしてください（[BYO AI：AI エージェント](/ja/byo_ai)の「サーバーで自動」）。
 
 ## v7.3.11 (2026/12/14)
-> <span class="red bold">アップデート用のファイル（ExmentUpdateLinux.sh など）を自動で（cron・タスク スケジューラで）動かしている方へ</span>：2026 年 12 月 14 日より前にダウンロードしたファイルでは、最後のデータベースの更新の手前で止まっていることがあります。新しいファイルに上書きして、一度だけ自分で動かしてください（または `php artisan exment:update --force` を一度だけ実行）。詳しくは[自動で更新している方へ](/ja/update_auto_force)をご覧ください。
-
 <span class="red bold">アップデートの手順</span>
 
 7.3.10 以前からは、いつもの手順で上がります。**ふつうは下の 1〜3 だけで終わりです。**使うコマンドは `php artisan exment:update --force` です。`exment:upgrade` は、3 のあとダッシュボードに赤いお知らせが出たときだけ使います。
@@ -153,6 +151,8 @@ php artisan exment:upgrade --force
     - テスト：前にコードを壊したことのある 3 種類のまちがいを見つけるチェックを足しました（[#2991](https://github.com/exceedone/exment/pull/2991)）
 
 ## v7.3.10 (2026/12/13)
+> <span class="red bold">アップデート用のファイル（ExmentUpdateLinux.sh など）を自動で（cron・タスク スケジューラで）動かしている方へ</span>：2026 年 12 月 14 日より前にダウンロードしたファイルでは、最後のデータベースの更新の手前で止まっていることがあります。新しいファイルに上書きして、一度だけ自分で動かしてください（または `php artisan exment:update --force` を一度だけ実行）。詳しくは[自動で更新している方へ](/ja/update_auto_force)をご覧ください。
+
 <span class="red bold">【重要】アップデートの手順（すべてのサイトで同じです）</span>
 
 入れ方に関係なく、版が 7.3.9 以前（7.2 系は 7.2.13 以前）のままなら、次の手順を一度だけ行ってください（自動で composer update している方も同じです。行わないと、エラーなしで前の版のまま止まります）。7.3.10（7.2 系は 7.2.14）以上になっていれば、何もしなくてかまいません。版は、システム管理者でログイン → 左のメニューの「システム設定」→「システムのバージョン情報」の「現在のバージョン」で確認できます。
@@ -574,8 +574,6 @@ php artisan exment:upgrade --force
     - プラグインのメッセージや、エラーのメッセージに入る名前などを、文字として出すようにしました（[#2332](https://github.com/exceedone/exment/pull/2332)・[#2337](https://github.com/exceedone/exment/pull/2337)）
 
 ## v7.2.15 (2026/12/14)
-> <span class="red bold">アップデート用のファイル（ExmentUpdateLinux.sh など）を自動で（cron・タスク スケジューラで）動かしている方へ</span>：2026 年 12 月 14 日より前にダウンロードしたファイルでは、最後のデータベースの更新の手前で止まっていることがあります。新しいファイルに上書きして、一度だけ自分で動かしてください（または `php artisan exment:update --force` を一度だけ実行）。詳しくは[自動で更新している方へ](/ja/update_auto_force)をご覧ください。
-
 <span class="red bold">アップデートの手順</span>
 
 7.2.14 以前からは、次の手順で上がります（7.2 のままです。7.3 にはなりません）。**ふつうは下の 1〜4 だけで終わりです。**使うコマンドは `php artisan exment:update --force` です。`exment:upgrade` は、4 のあとダッシュボードに赤いお知らせが出たときだけ使います。
@@ -622,6 +620,8 @@ php artisan exment:upgrade --force
     - リストア：サイトの `EXMENT_DB_DUMP_OPTIONS` と `EXMENT_DB_RESTORE_OPTIONS` をそのまま残します（[#2998](https://github.com/exceedone/exment/pull/2998)）
 
 ## v7.2.14 (2026/12/13)
+> <span class="red bold">アップデート用のファイル（ExmentUpdateLinux.sh など）を自動で（cron・タスク スケジューラで）動かしている方へ</span>：2026 年 12 月 14 日より前にダウンロードしたファイルでは、最後のデータベースの更新の手前で止まっていることがあります。新しいファイルに上書きして、一度だけ自分で動かしてください（または `php artisan exment:update --force` を一度だけ実行）。詳しくは[自動で更新している方へ](/ja/update_auto_force)をご覧ください。
+
 <span class="red bold">【重要】アップデートの手順（すべてのサイトで同じです）</span>
 
 入れ方に関係なく、版が 7.3.9 以前（7.2 系は 7.2.13 以前）のままなら、次の手順を一度だけ行ってください（自動で composer update している方も同じです。行わないと、エラーなしで前の版のまま止まります）。7.3.10（7.2 系は 7.2.14）以上になっていれば、何もしなくてかまいません。版は、システム管理者でログイン → 左のメニューの「システム設定」→「システムのバージョン情報」の「現在のバージョン」で確認できます。

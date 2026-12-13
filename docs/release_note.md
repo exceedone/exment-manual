@@ -99,8 +99,6 @@
 - To use an AI worker "On the server", install the package with `composer require anthropic-ai/sdk` and make `retry_after` of the queue longer than an AI work ("On the server" in [BYO AI: AI agents](/byo_ai)).
 
 ## v7.3.11 (2026/12/14)
-> <span class="red bold">If you run the update files (ExmentUpdateLinux.sh and so on) automatically (with cron or Task Scheduler)</span>: files downloaded before December 14, 2026 may stop just before the last step, the database update. Overwrite the file with the new one and run it once yourself (or run `php artisan exment:update --force` once). See [If you update automatically](/update_auto_force).
-
 <span class="red bold">How to update</span>
 
 From 7.3.10 or earlier, the usual steps are enough. **For most sites, steps 1 to 3 below are all you need.** The command to run is `php artisan exment:update --force`. Use `exment:upgrade` only if the dashboard shows a red notice after step 3.
@@ -153,6 +151,8 @@ php artisan exment:upgrade --force
     - Tests: a check against three kinds of mistakes that broke the code before ([#2991](https://github.com/exceedone/exment/pull/2991))
 
 ## v7.3.10 (2026/12/13)
+> <span class="red bold">If you run the update files (ExmentUpdateLinux.sh and so on) automatically (with cron or Task Scheduler)</span>: files downloaded before December 14, 2026 may stop just before the last step, the database update. Overwrite the file with the new one and run it once yourself (or run `php artisan exment:update --force` once). See [If you update automatically](/update_auto_force).
+
 <span class="red bold">Important: how to update (the same for every site)</span>
 
 No matter how you installed Exment, if the version is still 7.3.9 or earlier (7.2.13 or earlier for 7.2), do the following once (this includes sites that run composer update automatically: without it they stay on the previous version without any error). If it is already 7.3.10 (7.2.14) or later, you do not need to do anything. To see the version, log in as a system administrator and open "System Setting" in the left menu; it is "Current Version" under "System version information".
@@ -574,8 +574,6 @@ No matter how you installed Exment, if the version is still 7.3.9 or earlier (7.
     - Names and other values in the messages of plugins and errors are shown as text ([#2332](https://github.com/exceedone/exment/pull/2332), [#2337](https://github.com/exceedone/exment/pull/2337))
 
 ## v7.2.15 (2026/12/14)
-> <span class="red bold">If you run the update files (ExmentUpdateLinux.sh and so on) automatically (with cron or Task Scheduler)</span>: files downloaded before December 14, 2026 may stop just before the last step, the database update. Overwrite the file with the new one and run it once yourself (or run `php artisan exment:update --force` once). See [If you update automatically](/update_auto_force).
-
 <span class="red bold">How to update</span>
 
 From 7.2.14 or earlier (the site stays on 7.2; it does not move to 7.3). **For most sites, steps 1 to 4 below are all you need.** The command to run is `php artisan exment:update --force`. Use `exment:upgrade` only if the dashboard shows a red notice after step 4.
@@ -622,6 +620,8 @@ php artisan exment:upgrade --force
     - Restore: the site keeps its own `EXMENT_DB_DUMP_OPTIONS` and `EXMENT_DB_RESTORE_OPTIONS` ([#2998](https://github.com/exceedone/exment/pull/2998))
 
 ## v7.2.14 (2026/12/13)
+> <span class="red bold">If you run the update files (ExmentUpdateLinux.sh and so on) automatically (with cron or Task Scheduler)</span>: files downloaded before December 14, 2026 may stop just before the last step, the database update. Overwrite the file with the new one and run it once yourself (or run `php artisan exment:update --force` once). See [If you update automatically](/update_auto_force).
+
 <span class="red bold">Important: how to update (the same for every site)</span>
 
 No matter how you installed Exment, if the version is still 7.3.9 or earlier (7.2.13 or earlier for 7.2), do the following once (this includes sites that run composer update automatically: without it they stay on the previous version without any error). If it is already 7.3.10 (7.2.14) or later, you do not need to do anything. To see the version, log in as a system administrator and open "System Setting" in the left menu; it is "Current Version" under "System version information".
