@@ -30,9 +30,9 @@
 
 Exment 的页面位于哪个 URL，取决于安装站点时的版本。
 
-- **用 v8.0 的安装页面新安装的站点**：Exment 的页面位于“/app”（`ADMIN_ROUTE_PREFIX=app`）。但是，初始状态下打开“/”会转到“/app”（`.env` 中写有 `EXMENT_MANAGE_ROUTE_PREFIX` 的站点）。要把面向使用者的网站放在“/”，请在 `.env` 中设为 `EXMENT_MANAGE_ROUTE_PREFIX=`（空）（此值是为以后的版本准备的，v8.0 中还不使用）。另外，API 位于“/api”“/oauth”，因此在面向使用者的网站中，请不要使用以这些或 Exment 使用的词语（`publicform`・`forms`・`install`・`files` 等）开头的 URL。
+- **用 v8.0 的安装页面新安装的站点**：Exment 的页面位于“/app”（`ADMIN_ROUTE_PREFIX=app`）。但是，初始状态下打开“/”会转到“/app”（`.env` 中写有 `EXMENT_MANAGE_ROUTE_PREFIX` 的站点）。要把面向使用者的网站放在“/”，请在 `.env` 中设为 `EXMENT_MANAGE_ROUTE_PREFIX=`（空）。在 v8.0 中，此值只决定是否把“/”转到“/app”：设为空后，Exment 的页面、设置页面和登录仍在“/app”（登录为“/app/auth/login”）。如果使用配置缓存，请在之后执行 `php artisan config:clear`。另外，API 位于“/api”“/oauth”，因此在面向使用者的网站中，请不要使用以这些或 Exment 使用的词语（`publicform`・`forms`・`install`・`files` 等）开头的 URL。
 - **升级到 v8.0 的站点**：URL 保持升级前的样子。
-  - 用 v7.2.1～v7.3 新安装的站点，Exment 的页面位于“/”。要把面向使用者的网站放在“/”，请把 `.env` 的 `ADMIN_ROUTE_PREFIX` 设为“admin”等。
+  - 用 v7.2.1～v7.3 新安装的站点，Exment 的页面位于“/”。要把面向使用者的网站放在“/”，请把 `.env` 的 `ADMIN_ROUTE_PREFIX` 设为“admin”等。登录将变为“/admin/auth/login”。API 也会移到“/admin/api”“/admin/oauth”，如需像以前一样使用“/api”“/oauth”，请同时写上 `EXMENT_API_ROUTE_PREFIX=`（空）。请不要写 `EXMENT_MANAGE_ROUTE_PREFIX`（写了之后“/”会转到 Exment 的页面）。
   - v7.2.1 之前安装的站点，Exment 的页面位于“/admin”。“/”可以直接用于面向使用者的网站。
 
 详情请参阅[更改或删除 URL 中包含的“admin”](/zh/additional_prefix)。
