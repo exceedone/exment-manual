@@ -30,7 +30,7 @@ Se puede acceder al sitio para usuarios finales también después de instalar Ex
 
 Dónde están las pantallas de Exment depende de la versión con la que se instaló el sitio.
 
-- **Un sitio instalado de nuevo con la pantalla de instalación de v8.0**: las pantallas de Exment están en "/app" (`ADMIN_ROUTE_PREFIX=app`). Sin embargo, al principio, al abrir "/" se pasa a "/app" (en un sitio cuyo `.env` tiene `EXMENT_MANAGE_ROUTE_PREFIX`). Para poner el sitio para usuarios finales en "/", ponga `EXMENT_MANAGE_ROUTE_PREFIX=` (vacío) en `.env`. En v8.0 este valor solo decide si "/" pasa a "/app": si está vacío, las pantallas de Exment, la configuración y el inicio de sesión siguen en "/app" (el inicio de sesión es "/app/auth/login"). Si usa la caché de configuración, ejecute después `php artisan config:clear`. Además, la API está en "/api" y "/oauth", así que en el sitio para usuarios finales no use URL que empiecen por estas ni por las palabras que usa Exment (`publicform`, `forms`, `install`, `files`, etc.).
+- **Un sitio instalado de nuevo con la pantalla de instalación de v8.0**: las pantallas de Exment están en "/app" (`ADMIN_ROUTE_PREFIX=app`). Sin embargo, al principio, al abrir "/" se pasa a "/app" (en un sitio cuyo `.env` tiene `EXMENT_MANAGE_ROUTE_PREFIX`). Para poner el sitio para usuarios finales en "/", ponga `EXMENT_MANAGE_ROUTE_PREFIX=` (vacío) en `.env`. En v8.0 este valor solo decide si "/" pasa a "/app": si está vacío, las pantallas de Exment, la configuración y el inicio de sesión siguen en "/app" (el inicio de sesión es "/app/auth/login"; las pantallas de configuración están en "/app/system" y similares, no en "/app/manage"). Si usa la caché de configuración, ejecute después `php artisan config:clear`. Además, la API está en "/api" y "/oauth", así que en el sitio para usuarios finales no use URL que empiecen por estas ni por las palabras que usa Exment (`publicform`, `forms`, `install`, `files`, etc.).
 - **Un sitio actualizado a v8.0**: las URL siguen como estaban antes de la actualización.
   - En un sitio instalado de nuevo con v7.2.1 a v7.3, las pantallas de Exment están en "/". Para poner el sitio para usuarios finales en "/", ponga `ADMIN_ROUTE_PREFIX` de `.env` en "admin" u otro valor. El inicio de sesión pasa a ser "/admin/auth/login". La API también pasa a "/admin/api" y "/admin/oauth"; para mantenerla en "/api" y "/oauth", escriba además `EXMENT_API_ROUTE_PREFIX=` (vacío). No escriba `EXMENT_MANAGE_ROUTE_PREFIX` (con él, "/" pasa a las pantallas de Exment).
   - En un sitio instalado antes de v7.2.1, las pantallas de Exment están en "/admin". "/" se puede usar tal cual para el sitio para usuarios finales.
@@ -83,6 +83,8 @@ use Illuminate\Support\Facades\Route;
 ///// Página de lista
 Route::get('/', [\App\Http\Controllers\IndexController::class, 'index']);
 ~~~
+
+Nota: después de cambiar las rutas, por opcache pueden usarse las rutas anteriores durante unos 2 segundos como máximo (si usa la caché de rutas, ejecute `php artisan route:clear` o recargue PHP-FPM).
 
 #### Controller: controlador
 En la carpeta app/Http/Controllers, cree IndexController.php y escriba lo siguiente.
@@ -215,8 +217,11 @@ Se crea la pantalla de detalle de los datos. Añada lo siguiente en estos 3 arch
 routes/web.php
 ~~~
 ///// Página de detalle
-Route::get('/{id}', [\App\Http\Controllers\IndexController::class, 'show']);
+Route::get('/{id}', [\App\Http\Controllers\IndexController::class, 'show'])
+    ->where('id', '^(?!app|api|oauth|admin|publicformapi).*$');
 ~~~
+
+El `where` evita que el sitio para usuarios finales capture URL de un solo segmento como "/api", "/admin" y "/publicformapi" (sin él, los enlaces antiguos a "/admin" tampoco pasarían a "/app").
 
 
 app/Http/Controllers/IndexController.php (añadir debajo de la función index)

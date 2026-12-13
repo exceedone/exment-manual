@@ -30,7 +30,7 @@ Exment では、エンドポイント（URL の入り口）を変更すること
 
 Exment の画面がどの URL にあるかは、サイトを入れたときの版で変わります。
 
-- **v8.0 のセットアップの画面で新しく入れたサイト**：Exment の画面は「/app」にあります（`ADMIN_ROUTE_PREFIX=app`）。ただし、初めは「/」を開くと「/app」へ移ります（`.env` に `EXMENT_MANAGE_ROUTE_PREFIX` が書いてあるサイト）。利用者向けサイトを「/」に置くには、`.env` を `EXMENT_MANAGE_ROUTE_PREFIX=`（空）にしてください。v8.0 では、この値は「/」を「/app」へ移すかどうかだけに使います。空にしても、Exment の画面・設定の画面・ログインは「/app」のままです（ログインは「/app/auth/login」）。設定のキャッシュを使っているときは、そのあと `php artisan config:clear` を実行してください。また、API は「/api」「/oauth」にあるので、利用者向けサイトでは、これらと Exment が使う言葉（`publicform`・`forms`・`install`・`files` など）で始まる URL を使わないでください。
+- **v8.0 のセットアップの画面で新しく入れたサイト**：Exment の画面は「/app」にあります（`ADMIN_ROUTE_PREFIX=app`）。ただし、初めは「/」を開くと「/app」へ移ります（`.env` に `EXMENT_MANAGE_ROUTE_PREFIX` が書いてあるサイト）。利用者向けサイトを「/」に置くには、`.env` を `EXMENT_MANAGE_ROUTE_PREFIX=`（空）にしてください。v8.0 では、この値は「/」を「/app」へ移すかどうかだけに使います。空にしても、Exment の画面・設定の画面・ログインは「/app」のままです（ログインは「/app/auth/login」、設定の画面は「/app/system」など。「/app/manage」ではありません）。設定のキャッシュを使っているときは、そのあと `php artisan config:clear` を実行してください。また、API は「/api」「/oauth」にあるので、利用者向けサイトでは、これらと Exment が使う言葉（`publicform`・`forms`・`install`・`files` など）で始まる URL を使わないでください。
 - **v8.0 に上げたサイト**：URL は上げる前のままです。
   - v7.2.1〜v7.3 で新しく入れたサイトは、Exment の画面が「/」にあります。利用者向けサイトを「/」に置くには、`.env` の `ADMIN_ROUTE_PREFIX` を「admin」などにしてください。ログインは「/admin/auth/login」になります。API も「/admin/api」「/admin/oauth」へ移るので、今までどおり「/api」「/oauth」で使うときは、`EXMENT_API_ROUTE_PREFIX=`（空）も書いてください。`EXMENT_MANAGE_ROUTE_PREFIX` は書かないでください（書くと「/」が Exment の画面へ移ります）。
   - v7.2.1 より前に入れたサイトは、Exment の画面が「/admin」にあります。「/」はそのまま利用者向けサイトに使えます。
@@ -83,6 +83,8 @@ use Illuminate\Support\Facades\Route;
 ///// 一覧ページ
 Route::get('/', [\App\Http\Controllers\IndexController::class, 'index']);
 ~~~
+
+※ ルートを変えたあと、opcache のため最大 2 秒ほど前のルートが使われることがあります（ルートのキャッシュを使っているときは `php artisan route:clear` を実行するか、PHP-FPM を再読み込みしてください）。
 
 #### Controller：コントローラー
 app/Http/Controllers フォルダーに IndexController.php を作成し、次のように記述します。
@@ -215,8 +217,11 @@ resources/views に index.blade.php を作成し、次のように記述しま�
 routes/web.php
 ~~~
 ///// 詳細ページ
-Route::get('/{id}', [\App\Http\Controllers\IndexController::class, 'show']);
+Route::get('/{id}', [\App\Http\Controllers\IndexController::class, 'show'])
+    ->where('id', '^(?!app|api|oauth|admin|publicformapi).*$');
 ~~~
+
+`where` は、「/api」「/admin」「/publicformapi」のような 1 段の URL を利用者向けサイトが受け取らないようにするためのものです（ないと、古い「/admin」のリンクも「/app」へ移りません）。
 
 
 app/Http/Controllers/IndexController.php（index 関数の下に追記）

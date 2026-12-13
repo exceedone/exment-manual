@@ -30,7 +30,7 @@ Site cho người dùng vẫn truy cập được sau khi đã cài đặt Exmen
 
 Các màn hình của Exment nằm ở URL nào tùy thuộc vào phiên bản dùng khi cài site.
 
-- **Site cài mới bằng màn hình cài đặt của v8.0**: các màn hình của Exment nằm ở "/app" (`ADMIN_ROUTE_PREFIX=app`). Tuy nhiên, ban đầu khi mở "/" sẽ chuyển sang "/app" (với site có `EXMENT_MANAGE_ROUTE_PREFIX` trong `.env`). Để đặt site cho người dùng ở "/", hãy đặt `EXMENT_MANAGE_ROUTE_PREFIX=` (trống) trong `.env`. Ở v8.0, giá trị này chỉ quyết định "/" có chuyển sang "/app" hay không: để trống thì các màn hình của Exment, màn hình cài đặt và đăng nhập vẫn ở "/app" (đăng nhập là "/app/auth/login"). Nếu dùng cache cấu hình, hãy chạy `php artisan config:clear` sau đó. Ngoài ra, API nằm ở "/api" và "/oauth", nên trên site cho người dùng, đừng dùng URL bắt đầu bằng những từ này hoặc những từ mà Exment dùng (`publicform`, `forms`, `install`, `files` v.v.).
+- **Site cài mới bằng màn hình cài đặt của v8.0**: các màn hình của Exment nằm ở "/app" (`ADMIN_ROUTE_PREFIX=app`). Tuy nhiên, ban đầu khi mở "/" sẽ chuyển sang "/app" (với site có `EXMENT_MANAGE_ROUTE_PREFIX` trong `.env`). Để đặt site cho người dùng ở "/", hãy đặt `EXMENT_MANAGE_ROUTE_PREFIX=` (trống) trong `.env`. Ở v8.0, giá trị này chỉ quyết định "/" có chuyển sang "/app" hay không: để trống thì các màn hình của Exment, màn hình cài đặt và đăng nhập vẫn ở "/app" (đăng nhập là "/app/auth/login"; các màn hình cài đặt ở "/app/system" v.v., không phải "/app/manage"). Nếu dùng cache cấu hình, hãy chạy `php artisan config:clear` sau đó. Ngoài ra, API nằm ở "/api" và "/oauth", nên trên site cho người dùng, đừng dùng URL bắt đầu bằng những từ này hoặc những từ mà Exment dùng (`publicform`, `forms`, `install`, `files` v.v.).
 - **Site đã cập nhật lên v8.0**: URL giữ nguyên như trước khi cập nhật.
   - Với site cài mới bằng v7.2.1 đến v7.3, các màn hình của Exment nằm ở "/". Để đặt site cho người dùng ở "/", hãy đặt `ADMIN_ROUTE_PREFIX` trong `.env` thành "admin" hoặc giá trị tương tự. Khi đó đăng nhập là "/admin/auth/login". API cũng chuyển sang "/admin/api" và "/admin/oauth"; để giữ ở "/api" và "/oauth", hãy viết thêm `EXMENT_API_ROUTE_PREFIX=` (trống). Đừng viết `EXMENT_MANAGE_ROUTE_PREFIX` (nếu có, "/" sẽ chuyển sang các màn hình của Exment).
   - Với site cài trước v7.2.1, các màn hình của Exment nằm ở "/admin". Có thể dùng "/" cho site cho người dùng như hiện tại.
@@ -83,6 +83,8 @@ use Illuminate\Support\Facades\Route;
 ///// Trang danh sách
 Route::get('/', [\App\Http\Controllers\IndexController::class, 'index']);
 ~~~
+
+Lưu ý: sau khi sửa route, do opcache, route cũ có thể vẫn được dùng tối đa khoảng 2 giây (nếu dùng cache route, hãy chạy `php artisan route:clear` hoặc tải lại PHP-FPM).
 
 #### Controller: Controller
 Tạo IndexController.php trong thư mục app/Http/Controllers và viết như sau.
@@ -215,8 +217,11 @@ Tạo màn hình chi tiết dữ liệu. Viết thêm vào 3 tệp sau.
 routes/web.php
 ~~~
 ///// Trang chi tiết
-Route::get('/{id}', [\App\Http\Controllers\IndexController::class, 'show']);
+Route::get('/{id}', [\App\Http\Controllers\IndexController::class, 'show'])
+    ->where('id', '^(?!app|api|oauth|admin|publicformapi).*$');
 ~~~
+
+`where` giúp site cho người dùng không bắt các URL một cấp như "/api", "/admin", "/publicformapi" (nếu không có, các liên kết "/admin" cũ cũng không chuyển sang "/app").
 
 
 app/Http/Controllers/IndexController.php (viết thêm bên dưới hàm index)

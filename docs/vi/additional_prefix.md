@@ -53,7 +53,7 @@ Trang thiết lập của v8.0.0 có ba ô cho tiền tố của URL.
 | ---- | ---- | ---- |
 | Site công khai | (trống) | `EXMENT_PUBLIC_ROUTE_PREFIX` |
 | Màn hình | `app` (ví dụ `http://localhost/app`) | `ADMIN_ROUTE_PREFIX` |
-| Cài đặt | `admin` (để dành cho phiên bản sau; chưa dùng) | `EXMENT_MANAGE_ROUTE_PREFIX` |
+| Cài đặt | `admin` (ở v8.0 chỉ quyết định "/" có chuyển sang các màn hình hay không; các màn hình cài đặt vẫn nằm dưới tiền tố màn hình, ví dụ `/app/system`) | `EXMENT_MANAGE_ROUTE_PREFIX` |
 
 - Trang cài bằng trang này có API tách khỏi màn hình, ở `/api` và `/oauth` (`EXMENT_API_ROUTE_PREFIX=` để trống).
 - Trang cập nhật từ v7.3 giữ nguyên mọi URL, kể cả API (`/admin/api` trên trang có "admin"). Khi `.env` không có `EXMENT_API_ROUTE_PREFIX`, API vẫn ở dưới `ADMIN_ROUTE_PREFIX` như trước.

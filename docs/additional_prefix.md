@@ -54,7 +54,7 @@ The setup page of v8.0.0 has three fields for the prefixes of the URLs.
 | ---- | ---- | ---- |
 | Public site | (empty) | `EXMENT_PUBLIC_ROUTE_PREFIX` |
 | Screens | `app` (e.g. `http://localhost/app`) | `ADMIN_ROUTE_PREFIX` |
-| Settings | `admin` (kept for a later version; not used yet) | `EXMENT_MANAGE_ROUTE_PREFIX` |
+| Settings | `admin` (in v8.0 it only decides whether "/" moves on to the screens; the settings screens stay under the screens prefix, e.g. `/app/system`) | `EXMENT_MANAGE_ROUTE_PREFIX` |
 
 - A site installed on this page has the API apart from the screens, at `/api` and `/oauth` (`EXMENT_API_ROUTE_PREFIX=` empty).
 - A site updated from v7.3 keeps all its URLs, the API included (`/admin/api` on a site with "admin"). Without `EXMENT_API_ROUTE_PREFIX` in `.env`, the API is under `ADMIN_ROUTE_PREFIX` as before.
