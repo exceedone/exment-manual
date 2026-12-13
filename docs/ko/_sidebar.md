@@ -106,6 +106,7 @@
         * [Backlog 가져오기](/ko/plugin_pm_backlog)
       * [서포트 데스크](/ko/plugin_support_desk)
       * [Groupware](/ko/plugin_groupware)
+      * [SNS 도구](/ko/plugin_sns)
       * [영업](/ko/plugin_crm)
       * [장표](/ko/plugin_sales)
       * [자산 관리](/ko/plugin_assets)

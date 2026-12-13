@@ -25,6 +25,7 @@
   * [国別のアクセス制限](/ja/country_filter)
   * [決まった時間の処理](/ja/scheduled_jobs)
   * [ログの管理](/ja/log_management)
+  * [ストレージの使用量](/ja/storage_usage)
   * [インサイト](/ja/insights)
   * [権限の見直し（棚卸し）](/ja/access_review)
   * [国別のアクセス制限](/ja/country_filter)
@@ -36,9 +37,9 @@
 
 * 【3. ログイン設定】
   * [ログイン設定](/ja/login_setting)
-  * [2段階認証設定](/ja/login_2factor_setting)
+  * [二要素認証設定](/ja/login_2factor_setting)
   * [SSO認証設定](/ja/login_sso)
-  * [ログイン(2段階認証)](/ja/login_2factor)
+  * [ログイン(二要素認証)](/ja/login_2factor)
 
 * 【4. テーブル設定】
   * [スタジオ](/ja/studio)
@@ -135,6 +136,7 @@
         * [Backlog の取りこみ](/ja/plugin_pm_backlog)
       * [サポートデスク](/ja/plugin_support_desk)
       * [Groupware](/ja/plugin_groupware)
+      * [SNS ツール](/ja/plugin_sns)
       * [営業（CRM）](/ja/plugin_crm)
       * [帳票（Sales）](/ja/plugin_sales)
       * [資産の管理](/ja/plugin_assets)
@@ -187,6 +189,7 @@
     * [エクスポート](/ja/plugin_quickstart_export)
     * [ドキュメント](/ja/plugin_quickstart_document)
     * [Docurain(PDF出力)](/ja/plugin_quickstart_docurain)
+    * [列の種類](/ja/plugin_quickstart_column)
   * [プラグインリファレンス](/ja/plugin_reference)
   * [プラグインリファレンス(CRUDページ)](/ja/plugin_reference_crud)
   * [プラグインの秘密と APP_KEY](/ja/plugin_app_key)

@@ -29,6 +29,34 @@ A plugin that takes the issues, comments, attachments, wiki, shared files and pu
 - The server can connect to the Backlog space by https
 
 ## Settings
+<svg class="flow" viewBox="0 0 760 174" role="img" aria-label="The flow when you set it up the first time">
+<title>Prepare theAPI key → Install theplugin → Add aconnection → Match statusesand users → Sync now →automatic</title>
+<defs><marker id="pmc1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="head" d="M0 0L10 5L0 10z"/></marker></defs>
+<rect class="box group" x="6" y="14" width="748" height="66" rx="10"/>
+<text class="left" x="18" y="47">Backlog</text>
+<rect class="box main" x="160" y="22" width="128" height="50" rx="8"/>
+<text x="224" y="38" style="font-size:13px">Prepare the</text>
+<text x="224" y="56" style="font-size:13px">API key</text>
+<rect class="box group" x="6" y="92" width="748" height="66" rx="10"/>
+<text class="left" x="18" y="125">Exment</text>
+<rect class="box" x="160" y="100" width="125" height="50" rx="8"/>
+<text x="222" y="116" style="font-size:13px">Install the</text>
+<text x="222" y="134" style="font-size:13px">plugin</text>
+<rect class="box" x="315" y="100" width="125" height="50" rx="8"/>
+<text x="378" y="116" style="font-size:13px">Add a</text>
+<text x="378" y="134" style="font-size:13px">connection</text>
+<path class="line" marker-end="url(#pmc1)" d="M285 125H313"/>
+<rect class="box" x="470" y="100" width="125" height="50" rx="8"/>
+<text x="532" y="116" style="font-size:13px">Match statuses</text>
+<text x="532" y="134" style="font-size:13px">and users</text>
+<path class="line" marker-end="url(#pmc1)" d="M440 125H468"/>
+<rect class="box" x="625" y="100" width="125" height="50" rx="8"/>
+<text x="688" y="116" style="font-size:13px">Sync now →</text>
+<text x="688" y="134" style="font-size:13px">automatic</text>
+<path class="line" marker-end="url(#pmc1)" d="M595 125H623"/>
+<path class="line" marker-end="url(#pmc1)" d="M224 72V86H222V98"/>
+</svg>
+
 1. Install the plugin ([Official plugins and packs](/plugin_official)). The plugin's tables `pmbl_connections`, `pmbl_links` and `pmbl_runs` are made.
 2. Open "Backlog link" (`/plugins/exment_pm_backlog`) and press [Add a connection]. Enter the URL of the Backlog space, the API key, the project key, the Exment project to import into, and the interval (30 minutes at first, 5 minutes or more).
 3. In "Mapping", match Backlog's statuses, types, priorities, categories, milestones, resolutions and users to Exment's. You can also use [Reload and make the missing statuses, types, categories and milestones]. Users are matched by email address; for people who do not match, choose on the screen.

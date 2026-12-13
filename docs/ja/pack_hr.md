@@ -19,12 +19,38 @@
 - 契約社員の契約の期限や、資格の期限を逃したくないところ。
 
 ## 仕事の流れ
-```
-人事：社員名簿に登録する（入社日・所属・雇用形態・契約や資格の期限）
-入社・退社が決まったら：手続きを作る（種類・予定日・担当者）→ やることを足す（内容・担当・期限）
-  → 7 日前に知らせ → 担当がやることを完了にする → 手続きを完了にする
-社員：人事のアプリの名簿で、名前・所属・内線を探す
-```
+<svg class="flow" viewBox="0 0 760 200" role="img" aria-label="仕事の流れ">
+<title>社員名簿に登録する → 入社・退社で手続きを作る → やることを足す（担当・期限） → 7 日前に知らせ → やることを完了にする → 手続きを完了にする</title>
+<defs><marker id="wf9" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="head" d="M0 0L10 5L0 10z"/></marker></defs>
+<rect class="box group" x="6" y="14" width="748" height="66" rx="10"/>
+<text class="left" x="18" y="47">人事</text>
+<rect class="box main" x="160" y="22" width="150" height="50" rx="8"/>
+<text x="235" y="38" style="font-size:13px">社員名簿に</text>
+<text x="235" y="56" style="font-size:13px">登録する</text>
+<rect class="box" x="340" y="22" width="150" height="50" rx="8"/>
+<text x="415" y="38" style="font-size:13px">入社・退社で</text>
+<text x="415" y="56" style="font-size:13px">手続きを作る</text>
+<path class="line" marker-end="url(#wf9)" d="M310 47H338"/>
+<rect class="box" x="520" y="22" width="150" height="50" rx="8"/>
+<text x="595" y="38" style="font-size:13px">やることを足す</text>
+<text x="595" y="56" style="font-size:13px">（担当・期限）</text>
+<path class="line" marker-end="url(#wf9)" d="M490 47H518"/>
+<rect class="box group" x="6" y="92" width="748" height="66" rx="10"/>
+<text class="left" x="18" y="125">担当者</text>
+<rect class="box" x="160" y="100" width="150" height="50" rx="8"/>
+<text x="235" y="116" style="font-size:13px">7 日前に</text>
+<text x="235" y="134" style="font-size:13px">知らせ</text>
+<rect class="box" x="340" y="100" width="150" height="50" rx="8"/>
+<text x="415" y="116" style="font-size:13px">やることを</text>
+<text x="415" y="134" style="font-size:13px">完了にする</text>
+<path class="line" marker-end="url(#wf9)" d="M310 125H338"/>
+<rect class="box" x="520" y="100" width="150" height="50" rx="8"/>
+<text x="595" y="116" style="font-size:13px">手続きを</text>
+<text x="595" y="134" style="font-size:13px">完了にする</text>
+<path class="line" marker-end="url(#wf9)" d="M490 125H518"/>
+<path class="line" marker-end="url(#wf9)" d="M595 72V86H235V98"/>
+<text class="sub" x="380" y="186">社員は、人事のアプリの名簿で、名前・所属・内線を探せます</text>
+</svg>
 
 ## 最初の設定
 1. 人事の人を役割グループ「人事・総務」に、社員を「社員」に入れます。

@@ -83,6 +83,8 @@ Exment のデータベースには、次のどれかが必要です。
 - MariaDB 10.11以上
 - SQL Server 13.0.0以上（画面からの自動のバックアップ・リストアには対応していません。[SQL Server のバックアップ・リストア](/ja/backup_sqlserver)の手順で行います）
 
+MySQL・MariaDB では、サーバーで `local_infile` を ON にしてください（my.cnf の `[mysqld]` に `local_infile=1`、または `SET GLOBAL local_infile=1;`）。リストアは、カスタムテーブルのデータを `LOAD DATA LOCAL INFILE` で入れます。MySQL 8 では初期値が OFF で、そのままだとリストアはデータベースを変える前に止まります。クライアント側（PDO のオプション `PDO::MYSQL_ATTR_LOCAL_INFILE`）は Exment が自分で ON にします。[MySQL](/ja/install_mysql)・[バックアップ](/ja/backup)もご覧ください。
+
 ### データベース環境構築
 データベースサーバーをまだ用意していないときは、先に用意してください（すでにあるときは、いりません）。手順は、次のページをご覧ください。
 
@@ -111,9 +113,9 @@ GRANT ALL PRIVILEGES ON exment_database.* TO 'exment_user'@'localhost';
 
 ## 動作環境
 ### サーバー
-- PHP 8.3以上（Exment 7.4.0 から。Laravel 13 の要件です）。Exment 7.0.0〜7.3.x は PHP 8.2 以上です。PHP 8.2 のセキュリティサポートは 2026-12-31 までなので、8.3 以上をおすすめします
+- PHP 8.3以上（Exment 8.0.0 から。Laravel 13 の要件です）。Exment 7.0.0〜7.3.x は PHP 8.2 以上です。PHP 8.2 のセキュリティサポートは 2026-12-31 までなので、8.3 以上をおすすめします
     - PHP を更新したあとは、Exment のフォルダーで `composer install` を実行し、画面が表示されることを確認してください。
-- Laravel 13.X（Exment 7.4.0 から）。Exment 7.0.0〜7.3.x は Laravel 12.X です
+- Laravel 13.X（Exment 8.0.0 から）。Exment 7.0.0〜7.3.x は Laravel 12.X です
 - ※Exment v6.x の場合は、PHP 8.2、Laravel 10.X です。
 - データベース：以下のいずれか
     - MySQL 8.0以上

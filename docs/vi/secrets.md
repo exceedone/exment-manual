@@ -157,6 +157,10 @@ Cache cấu hình tạo bằng `php artisan config:cache` không bao giờ chứ
 - Trong khi `config:cache`, `optimize` hoặc `config:show` chạy, bí mật của dịch vụ không được áp dụng.
 - Khi có cache cấu hình, bí mật của dịch vụ được áp dụng trong bộ nhớ mỗi lần Exment khởi động.
 
+## APP_KEY khi cài đặt (từ v8.0.0)
+- Khi cài đặt (trang thiết lập và `php artisan exment:install`), nếu `APP_KEY` trong `.env` trống hoặc là khóa có sẵn trong tệp zip tải về cũ, một `APP_KEY` mới được tạo. Trang đã cài đặt thì không bị thay đổi.
+- Trên trang mà `APP_KEY` vẫn là khóa phát hành sẵn, quản trị viên hệ thống thấy cảnh báo trên bảng điều khiển và trong [Kiểm tra bảo mật](/vi/security_check), kèm các bước: sao lưu (`php artisan exment:backup`), rồi chạy `php artisan exment:app-key rotate` và `php artisan exment:app-key migrate`. Khi `php artisan exment:app-key status` không còn gì, chạy `php artisan exment:app-key forget-previous`. Mọi người đăng nhập lại. Xem "Đổi APP_KEY" bên dưới.
+
 ## Đổi APP_KEY
 Khi người biết `APP_KEY` thay đổi, hoặc khi quy định yêu cầu đổi định kỳ, hãy đổi bằng `php artisan exment:app-key`.  
 Nếu chỉ đổi `APP_KEY` bằng `php artisan key:generate`, các giá trị mã hóa bằng `APP_KEY` cũ sẽ không đọc được nữa. `exment:app-key` vẫn giữ cho `APP_KEY` cũ đọc được trong khi chuyển các giá trị sang khóa mới.

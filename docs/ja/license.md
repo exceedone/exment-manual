@@ -30,7 +30,7 @@ https://sabre.io/dav/
 #### PhpSpreadsheet
 https://github.com/phpoffice/phpspreadsheet
 
-#### OpenSpout （v7.4 から）
+#### OpenSpout （v8.0 から）
 https://github.com/openspout/openspout
 
 #### SpOut （v7.3 まで）

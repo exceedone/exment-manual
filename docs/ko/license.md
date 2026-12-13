@@ -27,7 +27,7 @@ https://dbushell.com/Nestable/
 #### PhpSpreadsheet
 https://github.com/phpoffice/phpspreadsheet
 
-#### OpenSpout (v7.4부터)
+#### OpenSpout (v8.0부터)
 https://github.com/openspout/openspout
 
 #### SpOut (v7.3까지)

@@ -17,19 +17,13 @@ Exment에서는 [로그인 설정](/ko/login_setting)에서 싱글 사인온을 
 
 1. 다음 명령을 Exment의 루트 디렉터리에서 실행합니다.
 
-v7.4 이후:
-
 ~~~
-composer require onelogin/php-saml
+composer require -W onelogin/php-saml:^4.6 robrichards/xmlseclibs:^4.0.2 laravel/socialite:5.30.0
 ~~~
 
-v7.3까지:
+> ※`laravel/socialite:5.30.0`도 함께 지정합니다. onelogin/php-saml 4.6이 사용하는 robrichards/xmlseclibs 4는 phpseclib 3에서만 동작하고, laravel/socialite 5.30.1 이상은 phpseclib 4에서만 동작하기 때문입니다. 지정하지 않으면 새로 설치한 Exment 8.0에서 "Your requirements could not be resolved"로 명령이 멈춥니다. 이때 guzzlehttp/guzzle은 7.x가 되지만, Exment는 7.x·8.x 모두에서 동작합니다.
 
-~~~
-composer require aacotroneo/laravel-saml2
-~~~
-
-※v7.4는 v7.3까지의 패키지가 설치된 상태에서도 동작합니다. 서명을 사용할 때는 IdP의 서명 알고리즘이 맞는지(기본값 SHA-256) 확인하십시오.
+> ※Exment v7.3.10·v7.2.14 이상용 명령입니다. 이전 버전은 `aacotroneo/laravel-saml2`를 사용했습니다. 이전 버전에서 SAML을 쓰는 사이트는 [업데이트](/ko/update)의 절차로 onelogin/php-saml 4.6으로 바꾸세요.
 
 2. 각 SAML 공급자에서 Exment용 애플리케이션을 만듭니다.  
 ※ callback URL은 다음과 같습니다.  

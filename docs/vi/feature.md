@@ -30,6 +30,14 @@ Vì có nhiều tính năng, "Tính năng của Exment" được chia thành 4 t
 - Thẻ đã mở được ghi nhớ trong khi thẻ trình duyệt còn mở. `#core`, `#integration`, `#ai`, `#plugin` trong URL sẽ mở thẻ đó.
 - Người làm plugin có thể chọn thẻ cho tính năng của mình bằng `category` của `Features::register()`.
 
+### Nhóm và tiêu đề (từ v8.0.0)
+- Các tab có nhiều tính năng hiện tiêu đề theo lĩnh vực (ứng dụng nghiệp vụ, gói và chứng từ, dữ liệu và tệp, màn hình, bảo mật và nhật ký, vận hành và bảo trì, thông báo, API và kết nối). Nhấn vào tiêu đề để thu gọn nhóm. Trình duyệt ghi nhớ điều này.
+- Tính năng đang tắt hiện mờ.
+- Trình duyệt ghi nhớ bộ lọc "đang dùng / không dùng".
+- Mỗi dòng tính năng của Exment có liên kết đến hướng dẫn.
+- Số đếm trên các tab thay đổi theo tìm kiếm.
+- Trên trang cài mới bằng v8.0.0, trang này ở "Quản trị: Cài đặt" → "Quản lý tính năng".
+
 ## Tính năng của Exment
 Đây là các tính năng mới của bản thân Exment. Hiện có các tính năng sau.
 
@@ -68,6 +76,25 @@ Cột trạng thái hiện như sau.
 ※Việc có sử dụng API, biểu mẫu công khai, v.v. hay không vẫn nằm ở [Thiết lập hệ thống](/vi/system_setting) như trước.
 
 <!-- Ảnh màn hình: một dòng tính năng của Exment (Sử dụng, Người được sử dụng, Menu) (img/feature/feature_core.png). Chụp sau khi #1861 được merge -->
+
+### Mới trong v8.0 (ban đầu tắt)
+| Tính năng | Chức năng | Khóa |
+| ---- | ---- | ---- |
+| Plugin trong mẫu | Mẫu mang theo các plugin mà bảng của nó cần ([Mẫu](/vi/template)) | `template_plugins` |
+| Site công khai | Biểu mẫu công khai cũng mở ở `forms` dưới tiền tố của site công khai (`EXMENT_PUBLIC_ROUTE_PREFIX`), ví dụ `/forms/...`. Các URL `/publicform/...` vẫn dùng được | `public_site` |
+| Cột có kiểu (chuyển đổi cách lưu) | Thử nghiệm. Xem bên dưới | `storage_conversion` |
+
+#### Cột có kiểu (chuyển đổi cách lưu, thử nghiệm)
+Các cột một giá trị của bảng có thể được lưu trong cột thông thường thay vì JSON, để tìm kiếm, sắp xếp và tính tổng dùng được chỉ mục. Đây là tính năng thử nghiệm và tắt theo mặc định.
+
+1. Đặt `EXMENT_STORAGE_CONVERSION_ENABLED=true` trong `.env`, rồi chạy `php artisan config:clear` và `php artisan queue:restart`. Trước đó, tính năng không có trong danh sách và không mở được trang của nó.
+2. Chạy một queue worker nhận hàng đợi lưu trữ, ví dụ `php artisan queue:work --queue=exment-storage,default`.
+3. Bật "Cột có kiểu (chuyển đổi cách lưu)" trên trang này.
+4. Mở "Chuyển đổi cách lưu bảng" (trong "Quản trị: Cài đặt") và chuyển đổi bảng từng bước (chuẩn bị, sao chép, kiểm tra, chuyển, dọn dẹp). Bước nào cũng quay lại JSON được.
+
+- <span class="red bold">Hãy sao lưu trước khi chuyển đổi.</span>
+- Cột có nhiều giá trị vẫn ở JSON. Trên MariaDB, bộ lọc trên cột lựa chọn chưa nhanh hơn.
+- Với `EXMENT_STORAGE_NEW_TABLE_MODE=column`, bảng mới được tạo bằng cột có kiểu (chỉ khi cả hai công tắc đều bật).
 
 ## Plugin
 Các plugin đã cài đặt cũng nằm trên cùng màn hình.  

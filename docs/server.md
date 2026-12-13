@@ -83,6 +83,8 @@ The database of Exment must be one of the following.
 - MariaDB 10.11 or higher
 - SQL Server 13.0.0 or higher (the automatic backup and restore on the screen do not support it; follow [Backup and restore of SQL Server](/backup_sqlserver))
 
+For MySQL and MariaDB, `local_infile` must be ON on the server (`local_infile=1` under `[mysqld]` in my.cnf, or `SET GLOBAL local_infile=1;`). Restore loads the data of the custom tables with `LOAD DATA LOCAL INFILE`; it is OFF by default on MySQL 8, and then the restore stops before it changes the database. Exment turns on the client side (the PDO option `PDO::MYSQL_ATTR_LOCAL_INFILE`) itself. See [MySQL](/install_mysql) and [Backup](/backup).
+
 ### Database environment construction
 If you have not prepared a database server yet, prepare it first (not needed if you already have one). See the following pages for the steps.
 
@@ -111,9 +113,9 @@ When the environment is ready, install the Exment application by one of the foll
 
 ## Operating environment
 ### server
-- PHP 8.3 or higher (from Exment 7.4.0, the requirement of Laravel 13). Exment 7.0.0 to 7.3.x needs PHP 8.2 or higher. The security support of PHP 8.2 ends on 2026-12-31, so we recommend 8.3 or higher
+- PHP 8.3 or higher (from Exment 8.0.0, the requirement of Laravel 13). Exment 7.0.0 to 7.3.x needs PHP 8.2 or higher. The security support of PHP 8.2 ends on 2026-12-31, so we recommend 8.3 or higher
     - After updating PHP, run `composer install` in the Exment folder and check that the screens open.
-- Laravel 13.X (from Exment 7.4.0). Exment 7.0.0 to 7.3.x uses Laravel 12.X
+- Laravel 13.X (from Exment 8.0.0). Exment 7.0.0 to 7.3.x uses Laravel 12.X
 - Note: Exment v6.x uses PHP 8.2 and Laravel 10.X.
 - Database: one of the following
     - MySQL 8.0 or higher

@@ -17,19 +17,13 @@
 
 1. 在 Exment 的根目录执行下面的命令。
 
-v7.4 及以后：
-
 ~~~
-composer require onelogin/php-saml
+composer require -W onelogin/php-saml:^4.6 robrichards/xmlseclibs:^4.0.2 laravel/socialite:5.30.0
 ~~~
 
-至 v7.3：
+> ※请同时指定 `laravel/socialite:5.30.0`。onelogin/php-saml 4.6 使用的 robrichards/xmlseclibs 4 仅支持 phpseclib 3，而 laravel/socialite 5.30.1 及以后仅支持 phpseclib 4。不指定时，在新安装的 Exment 8.0 中，命令会以“Your requirements could not be resolved”停止。此时 guzzlehttp/guzzle 为 7.x；Exment 在 7.x 和 8.x 下都能运行。
 
-~~~
-composer require aacotroneo/laravel-saml2
-~~~
-
-※v7.4 在保留 v7.3 的包时也能运行。使用签名时，请确认 IdP 的签名算法是否一致（默认为 SHA-256）。
+> ※此命令适用于 Exment v7.3.10・v7.2.14 及以后。以前的版本使用 `aacotroneo/laravel-saml2`。在以前的版本中使用 SAML 的站点，请按照[更新](/zh/update)的步骤改为 onelogin/php-saml 4.6。
 
 2. 在各 SAML 提供商中创建 Exment 用的应用程序。  
 ※callback URL 如下。  
