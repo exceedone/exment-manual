@@ -291,7 +291,7 @@ Vì vậy, trình duyệt của người dùng cần kết nối được đến
 
 - Chạy lệnh sau.
 
-Từ v7.4:
+Từ v8.0:
 
 ~~~
 composer require azure-oss/storage-blob-flysystem
@@ -303,7 +303,7 @@ composer require azure-oss/storage-blob-flysystem
 composer require league/flysystem-azure-blob-storage ~3.0
 ~~~
 
-※v7.4 vẫn chạy với gói của v7.3. Khi muốn đổi, trước tiên hãy chạy `composer remove league/flysystem-azure-blob-storage`. Cấu hình (.env) không thay đổi.
+※v8.0 vẫn chạy với gói của v7.3. Khi muốn đổi, trước tiên hãy chạy `composer remove league/flysystem-azure-blob-storage`. Cấu hình (.env) không thay đổi.
 
 - Mở "config/filesystems.php" và kiểm tra giá trị thiết lập của "disks.azure".  
 Nếu chưa có, hãy thêm thiết lập sau.

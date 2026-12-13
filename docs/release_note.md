@@ -1,40 +1,32 @@
 # Release notes
 * Click [here](/patch_weakness) for the patch / vulnerability list.
 
-## v7.5.0 (draft: the date is set on the release day)
-- **BYO AI: AI agents** ([BYO AI: AI agents](/byo_ai)). Off by default.
-    - In a step of a workflow (or from a plugin), the AI people already use (Claude and others) writes drafts. People connect their own AI through MCP, take the work and give a plan; Exment checks and writes it; people check it on the page of the data, correct it and move on. It can be undone.
-    - The settings of the AI workers, the "Description for the workers" of the workflow actions, the API key scope "Do the work of AI workers", the list of the AI works (system administrators and Audit).
-    - "Not given to AI" of a column, "Hidden from AI" of a table, and masking. They work for the plain MCP answers too.
-- <span class="red bold">Phone numbers, mail addresses and the like in the MCP answers become "＊＊＊".</span> Masking is on by default, also on a site that was updated. Turn off the patterns the AI should read on the page "BYO AI: masking".
-- To use an AI worker "On the server", install the package with `composer require anthropic-ai/sdk` and make `retry_after` of the queue longer than an AI work ("On the server" in [BYO AI: AI agents](/byo_ai)).
-
-## v7.4.0 (2026/XX/XX)
-- <span class="red bold">The first version of 7.4. Exment moves to Laravel 13 and needs PHP 8.3 or higher.</span> It has all the fixes up to v7.3.8.
-- How to update: <span class="red bold">from 7.3, `composer update` alone does not update Exment.</span> On a composer site, change `composer.json` for 7.4 (update to v7.3.8 first, then `php artisan exment:prepare-74 --write`), run `composer update -W`, then `php artisan exment:update`. On a zip site, replace the files and press the "Update" button on the dashboard. <span class="red bold">Before the update, always read "[Update to v7.4](/update/v7_4_0)".</span>
+## v8.0.0 (draft: the date is set on the release day)
+- <span class="red bold">v7.4 became v8.0 (Laravel 13, PHP 8.3 or later).</span> Update from v7.3.x with the three steps of [Update to v8.0.0](/update/v8_0_0). `composer update` alone does not bring a site to v8.0.
+- A site updated from v7.3 keeps the API at `/admin/api`. Only a new install uses `/api`.
+- The changes: see "What changes in v8.0" of [Update to v8.0.0](/update/v8_0_0).
 - The database is updated (new tables, columns and menus). Run `exment:update` and keep cron (`php artisan schedule:run`) running.
 - <span class="red bold">Every new feature is off at first.</span> The update does not change the screens or the menus. Turn on the features to use in [Feature Management](/feature). The API, and the users' API keys and MCP, also work only on a site that turned them on.
-- Sites that log in with SAML need `onelogin/php-saml` (see "Requirements change" below).
 - Use the latest version of each official plugin.
 
 ### Requirements change
-- **Laravel 13**, **PHP 8.3 to 8.5** (8.4 recommended). Exment cannot be updated to 7.4 on PHP 8.2: update PHP first ([#2516](https://github.com/exceedone/exment/pull/2516)).
+- **Laravel 13**, **PHP 8.3 to 8.5** (8.4 recommended). Exment cannot be updated to 8.0 on PHP 8.2: update PHP first ([#2516](https://github.com/exceedone/exment/pull/2516)).
 - **Database: MySQL 8.0 or higher, MariaDB 10.11 or higher** (SQL Server 2016 or higher, no change). On an older database, `exment:update`, `exment:install` and the "Update" button of the dashboard stop without changing anything, and show the version required and yours ([#2648](https://github.com/exceedone/exment/pull/2648), [#2657](https://github.com/exceedone/exment/pull/2657), [#2699](https://github.com/exceedone/exment/pull/2699)).
 - **exceedone/exment-admin-core 3.x** (`^3.0`), the library of the admin screens ([#2516](https://github.com/exceedone/exment/pull/2516)).
 - **PhpSpreadsheet 2** (`^2.4.10`; 1.x cannot be installed on PHP 8.5). Reading Excel and CSV files uses openspout instead of spout, which is no longer developed ([#2646](https://github.com/exceedone/exment/pull/2646), [#2659](https://github.com/exceedone/exment/pull/2659)).
-- **The SAML login uses `onelogin/php-saml`**: `aacotroneo/laravel-saml2`, no longer developed, is not used any more. A SAML site needs `onelogin/php-saml` (`composer require onelogin/php-saml:^4.3`; the composer.json of Exment only lists it in `suggest`, so it is not installed by itself). The settings do not change ([#2654](https://github.com/exceedone/exment/pull/2654), [#2778](https://github.com/exceedone/exment/pull/2778)).
+- **The SAML login uses `onelogin/php-saml` 4.6 or later**: `aacotroneo/laravel-saml2`, no longer developed, is not used any more. On an update from v7.3, `php artisan exment:update` replaces it. On a new install that uses SAML, install it with the command of [SAML](/login_saml) (with `laravel/socialite:5.30.0`). The settings do not change ([#2654](https://github.com/exceedone/exment/pull/2654), [#2964](https://github.com/exceedone/exment/pull/2964), [#2980](https://github.com/exceedone/exment/pull/2980))
 - **Files on Azure use `azure-oss/storage-blob-flysystem`**: `league/flysystem-azure-blob-storage` still works, but changing it is recommended ([#2653](https://github.com/exceedone/exment/pull/2653)).
 - Packages not used are taken out (`webpatser/laravel-uuid`, `kylekatarnls/update-helper`, `lcobucci/jwt`, `fzaninotto/faker`, `intervention/image`) ([#2647](https://github.com/exceedone/exment/pull/2647), [#2652](https://github.com/exceedone/exment/pull/2652)).
-- Installers: the one-command installer for Linux servers and the CloudFormation and Azure templates (Ubuntu 24.04) are for 7.4 ([#2369](https://github.com/exceedone/exment/pull/2369), [#2390](https://github.com/exceedone/exment/pull/2390)).
+- Installers: the one-command installer for Linux servers and the CloudFormation and Azure templates (Ubuntu 24.04) are for 8.0 ([#2369](https://github.com/exceedone/exment/pull/2369), [#2390](https://github.com/exceedone/exment/pull/2390)).
 
 ### Behaviour changes
 - <span class="red bold">A save over a newer one is stopped (on from the start).</span> While a person edits a record, if another person or something running in the background (a workflow, data sync, an automation, a plugin and so on) changes the record (or its child rows on the form), the save stops and shows who changed which columns and when. The values entered stay, and [Overwrite anyway] saves them. The API checks only when If-Match (ETag) is sent (without it, it saves as before). To overwrite with the later save as before, turn off "Stop a save over a newer one" in the advanced settings of "System Setting" ([#2420](https://github.com/exceedone/exment/pull/2420)).
 - <span class="red bold">The client secrets of the API clients are stored hashed.</span> `exment:update` hashes the existing client secrets too, so after the update the API settings screen cannot show them (the existing client secrets keep working). Note them before the update. To go back to 7.3, restore the database from the backup too ([#2516](https://github.com/exceedone/exment/pull/2516)).
-- <span class="red bold">API tokens are taken from `/admin/oauth/token`.</span> `/oauth/token` and the other URLs without `/admin` return 404 ([#2516](https://github.com/exceedone/exment/pull/2516)).
+- <span class="red bold">The URLs of the API and OAuth:</span> a site updated from v7.3 keeps them under the same prefix as the screens (e.g. `/admin/api`, `/admin/oauth/token`); `/oauth/token` and the other URLs without the prefix return 404. A site newly installed on the setup screen of v8.0 uses `/api` and `/oauth` ([#2516](https://github.com/exceedone/exment/pull/2516), [#2884](https://github.com/exceedone/exment/pull/2884))
 - Notification mails: the rule not to send the notification of a save of the same record to the same person again within 5 minutes now works (it did not before), so fewer mails may be sent. To send at every save, put `EXMENT_NOTIFY_SAVED_SKIP_MINUTES=0` in `.env` ([#2516](https://github.com/exceedone/exment/pull/2516)).
 - Image columns: the content of the file is checked too, not only its name (extension); a file that is not an image is refused ([#2516](https://github.com/exceedone/exment/pull/2516)).
 - Plugin upload: a zip with a PHP file the PHP of the server cannot read, a file with `<?` only instead of `<?php`, or a file with a NUL character is not installed. An old plugin may be refused when it is installed again ([#2741](https://github.com/exceedone/exment/pull/2741)).
-- If the `config` files are replaced with those of the 7.4 boilerplate (the defaults of Laravel 13), everyone who is logged in is logged out once, and plugins that keep objects in the cache cannot read that cache. You can also keep your current `config` files (see "5. Notes" in "[Update to v7.4](/update/v7_4_0)").
+- If the `config` files are replaced with those of the 8.0 boilerplate (the defaults of Laravel 13), everyone who is logged in is logged out once, and plugins that keep objects in the cache cannot read that cache. You can also keep your current `config` files (see "5. Notes" in "[Update to v8.0](/update/v8_0_0)").
 
 ### New features (off at first)
 - **Automations**: started by a record created or updated, a workflow, a set time or a button on the page of a record, they update values, create records, notify and call Webhooks in order. With a trial run and the log of the runs. <span class="red bold">A flow runs with the permissions of the person who made it (a system administrator), not of the person who saved the record or pressed the button.</span> The button on the page of a record is shown to the people who may edit the record ([#2549](https://github.com/exceedone/exment/pull/2549), [#2551](https://github.com/exceedone/exment/pull/2551), [#2552](https://github.com/exceedone/exment/pull/2552), [#2553](https://github.com/exceedone/exment/pull/2553), [#2555](https://github.com/exceedone/exment/pull/2555)).
@@ -54,7 +46,7 @@
 - **[Plugins in templates](/template)**: a template export can carry plugins. The import installs only the signed ones, or the ones a system administrator chooses ([#2662](https://github.com/exceedone/exment/pull/2662), [#2731](https://github.com/exceedone/exment/pull/2731)).
 - **[Notifications](/notify)**: a notification of a child table can go to the people of the user and organization columns of the parent record ([#2664](https://github.com/exceedone/exment/pull/2664)).
 - **A copy of the encryption keys**: the first time a column is encrypted, the copy of the key is confirmed. `exment:data-key export` / `import` make and open a copy locked with a passphrase ([#2503](https://github.com/exceedone/exment/pull/2503)).
-- **[2-step verification](/login_2factor_setting)**: the validity of the code, a grace period before the registration and the days a browser is remembered are set on the login settings page (at first as before) ([#2727](https://github.com/exceedone/exment/pull/2727), [#2739](https://github.com/exceedone/exment/pull/2739)).
+- **[Two-factor authentication](/login_2factor_setting)**: the validity of the code, a grace period before the registration and the days a browser is remembered are set on the login settings page (at first as before) ([#2727](https://github.com/exceedone/exment/pull/2727), [#2739](https://github.com/exceedone/exment/pull/2739)).
 - **[Limit of the failed sign-ins](/login_setting)**: the number of failures in a row and the lock time are set on the login settings page ([#2582](https://github.com/exceedone/exment/pull/2582)).
 - **[API rate limit](/additional_429_too_many)**: a limit of the whole site, a limit of the writes, fixed limits for some users or clients, and charts of the calls. The ceiling of a SaaS cannot be passed ([#2580](https://github.com/exceedone/exment/pull/2580), [#2581](https://github.com/exceedone/exment/pull/2581), [#2583](https://github.com/exceedone/exment/pull/2583)).
 - **[Review of permissions](/access_review)**: wide permissions of the whole site and API keys not used are marked; a review can be downloaded as a CSV file ([#2575](https://github.com/exceedone/exment/pull/2575)).
@@ -86,7 +78,7 @@
 - Plugin upload: a zip made by Windows PowerShell (with `\` between folders) is installed. A broken zip, a zip without `config.json` and a broken PHP file are reported as such ([#2733](https://github.com/exceedone/exment/pull/2733), [#2741](https://github.com/exceedone/exment/pull/2741), [#2760](https://github.com/exceedone/exment/pull/2760), [#2762](https://github.com/exceedone/exment/pull/2762)).
 
 ### For developers (plugins and customizations)
-- What changes in 7.4 (Laravel 13, no objects in the cache and the session, the checks of a plugin zip): see "4. For plugins and customizations" in "[Update to v7.4](/update/v7_4_0)". Above all, these cannot be used with 7.4:
+- What changes in 8.0 (Laravel 13, no objects in the cache and the session): see "Packages, plugins and customizations" in "[Update to v8.0](/update/v8_0_0)". Above all, these cannot be used with 7.4:
     - the `…ByColumnAndRow` functions of PhpSpreadsheet 2 (`setCellValueByColumnAndRow()` and the others): give the cell as [column, row], as `setCellValue([column, row], …)`
     - `Box\Spout\…` (`exment-git/spout`): use `OpenSpout\…` (`openspout/openspout`), which comes with Exment
     - `Webpatser\Uuid\Uuid` (`webpatser/laravel-uuid`): use Exment's `make_uuid()` or Laravel's `Str::orderedUuid()`
@@ -97,6 +89,22 @@
 - ScreenExtensions `data_show.tools`: buttons on the page of a record ([#2609](https://github.com/exceedone/exment/pull/2609)).
 - `CoreExtensions::addStorageUsageSection()`: a section at the top of the storage usage page ([#2735](https://github.com/exceedone/exment/pull/2735)).
 - `CoreExtensions::addScheduleIdleCheck()`: a plugin or an application tells whether a scheduled job it added has nothing to do; then `schedule:run` does not start it, as with the jobs of Exment (`EXMENT_SCHEDULE_SKIP_IDLE=false` turns it off) ([#2713](https://github.com/exceedone/exment/pull/2713)).
+
+### BYO AI (off at first)
+- **BYO AI: AI agents** ([BYO AI: AI agents](/byo_ai)). Off by default.
+    - In a step of a workflow (or from a plugin), the AI people already use (Claude and others) writes drafts. People connect their own AI through MCP, take the work and give a plan; Exment checks and writes it; people check it on the page of the data, correct it and move on. It can be undone.
+    - The settings of the AI workers, the "Description for the workers" of the workflow actions, the API key scope "Do the work of AI workers", the list of the AI works (system administrators and Audit).
+    - "Not given to AI" of a column, "Hidden from AI" of a table, and masking. They work for the plain MCP answers too.
+- <span class="red bold">Phone numbers, mail addresses and the like in the MCP answers become "＊＊＊".</span> Masking is on by default, also on a site that was updated. Turn off the patterns the AI should read on the page "BYO AI: masking".
+- To use an AI worker "On the server", install the package with `composer require anthropic-ai/sdk` and make `retry_after` of the queue longer than an AI work ("On the server" in [BYO AI: AI agents](/byo_ai)).
+
+## v7.3.9 (2026/12/10)
+- Update with `composer update` (or replace a zip site), then run `php artisan exment:update`. The database is not updated.
+- No new features: fixes on top of v7.3.8.
+- <span class="red bold">Important: deleting a record to the trash and restoring it no longer saves the record again, so its values stay exactly as they were (before, a 20-digit integer could be rounded and an empty value could become 0).</span>
+- **Fixes**
+    - Trash and restore keep the values of a record; the record is not saved again ([#2831](https://github.com/exceedone/exment/pull/2831))
+    - With `EXMENT_MAIL_SETTING_ENV_FORCE=true`, saving the system settings no longer empties the saved mail server values ([#2842](https://github.com/exceedone/exment/pull/2842)). Mail kept working while the setting was on, but turning it off later left no mail server.
 
 ## v7.3.8 (2026/12/10)
 - Update with `composer update` (or replace a zip site), then run `php artisan exment:update`. The database is not updated.
@@ -139,7 +147,6 @@
     - SAML sign-out: the answer of the IdP (LogoutResponse) is also accepted by POST (the HTTP-POST binding; it was a 405 error). The answer is checked: the issuer, the destination, the status, the signature, and that it answers the request this site sent. When it cannot be confirmed, the session of this site still ends, and the login page says that the sign-out at the IdP could not be confirmed ([#2693](https://github.com/exceedone/exment/pull/2693)).
 - **Improvements**
     - Scheduled jobs: a job with nothing to do is not started (the maintenance check, the seal of the logs, the data sync, and batch plugins that say they have nothing to do). On a small server, the load on the CPU every five minutes is lower. To keep the old behavior, write `EXMENT_SCHEDULE_SKIP_IDLE=false` in .env ([#2700](https://github.com/exceedone/exment/pull/2700)).
-    - Preparing for 7.4: `php artisan exment:prepare-74` also sets `exceedone/exment-admin-core` to `^3.0`. Before, `composer update -W` stopped with a version conflict ([#2697](https://github.com/exceedone/exment/pull/2697)).
 - **Fixes**
     - Backup: the working folder of a backup that was stopped or failed (by a time limit, the memory limit and so on) stayed and kept using the disk. Such folders are removed ([#2694](https://github.com/exceedone/exment/pull/2694)).
     - Template import: an imported table could take over a form or a view of another table. The forms and views of the import are now made new ([#2704](https://github.com/exceedone/exment/pull/2704)).
@@ -187,7 +194,6 @@
     - The Performance tuning page also checks that `LOG_LEVEL` is not left at `debug` or `info`, and that the number of PHP-FPM children is not too large for the CPUs ([#2638](https://github.com/exceedone/exment/pull/2638)).
 - **Improvements (others)**
     - The backup page shows whether the last backup was written to the end; if not, it tells you not to use that backup (backups before 7.3.2 show "not checked") ([#2504](https://github.com/exceedone/exment/pull/2504)).
-    - Preparing for 7.4: `php artisan exment:prepare-74` prepares composer.json for 7.4. 7.4 needs PHP 8.3 or later. Without `--write`, it changes nothing and shows what would change ([#2574](https://github.com/exceedone/exment/pull/2574)).
     - Easy setup of Meilisearch: NSSM is no longer needed on Windows Server (it runs with the Windows Task Scheduler). `php artisan exment:meili-setup` waits for the database (`--wait-db`) ([#2611](https://github.com/exceedone/exment/pull/2611), [#2613](https://github.com/exceedone/exment/pull/2613)).
 - **Fixes**
     - Insights: pressing a period button ("last 30 days" and so on) left the charts empty; the same on the page of your own API keys ([#2635](https://github.com/exceedone/exment/pull/2635)).

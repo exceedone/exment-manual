@@ -37,6 +37,14 @@ There are many features, so "Features of Exment" is shown in four tabs. A tab wi
 3. Turn on "Show" under "Menu" and press [Save].
 4. "File sharing" appears in the menu of the people in sales. Then create a workspace on the file sharing page and add members (only system administrators can create one). Others do not see the menu; opening the URL shows "You do not have permission to use this feature."
 
+### Groups and headings (v8.0.0 or later)
+- The tabs with many features show headings by area (business apps, packs and documents, data and files, screens, security and logs, operation and maintenance, notifications, API and integrations). Click a heading to fold its group. The browser remembers it.
+- Features that are off are dimmed.
+- The browser remembers the "used / not used" filter.
+- Every row of the features of Exment has a "Manual" link.
+- The counts on the tabs follow the search.
+- On a site newly installed with v8.0.0, this page is in "Admin: Settings" → "Feature Management".
+
 ## Features of Exment
 New features of Exment itself:
 
@@ -54,7 +62,7 @@ New features of Exment itself:
 | Tuning | The check of the settings that make the site faster ([Tuning](/tuning)). **On from the start** | `tuning` |
 | Maintenance mode | Only the system administrators get in, for example while you move data ([Maintenance mode](/maintenance)) | `maintenance_mode` |
 | Scheduled jobs | The jobs the cron runs, their runs and "Run now" ([Scheduled jobs](/scheduled_jobs)) | `scheduled_jobs` |
-| Temporary raise of the API rate limit | Lets a user or an API client make more API requests per minute until a time | `api_rate_raise` |
+| Temporary raise of the API rate limit | Lets a user or an API client make more API requests per minute until a time. From v8.0.0, also a limit without an end ([settings added in v8.0](/api_rate_limit_more)) | `api_rate_raise` |
 | Menu favorites | A ☆ on the items of the left menu to put them at the top, a search of the menu, and groups kept open (v7.3.2 or later) ([Menu](/menu)) | `menu_favorites` |
 | Sales (CRM / SFA) | Turns on and adds the tables, views, dashboard, menu and role group for customers, deals, quotes, contracts and activities. Who may use them is set by the role group it adds. (v7.3.0 and later) [Sales (CRM / SFA)](/feature_sales) | `sales` |
 | Trash | See the deleted data of all tables on one page, restore it or delete it for good. For those with the "View deleted data" permission and so on. (v7.3.0 and later) [Trash](/trash) | `trash` |
@@ -65,6 +73,7 @@ New features of Exment itself:
 | Alerts of the logs | Every hour, reads the logs of the hour before and tells the system administrators by the bell and by mail of many exports or reads, sign-ins or exports at night, changes of the permissions of the system, and repeated failed sign-ins or locks. (v7.3.2 and later) [Watching the logs](/log_watch) | `log_alerts` |
 | Tamper detection of the logs | Chains the logs of operations, sign-ins, role group changes and data reads and writes with a keyed hash, so that a change or a deletion is found. The key and where the copies go are set on the server. (v7.3.2 and later) [Watching the logs](/log_watch) | `log_integrity` |
 | Site design (stage 1) | Separates the admin screens from the site screens and splits the left menu in two. In "Appearance", set the theme of the site screens and the logos, the skin and the screen design. For system administrators. (v7.3.3 and later) [Site design (Appearance and themes)](/site_theme) | `site_theme` |
+| Storage usage | The breakdown of the storage the site uses (database, attachments, backups, logs, temporary files), the largest tables and folders, and the deletion of the old temporary files left behind. For system administrators. (v8.0.0 and later) [Storage usage](/storage_usage) | `storage_usage` |
 
 Note: File sharing is shown only in versions that have it.
 
@@ -90,6 +99,25 @@ Note: some features do not ask who may use them. Data maintenance: the users who
 Note: whether the API, the public forms and others are used is in the [System setting](/system_setting) as before.
 
 <!-- Screenshot: one row of a feature of Exment (Use, Who may use it, Menu) (img/feature/feature_core.png). After #1861 is merged -->
+
+### New in v8.0 (off at first)
+| Feature | What it does | Key |
+| ---- | ---- | ---- |
+| Plugins in templates | A template carries the plugins its tables need ([Template](/template)) | `template_plugins` |
+| Public site | Public forms also open at `forms` under the prefix of the public site (`EXMENT_PUBLIC_ROUTE_PREFIX`), e.g. `/forms/...`. The URLs `/publicform/...` keep working | `public_site` |
+| Typed columns (storage conversion) | Experimental. See below | `storage_conversion` |
+
+#### Typed columns (storage conversion, experimental)
+The single-valued columns of a table can be kept in ordinary columns instead of JSON, so that search, sort and totals can use indexes. It is experimental and off by default.
+
+1. Set `EXMENT_STORAGE_CONVERSION_ENABLED=true` in `.env`, then run `php artisan config:clear` and `php artisan queue:restart`. Until then, the feature is not listed and its page cannot be opened.
+2. Run a queue worker that takes the storage queue, e.g. `php artisan queue:work --queue=exment-storage,default`.
+3. Turn on "Typed columns (storage conversion)" on this page.
+4. Open "Table Storage Conversion" (in "Admin: Settings") and convert a table step by step (prepare, copy, verify, switch, clean up). Each step can go back to JSON.
+
+- <span class="red bold">Take a backup before converting.</span>
+- Columns with more than one value stay in JSON. On MariaDB, filters on select columns are not faster yet.
+- With `EXMENT_STORAGE_NEW_TABLE_MODE=column`, new tables are made with typed columns (only while both switches are on).
 
 ## Plugins
 The installed plugins are on the same page.  

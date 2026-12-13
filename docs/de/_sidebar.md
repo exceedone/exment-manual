@@ -106,6 +106,7 @@
         * [Übernahme aus Backlog](/de/plugin_pm_backlog)
       * [Support-Desk](/de/plugin_support_desk)
       * [Groupware](/de/plugin_groupware)
+      * [SNS-Werkzeug](/de/plugin_sns)
       * [Vertrieb](/de/plugin_crm)
       * [Dokumente](/de/plugin_sales)
       * [Anlagenverwaltung](/de/plugin_assets)

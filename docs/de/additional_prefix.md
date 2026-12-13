@@ -45,4 +45,19 @@ Wenn Sie „admin“ ändern oder entfernen, ändern sich nicht nur die URLs der
 | Plugin (Seite) | (URL von Exment)/plugins/(URL) | (URL von Exment)/admin/plugins/(URL) | (URL von Exment)/admin184628/plugins/(URL) |
 
 
+### Drei Präfixe auf der Einrichtungsseite (ab v8.0.0)
+Die Einrichtungsseite von v8.0.0 hat drei Felder für die Präfixe der URLs.
+
+| Feld | Zuerst | `.env` |
+| ---- | ---- | ---- |
+| Öffentliche Site | (leer) | `EXMENT_PUBLIC_ROUTE_PREFIX` |
+| Bildschirme | `app` (z. B. `http://localhost/app`) | `ADMIN_ROUTE_PREFIX` |
+| Einstellungen | `admin` (für eine spätere Version reserviert, noch nicht verwendet) | `EXMENT_MANAGE_ROUTE_PREFIX` |
+
+- Eine auf dieser Seite installierte Website hat die API getrennt von den Bildschirmen unter `/api` und `/oauth` (`EXMENT_API_ROUTE_PREFIX=` leer).
+- Eine von v7.3 aktualisierte Website behält alle ihre URLs, auch die der API (`/admin/api` auf einer Website mit „admin“). Ohne `EXMENT_API_ROUTE_PREFIX` in `.env` liegt die API wie bisher unter `ADMIN_ROUTE_PREFIX`.
+- Mit `app` fügen Sie den URLs der Bildschirme in diesem Handbuch `/app` hinzu (z. B. `(Exment-URL)/app/auth/login`).
+- Das Präfix der öffentlichen Site verwenden die öffentlichen Formulare, solange die Funktion „Öffentliche Site“ eingeschaltet ist ([Funktionsverwaltung](/de/feature)).
+- Wörter, die Exment verwendet (`api`, `oauth`, `publicform`, `forms`, `install`, `files` usw.), können nicht verwendet werden.
+
 [←Zurück zur Liste der zusätzlichen Einstellungen](/de/quickstart_more)

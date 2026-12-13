@@ -30,7 +30,7 @@ https://sabre.io/dav/
 #### PhpSpreadsheet
 https://github.com/phpoffice/phpspreadsheet
 
-#### OpenSpout (từ v7.4)
+#### OpenSpout (từ v8.0)
 https://github.com/openspout/openspout
 
 #### SpOut (đến v7.3)

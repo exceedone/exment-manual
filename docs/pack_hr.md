@@ -19,12 +19,39 @@ Notice: the planned date of a procedure is told 7 days before.
 - Companies that do not want to miss the contract end of contract employees or the end of qualifications.
 
 ## Flow of the work
-```
-HR: register in the staff list (joining date, department, employment type, contract and qualification ends)
-When a joining or leaving is decided: make a procedure (type, planned date, person in charge) → add tasks (contents, person in charge, deadline)
-  → a notice 7 days before → the person in charge marks the tasks done → mark the procedure done
-Employees: find names, departments and extensions in the directory of the HR app
-```
+<svg class="flow" viewBox="0 0 760 200" role="img" aria-label="Flow of the work">
+<title>Register in thestaff list → Make a procedurefor joining, leaving → Add tasks(person, deadline) → A notice7 days before → Mark thetasks done → Mark theprocedure done</title>
+<defs><marker id="wf9" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="head" d="M0 0L10 5L0 10z"/></marker></defs>
+<rect class="box group" x="6" y="14" width="748" height="66" rx="10"/>
+<text class="left" x="18" y="47">HR</text>
+<rect class="box main" x="160" y="22" width="150" height="50" rx="8"/>
+<text x="235" y="38" style="font-size:13px">Register in the</text>
+<text x="235" y="56" style="font-size:13px">staff list</text>
+<rect class="box" x="340" y="22" width="150" height="50" rx="8"/>
+<text x="415" y="38" style="font-size:13px">Make a procedure</text>
+<text x="415" y="56" style="font-size:13px">for joining, leaving</text>
+<path class="line" marker-end="url(#wf9)" d="M310 47H338"/>
+<rect class="box" x="520" y="22" width="150" height="50" rx="8"/>
+<text x="595" y="38" style="font-size:13px">Add tasks</text>
+<text x="595" y="56" style="font-size:13px">(person, deadline)</text>
+<path class="line" marker-end="url(#wf9)" d="M490 47H518"/>
+<rect class="box group" x="6" y="92" width="748" height="66" rx="10"/>
+<text class="left" x="18" y="116">Person in</text>
+<text class="left" x="18" y="134">charge</text>
+<rect class="box" x="160" y="100" width="150" height="50" rx="8"/>
+<text x="235" y="116" style="font-size:13px">A notice</text>
+<text x="235" y="134" style="font-size:13px">7 days before</text>
+<rect class="box" x="340" y="100" width="150" height="50" rx="8"/>
+<text x="415" y="116" style="font-size:13px">Mark the</text>
+<text x="415" y="134" style="font-size:13px">tasks done</text>
+<path class="line" marker-end="url(#wf9)" d="M310 125H338"/>
+<rect class="box" x="520" y="100" width="150" height="50" rx="8"/>
+<text x="595" y="116" style="font-size:13px">Mark the</text>
+<text x="595" y="134" style="font-size:13px">procedure done</text>
+<path class="line" marker-end="url(#wf9)" d="M490 125H518"/>
+<path class="line" marker-end="url(#wf9)" d="M595 72V86H235V98"/>
+<text class="sub" x="380" y="186">Employees find names, departments and extensions in the directory of the HR app</text>
+</svg>
 
 ## First settings
 1. Put the HR people in the role group "HR & general affairs" and the employees in "Staff".

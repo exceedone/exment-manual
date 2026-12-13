@@ -28,6 +28,7 @@ Tùy theo phiên bản hiện tại và phiên bản muốn nâng lên.
 | Phiên bản hiện tại | Việc cần làm |
 |---|---|
 | **v7.x** (lên bản v7 mới hơn) | "[Cập nhật thông thường](/vi/update?id=Cập-nhật-thông-thường)" ở dưới. <span class="red bold">Nhưng từ v7.2.x lên v7.3.0 trở lên: xem [Cập nhật lên v7.3](/vi/update/v7_3_0)</span> (chỉ `composer update` thì vẫn ở v7.2) |
+| <span class="red bold">**Từ v7.3.x lên v8.0.0 trở lên**</span> | <span class="red bold">3 bước trong [Cập nhật lên v8.0](/vi/update/v8_0_0)</span> (v8.0 cần PHP 8.3 trở lên và Laravel 13: chỉ `composer update` thì vẫn ở v7.3. v7.4 đã đổi tên thành v8.0) |
 | **v6.x trở xuống** | Trước tiên làm theo "[Nâng từ phiên bản cũ](/vi/update?id=Nâng-từ-phiên-bản-cũ)" ở dưới |
 
 - Khi nâng từ v7.0.x lên v7.1.0 trở lên, <span class="red bold">thiết kế màn hình sẽ chuyển thành "Modern".</span> Để quay lại giao diện cũ, hãy chọn "Classic" ở [Screen design](/vi/system_setting?id=screen-design-thiết-kế-màn-hình) trong thiết lập hệ thống.
@@ -40,6 +41,30 @@ Có 3 cách. Cả 3 đều làm cùng các việc (sao lưu → lấy chương t
 | **A. Batch cập nhật (khuyến nghị)** | Muốn chỉ chạy một tệp trên máy chủ |
 | **B. Bằng lệnh** | Muốn tự chạy từng bước |
 | **C. Cập nhật tự động** | Muốn tự động lên bản mới mỗi ngày ([cập nhật tự động](/vi/update_auto)) |
+
+**Chạy một lần trước (Composer 2.9 trở lên)**
+
+Chạy lệnh sau một lần trong thư mục Exment (thư mục gốc của dự án). Cần cho cả A, B và C.
+
+~~~
+composer config audit.ignore PKSA-2q83-1815-s24b
+~~~
+
+- Bước kiểm tra bảo mật các gói phụ thuộc của Composer 2.9 trở lên chặn thư viện PDF cũ mà Exment dùng (tecnickcom/tcpdf 6) vì cảnh báo `PKSA-2q83-1815-s24b`, nên `composer update` dừng với lỗi. Cảnh báo này liên quan đến việc tải tệp từ Internet vào PDF; Exment không dùng chức năng đó. Lệnh này chỉ bỏ qua đúng cảnh báo này. Khi Exment chuyển sang thư viện PDF mới thì không cần nữa; hướng dẫn cập nhật lúc đó sẽ cho biết khi nào gỡ bỏ.
+
+**Trang dùng SAML và trang tạo từ exment-boilerplate (từ v7.3.10 và v7.2.14)**
+
+Trước khi cập nhật lên v7.3.10 / v7.2.14 trở lên, hãy chạy một lần các lệnh sau trong thư mục Exment. Trang tạo từ exment-boilerplate cũng cần làm dù không dùng SAML, vì `composer.json` của trang có `onelogin/php-saml` ^3.11 và `aacotroneo/laravel-saml2`. Cần cho cả A, B và C.
+
+~~~
+composer remove --no-update aacotroneo/laravel-saml2
+composer require -W onelogin/php-saml:^4.6 robrichards/xmlseclibs:^4.0.2 laravel/socialite:5.30.0
+~~~
+
+- Theo các thông báo bảo mật của dự án gốc, Exment dùng onelogin/php-saml 4.6 (với robrichards/xmlseclibs 4.0.2) cho SAML. Khi `composer.json` còn yêu cầu thư viện cũ, `composer update` không cài Exment mới.
+- Sau đó, chạy `composer update` và `php artisan exment:update` (hoặc batch cập nhật) như thường lệ.
+- Trên Xserver, thêm `--ignore-platform-reqs` vào hai lệnh (xem B).
+- Nếu IdP mã hóa assertion bằng RSA-1.5 key transport, hãy chuyển sang RSA-OAEP (onelogin/php-saml 4.6 mặc định không nhận RSA-1.5).
 
 #### A. Batch cập nhật (khuyến nghị)
 **(1) Tải batch (chỉ lần đầu)**
@@ -131,7 +156,7 @@ Vui lòng xem trang của mọi mốc nằm giữa phiên bản hiện tại và
 | v5.0.x trở xuống → v6.0.0 trở lên | [Cập nhật lên v6.0](/update/v6_0_php8) |
 | <span class="red bold">v6.x trở xuống → v7.0.0 trở lên</span> | <span class="red bold">[Cập nhật lên v7.0](/update/v7_0_0)</span> (phiên bản Laravel và namespace của thư viện màn hình quản trị thay đổi) |
 | <span class="red bold">v7.2.x trở xuống → v7.3.0 trở lên</span> | <span class="red bold">[Cập nhật lên v7.3](/vi/update/v7_3_0)</span> (thư viện màn hình quản trị lên 2.x: chỉ `composer update` thì vẫn ở v7.2) |
-| <span class="red bold">v7.3.x trở xuống → v7.4.0 trở lên</span> | <span class="red bold">[Cập nhật lên v7.4](/vi/update/v7_4_0)</span> (Laravel 13, PHP 8.3 trở lên, thư viện màn hình quản trị 3.x) |
+| <span class="red bold">v7.3.x trở xuống → v8.0.0 trở lên</span> | <span class="red bold">[Cập nhật lên v8.0](/vi/update/v8_0_0)</span> (PHP 8.3 trở lên và Laravel 13: chỉ `composer update` thì vẫn ở v7.3) |
 
 - Mỗi phiên bản được sửa lỗi đến khi nào, vui lòng xem [thời hạn hỗ trợ](/vi/support_policy).
 

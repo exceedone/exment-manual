@@ -1,40 +1,32 @@
 # リリースノート
 ※パッチ・脆弱性リストは[こちら](/ja/patch_weakness)
 
-## v7.5.0（下書き：日付はリリースの日に決めます）
-- **BYO AI：AI エージェント**（[BYO AI：AI エージェント](/ja/byo_ai)）。初期値は「使わない」です。
-    - ワークフローの段（またはプラグイン）で、いつもの AI（Claude など）に下書きの作業を任せます。人がいつもの AI から MCP でつなぎ、作業を取り、計画を出します。Exment が確かめて書き、人がデータの画面で確かめて、直して、進めます。元に戻せます。
-    - AI 作業者の設定、アクションの「作業者への説明」、API キーのスコープ「AI 作業者の作業をする」、AI の作業の一覧（システム管理者・監査）。
-    - 列の「AI に渡さない」、テーブルの「AI に見せない」、伏せ字。ふだんの MCP の答えにも効きます。
-- <span class="red bold">MCP の答えの電話番号・メールアドレスなどが「＊＊＊」になります。</span>伏せ字は初期値で「使う」です（更新したサイトも同じです）。AI に読ませたい形は、「BYO AI：伏せ字」の画面でオフにしてください。
-- 「サーバーで自動」の AI 作業者を使うときは、`composer require anthropic-ai/sdk` でパッケージを入れ、キューの `retry_after` を AI の作業の時間より長くしてください（[BYO AI：AI エージェント](/ja/byo_ai)の「サーバーで自動」）。
-
-## v7.4.0 (2026/XX/XX)
-- <span class="red bold">7.4 の最初の版です。Laravel 13 になり、PHP 8.3 以上が必要です。</span>v7.3.8 までの修正をすべて含みます。
-- 更新方法：<span class="red bold">7.3 から上げるときは、`composer update` だけでは上がりません。</span>composer で入れたサイトは、`composer.json` を 7.4 用に書きかえて（先に v7.3.8 にしてから `php artisan exment:prepare-74 --write`）、`composer update -W` のあと `php artisan exment:update` を実行します。zip のサイトは入れかえて、ダッシュボードの「更新する」ボタンを押します。<span class="red bold">上げる前に、かならず「[v7.4 へのアップデート](/ja/update/v7_4_0)」をお読みください。</span>
+## v8.0.0（下書き：日付はリリースの日に決めます）
+- <span class="red bold">v7.4 は v8.0 になりました（Laravel 13・PHP 8.3 以上）。</span>v7.3.x からは、「[v8.0 へのアップデート](/ja/update/v8_0_0)」の 3 つの手順で上げてください。`composer update` だけでは v8.0 になりません。
+- v7.3 から上げたサイトの API の URL は、`/admin/api` のままです。新しく入れたサイトだけが `/api` です。
+- 変わることは、「[v8.0 へのアップデート](/ja/update/v8_0_0)」の「v8.0 で変わること」をご覧ください。
 - データベースの更新があります（新しいテーブル・列・メニュー）。`exment:update` を実行し、cron（`php artisan schedule:run`）を動かしたままにしてください。
 - <span class="red bold">新しい機能は、すべて初めは使いません。</span>アップデートしても、画面やメニューは変わりません。使う機能は「[機能の管理](/ja/feature)」で使うにしてください。API と、ユーザーの API キー・MCP も、使う設定にしたサイトだけで使えます。
-- SAML でログインしているサイトは、`onelogin/php-saml` が必要です（下の「動く環境が変わります」）。
 - 公式プラグインは、それぞれの最新版をお使いください。
 
 ### 動く環境が変わります
-- **Laravel 13**・**PHP 8.3〜8.5**（8.4 を推奨）。PHP 8.2 では 7.4 に上げられません。先に PHP を上げてください（[#2516](https://github.com/exceedone/exment/pull/2516)）
+- **Laravel 13**・**PHP 8.3〜8.5**（8.4 を推奨）。PHP 8.2 では 8.0 に上げられません。先に PHP を上げてください（[#2516](https://github.com/exceedone/exment/pull/2516)）
 - **データベース：MySQL 8.0 以上・MariaDB 10.11 以上**（SQL Server 2016 以上は変わりません）。古いデータベースでは、`exment:update`・`exment:install` とダッシュボードの「更新する」ボタンが、何も変えずに止まり、必要な版と今の版を出します（[#2648](https://github.com/exceedone/exment/pull/2648)、[#2657](https://github.com/exceedone/exment/pull/2657)、[#2699](https://github.com/exceedone/exment/pull/2699)）
 - **管理画面のライブラリ exceedone/exment-admin-core 3.x**（`^3.0`）（[#2516](https://github.com/exceedone/exment/pull/2516)）
 - **PhpSpreadsheet 2**（`^2.4.10`。1.x は PHP 8.5 で入らないため）。Excel・CSV の読みこみは、開発の止まった spout の代わりに openspout を使います（[#2646](https://github.com/exceedone/exment/pull/2646)、[#2659](https://github.com/exceedone/exment/pull/2659)）
-- **SAML のログインは `onelogin/php-saml`**：開発の止まった `aacotroneo/laravel-saml2` を使わなくなりました。SAML のサイトは `onelogin/php-saml` を入れてください（`composer require onelogin/php-saml:^4.3`。Exment の composer.json では `suggest` に書いてあるだけなので、自動では入りません）。設定は変わりません（[#2654](https://github.com/exceedone/exment/pull/2654)、[#2778](https://github.com/exceedone/exment/pull/2778)）
+- **SAML のログインは `onelogin/php-saml` 4.6 以上**：開発の止まった `aacotroneo/laravel-saml2` を使わなくなりました。v7.3 から上げるときは、`php artisan exment:update` が置きかえます。新しく入れたサイトで SAML を使うときは、[シングルサインオン(SAML)](/ja/login_saml)のコマンドで入れます（`laravel/socialite:5.30.0` を付けます）。設定は変わりません（[#2654](https://github.com/exceedone/exment/pull/2654)、[#2964](https://github.com/exceedone/exment/pull/2964)、[#2980](https://github.com/exceedone/exment/pull/2980)）
 - **ファイルの保存場所 Azure は `azure-oss/storage-blob-flysystem`**：今までの `league/flysystem-azure-blob-storage` でも動きますが、入れかえをおすすめします（[#2653](https://github.com/exceedone/exment/pull/2653)）
 - 使っていないパッケージを外しました（`webpatser/laravel-uuid`・`kylekatarnls/update-helper`・`lcobucci/jwt`・`fzaninotto/faker`・`intervention/image`）（[#2647](https://github.com/exceedone/exment/pull/2647)、[#2652](https://github.com/exceedone/exment/pull/2652)）
-- インストーラー：Linux のサーバーに 1 つのコマンドで入れるインストーラーと、CloudFormation・Azure のテンプレート（Ubuntu 24.04）が 7.4 用になりました（[#2369](https://github.com/exceedone/exment/pull/2369)、[#2390](https://github.com/exceedone/exment/pull/2390)）
+- インストーラー：Linux のサーバーに 1 つのコマンドで入れるインストーラーと、CloudFormation・Azure のテンプレート（Ubuntu 24.04）が 8.0 用になりました（[#2369](https://github.com/exceedone/exment/pull/2369)、[#2390](https://github.com/exceedone/exment/pull/2390)）
 
 ### 今までと動きが変わる点
 - <span class="red bold">同じデータを同時に直したときに止めます（初めから「使う」です）。</span>データを開いて直している間に、ほかの人や、裏で動く処理（ワークフロー・データ連携・業務の自動化・プラグインなど）がそのデータ（またはフォームの子のデータ）を変えると、保存するときに止まり、だれがいつどの列を変えたかを見せます。入力した値は残り、［それでも上書きする］を選べば保存できます。API は、If-Match（ETag）を送ったときだけ確かめます（送らないときは今までどおり保存します）。今までどおり、あとから保存した内容で上書きするには、「システム設定」の詳細設定で「同時に直したときに止める」をオフにします（[#2420](https://github.com/exceedone/exment/pull/2420)）
 - <span class="red bold">API のクライアントの Client Secret は、ハッシュにして保存します。</span>`exment:update` が今までの Client Secret もハッシュにするため、アップデートのあとは API 設定の画面で表示できません（今までの Client Secret は、そのまま使えます）。上げる前に控えてください。7.3 に戻すときは、データベースもバックアップから戻してください（[#2516](https://github.com/exceedone/exment/pull/2516)）
-- <span class="red bold">API のトークンは `/admin/oauth/token` で取ります。</span>`/admin` のない `/oauth/token` などは 404 になります（[#2516](https://github.com/exceedone/exment/pull/2516)）
+- <span class="red bold">API と OAuth の URL：</span>v7.3 から上げたサイトは、今までどおり画面と同じ頭の下です（例：`/admin/api`・`/admin/oauth/token`）。頭のない `/oauth/token` などは 404 になります。v8.0 のセットアップの画面で新しく入れたサイトは、`/api`・`/oauth` です（[#2516](https://github.com/exceedone/exment/pull/2516)、[#2884](https://github.com/exceedone/exment/pull/2884)）
 - 通知のメール：同じデータの保存の通知を、同じ人に 5 分以内にもう一度送らない決まりが、正しく効くようになりました（今までは効いていませんでした）。そのため、送るメールが減ることがあります。保存のたびに送るには、`.env` に `EXMENT_NOTIFY_SAVED_SKIP_MINUTES=0` と書きます（[#2516](https://github.com/exceedone/exment/pull/2516)）
 - 画像の列：ファイルの名前（拡張子）だけでなく中身も確かめ、画像でないファイルは入れられません（[#2516](https://github.com/exceedone/exment/pull/2516)）
 - プラグインのアップロード：今のサーバーの PHP で読めない PHP のファイル、`<?php` を使わず `<?` だけのファイル、NUL の文字を含むファイルがある zip は入れません。古いプラグインを入れなおすときに断られることがあります（[#2741](https://github.com/exceedone/exment/pull/2741)）
-- `config` のファイルを 7.4 の boilerplate（Laravel 13 の初期設定）で置きかえると、ログインしている人が全員 1 回ログアウトし、キャッシュにオブジェクトを保存しているプラグインはそのキャッシュを読めなくなります。今の `config` のファイルを残すこともできます（「[v7.4 へのアップデート](/ja/update/v7_4_0)」の「5. 注意事項」）
+- `config` のファイルを 8.0 の boilerplate（Laravel 13 の初期設定）で置きかえると、ログインしている人が全員 1 回ログアウトし、キャッシュにオブジェクトを保存しているプラグインはそのキャッシュを読めなくなります。今の `config` のファイルを残すこともできます（「[v8.0 へのアップデート](/ja/update/v8_0_0)」の「5. 注意事項」）
 
 ### 新しい機能（初めは使いません）
 - **業務の自動化**：データの作成・更新、ワークフロー、決まった時刻、データの画面のボタンをきっかけに、値の更新・データの作成・通知・Webhook を順に行います。試しに動かす・動いた記録つき。<span class="red bold">フローは、データを保存した人やボタンを押した人ではなく、フローを作った人（システム管理者）の権限で動きます。</span>データの画面のボタンは、そのデータを編集できる人に出ます（[#2549](https://github.com/exceedone/exment/pull/2549)、[#2551](https://github.com/exceedone/exment/pull/2551)、[#2552](https://github.com/exceedone/exment/pull/2552)、[#2553](https://github.com/exceedone/exment/pull/2553)、[#2555](https://github.com/exceedone/exment/pull/2555)）
@@ -54,7 +46,7 @@
 - **[テンプレートにプラグインを入れる](/ja/template)**：テンプレートの書き出しにプラグインを含められます。取りこむときは、署名のあるものか、システム管理者が選んだものだけを入れます（[#2662](https://github.com/exceedone/exment/pull/2662)、[#2731](https://github.com/exceedone/exment/pull/2731)）
 - **[通知](/ja/notify)**：子のテーブルの通知を、親のデータのユーザー・組織の列の人に送れます（[#2664](https://github.com/exceedone/exment/pull/2664)）
 - **暗号化の鍵の控え**：列を初めて暗号化するときに鍵の控えを確かめます。パスフレーズで鍵をかけた控えを `exment:data-key export` / `import` で作る・開くことができます（[#2503](https://github.com/exceedone/exment/pull/2503)）
-- **[2 段階認証](/ja/login_2factor_setting)**：コードの有効な時間、登録までの猶予の日数、ブラウザーを覚える日数をログイン設定の画面で決められます（初めは今までどおり）（[#2727](https://github.com/exceedone/exment/pull/2727)、[#2739](https://github.com/exceedone/exment/pull/2739)）
+- **[二要素認証](/ja/login_2factor_setting)**：コードの有効な時間、登録までの猶予の日数、ブラウザーを覚える日数をログイン設定の画面で決められます（初めは今までどおり）（[#2727](https://github.com/exceedone/exment/pull/2727)、[#2739](https://github.com/exceedone/exment/pull/2739)）
 - **[ログインの失敗の制限](/ja/login_setting)**：続けて失敗できる回数と止める時間を、ログイン設定の画面で決められます（[#2582](https://github.com/exceedone/exment/pull/2582)）
 - **[API の上限](/ja/additional_429_too_many)**：サイト全体の上限、書き込みの上限、相手ごとの決まった上限、使った回数のグラフ。SaaS の天井は超えられません（[#2580](https://github.com/exceedone/exment/pull/2580)、[#2581](https://github.com/exceedone/exment/pull/2581)、[#2583](https://github.com/exceedone/exment/pull/2583)）
 - **[権限の見直し](/ja/access_review)**：サイト全体の強い権限を持つ人と、使っていない API キーに印を付けます。見直しを CSV で出せます（[#2575](https://github.com/exceedone/exment/pull/2575)）
@@ -86,7 +78,7 @@
 - プラグインのアップロード：Windows の PowerShell で作った zip（フォルダーの区切りが `\`）を入れられるようにしました。zip が壊れているとき・`config.json` がないとき・PHP のファイルが壊れているときは、そのとおりに知らせます（[#2733](https://github.com/exceedone/exment/pull/2733)、[#2741](https://github.com/exceedone/exment/pull/2741)、[#2760](https://github.com/exceedone/exment/pull/2760)、[#2762](https://github.com/exceedone/exment/pull/2762)）
 
 ### プラグイン・カスタマイズをお使いの方へ
-- 7.4 で変わる点（Laravel 13、キャッシュ・セッションにオブジェクトを保存しないこと、プラグインの zip の確かめ）は、「[v7.4 へのアップデート](/ja/update/v7_4_0)」の「4. プラグイン・カスタマイズをお使いの方へ」をご覧ください。とくに、次のものは 7.4 では使えません。
+- 8.0 で変わる点（Laravel 13、キャッシュ・セッションにオブジェクトを保存しないこと）は、「[v8.0 へのアップデート](/ja/update/v8_0_0)」の「サイトの部品・プラグイン・カスタマイズ」をご覧ください。とくに、次のものは 8.0 では使えません。
     - PhpSpreadsheet 2 の `…ByColumnAndRow` の関数（`setCellValueByColumnAndRow()` など）：`setCellValue([列, 行], …)` のように [列, 行] で指定します
     - `Box\Spout\…`（`exment-git/spout`）：Exment に含まれる `OpenSpout\…`（`openspout/openspout`）を使います
     - `Webpatser\Uuid\Uuid`（`webpatser/laravel-uuid`）：Exment の `make_uuid()` か Laravel の `Str::orderedUuid()` を使います
@@ -97,6 +89,22 @@
 - ScreenExtensions の `data_show.tools`：データの画面にボタンを足せます（[#2609](https://github.com/exceedone/exment/pull/2609)）
 - `CoreExtensions::addStorageUsageSection()`：ストレージの使用量の画面の上に、欄を足せます（[#2735](https://github.com/exceedone/exment/pull/2735)）
 - `CoreExtensions::addScheduleIdleCheck()`：プラグインやアプリが足したスケジュールのジョブに「することがない」を返す確かめを付けると、そのときは `schedule:run` がジョブを始めません（Exment のジョブと同じ。`EXMENT_SCHEDULE_SKIP_IDLE=false` で止められます）（[#2713](https://github.com/exceedone/exment/pull/2713)）
+
+### BYO AI（はじめは使いません）
+- **BYO AI：AI エージェント**（[BYO AI：AI エージェント](/ja/byo_ai)）。初期値は「使わない」です。
+    - ワークフローの段（またはプラグイン）で、いつもの AI（Claude など）に下書きの作業を任せます。人がいつもの AI から MCP でつなぎ、作業を取り、計画を出します。Exment が確かめて書き、人がデータの画面で確かめて、直して、進めます。元に戻せます。
+    - AI 作業者の設定、アクションの「作業者への説明」、API キーのスコープ「AI 作業者の作業をする」、AI の作業の一覧（システム管理者・監査）。
+    - 列の「AI に渡さない」、テーブルの「AI に見せない」、伏せ字。ふだんの MCP の答えにも効きます。
+- <span class="red bold">MCP の答えの電話番号・メールアドレスなどが「＊＊＊」になります。</span>伏せ字は初期値で「使う」です（更新したサイトも同じです）。AI に読ませたい形は、「BYO AI：伏せ字」の画面でオフにしてください。
+- 「サーバーで自動」の AI 作業者を使うときは、`composer require anthropic-ai/sdk` でパッケージを入れ、キューの `retry_after` を AI の作業の時間より長くしてください（[BYO AI：AI エージェント](/ja/byo_ai)の「サーバーで自動」）。
+
+## v7.3.9 (2026/12/10)
+- `composer update`（zip で入れたサイトは差しかえ）のあと、`php artisan exment:update` を実行してください。データベースの更新はありません。
+- 新しい機能は増えません。7.3.8 の上に不具合の修正を足した版です。
+- <span class="red bold">【重要】データをごみ箱に削除して元に戻すとき、データを保存し直さなくなりました。値はそのまま残ります（これまでは、20 けたの整数が丸められたり、空の値が 0 になったりすることがありました）。</span>
+- **不具合の修正**
+    - ごみ箱への削除と元に戻すで、データの値が変わらないようにしました。データを保存し直しません（[#2831](https://github.com/exceedone/exment/pull/2831)）
+    - `EXMENT_MAIL_SETTING_ENV_FORCE=true` のとき、システム設定を保存すると、保存してあるメールサーバーの値が空になっていました（[#2842](https://github.com/exceedone/exment/pull/2842)）。この設定がオンのあいだメールは送れていましたが、あとでオフにするとメールサーバーの設定が残っていませんでした。
 
 ## v7.3.8 (2026/12/10)
 - `composer update`（zip で入れたサイトは差しかえ）のあと、`php artisan exment:update` を実行してください。データベースの更新はありません。
@@ -139,7 +147,6 @@
     - SAML のサインアウト：IdP からの答え（LogoutResponse）を POST（HTTP-POST バインディング）でも受けます（今までは 405 のエラーでした）。受けた答えは、発行者・あて先・状態・署名と、こちらが送った要求への答えであることを確かめます。確かめられないときも、このサイトのセッションは終わり、ログインの画面に「IdP でのサインアウトを確かめられませんでした」と出します（[#2693](https://github.com/exceedone/exment/pull/2693)）
 - **改善**
     - スケジュール処理：することのない処理は、起動しません（メンテナンスの確認、ログの封印、データ同期、することがないと答えるバッチのプラグイン）。小さいサーバーで、5 分ごとの CPU の負担が減ります。今までどおりにするときは、.env に `EXMENT_SCHEDULE_SKIP_IDLE=false` と書きます（[#2700](https://github.com/exceedone/exment/pull/2700)）
-    - 7.4 への準備：`php artisan exment:prepare-74` が、`exceedone/exment-admin-core` も `^3.0` にします。今までは、`composer update -W` が版のぶつかりで止まっていました（[#2697](https://github.com/exceedone/exment/pull/2697)）
 - **不具合の修正**
     - バックアップ：時間やメモリーの上限などで止まった・失敗したバックアップの作業用のフォルダーが残り、ディスクを使い続けていました。残ったフォルダーを消します（[#2694](https://github.com/exceedone/exment/pull/2694)）
     - テンプレートの取り込み：ほかのテーブルのフォームやビューを、取り込んだテーブルが取ってしまうことがありました。取り込むフォームとビューは、新しく作ります（[#2704](https://github.com/exceedone/exment/pull/2704)）
@@ -187,7 +194,6 @@
     - パフォーマンスの調整のページで、`LOG_LEVEL` が `debug`・`info` のままになっていないかと、PHP-FPM の子の数が CPU の数にくらべて多すぎないかも確かめます（[#2638](https://github.com/exceedone/exment/pull/2638)）
 - **改善（そのほか）**
     - バックアップの画面で、最後のバックアップが最後まで書けたかを出します。書けていないときは、そのバックアップを使わないよう知らせます（7.3.2 より前のバックアップは「確かめていません」）（[#2504](https://github.com/exceedone/exment/pull/2504)）
-    - 7.4 への準備：`php artisan exment:prepare-74` で、composer.json を 7.4 向けに直す準備ができます。7.4 は PHP 8.3 以上が必要です。`--write` を付けないときは、何も変えずに変わるところだけを出します（[#2574](https://github.com/exceedone/exment/pull/2574)）
     - Meilisearch のかんたん導入：Windows Server で NSSM がいらなくなりました（Windows のタスクスケジューラーで動かします）。`php artisan exment:meili-setup` は、データベースが起きるのを待ちます（`--wait-db`）（[#2611](https://github.com/exceedone/exment/pull/2611)、[#2613](https://github.com/exceedone/exment/pull/2613)）
 - **不具合の修正**
     - インサイト：期間のボタン（「直近 30 日」など）を押すと、グラフが空になっていました。自分の API キーの画面も同じでした（[#2635](https://github.com/exceedone/exment/pull/2635)）

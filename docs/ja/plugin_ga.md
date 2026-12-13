@@ -18,10 +18,34 @@
 - 総務の人が、契約・届け出・点検・資産の保守の期限を、毎朝 1 つの画面で確かめたいところ。
 
 ## 仕事の流れ
-```
-毎朝：総務のホームを開く → 過ぎたもの・近いものを上から片づける
-  → 契約は契約管理パック、点検と届け出は総務パック、保守は資産管理パックの画面で更新する
-```
+<svg class="flow" viewBox="0 0 760 122" role="img" aria-label="仕事の流れ">
+<title>総務のホームを開く → 過ぎたもの・近いものを上から片づける → 契約・点検・届け出・保守を更新する</title>
+<defs><marker id="wf4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="head" d="M0 0L10 5L0 10z"/></marker></defs>
+<rect class="box group" x="6" y="14" width="748" height="66" rx="10"/>
+<text class="left" x="18" y="47">総務（毎朝）</text>
+<rect class="box main" x="160" y="22" width="150" height="50" rx="8"/>
+<text x="235" y="38" style="font-size:13px">総務の</text>
+<text x="235" y="56" style="font-size:13px">ホームを開く</text>
+<rect class="box" x="340" y="22" width="150" height="50" rx="8"/>
+<text x="415" y="38" style="font-size:13px">過ぎたもの・近いもの</text>
+<text x="415" y="56" style="font-size:13px">を上から片づける</text>
+<path class="line" marker-end="url(#wf4)" d="M310 47H338"/>
+<rect class="box" x="520" y="22" width="150" height="50" rx="8"/>
+<text x="595" y="38" style="font-size:13px">契約・点検・届け出・</text>
+<text x="595" y="56" style="font-size:13px">保守を更新する</text>
+<path class="line" marker-end="url(#wf4)" d="M490 47H518"/>
+<text class="sub" x="380" y="108">更新は、契約管理パック・総務パック・資産管理パックの画面でします</text>
+</svg>
+
+## やりたいことから探す
+| やりたいこと | 見るところ |
+| --- | --- |
+| はじめて入れる | [入れ方と最初の設定](/ja/plugin_ga?id=入れ方と最初の設定) |
+| 期限が近いもの・過ぎたものを片づける | [使い方](/ja/plugin_ga?id=使い方) |
+| 契約を管理する | [契約管理パック](/ja/pack_contract) |
+| 点検・届け出・予約を管理する | [総務パック](/ja/pack_general) |
+| 新しい版にする・元に戻す | [更新と元に戻す](/ja/plugin_ga?id=更新と元に戻す) |
+| うまく動かない | [よくある質問](/ja/plugin_ga?id=よくある質問) |
 
 ## 動作要件
 - Exment 7.3.0 以上（PHP 8.2 以上）

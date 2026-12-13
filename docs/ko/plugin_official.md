@@ -19,6 +19,7 @@
 | [프로젝트 관리](/ko/plugin_pm)(ExmentPM) | 프로젝트와 과제(티켓)·보드·간트 차트·Wiki·파일·Backlog에서 가져오기 | 없음(직접 테이블을 만듦) | 1.12 | 무료 |
 | [서포트 데스크](/ko/plugin_support_desk)(ExmentSupportDesk) | IT 지원과 문의 창구. 메일 접수·로그인 없이 진행 상황 공유·고객 포털·SLA·지식·모니터링 경보 수신 | 없음(직접 테이블을 만듦) | 1.3 | 무료 |
 | [Groupware](/ko/plugin_groupware)(ExmentGroupware) | 웹 메일·Office 파일을 브라우저에서 열기·편집하기·채팅(통화)·캘린더 연계(ICS·Google·Microsoft 365) | 없음 | 0.6 | 무료 |
+| [SNS 도구](/ko/plugin_sns)(ExmentSns) | SNS 계정으로 고객에게 메시지 보내기(지금은 LINE 공식 계정, Meta·X·Google은 준비 중): 친구·태그·메시지 템플릿·한 사람에게 보내기·태그로 좁힌 일괄 발송·스텝 메시지·수신 거부·기록·대시보드 | 없음(직접 테이블을 만듦) | 0.2(Exment 7.3.3 이상) | 무료 |
 | [영업](/ko/plugin_crm)(ExmentCRM) | 홈·파이프라인·안건 상세·오늘의 방문과 후속 조치·예산 대비 실적 | 영업 팩 | 0.1 | 무료 |
 | [장표](/ko/plugin_sales)(ExmentSales) | 견적서·주문 승낙서·납품서·청구서·영수증을, 왼쪽에서 입력하고 오른쪽의 A4를 보면서 작성 | 영업 팩 | 0.1 | 무료 |
 | [자산 관리](/ko/plugin_assets) | 자산 수·대출과 반납·재고 조사(QR)·유지보수 기한 | 자산 팩 | 공개 준비 중 | 무료 |

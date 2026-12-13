@@ -33,12 +33,72 @@ This page is for the system administrators who install and set it up, and for th
 - Companies that want to see and total the issue data in the same place as other Exment tables (customers, deals, assets and so on).
 
 ## Flow of the work
-```
-System administrator: install in Feature Management → first-time setup → put the users in role groups
-Project administrator: make a project → add members → set up the statuses, types and milestones
-Members: make issues → take them and move them on the board → comment, ask for review → close them
-Everyone: get notices by bell and mail → see the progress on the Gantt chart and burndown
-```
+<svg class="flow" viewBox="0 0 760 278" role="img" aria-label="The flow of work in Project Management">
+<title>Put it in fromFeature Management → First-timesetup → Put the usersin role groups → Make aproject → Add themembers → Statuses, types,milestones → Make anissue → Move it onthe board → Comment, askfor a review → Close it</title>
+<defs><marker id="pm1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="head" d="M0 0L10 5L0 10z"/></marker></defs>
+<rect class="box group" x="6" y="14" width="748" height="66" rx="10"/>
+<text class="left" x="18" y="38">System</text>
+<text class="left" x="18" y="56">admin</text>
+<rect class="box main" x="160" y="22" width="177" height="50" rx="8"/>
+<text x="248" y="38" style="font-size:13px">Put it in from</text>
+<text x="248" y="56" style="font-size:13px">Feature Management</text>
+<rect class="box" x="367" y="22" width="177" height="50" rx="8"/>
+<text x="455" y="38" style="font-size:13px">First-time</text>
+<text x="455" y="56" style="font-size:13px">setup</text>
+<path class="line" marker-end="url(#pm1)" d="M337 47H365"/>
+<rect class="box" x="573" y="22" width="177" height="50" rx="8"/>
+<text x="662" y="38" style="font-size:13px">Put the users</text>
+<text x="662" y="56" style="font-size:13px">in role groups</text>
+<path class="line" marker-end="url(#pm1)" d="M543 47H571"/>
+<rect class="box group" x="6" y="92" width="748" height="66" rx="10"/>
+<text class="left" x="18" y="116">Project</text>
+<text class="left" x="18" y="134">manager</text>
+<rect class="box" x="160" y="100" width="177" height="50" rx="8"/>
+<text x="248" y="116" style="font-size:13px">Make a</text>
+<text x="248" y="134" style="font-size:13px">project</text>
+<rect class="box" x="367" y="100" width="177" height="50" rx="8"/>
+<text x="455" y="116" style="font-size:13px">Add the</text>
+<text x="455" y="134" style="font-size:13px">members</text>
+<path class="line" marker-end="url(#pm1)" d="M337 125H365"/>
+<rect class="box" x="573" y="100" width="177" height="50" rx="8"/>
+<text x="662" y="116" style="font-size:13px">Statuses, types,</text>
+<text x="662" y="134" style="font-size:13px">milestones</text>
+<path class="line" marker-end="url(#pm1)" d="M543 125H571"/>
+<rect class="box group" x="6" y="170" width="748" height="66" rx="10"/>
+<text class="left" x="18" y="203">Members</text>
+<rect class="box" x="160" y="178" width="125" height="50" rx="8"/>
+<text x="222" y="194" style="font-size:13px">Make an</text>
+<text x="222" y="212" style="font-size:13px">issue</text>
+<rect class="box" x="315" y="178" width="125" height="50" rx="8"/>
+<text x="378" y="194" style="font-size:13px">Move it on</text>
+<text x="378" y="212" style="font-size:13px">the board</text>
+<path class="line" marker-end="url(#pm1)" d="M285 203H313"/>
+<rect class="box" x="470" y="178" width="125" height="50" rx="8"/>
+<text x="532" y="194" style="font-size:13px">Comment, ask</text>
+<text x="532" y="212" style="font-size:13px">for a review</text>
+<path class="line" marker-end="url(#pm1)" d="M440 203H468"/>
+<rect class="box" x="625" y="178" width="125" height="50" rx="8"/>
+<text x="688" y="203">Close it</text>
+<path class="line" marker-end="url(#pm1)" d="M595 203H623"/>
+<path class="line" marker-end="url(#pm1)" d="M662 72V86H248V98"/>
+<path class="line" marker-end="url(#pm1)" d="M662 150V164H222V176"/>
+<text class="sub" x="380" y="264">Everyone: gets notices by the bell and mail, and sees progress in the Gantt chart and burndown</text>
+</svg>
+
+## Find by what you want to do
+| What you want to do | Where to look |
+| --- | --- |
+| Put it in for the first time | [Install](/plugin_pm?id=Install) → [Getting started](/plugin_pm?id=Getting-started) |
+| Add users | [1. Put the users in role groups](/plugin_pm?id=1.-Put-the-users-in-role-groups) |
+| Make a project and add the members | [2. Make a project](/plugin_pm?id=2.-Make-a-project), [3. Add the members to the project](/plugin_pm?id=3.-Add-the-members-to-the-project) |
+| Make issues, narrow down the list | [Issues](/plugin_pm?id=Issues) |
+| Split a large issue into child issues | [Parent and child issues](/plugin_pm?id=Parent-and-child-issues) |
+| See progress on the board or Gantt chart | [Board, Gantt chart, milestones and burndown](/plugin_pm?id=Board,-Gantt-chart,-milestones-and-burndown) |
+| Get notices by mail or Teams too | [Notifications](/plugin_pm?id=Notifications) |
+| Share files and the wiki with the members | [Files and wiki](/plugin_pm?id=Files-and-wiki) |
+| Move from Backlog | [Importing from Backlog](/plugin_pm_backlog) |
+| Something does not work | [FAQ and common problems](/plugin_pm?id=FAQ-and-common-problems) |
+
 
 ## Requirements
 - Exment 7.0 or later (PHP 8.2 or later)

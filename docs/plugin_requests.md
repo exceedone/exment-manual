@@ -15,10 +15,46 @@ An official plugin that shows, in one app, the status of your requests, the appr
 - Companies where applicants want to see their own expense totals of this month and last month, and approvers the totals of all.
 
 ## Flow of the work
-```
-Applicant: [New requests] on the home → enter it on the request screen and submit → see the status on the home (submitted, sent back, approved)
-Approver: approval inbox on the home → [Open] → approve / send back with the workflow button on the data page
-```
+<svg class="flow" viewBox="0 0 760 174" role="img" aria-label="Flow of the work">
+<title>[New requests]on the home → Enter itand submit → See the statuson the home → Approval inboxon the home → [Open] → Approve /send back</title>
+<defs><marker id="wf2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="head" d="M0 0L10 5L0 10z"/></marker></defs>
+<rect class="box group" x="6" y="14" width="748" height="66" rx="10"/>
+<text class="left" x="18" y="47">Applicant</text>
+<rect class="box main" x="160" y="22" width="150" height="50" rx="8"/>
+<text x="235" y="38" style="font-size:13px">[New requests]</text>
+<text x="235" y="56" style="font-size:13px">on the home</text>
+<rect class="box" x="340" y="22" width="150" height="50" rx="8"/>
+<text x="415" y="38" style="font-size:13px">Enter it</text>
+<text x="415" y="56" style="font-size:13px">and submit</text>
+<path class="line" marker-end="url(#wf2)" d="M310 47H338"/>
+<rect class="box" x="520" y="22" width="150" height="50" rx="8"/>
+<text x="595" y="38" style="font-size:13px">See the status</text>
+<text x="595" y="56" style="font-size:13px">on the home</text>
+<path class="line" marker-end="url(#wf2)" d="M490 47H518"/>
+<rect class="box group" x="6" y="92" width="748" height="66" rx="10"/>
+<text class="left" x="18" y="125">Approver</text>
+<rect class="box" x="160" y="100" width="150" height="50" rx="8"/>
+<text x="235" y="116" style="font-size:13px">Approval inbox</text>
+<text x="235" y="134" style="font-size:13px">on the home</text>
+<rect class="box" x="340" y="100" width="150" height="50" rx="8"/>
+<text x="415" y="125">[Open]</text>
+<path class="line" marker-end="url(#wf2)" d="M310 125H338"/>
+<rect class="box" x="520" y="100" width="150" height="50" rx="8"/>
+<text x="595" y="116" style="font-size:13px">Approve /</text>
+<text x="595" y="134" style="font-size:13px">send back</text>
+<path class="line" marker-end="url(#wf2)" d="M490 125H518"/>
+<path class="line" marker-end="url(#wf2)" d="M595 72V86H235V98"/>
+</svg>
+
+## Find by what you want to do
+| What you want to do | Where to look |
+| --- | --- |
+| Put it in for the first time | [Install](/plugin_requests?id=Install) |
+| Submit a request, see its status | [Home](/plugin_requests?id=Home) |
+| Approve or send back | [Approval inbox](/plugin_requests?id=Approval-inbox) |
+| Know the request types (ringi, expenses…) | [Request and approval pack](/pack_request) |
+| Update, or undo | [Update and undo](/plugin_requests?id=Update-and-undo) |
+| Something does not work | [FAQ](/plugin_requests?id=FAQ) |
 
 ## Requirements
 - Exment 7.3.0 or later (PHP 8.2 or later)

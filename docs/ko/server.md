@@ -97,6 +97,8 @@ Exment의 데이터베이스에는 다음 중 하나가 필요합니다.
 - MariaDB 10.11 이상
 - SQL Server 13.0.0 이상(현재 자동 백업·복원은 지원하지 않습니다)
 
+MySQL·MariaDB 에서는 서버의 `local_infile` 을 ON 으로 해 주십시오(my.cnf 의 `[mysqld]` 에 `local_infile=1`, 또는 `SET GLOBAL local_infile=1;`). 복원은 사용자 정의 테이블의 데이터를 `LOAD DATA LOCAL INFILE` 로 넣습니다. MySQL 8 에서는 기본값이 OFF 이며, 그대로이면 복원은 데이터베이스를 바꾸기 전에 멈춥니다. 클라이언트 쪽(PDO 옵션 `PDO::MYSQL_ATTR_LOCAL_INFILE`)은 Exment 가 직접 켭니다. [MySQL](/ko/install_mysql)·[백업](/ko/backup)도 참고하십시오.
+
 ### 데이터베이스 환경 구축
 - 데이터베이스 서버를 아직 준비하지 않았을 때는 먼저 준비하십시오.  
 절차는 다음 페이지를 보십시오.  
