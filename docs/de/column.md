@@ -134,7 +134,7 @@ Siehe „[Suchindex](/de/column?id=Suchindex-1)“ unten.
 
 - ##### In Freitextsuche einbeziehen
 Erscheint, wenn der Suchindex auf YES steht.  
-Siehe „[In Freitextsuche einbeziehen](/de/column?id=フリーワード検索対象詳細)“ unten.  
+Siehe „[In Freitextsuche einbeziehen](/de/column#フリーワード検索対象詳細)“ unten.  
 
 - ##### Eindeutig
 Bei YES lässt sich beim Anlegen von Daten kein Wert speichern, der einem Wert anderer Daten gleicht. Wenn Sie Duplikate über eine Kombination mehrerer Spalten verhindern möchten, lesen Sie die Einstellungen für zusammengesetzte eindeutige Schlüssel unter [Einstellungen der benutzerdefinierten Tabelle](/de/table).  
@@ -210,7 +210,7 @@ Bei YES lassen sich auch Optionen frei eingeben und speichern, die nicht in den 
 
 <video muted playsinline controls preload="metadata" width="1150" height="200" aria-label="Bildschirm der benutzerdefinierten Spalten" style="max-width:100%;height:auto"><source src="/media/column/free_input_en.mp4" type="video/mp4"><track kind="captions" srclang="en" label="English" src="/docs/media/column/free_input_en.vtt" default></video>
 
->Wenn [Als Optionsfelder / Kontrollkästchen anzeigen](/de/column?id=radio_buttom) auf YES steht, ist diese Einstellung nicht möglich.
+>Wenn [Als Optionsfelder / Kontrollkästchen anzeigen](/de/column#radio_buttom) auf YES steht, ist diese Einstellung nicht möglich.
 
 - ##### Art des Anfangswerts (Datum, Uhrzeit, Datum und Uhrzeit, Benutzer)
 Sie können die Art des Anfangswerts beim Neuanlegen von Daten festlegen.  

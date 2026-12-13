@@ -65,7 +65,7 @@ composer require arcanedev/no-captcha=^10.1
 - [사용자 정의 폼 설정](/ko/form)에서 폼에 표시할 항목·제목 등을 설정합니다. 순서는 기본적으로 보통의 폼 설정과 같습니다.  
 ※이 설정은 관리자 등, 공개 폼 설정 사용자가 아닌 사람이 해도 괜찮습니다.
 
-<h3 id="role_user"><a href="#/ko/publicform#role_user" data-id="role_user" class="anchor"><span>4. 공개 폼 설정을 하는 사용자·역할 그룹 설정</span></a></h3>
+<h3 id="role_user"><a href="#/ko/publicform?id=role_user" data-id="role_user" class="anchor"><span>4. 공개 폼 설정을 하는 사용자·역할 그룹 설정</span></a></h3>
 공개 폼 설정을 하는 사용자·역할 그룹을 등록합니다.  
 공개 폼에서 전송된 데이터는 이 사용자가 등록·업데이트한 것으로 다룹니다.
 

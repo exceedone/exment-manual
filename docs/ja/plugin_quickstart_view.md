@@ -235,7 +235,7 @@ class Plugin extends PluginViewBase
 }
 ~~~
 
-- (1) namespaceは、**App\Plugins\\(プラグイン名のパスカルケース)** としてください。[詳細はこちら](/ja/plugin_quickstart#プラグイン名のnamespace)  
+- (1) namespaceは、**App\Plugins\\(プラグイン名のパスカルケース)** としてください。[詳細はこちら](/ja/plugin_quickstart?id=プラグイン名のnamespace)  
 また、クラス名は「Plugin」とし、PluginViewBaseを継承してください。
 
 - (2) 一覧画面を表示するときのpublicメソッド名は、「grid」で固定です。

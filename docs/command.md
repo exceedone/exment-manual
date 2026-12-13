@@ -78,7 +78,7 @@ php artisan exment:export (table name)
 
 ### Data export (chunk mode)
 Exports data (chunk mode, split output) from a command.  
-Please see [here](/data_cmd_import_export?id=export_chunk) for details.
+Please see [here](/data_cmd_import_export#export_chunk) for details.
 
 ```
 php artisan exment:chunkexport (table name)
@@ -96,7 +96,7 @@ php artisan exment:import {folder name}
 
 ### Data import - Import attachments for images and file columns
 You can register attachments in a batch in the columns of the Exment custom column types "Image" and "File".  
-Please see [here](/data_cmd_import_export?id=import_file) for details.
+Please see [here](/data_cmd_import_export#import_file) for details.
 
 ```
 php artisan exment:file-import {folder name}
@@ -105,7 +105,7 @@ php artisan exment:file-import {folder name}
 
 ### Data import - Document (Attachment) List
 You can register files in a batch in the documents (attached files) of the specified custom data.  
-Please see [here](/data_cmd_import_export?id=import_document) for details.
+Please see [here](/data_cmd_import_export#import_document) for details.
 
 ```
 php artisan exment:document-import {folder name}

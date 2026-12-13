@@ -58,7 +58,7 @@ config.json の `plugin_type` に指定する値です。値は Exment の `Plug
 | スタイル | `style` | 画面に CSS を追加する | [スタイル](/ja/plugin_quickstart_style) |
 | トリガー | `trigger` | 旧形式です。新しく作成する場合は、ボタンまたはイベントを使用してください | [トリガー](/ja/plugin_quickstart_trigger) |
 
-- 1 つのプラグインで、複数の種類に対応できます（例：`"plugin_type": "page,dashboard"`）。詳しくは[複数のプラグイン種類を1つのプラグインで対応する](/ja/plugin_quickstart#複数のプラグイン種類を1つのプラグインで対応する)をご覧ください。
+- 1 つのプラグインで、複数の種類に対応できます（例：`"plugin_type": "page,dashboard"`）。詳しくは[複数のプラグイン種類を1つのプラグインで対応する](/ja/plugin_quickstart?id=複数のプラグイン種類を1つのプラグインで対応する)をご覧ください。
 - PDF の帳票は、[Docurain](/ja/plugin_quickstart_docurain) を使用して作成する方法もあります。
 
 ## どれを選ぶか
@@ -95,7 +95,7 @@ config.json の `plugin_type` に指定する値です。値は Exment の `Plug
   <div>{!! $safe_html !!}</div>
   ```
 - **秘密情報をコードに書かない**：API キーやパスワードは、プラグインの設定画面（`setCustomOptionForm`）で入力してもらい、`$this->plugin->getCustomOption('キー')` で取得してください。zip や Git には含めないでください。
-- **アップロードできるユーザー**：プラグインのアップロードと[コードの編集](/ja/plugin#プラグイン管理)は、サーバー上で PHP を実行することと同じです。複数の会社で 1 つの Exment を共用する場合は、`.env` に `EXMENT_PLUGIN_UPLOAD_ENABLED=false` を記述すると、画面からのアップロードと編集を無効にできます。
+- **アップロードできるユーザー**：プラグインのアップロードと[コードの編集](/ja/plugin?id=プラグイン管理)は、サーバー上で PHP を実行することと同じです。複数の会社で 1 つの Exment を共用する場合は、`.env` に `EXMENT_PLUGIN_UPLOAD_ENABLED=false` を記述すると、画面からのアップロードと編集を無効にできます。
 - **本番環境の前にローカルで試す**：まずはローカル環境の Exment で動作を確認してください（[おすすめの開発環境](/ja/develop_environment)）。
 
 ## Exment 本体を直したいとき

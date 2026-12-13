@@ -431,4 +431,4 @@ Amazon Elastic Load Balancing でリバースプロキシを構成している�
 
 
 ## PHPバージョンアップ時の対応
-[AWSによる環境構築-シングル構成の「PHPバージョンアップ時の対応」](/ja/install_aws_single#phpバージョンアップ時の対応)に移動しました。
+[AWSによる環境構築-シングル構成の「PHPバージョンアップ時の対応」](/ja/install_aws_single?id=phpバージョンアップ時の対応)に移動しました。

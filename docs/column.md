@@ -235,7 +235,7 @@ When YES, options that are not registered in the column settings can also be ent
 
 <video muted playsinline controls preload="metadata" width="1150" height="200" aria-label="Custom column screen" style="max-width:100%;height:auto"><source src="/media/column/free_input_en.mp4" type="video/mp4"><track kind="captions" srclang="en" label="English" src="/docs/media/column/free_input_en.vtt" default></video>
 
->When [Displayed in radio button / check box format](/column?id=radio_buttom) is YES, this setting cannot be used.
+>When [Displayed in radio button / check box format](/column#radio_buttom) is YES, this setting cannot be used.
 
 - ##### Initial value type (Date, Time, Date and Time, User)
 You can decide the type of the initial value when data is newly added.  

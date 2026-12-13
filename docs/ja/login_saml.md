@@ -31,7 +31,7 @@ http(s)://(ExmentのURL)/saml/login/(後ほど追加するSAML名)/acs
 
 > ※URL は、「/admin」が付かない標準の設定（v7.2.1 以降に新しくインストールしたサイト）の場合です。`.env` の `ADMIN_ROUTE_PREFIX` に値がある場合（以前のバージョンでインストールしたサイトは「admin」）は、サイトの URL のあとにその値を追加してください（例：`http(s)://(ExmentのURL)/admin/saml/login/(後ほど追加するSAML名)/acs`）。詳しくは[URLに含む「admin」の変更・削除](/ja/additional_prefix)をご覧ください。
 
-3. [画面での設定](#画面での設定)を行います。
+3. [画面での設定](?id=画面での設定)を行います。
 
 
 ## 画面での設定

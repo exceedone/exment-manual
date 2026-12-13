@@ -2,7 +2,7 @@
 
 「プロジェクト管理」は、エクシード・ワンが作り、テストし、サポートしている、Exment の**公式プラグイン**です。  
 プロジェクトとチケット（課題）を、Exment のテーブルの上で管理できます。無料で使えます。  
-このページは、プロジェクト管理を入れて設定するシステム管理者と、プロジェクトを進める人のためのページです。はじめての方は、[インストール](#インストール) → [はじめの設定](#はじめの設定) → [使い方](#使い方)の順に読んでください。
+このページは、プロジェクト管理を入れて設定するシステム管理者と、プロジェクトを進める人のためのページです。はじめての方は、[インストール](#インストール) → [はじめの設定](?id=はじめの設定) → [使い方](#使い方)の順に読んでください。
 
 - ソースコード・説明：[exceedone/exment-plugins（project-management）](https://github.com/exceedone/exment-plugins/tree/main/project-management)
 - ライセンス：GPL-3.0（Exment と同じ）
@@ -421,7 +421,7 @@ Exment SaaS（`*.exments.com`）では、zip のダウンロードやアップ�
 1.4.0 で、アドレスが `/plugins/pm_portal` から `/plugins/exment_pm` に変わりました（URL に「/admin」が付くサイトでは `/admin/plugins/pm_portal` から `/admin/plugins/exment_pm`）。古いアドレスへのリンクやブックマークは、「404 not found」になります。メニュー・ベル・新しく送るメールは、新しいアドレスになっています。課題の本文・コメント・Wiki に書いたリンクは、[README](https://github.com/exceedone/exment-plugins/blob/main/project-management/README.md) の `tools/rewrite-old-links.php` で書き換えられます。
 
 ### プラグインの名前が違う（PmPortal・ExmentPluginPM）
-同じプラグインです。名前が、PmPortal（1.2.0 まで）→ ExmentPluginPM（1.3.0）→ ExmentPM（1.4.0 から）と変わりました。古い名前のまま入っている Exment を 1.4.0 にするときは、[1.4.0 にするとき](/ja/plugin_pm?id=_140-にするとき（pmportal・exmentpluginpm-を入れている場合）)をご覧ください。
+同じプラグインです。名前が、PmPortal（1.2.0 まで）→ ExmentPluginPM（1.3.0）→ ExmentPM（1.4.0 から）と変わりました。古い名前のまま入っている Exment を 1.4.0 にするときは、[1.4.0 にするとき](/ja/plugin_pm?id=_1-4-0-にするとき-pmportal・exmentpluginpm-を入れている場合)をご覧ください。
 
 ## 関連項目
 - [プラグイン](/ja/plugin)
