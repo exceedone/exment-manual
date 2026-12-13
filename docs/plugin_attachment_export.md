@@ -13,6 +13,36 @@ A plugin that downloads, as one zip, the attachments of the data shown in a data
 ## Good for
 - Companies that want to take out or hand over, at once, the documents attached to data such as deals, contracts and requests (for audits, handovers or giving them to customers).
 
+## Flow of the work
+<svg class="flow" viewBox="0 0 760 174" role="img" aria-label="Flow of the work">
+<title>Install theplugin → Choose thetables → Narrow downthe list → [Download theattachments as zip] → Check the countin _README.txt</title>
+<defs><marker id="nf1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="head" d="M0 0L10 5L0 10z"/></marker></defs>
+<rect class="box group" x="6" y="14" width="748" height="66" rx="10"/>
+<text class="left" x="18" y="38">System</text>
+<text class="left" x="18" y="56">admin</text>
+<rect class="box main" x="160" y="22" width="150" height="50" rx="8"/>
+<text x="235" y="38" style="font-size:13px">Install the</text>
+<text x="235" y="56" style="font-size:13px">plugin</text>
+<rect class="box" x="340" y="22" width="150" height="50" rx="8"/>
+<text x="415" y="38" style="font-size:13px">Choose the</text>
+<text x="415" y="56" style="font-size:13px">tables</text>
+<path class="line" marker-end="url(#nf1)" d="M310 47H338"/>
+<rect class="box group" x="6" y="92" width="748" height="66" rx="10"/>
+<text class="left" x="18" y="125">Users</text>
+<rect class="box" x="160" y="100" width="150" height="50" rx="8"/>
+<text x="235" y="116" style="font-size:13px">Narrow down</text>
+<text x="235" y="134" style="font-size:13px">the list</text>
+<rect class="box" x="340" y="100" width="150" height="50" rx="8"/>
+<text x="415" y="116" style="font-size:13px">[Download the</text>
+<text x="415" y="134" style="font-size:13px">attachments as zip]</text>
+<path class="line" marker-end="url(#nf1)" d="M310 125H338"/>
+<rect class="box" x="520" y="100" width="150" height="50" rx="8"/>
+<text x="595" y="116" style="font-size:13px">Check the count</text>
+<text x="595" y="134" style="font-size:13px">in _README.txt</text>
+<path class="line" marker-end="url(#nf1)" d="M490 125H518"/>
+<path class="line" marker-end="url(#nf1)" d="M415 72V86H235V98"/>
+</svg>
+
 ## Requirements
 - Exment 7 (PHP 8.2 or later, the zip extension of PHP)
 

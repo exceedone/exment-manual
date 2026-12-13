@@ -30,14 +30,71 @@
 - 監視（Zabbix・Mackerel など）のアラートと、お客様の IT 資産（PC・サーバー・ライセンス）を、チケットと一緒に見たいところ。
 
 ## 仕事の流れ
-```
-お客様：メール・受付フォーム・電話で依頼する（監視のアラートも自動で受ける）
-  → 受付箱に新しいチケット（種類・お客様・SLA・担当を自動で決める）
-担当者：返信する／社内メモを書く → お客様の返事を待つ（SLA の時計は止まる）
-  → 解決にする → お客様に満足度を聞く → しばらくして自動で完了
-お客様：ログインなしのリンクか顧客ポータルで、進み具合をいつでも見る
-管理者：レポートで受付・解決・SLA の達成率・お客様ごとの作業時間を見る
-```
+<svg class="flow" viewBox="0 0 760 356" role="img" aria-label="サポートデスクの仕事の流れ">
+<title>メール・受付フォーム・電話で依頼する → 監視のアラートも自動で受ける → チケットを作る → 種類・お客様・SLA・担当を決める → 返信する・社内メモを書く → お客様の返事を待つ → 解決にする → リンクか顧客ポータルで進み具合を見る → 満足度に答える → しばらくして自動で完了</title>
+<defs><marker id="sd0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="head" d="M0 0L10 5L0 10z"/></marker></defs>
+<rect class="box group" x="6" y="14" width="748" height="66" rx="10"/>
+<text class="left" x="18" y="47">お客様</text>
+<rect class="box main" x="160" y="22" width="280" height="50" rx="8"/>
+<text x="300" y="38" style="font-size:13px">メール・受付フォーム・</text>
+<text x="300" y="56" style="font-size:13px">電話で依頼する</text>
+<rect class="box" x="470" y="22" width="280" height="50" rx="8"/>
+<text x="610" y="38" style="font-size:13px">監視のアラートも</text>
+<text x="610" y="56" style="font-size:13px">自動で受ける</text>
+<path class="line" marker-end="url(#sd0)" d="M440 47H468"/>
+<rect class="box group" x="6" y="92" width="748" height="66" rx="10"/>
+<text class="left" x="18" y="116">サポートデスク</text>
+<text class="left" x="18" y="134">（自動）</text>
+<rect class="box" x="160" y="100" width="280" height="50" rx="8"/>
+<text x="300" y="125">チケットを作る</text>
+<rect class="box" x="470" y="100" width="280" height="50" rx="8"/>
+<text x="610" y="116" style="font-size:13px">種類・お客様・</text>
+<text x="610" y="134" style="font-size:13px">SLA・担当を決める</text>
+<path class="line" marker-end="url(#sd0)" d="M440 125H468"/>
+<rect class="box group" x="6" y="170" width="748" height="66" rx="10"/>
+<text class="left" x="18" y="203">担当者</text>
+<rect class="box" x="160" y="178" width="177" height="50" rx="8"/>
+<text x="248" y="194" style="font-size:13px">返信する・</text>
+<text x="248" y="212" style="font-size:13px">社内メモを書く</text>
+<rect class="box" x="367" y="178" width="177" height="50" rx="8"/>
+<text x="455" y="194" style="font-size:13px">お客様の</text>
+<text x="455" y="212" style="font-size:13px">返事を待つ</text>
+<path class="line" marker-end="url(#sd0)" d="M337 203H365"/>
+<rect class="box" x="573" y="178" width="177" height="50" rx="8"/>
+<text x="662" y="203">解決にする</text>
+<path class="line" marker-end="url(#sd0)" d="M543 203H571"/>
+<rect class="box group" x="6" y="248" width="748" height="66" rx="10"/>
+<text class="left" x="18" y="281">お客様</text>
+<rect class="box" x="160" y="256" width="177" height="50" rx="8"/>
+<text x="248" y="272" style="font-size:13px">リンクか顧客ポータル</text>
+<text x="248" y="290" style="font-size:13px">で進み具合を見る</text>
+<rect class="box" x="367" y="256" width="177" height="50" rx="8"/>
+<text x="455" y="272" style="font-size:13px">満足度に</text>
+<text x="455" y="290" style="font-size:13px">答える</text>
+<path class="line" marker-end="url(#sd0)" d="M337 281H365"/>
+<rect class="box" x="573" y="256" width="177" height="50" rx="8"/>
+<text x="662" y="272" style="font-size:13px">しばらくして</text>
+<text x="662" y="290" style="font-size:13px">自動で完了</text>
+<path class="line" marker-end="url(#sd0)" d="M543 281H571"/>
+<path class="line" marker-end="url(#sd0)" d="M610 72V86H300V98"/>
+<path class="line" marker-end="url(#sd0)" d="M610 150V164H248V176"/>
+<path class="line" marker-end="url(#sd0)" d="M662 228V242H248V254"/>
+<text class="sub" x="380" y="342">管理者：レポートで、受付・解決・SLA の達成率・お客様ごとの作業時間を見ます</text>
+</svg>
+
+## やりたいことから探す
+| やりたいこと | 見るところ |
+| --- | --- |
+| はじめて入れる | [インストール](/ja/plugin_support_desk?id=インストール) |
+| メールで届いた依頼を、チケットにする | [メールの受付](/ja/plugin_support_desk?id=メールの受付) |
+| 届いたチケットに返信する・社内メモを書く | [受付箱](/ja/plugin_support_desk?id=受付箱)・[返信と社内メモ](/ja/plugin_support_desk?id=返信と社内メモ) |
+| 返事と解決の目安（SLA）を決める | [期限（SLA）](/ja/plugin_support_desk?id=期限（SLA）) |
+| お客様に、進み具合を見てもらう | [お客様の側](/ja/plugin_support_desk?id=お客様の側) |
+| よくある質問を FAQ のページに出す | [定型文とナレッジ](/ja/plugin_support_desk?id=定型文とナレッジ) |
+| 監視のアラートを、チケットにする | [監視・エラーログから起票する](/ja/plugin_support_desk?id=監視・エラーログから起票する) |
+| 監視の道具から、IT 資産を取りこむ | [監視の道具から IT 資産を取りこむ（データ同期）](/ja/plugin_support_desk?id=監視の道具から-IT-資産を取りこむ（データ同期）) |
+| うまく動かない | [よくある問題](/ja/plugin_support_desk?id=よくある問題) |
+
 
 ## 動作要件
 - Exment 7.0 以上（PHP 8.2 以上）。追加の PHP 拡張は不要です。

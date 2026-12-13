@@ -19,6 +19,7 @@
 | [项目管理](/zh/plugin_pm)（ExmentPM） | 项目和课题（工单）、看板、甘特图、Wiki、文件、从 Backlog 导入 | 无（自行创建表） | 1.12 | 免费 |
 | [支持服务台](/zh/plugin_support_desk)（ExmentSupportDesk） | IT 支持与咨询窗口。邮件受理、无需登录即可共享进展、客户门户、SLA、知识库、接收监控告警 | 无（自行创建表） | 1.3 | 免费 |
 | [Groupware](/zh/plugin_groupware)（ExmentGroupware） | Web 邮件、在浏览器中打开和编辑 Office 文件、聊天（通话）、日历对接（ICS、Google、Microsoft 365） | 无 | 0.6 | 免费 |
+| [SNS 工具](/zh/plugin_sns)（ExmentSns） | 通过社交媒体账号向客户发送消息（目前为 LINE 官方账号，Meta、X 和 Google 正在准备中）：好友、标签、消息模板、发送给单个好友、按标签筛选的群发、分步消息、退订、记录、仪表板 | 无（自行创建表） | 0.2（Exment 7.3.3 及以上版本） | 免费 |
 | [销售](/zh/plugin_crm)（ExmentCRM） | 首页、销售管道、商机详情、今天的拜访和跟进、预算与实绩 | 销售包 | 0.1 | 免费 |
 | [单据](/zh/plugin_sales)（ExmentSales） | 在左侧输入、在右侧 A4 预览中查看，制作报价单、订单确认书、送货单、发票、收据 | 销售包 | 0.1 | 免费 |
 | [资产管理](/zh/plugin_assets) | 资产数量、借出与归还、盘点（QR）、维护期限 | 资产包 | 正在准备公开 | 免费 |

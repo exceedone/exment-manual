@@ -45,4 +45,19 @@ ADMIN_ROUTE_PREFIX=admin184628
 | プラグイン(ページ) | (ExmentのURL)/plugins/(URL) | (ExmentのURL)/admin/plugins/(URL) | (ExmentのURL)/admin184628/plugins/(URL) |
 
 
+### セットアップの画面の 3 つの頭（v8.0.0 以降）
+v8.0.0 のセットアップの画面には、URL の頭の欄が 3 つあります。
+
+| 欄 | はじめの値 | `.env` |
+| ---- | ---- | ---- |
+| 公開サイト | （空） | `EXMENT_PUBLIC_ROUTE_PREFIX` |
+| 画面 | `app`（例：`http://localhost/app`） | `ADMIN_ROUTE_PREFIX` |
+| 設定 | `admin`（あとの版のためのもので、まだ使いません） | `EXMENT_MANAGE_ROUTE_PREFIX` |
+
+- この画面で入れたサイトは、API が画面と分かれて `/api`・`/oauth` になります（`EXMENT_API_ROUTE_PREFIX=` が空）。
+- v7.3 から上げたサイトは、API を含めて URL がすべて今までどおりです（"admin" のサイトは `/admin/api`）。`.env` に `EXMENT_API_ROUTE_PREFIX` がないときは、今までどおり API は `ADMIN_ROUTE_PREFIX` の下です。
+- `app` のときは、このマニュアルの画面の URL に `/app` を足してください（例：`(ExmentのURL)/app/auth/login`）。
+- 公開サイトの頭は、機能「公開サイト」が「使う」のとき、公開フォームが使います（[機能の管理](/ja/feature)）。
+- Exment が使う言葉（`api`・`oauth`・`publicform`・`forms`・`install`・`files` など）は使えません。
+
 [←追加設定一覧へ戻る](/ja/quickstart_more)

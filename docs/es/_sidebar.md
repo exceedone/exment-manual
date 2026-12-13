@@ -106,6 +106,7 @@
         * [Importación de Backlog](/es/plugin_pm_backlog)
       * [Mesa de soporte](/es/plugin_support_desk)
       * [Groupware](/es/plugin_groupware)
+      * [Herramienta SNS](/es/plugin_sns)
       * [Ventas](/es/plugin_crm)
       * [Documentos comerciales](/es/plugin_sales)
       * [Gestión de activos](/es/plugin_assets)

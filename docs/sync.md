@@ -13,13 +13,60 @@ The part for each service (the connector) is added with an official plugin. This
 
 If no connector is installed, "No connector is available" is shown.
 
+## Find by what you want to do
+| What you want to do | Where to look |
+| --- | --- |
+| Bring in records of a kintone app | [kintone integration](/plugin_kintone) |
+| Put Misoca quotes and invoices into the sales pack | [Misoca import](/plugin_misoca) |
+| Send invoices to freee Accounting, and see the payments | [freee](/plugin_freee) |
+| Move Backlog issues to Project Management | [Importing from Backlog](/plugin_pm_backlog) |
+| Bring in IT assets from monitoring tools | [Support Desk](/plugin_support_desk?id=Importing-IT-assets-from-monitoring-tools-(data-sync)) |
+| Run it on a schedule, or right now | [Interval and running by hand](/sync?id=Interval-and-running-by-hand) |
+| Stop it, see the results | [How to stop it, and the log](/sync?id=How-to-stop-it,-and-the-log) |
+| Something does not work | [FAQ](/sync?id=FAQ) |
+
 ## How it works
-```
-Connection (which service, with which key)
-  └ Mapping (which object of the service goes to which table and which columns of Exment)
-       → Dry run (counts the rows, and what cannot be written, without writing)
-       → Sync now → Sync automatically at a set interval
-```
+<svg class="flow" viewBox="0 0 760 200" role="img" aria-label="Setting up data sync, and how it runs">
+<title>Make a connection(service and key) → Mapping(where it goes) → Dry run(writes nothing) → Sync now → Checks the timeevery 5 minutes → Takes onlywhat changed → When it cannot tellif it is the same → &quot;Waiting toconfirm&quot;</title>
+<defs><marker id="sy1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="head" d="M0 0L10 5L0 10z"/></marker></defs>
+<rect class="box group" x="6" y="14" width="748" height="66" rx="10"/>
+<text class="left" x="18" y="38">System</text>
+<text class="left" x="18" y="56">admin</text>
+<rect class="box main" x="160" y="22" width="125" height="50" rx="8"/>
+<text x="222" y="38" style="font-size:13px">Make a connection</text>
+<text x="222" y="56" style="font-size:13px">(service and key)</text>
+<rect class="box" x="315" y="22" width="125" height="50" rx="8"/>
+<text x="378" y="38" style="font-size:13px">Mapping</text>
+<text x="378" y="56" style="font-size:13px">(where it goes)</text>
+<path class="line" marker-end="url(#sy1)" d="M285 47H313"/>
+<rect class="box" x="470" y="22" width="125" height="50" rx="8"/>
+<text x="532" y="38" style="font-size:13px">Dry run</text>
+<text x="532" y="56" style="font-size:13px">(writes nothing)</text>
+<path class="line" marker-end="url(#sy1)" d="M440 47H468"/>
+<rect class="box" x="625" y="22" width="125" height="50" rx="8"/>
+<text x="688" y="47">Sync now</text>
+<path class="line" marker-end="url(#sy1)" d="M595 47H623"/>
+<rect class="box group" x="6" y="92" width="748" height="66" rx="10"/>
+<text class="left" x="18" y="116">Exment</text>
+<text class="left" x="18" y="134">(automatic)</text>
+<rect class="box" x="160" y="100" width="125" height="50" rx="8"/>
+<text x="222" y="116" style="font-size:13px">Checks the time</text>
+<text x="222" y="134" style="font-size:13px">every 5 minutes</text>
+<rect class="box" x="315" y="100" width="125" height="50" rx="8"/>
+<text x="378" y="116" style="font-size:13px">Takes only</text>
+<text x="378" y="134" style="font-size:13px">what changed</text>
+<path class="line" marker-end="url(#sy1)" d="M285 125H313"/>
+<rect class="box" x="470" y="100" width="125" height="50" rx="8"/>
+<text x="532" y="116" style="font-size:13px">When it cannot tell</text>
+<text x="532" y="134" style="font-size:13px">if it is the same</text>
+<path class="line" marker-end="url(#sy1)" d="M440 125H468"/>
+<rect class="box" x="625" y="100" width="125" height="50" rx="8"/>
+<text x="688" y="116" style="font-size:13px">&quot;Waiting to</text>
+<text x="688" y="134" style="font-size:13px">confirm&quot;</text>
+<path class="line" marker-end="url(#sy1)" d="M595 125H623"/>
+<path class="line" marker-end="url(#sy1)" d="M688 72V86H222V98"/>
+<text class="sub" x="380" y="186">Sending (Exment to the service) runs only when someone presses [Send] on the data screen</text>
+</svg>
 - One sync takes only what changed since the last time, little by little (split into jobs).
 - Data sync remembers the link between the data of the service and the data of Exment. However many times it runs, it does not make the same thing twice.
 - Data written by a sync sends no notifications.

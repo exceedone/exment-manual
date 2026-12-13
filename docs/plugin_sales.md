@@ -23,12 +23,37 @@ This page is for system administrators who install and set up the documents scre
 - Companies that want to keep invoices that meet the Japanese invoice system (registration number, tax for each tax rate) together with the customer and deal data.
 
 ## Flow of the work
-```
-Make a quote (enter the customer and lines, check on the A4 on the right) → save (the number is given)
-  → when won, an order confirmation and a delivery note
-  → "Save and make the invoice" for the invoice (the payment due date from the customer's terms)
-  → check the PDF → issue it with the "Documents" button on the data page and keep it as an attachment
-```
+<svg class="flow" viewBox="0 0 760 122" role="img" aria-label="Flow of the work">
+<title>Make a quote(check the A4) → When won: orderconfirm., delivery → &quot;Save and makethe invoice&quot; → Check the PDFand issue it</title>
+<defs><marker id="wf1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="head" d="M0 0L10 5L0 10z"/></marker></defs>
+<rect class="box group" x="6" y="14" width="748" height="66" rx="10"/>
+<text class="left" x="18" y="47">Sales, office</text>
+<rect class="box main" x="160" y="22" width="125" height="50" rx="8"/>
+<text x="222" y="38" style="font-size:13px">Make a quote</text>
+<text x="222" y="56" style="font-size:13px">(check the A4)</text>
+<rect class="box" x="315" y="22" width="125" height="50" rx="8"/>
+<text x="378" y="38" style="font-size:13px">When won: order</text>
+<text x="378" y="56" style="font-size:13px">confirm., delivery</text>
+<path class="line" marker-end="url(#wf1)" d="M285 47H313"/>
+<rect class="box" x="470" y="22" width="125" height="50" rx="8"/>
+<text x="532" y="38" style="font-size:13px">&quot;Save and make</text>
+<text x="532" y="56" style="font-size:13px">the invoice&quot;</text>
+<path class="line" marker-end="url(#wf1)" d="M440 47H468"/>
+<rect class="box" x="625" y="22" width="125" height="50" rx="8"/>
+<text x="688" y="38" style="font-size:13px">Check the PDF</text>
+<text x="688" y="56" style="font-size:13px">and issue it</text>
+<path class="line" marker-end="url(#wf1)" d="M595 47H623"/>
+<text class="sub" x="380" y="108">The issued document is kept as an attachment of the data</text>
+</svg>
+
+## Find by what you want to do
+| What you want to do | Where to look |
+| --- | --- |
+| Put it in for the first time | [Install and first settings](/plugin_sales?id=Install-and-first-settings) |
+| Make a quote | [Make a quote](/plugin_sales?id=Make-a-quote) |
+| Make an invoice | [Make an invoice](/plugin_sales?id=Make-an-invoice) |
+| Update, or undo | [Update and undo](/plugin_sales?id=Update-and-undo) |
+| Something does not work | [FAQ](/plugin_sales?id=FAQ) |
 
 ## Requirements
 - Exment 7.3.1 or later (the document tables of the sales pack, and [Document layouts](/document_layout))

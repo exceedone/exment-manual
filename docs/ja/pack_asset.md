@@ -20,12 +20,40 @@
 - 年に 1〜2 回の棚卸しを、紙でなく画面（QR）で行いたいところ。
 
 ## 仕事の流れ
-```
-資産を登録する（写真・保証の期限・次の保守日も）
-  → 貸し出す（借りる人・返却予定日）→ 返す（返却日）／過ぎたら次の日に知らせ
-  → 新しい資産がほしいときは「資産の申請」→ 承認
-  → 棚卸を作る → 明細で資産ごとに「あった・なかった・場所がちがう」を付ける
-```
+<svg class="flow" viewBox="0 0 760 252" role="img" aria-label="仕事の流れ">
+<title>資産を登録する（写真・保守の日） → 貸し出す（返却予定日） → 返す／過ぎたら次の日に知らせ → 「資産の申請」 → 承認 → 棚卸を作る → あった・なかった・場所がちがう</title>
+<defs><marker id="wf6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="head" d="M0 0L10 5L0 10z"/></marker></defs>
+<rect class="box group" x="6" y="14" width="748" height="66" rx="10"/>
+<text class="left" x="18" y="47">資産</text>
+<rect class="box main" x="160" y="22" width="150" height="50" rx="8"/>
+<text x="235" y="38" style="font-size:13px">資産を登録する</text>
+<text x="235" y="56" style="font-size:13px">（写真・保守の日）</text>
+<rect class="box" x="340" y="22" width="150" height="50" rx="8"/>
+<text x="415" y="38" style="font-size:13px">貸し出す</text>
+<text x="415" y="56" style="font-size:13px">（返却予定日）</text>
+<path class="line" marker-end="url(#wf6)" d="M310 47H338"/>
+<rect class="box" x="520" y="22" width="150" height="50" rx="8"/>
+<text x="595" y="38" style="font-size:13px">返す／過ぎたら</text>
+<text x="595" y="56" style="font-size:13px">次の日に知らせ</text>
+<path class="line" marker-end="url(#wf6)" d="M490 47H518"/>
+<rect class="box group" x="6" y="92" width="748" height="66" rx="10"/>
+<text class="left" x="18" y="125">ほしいとき</text>
+<rect class="box" x="160" y="100" width="150" height="50" rx="8"/>
+<text x="235" y="125">「資産の申請」</text>
+<rect class="box" x="340" y="100" width="150" height="50" rx="8"/>
+<text x="415" y="125">承認</text>
+<path class="line" marker-end="url(#wf6)" d="M310 125H338"/>
+<rect class="box group" x="6" y="170" width="748" height="66" rx="10"/>
+<text class="left" x="18" y="203">棚卸</text>
+<rect class="box" x="160" y="178" width="150" height="50" rx="8"/>
+<text x="235" y="203">棚卸を作る</text>
+<rect class="box" x="340" y="178" width="150" height="50" rx="8"/>
+<text x="415" y="194" style="font-size:13px">あった・なかった・</text>
+<text x="415" y="212" style="font-size:13px">場所がちがう</text>
+<path class="line" marker-end="url(#wf6)" d="M310 203H338"/>
+<path class="line" marker-end="url(#wf6)" d="M595 72V86H235V98"/>
+<path class="line" marker-end="url(#wf6)" d="M415 150V164H235V176"/>
+</svg>
 
 ## 最初の設定
 1. 使う人を、パックの役割グループに入れます（「管理者設定」→「役割グループ」）。
