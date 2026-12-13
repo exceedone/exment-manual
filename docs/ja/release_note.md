@@ -769,6 +769,25 @@
     - IdP がアサーションを RSA-1.5 で暗号化している場合は、更新の前に RSA-OAEP に切り替えてください（onelogin/php-saml 4.6 は、初期設定で RSA-1.5 を受け付けません）。
     - Composer 2.9 以降では、`composer update` の前に `composer config audit.ignore PKSA-2q83-1815-s24b` を 1 回だけ実行してください（PDF のライブラリのセキュリティ情報で止まるためです。Exment はその機能を使っていません）。
 
+## v7.1.4 (2026/12/08)
+- <span class="red bold">セキュリティの直しの版です。</span>7.1 系は 2027-03-31 まで、セキュリティの直しだけを出します。
+- 更新方法：`composer update` のあとに `php artisan exment:update` を実行してください。
+1. セキュリティの強化
+    - SAML でログインするサイト：ログインの処理を直しました。
+    - Webhook の送り先：ホストの確かめを強くしました。
+    - ログイン：ログインに失敗したあとのロックが、設定どおりの時間続くようにしました。
+    - フォーム：読み取り専用の列を、サーバーでも守るようにしました。
+
+## v7.1.3 (2026/11/23)
+- <span class="red bold">脆弱性の修正を含みます。すぐに更新することを強くおすすめします。</span>7.0 系は v7.0.6、6.2 系は v6.2.19 で、同じ問題を直しています。
+- 更新方法：`composer update exceedone/exment` のあとに `php artisan exment:update` を実行してください。
+1. 脆弱性の修正
+    - インストール済みのサイトで、データベースにつながらないあいだ、Web のインストーラーを開けた（[GHSA-2gm6-xjf3-cqmm](https://github.com/exceedone/exment/security/advisories/GHSA-2gm6-xjf3-cqmm)）
+- 注意
+    - インストール済みかどうかは、`.env` の `EXMENT_INITIALIZE` か、サイトが自分で書くファイル `storage/app/.exment_installed` で決めます。更新のあとにすることはありません。
+    - インストール済みのサイトがデータベースにつながらないあいだは、どの画面も（インストーラーも）503 を返します。
+    - わざと Web のインストーラーをもう一度使うときは、`storage/app/.exment_installed` と、`.env` の `EXMENT_INITIALIZE` の行を消してください。
+
 ## v7.1.2 (2026/11/21)
 - <span class="red bold">脆弱性の修正を含みます。すぐに更新することを強くおすすめします。</span>7.0 系は v7.0.4、6.2 系は v6.2.17 で、同じ問題を直しています。
 - 動作要件：管理画面ライブラリ「exceedone/exment-admin-core」`^1.0.5`（`composer update` で入ります）
@@ -871,6 +890,58 @@
     - IdP がアサーションを RSA-1.5 で暗号化している場合は、更新の前に RSA-OAEP に切り替えてください（onelogin/php-saml 4.6 は、初期設定で RSA-1.5 を受け付けません）。
     - Composer 2.9 以降では、`composer update` の前に `composer config audit.ignore PKSA-2q83-1815-s24b` を 1 回だけ実行してください（PDF のライブラリのセキュリティ情報で止まるためです。Exment はその機能を使っていません）。
 
+## v7.0.7 (2026/12/08)
+- <span class="red bold">セキュリティの直しの版です。</span>7.0 系は 2027-03-31 まで、セキュリティの直しだけを出します。
+- 更新方法：`composer update` のあとに `php artisan exment:update` を実行してください。
+1. セキュリティの強化
+    - SAML でログインするサイト：ログインの処理を直しました。
+    - Webhook の送り先：ホストの確かめを強くしました。
+    - ログイン：ログインに失敗したあとのロックが、設定どおりの時間続くようにしました。
+    - フォーム：読み取り専用の列を、サーバーでも守るようにしました。
+
+## v7.0.6 (2026/11/23)
+- <span class="red bold">脆弱性の修正を含みます。すぐに更新することを強くおすすめします。</span>v7.1.3 と同じ問題を直しています。
+- 更新方法：`composer update exceedone/exment` のあとに `php artisan exment:update` を実行してください。
+1. 脆弱性の修正
+    - インストール済みのサイトで、データベースにつながらないあいだ、Web のインストーラーを開けた（[GHSA-2gm6-xjf3-cqmm](https://github.com/exceedone/exment/security/advisories/GHSA-2gm6-xjf3-cqmm)）
+- 注意
+    - インストール済みかどうかは、`.env` の `EXMENT_INITIALIZE` か、サイトが自分で書くファイル `storage/app/.exment_installed` で決めます。更新のあとにすることはありません。
+    - わざと Web のインストーラーをもう一度使うときは、`storage/app/.exment_installed` と、`.env` の `EXMENT_INITIALIZE` の行を消してください。
+
+## v7.0.5 (2026/11/22)
+- 脆弱性の修正の版 v7.0.4 のあとの、小さな直しの版です。
+- 更新方法：`composer update exceedone/exment` のあとに `php artisan exment:update` を実行し、ブラウザで Ctrl+F5（スーパーリロード）を押してください。
+1. 機能改善
+    - 通知の一覧で、v7.0.4 から送らなくなった Webhook（サーバー自身・リンクローカルのアドレス）に印を出します。印とログに、送るときの設定（`.env` の `EXMENT_NOTIFY_WEBHOOK_ALLOW_HOSTS`）を出します。
+1. 不具合修正
+    - Windows：メールの添付ファイルのパスワード付き zip を、v7.0.4 より前と同じ 7-Zip のコマンドで作ります（パスに `%` や `!` があると失敗することがありました）。パスワードが英数字だけかを確かめます。
+
+## v7.0.4 (2026/11/21)
+- <span class="red bold">脆弱性の修正を含みます。すぐに更新することを強くおすすめします。</span>v7.1.2 と同じ問題を直しています。
+- 動作要件：管理画面ライブラリ「exceedone/exment-admin-core」`^1.0.5`（`composer update` で入ります）
+- 更新方法：`composer update exceedone/exment exceedone/exment-admin-core` のあとに `php artisan exment:update` を実行し、ブラウザで Ctrl+F5（スーパーリロード）を押してください。
+1. 脆弱性の修正
+    - Web の API で、2 段階認証とパスワードの変更の強制を飛ばせた（[GHSA-8pmx-4cm4-9gww](https://github.com/exceedone/exment/security/advisories/GHSA-8pmx-4cm4-9gww)）
+    - 2 段階認証のコードを、回数の制限なく試せた（[GHSA-w2jf-2q2w-mrq2](https://github.com/exceedone/exment/security/advisories/GHSA-w2jf-2q2w-mrq2)）
+    - 公開フォームを開いた人が、フォームが選ぶテーブルのデータを読めた（[GHSA-vxx2-94gw-6422](https://github.com/exceedone/exment/security/advisories/GHSA-vxx2-94gw-6422)）
+    - 1 つのプラグインを設定できるユーザーが、プラグインをアップロードできた（[GHSA-9qw4-mj73-r2rm](https://github.com/exceedone/exment/security/advisories/GHSA-9qw4-mj73-r2rm)）
+    - 権限なしで、ビューなどのテーブルの設定を変えたり消したりできた（[GHSA-qvhx-427q-cjw2](https://github.com/exceedone/exment/security/advisories/GHSA-qvhx-427q-cjw2)）
+    - 役割グループのメンバーを設定できるユーザーが、役割グループを取り込んだり消したりできた（[GHSA-v49m-8xmq-m4jc](https://github.com/exceedone/exment/security/advisories/GHSA-v49m-8xmq-m4jc)）
+    - ダッシュボードの「通知」のボックスの XSS（[GHSA-24h8-cx9v-4m6g](https://github.com/exceedone/exment/security/advisories/GHSA-24h8-cx9v-4m6g)）
+    - exment-admin-core の 2 件（exment-admin-core v1.0.5 で修正）
+1. セキュリティの強化
+    - データの複製・添付ファイル・コメント・プラグインのボタン・ワークフローのユーザー・ファイルの削除で、権限を確かめるようにしました。
+    - メール送信のダイアログは、テンプレートの文言だけを入れ、そのデータのファイルだけを添付します。
+    - ヘッダーのユーザー情報と、公開フォームで選んだデータを、エスケープして表示します。
+    - oauth/token のパスワードの誤りに回数の制限を付けました。API キーは、そのクライアントのものでなければ使えません。
+    - SSO のログインで、メールアドレスが確かめられていないと提供元が答えたときは、ログインさせません。
+    - Webhook を、サーバー自身や内部のアドレスには送りません（`.env` の `EXMENT_NOTIFY_WEBHOOK_DENY_PRIVATE=true` で、プライベートのアドレスも止められます）。
+    - 管理画面とログイン画面に X-Frame-Options と X-Content-Type-Options を付けました（`EXMENT_X_FRAME_OPTIONS`）。
+    - 公開フォームの reCAPTCHA を保存のときにも確かめます。テーブル名・列名を確かめます。
+- 注意
+    - この版から、サーバー自身や内部のアドレス（localhost・169.254.x.x など）への Webhook は送りません。同じサーバーのチャットに送るときは、`.env` の `EXMENT_NOTIFY_WEBHOOK_ALLOW_HOSTS` にホスト名を書いてください（カンマ区切り）。
+    - ほかのサイトのフレームの中に Exment を出している場合は、`.env` に `EXMENT_X_FRAME_OPTIONS` を設定してください（空にするとヘッダーを付けません）。公開フォームは変わりません。
+
 ## v7.0.3 (2026/11/19)
 - 不具合の修正だけの版です。v7.0.2 以下をお使いの方は、更新をおすすめします。
 1. 不具合修正
@@ -946,6 +1017,59 @@
     - あわせて、`composer update` もしてください（Laravel 10 の最新の 10.48 系にします）。<span class="red bold">v6 は 2027-03-31 まで脆弱性の対応だけを続けます。</span>v7 へのアップデートをおすすめします。
 1. 不具合の修正
     - バックアップ：ビューを除いて、テーブルだけをバックアップします（作った人がいなくなったビューがあると、バックアップが止まっていました）。読めないビューは知らせて、バックアップを続けます。リストアのあとは、Exment のビューを作り直します。
+
+## v6.2.20 (2026/12/02)
+- 6.2 系の保守の版です。6.2 でバックアップを取っているサイトは、更新して、バックアップを取り直すことをおすすめします。
+1. 機能改善
+    - バックアップ：データベースのダンプが最後まで終わったかを確かめます。`mysqldump` が失敗した・何も書かなかった・途中で止まったときは、バックアップを失敗にして zip を残しません（これまでは成功として保存され、リストアのときに失敗することがありました）。
+    - バックアップごとにログ（`storage/logs/backup-<日付>.log`）を書きます（版・時刻・ダンプの終了コードとエラー出力・テーブルと行の数・大きさ・結果。パスワードとデータの値は書きません）。新しい 30 件を残します。
+    - バックアップが失敗したときは、画面とコマンドにログの場所を出します。バックアップの画面にログの一覧を出し、システム管理者がダウンロードできます。
+1. 不具合修正
+    - データベースの名前と接続情報を安全に `mysqldump` に渡すようにしました（空白や引用符を含むパスワードでも動きます）。
+- SQL Server のサイトは影響がありません（`mysqldump` を使いません）。
+
+## v6.2.19 (2026/11/23)
+- <span class="red bold">脆弱性の修正を含みます。すぐに更新することを強くおすすめします。</span>v7.1.3 と同じ問題を直しています。
+- 更新方法：`composer update exceedone/exment` のあとに `php artisan exment:update` を実行してください。
+1. 脆弱性の修正
+    - インストール済みのサイトで、データベースにつながらないあいだ、Web のインストーラーを開けた（[GHSA-2gm6-xjf3-cqmm](https://github.com/exceedone/exment/security/advisories/GHSA-2gm6-xjf3-cqmm)）
+- 注意
+    - インストール済みかどうかは、`.env` の `EXMENT_INITIALIZE` か、サイトが自分で書くファイル `storage/app/.exment_installed` で決めます。更新のあとにすることはありません。
+    - わざと Web のインストーラーをもう一度使うときは、`storage/app/.exment_installed` と、`.env` の `EXMENT_INITIALIZE` の行を消してください。
+
+## v6.2.18 (2026/11/22)
+- 脆弱性の修正の版 v6.2.17 のあとの、小さな直しの版です。
+- 更新方法：`composer update exceedone/exment` のあとに `php artisan exment:update` を実行し、ブラウザで Ctrl+F5（スーパーリロード）を押してください。
+1. 機能改善
+    - 通知の一覧で、v6.2.17 から送らなくなった Webhook（サーバー自身・リンクローカルのアドレス）に印を出します。印とログに、送るときの設定（`.env` の `EXMENT_NOTIFY_WEBHOOK_ALLOW_HOSTS`）を出します。
+1. 不具合修正
+    - Windows：メールの添付ファイルのパスワード付き zip を、v6.2.17 より前と同じ 7-Zip のコマンドで作ります（パスに `%` や `!` があると失敗することがありました）。パスワードが英数字だけかを確かめます。
+
+## v6.2.17 (2026/11/21)
+- <span class="red bold">脆弱性の修正を含みます。すぐに更新することを強くおすすめします。</span>v7.1.2 と同じ問題を直しています。
+- 動作要件：管理画面ライブラリ「exceedone/laravel-admin」`^4.2.3`（`composer update` で入ります）
+- 更新方法：`composer update exceedone/exment exceedone/laravel-admin` のあとに `php artisan exment:update` を実行し、ブラウザで Ctrl+F5（スーパーリロード）を押してください。
+1. 脆弱性の修正
+    - Web の API で、2 段階認証とパスワードの変更の強制を飛ばせた（[GHSA-8pmx-4cm4-9gww](https://github.com/exceedone/exment/security/advisories/GHSA-8pmx-4cm4-9gww)）
+    - 2 段階認証のコードを、回数の制限なく試せた（[GHSA-w2jf-2q2w-mrq2](https://github.com/exceedone/exment/security/advisories/GHSA-w2jf-2q2w-mrq2)）
+    - 公開フォームを開いた人が、フォームが選ぶテーブルのデータを読めた（[GHSA-vxx2-94gw-6422](https://github.com/exceedone/exment/security/advisories/GHSA-vxx2-94gw-6422)）
+    - 1 つのプラグインを設定できるユーザーが、プラグインをアップロードできた（[GHSA-9qw4-mj73-r2rm](https://github.com/exceedone/exment/security/advisories/GHSA-9qw4-mj73-r2rm)）
+    - 権限なしで、ビューなどのテーブルの設定を変えたり消したりできた（[GHSA-qvhx-427q-cjw2](https://github.com/exceedone/exment/security/advisories/GHSA-qvhx-427q-cjw2)）
+    - 役割グループのメンバーを設定できるユーザーが、役割グループを取り込んだり消したりできた（[GHSA-v49m-8xmq-m4jc](https://github.com/exceedone/exment/security/advisories/GHSA-v49m-8xmq-m4jc)）
+    - ダッシュボードの「通知」のボックスの XSS（[GHSA-24h8-cx9v-4m6g](https://github.com/exceedone/exment/security/advisories/GHSA-24h8-cx9v-4m6g)）
+    - laravel-admin の 2 件（laravel-admin v4.2.3 で修正）
+1. セキュリティの強化
+    - データの複製・添付ファイル・コメント・プラグインのボタン・ワークフローのユーザー・ファイルの削除で、権限を確かめるようにしました。
+    - メール送信のダイアログは、テンプレートの文言だけを入れ、そのデータのファイルだけを添付します。
+    - ヘッダーのユーザー情報と、公開フォームで選んだデータを、エスケープして表示します。
+    - oauth/token のパスワードの誤りに回数の制限を付けました。API キーは、そのクライアントのものでなければ使えません。
+    - SSO のログインで、メールアドレスが確かめられていないと提供元が答えたときは、ログインさせません。
+    - Webhook を、サーバー自身や内部のアドレスには送りません（`.env` の `EXMENT_NOTIFY_WEBHOOK_DENY_PRIVATE=true` で、プライベートのアドレスも止められます）。
+    - 管理画面とログイン画面に X-Frame-Options と X-Content-Type-Options を付けました（`EXMENT_X_FRAME_OPTIONS`）。
+    - 公開フォームの reCAPTCHA を保存のときにも確かめます。テーブル名・列名を確かめます。
+- 注意
+    - この版から、サーバー自身や内部のアドレス（localhost・169.254.x.x など）への Webhook は送りません。同じサーバーのチャットに送るときは、`.env` の `EXMENT_NOTIFY_WEBHOOK_ALLOW_HOSTS` にホスト名を書いてください（カンマ区切り）。
+    - ほかのサイトのフレームの中に Exment を出している場合は、`.env` に `EXMENT_X_FRAME_OPTIONS` を設定してください（空にするとヘッダーを付けません）。公開フォームは変わりません。
 
 ## v6.2.16 (2026/11/17)
 - 脆弱性の修正の版です。v6.2.15 以下をお使いの方は、更新をおすすめします。
