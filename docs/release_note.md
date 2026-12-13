@@ -1,6 +1,12 @@
 # Release notes
 * Click [here](/patch_weakness) for the patch / vulnerability list.
 
+## v8.0.0 (draft: the date is set on the release day)
+- <span class="red bold">v7.4 became v8.0 (Laravel 13, PHP 8.3 or later).</span> Update from v7.3.x with the three steps of [Update to v8.0.0](/update/v8_0_0). `composer update` alone does not bring a site to v8.0.
+- A site updated from v7.3 keeps the API at `/admin/api`. Only a new install uses `/api`.
+- The changes: see "What changes in v8.0" of [Update to v8.0.0](/update/v8_0_0).
+- The notes of "v7.5.0" below (BYO AI: AI agents, masking) are part of v8.0.
+
 ## v7.5.0 (draft: the date is set on the release day)
 - **BYO AI: AI agents** ([BYO AI: AI agents](/byo_ai)). Off by default.
     - In a step of a workflow (or from a plugin), the AI people already use (Claude and others) writes drafts. People connect their own AI through MCP, take the work and give a plan; Exment checks and writes it; people check it on the page of the data, correct it and move on. It can be undone.

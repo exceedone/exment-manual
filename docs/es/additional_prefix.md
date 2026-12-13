@@ -45,4 +45,19 @@ Cambie también las URL registradas en otros sistemas (autenticación y ejecuci�
 | Plugin (página) | (URL de Exment)/plugins/(URL) | (URL de Exment)/admin/plugins/(URL) | (URL de Exment)/admin184628/plugins/(URL) |
 
 
+### Tres prefijos en la página de configuración inicial (v8.0.0 o posterior)
+La página de configuración inicial de v8.0.0 tiene tres campos para los prefijos de las URL.
+
+| Campo | Al principio | `.env` |
+| ---- | ---- | ---- |
+| Sitio público | (vacío) | `EXMENT_PUBLIC_ROUTE_PREFIX` |
+| Pantallas | `app` (p. ej. `http://localhost/app`) | `ADMIN_ROUTE_PREFIX` |
+| Configuración | `admin` (reservado para una versión posterior; aún no se usa) | `EXMENT_MANAGE_ROUTE_PREFIX` |
+
+- Un sitio instalado con esta página tiene la API aparte de las pantallas, en `/api` y `/oauth` (`EXMENT_API_ROUTE_PREFIX=` vacío).
+- Un sitio actualizado desde v7.3 conserva todas sus URL, también las de la API (`/admin/api` en un sitio con «admin»). Sin `EXMENT_API_ROUTE_PREFIX` en `.env`, la API está bajo `ADMIN_ROUTE_PREFIX` como antes.
+- Con `app`, añada `/app` a las URL de las pantallas de este manual (p. ej. `(URL de Exment)/app/auth/login`).
+- El prefijo del sitio público lo usan los formularios públicos mientras la función «Sitio público» está activada ([Gestión de funciones](/es/feature)).
+- No se pueden usar las palabras que usa Exment (`api`, `oauth`, `publicform`, `forms`, `install`, `files`, etc.).
+
 [← Volver a la lista de ajustes adicionales](/es/quickstart_more)

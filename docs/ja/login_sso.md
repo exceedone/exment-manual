@@ -211,4 +211,4 @@ EXMENT_SESSION_EXPIRE_ON_CLOSE=true
 - [シングルサインオン(OAuth)](/ja/login_oauth)
 - [シングルサインオン(SAML)](/ja/login_saml)
 - [ログイン設定(LDAP)](/ja/login_ldap)
-- [2段階認証 システム設定](/ja/login_2factor_setting)
+- [二要素認証 システム設定](/ja/login_2factor_setting)

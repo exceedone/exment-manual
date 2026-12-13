@@ -45,4 +45,19 @@ ADMIN_ROUTE_PREFIX=admin184628
 | 플러그인(페이지) | (Exment의 URL)/plugins/(URL) | (Exment의 URL)/admin/plugins/(URL) | (Exment의 URL)/admin184628/plugins/(URL) |
 
 
+### 설정 화면의 앞부분 3개(v8.0.0 이후)
+v8.0.0의 설정 화면에는 URL 앞부분 칸이 3개 있습니다.
+
+| 칸 | 처음 값 | `.env` |
+| ---- | ---- | ---- |
+| 공개 사이트 | (비어 있음) | `EXMENT_PUBLIC_ROUTE_PREFIX` |
+| 화면 | `app`(예: `http://localhost/app`) | `ADMIN_ROUTE_PREFIX` |
+| 설정 | `admin`(이후 버전을 위한 것으로 아직 쓰지 않습니다) | `EXMENT_MANAGE_ROUTE_PREFIX` |
+
+- 이 화면으로 설치한 사이트는 API가 화면과 나뉘어 `/api`·`/oauth`가 됩니다(`EXMENT_API_ROUTE_PREFIX=`가 비어 있음).
+- v7.3에서 올린 사이트는 API를 포함해 URL이 모두 지금까지와 같습니다("admin" 사이트는 `/admin/api`). `.env`에 `EXMENT_API_ROUTE_PREFIX`가 없으면, 지금까지처럼 API는 `ADMIN_ROUTE_PREFIX` 아래입니다.
+- `app`일 때는 이 매뉴얼의 화면 URL에 `/app`을 붙이십시오(예: `(Exment URL)/app/auth/login`).
+- 공개 사이트의 앞부분은 기능 "공개 사이트"가 켜져 있을 때 공개 폼이 씁니다([기능 관리](/ko/feature)).
+- Exment가 쓰는 단어(`api`, `oauth`, `publicform`, `forms`, `install`, `files` 등)는 쓸 수 없습니다.
+
 [←추가 설정 목록으로 돌아가기](/ko/quickstart_more)
