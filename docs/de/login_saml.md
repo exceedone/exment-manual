@@ -18,8 +18,10 @@ Bevor Sie im Bildschirm Anmeldeeinstellungen einen Anbieter hinzufügen, müssen
 1. Führen Sie den folgenden Befehl im Stammverzeichnis von Exment aus.
 
 ~~~
-composer require -W onelogin/php-saml:^4.6 robrichards/xmlseclibs:^4.0.2
+composer require -W onelogin/php-saml:^4.6 robrichards/xmlseclibs:^4.0.2 laravel/socialite:5.30.0
 ~~~
+
+> ※Geben Sie `laravel/socialite:5.30.0` mit an. robrichards/xmlseclibs 4, das onelogin/php-saml 4.6 verwendet, funktioniert nur mit phpseclib 3, laravel/socialite ab 5.30.1 nur mit phpseclib 4. Ohne diese Angabe bricht der Befehl bei einem neu installierten Exment 8.0 mit „Your requirements could not be resolved“ ab. guzzlehttp/guzzle ist dann 7.x; Exment funktioniert mit 7.x und 8.x.
 
 > ※Dieser Befehl gilt ab Exment v7.3.10 und v7.2.14. Frühere Versionen nutzten `aacotroneo/laravel-saml2`. Websites, die SAML mit einer früheren Version nutzen, wechseln mit den Schritten unter [Aktualisierung](/de/update) zu onelogin/php-saml 4.6.
 

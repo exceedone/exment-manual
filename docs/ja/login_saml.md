@@ -18,8 +18,10 @@ Exment では、[ログイン設定](/ja/login_setting)でシングルサイン�
 1. 次のコマンドを、Exment のルートディレクトリで実行します。
 
 ~~~
-composer require -W onelogin/php-saml:^4.6 robrichards/xmlseclibs:^4.0.2
+composer require -W onelogin/php-saml:^4.6 robrichards/xmlseclibs:^4.0.2 laravel/socialite:5.30.0
 ~~~
+
+> ※`laravel/socialite:5.30.0` も一緒に指定します。onelogin/php-saml 4.6 が使う robrichards/xmlseclibs 4 は phpseclib 3 だけに対応し、laravel/socialite 5.30.1 以降は phpseclib 4 だけに対応するためです。指定しないと、新しくインストールした Exment 8.0 では、コマンドが「依存関係を解決できない」で止まります。このとき guzzlehttp/guzzle は 7.x になりますが、Exment は 7.x・8.x のどちらでも動きます。
 
 > ※Exment v7.3.10・v7.2.14 以降のコマンドです。前の版は `aacotroneo/laravel-saml2` を使っていました。前の版で SAML を使っているサイトは、[アップデート](/ja/update)の手順で onelogin/php-saml 4.6 に切り替えてください。
 

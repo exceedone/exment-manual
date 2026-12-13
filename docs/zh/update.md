@@ -58,7 +58,7 @@ composer config audit.ignore PKSA-2q83-1815-s24b
 
 ~~~
 composer remove --no-update aacotroneo/laravel-saml2
-composer require -W onelogin/php-saml:^4.6 robrichards/xmlseclibs:^4.0.2
+composer require -W onelogin/php-saml:^4.6 robrichards/xmlseclibs:^4.0.2 laravel/socialite:5.30.0
 ~~~
 
 - 根据上游的安全公告，Exment 的 SAML 使用 onelogin/php-saml 4.6（配合 robrichards/xmlseclibs 4.0.2）。在 `composer.json` 仍要求旧库期间，`composer update` 不会安装新的 Exment。
