@@ -119,6 +119,8 @@ composer config audit.ignore PKSA-2q83-1815-s24b && composer remove --no-update 
 php artisan exment:upgrade --force
 ~~~
 
+update と upgrade の違い：[https://exment.net/docs/ja/update_vs_upgrade.html](/ja/update_vs_upgrade)
+
 <details>
 <summary>詳しく</summary>
 
@@ -592,6 +594,8 @@ composer config audit.ignore PKSA-2q83-1815-s24b && composer remove --no-update 
 ~~~
 php artisan exment:upgrade --force
 ~~~
+
+update と upgrade の違い：[https://exment.net/docs/ja/update_vs_upgrade.html](/ja/update_vs_upgrade)
 
 <details>
 <summary>詳しく</summary>
