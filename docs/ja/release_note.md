@@ -18,22 +18,20 @@
 2. いつもの `composer update`（zip で入れたサイトは差しかえ）のあと、`php artisan exment:update --force`
 3. 版が 7.3.11 になったか確かめる（システム管理者でログイン → 左のメニューの「システム設定」→「システムのバージョン情報」の「現在のバージョン」）
 
-**版が変わらないとき、または SAML ログインで「止めています」と出るとき**は、サーバーの Exment のフォルダー（artisan のある所）で、次を一度だけ実行してください。
+**版が 7.3.11 にならないとき**は、サーバーの Exment のフォルダー（artisan のある所）で、次の 1 行を実行してください。
+
+~~~
+composer config audit.ignore PKSA-2q83-1815-s24b && composer remove --no-update aacotroneo/laravel-saml2 && composer remove --dev --no-update laravel/pint && composer require --no-update "exceedone/exment:^7.3.10" "onelogin/php-saml:^4.6" "robrichards/xmlseclibs:^4.0.2" && composer update -W && php artisan exment:update --force
+~~~
+
+**7.3.11 になったあと、SAML ログインで「止めています」と出るとき（またはダッシュボードに赤いお知らせが出るとき）**は、同じフォルダーで次を一度だけ実行してください。
 
 ~~~
 php artisan exment:upgrade --force
 ~~~
 
-このコマンドは 7.3.11 から使えます。7.3.10 以前のままで、このコマンドがないときは、「詳しく」の 1 行を使ってください。
-
 <details>
 <summary>詳しく</summary>
-
-- **1 行の手順（`exment:upgrade` が使えないとき）**
-
-    ~~~
-    composer config audit.ignore PKSA-2q83-1815-s24b && composer remove --no-update aacotroneo/laravel-saml2 && composer remove --dev --no-update laravel/pint && composer require --no-update "exceedone/exment:^7.3.10" "onelogin/php-saml:^4.6" "robrichards/xmlseclibs:^4.0.2" && composer update -W && php artisan exment:update --force
-    ~~~
 
 - **`php artisan exment:upgrade --force` がすること**：先にサーバーを確かめ、composer.json と composer.lock の写しを取り、composer.json の要るところだけを書きかえ（上の 1 行と同じ内容）、Exment のバックアップを取って、`composer update` と `php artisan exment:update --force` を行います。composer が失敗したときは、composer.json と composer.lock を元に戻します。`--dry-run` を付けると、することを見せるだけで、何も変えません。
 - **SAML ログインが止まることがある理由**：composer.json に古い SAML の部品（`aacotroneo/laravel-saml2`、`onelogin/php-saml` 3.x）が残っているサイトも、`composer update` で 7.3.11 に上がるようになりました。古い SAML の部品が残っているあいだは SAML ログインを止め、ログイン画面とダッシュボードで、管理者に `php artisan exment:upgrade --force` の実行をお知らせします。**パスワードでのログインは使えます。** SAML ログインを使っていないサイトでは何も出ません。
