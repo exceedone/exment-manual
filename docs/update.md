@@ -52,19 +52,62 @@ composer config audit.ignore PKSA-2q83-1815-s24b
 
 - The security check of dependencies in Composer 2.9 or later blocks the old PDF library that Exment uses (tecnickcom/tcpdf 6) because of the advisory `PKSA-2q83-1815-s24b`, and `composer update` stops with an error. The advisory is about loading files from the internet into a PDF; Exment does not use that feature. This command skips only this one advisory. It is no longer needed once Exment moves to the new PDF library; the update notes will say when to remove it.
 
-**SAML sites and sites made from exment-boilerplate (from v7.3.10 and v7.2.14)**
+**Updating to v7.3.10 / v7.2.14 (every site, once)**
 
-Before you update to v7.3.10 / v7.2.14 or later, run the following once in the folder of Exment. Sites made from exment-boilerplate need it even without SAML, because their `composer.json` lists `onelogin/php-saml` ^3.11 and `aacotroneo/laravel-saml2`. It is needed for A, B and C.
+In place of "Once first" above and of A, B and C, do the following.
 
-~~~
-composer remove --no-update aacotroneo/laravel-saml2
-composer require -W onelogin/php-saml:^4.6 robrichards/xmlseclibs:^4.0.2 laravel/socialite:5.30.0
-~~~
+No matter how you installed Exment, if the version is still 7.3.9 or earlier (7.2.13 or earlier for 7.2), do the following once (this includes sites that run composer update automatically: without it they stay on the previous version without any error). If it is already 7.3.10 (7.2.14) or later, you do not need to do anything. To see the version, log in as a system administrator and open "System Setting" in the left menu; it is "Current Version" under "System version information".
 
-- For upstream security advisories, Exment uses onelogin/php-saml 4.6 (with robrichards/xmlseclibs 4.0.2) for SAML. While `composer.json` asks for the old libraries, `composer update` does not install the new Exment.
-- Then run `composer update` and `php artisan exment:update` (or the update batch) as usual.
-- On Xserver, add `--ignore-platform-reqs` to the two commands (see B).
-- If your IdP encrypts assertions with RSA-1.5 key transport, switch it to RSA-OAEP (onelogin/php-saml 4.6 does not accept RSA-1.5 by default).
+1. Take a backup.
+2. Log in to the server (SSH or similar) and go to the Exment folder (where artisan is), for example `cd /var/www/exment`.
+3. Paste this one line and press Enter.
+
+    For 7.3 (to 7.3.10):
+
+    ~~~
+    composer config audit.ignore PKSA-2q83-1815-s24b && composer remove --no-update aacotroneo/laravel-saml2 && composer remove --dev --no-update laravel/pint && composer require --no-update "exceedone/exment:^7.3.10" "onelogin/php-saml:^4.6" "robrichards/xmlseclibs:^4.0.2" && composer update && php artisan exment:update --force
+    ~~~
+
+    For 7.2 (to 7.2.14):
+
+    ~~~
+    composer config audit.ignore PKSA-2q83-1815-s24b && composer remove --no-update aacotroneo/laravel-saml2 && composer remove --dev --no-update laravel/pint && composer require --no-update "exceedone/exment:~7.2.14" "onelogin/php-saml:^4.6" "robrichards/xmlseclibs:^4.0.2" && composer update && php artisan exment:update --force
+    ~~~
+
+4. Open Exment in the browser and check that it works as usual.
+
+<details>
+<summary>Details</summary>
+
+- **Why does the usual update not bring 7.3.10?**
+
+  Exment runs on many "parts" (libraries) put together.
+
+  - **composer.json** … the **order sheet** of your site: it says which parts to use, and which range of versions of each.
+  - **composer update** … reads the order sheet and installs **the newest combination that satisfies every condition at the same time**. It does not rewrite the order sheet itself.
+
+  In 7.3.10, the parts for the SAML login were replaced with new ones, for security.  
+  But the order sheet of a site made earlier still says "use the old SAML parts".
+
+  - Order sheet: "use the old SAML parts"
+  - Exment 7.3.10: "needs the new SAML parts"
+
+  Both cannot be true at once, so composer **picks 7.3.9, which satisfies both, and finishes without any error**.  
+  However many times you run composer update, the order sheet is the same, so the result is the same.
+
+  The one line above removes the old parts from the order sheet, writes in the new ones, and then updates.  
+  After you run it once, the order sheet is new, and from then on the usual composer update brings new versions.
+
+  > In the next version, 7.3.11, we plan to change Exment so that it can move up even when the order sheet is old.
+
+- If your SAML IdP encrypts assertions with RSA-1.5, switch the IdP to RSA-OAEP first.
+- `composer config audit.ignore PKSA-2q83-1815-s24b` keeps composer update from stopping on Composer 2.9 or later because of an advisory of the PDF library (Exment does not use the affected feature).
+- The development tool laravel/pint is removed because, on PHP 8.2 (including sites made from the exment.net zip), it stops composer update on Composer 2.9 or later.
+- Windows PowerShell 5.1 has no "&&": run the commands between the "&&" one by one.
+- On Xserver, use composer update --ignore-platform-reqs in place of composer update.
+- If it does not work, please [contact us](https://exceedone.co.jp/en/contact-us/) with the message that was shown.
+
+</details>
 
 #### A. The update batch (recommended)
 **(1) Download the batch (the first time only)**
