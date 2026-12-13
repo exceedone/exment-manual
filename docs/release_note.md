@@ -21,7 +21,7 @@ From 7.3.10 or earlier, the usual steps are enough:
 **If the version does not change, or the SAML login says it is stopped**, run this once on the server, in the Exment folder (where artisan is):
 
 ~~~
-php artisan exment:upgrade
+php artisan exment:upgrade --force
 ~~~
 
 This command comes with 7.3.11. If the site is still on 7.3.10 or earlier and the command is not there, use the one line under "Details".
@@ -35,11 +35,12 @@ This command comes with 7.3.11. If the site is still on 7.3.10 or earlier and th
     composer config audit.ignore PKSA-2q83-1815-s24b && composer remove --no-update aacotroneo/laravel-saml2 && composer remove --dev --no-update laravel/pint && composer require --no-update "exceedone/exment:^7.3.10" "onelogin/php-saml:^4.6" "robrichards/xmlseclibs:^4.0.2" && composer update -W && php artisan exment:update --force
     ~~~
 
-- **What `php artisan exment:upgrade` does**: it checks the server first, keeps a copy of composer.json and composer.lock, changes in composer.json only what is needed (the same as the one line above), takes the Exment backup, runs `composer update` and `php artisan exment:update --force`. If composer fails, composer.json and composer.lock are put back. `--dry-run` shows what it would do and changes nothing.
-- **Why the SAML login may be stopped**: a site whose composer.json still has the old SAML packages (`aacotroneo/laravel-saml2`, `onelogin/php-saml` 3.x) now moves up to 7.3.11 with `composer update`. While the old SAML packages remain, the SAML login is stopped, and the login screen and the dashboard tell the administrators to run `php artisan exment:upgrade`. **Password login still works.** Sites without SAML login see nothing.
+- **What `php artisan exment:upgrade --force` does**: it checks the server first, keeps a copy of composer.json and composer.lock, changes in composer.json only what is needed (the same as the one line above), takes the Exment backup, runs `composer update` and `php artisan exment:update --force`. If composer fails, composer.json and composer.lock are put back. `--dry-run` shows what it would do and changes nothing.
+- **Why the SAML login may be stopped**: a site whose composer.json still has the old SAML packages (`aacotroneo/laravel-saml2`, `onelogin/php-saml` 3.x) now moves up to 7.3.11 with `composer update`. While the old SAML packages remain, the SAML login is stopped, and the login screen and the dashboard tell the administrators to run `php artisan exment:upgrade --force`. **Password login still works.** Sites without SAML login see nothing.
+- **Composer 2.9 or later**: from 7.3.9 or earlier, the plain composer update may still stop (the old SAML library and a development tool have security advisories). Then use the one line above (the same steps as the 7.3.10 notice).
 - On a server whose updates are done by its operator, `exment:upgrade` is off (`EXMENT_UPGRADE_COMMAND`).
 - Windows PowerShell 5.1 has no "&&": run the commands between the "&&" one by one.
-- On Xserver, add `--ignore-platform-reqs` (`php artisan exment:upgrade --ignore-platform-reqs`, or `composer update -W --ignore-platform-reqs` in the one line).
+- On Xserver, add `--ignore-platform-reqs` (`php artisan exment:upgrade --force --ignore-platform-reqs`, or `composer update -W --ignore-platform-reqs` in the one line).
 - If it does not work, please [contact us](https://exceedone.co.jp/en/contact-us/) with the message that was shown.
 
 </details>
@@ -47,8 +48,8 @@ This command comes with 7.3.11. If the site is still on 7.3.10 or earlier and th
 - No database migration.
 1. Updating
     - `composer update` now reaches the new version even when composer.json still has the old SAML packages. While they remain, the SAML login is stopped and the administrators are told what to run; password login still works ([#3010](https://github.com/exceedone/exment/pull/3010))
-    - New command `php artisan exment:upgrade`: updates the site to the newest version of its line in one step ([#3007](https://github.com/exceedone/exment/pull/3007))
-    - Dashboard and security check: a notice for system administrators when composer.json keeps Exment from updating, with the fix ([#3004](https://github.com/exceedone/exment/pull/3004))
+    - New command `php artisan exment:upgrade --force`: updates the site to the newest version of its line in one step ([#3007](https://github.com/exceedone/exment/pull/3007))
+    - Dashboard and security check: a yellow notice on the dashboard when composer.json pins Exment to one version; `laravel/pint` and the `audit.ignore` setting are shown as cautions in the security check ([#3004](https://github.com/exceedone/exment/pull/3004))
     - SAML: the command shown to install the SAML library also fixes `laravel/socialite` to 5.30.0 ([#2981](https://github.com/exceedone/exment/pull/2981))
 1. Security check
     - A warning while a known key remains among the previous application keys after a key change, with the remaining steps ([#2988](https://github.com/exceedone/exment/pull/2988))
