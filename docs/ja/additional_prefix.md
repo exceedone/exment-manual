@@ -53,7 +53,7 @@ v8.0.0 のセットアップの画面には、URL の頭の欄が 3 つありま
 | ---- | ---- | ---- |
 | 公開サイト | （空） | `EXMENT_PUBLIC_ROUTE_PREFIX` |
 | 画面 | `app`（例：`http://localhost/app`） | `ADMIN_ROUTE_PREFIX` |
-| 設定 | `admin`（あとの版のためのもので、まだ使いません） | `EXMENT_MANAGE_ROUTE_PREFIX` |
+| 設定 | `admin`（v8.0 では「/」を画面へ移すかどうかだけに使います。設定の画面は画面の頭の下のままです。例：`/app/system`） | `EXMENT_MANAGE_ROUTE_PREFIX` |
 
 - この画面で入れたサイトは、API が画面と分かれて `/api`・`/oauth` になります（`EXMENT_API_ROUTE_PREFIX=` が空）。
 - v7.3 から上げたサイトは、API を含めて URL がすべて今までどおりです（"admin" のサイトは `/admin/api`）。`.env` に `EXMENT_API_ROUTE_PREFIX` がないときは、今までどおり API は `ADMIN_ROUTE_PREFIX` の下です。

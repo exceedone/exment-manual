@@ -53,7 +53,7 @@ v8.0.0의 설정 화면에는 URL 앞부분 칸이 3개 있습니다.
 | ---- | ---- | ---- |
 | 공개 사이트 | (비어 있음) | `EXMENT_PUBLIC_ROUTE_PREFIX` |
 | 화면 | `app`(예: `http://localhost/app`) | `ADMIN_ROUTE_PREFIX` |
-| 설정 | `admin`(이후 버전을 위한 것으로 아직 쓰지 않습니다) | `EXMENT_MANAGE_ROUTE_PREFIX` |
+| 설정 | `admin`(v8.0에서는 "/"를 화면으로 이동할지만 정합니다. 설정 화면은 화면 앞부분 아래 그대로입니다. 예: `/app/system`) | `EXMENT_MANAGE_ROUTE_PREFIX` |
 
 - 이 화면으로 설치한 사이트는 API가 화면과 나뉘어 `/api`·`/oauth`가 됩니다(`EXMENT_API_ROUTE_PREFIX=`가 비어 있음).
 - v7.3에서 올린 사이트는 API를 포함해 URL이 모두 지금까지와 같습니다("admin" 사이트는 `/admin/api`). `.env`에 `EXMENT_API_ROUTE_PREFIX`가 없으면, 지금까지처럼 API는 `ADMIN_ROUTE_PREFIX` 아래입니다.

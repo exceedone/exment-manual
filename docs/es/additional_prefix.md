@@ -53,7 +53,7 @@ La página de configuración inicial de v8.0.0 tiene tres campos para los prefij
 | ---- | ---- | ---- |
 | Sitio público | (vacío) | `EXMENT_PUBLIC_ROUTE_PREFIX` |
 | Pantallas | `app` (p. ej. `http://localhost/app`) | `ADMIN_ROUTE_PREFIX` |
-| Configuración | `admin` (reservado para una versión posterior; aún no se usa) | `EXMENT_MANAGE_ROUTE_PREFIX` |
+| Configuración | `admin` (en v8.0 solo decide si "/" pasa a las pantallas; las pantallas de configuración siguen bajo el prefijo de las pantallas, p. ej. `/app/system`) | `EXMENT_MANAGE_ROUTE_PREFIX` |
 
 - Un sitio instalado con esta página tiene la API aparte de las pantallas, en `/api` y `/oauth` (`EXMENT_API_ROUTE_PREFIX=` vacío).
 - Un sitio actualizado desde v7.3 conserva todas sus URL, también las de la API (`/admin/api` en un sitio con «admin»). Sin `EXMENT_API_ROUTE_PREFIX` en `.env`, la API está bajo `ADMIN_ROUTE_PREFIX` como antes.

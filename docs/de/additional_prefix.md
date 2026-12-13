@@ -53,7 +53,7 @@ Die Einrichtungsseite von v8.0.0 hat drei Felder für die Präfixe der URLs.
 | ---- | ---- | ---- |
 | Öffentliche Site | (leer) | `EXMENT_PUBLIC_ROUTE_PREFIX` |
 | Bildschirme | `app` (z. B. `http://localhost/app`) | `ADMIN_ROUTE_PREFIX` |
-| Einstellungen | `admin` (für eine spätere Version reserviert, noch nicht verwendet) | `EXMENT_MANAGE_ROUTE_PREFIX` |
+| Einstellungen | `admin` (in v8.0 entscheidet er nur, ob „/“ auf die Bildschirme weiterleitet; die Einstellungsbildschirme bleiben unter dem Bildschirm-Präfix, z. B. `/app/system`) | `EXMENT_MANAGE_ROUTE_PREFIX` |
 
 - Eine auf dieser Seite installierte Website hat die API getrennt von den Bildschirmen unter `/api` und `/oauth` (`EXMENT_API_ROUTE_PREFIX=` leer).
 - Eine von v7.3 aktualisierte Website behält alle ihre URLs, auch die der API (`/admin/api` auf einer Website mit „admin“). Ohne `EXMENT_API_ROUTE_PREFIX` in `.env` liegt die API wie bisher unter `ADMIN_ROUTE_PREFIX`.
