@@ -17,6 +17,7 @@
   * [営業（CRM・SFA）](/ja/feature_sales)
   * [基本情報](/ja/base_info)
   * [アップデート](/ja/update)
+    * [Exment の更新（update と upgrade）](/ja/update_vs_upgrade)
   * [追加設定](/ja/quickstart_more)
   * [チューニング](/ja/tuning)
   * [遅いと思ったら、この順で見る](/ja/performance)
