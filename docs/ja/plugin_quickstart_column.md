@@ -1,96 +1,85 @@
 # プラグイン（列の種類）
-
-テーブルの列に、**新しい列の種類**を足すプラグインです（プラグインの種類 `column`）。たとえば「色」「郵便番号」「社内のコード」など、Exment にない入力の形を、列の設定の「列の種類」から選べるようにします。
-
 ※Exment **v8.0.0 から**使えます。
-※見本：公式プラグイン [Exment Plugin Column Color（色の列）](https://github.com/exceedone/exment-plugins/tree/main/column-color)
 
-## しくみ
-- プラグインのクラス（`Plugin.php`）が、足す列の種類を `columnTypes()` で返します。
-- 列の種類ごとに、**列の部品のクラス**（`CustomItem` の子。ふつうは Exment の文字の列 `CustomColumns\Text` などを継承）を作ります。値の見せ方・入力の確かめ・検索などは、このクラスで決めます。
-- Exment は、列の種類を最初に使うときに、有効なプラグインの種類を読みます。
-- プラグインを無効にする・削除すると、その列の種類は選べなくなります。**その種類の列の値は、データに残ります**。
+カスタム列に、新しい「列の種類」を足すプラグインです。標準の列の種類（1 行テキスト・数値・日付・選択肢など）にない入力や表示を使いたいときに使います。たとえば「色（#rrggbb）を入れて、一覧に色の見本を出す」列を作れます。
+
+## 使えるようにする
+初めは使えません。「[機能の管理](/ja/feature)」で **「列の種類（プラグイン）」** を使うにすると、列の設定画面の「列の種類」に、プラグインの列の種類が出ます。
+
+- オフのあいだは、列の種類の一覧に出ず、新しい列も作れません（URL に直接送っても作りません）。
+- もう作った列は、オフにしてもそのまま使えます。
+
+## 主な仕様
+- 1 つのプラグインで、1 つの列の種類を足します。
+- 列の種類の名前は `plugin_` ＋ プラグインの名前（スネークケース）です。例：プラグイン名 `ColorColumn` → `plugin_color_column`。
+- 列の種類の一覧には、プラグインの表示名で出ます。アイコンは、クラスの定数 `ICON`（Font Awesome のクラス）です。
+- 列の値は、標準の列と同じように保存され、検索・取り込み・書き出しでも使えます。
 
 ## 作成方法
 
 ### config.json
-~~~ json
+`plugin_type` を `column` にします。
+
+```json
 {
-    "plugin_name": "MyColumnColor",
+    "plugin_name": "ColorColumn",
+    "plugin_view_name": "色",
+    "explain": "色（#rrggbb）を入れる列です。一覧に色の見本を出します。",
     "uuid": "（新しい UUID）",
-    "plugin_view_name": "色の列",
-    "description": "色（#RRGGBB）を入れる列の種類を足します。",
-    "author": "（作者）",
+    "author": "（作った人）",
     "version": "1.0.0",
-    "plugin_type": "column",
-    "uri": "my_column_color"
+    "plugin_type": "column"
 }
-~~~
-- `plugin_type` は `column` にします。
+```
 
 ### Plugin.php
-~~~ php
+`Exceedone\Exment\Services\Plugin\PluginColumnBase` を継承します。何も書かないと、1 行テキストと同じ動きです。変えたいところだけ上書きします。
+
+| 上書きするもの | 変わるところ |
+|---|---|
+| `getAdminFieldClass()` / `setAdminOptions(&$field)` | フォームの入力欄 |
+| `text()` / `html()` | 一覧とデータの詳細画面の表示 |
+| `setValidates(&$validates)` | 入力の確かめ（Laravel のバリデーションのルール） |
+| `setCustomColumnOptionForm(&$form)` | 列の設定画面の、この列の種類の設定 |
+| 定数 `ICON` | 列の種類の一覧のアイコン |
+
+```php
 <?php
-namespace App\Plugins\MyColumnColor;
+
+namespace App\Plugins\ColorColumn;
 
 use Exceedone\Exment\Services\Plugin\PluginColumnBase;
 
 class Plugin extends PluginColumnBase
 {
-    public function columnTypes(): array
-    {
-        return [
-            'my_color' => [
-                'class' => ColorItem::class,
-                'label' => ['ja' => '色', 'en' => 'Color'],
-                'icon' => 'fa-paint-brush',
-            ],
-        ];
-    }
-}
-~~~
+    public const ICON = 'fa-paint-brush';
 
-| 項目 | 内容 |
-| --- | --- |
-| キー（`my_color`） | 列の種類の名前です。データに保存されます。小文字の英字・数字・`_` で 3〜40 文字、英字で始めます。Exment の列の種類と同じ名前は使えません。ほかのプラグインとぶつからないように、プラグインの名前で始めてください |
-| `class` | 列の部品のクラス（`CustomItem` の子） |
-| `label` | 列の種類の表示名。文字か、言語ごとの配列 |
-| `icon` | Font Awesome のクラス（`fa-…`）。形が違うときは出しません |
-
-### 列の部品のクラス（ColorItem.php）
-~~~ php
-<?php
-namespace App\Plugins\MyColumnColor;
-
-use Exceedone\Exment\ColumnItems\CustomColumns\Text;
-
-class ColorItem extends Text
-{
-    // 見せ方：大文字にする
-    protected function _text($v)
-    {
-        return is_null($v) || $v === '' ? null : strtoupper(strval($v));
-    }
-
-    // 入力の確かめ：#RRGGBB だけ
+    // #rrggbb だけを受けつける
     protected function setValidates(&$validates)
     {
         parent::setValidates($validates);
-        $validates[] = 'nullable';
-        $validates[] = 'regex:/\A#[0-9A-Fa-f]{6}\z/';
+        $validates[] = 'regex:/\A#[0-9a-fA-F]{6}\z/';
+    }
+
+    // 一覧と詳細画面に、色の見本を出す
+    public function html()
+    {
+        $value = strval($this->value());
+        if (preg_match('/\A#[0-9a-fA-F]{6}\z/', $value) !== 1) {
+            return esc_html($value);
+        }
+        return '<span style="display:inline-block;width:1em;height:1em;background:' . $value . '"></span> ' . esc_html($value);
     }
 }
-~~~
-- 文字の列（`Text`）を継承すると、保存・検索・並べ替え・検索インデックスは文字の列と同じに動きます。
+```
 
-## 安全のための決まり
-- 列の種類の表示名は、文字として扱います（HTML にはなりません）。
-- 列の値の表示は、Exment の文字の列と同じく**エスケープ**されます。列の種類のクラスから HTML をそのまま出すことはできません。
-- 同じキーが 2 つあるときは、先に読んだほうを使います。Exment の列の種類と同じキー・決まりに合わないキー・`CustomItem` の子でないクラスは、登録されません（ログに残ります）。
+- `html()` で値を出すときは、`esc_html()` などで必ずエスケープしてください。
+- 列の種類のクラスが `PluginColumnBase` を継承していないときは、その列の種類は使えません（ログに記録します）。
 
-## 入れる
-プラグインのフォルダーの中身を zip にして、[プラグイン](/ja/plugin)の画面でアップロードします。そのあと、テーブルの列の設定の「列の種類」に、足した種類が出ます。
+### アップロード
+config.json と Plugin.php を zip にして、[プラグイン](/ja/plugin)の画面からアップロードします。「機能の管理」で「列の種類（プラグイン）」を使うにして、列の設定画面で列を作ります。
 
-## 関連
+## 関連項目
 - [プラグイン](/ja/plugin)
-- [列の設定](/ja/column)
+- [カスタム列の設定](/ja/column)
+- [機能の管理](/ja/feature)
