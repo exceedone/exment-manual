@@ -639,6 +639,14 @@ Please check [Pending tasks](/workflow_task?id=notifying-the-other-members-of-th
 - Setting key : EXMENT_API_MAX_RATE_LIMIT
 - Default value : 60
 - Role : The upper limit of the number of API accesses per minute, for each user (for each IP address if not authenticated). If the limit is exceeded, a 429 error (Too Many Requests) is returned. Please check [here](/additional_429_too_many) for details.
+- v7.3.3 or later: when it is not set, the value of "API rate limit (per minute)" on the system settings screen is used (60 when empty). When it is set, it wins over the screen.
+
+#### Whether the screen can change the API rate limit
+* Available from v7.3.3.
+
+- Setting key : EXMENT_API_MAX_RATE_LIMIT_SETTING
+- Default value : true
+- Role : With false, "API rate limit (per minute)" is not shown on the system settings screen and its value is not used (for a shared server such as a SaaS, so that a tenant cannot raise it). The screen value cannot be larger than "EXMENT_API_MAX_RATE_LIMIT_CEILING".
 
 #### Get data label
 - Setting key : EXMENT_API_APPEND_LABEL
@@ -707,6 +715,13 @@ Please check [Pending tasks](/workflow_task?id=notifying-the-other-members-of-th
 - Default value : 0
 - Role : The longest time (seconds) search_data of MCP reads records. Then it answers with what it has read and next_cursor to read on. 0: no limit (only the time limit of PHP).
 
+#### Use the features of the AI
+- Setting key : EXMENT_AI_ENABLE
+- Default value : true
+- Role : If false, the features of the category "AI" of [Feature management](/feature) ("MCP (connect from an AI)" and "MCP log") are kept off and are not shown on the Feature management screen nor in the card of Insights. The tab "AI" is not shown either. What was set in Feature management is kept, and comes back when it is set to true again. Used on a SaaS for tenants without the AI, for example.
+
+※Available from v7.3.3.
+
 
 ### List (grid)
 
@@ -736,6 +751,13 @@ Please check [Pending tasks](/workflow_task?id=notifying-the-other-members-of-th
 - Role : Fixes the design of the login screen and the admin screens on the server side. Enter "modern" (Modern) or "classic" (Classic). If set, this value takes priority over "Screen Design" in the [system setting](/system_setting?id=screen-design), and it can no longer be changed on the system setting screen. If not set, "Screen Design" in the system setting (the initial value is "Modern") is followed.
 
 ※Available from v7.1.0.
+
+#### Site theme
+- Setting key : EXMENT_SITE_THEME
+- Default value : None
+- Role : Fixes on the server side the theme of the site screens (the `name` of `theme.json`) while "Site design (stage 1)" is used. If set, this value takes priority over the theme chosen in "Appearance", and it can no longer be changed there. If not set, the theme chosen in "Appearance" (the initial value is "Standard") is used. See [Site design (Appearance and themes)](/site_theme) for details.
+
+※Available from v7.3.3.
 
 #### Minimum width of the columns on the list page (px)
 - Setting key : EXMENT_GRID_MIN_WIDTH

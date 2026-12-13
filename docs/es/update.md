@@ -28,6 +28,7 @@ Depende de la versión actual y de la versión a la que quiere subir.
 | Versión actual | Qué hacer |
 |---|---|
 | **v7.x** (pasar a una más nueva dentro de v7) | Se sube con la «[Actualización normal](/es/update?id=Actualización-normal)» de más abajo. <span class="red bold">Pero de v7.2.x a v7.3.0 o superior: consulte [Actualización a v7.3](/es/update/v7_3_0)</span> (solo con `composer update` se queda en v7.2) |
+| <span class="red bold">**De v7.3.x a v8.0.0 o superior**</span> | <span class="red bold">Los 3 pasos de [Actualización a v8.0](/es/update/v8_0_0)</span> (v8.0 necesita PHP 8.3 o posterior y Laravel 13: solo con `composer update` se queda en v7.3. v7.4 pasó a llamarse v8.0) |
 | **v6.x o inferior** | Antes hacen falta los pasos de «[Al subir desde una versión antigua](/es/update?id=Al-subir-desde-una-versión-antigua)», más abajo |
 
 - Al subir de v7.0.x a v7.1.0 o superior, <span class="red bold">el diseño de pantalla cambia a «Moderno».</span> Para volver al aspecto anterior, elija «Clásico» en el Diseño de pantalla de la [Configuración del sistema](/es/system_setting).
@@ -40,6 +41,30 @@ Hay 3 métodos. En todos se hace lo mismo (copia de seguridad → obtener el pro
 | **A. Script de actualización (recomendado)** | Quiere ejecutar un solo archivo en el servidor |
 | **B. Hacerlo con comandos** | Quiere ejecutar cada paso usted mismo |
 | **C. Actualización automática** | Quiere pasar a la versión nueva automáticamente, cada día ([Actualización automática](/es/update_auto)) |
+
+**Una vez, antes de actualizar (Composer 2.9 o posterior)**
+
+Ejecute esto una vez en la carpeta de Exment (la raíz del proyecto). Hace falta para A, B y C.
+
+~~~
+composer config audit.ignore PKSA-2q83-1815-s24b
+~~~
+
+- La comprobación de seguridad de dependencias de Composer 2.9 o posterior bloquea, por el aviso `PKSA-2q83-1815-s24b`, la biblioteca PDF antigua que usa Exment (tecnickcom/tcpdf 6), y `composer update` se detiene con un error. El aviso trata de cargar archivos de internet en un PDF; Exment no usa esa función. Este comando excluye de la comprobación solo este aviso. Dejará de ser necesario cuando Exment pase a la nueva biblioteca PDF; las notas de actualización indicarán cuándo quitarlo.
+
+**Sitios con SAML y sitios creados con exment-boilerplate (desde v7.3.10 y v7.2.14)**
+
+Antes de actualizar a v7.3.10 / v7.2.14 o posterior, ejecute una vez lo siguiente en la carpeta de Exment. Los sitios creados con exment-boilerplate lo necesitan aunque no usen SAML, porque su `composer.json` incluye `onelogin/php-saml` ^3.11 y `aacotroneo/laravel-saml2`. Es necesario para A, B y C.
+
+~~~
+composer remove --no-update aacotroneo/laravel-saml2
+composer require -W onelogin/php-saml:^4.6 robrichards/xmlseclibs:^4.0.2 laravel/socialite:5.30.0
+~~~
+
+- Por avisos de seguridad de los proyectos originales, Exment usa onelogin/php-saml 4.6 (con robrichards/xmlseclibs 4.0.2) para SAML. Mientras `composer.json` pida las bibliotecas antiguas, `composer update` no instala el nuevo Exment.
+- Después, ejecute `composer update` y `php artisan exment:update` (o el script de actualización) como de costumbre.
+- En Xserver, añada `--ignore-platform-reqs` a los dos comandos (vea B).
+- Si su IdP cifra las aserciones con transporte de clave RSA-1.5, cámbielo a RSA-OAEP (onelogin/php-saml 4.6 no acepta RSA-1.5 de forma predeterminada).
 
 #### A. Script de actualización (recomendado)
 **(1) Descargar el script (solo la primera vez)**
@@ -131,6 +156,7 @@ Compruebe todas las páginas de los cambios que hay entre su versión actual y l
 | v5.0.x o inferior → v6.0.0 o superior | [Actualización a v6.0](/update/v6_0_php8) (inglés) |
 | <span class="red bold">v6.x o inferior → v7.0.0 o superior</span> | <span class="red bold">[Actualización a v7.0](/update/v7_0_0) (inglés)</span> (cambian la versión de Laravel y el espacio de nombres de la biblioteca de las pantallas de administración) |
 | <span class="red bold">v7.2.x o inferior → v7.3.0 o superior</span> | <span class="red bold">[Actualización a v7.3](/es/update/v7_3_0)</span> (la biblioteca de las pantallas de administración pasa a 2.x: solo con `composer update` se queda en v7.2) |
+| <span class="red bold">v7.3.x o inferior → v8.0.0 o superior</span> | <span class="red bold">[Actualización a v8.0](/es/update/v8_0_0)</span> (PHP 8.3 o posterior y Laravel 13: solo con `composer update` se queda en v7.3) |
 
 - Para ver hasta cuándo se corrige cada versión, consulte [Periodo de soporte](/es/support_policy).
 

@@ -119,12 +119,11 @@ In "Related data" on the page of a file, link it to records of Exment tables (as
 - The database is searched by default. With `EXMENT_FILE_SERVER_MEILI=true`, [Meilisearch](/additional_meilisearch) is used (with its own index `exment_files`, apart from the index of the data).
 
 ## Approvals, legal hold and retention
-<!-- TODO: check when P5 (exment PR #1859) is in -->
 | Feature | Content |
 | --- | --- |
 | Approval | With "approval needed" in the "Rules" of a folder, files put there are "Waiting for approval". Until then only the uploader and the managers see them. A user with Manage chooses "Approve" or "Send back". |
 | Legal hold | On a workspace, folder or file, nothing can be deleted, and older versions stay. Only system administrators can set or clear it (users with Manage see it only). |
-| Retention | With days set in the workspace settings, a file cannot be deleted for those days. Only system administrators can set or clear it (users with Manage see it only). |
+| Retention | With days set in the workspace settings, a file cannot be deleted for those days after it was made. If "After the retention period" is set to "Move it to the trash", the files past the days go to the trash by themselves in the daily cleanup (not those on legal hold). Only system administrators can set or clear it (users with Manage see it only). |
 | Who may download | Users below the chosen permission can only view (see "View only" below). |
 | Watermark | The name of the viewer and the time are shown over the preview. |
 | Audit log | Views, downloads, uploads, deletions, permission changes, share links and more are logged, and can be exported to CSV. |
@@ -182,6 +181,7 @@ Each view is written to the audit log.
 | A share link says it cannot be opened | It has expired, been revoked, or reached its limit of opens. Make a new link |
 
 ## Related
+- [Open file sharing in WebDAV](/file_server_webdav) (v7.3.2 or later)
 - [Feature Management](/feature)
 - [File save place](/additional_file_saveplace)
 - [Task schedule](/additional_task_schedule)

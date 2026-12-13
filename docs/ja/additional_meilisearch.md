@@ -19,7 +19,6 @@ Meilisearch を利用すると、次の機能を使用できます。
 - 検索条件の保存・共有
 - 検索結果のエクスポート(CSV・XLSX)
 - シノニム(同義語)・ストップワードの設定
-- 添付ファイルの中身の検索（v7.4.0 以降。[添付ファイルの中身の検索](/ja/search_file_text)。Meilisearch がなくても、データベースで探せます）
 
 ![Meilisearchを使用した検索結果画面](img/meilisearch/meilisearch_search1.png)  
 
@@ -101,12 +100,13 @@ powershell -ExecutionPolicy Bypass -File vendor\exceedone\exment\resources\meili
 
 スクリプトは、以下の処理を行います。
 
-1. Meilisearchのインストール(「C:\meilisearch」)、新しいマスターキーの作成(「C:\meilisearch\master-key.txt」。AdministratorsとSYSTEMのみ読み取り可能)、NSSMによるサービス「Meilisearch」の登録、インデックスの保存先のWindows Defenderのスキャン対象からの除外
+1. Meilisearchのインストール(「C:\meilisearch」)、新しいマスターキーの作成(「C:\meilisearch\config.toml」。AdministratorsとSYSTEMのみ読み取り可能)、タスクスケジューラへのタスク「Meilisearch」の登録、インデックスの保存先のWindows Defenderのスキャン対象からの除外
 1. Exmentの設定(「php artisan exment:meili-setup」)
-1. キューワーカのサービス「ExmentMeiliWorker」の登録
+1. タスクスケジューラへの、キューワーカのタスク「ExmentMeiliWorker」の登録
 1. タスクスケジューラへの、タスク「ExmentScheduler」(1分ごとにphp artisan schedule:runを実行)の登録
 
-> NSSMは、「-Nssm」でパスを指定するか、PATHの通ったフォルダーまたは「C:\nssm\nssm.exe」に配置してください。いずれもない場合、wingetが利用できれば自動でインストールします。
+> Exment v7.3.4 以降のスクリプトは、ほかのソフトを入れません。Meilisearch とキューワーカは、タスクスケジューラのタスクとして、Windows の起動時に SYSTEM で動き、止まっても 1 分以内にまた動きます。前のスクリプトが NSSM で作ったサービスがあれば、止めて消してから、タスクに置きかえます（マスターキーはそのまま使います）。
+> v7.3.3 以前のスクリプトは、NSSM を使います。「-Nssm」でパスを指定するか、PATHの通ったフォルダーまたは「C:\nssm\nssm.exe」に配置してください。Windows Server 2019・2022 には winget がないため、[NSSM公式サイト](https://nssm.cc/download)から手で入れてください（サイトがつながりにくいことがあります）。
 > そのほかのオプション: 「-ExmentDir」(Exmentのフォルダー)、「-Version」(Meilisearchのバージョン)、「-InstallDir」(Meilisearchのフォルダー)、「-Index」(インデックス名)、「-NoScheduler」(タスクを登録しない)、「-NoDefenderExclusion」(Windows Defenderの設定を変更しない)
 
 ### Dockerの場合
@@ -118,12 +118,22 @@ powershell -ExecutionPolicy Bypass -File vendor\exceedone\exment\resources\meili
 EXMENT_DOCKER_MEILISEARCH_MASTER_KEY=(マスターキー)
 ```
 
-- 以下のコマンドを実行してコンテナを起動し、Exmentの設定を行います。
+- 以下のコマンドを実行してコンテナを起動し、Exmentの設定を行います（新しい docker-exment）。「.env」にマスターキーがあると、`make mysql-up` が「docker-compose.meilisearch.yml」も自動で使います。`make meili-setup` は、MySQL が起動するのを待ってから設定します。
+
+```
+make mysql-up
+make meili-setup
+```
+
+- 毎日の起動・停止も、これまでどおり `make mysql-up`・`make down` で行えます（Meilisearch も一緒に起動・停止します）。
+- make を使わずに docker compose を直接実行するときは、**いつも 3 つのファイル**を指定してください。「docker-compose.yml」と「docker-compose.mysql.yml」の 2 つだけで起動すると、php のコンテナが Meilisearch のネットワークなしで作り直され、Meilisearch につながらなくなります。
 
 ```
 docker compose -f docker-compose.yml -f docker-compose.mysql.yml -f docker-compose.meilisearch.yml up -d
 docker compose -f docker-compose.yml -f docker-compose.mysql.yml -f docker-compose.meilisearch.yml exec -u www-data php php artisan exment:meili-setup
 ```
+
+> 起動の直後に `exment:meili-setup` を実行すると、MySQL がまだ起動しておらず「Connection refused」になることがあります。Exment v7.3.4 以降は、最大 60 秒待ちます（`--wait-db` で変更できます）。それより前の版では、30 秒ほど待ってから実行してください。
 
 ### Exmentの設定だけを行う場合
 Meilisearchがすでに動作している場合(別のサーバーに用意した場合など)は、Exmentのフォルダーで以下のコマンドを実行します。手で入れる場合の「[2. Exmentの設定](#_2-exmentの設定)」をまとめて実行します。
@@ -156,7 +166,8 @@ php artisan exment:meili-setup --host=http://127.0.0.1:7700 --key-file=/etc/meil
 
 ### AWS・レンタルサーバーの場合
 - **AWS(EC2)・Azureの仮想マシンなど**: Linux・Windowsのサーバーと同様に、上記のスクリプトを使用できます。セキュリティグループなどで、ポート7700を外部に公開しないでください。
-- **レンタルサーバー(Xserverなど)**: 常駐するプログラムを実行できないため、Meilisearchをレンタルサーバー上で動作させることはできません。Meilisearchは常駐できる別のサーバー(AWSのEC2など)に配置し、Exmentのサーバーからのみ接続できるように設定します。そのうえで、Exmentのフォルダーで「php artisan exment:meili-setup --host=(Meilisearchの接続先)」を実行してください。キューワーカも常駐できないため、cronで1分ごとに実行します。Exment v7.4.0 以降では、設定画面の「裏の処理を cron で動かす」で、cron だけで動かせます（[cron だけで動かす](#cron-だけで動かす)）。v7.3 以前は、[通知処理の遅延実行](/ja/additional_queue)をご確認ください。
+- **レンタルサーバー(Xserverなど)**: 常駐するプログラムを実行できないため、Meilisearchをレンタルサーバー上で動作させることはできません。Meilisearchは常駐できる別のサーバー(AWSのEC2など)に配置し、Exmentのサーバーからのみ接続できるように設定します。そのうえで、Exmentのフォルダーで「php artisan exment:meili-setup --host=(Meilisearchの接続先)」を実行してください。キューワーカも常駐できないため、cronで1分ごとに実行します。cron の行には、必ず `--queue=default,meili-reindex` を付けてください（付けないと、インデックスを作り直す仕事が動きません）。詳細は[通知処理の遅延実行](/ja/additional_queue)をご確認ください。
+  - <span class="red">別のサーバーの Meilisearch には、インターネット越しにマスターキーを送ることになります。</span>http のままだとキーが読まれるおそれがあるため、Meilisearch の前にリバースプロキシ（nginx など）を置いて **https** にし、Exment のサーバーの IP アドレスだけを許可してください。Meilisearch はこの Exment 専用にし、マスターキーをほかのサイトやほかの用途と分けてください。
 
 
 ## 手で入れる場合
@@ -499,23 +510,6 @@ schtasks /create /tn "ExmentScheduler" /sc minute /mo 1 /ru SYSTEM /f /tr "C:\ph
 > 「/f」は、同じ名前のタスクがすでに登録されている場合に、確認メッセージを表示せずに上書きするオプションです。
 
 
-## cron だけで動かす
-※Exment v7.4.0 以降で使えます。
-
-レンタルサーバーなど、常駐のプログラム（キューワーカ）を置けないサーバー向けです。オンにすると、[4. スケジューラの設定](#_4-スケジューラの設定)の cron（`php artisan schedule:run` を毎分）が、待っている処理（検索のインデックス、添付ファイルの文字、メールなど）を、毎分、最大 50 秒ずつ進めます。
-
-1. 「.env」の「QUEUE_CONNECTION」を database にします（`php artisan exment:meili-setup` でも変わります）。
-2. [4. スケジューラの設定](#_4-スケジューラの設定)のとおり、cron で `php artisan schedule:run` を毎分動かします。
-3. 「Meilisearch（全文検索）設定」の「裏の処理を cron で動かす（常駐のワーカーなし）」を「YES」にして、［保存］を押します。
-
-![裏の処理を cron で動かす](img/meilisearch/meili_queue_cron1.png)
-
-- 検索への反映は、常駐のキューワーカより 1 分ほどおくれます。
-- 常駐のキューワーカがあるときは、オフのままにしてください。
-- [決まった時間の処理](/ja/scheduled_jobs)の一覧に「キュー：常駐のワーカーなしで、待っている処理を進める」として出ます。
-- 動いているかは、[状態の表示](#状態の表示)の「裏の処理」の行で確かめられます。
-
-
 ## 画面の項目を.envで設定する
 「Meilisearch（全文検索）設定」画面の項目は、設定を自動で配布する場合などに、画面の代わりに「.env」で設定することもできます。設定キーは以下のとおりです。
 
@@ -564,7 +558,7 @@ Meilisearchに関連する画面は、以下のとおりです。
 
 |画面|URL|内容|
 |---|---|---|
-|全文検索設定|/meili_setting|「Meilisearch（全文検索）設定」画面で、接続先やマスターキー、各種フラグを設定します。(Exment v7.2以前は、/system の「詳細設定」で設定します)。v7.4.0 以降は、画面の上に今の状態も出ます（[状態の表示](#状態の表示)）。|
+|全文検索設定|/meili_setting|「Meilisearch（全文検索）設定」画面で、接続先やマスターキー、各種フラグを設定します。(Exment v7.2以前は、/system の「詳細設定」で設定します)|
 |検索フィルター設定|/meili-filter|検索結果画面のサイドバーに表示する、絞り込み条件を設定します。|
 |検索辞書設定|/meili-dictionary|シノニム(同義語)、ストップワードを設定します。|
 
@@ -575,36 +569,6 @@ Meilisearchに関連する画面は、以下のとおりです。
 
 - 「検索辞書設定」では、種別(類義語・ストップワード)と単語を登録します。  
 ![検索辞書設定](img/meilisearch/meilisearch_dictionary1.png)  
-
-### 状態の表示
-※Exment v7.4.0 以降で使えます。
-
-「Meilisearch（全文検索）設定」の画面の上に、全文検索が使える状態かと、直すところが出ます。× と △ の行には、何をすればよいかが下に出ます。
-
-![全文検索の状態](img/meilisearch/meili_status1.png)
-
-|行|確かめること|
-|---|---|
-|部品|Meilisearch を使うための PHP の部品（meilisearch/meilisearch-php）が入っているか|
-|アドレス|Meilisearch のアドレスが決まっているか、全文検索が「使う」になっているか|
-|つながるか|そのアドレスの Meilisearch につながるか|
-|鍵|鍵が正しく、インデックスを読めるか|
-|インデックス|インデックスに何件入っているか、入れている途中か|
-|裏の処理|キューワーカ（または [cron だけで動かす](#cron-だけで動かす)）が動いているか|
-|PDF|添付ファイルの PDF の中身を読む道具（poppler-utils）があるか|
-
-- ［接続を試す］：今の設定で Meilisearch につながるかを試します。
-- ［インデックスを作る］：検索するすべてのテーブルのインデックスを作り直します。データが多いと時間がかかります。画面を開きなおすと、進み具合がわかります。
-- 「入れ方」：Linux・Windows・Docker・Meilisearch Cloud ごとに、貼りつけて実行するコマンドが出ます（[かんたんな入れ方](#かんたんな入れ方)と同じです）。
-
-#### サーバーが決めたアドレスは出さない
-※Exment v7.4.0 以降。
-
-Meilisearch のアドレスを .env（`MEILISEARCH_HOST`）や運用者の設定のファイル（`/etc/exment/exment.php`）で決めているとき、画面にはアドレスを出さず、「（サーバーの設定）」と出します。「Meilisearch ホスト」の欄も空になります。空のまま保存すれば、サーバーのアドレスを使い続けます。
-
-- この画面でアドレスを入れたときは、そのアドレスを出します（サイトの管理者が自分で決めたため）。
-- サーバーのアドレスも出すときは、運用者の設定のファイルに `'exment.meili_show_host' => true` と書きます。
-- コマンド（`exment:meili-health` など）とログには、今までどおりアドレスが出ます。
 
 
 ## 動作確認

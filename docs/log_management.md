@@ -10,12 +10,14 @@ The system administrators and the role groups with **Audit** see it. Only the sy
 | Operation log | database | as its own automatic deleting (the "Operation Log" page) |
 | Login records | database | 365 days |
 | Application log | storage/logs | the daily files 90 days (one laravel.log is never deleted) |
+| System performance log | database | until deleted, as before (the days kept can be set from v7.3.2) |
 
 The scheduled job "Logs: delete the old ones" (`php artisan exment:log-maintenance`, every day at 03:40) deletes the old logs. 0 days: kept until deleted.
 
 ## Settings
 
 - **Days the login records / the daily files of the application log are kept**
+- **System performance log: days kept** (v7.3.2 or later): the rows older than this are deleted by the same nightly job. Empty or 0: kept until deleted (as before). They are not archived first: they measure the speed of the site, not who did what
 - **Level of the application log**: the lowest level written (debug, info, notice, warning, error). Empty: LOG_LEVEL of the site
 - **One file of the application log a day**: laravel-YYYY-MM-DD.log, deleted after the days kept
 - **What the operation log keeps**: every request (as before), or only the requests that change something

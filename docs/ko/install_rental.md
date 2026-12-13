@@ -41,8 +41,6 @@ SSH, 데이터베이스 생성, Linux 명령 등 일반적인 IT 지식은 다�
 ### Xserver의 경우
 ※ X10 플랜에서 동작을 확인했습니다.
 
-<iframe width="560" height="420" src="https://www.youtube.com/embed/RB6i0F2fev0" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-
 **(1) MySQL을 만든다**
 
 미리 Exment용 MySQL을 만들어 둡니다.

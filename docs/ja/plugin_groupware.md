@@ -1,15 +1,71 @@
 # Groupware（公式プラグイン）
 「Groupware」は、Exment のグループウェアの**公式プラグイン**です。無料で利用できます。  
-このページは、Groupware をインストール・設定するシステム管理者と、Web メール・Office を利用するユーザー向けです。現在提供している機能は、次の 2 つです。
+このページは、Groupware をインストール・設定するシステム管理者と、Web メール・Office・チャット・カレンダーを利用するユーザー向けです。現在提供している機能は、次のとおりです。
 
 - **Web メール**：Outlook・Gmail のような、ブラウザーで使うメールソフト
 - **Office**：Word（.docx）・Excel（.xlsx）・PowerPoint（.pptx）のファイルを、ブラウザー上で動作する Office（株式会社アイビスの [ibisOffice](https://github.com/ibisjp/ibis-office)）で閲覧・編集する
+- **チャット**：グループや 2 人のルームで話す。4 人までの声の通話も（機能の管理でオン）
+- **カレンダーの連携**：自分のカレンダーを ICS で書き出す。ほかのカレンダー（ICS の URL・Google カレンダー・Microsoft 365 の予定表）を読みこむ
 
 - ソースコード・説明：[exceedone/exment-plugins（groupware）](https://github.com/exceedone/exment-plugins/tree/main/groupware)
 - ライセンス：GPL-3.0（Exment と同じ）。ibisOffice は AGPL-3.0-only です（[ibisOffice のライセンス](/ja/plugin_groupware?id=ibisoffice-のライセンス)）。
 - プラグイン一覧での表示名：Exment Plugin Groupware。内部名は `ExmentGroupware`、URL は `/plugins/exment_groupware` です。
 
-<!-- 画面写真：Web メール（img/plugin_groupware/gw_mail.png）と、Office で開いたファイル（img/plugin_groupware/gw_office.png）。あとで足す -->
+## はじめての方へ
+システム管理者が入れて、使う機能をオンにすると、ユーザーはメニューから使えます。
+
+<svg class="flow" viewBox="0 0 760 200" role="img" aria-label="Groupware を使いはじめるまで">
+<title>機能の管理で入れる → メール・チャット・カレンダーをオン → 使える役割グループを選ぶ → Microsoft 365・Google の登録 → メールのアカウントを足す → Office でファイルを開く → チャットで話す → カレンダーをつなぐ</title>
+<defs><marker id="gw0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="head" d="M0 0L10 5L0 10z"/></marker></defs>
+<rect class="box group" x="6" y="14" width="748" height="66" rx="10"/>
+<text class="left" x="18" y="38">システム</text>
+<text class="left" x="18" y="56">管理者</text>
+<rect class="box main" x="160" y="22" width="125" height="50" rx="8"/>
+<text x="222" y="38" style="font-size:13px">機能の管理で</text>
+<text x="222" y="56" style="font-size:13px">入れる</text>
+<rect class="box" x="315" y="22" width="125" height="50" rx="8"/>
+<text x="378" y="38" style="font-size:13px">メール・チャット・</text>
+<text x="378" y="56" style="font-size:13px">カレンダーをオン</text>
+<path class="line" marker-end="url(#gw0)" d="M285 47H313"/>
+<rect class="box" x="470" y="22" width="125" height="50" rx="8"/>
+<text x="532" y="38" style="font-size:13px">使える</text>
+<text x="532" y="56" style="font-size:13px">役割グループを選ぶ</text>
+<path class="line" marker-end="url(#gw0)" d="M440 47H468"/>
+<rect class="box" x="625" y="22" width="125" height="50" rx="8"/>
+<text x="688" y="38" style="font-size:13px">Microsoft 365・</text>
+<text x="688" y="56" style="font-size:13px">Google の登録</text>
+<path class="line" marker-end="url(#gw0)" d="M595 47H623"/>
+<rect class="box group" x="6" y="92" width="748" height="66" rx="10"/>
+<text class="left" x="18" y="125">ユーザー</text>
+<rect class="box" x="160" y="100" width="125" height="50" rx="8"/>
+<text x="222" y="116" style="font-size:13px">メールの</text>
+<text x="222" y="134" style="font-size:13px">アカウントを足す</text>
+<rect class="box" x="315" y="100" width="125" height="50" rx="8"/>
+<text x="378" y="116" style="font-size:13px">Office で</text>
+<text x="378" y="134" style="font-size:13px">ファイルを開く</text>
+<path class="line" marker-end="url(#gw0)" d="M285 125H313"/>
+<rect class="box" x="470" y="100" width="125" height="50" rx="8"/>
+<text x="532" y="116" style="font-size:13px">チャットで</text>
+<text x="532" y="134" style="font-size:13px">話す</text>
+<path class="line" marker-end="url(#gw0)" d="M440 125H468"/>
+<rect class="box" x="625" y="100" width="125" height="50" rx="8"/>
+<text x="688" y="116" style="font-size:13px">カレンダーを</text>
+<text x="688" y="134" style="font-size:13px">つなぐ</text>
+<path class="line" marker-end="url(#gw0)" d="M595 125H623"/>
+<path class="line" marker-end="url(#gw0)" d="M688 72V86H222V98"/>
+<text class="sub" x="380" y="186">Microsoft 365・Google の登録は、そのサインインを使うときだけです</text>
+</svg>
+
+## やりたいことから探す
+| やりたいこと | 見るところ |
+| --- | --- |
+| 今のメールを、ブラウザーで読み書きする | [Web メール](/ja/plugin_groupware?id=Web-メール) |
+| Microsoft 365・Gmail のメールをつなぐ | [Microsoft 365・Google を使うとき](/ja/plugin_groupware?id=Microsoft-365・Google-を使うとき) |
+| Word・Excel・PowerPoint を、ダウンロードせずに開く・直す | [Office](/ja/plugin_groupware?id=Office) |
+| 社内の連絡をチャットでする・声で話す | [チャット](/ja/plugin_groupware?id=チャット) |
+| Exment の予定を、ほかのカレンダーで見る | [カレンダーの連携](/ja/plugin_groupware?id=カレンダーの連携) |
+| Google カレンダー・Microsoft 365 の予定を、Exment に読みこむ | [カレンダーの連携](/ja/plugin_groupware?id=カレンダーの連携) |
+| うまく動かない | [よくある問題](/ja/plugin_groupware?id=よくある問題) |
 
 ## Web メール
 Exment はメールサーバーを持ちません。Outlook と同様に、社内で現在使用しているメールサーバーに **IMAP**（受信）と **SMTP**（送信）で接続します。メールはサーバーに残るため、Outlook やスマートフォンのメールアプリと併用できます。Exment にメールはコピーされません。
@@ -38,12 +94,16 @@ Exment はメールサーバーを持ちません。Outlook と同様に、社�
 2. 「アカウントを追加する」をクリックし、サービスを選択します。
 3. Xserver・KAGOYA・そのほかの場合は、パスワードを入力します。Microsoft 365・Google の場合は「サインイン」をクリックし、それぞれの画面でログインします。
 
+![Web メールの受信トレイ](img/plugin_groupware/gw_mail.png)
+
 ### セキュリティ
 - パスワード・トークンは、アプリケーションキー（`APP_KEY`）で暗号化して保存します。
 - HTML メールは、サーバー側で危険な部分を除去したうえで、スクリプトが動作しない枠内に表示します。外部の画像は、「画像を表示」をクリックするまで読み込みません。
 - 接続できるのは、インターネット上のアドレスのメール用ポートのみです。社内ネットワークのメールサーバーに接続する場合は、管理者が設定の「社内のネットワークのメールサーバーを許可する」をオンにします。
 
 ## Office
+![Word のファイルを Office（ibisOffice）で開いた画面](img/plugin_groupware/gw_office.png)
+
 ### ファイル共有のファイル
 [ファイル共有](/ja/file_server)で Word・Excel・PowerPoint のファイルを表示すると、「Office で開く」ボタンが表示されます。
 
@@ -62,6 +122,74 @@ Exment はメールサーバーを持ちません。Outlook と同様に、社�
 - Exment v7.2.1 以降では、以前の中身は添付ファイルの「前の版」（「版 n」）として残ります（[差し替えと前の版](/ja/data_details)）。保持できるのは 1 つの添付ファイルにつき 10 個まで（`EXMENT_DOCUMENT_VERSION_LIMIT`）です。上限を超えると古いものから削除され、添付ファイルを削除すると一緒に削除されます。
 - それより前のバージョンの Exment では、以前の中身は別のファイルとして残り、コメントのリンクからのみ開けます。添付ファイルを削除しても、このファイルは削除されません。
 - 編集できるのは添付ファイルのみです（ファイル列の値は対象外）。`EXMENT_FILE_DELETE_USERONLY` が `true` のサイトでは、ファイルをアップロードしたユーザーのみが編集できます。保存できるファイルサイズは 50MB までです（Exment のアップロード上限のほうが小さい場合は、その値）。
+
+### フォントのダウンロード
+Office を初めて開いたとき、ibisOffice が約 100MB のフォントのダウンロードを案内します（BIZ UD ゴシック・明朝、外字や人名用の IPAmj 明朝・追加文字行政事務標準明朝などの日本語のフォントと、韓国語の Noto CJK）。このフォントがない PC でも、文書を作ったときと同じ見た目で表示・印刷するためのものです。
+
+- ダウンロードしなくても Office は使えます。PC にあるフォントで表示するため、レイアウトが少し変わることがあります。あとから「ヘルプ → セットアップ」でダウンロードできます。
+- フォントは ibisOffice の GitHub のサイトからダウンロードし（Exment のサーバーからではありません）、ブラウザーの中（IndexedDB）にだけ、ブラウザーごと・サイトごとに保存します。サーバーには保存しません。ブラウザーのサイトのデータを消すと消えます。
+
+## チャット
+グループや 2 人のルームで話します。初めは使いません。「管理者設定」→「機能の管理」で **チャット** をオンにすると、メニューの「チャット」から開けます。
+
+![チャットのグループのルーム](img/plugin_groupware/gw_chat.png)
+
+### 向いている会社
+- 社内の連絡を、メールより気軽に、Exment の中で済ませたいところ。外のチャットのサービスにデータを置きたくないところ。
+
+### できること
+- **ルーム**：グループのルームは、作った人（持ち主）が名前とメンバーを決めます。だれでも出られます。2 人のルームは、2 人の間に 1 つです。
+- **メッセージ**：改行・`code`・**太字**・リンク。`@名前` はその人に目立って見え、グループでは `@全員` も使えます。Ctrl+Enter で送ります。
+- **ファイル**：付ける・貼りつける（10 個まで、1 つ 25 MB まで）。開けるのは、そのルームのメンバーだけです。
+- **既読と未読**：自分のメッセージの下に「既読 n」、ルームの一覧に未読の数が出ます。
+- **知らせ**：1 対 1 のメッセージと、自分の名前（か `@全員`）のあるメッセージで、ベルが鳴ります。プロジェクト管理（ExmentPM）があれば、その「通知」の設定のとおりメールや Teams にも送ります。「知らせを止める」で、そのルームの知らせを止められます。
+- **残す期間**：ルームの持ち主は、メッセージを残す期間（30 日〜5 年、またはずっと）を決められます。古いものは、ファイルごと、プラグインのバッチが 5 分ごとに消します。
+- **通話**：機能の管理で **通話** をオンにすると、ルームの［通話］で 4 人までの声の通話ができます。カメラと画面の共有もできます。ブラウザーどうしで直接つなぎ（WebRTC、暗号化）、録音はしません。カレンダーの予定からも、その予定の出席者のルームで通話を始められます。
+
+### 動きと権限
+- 新しいメッセージは、ページを見ている間は 3 秒ごと、ほかのタブのときは 30 秒ごとに確かめ、30 分なにもしないと止めます。新しいサーバーは要りません（Exment SaaS でも使えます）。
+- ルームはメンバーだけが読めます。
+- 使う人には、Groupware の「プラグインへのアクセス」のある役割グループが要ります（ないと 403 になります）。
+
+## カレンダーの連携
+自分のカレンダーをほかのカレンダーのソフトで見る（書き出し）ことと、ほかのカレンダーを Exment のカレンダーに読みこむことができます。初めは使いません。「管理者設定」→「機能の管理」で **カレンダーの連携（ICS）** をオンにすると（カレンダーが要ります）、カレンダーのツールバーに［連携］が出ます。
+
+### 何がどちら向きに同期されるか
+| 動き | 向き | 中身 | いつ |
+| --- | --- | --- | --- |
+| ICS の書き出し | Exment → カレンダーのソフト（Google カレンダーの「URL で追加」・Outlook・iPhone など） | その人の予定と参加する予定。30 日前から 365 日先まで。くりかえしは 1 回ずつに展開 | ソフトが URL を読むとき |
+| ほかのカレンダー（ICS の URL） | ほかのカレンダー → Exment | 30 日前から 180 日先までの予定 | 15 分ごと・［今すぐ読む］ |
+| Google カレンダー・Microsoft 365 の予定表 | Google・Microsoft → Exment | そのアカウントのメインのカレンダー（読むだけ） | 15 分ごと・［今すぐ読む］ |
+
+- 読みこんだ予定は、その人のものとして入り、Exment では変えられません。Exment からほかのカレンダーへは書きません。
+- ほかの人には、リンクの見せ方の設定のとおり「予定あり」だけ（初めの設定）か、件名と場所も見せます。
+- 書き出しの URL では、ログインしていない人がその人のカレンダーを見たときと同じものだけが見えます（「全員」の予定は件名と場所、それ以外は「予定あり」など）。
+
+### 設定
+1. カレンダーの［連携］→［URL を作る］で、書き出しの URL（`https://（サイト）/gw-calendar/ics/（トークン）.ics`）を作り、カレンダーのソフトに登録します。
+2. ほかのカレンダーを読むときは、［カレンダーを足す］で、名前・ICS の URL・ほかの人への見せ方を入れます（1 人 10 個まで）。
+3. Google・Microsoft のカレンダーを読むときは、システム管理者が Google・Microsoft にアプリを登録し、プラグインの設定（「カレンダー：Google カレンダーの読みこみ」など）にクライアント ID とシークレットを入れます。使う人は［Google と連携］［Microsoft と連携］でサインインします。
+
+![カレンダーの［連携］の画面](img/plugin_groupware/gw_calendar.png)
+
+### 間隔と手で動かすとき
+- ほかのカレンダーは、15 分ごとに少しずつずらして読みます（プラグインのバッチ `php artisan exment:batch --name=ExmentGroupware --param1=calendar` と、カレンダーの画面を開いたあと）。すぐ読むときは［今すぐ読む］を押します。
+- Google は、変わったものだけを読みます。
+
+### ぶつかったとき・消したとき
+- ほかのカレンダーが正です。ほかのカレンダーで消した予定は、次に読んだときに Exment からも消えます。
+- 読めなかったときは、そのリンクに理由を残し、次はもっと待ってから読みます（4 時間まで）。読めないカレンダーで、画面がエラーになることはありません。
+
+### 止め方とログ
+- 1 つのカレンダーを止めるときは、［連携］の画面でそのリンクを消します。書き出しの URL を知られたくなくなったときも、［連携］の画面で扱います。
+- 全部止めるときは、機能の管理で「カレンダーの連携（ICS）」をオフにします。
+- 読めたか・読めなかったかは、［連携］の画面のリンクごとに出ます。
+
+### 鍵と権限
+- ほかのカレンダーの URL と、Google・Microsoft のトークンは、暗号化して保存し、画面とログには出しません（画面に出るのはホスト名だけ）。
+- Google は `calendar.readonly`、Microsoft は `Calendars.Read`・`offline_access` の許可だけを求めます（読むだけ）。
+- ほかのカレンダーは、インターネットのアドレスの 80・443・8080・8443 番だけを読みます。HTTP のプロキシは通しません。
+- 書き出しの URL はルートのキャッシュ（`php artisan route:cache`）があると動かないことがあります。キャッシュしているサイトは、プラグインを入れたあとに作りなおします。
 
 ## 機能の管理（Exment v7.2.1 以降）
 - Web メールは、「管理者設定」→「[機能の管理](/ja/feature)」に「メール」（`exment_groupware.mail`）として表示されます。システム管理者が、使う・使わないと、利用できる役割グループを選択します。
@@ -134,4 +262,4 @@ ibisOffice は株式会社アイビスのソフトウェアで、AGPL-3.0-only �
 - [README（GitHub）](https://github.com/exceedone/exment-plugins/blob/main/groupware/README.md)
 
 ## 次のページ
-[リリースノート](/ja/release_note)
+[SNS ツール](/ja/plugin_sns)

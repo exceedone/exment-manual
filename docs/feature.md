@@ -13,11 +13,37 @@ Note: this screen is available in Exment v7.2.1 or later.
 
 The page has three parts: "Features of Exment" at the top, "Plugins" below it, and "Free official plugins (bundled with Exment)". The "Manual" link of each row opens the manual of that feature.
 
+### Categories (tabs)
+* Exment v7.3.3 or later.
+
+There are many features, so "Features of Exment" is shown in four tabs. A tab with no feature is not shown.
+
+| Tab | Features in it |
+| --- | --- |
+| Core | The features of Exment itself (file sharing, Studio, the trash, log management and more) |
+| Integrations | The features that connect to other services (notifications to Teams, LINE WORKS, Chatwork and webhooks, data sync, the API). Data goes outside the site: check where it goes before you turn one on. |
+| AI | The features that give data to an AI, or let an AI read and write data (the AI assistant, AI-OCR, MCP and more). Data is sent to the AI service. |
+| Plugins | The plugins installed, and their features |
+
+- The choices of every tab are saved together by [Save].
+- A tab changed and not saved yet is marked.
+- The search above looks in the features of every tab (all the tabs show their contents meanwhile).
+- The tab you opened is remembered while the browser tab is open. `#core`, `#integration`, `#ai` and `#plugin` in the URL open that tab.
+- Plugin developers can choose the tab of their feature with `category` of `Features::register()` ([For plugin developers](/feature?id=for-plugin-developers)).
+
 ### Example: let only the sales department use file sharing
 1. In "Features of Exment", turn on "Use" of "File sharing".
 2. In "Who may use it", choose "Users of the chosen role groups" and choose the role group of the sales department.
 3. Turn on "Show" under "Menu" and press [Save].
 4. "File sharing" appears in the menu of the people in sales. Then create a workspace on the file sharing page and add members (only system administrators can create one). Others do not see the menu; opening the URL shows "You do not have permission to use this feature."
+
+### Groups and headings (v8.0.0 or later)
+- The tabs with many features show headings by area (business apps, packs and documents, data and files, screens, security and logs, operation and maintenance, notifications, API and integrations). Click a heading to fold its group. The browser remembers it.
+- Features that are off are dimmed.
+- The browser remembers the "used / not used" filter.
+- Every row of the features of Exment has a "Manual" link.
+- The counts on the tabs follow the search.
+- On a site newly installed with v8.0.0, this page is in "Admin: Settings" → "Feature Management".
 
 ## Features of Exment
 New features of Exment itself:
@@ -29,15 +55,25 @@ New features of Exment itself:
 | API keys of the users | The users of the chosen role groups make API keys of their own ([API keys](/api_key)) | `api_keys` |
 | API for the members of organizations and role groups | Read and change the users of an organization and the users and organizations of a role group with the API | `api_members` |
 | MCP (connect from an AI) | An AI such as Claude searches and reads the data the person may see ([MCP server](/mcp)) | `mcp` |
+| BYO AI: AI agents | In a step of a workflow (or from a plugin), the AI people already use writes drafts; people check them and move on. v7.5.0 or later ([BYO AI: AI agents](/byo_ai)) | `ai_agent` |
 | Safety check | Asks whether the users are safe, as after an earthquake ([Safety check](/safety_check)) | `safety_check` |
 | Data maintenance | Tidy the data of a table at once (for now: delete the attachments at once). (v7.2.6 and later) [Data maintenance](/data_maintenance) | `data_maintenance` |
 | Teams notifications (personal chat) | Notifications to a person's Teams chat through a Teams workflow ([Teams personal chat](/notify_teams)) | `teams_notify` |
 | Tuning | The check of the settings that make the site faster ([Tuning](/tuning)). **On from the start** | `tuning` |
 | Maintenance mode | Only the system administrators get in, for example while you move data ([Maintenance mode](/maintenance)) | `maintenance_mode` |
 | Scheduled jobs | The jobs the cron runs, their runs and "Run now" ([Scheduled jobs](/scheduled_jobs)) | `scheduled_jobs` |
-| Temporary raise of the API rate limit | Lets a user or an API client make more API requests per minute until a time | `api_rate_raise` |
+| Temporary raise of the API rate limit | Lets a user or an API client make more API requests per minute until a time. From v8.0.0, also a limit without an end ([settings added in v8.0](/api_rate_limit_more)) | `api_rate_raise` |
+| Menu favorites | A ☆ on the items of the left menu to put them at the top, a search of the menu, and groups kept open (v7.3.2 or later) ([Menu](/menu)) | `menu_favorites` |
 | Sales (CRM / SFA) | Turns on and adds the tables, views, dashboard, menu and role group for customers, deals, quotes, contracts and activities. Who may use them is set by the role group it adds. (v7.3.0 and later) [Sales (CRM / SFA)](/feature_sales) | `sales` |
 | Trash | See the deleted data of all tables on one page, restore it or delete it for good. For those with the "View deleted data" permission and so on. (v7.3.0 and later) [Trash](/trash) | `trash` |
+| Phones and tablets | With the "Modern" screen design, screens narrower than 768px (phones, tablets held upright) are easier to use, with the lists as cards ([Phones and tablets](/mobile)). (v7.3.2 and later) | `mobile_layout` |
+| Access by country | Lets in only the access from the countries chosen, by the country of the IP address ([Access by country](/country_filter)) | `country_filter` |
+| Review of accounts not used | Tells the users who have not signed in for a long time, and stops the account if it is still not used. Also stopping and bringing back by hand, and leaving dates (v7.3.2 or later) ([Accounts not used](/account_inactivity)) | `account_inactivity` |
+| Periodic review of permissions | The people chosen for each organization review the users' role groups, organizations and so on: keep, remove or change (v7.3.2 or later) ([Review of permissions](/access_review)) | `access_review` |
+| Alerts of the logs | Every hour, reads the logs of the hour before and tells the system administrators by the bell and by mail of many exports or reads, sign-ins or exports at night, changes of the permissions of the system, and repeated failed sign-ins or locks. (v7.3.2 and later) [Watching the logs](/log_watch) | `log_alerts` |
+| Tamper detection of the logs | Chains the logs of operations, sign-ins, role group changes and data reads and writes with a keyed hash, so that a change or a deletion is found. The key and where the copies go are set on the server. (v7.3.2 and later) [Watching the logs](/log_watch) | `log_integrity` |
+| Site design (stage 1) | Separates the admin screens from the site screens and splits the left menu in two. In "Appearance", set the theme of the site screens and the logos, the skin and the screen design. For system administrators. (v7.3.3 and later) [Site design (Appearance and themes)](/site_theme) | `site_theme` |
+| Storage usage | The breakdown of the storage the site uses (database, attachments, backups, logs, temporary files), the largest tables and folders, and the deletion of the old temporary files left behind. For system administrators. (v8.0.0 and later) [Storage usage](/storage_usage) | `storage_usage` |
 
 Note: File sharing is shown only in versions that have it.
 
@@ -59,10 +95,29 @@ The "Use / Don't use" column shows:
 | It cannot be used because a feature it needs is off. | A feature that works only with another feature ("Only while "..." is used." is shown), and that feature is off. |
 
 Note: the list and the making of screens in Studio: only those chosen here who may set tables. The phone app: those chosen here.  
-Note: some features do not ask who may use them. Data maintenance: the users who may set the table. The API for the members: system administrators and those who may manage role groups. Tuning, maintenance mode, scheduled jobs and the temporary raise of the API rate limit: system administrators only. Teams notifications do not ask it either.  
+Note: some features do not ask who may use them. Data maintenance: the users who may set the table. The API for the members: system administrators and those who may manage role groups. Tuning, maintenance mode, scheduled jobs, the temporary raise of the API rate limit and the review of accounts not used: system administrators only. The periodic review of permissions: system administrators and the people who have users to review. Teams notifications do not ask it either.  
 Note: whether the API, the public forms and others are used is in the [System setting](/system_setting) as before.
 
 <!-- Screenshot: one row of a feature of Exment (Use, Who may use it, Menu) (img/feature/feature_core.png). After #1861 is merged -->
+
+### New in v8.0 (off at first)
+| Feature | What it does | Key |
+| ---- | ---- | ---- |
+| Plugins in templates | A template carries the plugins its tables need ([Template](/template)) | `template_plugins` |
+| Public site | Public forms also open at `forms` under the prefix of the public site (`EXMENT_PUBLIC_ROUTE_PREFIX`), e.g. `/forms/...`. The URLs `/publicform/...` keep working | `public_site` |
+| Typed columns (storage conversion) | Experimental. See below | `storage_conversion` |
+
+#### Typed columns (storage conversion, experimental)
+The single-valued columns of a table can be kept in ordinary columns instead of JSON, so that search, sort and totals can use indexes. It is experimental and off by default.
+
+1. Set `EXMENT_STORAGE_CONVERSION_ENABLED=true` in `.env`, then run `php artisan config:clear` and `php artisan queue:restart`. Until then, the feature is not listed and its page cannot be opened.
+2. Run a queue worker that takes the storage queue, e.g. `php artisan queue:work --queue=exment-storage,default`.
+3. Turn on "Typed columns (storage conversion)" on this page.
+4. Open "Table Storage Conversion" (in "Admin: Settings") and convert a table step by step (prepare, copy, verify, switch, clean up). Each step can go back to JSON.
+
+- <span class="red bold">Take a backup before converting.</span>
+- Columns with more than one value stay in JSON. On MariaDB, filters on select columns are not faster yet.
+- With `EXMENT_STORAGE_NEW_TABLE_MODE=column`, new tables are made with typed columns (only while both switches are on).
 
 ## Plugins
 The installed plugins are on the same page.  

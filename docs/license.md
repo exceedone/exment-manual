@@ -18,16 +18,22 @@ https://laravel.com/
 #### Laravel Passport
 https://github.com/laravel/passport
 
-#### Laravel Uuid
+#### Laravel Uuid (up to v7.3)
 https://github.com/webpatser/laravel-uuid
 
 #### Nestable
 https://dbushell.com/Nestable/
 
+#### sabre/dav (BSD-3-Clause)
+https://sabre.io/dav/
+
 #### PhpSpreadsheet
 https://github.com/phpoffice/phpspreadsheet
 
-#### SpOut
+#### OpenSpout (v8.0 and later)
+https://github.com/openspout/openspout
+
+#### SpOut (up to v7.3)
 https://github.com/box/spout
 
 #### TinyMCE

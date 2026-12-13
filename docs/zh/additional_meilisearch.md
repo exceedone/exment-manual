@@ -105,7 +105,8 @@ powershell -ExecutionPolicy Bypass -File vendor\exceedone\exment\resources\meili
 1. 登记队列工作进程的服务“ExmentMeiliWorker”
 1. 向任务计划程序登记任务“ExmentScheduler”(每 1 分钟执行 php artisan schedule:run)
 
-> NSSM 请用“-Nssm”指定路径，或放在 PATH 或“C:\nssm\nssm.exe”。两处都没有时，如果有 winget，会自动安装。
+> Exment v7.3.4 及以后的脚本不安装其他软件：Meilisearch 和队列工作进程作为任务计划程序的任务，在 Windows 启动时以 SYSTEM 运行，停止后 1 分钟内会再次运行。旧脚本用 NSSM 创建的服务会先停止并删除，再由任务取代（主密钥保持不变，现在保存在“C:\meilisearch\config.toml”）。
+> v7.3.3 及以前的脚本使用 NSSM：请用“-Nssm”指定路径，或放在 PATH 或“C:\nssm\nssm.exe”。Windows Server 2019、2022 没有 winget，请从 [NSSM 官方网站](https://nssm.cc/download)手动下载（该网站有时难以访问）。
 > 其他选项: “-ExmentDir”(Exment 的文件夹)、“-Version”(Meilisearch 的版本)、“-InstallDir”(Meilisearch 的文件夹)、“-Index”(索引名称)、“-NoScheduler”(不登记任务)、“-NoDefenderExclusion”(不更改 Windows Defender 的设置)
 
 ### Docker 的情况
@@ -123,6 +124,10 @@ EXMENT_DOCKER_MEILISEARCH_MASTER_KEY=(主密钥)
 docker compose -f docker-compose.yml -f docker-compose.mysql.yml -f docker-compose.meilisearch.yml up -d
 docker compose -f docker-compose.yml -f docker-compose.mysql.yml -f docker-compose.meilisearch.yml exec -u www-data php php artisan exment:meili-setup
 ```
+
+- 使用最新的 docker-exment 并在“.env”中写入主密钥后，`make mysql-up` 会自动使用“docker-compose.meilisearch.yml”，`make meili-setup` 会等待 MySQL 启动后再设置 Exment。每天的启动和停止仍用 `make mysql-up`、`make down`（Meilisearch 也会一起启动和停止）。
+- 不使用 make 直接运行 docker compose 时，**请始终指定 3 个文件**。只用“docker-compose.yml”和“docker-compose.mysql.yml”两个文件启动，php 容器会在没有 Meilisearch 网络的情况下重建，无法连接 Meilisearch。
+- 刚启动后 MySQL 可能尚未就绪（“Connection refused”）。Exment v7.3.4 及以后最多等待 60 秒（`--wait-db`）；更早的版本请先等待约 30 秒。
 
 ### 只进行 Exment 的设置时
 Meilisearch 已经在运行时(在其他服务器上准备好的情况等)，在 Exment 的文件夹中执行下面的命令。它会一次完成手动安装时的“[2. Exment 的设置](/zh/additional_meilisearch?id=2.-Exment-的设置)”。
@@ -155,7 +160,8 @@ php artisan exment:meili-setup --host=http://127.0.0.1:7700 --key-file=/etc/meil
 
 ### AWS、租用服务器的情况
 - **AWS(EC2)、Azure 的虚拟机等**: 与 Linux、Windows 服务器一样，可以使用上面的脚本。请不要用安全组等把端口 7700 公开到外部。
-- **租用服务器(Xserver 等)**: 不能运行常驻的程序，所以 Meilisearch 不能在租用服务器中运行。请把 Meilisearch 放在可以常驻运行的其他服务器(AWS 的 EC2 等)上，并设置为只能从 Exment 的服务器连接。然后，在 Exment 的文件夹中执行“php artisan exment:meili-setup --host=(Meilisearch 的连接地址)”。队列工作进程不能常驻运行，所以用 cron 每 1 分钟执行一次。详细内容请看[通知处理的延迟执行](/zh/additional_queue)。
+- **租用服务器(Xserver 等)**: 不能运行常驻的程序，所以 Meilisearch 不能在租用服务器中运行。请把 Meilisearch 放在可以常驻运行的其他服务器(AWS 的 EC2 等)上，并设置为只能从 Exment 的服务器连接。然后，在 Exment 的文件夹中执行“php artisan exment:meili-setup --host=(Meilisearch 的连接地址)”。队列工作进程不能常驻运行，所以用 cron 每 1 分钟执行一次。详细内容请看[通知处理的延迟执行](/zh/additional_queue)。 cron 的那一行请务必加上 `--queue=default,meili-reindex`（不加的话，重建索引的任务不会运行）。
+  - <span class="red">使用其他服务器上的 Meilisearch 时，主密钥会经由互联网发送。</span>使用 http 可能被读取：请在 Meilisearch 前面放置反向代理（nginx 等）改用 **https**，并只允许 Exment 服务器的 IP 地址。请让该 Meilisearch 只供这个 Exment 使用，主密钥不要与其他网站或其他用途共用。
 
 
 ## 手动安装时

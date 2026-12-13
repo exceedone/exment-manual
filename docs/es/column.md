@@ -208,7 +208,7 @@ Al guardar los datos en el formulario, en la base de datos se guarda el valor de
 - ##### Permitir entrada libre (Selección (valores fijos))
 Si lo pone en YES, también se pueden introducir y registrar libremente opciones que no están registradas en la configuración de la columna.  
 
-![Pantalla de columnas personalizadas](../ja/img/column/free_input.gif)
+<video muted playsinline controls preload="metadata" width="1150" height="200" aria-label="Pantalla de columnas personalizadas" style="max-width:100%;height:auto"><source src="/media/column/free_input_en.mp4" type="video/mp4"><track kind="captions" srclang="en" label="English" src="/docs/media/column/free_input_en.vtt" default></video>
 
 >Si [Mostrar como botones de opción / casillas de verificación](/es/column?id=radio_buttom) está en YES, este ajuste no se puede usar.
 
@@ -385,7 +385,7 @@ Al introducir los campos en la pantalla de entrada de datos, se calcula automát
 ![Índice de búsqueda](../ja/img/column/calc6.png)  
 
 - Después de configurarla, la fórmula se ejecuta en la pantalla de entrada de datos. (En el ejemplo de abajo, en la columna 3 se ha configurado columna 1 × columna 2)
-![Índice de búsqueda](../ja/img/column/calc7.gif)  
+<video muted playsinline controls preload="metadata" width="670" height="470" aria-label="Índice de búsqueda" style="max-width:100%;height:auto"><source src="/media/column/calc7_en.mp4" type="video/mp4"><track kind="captions" srclang="en" label="English" src="/docs/media/column/calc7_en.vtt" default></video>  
 
 
 ### Fórmulas y variables que se pueden usar
