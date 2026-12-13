@@ -18,7 +18,7 @@ php artisan exment:install
 ### アップデート
 Exmentを手動でアップデートするためのコマンドです。  
 詳細は[こちら](/ja/update)をご確認ください。  
-版ごとの使い方と `php artisan exment:upgrade` との違いは、[Exment の更新（update と upgrade）](/ja/update_vs_upgrade)をご覧ください。  
+版ごとの使い方は、[Exment の更新（update と upgrade）](/ja/update_vs_upgrade)をご覧ください。  
 ※アップデートには、このコマンドのほかにも必要な作業があります。アップデートするときは、基本的に上のリンク先の手順に従ってください。
 
 ```

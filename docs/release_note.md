@@ -98,60 +98,6 @@
 - <span class="red bold">Phone numbers, mail addresses and the like in the MCP answers become "＊＊＊".</span> Masking is on by default, also on a site that was updated. Turn off the patterns the AI should read on the page "BYO AI: masking".
 - To use an AI worker "On the server", install the package with `composer require anthropic-ai/sdk` and make `retry_after` of the queue longer than an AI work ("On the server" in [BYO AI: AI agents](/byo_ai)).
 
-## v7.3.11 (2026/12/14)
-<span class="red bold">How to update</span>
-
-From 7.3.10 or earlier, the usual steps are enough. **For most sites, steps 1 to 3 below are all you need.** The command to run is `php artisan exment:update --force`. Use `exment:upgrade` only if the dashboard shows a red notice after step 3.
-
-1. Take a backup.
-2. Run your usual `composer update` (sites installed from the zip: replace the files), then `php artisan exment:update --force`.
-3. Check that the version is 7.3.11 (log in as a system administrator → "System Setting" in the left menu → "Current Version" under "System version information").
-
-**If the version does not become 7.3.11**, run this one line on the server, in the Exment folder (where artisan is):
-
-~~~
-composer config audit.ignore PKSA-2q83-1815-s24b && composer remove --no-update aacotroneo/laravel-saml2 && composer remove --dev --no-update laravel/pint && composer require --no-update "exceedone/exment:^7.3.10" "onelogin/php-saml:^4.6" "robrichards/xmlseclibs:^4.0.2" && composer update && php artisan exment:update --force
-~~~
-
-**If, after 7.3.11, the SAML login says it is stopped (or the dashboard shows a red notice)**, run this once in the same folder:
-
-~~~
-php artisan exment:upgrade --force
-~~~
-
-Difference between update and upgrade: [https://exment.net/docs/update_vs_upgrade.html](/update_vs_upgrade)
-
-<details>
-<summary>Details</summary>
-
-- **What `php artisan exment:upgrade --force` does**: it checks the server first, keeps a copy of composer.json and composer.lock, changes in composer.json only what is needed (the same as the one line above), takes the Exment backup, runs `composer update` and `php artisan exment:update --force`. If composer fails, composer.json and composer.lock are put back. `--dry-run` shows what it would do and changes nothing.
-- **Why the SAML login may be stopped**: a site whose composer.json still has the old SAML packages (`aacotroneo/laravel-saml2`, `onelogin/php-saml` 3.x) now moves up to 7.3.11 with `composer update`. While the old SAML packages remain, the SAML login is stopped, and the login screen and the dashboard tell the administrators to run `php artisan exment:upgrade --force`. **Password login still works.** Sites without SAML login see nothing.
-- **Composer 2.9 or later**: from 7.3.9 or earlier, the plain composer update may still stop (the old SAML library and a development tool have security advisories). Then use the one line above (the same steps as the 7.3.10 notice).
-- On a server whose updates are done by its operator, `exment:upgrade` is off (`EXMENT_UPGRADE_COMMAND`).
-- Windows PowerShell 5.1 has no "&&": run the commands between the "&&" one by one.
-- On Xserver, add `--ignore-platform-reqs` (`php artisan exment:upgrade --force --ignore-platform-reqs`, or `composer update --ignore-platform-reqs` in the one line).
-- If it does not work, please [contact us](https://exceedone.co.jp/en/contact-us/) with the message that was shown.
-
-</details>
-
-- No database migration.
-1. Updating
-    - `composer update` now reaches the new version even when composer.json still has the old SAML packages. While they remain, the SAML login is stopped and the administrators are told what to run; password login still works ([#3010](https://github.com/exceedone/exment/pull/3010))
-    - New command `php artisan exment:upgrade --force`: only for sites that use SAML login and see a red notice on the dashboard, run it once; it replaces the old SAML packages with the new ones ([#3007](https://github.com/exceedone/exment/pull/3007))
-    - Dashboard and security check: a yellow notice on the dashboard when composer.json pins Exment to one version; `laravel/pint` and the `audit.ignore` setting are shown as cautions in the security check ([#3004](https://github.com/exceedone/exment/pull/3004))
-    - SAML: the command shown to install the SAML library also fixes `laravel/socialite` to 5.30.0 ([#2981](https://github.com/exceedone/exment/pull/2981))
-1. Security check
-    - A warning while a known key remains among the previous application keys after a key change, with the remaining steps ([#2988](https://github.com/exceedone/exment/pull/2988))
-    - Install: a new application key is made when the key is empty or not the site's own. Installed sites are not changed ([#2975](https://github.com/exceedone/exment/pull/2975))
-1. Fixes
-    - Select columns: a value with both `[` and `]` (for example `AAA[BBB]CCC`) was shown blank in the list and the detail page ([#2994](https://github.com/exceedone/exment/pull/2994))
-    - Language: after changing the language, the notification bell and the workflow tasks are shown in the new language at once ([#2986](https://github.com/exceedone/exment/pull/2986))
-    - The code editor of an unknown plugin, and login page images or favicon that are not set: "not found" (404) instead of an error (500) ([#2974](https://github.com/exceedone/exment/pull/2974))
-    - Backup: `php artisan exment:backup` fails with a clear message when the file cannot be saved or the database cannot be reached ([#3012](https://github.com/exceedone/exment/pull/3012))
-    - Restore: the site keeps its own `EXMENT_DB_DUMP_OPTIONS` and `EXMENT_DB_RESTORE_OPTIONS` ([#2996](https://github.com/exceedone/exment/pull/2996))
-1. Other
-    - Tests: a check against three kinds of mistakes that broke the code before ([#2991](https://github.com/exceedone/exment/pull/2991))
-
 ## v7.3.10 (2026/12/13)
 > <span class="red bold">If you run the update files (ExmentUpdateLinux.sh and so on) automatically (with cron or Task Scheduler)</span>: files downloaded before December 14, 2026 may stop just before the last step, the database update. Overwrite the file with the new one and run it once yourself (or run `php artisan exment:update --force` once). See [If you update automatically](/update_auto_force).
 
@@ -199,7 +145,7 @@ No matter how you installed Exment, if the version is still 7.3.9 or earlier (7.
   The one line above removes the old parts from the order sheet, writes in the new ones, and then updates.  
   After you run it once, the order sheet is new, and from then on the usual composer update brings new versions.
 
-  > In the next version, 7.3.11, we plan to change Exment so that it can move up even when the order sheet is old.
+  > In the next version, 7.3.12, we plan to change Exment so that it can move up even when the order sheet is old.
 
 - If your SAML IdP encrypts assertions with RSA-1.5, switch the IdP to RSA-OAEP first.
 - `composer config audit.ignore PKSA-2q83-1815-s24b` keeps composer update from stopping on Composer 2.9 or later because of an advisory of the PDF library (Exment does not use the affected feature).
@@ -575,54 +521,6 @@ No matter how you installed Exment, if the version is still 7.3.9 or earlier (7.
     - Security hardening
     - Names and other values in the messages of plugins and errors are shown as text ([#2332](https://github.com/exceedone/exment/pull/2332), [#2337](https://github.com/exceedone/exment/pull/2337))
 
-## v7.2.15 (2026/12/14)
-<span class="red bold">How to update</span>
-
-From 7.2.14 or earlier (the site stays on 7.2; it does not move to 7.3). **For most sites, steps 1 to 4 below are all you need.** The command to run is `php artisan exment:update --force`. Use `exment:upgrade` only if the dashboard shows a red notice after step 4.
-
-1. Take a backup.
-2. Sites installed from the zip: first replace the files with the 7.2.15 zip. Sites installed with composer: run your usual `composer update`.
-3. Run `php artisan exment:update --force`.
-4. Check that the version is 7.2.15 (log in as a system administrator → "System Setting" in the left menu → "Current Version" under "System version information").
-
-**If the version does not become 7.2.15**, run this one line on the server, in the Exment folder (where artisan is):
-
-~~~
-composer config audit.ignore PKSA-2q83-1815-s24b && composer remove --no-update aacotroneo/laravel-saml2 && composer remove --dev --no-update laravel/pint && composer require --no-update "exceedone/exment:~7.2.15" "onelogin/php-saml:^4.6" "robrichards/xmlseclibs:^4.0.2" && composer update && php artisan exment:update --force
-~~~
-
-**If, after 7.2.15, the SAML login says it is stopped (or the dashboard shows a red notice)**, run this once in the same folder:
-
-~~~
-php artisan exment:upgrade --force
-~~~
-
-Difference between update and upgrade: [https://exment.net/docs/update_vs_upgrade.html](/update_vs_upgrade)
-
-<details>
-<summary>Details</summary>
-
-- **What `php artisan exment:upgrade --force` does**: the same as on 7.3.11. It writes `"exceedone/exment": "~7.2.15"` in composer.json, so the site stays on 7.2. `--dry-run` shows what it would do and changes nothing.
-- **Why the SAML login may be stopped**: while composer.json still has the old SAML packages (`aacotroneo/laravel-saml2`, `onelogin/php-saml` 3.x), the SAML login is stopped and the login screen and the dashboard tell the administrators. **Password login still works.** Sites without SAML login see nothing.
-- **Composer 2.9 or later**: from 7.2.13 or earlier, the plain composer update may still stop (the old SAML library and a development tool have security advisories). Then use the one line above.
-- On a server whose updates are done by its operator, `exment:upgrade` is off (`EXMENT_UPGRADE_COMMAND`).
-- Windows PowerShell 5.1 has no "&&": run the commands between the "&&" one by one.
-- On Xserver, add `--ignore-platform-reqs` (`php artisan exment:upgrade --force --ignore-platform-reqs`, or `composer update --ignore-platform-reqs` in the one line).
-- If it does not work, please [contact us](https://exceedone.co.jp/en/contact-us/) with the message that was shown.
-
-</details>
-
-- No database migration.
-1. Updating
-    - `composer update` now reaches 7.2.15 even when composer.json still has the old SAML packages. While they remain, the SAML login is stopped and the administrators are told what to run; password login still works ([#3014](https://github.com/exceedone/exment/pull/3014))
-    - New command `php artisan exment:upgrade --force`: only for sites that use SAML login and see a red notice on the dashboard, run it once; it replaces the old SAML packages with the new ones, and the site stays on 7.2 ([#3014](https://github.com/exceedone/exment/pull/3014))
-    - Dashboard and security check: a yellow notice on the dashboard when composer.json pins Exment to one version; `laravel/pint` and the `audit.ignore` setting are shown as cautions in the security check ([#3014](https://github.com/exceedone/exment/pull/3014))
-    - SAML: the command shown to install the SAML library also fixes `laravel/socialite` to 5.30.0 ([#3014](https://github.com/exceedone/exment/pull/3014))
-1. Fixes
-    - SAML single logout: an IdP that comes back with HTTP-POST no longer gets an error (405). On 7.2, the HTTP-Redirect binding is still recommended ([#2977](https://github.com/exceedone/exment/pull/2977))
-    - Backup: `php artisan exment:backup` fails with a clear message when the file cannot be saved in the backup folder ([#3015](https://github.com/exceedone/exment/pull/3015))
-    - Restore: the site keeps its own `EXMENT_DB_DUMP_OPTIONS` and `EXMENT_DB_RESTORE_OPTIONS` ([#2998](https://github.com/exceedone/exment/pull/2998))
-
 ## v7.2.14 (2026/12/13)
 > <span class="red bold">If you run the update files (ExmentUpdateLinux.sh and so on) automatically (with cron or Task Scheduler)</span>: files downloaded before December 14, 2026 may stop just before the last step, the database update. Overwrite the file with the new one and run it once yourself (or run `php artisan exment:update --force` once). See [If you update automatically](/update_auto_force).
 
@@ -670,7 +568,7 @@ No matter how you installed Exment, if the version is still 7.3.9 or earlier (7.
   The one line above removes the old parts from the order sheet, writes in the new ones, and then updates.  
   After you run it once, the order sheet is new, and from then on the usual composer update brings new versions.
 
-  > In the next version, 7.2.15, we plan to change Exment so that it can move up even when the order sheet is old.
+  > In the next version, 7.2.16, we plan to change Exment so that it can move up even when the order sheet is old.
 
 - If your SAML IdP encrypts assertions with RSA-1.5, switch the IdP to RSA-OAEP first.
 - `composer config audit.ignore PKSA-2q83-1815-s24b` keeps composer update from stopping on Composer 2.9 or later because of an advisory of the PDF library (Exment does not use the affected feature).
