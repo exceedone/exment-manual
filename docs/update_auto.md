@@ -141,6 +141,8 @@ home_path='/home/xxx'
     - Newtonsoft.Json.dll
 ```
 
+> ExmentAutoUpdate.exe may not find new versions (it checks an old address). Run ExmentUpdateWindows.bat directly from Task Scheduler, or update by hand.
+
 **(2) Register it in Task Scheduler**
 
 1. Type "task" in the Windows menu and start Task Scheduler.  

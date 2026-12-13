@@ -139,6 +139,8 @@ home_path='/home/xxx'
     - Newtonsoft.Json.dll
 ```
 
+> ExmentAutoUpdate.exe có thể không tìm thấy phiên bản mới (vì nó kiểm tra một địa chỉ cũ). Hãy chạy trực tiếp ExmentUpdateWindows.bat từ Task Scheduler, hoặc cập nhật thủ công.
+
 **(2) Đăng ký vào Task Scheduler**
 
 1. Nhập "task" ở menu của Windows và khởi động Task Scheduler.  

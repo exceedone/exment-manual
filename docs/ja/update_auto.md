@@ -141,6 +141,8 @@ home_path='/home/xxx'
     - Newtonsoft.Json.dll
 ```
 
+> ExmentAutoUpdate.exe は、新しい版を見つけられないことがあります（版を調べる先が古いため）。タスク スケジューラで ExmentUpdateWindows.bat を直接動かすか、手で更新してください。
+
 **(2) タスクスケジューラに登録する**
 
 1. Windows のメニューで「task」と入力し、タスクスケジューラを起動します。  

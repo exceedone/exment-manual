@@ -139,6 +139,8 @@ home_path='/home/xxx'
     - Newtonsoft.Json.dll
 ```
 
+> ExmentAutoUpdate.exe는 새 버전을 찾지 못할 수 있습니다(오래된 주소를 확인하기 때문입니다). 작업 스케줄러에서 ExmentUpdateWindows.bat를 직접 실행하거나 수동으로 업데이트하십시오.
+
 **(2) 작업 스케줄러에 등록한다**
 
 1. Windows 메뉴에서 "task"라고 입력하여 작업 스케줄러를 실행합니다.  
