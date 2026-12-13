@@ -38,6 +38,13 @@ It goes on without asking "Go on?". **From 7.3.12, 7.2.16 and 8.0, `exment:updat
 
 - On 7.3.11 / 7.2.15 or earlier, a production site (`APP_ENV=production` in `.env`, which every site installed from the screen has) is asked "Update the database now?", and where nobody can answer (a script, cron, the auto update, SSH without a terminal) it stops without changing anything. So add `--force` on those versions.
 
+## If you update automatically
+For those who run exment.net's update files (ExmentUpdateLinux.sh, ExmentUpdateLinuxSakura.sh, ExmentUpdateLinuxXserver.sh, ExmentUpdateWindows.bat: they do a backup → `composer update` → `php artisan exment:update` in one go) automatically with cron (the system's way to run a command at set times) or Task Scheduler:
+
+- Files downloaded before December 14, 2026 do not add `--force`, so on a production site they may have stopped just before the last step, the database update (the program is the new version, the database is still the old one).
+- Overwrite the file with the new one (line 2 says `v1.4.0` or later) and run it once yourself (or run `php artisan exment:update --force` once).
+- How to tell and the steps: [If you update automatically](/update_auto_force).
+
 ## Notes for some servers
 - **Xserver**: use `composer update --ignore-platform-reqs` instead of `composer update` (with `exment:upgrade`: `php artisan exment:upgrade --force --ignore-platform-reqs`). If `php` over SSH is a different version from the PHP chosen on the control panel, give the full path of PHP, like `/usr/bin/php8.3 artisan exment:update`.
 - **Windows PowerShell 5.1**: there is no "&&". For "the one line", run the commands between the "&&" one by one, in order.
@@ -68,6 +75,7 @@ A. Please [contact us](https://exceedone.co.jp/en/contact-us/) with the message 
 
 ## Related pages
 - [Update](/update)
+- [If you update automatically](/update_auto_force)
 - [Release notes](/release_note)
 - [Backup](/backup)
 - [Commands](/command)
