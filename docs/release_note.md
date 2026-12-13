@@ -10,15 +10,38 @@
 - To use an AI worker "On the server", install the package with `composer require anthropic-ai/sdk` and make `retry_after` of the queue longer than an AI work ("On the server" in [BYO AI: AI agents](/byo_ai)).
 
 ## v7.3.10 (2026/12/13)
-- <span class="red bold">Includes an update of the SAML library. Sites that use SAML and sites made from exment-boilerplate: read "Notes for the update" below first.</span>
-- Run `php artisan exment:update` after `composer update`. The database is updated (menu icons). On a site with `APP_ENV=production` and no terminal, run `php artisan exment:update --force`.
+<span class="red bold">Important: how to update (the same for every site)</span>
+
+1. Take a backup (the database and the Exment folder; see [Backup](/backup)).
+2. In the Exment folder, paste this one line and run it (to 7.3.10).
+
+~~~
+composer config audit.ignore PKSA-2q83-1815-s24b && composer remove --no-update aacotroneo/laravel-saml2 && composer remove --dev --no-update laravel/pint && composer require --no-update "exceedone/exment:^7.3.10" "onelogin/php-saml:^4.6" "robrichards/xmlseclibs:^4.0.2" && composer update && php artisan exment:update
+~~~
+
+If you run composer update automatically, please also run this line once (otherwise the site stays on the previous version without any error).
+
+If it does not work, please [contact us](https://exceedone.co.jp/en/contact-us/) with the message that was shown.
+
+<details>
+<summary>Details (what the line does, and notes)</summary>
+
+- What the line does: ignores the advisory `PKSA-2q83-1815-s24b` of the PDF library (so that `composer update` does not stop on Composer 2.9 or later; Exment does not use the affected feature), removes `aacotroneo/laravel-saml2` (no longer used) and the development tool `laravel/pint`, requires the new SAML libraries and the new version of Exment, then runs `composer update` and `php artisan exment:update`. Removing a package that is not in composer.json only prints a warning and goes on.
+- If your SAML IdP encrypts assertions with RSA-1.5, switch it to RSA-OAEP before the update (onelogin/php-saml 4.6 does not accept RSA-1.5 by default).
+- Windows PowerShell 5.1 has no `&&`: run the commands between the `&&` one by one (PowerShell 7, the Command Prompt and Linux take the line as it is).
+- On Xserver, use `composer update --ignore-platform-reqs` in place of `composer update` (Xserver does not have the PHP Sodium extension by default).
+- Sites made from the exment.net zip: the same line works. You can keep the PHP 8.2.0 setting (platform) in composer.json; `laravel/pint` is removed, so the error of [#2997](https://github.com/exceedone/exment/issues/2997) does not occur.
+- An error about `laravel/socialite` and `phpseclib`: run `composer require --no-update laravel/socialite:5.30.0`, then run `composer update` and `php artisan exment:update` again.
+- On a site with `APP_ENV=production` and no terminal, end with `php artisan exment:update --force`.
+
+</details>
+
+- Includes an update of the SAML library. The database is updated (menu icons), by `php artisan exment:update` in the line above.
 1. Security
     - SAML: following upstream security advisories, the SAML library is now `onelogin/php-saml` 4.6 and `robrichards/xmlseclibs` 4.0.2. `aacotroneo/laravel-saml2` is no longer used. ([#2962](https://github.com/exceedone/exment/pull/2962))
     - SAML: a SAML response is checked before it is processed, and a user whose login fails sees a general message (the reason is logged and shown by the login test of the login settings). The response size limit is `EXMENT_SAML_RESPONSE_MAX_BYTES` (default 512 KB) ([#2859](https://github.com/exceedone/exment/pull/2859))
 1. Notes for the update
-    - <span class="red bold">Sites that use SAML, and every site made from exment-boilerplate (also without SAML), must change composer.json before `composer update`.</span> In the folder of Exment, run `composer remove --no-update aacotroneo/laravel-saml2` and `composer require -W onelogin/php-saml:^4.6 robrichards/xmlseclibs:^4.0.2`. While composer.json still asks for the old libraries, `composer update` does not install this version. On a site with `laravel/socialite` 5.31 or later, add `laravel/socialite:5.30.0` to the same command ([Update](/update?id=the-usual-update)).
-    - If your IdP encrypts assertions with RSA-1.5, switch it to RSA-OAEP before the update (onelogin/php-saml 4.6 does not accept RSA-1.5 by default).
-    - With Composer 2.9 or later, run `composer config audit.ignore PKSA-2q83-1815-s24b` once before `composer update` (an advisory of the PDF library stops it; Exment does not use the affected feature).
+    - The steps are the one line under "Important" above (the notes on RSA-1.5 IdPs, Composer 2.9 and zip sites are in "Details").
     - The minimum `laravel/framework` is ^12.76.0 ([#2851](https://github.com/exceedone/exment/pull/2851))
 1. Getting ready for 8.0 (`php artisan exment:prepare-80`)
     - It writes `"exceedone/exment": "^8.0"` (7.3.9 wrote `^7.4`; run it again and it is set to `^8.0`). `exment:prepare-74` keeps working ([#2913](https://github.com/exceedone/exment/pull/2913))
@@ -379,15 +402,38 @@
     - Names and other values in the messages of plugins and errors are shown as text ([#2332](https://github.com/exceedone/exment/pull/2332), [#2337](https://github.com/exceedone/exment/pull/2337))
 
 ## v7.2.14 (2026/12/13)
-- A maintenance version of 7.2. <span class="red bold">Sites that use SAML and sites made from exment-boilerplate: read "Notes for the update" below first.</span>
-- Run `php artisan exment:update` after `composer update` (or replace a zip site). The database is not updated.
+<span class="red bold">Important: how to update (the same for every site)</span>
+
+1. Take a backup (the database and the Exment folder; see [Backup](/backup)).
+2. In the Exment folder, paste this one line and run it (7.2 sites, to 7.2.14).
+
+~~~
+composer config audit.ignore PKSA-2q83-1815-s24b && composer remove --no-update aacotroneo/laravel-saml2 && composer remove --dev --no-update laravel/pint && composer require --no-update "exceedone/exment:~7.2.14" "onelogin/php-saml:^4.6" "robrichards/xmlseclibs:^4.0.2" && composer update && php artisan exment:update
+~~~
+
+If you run composer update automatically, please also run this line once (otherwise the site stays on the previous version without any error).
+
+If it does not work, please [contact us](https://exceedone.co.jp/en/contact-us/) with the message that was shown.
+
+<details>
+<summary>Details (what the line does, and notes)</summary>
+
+- What the line does: ignores the advisory `PKSA-2q83-1815-s24b` of the PDF library (so that `composer update` does not stop on Composer 2.9 or later; Exment does not use the affected feature), removes `aacotroneo/laravel-saml2` (no longer used) and the development tool `laravel/pint`, requires the new SAML libraries and the new version of Exment, then runs `composer update` and `php artisan exment:update`. Removing a package that is not in composer.json only prints a warning and goes on.
+- If your SAML IdP encrypts assertions with RSA-1.5, switch it to RSA-OAEP before the update (onelogin/php-saml 4.6 does not accept RSA-1.5 by default).
+- Windows PowerShell 5.1 has no `&&`: run the commands between the `&&` one by one (PowerShell 7, the Command Prompt and Linux take the line as it is).
+- On Xserver, use `composer update --ignore-platform-reqs` in place of `composer update` (Xserver does not have the PHP Sodium extension by default).
+- Sites made from the exment.net zip: the same line works. You can keep the PHP 8.2.0 setting (platform) in composer.json; `laravel/pint` is removed, so the error of [#2997](https://github.com/exceedone/exment/issues/2997) does not occur.
+- An error about `laravel/socialite` and `phpseclib`: run `composer require --no-update laravel/socialite:5.30.0`, then run `composer update` and `php artisan exment:update` again.
+- On a site with `APP_ENV=production` and no terminal, end with `php artisan exment:update --force`.
+
+</details>
+
+- A maintenance version of 7.2 with the update of the SAML library. The database is not updated.
 1. Security
     - SAML: following upstream security advisories, the SAML library is now `onelogin/php-saml` 4.6 and `robrichards/xmlseclibs` 4.0.2. `aacotroneo/laravel-saml2` is no longer used. ([#2963](https://github.com/exceedone/exment/pull/2963))
     - SAML: a SAML response is checked before it is processed, and a user whose login fails sees a general message (the reason is logged and shown by the login test of the login settings). The response size limit is `EXMENT_SAML_RESPONSE_MAX_BYTES` (default 512 KB) ([#2860](https://github.com/exceedone/exment/pull/2860))
 1. Notes for the update
-    - <span class="red bold">Sites that use SAML, and every site made from exment-boilerplate (also without SAML), must change composer.json before `composer update`.</span> In the folder of Exment, run `composer remove --no-update aacotroneo/laravel-saml2` and `composer require -W onelogin/php-saml:^4.6 robrichards/xmlseclibs:^4.0.2`. While composer.json still asks for the old libraries, `composer update` does not install this version. On a site with `laravel/socialite` 5.31 or later, add `laravel/socialite:5.30.0` to the same command ([Update](/update?id=the-usual-update)).
-    - If your IdP encrypts assertions with RSA-1.5, switch it to RSA-OAEP before the update (onelogin/php-saml 4.6 does not accept RSA-1.5 by default).
-    - With Composer 2.9 or later, run `composer config audit.ignore PKSA-2q83-1815-s24b` once before `composer update` (an advisory of the PDF library stops it; Exment does not use the affected feature).
+    - The steps are the one line under "Important" above (the notes on RSA-1.5 IdPs, Composer 2.9 and zip sites are in "Details").
     - The minimum `laravel/framework` is ^12.76.0 ([#2852](https://github.com/exceedone/exment/pull/2852))
 1. Fixes (the same as v7.3.9)
     - Trash and restore keep the values of a record; the record is not saved again (before, a 20-digit integer could be rounded and an empty value could become 0) ([#2836](https://github.com/exceedone/exment/pull/2836)). Moving to the trash no longer runs the plugin events "before save" / "after save" or the data operations "on update"; the event "after delete" and the delete notification run as before.

@@ -51,19 +51,33 @@ composer config audit.ignore PKSA-2q83-1815-s24b
 
 - The security check of dependencies in Composer 2.9 or later blocks the old PDF library that Exment uses (tecnickcom/tcpdf 6) because of the advisory `PKSA-2q83-1815-s24b`, and `composer update` stops with an error. The advisory is about loading files from the internet into a PDF; Exment does not use that feature. This command skips only this one advisory. It is no longer needed once Exment moves to the new PDF library; the update notes will say when to remove it.
 
-**SAML sites and sites made from exment-boilerplate (from v7.3.10 and v7.2.14)**
+**Updating to v7.3.10 / v7.2.14 (every site, once)**
 
-Before you update to v7.3.10 / v7.2.14 or later, run the following once in the folder of Exment. Sites made from exment-boilerplate need it even without SAML, because their `composer.json` lists `onelogin/php-saml` ^3.11 and `aacotroneo/laravel-saml2`. It is needed for A, B and C.
+In place of "Once first" above and of A, B and C, do only these two steps.
+
+1. Take a backup (the database and the Exment folder; see [Backup](/backup)).
+2. In the Exment folder, paste this one line and run it (7.3 sites; for 7.2 sites, change `"exceedone/exment:^7.3.10"` to `"exceedone/exment:~7.2.14"`).
 
 ~~~
-composer remove --no-update aacotroneo/laravel-saml2
-composer require -W onelogin/php-saml:^4.6 robrichards/xmlseclibs:^4.0.2 laravel/socialite:5.30.0
+composer config audit.ignore PKSA-2q83-1815-s24b && composer remove --no-update aacotroneo/laravel-saml2 && composer remove --dev --no-update laravel/pint && composer require --no-update "exceedone/exment:^7.3.10" "onelogin/php-saml:^4.6" "robrichards/xmlseclibs:^4.0.2" && composer update && php artisan exment:update
 ~~~
 
-- For upstream security advisories, Exment uses onelogin/php-saml 4.6 (with robrichards/xmlseclibs 4.0.2) for SAML. While `composer.json` asks for the old libraries, `composer update` does not install the new Exment.
-- Then run `composer update` and `php artisan exment:update` (or the update batch) as usual.
-- On Xserver, add `--ignore-platform-reqs` to the two commands (see B).
-- If your IdP encrypts assertions with RSA-1.5 key transport, switch it to RSA-OAEP (onelogin/php-saml 4.6 does not accept RSA-1.5 by default).
+If you run composer update automatically, please also run this line once (otherwise the site stays on the previous version without any error).
+
+If it does not work, please [contact us](https://exceedone.co.jp/en/contact-us/) with the message that was shown.
+
+<details>
+<summary>Details (what the line does, and notes)</summary>
+
+- What the line does: ignores the advisory `PKSA-2q83-1815-s24b` of the PDF library (so that `composer update` does not stop on Composer 2.9 or later; Exment does not use the affected feature), removes `aacotroneo/laravel-saml2` (no longer used) and the development tool `laravel/pint`, requires the new SAML libraries and the new version of Exment, then runs `composer update` and `php artisan exment:update`. Removing a package that is not in composer.json only prints a warning and goes on.
+- If your SAML IdP encrypts assertions with RSA-1.5, switch it to RSA-OAEP before the update (onelogin/php-saml 4.6 does not accept RSA-1.5 by default).
+- Windows PowerShell 5.1 has no `&&`: run the commands between the `&&` one by one (PowerShell 7, the Command Prompt and Linux take the line as it is).
+- On Xserver, use `composer update --ignore-platform-reqs` in place of `composer update` (Xserver does not have the PHP Sodium extension by default).
+- Sites made from the exment.net zip: the same line works. You can keep the PHP 8.2.0 setting (platform) in composer.json; `laravel/pint` is removed, so the error of [#2997](https://github.com/exceedone/exment/issues/2997) does not occur.
+- An error about `laravel/socialite` and `phpseclib`: run `composer require --no-update laravel/socialite:5.30.0`, then run `composer update` and `php artisan exment:update` again.
+- On a site with `APP_ENV=production` and no terminal, end with `php artisan exment:update --force`.
+
+</details>
 
 #### A. The update batch (recommended)
 **(1) Download the batch (the first time only)**

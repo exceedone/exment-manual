@@ -51,19 +51,33 @@ composer config audit.ignore PKSA-2q83-1815-s24b
 
 - Composer 2.9 以上は、依存パッケージのセキュリティの確かめ（`PKSA-2q83-1815-s24b`）で、Exment が使う古い PDF のライブラリー（tecnickcom/tcpdf 6）を入れず、`composer update` がエラーで止まります。これは PDF にインターネット上のファイルを読みこむ機能の問題で、Exment はこの機能を使いません。このコマンドは、この 1 件だけを確かめから外します。Exment が新しい PDF のライブラリーに移ったら要らなくなります（外す時期は、そのときの更新の案内でお知らせします）。
 
-**SAML を使うサイトと、exment-boilerplate から作ったサイト（v7.3.10・v7.2.14 から）**
+**v7.3.10・v7.2.14 に上げるとき（すべてのサイト。1 回だけ）**
 
-v7.3.10・v7.2.14 以降に上げる前に、Exment のフォルダーで次のコマンドを 1 回だけ実行してください。exment-boilerplate から作ったサイトは、SAML を使っていなくても要ります（`composer.json` に `onelogin/php-saml` ^3.11 と `aacotroneo/laravel-saml2` が書かれているためです）。A・B・C のどれでも要ります。
+上の「先に 1 回だけ」と A・B・C の代わりに、次の 2 つだけを行ってください。
+
+1. バックアップを取ります（データベースと Exment のフォルダー。[バックアップ](/ja/backup)）。
+2. Exment のフォルダーで、次の 1 行を貼り付けて実行します（7.3 のサイト。7.2 のサイトは `"exceedone/exment:^7.3.10"` を `"exceedone/exment:~7.2.14"` にします）。
 
 ~~~
-composer remove --no-update aacotroneo/laravel-saml2
-composer require -W onelogin/php-saml:^4.6 robrichards/xmlseclibs:^4.0.2 laravel/socialite:5.30.0
+composer config audit.ignore PKSA-2q83-1815-s24b && composer remove --no-update aacotroneo/laravel-saml2 && composer remove --dev --no-update laravel/pint && composer require --no-update "exceedone/exment:^7.3.10" "onelogin/php-saml:^4.6" "robrichards/xmlseclibs:^4.0.2" && composer update && php artisan exment:update
 ~~~
 
-- 上流のセキュリティ情報に合わせて、Exment は SAML に onelogin/php-saml 4.6（robrichards/xmlseclibs 4.0.2）を使います。`composer.json` が古いライブラリーを求めているあいだは、`composer update` で新しい Exment が入りません。
-- このあと、いつもどおり `composer update` と `php artisan exment:update`（またはアップデートバッチ）を実行してください。
-- Xserver では、2 つのコマンドに `--ignore-platform-reqs` を付けてください（B を参照）。
-- IdP がアサーションを RSA-1.5 の鍵の受け渡しで暗号化している場合は、RSA-OAEP に切り替えてください（onelogin/php-saml 4.6 は、初期設定で RSA-1.5 を受け付けません）。
+自動で composer update している方も、一度だけこの 1 行を流してください（流さないと、エラーなしで前の版のまま止まります）。
+
+うまくいかないときは、表示されたメッセージを添えて[お問い合わせ](https://exceedone.co.jp/contact-us/)ください。
+
+<details>
+<summary>詳細（この 1 行で行うこと・注意点）</summary>
+
+- この 1 行で行うこと：PDF のライブラリのセキュリティ情報 `PKSA-2q83-1815-s24b` を除外する設定（Composer 2.9 以降で `composer update` が止まらないように。Exment はその機能を使っていません）、使われなくなった `aacotroneo/laravel-saml2` と開発用の `laravel/pint` の削除、新しい SAML のライブラリと Exment の新しいバージョンの指定、`composer update`、`php artisan exment:update`。composer.json にないパッケージの削除は、警告が出るだけで次へ進みます。
+- SAML ログインで、IdP がアサーションを RSA-1.5 で暗号化している場合は、アップデートの前に RSA-OAEP に切り替えてください（onelogin/php-saml 4.6 は、初期設定で RSA-1.5 を受け付けません）。
+- Windows PowerShell 5.1 では `&&` が使えないため、`&&` で区切られたコマンドを 1 行ずつ順に実行してください（PowerShell 7・コマンドプロンプト・Linux はそのまま使えます）。
+- Xserver では、`composer update` を `composer update --ignore-platform-reqs` にしてください（PHP の Sodium 拡張が初期状態でインストールされていないためです）。
+- exment.net の zip から作ったサイトも、同じ 1 行で更新できます。composer.json の PHP 8.2.0 の設定（platform）はそのままでかまいません（`laravel/pint` を外すため、[#2997](https://github.com/exceedone/exment/issues/2997) のエラーも出ません）。
+- `laravel/socialite` と `phpseclib` のエラーが出たときは、`composer require --no-update laravel/socialite:5.30.0` を実行してから、もう一度 `composer update` と `php artisan exment:update` を実行してください。
+- `APP_ENV=production` でターミナルがないサイトは、最後を `php artisan exment:update --force` にしてください。
+
+</details>
 
 #### A. アップデートバッチ（おすすめ）
 **(1) バッチをダウンロードする（初回のみ）**
