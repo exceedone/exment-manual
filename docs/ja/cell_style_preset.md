@@ -36,7 +36,7 @@
 
 ブラウザで `(Exmentのアドレス)/cell_style_preset` を開きます。
 
-> ※URL は、「/admin」が付かない標準の設定（v7.2.1 以降に新しくインストールしたサイト）の場合です。`.env` の `ADMIN_ROUTE_PREFIX` に値がある場合（以前のバージョンでインストールしたサイトでは「admin」）は、サイトの URL のあとにその値を付けてください（例：`http(s)://(ExmentのURL)/admin/cell_style_preset`）。詳しくは[URLに含む「admin」の変更・削除](/ja/additional_prefix)をご覧ください。
+> ※URL は、頭の付かない形で書いています。v8.0 のセットアップの画面で新しく入れたサイトは `/app` を足します（例：`http(s)://(ExmentのURL)/app/cell_style_preset`）。v7.2.1 より前に入れたサイトは `/admin` を足します（例：`http(s)://(ExmentのURL)/admin/cell_style_preset`）。v7.2.1〜v7.3 で入れたサイトは、このままです。アップデートしても URL は変わりません。詳しくは[URLに含む「admin」の変更・削除](/ja/additional_prefix)をご覧ください。
 
 新しくインストールしたサイトでは、左のメニューの「設定：データと画面」の中に「表示プリセット」があります。
 メニューにない場合は、[メニュー](/ja/menu.md)設定でメニューに追加します。

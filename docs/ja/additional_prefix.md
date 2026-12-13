@@ -1,7 +1,8 @@
 # URLに含む「admin」の変更・削除
 Exment の画面の URL の先頭に付ける値（「/admin」など）は、`.env` の `ADMIN_ROUTE_PREFIX` で設定します。
 
-- **v7.2.1 以降に新規インストールしたサイト**：初期状態では何も付きません。例： http://localhost
+- **v8.0 のセットアップの画面で新しく入れたサイト**：画面は「app」です。例： http://localhost/app 。API は `/api` です（下の「セットアップの画面の 3 つの頭」）。
+- **v7.2.1〜v7.3 で新しく入れたサイト**：初期状態では何も付きません。例： http://localhost
 - **それより前のバージョンでインストールしたサイト**：「admin」が付いています（`ADMIN_ROUTE_PREFIX=admin`、または設定がなく以前の初期値のまま）。例： http://localhost/admin 。アップデートしても変わりません。
 
 本マニュアルの URL は、何も付かない初期設定で記載しています。「admin」などが付いているサイトでは、サイトの URL のあとにその値を補って読み替えてください（例：`(ExmentのURL)/auth/login` → `(ExmentのURL)/admin/auth/login`）。

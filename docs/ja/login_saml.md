@@ -29,7 +29,7 @@ composer require -W onelogin/php-saml:^4.6 robrichards/xmlseclibs:^4.0.2 laravel
 ※callback URL は次のとおりです。  
 http(s)://(ExmentのURL)/saml/login/(後ほど追加するSAML名)/acs  
 
-> ※URL は、「/admin」が付かない標準の設定（v7.2.1 以降に新しくインストールしたサイト）の場合です。`.env` の `ADMIN_ROUTE_PREFIX` に値がある場合（以前のバージョンでインストールしたサイトは「admin」）は、サイトの URL のあとにその値を追加してください（例：`http(s)://(ExmentのURL)/admin/saml/login/(後ほど追加するSAML名)/acs`）。詳しくは[URLに含む「admin」の変更・削除](/ja/additional_prefix)をご覧ください。
+> ※URL は、頭の付かない形で書いています。v8.0 のセットアップの画面で新しく入れたサイトは `/app` を足します（例：`http(s)://(ExmentのURL)/app/saml/login/(後ほど追加するSAML名)/acs`）。v7.2.1 より前に入れたサイトは `/admin` を足します（例：`http(s)://(ExmentのURL)/admin/saml/login/(後ほど追加するSAML名)/acs`）。v7.2.1〜v7.3 で入れたサイトは、このままです。アップデートしても URL は変わりません。詳しくは[URLに含む「admin」の変更・削除](/ja/additional_prefix)をご覧ください。
 
 3. [画面での設定](#画面での設定)を行います。
 

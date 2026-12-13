@@ -46,7 +46,7 @@ Note: two-factor authentication can be used when the login method is "Standard" 
 2. Open "Admin Setting" → "Login Setting" in the left menu.  
    The URL is `http(s)://(Exment URL)/login_setting`.
 
-> Note: the URLs are for the default without "/admin" (a site newly installed with v7.2.1 or later). If `ADMIN_ROUTE_PREFIX` in `.env` has a value (a site installed with an older version has "admin"), add it after the URL of the site (e.g. `http(s)://(Exment URL)/admin/login_setting`). For details, see [Change / delete "admin" included in URL](/additional_prefix).
+> Note: the URLs are written without a prefix. On a site newly installed on the setup screen of v8.0, add `/app` (e.g. `http(s)://(Exment URL)/app/login_setting`). On a site installed before v7.2.1, add `/admin` (e.g. `http(s)://(Exment URL)/admin/login_setting`). A site installed with v7.2.1 to v7.3 uses them as they are. An update does not change the URLs. See [Change / delete "admin" included in URL](/additional_prefix).
 
 - In v7.0 and earlier, "Login Setting" is not in the menu at first. To add it to the menu, open the "Admin Setting" > "Menu" page and select the menu type "System Menu". "Login Setting" appears as a target; select it and save.
 

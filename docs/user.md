@@ -46,7 +46,7 @@ http(s)://(Exment URL)/data/user
 The list of the users now registered in the system is shown.
 ![User screen](img/user/user_grid1.png)
 
-> Note: the URL is for the default setting without "/admin" (a site newly installed with v7.2.1 or later). If `ADMIN_ROUTE_PREFIX` in `.env` has a value (a site installed with an earlier version has "admin"), add that value after the URL of the site (e.g. `http(s)://(Exment URL)/admin/data/user`). For details, see [Change / delete "admin" included in URL](/additional_prefix).
+> Note: the URLs are written without a prefix. On a site newly installed on the setup screen of v8.0, add `/app` (e.g. `http(s)://(Exment URL)/app/data/user`). On a site installed before v7.2.1, add `/admin` (e.g. `http(s)://(Exment URL)/admin/data/user`). A site installed with v7.2.1 to v7.3 uses them as they are. An update does not change the URLs. See [Change / delete "admin" included in URL](/additional_prefix).
 
 ### Add new user
 1. On the "User" list screen, click the [New] button at the top right.

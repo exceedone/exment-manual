@@ -1,7 +1,8 @@
 # Cambiar o quitar el «admin» de la URL
 El valor que se pone al principio de las URL de las pantallas de Exment (por ejemplo «/admin») se decide con `ADMIN_ROUTE_PREFIX` en `.env`.
 
-- **Sitios instalados de nuevo con la v7.2.1 o posterior**: por defecto no se pone nada. Ejemplo: http://localhost
+- **Sitios instalados de nuevo con la pantalla de configuración de la v8.0**: las pantallas están en «app». Ejemplo: http://localhost/app . La API está en `/api` (vea abajo «Tres prefijos en la página de configuración inicial»).
+- **Sitios instalados de nuevo con la v7.2.1 a la v7.3**: por defecto no se pone nada. Ejemplo: http://localhost
 - **Sitios instalados con una versión anterior**: llevan «admin» (`ADMIN_ROUTE_PREFIX=admin`, o no hay ajuste y sigue el valor por defecto anterior). Ejemplo: http://localhost/admin . No cambia al actualizar.
 
 Las URL de este manual están escritas con el ajuste por defecto, sin nada delante. En un sitio que lleva «admin» u otro valor, lea las URL añadiendo ese valor después de la URL del sitio (ejemplo: `(URL de Exment)/auth/login` → `(URL de Exment)/admin/auth/login`).

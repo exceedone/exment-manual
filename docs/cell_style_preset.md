@@ -34,7 +34,7 @@ A preset picked on a view **wins over the column setting**.
 
 Open `(your Exment address)/cell_style_preset` in the browser.
 
-> Note: the URLs are for the default without "/admin" (a site newly installed with v7.2.1 or later). If `ADMIN_ROUTE_PREFIX` in `.env` has a value (an older site has "admin"), add it after the URL of the site (e.g. `http(s)://(Exment URL)/admin/cell_style_preset`). For details, see [Change / delete "admin" included in URL](/additional_prefix).
+> Note: the URLs are written without a prefix. On a site newly installed on the setup screen of v8.0, add `/app` (e.g. `http(s)://(Exment URL)/app/cell_style_preset`). On a site installed before v7.2.1, add `/admin` (e.g. `http(s)://(Exment URL)/admin/cell_style_preset`). A site installed with v7.2.1 to v7.3 uses them as they are. An update does not change the URLs. See [Change / delete "admin" included in URL](/additional_prefix).
 
 On a newly installed site, "Cell style presets" is in "Settings: Data & Screens" in the menu on the left.
 If it is not in the menu, add it with the [menu](/menu) setting.

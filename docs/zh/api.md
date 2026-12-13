@@ -19,7 +19,7 @@ Exment 使用 [laravel/passport](https://github.com/laravel/passport) 进行认�
 ## 系统设置变更
 要在 Exment 中使用 API，请从菜单“管理员设置 > 系统设置”中把“使用 API”改为 YES。
 
-> ※此 URL 是不带“/admin”的标准设置（v7.2.1 及以上版本新安装的站点）时的写法。`.env` 的 `ADMIN_ROUTE_PREFIX` 有值时（用以前的版本安装的站点为“admin”），请在站点的 URL 后面加上该值（例：`http(s)://(Exment的URL)/admin/oauth/token`）。详情请参阅[更改、删除 URL 中包含的“admin”](/zh/additional_prefix)。
+> ※API 的 URL 是用 v8.0 的设置画面新安装的站点的形式（`http(s)://(Exment的URL)/oauth/token`）。v7.2.1 之前安装的站点，与画面一样加上 `/admin`（例：`http(s)://(Exment的URL)/admin/oauth/token`）。用 v7.2.1〜v7.3 安装的站点，按原样使用。升级不会改变 URL。详情请参阅[更改、删除 URL 中包含的“admin”](/zh/additional_prefix)。
 
 ## API 认证方法
 认证方式有 3 种。请选择适合用法的一种。
@@ -411,7 +411,7 @@ Authorization: Bearer eyJ0eXAiOiJKV1Qi......
 }
 ~~~
 
-> ※此 URL 是不带“/admin”的标准设置（v7.2.1 及以上版本新安装的站点）时的写法。`.env` 的 `ADMIN_ROUTE_PREFIX` 有值时（用以前的版本安装的站点为“admin”），请在站点的 URL 后面加上该值（例：`http(s)://(Exment的URL)/admin/oauth/token`）。详情请参阅[更改、删除 URL 中包含的“admin”](/zh/additional_prefix)。
+> ※API 的 URL 是用 v8.0 的设置画面新安装的站点的形式（`http(s)://(Exment的URL)/oauth/token`）。v7.2.1 之前安装的站点，与画面一样加上 `/admin`（例：`http(s)://(Exment的URL)/admin/oauth/token`）。用 v7.2.1〜v7.3 安装的站点，按原样使用。升级不会改变 URL。详情请参阅[更改、删除 URL 中包含的“admin”](/zh/additional_prefix)。
 
 ## 令牌刷新
 访问令牌过了一定时间后会过期，无法再使用。  

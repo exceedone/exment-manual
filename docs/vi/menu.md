@@ -90,7 +90,7 @@ http(s)://(URL của Exment)/auth/menu
 Danh sách các menu hiện đang được đăng ký trong hệ thống sẽ được hiển thị.
 ![Màn hình menu](../img/menu/menu_grid1.png)
 
-> ※ URL là theo thiết lập chuẩn không có "/admin" (site cài mới từ v7.2.1 trở đi). Nếu `ADMIN_ROUTE_PREFIX` trong `.env` có giá trị (site cài từ phiên bản trước là "admin"), hãy thêm giá trị đó sau URL của site (ví dụ: `http(s)://(URL của Exment)/admin/auth/menu`). Chi tiết vui lòng xem [Thay đổi hoặc xóa "admin" trong URL](/vi/additional_prefix).
+> ※ URL được viết không có tiền tố. Site cài mới bằng màn hình thiết lập của v8.0 thì thêm `/app` (ví dụ: `http(s)://(URL của Exment)/app/auth/menu`). Site cài trước v7.2.1 thì thêm `/admin` (ví dụ: `http(s)://(URL của Exment)/admin/auth/menu`). Site cài bằng v7.2.1 đến v7.3 thì dùng nguyên như vậy. Cập nhật không làm thay đổi URL. Chi tiết vui lòng xem [Thay đổi hoặc xóa "admin" trong URL](/vi/additional_prefix).
 
 ### Thêm mới menu
 Trên màn hình danh sách "Menu", nhập các mục cần thiết vào khung "Mới" ở bên phải trang.  

@@ -29,7 +29,7 @@ composer require -W onelogin/php-saml:^4.6 robrichards/xmlseclibs:^4.0.2 laravel
 ※Die callback URL lautet wie folgt.  
 http(s)://(URL von Exment)/saml/login/(SAML-Name, den Sie später hinzufügen)/acs  
 
-> ※Die URL gilt für die Standardeinstellung ohne „/admin“ (eine Website, die mit v7.2.1 oder neuer neu installiert wurde). Wenn `ADMIN_ROUTE_PREFIX` in der `.env` einen Wert hat (bei einer Website, die mit einer früheren Version installiert wurde, ist es „admin“), fügen Sie diesen Wert hinter der URL der Website ein (Beispiel: `http(s)://(URL von Exment)/admin/saml/login/(SAML-Name, den Sie später hinzufügen)/acs`). Einzelheiten finden Sie unter [Das „admin“ in der URL ändern oder entfernen](/de/additional_prefix).
+> ※ Die URLs stehen hier ohne Präfix. Bei einer Website, die über den Einrichtungsbildschirm von v8.0 neu installiert wurde, fügen Sie `/app` hinzu (Beispiel: `http(s)://(URL von Exment)/app/saml/login/(SAML-Name, den Sie später hinzufügen)/acs`). Bei einer Website, die vor v7.2.1 installiert wurde, fügen Sie `/admin` hinzu (Beispiel: `http(s)://(URL von Exment)/admin/saml/login/(SAML-Name, den Sie später hinzufügen)/acs`). Bei einer mit v7.2.1 bis v7.3 installierten Website gelten sie unverändert. Ein Update ändert die URLs nicht. Einzelheiten finden Sie unter [Das „admin“ in der URL ändern oder entfernen](/de/additional_prefix).
 
 3. Nehmen Sie die [Einstellungen im Bildschirm](/de/login_saml?id=Einstellungen-im-Bildschirm) vor.
 

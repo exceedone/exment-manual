@@ -1,7 +1,8 @@
 # 更改或删除 URL 中包含的“admin”
 加在 Exment 页面 URL 开头的值（“/admin”等），由 `.env` 的 `ADMIN_ROUTE_PREFIX` 决定。
 
-- **v7.2.1 以后新安装的站点**：默认什么也不加。例： http://localhost
+- **用 v8.0 的设置画面新安装的站点**：画面在“app”。例： http://localhost/app 。API 在 `/api`（请参阅下面关于设置画面的 3 个前缀的说明）。
+- **用 v7.2.1〜v7.3 新安装的站点**：默认什么也不加。例： http://localhost
 - **用以前的版本安装的站点**：带有“admin”（`ADMIN_ROUTE_PREFIX=admin`，或者没有设置、保持以前的默认值）。例： http://localhost/admin 。更新后也不会改变。
 
 本手册中的 URL，按什么也不加的默认设置来写。在带有“admin”等值的站点中，请在站点的 URL 后面加上这个值来读（例：`(Exment的URL)/auth/login` → `(Exment的URL)/admin/auth/login`）。

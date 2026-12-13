@@ -127,7 +127,7 @@ Von Exment in andere Dienste wird nichts geschrieben.
 9. Klicken Sie oben rechts im Bearbeitungsbildschirm auf [Anmeldetest] und prüfen Sie, ob die Anmeldung funktioniert.
 10. Wenn Sie auf [Aktivieren] klicken, lässt sich die Anmeldung im Anmeldebildschirm verwenden.
 
-> ※Die URL gilt für die Standardeinstellung ohne „/admin“ (Websites, die ab v7.2.1 neu installiert wurden). Wenn `ADMIN_ROUTE_PREFIX` in `.env` einen Wert hat (bei Websites aus früheren Versionen ist es „admin“), hängen Sie diesen Wert an die URL der Website an (Beispiel: `http(s)://(ExmentのURL)/admin/login_setting`). Einzelheiten stehen unter [„admin“ in der URL ändern oder entfernen](/de/additional_prefix).
+> ※ Die URLs stehen hier ohne Präfix. Bei einer Website, die über den Einrichtungsbildschirm von v8.0 neu installiert wurde, fügen Sie `/app` hinzu (Beispiel: `http(s)://(ExmentのURL)/app/login_setting`). Bei einer Website, die vor v7.2.1 installiert wurde, fügen Sie `/admin` hinzu (Beispiel: `http(s)://(ExmentのURL)/admin/login_setting`). Bei einer mit v7.2.1 bis v7.3 installierten Website gelten sie unverändert. Ein Update ändert die URLs nicht. Einzelheiten finden Sie unter [„admin“ in der URL ändern oder entfernen](/de/additional_prefix).
 
 - Bis v7.0 nehmen Sie die „Anmeldeeinstellungen“ ins Menü auf.  
 Öffnen Sie die Seite „Administratoreinstellungen“ > „Menü“ und wählen Sie den Menütyp „Systemmenü“. Unter Ziel erscheint „Anmeldeeinstellungen“. Wählen Sie es und speichern Sie.  

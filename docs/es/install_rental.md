@@ -135,7 +135,7 @@ ln -s $HOME/(nombre del dominio)/laravel/exment/public $HOME/(nombre del dominio
 
 Con esto ya está todo listo para abrir Exment.  
 Termine la configuración siguiendo los [Pasos de la instalación](/es/quickstart).  
-※ Desde la v7.2.1, Exment se abre en esta URL. En los sitios que tienen «admin» en `ADMIN_ROUTE_PREFIX` de `.env` (sitios instalados con una versión anterior), añada «/admin» al final de la URL.  
+※ La configuración inicial empieza en esta URL. Después de instalar con la pantalla de configuración de la v8.0, las pantallas están en esta URL con «/app» al final (o el valor que eligió en la configuración). En un sitio instalado antes de la v7.2.1 (`ADMIN_ROUTE_PREFIX` de `.env` es «admin»), añada «/admin».  
 
 
 #### PHP que usan los comandos y cron
@@ -294,7 +294,7 @@ ln -s $HOME/laravel/exment/public $HOME/www/exment
 
 Con esto ya está todo listo para abrir Exment.  
 Termine la configuración siguiendo los [Pasos de la instalación](/es/quickstart).  
-※ Desde la v7.2.1, Exment se abre en esta URL. En los sitios que tienen «admin» en `ADMIN_ROUTE_PREFIX` de `.env` (sitios instalados con una versión anterior), añada «/admin» al final de la URL.  
+※ La configuración inicial empieza en esta URL. Después de instalar con la pantalla de configuración de la v8.0, las pantallas están en esta URL con «/app» al final (o el valor que eligió en la configuración). En un sitio instalado antes de la v7.2.1 (`ADMIN_ROUTE_PREFIX` de `.env` es «admin»), añada «/admin».  
 
 
 

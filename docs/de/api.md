@@ -19,7 +19,7 @@ Die Authentifizierung hängt deshalb von laravel/passport ab. Dieses Handbuch st
 ## Systemeinstellungen ändern
 Um die API in Exment zu verwenden, stellen Sie im Menü „Administratoreinstellungen > Systemeinstellungen“ den Punkt „API verwenden“ auf YES.
 
-> ※Die URL gilt für die Standardeinstellung ohne „/admin“ (Websites, die ab v7.2.1 neu installiert wurden). Wenn `ADMIN_ROUTE_PREFIX` in der `.env` einen Wert hat (bei Websites aus älteren Versionen ist es „admin“), hängen Sie diesen Wert an die URL der Website an (Beispiel: `http(s)://(URL von Exment)/admin/oauth/token`). Einzelheiten stehen unter [„admin“ in der URL ändern oder entfernen](/de/additional_prefix).
+> ※ Die API-URLs sind die einer Website, die über den Einrichtungsbildschirm von v8.0 neu installiert wurde (`http(s)://(URL von Exment)/oauth/token`). Bei einer Website, die vor v7.2.1 installiert wurde, fügen Sie wie bei den Bildschirmen `/admin` hinzu (Beispiel: `http(s)://(URL von Exment)/admin/oauth/token`). Bei einer mit v7.2.1 bis v7.3 installierten Website gelten sie unverändert. Ein Update ändert die URLs nicht. Einzelheiten finden Sie unter [„admin“ in der URL ändern oder entfernen](/de/additional_prefix).
 
 ## API-Authentifizierung
 Es gibt drei Authentifizierungsarten. Wählen Sie die Art, die zu Ihrer Nutzung passt.
@@ -411,7 +411,7 @@ Ergebnis:
 }
 ~~~
 
-> ※Die URL gilt für die Standardeinstellung ohne „/admin“ (Websites, die ab v7.2.1 neu installiert wurden). Wenn `ADMIN_ROUTE_PREFIX` in der `.env` einen Wert hat (bei Websites aus älteren Versionen ist es „admin“), hängen Sie diesen Wert an die URL der Website an (Beispiel: `http(s)://(URL von Exment)/admin/oauth/token`). Einzelheiten stehen unter [„admin“ in der URL ändern oder entfernen](/de/additional_prefix).
+> ※ Die API-URLs sind die einer Website, die über den Einrichtungsbildschirm von v8.0 neu installiert wurde (`http(s)://(URL von Exment)/oauth/token`). Bei einer Website, die vor v7.2.1 installiert wurde, fügen Sie wie bei den Bildschirmen `/admin` hinzu (Beispiel: `http(s)://(URL von Exment)/admin/oauth/token`). Bei einer mit v7.2.1 bis v7.3 installierten Website gelten sie unverändert. Ein Update ändert die URLs nicht. Einzelheiten finden Sie unter [„admin“ in der URL ändern oder entfernen](/de/additional_prefix).
 
 ## Token erneuern
 Ein Zugriffstoken läuft nach einer bestimmten Zeit ab und funktioniert dann nicht mehr.  

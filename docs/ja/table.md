@@ -94,7 +94,7 @@ Exment では、データを「カスタムテーブル」（表）に格納し�
 - テーブル名は30文字以内で、先頭は英字にしてください。  
 - テーブル名は新規作成時にのみ設定できます。保存後は変更できません。  
 
-> ※URL は、「/admin」が付かない標準設定（v7.2.1 以降に新規インストールしたサイト）の場合です。`.env` の `ADMIN_ROUTE_PREFIX` に値が設定されている場合（以前のバージョンでインストールしたサイトでは「admin」）は、サイトの URL のあとにその値を付けてください（例：`http(s)://(ExmentのURL)/admin/oauth/token`）。詳しくは[URLに含む「admin」の変更・削除](/ja/additional_prefix)をご覧ください。
+> ※API の URL は、v8.0 のセットアップの画面で新しく入れたサイトの形です（`http(s)://(ExmentのURL)/oauth/token`）。v7.2.1 より前に入れたサイトは、画面と同じく `/admin` を足します（例：`http(s)://(ExmentのURL)/admin/oauth/token`）。v7.2.1〜v7.3 で入れたサイトは、このままです。アップデートしても URL は変わりません。詳しくは[URLに含む「admin」の変更・削除](/ja/additional_prefix)をご覧ください。
 
 ![カスタムテーブル画面](img/table/table_detail1.png)
 

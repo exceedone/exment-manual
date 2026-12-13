@@ -47,7 +47,7 @@ Therefore, authentication depends on laravel/passport. This manual introduces th
 ## Change system settings
 To use the API in Exment, change "API Available" to YES from the menu "Admin Setting > System Setting".
 
-> Note: the URLs are for the default without "/admin" (a site newly installed with v7.2.1 or later). If `ADMIN_ROUTE_PREFIX` in `.env` has a value (an older site has "admin"), add it after the URL of the site (e.g. `http(s)://(Exment URL)/admin/oauth/token`). For details, see [Change / delete "admin" included in URL](/additional_prefix).
+> Note: the API URLs are those of a site newly installed on the setup screen of v8.0 (`http(s)://(Exment URL)/oauth/token`). On a site installed before v7.2.1, add `/admin`, as for the screens (e.g. `http(s)://(Exment URL)/admin/oauth/token`). A site installed with v7.2.1 to v7.3 uses them as they are. An update does not change the URLs. See [Change / delete "admin" included in URL](/additional_prefix).
 
 ## Who may use the API (7.3.0)
 From Exment 7.3.0 you can choose who may use the API. In System settings → [Advanced] → "Users of the API", choose users, organizations (with the organizations below them) and role groups.
@@ -449,7 +449,7 @@ Result:
 }
 ~~~
 
-> Note: the URLs are for the default without "/admin" (a site newly installed with v7.2.1 or later). If `ADMIN_ROUTE_PREFIX` in `.env` has a value (an older site has "admin"), add it after the URL of the site (e.g. `http(s)://(Exment URL)/admin/oauth/token`). For details, see [Change / delete "admin" included in URL](/additional_prefix).
+> Note: the API URLs are those of a site newly installed on the setup screen of v8.0 (`http(s)://(Exment URL)/oauth/token`). On a site installed before v7.2.1, add `/admin`, as for the screens (e.g. `http(s)://(Exment URL)/admin/oauth/token`). A site installed with v7.2.1 to v7.3 uses them as they are. An update does not change the URLs. See [Change / delete "admin" included in URL](/additional_prefix).
 
 ## Example: read the "customer" table with curl
 This example goes all the way, with a user for batches, until it reads the data of the table named `customer`.

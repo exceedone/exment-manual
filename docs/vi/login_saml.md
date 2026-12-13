@@ -29,7 +29,7 @@ composer require -W onelogin/php-saml:^4.6 robrichards/xmlseclibs:^4.0.2 laravel
 ※ callback URL như sau.  
 http(s)://(URL của Exment)/saml/login/(tên SAML sẽ thêm sau)/acs  
 
-> ※ URL trên là với thiết lập tiêu chuẩn không có "/admin" (site cài mới từ v7.2.1 trở đi). Nếu `ADMIN_ROUTE_PREFIX` trong `.env` có giá trị (site đã cài bằng phiên bản trước thì là "admin"), hãy thêm giá trị đó vào sau URL của site (ví dụ: `http(s)://(URL của Exment)/admin/saml/login/(tên SAML sẽ thêm sau)/acs`). Chi tiết vui lòng xem [Thay đổi, xóa "admin" trong URL](/vi/additional_prefix).
+> ※ URL được viết không có tiền tố. Site cài mới bằng màn hình thiết lập của v8.0 thì thêm `/app` (ví dụ: `http(s)://(URL của Exment)/app/saml/login/(tên SAML sẽ thêm sau)/acs`). Site cài trước v7.2.1 thì thêm `/admin` (ví dụ: `http(s)://(URL của Exment)/admin/saml/login/(tên SAML sẽ thêm sau)/acs`). Site cài bằng v7.2.1 đến v7.3 thì dùng nguyên như vậy. Cập nhật không làm thay đổi URL. Chi tiết vui lòng xem [Thay đổi, xóa "admin" trong URL](/vi/additional_prefix).
 
 3. Thực hiện [Thiết lập trên màn hình](/vi/login_saml?id=thiết-lập-trên-màn-hình).
 

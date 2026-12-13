@@ -13,7 +13,7 @@ http(s)://(URL de Exment)/data/mail_template
 Así se muestra la pantalla de plantillas de notificación.  
 ![Pantalla de plantillas de notificación](../img/mail/mail_grid1.png)  
 
-> ※La URL corresponde a la configuración estándar, sin "/admin" (sitios instalados de nuevo con la v7.2.1 o posterior). Si `ADMIN_ROUTE_PREFIX` del archivo `.env` tiene un valor (en los sitios instalados con una versión anterior es "admin"), añada ese valor después de la URL del sitio (ejemplo: `http(s)://(URL de Exment)/admin/data/mail_template`). Para más detalles, vea [Cambiar o quitar el "admin" de la URL](/es/additional_prefix).
+> ※Las URL se escriben sin prefijo. En un sitio instalado de nuevo con la pantalla de configuración de la v8.0, añada `/app` (ejemplo: `http(s)://(URL de Exment)/app/data/mail_template`). En un sitio instalado antes de la v7.2.1, añada `/admin` (ejemplo: `http(s)://(URL de Exment)/admin/data/mail_template`). En un sitio instalado con la v7.2.1 a la v7.3, se usan tal cual. Una actualización no cambia las URL. Para más detalles, vea [Cambiar o quitar el "admin" de la URL](/es/additional_prefix).
 
 ### Añadir una plantilla nueva
 1. En la pantalla "Plantilla de correo", haga clic en el botón [Nuevo], arriba a la derecha de la página.

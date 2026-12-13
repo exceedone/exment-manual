@@ -13,7 +13,7 @@ http(s)://(URL of Exment)/data/mail_template
 The notification template screen is displayed.  
 ![Notification template screen](img/mail/mail_grid1.png)  
 
-> Note: the URL is for the default setting without "/admin" (a site newly installed with v7.2.1 or later). If `ADMIN_ROUTE_PREFIX` in `.env` has a value (a site installed with an older version has "admin"), add that value after the URL of the site (e.g. `http(s)://(URL of Exment)/admin/data/mail_template`). For details, see [Change / delete "admin" included in URL](/additional_prefix).
+> Note: the URLs are written without a prefix. On a site newly installed on the setup screen of v8.0, add `/app` (e.g. `http(s)://(URL of Exment)/app/data/mail_template`). On a site installed before v7.2.1, add `/admin` (e.g. `http(s)://(URL of Exment)/admin/data/mail_template`). A site installed with v7.2.1 to v7.3 uses them as they are. An update does not change the URLs. See [Change / delete "admin" included in URL](/additional_prefix).
 
 ### Add new template
 1. On the notification template screen, click the [New] button at the top right of the page.

@@ -27,7 +27,7 @@ Màn hình nhật ký thao tác do quản trị viên hệ thống mở. Có 2 c
 - Nhập URL sau.  
 http(s)://(URL của Exment)/auth/logs    
 
-> ※URL trên là của thiết lập chuẩn không có "/admin" (site mới cài từ v7.2.1). Nếu `ADMIN_ROUTE_PREFIX` trong `.env` có giá trị (site cài bằng phiên bản trước là "admin"), hãy thêm giá trị đó vào sau URL của site (ví dụ: `http(s)://(URL của Exment)/admin/auth/logs`). Chi tiết vui lòng xem [Đổi hoặc bỏ "admin" trong URL](/vi/additional_prefix).
+> ※ URL được viết không có tiền tố. Site cài mới bằng màn hình thiết lập của v8.0 thì thêm `/app` (ví dụ: `http(s)://(URL của Exment)/app/auth/logs`). Site cài trước v7.2.1 thì thêm `/admin` (ví dụ: `http(s)://(URL của Exment)/admin/auth/logs`). Site cài bằng v7.2.1 đến v7.3 thì dùng nguyên như vậy. Cập nhật không làm thay đổi URL. Chi tiết vui lòng xem [Đổi hoặc bỏ "admin" trong URL](/vi/additional_prefix).
 
 - Hoặc thêm "Nhật ký thao tác" vào menu rồi mở từ đó.  
 Với thiết lập mặc định, "Nhật ký thao tác" không hiển thị trong menu. Để thêm, hãy mở trang "Cài đặt quản trị" > "Menu" và chọn loại menu "Menu hệ thống". "Nhật ký thao tác" sẽ hiển thị ở mục đối tượng, hãy chọn rồi lưu.

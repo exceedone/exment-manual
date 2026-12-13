@@ -135,7 +135,7 @@ ln -s $HOME/(도메인 이름)/laravel/exment/public $HOME/(도메인 이름)/pu
 
 이제 Exment를 열 준비가 되었습니다.  
 [설치 절차](/ko/quickstart)대로 설정을 마치십시오.  
-※ v7.2.1 이후에는 이 URL로 Exment가 열립니다. `.env`의 `ADMIN_ROUTE_PREFIX`에 "admin"이 있는 사이트(이전 버전에서 설치한 사이트)는 URL 끝에 "/admin"을 붙이십시오.  
+※ 설정은 이 URL에서 시작합니다. v8.0의 설정 화면에서 설치한 뒤에는 화면의 URL 끝에 "/app"이 붙습니다(설정에서 바꾼 경우에는 그 값). v7.2.1 이전에 설치한 사이트(`.env`의 `ADMIN_ROUTE_PREFIX`가 "admin")는 "/admin"을 붙이십시오.  
 
 
 #### 명령과 cron에서 쓰는 PHP
@@ -294,7 +294,7 @@ ln -s $HOME/laravel/exment/public $HOME/www/exment
 
 이제 Exment를 열 준비가 되었습니다.  
 [설치 절차](/ko/quickstart)대로 설정을 마치십시오.  
-※ v7.2.1 이후에는 이 URL로 Exment가 열립니다. `.env`의 `ADMIN_ROUTE_PREFIX`에 "admin"이 있는 사이트(이전 버전에서 설치한 사이트)는 URL 끝에 "/admin"을 붙이십시오.  
+※ 설정은 이 URL에서 시작합니다. v8.0의 설정 화면에서 설치한 뒤에는 화면의 URL 끝에 "/app"이 붙습니다(설정에서 바꾼 경우에는 그 값). v7.2.1 이전에 설치한 사이트(`.env`의 `ADMIN_ROUTE_PREFIX`가 "admin")는 "/admin"을 붙이십시오.  
 
 
 

@@ -33,7 +33,7 @@ Decida el trabajo que quiere hacer
 | Paquete de ventas | Clientes, oportunidades, presupuestos, pedidos, entregas, facturas, cobros y actividades | Ventas, Documentos comerciales | [Ventas (CRM / SFA)](/es/feature_sales) |
 | Paquete de activos | Activos, préstamos, inventario y mantenimiento | Gestión de activos, Servicios generales | [Paquete de gestión de activos](/es/pack_asset) |
 | Paquete de contratos | Contratos y plazos de renovación | Servicios generales | [Paquete de gestión de contratos](/es/pack_contract) |
-| Paquete de servicios generales (Exment 7.4) | Reserva de salas y equipos, plan de inspecciones, plazos de trámites y renovaciones | Servicios generales | [Paquete de servicios generales](/es/pack_general) |
+| Paquete de servicios generales (Exment 8.0) | Reserva de salas y equipos, plan de inspecciones, plazos de trámites y renovaciones | Servicios generales | [Paquete de servicios generales](/es/pack_general) |
 | Paquete de RR. HH. | Directorio de empleados, trámites de altas y bajas, tareas | RR. HH. | [Paquete de RR. HH.](/es/pack_hr) |
 | Paquete de solicitudes | Solicitudes de aprobación, gastos, viajes de trabajo, pagos y vacaciones | Solicitudes y aprobaciones | [Paquete de solicitudes y aprobaciones](/es/pack_request) |
 

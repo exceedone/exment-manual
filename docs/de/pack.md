@@ -8,7 +8,7 @@ Diese Seite richtet sich an Systemadministratoren, die Pakete hinzufügen, aktua
 | [Vertrieb (CRM / SFA)](/de/feature_sales) | Kunden, Ansprechpartner, Verkaufschancen, Angebote, Aufträge, Lieferungen, Rechnungen, Zahlungseingänge, Aktivitäten, Vertriebs-Dashboard | [Vertrieb (ExmentCRM)](/de/plugin_crm), [Dokumente (ExmentSales)](/de/plugin_sales) |
 | [Anlagen](/de/pack_asset) | Anlagen, Ausleihen, Inventur, Anträge, Wartung | [Anlagenverwaltung](/de/plugin_assets), [Verwaltung](/de/plugin_ga) |
 | [Verträge](/de/pack_contract) | Verträge, Änderungen und Zusatzvereinbarungen, Fristen für Ende und Kündigung | [Verwaltung](/de/plugin_ga) |
-| [Verwaltung](/de/pack_general) (Exment 7.4) | Buchung von Räumen und Geräten, Prüftermine, Fristen für Meldungen und Verlängerungen | [Verwaltung](/de/plugin_ga) |
+| [Verwaltung](/de/pack_general) (Exment 8.0) | Buchung von Räumen und Geräten, Prüftermine, Fristen für Meldungen und Verlängerungen | [Verwaltung](/de/plugin_ga) |
 | [Personal](/de/pack_hr) | Mitarbeiterliste, Ein- und Austrittsverfahren, Aufgaben | [Personal](/de/plugin_hr) |
 | [Anträge und Genehmigungen](/de/pack_request) | Genehmigungsanträge (Ringi), Spesenabrechnungen, Dienstreisen, Zahlungen, Urlaub | [Anträge und Genehmigungen](/de/plugin_requests) |
 
