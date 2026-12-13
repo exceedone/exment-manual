@@ -39,7 +39,7 @@ php artisan exment:publish
 
 ### サーバー設定時の初期ファイル・フォルダー設定
 主にLinux環境で、Exmentの実行に必要なファイル・フォルダーの所有者とパーミッションを設定します。  
-詳細は[こちら](/ja/server#初期フォルダ自動生成)をご確認ください。  
+詳細は[こちら](/ja/server?id=初期フォルダ自動生成)をご確認ください。  
 
 ```
 php artisan exment:setup-dir {--user=} {--group=} {--easy=0} {--easy_clear=0}
@@ -70,7 +70,7 @@ php artisan exment:check-template-views {--fix} {--table=テーブル名}
 
 ### データエクスポート
 データのエクスポートをコマンドから実行します。  
-詳細は[こちら](/ja/data_cmd_import_export#データエクスポート)をご確認ください。
+詳細は[こちら](/ja/data_cmd_import_export?id=データエクスポート)をご確認ください。
 
 ```
 php artisan exment:export (テーブル名)
@@ -87,7 +87,7 @@ php artisan exment:chunkexport (テーブル名)
 
 ### データインポート
 データのインポートをコマンドから実行します。  
-詳細は[こちら](/ja/data_cmd_import_export#データインポート)をご確認ください。
+詳細は[こちら](/ja/data_cmd_import_export?id=データインポート)をご確認ください。
 
 ```
 php artisan exment:import {フォルダ名}
@@ -262,7 +262,7 @@ php artisan exment:version
 
 ### パスワードリセット
 Exmentのログインパスワードのリセットを、コマンドから実行します。  
-詳細は[こちら](/ja/login_setting#パスワードリセットコマンド)をご確認ください。
+詳細は[こちら](/ja/login_setting?id=パスワードリセットコマンド)をご確認ください。
 
 ```
 php artisan exment:resetpassword --email=(対象ユーザーのメールアドレス) --password=(変更後パスワード)
@@ -278,7 +278,7 @@ php artisan passport:clientlist
 
 ### ワークフローのデータのリセット 
 進行中のワークフローのデータをリセットします。何らかの理由で、ワークフローを進められなくなった場合に実行してください。  
-詳細は[こちら](/ja/workflow_execution#ワークフローのデータのリセット)をご確認ください。
+詳細は[こちら](/ja/workflow_execution?id=ワークフローのデータのリセット)をご確認ください。
 
 ```
 php artisan exment:workflow-clear (テーブル名) (ID)
@@ -309,7 +309,7 @@ php artisan exment:inittest
 
 ### メール送信テスト
 Exmentのメール設定に従って、メール送信テストを行います。  
-詳細は[こちら](/ja/mailsend_setting#コマンドから実行)をご確認ください。
+詳細は[こちら](/ja/mailsend_setting?id=コマンドから実行)をご確認ください。
 
 ```
 php artisan exment:notifytest --to=(メール送信先)

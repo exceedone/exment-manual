@@ -82,7 +82,7 @@ Without the data, no country appears in the list and nothing is stopped. Take th
 | Let through the addresses whose country is not known | Whether an IP not in the allocation tables passes. On at first |
 | Addresses that always pass | The IPs that always pass, whatever their country. One a line (or separated by commas). An IP address or a range (`192.0.2.0/24`, `2001:db8::/32` and so on). At first it holds the inside networks (see below) |
 | Where to stop | "The pages, the login and the API" (at first), "The pages and the login", "The login only", "The API only" |
-| Applied in | "Exment (Laravel)" (at first) or "Also Apache's .htaccess" ([Also write Apache's .htaccess](/country_filter?id=also-write-apaches-htaccess)) |
+| Applied in | "Exment (Laravel)" (at first) or "Also Apache's .htaccess" ([Also write Apache's .htaccess](/country_filter?id=also-write-apache-s-htaccess)) |
 
 - At first, "Addresses that always pass" holds these ranges. If the site is not behind a proxy or a load balancer, you may delete them.
   - `10.0.0.0/8`, `172.16.0.0/12`, `192.168.0.0/16`, `127.0.0.0/8`, `::1`, `fc00::/7`

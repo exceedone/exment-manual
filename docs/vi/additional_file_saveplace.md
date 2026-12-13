@@ -219,7 +219,7 @@ SFTP_ROOT_PLUGIN=/var/foo/exment/sftp/plugin
 
 
 #### Amazon S3
-- Trước tiên, hãy [tạo bucket AWS S3 và tạo IAM](#tạo-iam-cho-s3).  
+- Trước tiên, hãy [tạo bucket AWS S3 và tạo IAM](?id=tạo-iam-cho-s3).  
 ※Khi dùng cho nhiều loại tệp, hãy tạo bucket riêng cho từng loại tệp
 
 - Chạy lệnh sau.
@@ -398,7 +398,7 @@ Vì vậy, chỉ những dịch vụ có sẵn hệ thống tệp của Laravel 
 
 ### Cách phát triển
 Ở đây, lấy ví dụ cách đặt nơi tải tệp lên là Dropbox (cách viết cho Exment v7.x và Flysystem 3).  
-※Về thiết lập phía Dropbox, vui lòng xem [Tham khảo: app Dropbox và refresh token](#tham-khảo-app-dropbox-và-refresh-token).  
+※Về thiết lập phía Dropbox, vui lòng xem [Tham khảo: app Dropbox và refresh token](?id=tham-khảo-app-dropbox-và-refresh-token).  
 
 #### Lấy các package cần thiết
 Thêm package cần để quản lý Dropbox bằng Laravel.

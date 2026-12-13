@@ -205,7 +205,7 @@ class Plugin extends PluginDocumentBase
 
 ~~~
 
-- namespaceは、**App\Plugins\\(プラグイン名のパスカルケース)** としてください。[詳細はこちら](/ja/plugin_quickstart#プラグイン名のnamespace)
+- namespaceは、**App\Plugins\\(プラグイン名のパスカルケース)** としてください。[詳細はこちら](/ja/plugin_quickstart?id=プラグイン名のnamespace)
 
 - 独自の処理は、次の2つの関数に記述します。これらの関数には引数としてスプレッドシートが渡されるため、スプレッドシートにアクセスしてセルに値を設定できます。  
 ※スプレッドシートの詳しい利用方法については、[PhpSpreadsheetのドキュメント](https://phpspreadsheet.readthedocs.io/en/latest/)をご参照ください。

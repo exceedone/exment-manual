@@ -191,7 +191,7 @@ tar -a -c -f ..\HelloExment.zip config.json Plugin.php resources
 `plugin_name` と `uuid` が同じ場合は、新しいプラグインではなく**上書き**になります。有効・無効の設定と、プラグイン独自の設定は引き継がれます。config.json に記述した項目（対象テーブルなど）は、config.json の値で更新されます。  
 `plugin_name` が同じで `uuid` が異なる場合は、エラーになります。
 
-ローカル環境で少しずつ修正する場合は、アップロード後のフォルダー（`storage/app/plugins/HelloExment/`）を直接編集しても動作します。詳しくは[作っているプラグインの置き場所](/ja/develop_environment#作っているプラグインの置き場所)をご覧ください。
+ローカル環境で少しずつ修正する場合は、アップロード後のフォルダー（`storage/app/plugins/HelloExment/`）を直接編集しても動作します。詳しくは[作っているプラグインの置き場所](/ja/develop_environment?id=作っているプラグインの置き場所)をご覧ください。
 
 ## 次のページ
 - [AI のコーディングツールで開発する](/ja/develop_ai)

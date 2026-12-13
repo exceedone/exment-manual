@@ -8,8 +8,8 @@ Có hai cách tìm. Cả hai đều dùng cùng một cài đặt.
 
 |Cách tìm|Khi dùng|
 |---|---|
-|[Tìm bằng Meilisearch](#tìm-bằng-meilisearch)|Khi dùng [công cụ tìm kiếm toàn văn (Meilisearch)](/vi/additional_meilisearch). Nhanh, và hiện cả đoạn văn trước và sau chỗ khớp.|
-|[Tìm bằng cơ sở dữ liệu](#tìm-bằng-cơ-sở-dữ-liệu)|Khi không dùng Meilisearch. Chữ được lưu trong cơ sở dữ liệu của Exment và tìm bằng tìm kiếm thông thường.|
+|[Tìm bằng Meilisearch](?id=tìm-bằng-meilisearch)|Khi dùng [công cụ tìm kiếm toàn văn (Meilisearch)](/vi/additional_meilisearch). Nhanh, và hiện cả đoạn văn trước và sau chỗ khớp.|
+|[Tìm bằng cơ sở dữ liệu](?id=tìm-bằng-cơ-sở-dữ-liệu)|Khi không dùng Meilisearch. Chữ được lưu trong cơ sở dữ liệu của Exment và tìm bằng tìm kiếm thông thường.|
 
 
 ## Cài đặt
@@ -19,9 +19,9 @@ Có hai cách tìm. Cả hai đều dùng cùng một cài đặt.
 ![Tìm cả nội dung tệp đính kèm](../ja/img/meilisearch/meili_file_text1.png)
 
 - Khi chuyển đổi, nếu đang dùng Meilisearch thì chỉ mục của tất cả các bảng sẽ được tạo lại.
-- Khi máy chủ không có công cụ đọc PDF, sẽ có lưu ý hiện dưới cài đặt ([Tệp đọc được](#tệp-đọc-được)).
-- Khi tìm bằng cơ sở dữ liệu và cơ sở dữ liệu không phải MySQL, dưới cài đặt sẽ hiện hướng dẫn "tìm bằng LIKE nên khi có nhiều chữ sẽ chậm" ([Tìm bằng cơ sở dữ liệu](#tìm-bằng-cơ-sở-dữ-liệu)).
-- Khi tìm bằng cơ sở dữ liệu, các tệp đã đính kèm từ trước khi bật được đọc bằng [Đọc các tệp có từ trước] ở phía dưới màn hình ([Đọc các tệp có từ trước](#đọc-các-tệp-có-từ-trước)).
+- Khi máy chủ không có công cụ đọc PDF, sẽ có lưu ý hiện dưới cài đặt ([Tệp đọc được](?id=tệp-đọc-được)).
+- Khi tìm bằng cơ sở dữ liệu và cơ sở dữ liệu không phải MySQL, dưới cài đặt sẽ hiện hướng dẫn "tìm bằng LIKE nên khi có nhiều chữ sẽ chậm" ([Tìm bằng cơ sở dữ liệu](?id=tìm-bằng-cơ-sở-dữ-liệu)).
+- Khi tìm bằng cơ sở dữ liệu, các tệp đã đính kèm từ trước khi bật được đọc bằng [Đọc các tệp có từ trước] ở phía dưới màn hình ([Đọc các tệp có từ trước](?id=đọc-các-tệp-có-từ-trước)).
 
 ### Cần có hàng đợi
 Việc đọc chữ của tệp được thực hiện trong hàng đợi, tách khỏi xử lý màn hình. Từ khi đính kèm tệp đến khi tìm thấy bằng tìm kiếm sẽ mất một chút thời gian.
@@ -79,7 +79,7 @@ Khi không dùng Meilisearch ("Bật tìm kiếm toàn cục bằng Meilisearch"
 |MySQL|Tìm bằng chỉ mục toàn văn (ngram). Tìm được cả văn bản không có khoảng trắng giữa các từ như tiếng Nhật.|
 |MariaDB, SQL Server v.v.|Tìm bằng LIKE (trùng một phần chữ). Khi tệp có nhiều chữ, tìm kiếm sẽ chậm. Màn hình cài đặt sẽ hiện hướng dẫn.|
 
-- Tệp được đính kèm hoặc thay thế sau khi bật sẽ được đọc tự động. Tệp đã đính kèm từ trước khi bật được đọc bằng "[Đọc các tệp có từ trước](#đọc-các-tệp-có-từ-trước)" dưới đây.
+- Tệp được đính kèm hoặc thay thế sau khi bật sẽ được đọc tự động. Tệp đã đính kèm từ trước khi bật được đọc bằng "[Đọc các tệp có từ trước](?id=đọc-các-tệp-có-từ-trước)" dưới đây.
 - Khi xóa tệp hoặc dữ liệu, chữ đã lưu cũng bị xóa.
 
 ### Đọc các tệp có từ trước

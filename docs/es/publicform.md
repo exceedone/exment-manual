@@ -65,7 +65,7 @@ Al elegirlo, se muestran los elementos de la clave del sitio y la clave secreta.
 - En la [Configuración del formulario personalizado](/es/form), configure los elementos, los títulos, etc. que se muestran en el formulario. Los pasos son, en lo básico, los mismos que en la configuración normal de un formulario.  
 ※Esta configuración la puede hacer también alguien que no sea el usuario de la configuración del formulario público, como un administrador.
 
-<h3 id="role_user"><a href="#/es/publicform#role_user" data-id="role_user" class="anchor"><span>4. Configurar el usuario y el grupo de roles que hacen la configuración del formulario público</span></a></h3>
+<h3 id="role_user"><a href="#/es/publicform?id=role_user" data-id="role_user" class="anchor"><span>4. Configurar el usuario y el grupo de roles que hacen la configuración del formulario público</span></a></h3>
 Registre el usuario y el grupo de roles que hacen la configuración del formulario público.  
 Los datos enviados desde el formulario público se tratan como registrados y actualizados por este usuario.
 

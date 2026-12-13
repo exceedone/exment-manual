@@ -134,7 +134,7 @@ id,suuid,parent_id,parent_type,created_at,updated_at,deleted_at,created_user,upd
 
 - ##### 关键字搜索对象
 搜索索引为 YES 时显示。  
-请参照下面的“[关键字搜索对象](/zh/column?id=フリーワード検索対象詳細)”。  
+请参照下面的“[关键字搜索对象](/zh/column#フリーワード検索対象詳細)”。  
 
 - ##### 唯一
 设为 YES 后，登记数据时不能登记与其他数据相同的值。想用多个列的组合防止重复时，请参照[自定义表设置](/zh/table)的复合唯一键设置。  
@@ -210,7 +210,7 @@ id,suuid,parent_id,parent_type,created_at,updated_at,deleted_at,created_user,upd
 
 <video muted playsinline controls preload="metadata" width="1150" height="200" aria-label="自定义列页面" style="max-width:100%;height:auto"><source src="/media/column/free_input_en.mp4" type="video/mp4"><track kind="captions" srclang="en" label="English" src="/docs/media/column/free_input_en.vtt" default></video>
 
->把[以单选按钮/复选框形式显示](/zh/column?id=radio_buttom)设为 YES 时，不能进行这个设置。
+>把[以单选按钮/复选框形式显示](/zh/column#radio_buttom)设为 YES 时，不能进行这个设置。
 
 - ##### 初始值类型（日期、时间、日期和时间、用户）
 可以决定新登记数据时的初始值的种类。  

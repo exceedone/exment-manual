@@ -34,7 +34,7 @@ Mở "Tự động hóa" sẽ thấy danh sách tự động hóa.
 |Lịch sử chạy|Mở lịch sử chạy của tự động hóa này.|
 |Xóa|Xóa tự động hóa và lịch sử chạy của nó.|
 
-Ở "Nơi nhận webhook" phía dưới màn hình, đăng ký các nơi được phép gửi webhook tới ([Nơi nhận webhook](#nơi-nhận-webhook)).
+Ở "Nơi nhận webhook" phía dưới màn hình, đăng ký các nơi được phép gửi webhook tới ([Nơi nhận webhook](?id=nơi-nhận-webhook)).
 
 
 ## Tạo tự động hóa
@@ -45,7 +45,7 @@ Bấm [Tạo mới] trong danh sách.
 Ở "Tạo bằng cách chọn" phía trên bên trái màn hình, chọn điều kiện kích hoạt và hành động từ danh sách. Khi chọn, "Nội dung (JSON)" bên dưới được tạo ra. Khi bấm [Lưu], "Dạng câu" bên phải sẽ cho biết tự động hóa làm gì.
 
 1. Nhập "Tên" (tối đa 200 ký tự).
-2. Chọn "Điều kiện kích hoạt" ([Điều kiện kích hoạt](#điều-kiện-kích-hoạt)).
+2. Chọn "Điều kiện kích hoạt" ([Điều kiện kích hoạt](?id=điều-kiện-kích-hoạt)).
 3. Thêm hành động bằng [+ Cập nhật giá trị], [+ Tạo dữ liệu], [+ Gửi webhook], [+ Gửi thông báo]. Các hành động chạy lần lượt từ trên xuống (tối đa 20).
 4. Bấm [Lưu]. Sau khi lưu vẫn là "Không dùng".
 

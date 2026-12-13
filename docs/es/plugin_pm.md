@@ -2,7 +2,7 @@
 
 "Gestión de proyectos" es un **plugin oficial** de Exment, creado, probado y mantenido por Exceed One.  
 Permite gestionar proyectos y tickets (incidencias) sobre las tablas de Exment. Es gratuito.  
-Esta página es para los administradores del sistema que instalan y configuran Gestión de proyectos, y para las personas que llevan los proyectos. Si es la primera vez, lea en este orden: [Instalación](#instalación) → [Primeros ajustes](#primeros-ajustes) → [Cómo se usa](#cómo-se-usa).
+Esta página es para los administradores del sistema que instalan y configuran Gestión de proyectos, y para las personas que llevan los proyectos. Si es la primera vez, lea en este orden: [Instalación](?id=instalación) → [Primeros ajustes](#primeros-ajustes) → [Cómo se usa](?id=cómo-se-usa).
 
 - Código fuente y explicación: [exceedone/exment-plugins (project-management)](https://github.com/exceedone/exment-plugins/tree/main/project-management)
 - Licencia: GPL-3.0 (la misma que Exment)
@@ -363,7 +363,7 @@ Ya existen tablas con el mismo nombre. Escriba un "Prefijo del nombre de tabla" 
 En 1.4.0, la dirección cambió de `/plugins/pm_portal` a `/plugins/exment_pm` (en un sitio cuya URL lleva "/admin", de `/admin/plugins/pm_portal` a `/admin/plugins/exment_pm`). Los enlaces y los marcadores a la dirección antigua dan "404 not found". El menú, la campana y los correos que se envían a partir de ahora ya usan la dirección nueva. Los enlaces escritos en el cuerpo de las incidencias, en los comentarios y en la Wiki se pueden reescribir con `tools/rewrite-old-links.php` del [README](https://github.com/exceedone/exment-plugins/blob/main/project-management/README.md).
 
 ### El nombre del plugin es distinto (PmPortal, ExmentPluginPM)
-Es el mismo plugin. El nombre cambió así: PmPortal (hasta 1.2.0) → ExmentPluginPM (1.3.0) → ExmentPM (desde 1.4.0). Para pasar a 1.4.0 un Exment que lo tiene instalado con el nombre antiguo, vea [Al pasar a 1.4.0](/es/plugin_pm?id=al-pasar-a-140-si-tiene-instalado-pmportal-o-exmentpluginpm).
+Es el mismo plugin. El nombre cambió así: PmPortal (hasta 1.2.0) → ExmentPluginPM (1.3.0) → ExmentPM (desde 1.4.0). Para pasar a 1.4.0 un Exment que lo tiene instalado con el nombre antiguo, vea [Al pasar a 1.4.0](/es/plugin_pm?id=al-pasar-a-1-4-0-si-tiene-instalado-pmportal-o-exmentpluginpm).
 
 ## Temas relacionados
 - [Plugin](/es/plugin)

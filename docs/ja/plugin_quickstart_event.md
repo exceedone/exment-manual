@@ -65,7 +65,7 @@ class Plugin extends PluginEventBase
     }
 }
 ~~~
-- namespaceは、**App\Plugins\\(プラグイン名のパスカルケース)**としてください。[詳細はこちら](/ja/plugin_quickstart#プラグイン名のnamespace)
+- namespaceは、**App\Plugins\\(プラグイン名のパスカルケース)**としてください。[詳細はこちら](/ja/plugin_quickstart?id=プラグイン名のnamespace)
 
 - プラグイン管理画面で登録したトリガーの条件に合致した場合に、プラグインが呼び出され、Plugin.php内のexecute関数が実行されます。  
 

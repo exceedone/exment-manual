@@ -112,7 +112,9 @@ Review AI code the same way you review code written by a person.
 - Real data such as names and mail addresses of customers or staff. Use made-up data for tests.
 - In the settings of your AI tool, decide which files it may send and which commands it may run.
 
-## How it is really done: the official Exment plugins are built with Claude too {#real-case}
+<a id="real-case"></a>
+
+## How it is really done: the official Exment plugins are built with Claude too
 The official Exment plugins are built by the president of Exceed One with **Claude Code**. The code is in the public repository [exceedone/exment-plugins](https://github.com/exceedone/exment-plugins), so anyone can see the code and how the work goes.
 
 In numbers (counted on GitHub on 2026-11-29):
@@ -135,7 +137,9 @@ The AI writes the code, but the rules are the same as for code written by a pers
   - `No internal references`: no internal ticket numbers or personal names in the public repository
 - **Releases are signed.** When a version tag is pushed, CI builds the zip and puts it on GitHub Releases. For the official plugins bundled with Exment, the release record (with the sha256 of the zip) is signed with Ed25519. Exment shows and installs only releases signed with a key it trusts. **People manage the signing key; the AI never sees it.**
 
-### The nine steps {#ai-workflow}
+<a id="ai-workflow"></a>
+
+### The nine steps
 This is the flow used for the official plugins. You can do the same with any plugin.
 
 <svg class="flow" viewBox="0 0 760 350" role="img" aria-label="The nine steps of building with AI">
@@ -180,7 +184,9 @@ This is the flow used for the official plugins. You can do the same with any plu
 8. **Release**: raise the version and push a tag. CI builds the zip (and signs the official plugins). **A person decides when to release.**
 9. **Install**: take a [backup](/backup), then [upload the zip on the plugin screen](/plugin#how-to-install).
 
-### People put their effort into review {#focus-on-review}
+<a id="focus-on-review"></a>
+
+### People put their effort into review
 **The AI writes; people check.** The spec, the code and the test results are each **reviewed by several people**. People put their effort into these reviews to raise the quality.
 
 - **Writing has become fast.** The AI writes code and tests in a short time. What takes time is checking that they are right, and that is also what decides the quality.
@@ -193,7 +199,9 @@ This is the flow used for the official plugins. You can do the same with any plu
 | Code review | when the PR is open | Is the diff small? Permissions, escaping, how secrets are kept, no unrelated changes |
 | Test result review | after ⑤ CI and ⑥ the screens | The CI log and the results on the screens. No failed tests, nothing left untried |
 
-### Several AI sessions with roles {#ai-roles}
+<a id="ai-roles"></a>
+
+### Several AI sessions with roles
 For larger work, open a few AI sessions and give each a role. A person gives the OK at the important points.
 
 <svg class="flow" viewBox="0 0 760 344" role="img" aria-label="AI sessions with roles">
@@ -223,7 +231,9 @@ For larger work, open a few AI sessions and give each a role. A person gives the
 - **Tester**: only tries the screens in a browser, on a test Exment. A second pair of eyes that did not write the code misses less.
 - Run only a few sessions at the same time, as your computer's memory allows. When they share one local environment, apply only the diffs; do not copy whole files over the others' work.
 
-### What people still do {#human-role}
+<a id="human-role"></a>
+
+### What people still do
 However much you give to the AI, people do these:
 
 - **Decide what to build and how (the design).**
@@ -233,7 +243,9 @@ However much you give to the AI, people do these:
 - **Review the parts that matter for security yourself**: permissions, login, file uploads, connections to the outside, how secrets are kept.
 - **Keep backups.** Back up the data and the files before you install.
 
-### Tips from real use {#ai-tips}
+<a id="ai-tips"></a>
+
+### Tips from real use
 - **One topic per PR.** Small PRs are easy to review, and CI finishes sooner.
 - **Ask for small diffs.** Write "do not change unrelated code" and "do not rewrite whole files".
 - **Write the rules in a `CLAUDE.md` or `AGENTS.md` in the repository.** The AI reads it every time.
@@ -266,7 +278,9 @@ Exment plugins, one folder per plugin.
 - A new feature starts turned off.
 ~~~
 
-### Prompts to copy {#ai-prompts}
+<a id="ai-prompts"></a>
+
+### Prompts to copy
 To start a new plugin (an example for Claude Code; replace the parts in `( )`):
 
 ~~~text
