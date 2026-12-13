@@ -38,6 +38,13 @@ composer config audit.ignore PKSA-2q83-1815-s24b && composer remove --no-update 
 
 - 7.3.11・7.2.15 以前は、本番のサイト（`.env` が `APP_ENV=production`。画面からインストールしたサイトはこれです）で「更新しますか？」と聞き、答えられない場所（スクリプト、cron、自動アップデート、端末を開かない SSH など）では何も変えずに止まります。そのため、これらの版では `--force` を付けてください。
 
+## 自動で更新している方へ
+exment.net のアップデート用のファイル（ExmentUpdateLinux.sh・ExmentUpdateLinuxSakura.sh・ExmentUpdateLinuxXserver.sh・ExmentUpdateWindows.bat。バックアップ → `composer update` → `php artisan exment:update` を 1 回で行うファイル）を、cron（決まった時刻に自動でコマンドを動かすしくみ）やタスク スケジューラで自動で動かしている方へ。
+
+- 2026 年 12 月 14 日より前にダウンロードしたファイルは `--force` を付けていないため、本番のサイトでは、最後のデータベースの更新の手前で止まっていることがあります（プログラムは新しい版、データベースは前の版のまま）。
+- 新しいファイル（2 行目が `v1.4.0` 以上）に上書きして、一度だけ自分で動かしてください（または `php artisan exment:update --force` を一度だけ実行）。
+- 確かめ方と手順は、[自動で更新している方へ](/ja/update_auto_force)をご覧ください。
+
 ## サーバーごとの注意
 - **Xserver**：`composer update` を `composer update --ignore-platform-reqs` にします（`exment:upgrade` のときは `php artisan exment:upgrade --force --ignore-platform-reqs`）。SSH の `php` の版がサーバーの管理画面で選んだ PHP とちがうときは、`/usr/bin/php8.3 artisan exment:update` のように PHP をフルパスで指定します。
 - **Windows の PowerShell 5.1**：「&&」が使えません。「1 行の手順」は、「&&」で区切られたコマンドを 1 つずつ順に実行してください。
@@ -68,6 +75,7 @@ A. 表示されたメッセージを添えて[お問い合わせ](https://exceed
 
 ## 関連するページ
 - [アップデート](/ja/update)
+- [自動で更新している方へ](/ja/update_auto_force)
 - [リリースノート](/ja/release_note)
 - [バックアップ](/ja/backup)
 - [コマンド一覧](/ja/command)
