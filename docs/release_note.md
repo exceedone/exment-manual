@@ -680,6 +680,25 @@
     - If your IdP encrypts assertions with RSA-1.5, switch it to RSA-OAEP before the update (onelogin/php-saml 4.6 does not accept RSA-1.5 by default).
     - With Composer 2.9 or later, run `composer config audit.ignore PKSA-2q83-1815-s24b` once before `composer update` (an advisory of the PDF library stops it; Exment does not use the affected feature).
 
+## v7.1.4 (2026/12/08)
+- <span class="red bold">A security release.</span> The 7.1 line gets security fixes only, until 2027-03-31.
+- How to update: run `composer update`, then `php artisan exment:update`.
+1. Security
+    - Sites that sign in with SAML: a fix in the processing of the sign-in.
+    - Webhook destinations: a stricter check of the host.
+    - Login: the lockout after failed logins lasts as configured.
+    - Forms: read-only columns are kept on the server too.
+
+## v7.1.3 (2026/11/23)
+- <span class="red bold">This version contains a security fix. We strongly recommend updating now.</span> The 7.0 line is fixed in v7.0.6 and the 6.2 line in v6.2.19.
+- How to update: run `composer update exceedone/exment`, then `php artisan exment:update`.
+1. Vulnerability fixes
+    - On an installed site, the web installer could be reached while the site could not reach its database ([GHSA-2gm6-xjf3-cqmm](https://github.com/exceedone/exment/security/advisories/GHSA-2gm6-xjf3-cqmm))
+- Notes
+    - Whether a site is installed is now decided from `EXMENT_INITIALIZE` in `.env` or the file `storage/app/.exment_installed`, which the site writes by itself. Nothing has to be done after updating.
+    - While an installed site cannot reach its database, every page (the installer too) answers 503.
+    - To run the web installer again on purpose, delete `storage/app/.exment_installed` and the `EXMENT_INITIALIZE` line in `.env`.
+
 ## v7.1.2 (2026/11/21)
 - <span class="red bold">This version contains security fixes. We strongly recommend updating now.</span> The 7.0 line is fixed in v7.0.4 and the 6.2 line in v6.2.17.
 - Requirements: admin panel library "exceedone/exment-admin-core" `^1.0.5` (installed by `composer update`)
@@ -782,6 +801,58 @@
     - If your IdP encrypts assertions with RSA-1.5, switch it to RSA-OAEP before the update (onelogin/php-saml 4.6 does not accept RSA-1.5 by default).
     - With Composer 2.9 or later, run `composer config audit.ignore PKSA-2q83-1815-s24b` once before `composer update` (an advisory of the PDF library stops it; Exment does not use the affected feature).
 
+## v7.0.7 (2026/12/08)
+- <span class="red bold">A security release.</span> The 7.0 line gets security fixes only, until 2027-03-31.
+- How to update: run `composer update`, then `php artisan exment:update`.
+1. Security
+    - Sites that sign in with SAML: a fix in the processing of the sign-in.
+    - Webhook destinations: a stricter check of the host.
+    - Login: the lockout after failed logins lasts as configured.
+    - Forms: read-only columns are kept on the server too.
+
+## v7.0.6 (2026/11/23)
+- <span class="red bold">This version contains a security fix. We strongly recommend updating now.</span> The same issue as in v7.1.3 is fixed.
+- How to update: run `composer update exceedone/exment`, then `php artisan exment:update`.
+1. Vulnerability fixes
+    - On an installed site, the web installer could be reached while the site could not reach its database ([GHSA-2gm6-xjf3-cqmm](https://github.com/exceedone/exment/security/advisories/GHSA-2gm6-xjf3-cqmm))
+- Notes
+    - Whether a site is installed is now decided from `EXMENT_INITIALIZE` in `.env` or the file `storage/app/.exment_installed`, which the site writes by itself. Nothing has to be done after updating.
+    - To run the web installer again on purpose, delete `storage/app/.exment_installed` and the `EXMENT_INITIALIZE` line in `.env`.
+
+## v7.0.5 (2026/11/22)
+- Small fixes after the security release v7.0.4.
+- How to update: run `composer update exceedone/exment`, then `php artisan exment:update`, and press Ctrl+F5 (super reload) in the browser.
+1. Improvements
+    - The notify lists mark a webhook that is not sent since v7.0.4 (the server itself or link-local addresses). The mark and the log say how to allow the host (`EXMENT_NOTIFY_WEBHOOK_ALLOW_HOSTS` in `.env`).
+1. Bug fixes
+    - Windows: the password zip of mail attachments is made with the 7-Zip command as before v7.0.4 (a path with `%` or `!` could fail), and the password is checked to be only letters and digits.
+
+## v7.0.4 (2026/11/21)
+- <span class="red bold">This version contains security fixes. We strongly recommend updating now.</span> The same issues as in v7.1.2 are fixed.
+- Requirements: admin panel library "exceedone/exment-admin-core" `^1.0.5` (installed by `composer update`)
+- How to update: run `composer update exceedone/exment exceedone/exment-admin-core`, then `php artisan exment:update`, and press Ctrl+F5 (super reload) in the browser.
+1. Vulnerability fixes
+    - Two-factor authentication and the forced password change could be skipped on the web API routes ([GHSA-8pmx-4cm4-9gww](https://github.com/exceedone/exment/security/advisories/GHSA-8pmx-4cm4-9gww))
+    - The second factor could be guessed without limit ([GHSA-w2jf-2q2w-mrq2](https://github.com/exceedone/exment/security/advisories/GHSA-w2jf-2q2w-mrq2))
+    - A visitor of a public form could read whole records of the tables the form selects from ([GHSA-vxx2-94gw-6422](https://github.com/exceedone/exment/security/advisories/GHSA-vxx2-94gw-6422))
+    - A user who may set one plugin could upload a plugin ([GHSA-9qw4-mj73-r2rm](https://github.com/exceedone/exment/security/advisories/GHSA-9qw4-mj73-r2rm))
+    - Views and other table settings could be changed or deleted without their permission ([GHSA-qvhx-427q-cjw2](https://github.com/exceedone/exment/security/advisories/GHSA-qvhx-427q-cjw2))
+    - A user who may set the members of role groups could import and delete role groups ([GHSA-v49m-8xmq-m4jc](https://github.com/exceedone/exment/security/advisories/GHSA-v49m-8xmq-m4jc))
+    - Stored XSS in the notifications box of a dashboard ([GHSA-24h8-cx9v-4m6g](https://github.com/exceedone/exment/security/advisories/GHSA-24h8-cx9v-4m6g))
+    - Two issues of exment-admin-core (fixed in exment-admin-core v1.0.5)
+1. Security hardening
+    - Permission checks on record actions: copy, file attachments, comments, plugin buttons, workflow users, deleting files.
+    - The send-mail dialog fills only the template's words, and attaches only the record's files.
+    - Escaping of the user info in the header and of selected records on public forms.
+    - Limits on wrong passwords for oauth/token; the API key must belong to the client.
+    - SSO login is refused when the provider says the e-mail address is not verified.
+    - Webhooks are not sent to the server itself or internal addresses (private addresses can also be refused with `EXMENT_NOTIFY_WEBHOOK_DENY_PRIVATE=true`).
+    - X-Frame-Options and X-Content-Type-Options on admin and login pages (`EXMENT_X_FRAME_OPTIONS`).
+    - reCAPTCHA on public forms is checked on save too; table and column names are checked.
+- Notes
+    - Webhook URLs to the server itself or internal addresses (localhost, 169.254.x.x and so on) are refused from this version. To post to a chat server on the same server, list its host name in `EXMENT_NOTIFY_WEBHOOK_ALLOW_HOSTS` in `.env` (comma separated).
+    - If your site is shown inside a frame of another site, set `EXMENT_X_FRAME_OPTIONS` in `.env` (an empty value turns the header off). Public forms are not changed.
+
 ## v7.0.3 (2026/11/19)
 - This version contains bug fixes only. We recommend updating if you use v7.0.2 or lower.
 1. Bug fixes
@@ -857,6 +928,59 @@
     - Run `composer update` as well (the latest Laravel 10.48). <span class="red bold">v6 gets security fixes only, until 2027-03-31.</span> We recommend updating to v7.
 1. Fixes
     - Backup: only the tables are backed up, not the views (a view whose definer was gone stopped the backup); a view that cannot be read is reported and the backup goes on; a restore makes Exment's views again.
+
+## v6.2.20 (2026/12/02)
+- A maintenance release for the 6.2 line. If you take backups with 6.2, we recommend updating and taking a new backup.
+1. Improvements
+    - Backup: the backup checks that the database dump finished. If `mysqldump` fails, writes nothing, or stops before the end, the backup fails and no zip is kept (before, such a backup could be saved as a success and fail later at restore).
+    - Each backup writes its own log (`storage/logs/backup-<date>.log`: versions, times, the dump's exit code and error output, the number of tables and rows, sizes, and the result; passwords and data values are not written). The newest 30 logs are kept.
+    - When a backup fails, the screen and the command show where the log is. The backup screen lists the logs, and system administrators can download them.
+1. Bug fixes
+    - Database names and credentials are passed to `mysqldump` safely, so passwords with spaces or quotes work.
+- SQL Server sites are not affected (they do not use `mysqldump`).
+
+## v6.2.19 (2026/11/23)
+- <span class="red bold">This version contains a security fix. We strongly recommend updating now.</span> The same issue as in v7.1.3 is fixed.
+- How to update: run `composer update exceedone/exment`, then `php artisan exment:update`.
+1. Vulnerability fixes
+    - On an installed site, the web installer could be reached while the site could not reach its database ([GHSA-2gm6-xjf3-cqmm](https://github.com/exceedone/exment/security/advisories/GHSA-2gm6-xjf3-cqmm))
+- Notes
+    - Whether a site is installed is now decided from `EXMENT_INITIALIZE` in `.env` or the file `storage/app/.exment_installed`, which the site writes by itself. Nothing has to be done after updating.
+    - To run the web installer again on purpose, delete `storage/app/.exment_installed` and the `EXMENT_INITIALIZE` line in `.env`.
+
+## v6.2.18 (2026/11/22)
+- Small fixes after the security release v6.2.17.
+- How to update: run `composer update exceedone/exment`, then `php artisan exment:update`, and press Ctrl+F5 (super reload) in the browser.
+1. Improvements
+    - The notify lists mark a webhook that is not sent since v6.2.17 (the server itself or link-local addresses). The mark and the log say how to allow the host (`EXMENT_NOTIFY_WEBHOOK_ALLOW_HOSTS` in `.env`).
+1. Bug fixes
+    - Windows: the password zip of mail attachments is made with the 7-Zip command as before v6.2.17 (a path with `%` or `!` could fail), and the password is checked to be only letters and digits.
+
+## v6.2.17 (2026/11/21)
+- <span class="red bold">This version contains security fixes. We strongly recommend updating now.</span> The same issues as in v7.1.2 are fixed.
+- Requirements: admin panel library "exceedone/laravel-admin" `^4.2.3` (installed by `composer update`)
+- How to update: run `composer update exceedone/exment exceedone/laravel-admin`, then `php artisan exment:update`, and press Ctrl+F5 (super reload) in the browser.
+1. Vulnerability fixes
+    - Two-factor authentication and the forced password change could be skipped on the web API routes ([GHSA-8pmx-4cm4-9gww](https://github.com/exceedone/exment/security/advisories/GHSA-8pmx-4cm4-9gww))
+    - The second factor could be guessed without limit ([GHSA-w2jf-2q2w-mrq2](https://github.com/exceedone/exment/security/advisories/GHSA-w2jf-2q2w-mrq2))
+    - A visitor of a public form could read whole records of the tables the form selects from ([GHSA-vxx2-94gw-6422](https://github.com/exceedone/exment/security/advisories/GHSA-vxx2-94gw-6422))
+    - A user who may set one plugin could upload a plugin ([GHSA-9qw4-mj73-r2rm](https://github.com/exceedone/exment/security/advisories/GHSA-9qw4-mj73-r2rm))
+    - Views and other table settings could be changed or deleted without their permission ([GHSA-qvhx-427q-cjw2](https://github.com/exceedone/exment/security/advisories/GHSA-qvhx-427q-cjw2))
+    - A user who may set the members of role groups could import and delete role groups ([GHSA-v49m-8xmq-m4jc](https://github.com/exceedone/exment/security/advisories/GHSA-v49m-8xmq-m4jc))
+    - Stored XSS in the notifications box of a dashboard ([GHSA-24h8-cx9v-4m6g](https://github.com/exceedone/exment/security/advisories/GHSA-24h8-cx9v-4m6g))
+    - Two issues of laravel-admin (fixed in laravel-admin v4.2.3)
+1. Security hardening
+    - Permission checks on record actions: copy, file attachments, comments, plugin buttons, workflow users, deleting files.
+    - The send-mail dialog fills only the template's words, and attaches only the record's files.
+    - Escaping of the user info in the header and of selected records on public forms.
+    - Limits on wrong passwords for oauth/token; the API key must belong to the client.
+    - SSO login is refused when the provider says the e-mail address is not verified.
+    - Webhooks are not sent to the server itself or internal addresses (private addresses can also be refused with `EXMENT_NOTIFY_WEBHOOK_DENY_PRIVATE=true`).
+    - X-Frame-Options and X-Content-Type-Options on admin and login pages (`EXMENT_X_FRAME_OPTIONS`).
+    - reCAPTCHA on public forms is checked on save too; table and column names are checked.
+- Notes
+    - Webhook URLs to the server itself or internal addresses (localhost, 169.254.x.x and so on) are refused from this version. To post to a chat server on the same server, list its host name in `EXMENT_NOTIFY_WEBHOOK_ALLOW_HOSTS` in `.env` (comma separated).
+    - If your site is shown inside a frame of another site, set `EXMENT_X_FRAME_OPTIONS` in `.env` (an empty value turns the header off). Public forms are not changed.
 
 ## v6.2.16 (2026/11/17)
 - This version contains vulnerability fixes. We recommend updating if you use v6.2.15 or lower.
