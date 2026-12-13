@@ -27,10 +27,82 @@
 | 通知 | 画面のベルでのお知らせと、課題の登録・コメント・「メールで知らせる」ボタンでのメールです（メールは Exment のメール設定で送ります）。 通知は、ひとりひとりがメール・Teams・両方でも受け取れます（1.7.18 から／Exment 7.2.6 が必要）。 |
 | 設定 | ⚙ 設定から、ポータルの設定や、データ構造の更新を行います。システム管理者は、プロジェクトをコメント・変更履歴・添付ファイルごと ZIP に書き出し、別の Exment に取り込む「データ移行」を使えます（先に確認だけして、それから書き込みます）。取り込んだ課題には、移行元の課題キー・URL・登録者と、カスタム属性も出ます（1.5.0 から）。 |
 
+## 向いている会社・チーム
+- 社内のシステム開発・Web 制作・導入の案件など、課題（チケット）を何人かで分けて進めるチーム。
+- Backlog・Redmine・Excel の課題表から、Exment にまとめたい会社（Backlog からは取りこめます）。
+- 課題のデータを、ほかの Exment のテーブル（顧客・案件・資産など）と同じ場所で見たい・集計したい会社。
+
+## 仕事の流れ
+<svg class="flow" viewBox="0 0 760 278" role="img" aria-label="プロジェクト管理の仕事の流れ">
+<title>機能の管理で入れる → 初期セットアップ → 使う人を役割グループに入れる → プロジェクトを作る → メンバーを入れる → 状態・種別・マイルストーン → 課題を作る → ボードで進める → コメント・確認の依頼 → 完了にする</title>
+<defs><marker id="pm1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="head" d="M0 0L10 5L0 10z"/></marker></defs>
+<rect class="box group" x="6" y="14" width="748" height="66" rx="10"/>
+<text class="left" x="18" y="38">システム</text>
+<text class="left" x="18" y="56">管理者</text>
+<rect class="box main" x="160" y="22" width="177" height="50" rx="8"/>
+<text x="248" y="38" style="font-size:13px">機能の管理で</text>
+<text x="248" y="56" style="font-size:13px">入れる</text>
+<rect class="box" x="367" y="22" width="177" height="50" rx="8"/>
+<text x="455" y="47">初期セットアップ</text>
+<path class="line" marker-end="url(#pm1)" d="M337 47H365"/>
+<rect class="box" x="573" y="22" width="177" height="50" rx="8"/>
+<text x="662" y="38" style="font-size:13px">使う人を</text>
+<text x="662" y="56" style="font-size:13px">役割グループに入れる</text>
+<path class="line" marker-end="url(#pm1)" d="M543 47H571"/>
+<rect class="box group" x="6" y="92" width="748" height="66" rx="10"/>
+<text class="left" x="18" y="116">プロジェクトの</text>
+<text class="left" x="18" y="134">管理者</text>
+<rect class="box" x="160" y="100" width="177" height="50" rx="8"/>
+<text x="248" y="116" style="font-size:13px">プロジェクトを</text>
+<text x="248" y="134" style="font-size:13px">作る</text>
+<rect class="box" x="367" y="100" width="177" height="50" rx="8"/>
+<text x="455" y="116" style="font-size:13px">メンバーを</text>
+<text x="455" y="134" style="font-size:13px">入れる</text>
+<path class="line" marker-end="url(#pm1)" d="M337 125H365"/>
+<rect class="box" x="573" y="100" width="177" height="50" rx="8"/>
+<text x="662" y="116" style="font-size:13px">状態・種別・</text>
+<text x="662" y="134" style="font-size:13px">マイルストーン</text>
+<path class="line" marker-end="url(#pm1)" d="M543 125H571"/>
+<rect class="box group" x="6" y="170" width="748" height="66" rx="10"/>
+<text class="left" x="18" y="203">メンバー</text>
+<rect class="box" x="160" y="178" width="125" height="50" rx="8"/>
+<text x="222" y="203">課題を作る</text>
+<rect class="box" x="315" y="178" width="125" height="50" rx="8"/>
+<text x="378" y="194" style="font-size:13px">ボードで</text>
+<text x="378" y="212" style="font-size:13px">進める</text>
+<path class="line" marker-end="url(#pm1)" d="M285 203H313"/>
+<rect class="box" x="470" y="178" width="125" height="50" rx="8"/>
+<text x="532" y="194" style="font-size:13px">コメント・</text>
+<text x="532" y="212" style="font-size:13px">確認の依頼</text>
+<path class="line" marker-end="url(#pm1)" d="M440 203H468"/>
+<rect class="box" x="625" y="178" width="125" height="50" rx="8"/>
+<text x="688" y="203">完了にする</text>
+<path class="line" marker-end="url(#pm1)" d="M595 203H623"/>
+<path class="line" marker-end="url(#pm1)" d="M662 72V86H248V98"/>
+<path class="line" marker-end="url(#pm1)" d="M662 150V164H222V176"/>
+<text class="sub" x="380" y="264">みんな：ベル・メールで知らせを受け、ガントチャート・バーンダウンで進み具合を見ます</text>
+</svg>
+
+## やりたいことから探す
+| やりたいこと | 見るところ |
+| --- | --- |
+| はじめて入れる | [インストール](/ja/plugin_pm?id=インストール) → [はじめの設定](/ja/plugin_pm?id=はじめの設定) |
+| 使う人を足す | [1. 使う人を役割グループに入れる](/ja/plugin_pm?id=1.-使う人を役割グループに入れる) |
+| プロジェクトを作って、メンバーを入れる | [2. プロジェクトを作る](/ja/plugin_pm?id=2.-プロジェクトを作る)・[3. プロジェクトにメンバーを入れる](/ja/plugin_pm?id=3.-プロジェクトにメンバーを入れる) |
+| 課題を作る・一覧で絞りこむ | [課題](/ja/plugin_pm?id=課題) |
+| 大きな課題を、子課題に分ける | [親課題と子課題](/ja/plugin_pm?id=親課題と子課題) |
+| ボード・ガントチャートで進み具合を見る | [ボード・ガントチャート・マイルストーン・バーンダウン](/ja/plugin_pm?id=ボード・ガントチャート・マイルストーン・バーンダウン) |
+| 知らせをメール・Teams でも受け取る | [通知](/ja/plugin_pm?id=通知) |
+| ファイルや Wiki をメンバーで共有する | [ファイルと Wiki](/ja/plugin_pm?id=ファイルと-Wiki) |
+| Backlog から移る | [Backlog の取りこみ](/ja/plugin_pm_backlog) |
+| うまく動かない | [よくある質問・つまずきやすい所](/ja/plugin_pm?id=よくある質問・つまずきやすい所) |
+
+
 ## 動作要件
 - Exment 7.0 以上（PHP 8.2 以上）
 - メールで知らせる機能を使うときは、Exment のメール送信の設定が必要です（[メール送信設定](/ja/mailsend_setting)）。ベルのお知らせだけなら、設定は要りません。
-- 画面は日本語だけです。
+- 画面は、Exment のユーザーの言語（日本語・英語・ドイツ語・スペイン語・韓国語・ベトナム語・中国語〈簡体〉）で出ます。
+- 画面のスクリプトとスタイルは、`public/exment-pm/` のファイルとしてブラウザーが 1 年取っておきます（プラグインが `.htaccess` と `web.config` を書きます）。Apache は mod_headers か mod_expires が要ります（Ubuntu：`sudo a2enmod headers && sudo systemctl reload apache2`）。nginx は、サーバーの設定に `location /exment-pm/ { expires 1y; }` を足してください。
 
 ## インストール
 ※Exment v7.2.1 以降は、プロジェクト管理は Exment と一緒に届いています。ダウンロードとアップロードは要らず、「管理者設定」→「機能の管理」の「無料の公式プラグイン」で「使う（インストールする）」を押します。そのあと「[3. 初期セットアップ](/ja/plugin_pm?id=_3-初期セットアップ)」に進んでください。機能の管理から入れた時点では、左のメニューに「プロジェクト管理」はまだありません（初期セットアップのあとに出ます）。詳細は[公式プラグイン](/ja/plugin_official)をご覧ください。
@@ -253,19 +325,7 @@ GitHub の [Releases](https://github.com/exceedone/exment-plugins/releases) か�
 - **Wiki**：プロジェクトのページを「追加」で作ります。親のページがあるページは、左の一覧で親の下に木の形で並びます。「編集」「履歴」「添付」があり、タグも付けられます。
 
 ### Backlog から取り込む（ExmentPMBacklog）
-別のプラグイン「Exment Plugin PM Backlog 連携」（`ExmentPMBacklog`、0.2.0）で、Backlog のプロジェクトの課題を、プロジェクト管理のプロジェクトへ決まった間隔で取り込みます。Backlog が正で、Backlog から Exment への片方向です（Exment で直した内容は、Backlog の内容で上書きされます）。
-
-- 要るもの：プロジェクト管理（ExmentPM）1.7.7 以降。決まった間隔で動かすには、[タスクスケジュール](/ja/additional_task_schedule)が要ります。
-- 入れ方：[Releases](https://github.com/exceedone/exment-plugins/releases) の「ExmentPMBacklog-v（版）」の zip を、「管理者設定」→「プラグイン」でアップロードします。
-- 始める場所：`/plugins/exment_pm_backlog`（「Backlog 連携」）。システム管理者だけが使えます。
-    1. 「つながりを追加」で、Backlog のスペースの URL・API キー・プロジェクトキー・取り込み先の Exment のプロジェクト・間隔（5 分以上、初めは 30 分）を入れます。API キーは暗号化して保存し、画面には出しません。
-    2. 「割り付け」で、Backlog の状態・種別・優先度・カテゴリー・マイルストーン・完了理由とユーザーを、Exment のものに合わせます。「読み直して、足りない状態・種別・カテゴリー・マイルストーンを作る」も使えます。ユーザーはメールアドレスで合わせ、合わない人は画面で選びます。
-    3. 「今すぐ同期」（1 回 100 件まで）で試し、よければ「決まった間隔で自動に取り込む」をオンにします。
-- 取り込むもの：課題（件名・詳細・状態・種別・優先度・カテゴリー・マイルストーン・担当者・開始日・期限日・予定と実績の時間・完了理由・親課題・カスタム属性）、コメント、添付ファイル（20MB まで）。作成日時・更新日時・登録者は Backlog のものにします。Backlog の登録者などは、課題の「移行元」にも残します。
-- 取り込みでは、通知を出しません。
-- Exment にいない担当者や、プロジェクトのメンバーでない担当者は空にし、名前を「移行元の担当者」に残します。
-- Backlog で消えた課題は、Exment からは消さず、コメントを残します。
-- 同期が失敗しはじめたときと、直ったときに、システム管理者にベルで知らせます。
+別のプラグイン「Exment Plugin PM Backlog 連携」（`ExmentPMBacklog`）で、Backlog のプロジェクトの課題・コメント・添付・Wiki・共有ファイル・プルリクエストを、プロジェクト管理のプロジェクトへ決まった間隔で取り込みます。Backlog が正で、Backlog から Exment への片方向です。設定・同期の向き・間隔・消えたときの動き・止め方は、[Backlog の取りこみ](/ja/plugin_pm_backlog)をご覧ください。
 
 ## 更新
 - 新しい版の zip をダウンロードし、インストールと同じ手順でアップロードします。プラグインが置き換わり、データはそのまま残ります。
@@ -274,6 +334,8 @@ GitHub の [Releases](https://github.com/exceedone/exment-plugins/releases) か�
     - 「データ構造の更新が必要です。」と出たら、データベースのバックアップを取ってから、「更新を実行する」を押します。この更新は元に戻せません。
 
 ![データ構造の更新](img/plugin_pm/pm_upgrade.png)
+
+- Exment v7.2.1 以降で「機能の管理」から入れたときは、新しい版があると「機能の管理」にお知らせが出ます。「このバージョンに更新する」で更新し、うまく動かないときは「前のバージョン（○○）に戻す」で戻せます（[公式プラグインとパックの一覧](/ja/plugin_official)）。データ構造の更新を実行したあとは、構造は戻りません。
 
 ※Exment SaaS では、[Exment SaaS の場合](/ja/plugin_pm?id=exment-saas-の場合)もご覧ください。
 

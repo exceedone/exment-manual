@@ -17,10 +17,15 @@
 | 基本設定 | [サイト基本情報](/ja/system_setting?id=サイト基本情報)・[システム管理者](/ja/system_setting?id=システム管理者)・[システムのバージョン情報](/ja/system_setting?id=システムのバージョン情報) |
 | 詳細設定 | [画面表示設定](/ja/system_setting?id=画面表示設定)・[公開フォーム設定](/ja/system_setting?id=公開フォーム設定)・[組織設定](/ja/system_setting?id=組織設定)・[ビュー・ダッシュボード設定](/ja/system_setting?id=ビュー・ダッシュボード設定)・[システムメール設定](/ja/system_setting?id=システムメール設定)・[Slack設定](/ja/system_setting?id=slack設定)・[LINE設定](/ja/system_setting?id=line設定)・[Teams（ワークフロー）](/ja/system_setting?id=teams-ワークフロー)・[安否確認設定](/ja/system_setting?id=安否確認設定)・[Meilisearch（全文検索）設定](/ja/system_setting?id=meilisearch-全文検索-設定)・[IPフィルタ設定](/ja/system_setting?id=ipフィルタ設定)・テストメール送信 |
 
-※パスワードのルール・SSO・2 段階認証は、[ログイン設定](/ja/login_setting)にあります。使う機能（ファイル共有・スタジオなど）は、[機能の管理](/ja/feature)で決めます。
+※パスワードのルール・SSO・二要素認証は、[ログイン設定](/ja/login_setting)にあります。使う機能（ファイル共有・スタジオなど）は、[機能の管理](/ja/feature)で決めます。
 
 ## サイト基本情報
 ［基本設定］の画面です。サイトの名前・ロゴ・メニューの形など、サイトの基本の情報を決めます。
+
+> ※v7.3.3 以降で、[機能の管理](/ja/feature)の「サイトのデザイン（段 1）」を「使う」にしている場合、サイトロゴ・サイトロゴ(小)・サイトファビコン(ico)・サイトスキン・サイトメニューレイアウト・画面のデザインは、この画面ではなく「外観」で変更します。設定値は同じものです。詳しくは[サイトのデザイン（外観・テーマ）](/ja/site_theme)をご覧ください。
+
+![システム設定の「外観」の案内](img/system_setting/system_setting_moved_to_appearance.png)
+
 
 - Exment のメニューレイアウト（メニューの形）には、「標準」と「小アイコン」の２種類があります。  
 ちがいは、下の画像をご覧ください。

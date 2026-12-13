@@ -208,7 +208,7 @@ Wenn Sie die Daten im Formular speichern, wird der Wert der 1. Spalte in der Dat
 - ##### Freie Eingabe zulassen (Auswahl (feste Werte))
 Bei YES lassen sich auch Optionen frei eingeben und speichern, die nicht in den Spalteneinstellungen eingetragen sind.  
 
-![Bildschirm der benutzerdefinierten Spalten](../ja/img/column/free_input.gif)
+<video muted playsinline controls preload="metadata" width="1150" height="200" aria-label="Bildschirm der benutzerdefinierten Spalten" style="max-width:100%;height:auto"><source src="/media/column/free_input_en.mp4" type="video/mp4"><track kind="captions" srclang="en" label="English" src="/docs/media/column/free_input_en.vtt" default></video>
 
 >Wenn [Als Optionsfelder / Kontrollkästchen anzeigen](/de/column?id=radio_buttom) auf YES steht, ist diese Einstellung nicht möglich.
 
@@ -385,7 +385,7 @@ Wenn Sie im Eingabebildschirm der Daten die Felder ausfüllen, wird automatisch 
 ![Suchindex](../ja/img/column/calc6.png)  
 
 - Danach wird die Formel im Eingabebildschirm der Daten ausgeführt. (Im Beispiel unten ist für Spalte 3 „Spalte 1 × Spalte 2“ eingestellt)
-![Suchindex](../ja/img/column/calc7.gif)  
+<video muted playsinline controls preload="metadata" width="670" height="470" aria-label="Suchindex" style="max-width:100%;height:auto"><source src="/media/column/calc7_en.mp4" type="video/mp4"><track kind="captions" srclang="en" label="English" src="/docs/media/column/calc7_en.vtt" default></video>  
 
 
 ### Nutzbare Formeln und Variablen

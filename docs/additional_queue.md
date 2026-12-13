@@ -63,7 +63,7 @@ Run the worker under a process monitor, so it starts again when it stops. With `
 Supervisor (`/etc/supervisor/conf.d/exment-queue.conf`):
 ```
 [program:exment-queue]
-command=/usr/bin/php8.3 artisan queue:work --sleep=3 --tries=3 --timeout=120 --memory=192 --max-time=3600
+command=/usr/bin/php8.3 artisan queue:work --queue=default,meili-reindex --sleep=3 --tries=3 --timeout=120 --memory=192 --max-time=3600
 directory=/(Exment root directory)
 user=www-data
 autostart=true
@@ -81,7 +81,7 @@ After=network.target
 [Service]
 User=www-data
 WorkingDirectory=/(Exment root directory)
-ExecStart=/usr/bin/php8.3 artisan queue:work --sleep=3 --tries=3 --timeout=120 --memory=192 --max-time=3600
+ExecStart=/usr/bin/php8.3 artisan queue:work --queue=default,meili-reindex --sleep=3 --tries=3 --timeout=120 --memory=192 --max-time=3600
 Restart=always
 RestartSec=5
 Nice=10
@@ -102,8 +102,10 @@ With `QUEUE_CONNECTION` other than sync, Exment queues a small job every five mi
 On a rental server or the like, where a worker cannot keep running, let cron clear the waiting jobs every minute (`--stop-when-empty` ends when no jobs are left, and `--max-time=50` ends before the next cron). Write php by the full path of the same version as the web.
 
 ```
-* * * * * cd /(Exment root directory) && nice -n 15 /usr/bin/php8.3 artisan queue:work --stop-when-empty --max-time=50 >> /dev/null 2>&1
+* * * * * cd /(Exment root directory) && nice -n 15 /usr/bin/php8.3 artisan queue:work --queue=default,meili-reindex --stop-when-empty --max-time=50 >> /dev/null 2>&1
 ```
+
+> "meili-reindex" in `--queue=default,meili-reindex` is the queue that rebuilds the index of full-text search (Meilisearch); `php artisan exment:meili-setup` sets it as `MEILISEARCH_REINDEX_QUEUE` in `.env`. Without it, the jobs of that queue never run, and nothing says so. Leave it as is when you do not use Meilisearch. If you renamed the queue in `.env`, use that name.
 
 If you cannot do that either, keep `QUEUE_CONNECTION=sync` (the value set at installation).
 

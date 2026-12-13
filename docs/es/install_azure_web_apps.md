@@ -34,9 +34,12 @@ D:\home\site
 
 ```
 composer create-project laravel/laravel  --prefer-dist . "6.*" 
+composer config audit.ignore PKSA-2q83-1815-s24b
 composer require exceedone/exment
 php artisan vendor:publish --provider="Exceedone\Exment\ExmentServiceProvider"
 ```
+
+- `composer config audit.ignore PKSA-2q83-1815-s24b` hace falta con Composer 2.9 o posterior. La comprobación de seguridad de dependencias de Composer 2.9 o posterior bloquea, por el aviso `PKSA-2q83-1815-s24b`, la biblioteca PDF antigua que usa Exment (tecnickcom/tcpdf 6), y el `composer require exceedone/exment` posterior se detiene con un error. El aviso trata de cargar archivos de internet en un PDF; Exment no usa esa función. Este comando excluye de la comprobación solo este aviso. Dejará de ser necesario cuando Exment pase a la nueva biblioteca PDF.
 
 
 

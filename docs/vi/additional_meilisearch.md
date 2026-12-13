@@ -105,7 +105,8 @@ Script làm các việc sau.
 1. Đăng ký dịch vụ queue worker "ExmentMeiliWorker"
 1. Đăng ký task "ExmentScheduler" (chạy php artisan schedule:run mỗi 1 phút) vào Task Scheduler
 
-> Với NSSM, hãy chỉ định đường dẫn bằng "-Nssm", hoặc đặt vào PATH hay "C:\nssm\nssm.exe". Nếu không có ở cả hai nơi mà có winget thì sẽ được tự động cài.
+> Script của Exment v7.3.4 trở đi không cài thêm phần mềm nào: Meilisearch và queue worker là các tác vụ của Task Scheduler, chạy bằng SYSTEM khi Windows khởi động và được chạy lại trong vòng 1 phút nếu dừng. Các dịch vụ mà script cũ tạo bằng NSSM sẽ được dừng và xóa, rồi thay bằng tác vụ (master key được giữ nguyên, nay nằm trong "C:\meilisearch\config.toml").
+> Script của v7.3.3 trở về trước dùng NSSM: hãy chỉ định đường dẫn bằng "-Nssm", hoặc đặt vào PATH hay "C:\nssm\nssm.exe". Windows Server 2019 và 2022 không có winget: hãy tải thủ công từ [trang của NSSM](https://nssm.cc/download) (đôi khi khó truy cập trang này).
 > Các tùy chọn khác: "-ExmentDir" (thư mục của Exment), "-Version" (phiên bản của Meilisearch), "-InstallDir" (thư mục của Meilisearch), "-Index" (tên chỉ mục), "-NoScheduler" (không đăng ký task), "-NoDefenderExclusion" (không đổi thiết lập của Windows Defender)
 
 ### Với Docker
@@ -123,6 +124,10 @@ EXMENT_DOCKER_MEILISEARCH_MASTER_KEY=(master key)
 docker compose -f docker-compose.yml -f docker-compose.mysql.yml -f docker-compose.meilisearch.yml up -d
 docker compose -f docker-compose.yml -f docker-compose.mysql.yml -f docker-compose.meilisearch.yml exec -u www-data php php artisan exment:meili-setup
 ```
+
+- Với docker-exment mới nhất và master key trong ".env", `make mysql-up` cũng dùng "docker-compose.meilisearch.yml", và `make meili-setup` chờ MySQL khởi động rồi mới thiết lập Exment. Việc khởi động và dừng hằng ngày vẫn dùng `make mysql-up` và `make down` như trước (Meilisearch cũng khởi động và dừng theo).
+- Khi không dùng make, **luôn chỉ định cả 3 tệp**: nếu chỉ khởi động với "docker-compose.yml" và "docker-compose.mysql.yml", container php sẽ được tạo lại mà không có mạng của Meilisearch và không kết nối được với Meilisearch.
+- Ngay sau khi khởi động, MySQL có thể chưa sẵn sàng ("Connection refused"). Exment v7.3.4 trở đi chờ tối đa 60 giây (`--wait-db`); với phiên bản cũ hơn, hãy chờ khoảng 30 giây trước.
 
 ### Khi chỉ thiết lập Exment
 Khi Meilisearch đã chạy sẵn (ví dụ đã chuẩn bị trên máy chủ khác), hãy chạy lệnh sau trong thư mục của Exment. Lệnh này làm gộp phần "[2. Thiết lập Exment](#_2-thiết-lập-exment)" của cách cài bằng tay.
@@ -155,7 +160,8 @@ Lệnh này chạy theo thứ tự sau. Nếu giữa chừng có lỗi, lệnh s
 
 ### Với AWS và máy chủ thuê
 - **AWS (EC2), máy ảo của Azure, v.v.**: giống như máy chủ Linux và Windows, có thể dùng script ở trên. Đừng công khai cổng 7700 ra bên ngoài bằng security group, v.v.
-- **Máy chủ thuê (Xserver, v.v.)**: vì không chạy được chương trình thường trực, nên không thể chạy Meilisearch bên trong máy chủ thuê. Hãy đặt Meilisearch trên một máy chủ khác có thể chạy thường trực (EC2 của AWS, v.v.) và thiết lập để chỉ kết nối được từ máy chủ của Exment. Sau đó, hãy chạy "php artisan exment:meili-setup --host=(địa chỉ kết nối của Meilisearch)" trong thư mục của Exment. Vì queue worker không chạy thường trực được, hãy chạy bằng cron mỗi 1 phút. Chi tiết vui lòng xem [Thực hiện trễ xử lý thông báo](/vi/additional_queue).
+- **Máy chủ thuê (Xserver, v.v.)**: vì không chạy được chương trình thường trực, nên không thể chạy Meilisearch bên trong máy chủ thuê. Hãy đặt Meilisearch trên một máy chủ khác có thể chạy thường trực (EC2 của AWS, v.v.) và thiết lập để chỉ kết nối được từ máy chủ của Exment. Sau đó, hãy chạy "php artisan exment:meili-setup --host=(địa chỉ kết nối của Meilisearch)" trong thư mục của Exment. Vì queue worker không chạy thường trực được, hãy chạy bằng cron mỗi 1 phút. Chi tiết vui lòng xem [Thực hiện trễ xử lý thông báo](/vi/additional_queue). Luôn thêm `--queue=default,meili-reindex` vào dòng cron (nếu thiếu, việc dựng lại chỉ mục sẽ không chạy).
+  - <span class="red">Với Meilisearch trên máy chủ khác, master key sẽ đi qua Internet.</span> Qua http, khóa có thể bị đọc: hãy đặt reverse proxy (nginx, v.v.) trước Meilisearch để dùng **https**, và chỉ cho phép địa chỉ IP của máy chủ Exment. Hãy dùng Meilisearch đó riêng cho Exment này, với master key không dùng cho trang khác hay mục đích khác.
 
 
 ## Khi cài bằng tay

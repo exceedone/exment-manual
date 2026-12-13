@@ -639,6 +639,14 @@ Chi tiết vui lòng xem [công việc chờ xử lý](/vi/workflow_task?id=thô
 - Khóa thiết lập : EXMENT_API_MAX_RATE_LIMIT
 - Giá trị mặc định : 60
 - Vai trò : Giới hạn số lần truy cập API mỗi phút cho mỗi người dùng (nếu chưa xác thực thì theo từng địa chỉ IP). Khi vượt quá giới hạn, sẽ xảy ra lỗi 429 (Too Many Requests). Chi tiết vui lòng xem [tại đây](/vi/additional_429_too_many).
+- Từ v7.3.3: khi không thiết lập, giá trị "Giới hạn số lần gọi API (mỗi phút)" trên màn hình cài đặt hệ thống được dùng (để trống là 60). Khi có thiết lập, giá trị này được ưu tiên hơn màn hình.
+
+#### Có cho thay đổi giới hạn API trên màn hình không
+※ Dùng được từ v7.3.3.
+
+- Khóa thiết lập : EXMENT_API_MAX_RATE_LIMIT_SETTING
+- Giá trị mặc định : true
+- Vai trò : Đặt false thì không hiển thị "Giới hạn số lần gọi API (mỗi phút)" trên màn hình cài đặt hệ thống và không dùng giá trị đó (cho máy chủ dùng chung như SaaS, để từng tenant không tăng được). Giá trị trên màn hình không thể lớn hơn "EXMENT_API_MAX_RATE_LIMIT_CEILING".
 
 #### label của dữ liệu
 - Khóa thiết lập : EXMENT_API_APPEND_LABEL
@@ -707,6 +715,13 @@ Chi tiết vui lòng xem [công việc chờ xử lý](/vi/workflow_task?id=thô
 - Giá trị mặc định : 0
 - Vai trò : Thời gian tối đa (giây) search_data của MCP đọc dữ liệu. Sau đó trả về dữ liệu đã đọc và next_cursor để đọc tiếp. 0: không giới hạn (chỉ giới hạn thời gian của PHP).
 
+#### Sử dụng các chức năng AI
+- Khóa thiết lập : EXMENT_AI_ENABLE
+- Giá trị mặc định : true
+- Vai trò : Khi là false, các tính năng thuộc nhóm "Chức năng AI" của [Quản lý tính năng](/vi/feature) ("MCP (kết nối từ AI)" và "Nhật ký MCP") bị cố định ở "không sử dụng" và không hiển thị trên màn hình Quản lý tính năng cũng như trong thẻ của Insights. Tab "Chức năng AI" cũng không hiển thị. Nội dung đã thiết lập trong Quản lý tính năng được giữ lại và dùng lại được khi đặt về true. Dùng cho SaaS với các tenant không dùng AI, v.v.
+
+※Dùng được từ v7.3.3.
+
 
 ### Danh sách (grid)
 
@@ -736,6 +751,13 @@ Chi tiết vui lòng xem [công việc chờ xử lý](/vi/workflow_task?id=thô
 - Vai trò : Cố định thiết kế của màn hình đăng nhập và màn hình quản trị ở phía máy chủ. Hãy nhập "modern" (Hiện đại) hoặc "classic" (Cổ điển). Khi đã thiết lập, giá trị này được ưu tiên hơn "Thiết kế màn hình" của [cài đặt hệ thống](/vi/system_setting?id=screen-design-thiết-kế-màn-hình), và không thay đổi được trên màn hình cài đặt hệ thống. Khi chưa thiết lập, hệ thống theo "Thiết kế màn hình" của cài đặt hệ thống (giá trị ban đầu là "Hiện đại").
 
 ※Dùng được từ v7.1.0.
+
+#### Theme của site
+- Khóa thiết lập : EXMENT_SITE_THEME
+- Giá trị mặc định : Không có
+- Vai trò : Cố định ở phía máy chủ theme của màn hình site (`name` trong `theme.json`) khi dùng "Thiết kế site (giai đoạn 1)". Khi đã thiết lập, giá trị này được ưu tiên hơn theme đã chọn ở "Giao diện", và không thay đổi được ở đó. Khi chưa thiết lập, hệ thống dùng theme đã chọn ở "Giao diện" (giá trị ban đầu là "Chuẩn"). Chi tiết xem [Thiết kế site (Giao diện và theme)](/vi/site_theme).
+
+※Dùng được từ v7.3.3.
 
 #### Độ rộng tối thiểu của cột ở màn hình danh sách (px)
 - Khóa thiết lập : EXMENT_GRID_MIN_WIDTH

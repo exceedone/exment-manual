@@ -47,8 +47,40 @@ Site mà thứ tự không đổi dù đã cập nhật (site đã sắp xếp l
 - Chỉ quản trị viên hệ thống dùng được.
 
 
+### Menu từ v8.0.0
+Trang cài mới bằng v8.0.0 đặt phần cài đặt vào tám nhóm. Nhóm không có mục nào người dùng được xem sẽ không hiện.
+
+| Nhóm | Các mục chính (chỉ hiện khi tính năng của mục đang bật) |
+| ---- | ---- |
+| Quản trị: Dữ liệu | Bảng tùy chỉnh, Studio, Mẫu, Mẫu định dạng ô, Mẫu thông báo, Bố cục chứng từ, Bên phát hành chứng từ, Cài đặt tìm kiếm toàn văn |
+| Quản trị: Người dùng và quyền | Người dùng đăng nhập, Nhóm vai trò, Cài đặt đăng nhập, Khách, Tài khoản không dùng, Rà soát quyền, Cài đặt ứng dụng API, Giới hạn truy cập theo quốc gia |
+| Quản trị: Tự động hóa | Quy trình làm việc, Tự động hóa, Tác vụ theo lịch, Đồng bộ dữ liệu |
+| Quản trị: Giao diện | Giao diện, Menu |
+| Quản trị: Plugin | Plugin |
+| Quản trị: Cài đặt | Cài đặt hệ thống, Quản lý tính năng, Cài đặt xác nhận an toàn, Tinh chỉnh hiệu năng, Chế độ bảo trì, Chuyển đổi cách lưu bảng |
+| Quản trị: Nhật ký và kiểm tra | Quản lý log, Nhật ký thao tác, Cảnh báo nhật ký, Phát hiện giả mạo nhật ký, Thông tin chi tiết, Kiểm tra bảo mật |
+| Quản trị: Công cụ | Sao lưu, Tinh giản các phiên bản cũ của tệp, Dung lượng lưu trữ, Email thất bại và hàng đợi |
+
+- Thùng rác ở trên cùng, ngay trước "Danh mục". Xác nhận an toàn được đưa vào nhóm nhân sự khi trang có nhóm này.
+- Nhóm do Exment tạo mà người dùng chỉ được xem một mục sẽ hiện thành chính mục đó.
+- **Trang cập nhật từ v7.3**: menu giữ nguyên. Trên trang "Menu", [Sắp xếp theo thứ tự chuẩn] còn có [Sắp xếp theo các nhóm quản trị của 8.0], kèm danh sách những gì sẽ di chuyển. Menu bạn tạo, menu bảng và menu plugin vẫn ở chỗ cũ, và không menu nào bị xóa. [Hoàn tác] đưa menu về như trước.
+- Bản cập nhật lên v8.0 chỉ đổi tên và biểu tượng, và chỉ di chuyển thùng rác và xác nhận an toàn, ở các menu còn giữ nguyên như Exment tạo. Tên, biểu tượng, vị trí hoặc thứ tự bạn đã đổi được giữ nguyên.
+- Tên plugin và tên các menu do plugin và gói tạo ra được hiển thị theo ngôn ngữ của người dùng ([Names in each language (v7.3.0 or later)](/name_locales)).
+
 ## Quản lý menu
 Cách thêm, sắp xếp lại, chỉnh sửa và xóa menu.  
+
+### Mục yêu thích và tìm kiếm menu (v7.3.2 trở đi)
+Khi bật "Mục yêu thích của menu" trong [Quản lý tính năng](/vi/feature) (`menu_favorites`, lúc đầu không sử dụng), menu bên trái có thêm các phần sau. Có thể cho tất cả người dùng, hoặc cho các nhóm vai trò đã chọn.
+
+- **Mục yêu thích**: mỗi mục của menu bên trái có ☆ (hiện khi đưa chuột lên mục, và luôn hiện trên màn hình cảm ứng). Bấm vào để đưa mục đó vào "Mục yêu thích" ở đầu menu, theo thứ tự đã bấm, tối đa 10 mục. Bấm lại để bỏ.
+    - Mục yêu thích được lưu trong thiết lập người dùng, nên giống nhau trên mọi máy tính.
+    - Mục có các mục con (nhóm) không thể làm mục yêu thích.
+    - Mục không còn xem được (quyền, tính năng đã tắt, mục menu đã xóa) sẽ không hiện.
+- **Tìm kiếm**: ô ở đầu menu lọc các mục theo tên và mở nhóm của các mục tìm thấy. Nhấn Esc để xóa.
+- **Giữ nhóm đang mở**: khi menu mở nhóm xuống dưới, các nhóm bạn đã mở sẽ được mở lại ở trang sau (lưu trong trình duyệt).
+
+Khi tính năng không được sử dụng, không có gì thay đổi.
 
 ### Hiển thị màn hình danh sách
 Nhấp "Menu" từ menu bên trái.  
