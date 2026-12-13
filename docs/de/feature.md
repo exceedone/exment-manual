@@ -57,6 +57,7 @@ In der Spalte „Zustand“ steht Folgendes.
 | ---- | ---- | ---- |
 | Plugins in Vorlagen | Eine Vorlage bringt die Plugins mit, die ihre Tabellen brauchen ([Vorlage](/de/template)) | `template_plugins` |
 | Öffentliche Site | Öffentliche Formulare öffnen sich auch unter `forms` unter dem Präfix der öffentlichen Site (`EXMENT_PUBLIC_ROUTE_PREFIX`), z. B. `/forms/...`. Die URLs `/publicform/...` funktionieren weiter | `public_site` |
+| Automatisierungen | Mit dem Erstellen oder Ändern von Daten, einem Workflow, einer festen Zeit oder einer Schaltfläche als Auslöser werden automatisch Werte geändert, Daten erstellt sowie Benachrichtigungen und Webhooks gesendet. Nur Systemadministratoren können sie nutzen. [Automatisierungen](/de/automation) | `automations` |
 | Typisierte Spalten (Speicherkonvertierung) | Experimentell. Siehe unten | `storage_conversion` |
 
 #### Typisierte Spalten (Speicherkonvertierung, experimentell)

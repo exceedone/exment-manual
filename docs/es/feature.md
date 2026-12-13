@@ -57,6 +57,7 @@ En la columna «Estado» aparece lo siguiente.
 | ---- | ---- | ---- |
 | Plugins en plantillas | Una plantilla lleva los plugins que necesitan sus tablas ([Plantilla](/es/template)) | `template_plugins` |
 | Sitio público | Los formularios públicos también se abren en `forms` bajo el prefijo del sitio público (`EXMENT_PUBLIC_ROUTE_PREFIX`), p. ej. `/forms/...`. Las URL `/publicform/...` siguen funcionando | `public_site` |
+| Automatizaciones | Con la creación o actualización de datos, un flujo de trabajo, una hora fija o un botón como disparador, actualiza valores, crea datos y envía notificaciones y webhooks automáticamente. Solo los administradores del sistema pueden usarla. [Automatizaciones](/es/automation) | `automations` |
 | Columnas tipadas (conversión de almacenamiento) | Experimental. Vea abajo | `storage_conversion` |
 
 #### Columnas tipadas (conversión de almacenamiento, experimental)

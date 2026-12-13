@@ -24,6 +24,15 @@
     * [Where the encryption keys are](/data_key_provider)
   * [Access by country](/country_filter)
   * [Scheduled jobs](/scheduled_jobs)
+  * [Automations](/automation)
+  * [Contract deadlines and totals](/contract_app)
+  * [Sales outlook](/sales_app)
+  * [Asset outlook](/asset_app)
+  * [HR outlook](/hr_app)
+  * [Expense outlook](/expense_app)
+  * [General affairs pack and outlook](/general_app)
+  * [Design document](/site_spec)
+  * [Record templates](/record_templates)
   * [Log Management](/log_management)
   * [Storage usage](/storage_usage)
   * [Maintenance mode](/maintenance)
@@ -69,6 +78,7 @@
   * [Data cmd import / export](/data_cmd_import_export)
   * [Data bulk insert](/data_bulk_insert)
   * [Search](/search)
+    * [Searching the contents of attachments](/search_file_text)
 
 * 【6. User / organization / role group】
   * [Permission](/permission)

@@ -20,19 +20,27 @@ El orden de trabajo es el siguiente.
 ![Pantalla de creación de un sitio para usuarios finales](../ja/img/public_site/public_site1.png)
 
 ## Comprobación del acceso
-Se puede acceder al sitio para usuarios finales también después de instalar Exment.
+Se puede acceder al sitio para usuarios finales también después de instalar Exment. Ponga el sitio para usuarios finales en "/" y las pantallas de Exment en una URL distinta de "/".
 
 | Final de la URL | Sitio que se abre |
 |---|---|
-| "/admin" | Sitio de administración (Exment) |
+| "/app" | Las pantallas de Exment (un sitio instalado de nuevo con la pantalla de instalación de v8.0) |
+| "/admin" | Las pantallas de Exment (un sitio instalado antes de v7.2.1, o un sitio con `ADMIN_ROUTE_PREFIX` en "admin") |
 | "/" | Sitio para usuarios finales |
 
-- Para poner el sitio para usuarios finales en "/", ponga `ADMIN_ROUTE_PREFIX` de `.env` en "admin". Es porque, en las instalaciones nuevas de v7.2.1 o posterior, Exment está en "/" de forma estándar. Para más detalles, consulte [Cambiar o eliminar el "admin" incluido en la URL](/es/additional_prefix).
+Dónde están las pantallas de Exment depende de la versión con la que se instaló el sitio.
+
+- **Un sitio instalado de nuevo con la pantalla de instalación de v8.0**: las pantallas de Exment están en "/app" (`ADMIN_ROUTE_PREFIX=app`). Sin embargo, al principio, al abrir "/" se pasa a "/app" (en un sitio cuyo `.env` tiene `EXMENT_MANAGE_ROUTE_PREFIX`). Para poner el sitio para usuarios finales en "/", ponga `EXMENT_MANAGE_ROUTE_PREFIX=` (vacío) en `.env` (este valor es para versiones posteriores y todavía no se usa en v8.0). Además, la API está en "/api" y "/oauth", así que en el sitio para usuarios finales no use URL que empiecen por estas ni por las palabras que usa Exment (`publicform`, `forms`, `install`, `files`, etc.).
+- **Un sitio actualizado a v8.0**: las URL siguen como estaban antes de la actualización.
+  - En un sitio instalado de nuevo con v7.2.1 a v7.3, las pantallas de Exment están en "/". Para poner el sitio para usuarios finales en "/", ponga `ADMIN_ROUTE_PREFIX` de `.env` en "admin" u otro valor.
+  - En un sitio instalado antes de v7.2.1, las pantallas de Exment están en "/admin". "/" se puede usar tal cual para el sitio para usuarios finales.
+
+Para más detalles, consulte [Cambiar o eliminar el "admin" incluido en la URL](/es/additional_prefix).
 
 ■ Endpoint "/"
 ![Pantalla de creación de un sitio para usuarios finales](../ja/img/public_site/public_site2.png)
 
-■ Endpoint "/admin"
+■ Endpoint "/admin" (las pantallas de Exment; son las mismas pantallas en un sitio en "/app")
 ![Pantalla de creación de un sitio para usuarios finales](../ja/img/public_site/public_site3.png)
 
 ## Creación de las páginas

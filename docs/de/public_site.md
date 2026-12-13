@@ -20,19 +20,27 @@ Die Reihenfolge ist wie folgt.
 ![Bildschirm der Website für Endbenutzer](../ja/img/public_site/public_site1.png)
 
 ## Zugriff prüfen
-Auf die Website für Endbenutzer können Sie auch zugreifen, nachdem Exment aufgebaut ist.
+Auf die Website für Endbenutzer können Sie auch zugreifen, nachdem Exment aufgebaut ist. Legen Sie die Website für Endbenutzer unter „/“ und die Bildschirme von Exment unter eine andere URL als „/“.
 
 | Ende der URL | Geöffnete Website |
 |---|---|
-| „/admin“ | Administrator-Website (Exment) |
+| „/app“ | Die Bildschirme von Exment (eine mit dem Einrichtungsbildschirm von v8.0 neu installierte Site) |
+| „/admin“ | Die Bildschirme von Exment (eine vor v7.2.1 installierte Site oder eine Site, deren `ADMIN_ROUTE_PREFIX` auf „admin“ steht) |
 | „/“ | Website für Endbenutzer |
 
-- Um die Website für Endbenutzer unter „/“ zu legen, setzen Sie `ADMIN_ROUTE_PREFIX` in der `.env` auf „admin“. Der Grund: Bei einer neuen Installation ab v7.2.1 liegt Exment standardmäßig unter „/“. Einzelheiten finden Sie unter [„admin“ in der URL ändern oder entfernen](/de/additional_prefix).
+Wo die Bildschirme von Exment liegen, hängt von der Version ab, mit der die Site installiert wurde.
+
+- **Mit dem Einrichtungsbildschirm von v8.0 neu installierte Site**: Die Bildschirme von Exment liegen unter „/app“ (`ADMIN_ROUTE_PREFIX=app`). Zunächst leitet „/“ jedoch auf „/app“ weiter (bei einer Site, deren `.env` `EXMENT_MANAGE_ROUTE_PREFIX` enthält). Um die Website für Endbenutzer unter „/“ zu legen, setzen Sie in der `.env` `EXMENT_MANAGE_ROUTE_PREFIX=` (leer) (dieser Wert ist für spätere Versionen gedacht und wird in v8.0 noch nicht verwendet). Außerdem liegt die API unter „/api“ und „/oauth“; verwenden Sie daher auf der Website für Endbenutzer keine URLs, die damit oder mit von Exment verwendeten Wörtern (`publicform`, `forms`, `install`, `files` usw.) beginnen.
+- **Auf v8.0 aktualisierte Site**: Die URLs bleiben wie vor der Aktualisierung.
+  - Bei einer mit v7.2.1 bis v7.3 neu installierten Site liegen die Bildschirme von Exment unter „/“. Um die Website für Endbenutzer unter „/“ zu legen, setzen Sie `ADMIN_ROUTE_PREFIX` in der `.env` auf „admin“ o. Ä.
+  - Bei einer vor v7.2.1 installierten Site liegen die Bildschirme von Exment unter „/admin“. „/“ kann direkt für die Website für Endbenutzer verwendet werden.
+
+Einzelheiten finden Sie unter [„admin“ in der URL ändern oder entfernen](/de/additional_prefix).
 
 ■ Endpunkt „/“
 ![Bildschirm der Website für Endbenutzer](../ja/img/public_site/public_site2.png)
 
-■ Endpunkt „/admin“
+■ Endpunkt „/admin“ (die Bildschirme von Exment; bei einer Site unter „/app“ dieselben Bildschirme)
 ![Bildschirm der Website für Endbenutzer](../ja/img/public_site/public_site3.png)
 
 ## Seiten erstellen

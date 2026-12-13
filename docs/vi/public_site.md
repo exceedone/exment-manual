@@ -20,19 +20,27 @@ Thứ tự làm như sau.
 ![Màn hình xây dựng site cho người dùng](../ja/img/public_site/public_site1.png)
 
 ## Kiểm tra truy cập
-Site cho người dùng vẫn truy cập được sau khi đã cài đặt Exment.
+Site cho người dùng vẫn truy cập được sau khi đã cài đặt Exment. Đặt site cho người dùng ở "/", và các màn hình của Exment ở một URL khác "/".
 
 | Cuối URL | Site được mở |
 |---|---|
-| "/admin" | Site quản trị (Exment) |
+| "/app" | Các màn hình của Exment (site cài mới bằng màn hình cài đặt của v8.0) |
+| "/admin" | Các màn hình của Exment (site cài trước v7.2.1, hoặc site đã đặt `ADMIN_ROUTE_PREFIX` thành "admin") |
 | "/" | Site cho người dùng |
 
-- Để đặt site cho người dùng ở "/", hãy đặt `ADMIN_ROUTE_PREFIX` trong `.env` thành "admin". Lý do: với bản cài đặt mới từ v7.2.1 trở lên, mặc định Exment nằm ở "/". Chi tiết vui lòng xem [Thay đổi hoặc xóa "admin" trong URL](/vi/additional_prefix).
+Các màn hình của Exment nằm ở URL nào tùy thuộc vào phiên bản dùng khi cài site.
+
+- **Site cài mới bằng màn hình cài đặt của v8.0**: các màn hình của Exment nằm ở "/app" (`ADMIN_ROUTE_PREFIX=app`). Tuy nhiên, ban đầu khi mở "/" sẽ chuyển sang "/app" (với site có `EXMENT_MANAGE_ROUTE_PREFIX` trong `.env`). Để đặt site cho người dùng ở "/", hãy đặt `EXMENT_MANAGE_ROUTE_PREFIX=` (trống) trong `.env` (giá trị này dành cho các phiên bản sau, v8.0 chưa dùng). Ngoài ra, API nằm ở "/api" và "/oauth", nên trên site cho người dùng, đừng dùng URL bắt đầu bằng những từ này hoặc những từ mà Exment dùng (`publicform`, `forms`, `install`, `files` v.v.).
+- **Site đã cập nhật lên v8.0**: URL giữ nguyên như trước khi cập nhật.
+  - Với site cài mới bằng v7.2.1 đến v7.3, các màn hình của Exment nằm ở "/". Để đặt site cho người dùng ở "/", hãy đặt `ADMIN_ROUTE_PREFIX` trong `.env` thành "admin" hoặc giá trị tương tự.
+  - Với site cài trước v7.2.1, các màn hình của Exment nằm ở "/admin". Có thể dùng "/" cho site cho người dùng như hiện tại.
+
+Chi tiết vui lòng xem [Thay đổi hoặc xóa "admin" trong URL](/vi/additional_prefix).
 
 ■ Endpoint "/"
 ![Màn hình xây dựng site cho người dùng](../ja/img/public_site/public_site2.png)
 
-■ Endpoint "/admin"
+■ Endpoint "/admin" (các màn hình của Exment; site ở "/app" cũng là cùng màn hình)
 ![Màn hình xây dựng site cho người dùng](../ja/img/public_site/public_site3.png)
 
 ## Tạo trang

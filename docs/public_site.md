@@ -20,19 +20,27 @@ The order of the work is as follows.
 ![Screen of a site for end users](ja/img/public_site/public_site1.png)
 
 ## Checking the access
-You can access the site for end users even after Exment has been set up.
+You can access the site for end users even after Exment has been set up. Put the site for end users at "/", and the screens of Exment at a URL other than "/".
 
 | End of the URL | Site that opens |
 |---|---|
-| "/admin" | The administrator site (Exment) |
+| "/app" | The screens of Exment (a site newly installed with the setup screen of v8.0) |
+| "/admin" | The screens of Exment (a site installed before v7.2.1, or a site whose `ADMIN_ROUTE_PREFIX` is set to "admin") |
 | "/" | The site for end users |
 
-- To put the site for end users at "/", set `ADMIN_ROUTE_PREFIX` in `.env` to "admin". This is because, in a new installation of v7.2.1 or later, Exment is at "/" by default. See [Change / delete "admin" included in URL](/additional_prefix) for details.
+Where the screens of Exment are depends on the version the site was installed with.
+
+- **A site newly installed with the setup screen of v8.0**: the screens of Exment are at "/app" (`ADMIN_ROUTE_PREFIX=app`). At first, however, opening "/" moves on to "/app" (on a site whose `.env` has `EXMENT_MANAGE_ROUTE_PREFIX`). To put the site for end users at "/", set `EXMENT_MANAGE_ROUTE_PREFIX=` (empty) in `.env` (this value is for later versions and is not used yet in v8.0). Also, the API is at "/api" and "/oauth", so on the site for end users, do not use URLs that start with these or with the words that Exment uses (`publicform`, `forms`, `install`, `files` and so on).
+- **A site updated to v8.0**: the URLs stay as they were before the update.
+  - On a site newly installed with v7.2.1 to v7.3, the screens of Exment are at "/". To put the site for end users at "/", set `ADMIN_ROUTE_PREFIX` in `.env` to "admin" or the like.
+  - On a site installed before v7.2.1, the screens of Exment are at "/admin". "/" can be used for the site for end users as it is.
+
+See [Change / delete "admin" included in URL](/additional_prefix) for details.
 
 ■ Endpoint "/"
 ![Screen of a site for end users](ja/img/public_site/public_site2.png)
 
-■ Endpoint "/admin"
+■ Endpoint "/admin" (the screens of Exment; the same screens on a site at "/app")
 ![Screen of a site for end users](ja/img/public_site/public_site3.png)
 
 ## Making the pages
