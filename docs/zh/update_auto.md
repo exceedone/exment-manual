@@ -139,6 +139,8 @@ home_path='/home/xxx'
     - Newtonsoft.Json.dll
 ```
 
+> ExmentAutoUpdate.exe 可能找不到新版本（因为它检查的是旧地址）。请在任务计划程序中直接运行 ExmentUpdateWindows.bat，或者手动更新。
+
 **(2) 登记到任务计划程序**
 
 1. 在 Windows 的菜单中输入“task”，启动任务计划程序。  
