@@ -12,27 +12,30 @@
 ## v7.3.10 (2026/12/13)
 <span class="red bold">【重要】アップデートの手順（すべてのサイトで同じです）</span>
 
-1. バックアップを取ります（データベースと Exment のフォルダー。[バックアップ](/ja/backup)）。
-2. Exment のフォルダーで、次の 1 行を貼り付けて実行します（7.3.10 へ）。
+入れ方に関係なく、版が 7.3.9 以前（7.2 系は 7.2.13 以前）のままなら、次の手順を一度だけ行ってください（自動で composer update している方も同じです。行わないと、エラーなしで前の版のまま止まります）。7.3.10（7.2 系は 7.2.14）以上になっていれば、何もしなくてかまいません。版は、システム管理者でログイン → 左のメニューの「システム設定」→「システムのバージョン情報」の「現在のバージョン」で確認できます。
 
-~~~
-composer config audit.ignore PKSA-2q83-1815-s24b && composer remove --no-update aacotroneo/laravel-saml2 && composer remove --dev --no-update laravel/pint && composer require --no-update "exceedone/exment:^7.3.10" "onelogin/php-saml:^4.6" "robrichards/xmlseclibs:^4.0.2" && composer update && php artisan exment:update
-~~~
+1. バックアップを取る
+2. サーバーに入り（SSH など）、Exment のフォルダー（artisan のある所）に移る（例：`cd /var/www/exment`）
+3. 次の 1 行を貼って Enter
 
-自動で composer update している方も、一度だけこの 1 行を流してください（流さないと、エラーなしで前の版のまま止まります）。
+    7.3 用（7.3.10 へ）：
 
-うまくいかないときは、表示されたメッセージを添えて[お問い合わせ](https://exceedone.co.jp/contact-us/)ください。
+    ~~~
+    composer config audit.ignore PKSA-2q83-1815-s24b && composer remove --no-update aacotroneo/laravel-saml2 && composer remove --dev --no-update laravel/pint && composer require --no-update "exceedone/exment:^7.3.10" "onelogin/php-saml:^4.6" "robrichards/xmlseclibs:^4.0.2" && composer update && php artisan exment:update
+    ~~~
+
+4. ブラウザで開いて、いつもどおり使えるか確かめる
 
 <details>
-<summary>詳細（この 1 行で行うこと・注意点）</summary>
+<summary>詳しく</summary>
 
-- この 1 行で行うこと：PDF のライブラリのセキュリティ情報 `PKSA-2q83-1815-s24b` を除外する設定（Composer 2.9 以降で `composer update` が止まらないように。Exment はその機能を使っていません）、使われなくなった `aacotroneo/laravel-saml2` と開発用の `laravel/pint` の削除、新しい SAML のライブラリと Exment の新しいバージョンの指定、`composer update`、`php artisan exment:update`。composer.json にないパッケージの削除は、警告が出るだけで次へ進みます。
-- SAML ログインで、IdP がアサーションを RSA-1.5 で暗号化している場合は、アップデートの前に RSA-OAEP に切り替えてください（onelogin/php-saml 4.6 は、初期設定で RSA-1.5 を受け付けません）。
-- Windows PowerShell 5.1 では `&&` が使えないため、`&&` で区切られたコマンドを 1 行ずつ順に実行してください（PowerShell 7・コマンドプロンプト・Linux はそのまま使えます）。
-- Xserver では、`composer update` を `composer update --ignore-platform-reqs` にしてください（PHP の Sodium 拡張が初期状態でインストールされていないためです）。
-- exment.net の zip から作ったサイトも、同じ 1 行で更新できます。composer.json の PHP 8.2.0 の設定（platform）はそのままでかまいません（`laravel/pint` を外すため、[#2997](https://github.com/exceedone/exment/issues/2997) のエラーも出ません）。
-- `laravel/socialite` と `phpseclib` のエラーが出たときは、`composer require --no-update laravel/socialite:5.30.0` を実行してから、もう一度 `composer update` と `php artisan exment:update` を実行してください。
-- `APP_ENV=production` でターミナルがないサイトは、最後を `php artisan exment:update --force` にしてください。
+- GitHub の exment-boilerplate から作ったサイト（ふつうのインストール方法）は、古い SAML のライブラリ（aacotroneo/laravel-saml2）が書かれているため、composer update だけでは新しい版になりません。この 1 行で新しいライブラリに入れかえます。
+- SAML ログインで、IdP がアサーションを RSA-1.5 で暗号化している場合は、先に IdP の設定を RSA-OAEP に切り替えてください。
+- `composer config audit.ignore PKSA-2q83-1815-s24b` は、Composer 2.9 以降で PDF のライブラリのセキュリティ情報のために composer update が止まらないようにする設定です（Exment はその機能を使っていません）。
+- 開発用の laravel/pint を外すのは、PHP 8.2 の環境（exment.net の zip から作ったサイトを含む）では、Composer 2.9 以降で composer update が止まるためです。
+- Windows PowerShell 5.1 では「&&」が使えません。「&&」で区切られたコマンドを 1 つずつ順に実行してください。
+- Xserver では、composer update を composer update --ignore-platform-reqs にしてください。
+- うまくいかないときは、表示されたメッセージを添えて[お問い合わせ](https://exceedone.co.jp/contact-us/)ください。
 
 </details>
 
@@ -404,27 +407,30 @@ composer config audit.ignore PKSA-2q83-1815-s24b && composer remove --no-update 
 ## v7.2.14 (2026/12/13)
 <span class="red bold">【重要】アップデートの手順（すべてのサイトで同じです）</span>
 
-1. バックアップを取ります（データベースと Exment のフォルダー。[バックアップ](/ja/backup)）。
-2. Exment のフォルダーで、次の 1 行を貼り付けて実行します（7.2 のサイトを 7.2.14 へ）。
+入れ方に関係なく、版が 7.3.9 以前（7.2 系は 7.2.13 以前）のままなら、次の手順を一度だけ行ってください（自動で composer update している方も同じです。行わないと、エラーなしで前の版のまま止まります）。7.3.10（7.2 系は 7.2.14）以上になっていれば、何もしなくてかまいません。版は、システム管理者でログイン → 左のメニューの「システム設定」→「システムのバージョン情報」の「現在のバージョン」で確認できます。
 
-~~~
-composer config audit.ignore PKSA-2q83-1815-s24b && composer remove --no-update aacotroneo/laravel-saml2 && composer remove --dev --no-update laravel/pint && composer require --no-update "exceedone/exment:~7.2.14" "onelogin/php-saml:^4.6" "robrichards/xmlseclibs:^4.0.2" && composer update && php artisan exment:update
-~~~
+1. バックアップを取る
+2. サーバーに入り（SSH など）、Exment のフォルダー（artisan のある所）に移る（例：`cd /var/www/exment`）
+3. 次の 1 行を貼って Enter
 
-自動で composer update している方も、一度だけこの 1 行を流してください（流さないと、エラーなしで前の版のまま止まります）。
+    7.2 用（7.2.14 へ）：
 
-うまくいかないときは、表示されたメッセージを添えて[お問い合わせ](https://exceedone.co.jp/contact-us/)ください。
+    ~~~
+    composer config audit.ignore PKSA-2q83-1815-s24b && composer remove --no-update aacotroneo/laravel-saml2 && composer remove --dev --no-update laravel/pint && composer require --no-update "exceedone/exment:~7.2.14" "onelogin/php-saml:^4.6" "robrichards/xmlseclibs:^4.0.2" && composer update && php artisan exment:update
+    ~~~
+
+4. ブラウザで開いて、いつもどおり使えるか確かめる
 
 <details>
-<summary>詳細（この 1 行で行うこと・注意点）</summary>
+<summary>詳しく</summary>
 
-- この 1 行で行うこと：PDF のライブラリのセキュリティ情報 `PKSA-2q83-1815-s24b` を除外する設定（Composer 2.9 以降で `composer update` が止まらないように。Exment はその機能を使っていません）、使われなくなった `aacotroneo/laravel-saml2` と開発用の `laravel/pint` の削除、新しい SAML のライブラリと Exment の新しいバージョンの指定、`composer update`、`php artisan exment:update`。composer.json にないパッケージの削除は、警告が出るだけで次へ進みます。
-- SAML ログインで、IdP がアサーションを RSA-1.5 で暗号化している場合は、アップデートの前に RSA-OAEP に切り替えてください（onelogin/php-saml 4.6 は、初期設定で RSA-1.5 を受け付けません）。
-- Windows PowerShell 5.1 では `&&` が使えないため、`&&` で区切られたコマンドを 1 行ずつ順に実行してください（PowerShell 7・コマンドプロンプト・Linux はそのまま使えます）。
-- Xserver では、`composer update` を `composer update --ignore-platform-reqs` にしてください（PHP の Sodium 拡張が初期状態でインストールされていないためです）。
-- exment.net の zip から作ったサイトも、同じ 1 行で更新できます。composer.json の PHP 8.2.0 の設定（platform）はそのままでかまいません（`laravel/pint` を外すため、[#2997](https://github.com/exceedone/exment/issues/2997) のエラーも出ません）。
-- `laravel/socialite` と `phpseclib` のエラーが出たときは、`composer require --no-update laravel/socialite:5.30.0` を実行してから、もう一度 `composer update` と `php artisan exment:update` を実行してください。
-- `APP_ENV=production` でターミナルがないサイトは、最後を `php artisan exment:update --force` にしてください。
+- GitHub の exment-boilerplate から作ったサイト（ふつうのインストール方法）は、古い SAML のライブラリ（aacotroneo/laravel-saml2）が書かれているため、composer update だけでは新しい版になりません。この 1 行で新しいライブラリに入れかえます。
+- SAML ログインで、IdP がアサーションを RSA-1.5 で暗号化している場合は、先に IdP の設定を RSA-OAEP に切り替えてください。
+- `composer config audit.ignore PKSA-2q83-1815-s24b` は、Composer 2.9 以降で PDF のライブラリのセキュリティ情報のために composer update が止まらないようにする設定です（Exment はその機能を使っていません）。
+- 開発用の laravel/pint を外すのは、PHP 8.2 の環境（exment.net の zip から作ったサイトを含む）では、Composer 2.9 以降で composer update が止まるためです。
+- Windows PowerShell 5.1 では「&&」が使えません。「&&」で区切られたコマンドを 1 つずつ順に実行してください。
+- Xserver では、composer update を composer update --ignore-platform-reqs にしてください。
+- うまくいかないときは、表示されたメッセージを添えて[お問い合わせ](https://exceedone.co.jp/contact-us/)ください。
 
 </details>
 
