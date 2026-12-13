@@ -1,7 +1,7 @@
 # アップデート
 Exment を新しいバージョンにアップデートする手順を説明します。このページは、サーバーで作業するインフラ担当者向けです。  
 各バージョンの変更内容は、[リリースノート](/ja/release_note)をご覧ください。  
-`php artisan exment:update` と `php artisan exment:upgrade` のどちらを使うかは、[update と upgrade の違い](/ja/update_vs_upgrade)をご覧ください。
+覚えるコマンドは `php artisan exment:update` だけです。版ごとの使い方と `exment:upgrade` との違いは、[Exment の更新（update と upgrade）](/ja/update_vs_upgrade)をご覧ください。
 
 ## アップデートの流れ
 1. **現在のバージョンを確認する**
@@ -175,7 +175,7 @@ php artisan exment:update
 ~~~
 
 - 新しいバージョンの公開直後は、まだ取得できない場合があります。その場合は、10〜20 分待ってから、もう一度実行してください。
-- `php artisan exment:update` は、新しいプログラムが入ったあとの仕上げ（データベースの更新など）だけを行います。v7.3.11・v7.2.15 以上では、`php artisan exment:upgrade --force` 1 つで、`composer update` から仕上げまでを行えます（[update と upgrade の違い](/ja/update_vs_upgrade)）。
+- 版ごとに `--force` が要るか、`exment:upgrade` を使うときはいつかは、[Exment の更新（update と upgrade）](/ja/update_vs_upgrade)の早見表をご覧ください。
 - 本番環境（`APP_ENV=production`）では、データベースを更新する前に確認のメッセージが表示されます。対話できない環境（スクリプト・cron・CI）で実行する場合は、`php artisan exment:update --force` を使用してください。
 
 **レンタルサーバー（Xserver など）のとき**
