@@ -8,7 +8,7 @@ Trang này dành cho quản trị viên hệ thống thêm, cập nhật và ho�
 | [Bán hàng (CRM / SFA)](/vi/feature_sales) | Khách hàng, người liên hệ, cơ hội bán hàng, báo giá, đơn hàng, giao hàng, hóa đơn, thanh toán, hoạt động, bảng điều khiển bán hàng | [Bán hàng (ExmentCRM)](/vi/plugin_crm), [Chứng từ (ExmentSales)](/vi/plugin_sales) |
 | [Quản lý tài sản](/vi/pack_asset) | Tài sản, cho mượn, kiểm kê, yêu cầu, bảo trì | [Quản lý tài sản](/vi/plugin_assets), [Hành chính tổng hợp](/vi/plugin_ga) |
 | [Quản lý hợp đồng](/vi/pack_contract) | Hợp đồng, sửa đổi và biên bản ghi nhớ, thời hạn kết thúc và chấm dứt | [Hành chính tổng hợp](/vi/plugin_ga) |
-| [Hành chính](/vi/pack_general) (Exment 7.4) | Đặt phòng và thiết bị, lịch kiểm tra, thời hạn hồ sơ và gia hạn | [Hành chính tổng hợp](/vi/plugin_ga) |
+| [Hành chính](/vi/pack_general) (Exment 8.0) | Đặt phòng và thiết bị, lịch kiểm tra, thời hạn hồ sơ và gia hạn | [Hành chính tổng hợp](/vi/plugin_ga) |
 | [Nhân sự](/vi/pack_hr) | Danh sách nhân viên, thủ tục vào làm và nghỉ việc, công việc cần làm | [Nhân sự](/vi/plugin_hr) |
 | [Đề nghị và phê duyệt](/vi/pack_request) | Tờ trình phê duyệt, thanh toán chi phí, công tác, thanh toán, nghỉ phép | [Đề nghị và phê duyệt](/vi/plugin_requests) |
 

@@ -47,7 +47,7 @@ Exmentでは、[laravel/passport](https://github.com/laravel/passport)を使用�
 ## システム設定変更
 ExmentでAPIを使用するには、メニュー「管理者設定 > システム設定」より、「APIを使用する」をYESに変更してください。
 
-> ※URL は、「/admin」が付かない標準の設定（v7.2.1 以降に新規インストールしたサイト）の場合です。`.env` の `ADMIN_ROUTE_PREFIX` に値が設定されている場合（それより前のバージョンでインストールしたサイトは「admin」）は、サイトの URL のあとにその値を追加してください（例：`http(s)://(ExmentのURL)/admin/oauth/token`）。詳しくは[URLに含む「admin」の変更・削除](/ja/additional_prefix)をご覧ください。
+> ※API の URL は、v8.0 のセットアップの画面で新しく入れたサイトの形です（`http(s)://(ExmentのURL)/oauth/token`）。v7.2.1 より前に入れたサイトは、画面と同じく `/admin` を足します（例：`http(s)://(ExmentのURL)/admin/oauth/token`）。v7.2.1〜v7.3 で入れたサイトは、このままです。アップデートしても URL は変わりません。詳しくは[URLに含む「admin」の変更・削除](/ja/additional_prefix)をご覧ください。
 
 ## APIを使える人（7.3.0）
 Exment 7.3.0 から、API を使える人を決められます。システム設定の［詳細設定］の「API を使えるユーザー」で、ユーザー・組織（その下の組織も）・役割グループを選びます。
@@ -449,7 +449,7 @@ Authorization: Bearer eyJ0eXAiOiJKV1Qi......
 }
 ~~~
 
-> ※URL は、「/admin」が付かない標準の設定（v7.2.1 以降に新規インストールしたサイト）の場合です。`.env` の `ADMIN_ROUTE_PREFIX` に値が設定されている場合（それより前のバージョンでインストールしたサイトは「admin」）は、サイトの URL のあとにその値を追加してください（例：`http(s)://(ExmentのURL)/admin/oauth/token`）。詳しくは[URLに含む「admin」の変更・削除](/ja/additional_prefix)をご覧ください。
+> ※API の URL は、v8.0 のセットアップの画面で新しく入れたサイトの形です（`http(s)://(ExmentのURL)/oauth/token`）。v7.2.1 より前に入れたサイトは、画面と同じく `/admin` を足します（例：`http(s)://(ExmentのURL)/admin/oauth/token`）。v7.2.1〜v7.3 で入れたサイトは、このままです。アップデートしても URL は変わりません。詳しくは[URLに含む「admin」の変更・削除](/ja/additional_prefix)をご覧ください。
 
 ## 例：curl で「顧客」テーブルのデータを読む
 バッチ用のユーザーで、テーブル名 `customer` のデータを取得するまでの一連の手順の例です。

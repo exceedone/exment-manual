@@ -82,7 +82,7 @@ Lưu ý: chế độ xem về cơ bản chỉ hiển thị màn hình danh sách
     - function: method trong Controller sẽ được chạy
     - Ví dụ: khi plugin_name là "KanbanView", uri chỉ định trong config.json là "update" và method chỉ định là "post" thì là "http(s)://(URL của Exment)/plugins/kanban_view/update (method: POST)".
 
-> Lưu ý: URL trên là của cài đặt chuẩn không có "/admin" (site cài mới từ v7.2.1 trở đi). Nếu `ADMIN_ROUTE_PREFIX` trong `.env` có giá trị (site cài từ phiên bản trước là "admin"), hãy thêm giá trị đó vào sau URL của site (ví dụ: `http(s)://(URL của Exment)/admin/plugins/kanban_view/update`). Chi tiết vui lòng xem [Thay đổi hoặc bỏ "admin" trong URL](/vi/additional_prefix).
+> ※ URL được viết không có tiền tố. Site cài mới bằng màn hình thiết lập của v8.0 thì thêm `/app` (ví dụ: `http(s)://(URL của Exment)/app/plugins/kanban_view/update`). Site cài trước v7.2.1 thì thêm `/admin` (ví dụ: `http(s)://(URL của Exment)/admin/plugins/kanban_view/update`). Site cài bằng v7.2.1 đến v7.3 thì dùng nguyên như vậy. Cập nhật không làm thay đổi URL. Chi tiết vui lòng xem [Thay đổi hoặc bỏ "admin" trong URL](/vi/additional_prefix).
 
 
 ### Tạo tệp Plugin

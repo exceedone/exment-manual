@@ -1,7 +1,8 @@
 # Thay đổi hoặc xóa "admin" trong URL
 Giá trị đặt ở đầu URL của màn hình Exment (như "/admin") được quyết định bằng `ADMIN_ROUTE_PREFIX` trong `.env`.
 
-- **Site cài mới từ v7.2.1 trở đi**: mặc định không thêm gì. Ví dụ: http://localhost
+- **Site cài mới bằng màn hình thiết lập của v8.0**: các màn hình ở "app". Ví dụ: http://localhost/app . API ở `/api` (xem phần về ba tiền tố của màn hình thiết lập ở dưới).
+- **Site cài mới bằng v7.2.1 đến v7.3**: mặc định không thêm gì. Ví dụ: http://localhost
 - **Site đã cài bằng phiên bản trước**: có "admin" (`ADMIN_ROUTE_PREFIX=admin`, hoặc không có thiết lập và vẫn theo mặc định cũ). Ví dụ: http://localhost/admin . Dù cập nhật cũng không thay đổi.
 
 Các URL trong tài liệu này được viết theo thiết lập mặc định là không thêm gì. Với site có "admin" hoặc giá trị khác, hãy thêm giá trị đó vào sau URL của site khi đọc (ví dụ: `(URL của Exment)/auth/login` → `(URL của Exment)/admin/auth/login`).

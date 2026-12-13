@@ -135,7 +135,7 @@ ln -s $HOME/(域名)/laravel/exment/public $HOME/(域名)/public_html
 
 这样，打开 Exment 的准备就完成了。  
 请按照[安装步骤](/zh/quickstart)完成设置。  
-※v7.2.1 以后，用这个 URL 就可以打开 Exment。`.env` 的 `ADMIN_ROUTE_PREFIX` 中有“admin”的站点（用以前的版本安装的站点），请在 URL 的末尾加上“/admin”。  
+※设置从这个 URL 开始。用 v8.0 的设置画面安装后，画面的 URL 末尾会加上“/app”（在设置中改过时为该值）。v7.2.1 之前安装的站点（`.env` 的 `ADMIN_ROUTE_PREFIX` 为“admin”）请加上“/admin”。  
 
 
 #### 命令和 cron 使用的 PHP
@@ -294,7 +294,7 @@ ln -s $HOME/laravel/exment/public $HOME/www/exment
 
 这样，打开 Exment 的准备就完成了。  
 请按照[安装步骤](/zh/quickstart)完成设置。  
-※v7.2.1 以后，用这个 URL 就可以打开 Exment。`.env` 的 `ADMIN_ROUTE_PREFIX` 中有“admin”的站点（用以前的版本安装的站点），请在 URL 的末尾加上“/admin”。  
+※设置从这个 URL 开始。用 v8.0 的设置画面安装后，画面的 URL 末尾会加上“/app”（在设置中改过时为该值）。v7.2.1 之前安装的站点（`.env` 的 `ADMIN_ROUTE_PREFIX` 为“admin”）请加上“/admin”。  
 
 
 

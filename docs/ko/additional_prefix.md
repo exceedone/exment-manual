@@ -1,7 +1,8 @@
 # URL에 포함되는 "admin"의 변경·삭제
 Exment 화면의 URL 앞에 붙는 값("/admin" 등)은 `.env`의 `ADMIN_ROUTE_PREFIX`로 정합니다.
 
-- **v7.2.1 이후에 새로 설치한 사이트**: 기본으로는 아무것도 붙지 않습니다. 예: http://localhost
+- **v8.0의 설정 화면에서 새로 설치한 사이트**: 화면은 "app"입니다. 예: http://localhost/app . API는 `/api`입니다(아래의 "설정 화면의 앞부분 3개").
+- **v7.2.1~v7.3에서 새로 설치한 사이트**: 기본으로는 아무것도 붙지 않습니다. 예: http://localhost
 - **이전 버전으로 설치한 사이트**: "admin"이 붙어 있습니다(`ADMIN_ROUTE_PREFIX=admin`, 또는 설정이 없어 이전 기본값 그대로). 예: http://localhost/admin . 업데이트해도 바뀌지 않습니다.
 
 이 매뉴얼의 URL은 아무것도 붙지 않는 기본 설정으로 적었습니다. "admin" 등이 붙어 있는 사이트에서는 사이트의 URL 뒤에 그 값을 더해서 읽으십시오(예: `(Exment의 URL)/auth/login` → `(Exment의 URL)/admin/auth/login`).

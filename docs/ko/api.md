@@ -19,7 +19,7 @@ Exment에서는 [laravel/passport](https://github.com/laravel/passport)를 사�
 ## 시스템 설정 변경
 Exment에서 API를 사용하려면 메뉴 "관리자 설정 > 시스템 설정"에서 "API 사용"을 YES로 바꿔 주십시오.
 
-> ※URL은 "/admin"이 붙지 않는 표준 설정(v7.2.1 이상에서 새로 설치한 사이트)의 경우입니다. `.env` 의 `ADMIN_ROUTE_PREFIX` 에 값이 있는 경우(이전 버전에서 설치한 사이트는 "admin")에는 사이트 URL 뒤에 그 값을 붙여 주십시오(예: `http(s)://(Exment의 URL)/admin/oauth/token`). 자세한 내용은 [URL에 포함된 "admin"의 변경·삭제](/ko/additional_prefix)를 참조하십시오.
+> ※API의 URL은 v8.0의 설정 화면에서 새로 설치한 사이트의 형태입니다(`http(s)://(Exment의 URL)/oauth/token`). v7.2.1 이전에 설치한 사이트는 화면과 같이 `/admin`을 붙입니다(예: `http(s)://(Exment의 URL)/admin/oauth/token`). v7.2.1~v7.3에서 설치한 사이트는 그대로입니다. 업데이트해도 URL은 바뀌지 않습니다. 자세한 내용은 [URL에 포함된 "admin"의 변경·삭제](/ko/additional_prefix)을 참조하십시오.
 
 ## API 인증 방법
 인증 방식은 3가지입니다. 사용 방법에 맞는 것을 골라 주십시오.
@@ -411,7 +411,7 @@ Authorization: Bearer eyJ0eXAiOiJKV1Qi......
 }
 ~~~
 
-> ※URL은 "/admin"이 붙지 않는 표준 설정(v7.2.1 이상에서 새로 설치한 사이트)의 경우입니다. `.env` 의 `ADMIN_ROUTE_PREFIX` 에 값이 있는 경우(이전 버전에서 설치한 사이트는 "admin")에는 사이트 URL 뒤에 그 값을 붙여 주십시오(예: `http(s)://(Exment의 URL)/admin/oauth/token`). 자세한 내용은 [URL에 포함된 "admin"의 변경·삭제](/ko/additional_prefix)를 참조하십시오.
+> ※API의 URL은 v8.0의 설정 화면에서 새로 설치한 사이트의 형태입니다(`http(s)://(Exment의 URL)/oauth/token`). v7.2.1 이전에 설치한 사이트는 화면과 같이 `/admin`을 붙입니다(예: `http(s)://(Exment의 URL)/admin/oauth/token`). v7.2.1~v7.3에서 설치한 사이트는 그대로입니다. 업데이트해도 URL은 바뀌지 않습니다. 자세한 내용은 [URL에 포함된 "admin"의 변경·삭제](/ko/additional_prefix)을 참조하십시오.
 
 ## 토큰 갱신
 액세스 토큰은 일정한 시간이 지나면 유효 기간이 끝나 사용할 수 없게 됩니다.  
