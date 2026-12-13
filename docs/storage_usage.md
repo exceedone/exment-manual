@@ -1,7 +1,7 @@
 # Storage usage
-A page to see how the storage of the site is used (the database, attachments, backups, logs, temporary files and others) and to delete the old temporary files a process left behind. Open it from "Settings: System" → "Storage usage" (on a site used since an earlier version, "Admin Setting" → "Storage usage"; the URL is `/storage_usage`).
+A page to see how the storage of the site is used (the database, attachments, backups, logs, temporary files and others) and to delete the old temporary files a process left behind. Open it from "Admin: Tools" → "Storage usage" (on a site updated from v7.3, "Settings: System" or "Admin Setting" → "Storage usage" until you arrange the menu into the groups of 8.0; the URL is `/storage_usage`).
 
-* This page is available in Exment v7.4.0 and later.  
+* This page is available in Exment v8.0.0 and later.  
 * Only system administrators can open this page.
 
 ## Getting started
