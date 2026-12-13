@@ -98,6 +98,59 @@
 - <span class="red bold">MCP の答えの電話番号・メールアドレスなどが「＊＊＊」になります。</span>伏せ字は初期値で「使う」です（更新したサイトも同じです）。AI に読ませたい形は、「BYO AI：伏せ字」の画面でオフにしてください。
 - 「サーバーで自動」の AI 作業者を使うときは、`composer require anthropic-ai/sdk` でパッケージを入れ、キューの `retry_after` を AI の作業の時間より長くしてください（[BYO AI：AI エージェント](/ja/byo_ai)の「サーバーで自動」）。
 
+## v7.3.11 (2026/12/XX)
+<span class="red bold">アップデートの手順</span>
+
+7.3.10 以前からは、いつもの手順で上がります。
+
+1. バックアップを取る
+2. いつもの `composer update`（zip で入れたサイトは差しかえ）のあと、`php artisan exment:update --force`
+3. 版が 7.3.11 になったか確かめる（システム管理者でログイン → 左のメニューの「システム設定」→「システムのバージョン情報」の「現在のバージョン」）
+
+**版が変わらないとき、または SAML ログインで「止めています」と出るとき**は、サーバーの Exment のフォルダー（artisan のある所）で、次を一度だけ実行してください。
+
+~~~
+php artisan exment:upgrade
+~~~
+
+このコマンドは 7.3.11 から使えます。7.3.10 以前のままで、このコマンドがないときは、「詳しく」の 1 行を使ってください。
+
+<details>
+<summary>詳しく</summary>
+
+- **1 行の手順（`exment:upgrade` が使えないとき）**
+
+    ~~~
+    composer config audit.ignore PKSA-2q83-1815-s24b && composer remove --no-update aacotroneo/laravel-saml2 && composer remove --dev --no-update laravel/pint && composer require --no-update "exceedone/exment:^7.3.10" "onelogin/php-saml:^4.6" "robrichards/xmlseclibs:^4.0.2" && composer update -W && php artisan exment:update --force
+    ~~~
+
+- **`php artisan exment:upgrade` がすること**：先にサーバーを確かめ、composer.json と composer.lock の写しを取り、composer.json の要るところだけを書きかえ（上の 1 行と同じ内容）、Exment のバックアップを取って、`composer update` と `php artisan exment:update --force` を行います。composer が失敗したときは、composer.json と composer.lock を元に戻します。`--dry-run` を付けると、することを見せるだけで、何も変えません。
+- **SAML ログインが止まることがある理由**：composer.json に古い SAML の部品（`aacotroneo/laravel-saml2`、`onelogin/php-saml` 3.x）が残っているサイトも、`composer update` で 7.3.11 に上がるようになりました。古い SAML の部品が残っているあいだは SAML ログインを止め、ログイン画面とダッシュボードで、管理者に `php artisan exment:upgrade` の実行をお知らせします。**パスワードでのログインは使えます。** SAML ログインを使っていないサイトでは何も出ません。
+- 更新をサーバーの運用者が行うサーバーでは、`exment:upgrade` は使えません（`EXMENT_UPGRADE_COMMAND`）。
+- Windows PowerShell 5.1 では「&&」が使えません。「&&」で区切られたコマンドを 1 つずつ順に実行してください。
+- Xserver では `--ignore-platform-reqs` を付けてください（`php artisan exment:upgrade --ignore-platform-reqs`、1 行の手順では `composer update -W --ignore-platform-reqs`）。
+- うまくいかないときは、表示されたメッセージを添えて[お問い合わせ](https://exceedone.co.jp/contact-us/)ください。
+
+</details>
+
+- データベースの更新はありません。
+1. アップデート
+    - composer.json に古い SAML の部品が残っていても、`composer update` で新しい版に上がるようにしました。残っているあいだは SAML ログインを止め、管理者に実行するコマンドをお知らせします。パスワードでのログインは使えます（[#3010](https://github.com/exceedone/exment/pull/3010)）
+    - 新しいコマンド `php artisan exment:upgrade`：そのサイトの系列のいちばん新しい版に、1 回で上げます（[#3007](https://github.com/exceedone/exment/pull/3007)）
+    - ダッシュボードとセキュリティチェック：composer.json のために Exment が上がらないとき、システム管理者に直し方をお知らせします（[#3004](https://github.com/exceedone/exment/pull/3004)）
+    - SAML：SAML のライブラリを入れるコマンドの案内で、`laravel/socialite` を 5.30.0 にそろえます（[#2981](https://github.com/exceedone/exment/pull/2981)）
+1. セキュリティチェック
+    - アプリケーションキーを変えたあと、前のキーの中に既知のキーが残っているあいだは警告し、残りの手順を出します（[#2988](https://github.com/exceedone/exment/pull/2988)）
+    - インストール：キーが空か、そのサイトのものでないときは、新しいアプリケーションキーを作ります。インストール済みのサイトは変えません（[#2975](https://github.com/exceedone/exment/pull/2975)）
+1. 不具合の修正
+    - 選択肢の列：`[` と `]` の両方を含む値（たとえば `AAA[BBB]CCC`）が、一覧と詳細の画面で空になっていました（[#2994](https://github.com/exceedone/exment/pull/2994)）
+    - 言語：言語を切りかえたあと、通知のベルとワークフローのタスクも、すぐに新しい言語で出します（[#2986](https://github.com/exceedone/exment/pull/2986)）
+    - ないプラグインのコードの編集、設定していないログイン画面の画像・ファビコンで、エラー（500）でなく「見つかりません」（404）を返します（[#2974](https://github.com/exceedone/exment/pull/2974)）
+    - バックアップ：`php artisan exment:backup` は、ファイルを保存できないとき、データベースにつながらないときに、わかるメッセージを出して失敗します（[#3012](https://github.com/exceedone/exment/pull/3012)）
+    - リストア：サイトの `EXMENT_DB_DUMP_OPTIONS` と `EXMENT_DB_RESTORE_OPTIONS` をそのまま残します（[#2996](https://github.com/exceedone/exment/pull/2996)）
+1. そのほか
+    - テスト：前にコードを壊したことのある 3 種類のまちがいを見つけるチェックを足しました（[#2991](https://github.com/exceedone/exment/pull/2991)）
+
 ## v7.3.10 (2026/12/13)
 <span class="red bold">【重要】アップデートの手順（すべてのサイトで同じです）</span>
 
