@@ -57,6 +57,7 @@ Exment 本体的新功能。现在有下面这些。
 | ---- | ---- | ---- |
 | 模板中的插件 | 模板带上其表所需的插件（[模板](/zh/template)） | `template_plugins` |
 | 公开站点 | 公开表单也可在公开站点前缀（`EXMENT_PUBLIC_ROUTE_PREFIX`）之下的 `forms` 打开，例如 `/forms/...`。`/publicform/...` 的 URL 继续可用 | `public_site` |
+| 业务自动化 | 以数据的创建・更新、工作流、固定时间、按钮为触发条件，自动进行值的更新・数据的创建・通知・Webhook。只有系统管理员可以使用。[业务自动化](/zh/automation) | `automations` |
 | 类型列（存储方式转换） | 试验性功能。见下文 | `storage_conversion` |
 
 #### 类型列（存储方式转换，试验性）

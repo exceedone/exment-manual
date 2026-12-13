@@ -82,6 +82,7 @@ Cột trạng thái hiện như sau.
 | ---- | ---- | ---- |
 | Plugin trong mẫu | Mẫu mang theo các plugin mà bảng của nó cần ([Mẫu](/vi/template)) | `template_plugins` |
 | Site công khai | Biểu mẫu công khai cũng mở ở `forms` dưới tiền tố của site công khai (`EXMENT_PUBLIC_ROUTE_PREFIX`), ví dụ `/forms/...`. Các URL `/publicform/...` vẫn dùng được | `public_site` |
+| Tự động hóa | Lấy việc tạo hoặc cập nhật dữ liệu, quy trình, giờ cố định hoặc nút làm điều kiện kích hoạt, tự động cập nhật giá trị, tạo dữ liệu, gửi thông báo và webhook. Chỉ quản trị viên hệ thống dùng được. [Tự động hóa](/vi/automation) | `automations` |
 | Cột có kiểu (chuyển đổi cách lưu) | Thử nghiệm. Xem bên dưới | `storage_conversion` |
 
 #### Cột có kiểu (chuyển đổi cách lưu, thử nghiệm)

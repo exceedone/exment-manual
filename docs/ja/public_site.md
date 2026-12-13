@@ -20,19 +20,27 @@ Exment では、エンドポイント（URL の入り口）を変更すること
 ![利用者向けサイト構築画面](img/public_site/public_site1.png)
 
 ## アクセス確認
-利用者向けサイトは、Exment を構築したあとでもアクセスできます。
+利用者向けサイトは、Exment を構築したあとでもアクセスできます。利用者向けサイトは「/」に、Exment の画面は「/」以外の URL に置きます。
 
 | URL の末尾 | 開くサイト |
 |---|---|
-| 「/admin」 | 管理者サイト(Exment) |
+| 「/app」 | Exment の画面（v8.0 のセットアップの画面で新しく入れたサイト） |
+| 「/admin」 | Exment の画面（v7.2.1 より前に入れたサイト、または `ADMIN_ROUTE_PREFIX` を「admin」にしたサイト） |
 | 「/」 | 利用者向けサイト |
 
-- 利用者向けサイトを「/」に配置するには、`.env` の `ADMIN_ROUTE_PREFIX` を「admin」に設定してください。v7.2.1 以降に新規インストールした環境では、初期状態で Exment が「/」に配置されているためです。詳しくは[URLに含む「admin」の変更・削除](/ja/additional_prefix)をご覧ください。
+Exment の画面がどの URL にあるかは、サイトを入れたときの版で変わります。
+
+- **v8.0 のセットアップの画面で新しく入れたサイト**：Exment の画面は「/app」にあります（`ADMIN_ROUTE_PREFIX=app`）。ただし、初めは「/」を開くと「/app」へ移ります（`.env` に `EXMENT_MANAGE_ROUTE_PREFIX` が書いてあるサイト）。利用者向けサイトを「/」に置くには、`.env` を `EXMENT_MANAGE_ROUTE_PREFIX=`（空）にしてください（この値は、あとの版のためのもので、v8.0 ではまだ使いません）。また、API は「/api」「/oauth」にあるので、利用者向けサイトでは、これらと Exment が使う言葉（`publicform`・`forms`・`install`・`files` など）で始まる URL を使わないでください。
+- **v8.0 に上げたサイト**：URL は上げる前のままです。
+  - v7.2.1〜v7.3 で新しく入れたサイトは、Exment の画面が「/」にあります。利用者向けサイトを「/」に置くには、`.env` の `ADMIN_ROUTE_PREFIX` を「admin」などにしてください。
+  - v7.2.1 より前に入れたサイトは、Exment の画面が「/admin」にあります。「/」はそのまま利用者向けサイトに使えます。
+
+詳しくは[URLに含む「admin」の変更・削除](/ja/additional_prefix)をご覧ください。
 
 ■エンドポイント「/」
 ![利用者向けサイト構築画面](img/public_site/public_site2.png)
 
-■エンドポイント「/admin」
+■エンドポイント「/admin」（Exment の画面。「/app」のサイトでも同じ画面です）
 ![利用者向けサイト構築画面](img/public_site/public_site3.png)
 
 ## ページ作成

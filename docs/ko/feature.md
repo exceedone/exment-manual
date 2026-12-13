@@ -57,6 +57,7 @@ Exment 본체의 새 기능입니다. 지금은 다음이 있습니다.
 | ---- | ---- | ---- |
 | 템플릿의 플러그인 | 템플릿에 테이블이 쓰는 플러그인을 넣습니다([템플릿](/ko/template)) | `template_plugins` |
 | 공개 사이트 | 공개 폼을 공개 사이트의 URL 앞부분(`EXMENT_PUBLIC_ROUTE_PREFIX`) 아래의 `forms`에서도 엽니다(예: `/forms/...`). `/publicform/...` URL도 그대로 쓸 수 있습니다 | `public_site` |
+| 업무 자동화 | 데이터의 작성·갱신, 워크플로, 정해진 시각, 버튼을 계기로 값 갱신·데이터 작성·알림·Webhook을 자동으로 실행합니다. 시스템 관리자만 사용할 수 있습니다. [업무 자동화](/ko/automation) | `automations` |
 | 유형 지정 열(저장 방식 변환) | 시험 기능입니다. 아래를 보십시오 | `storage_conversion` |
 
 #### 유형 지정 열(저장 방식 변환, 시험 기능)

@@ -23,6 +23,15 @@
   * [Kiểm tra bảo mật](/vi/security_check)
   * [Giới hạn truy cập theo quốc gia](/vi/country_filter)
   * [Tác vụ theo lịch](/vi/scheduled_jobs)
+  * [Tự động hóa](/vi/automation)
+  * [Thời hạn và tổng hợp hợp đồng](/vi/contract_app)
+  * [Triển vọng bán hàng](/vi/sales_app)
+  * [Tổng quan tài sản](/vi/asset_app)
+  * [Tổng quan nhân sự](/vi/hr_app)
+  * [Tổng quan chi phí](/vi/expense_app)
+  * [Gói và tổng quan hành chính](/vi/general_app)
+  * [Xuất tài liệu thiết kế](/vi/site_spec)
+  * [Mẫu bản ghi](/vi/record_templates)
   * [Chế độ bảo trì](/vi/maintenance)
   * [Thiết kế site (Giao diện và theme)](/vi/site_theme)
   * [(Dành cho người dùng nâng cao) Dự phòng](/vi/redundant)
@@ -63,6 +72,7 @@
   * [Nhập / xuất dữ liệu (bằng lệnh)](/vi/data_cmd_import_export)
   * [Nạp hàng loạt dữ liệu lớn](/vi/data_bulk_insert)
   * [Tìm kiếm](/vi/search)
+    * [Tìm kiếm nội dung tệp đính kèm](/vi/search_file_text)
 
 * 【6. Người dùng / Tổ chức / Nhóm vai trò】
   * [Tổng quan về vai trò và quyền](/vi/permission)

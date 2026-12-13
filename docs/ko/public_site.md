@@ -20,19 +20,27 @@ Exment에서는 엔드포인트(URL의 입구)를 바꾸어, Exment 사이트 �
 ![이용자용 사이트 구축 화면](../ja/img/public_site/public_site1.png)
 
 ## 접근 확인
-이용자용 사이트는 Exment를 구축한 뒤에도 접근할 수 있습니다.
+이용자용 사이트는 Exment를 구축한 뒤에도 접근할 수 있습니다. 이용자용 사이트는 "/"에, Exment 화면은 "/" 이외의 URL에 둡니다.
 
 | URL의 끝 | 열리는 사이트 |
 |---|---|
-| "/admin" | 관리자 사이트(Exment) |
+| "/app" | Exment 화면(v8.0 설정 화면으로 새로 설치한 사이트) |
+| "/admin" | Exment 화면(v7.2.1 이전에 설치한 사이트, 또는 `ADMIN_ROUTE_PREFIX`를 "admin"으로 한 사이트) |
 | "/" | 이용자용 사이트 |
 
-- 이용자용 사이트를 "/"에 두려면 `.env`의 `ADMIN_ROUTE_PREFIX`를 "admin"으로 해 주십시오. v7.2.1 이후에 새로 설치한 환경은 기본적으로 Exment가 "/"에 있기 때문입니다. 자세한 내용은 [URL에 포함된 "admin"의 변경·삭제](/ko/additional_prefix)를 확인해 주십시오.
+Exment 화면이 어느 URL에 있는지는 사이트를 설치한 버전에 따라 다릅니다.
+
+- **v8.0 설정 화면으로 새로 설치한 사이트**: Exment 화면은 "/app"에 있습니다(`ADMIN_ROUTE_PREFIX=app`). 다만 처음에는 "/"를 열면 "/app"으로 이동합니다(`.env`에 `EXMENT_MANAGE_ROUTE_PREFIX`가 쓰여 있는 사이트). 이용자용 사이트를 "/"에 두려면 `.env`를 `EXMENT_MANAGE_ROUTE_PREFIX=`(빈 값)으로 해 주십시오(이 값은 이후 버전을 위한 것으로, v8.0에서는 아직 사용하지 않습니다). 또한 API는 "/api" "/oauth"에 있으므로, 이용자용 사이트에서는 이것들과 Exment가 사용하는 단어(`publicform`·`forms`·`install`·`files` 등)로 시작하는 URL을 사용하지 마십시오.
+- **v8.0으로 업데이트한 사이트**: URL은 업데이트 전 그대로입니다.
+  - v7.2.1~v7.3에서 새로 설치한 사이트는 Exment 화면이 "/"에 있습니다. 이용자용 사이트를 "/"에 두려면 `.env`의 `ADMIN_ROUTE_PREFIX`를 "admin" 등으로 해 주십시오.
+  - v7.2.1 이전에 설치한 사이트는 Exment 화면이 "/admin"에 있습니다. "/"는 그대로 이용자용 사이트에 사용할 수 있습니다.
+
+자세한 내용은 [URL에 포함된 "admin"의 변경·삭제](/ko/additional_prefix)를 확인해 주십시오.
 
 ■엔드포인트 "/"
 ![이용자용 사이트 구축 화면](../ja/img/public_site/public_site2.png)
 
-■엔드포인트 "/admin"
+■엔드포인트 "/admin"(Exment 화면. "/app" 사이트에서도 같은 화면입니다)
 ![이용자용 사이트 구축 화면](../ja/img/public_site/public_site3.png)
 
 ## 페이지 만들기

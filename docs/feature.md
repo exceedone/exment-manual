@@ -105,6 +105,7 @@ Note: whether the API, the public forms and others are used is in the [System se
 | ---- | ---- | ---- |
 | Plugins in templates | A template carries the plugins its tables need ([Template](/template)) | `template_plugins` |
 | Public site | Public forms also open at `forms` under the prefix of the public site (`EXMENT_PUBLIC_ROUTE_PREFIX`), e.g. `/forms/...`. The URLs `/publicform/...` keep working | `public_site` |
+| Automations | With the creation or update of data, a workflow, a set time or a button as the trigger, updates values, makes data, and sends notifications and webhooks automatically. Only system administrators can use it. [Automations](/automation) | `automations` |
 | Typed columns (storage conversion) | Experimental. See below | `storage_conversion` |
 
 #### Typed columns (storage conversion, experimental)
