@@ -139,6 +139,8 @@ home_path='/home/xxx'
     - Newtonsoft.Json.dll
 ```
 
+> ExmentAutoUpdate.exe findet neue Versionen möglicherweise nicht (es prüft eine alte Adresse). Starten Sie ExmentUpdateWindows.bat direkt über die Aufgabenplanung oder aktualisieren Sie von Hand.
+
 **(2) In der Aufgabenplanung registrieren**
 
 1. Geben Sie im Menü von Windows „task“ ein und starten Sie die Aufgabenplanung.  

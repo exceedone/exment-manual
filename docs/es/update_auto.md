@@ -139,6 +139,8 @@ home_path='/home/xxx'
     - Newtonsoft.Json.dll
 ```
 
+> Es posible que ExmentAutoUpdate.exe no encuentre las versiones nuevas (consulta una dirección antigua). Ejecute ExmentUpdateWindows.bat directamente desde el Programador de tareas o actualice a mano.
+
 **(2) Registrar en el Programador de tareas**
 
 1. En el menú de Windows, escriba «task» e inicie el Programador de tareas.  
