@@ -41,8 +41,6 @@ Allgemeines IT-Wissen wie SSH, das Anlegen einer Datenbank oder Linux-Befehle wi
 ### Bei Xserver
 ※Der Betrieb wurde mit dem Tarif X10 geprüft.
 
-<iframe width="560" height="420" src="https://www.youtube.com/embed/RB6i0F2fev0" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-
 **(1) MySQL anlegen**
 
 Legen Sie vorher ein MySQL für Exment an.

@@ -58,8 +58,10 @@ php artisan queue:listen
 在租用服务器等环境中不能让工作进程一直运行时，用 cron 每分钟处理积存的作业（`--stop-when-empty` 表示作业没有了就结束，`--max-time=50` 表示在下一次 cron 之前结束）。php 请用完整路径写与 Web 相同的版本。
 
 ```
-* * * * * cd /(Exment的根目录) && nice -n 15 /usr/bin/php8.3 artisan queue:work --stop-when-empty --max-time=50 >> /dev/null 2>&1
+* * * * * cd /(Exment的根目录) && nice -n 15 /usr/bin/php8.3 artisan queue:work --queue=default,meili-reindex --stop-when-empty --max-time=50 >> /dev/null 2>&1
 ```
+
+> `--queue=default,meili-reindex` 中的“meili-reindex”是重建全文搜索（Meilisearch）索引的队列；`php artisan exment:meili-setup` 会把它设为 `.env` 的 `MEILISEARCH_REINDEX_QUEUE`。不写的话，这个队列的任务永远不会运行，也不会报错。不使用 Meilisearch 时保持原样即可。如果在 `.env` 中改了队列名称，请使用该名称。
 
 这也做不到时，请保持 `QUEUE_CONNECTION=sync`（安装时的值）。
 

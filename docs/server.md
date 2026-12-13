@@ -83,6 +83,8 @@ The database of Exment must be one of the following.
 - MariaDB 10.11 or higher
 - SQL Server 13.0.0 or higher (the automatic backup and restore on the screen do not support it; follow [Backup and restore of SQL Server](/backup_sqlserver))
 
+For MySQL and MariaDB, `local_infile` must be ON on the server (`local_infile=1` under `[mysqld]` in my.cnf, or `SET GLOBAL local_infile=1;`). Restore loads the data of the custom tables with `LOAD DATA LOCAL INFILE`; it is OFF by default on MySQL 8, and then the restore stops before it changes the database. Exment turns on the client side (the PDO option `PDO::MYSQL_ATTR_LOCAL_INFILE`) itself. See [MySQL](/install_mysql) and [Backup](/backup).
+
 ### Database environment construction
 If you have not prepared a database server yet, prepare it first (not needed if you already have one). See the following pages for the steps.
 
@@ -111,16 +113,16 @@ When the environment is ready, install the Exment application by one of the foll
 
 ## Operating environment
 ### server
-- PHP 8.2 or higher (`^8.2.0`). Exment 7.0.0 needs PHP 8.2 or higher, to match the requirements of Laravel 12.
-    - <span class="red bold">The security support of PHP 8.2 ends on December 31, 2026.</span> Please update to PHP 8.3 or higher (8.4 recommended). Exment 7.3.x has been checked on PHP 8.3 and 8.4. PHP 8.5 is planned from Exment 7.4 (7.3.x cannot be installed on PHP 8.5).
+- PHP 8.3 or higher (from Exment 8.0.0, the requirement of Laravel 13). Exment 7.0.0 to 7.3.x needs PHP 8.2 or higher. The security support of PHP 8.2 ends on 2026-12-31, so we recommend 8.3 or higher
     - After updating PHP, run `composer install` in the Exment folder and check that the screens open.
-- Laravel 12.X (from Exment 7.0.0, the Laravel version changed to 12.X)
+- Laravel 13.X (from Exment 8.0.0). Exment 7.0.0 to 7.3.x uses Laravel 12.X
 - Note: Exment v6.x uses PHP 8.2 and Laravel 10.X.
 - Database: one of the following
     - MySQL 8.0 or higher
     - MariaDB 10.11 or higher
     - SQL Server 13.0.0 or higher
 - The gd extension of PHP (with FreeType; `imagettftext` must be usable): used for the PDF of 2D barcode labels. Without it, making the label PDF ends in an error. See [2D Barcode settings](/2d_barcode) for how to check and install it.
+- The dom, xmlreader, xmlwriter, simplexml, iconv, curl and mbstring extensions of PHP: used by [file sharing in WebDAV](/file_server_webdav) (v7.3.2 or later). Exment already needed all of them for Excel files and PDF (nothing new to install).
 
 ### Operation check browser
 - Google Chrome

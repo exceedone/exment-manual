@@ -81,6 +81,15 @@ Después de hacer una de las cosas anteriores, haga clic en "Enviar". La plantil
 Se instala en el sistema la información de tablas, formularios, vistas, paneles, etc. definida en la plantilla.
 
 
+### Plugins en plantillas (v8.0.0 o posterior)
+Cuando «Plugins en plantillas» (`template_plugins`) está activado en [Gestión de funciones](/es/feature) (apagado al principio):
+
+- **Exportar**: elija los plugins que usan las tablas (plugins de eventos, etc.). Se ponen en el zip.
+- **Importar**: se listan los plugins del zip. Solo se instalan cuando un administrador del sistema marca «Instalar también los plugins» y confirma la lista (también los plugins oficiales firmados). Con el comando: `php artisan exment:template-import (archivo zip) --with-plugins`.
+- Un plugin es un programa que se ejecuta en el sitio. Instale plugins sin firma solo desde una plantilla de confianza.
+- Donde la subida de plugins está desactivada (`EXMENT_PLUGIN_UPLOAD_ENABLED=false`), no se instala nada. La importación indica qué plugins se dejaron fuera.
+- Un plugin cuya versión en el sitio es igual o más nueva no se vuelve a instalar.
+
 ### Plantilla incluida "Paquete de solicitudes"
 (Desde la v7.2.1) Es una plantilla que incorpora las solicitudes de aprobación (ringi), los reembolsos de gastos, las solicitudes de viaje de trabajo, las solicitudes de pago y las solicitudes de permiso, junto con el flujo de trabajo de aprobación. Se importa eligiendo "Paquete de solicitudes" en "Plantilla de instalación".
 

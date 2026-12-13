@@ -45,4 +45,19 @@ ADMIN_ROUTE_PREFIX=admin184628
 | 插件(页面) | (Exment的URL)/plugins/(URL) | (Exment的URL)/admin/plugins/(URL) | (Exment的URL)/admin184628/plugins/(URL) |
 
 
+### 安装设置页面的 3 个前缀（v8.0.0 及以后）
+v8.0.0 的安装设置页面有 3 个 URL 前缀栏。
+
+| 栏 | 初始值 | `.env` |
+| ---- | ---- | ---- |
+| 公开站点 | （空） | `EXMENT_PUBLIC_ROUTE_PREFIX` |
+| 画面 | `app`（例：`http://localhost/app`） | `ADMIN_ROUTE_PREFIX` |
+| 设置 | `admin`（为以后的版本预留，暂不使用） | `EXMENT_MANAGE_ROUTE_PREFIX` |
+
+- 用此页面安装的站点，API 与画面分开，位于 `/api` 和 `/oauth`（`EXMENT_API_ROUTE_PREFIX=` 为空）。
+- 从 v7.3 升级的站点保留所有 URL，包括 API（有 “admin” 的站点为 `/admin/api`）。`.env` 中没有 `EXMENT_API_ROUTE_PREFIX` 时，API 像以前一样位于 `ADMIN_ROUTE_PREFIX` 之下。
+- 为 `app` 时，请在本手册中画面的 URL 上加上 `/app`（例：`(Exment URL)/app/auth/login`）。
+- 公开站点的前缀在功能“公开站点”开启时由公开表单使用（[功能管理](/zh/feature)）。
+- 不能使用 Exment 使用的词（`api`、`oauth`、`publicform`、`forms`、`install`、`files` 等）。
+
 [←返回追加设置一览](/zh/quickstart_more)

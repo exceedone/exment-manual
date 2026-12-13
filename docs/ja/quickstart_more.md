@@ -24,6 +24,7 @@
 | ファイルの保存先を、FTP や AWS S3 などに変えたい | [ファイル保存先変更](/ja/additional_file_saveplace) |
 | 添付ファイルのアップロードサイズ・PHP のメモリ・タイムアウトを変えたい | [PHP設定値変更](/ja/additional_php_ini) |
 | Web ページと API を、IP アドレスで制限したい | [IPフィルター](/ja/additional_ip_filter) |
+| 選んだ国からのアクセスだけを通したい | [国別のアクセス制限](/ja/country_filter) |
 | API で 429 Too Many Requests が出る | [APIで429エラーが発生時](/ja/additional_429_too_many) |
 | データ取得の API の結果に "label" 列を足したい | [データ取得APIで、label列を追加する](/ja/additional_api_label) |
 | 「1行テキスト」の「使用可能文字」に、独自のオプションを足したい | [列種類「1行テキスト」の設定「使用可能文字」で、独自オプション追加](/ja/additional_available_characters) |

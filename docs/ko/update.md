@@ -28,6 +28,7 @@ Exment를 새 버전으로 하는 절차입니다.
 | 지금의 버전 | 할 일 |
 |---|---|
 | **v7.x**(v7 안에서 새롭게 한다) | 아래의 "[일반 업데이트](/ko/update?id=일반-업데이트)"로 올라갑니다. <span class="red bold">단, v7.2.x에서 v7.3.0 이상은 "[v7.3으로 업데이트](/ko/update/v7_3_0)"</span>(`composer update`만으로는 v7.2 그대로입니다) |
+| <span class="red bold">**v7.3.x → v8.0.0 이상**</span> | <span class="red bold">"[v8.0로 업데이트](/ko/update/v8_0_0)"의 3단계</span>로 올리십시오(PHP 8.3 이상·Laravel 13이 되므로 `composer update`만으로는 v7.3 그대로입니다. v7.4는 v8.0가 되었습니다) |
 | **v6.x 이하** | 먼저 아래의 "[오래된 버전에서 올릴 때](/ko/update?id=오래된-버전에서-올릴-때)"의 절차가 필요합니다 |
 
 - v7.0.x에서 v7.1.0 이상으로 올리면 <span class="red bold">화면 디자인이 "모던"으로 바뀝니다.</span> 이전의 겉모습으로 되돌리려면 [시스템 설정](/ko/system_setting)의 "화면 디자인"에서 "클래식"을 고르십시오.
@@ -40,6 +41,30 @@ Exment를 새 버전으로 하는 절차입니다.
 | **A. 업데이트 배치(권장)** | 서버에서 파일 하나를 실행하기만 하고 싶다 |
 | **B. 명령으로 한다** | 하나씩 직접 실행하고 싶다 |
 | **C. 자동 업데이트** | 매일 자동으로 새 버전으로 하고 싶다([자동 업데이트](/ko/update_auto)) |
+
+**먼저 한 번만(Composer 2.9 이상)**
+
+Exment 폴더(프로젝트의 루트)에서 다음 명령을 한 번만 실행하세요. A·B·C 모두에 필요합니다.
+
+~~~
+composer config audit.ignore PKSA-2q83-1815-s24b
+~~~
+
+- Composer 2.9 이상의 의존 패키지 보안 확인이 권고 `PKSA-2q83-1815-s24b` 때문에 Exment가 쓰는 오래된 PDF 라이브러리(tecnickcom/tcpdf 6)를 막아서, `composer update`가 오류로 멈춥니다. 이 권고는 인터넷의 파일을 PDF로 읽어 들이는 기능에 관한 것이며, Exment는 이 기능을 쓰지 않습니다. 이 명령은 이 1건만 확인에서 뺍니다. Exment가 새 PDF 라이브러리로 옮기면 필요 없어집니다(빼는 시기는 그때의 업데이트 안내에서 알려 드립니다).
+
+**SAML을 쓰는 사이트와 exment-boilerplate로 만든 사이트 (v7.3.10·v7.2.14부터)**
+
+v7.3.10·v7.2.14 이상으로 올리기 전에, Exment 폴더에서 다음 명령을 한 번만 실행하세요. exment-boilerplate로 만든 사이트는 SAML을 쓰지 않아도 필요합니다(`composer.json`에 `onelogin/php-saml` ^3.11과 `aacotroneo/laravel-saml2`가 적혀 있기 때문입니다). A·B·C 어느 방법이든 필요합니다.
+
+~~~
+composer remove --no-update aacotroneo/laravel-saml2
+composer require -W onelogin/php-saml:^4.6 robrichards/xmlseclibs:^4.0.2 laravel/socialite:5.30.0
+~~~
+
+- 상위 프로젝트의 보안 권고에 맞추어, Exment는 SAML에 onelogin/php-saml 4.6(robrichards/xmlseclibs 4.0.2)을 사용합니다. `composer.json`이 오래된 라이브러리를 요구하는 동안에는 `composer update`로 새 Exment가 설치되지 않습니다.
+- 그다음 평소처럼 `composer update`와 `php artisan exment:update`(또는 업데이트 배치)를 실행하세요.
+- Xserver에서는 두 명령에 `--ignore-platform-reqs`를 붙이세요(B 참조).
+- IdP가 RSA-1.5 키 전송으로 어설션을 암호화하는 경우 RSA-OAEP로 바꾸세요(onelogin/php-saml 4.6은 기본적으로 RSA-1.5를 받지 않습니다).
 
 #### A. 업데이트 배치(권장)
 **(1) 배치를 다운로드한다(처음 한 번만)**
@@ -131,6 +156,7 @@ php artisan exment:update
 | v5.0.x 이하 → v6.0.0 이상 | [v6.0으로 업데이트](/update/v6_0_php8)(영어) |
 | <span class="red bold">v6.x 이하 → v7.0.0 이상</span> | <span class="red bold">[v7.0으로 업데이트](/update/v7_0_0)(영어)</span>(Laravel의 버전과 관리 화면 라이브러리의 네임스페이스가 바뀝니다) |
 | <span class="red bold">v7.2.x 이하 → v7.3.0 이상</span> | <span class="red bold">[v7.3으로 업데이트](/ko/update/v7_3_0)</span>(관리 화면 라이브러리가 2.x가 됩니다. `composer update`만으로는 v7.2 그대로입니다) |
+| <span class="red bold">v7.3.x 이하 → v8.0.0 이상</span> | <span class="red bold">[v8.0로 업데이트](/ko/update/v8_0_0)</span>(PHP 8.3 이상·Laravel 13이 됩니다. `composer update`만으로는 v7.3 그대로입니다) |
 
 - 어느 버전이 언제까지 수정되는지는 [지원 기간](/ko/support_policy)을 보십시오.
 

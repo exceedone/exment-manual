@@ -24,6 +24,7 @@ Notifications, the automatic backup, schedules, the batches of plugins and so on
 | Save files to FTP, AWS S3 and so on instead of the local server | [Change File Save Location](/additional_file_saveplace) |
 | Change the upload size of attached files, the memory of PHP and the timeout | [Changing PHP settings](/additional_php_ini) |
 | Limit the web pages and the API by IP address | [IP filter](/additional_ip_filter) |
+| Let in only the access from chosen countries | [Access by country](/country_filter) |
 | The API returns 429 Too Many Requests | [When 429 error occurs in API](/additional_429_too_many) |
 | Add a "label" column to the results of the data API | [Add label column with data acquisition API](/additional_api_label) |
 | Add your own options to "Available Characters" of "One-Line Text" | [Add original option in the setting "Available Characters" of column type "One-Line Text"](/additional_available_characters) |

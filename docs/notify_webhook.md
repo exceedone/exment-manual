@@ -6,6 +6,7 @@ This page explains how to get a Webhook URL, and the setting for mentioning a pa
 |---|---|
 | Notify Slack | [Slack acquisition procedure](/notify_webhook?id=slack-acquisition-procedure) |
 | Notify Microsoft Teams | [Microsoft Teams acquisition procedure](/notify_webhook?id=microsoft-teams-acquisition-procedure) |
+| Notify a Microsoft Teams channel through a workflow (v7.3.3 and later) | [URL of a Microsoft Teams workflow](/notify_webhook?id=url-of-a-microsoft-teams-workflow) |
 | Mention a user in a Slack notification | [How to set the Slack ID](/notify_webhook?id=how-to-set-the-slack-id) |
 | Send JSON to any URL (v7.3.0 and later) | [JSON webhook](/notify_webhook?id=json-webhook) |
 
@@ -28,8 +29,24 @@ https://api.slack.com/apps
 
 6. Paste the copied Webhook URL into the notification setting of Exment.
 
+## URL of a Microsoft Teams workflow
+※Available in v7.3.3 and later.
+
+The Webhook URL of the notify action "Microsoft Teams" can be the URL of a Teams workflow (Power Automate). You can keep notifying a channel after the Office 365 connector (Incoming Webhook) is retired.
+
+1. In Teams, open "Workflows" from "…" (More options) of the channel you want to notify.
+2. Choose the template "Post to a channel when a webhook request is received".
+3. Check the name and the connection of the workflow, choose the team and the channel, and add the workflow.
+4. Copy the URL that is shown.
+5. In the notification settings of Exment, choose the notify action "Microsoft Teams" and paste the URL into Webhook URL.
+
+- Exment chooses the format by the host name of the URL. For `*.logic.azure.com`, `*.powerplatform.com`, `*.powerautomate.com` and `*.flow.microsoft.com`, it sends an Adaptive Card (the subject as a bold heading and the body as paragraphs; HTML tags are removed).
+- To any other URL (the URL of a connector), it sends the same format as before. A connector in use keeps working without any change.
+- Anyone who knows the URL of the workflow can post to the channel. Keep the URL from leaking.
+- To send to a user's own chat, use the notify action "Teams (personal)" ([Notifications to a person's Teams chat](/notify_teams)).
+
 ## Microsoft Teams acquisition procedure
-> **The Office 365 connector (Incoming Webhook) used by this method is being retired by Microsoft.** For a new setup, use a Teams workflow (Power Automate) instead: the notify action "Teams (personal)" sends to a user's chat and also to a channel (see "[To a channel](/notify_teams?id=to-a-channel)" in [Notifications to a person's Teams chat](/notify_teams)). The steps below are for a connector already in use.
+> **The Office 365 connector (Incoming Webhook) used by this method is being retired by Microsoft.** For a new setup, use a Teams workflow (Power Automate) instead. From v7.3.3, the notify action "Microsoft Teams" can send to a workflow (see "[URL of a Microsoft Teams workflow](/notify_webhook?id=url-of-a-microsoft-teams-workflow)" above). The notify action "Teams (personal)" also sends to a user's chat and also to a channel (see "[To a channel](/notify_teams?id=to-a-channel)" in [Notifications to a person's Teams chat](/notify_teams)). The steps below are for a connector already in use.
 
 1. Open Teams and click "Manage team" for the team you want to notify.  
 ![Notification](img/notify/notify_teams1.png)  

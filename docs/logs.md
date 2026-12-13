@@ -3,6 +3,8 @@ How to read the records (logs) that Exment keeps, and how to set them.
 To find out "who did what, and when", look at the operation log. To find the cause of an error, look at the log file.  
 It is for system administrators and the people who run the server.
 
+Note: From v7.3.2, the alerts of the logs, the tamper detection of the logs and the list of the reads and writes of the data can be used. See [Watching the logs](/log_watch).
+
 ## Log type
 Exment has two kinds of logs.
 
@@ -60,6 +62,11 @@ The query string or the POST values of the HTTP request.
 - ##### Creation date and time
 The date and time of the operation.
 
+
+- ##### Via (v7.3.2 or later)
+What came through an AI is marked: "AI (MCP)" for the MCP server of Exment, "AI" for an AI assistant or an AI tool that says so. Empty for a person on the screens or a job of the system. The user and the permissions are those of the API key or the login, as before.  
+An AI tool that calls the API (with an API key or an OAuth token) can send the header `X-Exment-Via: ai` (or `mcp`). The header is read on the API only, never on the screens.  
+The same mark is shown next to "Updated user" in the comparison of the change history of the data.
 
 ### Other
 - In "Input/Query", the values of the following items are confidential, so they are saved replaced with the string "***" (masked).

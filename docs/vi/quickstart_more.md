@@ -26,6 +26,9 @@ Các bước đổi kích thước tải lên của tệp đính kèm, lượng 
 - [Bộ lọc IP](/vi/additional_ip_filter)  
 Giới hạn được, theo địa chỉ IP, các request đến trang Web và việc chạy API.
 
+- [Giới hạn truy cập theo quốc gia](/vi/country_filter)  
+Chỉ cho phép truy cập từ các quốc gia đã chọn.
+
 - [Khi xảy ra lỗi 429 với API](/vi/additional_429_too_many)  
 Cách xử lý khi hiện 429 Too Many Requests lúc chạy API.
 

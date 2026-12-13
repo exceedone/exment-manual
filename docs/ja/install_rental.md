@@ -41,8 +41,6 @@ SSH、データベースの作成、Linux のコマンドなど、一般的な I
 ### Xserverの場合
 ※X10プランで動作確認を行っています。
 
-<iframe width="560" height="420" src="https://www.youtube.com/embed/RB6i0F2fev0" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-
 **(1) MySQL データベースを作成する**
 
 あらかじめ、Exment 用の MySQL データベースを作成しておきます。
