@@ -101,7 +101,7 @@
 ## v7.3.11 (2026/12/14)
 <span class="red bold">How to update</span>
 
-From 7.3.10 or earlier, the usual steps are enough:
+From 7.3.10 or earlier, the usual steps are enough. **For most sites, steps 1 to 3 below are all you need.** The command to run is `php artisan exment:update --force`. Use `exment:upgrade` only if the dashboard shows a red notice after step 3.
 
 1. Take a backup.
 2. Run your usual `composer update` (sites installed from the zip: replace the files), then `php artisan exment:update --force`.
@@ -135,7 +135,7 @@ php artisan exment:upgrade --force
 - No database migration.
 1. Updating
     - `composer update` now reaches the new version even when composer.json still has the old SAML packages. While they remain, the SAML login is stopped and the administrators are told what to run; password login still works ([#3010](https://github.com/exceedone/exment/pull/3010))
-    - New command `php artisan exment:upgrade --force`: updates the site to the newest version of its line in one step ([#3007](https://github.com/exceedone/exment/pull/3007))
+    - New command `php artisan exment:upgrade --force`: only for sites that use SAML login and see a red notice on the dashboard, run it once; it replaces the old SAML packages with the new ones ([#3007](https://github.com/exceedone/exment/pull/3007))
     - Dashboard and security check: a yellow notice on the dashboard when composer.json pins Exment to one version; `laravel/pint` and the `audit.ignore` setting are shown as cautions in the security check ([#3004](https://github.com/exceedone/exment/pull/3004))
     - SAML: the command shown to install the SAML library also fixes `laravel/socialite` to 5.30.0 ([#2981](https://github.com/exceedone/exment/pull/2981))
 1. Security check
@@ -574,7 +574,7 @@ No matter how you installed Exment, if the version is still 7.3.9 or earlier (7.
 ## v7.2.15 (2026/12/14)
 <span class="red bold">How to update</span>
 
-From 7.2.14 or earlier (the site stays on 7.2; it does not move to 7.3):
+From 7.2.14 or earlier (the site stays on 7.2; it does not move to 7.3). **For most sites, steps 1 to 4 below are all you need.** The command to run is `php artisan exment:update --force`. Use `exment:upgrade` only if the dashboard shows a red notice after step 4.
 
 1. Take a backup.
 2. Sites installed from the zip: first replace the files with the 7.2.15 zip. Sites installed with composer: run your usual `composer update`.
@@ -609,7 +609,7 @@ php artisan exment:upgrade --force
 - No database migration.
 1. Updating
     - `composer update` now reaches 7.2.15 even when composer.json still has the old SAML packages. While they remain, the SAML login is stopped and the administrators are told what to run; password login still works ([#3014](https://github.com/exceedone/exment/pull/3014))
-    - New command `php artisan exment:upgrade --force`: updates the site to the newest 7.2 version in one step ([#3014](https://github.com/exceedone/exment/pull/3014))
+    - New command `php artisan exment:upgrade --force`: only for sites that use SAML login and see a red notice on the dashboard, run it once; it replaces the old SAML packages with the new ones, and the site stays on 7.2 ([#3014](https://github.com/exceedone/exment/pull/3014))
     - Dashboard and security check: a yellow notice on the dashboard when composer.json pins Exment to one version; `laravel/pint` and the `audit.ignore` setting are shown as cautions in the security check ([#3014](https://github.com/exceedone/exment/pull/3014))
     - SAML: the command shown to install the SAML library also fixes `laravel/socialite` to 5.30.0 ([#3014](https://github.com/exceedone/exment/pull/3014))
 1. Fixes
