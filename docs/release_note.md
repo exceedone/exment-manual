@@ -98,6 +98,32 @@
 - <span class="red bold">Phone numbers, mail addresses and the like in the MCP answers become "＊＊＊".</span> Masking is on by default, also on a site that was updated. Turn off the patterns the AI should read on the page "BYO AI: masking".
 - To use an AI worker "On the server", install the package with `composer require anthropic-ai/sdk` and make `retry_after` of the queue longer than an AI work ("On the server" in [BYO AI: AI agents](/byo_ai)).
 
+## v7.3.10 (2026/12/13)
+- <span class="red bold">Includes an update of the SAML library. Sites that use SAML and sites made from exment-boilerplate: read "Notes for the update" below first.</span>
+- Run `php artisan exment:update` after `composer update`. The database is updated (menu icons). On a site with `APP_ENV=production` and no terminal, run `php artisan exment:update --force`.
+1. Security
+    - SAML: following upstream security advisories, the SAML library is now `onelogin/php-saml` 4.6 and `robrichards/xmlseclibs` 4.0.2. `aacotroneo/laravel-saml2` is no longer used. ([#2962](https://github.com/exceedone/exment/pull/2962))
+    - SAML: a SAML response is checked before it is processed, and a user whose login fails sees a general message (the reason is logged and shown by the login test of the login settings). The response size limit is `EXMENT_SAML_RESPONSE_MAX_BYTES` (default 512 KB) ([#2859](https://github.com/exceedone/exment/pull/2859))
+1. Notes for the update
+    - <span class="red bold">Sites that use SAML, and every site made from exment-boilerplate (also without SAML), must change composer.json before `composer update`.</span> In the folder of Exment, run `composer remove --no-update aacotroneo/laravel-saml2` and `composer require -W onelogin/php-saml:^4.6 robrichards/xmlseclibs:^4.0.2`. While composer.json still asks for the old libraries, `composer update` does not install this version. On a site with `laravel/socialite` 5.31 or later, add `laravel/socialite:5.30.0` to the same command ([Update](/update?id=the-usual-update)).
+    - If your IdP encrypts assertions with RSA-1.5, switch it to RSA-OAEP before the update (onelogin/php-saml 4.6 does not accept RSA-1.5 by default).
+    - With Composer 2.9 or later, run `composer config audit.ignore PKSA-2q83-1815-s24b` once before `composer update` (an advisory of the PDF library stops it; Exment does not use the affected feature).
+    - The minimum `laravel/framework` is ^12.76.0 ([#2851](https://github.com/exceedone/exment/pull/2851))
+1. Getting ready for 8.0 (`php artisan exment:prepare-80`)
+    - It writes `"exceedone/exment": "^8.0"` (7.3.9 wrote `^7.4`; run it again and it is set to `^8.0`). `exment:prepare-74` keeps working ([#2913](https://github.com/exceedone/exment/pull/2913))
+    - It writes `onelogin/php-saml` ^4.6 ([#2962](https://github.com/exceedone/exment/pull/2962)) and adds `PKSA-2q83-1815-s24b` to `config.audit.ignore` of composer.json ([#2960](https://github.com/exceedone/exment/pull/2960))
+1. Fixes
+    - My insights: the page no longer fails with an SQL error when you have opened files; files in the trash are left out ([#2968](https://github.com/exceedone/exment/pull/2968))
+    - Mail: with the asynchronous mail queue, the mail send log records the sending user ([#2969](https://github.com/exceedone/exment/pull/2969))
+    - Menu: a group shown only to some role groups shows the tables a user may see to other users too ([#2947](https://github.com/exceedone/exment/pull/2947)); no two menus of Exment share an icon (icons an administrator chose stay) ([#2951](https://github.com/exceedone/exment/pull/2951))
+    - Site design: moving between the settings menu and the site menu shows the right menu without F5 ([#2895](https://github.com/exceedone/exment/pull/2895))
+    - Feature management: a search shows the plugin features it finds, and each tab shows the number of rows found ([#2893](https://github.com/exceedone/exment/pull/2893), [#2908](https://github.com/exceedone/exment/pull/2908), [#2948](https://github.com/exceedone/exment/pull/2948))
+    - Restore: a backup of an older line is restored with a note in the user's language ([#2934](https://github.com/exceedone/exment/pull/2934))
+    - Kanban: a space between the number and the unit ([#2901](https://github.com/exceedone/exment/pull/2901)); typos fixed ([#2956](https://github.com/exceedone/exment/pull/2956))
+1. Improvements
+    - Plugin JS and CSS are kept by the browser until the file changes ([#2924](https://github.com/exceedone/exment/pull/2924))
+    - Dashboard: each box is shown at once from the copy the browser tab kept, then replaced by the fresh one ([#2929](https://github.com/exceedone/exment/pull/2929))
+
 ## v7.3.9 (2026/12/10)
 - Update with `composer update` (or replace a zip site), then run `php artisan exment:update`. The database is not updated.
 - No new features: fixes on top of v7.3.8.
@@ -441,6 +467,20 @@
     - Security hardening
     - Names and other values in the messages of plugins and errors are shown as text ([#2332](https://github.com/exceedone/exment/pull/2332), [#2337](https://github.com/exceedone/exment/pull/2337))
 
+## v7.2.14 (2026/12/13)
+- A maintenance version of 7.2. <span class="red bold">Sites that use SAML and sites made from exment-boilerplate: read "Notes for the update" below first.</span>
+- Run `php artisan exment:update` after `composer update` (or replace a zip site). The database is not updated.
+1. Security
+    - SAML: following upstream security advisories, the SAML library is now `onelogin/php-saml` 4.6 and `robrichards/xmlseclibs` 4.0.2. `aacotroneo/laravel-saml2` is no longer used. ([#2963](https://github.com/exceedone/exment/pull/2963))
+    - SAML: a SAML response is checked before it is processed, and a user whose login fails sees a general message (the reason is logged and shown by the login test of the login settings). The response size limit is `EXMENT_SAML_RESPONSE_MAX_BYTES` (default 512 KB) ([#2860](https://github.com/exceedone/exment/pull/2860))
+1. Notes for the update
+    - <span class="red bold">Sites that use SAML, and every site made from exment-boilerplate (also without SAML), must change composer.json before `composer update`.</span> In the folder of Exment, run `composer remove --no-update aacotroneo/laravel-saml2` and `composer require -W onelogin/php-saml:^4.6 robrichards/xmlseclibs:^4.0.2`. While composer.json still asks for the old libraries, `composer update` does not install this version. On a site with `laravel/socialite` 5.31 or later, add `laravel/socialite:5.30.0` to the same command ([Update](/update?id=the-usual-update)).
+    - If your IdP encrypts assertions with RSA-1.5, switch it to RSA-OAEP before the update (onelogin/php-saml 4.6 does not accept RSA-1.5 by default).
+    - With Composer 2.9 or later, run `composer config audit.ignore PKSA-2q83-1815-s24b` once before `composer update` (an advisory of the PDF library stops it; Exment does not use the affected feature).
+    - The minimum `laravel/framework` is ^12.76.0 ([#2852](https://github.com/exceedone/exment/pull/2852))
+1. Fixes (the same as v7.3.9)
+    - Trash and restore keep the values of a record; the record is not saved again (before, a 20-digit integer could be rounded and an empty value could become 0) ([#2836](https://github.com/exceedone/exment/pull/2836)). Moving to the trash no longer runs the plugin events "before save" / "after save" or the data operations "on update"; the event "after delete" and the delete notification run as before.
+
 ## v7.2.13 (2026/12/10)
 - A maintenance version of 7.2. Update with `composer update` (or replace a zip site), then run `php artisan exment:update`. The database is not updated.
 - <span class="red bold">Important: on 7.2.11 and 7.2.12, when a form showed a file or image column read-only, the other values of the record were not saved (the screen moved on and the file stayed). Please update soon.</span>
@@ -718,6 +758,17 @@
 1. Bug fixes
     - On Windows, backup and restore with 7-Zip could fail when a path had `%` or `!`, after the change in v7.1.2. The command is back as it was, and it checks that the password is only letters and digits ([#1855](https://github.com/exceedone/exment/pull/1855))
 
+## v7.1.5 (2026/12/13)
+- <span class="red bold">Security fixes only.</span> The 7.1 line gets security fixes only, until 2027-03-31. We recommend moving to 7.3 or 8.0.
+- Follow "Notes for the update" below, then run `composer update` and `php artisan exment:update` (or replace a zip site). The database is not updated.
+1. Security
+    - SAML: following upstream security advisories, the SAML library is now `onelogin/php-saml` 4.6 and `robrichards/xmlseclibs` 4.0.2. `aacotroneo/laravel-saml2` is no longer used. The login settings show a warning, with the composer command, when older versions are installed. ([#2965](https://github.com/exceedone/exment/pull/2965))
+    - SAML: a SAML response is checked before it is processed, and a user whose login fails sees a general message (the reason is logged and shown by the login test of the login settings). The response size limit is `EXMENT_SAML_RESPONSE_MAX_BYTES` (default 512 KB) ([#2965](https://github.com/exceedone/exment/pull/2965))
+1. Notes for the update
+    - <span class="red bold">Sites that use SAML, and every site made from exment-boilerplate (also without SAML), must change composer.json before `composer update`.</span> In the folder of Exment, run `composer remove --no-update aacotroneo/laravel-saml2` and `composer require -W onelogin/php-saml:^4.6 robrichards/xmlseclibs:^4.0.2`. While composer.json still asks for the old libraries, `composer update` does not install this version. On a site with `laravel/socialite` 5.31 or later, add `laravel/socialite:5.30.0` to the same command ([Update](/update?id=the-usual-update)).
+    - If your IdP encrypts assertions with RSA-1.5, switch it to RSA-OAEP before the update (onelogin/php-saml 4.6 does not accept RSA-1.5 by default).
+    - With Composer 2.9 or later, run `composer config audit.ignore PKSA-2q83-1815-s24b` once before `composer update` (an advisory of the PDF library stops it; Exment does not use the affected feature).
+
 ## v7.1.2 (2026/11/21)
 - <span class="red bold">This version contains security fixes. We strongly recommend updating now.</span> The 7.0 line is fixed in v7.0.4 and the 6.2 line in v6.2.17.
 - Requirements: admin panel library "exceedone/exment-admin-core" `^1.0.5` (installed by `composer update`)
@@ -809,6 +860,17 @@
 1. Security
     - Record permissions are checked in the data API and the data update operations (the same fix as v7.0.1) ([#1782](https://github.com/exceedone/exment/pull/1782))
 
+## v7.0.8 (2026/12/13)
+- <span class="red bold">Security fixes only.</span> The 7.0 line gets security fixes only, until 2027-03-31. We recommend moving to 7.3 or 8.0.
+- Follow "Notes for the update" below, then run `composer update` and `php artisan exment:update` (or replace a zip site). The database is not updated.
+1. Security
+    - SAML: following upstream security advisories, the SAML library is now `onelogin/php-saml` 4.6 and `robrichards/xmlseclibs` 4.0.2. `aacotroneo/laravel-saml2` is no longer used. The login settings show a warning, with the composer command, when older versions are installed. ([#2966](https://github.com/exceedone/exment/pull/2966))
+    - SAML: a SAML response is checked before it is processed, and a user whose login fails sees a general message (the reason is logged and shown by the login test of the login settings). The response size limit is `EXMENT_SAML_RESPONSE_MAX_BYTES` (default 512 KB) ([#2966](https://github.com/exceedone/exment/pull/2966))
+1. Notes for the update
+    - <span class="red bold">Sites that use SAML, and every site made from exment-boilerplate (also without SAML), must change composer.json before `composer update`.</span> In the folder of Exment, run `composer remove --no-update aacotroneo/laravel-saml2` and `composer require -W onelogin/php-saml:^4.6 robrichards/xmlseclibs:^4.0.2`. While composer.json still asks for the old libraries, `composer update` does not install this version. On a site with `laravel/socialite` 5.31 or later, add `laravel/socialite:5.30.0` to the same command ([Update](/update?id=the-usual-update)).
+    - If your IdP encrypts assertions with RSA-1.5, switch it to RSA-OAEP before the update (onelogin/php-saml 4.6 does not accept RSA-1.5 by default).
+    - With Composer 2.9 or later, run `composer config audit.ignore PKSA-2q83-1815-s24b` once before `composer update` (an advisory of the PDF library stops it; Exment does not use the affected feature).
+
 ## v7.0.3 (2026/11/19)
 - This version contains bug fixes only. We recommend updating if you use v7.0.2 or lower.
 1. Bug fixes
@@ -860,11 +922,30 @@
     - Changed "Reload" on the data list to "Auto refresh" (off / 30 seconds / 1 minute / 5 minutes). Details [here](/data_grid_tools?id=auto-refresh)
     - Changed the location of the admin library assets (CSS, JavaScript, etc.) from "public/vendor/laravel-admin" to "public/vendor/open-admin". Details [here](/update/v7_0_0)
 
-## v6.2.21 (TBD)
+## v6.2.22 (2026/12/13)
+- <span class="red bold">Security fixes only.</span> The 6.2 line gets security fixes only, until 2027-03-31. We recommend moving to 7.3 or 8.0.
+- Follow "Notes for the update" below, then run `composer update` and `php artisan exment:update` (or replace a zip site). The database is not updated.
+1. Security
+    - SAML: following upstream security advisories, the SAML library is now `onelogin/php-saml` 4.6 and `robrichards/xmlseclibs` 4.0.2. `aacotroneo/laravel-saml2` is no longer used. The login settings show a warning, with the composer command, when older versions are installed. ([#2967](https://github.com/exceedone/exment/pull/2967))
+    - SAML: a SAML response is checked before it is processed, and a user whose login fails sees a general message (the reason is logged and shown by the login test of the login settings). The response size limit is `EXMENT_SAML_RESPONSE_MAX_BYTES` (default 512 KB) ([#2967](https://github.com/exceedone/exment/pull/2967))
+    - SFTP storage: it now uses `league/flysystem-sftp-v3` (phpseclib 3), as Exment 7 does, so a site with SAML and SFTP can update ([#2967](https://github.com/exceedone/exment/pull/2967))
+1. Notes for the update
+    - <span class="red bold">Sites that use SAML, and every site made from exment-boilerplate (also without SAML), must change composer.json before `composer update`.</span> In the folder of Exment, run `composer remove --no-update aacotroneo/laravel-saml2` and `composer require -W onelogin/php-saml:^4.6 robrichards/xmlseclibs:^4.0.2`. While composer.json still asks for the old libraries, `composer update` does not install this version. On a site with `laravel/socialite` 5.31 or later, add `laravel/socialite:5.30.0` to the same command ([Update](/update?id=the-usual-update)).
+    - If your IdP encrypts assertions with RSA-1.5, switch it to RSA-OAEP before the update (onelogin/php-saml 4.6 does not accept RSA-1.5 by default).
+    - With Composer 2.9 or later, run `composer config audit.ignore PKSA-2q83-1815-s24b` once before `composer update` (an advisory of the PDF library stops it; Exment does not use the affected feature).
+    - <span class="red bold">Sites that use the SFTP storage: before `composer update`, run `composer remove --no-update league/flysystem-sftp` and `composer require -W league/flysystem-sftp-v3:~3.0`.</span> Without it, the SFTP storage does not work after this update.
+
+## v6.2.21 (2026/12/08)
 - <span class="red bold">A security release.</span> Run `php artisan exment:update` after `composer update` (replace the files when you installed by zip).
 1. Security
+    - Sites that sign in with SAML: a fix in the processing of the sign-in.
+    - Webhook destinations: a stricter check of the host.
+    - Login: the lockout after failed logins lasts as configured.
+    - Forms: read-only columns are kept on the server too.
     - Laravel's vulnerability (CVE-2026-142612, [GHSA-8h64-cpq2-9h2g](https://github.com/advisories/GHSA-8h64-cpq2-9h2g)): a crafted JSON request body could keep the CPU of the server busy for a long time. Laravel 10, which v6 uses, is past its end of life and gets no fix. Exment now adds up the lengths of the keys of the input (with their nested prefixes) before anything else reads them, and refuses a request with more than 20 MB of keys with 413 (`LimitInputKeyBytes`). Ordinary pages, the API and file uploads are not affected. A request of 4 MB that used 2.5 seconds of CPU is now refused in 6 ms ([#2521](https://github.com/exceedone/exment/pull/2521)).
     - Run `composer update` as well (the latest Laravel 10.48). <span class="red bold">v6 gets security fixes only, until 2027-03-31.</span> We recommend updating to v7.
+1. Fixes
+    - Backup: only the tables are backed up, not the views (a view whose definer was gone stopped the backup); a view that cannot be read is reported and the backup goes on; a restore makes Exment's views again.
 
 ## v6.2.16 (2026/11/17)
 - This version contains vulnerability fixes. We recommend updating if you use v6.2.15 or lower.
