@@ -99,15 +99,47 @@
 - 「サーバーで自動」の AI 作業者を使うときは、`composer require anthropic-ai/sdk` でパッケージを入れ、キューの `retry_after` を AI の作業の時間より長くしてください（[BYO AI：AI エージェント](/ja/byo_ai)の「サーバーで自動」）。
 
 ## v7.3.10 (2026/12/13)
-- <span class="red bold">SAML のライブラリの更新を含みます。SAML を使うサイトと、exment-boilerplate から作ったサイトは、下の「更新のときの注意」を先にお読みください。</span>
-- `composer update` のあと、`php artisan exment:update` を実行してください。データベースの更新（メニューのアイコン）があります。`APP_ENV=production` でターミナルがないサイトは `php artisan exment:update --force` です。
+<span class="red bold">【重要】アップデートの手順（すべてのサイトで同じです）</span>
+
+入れ方に関係なく、版が 7.3.9 以前（7.2 系は 7.2.13 以前）のままなら、次の手順を一度だけ行ってください（自動で composer update している方も同じです。行わないと、エラーなしで前の版のまま止まります）。7.3.10（7.2 系は 7.2.14）以上になっていれば、何もしなくてかまいません。版は、システム管理者でログイン → 左のメニューの「システム設定」→「システムのバージョン情報」の「現在のバージョン」で確認できます。
+
+1. バックアップを取る
+2. サーバーに入り（SSH など）、Exment のフォルダー（artisan のある所）に移る（例：`cd /var/www/exment`）
+3. 次の 1 行を貼って Enter
+
+    7.3 用（7.3.10 へ）：
+
+    ~~~
+    composer config audit.ignore PKSA-2q83-1815-s24b && composer remove --no-update aacotroneo/laravel-saml2 && composer remove --dev --no-update laravel/pint && composer require --no-update "exceedone/exment:^7.3.10" "onelogin/php-saml:^4.6" "robrichards/xmlseclibs:^4.0.2" && composer update && php artisan exment:update
+    ~~~
+
+    7.2 用（7.2.14 へ）：
+
+    ~~~
+    composer config audit.ignore PKSA-2q83-1815-s24b && composer remove --no-update aacotroneo/laravel-saml2 && composer remove --dev --no-update laravel/pint && composer require --no-update "exceedone/exment:~7.2.14" "onelogin/php-saml:^4.6" "robrichards/xmlseclibs:^4.0.2" && composer update && php artisan exment:update
+    ~~~
+
+4. ブラウザで開いて、いつもどおり使えるか確かめる
+
+<details>
+<summary>詳しく</summary>
+
+- GitHub の exment-boilerplate から作ったサイト（ふつうのインストール方法）は、古い SAML のライブラリ（aacotroneo/laravel-saml2）が書かれているため、composer update だけでは新しい版になりません。この 1 行で新しいライブラリに入れかえます。
+- SAML ログインで、IdP がアサーションを RSA-1.5 で暗号化している場合は、先に IdP の設定を RSA-OAEP に切り替えてください。
+- `composer config audit.ignore PKSA-2q83-1815-s24b` は、Composer 2.9 以降で PDF のライブラリのセキュリティ情報のために composer update が止まらないようにする設定です（Exment はその機能を使っていません）。
+- 開発用の laravel/pint を外すのは、PHP 8.2 の環境（exment.net の zip から作ったサイトを含む）では、Composer 2.9 以降で composer update が止まるためです。
+- Windows PowerShell 5.1 では「&&」が使えません。「&&」で区切られたコマンドを 1 つずつ順に実行してください。
+- Xserver では、composer update を composer update --ignore-platform-reqs にしてください。
+- うまくいかないときは、表示されたメッセージを添えて[お問い合わせ](https://exceedone.co.jp/contact-us/)ください。
+
+</details>
+
+- SAML のライブラリの更新を含みます。データベースの更新（メニューのアイコン）があります（上の 1 行の `php artisan exment:update` で行います）。
 1. セキュリティ
     - SAML：上流のセキュリティ情報に合わせて、SAML のライブラリを `onelogin/php-saml` 4.6・`robrichards/xmlseclibs` 4.0.2 にしました。`aacotroneo/laravel-saml2` は使わなくなりました（[#2962](https://github.com/exceedone/exment/pull/2962)）
     - SAML：SAML の応答を処理する前に確かめます。ログインに失敗したときは、利用者には一般的なメッセージを出します（理由はログと、ログイン設定のログインテストで見られます）。応答の大きさの上限は `EXMENT_SAML_RESPONSE_MAX_BYTES`（初期値 512 KB）です（[#2859](https://github.com/exceedone/exment/pull/2859)）
 1. 更新のときの注意
-    - <span class="red bold">SAML を使うサイトと、exment-boilerplate から作ったすべてのサイト（SAML を使っていなくても）は、`composer update` の前に composer.json を変えてください。</span>Exment のフォルダーで `composer remove --no-update aacotroneo/laravel-saml2` と `composer require -W onelogin/php-saml:^4.6 robrichards/xmlseclibs:^4.0.2` を実行します。composer.json が古いライブラリを求めているあいだは、`composer update` でこの版は入りません。`laravel/socialite` 5.31 以降が入っているサイトは、`laravel/socialite:5.30.0` も並べて書いてください（[アップデート](/ja/update?id=ふつうのアップデート)）。
-    - IdP がアサーションを RSA-1.5 で暗号化している場合は、更新の前に RSA-OAEP に切り替えてください（onelogin/php-saml 4.6 は、初期設定で RSA-1.5 を受け付けません）。
-    - Composer 2.9 以降では、`composer update` の前に `composer config audit.ignore PKSA-2q83-1815-s24b` を 1 回だけ実行してください（PDF のライブラリのセキュリティ情報で止まるためです。Exment はその機能を使っていません）。
+    - 手順は上の【重要】の 1 行にまとめました（SAML の IdP の RSA-1.5・Composer 2.9・zip のサイトの注意は「詳細」にあります）。
     - `laravel/framework` の最低の版は ^12.76.0 になりました（[#2851](https://github.com/exceedone/exment/pull/2851)）
 1. 8.0 への準備（`php artisan exment:prepare-80`）
     - `"exceedone/exment": "^8.0"` を書きます（7.3.9 は `^7.4` を書いていました。もう一度実行すると `^8.0` になります）。`exment:prepare-74` もそのまま使えます（[#2913](https://github.com/exceedone/exment/pull/2913)）
@@ -468,15 +500,47 @@
     - プラグインのメッセージや、エラーのメッセージに入る名前などを、文字として出すようにしました（[#2332](https://github.com/exceedone/exment/pull/2332)・[#2337](https://github.com/exceedone/exment/pull/2337)）
 
 ## v7.2.14 (2026/12/13)
-- 7.2 の保守の版です。<span class="red bold">SAML を使うサイトと、exment-boilerplate から作ったサイトは、下の「更新のときの注意」を先にお読みください。</span>
-- `composer update` のあと、`php artisan exment:update` を実行してください（zip で入れたサイトは差しかえ）。データベースの更新はありません。
+<span class="red bold">【重要】アップデートの手順（すべてのサイトで同じです）</span>
+
+入れ方に関係なく、版が 7.3.9 以前（7.2 系は 7.2.13 以前）のままなら、次の手順を一度だけ行ってください（自動で composer update している方も同じです。行わないと、エラーなしで前の版のまま止まります）。7.3.10（7.2 系は 7.2.14）以上になっていれば、何もしなくてかまいません。版は、システム管理者でログイン → 左のメニューの「システム設定」→「システムのバージョン情報」の「現在のバージョン」で確認できます。
+
+1. バックアップを取る
+2. サーバーに入り（SSH など）、Exment のフォルダー（artisan のある所）に移る（例：`cd /var/www/exment`）
+3. 次の 1 行を貼って Enter
+
+    7.3 用（7.3.10 へ）：
+
+    ~~~
+    composer config audit.ignore PKSA-2q83-1815-s24b && composer remove --no-update aacotroneo/laravel-saml2 && composer remove --dev --no-update laravel/pint && composer require --no-update "exceedone/exment:^7.3.10" "onelogin/php-saml:^4.6" "robrichards/xmlseclibs:^4.0.2" && composer update && php artisan exment:update
+    ~~~
+
+    7.2 用（7.2.14 へ）：
+
+    ~~~
+    composer config audit.ignore PKSA-2q83-1815-s24b && composer remove --no-update aacotroneo/laravel-saml2 && composer remove --dev --no-update laravel/pint && composer require --no-update "exceedone/exment:~7.2.14" "onelogin/php-saml:^4.6" "robrichards/xmlseclibs:^4.0.2" && composer update && php artisan exment:update
+    ~~~
+
+4. ブラウザで開いて、いつもどおり使えるか確かめる
+
+<details>
+<summary>詳しく</summary>
+
+- GitHub の exment-boilerplate から作ったサイト（ふつうのインストール方法）は、古い SAML のライブラリ（aacotroneo/laravel-saml2）が書かれているため、composer update だけでは新しい版になりません。この 1 行で新しいライブラリに入れかえます。
+- SAML ログインで、IdP がアサーションを RSA-1.5 で暗号化している場合は、先に IdP の設定を RSA-OAEP に切り替えてください。
+- `composer config audit.ignore PKSA-2q83-1815-s24b` は、Composer 2.9 以降で PDF のライブラリのセキュリティ情報のために composer update が止まらないようにする設定です（Exment はその機能を使っていません）。
+- 開発用の laravel/pint を外すのは、PHP 8.2 の環境（exment.net の zip から作ったサイトを含む）では、Composer 2.9 以降で composer update が止まるためです。
+- Windows PowerShell 5.1 では「&&」が使えません。「&&」で区切られたコマンドを 1 つずつ順に実行してください。
+- Xserver では、composer update を composer update --ignore-platform-reqs にしてください。
+- うまくいかないときは、表示されたメッセージを添えて[お問い合わせ](https://exceedone.co.jp/contact-us/)ください。
+
+</details>
+
+- 7.2 の保守の版です。SAML のライブラリの更新を含みます。データベースの更新はありません。
 1. セキュリティ
     - SAML：上流のセキュリティ情報に合わせて、SAML のライブラリを `onelogin/php-saml` 4.6・`robrichards/xmlseclibs` 4.0.2 にしました。`aacotroneo/laravel-saml2` は使わなくなりました（[#2963](https://github.com/exceedone/exment/pull/2963)）
     - SAML：SAML の応答を処理する前に確かめます。ログインに失敗したときは、利用者には一般的なメッセージを出します（理由はログと、ログイン設定のログインテストで見られます）。応答の大きさの上限は `EXMENT_SAML_RESPONSE_MAX_BYTES`（初期値 512 KB）です（[#2860](https://github.com/exceedone/exment/pull/2860)）
 1. 更新のときの注意
-    - <span class="red bold">SAML を使うサイトと、exment-boilerplate から作ったすべてのサイト（SAML を使っていなくても）は、`composer update` の前に composer.json を変えてください。</span>Exment のフォルダーで `composer remove --no-update aacotroneo/laravel-saml2` と `composer require -W onelogin/php-saml:^4.6 robrichards/xmlseclibs:^4.0.2` を実行します。composer.json が古いライブラリを求めているあいだは、`composer update` でこの版は入りません。`laravel/socialite` 5.31 以降が入っているサイトは、`laravel/socialite:5.30.0` も並べて書いてください（[アップデート](/ja/update?id=ふつうのアップデート)）。
-    - IdP がアサーションを RSA-1.5 で暗号化している場合は、更新の前に RSA-OAEP に切り替えてください（onelogin/php-saml 4.6 は、初期設定で RSA-1.5 を受け付けません）。
-    - Composer 2.9 以降では、`composer update` の前に `composer config audit.ignore PKSA-2q83-1815-s24b` を 1 回だけ実行してください（PDF のライブラリのセキュリティ情報で止まるためです。Exment はその機能を使っていません）。
+    - 手順は上の【重要】の 1 行にまとめました（SAML の IdP の RSA-1.5・Composer 2.9・zip のサイトの注意は「詳細」にあります）。
     - `laravel/framework` の最低の版は ^12.76.0 になりました（[#2852](https://github.com/exceedone/exment/pull/2852)）
 1. 不具合の修正（v7.3.9 と同じ直しです）
     - ごみ箱への削除と元に戻すで、データを保存し直さないので、値はそのままです（これまでは、20 けたの整数が丸められたり、空の値が 0 になったりすることがありました）（[#2836](https://github.com/exceedone/exment/pull/2836)）。ごみ箱に入れるときに、プラグインのイベント「保存前」「保存後」とデータの操作「更新時」は動かなくなりました。「削除後」のイベントと削除の通知は今までどおりです。
