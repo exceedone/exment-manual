@@ -17,6 +17,7 @@
   * [Sales (CRM / SFA) (v7.3.0 and later)](/feature_sales)
   * [Basic information](/base_info)
   * [Update](/update)
+    * [Updating Exment (update and upgrade)](/update_vs_upgrade)
   * [Additional settings](/quickstart_more)
   * [Tuning](/tuning)
   * [When Exment feels slow](/performance)
