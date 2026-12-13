@@ -2,7 +2,7 @@
 
 テーブルの列に、**新しい列の種類**を足すプラグインです（プラグインの種類 `column`）。たとえば「色」「郵便番号」「社内のコード」など、Exment にない入力の形を、列の設定の「列の種類」から選べるようにします。
 
-※Exment **v7.4.0 から**使えます。
+※Exment **v8.0.0 から**使えます。
 ※見本：公式プラグイン [Exment Plugin Column Color（色の列）](https://github.com/exceedone/exment-plugins/tree/main/column-color)
 
 ## しくみ

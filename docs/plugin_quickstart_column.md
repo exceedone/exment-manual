@@ -2,7 +2,7 @@
 
 A plugin that adds **new column types** to the columns of tables (plugin type `column`): for example "Color", "Postal code" or a code of your company, offered under "Column type" of the column form.
 
-Note: available **from Exment v7.4.0**.
+Note: available **from Exment v8.0.0**.
 Note: sample: the official plugin [Exment Plugin Column Color](https://github.com/exceedone/exment-plugins/tree/main/column-color)
 
 ## How it works
