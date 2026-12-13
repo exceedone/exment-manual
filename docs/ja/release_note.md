@@ -98,6 +98,46 @@
 - <span class="red bold">MCP の答えの電話番号・メールアドレスなどが「＊＊＊」になります。</span>伏せ字は初期値で「使う」です（更新したサイトも同じです）。AI に読ませたい形は、「BYO AI：伏せ字」の画面でオフにしてください。
 - 「サーバーで自動」の AI 作業者を使うときは、`composer require anthropic-ai/sdk` でパッケージを入れ、キューの `retry_after` を AI の作業の時間より長くしてください（[BYO AI：AI エージェント](/ja/byo_ai)の「サーバーで自動」）。
 
+## v7.3.12 (2026/12/XX)
+> <span class="red bold">アップデート用のファイル（ExmentUpdateLinux.sh など）を自動で（cron・タスク スケジューラで）動かしている方へ</span>：exment.net の今のファイル（ExmentUpdateLinux.sh・ExmentUpdateLinuxSakura.sh・ExmentUpdateLinuxXserver.sh・ExmentUpdateWindows.bat。2 行目が v1.4.0 以上）に置きかえてください。2026 年 12 月 14 日より前にダウンロードしたファイルでは、データベースの更新の手前で止まることがあります。詳しくは[自動で更新している方へ](/ja/update_auto_force)をご覧ください。
+
+この版は、取り下げた 7.3.11 に代わる版です。7.3.11 を入れた方も、いつもどおり（下の手順で）更新してください。
+
+<span class="red bold">アップデートの手順</span>
+
+1. バックアップを取る
+2. いつもの `composer update`（zip で入れたサイトは、新しい zip で差しかえ）
+3. `php artisan exment:update`
+4. 版を確かめる：システム管理者でログイン →「システム設定」→「システムのバージョン情報」の「現在のバージョン」が 7.3.12
+
+**版が上がらないとき**（7.3.10 以前で composer.json が古く、Composer 2.9 以降のとき）は、Exment のフォルダー（artisan のある所）で、次の 1 行を実行してください。
+
+~~~
+composer config audit.ignore PKSA-2q83-1815-s24b && composer remove --no-update aacotroneo/laravel-saml2 && composer remove --dev --no-update laravel/pint && composer require --no-update "exceedone/exment:^7.3.10" "onelogin/php-saml:^4.6" "robrichards/xmlseclibs:^4.0.2" && composer update && php artisan exment:update
+~~~
+
+詳しく：[Exment の更新](/ja/update_vs_upgrade)
+
+- データベースの更新はありません。
+1. アップデート
+    - 覚えるコマンドは `php artisan exment:update` だけです。composer.json に古いところ（古い SAML の部品、`laravel/pint`、Exment の版の固定、`audit.ignore` の設定）があれば、直して、バックアップを取り、`composer update` を行って、更新を終えます。composer が失敗したときは、composer.json と composer.lock を元に戻します。確認の質問はしないので、`--force` は要りません（付けても動きます）（[#3021](https://github.com/exceedone/exment/pull/3021)）
+    - `php artisan exment:upgrade` は、同じことをする別の名前として残します（[#3007](https://github.com/exceedone/exment/pull/3007)・[#3021](https://github.com/exceedone/exment/pull/3021)）
+    - 切りかえ：SaaS・Docker・自分で composer を動かすスクリプトでは、`--no-composer` か `EXMENT_UPDATE_RUNS_COMPOSER=false` で composer を動かさないようにできます。画面の更新ボタンとリストアは composer を動かしません（[#3021](https://github.com/exceedone/exment/pull/3021)）
+    - composer.json に古い SAML の部品が残っていても、`composer update` で新しい版に上がるようにしました。入れかえるまでは SAML ログインを止め、管理者に実行するコマンドをお知らせします。パスワードでのログインは使えます（[#3010](https://github.com/exceedone/exment/pull/3010)）
+    - ダッシュボードとセキュリティチェック：composer.json で Exment の版が 1 つに固定されているときにお知らせします。`laravel/pint` と `audit.ignore` の設定は注意として出します（[#3004](https://github.com/exceedone/exment/pull/3004)）。更新の案内は、同じ系の新しい版があるときだけ出し、SAML のお知らせには要る版（php-saml 4.6・xmlseclibs 4.0.2）を書きます（[#3018](https://github.com/exceedone/exment/pull/3018)）
+    - SAML：SAML のライブラリを入れるコマンドの案内で、`laravel/socialite` を 5.30.0 にそろえます（[#2981](https://github.com/exceedone/exment/pull/2981)）
+1. セキュリティチェック
+    - アプリケーションキーを変えたあと、前のキーの中に既知のキーが残っているあいだは警告し、残りの手順を出します（[#2988](https://github.com/exceedone/exment/pull/2988)）
+    - インストール：キーが空か、そのサイトのものでないときは、新しいアプリケーションキーを作ります。インストール済みのサイトは変えません（[#2975](https://github.com/exceedone/exment/pull/2975)）
+1. 不具合の修正
+    - 選択肢の列：`[` と `]` の両方を含む値（たとえば `AAA[BBB]CCC`）が、一覧と詳細の画面で空になっていました（[#2994](https://github.com/exceedone/exment/pull/2994)）
+    - 言語：言語を切りかえたあと、通知のベルとワークフローのタスクも、すぐに新しい言語で出します（[#2986](https://github.com/exceedone/exment/pull/2986)）
+    - ないプラグインのコードの編集、設定していないログイン画面の画像・ファビコンで、エラー（500）でなく「見つかりません」（404）を返します（[#2974](https://github.com/exceedone/exment/pull/2974)）
+    - バックアップ：`php artisan exment:backup` は、ファイルを保存できないとき、データベースにつながらないときに、わかるメッセージを出して失敗します（[#3012](https://github.com/exceedone/exment/pull/3012)）
+    - リストア：サイトの `EXMENT_DB_DUMP_OPTIONS` と `EXMENT_DB_RESTORE_OPTIONS` をそのまま残します（[#2996](https://github.com/exceedone/exment/pull/2996)）
+1. そのほか
+    - テスト：前にコードを壊したことのある 3 種類のまちがいを見つけるチェックを足しました（[#2991](https://github.com/exceedone/exment/pull/2991)）
+
 ## v7.3.10 (2026/12/13)
 > <span class="red bold">アップデート用のファイル（ExmentUpdateLinux.sh など）を自動で（cron・タスク スケジューラで）動かしている方へ</span>：2026 年 12 月 14 日より前にダウンロードしたファイルでは、最後のデータベースの更新の手前で止まっていることがあります。新しいファイルに上書きして、一度だけ自分で動かしてください（または `php artisan exment:update --force` を一度だけ実行）。詳しくは[自動で更新している方へ](/ja/update_auto_force)をご覧ください。
 
@@ -520,6 +560,41 @@
 1. セキュリティの強化
     - セキュリティの強化
     - プラグインのメッセージや、エラーのメッセージに入る名前などを、文字として出すようにしました（[#2332](https://github.com/exceedone/exment/pull/2332)・[#2337](https://github.com/exceedone/exment/pull/2337)）
+
+## v7.2.16 (2026/12/XX)
+> <span class="red bold">アップデート用のファイル（ExmentUpdateLinux.sh など）を自動で（cron・タスク スケジューラで）動かしている方へ</span>：exment.net の今のファイル（ExmentUpdateLinux.sh・ExmentUpdateLinuxSakura.sh・ExmentUpdateLinuxXserver.sh・ExmentUpdateWindows.bat。2 行目が v1.4.0 以上）に置きかえてください。2026 年 12 月 14 日より前にダウンロードしたファイルでは、データベースの更新の手前で止まることがあります。詳しくは[自動で更新している方へ](/ja/update_auto_force)をご覧ください。
+
+この版は、取り下げた 7.2.15 に代わる版です。7.2.15 を入れた方も、いつもどおり（下の手順で）更新してください。
+
+<span class="red bold">アップデートの手順</span>
+
+7.2 のままです。7.3 にはなりません。
+
+1. バックアップを取る
+2. いつもの `composer update`（zip で入れたサイトは、7.2.16 の zip で差しかえ）
+3. `php artisan exment:update`
+4. 版を確かめる：システム管理者でログイン →「システム設定」→「システムのバージョン情報」の「現在のバージョン」が 7.2.16
+
+**版が上がらないとき**（7.2.14 以前で composer.json が古く、Composer 2.9 以降のとき）は、Exment のフォルダー（artisan のある所）で、次の 1 行を実行してください。
+
+~~~
+composer config audit.ignore PKSA-2q83-1815-s24b && composer remove --no-update aacotroneo/laravel-saml2 && composer remove --dev --no-update laravel/pint && composer require --no-update "exceedone/exment:~7.2.16" "onelogin/php-saml:^4.6" "robrichards/xmlseclibs:^4.0.2" && composer update && php artisan exment:update
+~~~
+
+詳しく：[Exment の更新](/ja/update_vs_upgrade)
+
+- データベースの更新はありません。
+1. アップデート
+    - 覚えるコマンドは `php artisan exment:update` だけです。composer.json に古いところ（古い SAML の部品、`laravel/pint`、Exment の版の固定、`audit.ignore` の設定）があれば、直して、バックアップを取り、`composer update` を行って、更新を終えます。7.2 のままです。composer が失敗したときは、composer.json と composer.lock を元に戻します。確認の質問はしないので、`--force` は要りません（付けても動きます）（[#3023](https://github.com/exceedone/exment/pull/3023)）
+    - `php artisan exment:upgrade` は、同じことをする別の名前として残します（[#3014](https://github.com/exceedone/exment/pull/3014)・[#3023](https://github.com/exceedone/exment/pull/3023)）
+    - 切りかえ：SaaS・Docker・自分で composer を動かすスクリプトでは、`--no-composer` か `EXMENT_UPDATE_RUNS_COMPOSER=false` で composer を動かさないようにできます。画面の更新ボタンは composer を動かしません（[#3023](https://github.com/exceedone/exment/pull/3023)）
+    - composer.json に古い SAML の部品が残っていても、`composer update` で新しい版に上がるようにしました。入れかえるまでは SAML ログインを止め、管理者に実行するコマンドをお知らせします。パスワードでのログインは使えます（[#3014](https://github.com/exceedone/exment/pull/3014)）
+    - ダッシュボードとセキュリティチェック：composer.json で Exment の版が 1 つに固定されているときにお知らせします。`laravel/pint` と `audit.ignore` の設定は注意として出します（[#3014](https://github.com/exceedone/exment/pull/3014)）。更新の案内は、新しい 7.2 の版があるときだけ出し、SAML のお知らせには要る版（php-saml 4.6・xmlseclibs 4.0.2）を書きます（[#3019](https://github.com/exceedone/exment/pull/3019)）
+    - SAML：SAML のライブラリを入れるコマンドの案内で、`laravel/socialite` を 5.30.0 にそろえます（[#3014](https://github.com/exceedone/exment/pull/3014)）
+1. 不具合の修正
+    - SAML のシングルログアウト：IdP が HTTP-POST で戻ってきたときのエラー（405）を直しました。7.2 では、今までどおり HTTP-Redirect をおすすめします（[#2977](https://github.com/exceedone/exment/pull/2977)）
+    - バックアップ：`php artisan exment:backup` は、バックアップのフォルダーにファイルを保存できないときに、わかるメッセージを出して失敗します（[#3015](https://github.com/exceedone/exment/pull/3015)）
+    - リストア：サイトの `EXMENT_DB_DUMP_OPTIONS` と `EXMENT_DB_RESTORE_OPTIONS` をそのまま残します（[#2998](https://github.com/exceedone/exment/pull/2998)）
 
 ## v7.2.14 (2026/12/13)
 > <span class="red bold">アップデート用のファイル（ExmentUpdateLinux.sh など）を自動で（cron・タスク スケジューラで）動かしている方へ</span>：2026 年 12 月 14 日より前にダウンロードしたファイルでは、最後のデータベースの更新の手前で止まっていることがあります。新しいファイルに上書きして、一度だけ自分で動かしてください（または `php artisan exment:update --force` を一度だけ実行）。詳しくは[自動で更新している方へ](/ja/update_auto_force)をご覧ください。
