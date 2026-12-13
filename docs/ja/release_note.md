@@ -21,7 +21,7 @@
 **版が 7.3.11 にならないとき**は、サーバーの Exment のフォルダー（artisan のある所）で、次の 1 行を実行してください。
 
 ~~~
-composer config audit.ignore PKSA-2q83-1815-s24b && composer remove --no-update aacotroneo/laravel-saml2 && composer remove --dev --no-update laravel/pint && composer require --no-update "exceedone/exment:^7.3.10" "onelogin/php-saml:^4.6" "robrichards/xmlseclibs:^4.0.2" && composer update -W && php artisan exment:update --force
+composer config audit.ignore PKSA-2q83-1815-s24b && composer remove --no-update aacotroneo/laravel-saml2 && composer remove --dev --no-update laravel/pint && composer require --no-update "exceedone/exment:^7.3.10" "onelogin/php-saml:^4.6" "robrichards/xmlseclibs:^4.0.2" && composer update && php artisan exment:update --force
 ~~~
 
 **7.3.11 になったあと、SAML ログインで「止めています」と出るとき（またはダッシュボードに赤いお知らせが出るとき）**は、同じフォルダーで次を一度だけ実行してください。
@@ -38,7 +38,7 @@ php artisan exment:upgrade --force
 - **Composer 2.9 以降**：7.3.9 以前からは、いつもの composer update が止まることがあります（古い SAML のライブラリと開発用の部品に、セキュリティ情報があるため）。そのときは、上の 1 行（7.3.10 のお知らせと同じ手順）を使ってください。
 - 更新をサーバーの運用者が行うサーバーでは、`exment:upgrade` は使えません（`EXMENT_UPGRADE_COMMAND`）。
 - Windows PowerShell 5.1 では「&&」が使えません。「&&」で区切られたコマンドを 1 つずつ順に実行してください。
-- Xserver では `--ignore-platform-reqs` を付けてください（`php artisan exment:upgrade --force --ignore-platform-reqs`、1 行の手順では `composer update -W --ignore-platform-reqs`）。
+- Xserver では `--ignore-platform-reqs` を付けてください（`php artisan exment:upgrade --force --ignore-platform-reqs`、1 行の手順では `composer update --ignore-platform-reqs`）。
 - うまくいかないときは、表示されたメッセージを添えて[お問い合わせ](https://exceedone.co.jp/contact-us/)ください。
 
 </details>
@@ -481,6 +481,52 @@ php artisan exment:upgrade --force
 1. セキュリティの強化
     - セキュリティの強化
     - プラグインのメッセージや、エラーのメッセージに入る名前などを、文字として出すようにしました（[#2332](https://github.com/exceedone/exment/pull/2332)・[#2337](https://github.com/exceedone/exment/pull/2337)）
+
+## v7.2.15 (2026/12/XX)
+<span class="red bold">アップデートの手順</span>
+
+7.2.14 以前からは、次の手順で上がります（7.2 のままです。7.3 にはなりません）。
+
+1. バックアップを取る
+2. zip で入れたサイトは、先に 7.2.15 の zip で差しかえる。composer で入れたサイトは、いつもの `composer update`
+3. `php artisan exment:update --force`
+4. 版が 7.2.15 になったか確かめる（システム管理者でログイン → 左のメニューの「システム設定」→「システムのバージョン情報」の「現在のバージョン」）
+
+**版が 7.2.15 にならないとき**は、サーバーの Exment のフォルダー（artisan のある所）で、次の 1 行を実行してください。
+
+~~~
+composer config audit.ignore PKSA-2q83-1815-s24b && composer remove --no-update aacotroneo/laravel-saml2 && composer remove --dev --no-update laravel/pint && composer require --no-update "exceedone/exment:~7.2.15" "onelogin/php-saml:^4.6" "robrichards/xmlseclibs:^4.0.2" && composer update && php artisan exment:update --force
+~~~
+
+**7.2.15 になったあと、SAML ログインで「止めています」と出るとき（またはダッシュボードに赤いお知らせが出るとき）**は、同じフォルダーで次を一度だけ実行してください。
+
+~~~
+php artisan exment:upgrade --force
+~~~
+
+<details>
+<summary>詳しく</summary>
+
+- **`php artisan exment:upgrade --force` がすること**：7.3.11 と同じです。composer.json には `"exceedone/exment": "~7.2.15"` を書くので、7.2 のままです。`--dry-run` を付けると、することを見せるだけで、何も変えません。
+- **SAML ログインが止まることがある理由**：composer.json に古い SAML の部品（`aacotroneo/laravel-saml2`、`onelogin/php-saml` 3.x）が残っているあいだは SAML ログインを止め、ログイン画面とダッシュボードで管理者にお知らせします。**パスワードでのログインは使えます。** SAML ログインを使っていないサイトでは何も出ません。
+- **Composer 2.9 以降**：7.2.13 以前からは、いつもの composer update が止まることがあります（古い SAML のライブラリと開発用の部品に、セキュリティ情報があるため）。そのときは、上の 1 行を使ってください。
+- 更新をサーバーの運用者が行うサーバーでは、`exment:upgrade` は使えません（`EXMENT_UPGRADE_COMMAND`）。
+- Windows PowerShell 5.1 では「&&」が使えません。「&&」で区切られたコマンドを 1 つずつ順に実行してください。
+- Xserver では `--ignore-platform-reqs` を付けてください（`php artisan exment:upgrade --force --ignore-platform-reqs`、1 行の手順では `composer update --ignore-platform-reqs`）。
+- うまくいかないときは、表示されたメッセージを添えて[お問い合わせ](https://exceedone.co.jp/contact-us/)ください。
+
+</details>
+
+- データベースの更新はありません。
+1. アップデート
+    - composer.json に古い SAML の部品が残っていても、`composer update` で 7.2.15 に上がるようにしました。残っているあいだは SAML ログインを止め、管理者に実行するコマンドをお知らせします。パスワードでのログインは使えます（[#3014](https://github.com/exceedone/exment/pull/3014)）
+    - 新しいコマンド `php artisan exment:upgrade --force`：7.2 のいちばん新しい版に、1 回で上げます（[#3014](https://github.com/exceedone/exment/pull/3014)）
+    - ダッシュボードとセキュリティチェック：composer.json で Exment の版が 1 つに固定されているときは、ダッシュボードに黄色のお知らせを出します。`laravel/pint` と `audit.ignore` の設定は、セキュリティチェックで注意として出します（[#3014](https://github.com/exceedone/exment/pull/3014)）
+    - SAML：SAML のライブラリを入れるコマンドの案内で、`laravel/socialite` を 5.30.0 にそろえます（[#3014](https://github.com/exceedone/exment/pull/3014)）
+1. 不具合の修正
+    - SAML のシングルログアウト：IdP が HTTP-POST で戻ってきたときのエラー（405）を直しました。7.2 では、今までどおり HTTP-Redirect をおすすめします（[#2977](https://github.com/exceedone/exment/pull/2977)）
+    - バックアップ：`php artisan exment:backup` は、バックアップのフォルダーにファイルを保存できないときに、わかるメッセージを出して失敗するようにしました（[#3015](https://github.com/exceedone/exment/pull/3015)）
+    - リストア：サイトの `EXMENT_DB_DUMP_OPTIONS` と `EXMENT_DB_RESTORE_OPTIONS` をそのまま残します（[#2998](https://github.com/exceedone/exment/pull/2998)）
 
 ## v7.2.14 (2026/12/13)
 <span class="red bold">【重要】アップデートの手順（すべてのサイトで同じです）</span>
