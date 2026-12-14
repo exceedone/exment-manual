@@ -99,11 +99,11 @@ Three settings narrow what is given to the AI. They work for the plain MCP answe
 When "How it works" of an AI agent is "On the server", Exment calls the API of the AI when the work is made. The check, the writing and the review by people are the same.
 
 - What it needs
-  - An API key of Anthropic (`EXMENT_AI_ANTHROPIC_API_KEY` in `.env`). A chat subscription does not work.
-  - The package `anthropic-ai/sdk`. It is not in Exment: install it with `composer require anthropic-ai/sdk` (also on a site installed from the zip).
+  - The AI and its API key. Choose Anthropic (Claude), OpenAI-compatible (a local LLM too) or Gemini (Google) in "The AI to connect (BYO AI)" on [BYO AI: guard] and enter the key (or set it in `.env`, as `EXMENT_AI_ANTHROPIC_API_KEY`). A chat subscription does not work. See [BYO AI security](/byo_ai_security).
+  - For Anthropic, the package `anthropic-ai/sdk`. It is not in Exment: install it with `composer require anthropic-ai/sdk` (also on a site installed from the zip).
   - A queue worker ([Queue](/additional_queue)). Without a worker, the work runs after the answer of the page.
 - <span class="red bold">Make `retry_after` of the queue longer.</span> An AI work can take minutes. When `retry_after` in `config/queue.php` (90 seconds by default) is shorter than the work, the same work runs again (and the AI is paid twice). The longest time of a work is from `EXMENT_AI_AGENT_TIMEOUT` (one call, 120 seconds by default) and the number of calls: at least 300 and at most 3,600 seconds. Set `retry_after` longer than that, for example 3,700 seconds.
-- Cost limits: `EXMENT_AI_AGENT_MAX_COST_PER_RUN` (one work, 1 dollar by default) and `EXMENT_AI_AGENT_MONTHLY_COST_LIMIT` (a month, 0 = no limit by default). Past the monthly limit, the work is not given to the AI and goes back to a person.
+- Cost limits: set in "Limits of use (cost)" on [BYO AI: guard] (a new site has 30 USD a month without setting anything). Past the monthly limit, the work is not given to the AI and goes back to a person. See [BYO AI security](/byo_ai_security).
 - Model: Claude Opus 5.5 by default (`EXMENT_AI_AGENT_MODEL`).
 - When the AI declines, it is not tried again with another model: the work goes back to a person.
 - The full text sent to the AI and its answer are not kept by default (only with `EXMENT_AI_AGENT_KEEP_FULL_TEXT=true`, encrypted, for `EXMENT_AI_AGENT_KEEP_FULL_TEXT_DAYS` days).

@@ -11,7 +11,7 @@ The data sent to an AI goes to an AI service outside Exment. Where it goes depen
 | Connection | Where the data goes |
 | --- | --- |
 | Your own AI app connected through MCP | The AI app the person uses (Claude, ChatGPT, Copilot...) and the service of its contract |
-| Called by the server (AI agents "automatic on the server", AI-OCR, the chatbot) | The API of the provider chosen on "BYO AI: guard" |
+| Called by the server (AI agents "automatic on the server", AI-OCR, the chatbot) | The API of the provider chosen as "AI provider" in "The AI to connect (BYO AI)" on [BYO AI: guard] (or its base URL when it is changed) |
 
 By provider, when the server calls the AI. The providers may change their rules on training and retention. <span class="red bold">Check your contract and their terms yourself before you use them.</span>
 
@@ -23,8 +23,10 @@ By provider, when the server calls the AI. The providers may change their rules 
 | Gemini | The Google Gemini API | Not used for training with a paid API key. <span class="red bold">With the free tier, the input may be used for training and to improve the service.</span> Use a paid key only |
 | OpenAI-compatible (a local LLM: Ollama, vLLM, LM Studio...) | The server of the URL set | On a server of your own, the data does not leave your network |
 
+- "The AI to connect (BYO AI)" on [BYO AI: guard] shows, for each provider, whether the data is used for training, a link to the policy of the provider and the date it was checked (2026-12-14). Azure OpenAI gets the note of Azure when the base URL is one of Azure.
+- With a URL of your network (localhost, a private address) it says "The data does not leave your network." With a URL that is neither a provider nor your network (a proxy, a compatible service of another company...) it says "Check the rules of this address (training, keeping) yourself."
+- A key of Gemini is saved only with "This is a paid API key" set to YES.
 - Each provider may keep what was sent for some time to watch for abuse. How long depends on their terms.
-- Changing the URL of OpenAI-compatible changes where the data goes. Set only the URL of a server you trust.
 
 ## What is sent
 | Feature | Sent | Never sent |
@@ -66,6 +68,19 @@ Set on [BYO AI: masking] (URL `/ai_masking`). <span class="red bold">On by defau
 - The other way round, a number of 10 digits beginning with 0 that is not a phone number may be masked.
 - How many were masked (by form only) is kept in the records; never the values.
 
+### The AI to connect (keys and URLs)
+On [BYO AI: guard] (URL `/ai_guard`), "The AI to connect (BYO AI)" sets the AI provider (Anthropic (Claude), OpenAI-compatible, Gemini (Google)) and, for each, its API key, base URL and models. Only the system administrators can use this page.
+
+- The API key is kept encrypted and <span class="red bold">never shown again</span>. It is saved only when entered (empty: kept as it is). [Remove the saved key] removes it.
+- What is used, in this order: what was saved on this page → the server settings (`.env`) → the default. The page says which one is used (never the value of a key).
+- Changes are kept in the operation log, without the values of the keys.
+- The key and the data are sent to the base URL, so it is checked:
+  - `http://` or `https://` only; no user name, nothing after `?`.
+  - Never the metadata of the clouds (`169.254.169.254`, `metadata.google.internal`...) nor link-local addresses.
+  - `http://` only inside your network (localhost, private addresses); `https://` elsewhere.
+  - The addresses of the host are checked when saved and before each call. Redirects are not followed.
+  - On a server shared by many sites (a SaaS...), set `EXMENT_AI_ALLOW_PRIVATE_BASE_URL=false` in `.env` to refuse the private addresses too.
+
 ### The AI allowed
 On [BYO AI: guard] (URL `/ai_guard`), choose the providers and models the server may call. AI-OCR and the chatbot can only use the models allowed there, and stop when they are no longer allowed.  
 [Stop all of BYO AI] on the page "BYO AI: AI agents" stops the AI agents, MCP, AI-OCR and the chatbot at once.
@@ -78,9 +93,22 @@ Who may use each feature is decided in [Feature management](/feature).
 - Decided for "BYO AI: AI-OCR", "BYO AI: Chatbot" and "Connect from AI (MCP)". The table "Who may use the features of AI" on [BYO AI: guard] shows the current settings.
 - The AI agents work as the system administrators set them and as the workflows say ([BYO AI: AI agents](/byo_ai)).
 
-### Cost limits
-- Set the daily limits (the data given to AI) and the cost limits on [BYO AI: guard].
-- <span class="red bold">Set a spending limit on the side of the AI service too</span> (the budgets and limits of the Anthropic Console, OpenAI, Google Cloud, Azure). The limits of Exment apply only to the calls Exment knows.
+### Limits of use (cost)
+"Limits of use (cost)" on [BYO AI: guard] limits what the server pays for AI (the AI agents, AI-OCR and the chatbot together). The month is counted in the time zone of the site. The AI a person connects through MCP is not counted.
+
+| Limit | Meaning |
+| --- | --- |
+| Monthly limit of the site (USD) | Empty: `.env` (`EXMENT_AI_AGENT_MONTHLY_COST_LIMIT`), else the default **30 USD**. 0: no limit |
+| Monthly limit per person (USD) | For each person who asked. 0: no limit |
+| Limit of one request (USD), limit of one answer (tokens) | Empty: the value of `.env` |
+| Monthly limits of requests and tokens of the site and per person | 0: no limit. Models without a price (a local LLM...) are counted too |
+
+- At **80%** of the nearest limit, the system administrators are told by the bell and a mail (once a month). At **100%** too, and new requests to AI are refused (requests already running finish).
+- A new site has a limit of 30 USD a month without setting anything. A site that used the AI agents on the server before keeps no limit after the update (the page suggests one).
+- A model without a price (a local LLM...) counts as 0 USD. Enter its price in "Prices of models without a price (USD per million tokens)" to count its cost from then on. The limits of requests and tokens apply without a price.
+- "Use of AI this month" on the page shows the requests, tokens and cost in total and by feature, person and model.
+- The cost is what Exment counts, not the bill. Check the bill on the page of the AI company. <span class="red bold">Set a spending limit on the side of the AI service too</span> (the budgets and limits of the Anthropic Console, OpenAI, Google Cloud, Azure).
+- There is also a daily limit of the data given to AI ("Daily limits" in [BYO AI: AI agents](/byo_ai)).
 
 ## What Exment keeps
 | What | Kept | Never kept |
@@ -101,16 +129,16 @@ Who may use each feature is decided in [Feature management](/feature).
 Open [See the records of the AI calls] on [BYO AI: data given to AI] (URL `/ai_usage`), or the link under "What the features of AI sent" on [BYO AI: guard] (URL `/ai_usage/records`).
 
 - Each call of AI-OCR, the chatbot and the AI agents, newest first.
-- Filter by days (the last 30 by default), feature, person and state.
-- [CSV] gives the records of the filters (10,000 at most). A value starting with =, +, -, @ gets a ' before it, so that a spreadsheet does not read it as a formula.
+- Filter by days (the last 30 by default), feature, user and state.
+- [CSV] downloads the records of the filters (10,000 at most), with the labels of the columns of the page as the header. A value starting with =, +, -, @ gets a ' before it, so that a spreadsheet does not read it as a formula.
 - For the system administrators and the people with the permissions "BYO AI: manage the AI agents" or "Audit".
 
 ## Recommended settings
 1. Turn on only the features you use, and limit who may use them with role groups.
-2. On [BYO AI: guard], limit the providers and models (only contracts whose data is not used for training). Gemini with a paid key only.
+2. On [BYO AI: guard], choose the AI and limit the models (only contracts whose data is not used for training). Gemini with a paid key only. Only base URLs you trust. On a SaaS, `EXMENT_AI_ALLOW_PRIVATE_BASE_URL=false`.
 3. Set "Not given to AI" on the columns of personal or confidential data, and "Hidden from AI" on the tables of HR and such.
 4. Keep the masking on, and add the forms of your company.
-5. Set the daily limits and the cost limits, and a spending limit on the side of the AI service too.
+5. Set "Limits of use (cost)" for your company (30 USD a month by default), and a spending limit on the side of the AI service too. For a local LLM, set a limit of requests or tokens.
 6. Tell the people who use AI-OCR not to read documents showing what must not go to an AI.
 7. Check "Records of the AI calls" and "Data given to AI" from time to time.
 

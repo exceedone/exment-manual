@@ -99,11 +99,11 @@ AI に渡すデータは、次の 3 つで絞れます。AI エージェント�
 AI エージェントの動かし方を「サーバーで自動」にすると、作業ができたときに Exment が AI の API を呼びます。そのあとの確かめ・書く・人の確認は同じです。
 
 - 要るもの
-  - Anthropic の API キー（`.env` の `EXMENT_AI_ANTHROPIC_API_KEY`）。チャットの契約では動きません。
-  - パッケージ `anthropic-ai/sdk`。Exment には入っていないので、`composer require anthropic-ai/sdk` で入れます（zip で入れたサイトも同じです）。
+  - 使う AI と API キー。［BYO AI：守り］の「AI の接続先（BYO AI）」で、Anthropic（Claude）・OpenAI 互換（社内の LLM も）・Gemini（Google）から選び、キーを入れます（`.env` の `EXMENT_AI_ANTHROPIC_API_KEY` などでも決められます）。チャットの契約では動きません。くわしくは [BYO AI のセキュリティ](/ja/byo_ai_security)。
+  - Anthropic を使うときは、パッケージ `anthropic-ai/sdk`。Exment には入っていないので、`composer require anthropic-ai/sdk` で入れます（zip で入れたサイトも同じです）。
   - キューのワーカー（[キュー](/ja/additional_queue)）。ワーカーがないと、画面の応答のあとで動きます。
 - <span class="red bold">キューの `retry_after` を長くしてください。</span>AI の作業は数分かかることがあります。`config/queue.php` の `retry_after`（初期値 90 秒）が作業の時間より短いと、同じ作業がもう一度動きます（AI の費用も 2 回かかります）。作業の時間の上限は、`EXMENT_AI_AGENT_TIMEOUT`（1 回の呼び出し、初期値 120 秒）と呼び出しの回数から決まり、最短 300 秒・最長 3,600 秒です。`retry_after` は 3,700 秒など、それより長くしてください。
-- 費用の上限：`EXMENT_AI_AGENT_MAX_COST_PER_RUN`（1 回、初期値 1 ドル）・`EXMENT_AI_AGENT_MONTHLY_COST_LIMIT`（月、初期値 0＝上限なし）。月の上限に達すると、作業は AI に渡さず人に戻します。
+- 費用の上限：［BYO AI：守り］の「利用の上限（料金）」で決めます（新しいサイトは、何も決めなくても月 30 USD）。月の上限に達すると、作業は AI に渡さず人に戻します。くわしくは [BYO AI のセキュリティ](/ja/byo_ai_security)。
 - モデル：初期値は Claude Opus 5.5（`EXMENT_AI_AGENT_MODEL`）。
 - AI が断ったときは、ほかのモデルで試し直さず、人に戻します。
 - AI に渡した文と答えの全文は、初期値では残しません（`EXMENT_AI_AGENT_KEEP_FULL_TEXT=true` のときだけ、暗号化して `EXMENT_AI_AGENT_KEEP_FULL_TEXT_DAYS` 日残します）。
