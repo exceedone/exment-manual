@@ -336,7 +336,8 @@ php artisan exment:patchdata {Aktion}
 
 ### Verbindung zur Datenbank prüfen
 Prüft, ob eine Verbindung zur Datenbank besteht.  
-Gibt 1 zurück, wenn die Verbindung besteht, und 0, wenn sie nicht besteht.
+Gibt „Connected“ aus und endet mit dem Exit-Code 0, wenn die Verbindung besteht; gibt „Not Connected“ aus und endet mit einem Exit-Code ungleich 0 (1), wenn sie nicht besteht.  
+(Ab v7.3.13 und v8.0.0. Bis v7.3.12 war es umgekehrt: 1 bei Verbindung, 0 ohne Verbindung.)
 
 ```
 php artisan exment:check-connection
