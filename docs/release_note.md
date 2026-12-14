@@ -98,6 +98,15 @@
 - <span class="red bold">Phone numbers, mail addresses and the like in the MCP answers become "＊＊＊".</span> Masking is on by default, also on a site that was updated. Turn off the patterns the AI should read on the page "BYO AI: masking".
 - To use an AI worker "On the server", install the package with `composer require anthropic-ai/sdk` and make `retry_after` of the queue longer than an AI work ("On the server" in [BYO AI: AI agents](/byo_ai)).
 
+## v7.3.13 (2026/12/XX)
+<span class="red bold">How to update</span>: take a backup, run your usual `composer update` (sites installed from the zip: replace the files with the new zip), then run `php artisan exment:update`. If the version does not go up, see [Updating Exment](/update_vs_upgrade).
+
+- No database migration.
+1. Improvements
+    - Data list: the pinned columns and the grouping column are saved in the browser for each view. The grouping now stays after the browser is closed, and setting them on one view no longer changes another view of the same table. Columns pinned with an earlier version are kept for the views that have them ([#3030](https://github.com/exceedone/exment/pull/3030), issue [#3022](https://github.com/exceedone/exment/issues/3022))
+1. Other
+    - CI: the update test always checks the next version ([#3031](https://github.com/exceedone/exment/pull/3031))
+
 ## v7.3.12 (2026/12/14)
 > <span class="red bold">If you run the update files (ExmentUpdateLinux.sh and so on) automatically</span>: files downloaded before December 14, 2026 may stop just before the database update. Replace them with the new files ([If you update automatically](/update_auto_force)).
 
@@ -493,6 +502,15 @@ This version replaces 7.3.11, which was withdrawn. If you installed 7.3.11, just
 1. Security hardening
     - Security hardening
     - Names and other values in the messages of plugins and errors are shown as text ([#2332](https://github.com/exceedone/exment/pull/2332), [#2337](https://github.com/exceedone/exment/pull/2337))
+
+## v7.2.17 (2026/12/XX)
+<span class="red bold">How to update</span>: take a backup, run your usual `composer update` (sites installed from the zip: replace the files with the 7.2.17 zip), then run `php artisan exment:update`. The site stays on 7.2; it does not move to 7.3. If the version does not go up, see [Updating Exment](/update_vs_upgrade).
+
+- A maintenance version of 7.2. No database migration.
+1. Security
+    - Installation: `php artisan exment:install` makes a new application key when the key is empty or shared, as the install screen does. Installed sites are not changed ([#3035](https://github.com/exceedone/exment/pull/3035))
+1. Other
+    - CI: the update test always checks the next version ([#3032](https://github.com/exceedone/exment/pull/3032))
 
 ## v7.2.16 (2026/12/14)
 > <span class="red bold">If you run the update files (ExmentUpdateLinux.sh and so on) automatically</span>: files downloaded before December 14, 2026 may stop just before the database update. Replace them with the new files ([If you update automatically](/update_auto_force)).
