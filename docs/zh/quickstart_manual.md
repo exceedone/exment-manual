@@ -53,6 +53,8 @@ composer config audit.ignore PKSA-2q83-1815-s24b
 
 - 在 Laravel13 中，会话、缓存、队列的初始值是“database”。保持这样的话，在安装之前打开页面时会出错。另外，发送邮件等通知会一直积压在队列中，不被执行。
 - <span class="red bold">请在用浏览器打开任何页面（包括安装页面）之前更改 SESSION_DRIVER。</span>保持“database”的话，因为会话的表还不存在，所有页面都会出现“500 错误”。如果已经打开过，请更改 `.env`，执行 `php artisan config:clear` 后重新打开。简单安装的 zip 一开始就是这些值，不需要更改。
+- <span class="red bold">数据库的设置（DB_CONNECTION、DB_HOST、DB_PORT、DB_DATABASE、DB_USERNAME、DB_PASSWORD）也请在打开安装页面之前写好。</span>Laravel13 的 `.env` 是 `DB_CONNECTION=sqlite`，`DB_HOST` 等行用 `#` 注释掉了。请把 `DB_CONNECTION` 改为 `mysql`、`mariadb` 或 `sqlsrv`，删除其他行的 `#` 并写上值。保持 sqlite 的话，所有页面都会出现“500 错误”。
+- **使用自签名证书的 SQL Server**：在 `.env` 中写 `DB_TRUST_SERVER_CERTIFICATE=true`，并删除 `config/database.php` 的 `sqlsrv` 中 `// 'trust_server_certificate' => env('DB_TRUST_SERVER_CERTIFICATE', 'false'),` 这一行的 `//`。在 Laravel13 中这一行一开始是注释；保持注释的话，会因“certificate verify failed”而无法连接。另请参阅[安装 SQL Server](/zh/install_sqlserver)。
 - 为了与 v6.x 以前（Laravel10）的动作相同，请改成下面的值。使用队列时，请参考[延迟执行通知处理](/zh/additional_queue)。
 
 ~~~

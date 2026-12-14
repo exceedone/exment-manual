@@ -53,6 +53,8 @@ composer config audit.ignore PKSA-2q83-1815-s24b
 
 - Laravel13에서는 세션·캐시·큐의 초기값이 "database"로 되어 있습니다. 이대로 두면 설치하기 전에 화면을 열었을 때 오류가 나옵니다. 또한 메일 전송 등의 알림이 큐에 쌓인 채 실행되지 않습니다.
 - <span class="red bold">SESSION_DRIVER는 브라우저로 화면(설치 화면도)을 열기 전에 바꾸십시오.</span> "database" 그대로면 세션 테이블이 아직 없으므로 모든 화면이 "500 오류"가 됩니다. 이미 열었다면 `.env`를 바꾼 뒤 `php artisan config:clear`를 실행하고 다시 여십시오. 간단 설치의 zip은 처음부터 이 값으로 되어 있으므로 바꿀 필요가 없습니다.
+- <span class="red bold">데이터베이스 설정(DB_CONNECTION·DB_HOST·DB_PORT·DB_DATABASE·DB_USERNAME·DB_PASSWORD)도 설치 화면을 열기 전에 쓰십시오.</span> Laravel13의 `.env`는 `DB_CONNECTION=sqlite`이고, `DB_HOST` 등의 행은 `#`으로 주석 처리되어 있습니다. `DB_CONNECTION`을 `mysql`·`mariadb`·`sqlsrv` 중 하나로 바꾸고, 다른 행은 `#`을 지우고 값을 쓰십시오. sqlite 그대로면 모든 화면이 "500 오류"가 됩니다.
+- **자체 서명 인증서의 SQL Server**: `.env`에 `DB_TRUST_SERVER_CERTIFICATE=true`를 쓰고, `config/database.php`의 `sqlsrv`에 있는 `// 'trust_server_certificate' => env('DB_TRUST_SERVER_CERTIFICATE', 'false'),` 행의 `//`를 지우십시오. Laravel13에서는 이 행이 처음에 주석으로 되어 있고, 주석 그대로면 "certificate verify failed"로 연결되지 않습니다. [SQL Server 설치](/ko/install_sqlserver)도 참조하십시오.
 - v6.x 이전(Laravel10)과 같은 동작으로 하기 위해 아래의 값으로 바꾸십시오. 큐를 쓰는 경우는 [알림 처리의 지연 실행](/ko/additional_queue)을 참조하십시오.
 
 ~~~
