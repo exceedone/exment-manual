@@ -104,7 +104,7 @@
 - No database migration.
 1. Behaviour changes
     - <span class="red bold">The exit code of `php artisan exment:check-connection`:</span> 0 (success) when connected, 1 when not (the reverse of before). Fix scripts that read it ([Command list](/command)) ([#3070](https://github.com/exceedone/exment/pull/3070))
-    - <span class="red bold">Backup and restore (MariaDB 11.4 or later clients):</span> when Exment's database settings (PDO) have no TLS settings, `mysqldump` and `mysql` get `--skip-ssl`. A site that sets TLS only in my.cnf should add `--ssl` to `EXMENT_DB_DUMP_OPTIONS` and `EXMENT_DB_RESTORE_OPTIONS`. With PDO not checking the CA (`MYSQL_ATTR_SSL_VERIFY_SERVER_CERT=false`), the clients connect with TLS without the CA ([#3068](https://github.com/exceedone/exment/pull/3068))
+    - <span class="red bold">Backup and restore (MariaDB 11.4 or later clients):</span> when Exment's database settings (PDO) have no TLS settings, `mysqldump` and `mysql` get `--skip-ssl`. A site that sets TLS only in my.cnf should add `--ssl` to `EXMENT_DB_DUMP_OPTIONS` and `EXMENT_DB_RESTORE_OPTIONS`. `--ssl-cipher` is passed too. With PDO not checking the CA (`MYSQL_ATTR_SSL_VERIFY_SERVER_CERT=false`), `--ssl-ca` and `--ssl-capath` are not passed, as PDO does, and the clients still connect with TLS ([#3068](https://github.com/exceedone/exment/pull/3068))
     - Data API: a body whose rows in `value` / `data` are not objects (`{"value": ["abc"]}` and others) gets 400 (validation error), not 500 ([#3078](https://github.com/exceedone/exment/pull/3078))
 1. Improvements
     - Data list: the pinned columns and the grouping column are saved in the browser for each view. The grouping now stays after the browser is closed, and setting them on one view no longer changes another view of the same table. Columns pinned with an earlier version are kept for the views that have them ([#3030](https://github.com/exceedone/exment/pull/3030), issue [#3022](https://github.com/exceedone/exment/issues/3022))
@@ -115,7 +115,7 @@
 1. Fixes
     - MySQL and MariaDB: the PDO TLS options set in `config/database.php` (`SSL_CAPATH`, `SSL_CERT`, `SSL_KEY`, `SSL_CIPHER`, `SSL_VERIFY_SERVER_CERT`) were dropped. The TLS options of a `DB_CONNECTION=mariadb` connection are kept too ([#3061](https://github.com/exceedone/exment/pull/3061)). Thanks to the reporter of issue [#3058](https://github.com/exceedone/exment/issues/3058) for the report and the suggested fix.
     - The Japanese confirm dialog showed `\r\n` ([#3040](https://github.com/exceedone/exment/pull/3040))
-    - Copying a row of a child table could lose the copied values ([#3044](https://github.com/exceedone/exment/pull/3044))
+    - Copying a row of a child table could lose the copied values. The linkage (related linkage and filtered select options) of the copied row is kept too ([#3044](https://github.com/exceedone/exment/pull/3044))
 1. Other
     - CI: the update test always checks the next version ([#3031](https://github.com/exceedone/exment/pull/3031))
 

@@ -104,7 +104,7 @@
 - データベースの更新はありません。
 1. 今までと動きが変わる点
     - <span class="red bold">`php artisan exment:check-connection` の終了コード：</span>つながったときに 0（成功）、つながらないときに 1 を返します（今までは逆でした）。このコマンドの結果を見ているスクリプトは直してください（[コマンド](/ja/command)）（[#3070](https://github.com/exceedone/exment/pull/3070)）
-    - <span class="red bold">バックアップ・リストア（MariaDB 11.4 以降のクライアント）：</span>Exment のデータベースの設定（PDO）に TLS の設定がないときは、`mysqldump`・`mysql` に `--skip-ssl` を付けます。TLS を my.cnf だけで設定しているサイトは、`EXMENT_DB_DUMP_OPTIONS`・`EXMENT_DB_RESTORE_OPTIONS` に `--ssl` を足してください。PDO で CA を確かめない設定（`MYSQL_ATTR_SSL_VERIFY_SERVER_CERT=false`）のときは、CA を渡さずに TLS でつなぎます（[#3068](https://github.com/exceedone/exment/pull/3068)）
+    - <span class="red bold">バックアップ・リストア（MariaDB 11.4 以降のクライアント）：</span>Exment のデータベースの設定（PDO）に TLS の設定がないときは、`mysqldump`・`mysql` に `--skip-ssl` を付けます。TLS を my.cnf だけで設定しているサイトは、`EXMENT_DB_DUMP_OPTIONS`・`EXMENT_DB_RESTORE_OPTIONS` に `--ssl` を足してください。`--ssl-cipher` も渡します。PDO で CA を確かめない設定（`MYSQL_ATTR_SSL_VERIFY_SERVER_CERT=false`）のときは、PDO と同じく `--ssl-ca`・`--ssl-capath` を渡さず、TLS のままでつなぎます（[#3068](https://github.com/exceedone/exment/pull/3068)）
     - データの API：`value`・`data` の中の行がオブジェクトでない本文（`{"value": ["abc"]}` など）は、500 でなく 400（入力のまちがい）を返します（[#3078](https://github.com/exceedone/exment/pull/3078)）
 1. 改善
     - データの一覧：列の固定と、グループ化の列を、ビューごとにブラウザーに保存します。グループ化は、ブラウザーを閉じても残ります。1 つのビューで変えても、同じテーブルのほかのビューは変わりません。前の版で固定した列は、その列があるビューで引きつぎます（[#3030](https://github.com/exceedone/exment/pull/3030)、issue [#3022](https://github.com/exceedone/exment/issues/3022)）
@@ -115,7 +115,7 @@
 1. 不具合の修正
     - MySQL・MariaDB：`config/database.php` に書いた PDO の TLS の設定（`SSL_CAPATH`・`SSL_CERT`・`SSL_KEY`・`SSL_CIPHER`・`SSL_VERIFY_SERVER_CERT`）が消えていました。`DB_CONNECTION=mariadb` の接続の TLS の設定も残します（[#3061](https://github.com/exceedone/exment/pull/3061)）。issue [#3058](https://github.com/exceedone/exment/issues/3058) で知らせていただき、直し方も示していただきました。ありがとうございます。
     - 日本語の確認のダイアログに `\r\n` が出ていました（[#3040](https://github.com/exceedone/exment/pull/3040)）
-    - 子テーブルの行をコピーしたとき、コピーした値が消えることがありました（[#3044](https://github.com/exceedone/exment/pull/3044)）
+    - 子テーブルの行をコピーしたとき、コピーした値が消えることがありました。連動（関連の連動・選択肢の絞り込み）の値と選択肢も、コピーしたまま残します（[#3044](https://github.com/exceedone/exment/pull/3044)）
 1. そのほか
     - CI：更新のテストが、いつも次の版を確かめるようにしました（[#3031](https://github.com/exceedone/exment/pull/3031)）
 
