@@ -14,8 +14,8 @@ Các nút nằm ở phía trên bên phải danh sách dữ liệu, bên trái p
 Từ trái sang là [Chọn cột hiển thị], [Cố định cột], [Nhóm hàng], [Mật độ hiển thị], [Tự động làm mới]. Từ v7.1.0 trở đi, nút [[Chế độ Excel]](/vi/data_grid_tools?id=chỉnh-sửa-kiểu-excel) cũng hiển thị.
 
 > Các thiết lập này là của riêng từng người dùng. Thiết lập của view không thay đổi, nên không ảnh hưởng đến màn hình của người dùng khác.  
-> [Cố định cột] và [Mật độ hiển thị] **được lưu trong trình duyệt** và vẫn còn sau khi đóng trình duyệt.  
-> [Nhóm hàng] và [Tự động làm mới] được lưu trong trình duyệt cho đến khi đóng tab.  
+> [Cố định cột], [Nhóm hàng] và [Mật độ hiển thị] **được lưu trong trình duyệt** và vẫn còn sau khi đóng trình duyệt. [Cố định cột] và [Nhóm hàng] được lưu riêng cho từng view (các nhóm đã thu gọn sẽ trở lại như cũ khi đóng tab).  
+> [Tự động làm mới] được lưu trong trình duyệt cho đến khi đóng tab.  
 > [Chọn cột hiển thị] không được lưu trong trình duyệt mà **chỉ được giữ trong địa chỉ (URL) của danh sách** (`_columns_`). Khi mở lại danh sách từ menu hoặc đổi view, thiết lập quay về như cũ. Khi mở địa chỉ đã sao chép, cùng các cột đó sẽ hiển thị. Khi bấm [Tìm kiếm] ở [Bộ lọc], việc chỉ định các cột đã chọn cũng bị bỏ.
 
 ### Chọn cột hiển thị

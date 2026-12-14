@@ -14,8 +14,8 @@ Oben rechts in der Datenliste, links neben der Auswahl der Ansicht, stehen die S
 Von links: [Anzuzeigende Spalten auswählen], [Spalten fixieren], [Zeilen gruppieren], [Darstellungsdichte], [Automatisch aktualisieren]. Ab v7.1.0 erscheint auch die Schaltfläche [\[Excel-Modus\]](/de/data_grid_tools?id=Bearbeitung-wie-in-Excel).
 
 > Diese Einstellungen gelten für jede Person einzeln. Sie ändern die Einstellungen der Ansicht nicht und haben deshalb keinen Einfluss auf die Bildschirme anderer Benutzer.  
-> [Spalten fixieren] und [Darstellungsdichte] werden **im Browser gespeichert** und bleiben auch nach dem Schließen des Browsers erhalten.  
-> [Zeilen gruppieren] und [Automatisch aktualisieren] werden im Browser gespeichert, bis Sie den Tab schließen.  
+> [Spalten fixieren], [Zeilen gruppieren] und [Darstellungsdichte] werden **im Browser gespeichert** und bleiben auch nach dem Schließen des Browsers erhalten. [Spalten fixieren] und [Zeilen gruppieren] werden für jede Ansicht getrennt gespeichert (welche Gruppen zugeklappt sind, wird beim Schließen des Tabs zurückgesetzt).  
+> [Automatisch aktualisieren] wird im Browser gespeichert, bis Sie den Tab schließen.  
 > [Anzuzeigende Spalten auswählen] wird nicht im Browser gespeichert, sondern **nur in der Adresse (URL) der Liste gehalten** (`_columns_`). Wenn Sie die Liste über das Menü neu öffnen oder die Ansicht wechseln, ist der ursprüngliche Zustand wieder da. Wenn Sie eine kopierte Adresse öffnen, erscheinen dieselben Spalten. Auch wenn Sie im [Filter] auf [Suchen] drücken, geht die Angabe der gewählten Spalten verloren.
 
 ### Anzuzeigende Spalten auswählen
