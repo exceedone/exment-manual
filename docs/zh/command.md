@@ -336,7 +336,8 @@ php artisan exment:patchdata {执行动作}
 
 ### 检查数据库连接
 检查是否已连接到数据库。  
-已连接时返回 1，未连接时返回 0。
+已连接时显示“Connected”并以退出码 0 结束；未连接时显示“Not Connected”并以非 0 的退出码（1）结束。  
+（自 v7.3.13、v8.0.0 起。v7.3.12 及之前相反：已连接时返回 1，未连接时返回 0。）
 
 ```
 php artisan exment:check-connection
