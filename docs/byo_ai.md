@@ -36,6 +36,7 @@ In "Settings: System" → "Features", "BYO AI: AI agents" → [AI workers] (the 
 | Active | When NO, no new work is made and it cannot be taken through MCP |
 
 - The AI reads only **the data both the user of the AI and the person doing the work may read**.
+- <span class="red bold">Put the user of the AI in a role group that may read the tables it works on (and edit them when it writes columns).</span> Without it, the work is given back to a person with the reason "no_permission". Set it in [Role group / Authority setting](/role_group): add the user of the AI to the members of a group with the permission on the table.
 - When the user of the AI reads more than a person chosen by name, a yellow warning is shown on the settings page. If it is not needed, narrow the permissions of the user of the AI.
 
 ## Put it in a workflow
