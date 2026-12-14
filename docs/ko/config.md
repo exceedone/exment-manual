@@ -16,6 +16,8 @@ EXMENT_FILTER_SEARCH_FULL=true
 
 ※"="의 앞뒤에는 공백을 넣지 마십시오.
 
+※설정 캐시가 있는 경우(초기 설정 또는 튜닝 화면, 또는 `php artisan config:cache`), ".env"를 수정한 뒤 `php artisan config:clear`(또는 `php artisan config:cache`)를 실행하십시오. 실행할 때까지 변경이 적용되지 않습니다. Exment 화면에서 ".env"를 쓴 경우에는 캐시가 자동으로 삭제됩니다. 자세한 내용은 [튜닝](/ko/tuning)을 참조하십시오.
+
 ## 설정값 목록
 
 #### 애플리케이션 언어
