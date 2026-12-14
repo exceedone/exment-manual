@@ -108,7 +108,6 @@
 - データベースの更新はありません。
 1. アップデート
     - 覚えるコマンドは `php artisan exment:update` だけです。composer.json に古いところ（古い SAML の部品、`laravel/pint`、Exment の版の固定、`audit.ignore` の設定）があれば、直して、バックアップを取り、`composer update` を行って、更新を終えます。composer が失敗したときは、composer.json と composer.lock を元に戻します。確認の質問はしないので、`--force` は要りません（付けても動きます）（[#3021](https://github.com/exceedone/exment/pull/3021)）
-    - `php artisan exment:upgrade` は、同じことをする別の名前として残します（[#3007](https://github.com/exceedone/exment/pull/3007)・[#3021](https://github.com/exceedone/exment/pull/3021)）
     - 切りかえ：SaaS・Docker・自分で composer を動かすスクリプトでは、`--no-composer` か `EXMENT_UPDATE_RUNS_COMPOSER=false` で composer を動かさないようにできます。画面の更新ボタンとリストアは composer を動かしません（[#3021](https://github.com/exceedone/exment/pull/3021)）
     - composer.json に古い SAML の部品が残っていても、`composer update` で新しい版に上がるようにしました。入れかえるまでは SAML ログインを止め、管理者に実行するコマンドをお知らせします。パスワードでのログインは使えます（[#3010](https://github.com/exceedone/exment/pull/3010)）
     - ダッシュボードとセキュリティチェック：composer.json で Exment の版が 1 つに固定されているときにお知らせします。`laravel/pint` と `audit.ignore` の設定は注意として出します（[#3004](https://github.com/exceedone/exment/pull/3004)）。更新の案内は、同じ系の新しい版があるときだけ出し、SAML のお知らせには要る版（php-saml 4.6・xmlseclibs 4.0.2）を書きます（[#3018](https://github.com/exceedone/exment/pull/3018)）
@@ -505,7 +504,6 @@
 - データベースの更新はありません。
 1. アップデート
     - 覚えるコマンドは `php artisan exment:update` だけです。composer.json に古いところ（古い SAML の部品、`laravel/pint`、Exment の版の固定、`audit.ignore` の設定）があれば、直して、バックアップを取り、`composer update` を行って、更新を終えます。7.2 のままです。composer が失敗したときは、composer.json と composer.lock を元に戻します。確認の質問はしないので、`--force` は要りません（付けても動きます）（[#3023](https://github.com/exceedone/exment/pull/3023)）
-    - `php artisan exment:upgrade` は、同じことをする別の名前として残します（[#3014](https://github.com/exceedone/exment/pull/3014)・[#3023](https://github.com/exceedone/exment/pull/3023)）
     - 切りかえ：SaaS・Docker・自分で composer を動かすスクリプトでは、`--no-composer` か `EXMENT_UPDATE_RUNS_COMPOSER=false` で composer を動かさないようにできます。画面の更新ボタンは composer を動かしません（[#3023](https://github.com/exceedone/exment/pull/3023)）
     - composer.json に古い SAML の部品が残っていても、`composer update` で新しい版に上がるようにしました。入れかえるまでは SAML ログインを止め、管理者に実行するコマンドをお知らせします。パスワードでのログインは使えます（[#3014](https://github.com/exceedone/exment/pull/3014)）
     - ダッシュボードとセキュリティチェック：composer.json で Exment の版が 1 つに固定されているときにお知らせします。`laravel/pint` と `audit.ignore` の設定は注意として出します（[#3014](https://github.com/exceedone/exment/pull/3014)）。更新の案内は、新しい 7.2 の版があるときだけ出し、SAML のお知らせには要る版（php-saml 4.6・xmlseclibs 4.0.2）を書きます（[#3019](https://github.com/exceedone/exment/pull/3019)）
