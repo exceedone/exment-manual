@@ -18,18 +18,14 @@ php artisan exment:install
 ### アップデート
 Exmentを手動でアップデートするためのコマンドです。  
 詳細は[こちら](/ja/update)をご確認ください。  
-版ごとの使い方は、[Exment の更新（update と upgrade）](/ja/update_vs_upgrade)をご覧ください。  
+版ごとの使い方は、[Exment の更新](/ja/update_vs_upgrade)をご覧ください。  
 ※アップデートには、このコマンドのほかにも必要な作業があります。アップデートするときは、基本的に上のリンク先の手順に従ってください。
 
 ```
 php artisan exment:update
 ```
 
-本番環境（`APP_ENV=production`）では、データベースを変更する前に確認メッセージが表示されます。対話できない環境（スクリプト・cron・CI）では、`php artisan exment:update --force` で実行してください。
-
-```
-php artisan exment:update --force
-```
+7.3.12・7.2.16・8.0 からは、確認を聞かずに進みます。それより前の版を、スクリプトや cron から動かすときは、[Exment の更新](/ja/update_vs_upgrade)をご覧ください。
 
 ### css・jsファイルなど発行
 パッケージ内のcss、js、画像ファイルや、設定ファイルなどの一式を、Laravelの既定のパスへ発行します。

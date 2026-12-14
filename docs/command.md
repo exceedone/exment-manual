@@ -18,18 +18,14 @@ php artisan exment:install
 ### Update
 This is a command to update Exment manually.  
 Please check [here](/update) for details.  
-For what to run on each version, see [Updating Exment (update and upgrade)](/update_vs_upgrade).  
+For what to run on each version, see [Updating Exment](/update_vs_upgrade).  
 ※An update needs other work besides this command. When you update, basically follow the steps of the page linked above.
 
 ```
 php artisan exment:update
 ```
 
-On a production site (`APP_ENV=production`), a question asks you to confirm before the database is changed. Where there is no terminal (scripts, cron, CI), run `php artisan exment:update --force`.
-
-```
-php artisan exment:update --force
-```
+From 7.3.12, 7.2.16 and 8.0, it goes on without asking. To run an earlier version from a script or cron, see [Updating Exment](/update_vs_upgrade).
 
 ### Publish css / js files, etc.
 Publishes the set of css, js and image files, configuration files, etc. in the package to the default paths of laravel.

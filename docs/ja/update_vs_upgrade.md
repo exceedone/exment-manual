@@ -12,14 +12,14 @@ php artisan exment:update
 
 | いまの版 | 実行するもの |
 |---|---|
-| **7.3.12・7.2.16・8.0 以降**（次の版から） | いつもの `composer update` のあと `php artisan exment:update`。古い部品が残っていれば、このコマンドが自分で直します |
+| **7.3.12・7.2.16・8.0 以降** | いつもの `composer update` のあと `php artisan exment:update`。古い部品が残っていれば、このコマンドが自分で直します |
 | **7.3.10・7.2.14 以前** | 最初の 1 回だけ、下の「[1 行の手順](/ja/update_vs_upgrade?id=1-行の手順)」。そのあとは、いつもの `composer update` のあと `php artisan exment:update --force` |
 
-- 7.3.11・7.2.15 を入れた方：次の版（7.3.12・7.2.16）に上げれば大丈夫です。それまでにダッシュボードに赤いお知らせが出たら `php artisan exment:upgrade --force` を一度実行してください。
+- 7.3.11・7.2.15（取り下げた版）を入れた方も、いつもの手順で 7.3.12・7.2.16 に上げてください。
 - 終わったら、版を確かめます：システム管理者でログイン → 左のメニューの「システム設定」→「システムのバージョン情報」の「現在のバージョン」。
 
 ### 1 行の手順
-7.3.10・7.2.14 以前のサイトで、最初の 1 回だけ使います。サイトの「注文書」（composer.json：どの部品を、どの版の範囲で使うかを書いたファイル）の古い所を直してから、アップデートします。一度流せば注文書が新しくなるので、次からはいつもの手順で上がります。
+7.3.10・7.2.14 以前のサイトで、最初の 1 回だけ使います。composer.json（サイトが使う部品と版を書いたファイル）の古い所を直してから更新します。一度流せば、次からはいつもの手順で上がります。
 
 7.3 用：
 
@@ -33,17 +33,23 @@ composer config audit.ignore PKSA-2q83-1815-s24b && composer remove --no-update 
 composer config audit.ignore PKSA-2q83-1815-s24b && composer remove --no-update aacotroneo/laravel-saml2 && composer remove --dev --no-update laravel/pint && composer require --no-update "exceedone/exment:~7.2.14" "onelogin/php-saml:^4.6" "robrichards/xmlseclibs:^4.0.2" && composer update && php artisan exment:update --force
 ~~~
 
+<details>
+<summary>この 1 行がしていること</summary>
+
+- 古い SAML の部品（`aacotroneo/laravel-saml2`）を外し、新しい部品（`onelogin/php-saml` 4.6・`robrichards/xmlseclibs` 4.0.2）にします。composer.json に古い部品が書かれたままだと、`composer update` はエラーを出さずに前の版を選びます。
+- `composer config audit.ignore PKSA-2q83-1815-s24b`：Composer 2.9 以上で、PDF のライブラリー（tecnickcom/tcpdf 6）のセキュリティ情報のために `composer update` が止まらないようにします（Exment はその機能を使いません）。
+- 開発用の `laravel/pint` を外します。PHP 8.2 の環境（exment.net の zip から作ったサイトを含む）では、Composer 2.9 以上で `composer update` が止まるためです。
+- SAML ログインで、IdP がアサーションを RSA-1.5 で暗号化している場合は、先に IdP の設定を RSA-OAEP に切り替えてください。
+
+</details>
+
 ## --force とは
 「進めますか？」と聞かずに進めます。**7.3.12・7.2.16・8.0 以降は、`exment:update` は聞かないので要りません**（付けてもかまいません）。
 
 - 7.3.10・7.2.14 以前は、本番のサイト（`.env` が `APP_ENV=production`。画面からインストールしたサイトはこれです）で「更新しますか？」と聞き、答えられない場所（スクリプト、cron、自動アップデート、端末を開かない SSH など）では何も変えずに止まります。そのため、これらの版では `--force` を付けてください。
 
 ## 自動で更新している方へ
-exment.net のアップデート用のファイル（ExmentUpdateLinux.sh・ExmentUpdateLinuxSakura.sh・ExmentUpdateLinuxXserver.sh・ExmentUpdateWindows.bat。バックアップ → `composer update` → `php artisan exment:update` を 1 回で行うファイル）を、cron（決まった時刻に自動でコマンドを動かすしくみ）やタスク スケジューラで自動で動かしている方へ。
-
-- 2026 年 12 月 14 日より前にダウンロードしたファイルは `--force` を付けていないため、本番のサイトでは、最後のデータベースの更新の手前で止まっていることがあります（プログラムは新しい版、データベースは前の版のまま）。
-- 新しいファイル（2 行目が `v1.4.0` 以上）に上書きして、一度だけ自分で動かしてください（または `php artisan exment:update --force` を一度だけ実行）。
-- 確かめ方と手順は、[自動で更新している方へ](/ja/update_auto_force)をご覧ください。
+exment.net のアップデート用のファイル（ExmentUpdateLinux.sh など）を、cron やタスク スケジューラで自動で動かしている方へ。2026 年 12 月 14 日より前にダウンロードしたファイルでは、データベースの更新の手前で止まっていることがあります。新しいファイル（2 行目が `v1.4.0` 以上）に置きかえて、一度だけ自分で動かしてください。確かめ方は[自動で更新している方へ](/ja/update_auto_force)をご覧ください。
 
 ## サーバーごとの注意
 - **Xserver**：`composer update` を `composer update --ignore-platform-reqs` にします。SSH の `php` の版がサーバーの管理画面で選んだ PHP とちがうときは、`/usr/bin/php8.3 artisan exment:update` のように PHP をフルパスで指定します。

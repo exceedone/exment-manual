@@ -109,7 +109,7 @@ If you are not sure, do "How to fix it" below. Doing it on a site that did not s
 From now on, the automatic update also goes to the end.
 
 ## In the coming versions
-- From 7.3.12, 7.2.16 and 8.0, Exment updates the database without `--force` also when it runs automatically.
+- From 7.3.12 and 7.2.16 (released on December 14, 2026) and 8.0, Exment updates the database without `--force` also when it runs automatically.
 - Even so, if your site has stopped now, do not wait for those versions: do the fix above once. Until you do, the database stays at the old version.
 - If it does not work, please [contact us](https://exceedone.co.jp/contact-us/) with the message shown.
 

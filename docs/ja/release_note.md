@@ -10,24 +10,11 @@
 - 「サーバーで自動」の AI 作業者を使うときは、`composer require anthropic-ai/sdk` でパッケージを入れ、キューの `retry_after` を AI の作業の時間より長くしてください（[BYO AI：AI エージェント](/ja/byo_ai)の「サーバーで自動」）。
 
 ## v7.3.12 (2026/12/14)
-> <span class="red bold">アップデート用のファイル（ExmentUpdateLinux.sh など）を自動で（cron・タスク スケジューラで）動かしている方へ</span>：exment.net の今のファイル（ExmentUpdateLinux.sh・ExmentUpdateLinuxSakura.sh・ExmentUpdateLinuxXserver.sh・ExmentUpdateWindows.bat。2 行目が v1.4.0 以上）に置きかえてください。2026 年 12 月 14 日より前にダウンロードしたファイルでは、データベースの更新の手前で止まることがあります。詳しくは[自動で更新している方へ](/ja/update_auto_force)をご覧ください。
+> <span class="red bold">アップデート用のファイル（ExmentUpdateLinux.sh など）を自動で動かしている方へ</span>：2026 年 12 月 14 日より前にダウンロードしたファイルは、データベースの更新の手前で止まることがあります。新しいファイルに置きかえてください（[自動で更新している方へ](/ja/update_auto_force)）。
 
-この版は、取り下げた 7.3.11 に代わる版です。7.3.11 を入れた方も、いつもどおり（下の手順で）更新してください。
+この版は、取り下げた 7.3.11 に代わる版です。7.3.11 を入れた方も、いつもどおり更新してください。
 
-<span class="red bold">アップデートの手順</span>
-
-1. バックアップを取る
-2. いつもの `composer update`（zip で入れたサイトは、新しい zip で差しかえ）
-3. `php artisan exment:update`
-4. 版を確かめる：システム管理者でログイン →「システム設定」→「システムのバージョン情報」の「現在のバージョン」が 7.3.12
-
-**版が上がらないとき**（7.3.10 以前で composer.json が古く、Composer 2.9 以降のとき）は、Exment のフォルダー（artisan のある所）で、次の 1 行を実行してください。
-
-~~~
-composer config audit.ignore PKSA-2q83-1815-s24b && composer remove --no-update aacotroneo/laravel-saml2 && composer remove --dev --no-update laravel/pint && composer require --no-update "exceedone/exment:^7.3.10" "onelogin/php-saml:^4.6" "robrichards/xmlseclibs:^4.0.2" && composer update && php artisan exment:update
-~~~
-
-詳しく：[Exment の更新](/ja/update_vs_upgrade)
+<span class="red bold">アップデートの手順</span>：バックアップを取り、いつもの `composer update`（zip で入れたサイトは新しい zip で差しかえ）のあと、`php artisan exment:update` を実行します。7.3.10 以前から上げるときや、版が上がらないときは、[Exment の更新](/ja/update_vs_upgrade)をご覧ください。
 
 - データベースの更新はありません。
 1. アップデート
@@ -50,69 +37,16 @@ composer config audit.ignore PKSA-2q83-1815-s24b && composer remove --no-update 
     - テスト：前にコードを壊したことのある 3 種類のまちがいを見つけるチェックを足しました（[#2991](https://github.com/exceedone/exment/pull/2991)）
 
 ## v7.3.10 (2026/12/13)
-> <span class="red bold">アップデート用のファイル（ExmentUpdateLinux.sh など）を自動で（cron・タスク スケジューラで）動かしている方へ</span>：2026 年 12 月 14 日より前にダウンロードしたファイルでは、最後のデータベースの更新の手前で止まっていることがあります。新しいファイルに上書きして、一度だけ自分で動かしてください（または `php artisan exment:update --force` を一度だけ実行）。詳しくは[自動で更新している方へ](/ja/update_auto_force)をご覧ください。
+> <span class="red bold">アップデート用のファイル（ExmentUpdateLinux.sh など）を自動で動かしている方へ</span>：2026 年 12 月 14 日より前にダウンロードしたファイルは、データベースの更新の手前で止まることがあります。新しいファイルに置きかえてください（[自動で更新している方へ](/ja/update_auto_force)）。
 
-<span class="red bold">【重要】アップデートの手順（すべてのサイトで同じです）</span>
+<span class="red bold">アップデートの手順</span>：いまは 7.3.12 に上げてください。7.3.9 以前のサイトは、いつもの `composer update` だけでは、エラーが出ずに前の版のままになることがあります。手順は[Exment の更新](/ja/update_vs_upgrade)をご覧ください。
 
-入れ方に関係なく、版が 7.3.9 以前（7.2 系は 7.2.13 以前）のままなら、次の手順を一度だけ行ってください（自動で composer update している方も同じです。行わないと、エラーなしで前の版のまま止まります）。7.3.10（7.2 系は 7.2.14）以上になっていれば、何もしなくてかまいません。版は、システム管理者でログイン → 左のメニューの「システム設定」→「システムのバージョン情報」の「現在のバージョン」で確認できます。
-
-1. バックアップを取る
-2. サーバーに入り（SSH など）、Exment のフォルダー（artisan のある所）に移る（例：`cd /var/www/exment`）
-3. 次の 1 行を貼って Enter
-
-    7.3 用（7.3.10 へ）：
-
-    ~~~
-    composer config audit.ignore PKSA-2q83-1815-s24b && composer remove --no-update aacotroneo/laravel-saml2 && composer remove --dev --no-update laravel/pint && composer require --no-update "exceedone/exment:^7.3.10" "onelogin/php-saml:^4.6" "robrichards/xmlseclibs:^4.0.2" && composer update && php artisan exment:update --force
-    ~~~
-
-    7.2 用（7.2.14 へ）：
-
-    ~~~
-    composer config audit.ignore PKSA-2q83-1815-s24b && composer remove --no-update aacotroneo/laravel-saml2 && composer remove --dev --no-update laravel/pint && composer require --no-update "exceedone/exment:~7.2.14" "onelogin/php-saml:^4.6" "robrichards/xmlseclibs:^4.0.2" && composer update && php artisan exment:update --force
-    ~~~
-
-4. ブラウザで開いて、いつもどおり使えるか確かめる
-
-<details>
-<summary>詳しく</summary>
-
-- **なぜ、いつものアップデートで 7.3.10 にならないのですか**
-
-  Exment は、多くの「部品」（ライブラリ）を組み合わせて動いています。
-
-  - **composer.json** … 「どの部品を、どの版の範囲で使うか」を書いた、サイトの**注文書**です。
-  - **composer update** … 注文書を読み、**全部の条件を同時に満たす、いちばん新しい組み合わせ**を探して入れます。注文書そのものは書きかえません。
-
-  7.3.10 では、安全のために、SAML ログインの部品を新しいものに変えました。  
-  ところが、以前に作ったサイトの注文書には「古い SAML の部品を使う」と書かれたままです。
-
-  - 注文書：「古い SAML の部品を使う」
-  - Exment 7.3.10：「新しい SAML の部品が必要」
-
-  この 2 つは同時に満たせないため、composer は**両方を満たせる 7.3.9 を選び、エラーを出さずに終わります**。  
-  何度 composer update をしても、注文書が同じなので結果も同じです。
-
-  上の 1 行は、注文書から古い部品を消し、新しい部品に書きかえてから、アップデートしています。  
-  一度流せば注文書が新しくなるので、次からは、いつもの composer update で新しい版になります。
-
-  > 次の 7.3.12 では、注文書が古いままでも上がれるように、Exment の側を変える予定です。
-
-- SAML ログインで、IdP がアサーションを RSA-1.5 で暗号化している場合は、先に IdP の設定を RSA-OAEP に切り替えてください。
-- `composer config audit.ignore PKSA-2q83-1815-s24b` は、Composer 2.9 以降で PDF のライブラリのセキュリティ情報のために composer update が止まらないようにする設定です（Exment はその機能を使っていません）。
-- 開発用の laravel/pint を外すのは、PHP 8.2 の環境（exment.net の zip から作ったサイトを含む）では、Composer 2.9 以降で composer update が止まるためです。
-- Windows PowerShell 5.1 では「&&」が使えません。「&&」で区切られたコマンドを 1 つずつ順に実行してください。
-- Xserver では、composer update を composer update --ignore-platform-reqs にしてください。
-- うまくいかないときは、表示されたメッセージを添えて[お問い合わせ](https://exceedone.co.jp/contact-us/)ください。
-
-</details>
-
-- SAML のライブラリの更新を含みます。データベースの更新（メニューのアイコン）があります（上の 1 行の `php artisan exment:update` で行います）。
+- SAML のライブラリの更新を含みます。データベースの更新（メニューのアイコン）があります（`php artisan exment:update` で行います）。
 1. セキュリティ
     - SAML：上流のセキュリティ情報に合わせて、SAML のライブラリを `onelogin/php-saml` 4.6・`robrichards/xmlseclibs` 4.0.2 にしました。`aacotroneo/laravel-saml2` は使わなくなりました（[#2962](https://github.com/exceedone/exment/pull/2962)）
     - SAML：SAML の応答を処理する前に確かめます。ログインに失敗したときは、利用者には一般的なメッセージを出します（理由はログと、ログイン設定のログインテストで見られます）。応答の大きさの上限は `EXMENT_SAML_RESPONSE_MAX_BYTES`（初期値 512 KB）です（[#2859](https://github.com/exceedone/exment/pull/2859)）
 1. 更新のときの注意
-    - 手順は上の【重要】の 1 行にまとめました（SAML の IdP の RSA-1.5・Composer 2.9・zip のサイトの注意は「詳細」にあります）。
+    - 手順は[Exment の更新](/ja/update_vs_upgrade)をご覧ください。SAML ログインで、IdP がアサーションを RSA-1.5 で暗号化している場合は、先に IdP の設定を RSA-OAEP に切り替えてください。
     - `laravel/framework` の最低の版は ^12.76.0 になりました（[#2851](https://github.com/exceedone/exment/pull/2851)）
 1. 8.0 への準備（`php artisan exment:prepare-80`）
     - `"exceedone/exment": "^8.0"` を書きます（7.3.9 は `^7.4` を書いていました。もう一度実行すると `^8.0` になります）。`exment:prepare-74` もそのまま使えます（[#2913](https://github.com/exceedone/exment/pull/2913)）
@@ -473,26 +407,11 @@ composer config audit.ignore PKSA-2q83-1815-s24b && composer remove --no-update 
     - プラグインのメッセージや、エラーのメッセージに入る名前などを、文字として出すようにしました（[#2332](https://github.com/exceedone/exment/pull/2332)・[#2337](https://github.com/exceedone/exment/pull/2337)）
 
 ## v7.2.16 (2026/12/14)
-> <span class="red bold">アップデート用のファイル（ExmentUpdateLinux.sh など）を自動で（cron・タスク スケジューラで）動かしている方へ</span>：exment.net の今のファイル（ExmentUpdateLinux.sh・ExmentUpdateLinuxSakura.sh・ExmentUpdateLinuxXserver.sh・ExmentUpdateWindows.bat。2 行目が v1.4.0 以上）に置きかえてください。2026 年 12 月 14 日より前にダウンロードしたファイルでは、データベースの更新の手前で止まることがあります。詳しくは[自動で更新している方へ](/ja/update_auto_force)をご覧ください。
+> <span class="red bold">アップデート用のファイル（ExmentUpdateLinux.sh など）を自動で動かしている方へ</span>：2026 年 12 月 14 日より前にダウンロードしたファイルは、データベースの更新の手前で止まることがあります。新しいファイルに置きかえてください（[自動で更新している方へ](/ja/update_auto_force)）。
 
-この版は、取り下げた 7.2.15 に代わる版です。7.2.15 を入れた方も、いつもどおり（下の手順で）更新してください。
+この版は、取り下げた 7.2.15 に代わる版です。7.2.15 を入れた方も、いつもどおり更新してください。
 
-<span class="red bold">アップデートの手順</span>
-
-7.2 のままです。7.3 にはなりません。
-
-1. バックアップを取る
-2. いつもの `composer update`（zip で入れたサイトは、7.2.16 の zip で差しかえ）
-3. `php artisan exment:update`
-4. 版を確かめる：システム管理者でログイン →「システム設定」→「システムのバージョン情報」の「現在のバージョン」が 7.2.16
-
-**版が上がらないとき**（7.2.14 以前で composer.json が古く、Composer 2.9 以降のとき）は、Exment のフォルダー（artisan のある所）で、次の 1 行を実行してください。
-
-~~~
-composer config audit.ignore PKSA-2q83-1815-s24b && composer remove --no-update aacotroneo/laravel-saml2 && composer remove --dev --no-update laravel/pint && composer require --no-update "exceedone/exment:~7.2.16" "onelogin/php-saml:^4.6" "robrichards/xmlseclibs:^4.0.2" && composer update && php artisan exment:update
-~~~
-
-詳しく：[Exment の更新](/ja/update_vs_upgrade)
+<span class="red bold">アップデートの手順</span>：バックアップを取り、いつもの `composer update`（zip で入れたサイトは 7.2.16 の zip で差しかえ）のあと、`php artisan exment:update` を実行します。7.2 のままで、7.3 にはなりません。7.2.14 以前から上げるときや、版が上がらないときは、[Exment の更新](/ja/update_vs_upgrade)をご覧ください。
 
 - データベースの更新はありません。
 1. アップデート
@@ -508,69 +427,16 @@ composer config audit.ignore PKSA-2q83-1815-s24b && composer remove --no-update 
     - リストア：サイトの `EXMENT_DB_DUMP_OPTIONS` と `EXMENT_DB_RESTORE_OPTIONS` をそのまま残します（[#2998](https://github.com/exceedone/exment/pull/2998)）
 
 ## v7.2.14 (2026/12/13)
-> <span class="red bold">アップデート用のファイル（ExmentUpdateLinux.sh など）を自動で（cron・タスク スケジューラで）動かしている方へ</span>：2026 年 12 月 14 日より前にダウンロードしたファイルでは、最後のデータベースの更新の手前で止まっていることがあります。新しいファイルに上書きして、一度だけ自分で動かしてください（または `php artisan exment:update --force` を一度だけ実行）。詳しくは[自動で更新している方へ](/ja/update_auto_force)をご覧ください。
+> <span class="red bold">アップデート用のファイル（ExmentUpdateLinux.sh など）を自動で動かしている方へ</span>：2026 年 12 月 14 日より前にダウンロードしたファイルは、データベースの更新の手前で止まることがあります。新しいファイルに置きかえてください（[自動で更新している方へ](/ja/update_auto_force)）。
 
-<span class="red bold">【重要】アップデートの手順（すべてのサイトで同じです）</span>
-
-入れ方に関係なく、版が 7.3.9 以前（7.2 系は 7.2.13 以前）のままなら、次の手順を一度だけ行ってください（自動で composer update している方も同じです。行わないと、エラーなしで前の版のまま止まります）。7.3.10（7.2 系は 7.2.14）以上になっていれば、何もしなくてかまいません。版は、システム管理者でログイン → 左のメニューの「システム設定」→「システムのバージョン情報」の「現在のバージョン」で確認できます。
-
-1. バックアップを取る
-2. サーバーに入り（SSH など）、Exment のフォルダー（artisan のある所）に移る（例：`cd /var/www/exment`）
-3. 次の 1 行を貼って Enter
-
-    7.3 用（7.3.10 へ）：
-
-    ~~~
-    composer config audit.ignore PKSA-2q83-1815-s24b && composer remove --no-update aacotroneo/laravel-saml2 && composer remove --dev --no-update laravel/pint && composer require --no-update "exceedone/exment:^7.3.10" "onelogin/php-saml:^4.6" "robrichards/xmlseclibs:^4.0.2" && composer update && php artisan exment:update --force
-    ~~~
-
-    7.2 用（7.2.14 へ）：
-
-    ~~~
-    composer config audit.ignore PKSA-2q83-1815-s24b && composer remove --no-update aacotroneo/laravel-saml2 && composer remove --dev --no-update laravel/pint && composer require --no-update "exceedone/exment:~7.2.14" "onelogin/php-saml:^4.6" "robrichards/xmlseclibs:^4.0.2" && composer update && php artisan exment:update --force
-    ~~~
-
-4. ブラウザで開いて、いつもどおり使えるか確かめる
-
-<details>
-<summary>詳しく</summary>
-
-- **なぜ、いつものアップデートで 7.2.14 にならないのですか**
-
-  Exment は、多くの「部品」（ライブラリ）を組み合わせて動いています。
-
-  - **composer.json** … 「どの部品を、どの版の範囲で使うか」を書いた、サイトの**注文書**です。
-  - **composer update** … 注文書を読み、**全部の条件を同時に満たす、いちばん新しい組み合わせ**を探して入れます。注文書そのものは書きかえません。
-
-  7.2.14 では、安全のために、SAML ログインの部品を新しいものに変えました。  
-  ところが、以前に作ったサイトの注文書には「古い SAML の部品を使う」と書かれたままです。
-
-  - 注文書：「古い SAML の部品を使う」
-  - Exment 7.2.14：「新しい SAML の部品が必要」
-
-  この 2 つは同時に満たせないため、composer は**両方を満たせる 7.2.13 を選び、エラーを出さずに終わります**。  
-  何度 composer update をしても、注文書が同じなので結果も同じです。
-
-  上の 1 行は、注文書から古い部品を消し、新しい部品に書きかえてから、アップデートしています。  
-  一度流せば注文書が新しくなるので、次からは、いつもの composer update で新しい版になります。
-
-  > 次の 7.2.16 では、注文書が古いままでも上がれるように、Exment の側を変える予定です。
-
-- SAML ログインで、IdP がアサーションを RSA-1.5 で暗号化している場合は、先に IdP の設定を RSA-OAEP に切り替えてください。
-- `composer config audit.ignore PKSA-2q83-1815-s24b` は、Composer 2.9 以降で PDF のライブラリのセキュリティ情報のために composer update が止まらないようにする設定です（Exment はその機能を使っていません）。
-- 開発用の laravel/pint を外すのは、PHP 8.2 の環境（exment.net の zip から作ったサイトを含む）では、Composer 2.9 以降で composer update が止まるためです。
-- Windows PowerShell 5.1 では「&&」が使えません。「&&」で区切られたコマンドを 1 つずつ順に実行してください。
-- Xserver では、composer update を composer update --ignore-platform-reqs にしてください。
-- うまくいかないときは、表示されたメッセージを添えて[お問い合わせ](https://exceedone.co.jp/contact-us/)ください。
-
-</details>
+<span class="red bold">アップデートの手順</span>：いまは 7.2.16 に上げてください（7.2 のままです）。7.2.13 以前のサイトは、いつもの `composer update` だけでは、エラーが出ずに前の版のままになることがあります。手順は[Exment の更新](/ja/update_vs_upgrade)をご覧ください。
 
 - 7.2 の保守の版です。SAML のライブラリの更新を含みます。データベースの更新はありません。
 1. セキュリティ
     - SAML：上流のセキュリティ情報に合わせて、SAML のライブラリを `onelogin/php-saml` 4.6・`robrichards/xmlseclibs` 4.0.2 にしました。`aacotroneo/laravel-saml2` は使わなくなりました（[#2963](https://github.com/exceedone/exment/pull/2963)）
     - SAML：SAML の応答を処理する前に確かめます。ログインに失敗したときは、利用者には一般的なメッセージを出します（理由はログと、ログイン設定のログインテストで見られます）。応答の大きさの上限は `EXMENT_SAML_RESPONSE_MAX_BYTES`（初期値 512 KB）です（[#2860](https://github.com/exceedone/exment/pull/2860)）
 1. 更新のときの注意
-    - 手順は上の【重要】の 1 行にまとめました（SAML の IdP の RSA-1.5・Composer 2.9・zip のサイトの注意は「詳細」にあります）。
+    - 手順は[Exment の更新](/ja/update_vs_upgrade)をご覧ください。SAML ログインで、IdP がアサーションを RSA-1.5 で暗号化している場合は、先に IdP の設定を RSA-OAEP に切り替えてください。
     - `laravel/framework` の最低の版は ^12.76.0 になりました（[#2852](https://github.com/exceedone/exment/pull/2852)）
 1. 不具合の修正（v7.3.9 と同じ直しです）
     - ごみ箱への削除と元に戻すで、データを保存し直さないので、値はそのままです（これまでは、20 けたの整数が丸められたり、空の値が 0 になったりすることがありました）（[#2836](https://github.com/exceedone/exment/pull/2836)）。ごみ箱に入れるときに、プラグインのイベント「保存前」「保存後」とデータの操作「更新時」は動かなくなりました。「削除後」のイベントと削除の通知は今までどおりです。
