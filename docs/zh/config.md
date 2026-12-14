@@ -16,6 +16,8 @@ EXMENT_FILTER_SEARCH_FULL=true
 
 ※“=”的前后请不要加空格。
 
+※已创建设置缓存时（初始设置或性能调优画面，或 `php artisan config:cache`），修改“.env”后请运行 `php artisan config:clear`（或 `php artisan config:cache`）。运行之前，修改不会生效。通过 Exment 的画面写入“.env”时，缓存会自动删除。详情请参阅[性能调优](/zh/tuning)。
+
 ## 设置值一览
 
 #### 应用程序语言
