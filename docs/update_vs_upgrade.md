@@ -12,14 +12,14 @@ Run it after your usual `composer update` (sites installed from the zip: after r
 
 | Your version | What to run |
 |---|---|
-| **7.3.12, 7.2.16, 8.0 or later** (from the next versions) | Your usual `composer update`, then `php artisan exment:update`. If old parts remain, this command fixes them itself |
+| **7.3.12, 7.2.16, 8.0 or later** | Your usual `composer update`, then `php artisan exment:update`. If old parts remain, this command fixes them itself |
 | **7.3.10, 7.2.14 or earlier** | Once, the first time: "[the one line](/update_vs_upgrade?id=The-one-line)" below. After that, your usual `composer update`, then `php artisan exment:update --force` |
 
-- If you installed 7.3.11 or 7.2.15: moving up to the next version (7.3.12 / 7.2.16) is enough. If the dashboard shows a red notice before then, run `php artisan exment:upgrade --force` once.
+- If you installed 7.3.11 or 7.2.15 (withdrawn versions), update to 7.3.12 / 7.2.16 with the usual steps.
 - Afterwards, check the version: log in as a system administrator → "System Setting" in the left menu → "Current Version" under "System version information".
 
 ### The one line
-For sites on 7.3.10 / 7.2.14 or earlier, once, the first time. It fixes the old lines of the site's "order sheet" (composer.json: which parts to use, and in which range of versions), then updates. After it has run once, the order sheet is new, and the usual steps work again.
+For sites on 7.3.10 / 7.2.14 or earlier, once, the first time. It fixes the old lines of composer.json (the file that lists the parts the site uses and their versions), then updates. After it has run once, the usual steps work again.
 
 For 7.3:
 
@@ -33,17 +33,23 @@ For 7.2 (the site stays on 7.2):
 composer config audit.ignore PKSA-2q83-1815-s24b && composer remove --no-update aacotroneo/laravel-saml2 && composer remove --dev --no-update laravel/pint && composer require --no-update "exceedone/exment:~7.2.14" "onelogin/php-saml:^4.6" "robrichards/xmlseclibs:^4.0.2" && composer update && php artisan exment:update --force
 ~~~
 
+<details>
+<summary>What this line does</summary>
+
+- It removes the old SAML parts (`aacotroneo/laravel-saml2`) and puts in the new ones (`onelogin/php-saml` 4.6, `robrichards/xmlseclibs` 4.0.2). While composer.json still names the old parts, `composer update` picks the previous version without any error.
+- `composer config audit.ignore PKSA-2q83-1815-s24b` keeps `composer update` from stopping on Composer 2.9 or later because of an advisory of the PDF library (tecnickcom/tcpdf 6). Exment does not use the affected feature.
+- It removes the development tool `laravel/pint`: on PHP 8.2 (including sites made from the exment.net zip), it stops `composer update` on Composer 2.9 or later.
+- If your SAML IdP encrypts assertions with RSA-1.5, switch the IdP to RSA-OAEP first.
+
+</details>
+
 ## What --force means
 It goes on without asking "Go on?". **From 7.3.12, 7.2.16 and 8.0, `exment:update` does not ask, so it is not needed** (adding it does no harm).
 
 - On 7.3.10 / 7.2.14 or earlier, a production site (`APP_ENV=production` in `.env`, which every site installed from the screen has) is asked "Update the database now?", and where nobody can answer (a script, cron, the auto update, SSH without a terminal) it stops without changing anything. So add `--force` on those versions.
 
 ## If you update automatically
-For those who run exment.net's update files (ExmentUpdateLinux.sh, ExmentUpdateLinuxSakura.sh, ExmentUpdateLinuxXserver.sh, ExmentUpdateWindows.bat: they do a backup → `composer update` → `php artisan exment:update` in one go) automatically with cron (the system's way to run a command at set times) or Task Scheduler:
-
-- Files downloaded before December 14, 2026 do not add `--force`, so on a production site they may have stopped just before the last step, the database update (the program is the new version, the database is still the old one).
-- Overwrite the file with the new one (line 2 says `v1.4.0` or later) and run it once yourself (or run `php artisan exment:update --force` once).
-- How to tell and the steps: [If you update automatically](/update_auto_force).
+If you run exment.net's update files (ExmentUpdateLinux.sh and so on) automatically with cron or Task Scheduler: files downloaded before December 14, 2026 may have stopped just before the database update. Replace the file with the new one (line 2 says `v1.4.0` or later) and run it once yourself. How to tell: [If you update automatically](/update_auto_force).
 
 ## Notes for some servers
 - **Xserver**: use `composer update --ignore-platform-reqs` instead of `composer update`. If `php` over SSH is a different version from the PHP chosen on the control panel, give the full path of PHP, like `/usr/bin/php8.3 artisan exment:update`.
