@@ -336,7 +336,8 @@ php artisan exment:patchdata {acción}
 
 ### Comprobar la conexión con la base de datos
 Comprueba si hay conexión con la base de datos.  
-Devuelve 1 si está conectada y 0 si no lo está.
+Si está conectada, muestra "Connected" y termina con el código de salida 0; si no lo está, muestra "Not Connected" y termina con un código distinto de 0 (1).  
+(Desde v7.3.13 y v8.0.0. Hasta v7.3.12 era al revés: 1 si está conectada y 0 si no.)
 
 ```
 php artisan exment:check-connection

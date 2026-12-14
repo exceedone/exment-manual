@@ -336,7 +336,8 @@ php artisan exment:patchdata {hành động thực hiện}
 
 ### Kiểm tra kết nối cơ sở dữ liệu
 Kiểm tra xem có đang kết nối với cơ sở dữ liệu hay không.  
-Lệnh trả về 1 nếu đang kết nối, và 0 nếu chưa kết nối.
+Nếu đang kết nối, lệnh hiển thị "Connected" và kết thúc với mã thoát 0; nếu chưa kết nối, lệnh hiển thị "Not Connected" và kết thúc với mã thoát khác 0 (1).  
+(Từ v7.3.13 và v8.0.0. Đến v7.3.12 thì ngược lại: trả về 1 nếu đang kết nối, 0 nếu chưa kết nối.)
 
 ```
 php artisan exment:check-connection
