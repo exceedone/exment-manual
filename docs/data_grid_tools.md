@@ -14,8 +14,8 @@ Buttons sit at the top right of the list, to the left of the view picker.
 From the left: [Select columns to show], [Pin columns], [Group rows], [Density], [Auto refresh]. From v7.1.0, the [[Excel mode]](#excel-like-editing) button is also shown.
 
 > These settings belong to the person using them. The view is not changed, so nobody else's screen is affected.  
-> [Pin columns] and [Density] are stored **in the browser** and survive closing it.  
-> [Group rows] and [Auto refresh] are stored in the browser until the tab is closed.  
+> [Pin columns], [Group rows] and [Density] are stored **in the browser** and survive closing it. [Pin columns] and [Group rows] are remembered for each view (which groups are folded is reset when the tab is closed).  
+> [Auto refresh] is stored in the browser until the tab is closed.  
 > [Select columns to show] is kept **only in the address (URL) of the list** (`_columns_`), not in the browser. It is gone when you open the list again from the menu or switch the view, and a copied address shows the same columns. Pressing [Search] in [Filter] also drops the columns you chose.
 
 ### Select columns to show
