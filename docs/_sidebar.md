@@ -28,10 +28,12 @@
   * [Access by country](/country_filter)
   * [Scheduled jobs](/scheduled_jobs)
   * [Log Management](/log_management)
+  * [Insights](/insights)
   * [Maintenance mode](/maintenance)
   * [Site design (Appearance and themes)](/site_theme)
   * [(For advanced users) Redundancy](/redundant)
   * [Mailsend_setting](/mailsend_setting)
+  * [Failed mails and queue](/mail_queue)
 
 * 【3. Login settings】
   * [Login setting](/login_setting)
