@@ -32,7 +32,9 @@
 - 管理のメニュー：新しく入れたサイトでは、設定のメニューを 8 つのグループに分けます。アップデートしたサイトは、今の並びのままです（管理者が並べたところは変えません）。メニューの設定の画面の［8.0 の管理のグループに整える］で、新しい並びにできます（元に戻せます）。中のメニューが 1 つだけのグループは、そのメニューとして出します（[#2816](https://github.com/exceedone/exment/pull/2816)、[#2817](https://github.com/exceedone/exment/pull/2817)、[#2838](https://github.com/exceedone/exment/pull/2838)、[#2925](https://github.com/exceedone/exment/pull/2925)、[#2943](https://github.com/exceedone/exment/pull/2943)、[#2949](https://github.com/exceedone/exment/pull/2949)、[#3060](https://github.com/exceedone/exment/pull/3060)）
 - データをゴミ箱に入れる・戻すときに、データを保存し直さなくなりました。今までは、このときに数値・日付などの値が変わったり、「保存のたびに日付を入れる」列の値が変わったりしていました（[#2834](https://github.com/exceedone/exment/pull/2834)）
 - 業務の自動化：キューのワーカーがあるサイト（`QUEUE_CONNECTION` が `sync` 以外）では、保存とワークフローをきっかけにしたフローを、保存のあとにキューで動かします（[#2822](https://github.com/exceedone/exment/pull/2822)）
-<!-- マージ後に書き足す（exment #3069）：`php artisan exment:check-connection` の終了コード。つながったときに 0（成功）、つながらないときに 1（今までと逆）。結果を見ているスクリプトは直す（[コマンド](/ja/command)。manual #362 は v8.0.0 からと書いてある） -->
+- <span class="red bold">`php artisan exment:check-connection` の終了コード：</span>つながったときに 0（成功）、つながらないときに 1 を返します（今までは逆でした）。このコマンドの結果を見ているスクリプトは直してください（[コマンド](/ja/command)）（[#3069](https://github.com/exceedone/exment/pull/3069)）
+- <span class="red bold">バックアップ・リストア（MariaDB 11.4 以降のクライアント）：</span>Exment のデータベースの設定（PDO）に TLS の設定がないときは、`mysqldump`・`mysql` に `--skip-ssl` を付けます。TLS を my.cnf だけで設定しているサイトは、`EXMENT_DB_DUMP_OPTIONS`・`EXMENT_DB_RESTORE_OPTIONS` に `--ssl` を足してください。PDO で CA を確かめない設定（`MYSQL_ATTR_SSL_VERIFY_SERVER_CERT=false`）のときは、CA を渡さずに TLS でつなぎます（[#3067](https://github.com/exceedone/exment/pull/3067)）
+- 設定のキャッシュ：初期設定とチューニングの画面で設定のキャッシュ（`config:cache`）を使うと、あとで `.env` を手で変えたときは `php artisan config:clear` を実行するまで反映されません。画面に、この説明を出します（Exment の画面から `.env` を書いたときは自動で消えます）（[#3072](https://github.com/exceedone/exment/pull/3072)）
 
 ### 新しい機能（初めは使いません）
 - **業務の自動化**：データの作成・更新、ワークフロー、決まった時刻、データの画面のボタンをきっかけに、値の更新・データの作成・通知・Webhook を順に行います。試しに動かす・動いた記録つき。<span class="red bold">フローは、データを保存した人やボタンを押した人ではなく、フローを作った人（システム管理者）の権限で動きます。</span>データの画面のボタンは、そのデータを編集できる人に出ます（[#2549](https://github.com/exceedone/exment/pull/2549)、[#2551](https://github.com/exceedone/exment/pull/2551)、[#2552](https://github.com/exceedone/exment/pull/2552)、[#2553](https://github.com/exceedone/exment/pull/2553)、[#2555](https://github.com/exceedone/exment/pull/2555)、[#2822](https://github.com/exceedone/exment/pull/2822)、[#2845](https://github.com/exceedone/exment/pull/2845)）
@@ -148,11 +150,9 @@
 - 「サーバーで自動」の AI 作業者を使うときは、`composer require anthropic-ai/sdk` でパッケージを入れ、キューの `retry_after` を AI の作業の時間より長くしてください（[BYO AI：AI エージェント](/ja/byo_ai)の「サーバーで自動」）。
 - BYO AI の AI エージェント・伏せ字・AI に渡さない列は、8.1 で予定していたものを 8.0 に入れました（[#2885](https://github.com/exceedone/exment/pull/2885)）
 - **BYO AI：AI-OCR**：新しいデータの画面の［AI-OCR で読む］のボタンで、画像・PDF を読んで列に値を入れます（和暦・数字・時刻・選択肢）。送る前に列の名前と選択肢を伏せます。読んだ値は暗号化して、本人が 1 回受け取ったら消します。送った記録は「BYO AI：守り」の画面に出します。使うモデルは同じ画面の「AI-OCR に使うモデル」で選びます（初めは空＝使わない）。機能の管理の「BYO AI：AI-OCR」を使うにしたときだけ使えます（[#3053](https://github.com/exceedone/exment/pull/3053)）
-<!-- マージ後に書き足す（exment #3054）：BYO AI：チャットボット -->
-<!-- マージ後に書き足す（exment #3065・#3066）：Anthropic の HTTP クライアントのタイムアウト、anthropic-ai/sdk でのテスト -->
+- **BYO AI：チャットボット**：画面の上のボタンから、AI に質問できます。質問と直前の会話（10 往復まで）は伏せ字にして送ります。Exment のデータ（テーブル・データ・ファイル）は送りません。質問も答えも残しません。使うモデルは「BYO AI：守り」の画面で選びます（初めは空＝使わない）。機能の管理の「BYO AI：チャットボット」を使うにしたときだけ使えます（[#3054](https://github.com/exceedone/exment/pull/3054)）
+- BYO AI：`anthropic-ai/sdk` 1.20 で、Anthropic の AI に届いていませんでした（タイムアウトの渡し方）（[#3065](https://github.com/exceedone/exment/pull/3065)）
 <!-- 載せない：exments.com の AI への接続（exment #2959・#3042、下書き・保留）。#3052 は接続先の設定（EXMENT_AI_SERVICE_HOST、初期値 https://api.exments.com）だけで、どこにもつながないため載せない -->
-<!-- マージ後に書き足す（exment #3072・manual #364）：設定のキャッシュ。.env を手で変えたら php artisan config:clear -->
-<!-- マージ後に書き足す（exment #3067）：バックアップ・リストアの mysql クライアントの TLS を PDO にそろえる -->
 
 ## v7.3.12 (2026/12/14)
 > <span class="red bold">アップデート用のファイル（ExmentUpdateLinux.sh など）を自動で動かしている方へ</span>：2026 年 12 月 14 日より前にダウンロードしたファイルは、データベースの更新の手前で止まることがあります。新しいファイルに置きかえてください（[自動で更新している方へ](/ja/update_auto_force)）。
