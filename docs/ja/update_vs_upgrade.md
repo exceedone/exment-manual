@@ -13,12 +13,12 @@ php artisan exment:update
 | いまの版 | 実行するもの |
 |---|---|
 | **7.3.12・7.2.16・8.0 以降** | いつもの `composer update` のあと `php artisan exment:update`。古い部品が残っていれば、このコマンドが自分で直します |
-| **7.3.10・7.2.14 以前** | 最初の 1 回だけ、下の「[1 行の手順](/ja/update_vs_upgrade?id=1-行の手順)」。そのあとは、いつもの `composer update` のあと `php artisan exment:update --force` |
+| **7.3.10・7.2.14 以前** | 最初の 1 回だけ、下の「[composer.json の修正手順](/ja/update_vs_upgrade?id=composer-json-の修正手順)」を行ってください。そのあとは、いつもの `composer update` のあと `php artisan exment:update --force` |
 
 - 7.3.11・7.2.15（取り下げた版）を入れた方も、いつもの手順で 7.3.12・7.2.16 に上げてください。
 - 終わったら、版を確かめます：システム管理者でログイン → 左のメニューの「システム設定」→「システムのバージョン情報」の「現在のバージョン」。
 
-### 1 行の手順
+### composer.json の修正手順
 7.3.10・7.2.14 以前のサイトで、最初の 1 回だけ使います。composer.json（サイトが使う部品と版を書いたファイル）の古い所を直してから更新します。一度流せば、次からはいつもの手順で上がります。
 
 7.3 用：
@@ -34,7 +34,7 @@ composer config audit.ignore PKSA-2q83-1815-s24b && composer remove --no-update 
 ~~~
 
 <details>
-<summary>この 1 行がしていること</summary>
+<summary>この手順がしていること</summary>
 
 - 古い SAML の部品（`aacotroneo/laravel-saml2`）を外し、新しい部品（`onelogin/php-saml` 4.6・`robrichards/xmlseclibs` 4.0.2）にします。composer.json に古い部品が書かれたままだと、`composer update` はエラーを出さずに前の版を選びます。
 - `composer config audit.ignore PKSA-2q83-1815-s24b`：Composer 2.9 以上で、PDF のライブラリー（tecnickcom/tcpdf 6）のセキュリティ情報のために `composer update` が止まらないようにします（Exment はその機能を使いません）。
@@ -53,12 +53,9 @@ exment.net のアップデート用のファイル（ExmentUpdateLinux.sh など
 
 ## サーバーごとの注意
 - **Xserver**：`composer update` を `composer update --ignore-platform-reqs` にします。SSH の `php` の版がサーバーの管理画面で選んだ PHP とちがうときは、`/usr/bin/php8.3 artisan exment:update` のように PHP をフルパスで指定します。
-- **Windows の PowerShell 5.1**：「&&」が使えません。「1 行の手順」は、「&&」で区切られたコマンドを 1 つずつ順に実行してください。
+- **Windows の PowerShell 5.1**：「&&」が使えません。「composer.json の修正手順」は、「&&」で区切られたコマンドを 1 つずつ順に実行してください。
 
 ## よくある質問
-**Q. 「Command "exment:upgrade" is not defined.」と出ます**  
-A. 7.3.10・7.2.14 以前には、`exment:upgrade` はありません。使うのは `exment:update` だけです。いつもの手順で版が上がらないときは、上の「1 行の手順」を使ってください。7.3.12 からも `exment:update` だけで、古い部品も自分で直します。
-
 **Q. Exment SaaS では？**  
 A. 何もしなくてかまいません。アップデートは運営者が行います。
 

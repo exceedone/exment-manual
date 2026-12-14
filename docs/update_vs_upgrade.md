@@ -13,12 +13,12 @@ Run it after your usual `composer update` (sites installed from the zip: after r
 | Your version | What to run |
 |---|---|
 | **7.3.12, 7.2.16, 8.0 or later** | Your usual `composer update`, then `php artisan exment:update`. If old parts remain, this command fixes them itself |
-| **7.3.10, 7.2.14 or earlier** | Once, the first time: "[the one line](/update_vs_upgrade?id=The-one-line)" below. After that, your usual `composer update`, then `php artisan exment:update --force` |
+| **7.3.10, 7.2.14 or earlier** | Once, the first time: do "[Fix composer.json](/update_vs_upgrade?id=fix-composer-json)" below. After that, your usual `composer update`, then `php artisan exment:update --force` |
 
 - If you installed 7.3.11 or 7.2.15 (withdrawn versions), update to 7.3.12 / 7.2.16 with the usual steps.
 - Afterwards, check the version: log in as a system administrator → "System Setting" in the left menu → "Current Version" under "System version information".
 
-### The one line
+### Fix composer.json
 For sites on 7.3.10 / 7.2.14 or earlier, once, the first time. It fixes the old lines of composer.json (the file that lists the parts the site uses and their versions), then updates. After it has run once, the usual steps work again.
 
 For 7.3:
@@ -34,7 +34,7 @@ composer config audit.ignore PKSA-2q83-1815-s24b && composer remove --no-update 
 ~~~
 
 <details>
-<summary>What this line does</summary>
+<summary>What these steps do</summary>
 
 - It removes the old SAML parts (`aacotroneo/laravel-saml2`) and puts in the new ones (`onelogin/php-saml` 4.6, `robrichards/xmlseclibs` 4.0.2). While composer.json still names the old parts, `composer update` picks the previous version without any error.
 - `composer config audit.ignore PKSA-2q83-1815-s24b` keeps `composer update` from stopping on Composer 2.9 or later because of an advisory of the PDF library (tecnickcom/tcpdf 6). Exment does not use the affected feature.
@@ -53,12 +53,9 @@ If you run exment.net's update files (ExmentUpdateLinux.sh and so on) automatica
 
 ## Notes for some servers
 - **Xserver**: use `composer update --ignore-platform-reqs` instead of `composer update`. If `php` over SSH is a different version from the PHP chosen on the control panel, give the full path of PHP, like `/usr/bin/php8.3 artisan exment:update`.
-- **Windows PowerShell 5.1**: there is no "&&". For "the one line", run the commands between the "&&" one by one, in order.
+- **Windows PowerShell 5.1**: there is no "&&". For "Fix composer.json", run the commands between the "&&" one by one, in order.
 
 ## FAQ
-**Q. It says "Command "exment:upgrade" is not defined."**  
-A. 7.3.10 / 7.2.14 or earlier has no `exment:upgrade`: `exment:update` is the one to use. If the usual steps do not raise the version, use "the one line" above. From 7.3.12 too, `exment:update` is the only one, and it fixes the old parts itself.
-
 **Q. Exment SaaS?**  
 A. Nothing to do: the operator updates the sites.
 
