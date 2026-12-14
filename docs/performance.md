@@ -71,10 +71,8 @@ You can also run it from the command line (`php artisan exment:db-maintenance st
     - **Data growth**: the rows of each table and how many were added. For a table that grew suddenly, check that an import or an automatic process is not running again and again. The "Archive old rows" link takes you to the [Data archive](?id=data-archive).
     - **File storage**: the size of the attachments and of the file sharing.
     - **Tables**: the most used and the least used tables. A table nobody uses can be archived as a whole.
-    - **Slow pages**: the pages that took 3 seconds or more to show. They are shown only when "Pages opened" is kept in the settings of the browser log. The link takes you to the index suggestions on the Tuning page.
+    - **Slow pages**: the pages that took 3 seconds or more to show. They are shown only when "Pages opened" is kept in the settings of the [browser log](/log_management?id=browser-log). The link takes you to the index suggestions on the Tuning page.
     - **Scheduled jobs and queue**: the successes and failures of the scheduled jobs and of the queue jobs, and whether the queue worker runs.
-
-<!-- 確認: The manual has no page for Insights or the browser log yet. Link them from here when they are added. -->
 
 ## 5. Reduce old data and logs
 When data and logs pile up, lists, aggregation, saving and backups get slower. Move what is old and no longer used out of the database.
