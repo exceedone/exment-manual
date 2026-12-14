@@ -179,6 +179,33 @@ From Exment 7.3.0, the page shows problems on the data side too, besides the ser
 ### Size of the logs (7.3.0)
 When the logs in the database are big and no log database is set yet, the page also suggests keeping them in a database of their own, with `EXMENT_LOG_DB_CONNECTION` and `php artisan exment:log-db --copy`.
 
+## Performance advice (v8.0.0)
+Shows what would make this site faster, the most helpful first, with how much each page is used. The items above check whether a setting is done; the performance advice shows where to start to make the pages used the most on this site faster.
+
+Note: It is off at first. A system administrator turns on "Performance advice" in [Feature Management](/feature). It can be used only while the tuning page is used.  
+Note: Only the system administrators can see it.
+
+### Start using it
+1. Turn on "Performance advice" in "Feature Management", and press [Save].
+2. From then on, each page opened is counted: the opens, the time it took and the number of queries.
+3. After using the site for a while, press [Performance advice] at the top of "Settings: System" > "Tuning" (the URL is `/tuning/advice`).
+
+- Only the pattern of the route (for example `data/{tableKey}`), the name of the table, the mark of the view and the numbers are counted. No value of a URL and no content of the data is kept.
+- What is counted is kept in the cache, for 14 days only (nothing is written to the database). Up to 300 kinds of pages are counted a day; the others are counted together as "Others".
+- When nothing is counted yet, "Nothing counted yet." is shown.
+
+### What the page shows
+| Heading | What it shows | What to do |
+|---|---|---|
+| The pages that take the most time | The pages with the largest opens × time (top 10): the opens, the average, 95%, the queries (average) and the time in all | See whether the advice below makes them faster |
+| Columns to give a search index | Columns of large tables, without a search index, that the views filter, sort or group by, or used by relations; the most time of the views using them first | Check the columns and press [Add the index to the checked columns]: the index is added in the background (as in "Adding a search index from the page" above) |
+| Data in regular columns | Tables with many rows that are opened often | Advice only for now. Their data in regular columns of the database, not in one JSON column, would be filtered and summed faster |
+| Old data | The notifications (bell) read more than 90 days ago, and the warnings of the items about the logs, the attachments and the deleted rows | See "Data items" above and Log Management, and reduce what is old |
+| Settings left as at first | Warnings about the place of the cache (still file) and the queue (still sync) | See "Where the cache and sessions are kept" and "Queue" above |
+
+- The advice about the search indexes and the regular columns needs the numbers of rows. They are counted each night at 4:30 (`php artisan exment:tuning-data`). When they are not counted yet, [Count now] on the page starts the job that counts them in the background (it can take a few minutes).
+- Only looking at the page changes nothing. Something changes only when you press [Add the index to the checked columns].
+
 ## Other settings for speed
 ### Charts of list views (EXMENT_CHART_LIST_MAX_ROWS)
 A chart of a list view draws one point per row. By default it reads up to 5,000 rows (`5000`, from v7.3.0; before, the default was `0`, which reads all the rows). Change the limit in `.env` (for example 1000; `0` for no limit). Over the limit, it says to use a chart of a summary view. Make charts of large tables with summary views.
