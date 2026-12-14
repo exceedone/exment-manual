@@ -333,7 +333,8 @@ php artisan exment:patchdata {action}
 
 ### Database connection check
 Checks whether the database is connected.  
-Returns 1 if connected, 0 if not connected.
+Prints "Connected" and exits with code 0 if connected; prints "Not Connected" and exits with a non-zero code (1) if not connected.  
+(From v7.3.13 and v8.0.0. Up to v7.3.12 it was the other way around: 1 if connected, 0 if not.)
 
 ```
 php artisan exment:check-connection
