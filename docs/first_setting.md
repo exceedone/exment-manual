@@ -26,7 +26,7 @@ Enter the information needed to set up the system, from the top.
 | --- | --- |
 | Site basic information | Site name, short site name, logos, site skin, menu layout, screen design, whether to use the API and permission management, and so on. You can change them later in [System Setting](/system_setting) |
 | Administrator Information | "User Code", "User Name", "Email", "Password" and "Password(Confirm)" of the first system administrator. You log in with the user code and the password |
-| To make it faster (optional) | "Settings Exment can make by itself" (the Exment cache, the config cache, the file permissions and so on). The checked ones are made when you save. Uncheck the ones you do not want ([Tuning](/tuning)) |
+| To make it faster (optional) | "Settings Exment can make by itself" (the Exment cache, the config cache, the file permissions and so on). The checked ones are made when you save. Uncheck the ones you do not want ([Tuning](/tuning)). With the config cache, run `php artisan config:clear` after editing ".env" by hand later. |
 | Templates | "Template settings" below |
 
 Note: for a detailed explanation of the items, see [System Setting](/system_setting).
