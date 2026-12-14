@@ -53,6 +53,8 @@ Mở ".env" rồi thêm, sửa các nội dung dưới đây.
 
 - Trong Laravel13, giá trị ban đầu của session, cache và hàng đợi là "database". Nếu để nguyên, lỗi sẽ xuất hiện khi mở màn hình trước lúc cài đặt. Ngoài ra, các thông báo như gửi email sẽ nằm lại trong hàng đợi và không được thực hiện.
 - <span class="red bold">Hãy đổi SESSION_DRIVER trước khi mở bất kỳ màn hình nào trên trình duyệt (kể cả màn hình cài đặt).</span> Nếu để "database", bảng session chưa có nên mọi màn hình đều báo "lỗi 500". Nếu đã lỡ mở, hãy sửa `.env`, chạy `php artisan config:clear` rồi mở lại. File zip của cài đặt đơn giản đã có sẵn các giá trị này nên không cần đổi.
+- <span class="red bold">Hãy ghi cả thiết lập cơ sở dữ liệu (DB_CONNECTION, DB_HOST, DB_PORT, DB_DATABASE, DB_USERNAME, DB_PASSWORD) trước khi mở màn hình cài đặt.</span> `.env` của Laravel13 có `DB_CONNECTION=sqlite`, và các dòng như `DB_HOST` đang bị comment bằng `#`. Hãy đổi `DB_CONNECTION` thành `mysql`, `mariadb` hoặc `sqlsrv`, xóa `#` ở các dòng còn lại và ghi giá trị. Nếu để sqlite, mọi màn hình đều báo "lỗi 500".
+- **SQL Server dùng chứng chỉ tự ký**: ghi `DB_TRUST_SERVER_CERTIFICATE=true` vào `.env`, và xóa `//` ở dòng `// 'trust_server_certificate' => env('DB_TRUST_SERVER_CERTIFICATE', 'false'),` trong `sqlsrv` của `config/database.php`. Trong Laravel13 dòng này ban đầu bị comment; khi còn comment, kết nối sẽ lỗi "certificate verify failed". Xem thêm [Cài đặt SQL Server](/vi/install_sqlserver).
 - Để hoạt động giống v6.x trở về trước (Laravel10), hãy đổi thành các giá trị ở dưới. Nếu dùng hàng đợi, vui lòng tham khảo [Thực thi trễ xử lý thông báo](/vi/additional_queue).
 
 ~~~
