@@ -9,6 +9,15 @@
 - <span class="red bold">MCP の答えの電話番号・メールアドレスなどが「＊＊＊」になります。</span>伏せ字は初期値で「使う」です（更新したサイトも同じです）。AI に読ませたい形は、「BYO AI：伏せ字」の画面でオフにしてください。
 - 「サーバーで自動」の AI 作業者を使うときは、`composer require anthropic-ai/sdk` でパッケージを入れ、キューの `retry_after` を AI の作業の時間より長くしてください（[BYO AI：AI エージェント](/ja/byo_ai)の「サーバーで自動」）。
 
+## v7.3.13 (2026/12/XX)
+<span class="red bold">アップデートの手順</span>：バックアップを取り、いつもの `composer update`（zip で入れたサイトは新しい zip で差しかえ）のあと、`php artisan exment:update` を実行します。版が上がらないときは、[Exment の更新](/ja/update_vs_upgrade)をご覧ください。
+
+- データベースの更新はありません。
+1. 改善
+    - データの一覧：列の固定と、グループ化の列を、ビューごとにブラウザーに保存します。グループ化は、ブラウザーを閉じても残ります。1 つのビューで変えても、同じテーブルのほかのビューは変わりません。前の版で固定した列は、その列があるビューで引きつぎます（[#3030](https://github.com/exceedone/exment/pull/3030)、issue [#3022](https://github.com/exceedone/exment/issues/3022)）
+1. そのほか
+    - CI：更新のテストが、いつも次の版を確かめるようにしました（[#3031](https://github.com/exceedone/exment/pull/3031)）
+
 ## v7.3.12 (2026/12/14)
 > <span class="red bold">アップデート用のファイル（ExmentUpdateLinux.sh など）を自動で動かしている方へ</span>：2026 年 12 月 14 日より前にダウンロードしたファイルは、データベースの更新の手前で止まることがあります。新しいファイルに置きかえてください（[自動で更新している方へ](/ja/update_auto_force)）。
 
@@ -404,6 +413,15 @@
 1. セキュリティの強化
     - セキュリティの強化
     - プラグインのメッセージや、エラーのメッセージに入る名前などを、文字として出すようにしました（[#2332](https://github.com/exceedone/exment/pull/2332)・[#2337](https://github.com/exceedone/exment/pull/2337)）
+
+## v7.2.17 (2026/12/XX)
+<span class="red bold">アップデートの手順</span>：バックアップを取り、いつもの `composer update`（zip で入れたサイトは 7.2.17 の zip で差しかえ）のあと、`php artisan exment:update` を実行します。7.2 のままで、7.3 にはなりません。版が上がらないときは、[Exment の更新](/ja/update_vs_upgrade)をご覧ください。
+
+- 7.2 の保守の版です。データベースの更新はありません。
+1. セキュリティ
+    - インストール：`php artisan exment:install` は、アプリケーションキーが空か、ほかと同じキーのときに、インストールの画面と同じように新しいキーを作ります。インストール済みのサイトは変えません（[#3035](https://github.com/exceedone/exment/pull/3035)）
+1. そのほか
+    - CI：更新のテストが、いつも次の版を確かめるようにしました（[#3032](https://github.com/exceedone/exment/pull/3032)）
 
 ## v7.2.16 (2026/12/14)
 > <span class="red bold">アップデート用のファイル（ExmentUpdateLinux.sh など）を自動で動かしている方へ</span>：2026 年 12 月 14 日より前にダウンロードしたファイルは、データベースの更新の手前で止まることがあります。新しいファイルに置きかえてください（[自動で更新している方へ](/ja/update_auto_force)）。
