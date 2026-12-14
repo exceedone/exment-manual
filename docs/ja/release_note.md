@@ -70,7 +70,7 @@
 - **更新とインストール**
     - ダッシュボードの「更新する」ボタンは、先にバックアップを取り、取れないときは更新しません。終わったら、取ったバックアップの名前を出します。ホスティングなどでボタンを出さないときは `EXMENT_PENDING_UPDATE_BUTTON=false`（[#2661](https://github.com/exceedone/exment/pull/2661)、[#2671](https://github.com/exceedone/exment/pull/2671)、[#2678](https://github.com/exceedone/exment/pull/2678)）
     - `php artisan exment:install` が API の鍵を作り、キューの動かし方を出します（[#2663](https://github.com/exceedone/exment/pull/2663)）
-    - <span class="red bold">覚えるコマンドは `php artisan exment:update` だけです。</span>v7.3 から上げたあとの composer.json に古いところ（古い SAML の部品、`laravel/pint`、Exment の版の固定、`audit.ignore` の設定など）があれば、直して、バックアップを取り、`composer update` を行って、更新を終えます。composer が失敗したときは、composer.json と composer.lock を元に戻します。確認の質問はしません。SaaS・Docker・自分で composer を動かすスクリプトでは、`--no-composer` か `EXMENT_UPDATE_RUNS_COMPOSER=false` で composer を動かさないようにできます（[Exment の更新](/ja/update_vs_upgrade)）（[#2915](https://github.com/exceedone/exment/pull/2915)、[#2930](https://github.com/exceedone/exment/pull/2930)、[#3005](https://github.com/exceedone/exment/pull/3005)、[#3008](https://github.com/exceedone/exment/pull/3008)、[#3020](https://github.com/exceedone/exment/pull/3020)、[#3024](https://github.com/exceedone/exment/pull/3024)）
+    - <span class="red bold">覚えるコマンドは `php artisan exment:update` だけです。</span>v7.3 から上げたあとの composer.json に古いところ（古い SAML の部品、`laravel/pint`、Exment の版の固定、`audit.ignore` の設定など）があれば、直して、バックアップを取り、`composer update` を行って、更新を終えます。composer が失敗したときは、composer.json と composer.lock を元に戻します。確認の質問はしません。SaaS・Docker・自分で composer を動かすスクリプトでは、`--no-composer` か `EXMENT_UPDATE_RUNS_COMPOSER=false` で composer を動かさないようにできます。composer は `--optimize-autoloader` で動かし、クラスの一覧を作ります（[Exment の更新](/ja/update_vs_upgrade)）（[#3074](https://github.com/exceedone/exment/pull/3074)、[#2915](https://github.com/exceedone/exment/pull/2915)、[#2930](https://github.com/exceedone/exment/pull/2930)、[#3005](https://github.com/exceedone/exment/pull/3005)、[#3008](https://github.com/exceedone/exment/pull/3008)、[#3020](https://github.com/exceedone/exment/pull/3020)、[#3024](https://github.com/exceedone/exment/pull/3024)）
     - ダッシュボードとセキュリティチェック：composer.json が Exment の更新を止めているとき（版の固定など）に、管理者にお知らせします。更新の案内は、同じ系の新しい版があるときだけ出します（[#3005](https://github.com/exceedone/exment/pull/3005)、[#3020](https://github.com/exceedone/exment/pull/3020)）
     - インストールのときに、アプリケーションキーが空か、そのサイトのものでないときは、新しいキーを作ります（[#2976](https://github.com/exceedone/exment/pull/2976)）
     - `php artisan exment:update` と `cache:clear` は、プラグインを読まずに動きます。API の鍵がないときは `exment:update` が作ります（[#2691](https://github.com/exceedone/exment/pull/2691)、[#2711](https://github.com/exceedone/exment/pull/2711)）
@@ -95,6 +95,7 @@
 - セキュリティチェック・インサイト・監査のレポート・決まった時刻のジョブ・機能の管理・チューニング：データベースを読む回数を減らしました（[#2617](https://github.com/exceedone/exment/pull/2617)、[#2619](https://github.com/exceedone/exment/pull/2619)、[#2621](https://github.com/exceedone/exment/pull/2621)、[#2622](https://github.com/exceedone/exment/pull/2622)、[#2625](https://github.com/exceedone/exment/pull/2625)、[#2636](https://github.com/exceedone/exment/pull/2636)、[#2639](https://github.com/exceedone/exment/pull/2639)）
 - ファイル：ブラウザーが 10 分取っておき、そのあとは ETag で確かめます。アバターは 1 日取っておきます（[#2641](https://github.com/exceedone/exment/pull/2641)、[#2643](https://github.com/exceedone/exment/pull/2643)、[#2719](https://github.com/exceedone/exment/pull/2719)）
 - `schedule:run`：することのないジョブを始めません（[#2698](https://github.com/exceedone/exment/pull/2698)）
+- データの API などで、テーブルと列があるかの確かめ（スキーマの問い合わせ）を、リクエストのたびに行わないようにしました。ETag のための 2 回目の読みこみもなくしました（[#3076](https://github.com/exceedone/exment/pull/3076)、[#3083](https://github.com/exceedone/exment/pull/3083)、[#3084](https://github.com/exceedone/exment/pull/3084)）
 - 管理の画面：断られたときの画面、メニューの設定、テンプレート、ラベル、保存のボタン、言葉をそろえました。日本語の画面では「二要素認証」にそろえました（[#2827](https://github.com/exceedone/exment/pull/2827)、[#2917](https://github.com/exceedone/exment/pull/2917)、[#2939](https://github.com/exceedone/exment/pull/2939)、[#2954](https://github.com/exceedone/exment/pull/2954)）
 
 ### 不具合の修正
@@ -103,6 +104,7 @@
 - 止めたアカウントでログインしたとき、理由が出ていませんでした。ログインの画面に理由を出します（ID とパスワード・SAML・OAuth）（[#2699](https://github.com/exceedone/exment/pull/2699)）
 - 機能の管理で、「MCP のログ」を使うにできませんでした（[#2699](https://github.com/exceedone/exment/pull/2699)）
 - 機能の管理：先に使うにする機能（たとえば「BYO AI：AI エージェント」）がオフのときに、「AI-OCR のモデルを選ぶ」などのボタンが、開けない画面（404）へ進んでいました。ボタンの代わりに「先に［…］を使うにしてください。」と出します（[#3081](https://github.com/exceedone/exment/pull/3081)）
+- API：OAuth のクライアントごとの API の上限が、Laravel Passport 13 のトークンで効いていませんでした（[#3077](https://github.com/exceedone/exment/pull/3077)）
 - 多対多（n:n）のリレーションの親のテーブルで、「今のページ」のエクスポートがエラーになっていました（[#2702](https://github.com/exceedone/exment/pull/2702)）
 - テンプレートのプラグインが必要とするテーブルがないとき、そのことを出します（[#2703](https://github.com/exceedone/exment/pull/2703)）
 - すべてのデータのビューとフォームで、列が 2 回出ることがありました（[#2701](https://github.com/exceedone/exment/pull/2701)）
@@ -145,14 +147,22 @@
 ### BYO AI（はじめは使いません）
 - **BYO AI：AI エージェント**（[BYO AI：AI エージェント](/ja/byo_ai)）。初期値は「使わない」です。
     - ワークフローの段（またはプラグイン）で、いつもの AI（Claude など）に下書きの作業を任せます。人がいつもの AI から MCP でつなぎ、作業を取り、計画を出します。Exment が確かめて書き、人がデータの画面で確かめて、直して、進めます。元に戻せます。
-    - AI 作業者の設定、アクションの「作業者への説明」、API キーのスコープ「AI 作業者の作業をする」、AI の作業の一覧（システム管理者・監査）。
+    - AI エージェントの設定、アクションの「作業者への説明」、API キーのスコープ「AI エージェントの作業をする（BYO AI）」、AI の作業の一覧（システム管理者・監査）。
     - 列の「AI に渡さない」、テーブルの「AI に見せない」、伏せ字。ふだんの MCP の答えにも効きます。
 - <span class="red bold">MCP の答えの電話番号・メールアドレスなどが「＊＊＊」になります。</span>伏せ字は初期値で「使う」です（更新したサイトも同じです）。AI に読ませたい形は、「BYO AI：伏せ字」の画面でオフにしてください。
-- 「サーバーで自動」の AI 作業者を使うときは、`composer require anthropic-ai/sdk` でパッケージを入れ、キューの `retry_after` を AI の作業の時間より長くしてください（[BYO AI：AI エージェント](/ja/byo_ai)の「サーバーで自動」）。
+- 「サーバーで自動」の AI エージェントを使うときは、`composer require anthropic-ai/sdk` でパッケージを入れ、キューの `retry_after` を AI の作業の時間より長くしてください（[BYO AI：AI エージェント](/ja/byo_ai)の「サーバーで自動」）。
 - BYO AI の AI エージェント・伏せ字・AI に渡さない列は、8.1 で予定していたものを 8.0 に入れました（[#2885](https://github.com/exceedone/exment/pull/2885)）
 - **BYO AI：AI-OCR**：新しいデータの画面の［AI-OCR で読む］のボタンで、画像・PDF を読んで列に値を入れます（和暦・数字・時刻・選択肢）。送る前に列の名前と選択肢を伏せます。読んだ値は暗号化して、本人が 1 回受け取ったら消します。送った記録は「BYO AI：守り」の画面に出します。使うモデルは同じ画面の「AI-OCR に使うモデル」で選びます（初めは空＝使わない）。機能の管理の「BYO AI：AI-OCR」を使うにしたときだけ使えます（[#3053](https://github.com/exceedone/exment/pull/3053)）
 - **BYO AI：チャットボット**：画面の上のボタンから、AI に質問できます。質問と直前の会話（10 往復まで）は伏せ字にして送ります。Exment のデータ（テーブル・データ・ファイル）は送りません。質問も答えも残しません。使うモデルは「BYO AI：守り」の画面で選びます（初めは空＝使わない）。機能の管理の「BYO AI：チャットボット」を使うにしたときだけ使えます（[#3054](https://github.com/exceedone/exment/pull/3054)）
 - BYO AI：`anthropic-ai/sdk` 1.20 で、Anthropic の AI に届いていませんでした（タイムアウトの渡し方）（[#3065](https://github.com/exceedone/exment/pull/3065)）
+- **BYO AI：AI の接続先**：Anthropic（Claude）のほかに、**OpenAI 互換**（ChatGPT と、同じ形の API。Ollama・vLLM・LM Studio などのローカル LLM、Azure も）と **Gemini（Google）** を使えます。AI-OCR・チャットボット・AI エージェントのどれも同じです。モデルごとに「画像を読む」「PDF を読む」「ツール」を決めます。接続先は「BYO AI：守り」の画面で決めます（キーは暗号化して保存。決まり方は 画面 ＞ `.env` ＞ 既定）。プロバイダーが送ったデータを学習に使うかどうかの説明を、確かめた日といっしょに出します。接続先の URL は https だけです（社内のアドレスは http も可）。SaaS など社内のアドレスにつながせたくないサーバーは `EXMENT_AI_ALLOW_PRIVATE_BASE_URL=false` にします（[#3057](https://github.com/exceedone/exment/pull/3057)）
+- <span class="red bold">**BYO AI：利用の上限（料金・回数・トークン）**</span>：「BYO AI：守り」の画面で、サイト全体と 1 人ずつの月の上限（USD・回数・トークン）、1 回の依頼の上限を決められます。AI エージェント・AI-OCR・チャットボットの合計で数えます。新しいサイトは、決めないときは**月 30 USD** が上限です（0 は上限なし）。AI エージェントを使っていたサイトを上げたときは上限なしのままにし、画面の上の帯で知らせます。80％と 100％で、ベルとメールで知らせます。100％になると、新しい依頼を止めます。単価のないモデル（ローカル LLM など）も、回数とトークンの上限で止まります（[#3063](https://github.com/exceedone/exment/pull/3063)、[#3082](https://github.com/exceedone/exment/pull/3082)）
+- **BYO AI：守り**（[#3064](https://github.com/exceedone/exment/pull/3064)、[#3085](https://github.com/exceedone/exment/pull/3085)）
+    - AI-OCR は、画像と PDF を伏せ字にせずにそのまま送ります。はじめて使うときに確かめ（同意）、人ごとに残します
+    - 伏せ字（メールアドレス・電話番号・マイナンバー・カード番号・口座番号）は、はじめからオンで、AI-OCR（列の名前・選択肢）とチャットボット（質問・前の会話）にも効きます
+    - だれが使えるかを、機能ごとに役割グループで決められます
+    - 列の「AI に渡さない」とテーブルの「AI に見せない」は、AI-OCR にも効きます（見せないテーブルでは AI-OCR のボタンが出ません）
+    - 「BYO AI：AI の呼び出しの記録」の画面：だれが・いつ・どの機能で・どのモデルで・どれだけ使ったか（送った中身は残しません）。CSV でダウンロードできます（「BYO AI：AI に渡したデータ」も同じ）
 <!-- 載せない：exments.com の AI への接続（exment #2959・#3042、下書き・保留）。#3052 は接続先の設定（EXMENT_AI_SERVICE_HOST、初期値 https://api.exments.com）だけで、どこにもつながないため載せない -->
 
 ## v7.3.12 (2026/12/14)
