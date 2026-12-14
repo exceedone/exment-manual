@@ -166,6 +166,7 @@ On [BYO AI: guard], set daily limits of the data given to AI (0: none, the defau
 - The MCP calls are in "MCP records" ([MCP server](/mcp)). The values of a plan are not kept there (only the names of the columns).
 
 ## Related
+- [BYO AI security](/byo_ai_security)
 - [MCP server (use from AI)](/mcp)
 - [API keys](/api_key)
 - [Workflow](/workflow_setting)

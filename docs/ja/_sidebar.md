@@ -136,6 +136,7 @@
   * [API で組織・役割グループのメンバーを変える](/ja/api_members)
   * [MCP サーバー（AI から使う）](/ja/mcp)
   * [BYO AI：AI エージェント](/ja/byo_ai)
+  * [BYO AI のセキュリティ](/ja/byo_ai_security)
   * [プラグイン](/ja/plugin)
     * [公式プラグインとパックの一覧](/ja/plugin_official)
       * [パック](/ja/pack)

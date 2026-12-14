@@ -166,6 +166,7 @@ $run = AiAgents::requestOf($ticket, 'サポート 返信案', \Exment::user(), [
 - MCP の呼び出しは「MCP の記録」に残ります（[MCP サーバー](/ja/mcp)）。計画の値は記録に残しません（列の名前だけ）。
 
 ## 関連項目
+- [BYO AI のセキュリティ](/ja/byo_ai_security)
 - [MCP サーバー（AI から使う）](/ja/mcp)
 - [API キー](/ja/api_key)
 - [ワークフロー](/ja/workflow_setting)
