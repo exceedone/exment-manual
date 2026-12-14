@@ -16,6 +16,8 @@ EXMENT_SEARCH_KEEP_DEFAULT_VIEW=true
 
 ※「=」の前後にはスペースを入れないようにしてください。
 
+※設定のキャッシュ（初期設定やチューニングの画面の「設定のキャッシュを作る」、`php artisan config:cache`）があるときは、「.env」を書きかえたあとに `php artisan config:clear`（または `php artisan config:cache`）を実行してください。実行するまで、書きかえが効きません。Exment の画面から「.env」を書いたときは、キャッシュは自動で消えます。詳しくは[チューニング](/ja/tuning)をご覧ください。
+
 ## 設定値一覧
 
 #### アプリケーション言語

@@ -16,6 +16,8 @@ EXMENT_SEARCH_KEEP_DEFAULT_VIEW=true
 
 ※Không để khoảng trắng trước và sau dấu "=".
 
+※Khi đã tạo bộ nhớ đệm cấu hình (ở màn hình cài đặt ban đầu hoặc màn hình tinh chỉnh, hoặc bằng `php artisan config:cache`), hãy chạy `php artisan config:clear` (hoặc `php artisan config:cache`) sau khi sửa ".env". Trước khi chạy, thay đổi sẽ không có hiệu lực. Khi Exment ghi ".env" từ màn hình của Exment, bộ nhớ đệm sẽ tự động được xóa. Xem [Tinh chỉnh hiệu năng](/vi/tuning).
+
 ## Danh sách giá trị thiết lập
 
 #### Ngôn ngữ của ứng dụng

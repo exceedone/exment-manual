@@ -16,6 +16,8 @@ EXMENT_FILTER_SEARCH_FULL=true
 
 ※No ponga espacios antes ni después de "=".
 
+※Si la caché de configuración está creada (en la pantalla de configuración inicial o de optimización, o con `php artisan config:cache`), ejecute `php artisan config:clear` (o `php artisan config:cache`) después de modificar «.env». Hasta entonces, el cambio no se aplica. Cuando Exment escribe «.env» desde sus pantallas, la caché se elimina automáticamente. Consulte [Optimización](/es/tuning).
+
 ## Lista de valores de configuración
 
 #### Idioma de la aplicación
