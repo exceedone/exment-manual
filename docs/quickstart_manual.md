@@ -27,10 +27,10 @@ When the server is ready, set up the Exment app.
 ### Laravel installation (project creation)
 - On the command line, run the following commands.  
 ※The folder of the created project is called the "root directory" in this manual.  
-※Exment currently supports Laravel version 12.X only. Please do not install on any other version.  
+※Exment currently supports Laravel version 13.X only. Please do not install on any other version.  
 
 ~~~
-composer create-project "laravel/laravel=12.*" (Project name)
+composer create-project "laravel/laravel=13.*" (Project name)
 cd (Project name)
 composer config audit.ignore PKSA-2q83-1815-s24b
 ~~~
@@ -42,7 +42,7 @@ composer config audit.ignore PKSA-2q83-1815-s24b
 
 Open ".env" and add or change the contents below.
 
-- <span class="red bold">Change .env before "Exment installation" below.</span> In the default settings of Laravel12, the database is "sqlite". If you install Exment before the change, an error is shown.
+- <span class="red bold">Change .env before "Exment installation" below.</span> In the default settings of Laravel13, the database is "sqlite". If you install Exment before the change, an error is shown.
 - <span class="red bold">In particular, check the following values.</span>
 
 | Item | Description |
@@ -51,7 +51,8 @@ Open ".env" and add or change the contents below.
 | APP_TIMEZONE, APP_LOCALE | The language and the time zone. Set the values before the installation |
 | SESSION_DRIVER, CACHE_STORE, QUEUE_CONNECTION | The session, cache and queue settings. Change them to the values below (see right below for the reason) |
 
-- In Laravel12, the default value of the session, the cache and the queue is "database". With these defaults, opening the screen before the installation causes an error. Also, notifications such as sending e-mails stay in the queue and are not executed.
+- In Laravel13, the default value of the session, the cache and the queue is "database". With these defaults, opening the screen before the installation causes an error. Also, notifications such as sending e-mails stay in the queue and are not executed.
+- <span class="red bold">Change SESSION_DRIVER before you open any page in the browser (the install screen too).</span> With "database", the table of the sessions does not exist yet, so every page shows "500 error". If you have already opened a page, change `.env`, run `php artisan config:clear`, and open it again. The zip of the easy installation has these values from the start, so you do not need to change them there.
 - To make it work in the same way as v6.x or earlier (Laravel10), change them to the values below. To use the queue, see [Delayed execution of notification processing](/additional_queue).
 
 ~~~
@@ -77,7 +78,7 @@ DB_PASSWORD=secret #Database password for Exment
 APP_TIMEZONE=Asia/Tokyo
 APP_LOCALE=ja
 
-# Session, cache and queue settings. Change them from the Laravel12 default (database)
+# Session, cache and queue settings. Change them from the Laravel13 default (database)
 SESSION_DRIVER=file
 CACHE_STORE=file
 QUEUE_CONNECTION=sync
@@ -102,10 +103,10 @@ BCRYPT_ROUNDS=12
 
 ~~~
 composer config --no-plugins allow-plugins.kylekatarnls/update-helper true
-composer require exceedone/exment=^7.0 -W
+composer require exceedone/exment=^8.0 -W
 
-# If you want to specify the version of Exment, run the following instead. Example: v7.0.0
-composer require exceedone/exment=7.0.0 -W
+# If you want to specify the version of Exment, run the following instead. Example: v8.0.0
+composer require exceedone/exment=8.0.0 -W
 ~~~
 
 
@@ -117,6 +118,8 @@ php artisan vendor:publish --provider="Exceedone\Exment\ExmentServiceProvider"
 php artisan passport:keys
 php artisan exment:install
 ~~~
+
+- Instead of `php artisan exment:install`, you can also install in the browser: open `http://(URL of the site)/admin/install`. Until the installation is finished, the top of the site (`/`) stays the "Welcome" page of Laravel.
 
 ## Setting completed
 After the installation is finished, continue with the [initial settings](/first_setting).  

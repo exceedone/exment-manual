@@ -27,10 +27,10 @@ Wenn der Server bereit ist, richten Sie die Anwendung Exment ein.
 ### Laravel installieren (Projekt erstellen)
 - Führen Sie in der Befehlszeile die folgenden Befehle aus.  
 ※Den Ordner des erstellten Projekts nennen wir in diesem Handbuch „Stammverzeichnis“.  
-※Exment unterstützt derzeit nur Laravel in der Version 12.X. Bitte installieren Sie nicht mit einer anderen Version.  
+※Exment unterstützt derzeit nur Laravel in der Version 13.X. Bitte installieren Sie nicht mit einer anderen Version.  
 
 ~~~
-composer create-project "laravel/laravel=12.*" (Projektname)
+composer create-project "laravel/laravel=13.*" (Projektname)
 cd (Projektname)
 composer config audit.ignore PKSA-2q83-1815-s24b
 ~~~
@@ -42,7 +42,7 @@ composer config audit.ignore PKSA-2q83-1815-s24b
 
 Öffnen Sie ".env" und ergänzen oder ändern Sie den Inhalt wie unten.
 
-- <span class="red bold">Ändern Sie die .env vor dem nächsten Schritt „Exment installieren“.</span> In der Anfangseinstellung von Laravel12 ist die Datenbank „sqlite“. Wenn Sie Exment vor der Änderung installieren, wird ein Fehler angezeigt.
+- <span class="red bold">Ändern Sie die .env vor dem nächsten Schritt „Exment installieren“.</span> In der Anfangseinstellung von Laravel13 ist die Datenbank „sqlite“. Wenn Sie Exment vor der Änderung installieren, wird ein Fehler angezeigt.
 - <span class="red bold">Prüfen Sie besonders die folgenden Werte.</span>
 
 | Eintrag | Beschreibung |
@@ -51,7 +51,8 @@ composer config audit.ignore PKSA-2q83-1815-s24b
 | APP_TIMEZONE, APP_LOCALE | Sprache und Zeitzone. Tragen Sie die Werte vor der Installation ein |
 | SESSION_DRIVER, CACHE_STORE, QUEUE_CONNECTION | Einstellungen für Sitzung, Cache und Warteschlange. Ändern Sie sie auf die Werte unten (den Grund lesen Sie gleich darunter) |
 
-- In Laravel12 ist der Anfangswert für Sitzung, Cache und Warteschlange „database“. Wenn das so bleibt, erscheint ein Fehler, sobald Sie vor der Installation den Bildschirm öffnen. Außerdem bleiben Benachrichtigungen wie der E-Mail-Versand in der Warteschlange liegen und werden nicht ausgeführt.
+- In Laravel13 ist der Anfangswert für Sitzung, Cache und Warteschlange „database“. Wenn das so bleibt, erscheint ein Fehler, sobald Sie vor der Installation den Bildschirm öffnen. Außerdem bleiben Benachrichtigungen wie der E-Mail-Versand in der Warteschlange liegen und werden nicht ausgeführt.
+- <span class="red bold">Ändern Sie SESSION_DRIVER, bevor Sie eine Seite im Browser öffnen (auch den Installationsbildschirm).</span> Mit „database“ gibt es die Tabelle der Sitzungen noch nicht, daher zeigt jede Seite „Fehler 500“. Wenn Sie schon eine Seite geöffnet haben, ändern Sie die `.env`, führen Sie `php artisan config:clear` aus und öffnen Sie die Seite erneut. Das ZIP der einfachen Installation hat diese Werte von Anfang an; dort müssen Sie nichts ändern.
 - Ändern Sie die Werte wie unten, damit das Verhalten gleich ist wie bei v6.x oder älter (Laravel10). Wenn Sie die Warteschlange verwenden, lesen Sie bitte unter [Verzögerte Ausführung der Benachrichtigungen](/de/additional_queue) nach.
 
 ~~~
@@ -77,7 +78,7 @@ DB_PASSWORD=secret #Passwort der Datenbank für Exment
 APP_TIMEZONE=Asia/Tokyo
 APP_LOCALE=ja
 
-# Einstellungen für Sitzung, Cache und Warteschlange. Vom Anfangswert von Laravel12 (database) ändern
+# Einstellungen für Sitzung, Cache und Warteschlange. Vom Anfangswert von Laravel13 (database) ändern
 SESSION_DRIVER=file
 CACHE_STORE=file
 QUEUE_CONNECTION=sync
@@ -102,10 +103,10 @@ BCRYPT_ROUNDS=12
 
 ~~~
 composer config --no-plugins allow-plugins.kylekatarnls/update-helper true
-composer require exceedone/exment=^7.0 -W
+composer require exceedone/exment=^8.0 -W
 
-# Wenn Sie die Version von Exment angeben möchten, führen Sie stattdessen Folgendes aus. Beispiel: v7.0.0
-composer require exceedone/exment=7.0.0 -W
+# Wenn Sie die Version von Exment angeben möchten, führen Sie stattdessen Folgendes aus. Beispiel: v8.0.0
+composer require exceedone/exment=8.0.0 -W
 ~~~
 
 
@@ -117,6 +118,8 @@ php artisan vendor:publish --provider="Exceedone\Exment\ExmentServiceProvider"
 php artisan passport:keys
 php artisan exment:install
 ~~~
+
+- Statt `php artisan exment:install` können Sie auch im Browser installieren: Öffnen Sie `http://(URL der Website)/admin/install`. Bis die Installation fertig ist, zeigt die Startseite der Website (`/`) weiter die „Welcome“-Seite von Laravel.
 
 ## Einrichtung abgeschlossen
 Wenn die Installation fertig ist, nehmen Sie anschließend die [Ersteinrichtung](/de/first_setting) vor.  

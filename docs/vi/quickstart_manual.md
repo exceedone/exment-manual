@@ -27,10 +27,10 @@ Khi máy chủ đã sẵn sàng, hãy thiết lập ứng dụng Exment.
 ### Cài đặt Laravel (tạo dự án)
 - Chạy lệnh sau trên dòng lệnh.  
 ※ Thư mục của dự án vừa tạo được gọi là "thư mục gốc" trong tài liệu này.  
-※ Hiện tại Exment chỉ hỗ trợ Laravel phiên bản 12.X. Vui lòng không cài đặt bằng phiên bản khác.  
+※ Hiện tại Exment chỉ hỗ trợ Laravel phiên bản 13.X. Vui lòng không cài đặt bằng phiên bản khác.  
 
 ~~~
-composer create-project "laravel/laravel=12.*" (tên dự án)
+composer create-project "laravel/laravel=13.*" (tên dự án)
 cd (tên dự án)
 composer config audit.ignore PKSA-2q83-1815-s24b
 ~~~
@@ -42,7 +42,7 @@ composer config audit.ignore PKSA-2q83-1815-s24b
 
 Mở ".env" rồi thêm, sửa các nội dung dưới đây.
 
-- <span class="red bold">Hãy sửa .env trước bước "Cài đặt Exment" tiếp theo.</span> Trong thiết lập ban đầu của Laravel12, cơ sở dữ liệu là "sqlite". Nếu cài Exment trước khi sửa, lỗi sẽ hiển thị.
+- <span class="red bold">Hãy sửa .env trước bước "Cài đặt Exment" tiếp theo.</span> Trong thiết lập ban đầu của Laravel13, cơ sở dữ liệu là "sqlite". Nếu cài Exment trước khi sửa, lỗi sẽ hiển thị.
 - <span class="red bold">Đặc biệt, hãy kiểm tra các giá trị sau.</span>
 
 | Mục | Giải thích |
@@ -51,7 +51,8 @@ Mở ".env" rồi thêm, sửa các nội dung dưới đây.
 | APP_TIMEZONE, APP_LOCALE | Ngôn ngữ và múi giờ. Hãy nhập giá trị trước khi cài đặt |
 | SESSION_DRIVER, CACHE_STORE, QUEUE_CONNECTION | Thiết lập session, cache và hàng đợi. Hãy đổi thành các giá trị ở dưới (lý do xem ngay bên dưới) |
 
-- Trong Laravel12, giá trị ban đầu của session, cache và hàng đợi là "database". Nếu để nguyên, lỗi sẽ xuất hiện khi mở màn hình trước lúc cài đặt. Ngoài ra, các thông báo như gửi email sẽ nằm lại trong hàng đợi và không được thực hiện.
+- Trong Laravel13, giá trị ban đầu của session, cache và hàng đợi là "database". Nếu để nguyên, lỗi sẽ xuất hiện khi mở màn hình trước lúc cài đặt. Ngoài ra, các thông báo như gửi email sẽ nằm lại trong hàng đợi và không được thực hiện.
+- <span class="red bold">Hãy đổi SESSION_DRIVER trước khi mở bất kỳ màn hình nào trên trình duyệt (kể cả màn hình cài đặt).</span> Nếu để "database", bảng session chưa có nên mọi màn hình đều báo "lỗi 500". Nếu đã lỡ mở, hãy sửa `.env`, chạy `php artisan config:clear` rồi mở lại. File zip của cài đặt đơn giản đã có sẵn các giá trị này nên không cần đổi.
 - Để hoạt động giống v6.x trở về trước (Laravel10), hãy đổi thành các giá trị ở dưới. Nếu dùng hàng đợi, vui lòng tham khảo [Thực thi trễ xử lý thông báo](/vi/additional_queue).
 
 ~~~
@@ -77,7 +78,7 @@ DB_PASSWORD=secret #Mật khẩu của cơ sở dữ liệu dùng cho Exment
 APP_TIMEZONE=Asia/Tokyo
 APP_LOCALE=ja
 
-# Thiết lập session, cache và hàng đợi. Đổi từ giá trị ban đầu của Laravel12 (database)
+# Thiết lập session, cache và hàng đợi. Đổi từ giá trị ban đầu của Laravel13 (database)
 SESSION_DRIVER=file
 CACHE_STORE=file
 QUEUE_CONNECTION=sync
@@ -102,10 +103,10 @@ BCRYPT_ROUNDS=12
 
 ~~~
 composer config --no-plugins allow-plugins.kylekatarnls/update-helper true
-composer require exceedone/exment=^7.0 -W
+composer require exceedone/exment=^8.0 -W
 
-# Nếu muốn chỉ định phiên bản Exment, hãy chạy lệnh sau thay thế. Ví dụ: v7.0.0
-composer require exceedone/exment=7.0.0 -W
+# Nếu muốn chỉ định phiên bản Exment, hãy chạy lệnh sau thay thế. Ví dụ: v8.0.0
+composer require exceedone/exment=8.0.0 -W
 ~~~
 
 
@@ -117,6 +118,8 @@ php artisan vendor:publish --provider="Exceedone\Exment\ExmentServiceProvider"
 php artisan passport:keys
 php artisan exment:install
 ~~~
+
+- Thay cho `php artisan exment:install`, bạn cũng có thể cài đặt trên trình duyệt: mở `http://(URL của trang)/admin/install`. Cho đến khi cài đặt xong, trang đầu (`/`) vẫn là màn hình "Welcome" của Laravel.
 
 ## Hoàn tất thiết lập
 Khi cài đặt xong, hãy tiếp tục làm [thiết lập ban đầu](/vi/first_setting).  
