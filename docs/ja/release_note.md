@@ -29,7 +29,7 @@
 - プラグインのアップロード：今のサーバーの PHP で読めない PHP のファイル、`<?php` を使わず `<?` だけのファイル、NUL の文字を含むファイルがある zip は入れません。古いプラグインを入れなおすときに断られることがあります（[#2741](https://github.com/exceedone/exment/pull/2741)）
 - `config` のファイルを 8.0 の boilerplate（Laravel 13 の初期設定）で置きかえると、ログインしている人が全員 1 回ログアウトし、キャッシュにオブジェクトを保存しているプラグインはそのキャッシュを読めなくなります。今の `config` のファイルを残すこともできます（「[v8.0 へのアップデート](/ja/update/v8_0_0)」の「4. v8.0 で変わること」の「サイトの部品・プラグイン・カスタマイズ」）
 - <span class="red bold">二要素認証を使っているサイトでは、アップデートの前からログインしている人に、もう一度コードを聞きます（1 回だけ）。</span>二要素認証をオフにしてからオンに戻したときも、前の確認は使えなくなります。画面に［コードを送る］のボタンがあります（60 秒に 1 回）（[#2823](https://github.com/exceedone/exment/pull/2823)、[#2847](https://github.com/exceedone/exment/pull/2847)）
-- 管理のメニュー：新しく入れたサイトでは、設定のメニューを 8 つのグループに分けます。アップデートしたサイトは、今の並びのままです（管理者が並べたところは変えません）。メニューの設定の画面の［8.0 の管理のグループに整える］で、新しい並びにできます（元に戻せます）。中のメニューが 1 つだけのグループは、そのメニューとして出します（[#2816](https://github.com/exceedone/exment/pull/2816)、[#2817](https://github.com/exceedone/exment/pull/2817)、[#2838](https://github.com/exceedone/exment/pull/2838)、[#2925](https://github.com/exceedone/exment/pull/2925)、[#2943](https://github.com/exceedone/exment/pull/2943)、[#2949](https://github.com/exceedone/exment/pull/2949)、[#3060](https://github.com/exceedone/exment/pull/3060)）
+- 管理のメニュー：新しく入れたサイトでは、設定のメニューを「管理：…」の 8 つのグループに分けます。上げたサイトでは、設定の見出しは今までの「設定：データと画面／ユーザーと権限／システム」のままです。「メニュー」の画面で［8.0 の管理のグループに整える］を押すと、新しいサイトと同じ「管理：…」の 8 つのグループになります（Exment が付けた名前のままのものだけ名前が変わり、「元に戻す」で戻せます）。中のメニューが 1 つだけのグループは、そのメニューとして出します（[#2816](https://github.com/exceedone/exment/pull/2816)、[#2817](https://github.com/exceedone/exment/pull/2817)、[#2838](https://github.com/exceedone/exment/pull/2838)、[#2925](https://github.com/exceedone/exment/pull/2925)、[#2943](https://github.com/exceedone/exment/pull/2943)、[#2949](https://github.com/exceedone/exment/pull/2949)、[#3060](https://github.com/exceedone/exment/pull/3060)）
 - データをゴミ箱に入れる・戻すときに、データを保存し直さなくなりました。今までは、このときに数値・日付などの値が変わったり、「保存のたびに日付を入れる」列の値が変わったりしていました（[#2834](https://github.com/exceedone/exment/pull/2834)）
 - 業務の自動化：キューのワーカーがあるサイト（`QUEUE_CONNECTION` が `sync` 以外）では、保存とワークフローをきっかけにしたフローを、保存のあとにキューで動かします（[#2822](https://github.com/exceedone/exment/pull/2822)）
 - <span class="red bold">`php artisan exment:check-connection` の終了コード：</span>つながったときに 0（成功）、つながらないときに 1 を返します（今までは逆でした）。このコマンドの結果を見ているスクリプトは直してください（[コマンド](/ja/command)）（[#3069](https://github.com/exceedone/exment/pull/3069)）
@@ -102,6 +102,7 @@
 - ログアウトしたあと、ブラウザーの「戻る」で前の画面が見えていました。ログインしている人の画面は、ブラウザーに残しません（[#2699](https://github.com/exceedone/exment/pull/2699)）
 - 止めたアカウントでログインしたとき、理由が出ていませんでした。ログインの画面に理由を出します（ID とパスワード・SAML・OAuth）（[#2699](https://github.com/exceedone/exment/pull/2699)）
 - 機能の管理で、「MCP のログ」を使うにできませんでした（[#2699](https://github.com/exceedone/exment/pull/2699)）
+- 機能の管理：先に使うにする機能（たとえば「BYO AI：AI エージェント」）がオフのときに、「AI-OCR のモデルを選ぶ」などのボタンが、開けない画面（404）へ進んでいました。ボタンの代わりに「先に［…］を使うにしてください。」と出します（[#3081](https://github.com/exceedone/exment/pull/3081)）
 - 多対多（n:n）のリレーションの親のテーブルで、「今のページ」のエクスポートがエラーになっていました（[#2702](https://github.com/exceedone/exment/pull/2702)）
 - テンプレートのプラグインが必要とするテーブルがないとき、そのことを出します（[#2703](https://github.com/exceedone/exment/pull/2703)）
 - すべてのデータのビューとフォームで、列が 2 回出ることがありました（[#2701](https://github.com/exceedone/exment/pull/2701)）
