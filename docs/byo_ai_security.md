@@ -75,7 +75,7 @@ Who may use each feature is decided in [Feature management](/feature).
 
 - Off at first. When turned on, every user of the site may use it.
 - Choose role groups to limit it to their users. With no group chosen, only the system administrators may.
-- Decided for AI-OCR, the chatbot and MCP. The table "Who may use the features of AI" on [BYO AI: guard] shows the current settings.
+- Decided for "BYO AI: AI-OCR", "BYO AI: Chatbot" and "Connect from AI (MCP)". The table "Who may use the features of AI" on [BYO AI: guard] shows the current settings.
 - The AI workers work as the system administrators set them and as the workflows say ([BYO AI: AI agents](/byo_ai)).
 
 ### Cost limits
