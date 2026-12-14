@@ -36,10 +36,12 @@
   * [Record templates](/record_templates)
   * [Log Management](/log_management)
   * [Storage usage](/storage_usage)
+  * [Insights](/insights)
   * [Maintenance mode](/maintenance)
   * [Site design (Appearance and themes)](/site_theme)
   * [(For advanced users) Redundancy](/redundant)
   * [Mailsend_setting](/mailsend_setting)
+  * [Failed mails and queue](/mail_queue)
 
 * 【3. Login settings】
   * [Login setting](/login_setting)
