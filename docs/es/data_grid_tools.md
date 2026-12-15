@@ -14,8 +14,8 @@ Los botones están arriba a la derecha de la lista de datos, a la izquierda de l
 De izquierda a derecha son: [Seleccione las columnas que desea mostrar], [Fijar columnas], [Agrupar filas], [Densidad] y [Actualización automática]. Desde v7.1.0 también aparece el botón [[Modo Excel]](/es/data_grid_tools?id=Edición-al-estilo-Excel).
 
 > Estas configuraciones son de cada persona que las usa. No cambian la configuración de la vista, así que no afectan a la pantalla de otros usuarios.  
-> [Fijar columnas] y [Densidad] **se guardan en el navegador** y se conservan aunque se cierre el navegador.  
-> [Agrupar filas] y [Actualización automática] se guardan en el navegador hasta que se cierra la pestaña.  
+> [Fijar columnas], [Agrupar filas] y [Densidad] **se guardan en el navegador** y se conservan aunque se cierre el navegador. [Fijar columnas] y [Agrupar filas] se guardan por separado para cada vista (los grupos contraídos vuelven a su estado inicial al cerrar la pestaña).  
+> [Actualización automática] se guarda en el navegador hasta que se cierra la pestaña.  
 > [Seleccione las columnas que desea mostrar] no se guarda en el navegador: **solo se conserva en la dirección (URL) de la lista** (`_columns_`). Vuelve al estado original al abrir de nuevo la lista desde el menú o al cambiar de vista. Si se abre una dirección copiada, se muestran las mismas columnas. La selección de columnas también se pierde al pulsar [Buscar] en [Filtro].
 
 ### Seleccione las columnas que desea mostrar
