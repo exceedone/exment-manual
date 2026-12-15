@@ -143,6 +143,10 @@
 - キャッシュ：キャッシュのフォルダーが消された直後（`cache:clear`、設定の保存など）にキャッシュを書くと、まれにそのリクエストがエラーになっていました。もう 1 回書き、それでも書けないときはキャッシュに書かずに続けます（データは変わりません）（[#3122](https://github.com/exceedone/exment/pull/3122)）
 - カスタムテーブルの設定：「IDをラベルに使用する」のヘルプの「こちら」のリンクが、マニュアルの説明の所を開くようにしました（[#3124](https://github.com/exceedone/exment/pull/3124)）
 - エディターの列があるフォームを空のまま開くと（お知らせの新規作成など）、ログに注意（deprecated）が出ていました（[#3124](https://github.com/exceedone/exment/pull/3124)）
+- 通知：同じ秒に作られた通知を、新しいものから順に並べます（ベルの一覧と、ダッシュボードの「通知」のボックス）。今までは、同じ秒の通知の順が決まっておらず、出る通知が開くたびに変わることがありました（[#3138](https://github.com/exceedone/exment/pull/3138)）
+- ヘルプのリンク：マニュアルへのリンクの一部が、説明の見出しでなく、ページの先頭を開いていました。見出しを開くようにしました。画面の言語がドイツ語・スペイン語・韓国語・ベトナム語・中国語のときは、英語のマニュアルの見出しを開きます（[#3139](https://github.com/exceedone/exment/pull/3139)）
+- イベントのあるプラグインの設定を保存すると、ログに注意（deprecated）が出ていました（PHP 8.1 以上）。ワークフローのステータスの名前も、同じように直しました（[#3140](https://github.com/exceedone/exment/pull/3140)）
+- プラグイン（エクスポート）：プラグインが作ったファイルを、ファイルの種類（Content-Type）を付けて送ります。今までは種類が付かず、zip も `text/html` として届いていました。zip は `application/zip` になります（[#3142](https://github.com/exceedone/exment/pull/3142)）
 - 7.3.5 と同じ脆弱性の修正を入れました（[パッチ・脆弱性リスト](/ja/patch_weakness)）（[#2684](https://github.com/exceedone/exment/pull/2684)）
 - 英語の画面で、左のメニューの長い名前（「Settings: Users & Permissions」など）が、右の矢印の下に重なっていました。長い名前は 2 行に折り返します（[#2782](https://github.com/exceedone/exment/pull/2782)）
 - プラグインのアップロード：Windows の PowerShell で作った zip（フォルダーの区切りが `\`）を入れられるようにしました。zip が壊れているとき・`config.json` がないとき・PHP のファイルが壊れているときは、そのとおりに知らせます（[#2733](https://github.com/exceedone/exment/pull/2733)、[#2741](https://github.com/exceedone/exment/pull/2741)、[#2760](https://github.com/exceedone/exment/pull/2760)、[#2762](https://github.com/exceedone/exment/pull/2762)）
