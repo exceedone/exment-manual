@@ -35,6 +35,9 @@
 - <span class="red bold">`php artisan exment:check-connection` の終了コード：</span>つながったときに 0（成功）、つながらないときに 1 を返します（今までは逆でした）。このコマンドの結果を見ているスクリプトは直してください（[コマンド](/ja/command)）（[#3069](https://github.com/exceedone/exment/pull/3069)）
 - <span class="red bold">バックアップ・リストア（MariaDB 11.4 以降のクライアント）：</span>Exment のデータベースの設定（PDO）に TLS の設定がないときは、`mysqldump`・`mysql` に `--skip-ssl` を付けます。TLS を my.cnf だけで設定しているサイトは、`EXMENT_DB_DUMP_OPTIONS`・`EXMENT_DB_RESTORE_OPTIONS` に `--ssl` を足してください。PDO で CA を確かめない設定（`MYSQL_ATTR_SSL_VERIFY_SERVER_CERT=false`）のときは、CA を渡さずに TLS でつなぎます（[#3067](https://github.com/exceedone/exment/pull/3067)）
 - 設定のキャッシュ：初期設定とチューニングの画面で設定のキャッシュ（`config:cache`）を使うと、あとで `.env` を手で変えたときは `php artisan config:clear` を実行するまで反映されません。画面に、この説明を出します（Exment の画面から `.env` を書いたときは自動で消えます）（[#3072](https://github.com/exceedone/exment/pull/3072)）
+- <span class="red bold">自分の `config/exment.php` があるサイト：あとの版で足された設定も効くようになりました。</span>前の版で `config/exment.php` を作ったサイトでは、そのファイルにもうある配列（`ai_agent`・`operation_log`・`backup_info` など）の中に、あとの版で足された設定が読まれず、`.env` に書いても効きませんでした（例：BYO AI の接続先に社内のアドレスを使わせない `EXMENT_AI_ALLOW_PRIVATE_BASE_URL=false`）。サイトのファイルにない設定は、Exment の初期値でおぎないます。サイトが書いた値は、そのままです。<span class="red bold">`config:cache` を使うサイトは、アップデートのあとに作り直してください</span>（`php artisan config:cache`。`php artisan exment:update` は、設定のキャッシュがあったサイトでは作り直します）。動きが変わるのは、次の 2 つです（[#3135](https://github.com/exceedone/exment/pull/3135)）
+    - 操作ログ（`operation_log.mask_columns_by_uri`）：サイトの配列に書いていないパターンも、Exment の決めたとおりに伏せます。あるパターンで伏せるのをやめるときは、`'パターン' => []` と書いてください
+    - BYO AI（`ai_agent.allow_private_base_url`）：接続先に社内のアドレス（localhost・プライベートの範囲）を使えるのは、値が `true`・`1`・`on`・`yes` のときだけです。値がないときは、Exment の初期値を使います（`.env` に書いていなければ「使える」です）
 
 ### 新しい機能（初めは使いません）
 - **業務の自動化**：データの作成・更新、ワークフロー、決まった時刻、データの画面のボタンをきっかけに、値の更新・データの作成・通知・Webhook を順に行います。試しに動かす・動いた記録つき。<span class="red bold">フローは、データを保存した人やボタンを押した人ではなく、フローを作った人（システム管理者）の権限で動きます。</span>データの画面のボタンは、そのデータを編集できる人に出ます（[#2549](https://github.com/exceedone/exment/pull/2549)、[#2551](https://github.com/exceedone/exment/pull/2551)、[#2552](https://github.com/exceedone/exment/pull/2552)、[#2553](https://github.com/exceedone/exment/pull/2553)、[#2555](https://github.com/exceedone/exment/pull/2555)、[#2822](https://github.com/exceedone/exment/pull/2822)、[#2845](https://github.com/exceedone/exment/pull/2845)）
@@ -177,7 +180,7 @@
     - だれが使えるかを、機能ごとに役割グループで決められます
     - 列の「AI に渡さない」とテーブルの「AI に見せない」は、AI-OCR にも効きます（見せないテーブルでは AI-OCR のボタンが出ません）
     - 「BYO AI：AI の呼び出しの記録」の画面：だれが・いつ・どの機能で・どのモデルで・どれだけ使ったか（送った中身は残しません）。CSV でダウンロードできます（「BYO AI：AI に渡したデータ」も同じ）
-<!-- 載せない：exments.com の AI への接続（exment #2959・#3042、下書き・保留）。#3052 は接続先の設定（EXMENT_AI_SERVICE_HOST、初期値 https://api.exments.com）だけで、どこにもつながないため載せない -->
+<!-- 載せない：exments.com の AI への接続（exment #2959・#3042、下書き・保留）。#3052 は接続先の設定（EXMENT_AI_SERVICE_HOST、初期値 https://api.exments.com）だけで、どこにもつながないため載せない。#3134 は、どこも読んでいないこの設定（`ai_service.host`）を外しただけで、動きは変わらない -->
 <!-- 載せない（画面や動きの変わらないもの）：版の名前・README（#2876、#2979）、CI とテスト（#2882、#2888、#2894、#2987、#2990、#3066）、PHPStan（#3089、#3090、#3093、#3094）。PhpSpreadsheet 5（#3097）は、別の下書き（exment-manual #368）がこのページに書く -->
 
 ## v7.3.13 (2026/12/16)
