@@ -124,8 +124,8 @@ Wenn die Umgebung bereit ist, installieren Sie die Exment-Anwendung auf einem de
 
 ## Betriebsumgebung
 ### Server
-- PHP 8.2 oder höher (`^8.2.0`. Exment7.0.0 braucht PHP8.2 oder höher, passend zu den Anforderungen des verwendeten Laravel12)
-- Laravel12.X (ab Exment7.0.0 ist die Laravel-Version 12.X)
+- PHP 8.3 oder höher (ab Exment 8.0.0; Anforderung von Laravel 13). Exment 7.0.0 bis 7.3.x braucht PHP 8.2 oder höher. Der Sicherheitssupport für PHP 8.2 endet am 2026-12-31, daher empfehlen wir 8.3 oder höher
+- Laravel 13.X (ab Exment 8.0.0). Exment 7.0.0 bis 7.3.x verwendet Laravel 12.X
 - ※Bei Exment v6.x: PHP 8.2 und Laravel10.X.
 - Datenbank: eine der folgenden
     - MySQL 8.0 oder höher

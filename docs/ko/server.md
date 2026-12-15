@@ -124,8 +124,8 @@ MySQL·MariaDB 에서는 서버의 `local_infile` 을 ON 으로 해 주십시오
 
 ## 동작 환경
 ### 서버
-- PHP 8.2 이상(`^8.2.0`. Exment7.0.0에서는 쓰고 있는 Laravel12의 요건에 맞추어 PHP8.2 이상이 필요합니다)
-- Laravel12.X(Exment7.0.0부터 Laravel 버전이 12.X로 바뀌었습니다)
+- PHP 8.3 이상(Exment 8.0.0부터. Laravel 13의 요건입니다). Exment 7.0.0~7.3.x는 PHP 8.2 이상입니다. PHP 8.2의 보안 지원은 2026-12-31까지이므로 8.3 이상을 권장합니다
+- Laravel 13.X(Exment 8.0.0부터). Exment 7.0.0~7.3.x는 Laravel 12.X입니다
 - ※ Exment v6.x의 경우는 PHP 8.2, Laravel10.X입니다.
 - 데이터베이스: 다음 중 하나
     - MySQL 8.0 이상
