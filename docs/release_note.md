@@ -98,6 +98,38 @@
 - <span class="red bold">Phone numbers, mail addresses and the like in the MCP answers become "＊＊＊".</span> Masking is on by default, also on a site that was updated. Turn off the patterns the AI should read on the page "BYO AI: masking".
 - To use an AI worker "On the server", install the package with `composer require anthropic-ai/sdk` and make `retry_after` of the queue longer than an AI work ("On the server" in [BYO AI: AI agents](/byo_ai)).
 
+## v7.3.13 (2026/12/16)
+<span class="red bold">How to update</span>: take a backup, run your usual `composer update` (sites installed from the zip: replace the files with the new zip), then run `php artisan exment:update`. If the version does not go up, see [Updating Exment](/update_vs_upgrade).
+
+- No database migration.
+1. Behaviour changes
+    - <span class="red bold">The exit code of `php artisan exment:check-connection`:</span> 0 (success) when connected, 1 when not (the reverse of before). Fix scripts that read it ([Command list](/command)) ([#3070](https://github.com/exceedone/exment/pull/3070))
+    - <span class="red bold">Backup and restore (MariaDB 11.4 or later clients):</span> when Exment's database settings (PDO) have no TLS settings, `mysqldump` and `mysql` get `--skip-ssl`. A site that sets TLS only in my.cnf should add `--ssl` to `EXMENT_DB_DUMP_OPTIONS` and `EXMENT_DB_RESTORE_OPTIONS`. `--ssl-cipher` is passed too. With PDO not checking the CA (`MYSQL_ATTR_SSL_VERIFY_SERVER_CERT=false`), `--ssl-ca` and `--ssl-capath` are not passed, as PDO does, and the clients still connect with TLS ([#3068](https://github.com/exceedone/exment/pull/3068))
+    - Data API: a body whose rows in `value` / `data` are not objects (`{"value": ["abc"]}` and others) gets 400 (validation error), not 500 ([#3078](https://github.com/exceedone/exment/pull/3078))
+1. Improvements
+    - Data list: the pinned columns and the grouping column are saved in the browser for each view. The grouping now stays after the browser is closed, and setting them on one view no longer changes another view of the same table. Columns pinned with an earlier version are kept for the views that have them ([#3030](https://github.com/exceedone/exment/pull/3030), issue [#3022](https://github.com/exceedone/exment/issues/3022))
+    - [Access by country](/country_filter): countries are searched and chosen by name, the buttons are above the field, and the times of the checks are in the time zone of the site ([#3049](https://github.com/exceedone/exment/pull/3049), [#3051](https://github.com/exceedone/exment/pull/3051), [#3056](https://github.com/exceedone/exment/pull/3056))
+    - Left menu: a group with one visible menu is drawn as that menu ([#3059](https://github.com/exceedone/exment/pull/3059))
+    - Config cache: when the config cache (`config:cache`) is offered on the setup and tuning pages, a help text says to run `php artisan config:clear` after changing `.env` by hand (a `.env` written from the screens of Exment clears it automatically) ([#3073](https://github.com/exceedone/exment/pull/3073))
+    - The `composer update` run by `php artisan exment:update` gets `--optimize-autoloader`, so a class map is written and the API and other pages are faster ([#3075](https://github.com/exceedone/exment/pull/3075))
+    - Document layouts: when no issuer is registered, the data page shows a message in place of "Preview" and "Issue" (with a link to the issuer settings for system administrators). When a preview cannot be opened, a page gives the reason and a link back to the data. The issuer is right-aligned on every kind of document (layouts already created too). The quote and order confirmation presets also print the registration number of the issuer (only when it has one; for a layout already created, add `registration_number` to `show` of the issuer block) ([#3104](https://github.com/exceedone/exment/pull/3104))
+    - New version notice: the version is read from the newer metadata of Packagist (Composer 2), and in the former way when that cannot be read ([#3107](https://github.com/exceedone/exment/pull/3107))
+    - Log: the one-time notice of PhpSpreadsheet 1.x that says the branch is deprecated is no longer written to the log. Excel import and export work as before ([#3098](https://github.com/exceedone/exment/pull/3098))
+1. Getting ready for 8.0 (`php artisan exment:prepare-80`)
+    - With `--write`, `phpoffice/phpspreadsheet` is written as `^5.13` (it was `^2.4.10`, and the next `composer update -W` could not be resolved) ([#3106](https://github.com/exceedone/exment/pull/3106))
+1. Fixes
+    - MySQL and MariaDB: the PDO TLS options set in `config/database.php` (`SSL_CAPATH`, `SSL_CERT`, `SSL_KEY`, `SSL_CIPHER`, `SSL_VERIFY_SERVER_CERT`) were dropped. The TLS options of a `DB_CONNECTION=mariadb` connection are kept too ([#3061](https://github.com/exceedone/exment/pull/3061)). Thanks to the reporter of issue [#3058](https://github.com/exceedone/exment/issues/3058) for the report and the suggested fix.
+    - The Japanese confirm dialog showed `\r\n` ([#3040](https://github.com/exceedone/exment/pull/3040))
+    - Copying a row of a child table could lose the copied values. The linkage (related linkage and filtered select options) of the copied row is kept too ([#3044](https://github.com/exceedone/exment/pull/3044))
+    - SQL Server: lists (data list, dashboard, kanban) of a view sorted by ID ended in an error ([#3095](https://github.com/exceedone/exment/pull/3095))
+    - `php artisan exment:restore`: with no backup at all, the command stopped on an error. It now shows a message and ends with exit code 1 ([#3095](https://github.com/exceedone/exment/pull/3095))
+    - Export: "current page" of a table with an n:n relation gave an empty relation sheet ([#3107](https://github.com/exceedone/exment/pull/3107))
+    - Plugin upload: a zip made with Windows PowerShell (`Compress-Archive`) ended on an error page. A broken PHP file, a broken zip and a zip without config.json each get their own message ([#3107](https://github.com/exceedone/exment/pull/3107))
+    - Organizations: saving is refused when the parent organization is the organization itself or one under it (form, API, import). An organization already saved that way can still be saved as it is, and corrected at any time ([#3108](https://github.com/exceedone/exment/pull/3108))
+    - "Input Only Once" columns: saving a new record right after another record of the same table was saved could be refused with "cannot be changed" ([#3111](https://github.com/exceedone/exment/pull/3111))
+1. Other
+    - CI: the update test always checks the next version ([#3031](https://github.com/exceedone/exment/pull/3031))
+
 ## v7.3.12 (2026/12/14)
 > <span class="red bold">If you run the update files (ExmentUpdateLinux.sh and so on) automatically</span>: files downloaded before December 14, 2026 may stop just before the database update. Replace them with the new files ([If you update automatically](/update_auto_force)).
 
@@ -493,6 +525,15 @@ This version replaces 7.3.11, which was withdrawn. If you installed 7.3.11, just
 1. Security hardening
     - Security hardening
     - Names and other values in the messages of plugins and errors are shown as text ([#2332](https://github.com/exceedone/exment/pull/2332), [#2337](https://github.com/exceedone/exment/pull/2337))
+
+## v7.2.17 (2026/12/16)
+<span class="red bold">How to update</span>: take a backup, run your usual `composer update` (sites installed from the zip: replace the files with the 7.2.17 zip), then run `php artisan exment:update`. The site stays on 7.2; it does not move to 7.3. If the version does not go up, see [Updating Exment](/update_vs_upgrade).
+
+- A maintenance version of 7.2. No database migration.
+1. Security
+    - Installation: `php artisan exment:install` makes a new application key when the key is empty or shared, as the install screen does. Installed sites are not changed ([#3035](https://github.com/exceedone/exment/pull/3035))
+1. Other
+    - CI: the update test always checks the next version ([#3032](https://github.com/exceedone/exment/pull/3032))
 
 ## v7.2.16 (2026/12/14)
 > <span class="red bold">If you run the update files (ExmentUpdateLinux.sh and so on) automatically</span>: files downloaded before December 14, 2026 may stop just before the database update. Replace them with the new files ([If you update automatically](/update_auto_force)).

@@ -98,6 +98,38 @@
 - <span class="red bold">MCP の答えの電話番号・メールアドレスなどが「＊＊＊」になります。</span>伏せ字は初期値で「使う」です（更新したサイトも同じです）。AI に読ませたい形は、「BYO AI：伏せ字」の画面でオフにしてください。
 - 「サーバーで自動」の AI 作業者を使うときは、`composer require anthropic-ai/sdk` でパッケージを入れ、キューの `retry_after` を AI の作業の時間より長くしてください（[BYO AI：AI エージェント](/ja/byo_ai)の「サーバーで自動」）。
 
+## v7.3.13 (2026/12/16)
+<span class="red bold">アップデートの手順</span>：バックアップを取り、いつもの `composer update`（zip で入れたサイトは新しい zip で差しかえ）のあと、`php artisan exment:update` を実行します。版が上がらないときは、[Exment の更新](/ja/update_vs_upgrade)をご覧ください。
+
+- データベースの更新はありません。
+1. 今までと動きが変わる点
+    - <span class="red bold">`php artisan exment:check-connection` の終了コード：</span>つながったときに 0（成功）、つながらないときに 1 を返します（今までは逆でした）。このコマンドの結果を見ているスクリプトは直してください（[コマンド](/ja/command)）（[#3070](https://github.com/exceedone/exment/pull/3070)）
+    - <span class="red bold">バックアップ・リストア（MariaDB 11.4 以降のクライアント）：</span>Exment のデータベースの設定（PDO）に TLS の設定がないときは、`mysqldump`・`mysql` に `--skip-ssl` を付けます。TLS を my.cnf だけで設定しているサイトは、`EXMENT_DB_DUMP_OPTIONS`・`EXMENT_DB_RESTORE_OPTIONS` に `--ssl` を足してください。`--ssl-cipher` も渡します。PDO で CA を確かめない設定（`MYSQL_ATTR_SSL_VERIFY_SERVER_CERT=false`）のときは、PDO と同じく `--ssl-ca`・`--ssl-capath` を渡さず、TLS のままでつなぎます（[#3068](https://github.com/exceedone/exment/pull/3068)）
+    - データの API：`value`・`data` の中の行がオブジェクトでない本文（`{"value": ["abc"]}` など）は、500 でなく 400（入力のまちがい）を返します（[#3078](https://github.com/exceedone/exment/pull/3078)）
+1. 改善
+    - データの一覧：列の固定と、グループ化の列を、ビューごとにブラウザーに保存します。グループ化は、ブラウザーを閉じても残ります。1 つのビューで変えても、同じテーブルのほかのビューは変わりません。前の版で固定した列は、その列があるビューで引きつぎます（[#3030](https://github.com/exceedone/exment/pull/3030)、issue [#3022](https://github.com/exceedone/exment/issues/3022)）
+    - [国別のアクセス制限](/ja/country_filter)：国を名前で探して選べます。ボタンは入力欄の上に出します。確認の時刻はサイトのタイムゾーンで出します（[#3049](https://github.com/exceedone/exment/pull/3049)、[#3051](https://github.com/exceedone/exment/pull/3051)、[#3056](https://github.com/exceedone/exment/pull/3056)）
+    - 左のメニュー：見えるメニューが 1 つだけのグループは、そのメニューとして出します（[#3059](https://github.com/exceedone/exment/pull/3059)）
+    - 設定のキャッシュ：初期設定とチューニングの画面で設定のキャッシュ（`config:cache`）を使うときに、「あとで `.env` を手で変えたら `php artisan config:clear` を実行する」と説明を出します（Exment の画面から `.env` を書いたときは自動で消えます）（[#3073](https://github.com/exceedone/exment/pull/3073)）
+    - `php artisan exment:update` が中で動かす `composer update` に `--optimize-autoloader` を付けます。クラスの一覧が作られ、API などが速くなります（[#3075](https://github.com/exceedone/exment/pull/3075)）
+    - 帳票のレイアウト：発行元が登録されていないときは、データの画面で「プレビュー」「発行」のかわりに案内を出します（システム管理者には発行元の設定へのリンクも出します）。プレビューを開けないときは、理由と、データに戻るリンクを出します。発行元は、どの帳票でも右寄せにします（作ってあるレイアウトも同じです）。見積書・注文請書のひな形にも、発行元の登録番号を出します（番号があるときだけ。作ってあるレイアウトは、発行元のブロックの `show` に `registration_number` を足します）（[#3104](https://github.com/exceedone/exment/pull/3104)）
+    - 新しい版のお知らせ：Packagist の新しい形の情報（Composer 2 のメタデータ）から版を読みます。読めないときは、今までの方法で読みます（[#3107](https://github.com/exceedone/exment/pull/3107)）
+    - ログ：PhpSpreadsheet 1.x が 1 回だけ出す「この系列は古い」という注意（deprecation）を、ログに出さないようにしました。Excel の入出力の動きは変わりません（[#3098](https://github.com/exceedone/exment/pull/3098)）
+1. 8.0 への準備（`php artisan exment:prepare-80`）
+    - `--write` を付けたとき、`phpoffice/phpspreadsheet` は `^5.13` を書きます（今までは `^2.4.10` を書き、次の `composer update -W` が通りませんでした）（[#3106](https://github.com/exceedone/exment/pull/3106)）
+1. 不具合の修正
+    - MySQL・MariaDB：`config/database.php` に書いた PDO の TLS の設定（`SSL_CAPATH`・`SSL_CERT`・`SSL_KEY`・`SSL_CIPHER`・`SSL_VERIFY_SERVER_CERT`）が消えていました。`DB_CONNECTION=mariadb` の接続の TLS の設定も残します（[#3061](https://github.com/exceedone/exment/pull/3061)）。issue [#3058](https://github.com/exceedone/exment/issues/3058) で知らせていただき、直し方も示していただきました。ありがとうございます。
+    - 日本語の確認のダイアログに `\r\n` が出ていました（[#3040](https://github.com/exceedone/exment/pull/3040)）
+    - 子テーブルの行をコピーしたとき、コピーした値が消えることがありました。連動（関連の連動・選択肢の絞り込み）の値と選択肢も、コピーしたまま残します（[#3044](https://github.com/exceedone/exment/pull/3044)）
+    - SQL Server：ID で並べかえたビューで、一覧（データの一覧・ダッシュボード・カンバン）がエラーになっていました（[#3095](https://github.com/exceedone/exment/pull/3095)）
+    - `php artisan exment:restore`：バックアップが 1 つもないとき、エラーで止まっていました。メッセージを出して、終了コード 1 で終わります（[#3095](https://github.com/exceedone/exment/pull/3095)）
+    - エクスポート：n:n のリレーションがあるテーブルで「現在のページ」をエクスポートすると、リレーションのシートが空でした（[#3107](https://github.com/exceedone/exment/pull/3107)）
+    - プラグインのアップロード：Windows の PowerShell（`Compress-Archive`）で作った zip が、エラーの画面になっていました。PHP のファイルがこわれているとき、zip がこわれているとき、zip に config.json がないときは、それぞれのメッセージを出します（[#3107](https://github.com/exceedone/exment/pull/3107)）
+    - 組織：親組織に、その組織自身か、その下の組織を選んだときは、保存できないようにしました（画面・API・インポート）。前からそうなっている組織は、そのまま保存でき、いつでも直せます（[#3108](https://github.com/exceedone/exment/pull/3108)）
+    - 「1度のみ入力」の列：同じテーブルのほかのデータを保存したすぐあとに、新しいデータを保存すると、「変更できません」と出て保存できないことがありました（[#3111](https://github.com/exceedone/exment/pull/3111)）
+1. そのほか
+    - CI：更新のテストが、いつも次の版を確かめるようにしました（[#3031](https://github.com/exceedone/exment/pull/3031)）
+
 ## v7.3.12 (2026/12/14)
 > <span class="red bold">アップデート用のファイル（ExmentUpdateLinux.sh など）を自動で動かしている方へ</span>：2026 年 12 月 14 日より前にダウンロードしたファイルは、データベースの更新の手前で止まることがあります。新しいファイルに置きかえてください（[自動で更新している方へ](/ja/update_auto_force)）。
 
@@ -493,6 +525,15 @@
 1. セキュリティの強化
     - セキュリティの強化
     - プラグインのメッセージや、エラーのメッセージに入る名前などを、文字として出すようにしました（[#2332](https://github.com/exceedone/exment/pull/2332)・[#2337](https://github.com/exceedone/exment/pull/2337)）
+
+## v7.2.17 (2026/12/16)
+<span class="red bold">アップデートの手順</span>：バックアップを取り、いつもの `composer update`（zip で入れたサイトは 7.2.17 の zip で差しかえ）のあと、`php artisan exment:update` を実行します。7.2 のままで、7.3 にはなりません。版が上がらないときは、[Exment の更新](/ja/update_vs_upgrade)をご覧ください。
+
+- 7.2 の保守の版です。データベースの更新はありません。
+1. セキュリティ
+    - インストール：`php artisan exment:install` は、アプリケーションキーが空か、ほかと同じキーのときに、インストールの画面と同じように新しいキーを作ります。インストール済みのサイトは変えません（[#3035](https://github.com/exceedone/exment/pull/3035)）
+1. そのほか
+    - CI：更新のテストが、いつも次の版を確かめるようにしました（[#3032](https://github.com/exceedone/exment/pull/3032)）
 
 ## v7.2.16 (2026/12/14)
 > <span class="red bold">アップデート用のファイル（ExmentUpdateLinux.sh など）を自動で動かしている方へ</span>：2026 年 12 月 14 日より前にダウンロードしたファイルは、データベースの更新の手前で止まることがあります。新しいファイルに置きかえてください（[自動で更新している方へ](/ja/update_auto_force)）。
