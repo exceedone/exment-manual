@@ -112,10 +112,21 @@
     - Left menu: a group with one visible menu is drawn as that menu ([#3059](https://github.com/exceedone/exment/pull/3059))
     - Config cache: when the config cache (`config:cache`) is offered on the setup and tuning pages, a help text says to run `php artisan config:clear` after changing `.env` by hand (a `.env` written from the screens of Exment clears it automatically) ([#3073](https://github.com/exceedone/exment/pull/3073))
     - The `composer update` run by `php artisan exment:update` gets `--optimize-autoloader`, so a class map is written and the API and other pages are faster ([#3075](https://github.com/exceedone/exment/pull/3075))
+    - Document layouts: when no issuer is registered, the data page shows a message in place of "Preview" and "Issue" (with a link to the issuer settings for system administrators). When a preview cannot be opened, a page gives the reason and a link back to the data. The issuer is right-aligned on every kind of document (layouts already created too). The quote and order confirmation presets also print the registration number of the issuer (only when it has one; for a layout already created, add `registration_number` to `show` of the issuer block) ([#3104](https://github.com/exceedone/exment/pull/3104))
+    - New version notice: the version is read from the newer metadata of Packagist (Composer 2), and in the former way when that cannot be read ([#3107](https://github.com/exceedone/exment/pull/3107))
+    - Log: the one-time notice of PhpSpreadsheet 1.x that says the branch is deprecated is no longer written to the log. Excel import and export work as before ([#3098](https://github.com/exceedone/exment/pull/3098))
+1. Getting ready for 8.0 (`php artisan exment:prepare-80`)
+    - With `--write`, `phpoffice/phpspreadsheet` is written as `^5.13` (it was `^2.4.10`, and the next `composer update -W` could not be resolved) ([#3106](https://github.com/exceedone/exment/pull/3106))
 1. Fixes
     - MySQL and MariaDB: the PDO TLS options set in `config/database.php` (`SSL_CAPATH`, `SSL_CERT`, `SSL_KEY`, `SSL_CIPHER`, `SSL_VERIFY_SERVER_CERT`) were dropped. The TLS options of a `DB_CONNECTION=mariadb` connection are kept too ([#3061](https://github.com/exceedone/exment/pull/3061)). Thanks to the reporter of issue [#3058](https://github.com/exceedone/exment/issues/3058) for the report and the suggested fix.
     - The Japanese confirm dialog showed `\r\n` ([#3040](https://github.com/exceedone/exment/pull/3040))
     - Copying a row of a child table could lose the copied values. The linkage (related linkage and filtered select options) of the copied row is kept too ([#3044](https://github.com/exceedone/exment/pull/3044))
+    - SQL Server: lists (data list, dashboard, kanban) of a view sorted by ID ended in an error ([#3095](https://github.com/exceedone/exment/pull/3095))
+    - `php artisan exment:restore`: with no backup at all, the command stopped on an error. It now shows a message and ends with exit code 1 ([#3095](https://github.com/exceedone/exment/pull/3095))
+    - Export: "current page" of a table with an n:n relation gave an empty relation sheet ([#3107](https://github.com/exceedone/exment/pull/3107))
+    - Plugin upload: a zip made with Windows PowerShell (`Compress-Archive`) ended on an error page. A broken PHP file, a broken zip and a zip without config.json each get their own message ([#3107](https://github.com/exceedone/exment/pull/3107))
+    - Organizations: saving is refused when the parent organization is the organization itself or one under it (form, API, import). An organization already saved that way can still be saved as it is, and corrected at any time ([#3108](https://github.com/exceedone/exment/pull/3108))
+    - "Input Only Once" columns: saving a new record right after another record of the same table was saved could be refused with "cannot be changed" ([#3111](https://github.com/exceedone/exment/pull/3111))
 1. Other
     - CI: the update test always checks the next version ([#3031](https://github.com/exceedone/exment/pull/3031))
 
