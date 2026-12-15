@@ -61,7 +61,7 @@
 - **[国別のアクセス制限](/ja/country_filter)**：毎日の確認の記録を画面に出します。「国に関係なく許す IP」が使われていないと知らせます。国は名前で探して選べます。確認の時刻はサイトのタイムゾーンで出します（[#2576](https://github.com/exceedone/exment/pull/2576)、[#3048](https://github.com/exceedone/exment/pull/3048)、[#3055](https://github.com/exceedone/exment/pull/3055)）
 - **[ログの管理](/ja/log_management)**：最近 7 日の重要な操作を一覧で出します。改ざんの検知を使っているときは、操作ログを画面から削除できません（[#2577](https://github.com/exceedone/exment/pull/2577)）
 - **[セキュリティチェック](/ja/security_check)**：1 年変えていない秘密の値（APP_KEY など）と、入れかえる API キーを知らせます。アプリケーションキーを変えたあと、前のキーの中に既知のキーが残っているときも知らせます。画面はすぐに開き、項目を 1 つずつ確かめます（[#2578](https://github.com/exceedone/exment/pull/2578)、[#2615](https://github.com/exceedone/exment/pull/2615)、[#2627](https://github.com/exceedone/exment/pull/2627)、[#2629](https://github.com/exceedone/exment/pull/2629)、[#2989](https://github.com/exceedone/exment/pull/2989)）
-- **性能の提案**：ページの使われ方を数えて（ルート・テーブル・ビューと数だけ）、[チューニング](/ja/tuning)の画面の［性能の提案］に、サイトを速くするための提案を、効く順に出します。件数の多いテーブルには、テーブルのふつうの列（物理列）に変換したときの見こみ（速くなる操作・変換にかかる時間・テーブルの大きさ）を出します。見こみは夜の集計で作る目安で、サイトで計った値ではありません。テーブルの設定の画面にも、ヒントを出します。`php artisan exment:tuning --advice`（`--json` も）で、コマンドからも見られます（[#2632](https://github.com/exceedone/exment/pull/2632)、[#2633](https://github.com/exceedone/exment/pull/2633)、[#3100](https://github.com/exceedone/exment/pull/3100)、[#3105](https://github.com/exceedone/exment/pull/3105)）
+- **性能の提案**：ページの使われ方を数えて（ルート・テーブル・ビューと数だけ）、[チューニング](/ja/tuning)の画面の［性能の提案］に、サイトを速くするための提案を、効く順に出します。件数の多いテーブルには、テーブルのふつうの列（物理列）に変換したときの見こみ（速くなる操作・変換にかかる時間・テーブルの大きさ）を出します。見こみは夜の集計で作る目安で、サイトで計った値ではありません。テーブルの設定の画面にも、ヒントを出します。`php artisan exment:tuning --advice`（`--json` も）で、コマンドからも見られます。見こみが出ないテーブルには、検索のインデックスがある列の並べ替え・絞り込みは（もう速いので）数えないことも書きます。「件数の多いテーブル」とする行数（初期値 10,000）は、`.env` の `EXMENT_TUNING_LARGE_ROWS` で変えられます（試すサイト向け。100 より小さくはなりません）（[#2632](https://github.com/exceedone/exment/pull/2632)、[#2633](https://github.com/exceedone/exment/pull/2633)、[#3100](https://github.com/exceedone/exment/pull/3100)、[#3105](https://github.com/exceedone/exment/pull/3105)、[#3123](https://github.com/exceedone/exment/pull/3123)）
 - **ストレージの使用量**：データベース・添付ファイル・バックアップ・ログ・一時ファイルの内訳を出し、残った古い一時ファイルを消せます。機能の管理の「マニュアル」のリンクから、説明のページを開けます（[#2735](https://github.com/exceedone/exment/pull/2735)、[#2778](https://github.com/exceedone/exment/pull/2778)）
 - **[左のメニュー](/ja/menu)**：お気に入りの下に「最近使ったもの」を出します。テーブルのアイコンの代わりに絵文字を出せます（[#2579](https://github.com/exceedone/exment/pull/2579)、[#2584](https://github.com/exceedone/exment/pull/2584)）
 - **テーマの設定**：テーマの会社名・フッターのリンクなどを、外観の画面で入れられます（[サイトのデザイン](/ja/site_theme)）（[#2571](https://github.com/exceedone/exment/pull/2571)）
@@ -100,6 +100,7 @@
 - 新しい版のお知らせ：Packagist の Composer 2 用のデータを先に読みます。新しい版が出たあと、お知らせが早く出ます（今までは半日ほど遅れることがありました）（[#3091](https://github.com/exceedone/exment/pull/3091)）
 - 役割グループ：使わない機能の権限（AI エージェントの管理など）は、役割グループの画面に出しません。保存してある値は残り、機能を使うに戻すと元のとおりに出ます（[#2898](https://github.com/exceedone/exment/pull/2898)）
 - 組織：親の組織に、その組織自身か、その下の組織を選ぶと、保存を止めます（フォーム・API・インポート）。前からそうなっている組織は、そのまま保存でき、直せます（[#3109](https://github.com/exceedone/exment/pull/3109)）
+- 操作ログ：通知の設定の Webhook URL も、ほかの設定の値と同じように「***」にして残します（残す記録だけが変わり、設定の保存は同じです）（[#3118](https://github.com/exceedone/exment/pull/3118)）
 
 ### 不具合の修正
 - API の鍵（`storage/oauth-*.key`）がないとき、すべての artisan のコマンドが止まっていました。鍵は、使うときに読みます（[#2645](https://github.com/exceedone/exment/pull/2645)）
@@ -135,6 +136,10 @@
 - `php artisan exment:restore`：バックアップが 1 つもないときに、エラーで止まっていました。バックアップがないことを知らせて終わります（[#3096](https://github.com/exceedone/exment/pull/3096)）
 - 「1度のみ入力」の列：同じ処理の中で、保存したデータのあとに新しいデータを確かめると、前のデータの値とくらべて断ることがありました。新しいデータには、列の決まり（文字数・文字の種類など）も効いていませんでした（[#3110](https://github.com/exceedone/exment/pull/3110)）
 - 帳票のレイアウト：発行元を登録していないとき、プレビューが文字 1 行だけのタブになっていました。プレビュー・発行のボタンの代わりに、案内（システム管理者には発行元の設定へのリンク）を出します。見積書・注文請書・納品書でも、発行元を右に寄せます（作ってあるレイアウトも同じです）。登録番号は、発行元に番号があれば、見積書・注文請書にも出します（新しく作るレイアウトから）（[#3103](https://github.com/exceedone/exment/pull/3103)）
+- 帳票のレイアウト：プレビュー・発行を断ったときのメッセージ（発行元がない、明細が多すぎる、など）を、帳票の言語でなく、見ている人の言語で出します。名前が空の発行元は、発行元がないものとして扱います（[#3119](https://github.com/exceedone/exment/pull/3119)）
+- キャッシュ：キャッシュのフォルダーが消された直後（`cache:clear`、設定の保存など）にキャッシュを書くと、まれにそのリクエストがエラーになっていました。もう 1 回書き、それでも書けないときはキャッシュに書かずに続けます（データは変わりません）（[#3122](https://github.com/exceedone/exment/pull/3122)）
+- カスタムテーブルの設定：「IDをラベルに使用する」のヘルプの「こちら」のリンクが、マニュアルの説明の所を開くようにしました（[#3124](https://github.com/exceedone/exment/pull/3124)）
+- エディターの列があるフォームを空のまま開くと（お知らせの新規作成など）、ログに注意（deprecated）が出ていました（[#3124](https://github.com/exceedone/exment/pull/3124)）
 - 7.3.5 と同じ脆弱性の修正を入れました（[パッチ・脆弱性リスト](/ja/patch_weakness)）（[#2684](https://github.com/exceedone/exment/pull/2684)）
 - 英語の画面で、左のメニューの長い名前（「Settings: Users & Permissions」など）が、右の矢印の下に重なっていました。長い名前は 2 行に折り返します（[#2782](https://github.com/exceedone/exment/pull/2782)）
 - プラグインのアップロード：Windows の PowerShell で作った zip（フォルダーの区切りが `\`）を入れられるようにしました。zip が壊れているとき・`config.json` がないとき・PHP のファイルが壊れているときは、そのとおりに知らせます（[#2733](https://github.com/exceedone/exment/pull/2733)、[#2741](https://github.com/exceedone/exment/pull/2741)、[#2760](https://github.com/exceedone/exment/pull/2760)、[#2762](https://github.com/exceedone/exment/pull/2762)）
@@ -166,8 +171,8 @@
 - **BYO AI：AI の接続先**：Anthropic（Claude）のほかに、**OpenAI 互換**（ChatGPT と、同じ形の API。Ollama・vLLM・LM Studio などのローカル LLM、Azure も）と **Gemini（Google）** を使えます。AI-OCR・チャットボット・AI エージェントのどれも同じです。モデルごとに「画像を読む」「PDF を読む」「ツール」を決めます。接続先は「BYO AI：守り」の画面で決めます（キーは暗号化して保存。決まり方は 画面 ＞ `.env` ＞ 既定）。プロバイダーが送ったデータを学習に使うかどうかの説明を、確かめた日といっしょに出します。接続先の URL は https だけです（社内のアドレスは http も可）。SaaS など社内のアドレスにつながせたくないサーバーは `EXMENT_AI_ALLOW_PRIVATE_BASE_URL=false` にします。どの接続先でも、リダイレクトには従いません。使っている URL が断られているときは、画面に理由を出します。キーは、エラーの記録にも残しません（[#3057](https://github.com/exceedone/exment/pull/3057)、[#3086](https://github.com/exceedone/exment/pull/3086)、[#3087](https://github.com/exceedone/exment/pull/3087)、[#3115](https://github.com/exceedone/exment/pull/3115)、[#3116](https://github.com/exceedone/exment/pull/3116)）
 - <span class="red bold">**BYO AI：利用の上限（料金・回数・トークン）**</span>：「BYO AI：守り」の画面で、サイト全体と 1 人ずつの月の上限（USD・回数・トークン）、1 回の依頼の上限を決められます。AI エージェント・AI-OCR・チャットボットの合計で数えます。新しいサイトは、決めないときは**月 30 USD** が上限です（0 は上限なし）。AI エージェントを使っていたサイトを上げたときは上限なしのままにし、画面の上の帯で知らせます。80％と 100％で、ベルとメールで知らせます。100％になると、新しい依頼を止めます。単価のないモデル（ローカル LLM など）も、回数とトークンの上限で止まります（[#3063](https://github.com/exceedone/exment/pull/3063)、[#3082](https://github.com/exceedone/exment/pull/3082)）
 - <span class="red bold">BYO AI：OpenAI 互換・Gemini を使うときは、モデルの単価を入れてください。</span>はじめから単価が入っているのは Anthropic（Claude）のモデルだけです。単価のないモデルは 0 USD として数えるので、料金の上限（既定の月 30 USD と「1 回の依頼の上限（USD）」）では止まりません。「BYO AI：守り」の画面の「単価のないモデルの料金」に単価を入れるか、回数かトークンの上限を決めてください。単価のないモデルを使う設定のときは、画面に注意が出ます（[#3114](https://github.com/exceedone/exment/pull/3114)）
-- **BYO AI：守り**（[#3064](https://github.com/exceedone/exment/pull/3064)、[#3085](https://github.com/exceedone/exment/pull/3085)）
-    - AI-OCR は、画像と PDF を伏せ字にせずにそのまま送ります。はじめて使うときに確かめ（同意）、人ごとに残します
+- **BYO AI：守り**（[#3064](https://github.com/exceedone/exment/pull/3064)、[#3085](https://github.com/exceedone/exment/pull/3085)、[#3121](https://github.com/exceedone/exment/pull/3121)）
+    - AI-OCR は、画像と PDF を伏せ字にせずにそのまま送ります。はじめて使うときに確かめ（同意）、人ごとに残します。同意は、ファイルが確かめ（種類・大きさなど）を通ったあとに残します。ファイルで断られたときは残さず、次にもう一度確かめます
     - 伏せ字（メールアドレス・電話番号・マイナンバー・カード番号・口座番号）は、はじめからオンで、AI-OCR（列の名前・選択肢）とチャットボット（質問・前の会話）にも効きます
     - だれが使えるかを、機能ごとに役割グループで決められます
     - 列の「AI に渡さない」とテーブルの「AI に見せない」は、AI-OCR にも効きます（見せないテーブルでは AI-OCR のボタンが出ません）
