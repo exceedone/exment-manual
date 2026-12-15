@@ -106,6 +106,7 @@ Who may use each feature is decided in [Feature management](/feature).
 - At **80%** of the nearest limit, the system administrators are told by the bell and a mail (once a month). At **100%** too, and new requests to AI are refused (requests already running finish).
 - A new site has a limit of 30 USD a month without setting anything. A site that used the AI agents on the server before keeps no limit after the update (the page suggests one).
 - A model without a price (a local LLM...) counts as 0 USD. Enter its price in "Prices of models without a price (USD per million tokens)" to count its cost from then on. The limits of requests and tokens apply without a price.
+- <span class="red bold">With OpenAI-compatible or Gemini, enter the prices of the models.</span> Only the Anthropic (Claude) models come with a price. An OpenAI-compatible or Gemini model counts as 0 USD until its price is entered, so the monthly limits in USD (the default 30 USD too) and "Limit of one request (USD)" do not stop it. Enter the prices in "Prices of models without a price" (0 for a free model), or set a limit of requests or tokens. While a model without a price is set to be used, the page [BYO AI: guard] shows a notice.
 - "Use of AI this month" on the page shows the requests, tokens and cost in total and by feature, person and model.
 - The cost is what Exment counts, not the bill. Check the bill on the page of the AI company. <span class="red bold">Set a spending limit on the side of the AI service too</span> (the budgets and limits of the Anthropic Console, OpenAI, Google Cloud, Azure).
 - There is also a daily limit of the data given to AI ("Daily limits" in [BYO AI: AI agents](/byo_ai)).
@@ -138,7 +139,7 @@ Open [See the records of the AI calls] on [BYO AI: data given to AI] (URL `/ai_u
 2. On [BYO AI: guard], choose the AI and limit the models (only contracts whose data is not used for training). Gemini with a paid key only. Only base URLs you trust. On a SaaS, `EXMENT_AI_ALLOW_PRIVATE_BASE_URL=false`.
 3. Set "Not given to AI" on the columns of personal or confidential data, and "Hidden from AI" on the tables of HR and such.
 4. Keep the masking on, and add the forms of your company.
-5. Set "Limits of use (cost)" for your company (30 USD a month by default), and a spending limit on the side of the AI service too. For a local LLM, set a limit of requests or tokens.
+5. Set "Limits of use (cost)" for your company (30 USD a month by default), and a spending limit on the side of the AI service too. Enter the prices of the OpenAI-compatible and Gemini models. For a local LLM, set a limit of requests or tokens.
 6. Tell the people who use AI-OCR not to read documents showing what must not go to an AI.
 7. Check "Records of the AI calls" and "Data given to AI" from time to time.
 
