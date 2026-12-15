@@ -9,7 +9,7 @@
 - <span class="red bold">Phone numbers, mail addresses and the like in the MCP answers become "＊＊＊".</span> Masking is on by default, also on a site that was updated. Turn off the patterns the AI should read on the page "BYO AI: masking".
 - To use an AI worker "On the server", install the package with `composer require anthropic-ai/sdk` and make `retry_after` of the queue longer than an AI work ("On the server" in [BYO AI: AI agents](/byo_ai)).
 
-## v7.3.13 (2026/12/XX)
+## v7.3.13 (2026/12/16)
 <span class="red bold">How to update</span>: take a backup, run your usual `composer update` (sites installed from the zip: replace the files with the new zip), then run `php artisan exment:update`. If the version does not go up, see [Updating Exment](/update_vs_upgrade).
 
 - No database migration.
@@ -437,7 +437,7 @@ This version replaces 7.3.11, which was withdrawn. If you installed 7.3.11, just
     - Security hardening
     - Names and other values in the messages of plugins and errors are shown as text ([#2332](https://github.com/exceedone/exment/pull/2332), [#2337](https://github.com/exceedone/exment/pull/2337))
 
-## v7.2.17 (2026/12/XX)
+## v7.2.17 (2026/12/16)
 <span class="red bold">How to update</span>: take a backup, run your usual `composer update` (sites installed from the zip: replace the files with the 7.2.17 zip), then run `php artisan exment:update`. The site stays on 7.2; it does not move to 7.3. If the version does not go up, see [Updating Exment](/update_vs_upgrade).
 
 - A maintenance version of 7.2. No database migration.
