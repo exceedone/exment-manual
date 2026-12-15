@@ -19,6 +19,9 @@
 1. 不具合の修正
     - カスタムテーブル：「IDをラベルに使用する」のヘルプのリンクが、マニュアルにないページを指していました。[カスタムテーブル設定](/ja/table)の説明を開きます（[#3125](https://github.com/exceedone/exment/pull/3125)）
     - エディターの列があり、値が空のフォーム（新しいお知らせなど）を開くと、ログに注意（deprecation）が出ていました（[#3125](https://github.com/exceedone/exment/pull/3125)）
+    - 通知：同じ秒に作られた通知を、新しいものから順に並べます（ベルの一覧と、ダッシュボードの「通知」のボックス）。今までは、同じ秒の通知の順が決まっておらず、出る通知が開くたびに変わることがありました（[#3137](https://github.com/exceedone/exment/pull/3137)）
+    - イベントのあるプラグインの設定を保存すると、ログに注意（deprecation）が出ていました（PHP 8.1 以上）。ワークフローのステータスの名前も、同じように直しました（[#3141](https://github.com/exceedone/exment/pull/3141)）
+    - プラグイン（エクスポート）：プラグインが作ったファイルを、ファイルの種類（Content-Type）を付けて送ります。今までは種類が付かず、zip も `text/html` として届いていました。zip は `application/zip` になります（[#3143](https://github.com/exceedone/exment/pull/3143)）
 
 ## v7.3.13 (2026/12/16)
 <span class="red bold">アップデートの手順</span>：バックアップを取り、いつもの `composer update`（zip で入れたサイトは新しい zip で差しかえ）のあと、`php artisan exment:update` を実行します。版が上がらないときは、[Exment の更新](/ja/update_vs_upgrade)をご覧ください。

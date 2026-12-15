@@ -19,6 +19,9 @@
 1. Fixes
     - Custom table: the link in the help of "Use ID as Label" pointed to a place that is not in the manual. It opens the explanation on the [Custom table settings](/table) page ([#3125](https://github.com/exceedone/exment/pull/3125))
     - Opening a form with an editor column and no value (a new notice, for example) wrote a deprecation notice to the log ([#3125](https://github.com/exceedone/exment/pull/3125))
+    - Notifications: notifications made in the same second are listed newest first (the bell list and the "notifications" box of the dashboard). Their order was not decided before, so the notifications shown could differ from one read to the next ([#3137](https://github.com/exceedone/exment/pull/3137))
+    - Saving the settings of a plugin that has events wrote a deprecation notice to the log (PHP 8.1 and later). The status names of a workflow are handled the same way ([#3141](https://github.com/exceedone/exment/pull/3141))
+    - Plugins (export): the file made by the plugin is sent with its content type. It was sent with no type before, so a zip arrived as `text/html`; a zip is now `application/zip` ([#3143](https://github.com/exceedone/exment/pull/3143))
 
 ## v7.3.13 (2026/12/16)
 <span class="red bold">How to update</span>: take a backup, run your usual `composer update` (sites installed from the zip: replace the files with the new zip), then run `php artisan exment:update`. If the version does not go up, see [Updating Exment](/update_vs_upgrade).
