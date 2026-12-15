@@ -23,6 +23,8 @@
   * [When Exment feels slow](/performance)
   * [Security check](/security_check)
     * [Where the encryption keys are](/data_key_provider)
+    * [Protecting secrets](/secrets)
+    * [When a secret may have leaked](/secret_leak)
   * [Access by country](/country_filter)
   * [Scheduled jobs](/scheduled_jobs)
   * [Automations](/automation)
