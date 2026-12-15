@@ -148,6 +148,7 @@ As for the in-system alert, choose from Administrator, Have the Role User, Creat
 Note: users who have not linked a LINE account receive nothing.
 
 ## List screen display
+<a id="list-page-display"></a>
 Where you open the notification settings depends on the trigger (the place changed in v4.2.0).
 
 - The Passage of Time, Data Create/Update, Button  

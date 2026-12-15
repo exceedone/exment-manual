@@ -28,6 +28,7 @@
   * [Access by country](/country_filter)
   * [Scheduled jobs](/scheduled_jobs)
   * [Automations](/automation)
+  * [Theme settings (company name, footer links and more)](/site_theme_settings)
   * [Contract deadlines and totals](/contract_app)
   * [Sales outlook](/sales_app)
   * [Asset outlook](/asset_app)
