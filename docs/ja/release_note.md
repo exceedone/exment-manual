@@ -16,12 +16,14 @@
 1. 改善
     - 操作ログ：通知の設定の Webhook の URL（`webhook_url`）と、プラグインが使う LINE の設定 2 つ（`line_channel_secret`・`line_channel_access_token`）の値を、ほかの設定の値と同じく `***` で残します。ログに残す値だけが変わり、設定の保存は今までどおりです（[#3117](https://github.com/exceedone/exment/pull/3117)）
     - 帳票のレイアウト：帳票を表示・発行できないときの理由を、帳票の言語でなく、画面を見ている人の言語で出します。名前が空の発行元は、発行元がないものとして扱い、データの画面で「プレビュー」「発行」のかわりに案内を出します（[#3120](https://github.com/exceedone/exment/pull/3120)）
+    - フォーム：子テーブル（1:N）の行に、入力の候補を出す列がたくさんあるフォームで、保存のあとの画面の切りかえが速くなりました（行の多いデータで試したサイトでは、約 2.0 秒が約 0.65 秒になりました）。候補の出方は変わりません（[#3148](https://github.com/exceedone/exment/pull/3148)）
 1. 不具合の修正
     - カスタムテーブル：「IDをラベルに使用する」のヘルプのリンクが、マニュアルにないページを指していました。[カスタムテーブル設定](/ja/table)の説明を開きます（[#3125](https://github.com/exceedone/exment/pull/3125)）
     - エディターの列があり、値が空のフォーム（新しいお知らせなど）を開くと、ログに注意（deprecation）が出ていました（[#3125](https://github.com/exceedone/exment/pull/3125)）
     - 通知：同じ秒に作られた通知を、新しいものから順に並べます（ベルの一覧と、ダッシュボードの「通知」のボックス）。今までは、同じ秒の通知の順が決まっておらず、出る通知が開くたびに変わることがありました（[#3137](https://github.com/exceedone/exment/pull/3137)）
     - イベントのあるプラグインの設定を保存すると、ログに注意（deprecation）が出ていました（PHP 8.1 以上）。ワークフローのステータスの名前も、同じように直しました（[#3141](https://github.com/exceedone/exment/pull/3141)）
     - プラグイン（エクスポート）：プラグインが作ったファイルを、ファイルの種類（Content-Type）を付けて送ります。今までは種類が付かず、zip も `text/html` として届いていました。zip は `application/zip` になります（[#3143](https://github.com/exceedone/exment/pull/3143)）
+    - 「日時表示書式」を「ローカル（Y年m月d日 H時i分s秒）」などにしたサイトで、夜の[使っていないアカウント](/ja/account_inactivity)の確かめ（`php artisan exment:account-inactivity`）が、毎晩エラーで終わっていました。「ログの警告」（`log_alerts`）も、2 回めからエラーになっていました。あとから入れたプラグインの機能の初期値と、まだ決めていない機能のあるプラグインがあるときの「機能の管理」の画面も、この書式で正しく動くようにしました（[#3150](https://github.com/exceedone/exment/pull/3150)）
 
 ## v7.3.13 (2026/12/16)
 <span class="red bold">アップデートの手順</span>：バックアップを取り、いつもの `composer update`（zip で入れたサイトは新しい zip で差しかえ）のあと、`php artisan exment:update` を実行します。版が上がらないときは、[Exment の更新](/ja/update_vs_upgrade)をご覧ください。
