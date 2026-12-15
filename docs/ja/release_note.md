@@ -39,7 +39,7 @@
 ### 新しい機能（初めは使いません）
 - **業務の自動化**：データの作成・更新、ワークフロー、決まった時刻、データの画面のボタンをきっかけに、値の更新・データの作成・通知・Webhook を順に行います。試しに動かす・動いた記録つき。<span class="red bold">フローは、データを保存した人やボタンを押した人ではなく、フローを作った人（システム管理者）の権限で動きます。</span>データの画面のボタンは、そのデータを編集できる人に出ます（[#2549](https://github.com/exceedone/exment/pull/2549)、[#2551](https://github.com/exceedone/exment/pull/2551)、[#2552](https://github.com/exceedone/exment/pull/2552)、[#2553](https://github.com/exceedone/exment/pull/2553)、[#2555](https://github.com/exceedone/exment/pull/2555)、[#2822](https://github.com/exceedone/exment/pull/2822)、[#2845](https://github.com/exceedone/exment/pull/2845)）
 - **添付ファイルの中身の検索**：添付ファイルとファイル列の中身の文字も検索できます。Meilisearch がなくても、データベースで探せます（MySQL は全文検索の索引）。前から付いていたファイルも、少しずつ読みこめます（[#2550](https://github.com/exceedone/exment/pull/2550)、[#2564](https://github.com/exceedone/exment/pull/2564)、[#2807](https://github.com/exceedone/exment/pull/2807)）
-- **[Meilisearch](/ja/additional_meilisearch)**：設定の画面に、今の状態と直すところ・入れ方のコマンドが出ます。常駐のワーカーを置けないサーバーでは、cron だけで動かせます。サーバーが決めた Meilisearch のアドレスは、画面に出しません。Windows では NSSM がなくても入れられます（[#2561](https://github.com/exceedone/exment/pull/2561)、[#2562](https://github.com/exceedone/exment/pull/2562)、[#2592](https://github.com/exceedone/exment/pull/2592)、[#2610](https://github.com/exceedone/exment/pull/2610)、[#2612](https://github.com/exceedone/exment/pull/2612)）
+- **[Meilisearch](/ja/additional_meilisearch)**：設定の画面に、今の状態と直すところ・入れ方のコマンドが出ます。常駐のワーカーを置けないサーバーでは、cron だけで動かせます。サーバーが決めた Meilisearch のアドレスは、画面に出しません。Windows では NSSM がなくても入れられます。Meilisearch Cloud は、全文検索の設定の画面に URL とキーを貼るだけで使えます（インターネットの先のアドレスは https だけ。キーは画面に出しません。インデックスの名前は、サイトごとに別の名前になります）（[#2561](https://github.com/exceedone/exment/pull/2561)、[#2562](https://github.com/exceedone/exment/pull/2562)、[#2592](https://github.com/exceedone/exment/pull/2592)、[#2610](https://github.com/exceedone/exment/pull/2610)、[#2612](https://github.com/exceedone/exment/pull/2612)、[#3099](https://github.com/exceedone/exment/pull/3099)）
 - **[1 対 1 のリレーション](/ja/relation)**：1 対多のリレーションに「子は 1 件まで」の設定（[#2565](https://github.com/exceedone/exment/pull/2565)）
 - **パック**
     - [契約管理パック](/ja/pack_contract)：契約と改定・覚書、終了日の前の知らせ、申請 → 法務の確認 → 決裁（[#2567](https://github.com/exceedone/exment/pull/2567)）
@@ -61,7 +61,7 @@
 - **[国別のアクセス制限](/ja/country_filter)**：毎日の確認の記録を画面に出します。「国に関係なく許す IP」が使われていないと知らせます。国は名前で探して選べます。確認の時刻はサイトのタイムゾーンで出します（[#2576](https://github.com/exceedone/exment/pull/2576)、[#3048](https://github.com/exceedone/exment/pull/3048)、[#3055](https://github.com/exceedone/exment/pull/3055)）
 - **[ログの管理](/ja/log_management)**：最近 7 日の重要な操作を一覧で出します。改ざんの検知を使っているときは、操作ログを画面から削除できません（[#2577](https://github.com/exceedone/exment/pull/2577)）
 - **[セキュリティチェック](/ja/security_check)**：1 年変えていない秘密の値（APP_KEY など）と、入れかえる API キーを知らせます。アプリケーションキーを変えたあと、前のキーの中に既知のキーが残っているときも知らせます。画面はすぐに開き、項目を 1 つずつ確かめます（[#2578](https://github.com/exceedone/exment/pull/2578)、[#2615](https://github.com/exceedone/exment/pull/2615)、[#2627](https://github.com/exceedone/exment/pull/2627)、[#2629](https://github.com/exceedone/exment/pull/2629)、[#2989](https://github.com/exceedone/exment/pull/2989)）
-- **パフォーマンスの助言**：ページの使われ方を数えて（ルート・テーブル・ビューと数だけ）、[チューニング](/ja/tuning)の画面の助言を、効く順に出します（[#2632](https://github.com/exceedone/exment/pull/2632)、[#2633](https://github.com/exceedone/exment/pull/2633)）
+- **パフォーマンスの助言**：ページの使われ方を数えて（ルート・テーブル・ビューと数だけ）、[チューニング](/ja/tuning)の画面の助言を、効く順に出します。件数の多いテーブルには、テーブルのふつうの列（物理列）に変換したときの見こみ（速くなる操作・変換にかかる時間・テーブルの大きさ）を出します。見こみは夜の集計で作る目安で、サイトで計った値ではありません。テーブルの設定の画面にも、ヒントを出します。`php artisan exment:tuning --advice`（`--json` も）で、コマンドからも見られます（[#2632](https://github.com/exceedone/exment/pull/2632)、[#2633](https://github.com/exceedone/exment/pull/2633)、[#3100](https://github.com/exceedone/exment/pull/3100)、[#3105](https://github.com/exceedone/exment/pull/3105)）
 - **ストレージの使用量**：データベース・添付ファイル・バックアップ・ログ・一時ファイルの内訳を出し、残った古い一時ファイルを消せます。機能の管理の「マニュアル」のリンクから、説明のページを開けます（[#2735](https://github.com/exceedone/exment/pull/2735)、[#2778](https://github.com/exceedone/exment/pull/2778)）
 - **[左のメニュー](/ja/menu)**：お気に入りの下に「最近使ったもの」を出します。テーブルのアイコンの代わりに絵文字を出せます（[#2579](https://github.com/exceedone/exment/pull/2579)、[#2584](https://github.com/exceedone/exment/pull/2584)）
 - **テーマの設定**：テーマの会社名・フッターのリンクなどを、外観の画面で入れられます（[サイトのデザイン](/ja/site_theme)）（[#2571](https://github.com/exceedone/exment/pull/2571)）
@@ -83,7 +83,7 @@
     - `php artisan exment:check-template-views`：テンプレートの取りこみで置きかわったフォームとビューを探して直します（[#2706](https://github.com/exceedone/exment/pull/2706)、[#2708](https://github.com/exceedone/exment/pull/2708)、[#2710](https://github.com/exceedone/exment/pull/2710)）
     - `php artisan exment:login-unlock {ユーザー}`（`--all` で全員）：ログインの失敗の回数を消します。二要素認証の成功とパスワードの変更でも消えます（[#2788](https://github.com/exceedone/exment/pull/2788)）
 - **SAML**：ログアウトのときにログインの NameID と SessionIndex を送ります。シングルログアウトの HTTP-POST を受けます。古い SAML のライブラリを警告し、足りないときは入れるコマンドを出します（[シングルサインオン(SAML)](/ja/login_saml)）（[#2676](https://github.com/exceedone/exment/pull/2676)、[#2692](https://github.com/exceedone/exment/pull/2692)、[#2805](https://github.com/exceedone/exment/pull/2805)、[#2861](https://github.com/exceedone/exment/pull/2861)）
-- **アイコンと言葉**：メニューのアイコンを Lucide にそろえ、本体のメニューごとに別のアイコンにしました。プラグインの名前・プラグインのメニュー・パックのメニューのグループ・メニューの設定の木を、使う人の言語で出します（[#2941](https://github.com/exceedone/exment/pull/2941)、[#2952](https://github.com/exceedone/exment/pull/2952)、[#2957](https://github.com/exceedone/exment/pull/2957)、[#2958](https://github.com/exceedone/exment/pull/2958)、[#2961](https://github.com/exceedone/exment/pull/2961)、[#2984](https://github.com/exceedone/exment/pull/2984)）
+- **アイコンと言葉**：メニューのアイコンを Lucide にそろえ、本体のメニューごとに別のアイコンにしました。プラグインの名前・プラグインのメニュー・パックのメニューのグループ・メニューの設定の木を、使う人の言語で出します。ベトナム語で、グループウェアのメニューの名前を訳しました（[#2941](https://github.com/exceedone/exment/pull/2941)、[#2952](https://github.com/exceedone/exment/pull/2952)、[#2957](https://github.com/exceedone/exment/pull/2957)、[#2958](https://github.com/exceedone/exment/pull/2958)、[#2961](https://github.com/exceedone/exment/pull/2961)、[#2972](https://github.com/exceedone/exment/pull/2972)、[#2984](https://github.com/exceedone/exment/pull/2984)）
 - **一覧**：固定した列とグループ分けを、ビューごとにブラウザーに覚えます（ブラウザーを閉じても残ります）（[データ一覧の操作ツール](/ja/data_grid_tools)）（[#3029](https://github.com/exceedone/exment/pull/3029)）
 
 ### 改善
@@ -97,6 +97,9 @@
 - `schedule:run`：することのないジョブを始めません（[#2698](https://github.com/exceedone/exment/pull/2698)）
 - データの API などで、テーブルと列があるかの確かめ（スキーマの問い合わせ）を、リクエストのたびに行わないようにしました。ETag のための 2 回目の読みこみもなくしました（[#3076](https://github.com/exceedone/exment/pull/3076)、[#3083](https://github.com/exceedone/exment/pull/3083)、[#3084](https://github.com/exceedone/exment/pull/3084)）
 - 管理の画面：断られたときの画面、メニューの設定、テンプレート、ラベル、保存のボタン、言葉をそろえました。日本語の画面では「二要素認証」にそろえました（[#2827](https://github.com/exceedone/exment/pull/2827)、[#2917](https://github.com/exceedone/exment/pull/2917)、[#2939](https://github.com/exceedone/exment/pull/2939)、[#2954](https://github.com/exceedone/exment/pull/2954)）
+- 新しい版のお知らせ：Packagist の Composer 2 用のデータを先に読みます。新しい版が出たあと、お知らせが早く出ます（今までは半日ほど遅れることがありました）（[#3091](https://github.com/exceedone/exment/pull/3091)）
+- 役割グループ：使わない機能の権限（AI エージェントの管理など）は、役割グループの画面に出しません。保存してある値は残り、機能を使うに戻すと元のとおりに出ます（[#2898](https://github.com/exceedone/exment/pull/2898)）
+- 組織：親の組織に、その組織自身か、その下の組織を選ぶと、保存を止めます（フォーム・API・インポート）。前からそうなっている組織は、そのまま保存でき、直せます（[#3109](https://github.com/exceedone/exment/pull/3109)）
 
 ### 不具合の修正
 - API の鍵（`storage/oauth-*.key`）がないとき、すべての artisan のコマンドが止まっていました。鍵は、使うときに読みます（[#2645](https://github.com/exceedone/exment/pull/2645)）
@@ -105,6 +108,7 @@
 - 機能の管理で、「MCP のログ」を使うにできませんでした（[#2699](https://github.com/exceedone/exment/pull/2699)）
 - 機能の管理：先に使うにする機能（たとえば「BYO AI：AI エージェント」）がオフのときに、「AI-OCR のモデルを選ぶ」などのボタンが、開けない画面（404）へ進んでいました。ボタンの代わりに「先に［…］を使うにしてください。」と出します（[#3081](https://github.com/exceedone/exment/pull/3081)）
 - API：OAuth のクライアントごとの API の上限が、Laravel Passport 13 のトークンで効いていませんでした（[#3077](https://github.com/exceedone/exment/pull/3077)）
+- API：データの作成・更新で、`value`・`data` の中身が列のオブジェクトでないとき（文字の一覧など）に 500 になっていました。400（入力エラー）を返します（[#3079](https://github.com/exceedone/exment/pull/3079)）
 - 多対多（n:n）のリレーションの親のテーブルで、「今のページ」のエクスポートがエラーになっていました（[#2702](https://github.com/exceedone/exment/pull/2702)）
 - テンプレートのプラグインが必要とするテーブルがないとき、そのことを出します（[#2703](https://github.com/exceedone/exment/pull/2703)）
 - すべてのデータのビューとフォームで、列が 2 回出ることがありました（[#2701](https://github.com/exceedone/exment/pull/2701)）
@@ -127,6 +131,10 @@
 - プラグイン・テンプレートの操作：一時フォルダーを操作ごとに分け、終わったら自分のものだけを消します（[#2666](https://github.com/exceedone/exment/pull/2666)、[#2774](https://github.com/exceedone/exment/pull/2774)）
 - データの暗号化：`exment:data-key generate` が、使ったことのある鍵の ID をもう一度使わないようにしました（[#2878](https://github.com/exceedone/exment/pull/2878)）
 - MySQL・MariaDB：PDO の TLS のオプションを残します（[#3062](https://github.com/exceedone/exment/pull/3062)）
+- SQL Server：ID で並べたビューの一覧・ダッシュボードの一覧のボックス・カンバンが、エラーで開けませんでした（並べかえに ID が 2 回入っていました）（[#3096](https://github.com/exceedone/exment/pull/3096)）
+- `php artisan exment:restore`：バックアップが 1 つもないときに、エラーで止まっていました。バックアップがないことを知らせて終わります（[#3096](https://github.com/exceedone/exment/pull/3096)）
+- 「1度のみ入力」の列：同じ処理の中で、保存したデータのあとに新しいデータを確かめると、前のデータの値とくらべて断ることがありました。新しいデータには、列の決まり（文字数・文字の種類など）も効いていませんでした（[#3110](https://github.com/exceedone/exment/pull/3110)）
+- 帳票のレイアウト：発行元を登録していないとき、プレビューが文字 1 行だけのタブになっていました。プレビュー・発行のボタンの代わりに、案内（システム管理者には発行元の設定へのリンク）を出します。見積書・注文請書・納品書でも、発行元を右に寄せます（作ってあるレイアウトも同じです）。登録番号は、発行元に番号があれば、見積書・注文請書にも出します（新しく作るレイアウトから）（[#3103](https://github.com/exceedone/exment/pull/3103)）
 - 7.3.5 と同じ脆弱性の修正を入れました（[パッチ・脆弱性リスト](/ja/patch_weakness)）（[#2684](https://github.com/exceedone/exment/pull/2684)）
 - 英語の画面で、左のメニューの長い名前（「Settings: Users & Permissions」など）が、右の矢印の下に重なっていました。長い名前は 2 行に折り返します（[#2782](https://github.com/exceedone/exment/pull/2782)）
 - プラグインのアップロード：Windows の PowerShell で作った zip（フォルダーの区切りが `\`）を入れられるようにしました。zip が壊れているとき・`config.json` がないとき・PHP のファイルが壊れているときは、そのとおりに知らせます（[#2733](https://github.com/exceedone/exment/pull/2733)、[#2741](https://github.com/exceedone/exment/pull/2741)、[#2760](https://github.com/exceedone/exment/pull/2760)、[#2762](https://github.com/exceedone/exment/pull/2762)）
@@ -152,10 +160,10 @@
 - <span class="red bold">MCP の答えの電話番号・メールアドレスなどが「＊＊＊」になります。</span>伏せ字は初期値で「使う」です（更新したサイトも同じです）。AI に読ませたい形は、「BYO AI：伏せ字」の画面でオフにしてください。
 - 「サーバーで自動」の AI エージェントを使うときは、`composer require anthropic-ai/sdk` でパッケージを入れ、キューの `retry_after` を AI の作業の時間より長くしてください（[BYO AI：AI エージェント](/ja/byo_ai)の「サーバーで自動」）。
 - BYO AI の AI エージェント・伏せ字・AI に渡さない列は、8.1 で予定していたものを 8.0 に入れました（[#2885](https://github.com/exceedone/exment/pull/2885)）
-- **BYO AI：AI-OCR**：新しいデータの画面の［AI-OCR で読む］のボタンで、画像・PDF を読んで列に値を入れます（和暦・数字・時刻・選択肢）。送る前に列の名前と選択肢を伏せます。読んだ値は暗号化して、本人が 1 回受け取ったら消します。送った記録は「BYO AI：守り」の画面に出します。使うモデルは同じ画面の「AI-OCR に使うモデル」で選びます（初めは空＝使わない）。機能の管理の「BYO AI：AI-OCR」を使うにしたときだけ使えます（[#3053](https://github.com/exceedone/exment/pull/3053)）
+- **BYO AI：AI-OCR**：新しいデータの画面の［AI-OCR で読む］のボタンで、画像・PDF を読んで列に値を入れます（和暦・数字・時刻・選択肢）。送る前に列の名前と選択肢を伏せます。読んだ値は暗号化して、本人が 1 回受け取ったら消します。送った記録は「BYO AI：守り」の画面に出します。使うモデルは同じ画面の「AI-OCR に使うモデル」で選びます（初めは空＝使わない）。機能の管理の「BYO AI：AI-OCR」を使うにしたときだけ使えます。読みこみが失敗した・断られたときも、「読んでいます」の知らせを消します（[#3053](https://github.com/exceedone/exment/pull/3053)、[#3080](https://github.com/exceedone/exment/pull/3080)、[#3087](https://github.com/exceedone/exment/pull/3087)）
 - **BYO AI：チャットボット**：画面の上のボタンから、AI に質問できます。質問と直前の会話（10 往復まで）は伏せ字にして送ります。Exment のデータ（テーブル・データ・ファイル）は送りません。質問も答えも残しません。使うモデルは「BYO AI：守り」の画面で選びます（初めは空＝使わない）。機能の管理の「BYO AI：チャットボット」を使うにしたときだけ使えます（[#3054](https://github.com/exceedone/exment/pull/3054)）
 - BYO AI：`anthropic-ai/sdk` 1.20 で、Anthropic の AI に届いていませんでした（タイムアウトの渡し方）（[#3065](https://github.com/exceedone/exment/pull/3065)）
-- **BYO AI：AI の接続先**：Anthropic（Claude）のほかに、**OpenAI 互換**（ChatGPT と、同じ形の API。Ollama・vLLM・LM Studio などのローカル LLM、Azure も）と **Gemini（Google）** を使えます。AI-OCR・チャットボット・AI エージェントのどれも同じです。モデルごとに「画像を読む」「PDF を読む」「ツール」を決めます。接続先は「BYO AI：守り」の画面で決めます（キーは暗号化して保存。決まり方は 画面 ＞ `.env` ＞ 既定）。プロバイダーが送ったデータを学習に使うかどうかの説明を、確かめた日といっしょに出します。接続先の URL は https だけです（社内のアドレスは http も可）。SaaS など社内のアドレスにつながせたくないサーバーは `EXMENT_AI_ALLOW_PRIVATE_BASE_URL=false` にします（[#3057](https://github.com/exceedone/exment/pull/3057)）
+- **BYO AI：AI の接続先**：Anthropic（Claude）のほかに、**OpenAI 互換**（ChatGPT と、同じ形の API。Ollama・vLLM・LM Studio などのローカル LLM、Azure も）と **Gemini（Google）** を使えます。AI-OCR・チャットボット・AI エージェントのどれも同じです。モデルごとに「画像を読む」「PDF を読む」「ツール」を決めます。接続先は「BYO AI：守り」の画面で決めます（キーは暗号化して保存。決まり方は 画面 ＞ `.env` ＞ 既定）。プロバイダーが送ったデータを学習に使うかどうかの説明を、確かめた日といっしょに出します。接続先の URL は https だけです（社内のアドレスは http も可）。SaaS など社内のアドレスにつながせたくないサーバーは `EXMENT_AI_ALLOW_PRIVATE_BASE_URL=false` にします。どの接続先でも、リダイレクトには従いません。使っている URL が断られているときは、画面に理由を出します（[#3057](https://github.com/exceedone/exment/pull/3057)、[#3086](https://github.com/exceedone/exment/pull/3086)、[#3087](https://github.com/exceedone/exment/pull/3087)）
 - <span class="red bold">**BYO AI：利用の上限（料金・回数・トークン）**</span>：「BYO AI：守り」の画面で、サイト全体と 1 人ずつの月の上限（USD・回数・トークン）、1 回の依頼の上限を決められます。AI エージェント・AI-OCR・チャットボットの合計で数えます。新しいサイトは、決めないときは**月 30 USD** が上限です（0 は上限なし）。AI エージェントを使っていたサイトを上げたときは上限なしのままにし、画面の上の帯で知らせます。80％と 100％で、ベルとメールで知らせます。100％になると、新しい依頼を止めます。単価のないモデル（ローカル LLM など）も、回数とトークンの上限で止まります（[#3063](https://github.com/exceedone/exment/pull/3063)、[#3082](https://github.com/exceedone/exment/pull/3082)）
 - **BYO AI：守り**（[#3064](https://github.com/exceedone/exment/pull/3064)、[#3085](https://github.com/exceedone/exment/pull/3085)）
     - AI-OCR は、画像と PDF を伏せ字にせずにそのまま送ります。はじめて使うときに確かめ（同意）、人ごとに残します
@@ -164,6 +172,7 @@
     - 列の「AI に渡さない」とテーブルの「AI に見せない」は、AI-OCR にも効きます（見せないテーブルでは AI-OCR のボタンが出ません）
     - 「BYO AI：AI の呼び出しの記録」の画面：だれが・いつ・どの機能で・どのモデルで・どれだけ使ったか（送った中身は残しません）。CSV でダウンロードできます（「BYO AI：AI に渡したデータ」も同じ）
 <!-- 載せない：exments.com の AI への接続（exment #2959・#3042、下書き・保留）。#3052 は接続先の設定（EXMENT_AI_SERVICE_HOST、初期値 https://api.exments.com）だけで、どこにもつながないため載せない -->
+<!-- 載せない（画面や動きの変わらないもの）：版の名前・README（#2876、#2979）、CI とテスト（#2882、#2888、#2894、#2987、#2990、#3066）、PHPStan（#3089、#3090、#3093、#3094）。PhpSpreadsheet 5（#3097）は、別の下書き（exment-manual #368）がこのページに書く -->
 
 ## v7.3.12 (2026/12/14)
 > <span class="red bold">アップデート用のファイル（ExmentUpdateLinux.sh など）を自動で動かしている方へ</span>：2026 年 12 月 14 日より前にダウンロードしたファイルは、データベースの更新の手前で止まることがあります。新しいファイルに置きかえてください（[自動で更新している方へ](/ja/update_auto_force)）。
