@@ -132,6 +132,7 @@
   * [API rate limit raises](/api_rate_raise)
   * [API for members](/api_members)
   * [MCP server (use from AI)](/mcp)
+    * [Approval of the changes (MCP)](/change_approval)
   * [BYO AI: AI agents](/byo_ai)
   * [Plugin](/plugin)
     * [Official plugins and packs](/plugin_official)
