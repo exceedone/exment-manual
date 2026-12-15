@@ -104,6 +104,7 @@
 - 役割グループ：使わない機能の権限（AI エージェントの管理など）は、役割グループの画面に出しません。保存してある値は残り、機能を使うに戻すと元のとおりに出ます（[#2898](https://github.com/exceedone/exment/pull/2898)）
 - 組織：親の組織に、その組織自身か、その下の組織を選ぶと、保存を止めます（フォーム・API・インポート）。前からそうなっている組織は、そのまま保存でき、直せます（[#3109](https://github.com/exceedone/exment/pull/3109)）
 - 操作ログ：通知の設定の Webhook URL も、ほかの設定の値と同じように「***」にして残します（残す記録だけが変わり、設定の保存は同じです）（[#3118](https://github.com/exceedone/exment/pull/3118)）
+- フォーム：子テーブル（1:N）の行に、入力の候補を出す列がたくさんあるフォームで、保存のあとの画面の切りかえが速くなりました（行の多いデータで試したサイトでは、約 2.0 秒が約 0.65 秒になりました）。候補の出方は変わりません（[#3147](https://github.com/exceedone/exment/pull/3147)）
 
 ### 不具合の修正
 - API の鍵（`storage/oauth-*.key`）がないとき、すべての artisan のコマンドが止まっていました。鍵は、使うときに読みます（[#2645](https://github.com/exceedone/exment/pull/2645)）
@@ -147,6 +148,7 @@
 - ヘルプのリンク：マニュアルへのリンクの一部が、説明の見出しでなく、ページの先頭を開いていました。見出しを開くようにしました。画面の言語がドイツ語・スペイン語・韓国語・ベトナム語・中国語のときは、英語のマニュアルの見出しを開きます（[#3139](https://github.com/exceedone/exment/pull/3139)）
 - イベントのあるプラグインの設定を保存すると、ログに注意（deprecated）が出ていました（PHP 8.1 以上）。ワークフローのステータスの名前も、同じように直しました（[#3140](https://github.com/exceedone/exment/pull/3140)）
 - プラグイン（エクスポート）：プラグインが作ったファイルを、ファイルの種類（Content-Type）を付けて送ります。今までは種類が付かず、zip も `text/html` として届いていました。zip は `application/zip` になります（[#3142](https://github.com/exceedone/exment/pull/3142)）
+- 「日時表示書式」を「ローカル（Y年m月d日 H時i分s秒）」などにしたサイトで、夜の[使っていないアカウント](/ja/account_inactivity)の確かめ（`php artisan exment:account-inactivity`）が、毎晩エラーで終わっていました。「ログの警告」（`log_alerts`）も、2 回めからエラーになっていました。あとから入れたプラグインの機能の初期値と、まだ決めていない機能のあるプラグインがあるときの「機能の管理」の画面も、この書式で正しく動くようにしました（[#3149](https://github.com/exceedone/exment/pull/3149)）
 - 7.3.5 と同じ脆弱性の修正を入れました（[パッチ・脆弱性リスト](/ja/patch_weakness)）（[#2684](https://github.com/exceedone/exment/pull/2684)）
 - 英語の画面で、左のメニューの長い名前（「Settings: Users & Permissions」など）が、右の矢印の下に重なっていました。長い名前は 2 行に折り返します（[#2782](https://github.com/exceedone/exment/pull/2782)）
 - プラグインのアップロード：Windows の PowerShell で作った zip（フォルダーの区切りが `\`）を入れられるようにしました。zip が壊れているとき・`config.json` がないとき・PHP のファイルが壊れているときは、そのとおりに知らせます（[#2733](https://github.com/exceedone/exment/pull/2733)、[#2741](https://github.com/exceedone/exment/pull/2741)、[#2760](https://github.com/exceedone/exment/pull/2760)、[#2762](https://github.com/exceedone/exment/pull/2762)）
@@ -185,7 +187,7 @@
     - 列の「AI に渡さない」とテーブルの「AI に見せない」は、AI-OCR にも効きます（見せないテーブルでは AI-OCR のボタンが出ません）
     - 「BYO AI：AI の呼び出しの記録」の画面：だれが・いつ・どの機能で・どのモデルで・どれだけ使ったか（送った中身は残しません）。CSV でダウンロードできます（「BYO AI：AI に渡したデータ」も同じ）
 <!-- 載せない：exments.com の AI への接続（exment #2959・#3042、下書き・保留）。#3052 は接続先の設定（EXMENT_AI_SERVICE_HOST、初期値 https://api.exments.com）だけで、どこにもつながないため載せない。#3134 は、どこも読んでいないこの設定（`ai_service.host`）を外しただけで、動きは変わらない -->
-<!-- 載せない（画面や動きの変わらないもの）：版の名前・README（#2876、#2979）、CI とテスト（#2882、#2888、#2894、#2987、#2990、#3066）、PHPStan（#3089、#3090、#3093、#3094）。PhpSpreadsheet 5（#3097）は、別の下書き（exment-manual #368）がこのページに書く -->
+<!-- 載せない（画面や動きの変わらないもの）：版の名前・README（#2876、#2979）、CI とテスト（#2882、#2888、#2894、#2987、#2990、#3066、#3144）、PHPStan（#3089、#3090、#3093、#3094）。PhpSpreadsheet 5（#3097）は、別の下書き（exment-manual #368）がこのページに書く -->
 
 ## v7.3.13 (2026/12/16)
 <span class="red bold">アップデートの手順</span>：バックアップを取り、いつもの `composer update`（zip で入れたサイトは新しい zip で差しかえ）のあと、`php artisan exment:update` を実行します。版が上がらないときは、[Exment の更新](/ja/update_vs_upgrade)をご覧ください。

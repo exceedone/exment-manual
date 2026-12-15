@@ -104,6 +104,7 @@
 - Role groups: the permissions of a feature that is off (managing the AI agents, for example) are not shown on the role group page. The saved values are kept, and come back as they were when the feature is turned on again ([#2898](https://github.com/exceedone/exment/pull/2898)).
 - Organizations: a save is refused when the parent of an organization is set to the organization itself or to one under it (form, API, import). An organization already saved that way can still be saved, so it can be corrected ([#3109](https://github.com/exceedone/exment/pull/3109)).
 - Operation log: the Webhook URL of the notification settings is also kept as "***", like the other setting values (only the logged copy changes; saving the setting is the same) ([#3118](https://github.com/exceedone/exment/pull/3118)).
+- Forms: a form with a 1:N child table that has many autocomplete fields in its rows changes page faster after saving (on a test site, with a record of many rows, about 2.0 s became about 0.65 s). The suggestions work as before ([#3147](https://github.com/exceedone/exment/pull/3147)).
 
 ### Fixes
 - Without the keys of the API (`storage/oauth-*.key`), every artisan command stopped. The keys are read when they are used ([#2645](https://github.com/exceedone/exment/pull/2645)).
@@ -147,6 +148,7 @@
 - Help links: some links to the manual opened the top of the page, not the heading of the explanation. They now open the heading. When the screen language is German, Spanish, Korean, Vietnamese or Chinese, they open the heading of the English manual ([#3139](https://github.com/exceedone/exment/pull/3139)).
 - Saving the settings of a plugin that has events wrote a deprecation notice to the log (PHP 8.1 and later). The status names of a workflow are handled the same way ([#3140](https://github.com/exceedone/exment/pull/3140)).
 - Plugins (export): the file made by the plugin is sent with its content type. It was sent with no type before, so a zip arrived as `text/html`; a zip is now `application/zip` ([#3142](https://github.com/exceedone/exment/pull/3142)).
+- On a site whose "Date and time display format" is "Local（Y年m月d日 H時i分s秒）" or the like, the nightly check of [accounts not used](/account_inactivity) (`php artisan exment:account-inactivity`) ended with an error every night, and "Alerts of the logs" (`log_alerts`) failed from the second run on. The default of the features of a plugin installed later, and the Feature Management page with a plugin that has features not decided yet, also work with this format now ([#3149](https://github.com/exceedone/exment/pull/3149)).
 - The security fixes of 7.3.5 ([Patch / vulnerability list](/patch_weakness)) ([#2684](https://github.com/exceedone/exment/pull/2684)).
 - On the English screens, a long name in the left menu ("Settings: Users & Permissions" and others) ran under the arrow on the right. A long name now wraps to a second line ([#2782](https://github.com/exceedone/exment/pull/2782)).
 - Plugin upload: a zip made by Windows PowerShell (with `\` between folders) is installed. A broken zip, a zip without `config.json` and a broken PHP file are reported as such ([#2733](https://github.com/exceedone/exment/pull/2733), [#2741](https://github.com/exceedone/exment/pull/2741), [#2760](https://github.com/exceedone/exment/pull/2760), [#2762](https://github.com/exceedone/exment/pull/2762)).
@@ -185,7 +187,7 @@
     - "Not given to AI" of a column and "Hidden from AI" of a table work for AI-OCR too (no AI-OCR button on a hidden table)
     - The page "BYO AI: records of the AI calls": who, when, which feature, which model and how much (what was sent is not kept), with a CSV download ("BYO AI: data given to AI" too)
 <!-- Not listed: the connection to the AI of exments.com (exment #2959, #3042: draft, on hold). #3052 only adds the host setting (EXMENT_AI_SERVICE_HOST, default https://api.exments.com) and connects nowhere. #3134 only removes that setting (`ai_service.host`), which nothing read: no change in behaviour -->
-<!-- Not listed (nothing changes on screen or in behaviour): the version name and README (#2876, #2979), CI and tests (#2882, #2888, #2894, #2987, #2990, #3066), PHPStan (#3089, #3090, #3093, #3094). PhpSpreadsheet 5 (#3097) is written on this page by another draft (exment-manual #368) -->
+<!-- Not listed (nothing changes on screen or in behaviour): the version name and README (#2876, #2979), CI and tests (#2882, #2888, #2894, #2987, #2990, #3066, #3144), PHPStan (#3089, #3090, #3093, #3094). PhpSpreadsheet 5 (#3097) is written on this page by another draft (exment-manual #368) -->
 
 ## v7.3.13 (2026/12/16)
 <span class="red bold">How to update</span>: take a backup, run your usual `composer update` (sites installed from the zip: replace the files with the new zip), then run `php artisan exment:update`. If the version does not go up, see [Updating Exment](/update_vs_upgrade).
