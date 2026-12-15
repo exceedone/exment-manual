@@ -23,10 +23,21 @@
     - 左のメニュー：見えるメニューが 1 つだけのグループは、そのメニューとして出します（[#3059](https://github.com/exceedone/exment/pull/3059)）
     - 設定のキャッシュ：初期設定とチューニングの画面で設定のキャッシュ（`config:cache`）を使うときに、「あとで `.env` を手で変えたら `php artisan config:clear` を実行する」と説明を出します（Exment の画面から `.env` を書いたときは自動で消えます）（[#3073](https://github.com/exceedone/exment/pull/3073)）
     - `php artisan exment:update` が中で動かす `composer update` に `--optimize-autoloader` を付けます。クラスの一覧が作られ、API などが速くなります（[#3075](https://github.com/exceedone/exment/pull/3075)）
+    - 帳票のレイアウト：発行元が登録されていないときは、データの画面で「プレビュー」「発行」のかわりに案内を出します（システム管理者には発行元の設定へのリンクも出します）。プレビューを開けないときは、理由と、データに戻るリンクを出します。発行元は、どの帳票でも右寄せにします（作ってあるレイアウトも同じです）。見積書・注文請書のひな形にも、発行元の登録番号を出します（番号があるときだけ。作ってあるレイアウトは、発行元のブロックの `show` に `registration_number` を足します）（[#3104](https://github.com/exceedone/exment/pull/3104)）
+    - 新しい版のお知らせ：Packagist の新しい形の情報（Composer 2 のメタデータ）から版を読みます。読めないときは、今までの方法で読みます（[#3107](https://github.com/exceedone/exment/pull/3107)）
+    - ログ：PhpSpreadsheet 1.x が 1 回だけ出す「この系列は古い」という注意（deprecation）を、ログに出さないようにしました。Excel の入出力の動きは変わりません（[#3098](https://github.com/exceedone/exment/pull/3098)）
+1. 8.0 への準備（`php artisan exment:prepare-80`）
+    - `--write` を付けたとき、`phpoffice/phpspreadsheet` は `^5.13` を書きます（今までは `^2.4.10` を書き、次の `composer update -W` が通りませんでした）（[#3106](https://github.com/exceedone/exment/pull/3106)）
 1. 不具合の修正
     - MySQL・MariaDB：`config/database.php` に書いた PDO の TLS の設定（`SSL_CAPATH`・`SSL_CERT`・`SSL_KEY`・`SSL_CIPHER`・`SSL_VERIFY_SERVER_CERT`）が消えていました。`DB_CONNECTION=mariadb` の接続の TLS の設定も残します（[#3061](https://github.com/exceedone/exment/pull/3061)）。issue [#3058](https://github.com/exceedone/exment/issues/3058) で知らせていただき、直し方も示していただきました。ありがとうございます。
     - 日本語の確認のダイアログに `\r\n` が出ていました（[#3040](https://github.com/exceedone/exment/pull/3040)）
     - 子テーブルの行をコピーしたとき、コピーした値が消えることがありました。連動（関連の連動・選択肢の絞り込み）の値と選択肢も、コピーしたまま残します（[#3044](https://github.com/exceedone/exment/pull/3044)）
+    - SQL Server：ID で並べかえたビューで、一覧（データの一覧・ダッシュボード・カンバン）がエラーになっていました（[#3095](https://github.com/exceedone/exment/pull/3095)）
+    - `php artisan exment:restore`：バックアップが 1 つもないとき、エラーで止まっていました。メッセージを出して、終了コード 1 で終わります（[#3095](https://github.com/exceedone/exment/pull/3095)）
+    - エクスポート：n:n のリレーションがあるテーブルで「現在のページ」をエクスポートすると、リレーションのシートが空でした（[#3107](https://github.com/exceedone/exment/pull/3107)）
+    - プラグインのアップロード：Windows の PowerShell（`Compress-Archive`）で作った zip が、エラーの画面になっていました。PHP のファイルがこわれているとき、zip がこわれているとき、zip に config.json がないときは、それぞれのメッセージを出します（[#3107](https://github.com/exceedone/exment/pull/3107)）
+    - 組織：親組織に、その組織自身か、その下の組織を選んだときは、保存できないようにしました（画面・API・インポート）。前からそうなっている組織は、そのまま保存でき、いつでも直せます（[#3108](https://github.com/exceedone/exment/pull/3108)）
+    - 「1度のみ入力」の列：同じテーブルのほかのデータを保存したすぐあとに、新しいデータを保存すると、「変更できません」と出て保存できないことがありました（[#3111](https://github.com/exceedone/exment/pull/3111)）
 1. そのほか
     - CI：更新のテストが、いつも次の版を確かめるようにしました（[#3031](https://github.com/exceedone/exment/pull/3031)）
 
