@@ -9,6 +9,17 @@
 - <span class="red bold">MCP の答えの電話番号・メールアドレスなどが「＊＊＊」になります。</span>伏せ字は初期値で「使う」です（更新したサイトも同じです）。AI に読ませたい形は、「BYO AI：伏せ字」の画面でオフにしてください。
 - 「サーバーで自動」の AI 作業者を使うときは、`composer require anthropic-ai/sdk` でパッケージを入れ、キューの `retry_after` を AI の作業の時間より長くしてください（[BYO AI：AI エージェント](/ja/byo_ai)の「サーバーで自動」）。
 
+## v7.3.14 (2026/12/XX)
+<span class="red bold">アップデートの手順</span>：バックアップを取り、いつもの `composer update`（zip で入れたサイトは新しい zip で差しかえ）のあと、`php artisan exment:update` を実行します。版が上がらないときは、[Exment の更新](/ja/update_vs_upgrade)をご覧ください。
+
+- データベースの更新はありません。
+1. 改善
+    - 操作ログ：通知の設定の Webhook の URL（`webhook_url`）と、プラグインが使う LINE の設定 2 つ（`line_channel_secret`・`line_channel_access_token`）の値を、ほかの設定の値と同じく `***` で残します。ログに残す値だけが変わり、設定の保存は今までどおりです（[#3117](https://github.com/exceedone/exment/pull/3117)）
+    - 帳票のレイアウト：帳票を表示・発行できないときの理由を、帳票の言語でなく、画面を見ている人の言語で出します。名前が空の発行元は、発行元がないものとして扱い、データの画面で「プレビュー」「発行」のかわりに案内を出します（[#3120](https://github.com/exceedone/exment/pull/3120)）
+1. 不具合の修正
+    - カスタムテーブル：「IDをラベルに使用する」のヘルプのリンクが、マニュアルにないページを指していました。[カスタムテーブル設定](/ja/table)の説明を開きます（[#3125](https://github.com/exceedone/exment/pull/3125)）
+    - エディターの列があり、値が空のフォーム（新しいお知らせなど）を開くと、ログに注意（deprecation）が出ていました（[#3125](https://github.com/exceedone/exment/pull/3125)）
+
 ## v7.3.13 (2026/12/16)
 <span class="red bold">アップデートの手順</span>：バックアップを取り、いつもの `composer update`（zip で入れたサイトは新しい zip で差しかえ）のあと、`php artisan exment:update` を実行します。版が上がらないときは、[Exment の更新](/ja/update_vs_upgrade)をご覧ください。
 

@@ -9,6 +9,17 @@
 - <span class="red bold">Phone numbers, mail addresses and the like in the MCP answers become "＊＊＊".</span> Masking is on by default, also on a site that was updated. Turn off the patterns the AI should read on the page "BYO AI: masking".
 - To use an AI worker "On the server", install the package with `composer require anthropic-ai/sdk` and make `retry_after` of the queue longer than an AI work ("On the server" in [BYO AI: AI agents](/byo_ai)).
 
+## v7.3.14 (2026/12/XX)
+<span class="red bold">How to update</span>: take a backup, run your usual `composer update` (sites installed from the zip: replace the files with the new zip), then run `php artisan exment:update`. If the version does not go up, see [Updating Exment](/update_vs_upgrade).
+
+- No database migration.
+1. Improvements
+    - Operation log: the webhook URL of the notification settings (`webhook_url`) and two LINE settings used by plugins (`line_channel_secret`, `line_channel_access_token`) are written as `***`, like the other setting values. Only the logged copy changes; saving the setting is the same ([#3117](https://github.com/exceedone/exment/pull/3117))
+    - Document layouts: the reason a document cannot be shown or issued is given in the language of the person, not in the language of the document. An issuer whose name is empty counts as no issuer, and the data page shows the message in place of "Preview" and "Issue" ([#3120](https://github.com/exceedone/exment/pull/3120))
+1. Fixes
+    - Custom table: the link in the help of "Use ID as Label" pointed to a place that is not in the manual. It opens the explanation on the [Custom table settings](/table) page ([#3125](https://github.com/exceedone/exment/pull/3125))
+    - Opening a form with an editor column and no value (a new notice, for example) wrote a deprecation notice to the log ([#3125](https://github.com/exceedone/exment/pull/3125))
+
 ## v7.3.13 (2026/12/16)
 <span class="red bold">How to update</span>: take a backup, run your usual `composer update` (sites installed from the zip: replace the files with the new zip), then run `php artisan exment:update`. If the version does not go up, see [Updating Exment](/update_vs_upgrade).
 
