@@ -93,6 +93,17 @@ function convertHashLinks(text, rel) {
   })
 }
 
+// an anchor written in a page ('<a id="親テーブルのデータ..."></a>', '<a id="role_user"></a>') keeps an old
+// "?id=" link working after its heading got a new text. The old URL is sent to "#" + the slug of
+// that id (.vitepress/config.mts), which is not always the id as written (the slug decomposes
+// "デ" into "テ" + the sound mark, and turns "_" into "-"): a second anchor with the slug.
+function slugAnchors(text) {
+  return text.replace(/<a id="([^"]+)"><\/a>/g, (all, id) => {
+    const slug = slugify(id)
+    return slug && slug !== id ? `${all}<a id="${slug}"></a>` : all
+  })
+}
+
 // "{{" outside code (fenced and inline) as entities
 function escapeMustache(text) {
   const out = []
@@ -156,7 +167,7 @@ walk(docs, (path) => {
   }
   mkdirSync(dirname(to), { recursive: true })
   if (path.endsWith('.md')) {
-    writeFileSync(to, escapeMustache(convertHashLinks(convertLinks(bustZip(dropScripts(readFileSync(path, 'utf8')))), rel)))
+    writeFileSync(to, escapeMustache(slugAnchors(convertHashLinks(convertLinks(bustZip(dropScripts(readFileSync(path, 'utf8')))), rel))))
   } else {
     cpSync(path, to)
   }
