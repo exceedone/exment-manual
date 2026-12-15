@@ -16,6 +16,8 @@ EXMENT_SEARCH_KEEP_DEFAULT_VIEW=true
 
 ※Please do not put a space before or after "=".
 
+*When the config cache is made (the "config cache" of the setup screen or of the tuning page, or `php artisan config:cache`), run `php artisan config:clear` (or `php artisan config:cache`) after editing ".env". Until then, the change does not apply. When Exment writes ".env" from its screens, the cache is removed by itself. See [Tuning](/tuning).
+
 ## List of set values
 
 #### Application language

@@ -11,6 +11,7 @@ The system administrators and the role groups with **Audit** see it. Only the sy
 | Login records | database | 365 days |
 | Application log | storage/logs | the daily files 90 days (one laravel.log is never deleted) |
 | System performance log | database | until deleted, as before (the days kept can be set from v7.3.2) |
+| Browser log (only when it is used) | database | 30 days |
 
 The scheduled job "Logs: delete the old ones" (`php artisan exment:log-maintenance`, every day at 03:40) deletes the old logs. 0 days: kept until deleted.
 
@@ -25,6 +26,47 @@ The scheduled job "Logs: delete the old ones" (`php artisan exment:log-maintenan
 ## Login records
 
 Filter by dates, login name and result (success, failure, locked out, logout) and download as CSV. A failure has its reason (wrong password, unknown user, 2-step verification failed).
+
+## Browser log
+
+To answer the questions of the users, such as "the page looks wrong" or "nothing happens when I press the button", Exment keeps what happened in their browsers.
+
+- **Script error**: an error of a script of the page (the message, and the file and the line)
+- **Request failed**: a request from the page that failed (the status and the time it took). When something in front of the site, such as a firewall, answered in place of Exment, a note of it is kept too ([When a firewall or a proxy stops a save](/troubleshooting_firewall))
+- **Page opened** (only when chosen in the settings): the page opened, and the time it took to show
+
+No value typed, no text of the page, no body sent, no value of a URL, no cookie and no token is kept. Mail addresses and the like in the messages are hidden.
+
+### Start using it
+It is off at first.
+
+1. As a system administrator, open "Settings: System" > "[Feature Management](/feature)".
+2. Turn on "Browser log", choose the role groups whose users send it, and press [Save].
+
+Only the browsers of the users in the role groups chosen send it, together every few seconds. The other browsers send nothing. The rows of one user have a limit (300 rows in 10 minutes); the rows over it are not kept.
+
+### Open the page
+In the list of "Settings: System" > "Log Management", press "Open" on "Browser log" (the URL is `/log_management/browser`).
+
+- The system administrators and the people with "Audit" in a role group can see it.
+- The newest first, 100 rows a page. You can narrow it by date and time (from, to), user (code or name), kind, and path or message.
+- The columns are: date and time, user, kind, page / request, detail (status, time, message), and browser (the browser, the OS, the size of the screen, the language, the mark of the tab). The mark of the tab tells you what happened one after another in the same tab.
+
+### Settings
+A system administrator sets them in "Settings of the browser log" at the bottom of the same page.
+
+| Item | Description |
+|---|---|
+| Pages opened | On: the pages opened and their time are kept too (more rows). Off (default): the errors and the failed requests only |
+| Kept | The days kept. Empty: 30 days. 0: never deleted |
+
+- The old rows are deleted by the scheduled job "Logs: delete the old ones", as the other logs. When the archive is used, they are put in the archive before they are deleted.
+- When "Pages opened" is kept, the pages that took 3 seconds or more to show appear in "Slow pages" of Insights ([When Exment feels slow](/performance)).
+
+### Use it for a question
+1. Narrow it to the user who asked, and about the date and time.
+2. Look at "Script error" and "Request failed". The rows with the same mark of the tab show what was done before it happened.
+3. When the status of a failed request is 403, 419, 5xx or the like, also look at the application log (`storage/logs`) at the same time.
 
 ## Archive
 

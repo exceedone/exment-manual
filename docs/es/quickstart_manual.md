@@ -27,10 +27,10 @@ Cuando el servidor esté listo, configure la aplicación Exment.
 ### Instalación de Laravel (creación del proyecto)
 - Ejecute el siguiente comando en la línea de comandos.  
 ※ En este manual, la carpeta del proyecto creado se llama «directorio raíz».  
-※ Por ahora, Exment solo es compatible con la versión 12.X de Laravel. No lo instale con ninguna otra versión.  
+※ Por ahora, Exment solo es compatible con la versión 13.X de Laravel. No lo instale con ninguna otra versión.  
 
 ~~~
-composer create-project "laravel/laravel=12.*" (nombre del proyecto)
+composer create-project "laravel/laravel=13.*" (nombre del proyecto)
 cd (nombre del proyecto)
 composer config audit.ignore PKSA-2q83-1815-s24b
 ~~~
@@ -42,7 +42,7 @@ composer config audit.ignore PKSA-2q83-1815-s24b
 
 Abra ".env" y añada o cambie el contenido de abajo.
 
-- <span class="red bold">Cambie .env antes del paso siguiente, «Instalación de Exment».</span> En la configuración inicial de Laravel12, la base de datos es «sqlite». Si instala Exment antes del cambio, se muestra un error.
+- <span class="red bold">Cambie .env antes del paso siguiente, «Instalación de Exment».</span> En la configuración inicial de Laravel13, la base de datos es «sqlite». Si instala Exment antes del cambio, se muestra un error.
 - <span class="red bold">Compruebe en especial los siguientes valores.</span>
 
 | Elemento | Descripción |
@@ -51,7 +51,10 @@ Abra ".env" y añada o cambie el contenido de abajo.
 | APP_TIMEZONE, APP_LOCALE | Son el idioma y la zona horaria. Escriba los valores antes de la instalación |
 | SESSION_DRIVER, CACHE_STORE, QUEUE_CONNECTION | Son la configuración de la sesión, la caché y la cola. Cámbielos a los valores de abajo (el motivo está justo debajo) |
 
-- En Laravel12, el valor inicial de la sesión, la caché y la cola es «database». Si lo deja así, aparece un error al abrir la pantalla antes de la instalación. Además, las notificaciones, como el envío de correo, se quedan en la cola y no se ejecutan.
+- En Laravel13, el valor inicial de la sesión, la caché y la cola es «database». Si lo deja así, aparece un error al abrir la pantalla antes de la instalación. Además, las notificaciones, como el envío de correo, se quedan en la cola y no se ejecutan.
+- <span class="red bold">Cambie SESSION_DRIVER antes de abrir cualquier pantalla en el navegador (también la pantalla de instalación).</span> Con «database», la tabla de las sesiones todavía no existe, así que todas las pantallas muestran «error 500». Si ya abrió una pantalla, cambie `.env`, ejecute `php artisan config:clear` y vuelva a abrirla. El zip de la instalación sencilla ya trae estos valores, así que allí no hace falta cambiarlos.
+- <span class="red bold">Escriba también la configuración de la base de datos (DB_CONNECTION, DB_HOST, DB_PORT, DB_DATABASE, DB_USERNAME, DB_PASSWORD) antes de abrir la pantalla de instalación.</span> El `.env` de Laravel13 tiene `DB_CONNECTION=sqlite`, y las líneas como `DB_HOST` están comentadas con `#`. Cambie `DB_CONNECTION` a `mysql`, `mariadb` o `sqlsrv`, quite el `#` de las demás líneas y escriba sus valores. Con sqlite, todas las pantallas muestran «error 500».
+- **SQL Server con un certificado autofirmado**: escriba `DB_TRUST_SERVER_CERTIFICATE=true` en `.env` y quite el `//` de la línea `// 'trust_server_certificate' => env('DB_TRUST_SERVER_CERTIFICATE', 'false'),` de `sqlsrv` en `config/database.php`. En Laravel13 esta línea viene comentada; mientras lo esté, la conexión falla con «certificate verify failed». Consulte también [Instalación de SQL Server](/es/install_sqlserver).
 - Para que funcione igual que en v6.x o anterior (Laravel10), cámbielos a los valores de abajo. Si quiere usar la cola, consulte [Ejecución diferida de las notificaciones](/es/additional_queue).
 
 ~~~
@@ -77,7 +80,7 @@ DB_PASSWORD=secret #Contraseña de la base de datos para Exment
 APP_TIMEZONE=Asia/Tokyo
 APP_LOCALE=ja
 
-# Configuración de la sesión, la caché y la cola. Se cambia el valor inicial de Laravel12 (database)
+# Configuración de la sesión, la caché y la cola. Se cambia el valor inicial de Laravel13 (database)
 SESSION_DRIVER=file
 CACHE_STORE=file
 QUEUE_CONNECTION=sync
@@ -102,10 +105,10 @@ BCRYPT_ROUNDS=12
 
 ~~~
 composer config --no-plugins allow-plugins.kylekatarnls/update-helper true
-composer require exceedone/exment=^7.0 -W
+composer require exceedone/exment=^8.0 -W
 
-# Si quiere indicar la versión de Exment, ejecute esto en su lugar. Ejemplo: v7.0.0
-composer require exceedone/exment=7.0.0 -W
+# Si quiere indicar la versión de Exment, ejecute esto en su lugar. Ejemplo: v8.0.0
+composer require exceedone/exment=8.0.0 -W
 ~~~
 
 
@@ -117,6 +120,8 @@ php artisan vendor:publish --provider="Exceedone\Exment\ExmentServiceProvider"
 php artisan passport:keys
 php artisan exment:install
 ~~~
+
+- En lugar de `php artisan exment:install`, también puede instalar desde el navegador: abra `http://(URL del sitio)/admin/install`. Hasta que termine la instalación, la página principal del sitio (`/`) sigue mostrando la página «Welcome» de Laravel.
 
 ## Fin de la configuración
 Cuando termine la instalación, haga a continuación la [configuración inicial](/es/first_setting).  

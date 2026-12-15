@@ -27,10 +27,10 @@ Exment를 명령으로 하나씩 수동으로 설치하는 절차입니다.
 ### Laravel 설치(프로젝트 만들기)
 - 명령줄에서 다음 명령을 실행합니다.  
 ※만든 프로젝트의 폴더를 이 매뉴얼에서는 "루트 디렉터리"라고 부릅니다.  
-※Exment는 현재 Laravel의 버전 12.X만 지원합니다. 그 밖의 버전으로는 설치하지 않도록 부탁드립니다.  
+※Exment는 현재 Laravel의 버전 13.X만 지원합니다. 그 밖의 버전으로는 설치하지 않도록 부탁드립니다.  
 
 ~~~
-composer create-project "laravel/laravel=12.*" (프로젝트 이름)
+composer create-project "laravel/laravel=13.*" (프로젝트 이름)
 cd (프로젝트 이름)
 composer config audit.ignore PKSA-2q83-1815-s24b
 ~~~
@@ -42,7 +42,7 @@ composer config audit.ignore PKSA-2q83-1815-s24b
 
 ".env"를 열고 아래의 내용을 추가·변경합니다.
 
-- <span class="red bold">.env의 변경은 다음의 "Exment 설치" 앞에 하십시오.</span>Laravel12의 초기 설정에서는 데이터베이스가 "sqlite"로 되어 있습니다. 변경하기 전에 Exment를 설치하면 오류가 표시됩니다.
+- <span class="red bold">.env의 변경은 다음의 "Exment 설치" 앞에 하십시오.</span>Laravel13의 초기 설정에서는 데이터베이스가 "sqlite"로 되어 있습니다. 변경하기 전에 Exment를 설치하면 오류가 표시됩니다.
 - <span class="red bold">특히 아래의 값을 확인하십시오.</span>
 
 | 항목 | 설명 |
@@ -51,7 +51,10 @@ composer config audit.ignore PKSA-2q83-1815-s24b
 | APP_TIMEZONE, APP_LOCALE | 언어와 시간대입니다. 설치하기 전에 값을 넣으십시오 |
 | SESSION_DRIVER, CACHE_STORE, QUEUE_CONNECTION | 세션·캐시·큐의 설정입니다. 아래의 값으로 바꾸십시오(이유는 바로 아래를 보십시오) |
 
-- Laravel12에서는 세션·캐시·큐의 초기값이 "database"로 되어 있습니다. 이대로 두면 설치하기 전에 화면을 열었을 때 오류가 나옵니다. 또한 메일 전송 등의 알림이 큐에 쌓인 채 실행되지 않습니다.
+- Laravel13에서는 세션·캐시·큐의 초기값이 "database"로 되어 있습니다. 이대로 두면 설치하기 전에 화면을 열었을 때 오류가 나옵니다. 또한 메일 전송 등의 알림이 큐에 쌓인 채 실행되지 않습니다.
+- <span class="red bold">SESSION_DRIVER는 브라우저로 화면(설치 화면도)을 열기 전에 바꾸십시오.</span> "database" 그대로면 세션 테이블이 아직 없으므로 모든 화면이 "500 오류"가 됩니다. 이미 열었다면 `.env`를 바꾼 뒤 `php artisan config:clear`를 실행하고 다시 여십시오. 간단 설치의 zip은 처음부터 이 값으로 되어 있으므로 바꿀 필요가 없습니다.
+- <span class="red bold">데이터베이스 설정(DB_CONNECTION·DB_HOST·DB_PORT·DB_DATABASE·DB_USERNAME·DB_PASSWORD)도 설치 화면을 열기 전에 쓰십시오.</span> Laravel13의 `.env`는 `DB_CONNECTION=sqlite`이고, `DB_HOST` 등의 행은 `#`으로 주석 처리되어 있습니다. `DB_CONNECTION`을 `mysql`·`mariadb`·`sqlsrv` 중 하나로 바꾸고, 다른 행은 `#`을 지우고 값을 쓰십시오. sqlite 그대로면 모든 화면이 "500 오류"가 됩니다.
+- **자체 서명 인증서의 SQL Server**: `.env`에 `DB_TRUST_SERVER_CERTIFICATE=true`를 쓰고, `config/database.php`의 `sqlsrv`에 있는 `// 'trust_server_certificate' => env('DB_TRUST_SERVER_CERTIFICATE', 'false'),` 행의 `//`를 지우십시오. Laravel13에서는 이 행이 처음에 주석으로 되어 있고, 주석 그대로면 "certificate verify failed"로 연결되지 않습니다. [SQL Server 설치](/ko/install_sqlserver)도 참조하십시오.
 - v6.x 이전(Laravel10)과 같은 동작으로 하기 위해 아래의 값으로 바꾸십시오. 큐를 쓰는 경우는 [알림 처리의 지연 실행](/ko/additional_queue)을 참조하십시오.
 
 ~~~
@@ -77,7 +80,7 @@ DB_PASSWORD=secret #Exment용 데이터베이스의 비밀번호
 APP_TIMEZONE=Asia/Tokyo
 APP_LOCALE=ja
 
-# 세션·캐시·큐의 설정. Laravel12의 초기값(database)에서 변경합니다
+# 세션·캐시·큐의 설정. Laravel13의 초기값(database)에서 변경합니다
 SESSION_DRIVER=file
 CACHE_STORE=file
 QUEUE_CONNECTION=sync
@@ -102,10 +105,10 @@ BCRYPT_ROUNDS=12
 
 ~~~
 composer config --no-plugins allow-plugins.kylekatarnls/update-helper true
-composer require exceedone/exment=^7.0 -W
+composer require exceedone/exment=^8.0 -W
 
-# Exment의 버전을 지정하고 싶은 경우는 대신 아래를 실행. 예: v7.0.0
-composer require exceedone/exment=7.0.0 -W
+# Exment의 버전을 지정하고 싶은 경우는 대신 아래를 실행. 예: v8.0.0
+composer require exceedone/exment=8.0.0 -W
 ~~~
 
 
@@ -117,6 +120,8 @@ php artisan vendor:publish --provider="Exceedone\Exment\ExmentServiceProvider"
 php artisan passport:keys
 php artisan exment:install
 ~~~
+
+- `php artisan exment:install` 대신 브라우저로 설치할 수도 있습니다. `http://(사이트의 URL)/admin/install`을 여십시오. 설치가 끝날 때까지 사이트의 톱(`/`)은 Laravel의 "Welcome" 화면 그대로입니다.
 
 ## 설정 완료
 설치가 끝나면 이어서 [초기 설정](/ko/first_setting)을 하십시오.  
