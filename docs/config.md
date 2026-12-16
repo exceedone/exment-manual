@@ -974,6 +974,11 @@ Please check [Pending tasks](/workflow_task?id=notifying-the-other-members-of-th
 - Default value : false
 - Role : By setting to true, a BOM is added when CSV data is exported. (The characters are not garbled when the file is opened in Excel.)
 
+#### Number of rows read at a time by an export
+- Setting key : EXMENT_EXPORT_BATCH_SIZE
+- Default value : 1000
+- Role : The number of rows an export of all data reads and writes at a time. The CSV format is written to the file this many rows at a time, so the memory in use stays small for a table with many rows too. Usually there is no need to change it. 0 goes back to the previous way of reading (100 rows at a time).
+
 #### Maximum number of rows for import from the screen
 - Setting key : EXMENT_IMPORT_MAX_ROW_COUNT
 - Default value : 5000
