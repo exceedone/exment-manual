@@ -9,6 +9,24 @@
 - <span class="red bold">Phone numbers, mail addresses and the like in the MCP answers become "＊＊＊".</span> Masking is on by default, also on a site that was updated. Turn off the patterns the AI should read on the page "BYO AI: masking".
 - To use an AI worker "On the server", install the package with `composer require anthropic-ai/sdk` and make `retry_after` of the queue longer than an AI work ("On the server" in [BYO AI: AI agents](/byo_ai)).
 
+## v7.3.14 (2026/12/16)
+<span class="red bold">How to update</span>: take a backup, run your usual `composer update` (sites installed from the zip: replace the files with the new zip), then run `php artisan exment:update`. If the version does not go up, see [Updating Exment](/update_vs_upgrade).
+
+- No database migration.
+1. Behaviour changes
+    - Account inactivity check, on a site with a custom "Date and time display format" (for example "Y年m月d日 H時i分s秒"): the nightly [job](/account_inactivity) ended with an error there until now, so it starts working after the update. People who have not signed in for the set number of days get the notice first; nobody is stopped for inactivity without a notice. <span class="red bold">If "Leaving date column" is set and its action is "Stop (automatic)"</span>, the accounts of people whose leaving date has passed are stopped on the first night after the update, without a notice (a night stops 5 people or 5% of all at most; with more, nobody is stopped and the administrators are told). Before updating, look at the leaving dates and at the settings of the account inactivity check ([#3150](https://github.com/exceedone/exment/pull/3150))
+1. Improvements
+    - Operation log: the webhook URL of the notification settings (`webhook_url`) and two LINE settings used by plugins (`line_channel_secret`, `line_channel_access_token`) are written as `***`, like the other setting values. Only the logged copy changes; saving the setting is the same ([#3117](https://github.com/exceedone/exment/pull/3117))
+    - Document layouts: the reason a document cannot be shown or issued is given in the language of the person, not in the language of the document. An issuer whose name is empty counts as no issuer, and the data page shows the message in place of "Preview" and "Issue" ([#3120](https://github.com/exceedone/exment/pull/3120))
+    - Forms: a form with a 1:N child table that has many autocomplete fields in its rows changes page faster after saving (on a test site, with a record of many rows, about 2.0 s became about 0.65 s). The suggestions work as before ([#3148](https://github.com/exceedone/exment/pull/3148))
+1. Fixes
+    - Custom table: the link in the help of "Use ID as Label" pointed to a place that is not in the manual. It opens the explanation on the [Custom table settings](/table) page ([#3125](https://github.com/exceedone/exment/pull/3125))
+    - Opening a form with an editor column and no value (a new notice, for example) wrote a deprecation notice to the log ([#3125](https://github.com/exceedone/exment/pull/3125))
+    - Notifications: notifications made in the same second are listed newest first (the bell list and the "notifications" box of the dashboard). Their order was not decided before, so the notifications shown could differ from one read to the next ([#3137](https://github.com/exceedone/exment/pull/3137))
+    - Saving the settings of a plugin that has events wrote a deprecation notice to the log (PHP 8.1 and later). The status names of a workflow are handled the same way ([#3141](https://github.com/exceedone/exment/pull/3141))
+    - Plugins (export): the file made by the plugin is sent with its content type. It was sent with no type before, so a zip arrived as `text/html`; a zip is now `application/zip` ([#3143](https://github.com/exceedone/exment/pull/3143))
+    - On a site whose "Date and time display format" is "Local（Y年m月d日 H時i分s秒）" or the like, the nightly check of [accounts not used](/account_inactivity) (`php artisan exment:account-inactivity`) ended with an error every night, and "Alerts of the logs" (`log_alerts`) failed from the second run on. The default of the features of a plugin installed later, and the Feature Management page with a plugin that has features not decided yet, also work with this format now ([#3150](https://github.com/exceedone/exment/pull/3150))
+
 ## v7.3.13 (2026/12/16)
 <span class="red bold">How to update</span>: take a backup, run your usual `composer update` (sites installed from the zip: replace the files with the new zip), then run `php artisan exment:update`. If the version does not go up, see [Updating Exment](/update_vs_upgrade).
 
