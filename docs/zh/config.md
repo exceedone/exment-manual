@@ -709,6 +709,11 @@ EXMENT_FILTER_SEARCH_FULL=true
 - 默认值 : false
 - 作用 : 设为 true 后，导出 CSV 数据时添加 BOM。（用 Excel 打开也不会出现乱码。）
 
+#### 导出时一次读取的行数
+- 设置键 : EXMENT_EXPORT_BATCH_SIZE
+- 默认值 : 1000
+- 作用 : 导出全部数据时一次读取并写出的行数。CSV 格式每读取这么多行就写入文件，因此行数多的表也不容易增加内存用量。通常不需要更改。设为 0 时回到以前的读取方式（每次 100 行）。
+
 #### 从页面导入的最大行数
 - 设置键 : EXMENT_IMPORT_MAX_ROW_COUNT
 - 默认值 : 5000

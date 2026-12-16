@@ -709,6 +709,11 @@ Einzelheiten finden Sie unter [Offene Aufgaben](/de/workflow_task).
 - Standardwert : false
 - Aufgabe : Bei true wird beim Export von CSV-Daten ein BOM hinzugefügt. (Die Zeichen werden dann auch beim Öffnen in Excel richtig angezeigt.)
 
+#### Zahl der Zeilen, die ein Export auf einmal liest
+- Einstellungsschlüssel : EXMENT_EXPORT_BATCH_SIZE
+- Standardwert : 1000
+- Aufgabe : Die Zahl der Zeilen, die ein Export aller Daten auf einmal liest und schreibt. Das CSV-Format wird jeweils nach dieser Zahl von Zeilen in die Datei geschrieben, sodass der Speicherbedarf auch bei einer Tabelle mit vielen Zeilen klein bleibt. In der Regel muss der Wert nicht geändert werden. Bei 0 wird wieder wie früher gelesen (jeweils 100 Zeilen).
+
 #### Höchstzahl der Zeilen beim Import über den Bildschirm
 - Einstellungsschlüssel : EXMENT_IMPORT_MAX_ROW_COUNT
 - Standardwert : 5000

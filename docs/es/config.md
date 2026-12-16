@@ -709,6 +709,11 @@ Para más detalles, consulte [Tareas pendientes](/es/workflow_task).
 - Valor predeterminado : false
 - Función : Si se pone en true, se añade el BOM al exportar datos CSV. (Así los caracteres no se ven mal al abrirlo con Excel.)
 
+#### Número de filas que una exportación lee cada vez
+- Clave de configuración : EXMENT_EXPORT_BATCH_SIZE
+- Valor predeterminado : 1000
+- Función : El número de filas que una exportación de todos los datos lee y escribe cada vez. El formato CSV se escribe en el archivo cada este número de filas, de modo que la memoria usada sigue siendo pequeña también con una tabla de muchas filas. Normalmente no hace falta cambiarlo. Con 0 se vuelve a la forma anterior de leer (100 filas cada vez).
+
 #### Número máximo de filas de la importación desde la pantalla
 - Clave de configuración : EXMENT_IMPORT_MAX_ROW_COUNT
 - Valor predeterminado : 5000

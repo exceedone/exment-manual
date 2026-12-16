@@ -974,6 +974,11 @@ Chi tiết vui lòng xem [công việc chờ xử lý](/vi/workflow_task?id=thô
 - Giá trị mặc định : false
 - Vai trò : Khi đặt là true, BOM được thêm khi xuất dữ liệu CSV. (Mở bằng Excel cũng không bị lỗi hiển thị ký tự.)
 
+#### Số dòng đọc mỗi lần khi xuất
+- Khóa thiết lập : EXMENT_EXPORT_BATCH_SIZE
+- Giá trị mặc định : 1000
+- Vai trò : Số dòng mà việc xuất toàn bộ dữ liệu đọc và ghi mỗi lần. Định dạng CSV được ghi vào tệp theo từng số dòng này, nên bộ nhớ sử dụng vẫn nhỏ ngay cả với bảng có nhiều dòng. Thông thường không cần đổi. Đặt là 0 thì quay về cách đọc trước đây (mỗi lần 100 dòng).
+
 #### Số dòng tối đa khi nhập từ màn hình
 - Khóa thiết lập : EXMENT_IMPORT_MAX_ROW_COUNT
 - Giá trị mặc định : 5000
