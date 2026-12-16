@@ -104,6 +104,7 @@ Ejemplo: se ha guardado una configuración de relaciones n:n entre "Información
 - Tanto en formato CSV como en formato Excel, la fila 1 es el nombre de la columna (alfanumérico) y la fila 2 es el nombre visible de la columna (en japonés). En formato CSV el encabezado también tiene 2 filas. Téngalo en cuenta.  
 - El archivo exportado en formato CSV tiene codificación UTF-8, salto de línea LF y no lleva BOM.  
 - Cuando la configuración de relaciones hace que se exporten varios conjuntos de datos, en formato Excel se crean varias hojas y en formato CSV se reúnen varios archivos csv en un zip.  
+- Para una tabla con muchas filas, recomendamos exportar en formato CSV. El formato Excel (xlsx) se construye entero en memoria antes de escribirse, por lo que con una tabla muy grande puede agotarse la memoria.  
 
 
 ### Cambiar el valor exportado

@@ -135,6 +135,7 @@ Example: a relation setting is saved with "Organization information" and "User i
 - A file output in the CSV format has the character code UTF-8, the line break code LF, and no BOM. If Excel shows broken characters, write `EXMENT_EXPORT_APPEND_CSV_BOM=true` in the `.env` of the server to add a BOM.  
 - Choosing "Export with the date and times in your time zone (...)" in the export menu gives the date and times in your own time zone instead of the time zone of the site ([language and time zone of each user](/user_locale)).  
 - When several sets of data are output because of relation settings, the Excel format has several sheets, and the CSV format puts several csv files into a zip.  
+- For a table with many rows, export in the CSV format. The Excel format (xlsx) is built wholly in memory before it is written, so a very large table can run out of memory.  
 
 
 ### Changing output values when exporting
