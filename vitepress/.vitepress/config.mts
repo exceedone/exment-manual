@@ -54,6 +54,30 @@ export default defineConfig({
     ['script', {}, oldUrls.replace('BASE', JSON.stringify(base)).replace('SLUGIFY', () => slugifySource).replace(/MOVED/g, JSON.stringify(moved))],
     ['script', {}, movedPages.replace(/MOVED/g, JSON.stringify(moved))],
   ],
+  vite: {
+    resolve: {
+      // the language menu: a page that is not in a language opens the English one, not a 404
+      // (theme/langs.ts in place of the "composables/langs" of the default theme)
+      alias: [{ find: /^.*\/composables\/langs(\.js)?$/, replacement: fileURLToPath(new URL('./theme/langs.ts', import.meta.url)) }],
+    },
+    plugins: [
+      {
+        // the menus of the default theme use the link as the key of an entry; several languages
+        // can open the same English page now, so the key is the name of the language
+        name: 'manual-lang-menu-key',
+        enforce: 'pre',
+        transform(code: string, id: string) {
+          if (!/[\\/]theme-default[\\/]components[\\/](VPNavBarTranslations|VPNavScreenTranslations|VPNavBarExtra)\.vue$/.test(id)) {
+            return
+          }
+          if (!code.includes('v-for="locale in localeLinks" :key="locale.link"')) {
+            throw new Error('the language menu of VitePress changed: see manual-lang-menu-key in .vitepress/config.mts (' + id + ')')
+          }
+          return { code: code.replace('v-for="locale in localeLinks" :key="locale.link"', 'v-for="locale in localeLinks" :key="locale.text"'), map: null }
+        },
+      },
+    ],
+  },
   markdown: {
     // the tables and notes of the manual are wide: no line numbers
     lineNumbers: false,
