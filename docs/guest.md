@@ -248,6 +248,7 @@ Three mail templates are used. They are made the first time they are needed. You
 - A guest always has an end date. A guest without one cannot be made.
 - A guest signs in only with a password of Exment.
 - A guest's two-factor code is always sent by mail.
+- When "Require two-factor authentication for guests" is on, a guest without an email address cannot sign in and sees a message to contact the administrator. Enter an email address for such guests (v8.0.0 or later).
 - A guest cannot make API keys or app passwords.
 - When the server setting `EXMENT_GUEST_MAX` (in `.env`) has a number, "Guests at most" cannot be more than it.
 
