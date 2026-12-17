@@ -165,7 +165,7 @@ php artisan exment:log-clear --keep-days=180 --force
 - --drop(足した数値の列とインデックスを外します)
 - --allow-lock(書きこみを止めずにインデックスを作れないとサーバーが断ったとき、テーブルをロックして作ります。使う人のいない時間に指定します)
 
-<span class="red">※はじめに「--dry-run」で、対象の列とかかる時間を確かめてください。</span>  
+<span class="red">※はじめに「--all --dry-run」で、対象の列とかかる時間を確かめてください。</span>  
 ※インデックスは保存を止めずに作ります。使われていて混んでいるテーブルは飛ばすので、あとでもう一度実行してください。  
 ※v7.3.15 以降に検索インデックスを新しく付けた数値の列には、すぐに数値の列ができます。それより前から検索インデックスのある列は、このコマンドを実行したときだけです。  
 ※数値の列があると、REST API もその列を数として並べ、`gt`・`gte`・`lt`・`lte` を数としてくらべます。前の動きにもどすときは、`.env` に `EXMENT_SORT_NUMBER_CAST=true` を書くか、`--drop` を実行します。
@@ -178,6 +178,9 @@ php artisan exment:index-numeric --all --dry-run
 
 # すべてのテーブルで実行する場合
 php artisan exment:index-numeric --all
+
+# 1 つのテーブルだけで実行する場合
+php artisan exment:index-numeric <テーブル名>
 ```
 
 
