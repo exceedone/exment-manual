@@ -384,6 +384,8 @@ Windows Server 的管理、创建数据库、命令等一般的 IT 知识没有�
 | 文件夹 | public | 简易安装 |
 | 文件夹 | resources | 简易安装 |
 
+※`bootstrap/cache` 文件夹不存在或无法写入时，Laravel 会在 Exment 的页面之前停止，IIS 会显示内容为空的 500 错误。文件夹不存在时，请先创建，再添加权限。
+
 下面的例子是给 storage 文件夹添加权限的步骤。
 
    1. 右键单击 storage 文件夹，选择 \[属性\]

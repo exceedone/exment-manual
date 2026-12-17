@@ -31,6 +31,9 @@ For the "[easy installation](/quickstart)", which installs from the web screen, 
 - config
 - public
 
+### IIS shows a 500 error with an empty page
+Make `storage` and `bootstrap\cache` writable for the IIS user (IIS_IUSRS), and make sure the `bootstrap\cache` folder exists (without it, Laravel stops before the pages of Exment).
+
 ### composer require or update batch ends prematurely
 When installing on Linux, the following may be displayed when you run the composer require command or the update batch.  
 

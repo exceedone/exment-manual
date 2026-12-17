@@ -31,6 +31,9 @@ Exment의 프로젝트 폴더 가운데 다음 폴더에 이 사용자의 쓰기
 - config
 - public
 
+### IIS에서 500 오류가 나고 화면이 비어 있다
+IIS 실행 사용자(IIS_IUSRS)가 `storage`와 `bootstrap\cache`에 쓸 수 있게 하고, `bootstrap\cache` 폴더가 있는지도 확인하십시오(없으면 Exment 화면보다 먼저 Laravel이 멈춥니다).
+
 ### composer require나 업데이트 배치가 도중에 끝난다
 Linux에 설치할 때 composer require 명령이나 업데이트 배치를 실행하면, 다음과 같이 표시될 수 있습니다.  
 
