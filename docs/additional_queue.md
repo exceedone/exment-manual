@@ -109,6 +109,8 @@ On a rental server or the like, where a worker cannot keep running, let cron cle
 
 > "exment-storage" is the queue of the table storage conversion (typed columns, from v8.0). Without it, the conversion does not move on. Leave it as is when you do not use the conversion. If you renamed the queue with `EXMENT_STORAGE_QUEUE` in `.env`, use that name. With `default` first, notifications and other jobs wait less while a conversion takes a long time.
 
+> A conversion job can run for up to 600 seconds. On a slow server, set `retry_after` of the queue connection in `config/queue.php` to more than 600 seconds (the default of the database queue is 90); otherwise a long job is handed out again (harmless, but it uses up its tries).
+
 If you cannot do that either, keep `QUEUE_CONNECTION=sync` (the value set at installation).
 
 ## When notifications are sent

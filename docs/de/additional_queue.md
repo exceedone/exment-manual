@@ -65,6 +65,8 @@ Wenn der Worker nicht ständig laufen kann, zum Beispiel auf einem Mietserver, l
 
 > „exment-storage“ ist die Queue der Umstellung der Tabellenspeicherung (typisierte Spalten, ab v8.0). Ohne sie geht die Umstellung nicht weiter. Ohne die Umstellung können Sie es so lassen. Wenn Sie die Queue mit `EXMENT_STORAGE_QUEUE` in `.env` umbenannt haben, verwenden Sie diesen Namen. Steht `default` vorn, warten Benachrichtigungen und andere Jobs weniger, während eine Umstellung lange dauert.
 
+> Ein Umstellungsjob kann bis zu 600 Sekunden laufen. Setzen Sie auf einem langsamen Server `retry_after` der Queue-Verbindung in `config/queue.php` auf mehr als 600 Sekunden (Standard der database-Queue: 90); sonst wird ein langer Job erneut verteilt (harmlos, verbraucht aber seine Versuche).
+
 Wenn auch das nicht möglich ist, lassen Sie `QUEUE_CONNECTION=sync` (den Wert bei der Installation) stehen.
 
 ## Bei einer Aktualisierung des Systems

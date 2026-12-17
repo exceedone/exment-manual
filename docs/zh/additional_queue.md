@@ -65,6 +65,8 @@ php artisan queue:listen
 
 > “exment-storage”是表存储方式转换（类型列，从 v8.0 开始）的队列。不写的话，转换不会继续进行。不使用转换时保持原样即可。如果用 `.env` 的 `EXMENT_STORAGE_QUEUE` 改了队列名称，请使用该名称。把 `default` 写在前面，转换耗时较长时，通知等其他任务也不容易被耽误。
 
+> 一个转换作业最长运行 600 秒。在较慢的服务器上，请把 `config/queue.php` 中队列连接的 `retry_after` 设为大于 600 秒（database 队列的默认值为 90 秒）；否则长作业会被再次分发（无害，但会用掉重试次数）。
+
 这也做不到时，请保持 `QUEUE_CONNECTION=sync`（安装时的值）。
 
 ## 系统更新时

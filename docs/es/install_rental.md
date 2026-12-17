@@ -158,7 +158,7 @@ La [Programación de tareas](/es/additional_task_schedule) se configura en «Cro
 Para la cola ([Ejecución diferida de las notificaciones](/es/additional_queue)), en un servidor de alquiler no se puede tener un worker siempre en marcha. Deje `QUEUE_CONNECTION` de `.env` en `sync` (el valor de la instalación). Si lo cambia a `database`, haga que cron procese cada minuto los trabajos acumulados.
 
 ~~~
-* * * * * cd /home/(ID del servidor)/(nombre del dominio)/laravel/exment && nice -n 15 /usr/bin/php8.3 artisan queue:work --stop-when-empty --max-time=50 >> /dev/null 2>&1
+* * * * * cd /home/(ID del servidor)/(nombre del dominio)/laravel/exment && nice -n 15 /usr/bin/php8.3 artisan queue:work --queue=default,exment-storage --stop-when-empty --max-time=50 >> /dev/null 2>&1
 ~~~
 
 

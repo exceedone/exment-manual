@@ -158,7 +158,7 @@ Vì vậy, với các lệnh artisan và cron, hãy chạy **PHP cùng phiên b�
 Với hàng đợi ([thực thi trễ xử lý thông báo](/vi/additional_queue)), trên máy chủ thuê không thể đặt worker chạy thường trực. Hãy giữ `QUEUE_CONNECTION` trong `.env` là `sync` (giá trị lúc cài đặt). Nếu đặt là `database`, hãy dùng cron để mỗi phút xử lý các job đang tồn.
 
 ~~~
-* * * * * cd /home/(ID máy chủ)/(tên miền)/laravel/exment && nice -n 15 /usr/bin/php8.3 artisan queue:work --stop-when-empty --max-time=50 >> /dev/null 2>&1
+* * * * * cd /home/(ID máy chủ)/(tên miền)/laravel/exment && nice -n 15 /usr/bin/php8.3 artisan queue:work --queue=default,exment-storage --stop-when-empty --max-time=50 >> /dev/null 2>&1
 ~~~
 
 

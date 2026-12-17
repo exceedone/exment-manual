@@ -65,6 +65,8 @@ En un servidor de alquiler u otro lugar donde no se puede mantener el worker en 
 
 > «exment-storage» es la cola de la conversión del almacenamiento de tablas (columnas tipadas, desde la v8.0). Sin ella, la conversión no avanza. Si no usa la conversión, déjelo así. Si cambió el nombre de la cola con `EXMENT_STORAGE_QUEUE` en `.env`, use ese nombre. Con `default` delante, las notificaciones y otros trabajos esperan menos mientras una conversión tarda.
 
+> Un trabajo de conversión puede durar hasta 600 segundos. En un servidor lento, ponga `retry_after` de la conexión de cola en `config/queue.php` a más de 600 segundos (el valor por defecto de la cola database es 90); si no, un trabajo largo se reparte otra vez (sin daño, pero gasta sus intentos).
+
 Si tampoco se puede hacer eso, deje `QUEUE_CONNECTION=sync` (el valor de la instalación).
 
 ## Al actualizar el sistema
