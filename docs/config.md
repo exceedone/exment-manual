@@ -478,8 +478,8 @@ Please check [here](/mailsend_setting) for details.
 
 #### E-mail continuous notification ignore time (minutes)
 - Setting key : EXMENT_NOTIFY_SAVED_SKIP_MINUTES
-- Default value : 5
-- Role : In mail notifications for creating and updating data, when the same data is updated several times in a row, the second and later mails are skipped. This is the time (minutes) used to judge such notifications in a row.
+- Default value : 0 (no skipping; a notification is sent on every save)
+- Role : In mail notifications for creating and updating data, when the same data is updated several times in a row, the second and later mails are skipped. This is the time (minutes) used to judge such notifications in a row. To skip them, set it in `.env` (for example `EXMENT_NOTIFY_SAVED_SKIP_MINUTES=5`).
 
 #### Email attachment encryption
 - Setting key : EXMENT_ARCHIVE_MAIL_ATTACHMENT
