@@ -165,7 +165,7 @@ Adds a numeric column and its index to each number column (integer, decimal, cur
 - --drop(Removes the numeric columns and indexes that were added)
 - --allow-lock(When the server refuses to make the index while writes go on, makes it with the table locked. Use it at a quiet time)
 
-<span class="red">※Start with "--dry-run" to check the columns and the time to expect.</span>  
+<span class="red">※Start with "--all --dry-run" to check the columns and the time to expect.</span>  
 ※The index is made while writes go on. A busy table is skipped; run the command again later.  
 ※A number column whose search index is turned on in v7.3.15 or later gets the numeric column at once. Columns that had the search index before get it only from this command.  
 ※With the numeric column, the REST API also sorts the column as numbers and compares `gt`, `gte`, `lt` and `lte` as numbers. To bring the old behaviour back, write `EXMENT_SORT_NUMBER_CAST=true` in `.env`, or run with `--drop`.
@@ -178,6 +178,9 @@ php artisan exment:index-numeric --all --dry-run
 
 # To run it on every table
 php artisan exment:index-numeric --all
+
+# To run it on one table
+php artisan exment:index-numeric <table name>
 ```
 
 
