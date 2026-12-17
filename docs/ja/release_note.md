@@ -9,6 +9,31 @@
 - <span class="red bold">MCP の答えの電話番号・メールアドレスなどが「＊＊＊」になります。</span>伏せ字は初期値で「使う」です（更新したサイトも同じです）。AI に読ませたい形は、「BYO AI：伏せ字」の画面でオフにしてください。
 - 「サーバーで自動」の AI 作業者を使うときは、`composer require anthropic-ai/sdk` でパッケージを入れ、キューの `retry_after` を AI の作業の時間より長くしてください（[BYO AI：AI エージェント](/ja/byo_ai)の「サーバーで自動」）。
 
+## v7.3.16 (2026/12/17)
+<span class="red bold">セキュリティを高める修正を含みます。早めの更新をおすすめします。</span>
+
+<span class="red bold">アップデートの手順</span>：バックアップを取り、いつもの `composer update`（zip で入れたサイトは新しい zip で差しかえ）のあと、`php artisan exment:update` を実行します。版が上がらないときは、[Exment の更新](/ja/update_vs_upgrade)をご覧ください。
+
+- データベースの更新はありません（migration はありません）。
+1. 今までと動きが変わる点
+    - <span class="red bold">パスワードでの API のトークン（パスワードのグラント）：</span>2段階認証を求められる利用者（サイト全体の2段階認証がオンのときは全員、ゲストの決まりで求めているゲスト）は、パスワードのグラントでトークンを取れなくなりました。返事は `401` で、2段階認証が要るという文が付きます。そうした利用者には、API キーか認可コード（ブラウザーでのログイン）を使ってください。API キーと認可コードは今までどおりです（[API](/ja/api)）（[#3241](https://github.com/exceedone/exment/pull/3241)）
+    - <span class="red bold">SAML とメールアドレス：</span>IdP が `email_verified` を false で送ってきたときは、「ログインしたサービスで、メールアドレスが確認されていません」と出してログインを断ります。この属性が送られないときは変わりません（[#3239](https://github.com/exceedone/exment/pull/3239)）
+    - `php artisan exment:install`・`php artisan exment:update`（コマンド）：データベースがログインを断るとき（`DB_PASSWORD` がちがうなど）は、どちらも最初に止まり、何も変えずに終了コード 1 で終わります。理由を 1 行と、`.env` の `DB_*` を確かめるよう出します。まだないデータベースは、今までどおり `exment:install` が作ります。アップデートを動かすスクリプトでは、終了コードを見てください（[#3226](https://github.com/exceedone/exment/pull/3226)）
+    - エクスポート（CSV、XLSX のセル）と帳票（Excel）：指数のついた数のように書いた文字（`12e3`・`1e5` など）は、書いたとおりの文字のまま出します。数、数値の列、ほかの文字は今までどおりです（[#3232](https://github.com/exceedone/exment/pull/3232)）
+1. 不具合の修正
+    - ファイルの共有リンク：ファイルやフォルダーの共有リンクは、ファイルが承認待ちでなく、差しもどされていないときに、そのファイルを出します。ファイルが承認されると、リンクはまた開き、承認された版を出します（[#3235](https://github.com/exceedone/exment/pull/3235)）
+    - 公開フォーム：選ぶ欄のデータの検索は、フォームがその欄で選べるようにしているデータ（その欄に設定したビュー）で答えます（[#3243](https://github.com/exceedone/exment/pull/3243)）
+    - データのフォームの子テーブル（1:N）：読み取り専用で出している列は、どの行でもフォームの設定どおりにします。新しい行は列の初期値（コピーのときは、コピー元の行の値）、計算の列は行の値から計算、ファイル・画像の列は行のファイルのままです（[#3245](https://github.com/exceedone/exment/pull/3245)）。読み取り専用の YES/NO のスイッチはキーボードで変わらず、すでにある行の読み取り専用の列は、保存しても保存されていた値のままです（[#3217](https://github.com/exceedone/exment/pull/3217)）
+    - `php artisan exment:data-key generate`：新しい鍵には、保存されている暗号化した値が使っていない番号（`k1`・`k2` …）を付けます。飛ばした番号も出します（[#3229](https://github.com/exceedone/exment/pull/3229)）
+    - データの API：答えに、数値のインデックスの列のキー `column_<suuid>_n`（7.3.15 で入ったもの）を出さないようにしました。列の値は今までどおりです（[#3223](https://github.com/exceedone/exment/pull/3223)）
+    - ユーザー設定（`/auth/setting`）：「本人情報の閲覧・編集」で編集できるようにしたユーザーテーブルのカスタム列を保存します。ユーザーのほかの値はそのままです（[#3218](https://github.com/exceedone/exment/pull/3218)）
+    - データの一覧の検索ボックス：検索の対象の列（「検索インデックス」と「フリーワード検索対象」が YES の列）がないテーブルで言葉を検索したとき、ボックスのとなりに 1 行でそのことを出します。テーブルを変えられる人には、列の設定へのリンクも出します。ほかのテーブルを入力しながら検索する選ぶ欄でも、欄の下に同じ 1 行を出します。この確かめはページの中でテーブルごとに 1 回なので、子テーブルの行が多いフォームも今までどおりの速さで開きます（[#3247](https://github.com/exceedone/exment/pull/3247)・[#3256](https://github.com/exceedone/exment/pull/3256)）
+    - データの一覧：スマホや狭い画面でも、「新規」のボタンに「＋」と文字を出します（[#3246](https://github.com/exceedone/exment/pull/3246)）
+    - ヘルプのリンク（「？」とマニュアルへのリンク）：どの言語でも、マニュアルの正しい見出しを開きます。見出しの誤り 3 つも直しました（[#3231](https://github.com/exceedone/exment/pull/3231)）
+    - メニューの設定（`/admin/auth/menu`）：ツリー表示で、左のメニューと同じく、利用者の言語のメニューの名前を出します。保存されている名前とちがうときは、それを小さく添えます（[#3230](https://github.com/exceedone/exment/pull/3230)）
+    - ベトナム語：グループウェアのメニューのグループが、設定の画面でも「Phần mềm nhóm」と出ます。`php artisan exment:import`：ファイルの番号を 1 から付け、行の範囲はシートの最後の行までを出します（[#3215](https://github.com/exceedone/exment/pull/3215)）
+    - ファイルのキャッシュ：キャッシュのフォルダーが同時に空にされた（`cache:clear` や設定の保存）ときのキャッシュの書き込みは、もう 1 回やり直し、画面はそのまま続きます（[#3132](https://github.com/exceedone/exment/pull/3132)）
+
 ## v7.3.15 (2026/12/17)
 <span class="red bold">アップデートの手順</span>：バックアップを取り、いつもの `composer update`（zip で入れたサイトは新しい zip で差しかえ）のあと、`php artisan exment:update` を実行します。版が上がらないときは、[Exment の更新](/ja/update_vs_upgrade)をご覧ください。
 
