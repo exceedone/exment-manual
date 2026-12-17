@@ -83,7 +83,7 @@ http(s)://(URL của Exment)/api_setting
 
 
 - Sau khi lưu xong, Client ID và Client Secret cần cho xác thực được hiển thị, hãy sao chép.  
-※Client Secret hiển thị khi bấm biểu tượng con mắt.  
+※Từ v8.0, Client Secret chỉ hiển thị một lần: trên màn hình này ngay sau khi lưu (bấm biểu tượng con mắt để xem). Rời khỏi màn hình thì không thể hiển thị lại. Hãy ghi lại ngay lúc đó.  
 
 ![Màn hình xác thực API](../img/api/api_setting3.png)  
 
@@ -202,7 +202,7 @@ http(s)://(URL của Exment)/api_setting
 
 
 - Sau khi lưu xong, Client ID và Client Secret cần cho xác thực được hiển thị, hãy sao chép.  
-※Client Secret hiển thị khi bấm biểu tượng con mắt.  
+※Từ v8.0, Client Secret chỉ hiển thị một lần: trên màn hình này ngay sau khi lưu (bấm biểu tượng con mắt để xem). Rời khỏi màn hình thì không thể hiển thị lại. Hãy ghi lại ngay lúc đó.  
 
 ![Màn hình xác thực API](../img/api/api_setting5.png)  
 
@@ -323,7 +323,7 @@ http(s)://(URL của Exment)/api_setting
 
 
 - Sau khi lưu xong, Client ID, Client Secret và khóa API cần cho xác thực được hiển thị, hãy sao chép.  
-※Client Secret và khóa API hiển thị khi bấm biểu tượng con mắt.  
+※Khóa API hiển thị khi bấm biểu tượng con mắt. Từ v8.0, Client Secret chỉ hiển thị một lần: trên màn hình này ngay sau khi lưu (bấm biểu tượng con mắt để xem). Rời khỏi màn hình thì không thể hiển thị lại. Hãy ghi lại ngay lúc đó.  
 
 ![Màn hình xác thực API](../ja/img/api/api_setting6.png)  
 
@@ -360,7 +360,7 @@ Dùng access token này để thực thi API.
 
 ## Ghi lại Client Secret (từ v8.0)
 - `php artisan exment:update` của v8.0 lưu lại Client Secret dưới dạng hash. Các API client đang dùng vẫn hoạt động như cũ.
-- Màn hình chỉ hiển thị Client Secret một lần: khi tạo client, hoặc khi tạo lại Client Secret. Hãy ghi lại vào lúc đó. Nếu chưa ghi lại, hãy tạo lại Client Secret trên trang của client đó trong "Cài đặt ứng dụng API", rồi đặt giá trị mới vào các chương trình dùng API.
+- Màn hình chỉ hiển thị Client Secret một lần: trên màn hình ngay sau khi tạo và lưu client. Hãy ghi lại vào lúc đó. Khi mở client sau đó, sẽ hiển thị `********`. Nếu chưa ghi lại, hãy tạo client mới trong "Cài đặt ứng dụng API", rồi đặt Client ID và Client Secret mới (với hình thức API Key thì cả khóa API) vào các chương trình dùng API.
 - Nếu quay lại v7.3 mà vẫn dùng cơ sở dữ liệu của v8.0, các API client không thể đăng nhập (vì Client Secret là hash). Khi quay lại, hãy khôi phục cơ sở dữ liệu từ bản sao lưu đã lấy trước khi cập nhật. Xem [Cập nhật lên v8.0.0](/vi/update/v8_0_0).
 
 ## Cách thực thi API

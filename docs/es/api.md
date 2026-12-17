@@ -84,7 +84,7 @@ Nota: se puede abrir después de hacer el paso "Cambiar la configuración del si
 
 
 - Después de guardar, aparecen el ID de cliente (Client ID) y el secreto de cliente (Client Secret) necesarios para la autenticación; cópielos.  
-Nota: el secreto de cliente se muestra al pulsar el icono del ojo.  
+Nota: desde v8.0, el secreto de cliente se muestra solo una vez: en esta página justo después de guardar (pulse el icono del ojo para verlo). Al salir de la página ya no se puede mostrar. Cópielo en ese momento.  
 
 ![Pantalla de autenticación de la API](../img/api/api_setting3.png)  
 
@@ -203,7 +203,7 @@ Nota: se puede abrir después de hacer el paso "Cambiar la configuración del si
 
 
 - Después de guardar, aparecen el ID de cliente (Client ID) y el secreto de cliente (Client Secret) necesarios para la autenticación; cópielos.  
-Nota: el secreto de cliente se muestra al pulsar el icono del ojo.  
+Nota: desde v8.0, el secreto de cliente se muestra solo una vez: en esta página justo después de guardar (pulse el icono del ojo para verlo). Al salir de la página ya no se puede mostrar. Cópielo en ese momento.  
 
 ![Pantalla de autenticación de la API](../img/api/api_setting5.png)  
 
@@ -324,7 +324,7 @@ Nota: se puede abrir después de hacer el paso "Cambiar la configuración del si
 
 
 - Después de guardar, aparecen el ID de cliente (Client ID), el secreto de cliente (Client Secret) y la clave de API necesarios para la autenticación; cópielos.  
-Nota: el secreto de cliente y la clave de API se muestran al pulsar el icono del ojo.  
+Nota: la clave de API se muestra al pulsar el icono del ojo. Desde v8.0, el secreto de cliente se muestra solo una vez: en esta página justo después de guardar (pulse el icono del ojo para verlo). Al salir de la página ya no se puede mostrar. Cópielo en ese momento.  
 
 ![Pantalla de autenticación de la API](../ja/img/api/api_setting6.png)  
 
@@ -361,7 +361,7 @@ Con este token de acceso se ejecuta la API.
 
 ## Guardar el Client Secret (desde v8.0)
 - `php artisan exment:update` de v8.0 vuelve a guardar los Client Secret como hashes. Los clientes de API que usa siguen funcionando.
-- La pantalla muestra un Client Secret solo una vez: cuando se crea el cliente o cuando se vuelve a generar su Client Secret. Anótelo en ese momento. Si no lo anotó, vuelva a generar el Client Secret en la página de ese cliente en "Configuración de API" y configure el nuevo valor en los programas que usan la API.
+- La pantalla muestra un Client Secret solo una vez: en la página justo después de crear y guardar el cliente. Anótelo en ese momento. Si abre el cliente más tarde, aparece `********`. Si no lo anotó, cree un cliente nuevo en "Configuración de API" y configure su nuevo Client ID y Client Secret (y la clave de API, en el formato API Key) en los programas que usan la API.
 - Si vuelve a v7.3 con la base de datos de v8.0, los clientes de API no pueden iniciar sesión (los Client Secret son hashes). Para volver, restaure la base de datos desde la copia de seguridad tomada antes de la actualización. Consulte [Actualización a v8.0.0](/es/update/v8_0_0).
 
 ## Cómo ejecutar la API

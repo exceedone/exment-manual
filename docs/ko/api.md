@@ -84,7 +84,7 @@ http(s)://(Exment의 URL)/api_setting
 
 
 - 저장이 끝나면 인증에 필요한 Client ID와 Client Secret이 표시되므로 복사합니다.  
-※Client Secret은 눈 아이콘을 클릭하면 표시됩니다.  
+※v8.0부터 Client Secret은 저장 직후의 이 화면에서 한 번만 표시됩니다(눈 아이콘을 클릭하면 표시됩니다). 화면을 떠나면 다시 표시할 수 없습니다. 이때 꼭 기록해 두세요.  
 
 ![API 인증 화면](../img/api/api_setting3.png)  
 
@@ -203,7 +203,7 @@ http(s)://(Exment의 URL)/api_setting
 
 
 - 저장이 끝나면 인증에 필요한 Client ID와 Client Secret이 표시되므로 복사합니다.  
-※Client Secret은 눈 아이콘을 클릭하면 표시됩니다.  
+※v8.0부터 Client Secret은 저장 직후의 이 화면에서 한 번만 표시됩니다(눈 아이콘을 클릭하면 표시됩니다). 화면을 떠나면 다시 표시할 수 없습니다. 이때 꼭 기록해 두세요.  
 
 ![API 인증 화면](../img/api/api_setting5.png)  
 
@@ -324,7 +324,7 @@ http(s)://(Exment의 URL)/api_setting
 
 
 - 저장이 끝나면 인증에 필요한 Client ID와 Client Secret, API 키가 표시되므로 복사합니다.  
-※Client Secret, API 키는 눈 아이콘을 클릭하면 표시됩니다.  
+※API 키는 눈 아이콘을 클릭하면 표시됩니다. v8.0부터 Client Secret은 저장 직후의 이 화면에서 한 번만 표시됩니다(눈 아이콘을 클릭하면 표시됩니다). 화면을 떠나면 다시 표시할 수 없습니다. 이때 꼭 기록해 두세요.  
 
 ![API 인증 화면](../ja/img/api/api_setting6.png)  
 
@@ -361,7 +361,7 @@ Content-Type: application/json
 
 ## Client Secret 기록하기 (v8.0부터)
 - v8.0의 `php artisan exment:update`는 Client Secret을 해시로 다시 저장합니다. 지금 사용 중인 API 클라이언트는 그대로 동작합니다.
-- 화면에 Client Secret이 표시되는 것은 클라이언트를 만들었을 때와 Client Secret을 다시 만들었을 때의 한 번뿐입니다. 그때 기록해 두세요. 기록하지 않았다면 "API 설정"의 해당 클라이언트 화면에서 Client Secret을 다시 만들고, 새 값을 API를 사용하는 프로그램에 설정하세요.
+- 화면에 Client Secret이 표시되는 것은 클라이언트를 만들어 저장한 직후의 화면에서 한 번뿐입니다. 그때 기록해 두세요. 나중에 열면 `********`로 표시됩니다. 기록하지 않았다면 "API 설정"에서 새 클라이언트를 만들고, 새 Client ID와 Client Secret(API 키 형식이면 API 키도)을 API를 사용하는 프로그램에 설정하세요.
 - v8.0의 데이터베이스 그대로 v7.3으로 되돌리면 API 클라이언트는 로그인할 수 없습니다(Client Secret이 해시이기 때문입니다). 되돌릴 때는 업데이트 전에 받아 둔 백업에서 데이터베이스를 복원하세요. [v8.0.0으로 업데이트](/ko/update/v8_0_0)를 참조하세요.
 
 ## API 실행 방법
