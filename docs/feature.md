@@ -120,7 +120,7 @@ The single-valued columns of a table can be kept in ordinary columns instead of 
 - Columns with more than one value stay in JSON. On MariaDB, filters on select columns are not faster yet.
 - With `EXMENT_STORAGE_NEW_TABLE_MODE=column`, new tables are made with typed columns (only while both switches are on).
 - Before the copy ("Start backfill"), tick every box of "Confirmation that direct writers are stopped or excluded" and fill in "What was done". If anything is missing, the step does not go on. The same applies to the switch and to going back to reading from JSON.
-- A rough guide to time and disk: on one test server (MySQL 8), a table of about 500,000 rows took about 12 minutes in all (the copy about 608 seconds). During the conversion, the disk temporarily needs about 1.8 times the size of the table. These are rough figures measured on one test server; they vary with the server and the data.
+- A rough guide to time and disk: on one test server (MySQL 8), a table of about 500,000 rows took about 12 minutes in all (the copy about 608 seconds). A table in physical columns also keeps the JSON copy, so its data takes about 1.8 times the disk space (after the conversion too, and also for tables created in physical columns). These are rough figures measured on one test server; they vary with the server and the data.
 - From v8.0, new tables are created with typed (physical) columns on MySQL 8 and MariaDB. Existing tables do not change. In [System setting](/system_setting), "Storage of new tables" can switch new tables back to JSON. If your own plugins or other systems read or write the JSON of the values directly with SQL, choose JSON.
 
 ## Plugins

@@ -97,7 +97,7 @@ Các cột một giá trị của bảng có thể được lưu trong cột th�
 - Cột có nhiều giá trị vẫn ở JSON. Trên MariaDB, bộ lọc trên cột lựa chọn chưa nhanh hơn.
 - Với `EXMENT_STORAGE_NEW_TABLE_MODE=column`, bảng mới được tạo bằng cột có kiểu (chỉ khi cả hai công tắc đều bật).
 - Trước bước sao chép ("Bắt đầu backfill"), hãy đánh dấu tất cả các ô của "Xác nhận rằng các tiến trình ghi trực tiếp đã dừng hoặc bị loại trừ" và điền "Nội dung đã thực hiện". Nếu thiếu mục nào, bước này không chạy tiếp. Khi chuyển và khi quay lại đọc từ JSON cũng vậy.
-- Mức tham khảo về thời gian và ổ đĩa: trên một máy chủ thử nghiệm (MySQL 8), một bảng khoảng 500.000 dòng mất tổng cộng khoảng 12 phút (trong đó sao chép khoảng 608 giây). Trong lúc chuyển đổi, ổ đĩa tạm thời cần khoảng 1,8 lần kích thước của bảng. Đây là số liệu ước chừng đo trên một máy chủ thử nghiệm; sẽ khác tùy máy chủ và dữ liệu.
+- Mức tham khảo về thời gian và ổ đĩa: trên một máy chủ thử nghiệm (MySQL 8), một bảng khoảng 500.000 dòng mất tổng cộng khoảng 12 phút (trong đó sao chép khoảng 608 giây). Bảng dùng cột vật lý vẫn giữ cả bản sao JSON, nên dữ liệu chiếm khoảng 1,8 lần dung lượng ổ đĩa (cả sau khi chuyển đổi và với bảng được tạo bằng cột vật lý ngay từ đầu). Đây là số liệu ước chừng đo trên một máy chủ thử nghiệm; sẽ khác tùy máy chủ và dữ liệu.
 - Từ v8.0, trên MySQL 8 và MariaDB, bảng mới được tạo bằng cột có kiểu (cột vật lý). Các bảng hiện có không thay đổi. Trong [Thiết lập hệ thống](/vi/system_setting), mục "Cách lưu của bảng mới" cho phép tạo bảng mới bằng JSON trở lại. Nếu plugin tự làm hoặc hệ thống khác đọc hoặc ghi trực tiếp JSON của các giá trị bằng SQL, hãy chọn JSON.
 
 ## Plugin
