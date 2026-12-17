@@ -359,6 +359,11 @@ Content-Type: application/json
 Con este token de acceso se ejecuta la API.
 
 
+## Guardar el Client Secret (desde v8.0)
+- `php artisan exment:update` de v8.0 vuelve a guardar los Client Secret como hashes. Los clientes de API que usa siguen funcionando.
+- La pantalla muestra un Client Secret solo una vez: cuando se crea el cliente o cuando se vuelve a generar su Client Secret. Anótelo en ese momento. Si no lo anotó, vuelva a generar el Client Secret en la página de ese cliente en "Configuración de API" y configure el nuevo valor en los programas que usan la API.
+- Si vuelve a v7.3 con la base de datos de v8.0, los clientes de API no pueden iniciar sesión (los Client Secret son hashes). Para volver, restaure la base de datos desde la copia de seguridad tomada antes de la actualización. Consulte [Actualización a v8.0.0](/es/update/v8_0_0).
+
 ## Cómo ejecutar la API
 Para ejecutar la API, añada lo siguiente a la cabecera de la solicitud.  
   

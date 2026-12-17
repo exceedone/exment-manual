@@ -359,6 +359,11 @@ Content-Type: application/json
 使用这个访问令牌执行 API。
 
 
+## 记下 Client Secret（v8.0 起）
+- v8.0 的 `php artisan exment:update` 会把 Client Secret 重新保存为哈希值。正在使用的 API 客户端可以照常使用。
+- 画面只在创建客户端时和重新生成 Client Secret 时显示一次 Client Secret。请在那时记下。如果没有记下，请在“API 应用设置”中该客户端的页面重新生成 Client Secret，并把新值设置到使用 API 的程序中。
+- 如果保留 v8.0 的数据库而退回 v7.3，API 客户端将无法登录（因为 Client Secret 是哈希值）。要退回时，请从更新前取得的备份恢复数据库。请参阅[更新到 v8.0.0](/zh/update/v8_0_0)。
+
 ## API 执行方法
 执行 API 时，在请求头中添加以下内容。  
   

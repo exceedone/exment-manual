@@ -359,6 +359,11 @@ Content-Type: application/json
 Mit diesem Zugriffstoken rufen Sie die API auf.
 
 
+## Client Secret notieren (ab v8.0)
+- `php artisan exment:update` von v8.0 speichert die Client Secrets neu als Hashes. Die API-Clients, die Sie verwenden, funktionieren weiter.
+- Die Oberfläche zeigt ein Client Secret nur einmal: wenn der Client angelegt wird oder wenn sein Client Secret neu erzeugt wird. Notieren Sie es dann. Wenn Sie es nicht notiert haben, erzeugen Sie das Client Secret auf der Seite dieses Clients in den „API-Einstellungen“ neu und tragen Sie den neuen Wert in den Programmen ein, die die API verwenden.
+- Wenn Sie mit der Datenbank von v8.0 zu v7.3 zurückkehren, können sich die API-Clients nicht anmelden (die Client Secrets sind Hashes). Stellen Sie zum Zurückkehren die Datenbank aus der Sicherung wieder her, die Sie vor dem Update erstellt haben. Siehe [Update auf v8.0.0](/de/update/v8_0_0).
+
 ## API ausführen
 Für den Aufruf der API fügen Sie dem Anfrage-Header Folgendes hinzu.  
   
