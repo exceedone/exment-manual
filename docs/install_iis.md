@@ -380,6 +380,8 @@ When the minimum access rights are known, this part will be revised to match.
 | Folder | public | Easy installation |
 | Folder | resources | Easy installation |
 
+Note: when the `bootstrap/cache` folder is missing or not writable, Laravel stops before the pages of Exment, and IIS shows a 500 error with an empty page. If the folder is missing, create it, then add the permission.
+
 The following example is the steps to add the permission to the storage folder.
 
    1. Right-click the storage folder and select \[Properties\]

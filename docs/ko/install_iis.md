@@ -384,6 +384,8 @@ Exment에 필요한 PHP 라이브러리 관리 도구 (Composer)를 설치합니
 | 폴더 | public | 간편 설치 |
 | 폴더 | resources | 간편 설치 |
 
+※ `bootstrap/cache` 폴더가 없거나 쓸 수 없으면 Exment 화면보다 먼저 Laravel이 멈추고, IIS에서는 내용이 없는 500 오류가 됩니다. 폴더가 없으면 만든 뒤 권한을 추가하십시오.
+
 아래 예는 storage 폴더에 권한을 추가하는 절차입니다.
 
    1. storage 폴더를 오른쪽 클릭하고 \[속성\]을 고릅니다

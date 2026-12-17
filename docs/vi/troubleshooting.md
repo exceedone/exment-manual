@@ -31,6 +31,9 @@ Với "[cài đặt đơn giản](/vi/quickstart)" cài từ màn hình web, ngo
 - config
 - public
 
+### IIS hiện lỗi 500 với trang trống
+Hãy cho người dùng IIS (IIS_IUSRS) quyền ghi vào `storage` và `bootstrap\cache`, và kiểm tra rằng thư mục `bootstrap\cache` có tồn tại (nếu không có, Laravel dừng trước các trang của Exment).
+
 ### composer require hoặc batch cập nhật kết thúc giữa chừng
 Khi cài đặt trên Linux, lúc chạy lệnh composer require hoặc batch cập nhật, có thể hiển thị như sau.  
 

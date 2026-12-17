@@ -31,6 +31,9 @@
 - config
 - public
 
+### IIS 显示 500 错误，页面为空
+请让 IIS 的运行用户（IIS_IUSRS）可以写入 `storage` 和 `bootstrap\cache`，并确认 `bootstrap\cache` 文件夹存在（没有它时，Laravel 会在 Exment 的页面之前停止）。
+
 ### composer require 或更新批处理中途结束
 安装到 Linux 时，执行 composer require 命令或更新批处理，可能会显示下面的内容。  
 

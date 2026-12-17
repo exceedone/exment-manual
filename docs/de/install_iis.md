@@ -382,6 +382,8 @@ Sobald die mindestens nötigen Zugriffsrechte bekannt sind, wird dieser Teil ent
 | Ordner | public | Einfache Installation |
 | Ordner | resources | Einfache Installation |
 
+Hinweis: Fehlt der Ordner `bootstrap/cache` oder ist er nicht beschreibbar, bricht Laravel vor den Seiten von Exment ab, und IIS zeigt einen Fehler 500 mit leerer Seite. Fehlt der Ordner, legen Sie ihn an und geben Sie dann die Berechtigung.
+
 Das folgende Beispiel zeigt die Schritte, um dem Ordner storage die Berechtigung hinzuzufügen.
 
    1. Klicken Sie mit der rechten Maustaste auf den Ordner storage und wählen Sie \[Eigenschaften\]

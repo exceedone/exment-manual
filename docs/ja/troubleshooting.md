@@ -31,6 +31,9 @@ Web画面からインストールする「[かんたんインストール](/ja/q
 - config
 - public
 
+### IIS で 500 エラーになり、画面が空になる
+IIS の実行ユーザー（IIS_IUSRS）が `storage` と `bootstrap\cache` に書き込めるようにし、`bootstrap\cache` のフォルダーがあることも確かめてください（無いと、Exment の画面より前に Laravel が止まります）。
+
 ### composer requireや、アップデートバッチが途中で終了する
 Linuxへのインストール時に、composer requireコマンドや、アップデートバッチを実行すると、次のように表示されることがあります。  
 
