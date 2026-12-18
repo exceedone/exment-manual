@@ -3,6 +3,8 @@ Azure App Service（Web Apps）の Linux と、Azure Database for MySQL に Exme
 
 > **この手順は、実際の Azure のサブスクリプションで 1 回試しました（2026 年 12 月：Exment 7.3.1、App Service Linux PHP 8.3 の Basic B1、Azure Database for MySQL フレキシブル サーバー 8.4 のバースト可能 B1ms）。** インストール・10MB のファイルのアップロード・コマンドからのバックアップは動きました。Basic のプランでは、画面と決まった時間の処理が遅くなりました（手順 7）。本番で使うときは、仮想マシン（Linux）に[Linuxによる環境構築](/ja/install_linux)の手順で入れるか、[Docker](/ja/install_docker)を使う方法が、確かめ済みの方法です。
 
+> **8.0 では未確認**：上の試しは Exment 7.3.1 のときのものです。Exment 8.0（Laravel 13・PHP 8.3 以上）に合わせて、PHP の版とコマンド（`laravel/laravel=13.*`・`exceedone/exment=^8.0`）だけを直してあります。8.0 では、まだ Azure で通して試していません。
+
 全体の流れは次のとおりです。
 
 1. MySQL を作る
@@ -18,7 +20,7 @@ Azure App Service（Web Apps）の Linux と、Azure Database for MySQL に Exme
 このページでは、次の構成で作ります。
 
 - Azure App Service（Linux）
-    - ランタイム : PHP 8.3（Exment 7.3 の[動作環境](/ja/server?id=動作環境)は PHP 8.2 以上、8.3 がおすすめです）
+    - ランタイム : PHP 8.3（Exment 8.0 の[動作環境](/ja/server?id=動作環境)は PHP 8.3 以上です）
     - Web サーバー : nginx（App Service の PHP の環境に入っています）
     - 料金プラン : Basic 以上（「常時接続（Always On）」を使うため）
 - Azure Database for MySQL - フレキシブル サーバー
@@ -201,7 +203,7 @@ App Service に Exment のファイルを置きます。ここでは、手元の
 ※App Service と同じ PHP のバージョン（8.3）で作ってください。
 
 ~~~
-composer create-project "laravel/laravel=12.*" exment
+composer create-project "laravel/laravel=13.*" exment
 cd exment
 composer config audit.ignore PKSA-2q83-1815-s24b
 ~~~
@@ -236,13 +238,13 @@ ADMIN_TRUST_PROXY_IPS=*
 ~~~
 
 - `ADMIN_HTTPS` などの意味は、[リバースプロキシを採用している場合の設定](/ja/additional_reverse_proxy)をご覧ください。
-- `MYSQL_ATTR_SSL_CA` は、Laravel 12 の `config/database.php` が読む設定です。手元のパソコンにはこのファイルがないことがあるため、手元では Exment のデータベースの処理を動かさないでください。
+- `MYSQL_ATTR_SSL_CA` は、Laravel 13 の `config/database.php` が読む設定です。手元のパソコンにはこのファイルがないことがあるため、手元では Exment のデータベースの処理を動かさないでください。
 
 続けて、Exment を入れます。
 
 ~~~
 composer config --no-plugins allow-plugins.kylekatarnls/update-helper true
-composer require exceedone/exment=^7.0 -W
+composer require exceedone/exment=^8.0 -W
 php artisan vendor:publish --provider="Exceedone\Exment\ExmentServiceProvider"
 php artisan passport:keys
 ~~~
