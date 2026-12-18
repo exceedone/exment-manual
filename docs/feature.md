@@ -106,19 +106,22 @@ Note: whether the API, the public forms and others are used is in the [System se
 | Plugins in templates | A template carries the plugins its tables need ([Template](/template)) | `template_plugins` |
 | Public site | Public forms also open at `forms` under the prefix of the public site (`EXMENT_PUBLIC_ROUTE_PREFIX`), e.g. `/forms/...`. The URLs `/publicform/...` keep working | `public_site` |
 | Automations | With the creation or update of data, a workflow, a set time or a button as the trigger, updates values, makes data, and sends notifications and webhooks automatically. Only system administrators can use it. [Automations](/automation) | `automations` |
-| Typed columns (storage conversion) | Experimental. See below | `storage_conversion` |
+| Physical columns (storage conversion) | Experimental. See below | `storage_conversion` |
 
-#### Typed columns (storage conversion, experimental)
+#### Physical columns (storage conversion, experimental)
 The single-valued columns of a table can be kept in ordinary columns instead of JSON, so that search, sort and totals can use indexes. It is experimental and off by default.
 
 1. Set `EXMENT_STORAGE_CONVERSION_ENABLED=true` in `.env`, then run `php artisan config:clear` and `php artisan queue:restart`. Until then, the feature is not listed and its page cannot be opened.
-2. Run a queue worker that takes the storage queue, e.g. `php artisan queue:work --queue=exment-storage,default`.
-3. Turn on "Typed columns (storage conversion)" on this page.
+2. Run a queue worker that takes the storage queue, e.g. `php artisan queue:work --queue=exment-storage,default`. A queue worker is required. With `QUEUE_CONNECTION=sync`, the "Prepare physical columns" button is disabled. If the same worker also runs other jobs, add `exment-storage` to `--queue=` ([Delayed execution of notification processing](/additional_queue)).
+3. Turn on "Physical columns (storage conversion)" on this page.
 4. Open "Table Storage Conversion" (in "Admin: Settings") and convert a table step by step (prepare, copy, verify, switch, clean up). Each step can go back to JSON.
 
 - <span class="red bold">Take a backup before converting.</span>
 - Columns with more than one value stay in JSON. On MariaDB, filters on select columns are not faster yet.
-- With `EXMENT_STORAGE_NEW_TABLE_MODE=column`, new tables are made with typed columns (only while both switches are on).
+- With `EXMENT_STORAGE_NEW_TABLE_MODE=column`, new tables are made with physical columns (only while both switches are on).
+- Before the copy ("Start backfill"), tick every box of "Confirmation that direct writers are stopped or excluded" and fill in "What was done". If anything is missing, the step does not go on. The same applies to the switch and to going back to reading from JSON.
+- A rough guide to time and disk: on one test server (MySQL 8), a table of about 500,000 rows took about 12 minutes in all (the copy about 608 seconds). A table in physical columns also keeps the JSON copy, so its data takes about 1.8 times the disk space (after the conversion too, and also for tables created in physical columns). These are rough figures measured on one test server; they vary with the server and the data.
+- From v8.0, new tables are created with physical columns on MySQL 8 and MariaDB. Existing tables do not change. In [System setting](/system_setting), "Storage of new tables" can switch new tables back to JSON. If your own plugins or other systems read or write the JSON of the values directly with SQL, choose JSON.
 
 ## Plugins
 The installed plugins are on the same page.  

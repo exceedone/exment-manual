@@ -93,6 +93,17 @@ function convertHashLinks(text, rel) {
   })
 }
 
+// an anchor written in a page ('<a id="親テーブルのデータ..."></a>', '<a id="role_user"></a>') keeps an old
+// "?id=" link working after its heading got a new text. The old URL is sent to "#" + the slug of
+// that id (.vitepress/config.mts), which is not always the id as written (the slug decomposes
+// "デ" into "テ" + the sound mark, and turns "_" into "-"): a second anchor with the slug.
+function slugAnchors(text) {
+  return text.replace(/<a id="([^"]+)"><\/a>/g, (all, id) => {
+    const slug = slugify(id)
+    return slug && slug !== id ? `${all}<a id="${slug}"></a>` : all
+  })
+}
+
 // "{{" outside code (fenced and inline) as entities
 function escapeMustache(text) {
   const out = []
@@ -156,7 +167,7 @@ walk(docs, (path) => {
   }
   mkdirSync(dirname(to), { recursive: true })
   if (path.endsWith('.md')) {
-    writeFileSync(to, escapeMustache(convertHashLinks(convertLinks(bustZip(dropScripts(readFileSync(path, 'utf8')))), rel)))
+    writeFileSync(to, escapeMustache(slugAnchors(convertHashLinks(convertLinks(bustZip(dropScripts(readFileSync(path, 'utf8')))), rel))))
   } else {
     cpSync(path, to)
   }
@@ -230,6 +241,27 @@ if (existsSync(overlay)) {
 
 mkdirSync(join(here, '.vitepress'), { recursive: true })
 writeFileSync(join(here, '.vitepress', 'sidebar.json'), JSON.stringify(bars, null, 2))
+
+// the pages that are not in every language, for the language menu (.vitepress/theme/langs.ts):
+// { "root ja": ["release_note", ...] } = these pages are in English and Japanese only.
+// A page in every language is not listed, so the file stays small.
+const ALL = ['root', ...LANGS]
+const pageLangs = {}
+walk(src, (path) => {
+  if (!path.endsWith('.md')) {
+    return
+  }
+  const parts = relative(src, path).replace(/\.md$/, '').split(/[\\/]/)
+  const lang = LANGS.includes(parts[0]) ? parts.shift() : 'root'
+  ;(pageLangs[parts.join('/')] ??= new Set()).add(lang)
+})
+const partial = {}
+for (const page of Object.keys(pageLangs).sort()) {
+  if (pageLangs[page].size < ALL.length) {
+    ;(partial[ALL.filter((lang) => pageLangs[page].has(lang)).join(' ')] ??= []).push(page)
+  }
+}
+writeFileSync(join(here, '.vitepress', 'lang-pages.json'), JSON.stringify(partial))
 
 // a docsify link left in a page (an anchor "#/..." that goes nowhere) stops the build
 const left = []

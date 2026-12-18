@@ -53,6 +53,8 @@ composer config audit.ignore PKSA-2q83-1815-s24b
 
 - Laravel13 では、セッション・キャッシュ・キューの初期値が「database」になっています。このままでは、インストール前に画面を開いたときにエラーが発生します。また、メール送信などの通知がキューに溜まったまま実行されません。
 - <span class="red bold">SESSION_DRIVER は、ブラウザーで画面（インストール画面も）を開く前に変えてください。</span>「database」のままでは、セッションのテーブルがまだないので、どの画面も「500 エラー」になります。先に開いてしまった場合は、`.env` を変えてから `php artisan config:clear` を実行し、開き直してください。かんたんインストールの zip は、はじめからこの値になっているので、変える必要はありません。
+- <span class="red bold">データベースの設定（DB_CONNECTION・DB_HOST・DB_PORT・DB_DATABASE・DB_USERNAME・DB_PASSWORD）も、インストール画面を開く前に書いてください。</span>Laravel13 の `.env` は `DB_CONNECTION=sqlite` で、`DB_HOST` などの行は `#` でコメントになっています。`DB_CONNECTION` を `mysql`・`mariadb`・`sqlsrv` のどれかに変え、ほかの行は `#` を消して値を書きます。sqlite のままでは、どの画面も「500 エラー」になります。
+- **自己署名の証明書の SQL Server**：`.env` に `DB_TRUST_SERVER_CERTIFICATE=true` を書き、`config/database.php` の `sqlsrv` にある `// 'trust_server_certificate' => env('DB_TRUST_SERVER_CERTIFICATE', 'false'),` の行の `//` を消してください。Laravel13 では、この行ははじめコメントになっていて、コメントのままでは「certificate verify failed」でつながりません。[SQL Server のインストール](/ja/install_sqlserver)もご覧ください。
 - v6.x以前(Laravel10)と同じ動作にするため、以下の値に変更してください。キューを使う場合は、[通知処理の遅延実行](/ja/additional_queue)をご参照ください。
 
 ~~~

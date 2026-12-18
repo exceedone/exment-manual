@@ -357,8 +357,8 @@ EXMENT_FILTER_SEARCH_FULL=true
 
 #### 忽略连续邮件通知的时间（分钟）
 - 设置键 : EXMENT_NOTIFY_SAVED_SKIP_MINUTES
-- 默认值 : 5
-- 作用 : 在新建、更新数据时的邮件通知中，同一条数据连续更新时，第 2 封以后的邮件会被跳过。这是用来判定连续通知条数的时间（分钟）。
+- 默认值 : 0（不跳过，每次保存都会通知）
+- 作用 : 在新建、更新数据时的邮件通知中，同一条数据连续更新时，第 2 封以后的邮件会被跳过。这是用来判定连续通知条数的时间（分钟）。如需跳过，请在 `.env` 中设置（例如 `EXMENT_NOTIFY_SAVED_SKIP_MINUTES=5`）。
 
 #### 加密邮件的附件
 - 设置键 : EXMENT_ARCHIVE_MAIL_ATTACHMENT
@@ -708,6 +708,11 @@ EXMENT_FILTER_SEARCH_FULL=true
 - 设置键 : EXMENT_EXPORT_APPEND_CSV_BOM
 - 默认值 : false
 - 作用 : 设为 true 后，导出 CSV 数据时添加 BOM。（用 Excel 打开也不会出现乱码。）
+
+#### 导出时一次读取的行数
+- 设置键 : EXMENT_EXPORT_BATCH_SIZE
+- 默认值 : 1000
+- 作用 : 导出全部数据时一次读取并写出的行数。CSV 格式每读取这么多行就写入文件，因此行数多的表也不容易增加内存用量。通常不需要更改。设为 0 时回到以前的读取方式（每次 100 行）。
 
 #### 从页面导入的最大行数
 - 设置键 : EXMENT_IMPORT_MAX_ROW_COUNT

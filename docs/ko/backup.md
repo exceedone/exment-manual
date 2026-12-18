@@ -147,7 +147,7 @@ v7.2.9는 데이터베이스를 바꾸기 전에 이를 확인하고, 실패하�
 local_infile=1
 ~~~
 
-- mysql 클라이언트에도 옵션이 필요하면 `.env`의 `EXMENT_DB_RESTORE_OPTIONS`로 전달할 수 있습니다(예: `EXMENT_DB_RESTORE_OPTIONS=--local-infile=1`).
+- `LOAD DATA LOCAL INFILE`은 Exment(PHP)가 데이터베이스로 보냅니다(커스텀 테이블의 데이터를 넣을 때). 필요한 것은 데이터베이스 서버의 `local_infile=ON`과 PHP 접속의 옵션 `PDO::MYSQL_ATTR_LOCAL_INFILE`입니다. PHP 쪽은 Exment가 켜므로 설정할 필요가 없습니다. mysql 명령(테이블 정의를 넣을 때)에는 `--local-infile`이 필요 없습니다.
 
 #### docker-exment를 쓰는 경우
 docker-exment의 PHP 이미지에서 `mysql`·`mysqldump`는 MariaDB 클라이언트입니다. 최신 docker-exment는 이 클라이언트가 스택의 MySQL·MariaDB에 연결되도록 설정 파일을 이미지에 넣었습니다. 최신 docker-exment를 받고(`git pull`) PHP 이미지를 다시 빌드하세요(예: `docker compose build php` 후 `docker compose up -d`). 자세한 내용은 [docker-exment의 README](https://github.com/exceedone/docker-exment#the-mysql-and-mysqldump-clients-in-the-php-container)를 보세요.

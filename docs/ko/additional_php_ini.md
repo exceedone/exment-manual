@@ -112,4 +112,14 @@ php_value max_input_vars 3000
 
 3. 서버를 다시 시작합니다.
 
+## 운영 환경에서 권장하는 설정
+
+운영 서버의 php.ini에서는 다음 값으로 설정하세요(PHP에 포함된 운영용 php.ini인 php.ini-production에는 처음부터 이 값이 설정되어 있습니다).
+
+~~~
+zend.exception_ignore_args = On
+~~~
+
+오류 로그(스택 트레이스)에 함수에 전달한 값(비밀번호 등)이 기록되지 않습니다.
+
 [←추가 설정 목록으로 돌아가기](/ko/quickstart_more)

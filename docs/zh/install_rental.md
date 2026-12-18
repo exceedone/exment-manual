@@ -158,7 +158,7 @@ ln -s $HOME/(域名)/laravel/exment/public $HOME/(域名)/public_html
 队列（[延迟执行通知处理](/zh/additional_queue)）在租用服务器上不能放置一直运行的 worker。`.env` 的 `QUEUE_CONNECTION` 请保持 `sync`（安装时的值）。设为 `database` 时，用 cron 每分钟处理积压的任务。
 
 ~~~
-* * * * * cd /home/(服务器ID)/(域名)/laravel/exment && nice -n 15 /usr/bin/php8.3 artisan queue:work --stop-when-empty --max-time=50 >> /dev/null 2>&1
+* * * * * cd /home/(服务器ID)/(域名)/laravel/exment && nice -n 15 /usr/bin/php8.3 artisan queue:work --queue=default,exment-storage --stop-when-empty --max-time=50 >> /dev/null 2>&1
 ~~~
 
 

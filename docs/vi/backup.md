@@ -147,7 +147,7 @@ v7.2.9 kiểm tra điều này trước khi thay đổi cơ sở dữ liệu và
 local_infile=1
 ~~~
 
-- Nếu trình khách mysql cũng cần tùy chọn, hãy truyền bằng `EXMENT_DB_RESTORE_OPTIONS` trong `.env` (ví dụ `EXMENT_DB_RESTORE_OPTIONS=--local-infile=1`).
+- `LOAD DATA LOCAL INFILE` do Exment (PHP) gửi tới cơ sở dữ liệu, khi nạp dữ liệu của các bảng tùy chỉnh. Cần `local_infile=ON` trên máy chủ cơ sở dữ liệu và tùy chọn `PDO::MYSQL_ATTR_LOCAL_INFILE` của kết nối PHP. Phía PHP do Exment tự bật nên không cần cài đặt. Lệnh mysql (khi nạp định nghĩa bảng) không cần `--local-infile`.
 
 #### Nếu bạn dùng docker-exment
 Trong image PHP của docker-exment, `mysql` và `mysqldump` là trình khách MariaDB. docker-exment mới nhất đưa một tệp cài đặt vào image để trình khách này kết nối được với MySQL và MariaDB của stack. Hãy lấy docker-exment mới nhất (`git pull`) và build lại image PHP (ví dụ `docker compose build php`, rồi `docker compose up -d`). Xem [README của docker-exment](https://github.com/exceedone/docker-exment#the-mysql-and-mysqldump-clients-in-the-php-container).

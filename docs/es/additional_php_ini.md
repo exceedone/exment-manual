@@ -112,4 +112,14 @@ php_value max_input_vars 3000
 
 3. Reinicie el servidor.
 
+## Configuración recomendada para producción
+
+En el php.ini de un servidor de producción, establezca el siguiente valor (el php.ini para producción que incluye PHP, php.ini-production, ya lo tiene).
+
+~~~
+zend.exception_ignore_args = On
+~~~
+
+Así, el registro de errores (trazas de pila) no contiene los valores pasados a las funciones, como las contraseñas.
+
 [← Volver a la lista de ajustes adicionales](/es/quickstart_more)
