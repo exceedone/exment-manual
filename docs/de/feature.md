@@ -58,22 +58,22 @@ In der Spalte „Zustand“ steht Folgendes.
 | Plugins in Vorlagen | Eine Vorlage bringt die Plugins mit, die ihre Tabellen brauchen ([Vorlage](/de/template)) | `template_plugins` |
 | Öffentliche Site | Öffentliche Formulare öffnen sich auch unter `forms` unter dem Präfix der öffentlichen Site (`EXMENT_PUBLIC_ROUTE_PREFIX`), z. B. `/forms/...`. Die URLs `/publicform/...` funktionieren weiter | `public_site` |
 | Automatisierungen | Mit dem Erstellen oder Ändern von Daten, einem Workflow, einer festen Zeit oder einer Schaltfläche als Auslöser werden automatisch Werte geändert, Daten erstellt sowie Benachrichtigungen und Webhooks gesendet. Nur Systemadministratoren können sie nutzen. [Automatisierungen](/de/automation) | `automations` |
-| Typisierte Spalten (Speicherkonvertierung) | Experimentell. Siehe unten | `storage_conversion` |
+| Physische Spalten (Speicherkonvertierung) | Experimentell. Siehe unten | `storage_conversion` |
 
-#### Typisierte Spalten (Speicherkonvertierung, experimentell)
+#### Physische Spalten (Speicherkonvertierung, experimentell)
 Die einwertigen Spalten einer Tabelle können statt in JSON in normalen Spalten gespeichert werden, damit Suche, Sortierung und Summen Indizes nutzen können. Die Funktion ist experimentell und standardmäßig aus.
 
 1. Setzen Sie `EXMENT_STORAGE_CONVERSION_ENABLED=true` in `.env` und führen Sie `php artisan config:clear` und `php artisan queue:restart` aus. Bis dahin wird die Funktion nicht aufgeführt und ihre Seite lässt sich nicht öffnen.
 2. Starten Sie einen Queue-Worker, der die Speicher-Queue abarbeitet, z. B. `php artisan queue:work --queue=exment-storage,default`. Ein Queue-Worker ist zwingend nötig. Mit `QUEUE_CONNECTION=sync` ist die Schaltfläche „Physische Spalten vorbereiten“ deaktiviert. Wenn derselbe Worker auch andere Jobs abarbeitet, ergänzen Sie `exment-storage` in `--queue=` ([Verzögerte Ausführung der Benachrichtigungen](/de/additional_queue)).
-3. Schalten Sie auf dieser Seite „Typisierte Spalten (Speicherkonvertierung)“ ein.
-4. Öffnen Sie „Umstellung der Tabellenspeicherung“ (in „Verwaltung: Einstellungen“) und stellen Sie eine Tabelle Schritt für Schritt um (vorbereiten, kopieren, prüfen, umschalten, aufräumen). Jeder Schritt kann zu JSON zurückkehren.
+3. Schalten Sie auf dieser Seite „Physische Spalten (Speicherkonvertierung)“ ein.
+4. Öffnen Sie „Tabellenspeicher-Konvertierung“ (in „Verwaltung: Einstellungen“) und stellen Sie eine Tabelle Schritt für Schritt um (vorbereiten, kopieren, prüfen, umschalten, aufräumen). Jeder Schritt kann zu JSON zurückkehren.
 
 - <span class="red bold">Erstellen Sie vor der Umstellung eine Sicherung.</span>
 - Spalten mit mehreren Werten bleiben in JSON. Unter MariaDB werden Filter auf Auswahlspalten noch nicht schneller.
-- Mit `EXMENT_STORAGE_NEW_TABLE_MODE=column` werden neue Tabellen mit typisierten Spalten angelegt (nur solange beide Schalter an sind).
+- Mit `EXMENT_STORAGE_NEW_TABLE_MODE=column` werden neue Tabellen mit physischen Spalten angelegt (nur solange beide Schalter an sind).
 - Setzen Sie vor dem Kopieren („Backfill starten“) alle Häkchen unter „Bestätigung, dass direkte Schreibzugriffe gestoppt oder ausgeschlossen sind“ und füllen Sie „Durchgeführte Maßnahmen“ aus. Fehlt etwas, geht der Schritt nicht weiter. Dasselbe gilt für das Umschalten und für die Rückkehr zum Lesen aus JSON.
 - Richtwerte für Zeit und Speicherplatz: Auf einem Testserver (MySQL 8) dauerte eine Tabelle mit etwa 500.000 Zeilen insgesamt etwa 12 Minuten (davon das Kopieren etwa 608 Sekunden). Eine Tabelle in physischen Spalten behält auch die JSON-Kopie; ihre Daten brauchen daher etwa das 1,8-Fache an Speicherplatz (auch nach der Umstellung und bei Tabellen, die gleich mit physischen Spalten angelegt wurden). Das sind grobe Werte, gemessen auf einem einzigen Testserver; sie hängen vom Server und von den Daten ab.
-- Ab v8.0 werden neue Tabellen unter MySQL 8 und MariaDB mit typisierten (physischen) Spalten angelegt. Bestehende Tabellen ändern sich nicht. In den [Systemeinstellungen](/de/system_setting) können Sie unter „Speicherung neuer Tabellen“ für neue Tabellen zu JSON zurückwechseln. Wenn eigene Plugins oder andere Systeme das JSON der Werte direkt per SQL lesen oder schreiben, wählen Sie JSON.
+- Ab v8.0 werden neue Tabellen unter MySQL 8 und MariaDB mit physischen Spalten angelegt. Bestehende Tabellen ändern sich nicht. In den [Systemeinstellungen](/de/system_setting) können Sie unter „Speicherung neuer Tabellen“ für neue Tabellen zu JSON zurückwechseln. Wenn eigene Plugins oder andere Systeme das JSON der Werte direkt per SQL lesen oder schreiben, wählen Sie JSON.
 
 ## Plugins
 Auch die installierten Plugins stehen im selben Bildschirm.  

@@ -13,22 +13,22 @@ Aquí solo están los campos del almacenamiento de las tablas (desde 8.0). Los d
 
 | Campo | Obligatorio | Tipos | Descripción |
 | ---- | ---- | ---- | ---- |
-| storage_column_ready | | todos | Desde 8.0. Con `true`, las tablas nuevas que crea este plugin siguen el ajuste "almacenamiento de las tablas nuevas" del sitio (columnas tipadas). Sin él, son JSON. [Detalles](#storage-column-ready-y-storage-mode) |
+| storage_column_ready | | todos | Desde 8.0. Con `true`, las tablas nuevas que crea este plugin siguen el ajuste "almacenamiento de las tablas nuevas" del sitio (columnas físicas). Sin él, son JSON. [Detalles](#storage-column-ready-y-storage-mode) |
 | storage_mode | | todos | Desde 8.0. Con `json`, las tablas que crea este plugin son siempre JSON (tiene prioridad sobre `storage_column_ready`) |
 
 ### storage_column_ready y storage_mode
-Desde Exment 8.0, los valores de una tabla también pueden guardarse en columnas tipadas (una columna de la base de datos con su propio tipo para cada columna). Un plugin que escribe directamente en la base de datos podría dejar mal las columnas tipadas, por eso las tablas de un plugin solo usan columnas tipadas cuando el plugin declara que está preparado.
+Desde Exment 8.0, los valores de una tabla también pueden guardarse en columnas físicas (una columna de la base de datos con su propio tipo para cada columna). Un plugin que escribe directamente en la base de datos podría dejar mal las columnas físicas, por eso las tablas de un plugin solo usan columnas físicas cuando el plugin declara que está preparado.
 
 - Solo afecta a las **tablas nuevas** que crea este plugin (las plantillas de `templates` y las plantillas que importa su código de configuración o actualización).
-- Las tablas JSON existentes no cambian. Para pasarlas a columnas tipadas, el administrador las convierte en la página de conversión del almacenamiento.
+- Las tablas JSON existentes no cambian. Para pasarlas a columnas físicas, el administrador las convierte en la página de conversión del almacenamiento.
 - Con `"storage_mode": "json"`, las tablas son JSON aunque esté `storage_column_ready`.
 
 Antes de escribir `"storage_column_ready": true`, compruebe todo lo siguiente.
 
 1. El plugin nunca escribe directamente en las tablas de datos personalizados (las tablas cuyo nombre empieza por `exm__`): ni `DB::table(...)->insert / update`, ni SQL directo, ni `JSON_SET` sobre `value`.
 2. Todo guardado pasa por los modelos de Exment (`save()` de `CustomValue`) o por las escrituras en bloque de Exment (`ValueBulkWriter`).
-3. Una migración o importación que tenga que insertar filas directamente escribe también las columnas tipadas con la proyección de Exment (`Exceedone\Exment\Services\Storage\Projection`), como hace la migración de datos de ExmentPM.
-4. Se han probado la configuración, el guardado, la lectura y la ordenación y el filtrado de las listas con una tabla en columnas tipadas.
+3. Una migración o importación que tenga que insertar filas directamente escribe también las columnas físicas con la proyección de Exment (`Exceedone\Exment\Services\Storage\Projection`), como hace la migración de datos de ExmentPM.
+4. Se han probado la configuración, el guardado, la lectura y la ordenación y el filtrado de las listas con una tabla en columnas físicas.
 
 El administrador puede convertir igualmente una tabla creada por un plugin que no lo declara. En ese caso, confirme con el autor que el plugin no escribe directamente en la tabla antes de convertirla.
 

@@ -63,7 +63,7 @@ En un servidor de alquiler u otro lugar donde no se puede mantener el worker en 
 
 > «meili-reindex» en `--queue=default,exment-storage,meili-reindex` es la cola que reconstruye el índice de la búsqueda de texto completo (Meilisearch); `php artisan exment:meili-setup` la define como `MEILISEARCH_REINDEX_QUEUE` en `.env`. Sin ella, los trabajos de esa cola nunca se ejecutan y no aparece ningún error. Si no usa Meilisearch, déjelo así. Si cambió el nombre de la cola en `.env`, use ese nombre.
 
-> «exment-storage» es la cola de la conversión del almacenamiento de tablas (columnas tipadas, desde la v8.0). Sin ella, la conversión no avanza. Si no usa la conversión, déjelo así. Si cambió el nombre de la cola con `EXMENT_STORAGE_QUEUE` en `.env`, use ese nombre. Con `default` delante, las notificaciones y otros trabajos esperan menos mientras una conversión tarda.
+> «exment-storage» es la cola de la conversión del almacenamiento de tablas (columnas físicas, desde la v8.0). Sin ella, la conversión no avanza. Si no usa la conversión, déjelo así. Si cambió el nombre de la cola con `EXMENT_STORAGE_QUEUE` en `.env`, use ese nombre. Con `default` delante, las notificaciones y otros trabajos esperan menos mientras una conversión tarda.
 
 > Un trabajo de conversión puede durar hasta 600 segundos. En un servidor lento, ponga `retry_after` de la conexión de cola en `config/queue.php` a más de 600 segundos (el valor por defecto de la cola database es 90); si no, un trabajo largo se reparte otra vez (sin daño, pero gasta sus intentos).
 

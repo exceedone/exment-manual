@@ -63,7 +63,7 @@ Khi không thể để worker chạy liên tục, ví dụ trên máy chủ thu�
 
 > "meili-reindex" trong `--queue=default,exment-storage,meili-reindex` là hàng đợi dựng lại chỉ mục của tìm kiếm toàn văn (Meilisearch); `php artisan exment:meili-setup` đặt nó vào `MEILISEARCH_REINDEX_QUEUE` trong `.env`. Nếu thiếu, các việc của hàng đợi này sẽ không bao giờ chạy và cũng không báo lỗi. Khi không dùng Meilisearch, cứ để nguyên. Nếu đã đổi tên hàng đợi trong `.env`, hãy dùng tên đó.
 
-> "exment-storage" là hàng đợi của việc chuyển đổi cách lưu bảng (cột có kiểu, từ v8.0). Nếu thiếu, việc chuyển đổi sẽ không chạy tiếp. Khi không dùng chuyển đổi, cứ để nguyên cũng không sao. Nếu đã đổi tên hàng đợi bằng `EXMENT_STORAGE_QUEUE` trong `.env`, hãy dùng tên đó. Đặt `default` lên trước thì thông báo và các việc khác ít phải chờ hơn trong lúc chuyển đổi mất nhiều thời gian.
+> "exment-storage" là hàng đợi của việc chuyển đổi cách lưu bảng (cột vật lý, từ v8.0). Nếu thiếu, việc chuyển đổi sẽ không chạy tiếp. Khi không dùng chuyển đổi, cứ để nguyên cũng không sao. Nếu đã đổi tên hàng đợi bằng `EXMENT_STORAGE_QUEUE` trong `.env`, hãy dùng tên đó. Đặt `default` lên trước thì thông báo và các việc khác ít phải chờ hơn trong lúc chuyển đổi mất nhiều thời gian.
 
 > Một tác vụ chuyển đổi có thể chạy tối đa 600 giây. Trên máy chủ chậm, hãy đặt `retry_after` của kết nối hàng đợi trong `config/queue.php` lớn hơn 600 giây (mặc định của hàng đợi database là 90); nếu không, tác vụ dài sẽ được phát lại (không gây hại nhưng dùng hết số lần thử).
 

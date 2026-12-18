@@ -63,7 +63,7 @@ php artisan queue:listen
 
 > `--queue=default,exment-storage,meili-reindex`의 "meili-reindex"는 전문 검색(Meilisearch)의 인덱스를 다시 만드는 큐입니다. `php artisan exment:meili-setup`이 `.env`의 `MEILISEARCH_REINDEX_QUEUE`에 설정합니다. 없으면 이 큐의 작업이 영영 실행되지 않고, 오류도 나오지 않습니다. Meilisearch를 쓰지 않을 때도 그대로 두면 됩니다. `.env`에서 큐 이름을 바꿨다면 그 이름을 쓰십시오.
 
-> "exment-storage"는 테이블 저장 방식 변환(유형 지정 열, v8.0부터)의 큐입니다. 없으면 변환이 진행되지 않습니다. 변환을 쓰지 않을 때도 그대로 두면 됩니다. `.env`의 `EXMENT_STORAGE_QUEUE`로 큐의 이름을 바꾼 경우에는 그 이름으로 하십시오. `default`를 앞에 두면 변환에 시간이 걸리는 동안에도 알림 등 다른 작업이 덜 기다립니다.
+> "exment-storage"는 테이블 저장 방식 변환(물리 열, v8.0부터)의 큐입니다. 없으면 변환이 진행되지 않습니다. 변환을 쓰지 않을 때도 그대로 두면 됩니다. `.env`의 `EXMENT_STORAGE_QUEUE`로 큐의 이름을 바꾼 경우에는 그 이름으로 하십시오. `default`를 앞에 두면 변환에 시간이 걸리는 동안에도 알림 등 다른 작업이 덜 기다립니다.
 
 > 변환 작업 하나는 최대 600초 동안 실행됩니다. 느린 서버에서는 `config/queue.php`의 큐 연결의 `retry_after`를 600초보다 길게 하세요(database 큐의 기본값은 90초). 짧으면 긴 작업이 다시 배정됩니다(해는 없지만 재시도 횟수를 씁니다).
 

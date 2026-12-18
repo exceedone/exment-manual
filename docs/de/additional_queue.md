@@ -63,7 +63,7 @@ Wenn der Worker nicht ständig laufen kann, zum Beispiel auf einem Mietserver, l
 
 > „meili-reindex“ in `--queue=default,exment-storage,meili-reindex` ist die Queue, die den Index der Volltextsuche (Meilisearch) neu aufbaut; `php artisan exment:meili-setup` setzt sie als `MEILISEARCH_REINDEX_QUEUE` in `.env`. Ohne sie laufen die Jobs dieser Queue nie, und es erscheint kein Fehler. Ohne Meilisearch können Sie es so lassen. Wenn Sie die Queue in `.env` umbenannt haben, verwenden Sie diesen Namen.
 
-> „exment-storage“ ist die Queue der Umstellung der Tabellenspeicherung (typisierte Spalten, ab v8.0). Ohne sie geht die Umstellung nicht weiter. Ohne die Umstellung können Sie es so lassen. Wenn Sie die Queue mit `EXMENT_STORAGE_QUEUE` in `.env` umbenannt haben, verwenden Sie diesen Namen. Steht `default` vorn, warten Benachrichtigungen und andere Jobs weniger, während eine Umstellung lange dauert.
+> „exment-storage“ ist die Queue der Tabellenspeicher-Konvertierung (physische Spalten, ab v8.0). Ohne sie geht die Umstellung nicht weiter. Ohne die Umstellung können Sie es so lassen. Wenn Sie die Queue mit `EXMENT_STORAGE_QUEUE` in `.env` umbenannt haben, verwenden Sie diesen Namen. Steht `default` vorn, warten Benachrichtigungen und andere Jobs weniger, während eine Umstellung lange dauert.
 
 > Ein Umstellungsjob kann bis zu 600 Sekunden laufen. Setzen Sie auf einem langsamen Server `retry_after` der Queue-Verbindung in `config/queue.php` auf mehr als 600 Sekunden (Standard der database-Queue: 90); sonst wird ein langer Job erneut verteilt (harmlos, verbraucht aber seine Versuche).
 

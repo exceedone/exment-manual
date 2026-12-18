@@ -83,22 +83,22 @@ Cột trạng thái hiện như sau.
 | Plugin trong mẫu | Mẫu mang theo các plugin mà bảng của nó cần ([Mẫu](/vi/template)) | `template_plugins` |
 | Site công khai | Biểu mẫu công khai cũng mở ở `forms` dưới tiền tố của site công khai (`EXMENT_PUBLIC_ROUTE_PREFIX`), ví dụ `/forms/...`. Các URL `/publicform/...` vẫn dùng được | `public_site` |
 | Tự động hóa | Lấy việc tạo hoặc cập nhật dữ liệu, quy trình, giờ cố định hoặc nút làm điều kiện kích hoạt, tự động cập nhật giá trị, tạo dữ liệu, gửi thông báo và webhook. Chỉ quản trị viên hệ thống dùng được. [Tự động hóa](/vi/automation) | `automations` |
-| Cột có kiểu (chuyển đổi cách lưu) | Thử nghiệm. Xem bên dưới | `storage_conversion` |
+| Cột vật lý (chuyển đổi cách lưu) | Thử nghiệm. Xem bên dưới | `storage_conversion` |
 
-#### Cột có kiểu (chuyển đổi cách lưu, thử nghiệm)
+#### Cột vật lý (chuyển đổi cách lưu, thử nghiệm)
 Các cột một giá trị của bảng có thể được lưu trong cột thông thường thay vì JSON, để tìm kiếm, sắp xếp và tính tổng dùng được chỉ mục. Đây là tính năng thử nghiệm và tắt theo mặc định.
 
 1. Đặt `EXMENT_STORAGE_CONVERSION_ENABLED=true` trong `.env`, rồi chạy `php artisan config:clear` và `php artisan queue:restart`. Trước đó, tính năng không có trong danh sách và không mở được trang của nó.
 2. Chạy một queue worker nhận hàng đợi lưu trữ, ví dụ `php artisan queue:work --queue=exment-storage,default`. Bắt buộc phải có queue worker. Với `QUEUE_CONNECTION=sync`, nút "Chuẩn bị cột vật lý" bị tắt. Nếu cùng một worker còn chạy các việc khác, hãy thêm `exment-storage` vào `--queue=` ([Thực hiện trễ xử lý thông báo](/vi/additional_queue)).
-3. Bật "Cột có kiểu (chuyển đổi cách lưu)" trên trang này.
+3. Bật "Cột vật lý (chuyển đổi cách lưu)" trên trang này.
 4. Mở "Chuyển đổi cách lưu bảng" (trong "Quản trị: Cài đặt") và chuyển đổi bảng từng bước (chuẩn bị, sao chép, kiểm tra, chuyển, dọn dẹp). Bước nào cũng quay lại JSON được.
 
 - <span class="red bold">Hãy sao lưu trước khi chuyển đổi.</span>
 - Cột có nhiều giá trị vẫn ở JSON. Trên MariaDB, bộ lọc trên cột lựa chọn chưa nhanh hơn.
-- Với `EXMENT_STORAGE_NEW_TABLE_MODE=column`, bảng mới được tạo bằng cột có kiểu (chỉ khi cả hai công tắc đều bật).
+- Với `EXMENT_STORAGE_NEW_TABLE_MODE=column`, bảng mới được tạo bằng cột vật lý (chỉ khi cả hai công tắc đều bật).
 - Trước bước sao chép ("Bắt đầu backfill"), hãy đánh dấu tất cả các ô của "Xác nhận rằng các tiến trình ghi trực tiếp đã dừng hoặc bị loại trừ" và điền "Nội dung đã thực hiện". Nếu thiếu mục nào, bước này không chạy tiếp. Khi chuyển và khi quay lại đọc từ JSON cũng vậy.
 - Mức tham khảo về thời gian và ổ đĩa: trên một máy chủ thử nghiệm (MySQL 8), một bảng khoảng 500.000 dòng mất tổng cộng khoảng 12 phút (trong đó sao chép khoảng 608 giây). Bảng dùng cột vật lý vẫn giữ cả bản sao JSON, nên dữ liệu chiếm khoảng 1,8 lần dung lượng ổ đĩa (cả sau khi chuyển đổi và với bảng được tạo bằng cột vật lý ngay từ đầu). Đây là số liệu ước chừng đo trên một máy chủ thử nghiệm; sẽ khác tùy máy chủ và dữ liệu.
-- Từ v8.0, trên MySQL 8 và MariaDB, bảng mới được tạo bằng cột có kiểu (cột vật lý). Các bảng hiện có không thay đổi. Trong [Thiết lập hệ thống](/vi/system_setting), mục "Cách lưu của bảng mới" cho phép tạo bảng mới bằng JSON trở lại. Nếu plugin tự làm hoặc hệ thống khác đọc hoặc ghi trực tiếp JSON của các giá trị bằng SQL, hãy chọn JSON.
+- Từ v8.0, trên MySQL 8 và MariaDB, bảng mới được tạo bằng cột vật lý. Các bảng hiện có không thay đổi. Trong [Thiết lập hệ thống](/vi/system_setting), mục "Cách lưu của bảng mới" cho phép tạo bảng mới bằng JSON trở lại. Nếu plugin tự làm hoặc hệ thống khác đọc hoặc ghi trực tiếp JSON của các giá trị bằng SQL, hãy chọn JSON.
 
 ## Plugin
 Các plugin đã cài đặt cũng nằm trên cùng màn hình.  
