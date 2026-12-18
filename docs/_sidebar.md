@@ -136,6 +136,7 @@
   * [API for members](/api_members)
   * [MCP server (use from AI)](/mcp)
   * [BYO AI: AI agents](/byo_ai)
+  * [BYO AI security](/byo_ai_security)
   * [Plugin](/plugin)
     * [Official plugins and packs](/plugin_official)
       * [Packs](/pack)
