@@ -108,6 +108,7 @@ Only the counts and the tools, never the arguments. It can be downloaded as CSV 
 ## Related
 - [API keys](/api_key)
 - [BYO AI: AI agents](/byo_ai) (v8.0.0 or later: let your own AI do part of the work, masking)
+- [Approval of the changes](/change_approval) (v8.0.x, after v8.0.0: what an AI makes with MCP is made after a person approves it)
 - [Feature Management](/feature)
 - [API setting](/api)
 - [Developing with AI coding tools](/develop_ai)
