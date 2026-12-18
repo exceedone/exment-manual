@@ -58,19 +58,19 @@ Exment 本体的新功能。现在有下面这些。
 | 模板中的插件 | 模板带上其表所需的插件（[模板](/zh/template)） | `template_plugins` |
 | 公开站点 | 公开表单也可在公开站点前缀（`EXMENT_PUBLIC_ROUTE_PREFIX`）之下的 `forms` 打开，例如 `/forms/...`。`/publicform/...` 的 URL 继续可用 | `public_site` |
 | 业务自动化 | 以数据的创建・更新、工作流、固定时间、按钮为触发条件，自动进行值的更新・数据的创建・通知・Webhook。只有系统管理员可以使用。[业务自动化](/zh/automation) | `automations` |
-| 类型列（存储方式转换） | 试验性功能。见下文 | `storage_conversion` |
+| 物理列（存储方式转换） | 试验性功能。见下文 | `storage_conversion` |
 
-#### 类型列（存储方式转换，试验性）
+#### 物理列（存储方式转换，试验性）
 表的单值列可以保存在普通列中而不是 JSON 中，使搜索、排序和汇总可以使用索引。这是试验性功能，默认关闭。
 
 1. 在 `.env` 中设置 `EXMENT_STORAGE_CONVERSION_ENABLED=true`，然后运行 `php artisan config:clear` 和 `php artisan queue:restart`。在此之前，该功能不在列表中，其页面也无法打开。
 2. 运行处理存储队列的队列 worker，例如 `php artisan queue:work --queue=exment-storage,default`。
-3. 在此页面开启“类型列（存储方式转换）”。
-4. 打开“表存储方式转换”（在“管理：设置”中），逐步转换表（准备、复制、验证、切换、清理）。每一步都可以回到 JSON。
+3. 在此页面开启“物理列（存储方式转换）”。
+4. 打开“表存储转换”（在“管理：设置”中），逐步转换表（准备、复制、验证、切换、清理）。每一步都可以回到 JSON。
 
 - <span class="red bold">转换前请务必备份。</span>
 - 多值列仍保存在 JSON 中。在 MariaDB 上，选择列的筛选暂时不会变快。
-- 设置 `EXMENT_STORAGE_NEW_TABLE_MODE=column` 后，新表以类型列创建（仅在两个开关都开启时）。
+- 设置 `EXMENT_STORAGE_NEW_TABLE_MODE=column` 后，新表以物理列创建（仅在两个开关都开启时）。
 
 ## 插件
 已安装的插件也排列在同一个页面中。  

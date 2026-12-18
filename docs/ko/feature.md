@@ -58,19 +58,19 @@ Exment 본체의 새 기능입니다. 지금은 다음이 있습니다.
 | 템플릿의 플러그인 | 템플릿에 테이블이 쓰는 플러그인을 넣습니다([템플릿](/ko/template)) | `template_plugins` |
 | 공개 사이트 | 공개 폼을 공개 사이트의 URL 앞부분(`EXMENT_PUBLIC_ROUTE_PREFIX`) 아래의 `forms`에서도 엽니다(예: `/forms/...`). `/publicform/...` URL도 그대로 쓸 수 있습니다 | `public_site` |
 | 업무 자동화 | 데이터의 작성·갱신, 워크플로, 정해진 시각, 버튼을 계기로 값 갱신·데이터 작성·알림·Webhook을 자동으로 실행합니다. 시스템 관리자만 사용할 수 있습니다. [업무 자동화](/ko/automation) | `automations` |
-| 유형 지정 열(저장 방식 변환) | 시험 기능입니다. 아래를 보십시오 | `storage_conversion` |
+| 물리 열(저장 방식 변환) | 시험 기능입니다. 아래를 보십시오 | `storage_conversion` |
 
-#### 유형 지정 열(저장 방식 변환, 시험 기능)
+#### 물리 열(저장 방식 변환, 시험 기능)
 테이블의 단일 값 열을 JSON이 아니라 일반 열에 저장할 수 있습니다. 검색·정렬·집계에서 인덱스를 쓸 수 있게 됩니다. 시험 기능이며 처음에는 꺼져 있습니다.
 
 1. `.env`에 `EXMENT_STORAGE_CONVERSION_ENABLED=true`를 쓰고 `php artisan config:clear`와 `php artisan queue:restart`를 실행합니다. 그 전에는 이 기능이 목록에 나오지 않고 화면도 열 수 없습니다.
 2. 변환 큐를 받는 큐 워커를 실행합니다(예: `php artisan queue:work --queue=exment-storage,default`).
-3. 이 화면에서 "유형 지정 열(저장 방식 변환)"을 켭니다.
+3. 이 화면에서 "물리 열(저장 방식 변환)"을 켭니다.
 4. "테이블 저장 방식 변환"("관리: 설정" 안)을 열고 테이블을 한 단계씩 변환합니다(준비·복사·확인·전환·정리). 어느 단계에서도 JSON으로 되돌릴 수 있습니다.
 
 - <span class="red bold">변환하기 전에 반드시 백업을 받으십시오.</span>
 - 여러 값을 가지는 열은 JSON 그대로입니다. MariaDB에서는 선택 열의 필터가 아직 빨라지지 않습니다.
-- `EXMENT_STORAGE_NEW_TABLE_MODE=column`으로 하면 새 테이블을 유형 지정 열로 만듭니다(두 스위치가 모두 켜져 있을 때만).
+- `EXMENT_STORAGE_NEW_TABLE_MODE=column`으로 하면 새 테이블을 물리 열로 만듭니다(두 스위치가 모두 켜져 있을 때만).
 
 ## 플러그인
 설치한 플러그인도 같은 화면에 나란히 나옵니다.  

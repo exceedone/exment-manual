@@ -58,19 +58,19 @@ In der Spalte „Zustand“ steht Folgendes.
 | Plugins in Vorlagen | Eine Vorlage bringt die Plugins mit, die ihre Tabellen brauchen ([Vorlage](/de/template)) | `template_plugins` |
 | Öffentliche Site | Öffentliche Formulare öffnen sich auch unter `forms` unter dem Präfix der öffentlichen Site (`EXMENT_PUBLIC_ROUTE_PREFIX`), z. B. `/forms/...`. Die URLs `/publicform/...` funktionieren weiter | `public_site` |
 | Automatisierungen | Mit dem Erstellen oder Ändern von Daten, einem Workflow, einer festen Zeit oder einer Schaltfläche als Auslöser werden automatisch Werte geändert, Daten erstellt sowie Benachrichtigungen und Webhooks gesendet. Nur Systemadministratoren können sie nutzen. [Automatisierungen](/de/automation) | `automations` |
-| Typisierte Spalten (Speicherkonvertierung) | Experimentell. Siehe unten | `storage_conversion` |
+| Physische Spalten (Speicherkonvertierung) | Experimentell. Siehe unten | `storage_conversion` |
 
-#### Typisierte Spalten (Speicherkonvertierung, experimentell)
+#### Physische Spalten (Speicherkonvertierung, experimentell)
 Die einwertigen Spalten einer Tabelle können statt in JSON in normalen Spalten gespeichert werden, damit Suche, Sortierung und Summen Indizes nutzen können. Die Funktion ist experimentell und standardmäßig aus.
 
 1. Setzen Sie `EXMENT_STORAGE_CONVERSION_ENABLED=true` in `.env` und führen Sie `php artisan config:clear` und `php artisan queue:restart` aus. Bis dahin wird die Funktion nicht aufgeführt und ihre Seite lässt sich nicht öffnen.
 2. Starten Sie einen Queue-Worker, der die Speicher-Queue abarbeitet, z. B. `php artisan queue:work --queue=exment-storage,default`.
-3. Schalten Sie auf dieser Seite „Typisierte Spalten (Speicherkonvertierung)“ ein.
-4. Öffnen Sie „Umstellung der Tabellenspeicherung“ (in „Verwaltung: Einstellungen“) und stellen Sie eine Tabelle Schritt für Schritt um (vorbereiten, kopieren, prüfen, umschalten, aufräumen). Jeder Schritt kann zu JSON zurückkehren.
+3. Schalten Sie auf dieser Seite „Physische Spalten (Speicherkonvertierung)“ ein.
+4. Öffnen Sie „Tabellenspeicher-Konvertierung“ (in „Verwaltung: Einstellungen“) und stellen Sie eine Tabelle Schritt für Schritt um (vorbereiten, kopieren, prüfen, umschalten, aufräumen). Jeder Schritt kann zu JSON zurückkehren.
 
 - <span class="red bold">Erstellen Sie vor der Umstellung eine Sicherung.</span>
 - Spalten mit mehreren Werten bleiben in JSON. Unter MariaDB werden Filter auf Auswahlspalten noch nicht schneller.
-- Mit `EXMENT_STORAGE_NEW_TABLE_MODE=column` werden neue Tabellen mit typisierten Spalten angelegt (nur solange beide Schalter an sind).
+- Mit `EXMENT_STORAGE_NEW_TABLE_MODE=column` werden neue Tabellen mit physischen Spalten angelegt (nur solange beide Schalter an sind).
 
 ## Plugins
 Auch die installierten Plugins stehen im selben Bildschirm.  

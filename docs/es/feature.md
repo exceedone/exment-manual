@@ -58,19 +58,19 @@ En la columna «Estado» aparece lo siguiente.
 | Plugins en plantillas | Una plantilla lleva los plugins que necesitan sus tablas ([Plantilla](/es/template)) | `template_plugins` |
 | Sitio público | Los formularios públicos también se abren en `forms` bajo el prefijo del sitio público (`EXMENT_PUBLIC_ROUTE_PREFIX`), p. ej. `/forms/...`. Las URL `/publicform/...` siguen funcionando | `public_site` |
 | Automatizaciones | Con la creación o actualización de datos, un flujo de trabajo, una hora fija o un botón como disparador, actualiza valores, crea datos y envía notificaciones y webhooks automáticamente. Solo los administradores del sistema pueden usarla. [Automatizaciones](/es/automation) | `automations` |
-| Columnas tipadas (conversión de almacenamiento) | Experimental. Vea abajo | `storage_conversion` |
+| Columnas físicas (conversión de almacenamiento) | Experimental. Vea abajo | `storage_conversion` |
 
-#### Columnas tipadas (conversión de almacenamiento, experimental)
+#### Columnas físicas (conversión de almacenamiento, experimental)
 Las columnas de un solo valor de una tabla pueden guardarse en columnas normales en lugar de JSON, para que la búsqueda, el orden y los totales usen índices. Es experimental y está apagado por defecto.
 
 1. Ponga `EXMENT_STORAGE_CONVERSION_ENABLED=true` en `.env` y ejecute `php artisan config:clear` y `php artisan queue:restart`. Hasta entonces, la función no aparece en la lista y su página no se puede abrir.
 2. Ejecute un worker de cola que tome la cola de almacenamiento, p. ej. `php artisan queue:work --queue=exment-storage,default`.
-3. Active «Columnas tipadas (conversión de almacenamiento)» en esta página.
+3. Active «Columnas físicas (conversión de almacenamiento)» en esta página.
 4. Abra «Conversión del almacenamiento de tablas» (en «Administración: Configuración») y convierta una tabla paso a paso (preparar, copiar, verificar, cambiar, limpiar). Cada paso puede volver a JSON.
 
 - <span class="red bold">Haga una copia de seguridad antes de convertir.</span>
 - Las columnas con varios valores se quedan en JSON. En MariaDB, los filtros sobre columnas de selección todavía no son más rápidos.
-- Con `EXMENT_STORAGE_NEW_TABLE_MODE=column`, las tablas nuevas se crean con columnas tipadas (solo mientras los dos interruptores están activados).
+- Con `EXMENT_STORAGE_NEW_TABLE_MODE=column`, las tablas nuevas se crean con columnas físicas (solo mientras los dos interruptores están activados).
 
 ## Plugins
 Los plugins instalados también aparecen en la misma pantalla.  

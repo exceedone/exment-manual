@@ -13,22 +13,22 @@ Hier stehen nur die Felder für die Speicherart der Tabellen (ab 8.0). Die übri
 
 | Feld | Pflicht | Typen | Beschreibung |
 | ---- | ---- | ---- | ---- |
-| storage_column_ready | | alle | Ab 8.0. Bei `true` folgen die neuen Tabellen, die dieses Plugin erstellt, der Einstellung „Speicherart neuer Tabellen“ der Website (typisierte Spalten). Ohne den Eintrag sind sie JSON. [Details](#storage-column-ready-und-storage-mode) |
+| storage_column_ready | | alle | Ab 8.0. Bei `true` folgen die neuen Tabellen, die dieses Plugin erstellt, der Einstellung „Speicherung neuer Tabellen“ der Website (physische Spalten). Ohne den Eintrag sind sie JSON. [Details](#storage-column-ready-und-storage-mode) |
 | storage_mode | | alle | Ab 8.0. Bei `json` sind die Tabellen, die dieses Plugin erstellt, immer JSON (stärker als `storage_column_ready`) |
 
 ### storage_column_ready und storage_mode
-Ab Exment 8.0 können die Werte einer Tabelle auch in typisierten Spalten liegen (für jede Spalte eine Datenbankspalte mit eigenem Typ). Ein Plugin, das direkt in die Datenbank schreibt, könnte die typisierten Spalten verfälschen. Darum erhalten die Tabellen eines Plugins nur dann typisierte Spalten, wenn das Plugin erklärt, dass es dafür bereit ist.
+Ab Exment 8.0 können die Werte einer Tabelle auch in physischen Spalten liegen (für jede Spalte eine Datenbankspalte mit eigenem Typ). Ein Plugin, das direkt in die Datenbank schreibt, könnte die physischen Spalten verfälschen. Darum erhalten die Tabellen eines Plugins nur dann physische Spalten, wenn das Plugin erklärt, dass es dafür bereit ist.
 
 - Betroffen sind nur die **neuen Tabellen**, die dieses Plugin erstellt (die Vorlagen in `templates` und Vorlagen, die der Einrichtungs- oder Aktualisierungscode des Plugins importiert).
-- Vorhandene JSON-Tabellen ändern sich nicht. Um sie auf typisierte Spalten umzustellen, wandelt der Administrator sie auf der Seite der Speicherumwandlung um.
+- Vorhandene JSON-Tabellen ändern sich nicht. Um sie auf physische Spalten umzustellen, wandelt der Administrator sie auf der Seite „Tabellenspeicher-Konvertierung“ um.
 - Mit `"storage_mode": "json"` bleiben die Tabellen JSON, auch wenn `storage_column_ready` gesetzt ist.
 
 Prüfen Sie vor `"storage_column_ready": true` alle folgenden Punkte.
 
 1. Das Plugin schreibt nie direkt in die Tabellen der benutzerdefinierten Daten (Tabellen, deren Name mit `exm__` beginnt): kein `DB::table(...)->insert / update`, kein reines SQL, kein `JSON_SET` auf `value`.
 2. Jedes Speichern läuft über die Modelle von Exment (`save()` von `CustomValue`) oder über die Sammelschreibvorgänge von Exment (`ValueBulkWriter`).
-3. Eine Migration oder ein Import, der Zeilen direkt einfügen muss, schreibt die typisierten Spalten mit der Projektion von Exment (`Exceedone\Exment\Services\Storage\Projection`) mit, wie die Datenmigration von ExmentPM.
-4. Einrichtung, Speichern, Lesen sowie Sortieren und Filtern der Listen wurden mit einer Tabelle auf typisierten Spalten ausprobiert.
+3. Eine Migration oder ein Import, der Zeilen direkt einfügen muss, schreibt die physischen Spalten mit der Projektion von Exment (`Exceedone\Exment\Services\Storage\Projection`) mit, wie die Datenmigration von ExmentPM.
+4. Einrichtung, Speichern, Lesen sowie Sortieren und Filtern der Listen wurden mit einer Tabelle auf physischen Spalten ausprobiert.
 
 Der Administrator kann eine Tabelle, die ein Plugin ohne diese Erklärung erstellt hat, trotzdem umwandeln. Klären Sie in diesem Fall vorher mit dem Autor, dass das Plugin nicht direkt in die Tabelle schreibt.
 

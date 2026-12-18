@@ -106,19 +106,19 @@ Note: whether the API, the public forms and others are used is in the [System se
 | Plugins in templates | A template carries the plugins its tables need ([Template](/template)) | `template_plugins` |
 | Public site | Public forms also open at `forms` under the prefix of the public site (`EXMENT_PUBLIC_ROUTE_PREFIX`), e.g. `/forms/...`. The URLs `/publicform/...` keep working | `public_site` |
 | Automations | With the creation or update of data, a workflow, a set time or a button as the trigger, updates values, makes data, and sends notifications and webhooks automatically. Only system administrators can use it. [Automations](/automation) | `automations` |
-| Typed columns (storage conversion) | Experimental. See below | `storage_conversion` |
+| Physical columns (storage conversion) | Experimental. See below | `storage_conversion` |
 
-#### Typed columns (storage conversion, experimental)
+#### Physical columns (storage conversion, experimental)
 The single-valued columns of a table can be kept in ordinary columns instead of JSON, so that search, sort and totals can use indexes. It is experimental and off by default.
 
 1. Set `EXMENT_STORAGE_CONVERSION_ENABLED=true` in `.env`, then run `php artisan config:clear` and `php artisan queue:restart`. Until then, the feature is not listed and its page cannot be opened.
 2. Run a queue worker that takes the storage queue, e.g. `php artisan queue:work --queue=exment-storage,default`.
-3. Turn on "Typed columns (storage conversion)" on this page.
+3. Turn on "Physical columns (storage conversion)" on this page.
 4. Open "Table Storage Conversion" (in "Admin: Settings") and convert a table step by step (prepare, copy, verify, switch, clean up). Each step can go back to JSON.
 
 - <span class="red bold">Take a backup before converting.</span>
 - Columns with more than one value stay in JSON. On MariaDB, filters on select columns are not faster yet.
-- With `EXMENT_STORAGE_NEW_TABLE_MODE=column`, new tables are made with typed columns (only while both switches are on).
+- With `EXMENT_STORAGE_NEW_TABLE_MODE=column`, new tables are made with physical columns (only while both switches are on).
 
 ## Plugins
 The installed plugins are on the same page.  
