@@ -76,6 +76,7 @@ The Webhook URL of the notify action "Microsoft Teams" can be the URL of a Teams
 
 
 ## How to set the Slack ID
+<a id="slack-idsettingmethod"></a>
 This is the setting for mentioning a particular person on Slack (a mention is a call addressed to that person).  
 Make a column that holds the Slack ID of each user, and select that column in the system setting. Do this only once, at the beginning.
 

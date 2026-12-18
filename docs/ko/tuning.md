@@ -101,7 +101,7 @@ SESSION_DRIVER=redis
 # .env
 QUEUE_CONNECTION=database
 # 워커를 계속 실행한다
-php artisan queue:work --tries=3
+php artisan queue:work --queue=default,exment-storage --tries=3
 ~~~
 
 ### 대시보드 집계 캐시(EXMENT_DASHBOARD_CACHE_SECONDS)

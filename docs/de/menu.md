@@ -57,7 +57,7 @@ Eine neu mit v8.0.0 installierte Website legt die Einstellungen in acht Gruppen 
 | Verwaltung: Automatisierung | Workflow, Automatisierungen, Geplante Aufgaben, Datensynchronisierung |
 | Verwaltung: Darstellung | Erscheinungsbild, Menü |
 | Verwaltung: Plugins | Plugin |
-| Verwaltung: Einstellungen | Systemeinstellungen, Funktionsverwaltung, Einstellungen zur Sicherheitsabfrage, Optimierung, Wartungsmodus, Umstellung der Tabellenspeicherung |
+| Verwaltung: Einstellungen | Systemeinstellungen, Funktionsverwaltung, Einstellungen zur Sicherheitsabfrage, Optimierung, Wartungsmodus, Tabellenspeicher-Konvertierung |
 | Verwaltung: Protokolle & Prüfung | Protokollverwaltung, Betriebsprotokoll, Protokollwarnungen, Manipulationserkennung der Protokolle, Einblicke, Sicherheitsprüfung |
 | Verwaltung: Werkzeuge | Sicherung, Ausdünnen älterer Dateiversionen, Speichernutzung, Fehlgeschlagene Mails und Warteschlange |
 

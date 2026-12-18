@@ -3,3 +3,4 @@ src/
 .vitepress/cache/
 .vitepress/dist/
 .vitepress/sidebar.json
+.vitepress/lang-pages.json

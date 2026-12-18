@@ -158,7 +158,7 @@ Den [Aufgabenplan](/de/additional_task_schedule) stellen Sie in der Verwaltungso
 Für die Warteschlange ([Verzögerte Ausführung von Benachrichtigungen](/de/additional_queue)) können Sie auf einem Mietserver keinen Worker einrichten, der ständig läuft. Lassen Sie `QUEUE_CONNECTION` in der `.env` auf `sync` (dem Wert bei der Installation). Wenn Sie doch `database` einstellen, lassen Sie cron jede Minute die angesammelten Jobs abarbeiten.
 
 ~~~
-* * * * * cd /home/(Server-ID)/(Domainname)/laravel/exment && nice -n 15 /usr/bin/php8.3 artisan queue:work --stop-when-empty --max-time=50 >> /dev/null 2>&1
+* * * * * cd /home/(Server-ID)/(Domainname)/laravel/exment && nice -n 15 /usr/bin/php8.3 artisan queue:work --queue=default,exment-storage --stop-when-empty --max-time=50 >> /dev/null 2>&1
 ~~~
 
 

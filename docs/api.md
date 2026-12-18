@@ -122,7 +122,7 @@ http(s)://(Exment URL)/api_setting
 
 
 - After saving, the Client ID and Client Secret required for authentication are displayed. Copy them.  
-※The Client Secret is displayed by clicking the eye icon.
+※From v8.0, the Client Secret is shown only once: on this page right after saving (click the eye icon to display it). Once you leave the page, it cannot be shown again. Copy it now.
 
 ![API authentication screen](img/api/api_setting3.png)  
 
@@ -241,7 +241,7 @@ http(s)://(Exment URL)/api_setting
 
 
 - After saving, the Client ID and Client Secret required for authentication are displayed. Copy them.  
-※The Client Secret is displayed by clicking the eye icon.
+※From v8.0, the Client Secret is shown only once: on this page right after saving (click the eye icon to display it). Once you leave the page, it cannot be shown again. Copy it now.
 
 ![API authentication screen](img/api/api_setting5.png)  
 
@@ -362,7 +362,7 @@ http(s)://(Exment URL)/api_setting
 
 
 - After saving, the Client ID, Client Secret and API key required for authentication are displayed. Copy them.  
-※The Client Secret and the API key are displayed by clicking the eye icon.
+※The API key is displayed by clicking the eye icon. From v8.0, the Client Secret is shown only once: on this page right after saving (click the eye icon to display it). Once you leave the page, it cannot be shown again. Copy it now.
 
 ![API authentication screen](ja/img/api/api_setting6.png)  
 
@@ -396,6 +396,11 @@ Content-Type: application/json
 
 Use this access token to execute the API.
 
+
+## Keeping the Client Secret (from v8.0)
+- `php artisan exment:update` of v8.0 stores the Client Secrets again as hashes. The API clients you use keep working.
+- The screen shows a Client Secret only once: on the page right after the client is made and saved. Note it at that time. When you open the client later, it shows `********`. If you did not note it, make a new client in "API Setting" and set its new Client ID and Client Secret (and the API key, for the API Key format) in the programs that use the API.
+- If you go back to v7.3 with the v8.0 database, the API clients cannot sign in (the Client Secrets are hashes). To go back, restore the database from the backup taken before the update. See [Update to v8.0.0](/update/v8_0_0).
 
 ## API execution method
 To execute the API, add the following to the request header.

@@ -158,7 +158,7 @@ Xserver에서는 웹(관리 화면의 "PHP Ver.切替"에서 선택한 PHP)과, 
 큐([알림 처리의 지연 실행](/ko/additional_queue))는 임대 서버에서는 항상 동작하는 워커를 둘 수 없습니다. `.env`의 `QUEUE_CONNECTION`은 `sync`(설치했을 때의 값) 그대로 두십시오. `database`로 할 때는 cron으로 매분, 쌓인 작업을 처리합니다.
 
 ~~~
-* * * * * cd /home/(서버 ID)/(도메인 이름)/laravel/exment && nice -n 15 /usr/bin/php8.3 artisan queue:work --stop-when-empty --max-time=50 >> /dev/null 2>&1
+* * * * * cd /home/(서버 ID)/(도메인 이름)/laravel/exment && nice -n 15 /usr/bin/php8.3 artisan queue:work --queue=default,exment-storage --stop-when-empty --max-time=50 >> /dev/null 2>&1
 ~~~
 
 

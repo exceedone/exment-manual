@@ -8,6 +8,30 @@
 
 
 
+## config.json 항목
+여기에는 테이블 저장 방식에 관한 항목(8.0부터)만 있습니다. 다른 항목은 [영어 페이지](/plugin_reference)를 보세요.
+
+| 항목 | 필수 | 사용하는 종류 | 설명 |
+| ---- | ---- | ---- | ---- |
+| storage_column_ready | | 모두 | 8.0부터. `true`이면 이 플러그인이 만드는 새 테이블이 사이트의 "새 테이블의 저장 방식"(물리 열)을 따릅니다. 쓰지 않으면 JSON입니다. [자세히](#storage-column-ready와-storage-mode) |
+| storage_mode | | 모두 | 8.0부터. `json`이면 이 플러그인이 만드는 테이블은 항상 JSON입니다(`storage_column_ready`보다 우선) |
+
+### storage_column_ready와 storage_mode
+Exment 8.0부터는 테이블의 값을 물리 열(열마다 자기 형식을 가진 데이터베이스의 열)에도 가질 수 있습니다. 플러그인이 데이터베이스에 직접 쓰면 물리 열의 값이 어긋날 수 있으므로, 플러그인이 만드는 테이블은 플러그인이 대응을 선언했을 때만 물리 열이 됩니다.
+
+- 대상은 이 플러그인이 만드는 **새 테이블**뿐입니다(`templates`의 템플릿, 설정이나 업그레이드 코드에서 가져오는 템플릿).
+- 이미 있는 JSON 테이블은 바뀌지 않습니다. 물리 열로 바꿀 때는 관리자가 "테이블 저장 방식 변환" 화면에서 변환합니다.
+- `"storage_mode": "json"`이면 `storage_column_ready`가 있어도 JSON입니다.
+
+`"storage_column_ready": true`를 쓰기 전에 다음을 모두 확인하세요.
+
+1. 사용자 정의 데이터의 테이블(이름이 `exm__`로 시작하는 테이블)에 직접 쓰지 않을 것. `DB::table(...)->insert / update`, 직접 쓴 SQL, `value`에 대한 `JSON_SET` 등을 사용하지 마세요.
+2. 저장은 모두 Exment의 모델(`CustomValue`의 `save()`)이나 Exment의 일괄 쓰기(`ValueBulkWriter`)를 거칠 것.
+3. 이전이나 가져오기에서 어쩔 수 없이 행을 직접 넣을 때는, Exment의 변환(`Exceedone\Exment\Services\Storage\Projection`)으로 물리 열의 값도 함께 쓸 것(ExmentPM의 데이터 이전이 이 방법입니다).
+4. 물리 열의 테이블에서 설정, 저장, 읽기, 목록의 정렬과 필터를 시험해 볼 것.
+
+선언하지 않은 플러그인이 만든 테이블도 관리자는 변환할 수 있습니다. 그때는 플러그인이 직접 쓰지 않는지 작성자에게 확인한 뒤에 변환하세요.
+
 ## PluginBase / 플러그인 공통 클래스
 
 ##### 속성

@@ -104,6 +104,7 @@ Beispiel: Die Relationseinstellung ist mit „Organisationsinformationen“ und 
 - Im CSV-Format und im Excel-Format steht in der 1. Zeile der Spaltenname (alphanumerisch) und in der 2. Zeile der Anzeigename der Spalte. Auch im CSV-Format hat der Kopf 2 Zeilen. Bitte beachten Sie das.  
 - Eine im CSV-Format ausgegebene Datei hat den Zeichensatz UTF-8, den Zeilenumbruch LF und kein BOM.  
 - Wenn wegen der Relationseinstellungen mehrere Datenlisten ausgegeben werden, sind es im Excel-Format mehrere Blätter. Im CSV-Format werden mehrere csv-Dateien in einer zip-Datei zusammengefasst.  
+- Für eine Tabelle mit vielen Zeilen empfehlen wir den Export im CSV-Format. Das Excel-Format (xlsx) wird vollständig im Arbeitsspeicher aufgebaut, bevor es geschrieben wird; bei einer sehr großen Tabelle kann deshalb der Arbeitsspeicher nicht ausreichen. Das CSV-Format wird jeweils eine bestimmte Zahl von Zeilen auf einmal gelesen und geschrieben; diese Zahl lässt sich mit `EXMENT_EXPORT_BATCH_SIZE` ändern ([Einstellungswerte](/de/config)).  
 
 
 ### Ausgabewerte beim Export ändern
