@@ -9,6 +9,14 @@
 - <span class="red bold">MCP の答えの電話番号・メールアドレスなどが「＊＊＊」になります。</span>伏せ字は初期値で「使う」です（更新したサイトも同じです）。AI に読ませたい形は、「BYO AI：伏せ字」の画面でオフにしてください。
 - 「サーバーで自動」の AI 作業者を使うときは、`composer require anthropic-ai/sdk` でパッケージを入れ、キューの `retry_after` を AI の作業の時間より長くしてください（[BYO AI：AI エージェント](/ja/byo_ai)の「サーバーで自動」）。
 
+## v7.3.18 (2026/12/XX)
+<span class="red bold">アップデートの手順</span>：バックアップを取り、いつもの `composer update`（zip で入れたサイトは新しい zip で差しかえ）のあと、`php artisan exment:update` を実行します。版が上がらないときは、[Exment の更新](/ja/update_vs_upgrade)をご覧ください。
+
+- データベースの更新はありません（migration はありません）。
+1. 改善
+    - データのエクスポート（CSV・XLSX。ビューのエクスポート、子テーブルつきの zip も）：v7.3.17 で、エクスポートが約 1 割遅くなっていたのを直しました（文字の列の値を 2 回書いていました）。値は 1 回だけ書き、列の設定もセルごとでなく列ごとに 1 回だけ読むようにしました。書き出すファイルの中身は前と同じです。当社の測定（10,089 行、3 回の中央値）で v7.3.16 とくらべて、CSV は MySQL で 47%（11.10 → 5.90 秒）、MariaDB で 54%（13.50 → 6.19 秒）、XLSX は MySQL で 27%（18.14 → 13.31 秒）、MariaDB で 37%（20.70 → 13.00 秒）短くなりました（[#3305](https://github.com/exceedone/exment/pull/3305)）
+    - MariaDB の集計ビュー・ダッシュボード：集計の SQL で、MariaDB が遅い道を選ぶことのある削除の列の索引を使わないようにしました。結果は同じです。当社の測定（MariaDB、5 回の中央値）では、集計ビュー・ダッシュボード・ログインが約 2〜5% 速くなりました。MySQL などほかのデータベースでは何も変わりません（[#3308](https://github.com/exceedone/exment/pull/3308)）
+
 ## v7.3.17 (2026/12/19)
 <span class="red bold">アップデートの手順</span>：バックアップを取り、いつもの `composer update`（zip で入れたサイトは新しい zip で差しかえ）のあと、`php artisan exment:update` を実行します。版が上がらないときは、[Exment の更新](/ja/update_vs_upgrade)をご覧ください。
 

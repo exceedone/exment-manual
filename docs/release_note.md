@@ -9,6 +9,14 @@
 - <span class="red bold">Phone numbers, mail addresses and the like in the MCP answers become "＊＊＊".</span> Masking is on by default, also on a site that was updated. Turn off the patterns the AI should read on the page "BYO AI: masking".
 - To use an AI worker "On the server", install the package with `composer require anthropic-ai/sdk` and make `retry_after` of the queue longer than an AI work ("On the server" in [BYO AI: AI agents](/byo_ai)).
 
+## v7.3.18 (2026/12/XX)
+<span class="red bold">How to update</span>: take a backup, run your usual `composer update` (sites installed from the zip: replace the files with the new zip), then run `php artisan exment:update`. If the version does not go up, see [Updating Exment](/update_vs_upgrade).
+
+- No database migration.
+1. Improvements
+    - Data export (CSV / XLSX, including views and child tables in a zip): v7.3.17 had made exports about 10% slower (the values of text columns were written twice). This is fixed: each value is written once, and the settings of each column are read once per column instead of once per cell. The exported files are the same as before. In our test (10,089 rows, median of 3 runs) compared with v7.3.16: CSV 47% less time on MySQL (11.10 → 5.90 s) and 54% less on MariaDB (13.50 → 6.19 s); XLSX 27% less on MySQL (18.14 → 13.31 s) and 37% less on MariaDB (20.70 → 13.00 s) ([#3305](https://github.com/exceedone/exment/pull/3305))
+    - Summary views and the dashboard on MariaDB: the SQL of summaries no longer uses the index on the deleted column, which MariaDB could pick for a slower plan. The results are the same. In our test (MariaDB, median of 5 runs) the summary view, the dashboard and the login were about 2–5% faster. Nothing changes on MySQL and other databases ([#3308](https://github.com/exceedone/exment/pull/3308))
+
 ## v7.3.17 (2026/12/19)
 <span class="red bold">How to update</span>: take a backup, run your usual `composer update` (sites installed from the zip: replace the files with the new zip), then run `php artisan exment:update`. If the version does not go up, see [Updating Exment](/update_vs_upgrade).
 
