@@ -478,8 +478,8 @@ Chi tiết vui lòng xem [tại đây](/vi/mailsend_setting).
 
 #### Thời gian bỏ qua thông báo email liên tiếp (phút)
 - Khóa thiết lập : EXMENT_NOTIFY_SAVED_SKIP_MINUTES
-- Giá trị mặc định : 5
-- Vai trò : Với thông báo email khi tạo mới hoặc cập nhật dữ liệu, nếu cùng một dữ liệu được cập nhật liên tiếp thì email từ lần thứ 2 trở đi bị bỏ qua. Đây là thời gian (phút) để xác định các thông báo liên tiếp đó.
+- Giá trị mặc định : 0 (không bỏ qua; mỗi lần lưu đều gửi thông báo)
+- Vai trò : Với thông báo email khi tạo mới hoặc cập nhật dữ liệu, nếu cùng một dữ liệu được cập nhật liên tiếp thì email từ lần thứ 2 trở đi bị bỏ qua. Đây là thời gian (phút) để xác định các thông báo liên tiếp đó. Muốn bỏ qua thì đặt giá trị trong `.env` (ví dụ `EXMENT_NOTIFY_SAVED_SKIP_MINUTES=5`).
 
 #### Mã hóa tệp đính kèm của email
 - Khóa thiết lập : EXMENT_ARCHIVE_MAIL_ATTACHMENT
