@@ -357,8 +357,8 @@ Para más detalles, consulte [esta página](/es/mailsend_setting).
 
 #### Tiempo durante el que se ignoran las notificaciones por correo seguidas (minutos)
 - Clave de configuración : EXMENT_NOTIFY_SAVED_SKIP_MINUTES
-- Valor predeterminado : 5
-- Función : En la notificación por correo al crear o actualizar datos, cuando el mismo dato se actualiza varias veces seguidas, se omiten los correos a partir del segundo. Es el tiempo (en minutos) con el que se decide qué notificaciones cuentan como seguidas.
+- Valor predeterminado : 0 (no se omite nada; se notifica cada vez que se guarda)
+- Función : En la notificación por correo al crear o actualizar datos, cuando el mismo dato se actualiza varias veces seguidas, se omiten los correos a partir del segundo. Es el tiempo (en minutos) con el que se decide qué notificaciones cuentan como seguidas. Para omitirlas, configúrelo en `.env` (por ejemplo, `EXMENT_NOTIFY_SAVED_SKIP_MINUTES=5`).
 
 #### Cifrar los archivos adjuntos del correo
 - Clave de configuración : EXMENT_ARCHIVE_MAIL_ATTACHMENT

@@ -158,7 +158,7 @@ Xserver では、Web で使われる PHP（管理画面の「PHP Ver.切替」�
 キュー（[通知処理の遅延実行](/ja/additional_queue)）については、レンタルサーバーでは常駐するワーカーを起動できません。`.env` の `QUEUE_CONNECTION` は `sync`（インストール時の値）のままにしてください。`database` にする場合は、cron で毎分、たまったジョブを処理します。
 
 ~~~
-* * * * * cd /home/(サーバーID)/(ドメイン名)/laravel/exment && nice -n 15 /usr/bin/php8.3 artisan queue:work --stop-when-empty --max-time=50 >> /dev/null 2>&1
+* * * * * cd /home/(サーバーID)/(ドメイン名)/laravel/exment && nice -n 15 /usr/bin/php8.3 artisan queue:work --queue=default,exment-storage --stop-when-empty --max-time=50 >> /dev/null 2>&1
 ~~~
 
 

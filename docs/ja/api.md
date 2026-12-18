@@ -122,7 +122,7 @@ http(s)://(ExmentのURL)/api_setting
 
 
 - 保存完了後、認証に必要なClient IDとClient Secretが表示されるので、コピーします。  
-※Client Secretは、目のアイコンをクリックすると表示されます。  
+※v8.0 から、Client Secret が出るのは、保存した直後のこの画面の 1 回だけです（目のアイコンをクリックすると表示されます）。画面を離れると、もう出せません。このときに必ず控えてください。  
 
 ![API認証画面](img/api/api_setting3.png)  
 
@@ -241,7 +241,7 @@ http(s)://(ExmentのURL)/api_setting
 
 
 - 保存完了後、認証に必要なClient IDとClient Secretが表示されるので、コピーします。  
-※Client Secretは、目のアイコンをクリックすると表示されます。  
+※v8.0 から、Client Secret が出るのは、保存した直後のこの画面の 1 回だけです（目のアイコンをクリックすると表示されます）。画面を離れると、もう出せません。このときに必ず控えてください。  
 
 ![API認証画面](img/api/api_setting5.png)  
 
@@ -362,7 +362,7 @@ http(s)://(ExmentのURL)/api_setting
 
 
 - 保存完了後、認証に必要なClient IDとClient Secret、APIキーが表示されるので、コピーします。  
-※Client Secret、APIキーは、目のアイコンをクリックすると表示されます。  
+※APIキーは、目のアイコンをクリックすると表示されます。Client Secret は、v8.0 から、保存した直後のこの画面の 1 回だけ出ます（目のアイコンをクリックすると表示されます）。画面を離れると、もう出せません。このときに必ず控えてください。  
 
 ![API認証画面](img/api/api_setting6.png)  
 
@@ -396,6 +396,11 @@ Content-Type: application/json
 
 このアクセストークンを使用して、APIを実行します。
 
+
+## Client Secret の控え（v8.0 から）
+- v8.0 の `php artisan exment:update` は、Client Secret をハッシュにして保存しなおします。今使っている API のクライアントは、そのまま動きます。
+- 画面に Client Secret が出るのは、クライアントを作って保存した直後の画面の 1 回だけです。そのときに控えてください。あとで開くと`********`と出ます。控えていないときは、「APIアプリ設定」で新しいクライアントを作り、新しい Client ID と Client Secret（APIキー形式のときは APIキーも）を、API を使うプログラムに設定してください。
+- v8.0 のデータベースのまま v7.3 に戻すと、API のクライアントはログインできません（Client Secret がハッシュになっているためです）。戻すときは、上げる前に取ったバックアップからデータベースを戻してください。[v8.0.0 へのアップデート](/ja/update/v8_0_0)をご覧ください。
 
 ## API実行方法
 APIの実行には、リクエストヘッダに、以下を追加します。  

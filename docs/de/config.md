@@ -357,8 +357,8 @@ Einzelheiten finden Sie [hier](/de/mailsend_setting).
 
 #### Zeit, in der aufeinanderfolgende E-Mail-Benachrichtigungen ignoriert werden (Minuten)
 - Einstellungsschlüssel : EXMENT_NOTIFY_SAVED_SKIP_MINUTES
-- Standardwert : 5
-- Aufgabe : Bei der E-Mail-Benachrichtigung über neu erstellte oder geänderte Daten werden bei aufeinanderfolgenden Änderungen desselben Datensatzes die E-Mails ab der zweiten übersprungen. Dies ist die Zeit (Minuten), nach der beurteilt wird, ob Benachrichtigungen aufeinanderfolgen.
+- Standardwert : 0 (nichts wird übersprungen; bei jedem Speichern wird benachrichtigt)
+- Aufgabe : Bei der E-Mail-Benachrichtigung über neu erstellte oder geänderte Daten werden bei aufeinanderfolgenden Änderungen desselben Datensatzes die E-Mails ab der zweiten übersprungen. Dies ist die Zeit (Minuten), nach der beurteilt wird, ob Benachrichtigungen aufeinanderfolgen. Um sie zu überspringen, setzen Sie den Wert in `.env` (z. B. `EXMENT_NOTIFY_SAVED_SKIP_MINUTES=5`).
 
 #### E-Mail-Anhänge verschlüsseln
 - Einstellungsschlüssel : EXMENT_ARCHIVE_MAIL_ATTACHMENT

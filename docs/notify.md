@@ -66,7 +66,7 @@ Exment notifies at the following times. Use it when you want to know about chang
 
 Note: by default the logged-in user who made the change is not notified. To notify that person too, set "Notify the worker" to YES in the notification.  
 Note: nothing is sent when data is imported, because that could send a very large number of notifications and mails.  
-Note: Exment does not notify about the same data again within 5 minutes (change it with `EXMENT_NOTIFY_SAVED_SKIP_MINUTES` in `.env`).
+Note: Exment notifies on every save of the same data. Only when you set `EXMENT_NOTIFY_SAVED_SKIP_MINUTES` in `.env` (for example `EXMENT_NOTIFY_SAVED_SKIP_MINUTES=5`), it does not notify about the same data again within that many minutes.
 
 ### Button
 A notification button is shown on the data details screen.  

@@ -64,13 +64,16 @@ Exment 本体的新功能。现在有下面这些。
 表的单值列可以保存在普通列中而不是 JSON 中，使搜索、排序和汇总可以使用索引。这是试验性功能，默认关闭。
 
 1. 在 `.env` 中设置 `EXMENT_STORAGE_CONVERSION_ENABLED=true`，然后运行 `php artisan config:clear` 和 `php artisan queue:restart`。在此之前，该功能不在列表中，其页面也无法打开。
-2. 运行处理存储队列的队列 worker，例如 `php artisan queue:work --queue=exment-storage,default`。
+2. 运行处理存储队列的队列 worker，例如 `php artisan queue:work --queue=exment-storage,default`。必须要有队列 worker。保持 `QUEUE_CONNECTION=sync` 时，“准备物理列”按钮无法点击。用同一个 worker 也处理其他任务时，请在 `--queue=` 中加上 `exment-storage`（[通知处理的延迟执行](/zh/additional_queue)）。
 3. 在此页面开启“物理列（存储方式转换）”。
 4. 打开“表存储转换”（在“管理：设置”中），逐步转换表（准备、复制、验证、切换、清理）。每一步都可以回到 JSON。
 
 - <span class="red bold">转换前请务必备份。</span>
 - 多值列仍保存在 JSON 中。在 MariaDB 上，选择列的筛选暂时不会变快。
 - 设置 `EXMENT_STORAGE_NEW_TABLE_MODE=column` 后，新表以物理列创建（仅在两个开关都开启时）。
+- 复制（“开始回填”）之前，请勾选“确认直接写入方已停止或已被排除”中的所有项目，并填写“已采取的措施”。缺少任何一项，都不会继续。切换以及改回从 JSON 读取时也一样。
+- 时间和磁盘的参考：在一台测试服务器（MySQL 8）上，约 50 万行的表总共用了约 12 分钟（其中复制约 608 秒）。物理列的表同时保留 JSON 副本，因此数据占用的磁盘约为 1.8 倍（转换之后，以及一开始就用物理列创建的表也是如此）。这是在一台测试服务器上测得的大致数字，会因服务器和数据而不同。
+- 从 v8.0 开始，在 MySQL 8 和 MariaDB 上，新建的表以物理列创建。现有的表不会改变。可以在[系统设置](/zh/system_setting)的“新表的存储方式”中，改回以 JSON 创建新表。如果自制插件或其他系统直接用 SQL 读写值的 JSON，请选择 JSON。
 
 ## 插件
 已安装的插件也排列在同一个页面中。  

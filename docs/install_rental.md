@@ -158,7 +158,7 @@ Set the [task schedule](/additional_task_schedule) in "Cron settings" on the Xse
 For the queue ([delayed notifications](/additional_queue)), a rental server cannot keep a worker running all the time. Keep `QUEUE_CONNECTION` in `.env` as `sync` (the value set at installation). If you use `database`, let cron clear the waiting jobs every minute.
 
 ~~~
-* * * * * cd /home/(server ID)/(domain name)/laravel/exment && nice -n 15 /usr/bin/php8.3 artisan queue:work --stop-when-empty --max-time=50 >> /dev/null 2>&1
+* * * * * cd /home/(server ID)/(domain name)/laravel/exment && nice -n 15 /usr/bin/php8.3 artisan queue:work --queue=default,exment-storage --stop-when-empty --max-time=50 >> /dev/null 2>&1
 ~~~
 
 
