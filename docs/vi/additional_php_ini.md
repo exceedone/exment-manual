@@ -112,4 +112,14 @@ php_value max_input_vars 3000
 
 3. Khởi động lại máy chủ.
 
+## Thiết lập khuyến nghị cho môi trường vận hành
+
+Trong php.ini của máy chủ vận hành, hãy đặt giá trị sau (php.ini dành cho môi trường vận hành đi kèm PHP, php.ini-production, đã có sẵn giá trị này).
+
+~~~
+zend.exception_ignore_args = On
+~~~
+
+Khi đó, nhật ký lỗi (stack trace) không ghi các giá trị truyền cho hàm, chẳng hạn mật khẩu.
+
 [←Quay lại danh sách thiết lập bổ sung](/vi/quickstart_more)
