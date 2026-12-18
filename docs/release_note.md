@@ -13,7 +13,7 @@
 - **Laravel 13**, **PHP 8.3 to 8.5** (8.4 recommended). Exment cannot be updated to 8.0 on PHP 8.2: update PHP first ([#2516](https://github.com/exceedone/exment/pull/2516)).
 - **Database: MySQL 8.0 or higher, MariaDB 10.11 or higher** (SQL Server 2016 or higher, no change). On an older database, `exment:update`, `exment:install` and the "Update" button of the dashboard stop without changing anything, and show the version required and yours ([#2648](https://github.com/exceedone/exment/pull/2648), [#2657](https://github.com/exceedone/exment/pull/2657), [#2699](https://github.com/exceedone/exment/pull/2699)).
 - **exceedone/exment-admin-core 3.x** (`^3.0`), the library of the admin screens ([#2516](https://github.com/exceedone/exment/pull/2516)).
-- **PhpSpreadsheet 2** (`^2.4.10`; 1.x cannot be installed on PHP 8.5). Reading Excel and CSV files uses openspout instead of spout, which is no longer developed ([#2646](https://github.com/exceedone/exment/pull/2646), [#2659](https://github.com/exceedone/exment/pull/2659)).
+- **PhpSpreadsheet 5** (`^5.13`; 1.x cannot be installed on PHP 8.5). Reading Excel and CSV files uses openspout instead of spout, which is no longer developed ([#2646](https://github.com/exceedone/exment/pull/2646), [#2659](https://github.com/exceedone/exment/pull/2659), [#3097](https://github.com/exceedone/exment/pull/3097)).
 - **The SAML login uses `onelogin/php-saml` 4.6 or later**: `aacotroneo/laravel-saml2`, no longer developed, is not used any more. On an update from v7.3, `php artisan exment:update` replaces it. On a new install that uses SAML, install it with the command of [SAML](/login_saml) (with `laravel/socialite:5.30.0`). The settings do not change ([#2654](https://github.com/exceedone/exment/pull/2654), [#2964](https://github.com/exceedone/exment/pull/2964), [#2980](https://github.com/exceedone/exment/pull/2980))
 - **Files on Azure use `azure-oss/storage-blob-flysystem`**: `league/flysystem-azure-blob-storage` still works, but changing it is recommended ([#2653](https://github.com/exceedone/exment/pull/2653)).
 - Packages not used are taken out (`webpatser/laravel-uuid`, `kylekatarnls/update-helper`, `lcobucci/jwt`, `fzaninotto/faker`, `intervention/image`) ([#2647](https://github.com/exceedone/exment/pull/2647), [#2652](https://github.com/exceedone/exment/pull/2652)).
@@ -79,7 +79,7 @@
 
 ### For developers (plugins and customizations)
 - What changes in 8.0 (Laravel 13, no objects in the cache and the session): see "Packages, plugins and customizations" in "[Update to v8.0](/update/v8_0_0)". Above all, these cannot be used with 7.4:
-    - the `…ByColumnAndRow` functions of PhpSpreadsheet 2 (`setCellValueByColumnAndRow()` and the others): give the cell as [column, row], as `setCellValue([column, row], …)`
+    - the `…ByColumnAndRow` functions of PhpSpreadsheet (gone since 2.x: `setCellValueByColumnAndRow()` and the others): give the cell as [column, row], as `setCellValue([column, row], …)`
     - `Box\Spout\…` (`exment-git/spout`): use `OpenSpout\…` (`openspout/openspout`), which comes with Exment
     - `Webpatser\Uuid\Uuid` (`webpatser/laravel-uuid`): use Exment's `make_uuid()` or Laravel's `Str::orderedUuid()`
     - `lcobucci/jwt`: removed from Exment's composer.json (the version `laravel/passport` installs is used; to use it directly, add it to composer for the plugin)
