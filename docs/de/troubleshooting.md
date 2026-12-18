@@ -31,6 +31,9 @@ Bei der „[einfachen Installation](/de/quickstart)“, die über den Web-Bildsc
 - config
 - public
 
+### IIS zeigt einen Fehler 500 mit leerer Seite
+Machen Sie `storage` und `bootstrap\cache` für den IIS-Benutzer (IIS_IUSRS) beschreibbar, und prüfen Sie, dass der Ordner `bootstrap\cache` vorhanden ist (ohne ihn bricht Laravel vor den Seiten von Exment ab).
+
 ### composer require oder der Aktualisierungs-Batch bricht mittendrin ab
 Wenn Sie bei der Installation unter Linux den Befehl composer require oder den Aktualisierungs-Batch ausführen, kann Folgendes angezeigt werden.  
 

@@ -212,6 +212,8 @@ The login ID and password are included in the authentication request; then the A
 
 - Of the SSO methods, LDAP is supported. OAuth and SAML authentication are not supported.
 
+- A user who must sign in with two-factor authentication (everyone when the site-wide two-factor sign-in is on; guests whose guest rules ask for it) cannot get a token by the password format (v7.3.16 or later). The answer is `401` with a message that two-factor sign-in is required. Use the API key format or the screen login format (authorization code) for those users.
+
 ※This manual describes an example in which a Web service separate from Exment is built with Laravel.  
 It can also be built with other languages and frameworks.
 

@@ -112,4 +112,14 @@ php_value max_input_vars 3000
 
 3. 重新启动服务器。
 
+## 生产环境推荐的设置
+
+在生产服务器的 php.ini 中，请设置以下值（PHP 自带的生产用 php.ini，即 php.ini-production，默认就是这个值）。
+
+~~~
+zend.exception_ignore_args = On
+~~~
+
+这样，错误日志（堆栈跟踪）中不会写入传给函数的值（例如密码）。
+
 [←返回追加设置一览](/zh/quickstart_more)

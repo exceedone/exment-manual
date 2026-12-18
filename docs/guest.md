@@ -261,6 +261,7 @@ Three mail templates are used. They are made the first time they are needed. You
 | A guest sees "Guest sign-in is not available now, or it has expired" | Is "Guests (people from outside)" on? Has the end date passed (you can bring the guest back in the "Guests" tab)? Does the guest sign in with SSO or LDAP? |
 | "The new end date must be after tomorrow." | Choose a new end date after tomorrow when extending or bringing back |
 | "This person has no mail address, so the link to choose a password cannot be sent." | Add a mail address to the person first |
+| A guest without a mail address cannot sign in and is asked to contact the administrator (v7.3.15 or later) | When "Require two-factor authentication for guests" is on, the code is sent to the guest by mail. Add a mail address to the guest |
 | The invitation link returns 429 | It was opened many times in a short time. Wait a minute |
 | The guests page returns 404 | Is "Guests (people from outside)" on? |
 | The guests page returns 403 | Are you signed in as a system administrator? |

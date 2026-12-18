@@ -147,7 +147,7 @@ v7.2.9 会在修改数据库之前确认这一点，失败时显示提示并停�
 local_infile=1
 ~~~
 
-- 如果 mysql 客户端也需要选项，可以用 `.env` 的 `EXMENT_DB_RESTORE_OPTIONS` 传递（例如 `EXMENT_DB_RESTORE_OPTIONS=--local-infile=1`）。
+- `LOAD DATA LOCAL INFILE` 由 Exment（PHP）发送给数据库（导入自定义表的数据时）。需要的是数据库服务器上的 `local_infile=ON`，以及 PHP 连接的选项 `PDO::MYSQL_ATTR_LOCAL_INFILE`。PHP 一侧由 Exment 自动开启，无需设置。mysql 命令（导入表定义时）不需要 `--local-infile`。
 
 #### 使用 docker-exment 时
 在 docker-exment 的 PHP 镜像中，`mysql`・`mysqldump` 是 MariaDB 的客户端。最新的 docker-exment 在镜像中放入了设置文件，使该客户端能连接到 stack 中的 MySQL・MariaDB。请获取最新的 docker-exment（`git pull`），并重新构建 PHP 镜像（例如 `docker compose build php` 之后 `docker compose up -d`）。详情请参阅 [docker-exment 的 README](https://github.com/exceedone/docker-exment#the-mysql-and-mysqldump-clients-in-the-php-container)。

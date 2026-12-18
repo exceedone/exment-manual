@@ -382,6 +382,8 @@ Cuando se conozcan los permisos mínimos, esta parte se revisará de acuerdo con
 | Carpeta | public | Instalación fácil |
 | Carpeta | resources | Instalación fácil |
 
+Nota: si falta la carpeta `bootstrap/cache` o no se puede escribir en ella, Laravel se detiene antes de las páginas de Exment e IIS muestra un error 500 con la página vacía. Si falta la carpeta, créela y luego añada el permiso.
+
 El ejemplo siguiente son los pasos para añadir el permiso en la carpeta storage.
 
    1. Haga clic con el botón derecho en la carpeta storage y seleccione \[Propiedades\]

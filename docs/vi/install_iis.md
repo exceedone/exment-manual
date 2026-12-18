@@ -380,6 +380,8 @@ Khi biết được quyền truy cập tối thiểu, phần này sẽ được 
 | Thư mục | public | Cài đặt đơn giản |
 | Thư mục | resources | Cài đặt đơn giản |
 
+Lưu ý: nếu thiếu thư mục `bootstrap/cache` hoặc không ghi được vào đó, Laravel dừng trước các trang của Exment, và IIS hiện lỗi 500 với trang trống. Nếu thiếu thư mục, hãy tạo nó rồi thêm quyền.
+
 Ví dụ dưới đây là các bước thêm quyền cho thư mục storage.
 
    1. Bấm chuột phải vào thư mục storage và chọn \[Properties\]

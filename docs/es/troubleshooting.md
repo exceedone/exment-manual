@@ -31,6 +31,9 @@ En el caso de la "[instalación fácil](/es/quickstart)", que se hace desde la p
 - config
 - public
 
+### IIS muestra un error 500 con la página vacía
+Haga que el usuario de IIS (IIS_IUSRS) pueda escribir en `storage` y `bootstrap\cache`, y compruebe que existe la carpeta `bootstrap\cache` (sin ella, Laravel se detiene antes de las páginas de Exment).
+
 ### composer require o el script de actualización se detiene a medias
 En una instalación en Linux, al ejecutar el comando composer require o el script de actualización, puede mostrarse algo como lo siguiente.  
 
