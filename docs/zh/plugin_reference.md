@@ -8,6 +8,30 @@
 
 
 
+## config.json 的字段
+这里只列出表的存储方式相关字段（8.0 起）。其他字段请参阅[英文页面](/plugin_reference)。
+
+| 字段 | 必填 | 适用类型 | 说明 |
+| ---- | ---- | ---- | ---- |
+| storage_column_ready | | 全部 | 8.0 起。为 `true` 时，此插件创建的新表遵循站点的“新表的存储方式”（物理列）。不写时为 JSON。[详情](#storage-column-ready-与-storage-mode) |
+| storage_mode | | 全部 | 8.0 起。为 `json` 时，此插件创建的表始终为 JSON（优先于 `storage_column_ready`） |
+
+### storage_column_ready 与 storage_mode
+从 Exment 8.0 起，表的值也可以保存在物理列中（每一列对应一个有自身类型的数据库列）。插件直接写入数据库可能导致物理列的值不一致，因此只有当插件声明已支持时，插件创建的表才会使用物理列。
+
+- 仅针对此插件创建的**新表**（`templates` 中的模板，以及插件的安装或升级代码导入的模板）。
+- 已有的 JSON 表不会改变。要改为物理列，由管理员在“存储方式转换”页面进行转换。
+- 写了 `"storage_mode": "json"` 时，即使有 `storage_column_ready`，表也为 JSON。
+
+写 `"storage_column_ready": true` 之前，请确认以下全部内容。
+
+1. 插件不直接写入自定义数据的表（名称以 `exm__` 开头的表）：不使用 `DB::table(...)->insert / update`、原生 SQL、对 `value` 的 `JSON_SET` 等。
+2. 所有保存都通过 Exment 的模型（`CustomValue` 的 `save()`）或 Exment 的批量写入（`ValueBulkWriter`）。
+3. 迁移或导入必须直接插入行时，也用 Exment 的投影（`Exceedone\Exment\Services\Storage\Projection`）一并写入物理列的值（ExmentPM 的数据迁移就是这样做的）。
+4. 已在使用物理列的表上试过安装、保存、读取以及列表的排序和筛选。
+
+对于未声明的插件创建的表，管理员仍然可以转换。此时请先向作者确认插件不会直接写入该表，再进行转换。
+
 ## PluginBase / 插件通用类
 
 ##### 属性
