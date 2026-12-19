@@ -58,19 +58,19 @@ En la columna «Estado» aparece lo siguiente.
 | Plugins en plantillas | Una plantilla lleva los plugins que necesitan sus tablas ([Plantilla](/es/template)) | `template_plugins` |
 | Sitio público | Los formularios públicos también se abren en `forms` bajo el prefijo del sitio público (`EXMENT_PUBLIC_ROUTE_PREFIX`), p. ej. `/forms/...`. Las URL `/publicform/...` siguen funcionando | `public_site` |
 | Automatizaciones | Con la creación o actualización de datos, un flujo de trabajo, una hora fija o un botón como disparador, actualiza valores, crea datos y envía notificaciones y webhooks automáticamente. Solo los administradores del sistema pueden usarla. [Automatizaciones](/es/automation) | `automations` |
-| Columnas físicas (conversión de almacenamiento) | Experimental. Vea abajo | `storage_conversion` |
+| Columnas físicas (conversión de almacenamiento) | En MySQL y MariaDB, activada desde la v8.0. Vea abajo | `storage_conversion` |
 
-#### Columnas físicas (conversión de almacenamiento, experimental)
-Las columnas de un solo valor de una tabla pueden guardarse en columnas normales en lugar de JSON, para que la búsqueda, el orden y los totales usen índices. Es experimental y está apagado por defecto.
+#### Columnas físicas (conversión de almacenamiento)
+Las columnas de un solo valor de una tabla pueden guardarse en columnas normales en lugar de JSON, para que la búsqueda, el orden y los totales usen índices. En MySQL y MariaDB, la función está activada desde la v8.0, también en los sitios actualizados a v8.0 que aún no habían elegido el almacenamiento de las tablas nuevas: las tablas creadas después se crean con columnas físicas. Las tablas existentes siguen en JSON hasta que las convierta con los pasos de abajo. En SQL Server, las tablas siguen en JSON.
 
-1. Ponga `EXMENT_STORAGE_CONVERSION_ENABLED=true` en `.env` y ejecute `php artisan config:clear` y `php artisan queue:restart`. Hasta entonces, la función no aparece en la lista y su página no se puede abrir.
+1. En MySQL y MariaDB no hace falta poner nada en `.env`. Con `EXMENT_STORAGE_CONVERSION_ENABLED=false` en `.env`, la función se detiene: no aparece en la lista, su página no se puede abrir y las tablas nuevas se crean en JSON.
 2. Ejecute un worker de cola que tome la cola de almacenamiento, p. ej. `php artisan queue:work --queue=exment-storage,default`. El worker de cola es obligatorio. Con `QUEUE_CONNECTION=sync`, el botón «Preparar las columnas físicas» queda desactivado. Si el mismo worker ejecuta también otros trabajos, añada `exment-storage` a `--queue=` ([Ejecución diferida de las notificaciones](/es/additional_queue)).
-3. Active «Columnas físicas (conversión de almacenamiento)» en esta página.
+3. Compruebe en esta página que «Columnas físicas (conversión de almacenamiento)» está activada (si no, actívela).
 4. Abra «Conversión del almacenamiento de tablas» (en «Administración: Configuración») y convierta una tabla paso a paso (preparar, copiar, verificar, cambiar, limpiar). Cada paso puede volver a JSON.
 
 - <span class="red bold">Haga una copia de seguridad antes de convertir.</span>
 - Las columnas con varios valores se quedan en JSON. En MariaDB, los filtros sobre columnas de selección todavía no son más rápidos.
-- Con `EXMENT_STORAGE_NEW_TABLE_MODE=column`, las tablas nuevas se crean con columnas físicas (solo mientras los dos interruptores están activados).
+- `EXMENT_STORAGE_NEW_TABLE_MODE` (`column` o `json`) en `.env` tiene prioridad sobre la Configuración del sistema. Mientras la función está desactivada, las tablas nuevas se crean en JSON.
 - Antes de la copia («Iniciar el relleno retroactivo»), marque todas las casillas de «Confirmación de que los escritores directos están detenidos o excluidos» y rellene «Qué se ha hecho». Si falta algo, el paso no avanza. Lo mismo vale para el cambio y para volver a leer desde JSON.
 - Una referencia de tiempo y disco: en un servidor de pruebas (MySQL 8), una tabla de unas 500.000 filas tardó unos 12 minutos en total (la copia, unos 608 segundos). Una tabla en columnas físicas conserva también la copia JSON, por lo que sus datos ocupan unas 1,8 veces el espacio en disco (también después de la conversión y en las tablas creadas ya con columnas físicas). Son cifras aproximadas medidas en un solo servidor de pruebas; varían según el servidor y los datos.
 - Desde la v8.0, en MySQL 8 y MariaDB las tablas nuevas se crean con columnas físicas. Las tablas existentes no cambian. En la [Configuración del sistema](/es/system_setting), «Almacenamiento de las tablas nuevas» permite volver a crear las tablas nuevas en JSON. Si sus propios plugins u otros sistemas leen o escriben directamente con SQL el JSON de los valores, elija JSON.
