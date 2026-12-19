@@ -21,6 +21,8 @@ Um die API in Exment zu verwenden, stellen Sie im Menü „Administratoreinstell
 
 > ※ Die API-URLs sind die einer Website, die über den Einrichtungsbildschirm von v8.0 neu installiert wurde (`http(s)://(URL von Exment)/oauth/token`). Bei einer Website, die vor v7.2.1 installiert wurde, fügen Sie wie bei den Bildschirmen `/admin` hinzu (Beispiel: `http(s)://(URL von Exment)/admin/oauth/token`). Bei einer mit v7.2.1 bis v7.3 installierten Website gelten sie unverändert. Ein Update ändert die URLs nicht. Einzelheiten finden Sie unter [„admin“ in der URL ändern oder entfernen](/de/additional_prefix).
 
+> ※ Die offizielle Token-URL ist `<Präfix>/oauth/token` (Beispiel: `/admin/oauth/token`); auch über `/oauth/token` erhalten Sie den Token. Für beide URLs gelten die IP- und Länderbeschränkungen der API sowie der Wartungsmodus, und es gibt eine Begrenzung der Anfragen (60 pro Minute je Website und IP-Adresse).
+
 ## API-Authentifizierung
 Es gibt drei Authentifizierungsarten. Wählen Sie die Art, die zu Ihrer Nutzung passt.
 

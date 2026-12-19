@@ -21,6 +21,8 @@ Exment에서 API를 사용하려면 메뉴 "관리자 설정 > 시스템 설정"
 
 > ※API의 URL은 v8.0의 설정 화면에서 새로 설치한 사이트의 형태입니다(`http(s)://(Exment의 URL)/oauth/token`). v7.2.1 이전에 설치한 사이트는 화면과 같이 `/admin`을 붙입니다(예: `http(s)://(Exment의 URL)/admin/oauth/token`). v7.2.1~v7.3에서 설치한 사이트는 그대로입니다. 업데이트해도 URL은 바뀌지 않습니다. 자세한 내용은 [URL에 포함된 "admin"의 변경·삭제](/ko/additional_prefix)을 참조하십시오.
 
+> ※토큰의 정식 URL은 `<접두사>/oauth/token`(예: `/admin/oauth/token`)입니다. `/oauth/token`으로도 토큰을 받을 수 있습니다. 두 URL 모두 API의 IP·국가 제한과 유지보수 모드가 적용되며, 요청 횟수 제한(사이트와 IP마다 1분에 60회)이 있습니다.
+
 ## API 인증 방법
 인증 방식은 3가지입니다. 사용 방법에 맞는 것을 골라 주십시오.
 
