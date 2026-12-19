@@ -138,8 +138,9 @@ Until now, a table in physical columns keeps the values of its single-valued col
 
 | Table | Storage |
 | ---- | ---- |
-| Tables created in physical columns from v8.0.0 (the table screen, copy, templates, packs, Studio, MCP, the system tables of a new site) | Physical columns only from the start. The state on the conversion page is "JSON cleaned".<!-- 要確認: 画面の状態の名前は未確定（言語ファイルにまだない）--> |
+| Tables created in physical columns from v8.0.0 (the table screen, copy, templates, packs, Studio, MCP) | Physical columns only from the start. The state on the conversion page is "JSON cleaned". |
 | Tables a plugin creates | Physical columns only only when the plugin declares that it is ready ("Plugins" below). Otherwise they keep the copy |
+| System tables (also those of a new site) | Keep the copy. In v8.0.0 only user tables and the tables of plugins that declare that they are ready keep physical columns only<!-- 要確認: Surface のおすすめ、決め待ち --> |
 | Existing tables in physical columns (with the copy, state "Reading physical columns") | Do not change. Taking the copy out with the command below makes them physical columns only |
 | Existing JSON tables | Do not change. To make one physical columns only, convert it to physical columns with the steps above (up to the switch), then take the copy out with the command below |
 | An existing empty JSON table made again in physical columns on the conversion page | Keeps the copy |
@@ -162,7 +163,7 @@ To take the copy out of an existing table in physical columns, or to write it ba
 Only tables put in physical columns before (tables with the copy) need it. Tables created new from v8.0.0 have no copy from the start, so they do not need it.
 
 ```
-php artisan exment:storage-clean {table name or id} [--all] [--dry-run] [--rehydrate] [--force]
+php artisan exment:storage-clean {table name or id} [--all] [--dry-run] [--rehydrate] [--repair] [--force]
 ```
 
 | Option | Meaning |
@@ -171,6 +172,7 @@ php artisan exment:storage-clean {table name or id} [--all] [--dry-run] [--rehyd
 | `--all` | Every table in a state the command can take |
 | `--dry-run` | Takes the snapshot before (below) and shows what would be done. Changes nothing |
 | `--rehydrate` | Writes the copy back (physical columns only → with the copy) |
+| `--repair` | When the verification finds values that differ only in form (for example the JSON number 123 and the text "123" in the physical column), writes the physical column and its backup column again from the JSON value, then verifies again. The JSON is not changed. Values that really differ are not changed |
 | `--force` | Goes on without the question. In production (`APP_ENV=production`) it is required, except with `--dry-run` |
 
 Taking the copy out (without `--rehydrate`):
@@ -181,9 +183,9 @@ Taking the copy out (without `--rehydrate`):
 4. The state becomes "Cleaning JSON", and from each row only the keys of the single-valued columns are taken out of the JSON. The physical columns, their backup column, the columns with more than one value and keys Exment does not know are not changed. It goes on in batches; if it stops, running the command again goes on from where it stopped.
 5. At the end the state becomes "JSON cleaned". The command takes the snapshot again and compares it with the one before; any difference is reported (exit code 1).
 
-<!-- 要確認: 画面の状態の名前は未確定（言語ファイルにまだない）. "Reading physical columns", "Cleaning JSON", "JSON cleaned", "Writing the JSON copy back" -->
-
 - When a row's JSON value differs from its physical column (the row was written from outside Exment), that row is not changed and the command stops with the ids of the rows and the columns. The table stays in "Cleaning JSON". Repair the rows and run the command again, or write the copy back with `--rehydrate`.
+- When the verification finds differences, the command describes each cell (without its value: the JSON key, `null` or type, whether the physical column is empty, the backup column) and what to do. Values written by SQL or a script that differ only in form can be repaired by running the command with `--repair`.
+- For each table it does not clean, the command says why and what to do, and it ends with a summary per table (state and reason).
 - The command refuses when: the state does not fit, the database is SQL Server, or an active plugin that uses the table has not declared that it is ready ("Plugins" below).
 - While it runs, nothing outside Exment (plugins, scripts, SQL) may write `value` of the table. Without `--force`, the command asks you to confirm this and that a backup was taken.
 - Tables in "Cleaning JSON" and "JSON cleaned" can still be viewed and saved. A row whose JSON holds a key of a single-valued column (written from outside Exment) cannot be saved.
@@ -195,6 +197,8 @@ Writing the copy back (`--rehydrate`):
 2. The state becomes "Writing the JSON copy back", and the JSON copy of each row is written back from the physical columns. If it stops, running the command again goes on from where it stopped.
 3. At the end the state goes back to "Reading physical columns" (with the copy) and the verification runs. The snapshots before and after are compared too.
 4. To go back to a JSON table, go back to JSON on the conversion page afterwards, as before.
+
+- Keys whose JSON value was `null` are written back only while `EXMENT_STORAGE_JSON_NULL_AS_TEXT` ("Empty values" below) is `true`. With `false`, they are written back as values without a key (empty).
 
 **Plugins**
 
@@ -217,7 +221,7 @@ The following settings and command are available (MySQL and MariaDB only; after 
 
 - <span class="red bold">Take a backup of the database before taking the copy out.</span> We recommend checking the tables and their states with `--dry-run` first, and running it once on a test environment before production.
 - To write the copy back, use `--rehydrate`. The last resort is to restore the backup taken before.
-- A backup of a site with tables in physical columns only is marked so. It cannot be restored into a version of Exment that cannot read that storage (a message is shown). To go back to an earlier version of Exment, write the copy back with `--rehydrate` first, then take a new backup.
+- A backup of a site with tables in physical columns only carries a storage format marker (`storage_format`) and the names of those tables. A backup in a newer format that this version cannot read is refused at restore (a message is shown). To go back to an earlier version of Exment, write the copy back with `--rehydrate` first, then take a new backup.
 - While a table is in "Cleaning JSON" or "Writing the JSON copy back", a restore is not possible.
 
 ## Plugins
