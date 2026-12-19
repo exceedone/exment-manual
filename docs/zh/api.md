@@ -21,6 +21,8 @@ Exment 使用 [laravel/passport](https://github.com/laravel/passport) 进行认�
 
 > ※API 的 URL 是用 v8.0 的设置画面新安装的站点的形式（`http(s)://(Exment的URL)/oauth/token`）。v7.2.1 之前安装的站点，与画面一样加上 `/admin`（例：`http(s)://(Exment的URL)/admin/oauth/token`）。用 v7.2.1〜v7.3 安装的站点，按原样使用。升级不会改变 URL。详情请参阅[更改、删除 URL 中包含的“admin”](/zh/additional_prefix)。
 
+> ※令牌的 URL 是与 API 的 URL 相同前缀的 `<前缀>/oauth/token`（没有前缀的站点为 `/oauth/token`，前缀为 admin 的站点为 `/admin/oauth/token`）。有前缀的站点也可以用 `/oauth/token` 获取令牌。两个 URL 都适用 API 的 IP、国家限制和维护模式，并有次数限制（每个站点和 IP 每分钟 60 次）。
+
 ## API 认证方法
 认证方式有 3 种。请选择适合用法的一种。
 
