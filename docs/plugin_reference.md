@@ -35,6 +35,7 @@ The fields of the `config.json` in the plugin zip. Exment reads them when the pl
 | templates | | all | When `true`, the templates in the `templates` folder are installed too. [Details](/plugin_quickstart#install-a-template-at-installation) |
 | storage_column_ready | | all | From 8.0. When `true`, the new tables this plugin creates follow the site's "storage of new tables" (physical columns). Without it they are JSON. [Details](#storage-column-ready-and-storage-mode) |
 | storage_mode | | all | From 8.0. When `json`, the tables this plugin creates are always JSON (stronger than `storage_column_ready`) |
+| storage_physical_only_ready | | all | From 8.0. When `true`, the plugin declares that it does not read or write the JSON of the values directly. The new tables it creates keep physical columns only (no JSON copy), and the copy of the tables it uses can be taken out. Without it the plugin is taken as not ready.<!-- 要確認: #3324/#3325 open, Surface に名前を確かめる --> |
 
 - target_tables, event_triggers, label, icon, batch_hour and others are the first values after the upload. They can be changed on the screen.
 - A newly installed plugin starts active. A plugin whose only type is batch starts inactive.
@@ -59,6 +60,15 @@ Before you write `"storage_column_ready": true`, check all of the following.
 4. The setup, saving, reading, and the sorting and filtering of lists have been tried on a table on physical columns.
 
 The administrator can still convert a table created by a plugin that does not declare it. In that case, check with the author that the plugin does not write the table directly before converting it.
+
+#### storage_physical_only_ready
+<!-- 要確認: #3324/#3325 open, Surface に名前を確かめる -->
+
+In Exment 8.0.0, a table in physical columns can keep "physical columns only (no JSON copy)" ([Feature Management](/feature)). On such a table, the values of the single-valued columns are not in the JSON of the values (`value`). Code that reads the JSON directly (SQL with `value->column`, for example) sees the single-valued columns as empty, and a row whose JSON gets a key of a single-valued column cannot be saved.
+
+- Only when both `"storage_physical_only_ready": true` and `"storage_column_ready": true` are written do the new tables this plugin creates keep physical columns only. Otherwise they are physical columns with the copy (or JSON).
+- The copy of a table an active plugin uses (a table in `target_tables`, or a table the plugin created) cannot be taken out by the administrator while the plugin has not declared it (`php artisan exment:storage-clean` refuses).<!-- 要確認: #3324/#3325 open, Surface に名前を確かめる -->
+- Before you write it, check, besides 1 to 3 above, that the plugin does not read the JSON of the values directly (`value->`, `json_extract`, reading only `select('value')`, and so on), and try the setup, saving, reading, and the sorting and filtering of lists on a table in physical columns only.
 
 ## PluginBase / Plugin common class
 

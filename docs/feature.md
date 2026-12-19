@@ -120,10 +120,99 @@ The single-valued columns of a table can be kept in ordinary columns instead of 
 - Columns with more than one value stay in JSON. On MariaDB, filters on select columns are not faster yet.
 - `EXMENT_STORAGE_NEW_TABLE_MODE` (`column` or `json`) in `.env` takes priority over System setting. While the feature is off, new tables are made in JSON.
 - Before the copy ("Start backfill"), tick every box of "Confirmation that direct writers are stopped or excluded" and fill in "What was done". If anything is missing, the step does not go on. The same applies to the switch and to going back to reading from JSON.
-- A rough guide to time and disk: on one test server (MySQL 8), a table of about 500,000 rows took about 12 minutes in all (the copy about 608 seconds). A table in physical columns also keeps the JSON copy, so its data takes about 1.8 times the disk space (after the conversion too, and also for tables created in physical columns). These are rough figures measured on one test server; they vary with the server and the data.
+- A rough guide to time and disk: on one test server (MySQL 8), a table of about 500,000 rows took about 12 minutes in all (the copy about 608 seconds). A table in physical columns also keeps the JSON copy, so its data takes about 1.8 times the disk space (after the conversion too; from v8.0.0, tables created new keep no copy with the default setting: see "Physical columns only (no JSON copy)" below). These are rough figures measured on one test server; they vary with the server and the data.
 - From v8.0, new tables are created with physical columns on MySQL 8 and MariaDB. Existing tables do not change. In [System setting](/system_setting), "Storage of new tables" can switch new tables back to JSON. If your own plugins or other systems read or write the JSON of the values directly with SQL, choose JSON.
 
 > **Large tables and the DB buffer pool**: A table in physical columns keeps the JSON values as they are and also keeps the same values in physical columns. So the table becomes about 1.8 to 2 times as large as with JSON (measured example: a table of 100,000 rows grew from 71 MB to 146 MB). Before putting a large table in physical columns (when converting it, or when creating a large table new), check that the DB buffer pool (`innodb_buffer_pool_size` on MySQL and MariaDB) has room for it. When the data of the table does not fit, totals and dashboards that read every row can become slower (measured example: on MariaDB with a 128 MB buffer pool, totals took about 20% longer). As a guide, the data and indexes of the tables you use often together should fit in the buffer pool; for tables in physical columns, plan for about 1.8 to 2 times their size with JSON. After the conversion, rebuilding the table (`OPTIMIZE TABLE <table name>` on MySQL and MariaDB) removes the free space left by the conversion and makes the table 20 to 30% smaller. The rebuild copies the table, so it takes time (measured example: about 20 seconds for 100,000 rows) and adds load to the DB. Do it at a quiet time.
+
+#### Physical columns only (no JSON copy)
+Note: Exment v8.0.0 or later. MySQL and MariaDB only.
+<!-- Draft (8.0.0): waiting for exment #3324 and #3325. To be aligned with the release notes on 12/23 -->
+
+Until now, a table in physical columns keeps the values of its single-valued columns twice: in the physical columns and in the JSON of the values (the copy). "Physical columns only" keeps the values of the single-valued columns in the physical columns only and writes no JSON copy (a value whose form would change in a physical column, such as "1.50" or "007", also keeps its original form in the backup column of the physical columns). Columns with more than one value stay in JSON as before.
+
+- The values shown on the screens, in the API, in CSV and Excel import and export, and in the history are the same with or without the copy.
+- The same value is not kept twice, so the table is smaller by the size of the copy. The figures above ("about 1.8 times", "about 1.8 to 2 times") are for tables with the copy.
+
+**Which tables keep physical columns only**
+
+| Table | Storage |
+| ---- | ---- |
+| Tables created in physical columns from v8.0.0 (the table screen, copy, templates, packs, Studio, MCP, the system tables of a new site) | Physical columns only from the start. The state on the conversion page is "JSON cleaned".<!-- 要確認: #3324/#3325 open, Surface に名前を確かめる --> |
+| Tables a plugin creates | Physical columns only only when the plugin declares that it is ready ("Plugins" below). Otherwise they keep the copy |
+| Existing tables in physical columns (with the copy, state "Reading physical columns") | Do not change. Taking the copy out with the command below makes them physical columns only |
+| Existing JSON tables | Do not change. To make one physical columns only, convert it to physical columns with the steps above (up to the switch), then take the copy out with the command below |
+| An existing empty JSON table made again in physical columns on the conversion page | Keeps the copy |
+
+- **SQL Server:** not concerned (tables stay in JSON). The command below cannot be used either.
+- When JSON is chosen with `EXMENT_STORAGE_NEW_TABLE_MODE=json` in `.env` or with "Storage of new tables" in System setting, new tables are made in JSON.
+
+**Setting (`.env`)**
+
+`EXMENT_STORAGE_PHYSICAL_ONLY`<!-- 要確認: #3324/#3325 open, Surface に名前を確かめる --> (default `true`)
+
+- `true` (also when it is not written): tables created in physical columns from now on keep physical columns only.
+- `false`: tables created in physical columns keep the copy, as before. If your own plugins or other systems read or write the JSON of the values (`value`) directly with SQL, set `false`.
+- Either way, existing tables do not change. After changing it, run `php artisan config:clear`.
+
+**The command to take the copy out and write it back**
+
+To take the copy out of an existing table in physical columns, or to write it back, use the following command. In v8.0.0, the conversion page has no button for it.
+
+```
+php artisan exment:storage-clean {table name or id} [--all] [--dry-run] [--rehydrate] [--force]
+```
+<!-- 要確認: #3324/#3325 open, Surface に名前を確かめる (exment:storage-clean, --all, --dry-run, --rehydrate, --force) -->
+
+| Option | Meaning |
+| ---- | ---- |
+| (none) | Takes the copy out of the table named (name or id) |
+| `--all` | Every table in a state the command can take |
+| `--dry-run` | Takes the snapshot before (below) and shows what would be done. Changes nothing |
+| `--rehydrate` | Writes the copy back (physical columns only → with the copy) |
+| `--force` | Goes on without the question. In production (`APP_ENV=production`) it is required, except with `--dry-run` |
+
+Taking the copy out (without `--rehydrate`):
+
+1. The tables taken are those in the state "Reading physical columns" (a table left in "Cleaning JSON" by a stopped run goes on from where it stopped).
+2. First, the command takes a snapshot: the number of rows (deleted rows included), a checksum of the values of every row, and a checksum of the first 1,000 rows read through the model.
+3. It runs the verification that the physical columns and the JSON hold the same values. If it does not pass, the command stops.
+4. The state becomes "Cleaning JSON", and from each row only the keys of the single-valued columns are taken out of the JSON. The physical columns, their backup column, the columns with more than one value and keys Exment does not know are not changed. It goes on in batches; if it stops, running the command again goes on from where it stopped.
+5. At the end the state becomes "JSON cleaned". The command takes the snapshot again and compares it with the one before; any difference is reported (exit code 1).
+
+<!-- 要確認: #3324/#3325 open, Surface に名前を確かめる (states "Reading physical columns", "Cleaning JSON", "JSON cleaned", "Writing the JSON copy back") -->
+
+- When a row's JSON value differs from its physical column (the row was written from outside Exment), that row is not changed and the command stops with the ids of the rows and the columns. The table stays in "Cleaning JSON". Repair the rows and run the command again, or write the copy back with `--rehydrate`.
+- The command refuses when: the state does not fit, the database is SQL Server, or an active plugin that uses the table has not declared that it is ready ("Plugins" below).
+- While it runs, nothing outside Exment (plugins, scripts, SQL) may write `value` of the table. Without `--force`, the command asks you to confirm this and that a backup was taken.
+- Tables in "Cleaning JSON" and "JSON cleaned" can still be viewed and saved. A row whose JSON holds a key of a single-valued column (written from outside Exment) cannot be saved.
+- On a table in "JSON cleaned", columns can be added, changed and deleted. While a table is in "Cleaning JSON" or "Writing the JSON copy back", columns cannot be added or deleted.
+
+Writing the copy back (`--rehydrate`):
+
+1. The tables taken are those in the states "JSON cleaned", "Cleaning JSON" and "Writing the JSON copy back".
+2. The state becomes "Writing the JSON copy back", and the JSON copy of each row is written back from the physical columns. If it stops, running the command again goes on from where it stopped.
+3. At the end the state goes back to "Reading physical columns" (with the copy) and the verification runs. The snapshots before and after are compared too.
+4. To go back to a JSON table, go back to JSON on the conversion page afterwards, as before.
+
+**Plugins**
+
+A plugin that reads or writes the JSON of the values (`value`) directly would see the single-valued columns of a table in physical columns only as empty, or have its saves refused. So a plugin declares that it is ready with `"storage_physical_only_ready": true`<!-- 要確認: #3324/#3325 open, Surface に名前を確かめる --> in its config.json ([Plugin reference](/plugin_reference)).
+
+- The new tables a plugin creates keep physical columns only only when both `storage_column_ready` and `storage_physical_only_ready` are `true`. Otherwise they keep the copy.
+- The copy of a table that an active plugin uses (a target table of the plugin, or a table it created) cannot be taken out while that plugin has not declared it (the command refuses and names the plugin).
+
+**Empty values**
+<!-- 要確認: D-3 (Surface physical-only-d6-collation, text-pcol-3321). Check the version and PR it comes in -->
+
+A row whose JSON got a `null` written from outside Exment (directly with SQL, for example) was treated as the text "null" by the search of JSON tables and of tables with the copy: it was not in the "empty" filter, it was in the "not equal" filter, and it was sorted at the place of "n". On a table in physical columns only, such a cell is treated as a cell without a value: it is in "empty", not in "not equal", and sorted with the empty values. This is a correction. Values emptied on Exment's screens, through the API or by CSV and Excel import leave no key in the JSON, so they are "empty" either way and do not change.
+
+**Backups and going back**
+
+- <span class="red bold">Take a backup of the database before taking the copy out.</span> We recommend checking the tables and their states with `--dry-run` first, and running it once on a test environment before production.
+- To write the copy back, use `--rehydrate`. The last resort is to restore the backup taken before.
+- A backup of a site with tables in physical columns only is marked so. It cannot be restored into a version of Exment that cannot read that storage (a message is shown). To go back to an earlier version of Exment, write the copy back with `--rehydrate` first, then take a new backup.
+- While a table is in "Cleaning JSON" or "Writing the JSON copy back", a restore is not possible.
 
 ## Plugins
 The installed plugins are on the same page.  
