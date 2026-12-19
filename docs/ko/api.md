@@ -19,7 +19,9 @@ Exment에서는 [laravel/passport](https://github.com/laravel/passport)를 사�
 ## 시스템 설정 변경
 Exment에서 API를 사용하려면 메뉴 "관리자 설정 > 시스템 설정"에서 "API 사용"을 YES로 바꿔 주십시오.
 
-> ※URL은 "/admin"이 붙지 않는 표준 설정(v7.2.1 이상에서 새로 설치한 사이트)의 경우입니다. `.env` 의 `ADMIN_ROUTE_PREFIX` 에 값이 있는 경우(이전 버전에서 설치한 사이트는 "admin")에는 사이트 URL 뒤에 그 값을 붙여 주십시오(예: `http(s)://(Exment의 URL)/admin/oauth/token`). 자세한 내용은 [URL에 포함된 "admin"의 변경·삭제](/ko/additional_prefix)를 참조하십시오.
+> ※API의 URL은 v8.0의 설정 화면에서 새로 설치한 사이트의 형태입니다(`http(s)://(Exment의 URL)/oauth/token`). v7.2.1 이전에 설치한 사이트는 화면과 같이 `/admin`을 붙입니다(예: `http(s)://(Exment의 URL)/admin/oauth/token`). v7.2.1~v7.3에서 설치한 사이트는 그대로입니다. 업데이트해도 URL은 바뀌지 않습니다. 자세한 내용은 [URL에 포함된 "admin"의 변경·삭제](/ko/additional_prefix)을 참조하십시오.
+
+> ※토큰의 URL은 API의 URL과 같은 접두사의 `<접두사>/oauth/token`입니다(접두사가 없는 사이트는 `/oauth/token`, 접두사가 admin인 사이트는 `/admin/oauth/token`). 접두사가 있는 사이트에서도 `/oauth/token`으로 토큰을 받을 수 있습니다. 두 URL 모두 API의 IP·국가 제한과 유지보수 모드가 적용되며, 요청 횟수 제한(사이트와 IP마다 1분에 60회)이 있습니다.
 
 ## API 인증 방법
 인증 방식은 3가지입니다. 사용 방법에 맞는 것을 골라 주십시오.
@@ -84,7 +86,7 @@ http(s)://(Exment의 URL)/api_setting
 
 
 - 저장이 끝나면 인증에 필요한 Client ID와 Client Secret이 표시되므로 복사합니다.  
-※Client Secret은 눈 아이콘을 클릭하면 표시됩니다.  
+※v8.0부터 Client Secret은 저장 직후의 이 화면에서 한 번만 표시됩니다(눈 아이콘을 클릭하면 표시됩니다). 화면을 떠나면 다시 표시할 수 없습니다. 이때 꼭 기록해 두세요.  
 
 ![API 인증 화면](../img/api/api_setting3.png)  
 
@@ -203,7 +205,7 @@ http(s)://(Exment의 URL)/api_setting
 
 
 - 저장이 끝나면 인증에 필요한 Client ID와 Client Secret이 표시되므로 복사합니다.  
-※Client Secret은 눈 아이콘을 클릭하면 표시됩니다.  
+※v8.0부터 Client Secret은 저장 직후의 이 화면에서 한 번만 표시됩니다(눈 아이콘을 클릭하면 표시됩니다). 화면을 떠나면 다시 표시할 수 없습니다. 이때 꼭 기록해 두세요.  
 
 ![API 인증 화면](../img/api/api_setting5.png)  
 
@@ -324,7 +326,7 @@ http(s)://(Exment의 URL)/api_setting
 
 
 - 저장이 끝나면 인증에 필요한 Client ID와 Client Secret, API 키가 표시되므로 복사합니다.  
-※Client Secret, API 키는 눈 아이콘을 클릭하면 표시됩니다.  
+※API 키는 눈 아이콘을 클릭하면 표시됩니다. v8.0부터 Client Secret은 저장 직후의 이 화면에서 한 번만 표시됩니다(눈 아이콘을 클릭하면 표시됩니다). 화면을 떠나면 다시 표시할 수 없습니다. 이때 꼭 기록해 두세요.  
 
 ![API 인증 화면](../ja/img/api/api_setting6.png)  
 
@@ -358,6 +360,11 @@ Content-Type: application/json
 
 이 액세스 토큰을 사용하여 API를 실행합니다.
 
+
+## Client Secret 기록하기 (v8.0부터)
+- v8.0의 `php artisan exment:update`는 Client Secret을 해시로 다시 저장합니다. 지금 사용 중인 API 클라이언트는 그대로 동작합니다.
+- 화면에 Client Secret이 표시되는 것은 클라이언트를 만들어 저장한 직후의 화면에서 한 번뿐입니다. 그때 기록해 두세요. 나중에 열면 `********`로 표시됩니다. 기록하지 않았다면 "API 설정"에서 새 클라이언트를 만들고, 새 Client ID와 Client Secret(API 키 형식이면 API 키도)을 API를 사용하는 프로그램에 설정하세요.
+- v8.0의 데이터베이스 그대로 v7.3으로 되돌리면 API 클라이언트는 로그인할 수 없습니다(Client Secret이 해시이기 때문입니다). 되돌릴 때는 업데이트 전에 받아 둔 백업에서 데이터베이스를 복원하세요. [v8.0.0으로 업데이트](/ko/update/v8_0_0)를 참조하세요.
 
 ## API 실행 방법
 API를 실행하려면 요청 헤더에 아래를 추가합니다.  
@@ -411,7 +418,7 @@ Authorization: Bearer eyJ0eXAiOiJKV1Qi......
 }
 ~~~
 
-> ※URL은 "/admin"이 붙지 않는 표준 설정(v7.2.1 이상에서 새로 설치한 사이트)의 경우입니다. `.env` 의 `ADMIN_ROUTE_PREFIX` 에 값이 있는 경우(이전 버전에서 설치한 사이트는 "admin")에는 사이트 URL 뒤에 그 값을 붙여 주십시오(예: `http(s)://(Exment의 URL)/admin/oauth/token`). 자세한 내용은 [URL에 포함된 "admin"의 변경·삭제](/ko/additional_prefix)를 참조하십시오.
+> ※API의 URL은 v8.0의 설정 화면에서 새로 설치한 사이트의 형태입니다(`http(s)://(Exment의 URL)/oauth/token`). v7.2.1 이전에 설치한 사이트는 화면과 같이 `/admin`을 붙입니다(예: `http(s)://(Exment의 URL)/admin/oauth/token`). v7.2.1~v7.3에서 설치한 사이트는 그대로입니다. 업데이트해도 URL은 바뀌지 않습니다. 자세한 내용은 [URL에 포함된 "admin"의 변경·삭제](/ko/additional_prefix)을 참조하십시오.
 
 ## 토큰 갱신
 액세스 토큰은 일정한 시간이 지나면 유효 기간이 끝나 사용할 수 없게 됩니다.  

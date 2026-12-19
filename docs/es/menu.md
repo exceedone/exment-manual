@@ -47,6 +47,26 @@ Los sitios en los que el orden no cambió al actualizar (sitios con el menú reo
 - Solo lo puede usar el administrador del sistema.
 
 
+### El menú desde v8.0.0
+Un sitio instalado de nuevo con v8.0.0 pone la configuración en ocho grupos. Un grupo en el que el usuario no puede ver nada no se muestra.
+
+| Grupo | Elementos principales (solo visibles mientras su función está activada) |
+| ---- | ---- |
+| Administración: Datos | Tabla personalizada, Studio, Plantilla, Estilos de celda predefinidos, Plantilla de correo, Diseños de documentos, Emisor de los documentos, Configuración de la búsqueda de texto completo |
+| Administración: Usuarios y permisos | Usuario con acceso, Grupo de roles, Configuración de inicio de sesión, Invitados, Cuentas sin uso, Revisión de permisos, Configuración de aplicaciones API, Acceso por país |
+| Administración: Automatización | Flujo de trabajo, Automatizaciones, Tareas programadas, Sincronización de datos |
+| Administración: Apariencia | Apariencia, Menú |
+| Administración: Plugins | Plugin |
+| Administración: Configuración | Configuración del sistema, Gestión de funciones, Configuración de la confirmación de seguridad, Optimización, Modo de mantenimiento, Conversión del almacenamiento de tablas |
+| Administración: Registros y auditoría | Gestión de registros, Registro de operaciones, Alertas de los registros, Detección de manipulación de los registros, Información, Comprobación de seguridad |
+| Administración: Herramientas | Copia de seguridad, Depuración de versiones anteriores de archivos, Uso del almacenamiento, Correos fallidos y cola |
+
+- La papelera está arriba, justo antes de «Maestros». La confirmación de seguridad va al grupo de RR. HH. cuando el sitio lo tiene.
+- Un grupo creado por Exment en el que el usuario solo puede ver un elemento se muestra como ese elemento.
+- **Un sitio actualizado desde v7.3**: el menú se queda como está. En la página «Menú», [Ordenar en el orden estándar] también ofrece [Ordenar en los grupos de administración de 8.0], con la lista de lo que se mueve. Los menús que usted creó, los menús de tablas y los de plugins se quedan donde están, y no se borra ningún menú. [Deshacer] devuelve el menú a su estado anterior.
+- La actualización a v8.0 cambia los nombres y los iconos, y mueve la papelera y la confirmación de seguridad, solo en los menús que siguen como los creó Exment. Un nombre, icono, lugar u orden que usted cambió se conserva.
+- Los nombres de los plugins y de los menús que crean los plugins y los paquetes se muestran en el idioma del usuario ([Names in each language (v7.3.0 or later)](/name_locales)).
+
 ## Gestión del menú
 Cómo añadir, reordenar, editar y eliminar menús.  
 
@@ -58,7 +78,7 @@ http(s)://(URL de Exment)/auth/menu
 Se muestra la lista de los menús registrados ahora en el sistema.
 ![Pantalla del menú](../img/menu/menu_grid1.png)
 
-> ※La URL corresponde a la configuración estándar, sin "/admin" (sitios instalados de nuevo con la v7.2.1 o posterior). Si `ADMIN_ROUTE_PREFIX` del archivo `.env` tiene un valor (en los sitios instalados con una versión anterior es "admin"), añada ese valor después de la URL del sitio (ejemplo: `http(s)://(URL de Exment)/admin/auth/menu`). Para más detalles, vea [Cambiar o quitar el "admin" de la URL](/es/additional_prefix).
+> ※Las URL se escriben sin prefijo. En un sitio instalado de nuevo con la pantalla de configuración de la v8.0, añada `/app` (ejemplo: `http(s)://(URL de Exment)/app/auth/menu`). En un sitio instalado antes de la v7.2.1, añada `/admin` (ejemplo: `http(s)://(URL de Exment)/admin/auth/menu`). En un sitio instalado con la v7.2.1 a la v7.3, se usan tal cual. Una actualización no cambia las URL. Para más detalles, vea [Cambiar o quitar el "admin" de la URL](/es/additional_prefix).
 
 ### Añadir un menú nuevo
 En la pantalla de lista de "Menú", rellene los datos necesarios en el cuadro "Nuevo", a la derecha de la página.  

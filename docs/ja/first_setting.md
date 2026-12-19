@@ -13,7 +13,7 @@
 Exment のページにアクセスします。  
 http(s)://(あなたのサイトURL)
 
-> ※URL は、「/admin」が付かない標準の設定（v7.2.1 以降に新しくインストールしたサイト）の場合です。`.env` の `ADMIN_ROUTE_PREFIX` に値がある場合（前の版で入れたサイトは「admin」）は、サイトの URL のあとにその値を足してください（例：`http(s)://(ExmentのURL)/admin`）。詳しくは[URLに含む「admin」の変更・削除](/ja/additional_prefix)をご覧ください。
+> ※URL は、頭の付かない形で書いています。v8.0 のセットアップの画面で新しく入れたサイトは `/app` を足します（例：`http(s)://(ExmentのURL)/app`）。v7.2.1 より前に入れたサイトは `/admin` を足します（例：`http(s)://(ExmentのURL)/admin`）。v7.2.1〜v7.3 で入れたサイトは、このままです。アップデートしても URL は変わりません。詳しくは[URLに含む「admin」の変更・削除](/ja/additional_prefix)をご覧ください。
 
 ## 初期設定画面
 インストールが正常に完了していると、Exment の初期設定画面（Exment初期設定）が表示されます。

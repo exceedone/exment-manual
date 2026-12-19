@@ -20,19 +20,27 @@
 ![面向使用者的网站构建页面](../ja/img/public_site/public_site1.png)
 
 ## 确认访问
-面向使用者的网站，在构建 Exment 之后也可以访问。
+面向使用者的网站，在构建 Exment 之后也可以访问。把面向使用者的网站放在“/”，把 Exment 的页面放在“/”以外的 URL。
 
 | URL 的末尾 | 打开的网站 |
 |---|---|
-| “/admin” | 管理员网站(Exment) |
+| “/app” | Exment 的页面（用 v8.0 的安装页面新安装的站点） |
+| “/admin” | Exment 的页面（v7.2.1 之前安装的站点，或把 `ADMIN_ROUTE_PREFIX` 设为“admin”的站点） |
 | “/” | 面向使用者的网站 |
 
-- 要把面向使用者的网站放在“/”，请把 `.env` 的 `ADMIN_ROUTE_PREFIX` 设为“admin”。这是因为 v7.2.1 及以后的全新安装，默认情况下 Exment 位于“/”。详情请参阅[更改或删除 URL 中包含的“admin”](/zh/additional_prefix)。
+Exment 的页面位于哪个 URL，取决于安装站点时的版本。
+
+- **用 v8.0 的安装页面新安装的站点**：Exment 的页面位于“/app”（`ADMIN_ROUTE_PREFIX=app`）。但是，初始状态下打开“/”会转到“/app”（`.env` 中写有 `EXMENT_MANAGE_ROUTE_PREFIX` 的站点）。要把面向使用者的网站放在“/”，请在 `.env` 中设为 `EXMENT_MANAGE_ROUTE_PREFIX=`（空）。在 v8.0 中，此值只决定是否把“/”转到“/app”：设为空后，Exment 的页面、设置页面和登录仍在“/app”（登录为“/app/auth/login”，设置页面在“/app/system”等之下，而不是“/app/manage”）。如果使用配置缓存，请在之后执行 `php artisan config:clear`。另外，API 位于“/api”“/oauth”，因此在面向使用者的网站中，请不要使用以这些或 Exment 使用的词语（`publicform`・`forms`・`install`・`files` 等）开头的 URL。
+- **升级到 v8.0 的站点**：URL 保持升级前的样子。
+  - 用 v7.2.1～v7.3 新安装的站点，Exment 的页面位于“/”。要把面向使用者的网站放在“/”，请把 `.env` 的 `ADMIN_ROUTE_PREFIX` 设为“admin”等。登录将变为“/admin/auth/login”。API 也会移到“/admin/api”“/admin/oauth”，如需像以前一样使用“/api”“/oauth”，请同时写上 `EXMENT_API_ROUTE_PREFIX=`（空）。请不要写 `EXMENT_MANAGE_ROUTE_PREFIX`（写了之后“/”会转到 Exment 的页面）。
+  - v7.2.1 之前安装的站点，Exment 的页面位于“/admin”。“/”可以直接用于面向使用者的网站。
+
+详情请参阅[更改或删除 URL 中包含的“admin”](/zh/additional_prefix)。
 
 ■端点“/”
 ![面向使用者的网站构建页面](../ja/img/public_site/public_site2.png)
 
-■端点“/admin”
+■端点“/admin”（Exment 的页面。“/app”的站点也是相同的页面）
 ![面向使用者的网站构建页面](../ja/img/public_site/public_site3.png)
 
 ## 制作页面
@@ -75,6 +83,8 @@ use Illuminate\Support\Facades\Route;
 ///// 列表页面
 Route::get('/', [\App\Http\Controllers\IndexController::class, 'index']);
 ~~~
+
+※ 修改路由后，由于 opcache，旧的路由最多可能继续使用约 2 秒（如果使用路由缓存，请执行 `php artisan route:clear` 或重新加载 PHP-FPM）。
 
 #### Controller：控制器
 在 app/Http/Controllers 文件夹中制作 IndexController.php，按如下方式书写。
@@ -207,8 +217,11 @@ class IndexController extends BaseController
 routes/web.php
 ~~~
 ///// 详情页面
-Route::get('/{id}', [\App\Http\Controllers\IndexController::class, 'show']);
+Route::get('/{id}', [\App\Http\Controllers\IndexController::class, 'show'])
+    ->where('id', '^(?!app|api|oauth|admin|publicformapi).*$');
 ~~~
+
+`where` 用于防止面向使用者的网站截获“/api”“/admin”“/publicformapi”这样只有一级的 URL（没有它，旧的“/admin”链接也不会转到“/app”）。
 
 
 app/Http/Controllers/IndexController.php（追加在 index 函数的下面）

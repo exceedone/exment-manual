@@ -12,7 +12,7 @@
 Exment의 페이지에 접속합니다.  
 http(s)://(귀하의 사이트 URL)  
 
-> ※ URL은 "/admin"이 붙지 않는 표준 설정(v7.2.1 이후에 새로 설치한 사이트)의 경우입니다. `.env`의 `ADMIN_ROUTE_PREFIX`에 값이 있는 경우(이전 버전에서 설치한 사이트는 "admin")는 사이트의 URL 뒤에 그 값을 더하십시오(예: `http(s)://(Exment의 URL)/admin/oauth/token`). 자세한 내용은 [URL에 포함되는 "admin"의 변경·삭제](/ko/additional_prefix)를 보십시오.
+> ※API의 URL은 v8.0의 설정 화면에서 새로 설치한 사이트의 형태입니다(`http(s)://(Exment의 URL)/oauth/token`). v7.2.1 이전에 설치한 사이트는 화면과 같이 `/admin`을 붙입니다(예: `http(s)://(Exment의 URL)/admin/oauth/token`). v7.2.1~v7.3에서 설치한 사이트는 그대로입니다. 업데이트해도 URL은 바뀌지 않습니다. 자세한 내용은 [URL에 포함되는 "admin"의 변경·삭제](/ko/additional_prefix)을 참조하십시오.
 
 ## 초기 설정 화면
 설치가 올바르게 끝났으면 Exment의 초기 설정 화면이 나옵니다.

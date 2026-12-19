@@ -21,7 +21,7 @@ Trước khi thêm nhà cung cấp ở màn hình cài đặt đăng nhập, c�
 composer require -W onelogin/php-saml:^4.6 robrichards/xmlseclibs:^4.0.2 laravel/socialite:5.30.0
 ~~~
 
-> ※Hãy chỉ định cả `laravel/socialite:5.30.0`. robrichards/xmlseclibs 4 mà onelogin/php-saml 4.6 sử dụng chỉ chạy với phpseclib 3, còn laravel/socialite 5.30.1 trở lên chỉ chạy với phpseclib 4. Nếu không chỉ định, trên trang có laravel/socialite 5.30.1 trở lên (ví dụ trang mới cài đặt), lệnh sẽ dừng với "Your requirements could not be resolved". Khi đó guzzlehttp/guzzle là 7.x.
+> ※Hãy chỉ định cả `laravel/socialite:5.30.0`. robrichards/xmlseclibs 4 mà onelogin/php-saml 4.6 sử dụng chỉ chạy với phpseclib 3, còn laravel/socialite 5.30.1 trở lên chỉ chạy với phpseclib 4. Nếu không chỉ định, trên Exment 8.0 mới cài đặt, lệnh sẽ dừng với "Your requirements could not be resolved". Khi đó guzzlehttp/guzzle là 7.x; Exment chạy được với cả 7.x và 8.x.
 
 > ※Lệnh này dành cho Exment v7.3.10 và v7.2.14 trở lên. Các phiên bản trước dùng `aacotroneo/laravel-saml2`. Trang dùng SAML ở phiên bản trước hãy chuyển sang onelogin/php-saml 4.6 theo các bước trong [Cập nhật](/vi/update).
 
@@ -29,7 +29,7 @@ composer require -W onelogin/php-saml:^4.6 robrichards/xmlseclibs:^4.0.2 laravel
 ※ callback URL như sau.  
 http(s)://(URL của Exment)/saml/login/(tên SAML sẽ thêm sau)/acs  
 
-> ※ URL trên là với thiết lập tiêu chuẩn không có "/admin" (site cài mới từ v7.2.1 trở đi). Nếu `ADMIN_ROUTE_PREFIX` trong `.env` có giá trị (site đã cài bằng phiên bản trước thì là "admin"), hãy thêm giá trị đó vào sau URL của site (ví dụ: `http(s)://(URL của Exment)/admin/saml/login/(tên SAML sẽ thêm sau)/acs`). Chi tiết vui lòng xem [Thay đổi, xóa "admin" trong URL](/vi/additional_prefix).
+> ※ URL được viết không có tiền tố. Site cài mới bằng màn hình thiết lập của v8.0 thì thêm `/app` (ví dụ: `http(s)://(URL của Exment)/app/saml/login/(tên SAML sẽ thêm sau)/acs`). Site cài trước v7.2.1 thì thêm `/admin` (ví dụ: `http(s)://(URL của Exment)/admin/saml/login/(tên SAML sẽ thêm sau)/acs`). Site cài bằng v7.2.1 đến v7.3 thì dùng nguyên như vậy. Cập nhật không làm thay đổi URL. Chi tiết vui lòng xem [Thay đổi, xóa "admin" trong URL](/vi/additional_prefix).
 
 3. Thực hiện [Thiết lập trên màn hình](/vi/login_saml?id=thiết-lập-trên-màn-hình).
 

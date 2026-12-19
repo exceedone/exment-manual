@@ -82,7 +82,7 @@ Note: a view basically only shows the list screen, so the route setting is not n
     - function: the method in the Controller to run
     - Example: when plugin_name is "KanbanView", the uri specified in config.json is "update" and the specified method is "post", it is "http(s)://(Exment URL)/plugins/kanban_view/update (method: POST)".
 
-> Note: the URLs are for the default setting without "/admin" (a site newly installed with v7.2.1 or later). If `ADMIN_ROUTE_PREFIX` in `.env` has a value (a site installed with an earlier version has "admin"), add that value after the URL of the site (e.g. `http(s)://(Exment URL)/admin/plugins/kanban_view/update`). For details, see [Change / delete "admin" included in URL](/additional_prefix).
+> Note: the URLs are written without a prefix. On a site newly installed on the setup screen of v8.0, add `/app` (e.g. `http(s)://(Exment URL)/app/plugins/kanban_view/update`). On a site installed before v7.2.1, add `/admin` (e.g. `http(s)://(Exment URL)/admin/plugins/kanban_view/update`). A site installed with v7.2.1 to v7.3 uses them as they are. An update does not change the URLs. See [Change / delete "admin" included in URL](/additional_prefix).
 
 
 ### Plugin file creation

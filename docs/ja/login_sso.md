@@ -127,7 +127,7 @@ Exment からほかのサービスへは、何も書きません。
 9. 編集画面右上の［ログインテスト］をクリックし、ログインできることを確認します。
 10. ［有効化する］をクリックすると、ログイン画面で使用できるようになります。
 
-> ※URL は、「/admin」が付かない標準の設定（v7.2.1 以降に新しくインストールしたサイト）の場合です。`.env` の `ADMIN_ROUTE_PREFIX` に値がある場合（以前のバージョンでインストールしたサイトは「admin」）は、サイトの URL のあとにその値を追加してください（例：`http(s)://(ExmentのURL)/admin/login_setting`）。詳しくは[URLに含む「admin」の変更・削除](/ja/additional_prefix)をご覧ください。
+> ※URL は、頭の付かない形で書いています。v8.0 のセットアップの画面で新しく入れたサイトは `/app` を足します（例：`http(s)://(ExmentのURL)/app/login_setting`）。v7.2.1 より前に入れたサイトは `/admin` を足します（例：`http(s)://(ExmentのURL)/admin/login_setting`）。v7.2.1〜v7.3 で入れたサイトは、このままです。アップデートしても URL は変わりません。詳しくは[URLに含む「admin」の変更・削除](/ja/additional_prefix)をご覧ください。
 
 - v7.0以前は、メニューに「ログイン設定」を追加します。  
 「管理者設定」 > 「メニュー」ページを開き、メニュー種類「システムメニュー」を選択します。対象に「ログイン設定」が表示されるので、選択して保存してください。  
@@ -211,4 +211,4 @@ EXMENT_SESSION_EXPIRE_ON_CLOSE=true
 - [シングルサインオン(OAuth)](/ja/login_oauth)
 - [シングルサインオン(SAML)](/ja/login_saml)
 - [ログイン設定(LDAP)](/ja/login_ldap)
-- [2段階認証 システム設定](/ja/login_2factor_setting)
+- [二要素認証 システム設定](/ja/login_2factor_setting)

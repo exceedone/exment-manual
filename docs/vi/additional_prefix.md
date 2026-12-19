@@ -1,7 +1,8 @@
 # Thay đổi hoặc xóa "admin" trong URL
 Giá trị đặt ở đầu URL của màn hình Exment (như "/admin") được quyết định bằng `ADMIN_ROUTE_PREFIX` trong `.env`.
 
-- **Site cài mới từ v7.2.1 trở đi**: mặc định không thêm gì. Ví dụ: http://localhost
+- **Site cài mới bằng màn hình thiết lập của v8.0**: các màn hình ở "app". Ví dụ: http://localhost/app . API ở `/api` (xem phần về ba tiền tố của màn hình thiết lập ở dưới).
+- **Site cài mới bằng v7.2.1 đến v7.3**: mặc định không thêm gì. Ví dụ: http://localhost
 - **Site đã cài bằng phiên bản trước**: có "admin" (`ADMIN_ROUTE_PREFIX=admin`, hoặc không có thiết lập và vẫn theo mặc định cũ). Ví dụ: http://localhost/admin . Dù cập nhật cũng không thay đổi.
 
 Các URL trong tài liệu này được viết theo thiết lập mặc định là không thêm gì. Với site có "admin" hoặc giá trị khác, hãy thêm giá trị đó vào sau URL của site khi đọc (ví dụ: `(URL của Exment)/auth/login` → `(URL của Exment)/admin/auth/login`).
@@ -44,5 +45,20 @@ Hãy đổi cả các URL đã đăng ký ở hệ thống khác (xác thực v�
 | Callback của SSO (OAuth) | (URL của Exment)/auth/login/(tên provider)/callback | (URL của Exment)/admin/auth/login/(tên provider)/callback | (URL của Exment)/admin184628/auth/login/(tên provider)/callback |
 | Plugin (trang) | (URL của Exment)/plugins/(URL) | (URL của Exment)/admin/plugins/(URL) | (URL của Exment)/admin184628/plugins/(URL) |
 
+
+### Ba tiền tố trên trang thiết lập (từ v8.0.0)
+Trang thiết lập của v8.0.0 có ba ô cho tiền tố của URL.
+
+| Ô | Ban đầu | `.env` |
+| ---- | ---- | ---- |
+| Site công khai | (trống) | `EXMENT_PUBLIC_ROUTE_PREFIX` |
+| Màn hình | `app` (ví dụ `http://localhost/app`) | `ADMIN_ROUTE_PREFIX` |
+| Cài đặt | `admin` (ở v8.0 chỉ quyết định "/" có chuyển sang các màn hình hay không; các màn hình cài đặt vẫn nằm dưới tiền tố màn hình, ví dụ `/app/system`) | `EXMENT_MANAGE_ROUTE_PREFIX` |
+
+- Trang cài bằng trang này có API tách khỏi màn hình, ở `/api` và `/oauth` (`EXMENT_API_ROUTE_PREFIX=` để trống).
+- Trang cập nhật từ v7.3 giữ nguyên mọi URL, kể cả API (`/admin/api` trên trang có "admin"). Khi `.env` không có `EXMENT_API_ROUTE_PREFIX`, API vẫn ở dưới `ADMIN_ROUTE_PREFIX` như trước.
+- Với `app`, hãy thêm `/app` vào URL màn hình trong hướng dẫn này (ví dụ `(URL Exment)/app/auth/login`).
+- Tiền tố của site công khai được biểu mẫu công khai dùng khi tính năng "Site công khai" đang bật ([Quản lý tính năng](/vi/feature)).
+- Không dùng được các từ Exment đang dùng (`api`, `oauth`, `publicform`, `forms`, `install`, `files`, v.v.).
 
 [←Quay lại danh sách thiết lập bổ sung](/vi/quickstart_more)

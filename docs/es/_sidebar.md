@@ -19,6 +19,15 @@
   * [Optimización](/es/tuning)
   * [Comprobación de seguridad](/es/security_check)
   * [Tareas programadas](/es/scheduled_jobs)
+  * [Automatizaciones](/es/automation)
+  * [Plazos y totales de contratos](/es/contract_app)
+  * [Previsión de ventas](/es/sales_app)
+  * [Resumen de activos](/es/asset_app)
+  * [Resumen de personal](/es/hr_app)
+  * [Resumen de gastos](/es/expense_app)
+  * [Paquete y resumen de servicios generales](/es/general_app)
+  * [Documento de diseño](/es/site_spec)
+  * [Plantillas de registros](/es/record_templates)
   * [Modo de mantenimiento](/es/maintenance)
   * [(Para usuarios avanzados) Redundancia](/es/redundant)
   * [Configuración del envío de correo](/es/mailsend_setting)
@@ -57,6 +66,7 @@
   * [Importación y exportación de datos (comandos)](/es/data_cmd_import_export)
   * [Inserción masiva de datos](/es/data_bulk_insert)
   * [Búsqueda](/es/search)
+    * [Búsqueda en el contenido de los adjuntos](/es/search_file_text)
 
 * 【6. Usuario / organización / grupo de roles】
   * [Resumen de roles y permisos](/es/permission)

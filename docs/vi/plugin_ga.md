@@ -25,7 +25,7 @@ Mỗi sáng: mở trang chủ hành chính → xử lý từ trên xuống nhữ
 
 ## Yêu cầu
 - Exment 7.3.0 trở lên (PHP 8.2 trở lên)
-- Hợp đồng và tài liệu là bảng của [gói quản lý hợp đồng](/vi/pack_contract), lịch kiểm tra là bảng của [gói hành chính](/vi/pack_general) (cả hai cần Exment 7.4), bảo trì tài sản là bảng của [gói quản lý tài sản](/vi/pack_asset). Trên Exment 7.3, chỉ hiện những bảng đang có (như bảo trì tài sản).
+- Hợp đồng và tài liệu là bảng của [gói quản lý hợp đồng](/vi/pack_contract), lịch kiểm tra là bảng của [gói hành chính](/vi/pack_general) (cả hai cần Exment 8.0), bảo trì tài sản là bảng của [gói quản lý tài sản](/vi/pack_asset). Trên Exment 7.3, chỉ hiện những bảng đang có (như bảo trì tài sản).
 
 ## Cách cài đặt và thiết lập ban đầu
 ※Đang chuẩn bị phát hành. Sau khi phát hành, giống các plugin chính thức khác, có thể cài từ "Plugin chính thức miễn phí (đi kèm Exment)" trong "Quản lý tính năng" và từ [Releases trên GitHub](https://github.com/exceedone/exment-plugins/releases) ([Danh sách plugin chính thức và gói](/vi/plugin_official)).
@@ -50,7 +50,7 @@ Mỗi sáng: mở trang chủ hành chính → xử lý từ trên xuống nhữ
 ## Câu hỏi thường gặp
 | Vấn đề | Chỗ cần xem |
 | --- | --- |
-| Hợp đồng hoặc kiểm tra không hiện | Đã thêm gói quản lý hợp đồng và gói hành chính trên Exment 7.4 chưa. Trên Exment 7.3 chỉ hiện bảo trì tài sản |
+| Hợp đồng hoặc kiểm tra không hiện | Đã thêm gói quản lý hợp đồng và gói hành chính trên Exment 8.0 chưa. Trên Exment 7.3 chỉ hiện bảo trì tài sản |
 | Bảo trì tài sản không hiện | Bảng tài sản có cột "Bảo trì tiếp theo" không |
 | Nhân viên không mở được ứng dụng | Đã bấm [Cấp quyền cho các nhóm vai trò này] trên trang chủ chưa |
 

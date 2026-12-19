@@ -20,19 +20,27 @@ Exment에서는 엔드포인트(URL의 입구)를 바꾸어, Exment 사이트 �
 ![이용자용 사이트 구축 화면](../ja/img/public_site/public_site1.png)
 
 ## 접근 확인
-이용자용 사이트는 Exment를 구축한 뒤에도 접근할 수 있습니다.
+이용자용 사이트는 Exment를 구축한 뒤에도 접근할 수 있습니다. 이용자용 사이트는 "/"에, Exment 화면은 "/" 이외의 URL에 둡니다.
 
 | URL의 끝 | 열리는 사이트 |
 |---|---|
-| "/admin" | 관리자 사이트(Exment) |
+| "/app" | Exment 화면(v8.0 설정 화면으로 새로 설치한 사이트) |
+| "/admin" | Exment 화면(v7.2.1 이전에 설치한 사이트, 또는 `ADMIN_ROUTE_PREFIX`를 "admin"으로 한 사이트) |
 | "/" | 이용자용 사이트 |
 
-- 이용자용 사이트를 "/"에 두려면 `.env`의 `ADMIN_ROUTE_PREFIX`를 "admin"으로 해 주십시오. v7.2.1 이후에 새로 설치한 환경은 기본적으로 Exment가 "/"에 있기 때문입니다. 자세한 내용은 [URL에 포함된 "admin"의 변경·삭제](/ko/additional_prefix)를 확인해 주십시오.
+Exment 화면이 어느 URL에 있는지는 사이트를 설치한 버전에 따라 다릅니다.
+
+- **v8.0 설정 화면으로 새로 설치한 사이트**: Exment 화면은 "/app"에 있습니다(`ADMIN_ROUTE_PREFIX=app`). 다만 처음에는 "/"를 열면 "/app"으로 이동합니다(`.env`에 `EXMENT_MANAGE_ROUTE_PREFIX`가 쓰여 있는 사이트). 이용자용 사이트를 "/"에 두려면 `.env`를 `EXMENT_MANAGE_ROUTE_PREFIX=`(빈 값)으로 해 주십시오. v8.0에서 이 값은 "/"를 "/app"으로 이동할지만 정합니다. 비워 두어도 Exment 화면, 설정 화면, 로그인은 "/app"에 그대로 있습니다(로그인은 "/app/auth/login", 설정 화면은 "/app/system" 등이며 "/app/manage"가 아닙니다). 설정 캐시를 사용하는 경우에는 그 후에 `php artisan config:clear`를 실행해 주십시오. 또한 API는 "/api" "/oauth"에 있으므로, 이용자용 사이트에서는 이것들과 Exment가 사용하는 단어(`publicform`·`forms`·`install`·`files` 등)로 시작하는 URL을 사용하지 마십시오.
+- **v8.0으로 업데이트한 사이트**: URL은 업데이트 전 그대로입니다.
+  - v7.2.1~v7.3에서 새로 설치한 사이트는 Exment 화면이 "/"에 있습니다. 이용자용 사이트를 "/"에 두려면 `.env`의 `ADMIN_ROUTE_PREFIX`를 "admin" 등으로 해 주십시오. 로그인은 "/admin/auth/login"이 됩니다. API도 "/admin/api" "/admin/oauth"로 이동하므로, 지금처럼 "/api" "/oauth"로 사용하려면 `EXMENT_API_ROUTE_PREFIX=`(빈 값)도 써 주십시오. `EXMENT_MANAGE_ROUTE_PREFIX`는 쓰지 마십시오(쓰면 "/"가 Exment 화면으로 이동합니다).
+  - v7.2.1 이전에 설치한 사이트는 Exment 화면이 "/admin"에 있습니다. "/"는 그대로 이용자용 사이트에 사용할 수 있습니다.
+
+자세한 내용은 [URL에 포함된 "admin"의 변경·삭제](/ko/additional_prefix)를 확인해 주십시오.
 
 ■엔드포인트 "/"
 ![이용자용 사이트 구축 화면](../ja/img/public_site/public_site2.png)
 
-■엔드포인트 "/admin"
+■엔드포인트 "/admin"(Exment 화면. "/app" 사이트에서도 같은 화면입니다)
 ![이용자용 사이트 구축 화면](../ja/img/public_site/public_site3.png)
 
 ## 페이지 만들기
@@ -75,6 +83,8 @@ use Illuminate\Support\Facades\Route;
 ///// 목록 페이지
 Route::get('/', [\App\Http\Controllers\IndexController::class, 'index']);
 ~~~
+
+※ 라우트를 바꾼 뒤 opcache 때문에 최대 2초 정도 이전 라우트가 쓰일 수 있습니다(라우트 캐시를 쓰는 경우 `php artisan route:clear`를 실행하거나 PHP-FPM을 다시 읽어 들이십시오).
 
 #### Controller: 컨트롤러
 app/Http/Controllers 폴더에 IndexController.php를 만들고, 다음과 같이 씁니다.
@@ -207,8 +217,11 @@ resources/views에 index.blade.php를 만들고, 다음과 같이 씁니다.
 routes/web.php
 ~~~
 ///// 상세 페이지
-Route::get('/{id}', [\App\Http\Controllers\IndexController::class, 'show']);
+Route::get('/{id}', [\App\Http\Controllers\IndexController::class, 'show'])
+    ->where('id', '^(?!app|api|oauth|admin|publicformapi).*$');
 ~~~
+
+`where`는 "/api" "/admin" "/publicformapi"처럼 한 단계인 URL을 이용자용 사이트가 가로채지 않게 하기 위한 것입니다(없으면 예전 "/admin" 링크도 "/app"으로 이동하지 않습니다).
 
 
 app/Http/Controllers/IndexController.php(index 함수 아래에 추가)

@@ -43,7 +43,7 @@ http(s)://(ExmentのURL)/auth/login/(socialiteのprovider名)/callback
     - 例2 Facebookの場合：http(s)://(ExmentのURL)/auth/login/facebook/callback  
     - 例3 Googleの場合：http(s)://(ExmentのURL)/auth/login/google/callback  
 
-> ※URL は、「/admin」が付かない標準の設定（v7.2.1 以降に新しくインストールしたサイト）の場合です。`.env` の `ADMIN_ROUTE_PREFIX` に値がある場合（以前のバージョンでインストールしたサイトは「admin」）は、サイトの URL のあとにその値を追加してください（例：`http(s)://(ExmentのURL)/admin/auth/login/google/callback`）。詳しくは[URLに含む「admin」の変更・削除](/ja/additional_prefix)をご覧ください。
+> ※URL は、頭の付かない形で書いています。v8.0 のセットアップの画面で新しく入れたサイトは `/app` を足します（例：`http(s)://(ExmentのURL)/app/auth/login/google/callback`）。v7.2.1 より前に入れたサイトは `/admin` を足します（例：`http(s)://(ExmentのURL)/admin/auth/login/google/callback`）。v7.2.1〜v7.3 で入れたサイトは、このままです。アップデートしても URL は変わりません。詳しくは[URLに含む「admin」の変更・削除](/ja/additional_prefix)をご覧ください。
 
 - 次のコマンドを、Exment のルートディレクトリで実行します。
 

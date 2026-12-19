@@ -10,7 +10,7 @@ This page is for administrators. There is only one basic information record; it 
 
 ![Basic information-screen](img/base_info/base_info.png)
 
-> Note: the URLs are for the default without "/admin" (a site newly installed with v7.2.1 or later). If `ADMIN_ROUTE_PREFIX` in `.env` has a value (a site installed with an older version has "admin"), add it after the URL of the site (e.g. `http(s)://(Exment URL)/admin/data/base_info`). For details, see [Change / delete "admin" included in URL](/additional_prefix).
+> Note: the URLs are written without a prefix. On a site newly installed on the setup screen of v8.0, add `/app` (e.g. `http(s)://(Exment URL)/app/data/base_info`). On a site installed before v7.2.1, add `/admin` (e.g. `http(s)://(Exment URL)/admin/data/base_info`). A site installed with v7.2.1 to v7.3 uses them as they are. An update does not change the URLs. See [Change / delete "admin" included in URL](/additional_prefix).
 
 ## Edit
 1. Enter the company name, its reading, postal code, phone and fax numbers, prefecture, address, company logo, company stamp and so on.

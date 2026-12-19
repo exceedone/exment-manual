@@ -33,6 +33,8 @@ The fields of the `config.json` in the plugin zip. Exment reads them when the pl
 | all_user_enabled | | page, api, button, etc. | When `true`, all users can use it |
 | requirement | | all | A check of required libraries. [Details](/plugin_quickstart#check-the-required-libraries-at-installation) |
 | templates | | all | When `true`, the templates in the `templates` folder are installed too. [Details](/plugin_quickstart#install-a-template-at-installation) |
+| storage_column_ready | | all | From 8.0. When `true`, the new tables this plugin creates follow the site's "storage of new tables" (physical columns). Without it they are JSON. [Details](#storage-column-ready-and-storage-mode) |
+| storage_mode | | all | From 8.0. When `json`, the tables this plugin creates are always JSON (stronger than `storage_column_ready`) |
 
 - target_tables, event_triggers, label, icon, batch_hour and others are the first values after the upload. They can be changed on the screen.
 - A newly installed plugin starts active. A plugin whose only type is batch starts inactive.
@@ -41,6 +43,22 @@ The fields of the `config.json` in the plugin zip. Exment reads them when the pl
 - The Blade files in `resources/views` are read with `exment_(plugin_name in snake case)::`, and the language files in `resources/lang` with the same name. In the classes of page, dashboard, button, view and CRUD page, `$this->pluginView('blade name', $data)` reads a Blade file without writing this name.
 - With one type, the class file is `Plugin.php`. With several types separated by commas, write one file for each type, such as `PluginPage.php` and `PluginBatch.php` (the plugin's own settings go in `PluginSetting.php`; see [PluginSettingBase](#pluginsettingbase)).
 - Laravel migrations in `database/migrations` run when the plugin is uploaded. Usually [custom tables](/table) (in a template) are enough.
+
+### storage_column_ready and storage_mode
+From Exment 8.0, the values of a table can also be kept in physical columns (one database column with its own type for each column). A plugin that writes to the database directly could leave the physical columns wrong, so the tables a plugin creates use physical columns only when the plugin declares that it is ready.
+
+- Only the **new tables** this plugin creates are concerned (the templates in `templates`, and templates imported by its setup or upgrade code).
+- Existing JSON tables do not change. To put them on physical columns, the administrator converts them on the storage conversion page.
+- With `"storage_mode": "json"`, the tables are JSON even when `storage_column_ready` is set.
+
+Before you write `"storage_column_ready": true`, check all of the following.
+
+1. The plugin never writes the custom value tables (the tables whose names start with `exm__`) directly: no `DB::table(...)->insert / update`, no raw SQL, no `JSON_SET` on `value`.
+2. Every save goes through Exment's models (`save()` of `CustomValue`) or Exment's set-based writes (`ValueBulkWriter`).
+3. A migration or import that must insert rows directly also writes the physical columns with Exment's projection (`Exceedone\Exment\Services\Storage\Projection`), as the data migration of ExmentPM does.
+4. The setup, saving, reading, and the sorting and filtering of lists have been tried on a table on physical columns.
+
+The administrator can still convert a table created by a plugin that does not declare it. In that case, check with the author that the plugin does not write the table directly before converting it.
 
 ## PluginBase / Plugin common class
 

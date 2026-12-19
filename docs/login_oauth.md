@@ -43,7 +43,7 @@ http(s)://(Exment URL)/auth/login/(socialite provider name)/callback
     - Example 2, Facebook: http(s)://(Exment URL)/auth/login/facebook/callback  
     - Example 3, Google: http(s)://(Exment URL)/auth/login/google/callback  
 
-> ※The URLs are for the default setting without "/admin" (a site newly installed with v7.2.1 or later). If `ADMIN_ROUTE_PREFIX` in `.env` has a value (a site installed with an older version has "admin"), add that value after the URL of the site (e.g. `http(s)://(Exment URL)/admin/auth/login/google/callback`). For details, see [Change / delete "admin" included in URL](/additional_prefix).
+> Note: the URLs are written without a prefix. On a site newly installed on the setup screen of v8.0, add `/app` (e.g. `http(s)://(Exment URL)/app/auth/login/google/callback`). On a site installed before v7.2.1, add `/admin` (e.g. `http(s)://(Exment URL)/admin/auth/login/google/callback`). A site installed with v7.2.1 to v7.3 uses them as they are. An update does not change the URLs. See [Change / delete "admin" included in URL](/additional_prefix).
 
 - Run the following command in the root directory of Exment.
 

@@ -59,7 +59,7 @@ https://www.famkruithof.net/uuid/uuidgen
     - function: Method in the Controller to execute
 - If you do not write a GET route whose uri is empty (""), Exment adds it and calls the function "body".
 
-> Note: the URL is for the default without "/admin" (a site newly installed with v7.2.1 or later). If `ADMIN_ROUTE_PREFIX` in `.env` has a value (an older site has "admin"), add it after the URL of the site (e.g. `http(s)://(Exment URL)/admin/dashboardbox/plugin/(URL set on the plugin management screen)/(ID of the dashboard item)/(specified uri)`). For details, see [Change / delete "admin" included in URL](/additional_prefix).
+> Note: the URLs are written without a prefix. On a site newly installed on the setup screen of v8.0, add `/app` (e.g. `http(s)://(Exment URL)/app/dashboardbox/plugin/(URL set on the plugin management screen)/(ID of the dashboard item)/(specified uri)`). On a site installed before v7.2.1, add `/admin` (e.g. `http(s)://(Exment URL)/admin/dashboardbox/plugin/(URL set on the plugin management screen)/(ID of the dashboard item)/(specified uri)`). A site installed with v7.2.1 to v7.3 uses them as they are. An update does not change the URLs. See [Change / delete "admin" included in URL](/additional_prefix).
 
 ### Plugin file creation
 

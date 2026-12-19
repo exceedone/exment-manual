@@ -54,7 +54,7 @@ php artisan exment:checkrequire
 ```
 
 ### Comprobar los formularios y las vistas dañados por una importación de plantillas
-En un sitio que, hasta la 7.3.5, importó otra vez la misma plantilla (con otros nombres de tabla), los formularios y las vistas de la tabla anterior pueden haber pasado a la tabla nueva, y sus columnas pueden aparecer dos o tres veces seguidas. El administrador de un sitio así debe ejecutar el siguiente comando después de actualizar a la 7.3.6 o a la 7.4.0.
+En un sitio que, hasta la 7.3.5, importó otra vez la misma plantilla (con otros nombres de tabla), los formularios y las vistas de la tabla anterior pueden haber pasado a la tabla nueva, y sus columnas pueden aparecer dos o tres veces seguidas. El administrador de un sitio así debe ejecutar el siguiente comando después de actualizar a la 7.3.6 o a la 8.0.0.
 
 ```
 php artisan exment:check-template-views {--fix} {--table=nombre_de_tabla}

@@ -135,7 +135,7 @@ ln -s $HOME/(Domainname)/laravel/exment/public $HOME/(Domainname)/public_html
 
 Jetzt ist alles bereit, um Exment zu öffnen.  
 Schließen Sie die Einstellungen nach der [Installationsanleitung](/de/quickstart) ab.  
-※Ab v7.2.1 öffnet sich Exment unter dieser URL. Bei Websites, deren `.env` unter `ADMIN_ROUTE_PREFIX` „admin“ enthält (Websites, die mit einer früheren Version installiert wurden), hängen Sie „/admin“ an das Ende der URL an.  
+※Die Einrichtung beginnt unter dieser URL. Nach einer Installation über den Einrichtungsbildschirm von v8.0 liegen die Bildschirme unter dieser URL mit „/app“ am Ende (oder dem Wert, den Sie bei der Einrichtung gewählt haben). Bei einer vor v7.2.1 installierten Website (`ADMIN_ROUTE_PREFIX` in der `.env` ist „admin“) hängen Sie „/admin“ an.  
 
 
 #### PHP für Befehle und cron
@@ -158,7 +158,7 @@ Den [Aufgabenplan](/de/additional_task_schedule) stellen Sie in der Verwaltungso
 Für die Warteschlange ([Verzögerte Ausführung von Benachrichtigungen](/de/additional_queue)) können Sie auf einem Mietserver keinen Worker einrichten, der ständig läuft. Lassen Sie `QUEUE_CONNECTION` in der `.env` auf `sync` (dem Wert bei der Installation). Wenn Sie doch `database` einstellen, lassen Sie cron jede Minute die angesammelten Jobs abarbeiten.
 
 ~~~
-* * * * * cd /home/(Server-ID)/(Domainname)/laravel/exment && nice -n 15 /usr/bin/php8.3 artisan queue:work --stop-when-empty --max-time=50 >> /dev/null 2>&1
+* * * * * cd /home/(Server-ID)/(Domainname)/laravel/exment && nice -n 15 /usr/bin/php8.3 artisan queue:work --queue=default,exment-storage --stop-when-empty --max-time=50 >> /dev/null 2>&1
 ~~~
 
 
@@ -294,7 +294,7 @@ ln -s $HOME/laravel/exment/public $HOME/www/exment
 
 Jetzt ist alles bereit, um Exment zu öffnen.  
 Schließen Sie die Einstellungen nach der [Installationsanleitung](/de/quickstart) ab.  
-※Ab v7.2.1 öffnet sich Exment unter dieser URL. Bei Websites, deren `.env` unter `ADMIN_ROUTE_PREFIX` „admin“ enthält (Websites, die mit einer früheren Version installiert wurden), hängen Sie „/admin“ an das Ende der URL an.  
+※Die Einrichtung beginnt unter dieser URL. Nach einer Installation über den Einrichtungsbildschirm von v8.0 liegen die Bildschirme unter dieser URL mit „/app“ am Ende (oder dem Wert, den Sie bei der Einrichtung gewählt haben). Bei einer vor v7.2.1 installierten Website (`ADMIN_ROUTE_PREFIX` in der `.env` ist „admin“) hängen Sie „/admin“ an.  
 
 
 

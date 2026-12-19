@@ -59,7 +59,7 @@ https://www.famkruithof.net/uuid/uuidgen
     - function: es el método del Controller que se ejecuta.
 - En route, incluya siempre un elemento con el uri vacío (""). Cuando se pasa del menú a la página del plugin, se accede a este endpoint.
 
-> Nota: la URL corresponde a la configuración estándar, sin "/admin" (sitios instalados por primera vez con v7.2.1 o posterior). Si `ADMIN_ROUTE_PREFIX` de `.env` tiene un valor (en los sitios instalados con una versión anterior es "admin"), añada ese valor después de la URL del sitio (ejemplo: `http(s)://(URL de Exment)/admin/dashboardbox/plugin/(URL configurada en la pantalla de gestión de plugins)/(ID del elemento del panel)/(uri indicado)`). Para más detalles, consulte [Cambiar o eliminar el "admin" incluido en la URL](/es/additional_prefix).
+> ※Las URL se escriben sin prefijo. En un sitio instalado de nuevo con la pantalla de configuración de la v8.0, añada `/app` (ejemplo: `http(s)://(URL de Exment)/app/dashboardbox/plugin/(URL configurada en la pantalla de gestión de plugins)/(ID del elemento del panel)/(uri indicado)`). En un sitio instalado antes de la v7.2.1, añada `/admin` (ejemplo: `http(s)://(URL de Exment)/admin/dashboardbox/plugin/(URL configurada en la pantalla de gestión de plugins)/(ID del elemento del panel)/(uri indicado)`). En un sitio instalado con la v7.2.1 a la v7.3, se usan tal cual. Una actualización no cambia las URL. Para más detalles, vea [Cambiar o eliminar el "admin" incluido en la URL](/es/additional_prefix).
 
 ### Crear el archivo del plugin
 

@@ -32,7 +32,7 @@ v7.3.2 から、`EXMENT_` で始まる設定のうち、秘密はバックアッ
 - 入れなかった秘密の「名前」だけを、バックアップの中の `.env.left-out` というファイルに書きます。値は書きません。
 
 ### APP_KEY はバックアップに入ります
-`APP_KEY` は、「設定ファイル」を選ぶと、今までどおりバックアップに入ります。二段階認証の鍵、SSO・LDAP の秘密、パスワードの列、共有リンクなど、`APP_KEY` で暗号にしている値があるからです。`APP_KEY` がないと、別のサーバーでこれらを読めません。
+`APP_KEY` は、「設定ファイル」を選ぶと、今までどおりバックアップに入ります。二要素認証の鍵、SSO・LDAP の秘密、パスワードの列、共有リンクなど、`APP_KEY` で暗号にしている値があるからです。`APP_KEY` がないと、別のサーバーでこれらを読めません。
 
 - バックアップの zip と、データベースの両方があれば、`APP_KEY` で暗号にした値を読めます。バックアップは、データベースと同じくらい大切に置いてください。
 - バックアップには、`APP_KEY` そのものでなく、`APP_KEY` の「しるし」（SHA-256 の最初の 12 文字）も書きます。リストアのときに、`APP_KEY` が同じかを確かめるためです。
@@ -157,6 +157,10 @@ SECRETS_VAULT_TOKEN=(Vault のトークン)
 - `config:cache`・`optimize`・`config:show` を動かしているあいだは、サービスの秘密を使いません。
 - キャッシュがあるときも、Exment が起きるたびに、メモリーの中でサービスの秘密を使います。
 
+## インストールのときの APP_KEY（v8.0.0 以降）
+- インストール（セットアップの画面と `php artisan exment:install`）は、`.env` の `APP_KEY` が空か、古いダウンロードの zip に入っていたキーのときに、新しい `APP_KEY` を作ります。インストールが済んだサイトは変えません。
+- `APP_KEY` が配ったキーのままのサイトでは、システム管理者に、ダッシュボードと[セキュリティチェック](/ja/security_check)で警告と手順を出します。手順：バックアップを取り（`php artisan exment:backup`）、`php artisan exment:app-key rotate` と `php artisan exment:app-key migrate` を実行します。`php artisan exment:app-key status` で残りがなくなったら、`php artisan exment:app-key forget-previous` を実行します。全員がログインし直します。くわしくは下の「APP_KEY を入れかえる」をご覧ください。
+
 ## APP_KEY を入れかえる
 `APP_KEY` を知っている人が変わったときや、決まりで定期的に変えるときは、`php artisan exment:app-key` で入れかえます。  
 `php artisan key:generate` で `APP_KEY` だけを変えると、前の `APP_KEY` で暗号にした値が読めなくなります。`exment:app-key` は、前の `APP_KEY` も読めるようにしたまま、値を新しい鍵へ移します。
@@ -246,7 +250,7 @@ php artisan exment:app-key status
 | 種類（kind） | 値 |
 |---|---|
 | `system` | パスワードのシステム設定 |
-| `auth2fa` | 二段階認証の鍵 |
+| `auth2fa` | 二要素認証の鍵 |
 | `login_settings` | ログイン設定（SAML）の証明書と秘密鍵 |
 | `notify` | 通知の Webhook の秘密と Chatwork のトークン |
 | `sync` | データ同期のつながりの秘密 |
@@ -312,11 +316,11 @@ APP_PREVIOUS_KEYS=(前の APP_KEY)
 ## よくある問題
 | こまったこと | 見るところ |
 |---|---|
-| リストアのあと、二段階認証やSSOが使えない | `APP_KEY` が違います。バックアップを取ったサイトの `APP_KEY` を `.env` に入れます |
+| リストアのあと、二要素認証やSSOが使えない | `APP_KEY` が違います。バックアップを取ったサイトの `APP_KEY` を `.env` に入れます |
 | リストアのあと、一部の機能が動かない | リストアの警告に出た名前の秘密を、`.env` に入れます |
 | `migrate`・`rotate` が「No backup made in the last 7 days」で止まる | バックアップを取ってから、もう一度実行します |
 | `forget-previous` が止まる | 上の「forget-previous が止まるとき」 |
-| 二段階認証の鍵が読めないと出る | 管理者が、そのユーザーの二段階認証を設定しなおしてもらいます（登録の画面で新しい鍵ができます） |
+| 二要素認証の鍵が読めないと出る | 管理者が、そのユーザーの二要素認証を設定しなおしてもらいます（登録の画面で新しい鍵ができます） |
 | セキュリティチェックの「サーバーの秘密の置き場所」が NG | 出た理由を見て、`EXMENT_SECRETS_*` の設定と、サービスにつながるかを確かめます |
 
 ## 次のページ
