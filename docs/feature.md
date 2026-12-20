@@ -127,7 +127,7 @@ The single-valued columns of a table can be kept in ordinary columns instead of 
 
 #### Physical columns only (no JSON copy)
 Note: Exment v8.0.0 or later. MySQL and MariaDB only.
-<!-- Draft (8.0.0): waiting for exment #3324, #3325 and #3321. To be aligned with the release notes on 12/23 -->
+<!-- Draft (8.0.0): exment #3324, #3325 and #3321 merged as part of #3328. To be aligned with the release notes on 12/23 -->
 
 Until now, a table in physical columns keeps the values of its single-valued columns twice: in the physical columns and in the JSON of the values (the copy). "Physical columns only" keeps the values of the single-valued columns in the physical columns only and writes no JSON copy (a value whose form would change in a physical column, such as "1.50" or "007", also keeps its original form in the backup column of the physical columns). Columns with more than one value stay in JSON as before.
 
@@ -148,7 +148,7 @@ Until now, a table in physical columns keeps the values of its single-valued col
 - **SQL Server:** not concerned (tables stay in JSON). The command below cannot be used either.
 - When JSON is chosen with `EXMENT_STORAGE_NEW_TABLE_MODE=json` in `.env` or with "Storage of new tables" in System setting, new tables are made in JSON.
 - A table created new in physical columns is in the state "Initializing" (being prepared) for a few seconds after it is created. A page of the table opened meanwhile shows "This table is being prepared." and opens again automatically after a moment. The API and ajax get HTTP 503 with a `Retry-After` header (5 seconds).
-- A table created by a template import stays being prepared until the import ends: a request that reads or writes its data during the import gets HTTP 503 with a `Retry-After` header. When the import screen answers, the table takes data.<!-- 要確認: #3325 open -->
+- A table created by a template import stays being prepared until the import ends: a request that reads or writes its data during the import gets HTTP 503 with a `Retry-After` header. When the import screen answers, the table takes data.
 
 **Setting (`.env`)**
 
@@ -165,17 +165,20 @@ To take the copy out of an existing table in physical columns, or to write it ba
 Only tables put in physical columns before (tables with the copy) need it. Tables created new from v8.0.0 have no copy from the start, so they do not need it.
 
 ```
-php artisan exment:storage-clean {table name or id} [--all] [--dry-run] [--rehydrate] [--repair] [--force]
+php artisan exment:storage-clean {table name or id} [--all] [--dry-run] [--rehydrate] [--repair] [--take=typed|json] [--rows=ID,ID,...] [--force]
 ```
 
 | Option | Meaning |
 | ---- | ---- |
 | (none) | Takes the copy out of the table named (name or id) |
 | `--all` | Every table in a state the command can take |
-| `--dry-run` | Takes the snapshot before (below) and shows what would be done. Changes nothing |
+| `--dry-run` | Takes the snapshot before (below) and shows what would be done. Changes nothing. With `--repair`, it only lists each cell to be rewritten as old → new |
 | `--rehydrate` | Writes the copy back (physical columns only → with the copy) |
-| `--repair` | When the verification finds values that differ only in form (for example the JSON number 123 and the text "123" in the physical column), writes the physical column and its backup column again from the JSON value, then verifies again. The JSON is not changed. Values that really differ are not changed |
-| `--force` | Goes on without the question. In production (`APP_ENV=production`) it is required, except with `--dry-run`. It also takes the copy out of a table whose text columns do not have the right collation yet, with a warning (below)<!-- 要確認: #3324 open --> |
+| `--repair` | When the verification finds values that differ only in form (for example a number stored as JSON in a text column), aligns the JSON values with the current value of their column (the value shown on screen), then verifies again. Cells whose JSON was changed outside Exment and now really differs from the physical column are not fixed by `--repair` alone, and the table is not cleaned (`--take`) |
+| `--take=typed` | With `--repair`: also for cells that really differ, keeps the value shown on screen (the physical column) and rewrites the JSON |
+| `--take=json` | With `--repair`: also for cells that really differ, takes the JSON value and rewrites the physical column. The value shown on screen changes, and the row's change history records it |
+| `--rows=ID,ID,...` | With `--repair` (and `--dry-run`): only the rows with the listed ids, so different rows can take different sides |
+| `--force` | Goes on without the question. In production (`APP_ENV=production`) it is required, except with `--dry-run`. It also takes the copy out of a table whose text columns do not have the right collation yet, with a warning (below) |
 
 Taking the copy out (without `--rehydrate`):
 
@@ -185,11 +188,16 @@ Taking the copy out (without `--rehydrate`):
 4. The state becomes "Cleaning JSON", and from each row only the keys of the single-valued columns are taken out of the JSON. The physical columns, their backup column, the columns with more than one value and keys Exment does not know are not changed. It goes on in batches; if it stops, running the command again goes on from where it stopped.
 5. At the end the state becomes "JSON cleaned". The command takes the snapshot again and compares it with the one before; any difference is reported (exit code 1).
 
-- When a row's JSON value differs from its physical column (the row was written from outside Exment), that row is not changed and the command stops with the ids of the rows and the columns. The table stays in "Cleaning JSON". Repair the rows and run the command again, or write the copy back with `--rehydrate`.
+- When a row's JSON value differs from its physical column (the row was written from outside Exment), that row is not changed and the command stops with the ids of the rows and the columns. The table stays in "Cleaning JSON". Repair the rows, or choose which value to take with `--repair` and `--take` (below), and run the command again; or write the copy back with `--rehydrate`.
 - When the verification finds differences, the command describes each cell (without its value: the JSON key, `null` or type, whether the physical column is empty, the backup column) and what to do. Values written by SQL or a script that differ only in form can be repaired by running the command with `--repair`.
+- If a JSON value was changed outside Exment and now differs from its physical column, `--repair` alone does not guess which one is right: the table is not cleaned and the command lists the cells. Choose explicitly and run the command again:
+  - `--repair --take=typed` keeps the value shown on screen and rewrites the JSON.
+  - `--repair --take=json` takes the JSON value and rewrites the physical column; the row's change history records it.
+  - `--rows=ID,ID,...` limits the choice to the listed rows, so different rows can take different sides. Rows not listed are left as they are; the table is cleaned once no row differs.
+  - With `--dry-run`, every cell is listed as old → new and nothing is written. Check with `--dry-run` first.
 - For each table it does not clean, the command says why and what to do, and it ends with a summary per table (state and reason).
 - The command refuses when: the state does not fit, the database is SQL Server, or an active plugin that uses the table has not declared that it is ready ("Plugins" below).
-- It also refuses a table whose text physical columns do not have the right collation yet (a table converted before, on which `php artisan exment:storage-text-collation` has not been run): once the copy is gone, the search of text columns reads the physical columns. Run `php artisan exment:storage-text-collation {table name}` first. With `--force`, the command goes on anyway and warns that search results may change (full and half width, hiragana and katakana, voiced marks).<!-- 要確認: #3324 open -->
+- It also refuses a table whose text physical columns do not have the right collation yet (a table converted before, on which `php artisan exment:storage-text-collation` has not been run): once the copy is gone, the search of text columns reads the physical columns. Run `php artisan exment:storage-text-collation {table name}` first. With `--force`, the command goes on anyway and warns that search results may change (full and half width, hiragana and katakana, voiced marks).
 - While it runs, nothing outside Exment (plugins, scripts, SQL) may write `value` of the table. Without `--force`, the command asks you to confirm this and that a backup was taken.
 - Tables in "Cleaning JSON" and "JSON cleaned" can still be viewed and saved. A row whose JSON holds a key of a single-valued column (written from outside Exment) cannot be saved.
 - On a table in "JSON cleaned", columns can be added, changed and deleted. While a table is in "Cleaning JSON" or "Writing the JSON copy back", columns cannot be added or deleted.
@@ -220,6 +228,19 @@ The following settings and command are available (MySQL and MariaDB only; after 
 - `EXMENT_STORAGE_TEXT_ON_PCOL` (default `true`): with `true`, the text columns (text, select, e-mail, file and so on) of tables in physical columns are searched, sorted and grouped on the physical columns. With `false`, the text columns are read from the JSON, as in the earlier versions. This setting is for MySQL and MariaDB only (SQL Server reads the JSON).
 - `php artisan exment:storage-text-collation [table name or id ...] [--dry-run]`: fixes the collation of the text physical columns of tables converted before (one `ALTER TABLE` per table). Without a table, it fixes every table with physical columns. While `EXMENT_STORAGE_JSON_NULL_AS_TEXT` is `true`, it also rewrites the rows written before whose JSON is `null`. Until you run it, a table converted before reads its text columns with the search index from the JSON (so nothing changes for that table until then). It runs only when you run it. It rebuilds each table, so it takes time on a large table. `--dry-run` only shows what would be done.
 
+**Search indexes on physical columns**
+
+Search-index columns of tables without the JSON copy (physical columns only) get a database index on their physical column when the table is created, when a column is added, and when the search index is turned on. Tables converted or cleaned with an earlier 8.0 release candidate may be missing these indexes. To add them:
+
+```
+php artisan exment:storage-reindex --all --dry-run   # shows the indexes to make
+php artisan exment:storage-reindex --all
+```
+
+- Instead of `--all`, a table name or id takes only that table.
+- Adding indexes does not change any values, and tables stay usable while an index is built.
+- On tables with many rows this can take some time, so check with `--dry-run` first.
+
 **Backups and going back**
 
 - <span class="red bold">Take a backup of the database before taking the copy out.</span> We recommend checking the tables and their states with `--dry-run` first, and running it once on a test environment before production.
@@ -227,9 +248,9 @@ The following settings and command are available (MySQL and MariaDB only; after 
 - A backup of a site with tables in physical columns only carries a storage format marker (`storage_format`) and the names of those tables. A backup in a newer format that this version cannot read is refused at restore (a message is shown). To go back to an earlier version of Exment, write the copy back with `--rehydrate` first, then take a new backup.
 - While a table is in "Cleaning JSON" or "Writing the JSON copy back", a restore is not possible.
 
-**Releasing a table left "Initializing"**<!-- 要確認: #3329 open -->
+**Releasing a table left "Initializing"**
 
-In earlier pre-release builds of 8.0, a new table whose creation in physical columns stopped on the way could be left in the state "Initializing". Such a table refuses all reading and writing of its data for ever (HTTP 503, "being prepared"). The following command returns such a table to a JSON table (it takes data again). The conversion page also shows this command for a table that has been "Initializing" for a long time.
+In an earlier 8.0 release candidate, a new table whose creation in physical columns stopped on the way could be left in the state "Initializing". Such a table refuses all reading and writing of its data for ever (HTTP 503, "being prepared"). The following command returns such a table to an ordinary table with the JSON copy (it takes data again). The conversion page also shows this command for a table that has been "Initializing" for a long time.
 
 ```
 php artisan exment:storage-release [table name or id ...] [--all] [--older-than=10] [--dry-run] [--force]
@@ -244,8 +265,8 @@ php artisan exment:storage-release [table name or id ...] [--all] [--older-than=
 | `--dry-run` | Only shows what would be released. Changes nothing |
 | `--force` | Required in production (`APP_ENV=production`), except with `--dry-run`. A table named explicitly is released even when its last change is recent |
 
-- A table being initialized now (its last storage change is within `--older-than` minutes) is left alone.
-- A released table is a JSON table that takes data again. Its empty physical columns are dropped when the physical columns feature is available. The release is kept in the storage history.
+- Only tables whose last storage change is older than `--older-than` minutes (default 10) are released. A table being prepared right now is left alone unless it is named with `--force`.
+- A released table becomes an ordinary table with the JSON copy (a JSON table that takes data again). Its empty physical columns are dropped when the physical columns feature is available. The release is kept in the storage history.
 - System tables are never touched (not even when named with `--force`).
 - <span class="red bold">Take a backup of the database before running it.</span>
 
