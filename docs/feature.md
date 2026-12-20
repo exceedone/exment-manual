@@ -140,7 +140,7 @@ Until now, a table in physical columns keeps the values of its single-valued col
 | ---- | ---- |
 | Tables created in physical columns from v8.0.0 (the table screen, copy, templates, packs, Studio, MCP) | Physical columns only from the start. The state on the conversion page is "JSON cleaned". |
 | Tables a plugin creates | Physical columns only only when the plugin declares that it is ready ("Plugins" below). Otherwise they keep the copy |
-| System tables (also those of a new site) | Keep the copy. In v8.0.0 only user tables and the tables of plugins that declare that they are ready keep physical columns only<!-- 要確認: Surface のおすすめ、決め待ち --> |
+| System tables (also those of a new site) | Keep the copy. In v8.0.0 only user tables and the tables of plugins that declare that they are ready keep physical columns only |
 | Existing tables in physical columns (with the copy, state "Reading physical columns") | Do not change. Taking the copy out with the command below makes them physical columns only |
 | Existing JSON tables | Do not change. To make one physical columns only, convert it to physical columns with the steps above (up to the switch), then take the copy out with the command below |
 | An existing empty JSON table made again in physical columns on the conversion page | Keeps the copy |
