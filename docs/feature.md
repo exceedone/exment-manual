@@ -139,7 +139,7 @@ Until now, a table in physical columns keeps the values of its single-valued col
 | Table | Storage |
 | ---- | ---- |
 | Tables created in physical columns from v8.0.0 (the table screen, copy, templates, packs, Studio, MCP) | Physical columns only from the start. The state on the conversion page is "JSON cleaned". |
-| Tables a plugin creates | Physical columns only only when the plugin declares that it is ready ("Plugins" below). Otherwise they keep the copy |
+| Tables a plugin creates | Physical columns only only when the plugin declares that it is ready (`storage_physical_only_ready`, "Plugins" below). The official plugins made for v8.0.0 (Project Management, Support Desk, HR, CRM, Sales, Groupware, SNS, Applications and Attachment export) declare it, so their new tables keep physical columns only. Tables of a plugin without the declaration keep the copy |
 | System tables (also those of a new site) | Keep the copy. In v8.0.0 only user tables and the tables of plugins that declare that they are ready keep physical columns only |
 | Existing tables in physical columns (with the copy, state "Reading physical columns") | Do not change. Taking the copy out with the command below makes them physical columns only |
 | Existing JSON tables | Do not change. To make one physical columns only, convert it to physical columns with the steps above (up to the switch), then take the copy out with the command below |
@@ -216,6 +216,7 @@ Writing the copy back (`--rehydrate`):
 A plugin that reads or writes the JSON of the values (`value`) directly would see the single-valued columns of a table in physical columns only as empty, or have its saves refused. So a plugin declares that it is ready with `"storage_physical_only_ready": true` in its config.json ([Plugin reference](/plugin_reference)).
 
 - The new tables a plugin creates keep physical columns only only when both `storage_column_ready` and `storage_physical_only_ready` are `true`. Otherwise they keep the copy.
+- The official plugins made for v8.0.0 (Project Management, Support Desk, HR, CRM, Sales, Groupware, SNS, Applications and Attachment export) declare both. The new tables they create keep physical columns only.
 - The copy of a table that an active plugin uses (a target table of the plugin, or a table it created) cannot be taken out while that plugin has not declared it (the command refuses and names the plugin).
 
 **Empty values and the search of text columns**
