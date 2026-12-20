@@ -147,6 +147,8 @@ Until now, a table in physical columns keeps the values of its single-valued col
 
 - **SQL Server:** not concerned (tables stay in JSON). The command below cannot be used either.
 - When JSON is chosen with `EXMENT_STORAGE_NEW_TABLE_MODE=json` in `.env` or with "Storage of new tables" in System setting, new tables are made in JSON.
+- A table created new in physical columns is in the state "Initializing" (being prepared) for a few seconds after it is created. A page of the table opened meanwhile shows "This table is being prepared." and opens again automatically after a moment. The API and ajax get HTTP 503 with a `Retry-After` header (5 seconds).
+- A table created by a template import stays being prepared until the import ends: a request that reads or writes its data during the import gets HTTP 503 with a `Retry-After` header. When the import screen answers, the table takes data.<!-- 要確認: #3325 open -->
 
 **Setting (`.env`)**
 
@@ -173,7 +175,7 @@ php artisan exment:storage-clean {table name or id} [--all] [--dry-run] [--rehyd
 | `--dry-run` | Takes the snapshot before (below) and shows what would be done. Changes nothing |
 | `--rehydrate` | Writes the copy back (physical columns only → with the copy) |
 | `--repair` | When the verification finds values that differ only in form (for example the JSON number 123 and the text "123" in the physical column), writes the physical column and its backup column again from the JSON value, then verifies again. The JSON is not changed. Values that really differ are not changed |
-| `--force` | Goes on without the question. In production (`APP_ENV=production`) it is required, except with `--dry-run` |
+| `--force` | Goes on without the question. In production (`APP_ENV=production`) it is required, except with `--dry-run`. It also takes the copy out of a table whose text columns do not have the right collation yet, with a warning (below)<!-- 要確認: #3324 open --> |
 
 Taking the copy out (without `--rehydrate`):
 
@@ -187,6 +189,7 @@ Taking the copy out (without `--rehydrate`):
 - When the verification finds differences, the command describes each cell (without its value: the JSON key, `null` or type, whether the physical column is empty, the backup column) and what to do. Values written by SQL or a script that differ only in form can be repaired by running the command with `--repair`.
 - For each table it does not clean, the command says why and what to do, and it ends with a summary per table (state and reason).
 - The command refuses when: the state does not fit, the database is SQL Server, or an active plugin that uses the table has not declared that it is ready ("Plugins" below).
+- It also refuses a table whose text physical columns do not have the right collation yet (a table converted before, on which `php artisan exment:storage-text-collation` has not been run): once the copy is gone, the search of text columns reads the physical columns. Run `php artisan exment:storage-text-collation {table name}` first. With `--force`, the command goes on anyway and warns that search results may change (full and half width, hiragana and katakana, voiced marks).<!-- 要確認: #3324 open -->
 - While it runs, nothing outside Exment (plugins, scripts, SQL) may write `value` of the table. Without `--force`, the command asks you to confirm this and that a backup was taken.
 - Tables in "Cleaning JSON" and "JSON cleaned" can still be viewed and saved. A row whose JSON holds a key of a single-valued column (written from outside Exment) cannot be saved.
 - On a table in "JSON cleaned", columns can be added, changed and deleted. While a table is in "Cleaning JSON" or "Writing the JSON copy back", columns cannot be added or deleted.
@@ -223,6 +226,28 @@ The following settings and command are available (MySQL and MariaDB only; after 
 - To write the copy back, use `--rehydrate`. The last resort is to restore the backup taken before.
 - A backup of a site with tables in physical columns only carries a storage format marker (`storage_format`) and the names of those tables. A backup in a newer format that this version cannot read is refused at restore (a message is shown). To go back to an earlier version of Exment, write the copy back with `--rehydrate` first, then take a new backup.
 - While a table is in "Cleaning JSON" or "Writing the JSON copy back", a restore is not possible.
+
+**Releasing a table left "Initializing"**<!-- 要確認: #3329 open -->
+
+In earlier pre-release builds of 8.0, a new table whose creation in physical columns stopped on the way could be left in the state "Initializing". Such a table refuses all reading and writing of its data for ever (HTTP 503, "being prepared"). The following command returns such a table to a JSON table (it takes data again). The conversion page also shows this command for a table that has been "Initializing" for a long time.
+
+```
+php artisan exment:storage-release [table name or id ...] [--all] [--older-than=10] [--dry-run] [--force]
+```
+
+| Option | Meaning |
+| ---- | ---- |
+| (no table and no `--all`) | Only lists the user tables in "Initializing" (stuck ones and ones being prepared now). Changes nothing |
+| table name or id | Releases the named tables that are stuck |
+| `--all` | Releases every stuck table. Tables changed recently are skipped |
+| `--older-than` | A table counts as stuck when its last storage change is older than this many minutes. The default is 10 |
+| `--dry-run` | Only shows what would be released. Changes nothing |
+| `--force` | Required in production (`APP_ENV=production`), except with `--dry-run`. A table named explicitly is released even when its last change is recent |
+
+- A table being initialized now (its last storage change is within `--older-than` minutes) is left alone.
+- A released table is a JSON table that takes data again. Its empty physical columns are dropped when the physical columns feature is available. The release is kept in the storage history.
+- System tables are never touched (not even when named with `--force`).
+- <span class="red bold">Take a backup of the database before running it.</span>
 
 ## Plugins
 The installed plugins are on the same page.  

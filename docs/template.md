@@ -94,6 +94,8 @@ Note: for details, see ["Excel template"](#import-excel).
 After doing one of the above, click "Submit". The selected template, or the uploaded template, is imported into the system.  
 The information of the tables, forms, views, dashboards and so on defined in the template is installed in the system.
 
+From v8.0.0, when the import creates tables in physical columns, those tables are being prepared until the import ends. A page or API request that reads or writes their data during the import gets HTTP 503 with a `Retry-After` header. They can be used once the import ends (see [Feature Management](/feature)).<!-- 要確認: #3325 open -->
+
 
 ### Plugins in templates (v8.0.0 or later)
 When "Plugins in templates" (`template_plugins`) is turned on in [Feature Management](/feature) (off at first):
