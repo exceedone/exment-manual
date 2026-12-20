@@ -216,7 +216,7 @@ Exment の外（SQL で直接など）から、値の JSON に `null` を書い�
 
 次の設定とコマンドがあります（MySQL・MariaDB だけです。`.env` を変えたあとは `php artisan config:clear` を実行してください）。
 
-- `EXMENT_STORAGE_JSON_NULL_AS_TEXT`（はじめは `false`）<!-- 要確認: 初期値は 12/20 9 時の相談で決まる -->：`false` のときは、JSON に `null` を書いた行を「空」として扱います。`true` にすると、これまでと同じ結果（文字の「null」）になります。ただし、検索インデックスのない列の「空」「空でない」の絞りこみだけは、`true` でも結果がちがうことがあります（JSON から読む検索は、JSON の `null` を「空」に入れるためです）。`EXMENT_STORAGE_TEXT_ON_PCOL` が `true` のときだけ働きます。
+- `EXMENT_STORAGE_JSON_NULL_AS_TEXT`（はじめは `false`）：`false` のときは、物理列から読む検索で、外から JSON に `null` を書いた行も「空」として扱います。Exment の保存では JSON に `null` は書かれないので、ふつうのデータでは結果は変わりません。`true` にすると、これまでと同じ結果（文字の「null」）になります。ただし、検索インデックスのない列の「空」「空でない」の絞りこみだけは、`true` でも結果がちがうことがあります（JSON から読む検索は、JSON の `null` を「空」に入れるためです）。`EXMENT_STORAGE_TEXT_ON_PCOL` が `true` のときだけ働きます。
 - `EXMENT_STORAGE_TEXT_ON_PCOL`（はじめは `true`）：`true` のときは、物理列のテーブルの文字の列（テキスト・選択肢・メール・ファイルなど）の検索・並べかえ・集計に物理列を使います。`false` のときは、前の版と同じく、文字の列は JSON から読みます。MySQL・MariaDB だけの設定です（SQL Server は JSON から読みます）。
 - `php artisan exment:storage-text-collation [テーブル名か ID ...] [--dry-run]`：前に変換したテーブルの、文字の物理列の照合順序を直します（テーブルごとに 1 回の `ALTER TABLE`）。テーブルを指定しないときは、物理列のあるテーブルをすべて直します。`EXMENT_STORAGE_JSON_NULL_AS_TEXT` が `true` のときは、前に書かれた、JSON が `null` の行も書きなおします。前に変換したテーブルは、このコマンドを実行するまで、検索インデックスのある文字の列を JSON から読みます（実行するまで、そのテーブルの結果は変わりません）。実行したときだけ動きます。テーブルごとに表を作りなおすので、大きな表では時間がかかります。`--dry-run` は、何をするかを出すだけです。
 
