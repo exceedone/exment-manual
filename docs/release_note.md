@@ -9,6 +9,15 @@
 - <span class="red bold">Phone numbers, mail addresses and the like in the MCP answers become "＊＊＊".</span> Masking is on by default, also on a site that was updated. Turn off the patterns the AI should read on the page "BYO AI: masking".
 - To use an AI worker "On the server", install the package with `composer require anthropic-ai/sdk` and make `retry_after` of the queue longer than an AI work ("On the server" in [BYO AI: AI agents](/byo_ai)).
 
+## v7.3.19 (2026/12/21)
+<span class="red bold">How to update</span>: take a backup, run your usual `composer update` (sites installed from the zip: replace the files with the new zip), then run `php artisan exment:update`. If the version does not go up, see [Updating Exment](/update_vs_upgrade).
+
+- No database migration.
+1. Fixes
+    - Updating data through the API with only some of the columns (`PUT api/data/{table}/{id}`): when the record had a very small value in a decimal or currency column (for example 0.00005), the update failed with 400. The columns that were not sent were validated in the exponent form (5.0E-5) and failed as "not a number". The columns that were not sent are now checked as the plain digits that are stored. The values do not change ([#3323](https://github.com/exceedone/exment/pull/3323))
+1. Improvements
+    - The work done for each page after logging in: the same work is no longer repeated within one request. The list of features is built once (before, it was built again dozens of times in one request), the plugin classes are made once per plugin and type, and the left menu is built once. What you see and how it works do not change ([#3332](https://github.com/exceedone/exment/pull/3332))
+
 ## v7.3.18 (2026/12/19)
 <span class="red bold">This version includes a fix that improves security. We recommend updating soon.</span>
 
