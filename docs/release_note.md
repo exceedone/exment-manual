@@ -8,7 +8,7 @@
 - The database is updated (new tables, columns and menus). Run `exment:update` and keep cron (`php artisan schedule:run`) running.
 - <span class="red bold">Every new feature is off at first.</span> The update does not change the screens or the menus. Turn on the features to use in [Feature Management](/feature). The API, and the users' API keys and MCP, also work only on a site that turned them on.
 - <span class="red bold">One exception: physical columns.</span> Physical columns are the default of 8.0 for new tables. On MySQL / MariaDB, the update turns on the feature "Physical columns (storage conversion)" on sites that have not decided it yet (a site that turned it off keeps it off). Existing JSON tables stay JSON: nothing is converted until an administrator starts a conversion on the screen. To keep new tables in JSON, choose JSON in "Storage of new tables" of [System setting](/system_setting) right after the update, before you create tables ([Feature Management](/feature)).
-- It includes all fixes released in the 7.3 line up to v7.3.17.
+- It includes all fixes released in the 7.3 line up to v7.3.19.
 - Use the latest version of each official plugin.
 
 ### Requirements change
