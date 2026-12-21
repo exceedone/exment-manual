@@ -106,22 +106,24 @@ Note: whether the API, the public forms and others are used is in the [System se
 | Plugins in templates | A template carries the plugins its tables need ([Template](/template)) | `template_plugins` |
 | Public site | Public forms also open at `forms` under the prefix of the public site (`EXMENT_PUBLIC_ROUTE_PREFIX`), e.g. `/forms/...`. The URLs `/publicform/...` keep working | `public_site` |
 | Automations | With the creation or update of data, a workflow, a set time or a button as the trigger, updates values, makes data, and sends notifications and webhooks automatically. Only system administrators can use it. [Automations](/automation) | `automations` |
-| Physical columns (storage conversion) | Experimental. See below | `storage_conversion` |
+| Physical columns (storage conversion) | On MySQL and MariaDB, on from v8.0. See below | `storage_conversion` |
 
-#### Physical columns (storage conversion, experimental)
-The single-valued columns of a table can be kept in ordinary columns instead of JSON, so that search, sort and totals can use indexes. It is experimental and off by default.
+#### Physical columns (storage conversion)
+The single-valued columns of a table can be kept in ordinary columns instead of JSON, so that search, sort and totals can use indexes. On MySQL and MariaDB, this feature is on from v8.0, also on sites updated to v8.0 that had not chosen the storage of new tables yet: tables created after that are made with physical columns. Existing tables stay in JSON until you convert them with the steps below. On SQL Server, tables stay in JSON.
 
-1. Set `EXMENT_STORAGE_CONVERSION_ENABLED=true` in `.env`, then run `php artisan config:clear` and `php artisan queue:restart`. Until then, the feature is not listed and its page cannot be opened.
+1. On MySQL and MariaDB, nothing needs to be set in `.env`. With `EXMENT_STORAGE_CONVERSION_ENABLED=false` in `.env`, the feature is stopped: it is not listed, its page cannot be opened, and new tables are made in JSON.
 2. Run a queue worker that takes the storage queue, e.g. `php artisan queue:work --queue=exment-storage,default`. A queue worker is required. With `QUEUE_CONNECTION=sync`, the "Prepare physical columns" button is disabled. If the same worker also runs other jobs, add `exment-storage` to `--queue=` ([Delayed execution of notification processing](/additional_queue)).
-3. Turn on "Physical columns (storage conversion)" on this page.
+3. On this page, check that "Physical columns (storage conversion)" is on (turn it on if it is off).
 4. Open "Table Storage Conversion" (in "Admin: Settings") and convert a table step by step (prepare, copy, verify, switch, clean up). Each step can go back to JSON.
 
 - <span class="red bold">Take a backup before converting.</span>
 - Columns with more than one value stay in JSON. On MariaDB, filters on select columns are not faster yet.
-- With `EXMENT_STORAGE_NEW_TABLE_MODE=column`, new tables are made with physical columns (only while both switches are on).
+- `EXMENT_STORAGE_NEW_TABLE_MODE` (`column` or `json`) in `.env` takes priority over System setting. While the feature is off, new tables are made in JSON.
 - Before the copy ("Start backfill"), tick every box of "Confirmation that direct writers are stopped or excluded" and fill in "What was done". If anything is missing, the step does not go on. The same applies to the switch and to going back to reading from JSON.
 - A rough guide to time and disk: on one test server (MySQL 8), a table of about 500,000 rows took about 12 minutes in all (the copy about 608 seconds). A table in physical columns also keeps the JSON copy, so its data takes about 1.8 times the disk space (after the conversion too, and also for tables created in physical columns). These are rough figures measured on one test server; they vary with the server and the data.
 - From v8.0, new tables are created with physical columns on MySQL 8 and MariaDB. Existing tables do not change. In [System setting](/system_setting), "Storage of new tables" can switch new tables back to JSON. If your own plugins or other systems read or write the JSON of the values directly with SQL, choose JSON.
+
+> **Large tables and the DB buffer pool**: A table in physical columns keeps the JSON values as they are and also keeps the same values in physical columns. So the table becomes about 1.8 to 2 times as large as with JSON (measured example: a table of 100,000 rows grew from 71 MB to 146 MB). Before putting a large table in physical columns (when converting it, or when creating a large table new), check that the DB buffer pool (`innodb_buffer_pool_size` on MySQL and MariaDB) has room for it. When the data of the table does not fit, totals and dashboards that read every row can become slower (measured example: on MariaDB with a 128 MB buffer pool, totals took about 20% longer). As a guide, the data and indexes of the tables you use often together should fit in the buffer pool; for tables in physical columns, plan for about 1.8 to 2 times their size with JSON. After the conversion, rebuilding the table (`OPTIMIZE TABLE <table name>` on MySQL and MariaDB) removes the free space left by the conversion and makes the table 20 to 30% smaller. The rebuild copies the table, so it takes time (measured example: about 20 seconds for 100,000 rows) and adds load to the DB. Do it at a quiet time.
 
 ## Plugins
 The installed plugins are on the same page.  
