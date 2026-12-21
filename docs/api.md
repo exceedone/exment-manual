@@ -49,6 +49,8 @@ To use the API in Exment, change "API Available" to YES from the menu "Admin Set
 
 > Note: the API URLs are those of a site newly installed on the setup screen of v8.0 (`http(s)://(Exment URL)/oauth/token`). On a site installed before v7.2.1, add `/admin`, as for the screens (e.g. `http(s)://(Exment URL)/admin/oauth/token`). A site installed with v7.2.1 to v7.3 uses them as they are. An update does not change the URLs. See [Change / delete "admin" included in URL](/additional_prefix).
 
+> Note: the token URL is `<prefix>/oauth/token`, with the same prefix as the API URLs (`/oauth/token` on a site without a prefix, `/admin/oauth/token` on a site whose prefix is admin). On a site with a prefix, `/oauth/token` also gives a token. Both URLs apply the API's IP and country restrictions and maintenance mode, and have a rate limit (60 requests per minute per site and IP address).
+
 ## Who may use the API (7.3.0)
 From Exment 7.3.0 you can choose who may use the API. In System settings → [Advanced] → "Users of the API", choose users, organizations (with the organizations below them) and role groups.
 
@@ -211,6 +213,8 @@ The login ID and password are included in the authentication request; then the A
 - The user's ID and password must be included in the authentication request.
 
 - Of the SSO methods, LDAP is supported. OAuth and SAML authentication are not supported.
+
+- A user who must sign in with two-factor authentication (everyone when the site-wide two-factor sign-in is on; guests whose guest rules ask for it) cannot get a token by the password format (v7.3.16 or later). The answer is `401` with a message that two-factor sign-in is required. Use the API key format or the screen login format (authorization code) for those users.
 
 ※This manual describes an example in which a Web service separate from Exment is built with Laravel.  
 It can also be built with other languages and frameworks.

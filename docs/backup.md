@@ -177,7 +177,7 @@ v7.2.9 checks this before it changes the database, and stops with a hint when it
 local_infile=1
 ~~~
 
-- If the mysql client needs an option too, pass it with `EXMENT_DB_RESTORE_OPTIONS` in `.env` (e.g. `EXMENT_DB_RESTORE_OPTIONS=--local-infile=1`).
+- Exment (PHP) sends `LOAD DATA LOCAL INFILE` to the database, for the data of the custom tables. It needs `local_infile=ON` on the database server and the option `PDO::MYSQL_ATTR_LOCAL_INFILE` of the PHP connection. Exment turns on the PHP side, so nothing needs to be set there. The mysql command (for the table definitions) does not need `--local-infile`.
 
 #### Restoring a backup of a site that used the API (up to v7.3.4)
 Without the key files of the API (`storage/oauth-private.key`, `storage/oauth-public.key`), every page answers 500 and `php artisan` stops. From v7.3.5 the update after a restore makes the keys. Up to v7.3.4, make them in the folder of Exment (where `artisan` is); access tokens issued before stop working:

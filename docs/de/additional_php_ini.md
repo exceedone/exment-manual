@@ -112,4 +112,14 @@ php_value max_input_vars 3000
 
 3. Starten Sie den Server neu.
 
+## Empfohlene Einstellung für den Produktivbetrieb
+
+Setzen Sie in der php.ini eines Produktivservers den folgenden Wert (die php.ini für den Produktivbetrieb, die PHP mitbringt, php.ini-production, hat ihn bereits).
+
+~~~
+zend.exception_ignore_args = On
+~~~
+
+Dann enthält das Fehlerprotokoll (Stacktraces) keine Werte, die an Funktionen übergeben wurden, etwa Passwörter.
+
 [←Zurück zur Liste der zusätzlichen Einstellungen](/de/quickstart_more)

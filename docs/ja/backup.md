@@ -176,7 +176,7 @@ v7.2.9 では、データベースを変える前にこれを確かめ、だめ�
 local_infile=1
 ~~~
 
-- mysql のクライアントにもオプションが要るときは、`.env` の `EXMENT_DB_RESTORE_OPTIONS` で渡せます（例：`EXMENT_DB_RESTORE_OPTIONS=--local-infile=1`）。
+- `LOAD DATA LOCAL INFILE` は、Exment（PHP）がデータベースへ送ります（カスタムテーブルのデータを入れるとき）。要るのは、データベースのサーバーの `local_infile=ON` と、PHP の接続のオプション `PDO::MYSQL_ATTR_LOCAL_INFILE` です。PHP の側は Exment が有効にするので、設定は要りません。mysql コマンド（テーブルの定義を入れるとき）には `--local-infile` は要りません。
 
 #### docker-exment を使っている場合
 docker-exment の PHP のイメージでは、`mysql`・`mysqldump` は MariaDB のクライアントです。新しい docker-exment では、このクライアントがスタックの MySQL・MariaDB につながるように、設定のファイルをイメージに入れています。最新の docker-exment を取って（`git pull`）、PHP のイメージを作り直してください（例：`docker compose build php` のあと `docker compose up -d`）。くわしくは [docker-exment の README](https://github.com/exceedone/docker-exment#the-mysql-and-mysqldump-clients-in-the-php-container) をご覧ください。
@@ -210,7 +210,7 @@ php artisan exment:update
 
 - リストアで実行したマイグレーションは、その実行のログに記録されます（v7.3.3 以降）。
 
-- **MySQL 8 で `local_infile` が OFF のとき**：MySQL 8 の初期設定では `local_infile` が OFF で、リストアはデータベースを変える前に止まり、そのことを表示します（v7.2.9 以降）。リストアの前に、MySQL のサーバーの my.cnf の `[mysqld]` に `local_infile=1` を書いて再起動するか、`SET GLOBAL local_infile=1;` を実行してください。mysql のクライアントにもオプションが要るときは、`.env` の `EXMENT_DB_RESTORE_OPTIONS`（例：`EXMENT_DB_RESTORE_OPTIONS=--local-infile=1`）で渡します。v7.2.8 以前では、このときリストアの途中でテーブルが空になることがあるので、先に v7.2.9 以降に上げてください。
+- **MySQL 8 で `local_infile` が OFF のとき**：MySQL 8 の初期設定では `local_infile` が OFF で、リストアはデータベースを変える前に止まり、そのことを表示します（v7.2.9 以降）。リストアの前に、MySQL のサーバーの my.cnf の `[mysqld]` に `local_infile=1` を書いて再起動するか、`SET GLOBAL local_infile=1;` を実行してください。PHP の側（`PDO::MYSQL_ATTR_LOCAL_INFILE`）は Exment が有効にするので、設定は要りません。v7.2.8 以前では、このときリストアの途中でテーブルが空になることがあるので、先に v7.2.9 以降に上げてください。
 
 - **API を使っていたサイトのバックアップをリストアしたとき（v7.3.4 まで）**：API の鍵のファイル（`storage/oauth-private.key`・`storage/oauth-public.key`）がないと、すべての画面が 500 エラーになり、`php artisan` のコマンドも動きません。v7.3.5 以降は、リストアのあとの更新で鍵を作るので、この問題は起きません。v7.3.4 までのときは、Exment のフォルダー（artisan のあるところ）で次を実行して鍵を作ってください（鍵を作りなおすので、それまでの API のアクセストークンは使えなくなります）。
 

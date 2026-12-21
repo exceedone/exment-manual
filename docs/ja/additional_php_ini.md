@@ -112,4 +112,14 @@ php_value max_input_vars 3000
 
 3. サーバーを再起動します。
 
+## 本番環境でおすすめの設定
+
+本番環境の php.ini では、次の値にしてください（PHP に付いている本番用の php.ini（php.ini-production）では、はじめからこの値です）。
+
+~~~
+zend.exception_ignore_args = On
+~~~
+
+エラーのログ（スタックトレース）に、関数に渡した値（パスワードなど）が書かれなくなります。
+
 [←追加設定一覧へ戻る](/ja/quickstart_more)

@@ -112,4 +112,14 @@ php_value max_input_vars 3000
 
 3. Restart the server.
 
+## Recommended setting for production
+
+In the php.ini of a production server, set the following value (the php.ini for production that comes with PHP, php.ini-production, already has it).
+
+~~~
+zend.exception_ignore_args = On
+~~~
+
+The error log (stack traces) then does not contain the values passed to functions, such as passwords.
+
 [←Back to list of additional settings](/quickstart_more)

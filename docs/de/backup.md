@@ -147,7 +147,7 @@ v7.2.9 prüft dies, bevor die Datenbank geändert wird, und bricht bei einem Feh
 local_infile=1
 ~~~
 
-- Braucht auch der mysql-Client eine Option, übergeben Sie sie mit `EXMENT_DB_RESTORE_OPTIONS` in der `.env` (z. B. `EXMENT_DB_RESTORE_OPTIONS=--local-infile=1`).
+- `LOAD DATA LOCAL INFILE` sendet Exment (PHP) an die Datenbank, für die Daten der benutzerdefinierten Tabellen. Nötig sind `local_infile=ON` auf dem Datenbankserver und die Option `PDO::MYSQL_ATTR_LOCAL_INFILE` der PHP-Verbindung. Die PHP-Seite schaltet Exment selbst ein; dort ist nichts einzustellen. Der mysql-Befehl (für die Tabellendefinitionen) braucht kein `--local-infile`.
 
 #### Wenn Sie docker-exment verwenden
 Im PHP-Image von docker-exment sind `mysql` und `mysqldump` der MariaDB-Client. Das neueste docker-exment legt eine Einstellungsdatei in das Image, damit sich dieser Client mit MySQL und MariaDB des Stacks verbindet. Holen Sie das neueste docker-exment (`git pull`) und bauen Sie das PHP-Image neu (zum Beispiel `docker compose build php`, dann `docker compose up -d`). Siehe die [README von docker-exment](https://github.com/exceedone/docker-exment#the-mysql-and-mysqldump-clients-in-the-php-container).

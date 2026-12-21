@@ -192,6 +192,80 @@
 <!-- 載せない：exments.com の AI への接続（exment #2959・#3042、下書き・保留）。#3052 は接続先の設定（EXMENT_AI_SERVICE_HOST、初期値 https://api.exments.com）だけで、どこにもつながないため載せない。#3134 は、どこも読んでいないこの設定（`ai_service.host`）を外しただけで、動きは変わらない -->
 <!-- 載せない（画面や動きの変わらないもの）：版の名前・README（#2876、#2979）、CI とテスト（#2882、#2888、#2894、#2987、#2990、#3066、#3144）、PHPStan（#3089、#3090、#3093、#3094）。PhpSpreadsheet 5（#3097）は、別の下書き（exment-manual #368）がこのページに書く -->
 
+## v7.3.16 (2026/12/17)
+<span class="red bold">セキュリティを高める修正を含みます。早めの更新をおすすめします。</span>
+
+<span class="red bold">アップデートの手順</span>：バックアップを取り、いつもの `composer update`（zip で入れたサイトは新しい zip で差しかえ）のあと、`php artisan exment:update` を実行します。版が上がらないときは、[Exment の更新](/ja/update_vs_upgrade)をご覧ください。
+
+- データベースの更新はありません（migration はありません）。
+1. 今までと動きが変わる点
+    - <span class="red bold">パスワードでの API のトークン（パスワードのグラント）：</span>2段階認証を求められる利用者（サイト全体の2段階認証がオンのときは全員、ゲストの決まりで求めているゲスト）は、パスワードのグラントでトークンを取れなくなりました。返事は `401` で、2段階認証が要るという文が付きます。そうした利用者には、API キーか認可コード（ブラウザーでのログイン）を使ってください。API キーと認可コードは今までどおりです（[API](/ja/api)）（[#3241](https://github.com/exceedone/exment/pull/3241)）
+    - <span class="red bold">SAML とメールアドレス：</span>IdP が `email_verified` を false で送ってきたときは、「ログインしたサービスで、メールアドレスが確認されていません」と出してログインを断ります。この属性が送られないときは変わりません（[#3239](https://github.com/exceedone/exment/pull/3239)）
+    - `php artisan exment:install`・`php artisan exment:update`（コマンド）：データベースがログインを断るとき（`DB_PASSWORD` がちがうなど）は、どちらも最初に止まり、何も変えずに終了コード 1 で終わります。理由を 1 行と、`.env` の `DB_*` を確かめるよう出します。まだないデータベースは、今までどおり `exment:install` が作ります。アップデートを動かすスクリプトでは、終了コードを見てください（[#3226](https://github.com/exceedone/exment/pull/3226)）
+    - エクスポート（CSV、XLSX のセル）と帳票（Excel）：指数のついた数のように書いた文字（`12e3`・`1e5` など）は、書いたとおりの文字のまま出します。数、数値の列、ほかの文字は今までどおりです（[#3232](https://github.com/exceedone/exment/pull/3232)）
+1. 不具合の修正
+    - ファイルの共有リンク：ファイルやフォルダーの共有リンクは、ファイルが承認待ちでなく、差しもどされていないときに、そのファイルを出します。ファイルが承認されると、リンクはまた開き、承認された版を出します（[#3235](https://github.com/exceedone/exment/pull/3235)）
+    - 公開フォーム：選ぶ欄のデータの検索は、フォームがその欄で選べるようにしているデータ（その欄に設定したビュー）で答えます（[#3243](https://github.com/exceedone/exment/pull/3243)）
+    - データのフォームの子テーブル（1:N）：読み取り専用で出している列は、どの行でもフォームの設定どおりにします。新しい行は列の初期値（コピーのときは、コピー元の行の値）、計算の列は行の値から計算、ファイル・画像の列は行のファイルのままです（[#3245](https://github.com/exceedone/exment/pull/3245)）。読み取り専用の YES/NO のスイッチはキーボードで変わらず、すでにある行の読み取り専用の列は、保存しても保存されていた値のままです（[#3217](https://github.com/exceedone/exment/pull/3217)）
+    - `php artisan exment:data-key generate`：新しい鍵には、保存されている暗号化した値が使っていない番号（`k1`・`k2` …）を付けます。飛ばした番号も出します（[#3229](https://github.com/exceedone/exment/pull/3229)）
+    - データの API：答えに、数値のインデックスの列のキー `column_<suuid>_n`（7.3.15 で入ったもの）を出さないようにしました。列の値は今までどおりです（[#3223](https://github.com/exceedone/exment/pull/3223)）
+    - ユーザー設定（`/auth/setting`）：「本人情報の閲覧・編集」で編集できるようにしたユーザーテーブルのカスタム列を保存します。ユーザーのほかの値はそのままです（[#3218](https://github.com/exceedone/exment/pull/3218)）
+    - データの一覧の検索ボックス：検索の対象の列（「検索インデックス」と「フリーワード検索対象」が YES の列）がないテーブルで言葉を検索したとき、ボックスのとなりに 1 行でそのことを出します。テーブルを変えられる人には、列の設定へのリンクも出します。ほかのテーブルを入力しながら検索する選ぶ欄でも、欄の下に同じ 1 行を出します。この確かめはページの中でテーブルごとに 1 回なので、子テーブルの行が多いフォームも今までどおりの速さで開きます（[#3247](https://github.com/exceedone/exment/pull/3247)・[#3256](https://github.com/exceedone/exment/pull/3256)）
+    - データの一覧：スマホや狭い画面でも、「新規」のボタンに「＋」と文字を出します（[#3246](https://github.com/exceedone/exment/pull/3246)）
+    - ヘルプのリンク（「？」とマニュアルへのリンク）：どの言語でも、マニュアルの正しい見出しを開きます。見出しの誤り 3 つも直しました（[#3231](https://github.com/exceedone/exment/pull/3231)）
+    - メニューの設定（`/admin/auth/menu`）：ツリー表示で、左のメニューと同じく、利用者の言語のメニューの名前を出します。保存されている名前とちがうときは、それを小さく添えます（[#3230](https://github.com/exceedone/exment/pull/3230)）
+    - ベトナム語：グループウェアのメニューのグループが、設定の画面でも「Phần mềm nhóm」と出ます。`php artisan exment:import`：ファイルの番号を 1 から付け、行の範囲はシートの最後の行までを出します（[#3215](https://github.com/exceedone/exment/pull/3215)）
+    - ファイルのキャッシュ：キャッシュのフォルダーが同時に空にされた（`cache:clear` や設定の保存）ときのキャッシュの書き込みは、もう 1 回やり直し、画面はそのまま続きます（[#3132](https://github.com/exceedone/exment/pull/3132)）
+
+## v7.3.15 (2026/12/17)
+<span class="red bold">アップデートの手順</span>：バックアップを取り、いつもの `composer update`（zip で入れたサイトは新しい zip で差しかえ）のあと、`php artisan exment:update` を実行します。版が上がらないときは、[Exment の更新](/ja/update_vs_upgrade)をご覧ください。
+
+- データベースの更新はありません（migration はなく、`exment:update` は新しい列を作りません）。数値の列の並べかえを速くするには、まず `php artisan exment:index-numeric --all --dry-run` を動かし、都合のよいときに `php artisan exment:index-numeric --all` を動かします（1 つのテーブルだけなら `php artisan exment:index-numeric <テーブル名>`）（下の「改善」と[コマンド](/ja/command)）。
+1. 今までと動きが変わる点
+    - <span class="red bold">メールアドレスのないゲスト：</span>ゲストの決まりで「ゲストには二段階認証を必須にする」がオンのとき、ゲストには、パスワードのあとにメールで届く認証コードを入れてもらいます（サイト全体の二段階認証が「使わない」でも同じです。メールテンプレートは「verify_2factor」）。メールアドレスのないゲストはログインできず、管理者に連絡するよう案内が出ます。<span class="red bold">アップデートの前に、そのようなゲストにメールアドレスを入れてください</span>（[ゲスト](/ja/guest)）（[#3193](https://github.com/exceedone/exment/pull/3193)）
+    - <span class="red bold">REST API で数値の列を並べかえ・絞りこみしている方：</span>数値の列に「数値のインデックスの列」があるサイト（この版から新しく付けた検索インデックス、または `php artisan exment:index-numeric --all` のあと）では、API がその列を数として並べ、`gt`・`gte`・`lt`・`lte` も数としてくらべます。今までは文字としてでした（`orderby=<整数の列> asc` が `10, 100, 89, 9` の順になるなど）。文字の順に合わせて作ったクライアントでは、返る行が変わります。`desc` のとき、同じ値の行は `id` の大きい順です。一覧の画面は前から数として並べていました。`EXMENT_SORT_NUMBER_CAST=true`（または `exment:index-numeric --drop`）で前の動きにもどります（[#3188](https://github.com/exceedone/exment/pull/3188)）
+    - 一覧（数値のインデックスの列があるとき）：保存されている値が数でない文字（SQL などで書いた空の文字や英字）の行は、0 としてでなく、値のない行といっしょに並びます（[#3188](https://github.com/exceedone/exment/pull/3188)）
+    - 日付・日時・時刻の列での並べかえ（MySQL・MariaDB）：保存されている文字のまま並べ、インデックスを使います。Exment（画面・インポート・API）で書いた値の順は変わりません。ほかの方法でちがう形（`2024/1/5` など）で書いた値だけが動くことがあります。`EXMENT_SORT_DATE_CAST=true` で前の並べ方にもどります（[#3171](https://github.com/exceedone/exment/pull/3171)）
+    - `php artisan exment:install`（コマンド）：データベースを作るとき（zip から初めて入れる、いつもの手順）にも、アプリケーションキーを新しくします。入れ終わったサイトのキーは変えません。ほかの理由でデータベースにつながらないとき（つながらない、パスワードがちがうなど）は、何も変えずに終了コード 1 で止まり、`.env` の `DB_*` を確かめるよう出します。インストールを動かすスクリプトでは、終了コードを見てください（[#3190](https://github.com/exceedone/exment/pull/3190)）
+    - プラグインのアップロード：`config.json` の `exment_requires` で新しい Exment を求めるプラグイン（たとえば `">=8.0.0"`）や、この Exment の知らない種類のプラグインは、必要な版などを書いたメッセージで断ります。今までは、一般的なメッセージで断るか、入ってからエラーになっていました（[#3196](https://github.com/exceedone/exment/pull/3196)）
+    - すべてのデータ・選んだ行のエクスポート：一覧を列で並べているとき、同じ値の行は id の順になります（一覧のページと同じ）。ほかはファイルは同じです。`EXMENT_EXPORT_BATCH_SIZE=0` で前のやり方にもどります。とても大きな XLSX は、今もメモリーをたくさん使うので、大きなテーブルは CSV で出してください（[#3173](https://github.com/exceedone/exment/pull/3173)）
+    - `$(document).off('change')`・`off('submit')` を名前空間なしで呼ぶカスタムスクリプト・プラグイン：Exment の数値の書式のハンドラは 1 回だけ付けるようになったので、次のページでは付け直されません（[#3152](https://github.com/exceedone/exment/pull/3152)）
+1. 改善
+    - 新しいコマンド `php artisan exment:index-numeric`：検索インデックスのある数値の列（整数・小数・通貨）に、数値の列とそのインデックスを足し、並べかえと範囲の絞りこみでインデックスを使えるようにします。<span class="red bold">まず `php artisan exment:index-numeric --all --dry-run` で</span>、列ごとの行の数と、かかる時間の見こみを確かめてください（何も変えません）。そのあと `php artisan exment:index-numeric --all` を動かします（1 つのテーブルだけなら `php artisan exment:index-numeric <テーブル名>`）。インデックスは保存を止めずに作り、混んでいるテーブルは飛ばします（あとでもう一度動かします）。`--drop` で外せます。MySQL 8.0 以上・MariaDB 10.11 以上で使えます（それより前の版と SQL Server では動かず、並べかえは今までどおりです）。この版から、検索インデックスを新しく付けた数値の列には、すぐに数値の列ができます。今ある列は、コマンドを動かしたときだけです（[コマンド](/ja/command)）（[#3188](https://github.com/exceedone/exment/pull/3188)）
+    - 大きなテーブルを速くしました（当社の試しの環境、同じデータで 7.3.14 → 7.3.15）
+        - 子テーブル（1:N）のあるフォーム：選ぶ欄 60・ファイルの欄 30・候補つきの欄 31 のフォームが、約 2.4〜2.6 秒から約 0.9〜1.1 秒で開きます（[#3163](https://github.com/exceedone/exment/pull/3163)、[#3177](https://github.com/exceedone/exment/pull/3177)）
+        - YES/NO のスイッチ：600 個（120 行）が、約 17.6〜19.0 秒から約 1.25〜1.32 秒で開きます。隠れたスイッチのタイマーは、ページを変えると止まります（[#3160](https://github.com/exceedone/exment/pull/3160)）
+        - 日付の欄：カレンダーは、その欄を最初に使ったときに作ります。一覧とフォームを行き来しても、カレンダーが残らず、遅くなりません（[#3152](https://github.com/exceedone/exment/pull/3152)、[#3154](https://github.com/exceedone/exment/pull/3154)）
+        - 列を固定した一覧：固定の処理が約 0.21 秒から約 0.06 秒（20 列、3 列固定）（[#3158](https://github.com/exceedone/exment/pull/3158)、[#3175](https://github.com/exceedone/exment/pull/3175)）
+        - 50 万行：検索インデックスのある日付の列での並べかえが約 1 秒から約 0.2 秒（[#3171](https://github.com/exceedone/exment/pull/3171)）。`php artisan exment:index-numeric --all` のあと、数値の列での並べかえが約 1.3〜1.6 秒から約 0.19〜0.4 秒（[#3188](https://github.com/exceedone/exment/pull/3188)）。すべてのデータの CSV のエクスポート（50 万行 × 20 列）が、メモリー約 123 MB で終わります（7.3.14 はメモリーのエラーで止まっていました）（[#3173](https://github.com/exceedone/exment/pull/3173)）
+1. 不具合の修正
+    - データのフォームの日付の欄：クリックすると、カレンダーが 2 つ重なって開いていました（7.3.0 から）。7.2 と同じく、1 つだけ開きます（[#3167](https://github.com/exceedone/exment/pull/3167)）
+    - 新しいサイトの Web のインストーラー：`.env` に書けないとき、「次へ」で何も出ずに同じ画面にもどっていました。インストーラーのどの画面でも、そのことと、どうすればよいかを出します（Exment のフォルダーの `.env` に書けるようにします。[ファイルパーミッション設定](/ja/server)）。最初の画面で作ったキーは、最後まで変えません（[#3198](https://github.com/exceedone/exment/pull/3198)）
+    - エクスポートした zip のファイルでの `php artisan exment:import`：設定のファイル `##setting##.csv` で止まり、何もインポートされませんでした。画面からのインポートと同じく、インポートの設定として読みます（[#3184](https://github.com/exceedone/exment/pull/3184)）
+    - `php artisan exment:import`：コメント付きのエクスポートの `comment.csv` を、全部の行がエラーと出していました。画面からのインポートと同じく、読まずに飛ばします（[#3186](https://github.com/exceedone/exment/pull/3186)）
+    - データの一覧：列でない名前で並べかえる URL（あとで消した列など）で、エラーの画面になっていました。その並べかえは使わず、いつもの順で出します（[#3194](https://github.com/exceedone/exment/pull/3194)）
+1. そのほか
+    - CI：7.3 のテストを、サイトと同じ、公開されている exment-admin-core 2.1.x で動かします（[#3166](https://github.com/exceedone/exment/pull/3166)）
+    - セキュリティチェック：知られているアプリケーションキーの一覧が、exment.net のすべてのダウンロードの zip を含むようにしました（[#3200](https://github.com/exceedone/exment/pull/3200)）
+
+## v7.3.14 (2026/12/16)
+<span class="red bold">アップデートの手順</span>：バックアップを取り、いつもの `composer update`（zip で入れたサイトは新しい zip で差しかえ）のあと、`php artisan exment:update` を実行します。版が上がらないときは、[Exment の更新](/ja/update_vs_upgrade)をご覧ください。
+
+- データベースの更新はありません。
+1. 今までと動きが変わる点
+    - 使っていないアカウントの確かめ（「日時表示書式」を「Y年m月d日 H時i分s秒」などに変えているサイト）：これまで夜の[処理](/ja/account_inactivity)がエラーで終わっていたので、アップデートのあとから動きはじめます。決めた日数ログインしていない人には、先にお知らせが届きます（長くログインしていないという理由では、知らせずに止めることはありません）。<span class="red bold">「退職日の列」を選び、動きを「止める（自動）」にしているサイト</span>では、退職日を過ぎた人のアカウントが、アップデートのあとの最初の夜に、お知らせなしで止まります（1 晩に止めるのは 5 人か全体の 5% までで、それより多いときは止めずに管理者に知らせます）。アップデートの前に、退職日と、使っていないアカウントの確かめの設定を見ておいてください（[#3150](https://github.com/exceedone/exment/pull/3150)）
+1. 改善
+    - 操作ログ：通知の設定の Webhook の URL（`webhook_url`）と、プラグインが使う LINE の設定 2 つ（`line_channel_secret`・`line_channel_access_token`）の値を、ほかの設定の値と同じく `***` で残します。ログに残す値だけが変わり、設定の保存は今までどおりです（[#3117](https://github.com/exceedone/exment/pull/3117)）
+    - 帳票のレイアウト：帳票を表示・発行できないときの理由を、帳票の言語でなく、画面を見ている人の言語で出します。名前が空の発行元は、発行元がないものとして扱い、データの画面で「プレビュー」「発行」のかわりに案内を出します（[#3120](https://github.com/exceedone/exment/pull/3120)）
+    - フォーム：子テーブル（1:N）の行に、入力の候補を出す列がたくさんあるフォームで、保存のあとの画面の切りかえが速くなりました（行の多いデータで試したサイトでは、約 2.0 秒が約 0.65 秒になりました）。候補の出方は変わりません（[#3148](https://github.com/exceedone/exment/pull/3148)）
+1. 不具合の修正
+    - カスタムテーブル：「IDをラベルに使用する」のヘルプのリンクが、マニュアルにないページを指していました。[カスタムテーブル設定](/ja/table)の説明を開きます（[#3125](https://github.com/exceedone/exment/pull/3125)）
+    - エディターの列があり、値が空のフォーム（新しいお知らせなど）を開くと、ログに注意（deprecation）が出ていました（[#3125](https://github.com/exceedone/exment/pull/3125)）
+    - 通知：同じ秒に作られた通知を、新しいものから順に並べます（ベルの一覧と、ダッシュボードの「通知」のボックス）。今までは、同じ秒の通知の順が決まっておらず、出る通知が開くたびに変わることがありました（[#3137](https://github.com/exceedone/exment/pull/3137)）
+    - イベントのあるプラグインの設定を保存すると、ログに注意（deprecation）が出ていました（PHP 8.1 以上）。ワークフローのステータスの名前も、同じように直しました（[#3141](https://github.com/exceedone/exment/pull/3141)）
+    - プラグイン（エクスポート）：プラグインが作ったファイルを、ファイルの種類（Content-Type）を付けて送ります。今までは種類が付かず、zip も `text/html` として届いていました。zip は `application/zip` になります（[#3143](https://github.com/exceedone/exment/pull/3143)）
+    - 「日時表示書式」を「ローカル（Y年m月d日 H時i分s秒）」などにしたサイトで、夜の[使っていないアカウント](/ja/account_inactivity)の確かめ（`php artisan exment:account-inactivity`）が、毎晩エラーで終わっていました。「ログの警告」（`log_alerts`）も、2 回めからエラーになっていました。あとから入れたプラグインの機能の初期値と、まだ決めていない機能のあるプラグインがあるときの「機能の管理」の画面も、この書式で正しく動くようにしました（[#3150](https://github.com/exceedone/exment/pull/3150)）
+
 ## v7.3.13 (2026/12/16)
 <span class="red bold">アップデートの手順</span>：バックアップを取り、いつもの `composer update`（zip で入れたサイトは新しい zip で差しかえ）のあと、`php artisan exment:update` を実行します。版が上がらないときは、[Exment の更新](/ja/update_vs_upgrade)をご覧ください。
 
@@ -619,6 +693,19 @@
 1. セキュリティの強化
     - セキュリティの強化
     - プラグインのメッセージや、エラーのメッセージに入る名前などを、文字として出すようにしました（[#2332](https://github.com/exceedone/exment/pull/2332)・[#2337](https://github.com/exceedone/exment/pull/2337)）
+
+## v7.2.18 (2026/12/17)
+<span class="red bold">アップデートの手順</span>：バックアップを取り、いつもの `composer update`（zip で入れたサイトは 7.2.18 の zip で差しかえ）のあと、`php artisan exment:update` を実行します。7.2 のままで、7.3 にはなりません。版が上がらないときは、[Exment の更新](/ja/update_vs_upgrade)をご覧ください。
+
+- 7.2 の保守の版です。データベースの更新はありません。
+1. 今までと動きが変わる点
+    - `php artisan exment:install`（コマンド）：「まだない」以外の理由でデータベースにつながらないとき（つながらない、パスワードがちがうなど）は、何も変えずに終了コード 1 で止まり、`.env` の `DB_*` を確かめるよう出します。インストールを動かすスクリプトでは、終了コードを見てください（[#3191](https://github.com/exceedone/exment/pull/3191)）
+    - インストールのコマンドのメッセージと、セキュリティチェックの「アプリケーションキー」の直し方の文：バックアップを取り、7.3 に上げて、`php artisan exment:app-key`（`rotate`・`migrate`・`forget-previous`）でキーを変える（保存した値は読めるまま）、をすすめます。`key:generate` のあとで暗号化した設定を入れなおすやり方は、最後の手として書いています。7.2 には `exment:app-key` のコマンドはありません（[#3191](https://github.com/exceedone/exment/pull/3191)）
+1. 改善
+    - `exment:install`（コマンド）：データベースを作るとき（zip から初めて入れる、いつもの手順）にも、アプリケーションキーを新しくします。入れ終わったサイトのキーは変えません。ダウンロードの zip のキーのままのときは、ダッシュボードのセキュリティチェックを見るよう出します（[#3191](https://github.com/exceedone/exment/pull/3191)）
+    - 新しいサイトの Web のインストーラー：最初の画面で作ったキーを、最後まで変えません。`.env` に書けないときは、インストーラーのどの画面でも、そのことと `.env` の場所、どうすればよいかを出します（[#3199](https://github.com/exceedone/exment/pull/3199)）
+1. そのほか
+    - セキュリティチェック：知られているアプリケーションキーの一覧が、exment.net のすべてのダウンロードの zip を含むようにしました（[#3202](https://github.com/exceedone/exment/pull/3202)）
 
 ## v7.2.17 (2026/12/16)
 <span class="red bold">アップデートの手順</span>：バックアップを取り、いつもの `composer update`（zip で入れたサイトは 7.2.17 の zip で差しかえ）のあと、`php artisan exment:update` を実行します。7.2 のままで、7.3 にはなりません。版が上がらないときは、[Exment の更新](/ja/update_vs_upgrade)をご覧ください。
