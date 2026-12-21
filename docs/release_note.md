@@ -98,6 +98,40 @@
 - <span class="red bold">Phone numbers, mail addresses and the like in the MCP answers become "＊＊＊".</span> Masking is on by default, also on a site that was updated. Turn off the patterns the AI should read on the page "BYO AI: masking".
 - To use an AI worker "On the server", install the package with `composer require anthropic-ai/sdk` and make `retry_after` of the queue longer than an AI work ("On the server" in [BYO AI: AI agents](/byo_ai)).
 
+## v7.3.19 (2026/12/21)
+<span class="red bold">How to update</span>: take a backup, run your usual `composer update` (sites installed from the zip: replace the files with the new zip), then run `php artisan exment:update`. If the version does not go up, see [Updating Exment](/update_vs_upgrade).
+
+- No database migration.
+1. Fixes
+    - Updating data through the API with only some of the columns (`PUT api/data/{table}/{id}`): when the record had a very small value in a decimal or currency column (for example 0.00005), the update failed with 400. The columns that were not sent were validated in the exponent form (5.0E-5) and failed as "not a number". The columns that were not sent are now checked as the plain digits that are stored. The values do not change ([#3323](https://github.com/exceedone/exment/pull/3323))
+1. Improvements
+    - The work done for each page after logging in: the same work is no longer repeated within one request. The list of features is built once (before, it was built again dozens of times in one request), the plugin classes are made once per plugin and type, and the left menu is built once. What you see and how it works do not change ([#3332](https://github.com/exceedone/exment/pull/3332))
+
+## v7.3.18 (2026/12/19)
+<span class="red bold">This version includes a fix that improves security. We recommend updating soon.</span>
+
+<span class="red bold">How to update</span>: take a backup, run your usual `composer update` (sites installed from the zip: replace the files with the new zip), then run `php artisan exment:update`. If the version does not go up, see [Updating Exment](/update_vs_upgrade).
+
+- No database migration.
+1. Improvements
+    - Data export (CSV / XLSX, including views and child tables in a zip): v7.3.17 had made exports about 10% slower (the values of text columns were written twice). This is fixed: each value is written once, and the settings of each column are read once per column instead of once per cell. The exported files are the same as before. In our test (10,089 rows, median of 3 runs) compared with v7.3.16: CSV 47% less time on MySQL (11.10 → 5.90 s) and 54% less on MariaDB (13.50 → 6.19 s); XLSX 27% less on MySQL (18.14 → 13.31 s) and 37% less on MariaDB (20.70 → 13.00 s) ([#3305](https://github.com/exceedone/exment/pull/3305))
+    - Summary views and the dashboard on MariaDB: the SQL of summaries no longer uses the index on the deleted column, which MariaDB could pick for a slower plan. The results are the same. In our test (MariaDB, median of 5 runs) the summary view, the dashboard and the login were about 2–5% faster. Nothing changes on MySQL and other databases ([#3308](https://github.com/exceedone/exment/pull/3308))
+    - `/oauth/token`: the IP and country filters of the API, the maintenance mode and the rate limit now also apply to this URL, the same as on `<admin>/oauth/token` ([#3310](https://github.com/exceedone/exment/pull/3310))
+
+## v7.3.17 (2026/12/19)
+<span class="red bold">How to update</span>: take a backup, run your usual `composer update` (sites installed from the zip: replace the files with the new zip), then run `php artisan exment:update`. If the version does not go up, see [Updating Exment](/update_vs_upgrade).
+
+- No database migration.
+1. Notes for the update
+    - <span class="red bold">Values already stored as "5.0E-5"</span> (saved by an earlier version): lists, record pages, the API, the edit form and CSV / XLSX exports show them as plain numbers. The stored data itself is not changed; it is saved in the plain form the next time the record is saved ([#3288](https://github.com/exceedone/exment/pull/3288))
+    - <span class="red bold">Values already saved as a different number</span> before this fix (for example 0.00005 saved as 5 in a column with 2 decimal places) are not corrected automatically. If needed, check the values of the affected columns and correct them ([#3288](https://github.com/exceedone/exment/pull/3288))
+1. Fixes
+    - Decimal and currency columns: a small value such as 0.00005 was saved in the exponent form ("5.0E-5"), and in a column with fewer decimal places it could become 5. Values are now saved as the digits given (form, import, API), cut after the set decimal places, and a calculated value is written without the exponent. The text of a decimal or currency value (lists, record pages, percent format, currency without number format) is plain text. CSV export writes a small decimal as its digits ("0.00005"), and XLSX export writes it as a number with a format of its digits ([#3288](https://github.com/exceedone/exment/pull/3288))
+    - Decimal and currency columns whose decimal places are not set: values are no longer cut (before, such a value could be cut to 0 places, 1.5 → 1). The column settings give 2 decimal places to a new column only; an existing column without decimal places shows an empty field and keeps none when its settings are saved again ([#3288](https://github.com/exceedone/exment/pull/3288))
+    - Data archive (`/admin/data_archive?tab=search`): on MariaDB, the search finds Japanese and other non-ASCII text. It works for archives already made; the archive files and the restore are not changed ([#3279](https://github.com/exceedone/exment/pull/3279))
+    - CSV import: text such as "12E3" or "1e5" in a text column was read as a number and saved as a different value. It is now imported as text; number and date columns are imported as before ([#3295](https://github.com/exceedone/exment/pull/3295))
+    - Export and re-import: values such as "-0" or "+5" in text columns were exported as numbers and became "0" or "5" when the file was imported again. Text columns are now exported as text. An XLSX file exported by Exment with small decimals (such as 0.00005) can now be imported again ([#3302](https://github.com/exceedone/exment/pull/3302))
+
 ## v7.3.16 (2026/12/17)
 <span class="red bold">This version includes fixes that improve security. We recommend updating soon.</span>
 
