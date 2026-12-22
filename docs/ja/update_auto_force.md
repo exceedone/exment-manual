@@ -104,7 +104,8 @@ Exment 6.2・7.0・7.1 の `exment:update` には、`--force` がありません
     php artisan exment:update --force
     ~~~
 
-    Exment 6.2・7.0・7.1 では、`--force` を付けずに `php artisan exment:update` を実行し、本番のサイトで「Do you really wish to run this command?」と聞かれたら `yes` と答えます。答える人がいないとき（cron など）は、`php artisan migrate --force` を実行してから `php artisan exment:update` を実行します。どちらのときも、最後に `php artisan migrate:status` に `Pending` がないことを確かめてください。
+    Exment 6.2・7.0・7.1 では、`--force` を付けずに `php artisan exment:update` を実行します。本番のサイトでは「Are you sure you want to run this command?」と聞かれ、はじめは「● No」が選ばれています。`y` を押して「● Yes」になったのを見てから Enter を押してください（Enter だけを押すと、データベースは更新されません）。答える人がいないとき（cron など）は、`php artisan exment:update` のあとに `php artisan migrate --force` を実行します（この順です。7.0・7.1 の `exment:update` は、migrate の前に、もうある Laravel の表を記録します）。どちらのときも、最後に `php artisan migrate:status` に `Pending` がないことを確かめてください。
+    アップデートバッチ（v1.4.1）は、念のため最後にもう一度 `exment:update` を実行します（migrate のあとの処理を新しい表で流すため）。手で行うときは、ふつうは要りません。
 
 3. **終わったら確かめる**
 

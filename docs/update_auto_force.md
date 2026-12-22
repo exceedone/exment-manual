@@ -104,7 +104,8 @@ If you are not sure, do "How to fix it" below. Doing it on a site that did not s
     php artisan exment:update --force
     ~~~
 
-    On Exment 6.2, 7.0 and 7.1, run `php artisan exment:update` without `--force`, and on a production site answer `yes` to "Do you really wish to run this command?". When nobody can answer (cron and so on), run `php artisan migrate --force` and then `php artisan exment:update`. In both cases, check at the end that `php artisan migrate:status` shows no `Pending`.
+    On Exment 6.2, 7.0 and 7.1, run `php artisan exment:update` without `--force`. On a production site it asks "Are you sure you want to run this command?" with "● No" selected: press `y`, check that "● Yes" is selected, then press Enter (Enter alone leaves the database as it is). When nobody can answer (cron and so on), run `php artisan exment:update` and then `php artisan migrate --force` (in this order: `exment:update` of 7.0 and 7.1 records the Laravel tables that already exist before it migrates). In both cases, check at the end that `php artisan migrate:status` shows no `Pending`.
+    The update batch (v1.4.1) runs `exment:update` once more at the end, to be safe (the part after its migrate, with the new tables). When you do it by hand, this is not normally needed.
 
 3. **Check the result.**
 
