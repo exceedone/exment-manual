@@ -219,7 +219,7 @@
     - `php artisan exment:fix-decimal-notation {table?} [--all] [--dry-run] [--show=20] [--restore-from-revisions]`: rewrites decimal and currency values stored in the exponent form as plain digits (never computed or cut). `table` is the name or id of a table; `--all` runs it on all tables. With `--restore-from-revisions`, it also gives back values that a save on v7.3.17 to v7.3.19 cut to 0, from the data history. If the earlier value was small enough to become 0 at the places of the column, a 0 that a user set on purpose cannot be told apart and is given back too: run it with `--dry-run` first, check the list for rows that were set to 0 on purpose, and then run it. `--dry-run` only counts and lists. Records are saved quietly (no new history, `updated_at` kept), records in the trash are included, and running it again changes nothing ([#3348](https://github.com/exceedone/exment/pull/3348))
 
 ## v7.3.19 (2026/12/21)
-<span class="red bold">How to update</span>: take a backup, run your usual `composer update` (sites installed from the zip: replace the files with the new zip), then run `php artisan exment:update`. If the version does not go up, see [Updating Exment](/update_vs_upgrade).
+<span class="red bold">How to update</span>: take a backup, run your usual `composer update` (sites installed from the zip: replace the files with the latest 7.3 zip, `exment_v7_3_<number>.zip`, from the 7.3 row of the [download page](https://exment.net/download/); do not use `exment.zip`, which is 8.0), then run `php artisan exment:update`. If the version does not go up, see [Updating Exment](/update_vs_upgrade).
 
 - No database migration.
 1. Fixes
@@ -230,7 +230,7 @@
 ## v7.3.18 (2026/12/19)
 <span class="red bold">This version includes a fix that improves security. We recommend updating soon.</span>
 
-<span class="red bold">How to update</span>: take a backup, run your usual `composer update` (sites installed from the zip: replace the files with the new zip), then run `php artisan exment:update`. If the version does not go up, see [Updating Exment](/update_vs_upgrade).
+<span class="red bold">How to update</span>: take a backup, run your usual `composer update` (sites installed from the zip: replace the files with the latest 7.3 zip, `exment_v7_3_<number>.zip`, from the 7.3 row of the [download page](https://exment.net/download/); do not use `exment.zip`, which is 8.0), then run `php artisan exment:update`. If the version does not go up, see [Updating Exment](/update_vs_upgrade).
 
 - No database migration.
 1. Improvements
@@ -241,7 +241,7 @@
 ## v7.3.17 (2026/12/19)
 <span class="red bold">Correction (v7.3.20)</span>: this version said that values already stored as "5.0E-5" are saved in the plain form the next time the record is saved. That was not right: values smaller than the places of the column became 0 on that save. This is fixed in v7.3.20. To give back the values that became 0, see v7.3.20.
 
-<span class="red bold">How to update</span>: take a backup, run your usual `composer update` (sites installed from the zip: replace the files with the new zip), then run `php artisan exment:update`. If the version does not go up, see [Updating Exment](/update_vs_upgrade).
+<span class="red bold">How to update</span>: take a backup, run your usual `composer update` (sites installed from the zip: replace the files with the latest 7.3 zip, `exment_v7_3_<number>.zip`, from the 7.3 row of the [download page](https://exment.net/download/); do not use `exment.zip`, which is 8.0), then run `php artisan exment:update`. If the version does not go up, see [Updating Exment](/update_vs_upgrade).
 
 - No database migration.
 1. Notes for the update
@@ -257,7 +257,7 @@
 ## v7.3.16 (2026/12/17)
 <span class="red bold">This version includes fixes that improve security. We recommend updating soon.</span>
 
-<span class="red bold">How to update</span>: take a backup, run your usual `composer update` (sites installed from the zip: replace the files with the new zip), then run `php artisan exment:update`. If the version does not go up, see [Updating Exment](/update_vs_upgrade).
+<span class="red bold">How to update</span>: take a backup, run your usual `composer update` (sites installed from the zip: replace the files with the latest 7.3 zip, `exment_v7_3_<number>.zip`, from the 7.3 row of the [download page](https://exment.net/download/); do not use `exment.zip`, which is 8.0), then run `php artisan exment:update`. If the version does not go up, see [Updating Exment](/update_vs_upgrade).
 
 - No database migration.
 1. Behaviour changes
@@ -280,7 +280,7 @@
     - File cache: a cache write that meets a cache folder emptied at the same moment (`cache:clear`, or a save of the settings) is tried once more, and the page goes on ([#3132](https://github.com/exceedone/exment/pull/3132))
 
 ## v7.3.15 (2026/12/17)
-<span class="red bold">How to update</span>: take a backup, run your usual `composer update` (sites installed from the zip: replace the files with the new zip), then run `php artisan exment:update`. If the version does not go up, see [Updating Exment](/update_vs_upgrade).
+<span class="red bold">How to update</span>: take a backup, run your usual `composer update` (sites installed from the zip: replace the files with the latest 7.3 zip, `exment_v7_3_<number>.zip`, from the 7.3 row of the [download page](https://exment.net/download/); do not use `exment.zip`, which is 8.0), then run `php artisan exment:update`. If the version does not go up, see [Updating Exment](/update_vs_upgrade).
 
 - No database migration (`exment:update` makes no new column). To make the sort of number columns faster, run the new command: first `php artisan exment:index-numeric --all --dry-run`, then, when you choose, `php artisan exment:index-numeric --all` (one table: `php artisan exment:index-numeric <table name>`) (see "Improvements" below and [Commands](/command)).
 1. Behaviour changes
@@ -311,7 +311,7 @@
     - Security check: the list of known application keys covers all the download archives on exment.net ([#3200](https://github.com/exceedone/exment/pull/3200))
 
 ## v7.3.14 (2026/12/16)
-<span class="red bold">How to update</span>: take a backup, run your usual `composer update` (sites installed from the zip: replace the files with the new zip), then run `php artisan exment:update`. If the version does not go up, see [Updating Exment](/update_vs_upgrade).
+<span class="red bold">How to update</span>: take a backup, run your usual `composer update` (sites installed from the zip: replace the files with the latest 7.3 zip, `exment_v7_3_<number>.zip`, from the 7.3 row of the [download page](https://exment.net/download/); do not use `exment.zip`, which is 8.0), then run `php artisan exment:update`. If the version does not go up, see [Updating Exment](/update_vs_upgrade).
 
 - No database migration.
 1. Behaviour changes
@@ -329,7 +329,7 @@
     - On a site whose "Date and time display format" is "Local（Y年m月d日 H時i分s秒）" or the like, the nightly check of [accounts not used](/account_inactivity) (`php artisan exment:account-inactivity`) ended with an error every night, and "Alerts of the logs" (`log_alerts`) failed from the second run on. The default of the features of a plugin installed later, and the Feature Management page with a plugin that has features not decided yet, also work with this format now ([#3150](https://github.com/exceedone/exment/pull/3150))
 
 ## v7.3.13 (2026/12/16)
-<span class="red bold">How to update</span>: take a backup, run your usual `composer update` (sites installed from the zip: replace the files with the new zip), then run `php artisan exment:update`. If the version does not go up, see [Updating Exment](/update_vs_upgrade).
+<span class="red bold">How to update</span>: take a backup, run your usual `composer update` (sites installed from the zip: replace the files with the latest 7.3 zip, `exment_v7_3_<number>.zip`, from the 7.3 row of the [download page](https://exment.net/download/); do not use `exment.zip`, which is 8.0), then run `php artisan exment:update`. If the version does not go up, see [Updating Exment](/update_vs_upgrade).
 
 - No database migration.
 1. Behaviour changes
@@ -365,7 +365,7 @@
 
 This version replaces 7.3.11, which was withdrawn. If you installed 7.3.11, just update as usual.
 
-<span class="red bold">How to update</span>: take a backup, run your usual `composer update` (sites installed from the zip: replace the files with the new zip), then run `php artisan exment:update`. If you come from 7.3.10 or earlier, or the version does not go up, see [Updating Exment](/update_vs_upgrade).
+<span class="red bold">How to update</span>: take a backup, run your usual `composer update` (sites installed from the zip: replace the files with the latest 7.3 zip, `exment_v7_3_<number>.zip`, from the 7.3 row of the [download page](https://exment.net/download/); do not use `exment.zip`, which is 8.0), then run `php artisan exment:update`. If you come from 7.3.10 or earlier, or the version does not go up, see [Updating Exment](/update_vs_upgrade).
 
 - No database migration.
 1. Updating

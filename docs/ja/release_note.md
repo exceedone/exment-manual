@@ -219,7 +219,7 @@
     - `php artisan exment:fix-decimal-notation {table?} [--all] [--dry-run] [--show=20] [--restore-from-revisions]`：指数の形で保存されている小数・通貨の値を、数字の形に書きかえます（計算も切りもしません）。`table` はテーブルの名前か id、`--all` ですべてのテーブルです。`--restore-from-revisions` で、v7.3.17〜v7.3.19 の保存で 0 になった値を、データの履歴からもどします。前の値が列のけたで 0 になる小さい値だったときは、人がわざと 0 にした値も区別できず、前の値にもどします。まず `--dry-run` で一覧を確かめ、わざと 0 にした行がないかを見てから流してください。`--dry-run` は数えて一覧を出すだけです。データは静かに保存し（新しい履歴なし、`updated_at` は変えません）、ゴミ箱のデータも含みます。もう一度流しても何も変わりません（[#3348](https://github.com/exceedone/exment/pull/3348)）
 
 ## v7.3.19 (2026/12/21)
-<span class="red bold">アップデートの手順</span>：バックアップを取り、いつもの `composer update`（zip で入れたサイトは新しい zip で差しかえ）のあと、`php artisan exment:update` を実行します。版が上がらないときは、[Exment の更新](/ja/update_vs_upgrade)をご覧ください。
+<span class="red bold">アップデートの手順</span>：バックアップを取り、いつもの `composer update`（zip で入れたサイトは、7.3 のいちばん新しい zip `exment_v7_3_<番号>.zip` で差しかえ。[ダウンロードのページ](https://exment.net/download/)の 7.3 の行にあります。`exment.zip` は 8.0 なので使いません）のあと、`php artisan exment:update` を実行します。版が上がらないときは、[Exment の更新](/ja/update_vs_upgrade)をご覧ください。
 
 - データベースの更新はありません（migration はありません）。
 1. 不具合の修正
@@ -230,7 +230,7 @@
 ## v7.3.18 (2026/12/19)
 <span class="red bold">セキュリティを高める修正を含みます。早めの更新をおすすめします。</span>
 
-<span class="red bold">アップデートの手順</span>：バックアップを取り、いつもの `composer update`（zip で入れたサイトは新しい zip で差しかえ）のあと、`php artisan exment:update` を実行します。版が上がらないときは、[Exment の更新](/ja/update_vs_upgrade)をご覧ください。
+<span class="red bold">アップデートの手順</span>：バックアップを取り、いつもの `composer update`（zip で入れたサイトは、7.3 のいちばん新しい zip `exment_v7_3_<番号>.zip` で差しかえ。[ダウンロードのページ](https://exment.net/download/)の 7.3 の行にあります。`exment.zip` は 8.0 なので使いません）のあと、`php artisan exment:update` を実行します。版が上がらないときは、[Exment の更新](/ja/update_vs_upgrade)をご覧ください。
 
 - データベースの更新はありません（migration はありません）。
 1. 改善
@@ -241,7 +241,7 @@
 ## v7.3.17 (2026/12/19)
 <span class="red bold">訂正（v7.3.20）</span>：この版の「すでに「5.0E-5」の形で保存されている値は、そのデータを次に保存したときに、数字の形で保存します」は正しくありませんでした。列のけたより小さい値は、その保存で 0 になりました。v7.3.20 で直しました。0 になった値をもどす方法は、v7.3.20 をご覧ください。
 
-<span class="red bold">アップデートの手順</span>：バックアップを取り、いつもの `composer update`（zip で入れたサイトは新しい zip で差しかえ）のあと、`php artisan exment:update` を実行します。版が上がらないときは、[Exment の更新](/ja/update_vs_upgrade)をご覧ください。
+<span class="red bold">アップデートの手順</span>：バックアップを取り、いつもの `composer update`（zip で入れたサイトは、7.3 のいちばん新しい zip `exment_v7_3_<番号>.zip` で差しかえ。[ダウンロードのページ](https://exment.net/download/)の 7.3 の行にあります。`exment.zip` は 8.0 なので使いません）のあと、`php artisan exment:update` を実行します。版が上がらないときは、[Exment の更新](/ja/update_vs_upgrade)をご覧ください。
 
 - データベースの更新はありません（migration はありません）。
 1. 更新のときの注意
@@ -257,7 +257,7 @@
 ## v7.3.16 (2026/12/17)
 <span class="red bold">セキュリティを高める修正を含みます。早めの更新をおすすめします。</span>
 
-<span class="red bold">アップデートの手順</span>：バックアップを取り、いつもの `composer update`（zip で入れたサイトは新しい zip で差しかえ）のあと、`php artisan exment:update` を実行します。版が上がらないときは、[Exment の更新](/ja/update_vs_upgrade)をご覧ください。
+<span class="red bold">アップデートの手順</span>：バックアップを取り、いつもの `composer update`（zip で入れたサイトは、7.3 のいちばん新しい zip `exment_v7_3_<番号>.zip` で差しかえ。[ダウンロードのページ](https://exment.net/download/)の 7.3 の行にあります。`exment.zip` は 8.0 なので使いません）のあと、`php artisan exment:update` を実行します。版が上がらないときは、[Exment の更新](/ja/update_vs_upgrade)をご覧ください。
 
 - データベースの更新はありません（migration はありません）。
 1. 今までと動きが変わる点
@@ -280,7 +280,7 @@
     - ファイルのキャッシュ：キャッシュのフォルダーが同時に空にされた（`cache:clear` や設定の保存）ときのキャッシュの書き込みは、もう 1 回やり直し、画面はそのまま続きます（[#3132](https://github.com/exceedone/exment/pull/3132)）
 
 ## v7.3.15 (2026/12/17)
-<span class="red bold">アップデートの手順</span>：バックアップを取り、いつもの `composer update`（zip で入れたサイトは新しい zip で差しかえ）のあと、`php artisan exment:update` を実行します。版が上がらないときは、[Exment の更新](/ja/update_vs_upgrade)をご覧ください。
+<span class="red bold">アップデートの手順</span>：バックアップを取り、いつもの `composer update`（zip で入れたサイトは、7.3 のいちばん新しい zip `exment_v7_3_<番号>.zip` で差しかえ。[ダウンロードのページ](https://exment.net/download/)の 7.3 の行にあります。`exment.zip` は 8.0 なので使いません）のあと、`php artisan exment:update` を実行します。版が上がらないときは、[Exment の更新](/ja/update_vs_upgrade)をご覧ください。
 
 - データベースの更新はありません（migration はなく、`exment:update` は新しい列を作りません）。数値の列の並べかえを速くするには、まず `php artisan exment:index-numeric --all --dry-run` を動かし、都合のよいときに `php artisan exment:index-numeric --all` を動かします（1 つのテーブルだけなら `php artisan exment:index-numeric <テーブル名>`）（下の「改善」と[コマンド](/ja/command)）。
 1. 今までと動きが変わる点
@@ -311,7 +311,7 @@
     - セキュリティチェック：知られているアプリケーションキーの一覧が、exment.net のすべてのダウンロードの zip を含むようにしました（[#3200](https://github.com/exceedone/exment/pull/3200)）
 
 ## v7.3.14 (2026/12/16)
-<span class="red bold">アップデートの手順</span>：バックアップを取り、いつもの `composer update`（zip で入れたサイトは新しい zip で差しかえ）のあと、`php artisan exment:update` を実行します。版が上がらないときは、[Exment の更新](/ja/update_vs_upgrade)をご覧ください。
+<span class="red bold">アップデートの手順</span>：バックアップを取り、いつもの `composer update`（zip で入れたサイトは、7.3 のいちばん新しい zip `exment_v7_3_<番号>.zip` で差しかえ。[ダウンロードのページ](https://exment.net/download/)の 7.3 の行にあります。`exment.zip` は 8.0 なので使いません）のあと、`php artisan exment:update` を実行します。版が上がらないときは、[Exment の更新](/ja/update_vs_upgrade)をご覧ください。
 
 - データベースの更新はありません。
 1. 今までと動きが変わる点
@@ -329,7 +329,7 @@
     - 「日時表示書式」を「ローカル（Y年m月d日 H時i分s秒）」などにしたサイトで、夜の[使っていないアカウント](/ja/account_inactivity)の確かめ（`php artisan exment:account-inactivity`）が、毎晩エラーで終わっていました。「ログの警告」（`log_alerts`）も、2 回めからエラーになっていました。あとから入れたプラグインの機能の初期値と、まだ決めていない機能のあるプラグインがあるときの「機能の管理」の画面も、この書式で正しく動くようにしました（[#3150](https://github.com/exceedone/exment/pull/3150)）
 
 ## v7.3.13 (2026/12/16)
-<span class="red bold">アップデートの手順</span>：バックアップを取り、いつもの `composer update`（zip で入れたサイトは新しい zip で差しかえ）のあと、`php artisan exment:update` を実行します。版が上がらないときは、[Exment の更新](/ja/update_vs_upgrade)をご覧ください。
+<span class="red bold">アップデートの手順</span>：バックアップを取り、いつもの `composer update`（zip で入れたサイトは、7.3 のいちばん新しい zip `exment_v7_3_<番号>.zip` で差しかえ。[ダウンロードのページ](https://exment.net/download/)の 7.3 の行にあります。`exment.zip` は 8.0 なので使いません）のあと、`php artisan exment:update` を実行します。版が上がらないときは、[Exment の更新](/ja/update_vs_upgrade)をご覧ください。
 
 - データベースの更新はありません。
 1. 今までと動きが変わる点
@@ -365,7 +365,7 @@
 
 この版は、取り下げた 7.3.11 に代わる版です。7.3.11 を入れた方も、いつもどおり更新してください。
 
-<span class="red bold">アップデートの手順</span>：バックアップを取り、いつもの `composer update`（zip で入れたサイトは新しい zip で差しかえ）のあと、`php artisan exment:update` を実行します。7.3.10 以前から上げるときや、版が上がらないときは、[Exment の更新](/ja/update_vs_upgrade)をご覧ください。
+<span class="red bold">アップデートの手順</span>：バックアップを取り、いつもの `composer update`（zip で入れたサイトは、7.3 のいちばん新しい zip `exment_v7_3_<番号>.zip` で差しかえ。[ダウンロードのページ](https://exment.net/download/)の 7.3 の行にあります。`exment.zip` は 8.0 なので使いません）のあと、`php artisan exment:update` を実行します。7.3.10 以前から上げるときや、版が上がらないときは、[Exment の更新](/ja/update_vs_upgrade)をご覧ください。
 
 - データベースの更新はありません。
 1. アップデート
