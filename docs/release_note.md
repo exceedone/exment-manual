@@ -78,7 +78,7 @@
 - Plugin upload: a zip made by Windows PowerShell (with `\` between folders) is installed. A broken zip, a zip without `config.json` and a broken PHP file are reported as such ([#2733](https://github.com/exceedone/exment/pull/2733), [#2741](https://github.com/exceedone/exment/pull/2741), [#2760](https://github.com/exceedone/exment/pull/2760), [#2762](https://github.com/exceedone/exment/pull/2762)).
 
 ### For developers (plugins and customizations)
-- What changes in 8.0 (Laravel 13, no objects in the cache and the session): see "Packages, plugins and customizations" in "[Update to v8.0](/update/v8_0_0)". Above all, these cannot be used with 7.4:
+- What changes in 8.0 (Laravel 13, no objects in the cache and the session): see "Packages, plugins and customizations" in "[Update to v8.0](/update/v8_0_0)". Above all, these cannot be used with 8.0:
     - the `…ByColumnAndRow` functions of PhpSpreadsheet (`setCellValueByColumnAndRow()` and the others; gone since PhpSpreadsheet 2, v8.0 uses 5): give the cell as [column, row], as `setCellValue([column, row], …)`
     - `Box\Spout\…` (`exment-git/spout`): use `OpenSpout\…` (`openspout/openspout`), which comes with Exment
     - `Webpatser\Uuid\Uuid` (`webpatser/laravel-uuid`): use Exment's `make_uuid()` or Laravel's `Str::orderedUuid()`
