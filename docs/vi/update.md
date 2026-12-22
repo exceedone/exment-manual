@@ -122,6 +122,31 @@ Mỗi ngày kiểm tra xem có phiên bản mới không, nếu có thì chạy 
 
 - Cập nhật tự động chỉ lên được trong phạm vi của cập nhật thông thường. **Không vượt qua phiên bản major, ví dụ từ v6 lên v7**. Xem "[Số phiên bản và phạm vi cập nhật](/vi/update?id=Số-phiên-bản-và-phạm-vi-cập-nhật)" ở dưới.
 
+#### D. Thay bằng zip (khi không dùng được lệnh composer)
+Trang cài từ zip: trước tiên hãy sao lưu, rồi làm như sau (zip của dòng phiên bản hiện tại, ví dụ trang 6.2 dùng `exment_v6_2_23.zip`; xem [trang tải về](https://exment.net/download/)).
+
+<span class="red bold">Không giải nén đè lên thư mục hiện tại (tệp `.env` trong zip sẽ thay thiết lập cơ sở dữ liệu và `APP_KEY`).</span>
+
+1. Giải nén zip ở nơi khác.
+2. Đưa trang hiện tại vào chế độ bảo trì:
+
+    ```
+    php artisan down --render="errors::503"
+    ```
+
+3. Xóa `storage` trong thư mục mới, rồi sao chép `storage`, `.env`, `app/Exment`, `app/Admin` hiện tại và các tệp của `public`, `config` mà bạn đã thêm hoặc sửa vào đó (cùng chủ sở hữu và quyền).
+4. Đổi tên các thư mục (giữ lại thư mục cũ).
+5. Trong thư mục mới, chạy các lệnh sau; chỉ chạy `up` sau khi `migrate:status` không còn Pending:
+
+    ```
+    php artisan exment:update
+    php artisan migrate:status
+    php artisan up
+    ```
+
+- Khi quay lại thư mục cũ, cũng hãy chạy `php artisan up` ở đó.
+- Trang đã thêm gói bằng composer (SAML, LDAP, S3...) hãy cập nhật theo các bước composer.
+
 ### Nâng từ phiên bản cũ
 Ở các mốc phiên bản sau có các bước làm thủ công. Batch cập nhật và cập nhật tự động không vượt qua được.  
 Vui lòng xem trang của mọi mốc nằm giữa phiên bản hiện tại và phiên bản mới nhất.

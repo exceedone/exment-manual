@@ -122,6 +122,31 @@ Cada día comprueba si hay una versión nueva y, si la hay, ejecuta el script de
 
 - Con la actualización automática solo se sube dentro de lo que sube la «Actualización normal». **Los cambios de versión grandes, como de v6 a v7, no se suben.** Para más detalles, consulte «[Números de versión y hasta dónde se sube](/es/update?id=Números-de-versión-y-hasta-dónde-se-sube)», más abajo.
 
+#### D. Reemplazar los archivos con el zip (cuando no se pueden usar los comandos de composer)
+Sitios instalados con el zip: primero haga una copia de seguridad y luego siga estos pasos (el zip de la serie de su versión actual, p. ej. `exment_v6_2_23.zip` para 6.2; vea la [descarga](https://exment.net/download/)).
+
+<span class="red bold">No lo descomprima sobre la carpeta actual (el `.env` del zip reemplazaría la configuración de la base de datos y la `APP_KEY`).</span>
+
+1. Descomprima el zip en otro lugar.
+2. Ponga el sitio actual en mantenimiento:
+
+    ```
+    php artisan down --render="errors::503"
+    ```
+
+3. Borre `storage` en la carpeta nueva y copie en ella los actuales `storage`, `.env`, `app/Exment`, `app/Admin` y los archivos de `public` y `config` que haya añadido o cambiado (con el mismo propietario y permisos).
+4. Intercambie los nombres de las carpetas (conserve la carpeta antigua).
+5. En la carpeta nueva ejecute lo siguiente; `up` solo cuando `migrate:status` no muestre nada Pending:
+
+    ```
+    php artisan exment:update
+    php artisan migrate:status
+    php artisan up
+    ```
+
+- Si vuelve a la carpeta antigua, ejecute también allí `php artisan up`.
+- Los sitios con paquetes añadidos con composer (SAML, LDAP, S3...) se actualizan con los pasos de composer.
+
 ### Al subir desde una versión antigua
 En los siguientes cambios de versión hay pasos manuales. No se suben con el script de actualización ni con la actualización automática.  
 Compruebe todas las páginas de los cambios que hay entre su versión actual y la última versión.

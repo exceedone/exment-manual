@@ -898,7 +898,7 @@ This version replaces 7.2.15, which was withdrawn. If you installed 7.2.15, just
     php artisan exment:update
     ```
 
-- On servers where commands of composer cannot be used, unpack **`exment_v7_1_6.zip`** somewhere else, copy the present `storage`, `.env`, `app/Exment`, `app/Admin` and the files of `public` and `config` you added or changed into it, then swap the folders (sites with packages added with composer: use the composer steps). Not `exment.zip`, which is always the latest version and does not update a 7.1 site.
+- On servers where commands of composer cannot be used, replace the files with **`exment_v7_1_6.zip`**. <span class="red bold">Do not unpack it over the present folder (its .env would replace yours).</span> Unpack it somewhere else, put the site into maintenance, copy the present `storage`, `.env`, `app/Exment`, `app/Admin` and the files of `public` and `config` you added or changed into it, swap the folders and run `php artisan exment:update`. See "D. Replacing the files with the zip" in [Update](/update). Sites with packages added with composer: use the composer steps. Not `exment.zip`, which is always the latest version and does not update a 7.1 site.
 - Until you can update: make read-only calculated columns normal (not read-only) in the form ("display only" does not store the result of the calculation). Set file and image columns to "display only" (the form is then saved, and files are not lost in this way). Meanwhile, after changing a quantity or the like, click outside the field and save only after the amount or total on the page has changed (saving at once may keep the previous amount).
 - Known: after pressing the trash button of a file (also when you choose "Cancel"), reload the page, then make your other changes and save (it will be corrected in the next version).
 - Known: in a public form that uses values in its URL, a value the page cannot show (such as one that is not among the choices) given for a read-only column may be saved although it is not shown. It will be corrected in the next version.
@@ -1063,7 +1063,7 @@ This version replaces 7.2.15, which was withdrawn. If you installed 7.2.15, just
     php artisan exment:update
     ```
 
-- On servers where commands of composer cannot be used, unpack **`exment_v7_0_9.zip`** somewhere else, copy the present `storage`, `.env`, `app/Exment`, `app/Admin` and the files of `public` and `config` you added or changed into it, then swap the folders (sites with packages added with composer: use the composer steps). Not `exment.zip`, which is always the latest version and does not update a 7.0 site.
+- On servers where commands of composer cannot be used, replace the files with **`exment_v7_0_9.zip`**. <span class="red bold">Do not unpack it over the present folder (its .env would replace yours).</span> Unpack it somewhere else, put the site into maintenance, copy the present `storage`, `.env`, `app/Exment`, `app/Admin` and the files of `public` and `config` you added or changed into it, swap the folders and run `php artisan exment:update`. See "D. Replacing the files with the zip" in [Update](/update). Sites with packages added with composer: use the composer steps. Not `exment.zip`, which is always the latest version and does not update a 7.0 site.
 - Until you can update: make read-only calculated columns normal (not read-only) in the form ("display only" does not store the result of the calculation). Set file and image columns to "display only" (the form is then saved, and files are not lost in this way). Meanwhile, after changing a quantity or the like, click outside the field and save only after the amount or total on the page has changed (saving at once may keep the previous amount).
 - Known: after pressing the trash button of a file (also when you choose "Cancel"), reload the page, then make your other changes and save (it will be corrected in the next version).
 - Known: in a public form that uses values in its URL, a value the page cannot show (such as one that is not among the choices) given for a read-only column may be saved although it is not shown. It will be corrected in the next version.
@@ -1208,7 +1208,7 @@ This version replaces 7.2.15, which was withdrawn. If you installed 7.2.15, just
     - Finally run `php artisan migrate:status`: when nothing is Pending, the update is complete.
     - With Composer 2.9.0 or 2.9.1, run `composer self-update` first.
     - Do not use the update batch (ExmentUpdate...) on 6.2, 7.0 and 7.1 until a corrected one is out (it does not finish the update of the database). If you have used it, run `php artisan exment:update` once more.
-    - There is no database migration from v6.2.14 or later (there are from older versions).
+    - There is no database migration from v6.2.14 or later (there are from older versions). `php artisan exment:update` may add one menu item (the system performance log).
 - Sites that still have `aacotroneo/laravel-saml2` update with these four lines (without `-W`):
 
     ```
@@ -1218,7 +1218,7 @@ This version replaces 7.2.15, which was withdrawn. If you installed 7.2.15, just
     php artisan exment:update
     ```
 
-- Sites installed from the zip replace the files with **`exment_v6_2_23.zip`** (not `exment.zip`, which is always the latest version, 7.3 at present, and does not update a 6.2 site). Replacing the files by the zip loses your own code in `app/Exment` and `app/Admin` and the packages added with composer: use the composer way, or copy them, and keep the old folder.
+- Sites installed from the zip replace the files with **`exment_v6_2_23.zip`** (not `exment.zip`, which is always the latest version, 7.3 at present, and does not update a 6.2 site). <span class="red bold">Do not unpack it over the present folder (its .env would replace yours).</span> Unpack it somewhere else, put the site into maintenance, copy the present `storage`, `.env`, `app/Exment`, `app/Admin` and the files of `public` and `config` you added or changed into it, swap the folders and run `php artisan exment:update`. Keep the old folder. See "D. Replacing the files with the zip" in [Update](/update). Sites with packages added with composer: use the composer steps.
 - Until you can update: make read-only calculated columns normal (not read-only) in the form ("display only" does not store the result of the calculation). Set file and image columns to "display only" (the form is then saved, and files are not lost in this way). Meanwhile, after changing a quantity or the like, click outside the field and save only after the amount or total on the page has changed (saving at once may keep the previous amount).
 - Known: after pressing the trash button of a file (also when you choose "Cancel"), reload the page, then make your other changes and save (it will be corrected in the next version).
 1. Notes for the update

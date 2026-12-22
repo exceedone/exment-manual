@@ -122,6 +122,31 @@ Jeden Tag wird geprüft, ob es eine neue Version gibt. Wenn ja, läuft das Updat
 
 - Die automatische Aktualisierung reicht nur so weit wie die „Normale Aktualisierung“. **Große Versionswechsel wie von v6 auf v7 macht sie nicht**. Einzelheiten stehen unten unter „[Versionsnummern und Reichweite einer Aktualisierung](/de/update?id=Versionsnummern-und-Reichweite-einer-Aktualisierung)“.
 
+#### D. Dateien mit dem Zip ersetzen (wenn Composer-Befehle nicht nutzbar sind)
+Mit dem Zip installierte Sites: erst eine Sicherung anlegen, dann so vorgehen (das Zip der Reihe Ihrer jetzigen Version, z. B. `exment_v6_2_23.zip` für 6.2; siehe [Download](https://exment.net/download/)).
+
+<span class="red bold">Nicht über den jetzigen Ordner entpacken (die `.env` im Zip würde die Datenbankeinstellungen und den `APP_KEY` ersetzen).</span>
+
+1. Das Zip an einem anderen Ort entpacken.
+2. Die jetzige Site in den Wartungsmodus setzen:
+
+    ```
+    php artisan down --render="errors::503"
+    ```
+
+3. Im neuen Ordner `storage` löschen und die jetzigen `storage`, `.env`, `app/Exment`, `app/Admin` sowie selbst hinzugefügte oder geänderte Dateien in `public` und `config` hineinkopieren (gleicher Besitzer, gleiche Rechte).
+4. Die Ordnernamen tauschen (den alten Ordner behalten).
+5. Im neuen Ordner ausführen; `up` erst, wenn `migrate:status` nichts als Pending zeigt:
+
+    ```
+    php artisan exment:update
+    php artisan migrate:status
+    php artisan up
+    ```
+
+- Wenn Sie zum alten Ordner zurückkehren, dort ebenfalls `php artisan up` ausführen.
+- Sites mit per Composer hinzugefügten Paketen (SAML, LDAP, S3 ...) mit den Composer-Schritten aktualisieren.
+
 ### Aktualisierung von einer alten Version
 Bei den folgenden Versionswechseln gibt es Schritte von Hand. Mit dem Update-Skript und der automatischen Aktualisierung gelingen sie nicht.  
 Bitte lesen Sie die Seiten aller Versionswechsel, die zwischen Ihrer aktuellen Version und der neuesten Version liegen.
