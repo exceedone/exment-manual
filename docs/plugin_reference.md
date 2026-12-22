@@ -69,6 +69,19 @@ In Exment 8.0.0, a table in physical columns can keep "physical columns only (no
 - The copy of a table an active plugin uses (a table in `target_tables`, or a table the plugin created) cannot be taken out by the administrator while the plugin has not declared it (`php artisan exment:storage-clean` refuses).
 - Before you write it, check, besides 1 to 3 above, that the plugin does not read the JSON of the values directly (`value->`, `json_extract`, reading only `select('value')`, and so on), and try the setup, saving, reading, and the sorting and filtering of lists on a table in physical columns only.
 
+### Values to put into the cache (v8.0)
+When a plugin uses `Cache::put` or `Cache::remember`, put in only arrays and plain values such as strings and numbers (`->toArray()`, `->all()`; a date as a string or a timestamp). Make models, Collections and Carbon dates again after reading.
+
+On a site newly installed from the v8.0 zip or the Laravel 13 skeleton, and on a site updated with the v8.0 zip, `config/cache.php` has `'serializable_classes' => false`. There, an object works the first time, when `Cache::remember` makes it, and comes back as `__PHP_Incomplete_Class` when it is read from the cache. A site updated with composer keeps its `config/cache.php` and does not get this setting.
+
+~~~php
+// Does not work: a Collection of models
+$rows = Cache::remember('my_plugin.rows', 60, fn () => MyModel::all());
+
+// Works: an array
+$rows = Cache::remember('my_plugin.rows', 60, fn () => MyModel::all()->toArray());
+~~~
+
 ## PluginBase / Plugin common class
 
 ##### Property

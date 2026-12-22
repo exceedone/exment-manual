@@ -69,6 +69,19 @@ Exment 8.0.0 では、物理列のテーブルを「物理列だけ（JSON の�
 - 有効なプラグインが使うテーブル（`target_tables` のテーブル、またはそのプラグインが作ったテーブル）は、そのプラグインが宣言していないと、管理者は写しを片づけられません（`php artisan exment:storage-clean` が断ります）。
 - 書く前に、上の 1〜3 に加えて、値の JSON を直接読んでいないこと（`value->`・`json_extract`・`select('value')` だけの読み込みなど）を確かめ、物理列だけのテーブルで、セットアップ・保存・読み込み・一覧の並べ替えと絞り込みを試してください。
 
+### キャッシュに入れる値（v8.0）
+プラグインで `Cache::put`・`Cache::remember` を使うときは、配列と、文字・数などの値だけを入れてください（`->toArray()`・`->all()`、日時は文字かタイムスタンプ）。モデル・Collection・Carbon は、読んだあとに作りなおします。
+
+v8.0 の zip か Laravel 13 のスケルトンで新しく入れたサイトと、v8.0 の zip で上げたサイトでは、`config/cache.php` に `'serializable_classes' => false` があります。このサイトでは、オブジェクトを入れると、作った 1 回目（`Cache::remember`）は動き、次にキャッシュから読むと `__PHP_Incomplete_Class` になります。composer で上げたサイトは、今までの `config/cache.php` のままなので、この設定は入りません。
+
+~~~php
+// 使えない書き方：モデルの Collection を入れる
+$rows = Cache::remember('my_plugin.rows', 60, fn () => MyModel::all());
+
+// 使える書き方：配列を入れる
+$rows = Cache::remember('my_plugin.rows', 60, fn () => MyModel::all()->toArray());
+~~~
+
 ## PluginBase / プラグイン共通クラス
 
 ##### プロパティ
