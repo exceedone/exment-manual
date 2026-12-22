@@ -12,7 +12,7 @@
 ## v7.3.20 (2026/12/24)
 <span class="red bold">v7.3.17〜v7.3.19 で、小数・通貨の列のとても小さい値が 0 になっていることがあります。更新のあと、下の「更新のときの注意」のコマンドで確かめてください。</span>
 
-<span class="red bold">アップデートの手順</span>：バックアップを取り、`composer update`（`tecnickcom/tcpdf` の警告で止まったときは、そのまま次へ）、そのあと `php artisan exment:update` を実行します（7.3.12 以降のサイト）。数分メンテナンスの表示になり、composer.json の版の固定なども直します。止まったときは、元に戻して知らせが出ます。7.3.11 以前のサイトは、[Exment の更新](/ja/update_vs_upgrade)の早見表のとおりにします。composer のコマンドを使えないサーバーでは、`exment_v7_3_20.zip`（[ダウンロードのページ](https://exment.net/download/)の 7.3 の行）をほかの場所で展開し、今の `storage`・`.env`・`app/Exment`・`app/Admin`・自分のファイルをコピーしてからフォルダーを入れかえ、`php artisan exment:update` を実行します（composer で部品を足したサイトは composer のやり方で）。`exment.zip` はいつも最新の版の zip で、ほかの系の版になることもあるので、この更新には使いません。最後に、版が 7.3.20 になったか確かめてください。版が上がらないときは、[Exment の更新](/ja/update_vs_upgrade)をご覧ください。
+<span class="red bold">アップデートの手順</span>：バックアップを取り、1. `composer update`、2. `php artisan exment:update` を実行します（7.3.12 以降のサイト）。1 で「tecnickcom/tcpdf」「affected by security advisories」と出て止まったときは、そのまま 2 に進んでください（2 が設定を直して更新します）。ほかの理由で止まったときは、2 に進まず、出た文を確かめてください。1 が成功しても、必ず 2 まで行ってください（zip で入れたサイトは、1 では版が上がりません）。2 では数分メンテナンスの表示になり、composer.json の版の固定なども直します。止まったときは、元に戻して知らせが出ます。版を確かめるのは、2 のあとです。7.3.11 以前のサイトは、[Exment の更新](/ja/update_vs_upgrade)の早見表のとおりにします。composer のコマンドを使えないサーバーでは、`exment_v7_3_20.zip`（[ダウンロードのページ](https://exment.net/download/)の 7.3 の行）をほかの場所で展開し、今の `storage`・`.env`・`app/Exment`・`app/Admin`・自分のファイルをコピーしてからフォルダーを入れかえ、`php artisan exment:update` を実行します（composer で部品を足したサイトは composer のやり方で）。`exment.zip` はいつも最新の版の zip で、ほかの系の版になることもあるので、この更新には使いません。最後に、版が 7.3.20 になったか確かめてください。版が上がらないときは、[Exment の更新](/ja/update_vs_upgrade)をご覧ください。
 
 - データベースの更新はありません（migration はありません）。
 1. 更新のときの注意
