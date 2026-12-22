@@ -375,6 +375,8 @@ YESにすると、検索バーに文字列を入力して検索するときの�
 ### 鍵の入れ替え
 新しい鍵を `exment:data-key generate` で作成し、`DATA_ENCRYPTION_KEYS` の先頭に追加してから、`php artisan exment:data-key rotate` を実行します。古い鍵で暗号化された値が、新しい鍵で暗号化し直されます。`php artisan exment:data-key status` で、鍵ごとの値の件数を確認できます。古い鍵は、件数が 0 になってから削除してください。
 
+`rotate` のコマンドも、[メンテナンスモード](/ja/maintenance)にして、だれもデータを保存しない間に実行してください。実行の間に保存した内容が、前の値にもどることがあります。
+
 ### 鍵の置き場所
 鍵は、`.env` のほかに、AWS KMS・Secrets Manager・HashiCorp Vault に保管できます。これにより、サーバーのファイルが盗まれても、鍵そのものは取り出せません。詳しくは「[暗号化の鍵の置き場所](/ja/data_key_provider)」をご覧ください。
 

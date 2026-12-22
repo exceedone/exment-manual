@@ -85,7 +85,7 @@ php artisan exment:encrypt-column (テーブル名) (列名)
 - `APP_KEY` を変えても、暗号化の列は読めます（ほかの暗号化した設定は、設定し直しが要ります）。
 - 鍵を新しくするとき：
   1. `php artisan exment:data-key generate` で新しい鍵を作り、`DATA_ENCRYPTION_KEYS` の**先頭**に足します（前の鍵は消さずに、うしろに残します）。例：`DATA_ENCRYPTION_KEYS="k2:(新しい鍵),k1:(前の鍵)"`
-  2. `php artisan exment:data-key rotate` で、前の鍵の値を新しい鍵で暗号化し直します。
+  2. `php artisan exment:data-key rotate` で、前の鍵の値を新しい鍵で暗号化し直します。`rotate` のコマンドも、[メンテナンスモード](/ja/maintenance)にして、だれもデータを保存しない間に実行してください。実行の間に保存した内容が、前の値にもどることがあります。
   3. `php artisan exment:data-key status` で、前の鍵を使う値がなくなったのを確かめてから、前の鍵を外します。
 
 ## 通知・帳票のパラメーター

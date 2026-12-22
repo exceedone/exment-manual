@@ -327,6 +327,8 @@ Eine verschlüsselte Spalte kann nicht für Teilsuche, Sortierung, Summen, Diagr
 ### Schlüssel wechseln
 Erzeugen Sie mit `exment:data-key generate` einen neuen Schlüssel, setzen Sie ihn an den Anfang von `DATA_ENCRYPTION_KEYS` und führen Sie `php artisan exment:data-key rotate` aus. `php artisan exment:data-key status` zeigt die Anzahl der Werte je Schlüssel. Entfernen Sie einen alten Schlüssel erst bei 0.
 
+Führen Sie auch den Befehl `rotate` im [Wartungsmodus](/de/maintenance) aus, während niemand Daten speichert: Was währenddessen gespeichert wird, kann auf den früheren Wert zurückfallen.
+
 ## In der Bezeichnung verwenden
 > Diese Einstellung wurde in v1.3.0 in die [erweiterten Einstellungen der benutzerdefinierten Tabelle](/de/table) verlegt.
 

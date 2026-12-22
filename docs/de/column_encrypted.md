@@ -85,7 +85,7 @@ php artisan exment:encrypt-column (Tabellenname) (Spaltenname)
 - Eine Änderung von `APP_KEY` betrifft die verschlüsselten Spalten nicht (andere verschlüsselte Einstellungen müssen neu gesetzt werden).
 - Den Schlüssel wechseln:
   1. Mit `php artisan exment:data-key generate` einen neuen Schlüssel erstellen und **an den Anfang** von `DATA_ENCRYPTION_KEYS` setzen (den alten dahinter behalten). Beispiel: `DATA_ENCRYPTION_KEYS="k2:(neuer Schlüssel),k1:(alter Schlüssel)"`
-  2. Mit `php artisan exment:data-key rotate` die Werte des alten Schlüssels mit dem neuen neu verschlüsseln.
+  2. Mit `php artisan exment:data-key rotate` die Werte des alten Schlüssels mit dem neuen neu verschlüsseln. Führen Sie auch den Befehl `rotate` im [Wartungsmodus](/de/maintenance) aus, während niemand Daten speichert: Was währenddessen gespeichert wird, kann auf den früheren Wert zurückfallen.
   3. Mit `php artisan exment:data-key status` prüfen, dass kein Wert mehr den alten Schlüssel verwendet, dann den alten Schlüssel entfernen.
 
 ## Parameter von Benachrichtigungen und Dokumenten

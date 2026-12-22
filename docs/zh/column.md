@@ -327,6 +327,8 @@ id,suuid,parent_id,parent_type,created_at,updated_at,deleted_at,created_user,upd
 ### 更换密钥
 用 `exment:data-key generate` 生成新密钥，放在 `DATA_ENCRYPTION_KEYS` 的最前面，然后运行 `php artisan exment:data-key rotate`。`php artisan exment:data-key status` 可以查看每个密钥的值的数量。旧密钥请在数量变为 0 之后再删除。
 
+`rotate` 命令也请在[维护模式](/zh/maintenance)中、没有人保存数据的期间执行。执行期间保存的内容可能会恢复为以前的值。
+
 ## 用于标签
 > 这个设置方法在 v1.3.0 中改为[自定义表的扩展设置](/zh/table)。
 

@@ -85,7 +85,7 @@ php artisan exment:encrypt-column (nombre de tabla) (nombre de columna)
 - Cambiar `APP_KEY` no afecta a las columnas cifradas (otros ajustes cifrados hay que volver a configurarlos).
 - Para cambiar la clave:
   1. Cree una clave nueva con `php artisan exment:data-key generate` y póngala **al principio** de `DATA_ENCRYPTION_KEYS` (deje la antigua detrás). Ejemplo: `DATA_ENCRYPTION_KEYS="k2:(clave nueva),k1:(clave antigua)"`
-  2. Ejecute `php artisan exment:data-key rotate` para volver a cifrar con la nueva los valores de la antigua.
+  2. Ejecute `php artisan exment:data-key rotate` para volver a cifrar con la nueva los valores de la antigua. Ejecute también el comando `rotate` en [modo de mantenimiento](/es/maintenance), mientras nadie guarde datos: lo que se guarde mientras se ejecuta puede volver al valor anterior.
   3. Compruebe con `php artisan exment:data-key status` que ningún valor usa la clave antigua y luego quítela.
 
 ## Parámetros de notificaciones y documentos

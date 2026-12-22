@@ -85,7 +85,7 @@ php artisan exment:encrypt-column (테이블 이름) (열 이름)
 - `APP_KEY` 를 바꿔도 암호화 열은 읽을 수 있습니다(다른 암호화한 설정은 다시 설정해야 합니다).
 - 키를 새로 할 때:
   1. `php artisan exment:data-key generate` 로 새 키를 만들고, `DATA_ENCRYPTION_KEYS` 의 **맨 앞**에 추가합니다(이전 키는 지우지 말고 뒤에 남깁니다). 예: `DATA_ENCRYPTION_KEYS="k2:(새 키),k1:(이전 키)"`
-  2. `php artisan exment:data-key rotate` 로 이전 키의 값을 새 키로 다시 암호화합니다.
+  2. `php artisan exment:data-key rotate` 로 이전 키의 값을 새 키로 다시 암호화합니다. `rotate` 명령도 [유지보수 모드](/ko/maintenance)로 하고, 아무도 데이터를 저장하지 않는 동안에 실행하십시오. 실행 중에 저장한 내용이 이전 값으로 돌아갈 수 있습니다.
   3. `php artisan exment:data-key status` 로 이전 키를 쓰는 값이 없어진 것을 확인한 뒤, 이전 키를 뺍니다.
 
 ## 알림·문서의 매개변수

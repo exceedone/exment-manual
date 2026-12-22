@@ -85,7 +85,7 @@ php artisan exment:encrypt-column (表名) (列名)
 - 更改 `APP_KEY` 后，加密列仍然可以读取（其他加密保存的设置需要重新设置）。
 - 更换密钥时：
   1. 用 `php artisan exment:data-key generate` 生成新密钥，加到 `DATA_ENCRYPTION_KEYS` 的**最前面**（旧密钥不要删除，保留在后面）。例：`DATA_ENCRYPTION_KEYS="k2:(新密钥),k1:(旧密钥)"`
-  2. 用 `php artisan exment:data-key rotate`，把旧密钥加密的值用新密钥重新加密。
+  2. 用 `php artisan exment:data-key rotate`，把旧密钥加密的值用新密钥重新加密。`rotate` 命令也请在[维护模式](/zh/maintenance)中、没有人保存数据的期间执行。执行期间保存的内容可能会恢复为以前的值。
   3. 用 `php artisan exment:data-key status` 确认没有值再使用旧密钥后，再移除旧密钥。
 
 ## 通知、文档的参数

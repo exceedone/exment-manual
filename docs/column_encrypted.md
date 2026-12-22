@@ -85,7 +85,7 @@ php artisan exment:encrypt-column (table name) (column name)
 - Changing `APP_KEY` does not affect the encrypted columns (other encrypted settings need to be set again).
 - To change the key:
   1. Make a new key with `php artisan exment:data-key generate` and put it **first** in `DATA_ENCRYPTION_KEYS` (keep the old one after it). Example: `DATA_ENCRYPTION_KEYS="k2:(new key),k1:(old key)"`
-  2. Run `php artisan exment:data-key rotate` to encrypt the values of the old key again with the new one.
+  2. Run `php artisan exment:data-key rotate` to encrypt the values of the old key again with the new one. Run the `rotate` command in [maintenance mode](/maintenance) too, while nobody saves records: what is saved while it runs may be replaced by the former value.
   3. Check with `php artisan exment:data-key status` that no value uses the old key, then remove the old key.
 
 ## Parameters of notifications and documents

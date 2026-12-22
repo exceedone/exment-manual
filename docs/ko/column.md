@@ -327,6 +327,8 @@ YES로 하면 검색 바에 문자열을 넣어 검색을 할 때 검색 대상�
 ### 키 교체
 `exment:data-key generate` 로 새 키를 만들어 `DATA_ENCRYPTION_KEYS` 의 맨 앞에 넣고, `php artisan exment:data-key rotate` 를 실행합니다. `php artisan exment:data-key status` 로 키별 값의 수를 알 수 있습니다. 오래된 키는 수가 0 이 된 뒤에 지우세요.
 
+`rotate` 명령도 [유지보수 모드](/ko/maintenance)로 하고, 아무도 데이터를 저장하지 않는 동안에 실행하십시오. 실행 중에 저장한 내용이 이전 값으로 돌아갈 수 있습니다.
+
 ## 라벨에서 사용
 > 이 설정 방법은 v1.3.0에서 [사용자 정의 테이블의 확장 설정](/ko/table)으로 바뀌었습니다.
 

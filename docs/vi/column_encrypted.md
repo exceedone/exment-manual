@@ -85,7 +85,7 @@ php artisan exment:encrypt-column (tên bảng) (tên cột)
 - Đổi `APP_KEY` không ảnh hưởng đến cột mã hóa (các thiết lập mã hóa khác cần đặt lại).
 - Khi đổi khóa:
   1. Tạo khóa mới bằng `php artisan exment:data-key generate` và đặt nó **ở đầu** `DATA_ENCRYPTION_KEYS` (giữ khóa cũ ở phía sau). Ví dụ: `DATA_ENCRYPTION_KEYS="k2:(khóa mới),k1:(khóa cũ)"`
-  2. Chạy `php artisan exment:data-key rotate` để mã hóa lại các giá trị của khóa cũ bằng khóa mới.
+  2. Chạy `php artisan exment:data-key rotate` để mã hóa lại các giá trị của khóa cũ bằng khóa mới. Cũng hãy chạy lệnh `rotate` trong [chế độ bảo trì](/vi/maintenance), khi không có ai lưu dữ liệu: nội dung được lưu trong lúc lệnh chạy có thể trở về giá trị cũ.
   3. Kiểm tra bằng `php artisan exment:data-key status` rằng không còn giá trị nào dùng khóa cũ, rồi bỏ khóa cũ.
 
 ## Tham số của thông báo và tài liệu

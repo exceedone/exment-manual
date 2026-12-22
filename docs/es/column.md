@@ -327,6 +327,8 @@ Una columna cifrada no se puede usar para búsqueda parcial, orden, totales, gr�
 ### Cambiar la clave
 Cree una clave nueva con `exment:data-key generate`, póngala al principio de `DATA_ENCRYPTION_KEYS` y ejecute `php artisan exment:data-key rotate`. `php artisan exment:data-key status` muestra cuántos valores tiene cada clave. Quite una clave antigua solo cuando tenga 0.
 
+Ejecute también el comando `rotate` en [modo de mantenimiento](/es/maintenance), mientras nadie guarde datos: lo que se guarde mientras se ejecuta puede volver al valor anterior.
+
 ## Usar en la etiqueta
 > En v1.3.0, este método de configuración cambió a la [configuración ampliada de las tablas personalizadas](/es/table).
 
