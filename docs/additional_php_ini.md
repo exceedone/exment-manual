@@ -71,8 +71,8 @@ max_execution_time=0
 
 
 ### Change the maximum number of items in one POST
-#To change to 3000
-max_input_vars=3000
+#To change to 10000
+max_input_vars=10000
 ~~~
 
 3. Restart the server.
@@ -106,8 +106,8 @@ php_value max_execution_time 0
 
 
 ### Change the maximum number of items in one POST
-#To change to 3000
-php_value max_input_vars 3000
+#To change to 10000
+php_value max_input_vars 10000
 ~~~
 
 3. Restart the server.

@@ -82,7 +82,7 @@ Edit this file also when you change the memory amount, the timeout time and so o
 ~~~
 sudo tee /etc/php.d/99-exment.ini <<'EOF'
 memory_limit = 512M
-max_input_vars = 3000
+max_input_vars = 10000
 upload_max_filesize = 10M
 post_max_size = 10M
 max_execution_time = 180

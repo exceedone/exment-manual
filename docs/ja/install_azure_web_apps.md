@@ -185,7 +185,7 @@ Web アプリの「開発ツール」→「SSH」→「移動」で SSH を開�
 cd /home/site
 mkdir ini
 echo "memory_limit = 512M" >> ini/exment.ini
-echo "max_input_vars = 3000" >> ini/exment.ini
+echo "max_input_vars = 10000" >> ini/exment.ini
 echo "upload_max_filesize = 10M" >> ini/exment.ini
 echo "post_max_size = 20M" >> ini/exment.ini
 echo "max_execution_time = 180" >> ini/exment.ini
