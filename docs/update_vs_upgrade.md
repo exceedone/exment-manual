@@ -5,7 +5,7 @@ To bring Exment to a new version, you only need to remember **one command**:
 php artisan exment:update
 ~~~
 
-Run it after your usual `composer update` (sites installed from the zip: after replacing the files with the zip of the new version), on the server, in the Exment folder (where `artisan` is). Take a backup first. For the whole flow of an update, see [Update](/update).
+Run it after your usual `composer update` (sites installed from the zip: after replacing the files with the zip of the same line as now; for a 7.3 site, `exment_v7_3_<number>.zip`, in the 7.3 row of the [download page](https://exment.net/download/). `exment.zip` is always the zip of the latest version and is 8.0 from 2026/12/24, so do not use it to update a 7.3 site; for 8.0, see "Does this also move a site from 7.3 to 8.0?" below), on the server, in the Exment folder (where `artisan` is). Take a backup first. For the whole flow of an update, see [Update](/update).
 
 ## What to run, by version (quick answer)
 <!-- The quick answer is here only. To change the recommendation, change this table only. -->
