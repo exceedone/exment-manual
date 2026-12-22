@@ -110,7 +110,7 @@ php artisan exment:update
 
 - 新版本刚发布时，有时还找不到。这时请等 10～20 分钟后再执行一次。
 - （7.0～7.3 的站点）`composer update` 显示“security advisories”并停止时，请查看 composer.json 的 config → audit → ignore。如果没有内容，请执行 `composer config audit.ignore PKSA-2q83-1815-s24b` 后重新更新。如果已经写有编号，请添加到该列表中，以免原有编号丢失（这是关于 tcpdf 的通知；通过官方 zip 安装的站点从一开始就已包含）。即使停止，站点也仍保持原来的版本。7.3.12 及以后的站点也可以直接执行 `php artisan exment:update`，它会修正并更新。
-- 在正式的站点（`APP_ENV=production`）上，更改数据库之前会出现确认的提问。在没有页面的地方（脚本、cron、CI）运行时，请使用 `php artisan exment:update --force`。
+- 在正式的站点（`APP_ENV=production`）上，更改数据库之前会出现确认的提问。在没有页面的地方（脚本、cron、CI）运行时，请使用 `php artisan exment:update --force`。6.2、7.0、7.1 不能使用 `--force`。请先运行 `php artisan exment:update`，再运行 `php artisan migrate --force`。
 
 **租用服务器（Xserver 等）时**
 

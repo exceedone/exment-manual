@@ -30,6 +30,8 @@ Auf einer Produktivseite (`APP_ENV=production`) erscheint eine Rückfrage, bevor
 php artisan exment:update --force
 ```
 
+In 6.2, 7.0 und 7.1 gibt es `--force` nicht: Führen Sie dort `php artisan exment:update` und danach `php artisan migrate --force` aus.
+
 ### css-, js-Dateien usw. veröffentlichen
 Veröffentlicht die css-, js- und Bilddateien, die Konfigurationsdateien und alles Weitere aus dem Paket in die Standardpfade von laravel.
 

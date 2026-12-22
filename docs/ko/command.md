@@ -30,6 +30,8 @@ php artisan exment:update
 php artisan exment:update --force
 ```
 
+6.2, 7.0, 7.1에서는 `--force`를 쓸 수 없습니다. `php artisan exment:update`를 실행한 뒤 `php artisan migrate --force`를 실행하십시오.
+
 ### css·js 파일 등 발행
 패키지 안의 css, js, 이미지 파일이나 설정 파일 등 전체를 laravel의 기본 경로로 발행합니다.
 

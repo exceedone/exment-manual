@@ -110,7 +110,7 @@ php artisan exment:update
 
 - Justo después de salir una versión nueva, puede que todavía no se encuentre. En ese caso, espere de 10 a 20 minutos y ejecútelo otra vez.
 - (Sitios con 7.0 a 7.3) Si `composer update` se detiene con «security advisories», mire config → audit → ignore en composer.json. Si no hay nada, ejecute `composer config audit.ignore PKSA-2q83-1815-s24b` y vuelva a actualizar. Si ya hay identificadores, añada este a la lista para que se conserven (el aviso es de tcpdf; los sitios del zip oficial lo tienen desde el principio). Si se detiene, el sitio sigue en la versión que tenía. Los sitios con 7.3.12 o posterior pueden ejecutar en su lugar `php artisan exment:update`, que lo corrige y actualiza.
-- En un sitio en producción (`APP_ENV=production`), antes de cambiar la base de datos aparece una pregunta de confirmación. Para ejecutarlo donde no hay pantalla (scripts, cron, CI), use `php artisan exment:update --force`.
+- En un sitio en producción (`APP_ENV=production`), antes de cambiar la base de datos aparece una pregunta de confirmación. Para ejecutarlo donde no hay pantalla (scripts, cron, CI), use `php artisan exment:update --force`. En 6.2, 7.0 y 7.1 no se puede usar `--force`: ejecute ahí `php artisan exment:update` y después `php artisan migrate --force`.
 
 **En un servidor de alquiler (Xserver, etc.)**
 
