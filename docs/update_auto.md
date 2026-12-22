@@ -4,9 +4,9 @@ You register on the server a job that runs every day at a fixed time (the period
 
 - For the usual way to update, and how far the version goes up, see [Update](/update).
 
-> <span class="red bold">If your auto update uses an update batch downloaded before December 14, 2026</span>: it may have stopped just before the last step, the database update. Overwrite the update batch with the new one (line 2 says `v1.4.0` or later) and run it once yourself. See [If you update automatically](/update_auto_force).
+> <span class="red bold">If your auto update uses an update batch downloaded before December 14, 2026</span>: it may have stopped just before the last step, the database update. Overwrite the update batch with the new one (line 2 says `v1.4.0` or later; `v1.4.1` or later for sites on Exment 6.2, 7.0 and 7.1) and run it once yourself. See [If you update automatically](/update_auto_force).
 
-> <span class="red bold">Sites on Exment 6.2, 7.0 and 7.1</span>: please stop the auto update with the update batch for now. It may not finish the update of the database (a corrected batch is being prepared). Update by the commands in the release note of the version. If you have already updated with the batch, run `php artisan exment:update` once more (answer yes if it asks for a confirmation), and check that `php artisan migrate:status` shows no Pending.
+> <span class="red bold">Sites on Exment 6.2, 7.0 and 7.1</span>: use an update batch whose line 2 says `v1.4.1` or later for the auto update (Linux, Xserver, Sakura). The file for Windows (ExmentUpdateWindows.bat) is still `v1.4.0`: it is being checked. On Windows, update sites on 6.2, 7.0 and 7.1 by the commands. If you have already updated with an older batch, run `php artisan exment:update` once more (answer yes if it asks for a confirmation), and check that `php artisan migrate:status` shows no Pending.
 
 ## Specification of the auto update
 Every time it runs, the registered job does the following.
@@ -35,7 +35,7 @@ Download the file that fits your environment.
 - For others : ExmentUpdateLinux.sh
 
 > The shell that does the update has been updated. Please check [Update](/update) and replace your file.  
-Please check that the second line of the shell file shows the version "v1.4.0" or higher (from v1.4.0, it updates the database without stopping on a production site too; see [If you update automatically](/update_auto_force)).
+Please check that the second line of the shell file shows the version "v1.4.0" or higher (from v1.4.0, it updates the database without stopping on a production site too; see [If you update automatically](/update_auto_force)). On sites with Exment 6.2, 7.0 or 7.1, use "v1.4.1" or higher (from v1.4.1, it updates the database on these versions too; on 6.2, when a newer Composer (2.9 or later) stops `composer update`, it updates Exment alone). The file for Windows (ExmentUpdateWindows.bat) is still `v1.4.0`: it is being checked. On Windows, update sites on 6.2, 7.0 and 7.1 by the commands.
 
 **(2) Download the batch that checks for updates**
 
