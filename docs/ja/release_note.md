@@ -12,7 +12,7 @@
 ## v7.3.20 (2026/12/24)
 <span class="red bold">v7.3.17〜v7.3.19 で、小数・通貨の列のとても小さい値が 0 になっていることがあります。更新のあと、下の「更新のときの注意」のコマンドで確かめてください。</span>
 
-<span class="red bold">アップデートの手順</span>：バックアップを取り、`php artisan down --render="errors::503"` のあと、いつもの `composer update`、`php artisan exment:update`、`php artisan up` を実行します。zip で入れたサイトは、7.3.20 の zip `exment_v7_3_20.zip`（[ダウンロードのページ](https://exment.net/download/)の 7.3 の行）をほかの場所で展開し、今の `storage` と `.env` をコピーしてから、フォルダーを入れかえます。`exment.zip` はいつも最新の版の zip で、ほかの系の版になることもあるので、この更新には使いません。版が上がらないときは、[Exment の更新](/ja/update_vs_upgrade)をご覧ください。
+<span class="red bold">アップデートの手順</span>：バックアップを取り、`php artisan down --render="errors::503"` のあと、いつもの `composer update`、`php artisan exment:update`、`php artisan up` を実行します。zip で入れたサイトは、7.3.20 の zip `exment_v7_3_20.zip`（[ダウンロードのページ](https://exment.net/download/)の 7.3 の行）をほかの場所で展開し、今の `storage` と `.env` をコピーしてから、フォルダーを入れかえます。`exment.zip` はいつも最新の版の zip で、ほかの系の版になることもあるので、この更新には使いません。公式の zip で入れたサイトは、composer.json で版が固定されているので、`composer update` では 7.3.20 になりません。zip の手順で更新してください。Composer 2.9 以上で、`composer update` が tecnickcom/tcpdf のセキュリティの情報で止まるときは、先に 1 回 `composer config audit.ignore PKSA-2q83-1815-s24b` を実行してください（Exment はその機能を使っていません。ほかの番号をもう書いているサイトは、composer.json の `config.audit.ignore` に書き足してください）。止まっても、サイトは前の版のままです。版が上がらないときは、[Exment の更新](/ja/update_vs_upgrade)をご覧ください。
 
 - データベースの更新はありません（migration はありません）。
 1. 更新のときの注意
