@@ -1115,7 +1115,7 @@ This version replaces 7.2.15, which was withdrawn. If you installed 7.2.15, just
 
 ## v6.2.23 (2026/12/XX)
 - <span class="red bold">If your site ran v6.2.21 or v6.2.22 with forms that have read-only columns, please check your data after the update ("Notes for the update" below).</span> The 6.2 line gets security fixes only; this release is an exception, because data could be lost.
-- Run `composer update` and `php artisan exment:update`. Sites installed from the zip replace the files with **`exment_v6_2_23.zip`** (not `exment.zip`, which is always the latest version: 8.0 from 2026/12/24). The database is not updated.
+- Run `composer update` and `php artisan exment:update`. Sites installed from the zip replace the files with **`exment_v6_2_23.zip`** (not `exment.zip`, which is always the latest version, 7.3 at present, and does not update a 6.2 site). The database is not updated.
 - Until you can update: make read-only calculated columns normal (not read-only) in the form ("display only" does not store the result of the calculation). Set file and image columns to "display only" (the form is then saved, and no file is deleted).
 1. Notes for the update
     - <span class="red bold">Files that are gone</span>: when a record could not be saved and a file or image was replaced in the same save, the file before may have been deleted from the disk (the record still points to it). Put the file from a backup taken before back at the same path, and the link opens again ([#3364](https://github.com/exceedone/exment/pull/3364))
