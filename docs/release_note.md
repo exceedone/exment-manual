@@ -1,7 +1,7 @@
 # Release notes
 * Click [here](/patch_weakness) for the patch / vulnerability list.
 
-## v7.3.20 (2026/12/24)
+## v7.3.20 (2026/12/22)
 <span class="red bold">On v7.3.17 to v7.3.19, some very small values of decimal and currency columns may have become 0. After the update, please check them with the command in "Notes for the update" below.</span>
 
 <span class="red bold">How to update</span> (sites on 7.3.12 or later): take a backup, then run step 1 and step 2 below, one at a time, in the folder of Exment.
