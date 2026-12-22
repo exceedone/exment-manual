@@ -132,17 +132,17 @@ php artisan exment:update
 #### D. zip で差しかえる（composer のコマンドを使えないとき）
 zip で入れたサイトは、バックアップを取ってから次のとおりにします。使う zip は、今の版の系列のものです（6.2 のサイトは `exment_v6_2_23.zip` など。[ダウンロード](https://exment.net/download/)の表をご覧ください）。
 
-<span class="red bold">今のフォルダーの上に展開しないでください（zip の中の `.env` で、データベースの設定と `APP_KEY` が置きかわります）。</span>
+<span class="red bold">今のフォルダーの上にも、となりにも展開しないでください（zip の中の `.env` で、データベースの設定と `APP_KEY` が置きかわります。zip の中のフォルダーの名前は `exment` なので、となりで展開しても上書きになります）。</span>
 
-1. zip を別の場所で展開します。
+1. zip を `/tmp` など、別のフォルダーで展開します。
 2. 今のサイトで、メンテナンスの表示にします。
 
     ```
     php artisan down --render="errors::503"
     ```
 
-3. 新しいフォルダーの `storage` を消し、今の `storage`・`.env`・`app/Exment`・`app/Admin` と、自分で足した・変えた `public` と `config` のファイルをコピーします（持ち主と権限も同じにします）。 新しいフォルダーの `bootstrap/cache/*.php` を消します（フォルダーは残します）。
-4. フォルダーの名前を入れかえます（古いフォルダーは残します）。
+3. 新しいフォルダーの `storage` を消し、今の `storage`・`.env`・`app/Exment`・`app/Admin`（あるとき）と、自分で足した・変えた `public` と `config` のファイルをコピーします（持ち主と権限も同じにします）。 新しいフォルダーの `bootstrap/cache/*.php` を消します（フォルダーは残します）。
+4. フォルダーの名前を入れかえます（例：今のフォルダーを `exment_old` に、新しいフォルダーを `exment` に。古いフォルダーは残します）。
 5. 新しいフォルダーで、次を実行します。`migrate:status` で Pending がないことを確かめてから、`up` します。
 
     ```

@@ -125,17 +125,17 @@ Cada día comprueba si hay una versión nueva y, si la hay, ejecuta el script de
 #### D. Reemplazar los archivos con el zip (cuando no se pueden usar los comandos de composer)
 Sitios instalados con el zip: primero haga una copia de seguridad y luego siga estos pasos (el zip de la serie de su versión actual, p. ej. `exment_v6_2_23.zip` para 6.2; vea la [descarga](https://exment.net/download/)).
 
-<span class="red bold">No lo descomprima sobre la carpeta actual (el `.env` del zip reemplazaría la configuración de la base de datos y la `APP_KEY`).</span>
+<span class="red bold">No lo descomprima sobre la carpeta actual ni junto a ella (el `.env` del zip reemplazaría la configuración de la base de datos y la `APP_KEY`; la carpeta del zip se llama `exment`, así que descomprimirla al lado también sobrescribe la actual).</span>
 
-1. Descomprima el zip en otro lugar.
+1. Descomprima el zip en otra carpeta, como `/tmp`.
 2. Ponga el sitio actual en mantenimiento:
 
     ```
     php artisan down --render="errors::503"
     ```
 
-3. Borre `storage` en la carpeta nueva y copie en ella los actuales `storage`, `.env`, `app/Exment`, `app/Admin` y los archivos de `public` y `config` que haya añadido o cambiado (con el mismo propietario y permisos). Vacíe `bootstrap/cache/*.php` de la carpeta nueva (conserve la carpeta).
-4. Intercambie los nombres de las carpetas (conserve la carpeta antigua).
+3. Borre `storage` en la carpeta nueva y copie en ella los actuales `storage`, `.env`, `app/Exment`, `app/Admin` (si existen) y los archivos de `public` y `config` que haya añadido o cambiado (con el mismo propietario y permisos). Vacíe `bootstrap/cache/*.php` de la carpeta nueva (conserve la carpeta).
+4. Intercambie los nombres de las carpetas (por ejemplo: la carpeta actual a `exment_old`, la nueva a `exment`; conserve la carpeta antigua).
 5. En la carpeta nueva ejecute lo siguiente; `up` solo cuando `migrate:status` no muestre nada Pending:
 
     ```

@@ -125,17 +125,17 @@ php artisan exment:update
 #### D. 用 zip 替换（无法使用 composer 命令时）
 用 zip 安装的站点，请先备份，然后按以下步骤进行（使用当前版本系列的 zip，例如 6.2 站点用 `exment_v6_2_23.zip`；请参阅[下载](https://exment.net/download/)）。
 
-<span class="red bold">请不要解压到当前文件夹上（zip 中的 `.env` 会替换数据库设置和 `APP_KEY`）。</span>
+<span class="red bold">请不要解压到当前文件夹上，也不要解压到它旁边（zip 中的 `.env` 会替换数据库设置和 `APP_KEY`；zip 中的文件夹名为 `exment`，解压到旁边也会覆盖）。</span>
 
-1. 将 zip 解压到其他位置。
+1. 将 zip 解压到 `/tmp` 等其他文件夹。
 2. 将当前站点设为维护状态：
 
     ```
     php artisan down --render="errors::503"
     ```
 
-3. 删除新文件夹中的 `storage`，然后复制当前的 `storage`、`.env`、`app/Exment`、`app/Admin`，以及自己添加或修改的 `public` 和 `config` 文件（所有者和权限也保持相同）。 删除新文件夹中的 `bootstrap/cache/*.php`（保留文件夹）。
-4. 交换文件夹的名称（保留旧文件夹）。
+3. 删除新文件夹中的 `storage`，然后复制当前的 `storage`、`.env`、`app/Exment`、`app/Admin`（如有），以及自己添加或修改的 `public` 和 `config` 文件（所有者和权限也保持相同）。 删除新文件夹中的 `bootstrap/cache/*.php`（保留文件夹）。
+4. 交换文件夹的名称（例如：将当前文件夹改为 `exment_old`，新文件夹改为 `exment`；保留旧文件夹）。
 5. 在新文件夹中执行以下命令；确认 `migrate:status` 中没有 Pending 后再执行 `up`：
 
     ```

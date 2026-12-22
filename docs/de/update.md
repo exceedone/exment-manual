@@ -125,17 +125,17 @@ Jeden Tag wird geprüft, ob es eine neue Version gibt. Wenn ja, läuft das Updat
 #### D. Dateien mit dem Zip ersetzen (wenn Composer-Befehle nicht nutzbar sind)
 Mit dem Zip installierte Sites: erst eine Sicherung anlegen, dann so vorgehen (das Zip der Reihe Ihrer jetzigen Version, z. B. `exment_v6_2_23.zip` für 6.2; siehe [Download](https://exment.net/download/)).
 
-<span class="red bold">Nicht über den jetzigen Ordner entpacken (die `.env` im Zip würde die Datenbankeinstellungen und den `APP_KEY` ersetzen).</span>
+<span class="red bold">Weder über noch neben dem jetzigen Ordner entpacken (die `.env` im Zip würde die Datenbankeinstellungen und den `APP_KEY` ersetzen; der Ordner im Zip heißt `exment`, daneben entpackt überschreibt er den jetzigen ebenso).</span>
 
-1. Das Zip an einem anderen Ort entpacken.
+1. Das Zip in einem anderen Ordner entpacken, etwa `/tmp`.
 2. Die jetzige Site in den Wartungsmodus setzen:
 
     ```
     php artisan down --render="errors::503"
     ```
 
-3. Im neuen Ordner `storage` löschen und die jetzigen `storage`, `.env`, `app/Exment`, `app/Admin` sowie selbst hinzugefügte oder geänderte Dateien in `public` und `config` hineinkopieren (gleicher Besitzer, gleiche Rechte). `bootstrap/cache/*.php` im neuen Ordner leeren (den Ordner behalten).
-4. Die Ordnernamen tauschen (den alten Ordner behalten).
+3. Im neuen Ordner `storage` löschen und die jetzigen `storage`, `.env`, `app/Exment`, `app/Admin` (falls vorhanden) sowie selbst hinzugefügte oder geänderte Dateien in `public` und `config` hineinkopieren (gleicher Besitzer, gleiche Rechte). `bootstrap/cache/*.php` im neuen Ordner leeren (den Ordner behalten).
+4. Die Ordnernamen tauschen (z. B. den jetzigen Ordner in `exment_old`, den neuen in `exment` umbenennen; den alten Ordner behalten).
 5. Im neuen Ordner ausführen; `up` erst, wenn `migrate:status` nichts als Pending zeigt:
 
     ```
