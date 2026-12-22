@@ -1,7 +1,7 @@
 # Release notes
 * Click [here](/patch_weakness) for the patch / vulnerability list.
 
-## v8.0.0 (2026/12/24)
+## v8.0.0 (20XX/XX/XX)
 - <span class="red bold">v7.4 became v8.0 (Laravel 13, PHP 8.3 or later).</span> Update from v7.3.x with the three steps of [Update to v8.0.0](/update/v8_0_0). `composer update` alone does not bring a site to v8.0.
 - A site updated from v7.3 keeps the API at `/admin/api`. Only a new install uses `/api`.
 - The changes: see "What changes in v8.0" of [Update to v8.0.0](/update/v8_0_0).
