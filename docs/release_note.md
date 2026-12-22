@@ -8,7 +8,7 @@
 - The database is updated (new tables, columns and menus). Run `exment:update` and keep cron (`php artisan schedule:run`) running.
 - <span class="red bold">Every new feature is off at first.</span> The update does not change the screens or the menus. Turn on the features to use in [Feature Management](/feature). The API, and the users' API keys and MCP, also work only on a site that turned them on.
 - <span class="red bold">One exception: physical columns.</span> Physical columns are the default of 8.0 for new tables. On MySQL / MariaDB, the update turns on the feature "Physical columns (storage conversion)" on sites that have not decided it yet (a site that turned it off keeps it off). Existing JSON tables stay JSON: nothing is converted until an administrator starts a conversion on the screen. To keep new tables in JSON, choose JSON in "Storage of new tables" of [System setting](/system_setting) right after the update, before you create tables ([Feature Management](/feature)).
-- It includes all fixes released in the 7.3 line up to v7.3.19.
+- It includes all fixes released in the 7.3 line up to v7.3.20.
 - Use the latest version of each official plugin.
 
 ### Requirements change
@@ -163,7 +163,7 @@
 
 ### For developers (plugins and customizations)
 - What changes in 8.0 (Laravel 13, no objects in the cache and the session): see "Packages, plugins and customizations" in "[Update to v8.0](/update/v8_0_0)". Above all, these cannot be used with 8.0:
-    - the `…ByColumnAndRow` functions of PhpSpreadsheet (gone since 2.x: `setCellValueByColumnAndRow()` and the others): give the cell as [column, row], as `setCellValue([column, row], …)`
+    - the `…ByColumnAndRow` functions of PhpSpreadsheet (`setCellValueByColumnAndRow()` and the others; gone since PhpSpreadsheet 2, v8.0 uses 5): give the cell as [column, row], as `setCellValue([column, row], …)`
     - `Box\Spout\…` (`exment-git/spout`): use `OpenSpout\…` (`openspout/openspout`), which comes with Exment
     - `Webpatser\Uuid\Uuid` (`webpatser/laravel-uuid`): use Exment's `make_uuid()` or Laravel's `Str::orderedUuid()`
     - `lcobucci/jwt`: removed from Exment's composer.json (the version `laravel/passport` installs is used; to use it directly, add it to composer for the plugin)
@@ -201,9 +201,6 @@
     - A text that cannot be checked (not valid UTF-8, for example) is masked whole
     - The server operator can add to the settings of the page with `EXMENT_AI_MASKING_TERMS`, `EXMENT_AI_MASKING_LABELS` and `EXMENT_AI_MASKING_PATTERNS` in `.env`. The words, labels and forms of the page are not kept in the operation log
 - <span class="red bold">The seven new forms of masking are on from the start.</span> They are on also on a site that saved its masking settings before (a site that ran an 8.0 release candidate, for example). A form turned off before stays off. When the AI should read long random strings, IP addresses or the like, uncheck that form on the page "BYO AI: masking" ([#3337](https://github.com/exceedone/exment/pull/3337)).
-<!-- Not listed: the way of #3337 to put values back into an answer (placeholders such as [EMAIL_1], not put back inside links and URLs) is for extensions such as exment-saas. The features of core only replace with "＊＊＊" and put nothing back -->
-<!-- Not listed: the connection to the AI of exments.com (exment #2959, #3042: draft, on hold). #3052 only adds the host setting (EXMENT_AI_SERVICE_HOST, default https://api.exments.com) and connects nowhere. #3134 only removes that setting (`ai_service.host`), which nothing read: no change in behaviour -->
-<!-- Not listed (nothing changes on screen or in behaviour): the version name and README (#2876, #2979), CI and tests (#2882, #2888, #2894, #2987, #2990, #3066, #3144), PHPStan (#3089, #3090, #3093, #3094). PhpSpreadsheet 5 (#3097) is written on this page by another draft (exment-manual #368) -->
 
 ## v7.3.19 (2026/12/21)
 <span class="red bold">How to update</span>: take a backup, run your usual `composer update` (sites installed from the zip: replace the files with the new zip), then run `php artisan exment:update`. If the version does not go up, see [Updating Exment](/update_vs_upgrade).

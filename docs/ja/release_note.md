@@ -8,7 +8,7 @@
 - データベースの更新があります（新しいテーブル・列・メニュー）。`exment:update` を実行し、cron（`php artisan schedule:run`）を動かしたままにしてください。
 - <span class="red bold">新しい機能は、すべて初めは使いません。</span>アップデートしても、画面やメニューは変わりません。使う機能は「[機能の管理](/ja/feature)」で使うにしてください。API と、ユーザーの API キー・MCP も、使う設定にしたサイトだけで使えます。
 - <span class="red bold">例外は物理列です。</span>8.0 では、新しいテーブルは物理列がはじめの設定です。MySQL・MariaDB では、アップデートのときに、まだ決めていないサイトだけ、機能「物理列（保存方式の変換）」を「使う」にします（「使わない」にしたサイトはそのままです）。今ある JSON のテーブルは JSON のままで、管理者が画面で変換を始めるまで、何も変換しません。新しいテーブルも JSON にしたいときは、アップデートのすぐあと、テーブルを作る前に、[システム設定](/ja/system_setting)の「新しいテーブルの保存方式」で JSON を選んでください（[機能の管理](/ja/feature)）。
-- v7.3 の v7.3.19 までに出したすべての直しを含みます。
+- v7.3 の v7.3.20 までに出したすべての直しを含みます。
 - 公式プラグインは、それぞれの最新版をお使いください。
 
 ### 動く環境が変わります
@@ -163,7 +163,7 @@
 
 ### プラグイン・カスタマイズをお使いの方へ
 - 8.0 で変わる点（Laravel 13、キャッシュ・セッションにオブジェクトを保存しないこと）は、「[v8.0 へのアップデート](/ja/update/v8_0_0)」の「サイトの部品・プラグイン・カスタマイズ」をご覧ください。とくに、次のものは 8.0 では使えません。
-    - PhpSpreadsheet の `…ByColumnAndRow` の関数（2.x でなくなりました。`setCellValueByColumnAndRow()` など）：`setCellValue([列, 行], …)` のように [列, 行] で指定します
+    - PhpSpreadsheet の `…ByColumnAndRow` の関数（`setCellValueByColumnAndRow()` など。PhpSpreadsheet 2 からありません。v8.0 は 5 です）：`setCellValue([列, 行], …)` のように [列, 行] で指定します
     - `Box\Spout\…`（`exment-git/spout`）：Exment に含まれる `OpenSpout\…`（`openspout/openspout`）を使います
     - `Webpatser\Uuid\Uuid`（`webpatser/laravel-uuid`）：Exment の `make_uuid()` か Laravel の `Str::orderedUuid()` を使います
     - `lcobucci/jwt`：Exment の composer.json からは外しました（`laravel/passport` が入れる版を使います。直接使うときは、プラグインの側で composer に追加します）
@@ -201,9 +201,6 @@
     - 確かめられない文（文字のコードが正しくないなど）は、全体を伏せます
     - サーバーの管理者は、`.env` の `EXMENT_AI_MASKING_TERMS`・`EXMENT_AI_MASKING_LABELS`・`EXMENT_AI_MASKING_PATTERNS` で、画面の設定に足せます。画面の「伏せる言葉」「伏せる項目名」「足す形」は、操作ログに残しません
 - <span class="red bold">伏せ字の新しい 7 つの形は、はじめから「使う」です。</span>伏せ字の設定を保存したことのあるサイト（8.0 の rc を使ったサイトなど）でも、「使う」になります。前に「使わない」にした形は、そのままです。ランダムな長い文字列や IP アドレスなどを AI に読ませたいときは、「BYO AI：伏せ字」の画面で、その形のチェックを外してください（[#3337](https://github.com/exceedone/exment/pull/3337)）
-<!-- #3337 の「答えで元に戻す」しくみ（[EMAIL_1] などに置きかえて、答えで戻す。リンク・URL の中では戻さない）は、exment-saas などの拡張が使うもの。本体の機能は「＊＊＊」にするだけで戻さないため、載せない -->
-<!-- 載せない：exments.com の AI への接続（exment #2959・#3042、下書き・保留）。#3052 は接続先の設定（EXMENT_AI_SERVICE_HOST、初期値 https://api.exments.com）だけで、どこにもつながないため載せない。#3134 は、どこも読んでいないこの設定（`ai_service.host`）を外しただけで、動きは変わらない -->
-<!-- 載せない（画面や動きの変わらないもの）：版の名前・README（#2876、#2979）、CI とテスト（#2882、#2888、#2894、#2987、#2990、#3066、#3144）、PHPStan（#3089、#3090、#3093、#3094）。PhpSpreadsheet 5（#3097）は、別の下書き（exment-manual #368）がこのページに書く -->
 
 ## v7.3.19 (2026/12/21)
 <span class="red bold">アップデートの手順</span>：バックアップを取り、いつもの `composer update`（zip で入れたサイトは新しい zip で差しかえ）のあと、`php artisan exment:update` を実行します。版が上がらないときは、[Exment の更新](/ja/update_vs_upgrade)をご覧ください。
