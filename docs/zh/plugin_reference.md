@@ -32,6 +32,11 @@
 
 对于未声明的插件创建的表，管理员仍然可以转换。此时请先向作者确认插件不会直接写入该表，再进行转换。
 
+### 放入缓存的值（v8.0）
+插件使用 `Cache::put` 或 `Cache::remember` 时，只放入数组以及字符串、数字等简单的值（`->toArray()`、`->all()`，日期用字符串或时间戳）。模型、Collection、Carbon 请在读取之后重新创建。
+
+用 v8.0 的 zip 或 Laravel 13 骨架新安装的站点，以及用 v8.0 的 zip 升级的站点，其 `config/cache.php` 中有 `'serializable_classes' => false`。在这些站点上放入对象时，`Cache::remember` 生成值的第一次可以运行，之后从缓存读取时会变成 `__PHP_Incomplete_Class`。用 composer 升级的站点保留原来的 `config/cache.php`，不会加入此设置。
+
 ## PluginBase / 插件通用类
 
 ##### 属性

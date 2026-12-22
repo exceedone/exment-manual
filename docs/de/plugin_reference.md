@@ -32,6 +32,11 @@ Prüfen Sie vor `"storage_column_ready": true` alle folgenden Punkte.
 
 Der Administrator kann eine Tabelle, die ein Plugin ohne diese Erklärung erstellt hat, trotzdem umwandeln. Klären Sie in diesem Fall vorher mit dem Autor, dass das Plugin nicht direkt in die Tabelle schreibt.
 
+### Werte für den Cache (v8.0)
+Wenn ein Plugin `Cache::put` oder `Cache::remember` verwendet, legen Sie nur Arrays und einfache Werte wie Texte und Zahlen ab (`->toArray()`, `->all()`; ein Datum als Text oder Zeitstempel). Erzeugen Sie Modelle, Collections und Carbon-Daten nach dem Lesen neu.
+
+Auf Websites, die neu aus dem Zip von v8.0 oder dem Laravel-13-Skeleton installiert oder mit dem Zip von v8.0 aktualisiert wurden, enthält `config/cache.php` die Zeile `'serializable_classes' => false`. Dort funktioniert ein Objekt beim ersten Mal, wenn `Cache::remember` es erzeugt, und kommt beim Lesen aus dem Cache als `__PHP_Incomplete_Class` zurück. Eine mit composer aktualisierte Website behält ihre `config/cache.php` und bekommt diese Einstellung nicht.
+
 ## PluginBase / Gemeinsame Klasse der Plugins
 
 ##### Eigenschaften

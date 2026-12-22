@@ -32,6 +32,11 @@ Antes de escribir `"storage_column_ready": true`, compruebe todo lo siguiente.
 
 El administrador puede convertir igualmente una tabla creada por un plugin que no lo declara. En ese caso, confirme con el autor que el plugin no escribe directamente en la tabla antes de convertirla.
 
+### Valores que se guardan en la caché (v8.0)
+Cuando un plugin use `Cache::put` o `Cache::remember`, guarde solo arrays y valores simples como textos y números (`->toArray()`, `->all()`; una fecha como texto o marca de tiempo). Vuelva a crear los modelos, las Collection y las fechas Carbon después de leer.
+
+En un sitio instalado de nuevo desde el zip de v8.0 o el esqueleto de Laravel 13, y en un sitio actualizado con el zip de v8.0, `config/cache.php` tiene `'serializable_classes' => false`. Allí un objeto funciona la primera vez, cuando `Cache::remember` lo crea, y vuelve como `__PHP_Incomplete_Class` al leerlo de la caché. Un sitio actualizado con composer conserva su `config/cache.php` y no recibe este ajuste.
+
 ## PluginBase / Clase común de los plugins
 
 ##### Propiedades

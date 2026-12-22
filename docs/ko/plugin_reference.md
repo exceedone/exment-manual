@@ -32,6 +32,11 @@ Exment 8.0부터는 테이블의 값을 물리 열(열마다 자기 형식을 �
 
 선언하지 않은 플러그인이 만든 테이블도 관리자는 변환할 수 있습니다. 그때는 플러그인이 직접 쓰지 않는지 작성자에게 확인한 뒤에 변환하세요.
 
+### 캐시에 넣는 값(v8.0)
+플러그인에서 `Cache::put`이나 `Cache::remember`를 쓸 때는 배열과, 문자·숫자 같은 단순한 값만 넣으십시오(`->toArray()`, `->all()`, 날짜는 문자나 타임스탬프). 모델·Collection·Carbon은 읽은 뒤에 다시 만듭니다.
+
+v8.0의 zip이나 Laravel 13 스켈레톤으로 새로 설치한 사이트와 v8.0의 zip으로 올린 사이트에서는 `config/cache.php`에 `'serializable_classes' => false`가 있습니다. 이런 사이트에서 객체를 넣으면 `Cache::remember`가 값을 만드는 첫 번째는 동작하고, 다음에 캐시에서 읽으면 `__PHP_Incomplete_Class`가 됩니다. composer로 올린 사이트는 기존의 `config/cache.php` 그대로이므로 이 설정이 들어가지 않습니다.
+
 ## PluginBase / 플러그인 공통 클래스
 
 ##### 속성
