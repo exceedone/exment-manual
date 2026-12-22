@@ -45,6 +45,8 @@ Exment を新しいバージョンにアップデートする手順を説明し�
 **7.3.10・7.2.14 以前のサイト**は、最初の 1 回だけ、別の手順が要ることがあります（いつもの手順では、エラーが出ずに前の版のままになったり、Composer 2.9 以上で `composer update` が止まったりします）。手順は[Exment の更新](/ja/update_vs_upgrade)の早見表をご覧ください。
 
 #### A. アップデートバッチ（おすすめ）
+> <span class="red bold">Exment 6.2・7.0・7.1 のサイトへ</span>：いまは、アップデートバッチを使わないでください。データベースの更新が最後まで進まないことがあります（直したバッチを用意しています）。リリースノートの、その版の手順（コマンド）で更新してください。もうバッチで更新したサイトは、`php artisan exment:update` をもう 1 回実行し（確認の質問が出たら yes）、`php artisan migrate:status` に Pending が残っていないことを確かめてください。
+
 **(1) バッチをダウンロードする（初回のみ）**
 
 Exment をインストールしたフォルダー（プロジェクトのルートディレクトリ）に配置します。
@@ -199,6 +201,7 @@ Exment のバージョン番号は、「メジャー . マイナー . パッチ�
 |---|---|
 | `composer update` で新しいバージョンが見つからない | 公開直後は、10〜20 分待ってからもう一度実行します |
 | Xserver で `composer update` が止まる | `composer update --ignore-platform-reqs` を使用します（上記の「レンタルサーバー（Xserver など）のとき」） |
+| v6.2 のサイトで、`composer update` が止まる（新しい Composer のセキュリティの情報）、または版が上がらない（公式の zip など） | `composer require --no-update "exceedone/exment:~6.2.23"`、`composer update exceedone/exment exceedone/laravel-admin`、`php artisan exment:update` を実行します（`-W` は付けません）。`aacotroneo/laravel-saml2` が残っているサイト、Composer 2.9.0・2.9.1、zip で入れかえるときの注意は、[リリースノート](/ja/release_note)の v6.2.23 をご覧ください |
 | アップデート後、画面のレイアウトが崩れる | ブラウザーで Ctrl+F5 を押します |
 | アップデート後、エラーで画面が開かない | [トラブルシューティング](/ja/troubleshooting)をご覧ください。エラーの詳細は `storage/logs/laravel.log` に記録されます |
 | バージョンが上がらない（v6 のまま など） | メジャーバージョンをまたぐ場合は、[古い版から上げるとき](/ja/update?id=古い版から上げるとき)の手順が必要です |
