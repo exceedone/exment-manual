@@ -1,6 +1,34 @@
 # Release notes
 * Click [here](/patch_weakness) for the patch / vulnerability list.
 
+## v7.3.21 (2026/12/23)
+<span class="red bold">On v7.3.20 and earlier, some records may have been saved without their file, or only in part. After the update, please check them as in "Notes for the update" below.</span>
+
+<span class="red bold">How to update</span> (sites on 7.3.12 or later): take a backup, then run step 1 and step 2 below, one at a time, in the folder of Exment.
+
+**Step 1**
+
+```
+composer update
+```
+
+- No database migration.
+- Sites on 7.3.19 (or older 7.3.12+) go straight to 7.3.21 with the same steps. Then please also read "Notes for the update" of v7.3.20 below.
+- Known: pages that were already open before the update: with exactly 20 files and an empty file field, such a page may not save the files right. After the update, reload the pages that were open (F5).
+- Known: if somebody else changed the same record while you had its edit page open, deleting a file with the trash button and then saving overwrites the other person's change without the usual notice (as in earlier versions). Until this is corrected, when several people edit the same record, reload the page before saving after deleting a file.
+- Known: in a record with more than about 100 rows, when a value of the parent (a rate, for example) is changed and all rows are worked out again, "calc loop count is over 100" may be shown and a total column that people can type in may not match (this comes from earlier versions; a read-only total column is saved right). Saving again after the message keeps the wrong total in a total column that people can type in. After saving, check the total; if it does not match, change the quantity of one row to another number, then back to the original number, and save (typing the same number again does not help).
+1. Notes for the update
+    - On v7.3.20 and earlier, some saves went wrong without a message. The update does not repair them; please look at:
+    - Records whose file seems to be missing: a file chosen just before saving may not have been saved although "Save succeeded !" was shown. Attach the file and save the record again. Answers of public forms whose file is missing: ask the sender again.
+    - Pages with very many fields (a record with very many rows, the role group of a site with very many tables): a form cut on the way may have saved only a part (the last rows missing, members or rights of a role group removed). Please check them.
+1. Fixes
+    - File fields: files chosen just before saving are no longer lost ([#3392](https://github.com/exceedone/exment/pull/3392))
+    - Pages with very many fields (a record with very many rows, the role group of a site with very many tables...): when the form is cut on the way because PHP's `max_input_vars` is exceeded, it is no longer saved, and the page says why (everywhere: all settings pages, the members of role groups and organizations, public forms and copied forms) ([#3392](https://github.com/exceedone/exment/pull/3392))
+1. Functional modification
+    - API: a form-encoded post with more items than PHP's `max_input_vars` (usually 1,000) is refused with 413. Before, it was saved cut. Posts in JSON have no such limit ([#3392](https://github.com/exceedone/exment/pull/3392))
+    - File fields: choosing more files than PHP's `max_file_uploads` (20 by default) is told when choosing, and such a save is refused ([#3392](https://github.com/exceedone/exment/pull/3392))
+    - A post larger than PHP's `post_max_size` is told before sending (before, nothing was shown) ([#3392](https://github.com/exceedone/exment/pull/3392))
+
 ## v7.3.20 (2026/12/22)
 <span class="red bold">On v7.3.17 to v7.3.19, some very small values of decimal and currency columns may have become 0. After the update, please check them with the command in "Notes for the update" below.</span>
 
