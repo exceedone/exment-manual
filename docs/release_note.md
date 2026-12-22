@@ -14,7 +14,7 @@ composer update
 
 - If it stops with "tecnickcom/tcpdf" and "affected by security advisories", go on to step 2 (step 2 corrects the setting and updates).
 - If it stops for another reason, do not go on to step 2: read the message.
-- Even when step 1 succeeds, always go on to step 2 (sites installed from the zip are not brought up by step 1).
+- Even when step 1 succeeds, always go on to step 2 (on some sites, such as those installed from an older zip, step 1 does not bring the version up).
 
 **Step 2**
 
@@ -58,7 +58,7 @@ composer update
 
 - If it stops with "tecnickcom/tcpdf" and "affected by security advisories", go on to step 2 (step 2 corrects the setting and updates).
 - If it stops for another reason, do not go on to step 2: read the message.
-- Even when step 1 succeeds, always go on to step 2 (sites installed from the zip are not brought up by step 1).
+- Even when step 1 succeeds, always go on to step 2 (on some sites, such as those installed from an older zip, step 1 does not bring the version up).
 
 **Step 2**
 
@@ -66,8 +66,8 @@ composer update
 php artisan exment:update
 ```
 
-- It shows a maintenance page for a few minutes and also corrects a version fixed in composer.json and the like; if it stops, it puts everything back and says so.
-- During the update the site shows a maintenance page (503) for about 20 seconds, and may answer an error for a moment: update at a time when nobody uses it.
+- Step 2 may take a few minutes. It also corrects a version fixed in composer.json and the like. If composer fails, it puts composer.json and composer.lock back and says so.
+- When composer.json or packages have to be corrected, the site shows a maintenance page (503) meanwhile (about 20 seconds on the sites we tried), and may answer an error for a moment: update at a time when nobody uses it.
 - Check the version after step 2: it should be 7.3.20. If the version does not go up, see [Updating Exment](/update_vs_upgrade).
 
 Sites on 7.3.11 or older follow the quick table of [Updating Exment](/update_vs_upgrade). On servers where commands of composer cannot be used, unpack `exment_v7_3_20.zip` (the 7.3 row of the [download page](https://exment.net/download/)) somewhere else, copy the present `storage`, `.env`, `app/Exment`, `app/Admin` and your own files into it, swap the folders and run `php artisan exment:update` (sites with packages added with composer: use the composer way). <span class="red bold">Do not unpack it over the present folder, nor next to it (its .env would replace yours).</span> See "D. Replacing the files with the zip" in [Update](/update). At the end, check that the version is 7.3.20.
