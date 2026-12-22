@@ -202,6 +202,7 @@ An Exment version is "major . minor . patch" (for example v7.1.0). Which number 
 |---|---|
 | `composer update` does not find the new version | Right after a release, wait 10 to 20 minutes and run it again |
 | `composer update` stops on Xserver | Use `composer update --ignore-platform-reqs` (see "On a rental server (Xserver, etc.)" above) |
+| On a v6.2 site, `composer update` stops (security advisories, newer versions of Composer), or the version does not change (the official zip) | Run `composer require --no-update "exceedone/exment:~6.2.23"`, `composer update exceedone/exment exceedone/laravel-admin`, then `php artisan exment:update` (without `-W`). For sites that still have `aacotroneo/laravel-saml2`, Composer 2.9.0 and 2.9.1, and the zip, see v6.2.23 in the [release notes](/release_note) |
 | The screens look broken after the update | Press Ctrl+F5 in the browser |
 | An error after the update; the site does not open | [Troubleshooting](/troubleshooting). The details of the error are in `storage/logs/laravel.log` |
 | The version does not go up (stays on v6 and so on) | A major version change needs the steps of [Updating from an old version](/update?id=updating-from-an-old-version) |

@@ -1150,6 +1150,7 @@
 ## v6.2.23 (2026/12/22)
 - <span class="red bold">v6.2.21・v6.2.22 で、読み取り専用の列があるフォームを使っていたサイトは、更新のあとにデータを確かめてください（下の「更新のときの注意」）。</span>6.2 系はセキュリティの直しだけを出していますが、データがなくなることがあるための例外の版です。
 - `composer update` と `php artisan exment:update` を実行してください。zip で入れたサイトは **`exment_v6_2_23.zip`** で差しかえます（`exment.zip` は使いません。いつも最新の版（いまは 7.3）なので、6.2 のサイトの更新にはなりません）。データベースの更新はありません。
+- <span class="red bold">composer での更新は、どの 6.2 のサイトでも次の 3 行で行ってください（`-W` は付けません）。</span>ふつうの `composer update` は、セキュリティの情報で止まったり（新しい Composer）、版が固定されたサイト（公式の zip など）では上がらなかったりします：`composer require --no-update "exceedone/exment:~6.2.23"` → `composer update exceedone/exment exceedone/laravel-admin` → `php artisan exment:update`。`aacotroneo/laravel-saml2` が残っているサイトは：`composer remove --no-update aacotroneo/laravel-saml2` → `composer require --no-update "exceedone/exment:~6.2.23" "onelogin/php-saml:^4.6" "robrichards/xmlseclibs:^4.0.2"` → `composer update exceedone/exment exceedone/laravel-admin onelogin/php-saml robrichards/xmlseclibs` → `php artisan exment:update`。Composer 2.9.0・2.9.1 では先に `composer self-update` をしてください。zip で入れかえると、`app/Exment`・`app/Admin` の自分のコードと、composer で足した部品がなくなります。composer のやり方を使うか、それらをコピーし、古いフォルダーは残してください。
 - 更新できるまで：読み取り専用の計算の列は、フォームの設定で通常（読み取り専用でない）にしてください（「表示のみ」は計算の結果を保存しません）。ファイル・画像の列は「表示のみ」にしてください（保存でき、この件でファイルが消えることもありません）。
 - zip を root で展開したときは、表のフォルダー（`storage`・`bootstrap/cache`・`.env`、それに `config`・`app`・`public`・`resources`）をすべて Web サーバーのユーザーのものにしてください（そうしないと HTTP 500 になります）。更新のあとも、ダッシュボードに「新しいバージョン（v7.3.x）があります」と出ますが、失敗ではありません。
 1. 更新のときの注意
