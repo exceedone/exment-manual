@@ -123,6 +123,8 @@ Khi bật "Nút trên biểu mẫu tạo mới", nút "Sao chép dữ liệu" hi
 ## Khi sao chép trong cùng một bảng
 Cũng có thể chọn cùng bảng làm bảng đích. Nếu chỉ cần chép dữ liệu của cùng bảng mà không thiết lập, có thể nhấp chuột phải vào dòng của danh sách dữ liệu rồi chọn "Nhân bản thành bản ghi mới" ([Danh sách dữ liệu](/vi/data_grid)).
 
+"Nhân bản thành bản ghi mới" của danh sách lưu số tiền đúng như trên màn hình. Nút tạo bằng Cài đặt sao chép dữ liệu tính lại số tiền theo đơn giá hiện tại (từ v7.3.20).
+
 ## Mục liên quan
 - [Chi tiết dữ liệu](/vi/data_details)
 - [Danh sách dữ liệu](/vi/data_grid)

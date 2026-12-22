@@ -123,6 +123,8 @@ Note: v7.2.2 and later.
 ## Copying in the same table
 The copy-to table may be the same table. To copy data in the same table without a setting, "Duplicate as new" of the right-click menu of a row of the data list does it too ([Data list](/data_grid)). "Duplicate as new" copies the data of the 1:n child tables as well, as new rows: saving makes new child records, and the original data stays as it is.
 
+"Duplicate as new" of the list saves the amounts as shown on the page. A button made in the data copy settings works the amounts out again with today's prices (from v7.3.20).
+
 ## Common problems
 | Problem | Where to look |
 | --- | --- |

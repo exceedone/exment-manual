@@ -156,6 +156,8 @@ The menu is built once for the table from the user's rights, so a read-only visi
 Shift + right click opens the browser's own menu instead.  
 The child rows that "Duplicate as new" brings along become new records when saved; the original record and its children stay as they are. Many-to-many values come along too. File, image and auto number columns are not copied.
 
+"Duplicate as new" saves the amounts as shown on the page. A button made in the data copy settings works the amounts out again with today's prices (from v7.3.20).
+
 ### Quick preview
 
 Reads one record without leaving the list.
