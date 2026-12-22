@@ -12,7 +12,7 @@
 ## v7.3.20 (2026/12/24)
 <span class="red bold">v7.3.17〜v7.3.19 で、小数・通貨の列のとても小さい値が 0 になっていることがあります。更新のあと、下の「更新のときの注意」のコマンドで確かめてください。</span>
 
-<span class="red bold">アップデートの手順</span>：バックアップを取り、いつもの `composer update`（zip で入れたサイトは、7.3.20 の zip `exment_v7_3_20.zip` で差しかえ。[ダウンロードのページ](https://exment.net/download/)の 7.3 の行にあります。`exment.zip` はいつも最新の版の zip で、ほかの系の版になることもあるので、この更新には使いません）のあと、`php artisan exment:update` を実行します。版が上がらないときは、[Exment の更新](/ja/update_vs_upgrade)をご覧ください。
+<span class="red bold">アップデートの手順</span>：バックアップを取り、`php artisan down --render="errors::503"` のあと、いつもの `composer update`、`php artisan exment:update`、`php artisan up` を実行します。zip で入れたサイトは、7.3.20 の zip `exment_v7_3_20.zip`（[ダウンロードのページ](https://exment.net/download/)の 7.3 の行）をほかの場所で展開し、今の `storage` と `.env` をコピーしてから、フォルダーを入れかえます。`exment.zip` はいつも最新の版の zip で、ほかの系の版になることもあるので、この更新には使いません。版が上がらないときは、[Exment の更新](/ja/update_vs_upgrade)をご覧ください。
 
 - データベースの更新はありません（migration はありません）。
 1. 更新のときの注意

@@ -12,7 +12,7 @@
 ## v7.3.20 (2026/12/24)
 <span class="red bold">On v7.3.17 to v7.3.19, some very small values of decimal and currency columns may have become 0. After the update, please check them with the command in "Notes for the update" below.</span>
 
-<span class="red bold">How to update</span>: take a backup, run your usual `composer update` (sites installed from the zip: replace the files with the zip of 7.3.20, `exment_v7_3_20.zip`, from the 7.3 row of the [download page](https://exment.net/download/); `exment.zip` is always the zip of the latest version, which can be another line, so it is not for this update), then run `php artisan exment:update`. If the version does not go up, see [Updating Exment](/update_vs_upgrade).
+<span class="red bold">How to update</span>: take a backup, run `php artisan down --render="errors::503"`, your usual `composer update`, `php artisan exment:update` and `php artisan up`. Sites installed from the zip: unpack the zip of 7.3.20, `exment_v7_3_20.zip` (the 7.3 row of the [download page](https://exment.net/download/)), somewhere else, copy the present `storage` and `.env` into it, then swap the folders. `exment.zip` is always the zip of the latest version, which can be another line, so it is not for this update. If the version does not go up, see [Updating Exment](/update_vs_upgrade).
 
 - No database migration.
 1. Notes for the update
