@@ -154,7 +154,7 @@ zip で入れたサイトは、バックアップを取ってから次のとお�
     ```
 
 - 古いフォルダーにもどしたときも、`php artisan up` をしてください。
-- 本番のサイト（APP_ENV=production）では、`php artisan exment:update` が「Are you sure you want to run this command?」と聞きます。はじめは No なので、y を押して「● Yes」になったのを見てから Enter を押してください。
+- Exment 6.2・7.0・7.1 の本番のサイト（APP_ENV=production）では、`php artisan exment:update` が「Are you sure you want to run this command?」と聞きます。はじめは No なので、y を押して「● Yes」になったのを見てから Enter を押してください。7.2・7.3 の新しい版は聞きません。
 - composer で部品を足したサイト（SAML・LDAP・S3 など）は、composer の手順で更新してください。
 
 ### 古い版から上げるとき

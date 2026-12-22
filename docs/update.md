@@ -154,7 +154,7 @@ Sites installed from the zip: take a backup first, then do as follows. Use the z
     ```
 
 - If you go back to the old folder, run `php artisan up` there too.
-- On a production site (APP_ENV=production) `php artisan exment:update` asks "Are you sure you want to run this command?". No is preselected: press y, see that it shows "● Yes", then Enter.
+- On a production site (APP_ENV=production) with Exment 6.2, 7.0 or 7.1, `php artisan exment:update` asks "Are you sure you want to run this command?". No is preselected: press y, see that it shows "● Yes", then Enter. The newer versions of 7.2 and 7.3 do not ask.
 - Sites with packages added with composer (SAML, LDAP, S3...) update with the composer steps.
 
 ### Updating from an old version
