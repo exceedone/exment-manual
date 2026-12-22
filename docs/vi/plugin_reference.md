@@ -59,6 +59,11 @@ Trước khi viết `"storage_column_ready": true`, hãy kiểm tra tất cả c
 
 Quản trị viên vẫn có thể chuyển đổi bảng do plugin chưa khai báo tạo ra. Khi đó, hãy hỏi tác giả để chắc rằng plugin không ghi thẳng vào bảng rồi mới chuyển đổi.
 
+### Giá trị lưu vào cache (v8.0)
+Khi plugin dùng `Cache::put` hoặc `Cache::remember`, chỉ lưu mảng và giá trị đơn giản như chuỗi, số (`->toArray()`, `->all()`; ngày giờ lưu dạng chuỗi hoặc timestamp). Hãy tạo lại model, Collection và Carbon sau khi đọc.
+
+Trên trang cài mới từ zip của v8.0 hoặc từ bộ khung Laravel 13, và trang cập nhật bằng zip của v8.0, `config/cache.php` có `'serializable_classes' => false`. Ở các trang này, đối tượng chạy được lần đầu, khi `Cache::remember` tạo giá trị, và thành `__PHP_Incomplete_Class` khi đọc từ cache. Trang cập nhật bằng composer giữ nguyên `config/cache.php` nên không có thiết lập này.
+
 ## PluginBase / Lớp dùng chung của plugin
 
 ##### Thuộc tính

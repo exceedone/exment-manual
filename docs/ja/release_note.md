@@ -13,7 +13,7 @@
 - **Laravel 13**・**PHP 8.3〜8.5**（8.4 を推奨）。PHP 8.2 では 8.0 に上げられません。先に PHP を上げてください（[#2516](https://github.com/exceedone/exment/pull/2516)）
 - **データベース：MySQL 8.0 以上・MariaDB 10.11 以上**（SQL Server 2016 以上は変わりません）。古いデータベースでは、`exment:update`・`exment:install` とダッシュボードの「更新する」ボタンが、何も変えずに止まり、必要な版と今の版を出します（[#2648](https://github.com/exceedone/exment/pull/2648)、[#2657](https://github.com/exceedone/exment/pull/2657)、[#2699](https://github.com/exceedone/exment/pull/2699)）
 - **管理画面のライブラリ exceedone/exment-admin-core 3.x**（`^3.0`）（[#2516](https://github.com/exceedone/exment/pull/2516)）
-- **PhpSpreadsheet 5**（`^5.13`。1.x は PHP 8.5 で入らないため）。Excel・CSV の読みこみは、開発の止まった spout の代わりに openspout を使います（[#2646](https://github.com/exceedone/exment/pull/2646)、[#2659](https://github.com/exceedone/exment/pull/2659)、[#3097](https://github.com/exceedone/exment/pull/3097)）
+- **PhpSpreadsheet 5**（`^5.13`。1.x・2.x はもう直されないため）。変わるところは、「[v8.0 へのアップデート](/ja/update/v8_0_0)」の「PhpSpreadsheet 5（Excel と CSV）」をご覧ください。Excel・CSV の読みこみは、開発の止まった spout の代わりに openspout を使います（[#2646](https://github.com/exceedone/exment/pull/2646)、[#2659](https://github.com/exceedone/exment/pull/2659)、[#3097](https://github.com/exceedone/exment/pull/3097)）
 - **SAML のログインは `onelogin/php-saml` 4.6 以上**：開発の止まった `aacotroneo/laravel-saml2` を使わなくなりました。v7.3 から上げるときは、`php artisan exment:update` が置きかえます。新しく入れたサイトで SAML を使うときは、[シングルサインオン(SAML)](/ja/login_saml)のコマンドで入れます（`laravel/socialite:5.30.0` を付けます）。設定は変わりません（[#2654](https://github.com/exceedone/exment/pull/2654)、[#2964](https://github.com/exceedone/exment/pull/2964)、[#2980](https://github.com/exceedone/exment/pull/2980)）
 - **ファイルの保存場所 Azure は `azure-oss/storage-blob-flysystem`**：今までの `league/flysystem-azure-blob-storage` でも動きますが、入れかえをおすすめします（[#2653](https://github.com/exceedone/exment/pull/2653)）
 - 使っていないパッケージを外しました（`webpatser/laravel-uuid`・`kylekatarnls/update-helper`・`lcobucci/jwt`・`fzaninotto/faker`・`intervention/image`）（[#2647](https://github.com/exceedone/exment/pull/2647)、[#2652](https://github.com/exceedone/exment/pull/2652)）
@@ -79,7 +79,7 @@
 
 ### プラグイン・カスタマイズをお使いの方へ
 - 8.0 で変わる点（Laravel 13、キャッシュ・セッションにオブジェクトを保存しないこと）は、「[v8.0 へのアップデート](/ja/update/v8_0_0)」の「サイトの部品・プラグイン・カスタマイズ」をご覧ください。とくに、次のものは 8.0 では使えません。
-    - PhpSpreadsheet の `…ByColumnAndRow` の関数（2.x でなくなりました。`setCellValueByColumnAndRow()` など）：`setCellValue([列, 行], …)` のように [列, 行] で指定します
+    - PhpSpreadsheet の `…ByColumnAndRow` の関数（`setCellValueByColumnAndRow()` など。PhpSpreadsheet 2 からありません。v8.0 は 5 です）：`setCellValue([列, 行], …)` のように [列, 行] で指定します
     - `Box\Spout\…`（`exment-git/spout`）：Exment に含まれる `OpenSpout\…`（`openspout/openspout`）を使います
     - `Webpatser\Uuid\Uuid`（`webpatser/laravel-uuid`）：Exment の `make_uuid()` か Laravel の `Str::orderedUuid()` を使います
     - `lcobucci/jwt`：Exment の composer.json からは外しました（`laravel/passport` が入れる版を使います。直接使うときは、プラグインの側で composer に追加します）
@@ -97,6 +97,40 @@
     - 列の「AI に渡さない」、テーブルの「AI に見せない」、伏せ字。ふだんの MCP の答えにも効きます。
 - <span class="red bold">MCP の答えの電話番号・メールアドレスなどが「＊＊＊」になります。</span>伏せ字は初期値で「使う」です（更新したサイトも同じです）。AI に読ませたい形は、「BYO AI：伏せ字」の画面でオフにしてください。
 - 「サーバーで自動」の AI 作業者を使うときは、`composer require anthropic-ai/sdk` でパッケージを入れ、キューの `retry_after` を AI の作業の時間より長くしてください（[BYO AI：AI エージェント](/ja/byo_ai)の「サーバーで自動」）。
+
+## v7.3.19 (2026/12/21)
+<span class="red bold">アップデートの手順</span>：バックアップを取り、いつもの `composer update`（zip で入れたサイトは新しい zip で差しかえ）のあと、`php artisan exment:update` を実行します。版が上がらないときは、[Exment の更新](/ja/update_vs_upgrade)をご覧ください。
+
+- データベースの更新はありません（migration はありません）。
+1. 不具合の修正
+    - API でのデータの更新（一部の列だけを送る `PUT api/data/{table}/{id}`）：小数・通貨の列にとても小さい値（0.00005 など）があるデータで、更新が 400 のエラーになっていました。送らなかった列の値が、指数の形（5.0E-5）で入力チェックにかけられ、「数値を指定してください」で通らなかったためです。送らなかった列は、保存されている数字のまま確かめるようにしました。値は変わりません（[#3323](https://github.com/exceedone/exment/pull/3323)）
+1. 改善
+    - ログインしたあとの各ページの処理：1 回のリクエストの中で、同じ処理をくり返さないようにしました。機能の一覧は 1 回だけ作ります（これまでは 1 回のリクエストで何十回も作りなおしていました）。プラグインのクラスは、プラグインと種類ごとに 1 回だけ作ります。左のメニューも 1 回だけ作ります。見た目と動きは変わりません（[#3332](https://github.com/exceedone/exment/pull/3332)）
+
+## v7.3.18 (2026/12/19)
+<span class="red bold">セキュリティを高める修正を含みます。早めの更新をおすすめします。</span>
+
+<span class="red bold">アップデートの手順</span>：バックアップを取り、いつもの `composer update`（zip で入れたサイトは新しい zip で差しかえ）のあと、`php artisan exment:update` を実行します。版が上がらないときは、[Exment の更新](/ja/update_vs_upgrade)をご覧ください。
+
+- データベースの更新はありません（migration はありません）。
+1. 改善
+    - データのエクスポート（CSV・XLSX。ビューのエクスポート、子テーブルつきの zip も）：v7.3.17 で、エクスポートが約 1 割遅くなっていたのを直しました（文字の列の値を 2 回書いていました）。値は 1 回だけ書き、列の設定もセルごとでなく列ごとに 1 回だけ読むようにしました。書き出すファイルの中身は前と同じです。当社の測定（10,089 行、3 回の中央値）で v7.3.16 とくらべて、CSV は MySQL で 47%（11.10 → 5.90 秒）、MariaDB で 54%（13.50 → 6.19 秒）、XLSX は MySQL で 27%（18.14 → 13.31 秒）、MariaDB で 37%（20.70 → 13.00 秒）短くなりました（[#3305](https://github.com/exceedone/exment/pull/3305)）
+    - MariaDB の集計ビュー・ダッシュボード：集計の SQL で、MariaDB が遅い道を選ぶことのある削除の列の索引を使わないようにしました。結果は同じです。当社の測定（MariaDB、5 回の中央値）では、集計ビュー・ダッシュボード・ログインが約 2〜5% 速くなりました。MySQL などほかのデータベースでは何も変わりません（[#3308](https://github.com/exceedone/exment/pull/3308)）
+    - `/oauth/token`：API の IP・国の制限、メンテナンス、回数の制限が、`<admin>/oauth/token` と同じく、この URL にも効くようにしました（[#3310](https://github.com/exceedone/exment/pull/3310)）
+
+## v7.3.17 (2026/12/19)
+<span class="red bold">アップデートの手順</span>：バックアップを取り、いつもの `composer update`（zip で入れたサイトは新しい zip で差しかえ）のあと、`php artisan exment:update` を実行します。版が上がらないときは、[Exment の更新](/ja/update_vs_upgrade)をご覧ください。
+
+- データベースの更新はありません（migration はありません）。
+1. 更新のときの注意
+    - <span class="red bold">すでに「5.0E-5」の形で保存されている値</span>（前の版で保存したもの）：一覧・詳細の画面・API・編集の画面・CSV／XLSX のエクスポートでは、数字のまま出します。保存されているデータそのものは変えません。そのデータを次に保存したときに、数字の形で保存します（[#3288](https://github.com/exceedone/exment/pull/3288)）
+    - <span class="red bold">この直しの前に、別の数に変わって保存された値</span>（小数のけたが 2 の列で、0.00005 が 5 になったものなど）は、自動では元に戻りません。気になるときは、その列の値を確かめて直してください（[#3288](https://github.com/exceedone/exment/pull/3288)）
+1. 不具合の修正
+    - 小数・通貨の列：0.00005 のような小さい値が指数の形（「5.0E-5」）で保存され、小数のけたが少ない列では 5 になることがありました。入れた数字のまま（フォーム・インポート・API）、決めたけたで切って保存するようにしました。計算した値も、指数の形にせずに書きます。小数・通貨の値の文字（一覧・詳細の画面・パーセントの書式・数値の書式なしの通貨）も、数字のまま出します。CSV のエクスポートは小さい小数を数字（「0.00005」）で書き、XLSX のエクスポートは、その数字のとおりの書式の数で書きます（[#3288](https://github.com/exceedone/exment/pull/3288)）
+    - 小数のけたを決めていない小数・通貨の列：値を切らなくなりました（前は、けた 0 として切られることがありました。1.5 → 1）。列の設定で初期値の 2 けたを入れるのは、新しい列のときだけです。けたを決めていない今の列は、設定の画面でけたの欄が空のまま出て、設定を保存しなおしても、けたは空のままです（[#3288](https://github.com/exceedone/exment/pull/3288)）
+    - データのアーカイブ（`/admin/data_archive?tab=search`）：MariaDB でも、検索で日本語などの文字が見つかります。すでに作ったアーカイブも検索できます。アーカイブのファイルと、元に戻す処理は変わりません（[#3279](https://github.com/exceedone/exment/pull/3279)）
+    - CSV の取りこみ：文字の列の「12E3」「1e5」のような値が数として読まれ、別の値で保存されていました。文字のまま取りこむようにしました。数・日付の列は今までどおりです（[#3295](https://github.com/exceedone/exment/pull/3295)）
+    - 書き出しと取りこみなおし：文字の列の「-0」「+5」のような値が書き出しで数になり、そのファイルで取りこみなおすと「0」「5」に変わっていました。文字の列は文字のまま書き出すようにしました。Exment で書き出した XLSX に小さい小数（0.00005 など）があっても、取りこみなおせるようにしました（[#3302](https://github.com/exceedone/exment/pull/3302)）
 
 ## v7.3.16 (2026/12/17)
 <span class="red bold">セキュリティを高める修正を含みます。早めの更新をおすすめします。</span>
