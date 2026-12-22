@@ -135,6 +135,7 @@ When the environment is ready, install the Exment application by one of the foll
 | Maximum PHP memory | 512MB or more | `memory_limit` |
 | Maximum number of POST items at one time | 3000 or more | `max_input_vars` |
 | Maximum file upload size | 10MB (5MB or more) | `upload_max_filesize`, `post_max_size` |
+| Number of files in one save | 100 (PHP's default is 20) | `max_file_uploads` |
 | Timeout | 180 seconds | `max_execution_time` |
 
 See [Changing PHP settings](/additional_php_ini) for how to change them.

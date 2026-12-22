@@ -354,6 +354,7 @@ Adds a new display condition of the form.
 | A column you added is not on the entry screen | Did you place it in the "Form items" of this form? |
 | A required column was saved empty | The required check works only on the columns placed on the form. Place the column, or set "[Check the required columns not on this form](#form-preferences)" to YES |
 | A form with many items cannot be saved | PHP's `max_input_vars` may be too small ([additional php.ini settings](/additional_php_ini)) |
+| Some files are not saved when more than 20 files are attached at once | With PHP's default, one save can send at most 20 files. Make `max_file_uploads` larger ([additional php.ini settings](/additional_php_ini)) |
 | The detail lines do not appear | Did you check "Available" for the child table block? (A [relation](/relation) is needed first) |
 | Different users get different forms | Check the conditions of the [form priority settings](#form-priority-settings) |
 | Data linkage does not fill in the value | Is the column chosen in "select column" on the same form? |
