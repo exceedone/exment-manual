@@ -349,6 +349,10 @@ At present, we have confirmed that it happens easily in the following functions.
 - On the custom form setting screen, when the number of column items to register is very large
 - On the custom data input screen, when the number of items is very large
 
+### Some files are not saved when more than 20 files are attached at once
+- Cause: the default of the PHP setting "max_file_uploads" (the number of files that can be sent at one time) is 20. When one save sends more than 20 files, PHP does not take the files from the 21st on, and they are not saved.
+- What to do: [change the PHP settings](/additional_php_ini) and make `max_file_uploads` larger (for example 100), or save the files in groups of 20 or fewer.
+
 ### Image output fails in document output using Excel as a template
 When you output a document with the Exment plugin function (document output or export) using an Excel template that contains an image, the image may be missing from the created file.  
 This can happen depending on the version of the library "PhpSpreadSheet" in use. Please do the following.  
