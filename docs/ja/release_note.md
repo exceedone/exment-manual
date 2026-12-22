@@ -1113,6 +1113,20 @@
     - データ一覧の「再読込」を「自動更新」(オフ・30秒・1分・5分)に変更　詳細は[こちら](/ja/data_grid_tools?id=自動更新)
     - 管理画面ライブラリのアセット(CSS・JavaScriptなど)の配置先を、「public/vendor/laravel-admin」から「public/vendor/open-admin」に変更　詳細は[こちら](/ja/update/v7_0_0)
 
+## v6.2.23 (2026/12/XX)
+- <span class="red bold">v6.2.21・v6.2.22 で、読み取り専用の列があるフォームを使っていたサイトは、更新のあとにデータを確かめてください（下の「更新のときの注意」）。</span>6.2 系はセキュリティの直しだけを出していますが、データがなくなることがあるための例外の版です。
+- `composer update` と `php artisan exment:update` を実行してください。zip で入れたサイトは **`exment_v6_2_23.zip`** で差しかえます（`exment.zip` は使いません。いつも最新の版で、2026/12/24 から 8.0 です）。データベースの更新はありません。
+- 更新できるまで：読み取り専用の計算の列は、フォームの設定で通常（読み取り専用でない）にしてください（「表示のみ」は計算の結果を保存しません）。ファイル・画像の列は【確認中】。
+1. 更新のときの注意
+    - <span class="red bold">消えたファイル</span>：保存できなかったとき、同じ保存でファイル・画像を入れかえていると、前のファイルがディスクから消えていることがあります（データはそのファイルを指したまま）。その前に取ったバックアップからしかもどせません。【開発から：見つけ方】（[#XXXX](https://github.com/exceedone/exment/pull/XXXX)）
+    - <span class="red bold">ちがう計算の値</span>：読み取り専用の計算の列が、編集では前の値のまま、新しいデータでは空のままでした。【開発から：見つけ方と計算し直す方法】（[#XXXX](https://github.com/exceedone/exment/pull/XXXX)）
+    - <span class="red bold">空の読み取り専用の列</span>：コピーしたデータと、URL で値を渡した公開フォームから来たデータ。【開発から：見つけ方】（[#XXXX](https://github.com/exceedone/exment/pull/XXXX)）
+1. 不具合の修正
+    - 読み取り専用のファイル・画像の列があるフォーム：ファイルがあるデータを保存できませんでした（「複数のファイル」の列では、ファイルがなくても。新しいデータ・公開フォームも）。その失敗した保存で、同じフォームの編集できるファイル・画像の列（1 つのファイル）を入れかえていると、前のファイルがディスクから消えていました。読み取り専用のファイルそのものと、ほかの値は変わっていませんでした（[#XXXX](https://github.com/exceedone/exment/pull/XXXX)）
+    - 読み取り専用の計算の列：編集では前の値のまま、新しいデータでは空のままでした（エラーは出ませんでした）（[#XXXX](https://github.com/exceedone/exment/pull/XXXX)）
+    - データのコピーと、公開フォームに URL で渡した値：読み取り専用の列が空で保存されていました（[#XXXX](https://github.com/exceedone/exment/pull/XXXX)）
+    - リストア：サイトの実行ファイルの場所（`EXMENT_MYSQL_BIN_DIR`・`EXMENT_COMPOSER_PATH`）を、バックアップの `.env` の値で上書きしないようにしました（[#2999](https://github.com/exceedone/exment/pull/2999)）
+
 ## v6.2.22 (2026/12/13)
 - <span class="red bold">セキュリティの直しだけの版です。</span>6.2 系は 2027-03-31 まで、セキュリティの直しだけを出します。7.3 か 8.0 への移行をおすすめします。
 - 下の「更新のときの注意」の手順のあと、`composer update` と `php artisan exment:update` を実行してください（zip で入れたサイトは差しかえ）。データベースの更新はありません。

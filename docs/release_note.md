@@ -1113,6 +1113,20 @@ This version replaces 7.2.15, which was withdrawn. If you installed 7.2.15, just
     - Changed "Reload" on the data list to "Auto refresh" (off / 30 seconds / 1 minute / 5 minutes). Details [here](/data_grid_tools?id=auto-refresh)
     - Changed the location of the admin library assets (CSS, JavaScript, etc.) from "public/vendor/laravel-admin" to "public/vendor/open-admin". Details [here](/update/v7_0_0)
 
+## v6.2.23 (2026/12/XX)
+- <span class="red bold">If your site ran v6.2.21 or v6.2.22 with forms that have read-only columns, please check your data after the update ("Notes for the update" below).</span> The 6.2 line gets security fixes only; this release is an exception, because data could be lost.
+- Run `composer update` and `php artisan exment:update`. Sites installed from the zip replace the files with **`exment_v6_2_23.zip`** (not `exment.zip`, which is always the latest version: 8.0 from 2026/12/24). The database is not updated.
+- Until you can update: make read-only calculated columns normal (not read-only) in the form ("display only" does not store the result of the calculation). File and image columns: 【being checked】.
+1. Notes for the update
+    - <span class="red bold">Files that are gone</span>: when a record could not be saved and a file or image was replaced in the same save, the file before may have been deleted from the disk (the record still points to it). It can only be brought back from a backup taken before. 【from the developers: how to find them】 ([#XXXX](https://github.com/exceedone/exment/pull/XXXX))
+    - <span class="red bold">Calculated values that are wrong</span>: read-only calculated columns kept their old value on an edit and stayed empty on a new record. 【from the developers: how to find them and calculate them again】 ([#XXXX](https://github.com/exceedone/exment/pull/XXXX))
+    - <span class="red bold">Empty read-only columns</span>: records that were copied, and records from a public form with values in its URL. 【from the developers: how to find them】 ([#XXXX](https://github.com/exceedone/exment/pull/XXXX))
+1. Fixes
+    - Forms with a read-only file or image column: a record that has a file could not be saved (with a column of several files, also without a file; also new records and public forms). In that failed save, a file of an editable single-file or image column of the same form that was replaced was deleted from the disk. Read-only files themselves and the other values were not affected ([#XXXX](https://github.com/exceedone/exment/pull/XXXX))
+    - Read-only calculated columns: they kept their old value on an edit and stayed empty on a new record, without an error ([#XXXX](https://github.com/exceedone/exment/pull/XXXX))
+    - Copied records and values given in the URL of a public form: read-only columns were stored empty ([#XXXX](https://github.com/exceedone/exment/pull/XXXX))
+    - Restore: the paths of the executables of the site (`EXMENT_MYSQL_BIN_DIR`, `EXMENT_COMPOSER_PATH`) are no longer overwritten by the values in the backup's `.env` ([#2999](https://github.com/exceedone/exment/pull/2999))
+
 ## v6.2.22 (2026/12/13)
 - <span class="red bold">Security fixes only.</span> The 6.2 line gets security fixes only, until 2027-03-31. We recommend moving to 7.3 or 8.0.
 - Follow "Notes for the update" below, then run `composer update` and `php artisan exment:update` (or replace a zip site). The database is not updated.
