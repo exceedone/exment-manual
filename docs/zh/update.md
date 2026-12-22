@@ -134,7 +134,7 @@ php artisan exment:update
     php artisan down --render="errors::503"
     ```
 
-3. 删除新文件夹中的 `storage`，然后复制当前的 `storage`、`.env`、`app/Exment`、`app/Admin`，以及自己添加或修改的 `public` 和 `config` 文件（所有者和权限也保持相同）。 删除 `bootstrap/cache/*.php`（保留文件夹）。
+3. 删除新文件夹中的 `storage`，然后复制当前的 `storage`、`.env`、`app/Exment`、`app/Admin`，以及自己添加或修改的 `public` 和 `config` 文件（所有者和权限也保持相同）。 删除新文件夹中的 `bootstrap/cache/*.php`（保留文件夹）。
 4. 交换文件夹的名称（保留旧文件夹）。
 5. 在新文件夹中执行以下命令；确认 `migrate:status` 中没有 Pending 后再执行 `up`：
 

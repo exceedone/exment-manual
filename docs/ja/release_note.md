@@ -925,23 +925,27 @@ php artisan exment:update
     composer require --no-update "exceedone/exment:~7.1.6"
     composer update exceedone/exment exceedone/exment-admin-core
     php artisan exment:update
+    php artisan migrate:status
     php artisan up
     ```
 
     - `-W` は付けません。ふつうの `composer update` は使いません（`"^7.1"` だと 7.3 に上がり、版が固定されていると動きません）。
     - 本番のサイト（APP_ENV=production）では、`php artisan exment:update` が「Are you sure you want to run this command?」と聞きます。**はじめは No** なので、y を押して「● Yes」になったのを見てから Enter を押してください。そのまま Enter を押すと「Command cancelled.」と出て、データベースは更新されません（そのときは、もう一度実行してください）。
-    - 最後に `php artisan migrate:status` を実行し、Pending がなければ完了です。版は `composer show exceedone/exment` で確かめられます。
+    - `php artisan migrate:status` で Pending がないことを確かめてから、`php artisan up` をします。版は `composer show exceedone/exment` で確かめられます。
     - Composer 2.9.0・2.9.1 では、先に `composer self-update` をしてください。`composer update` が「security advisories」で止まるときは、[アップデート](/ja/update)の「B. コマンドで行う」をご覧ください。
     - Laravel などほかの部品の直しは、そのあとの `composer update` で入ります（7.3 には上がりません）。
     - アップデートバッチ（ExmentUpdate〜）は、7.1 では、直した版が出るまで使わないでください（今の v1.4.0 は、7.1 でデータベースなどの更新が最後まで進みません）。すでにバッチで更新したサイトは、`php artisan exment:update` をもう 1 回実行してください。
     - データベースの更新は、v7.1.2 以降からはありません（それより前からは、あります）。
-- 7.1.4 以前で、composer.json に `aacotroneo/laravel-saml2` が残っているサイトは、次の 4 行で更新します（`-W` は付けません）。
+- 7.1.4 以前で、composer.json に `aacotroneo/laravel-saml2` が残っているサイトは、次の行で更新します（`-W` は付けません）。
 
     ```
+    php artisan down --render="errors::503"
     composer remove --no-update aacotroneo/laravel-saml2
     composer require --no-update "exceedone/exment:~7.1.6" "onelogin/php-saml:^4.6" "robrichards/xmlseclibs:^4.0.2"
     composer update exceedone/exment exceedone/exment-admin-core onelogin/php-saml robrichards/xmlseclibs
     php artisan exment:update
+    php artisan migrate:status
+    php artisan up
     ```
 
 - composer のコマンドを使えないサーバーでは、**`exment_v7_1_6.zip`** で差しかえます。<span class="red bold">今のフォルダーの上に展開しないでください（.env が置きかわります）。</span>別の場所で展開し、メンテナンスの表示にしてから、今の `storage`・`.env`・`app/Exment`・`app/Admin`・自分で足した・変えた `public` と `config` のファイルをコピーして入れかえ、`php artisan exment:update` を実行します。手順は[アップデート](/ja/update)の「D. zip で差しかえる」をご覧ください。composer で部品を足したサイトは composer の手順で。`exment.zip` は使いません（いつも最新の版なので、7.1 のサイトの更新にはなりません）。
@@ -1090,23 +1094,27 @@ php artisan exment:update
     composer require --no-update "exceedone/exment:~7.0.9"
     composer update exceedone/exment exceedone/exment-admin-core
     php artisan exment:update
+    php artisan migrate:status
     php artisan up
     ```
 
     - `-W` は付けません。ふつうの `composer update` は使いません（`"^7.0"` だと 7.3 に上がり、版が固定されていると動きません）。
     - 本番のサイト（APP_ENV=production）では、`php artisan exment:update` が「Are you sure you want to run this command?」と聞きます。**はじめは No** なので、y を押して「● Yes」になったのを見てから Enter を押してください。そのまま Enter を押すと「Command cancelled.」と出て、データベースは更新されません（そのときは、もう一度実行してください）。
-    - 最後に `php artisan migrate:status` を実行し、Pending がなければ完了です。版は `composer show exceedone/exment` で確かめられます。
+    - `php artisan migrate:status` で Pending がないことを確かめてから、`php artisan up` をします。版は `composer show exceedone/exment` で確かめられます。
     - Composer 2.9.0・2.9.1 では、先に `composer self-update` をしてください。`composer update` が「security advisories」で止まるときは、[アップデート](/ja/update)の「B. コマンドで行う」をご覧ください。
     - Laravel などほかの部品の直しは、そのあとの `composer update` で入ります（7.3 には上がりません）。
     - アップデートバッチ（ExmentUpdate〜）は、7.0 では、直した版が出るまで使わないでください（今の v1.4.0 は、7.0 でデータベースなどの更新が最後まで進みません）。すでにバッチで更新したサイトは、`php artisan exment:update` をもう 1 回実行してください。
     - データベースの更新は、v7.0.4 以降からはありません（それより前からは、あります）。
-- 7.0.7 以前で、composer.json に `aacotroneo/laravel-saml2` が残っているサイトは、次の 4 行で更新します（`-W` は付けません）。
+- 7.0.7 以前で、composer.json に `aacotroneo/laravel-saml2` が残っているサイトは、次の行で更新します（`-W` は付けません）。
 
     ```
+    php artisan down --render="errors::503"
     composer remove --no-update aacotroneo/laravel-saml2
     composer require --no-update "exceedone/exment:~7.0.9" "onelogin/php-saml:^4.6" "robrichards/xmlseclibs:^4.0.2"
     composer update exceedone/exment exceedone/exment-admin-core onelogin/php-saml robrichards/xmlseclibs
     php artisan exment:update
+    php artisan migrate:status
+    php artisan up
     ```
 
 - composer のコマンドを使えないサーバーでは、**`exment_v7_0_9.zip`** で差しかえます。<span class="red bold">今のフォルダーの上に展開しないでください（.env が置きかわります）。</span>別の場所で展開し、メンテナンスの表示にしてから、今の `storage`・`.env`・`app/Exment`・`app/Admin`・自分で足した・変えた `public` と `config` のファイルをコピーして入れかえ、`php artisan exment:update` を実行します。手順は[アップデート](/ja/update)の「D. zip で差しかえる」をご覧ください。composer で部品を足したサイトは composer の手順で。`exment.zip` は使いません（いつも最新の版なので、7.0 のサイトの更新にはなりません）。

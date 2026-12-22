@@ -925,23 +925,27 @@ This version replaces 7.2.15, which was withdrawn. If you installed 7.2.15, just
     composer require --no-update "exceedone/exment:~7.1.6"
     composer update exceedone/exment exceedone/exment-admin-core
     php artisan exment:update
+    php artisan migrate:status
     php artisan up
     ```
 
     - Without `-W`. Not a plain `composer update` (`"^7.1"` would go to 7.3, and a fixed version would not move).
     - On a production site (APP_ENV=production) `php artisan exment:update` asks "Are you sure you want to run this command?". **No is preselected**: press y, see that it shows "● Yes", then Enter. With Enter alone it says "Command cancelled." and the database isn't updated (run it again then).
-    - Finally run `php artisan migrate:status`: when nothing is Pending, the update is complete. `composer show exceedone/exment` shows the version.
+    - Run `php artisan up` after `php artisan migrate:status` shows nothing Pending. `composer show exceedone/exment` shows the version.
     - With Composer 2.9.0 or 2.9.1, run `composer self-update` first. If `composer update` stops with "security advisories", see "B. By commands" in [Update](/update).
     - The fixes of Laravel and the other packages come with a `composer update` afterwards (it does not go to 7.3).
     - The update batch (ExmentUpdate…): do not use it on 7.1 until a corrected one is out (with the present one, v1.4.0, the update of the database and the rest does not run to the end on 7.1); a site already updated with it runs `php artisan exment:update` once more.
     - There is no database migration from v7.1.2 or later (there are from older versions).
-- Sites on 7.1.4 or older that still have `aacotroneo/laravel-saml2` in composer.json update with these four lines (without `-W`):
+- Sites on 7.1.4 or older that still have `aacotroneo/laravel-saml2` in composer.json update with these lines (without `-W`):
 
     ```
+    php artisan down --render="errors::503"
     composer remove --no-update aacotroneo/laravel-saml2
     composer require --no-update "exceedone/exment:~7.1.6" "onelogin/php-saml:^4.6" "robrichards/xmlseclibs:^4.0.2"
     composer update exceedone/exment exceedone/exment-admin-core onelogin/php-saml robrichards/xmlseclibs
     php artisan exment:update
+    php artisan migrate:status
+    php artisan up
     ```
 
 - On servers where commands of composer cannot be used, replace the files with **`exment_v7_1_6.zip`**. <span class="red bold">Do not unpack it over the present folder (its .env would replace yours).</span> Unpack it somewhere else, put the site into maintenance, copy the present `storage`, `.env`, `app/Exment`, `app/Admin` and the files of `public` and `config` you added or changed into it, swap the folders and run `php artisan exment:update`. See "D. Replacing the files with the zip" in [Update](/update). Sites with packages added with composer: use the composer steps. Not `exment.zip`, which is always the latest version and does not update a 7.1 site.
@@ -1090,23 +1094,27 @@ This version replaces 7.2.15, which was withdrawn. If you installed 7.2.15, just
     composer require --no-update "exceedone/exment:~7.0.9"
     composer update exceedone/exment exceedone/exment-admin-core
     php artisan exment:update
+    php artisan migrate:status
     php artisan up
     ```
 
     - Without `-W`. Not a plain `composer update` (`"^7.0"` would go to 7.3, and a fixed version would not move).
     - On a production site (APP_ENV=production) `php artisan exment:update` asks "Are you sure you want to run this command?". **No is preselected**: press y, see that it shows "● Yes", then Enter. With Enter alone it says "Command cancelled." and the database isn't updated (run it again then).
-    - Finally run `php artisan migrate:status`: when nothing is Pending, the update is complete. `composer show exceedone/exment` shows the version.
+    - Run `php artisan up` after `php artisan migrate:status` shows nothing Pending. `composer show exceedone/exment` shows the version.
     - With Composer 2.9.0 or 2.9.1, run `composer self-update` first. If `composer update` stops with "security advisories", see "B. By commands" in [Update](/update).
     - The fixes of Laravel and the other packages come with a `composer update` afterwards (it does not go to 7.3).
     - The update batch (ExmentUpdate…): do not use it on 7.0 until a corrected one is out (with the present one, v1.4.0, the update of the database and the rest does not run to the end on 7.0); a site already updated with it runs `php artisan exment:update` once more.
     - There is no database migration from v7.0.4 or later (there are from older versions).
-- Sites on 7.0.7 or older that still have `aacotroneo/laravel-saml2` in composer.json update with these four lines (without `-W`):
+- Sites on 7.0.7 or older that still have `aacotroneo/laravel-saml2` in composer.json update with these lines (without `-W`):
 
     ```
+    php artisan down --render="errors::503"
     composer remove --no-update aacotroneo/laravel-saml2
     composer require --no-update "exceedone/exment:~7.0.9" "onelogin/php-saml:^4.6" "robrichards/xmlseclibs:^4.0.2"
     composer update exceedone/exment exceedone/exment-admin-core onelogin/php-saml robrichards/xmlseclibs
     php artisan exment:update
+    php artisan migrate:status
+    php artisan up
     ```
 
 - On servers where commands of composer cannot be used, replace the files with **`exment_v7_0_9.zip`**. <span class="red bold">Do not unpack it over the present folder (its .env would replace yours).</span> Unpack it somewhere else, put the site into maintenance, copy the present `storage`, `.env`, `app/Exment`, `app/Admin` and the files of `public` and `config` you added or changed into it, swap the folders and run `php artisan exment:update`. See "D. Replacing the files with the zip" in [Update](/update). Sites with packages added with composer: use the composer steps. Not `exment.zip`, which is always the latest version and does not update a 7.0 site.

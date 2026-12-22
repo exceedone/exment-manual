@@ -134,7 +134,7 @@ zip으로 설치한 사이트는 먼저 백업한 뒤 다음과 같이 합니다
     php artisan down --render="errors::503"
     ```
 
-3. 새 폴더의 `storage`를 지우고, 지금의 `storage`·`.env`·`app/Exment`·`app/Admin`과 직접 추가·변경한 `public`·`config` 파일을 복사합니다(소유자와 권한도 같게). `bootstrap/cache/*.php`를 지웁니다(폴더는 남깁니다).
+3. 새 폴더의 `storage`를 지우고, 지금의 `storage`·`.env`·`app/Exment`·`app/Admin`과 직접 추가·변경한 `public`·`config` 파일을 복사합니다(소유자와 권한도 같게). 새 폴더의 `bootstrap/cache/*.php`를 지웁니다(폴더는 남깁니다).
 4. 폴더 이름을 바꿉니다(오래된 폴더는 남깁니다).
 5. 새 폴더에서 다음을 실행합니다. `migrate:status`에 Pending이 없는 것을 확인한 뒤 `up` 합니다.
 

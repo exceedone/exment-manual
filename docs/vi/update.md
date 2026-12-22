@@ -134,7 +134,7 @@ Trang cài từ zip: trước tiên hãy sao lưu, rồi làm như sau (zip củ
     php artisan down --render="errors::503"
     ```
 
-3. Xóa `storage` trong thư mục mới, rồi sao chép `storage`, `.env`, `app/Exment`, `app/Admin` hiện tại và các tệp của `public`, `config` mà bạn đã thêm hoặc sửa vào đó (cùng chủ sở hữu và quyền). Xóa `bootstrap/cache/*.php` (giữ lại thư mục).
+3. Xóa `storage` trong thư mục mới, rồi sao chép `storage`, `.env`, `app/Exment`, `app/Admin` hiện tại và các tệp của `public`, `config` mà bạn đã thêm hoặc sửa vào đó (cùng chủ sở hữu và quyền). Xóa `bootstrap/cache/*.php` của thư mục mới (giữ lại thư mục).
 4. Đổi tên các thư mục (giữ lại thư mục cũ).
 5. Trong thư mục mới, chạy các lệnh sau; chỉ chạy `up` sau khi `migrate:status` không còn Pending:
 
