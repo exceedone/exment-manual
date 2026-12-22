@@ -50,18 +50,18 @@ This site is in production (APP_ENV=production). To update its database without 
 `--force` means "go ahead without asking".  
 The files from before December 14, 2026 do not add `--force`, so when they run automatically, they stop here. The new files published on December 14, 2026 (line 2 says `v1.4.0`) add `--force`.
 
-On Exment 6.2, 7.0 and 7.1, `exment:update` has no `--force` option (these versions go ahead without asking). The files whose line 2 says `v1.4.0` add `--force` on these versions too, so they print `The "--force" option does not exist.` and stop just before the database update. On these versions, use a file whose line 2 says `v1.4.1` or later (it adds `--force` only on the versions that have it). The file for Windows (ExmentUpdateWindows.bat) is still `v1.4.0`: it is being checked. On Windows, update sites on 6.2, 7.0 and 7.1 by the commands. Also, on a production site (`APP_ENV=production`), `exment:update` of these versions ends as a success even when its inner `migrate` is refused (when it runs automatically). `v1.4.1` then runs `php artisan migrate --force`, and at the end checks that no database update is left.
+On Exment 6.2, 7.0 and 7.1, `exment:update` has no `--force` option. The files whose line 2 says `v1.4.0` add `--force` on these versions too, so they print `The "--force" option does not exist.` and stop just before the database update. On these versions, use a file whose line 2 says `v1.4.1` or later (it adds `--force` only on the versions that have it). The file for Windows (ExmentUpdateWindows.bat) is still `v1.4.0`: it is being checked. On Windows, update sites on 6.2, 7.0 and 7.1 by the commands. Also, on a production site (`APP_ENV=production`), `exment:update` of these versions ends as a success even when its inner `migrate` is refused (when it runs automatically). `v1.4.1` then runs `php artisan migrate --force`, and at the end checks that no database update is left.
 
 - The old files still print `Finish Update!` at the end, so it looks as if the update worked.
 - If you use the auto update (ExmentAutoUpdate.bash and so on), it does not fix itself the next day: the program is already the new version, so it decides "there is no new version" and does nothing.
 
 ## How to tell if it stopped
-It stopped if either of these applies:
+It stopped if one of these applies:
 
 - The record (log) of the automatic update contains `exment:update --force`.
+    - On a Linux server set up as in [Auto update](/update_auto), the record is `storage/logs/ExmentAutoUpdate.log`.
 - The record of the automatic update contains `The "--force" option does not exist.` (Exment 6.2, 7.0 and 7.1).
 - `php artisan migrate:status` shows `Pending` (a database update is left; on sites with Exment 6.2, 7.0 or 7.1, the record of the batch may show `Command cancelled`).
-    - On a Linux server set up as in [Auto update](/update_auto), the record is `storage/logs/ExmentAutoUpdate.log`.
 - Line 2 of the file you run automatically says `v1.3.0` or an older number (`###v1.3.0` on Linux, `rem v1.3.0` on Windows).
 
 > "Current Version" under "System Setting" → "System version information" shows the version of the program. It shows the new version even when the update stopped, so it cannot tell you on its own.
