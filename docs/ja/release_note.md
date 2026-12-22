@@ -1,14 +1,6 @@
 # リリースノート
 ※パッチ・脆弱性リストは[こちら](/ja/patch_weakness)
 
-## v7.5.0（下書き：日付はリリースの日に決めます）
-- **BYO AI：AI エージェント**（[BYO AI：AI エージェント](/ja/byo_ai)）。初期値は「使わない」です。
-    - ワークフローの段（またはプラグイン）で、いつもの AI（Claude など）に下書きの作業を任せます。人がいつもの AI から MCP でつなぎ、作業を取り、計画を出します。Exment が確かめて書き、人がデータの画面で確かめて、直して、進めます。元に戻せます。
-    - AI 作業者の設定、アクションの「作業者への説明」、API キーのスコープ「AI 作業者の作業をする」、AI の作業の一覧（システム管理者・監査）。
-    - 列の「AI に渡さない」、テーブルの「AI に見せない」、伏せ字。ふだんの MCP の答えにも効きます。
-- <span class="red bold">MCP の答えの電話番号・メールアドレスなどが「＊＊＊」になります。</span>伏せ字は初期値で「使う」です（更新したサイトも同じです）。AI に読ませたい形は、「BYO AI：伏せ字」の画面でオフにしてください。
-- 「サーバーで自動」の AI 作業者を使うときは、`composer require anthropic-ai/sdk` でパッケージを入れ、キューの `retry_after` を AI の作業の時間より長くしてください（[BYO AI：AI エージェント](/ja/byo_ai)の「サーバーで自動」）。
-
 ## v7.3.19 (2026/12/21)
 <span class="red bold">アップデートの手順</span>：バックアップを取り、いつもの `composer update`（zip で入れたサイトは新しい zip で差しかえ）のあと、`php artisan exment:update` を実行します。版が上がらないときは、[Exment の更新](/ja/update_vs_upgrade)をご覧ください。
 
@@ -1149,7 +1141,7 @@
 
 ## v6.2.23 (2026/12/22)
 - <span class="red bold">v6.2.21・v6.2.22 で、読み取り専用の列があるフォームを使っていたサイトは、更新のあとにデータを確かめてください（下の「更新のときの注意」）。</span>6.2 系はセキュリティの直しだけを出していますが、データがなくなることがあるための例外の版です。
-- `composer update` と `php artisan exment:update` を実行してください。zip で入れたサイトは **`exment_v6_2_23.zip`** で差しかえます（`exment.zip` は使いません。いつも最新の版（いまは 7.3）なので、6.2 のサイトの更新にはなりません）。データベースの更新はありません。
+- バックアップをとり、下の 3 行で更新します。zip で入れたサイトは **`exment_v6_2_23.zip`** で差しかえます（`exment.zip` は使いません。いつも最新の版（いまは 7.3）なので、6.2 のサイトの更新にはなりません）。データベースの更新はありません。
 - <span class="red bold">composer での更新は、どの 6.2 のサイトでも次の 3 行で行ってください（`-W` は付けません）。</span>ふつうの `composer update` は、セキュリティの情報で止まったり（新しい Composer）、版が固定されたサイト（公式の zip など）では上がらなかったりします：`composer require --no-update "exceedone/exment:~6.2.23"` → `composer update exceedone/exment exceedone/laravel-admin` → `php artisan exment:update`。`aacotroneo/laravel-saml2` が残っているサイトは：`composer remove --no-update aacotroneo/laravel-saml2` → `composer require --no-update "exceedone/exment:~6.2.23" "onelogin/php-saml:^4.6" "robrichards/xmlseclibs:^4.0.2"` → `composer update exceedone/exment exceedone/laravel-admin onelogin/php-saml robrichards/xmlseclibs` → `php artisan exment:update`。Composer 2.9.0・2.9.1 では先に `composer self-update` をしてください。zip で入れかえると、`app/Exment`・`app/Admin` の自分のコードと、composer で足した部品がなくなります。composer のやり方を使うか、それらをコピーし、古いフォルダーは残してください。
 - 更新できるまで：読み取り専用の計算の列は、フォームの設定で通常（読み取り専用でない）にしてください（「表示のみ」は計算の結果を保存しません）。ファイル・画像の列は「表示のみ」にしてください（保存でき、この件でファイルが消えることもありません）。
 - zip を root で展開したときは、表のフォルダー（`storage`・`bootstrap/cache`・`.env`、それに `config`・`app`・`public`・`resources`）をすべて Web サーバーのユーザーのものにしてください（そうしないと HTTP 500 になります）。更新のあとも、ダッシュボードに「新しいバージョン（v7.3.x）があります」と出ますが、失敗ではありません。
