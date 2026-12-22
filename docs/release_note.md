@@ -1,14 +1,6 @@
 # Release notes
 * Click [here](/patch_weakness) for the patch / vulnerability list.
 
-## v7.5.0 (draft: the date is set on the release day)
-- **BYO AI: AI agents** ([BYO AI: AI agents](/byo_ai)). Off by default.
-    - In a step of a workflow (or from a plugin), the AI people already use (Claude and others) writes drafts. People connect their own AI through MCP, take the work and give a plan; Exment checks and writes it; people check it on the page of the data, correct it and move on. It can be undone.
-    - The settings of the AI workers, the "Description for the workers" of the workflow actions, the API key scope "Do the work of AI workers", the list of the AI works (system administrators and Audit).
-    - "Not given to AI" of a column, "Hidden from AI" of a table, and masking. They work for the plain MCP answers too.
-- <span class="red bold">Phone numbers, mail addresses and the like in the MCP answers become "＊＊＊".</span> Masking is on by default, also on a site that was updated. Turn off the patterns the AI should read on the page "BYO AI: masking".
-- To use an AI worker "On the server", install the package with `composer require anthropic-ai/sdk` and make `retry_after` of the queue longer than an AI work ("On the server" in [BYO AI: AI agents](/byo_ai)).
-
 ## v7.3.19 (2026/12/21)
 <span class="red bold">How to update</span>: take a backup, run your usual `composer update` (sites installed from the zip: replace the files with the new zip), then run `php artisan exment:update`. If the version does not go up, see [Updating Exment](/update_vs_upgrade).
 
@@ -1132,8 +1124,9 @@ This version replaces 7.2.15, which was withdrawn. If you installed 7.2.15, just
 
 ## v6.2.23 (2026/12/22)
 - <span class="red bold">If your site ran v6.2.21 or v6.2.22 with forms that have read-only columns, please check your data after the update ("Notes for the update" below).</span> The 6.2 line gets security fixes only; this release is an exception, because data could be lost.
-- Run `composer update` and `php artisan exment:update`. Sites installed from the zip replace the files with **`exment_v6_2_23.zip`** (not `exment.zip`, which is always the latest version, 7.3 at present, and does not update a 6.2 site). The database is not updated.
+- Take a backup, then update by the three lines below. Sites installed from the zip replace the files with **`exment_v6_2_23.zip`** (not `exment.zip`, which is always the latest version, 7.3 at present, and does not update a 6.2 site). The database is not updated.
 - <span class="red bold">Update with composer by these three lines on every 6.2 site (without `-W`).</span> A plain `composer update` may stop because of security advisories (newer versions of Composer), or not move a site whose version is fixed (the official zip): `composer require --no-update "exceedone/exment:~6.2.23"` → `composer update exceedone/exment exceedone/laravel-admin` → `php artisan exment:update`. Sites that still have `aacotroneo/laravel-saml2`: `composer remove --no-update aacotroneo/laravel-saml2` → `composer require --no-update "exceedone/exment:~6.2.23" "onelogin/php-saml:^4.6" "robrichards/xmlseclibs:^4.0.2"` → `composer update exceedone/exment exceedone/laravel-admin onelogin/php-saml robrichards/xmlseclibs` → `php artisan exment:update`. With Composer 2.9.0 or 2.9.1, run `composer self-update` first. Replacing the files by the zip loses your own code in `app/Exment` and `app/Admin` and the packages added with composer: use the composer way, or copy them, and keep the old folder.
+- <span class="red bold">On a production site (APP_ENV=production), answer yes when `php artisan exment:update` asks for a confirmation.</span> Afterwards check that `php artisan migrate:status` shows no Pending. Do not use the update batch (ExmentUpdate...) on 6.2, 7.0 and 7.1 until a corrected one is out (it does not finish the update of the database). If you have used it, run `php artisan exment:update` once more.
 - Until you can update: make read-only calculated columns normal (not read-only) in the form ("display only" does not store the result of the calculation). Set file and image columns to "display only" (the form is then saved, and files are not lost in this way).
 1. Notes for the update
     - <span class="red bold">Files that are gone</span>: when a record could not be saved and a file or image was replaced in the same save, the file before may have been deleted from the disk (the record still points to it). Put the file from a backup taken before back at the same path, and the link opens again ([#3364](https://github.com/exceedone/exment/pull/3364))
