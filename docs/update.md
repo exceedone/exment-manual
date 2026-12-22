@@ -141,7 +141,7 @@ Sites installed from the zip: take a backup first, then do as follows. Use the z
     php artisan down --render="errors::503"
     ```
 
-3. Delete `storage` in the new folder, and copy the present `storage`, `.env`, `app/Exment`, `app/Admin` and the files of `public` and `config` you added or changed into it (with the same owner and permissions).
+3. Delete `storage` in the new folder, and copy the present `storage`, `.env`, `app/Exment`, `app/Admin` and the files of `public` and `config` you added or changed into it (with the same owner and permissions). Empty `bootstrap/cache/*.php` (keep the folder).
 4. Swap the names of the folders (keep the old folder).
 5. In the new folder run the following. Run `up` after `migrate:status` shows nothing Pending.
 

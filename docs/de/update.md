@@ -134,7 +134,7 @@ Mit dem Zip installierte Sites: erst eine Sicherung anlegen, dann so vorgehen (d
     php artisan down --render="errors::503"
     ```
 
-3. Im neuen Ordner `storage` löschen und die jetzigen `storage`, `.env`, `app/Exment`, `app/Admin` sowie selbst hinzugefügte oder geänderte Dateien in `public` und `config` hineinkopieren (gleicher Besitzer, gleiche Rechte).
+3. Im neuen Ordner `storage` löschen und die jetzigen `storage`, `.env`, `app/Exment`, `app/Admin` sowie selbst hinzugefügte oder geänderte Dateien in `public` und `config` hineinkopieren (gleicher Besitzer, gleiche Rechte). `bootstrap/cache/*.php` leeren (den Ordner behalten).
 4. Die Ordnernamen tauschen (den alten Ordner behalten).
 5. Im neuen Ordner ausführen; `up` erst, wenn `migrate:status` nichts als Pending zeigt:
 

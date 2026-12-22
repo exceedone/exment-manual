@@ -141,7 +141,7 @@ zip で入れたサイトは、バックアップを取ってから次のとお�
     php artisan down --render="errors::503"
     ```
 
-3. 新しいフォルダーの `storage` を消し、今の `storage`・`.env`・`app/Exment`・`app/Admin` と、自分で足した・変えた `public` と `config` のファイルをコピーします（持ち主と権限も同じにします）。
+3. 新しいフォルダーの `storage` を消し、今の `storage`・`.env`・`app/Exment`・`app/Admin` と、自分で足した・変えた `public` と `config` のファイルをコピーします（持ち主と権限も同じにします）。 `bootstrap/cache/*.php` を消します（フォルダーは残します）。
 4. フォルダーの名前を入れかえます（古いフォルダーは残します）。
 5. 新しいフォルダーで、次を実行します。`migrate:status` で Pending がないことを確かめてから、`up` します。
 

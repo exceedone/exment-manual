@@ -134,7 +134,7 @@ Sitios instalados con el zip: primero haga una copia de seguridad y luego siga e
     php artisan down --render="errors::503"
     ```
 
-3. Borre `storage` en la carpeta nueva y copie en ella los actuales `storage`, `.env`, `app/Exment`, `app/Admin` y los archivos de `public` y `config` que haya añadido o cambiado (con el mismo propietario y permisos).
+3. Borre `storage` en la carpeta nueva y copie en ella los actuales `storage`, `.env`, `app/Exment`, `app/Admin` y los archivos de `public` y `config` que haya añadido o cambiado (con el mismo propietario y permisos). Vacíe `bootstrap/cache/*.php` (conserve la carpeta).
 4. Intercambie los nombres de las carpetas (conserve la carpeta antigua).
 5. En la carpeta nueva ejecute lo siguiente; `up` solo cuando `migrate:status` no muestre nada Pending:
 

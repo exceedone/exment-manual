@@ -870,7 +870,7 @@ This version replaces 7.2.15, which was withdrawn. If you installed 7.2.15, just
 1. Bug fixes
     - On Windows, backup and restore with 7-Zip could fail when a path had `%` or `!`, after the change in v7.1.2. The command is back as it was, and it checks that the password is only letters and digits ([#1855](https://github.com/exceedone/exment/pull/1855))
 
-## v7.1.6 (2026/12/XX)
+## v7.1.6 (2026/12/22)
 - <span class="red bold">If your site ran v7.1.4 or v7.1.5 with forms that have read-only columns, please check your data after the update ("Notes for the update" below).</span> The 7.1 line gets security fixes only; this release is an exception, because data could be lost.
 - Take a backup first, then run in the folder of Exment (every 7.1.x, also sites installed from the official zip):
 
