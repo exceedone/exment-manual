@@ -202,6 +202,22 @@
     - The server operator can add to the settings of the page with `EXMENT_AI_MASKING_TERMS`, `EXMENT_AI_MASKING_LABELS` and `EXMENT_AI_MASKING_PATTERNS` in `.env`. The words, labels and forms of the page are not kept in the operation log
 - <span class="red bold">The seven new forms of masking are on from the start.</span> They are on also on a site that saved its masking settings before (a site that ran an 8.0 release candidate, for example). A form turned off before stays off. When the AI should read long random strings, IP addresses or the like, uncheck that form on the page "BYO AI: masking" ([#3337](https://github.com/exceedone/exment/pull/3337)).
 
+## v7.3.20 (2026/12/24)
+<span class="red bold">On v7.3.17 to v7.3.19, some very small values of decimal and currency columns may have become 0. After the update, please check them with the command in "Notes for the update" below.</span>
+
+<span class="red bold">How to update</span>: take a backup, run your usual `composer update` (sites installed from the zip: replace the files with the zip of 7.3.20, `exment_v7_3_20.zip`, from the 7.3 row of the [download page](https://exment.net/download/); `exment.zip` is 8.0.0 from 2026/12/24 on and is not for this update), then run `php artisan exment:update`. If the version does not go up, see [Updating Exment](/update_vs_upgrade).
+
+- No database migration.
+1. Notes for the update
+    - <span class="red bold">Values that became 0 on a save on v7.3.17 to v7.3.19</span>: small values that earlier versions stored in the exponent form (for example "5.0E-5") were cut to the places of the column, to 0, when the record was saved on v7.3.17 to v7.3.19 (also when only another column was changed). After the update, check the list with `php artisan exment:fix-decimal-notation --all --restore-from-revisions --dry-run`, look for rows that were set to 0 on purpose, then run it without `--dry-run`. Only values whose data history is kept can be given back. On a site without data history, values that became 0 cannot be given back with this command. Please restore them from a backup. Values that a save on v7.3.19 or earlier cut to the places of the column without becoming 0 (for example 0.123456789 → 0.12) are not given back by this command; restore them from a backup ([#3348](https://github.com/exceedone/exment/pull/3348))
+    - <span class="red bold">Correction to the release note of v7.3.17</span>: it said that such values would be saved in plain digits on the next save. That was not right: values smaller than the places of the column became 0 ([#3348](https://github.com/exceedone/exment/pull/3348))
+    - <span class="red bold">Sites whose encryption key (APP_KEY) was already replaced</span>: the update does not repair them. Put the old key back from a backup of `.env`. Then the values saved with the new key after the replacement can in turn not be read: first keep a copy of the present `.env`, and enter those values again. We advise keeping a backup of `.env` (see the settings file under "Fixes") ([#3346](https://github.com/exceedone/exment/pull/3346))
+1. Fixes
+    - Decimal and currency columns: a value stored with more decimal places than the column has was cut on the next save of the record (edit form, API, import; also when only another column was changed). A value that the save does not change is now kept as it is stored, with all its digits, in plain digits ("5.0E-5" → "0.00005"). A changed value and a new record are cut to the places of the column as before. The screens still show the places of the column ([#3348](https://github.com/exceedone/exment/pull/3348))
+    - Settings file (`.env`): when several processes or requests wrote or read `.env` at the same time, the file could be damaged (lines lost, or the file emptied). On a site without `php artisan config:cache` (it was reported on Windows), the encryption key (`APP_KEY`) could also be replaced by a new one, and values encrypted before could then not be read. This needs writes at the same time. `.env` is now read and written under one lock, and an installed site never gets a new key by itself ([#3346](https://github.com/exceedone/exment/pull/3346))
+1. New command
+    - `php artisan exment:fix-decimal-notation {table?} [--all] [--dry-run] [--show=20] [--restore-from-revisions]`: rewrites decimal and currency values stored in the exponent form as plain digits (never computed or cut). `table` is the name or id of a table; `--all` runs it on all tables. With `--restore-from-revisions`, it also gives back values that a save on v7.3.17 to v7.3.19 cut to 0, from the data history. If the earlier value was small enough to become 0 at the places of the column, a 0 that a user set on purpose cannot be told apart and is given back too: run it with `--dry-run` first, check the list for rows that were set to 0 on purpose, and then run it. `--dry-run` only counts and lists. Records are saved quietly (no new history, `updated_at` kept), records in the trash are included, and running it again changes nothing ([#3348](https://github.com/exceedone/exment/pull/3348))
+
 ## v7.3.19 (2026/12/21)
 <span class="red bold">How to update</span>: take a backup, run your usual `composer update` (sites installed from the zip: replace the files with the new zip), then run `php artisan exment:update`. If the version does not go up, see [Updating Exment](/update_vs_upgrade).
 
@@ -223,6 +239,8 @@
     - `/oauth/token`: the IP and country filters of the API, the maintenance mode and the rate limit now also apply to this URL, the same as on `<admin>/oauth/token` ([#3310](https://github.com/exceedone/exment/pull/3310))
 
 ## v7.3.17 (2026/12/19)
+<span class="red bold">Correction (v7.3.20)</span>: this version said that values already stored as "5.0E-5" are saved in the plain form the next time the record is saved. That was not right: values smaller than the places of the column became 0 on that save. This is fixed in v7.3.20. To give back the values that became 0, see v7.3.20.
+
 <span class="red bold">How to update</span>: take a backup, run your usual `composer update` (sites installed from the zip: replace the files with the new zip), then run `php artisan exment:update`. If the version does not go up, see [Updating Exment](/update_vs_upgrade).
 
 - No database migration.
