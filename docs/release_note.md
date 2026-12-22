@@ -4,7 +4,29 @@
 ## v7.3.20 (2026/12/24)
 <span class="red bold">On v7.3.17 to v7.3.19, some very small values of decimal and currency columns may have become 0. After the update, please check them with the command in "Notes for the update" below.</span>
 
-<span class="red bold">How to update</span>: take a backup, then run 1. `composer update` and 2. `php artisan exment:update` (sites on 7.3.12 or later). If 1 stops with "tecnickcom/tcpdf" and "affected by security advisories", go on to 2 (2 corrects the setting and updates); if it stops for another reason, do not go on to 2: read the message. Even when 1 succeeds, always go on to 2 (sites installed from the zip are not brought up by 1). 2 shows a maintenance page for a few minutes and also corrects a version fixed in composer.json and the like; if it stops, it puts everything back and says so. Check the version after 2. During the update the site shows a maintenance page (503) for about 20 seconds, and may answer an error for a moment: update at a time when nobody uses it. Sites on 7.3.11 or older follow the quick table of [Updating Exment](/update_vs_upgrade). On servers where commands of composer cannot be used, unpack `exment_v7_3_20.zip` (the 7.3 row of the [download page](https://exment.net/download/)) somewhere else, copy the present `storage`, `.env`, `app/Exment`, `app/Admin` and your own files into it, swap the folders and run `php artisan exment:update` (sites with packages added with composer: use the composer way). At the end, check that the version is 7.3.20. If the version does not go up, see [Updating Exment](/update_vs_upgrade).
+<span class="red bold">How to update</span> (sites on 7.3.12 or later): take a backup, then run step 1 and step 2 below, one at a time, in the folder of Exment.
+
+**Step 1**
+
+```
+composer update
+```
+
+- If it stops with "tecnickcom/tcpdf" and "affected by security advisories", go on to step 2 (step 2 corrects the setting and updates).
+- If it stops for another reason, do not go on to step 2: read the message.
+- Even when step 1 succeeds, always go on to step 2 (sites installed from the zip are not brought up by step 1).
+
+**Step 2**
+
+```
+php artisan exment:update
+```
+
+- It shows a maintenance page for a few minutes and also corrects a version fixed in composer.json and the like; if it stops, it puts everything back and says so.
+- During the update the site shows a maintenance page (503) for about 20 seconds, and may answer an error for a moment: update at a time when nobody uses it.
+- Check the version after step 2: it should be 7.3.20. If the version does not go up, see [Updating Exment](/update_vs_upgrade).
+
+Sites on 7.3.11 or older follow the quick table of [Updating Exment](/update_vs_upgrade). On servers where commands of composer cannot be used, unpack `exment_v7_3_20.zip` (the 7.3 row of the [download page](https://exment.net/download/)) somewhere else, copy the present `storage`, `.env`, `app/Exment`, `app/Admin` and your own files into it, swap the folders and run `php artisan exment:update` (sites with packages added with composer: use the composer way). At the end, check that the version is 7.3.20.
 
 - No database migration.
 - Known: on a form with child rows, saving at once after typing (a quantity, for example) may keep the previous total (since v7.3.16). Please save after the total on the page has changed. It will be corrected in the next version.
