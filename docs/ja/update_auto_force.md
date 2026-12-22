@@ -50,7 +50,7 @@ This site is in production (APP_ENV=production). To update its database without 
 `--force` は「聞かずに進める」という意味です。  
 2026 年 12 月 14 日より前のファイルには `--force` が付いていないため、自動で動かすと、ここで止まります。2026 年 12 月 14 日に公開した新しいファイル（2 行目が `v1.4.0`）には、`--force` が付いています。
 
-Exment 6.2・7.0・7.1 の `exment:update` には、`--force` がありません（聞かずに進む版です）。2 行目が `v1.4.0` のファイルは、これらの版にも `--force` を付けるため、`The "--force" option does not exist.` と出て、データベースの更新の手前で止まります。これらの版では、2 行目が `v1.4.1` 以上のファイルをお使いください（`--force` は、使える版のときだけ付けます）。
+Exment 6.2・7.0・7.1 の `exment:update` には、`--force` がありません（聞かずに進む版です）。2 行目が `v1.4.0` のファイルは、これらの版にも `--force` を付けるため、`The "--force" option does not exist.` と出て、データベースの更新の手前で止まります。これらの版では、2 行目が `v1.4.1` 以上のファイルをお使いください（`--force` は、使える版のときだけ付けます）。また、これらの版の `exment:update` は、本番のサイト（`APP_ENV=production`）で自動で動かすと、中の `migrate` が断られても成功として終わります。`v1.4.1` は、そのあと `php artisan migrate --force` を実行し、最後に、残っている更新がないかを確かめます。
 
 - 古いファイルは、止まったあとも最後に `Finish Update!` と出します。そのため、うまくいったように見えます。
 - 自動アップデート（ExmentAutoUpdate.bash など）を使っている場合、次の日になっても直りません。プログラムはもう新しい版なので、「新しい版はない」と判断して、何もしないためです。
@@ -60,6 +60,7 @@ Exment 6.2・7.0・7.1 の `exment:update` には、`--force` がありません
 
 - 自動アップデートの記録（ログ）に、`exment:update --force` という文字がある
 - 自動アップデートの記録に、`The "--force" option does not exist.` という文字がある（Exment 6.2・7.0・7.1）
+- `php artisan migrate:status` の結果に `Pending` がある（データベースの更新が残っています。Exment 6.2・7.0・7.1 のサイトでは、バッチの記録に `Command cancelled` と出ていることがあります）
     - [自動アップデート](/ja/update_auto)のとおりに設定した Linux のサーバーでは、記録は `storage/logs/ExmentAutoUpdate.log` にあります
 - 自動で動かしているファイルの 2 行目が、`v1.3.0` やそれより前の番号になっている（Linux は `###v1.3.0`、Windows は `rem v1.3.0` のように書かれています）
 
@@ -103,7 +104,7 @@ Exment 6.2・7.0・7.1 の `exment:update` には、`--force` がありません
     php artisan exment:update --force
     ~~~
 
-    Exment 6.2・7.0・7.1 では、`--force` を付けずに `php artisan exment:update` を実行します。
+    Exment 6.2・7.0・7.1 では、`--force` を付けずに `php artisan exment:update` を実行し、本番のサイトで「Do you really wish to run this command?」と聞かれたら `yes` と答えます。答える人がいないとき（cron など）は、`php artisan migrate --force` を実行してから `php artisan exment:update` を実行します。どちらのときも、最後に `php artisan migrate:status` に `Pending` がないことを確かめてください。
 
 3. **終わったら確かめる**
 

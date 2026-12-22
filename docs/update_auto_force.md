@@ -50,7 +50,7 @@ This site is in production (APP_ENV=production). To update its database without 
 `--force` means "go ahead without asking".  
 The files from before December 14, 2026 do not add `--force`, so when they run automatically, they stop here. The new files published on December 14, 2026 (line 2 says `v1.4.0`) add `--force`.
 
-On Exment 6.2, 7.0 and 7.1, `exment:update` has no `--force` option (these versions go ahead without asking). The files whose line 2 says `v1.4.0` add `--force` on these versions too, so they print `The "--force" option does not exist.` and stop just before the database update. On these versions, use a file whose line 2 says `v1.4.1` or later (it adds `--force` only on the versions that have it).
+On Exment 6.2, 7.0 and 7.1, `exment:update` has no `--force` option (these versions go ahead without asking). The files whose line 2 says `v1.4.0` add `--force` on these versions too, so they print `The "--force" option does not exist.` and stop just before the database update. On these versions, use a file whose line 2 says `v1.4.1` or later (it adds `--force` only on the versions that have it). Also, on a production site (`APP_ENV=production`), `exment:update` of these versions ends as a success even when its inner `migrate` is refused (when it runs automatically). `v1.4.1` then runs `php artisan migrate --force`, and at the end checks that no database update is left.
 
 - The old files still print `Finish Update!` at the end, so it looks as if the update worked.
 - If you use the auto update (ExmentAutoUpdate.bash and so on), it does not fix itself the next day: the program is already the new version, so it decides "there is no new version" and does nothing.
@@ -60,6 +60,7 @@ It stopped if either of these applies:
 
 - The record (log) of the automatic update contains `exment:update --force`.
 - The record of the automatic update contains `The "--force" option does not exist.` (Exment 6.2, 7.0 and 7.1).
+- `php artisan migrate:status` shows `Pending` (a database update is left; on sites with Exment 6.2, 7.0 or 7.1, the record of the batch may show `Command cancelled`).
     - On a Linux server set up as in [Auto update](/update_auto), the record is `storage/logs/ExmentAutoUpdate.log`.
 - Line 2 of the file you run automatically says `v1.3.0` or an older number (`###v1.3.0` on Linux, `rem v1.3.0` on Windows).
 
@@ -103,7 +104,7 @@ If you are not sure, do "How to fix it" below. Doing it on a site that did not s
     php artisan exment:update --force
     ~~~
 
-    On Exment 6.2, 7.0 and 7.1, run `php artisan exment:update` without `--force`.
+    On Exment 6.2, 7.0 and 7.1, run `php artisan exment:update` without `--force`, and on a production site answer `yes` to "Do you really wish to run this command?". When nobody can answer (cron and so on), run `php artisan migrate --force` and then `php artisan exment:update`. In both cases, check at the end that `php artisan migrate:status` shows no `Pending`.
 
 3. **Check the result.**
 
