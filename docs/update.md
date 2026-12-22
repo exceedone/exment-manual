@@ -74,7 +74,7 @@ chmod 775 ExmentUpdateLinuxSakura.sh
 ~~~
 
 Note: if your batch was downloaded before April 13, 2021, replace it with the new one.  
-Note: <span class="red bold">if you run a batch downloaded before December 14, 2026 automatically with cron or Task Scheduler, it may have stopped just before the database update.</span> Replace it with the new one (line 2 says `v1.4.0` or later) and run it once yourself ([If you update automatically](/update_auto_force)).
+Note: <span class="red bold">if you run a batch downloaded before December 14, 2026 automatically with cron or Task Scheduler, it may have stopped just before the database update.</span> Replace it with the new one (line 2 says `v1.4.0` or later; `v1.4.1` or later for sites on Exment 6.2, 7.0 and 7.1) and run it once yourself ([If you update automatically](/update_auto_force)).
 
 **(2) Run the batch**
 
@@ -99,6 +99,8 @@ The batch does these in order.
 - Backs up the data
 - Gets the new program and puts it in place
 - Updates the database
+
+On sites with Exment 6.2, 7.0 or 7.1, use a batch whose line 2 says `v1.4.1` or later (other versions: `v1.4.0` or later). v1.4.1 updates the database on these versions too. On 6.2, when a newer Composer (2.9 or later) stops `composer update`, it updates Exment alone (Laravel and the other packages stay as they are).
 
 #### B. By commands
 First do "2. Take a backup" above.  

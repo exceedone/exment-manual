@@ -4,7 +4,7 @@ You register on the server a job that runs every day at a fixed time (the period
 
 - For the usual way to update, and how far the version goes up, see [Update](/update).
 
-> <span class="red bold">If your auto update uses an update batch downloaded before December 14, 2026</span>: it may have stopped just before the last step, the database update. Overwrite the update batch with the new one (line 2 says `v1.4.0` or later) and run it once yourself. See [If you update automatically](/update_auto_force).
+> <span class="red bold">If your auto update uses an update batch downloaded before December 14, 2026</span>: it may have stopped just before the last step, the database update. Overwrite the update batch with the new one (line 2 says `v1.4.0` or later; `v1.4.1` or later for sites on Exment 6.2, 7.0 and 7.1) and run it once yourself. See [If you update automatically](/update_auto_force).
 
 ## Specification of the auto update
 Every time it runs, the registered job does the following.
@@ -33,7 +33,7 @@ Download the file that fits your environment.
 - For others : ExmentUpdateLinux.sh
 
 > The shell that does the update has been updated. Please check [Update](/update) and replace your file.  
-Please check that the second line of the shell file shows the version "v1.4.0" or higher (from v1.4.0, it updates the database without stopping on a production site too; see [If you update automatically](/update_auto_force)).
+Please check that the second line of the shell file shows the version "v1.4.0" or higher (from v1.4.0, it updates the database without stopping on a production site too; see [If you update automatically](/update_auto_force)). On sites with Exment 6.2, 7.0 or 7.1, use "v1.4.1" or higher (from v1.4.1, it updates the database on these versions too; on 6.2, when a newer Composer (2.9 or later) stops `composer update`, it updates Exment alone).
 
 **(2) Download the batch that checks for updates**
 
