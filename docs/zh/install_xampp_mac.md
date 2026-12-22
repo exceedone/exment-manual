@@ -18,7 +18,7 @@ XAMPP 是可以一次装好 PHP、Apache、MySQL 的软件。从头搭建开发�
 1. 从下面的网站下载 XAMPP。  
 [下载 XAMPP](https://www.apachefriends.org/jp/download.html)  
 
-2. 请从“OS X 版 XAMPP”中选择“PHP8.2”的版本下载。  
+2. 请从“OS X 版 XAMPP”中选择“PHP8.3”～“PHP8.5”的版本下载。  
 
 ![XAMPP 安装页面](../img/xampp_mac/xampp_mac1.png)
 

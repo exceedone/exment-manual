@@ -1,4 +1,6 @@
 # (Para usuarios avanzados, versión beta) Creación del entorno en AWS: configuración redundante
+<span class="red bold">Esta página instala PHP 8.2. Exment 8.0 (el contenido de `exment.zip`) necesita PHP 8.3 a 8.5. Para Exment 8.0, siga la página en inglés con Amazon Linux 2023 y PHP 8.3: [Amazon Linux 2023](/install_aws). Con PHP 8.2, use el zip de 7.3 de la [página de descargas](https://exment.net/download/).</span>
+
 Estos son los pasos para instalar Exment en Amazon Linux2 de AWS.  
 Se empieza por la instalación del servidor web y se crea todo desde cero.  
 Este procedimiento es para **una configuración con el servidor web redundante (varios servidores)**.  

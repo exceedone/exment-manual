@@ -19,7 +19,7 @@ Der grobe Ablauf ist bei beiden gleich.
 
 ## Hinweise zum Aufbau auf einem Mietserver
 - Exment braucht die folgende Umgebung.
-    1. PHP 8.2 oder höher
+    1. PHP 8.3 bis 8.5 (<span class="red">Voraussetzung von Exment 8.0; Exment 7.3 läuft mit PHP 8.2 bis 8.4.</span> Prüfen Sie vorher, ob Sie diese Version in der Verwaltung des Mietservers wählen können. Lesen Sie in den Pfaden der Beispiele unten „8.2.9“ als die gewählte Version)
     1. MySQL 8.0 oder höher (empfohlen: 8.4)  
     oder MariaDB 10.11 oder höher  
   <span class="red">Besonders die MySQL-Version erfüllt bei manchen Mietservern die Bedingungen nicht.  

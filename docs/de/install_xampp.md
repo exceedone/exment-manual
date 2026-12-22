@@ -18,7 +18,7 @@ Gehen Sie in der folgenden Reihenfolge vor.
 1. Laden Sie XAMPP von der folgenden Website herunter.  
 [XAMPP herunterladen](https://www.apachefriends.org/jp/download.html)
 
-2. Wählen Sie eine Version mit „PHP8.2“ oder höher und laden Sie sie herunter.  
+2. Wählen Sie eine Version mit „PHP8.3“ bis „PHP8.5“ und laden Sie sie herunter (Exment 8.0 läuft mit PHP 8.3 bis 8.5, nicht mit 8.2 oder 8.6).  
 ![XAMPP-Installationsbildschirm](../img/xampp/xampp_win.png)
 
 3. Setzen Sie die Installation von XAMPP fort.  
@@ -155,7 +155,7 @@ Hier gehen wir davon aus, dass es im Ordner "C:\xampp\local\exment" installiert 
 Wenn Sie die PHP-Version ändern, gehen Sie nach den folgenden Schritten vor.
 
 - Während der Arbeit am Versionswechsel ist Exment nicht erreichbar.
-- Das Beispiel unten zeigt die Aktualisierung von PHP7.4 auf PHP8.2. Bei diesem Verfahren wird nicht das ganze XAMPP aktualisiert, sondern nur PHP ersetzt.
+- Das Beispiel unten zeigt die Aktualisierung von PHP7.4 auf PHP8.3. Bei diesem Verfahren wird nicht das ganze XAMPP aktualisiert, sondern nur PHP ersetzt.
 - Je nach Umgebung, Zeitpunkt der Einführung, Version und Art der Installation können die Schritte anders sein.
 
 1. Halten Sie zur Vorbereitung Apache und MySQL an und beenden Sie das XAMPP Control Panel.

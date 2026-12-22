@@ -240,7 +240,7 @@ sudo dnf -y install httpd wget unzip mariadb1011-client-utils
 sudo dnf -y install php8.3 php8.3-fpm php8.3-mysqlnd php8.3-pdo php8.3-gd php8.3-mbstring php8.3-xml php8.3-intl php8.3-zip php8.3-bcmath php8.3-opcache php8.3-sodium
 ~~~
 
-※PHP は、Exment 7.3 の動作環境（[サーバー](/ja/server?id=動作環境)）に合わせて 8.3 を入れます。`mariadb1011-client-utils` で、`mysql` と `mysqldump` のコマンドが入ります（Exment のバックアップで使います）。
+※PHP は、Exment 8.0 の動作環境（[サーバー](/ja/server?id=動作環境)）に合わせて 8.3 を入れます。`mariadb1011-client-utils` で、`mysql` と `mysqldump` のコマンドが入ります（Exment のバックアップで使います）。
 
 - 次のコマンドを実行し、php-fpm と Apache を起動して、自動起動を有効にします。  
 Amazon Linux 2023 では、Apache は php-fpm を通して PHP を動かします。

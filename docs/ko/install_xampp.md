@@ -18,7 +18,7 @@ XAMPP는 PHP·Apache·MySQL을 한꺼번에 설치할 수 있는 소프트웨어
 1. 다음 사이트에서 XAMPP를 내려받습니다.  
 [XAMPP 다운로드](https://www.apachefriends.org/jp/download.html)
 
-2. "PHP8.2" 이상인 것을 골라 내려받으십시오.  
+2. "PHP8.3"~"PHP8.5"인 것을 골라 내려받으십시오(Exment 8.0은 PHP 8.3~8.5에서 동작합니다. 8.2와 8.6에서는 동작하지 않습니다).  
 ![XAMPP 설치 화면](../img/xampp/xampp_win.png)
 
 3. XAMPP 설치를 진행합니다.  
@@ -155,7 +155,7 @@ Exment 설치는 보통 "C:\xampp\local" 폴더 안에서 진행합니다.
 PHP 버전을 바꿀 때는 다음 절차로 진행하십시오.
 
 - 버전을 올리는 작업 중에는 Exment에 접속할 수 없습니다.
-- 아래 예는 PHP7.4에서 PHP8.2로 업데이트하는 절차입니다. XAMPP 전체는 업데이트하지 않고 PHP만 바꿔 넣는 방법입니다.
+- 아래 예는 PHP7.4에서 PHP8.3로 업데이트하는 절차입니다. XAMPP 전체는 업데이트하지 않고 PHP만 바꿔 넣는 방법입니다.
 - 환경, 도입한 시기, 버전, 설치 방법에 따라 절차가 다른 경우가 있습니다.
 
 1. 작업 준비로 Apache와 MySQL을 멈추고 XAMPP 제어판을 종료합니다.

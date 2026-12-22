@@ -18,7 +18,7 @@ XAMPP는 PHP·Apache·MySQL을 한꺼번에 설치할 수 있는 소프트웨어
 1. 다음 사이트에서 XAMPP를 내려받습니다.  
 [XAMPP 다운로드](https://www.apachefriends.org/jp/download.html)  
 
-2. "OS X용 XAMPP" 중에서 "PHP8.2"인 것을 골라 내려받으십시오.  
+2. "OS X용 XAMPP" 중에서 "PHP8.3"~"PHP8.5"인 것을 골라 내려받으십시오.  
 
 ![XAMPP 설치 화면](../img/xampp_mac/xampp_mac1.png)
 

@@ -15,7 +15,7 @@ Web 서버의 설치부터 시작해서, 아무것도 없는 상태에서 만듭
 이 페이지의 절차는 다음 환경에서 만들었습니다.
 - Windows Server 2019 Standard 일본어판
 - IIS 10
-- PHP 8.2.X
+- PHP 8.2.X(Exment 8.0에는 PHP 8.3~8.5를 사용합니다. 아래 절차는 8.3으로 적었습니다)
 - MySQL 8.4.X
 
 검증을 위해 Windows 10을 쓸 때의 차이는 그때마다 적었습니다.
@@ -52,8 +52,8 @@ Windows Server의 관리·데이터베이스 만들기·명령 등 일반적인 
 ### PHP의 준비
 PHP를 다운로드해서 설치합니다
 1. https://windows.php.net/download/ 에 접속합니다
-2. \[PHP 8.2\]의 \[VC15 x64 Non Thread Safe\] ZIP 파일을 다운로드합니다  
-   > Windows 10 환경에서 32비트 버전 Windows를 쓰고 있는 경우에는 \[VC15 x86 Non Thread Safe \] ZIP 파일을 다운로드하십시오
+2. \[PHP 8.3\]의 \[VS16 x64 Non Thread Safe\] ZIP 파일을 다운로드합니다  
+   > Windows 10 환경에서 32비트 버전 Windows를 쓰고 있는 경우에는 \[VS16 x86 Non Thread Safe \] ZIP 파일을 다운로드하십시오
 3. 다운로드한 ZIP 파일을 오른쪽 클릭해서 속성을 표시하고, \[일반\] 탭의 \[보안\]에 있는 "차단 해제"에 체크한 다음 \[확인\]을 클릭합니다  
    ![차단 해제](../img/iis/iis_s04.png)
 4. ZIP 파일의 내용을 적당한 폴더(예 C:\PHP)에 풉니다
@@ -417,7 +417,7 @@ Exment에 필요한 PHP 라이브러리 관리 도구 (Composer)를 설치합니
 ## PHP 버전을 올릴 때의 대응
 PHP의 버전을 바꿀 때는 다음 절차로 버전을 올리십시오.  
 ※버전을 올리는 작업 중에는 Exment에 접속할 수 없게 됩니다.  
-※아래 예는 PHP7.4에서 PHP8.2로 업데이트하기 위한 절차입니다.  
+※아래 예는 PHP7.4에서 PHP8.3로 업데이트하기 위한 절차입니다.  
 ※환경이나 도입 시기, 버전이나 설치 방법에 따라 버전을 올리는 방법은 다를 수 있습니다.  
 
 - 먼저 IIS를 멈춥니다.
@@ -427,8 +427,8 @@ PHP의 버전을 바꿀 때는 다음 절차로 버전을 올리십시오.
 - 새 PHP를 다운로드합니다.  
 
    1. https://windows.php.net/download/ 에 접속합니다
-   2. \[PHP 8.2\]의 \[VC15 x64 Non Thread Safe\] ZIP 파일을 다운로드합니다  
-      > Windows 10 환경에서 32비트 버전 Windows를 쓰고 있는 경우에는 \[VC15 x86 Non Thread Safe \] ZIP 파일을 다운로드하십시오
+   2. \[PHP 8.3\]의 \[VS16 x64 Non Thread Safe\] ZIP 파일을 다운로드합니다  
+      > Windows 10 환경에서 32비트 버전 Windows를 쓰고 있는 경우에는 \[VS16 x86 Non Thread Safe \] ZIP 파일을 다운로드하십시오
    3. ZIP 파일의 내용을 이전 PHP와 같은 경로에 풉니다.  
    ※ 환경 변수로 PATH가 잡혀 있는 것이 전제입니다.  
 
@@ -449,7 +449,7 @@ PHP의 버전을 바꿀 때는 다음 절차로 버전을 올리십시오.
 
 - IIS를 시작합니다.  
 
-- 명령 프롬프트 등에서 PHP의 버전이 8.2.X로 되어 있는지 확인합니다.
+- 명령 프롬프트 등에서 PHP의 버전이 8.3.X로 되어 있는지 확인합니다.
 
 ~~~
 php -v

@@ -19,7 +19,7 @@ En los dos casos, el proceso general es el mismo.
 
 ## Notas para el montaje en un servidor de alquiler
 - Exment necesita el siguiente entorno.
-    1. PHP 8.2 o superior
+    1. PHP 8.3 a 8.5 (<span class="red">requisito de Exment 8.0; Exment 7.3 funciona con PHP 8.2 a 8.4.</span> Compruebe antes que puede elegirlo en el panel del servidor de alquiler. En las rutas de los ejemplos de abajo, lea «8.2.9» como la versión elegida)
     1. MySQL 8.0 o superior (recomendado: 8.4)  
     o MariaDB 10.11 o superior  
   <span class="red">En especial, la versión de MySQL de algunos servidores de alquiler no cumple los requisitos.  

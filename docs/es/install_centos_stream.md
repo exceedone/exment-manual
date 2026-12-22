@@ -13,7 +13,7 @@ El flujo general es el siguiente.
 Los pasos de esta página se han preparado con el entorno siguiente.  
 - CentOS Stream
 - Apache 2.4.37
-- PHP 8.2.x
+- PHP 8.2.x (Exment 8.0 necesita PHP 8.3 a 8.5; los pasos de abajo están escritos para 8.3)
 - MySQL 8
 
 ## Puntos de atención
@@ -59,11 +59,11 @@ dnf install dnf-utils -y
 
 ~~~
 dnf module reset php -y
-dnf module enable php:remi-8.2 -y
+dnf module enable php:remi-8.3 -y
 ~~~
 
 - Compruebe el paquete de PHP que se usa ahora y la lista de paquetes de PHP disponibles.  
-Si remi-8.2 lleva [e], está bien.
+Si remi-8.3 lleva [e], está bien.
 
 ~~~
 dnf module list php
@@ -75,7 +75,7 @@ dnf module list php
 dnf install php php-cli php-common php-mbstring php-mysqli php-dom php-gd php-zip php-sodium -y
 ~~~
 
-- Compruebe que la versión de PHP es la 8.2.  
+- Compruebe que la versión de PHP es la 8.3.  
 
 ~~~
 php -v

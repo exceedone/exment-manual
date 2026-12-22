@@ -1,4 +1,6 @@
 # (面向高级用户、测试版)用 AWS 搭建环境-冗余结构
+<span class="red bold">本页的步骤安装的是 PHP 8.2。Exment 8.0（`exment.zip` 的内容）需要 PHP 8.3～8.5。安装 Exment 8.0 时，请按照使用 Amazon Linux 2023 和 PHP 8.3 的英文页面操作：[Amazon Linux 2023](/install_aws)。继续使用 PHP 8.2 时，请使用[下载页面](https://exment.net/download/)中 7.3 的 zip。</span>
+
 这是在 AWS 的 Amazon Linux2 上安装 Exment 的步骤。  
 从安装 Web 服务器开始，从零搭建。  
 本步骤是**Web 服务器冗余化（使用多台）的结构**。  

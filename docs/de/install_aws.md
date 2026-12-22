@@ -1,4 +1,6 @@
 # (Für Fortgeschrittene, Beta) Aufbau auf AWS – redundant
+<span class="red bold">Diese Seite installiert PHP 8.2. Exment 8.0 (der Inhalt von `exment.zip`) braucht PHP 8.3 bis 8.5. Folgen Sie für Exment 8.0 der englischen Seite mit Amazon Linux 2023 und PHP 8.3: [Amazon Linux 2023](/install_aws). Mit PHP 8.2 verwenden Sie das Zip von 7.3 von der [Download-Seite](https://exment.net/download/).</span>
+
 Hier steht, wie Sie Exment auf Amazon Linux2 von AWS installieren.  
 Die Schritte beginnen mit der Installation des Webservers und bauen alles von Grund auf.  
 Diese Anleitung beschreibt einen **Aufbau mit redundantem Webserver (mehrere Server)**.  

@@ -15,7 +15,7 @@ El flujo general es el siguiente.
 Los pasos de esta página se han preparado con el entorno siguiente.
 - Windows Server 2019 Standard, versión japonesa
 - IIS 10
-- PHP 8.2.X
+- PHP 8.2.X (Exment 8.0 necesita PHP 8.3 a 8.5; los pasos de abajo están escritos para 8.3)
 - MySQL 8.4.X
 
 Las diferencias cuando se usa Windows 10 para pruebas se escriben en cada lugar.
@@ -52,8 +52,8 @@ Si la característica IIS no está habilitada en el servidor, instale primero la
 ### Preparación de PHP
 Descargue PHP e instálelo
 1. Acceda a https://windows.php.net/download/
-2. Descargue el archivo ZIP de \[VC15 x64 Non Thread Safe\] de \[PHP 8.2\]  
-   > Si usa Windows de 32 bits en un entorno Windows 10, descargue el archivo ZIP de \[VC15 x86 Non Thread Safe \]
+2. Descargue el archivo ZIP de \[VS16 x64 Non Thread Safe\] de \[PHP 8.3\]  
+   > Si usa Windows de 32 bits en un entorno Windows 10, descargue el archivo ZIP de \[VS16 x86 Non Thread Safe \]
 3. Haga clic con el botón derecho en el archivo ZIP descargado para ver las propiedades, marque «Desbloquear» en \[Seguridad\] de la pestaña \[General\] y haga clic en \[Aceptar\]  
    ![Desbloquear](../img/iis/iis_s04.png)
 4. Descomprima el contenido del archivo ZIP en una carpeta adecuada (ejemplo: C:\PHP)
@@ -415,7 +415,7 @@ El ejemplo siguiente son los pasos para añadir el permiso en la carpeta storage
 ## Qué hacer al actualizar la versión de PHP
 Para cambiar la versión de PHP, actualícela con los pasos siguientes.  
 ※Durante la actualización no se puede acceder a Exment.  
-※El ejemplo de abajo son los pasos para actualizar de PHP7.4 a PHP8.2.  
+※El ejemplo de abajo son los pasos para actualizar de PHP7.4 a PHP8.3.  
 ※La forma de actualizar puede ser distinta según el entorno, el momento de la instalación, la versión y el método de instalación.  
 
 - Primero, detenga IIS.
@@ -425,8 +425,8 @@ Para cambiar la versión de PHP, actualícela con los pasos siguientes.
 - Descargue el PHP nuevo.  
 
    1. Acceda a https://windows.php.net/download/
-   2. Descargue el archivo ZIP de \[VC15 x64 Non Thread Safe\] de \[PHP 8.2\]  
-      > Si usa Windows de 32 bits en un entorno Windows 10, descargue el archivo ZIP de \[VC15 x86 Non Thread Safe \]
+   2. Descargue el archivo ZIP de \[VS16 x64 Non Thread Safe\] de \[PHP 8.3\]  
+      > Si usa Windows de 32 bits en un entorno Windows 10, descargue el archivo ZIP de \[VS16 x86 Non Thread Safe \]
    3. Descomprima el contenido del archivo ZIP en la misma ruta que el PHP anterior.  
    ※ Se supone que el PATH está puesto en las variables de entorno.  
 
@@ -447,7 +447,7 @@ Para cambiar la versión de PHP, actualícela con los pasos siguientes.
 
 - Inicie IIS.  
 
-- Compruebe, en el símbolo del sistema u otra herramienta, que la versión de PHP es la 8.2.X.
+- Compruebe, en el símbolo del sistema u otra herramienta, que la versión de PHP es la 8.3.X.
 
 ~~~
 php -v

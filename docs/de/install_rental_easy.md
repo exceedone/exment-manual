@@ -4,7 +4,7 @@ So installieren Sie Exment auf einem Mietserver (Xserver, Sakura Internet usw.),
 Zur Installation mit SSH siehe [Mietserver](/de/install_rental).
 
 ## Voraussetzungen
-- PHP 8.2 oder neuer (in der Verwaltung des Servers wählbar)
+- PHP 8.3 bis 8.5 (in der Verwaltung des Servers wählbar; Voraussetzung von Exment 8.0)
 - Eine **leere** Datenbank: MySQL 8.0 oder neuer, oder MariaDB 10.11 oder neuer
 - FTP oder der Dateimanager des Servers (zum Hochladen und Öffnen von Dateien)
 - Etwa 400 MB freier Speicherplatz

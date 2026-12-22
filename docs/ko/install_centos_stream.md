@@ -13,7 +13,7 @@ Web 서버의 설치부터 시작해서, 아무것도 없는 상태에서 만듭
 이 페이지의 절차는 다음 환경에서 만들었습니다.  
 - CentOS Stream
 - Apache 2.4.37
-- PHP 8.2.x
+- PHP 8.2.x(Exment 8.0에는 PHP 8.3~8.5를 사용합니다. 아래 절차는 8.3으로 적었습니다)
 - MySQL 8
 
 ## 주의점
@@ -59,11 +59,11 @@ dnf install dnf-utils -y
 
 ~~~
 dnf module reset php -y
-dnf module enable php:remi-8.2 -y
+dnf module enable php:remi-8.3 -y
 ~~~
 
 - 지금 쓰고 있는 PHP 패키지와 쓸 수 있는 PHP 패키지의 목록을 확인합니다.  
-remi-8.2에 [e]가 붙어 있으면 됩니다.
+remi-8.3에 [e]가 붙어 있으면 됩니다.
 
 ~~~
 dnf module list php
@@ -75,7 +75,7 @@ dnf module list php
 dnf install php php-cli php-common php-mbstring php-mysqli php-dom php-gd php-zip php-sodium -y
 ~~~
 
-- PHP의 버전이 8.2로 되어 있는지 확인합니다.  
+- PHP의 버전이 8.3로 되어 있는지 확인합니다.  
 
 ~~~
 php -v

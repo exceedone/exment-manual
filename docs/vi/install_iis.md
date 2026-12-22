@@ -15,7 +15,7 @@ Trình tự chung như sau.
 Các bước ở trang này được dựng với môi trường sau.
 - Windows Server 2019 Standard bản tiếng Nhật
 - IIS 10
-- PHP 8.2.X
+- PHP 8.2.X (Exment 8.0 cần PHP 8.3 đến 8.5; các bước dưới đây viết cho 8.3)
 - MySQL 8.4.X
 
 Những điểm khác khi dùng Windows 10 để kiểm thử được ghi ở từng chỗ.
@@ -52,7 +52,7 @@ Nếu chức năng IIS chưa được bật trên máy chủ, trước tiên hã
 ### Chuẩn bị PHP
 Tải và cài PHP
 1. Truy cập https://windows.php.net/download/
-2. Tải tệp ZIP \[VS16 x64 Non Thread Safe\] của \[PHP 8.2\]  
+2. Tải tệp ZIP \[VS16 x64 Non Thread Safe\] của \[PHP 8.3\]  
    > Nếu dùng Windows bản 32 bit trong môi trường Windows 10, hãy tải tệp ZIP \[VS16 x86 Non Thread Safe \]
 3. Bấm chuột phải vào tệp ZIP đã tải để mở Properties, đánh dấu "Unblock" ở \[Security\] trong tab \[General\] rồi bấm \[OK\]  
    ![Unblock](../img/iis/iis_s04.png)
@@ -413,7 +413,7 @@ Ví dụ dưới đây là các bước thêm quyền cho thư mục storage.
 ## Xử lý khi nâng phiên bản PHP
 Khi đổi phiên bản PHP, hãy nâng phiên bản theo các bước sau.  
 ※Trong lúc nâng phiên bản, không truy cập được Exment.  
-※Ví dụ dưới đây là các bước nâng từ PHP7.4 lên PHP8.2.  
+※Ví dụ dưới đây là các bước nâng từ PHP7.4 lên PHP8.3.  
 ※Cách nâng phiên bản có thể khác nhau tùy theo môi trường, thời điểm đưa vào, phiên bản và cách cài đặt.  
 
 - Trước tiên, dừng IIS.
@@ -423,7 +423,7 @@ Khi đổi phiên bản PHP, hãy nâng phiên bản theo các bước sau.
 - Tải PHP mới.  
 
    1. Truy cập https://windows.php.net/download/
-   2. Tải tệp ZIP \[VS16 x64 Non Thread Safe\] của \[PHP 8.2\]  
+   2. Tải tệp ZIP \[VS16 x64 Non Thread Safe\] của \[PHP 8.3\]  
       > Nếu dùng Windows bản 32 bit trong môi trường Windows 10, hãy tải tệp ZIP \[VS16 x86 Non Thread Safe \]
    3. Giải nén nội dung tệp ZIP vào cùng đường dẫn với PHP trước đó.  
    ※ Giả định rằng PATH đã được thiết lập bằng biến môi trường.  
@@ -445,7 +445,7 @@ Khi đổi phiên bản PHP, hãy nâng phiên bản theo các bước sau.
 
 - Khởi động IIS.  
 
-- Trong Command Prompt, v.v., kiểm tra rằng phiên bản PHP là 8.2.X.
+- Trong Command Prompt, v.v., kiểm tra rằng phiên bản PHP là 8.3.X.
 
 ~~~
 php -v
