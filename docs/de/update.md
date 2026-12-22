@@ -109,7 +109,8 @@ php artisan exment:update
 ~~~
 
 - Kurz nach dem Erscheinen einer neuen Version wird sie manchmal noch nicht gefunden. Warten Sie dann 10 bis 20 Minuten und führen Sie die Befehle noch einmal aus.
-- Auf einer Produktivseite (`APP_ENV=production`) erscheint eine Rückfrage, bevor die Datenbank geändert wird. Wenn Sie ohne Bildschirm arbeiten (Skript, cron, CI), nutzen Sie `php artisan exment:update --force`.
+- (Websites mit 7.0 bis 7.3) Hält `composer update` mit „security advisories“ an, sehen Sie in der composer.json unter config → audit → ignore nach. Steht dort nichts, führen Sie `composer config audit.ignore PKSA-2q83-1815-s24b` aus und starten das Update erneut. Stehen dort schon Nummern, ergänzen Sie diese Liste, damit sie erhalten bleiben (der Hinweis betrifft tcpdf; Websites aus dem offiziellen zip haben den Eintrag von Anfang an). Hält es an, bleibt die Website auf ihrer bisherigen Version. Websites ab 7.3.12 können stattdessen `php artisan exment:update` ausführen; das korrigiert es und aktualisiert.
+- Auf einer Produktivseite (`APP_ENV=production`) erscheint eine Rückfrage, bevor die Datenbank geändert wird. Wenn Sie ohne Bildschirm arbeiten (Skript, cron, CI), nutzen Sie `php artisan exment:update --force`. In 6.2, 7.0 und 7.1 gibt es `--force` nicht: Führen Sie dort `php artisan exment:update` und danach `php artisan migrate --force` aus.
 
 **Auf einem Mietserver (Xserver usw.)**
 
@@ -120,6 +121,31 @@ php artisan exment:update
 Jeden Tag wird geprüft, ob es eine neue Version gibt. Wenn ja, läuft das Update-Skript. Wie Sie das einrichten, steht unter [Automatische Aktualisierung](/de/update_auto).
 
 - Die automatische Aktualisierung reicht nur so weit wie die „Normale Aktualisierung“. **Große Versionswechsel wie von v6 auf v7 macht sie nicht**. Einzelheiten stehen unten unter „[Versionsnummern und Reichweite einer Aktualisierung](/de/update?id=Versionsnummern-und-Reichweite-einer-Aktualisierung)“.
+
+#### D. Dateien mit dem Zip ersetzen (wenn Composer-Befehle nicht nutzbar sind)
+Mit dem Zip installierte Sites: erst eine Sicherung anlegen, dann so vorgehen (das Zip der Reihe Ihrer jetzigen Version, z. B. `exment_v6_2_23.zip` für 6.2; siehe [Download](https://exment.net/download/)).
+
+<span class="red bold">Nicht über den jetzigen Ordner entpacken (die `.env` im Zip würde die Datenbankeinstellungen und den `APP_KEY` ersetzen).</span>
+
+1. Das Zip an einem anderen Ort entpacken.
+2. Die jetzige Site in den Wartungsmodus setzen:
+
+    ```
+    php artisan down --render="errors::503"
+    ```
+
+3. Im neuen Ordner `storage` löschen und die jetzigen `storage`, `.env`, `app/Exment`, `app/Admin` sowie selbst hinzugefügte oder geänderte Dateien in `public` und `config` hineinkopieren (gleicher Besitzer, gleiche Rechte). `bootstrap/cache/*.php` leeren (den Ordner behalten).
+4. Die Ordnernamen tauschen (den alten Ordner behalten).
+5. Im neuen Ordner ausführen; `up` erst, wenn `migrate:status` nichts als Pending zeigt:
+
+    ```
+    php artisan exment:update
+    php artisan migrate:status
+    php artisan up
+    ```
+
+- Wenn Sie zum alten Ordner zurückkehren, dort ebenfalls `php artisan up` ausführen.
+- Sites mit per Composer hinzugefügten Paketen (SAML, LDAP, S3 ...) mit den Composer-Schritten aktualisieren.
 
 ### Aktualisierung von einer alten Version
 Bei den folgenden Versionswechseln gibt es Schritte von Hand. Mit dem Update-Skript und der automatischen Aktualisierung gelingen sie nicht.  

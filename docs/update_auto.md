@@ -6,6 +6,8 @@ You register on the server a job that runs every day at a fixed time (the period
 
 > <span class="red bold">If your auto update uses an update batch downloaded before December 14, 2026</span>: it may have stopped just before the last step, the database update. Overwrite the update batch with the new one (line 2 says `v1.4.0` or later; `v1.4.1` or later for sites on Exment 6.2, 7.0 and 7.1) and run it once yourself. See [If you update automatically](/update_auto_force).
 
+> <span class="red bold">Sites on Exment 6.2, 7.0 and 7.1</span>: use an update batch whose line 2 says `v1.4.1` or later for the auto update. If you have already updated with an older batch, run `php artisan exment:update` once more (answer yes if it asks for a confirmation), and check that `php artisan migrate:status` shows no Pending.
+
 ## Specification of the auto update
 Every time it runs, the registered job does the following.
 

@@ -30,6 +30,8 @@ Trên site production (`APP_ENV=production`), sẽ có câu hỏi xác nhận tr
 php artisan exment:update --force
 ```
 
+Ở 6.2, 7.0 và 7.1 không dùng được `--force`: hãy chạy `php artisan exment:update`, rồi chạy `php artisan migrate --force`.
+
 ### Phát hành các tệp css, js, v.v.
 Phát hành toàn bộ các tệp css, js, hình ảnh, tệp cấu hình, v.v. trong package đến đường dẫn mặc định của laravel.
 
