@@ -100,6 +100,8 @@ If you are not sure, do "How to fix it" below. Doing it on a site that did not s
     php artisan exment:update --force
     ~~~
 
+    `--force` cannot be used on 6.2, 7.0 and 7.1: there, run `php artisan exment:update`, then `php artisan migrate --force`.
+
 3. **Check the result.**
 
     - No error in red is shown.

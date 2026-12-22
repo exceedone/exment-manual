@@ -916,6 +916,50 @@ This version replaces 7.2.15, which was withdrawn. If you installed 7.2.15, just
 1. Bug fixes
     - On Windows, backup and restore with 7-Zip could fail when a path had `%` or `!`, after the change in v7.1.2. The command is back as it was, and it checks that the password is only letters and digits ([#1855](https://github.com/exceedone/exment/pull/1855))
 
+## v7.1.6 (2026/12/22)
+- <span class="red bold">If your site ran v7.1.4 or v7.1.5 with forms that have read-only columns, please check your data after the update ("Notes for the update" below).</span> The 7.1 line gets security fixes only; this release is an exception, because data could be lost.
+- Take a backup first, then run in the folder of Exment (every 7.1.x, also sites installed from the official zip):
+
+    ```
+    php artisan down --render="errors::503"
+    composer require --no-update "exceedone/exment:~7.1.6"
+    composer update exceedone/exment exceedone/exment-admin-core
+    php artisan exment:update
+    php artisan up
+    ```
+
+    - Without `-W`. Not a plain `composer update` (`"^7.1"` would go to 7.3, and a fixed version would not move).
+    - On a production site (APP_ENV=production) `php artisan exment:update` asks "Are you sure you want to run this command?". **No is preselected**: press y, see that it shows "● Yes", then Enter. With Enter alone it says "Command cancelled." and the database isn't updated (run it again then).
+    - Finally run `php artisan migrate:status`: when nothing is Pending, the update is complete. `composer show exceedone/exment` shows the version.
+    - With Composer 2.9.0 or 2.9.1, run `composer self-update` first. If `composer update` stops with "security advisories", see "B. By commands" in [Update](/update).
+    - The fixes of Laravel and the other packages come with a `composer update` afterwards (it does not go to 7.3).
+    - The update batch (ExmentUpdate…): do not use it on 7.1 until a corrected one is out (with the present one, v1.4.0, the update of the database and the rest does not run to the end on 7.1); a site already updated with it runs `php artisan exment:update` once more.
+    - There is no database migration from v7.1.2 or later (there are from older versions).
+- Sites on 7.1.4 or older that still have `aacotroneo/laravel-saml2` in composer.json update with these four lines (without `-W`):
+
+    ```
+    composer remove --no-update aacotroneo/laravel-saml2
+    composer require --no-update "exceedone/exment:~7.1.6" "onelogin/php-saml:^4.6" "robrichards/xmlseclibs:^4.0.2"
+    composer update exceedone/exment exceedone/exment-admin-core onelogin/php-saml robrichards/xmlseclibs
+    php artisan exment:update
+    ```
+
+- On servers where commands of composer cannot be used, replace the files with **`exment_v7_1_6.zip`**. <span class="red bold">Do not unpack it over the present folder (its .env would replace yours).</span> Unpack it somewhere else, put the site into maintenance, copy the present `storage`, `.env`, `app/Exment`, `app/Admin` and the files of `public` and `config` you added or changed into it, swap the folders and run `php artisan exment:update`. See "D. Replacing the files with the zip" in [Update](/update). Sites with packages added with composer: use the composer steps. Not `exment.zip`, which is always the latest version and does not update a 7.1 site.
+- Until you can update: make read-only calculated columns normal (not read-only) in the form ("display only" does not store the result of the calculation). Set file and image columns to "display only" (the form is then saved, and files are not lost in this way). Meanwhile, after changing a quantity or the like, click outside the field and save only after the amount or total on the page has changed (saving at once may keep the previous amount).
+- Known: after pressing the trash button of a file (also when you choose "Cancel"), reload the page, then make your other changes and save (it will be corrected in the next version).
+- Known: in a public form that uses values in its URL, a value the page cannot show (such as one that is not among the choices) given for a read-only column may be saved although it is not shown. It will be corrected in the next version.
+- If you unpacked the zip as root, give all folders of the table (`storage`, `bootstrap/cache`, `.env`, and also `config`, `app`, `public`, `resources`) to the user of the web server (otherwise HTTP 500). After the update the dashboard still says that a new version is available: that is not a failure.
+1. Notes for the update
+    - <span class="red bold">Files that are gone</span>: when a record could not be saved and a file or image was replaced in the same save, the file before may have been deleted from the disk (the record still points to it). Put the file from a backup taken before back at the same path, and the link opens again ([#3369](https://github.com/exceedone/exment/pull/3369))
+    - <span class="red bold">Calculated values that are wrong</span>: read-only calculated columns stayed empty on a new record and kept their old value on an edit. Empty ones: open the record and save it (the page still shows it empty). Old values: opening and saving is not enough; type another value in a column the formula reads, then the right one again, see the result change, and save (the same number again is not enough). If the formula reads a value of another table (such as a price), today's value is used: look at records that need the value of their time. Formulas with % or functions and sums over child rows: enter the source value again and save ([#3369](https://github.com/exceedone/exment/pull/3369))
+    - <span class="red bold">Empty read-only columns</span>: records that were copied, and records from a public form with values in its URL ([#3369](https://github.com/exceedone/exment/pull/3369))
+    - A script to find them (read only): `readonly_check.php` (in the Assets of the [release v7.1.6](https://github.com/exceedone/exment/releases/tag/v7.1.6), SHA-256 `b2c914b551d62df67489231b980d6f6f3d3461d141574d897def174657b78985`). Put it next to `artisan` and run it as the user of the site: `php readonly_check.php files|calc|empty YYYY-MM-DD` (the day the site was updated to v7.1.4 or v7.1.5). The result is CSV (it opens in Excel). `files` lists GONE (the row is there, the file is not), NO ROW (the row is gone too) and UNUSED (files without a record); it lists files missing for any reason, and does not look at the trash. `calc`, after the update, lists DIFFERENT, EMPTY and NOT CHECKED (do not change records whose formula reads another table without looking). `empty` is a hint only. It changes nothing in the database or on the disk
+1. Fixes
+    - Forms with a read-only file or image column: a record that has a file could not be saved (with a column of several files, also without a file; also new records and public forms). In that failed save, a file of an editable single-file or image column of the same form that was replaced was deleted from the disk. Read-only files themselves and the other values were not affected ([#3369](https://github.com/exceedone/exment/pull/3369))
+    - Read-only calculated columns: they kept their old value on an edit and stayed empty on a new record, without an error. When the record is saved, the formula is now worked out again on the server if a value it reads was changed, if the column is empty, and for a new record; otherwise the stored value stays, also when a value in another table has changed since (as before 7.1.4). Formulas that only the page can work out (%, functions such as round()) and sums over child rows are saved as the page sends them ([#3369](https://github.com/exceedone/exment/pull/3369))
+    - Copied records and values given in the URL of a public form: read-only columns were stored empty ([#3369](https://github.com/exceedone/exment/pull/3369))
+    - Restore: the paths of the executables of the site (`EXMENT_MYSQL_BIN_DIR`, `EXMENT_COMPOSER_PATH`) are no longer overwritten by the values in the backup's `.env` ([#3001](https://github.com/exceedone/exment/pull/3001))
+
 ## v7.1.5 (2026/12/13)
 - <span class="red bold">Security fixes only.</span> The 7.1 line gets security fixes only, until 2027-03-31. We recommend moving to 7.3 or 8.0.
 - Follow "Notes for the update" below, then run `composer update` and `php artisan exment:update` (or replace a zip site). The database is not updated.
@@ -1039,8 +1083,35 @@ This version replaces 7.2.15, which was withdrawn. If you installed 7.2.15, just
 
 ## v7.0.9 (2026/12/22)
 - <span class="red bold">If your site ran v7.0.7 or v7.0.8 with forms that have read-only columns, please check your data after the update ("Notes for the update" below).</span> The 7.0 line gets security fixes only; this release is an exception, because data could be lost.
-- `php artisan down --render="errors::503"` → `composer require --no-update "exceedone/exment:~7.0.9"` → `composer update exceedone/exment exceedone/exment-admin-core` → `php artisan exment:update` → `php artisan up` (without `-W`; every 7.0.x, also sites installed from the official zip). Not a plain `composer update` (`"^7.0"` would go to 7.3, and a fixed version would not move). With Composer 2.9.0 or 2.9.1, run `composer self-update` first. The fixes of Laravel and the other packages come with a `composer update` afterwards (it does not go to 7.3). At the end, check the version (`composer show exceedone/exment`). Sites on 7.0.7 or older that still have `aacotroneo/laravel-saml2`: `composer remove --no-update aacotroneo/laravel-saml2` → `composer require --no-update "exceedone/exment:~7.0.9" "onelogin/php-saml:^4.6" "robrichards/xmlseclibs:^4.0.2"` → `composer update exceedone/exment exceedone/exment-admin-core onelogin/php-saml robrichards/xmlseclibs` → `php artisan exment:update`. On servers where commands of composer cannot be used, unpack **`exment_v7_0_9.zip`** somewhere else, copy the present `storage`, `.env`, `app/Exment`, `app/Admin` and the files of `public` and `config` you added or changed into it, then swap the folders (sites with packages added with composer: use the composer steps). Not `exment.zip`, which is always the latest version and does not update a 7.0 site. The database is not updated. On a production site (APP_ENV=production) `php artisan exment:update` asks "Are you sure you want to run this command?". **No is preselected**: press y, see that it shows "● Yes", then Enter. With Enter alone it says "Command cancelled." and the database isn't updated (run it again then). Finally run `php artisan migrate:status`: when nothing is Pending, the update is complete. The update batch (ExmentUpdate…): do not use it on 7.0 until a corrected one is out (with the present one, v1.4.0, the update of the database and the rest does not run to the end on 7.0); a site already updated with it runs `php artisan exment:update` once more.
-- Until you can update: make read-only calculated columns normal (not read-only) in the form ("display only" does not store the result of the calculation). Set file and image columns to "display only" (the form is then saved, and files are not lost in this way).
+- Take a backup first, then run in the folder of Exment (every 7.0.x, also sites installed from the official zip):
+
+    ```
+    php artisan down --render="errors::503"
+    composer require --no-update "exceedone/exment:~7.0.9"
+    composer update exceedone/exment exceedone/exment-admin-core
+    php artisan exment:update
+    php artisan up
+    ```
+
+    - Without `-W`. Not a plain `composer update` (`"^7.0"` would go to 7.3, and a fixed version would not move).
+    - On a production site (APP_ENV=production) `php artisan exment:update` asks "Are you sure you want to run this command?". **No is preselected**: press y, see that it shows "● Yes", then Enter. With Enter alone it says "Command cancelled." and the database isn't updated (run it again then).
+    - Finally run `php artisan migrate:status`: when nothing is Pending, the update is complete. `composer show exceedone/exment` shows the version.
+    - With Composer 2.9.0 or 2.9.1, run `composer self-update` first. If `composer update` stops with "security advisories", see "B. By commands" in [Update](/update).
+    - The fixes of Laravel and the other packages come with a `composer update` afterwards (it does not go to 7.3).
+    - The update batch (ExmentUpdate…): do not use it on 7.0 until a corrected one is out (with the present one, v1.4.0, the update of the database and the rest does not run to the end on 7.0); a site already updated with it runs `php artisan exment:update` once more.
+    - There is no database migration from v7.0.4 or later (there are from older versions).
+- Sites on 7.0.7 or older that still have `aacotroneo/laravel-saml2` in composer.json update with these four lines (without `-W`):
+
+    ```
+    composer remove --no-update aacotroneo/laravel-saml2
+    composer require --no-update "exceedone/exment:~7.0.9" "onelogin/php-saml:^4.6" "robrichards/xmlseclibs:^4.0.2"
+    composer update exceedone/exment exceedone/exment-admin-core onelogin/php-saml robrichards/xmlseclibs
+    php artisan exment:update
+    ```
+
+- On servers where commands of composer cannot be used, replace the files with **`exment_v7_0_9.zip`**. <span class="red bold">Do not unpack it over the present folder (its .env would replace yours).</span> Unpack it somewhere else, put the site into maintenance, copy the present `storage`, `.env`, `app/Exment`, `app/Admin` and the files of `public` and `config` you added or changed into it, swap the folders and run `php artisan exment:update`. See "D. Replacing the files with the zip" in [Update](/update). Sites with packages added with composer: use the composer steps. Not `exment.zip`, which is always the latest version and does not update a 7.0 site.
+- Until you can update: make read-only calculated columns normal (not read-only) in the form ("display only" does not store the result of the calculation). Set file and image columns to "display only" (the form is then saved, and files are not lost in this way). Meanwhile, after changing a quantity or the like, click outside the field and save only after the amount or total on the page has changed (saving at once may keep the previous amount).
+- Known: after pressing the trash button of a file (also when you choose "Cancel"), reload the page, then make your other changes and save (it will be corrected in the next version).
 - Known: in a public form that uses values in its URL, a value the page cannot show (such as one that is not among the choices) given for a read-only column may be saved although it is not shown. It will be corrected in the next version.
 - If you unpacked the zip as root, give all folders of the table (`storage`, `bootstrap/cache`, `.env`, and also `config`, `app`, `public`, `resources`) to the user of the web server (otherwise HTTP 500). After the update the dashboard still says that a new version is available: that is not a failure.
 1. Notes for the update
@@ -1170,10 +1241,32 @@ This version replaces 7.2.15, which was withdrawn. If you installed 7.2.15, just
 
 ## v6.2.23 (2026/12/22)
 - <span class="red bold">If your site ran v6.2.21 or v6.2.22 with forms that have read-only columns, please check your data after the update ("Notes for the update" below).</span> The 6.2 line gets security fixes only; this release is an exception, because data could be lost.
-- Take a backup, then update by the three lines below. Sites installed from the zip replace the files with **`exment_v6_2_23.zip`** (not `exment.zip`, which is always the latest version, 7.3 at present, and does not update a 6.2 site). The database is not updated.
-- <span class="red bold">Update with composer by these three lines on every 6.2 site (without `-W`).</span> A plain `composer update` may stop because of security advisories (newer versions of Composer), or not move a site whose version is fixed (the official zip): `composer require --no-update "exceedone/exment:~6.2.23"` → `composer update exceedone/exment exceedone/laravel-admin` → `php artisan exment:update`. Sites that still have `aacotroneo/laravel-saml2`: `composer remove --no-update aacotroneo/laravel-saml2` → `composer require --no-update "exceedone/exment:~6.2.23" "onelogin/php-saml:^4.6" "robrichards/xmlseclibs:^4.0.2"` → `composer update exceedone/exment exceedone/laravel-admin onelogin/php-saml robrichards/xmlseclibs` → `php artisan exment:update`. With Composer 2.9.0 or 2.9.1, run `composer self-update` first. Replacing the files by the zip loses your own code in `app/Exment` and `app/Admin` and the packages added with composer: use the composer way, or copy them, and keep the old folder.
-- <span class="red bold">On a production site (APP_ENV=production) `php artisan exment:update` asks "Are you sure you want to run this command?".</span> **No is preselected**: press y, see that it shows "● Yes", then Enter. With Enter alone it says "Command cancelled." and the database isn't updated (run it again then). Finally run `php artisan migrate:status`: when nothing is Pending, the update is complete. Do not use the update batch (ExmentUpdate...) on 6.2, 7.0 and 7.1 until a corrected one is out (it does not finish the update of the database). If you have used it, run `php artisan exment:update` once more.
-- Until you can update: make read-only calculated columns normal (not read-only) in the form ("display only" does not store the result of the calculation). Set file and image columns to "display only" (the form is then saved, and files are not lost in this way).
+- <span class="red bold">Take a backup first, then update every 6.2 site with these three lines in the folder of Exment.</span>
+
+    ```
+    composer require --no-update "exceedone/exment:~6.2.23"
+    composer update exceedone/exment exceedone/laravel-admin
+    php artisan exment:update
+    ```
+
+    - Without `-W`. A plain `composer update` may stop because of security advisories (newer versions of Composer), or not move a site whose version is fixed (the official zip).
+    - <span class="red bold">On a production site (APP_ENV=production) `php artisan exment:update` asks "Are you sure you want to run this command?".</span> **No is preselected**: press y, see that it shows "● Yes", then Enter. With Enter alone it says "Command cancelled." and the database isn't updated (run it again then).
+    - Finally run `php artisan migrate:status`: when nothing is Pending, the update is complete.
+    - With Composer 2.9.0 or 2.9.1, run `composer self-update` first.
+    - Do not use the update batch (ExmentUpdate...) on 6.2, 7.0 and 7.1 until a corrected one is out (it does not finish the update of the database). If you have used it, run `php artisan exment:update` once more.
+    - There is no database migration from v6.2.14 or later (there are from older versions). `php artisan exment:update` may add one menu item (the system performance log).
+- Sites that still have `aacotroneo/laravel-saml2` update with these four lines (without `-W`):
+
+    ```
+    composer remove --no-update aacotroneo/laravel-saml2
+    composer require --no-update "exceedone/exment:~6.2.23" "onelogin/php-saml:^4.6" "robrichards/xmlseclibs:^4.0.2"
+    composer update exceedone/exment exceedone/laravel-admin onelogin/php-saml robrichards/xmlseclibs
+    php artisan exment:update
+    ```
+
+- Sites installed from the zip replace the files with **`exment_v6_2_23.zip`** (not `exment.zip`, which is always the latest version, 7.3 at present, and does not update a 6.2 site). <span class="red bold">Do not unpack it over the present folder (its .env would replace yours).</span> Unpack it somewhere else, put the site into maintenance, copy the present `storage`, `.env`, `app/Exment`, `app/Admin` and the files of `public` and `config` you added or changed into it, swap the folders and run `php artisan exment:update`. Keep the old folder. See "D. Replacing the files with the zip" in [Update](/update). Sites with packages added with composer: use the composer steps.
+- Until you can update: make read-only calculated columns normal (not read-only) in the form ("display only" does not store the result of the calculation). Set file and image columns to "display only" (the form is then saved, and files are not lost in this way). Meanwhile, after changing a quantity or the like, click outside the field and save only after the amount or total on the page has changed (saving at once may keep the previous amount).
+- Known: after pressing the trash button of a file (also when you choose "Cancel"), reload the page, then make your other changes and save (it will be corrected in the next version).
 1. Notes for the update
     - <span class="red bold">Files that are gone</span>: when a record could not be saved and a file or image was replaced in the same save, the file before may have been deleted from the disk (the record still points to it). Put the file from a backup taken before back at the same path, and the link opens again ([#3364](https://github.com/exceedone/exment/pull/3364))
     - <span class="red bold">Calculated values that are wrong</span>: read-only calculated columns stayed empty on a new record and kept their old value on an edit. Empty ones: open the record and save it (the page still shows it empty). Old values: opening and saving is not enough; type another value in a column the formula reads, then the right one again, see the result change, and save (the same number again is not enough). If the formula reads a value of another table (such as a price), today's value is used: look at records that need the value of their time. Formulas with % or functions and sums over child rows: enter the source value again and save ([#3364](https://github.com/exceedone/exment/pull/3364))

@@ -109,7 +109,8 @@ php artisan exment:update
 ~~~
 
 - 새 버전이 나온 직후에는 아직 찾지 못할 수 있습니다. 그때는 10~20분 기다린 뒤에 다시 실행하십시오.
-- 운영 사이트(`APP_ENV=production`)에서는 데이터베이스를 바꾸기 전에 확인하는 질문이 나옵니다. 화면이 없는 곳(스크립트·cron·CI)에서 실행할 때는 `php artisan exment:update --force`를 쓰십시오.
+- (7.0~7.3 사이트) `composer update`가 "security advisories"로 멈출 때는 composer.json의 config → audit → ignore를 보세요. 아무것도 없으면 `composer config audit.ignore PKSA-2q83-1815-s24b`를 실행한 뒤 다시 합니다. 이미 번호가 있으면 지워지지 않도록 그 목록에 추가하세요(tcpdf에 관한 알림입니다. 공식 zip 사이트에는 처음부터 들어 있습니다). 멈춰도 사이트는 이전 버전 그대로입니다. 7.3.12 이후 사이트는 그대로 `php artisan exment:update`를 실행해도 이를 고쳐서 업데이트합니다.
+- 운영 사이트(`APP_ENV=production`)에서는 데이터베이스를 바꾸기 전에 확인하는 질문이 나옵니다. 화면이 없는 곳(스크립트·cron·CI)에서 실행할 때는 `php artisan exment:update --force`를 쓰십시오. 6.2, 7.0, 7.1에서는 `--force`를 쓸 수 없습니다. `php artisan exment:update`를 실행한 뒤 `php artisan migrate --force`를 실행하십시오.
 
 **임대 서버(Xserver 등)일 때**
 
@@ -120,6 +121,31 @@ php artisan exment:update
 매일 새 버전이 있는지를 조사하여, 있으면 업데이트 배치를 실행합니다. 설정 방법은 [자동 업데이트](/ko/update_auto)를 보십시오.
 
 - 자동 업데이트로 올라가는 것은 "일반 업데이트"로 올라가는 범위뿐입니다. **v6에서 v7과 같은 큰 버전의 경계는 올라가지 않습니다**. 자세한 내용은 아래의 "[버전 번호와 올라가는 범위](/ko/update?id=버전-번호와-올라가는-범위)"를 보십시오.
+
+#### D. zip으로 교체한다(composer 명령을 쓸 수 없을 때)
+zip으로 설치한 사이트는 먼저 백업한 뒤 다음과 같이 합니다(지금 버전 계열의 zip, 예: 6.2 사이트는 `exment_v6_2_23.zip`. [다운로드](https://exment.net/download/)를 보세요).
+
+<span class="red bold">지금 폴더 위에 압축을 풀지 마십시오(zip 안의 `.env`로 데이터베이스 설정과 `APP_KEY`가 바뀝니다).</span>
+
+1. zip을 다른 곳에 풉니다.
+2. 지금 사이트를 유지보수 표시로 합니다.
+
+    ```
+    php artisan down --render="errors::503"
+    ```
+
+3. 새 폴더의 `storage`를 지우고, 지금의 `storage`·`.env`·`app/Exment`·`app/Admin`과 직접 추가·변경한 `public`·`config` 파일을 복사합니다(소유자와 권한도 같게). `bootstrap/cache/*.php`를 지웁니다(폴더는 남깁니다).
+4. 폴더 이름을 바꿉니다(오래된 폴더는 남깁니다).
+5. 새 폴더에서 다음을 실행합니다. `migrate:status`에 Pending이 없는 것을 확인한 뒤 `up` 합니다.
+
+    ```
+    php artisan exment:update
+    php artisan migrate:status
+    php artisan up
+    ```
+
+- 오래된 폴더로 되돌렸을 때도 `php artisan up`을 실행하십시오.
+- composer로 부품을 추가한 사이트(SAML·LDAP·S3 등)는 composer 절차로 업데이트하십시오.
 
 ### 오래된 버전에서 올릴 때
 다음 버전의 경계에는 손으로 하는 절차가 있습니다. 업데이트 배치나 자동 업데이트로는 올라가지 않습니다.  

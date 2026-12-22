@@ -100,6 +100,8 @@ This site is in production (APP_ENV=production). To update its database without 
     php artisan exment:update --force
     ~~~
 
+    6.2・7.0・7.1 では `--force` は使えません。`php artisan exment:update` のあとに `php artisan migrate --force` を実行してください。
+
 3. **終わったら確かめる**
 
     - 赤い文字のエラーが出ていないこと

@@ -47,6 +47,7 @@ composer config audit.ignore PKSA-2q83-1815-s24b && composer remove --no-update 
 It goes on without asking "Go on?". **From 7.3.12, 7.2.16 and 8.0, `exment:update` does not ask, so it is not needed** (adding it does no harm).
 
 - On 7.3.10 / 7.2.14 or earlier, a production site (`APP_ENV=production` in `.env`, which every site installed from the screen has) is asked "Update the database now?", and where nobody can answer (a script, cron, the auto update, SSH without a terminal) it stops without changing anything. So add `--force` on those versions.
+- `--force` cannot be used on 6.2, 7.0 and 7.1: there, run `php artisan exment:update`, then `php artisan migrate --force`.
 
 ## If you update automatically
 If you run exment.net's update files (ExmentUpdateLinux.sh and so on) automatically with cron or Task Scheduler: files downloaded before December 14, 2026 may have stopped just before the database update. Replace the file with the new one (line 2 says `v1.4.0` or later) and run it once yourself. How to tell: [If you update automatically](/update_auto_force).
