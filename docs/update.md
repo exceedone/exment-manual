@@ -45,6 +45,8 @@ There are three ways. All of them do the same things (backup → get the new pro
 **Sites on 7.3.10 / 7.2.14 or earlier** may need a separate step once, the first time (with the usual steps the site may stay on the previous version without any error, or `composer update` may stop on Composer 2.9 or later). See the quick answer in [Updating Exment](/update_vs_upgrade).
 
 #### A. The update batch (recommended)
+> <span class="red bold">Sites on Exment 6.2, 7.0 and 7.1</span>: please do not use the update batch for now. It may not finish the update of the database (a corrected batch is being prepared). Update by the commands in the release note of the version. If you have already updated with the batch, run `php artisan exment:update` once more (answer yes if it asks for a confirmation), and check that `php artisan migrate:status` shows no Pending.
+
 **(1) Download the batch (the first time only)**
 
 Put it in the folder where Exment is installed (the root directory of the project).
