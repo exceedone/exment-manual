@@ -48,7 +48,7 @@ Exment を新しいバージョンにアップデートする手順を説明し�
 **7.3.10・7.2.14 以前のサイト**は、最初の 1 回だけ、別の手順が要ることがあります（いつもの手順では、エラーが出ずに前の版のままになったり、Composer 2.9 以上で `composer update` が止まったりします）。手順は[Exment の更新](/ja/update_vs_upgrade)の早見表をご覧ください。
 
 #### A. アップデートバッチ（おすすめ）
-> <span class="red bold">Exment 6.2・7.0・7.1 のサイトへ</span>：2 行目が `v1.4.1` 以上のアップデートバッチをお使いください。それより前のバッチで更新したサイトは、`php artisan exment:update` をもう 1 回実行し（確認の質問が出たら yes）、`php artisan migrate:status` に Pending が残っていないことを確かめてください。
+> <span class="red bold">Exment 6.2・7.0・7.1 のサイトへ</span>：2 行目が `v1.4.1` 以上のアップデートバッチをお使いください（Linux・Xserver・さくら）。Windows 用（ExmentUpdateWindows.bat）は、まだ `v1.4.0` です。Windows 用は確かめ中です。6.2・7.0・7.1 のサイトは、コマンドで更新してください。それより前のバッチで更新したサイトは、`php artisan exment:update` をもう 1 回実行し（確認の質問が出たら yes）、`php artisan migrate:status` に Pending が残っていないことを確かめてください。
 
 **(1) バッチをダウンロードする（初回のみ）**
 
@@ -105,7 +105,7 @@ ExmentUpdateWindows.bat
 - 新しいプログラムの取得と置き換え
 - データベースの更新
 
-Exment 6.2・7.0・7.1 のサイトは、2 行目が `v1.4.1` 以上のバッチをお使いください（ほかの版は `v1.4.0` 以上）。v1.4.1 は、これらの版でもデータベースを更新します。また、6.2 で新しい Composer（2.9 以上）が `composer update` を止めたときは、Exment だけを更新します（Laravel などは上がりません）。
+Exment 6.2・7.0・7.1 のサイトは、2 行目が `v1.4.1` 以上のバッチをお使いください（ほかの版は `v1.4.0` 以上）。v1.4.1 は、これらの版でもデータベースを更新します。Windows 用（ExmentUpdateWindows.bat）は、まだ `v1.4.0` です。Windows 用は確かめ中です。6.2・7.0・7.1 のサイトは、コマンドで更新してください。また、6.2 で新しい Composer（2.9 以上）が `composer update` を止めたときは、Exment だけを更新します（Laravel などは上がりません）。
 
 #### B. コマンドで行う
 先に、上記の「2. バックアップを取る」を行ってください。  

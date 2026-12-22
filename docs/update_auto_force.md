@@ -50,7 +50,7 @@ This site is in production (APP_ENV=production). To update its database without 
 `--force` means "go ahead without asking".  
 The files from before December 14, 2026 do not add `--force`, so when they run automatically, they stop here. The new files published on December 14, 2026 (line 2 says `v1.4.0`) add `--force`.
 
-On Exment 6.2, 7.0 and 7.1, `exment:update` has no `--force` option (these versions go ahead without asking). The files whose line 2 says `v1.4.0` add `--force` on these versions too, so they print `The "--force" option does not exist.` and stop just before the database update. On these versions, use a file whose line 2 says `v1.4.1` or later (it adds `--force` only on the versions that have it). Also, on a production site (`APP_ENV=production`), `exment:update` of these versions ends as a success even when its inner `migrate` is refused (when it runs automatically). `v1.4.1` then runs `php artisan migrate --force`, and at the end checks that no database update is left.
+On Exment 6.2, 7.0 and 7.1, `exment:update` has no `--force` option (these versions go ahead without asking). The files whose line 2 says `v1.4.0` add `--force` on these versions too, so they print `The "--force" option does not exist.` and stop just before the database update. On these versions, use a file whose line 2 says `v1.4.1` or later (it adds `--force` only on the versions that have it). The file for Windows (ExmentUpdateWindows.bat) is still `v1.4.0`: it is being checked. On Windows, update sites on 6.2, 7.0 and 7.1 by the commands. Also, on a production site (`APP_ENV=production`), `exment:update` of these versions ends as a success even when its inner `migrate` is refused (when it runs automatically). `v1.4.1` then runs `php artisan migrate --force`, and at the end checks that no database update is left.
 
 - The old files still print `Finish Update!` at the end, so it looks as if the update worked.
 - If you use the auto update (ExmentAutoUpdate.bash and so on), it does not fix itself the next day: the program is already the new version, so it decides "there is no new version" and does nothing.
@@ -84,7 +84,7 @@ If you are not sure, do "How to fix it" below. Doing it on a site that did not s
     On Windows, download [ExmentUpdateWindows.bat](https://exment.net/downloads/cmd/ExmentUpdateWindows.bat) and replace the old file in the Exment folder.
 
     - If you had changed `composer_path` (where composer is) or `home_path` (the home folder on Xserver) in the old file, write the same in the new file (in the example above, the old file is kept as `ExmentUpdateLinux.sh.old`).
-    - Check that line 2 of the new file says `v1.4.0` or later (`v1.4.1` or later for sites on Exment 6.2, 7.0 and 7.1).
+    - Check that line 2 of the new file says `v1.4.0` or later (`v1.4.1` or later for sites on Exment 6.2, 7.0 and 7.1; for Windows, see above).
 
 2. **Run it once yourself.**
 
