@@ -360,6 +360,7 @@ A one-line text, multi-line text, email or URL column can keep its values encryp
     - The key is not in the database and not in a backup. **If the key is lost, the encrypted values cannot be read again.** Keep a copy of it in a safe place apart from the server.
 2. Turn on "Encrypted columns" in Feature management (off at first).
 3. Set "Store encrypted" of the column to YES. The values already there are encrypted in the background (to do it at once: `php artisan exment:encrypt-column table_name column_name`). NO converts them back.
+    - Switch it (YES or NO), and run this command, in [maintenance mode](/maintenance), while nobody saves records: what is saved during the conversion may be replaced by the former value. For the steps, see [Encrypted columns](/column_encrypted).
 
 ### What it cannot do
 An encrypted column cannot be used for a partial search, sorting, totals, charts, formulas or the full-text search, and cannot be used with "Search index", "Unique" or "Multiple".

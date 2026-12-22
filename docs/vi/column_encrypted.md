@@ -70,6 +70,13 @@ Plugin hoặc script đọc dữ liệu sẽ nhận được giá trị thật.
 ```
 php artisan exment:encrypt-column (tên bảng) (tên cột)
 ```
+- Hãy chuyển đổi (YES hoặc NO) và chạy lệnh này trong [chế độ bảo trì](/vi/maintenance), khi không có ai lưu dữ liệu: nội dung được lưu trong lúc chuyển có thể trở về giá trị cũ.
+    1. Bật chế độ bảo trì. Nếu không có trong menu, trước tiên hãy bật "Chế độ bảo trì" ở [Quản lý tính năng](/vi/feature).
+    2. Đổi "Lưu ở dạng mã hóa" của cột rồi lưu.
+    3. Chạy lệnh ở trên.
+    4. Khi lệnh chạy xong, hãy kết thúc bảo trì.
+- Những người vẫn vào được khi bảo trì (ví dụ quản trị viên hệ thống) cũng không lưu dữ liệu cho đến khi xong.
+- Nếu không dùng được máy chủ, chắc chắn nhất là nhờ quản trị viên máy chủ chạy lệnh ở bước 3. Nếu không nhờ được, hãy bỏ chọn "Dừng hàng đợi" ở bước 1 (khi hàng đợi bị dừng, việc chuyển sẽ không tiếp tục). Khi worker thực hiện việc chuyển, màn hình không cho biết khi nào xong, nên với bảng có nhiều bản ghi, hãy dành dư thời gian.
 - Tắt "Mã hóa cột" trong Quản lý tính năng không làm thay đổi các cột đã mã hóa (vẫn đọc được, và được mã hóa khi lưu). Để chuyển lại, đặt "Lưu ở dạng mã hóa" của cột thành NO.
 
 ## Khóa, sao lưu và khôi phục

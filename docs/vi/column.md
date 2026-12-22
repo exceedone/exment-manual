@@ -310,6 +310,7 @@ Cột văn bản một dòng, nhiều dòng, email hoặc URL có thể lưu gi�
     - Khóa không nằm trong cơ sở dữ liệu và bản sao lưu. **Nếu mất khóa, các giá trị đã mã hóa sẽ không đọc lại được.** Hãy giữ một bản sao ở nơi an toàn, tách khỏi máy chủ.
 2. Bật "Mã hóa cột" trong Quản lý chức năng (mặc định tắt).
 3. Đặt "Lưu ở dạng mã hóa" của cột là YES. Các giá trị đã có được mã hóa ở chế độ nền (làm ngay: `php artisan exment:encrypt-column tên_bảng tên_cột`). Chọn NO sẽ chuyển lại.
+    - Hãy chuyển đổi (YES hoặc NO) và chạy lệnh này trong [chế độ bảo trì](/vi/maintenance), khi không có ai lưu dữ liệu: nội dung được lưu trong lúc chuyển có thể trở về giá trị cũ. Các bước có ở trang [Cột mã hóa](/vi/column_encrypted).
 
 ### Những gì không làm được
 Cột đã mã hóa không dùng được cho tìm kiếm một phần, sắp xếp, tổng hợp, biểu đồ, công thức hay tìm kiếm toàn văn, và không dùng cùng "Chỉ mục tìm kiếm", "Duy nhất" hay "Chọn nhiều".

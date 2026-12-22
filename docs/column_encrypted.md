@@ -70,6 +70,13 @@ A plugin or a script that reads the data gets the real value.
 ```
 php artisan exment:encrypt-column (table name) (column name)
 ```
+- Switch it (YES or NO), and run this command, in [maintenance mode](/maintenance), while nobody saves records: what is saved during the conversion may be replaced by the former value.
+    1. Start the maintenance mode. If it is not in the menu, turn on "Maintenance mode" in [Feature Management](/feature) first.
+    2. Change "Store encrypted" of the column and save.
+    3. Run the command above.
+    4. When the command has finished, end the maintenance.
+- People who can still get in (system administrators, for example) must not save records either until it is done.
+- If you cannot use the server, it is safest to ask its administrator to run the command of step 3. If that is not possible, clear "Stop the queue" in step 1 (the conversion does not go on while the queue is stopped). When a worker does the conversion, the screen does not show when it is done: allow plenty of time for a table with many records.
 - Turning "Encrypted columns" off in Feature Management does not change columns already encrypted (they are read, and encrypted when saved). To convert one back, set its "Store encrypted" to NO.
 
 ## Keys, backup and restore
