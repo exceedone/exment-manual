@@ -28,19 +28,22 @@ It depends on your current version and the version you want.
 
 | Current version | What to do |
 |---|---|
+| **Within 6.2** (6.2.x → 6.2.23) | Not "v6.x or lower to v7" below. Use the commands (three lines) of v6.2.23 in the [release notes](/release_note), or "D. Replacing the files with the zip" below |
+| **Within 7.0 or 7.1** (7.0.x → 7.0.9, 7.1.x → 7.1.6) | Not a plain `composer update`: use the commands of v7.0.9 or v7.1.6 in the [release notes](/release_note), or "D. Replacing the files with the zip" below |
 | **v7.x** (a newer v7) | The "[usual update](/update?id=The-usual-update)" below. <span class="red bold">But v7.2.x → v7.3.0 or higher: see [Update to v7.3](/update/v7_3_0)</span> (`composer update` alone stays on v7.2) |
-| **v6.x or lower** | First the steps in "[Updating from an old version](/update?id=Updating-from-an-old-version)" below |
+| **v6.x or lower to v7** | First the steps in "[Updating from an old version](/update?id=Updating-from-an-old-version)" below |
 
 - From v7.0.x to v7.1.0 or higher, <span class="red bold">the screen design becomes "Modern".</span> To go back to the previous look, select "Classic" in the [Screen design](/system_setting?id=screen-design) of the system setting.
 
 ### The usual update
-There are three ways. All of them do the same things (backup → get the new program → update the database).
+There are four ways. All of them do the same things (backup → get the new program → update the database).
 
 | Way | For whom |
 |---|---|
 | **A. The update batch (recommended)** | You want to run one file on the server |
 | **B. By commands** | You want to run each step yourself |
 | **C. The auto update** | You want new versions installed every day by themselves ([auto update](/update_auto)) |
+| **D. Replacing the files with the zip** | Commands of composer cannot be used (sites installed from the zip) |
 
 **Sites on 7.3.10 / 7.2.14 or earlier** may need a separate step once, the first time (with the usual steps the site may stay on the previous version without any error, or `composer update` may stop on Composer 2.9 or later). See the quick answer in [Updating Exment](/update_vs_upgrade).
 
@@ -113,6 +116,7 @@ php artisan exment:update
 ~~~
 
 - Right after a release, the newest version may not be found yet. Wait 10 to 20 minutes and run the commands again.
+- (Sites on 7.0 to 7.3) If `composer update` stops with "security advisories", look at config → audit → ignore in composer.json. If there is nothing, run `composer config audit.ignore PKSA-2q83-1815-s24b` and run the update again. If there are ids already, add this one to the list so that they are kept (the advisory is about tcpdf; sites from the official zip have it from the start). The site stays on the version it had when it stops. Sites on 7.3.12 or later may instead go on to `php artisan exment:update`, which corrects it and updates.
 - If you run them from a script or cron, see the quick answer in [Updating Exment](/update_vs_upgrade) (some versions need an extra option).
 
 **On a rental server (Xserver, etc.)**
@@ -124,6 +128,32 @@ php artisan exment:update
 Every day it checks for a new version and, when there is one, runs the update batch. See [auto update](/update_auto) for how to set it up.
 
 - The auto update only goes as far as the usual update. **It does not cross a major version, such as v6 to v7**. See "[Version numbers and how far an update goes](/update?id=Version-numbers-and-how-far-an-update-goes)" below.
+
+#### D. Replacing the files with the zip (when commands of composer cannot be used)
+Sites installed from the zip: take a backup first, then do as follows. Use the zip of the series of your present version (for a 6.2 site `exment_v6_2_23.zip` and so on; see the table of the [download page](https://exment.net/download/)).
+
+<span class="red bold">Do not unpack it over the present folder (the `.env` in the zip would replace the database settings and `APP_KEY`).</span>
+
+1. Unpack the zip somewhere else.
+2. Put the present site into maintenance:
+
+    ```
+    php artisan down --render="errors::503"
+    ```
+
+3. Delete `storage` in the new folder, and copy the present `storage`, `.env`, `app/Exment`, `app/Admin` and the files of `public` and `config` you added or changed into it (with the same owner and permissions). Empty `bootstrap/cache/*.php` (keep the folder).
+4. Swap the names of the folders (keep the old folder).
+5. In the new folder run the following. Run `up` after `migrate:status` shows nothing Pending.
+
+    ```
+    php artisan exment:update
+    php artisan migrate:status
+    php artisan up
+    ```
+
+- If you go back to the old folder, run `php artisan up` there too.
+- On a production site (APP_ENV=production) `php artisan exment:update` asks "Are you sure you want to run this command?". No is preselected: press y, see that it shows "● Yes", then Enter.
+- Sites with packages added with composer (SAML, LDAP, S3...) update with the composer steps.
 
 ### Updating from an old version
 These version borders have manual steps. The update batch and the auto update do not cross them.  

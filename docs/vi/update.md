@@ -109,7 +109,8 @@ php artisan exment:update
 ~~~
 
 - Ngay sau khi phát hành, có thể chưa tìm thấy phiên bản mới nhất. Hãy chờ 10–20 phút rồi chạy lại.
-- Trên site production (`APP_ENV=production`), sẽ có câu hỏi xác nhận trước khi thay đổi cơ sở dữ liệu. Ở nơi không có terminal (script, cron, CI), hãy dùng `php artisan exment:update --force`.
+- (Trang 7.0–7.3) Nếu `composer update` dừng với "security advisories", hãy xem config → audit → ignore trong composer.json. Nếu không có gì, chạy `composer config audit.ignore PKSA-2q83-1815-s24b` rồi cập nhật lại. Nếu đã có mã, hãy thêm mã này vào danh sách để các mã cũ không mất (đây là thông báo về tcpdf; trang từ zip chính thức đã có sẵn). Khi bị dừng, trang vẫn ở phiên bản cũ. Trang từ 7.3.12 trở đi có thể chạy luôn `php artisan exment:update`, lệnh này sẽ sửa và cập nhật.
+- Trên site production (`APP_ENV=production`), sẽ có câu hỏi xác nhận trước khi thay đổi cơ sở dữ liệu. Ở nơi không có terminal (script, cron, CI), hãy dùng `php artisan exment:update --force`. Ở 6.2, 7.0 và 7.1 không dùng được `--force`: hãy chạy `php artisan exment:update`, rồi chạy `php artisan migrate --force`.
 
 **Với máy chủ thuê (Xserver, v.v.)**
 
@@ -120,6 +121,31 @@ php artisan exment:update
 Mỗi ngày kiểm tra xem có phiên bản mới không, nếu có thì chạy batch cập nhật. Cách cài đặt vui lòng xem [cập nhật tự động](/vi/update_auto).
 
 - Cập nhật tự động chỉ lên được trong phạm vi của cập nhật thông thường. **Không vượt qua phiên bản major, ví dụ từ v6 lên v7**. Xem "[Số phiên bản và phạm vi cập nhật](/vi/update?id=Số-phiên-bản-và-phạm-vi-cập-nhật)" ở dưới.
+
+#### D. Thay bằng zip (khi không dùng được lệnh composer)
+Trang cài từ zip: trước tiên hãy sao lưu, rồi làm như sau (zip của dòng phiên bản hiện tại, ví dụ trang 6.2 dùng `exment_v6_2_23.zip`; xem [trang tải về](https://exment.net/download/)).
+
+<span class="red bold">Không giải nén đè lên thư mục hiện tại (tệp `.env` trong zip sẽ thay thiết lập cơ sở dữ liệu và `APP_KEY`).</span>
+
+1. Giải nén zip ở nơi khác.
+2. Đưa trang hiện tại vào chế độ bảo trì:
+
+    ```
+    php artisan down --render="errors::503"
+    ```
+
+3. Xóa `storage` trong thư mục mới, rồi sao chép `storage`, `.env`, `app/Exment`, `app/Admin` hiện tại và các tệp của `public`, `config` mà bạn đã thêm hoặc sửa vào đó (cùng chủ sở hữu và quyền). Xóa `bootstrap/cache/*.php` (giữ lại thư mục).
+4. Đổi tên các thư mục (giữ lại thư mục cũ).
+5. Trong thư mục mới, chạy các lệnh sau; chỉ chạy `up` sau khi `migrate:status` không còn Pending:
+
+    ```
+    php artisan exment:update
+    php artisan migrate:status
+    php artisan up
+    ```
+
+- Khi quay lại thư mục cũ, cũng hãy chạy `php artisan up` ở đó.
+- Trang đã thêm gói bằng composer (SAML, LDAP, S3...) hãy cập nhật theo các bước composer.
 
 ### Nâng từ phiên bản cũ
 Ở các mốc phiên bản sau có các bước làm thủ công. Batch cập nhật và cập nhật tự động không vượt qua được.  

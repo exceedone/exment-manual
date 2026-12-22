@@ -870,6 +870,50 @@
 1. 不具合修正
     - v7.1.2 で変えた Windows の 7-Zip のコマンドで、パスに `%` や `!` があるとバックアップ・リストアが動かないことがある問題を直しました（元のコマンドに戻し、パスワードが英数字だけかを確かめてから使います）（[#1855](https://github.com/exceedone/exment/pull/1855)）
 
+## v7.1.6 (2026/12/22)
+- <span class="red bold">v7.1.4・v7.1.5 で、読み取り専用の列があるフォームを使っていたサイトは、更新のあとにデータを確かめてください（下の「更新のときの注意」）。</span>7.1 系はセキュリティの直しだけを出していますが、データがなくなることがあるための例外の版です。
+- バックアップを取ってから、Exment のフォルダーで次を実行します（どの 7.1.x も、公式の zip で入れたサイトも同じです）。
+
+    ```
+    php artisan down --render="errors::503"
+    composer require --no-update "exceedone/exment:~7.1.6"
+    composer update exceedone/exment exceedone/exment-admin-core
+    php artisan exment:update
+    php artisan up
+    ```
+
+    - `-W` は付けません。ふつうの `composer update` は使いません（`"^7.1"` だと 7.3 に上がり、版が固定されていると動きません）。
+    - 本番のサイト（APP_ENV=production）では、`php artisan exment:update` が「Are you sure you want to run this command?」と聞きます。**はじめは No** なので、y を押して「● Yes」になったのを見てから Enter を押してください。そのまま Enter を押すと「Command cancelled.」と出て、データベースは更新されません（そのときは、もう一度実行してください）。
+    - 最後に `php artisan migrate:status` を実行し、Pending がなければ完了です。版は `composer show exceedone/exment` で確かめられます。
+    - Composer 2.9.0・2.9.1 では、先に `composer self-update` をしてください。`composer update` が「security advisories」で止まるときは、[アップデート](/ja/update)の「B. コマンドで行う」をご覧ください。
+    - Laravel などほかの部品の直しは、そのあとの `composer update` で入ります（7.3 には上がりません）。
+    - アップデートバッチ（ExmentUpdate〜）は、7.1 では、直した版が出るまで使わないでください（今の v1.4.0 は、7.1 でデータベースなどの更新が最後まで進みません）。すでにバッチで更新したサイトは、`php artisan exment:update` をもう 1 回実行してください。
+    - データベースの更新は、v7.1.2 以降からはありません（それより前からは、あります）。
+- 7.1.4 以前で、composer.json に `aacotroneo/laravel-saml2` が残っているサイトは、次の 4 行で更新します（`-W` は付けません）。
+
+    ```
+    composer remove --no-update aacotroneo/laravel-saml2
+    composer require --no-update "exceedone/exment:~7.1.6" "onelogin/php-saml:^4.6" "robrichards/xmlseclibs:^4.0.2"
+    composer update exceedone/exment exceedone/exment-admin-core onelogin/php-saml robrichards/xmlseclibs
+    php artisan exment:update
+    ```
+
+- composer のコマンドを使えないサーバーでは、**`exment_v7_1_6.zip`** で差しかえます。<span class="red bold">今のフォルダーの上に展開しないでください（.env が置きかわります）。</span>別の場所で展開し、メンテナンスの表示にしてから、今の `storage`・`.env`・`app/Exment`・`app/Admin`・自分で足した・変えた `public` と `config` のファイルをコピーして入れかえ、`php artisan exment:update` を実行します。手順は[アップデート](/ja/update)の「D. zip で差しかえる」をご覧ください。composer で部品を足したサイトは composer の手順で。`exment.zip` は使いません（いつも最新の版なので、7.1 のサイトの更新にはなりません）。
+- 更新できるまで：読み取り専用の計算の列は、フォームの設定で通常（読み取り専用でない）にしてください（「表示のみ」は計算の結果を保存しません）。ファイル・画像の列は「表示のみ」にしてください（保存でき、この件でファイルが消えることもありません）。そのあいだは、数量などを変えたら、欄の外をクリックして、金額や合計が変わったのを見てから、保存してください（すぐに保存すると、前の金額のまま保存されることがあります）。
+- 分かっていること：ファイルのゴミ箱のボタンを押したら（「取消」を選んだときも）、画面を読みなおしてから、ほかの所を直して保存してください（次の版で直します）。
+- 分かっていること：「URL の値を使う」公開フォームで、読み取り専用の列に、選択肢にない値などが URL で渡されると、画面には出ないまま保存されることがあります。次の版で直します。
+- zip を root で展開したときは、表のフォルダー（`storage`・`bootstrap/cache`・`.env`、それに `config`・`app`・`public`・`resources`）をすべて Web サーバーのユーザーのものにしてください（そうしないと HTTP 500 になります）。更新のあとも、ダッシュボードに「新しいバージョンがあります」と出ますが、失敗ではありません。
+1. 更新のときの注意
+    - <span class="red bold">消えたファイル</span>：保存できなかったとき、同じ保存でファイル・画像を入れかえていると、前のファイルがディスクから消えていることがあります（データはそのファイルを指したまま）。その前に取ったバックアップのファイルを同じ場所にもどすと、リンクがまた開きます（[#3369](https://github.com/exceedone/exment/pull/3369)）
+    - <span class="red bold">ちがう計算の値</span>：読み取り専用の計算の列が、新しいデータでは空のまま、編集では前の値のままでした。空のものは、データを開いて保存すると正しくなります（開いた画面では空のままです）。前の値のものは、開いて保存するだけでは直りません。式が読む列に別の値を入れてから正しい値にもどし、結果が変わるのを見てから保存してください（同じ数を入れ直すだけでは直りません）。式がほかのテーブルの値（値段など）を読むときは今の値で計算されるので、そのときの値が要るデータは目で確かめてください。% や関数の式と、子のデータの合計は、もとの値を入れ直して保存します（[#3369](https://github.com/exceedone/exment/pull/3369)）
+    - <span class="red bold">空の読み取り専用の列</span>：コピーしたデータと、URL で値を渡した公開フォームから来たデータ（[#3369](https://github.com/exceedone/exment/pull/3369)）
+    - 見つけるためのスクリプト（読むだけ）：`readonly_check.php`（[v7.1.6 のリリース](https://github.com/exceedone/exment/releases/tag/v7.1.6)の Assets、SHA-256 `b2c914b551d62df67489231b980d6f6f3d3461d141574d897def174657b78985`）。サイトのフォルダー（`artisan` のある所）に置き、サイトのユーザーで `php readonly_check.php files|calc|empty YYYY-MM-DD`（7.1.4 か 7.1.5 にした日）と実行します。結果は CSV（Excel で開けます）。`files` は GONE（行はあるがファイルがない）・NO ROW（行もない）・UNUSED（データに付いていないファイル）を出します（ほかの理由でなくなったファイルも出ます。ごみ箱は見ません）。`calc` は更新のあとに、DIFFERENT・EMPTY・NOT CHECKED を出します（ほかのテーブルを読む式は、見ないで直さないでください）。`empty` は手がかりだけです。データベースもファイルも変えません
+1. 不具合の修正
+    - 読み取り専用のファイル・画像の列があるフォーム：ファイルがあるデータを保存できませんでした（「複数のファイル」の列では、ファイルがなくても。新しいデータ・公開フォームも）。その失敗した保存で、同じフォームの編集できるファイル・画像の列（1 つのファイル）を入れかえていると、前のファイルがディスクから消えていました。読み取り専用のファイルそのものと、ほかの値は変わっていませんでした（[#3369](https://github.com/exceedone/exment/pull/3369)）
+    - 読み取り専用の計算の列：編集では前の値のまま、新しいデータでは空のままでした（エラーは出ませんでした）。データを保存するとき、式が読む値が変わったとき・列が空のとき・新しいデータのときに、サーバーで式を計算し直すようにしました。そうでないときは、保存されている値をそのまま残します（ほかのテーブルの値があとで変わっていても。7.1.4 より前と同じです）。ページでしか計算できない式（%、round() などの関数）と、子のデータの合計は、ページが送った値を保存します（[#3369](https://github.com/exceedone/exment/pull/3369)）
+    - データのコピーと、公開フォームに URL で渡した値：読み取り専用の列が空で保存されていました（[#3369](https://github.com/exceedone/exment/pull/3369)）
+    - リストア：サイトの実行ファイルの場所（`EXMENT_MYSQL_BIN_DIR`・`EXMENT_COMPOSER_PATH`）を、バックアップの `.env` の値で上書きしないようにしました（[#3001](https://github.com/exceedone/exment/pull/3001)）
+
 ## v7.1.5 (2026/12/13)
 - <span class="red bold">セキュリティの直しだけの版です。</span>7.1 系は 2027-03-31 まで、セキュリティの直しだけを出します。7.3 か 8.0 への移行をおすすめします。
 - 下の「更新のときの注意」の手順のあと、`composer update` と `php artisan exment:update` を実行してください（zip で入れたサイトは差しかえ）。データベースの更新はありません。
@@ -993,8 +1037,35 @@
 
 ## v7.0.9 (2026/12/22)
 - <span class="red bold">v7.0.7・v7.0.8 で、読み取り専用の列があるフォームを使っていたサイトは、更新のあとにデータを確かめてください（下の「更新のときの注意」）。</span>7.0 系はセキュリティの直しだけを出していますが、データがなくなることがあるための例外の版です。
-- `php artisan down --render="errors::503"` → `composer require --no-update "exceedone/exment:~7.0.9"` → `composer update exceedone/exment exceedone/exment-admin-core` → `php artisan exment:update` → `php artisan up`（`-W` は付けません。どの 7.0.x も、公式の zip で入れたサイトも同じです）。ふつうの `composer update` は使いません（`"^7.0"` だと 7.3 に上がり、版が固定されていると動きません）。Composer 2.9.0・2.9.1 では先に `composer self-update`。Laravel などほかの部品の直しは、そのあとの `composer update` で入ります（7.3 には上がりません）。最後に版（`composer show exceedone/exment`）を確かめてください。7.0.7 以前で `aacotroneo/laravel-saml2` が残っているサイトは、`composer remove --no-update aacotroneo/laravel-saml2` → `composer require --no-update "exceedone/exment:~7.0.9" "onelogin/php-saml:^4.6" "robrichards/xmlseclibs:^4.0.2"` → `composer update exceedone/exment exceedone/exment-admin-core onelogin/php-saml robrichards/xmlseclibs` → `php artisan exment:update`。composer のコマンドを使えないサーバーでは、**`exment_v7_0_9.zip`** をほかの場所で展開し、今の `storage`・`.env`・`app/Exment`・`app/Admin`・自分で足した・変えた `public` と `config` のファイルをコピーしてから、フォルダーを入れかえます（composer で部品を足したサイトは composer の手順で）。`exment.zip` は使いません（いつも最新の版なので、7.0 のサイトの更新にはなりません）。データベースの更新はありません。本番のサイト（APP_ENV=production）では、`php artisan exment:update` が「Are you sure you want to run this command?」と聞きます。**はじめは No** なので、y を押して「● Yes」になったのを見てから Enter を押してください。そのまま Enter を押すと「Command cancelled.」と出て、データベースは更新されません（そのときは、もう一度実行してください）。最後に `php artisan migrate:status` を実行し、Pending がなければ完了です。アップデートバッチ（ExmentUpdate〜）は、7.0 では、直した版が出るまで使わないでください（今の v1.4.0 は、7.0 でデータベースなどの更新が最後まで進みません）。すでにバッチで更新したサイトは、`php artisan exment:update` をもう 1 回実行してください。
-- 更新できるまで：読み取り専用の計算の列は、フォームの設定で通常（読み取り専用でない）にしてください（「表示のみ」は計算の結果を保存しません）。ファイル・画像の列は「表示のみ」にしてください（保存でき、この件でファイルが消えることもありません）。
+- バックアップを取ってから、Exment のフォルダーで次を実行します（どの 7.0.x も、公式の zip で入れたサイトも同じです）。
+
+    ```
+    php artisan down --render="errors::503"
+    composer require --no-update "exceedone/exment:~7.0.9"
+    composer update exceedone/exment exceedone/exment-admin-core
+    php artisan exment:update
+    php artisan up
+    ```
+
+    - `-W` は付けません。ふつうの `composer update` は使いません（`"^7.0"` だと 7.3 に上がり、版が固定されていると動きません）。
+    - 本番のサイト（APP_ENV=production）では、`php artisan exment:update` が「Are you sure you want to run this command?」と聞きます。**はじめは No** なので、y を押して「● Yes」になったのを見てから Enter を押してください。そのまま Enter を押すと「Command cancelled.」と出て、データベースは更新されません（そのときは、もう一度実行してください）。
+    - 最後に `php artisan migrate:status` を実行し、Pending がなければ完了です。版は `composer show exceedone/exment` で確かめられます。
+    - Composer 2.9.0・2.9.1 では、先に `composer self-update` をしてください。`composer update` が「security advisories」で止まるときは、[アップデート](/ja/update)の「B. コマンドで行う」をご覧ください。
+    - Laravel などほかの部品の直しは、そのあとの `composer update` で入ります（7.3 には上がりません）。
+    - アップデートバッチ（ExmentUpdate〜）は、7.0 では、直した版が出るまで使わないでください（今の v1.4.0 は、7.0 でデータベースなどの更新が最後まで進みません）。すでにバッチで更新したサイトは、`php artisan exment:update` をもう 1 回実行してください。
+    - データベースの更新は、v7.0.4 以降からはありません（それより前からは、あります）。
+- 7.0.7 以前で、composer.json に `aacotroneo/laravel-saml2` が残っているサイトは、次の 4 行で更新します（`-W` は付けません）。
+
+    ```
+    composer remove --no-update aacotroneo/laravel-saml2
+    composer require --no-update "exceedone/exment:~7.0.9" "onelogin/php-saml:^4.6" "robrichards/xmlseclibs:^4.0.2"
+    composer update exceedone/exment exceedone/exment-admin-core onelogin/php-saml robrichards/xmlseclibs
+    php artisan exment:update
+    ```
+
+- composer のコマンドを使えないサーバーでは、**`exment_v7_0_9.zip`** で差しかえます。<span class="red bold">今のフォルダーの上に展開しないでください（.env が置きかわります）。</span>別の場所で展開し、メンテナンスの表示にしてから、今の `storage`・`.env`・`app/Exment`・`app/Admin`・自分で足した・変えた `public` と `config` のファイルをコピーして入れかえ、`php artisan exment:update` を実行します。手順は[アップデート](/ja/update)の「D. zip で差しかえる」をご覧ください。composer で部品を足したサイトは composer の手順で。`exment.zip` は使いません（いつも最新の版なので、7.0 のサイトの更新にはなりません）。
+- 更新できるまで：読み取り専用の計算の列は、フォームの設定で通常（読み取り専用でない）にしてください（「表示のみ」は計算の結果を保存しません）。ファイル・画像の列は「表示のみ」にしてください（保存でき、この件でファイルが消えることもありません）。そのあいだは、数量などを変えたら、欄の外をクリックして、金額や合計が変わったのを見てから、保存してください（すぐに保存すると、前の金額のまま保存されることがあります）。
+- 分かっていること：ファイルのゴミ箱のボタンを押したら（「取消」を選んだときも）、画面を読みなおしてから、ほかの所を直して保存してください（次の版で直します）。
 - 分かっていること：「URL の値を使う」公開フォームで、読み取り専用の列に、選択肢にない値などが URL で渡されると、画面には出ないまま保存されることがあります。次の版で直します。
 - zip を root で展開したときは、表のフォルダー（`storage`・`bootstrap/cache`・`.env`、それに `config`・`app`・`public`・`resources`）をすべて Web サーバーのユーザーのものにしてください（そうしないと HTTP 500 になります）。更新のあとも、ダッシュボードに「新しいバージョンがあります」と出ますが、失敗ではありません。
 1. 更新のときの注意
@@ -1124,10 +1195,32 @@
 
 ## v6.2.23 (2026/12/22)
 - <span class="red bold">v6.2.21・v6.2.22 で、読み取り専用の列があるフォームを使っていたサイトは、更新のあとにデータを確かめてください（下の「更新のときの注意」）。</span>6.2 系はセキュリティの直しだけを出していますが、データがなくなることがあるための例外の版です。
-- バックアップを取り、下の 3 行で更新してください。zip で入れたサイトは **`exment_v6_2_23.zip`** で差しかえます（`exment.zip` は使いません。いつも最新の版（いまは 7.3）なので、6.2 のサイトの更新にはなりません）。データベースの更新はありません。
-- <span class="red bold">composer での更新は、どの 6.2 のサイトでも次の 3 行で行ってください（`-W` は付けません）。</span>ふつうの `composer update` は、セキュリティの情報で止まったり（新しい Composer）、版が固定されたサイト（公式の zip など）では上がらなかったりします：`composer require --no-update "exceedone/exment:~6.2.23"` → `composer update exceedone/exment exceedone/laravel-admin` → `php artisan exment:update`。`aacotroneo/laravel-saml2` が残っているサイトは：`composer remove --no-update aacotroneo/laravel-saml2` → `composer require --no-update "exceedone/exment:~6.2.23" "onelogin/php-saml:^4.6" "robrichards/xmlseclibs:^4.0.2"` → `composer update exceedone/exment exceedone/laravel-admin onelogin/php-saml robrichards/xmlseclibs` → `php artisan exment:update`。Composer 2.9.0・2.9.1 では先に `composer self-update` をしてください。zip で入れかえると、`app/Exment`・`app/Admin` の自分のコードと、composer で足した部品がなくなります。composer のやり方を使うか、それらをコピーし、古いフォルダーは残してください。
-- <span class="red bold">本番のサイト（APP_ENV=production）では、`php artisan exment:update` が「Are you sure you want to run this command?」と聞きます。</span>**はじめは No** なので、y を押して「● Yes」になったのを見てから Enter を押してください。そのまま Enter を押すと「Command cancelled.」と出て、データベースは更新されません（そのときは、もう一度実行してください）。最後に `php artisan migrate:status` を実行し、Pending がなければ完了です。アップデートバッチ（ExmentUpdate〜）は、6.2・7.0・7.1 では、直した版を出すまで使わないでください（データベースの更新が最後まで進みません）。もう使ったサイトは、`php artisan exment:update` をもう 1 回実行してください。
-- 更新できるまで：読み取り専用の計算の列は、フォームの設定で通常（読み取り専用でない）にしてください（「表示のみ」は計算の結果を保存しません）。ファイル・画像の列は「表示のみ」にしてください（保存でき、この件でファイルが消えることもありません）。
+- <span class="red bold">バックアップを取ってから、どの 6.2 のサイトでも、Exment のフォルダーで次の 3 行で更新してください。</span>
+
+    ```
+    composer require --no-update "exceedone/exment:~6.2.23"
+    composer update exceedone/exment exceedone/laravel-admin
+    php artisan exment:update
+    ```
+
+    - `-W` は付けません。ふつうの `composer update` は、セキュリティの情報で止まったり（新しい Composer）、版が固定されたサイト（公式の zip など）では上がらなかったりします。
+    - <span class="red bold">本番のサイト（APP_ENV=production）では、`php artisan exment:update` が「Are you sure you want to run this command?」と聞きます。</span>**はじめは No** なので、y を押して「● Yes」になったのを見てから Enter を押してください。そのまま Enter を押すと「Command cancelled.」と出て、データベースは更新されません（そのときは、もう一度実行してください）。
+    - 最後に `php artisan migrate:status` を実行し、Pending がなければ完了です。
+    - Composer 2.9.0・2.9.1 では、先に `composer self-update` をしてください。
+    - アップデートバッチ（ExmentUpdate〜）は、6.2・7.0・7.1 では、直した版を出すまで使わないでください（データベースの更新が最後まで進みません）。もう使ったサイトは、`php artisan exment:update` をもう 1 回実行してください。
+    - データベースの更新は、v6.2.14 以降からはありません（それより前からは、あります）。`php artisan exment:update` で、メニューに「システムパフォーマンスログ」が 1 つ足されることがあります。
+- `aacotroneo/laravel-saml2` が残っているサイトは、次の 4 行で更新します（`-W` は付けません）。
+
+    ```
+    composer remove --no-update aacotroneo/laravel-saml2
+    composer require --no-update "exceedone/exment:~6.2.23" "onelogin/php-saml:^4.6" "robrichards/xmlseclibs:^4.0.2"
+    composer update exceedone/exment exceedone/laravel-admin onelogin/php-saml robrichards/xmlseclibs
+    php artisan exment:update
+    ```
+
+- zip で入れたサイトは **`exment_v6_2_23.zip`** で差しかえます（`exment.zip` は使いません。いつも最新の版（いまは 7.3）なので、6.2 のサイトの更新にはなりません）。<span class="red bold">今のフォルダーの上に展開しないでください（.env が置きかわります）。</span>別の場所で展開し、メンテナンスの表示にしてから、今の `storage`・`.env`・`app/Exment`・`app/Admin`・自分で足した・変えた `public` と `config` のファイルをコピーして入れかえ、`php artisan exment:update` を実行します。古いフォルダーは残してください。手順は[アップデート](/ja/update)の「D. zip で差しかえる」をご覧ください。composer で部品を足したサイトは composer の手順で。
+- 更新できるまで：読み取り専用の計算の列は、フォームの設定で通常（読み取り専用でない）にしてください（「表示のみ」は計算の結果を保存しません）。ファイル・画像の列は「表示のみ」にしてください（保存でき、この件でファイルが消えることもありません）。そのあいだは、数量などを変えたら、欄の外をクリックして、金額や合計が変わったのを見てから、保存してください（すぐに保存すると、前の金額のまま保存されることがあります）。
+- 分かっていること：ファイルのゴミ箱のボタンを押したら（「取消」を選んだときも）、画面を読みなおしてから、ほかの所を直して保存してください（次の版で直します）。
 1. 更新のときの注意
     - <span class="red bold">消えたファイル</span>：保存できなかったとき、同じ保存でファイル・画像を入れかえていると、前のファイルがディスクから消えていることがあります（データはそのファイルを指したまま）。その前に取ったバックアップのファイルを同じ場所にもどすと、リンクがまた開きます（[#3364](https://github.com/exceedone/exment/pull/3364)）
     - <span class="red bold">ちがう計算の値</span>：読み取り専用の計算の列が、新しいデータでは空のまま、編集では前の値のままでした。空のものは、データを開いて保存すると正しくなります（開いた画面では空のままです）。前の値のものは、開いて保存するだけでは直りません。式が読む列に別の値を入れてから正しい値にもどし、結果が変わるのを見てから保存してください（同じ数を入れ直すだけでは直りません）。式がほかのテーブルの値（値段など）を読むときは今の値で計算されるので、そのときの値が要るデータは目で確かめてください。% や関数の式と、子のデータの合計は、もとの値を入れ直して保存します（[#3364](https://github.com/exceedone/exment/pull/3364)）
