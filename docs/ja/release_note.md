@@ -1,6 +1,55 @@
 # リリースノート
 ※パッチ・脆弱性リストは[こちら](/ja/patch_weakness)
 
+## v7.3.20 (2026/12/22)
+<span class="red bold">v7.3.17〜v7.3.19 で、小数・通貨の列のとても小さい値が 0 になっていることがあります。更新のあと、下の「更新のときの注意」のコマンドで確かめてください。</span>
+
+<span class="red bold">アップデートの手順</span>（7.3.12 以降のサイト）：バックアップを取ってから、Exment のフォルダーで、次の手順 1・手順 2 を 1 つずつ実行します。
+
+**手順 1**
+
+```
+composer update
+```
+
+- 「tecnickcom/tcpdf」「affected by security advisories」と出て止まったときは、そのまま手順 2 に進んでください（手順 2 が設定を直して更新します）。
+- ほかの理由で止まったときは、手順 2 に進まず、出た文を確かめてください。
+- 手順 1 が成功しても、必ず手順 2 まで行ってください（zip で入れたサイトは、手順 1 では版が上がりません）。
+
+**手順 2**
+
+```
+php artisan exment:update
+```
+
+- 数分メンテナンスの表示になり、composer.json の版の固定なども直します。止まったときは、元に戻して知らせが出ます。
+- 更新のあいだ、サイトは 20 秒ほどメンテナンスの表示（503）になります。一瞬エラーになることもあるので、人が使わない時間に行ってください。
+- 版を確かめるのは、手順 2 のあとです。版が 7.3.20 になったか確かめてください。版が上がらないときは、[Exment の更新](/ja/update_vs_upgrade)をご覧ください。
+
+7.3.11 以前のサイトは、[Exment の更新](/ja/update_vs_upgrade)の早見表のとおりにします。composer のコマンドを使えないサーバーでは、`exment_v7_3_20.zip`（[ダウンロードのページ](https://exment.net/download/)の 7.3 の行）をほかの場所で展開し、今の `storage`・`.env`・`app/Exment`・`app/Admin`・自分のファイルをコピーしてからフォルダーを入れかえ、`php artisan exment:update` を実行します（composer で部品を足したサイトは composer のやり方で）。<span class="red bold">今のフォルダーの上にも、となりにも展開しないでください（.env が置きかわります）。</span>手順は[アップデート](/ja/update)の「D. zip で差しかえる」をご覧ください。最後に、版が 7.3.20 になったか確かめてください。
+
+- データベースの更新はありません（migration はありません）。
+- <span class="red bold">分かっていること：ファイルを選んだら、「ファイルを読み込み中」の表示が消えてから保存してください。</span>消える前に保存すると、「保存しました！」と出ても、ファイルが入っていないことがあります（前のファイルは残ります。前の版と同じです）。公開フォームでも、読み込みが終わる前に送信すると、ファイルなしで回答が保存され、送った人にはふつうの完了画面が出ます。ファイルを必ず受け取りたい項目は「必須」にしてください（入っていないと送信されず、「必須です」と出ます）。フォームの説明に「ファイルの読み込みが終わってから送信してください」と書いておくと安心です。保存のあとは、詳細の画面でファイルを確かめてください。次の版で直します。
+- 分かっていること：項目がとても多い画面（明細の行がとても多いデータ、テーブルがとても多いサイトの役割グループなど）で PHP の `max_input_vars`（初めの値は 1000）をこえると、ふつうは「ページの有効期限が切れました」と出るか何も起きず、何も保存されません。ただし、管理者がメニューの設定で対象を、または通知の設定でトリガーを選んだあと、同じタブで続けて作業すると、一部だけが保存されることがあります（新しいデータやコピーしたフォームは一部だけが保存され、メンバーが 1,000 人ほどの役割グループや、テーブルがとても多いサイトの役割グループでは、上限をこえたメンバーや権限が外れます）。`max_input_vars` を 10000 などに上げ（[PHP 設定値の変更](https://exment.net/docs/ja/additional_php_ini.html)）、メニューや通知の設定を変えたあとは、ほかの設定の前に画面を読みなおしてください（F5）。次の版で、このときは保存せずに知らせるようにします。
+- 分かっていること：編集の画面を開いているあいだに、ほかの人が同じデータを変えていたとき、ファイルをゴミ箱のボタンで消してから保存すると、いつもの知らせが出ずに、ほかの人の変更を上書きします（前の版と同じです）。直るまでは、何人かで同じデータを編集するときは、ファイルを消したあと、保存の前に画面を読みなおしてください。
+- 分かっていること：明細が約 100 行をこえるデータで、親の値（率など）を変えて全部の行が計算し直されるとき、「calc loop count is over 100」と出て、手で打てる合計の列が合わないことがあります（前の版からの動きです。読み取り専用の合計の列は、7.3.20 では正しく保存されます）。手で打てる合計の列は、知らせのあとにもう一度保存すると、合わない合計がそのまま保存されます。保存のあとに合計を確かめ、合わないときは、明細のどれか 1 行の数量を、いったん別の数に変えてから、元の数に戻して保存してください（同じ数を打ち直すだけでは直りません）。
+1. 更新のときの注意
+    - <span class="red bold">v7.3.17〜v7.3.19 の保存で 0 になった値</span>：前の版が指数の形（「5.0E-5」など）で保存した小さい値は、そのデータを v7.3.17〜v7.3.19 で保存したとき（ほかの列だけを変えたときも）、列のけたで切られて 0 になっていました。更新のあと、`php artisan exment:fix-decimal-notation --all --restore-from-revisions --dry-run` で、もどす値の一覧を確かめ、わざと 0 にした行がないかを見てから、`--dry-run` を外して流してください。もどせるのは、データの履歴が残っている値だけです。履歴のないサイトでは、0 になった値はこのコマンドではもどせません。バックアップからもどしてください。v7.3.19 までの版の保存で、0 にならずに列のけたで切られた値（例：0.123456789 → 0.12）は、このコマンドではもどりません。バックアップからもどしてください（[#3348](https://github.com/exceedone/exment/pull/3348)）
+    - <span class="red bold">v7.3.17 のリリースノートの訂正</span>：「そのデータを次に保存したときに、数字の形で保存します」と書きましたが、正しくありませんでした。列のけたより小さい値は 0 になりました（[#3348](https://github.com/exceedone/exment/pull/3348)）
+    - <span class="red bold">今の値で計算し直された計算の列</span>：v7.3.7〜v7.3.19 を使っていたサイトでは、古いデータを保存したとき（メモだけを変えたときも、子のデータも）、結果が今の値で計算し直されていることがあります。確かめるには、そのデータの履歴を開いてください。保存のたびに、前と後の値が出ます。（[#3366](https://github.com/exceedone/exment/pull/3366)）
+    - 変わった金額を見つけるスクリプト（読むだけ）：`readonly_check_history.php`（[v7.3.20 のリリース](https://github.com/exceedone/exment/releases/tag/v7.3.20)の Assets、SHA-256 `bfcf4702431f80f2814c1b9c07e671b3b47b6cf5490f4d1106d18b6597a9410e`）。データの履歴から、式がそのデータで読む値は何も変わっていないのに金額が変わった、古いデータの保存の一覧（CHANGED）を出します。親のフォームで編集する子のテーブルの行（明細）も調べます。サイトのフォルダー（`artisan` のある所）に置き、サイトのユーザーで `php readonly_check_history.php history YYYY-MM-DD > result.csv` と実行します（日付は 7.3.7〜7.3.19 にした日）。データは変えません。Windows では、PowerShell ではなくコマンド プロンプト（cmd）で実行してください。コマンドを使えないレンタルサーバーでは使えません。出力は英語です。CHANGED や TOTAL? の行が出なくても、`NO HISTORY`（データの履歴をとっていないテーブル）・`HISTORY FULL`（上限で古い履歴が消えた。出ている日時より前の保存は分かりません）の行や、最後の行の `saves that could not be judged`・`totals not checked` の数があるときは、その部分は調べられていません。1 件ずつ判断して、手で直してください。終わったら、スクリプトと結果のファイル（.csv。データが入っています）を、サイトのフォルダーから消してください。（[#3366](https://github.com/exceedone/exment/pull/3366)）
+    - <span class="red bold">合計が前の値のままのデータ</span>：v7.3.16〜v7.3.19 で、明細のある画面で入力してすぐに保存したデータの合計が、前の値のままになっていることがあります。`readonly_check_history.php` の「TOTAL?」で、その日より後に作った・変えたデータ（明細を足した・変えた・消したものも）のうち、合計が明細の合計とちがうものを出せます（`php readonly_check_history.php totals YYYY-MM-DD > totals.csv` で合計だけを出します。手で入れた合計も出るので、1 件ずつ見てください）。それ以外は、画面で合計と明細を見くらべてください。明細の一部を見られない人が編集したデータの合計も、確かめてください。ほかのテーブルの値を使う計算（単価 × 数量など）の金額は、このスクリプトでは見つかりません。大事なところは、目で確かめてください（[#3375](https://github.com/exceedone/exment/pull/3375)）
+    - <span class="red bold">暗号化のキー（APP_KEY）がすでに置きかわったサイト</span>：アップデートでは直りません。前のキーを `.env` のバックアップからもどしてください。もどすと、置きかわったあと新しいキーで保存した値が、こんどは読めなくなります。先に今の `.env` の写しを取っておき、その値はもう一度入れてください。`.env` のバックアップを取っておくことをおすすめします（下の「不具合の修正」の設定のファイル）（[#3346](https://github.com/exceedone/exment/pull/3346)）
+1. 不具合の修正
+    - 小数・通貨の列：列の小数のけたより多いけたで保存されている値が、そのデータを次に保存したときに切られていました（編集の画面・API・インポート。ほかの列だけを変えたときも）。保存で変わらない値は、保存されているまま、すべてのけたを数字の形で残すようにしました（「5.0E-5」→「0.00005」）。変えた値と新しいデータは、今までどおり列のけたで切ります。表示は今までどおり列のけたです（[#3348](https://github.com/exceedone/exment/pull/3348)）
+    - 読み取り専用の計算の列：保存のたびに式を計算し直していました。式がほかのテーブルの値（値段など）を読んでいて、その値があとで変わっていると、古いデータをメモだけ変えて保存しても、前の結果が今の値で計算した結果に、知らせなしで置きかわっていました（子のデータでも）。式が読むそのデータの値が変わったとき、列が空のとき、新しいデータのときだけ計算し直し、それ以外は保存されている結果を残すようにしました（[#3366](https://github.com/exceedone/exment/pull/3366)）
+    - 明細（子テーブル）のある画面で、数量などを入力してすぐに保存すると、合計が前の値のまま保存されることがありました（v7.3.16 から）。ほかのテーブルの値を使う計算（商品の単価 × 数量など）も同じです。計算が終わってから保存するようにし、読み取り専用の合計は、保存するときに明細から計算するようにしました。計算が終わらないときは、知らせを出して止まります。明細の一部を見られない人が明細を変えると、合計が、見える明細だけの合計で保存されていました。読み取り専用の合計は、見る権限のない明細も入れて、すべての明細から計算するようにしました。ただし、round() などの関数の式や、手で入力できる列が、同じ明細や合計を使っているフォームでは、画面に出ている明細だけの合計になります（前の版と同じです）。このようなフォームでは、すべての明細を見られる人が保存してください（[#3375](https://github.com/exceedone/exment/pull/3375)）
+    - 設定のファイル（`.env`）：いくつかの処理やリクエストが同時に `.env` を書いたり読んだりすると、ファイルがこわれる（行がなくなる、空になる）ことがありました。`php artisan config:cache` をしていないサイトでは（Windows で報告がありました）、暗号化のキー（`APP_KEY`）が新しいキーに置きかわることもあり、そうなると前に暗号化した値が読めなくなります。同時に書くときにだけ起きます。`.env` を 1 つのロックの中で読み書きし、インストール済みのサイトでキーをひとりでに新しくしないようにしました（[#3346](https://github.com/exceedone/exment/pull/3346)）
+    - リッチテキスト（エディター）の列：列の幅より大きい画像が、詳細の画面で縦に長く見えることがありました。元の比率のまま小さくなるようにしました。わざと比率を変えた画像も、元の比率で表示されます（[#3374](https://github.com/exceedone/exment/pull/3374)）
+    - ファイル・画像の列：編集の画面で、ファイル・画像をゴミ箱のボタンで消したあと（確かめの箱で「取消」を押したときも）、必須でない列でも「ファイルを選んでください」と出て、保存できませんでした。保存できるようにしました（必須の列では、今までどおり選ぶ必要があります）。消した直後に保存すると「対象のデータは更新されました」と出て保存できないことも、なくしました（[#3376](https://github.com/exceedone/exment/pull/3376)・[#3380](https://github.com/exceedone/exment/pull/3380)）
+1. 新しいコマンド
+    - `php artisan exment:fix-decimal-notation {table?} [--all] [--dry-run] [--show=20] [--restore-from-revisions]`：指数の形で保存されている小数・通貨の値を、数字の形に書きかえます（計算も切りもしません）。`table` はテーブルの名前か id、`--all` ですべてのテーブルです。`--restore-from-revisions` で、v7.3.17〜v7.3.19 の保存で 0 になった値を、データの履歴からもどします。前の値が列のけたで 0 になる小さい値だったときは、人がわざと 0 にした値も区別できず、前の値にもどします。まず `--dry-run` で一覧を確かめ、わざと 0 にした行がないかを見てから流してください。`--dry-run` は数えて一覧を出すだけです。データは静かに保存し（新しい履歴なし、`updated_at` は変えません）、ゴミ箱のデータも含みます。もう一度流しても何も変わりません（[#3348](https://github.com/exceedone/exment/pull/3348)）
+
 ## v7.3.19 (2026/12/21)
 <span class="red bold">アップデートの手順</span>：バックアップを取り、いつもの `composer update`（zip で入れたサイトは新しい zip で差しかえ）のあと、`php artisan exment:update` を実行します。版が上がらないときは、[Exment の更新](/ja/update_vs_upgrade)をご覧ください。
 
@@ -22,6 +71,8 @@
     - `/oauth/token`：API の IP・国の制限、メンテナンス、回数の制限が、`<admin>/oauth/token` と同じく、この URL にも効くようにしました（[#3310](https://github.com/exceedone/exment/pull/3310)）
 
 ## v7.3.17 (2026/12/19)
+<span class="red bold">訂正（v7.3.20）</span>：この版の「すでに「5.0E-5」の形で保存されている値は、そのデータを次に保存したときに、数字の形で保存します」は正しくありませんでした。列のけたより小さい値は、その保存で 0 になりました。v7.3.20 で直しました。0 になった値をもどす方法は、v7.3.20 をご覧ください。
+
 <span class="red bold">アップデートの手順</span>：バックアップを取り、いつもの `composer update`（zip で入れたサイトは新しい zip で差しかえ）のあと、`php artisan exment:update` を実行します。版が上がらないときは、[Exment の更新](/ja/update_vs_upgrade)をご覧ください。
 
 - データベースの更新はありません（migration はありません）。
@@ -879,32 +930,36 @@
     composer require --no-update "exceedone/exment:~7.1.6"
     composer update exceedone/exment exceedone/exment-admin-core
     php artisan exment:update
+    php artisan migrate:status
     php artisan up
     ```
 
     - `-W` は付けません。ふつうの `composer update` は使いません（`"^7.1"` だと 7.3 に上がり、版が固定されていると動きません）。
     - 本番のサイト（APP_ENV=production）では、`php artisan exment:update` が「Are you sure you want to run this command?」と聞きます。**はじめは No** なので、y を押して「● Yes」になったのを見てから Enter を押してください。そのまま Enter を押すと「Command cancelled.」と出て、データベースは更新されません（そのときは、もう一度実行してください）。
-    - 最後に `php artisan migrate:status` を実行し、Pending がなければ完了です。版は `composer show exceedone/exment` で確かめられます。
+    - `php artisan migrate:status` で Pending がないことを確かめてから、`php artisan up` をします。版は `composer show exceedone/exment` で確かめられます。
     - Composer 2.9.0・2.9.1 では、先に `composer self-update` をしてください。`composer update` が「security advisories」で止まるときは、[アップデート](/ja/update)の「B. コマンドで行う」をご覧ください。
     - Laravel などほかの部品の直しは、そのあとの `composer update` で入ります（7.3 には上がりません）。
     - アップデートバッチ（ExmentUpdate〜）は、7.1 では v1.4.1 以上をお使いください（v1.4.0 以前は、7.1 でデータベースなどの更新が最後まで進みません）。それより前のバッチで更新したサイトは、`php artisan exment:update` をもう 1 回実行してください。Windows 用（ExmentUpdateWindows.bat）は、まだ v1.4.0 です。Windows 用は確かめ中です。Windows のサイトは、コマンドで更新してください。
     - データベースの更新は、v7.1.2 以降からはありません（それより前からは、あります）。
-- 7.1.4 以前で、composer.json に `aacotroneo/laravel-saml2` が残っているサイトは、次の 4 行で更新します（`-W` は付けません）。
+- 7.1.4 以前で、composer.json に `aacotroneo/laravel-saml2` が残っているサイトは、次の行で更新します（`-W` は付けません）。
 
     ```
+    php artisan down --render="errors::503"
     composer remove --no-update aacotroneo/laravel-saml2
     composer require --no-update "exceedone/exment:~7.1.6" "onelogin/php-saml:^4.6" "robrichards/xmlseclibs:^4.0.2"
     composer update exceedone/exment exceedone/exment-admin-core onelogin/php-saml robrichards/xmlseclibs
     php artisan exment:update
+    php artisan migrate:status
+    php artisan up
     ```
 
-- composer のコマンドを使えないサーバーでは、**`exment_v7_1_6.zip`** で差しかえます。<span class="red bold">今のフォルダーの上に展開しないでください（.env が置きかわります）。</span>別の場所で展開し、メンテナンスの表示にしてから、今の `storage`・`.env`・`app/Exment`・`app/Admin`・自分で足した・変えた `public` と `config` のファイルをコピーして入れかえ、`php artisan exment:update` を実行します。手順は[アップデート](/ja/update)の「D. zip で差しかえる」をご覧ください。composer で部品を足したサイトは composer の手順で。`exment.zip` は使いません（いつも最新の版なので、7.1 のサイトの更新にはなりません）。
+- composer のコマンドを使えないサーバーでは、**`exment_v7_1_6.zip`** で差しかえます。<span class="red bold">今のフォルダーの上にも、となりにも展開しないでください（.env が置きかわります）。</span>別の場所で展開し、メンテナンスの表示にしてから、今の `storage`・`.env`・`app/Exment`・`app/Admin`・自分で足した・変えた `public` と `config` のファイルをコピーして入れかえ、`php artisan exment:update` を実行します。手順は[アップデート](/ja/update)の「D. zip で差しかえる」をご覧ください。composer で部品を足したサイトは composer の手順で。`exment.zip` は使いません（いつも最新の版なので、7.1 のサイトの更新にはなりません）。
 - 更新できるまで：読み取り専用の計算の列は、フォームの設定で通常（読み取り専用でない）にしてください（「表示のみ」は計算の結果を保存しません）。ファイル・画像の列は「表示のみ」にしてください（保存でき、この件でファイルが消えることもありません）。そのあいだは、数量などを変えたら、欄の外をクリックして、金額や合計が変わったのを見てから、保存してください（すぐに保存すると、前の金額のまま保存されることがあります）。
 - 分かっていること：ファイルのゴミ箱のボタンを押したら（「取消」を選んだときも）、画面を読みなおしてから、ほかの所を直して保存してください（次の版で直します）。
 - 分かっていること：「URL の値を使う」公開フォームで、読み取り専用の列に、選択肢にない値などが URL で渡されると、画面には出ないまま保存されることがあります。次の版で直します。
 - zip を root で展開したときは、表のフォルダー（`storage`・`bootstrap/cache`・`.env`、それに `config`・`app`・`public`・`resources`）をすべて Web サーバーのユーザーのものにしてください（そうしないと HTTP 500 になります）。更新のあとも、ダッシュボードに「新しいバージョンがあります」と出ますが、失敗ではありません。
 1. 更新のときの注意
-    - <span class="red bold">消えたファイル</span>：保存できなかったとき、同じ保存でファイル・画像を入れかえていると、前のファイルがディスクから消えていることがあります（データはそのファイルを指したまま）。その前に取ったバックアップのファイルを同じ場所にもどすと、リンクがまた開きます（[#3369](https://github.com/exceedone/exment/pull/3369)）
+    - <span class="red bold">消えたファイル</span>：保存できなかったとき、同じ保存でファイル・画像を入れかえていると、前のファイルがディスクから消えていることがあります（ファイルを S3 に置いているサイトも同じです）（データはそのファイルを指したまま）。その前に取ったバックアップのファイルを同じ場所にもどすと、リンクがまた開きます（[#3369](https://github.com/exceedone/exment/pull/3369)）
     - <span class="red bold">ちがう計算の値</span>：読み取り専用の計算の列が、新しいデータでは空のまま、編集では前の値のままでした。空のものは、データを開いて保存すると正しくなります（開いた画面では空のままです）。前の値のものは、開いて保存するだけでは直りません。式が読む列に別の値を入れてから正しい値にもどし、結果が変わるのを見てから保存してください（同じ数を入れ直すだけでは直りません）。式がほかのテーブルの値（値段など）を読むときは今の値で計算されるので、そのときの値が要るデータは目で確かめてください。% や関数の式と、子のデータの合計は、もとの値を入れ直して保存します（[#3369](https://github.com/exceedone/exment/pull/3369)）
     - <span class="red bold">空の読み取り専用の列</span>：コピーしたデータと、URL で値を渡した公開フォームから来たデータ（[#3369](https://github.com/exceedone/exment/pull/3369)）
     - 見つけるためのスクリプト（読むだけ）：`readonly_check.php`（[v7.1.6 のリリース](https://github.com/exceedone/exment/releases/tag/v7.1.6)の Assets、SHA-256 `b2c914b551d62df67489231b980d6f6f3d3461d141574d897def174657b78985`）。サイトのフォルダー（`artisan` のある所）に置き、サイトのユーザーで `php readonly_check.php files|calc|empty YYYY-MM-DD`（7.1.4 か 7.1.5 にした日）と実行します。結果は CSV（Excel で開けます）。`files` は GONE（行はあるがファイルがない）・NO ROW（行もない）・UNUSED（データに付いていないファイル）を出します（ほかの理由でなくなったファイルも出ます。ごみ箱は見ません）。`calc` は更新のあとに、DIFFERENT・EMPTY・NOT CHECKED を出します（ほかのテーブルを読む式は、見ないで直さないでください）。`empty` は手がかりだけです。データベースもファイルも変えません
@@ -1044,32 +1099,36 @@
     composer require --no-update "exceedone/exment:~7.0.9"
     composer update exceedone/exment exceedone/exment-admin-core
     php artisan exment:update
+    php artisan migrate:status
     php artisan up
     ```
 
     - `-W` は付けません。ふつうの `composer update` は使いません（`"^7.0"` だと 7.3 に上がり、版が固定されていると動きません）。
     - 本番のサイト（APP_ENV=production）では、`php artisan exment:update` が「Are you sure you want to run this command?」と聞きます。**はじめは No** なので、y を押して「● Yes」になったのを見てから Enter を押してください。そのまま Enter を押すと「Command cancelled.」と出て、データベースは更新されません（そのときは、もう一度実行してください）。
-    - 最後に `php artisan migrate:status` を実行し、Pending がなければ完了です。版は `composer show exceedone/exment` で確かめられます。
+    - `php artisan migrate:status` で Pending がないことを確かめてから、`php artisan up` をします。版は `composer show exceedone/exment` で確かめられます。
     - Composer 2.9.0・2.9.1 では、先に `composer self-update` をしてください。`composer update` が「security advisories」で止まるときは、[アップデート](/ja/update)の「B. コマンドで行う」をご覧ください。
     - Laravel などほかの部品の直しは、そのあとの `composer update` で入ります（7.3 には上がりません）。
     - アップデートバッチ（ExmentUpdate〜）は、7.0 では v1.4.1 以上をお使いください（v1.4.0 以前は、7.0 でデータベースなどの更新が最後まで進みません）。それより前のバッチで更新したサイトは、`php artisan exment:update` をもう 1 回実行してください。Windows 用（ExmentUpdateWindows.bat）は、まだ v1.4.0 です。Windows 用は確かめ中です。Windows のサイトは、コマンドで更新してください。
     - データベースの更新は、v7.0.4 以降からはありません（それより前からは、あります）。
-- 7.0.7 以前で、composer.json に `aacotroneo/laravel-saml2` が残っているサイトは、次の 4 行で更新します（`-W` は付けません）。
+- 7.0.7 以前で、composer.json に `aacotroneo/laravel-saml2` が残っているサイトは、次の行で更新します（`-W` は付けません）。
 
     ```
+    php artisan down --render="errors::503"
     composer remove --no-update aacotroneo/laravel-saml2
     composer require --no-update "exceedone/exment:~7.0.9" "onelogin/php-saml:^4.6" "robrichards/xmlseclibs:^4.0.2"
     composer update exceedone/exment exceedone/exment-admin-core onelogin/php-saml robrichards/xmlseclibs
     php artisan exment:update
+    php artisan migrate:status
+    php artisan up
     ```
 
-- composer のコマンドを使えないサーバーでは、**`exment_v7_0_9.zip`** で差しかえます。<span class="red bold">今のフォルダーの上に展開しないでください（.env が置きかわります）。</span>別の場所で展開し、メンテナンスの表示にしてから、今の `storage`・`.env`・`app/Exment`・`app/Admin`・自分で足した・変えた `public` と `config` のファイルをコピーして入れかえ、`php artisan exment:update` を実行します。手順は[アップデート](/ja/update)の「D. zip で差しかえる」をご覧ください。composer で部品を足したサイトは composer の手順で。`exment.zip` は使いません（いつも最新の版なので、7.0 のサイトの更新にはなりません）。
+- composer のコマンドを使えないサーバーでは、**`exment_v7_0_9.zip`** で差しかえます。<span class="red bold">今のフォルダーの上にも、となりにも展開しないでください（.env が置きかわります）。</span>別の場所で展開し、メンテナンスの表示にしてから、今の `storage`・`.env`・`app/Exment`・`app/Admin`・自分で足した・変えた `public` と `config` のファイルをコピーして入れかえ、`php artisan exment:update` を実行します。手順は[アップデート](/ja/update)の「D. zip で差しかえる」をご覧ください。composer で部品を足したサイトは composer の手順で。`exment.zip` は使いません（いつも最新の版なので、7.0 のサイトの更新にはなりません）。
 - 更新できるまで：読み取り専用の計算の列は、フォームの設定で通常（読み取り専用でない）にしてください（「表示のみ」は計算の結果を保存しません）。ファイル・画像の列は「表示のみ」にしてください（保存でき、この件でファイルが消えることもありません）。そのあいだは、数量などを変えたら、欄の外をクリックして、金額や合計が変わったのを見てから、保存してください（すぐに保存すると、前の金額のまま保存されることがあります）。
 - 分かっていること：ファイルのゴミ箱のボタンを押したら（「取消」を選んだときも）、画面を読みなおしてから、ほかの所を直して保存してください（次の版で直します）。
 - 分かっていること：「URL の値を使う」公開フォームで、読み取り専用の列に、選択肢にない値などが URL で渡されると、画面には出ないまま保存されることがあります。次の版で直します。
 - zip を root で展開したときは、表のフォルダー（`storage`・`bootstrap/cache`・`.env`、それに `config`・`app`・`public`・`resources`）をすべて Web サーバーのユーザーのものにしてください（そうしないと HTTP 500 になります）。更新のあとも、ダッシュボードに「新しいバージョンがあります」と出ますが、失敗ではありません。
 1. 更新のときの注意
-    - <span class="red bold">消えたファイル</span>：保存できなかったとき、同じ保存でファイル・画像を入れかえていると、前のファイルがディスクから消えていることがあります（データはそのファイルを指したまま）。その前に取ったバックアップのファイルを同じ場所にもどすと、リンクがまた開きます（[#3368](https://github.com/exceedone/exment/pull/3368)）
+    - <span class="red bold">消えたファイル</span>：保存できなかったとき、同じ保存でファイル・画像を入れかえていると、前のファイルがディスクから消えていることがあります（ファイルを S3 に置いているサイトも同じです）（データはそのファイルを指したまま）。その前に取ったバックアップのファイルを同じ場所にもどすと、リンクがまた開きます（[#3368](https://github.com/exceedone/exment/pull/3368)）
     - <span class="red bold">ちがう計算の値</span>：読み取り専用の計算の列が、新しいデータでは空のまま、編集では前の値のままでした。空のものは、データを開いて保存すると正しくなります（開いた画面では空のままです）。前の値のものは、開いて保存するだけでは直りません。式が読む列に別の値を入れてから正しい値にもどし、結果が変わるのを見てから保存してください（同じ数を入れ直すだけでは直りません）。式がほかのテーブルの値（値段など）を読むときは今の値で計算されるので、そのときの値が要るデータは目で確かめてください。% や関数の式と、子のデータの合計は、もとの値を入れ直して保存します（[#3368](https://github.com/exceedone/exment/pull/3368)）
     - <span class="red bold">空の読み取り専用の列</span>：コピーしたデータと、URL で値を渡した公開フォームから来たデータ（[#3368](https://github.com/exceedone/exment/pull/3368)）
     - 見つけるためのスクリプト（読むだけ）：`readonly_check.php`（[v7.0.9 のリリース](https://github.com/exceedone/exment/releases/tag/v7.0.9)の Assets、SHA-256 `b2c914b551d62df67489231b980d6f6f3d3461d141574d897def174657b78985`）。サイトのフォルダー（`artisan` のある所）に置き、サイトのユーザーで `php readonly_check.php files|calc|empty YYYY-MM-DD`（7.0.7 か 7.0.8 にした日）と実行します。結果は CSV（Excel で開けます）。`files` は GONE（行はあるがファイルがない）・NO ROW（行もない）・UNUSED（データに付いていないファイル）を出します（ほかの理由でなくなったファイルも出ます。ごみ箱は見ません）。`calc` は更新のあとに、DIFFERENT・EMPTY・NOT CHECKED を出します（ほかのテーブルを読む式は、見ないで直さないでください）。`empty` は手がかりだけです。データベースもファイルも変えません
@@ -1218,11 +1277,11 @@
     php artisan exment:update
     ```
 
-- zip で入れたサイトは **`exment_v6_2_23.zip`** で差しかえます（`exment.zip` は使いません。いつも最新の版（いまは 7.3）なので、6.2 のサイトの更新にはなりません）。<span class="red bold">今のフォルダーの上に展開しないでください（.env が置きかわります）。</span>別の場所で展開し、メンテナンスの表示にしてから、今の `storage`・`.env`・`app/Exment`・`app/Admin`・自分で足した・変えた `public` と `config` のファイルをコピーして入れかえ、`php artisan exment:update` を実行します。古いフォルダーは残してください。手順は[アップデート](/ja/update)の「D. zip で差しかえる」をご覧ください。composer で部品を足したサイトは composer の手順で。
+- zip で入れたサイトは **`exment_v6_2_23.zip`** で差しかえます（`exment.zip` は使いません。いつも最新の版（いまは 7.3）なので、6.2 のサイトの更新にはなりません）。<span class="red bold">今のフォルダーの上にも、となりにも展開しないでください（.env が置きかわります）。</span>別の場所で展開し、メンテナンスの表示にしてから、今の `storage`・`.env`・`app/Exment`・`app/Admin`・自分で足した・変えた `public` と `config` のファイルをコピーして入れかえ、`php artisan exment:update` を実行します。古いフォルダーは残してください。手順は[アップデート](/ja/update)の「D. zip で差しかえる」をご覧ください。composer で部品を足したサイトは composer の手順で。
 - 更新できるまで：読み取り専用の計算の列は、フォームの設定で通常（読み取り専用でない）にしてください（「表示のみ」は計算の結果を保存しません）。ファイル・画像の列は「表示のみ」にしてください（保存でき、この件でファイルが消えることもありません）。そのあいだは、数量などを変えたら、欄の外をクリックして、金額や合計が変わったのを見てから、保存してください（すぐに保存すると、前の金額のまま保存されることがあります）。
 - 分かっていること：ファイルのゴミ箱のボタンを押したら（「取消」を選んだときも）、画面を読みなおしてから、ほかの所を直して保存してください（次の版で直します）。
 1. 更新のときの注意
-    - <span class="red bold">消えたファイル</span>：保存できなかったとき、同じ保存でファイル・画像を入れかえていると、前のファイルがディスクから消えていることがあります（データはそのファイルを指したまま）。その前に取ったバックアップのファイルを同じ場所にもどすと、リンクがまた開きます（[#3364](https://github.com/exceedone/exment/pull/3364)）
+    - <span class="red bold">消えたファイル</span>：保存できなかったとき、同じ保存でファイル・画像を入れかえていると、前のファイルがディスクから消えていることがあります（ファイルを S3 に置いているサイトも同じです）（データはそのファイルを指したまま）。その前に取ったバックアップのファイルを同じ場所にもどすと、リンクがまた開きます（[#3364](https://github.com/exceedone/exment/pull/3364)）
     - <span class="red bold">ちがう計算の値</span>：読み取り専用の計算の列が、新しいデータでは空のまま、編集では前の値のままでした。空のものは、データを開いて保存すると正しくなります（開いた画面では空のままです）。前の値のものは、開いて保存するだけでは直りません。式が読む列に別の値を入れてから正しい値にもどし、結果が変わるのを見てから保存してください（同じ数を入れ直すだけでは直りません）。式がほかのテーブルの値（値段など）を読むときは今の値で計算されるので、そのときの値が要るデータは目で確かめてください。% や関数の式と、子のデータの合計は、もとの値を入れ直して保存します（[#3364](https://github.com/exceedone/exment/pull/3364)）
     - <span class="red bold">空の読み取り専用の列</span>：コピーしたデータと、URL で値を渡した公開フォームから来たデータ（[#3364](https://github.com/exceedone/exment/pull/3364)）
     - 見つけるためのスクリプト（読むだけ）：`readonly_check.php`（[v6.2.23 のリリース](https://github.com/exceedone/exment/releases/tag/v6.2.23)の Assets、SHA-256 `b2c914b551d62df67489231b980d6f6f3d3461d141574d897def174657b78985`）。サイトのフォルダー（`artisan` のある所）に置き、サイトのユーザーで `php readonly_check.php files|calc|empty YYYY-MM-DD`（6.2.21 か 6.2.22 にした日）と実行します。結果は CSV（Excel で開けます）。`files` は GONE（行はあるがファイルがない）・NO ROW（行もない）・UNUSED（データに付いていないファイル）を出します（ほかの理由でなくなったファイルも出ます。ごみ箱は見ません）。`calc` は更新のあとに、DIFFERENT・EMPTY・NOT CHECKED を出します（ほかのテーブルを読む式は、見ないで直さないでください）。`empty` は手がかりだけです。データベースもファイルも変えません

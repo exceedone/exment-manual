@@ -123,6 +123,8 @@ Nota: desde v7.2.2.
 ## Copiar dentro de la misma tabla
 También se puede elegir la misma tabla como destino de la copia. Si solo se quiere copiar un dato de la misma tabla sin hacer ninguna configuración, también se puede hacer clic con el botón derecho en una fila de la lista de datos y usar "Duplicar como nuevo" ([Lista de datos](/es/data_grid)).
 
+«Duplicar como nuevo» de la lista guarda los importes tal como aparecen en la página (el total pasa a ser la suma de las filas). Un botón creado en la configuración de copia de datos vuelve a calcular los importes con los precios actuales (desde v7.3.20).
+
 ## Temas relacionados
 - [Detalle de datos](/es/data_details)
 - [Lista de datos](/es/data_grid)

@@ -71,8 +71,8 @@ max_execution_time=0
 
 
 ### Thay đổi số mục tối đa có thể POST một lần
-#Khi đổi thành 3000 mục
-max_input_vars=3000
+#Khi đổi thành 10000 mục
+max_input_vars=10000
 ~~~
 
 3. Khởi động lại máy chủ.
@@ -106,8 +106,8 @@ php_value max_execution_time 0
 
 
 ### Thay đổi số mục tối đa có thể POST một lần
-#Khi đổi thành 3000 mục
-php_value max_input_vars 3000
+#Khi đổi thành 10000 mục
+php_value max_input_vars 10000
 ~~~
 
 3. Khởi động lại máy chủ.

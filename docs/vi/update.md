@@ -125,17 +125,17 @@ Mỗi ngày kiểm tra xem có phiên bản mới không, nếu có thì chạy 
 #### D. Thay bằng zip (khi không dùng được lệnh composer)
 Trang cài từ zip: trước tiên hãy sao lưu, rồi làm như sau (zip của dòng phiên bản hiện tại, ví dụ trang 6.2 dùng `exment_v6_2_23.zip`; xem [trang tải về](https://exment.net/download/)).
 
-<span class="red bold">Không giải nén đè lên thư mục hiện tại (tệp `.env` trong zip sẽ thay thiết lập cơ sở dữ liệu và `APP_KEY`).</span>
+<span class="red bold">Không giải nén đè lên thư mục hiện tại, cũng không giải nén bên cạnh nó (tệp `.env` trong zip sẽ thay thiết lập cơ sở dữ liệu và `APP_KEY`; thư mục trong zip tên là `exment`, nên giải nén bên cạnh cũng sẽ ghi đè).</span>
 
-1. Giải nén zip ở nơi khác.
+1. Giải nén zip vào một thư mục khác, ví dụ `/tmp`.
 2. Đưa trang hiện tại vào chế độ bảo trì:
 
     ```
     php artisan down --render="errors::503"
     ```
 
-3. Xóa `storage` trong thư mục mới, rồi sao chép `storage`, `.env`, `app/Exment`, `app/Admin` hiện tại và các tệp của `public`, `config` mà bạn đã thêm hoặc sửa vào đó (cùng chủ sở hữu và quyền). Xóa `bootstrap/cache/*.php` (giữ lại thư mục).
-4. Đổi tên các thư mục (giữ lại thư mục cũ).
+3. Xóa `storage` trong thư mục mới, rồi sao chép `storage`, `.env`, `app/Exment`, `app/Admin` (nếu có) hiện tại và các tệp của `public`, `config` mà bạn đã thêm hoặc sửa vào đó (cùng chủ sở hữu và quyền). Xóa `bootstrap/cache/*.php` của thư mục mới (giữ lại thư mục).
+4. Đổi tên các thư mục (ví dụ: thư mục hiện tại thành `exment_old`, thư mục mới thành `exment`; giữ lại thư mục cũ).
 5. Trong thư mục mới, chạy các lệnh sau; chỉ chạy `up` sau khi `migrate:status` không còn Pending:
 
     ```

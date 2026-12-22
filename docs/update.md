@@ -134,17 +134,17 @@ Every day it checks for a new version and, when there is one, runs the update ba
 #### D. Replacing the files with the zip (when commands of composer cannot be used)
 Sites installed from the zip: take a backup first, then do as follows. Use the zip of the series of your present version (for a 6.2 site `exment_v6_2_23.zip` and so on; see the table of the [download page](https://exment.net/download/)).
 
-<span class="red bold">Do not unpack it over the present folder (the `.env` in the zip would replace the database settings and `APP_KEY`).</span>
+<span class="red bold">Do not unpack it over the present folder, nor next to it (the `.env` in the zip would replace the database settings and `APP_KEY`; the folder in the zip is called `exment`, so unpacking it next to the present folder overwrites it too).</span>
 
-1. Unpack the zip somewhere else.
+1. Unpack the zip in another folder, such as `/tmp`.
 2. Put the present site into maintenance:
 
     ```
     php artisan down --render="errors::503"
     ```
 
-3. Delete `storage` in the new folder, and copy the present `storage`, `.env`, `app/Exment`, `app/Admin` and the files of `public` and `config` you added or changed into it (with the same owner and permissions). Empty `bootstrap/cache/*.php` (keep the folder).
-4. Swap the names of the folders (keep the old folder).
+3. Delete `storage` in the new folder, and copy the present `storage`, `.env`, `app/Exment`, `app/Admin` (if there are) and the files of `public` and `config` you added or changed into it (with the same owner and permissions). Empty `bootstrap/cache/*.php` of the new folder (keep the folder).
+4. Swap the names of the folders (for example: the present folder to `exment_old`, the new folder to `exment`; keep the old folder).
 5. In the new folder run the following. Run `up` after `migrate:status` shows nothing Pending.
 
     ```

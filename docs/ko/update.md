@@ -125,17 +125,17 @@ php artisan exment:update
 #### D. zip으로 교체한다(composer 명령을 쓸 수 없을 때)
 zip으로 설치한 사이트는 먼저 백업한 뒤 다음과 같이 합니다(지금 버전 계열의 zip, 예: 6.2 사이트는 `exment_v6_2_23.zip`. [다운로드](https://exment.net/download/)를 보세요).
 
-<span class="red bold">지금 폴더 위에 압축을 풀지 마십시오(zip 안의 `.env`로 데이터베이스 설정과 `APP_KEY`가 바뀝니다).</span>
+<span class="red bold">지금 폴더 위에도, 옆에도 압축을 풀지 마십시오(zip 안의 `.env`로 데이터베이스 설정과 `APP_KEY`가 바뀝니다. zip 안의 폴더 이름이 `exment`이므로 옆에 풀어도 덮어쓰게 됩니다).</span>
 
-1. zip을 다른 곳에 풉니다.
+1. zip을 `/tmp` 등 다른 폴더에 풉니다.
 2. 지금 사이트를 유지보수 표시로 합니다.
 
     ```
     php artisan down --render="errors::503"
     ```
 
-3. 새 폴더의 `storage`를 지우고, 지금의 `storage`·`.env`·`app/Exment`·`app/Admin`과 직접 추가·변경한 `public`·`config` 파일을 복사합니다(소유자와 권한도 같게). `bootstrap/cache/*.php`를 지웁니다(폴더는 남깁니다).
-4. 폴더 이름을 바꿉니다(오래된 폴더는 남깁니다).
+3. 새 폴더의 `storage`를 지우고, 지금의 `storage`·`.env`·`app/Exment`·`app/Admin`(있을 때)과 직접 추가·변경한 `public`·`config` 파일을 복사합니다(소유자와 권한도 같게). 새 폴더의 `bootstrap/cache/*.php`를 지웁니다(폴더는 남깁니다).
+4. 폴더 이름을 바꿉니다(예: 지금 폴더를 `exment_old`로, 새 폴더를 `exment`로. 오래된 폴더는 남깁니다).
 5. 새 폴더에서 다음을 실행합니다. `migrate:status`에 Pending이 없는 것을 확인한 뒤 `up` 합니다.
 
     ```

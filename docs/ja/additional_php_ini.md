@@ -83,8 +83,8 @@ max_file_uploads=100
 
 
 ### 一度にPOSTできる上限数変更
-#3000件に変更する場合
-max_input_vars=3000
+#10000件に変更する場合
+max_input_vars=10000
 ~~~
 
 3. サーバーを再起動します。
@@ -123,8 +123,8 @@ php_value max_file_uploads 100
 
 
 ### 一度にPOSTできる上限数変更
-#3000件に変更する場合
-php_value max_input_vars 3000
+#10000件に変更する場合
+php_value max_input_vars 10000
 ~~~
 
 3. サーバーを再起動します。
