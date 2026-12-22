@@ -113,6 +113,7 @@ php artisan exment:update
 ~~~
 
 - Right after a release, the newest version may not be found yet. Wait 10 to 20 minutes and run the commands again.
+- (Sites on 7.0 to 7.3) If `composer update` stops with "security advisories", look at config → audit → ignore in composer.json. If there is nothing, run `composer config audit.ignore PKSA-2q83-1815-s24b` and run the update again. If there are ids already, add this one to the list so that they are kept (the advisory is about tcpdf; sites from the official zip have it from the start). The site stays on the version it had when it stops. Sites on 7.3.12 or later may instead go on to `php artisan exment:update`, which corrects it and updates.
 - If you run them from a script or cron, see the quick answer in [Updating Exment](/update_vs_upgrade) (some versions need an extra option).
 
 **On a rental server (Xserver, etc.)**

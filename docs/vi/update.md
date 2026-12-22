@@ -109,6 +109,7 @@ php artisan exment:update
 ~~~
 
 - Ngay sau khi phát hành, có thể chưa tìm thấy phiên bản mới nhất. Hãy chờ 10–20 phút rồi chạy lại.
+- (Trang 7.0–7.3) Nếu `composer update` dừng với "security advisories", hãy xem config → audit → ignore trong composer.json. Nếu không có gì, chạy `composer config audit.ignore PKSA-2q83-1815-s24b` rồi cập nhật lại. Nếu đã có mã, hãy thêm mã này vào danh sách để các mã cũ không mất (đây là thông báo về tcpdf; trang từ zip chính thức đã có sẵn). Khi bị dừng, trang vẫn ở phiên bản cũ. Trang từ 7.3.12 trở đi có thể chạy luôn `php artisan exment:update`, lệnh này sẽ sửa và cập nhật.
 - Trên site production (`APP_ENV=production`), sẽ có câu hỏi xác nhận trước khi thay đổi cơ sở dữ liệu. Ở nơi không có terminal (script, cron, CI), hãy dùng `php artisan exment:update --force`.
 
 **Với máy chủ thuê (Xserver, v.v.)**
