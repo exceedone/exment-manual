@@ -164,6 +164,7 @@ php artisan config:cache
 
 - `.env` を変更したときは、もう一度 `php artisan config:cache` を実行してください。実行するまで、変更は反映されません。
 - 元に戻す（キャッシュを削除する）ときは、同じフォルダーで `php artisan config:clear` を実行します。
+- 自作のプラグインが `env()` をじかに使っているときは、キャッシュを作ると動かなくなることがあります。そのときは `php artisan config:clear` で元に戻してください（プラグインでは [`config()` を使います](/ja/plugin_quickstart?id=plugin-env)）。
 - <span class="red bold">キャッシュのファイル（`bootstrap/cache/config.php`）には、`.env` の値（パスワードや鍵）が入ります。公開の場所に置いたり、人に渡したりしないでください。</span>
 
 ## PHPバージョンアップ時の対応

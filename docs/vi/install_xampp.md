@@ -164,6 +164,7 @@ php artisan config:cache
 
 - Khi thay đổi `.env`, hãy chạy lại `php artisan config:cache`. Cho đến khi chạy, thay đổi chưa có hiệu lực.
 - Để quay lại (xóa bộ nhớ đệm), chạy `php artisan config:clear` trong cùng thư mục.
+- Nếu plugin tự viết dùng `env()` trực tiếp, plugin có thể không hoạt động sau khi tạo bộ nhớ đệm. Khi đó hãy quay lại bằng `php artisan config:clear` (trong plugin, [hãy dùng `config()`](/vi/plugin_quickstart?id=plugin-env)).
 - <span class="red bold">Tệp bộ nhớ đệm (`bootstrap/cache/config.php`) chứa các giá trị của `.env` (mật khẩu và khóa). Không đặt ở nơi công khai và không đưa cho người khác.</span>
 
 ## Việc cần làm khi nâng phiên bản PHP

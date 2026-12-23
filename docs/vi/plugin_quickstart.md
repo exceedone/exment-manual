@@ -250,6 +250,19 @@ Như vậy, khi cài plugin, các tệp mẫu được cài tự động.
 - Dù xóa plugin đó, mẫu đã cài bằng chức năng này cũng không bị xóa.
 
 
+<a id="plugin-env"></a>
+
+### Dùng giá trị trong `.env`
+Đừng dùng `env()` trực tiếp trong plugin. Ở trang có bộ nhớ đệm cấu hình (`php artisan config:cache`), `.env` không được đọc nên không lấy được giá trị. Hãy đọc bằng `env()` trong một tệp ở thư mục `config`, rồi lấy bằng `config()` trong plugin.
+
+```php
+// config/services.php
+'my_plugin' => ['key' => env('MY_PLUGIN_KEY')],
+
+// trong plugin
+$key = config('services.my_plugin.key');
+```
+
 ### (Không khuyến nghị) Dùng tệp PHP không thuộc class
 Thông thường, xử lý PHP được viết trong class, nhưng cũng có trường hợp chỉ viết hàm mà không dùng class.  
 Ví dụ như nội dung sau.

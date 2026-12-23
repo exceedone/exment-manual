@@ -252,6 +252,19 @@ Now the template files are installed automatically when the plugin is installed.
 - Even if the plugin is deleted, the template installed by this function is not deleted.
 
 
+<a id="plugin-env"></a>
+
+### Using values of `.env`
+Do not use `env()` directly in a plugin. On a site with a config cache (`php artisan config:cache`), `.env` is not read and you get no value. Read it with `env()` in a file of the `config` folder, and take it with `config()` in the plugin.
+
+```php
+// config/services.php
+'my_plugin' => ['key' => env('MY_PLUGIN_KEY')],
+
+// the plugin
+$key = config('services.my_plugin.key');
+```
+
 ### (Not recommended) Use PHP files that do not belong to a class
 Usually PHP processing is written inside a class, but sometimes only functions are written, without a class.  
 For example, like the following.

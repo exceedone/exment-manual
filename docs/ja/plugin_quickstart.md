@@ -252,6 +252,19 @@ config.jsonに、"templates": trueを追加します。
 - 該当のプラグインを削除しても、この機能でインストールしたテンプレートは削除されません。
 
 
+<a id="plugin-env"></a>
+
+### `.env` の値を使うとき
+プラグインの中で `env()` をじかに使わないでください。設定のキャッシュ（`php artisan config:cache`）があるサイトでは、`.env` が読まれず、値が取れません。`config` フォルダーのファイルで `env()` を使って読み、プラグインでは `config()` で受け取ります。
+
+```php
+// config/services.php
+'my_plugin' => ['key' => env('MY_PLUGIN_KEY')],
+
+// プラグイン
+$key = config('services.my_plugin.key');
+```
+
 ### (非推奨)クラスに属さないPHPファイルを使用する
 通常、PHPの処理はクラスの中に書きますが、クラスを使わずに関数だけを書く場合があります。  
 例えば、以下のような内容です。

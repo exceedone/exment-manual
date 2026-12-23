@@ -250,6 +250,19 @@ zip 文件名请设为“(plugin_name).zip”。
 - 即使删除该插件，用这个功能安装的模板也不会被删除。
 
 
+<a id="plugin-env"></a>
+
+### 使用 `.env` 的值时
+请不要在插件中直接使用 `env()`。在有配置缓存（`php artisan config:cache`）的站点上，不会读取 `.env`，因此取不到值。请在 `config` 文件夹的文件中用 `env()` 读取，并在插件中用 `config()` 获取。
+
+```php
+// config/services.php
+'my_plugin' => ['key' => env('MY_PLUGIN_KEY')],
+
+// 插件
+$key = config('services.my_plugin.key');
+```
+
 ### (不推荐)使用不属于类的 PHP 文件
 通常，PHP 的处理写在类之中，但有时不使用类而只写函数。  
 例如以下内容。
