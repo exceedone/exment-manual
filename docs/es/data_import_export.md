@@ -61,7 +61,7 @@ El formato del archivo es csv o xlsx (recomendado).
 Es un entero positivo que se asigna automáticamente, en orden correlativo, al registrar el dato.
 
 ##### ID del sistema (20 caracteres)
-Es un código alfanumérico de 20 caracteres que se asigna automáticamente al registrar el dato. Casi no aparece en las pantallas. Se usa, por ejemplo, en la migración de datos.  
+Es un código alfanumérico de 20 caracteres que se asigna automáticamente al registrar el dato. Casi no aparece en las pantallas. Se usa para distinguir los datos.  
 
 ##### ID de los datos principales  
 Es el id de la tabla principal cuando esa tabla está registrada como la n de una configuración de relaciones "1:n". Si no hay configuración de relaciones, está vacío.  
@@ -299,7 +299,7 @@ Nota: la clave principal se elige al importar. Consulte "Tipos de clave principa
 
 - ##### ID (recomendado)  
 Es un entero que el sistema asigna automáticamente. También se usa en las relaciones con otras tablas, etc.  
-Es un campo cómodo y fácil de rellenar de antemano. Pero, como es un campo que se numera automáticamente en orden correlativo, al migrar de un entorno a otro pueden aparecer desajustes inesperados.
+Es un campo cómodo y fácil de rellenar de antemano. Pero, como es un campo que se numera automáticamente, los números son distintos en cada sitio. Antes de importar un archivo exportado de otro sitio, consulte "[Al importar un archivo exportado de otro sitio](?id=al-importar-un-archivo-exportado-de-otro-sitio)".
 
 - ##### ID del sistema (20 caracteres)  
 Es un código alfanumérico de 20 caracteres que el sistema asigna automáticamente al guardar el dato.  

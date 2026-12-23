@@ -91,7 +91,7 @@ The file format is csv or xlsx (recommended).
 A positive integer numbered automatically in sequence when the data is registered.
 
 ##### System ID (20 digits)
-20 alphanumeric characters given automatically when the data is registered. It is seldom shown on the screen. It is used for data migration and so on.  
+20 alphanumeric characters given automatically when the data is registered. It is seldom shown on the screen. It is used to tell the data apart.  
 
 ##### Parent Data ID  
 The id of the parent table, when that table is registered as the n of a "1:n" relation setting. Blank when there is no relation setting.  
@@ -338,7 +338,7 @@ Note: the primary key is selected at import. See "Primary key type" below.
 
 - ##### ID (recommended)  
 An integer the system gives automatically. It is also used for relations with other tables and so on.  
-It is easy to use, and easy to fill in beforehand. However, because it is numbered automatically in sequence, unexpected gaps can appear when migrating from one environment to another.
+It is easy to use, and easy to fill in beforehand. However, because it is numbered automatically, the numbers differ from site to site. Before you import a file exported from another site, see "[When you import a file exported from another site](?id=when-you-import-a-file-exported-from-another-site)".
 
 - ##### System ID (20 digits)  
 20 alphanumeric characters the system gives automatically when the data is saved.  

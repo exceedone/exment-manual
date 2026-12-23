@@ -61,7 +61,7 @@ Xuất (export) dữ liệu của bảng ra tệp.
 Số nguyên dương, được tự động đánh số liên tiếp khi đăng ký dữ liệu.
 
 ##### ID hệ thống (20 ký tự)
-Chuỗi 20 ký tự chữ và số, được tự động gán khi đăng ký dữ liệu. Ít khi hiển thị trên màn hình. Dùng khi chuyển dữ liệu, v.v.  
+Chuỗi 20 ký tự chữ và số, được tự động gán khi đăng ký dữ liệu. Ít khi hiển thị trên màn hình. Dùng để phân biệt các dữ liệu.  
 
 ##### ID dữ liệu cha  
 Là id của bảng cha, khi bảng đó được đăng ký là n của "1:n" trong cài đặt quan hệ. Khi không có cài đặt quan hệ thì để trống.  
@@ -299,7 +299,7 @@ Cách phân biệt như sau.
 
 - ##### ID (khuyến nghị)  
 Số nguyên do hệ thống tự động gán. Cũng được dùng cho quan hệ với bảng khác, v.v.  
-Đây là mục tiện lợi và dễ nhập trước giá trị. Tuy nhiên, vì là mục tự động đánh số liên tiếp, khi chuyển từ môi trường này sang môi trường khác có thể xảy ra lệch ngoài ý muốn.
+Đây là mục tiện lợi và dễ nhập trước giá trị. Tuy nhiên, vì là mục được đánh số tự động, số ở mỗi trang là khác nhau. Trước khi nhập tệp được xuất từ trang khác, hãy xem "[Khi nhập tệp được xuất từ trang khác](?id=khi-nhập-tệp-được-xuất-từ-trang-khác)".
 
 - ##### ID hệ thống (20 ký tự)  
 Chuỗi 20 ký tự chữ và số do hệ thống tự động gán khi lưu dữ liệu.  

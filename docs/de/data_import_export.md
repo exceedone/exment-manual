@@ -61,7 +61,7 @@ Die Dateiformate sind csv und xlsx (empfohlen).
 Eine positive ganze Zahl, die beim Speichern der Daten automatisch fortlaufend vergeben wird.
 
 ##### System-ID (20-stellig)
-20 alphanumerische Zeichen, die beim Speichern der Daten automatisch vergeben werden. Im Bildschirm erscheinen sie selten. Sie werden zum Beispiel bei der Datenmigration verwendet.  
+20 alphanumerische Zeichen, die beim Speichern der Daten automatisch vergeben werden. Im Bildschirm erscheinen sie selten. Sie dienen dazu, die Daten zu unterscheiden.  
 
 ##### ID der übergeordneten Daten  
 Die id der übergeordneten Tabelle, wenn die Tabelle in den Relationseinstellungen als n von „1:n“ eingetragen ist. Ohne Relationseinstellung ist das Feld leer.  
@@ -299,7 +299,7 @@ Hier steht, wie das erkannt wird.
 
 - ##### ID (empfohlen)  
 Eine ganze Zahl, die das System automatisch vergibt. Sie wird auch für Relationen mit anderen Tabellen verwendet.  
-Sie ist einfach, und der Wert lässt sich leicht vorher eintragen. Weil sie aber automatisch fortlaufend vergeben wird, kann es bei der Migration von einer Umgebung in eine andere zu unerwarteten Abweichungen kommen.
+Sie ist einfach, und der Wert lässt sich leicht vorher eintragen. Weil sie aber automatisch vergeben wird, sind die Nummern auf jeder Website andere. Bevor Sie eine Datei importieren, die auf einer anderen Website exportiert wurde, lesen Sie „[Dateien importieren, die auf einer anderen Website exportiert wurden](?id=dateien-importieren-die-auf-einer-anderen-website-exportiert-wurden)“.
 
 - ##### System-ID (20-stellig)  
 20 alphanumerische Zeichen, die das System beim Speichern der Daten automatisch vergibt.  
