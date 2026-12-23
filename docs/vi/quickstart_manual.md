@@ -48,6 +48,7 @@ Mở ".env" rồi thêm, sửa các nội dung dưới đây.
 | Mục | Giải thích |
 |---|---|
 | DB_CONNECTION | Giá trị khác nhau tùy theo cơ sở dữ liệu bạn dùng là MySQL, MariaDB hay SQL Server |
+| Tiền tố của tên bảng (DB_PREFIX) | Không dùng được. Hãy để trống (`prefix` trong `config/database.php` cũng vậy) |
 | APP_TIMEZONE, APP_LOCALE | Ngôn ngữ và múi giờ. Hãy nhập giá trị trước khi cài đặt |
 | SESSION_DRIVER, CACHE_STORE, QUEUE_CONNECTION | Thiết lập session, cache và hàng đợi. Hãy đổi thành các giá trị ở dưới (lý do xem ngay bên dưới) |
 

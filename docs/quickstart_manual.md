@@ -48,6 +48,7 @@ Open ".env" and add or change the contents below.
 | Item | Description |
 |---|---|
 | DB_CONNECTION | The value differs depending on whether your database is MySQL, MariaDB or SQL Server |
+| Prefix of the table names (DB_PREFIX) | Cannot be used. Leave it empty, also `prefix` in `config/database.php` |
 | APP_TIMEZONE, APP_LOCALE | The language and the time zone. Set the values before the installation |
 | SESSION_DRIVER, CACHE_STORE, QUEUE_CONNECTION | The session, cache and queue settings. Change them to the values below (see right below for the reason) |
 
