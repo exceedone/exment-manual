@@ -125,7 +125,7 @@ home_path='/home/xxx'
 ### 設定手順(Windows)
 **(1) アップデートバッチと、自動アップデートのプログラムを配置する**
 
-1. [アップデートバッチ ExmentUpdateWindows.bat](https://exment.net/downloads/cmd/ExmentUpdateWindows.bat)をダウンロードし、Exment のプロジェクトフォルダーに配置します。
+1. Windows 用のファイル（ExmentUpdateWindows.bat、`v1.4.0`）は準備中です。直した版を公開するまで、使わないでください。タスク スケジューラなどで自動で動かしている場合は、自動の実行を止めてください。Windows のサイトは、コマンドで更新してください（[アップデート](/ja/update)の「B. コマンドで行う」）。
 
 2. [こちら](https://exment.net/downloads/cmd/ExmentAutoUpdateWindows.zip)から、自動アップデートプログラムの zip ファイルをダウンロードします。
 
@@ -143,7 +143,7 @@ home_path='/home/xxx'
     - Newtonsoft.Json.dll
 ```
 
-> ExmentAutoUpdate.exe は、新しい版を見つけられないことがあります（版を調べる先が古いため）。タスク スケジューラで ExmentUpdateWindows.bat を直接動かすか、手で更新してください。
+> ExmentAutoUpdate.exe は、新しい版を見つけられないことがあります（版を調べる先が古いため）。手で更新してください。
 
 **(2) タスクスケジューラに登録する**
 

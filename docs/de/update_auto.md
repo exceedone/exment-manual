@@ -121,7 +121,7 @@ home_path='/home/xxx'
 ### Einrichtung (Windows)
 **(1) Das Update-Skript und das Programm für das automatische Update ablegen**
 
-1. Laden Sie das [Update-Skript ExmentUpdateWindows.bat](https://exment.net/downloads/cmd/ExmentUpdateWindows.bat) herunter und legen Sie es in den Projektordner von Exment.
+1. Die Datei für Windows (ExmentUpdateWindows.bat, `v1.4.0`) ist in Vorbereitung: Eine korrigierte Version wird veröffentlicht. Verwenden Sie sie bis dahin bitte nicht, und halten Sie automatische Ausführungen an (Aufgabenplanung usw.). Aktualisieren Sie unter Windows mit den Befehlen ([Aktualisierung](/de/update), „B. Mit Befehlen“).
 
 2. Laden Sie [hier](https://exment.net/downloads/cmd/ExmentAutoUpdateWindows.zip) die zip-Datei des Programms für das automatische Update herunter.
 
@@ -139,7 +139,7 @@ home_path='/home/xxx'
     - Newtonsoft.Json.dll
 ```
 
-> ExmentAutoUpdate.exe findet neue Versionen möglicherweise nicht (es prüft eine alte Adresse). Starten Sie ExmentUpdateWindows.bat direkt über die Aufgabenplanung oder aktualisieren Sie von Hand.
+> ExmentAutoUpdate.exe findet neue Versionen möglicherweise nicht (es prüft eine alte Adresse). Aktualisieren Sie von Hand.
 
 **(2) In der Aufgabenplanung registrieren**
 

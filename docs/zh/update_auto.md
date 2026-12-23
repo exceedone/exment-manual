@@ -121,7 +121,7 @@ home_path='/home/xxx'
 ### 设置步骤（Windows）
 **(1) 放置更新批处理和自动更新的程序**
 
-1. 下载[更新批处理 ExmentUpdateWindows.bat](https://exment.net/downloads/cmd/ExmentUpdateWindows.bat)，放到 Exment 的项目文件夹中。
+1. Windows 用文件（ExmentUpdateWindows.bat，`v1.4.0`）正在准备中。在发布修正版之前，请不要使用。如果通过任务计划程序等自动运行，请停止自动运行。Windows 站点请用命令更新（[更新](/zh/update)的“B. 用命令进行”）。
 
 2. 从[这里](https://exment.net/downloads/cmd/ExmentAutoUpdateWindows.zip)下载自动更新程序的 zip。
 
@@ -139,7 +139,7 @@ home_path='/home/xxx'
     - Newtonsoft.Json.dll
 ```
 
-> ExmentAutoUpdate.exe 可能找不到新版本（因为它检查的是旧地址）。请在任务计划程序中直接运行 ExmentUpdateWindows.bat，或者手动更新。
+> ExmentAutoUpdate.exe 可能找不到新版本（因为它检查的是旧地址）。请手动更新。
 
 **(2) 登记到任务计划程序**
 

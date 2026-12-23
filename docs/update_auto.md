@@ -125,7 +125,7 @@ home_path='/home/xxx'
 ### Setup steps (Windows)
 **(1) Put the update batch and the auto update program in place**
 
-1. Download the [update batch ExmentUpdateWindows.bat](https://exment.net/downloads/cmd/ExmentUpdateWindows.bat) and put it in the project folder of Exment.
+1. The file for Windows (ExmentUpdateWindows.bat, `v1.4.0`) is in preparation: a corrected version will be published. Please do not use it until then, and stop it if it runs automatically (Task Scheduler and so on). On Windows, update by the commands ([B. By commands](/update)).
 
 2. Download the zip of the auto update program from [here](https://exment.net/downloads/cmd/ExmentAutoUpdateWindows.zip).
 
@@ -143,7 +143,7 @@ home_path='/home/xxx'
     - Newtonsoft.Json.dll
 ```
 
-> ExmentAutoUpdate.exe may not find new versions (it checks an old address). Run ExmentUpdateWindows.bat directly from Task Scheduler, or update by hand.
+> ExmentAutoUpdate.exe may not find new versions (it checks an old address). Update by hand.
 
 **(2) Register it in Task Scheduler**
 

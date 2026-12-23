@@ -121,7 +121,7 @@ home_path='/home/xxx'
 ### Các bước thiết lập (Windows)
 **(1) Đặt batch cập nhật và chương trình cập nhật tự động**
 
-1. Tải [batch cập nhật ExmentUpdateWindows.bat](https://exment.net/downloads/cmd/ExmentUpdateWindows.bat) và đặt vào thư mục dự án của Exment.
+1. Tệp dành cho Windows (ExmentUpdateWindows.bat, `v1.4.0`) đang được chuẩn bị: bản đã sửa sẽ được phát hành. Vui lòng không sử dụng cho đến lúc đó, và dừng việc chạy tự động (Task Scheduler, v.v.). Trên Windows, hãy cập nhật bằng lệnh ([Cập nhật](/vi/update), "B. Bằng lệnh").
 
 2. Tải tệp zip của chương trình cập nhật tự động [tại đây](https://exment.net/downloads/cmd/ExmentAutoUpdateWindows.zip).
 
@@ -139,7 +139,7 @@ home_path='/home/xxx'
     - Newtonsoft.Json.dll
 ```
 
-> ExmentAutoUpdate.exe có thể không tìm thấy phiên bản mới (vì nó kiểm tra một địa chỉ cũ). Hãy chạy trực tiếp ExmentUpdateWindows.bat từ Task Scheduler, hoặc cập nhật thủ công.
+> ExmentAutoUpdate.exe có thể không tìm thấy phiên bản mới (vì nó kiểm tra một địa chỉ cũ). Hãy cập nhật thủ công.
 
 **(2) Đăng ký vào Task Scheduler**
 

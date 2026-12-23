@@ -52,11 +52,13 @@ Exment를 설치한 폴더(프로젝트의 루트 디렉터리)에 둡니다.
 
 | 서버 | 할 일 |
 |---|---|
-| Windows | [ExmentUpdateWindows.bat](https://exment.net/downloads/cmd/ExmentUpdateWindows.bat)을 다운로드하여 폴더에 둔다 |
+| Windows | ExmentUpdateWindows.bat (준비 중) |
 | Linux | 아래의 명령(`ExmentUpdateLinux.sh`) |
 | Xserver | 아래의 명령(`ExmentUpdateLinuxXserver.sh`) |
 | 사쿠라 인터넷 | 아래의 명령(`ExmentUpdateLinuxSakura.sh`) |
 | Mac | [ExmentUpdateLinux.sh](https://exment.net/downloads/cmd/ExmentUpdateLinux.sh)를 다운로드하여 폴더에 두고 `chmod 775 ExmentUpdateLinux.sh`를 실행한다 |
+
+Windows용 파일(ExmentUpdateWindows.bat, `v1.4.0`)은 준비 중입니다. 수정한 버전을 공개할 때까지 사용하지 마십시오. 작업 스케줄러 등으로 자동 실행하고 있는 경우에는 자동 실행을 중지해 주십시오. Windows 사이트는 명령으로 업데이트하십시오([업데이트](/ko/update)의 "B. 명령으로 한다").
 
 Linux·Xserver·사쿠라 인터넷은 폴더 안에서 다음 명령을 실행합니다(쓰시는 서버의 2행만).
 

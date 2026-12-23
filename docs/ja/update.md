@@ -58,11 +58,13 @@ Exment をインストールしたフォルダー（プロジェクトのルー�
 
 | サーバー | 手順 |
 |---|---|
-| Windows | [ExmentUpdateWindows.bat](https://exment.net/downloads/cmd/ExmentUpdateWindows.bat) をダウンロードして、フォルダーに配置する |
+| Windows | ExmentUpdateWindows.bat（準備中） |
 | Linux | 下記のコマンド（`ExmentUpdateLinux.sh`） |
 | Xserver | 下記のコマンド（`ExmentUpdateLinuxXserver.sh`） |
 | さくらインターネット | 下記のコマンド（`ExmentUpdateLinuxSakura.sh`） |
 | Mac | [ExmentUpdateLinux.sh](https://exment.net/downloads/cmd/ExmentUpdateLinux.sh) をダウンロードしてフォルダーに配置し、`chmod 775 ExmentUpdateLinux.sh` を実行する |
+
+Windows 用のファイル（ExmentUpdateWindows.bat、`v1.4.0`）は準備中です。直した版を公開するまで、使わないでください。タスク スケジューラなどで自動で動かしている場合は、自動の実行を止めてください。Windows のサイトは、コマンドで更新してください（下の「B. コマンドで行う」）。
 
 Linux・Xserver・さくらインターネットの場合は、フォルダー内で次のコマンドを実行します（お使いのサーバーの 2 行のみ）。
 

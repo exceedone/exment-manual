@@ -18,7 +18,7 @@ exment.net が配っている、アップデートを 1 回で行うためのフ
 | ExmentUpdateLinux.sh | Linux（下の 2 つ以外）・Mac | [https://exment.net/downloads/cmd/ExmentUpdateLinux.sh](https://exment.net/downloads/cmd/ExmentUpdateLinux.sh) |
 | ExmentUpdateLinuxSakura.sh | さくらインターネット | [https://exment.net/downloads/cmd/ExmentUpdateLinuxSakura.sh](https://exment.net/downloads/cmd/ExmentUpdateLinuxSakura.sh) |
 | ExmentUpdateLinuxXserver.sh | Xserver | [https://exment.net/downloads/cmd/ExmentUpdateLinuxXserver.sh](https://exment.net/downloads/cmd/ExmentUpdateLinuxXserver.sh) |
-| ExmentUpdateWindows.bat | Windows | [https://exment.net/downloads/cmd/ExmentUpdateWindows.bat](https://exment.net/downloads/cmd/ExmentUpdateWindows.bat) |
+| ExmentUpdateWindows.bat | Windows | 準備中 |
 
 ふだんの使い方は、[アップデート](/ja/update)の「A. アップデートバッチ」にあります。
 
@@ -81,7 +81,7 @@ Exment 6.2・7.0・7.1 の `exment:update` には、`--force` がありません
     chmod 775 ExmentUpdateLinux.sh
     ~~~
 
-    Windows は、[ExmentUpdateWindows.bat](https://exment.net/downloads/cmd/ExmentUpdateWindows.bat) をダウンロードして、Exment のフォルダーにある古いファイルと入れかえます。
+    Windows 用のファイル（ExmentUpdateWindows.bat、`v1.4.0`）は準備中です。直した版を公開するまで、使わないでください。タスク スケジューラなどで自動で動かしている場合は、自動の実行を止めてください。Windows のサイトは、コマンドで更新してください（[アップデート](/ja/update)の「B. コマンドで行う」）。
 
     - 古いファイルで `composer_path`（composer の場所）や `home_path`（Xserver のホームフォルダー）を書きかえていた場合は、新しいファイルにも同じように書いてください（上の例では、古いファイルを `ExmentUpdateLinux.sh.old` として残しています）。
     - 新しいファイルの 2 行目が `v1.4.0` 以上（Exment 6.2・7.0・7.1 のサイトは `v1.4.1` 以上。Windows 用は上を見てください）になっていることを確かめてください。

@@ -121,7 +121,7 @@ home_path='/home/xxx'
 ### 설정 절차(Windows)
 **(1) 업데이트 배치와 자동 업데이트 프로그램을 둔다**
 
-1. [업데이트 배치 ExmentUpdateWindows.bat](https://exment.net/downloads/cmd/ExmentUpdateWindows.bat)를 내려받아 Exment의 프로젝트 폴더에 둡니다.
+1. Windows용 파일(ExmentUpdateWindows.bat, `v1.4.0`)은 준비 중입니다. 수정한 버전을 공개할 때까지 사용하지 마십시오. 작업 스케줄러 등으로 자동 실행하고 있는 경우에는 자동 실행을 중지해 주십시오. Windows 사이트는 명령으로 업데이트하십시오([업데이트](/ko/update)의 "B. 명령으로 한다").
 
 2. [여기](https://exment.net/downloads/cmd/ExmentAutoUpdateWindows.zip)에서 자동 업데이트 프로그램의 zip을 내려받습니다.
 
@@ -139,7 +139,7 @@ home_path='/home/xxx'
     - Newtonsoft.Json.dll
 ```
 
-> ExmentAutoUpdate.exe는 새 버전을 찾지 못할 수 있습니다(오래된 주소를 확인하기 때문입니다). 작업 스케줄러에서 ExmentUpdateWindows.bat를 직접 실행하거나 수동으로 업데이트하십시오.
+> ExmentAutoUpdate.exe는 새 버전을 찾지 못할 수 있습니다(오래된 주소를 확인하기 때문입니다). 수동으로 업데이트하십시오.
 
 **(2) 작업 스케줄러에 등록한다**
 

@@ -52,11 +52,13 @@ Colóquelo en la carpeta donde instaló Exment (el directorio raíz del proyecto
 
 | Servidor | Qué hacer |
 |---|---|
-| Windows | Descargue [ExmentUpdateWindows.bat](https://exment.net/downloads/cmd/ExmentUpdateWindows.bat) y colóquelo en la carpeta |
+| Windows | ExmentUpdateWindows.bat (en preparación) |
 | Linux | Los comandos de abajo (`ExmentUpdateLinux.sh`) |
 | Xserver | Los comandos de abajo (`ExmentUpdateLinuxXserver.sh`) |
 | Sakura Internet | Los comandos de abajo (`ExmentUpdateLinuxSakura.sh`) |
 | Mac | Descargue [ExmentUpdateLinux.sh](https://exment.net/downloads/cmd/ExmentUpdateLinux.sh), colóquelo en la carpeta y ejecute `chmod 775 ExmentUpdateLinux.sh` |
+
+El archivo para Windows (ExmentUpdateWindows.bat, `v1.4.0`) está en preparación: se publicará una versión corregida. No lo utilice hasta entonces y detenga las ejecuciones automáticas (Programador de tareas, etc.). En Windows, actualice con los comandos ([Actualización](/es/update), «B. Hacerlo con comandos»).
 
 En Linux, Xserver y Sakura Internet, ejecute los siguientes comandos dentro de la carpeta (solo las 2 líneas de su servidor).
 

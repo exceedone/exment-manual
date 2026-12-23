@@ -121,7 +121,7 @@ home_path='/home/xxx'
 ### Pasos de configuración (Windows)
 **(1) Colocar el batch de actualización y el programa de actualización automática**
 
-1. Descargue el [batch de actualización ExmentUpdateWindows.bat](https://exment.net/downloads/cmd/ExmentUpdateWindows.bat) y colóquelo en la carpeta del proyecto de Exment.
+1. El archivo para Windows (ExmentUpdateWindows.bat, `v1.4.0`) está en preparación: se publicará una versión corregida. No lo utilice hasta entonces y detenga las ejecuciones automáticas (Programador de tareas, etc.). En Windows, actualice con los comandos ([Actualización](/es/update), «B. Hacerlo con comandos»).
 
 2. Descargue [aquí](https://exment.net/downloads/cmd/ExmentAutoUpdateWindows.zip) el zip del programa de actualización automática.
 
@@ -139,7 +139,7 @@ home_path='/home/xxx'
     - Newtonsoft.Json.dll
 ```
 
-> Es posible que ExmentAutoUpdate.exe no encuentre las versiones nuevas (consulta una dirección antigua). Ejecute ExmentUpdateWindows.bat directamente desde el Programador de tareas o actualice a mano.
+> Es posible que ExmentAutoUpdate.exe no encuentre las versiones nuevas (consulta una dirección antigua). Actualice a mano.
 
 **(2) Registrar en el Programador de tareas**
 

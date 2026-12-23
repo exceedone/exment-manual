@@ -52,11 +52,13 @@
 
 | 服务器 | 要做的事 |
 |---|---|
-| Windows | 下载 [ExmentUpdateWindows.bat](https://exment.net/downloads/cmd/ExmentUpdateWindows.bat) 并放到文件夹中 |
+| Windows | ExmentUpdateWindows.bat（准备中） |
 | Linux | 下面的命令（`ExmentUpdateLinux.sh`） |
 | Xserver | 下面的命令（`ExmentUpdateLinuxXserver.sh`） |
 | Sakura Internet | 下面的命令（`ExmentUpdateLinuxSakura.sh`） |
 | Mac | 下载 [ExmentUpdateLinux.sh](https://exment.net/downloads/cmd/ExmentUpdateLinux.sh) 并放到文件夹中，然后执行 `chmod 775 ExmentUpdateLinux.sh` |
+
+Windows 用文件（ExmentUpdateWindows.bat，`v1.4.0`）正在准备中。在发布修正版之前，请不要使用。如果通过任务计划程序等自动运行，请停止自动运行。Windows 站点请用命令更新（[更新](/zh/update)的“B. 用命令进行”）。
 
 Linux、Xserver、Sakura Internet 在文件夹中执行下面的命令（只执行您使用的服务器的 2 行）。
 

@@ -52,11 +52,13 @@ Có 3 cách. Cả 3 đều làm cùng các việc (sao lưu → lấy chương t
 
 | Máy chủ | Việc cần làm |
 |---|---|
-| Windows | Tải [ExmentUpdateWindows.bat](https://exment.net/downloads/cmd/ExmentUpdateWindows.bat) và đặt vào thư mục |
+| Windows | ExmentUpdateWindows.bat (đang chuẩn bị) |
 | Linux | Các lệnh ở dưới (`ExmentUpdateLinux.sh`) |
 | Xserver | Các lệnh ở dưới (`ExmentUpdateLinuxXserver.sh`) |
 | Sakura Internet | Các lệnh ở dưới (`ExmentUpdateLinuxSakura.sh`) |
 | Mac | Tải [ExmentUpdateLinux.sh](https://exment.net/downloads/cmd/ExmentUpdateLinux.sh), đặt vào thư mục rồi chạy `chmod 775 ExmentUpdateLinux.sh` |
+
+Tệp dành cho Windows (ExmentUpdateWindows.bat, `v1.4.0`) đang được chuẩn bị: bản đã sửa sẽ được phát hành. Vui lòng không sử dụng cho đến lúc đó, và dừng việc chạy tự động (Task Scheduler, v.v.). Trên Windows, hãy cập nhật bằng lệnh ([Cập nhật](/vi/update), "B. Bằng lệnh").
 
 Với Linux, Xserver và Sakura Internet, chạy các lệnh sau trong thư mục (chỉ 2 dòng của máy chủ bạn dùng).
 
