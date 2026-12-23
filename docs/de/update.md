@@ -21,6 +21,8 @@ Erstellen Sie vor der Aktualisierung eine Sicherung der Daten. Einzelheiten steh
 
 ※ Wenn Sie das „Update-Skript“ unten nutzen, erstellt das Skript die Sicherung automatisch.
 
+※ Wenn Sie einen MySQL-Server selbst mit `mysqldump` sichern, lesen Sie zuerst [Wenn Sie mysqldump selbst verwenden](/de/backup?id=mysqldump-mysql).
+
 ## 3. Aktualisieren
 ### Welche Schritte Sie nutzen
 Das hängt von der aktuellen Version und von der Zielversion ab.

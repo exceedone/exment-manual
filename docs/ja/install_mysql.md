@@ -168,6 +168,8 @@ MySQL5.7 がインストール済みかどうかによって、手順が異な�
 
 3. 古いサーバーからダンプを取ります。**`--default-character-set=utf8mb4` を必ず付けてください。** MySQL 5.7 で付けないと、絵文字などが「?」に変わってしまいます。
 
+   **MySQL のサーバーでは、MySQL の `mysqldump` を使ってください。** `mysqldump --version` に「MariaDB」と出るときは、そのダンプは MySQL に戻せません（[くわしく](/ja/backup?id=mysqldump-mysql)）。
+
    ~~~
    mysqldump -h (古いサーバー) -u root -p --single-transaction --routines --triggers --hex-blob --default-character-set=utf8mb4 --result-file=exment.sql exment_database
    ~~~

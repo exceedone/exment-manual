@@ -168,6 +168,8 @@ net start MySQL84
 
 3. 从旧服务器创建转储。**请务必加上 `--default-character-set=utf8mb4`。** 在 MySQL 5.7 中如果不加，表情符号等会变成“?”。
 
+   **MySQL 服务器请使用 MySQL 的 `mysqldump`。** 如果 `mysqldump --version` 显示“MariaDB”，该转储无法导入 MySQL（[详细](/zh/backup?id=mysqldump-mysql)）。
+
    ~~~
    mysqldump -h (旧服务器) -u root -p --single-transaction --routines --triggers --hex-blob --default-character-set=utf8mb4 --result-file=exment.sql exment_database
    ~~~

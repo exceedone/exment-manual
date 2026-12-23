@@ -123,6 +123,34 @@ php artisan exment:backup --target=database,attachment
 - 请更新到 v7.2.9，重新备份，并用同样的方法确认。
 - 从 v7.2.9 起，mysqldump 失败或只生成空文件时，备份会失败，并显示原因和提示。还原会在修改数据库之前确认所有文件和连接，确认失败时会显示没有还原、数据库没有改变，并停止。自动备份失败时会写入日志。用空的（0 字节）备份 zip 还原时，也会同样停止（以前显示“成功”，但什么都没有还原）。
 
+<a id="mysqldump-mysql"></a>
+
+#### 自己使用 mysqldump 时（MySQL 服务器）
+对 MySQL 服务器使用 MariaDB 的 `mysqldump` 时，转储不会报错，但**无法导入 MySQL**：存在使用搜索索引的列时，导入会以 `ERROR 3105` 停止。
+
+- MySQL 服务器请使用 **MySQL 的 `mysqldump`**，或使用 **Exment 的备份**（`php artisan exment:backup`）。v7.2.9 起的 Exment 备份，用两种客户端都可以还原。
+- 如果 `mysqldump --version` 显示“MariaDB”，就是 MariaDB 的。在 Debian 等部分系统上，安装的 `mysqldump` 是 MariaDB 的。
+- docker-exment 的 PHP 镜像中的 `mysqldump` 也是 MariaDB 的。MySQL 服务器的转储，请用 MySQL 容器中的 `mysqldump` 来做。
+- 数据库服务器为 MariaDB 的站点不受影响。
+
+已有的转储可以通过前两行判断：第 1 行或第 2 行中有“MariaDB dump”，就是 MariaDB 的；第 1 行是“-- MySQL dump …”，就是 MySQL 的。也请确认最后一行是“-- Dump completed on …”。
+
+~~~
+head -2 exment.sql
+~~~
+
+在 docker-exment 中使用 MySQL 的站点，请在 docker-exment 的文件夹中按以下方式转储。请在 Linux 终端中执行（Windows 上请在 WSL 中）。
+
+~~~
+# 转储
+docker compose -f docker-compose.mysql.yml exec -T mysql sh -c 'MYSQL_PWD="$MYSQL_ROOT_PASSWORD" mysqldump -uroot --single-transaction --routines --triggers --hex-blob --default-character-set=utf8mb4 "$MYSQL_DATABASE"' > exment.sql
+
+# 恢复（现在的数据会被覆盖并丢失）
+docker compose -f docker-compose.mysql.yml exec -T mysql sh -c 'MYSQL_PWD="$MYSQL_ROOT_PASSWORD" mysql -uroot --default-character-set=utf8mb4 "$MYSQL_DATABASE"' < exment.sql
+~~~
+
+转储之后添加的表，恢复后仍会保留。
+
 #### 给 mysqldump・mysql 传递选项
 客户端与服务器的 TLS 设置不一致时，可以在 `.env` 中添加选项（v7.2.9 起）。
 
