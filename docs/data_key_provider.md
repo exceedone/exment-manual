@@ -72,7 +72,7 @@ The data key (32 bytes) is wrapped by a KMS key and only the wrapped one is put 
 
 ## Rotating the keys
 - The KMS key: use the automatic rotation of KMS. The wrapped keys made before still open. Nothing changes in Exment.
-- The data key: make a new one with `php artisan exment:data-key generate`, put it first, and run `php artisan exment:data-key rotate`. The values of the encrypted columns and the secrets of the settings below are encrypted again with it. Remove an old key only when `php artisan exment:data-key status` shows 0 for it.
+- The data key: make a new one with `php artisan exment:data-key generate`, put it first, and run `php artisan exment:data-key rotate`. The values of the encrypted columns and the secrets of the settings below are encrypted again with it. Remove an old key only when `php artisan exment:data-key status` shows 0 for it. Run the `rotate` command in [maintenance mode](/maintenance) too, while nobody saves records: what is saved while it runs may be replaced by the former value.
 
 ## When the key service is not reached
 - Only the encrypted columns show "cannot be read now". The other pages and columns work as usual.

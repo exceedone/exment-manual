@@ -70,6 +70,13 @@ A plugin or a script that reads the data gets the real value.
 ```
 php artisan exment:encrypt-column (table name) (column name)
 ```
+- Switch it (YES or NO), and run this command, in [maintenance mode](/maintenance), while nobody saves records: what is saved during the conversion may be replaced by the former value.
+    1. Start the maintenance mode. If it is not in the menu, turn on "Maintenance mode" in [Feature Management](/feature) first.
+    2. Change "Store encrypted" of the column and save.
+    3. Run the command above.
+    4. When the command has finished, end the maintenance.
+- People who can still get in (system administrators, for example) must not save records either until it is done.
+- If you cannot use the server, it is safest to ask its administrator to run the command of step 3. If that is not possible, clear "Stop the queue" in step 1 (the conversion does not go on while the queue is stopped). When a worker does the conversion, the screen does not show when it is done: allow plenty of time for a table with many records.
 - Turning "Encrypted columns" off in Feature Management does not change columns already encrypted (they are read, and encrypted when saved). To convert one back, set its "Store encrypted" to NO.
 
 ## Keys, backup and restore
@@ -78,7 +85,7 @@ php artisan exment:encrypt-column (table name) (column name)
 - Changing `APP_KEY` does not affect the encrypted columns (other encrypted settings need to be set again).
 - To change the key:
   1. Make a new key with `php artisan exment:data-key generate` and put it **first** in `DATA_ENCRYPTION_KEYS` (keep the old one after it). Example: `DATA_ENCRYPTION_KEYS="k2:(new key),k1:(old key)"`
-  2. Run `php artisan exment:data-key rotate` to encrypt the values of the old key again with the new one.
+  2. Run `php artisan exment:data-key rotate` to encrypt the values of the old key again with the new one. Run the `rotate` command in [maintenance mode](/maintenance) too, while nobody saves records: what is saved while it runs may be replaced by the former value.
   3. Check with `php artisan exment:data-key status` that no value uses the old key, then remove the old key.
 
 ## Parameters of notifications and documents

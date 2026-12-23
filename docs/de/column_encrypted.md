@@ -70,6 +70,13 @@ Ein Plugin oder Skript, das die Daten liest, bekommt den echten Wert.
 ```
 php artisan exment:encrypt-column (Tabellenname) (Spaltenname)
 ```
+- Schalten Sie (JA oder NEIN) und führen Sie diesen Befehl im [Wartungsmodus](/de/maintenance) aus, während niemand Daten speichert: Was während der Umwandlung gespeichert wird, kann auf den früheren Wert zurückfallen.
+    1. Starten Sie den Wartungsmodus. Fehlt er im Menü, schalten Sie zuerst in der [Funktionsverwaltung](/de/feature) den „Wartungsmodus“ ein.
+    2. Ändern Sie „Verschlüsselt speichern“ der Spalte und speichern Sie.
+    3. Führen Sie den obigen Befehl aus.
+    4. Ist der Befehl fertig, beenden Sie die Wartung.
+- Auch wer während der Wartung Zugang hat (zum Beispiel Systemadministratoren), darf bis zum Ende keine Daten speichern.
+- Wenn Sie keinen Zugriff auf den Server haben, bitten Sie am besten dessen Administrator, den Befehl aus Schritt 3 auszuführen. Ist das nicht möglich, entfernen Sie in Schritt 1 das Häkchen bei „Warteschlange anhalten“ (solange sie angehalten ist, geht die Umwandlung nicht weiter). Wandelt ein Worker um, zeigt der Bildschirm nicht, wann er fertig ist: Planen Sie bei einer Tabelle mit vielen Datensätzen genügend Zeit ein.
 - Wird „Verschlüsselte Spalten“ in der Funktionsverwaltung ausgeschaltet, bleiben bereits verschlüsselte Spalten so (sie werden gelesen und beim Speichern verschlüsselt). Zum Zurückwandeln setzen Sie „Verschlüsselt speichern“ der Spalte auf NEIN.
 
 ## Schlüssel, Sicherung und Wiederherstellung
@@ -78,7 +85,7 @@ php artisan exment:encrypt-column (Tabellenname) (Spaltenname)
 - Eine Änderung von `APP_KEY` betrifft die verschlüsselten Spalten nicht (andere verschlüsselte Einstellungen müssen neu gesetzt werden).
 - Den Schlüssel wechseln:
   1. Mit `php artisan exment:data-key generate` einen neuen Schlüssel erstellen und **an den Anfang** von `DATA_ENCRYPTION_KEYS` setzen (den alten dahinter behalten). Beispiel: `DATA_ENCRYPTION_KEYS="k2:(neuer Schlüssel),k1:(alter Schlüssel)"`
-  2. Mit `php artisan exment:data-key rotate` die Werte des alten Schlüssels mit dem neuen neu verschlüsseln.
+  2. Mit `php artisan exment:data-key rotate` die Werte des alten Schlüssels mit dem neuen neu verschlüsseln. Führen Sie auch den Befehl `rotate` im [Wartungsmodus](/de/maintenance) aus, während niemand Daten speichert: Was währenddessen gespeichert wird, kann auf den früheren Wert zurückfallen.
   3. Mit `php artisan exment:data-key status` prüfen, dass kein Wert mehr den alten Schlüssel verwendet, dann den alten Schlüssel entfernen.
 
 ## Parameter von Benachrichtigungen und Dokumenten

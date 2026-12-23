@@ -107,6 +107,8 @@ Change the keys of the [encrypted columns](/column_encrypted) (`DATA_ENCRYPTION_
     php artisan exment:data-key rotate
     ```
 
+    Run the `rotate` command in [maintenance mode](/maintenance) too, while nobody saves records: what is saved while it runs may be replaced by the former value.
+
 4. Make sure no value uses the key before any more, then remove the key before from `.env`.
 
     ```
