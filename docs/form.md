@@ -210,6 +210,7 @@ When set, it is shown grayed out on the form, as below.
 When checked, the user cannot change the value. The value cannot be changed or read from the system, calculated fields or the [Data linkage settings](/form?id=data-linkage-settings) either.  
 When set, it is shown as text on the form, as below.  
 ![Custom form page](img/form/view_only.png)  
+A calculated column set to "View Only" shows its stored value: the form neither works it out nor saves it (it stays empty in a new record). To save the result, set it to "Read Only".  
 - Hidden Field:  
 When checked, the item is not shown on the screen and is added as a hidden field.  
 Use this setting when you want to use the item in calculated fields and the [Data linkage settings](/form?id=data-linkage-settings) but do not want to show it on the screen.  
