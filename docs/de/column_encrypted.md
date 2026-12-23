@@ -66,7 +66,7 @@ Ein Plugin oder Skript, das die Daten liest, bekommt den echten Wert.
 ## Verschlüsselung später ein- oder ausschalten
 - Wird „Verschlüsselt speichern“ bei einer Spalte mit Werten auf JA gesetzt, werden die Werte im Hintergrund (Warteschlange) verschlüsselt. NEIN wandelt sie zurück. Die Werte im Änderungsverlauf werden ebenso umgewandelt.
 - Während der Umwandlung werden die Werte normal gelesen.
-- Ohne Queue-Worker werden sie beim Speichern der Spalte umgewandelt. Für eine große Tabelle ist dieser Befehl auf dem Server besser:
+- Wird die Warteschlange nicht verwendet (`QUEUE_CONNECTION=sync`), werden sie beim Speichern der Spalte umgewandelt. Für eine große Tabelle ist dieser Befehl auf dem Server besser:
 ```
 php artisan exment:encrypt-column (Tabellenname) (Spaltenname)
 ```
@@ -76,6 +76,10 @@ php artisan exment:encrypt-column (Tabellenname) (Spaltenname)
     3. Führen Sie den obigen Befehl aus.
     4. Ist der Befehl fertig, beenden Sie die Wartung.
 - Auch wer während der Wartung Zugang hat (zum Beispiel Systemadministratoren), darf bis zum Ende keine Daten speichern.
+- Speichern Sie nach dem Umschalten auf JA bis zum Ende der Umwandlung keine Daten der Tabelle mit dieser Spalte auf der Bearbeitungsseite (auch nicht bei einer untergeordneten Tabelle, die über die übergeordneten Daten eingegeben wird). Auch wenn nur andere Felder geändert werden, kann der Wert der verschlüsselten Spalte leer werden (7.3.0 bis 7.3.21; wird in v7.3.22 behoben).
+- Auf einer Website, deren Warteschlange zum Beispiel die Datenbank nutzt und auf der kein Worker (`queue:work`) läuft, endet die Umwandlung nicht von selbst. Führen Sie dort immer den obigen Befehl aus.
+- Ob die Umwandlung beendet ist, sehen Sie, wenn Sie denselben Befehl noch einmal ausführen: Zeigt er `Encrypted: 0` (nach dem Umschalten auf NEIN `Decrypted: 0`), ist sie beendet.
+- Ein leer gewordener Wert lässt sich über den Änderungsverlauf der Daten zurückholen, indem Sie zur vorherigen Version zurückkehren (auch die anderen Spalten erhalten dann die Werte dieser Version). Bei einer Tabelle ohne Änderungsverlauf ist das nicht möglich.
 - Wenn Sie keinen Zugriff auf den Server haben, bitten Sie am besten dessen Administrator, den Befehl aus Schritt 3 auszuführen. Ist das nicht möglich, entfernen Sie in Schritt 1 das Häkchen bei „Warteschlange anhalten“ (solange sie angehalten ist, geht die Umwandlung nicht weiter). Wandelt ein Worker um, zeigt der Bildschirm nicht, wann er fertig ist: Planen Sie bei einer Tabelle mit vielen Datensätzen genügend Zeit ein.
 - Wird „Verschlüsselte Spalten“ in der Funktionsverwaltung ausgeschaltet, bleiben bereits verschlüsselte Spalten so (sie werden gelesen und beim Speichern verschlüsselt). Zum Zurückwandeln setzen Sie „Verschlüsselt speichern“ der Spalte auf NEIN.
 

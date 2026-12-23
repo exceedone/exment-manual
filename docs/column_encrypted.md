@@ -66,7 +66,7 @@ A plugin or a script that reads the data gets the real value.
 ## Turning encryption on or off later
 - When "Store encrypted" is set to YES on a column that has values, the values are encrypted in the background (the queue). Setting it to NO converts them back. The values in the change history are converted in the same way.
 - The values are read normally while they are converted.
-- Without a queue worker, they are converted when the column is saved. For a large table, this command on the server is better:
+- When the queue is not used (`QUEUE_CONNECTION=sync`), they are converted when the column is saved. For a large table, this command on the server is better:
 ```
 php artisan exment:encrypt-column (table name) (column name)
 ```
@@ -76,6 +76,10 @@ php artisan exment:encrypt-column (table name) (column name)
     3. Run the command above.
     4. When the command has finished, end the maintenance.
 - People who can still get in (system administrators, for example) must not save records either until it is done.
+- After switching to YES, do not save records of the table with that column (also a child table entered from its parent record) on the edit page until the conversion has ended. Even when only other fields are changed, the value of the encrypted column can become empty (7.3.0 to 7.3.21; will be corrected in v7.3.22).
+- On a site whose queue is a database or the like and where no worker (`queue:work`) is running, the conversion does not end by itself. Always run the command above.
+- To see whether the conversion has ended, run the same command once more. When it shows `Encrypted: 0` (`Decrypted: 0` after switching to NO), it has ended.
+- A value that became empty can be brought back from the revisions of the record, by going back to the version before (the other columns then get the values of that version too). It cannot be brought back in a table that keeps no revisions.
 - If you cannot use the server, it is safest to ask its administrator to run the command of step 3. If that is not possible, clear "Stop the queue" in step 1 (the conversion does not go on while the queue is stopped). When a worker does the conversion, the screen does not show when it is done: allow plenty of time for a table with many records.
 - Turning "Encrypted columns" off in Feature Management does not change columns already encrypted (they are read, and encrypted when saved). To convert one back, set its "Store encrypted" to NO.
 
