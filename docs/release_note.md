@@ -486,7 +486,7 @@ This version replaces 7.3.11, which was withdrawn. If you installed 7.3.11, just
 
 ## v7.3.0 (2026/12/01)
 - <span class="red bold">The first version of 7.3. It includes everything up to v7.2.10.</span>
-- How to update: <span class="red bold">from 7.2, `composer update` alone does not reach 7.3.</span> A site installed with composer runs `composer require "exceedone/exment:^7.3" "exceedone/exment-admin-core:^2.1" -W`, then `php artisan exment:update` (simplesoftwareio/simple-qrcode, no longer used, is removed automatically). A zip site is replaced. See "[Update to v7.3](/update/v7_3_0)". PHP 8.2 or later, Laravel 12.
+- How to update: <span class="red bold">from 7.2, `composer update` alone may not reach 7.3, depending on composer.json.</span> A site installed with composer runs `composer require "exceedone/exment:^7.3" "exceedone/exment-admin-core:^2.1" -W`, then `php artisan exment:update` (simplesoftwareio/simple-qrcode, no longer used, is removed automatically). A zip site is replaced. See "[Update to v7.3](/update/v7_3_0)". PHP 8.2 or later, Laravel 12.
 - There are new tables and new scheduled jobs. Run `exment:update` (the migrations) and keep cron (`php artisan schedule:run`) running.
 - <span class="red bold">All new features are off at first.</span> Turn them on in Feature Management (marked "off by default" below). After the update, the administrators get one bell notice "New features are available". See [here](/feature)
 - Requirements: PHP 8.2 to 8.4, MySQL 5.7.8 or later (8.0 recommended), MariaDB 10.2.7 or later (10.11 recommended), SQL Server 2016 or later.
@@ -635,7 +635,7 @@ This version replaces 7.3.11, which was withdrawn. If you installed 7.3.11, just
     - Names and other values in the messages of plugins and errors are shown as text ([#2332](https://github.com/exceedone/exment/pull/2332), [#2337](https://github.com/exceedone/exment/pull/2337))
 
 ## v7.2.18 (2026/12/17)
-<span class="red bold">How to update</span>: take a backup, run your usual `composer update` (sites installed from the zip: replace the files with the 7.2.18 zip), then run `php artisan exment:update`. The site stays on 7.2; it does not move to 7.3. If the version does not go up, see [Updating Exment](/update_vs_upgrade).
+<span class="red bold">How to update</span>: take a backup, run your usual `composer update` (sites installed from the zip: replace the files with the 7.2.18 zip), then run `php artisan exment:update`. To stay on 7.2, use the four lines in "B. By commands" of [Update](/update) (depending on composer.json, `composer update` alone moves the site to 7.3). If the version does not go up, see [Updating Exment](/update_vs_upgrade).
 
 - A maintenance version of 7.2. No database migration.
 1. Behaviour changes
@@ -648,7 +648,7 @@ This version replaces 7.3.11, which was withdrawn. If you installed 7.3.11, just
     - Security check: the list of known application keys covers all the download archives on exment.net ([#3202](https://github.com/exceedone/exment/pull/3202))
 
 ## v7.2.17 (2026/12/16)
-<span class="red bold">How to update</span>: take a backup, run your usual `composer update` (sites installed from the zip: replace the files with the 7.2.17 zip), then run `php artisan exment:update`. The site stays on 7.2; it does not move to 7.3. If the version does not go up, see [Updating Exment](/update_vs_upgrade).
+<span class="red bold">How to update</span>: take a backup, run your usual `composer update` (sites installed from the zip: replace the files with the 7.2.17 zip), then run `php artisan exment:update`. To stay on 7.2, use the four lines in "B. By commands" of [Update](/update) (depending on composer.json, `composer update` alone moves the site to 7.3). If the version does not go up, see [Updating Exment](/update_vs_upgrade).
 
 - A maintenance version of 7.2. No database migration.
 1. Security
@@ -661,7 +661,7 @@ This version replaces 7.3.11, which was withdrawn. If you installed 7.3.11, just
 
 This version replaces 7.2.15, which was withdrawn. If you installed 7.2.15, just update as usual.
 
-<span class="red bold">How to update</span>: take a backup, run your usual `composer update` (sites installed from the zip: replace the files with the 7.2.16 zip), then run `php artisan exment:update`. The site stays on 7.2; it does not move to 7.3. If you come from 7.2.14 or earlier, or the version does not go up, see [Updating Exment](/update_vs_upgrade).
+<span class="red bold">How to update</span>: take a backup, run your usual `composer update` (sites installed from the zip: replace the files with the 7.2.16 zip), then run `php artisan exment:update`. To stay on 7.2, use the four lines in "B. By commands" of [Update](/update) (depending on composer.json, `composer update` alone moves the site to 7.3). If you come from 7.2.14 or earlier, or the version does not go up, see [Updating Exment](/update_vs_upgrade).
 
 - No database migration.
 1. Updating
