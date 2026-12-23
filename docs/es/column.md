@@ -310,7 +310,7 @@ Una columna de texto de una o varias líneas, correo o URL puede guardar sus val
     - La clave no está en la base de datos ni en una copia de seguridad. **Si se pierde la clave, los valores cifrados no se pueden volver a leer.** Guarde una copia en un lugar seguro, aparte del servidor.
 2. Active «Columnas cifradas» en la gestión de funciones (desactivada al principio).
 3. Ponga «Guardar cifrado» de la columna en SÍ. Los valores existentes se cifran en segundo plano (al momento: `php artisan exment:encrypt-column nombre_tabla nombre_columna`). NO los vuelve a convertir.
-    - Cambie el ajuste (SÍ o NO) y ejecute este comando en [modo de mantenimiento](/es/maintenance), mientras nadie guarde datos: lo que se guarde durante la conversión puede volver al valor anterior. Los pasos están en [Columnas cifradas](/es/column_encrypted).
+    - Cambie el ajuste (SÍ o NO) y ejecute este comando en [modo de mantenimiento](/es/maintenance), mientras nadie guarde datos: lo que se guarde durante la conversión puede volver al valor anterior. No guarde datos de esa tabla en la pantalla de edición hasta que termine la conversión (el valor de la columna puede quedar vacío; de la 7.3.0 a la 7.3.21). Los pasos están en [Columnas cifradas](/es/column_encrypted).
 
 ### Lo que no se puede
 Una columna cifrada no se puede usar para búsqueda parcial, orden, totales, gráficos, fórmulas ni la búsqueda de texto completo, ni con «Índice de búsqueda», «Único» o «Múltiple».

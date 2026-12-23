@@ -66,7 +66,7 @@ Un plugin o un script que lee los datos obtiene el valor real.
 ## Activar o quitar el cifrado más tarde
 - Al poner «Guardar cifrado» en SÍ en una columna con valores, los valores se cifran en segundo plano (la cola). NO los vuelve a convertir. Los valores del historial de cambios se convierten igual.
 - Durante la conversión, los valores se leen con normalidad.
-- Sin un worker de cola, se convierten al guardar la columna. Para una tabla grande es mejor este comando en el servidor:
+- Si no se usa la cola (`QUEUE_CONNECTION=sync`), se convierten al guardar la columna. Para una tabla grande es mejor este comando en el servidor:
 ```
 php artisan exment:encrypt-column (nombre de tabla) (nombre de columna)
 ```
@@ -76,6 +76,10 @@ php artisan exment:encrypt-column (nombre de tabla) (nombre de columna)
     3. Ejecute el comando de arriba.
     4. Cuando el comando termine, finalice el mantenimiento.
 - Quienes pueden entrar durante el mantenimiento (por ejemplo, los administradores del sistema) tampoco deben guardar datos hasta que termine.
+- Después de cambiar a SÍ, no guarde datos de la tabla que tiene esa columna en la pantalla de edición hasta que termine la conversión (tampoco los de una tabla secundaria que se introduce desde el dato principal). Aunque solo se cambien otros campos, el valor de la columna cifrada puede quedar vacío (de la 7.3.0 a la 7.3.21; se corregirá en la v7.3.22).
+- En un sitio cuya cola usa, por ejemplo, la base de datos y donde no hay ningún worker (`queue:work`) en marcha, la conversión no termina por sí sola. Ejecute siempre el comando de arriba.
+- Para saber si la conversión ha terminado, ejecute otra vez el mismo comando: si muestra `Encrypted: 0` (`Decrypted: 0` después de cambiar a NO), ha terminado.
+- Un valor que quedó vacío se puede recuperar desde el historial de cambios del dato, volviendo a la versión anterior (las demás columnas también toman los valores de esa versión). No se puede recuperar en una tabla que no guarda el historial.
 - Si no puede usar el servidor, lo más seguro es pedir a su administrador que ejecute el comando del paso 3. Si no es posible, desmarque «Detener la cola» en el paso 1 (mientras la cola está detenida, la conversión no avanza). Cuando convierte un worker, la pantalla no muestra cuándo termina: con una tabla de muchos registros, deje tiempo de sobra.
 - Desactivar «Columnas cifradas» en Gestión de funciones no cambia las columnas ya cifradas (se leen y se cifran al guardar). Para volver atrás, ponga «Guardar cifrado» de la columna en NO.
 
