@@ -112,15 +112,27 @@ composer update
 php artisan exment:update
 ~~~
 
-**Para actualizar sin salir de 7.2, 7.1 o 7.0**, ejecute estas tres líneas en lugar de los comandos de arriba (para 7.1 escriba `~7.1.0`; para 7.0, `~7.0.0`). Según el composer.json, `composer update` por sí solo sube el sitio a una línea más nueva, como 7.3.
+**Para actualizar sin salir de 7.2, 7.1 o 7.0**, ejecute estas cuatro líneas en lugar de los comandos de arriba (para 7.1 escriba `~7.1.0`; para 7.0, `~7.0.0`). Según el composer.json, `composer update` por sí solo sube el sitio a una línea más nueva, como 7.3.
 
 ~~~
 composer require --no-update "exceedone/exment:~7.2.0"
-composer update exceedone/exment exceedone/exment-admin-core
+composer config audit.ignore PKSA-2q83-1815-s24b
+composer update
 php artisan exment:update
 ~~~
 
-Estas líneas actualizan solo Exment y su biblioteca de administración. Para actualizar también Laravel y los demás paquetes, ejecute después `composer update`: el rango ya está fijado y el sitio sigue en su línea.
+- La segunda línea escribe la lista de nuevo: los números que usted haya puesto en config → audit → ignore desaparecen. Si tiene alguno, escríbalos todos en un solo comando, separados por espacios.
+- Sitios cuyo composer.json aún contiene `aacotroneo/laravel-saml2`: use los comandos de las [notas de la versión](/release_note) (7.1 y 7.0, en inglés) o de [Updating Exment](/update_vs_upgrade) (7.2, en inglés).
+
+**Los sitios con 6.2** ejecutan estas tres líneas. No añada `-W` ni use `composer update` sin nombres de paquetes.
+
+~~~
+composer require --no-update "exceedone/exment:~6.2.0"
+composer update exceedone/exment exceedone/laravel-admin
+php artisan exment:update
+~~~
+
+En todos los casos, compruebe la versión al final: `composer show exceedone/exment`. Si no es la más nueva de su línea, consulte las [notas de la versión](/release_note) (en inglés).
 
 - Justo después de salir una versión nueva, puede que todavía no se encuentre. En ese caso, espere de 10 a 20 minutos y ejecútelo otra vez.
 - (Sitios con 7.0 a 7.3) Si `composer update` se detiene con «security advisories», mire config → audit → ignore en composer.json. Si no hay nada, ejecute `composer config audit.ignore PKSA-2q83-1815-s24b` y vuelva a actualizar. Si ya hay identificadores, añada este a la lista para que se conserven (el aviso es de tcpdf; los sitios del zip oficial lo tienen desde el principio). Si se detiene, el sitio sigue en la versión que tenía. Los sitios con 7.3.12 o posterior pueden ejecutar en su lugar `php artisan exment:update`, que lo corrige y actualiza.

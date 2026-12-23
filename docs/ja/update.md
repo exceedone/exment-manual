@@ -121,15 +121,27 @@ composer update
 php artisan exment:update
 ~~~
 
-**7.2・7.1・7.0 のまま更新するとき**は、上のコマンドの代わりに、次の 3 行を実行してください（7.1 は `~7.1.0`、7.0 は `~7.0.0` と書きます）。composer.json の書き方によっては、`composer update` だけで、7.3 などの新しい系列に上がります。
+**7.2・7.1・7.0 のまま更新するとき**は、上のコマンドの代わりに、次の 4 行を実行してください（7.1 は `~7.1.0`、7.0 は `~7.0.0` と書きます）。composer.json の書き方によっては、`composer update` だけで、7.3 などの新しい系列に上がります。
 
 ~~~
 composer require --no-update "exceedone/exment:~7.2.0"
-composer update exceedone/exment exceedone/exment-admin-core
+composer config audit.ignore PKSA-2q83-1815-s24b
+composer update
 php artisan exment:update
 ~~~
 
-この 3 行で新しくなるのは、Exment と管理画面のライブラリだけです。Laravel などほかの部品も新しくするときは、そのあとに `composer update` を実行してください（範囲を決めてあるので、今の系列のままです）。
+- 2 行目は、番号の並びを書き直します。config → audit → ignore に自分で入れた番号は消えます。あるときは、全部の番号を空白で区切って、1 つのコマンドに書いてください。
+- composer.json に `aacotroneo/laravel-saml2` が残っているサイトは、[リリースノート](/ja/release_note)のコマンド（7.1・7.0）か、[Exment の更新](/ja/update_vs_upgrade)のコマンド（7.2）を使ってください。
+
+**6.2 のサイト**は、次の 3 行です。`-W` は付けません。名前を書かない `composer update` も使いません。
+
+~~~
+composer require --no-update "exceedone/exment:~6.2.0"
+composer update exceedone/exment exceedone/laravel-admin
+php artisan exment:update
+~~~
+
+どの場合も、最後に版を確かめてください：`composer show exceedone/exment`。その系列のいちばん新しい版になっていないときは、その版の[リリースノート](/ja/release_note)をご覧ください。
 
 - 新しいバージョンの公開直後は、まだ取得できない場合があります。その場合は、10〜20 分待ってから、もう一度実行してください。
 - （7.0〜7.3 のサイト）`composer update` が「security advisories」と出て止まるときは、composer.json の config → audit → ignore を見てください。何もなければ、`composer config audit.ignore PKSA-2q83-1815-s24b` を実行してからやり直します。もう番号が書いてあるときは、消えないように、その並びに書き足してください（tcpdf の知らせです。公式の zip のサイトには、はじめから入っています）。止まっても、サイトは前の版のままです。7.3.12 以降のサイトは、そのまま `php artisan exment:update` を実行しても、これを直して更新します。

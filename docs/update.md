@@ -121,15 +121,27 @@ composer update
 php artisan exment:update
 ~~~
 
-**To update and stay on 7.2, 7.1 or 7.0**, run these three lines instead of the ones above (for 7.1 write `~7.1.0`, for 7.0 `~7.0.0`). Depending on composer.json, `composer update` alone moves the site up to a newer line such as 7.3.
+**To update and stay on 7.2, 7.1 or 7.0**, run these four lines instead of the ones above (for 7.1 write `~7.1.0`, for 7.0 `~7.0.0`). Depending on composer.json, `composer update` alone moves the site up to a newer line such as 7.3.
 
 ~~~
 composer require --no-update "exceedone/exment:~7.2.0"
-composer update exceedone/exment exceedone/exment-admin-core
+composer config audit.ignore PKSA-2q83-1815-s24b
+composer update
 php artisan exment:update
 ~~~
 
-These lines update Exment and its admin library only. To update Laravel and the other packages too, run `composer update` afterwards: the range is set, so the site stays on its line.
+- The second line writes the list anew: numbers that you have put into config → audit → ignore yourself disappear. If you have any, write all of them in one command, separated by spaces.
+- Sites that still have `aacotroneo/laravel-saml2` in composer.json: use the commands in the [release notes](/release_note) (7.1 and 7.0) or in [Updating Exment](/update_vs_upgrade) (7.2).
+
+**Sites on 6.2** run these three lines. Do not add `-W`, and do not run a plain `composer update`.
+
+~~~
+composer require --no-update "exceedone/exment:~6.2.0"
+composer update exceedone/exment exceedone/laravel-admin
+php artisan exment:update
+~~~
+
+In all cases, look at the version at the end: `composer show exceedone/exment`. If it is not the newest one of your line, see the [release notes](/release_note) of that version.
 
 - Right after a release, the newest version may not be found yet. Wait 10 to 20 minutes and run the commands again.
 - (Sites on 7.0 to 7.3) If `composer update` stops with "security advisories", look at config → audit → ignore in composer.json. If there is nothing, run `composer config audit.ignore PKSA-2q83-1815-s24b` and run the update again. If there are ids already, add this one to the list so that they are kept (the advisory is about tcpdf; sites from the official zip have it from the start). The site stays on the version it had when it stops. Sites on 7.3.12 or later may instead go on to `php artisan exment:update`, which corrects it and updates.
