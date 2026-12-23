@@ -269,6 +269,13 @@ Einzelheiten finden Sie unten unter „Arten des Primärschlüssels“.
 - Wenn das Einlesen richtig beendet ist, schließt sich der Dialog, und die Daten werden neu geladen.
 
 
+### Dateien importieren, die auf einer anderen Website exportiert wurden
+Importieren Sie eine Datei, die auf einer anderen Website exportiert wurde, nicht unverändert in eine Tabelle, die schon Daten enthält. Jede Website hat ihre eigenen ID-Nummern. Deshalb können Daten überschrieben werden, die nichts damit zu tun haben, oder die ID vorhandener Daten ändert sich und die Detaildaten verlieren ihre übergeordneten Daten. Erstellen Sie vor dem Import immer eine Sicherung.
+
+In leere Tabellen können Sie die Datei mit „ID“ als Primärschlüssel importieren (wenn auch die Detailtabellen, die Partnertabellen von „n:n“ und der Papierkorb leer sind). Importieren Sie zuerst die Tabellen, auf die verwiesen wird. Dateispalten werden nicht importiert. In Spalten zur Auswahl eines Benutzers kann eine andere Person stehen, weil die Nummern auf jeder Website andere sind.
+
+Um eine ganze Website in eine andere Umgebung umzuziehen, siehe [Sicherung/Wiederherstellung](/de/backup). Um nur die Einstellungen der Tabellen zu übertragen, verwenden Sie eine [Vorlage](/de/template) und importieren die Daten in die dabei angelegten leeren Tabellen.
+
 ### Wie neue und zu aktualisierende Daten erkannt werden
 Beim Einlesen wird für jede Zeile erkannt, ob es neue Daten sind oder ob vorhandene Daten aktualisiert werden.  
 Hier steht, wie das erkannt wird.
@@ -296,7 +303,7 @@ Sie ist einfach, und der Wert lässt sich leicht vorher eintragen. Weil sie aber
 
 - ##### System-ID (20-stellig)  
 20 alphanumerische Zeichen, die das System beim Speichern der Daten automatisch vergibt.  
-Bei der Migration von einer Umgebung in eine andere empfehlen wir diese System-ID, damit klar ist, welche Daten aktualisiert werden.  
+Bevor Sie eine Datei importieren, die auf einer anderen Website exportiert wurde, lesen Sie „[Dateien importieren, die auf einer anderen Website exportiert wurden](?id=dateien-importieren-die-auf-einer-anderen-website-exportiert-wurden)“.  
 
 - ##### Eindeutige Spalte  
 Spalten, die in den Einstellungen der benutzerdefinierten Spalte auf „Eindeutig“ stehen, können als Primärschlüssel gewählt werden. (Beispiel: E-Mail-Adresse, Benutzercode)    

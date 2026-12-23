@@ -308,6 +308,13 @@ Note: the import does not succeed when an item set as "[Required](/column?id=ent
 - When the import ends correctly, the dialog closes and the data is loaded again.
 
 
+### When you import a file exported from another site
+Do not import a file exported from another site as it is into a table that already has data. Each site has its own ID numbers, so data that has nothing to do with it may be overwritten, or the ID of existing data may change and its detail records may lose their parent. Always take a backup before you import.
+
+You can import it into empty tables with "ID" as the primary key (when the detail tables, the partner tables of "n:n" and the trash are empty too). Import the referenced tables first. File columns are not imported. Columns that select a user may show another person, because the numbers differ from site to site.
+
+To move a whole site to another environment, see [Backup and Restore](/backup). To move only the settings of the tables, use a [template](/template), and import the data into the empty tables it creates.
+
 ### Judgment method for newly added data and updated data
 On import, each row is judged to be data to add newly or data that updates existing data.  
 This is how it is judged.
@@ -335,7 +342,7 @@ It is easy to use, and easy to fill in beforehand. However, because it is number
 
 - ##### System ID (20 digits)  
 20 alphanumeric characters the system gives automatically when the data is saved.  
-When migrating from one environment to another, we recommend using this system ID, to make clear which data is updated.  
+Before you import a file exported from another site, see "[When you import a file exported from another site](?id=when-you-import-a-file-exported-from-another-site)".  
 
 - ##### Unique column  
 A column set to YES for both "Unique" and "Index Enabled" in the custom column setting can be selected as the primary key. (Example: e-mail address, user code, customer code)    

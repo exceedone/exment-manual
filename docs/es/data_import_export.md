@@ -269,6 +269,13 @@ Nota: si un campo configurado como "[Obligatorio](/es/column)" en la configuraci
 - Cuando la importación termina correctamente, el cuadro de diálogo se cierra y los datos se vuelven a cargar.
 
 
+### Al importar un archivo exportado de otro sitio
+No importe tal cual un archivo exportado de otro sitio en una tabla que ya tiene datos. Cada sitio tiene sus propios números de ID, por lo que se pueden sobrescribir datos que no tienen nada que ver, o puede cambiar el ID de los datos existentes y sus líneas de detalle quedan separadas de los datos principales. Haga siempre una copia de seguridad antes de importar.
+
+En tablas vacías puede importarlo con "ID" como clave principal (cuando también están vacías las tablas de detalle, las tablas asociadas de "n:n" y la papelera). Importe primero las tablas a las que se hace referencia. Las columnas de archivo no se importan. En las columnas para elegir un usuario puede aparecer otra persona, porque los números son distintos en cada sitio.
+
+Para trasladar un sitio entero a otro entorno, consulte [Copia de seguridad y restauración](/es/backup). Para trasladar solo la configuración de las tablas, use una [plantilla](/es/template) e importe los datos en las tablas vacías que se crean.
+
 ### Cómo se decide si un dato es nuevo o es una actualización
 Al importar, se distingue fila por fila si es un dato que se añade o un dato que actualiza uno existente.  
 Aquí se explica cómo se distingue.
@@ -296,7 +303,7 @@ Es un campo cómodo y fácil de rellenar de antemano. Pero, como es un campo que
 
 - ##### ID del sistema (20 caracteres)  
 Es un código alfanumérico de 20 caracteres que el sistema asigna automáticamente al guardar el dato.  
-Al migrar de un entorno a otro se recomienda usar este ID del sistema, para dejar claro qué dato se actualiza.  
+Antes de importar un archivo exportado de otro sitio, consulte "[Al importar un archivo exportado de otro sitio](?id=al-importar-un-archivo-exportado-de-otro-sitio)".  
 
 - ##### Columna única  
 Las columnas configuradas como "Único" en la configuración de columnas personalizadas se pueden elegir como clave principal. (Ejemplo: dirección de correo electrónico, código de usuario)    

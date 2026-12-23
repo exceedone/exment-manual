@@ -269,6 +269,13 @@ Chi tiết vui lòng xem "Các loại khóa chính" ở dưới.
 - Khi nhập xong bình thường, hộp thoại đóng lại và dữ liệu được tải lại.
 
 
+### Khi nhập tệp được xuất từ trang khác
+Không nhập nguyên tệp được xuất từ trang khác vào bảng đã có dữ liệu. Số ID ở mỗi trang là khác nhau, nên dữ liệu không liên quan có thể bị ghi đè, hoặc ID của dữ liệu hiện có bị thay đổi và các dòng chi tiết bị tách khỏi dữ liệu cha. Trước khi nhập, hãy luôn sao lưu.
+
+Bạn có thể nhập vào bảng trống với khóa chính là "ID" (khi các bảng chi tiết, bảng đối ứng của "n:n" và thùng rác cũng trống). Hãy nhập các bảng được tham chiếu trước. Cột tệp không được nhập. Cột chọn người dùng có thể thành người khác, vì số ở mỗi trang là khác nhau.
+
+Khi chuyển toàn bộ trang sang môi trường khác, hãy xem [Sao lưu / Khôi phục](/vi/backup). Khi chỉ chuyển thiết lập của bảng, hãy dùng [mẫu](/vi/template), rồi nhập dữ liệu vào các bảng trống được tạo ra.
+
 ### Cách xác định dữ liệu thêm mới và dữ liệu cập nhật
 Khi nhập, với từng dòng, hệ thống phân biệt đó là dữ liệu thêm mới hay dữ liệu cập nhật cho dữ liệu đang có.  
 Cách phân biệt như sau.
@@ -296,7 +303,7 @@ Số nguyên do hệ thống tự động gán. Cũng được dùng cho quan h�
 
 - ##### ID hệ thống (20 ký tự)  
 Chuỗi 20 ký tự chữ và số do hệ thống tự động gán khi lưu dữ liệu.  
-Khi chuyển từ môi trường này sang môi trường khác, nên dùng ID hệ thống này để xác định rõ dữ liệu cần cập nhật.  
+Trước khi nhập tệp được xuất từ trang khác, hãy xem "[Khi nhập tệp được xuất từ trang khác](?id=khi-nhập-tệp-được-xuất-từ-trang-khác)".  
 
 - ##### Cột duy nhất  
 Cột được đặt là "Duy nhất" trong thiết lập cột tùy chỉnh có thể chọn làm khóa chính. (Ví dụ: địa chỉ email, mã người dùng)    
