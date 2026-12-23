@@ -168,6 +168,15 @@ Führen Sie in diesem Fall nach der Wiederherstellung den folgenden Befehl aus.
 php artisan exment:update
 ~~~
 
+- **Wartende Benachrichtigungen (Website mit Queue-Worker):** Halten Sie vor dem Zurückgehen den Worker an und leeren Sie die Tabelle `jobs`. Sehen Sie vorher nach, ob darin noch Benachrichtigungen stehen, die gesendet werden sollen. Bleiben sie stehen, führt der Worker sie nach dem Zurückgehen aus, und wartende E-Mails werden gesendet.
+
+    ~~~sql
+    SELECT id, queue, LEFT(payload, 300) FROM jobs;
+    DELETE FROM jobs;
+    ~~~
+
+    Auch die Sicherung kann Benachrichtigungen enthalten, die damals warteten: Sehen Sie nach dem Zurückgehen noch einmal nach, bevor Sie den Worker starten.
+
 - Nach der Wiederherstellung werden Sie automatisch abgemeldet. Melden Sie sich mit der ID und dem Passwort eines gesicherten Benutzers an.  
 
 - Ab v4.1.0 ist Exment während der Wiederherstellung im Wartungsmodus.  

@@ -209,6 +209,15 @@ In that case, run the following command after the restore.
 php artisan exment:update
 ~~~
 
+- **Notifications that are waiting (a site with a queue worker):** before you go back, stop the worker and empty the table `jobs`. Look first whether notifications that should be sent are still in it. If they stay, the worker runs them after you have gone back, and mails that were waiting are sent.
+
+    ~~~sql
+    SELECT id, queue, LEFT(payload, 300) FROM jobs;
+    DELETE FROM jobs;
+    ~~~
+
+    The backup can also hold notifications that were waiting when it was taken: look again after going back, before you start the worker.
+
 - After the restore, you are signed out automatically. Log in with the ID and password of a user that was backed up.
 
 - From v7.3.2, "Config files" does not hold the secrets of `.env` (`EXMENT_` keys, passwords, tokens and the like). When you restore to another server, set them in the `.env` of that server. See [Protecting secrets](/secrets).

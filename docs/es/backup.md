@@ -168,6 +168,15 @@ En ese caso, después de restaurar, ejecute el siguiente comando.
 php artisan exment:update
 ~~~
 
+- **Notificaciones en espera (sitio con un worker de cola):** antes de volver atrás, detenga el worker y vacíe la tabla `jobs`. Mire antes si quedan en ella notificaciones que deban enviarse. Si se quedan, el worker las ejecuta después de volver atrás y se envían los correos que esperaban.
+
+    ~~~sql
+    SELECT id, queue, LEFT(payload, 300) FROM jobs;
+    DELETE FROM jobs;
+    ~~~
+
+    La copia de seguridad también puede contener notificaciones que esperaban en ese momento: vuelva a mirar después de volver atrás, antes de iniciar el worker.
+
 - Después de restaurar, la sesión se cierra automáticamente. Inicie sesión con el ID y la contraseña de un usuario que estaba en la copia de seguridad.  
 
 - Desde la v4.1.0, mientras se hace la restauración, el sistema está en modo de mantenimiento.  
