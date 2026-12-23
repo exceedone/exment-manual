@@ -21,6 +21,8 @@ Antes de actualizar, haga una copia de seguridad de los datos. Para más detalle
 
 ※ Si usa el «script de actualización» de más abajo, el script hace la copia de seguridad automáticamente.
 
+※ Si hace usted mismo el volcado de un servidor MySQL con `mysqldump`, lea antes [Si usa mysqldump por su cuenta](/es/backup?id=mysqldump-mysql).
+
 ## 3. Actualizar
 ### Qué procedimiento usar
 Depende de la versión actual y de la versión a la que quiere subir.

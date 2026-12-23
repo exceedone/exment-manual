@@ -123,6 +123,32 @@ Hasta v7.2.8, con algunas combinaciones del cliente mysqldump y el servidor de b
 - Actualice a v7.2.9, haga una nueva copia y compruébela de la misma manera.
 - Desde v7.2.9, la copia falla con el motivo y una pista cuando mysqldump falla o escribe un archivo vacío. La restauración comprueba todos los archivos y la conexión antes de cambiar la base de datos y, si una comprobación falla, se detiene con un mensaje que dice que no se restauró nada y que la base de datos no cambió. Una copia automática fallida se registra en el log. Restaurar un zip de copia vacío (0 bytes) se detiene de la misma manera (antes decía que todo era correcto pero no restauraba nada).
 
+<a id="mysqldump-mysql"></a>
+
+#### Si usa mysqldump por su cuenta (servidor MySQL)
+Si se usa el `mysqldump` de MariaDB con un servidor MySQL, el volcado termina sin error, pero **no se puede cargar en MySQL**: cuando hay una columna con índice de búsqueda, la carga se detiene con `ERROR 3105`.
+
+- Para un servidor MySQL, use el **`mysqldump` de MySQL** o la **copia de seguridad de Exment** (`php artisan exment:backup`). La copia de Exment se puede restaurar con cualquiera de los dos clientes.
+- Si `mysqldump --version` muestra «MariaDB», es el de MariaDB. En algunos sistemas, como Debian, el `mysqldump` que se instala es el de MariaDB.
+- El `mysqldump` de la imagen PHP de docker-exment también es el de MariaDB. Haga el volcado de un servidor MySQL con el `mysqldump` del contenedor de MySQL.
+- No afecta a los sitios cuyo servidor de base de datos es MariaDB.
+
+Un volcado que ya tiene se reconoce por sus dos primeras líneas: si en la primera o la segunda pone «MariaDB dump», es de MariaDB; si la primera es «-- MySQL dump …», es de MySQL. Compruebe también que la última línea sea «-- Dump completed on …».
+
+~~~
+head -2 exment.sql
+~~~
+
+En un sitio que usa MySQL con docker-exment, haga el volcado así en la carpeta de docker-exment. Ejecútelo en una terminal de Linux (en Windows: dentro de WSL).
+
+~~~
+# hacer el volcado
+docker compose -f docker-compose.mysql.yml exec -T mysql sh -c 'MYSQL_PWD="$MYSQL_ROOT_PASSWORD" mysqldump -uroot --single-transaction --routines --triggers --hex-blob --default-character-set=utf8mb4 "$MYSQL_DATABASE"' > exment.sql
+
+# restaurarlo (los datos actuales se sobrescriben y se pierden)
+docker compose -f docker-compose.mysql.yml exec -T mysql sh -c 'MYSQL_PWD="$MYSQL_ROOT_PASSWORD" mysql -uroot --default-character-set=utf8mb4 "$MYSQL_DATABASE"' < exment.sql
+~~~
+
 #### Opciones para mysqldump y mysql
 Si la configuración TLS del cliente y del servidor no coincide, puede añadir opciones en `.env` (desde v7.2.9).
 

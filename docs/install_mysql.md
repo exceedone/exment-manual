@@ -168,6 +168,8 @@ The old server is not touched, so this is the safest way. The new one may be ano
 
 3. Take the dump from the old server. **Do not leave out `--default-character-set=utf8mb4`.** Without it, MySQL 5.7 turns emoji and the like into "?".
 
+   **For a MySQL server, use the `mysqldump` of MySQL.** If `mysqldump --version` shows "MariaDB", the dump cannot be loaded into MySQL ([details](/backup?id=mysqldump-mysql)).
+
    ~~~
    mysqldump -h (old server) -u root -p --single-transaction --routines --triggers --hex-blob --default-character-set=utf8mb4 --result-file=exment.sql exment_database
    ~~~

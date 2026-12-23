@@ -168,6 +168,8 @@ MySQL5.7이 이미 들어 있는지 없는지에 따라 절차가 다릅니다.
 
 3. 이전 서버에서 덤프를 만듭니다. **`--default-character-set=utf8mb4`를 반드시 붙이십시오.** MySQL 5.7에서 붙이지 않으면 이모지 등이 "?"로 바뀝니다.
 
+   **MySQL 서버에서는 MySQL의 `mysqldump`를 사용하십시오.** `mysqldump --version`에 "MariaDB"가 나오면 그 덤프는 MySQL에 넣을 수 없습니다([자세히](/ko/backup?id=mysqldump-mysql)).
+
    ~~~
    mysqldump -h (이전 서버) -u root -p --single-transaction --routines --triggers --hex-blob --default-character-set=utf8mb4 --result-file=exment.sql exment_database
    ~~~

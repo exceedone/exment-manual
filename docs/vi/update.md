@@ -21,6 +21,8 @@ Hãy sao lưu dữ liệu trước khi cập nhật. Chi tiết vui lòng xem [S
 
 Lưu ý: batch cập nhật ở dưới sẽ tự sao lưu.
 
+Lưu ý: nếu bạn tự lấy dump của máy chủ MySQL bằng `mysqldump`, trước hết hãy đọc [Khi bạn tự dùng mysqldump](/vi/backup?id=mysqldump-mysql).
+
 ## 3. Cập nhật
 ### Dùng cách nào
 Tùy theo phiên bản hiện tại và phiên bản muốn nâng lên.

@@ -152,6 +152,32 @@ mysqldump のクライアントとデータベースの組み合わせによっ�
 - v7.2.9 にアップデートしてから、バックアップを取り直し、同じように確かめてください。
 - v7.2.9 からは、mysqldump が失敗したときや、空のファイルしかできないとき、バックアップは失敗になり、理由とヒントが出ます。リストアは、データベースを変える前にすべてのファイルとつながりを確かめ、だめなときは「リストアはしていません。データベースは変わっていません。」と出して止まります。自動のバックアップの失敗は、ログに出ます。空（0 バイト）のバックアップの zip でリストアしたときも、同じように止まります（前は「成功」と出て、何も戻していませんでした）。
 
+<a id="mysqldump-mysql"></a>
+
+#### 自分で mysqldump を使うとき（MySQL のサーバー）
+MySQL のサーバーに MariaDB の `mysqldump` を使うと、ダンプはエラーなしで終わりますが、**MySQL に戻せません**。検索インデックスを使った列があると、入れるときに `ERROR 3105` で止まります。
+
+- MySQL のサーバーでは、**MySQL の `mysqldump`** を使うか、**Exment のバックアップ**（`php artisan exment:backup`）を使ってください。Exment のバックアップは、どちらのクライアントでも戻せます。
+- `mysqldump --version` に「MariaDB」と出れば、MariaDB のものです。Debian など、`mysqldump` として MariaDB のものが入る OS があります。
+- docker-exment の PHP のイメージに入っている `mysqldump` も、MariaDB のものです。MySQL のサーバーのダンプは、MySQL のコンテナーに入っている `mysqldump` で取ってください。
+- データベースのサーバーが MariaDB のサイトには、関係ありません。
+
+もう取ってあるダンプは、はじめの 2 行で分かります。1 行目か 2 行目に「MariaDB dump」とあれば MariaDB のもの、1 行目が「-- MySQL dump …」なら MySQL のものです。最後の行が「-- Dump completed on …」になっていることも確かめてください。
+
+~~~
+head -2 exment.sql
+~~~
+
+docker-exment で MySQL を使っているサイトは、docker-exment のフォルダーで、次のように取ります。Linux の端末で実行してください（Windows では WSL の中で）。
+
+~~~
+# ダンプを取る
+docker compose -f docker-compose.mysql.yml exec -T mysql sh -c 'MYSQL_PWD="$MYSQL_ROOT_PASSWORD" mysqldump -uroot --single-transaction --routines --triggers --hex-blob --default-character-set=utf8mb4 "$MYSQL_DATABASE"' > exment.sql
+
+# 戻す（今のデータは上書きされて、なくなります）
+docker compose -f docker-compose.mysql.yml exec -T mysql sh -c 'MYSQL_PWD="$MYSQL_ROOT_PASSWORD" mysql -uroot --default-character-set=utf8mb4 "$MYSQL_DATABASE"' < exment.sql
+~~~
+
 #### mysqldump・mysql にオプションを渡す
 クライアントとサーバーで TLS の設定が合わないときは、`.env` でオプションを足せます（v7.2.9 から）。
 

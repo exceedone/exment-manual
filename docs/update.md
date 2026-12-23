@@ -22,6 +22,8 @@ Take a backup of the data before the update. See [Backup](/backup) for details.
 
 Note: the update batch below takes a backup by itself.
 
+Note: if you take a dump of a MySQL server with `mysqldump` yourself, first read [When you use mysqldump yourself](/backup?id=mysqldump-mysql).
+
 ## 3. Update
 ### Which steps to use
 It depends on your current version and the version you want.

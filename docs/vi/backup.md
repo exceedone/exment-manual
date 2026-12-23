@@ -123,6 +123,32 @@ php artisan exment:backup --target=database,attachment
 - Cập nhật lên v7.2.9, tạo bản sao lưu mới và kiểm tra theo cách tương tự.
 - Từ v7.2.9, khi mysqldump thất bại hoặc chỉ ghi ra tệp trống, việc sao lưu sẽ thất bại kèm lý do và gợi ý. Việc khôi phục kiểm tra mọi tệp và kết nối trước khi thay đổi cơ sở dữ liệu; nếu kiểm tra không đạt, nó dừng lại với thông báo rằng chưa khôi phục gì và cơ sở dữ liệu không thay đổi. Lỗi của sao lưu tự động được ghi vào log. Khôi phục từ tệp zip sao lưu trống (0 byte) cũng dừng lại như vậy (trước đây báo thành công nhưng không khôi phục gì).
 
+<a id="mysqldump-mysql"></a>
+
+#### Khi bạn tự dùng mysqldump (máy chủ MySQL)
+Khi dùng `mysqldump` của MariaDB với máy chủ MySQL, dump kết thúc không báo lỗi nhưng **không nạp lại được vào MySQL**: nếu có cột dùng chỉ mục tìm kiếm, việc nạp dừng với `ERROR 3105`.
+
+- Với máy chủ MySQL, hãy dùng **`mysqldump` của MySQL** hoặc **sao lưu của Exment** (`php artisan exment:backup`). Bản sao lưu của Exment khôi phục được bằng cả hai loại client.
+- Nếu `mysqldump --version` hiện "MariaDB" thì đó là của MariaDB. Trên một số hệ điều hành như Debian, `mysqldump` được cài là của MariaDB.
+- `mysqldump` trong image PHP của docker-exment cũng là của MariaDB. Hãy lấy dump của máy chủ MySQL bằng `mysqldump` trong container MySQL.
+- Các trang dùng máy chủ cơ sở dữ liệu MariaDB không bị ảnh hưởng.
+
+Với bản dump đã có, hãy xem hai dòng đầu: nếu dòng 1 hoặc dòng 2 có "MariaDB dump" thì là của MariaDB; nếu dòng 1 là "-- MySQL dump …" thì là của MySQL. Cũng hãy kiểm tra dòng cuối là "-- Dump completed on …".
+
+~~~
+head -2 exment.sql
+~~~
+
+Với trang dùng MySQL trên docker-exment, hãy lấy dump như sau trong thư mục docker-exment. Chạy trong terminal Linux (trên Windows: trong WSL).
+
+~~~
+# lấy dump
+docker compose -f docker-compose.mysql.yml exec -T mysql sh -c 'MYSQL_PWD="$MYSQL_ROOT_PASSWORD" mysqldump -uroot --single-transaction --routines --triggers --hex-blob --default-character-set=utf8mb4 "$MYSQL_DATABASE"' > exment.sql
+
+# khôi phục (dữ liệu hiện tại bị ghi đè và mất)
+docker compose -f docker-compose.mysql.yml exec -T mysql sh -c 'MYSQL_PWD="$MYSQL_ROOT_PASSWORD" mysql -uroot --default-character-set=utf8mb4 "$MYSQL_DATABASE"' < exment.sql
+~~~
+
 #### Truyền tùy chọn cho mysqldump và mysql
 Khi cài đặt TLS của trình khách và máy chủ không khớp, bạn có thể thêm tùy chọn trong `.env` (từ v7.2.9).
 

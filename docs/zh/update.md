@@ -21,6 +21,8 @@
 
 ※ 使用下面的“更新批处理”时，批处理会自动进行备份。
 
+※ 自己用 `mysqldump` 转储 MySQL 服务器的站点，请先阅读[自己使用 mysqldump 时](/zh/backup?id=mysqldump-mysql)。
+
 ## 3. 更新
 ### 使用哪个步骤
 由现在的版本和想升级到的版本决定。

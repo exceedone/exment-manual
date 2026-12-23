@@ -168,6 +168,8 @@ Máy chủ cũ không bị động đến nên đây là cách an toàn nhất. 
 
 3. Tạo bản dump từ máy chủ cũ. **Không được bỏ `--default-character-set=utf8mb4`.** Nếu thiếu, MySQL 5.7 sẽ đổi emoji, v.v. thành "?".
 
+   **Với máy chủ MySQL, hãy dùng `mysqldump` của MySQL.** Nếu `mysqldump --version` hiện "MariaDB", bản dump đó không nạp lại được vào MySQL ([chi tiết](/vi/backup?id=mysqldump-mysql)).
+
    ~~~
    mysqldump -h (máy chủ cũ) -u root -p --single-transaction --routines --triggers --hex-blob --default-character-set=utf8mb4 --result-file=exment.sql exment_database
    ~~~

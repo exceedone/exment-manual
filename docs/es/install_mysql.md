@@ -168,6 +168,8 @@ El servidor antiguo no se toca, por lo que es el método más seguro. El nuevo p
 
 3. Haga el volcado del servidor antiguo. **No omita `--default-character-set=utf8mb4`.** Sin esa opción, MySQL 5.7 convierte los emojis y similares en «?».
 
+   **Para un servidor MySQL, use el `mysqldump` de MySQL.** Si `mysqldump --version` muestra «MariaDB», el volcado no se puede cargar en MySQL ([detalles](/es/backup?id=mysqldump-mysql)).
+
    ~~~
    mysqldump -h (servidor antiguo) -u root -p --single-transaction --routines --triggers --hex-blob --default-character-set=utf8mb4 --result-file=exment.sql exment_database
    ~~~

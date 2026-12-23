@@ -153,6 +153,32 @@ Up to v7.2.8, with some combinations of the mysqldump client and the database se
 - Update to v7.2.9, take a new backup, and check it the same way.
 - From v7.2.9, a backup fails with the reason and a hint when mysqldump fails or writes an empty file. A restore checks every file and the connection before it changes the database, and when a check fails it stops with "Nothing was restored: the database was not changed." A failed scheduled backup is written to the log. Restoring an empty (0-byte) backup zip stops the same way (before, it said success but restored nothing).
 
+<a id="mysqldump-mysql"></a>
+
+#### When you use mysqldump yourself (MySQL server)
+When the `mysqldump` of MariaDB is used on a MySQL server, the dump ends without an error, but it **cannot be loaded into MySQL**: when there is a column with a search index, loading it stops with `ERROR 3105`.
+
+- For a MySQL server, use the **`mysqldump` of MySQL**, or the **backup of Exment** (`php artisan exment:backup`). The backup of Exment can be restored with either client.
+- If `mysqldump --version` shows "MariaDB", it is the one of MariaDB. On some systems, such as Debian, the `mysqldump` that is installed is the one of MariaDB.
+- The `mysqldump` in the PHP image of docker-exment is the one of MariaDB too. Take the dump of a MySQL server with the `mysqldump` in the MySQL container.
+- Sites whose database server is MariaDB are not concerned.
+
+You can tell a dump you already have by its first two lines: "MariaDB dump" in the first or second line means that it is from MariaDB, "-- MySQL dump …" in the first line that it is from MySQL. Check too that the last line is "-- Dump completed on …".
+
+~~~
+head -2 exment.sql
+~~~
+
+On a site that uses MySQL with docker-exment, take the dump like this in the folder of docker-exment. Run it in a Linux terminal (on Windows: in WSL).
+
+~~~
+# take the dump
+docker compose -f docker-compose.mysql.yml exec -T mysql sh -c 'MYSQL_PWD="$MYSQL_ROOT_PASSWORD" mysqldump -uroot --single-transaction --routines --triggers --hex-blob --default-character-set=utf8mb4 "$MYSQL_DATABASE"' > exment.sql
+
+# put it back (the data of today is overwritten and lost)
+docker compose -f docker-compose.mysql.yml exec -T mysql sh -c 'MYSQL_PWD="$MYSQL_ROOT_PASSWORD" mysql -uroot --default-character-set=utf8mb4 "$MYSQL_DATABASE"' < exment.sql
+~~~
+
 #### Options for mysqldump and mysql
 When the TLS settings of the client and the server don't match, you can add options in `.env` (from v7.2.9).
 
