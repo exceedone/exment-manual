@@ -109,6 +109,7 @@ Note: the change shows right after saving. If the screen looks broken, press Ctr
 - When YES, you can set [permissions for the whole system and for each custom table](/role_group).
 - When YES, you can give permissions to chosen users.
 - The initial value is "YES".
+- When NO, everybody who logs in can change the system settings, install plugins, and see and edit the data of all tables. When several people use the site, set it to YES ([Whether to use authority](/permission?id=whether-to-use-authority)).
 
 #### Use organizational management
 - When YES, in [Use privilege management](/system_setting?id=use-privilege-management) you can give permissions to chosen organizations.

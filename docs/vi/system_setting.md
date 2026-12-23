@@ -104,6 +104,7 @@ Ví dụ của từng loại vui lòng xem ở các hình phía trên.
 - Khi thiết lập là YES, bạn thiết lập được [quyền đối với toàn bộ hệ thống và quyền theo từng bảng tùy chỉnh](/vi/role_group).  
 - Khi là YES, bạn cấp được quyền bằng cách chỉ định người dùng.
 - Giá trị ban đầu là "YES".  
+- Khi là NO, mọi người đã đăng nhập đều có thể đổi thiết lập hệ thống, cài plugin, xem và sửa dữ liệu của tất cả các bảng. Với site có nhiều người dùng, hãy đặt là YES ([Có dùng quyền hay không](/vi/permission?id=có-dùng-quyền-hay-không)).
 
 #### Use organizational management (Sử dụng quản lý tổ chức)
 - Khi thiết lập là YES, lúc [sử dụng quản lý quyền](/vi/system_setting?id=use-privilege-management-sử-dụng-quản-lý-quyền), bạn cấp được quyền bằng cách chỉ định tổ chức.  

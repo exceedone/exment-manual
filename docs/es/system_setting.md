@@ -100,6 +100,7 @@ Vea un ejemplo de cada uno en las imágenes de arriba.
 - Si está en YES, puede configurar los [permisos sobre todo el sistema y los permisos de cada tabla personalizada](/es/role_group).  
 - Cuando está en YES, puede dar permisos indicando usuarios.
 - El valor inicial es «YES».  
+- Si está en NO, todas las personas que inician sesión pueden cambiar la configuración del sistema, instalar plugins y ver y editar los datos de todas las tablas. Si varias personas usan el sitio, póngalo en YES ([Usar o no los permisos](/es/permission?id=usar-o-no-los-permisos)).
 
 #### Usar la gestión de organizaciones
 - Si está en YES, al [usar la gestión de permisos](/es/system_setting?id=Usar-la-gestión-de-permisos) puede dar permisos indicando organizaciones.  
