@@ -168,6 +168,15 @@ local_infile=1
 php artisan exment:update
 ~~~
 
+- **等待中的通知（使用队列 worker 的站点）：** 恢复之前，请停止 worker，并清空 `jobs` 表。请先查看其中是否还有应当发送的通知。如果留着就恢复，恢复之后 worker 会执行它们，之前等待的邮件会被发送出去。
+
+    ~~~sql
+    SELECT id, queue, LEFT(payload, 300) FROM jobs;
+    DELETE FROM jobs;
+    ~~~
+
+    备份中也可能包含当时等待的通知。恢复之后、启动 worker 之前，请再看一次。
+
 - 还原之后会自动退出登录。请用备份中的用户的 ID 和密码登录。  
 
 - 从 v4.1.0 起，还原进行期间会进入维护模式。  

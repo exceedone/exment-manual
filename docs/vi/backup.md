@@ -168,6 +168,15 @@ Trường hợp đó, sau khi khôi phục, hãy chạy lệnh sau.
 php artisan exment:update
 ~~~
 
+- **Thông báo đang chờ (trang có dùng queue worker):** trước khi quay lại, hãy dừng worker và làm trống bảng `jobs`. Trước đó hãy xem trong bảng còn thông báo nào cần gửi không. Nếu để lại, sau khi quay lại worker sẽ chạy chúng và các email đang chờ sẽ được gửi đi.
+
+    ~~~sql
+    SELECT id, queue, LEFT(payload, 300) FROM jobs;
+    DELETE FROM jobs;
+    ~~~
+
+    Bản sao lưu cũng có thể chứa các thông báo đang chờ vào lúc sao lưu: hãy xem lại một lần nữa sau khi quay lại, trước khi chạy worker.
+
 - Sau khi khôi phục, bạn sẽ tự động bị đăng xuất. Hãy đăng nhập bằng ID và mật khẩu của người dùng đã được sao lưu.  
 
 - Từ v7.3.2, "Tệp cấu hình" không chứa các bí mật của `.env` (khóa, mật khẩu, token `EXMENT_`...). Khi khôi phục sang máy chủ khác, hãy đặt chúng vào `.env` của máy chủ đó. Xem [Bảo vệ bí mật](/vi/secrets).
