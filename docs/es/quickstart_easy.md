@@ -67,8 +67,8 @@ Ejemplo 3 (XServer): $HOME/domain.com.foobar/exment/
     ~~~
 
     - En estas versiones la clave no se crea automáticamente cuando `APP_ENV` en `.env` es `production`, ni cuando se instala con `php artisan exment:install` en lugar de la pantalla. Desde la 7.2 se crea automáticamente.
-    - En un servidor donde no pueda usar comandos, deje `APP_ENV` en `local` (el valor del zip) hasta haber ejecutado la instalación en la pantalla: así la pantalla crea la clave. Cámbielo a `production` después de la instalación.
-    - **No lo ejecute en un sitio que ya tiene datos.** Los valores guardados cifrados ya no se podrían leer ([Protección de secretos](/secrets), inglés).
+    - Mientras instala en la pantalla, deje `APP_ENV` en `local` (el valor del zip). Si está en `production`, la instalación no termina: vuelve la última pantalla sin ningún error. Cámbielo a `production` después de la instalación. También en un servidor donde no pueda usar comandos, la pantalla crea la clave mientras esté en `local`.
+    - **No lo ejecute en un sitio que ya tiene datos.** No aparece ningún error, pero los valores guardados cifrados, como la contraseña del correo, ya no se pueden leer. Haga siempre una copia de `.env` antes de cambiar una clave ([Protección de secretos](/secrets), inglés).
 
 
 ## Instalación de los datos iniciales

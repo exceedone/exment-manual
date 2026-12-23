@@ -67,8 +67,8 @@ Example 3 (XServer): $HOME/domain.com.foobar/exment/
     ~~~
 
     - In these versions the key is not made automatically when `APP_ENV` in `.env` is `production`, or when you install with `php artisan exment:install` and not on the screen. 7.2 and later make it automatically.
-    - On a server where you cannot use commands, leave `APP_ENV` at `local` (the value in the zip) until you have pressed the button that runs the installation: the screen then makes the key. Change it to `production` after the installation.
-    - **Do not run it on a site that already has data.** Values that were saved encrypted could no longer be read ([Protecting secrets](/secrets)).
+    - While you install on the screen, leave `APP_ENV` at `local` (the value in the zip). When it is `production`, the installation does not finish: the last screen comes back without an error. Change it to `production` after the installation. On a server where you cannot use commands too, the screen makes the key while it is `local`.
+    - **Do not run it on a site that already has data.** No error is shown, but values saved encrypted, such as the password of the mail, can no longer be read. Always take a copy of `.env` before a key is changed ([Protecting secrets](/secrets)).
 
 ## Installation of initial data
 Install Exment by following the guidance on the screen. There are four screens to fill in; the top of each shows where you are, such as "(1/4)". After you press [Execute Install], the "Installing" screen appears and shows the progress (v7.3.0 or later).

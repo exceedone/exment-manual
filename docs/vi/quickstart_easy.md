@@ -67,8 +67,8 @@ Ví dụ 3 (XServer): $HOME/domain.com.foobar/exment/
     ~~~
 
     - Ở các phiên bản này, khóa không được tạo tự động khi `APP_ENV` trong `.env` là `production`, hoặc khi cài bằng `php artisan exment:install` mà không dùng màn hình. Từ 7.2 trở đi, khóa được tạo tự động.
-    - Trên máy chủ không dùng được lệnh, hãy để `APP_ENV` là `local` (giá trị có sẵn trong zip) cho đến khi chạy cài đặt trên màn hình: màn hình sẽ tạo khóa. Cài xong mới đổi thành `production`.
-    - **Không chạy lệnh này trên trang đã có dữ liệu.** Các giá trị đã lưu ở dạng mã hóa sẽ không đọc được nữa ([Cách giữ bí mật](/vi/secrets)).
+    - Trong lúc cài đặt trên màn hình, hãy để `APP_ENV` là `local` (giá trị có sẵn trong zip). Nếu là `production`, việc cài đặt không kết thúc: màn hình cuối hiện lại mà không báo lỗi. Cài xong mới đổi thành `production`. Trên máy chủ không dùng được lệnh cũng vậy: khi là `local`, màn hình sẽ tạo khóa.
+    - **Không chạy lệnh này trên trang đã có dữ liệu.** Màn hình không báo lỗi, nhưng các giá trị đã lưu ở dạng mã hóa, như mật khẩu mail, sẽ không đọc được nữa. Luôn sao chép `.env` trước khi đổi khóa ([Cách giữ bí mật](/vi/secrets)).
 
 
 ## Cài đặt dữ liệu ban đầu

@@ -67,8 +67,8 @@ Beispiel 3 (XServer): $HOME/domain.com.foobar/exment/
     ~~~
 
     - Bei diesen Versionen wird der Schlüssel nicht automatisch erstellt, wenn `APP_ENV` in der `.env` auf `production` steht oder wenn Sie nicht im Bildschirm, sondern mit `php artisan exment:install` installieren. Ab 7.2 wird er automatisch erstellt.
-    - Auf einem Server ohne Befehle lassen Sie `APP_ENV` auf `local` (dem Wert im Zip), bis Sie die Installation im Bildschirm ausgeführt haben: Der Bildschirm erstellt dann den Schlüssel. Stellen Sie erst nach der Installation auf `production` um.
-    - **Führen Sie ihn nicht auf einer Website aus, die schon Daten enthält.** Verschlüsselt gespeicherte Werte wären sonst nicht mehr lesbar ([Geheimnisse schützen](/secrets), Englisch).
+    - Lassen Sie `APP_ENV` auf `local` (dem Wert im Zip), solange Sie im Bildschirm installieren. Steht es auf `production`, wird die Installation nicht fertig: Der letzte Bildschirm erscheint ohne Fehlermeldung erneut. Stellen Sie erst nach der Installation auf `production` um. Auch auf einem Server ohne Befehle erstellt der Bildschirm bei `local` den Schlüssel.
+    - **Führen Sie ihn nicht auf einer Website aus, die schon Daten enthält.** Es erscheint kein Fehler, aber verschlüsselt gespeicherte Werte, etwa das Mail-Passwort, sind nicht mehr lesbar. Erstellen Sie immer eine Kopie der `.env`, bevor ein Schlüssel geändert wird ([Geheimnisse schützen](/secrets), Englisch).
 
 
 ## Installation der Anfangsdaten
