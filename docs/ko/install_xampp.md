@@ -151,6 +151,21 @@ Exment 설치는 보통 "C:\xampp\local" 폴더 안에서 진행합니다.
     - 사용자 이름: root
     - 비밀번호: (빈칸)
 
+### 설정 캐시 만들기(권장)
+Windows의 XAMPP에서는 설정 캐시가 없으면 많은 접속이 동시에 올 때 드물게 오류(500)가 표시될 수 있습니다. PHP가 스레드로 동작하는 환경(Windows의 Apache)에서는 많은 접속이 동시에 올 때 드물게 설정 읽기가 뒤섞이기 때문입니다. 캐시가 있으면 일어나지 않습니다. 설치한 뒤와 Exment를 업데이트할 때마다 다음 순서로 설정 캐시를 만드는 것을 권장합니다.
+
+1. XAMPP 컨트롤 패널의 "Shell" 버튼을 클릭하여 명령 화면을 엽니다.
+2. 다음 명령을 실행합니다.
+
+~~~
+cd C:\xampp\local\exment
+php artisan config:cache
+~~~
+
+- `.env`를 변경했을 때는 `php artisan config:cache`를 다시 실행하십시오. 실행할 때까지 변경은 반영되지 않습니다.
+- 원래대로 되돌릴(캐시를 삭제할) 때는 같은 폴더에서 `php artisan config:clear`를 실행합니다.
+- <span class="red bold">캐시 파일(`bootstrap/cache/config.php`)에는 `.env`의 값(비밀번호와 키)이 들어 있습니다. 공개된 곳에 두거나 다른 사람에게 주지 마십시오.</span>
+
 ## PHP 버전을 올릴 때의 대응
 PHP 버전을 바꿀 때는 다음 절차로 진행하십시오.
 

@@ -151,6 +151,21 @@ Việc cài Exment thường được làm trong thư mục "C:\xampp\local".
     - Tên người dùng: root
     - Mật khẩu: (để trống)
 
+### Tạo bộ nhớ đệm cấu hình (khuyến nghị)
+Trên XAMPP cho Windows, nếu không có bộ nhớ đệm cấu hình, đôi khi có thể xuất hiện lỗi (500) khi có nhiều truy cập cùng lúc: khi PHP chạy theo luồng (Apache trên Windows), việc đọc cấu hình hiếm khi có thể bị lẫn lộn. Có bộ nhớ đệm thì không xảy ra. Nên tạo bộ nhớ đệm cấu hình sau khi cài đặt và sau mỗi lần cập nhật Exment theo các bước sau.
+
+1. Bấm nút "Shell" trên XAMPP Control Panel để mở màn hình lệnh.
+2. Chạy các lệnh sau.
+
+~~~
+cd C:\xampp\local\exment
+php artisan config:cache
+~~~
+
+- Khi thay đổi `.env`, hãy chạy lại `php artisan config:cache`. Cho đến khi chạy, thay đổi chưa có hiệu lực.
+- Để quay lại (xóa bộ nhớ đệm), chạy `php artisan config:clear` trong cùng thư mục.
+- <span class="red bold">Tệp bộ nhớ đệm (`bootstrap/cache/config.php`) chứa các giá trị của `.env` (mật khẩu và khóa). Không đặt ở nơi công khai và không đưa cho người khác.</span>
+
 ## Việc cần làm khi nâng phiên bản PHP
 Khi đổi phiên bản PHP, hãy làm theo các bước sau.
 
