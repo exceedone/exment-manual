@@ -60,6 +60,15 @@ Ví dụ 2 (XAMPP Mac): /Applications/XAMPP/local/exment
 Ví dụ 3 (XServer): $HOME/domain.com.foobar/exment/  
   
 - <span class="red bold">Đừng đặt nguyên tệp zip vào ngay dưới thư mục công khai của máy chủ (ví dụ với linux: /var/www/html). Tệp thiết lập có ghi thiết lập cơ sở dữ liệu, mật khẩu email, v.v. sẽ bị nhìn thấy từ bên ngoài, dẫn đến rò rỉ thông tin nghiêm trọng.</span>  
+- **Khi cài mới 7.1, 7.0 hoặc 6.2**, trước khi mở màn hình cài đặt, hãy chạy lệnh sau một lần trong thư mục đã giải nén để tạo khóa (APP_KEY) riêng cho trang này.
+
+    ~~~
+    php artisan key:generate --force
+    ~~~
+
+    - Ở các phiên bản này, khóa không được tạo tự động khi `APP_ENV` trong `.env` là `production`, hoặc khi cài bằng `php artisan exment:install` mà không dùng màn hình. Từ 7.2 trở đi, khóa được tạo tự động.
+    - Trên máy chủ không dùng được lệnh, hãy để `APP_ENV` là `local` (giá trị có sẵn trong zip) cho đến khi chạy cài đặt trên màn hình: màn hình sẽ tạo khóa. Cài xong mới đổi thành `production`.
+    - **Không chạy lệnh này trên trang đã có dữ liệu.** Các giá trị đã lưu ở dạng mã hóa sẽ không đọc được nữa ([Cách giữ bí mật](/vi/secrets)).
 
 
 ## Cài đặt dữ liệu ban đầu

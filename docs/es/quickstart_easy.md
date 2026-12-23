@@ -60,6 +60,15 @@ Ejemplo 2 (XAMPP Mac): /Applications/XAMPP/local/exment
 Ejemplo 3 (XServer): $HOME/domain.com.foobar/exment/  
   
 - <span class="red bold">No coloque el archivo zip tal cual directamente debajo de la carpeta pública del servidor (por ejemplo, en linux: /var/www/html). Los archivos de configuración, donde están los ajustes de la base de datos, la contraseña del correo, etc., quedarían visibles desde fuera, y eso causaría una fuga grave de información.</span>  
+- **Si instala de nuevo la 7.1, la 7.0 o la 6.2**, ejecute una vez este comando en la carpeta descomprimida antes de abrir la pantalla de instalación. Crea una clave (APP_KEY) solo para este sitio.
+
+    ~~~
+    php artisan key:generate --force
+    ~~~
+
+    - En estas versiones la clave no se crea automáticamente cuando `APP_ENV` en `.env` es `production`, ni cuando se instala con `php artisan exment:install` en lugar de la pantalla. Desde la 7.2 se crea automáticamente.
+    - En un servidor donde no pueda usar comandos, deje `APP_ENV` en `local` (el valor del zip) hasta haber ejecutado la instalación en la pantalla: así la pantalla crea la clave. Cámbielo a `production` después de la instalación.
+    - **No lo ejecute en un sitio que ya tiene datos.** Los valores guardados cifrados ya no se podrían leer ([Protección de secretos](/secrets), inglés).
 
 
 ## Instalación de los datos iniciales

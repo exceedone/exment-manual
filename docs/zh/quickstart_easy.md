@@ -60,6 +60,15 @@
 例3（XServer）: $HOME/domain.com.foobar/exment/  
   
 - <span class="red bold">请不要把 zip 文件直接放到服务器的公开文件夹（例如 linux 时：/var/www/html）的正下方。写有数据库设置、邮件密码等的设置文件会被外部看到，导致严重的信息泄露。</span>  
+- **新安装 7.1、7.0 或 6.2 时**，请在打开安装页面之前，在解压后的文件夹中执行一次以下命令，生成仅用于本站点的密钥（APP_KEY）。
+
+    ~~~
+    php artisan key:generate --force
+    ~~~
+
+    - 在这些版本中，当 `.env` 的 `APP_ENV` 为 `production` 时，或不使用页面而用 `php artisan exment:install` 安装时，密钥不会自动生成。7.2 及以上版本会自动生成。
+    - 在无法使用命令的服务器上，请让 `APP_ENV` 保持 `local`（zip 中的初始值），然后在安装页面执行安装，页面会生成密钥。请在安装之后再改为 `production`。
+    - **请不要在已有数据的站点上执行。**加密保存的值将无法读取（[保护机密](/secrets)，英语）。
 
 
 ## 安装初始数据

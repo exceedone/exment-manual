@@ -60,6 +60,15 @@ Example 3 (XServer): $HOME/domain.com.foobar/exment/
 - <span class="red bold">Do not put the zip file as it is right under the public folder of the server (for example on Linux: /var/www/html). The setting files, which contain the database settings, the email password and so on, become visible from outside, and this leads to a serious information leak.</span>
 - If you really have to use PHP 7.4, download from the following link. This version is outside support, inquiries, GitHub issues and so on. It may also be removed without notice.  
 <a href="https://exment.net/downloads/en/exment_v4_4_2.zip" target="_blank">[Exment zip file (the last version that runs on PHP 7.4: v4.4.2)]</a>
+- **When you newly install 7.1, 7.0 or 6.2**, run this command once in the extracted folder before you open the installation screen. It makes a key (APP_KEY) for this site only.
+
+    ~~~
+    php artisan key:generate --force
+    ~~~
+
+    - In these versions the key is not made automatically when `APP_ENV` in `.env` is `production`, or when you install with `php artisan exment:install` and not on the screen. 7.2 and later make it automatically.
+    - On a server where you cannot use commands, leave `APP_ENV` at `local` (the value in the zip) until you have pressed the button that runs the installation: the screen then makes the key. Change it to `production` after the installation.
+    - **Do not run it on a site that already has data.** Values that were saved encrypted could no longer be read ([Protecting secrets](/secrets)).
 
 ## Installation of initial data
 Install Exment by following the guidance on the screen. There are four screens to fill in; the top of each shows where you are, such as "(1/4)". After you press [Execute Install], the "Installing" screen appears and shows the progress (v7.3.0 or later).
