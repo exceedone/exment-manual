@@ -119,6 +119,16 @@ composer update
 php artisan exment:update
 ~~~
 
+**To update and stay on 7.2, 7.1 or 7.0**, run these three lines instead of the ones above (for 7.1 write `~7.1.0`, for 7.0 `~7.0.0`). Depending on composer.json, `composer update` alone moves the site up to a newer line such as 7.3.
+
+~~~
+composer require --no-update "exceedone/exment:~7.2.0"
+composer update exceedone/exment exceedone/exment-admin-core
+php artisan exment:update
+~~~
+
+These lines update Exment and its admin library only. To update Laravel and the other packages too, run `composer update` afterwards: the range is set, so the site stays on its line.
+
 - Right after a release, the newest version may not be found yet. Wait 10 to 20 minutes and run the commands again.
 - (Sites on 7.0 to 7.3) If `composer update` stops with "security advisories", look at config → audit → ignore in composer.json. If there is nothing, run `composer config audit.ignore PKSA-2q83-1815-s24b` and run the update again. If there are ids already, add this one to the list so that they are kept (the advisory is about tcpdf; sites from the official zip have it from the start). The site stays on the version it had when it stops. Sites on 7.3.12 or later may instead go on to `php artisan exment:update`, which corrects it and updates.
 - If you run them from a script or cron, see the quick answer in [Updating Exment](/update_vs_upgrade) (some versions need an extra option).

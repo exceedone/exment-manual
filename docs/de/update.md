@@ -110,6 +110,16 @@ composer update
 php artisan exment:update
 ~~~
 
+**Wenn Sie bei 7.2, 7.1 oder 7.0 bleiben möchten**, führen Sie statt der obigen Befehle diese drei Zeilen aus (für 7.1 `~7.1.0`, für 7.0 `~7.0.0`). Je nach composer.json bringt `composer update` allein die Website auf eine neuere Linie wie 7.3.
+
+~~~
+composer require --no-update "exceedone/exment:~7.2.0"
+composer update exceedone/exment exceedone/exment-admin-core
+php artisan exment:update
+~~~
+
+Diese Zeilen aktualisieren nur Exment und seine Verwaltungsbibliothek. Um auch Laravel und die anderen Pakete zu aktualisieren, führen Sie danach `composer update` aus: Der Bereich ist festgelegt, die Website bleibt auf ihrer Linie.
+
 - Kurz nach dem Erscheinen einer neuen Version wird sie manchmal noch nicht gefunden. Warten Sie dann 10 bis 20 Minuten und führen Sie die Befehle noch einmal aus.
 - (Websites mit 7.0 bis 7.3) Hält `composer update` mit „security advisories“ an, sehen Sie in der composer.json unter config → audit → ignore nach. Steht dort nichts, führen Sie `composer config audit.ignore PKSA-2q83-1815-s24b` aus und starten das Update erneut. Stehen dort schon Nummern, ergänzen Sie diese Liste, damit sie erhalten bleiben (der Hinweis betrifft tcpdf; Websites aus dem offiziellen zip haben den Eintrag von Anfang an). Hält es an, bleibt die Website auf ihrer bisherigen Version. Websites ab 7.3.12 können stattdessen `php artisan exment:update` ausführen; das korrigiert es und aktualisiert.
 - Auf einer Produktivseite (`APP_ENV=production`) erscheint eine Rückfrage, bevor die Datenbank geändert wird. Wenn Sie ohne Bildschirm arbeiten (Skript, cron, CI), nutzen Sie `php artisan exment:update --force`. In 6.2, 7.0 und 7.1 gibt es `--force` nicht: Führen Sie dort `php artisan exment:update` und danach `php artisan migrate --force` aus.

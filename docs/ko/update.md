@@ -110,6 +110,16 @@ composer update
 php artisan exment:update
 ~~~
 
+**7.2·7.1·7.0을 유지하면서 업데이트할 때**는 위의 명령 대신 다음 3줄을 실행하십시오(7.1은 `~7.1.0`, 7.0은 `~7.0.0`으로 씁니다). composer.json의 내용에 따라서는 `composer update`만으로 7.3 등 새 계열로 올라갑니다.
+
+~~~
+composer require --no-update "exceedone/exment:~7.2.0"
+composer update exceedone/exment exceedone/exment-admin-core
+php artisan exment:update
+~~~
+
+이 3줄은 Exment와 관리 화면 라이브러리만 업데이트합니다. Laravel 등 다른 패키지도 업데이트하려면 그 뒤에 `composer update`를 실행하십시오(범위가 정해져 있으므로 현재 계열이 유지됩니다).
+
 - 새 버전이 나온 직후에는 아직 찾지 못할 수 있습니다. 그때는 10~20분 기다린 뒤에 다시 실행하십시오.
 - (7.0~7.3 사이트) `composer update`가 "security advisories"로 멈출 때는 composer.json의 config → audit → ignore를 보세요. 아무것도 없으면 `composer config audit.ignore PKSA-2q83-1815-s24b`를 실행한 뒤 다시 합니다. 이미 번호가 있으면 지워지지 않도록 그 목록에 추가하세요(tcpdf에 관한 알림입니다. 공식 zip 사이트에는 처음부터 들어 있습니다). 멈춰도 사이트는 이전 버전 그대로입니다. 7.3.12 이후 사이트는 그대로 `php artisan exment:update`를 실행해도 이를 고쳐서 업데이트합니다.
 - 운영 사이트(`APP_ENV=production`)에서는 데이터베이스를 바꾸기 전에 확인하는 질문이 나옵니다. 화면이 없는 곳(스크립트·cron·CI)에서 실행할 때는 `php artisan exment:update --force`를 쓰십시오. 6.2, 7.0, 7.1에서는 `--force`를 쓸 수 없습니다. `php artisan exment:update`를 실행한 뒤 `php artisan migrate --force`를 실행하십시오.

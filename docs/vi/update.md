@@ -110,6 +110,16 @@ composer update
 php artisan exment:update
 ~~~
 
+**Để cập nhật mà vẫn ở dòng 7.2, 7.1 hoặc 7.0**, hãy chạy ba dòng sau thay cho các lệnh ở trên (với 7.1 ghi `~7.1.0`, với 7.0 ghi `~7.0.0`). Tùy theo composer.json, chỉ riêng `composer update` cũng có thể đưa trang lên dòng mới hơn như 7.3.
+
+~~~
+composer require --no-update "exceedone/exment:~7.2.0"
+composer update exceedone/exment exceedone/exment-admin-core
+php artisan exment:update
+~~~
+
+Ba dòng này chỉ cập nhật Exment và thư viện quản trị. Để cập nhật cả Laravel và các gói khác, hãy chạy `composer update` sau đó: phạm vi đã được giới hạn nên trang vẫn ở dòng hiện tại.
+
 - Ngay sau khi phát hành, có thể chưa tìm thấy phiên bản mới nhất. Hãy chờ 10–20 phút rồi chạy lại.
 - (Trang 7.0–7.3) Nếu `composer update` dừng với "security advisories", hãy xem config → audit → ignore trong composer.json. Nếu không có gì, chạy `composer config audit.ignore PKSA-2q83-1815-s24b` rồi cập nhật lại. Nếu đã có mã, hãy thêm mã này vào danh sách để các mã cũ không mất (đây là thông báo về tcpdf; trang từ zip chính thức đã có sẵn). Khi bị dừng, trang vẫn ở phiên bản cũ. Trang từ 7.3.12 trở đi có thể chạy luôn `php artisan exment:update`, lệnh này sẽ sửa và cập nhật.
 - Trên site production (`APP_ENV=production`), sẽ có câu hỏi xác nhận trước khi thay đổi cơ sở dữ liệu. Ở nơi không có terminal (script, cron, CI), hãy dùng `php artisan exment:update --force`. Ở 6.2, 7.0 và 7.1 không dùng được `--force`: hãy chạy `php artisan exment:update`, rồi chạy `php artisan migrate --force`.
