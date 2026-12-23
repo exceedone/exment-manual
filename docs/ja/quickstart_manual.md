@@ -48,6 +48,7 @@ composer config audit.ignore PKSA-2q83-1815-s24b
 | 項目 | 説明 |
 |---|---|
 | DB_CONNECTION | お使いのデータベース（MySQL・MariaDB・SQL Server）によって、値が異なります |
+| テーブル名の接頭辞（DB_PREFIX） | 使えません。空のままにしてください（`config/database.php` の `prefix` も同じです） |
 | APP_TIMEZONE、APP_LOCALE | 言語とタイムゾーンです。インストール前に設定してください |
 | SESSION_DRIVER、CACHE_STORE、QUEUE_CONNECTION | セッション・キャッシュ・キューの設定です。以下の値に変更してください（理由は、表の下をご覧ください） |
 
