@@ -164,6 +164,7 @@ php artisan config:cache
 
 - 更改 `.env` 后，请再次执行 `php artisan config:cache`。在执行之前，更改不会生效。
 - 要恢复原状（删除缓存）时，在同一文件夹中执行 `php artisan config:clear`。
+- 如果自制插件直接使用 `env()`，创建缓存后可能无法运行。此时请用 `php artisan config:clear` 恢复（在插件中[请使用 `config()`](/zh/plugin_quickstart?id=plugin-env)）。
 - <span class="red bold">缓存文件（`bootstrap/cache/config.php`）中包含 `.env` 的值（密码和密钥）。请不要放在公开的位置，也不要交给他人。</span>
 
 ## PHP 版本升级时的处理

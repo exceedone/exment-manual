@@ -164,6 +164,7 @@ php artisan config:cache
 
 - `.env`를 변경했을 때는 `php artisan config:cache`를 다시 실행하십시오. 실행할 때까지 변경은 반영되지 않습니다.
 - 원래대로 되돌릴(캐시를 삭제할) 때는 같은 폴더에서 `php artisan config:clear`를 실행합니다.
+- 직접 만든 플러그인이 `env()`를 직접 사용하면 캐시를 만들었을 때 동작하지 않을 수 있습니다. 그때는 `php artisan config:clear`로 되돌리십시오(플러그인에서는 [`config()`를 사용합니다](/ko/plugin_quickstart?id=plugin-env)).
 - <span class="red bold">캐시 파일(`bootstrap/cache/config.php`)에는 `.env`의 값(비밀번호와 키)이 들어 있습니다. 공개된 곳에 두거나 다른 사람에게 주지 마십시오.</span>
 
 ## PHP 버전을 올릴 때의 대응

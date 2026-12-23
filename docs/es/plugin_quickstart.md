@@ -250,6 +250,19 @@ Con esto, los archivos de la plantilla se instalan automáticamente al instalar 
 - Aunque elimine el plugin, las plantillas instaladas con esta función no se eliminan.
 
 
+<a id="plugin-env"></a>
+
+### Usar valores de `.env`
+No use `env()` directamente en un plugin. En un sitio con caché de configuración (`php artisan config:cache`) no se lee `.env` y no obtiene ningún valor. Léalo con `env()` en un archivo de la carpeta `config` y obténgalo con `config()` en el plugin.
+
+```php
+// config/services.php
+'my_plugin' => ['key' => env('MY_PLUGIN_KEY')],
+
+// en el plugin
+$key = config('services.my_plugin.key');
+```
+
 ### (No recomendado) Usar archivos PHP que no pertenecen a una clase
 Normalmente, los procesos de PHP se escriben dentro de una clase, pero a veces se escriben solo funciones, sin usar clases.  
 Por ejemplo, un contenido como el siguiente.

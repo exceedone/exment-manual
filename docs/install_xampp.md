@@ -164,6 +164,7 @@ php artisan config:cache
 
 - After you change `.env`, run `php artisan config:cache` again. Until then the change has no effect.
 - To go back (to delete the cache), run `php artisan config:clear` in the same folder.
+- When a plugin of your own uses `env()` directly, it may stop working once the cache is made. Then go back with `php artisan config:clear` (in a plugin, [use `config()`](/plugin_quickstart?id=plugin-env)).
 - <span class="red bold">The file of the cache (`bootstrap/cache/config.php`) holds the values of `.env` (passwords and keys). Do not put it in a public place or give it to anyone.</span>
 
 ## Correspondence when upgrading PHP version

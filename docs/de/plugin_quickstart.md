@@ -250,6 +250,19 @@ Damit werden die Vorlagendateien bei der Installation des Plugins automatisch in
 - Auch wenn das Plugin gelöscht wird, werden die Vorlagen, die mit dieser Funktion installiert wurden, nicht gelöscht.
 
 
+<a id="plugin-env"></a>
+
+### Werte der `.env` verwenden
+Verwenden Sie `env()` in einem Plugin nicht direkt. Auf einer Website mit Konfigurations-Cache (`php artisan config:cache`) wird die `.env` nicht gelesen, und Sie erhalten keinen Wert. Lesen Sie ihn mit `env()` in einer Datei des Ordners `config` und holen Sie ihn im Plugin mit `config()`.
+
+```php
+// config/services.php
+'my_plugin' => ['key' => env('MY_PLUGIN_KEY')],
+
+// im Plugin
+$key = config('services.my_plugin.key');
+```
+
 ### (Nicht empfohlen) PHP-Dateien verwenden, die zu keiner Klasse gehören
 Normalerweise steht PHP-Code in einer Klasse. Manchmal werden aber nur Funktionen ohne Klasse geschrieben.  
 Zum Beispiel so:
