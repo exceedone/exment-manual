@@ -212,9 +212,12 @@ php artisan exment:update
 - **Notifications that are waiting (a site with a queue worker):** before you go back, stop the worker and empty the table `jobs`. Look first whether notifications that should be sent are still in it. If they stay, the worker runs them after you have gone back, and mails that were waiting are sent.
 
     ~~~sql
-    SELECT id, queue, LEFT(payload, 300) FROM jobs;
+    -- MySQL / MariaDB
+    SELECT id, queue, FROM_UNIXTIME(created_at), LEFT(payload, 3000) FROM jobs;
     DELETE FROM jobs;
     ~~~
+
+    `DELETE FROM jobs;` removes not only notifications but also the other work that is waiting (a backup, updates of the search index and so on).
 
     The backup can also hold notifications that were waiting when it was taken: look again after going back, before you start the worker.
 

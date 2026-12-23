@@ -171,9 +171,12 @@ php artisan exment:update
 - **Notificaciones en espera (sitio con un worker de cola):** antes de volver atrás, detenga el worker y vacíe la tabla `jobs`. Mire antes si quedan en ella notificaciones que deban enviarse. Si se quedan, el worker las ejecuta después de volver atrás y se envían los correos que esperaban.
 
     ~~~sql
-    SELECT id, queue, LEFT(payload, 300) FROM jobs;
+    -- MySQL / MariaDB
+    SELECT id, queue, FROM_UNIXTIME(created_at), LEFT(payload, 3000) FROM jobs;
     DELETE FROM jobs;
     ~~~
+
+    `DELETE FROM jobs;` borra no solo las notificaciones, sino también las demás tareas en espera (una copia de seguridad, las actualizaciones del índice de búsqueda, etc.).
 
     La copia de seguridad también puede contener notificaciones que esperaban en ese momento: vuelva a mirar después de volver atrás, antes de iniciar el worker.
 
