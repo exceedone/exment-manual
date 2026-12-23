@@ -60,6 +60,15 @@ Ví dụ 2 (XAMPP Mac): /Applications/XAMPP/local/exment
 Ví dụ 3 (XServer): $HOME/domain.com.foobar/exment/  
   
 - <span class="red bold">Đừng đặt nguyên tệp zip vào ngay dưới thư mục công khai của máy chủ (ví dụ với linux: /var/www/html). Tệp thiết lập có ghi thiết lập cơ sở dữ liệu, mật khẩu email, v.v. sẽ bị nhìn thấy từ bên ngoài, dẫn đến rò rỉ thông tin nghiêm trọng.</span>  
+- **Khi cài mới 7.1, 7.0 hoặc 6.2**, trước khi mở màn hình cài đặt, hãy chạy lệnh sau một lần trong thư mục đã giải nén để tạo khóa (APP_KEY) riêng cho trang này.
+
+    ~~~
+    php artisan key:generate --force
+    ~~~
+
+    - Ở các phiên bản này, khóa không được tạo tự động khi `APP_ENV` trong `.env` là `production`, hoặc khi cài bằng `php artisan exment:install` mà không dùng màn hình. Từ 7.2 trở đi, khóa được tạo tự động.
+    - Trong lúc cài đặt trên màn hình, hãy để `APP_ENV` là `local` (giá trị có sẵn trong zip). Nếu là `production`, việc cài đặt không kết thúc: màn hình cuối hiện lại mà không báo lỗi. Cài xong mới đổi thành `production`. Trên máy chủ không dùng được lệnh cũng vậy: khi là `local`, màn hình sẽ tạo khóa.
+    - **Không chạy lệnh này trên trang đã có dữ liệu.** Màn hình không báo lỗi, nhưng các giá trị đã lưu ở dạng mã hóa, như mật khẩu mail, sẽ không đọc được nữa. Luôn sao chép `.env` trước khi đổi khóa ([Cách giữ bí mật](/vi/secrets)).
 
 
 ## Cài đặt dữ liệu ban đầu
@@ -69,7 +78,7 @@ Sau khi bấm "Thực hiện cài đặt", màn hình "Đang cài đặt" hiển
 
 ### Truy cập màn hình cài đặt
 Trước tiên, mở trang Exment bằng trình duyệt.  
-Ví dụ: http(s)://(URL trang của bạn)  
+Ví dụ: http(s)://(URL trang của bạn)/admin  
 
 
 ### Thiết lập ngôn ngữ và múi giờ
@@ -113,7 +122,7 @@ Hãy bấm "Thực hiện cài đặt".
 ### Màn hình đang cài đặt
 Khi bấm "Thực hiện cài đặt", màn hình "Đang cài đặt" sẽ hiện ra. Quá trình cài đặt được chia thành nhiều phần, và tiến độ được hiển thị theo thứ tự "Chuẩn bị tệp" → "Tạo bảng" → "Thêm dữ liệu ban đầu" → "Hoàn tất". Khi xong, màn hình tiếp theo sẽ tự chuyển sang.
 
-- Nếu đóng màn hình giữa chừng hoặc màn hình không còn phản hồi, hãy mở lại URL của trang web này bằng **cùng trình duyệt**: thông thường quá trình cài đặt sẽ tiếp tục từ chỗ đã dừng. Nếu mở bằng trình duyệt khác, sẽ hiển thị "Một quá trình cài đặt bắt đầu từ trình duyệt khác đang diễn ra."
+- Nếu đóng màn hình giữa chừng hoặc màn hình không còn phản hồi, hãy mở lại URL của trang web này (kèm `/admin`) bằng **cùng trình duyệt**: thông thường quá trình cài đặt sẽ tiếp tục từ chỗ đã dừng. Nếu mở bằng trình duyệt khác, sẽ hiển thị "Một quá trình cài đặt bắt đầu từ trình duyệt khác đang diễn ra."
 - Nếu hiển thị "Quá trình cài đặt đã dừng.", hãy khắc phục nguyên nhân rồi bấm "Chạy lại". Chi tiết được ghi vào `storage/logs/laravel.log` trên máy chủ. Nếu dừng khi đang tạo bảng, có thể cần xóa thủ công các bảng đã được tạo dở.
 
 ### Hoàn tất thiết lập

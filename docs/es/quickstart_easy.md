@@ -60,6 +60,15 @@ Ejemplo 2 (XAMPP Mac): /Applications/XAMPP/local/exment
 Ejemplo 3 (XServer): $HOME/domain.com.foobar/exment/  
   
 - <span class="red bold">No coloque el archivo zip tal cual directamente debajo de la carpeta pública del servidor (por ejemplo, en linux: /var/www/html). Los archivos de configuración, donde están los ajustes de la base de datos, la contraseña del correo, etc., quedarían visibles desde fuera, y eso causaría una fuga grave de información.</span>  
+- **Si instala de nuevo la 7.1, la 7.0 o la 6.2**, ejecute una vez este comando en la carpeta descomprimida antes de abrir la pantalla de instalación. Crea una clave (APP_KEY) solo para este sitio.
+
+    ~~~
+    php artisan key:generate --force
+    ~~~
+
+    - En estas versiones la clave no se crea automáticamente cuando `APP_ENV` en `.env` es `production`, ni cuando se instala con `php artisan exment:install` en lugar de la pantalla. Desde la 7.2 se crea automáticamente.
+    - Mientras instala en la pantalla, deje `APP_ENV` en `local` (el valor del zip). Si está en `production`, la instalación no termina: vuelve la última pantalla sin ningún error. Cámbielo a `production` después de la instalación. También en un servidor donde no pueda usar comandos, la pantalla crea la clave mientras esté en `local`.
+    - **No lo ejecute en un sitio que ya tiene datos.** No aparece ningún error, pero los valores guardados cifrados, como la contraseña del correo, ya no se pueden leer. Haga siempre una copia de `.env` antes de cambiar una clave ([Protección de secretos](/secrets), inglés).
 
 
 ## Instalación de los datos iniciales
@@ -68,7 +77,7 @@ Instale Exment siguiendo las indicaciones de la pantalla.
 
 ### Acceso a la pantalla de instalación
 Primero, abra la página de Exment en el navegador.  
-Ejemplo: http(s)://(URL de su sitio)  
+Ejemplo: http(s)://(URL de su sitio)/admin  
 
 
 ### Configuración del idioma y la zona horaria
