@@ -100,6 +100,7 @@ Beispiele für beide zeigen die Bilder oben.
 - Bei YES können Sie [Berechtigungen für das ganze System und für jede benutzerdefinierte Tabelle](/de/role_group) einstellen.  
 - Bei YES können Sie Berechtigungen an bestimmte Benutzer vergeben.
 - Der Anfangswert ist „YES“.  
+- Bei NO kann jeder, der sich anmeldet, die Systemeinstellungen ändern, Plugins installieren und die Daten aller Tabellen ansehen und bearbeiten. Wenn mehrere Personen die Website benutzen, wählen Sie YES ([Berechtigungen verwenden oder nicht](/de/permission?id=berechtigungen-verwenden-oder-nicht)).
 
 #### Organisationsverwaltung verwenden
 - Bei YES können Sie im Rahmen von [Rollenverwaltung verwenden](/de/system_setting?id=Rollenverwaltung-verwenden) Berechtigungen an bestimmte Organisationen vergeben.  

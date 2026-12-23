@@ -16,7 +16,8 @@ Quyền được quản lý theo 3 đơn vị sau. Chi tiết vui lòng xem "Đ�
 
 ## Có dùng quyền hay không
 Khi không dùng thiết lập quyền, hãy đổi "Sử dụng quản lý quyền" thành No ở [thiết lập hệ thống](/vi/system_setting).  
-Khi không dùng, tất cả người dùng làm được tất cả các thao tác.  
+Khi không dùng, mọi người đã đăng nhập làm được gần như mọi thao tác của quản trị viên hệ thống: đổi thiết lập hệ thống, cài plugin, xem và sửa dữ liệu của tất cả các bảng (một số màn hình như sao lưu vẫn chỉ dành cho người được đăng ký là "Quản trị viên hệ thống").  
+Với site có nhiều người dùng, hãy đặt "Sử dụng quản lý quyền" thành YES.  
 
 ![Vai trò và quyền](../img/role/role_system2.png)
 
