@@ -15,6 +15,8 @@ Lesen Sie passend zu Ihrem Server einen der beiden folgenden Abschnitte.
 
 - Empfohlen: Erstellen Sie vor dem Upgrade eine [Datenbanksicherung](https://dev.mysql.com/doc/refman/8.4/en/mysqldump-sql-format.html).
 
+- Wenn Sie die Daten von MySQL 5.7 weiterverwenden möchten, lesen Sie vor dem Anhalten von MySQL unten in „MySQL-Einstellungen (Linux)“ den Abschnitt „Wenn MySQL5.7 vorhanden ist“. Ein neu installiertes 8.4 enthält die Daten von 5.7 nicht.
+
 - (Wenn MySQL läuft) Öffnen Sie die Eingabeaufforderung als Administrator und halten Sie MySQL an.  
 Geben Sie in die „Suchleiste“ rechts neben der Start-Schaltfläche „Eingabeaufforderung“ ein.  
 Klicken Sie mit der rechten Maustaste auf „Eingabeaufforderung“, das oben unter „Höchste Übereinstimmung“ erscheint.  
@@ -143,73 +145,77 @@ Die Schritte unterscheiden sich danach, ob MySQL5.7 schon installiert ist.
 | MySQL5.7 ist nicht installiert | „Wenn MySQL5.7 nicht vorhanden ist (Neuinstallation von MySQL8.4)“ |
 
 ### Wenn MySQL5.7 vorhanden ist (Aktualisierung von MySQL5.7 auf MySQL8.4)
-- Entfernen Sie die Pakete von MySQL5.7.
-~~~
-sudo killall mysqld; sudo killall mysqld_safe;
-sudo rpm -e --nodeps mysql57-community-release
-sudo yum remove mysql mysql-server mysql-client mysql-common mysql-devel mysql-community-client-plugins -y
-~~~
+**Installieren Sie 8.4 nicht direkt, während die Daten von MySQL 5.7 bestehen bleiben. MySQL startet dann nicht.** Wenn Sie die Daten von 5.7 weiterverwenden, übertragen Sie sie auf einem der beiden Wege unten.
 
-- Installieren und starten Sie MySQL8.4.
-<div style="margin-left: 2em;">※Je nach Version des Betriebssystems ist das rpm ein anderes.</div>
-<div style="margin-left: 2em;">Zum Beispiel unter AlmaLinux9.5, wenn die Ausgabe so aussieht:</div><br>
+- <span class="red bold">Erstellen Sie vor dem Beginn einen Dump der Datenbank und eine Sicherung des ganzen Exment-Ordners.</span> Prüfen Sie selbst, dass die Dateien vorhanden und nicht leer sind.
+- **Zurückgehen:** Bei Weg A unten setzen Sie nur `DB_HOST` in der `.env` wieder auf den alten Server. Behalten Sie den alten Server eine Zeit lang. Was nach dem Umschalten eingegeben wurde, ist auf dem alten Server nicht vorhanden.
+- <span class="red bold">Gehen Sie davon aus, dass Daten, die mit der neuen Version benutzt wurden, nicht in die alte zurückkönnen.</span> Der Hersteller unterstützt den Schritt von MySQL 8.x zurück auf 5.7 nicht ([MySQL-Handbuch](https://dev.mysql.com/doc/refman/8.4/en/downgrading.html), Englisch). Wurde der Server selbst aktualisiert (Weg B), bleibt nur der Neuaufbau aus der Sicherung.
 
-~~~
-[root@localhost ~]# uname -a
-Linux localhost.localdomain 5.14.0-503.11.1.el9_5.x86_64 #1 SMP PREEMPT_DYNAMIC Tue Nov 12 09:26:13 EST 2024 x86_64 x86_64 x86_64 GNU/Linux
-~~~
-<div style="margin-left: 2em;">ist es dieses rpm:</div><br>
+#### Weg A (empfohlen): neuen Server vorbereiten und Daten übertragen
+Der alte Server bleibt unberührt, deshalb ist dies der sicherste Weg. Der neue kann ein anderer Port auf demselben Rechner oder ein anderer Server sein. In den Beispielen heißt die Datenbank `exment_database` und der Benutzer `exment_user`; ersetzen Sie sie durch die Angaben in Ihrer `.env`.
 
-~~~
-sudo rpm -ivh https://dev.mysql.com/get/mysql84-community-release-el9-2.noarch.rpm
-~~~
-<div style="margin-left: 2em;">So lautet der Befehl in diesem Fall.</div><br>
+1. **Bereiten Sie den neuen Server vor.** Wie Sie den neuen Server installieren, steht unten in „Wenn MySQL5.7 nicht vorhanden ist (Neuinstallation von MySQL8.4)“. Führen Sie dies auf beiden Servern aus und prüfen Sie, dass **die Zeitzone gleich ist**. Sonst werden Erstellungs- und Änderungszeiten nach dem Umzug verschoben angezeigt.
 
-~~~
-# Bei CENTOS STREAM
+   ~~~
+   SELECT @@system_time_zone, @@global.time_zone, NOW();
+   ~~~
 
-rpm -ivh https://dev.mysql.com/get/mysql84-community-release-el9-2.noarch.rpm
-rpm --import https://repo.mysql.com/RPM-GPG-KEY-mysql-2023
-dnf clean packages
-dnf update -y
+2. Schalten Sie Exment in den Wartungsmodus und halten Sie cron und die Queue-Worker an.
 
-# mysql-community-server installieren und starten
-dnf install mysql-community-server -y
-systemctl start mysqld
-systemctl enable mysqld
-~~~
+   ~~~
+   php artisan down --render="errors::503"
+   ~~~
 
-~~~
-# Bei CENTOS8
-sudo rpm -ivh https://dev.mysql.com/get/mysql84-community-release-el8-2.noarch.rpm
-sudo rpm --import https://repo.mysql.com/RPM-GPG-KEY-mysql-2023
+3. Erstellen Sie den Dump vom alten Server. **Lassen Sie `--default-character-set=utf8mb4` nicht weg.** Ohne diese Angabe macht MySQL 5.7 aus Emojis und Ähnlichem „?“.
 
-# Hiermit prüfen, ob es mysql-community-server gibt
-sudo yum search mysql-community-server
+   ~~~
+   mysqldump -h (alter Server) -u root -p --single-transaction --routines --triggers --hex-blob --default-character-set=utf8mb4 --result-file=exment.sql exment_database
+   ~~~
 
-# Wenn der Befehl oben eine Meldung wie „Error: Unable to find a match: mysql-community-server“ ausgibt (nicht vorhanden), zuerst den folgenden Befehl ausführen
-sudo yum -y module disable mysql
+4. Legen Sie auf dem neuen Server eine leere Datenbank und den Benutzer an.
 
-# mysql-community-server installieren und starten
-sudo yum -y install mysql-community-server
-sudo systemctl enable mysqld.service
-~~~
+   ~~~
+   CREATE DATABASE exment_database CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+   CREATE USER 'exment_user'@'%' IDENTIFIED BY '(Passwort)';
+   GRANT ALL ON exment_database.* TO 'exment_user'@'%';
+   ~~~
 
-- Ändern Sie my.cnf.
+5. Laden Sie den Dump. Verwenden Sie das `mysql` des neuen Servers.
 
-~~~
-vi /etc/my.cnf
+   ~~~
+   mysql -h (neuer Server) -u root -p --default-character-set=utf8mb4 exment_database < exment.sql
+   ~~~
 
-# Die folgenden Zeilen am Ende hinzufügen
+6. Ändern Sie `DB_HOST` in der `.env` (bei anderem Port auch `DB_PORT`) auf den neuen Server.
 
-local-infile=1
-~~~
+   ~~~
+   DB_HOST=(neuer Server)
+   ~~~
 
-- Starten Sie MySQL.
+7. „Connected“ bedeutet, dass die Verbindung steht. Beenden Sie den Wartungsmodus und prüfen Sie gleich danach: Die Anmeldung geht, die Listen zeigen dieselbe Anzahl und dieselben Zeiten wie vorher, und ein Datensatz lässt sich speichern. Ist alles in Ordnung, starten Sie cron und die Worker.
 
-~~~
-sudo systemctl start mysqld
-~~~
+   ~~~
+   php artisan config:clear
+   php artisan exment:check-connection
+   php artisan up
+   ~~~
+
+- Prüfen Sie, dass die letzte Zeile des Dumps „-- Dump completed on ...“ lautet.
+- Erscheint „you need (at least one of) the PROCESS privilege(s)“, ergänzen Sie `--no-tablespaces` bei `mysqldump`.
+- Setzen Sie auf dem neuen Server `local_infile=1`, damit die Wiederherstellung von Exment funktioniert.
+- Der Dump enthält auch Passwörter und andere Geheimnisse. Legen Sie ihn danach an einen sicheren Ort oder löschen Sie ihn.
+
+#### Weg B: den jetzigen Server selbst aktualisieren
+Für den Fall, dass Sie nur einen Server haben. <span class="red bold">Bricht es unterwegs ab, bleibt nur der Neuaufbau aus der Sicherung.</span> Die Schritte finden Sie im Handbuch des Herstellers.
+
+- **Von MySQL 5.7 gehen Sie zuerst auf 8.0 und dann auf 8.4.** 8.0 kann nicht übersprungen werden ([MySQL-Handbuch](https://dev.mysql.com/doc/refman/8.4/en/upgrade-paths.html), Englisch). Als wir 8.4 auf den Datenordner von 5.7 setzten, startete MySQL nicht. Die Schritte von 5.7 auf 8.0 stehen [hier](https://dev.mysql.com/doc/refman/8.0/en/upgrading.html) (Englisch).
+- **Ändern Sie vor dem Schritt auf 8.4 unter 8.0 die Passwortmethode der Benutzer.** Unter 5.7 angelegte Benutzer behalten die alte Methode (`mysql_native_password`), die 8.4 zunächst nicht lädt. Ohne die Änderung können sich weder Exment noch root anmelden. Ändern Sie jeden Benutzer, dessen `plugin` in `mysql.user` `mysql_native_password` ist, auch `root` (`mysql.session` und `mysql.sys` bleiben, wie sie sind).
+
+  ~~~
+  SELECT user, host, plugin FROM mysql.user;
+  ALTER USER 'exment_user'@'%' IDENTIFIED WITH caching_sha2_password BY '(Passwort)';
+  ALTER USER 'root'@'localhost' IDENTIFIED WITH caching_sha2_password BY '(Passwort)';
+  ~~~
 
 ### Wenn MySQL5.7 nicht vorhanden ist (Neuinstallation von MySQL8.4)
 - Installieren und starten Sie MySQL8.4.

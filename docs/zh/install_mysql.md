@@ -15,6 +15,8 @@
 
 - 推荐：升级之前，请先做[数据库备份](https://dev.mysql.com/doc/refman/8.4/en/mysqldump-sql-format.html)。
 
+- 要继续使用 MySQL 5.7 的数据时，请在停止 MySQL 之前阅读下面“MySQL 设置(Linux)”中的“已有 MySQL5.7 时”。新安装的 8.4 中没有 5.7 的数据。
+
 - (MySQL 正在运行时) 以管理员身份打开命令提示符，停止 MySQL。  
 在开始按钮右边的“搜索栏”中输入“命令提示符”。  
 右键单击“最佳匹配”上面一行显示的“命令提示符”。  
@@ -143,73 +145,77 @@ net start MySQL84
 | 没有装 MySQL5.7 | “没有 MySQL5.7 时（新安装 MySQL8.4）” |
 
 ### 已有 MySQL5.7 时（从 MySQL5.7 更新到 MySQL8.4）
-- 删除 MySQL5.7 的软件包。
-~~~
-sudo killall mysqld; sudo killall mysqld_safe;
-sudo rpm -e --nodeps mysql57-community-release
-sudo yum remove mysql mysql-server mysql-client mysql-common mysql-devel mysql-community-client-plugins -y
-~~~
+**请不要在保留 MySQL 5.7 数据的情况下直接安装 8.4，否则 MySQL 无法启动。** 要继续使用 5.7 的数据时，请用下面两种方法之一迁移。
 
-- 安装并启动 MySQL8.4。
-<div style="margin-left: 2em;">※rpm 因操作系统的版本而不同。</div>
-<div style="margin-left: 2em;">例如，AlmaLinux9.5 时，</div><br>
+- <span class="red bold">开始之前，请创建数据库的转储，并备份整个 Exment 文件夹。</span>请亲自确认文件存在且大小不为 0。
+- **恢复时：** 使用下面的方法 A 时，只需把 `.env` 的 `DB_HOST` 改回旧服务器。请保留旧服务器一段时间，不要删除。切换之后输入的数据不在旧服务器中。
+- <span class="red bold">请视为在新版本中使用过的数据无法恢复到旧版本。</span>开发公司不支持从 MySQL 8.x 恢复到 5.7（[MySQL 手册](https://dev.mysql.com/doc/refman/8.4/en/downgrading.html)，英语）。如果直接升级了服务器本身（方法 B），只能从备份重新构建。
 
-~~~
-[root@localhost ~]# uname -a
-Linux localhost.localdomain 5.14.0-503.11.1.el9_5.x86_64 #1 SMP PREEMPT_DYNAMIC Tue Nov 12 09:26:13 EST 2024 x86_64 x86_64 x86_64 GNU/Linux
-~~~
-<div style="margin-left: 2em;">如果是这样，</div><br>
+#### 方法 A（推荐）：准备新服务器并迁移数据
+不改动旧服务器，因此最安全。新服务器可以是同一台电脑的其他端口，也可以是其他服务器。示例中的数据库名为 `exment_database`，用户名为 `exment_user`，请按自己站点的 `.env` 更改。
 
-~~~
-sudo rpm -ivh https://dev.mysql.com/get/mysql84-community-release-el9-2.noarch.rpm
-~~~
-<div style="margin-left: 2em;">就用上面的命令。</div><br>
+1. **准备新服务器。** 新服务器的安装方法请参阅下面的“没有 MySQL5.7 时（新安装 MySQL8.4）”。请在两台服务器上执行以下语句，确认**时区设置相同**。如果不同，迁移之后创建时间和更新时间的显示会有偏差。
 
-~~~
-# CENTOS STREAM 时
+   ~~~
+   SELECT @@system_time_zone, @@global.time_zone, NOW();
+   ~~~
 
-rpm -ivh https://dev.mysql.com/get/mysql84-community-release-el9-2.noarch.rpm
-rpm --import https://repo.mysql.com/RPM-GPG-KEY-mysql-2023
-dnf clean packages
-dnf update -y
+2. 把 Exment 设为维护模式，并停止 cron 和队列 worker。
 
-# 安装并启动 mysql-community-server
-dnf install mysql-community-server -y
-systemctl start mysqld
-systemctl enable mysqld
-~~~
+   ~~~
+   php artisan down --render="errors::503"
+   ~~~
 
-~~~
-# CENTOS8 时
-sudo rpm -ivh https://dev.mysql.com/get/mysql84-community-release-el8-2.noarch.rpm
-sudo rpm --import https://repo.mysql.com/RPM-GPG-KEY-mysql-2023
+3. 从旧服务器创建转储。**请务必加上 `--default-character-set=utf8mb4`。** 在 MySQL 5.7 中如果不加，表情符号等会变成“?”。
 
-# 执行这个命令，确认 mysql-community-server 是否存在
-sudo yum search mysql-community-server
+   ~~~
+   mysqldump -h (旧服务器) -u root -p --single-transaction --routines --triggers --hex-blob --default-character-set=utf8mb4 --result-file=exment.sql exment_database
+   ~~~
 
-# 上面的命令显示“Error: Unable to find a match: mysql-community-server”这样表示不存在的消息时，请先执行下面的命令
-sudo yum -y module disable mysql
+4. 在新服务器上创建空的数据库和用户。
 
-# 安装并启动 mysql-community-server
-sudo yum -y install mysql-community-server
-sudo systemctl enable mysqld.service
-~~~
+   ~~~
+   CREATE DATABASE exment_database CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+   CREATE USER 'exment_user'@'%' IDENTIFIED BY '(密码)';
+   GRANT ALL ON exment_database.* TO 'exment_user'@'%';
+   ~~~
 
-- 修改 my.cnf。
+5. 导入转储。请使用新服务器自带的 `mysql`。
 
-~~~
-vi /etc/my.cnf
+   ~~~
+   mysql -h (新服务器) -u root -p --default-character-set=utf8mb4 exment_database < exment.sql
+   ~~~
 
-# 把下面的内容添加到末尾
+6. 把 `.env` 的 `DB_HOST`（端口不同时还有 `DB_PORT`）改为新服务器。
 
-local-infile=1
-~~~
+   ~~~
+   DB_HOST=(新服务器)
+   ~~~
 
-- 启动 MySQL。
+7. 显示“Connected”即表示已连接。结束维护模式，并立即确认可以登录、列表的件数和日期时间与以前相同、可以保存数据。没有问题时，启动 cron 和 worker。
 
-~~~
-sudo systemctl start mysqld
-~~~
+   ~~~
+   php artisan config:clear
+   php artisan exment:check-connection
+   php artisan up
+   ~~~
+
+- 请确认转储的最后一行是“-- Dump completed on ...”。
+- 显示“you need (at least one of) the PROCESS privilege(s)”时，请在 `mysqldump` 中加上 `--no-tablespaces`。
+- 为了能使用 Exment 的还原功能，请在新服务器的设置中写入 `local_infile=1`。
+- 转储中也包含密码等机密信息。完成后请移到安全的地方或删除。
+
+#### 方法 B：直接升级当前服务器
+只能使用一台服务器时的方法。<span class="red bold">如果中途停止，只能从备份重新构建。</span>详细步骤请参阅开发公司的手册。
+
+- **从 MySQL 5.7 请先升级到 8.0，然后再升级到 8.4。** 不能跳过 8.0（[MySQL 手册](https://dev.mysql.com/doc/refman/8.4/en/upgrade-paths.html)，英语）。我们试过，在 5.7 的数据文件夹上直接安装 8.4 时，MySQL 无法启动。从 5.7 到 8.0 的步骤在[这里](https://dev.mysql.com/doc/refman/8.0/en/upgrading.html)（英语）。
+- **升级到 8.4 之前，请在 8.0 中更改用户的密码方式。** 从 5.7 开始使用的用户仍为旧方式（`mysql_native_password`），在 8.4 中一开始就无法使用。如果不更改就升级，Exment 和 root 都无法登录。请更改 `mysql.user` 中 `plugin` 为 `mysql_native_password` 的所有用户（包括 `root`）（`mysql.session` 和 `mysql.sys` 保持不变）。
+
+  ~~~
+  SELECT user, host, plugin FROM mysql.user;
+  ALTER USER 'exment_user'@'%' IDENTIFIED WITH caching_sha2_password BY '(密码)';
+  ALTER USER 'root'@'localhost' IDENTIFIED WITH caching_sha2_password BY '(密码)';
+  ~~~
 
 ### 没有 MySQL5.7 时（新安装 MySQL8.4）
 - 安装并启动 MySQL8.4。
