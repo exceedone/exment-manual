@@ -151,6 +151,21 @@ Aquí se supone que se ha instalado dentro de la carpeta "C:\xampp\local\exment"
     - Nombre de usuario: root
     - Contraseña: (vacío)
 
+### Crear la caché de configuración (recomendado)
+En XAMPP para Windows, sin la caché de configuración puede aparecer de vez en cuando un error (500) cuando llegan muchas peticiones a la vez: con un PHP que funciona en hilos (Apache en Windows), la lectura de la configuración puede mezclarse en raras ocasiones. Con la caché no ocurre. Recomendamos crear la caché después de la instalación y después de cada actualización de Exment.
+
+1. Pulse el botón «Shell» del panel de control de XAMPP para abrir la pantalla de comandos.
+2. Ejecute los siguientes comandos.
+
+~~~
+cd C:\xampp\local\exment
+php artisan config:cache
+~~~
+
+- Si cambia `.env`, ejecute de nuevo `php artisan config:cache`. Hasta entonces el cambio no tiene efecto.
+- Para volver atrás (borrar la caché), ejecute `php artisan config:clear` en la misma carpeta.
+- <span class="red bold">El archivo de la caché (`bootstrap/cache/config.php`) contiene los valores de `.env` (contraseñas y claves). No lo ponga en un lugar público ni se lo dé a nadie.</span>
+
 ## Qué hacer al subir la versión de PHP
 Para cambiar la versión de PHP, siga estos pasos.
 
