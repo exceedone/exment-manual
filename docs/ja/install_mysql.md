@@ -15,6 +15,8 @@ Exment で MySQL を使用するために、MySQL をインストールして設
 
 - 推奨：アップグレードの前に、[データベースバックアップ](https://dev.mysql.com/doc/refman/8.4/ja/mysqldump-sql-format.html)を取ってください。
 
+- MySQL 5.7 のデータを使い続けるときは、MySQL を停止する前に、下の「MySQL設定(Linux)」の「MySQL5.7が存在する場合」をお読みください。新しく入れた 8.4 に、5.7 のデータは入っていません。
+
 - (MySQL が起動している場合) 管理者としてコマンドプロンプトを開き、MySQL を停止します。  
 スタートボタンの右にある「検索バー」に「コマンドプロンプト」と入力します。  
 「最も一致される検索結果」に表示される「コマンドプロンプト」を右クリックします。  
@@ -143,47 +145,77 @@ MySQL5.7 がインストール済みかどうかによって、手順が異な�
 | MySQL5.7 がインストールされていない | 「MySQL5.7が存在しない場合（MySQL8.4の新規インストール）」 |
 
 ### MySQL5.7が存在する場合（MySQL5.7→MySQL8.4へアップデート）
-- MySQL5.7 のパッケージを削除します。
-~~~
-sudo killall mysqld; sudo killall mysqld_safe;
-sudo rpm -e --nodeps mysql57-community-release
-sudo dnf remove mysql mysql-server mysql-client mysql-common mysql-devel mysql-community-client-plugins -y
-~~~
+**MySQL 5.7 のデータを残したまま、直接 8.4 を入れないでください。MySQL が起動しなくなります。** 5.7 のデータを使い続けるときは、下のどちらかの方法で移します。
 
-- MySQL8.4 をインストールして起動します。
-<div style="margin-left: 2em;">※OS のバージョンによって rpm が異なります。</div>
-<div style="margin-left: 2em;">たとえば、AlmaLinux9.5 で次のように表示される場合は、</div><br>
+- <span class="red bold">始める前に、データベースのダンプと、Exment のフォルダー全体のバックアップを取ってください。</span>ファイルがあることと、大きさが 0 でないことを、自分の目で確かめます。
+- **元に戻すとき：** 下の方法 A では、`.env` の `DB_HOST` を古いサーバーに戻すだけです。古いサーバーは、しばらく消さずに残してください。切りかえたあとに入れたデータは、古いサーバーには入っていません。
+- <span class="red bold">新しい版で動かしたデータは、古い版には戻せないと考えてください。</span>MySQL 8.x から 5.7 に戻すことは、作っている会社がサポートしていません（[MySQL のマニュアル](https://dev.mysql.com/doc/refman/8.4/en/downgrading.html)）。サーバーをそのまま上げたとき（方法 B）は、バックアップから作り直すしか、戻る方法がありません。
 
-~~~
-[root@localhost ~]# uname -a
-Linux localhost.localdomain 5.14.0-503.11.1.el9_5.x86_64 #1 SMP PREEMPT_DYNAMIC Tue Nov 12 09:26:13 EST 2024 x86_64 x86_64 x86_64 GNU/Linux
-~~~
-<div style="margin-left: 2em;">次のコマンドを実行します。</div><br>
+#### 方法 A（おすすめ）：新しいサーバーを用意して、データを移す
+古いサーバーに手を付けないので、いちばん安全です。同じパソコンの別のポートでも、別のサーバーでもかまいません。例のデータベース名は `exment_database`、ユーザー名は `exment_user` です。自分のサイトの `.env` に合わせて変えてください。
 
-~~~
-sudo rpm -ivh https://dev.mysql.com/get/mysql84-community-release-el9-2.noarch.rpm
-sudo rpm --import https://repo.mysql.com/RPM-GPG-KEY-mysql-2023
+1. **新しいサーバーを用意します。** 新しいサーバーの入れ方は、下の「MySQL5.7が存在しない場合（MySQL8.4の新規インストール）」をご覧ください。両方のサーバーで次を実行し、**時刻の設定（タイムゾーン）が同じ**ことを確かめます。ちがうと、移したあとに、作成日時や更新日時がずれて表示されます。
 
-# mysql-community-serverをインストールし、自動起動を有効にする
-sudo dnf -y install mysql-community-server
-sudo systemctl enable mysqld
-~~~
+   ~~~
+   SELECT @@system_time_zone, @@global.time_zone, NOW();
+   ~~~
 
-- my.cnfを修正します。
+2. Exment をメンテナンスの表示にし、cron とキューのワーカーを止めます。
 
-~~~
-vi /etc/my.cnf
+   ~~~
+   php artisan down --render="errors::503"
+   ~~~
 
-# 以下の記述を、末尾に追加
+3. 古いサーバーからダンプを取ります。**`--default-character-set=utf8mb4` を必ず付けてください。** MySQL 5.7 で付けないと、絵文字などが「?」に変わってしまいます。
 
-local-infile=1
-~~~
+   ~~~
+   mysqldump -h (古いサーバー) -u root -p --single-transaction --routines --triggers --hex-blob --default-character-set=utf8mb4 --result-file=exment.sql exment_database
+   ~~~
 
-- MySQLを起動します。
+4. 新しいサーバーに、空のデータベースとユーザーを作ります。
 
-~~~
-sudo systemctl start mysqld
-~~~
+   ~~~
+   CREATE DATABASE exment_database CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+   CREATE USER 'exment_user'@'%' IDENTIFIED BY '(パスワード)';
+   GRANT ALL ON exment_database.* TO 'exment_user'@'%';
+   ~~~
+
+5. ダンプを入れます。新しいサーバーに付いている `mysql` を使ってください。
+
+   ~~~
+   mysql -h (新しいサーバー) -u root -p --default-character-set=utf8mb4 exment_database < exment.sql
+   ~~~
+
+6. `.env` の `DB_HOST`（ポートがちがうときは `DB_PORT` も）を、新しいサーバーに変えます。
+
+   ~~~
+   DB_HOST=(新しいサーバー)
+   ~~~
+
+7. 「Connected」と出れば、つながっています。メンテナンスの表示を終えて、すぐに、ログインできること、一覧の件数と日時が前と同じこと、データを保存できることを確かめます。よければ、cron とワーカーを動かします。
+
+   ~~~
+   php artisan config:clear
+   php artisan exment:check-connection
+   php artisan up
+   ~~~
+
+- ダンプの最後の行が「-- Dump completed on …」になっていることを確かめてください。
+- 「you need (at least one of) the PROCESS privilege(s)」と出たときは、`mysqldump` に `--no-tablespaces` を足します。
+- Exment のリストアを使うために、新しいサーバーの設定に `local_infile=1` を入れておきます。
+- ダンプは、パスワードなどの秘密も入っているファイルです。終わったら、安全な場所に移すか、消してください。
+
+#### 方法 B：今のサーバーをそのまま上げる
+サーバーを 1 台しか使えないときの方法です。<span class="red bold">途中で止まると、バックアップから作り直すしかありません。</span>くわしい手順は、作っている会社のマニュアルをご覧ください。
+
+- **MySQL 5.7 からは、まず 8.0 に、そのあと 8.4 に上げます。** 8.0 をとばすことはできません（[MySQL のマニュアル](https://dev.mysql.com/doc/refman/8.4/en/upgrade-paths.html)）。試したところ、5.7 のデータのフォルダーのまま 8.4 を入れると、MySQL が起動しませんでした。5.7 から 8.0 の手順は[こちら](https://dev.mysql.com/doc/refman/8.0/en/upgrading.html)です。
+- **8.4 に上げる前に、8.0 で、ユーザーのパスワードの方式を変えます。** 5.7 から使っているユーザーは古い方式（`mysql_native_password`）のままで、8.4 でははじめから使えません。変えずに上げると、Exment からも root でもログインできなくなります。`mysql.user` の `plugin` が `mysql_native_password` のユーザー（`root` も）を、すべて変えてください（`mysql.session` と `mysql.sys` は、そのままにします）。
+
+  ~~~
+  SELECT user, host, plugin FROM mysql.user;
+  ALTER USER 'exment_user'@'%' IDENTIFIED WITH caching_sha2_password BY '(パスワード)';
+  ALTER USER 'root'@'localhost' IDENTIFIED WITH caching_sha2_password BY '(パスワード)';
+  ~~~
 
 ### MySQL5.7が存在しない場合（MySQL8.4の新規インストール）
 - MySQL8.4 をインストールして起動します。

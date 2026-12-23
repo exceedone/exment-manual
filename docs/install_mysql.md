@@ -15,6 +15,8 @@ See one of the following, according to your server.
 
 - Recommended: before upgrading, take a [database backup](https://dev.mysql.com/doc/refman/8.4/en/mysqldump-sql-format.html).
 
+- If you want to go on using the data of MySQL 5.7, read "If MySQL5.7 exists" in "MySQL settings (Linux)" below before you stop MySQL. A newly installed 8.4 does not have the data of 5.7.
+
 - (If MySQL is running) Open the Command Prompt as an administrator and stop MySQL.  
 Enter "Command Prompt" in the "search bar" to the right of the Start button.  
 Right-click the "Command Prompt" shown at the top, under "Best match".  
@@ -143,47 +145,77 @@ The steps differ depending on whether MySQL5.7 is already installed.
 | MySQL5.7 is not installed | "If MySQL5.7 does not exist (new installation of MySQL8.4)" |
 
 ### If MySQL5.7 exists (update from MySQL5.7 to MySQL8.4)
-- Delete the MySQL5.7 packages.
-~~~
-sudo killall mysqld; sudo killall mysqld_safe;
-sudo rpm -e --nodeps mysql57-community-release
-sudo dnf remove mysql mysql-server mysql-client mysql-common mysql-devel mysql-community-client-plugins -y
-~~~
+**Do not install 8.4 directly while keeping the data of MySQL 5.7. MySQL does not start.** To go on using the data of 5.7, move it in one of the two ways below.
 
-- Install and start MySQL8.4.
-<div style="margin-left: 2em;">Note: the rpm differs depending on the OS version.</div>
-<div style="margin-left: 2em;">For example, on AlmaLinux9.5, when you get</div><br>
+- <span class="red bold">Before you start, take a dump of the database and a backup of the whole Exment folder.</span> See with your own eyes that the files are there and are not empty.
+- **To go back:** with way A below, only set `DB_HOST` in `.env` to the old server again. Keep the old server for a while. What was entered after the switch is not on the old server.
+- <span class="red bold">Take it that data used with the new version cannot go back into the old one.</span> The maker does not support going from MySQL 8.x back to 5.7 ([MySQL manual](https://dev.mysql.com/doc/refman/8.4/en/downgrading.html)). When the server itself was updated (way B), the only way back is to build it again from the backup.
 
-~~~
-[root@localhost ~]# uname -a
-Linux localhost.localdomain 5.14.0-503.11.1.el9_5.x86_64 #1 SMP PREEMPT_DYNAMIC Tue Nov 12 09:26:13 EST 2024 x86_64 x86_64 x86_64 GNU/Linux
-~~~
-<div style="margin-left: 2em;">the command is</div><br>
+#### Way A (recommended): prepare a new server and move the data
+The old server is not touched, so this is the safest way. The new one may be another port of the same machine or another server. In the examples the database is `exment_database` and the user `exment_user`; change them to those in the `.env` of your site.
 
-~~~
-sudo rpm -ivh https://dev.mysql.com/get/mysql84-community-release-el9-2.noarch.rpm
-sudo rpm --import https://repo.mysql.com/RPM-GPG-KEY-mysql-2023
+1. **Prepare the new server.** For installing the new server, see "If MySQL5.7 does not exist (new installation of MySQL8.4)" below. Run this on both servers and check that **the time zone is the same**. If it differs, the created and updated times are shown shifted after the move.
 
-# Install mysql-community-server and enable automatic start
-sudo dnf -y install mysql-community-server
-sudo systemctl enable mysqld
-~~~
+   ~~~
+   SELECT @@system_time_zone, @@global.time_zone, NOW();
+   ~~~
 
-- Edit my.cnf.
+2. Put Exment in maintenance mode, and stop cron and the queue workers.
 
-~~~
-vi /etc/my.cnf
+   ~~~
+   php artisan down --render="errors::503"
+   ~~~
 
-# Add the following to the end
+3. Take the dump from the old server. **Do not leave out `--default-character-set=utf8mb4`.** Without it, MySQL 5.7 turns emoji and the like into "?".
 
-local-infile=1
-~~~
+   ~~~
+   mysqldump -h (old server) -u root -p --single-transaction --routines --triggers --hex-blob --default-character-set=utf8mb4 --result-file=exment.sql exment_database
+   ~~~
 
-- Start MySQL.
+4. Make an empty database and the user on the new server.
 
-~~~
-sudo systemctl start mysqld
-~~~
+   ~~~
+   CREATE DATABASE exment_database CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+   CREATE USER 'exment_user'@'%' IDENTIFIED BY '(password)';
+   GRANT ALL ON exment_database.* TO 'exment_user'@'%';
+   ~~~
+
+5. Load the dump. Use the `mysql` that comes with the new server.
+
+   ~~~
+   mysql -h (new server) -u root -p --default-character-set=utf8mb4 exment_database < exment.sql
+   ~~~
+
+6. Change `DB_HOST` in `.env` (and `DB_PORT` if the port differs) to the new server.
+
+   ~~~
+   DB_HOST=(new server)
+   ~~~
+
+7. "Connected" means that the connection works. End the maintenance mode, and right after that check that you can log in, that the lists show the same number of records and the same dates and times as before, and that you can save a record. When all is well, start cron and the workers.
+
+   ~~~
+   php artisan config:clear
+   php artisan exment:check-connection
+   php artisan up
+   ~~~
+
+- Check that the last line of the dump is "-- Dump completed on ...".
+- If "you need (at least one of) the PROCESS privilege(s)" is shown, add `--no-tablespaces` to `mysqldump`.
+- Set `local_infile=1` on the new server, so that the restore of Exment works.
+- The dump also has passwords and other secrets in it. Move it to a safe place or delete it when you are done.
+
+#### Way B: update the present server itself
+For when you have only one server. <span class="red bold">If it stops on the way, you can only build it again from the backup.</span> For the steps see the manual of the maker.
+
+- **From MySQL 5.7 go to 8.0 first, then to 8.4.** 8.0 cannot be skipped ([MySQL manual](https://dev.mysql.com/doc/refman/8.4/en/upgrade-paths.html)). When we put 8.4 on the data folder of 5.7, MySQL did not start. The steps from 5.7 to 8.0 are [here](https://dev.mysql.com/doc/refman/8.0/en/upgrading.html).
+- **Before going to 8.4, change the password method of the users on 8.0.** Users made on 5.7 keep the old method (`mysql_native_password`), which 8.4 does not load at first. Without the change neither Exment nor root can log in. Change every user whose `plugin` in `mysql.user` is `mysql_native_password`, `root` too (leave `mysql.session` and `mysql.sys` as they are).
+
+  ~~~
+  SELECT user, host, plugin FROM mysql.user;
+  ALTER USER 'exment_user'@'%' IDENTIFIED WITH caching_sha2_password BY '(password)';
+  ALTER USER 'root'@'localhost' IDENTIFIED WITH caching_sha2_password BY '(password)';
+  ~~~
 
 ### If MySQL5.7 does not exist (new installation of MySQL8.4)
 - Install and start MySQL8.4.

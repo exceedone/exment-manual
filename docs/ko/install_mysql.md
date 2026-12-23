@@ -15,6 +15,8 @@ Exment에서 MySQL을 쓰기 위해 MySQL을 설치하고 설정하는 절차입
 
 - 권장: 업그레이드하기 전에 [데이터베이스 백업](https://dev.mysql.com/doc/refman/8.4/en/mysqldump-sql-format.html)을 받으십시오.
 
+- MySQL 5.7의 데이터를 계속 사용할 때는 MySQL을 멈추기 전에 아래 "MySQL 설정(Linux)"의 "MySQL5.7이 있는 경우"를 읽으십시오. 새로 설치한 8.4에는 5.7의 데이터가 없습니다.
+
 - (MySQL이 시작되어 있는 경우) 관리자로 명령 프롬프트를 열고 MySQL을 멈춥니다.  
 시작 버튼 오른쪽에 있는 "검색 창"에 "명령 프롬프트"라고 입력합니다.  
 "가장 정확한 검색 결과"의 윗줄에 나오는 "명령 프롬프트"를 오른쪽 클릭합니다.  
@@ -143,73 +145,77 @@ MySQL5.7이 이미 들어 있는지 없는지에 따라 절차가 다릅니다.
 | MySQL5.7이 들어 있지 않다 | "MySQL5.7이 없는 경우(MySQL8.4의 새 설치)" |
 
 ### MySQL5.7이 있는 경우(MySQL5.7→MySQL8.4로 업데이트)
-- MySQL5.7의 패키지를 삭제합니다.
-~~~
-sudo killall mysqld; sudo killall mysqld_safe;
-sudo rpm -e --nodeps mysql57-community-release
-sudo yum remove mysql mysql-server mysql-client mysql-common mysql-devel mysql-community-client-plugins -y
-~~~
+**MySQL 5.7의 데이터를 남겨 둔 채 바로 8.4를 설치하지 마십시오. MySQL이 시작되지 않습니다.** 5.7의 데이터를 계속 사용할 때는 아래 두 방법 중 하나로 옮깁니다.
 
-- MySQL8.4를 설치하고 시작합니다.
-<div style="margin-left: 2em;">※OS의 버전에 따라 rpm이 다릅니다.</div>
-<div style="margin-left: 2em;">예를 들어 AlmaLinux9.5의 경우,</div><br>
+- <span class="red bold">시작하기 전에 데이터베이스의 덤프와 Exment 폴더 전체의 백업을 만드십시오.</span> 파일이 있고 크기가 0이 아닌지 직접 확인합니다.
+- **되돌릴 때:** 아래 방법 A에서는 `.env`의 `DB_HOST`를 이전 서버로 되돌리기만 하면 됩니다. 이전 서버는 한동안 지우지 말고 남겨 두십시오. 전환한 뒤에 넣은 데이터는 이전 서버에 없습니다.
+- <span class="red bold">새 버전으로 사용한 데이터는 이전 버전으로 되돌릴 수 없다고 생각하십시오.</span> MySQL 8.x에서 5.7로 되돌리는 것은 만든 회사가 지원하지 않습니다([MySQL 매뉴얼](https://dev.mysql.com/doc/refman/8.4/en/downgrading.html), 영어). 서버 자체를 올렸을 때(방법 B)는 백업에서 다시 만드는 것 외에 되돌아갈 방법이 없습니다.
 
-~~~
-[root@localhost ~]# uname -a
-Linux localhost.localdomain 5.14.0-503.11.1.el9_5.x86_64 #1 SMP PREEMPT_DYNAMIC Tue Nov 12 09:26:13 EST 2024 x86_64 x86_64 x86_64 GNU/Linux
-~~~
-<div style="margin-left: 2em;">이면,</div><br>
+#### 방법 A(권장): 새 서버를 준비하여 데이터를 옮기기
+이전 서버를 건드리지 않으므로 가장 안전합니다. 같은 컴퓨터의 다른 포트여도, 다른 서버여도 됩니다. 예의 데이터베이스 이름은 `exment_database`, 사용자 이름은 `exment_user`입니다. 자신의 사이트의 `.env`에 맞추어 바꾸십시오.
 
-~~~
-sudo rpm -ivh https://dev.mysql.com/get/mysql84-community-release-el9-2.noarch.rpm
-~~~
-<div style="margin-left: 2em;">이 됩니다.</div><br>
+1. **새 서버를 준비합니다.** 새 서버를 설치하는 방법은 아래 "MySQL5.7이 없는 경우(MySQL8.4의 새 설치)"를 보십시오. 두 서버에서 다음을 실행하여 **시간대 설정이 같은지** 확인합니다. 다르면 옮긴 뒤에 생성 일시와 수정 일시가 어긋나 표시됩니다.
 
-~~~
-# CENTOS STREAM의 경우
+   ~~~
+   SELECT @@system_time_zone, @@global.time_zone, NOW();
+   ~~~
 
-rpm -ivh https://dev.mysql.com/get/mysql84-community-release-el9-2.noarch.rpm
-rpm --import https://repo.mysql.com/RPM-GPG-KEY-mysql-2023
-dnf clean packages
-dnf update -y
+2. Exment를 유지보수 표시로 하고 cron과 큐 워커를 멈춥니다.
 
-# mysql-community-server를 설치하고 시작한다
-dnf install mysql-community-server -y
-systemctl start mysqld
-systemctl enable mysqld
-~~~
+   ~~~
+   php artisan down --render="errors::503"
+   ~~~
 
-~~~
-# CENTOS8의 경우
-sudo rpm -ivh https://dev.mysql.com/get/mysql84-community-release-el8-2.noarch.rpm
-sudo rpm --import https://repo.mysql.com/RPM-GPG-KEY-mysql-2023
+3. 이전 서버에서 덤프를 만듭니다. **`--default-character-set=utf8mb4`를 반드시 붙이십시오.** MySQL 5.7에서 붙이지 않으면 이모지 등이 "?"로 바뀝니다.
 
-# 이것을 실행해서 mysql-community-server가 있는지 확인합니다
-sudo yum search mysql-community-server
+   ~~~
+   mysqldump -h (이전 서버) -u root -p --single-transaction --routines --triggers --hex-blob --default-character-set=utf8mb4 --result-file=exment.sql exment_database
+   ~~~
 
-# 위 명령에서 "Error: Unable to find a match: mysql-community-server"처럼 없다는 메시지가 나온 경우에는 먼저 아래 명령을 실행하십시오
-sudo yum -y module disable mysql
+4. 새 서버에 빈 데이터베이스와 사용자를 만듭니다.
 
-# mysql-community-server를 설치하고 시작한다
-sudo yum -y install mysql-community-server
-sudo systemctl enable mysqld.service
-~~~
+   ~~~
+   CREATE DATABASE exment_database CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+   CREATE USER 'exment_user'@'%' IDENTIFIED BY '(비밀번호)';
+   GRANT ALL ON exment_database.* TO 'exment_user'@'%';
+   ~~~
 
-- my.cnf를 수정합니다.
+5. 덤프를 넣습니다. 새 서버에 딸린 `mysql`을 사용하십시오.
 
-~~~
-vi /etc/my.cnf
+   ~~~
+   mysql -h (새 서버) -u root -p --default-character-set=utf8mb4 exment_database < exment.sql
+   ~~~
 
-# 아래 내용을 끝에 추가
+6. `.env`의 `DB_HOST`(포트가 다르면 `DB_PORT`도)를 새 서버로 바꿉니다.
 
-local-infile=1
-~~~
+   ~~~
+   DB_HOST=(새 서버)
+   ~~~
 
-- MySQL을 시작합니다.
+7. "Connected"가 나오면 연결된 것입니다. 유지보수 표시를 끝내고 바로 로그인할 수 있는지, 목록의 건수와 일시가 전과 같은지, 데이터를 저장할 수 있는지 확인합니다. 괜찮으면 cron과 워커를 실행합니다.
 
-~~~
-sudo systemctl start mysqld
-~~~
+   ~~~
+   php artisan config:clear
+   php artisan exment:check-connection
+   php artisan up
+   ~~~
+
+- 덤프의 마지막 줄이 "-- Dump completed on ..."인지 확인하십시오.
+- "you need (at least one of) the PROCESS privilege(s)"가 나오면 `mysqldump`에 `--no-tablespaces`를 추가합니다.
+- Exment의 복원을 쓸 수 있도록 새 서버의 설정에 `local_infile=1`을 넣어 둡니다.
+- 덤프에는 비밀번호 등의 비밀도 들어 있습니다. 끝나면 안전한 곳으로 옮기거나 지우십시오.
+
+#### 방법 B: 지금의 서버를 그대로 올리기
+서버를 1대만 쓸 수 있을 때의 방법입니다. <span class="red bold">도중에 멈추면 백업에서 다시 만들 수밖에 없습니다.</span> 자세한 절차는 만든 회사의 매뉴얼을 보십시오.
+
+- **MySQL 5.7에서는 먼저 8.0으로, 그다음 8.4로 올립니다.** 8.0을 건너뛸 수 없습니다([MySQL 매뉴얼](https://dev.mysql.com/doc/refman/8.4/en/upgrade-paths.html), 영어). 시험해 보니, 5.7의 데이터 폴더 그대로 8.4를 넣으면 MySQL이 시작되지 않았습니다. 5.7에서 8.0으로 올리는 절차는 [여기](https://dev.mysql.com/doc/refman/8.0/en/upgrading.html)(영어)에 있습니다.
+- **8.4로 올리기 전에, 8.0에서 사용자의 비밀번호 방식을 바꿉니다.** 5.7부터 쓰던 사용자는 이전 방식(`mysql_native_password`) 그대로이며, 8.4에서는 처음부터 사용할 수 없습니다. 바꾸지 않고 올리면 Exment도 root도 로그인할 수 없습니다. `mysql.user`의 `plugin`이 `mysql_native_password`인 사용자(`root`도)를 모두 바꾸십시오(`mysql.session`과 `mysql.sys`는 그대로 둡니다).
+
+  ~~~
+  SELECT user, host, plugin FROM mysql.user;
+  ALTER USER 'exment_user'@'%' IDENTIFIED WITH caching_sha2_password BY '(비밀번호)';
+  ALTER USER 'root'@'localhost' IDENTIFIED WITH caching_sha2_password BY '(비밀번호)';
+  ~~~
 
 ### MySQL5.7이 없는 경우(MySQL8.4의 새 설치)
 - MySQL8.4를 설치하고 시작합니다.
