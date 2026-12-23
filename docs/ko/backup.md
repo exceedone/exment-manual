@@ -171,9 +171,12 @@ php artisan exment:update
 - **기다리는 알림(큐 워커를 쓰는 사이트):** 되돌리기 전에 워커를 멈추고 `jobs` 테이블을 비웁니다. 보내야 할 알림이 남아 있지 않은지 먼저 보십시오. 남긴 채 되돌리면, 되돌린 뒤에 워커가 실행하여 기다리던 메일이 발송됩니다.
 
     ~~~sql
-    SELECT id, queue, LEFT(payload, 300) FROM jobs;
+    -- MySQL / MariaDB
+    SELECT id, queue, FROM_UNIXTIME(created_at), LEFT(payload, 3000) FROM jobs;
     DELETE FROM jobs;
     ~~~
+
+    `DELETE FROM jobs;`는 알림뿐만 아니라 기다리는 다른 작업(백업, 검색 인덱스 갱신 등)도 지웁니다.
 
     백업 안에도 그때 기다리던 알림이 들어 있을 수 있습니다. 되돌린 뒤, 워커를 실행하기 전에 다시 한번 보십시오.
 

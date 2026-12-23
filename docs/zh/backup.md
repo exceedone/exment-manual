@@ -171,9 +171,12 @@ php artisan exment:update
 - **等待中的通知（使用队列 worker 的站点）：** 恢复之前，请停止 worker，并清空 `jobs` 表。请先查看其中是否还有应当发送的通知。如果留着就恢复，恢复之后 worker 会执行它们，之前等待的邮件会被发送出去。
 
     ~~~sql
-    SELECT id, queue, LEFT(payload, 300) FROM jobs;
+    -- MySQL / MariaDB
+    SELECT id, queue, FROM_UNIXTIME(created_at), LEFT(payload, 3000) FROM jobs;
     DELETE FROM jobs;
     ~~~
+
+    `DELETE FROM jobs;` 不仅会删除通知，还会删除等待中的其他任务（备份、搜索索引的更新等）。
 
     备份中也可能包含当时等待的通知。恢复之后、启动 worker 之前，请再看一次。
 

@@ -171,9 +171,12 @@ php artisan exment:update
 - **Wartende Benachrichtigungen (Website mit Queue-Worker):** Halten Sie vor dem Zurückgehen den Worker an und leeren Sie die Tabelle `jobs`. Sehen Sie vorher nach, ob darin noch Benachrichtigungen stehen, die gesendet werden sollen. Bleiben sie stehen, führt der Worker sie nach dem Zurückgehen aus, und wartende E-Mails werden gesendet.
 
     ~~~sql
-    SELECT id, queue, LEFT(payload, 300) FROM jobs;
+    -- MySQL / MariaDB
+    SELECT id, queue, FROM_UNIXTIME(created_at), LEFT(payload, 3000) FROM jobs;
     DELETE FROM jobs;
     ~~~
+
+    `DELETE FROM jobs;` löscht nicht nur Benachrichtigungen, sondern auch andere wartende Aufgaben (eine Sicherung, Aktualisierungen des Suchindex usw.).
 
     Auch die Sicherung kann Benachrichtigungen enthalten, die damals warteten: Sehen Sie nach dem Zurückgehen noch einmal nach, bevor Sie den Worker starten.
 

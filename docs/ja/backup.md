@@ -200,9 +200,12 @@ php artisan exment:update
 - **待っている通知（キューのワーカーを使うサイト）：** 戻す前に、ワーカーを止めて、`jobs` の表を空にします。送ってよい通知が残っていないかを、先に見てください。残したまま戻すと、戻したあとにワーカーが動かし、前に待っていたメールが送られます。
 
     ~~~sql
-    SELECT id, queue, LEFT(payload, 300) FROM jobs;
+    -- MySQL / MariaDB
+    SELECT id, queue, FROM_UNIXTIME(created_at), LEFT(payload, 3000) FROM jobs;
     DELETE FROM jobs;
     ~~~
+
+    `DELETE FROM jobs;` は、通知だけでなく、待っているほかの処理（バックアップ、検索の索引の更新など）も消します。
 
     バックアップの中に、そのとき待っていた通知が入っていることもあります。戻したあと、ワーカーを動かす前にも、もう一度見てください。
 

@@ -171,9 +171,12 @@ php artisan exment:update
 - **Thông báo đang chờ (trang có dùng queue worker):** trước khi quay lại, hãy dừng worker và làm trống bảng `jobs`. Trước đó hãy xem trong bảng còn thông báo nào cần gửi không. Nếu để lại, sau khi quay lại worker sẽ chạy chúng và các email đang chờ sẽ được gửi đi.
 
     ~~~sql
-    SELECT id, queue, LEFT(payload, 300) FROM jobs;
+    -- MySQL / MariaDB
+    SELECT id, queue, FROM_UNIXTIME(created_at), LEFT(payload, 3000) FROM jobs;
     DELETE FROM jobs;
     ~~~
+
+    `DELETE FROM jobs;` xóa không chỉ thông báo mà cả những việc khác đang chờ (sao lưu, cập nhật chỉ mục tìm kiếm...).
 
     Bản sao lưu cũng có thể chứa các thông báo đang chờ vào lúc sao lưu: hãy xem lại một lần nữa sau khi quay lại, trước khi chạy worker.
 
