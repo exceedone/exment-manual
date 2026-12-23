@@ -90,7 +90,7 @@ Install Exment by following the guidance on the screen. There are four screens t
 
 ### Open the installation screen
 Open the Exment page in the browser.  
-Example: http(s)://(your site URL)
+Example: http(s)://(your site URL)/admin
 
 ### Language and time zone settings
 Decide the language and the time zone. Change them from the initial values if needed, and press [Next].
@@ -138,7 +138,7 @@ This is the "Initial Data Installation" screen.
 ### Installing screen
 When you press [Execute Install], the "Installing" screen appears. The installation goes on in several parts, and the screen shows the progress in this order: "Preparing the files" → "Creating the tables" → "Adding the initial data" → "Finishing". When it is done, the next screen appears by itself.
 
-- If you close the screen or it stops answering, open the URL of this site again in **the same browser**: the installation usually goes on from where it stopped. If you open it in another browser, "An install started in another browser is going on." is shown.
+- If you close the screen or it stops answering, open the URL of this site (with `/admin`) again in **the same browser**: the installation usually goes on from where it stopped. If you open it in another browser, "An install started in another browser is going on." is shown.
 - If "The install stopped." is shown, fix the reason, then press [Run again]. The details are written to `storage/logs/laravel.log` on the server. If it stopped while creating the tables, you may have to delete the tables created half way by hand.
 
 ### Setting completed
@@ -156,7 +156,7 @@ Check the following page.
 | "The database you are using is MariaDB, but you have selected MySQL" | Choose "MariaDB" as the Database Type |
 | "Could not connect to the database" | The host name, port, user name and password, and whether the user has rights to the database |
 | "Failed to write the setting file" | The write permission of `.env` and the folders ([File permission settings](/server#file-permission-settings)) |
-| After [Execute Install], the page showed 504 or a similar error | The installation may still be running on the server. Wait a few minutes and open the URL of the site again. The reason is also in `storage/logs/laravel.log` |
+| After [Execute Install], the page showed 504 or a similar error | The installation may still be running on the server. Wait a few minutes and open the URL of the site (with `/admin`) again. The reason is also in `storage/logs/laravel.log` |
 | Other errors | [Errors during the installation](/install_error) / [Troubleshooting](/troubleshooting) |
 
 ## Next

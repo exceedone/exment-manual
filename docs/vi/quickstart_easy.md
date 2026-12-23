@@ -78,7 +78,7 @@ Sau khi bấm "Thực hiện cài đặt", màn hình "Đang cài đặt" hiển
 
 ### Truy cập màn hình cài đặt
 Trước tiên, mở trang Exment bằng trình duyệt.  
-Ví dụ: http(s)://(URL trang của bạn)  
+Ví dụ: http(s)://(URL trang của bạn)/admin  
 
 
 ### Thiết lập ngôn ngữ và múi giờ
@@ -122,7 +122,7 @@ Hãy bấm "Thực hiện cài đặt".
 ### Màn hình đang cài đặt
 Khi bấm "Thực hiện cài đặt", màn hình "Đang cài đặt" sẽ hiện ra. Quá trình cài đặt được chia thành nhiều phần, và tiến độ được hiển thị theo thứ tự "Chuẩn bị tệp" → "Tạo bảng" → "Thêm dữ liệu ban đầu" → "Hoàn tất". Khi xong, màn hình tiếp theo sẽ tự chuyển sang.
 
-- Nếu đóng màn hình giữa chừng hoặc màn hình không còn phản hồi, hãy mở lại URL của trang web này bằng **cùng trình duyệt**: thông thường quá trình cài đặt sẽ tiếp tục từ chỗ đã dừng. Nếu mở bằng trình duyệt khác, sẽ hiển thị "Một quá trình cài đặt bắt đầu từ trình duyệt khác đang diễn ra."
+- Nếu đóng màn hình giữa chừng hoặc màn hình không còn phản hồi, hãy mở lại URL của trang web này (kèm `/admin`) bằng **cùng trình duyệt**: thông thường quá trình cài đặt sẽ tiếp tục từ chỗ đã dừng. Nếu mở bằng trình duyệt khác, sẽ hiển thị "Một quá trình cài đặt bắt đầu từ trình duyệt khác đang diễn ra."
 - Nếu hiển thị "Quá trình cài đặt đã dừng.", hãy khắc phục nguyên nhân rồi bấm "Chạy lại". Chi tiết được ghi vào `storage/logs/laravel.log` trên máy chủ. Nếu dừng khi đang tạo bảng, có thể cần xóa thủ công các bảng đã được tạo dở.
 
 ### Hoàn tất thiết lập
