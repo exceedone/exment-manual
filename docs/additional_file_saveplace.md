@@ -124,12 +124,14 @@ If it does not exist, add the following settings.
             'password' => env('FTP_PASSWORD'),
     
             // FTP setting options
-            'port'     => env('FTP_PORT', 21),
-            'ssl'      => env('FTP_SSL', false),
-            'timeout'  => env('FTP_TIMEOUT', 30),
+            'port'     => (int) env('FTP_PORT', 21),
+            'ssl'      => (bool) env('FTP_SSL', false),
+            'timeout'  => (int) env('FTP_TIMEOUT', 30),
         ],
     ],
 ~~~
+
+※If you followed the earlier example on this page and the input screen does not open ("must be of type int, string given"), change 'port' and 'timeout' in "config/filesystems.php" to (int) env(...), as in the example above.
 
 - Open ".env" and add the following.  
 
@@ -185,11 +187,13 @@ If it does not exist, add the following settings.
             // 'password' => env('SFTP_PASSWORD'),
 
             // FTP setting options
-            'port' => env('SFTP_PORT', 22),
-            'timeout' => env('SFTP_TIMEOUT', 30),
+            'port' => (int) env('SFTP_PORT', 22),
+            'timeout' => (int) env('SFTP_TIMEOUT', 30),
         ],
     ],
 ~~~
+
+※If you followed the earlier example on this page and the input screen does not open ("must be of type int, string given"), change 'port' and 'timeout' in "config/filesystems.php" to (int) env(...), as in the example above.
 
 - Open ".env" and add the following.  
 
@@ -352,9 +356,9 @@ In this way, you set the information of each driver in detail in config, for eac
             'root' => env('FTP_ROOT'),
     
             // FTP setting options
-            'port'     => env('FTP_PORT', 21),
-            'ssl'      => env('FTP_SSL', false),
-            'timeout'  => env('FTP_TIMEOUT', 30),
+            'port'     => (int) env('FTP_PORT', 21),
+            'ssl'      => (bool) env('FTP_SSL', false),
+            'timeout'  => (int) env('FTP_TIMEOUT', 30),
         ],
 
         // To change the driver of another file type, write the same kind of setting here

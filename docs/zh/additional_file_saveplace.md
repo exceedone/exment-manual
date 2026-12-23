@@ -124,12 +124,14 @@ composer require league/flysystem-ftp ~3.0
             'password' => env('FTP_PASSWORD'),
     
             // FTP 设置的选项
-            'port'     => env('FTP_PORT', 21),
-            'ssl'      => env('FTP_SSL', false),
-            'timeout'  => env('FTP_TIMEOUT', 30),
+            'port'     => (int) env('FTP_PORT', 21),
+            'ssl'      => (bool) env('FTP_SSL', false),
+            'timeout'  => (int) env('FTP_TIMEOUT', 30),
         ],
     ],
 ~~~
+
+※如果您是按本页以前的示例设置的，并且输入画面打不开（显示“must be of type int, string given”），请把“config/filesystems.php”中的 'port' 和 'timeout' 按上面的示例改为 (int) env(...)。
 
 - 打开“.env”，添加下面的内容。  
 
@@ -185,11 +187,13 @@ composer require league/flysystem-sftp-v3 ~3.0
             // 'password' => env('SFTP_PASSWORD'),
 
             // FTP 设置的选项
-            'port' => env('SFTP_PORT', 22),
-            'timeout' => env('SFTP_TIMEOUT', 30),
+            'port' => (int) env('SFTP_PORT', 22),
+            'timeout' => (int) env('SFTP_TIMEOUT', 30),
         ],
     ],
 ~~~
+
+※如果您是按本页以前的示例设置的，并且输入画面打不开（显示“must be of type int, string given”），请把“config/filesystems.php”中的 'port' 和 'timeout' 按上面的示例改为 (int) env(...)。
 
 - 打开“.env”，添加下面的内容。  
 
@@ -352,9 +356,9 @@ AZURE_STORAGE_CONTAINER_PLUGIN=exment_plugin
             'root' => env('FTP_ROOT'),
     
             // FTP 设置的选项
-            'port'     => env('FTP_PORT', 21),
-            'ssl'      => env('FTP_SSL', false),
-            'timeout'  => env('FTP_TIMEOUT', 30),
+            'port'     => (int) env('FTP_PORT', 21),
+            'ssl'      => (bool) env('FTP_SSL', false),
+            'timeout'  => (int) env('FTP_TIMEOUT', 30),
         ],
 
         // 要更改其他文件种类的驱动时，在这里写同样的设置
