@@ -124,12 +124,14 @@ composer require league/flysystem-ftp ~3.0
             'password' => env('FTP_PASSWORD'),
     
             // FTP設定のオプション
-            'port'     => env('FTP_PORT', 21),
-            'ssl'      => env('FTP_SSL', false),
-            'timeout'  => env('FTP_TIMEOUT', 30),
+            'port'     => (int) env('FTP_PORT', 21),
+            'ssl'      => (bool) env('FTP_SSL', false),
+            'timeout'  => (int) env('FTP_TIMEOUT', 30),
         ],
     ],
 ~~~
+
+※以前のこのページの例のとおりに設定していて、入力画面が開かない場合（「must be of type int, string given」と表示されます）は、"config/filesystems.php"の'port'と'timeout'を、上の例のように(int) env(...)に直してください。
 
 - ".env"を開き、以下の内容を追加します。  
 
@@ -185,11 +187,13 @@ composer require league/flysystem-sftp-v3 ~3.0
             // 'password' => env('SFTP_PASSWORD'),
 
             // FTP設定のオプション
-            'port' => env('SFTP_PORT', 22),
-            'timeout' => env('SFTP_TIMEOUT', 30),
+            'port' => (int) env('SFTP_PORT', 22),
+            'timeout' => (int) env('SFTP_TIMEOUT', 30),
         ],
     ],
 ~~~
+
+※以前のこのページの例のとおりに設定していて、入力画面が開かない場合（「must be of type int, string given」と表示されます）は、"config/filesystems.php"の'port'と'timeout'を、上の例のように(int) env(...)に直してください。
 
 - ".env"を開き、以下の内容を追加します。  
 
@@ -352,9 +356,9 @@ AZURE_STORAGE_CONTAINER_PLUGIN=exment_plugin
             'root' => env('FTP_ROOT'),
     
             // FTP設定のオプション
-            'port'     => env('FTP_PORT', 21),
-            'ssl'      => env('FTP_SSL', false),
-            'timeout'  => env('FTP_TIMEOUT', 30),
+            'port'     => (int) env('FTP_PORT', 21),
+            'ssl'      => (bool) env('FTP_SSL', false),
+            'timeout'  => (int) env('FTP_TIMEOUT', 30),
         ],
 
         // 他のファイル種類のドライバを変更する場合は、こちらに同様の設定を記載
