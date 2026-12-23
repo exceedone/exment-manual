@@ -128,7 +128,7 @@ php artisan exment:backup --target=database,attachment
 #### 自己使用 mysqldump 时（MySQL 服务器）
 对 MySQL 服务器使用 MariaDB 的 `mysqldump` 时，转储不会报错，但**无法导入 MySQL**：存在使用搜索索引的列时，导入会以 `ERROR 3105` 停止。
 
-- MySQL 服务器请使用 **MySQL 的 `mysqldump`**，或使用 **Exment 的备份**（`php artisan exment:backup`）。Exment 的备份用两种客户端都可以还原。
+- MySQL 服务器请使用 **MySQL 的 `mysqldump`**，或使用 **Exment 的备份**（`php artisan exment:backup`）。v7.2.9 起的 Exment 备份，用两种客户端都可以还原。
 - 如果 `mysqldump --version` 显示“MariaDB”，就是 MariaDB 的。在 Debian 等部分系统上，安装的 `mysqldump` 是 MariaDB 的。
 - docker-exment 的 PHP 镜像中的 `mysqldump` 也是 MariaDB 的。MySQL 服务器的转储，请用 MySQL 容器中的 `mysqldump` 来做。
 - 数据库服务器为 MariaDB 的站点不受影响。
@@ -148,6 +148,8 @@ docker compose -f docker-compose.mysql.yml exec -T mysql sh -c 'MYSQL_PWD="$MYSQ
 # 恢复（现在的数据会被覆盖并丢失）
 docker compose -f docker-compose.mysql.yml exec -T mysql sh -c 'MYSQL_PWD="$MYSQL_ROOT_PASSWORD" mysql -uroot --default-character-set=utf8mb4 "$MYSQL_DATABASE"' < exment.sql
 ~~~
+
+转储之后添加的表，恢复后仍会保留。
 
 #### 给 mysqldump・mysql 传递选项
 客户端与服务器的 TLS 设置不一致时，可以在 `.env` 中添加选项（v7.2.9 起）。

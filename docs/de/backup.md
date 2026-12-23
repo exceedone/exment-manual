@@ -128,7 +128,7 @@ Bis v7.2.8 konnte bei manchen Kombinationen aus mysqldump-Client und Datenbankse
 #### Wenn Sie mysqldump selbst verwenden (MySQL-Server)
 Wird das `mysqldump` von MariaDB für einen MySQL-Server verwendet, endet der Dump ohne Fehler, lässt sich aber **nicht in MySQL einspielen**: Gibt es eine Spalte mit Suchindex, bricht das Einspielen mit `ERROR 3105` ab.
 
-- Verwenden Sie für einen MySQL-Server das **`mysqldump` von MySQL** oder die **Sicherung von Exment** (`php artisan exment:backup`). Die Sicherung von Exment lässt sich mit beiden Clients wiederherstellen.
+- Verwenden Sie für einen MySQL-Server das **`mysqldump` von MySQL** oder die **Sicherung von Exment** (`php artisan exment:backup`). Eine Sicherung von Exment ab v7.2.9 lässt sich mit beiden Clients wiederherstellen.
 - Zeigt `mysqldump --version` „MariaDB“ an, ist es das von MariaDB. Auf manchen Systemen, etwa Debian, wird als `mysqldump` das von MariaDB installiert.
 - Auch das `mysqldump` im PHP-Image von docker-exment ist das von MariaDB. Erstellen Sie den Dump eines MySQL-Servers mit dem `mysqldump` im MySQL-Container.
 - Websites mit MariaDB als Datenbankserver sind nicht betroffen.
@@ -148,6 +148,8 @@ docker compose -f docker-compose.mysql.yml exec -T mysql sh -c 'MYSQL_PWD="$MYSQ
 # zurückspielen (die jetzigen Daten werden überschrieben und gehen verloren)
 docker compose -f docker-compose.mysql.yml exec -T mysql sh -c 'MYSQL_PWD="$MYSQL_ROOT_PASSWORD" mysql -uroot --default-character-set=utf8mb4 "$MYSQL_DATABASE"' < exment.sql
 ~~~
+
+Tabellen, die nach dem Dump hinzugekommen sind, bleiben beim Zurückspielen erhalten.
 
 #### Optionen für mysqldump und mysql
 Passen die TLS-Einstellungen von Client und Server nicht zusammen, können Sie Optionen in der `.env` ergänzen (ab v7.2.9).

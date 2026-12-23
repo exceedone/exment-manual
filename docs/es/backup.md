@@ -128,7 +128,7 @@ Hasta v7.2.8, con algunas combinaciones del cliente mysqldump y el servidor de b
 #### Si usa mysqldump por su cuenta (servidor MySQL)
 Si se usa el `mysqldump` de MariaDB con un servidor MySQL, el volcado termina sin error, pero **no se puede cargar en MySQL**: cuando hay una columna con índice de búsqueda, la carga se detiene con `ERROR 3105`.
 
-- Para un servidor MySQL, use el **`mysqldump` de MySQL** o la **copia de seguridad de Exment** (`php artisan exment:backup`). La copia de Exment se puede restaurar con cualquiera de los dos clientes.
+- Para un servidor MySQL, use el **`mysqldump` de MySQL** o la **copia de seguridad de Exment** (`php artisan exment:backup`). Una copia hecha con Exment v7.2.9 o posterior se puede restaurar con cualquiera de los dos clientes.
 - Si `mysqldump --version` muestra «MariaDB», es el de MariaDB. En algunos sistemas, como Debian, el `mysqldump` que se instala es el de MariaDB.
 - El `mysqldump` de la imagen PHP de docker-exment también es el de MariaDB. Haga el volcado de un servidor MySQL con el `mysqldump` del contenedor de MySQL.
 - No afecta a los sitios cuyo servidor de base de datos es MariaDB.
@@ -148,6 +148,8 @@ docker compose -f docker-compose.mysql.yml exec -T mysql sh -c 'MYSQL_PWD="$MYSQ
 # restaurarlo (los datos actuales se sobrescriben y se pierden)
 docker compose -f docker-compose.mysql.yml exec -T mysql sh -c 'MYSQL_PWD="$MYSQL_ROOT_PASSWORD" mysql -uroot --default-character-set=utf8mb4 "$MYSQL_DATABASE"' < exment.sql
 ~~~
+
+Las tablas añadidas después del volcado se quedan al restaurarlo.
 
 #### Opciones para mysqldump y mysql
 Si la configuración TLS del cliente y del servidor no coincide, puede añadir opciones en `.env` (desde v7.2.9).

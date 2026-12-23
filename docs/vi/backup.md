@@ -128,7 +128,7 @@ php artisan exment:backup --target=database,attachment
 #### Khi bạn tự dùng mysqldump (máy chủ MySQL)
 Khi dùng `mysqldump` của MariaDB với máy chủ MySQL, dump kết thúc không báo lỗi nhưng **không nạp lại được vào MySQL**: nếu có cột dùng chỉ mục tìm kiếm, việc nạp dừng với `ERROR 3105`.
 
-- Với máy chủ MySQL, hãy dùng **`mysqldump` của MySQL** hoặc **sao lưu của Exment** (`php artisan exment:backup`). Bản sao lưu của Exment khôi phục được bằng cả hai loại client.
+- Với máy chủ MySQL, hãy dùng **`mysqldump` của MySQL** hoặc **sao lưu của Exment** (`php artisan exment:backup`). Bản sao lưu tạo bằng Exment từ v7.2.9 khôi phục được bằng cả hai loại client.
 - Nếu `mysqldump --version` hiện "MariaDB" thì đó là của MariaDB. Trên một số hệ điều hành như Debian, `mysqldump` được cài là của MariaDB.
 - `mysqldump` trong image PHP của docker-exment cũng là của MariaDB. Hãy lấy dump của máy chủ MySQL bằng `mysqldump` trong container MySQL.
 - Các trang dùng máy chủ cơ sở dữ liệu MariaDB không bị ảnh hưởng.
@@ -148,6 +148,8 @@ docker compose -f docker-compose.mysql.yml exec -T mysql sh -c 'MYSQL_PWD="$MYSQ
 # khôi phục (dữ liệu hiện tại bị ghi đè và mất)
 docker compose -f docker-compose.mysql.yml exec -T mysql sh -c 'MYSQL_PWD="$MYSQL_ROOT_PASSWORD" mysql -uroot --default-character-set=utf8mb4 "$MYSQL_DATABASE"' < exment.sql
 ~~~
+
+Các bảng được thêm sau khi lấy dump vẫn còn khi khôi phục.
 
 #### Truyền tùy chọn cho mysqldump và mysql
 Khi cài đặt TLS của trình khách và máy chủ không khớp, bạn có thể thêm tùy chọn trong `.env` (từ v7.2.9).

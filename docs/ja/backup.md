@@ -157,7 +157,7 @@ mysqldump のクライアントとデータベースの組み合わせによっ�
 #### 自分で mysqldump を使うとき（MySQL のサーバー）
 MySQL のサーバーに MariaDB の `mysqldump` を使うと、ダンプはエラーなしで終わりますが、**MySQL に戻せません**。検索インデックスを使った列があると、入れるときに `ERROR 3105` で止まります。
 
-- MySQL のサーバーでは、**MySQL の `mysqldump`** を使うか、**Exment のバックアップ**（`php artisan exment:backup`）を使ってください。Exment のバックアップは、どちらのクライアントでも戻せます。
+- MySQL のサーバーでは、**MySQL の `mysqldump`** を使うか、**Exment のバックアップ**（`php artisan exment:backup`）を使ってください。v7.2.9 からの Exment のバックアップは、どちらのクライアントでも戻せます。
 - `mysqldump --version` に「MariaDB」と出れば、MariaDB のものです。Debian など、`mysqldump` として MariaDB のものが入る OS があります。
 - docker-exment の PHP のイメージに入っている `mysqldump` も、MariaDB のものです。MySQL のサーバーのダンプは、MySQL のコンテナーに入っている `mysqldump` で取ってください。
 - データベースのサーバーが MariaDB のサイトには、関係ありません。
@@ -177,6 +177,8 @@ docker compose -f docker-compose.mysql.yml exec -T mysql sh -c 'MYSQL_PWD="$MYSQ
 # 戻す（今のデータは上書きされて、なくなります）
 docker compose -f docker-compose.mysql.yml exec -T mysql sh -c 'MYSQL_PWD="$MYSQL_ROOT_PASSWORD" mysql -uroot --default-character-set=utf8mb4 "$MYSQL_DATABASE"' < exment.sql
 ~~~
+
+ダンプのあとに足されたテーブルは、戻しても消えずに残ります。
 
 #### mysqldump・mysql にオプションを渡す
 クライアントとサーバーで TLS の設定が合わないときは、`.env` でオプションを足せます（v7.2.9 から）。

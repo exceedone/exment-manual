@@ -128,7 +128,7 @@ v7.2.8까지는 mysqldump 클라이언트와 데이터베이스 서버의 조합
 #### 직접 mysqldump를 사용할 때(MySQL 서버)
 MySQL 서버에 MariaDB의 `mysqldump`를 사용하면 덤프는 오류 없이 끝나지만 **MySQL에 넣을 수 없습니다**. 검색 인덱스를 사용한 열이 있으면 넣을 때 `ERROR 3105`로 멈춥니다.
 
-- MySQL 서버에서는 **MySQL의 `mysqldump`** 를 사용하거나 **Exment의 백업**(`php artisan exment:backup`)을 사용하십시오. Exment의 백업은 어느 클라이언트로도 복원할 수 있습니다.
+- MySQL 서버에서는 **MySQL의 `mysqldump`** 를 사용하거나 **Exment의 백업**(`php artisan exment:backup`)을 사용하십시오. v7.2.9부터의 Exment 백업은 어느 클라이언트로도 복원할 수 있습니다.
 - `mysqldump --version`에 "MariaDB"가 나오면 MariaDB의 것입니다. Debian 등 `mysqldump`로 MariaDB의 것이 설치되는 OS가 있습니다.
 - docker-exment의 PHP 이미지에 들어 있는 `mysqldump`도 MariaDB의 것입니다. MySQL 서버의 덤프는 MySQL 컨테이너에 들어 있는 `mysqldump`로 받으십시오.
 - 데이터베이스 서버가 MariaDB인 사이트에는 해당되지 않습니다.
@@ -148,6 +148,8 @@ docker compose -f docker-compose.mysql.yml exec -T mysql sh -c 'MYSQL_PWD="$MYSQ
 # 되돌리기(지금 데이터는 덮어써져 없어집니다)
 docker compose -f docker-compose.mysql.yml exec -T mysql sh -c 'MYSQL_PWD="$MYSQL_ROOT_PASSWORD" mysql -uroot --default-character-set=utf8mb4 "$MYSQL_DATABASE"' < exment.sql
 ~~~
+
+덤프 이후에 추가된 테이블은 되돌려도 없어지지 않고 남습니다.
 
 #### mysqldump·mysql에 옵션 전달하기
 클라이언트와 서버의 TLS 설정이 맞지 않을 때는 `.env`에서 옵션을 추가할 수 있습니다(v7.2.9부터).
