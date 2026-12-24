@@ -257,6 +257,7 @@ La importación se ejecuta desde la pantalla.
 ![Pantalla de datos](../img/data/data_import7.png)  
 
 - En "Archivo de importación", elija el archivo de plantilla de importación con los datos escritos.  
+  **Si en medio del archivo hay una fila solo con comas (`,,,,`) o solo con espacios, es posible que no se importen las filas siguientes.** No aparece ningún error: la pantalla solo muestra "¡Importación completada!". Al guardar en Excel como CSV una tabla con filas vacías, pueden quedar filas solo con comas. Antes de importar, elimine las filas vacías intermedias, y después compruebe el número de datos.
 
 - En "Clave principal", elija la clave principal que sirve para distinguir, al importar, si el dato es nuevo o es una actualización.  
 Para más detalles, consulte "Tipos de clave principal", más abajo.

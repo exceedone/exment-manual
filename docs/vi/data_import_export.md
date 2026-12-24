@@ -257,6 +257,7 @@ Thực hiện nhập từ màn hình.
 ![Màn hình dữ liệu](../img/data/data_import7.png)  
 
 - Ở "Tệp nhập", chọn tệp mẫu đã ghi dữ liệu.  
+  **Nếu giữa tệp có dòng chỉ gồm dấu phẩy (`,,,,`) hoặc chỉ gồm khoảng trắng, các dòng phía sau có thể không được nhập.** Màn hình không báo lỗi mà chỉ hiển thị "Nhập thành công!". Khi lưu bảng có dòng trống thành CSV trong Excel, có thể xuất hiện dòng chỉ gồm dấu phẩy. Trước khi nhập, hãy xóa các dòng trống ở giữa; sau khi nhập, hãy kiểm tra cả số lượng dữ liệu.
 
 - Ở "Khóa chính", chọn khóa chính dùng để phân biệt tạo mới hay cập nhật khi nhập.  
 Chi tiết vui lòng xem "Các loại khóa chính" ở dưới.

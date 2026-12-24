@@ -288,6 +288,7 @@ Run the import from the screen.
 ![Data screen](img/data/data_import7.png)  
 
 - In "Import File", select the import template file in which you wrote the data.  
+  **When there is a row of only commas (`,,,,`) or only blanks in the middle of the file, the rows after it may not be imported.** No error is shown: the screen just says "Success Import!". Saving a sheet that has empty rows as CSV in Excel can make rows of only commas. Delete the empty rows in the middle before you import, and check the number of records after the import.
 
 - In "Promary Key" (primary key), select the primary key used to tell new data from updated data on import.  
 For details, check "Primary key type" below.
