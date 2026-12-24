@@ -19,6 +19,7 @@ Antes de actualizar, haga una copia de seguridad de los datos. Para más detalle
 - Pulse el botón [Copia de seguridad], arriba a la derecha. Se hace una copia de seguridad de los datos y de los archivos adjuntos.
 - Pulse el archivo de la copia de seguridad creada y descárguelo.
 - Abra el zip descargado y mire el tamaño de los archivos cuyo nombre termina en `.sql`. Si alguno tiene 0 bytes, la copia no está completa: haga otra antes de actualizar. Para más detalles, consulte [cómo comprobar una copia](/es/backup?id=check_backup_db).
+- Anote el número de datos de las tablas principales para compararlo después de actualizar.
 - Copie también `composer.json` y `composer.lock` fuera de la carpeta de Exment. Los necesita para [volver a la versión anterior a la actualización](/es/update?id=go-back).
 
 ※ Si usa el «script de actualización» de más abajo, el script hace la copia de seguridad automáticamente.
@@ -208,6 +209,9 @@ Compruebe todas las páginas de los cambios que hay entre su versión actual y l
 ## 4. Comprobar después de actualizar
 - Pulse **Ctrl+F5** (recarga forzada) en el navegador para volver a cargar la pantalla.
 - En «Configuración del sistema» → «Información de la versión del sistema», compruebe que ya es la versión nueva.
+- Mire si las tablas principales tienen el mismo número de datos que antes de actualizar.
+- Abra algunos datos y compruebe que se ven los valores y los archivos adjuntos. Pruebe también una vez cada pantalla que usa a diario (listas, crear, guardar, imprimir documentos, etc.).
+- Ejecute `php artisan migrate:status` en el servidor y compruebe que no hay nada «Pending». Si queda algo, ejecute otra vez `php artisan exment:update`.
 - Si aparece un error, consulte [Solución de problemas](/es/troubleshooting).
 - Después de actualizar, compruebe en «Gestión de funciones» las versiones nuevas de los plugins oficiales incluidos (vea «[Las actualizaciones y los plugins oficiales incluidos](/es/update?id=las-actualizaciones-y-los-plugins-oficiales-incluidos)» más abajo).
 

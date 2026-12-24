@@ -19,6 +19,7 @@ Hãy sao lưu dữ liệu trước khi cập nhật. Chi tiết vui lòng xem [S
 - Bấm nút [Backup] ở góc trên bên phải. Bản sao lưu dữ liệu và tệp đính kèm sẽ được tạo.
 - Bấm vào tệp sao lưu và tải về.
 - Mở tệp zip đã tải về và xem dung lượng của các tệp có tên kết thúc bằng `.sql`. Nếu có tệp 0 byte thì bản sao lưu chưa đầy đủ: hãy sao lưu lại trước khi cập nhật. Chi tiết: [cách kiểm tra bản sao lưu](/vi/backup?id=check_backup_db).
+- Ghi lại số lượng dữ liệu của các bảng chính để so sánh sau khi cập nhật.
 - Hãy sao chép cả `composer.json` và `composer.lock` ra ngoài thư mục Exment. Chúng cần thiết khi [trở về phiên bản trước khi cập nhật](/vi/update?id=go-back).
 
 Lưu ý: batch cập nhật ở dưới sẽ tự sao lưu.
@@ -208,6 +209,9 @@ Vui lòng xem trang của mọi mốc nằm giữa phiên bản hiện tại và
 ## 4. Kiểm tra sau khi cập nhật
 - Nhấn **Ctrl+F5** trên trình duyệt để tải lại màn hình.
 - Kiểm tra ở "System Setting" → "System version information" xem đã là phiên bản mới chưa.
+- Xem số lượng dữ liệu của các bảng chính có giống trước khi cập nhật không.
+- Mở một vài dữ liệu và kiểm tra giá trị cùng tệp đính kèm có hiển thị không. Hãy thử mỗi màn hình thường dùng một lần (danh sách, tạo mới, lưu, in chứng từ, v.v.).
+- Chạy `php artisan migrate:status` trên máy chủ và kiểm tra không còn mục "Pending". Nếu còn, hãy chạy lại `php artisan exment:update`.
 - Nếu xảy ra lỗi, vui lòng xem [Xử lý sự cố](/vi/troubleshooting).
 - Sau khi cập nhật, hãy kiểm tra phiên bản mới của plugin chính thức đi kèm trong "Quản lý tính năng" (xem "[Cập nhật và plugin chính thức đi kèm](/vi/update?id=cập-nhật-và-plugin-chính-thức-đi-kèm)" bên dưới).
 

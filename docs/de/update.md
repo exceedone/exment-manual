@@ -19,6 +19,7 @@ Erstellen Sie vor der Aktualisierung eine Sicherung der Daten. Einzelheiten steh
 - Klicken Sie oben rechts auf die Schaltfläche [Sicherung]. Es entsteht eine Sicherung der Daten und der Anhänge.
 - Klicken Sie auf die entstandene Sicherungsdatei und laden Sie sie herunter.
 - Öffnen Sie die heruntergeladene zip-Datei und sehen Sie sich die Größe der Dateien an, deren Name auf `.sql` endet. Hat eine davon 0 Byte, ist die Sicherung nicht vollständig: Erstellen Sie eine neue, bevor Sie aktualisieren. Einzelheiten: [Prüfen, ob eine Sicherung die Datenbank enthält](/de/backup?id=check_backup_db).
+- Notieren Sie die Anzahl der Daten Ihrer wichtigsten Tabellen, um sie nach der Aktualisierung zu vergleichen.
 - Kopieren Sie auch `composer.json` und `composer.lock` an einen Ort außerhalb des Exment-Ordners. Sie brauchen sie, um [zur Version vor der Aktualisierung zurückzukehren](/de/update?id=go-back).
 
 ※ Wenn Sie das „Update-Skript“ unten nutzen, erstellt das Skript die Sicherung automatisch.
@@ -208,6 +209,9 @@ Bitte lesen Sie die Seiten aller Versionswechsel, die zwischen Ihrer aktuellen V
 ## 4. Nach der Aktualisierung prüfen
 - Drücken Sie im Browser **Ctrl+F5** (vollständiges Neuladen) und laden Sie den Bildschirm neu.
 - Prüfen Sie unter „Systemeinstellungen“ → „Informationen zur Systemversion“, ob die neue Version da ist.
+- Prüfen Sie, ob Ihre wichtigsten Tabellen dieselbe Anzahl von Daten haben wie vor der Aktualisierung.
+- Öffnen Sie einige Daten und prüfen Sie, ob die Werte und die angehängten Dateien angezeigt werden. Probieren Sie auch die Seiten, die Sie täglich benutzen, je einmal aus (Listen, Anlegen, Speichern, Drucken von Dokumenten usw.).
+- Führen Sie auf dem Server `php artisan migrate:status` aus und prüfen Sie, dass nichts „Pending“ ist. Ist noch etwas offen, führen Sie `php artisan exment:update` noch einmal aus.
 - Bei einem Fehler lesen Sie [Fehlerbehebung](/de/troubleshooting).
 - Prüfen Sie nach der Aktualisierung in der „Funktionsverwaltung“ die neuen Versionen der mitgelieferten offiziellen Plugins (siehe unten „[Aktualisierungen und die mitgelieferten offiziellen Plugins](/de/update?id=aktualisierungen-und-die-mitgelieferten-offiziellen-plugins)“).
 

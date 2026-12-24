@@ -20,6 +20,7 @@ Take a backup of the data before the update. See [Backup](/backup) for details.
 - Press the [Backup] button at the top right. A backup of the data and the attached files is made.
 - Click the backup file and download it.
 - Open the downloaded zip and look at the sizes of the files that end with `.sql`. If one of them is 0 bytes, the backup is not complete: make a new one before you update. For details, see [Check that a backup has the database](/backup?id=check_backup_db).
+- Note the number of records of your main tables, to compare them after the update.
 - Copy `composer.json` and `composer.lock` too, to a place outside the folder of Exment. You need them to [go back to the version before the update](/update?id=go-back).
 
 Note: the update batch below takes a backup by itself.
@@ -218,6 +219,9 @@ Please read the pages of every border between your current version and the newes
 ## 4. Check after the update
 - Press **Ctrl+F5** (super reload) in the browser to load the screens again.
 - Check in "System Setting" → "System version information" that the version is the new one.
+- See whether your main tables have the same number of records as before the update.
+- Open some records and see that the values and the attached files are shown. Also try the pages you use every day once each (lists, new records, saving, printing documents and so on).
+- Run `php artisan migrate:status` on the server and see that nothing is "Pending". If something is, run `php artisan exment:update` again.
 - If you get an error, see [Troubleshooting](/troubleshooting).
 - After the update, check the new versions of the bundled official plugins in "Feature management" (see "[Updates and the bundled official plugins](/update?id=updates-and-the-bundled-official-plugins)" below).
 

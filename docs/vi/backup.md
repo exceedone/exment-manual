@@ -125,6 +125,7 @@ php artisan exment:backup --target=database,attachment
 - Hãy mở cả `table_definition.sql` bằng trình soạn thảo văn bản và xem dòng cuối có bắt đầu bằng `-- Dump completed` không. Nếu không, việc dump đã dừng giữa chừng: đừng khôi phục từ bản đó.
 - Cập nhật lên 6.2.20 trở lên (với 6.2) hoặc 7.2.9 trở lên (với 7.2), tạo bản sao lưu mới và kiểm tra theo cách tương tự. Với 7.0 và 7.1, hãy kiểm tra mỗi khi sao lưu.
 - Từ v7.2.9, khi mysqldump thất bại hoặc chỉ ghi ra tệp trống, việc sao lưu sẽ thất bại kèm lý do và gợi ý. Việc khôi phục kiểm tra mọi tệp và kết nối trước khi thay đổi cơ sở dữ liệu; nếu kiểm tra không đạt, nó dừng lại với thông báo rằng chưa khôi phục gì và cơ sở dữ liệu không thay đổi. Lỗi của sao lưu tự động được ghi vào log. Khôi phục từ tệp zip sao lưu trống (0 byte) cũng dừng lại như vậy (trước đây báo thành công nhưng không khôi phục gì). Tuy nhiên, tệp không phải 0 byte nhưng bị cắt giữa chừng thì không phải lúc nào cũng bị từ chối, kể cả từ v7.2.9. Với các bản sao lưu tạo bằng phiên bản cũ, hãy kiểm tra như trên trước khi khôi phục.
+- Từ 6.2.24, 7.0.10 và 7.1.7, việc khôi phục cũng dừng trước khi thay đổi cơ sở dữ liệu nếu tệp `.sql` trong bản sao lưu trống hoặc bị cắt giữa chừng.
 - Với sao lưu tự động, ở các phiên bản đến 6.2.19, 7.0, 7.1 và đến 7.2.8, lần chạy thất bại cũng được tính vào số bản lưu giữ lại. Nếu thất bại liên tiếp, các bản sao lưu đúng sẽ bị xóa dần từ bản cũ nhất. Thỉnh thoảng hãy kiểm tra cả các tệp zip của sao lưu tự động theo cách tương tự.
 - Hãy chắc chắn nơi lưu bản sao lưu còn dung lượng trống, và so sánh kích thước tệp zip với ngày hôm trước. Nếu đột nhiên nhỏ đi, hãy xem bên trong.
 - Từ 6.2.21, 7.2.10 và 7.3.0, các view của cơ sở dữ liệu không có trong bản sao lưu. Các view của Exment được tạo lại khi khôi phục. Nếu bạn tự tạo view, hãy lưu riêng một bản.
@@ -226,6 +227,7 @@ php artisan exment:update
     Bản sao lưu cũng có thể chứa các thông báo đang chờ vào lúc sao lưu: hãy xem lại một lần nữa sau khi quay lại, trước khi chạy worker.
 
 - Sau khi khôi phục, bạn sẽ tự động bị đăng xuất. Hãy đăng nhập bằng ID và mật khẩu của người dùng đã được sao lưu.  
+- Sau khi khôi phục, hãy xem số lượng dữ liệu của các bảng chính có khớp với lúc sao lưu không. Nếu tệp dữ liệu (`.tsv`) của bảng tạo trên màn hình bị cắt giữa chừng, một phần dữ liệu có thể không được khôi phục dù màn hình báo thành công.  
 
 - Từ v7.3.2, "Tệp cấu hình" không chứa các bí mật của `.env` (khóa, mật khẩu, token `EXMENT_`...). Khi khôi phục sang máy chủ khác, hãy đặt chúng vào `.env` của máy chủ đó. Xem [Bảo vệ bí mật](/vi/secrets).
 
@@ -346,6 +348,8 @@ Chi tiết vui lòng xem [Sao lưu / Khôi phục (SQL Server)](/vi/backup_sqlse
 
 ### Trước khi khôi phục trên 6.2 (emoji và chữ Hán như “𠮷”)
 Ở phiên bản đến 6.2.23, nếu dữ liệu của bảng tùy chỉnh có emoji hoặc chữ Hán như “𠮷”, việc khôi phục có thể không đúng. Trên MySQL 8, việc khôi phục dừng với lỗi 1300 và các bảng tùy chỉnh bị trống. Trên MariaDB, các ký tự này có thể thành “????” mà không báo lỗi. Dữ liệu của bảng tùy chỉnh trong bản sao lưu vẫn đúng. Lỗi này không xảy ra từ 7.0 trở lên.
+
+Lỗi này đã được sửa ở 6.2.24. Với 6.2.24, không cần dòng lệnh dưới đây.
 
 Khi khôi phục trên phiên bản đến 6.2.23, trước khi khôi phục hãy chạy một lần dòng lệnh sau trong thư mục Exment.
 
