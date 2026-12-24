@@ -71,8 +71,8 @@ max_execution_time=0
 
 
 ### 한 번에 POST할 수 있는 상한 수 변경
-#3000건으로 바꾸는 경우
-max_input_vars=3000
+#10000건으로 바꾸는 경우
+max_input_vars=10000
 ~~~
 
 3. 서버를 다시 시작합니다.
@@ -106,8 +106,8 @@ php_value max_execution_time 0
 
 
 ### 한 번에 POST할 수 있는 상한 수 변경
-#3000건으로 바꾸는 경우
-php_value max_input_vars 3000
+#10000건으로 바꾸는 경우
+php_value max_input_vars 10000
 ~~~
 
 3. 서버를 다시 시작합니다.

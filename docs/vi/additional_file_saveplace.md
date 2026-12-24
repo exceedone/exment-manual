@@ -124,12 +124,14 @@ Nếu chưa có, hãy thêm thiết lập sau.
             'password' => env('FTP_PASSWORD'),
     
             // Tùy chọn của thiết lập FTP
-            'port'     => env('FTP_PORT', 21),
-            'ssl'      => env('FTP_SSL', false),
-            'timeout'  => env('FTP_TIMEOUT', 30),
+            'port'     => (int) env('FTP_PORT', 21),
+            'ssl'      => (bool) env('FTP_SSL', false),
+            'timeout'  => (int) env('FTP_TIMEOUT', 30),
         ],
     ],
 ~~~
+
+※Nếu bạn đã thiết lập theo ví dụ trước đây của trang này và màn hình nhập không mở được (hiện "must be of type int, string given"), hãy sửa 'port' và 'timeout' trong "config/filesystems.php" thành (int) env(...) như ví dụ ở trên.
 
 - Mở ".env" và thêm nội dung sau.  
 
@@ -185,11 +187,13 @@ Nếu chưa có, hãy thêm thiết lập sau.
             // 'password' => env('SFTP_PASSWORD'),
 
             // Tùy chọn của thiết lập FTP
-            'port' => env('SFTP_PORT', 22),
-            'timeout' => env('SFTP_TIMEOUT', 30),
+            'port' => (int) env('SFTP_PORT', 22),
+            'timeout' => (int) env('SFTP_TIMEOUT', 30),
         ],
     ],
 ~~~
+
+※Nếu bạn đã thiết lập theo ví dụ trước đây của trang này và màn hình nhập không mở được (hiện "must be of type int, string given"), hãy sửa 'port' và 'timeout' trong "config/filesystems.php" thành (int) env(...) như ví dụ ở trên.
 
 - Mở ".env" và thêm nội dung sau.  
 
@@ -362,9 +366,9 @@ AZURE_STORAGE_CONTAINER_PLUGIN=exment_plugin
             'root' => env('FTP_ROOT'),
     
             // Tùy chọn của thiết lập FTP
-            'port'     => env('FTP_PORT', 21),
-            'ssl'      => env('FTP_SSL', false),
-            'timeout'  => env('FTP_TIMEOUT', 30),
+            'port'     => (int) env('FTP_PORT', 21),
+            'ssl'      => (bool) env('FTP_SSL', false),
+            'timeout'  => (int) env('FTP_TIMEOUT', 30),
         ],
 
         // Khi đổi driver của loại tệp khác, ghi thiết lập tương tự ở đây

@@ -264,9 +264,10 @@ sudo swapon /swapfile
 ~~~
 sudo tee /etc/php.d/99-exment.ini <<'EOF'
 memory_limit = 512M
-max_input_vars = 3000
+max_input_vars = 10000
 upload_max_filesize = 10M
 post_max_size = 10M
+max_file_uploads = 100
 max_execution_time = 180
 EOF
 sudo systemctl restart php-fpm

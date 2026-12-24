@@ -124,12 +124,14 @@ composer require league/flysystem-ftp ~3.0
             'password' => env('FTP_PASSWORD'),
     
             // FTP 설정의 옵션
-            'port'     => env('FTP_PORT', 21),
-            'ssl'      => env('FTP_SSL', false),
-            'timeout'  => env('FTP_TIMEOUT', 30),
+            'port'     => (int) env('FTP_PORT', 21),
+            'ssl'      => (bool) env('FTP_SSL', false),
+            'timeout'  => (int) env('FTP_TIMEOUT', 30),
         ],
     ],
 ~~~
+
+※ 이 페이지의 이전 예시대로 설정했는데 입력 화면이 열리지 않는 경우("must be of type int, string given"이 표시됩니다), "config/filesystems.php"의 'port'와 'timeout'을 위 예시처럼 (int) env(...)로 고치십시오.
 
 - ".env"를 열고 다음 내용을 추가합니다.  
 
@@ -185,11 +187,13 @@ composer require league/flysystem-sftp-v3 ~3.0
             // 'password' => env('SFTP_PASSWORD'),
 
             // FTP 설정의 옵션
-            'port' => env('SFTP_PORT', 22),
-            'timeout' => env('SFTP_TIMEOUT', 30),
+            'port' => (int) env('SFTP_PORT', 22),
+            'timeout' => (int) env('SFTP_TIMEOUT', 30),
         ],
     ],
 ~~~
+
+※ 이 페이지의 이전 예시대로 설정했는데 입력 화면이 열리지 않는 경우("must be of type int, string given"이 표시됩니다), "config/filesystems.php"의 'port'와 'timeout'을 위 예시처럼 (int) env(...)로 고치십시오.
 
 - ".env"를 열고 다음 내용을 추가합니다.  
 
@@ -362,9 +366,9 @@ AZURE_STORAGE_CONTAINER_PLUGIN=exment_plugin
             'root' => env('FTP_ROOT'),
     
             // FTP 설정의 옵션
-            'port'     => env('FTP_PORT', 21),
-            'ssl'      => env('FTP_SSL', false),
-            'timeout'  => env('FTP_TIMEOUT', 30),
+            'port'     => (int) env('FTP_PORT', 21),
+            'ssl'      => (bool) env('FTP_SSL', false),
+            'timeout'  => (int) env('FTP_TIMEOUT', 30),
         ],
 
         // 다른 파일 종류의 드라이버를 바꾸려면 여기에 같은 방식의 설정을 기재

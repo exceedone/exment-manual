@@ -71,8 +71,8 @@ max_execution_time=0
 
 
 ### Cambiar el número máximo de campos en un POST
-#Para cambiar a 3000
-max_input_vars=3000
+#Para cambiar a 10000
+max_input_vars=10000
 ~~~
 
 3. Reinicie el servidor.
@@ -106,8 +106,8 @@ php_value max_execution_time 0
 
 
 ### Cambiar el número máximo de campos en un POST
-#Para cambiar a 3000
-php_value max_input_vars 3000
+#Para cambiar a 10000
+php_value max_input_vars 10000
 ~~~
 
 3. Reinicie el servidor.

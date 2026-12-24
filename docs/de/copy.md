@@ -123,6 +123,8 @@ Wenn „Schaltfläche im Erstellungsformular“ eingeschaltet ist, erscheint obe
 ## Kopieren innerhalb derselben Tabelle
 Als Ziel können Sie auch dieselbe Tabelle wählen. Wenn Sie nur Daten derselben Tabelle ohne Einstellung übertragen möchten, geht das auch mit einem Rechtsklick auf die Zeile der Datenliste und „Als neu duplizieren“ ([Datenliste](/de/data_grid)).
 
+„Als neu duplizieren“ in der Liste speichert die Beträge so, wie sie auf der Seite stehen (die Summe ist dann die Summe der Zeilen). Eine in den Datenkopie-Einstellungen angelegte Schaltfläche berechnet die Beträge mit den heutigen Preisen neu (ab v7.3.20).
+
 ## Verwandte Themen
 - [Datendetails](/de/data_details)
 - [Datenliste](/de/data_grid)

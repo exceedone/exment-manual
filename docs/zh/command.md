@@ -30,6 +30,8 @@ php artisan exment:update
 php artisan exment:update --force
 ```
 
+6.2、7.0、7.1 不能使用 `--force`。请先运行 `php artisan exment:update`，再运行 `php artisan migrate --force`。
+
 ### 发布 css、js 文件等
 把包内的 css、js、图片文件和设置文件等一整套文件，发布到 laravel 的默认路径。
 

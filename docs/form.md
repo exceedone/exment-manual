@@ -210,6 +210,7 @@ When set, it is shown grayed out on the form, as below.
 When checked, the user cannot change the value. The value cannot be changed or read from the system, calculated fields or the [Data linkage settings](/form?id=data-linkage-settings) either.  
 When set, it is shown as text on the form, as below.  
 ![Custom form page](img/form/view_only.png)  
+A calculated column set to "View Only" shows its stored value: the form neither works it out nor saves it (it stays empty in a new record). To save the result, set it to "Read Only".  
 - Hidden Field:  
 When checked, the item is not shown on the screen and is added as a hidden field.  
 Use this setting when you want to use the item in calculated fields and the [Data linkage settings](/form?id=data-linkage-settings) but do not want to show it on the screen.  
@@ -354,6 +355,7 @@ Adds a new display condition of the form.
 | A column you added is not on the entry screen | Did you place it in the "Form items" of this form? |
 | A required column was saved empty | The required check works only on the columns placed on the form. Place the column, or set "[Check the required columns not on this form](#form-preferences)" to YES |
 | A form with many items cannot be saved | PHP's `max_input_vars` may be too small ([additional php.ini settings](/additional_php_ini)) |
+| Some files are not saved when more than 20 files are attached at once | With PHP's default, one save can send at most 20 files. Make `max_file_uploads` larger ([additional php.ini settings](/additional_php_ini)) |
 | The detail lines do not appear | Did you check "Available" for the child table block? (A [relation](/relation) is needed first) |
 | Different users get different forms | Check the conditions of the [form priority settings](#form-priority-settings) |
 | Data linkage does not fill in the value | Is the column chosen in "select column" on the same form? |

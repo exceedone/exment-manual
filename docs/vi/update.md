@@ -21,13 +21,15 @@ Hãy sao lưu dữ liệu trước khi cập nhật. Chi tiết vui lòng xem [S
 
 Lưu ý: batch cập nhật ở dưới sẽ tự sao lưu.
 
+Lưu ý: nếu bạn tự lấy dump của máy chủ MySQL bằng `mysqldump`, trước hết hãy đọc [Khi bạn tự dùng mysqldump](/vi/backup?id=mysqldump-mysql).
+
 ## 3. Cập nhật
 ### Dùng cách nào
 Tùy theo phiên bản hiện tại và phiên bản muốn nâng lên.
 
 | Phiên bản hiện tại | Việc cần làm |
 |---|---|
-| **v7.x** (lên bản v7 mới hơn) | "[Cập nhật thông thường](/vi/update?id=Cập-nhật-thông-thường)" ở dưới. <span class="red bold">Nhưng từ v7.2.x lên v7.3.0 trở lên: xem [Cập nhật lên v7.3](/vi/update/v7_3_0)</span> (chỉ `composer update` thì vẫn ở v7.2) |
+| **v7.x** (lên bản v7 mới hơn) | "[Cập nhật thông thường](/vi/update?id=Cập-nhật-thông-thường)" ở dưới. <span class="red bold">Nhưng từ v7.2.x lên v7.3.0 trở lên: xem [Cập nhật lên v7.3](/vi/update/v7_3_0)</span> (tùy theo composer.json, chỉ `composer update` thì có thể vẫn ở v7.2) |
 | <span class="red bold">**Từ v7.3.x lên v8.0.0 trở lên**</span> | <span class="red bold">3 bước trong [Cập nhật lên v8.0](/vi/update/v8_0_0)</span> (v8.0 cần PHP 8.3 trở lên và Laravel 13: chỉ `composer update` thì vẫn ở v7.3. v7.4 đã đổi tên thành v8.0) |
 | **v6.x trở xuống** | Trước tiên làm theo "[Nâng từ phiên bản cũ](/vi/update?id=Nâng-từ-phiên-bản-cũ)" ở dưới |
 
@@ -51,11 +53,13 @@ Có 3 cách. Cả 3 đều làm cùng các việc (sao lưu → lấy chương t
 
 | Máy chủ | Việc cần làm |
 |---|---|
-| Windows | Tải [ExmentUpdateWindows.bat](https://exment.net/downloads/cmd/ExmentUpdateWindows.bat) và đặt vào thư mục |
+| Windows | ExmentUpdateWindows.bat (đang chuẩn bị) |
 | Linux | Các lệnh ở dưới (`ExmentUpdateLinux.sh`) |
 | Xserver | Các lệnh ở dưới (`ExmentUpdateLinuxXserver.sh`) |
 | Sakura Internet | Các lệnh ở dưới (`ExmentUpdateLinuxSakura.sh`) |
 | Mac | Tải [ExmentUpdateLinux.sh](https://exment.net/downloads/cmd/ExmentUpdateLinux.sh), đặt vào thư mục rồi chạy `chmod 775 ExmentUpdateLinux.sh` |
+
+Tệp dành cho Windows (ExmentUpdateWindows.bat, `v1.4.0`) đang được chuẩn bị: bản đã sửa sẽ được phát hành. Vui lòng không sử dụng cho đến lúc đó, và dừng việc chạy tự động (Task Scheduler, v.v.). Trên Windows, hãy cập nhật bằng lệnh ([Cập nhật](/vi/update), "B. Bằng lệnh").
 
 Với Linux, Xserver và Sakura Internet, chạy các lệnh sau trong thư mục (chỉ 2 dòng của máy chủ bạn dùng).
 
@@ -88,9 +92,6 @@ sh ExmentUpdateLinuxXserver.sh
 
 # Sakura Internet
 sh ExmentUpdateLinuxSakura.sh
-
-# Windows
-ExmentUpdateWindows.bat
 ~~~
 
 Batch lần lượt làm các việc sau.
@@ -109,8 +110,35 @@ composer update
 php artisan exment:update
 ~~~
 
+**Để cập nhật mà vẫn ở dòng 7.2, 7.1 hoặc 7.0**, hãy chạy bốn dòng sau thay cho các lệnh ở trên (với 7.1 ghi `~7.1.0`, với 7.0 ghi `~7.0.0`). Tùy theo composer.json, chỉ riêng `composer update` cũng có thể đưa trang lên dòng mới hơn như 7.3.
+
+~~~
+composer require --no-update "exceedone/exment:~7.2.0"
+composer config audit.ignore PKSA-2q83-1815-s24b
+composer update
+php artisan exment:update
+~~~
+
+- Dòng thứ hai ghi lại danh sách từ đầu: các mã bạn tự thêm trong config → audit → ignore sẽ mất. Nếu có, hãy ghi tất cả các mã trong một lệnh, cách nhau bằng dấu cách.
+- Trang mà composer.json vẫn còn `aacotroneo/laravel-saml2`: hãy dùng các lệnh trong [ghi chú phát hành](/release_note) (7.1 và 7.0, tiếng Anh) hoặc trong [Updating Exment](/update_vs_upgrade) (7.2, tiếng Anh).
+- Trên trang chạy thật (APP_ENV=production) với Exment 7.1 hoặc 7.0, `php artisan exment:update` hỏi "Are you sure you want to run this command?". Lựa chọn ban đầu là No: hãy nhấn y, thấy hiện "● Yes" rồi mới nhấn Enter. Nếu chỉ nhấn Enter, sẽ hiện "Command cancelled." và cơ sở dữ liệu không được cập nhật: khi đó hãy chạy lại.
+
+**Trang đang ở 6.2** chạy ba dòng sau. Không thêm `-W`, và không dùng `composer update` mà không ghi tên gói.
+
+~~~
+composer require --no-update "exceedone/exment:~6.2.0"
+composer update exceedone/exment exceedone/laravel-admin
+php artisan exment:update
+~~~
+
+- Trang mà composer.json vẫn còn `aacotroneo/laravel-saml2`: hãy dùng bốn dòng dành cho các trang đó trong [ghi chú phát hành](/release_note) của v6.2.23 (tiếng Anh).
+- Trên trang chạy thật (APP_ENV=production) với Exment 6.2, `php artisan exment:update` hỏi "Are you sure you want to run this command?". Lựa chọn ban đầu là No: hãy nhấn y, thấy hiện "● Yes" rồi mới nhấn Enter. Nếu chỉ nhấn Enter, sẽ hiện "Command cancelled." và cơ sở dữ liệu không được cập nhật: khi đó hãy chạy lại.
+
+Trong mọi trường hợp, cuối cùng hãy kiểm tra hai điều: `php artisan migrate:status` không còn Pending (chỉ xem phiên bản thì không biết cơ sở dữ liệu đã được cập nhật hay chưa), và phiên bản do `composer show exceedone/exment` hiển thị. Nếu chưa phải là bản mới nhất của dòng đang dùng, hãy xem [ghi chú phát hành](/release_note) (tiếng Anh) của phiên bản đó.
+
 - Ngay sau khi phát hành, có thể chưa tìm thấy phiên bản mới nhất. Hãy chờ 10–20 phút rồi chạy lại.
-- Trên site production (`APP_ENV=production`), sẽ có câu hỏi xác nhận trước khi thay đổi cơ sở dữ liệu. Ở nơi không có terminal (script, cron, CI), hãy dùng `php artisan exment:update --force`.
+- (Trang 7.0–7.3) Nếu `composer update` dừng với "security advisories", hãy xem config → audit → ignore trong composer.json. Nếu không có gì, chạy `composer config audit.ignore PKSA-2q83-1815-s24b` rồi cập nhật lại. Nếu đã có mã, hãy thêm mã này vào danh sách để các mã cũ không mất (đây là thông báo về tcpdf; trang từ zip chính thức đã có sẵn). Khi bị dừng, trang vẫn ở phiên bản cũ. Trang từ 7.3.12 trở đi có thể chạy luôn `php artisan exment:update`, lệnh này sẽ sửa và cập nhật.
+- Trên site production (`APP_ENV=production`), sẽ có câu hỏi xác nhận trước khi thay đổi cơ sở dữ liệu. Ở nơi không có terminal (script, cron, CI), hãy dùng `php artisan exment:update --force`. Ở 6.2, 7.0 và 7.1 không dùng được `--force`: hãy chạy `php artisan exment:update`, rồi chạy `php artisan migrate --force`.
 
 **Với máy chủ thuê (Xserver, v.v.)**
 
@@ -121,6 +149,31 @@ php artisan exment:update
 Mỗi ngày kiểm tra xem có phiên bản mới không, nếu có thì chạy batch cập nhật. Cách cài đặt vui lòng xem [cập nhật tự động](/vi/update_auto).
 
 - Cập nhật tự động chỉ lên được trong phạm vi của cập nhật thông thường. **Không vượt qua phiên bản major, ví dụ từ v6 lên v7**. Xem "[Số phiên bản và phạm vi cập nhật](/vi/update?id=Số-phiên-bản-và-phạm-vi-cập-nhật)" ở dưới.
+
+#### D. Thay bằng zip (khi không dùng được lệnh composer)
+Trang cài từ zip: trước tiên hãy sao lưu, rồi làm như sau (zip của dòng phiên bản hiện tại, ví dụ trang 6.2 dùng `exment_v6_2_23.zip`; xem [trang tải về](https://exment.net/download/)).
+
+<span class="red bold">Không giải nén đè lên thư mục hiện tại, cũng không giải nén bên cạnh nó (tệp `.env` trong zip sẽ thay thiết lập cơ sở dữ liệu và `APP_KEY`; thư mục trong zip tên là `exment`, nên giải nén bên cạnh cũng sẽ ghi đè).</span>
+
+1. Giải nén zip vào một thư mục khác, ví dụ `/tmp`.
+2. Đưa trang hiện tại vào chế độ bảo trì:
+
+    ```
+    php artisan down --render="errors::503"
+    ```
+
+3. Xóa `storage` trong thư mục mới, rồi sao chép `storage`, `.env`, `app/Exment`, `app/Admin` (nếu có) hiện tại và các tệp của `public`, `config` mà bạn đã thêm hoặc sửa vào đó (cùng chủ sở hữu và quyền). Xóa `bootstrap/cache/*.php` của thư mục mới (giữ lại thư mục).
+4. Đổi tên các thư mục (ví dụ: thư mục hiện tại thành `exment_old`, thư mục mới thành `exment`; giữ lại thư mục cũ).
+5. Trong thư mục mới, chạy các lệnh sau; chỉ chạy `up` sau khi `migrate:status` không còn Pending:
+
+    ```
+    php artisan exment:update
+    php artisan migrate:status
+    php artisan up
+    ```
+
+- Khi quay lại thư mục cũ, cũng hãy chạy `php artisan up` ở đó.
+- Trang đã thêm gói bằng composer (SAML, LDAP, S3...) hãy cập nhật theo các bước composer.
 
 ### Nâng từ phiên bản cũ
 Ở các mốc phiên bản sau có các bước làm thủ công. Batch cập nhật và cập nhật tự động không vượt qua được.  
@@ -133,7 +186,7 @@ Vui lòng xem trang của mọi mốc nằm giữa phiên bản hiện tại và
 | v4.4.x trở xuống → v5.0.0 trở lên | [Cập nhật lên v5.0](/update/v5_0_php8) |
 | v5.0.x trở xuống → v6.0.0 trở lên | [Cập nhật lên v6.0](/update/v6_0_php8) |
 | <span class="red bold">v6.x trở xuống → v7.0.0 trở lên</span> | <span class="red bold">[Cập nhật lên v7.0](/update/v7_0_0)</span> (phiên bản Laravel và namespace của thư viện màn hình quản trị thay đổi) |
-| <span class="red bold">v7.2.x trở xuống → v7.3.0 trở lên</span> | <span class="red bold">[Cập nhật lên v7.3](/vi/update/v7_3_0)</span> (thư viện màn hình quản trị lên 2.x: chỉ `composer update` thì vẫn ở v7.2) |
+| <span class="red bold">v7.2.x trở xuống → v7.3.0 trở lên</span> | <span class="red bold">[Cập nhật lên v7.3](/vi/update/v7_3_0)</span> (thư viện màn hình quản trị lên 2.x: tùy theo composer.json, chỉ `composer update` thì có thể vẫn ở v7.2) |
 | <span class="red bold">v7.3.x trở xuống → v8.0.0 trở lên</span> | <span class="red bold">[Cập nhật lên v8.0](/vi/update/v8_0_0)</span> (PHP 8.3 trở lên và Laravel 13: chỉ `composer update` thì vẫn ở v7.3) |
 
 - Mỗi phiên bản được sửa lỗi đến khi nào, vui lòng xem [thời hạn hỗ trợ](/vi/support_policy).

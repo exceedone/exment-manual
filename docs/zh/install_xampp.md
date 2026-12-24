@@ -151,6 +151,22 @@ Exment 的安装通常在"C:\xampp\local"文件夹中进行。
     - 用户名：root
     - 密码：（留空）
 
+### 创建配置缓存（推荐）
+在 Windows 的 XAMPP 上，如果没有配置缓存，当许多访问同时到来时，偶尔可能会显示错误（500）。这是因为在以线程方式运行 PHP 的环境（Windows 上的 Apache）中，许多访问同时到来时，读取设置极少数情况下会发生混乱。有缓存时不会发生。建议在安装之后以及每次更新 Exment 之后，按以下步骤创建配置缓存。
+
+1. 点击 XAMPP 控制面板的“Shell”按钮，打开命令窗口。
+2. 执行以下命令。
+
+~~~
+cd C:\xampp\local\exment
+php artisan config:cache
+~~~
+
+- 更改 `.env` 后，请再次执行 `php artisan config:cache`。在执行之前，更改不会生效。
+- 要恢复原状（删除缓存）时，在同一文件夹中执行 `php artisan config:clear`。
+- 如果自制插件直接使用 `env()`，创建缓存后可能无法运行。此时请用 `php artisan config:clear` 恢复（在插件中[请使用 `config()`](/zh/plugin_quickstart?id=plugin-env)）。
+- <span class="red bold">缓存文件（`bootstrap/cache/config.php`）中包含 `.env` 的值（密码和密钥）。请不要放在公开的位置，也不要交给他人。</span>
+
 ## PHP 版本升级时的处理
 更改 PHP 的版本时，请按下面的步骤进行。
 

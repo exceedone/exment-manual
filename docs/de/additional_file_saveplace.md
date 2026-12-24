@@ -124,12 +124,14 @@ Wenn er nicht vorhanden ist, fügen Sie die folgende Einstellung hinzu.
             'password' => env('FTP_PASSWORD'),
     
             // Optionen der FTP-Einstellung
-            'port'     => env('FTP_PORT', 21),
-            'ssl'      => env('FTP_SSL', false),
-            'timeout'  => env('FTP_TIMEOUT', 30),
+            'port'     => (int) env('FTP_PORT', 21),
+            'ssl'      => (bool) env('FTP_SSL', false),
+            'timeout'  => (int) env('FTP_TIMEOUT', 30),
         ],
     ],
 ~~~
+
+※Wenn Sie die Einstellung nach dem früheren Beispiel auf dieser Seite vorgenommen haben und sich der Eingabebildschirm nicht öffnet („must be of type int, string given“), ändern Sie 'port' und 'timeout' in "config/filesystems.php" wie im Beispiel oben in (int) env(...).
 
 - Öffnen Sie ".env" und fügen Sie den folgenden Inhalt hinzu.  
 
@@ -185,11 +187,13 @@ Wenn er nicht vorhanden ist, fügen Sie die folgende Einstellung hinzu.
             // 'password' => env('SFTP_PASSWORD'),
 
             // Optionen der FTP-Einstellung
-            'port' => env('SFTP_PORT', 22),
-            'timeout' => env('SFTP_TIMEOUT', 30),
+            'port' => (int) env('SFTP_PORT', 22),
+            'timeout' => (int) env('SFTP_TIMEOUT', 30),
         ],
     ],
 ~~~
+
+※Wenn Sie die Einstellung nach dem früheren Beispiel auf dieser Seite vorgenommen haben und sich der Eingabebildschirm nicht öffnet („must be of type int, string given“), ändern Sie 'port' und 'timeout' in "config/filesystems.php" wie im Beispiel oben in (int) env(...).
 
 - Öffnen Sie ".env" und fügen Sie den folgenden Inhalt hinzu.  
 
@@ -362,9 +366,9 @@ Bei dieser Methode stellen Sie für jede Dateiart die Angaben des jeweiligen Tre
             'root' => env('FTP_ROOT'),
     
             // Optionen der FTP-Einstellung
-            'port'     => env('FTP_PORT', 21),
-            'ssl'      => env('FTP_SSL', false),
-            'timeout'  => env('FTP_TIMEOUT', 30),
+            'port'     => (int) env('FTP_PORT', 21),
+            'ssl'      => (bool) env('FTP_SSL', false),
+            'timeout'  => (int) env('FTP_TIMEOUT', 30),
         ],
 
         // Wenn Sie den Treiber einer anderen Dateiart ändern, tragen Sie hier die gleiche Einstellung ein

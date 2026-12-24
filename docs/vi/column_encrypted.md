@@ -67,10 +67,21 @@ Plugin hoặc script đọc dữ liệu sẽ nhận được giá trị thật.
 ## Bật hoặc tắt mã hóa sau này
 - Khi đặt "Lưu ở dạng mã hóa" thành YES cho cột đã có giá trị, các giá trị được mã hóa ở chế độ nền (hàng đợi). Đặt NO sẽ chuyển lại. Giá trị trong lịch sử thay đổi cũng được chuyển theo cách đó.
 - Trong lúc chuyển, giá trị vẫn được đọc bình thường.
-- Khi không chạy queue worker, việc chuyển diễn ra ngay lúc lưu cột. Với bảng lớn, nên dùng lệnh sau trên máy chủ:
+- Khi không dùng hàng đợi (`QUEUE_CONNECTION=sync`), việc chuyển diễn ra ngay lúc lưu cột. Với bảng lớn, nên dùng lệnh sau trên máy chủ:
 ```
 php artisan exment:encrypt-column (tên bảng) (tên cột)
 ```
+- Hãy chuyển đổi (YES hoặc NO) và chạy lệnh này trong [chế độ bảo trì](/vi/maintenance), khi không có ai lưu dữ liệu: nội dung được lưu trong lúc chuyển có thể trở về giá trị cũ.
+    1. Bật chế độ bảo trì. Nếu không có trong menu, trước tiên hãy bật "Chế độ bảo trì" ở [Quản lý tính năng](/vi/feature).
+    2. Đổi "Lưu ở dạng mã hóa" của cột rồi lưu.
+    3. Chạy lệnh ở trên.
+    4. Khi lệnh chạy xong, hãy kết thúc bảo trì.
+- Những người vẫn vào được khi bảo trì (ví dụ quản trị viên hệ thống) cũng không lưu dữ liệu cho đến khi xong.
+- Sau khi đổi sang YES, không lưu dữ liệu của bảng có cột đó trên màn hình chỉnh sửa cho đến khi chuyển xong (kể cả bảng con được nhập từ dữ liệu cha). Dù chỉ sửa các ô khác, giá trị của cột mã hóa vẫn có thể trở thành trống (7.3.0 đến 7.3.21; sẽ được sửa ở v7.3.22).
+- Ở trang dùng hàng đợi kiểu cơ sở dữ liệu hoặc tương tự mà không có worker (`queue:work`) đang chạy, việc chuyển sẽ không tự kết thúc. Hãy luôn chạy lệnh ở trên.
+- Để biết việc chuyển đã xong chưa, hãy chạy lại chính lệnh đó: nếu hiện `Encrypted: 0` (`Decrypted: 0` khi đã đổi sang NO) thì đã xong.
+- Giá trị đã trở thành trống có thể lấy lại từ lịch sử thay đổi của dữ liệu, bằng cách quay về phiên bản trước (các cột khác cũng trở về giá trị của phiên bản đó). Không lấy lại được ở bảng không lưu lịch sử.
+- Nếu không dùng được máy chủ, chắc chắn nhất là nhờ quản trị viên máy chủ chạy lệnh ở bước 3. Nếu không nhờ được, hãy bỏ chọn "Dừng hàng đợi" ở bước 1 (khi hàng đợi bị dừng, việc chuyển sẽ không tiếp tục). Khi worker thực hiện việc chuyển, màn hình không cho biết khi nào xong, nên với bảng có nhiều bản ghi, hãy dành dư thời gian.
 - Tắt "Mã hóa cột" trong Quản lý tính năng không làm thay đổi các cột đã mã hóa (vẫn đọc được, và được mã hóa khi lưu). Để chuyển lại, đặt "Lưu ở dạng mã hóa" của cột thành NO.
 
 ## Khóa, sao lưu và khôi phục
@@ -79,7 +90,7 @@ php artisan exment:encrypt-column (tên bảng) (tên cột)
 - Đổi `APP_KEY` không ảnh hưởng đến cột mã hóa (các thiết lập mã hóa khác cần đặt lại).
 - Khi đổi khóa:
   1. Tạo khóa mới bằng `php artisan exment:data-key generate` và đặt nó **ở đầu** `DATA_ENCRYPTION_KEYS` (giữ khóa cũ ở phía sau). Ví dụ: `DATA_ENCRYPTION_KEYS="k2:(khóa mới),k1:(khóa cũ)"`
-  2. Chạy `php artisan exment:data-key rotate` để mã hóa lại các giá trị của khóa cũ bằng khóa mới.
+  2. Chạy `php artisan exment:data-key rotate` để mã hóa lại các giá trị của khóa cũ bằng khóa mới. Cũng hãy chạy lệnh `rotate` trong [chế độ bảo trì](/vi/maintenance), khi không có ai lưu dữ liệu: nội dung được lưu trong lúc lệnh chạy có thể trở về giá trị cũ.
   3. Kiểm tra bằng `php artisan exment:data-key status` rằng không còn giá trị nào dùng khóa cũ, rồi bỏ khóa cũ.
 
 ## Giữ bản sao khóa tách khỏi máy chủ

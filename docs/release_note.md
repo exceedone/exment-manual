@@ -98,6 +98,137 @@
 - <span class="red bold">Phone numbers, mail addresses and the like in the MCP answers become "＊＊＊".</span> Masking is on by default, also on a site that was updated. Turn off the patterns the AI should read on the page "BYO AI: masking".
 - To use an AI worker "On the server", install the package with `composer require anthropic-ai/sdk` and make `retry_after` of the queue longer than an AI work ("On the server" in [BYO AI: AI agents](/byo_ai)).
 
+## v7.3.21 (2026/12/23)
+<span class="red bold">On v7.3.20 and earlier, some records may have been saved without their file, or only in part. After the update, please check them as in "Notes for the update" below.</span>
+
+<span class="red bold">How to update</span> (sites on 7.3.12 or later): take a backup, then run step 1 and step 2 below, one at a time, in the folder of Exment.
+
+**Step 1**
+
+```
+composer update
+```
+
+- If it stops with "tecnickcom/tcpdf" and "affected by security advisories", go on to step 2 (step 2 corrects the setting and updates).
+- If it stops for another reason, do not go on to step 2: read the message.
+- Even when step 1 succeeds, always go on to step 2 (on some sites, such as those installed from an older zip, step 1 does not bring the version up).
+
+**Step 2**
+
+```
+php artisan exment:update
+```
+
+- Step 2 may take a few minutes. When composer.json or the packages need fixing (for example when step 1 stopped with "tecnickcom/tcpdf"), the site shows a maintenance page (503) meanwhile (about 20 seconds on the sites we tried; longer on sites with much data), and may answer an error for a moment: update at a time when nobody uses it.
+- In that case step 2 also corrects a version fixed in composer.json and the like, and runs composer itself. If composer fails, composer.json and composer.lock are put back and the page says so (the folder vendor may be half updated: the steps to put it back are shown).
+- Check the version after step 2: it should be 7.3.21. If the version does not go up, see [Updating Exment](/update_vs_upgrade).
+
+Sites on 7.3.11 or older follow the quick table of [Updating Exment](/update_vs_upgrade). On servers where commands of composer cannot be used, unpack `exment_v7_3_21.zip` (the 7.3 row of the [download page](https://exment.net/download/)) somewhere else, copy the present `storage`, `.env`, `app/Exment`, `app/Admin` and your own files into it, swap the folders and run `php artisan exment:update` (sites with packages added with composer: use the composer way). <span class="red bold">Do not unpack it over the present folder, nor next to it (its .env would replace yours).</span> See "D. Replacing the files with the zip" in [Update](/update). At the end, check that the version is 7.3.21.
+
+- No database migration.
+- Sites on 7.3.19 (or older 7.3.12+) go straight to 7.3.21 with the same steps. Then please also read "Notes for the update" of v7.3.20 below.
+- Known: pages that were open since before the update keep the old behaviour until they are reloaded (F5). With exactly 20 files and another empty file field, the page may say that some of the files did not arrive, and nothing is saved. After the update, reload the pages that were open.
+- Known: if somebody else changed the same record while you had its edit page open, deleting a file with the trash button and then saving overwrites the other person's change without the usual notice (as in earlier versions). Until this is corrected, when several people edit the same record, reload the page before saving after deleting a file.
+- Known: in a record with more than about 100 rows, when a value of the parent (a rate, for example) is changed and all rows are worked out again, "calc loop count is over 100" may be shown and a total column that people can type in may not match (this comes from earlier versions; a read-only total column is saved right). Saving again after the message keeps the wrong total in a total column that people can type in. After saving, check the total; if it does not match, change the quantity of one row to another number, then back to the original number, and save (typing the same number again does not help).
+- Known: when two or more images are pasted at once into a rich text (editor) column, saving may be refused with "The pasted image is no longer available." (a public form shows an error page; as in earlier versions). Paste the images one at a time.
+- Known: "Store encrypted" columns: while the values of such a column have not all been converted yet (after "Store encrypted" was switched to YES), saving a record on its edit page can empty that column, even when only other fields were changed; saving a parent record can do the same to its child rows. Do not save records of that table on the edit page until the conversion has ended. On a site where no queue worker is running, the conversion does not end by itself: always run `php artisan exment:encrypt-column <table> <column>` in the maintenance mode. Run it once more to see that it has ended: it then shows `Encrypted: 0`. A value that became empty can be brought back from the record's revisions (the version before); the other columns then get the values of that version too. It cannot be brought back in a table that keeps no revisions. This comes from earlier versions (7.3.0 and later) and will be corrected in v7.3.22.
+1. Notes for the update
+    - On v7.3.20 and earlier, some saves went wrong without a message. The update does not repair them; please look at:
+    - Records whose file seems to be missing: a file chosen just before saving may not have been saved although "Save succeeded !" was shown. Attach the file and save the record again. Answers of public forms whose file is missing: ask the sender again.
+    - Pages with very many fields (a record with very many rows, the role group of a site with very many tables): a form cut on the way may have saved only a part (the last rows missing, members or rights of a role group removed). Please check them. On these screens, too, what was above the limit may not have been saved: "Review of permissions" (about 500 people or more decided at once: look for people without a decision), "Policies of the tables" of "Thinning of versions" (about 250 tables or more: look at the settings of the last tables), "Waiting for review" of "Data sync" (1,000 items or more: those without a decision). Raise PHP's `max_input_vars` to 10000 or so, then save them again.
+1. Fixes
+    - File fields: saving at once after choosing files (while the page was still loading them) could save the record without the files although "Save succeeded !" was shown (also on public forms). Such files are no longer lost ([#3392](https://github.com/exceedone/exment/pull/3392))
+    - Pages with very many fields (a record with very many rows, the role group of a site with very many tables...): when the form is cut on the way because PHP's `max_input_vars` is exceeded, it is no longer saved, and the page says why (everywhere: all settings pages, the members of role groups and organizations, public forms and copied forms) ([#3392](https://github.com/exceedone/exment/pull/3392))
+1. Functional modification
+    - API: a form-encoded post with more items than PHP's `max_input_vars` (usually 1,000) is refused with 413. Before, it was saved cut. Posts in JSON have no such limit ([#3392](https://github.com/exceedone/exment/pull/3392))
+    - File fields: choosing more files than PHP's `max_file_uploads` (20 by default) is told when choosing, and such a save is refused ([#3392](https://github.com/exceedone/exment/pull/3392))
+    - A post larger than PHP's `post_max_size` is told before sending (before, nothing was shown) ([#3392](https://github.com/exceedone/exment/pull/3392))
+
+## v7.3.20 (2026/12/22)
+<span class="red bold">On v7.3.17 to v7.3.19, some very small values of decimal and currency columns may have become 0. After the update, please check them with the command in "Notes for the update" below.</span>
+
+<span class="red bold">How to update</span> (sites on 7.3.12 or later): take a backup, then run step 1 and step 2 below, one at a time, in the folder of Exment.
+
+**Step 1**
+
+```
+composer update
+```
+
+- If it stops with "tecnickcom/tcpdf" and "affected by security advisories", go on to step 2 (step 2 corrects the setting and updates).
+- If it stops for another reason, do not go on to step 2: read the message.
+- Even when step 1 succeeds, always go on to step 2 (on some sites, such as those installed from an older zip, step 1 does not bring the version up).
+
+**Step 2**
+
+```
+php artisan exment:update
+```
+
+- Step 2 may take a few minutes. It also corrects a version fixed in composer.json and the like. If composer fails, it puts composer.json and composer.lock back and says so.
+- When composer.json or packages have to be corrected, the site shows a maintenance page (503) meanwhile (about 20 seconds on the sites we tried), and may answer an error for a moment: update at a time when nobody uses it.
+- Check the version after step 2: it should be 7.3.20. If the version does not go up, see [Updating Exment](/update_vs_upgrade).
+
+Sites on 7.3.11 or older follow the quick table of [Updating Exment](/update_vs_upgrade). On servers where commands of composer cannot be used, unpack `exment_v7_3_20.zip` (the 7.3 row of the [download page](https://exment.net/download/)) somewhere else, copy the present `storage`, `.env`, `app/Exment`, `app/Admin` and your own files into it, swap the folders and run `php artisan exment:update` (sites with packages added with composer: use the composer way). <span class="red bold">Do not unpack it over the present folder, nor next to it (its .env would replace yours).</span> See "D. Replacing the files with the zip" in [Update](/update). At the end, check that the version is 7.3.20.
+
+- No database migration.
+- <span class="red bold">Known: after choosing files, wait until "Loading file … of …" has gone before you save.</span> If you save before, "Save succeeded !" may be shown although the file was not saved (when replacing a file, the old one stays; as in earlier versions). On public forms too, a form sent before the loading has finished saves the answer without the file, and the sender sees the usual completion page. Make a field "required" where you must receive the file (without the file the form is not sent, and the page says the field is required). It helps to write in the description of the form: "Please send only after the files have been loaded". After saving, check the file on the record's page. The next version corrects this.
+- Known: on pages with very many fields (a record with very many rows, the role group of a site with very many tables...), when PHP's `max_input_vars` (1000 by default) is exceeded, the page normally says "Page Expired" or nothing happens, and nothing is saved. In two cases only a part is saved. (1) On some screens that send more than 1,000 items at once: "Review of permissions" (about 500 people or more decided at once), "Policies of the tables" of "Thinning of versions" (about 250 tables or more), "Waiting for review" of "Data sync" (1,000 items or more): what is above the limit is not saved, without a message. (2) After an administrator has chosen a target in the menu settings or a trigger in the notification settings and goes on working in the same tab (then only a part of a new record or of a copied form is saved, and in a role group with about 1,000 members or very many tables, the members or rights above the limit are removed). Raise `max_input_vars` to 10000 or so ([Changing PHP settings](https://exment.net/docs/additional_php_ini.html)), and after changing the menu or notification settings, reload the page (F5) before other settings. 7.3.21 refuses such a save and says so.
+- Known: if somebody else changed the same record while you had its edit page open, deleting a file with the trash button and then saving overwrites the other person's change without the usual notice (as in earlier versions). Until this is corrected, when several people edit the same record, reload the page before saving after deleting a file.
+- Known: in a record with more than about 100 rows, when a value of the parent (a rate, for example) is changed and all rows are worked out again, "calc loop count is over 100" may be shown and a total column that people can type in may not match (this comes from earlier versions; a read-only total column is saved right in 7.3.20). Saving again after the message keeps the wrong total in a total column that people can type in. After saving, check the total; if it does not match, change the quantity of one row to another number, then back to the original number, and save (typing the same number again does not help).
+1. Notes for the update
+    - <span class="red bold">Values that became 0 on a save on v7.3.17 to v7.3.19</span>: small values that earlier versions stored in the exponent form (for example "5.0E-5") were cut to the places of the column, to 0, when the record was saved on v7.3.17 to v7.3.19 (also when only another column was changed). After the update, check the list with `php artisan exment:fix-decimal-notation --all --restore-from-revisions --dry-run`, and look for rows that were set to 0 on purpose. For now, run it only with `--dry-run`; please rewrite the values after updating to v7.3.22 or later, in which this command is improved. If you cannot wait, please [contact us](https://exment.net/en/inquiry/). Only values whose data history is kept can be given back. On a site without data history, values that became 0 cannot be given back with this command. Please restore them from a backup. Values that a save on v7.3.19 or earlier cut to the places of the column without becoming 0 (for example 0.123456789 → 0.12) are not given back by this command; restore them from a backup ([#3348](https://github.com/exceedone/exment/pull/3348))
+    - <span class="red bold">Correction to the release note of v7.3.17</span>: it said that such values would be saved in plain digits on the next save. That was not right: values smaller than the places of the column became 0 ([#3348](https://github.com/exceedone/exment/pull/3348))
+    - <span class="red bold">Calculated columns worked out again from today's values</span>: Read-only calculated columns whose formula reads a value of another table (such as a price): if your site ran v7.3.7 to v7.3.19, saving an old record (also with only a memo changed, and its child rows) may have replaced its result with one worked out from today's value. To look, open the data history of such a record: it shows the value before and after each save. ([#3366](https://github.com/exceedone/exment/pull/3366))
+    - A script to find changed amounts (read only): `readonly_check_history.php`, in the Assets of the [release v7.3.20](https://github.com/exceedone/exment/releases/tag/v7.3.20) (SHA-256 `bfcf4702431f80f2814c1b9c07e671b3b47b6cf5490f4d1106d18b6597a9410e`). From the data history it lists saves of old records whose amount changed although nothing its formula reads in the record changed (CHANGED); rows of child tables edited in the form of the parent are looked at too. Put it in the folder of the site (next to `artisan`) and run, as the user of the site, `php readonly_check_history.php history YYYY-MM-DD > result.csv` (the day the site was updated to 7.3.7 to 7.3.19). It changes nothing. On Windows, run it in the Command Prompt (cmd), not in PowerShell. It cannot be used on hosting without a command line. The output is in English. Even when no CHANGED or TOTAL? line comes, lines such as `NO HISTORY` (a table without data history) and `HISTORY FULL` (older history removed by the limit: saves before the time shown cannot be told), and the numbers after `saves that could not be judged` and `totals not checked` in the last lines, mean that this part could not be checked. Please judge each one and correct it by hand. Afterwards, delete the script and the result files (.csv: they hold your data) from the folder of the site. ([#3366](https://github.com/exceedone/exment/pull/3366))
+    - <span class="red bold">Totals that kept the previous value</span>: on v7.3.16 to v7.3.19, a record saved at once after typing on a form with child rows may have kept the previous total. "TOTAL?" of `readonly_check_history.php` lists records made or changed since a date (also when a row was added, changed or deleted) whose total differs from the sum of their rows (`php readonly_check_history.php totals YYYY-MM-DD > totals.csv` lists only the totals; totals typed by hand appear too: look at each one); compare the others on the page. Please also check the totals of records edited by people who cannot see all child rows. Amounts worked out from a value of another table (unit price × quantity, for example) cannot be found by the script: compare them by eye where it matters ([#3375](https://github.com/exceedone/exment/pull/3375))
+    - <span class="red bold">Sites whose encryption key (APP_KEY) was already replaced</span>: the update does not repair them. Put the old key back from a backup of `.env`. Then the values saved with the new key after the replacement can in turn not be read: first keep a copy of the present `.env`, and enter those values again. We advise keeping a backup of `.env` (see the settings file under "Fixes") ([#3346](https://github.com/exceedone/exment/pull/3346))
+1. Fixes
+    - Decimal and currency columns: a value stored with more decimal places than the column has was cut on the next save of the record (edit form, API, import; also when only another column was changed). A value that the save does not change is now kept as it is stored, with all its digits, in plain digits ("5.0E-5" → "0.00005"). A changed value and a new record are cut to the places of the column as before. The screens still show the places of the column ([#3348](https://github.com/exceedone/exment/pull/3348))
+    - Read-only calculated columns: the formula was worked out again on every save. When it reads a value of another table (such as a price) that has changed since, saving an old record, even with only a memo changed, replaced the old result with one worked out from today's value, without a message; also in child rows. It is now worked out again only when a value of the record that the formula reads was changed, when the column is empty, and for a new record; otherwise the stored result stays ([#3366](https://github.com/exceedone/exment/pull/3366))
+    - Forms with child rows: saving at once after typing (a quantity, for example) could keep the previous total (since v7.3.16); the same for a calculation that uses a value of another table (unit price of the product × quantity, for example). The page now waits until the calculation has finished before it saves, and a read-only total is worked out from the rows when the record is saved. If the calculation does not finish, the page says so and does not save. When someone who could not see all child rows changed them, the total was saved as the total of the rows that person could see; a read-only total now counts all rows, also those the person cannot see. In forms where a formula with a function such as round(), or a column people can type in, uses the same rows or the total, it is the total of the rows shown on the page (as in the versions before). In such forms, let somebody who can see all rows save the record ([#3375](https://github.com/exceedone/exment/pull/3375))
+    - Settings file (`.env`): when several processes or requests wrote or read `.env` at the same time, the file could be damaged (lines lost, or the file emptied). On a site without `php artisan config:cache` (it was reported on Windows), the encryption key (`APP_KEY`) could also be replaced by a new one, and values encrypted before could then not be read. This needs writes at the same time. `.env` is now read and written under one lock, and an installed site never gets a new key by itself ([#3346](https://github.com/exceedone/exment/pull/3346))
+    - Rich text columns: a picture wider than the column could look stretched in height on the detail page. It now gets smaller in its own ratio. Pictures given another ratio on purpose are shown in their own ratio too ([#3374](https://github.com/exceedone/exment/pull/3374))
+    - File and image columns: on the edit form, after deleting a file or image with the trash button (also after pressing "Cancel" in the confirmation box), a message asking to select a file was shown even for a column that is not required, and the record could not be saved. It can now be saved (a required column still needs a file, as before). Saving right after the deletion no longer fails with a message that the record was updated ([#3376](https://github.com/exceedone/exment/pull/3376), [#3380](https://github.com/exceedone/exment/pull/3380))
+1. New command
+    - `php artisan exment:fix-decimal-notation {table?} [--all] [--dry-run] [--show=20] [--restore-from-revisions]`: rewrites decimal and currency values stored in the exponent form as plain digits (never computed or cut). `table` is the name or id of a table; `--all` runs it on all tables. With `--restore-from-revisions`, it also gives back values that a save on v7.3.17 to v7.3.19 cut to 0, from the data history. If the earlier value was small enough to become 0 at the places of the column, a 0 that a user set on purpose cannot be told apart and is given back too: for now, run it only with `--dry-run` and check the list for rows that were set to 0 on purpose; rewrite the values with v7.3.22 or later. `--dry-run` only counts and lists. Records are saved quietly (no new history, `updated_at` kept), records in the trash are included, and running it again changes nothing ([#3348](https://github.com/exceedone/exment/pull/3348))
+
+## v7.3.19 (2026/12/21)
+<span class="red bold">How to update</span>: take a backup, run your usual `composer update` (sites installed from the zip: replace the files with the new zip), then run `php artisan exment:update`. If the version does not go up, see [Updating Exment](/update_vs_upgrade).
+
+- No database migration.
+1. Fixes
+    - Updating data through the API with only some of the columns (`PUT api/data/{table}/{id}`): when the record had a very small value in a decimal or currency column (for example 0.00005), the update failed with 400. The columns that were not sent were validated in the exponent form (5.0E-5) and failed as "not a number". The columns that were not sent are now checked as the plain digits that are stored. The values do not change ([#3323](https://github.com/exceedone/exment/pull/3323))
+1. Improvements
+    - The work done for each page after logging in: the same work is no longer repeated within one request. The list of features is built once (before, it was built again dozens of times in one request), the plugin classes are made once per plugin and type, and the left menu is built once. What you see and how it works do not change ([#3332](https://github.com/exceedone/exment/pull/3332))
+
+## v7.3.18 (2026/12/19)
+<span class="red bold">This version includes a fix that improves security. We recommend updating soon.</span>
+
+<span class="red bold">How to update</span>: take a backup, run your usual `composer update` (sites installed from the zip: replace the files with the new zip), then run `php artisan exment:update`. If the version does not go up, see [Updating Exment](/update_vs_upgrade).
+
+- No database migration.
+1. Improvements
+    - Data export (CSV / XLSX, including views and child tables in a zip): v7.3.17 had made exports about 10% slower (the values of text columns were written twice). This is fixed: each value is written once, and the settings of each column are read once per column instead of once per cell. The exported files are the same as before. In our test (10,089 rows, median of 3 runs) compared with v7.3.16: CSV 47% less time on MySQL (11.10 → 5.90 s) and 54% less on MariaDB (13.50 → 6.19 s); XLSX 27% less on MySQL (18.14 → 13.31 s) and 37% less on MariaDB (20.70 → 13.00 s) ([#3305](https://github.com/exceedone/exment/pull/3305))
+    - Summary views and the dashboard on MariaDB: the SQL of summaries no longer uses the index on the deleted column, which MariaDB could pick for a slower plan. The results are the same. In our test (MariaDB, median of 5 runs) the summary view, the dashboard and the login were about 2–5% faster. Nothing changes on MySQL and other databases ([#3308](https://github.com/exceedone/exment/pull/3308))
+    - `/oauth/token`: the IP and country filters of the API, the maintenance mode and the rate limit now also apply to this URL, the same as on `<admin>/oauth/token` ([#3310](https://github.com/exceedone/exment/pull/3310))
+
+## v7.3.17 (2026/12/19)
+<span class="red bold">Correction (v7.3.20)</span>: this version said that values already stored as "5.0E-5" are saved in the plain form the next time the record is saved. That was not right: values smaller than the places of the column became 0 on that save. This is fixed in v7.3.20. To give back the values that became 0, see v7.3.20.
+
+<span class="red bold">How to update</span>: take a backup, run your usual `composer update` (sites installed from the zip: replace the files with the new zip), then run `php artisan exment:update`. If the version does not go up, see [Updating Exment](/update_vs_upgrade).
+
+- No database migration.
+1. Notes for the update
+    - <span class="red bold">Values already stored as "5.0E-5"</span> (saved by an earlier version): lists, record pages, the API, the edit form and CSV / XLSX exports show them as plain numbers. The stored data itself is not changed; it is saved in the plain form the next time the record is saved ([#3288](https://github.com/exceedone/exment/pull/3288))
+    - <span class="red bold">Values already saved as a different number</span> before this fix (for example 0.00005 saved as 5 in a column with 2 decimal places) are not corrected automatically. If needed, check the values of the affected columns and correct them ([#3288](https://github.com/exceedone/exment/pull/3288))
+1. Fixes
+    - Decimal and currency columns: a small value such as 0.00005 was saved in the exponent form ("5.0E-5"), and in a column with fewer decimal places it could become 5. Values are now saved as the digits given (form, import, API), cut after the set decimal places, and a calculated value is written without the exponent. The text of a decimal or currency value (lists, record pages, percent format, currency without number format) is plain text. CSV export writes a small decimal as its digits ("0.00005"), and XLSX export writes it as a number with a format of its digits ([#3288](https://github.com/exceedone/exment/pull/3288))
+    - Decimal and currency columns whose decimal places are not set: values are no longer cut (before, such a value could be cut to 0 places, 1.5 → 1). The column settings give 2 decimal places to a new column only; an existing column without decimal places shows an empty field and keeps none when its settings are saved again ([#3288](https://github.com/exceedone/exment/pull/3288))
+    - Data archive (`/admin/data_archive?tab=search`): on MariaDB, the search finds Japanese and other non-ASCII text. It works for archives already made; the archive files and the restore are not changed ([#3279](https://github.com/exceedone/exment/pull/3279))
+    - CSV import: text such as "12E3" or "1e5" in a text column was read as a number and saved as a different value. It is now imported as text; number and date columns are imported as before ([#3295](https://github.com/exceedone/exment/pull/3295))
+    - Export and re-import: values such as "-0" or "+5" in text columns were exported as numbers and became "0" or "5" when the file was imported again. Text columns are now exported as text. An XLSX file exported by Exment with small decimals (such as 0.00005) can now be imported again ([#3302](https://github.com/exceedone/exment/pull/3302))
+
 ## v7.3.16 (2026/12/17)
 <span class="red bold">This version includes fixes that improve security. We recommend updating soon.</span>
 
@@ -452,7 +583,7 @@ This version replaces 7.3.11, which was withdrawn. If you installed 7.3.11, just
 
 ## v7.3.0 (2026/12/01)
 - <span class="red bold">The first version of 7.3. It includes everything up to v7.2.10.</span>
-- How to update: <span class="red bold">from 7.2, `composer update` alone does not reach 7.3.</span> A site installed with composer runs `composer require "exceedone/exment:^7.3" "exceedone/exment-admin-core:^2.1" -W`, then `php artisan exment:update` (simplesoftwareio/simple-qrcode, no longer used, is removed automatically). A zip site is replaced. See "[Update to v7.3](/update/v7_3_0)". PHP 8.2 or later, Laravel 12.
+- How to update: <span class="red bold">from 7.2, `composer update` alone may not reach 7.3, depending on composer.json.</span> A site installed with composer runs `composer require "exceedone/exment:^7.3" "exceedone/exment-admin-core:^2.1" -W`, then `php artisan exment:update` (simplesoftwareio/simple-qrcode, no longer used, is removed automatically). A zip site is replaced. See "[Update to v7.3](/update/v7_3_0)". PHP 8.2 or later, Laravel 12.
 - There are new tables and new scheduled jobs. Run `exment:update` (the migrations) and keep cron (`php artisan schedule:run`) running.
 - <span class="red bold">All new features are off at first.</span> Turn them on in Feature Management (marked "off by default" below). After the update, the administrators get one bell notice "New features are available". See [here](/feature)
 - Requirements: PHP 8.2 to 8.4, MySQL 5.7.8 or later (8.0 recommended), MariaDB 10.2.7 or later (10.11 recommended), SQL Server 2016 or later.
@@ -601,7 +732,7 @@ This version replaces 7.3.11, which was withdrawn. If you installed 7.3.11, just
     - Names and other values in the messages of plugins and errors are shown as text ([#2332](https://github.com/exceedone/exment/pull/2332), [#2337](https://github.com/exceedone/exment/pull/2337))
 
 ## v7.2.18 (2026/12/17)
-<span class="red bold">How to update</span>: take a backup, run your usual `composer update` (sites installed from the zip: replace the files with the 7.2.18 zip), then run `php artisan exment:update`. The site stays on 7.2; it does not move to 7.3. If the version does not go up, see [Updating Exment](/update_vs_upgrade).
+<span class="red bold">How to update</span>: take a backup, run your usual `composer update` (sites installed from the zip: replace the files with the 7.2.18 zip), then run `php artisan exment:update`. To stay on 7.2, use the four lines in "B. By commands" of [Update](/update) (depending on composer.json, `composer update` alone moves the site to 7.3). If the version does not go up, see [Updating Exment](/update_vs_upgrade).
 
 - A maintenance version of 7.2. No database migration.
 1. Behaviour changes
@@ -614,7 +745,7 @@ This version replaces 7.3.11, which was withdrawn. If you installed 7.3.11, just
     - Security check: the list of known application keys covers all the download archives on exment.net ([#3202](https://github.com/exceedone/exment/pull/3202))
 
 ## v7.2.17 (2026/12/16)
-<span class="red bold">How to update</span>: take a backup, run your usual `composer update` (sites installed from the zip: replace the files with the 7.2.17 zip), then run `php artisan exment:update`. The site stays on 7.2; it does not move to 7.3. If the version does not go up, see [Updating Exment](/update_vs_upgrade).
+<span class="red bold">How to update</span>: take a backup, run your usual `composer update` (sites installed from the zip: replace the files with the 7.2.17 zip), then run `php artisan exment:update`. To stay on 7.2, use the four lines in "B. By commands" of [Update](/update) (depending on composer.json, `composer update` alone moves the site to 7.3). If the version does not go up, see [Updating Exment](/update_vs_upgrade).
 
 - A maintenance version of 7.2. No database migration.
 1. Security
@@ -627,7 +758,7 @@ This version replaces 7.3.11, which was withdrawn. If you installed 7.3.11, just
 
 This version replaces 7.2.15, which was withdrawn. If you installed 7.2.15, just update as usual.
 
-<span class="red bold">How to update</span>: take a backup, run your usual `composer update` (sites installed from the zip: replace the files with the 7.2.16 zip), then run `php artisan exment:update`. The site stays on 7.2; it does not move to 7.3. If you come from 7.2.14 or earlier, or the version does not go up, see [Updating Exment](/update_vs_upgrade).
+<span class="red bold">How to update</span>: take a backup, run your usual `composer update` (sites installed from the zip: replace the files with the 7.2.16 zip), then run `php artisan exment:update`. To stay on 7.2, use the four lines in "B. By commands" of [Update](/update) (depending on composer.json, `composer update` alone moves the site to 7.3). If you come from 7.2.14 or earlier, or the version does not go up, see [Updating Exment](/update_vs_upgrade).
 
 - No database migration.
 1. Updating
@@ -933,6 +1064,54 @@ This version replaces 7.2.15, which was withdrawn. If you installed 7.2.15, just
 1. Bug fixes
     - On Windows, backup and restore with 7-Zip could fail when a path had `%` or `!`, after the change in v7.1.2. The command is back as it was, and it checks that the password is only letters and digits ([#1855](https://github.com/exceedone/exment/pull/1855))
 
+## v7.1.6 (2026/12/22)
+- <span class="red bold">If your site ran v7.1.4 or v7.1.5 with forms that have read-only columns, please check your data after the update ("Notes for the update" below).</span> The 7.1 line gets security fixes only; this release is an exception, because data could be lost.
+- Take a backup first, then run in the folder of Exment (every 7.1.x, also sites installed from the official zip):
+
+    ```
+    php artisan down --render="errors::503"
+    composer require --no-update "exceedone/exment:~7.1.6"
+    composer update exceedone/exment exceedone/exment-admin-core
+    php artisan exment:update
+    php artisan migrate:status
+    php artisan up
+    ```
+
+    - Without `-W`. Not a plain `composer update` (`"^7.1"` would go to 7.3, and a fixed version would not move).
+    - On a production site (APP_ENV=production) `php artisan exment:update` asks "Are you sure you want to run this command?". **No is preselected**: press y, see that it shows "● Yes", then Enter. With Enter alone it says "Command cancelled." and the database isn't updated (run it again then).
+    - Run `php artisan up` after `php artisan migrate:status` shows nothing Pending. `composer show exceedone/exment` shows the version.
+    - With Composer 2.9.0 or 2.9.1, run `composer self-update` first. If `composer update` stops with "security advisories", see "B. By commands" in [Update](/update).
+    - The fixes of Laravel and the other packages come with a `composer update` afterwards (it does not go to 7.3).
+    - The update batch (ExmentUpdate…): on 7.1, use v1.4.1 or later (with v1.4.0 and older, the update of the database and the rest does not run to the end on 7.1); a site already updated with an older one runs `php artisan exment:update` once more. The file for Windows (ExmentUpdateWindows.bat) is still v1.4.0 (being checked): on Windows, update by the commands.
+    - There is no database migration from v7.1.2 or later (there are from older versions).
+- Sites on 7.1.4 or older that still have `aacotroneo/laravel-saml2` in composer.json update with these lines (without `-W`):
+
+    ```
+    php artisan down --render="errors::503"
+    composer remove --no-update aacotroneo/laravel-saml2
+    composer require --no-update "exceedone/exment:~7.1.6" "onelogin/php-saml:^4.6" "robrichards/xmlseclibs:^4.0.2"
+    composer update exceedone/exment exceedone/exment-admin-core onelogin/php-saml robrichards/xmlseclibs
+    php artisan exment:update
+    php artisan migrate:status
+    php artisan up
+    ```
+
+- On servers where commands of composer cannot be used, replace the files with **`exment_v7_1_6.zip`**. <span class="red bold">Do not unpack it over the present folder, nor next to it (its .env would replace yours).</span> Unpack it somewhere else, put the site into maintenance, copy the present `storage`, `.env`, `app/Exment`, `app/Admin` and the files of `public` and `config` you added or changed into it, swap the folders and run `php artisan exment:update`. See "D. Replacing the files with the zip" in [Update](/update). Sites with packages added with composer: use the composer steps. Not `exment.zip`, which is always the latest version and does not update a 7.1 site.
+- Until you can update: make read-only calculated columns normal (not read-only) in the form ("display only" does not store the result of the calculation). Set file and image columns to "display only" (the form is then saved, and files are not lost in this way). Meanwhile, after changing a quantity or the like, click outside the field and save only after the amount or total on the page has changed (saving at once may keep the previous amount).
+- Known: after pressing the trash button of a file (also when you choose "Cancel"), reload the page, then make your other changes and save (it will be corrected in the next version).
+- Known: in a public form that uses values in its URL, a value the page cannot show (such as one that is not among the choices) given for a read-only column may be saved although it is not shown. It will be corrected in the next version.
+- If you unpacked the zip as root, give all folders of the table (`storage`, `bootstrap/cache`, `.env`, and also `config`, `app`, `public`, `resources`) to the user of the web server (otherwise HTTP 500). After the update the dashboard still says that a new version is available: that is not a failure.
+1. Notes for the update
+    - <span class="red bold">Files that are gone</span>: when a record could not be saved and a file or image was replaced in the same save, the file before may have been deleted from the disk (also when files are kept on S3; the record still points to it). Put the file from a backup taken before back at the same path, and the link opens again ([#3369](https://github.com/exceedone/exment/pull/3369))
+    - <span class="red bold">Calculated values that are wrong</span>: read-only calculated columns stayed empty on a new record and kept their old value on an edit. Empty ones: open the record and save it (the page still shows it empty). Old values: opening and saving is not enough; type another value in a column the formula reads, then the right one again, see the result change, and save (the same number again is not enough). If the formula reads a value of another table (such as a price), today's value is used: look at records that need the value of their time. Formulas with % or functions and sums over child rows: enter the source value again and save ([#3369](https://github.com/exceedone/exment/pull/3369))
+    - <span class="red bold">Empty read-only columns</span>: records that were copied, and records from a public form with values in its URL ([#3369](https://github.com/exceedone/exment/pull/3369))
+    - A script to find them (read only): `readonly_check.php` (in the Assets of the [release v7.1.6](https://github.com/exceedone/exment/releases/tag/v7.1.6), SHA-256 `b2c914b551d62df67489231b980d6f6f3d3461d141574d897def174657b78985`). Put it next to `artisan` and run it as the user of the site: `php readonly_check.php files|calc|empty YYYY-MM-DD` (the day the site was updated to v7.1.4 or v7.1.5). The result is CSV (it opens in Excel). `files` lists GONE (the row is there, the file is not), NO ROW (the row is gone too) and UNUSED (files without a record); it lists files missing for any reason, and does not look at the trash. `calc`, after the update, lists DIFFERENT, EMPTY and NOT CHECKED (do not change records whose formula reads another table without looking). `empty` is a hint only. It changes nothing in the database or on the disk
+1. Fixes
+    - Forms with a read-only file or image column: a record that has a file could not be saved (with a column of several files, also without a file; also new records and public forms). In that failed save, a file of an editable single-file or image column of the same form that was replaced was deleted from the disk. Read-only files themselves and the other values were not affected ([#3369](https://github.com/exceedone/exment/pull/3369))
+    - Read-only calculated columns: they kept their old value on an edit and stayed empty on a new record, without an error. When the record is saved, the formula is now worked out again on the server if a value it reads was changed, if the column is empty, and for a new record; otherwise the stored value stays, also when a value in another table has changed since (as before 7.1.4). Formulas that only the page can work out (%, functions such as round()) and sums over child rows are saved as the page sends them ([#3369](https://github.com/exceedone/exment/pull/3369))
+    - Copied records and values given in the URL of a public form: read-only columns were stored empty ([#3369](https://github.com/exceedone/exment/pull/3369))
+    - Restore: the paths of the executables of the site (`EXMENT_MYSQL_BIN_DIR`, `EXMENT_COMPOSER_PATH`) are no longer overwritten by the values in the backup's `.env` ([#3001](https://github.com/exceedone/exment/pull/3001))
+
 ## v7.1.5 (2026/12/13)
 - <span class="red bold">Security fixes only.</span> The 7.1 line gets security fixes only, until 2027-03-31. We recommend moving to 7.3 or 8.0.
 - Follow "Notes for the update" below, then run `composer update` and `php artisan exment:update` (or replace a zip site). The database is not updated.
@@ -1054,6 +1233,54 @@ This version replaces 7.2.15, which was withdrawn. If you installed 7.2.15, just
 1. Security
     - Record permissions are checked in the data API and the data update operations (the same fix as v7.0.1) ([#1782](https://github.com/exceedone/exment/pull/1782))
 
+## v7.0.9 (2026/12/22)
+- <span class="red bold">If your site ran v7.0.7 or v7.0.8 with forms that have read-only columns, please check your data after the update ("Notes for the update" below).</span> The 7.0 line gets security fixes only; this release is an exception, because data could be lost.
+- Take a backup first, then run in the folder of Exment (every 7.0.x, also sites installed from the official zip):
+
+    ```
+    php artisan down --render="errors::503"
+    composer require --no-update "exceedone/exment:~7.0.9"
+    composer update exceedone/exment exceedone/exment-admin-core
+    php artisan exment:update
+    php artisan migrate:status
+    php artisan up
+    ```
+
+    - Without `-W`. Not a plain `composer update` (`"^7.0"` would go to 7.3, and a fixed version would not move).
+    - On a production site (APP_ENV=production) `php artisan exment:update` asks "Are you sure you want to run this command?". **No is preselected**: press y, see that it shows "● Yes", then Enter. With Enter alone it says "Command cancelled." and the database isn't updated (run it again then).
+    - Run `php artisan up` after `php artisan migrate:status` shows nothing Pending. `composer show exceedone/exment` shows the version.
+    - With Composer 2.9.0 or 2.9.1, run `composer self-update` first. If `composer update` stops with "security advisories", see "B. By commands" in [Update](/update).
+    - The fixes of Laravel and the other packages come with a `composer update` afterwards (it does not go to 7.3).
+    - The update batch (ExmentUpdate…): on 7.0, use v1.4.1 or later (with v1.4.0 and older, the update of the database and the rest does not run to the end on 7.0); a site already updated with an older one runs `php artisan exment:update` once more. The file for Windows (ExmentUpdateWindows.bat) is still v1.4.0 (being checked): on Windows, update by the commands.
+    - There is no database migration from v7.0.4 or later (there are from older versions).
+- Sites on 7.0.7 or older that still have `aacotroneo/laravel-saml2` in composer.json update with these lines (without `-W`):
+
+    ```
+    php artisan down --render="errors::503"
+    composer remove --no-update aacotroneo/laravel-saml2
+    composer require --no-update "exceedone/exment:~7.0.9" "onelogin/php-saml:^4.6" "robrichards/xmlseclibs:^4.0.2"
+    composer update exceedone/exment exceedone/exment-admin-core onelogin/php-saml robrichards/xmlseclibs
+    php artisan exment:update
+    php artisan migrate:status
+    php artisan up
+    ```
+
+- On servers where commands of composer cannot be used, replace the files with **`exment_v7_0_9.zip`**. <span class="red bold">Do not unpack it over the present folder, nor next to it (its .env would replace yours).</span> Unpack it somewhere else, put the site into maintenance, copy the present `storage`, `.env`, `app/Exment`, `app/Admin` and the files of `public` and `config` you added or changed into it, swap the folders and run `php artisan exment:update`. See "D. Replacing the files with the zip" in [Update](/update). Sites with packages added with composer: use the composer steps. Not `exment.zip`, which is always the latest version and does not update a 7.0 site.
+- Until you can update: make read-only calculated columns normal (not read-only) in the form ("display only" does not store the result of the calculation). Set file and image columns to "display only" (the form is then saved, and files are not lost in this way). Meanwhile, after changing a quantity or the like, click outside the field and save only after the amount or total on the page has changed (saving at once may keep the previous amount).
+- Known: after pressing the trash button of a file (also when you choose "Cancel"), reload the page, then make your other changes and save (it will be corrected in the next version).
+- Known: in a public form that uses values in its URL, a value the page cannot show (such as one that is not among the choices) given for a read-only column may be saved although it is not shown. It will be corrected in the next version.
+- If you unpacked the zip as root, give all folders of the table (`storage`, `bootstrap/cache`, `.env`, and also `config`, `app`, `public`, `resources`) to the user of the web server (otherwise HTTP 500). After the update the dashboard still says that a new version is available: that is not a failure.
+1. Notes for the update
+    - <span class="red bold">Files that are gone</span>: when a record could not be saved and a file or image was replaced in the same save, the file before may have been deleted from the disk (also when files are kept on S3; the record still points to it). Put the file from a backup taken before back at the same path, and the link opens again ([#3368](https://github.com/exceedone/exment/pull/3368))
+    - <span class="red bold">Calculated values that are wrong</span>: read-only calculated columns stayed empty on a new record and kept their old value on an edit. Empty ones: open the record and save it (the page still shows it empty). Old values: opening and saving is not enough; type another value in a column the formula reads, then the right one again, see the result change, and save (the same number again is not enough). If the formula reads a value of another table (such as a price), today's value is used: look at records that need the value of their time. Formulas with % or functions and sums over child rows: enter the source value again and save ([#3368](https://github.com/exceedone/exment/pull/3368))
+    - <span class="red bold">Empty read-only columns</span>: records that were copied, and records from a public form with values in its URL ([#3368](https://github.com/exceedone/exment/pull/3368))
+    - A script to find them (read only): `readonly_check.php` (in the Assets of the [release v7.0.9](https://github.com/exceedone/exment/releases/tag/v7.0.9), SHA-256 `b2c914b551d62df67489231b980d6f6f3d3461d141574d897def174657b78985`). Put it next to `artisan` and run it as the user of the site: `php readonly_check.php files|calc|empty YYYY-MM-DD` (the day the site was updated to v7.0.7 or v7.0.8). The result is CSV (it opens in Excel). `files` lists GONE (the row is there, the file is not), NO ROW (the row is gone too) and UNUSED (files without a record); it lists files missing for any reason, and does not look at the trash. `calc`, after the update, lists DIFFERENT, EMPTY and NOT CHECKED (do not change records whose formula reads another table without looking). `empty` is a hint only. It changes nothing in the database or on the disk
+1. Fixes
+    - Forms with a read-only file or image column: a record that has a file could not be saved (with a column of several files, also without a file; also new records and public forms). In that failed save, a file of an editable single-file or image column of the same form that was replaced was deleted from the disk. Read-only files themselves and the other values were not affected ([#3368](https://github.com/exceedone/exment/pull/3368))
+    - Read-only calculated columns: they kept their old value on an edit and stayed empty on a new record, without an error. When the record is saved, the formula is now worked out again on the server if a value it reads was changed, if the column is empty, and for a new record; otherwise the stored value stays, also when a value in another table has changed since (as before 7.0.7). Formulas that only the page can work out (%, functions such as round()) and sums over child rows are saved as the page sends them ([#3368](https://github.com/exceedone/exment/pull/3368))
+    - Copied records and values given in the URL of a public form: read-only columns were stored empty ([#3368](https://github.com/exceedone/exment/pull/3368))
+    - Restore: the paths of the executables of the site (`EXMENT_MYSQL_BIN_DIR`, `EXMENT_COMPOSER_PATH`) are no longer overwritten by the values in the backup's `.env` ([#3000](https://github.com/exceedone/exment/pull/3000))
+
 ## v7.0.8 (2026/12/13)
 - <span class="red bold">Security fixes only.</span> The 7.0 line gets security fixes only, until 2027-03-31. We recommend moving to 7.3 or 8.0.
 - Follow "Notes for the update" below, then run `composer update` and `php artisan exment:update` (or replace a zip site). The database is not updated.
@@ -1167,6 +1394,45 @@ This version replaces 7.2.15, which was withdrawn. If you installed 7.2.15, just
     - Passwords hashed with a hashing cost different from the current setting are now re-hashed automatically at login. Details [here](/update/v7_0_0)
     - Changed "Reload" on the data list to "Auto refresh" (off / 30 seconds / 1 minute / 5 minutes). Details [here](/data_grid_tools?id=auto-refresh)
     - Changed the location of the admin library assets (CSS, JavaScript, etc.) from "public/vendor/laravel-admin" to "public/vendor/open-admin". Details [here](/update/v7_0_0)
+
+## v6.2.23 (2026/12/22)
+- <span class="red bold">If your site ran v6.2.21 or v6.2.22 with forms that have read-only columns, please check your data after the update ("Notes for the update" below).</span> The 6.2 line gets security fixes only; this release is an exception, because data could be lost.
+- <span class="red bold">Take a backup first, then update every 6.2 site with these three lines in the folder of Exment.</span>
+
+    ```
+    composer require --no-update "exceedone/exment:~6.2.23"
+    composer update exceedone/exment exceedone/laravel-admin
+    php artisan exment:update
+    ```
+
+    - Without `-W`. A plain `composer update` may stop because of security advisories (newer versions of Composer), or not move a site whose version is fixed (the official zip).
+    - <span class="red bold">On a production site (APP_ENV=production) `php artisan exment:update` asks "Are you sure you want to run this command?".</span> **No is preselected**: press y, see that it shows "● Yes", then Enter. With Enter alone it says "Command cancelled." and the database isn't updated (run it again then).
+    - Finally run `php artisan migrate:status`: when nothing is Pending, the update is complete.
+    - With Composer 2.9.0 or 2.9.1, run `composer self-update` first.
+    - On 6.2, 7.0 and 7.1, use the update batch (ExmentUpdate...) v1.4.1 or later (older ones do not finish the update of the database). If you have used an older one, run `php artisan exment:update` once more. The file for Windows (ExmentUpdateWindows.bat) is still v1.4.0 (being checked): on Windows, update by the commands.
+    - There is no database migration from v6.2.14 or later (there are from older versions). `php artisan exment:update` may add one menu item (the system performance log).
+- Sites that still have `aacotroneo/laravel-saml2` update with these four lines (without `-W`):
+
+    ```
+    composer remove --no-update aacotroneo/laravel-saml2
+    composer require --no-update "exceedone/exment:~6.2.23" "onelogin/php-saml:^4.6" "robrichards/xmlseclibs:^4.0.2"
+    composer update exceedone/exment exceedone/laravel-admin onelogin/php-saml robrichards/xmlseclibs
+    php artisan exment:update
+    ```
+
+- Sites installed from the zip replace the files with **`exment_v6_2_23.zip`** (not `exment.zip`, which is always the latest version, 7.3 at present, and does not update a 6.2 site). <span class="red bold">Do not unpack it over the present folder, nor next to it (its .env would replace yours).</span> Unpack it somewhere else, put the site into maintenance, copy the present `storage`, `.env`, `app/Exment`, `app/Admin` and the files of `public` and `config` you added or changed into it, swap the folders and run `php artisan exment:update`. Keep the old folder. See "D. Replacing the files with the zip" in [Update](/update). Sites with packages added with composer: use the composer steps.
+- Until you can update: make read-only calculated columns normal (not read-only) in the form ("display only" does not store the result of the calculation). Set file and image columns to "display only" (the form is then saved, and files are not lost in this way). Meanwhile, after changing a quantity or the like, click outside the field and save only after the amount or total on the page has changed (saving at once may keep the previous amount).
+- Known: after pressing the trash button of a file (also when you choose "Cancel"), reload the page, then make your other changes and save (it will be corrected in the next version).
+1. Notes for the update
+    - <span class="red bold">Files that are gone</span>: when a record could not be saved and a file or image was replaced in the same save, the file before may have been deleted from the disk (also when files are kept on S3; the record still points to it). Put the file from a backup taken before back at the same path, and the link opens again ([#3364](https://github.com/exceedone/exment/pull/3364))
+    - <span class="red bold">Calculated values that are wrong</span>: read-only calculated columns stayed empty on a new record and kept their old value on an edit. Empty ones: open the record and save it (the page still shows it empty). Old values: opening and saving is not enough; type another value in a column the formula reads, then the right one again, see the result change, and save (the same number again is not enough). If the formula reads a value of another table (such as a price), today's value is used: look at records that need the value of their time. Formulas with % or functions and sums over child rows: enter the source value again and save ([#3364](https://github.com/exceedone/exment/pull/3364))
+    - <span class="red bold">Empty read-only columns</span>: records that were copied, and records from a public form with values in its URL ([#3364](https://github.com/exceedone/exment/pull/3364))
+    - A script to find them (read only): `readonly_check.php` (in the Assets of the [release v6.2.23](https://github.com/exceedone/exment/releases/tag/v6.2.23), SHA-256 `b2c914b551d62df67489231b980d6f6f3d3461d141574d897def174657b78985`). Put it next to `artisan` and run it as the user of the site: `php readonly_check.php files|calc|empty YYYY-MM-DD` (the day the site was updated to v6.2.21 or v6.2.22). The result is CSV (it opens in Excel). `files` lists GONE (the row is there, the file is not), NO ROW (the row is gone too) and UNUSED (files without a record); it lists files missing for any reason, and does not look at the trash. `calc`, after the update, lists DIFFERENT, EMPTY and NOT CHECKED (do not change records whose formula reads another table without looking). `empty` is a hint only. It changes nothing in the database or on the disk
+1. Fixes
+    - Forms with a read-only file or image column: a record that has a file could not be saved (with a column of several files, also without a file; also new records and public forms). In that failed save, a file of an editable single-file or image column of the same form that was replaced was deleted from the disk. Read-only files themselves and the other values were not affected ([#3364](https://github.com/exceedone/exment/pull/3364))
+    - Read-only calculated columns: they kept their old value on an edit and stayed empty on a new record, without an error. When the record is saved, the formula is now worked out again on the server if a value it reads was changed, if the column is empty, and for a new record; otherwise the stored value stays, also when a value in another table has changed since (as before 6.2.21). Formulas that only the page can work out (%, functions such as round()) and sums over child rows are saved as the page sends them ([#3364](https://github.com/exceedone/exment/pull/3364))
+    - Copied records and values given in the URL of a public form: read-only columns were stored empty ([#3364](https://github.com/exceedone/exment/pull/3364))
+    - Restore: the paths of the executables of the site (`EXMENT_MYSQL_BIN_DIR`, `EXMENT_COMPOSER_PATH`) are no longer overwritten by the values in the backup's `.env` ([#2999](https://github.com/exceedone/exment/pull/2999))
 
 ## v6.2.22 (2026/12/13)
 - <span class="red bold">Security fixes only.</span> The 6.2 line gets security fixes only, until 2027-03-31. We recommend moving to 7.3 or 8.0.

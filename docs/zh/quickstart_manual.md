@@ -48,6 +48,7 @@ composer config audit.ignore PKSA-2q83-1815-s24b
 | 项目 | 说明 |
 |---|---|
 | DB_CONNECTION | 您使用的数据库是 MySQL、MariaDB 还是 SQL Server，值不同 |
+| 表名前缀（DB_PREFIX） | 不能使用。请保持为空（`config/database.php` 中的 `prefix` 也一样） |
 | APP_TIMEZONE、APP_LOCALE | 语言和时区。请在安装之前填入值 |
 | SESSION_DRIVER、CACHE_STORE、QUEUE_CONNECTION | 会话、缓存、队列的设置。请改成下面的值（理由请看紧接着的说明） |
 

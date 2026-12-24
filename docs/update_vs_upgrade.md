@@ -5,7 +5,7 @@ To bring Exment to a new version, you only need to remember **one command**:
 php artisan exment:update
 ~~~
 
-Run it after your usual `composer update` (sites installed from the zip: after replacing the files with the zip of the new version), on the server, in the Exment folder (where `artisan` is). Take a backup first. For the whole flow of an update, see [Update](/update).
+Run it after your usual `composer update` (sites installed from the zip: after replacing the files with the zip of the same line as now; for a 7.3 site, `exment_v7_3_<number>.zip`, in the 7.3 row of the [download page](https://exment.net/download/). `exment.zip` is always the zip of the latest version, which can be another line, so do not use it to update a 7.3 site; for 8.0, see "Does this also move a site from 7.3 to 8.0?" below), on the server, in the Exment folder (where `artisan` is). Take a backup first. For the whole flow of an update, see [Update](/update).
 
 ## What to run, by version (quick answer)
 <!-- The quick answer is here only. To change the recommendation, change this table only. -->
@@ -47,6 +47,7 @@ composer config audit.ignore PKSA-2q83-1815-s24b && composer remove --no-update 
 It goes on without asking "Go on?". **From 7.3.12, 7.2.16 and 8.0, `exment:update` does not ask, so it is not needed** (adding it does no harm).
 
 - On 7.3.10 / 7.2.14 or earlier, a production site (`APP_ENV=production` in `.env`, which every site installed from the screen has) is asked "Update the database now?", and where nobody can answer (a script, cron, the auto update, SSH without a terminal) it stops without changing anything. So add `--force` on those versions.
+- `--force` cannot be used on 6.2, 7.0 and 7.1: there, run `php artisan exment:update`, then `php artisan migrate --force`.
 
 ## If you update automatically
 If you run exment.net's update files (ExmentUpdateLinux.sh and so on) automatically with cron or Task Scheduler: files downloaded before December 14, 2026 may have stopped just before the database update. Replace the file with the new one (line 2 says `v1.4.0` or later) and run it once yourself. How to tell: [If you update automatically](/update_auto_force).

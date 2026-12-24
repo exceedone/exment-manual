@@ -22,41 +22,50 @@ Exment を新しいバージョンにアップデートする手順を説明し�
 
 ※ 後述の「アップデートバッチ」を使用する場合は、バッチが自動でバックアップを取ります。
 
+※ MySQL のサーバーで、自分で `mysqldump` を使ってダンプを取るサイトは、先に[自分で mysqldump を使うとき](/ja/backup?id=mysqldump-mysql)をお読みください。
+
 ## 3. アップデートする
 ### どの手順を使うか
 現在のバージョンと、アップデート先のバージョンによって決まります。
 
 | 現在のバージョン | 手順 |
 |---|---|
-| **v7.x**（v7 の中でアップデートする） | 下記の「[ふつうのアップデート](/ja/update?id=ふつうのアップデート)」でアップデートできます。<span class="red bold">ただし、v7.2.x から v7.3.0 以上にする場合は「[v7.3 へのアップデート](/ja/update/v7_3_0)」</span>をご覧ください（`composer update` だけでは v7.2 のままです） |
+| **6.2 の中で上げる**（6.2.x → 6.2.23） | 下の「v6.x 以下から v7 へ」ではありません。[リリースノート](/ja/release_note)の v6.2.23 のコマンド（3 行）か、下記の「D. zip で差しかえる」で行います |
+| **7.0・7.1 の中で上げる**（7.0.x → 7.0.9、7.1.x → 7.1.6） | ふつうの `composer update` ではなく、下記の「B. コマンドで行う」の 4 行か、[リリースノート](/ja/release_note)の v7.0.9・v7.1.6 のコマンドか、下記の「D. zip で差しかえる」で行います |
+| **v7.x**（v7 の中でアップデートする） | 下記の「[ふつうのアップデート](/ja/update?id=ふつうのアップデート)」でアップデートできます。<span class="red bold">ただし、v7.2.x から v7.3.0 以上にする場合は「[v7.3 へのアップデート](/ja/update/v7_3_0)」</span>をご覧ください（composer.json の書き方によっては、`composer update` だけでは v7.2 のままです） |
 | <span class="red bold">**v7.3.x → v8.0.0 以上**</span> | <span class="red bold">「[v8.0 へのアップデート](/ja/update/v8_0_0)」の 3 つの手順</span>で上げてください（PHP 8.3 以上・Laravel 13 になるため、`composer update` だけでは v7.3 のままです。v7.4 は v8.0 になりました） |
-| **v6.x 以下** | 先に、下記の「[古い版から上げるとき](/ja/update?id=古い版から上げるとき)」の手順が必要です |
+| **v6.x 以下から v7 へ** | 先に、下記の「[古い版から上げるとき](/ja/update?id=古い版から上げるとき)」の手順が必要です |
 
 - v7.0.x から v7.1.0 以上にアップデートすると、<span class="red bold">画面のデザインが「モダン」に変わります。</span>以前の表示に戻す場合は、「システム設定」の[画面のデザイン](/ja/system_setting?id=画面のデザイン)で「クラシック」を選択してください。
 
 ### ふつうのアップデート
-方法は 3 つあります。どの方法でも、処理の内容は同じです（バックアップ → 新しいプログラムの取得 → データベースの更新）。
+方法は 4 つあります。どの方法でも、処理の内容は同じです（バックアップ → 新しいプログラムの取得 → データベースの更新）。
 
 | 方法 | 適したケース |
 |---|---|
 | **A. アップデートバッチ（おすすめ）** | サーバーでファイルを 1 つ実行するだけで済ませたい |
 | **B. コマンドで行う** | 1 つずつ自分で実行したい |
 | **C. 自動アップデート** | 毎日、自動で最新のバージョンにしたい（[自動アップデート](/ja/update_auto)） |
+| **D. zip で差しかえる** | composer のコマンドを使えない（zip で入れたサイト） |
 
 **7.3.10・7.2.14 以前のサイト**は、最初の 1 回だけ、別の手順が要ることがあります（いつもの手順では、エラーが出ずに前の版のままになったり、Composer 2.9 以上で `composer update` が止まったりします）。手順は[Exment の更新](/ja/update_vs_upgrade)の早見表をご覧ください。
 
 #### A. アップデートバッチ（おすすめ）
+> <span class="red bold">Exment 6.2・7.0・7.1 のサイトへ</span>：2 行目が `v1.4.1` 以上のアップデートバッチをお使いください（Linux・Xserver・さくら）。Windows 用（ExmentUpdateWindows.bat）は、まだ `v1.4.0` です。Windows 用は確かめ中です。6.2・7.0・7.1 のサイトは、コマンドで更新してください。それより前のバッチで更新したサイトは、`php artisan exment:update` をもう 1 回実行し（確認の質問が出たら yes）、`php artisan migrate:status` に Pending が残っていないことを確かめてください。
+
 **(1) バッチをダウンロードする（初回のみ）**
 
 Exment をインストールしたフォルダー（プロジェクトのルートディレクトリ）に配置します。
 
 | サーバー | 手順 |
 |---|---|
-| Windows | [ExmentUpdateWindows.bat](https://exment.net/downloads/cmd/ExmentUpdateWindows.bat) をダウンロードして、フォルダーに配置する |
+| Windows | ExmentUpdateWindows.bat（準備中） |
 | Linux | 下記のコマンド（`ExmentUpdateLinux.sh`） |
 | Xserver | 下記のコマンド（`ExmentUpdateLinuxXserver.sh`） |
 | さくらインターネット | 下記のコマンド（`ExmentUpdateLinuxSakura.sh`） |
 | Mac | [ExmentUpdateLinux.sh](https://exment.net/downloads/cmd/ExmentUpdateLinux.sh) をダウンロードしてフォルダーに配置し、`chmod 775 ExmentUpdateLinux.sh` を実行する |
+
+Windows 用のファイル（ExmentUpdateWindows.bat、`v1.4.0`）は準備中です。直した版を公開するまで、使わないでください。タスク スケジューラなどで自動で動かしている場合は、自動の実行を止めてください。Windows のサイトは、コマンドで更新してください（下の「B. コマンドで行う」）。
 
 Linux・Xserver・さくらインターネットの場合は、フォルダー内で次のコマンドを実行します（お使いのサーバーの 2 行のみ）。
 
@@ -75,7 +84,7 @@ chmod 775 ExmentUpdateLinuxSakura.sh
 ~~~
 
 ※ 2021 年 4 月 13 日より前にダウンロードしたバッチをお使いの場合は、新しいものに差し替えてください。  
-※ <span class="red bold">2026 年 12 月 14 日より前にダウンロードしたバッチを、cron やタスク スケジューラで自動で動かしている場合は、データベースの更新の手前で止まっていることがあります。</span>新しいもの（2 行目が `v1.4.0` 以上）に差し替えて、一度だけ自分で実行してください（[自動で更新している方へ](/ja/update_auto_force)）。
+※ <span class="red bold">2026 年 12 月 14 日より前にダウンロードしたバッチを、cron やタスク スケジューラで自動で動かしている場合は、データベースの更新の手前で止まっていることがあります。</span>新しいもの（2 行目が `v1.4.0` 以上。Exment 6.2・7.0・7.1 のサイトは `v1.4.1` 以上）に差し替えて、一度だけ自分で実行してください（[自動で更新している方へ](/ja/update_auto_force)）。
 
 **(2) バッチを実行する**
 
@@ -90,9 +99,6 @@ sh ExmentUpdateLinuxXserver.sh
 
 # さくらインターネット
 sh ExmentUpdateLinuxSakura.sh
-
-# Windows
-ExmentUpdateWindows.bat
 ~~~
 
 バッチは、次の処理を順に実行します。
@@ -100,6 +106,8 @@ ExmentUpdateWindows.bat
 - データのバックアップ
 - 新しいプログラムの取得と置き換え
 - データベースの更新
+
+Exment 6.2・7.0・7.1 のサイトは、2 行目が `v1.4.1` 以上のバッチをお使いください（ほかの版は `v1.4.0` 以上）。v1.4.1 は、これらの版でもデータベースを更新します。Windows 用（ExmentUpdateWindows.bat）は、まだ `v1.4.0` です。Windows 用は確かめ中です。6.2・7.0・7.1 のサイトは、コマンドで更新してください。また、6.2 で新しい Composer（2.9 以上）が `composer update` を止めたときは、Exment だけを更新します（Laravel などは上がりません）。
 
 #### B. コマンドで行う
 先に、上記の「2. バックアップを取る」を行ってください。  
@@ -111,7 +119,34 @@ composer update
 php artisan exment:update
 ~~~
 
+**7.2・7.1・7.0 のまま更新するとき**は、上のコマンドの代わりに、次の 4 行を実行してください（7.1 は `~7.1.0`、7.0 は `~7.0.0` と書きます）。composer.json の書き方によっては、`composer update` だけで、7.3 などの新しい系列に上がります。
+
+~~~
+composer require --no-update "exceedone/exment:~7.2.0"
+composer config audit.ignore PKSA-2q83-1815-s24b
+composer update
+php artisan exment:update
+~~~
+
+- 2 行目は、番号の並びを書き直します。config → audit → ignore に自分で入れた番号は消えます。あるときは、全部の番号を空白で区切って、1 つのコマンドに書いてください。
+- composer.json に `aacotroneo/laravel-saml2` が残っているサイトは、[リリースノート](/ja/release_note)のコマンド（7.1・7.0）か、[Exment の更新](/ja/update_vs_upgrade)のコマンド（7.2）を使ってください。
+- 7.1・7.0 の本番のサイト（APP_ENV=production）では、`php artisan exment:update` が「Are you sure you want to run this command?」と聞きます。はじめは No なので、y を押して「● Yes」になったのを見てから Enter を押してください。そのまま Enter を押すと「Command cancelled.」と出て、データベースは更新されません（そのときは、もう一度実行してください）。
+
+**6.2 のサイト**は、次の 3 行です。`-W` は付けません。名前を書かない `composer update` も使いません。
+
+~~~
+composer require --no-update "exceedone/exment:~6.2.0"
+composer update exceedone/exment exceedone/laravel-admin
+php artisan exment:update
+~~~
+
+- composer.json に `aacotroneo/laravel-saml2` が残っているサイトは、[リリースノート](/ja/release_note)の v6.2.23 にある、そのサイト用の 4 行を使ってください。
+- 6.2 の本番のサイト（APP_ENV=production）では、`php artisan exment:update` が「Are you sure you want to run this command?」と聞きます。はじめは No なので、y を押して「● Yes」になったのを見てから Enter を押してください。そのまま Enter を押すと「Command cancelled.」と出て、データベースは更新されません（そのときは、もう一度実行してください）。
+
+どの場合も、最後に 2 つ確かめてください。`php artisan migrate:status` に Pending がないこと（版だけを見ても、データベースが更新されたかは分かりません）と、`composer show exceedone/exment` の版です。その系列のいちばん新しい版になっていないときは、その版の[リリースノート](/ja/release_note)をご覧ください。
+
 - 新しいバージョンの公開直後は、まだ取得できない場合があります。その場合は、10〜20 分待ってから、もう一度実行してください。
+- （7.0〜7.3 のサイト）`composer update` が「security advisories」と出て止まるときは、composer.json の config → audit → ignore を見てください。何もなければ、`composer config audit.ignore PKSA-2q83-1815-s24b` を実行してからやり直します。もう番号が書いてあるときは、消えないように、その並びに書き足してください（tcpdf の知らせです。公式の zip のサイトには、はじめから入っています）。止まっても、サイトは前の版のままです。7.3.12 以降のサイトは、そのまま `php artisan exment:update` を実行しても、これを直して更新します。
 - スクリプトや cron から動かすときは、[Exment の更新](/ja/update_vs_upgrade)の早見表をご覧ください（版によっては付けるものがあります）。
 
 **レンタルサーバー（Xserver など）のとき**
@@ -124,6 +159,32 @@ php artisan exment:update
 
 - 自動アップデートでアップデートできるのは、「ふつうのアップデート」の範囲のみです。**v6 から v7 のような、メジャーバージョンをまたぐアップデートはできません**。詳しくは、下記の「[版の番号と、上がる範囲](/ja/update?id=版の番号と、上がる範囲)」をご覧ください。
 
+#### D. zip で差しかえる（composer のコマンドを使えないとき）
+zip で入れたサイトは、バックアップを取ってから次のとおりにします。使う zip は、今の版の系列のものです（6.2 のサイトは `exment_v6_2_23.zip` など。[ダウンロード](https://exment.net/download/)の表をご覧ください）。
+
+<span class="red bold">今のフォルダーの上にも、となりにも展開しないでください（zip の中の `.env` で、データベースの設定と `APP_KEY` が置きかわります。zip の中のフォルダーの名前は `exment` なので、となりで展開しても上書きになります）。</span>
+
+1. zip を `/tmp` など、別のフォルダーで展開します。
+2. 今のサイトで、メンテナンスの表示にします。
+
+    ```
+    php artisan down --render="errors::503"
+    ```
+
+3. 新しいフォルダーの `storage` を消し、今の `storage`・`.env`・`app/Exment`・`app/Admin`（あるとき）と、自分で足した・変えた `public` と `config` のファイルをコピーします（持ち主と権限も同じにします）。 新しいフォルダーの `bootstrap/cache/*.php` を消します（フォルダーは残します）。
+4. フォルダーの名前を入れかえます（例：今のフォルダーを `exment_old` に、新しいフォルダーを `exment` に。古いフォルダーは残します）。
+5. 新しいフォルダーで、次を実行します。`migrate:status` で Pending がないことを確かめてから、`up` します。
+
+    ```
+    php artisan exment:update
+    php artisan migrate:status
+    php artisan up
+    ```
+
+- 古いフォルダーにもどしたときも、`php artisan up` をしてください。
+- Exment 6.2・7.0・7.1 の本番のサイト（APP_ENV=production）では、`php artisan exment:update` が「Are you sure you want to run this command?」と聞きます。はじめは No なので、y を押して「● Yes」になったのを見てから Enter を押してください。7.2・7.3 の新しい版は聞きません。
+- composer で部品を足したサイト（SAML・LDAP・S3 など）は、composer の手順で更新してください。
+
 ### 古い版から上げるとき
 次のバージョンをまたぐ場合は、手作業の手順が必要です。アップデートバッチや自動アップデートではアップデートできません。  
 現在のバージョンから最新のバージョンまでの間にある、すべての該当ページをご確認ください。
@@ -135,7 +196,7 @@ php artisan exment:update
 | v4.4.x 以下 → v5.0.0 以上 | [v5.0 へのアップデート](/ja/update/v5_0_php8) |
 | v5.0.x 以下 → v6.0.0 以上 | [v6.0 へのアップデート](/ja/update/v6_0_php8) |
 | <span class="red bold">v6.x 以下 → v7.0.0 以上</span> | <span class="red bold">[v7.0 へのアップデート](/ja/update/v7_0_0)</span>（Laravel のバージョンと、管理画面のライブラリの名前空間が変わります） |
-| <span class="red bold">v7.2.x 以下 → v7.3.0 以上</span> | <span class="red bold">[v7.3 へのアップデート](/ja/update/v7_3_0)</span>（管理画面のライブラリが 2.x になります。`composer update` だけでは v7.2 のままです） |
+| <span class="red bold">v7.2.x 以下 → v7.3.0 以上</span> | <span class="red bold">[v7.3 へのアップデート](/ja/update/v7_3_0)</span>（管理画面のライブラリが 2.x になります。composer.json の書き方によっては、`composer update` だけでは v7.2 のままです） |
 | <span class="red bold">v7.3.x 以下 → v8.0.0 以上</span> | <span class="red bold">[v8.0 へのアップデート](/ja/update/v8_0_0)</span>（PHP 8.3 以上・Laravel 13 になります。`composer update` だけでは v7.3 のままです） |
 
 - 各バージョンのサポート期間は、[サポートの期間](/ja/support_policy)をご覧ください。
@@ -201,6 +262,7 @@ Exment のバージョン番号は、「メジャー . マイナー . パッチ�
 |---|---|
 | `composer update` で新しいバージョンが見つからない | 公開直後は、10〜20 分待ってからもう一度実行します |
 | Xserver で `composer update` が止まる | `composer update --ignore-platform-reqs` を使用します（上記の「レンタルサーバー（Xserver など）のとき」） |
+| v6.2 のサイトで、`composer update` が止まる（新しい Composer のセキュリティの情報）、または版が上がらない（公式の zip など） | `composer require --no-update "exceedone/exment:~6.2.23"`、`composer update exceedone/exment exceedone/laravel-admin`、`php artisan exment:update` を実行します（`-W` は付けません）。`aacotroneo/laravel-saml2` が残っているサイト、Composer 2.9.0・2.9.1、zip で入れかえるときの注意は、[リリースノート](/ja/release_note)の v6.2.23 をご覧ください |
 | アップデート後、画面のレイアウトが崩れる | ブラウザーで Ctrl+F5 を押します |
 | アップデート後、エラーで画面が開かない | [トラブルシューティング](/ja/troubleshooting)をご覧ください。エラーの詳細は `storage/logs/laravel.log` に記録されます |
 | バージョンが上がらない（v6 のまま など） | メジャーバージョンをまたぐ場合は、[古い版から上げるとき](/ja/update?id=古い版から上げるとき)の手順が必要です |

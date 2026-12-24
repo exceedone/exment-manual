@@ -16,7 +16,8 @@ Los permisos se gestionan en las 3 unidades siguientes. Para más detalles, cons
 
 ## Usar o no los permisos
 Si no va a usar la configuración de permisos, cambie "Usar la gestión de permisos" a No en la [Configuración del sistema](/es/system_setting).  
-Si no se usa, todos los usuarios pueden hacer todas las acciones.  
+Si no se usa, todas las personas que inician sesión pueden hacer casi lo mismo que un administrador del sistema: cambiar la configuración del sistema, instalar plugins y ver y editar los datos de todas las tablas (algunas pantallas, como la de copias de seguridad, quedan para los usuarios registrados como «Administrador del sistema»).  
+Si varias personas usan el sitio, ponga "Usar la gestión de permisos" en YES.  
 
 ![Roles y permisos](../img/role/role_system2.png)
 

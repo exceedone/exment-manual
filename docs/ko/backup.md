@@ -123,6 +123,34 @@ v7.2.8까지는 mysqldump 클라이언트와 데이터베이스 서버의 조합
 - v7.2.9로 업데이트한 뒤 백업을 다시 만들고, 같은 방법으로 확인하세요.
 - v7.2.9부터는 mysqldump가 실패하거나 빈 파일만 만들어지면 백업이 실패로 끝나고, 이유와 힌트가 표시됩니다. 복원은 데이터베이스를 바꾸기 전에 모든 파일과 연결을 확인하고, 확인에 실패하면 복원하지 않았고 데이터베이스는 바뀌지 않았다고 표시하고 멈춥니다. 자동 백업의 실패는 로그에 남습니다. 빈(0바이트) 백업 zip으로 복원할 때도 같은 방법으로 멈춥니다(전에는 「성공」으로 표시되었지만 아무것도 복원하지 않았습니다).
 
+<a id="mysqldump-mysql"></a>
+
+#### 직접 mysqldump를 사용할 때(MySQL 서버)
+MySQL 서버에 MariaDB의 `mysqldump`를 사용하면 덤프는 오류 없이 끝나지만 **MySQL에 넣을 수 없습니다**. 검색 인덱스를 사용한 열이 있으면 넣을 때 `ERROR 3105`로 멈춥니다.
+
+- MySQL 서버에서는 **MySQL의 `mysqldump`** 를 사용하거나 **Exment의 백업**(`php artisan exment:backup`)을 사용하십시오. v7.2.9부터의 Exment 백업은 어느 클라이언트로도 복원할 수 있습니다.
+- `mysqldump --version`에 "MariaDB"가 나오면 MariaDB의 것입니다. Debian 등 `mysqldump`로 MariaDB의 것이 설치되는 OS가 있습니다.
+- docker-exment의 PHP 이미지에 들어 있는 `mysqldump`도 MariaDB의 것입니다. MySQL 서버의 덤프는 MySQL 컨테이너에 들어 있는 `mysqldump`로 받으십시오.
+- 데이터베이스 서버가 MariaDB인 사이트에는 해당되지 않습니다.
+
+이미 받아 둔 덤프는 처음 두 줄로 알 수 있습니다. 첫째 줄이나 둘째 줄에 "MariaDB dump"가 있으면 MariaDB의 것이고, 첫째 줄이 "-- MySQL dump …"이면 MySQL의 것입니다. 마지막 줄이 "-- Dump completed on …"인지도 확인하십시오.
+
+~~~
+head -2 exment.sql
+~~~
+
+docker-exment에서 MySQL을 사용하는 사이트는 docker-exment 폴더에서 다음과 같이 받습니다. Linux 터미널에서 실행하십시오(Windows에서는 WSL 안에서).
+
+~~~
+# 덤프 받기
+docker compose -f docker-compose.mysql.yml exec -T mysql sh -c 'MYSQL_PWD="$MYSQL_ROOT_PASSWORD" mysqldump -uroot --single-transaction --routines --triggers --hex-blob --default-character-set=utf8mb4 "$MYSQL_DATABASE"' > exment.sql
+
+# 되돌리기(지금 데이터는 덮어써져 없어집니다)
+docker compose -f docker-compose.mysql.yml exec -T mysql sh -c 'MYSQL_PWD="$MYSQL_ROOT_PASSWORD" mysql -uroot --default-character-set=utf8mb4 "$MYSQL_DATABASE"' < exment.sql
+~~~
+
+덤프 이후에 추가된 테이블은 되돌려도 없어지지 않고 남습니다.
+
 #### mysqldump·mysql에 옵션 전달하기
 클라이언트와 서버의 TLS 설정이 맞지 않을 때는 `.env`에서 옵션을 추가할 수 있습니다(v7.2.9부터).
 
@@ -167,6 +195,18 @@ docker-exment의 PHP 이미지에서 `mysql`·`mysqldump`는 MariaDB 클라이�
 ~~~
 php artisan exment:update
 ~~~
+
+- **기다리는 알림(큐 워커를 쓰는 사이트):** 되돌리기 전에 워커를 멈추고 `jobs` 테이블을 비웁니다. 보내야 할 알림이 남아 있지 않은지 먼저 보십시오. 남긴 채 되돌리면, 되돌린 뒤에 워커가 실행하여 기다리던 메일이 발송됩니다.
+
+    ~~~sql
+    -- MySQL / MariaDB
+    SELECT id, queue, FROM_UNIXTIME(created_at), LEFT(payload, 3000) FROM jobs;
+    DELETE FROM jobs;
+    ~~~
+
+    `DELETE FROM jobs;`는 알림뿐만 아니라 기다리는 다른 작업(백업, 검색 인덱스 갱신 등)도 지웁니다.
+
+    백업 안에도 그때 기다리던 알림이 들어 있을 수 있습니다. 되돌린 뒤, 워커를 실행하기 전에 다시 한번 보십시오.
 
 - 복원한 뒤에는 자동으로 로그아웃됩니다. 백업되어 있던 사용자의 ID와 비밀번호로 로그인하십시오.  
 

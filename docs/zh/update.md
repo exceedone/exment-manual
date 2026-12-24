@@ -21,13 +21,15 @@
 
 ※ 使用下面的“更新批处理”时，批处理会自动进行备份。
 
+※ 自己用 `mysqldump` 转储 MySQL 服务器的站点，请先阅读[自己使用 mysqldump 时](/zh/backup?id=mysqldump-mysql)。
+
 ## 3. 更新
 ### 使用哪个步骤
 由现在的版本和想升级到的版本决定。
 
 | 现在的版本 | 要做的事 |
 |---|---|
-| **v7.x**（在 v7 之内升级） | 用下面的“[普通的更新](/zh/update?id=普通的更新)”升级。<span class="red bold">但从 v7.2.x 升到 v7.3.0 以上，请参阅“[更新到 v7.3](/zh/update/v7_3_0)”</span>（仅靠 `composer update` 会停留在 v7.2） |
+| **v7.x**（在 v7 之内升级） | 用下面的“[普通的更新](/zh/update?id=普通的更新)”升级。<span class="red bold">但从 v7.2.x 升到 v7.3.0 以上，请参阅“[更新到 v7.3](/zh/update/v7_3_0)”</span>（根据 composer.json 的写法，仅靠 `composer update` 可能会停留在 v7.2） |
 | <span class="red bold">**从 v7.3.x 升到 v8.0.0 以上**</span> | <span class="red bold">按“[更新到 v8.0](/zh/update/v8_0_0)”的 3 个步骤</span>升级（v8.0 需要 PHP 8.3 以上和 Laravel 13，仅靠 `composer update` 会停留在 v7.3。v7.4 已改名为 v8.0） |
 | **v6.x 以下** | 需要先进行下面的“[从旧版本升级时](/zh/update?id=从旧版本升级时)”的步骤 |
 
@@ -51,11 +53,13 @@
 
 | 服务器 | 要做的事 |
 |---|---|
-| Windows | 下载 [ExmentUpdateWindows.bat](https://exment.net/downloads/cmd/ExmentUpdateWindows.bat) 并放到文件夹中 |
+| Windows | ExmentUpdateWindows.bat（准备中） |
 | Linux | 下面的命令（`ExmentUpdateLinux.sh`） |
 | Xserver | 下面的命令（`ExmentUpdateLinuxXserver.sh`） |
 | Sakura Internet | 下面的命令（`ExmentUpdateLinuxSakura.sh`） |
 | Mac | 下载 [ExmentUpdateLinux.sh](https://exment.net/downloads/cmd/ExmentUpdateLinux.sh) 并放到文件夹中，然后执行 `chmod 775 ExmentUpdateLinux.sh` |
+
+Windows 用文件（ExmentUpdateWindows.bat，`v1.4.0`）正在准备中。在发布修正版之前，请不要使用。如果通过任务计划程序等自动运行，请停止自动运行。Windows 站点请用命令更新（[更新](/zh/update)的“B. 用命令进行”）。
 
 Linux、Xserver、Sakura Internet 在文件夹中执行下面的命令（只执行您使用的服务器的 2 行）。
 
@@ -88,9 +92,6 @@ sh ExmentUpdateLinuxXserver.sh
 
 # Sakura Internet
 sh ExmentUpdateLinuxSakura.sh
-
-# Windows
-ExmentUpdateWindows.bat
 ~~~
 
 批处理按顺序做下面的事。
@@ -109,8 +110,35 @@ composer update
 php artisan exment:update
 ~~~
 
+**要保持在 7.2、7.1 或 7.0 系列内更新时**，请执行下面 4 行来代替上面的命令（7.1 写 `~7.1.0`，7.0 写 `~7.0.0`）。根据 composer.json 的写法，仅执行 `composer update` 就可能使站点升级到 7.3 等更新的系列。
+
+~~~
+composer require --no-update "exceedone/exment:~7.2.0"
+composer config audit.ignore PKSA-2q83-1815-s24b
+composer update
+php artisan exment:update
+~~~
+
+- 第 2 行会重新写入编号列表，您自己在 config → audit → ignore 中添加的编号会消失。如果有，请把所有编号用空格分隔，写在同一条命令中。
+- composer.json 中仍有 `aacotroneo/laravel-saml2` 的站点，请使用[发行说明](/release_note)中的命令（7.1、7.0，英文）或 [Updating Exment](/update_vs_upgrade) 中的命令（7.2，英文）。
+- 7.1、7.0 的生产站点（APP_ENV=production）中，`php artisan exment:update` 会询问“Are you sure you want to run this command?”。最初选中的是 No，请按 y，看到显示“● Yes”后再按 Enter。如果直接按 Enter，会显示“Command cancelled.”，数据库不会更新（这时请重新执行）。
+
+**6.2 的站点**执行下面 3 行。不要加 `-W`，也不要使用不写包名的 `composer update`。
+
+~~~
+composer require --no-update "exceedone/exment:~6.2.0"
+composer update exceedone/exment exceedone/laravel-admin
+php artisan exment:update
+~~~
+
+- composer.json 中仍有 `aacotroneo/laravel-saml2` 的站点，请使用 v6.2.23 [发行说明](/release_note)（英文）中针对这些站点的 4 行。
+- 6.2 的生产站点（APP_ENV=production）中，`php artisan exment:update` 会询问“Are you sure you want to run this command?”。最初选中的是 No，请按 y，看到显示“● Yes”后再按 Enter。如果直接按 Enter，会显示“Command cancelled.”，数据库不会更新（这时请重新执行）。
+
+无论哪种情况，最后都请确认两点：`php artisan migrate:status` 中没有 Pending（只看版本无法知道数据库是否已更新），以及 `composer show exceedone/exment` 显示的版本。如果不是该系列的最新版本，请参阅该版本的[发行说明](/release_note)（英文）。
+
 - 新版本刚发布时，有时还找不到。这时请等 10～20 分钟后再执行一次。
-- 在正式的站点（`APP_ENV=production`）上，更改数据库之前会出现确认的提问。在没有页面的地方（脚本、cron、CI）运行时，请使用 `php artisan exment:update --force`。
+- （7.0～7.3 的站点）`composer update` 显示“security advisories”并停止时，请查看 composer.json 的 config → audit → ignore。如果没有内容，请执行 `composer config audit.ignore PKSA-2q83-1815-s24b` 后重新更新。如果已经写有编号，请添加到该列表中，以免原有编号丢失（这是关于 tcpdf 的通知；通过官方 zip 安装的站点从一开始就已包含）。即使停止，站点也仍保持原来的版本。7.3.12 及以后的站点也可以直接执行 `php artisan exment:update`，它会修正并更新。
+- 在正式的站点（`APP_ENV=production`）上，更改数据库之前会出现确认的提问。在没有页面的地方（脚本、cron、CI）运行时，请使用 `php artisan exment:update --force`。6.2、7.0、7.1 不能使用 `--force`。请先运行 `php artisan exment:update`，再运行 `php artisan migrate --force`。
 
 **租用服务器（Xserver 等）时**
 
@@ -121,6 +149,31 @@ php artisan exment:update
 每天检查有没有新版本，有的话就运行更新批处理。设置方法请看[自动更新](/zh/update_auto)。
 
 - 自动更新能升级的只是“普通的更新”能升级的范围。**像 v6 到 v7 这样的大版本交替不会升级**。详情请看下面的“[版本号和升级的范围](/zh/update?id=版本号和升级的范围)”。
+
+#### D. 用 zip 替换（无法使用 composer 命令时）
+用 zip 安装的站点，请先备份，然后按以下步骤进行（使用当前版本系列的 zip，例如 6.2 站点用 `exment_v6_2_23.zip`；请参阅[下载](https://exment.net/download/)）。
+
+<span class="red bold">请不要解压到当前文件夹上，也不要解压到它旁边（zip 中的 `.env` 会替换数据库设置和 `APP_KEY`；zip 中的文件夹名为 `exment`，解压到旁边也会覆盖）。</span>
+
+1. 将 zip 解压到 `/tmp` 等其他文件夹。
+2. 将当前站点设为维护状态：
+
+    ```
+    php artisan down --render="errors::503"
+    ```
+
+3. 删除新文件夹中的 `storage`，然后复制当前的 `storage`、`.env`、`app/Exment`、`app/Admin`（如有），以及自己添加或修改的 `public` 和 `config` 文件（所有者和权限也保持相同）。 删除新文件夹中的 `bootstrap/cache/*.php`（保留文件夹）。
+4. 交换文件夹的名称（例如：将当前文件夹改为 `exment_old`，新文件夹改为 `exment`；保留旧文件夹）。
+5. 在新文件夹中执行以下命令；确认 `migrate:status` 中没有 Pending 后再执行 `up`：
+
+    ```
+    php artisan exment:update
+    php artisan migrate:status
+    php artisan up
+    ```
+
+- 回到旧文件夹时，也请在那里执行 `php artisan up`。
+- 用 composer 添加了组件的站点（SAML、LDAP、S3 等）请按 composer 的步骤更新。
 
 ### 从旧版本升级时
 下面的版本交替有手动的步骤。用更新批处理和自动更新不能升级。  
@@ -133,7 +186,7 @@ php artisan exment:update
 | v4.4.x 以下 → v5.0.0 以上 | [更新到 v5.0](/update/v5_0_php8)（英语） |
 | v5.0.x 以下 → v6.0.0 以上 | [更新到 v6.0](/update/v6_0_php8)（英语） |
 | <span class="red bold">v6.x 以下 → v7.0.0 以上</span> | <span class="red bold">[更新到 v7.0](/update/v7_0_0)（英语）</span>（Laravel 的版本和管理页面的库的命名空间会改变） |
-| <span class="red bold">v7.2.x 以下 → v7.3.0 以上</span> | <span class="red bold">[更新到 v7.3](/zh/update/v7_3_0)</span>（管理页面的库变为 2.x，仅靠 `composer update` 会停留在 v7.2） |
+| <span class="red bold">v7.2.x 以下 → v7.3.0 以上</span> | <span class="red bold">[更新到 v7.3](/zh/update/v7_3_0)</span>（管理页面的库变为 2.x，根据 composer.json 的写法，仅靠 `composer update` 可能会停留在 v7.2） |
 | <span class="red bold">v7.3.x 以下 → v8.0.0 以上</span> | <span class="red bold">[更新到 v8.0](/zh/update/v8_0_0)</span>（需要 PHP 8.3 以上和 Laravel 13，仅靠 `composer update` 会停留在 v7.3） |
 
 - 哪个版本修正到什么时候，请看[支持期限](/zh/support_policy)。

@@ -250,6 +250,19 @@ config.json에 "templates": true를 추가합니다.
 - 해당 플러그인을 삭제해도 이 기능으로 설치한 템플릿은 삭제되지 않습니다.
 
 
+<a id="plugin-env"></a>
+
+### `.env` 값을 사용할 때
+플러그인 안에서 `env()`를 직접 사용하지 마십시오. 설정 캐시(`php artisan config:cache`)가 있는 사이트에서는 `.env`를 읽지 않아 값을 얻을 수 없습니다. `config` 폴더의 파일에서 `env()`로 읽고, 플러그인에서는 `config()`로 받습니다.
+
+```php
+// config/services.php
+'my_plugin' => ['key' => env('MY_PLUGIN_KEY')],
+
+// 플러그인
+$key = config('services.my_plugin.key');
+```
+
 ### (권장하지 않음)클래스에 속하지 않는 PHP 파일 사용하기
 보통 PHP의 처리는 클래스 안에 쓰지만, 클래스를 쓰지 않고 함수만 쓰는 경우가 있습니다.  
 예를 들어 아래와 같은 내용입니다.

@@ -71,8 +71,8 @@ max_execution_time=0
 
 
 ### Maximale Anzahl pro POST ändern
-#Bei Änderung auf 3000
-max_input_vars=3000
+#Bei Änderung auf 10000
+max_input_vars=10000
 ~~~
 
 3. Starten Sie den Server neu.
@@ -106,8 +106,8 @@ php_value max_execution_time 0
 
 
 ### Maximale Anzahl pro POST ändern
-#Bei Änderung auf 3000
-php_value max_input_vars 3000
+#Bei Änderung auf 10000
+php_value max_input_vars 10000
 ~~~
 
 3. Starten Sie den Server neu.

@@ -60,6 +60,15 @@ Example 3 (XServer): $HOME/domain.com.foobar/exment/
 - <span class="red bold">Do not put the zip file as it is right under the public folder of the server (for example on Linux: /var/www/html). The setting files, which contain the database settings, the email password and so on, become visible from outside, and this leads to a serious information leak.</span>
 - If you really have to use PHP 7.4, download from the following link. This version is outside support, inquiries, GitHub issues and so on. It may also be removed without notice.  
 <a href="https://exment.net/downloads/en/exment_v4_4_2.zip" target="_blank">[Exment zip file (the last version that runs on PHP 7.4: v4.4.2)]</a>
+- **When you newly install 7.1, 7.0 or 6.2**, run this command once in the extracted folder before you open the installation screen. It makes a key (APP_KEY) for this site only.
+
+    ~~~
+    php artisan key:generate --force
+    ~~~
+
+    - In these versions the key is not made automatically when `APP_ENV` in `.env` is `production`, or when you install with `php artisan exment:install` and not on the screen. 7.2 and later make it automatically.
+    - While you install on the screen, leave `APP_ENV` at `local` (the value in the zip). When it is `production`, the installation does not finish: the last screen comes back without an error. Change it to `production` after the installation. On a server where you cannot use commands too, the screen makes the key while it is `local`.
+    - **Do not run it on a site that already has data.** No error is shown, but values saved encrypted, such as the password of the mail, can no longer be read. Always take a copy of `.env` before a key is changed ([Protecting secrets](/secrets)).
 
 ## Installation of initial data
 Install Exment by following the guidance on the screen. There are four screens to fill in; the top of each shows where you are, such as "(1/4)". After you press [Execute Install], the "Installing" screen appears and shows the progress (v7.3.0 or later).
@@ -81,7 +90,7 @@ Install Exment by following the guidance on the screen. There are four screens t
 
 ### Open the installation screen
 Open the Exment page in the browser.  
-Example: http(s)://(your site URL)
+Example: http(s)://(your site URL)/admin
 
 ### Language and time zone settings
 Decide the language and the time zone. Change them from the initial values if needed, and press [Next].
@@ -130,7 +139,7 @@ This is the "Initial Data Installation" screen.
 ### Installing screen
 When you press [Execute Install], the "Installing" screen appears. The installation goes on in several parts, and the screen shows the progress in this order: "Preparing the files" → "Creating the tables" → "Adding the initial data" → "Finishing". When it is done, the next screen appears by itself.
 
-- If you close the screen or it stops answering, open the URL of this site again in **the same browser**: the installation usually goes on from where it stopped. If you open it in another browser, "An install started in another browser is going on." is shown.
+- If you close the screen or it stops answering, open the URL of this site (with `/admin`) again in **the same browser**: the installation usually goes on from where it stopped. If you open it in another browser, "An install started in another browser is going on." is shown.
 - If "The install stopped." is shown, fix the reason, then press [Run again]. The details are written to `storage/logs/laravel.log` on the server. If it stopped while creating the tables, you may have to delete the tables created half way by hand.
 
 ### Setting completed
@@ -148,7 +157,7 @@ Check the following page.
 | "The database you are using is MariaDB, but you have selected MySQL" | Choose "MariaDB" as the Database Type |
 | "Could not connect to the database" | The host name, port, user name and password, and whether the user has rights to the database |
 | "Failed to write the setting file" | The write permission of `.env` and the folders ([File permission settings](/server#file-permission-settings)) |
-| After [Execute Install], the page showed 504 or a similar error | The installation may still be running on the server. Wait a few minutes and open the URL of the site again. The reason is also in `storage/logs/laravel.log` |
+| After [Execute Install], the page showed 504 or a similar error | The installation may still be running on the server. Wait a few minutes and open the URL of the site (with `/admin`) again. The reason is also in `storage/logs/laravel.log` |
 | Other errors | [Errors during the installation](/install_error) / [Troubleshooting](/troubleshooting) |
 
 ## Next

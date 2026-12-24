@@ -30,6 +30,8 @@ En un sitio de producción (`APP_ENV=production`), antes de cambiar la base de d
 php artisan exment:update --force
 ```
 
+En 6.2, 7.0 y 7.1 no se puede usar `--force`: ejecute ahí `php artisan exment:update` y después `php artisan migrate --force`.
+
 ### Publicar los archivos css, js, etc.
 Publica en las rutas predeterminadas de laravel el conjunto de archivos css, js, imágenes, archivos de configuración, etc. del paquete.
 

@@ -22,41 +22,50 @@ Take a backup of the data before the update. See [Backup](/backup) for details.
 
 Note: the update batch below takes a backup by itself.
 
+Note: if you take a dump of a MySQL server with `mysqldump` yourself, first read [When you use mysqldump yourself](/backup?id=mysqldump-mysql).
+
 ## 3. Update
 ### Which steps to use
 It depends on your current version and the version you want.
 
 | Current version | What to do |
 |---|---|
-| **v7.x** (a newer v7) | The "[usual update](/update?id=The-usual-update)" below. <span class="red bold">But v7.2.x → v7.3.0 or higher: see [Update to v7.3](/update/v7_3_0)</span> (`composer update` alone stays on v7.2) |
+| **Within 6.2** (6.2.x → 6.2.23) | Not "v6.x or lower to v7" below. Use the commands (three lines) of v6.2.23 in the [release notes](/release_note), or "D. Replacing the files with the zip" below |
+| **Within 7.0 or 7.1** (7.0.x → 7.0.9, 7.1.x → 7.1.6) | Not a plain `composer update`: use the four lines in "B. By commands" below, the commands of v7.0.9 or v7.1.6 in the [release notes](/release_note), or "D. Replacing the files with the zip" below |
+| **v7.x** (a newer v7) | The "[usual update](/update?id=The-usual-update)" below. <span class="red bold">But v7.2.x → v7.3.0 or higher: see [Update to v7.3](/update/v7_3_0)</span> (depending on composer.json, `composer update` alone may stay on v7.2) |
 | <span class="red bold">**v7.3.x → v8.0.0 or higher**</span> | <span class="red bold">The 3 steps of [Update to v8.0](/update/v8_0_0)</span> (v8.0 needs PHP 8.3 or later and Laravel 13: `composer update` alone stays on v7.3. v7.4 was renamed v8.0) |
-| **v6.x or lower** | First the steps in "[Updating from an old version](/update?id=Updating-from-an-old-version)" below |
+| **v6.x or lower to v7** | First the steps in "[Updating from an old version](/update?id=Updating-from-an-old-version)" below |
 
 - From v7.0.x to v7.1.0 or higher, <span class="red bold">the screen design becomes "Modern".</span> To go back to the previous look, select "Classic" in the [Screen design](/system_setting?id=screen-design) of the system setting.
 
 ### The usual update
-There are three ways. All of them do the same things (backup → get the new program → update the database).
+There are four ways. All of them do the same things (backup → get the new program → update the database).
 
 | Way | For whom |
 |---|---|
 | **A. The update batch (recommended)** | You want to run one file on the server |
 | **B. By commands** | You want to run each step yourself |
 | **C. The auto update** | You want new versions installed every day by themselves ([auto update](/update_auto)) |
+| **D. Replacing the files with the zip** | Commands of composer cannot be used (sites installed from the zip) |
 
 **Sites on 7.3.10 / 7.2.14 or earlier** may need a separate step once, the first time (with the usual steps the site may stay on the previous version without any error, or `composer update` may stop on Composer 2.9 or later). See the quick answer in [Updating Exment](/update_vs_upgrade).
 
 #### A. The update batch (recommended)
+> <span class="red bold">Sites on Exment 6.2, 7.0 and 7.1</span>: use an update batch whose line 2 says `v1.4.1` or later (Linux, Xserver, Sakura). The file for Windows (ExmentUpdateWindows.bat) is still `v1.4.0`: it is being checked. On Windows, update sites on 6.2, 7.0 and 7.1 by the commands. If you have already updated with an older batch, run `php artisan exment:update` once more (answer yes if it asks for a confirmation), and check that `php artisan migrate:status` shows no Pending.
+
 **(1) Download the batch (the first time only)**
 
 Put it in the folder where Exment is installed (the root directory of the project).
 
 | Server | What to do |
 |---|---|
-| Windows | Download [ExmentUpdateWindows.bat](https://exment.net/downloads/cmd/ExmentUpdateWindows.bat) and put it in the folder |
+| Windows | ExmentUpdateWindows.bat (in preparation) |
 | Linux | The commands below (`ExmentUpdateLinux.sh`) |
 | Xserver | The commands below (`ExmentUpdateLinuxXserver.sh`) |
 | Sakura Internet | The commands below (`ExmentUpdateLinuxSakura.sh`) |
 | Mac | Download [ExmentUpdateLinux.sh](https://exment.net/downloads/cmd/ExmentUpdateLinux.sh), put it in the folder and run `chmod 775 ExmentUpdateLinux.sh` |
+
+The file for Windows (ExmentUpdateWindows.bat, `v1.4.0`) is in preparation: a corrected version will be published. Please do not use it until then, and stop it if it runs automatically (Task Scheduler and so on). On Windows, update by the commands ("B. By commands" below).
 
 On Linux, Xserver and Sakura Internet, run these commands in the folder (only the two lines of your server).
 
@@ -75,7 +84,7 @@ chmod 775 ExmentUpdateLinuxSakura.sh
 ~~~
 
 Note: if your batch was downloaded before April 13, 2021, replace it with the new one.  
-Note: <span class="red bold">if you run a batch downloaded before December 14, 2026 automatically with cron or Task Scheduler, it may have stopped just before the database update.</span> Replace it with the new one (line 2 says `v1.4.0` or later) and run it once yourself ([If you update automatically](/update_auto_force)).
+Note: <span class="red bold">if you run a batch downloaded before December 14, 2026 automatically with cron or Task Scheduler, it may have stopped just before the database update.</span> Replace it with the new one (line 2 says `v1.4.0` or later; `v1.4.1` or later for sites on Exment 6.2, 7.0 and 7.1) and run it once yourself ([If you update automatically](/update_auto_force)).
 
 **(2) Run the batch**
 
@@ -90,9 +99,6 @@ sh ExmentUpdateLinuxXserver.sh
 
 # Sakura Internet
 sh ExmentUpdateLinuxSakura.sh
-
-# Windows
-ExmentUpdateWindows.bat
 ~~~
 
 The batch does these in order.
@@ -100,6 +106,8 @@ The batch does these in order.
 - Backs up the data
 - Gets the new program and puts it in place
 - Updates the database
+
+On sites with Exment 6.2, 7.0 or 7.1, use a batch whose line 2 says `v1.4.1` or later (other versions: `v1.4.0` or later). v1.4.1 updates the database on these versions too. The file for Windows (ExmentUpdateWindows.bat) is still `v1.4.0`: it is being checked. On Windows, update sites on 6.2, 7.0 and 7.1 by the commands. On 6.2, when a newer Composer (2.9 or later) stops `composer update`, it updates Exment alone (Laravel and the other packages stay as they are).
 
 #### B. By commands
 First do "2. Take a backup" above.  
@@ -111,7 +119,34 @@ composer update
 php artisan exment:update
 ~~~
 
+**To update and stay on 7.2, 7.1 or 7.0**, run these four lines instead of the ones above (for 7.1 write `~7.1.0`, for 7.0 `~7.0.0`). Depending on composer.json, `composer update` alone moves the site up to a newer line such as 7.3.
+
+~~~
+composer require --no-update "exceedone/exment:~7.2.0"
+composer config audit.ignore PKSA-2q83-1815-s24b
+composer update
+php artisan exment:update
+~~~
+
+- The second line writes the list anew: numbers that you have put into config → audit → ignore yourself disappear. If you have any, write all of them in one command, separated by spaces.
+- Sites that still have `aacotroneo/laravel-saml2` in composer.json: use the commands in the [release notes](/release_note) (7.1 and 7.0) or in [Updating Exment](/update_vs_upgrade) (7.2).
+- On a production site (APP_ENV=production) with Exment 7.1 or 7.0, `php artisan exment:update` asks "Are you sure you want to run this command?". No is preselected: press y, see that it shows "● Yes", then Enter. With Enter alone it says "Command cancelled." and the database is not updated: run it again then.
+
+**Sites on 6.2** run these three lines. Do not add `-W`, and do not run a plain `composer update`.
+
+~~~
+composer require --no-update "exceedone/exment:~6.2.0"
+composer update exceedone/exment exceedone/laravel-admin
+php artisan exment:update
+~~~
+
+- Sites that still have `aacotroneo/laravel-saml2` in composer.json: use the four lines for them in the [release notes](/release_note) of v6.2.23.
+- On a production site (APP_ENV=production) with Exment 6.2, `php artisan exment:update` asks "Are you sure you want to run this command?". No is preselected: press y, see that it shows "● Yes", then Enter. With Enter alone it says "Command cancelled." and the database is not updated: run it again then.
+
+In all cases, check two things at the end: `php artisan migrate:status` shows nothing Pending (the version alone does not show whether the database was updated), and `composer show exceedone/exment` shows the version. If it is not the newest one of your line, see the [release notes](/release_note) of that version.
+
 - Right after a release, the newest version may not be found yet. Wait 10 to 20 minutes and run the commands again.
+- (Sites on 7.0 to 7.3) If `composer update` stops with "security advisories", look at config → audit → ignore in composer.json. If there is nothing, run `composer config audit.ignore PKSA-2q83-1815-s24b` and run the update again. If there are ids already, add this one to the list so that they are kept (the advisory is about tcpdf; sites from the official zip have it from the start). The site stays on the version it had when it stops. Sites on 7.3.12 or later may instead go on to `php artisan exment:update`, which corrects it and updates.
 - If you run them from a script or cron, see the quick answer in [Updating Exment](/update_vs_upgrade) (some versions need an extra option).
 
 **On a rental server (Xserver, etc.)**
@@ -124,6 +159,32 @@ Every day it checks for a new version and, when there is one, runs the update ba
 
 - The auto update only goes as far as the usual update. **It does not cross a major version, such as v6 to v7**. See "[Version numbers and how far an update goes](/update?id=Version-numbers-and-how-far-an-update-goes)" below.
 
+#### D. Replacing the files with the zip (when commands of composer cannot be used)
+Sites installed from the zip: take a backup first, then do as follows. Use the zip of the series of your present version (for a 6.2 site `exment_v6_2_23.zip` and so on; see the table of the [download page](https://exment.net/download/)).
+
+<span class="red bold">Do not unpack it over the present folder, nor next to it (the `.env` in the zip would replace the database settings and `APP_KEY`; the folder in the zip is called `exment`, so unpacking it next to the present folder overwrites it too).</span>
+
+1. Unpack the zip in another folder, such as `/tmp`.
+2. Put the present site into maintenance:
+
+    ```
+    php artisan down --render="errors::503"
+    ```
+
+3. Delete `storage` in the new folder, and copy the present `storage`, `.env`, `app/Exment`, `app/Admin` (if there are) and the files of `public` and `config` you added or changed into it (with the same owner and permissions). Empty `bootstrap/cache/*.php` of the new folder (keep the folder).
+4. Swap the names of the folders (for example: the present folder to `exment_old`, the new folder to `exment`; keep the old folder).
+5. In the new folder run the following. Run `up` after `migrate:status` shows nothing Pending.
+
+    ```
+    php artisan exment:update
+    php artisan migrate:status
+    php artisan up
+    ```
+
+- If you go back to the old folder, run `php artisan up` there too.
+- On a production site (APP_ENV=production) with Exment 6.2, 7.0 or 7.1, `php artisan exment:update` asks "Are you sure you want to run this command?". No is preselected: press y, see that it shows "● Yes", then Enter. The newer versions of 7.2 and 7.3 do not ask.
+- Sites with packages added with composer (SAML, LDAP, S3...) update with the composer steps.
+
 ### Updating from an old version
 These version borders have manual steps. The update batch and the auto update do not cross them.  
 Please read the pages of every border between your current version and the newest one.
@@ -135,7 +196,7 @@ Please read the pages of every border between your current version and the newes
 | v4.4.x or lower → v5.0.0 or higher | [Update to v5.0](/update/v5_0_php8) |
 | v5.0.x or lower → v6.0.0 or higher | [Update to v6.0](/update/v6_0_php8) |
 | <span class="red bold">v6.x or lower → v7.0.0 or higher</span> | <span class="red bold">[Update to v7.0](/update/v7_0_0)</span> (the Laravel version and the namespace of the admin library change) |
-| <span class="red bold">v7.2.x or lower → v7.3.0 or higher</span> | <span class="red bold">[Update to v7.3](/update/v7_3_0)</span> (the library of the admin screens becomes 2.x: `composer update` alone stays on v7.2) |
+| <span class="red bold">v7.2.x or lower → v7.3.0 or higher</span> | <span class="red bold">[Update to v7.3](/update/v7_3_0)</span> (the library of the admin screens becomes 2.x: depending on composer.json, `composer update` alone may stay on v7.2) |
 | <span class="red bold">v7.3.x or lower → v8.0.0 or higher</span> | <span class="red bold">[Update to v8.0](/update/v8_0_0)</span> (PHP 8.3 or later and Laravel 13: `composer update` alone stays on v7.3) |
 
 - For how long each version gets fixes, see the [support policy](/support_policy).
@@ -204,6 +265,7 @@ An Exment version is "major . minor . patch" (for example v7.1.0). Which number 
 |---|---|
 | `composer update` does not find the new version | Right after a release, wait 10 to 20 minutes and run it again |
 | `composer update` stops on Xserver | Use `composer update --ignore-platform-reqs` (see "On a rental server (Xserver, etc.)" above) |
+| On a v6.2 site, `composer update` stops (security advisories, newer versions of Composer), or the version does not change (the official zip) | Run `composer require --no-update "exceedone/exment:~6.2.23"`, `composer update exceedone/exment exceedone/laravel-admin`, then `php artisan exment:update` (without `-W`). For sites that still have `aacotroneo/laravel-saml2`, Composer 2.9.0 and 2.9.1, and the zip, see v6.2.23 in the [release notes](/release_note) |
 | The screens look broken after the update | Press Ctrl+F5 in the browser |
 | An error after the update; the site does not open | [Troubleshooting](/troubleshooting). The details of the error are in `storage/logs/laravel.log` |
 | The version does not go up (stays on v6 and so on) | A major version change needs the steps of [Updating from an old version](/update?id=updating-from-an-old-version) |

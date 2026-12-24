@@ -1,6 +1,6 @@
 # File upload upper limit size / memory size change
 
-These are the steps to change the PHP setting values. You can change these four.
+These are the steps to change the PHP setting values. You can change these five.
 
 | Setting | What changes |
 | ---- | ---- |
@@ -8,6 +8,7 @@ These are the steps to change the PHP setting values. You can change these four.
 | Change memory amount | The amount of memory that Exment (PHP) uses changes |
 | Change the timeout time | Long processes are less likely to stop halfway |
 | Maximum number of items in one POST | Screens with many items can be saved |
+| Number of files in one save | All the files of a form with many files are saved |
 
 For how to change them, see "[How to set](/additional_php_ini?id=how-to-set)" below.
 
@@ -34,6 +35,12 @@ Note: Mainly on the following screens, the limit can be too low and cause an err
 - In the workflow use setting, when there are many tables and workflows
 - On the custom form setting screen, when there are very many column items to register
 - On the custom data entry screen, when there are very many items
+
+#### Number of files in one save
+This decides how many files one save can send (`max_file_uploads`).  
+PHP's default is 20. When one save sends more than 20 files, PHP does not take the files from the 21st on, and they are not saved.  
+If you attach many files at once in a form with many file columns, or with many detail rows (child table) that have files, make this value larger (for example 100).  
+Note: the files sent in one save must fit together in `post_max_size` of "Change file upload limit size".
 
 
 
@@ -70,9 +77,14 @@ max_execution_time=240
 max_execution_time=0
 
 
+### Change the number of files in one save
+#To change to 100
+max_file_uploads=100
+
+
 ### Change the maximum number of items in one POST
-#To change to 3000
-max_input_vars=3000
+#To change to 10000
+max_input_vars=10000
 ~~~
 
 3. Restart the server.
@@ -105,9 +117,14 @@ php_value max_execution_time 240
 php_value max_execution_time 0
 
 
+### Change the number of files in one save
+#To change to 100
+php_value max_file_uploads 100
+
+
 ### Change the maximum number of items in one POST
-#To change to 3000
-php_value max_input_vars 3000
+#To change to 10000
+php_value max_input_vars 10000
 ~~~
 
 3. Restart the server.

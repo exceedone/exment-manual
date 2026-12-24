@@ -21,13 +21,15 @@ Erstellen Sie vor der Aktualisierung eine Sicherung der Daten. Einzelheiten steh
 
 ※ Wenn Sie das „Update-Skript“ unten nutzen, erstellt das Skript die Sicherung automatisch.
 
+※ Wenn Sie einen MySQL-Server selbst mit `mysqldump` sichern, lesen Sie zuerst [Wenn Sie mysqldump selbst verwenden](/de/backup?id=mysqldump-mysql).
+
 ## 3. Aktualisieren
 ### Welche Schritte Sie nutzen
 Das hängt von der aktuellen Version und von der Zielversion ab.
 
 | Aktuelle Version | Was zu tun ist |
 |---|---|
-| **v7.x** (innerhalb von v7 auf eine neuere Version) | Die „[Normale Aktualisierung](/de/update?id=Normale-Aktualisierung)“ unten genügt. <span class="red bold">Aber v7.2.x → v7.3.0 oder höher: siehe [Aktualisierung auf v7.3](/de/update/v7_3_0)</span> (`composer update` allein bleibt auf v7.2) |
+| **v7.x** (innerhalb von v7 auf eine neuere Version) | Die „[Normale Aktualisierung](/de/update?id=Normale-Aktualisierung)“ unten genügt. <span class="red bold">Aber v7.2.x → v7.3.0 oder höher: siehe [Aktualisierung auf v7.3](/de/update/v7_3_0)</span> (je nach composer.json bleibt die Website mit `composer update` allein auf v7.2) |
 | <span class="red bold">**v7.3.x → v8.0.0 oder höher**</span> | <span class="red bold">Die 3 Schritte von [Aktualisierung auf v8.0](/de/update/v8_0_0)</span> (v8.0 braucht PHP 8.3 oder neuer und Laravel 13: `composer update` allein bleibt auf v7.3. Aus v7.4 wurde v8.0) |
 | **v6.x oder niedriger** | Zuerst sind die Schritte unter „[Aktualisierung von einer alten Version](/de/update?id=Aktualisierung-von-einer-alten-Version)“ unten nötig |
 
@@ -51,11 +53,13 @@ Legen Sie es in den Ordner, in dem Exment installiert ist (das Stammverzeichnis 
 
 | Server | Was zu tun ist |
 |---|---|
-| Windows | [ExmentUpdateWindows.bat](https://exment.net/downloads/cmd/ExmentUpdateWindows.bat) herunterladen und in den Ordner legen |
+| Windows | ExmentUpdateWindows.bat (in Vorbereitung) |
 | Linux | Die Befehle unten (`ExmentUpdateLinux.sh`) |
 | Xserver | Die Befehle unten (`ExmentUpdateLinuxXserver.sh`) |
 | Sakura Internet | Die Befehle unten (`ExmentUpdateLinuxSakura.sh`) |
 | Mac | [ExmentUpdateLinux.sh](https://exment.net/downloads/cmd/ExmentUpdateLinux.sh) herunterladen, in den Ordner legen und `chmod 775 ExmentUpdateLinux.sh` ausführen |
+
+Die Datei für Windows (ExmentUpdateWindows.bat, `v1.4.0`) ist in Vorbereitung: Eine korrigierte Version wird veröffentlicht. Verwenden Sie sie bis dahin bitte nicht, und halten Sie automatische Ausführungen an (Aufgabenplanung usw.). Aktualisieren Sie unter Windows mit den Befehlen ([Aktualisierung](/de/update), „B. Mit Befehlen“).
 
 Bei Linux, Xserver und Sakura Internet führen Sie im Ordner die folgenden Befehle aus (nur die 2 Zeilen für Ihren Server).
 
@@ -88,9 +92,6 @@ sh ExmentUpdateLinuxXserver.sh
 
 # Sakura Internet
 sh ExmentUpdateLinuxSakura.sh
-
-# Windows
-ExmentUpdateWindows.bat
 ~~~
 
 Das Skript erledigt der Reihe nach Folgendes.
@@ -109,8 +110,35 @@ composer update
 php artisan exment:update
 ~~~
 
+**Wenn Sie bei 7.2, 7.1 oder 7.0 bleiben möchten**, führen Sie statt der obigen Befehle diese vier Zeilen aus (für 7.1 `~7.1.0`, für 7.0 `~7.0.0`). Je nach composer.json bringt `composer update` allein die Website auf eine neuere Linie wie 7.3.
+
+~~~
+composer require --no-update "exceedone/exment:~7.2.0"
+composer config audit.ignore PKSA-2q83-1815-s24b
+composer update
+php artisan exment:update
+~~~
+
+- Die zweite Zeile schreibt die Liste neu: Nummern, die Sie selbst unter config → audit → ignore eingetragen haben, verschwinden. Schreiben Sie in diesem Fall alle Nummern, durch Leerzeichen getrennt, in einen Befehl.
+- Websites, deren composer.json noch `aacotroneo/laravel-saml2` enthält: Verwenden Sie die Befehle in den [Versionshinweisen](/release_note) (7.1 und 7.0, Englisch) oder in [Updating Exment](/update_vs_upgrade) (7.2, Englisch).
+- Auf einer produktiven Website (APP_ENV=production) mit Exment 7.1 oder 7.0 fragt `php artisan exment:update` „Are you sure you want to run this command?“. „No“ ist vorausgewählt: Drücken Sie y, prüfen Sie, dass „● Yes“ angezeigt wird, und drücken Sie dann die Eingabetaste. Nur mit der Eingabetaste erscheint „Command cancelled.“, und die Datenbank wird nicht aktualisiert: Führen Sie den Befehl dann noch einmal aus.
+
+**Websites mit 6.2** führen diese drei Zeilen aus. Fügen Sie kein `-W` hinzu und verwenden Sie kein `composer update` ohne Paketnamen.
+
+~~~
+composer require --no-update "exceedone/exment:~6.2.0"
+composer update exceedone/exment exceedone/laravel-admin
+php artisan exment:update
+~~~
+
+- Websites, deren composer.json noch `aacotroneo/laravel-saml2` enthält: Verwenden Sie die vier Zeilen dafür in den [Versionshinweisen](/release_note) von v6.2.23 (Englisch).
+- Auf einer produktiven Website (APP_ENV=production) mit Exment 6.2 fragt `php artisan exment:update` „Are you sure you want to run this command?“. „No“ ist vorausgewählt: Drücken Sie y, prüfen Sie, dass „● Yes“ angezeigt wird, und drücken Sie dann die Eingabetaste. Nur mit der Eingabetaste erscheint „Command cancelled.“, und die Datenbank wird nicht aktualisiert: Führen Sie den Befehl dann noch einmal aus.
+
+Prüfen Sie zum Schluss immer zweierlei: `php artisan migrate:status` zeigt keine Einträge mit „Pending“ (die Version allein zeigt nicht, ob die Datenbank aktualisiert wurde), und `composer show exceedone/exment` zeigt die Version. Ist es nicht die neueste Ihrer Linie, sehen Sie in den [Versionshinweisen](/release_note) (Englisch) nach.
+
 - Kurz nach dem Erscheinen einer neuen Version wird sie manchmal noch nicht gefunden. Warten Sie dann 10 bis 20 Minuten und führen Sie die Befehle noch einmal aus.
-- Auf einer Produktivseite (`APP_ENV=production`) erscheint eine Rückfrage, bevor die Datenbank geändert wird. Wenn Sie ohne Bildschirm arbeiten (Skript, cron, CI), nutzen Sie `php artisan exment:update --force`.
+- (Websites mit 7.0 bis 7.3) Hält `composer update` mit „security advisories“ an, sehen Sie in der composer.json unter config → audit → ignore nach. Steht dort nichts, führen Sie `composer config audit.ignore PKSA-2q83-1815-s24b` aus und starten das Update erneut. Stehen dort schon Nummern, ergänzen Sie diese Liste, damit sie erhalten bleiben (der Hinweis betrifft tcpdf; Websites aus dem offiziellen zip haben den Eintrag von Anfang an). Hält es an, bleibt die Website auf ihrer bisherigen Version. Websites ab 7.3.12 können stattdessen `php artisan exment:update` ausführen; das korrigiert es und aktualisiert.
+- Auf einer Produktivseite (`APP_ENV=production`) erscheint eine Rückfrage, bevor die Datenbank geändert wird. Wenn Sie ohne Bildschirm arbeiten (Skript, cron, CI), nutzen Sie `php artisan exment:update --force`. In 6.2, 7.0 und 7.1 gibt es `--force` nicht: Führen Sie dort `php artisan exment:update` und danach `php artisan migrate --force` aus.
 
 **Auf einem Mietserver (Xserver usw.)**
 
@@ -121,6 +149,31 @@ php artisan exment:update
 Jeden Tag wird geprüft, ob es eine neue Version gibt. Wenn ja, läuft das Update-Skript. Wie Sie das einrichten, steht unter [Automatische Aktualisierung](/de/update_auto).
 
 - Die automatische Aktualisierung reicht nur so weit wie die „Normale Aktualisierung“. **Große Versionswechsel wie von v6 auf v7 macht sie nicht**. Einzelheiten stehen unten unter „[Versionsnummern und Reichweite einer Aktualisierung](/de/update?id=Versionsnummern-und-Reichweite-einer-Aktualisierung)“.
+
+#### D. Dateien mit dem Zip ersetzen (wenn Composer-Befehle nicht nutzbar sind)
+Mit dem Zip installierte Sites: erst eine Sicherung anlegen, dann so vorgehen (das Zip der Reihe Ihrer jetzigen Version, z. B. `exment_v6_2_23.zip` für 6.2; siehe [Download](https://exment.net/download/)).
+
+<span class="red bold">Weder über noch neben dem jetzigen Ordner entpacken (die `.env` im Zip würde die Datenbankeinstellungen und den `APP_KEY` ersetzen; der Ordner im Zip heißt `exment`, daneben entpackt überschreibt er den jetzigen ebenso).</span>
+
+1. Das Zip in einem anderen Ordner entpacken, etwa `/tmp`.
+2. Die jetzige Site in den Wartungsmodus setzen:
+
+    ```
+    php artisan down --render="errors::503"
+    ```
+
+3. Im neuen Ordner `storage` löschen und die jetzigen `storage`, `.env`, `app/Exment`, `app/Admin` (falls vorhanden) sowie selbst hinzugefügte oder geänderte Dateien in `public` und `config` hineinkopieren (gleicher Besitzer, gleiche Rechte). `bootstrap/cache/*.php` im neuen Ordner leeren (den Ordner behalten).
+4. Die Ordnernamen tauschen (z. B. den jetzigen Ordner in `exment_old`, den neuen in `exment` umbenennen; den alten Ordner behalten).
+5. Im neuen Ordner ausführen; `up` erst, wenn `migrate:status` keine Einträge mit „Pending“ mehr zeigt:
+
+    ```
+    php artisan exment:update
+    php artisan migrate:status
+    php artisan up
+    ```
+
+- Wenn Sie zum alten Ordner zurückkehren, dort ebenfalls `php artisan up` ausführen.
+- Sites mit per Composer hinzugefügten Paketen (SAML, LDAP, S3 ...) mit den Composer-Schritten aktualisieren.
 
 ### Aktualisierung von einer alten Version
 Bei den folgenden Versionswechseln gibt es Schritte von Hand. Mit dem Update-Skript und der automatischen Aktualisierung gelingen sie nicht.  
@@ -133,7 +186,7 @@ Bitte lesen Sie die Seiten aller Versionswechsel, die zwischen Ihrer aktuellen V
 | v4.4.x oder niedriger → v5.0.0 oder höher | [Aktualisierung auf v5.0](/update/v5_0_php8) (Englisch) |
 | v5.0.x oder niedriger → v6.0.0 oder höher | [Aktualisierung auf v6.0](/update/v6_0_php8) (Englisch) |
 | <span class="red bold">v6.x oder niedriger → v7.0.0 oder höher</span> | <span class="red bold">[Aktualisierung auf v7.0](/update/v7_0_0)</span> (Englisch) (die Laravel-Version und der Namensraum der Bibliothek für die Verwaltungsbildschirme ändern sich) |
-| <span class="red bold">v7.2.x oder niedriger → v7.3.0 oder höher</span> | <span class="red bold">[Aktualisierung auf v7.3](/de/update/v7_3_0)</span> (die Bibliothek der Verwaltungsbildschirme wird 2.x: `composer update` allein bleibt auf v7.2) |
+| <span class="red bold">v7.2.x oder niedriger → v7.3.0 oder höher</span> | <span class="red bold">[Aktualisierung auf v7.3](/de/update/v7_3_0)</span> (die Bibliothek der Verwaltungsbildschirme wird 2.x: je nach composer.json bleibt die Website mit `composer update` allein auf v7.2) |
 | <span class="red bold">v7.3.x oder niedriger → v8.0.0 oder höher</span> | <span class="red bold">[Aktualisierung auf v8.0](/de/update/v8_0_0)</span> (PHP 8.3 oder neuer und Laravel 13: `composer update` allein bleibt auf v7.3) |
 
 - Wie lange welche Version Korrekturen bekommt, steht unter [Supportzeitraum](/de/support_policy).

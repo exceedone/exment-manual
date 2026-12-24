@@ -124,12 +124,14 @@ Si no existen, añada la siguiente configuración.
             'password' => env('FTP_PASSWORD'),
     
             // Opciones de la configuración de FTP
-            'port'     => env('FTP_PORT', 21),
-            'ssl'      => env('FTP_SSL', false),
-            'timeout'  => env('FTP_TIMEOUT', 30),
+            'port'     => (int) env('FTP_PORT', 21),
+            'ssl'      => (bool) env('FTP_SSL', false),
+            'timeout'  => (int) env('FTP_TIMEOUT', 30),
         ],
     ],
 ~~~
+
+※Si configuró según el ejemplo anterior de esta página y la pantalla de entrada no se abre ("must be of type int, string given"), cambie 'port' y 'timeout' de "config/filesystems.php" a (int) env(...), como en el ejemplo de arriba.
 
 - Abra ".env" y añada el siguiente contenido.  
 
@@ -185,11 +187,13 @@ Si no existen, añada la siguiente configuración.
             // 'password' => env('SFTP_PASSWORD'),
 
             // Opciones de la configuración de FTP
-            'port' => env('SFTP_PORT', 22),
-            'timeout' => env('SFTP_TIMEOUT', 30),
+            'port' => (int) env('SFTP_PORT', 22),
+            'timeout' => (int) env('SFTP_TIMEOUT', 30),
         ],
     ],
 ~~~
+
+※Si configuró según el ejemplo anterior de esta página y la pantalla de entrada no se abre ("must be of type int, string given"), cambie 'port' y 'timeout' de "config/filesystems.php" a (int) env(...), como en el ejemplo de arriba.
 
 - Abra ".env" y añada el siguiente contenido.  
 
@@ -362,9 +366,9 @@ Es la forma en la que los datos de cada controlador se configuran en detalle en 
             'root' => env('FTP_ROOT'),
     
             // Opciones de la configuración de FTP
-            'port'     => env('FTP_PORT', 21),
-            'ssl'      => env('FTP_SSL', false),
-            'timeout'  => env('FTP_TIMEOUT', 30),
+            'port'     => (int) env('FTP_PORT', 21),
+            'ssl'      => (bool) env('FTP_SSL', false),
+            'timeout'  => (int) env('FTP_TIMEOUT', 30),
         ],
 
         // Si quiere cambiar el controlador de otros tipos de archivo, escriba aquí una configuración parecida

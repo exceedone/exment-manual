@@ -151,6 +151,22 @@ Hier gehen wir davon aus, dass es im Ordner "C:\xampp\local\exment" installiert 
     - Benutzername: root
     - Passwort: (leer)
 
+### Den Konfigurations-Cache erstellen (empfohlen)
+Unter XAMPP für Windows kann ohne Konfigurations-Cache gelegentlich ein Fehler (500) erscheinen, wenn viele Anfragen gleichzeitig kommen: Läuft PHP in Threads (Apache unter Windows), kann das Lesen der Einstellungen selten durcheinandergeraten. Mit dem Cache passiert das nicht. Wir empfehlen, den Cache nach der Installation und nach jeder Aktualisierung von Exment zu erstellen.
+
+1. Klicken Sie im XAMPP Control Panel auf „Shell“, um die Eingabeaufforderung zu öffnen.
+2. Führen Sie die folgenden Befehle aus.
+
+~~~
+cd C:\xampp\local\exment
+php artisan config:cache
+~~~
+
+- Nach einer Änderung der `.env` führen Sie `php artisan config:cache` erneut aus. Bis dahin wirkt die Änderung nicht.
+- Um ihn wieder zu löschen, führen Sie im selben Ordner `php artisan config:clear` aus.
+- Verwendet ein eigenes Plugin `env()` direkt, funktioniert es nach dem Erstellen des Caches möglicherweise nicht mehr. Machen Sie es dann mit `php artisan config:clear` rückgängig (in einem Plugin [verwenden Sie `config()`](/de/plugin_quickstart?id=plugin-env)).
+- <span class="red bold">Die Cache-Datei (`bootstrap/cache/config.php`) enthält die Werte der `.env` (Passwörter und Schlüssel). Legen Sie sie nicht an einem öffentlichen Ort ab und geben Sie sie nicht weiter.</span>
+
 ## Vorgehen beim Wechsel der PHP-Version
 Wenn Sie die PHP-Version ändern, gehen Sie nach den folgenden Schritten vor.
 

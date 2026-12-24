@@ -310,6 +310,7 @@ Eine Spalte mit ein- oder mehrzeiligem Text, E-Mail oder URL kann ihre Werte ver
     - Der Schlüssel ist nicht in der Datenbank und nicht in einer Sicherung. **Geht der Schlüssel verloren, können die verschlüsselten Werte nicht mehr gelesen werden.** Bewahren Sie eine Kopie getrennt vom Server sicher auf.
 2. Schalten Sie in der Funktionsverwaltung „Verschlüsselte Spalten“ ein (anfangs aus).
 3. Setzen Sie „Verschlüsselt speichern“ der Spalte auf JA. Vorhandene Werte werden im Hintergrund verschlüsselt (sofort: `php artisan exment:encrypt-column Tabellenname Spaltenname`). NEIN wandelt sie zurück.
+    - Schalten Sie (JA oder NEIN) und führen Sie diesen Befehl im [Wartungsmodus](/de/maintenance) aus, während niemand Daten speichert: Was während der Umwandlung gespeichert wird, kann auf den früheren Wert zurückfallen. Speichern Sie bis zum Ende der Umwandlung keine Daten dieser Tabelle auf der Bearbeitungsseite (der Wert der Spalte kann leer werden; 7.3.0 bis 7.3.21). Die Schritte finden Sie unter [Verschlüsselte Spalten](/de/column_encrypted).
 
 ### Was nicht geht
 Eine verschlüsselte Spalte kann nicht für Teilsuche, Sortierung, Summen, Diagramme, Formeln oder die Volltextsuche verwendet werden und nicht mit „Suchindex“, „Eindeutig“ oder „Mehrfach“.
@@ -325,6 +326,8 @@ Eine verschlüsselte Spalte kann nicht für Teilsuche, Sortierung, Summen, Diagr
 
 ### Schlüssel wechseln
 Erzeugen Sie mit `exment:data-key generate` einen neuen Schlüssel, setzen Sie ihn an den Anfang von `DATA_ENCRYPTION_KEYS` und führen Sie `php artisan exment:data-key rotate` aus. `php artisan exment:data-key status` zeigt die Anzahl der Werte je Schlüssel. Entfernen Sie einen alten Schlüssel erst bei 0.
+
+Führen Sie auch den Befehl `rotate` im [Wartungsmodus](/de/maintenance) aus, während niemand Daten speichert: Was währenddessen gespeichert wird, kann auf den früheren Wert zurückfallen.
 
 ## In der Bezeichnung verwenden
 > Diese Einstellung wurde in v1.3.0 in die [erweiterten Einstellungen der benutzerdefinierten Tabelle](/de/table) verlegt.

@@ -111,6 +111,8 @@ php artisan exment:app-key forget-previous
     php artisan exment:data-key rotate
     ```
 
+    `rotate` のコマンドも、[メンテナンスモード](/ja/maintenance)にして、だれもデータを保存しない間に実行してください。実行の間に保存した内容が、前の値にもどることがあります。
+
 4. 前の鍵を使う値がなくなったのを確かめてから、前の鍵を `.env` から消します。
 
     ```

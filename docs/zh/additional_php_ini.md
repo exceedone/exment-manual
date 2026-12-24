@@ -71,8 +71,8 @@ max_execution_time=0
 
 
 ### 更改一次可以 POST 的上限数
-#改为 3000 件时
-max_input_vars=3000
+#改为 10000 件时
+max_input_vars=10000
 ~~~
 
 3. 重新启动服务器。
@@ -106,8 +106,8 @@ php_value max_execution_time 0
 
 
 ### 更改一次可以 POST 的上限数
-#改为 3000 件时
-php_value max_input_vars 3000
+#改为 10000 件时
+php_value max_input_vars 10000
 ~~~
 
 3. 重新启动服务器。

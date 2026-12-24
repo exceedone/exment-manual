@@ -360,6 +360,7 @@ A one-line text, multi-line text, email or URL column can keep its values encryp
     - The key is not in the database and not in a backup. **If the key is lost, the encrypted values cannot be read again.** Keep a copy of it in a safe place apart from the server.
 2. Turn on "Encrypted columns" in Feature management (off at first).
 3. Set "Store encrypted" of the column to YES. The values already there are encrypted in the background (to do it at once: `php artisan exment:encrypt-column table_name column_name`). NO converts them back.
+    - Switch it (YES or NO), and run this command, in [maintenance mode](/maintenance), while nobody saves records: what is saved during the conversion may be replaced by the former value. Do not save records of that table on the edit page until the conversion has ended (the value of the column can become empty; 7.3.0 to 7.3.21). For the steps, see [Encrypted columns](/column_encrypted).
 
 ### What it cannot do
 An encrypted column cannot be used for a partial search, sorting, totals, charts, formulas or the full-text search, and cannot be used with "Search index", "Unique" or "Multiple".
@@ -375,6 +376,8 @@ An encrypted column cannot be used for a partial search, sorting, totals, charts
 
 ### Rotating the key
 Make a new key with `exment:data-key generate`, put it first in `DATA_ENCRYPTION_KEYS`, and run `php artisan exment:data-key rotate`: the values of the old keys are encrypted again with it. `php artisan exment:data-key status` shows how many values each key has. Remove an old key only when it has 0.
+
+Run the `rotate` command in [maintenance mode](/maintenance) too, while nobody saves records: what is saved while it runs may be replaced by the former value.
 
 ### Where the keys are
 Besides `.env`, the keys can be kept in AWS KMS, Secrets Manager or HashiCorp Vault, so the files of the server alone do not give them. See "[Where the encryption keys are](/data_key_provider)".

@@ -48,6 +48,7 @@ composer config audit.ignore PKSA-2q83-1815-s24b
 | Eintrag | Beschreibung |
 |---|---|
 | DB_CONNECTION | Der Wert hängt davon ab, ob Ihre Datenbank MySQL, MariaDB oder SQL Server ist |
+| Präfix der Tabellennamen (DB_PREFIX) | Kann nicht verwendet werden. Lassen Sie es leer, auch `prefix` in `config/database.php` |
 | APP_TIMEZONE, APP_LOCALE | Sprache und Zeitzone. Tragen Sie die Werte vor der Installation ein |
 | SESSION_DRIVER, CACHE_STORE, QUEUE_CONNECTION | Einstellungen für Sitzung, Cache und Warteschlange. Ändern Sie sie auf die Werte unten (den Grund lesen Sie gleich darunter) |
 

@@ -132,8 +132,9 @@ GRANT ALL PRIVILEGES ON exment_database.* TO 'exment_user'@'localhost';
 | 項目 | 推奨値 | php.ini の名前 |
 | --- | --- | --- |
 | PHPメモリ最大許容値 | 512MB 以上 | `memory_limit` |
-| 1 度に POST できる上限数 | 3000 以上 | `max_input_vars` |
+| 1 度に POST できる上限数 | 10000 以上 | `max_input_vars` |
 | ファイルアップロード最大値 | 10MB（5MB 以上） | `upload_max_filesize`・`post_max_size` |
+| 1 回の保存で送れるファイルの数 | 100（PHP の初期値は 20） | `max_file_uploads` |
 | タイムアウト時間 | 180秒 | `max_execution_time` |
 
 変え方は、[PHP設定値変更](/ja/additional_php_ini)をご覧ください。
@@ -160,7 +161,7 @@ PHP を動かすために使えるメモリの上限です（推奨：512MB 以�
 変え方は、[PHP設定値変更](/ja/additional_php_ini)をご覧ください。
 
 #### １度にPOSTできる上限数
-PHP が 1 度に受け取れる、POST パラメータの数の上限です（推奨：3000 以上）。一部の画面では、保存のときにたくさんの項目を送るので、この上限を変えることをおすすめします。  
+PHP が 1 度に受け取れる、POST パラメータの数の上限です（推奨：10000 以上）。一部の画面では、保存のときにたくさんの項目を送るので、この上限を変えることをおすすめします。  
 変え方は、[PHP設定値変更](/ja/additional_php_ini)をご覧ください。
 
 #### ファイルアップロードサイズ上限

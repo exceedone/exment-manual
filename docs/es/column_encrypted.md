@@ -66,10 +66,21 @@ Un plugin o un script que lee los datos obtiene el valor real.
 ## Activar o quitar el cifrado más tarde
 - Al poner «Guardar cifrado» en SÍ en una columna con valores, los valores se cifran en segundo plano (la cola). NO los vuelve a convertir. Los valores del historial de cambios se convierten igual.
 - Durante la conversión, los valores se leen con normalidad.
-- Sin un worker de cola, se convierten al guardar la columna. Para una tabla grande es mejor este comando en el servidor:
+- Si no se usa la cola (`QUEUE_CONNECTION=sync`), se convierten al guardar la columna. Para una tabla grande es mejor este comando en el servidor:
 ```
 php artisan exment:encrypt-column (nombre de tabla) (nombre de columna)
 ```
+- Cambie el ajuste (SÍ o NO) y ejecute este comando en [modo de mantenimiento](/es/maintenance), mientras nadie guarde datos: lo que se guarde durante la conversión puede volver al valor anterior.
+    1. Inicie el modo de mantenimiento. Si no está en el menú, active primero «Modo de mantenimiento» en [Gestión de funciones](/es/feature).
+    2. Cambie «Guardar cifrado» de la columna y guarde.
+    3. Ejecute el comando de arriba.
+    4. Cuando el comando termine, finalice el mantenimiento.
+- Quienes pueden entrar durante el mantenimiento (por ejemplo, los administradores del sistema) tampoco deben guardar datos hasta que termine.
+- Después de cambiar a SÍ, no guarde datos de la tabla que tiene esa columna en la pantalla de edición hasta que termine la conversión (tampoco los de una tabla secundaria que se introduce desde el dato principal). Aunque solo se cambien otros campos, el valor de la columna cifrada puede quedar vacío (de la 7.3.0 a la 7.3.21; se corregirá en la v7.3.22).
+- En un sitio cuya cola usa, por ejemplo, la base de datos y donde no hay ningún worker (`queue:work`) en marcha, la conversión no termina por sí sola. Ejecute siempre el comando de arriba.
+- Para saber si la conversión ha terminado, ejecute otra vez el mismo comando: si muestra `Encrypted: 0` (`Decrypted: 0` después de cambiar a NO), ha terminado.
+- Un valor que quedó vacío se puede recuperar desde el historial de cambios del dato, volviendo a la versión anterior (las demás columnas también toman los valores de esa versión). No se puede recuperar en una tabla que no guarda el historial.
+- Si no puede usar el servidor, lo más seguro es pedir a su administrador que ejecute el comando del paso 3. Si no es posible, desmarque «Detener la cola» en el paso 1 (mientras la cola está detenida, la conversión no avanza). Cuando convierte un worker, la pantalla no muestra cuándo termina: con una tabla de muchos registros, deje tiempo de sobra.
 - Desactivar «Columnas cifradas» en Gestión de funciones no cambia las columnas ya cifradas (se leen y se cifran al guardar). Para volver atrás, ponga «Guardar cifrado» de la columna en NO.
 
 ## Claves, copia de seguridad y restauración
@@ -78,7 +89,7 @@ php artisan exment:encrypt-column (nombre de tabla) (nombre de columna)
 - Cambiar `APP_KEY` no afecta a las columnas cifradas (otros ajustes cifrados hay que volver a configurarlos).
 - Para cambiar la clave:
   1. Cree una clave nueva con `php artisan exment:data-key generate` y póngala **al principio** de `DATA_ENCRYPTION_KEYS` (deje la antigua detrás). Ejemplo: `DATA_ENCRYPTION_KEYS="k2:(clave nueva),k1:(clave antigua)"`
-  2. Ejecute `php artisan exment:data-key rotate` para volver a cifrar con la nueva los valores de la antigua.
+  2. Ejecute `php artisan exment:data-key rotate` para volver a cifrar con la nueva los valores de la antigua. Ejecute también el comando `rotate` en [modo de mantenimiento](/es/maintenance), mientras nadie guarde datos: lo que se guarde mientras se ejecuta puede volver al valor anterior.
   3. Compruebe con `php artisan exment:data-key status` que ningún valor usa la clave antigua y luego quítela.
 
 ## Parámetros de notificaciones y documentos

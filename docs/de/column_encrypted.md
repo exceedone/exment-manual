@@ -66,10 +66,21 @@ Ein Plugin oder Skript, das die Daten liest, bekommt den echten Wert.
 ## Verschlüsselung später ein- oder ausschalten
 - Wird „Verschlüsselt speichern“ bei einer Spalte mit Werten auf JA gesetzt, werden die Werte im Hintergrund (Warteschlange) verschlüsselt. NEIN wandelt sie zurück. Die Werte im Änderungsverlauf werden ebenso umgewandelt.
 - Während der Umwandlung werden die Werte normal gelesen.
-- Ohne Queue-Worker werden sie beim Speichern der Spalte umgewandelt. Für eine große Tabelle ist dieser Befehl auf dem Server besser:
+- Wird die Warteschlange nicht verwendet (`QUEUE_CONNECTION=sync`), werden sie beim Speichern der Spalte umgewandelt. Für eine große Tabelle ist dieser Befehl auf dem Server besser:
 ```
 php artisan exment:encrypt-column (Tabellenname) (Spaltenname)
 ```
+- Schalten Sie (JA oder NEIN) und führen Sie diesen Befehl im [Wartungsmodus](/de/maintenance) aus, während niemand Daten speichert: Was während der Umwandlung gespeichert wird, kann auf den früheren Wert zurückfallen.
+    1. Starten Sie den Wartungsmodus. Fehlt er im Menü, schalten Sie zuerst in der [Funktionsverwaltung](/de/feature) den „Wartungsmodus“ ein.
+    2. Ändern Sie „Verschlüsselt speichern“ der Spalte und speichern Sie.
+    3. Führen Sie den obigen Befehl aus.
+    4. Ist der Befehl fertig, beenden Sie die Wartung.
+- Auch wer während der Wartung Zugang hat (zum Beispiel Systemadministratoren), darf bis zum Ende keine Daten speichern.
+- Speichern Sie nach dem Umschalten auf JA bis zum Ende der Umwandlung keine Daten der Tabelle mit dieser Spalte auf der Bearbeitungsseite (auch nicht bei einer untergeordneten Tabelle, die über die übergeordneten Daten eingegeben wird). Auch wenn nur andere Felder geändert werden, kann der Wert der verschlüsselten Spalte leer werden (7.3.0 bis 7.3.21; wird in v7.3.22 behoben).
+- Auf einer Website, deren Warteschlange zum Beispiel die Datenbank nutzt und auf der kein Worker (`queue:work`) läuft, endet die Umwandlung nicht von selbst. Führen Sie dort immer den obigen Befehl aus.
+- Ob die Umwandlung beendet ist, sehen Sie, wenn Sie denselben Befehl noch einmal ausführen: Zeigt er `Encrypted: 0` (nach dem Umschalten auf NEIN `Decrypted: 0`), ist sie beendet.
+- Ein leer gewordener Wert lässt sich über den Änderungsverlauf der Daten zurückholen, indem Sie zur vorherigen Version zurückkehren (auch die anderen Spalten erhalten dann die Werte dieser Version). Bei einer Tabelle ohne Änderungsverlauf ist das nicht möglich.
+- Wenn Sie keinen Zugriff auf den Server haben, bitten Sie am besten dessen Administrator, den Befehl aus Schritt 3 auszuführen. Ist das nicht möglich, entfernen Sie in Schritt 1 das Häkchen bei „Warteschlange anhalten“ (solange sie angehalten ist, geht die Umwandlung nicht weiter). Wandelt ein Worker um, zeigt der Bildschirm nicht, wann er fertig ist: Planen Sie bei einer Tabelle mit vielen Datensätzen genügend Zeit ein.
 - Wird „Verschlüsselte Spalten“ in der Funktionsverwaltung ausgeschaltet, bleiben bereits verschlüsselte Spalten so (sie werden gelesen und beim Speichern verschlüsselt). Zum Zurückwandeln setzen Sie „Verschlüsselt speichern“ der Spalte auf NEIN.
 
 ## Schlüssel, Sicherung und Wiederherstellung
@@ -78,7 +89,7 @@ php artisan exment:encrypt-column (Tabellenname) (Spaltenname)
 - Eine Änderung von `APP_KEY` betrifft die verschlüsselten Spalten nicht (andere verschlüsselte Einstellungen müssen neu gesetzt werden).
 - Den Schlüssel wechseln:
   1. Mit `php artisan exment:data-key generate` einen neuen Schlüssel erstellen und **an den Anfang** von `DATA_ENCRYPTION_KEYS` setzen (den alten dahinter behalten). Beispiel: `DATA_ENCRYPTION_KEYS="k2:(neuer Schlüssel),k1:(alter Schlüssel)"`
-  2. Mit `php artisan exment:data-key rotate` die Werte des alten Schlüssels mit dem neuen neu verschlüsseln.
+  2. Mit `php artisan exment:data-key rotate` die Werte des alten Schlüssels mit dem neuen neu verschlüsseln. Führen Sie auch den Befehl `rotate` im [Wartungsmodus](/de/maintenance) aus, während niemand Daten speichert: Was währenddessen gespeichert wird, kann auf den früheren Wert zurückfallen.
   3. Mit `php artisan exment:data-key status` prüfen, dass kein Wert mehr den alten Schlüssel verwendet, dann den alten Schlüssel entfernen.
 
 ## Parameter von Benachrichtigungen und Dokumenten

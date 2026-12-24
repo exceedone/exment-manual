@@ -18,7 +18,7 @@ exment.net が配っている、アップデートを 1 回で行うためのフ
 | ExmentUpdateLinux.sh | Linux（下の 2 つ以外）・Mac | [https://exment.net/downloads/cmd/ExmentUpdateLinux.sh](https://exment.net/downloads/cmd/ExmentUpdateLinux.sh) |
 | ExmentUpdateLinuxSakura.sh | さくらインターネット | [https://exment.net/downloads/cmd/ExmentUpdateLinuxSakura.sh](https://exment.net/downloads/cmd/ExmentUpdateLinuxSakura.sh) |
 | ExmentUpdateLinuxXserver.sh | Xserver | [https://exment.net/downloads/cmd/ExmentUpdateLinuxXserver.sh](https://exment.net/downloads/cmd/ExmentUpdateLinuxXserver.sh) |
-| ExmentUpdateWindows.bat | Windows | [https://exment.net/downloads/cmd/ExmentUpdateWindows.bat](https://exment.net/downloads/cmd/ExmentUpdateWindows.bat) |
+| ExmentUpdateWindows.bat | Windows | 準備中 |
 
 ふだんの使い方は、[アップデート](/ja/update)の「A. アップデートバッチ」にあります。
 
@@ -50,14 +50,18 @@ This site is in production (APP_ENV=production). To update its database without 
 `--force` は「聞かずに進める」という意味です。  
 2026 年 12 月 14 日より前のファイルには `--force` が付いていないため、自動で動かすと、ここで止まります。2026 年 12 月 14 日に公開した新しいファイル（2 行目が `v1.4.0`）には、`--force` が付いています。
 
+Exment 6.2・7.0・7.1 の `exment:update` には、`--force` がありません。2 行目が `v1.4.0` のファイルは、これらの版にも `--force` を付けるため、`The "--force" option does not exist.` と出て、データベースの更新の手前で止まります。これらの版では、2 行目が `v1.4.1` 以上のファイルをお使いください（`--force` は、使える版のときだけ付けます）。Windows 用（ExmentUpdateWindows.bat）は、まだ `v1.4.0` です。Windows 用は確かめ中です。6.2・7.0・7.1 のサイトは、コマンドで更新してください。また、これらの版の `exment:update` は、本番のサイト（`APP_ENV=production`）で自動で動かすと、中の `migrate` が断られても成功として終わります。`v1.4.1` は、そのあと `php artisan migrate --force` を実行し、最後に、残っている更新がないかを確かめます。
+
 - 古いファイルは、止まったあとも最後に `Finish Update!` と出します。そのため、うまくいったように見えます。
 - 自動アップデート（ExmentAutoUpdate.bash など）を使っている場合、次の日になっても直りません。プログラムはもう新しい版なので、「新しい版はない」と判断して、何もしないためです。
 
 ## 止まっているかの確かめ方
-次のどちらかにあてはまれば、止まっています。
+次のどれかにあてはまれば、止まっています。
 
 - 自動アップデートの記録（ログ）に、`exment:update --force` という文字がある
     - [自動アップデート](/ja/update_auto)のとおりに設定した Linux のサーバーでは、記録は `storage/logs/ExmentAutoUpdate.log` にあります
+- 自動アップデートの記録に、`The "--force" option does not exist.` という文字がある（Exment 6.2・7.0・7.1）
+- `php artisan migrate:status` の結果に `Pending` がある（データベースの更新が残っています。Exment 6.2・7.0・7.1 のサイトでは、バッチの記録に `Command cancelled` と出ていることがあります）
 - 自動で動かしているファイルの 2 行目が、`v1.3.0` やそれより前の番号になっている（Linux は `###v1.3.0`、Windows は `rem v1.3.0` のように書かれています）
 
 > 画面の「システム設定」→「システムのバージョン情報」の「現在のバージョン」は、プログラムの版を表示します。止まっていても新しい版が表示されるため、これだけでは見分けられません。
@@ -77,10 +81,10 @@ This site is in production (APP_ENV=production). To update its database without 
     chmod 775 ExmentUpdateLinux.sh
     ~~~
 
-    Windows は、[ExmentUpdateWindows.bat](https://exment.net/downloads/cmd/ExmentUpdateWindows.bat) をダウンロードして、Exment のフォルダーにある古いファイルと入れかえます。
+    Windows 用のファイル（ExmentUpdateWindows.bat、`v1.4.0`）は準備中です。直した版を公開するまで、使わないでください。タスク スケジューラなどで自動で動かしている場合は、自動の実行を止めてください。Windows のサイトは、コマンドで更新してください（[アップデート](/ja/update)の「B. コマンドで行う」）。
 
     - 古いファイルで `composer_path`（composer の場所）や `home_path`（Xserver のホームフォルダー）を書きかえていた場合は、新しいファイルにも同じように書いてください（上の例では、古いファイルを `ExmentUpdateLinux.sh.old` として残しています）。
-    - 新しいファイルの 2 行目が `v1.4.0` 以上になっていることを確かめてください。
+    - 新しいファイルの 2 行目が `v1.4.0` 以上（Exment 6.2・7.0・7.1 のサイトは `v1.4.1` 以上。Windows 用は上を見てください）になっていることを確かめてください。
 
 2. **一度だけ、自分で動かす**
 
@@ -89,9 +93,6 @@ This site is in production (APP_ENV=production). To update its database without 
     ~~~
     # Linux（さくらインターネットは ExmentUpdateLinuxSakura.sh、Xserver は ExmentUpdateLinuxXserver.sh）
     sh ExmentUpdateLinux.sh
-
-    # Windows（コマンド プロンプトで、Exment のフォルダーに移ってから）
-    ExmentUpdateWindows.bat
     ~~~
 
     ファイルを動かす代わりに、次のコマンドを一度だけ実行してもかまいません（データベースの更新だけを行います）。
@@ -99,6 +100,9 @@ This site is in production (APP_ENV=production). To update its database without 
     ~~~
     php artisan exment:update --force
     ~~~
+
+    Exment 6.2・7.0・7.1 では、`--force` を付けずに `php artisan exment:update` を実行します。本番のサイトでは「Are you sure you want to run this command?」と聞かれ、はじめは「● No」が選ばれています。`y` を押して「● Yes」になったのを見てから Enter を押してください（Enter だけを押すと、データベースは更新されません）。答える人がいないとき（cron など）は、`php artisan exment:update` のあとに `php artisan migrate --force` を実行します（この順です。7.0・7.1 の `exment:update` は、migrate の前に、もうある Laravel の表を記録します）。どちらのときも、最後に `php artisan migrate:status` に `Pending` がないことを確かめてください。
+    アップデートバッチ（v1.4.1）は、念のため最後にもう一度 `exment:update` を実行します（migrate のあとの処理を新しい表で流すため）。手で行うときは、ふつうは要りません。
 
 3. **終わったら確かめる**
 
