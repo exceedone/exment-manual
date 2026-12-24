@@ -146,7 +146,7 @@ php artisan exment:refreshtable (Tabellenname)
 ### Vorgangsprotokoll löschen
 Löscht die Daten des [Vorgangsprotokolls](/de/logs). Sie können die folgenden Optionen angeben.
 
-- --keep-days=(Anzahl der Tage. Löscht die Vorgangsprotokolle, die älter als die angegebene Anzahl von Tagen sind. Geben Sie eine ganze Zahl ab 1 an. Ohne Angabe werden alle Vorgangsprotokolle gelöscht)
+- --keep-days=(Anzahl der Tage. Löscht die Vorgangsprotokolle, die älter als 0:00 Uhr des Tages vor der angegebenen Anzahl von Tagen sind (bei 1: die vor 0:00 Uhr von gestern). Geben Sie eine ganze Zahl ab 1 an. Ohne Angabe werden alle Vorgangsprotokolle gelöscht)
 - --force(Mit dieser Angabe wird der Befehl ohne Bestätigungsmeldung vor dem Löschen ausgeführt)
 
 <span class="red">※Ohne „--keep-days“ werden alle Vorgangsprotokolle gelöscht. Bitte beachten Sie das.</span>  

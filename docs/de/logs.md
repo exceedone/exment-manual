@@ -185,7 +185,7 @@ Unten auf der Seite des Vorgangsprotokolls können Sie einstellen, dass alte Vor
 
 #### Aufbewahrungsdauer der Protokolle (Tage)
 - Hier geben Sie an, wie viele Tage die Vorgangsprotokolle aufbewahrt werden.
-- Protokolle, die älter als die angegebene Zahl von Tagen sind, werden automatisch gelöscht.
+- Protokolle, die älter als 0:00 Uhr des Tages vor der angegebenen Zahl von Tagen sind, werden automatisch gelöscht (bei 1: die Protokolle vor 0:00 Uhr von gestern). Gelöscht wird höchstens einmal am Tag.
 - Geben Sie einen Wert ab 1 ein.
 - Diese Einstellung erscheint nur, wenn „Vorgangsprotokolle automatisch löschen“ auf YES steht.
 - Der Standardwert ist „180“.
@@ -218,7 +218,7 @@ Unten auf der Seite des Vorgangsprotokolls können Sie einstellen, dass alte Vor
 
 #### Ausführungsminute
 - Hier geben Sie die Uhrzeit (Minute) an, zu der das automatische Löschen läuft.
-- Ohne Auswahl läuft es zu jeder Minute.
+- Das automatische Löschen wird nur zur Minute 0 jeder Stunde geprüft: Lassen Sie das Feld leer oder wählen Sie 0. Mit jeder anderen Minute läuft das automatische Löschen nie.
 - Der Platzhalter ist „Alle“.
 
 

@@ -193,7 +193,7 @@ At the bottom of the operation log screen, you can set old operation logs to be 
 
 #### Log Retention Period (Days)
 - The number of days operation logs are kept.
-- Logs older than this number of days are deleted automatically.
+- Logs older than 0:00 of the day this number of days ago are deleted automatically (with 1: the logs before 0:00 of yesterday). The deletion runs at most once a day.
 - Enter a value of 1 or more.
 - This setting is shown only when "Auto-delete operation logs" is YES.
 - The default value is "180".
@@ -226,7 +226,7 @@ At the bottom of the operation log screen, you can set old operation logs to be 
 
 #### Execution Minute
 - The minute at which the automatic deletion runs.
-- If nothing is selected, it runs regardless of the minute.
+- The automatic deletion is checked only at minute 0 of each hour: leave this empty or choose 0. With any other minute, the automatic deletion never runs.
 - The placeholder is "All".
 
 

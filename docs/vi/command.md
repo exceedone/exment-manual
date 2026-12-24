@@ -146,7 +146,7 @@ php artisan exment:refreshtable (tên bảng)
 ### Xóa nhật ký thao tác
 Xóa dữ liệu của [nhật ký thao tác](/vi/logs). Có thể chỉ định các tùy chọn sau.
 
-- --keep-days=(số ngày. Xóa nhật ký thao tác cũ hơn số ngày đã chỉ định. Chỉ định số nguyên từ 1 trở lên. Nếu không chỉ định, toàn bộ nhật ký thao tác bị xóa)
+- --keep-days=(số ngày. Xóa nhật ký thao tác cũ hơn 0:00 của ngày cách đây số ngày đã chỉ định (với 1: trước 0:00 hôm qua). Chỉ định số nguyên từ 1 trở lên. Nếu không chỉ định, toàn bộ nhật ký thao tác bị xóa)
 - --force (khi chỉ định, lệnh chạy mà không hiển thị thông báo xác nhận trước khi xóa)
 
 <span class="red">※Xin lưu ý: nếu không chỉ định "--keep-days", toàn bộ nhật ký thao tác sẽ bị xóa.</span>  
