@@ -19,6 +19,7 @@ Exment を新しいバージョンにアップデートする手順を説明し�
 - 管理者で Exment にログインし、左メニューの「設定：システム」→「バックアップ」を開きます（以前のバージョンから使用しているサイトでは「管理者設定」→「バックアップ」）。
 - 右上の［バックアップ］ボタンをクリックします。データと添付ファイルのバックアップが作成されます。
 - 作成されたバックアップファイルをクリックして、ダウンロードしておきます。
+- ダウンロードした zip を開き、名前が `.sql` で終わるファイルのサイズを見ます。0 バイトのものがあれば、バックアップは完全ではありません。取り直してから、アップデートしてください。くわしくは[バックアップの確かめ方](/ja/backup?id=check_backup_db)をご覧ください。
 
 ※ 後述の「アップデートバッチ」を使用する場合は、バッチが自動でバックアップを取ります。
 
@@ -130,7 +131,7 @@ php artisan exment:update
 
 - 2 行目は、番号の並びを書き直します。config → audit → ignore に自分で入れた番号は消えます。あるときは、全部の番号を空白で区切って、1 つのコマンドに書いてください。
 - composer.json に `aacotroneo/laravel-saml2` が残っているサイトは、[リリースノート](/ja/release_note)のコマンド（7.1・7.0）か、[Exment の更新](/ja/update_vs_upgrade)のコマンド（7.2）を使ってください。
-- 7.1・7.0 の本番のサイト（APP_ENV=production）では、`php artisan exment:update` が「Are you sure you want to run this command?」と聞きます。はじめは No なので、y を押して「● Yes」になったのを見てから Enter を押してください。そのまま Enter を押すと「Command cancelled.」と出て、データベースは更新されません（そのときは、もう一度実行してください）。
+- 7.1・7.0 の本番のサイト（APP_ENV=production）では、`php artisan exment:update` が「Are you sure you want to run this command?」と聞きます。はじめは No なので、y を押して「● Yes」になったのを見てから Enter を押してください。そのまま Enter を押すと「Command cancelled.」と出て、データベースは更新されません（そのときは、もう一度実行してください）。cron など、端末のない所では、聞かずに「Command cancelled.」と出て、データベースは更新されません（終わりのコードは 0 です）。そのときは、続けて `php artisan migrate --force` を実行してください。
 
 **6.2 のサイト**は、次の 3 行です。`-W` は付けません。名前を書かない `composer update` も使いません。
 
@@ -141,7 +142,7 @@ php artisan exment:update
 ~~~
 
 - composer.json に `aacotroneo/laravel-saml2` が残っているサイトは、[リリースノート](/ja/release_note)の v6.2.23 にある、そのサイト用の 4 行を使ってください。
-- 6.2 の本番のサイト（APP_ENV=production）では、`php artisan exment:update` が「Are you sure you want to run this command?」と聞きます。はじめは No なので、y を押して「● Yes」になったのを見てから Enter を押してください。そのまま Enter を押すと「Command cancelled.」と出て、データベースは更新されません（そのときは、もう一度実行してください）。
+- 6.2 の本番のサイト（APP_ENV=production）では、`php artisan exment:update` が「Are you sure you want to run this command?」と聞きます。はじめは No なので、y を押して「● Yes」になったのを見てから Enter を押してください。そのまま Enter を押すと「Command cancelled.」と出て、データベースは更新されません（そのときは、もう一度実行してください）。cron など、端末のない所では、聞かずに「Command cancelled.」と出て、データベースは更新されません（終わりのコードは 0 です）。そのときは、続けて `php artisan migrate --force` を実行してください。
 
 どの場合も、最後に 2 つ確かめてください。`php artisan migrate:status` に Pending がないこと（版だけを見ても、データベースが更新されたかは分かりません）と、`composer show exceedone/exment` の版です。その系列のいちばん新しい版になっていないときは、その版の[リリースノート](/ja/release_note)をご覧ください。
 

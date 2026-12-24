@@ -1090,7 +1090,7 @@ This version replaces 7.2.15, which was withdrawn. If you installed 7.2.15, just
     php artisan down --render="errors::503"
     composer remove --no-update aacotroneo/laravel-saml2
     composer require --no-update "exceedone/exment:~7.1.6" "onelogin/php-saml:^4.6" "robrichards/xmlseclibs:^4.0.2"
-    composer update exceedone/exment exceedone/exment-admin-core onelogin/php-saml robrichards/xmlseclibs
+    composer update exceedone/exment exceedone/exment-admin-core onelogin/php-saml robrichards/xmlseclibs phpseclib/phpseclib
     php artisan exment:update
     php artisan migrate:status
     php artisan up
@@ -1259,7 +1259,7 @@ This version replaces 7.2.15, which was withdrawn. If you installed 7.2.15, just
     php artisan down --render="errors::503"
     composer remove --no-update aacotroneo/laravel-saml2
     composer require --no-update "exceedone/exment:~7.0.9" "onelogin/php-saml:^4.6" "robrichards/xmlseclibs:^4.0.2"
-    composer update exceedone/exment exceedone/exment-admin-core onelogin/php-saml robrichards/xmlseclibs
+    composer update exceedone/exment exceedone/exment-admin-core onelogin/php-saml robrichards/xmlseclibs phpseclib/phpseclib
     php artisan exment:update
     php artisan migrate:status
     php artisan up
@@ -1416,7 +1416,7 @@ This version replaces 7.2.15, which was withdrawn. If you installed 7.2.15, just
     ```
     composer remove --no-update aacotroneo/laravel-saml2
     composer require --no-update "exceedone/exment:~6.2.23" "onelogin/php-saml:^4.6" "robrichards/xmlseclibs:^4.0.2"
-    composer update exceedone/exment exceedone/laravel-admin onelogin/php-saml robrichards/xmlseclibs
+    composer update exceedone/exment exceedone/laravel-admin onelogin/php-saml robrichards/xmlseclibs phpseclib/phpseclib
     php artisan exment:update
     ```
 
