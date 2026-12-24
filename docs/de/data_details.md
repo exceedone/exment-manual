@@ -63,7 +63,7 @@ Kommentare können Sie in Markdown schreiben. Verwendbar sind Überschriften, Au
 ※ **Kommentare, die vor der Aktualisierung auf v7.1.0 geschrieben wurden, erscheinen wie bisher als Text** (sie werden nicht als Markdown gelesen). Kommentare, die nach der Aktualisierung geschrieben werden, erscheinen als Markdown.  
 ※ HTML, das im Kommentar steht, wird nicht als HTML ausgegeben, sondern als Text gezeigt. Links zu externen Websites öffnen sich in einem neuen Tab.  
 ※ Bilder erscheinen nur für Benutzer, die angemeldet sind und die Daten sehen können, an denen die Datei hängt. SVG-Bilder und Bilder anderer Websites erscheinen im Kommentar nicht als Bild, sondern als Link.  
-※ Kommentare können Sie auch über die API auflisten, hinzufügen und löschen. Einzelheiten finden Sie in der [API-Referenz](https://exment.net/reference/en/webapi.html) (Englisch).
+※ Kommentare können Sie auch über die API auflisten, hinzufügen und löschen. Einzelheiten finden Sie in der [API-Referenz](https://exment.net/reference/webapi.html) (Englisch).
 
 #### Erwähnung (Mitglieder mit @ benachrichtigen)
 Im Kommentar können Sie einen Benutzer angeben und diesen Benutzer benachrichtigen.

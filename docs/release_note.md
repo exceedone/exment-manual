@@ -1190,7 +1190,7 @@ This version replaces 7.2.15, which was withdrawn. If you installed 7.2.15, just
     - Run a workflow action on the ticked records of the data list ([#1793](https://github.com/exceedone/exment/pull/1793)). Details [here](/data_grid_tools?id=run-workflow)
     - Comments are shown as Markdown, and attached images are shown in the body (editor column) and in comments ([#1814](https://github.com/exceedone/exment/pull/1814)). Details [here](/data_details?id=comment)
         - Comments written before the update are shown as before.
-    - API to list, add and delete the comments of a data ([#1813](https://github.com/exceedone/exment/pull/1813)). Details in the [API reference](https://exment.net/reference/en/webapi.html)
+    - API to list, add and delete the comments of a data ([#1813](https://github.com/exceedone/exment/pull/1813)). Details in the [API reference](https://exment.net/reference/webapi.html)
     - A "← Back to the list" button on the right of the title of the data show and edit pages ([#1825](https://github.com/exceedone/exment/pull/1825)). Details [here](/data_details?id=back-to-the-list)
     - Table setting "Optimize list display" and form block setting "Optimize loading of child-table data" (both off by default) ([#1801](https://github.com/exceedone/exment/pull/1801), [#1817](https://github.com/exceedone/exment/pull/1817)). Details [here](/table?id=optimize-list-display) and [here](/form?id=optimize-loading-of-child-table-data)
     - Demo mode (`EXMENT_DEMO_MODE` in `.env`) ([#1777](https://github.com/exceedone/exment/pull/1777), [#1778](https://github.com/exceedone/exment/pull/1778)). Details [here](/config?id=demo-mode)
@@ -2227,7 +2227,7 @@ This version replaces 7.2.15, which was withdrawn. If you installed 7.2.15, just
 ## v4.0.7 (2021/03/12)
 1. Functional modification
     - Added an option to always make physical deletion when deleting with custom data. For the setting method, see in [here](/config).
-    - Added option to physically delete custom data in API. Please check [here](https://exment.net/reference/en/webapi.html#operation/delete-value)
+    - Added option to physically delete custom data in API. Please check [here](https://exment.net/reference/webapi.html#operation/delete-value)
     - Addition of processing to delete associated files (here, "attached files", "files" and "images" in custom columns) when physically deleting custom data.
 1. Bug fix
     - Fixed a bug that an error occurs and the backup ends when the attached file is deleted during the backup.
@@ -2261,7 +2261,7 @@ This version replaces 7.2.15, which was withdrawn. If you installed 7.2.15, just
 
 
 1. Functional modification
-    - Addition of operation log acquisition function from API. check [Here](https://exment.net/reference/en/webapi.html#log/get-logs)
+    - Addition of operation log acquisition function from API. check [Here](https://exment.net/reference/webapi.html#log/get-logs)
 1. Bug fix
     - Fixed a bug that an error that does not exist in the field occurs when adding an administrator on the system setting screen when there are 100 or more users.
     - Fixed a bug that an error occurs when registering a child record of 1: n with "+New" from the parent record screen.
@@ -2270,7 +2270,7 @@ This version replaces 7.2.15, which was withdrawn. If you installed 7.2.15, just
 ## v4.0.3 (2021/02/17)
 
 1. Functional modification
-    - Addition of operation log acquisition function from API. check [Here](https://exment.net/reference/en/webapi.html#log/get-logs)
+    - Addition of operation log acquisition function from API. check [Here](https://exment.net/reference/webapi.html#log/get-logs)
 1. Bug fix
     - Fixed a bug that an error that does not exist in the field occurs when adding an administrator on the system setting screen when there are 100 or more users.
     - Fixed a bug that an error occurs when registering a child record of 1: n with "+New" from the parent record screen.

@@ -63,7 +63,7 @@ Los comentarios se pueden escribir en Markdown. Se pueden usar encabezados, list
 Nota: **los comentarios escritos antes de actualizar a v7.1.0 se muestran como texto, igual que antes** (no se leen como Markdown). Los comentarios escritos después de la actualización se muestran como Markdown.  
 Nota: el HTML escrito en un comentario no se muestra como HTML, sino como texto. Los enlaces a sitios externos se abren en una pestaña nueva.  
 Nota: las imágenes solo se muestran a los usuarios con sesión iniciada que pueden ver el dato al que está adjunto ese archivo. Las imágenes SVG y las imágenes de otros sitios no se muestran como imagen en los comentarios, sino como enlace.  
-Nota: los comentarios también se pueden listar, añadir y eliminar con la API. Para más detalles, consulte la [referencia de la API](https://exment.net/reference/en/webapi.html) (inglés).
+Nota: los comentarios también se pueden listar, añadir y eliminar con la API. Para más detalles, consulte la [referencia de la API](https://exment.net/reference/webapi.html) (inglés).
 
 #### Menciones (notificar a un miembro con @)
 Dentro de un comentario se puede indicar un usuario para enviarle una notificación.
