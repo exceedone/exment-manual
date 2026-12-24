@@ -83,7 +83,7 @@ The "Filter" of the list cannot be used for this. (The amount of tax is also cal
 - Open an invoice with "Tax included", and compare "Total (tax incl.)" on the screen with the total in the PDF you sent (among the attachments of the invoice). If they differ, the amount you sent was wrong.
 - Do not compare with a new preview or print, but with the PDF you sent.
 - An invoice changed after it was issued also differs. Look in "Update History" for the total at the time it was issued.
-- When the amounts are the same, there is no problem (for example when all lines are 0%).
+- Invoices that have only lines with "0% (exempt)", and documents whose document layout is set to tax included, show the right amounts (the screen and the PDF are the same).
 
 If the amount you sent was wrong, please tell the receiver the right amount.
 

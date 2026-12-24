@@ -83,7 +83,7 @@ Mit dem „Filter“ der Liste geht das nicht. (Auch der Steuerbetrag heißt „
 - Öffnen Sie eine Rechnung mit „Brutto“ und vergleichen Sie „Summe (inkl. Steuer)“ auf dem Bildschirm mit der Summe im versandten PDF (bei den Anhängen der Rechnung). Weichen sie voneinander ab, war der versandte Betrag falsch.
 - Vergleichen Sie nicht mit einer neuen Vorschau oder einem neuen Ausdruck, sondern mit dem versandten PDF.
 - Auch bei einer Rechnung, die nach der Ausstellung geändert wurde, weichen die Beträge ab. Sehen Sie im „Änderungsverlauf“ die Summe bei der Ausstellung nach.
-- Sind die Beträge gleich, ist alles in Ordnung (zum Beispiel, wenn alle Positionen 0 % haben).
+- Bei Rechnungen, die nur Positionen mit „0 % (steuerfrei)“ haben, und bei Rechnungen, deren Dokumentlayout auf Brutto eingestellt ist, stimmen die Beträge (Bildschirm und PDF sind gleich).
 
 War der versandte Betrag falsch, teilen Sie dem Empfänger bitte den richtigen Betrag mit.
 

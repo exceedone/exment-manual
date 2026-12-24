@@ -83,7 +83,7 @@ Không tìm được bằng "Lọc" của danh sách. (Số tiền thuế cũng 
 - Mở hóa đơn "Đã gồm thuế" và so sánh "Tổng (gồm thuế)" trên màn hình với tổng trong tệp PDF đã gửi (nằm trong "Tệp đính kèm" của hóa đơn đó). Nếu khác nhau, số tiền đã gửi là sai.
 - Đừng so sánh với bản xem trước hiện tại hoặc bản in lại, mà hãy so sánh với tệp PDF đã gửi.
 - Hóa đơn được sửa sau khi phát hành cũng khác số tiền. Hãy xem tổng lúc phát hành trong "Lịch sử cập nhật".
-- Nếu số tiền bằng nhau thì không có vấn đề (ví dụ khi tất cả dòng chi tiết là 0%).
+- Hóa đơn chỉ có dòng "0% (miễn thuế)" và hóa đơn có thiết lập bố cục chứng từ là đã gồm thuế thì số tiền đúng (màn hình và PDF bằng nhau).
 
 Nếu số tiền đã gửi bị sai, xin thông báo số tiền đúng cho bên nhận.
 

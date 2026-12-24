@@ -83,7 +83,7 @@ No se pueden buscar con «Filtrar» de la lista. (La cuota del impuesto se llama
 - Abra una factura «Con impuestos» y compare «Total (imp. incl.)» de la pantalla con el total del PDF que envió (está entre los archivos adjuntos de la factura). Si son distintos, el importe enviado era incorrecto.
 - No compare con una vista previa o impresión nueva, sino con el PDF que envió.
 - Una factura modificada después de emitirla también tiene otro importe. Consulte en «Historial de actualizaciones» el total que tenía al emitirla.
-- Si los importes son iguales, no hay ningún problema (por ejemplo, si todas las líneas son del 0 %).
+- Las facturas que solo tienen líneas con «0 % (exento)» y aquellas cuyo diseño de documento está configurado con impuestos incluidos muestran los importes correctos (la pantalla y el PDF coinciden).
 
 Si el importe enviado era incorrecto, comunique al destinatario el importe correcto.
 
