@@ -98,9 +98,6 @@ sh ExmentUpdateLinuxXserver.sh
 
 # さくらインターネット
 sh ExmentUpdateLinuxSakura.sh
-
-# Windows
-ExmentUpdateWindows.bat
 ~~~
 
 バッチは、次の処理を順に実行します。

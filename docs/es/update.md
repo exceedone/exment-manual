@@ -91,9 +91,6 @@ sh ExmentUpdateLinuxXserver.sh
 
 # Sakura Internet
 sh ExmentUpdateLinuxSakura.sh
-
-# Windows
-ExmentUpdateWindows.bat
 ~~~
 
 El script hace lo siguiente, en orden.

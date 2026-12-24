@@ -91,9 +91,6 @@ sh ExmentUpdateLinuxXserver.sh
 
 # 사쿠라 인터넷
 sh ExmentUpdateLinuxSakura.sh
-
-# Windows
-ExmentUpdateWindows.bat
 ~~~
 
 배치는 다음 일을 차례로 합니다.

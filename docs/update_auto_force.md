@@ -93,9 +93,6 @@ If you are not sure, do "How to fix it" below. Doing it on a site that did not s
     ~~~
     # Linux (ExmentUpdateLinuxSakura.sh on Sakura Internet, ExmentUpdateLinuxXserver.sh on Xserver)
     sh ExmentUpdateLinux.sh
-
-    # Windows (in the Command Prompt, after moving to the Exment folder)
-    ExmentUpdateWindows.bat
     ~~~
 
     Instead of running the file, you may run this command once (it only updates the database):

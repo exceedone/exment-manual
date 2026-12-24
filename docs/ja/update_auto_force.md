@@ -93,9 +93,6 @@ Exment 6.2・7.0・7.1 の `exment:update` には、`--force` がありません
     ~~~
     # Linux（さくらインターネットは ExmentUpdateLinuxSakura.sh、Xserver は ExmentUpdateLinuxXserver.sh）
     sh ExmentUpdateLinux.sh
-
-    # Windows（コマンド プロンプトで、Exment のフォルダーに移ってから）
-    ExmentUpdateWindows.bat
     ~~~
 
     ファイルを動かす代わりに、次のコマンドを一度だけ実行してもかまいません（データベースの更新だけを行います）。
