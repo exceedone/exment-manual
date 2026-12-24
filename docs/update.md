@@ -256,7 +256,7 @@ php artisan exment:update
 - **When you go back to a version of 6.2:** after `composer install` and before the restore, run the line in [Before you restore on 6.2](/backup?id=restore-emoji-62).
 - The last line, `php artisan exment:update`: on a production site (APP_ENV=production) answer yes when it asks. Do not leave it out: files of the screens of the newer version would stay, and pages after signing in may answer with an error (500).
 - While you go back (from `composer install` to the last `exment:update`), pages may answer with an error (500). They open once all the lines have been run.
-- When the version you go back to is 7.2.16 or later (7.2) or 7.3.12 or later (7.3), write the last line as `php artisan exment:update --no-composer`. Without the option, composer updates to the newer version again. This was checked on Linux.
+- When the version you go back to is 7.2.16 or later (7.2) or 7.3.12 or later (7.3), write the last line as `php artisan exment:update --no-composer`. Without the option, composer updates to the newer version again. This was checked on the 7.2 line, on Linux and Windows.
 - On MySQL 8, when you go back to 6.2, 7.0, 7.1 or a version up to 7.2.8, turn on `local_infile` on the MySQL server before the restore ([Backup](/backup)). When it is off, tables may be left empty.
 - Check that you can log in, and the version with `composer show exceedone/exment`. Then start again what you stopped. The folder `vendor.failed` can be deleted after that.
 - Without the copy of `composer.lock`, `composer require` with the number of the version may be refused for an older version with security advisories. If you have a backup of the whole folder, go back to that.

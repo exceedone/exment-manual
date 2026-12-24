@@ -238,7 +238,7 @@ php artisan exment:update
 - **Khi trở về phiên bản 6.2:** sau `composer install` và trước khi khôi phục, hãy chạy một dòng lệnh ở [Trước khi khôi phục trên 6.2](/vi/backup?id=restore-emoji-62).
 - Dòng cuối `php artisan exment:update`: trên trang chính thức (APP_ENV=production), khi được hỏi hãy trả lời yes. Đừng bỏ qua: tệp màn hình của phiên bản mới sẽ còn lại và các trang sau khi đăng nhập có thể báo lỗi (500).
 - Trong khi đang trở về (từ `composer install` đến `exment:update` cuối cùng), các trang có thể báo lỗi (500). Khi chạy xong tất cả các dòng thì trang mở được.
-- Khi phiên bản trở về là 7.2.16 trở lên (dòng 7.2) hoặc 7.3.12 trở lên (dòng 7.3), hãy viết dòng cuối là `php artisan exment:update --no-composer`. Nếu không, composer sẽ lại nâng lên phiên bản mới. Cách này đã được kiểm tra trên Linux.
+- Khi phiên bản trở về là 7.2.16 trở lên (dòng 7.2) hoặc 7.3.12 trở lên (dòng 7.3), hãy viết dòng cuối là `php artisan exment:update --no-composer`. Nếu không, composer sẽ lại nâng lên phiên bản mới. Cách này đã được kiểm tra với dòng 7.2, trên Linux và Windows.
 - Với MySQL 8, khi trở về 6.2, 7.0, 7.1 hoặc phiên bản đến 7.2.8, hãy bật `local_infile` trên máy chủ MySQL trước khi khôi phục ([Sao lưu](/vi/backup)). Nếu vẫn tắt, bảng có thể bị trống.
 - Kiểm tra có đăng nhập được không và phiên bản bằng `composer show exceedone/exment`, rồi chạy lại những gì đã dừng. Sau đó có thể xóa thư mục `vendor.failed`.
 - Nếu không có bản sao `composer.lock`, cách chỉ định số phiên bản bằng `composer require` có thể bị từ chối với phiên bản cũ có cảnh báo bảo mật. Nếu có bản sao lưu cả thư mục, hãy trở về bản đó.

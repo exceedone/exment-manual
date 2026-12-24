@@ -253,7 +253,7 @@ php artisan exment:update
 - **6.2 の版に戻すとき：** `composer install` のあと、リストアの前に、[6.2 でリストアする前に](/ja/backup?id=restore-emoji-62)の 1 行を実行してください。
 - 最後の `php artisan exment:update` は、本番のサイト（APP_ENV=production）で聞かれたら yes と答えます。省かないでください。新しい版の画面のファイルが残って、ログインのあとの画面がエラー（500）になることがあります。
 - もどしている途中（`composer install` から、最後の `exment:update` まで）は、画面がエラー（500）になることがあります。最後まで実行すると開きます。
-- 戻した先が 7.2.16 以上（7.2 系）か 7.3.12 以上（7.3 系）のときは、最後の行を `php artisan exment:update --no-composer` にしてください。付けないと、composer がまた新しい版に上げます。この書き方は、Linux で確かめました。
+- 戻した先が 7.2.16 以上（7.2 系）か 7.3.12 以上（7.3 系）のときは、最後の行を `php artisan exment:update --no-composer` にしてください。付けないと、composer がまた新しい版に上げます。この書き方は、7.2 系で、Linux と Windows で確かめました。
 - MySQL 8 で、戻す先が 6.2・7.0・7.1・7.2.8 までの版のときは、リストアの前に、MySQL のサーバーで `local_infile` を ON にしてください（[バックアップ](/ja/backup)）。OFF のままだと、途中でテーブルが空になることがあります。
 - ログインできることと、`composer show exceedone/exment` の版を確かめてから、止めたものを動かします。`vendor.failed` のフォルダーは、そのあとで消せます。
 - `composer.lock` の写しがないとき、版の番号を書いて `composer require` する方法は、セキュリティの情報のある古い版では止まることがあります。フォルダー全体のバックアップがあれば、それに戻します。
