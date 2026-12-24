@@ -107,7 +107,7 @@ El script hace lo siguiente, en orden.
 - A menudo al usuario de la base de datos le falta un permiso: consulte [los permisos necesarios y el comando que los concede](/es/backup?id=backup-db-rights).
 - Si no puede conceder permisos (por ejemplo, en un alojamiento compartido), haga la copia de la base de datos de otra forma, como phpMyAdmin, y actualice con «B. Hacerlo con comandos», más abajo.
 - Si las copias se guardan en S3, FTP o SFTP, el script no puede mirar dentro: muestra una línea sobre ello y sigue actualizando. Compruebe la copia usted mismo como se explica en [Comprobar que una copia tiene la base de datos](/es/backup?id=check_backup_db).
-- Actualiza Exment 6.2, 7.0, 7.1, 7.2 y 7.3, cada uno dentro de su línea. Con otra versión (8.0, una versión de desarrollo, etc.), o si no se conoce la versión, se detiene antes de actualizar.
+- Actualiza Exment 6.2, 7.0, 7.1, 7.2 y 7.3, cada uno dentro de su línea. Con otra versión (una versión de desarrollo, por ejemplo), o si no se conoce la versión, se detiene antes de actualizar.
 - No se pueden hacer dos ejecuciones a la vez en la misma carpeta (scripts para Linux, Mac, Xserver y Sakura). Durante la ejecución hay una carpeta `exment-update.lock` en la carpeta de Exment, que se elimina al final. Si la ejecución terminó a la fuerza (por ejemplo, porque se detuvo el servidor), la carpeta se queda. Si tiene más de 12 horas, la siguiente ejecución lo indica en una línea y sigue con la actualización. Hasta entonces, el script solo muestra «Another run of this script is going on …». Para ejecutarlo enseguida, asegúrese de que no haya otra en marcha, ejecute `rm -r exment-update.lock` en la carpeta de Exment y vuelva a ejecutar el script.
 - Si una actualización se cortó y Exment ya no arranca, ejecute el script otra vez: muestra lo que hay que hacer. Hágalo y después ejecute el script una vez más. Un sitio que no tenía `composer.lock` no vuelve a la versión anterior; la siguiente ejecución termina la actualización.
 - Si un `composer update` anterior se cortó y la versión de `composer.lock` es de otra línea que el Exment instalado, el script se detiene antes de actualizar y muestra cómo seguir. Hágalo y vuelva a ejecutar el script.
@@ -232,6 +232,7 @@ php artisan exment:restore (nombre del archivo zip) --yes
 php artisan exment:update
 ~~~
 
+- En Xserver, añada también `--ignore-platform-reqs` a `composer install`.
 - **Si vuelve a una versión de 6.2:** después de `composer install` y antes de restaurar, ejecute la línea de [Antes de restaurar en 6.2](/es/backup?id=restore-emoji-62).
 - La última línea, `php artisan exment:update`: en un sitio en producción (APP_ENV=production) responda yes cuando pregunte. No la omita: quedarían archivos de las pantallas de la versión nueva y las páginas después de iniciar sesión pueden dar un error (500).
 - Mientras vuelve atrás (desde `composer install` hasta el último `exment:update`), las páginas pueden dar un error (500). Se abren cuando se han ejecutado todas las líneas.

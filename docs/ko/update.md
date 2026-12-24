@@ -107,7 +107,7 @@ sh ExmentUpdateLinuxSakura.sh
 - 데이터베이스 사용자의 권한이 부족한 경우가 많습니다. [필요한 권한과 부여하는 명령](/ko/backup?id=backup-db-rights)을 보십시오.
 - 권한을 부여할 수 없을 때(호스팅 서버 등)는 phpMyAdmin 등 다른 방법으로 데이터베이스를 백업하고, 아래의 "B. 명령으로 한다"로 업데이트하십시오.
 - 백업을 S3·FTP·SFTP 등에 두는 사이트에서는 배치가 안을 볼 수 없습니다. 이에 대한 안내를 한 줄 표시하고 그대로 업데이트합니다. [백업 확인 방법](/ko/backup?id=check_backup_db)대로 직접 확인하십시오.
-- 업데이트할 수 있는 버전은 Exment 6.2·7.0·7.1·7.2·7.3이며, 각 계열 안에서 업데이트합니다. 다른 버전(8.0, 개발 버전 등)이거나 버전을 알 수 없을 때는 업데이트 전에 멈춥니다.
+- 업데이트할 수 있는 버전은 Exment 6.2·7.0·7.1·7.2·7.3이며, 각 계열 안에서 업데이트합니다. 다른 버전(개발 버전 등)이거나 버전을 알 수 없을 때는 업데이트 전에 멈춥니다.
 - 같은 폴더에서 두 개를 동시에 실행할 수 없습니다(Linux·Mac·Xserver·Sakura용). 실행 중에는 Exment 폴더에 `exment-update.lock` 폴더가 생기고, 끝나면 없어집니다. 강제로 끝났을 때(서버가 멈췄을 때 등)는 남습니다. 12시간보다 오래된 것은 한 줄 안내를 표시하고 그대로 업데이트를 계속합니다. 그 전에는 "Another run of this script is going on …"이라고만 나오고 아무것도 하지 않습니다. 바로 실행하려면, 다른 실행이 없는지 확인한 뒤 Exment 폴더에서 `rm -r exment-update.lock`을 실행하고 다시 실행하십시오.
 - 업데이트가 도중에 끊겨 Exment가 시작되지 않을 때는, 다시 실행하면 해야 할 일이 표시됩니다. 그대로 실행한 뒤 한 번 더 실행하십시오. `composer.lock`이 없던 사이트는 이전 버전으로 돌아가지 않고, 다음 실행에서 업데이트가 끝납니다.
 - 이전의 `composer update`가 도중에 끊겨 `composer.lock`의 버전과 설치된 Exment의 계열이 다를 때는, 업데이트 전에 멈추고 계속하는 방법을 표시합니다. 그대로 실행한 뒤 다시 실행하십시오.
@@ -232,6 +232,7 @@ php artisan exment:restore (zip파일명) --yes
 php artisan exment:update
 ~~~
 
+- Xserver에서는 `composer install`에 `--ignore-platform-reqs`도 붙입니다.
 - **6.2 버전으로 되돌릴 때:** `composer install` 후, 복원 전에 [6.2에서 복원하기 전에](/ko/backup?id=restore-emoji-62)의 한 줄을 실행하십시오.
 - 마지막 `php artisan exment:update`는 운영 사이트(APP_ENV=production)에서 물으면 yes라고 답합니다. 생략하지 마십시오. 새 버전의 화면 파일이 남아, 로그인 후의 화면이 오류(500)가 될 수 있습니다.
 - 되돌리는 도중(`composer install`부터 마지막 `exment:update`까지)에는 화면이 오류(500)가 될 수 있습니다. 끝까지 실행하면 열립니다.

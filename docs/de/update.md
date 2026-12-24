@@ -107,7 +107,7 @@ Das Skript erledigt der Reihe nach Folgendes.
 - Häufig fehlt dem Datenbankbenutzer ein Recht: siehe [die benötigten Rechte und den Befehl, der sie vergibt](/de/backup?id=backup-db-rights).
 - Können Sie keine Rechte vergeben (zum Beispiel bei einem Hoster), sichern Sie die Datenbank auf einem anderen Weg, etwa mit phpMyAdmin, und aktualisieren Sie mit „B. Mit Befehlen“ weiter unten.
 - Liegen die Sicherungen auf S3, FTP oder SFTP, kann das Skript nicht hineinsehen: Es zeigt eine Zeile dazu an und aktualisiert weiter. Prüfen Sie die Sicherung selbst, wie unter [Prüfen, ob eine Sicherung die Datenbank enthält](/de/backup?id=check_backup_db) beschrieben.
-- Es aktualisiert Exment 6.2, 7.0, 7.1, 7.2 und 7.3, jeweils innerhalb der Versionslinie. Bei einer anderen Version (8.0, Entwicklungsversion usw.) oder wenn die Version nicht bekannt ist, hält es vor der Aktualisierung an.
+- Es aktualisiert Exment 6.2, 7.0, 7.1, 7.2 und 7.3, jeweils innerhalb der Versionslinie. Bei einer anderen Version (z. B. einer Entwicklungsversion) oder wenn die Version nicht bekannt ist, hält es vor der Aktualisierung an.
 - Zwei Läufe gleichzeitig im selben Ordner sind nicht möglich (Skripte für Linux, Mac, Xserver und Sakura). Während eines Laufs liegt im Exment-Ordner ein Ordner `exment-update.lock`, der am Ende entfernt wird. Wurde ein Lauf gewaltsam beendet (zum Beispiel durch einen Ausfall des Servers), bleibt er liegen. Ist er älter als 12 Stunden, weist der nächste Lauf in einer Zeile darauf hin und aktualisiert weiter. Bis dahin meldet ein Lauf nur „Another run of this script is going on …“. Um das Skript sofort auszuführen, vergewissern Sie sich, dass kein Lauf aktiv ist, führen Sie im Exment-Ordner `rm -r exment-update.lock` aus und starten Sie das Skript erneut.
 - Wurde eine Aktualisierung unterbrochen und startet Exment nicht mehr, führen Sie das Skript erneut aus: Es zeigt, was zu tun ist. Tun Sie das und starten Sie das Skript danach noch einmal. Eine Website ohne `composer.lock` kehrt nicht zur früheren Version zurück; der nächste Lauf schließt die Aktualisierung ab.
 - Wurde ein früheres `composer update` unterbrochen und gehört die Version in `composer.lock` zu einer anderen Versionslinie als das installierte Exment, hält das Skript vor der Aktualisierung an und zeigt, wie es weitergeht. Führen Sie dies aus und starten Sie das Skript danach erneut.
@@ -232,6 +232,7 @@ php artisan exment:restore (Name der Zip-Datei) --yes
 php artisan exment:update
 ~~~
 
+- Fügen Sie auf Xserver bei `composer install` auch `--ignore-platform-reqs` hinzu.
 - **Wenn Sie zu einer Version von 6.2 zurückkehren:** Führen Sie nach `composer install` und vor der Wiederherstellung die Zeile unter [Vor dem Wiederherstellen auf 6.2](/de/backup?id=restore-emoji-62) aus.
 - Die letzte Zeile `php artisan exment:update`: Antworten Sie auf einer produktiven Website (APP_ENV=production) mit yes, wenn gefragt wird. Lassen Sie sie nicht weg: Sonst bleiben Bildschirmdateien der neueren Version liegen, und Seiten nach der Anmeldung können einen Fehler (500) zeigen.
 - Während der Rückkehr (von `composer install` bis zum letzten `exment:update`) können Seiten einen Fehler (500) zeigen. Nach der letzten Zeile öffnen sie sich wieder.
