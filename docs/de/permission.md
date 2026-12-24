@@ -16,7 +16,7 @@ Berechtigungen werden in den folgenden 3 Einheiten verwaltet. Einzelheiten finde
 
 ## Berechtigungen verwenden oder nicht
 Wenn Sie die Berechtigungseinstellungen nicht verwenden, stellen Sie in den [Systemeinstellungen](/de/system_setting) „Rollenverwaltung verwenden“ auf NO.  
-Dann kann jeder, der sich anmeldet, fast alles, was ein Systemadministrator kann: die Systemeinstellungen ändern, Plugins installieren und die Daten aller Tabellen ansehen und bearbeiten (einige Seiten wie die Datensicherung bleiben den als „Systemadministrator“ eingetragenen Benutzern vorbehalten).  
+Dann kann jeder, der sich anmeldet, fast alles, was ein Systemadministrator kann: die Systemeinstellungen ändern, Plugins installieren und die Daten aller Tabellen ansehen und bearbeiten (einige Seiten wie die Datensicherung bleiben den als „Systemadministrator“ eingetragenen Benutzern vorbehalten: in allen Versionen von v7.3 und ab v7.2.19, v7.1.7, v7.0.10 und v6.2.24).  
 Wenn mehrere Personen die Website benutzen, stellen Sie „Rollenverwaltung verwenden“ auf YES.  
 
 ![Rollen und Berechtigungen](../img/role/role_system2.png)
