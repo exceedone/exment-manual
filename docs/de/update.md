@@ -133,7 +133,7 @@ php artisan exment:update
 - Websites, deren composer.json noch `aacotroneo/laravel-saml2` enthält: Verwenden Sie die vier Zeilen dafür in den [Versionshinweisen](/release_note) von v6.2.23 (Englisch).
 - Auf einer produktiven Website (APP_ENV=production) mit Exment 6.2 fragt `php artisan exment:update` „Are you sure you want to run this command?“. „No“ ist vorausgewählt: Drücken Sie y, prüfen Sie, dass „● Yes“ angezeigt wird, und drücken Sie dann die Eingabetaste. Nur mit der Eingabetaste erscheint „Command cancelled.“, und die Datenbank wird nicht aktualisiert: Führen Sie den Befehl dann noch einmal aus.
 
-Prüfen Sie zum Schluss immer zweierlei: `php artisan migrate:status` zeigt nichts als Pending (die Version allein zeigt nicht, ob die Datenbank aktualisiert wurde), und `composer show exceedone/exment` zeigt die Version. Ist es nicht die neueste Ihrer Linie, sehen Sie in den [Versionshinweisen](/release_note) (Englisch) nach.
+Prüfen Sie zum Schluss immer zweierlei: `php artisan migrate:status` zeigt keine Einträge mit „Pending“ (die Version allein zeigt nicht, ob die Datenbank aktualisiert wurde), und `composer show exceedone/exment` zeigt die Version. Ist es nicht die neueste Ihrer Linie, sehen Sie in den [Versionshinweisen](/release_note) (Englisch) nach.
 
 - Kurz nach dem Erscheinen einer neuen Version wird sie manchmal noch nicht gefunden. Warten Sie dann 10 bis 20 Minuten und führen Sie die Befehle noch einmal aus.
 - (Websites mit 7.0 bis 7.3) Hält `composer update` mit „security advisories“ an, sehen Sie in der composer.json unter config → audit → ignore nach. Steht dort nichts, führen Sie `composer config audit.ignore PKSA-2q83-1815-s24b` aus und starten das Update erneut. Stehen dort schon Nummern, ergänzen Sie diese Liste, damit sie erhalten bleiben (der Hinweis betrifft tcpdf; Websites aus dem offiziellen zip haben den Eintrag von Anfang an). Hält es an, bleibt die Website auf ihrer bisherigen Version. Websites ab 7.3.12 können stattdessen `php artisan exment:update` ausführen; das korrigiert es und aktualisiert.
@@ -163,7 +163,7 @@ Mit dem Zip installierte Sites: erst eine Sicherung anlegen, dann so vorgehen (d
 
 3. Im neuen Ordner `storage` löschen und die jetzigen `storage`, `.env`, `app/Exment`, `app/Admin` (falls vorhanden) sowie selbst hinzugefügte oder geänderte Dateien in `public` und `config` hineinkopieren (gleicher Besitzer, gleiche Rechte). `bootstrap/cache/*.php` im neuen Ordner leeren (den Ordner behalten).
 4. Die Ordnernamen tauschen (z. B. den jetzigen Ordner in `exment_old`, den neuen in `exment` umbenennen; den alten Ordner behalten).
-5. Im neuen Ordner ausführen; `up` erst, wenn `migrate:status` nichts als Pending zeigt:
+5. Im neuen Ordner ausführen; `up` erst, wenn `migrate:status` keine Einträge mit „Pending“ mehr zeigt:
 
     ```
     php artisan exment:update
