@@ -18,7 +18,7 @@ There are 4 files. You use the one that fits your server.
 | ExmentUpdateLinux.sh | Linux (other than the 2 below), Mac | [https://exment.net/downloads/cmd/ExmentUpdateLinux.sh](https://exment.net/downloads/cmd/ExmentUpdateLinux.sh) |
 | ExmentUpdateLinuxSakura.sh | Sakura Internet | [https://exment.net/downloads/cmd/ExmentUpdateLinuxSakura.sh](https://exment.net/downloads/cmd/ExmentUpdateLinuxSakura.sh) |
 | ExmentUpdateLinuxXserver.sh | Xserver | [https://exment.net/downloads/cmd/ExmentUpdateLinuxXserver.sh](https://exment.net/downloads/cmd/ExmentUpdateLinuxXserver.sh) |
-| ExmentUpdateWindows.bat | Windows | [https://exment.net/downloads/cmd/ExmentUpdateWindows.bat](https://exment.net/downloads/cmd/ExmentUpdateWindows.bat) |
+| ExmentUpdateWindows.bat | Windows | in preparation |
 
 How to use them normally is in "A. The update batch" of [Update](/update).
 
@@ -81,7 +81,7 @@ If you are not sure, do "How to fix it" below. Doing it on a site that did not s
     chmod 775 ExmentUpdateLinux.sh
     ~~~
 
-    On Windows, download [ExmentUpdateWindows.bat](https://exment.net/downloads/cmd/ExmentUpdateWindows.bat) and replace the old file in the Exment folder.
+    The file for Windows (ExmentUpdateWindows.bat, `v1.4.0`) is in preparation: a corrected version will be published. Please do not use it until then, and stop it if it runs automatically (Task Scheduler and so on). On Windows, update by the commands ([B. By commands](/update)).
 
     - If you had changed `composer_path` (where composer is) or `home_path` (the home folder on Xserver) in the old file, write the same in the new file (in the example above, the old file is kept as `ExmentUpdateLinux.sh.old`).
     - Check that line 2 of the new file says `v1.4.0` or later (`v1.4.1` or later for sites on Exment 6.2, 7.0 and 7.1; for Windows, see above).
@@ -93,9 +93,6 @@ If you are not sure, do "How to fix it" below. Doing it on a site that did not s
     ~~~
     # Linux (ExmentUpdateLinuxSakura.sh on Sakura Internet, ExmentUpdateLinuxXserver.sh on Xserver)
     sh ExmentUpdateLinux.sh
-
-    # Windows (in the Command Prompt, after moving to the Exment folder)
-    ExmentUpdateWindows.bat
     ~~~
 
     Instead of running the file, you may run this command once (it only updates the database):

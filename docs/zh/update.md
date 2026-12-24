@@ -29,7 +29,7 @@
 
 | 现在的版本 | 要做的事 |
 |---|---|
-| **v7.x**（在 v7 之内升级） | 用下面的“[普通的更新](/zh/update?id=普通的更新)”升级。<span class="red bold">但从 v7.2.x 升到 v7.3.0 以上，请参阅“[更新到 v7.3](/zh/update/v7_3_0)”</span>（仅靠 `composer update` 会停留在 v7.2） |
+| **v7.x**（在 v7 之内升级） | 用下面的“[普通的更新](/zh/update?id=普通的更新)”升级。<span class="red bold">但从 v7.2.x 升到 v7.3.0 以上，请参阅“[更新到 v7.3](/zh/update/v7_3_0)”</span>（根据 composer.json 的写法，仅靠 `composer update` 可能会停留在 v7.2） |
 | **v6.x 以下** | 需要先进行下面的“[从旧版本升级时](/zh/update?id=从旧版本升级时)”的步骤 |
 
 - 从 v7.0.x 升级到 v7.1.0 以上时，<span class="red bold">页面设计会变为“现代”。</span>要恢复以前的外观，请在“系统设置”的[页面设计](/zh/system_setting)中选择“经典”。
@@ -52,11 +52,13 @@
 
 | 服务器 | 要做的事 |
 |---|---|
-| Windows | 下载 [ExmentUpdateWindows.bat](https://exment.net/downloads/cmd/ExmentUpdateWindows.bat) 并放到文件夹中 |
+| Windows | ExmentUpdateWindows.bat（准备中） |
 | Linux | 下面的命令（`ExmentUpdateLinux.sh`） |
 | Xserver | 下面的命令（`ExmentUpdateLinuxXserver.sh`） |
 | Sakura Internet | 下面的命令（`ExmentUpdateLinuxSakura.sh`） |
 | Mac | 下载 [ExmentUpdateLinux.sh](https://exment.net/downloads/cmd/ExmentUpdateLinux.sh) 并放到文件夹中，然后执行 `chmod 775 ExmentUpdateLinux.sh` |
+
+Windows 用文件（ExmentUpdateWindows.bat，`v1.4.0`）正在准备中。在发布修正版之前，请不要使用。如果通过任务计划程序等自动运行，请停止自动运行。Windows 站点请用命令更新（[更新](/zh/update)的“B. 用命令进行”）。
 
 Linux、Xserver、Sakura Internet 在文件夹中执行下面的命令（只执行您使用的服务器的 2 行）。
 
@@ -89,9 +91,6 @@ sh ExmentUpdateLinuxXserver.sh
 
 # Sakura Internet
 sh ExmentUpdateLinuxSakura.sh
-
-# Windows
-ExmentUpdateWindows.bat
 ~~~
 
 批处理按顺序做下面的事。
@@ -109,6 +108,32 @@ cd (项目的根目录)
 composer update
 php artisan exment:update
 ~~~
+
+**要保持在 7.2、7.1 或 7.0 系列内更新时**，请执行下面 4 行来代替上面的命令（7.1 写 `~7.1.0`，7.0 写 `~7.0.0`）。根据 composer.json 的写法，仅执行 `composer update` 就可能使站点升级到 7.3 等更新的系列。
+
+~~~
+composer require --no-update "exceedone/exment:~7.2.0"
+composer config audit.ignore PKSA-2q83-1815-s24b
+composer update
+php artisan exment:update
+~~~
+
+- 第 2 行会重新写入编号列表，您自己在 config → audit → ignore 中添加的编号会消失。如果有，请把所有编号用空格分隔，写在同一条命令中。
+- composer.json 中仍有 `aacotroneo/laravel-saml2` 的站点，请使用[发行说明](/release_note)中的命令（7.1、7.0，英文）或 [Updating Exment](/update_vs_upgrade) 中的命令（7.2，英文）。
+- 7.1、7.0 的生产站点（APP_ENV=production）中，`php artisan exment:update` 会询问“Are you sure you want to run this command?”。最初选中的是 No，请按 y，看到显示“● Yes”后再按 Enter。如果直接按 Enter，会显示“Command cancelled.”，数据库不会更新（这时请重新执行）。
+
+**6.2 的站点**执行下面 3 行。不要加 `-W`，也不要使用不写包名的 `composer update`。
+
+~~~
+composer require --no-update "exceedone/exment:~6.2.0"
+composer update exceedone/exment exceedone/laravel-admin
+php artisan exment:update
+~~~
+
+- composer.json 中仍有 `aacotroneo/laravel-saml2` 的站点，请使用 v6.2.23 [发行说明](/release_note)（英文）中针对这些站点的 4 行。
+- 6.2 的生产站点（APP_ENV=production）中，`php artisan exment:update` 会询问“Are you sure you want to run this command?”。最初选中的是 No，请按 y，看到显示“● Yes”后再按 Enter。如果直接按 Enter，会显示“Command cancelled.”，数据库不会更新（这时请重新执行）。
+
+无论哪种情况，最后都请确认两点：`php artisan migrate:status` 中没有 Pending（只看版本无法知道数据库是否已更新），以及 `composer show exceedone/exment` 显示的版本。如果不是该系列的最新版本，请参阅该版本的[发行说明](/release_note)（英文）。
 
 - 新版本刚发布时，有时还找不到。这时请等 10～20 分钟后再执行一次。
 - （7.0～7.3 的站点）`composer update` 显示“security advisories”并停止时，请查看 composer.json 的 config → audit → ignore。如果没有内容，请执行 `composer config audit.ignore PKSA-2q83-1815-s24b` 后重新更新。如果已经写有编号，请添加到该列表中，以免原有编号丢失（这是关于 tcpdf 的通知；通过官方 zip 安装的站点从一开始就已包含）。即使停止，站点也仍保持原来的版本。7.3.12 及以后的站点也可以直接执行 `php artisan exment:update`，它会修正并更新。
@@ -160,7 +185,7 @@ php artisan exment:update
 | v4.4.x 以下 → v5.0.0 以上 | [更新到 v5.0](/update/v5_0_php8)（英语） |
 | v5.0.x 以下 → v6.0.0 以上 | [更新到 v6.0](/update/v6_0_php8)（英语） |
 | <span class="red bold">v6.x 以下 → v7.0.0 以上</span> | <span class="red bold">[更新到 v7.0](/update/v7_0_0)（英语）</span>（Laravel 的版本和管理页面的库的命名空间会改变） |
-| <span class="red bold">v7.2.x 以下 → v7.3.0 以上</span> | <span class="red bold">[更新到 v7.3](/zh/update/v7_3_0)</span>（管理页面的库变为 2.x，仅靠 `composer update` 会停留在 v7.2） |
+| <span class="red bold">v7.2.x 以下 → v7.3.0 以上</span> | <span class="red bold">[更新到 v7.3](/zh/update/v7_3_0)</span>（管理页面的库变为 2.x，根据 composer.json 的写法，仅靠 `composer update` 可能会停留在 v7.2） |
 
 - 哪个版本修正到什么时候，请看[支持期限](/zh/support_policy)。
 

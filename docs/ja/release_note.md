@@ -486,7 +486,7 @@ php artisan exment:update
 
 ## v7.3.0 (2026/12/01)
 - <span class="red bold">7.3 の最初の版です。v7.2.10 までの内容をすべて含みます。</span>
-- 更新方法：<span class="red bold">7.2 から上げるときは、`composer update` だけでは上がりません。</span>composer で入れたサイトは、`composer require "exceedone/exment:^7.3" "exceedone/exment-admin-core:^2.1" -W` のあと `php artisan exment:update` を実行します（使わなくなった simplesoftwareio/simple-qrcode は自動で外れます）。zip のサイトは入れかえます。くわしくは「[v7.3 へのアップデート](/ja/update/v7_3_0)」をご覧ください。PHP 8.2 以上、Laravel 12 です。
+- 更新方法：<span class="red bold">7.2 から上げるときは、composer.json の書き方によっては、`composer update` だけでは上がりません。</span>composer で入れたサイトは、`composer require "exceedone/exment:^7.3" "exceedone/exment-admin-core:^2.1" -W` のあと `php artisan exment:update` を実行します（使わなくなった simplesoftwareio/simple-qrcode は自動で外れます）。zip のサイトは入れかえます。くわしくは「[v7.3 へのアップデート](/ja/update/v7_3_0)」をご覧ください。PHP 8.2 以上、Laravel 12 です。
 - 新しいテーブルと、決まった時間に動く処理が増えます。`exment:update`（マイグレーション）を実行し、cron（`php artisan schedule:run`）を動かしたままにしてください。
 - <span class="red bold">新しい機能は、すべて初めは使いません。</span>「機能の管理」で使うようにしてください（下に「初めは使わない」と書いたもの）。アップデートのあと、管理者のベルに「新しい機能が使えます」のお知らせが 1 回届きます。詳細は[こちら](/ja/feature)
 - 動く環境：PHP 8.2〜8.4、MySQL 5.7.8 以上（おすすめ 8.0）・MariaDB 10.2.7 以上（おすすめ 10.11）・SQL Server 2016 以上。
@@ -635,7 +635,7 @@ php artisan exment:update
     - プラグインのメッセージや、エラーのメッセージに入る名前などを、文字として出すようにしました（[#2332](https://github.com/exceedone/exment/pull/2332)・[#2337](https://github.com/exceedone/exment/pull/2337)）
 
 ## v7.2.18 (2026/12/17)
-<span class="red bold">アップデートの手順</span>：バックアップを取り、いつもの `composer update`（zip で入れたサイトは 7.2.18 の zip で差しかえ）のあと、`php artisan exment:update` を実行します。7.2 のままで、7.3 にはなりません。版が上がらないときは、[Exment の更新](/ja/update_vs_upgrade)をご覧ください。
+<span class="red bold">アップデートの手順</span>：バックアップを取り、いつもの `composer update`（zip で入れたサイトは 7.2.18 の zip で差しかえ）のあと、`php artisan exment:update` を実行します。7.2 のまま更新するときは、[アップデート](/ja/update)の「B. コマンドで行う」の 4 行を使ってください（composer.json の書き方によっては、`composer update` だけで 7.3 に上がります）。版が上がらないときは、[Exment の更新](/ja/update_vs_upgrade)をご覧ください。
 
 - 7.2 の保守の版です。データベースの更新はありません。
 1. 今までと動きが変わる点
@@ -648,7 +648,7 @@ php artisan exment:update
     - セキュリティチェック：知られているアプリケーションキーの一覧が、exment.net のすべてのダウンロードの zip を含むようにしました（[#3202](https://github.com/exceedone/exment/pull/3202)）
 
 ## v7.2.17 (2026/12/16)
-<span class="red bold">アップデートの手順</span>：バックアップを取り、いつもの `composer update`（zip で入れたサイトは 7.2.17 の zip で差しかえ）のあと、`php artisan exment:update` を実行します。7.2 のままで、7.3 にはなりません。版が上がらないときは、[Exment の更新](/ja/update_vs_upgrade)をご覧ください。
+<span class="red bold">アップデートの手順</span>：バックアップを取り、いつもの `composer update`（zip で入れたサイトは 7.2.17 の zip で差しかえ）のあと、`php artisan exment:update` を実行します。7.2 のまま更新するときは、[アップデート](/ja/update)の「B. コマンドで行う」の 4 行を使ってください（composer.json の書き方によっては、`composer update` だけで 7.3 に上がります）。版が上がらないときは、[Exment の更新](/ja/update_vs_upgrade)をご覧ください。
 
 - 7.2 の保守の版です。データベースの更新はありません。
 1. セキュリティ
@@ -661,7 +661,7 @@ php artisan exment:update
 
 この版は、取り下げた 7.2.15 に代わる版です。7.2.15 を入れた方も、いつもどおり更新してください。
 
-<span class="red bold">アップデートの手順</span>：バックアップを取り、いつもの `composer update`（zip で入れたサイトは 7.2.16 の zip で差しかえ）のあと、`php artisan exment:update` を実行します。7.2 のままで、7.3 にはなりません。7.2.14 以前から上げるときや、版が上がらないときは、[Exment の更新](/ja/update_vs_upgrade)をご覧ください。
+<span class="red bold">アップデートの手順</span>：バックアップを取り、いつもの `composer update`（zip で入れたサイトは 7.2.16 の zip で差しかえ）のあと、`php artisan exment:update` を実行します。7.2 のまま更新するときは、[アップデート](/ja/update)の「B. コマンドで行う」の 4 行を使ってください（composer.json の書き方によっては、`composer update` だけで 7.3 に上がります）。7.2.14 以前から上げるときや、版が上がらないときは、[Exment の更新](/ja/update_vs_upgrade)をご覧ください。
 
 - データベースの更新はありません。
 1. アップデート

@@ -31,8 +31,8 @@ Exment を新しいバージョンにアップデートする手順を説明し�
 | 現在のバージョン | 手順 |
 |---|---|
 | **6.2 の中で上げる**（6.2.x → 6.2.23） | 下の「v6.x 以下から v7 へ」ではありません。[リリースノート](/ja/release_note)の v6.2.23 のコマンド（3 行）か、下記の「D. zip で差しかえる」で行います |
-| **7.0・7.1 の中で上げる**（7.0.x → 7.0.9、7.1.x → 7.1.6） | ふつうの `composer update` ではなく、[リリースノート](/ja/release_note)の v7.0.9・v7.1.6 のコマンドか、下記の「D. zip で差しかえる」で行います |
-| **v7.x**（v7 の中でアップデートする） | 下記の「[ふつうのアップデート](/ja/update?id=ふつうのアップデート)」でアップデートできます。<span class="red bold">ただし、v7.2.x から v7.3.0 以上にする場合は「[v7.3 へのアップデート](/ja/update/v7_3_0)」</span>をご覧ください（`composer update` だけでは v7.2 のままです） |
+| **7.0・7.1 の中で上げる**（7.0.x → 7.0.9、7.1.x → 7.1.6） | ふつうの `composer update` ではなく、下記の「B. コマンドで行う」の 4 行か、[リリースノート](/ja/release_note)の v7.0.9・v7.1.6 のコマンドか、下記の「D. zip で差しかえる」で行います |
+| **v7.x**（v7 の中でアップデートする） | 下記の「[ふつうのアップデート](/ja/update?id=ふつうのアップデート)」でアップデートできます。<span class="red bold">ただし、v7.2.x から v7.3.0 以上にする場合は「[v7.3 へのアップデート](/ja/update/v7_3_0)」</span>をご覧ください（composer.json の書き方によっては、`composer update` だけでは v7.2 のままです） |
 | **v6.x 以下から v7 へ** | 先に、下記の「[古い版から上げるとき](/ja/update?id=古い版から上げるとき)」の手順が必要です |
 
 - v7.0.x から v7.1.0 以上にアップデートすると、<span class="red bold">画面のデザインが「モダン」に変わります。</span>以前の表示に戻す場合は、「システム設定」の[画面のデザイン](/ja/system_setting?id=画面のデザイン)で「クラシック」を選択してください。
@@ -58,11 +58,13 @@ Exment をインストールしたフォルダー（プロジェクトのルー�
 
 | サーバー | 手順 |
 |---|---|
-| Windows | [ExmentUpdateWindows.bat](https://exment.net/downloads/cmd/ExmentUpdateWindows.bat) をダウンロードして、フォルダーに配置する |
+| Windows | ExmentUpdateWindows.bat（準備中） |
 | Linux | 下記のコマンド（`ExmentUpdateLinux.sh`） |
 | Xserver | 下記のコマンド（`ExmentUpdateLinuxXserver.sh`） |
 | さくらインターネット | 下記のコマンド（`ExmentUpdateLinuxSakura.sh`） |
 | Mac | [ExmentUpdateLinux.sh](https://exment.net/downloads/cmd/ExmentUpdateLinux.sh) をダウンロードしてフォルダーに配置し、`chmod 775 ExmentUpdateLinux.sh` を実行する |
+
+Windows 用のファイル（ExmentUpdateWindows.bat、`v1.4.0`）は準備中です。直した版を公開するまで、使わないでください。タスク スケジューラなどで自動で動かしている場合は、自動の実行を止めてください。Windows のサイトは、コマンドで更新してください（下の「B. コマンドで行う」）。
 
 Linux・Xserver・さくらインターネットの場合は、フォルダー内で次のコマンドを実行します（お使いのサーバーの 2 行のみ）。
 
@@ -96,9 +98,6 @@ sh ExmentUpdateLinuxXserver.sh
 
 # さくらインターネット
 sh ExmentUpdateLinuxSakura.sh
-
-# Windows
-ExmentUpdateWindows.bat
 ~~~
 
 バッチは、次の処理を順に実行します。
@@ -118,6 +117,32 @@ cd (プロジェクトのルートディレクトリ)
 composer update
 php artisan exment:update
 ~~~
+
+**7.2・7.1・7.0 のまま更新するとき**は、上のコマンドの代わりに、次の 4 行を実行してください（7.1 は `~7.1.0`、7.0 は `~7.0.0` と書きます）。composer.json の書き方によっては、`composer update` だけで、7.3 などの新しい系列に上がります。
+
+~~~
+composer require --no-update "exceedone/exment:~7.2.0"
+composer config audit.ignore PKSA-2q83-1815-s24b
+composer update
+php artisan exment:update
+~~~
+
+- 2 行目は、番号の並びを書き直します。config → audit → ignore に自分で入れた番号は消えます。あるときは、全部の番号を空白で区切って、1 つのコマンドに書いてください。
+- composer.json に `aacotroneo/laravel-saml2` が残っているサイトは、[リリースノート](/ja/release_note)のコマンド（7.1・7.0）か、[Exment の更新](/ja/update_vs_upgrade)のコマンド（7.2）を使ってください。
+- 7.1・7.0 の本番のサイト（APP_ENV=production）では、`php artisan exment:update` が「Are you sure you want to run this command?」と聞きます。はじめは No なので、y を押して「● Yes」になったのを見てから Enter を押してください。そのまま Enter を押すと「Command cancelled.」と出て、データベースは更新されません（そのときは、もう一度実行してください）。
+
+**6.2 のサイト**は、次の 3 行です。`-W` は付けません。名前を書かない `composer update` も使いません。
+
+~~~
+composer require --no-update "exceedone/exment:~6.2.0"
+composer update exceedone/exment exceedone/laravel-admin
+php artisan exment:update
+~~~
+
+- composer.json に `aacotroneo/laravel-saml2` が残っているサイトは、[リリースノート](/ja/release_note)の v6.2.23 にある、そのサイト用の 4 行を使ってください。
+- 6.2 の本番のサイト（APP_ENV=production）では、`php artisan exment:update` が「Are you sure you want to run this command?」と聞きます。はじめは No なので、y を押して「● Yes」になったのを見てから Enter を押してください。そのまま Enter を押すと「Command cancelled.」と出て、データベースは更新されません（そのときは、もう一度実行してください）。
+
+どの場合も、最後に 2 つ確かめてください。`php artisan migrate:status` に Pending がないこと（版だけを見ても、データベースが更新されたかは分かりません）と、`composer show exceedone/exment` の版です。その系列のいちばん新しい版になっていないときは、その版の[リリースノート](/ja/release_note)をご覧ください。
 
 - 新しいバージョンの公開直後は、まだ取得できない場合があります。その場合は、10〜20 分待ってから、もう一度実行してください。
 - （7.0〜7.3 のサイト）`composer update` が「security advisories」と出て止まるときは、composer.json の config → audit → ignore を見てください。何もなければ、`composer config audit.ignore PKSA-2q83-1815-s24b` を実行してからやり直します。もう番号が書いてあるときは、消えないように、その並びに書き足してください（tcpdf の知らせです。公式の zip のサイトには、はじめから入っています）。止まっても、サイトは前の版のままです。7.3.12 以降のサイトは、そのまま `php artisan exment:update` を実行しても、これを直して更新します。
@@ -170,7 +195,7 @@ zip で入れたサイトは、バックアップを取ってから次のとお�
 | v4.4.x 以下 → v5.0.0 以上 | [v5.0 へのアップデート](/ja/update/v5_0_php8) |
 | v5.0.x 以下 → v6.0.0 以上 | [v6.0 へのアップデート](/ja/update/v6_0_php8) |
 | <span class="red bold">v6.x 以下 → v7.0.0 以上</span> | <span class="red bold">[v7.0 へのアップデート](/ja/update/v7_0_0)</span>（Laravel のバージョンと、管理画面のライブラリの名前空間が変わります） |
-| <span class="red bold">v7.2.x 以下 → v7.3.0 以上</span> | <span class="red bold">[v7.3 へのアップデート](/ja/update/v7_3_0)</span>（管理画面のライブラリが 2.x になります。`composer update` だけでは v7.2 のままです） |
+| <span class="red bold">v7.2.x 以下 → v7.3.0 以上</span> | <span class="red bold">[v7.3 へのアップデート](/ja/update/v7_3_0)</span>（管理画面のライブラリが 2.x になります。composer.json の書き方によっては、`composer update` だけでは v7.2 のままです） |
 
 - 各バージョンのサポート期間は、[サポートの期間](/ja/support_policy)をご覧ください。
 

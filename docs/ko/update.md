@@ -29,7 +29,7 @@ Exment를 새 버전으로 하는 절차입니다.
 
 | 지금의 버전 | 할 일 |
 |---|---|
-| **v7.x**(v7 안에서 새롭게 한다) | 아래의 "[일반 업데이트](/ko/update?id=일반-업데이트)"로 올라갑니다. <span class="red bold">단, v7.2.x에서 v7.3.0 이상은 "[v7.3으로 업데이트](/ko/update/v7_3_0)"</span>(`composer update`만으로는 v7.2 그대로입니다) |
+| **v7.x**(v7 안에서 새롭게 한다) | 아래의 "[일반 업데이트](/ko/update?id=일반-업데이트)"로 올라갑니다. <span class="red bold">단, v7.2.x에서 v7.3.0 이상은 "[v7.3으로 업데이트](/ko/update/v7_3_0)"</span>(composer.json의 내용에 따라서는 `composer update`만으로는 v7.2 그대로입니다) |
 | **v6.x 이하** | 먼저 아래의 "[오래된 버전에서 올릴 때](/ko/update?id=오래된-버전에서-올릴-때)"의 절차가 필요합니다 |
 
 - v7.0.x에서 v7.1.0 이상으로 올리면 <span class="red bold">화면 디자인이 "모던"으로 바뀝니다.</span> 이전의 겉모습으로 되돌리려면 [시스템 설정](/ko/system_setting)의 "화면 디자인"에서 "클래식"을 고르십시오.
@@ -52,11 +52,13 @@ Exment를 설치한 폴더(프로젝트의 루트 디렉터리)에 둡니다.
 
 | 서버 | 할 일 |
 |---|---|
-| Windows | [ExmentUpdateWindows.bat](https://exment.net/downloads/cmd/ExmentUpdateWindows.bat)을 다운로드하여 폴더에 둔다 |
+| Windows | ExmentUpdateWindows.bat (준비 중) |
 | Linux | 아래의 명령(`ExmentUpdateLinux.sh`) |
 | Xserver | 아래의 명령(`ExmentUpdateLinuxXserver.sh`) |
 | 사쿠라 인터넷 | 아래의 명령(`ExmentUpdateLinuxSakura.sh`) |
 | Mac | [ExmentUpdateLinux.sh](https://exment.net/downloads/cmd/ExmentUpdateLinux.sh)를 다운로드하여 폴더에 두고 `chmod 775 ExmentUpdateLinux.sh`를 실행한다 |
+
+Windows용 파일(ExmentUpdateWindows.bat, `v1.4.0`)은 준비 중입니다. 수정한 버전을 공개할 때까지 사용하지 마십시오. 작업 스케줄러 등으로 자동 실행하고 있는 경우에는 자동 실행을 중지해 주십시오. Windows 사이트는 명령으로 업데이트하십시오([업데이트](/ko/update)의 "B. 명령으로 한다").
 
 Linux·Xserver·사쿠라 인터넷은 폴더 안에서 다음 명령을 실행합니다(쓰시는 서버의 2행만).
 
@@ -89,9 +91,6 @@ sh ExmentUpdateLinuxXserver.sh
 
 # 사쿠라 인터넷
 sh ExmentUpdateLinuxSakura.sh
-
-# Windows
-ExmentUpdateWindows.bat
 ~~~
 
 배치는 다음 일을 차례로 합니다.
@@ -109,6 +108,32 @@ cd (프로젝트의 루트 디렉터리)
 composer update
 php artisan exment:update
 ~~~
+
+**7.2·7.1·7.0을 유지하면서 업데이트할 때**는 위의 명령 대신 다음 4줄을 실행하십시오(7.1은 `~7.1.0`, 7.0은 `~7.0.0`으로 씁니다). composer.json의 내용에 따라서는 `composer update`만으로 7.3 등 새 계열로 올라갑니다.
+
+~~~
+composer require --no-update "exceedone/exment:~7.2.0"
+composer config audit.ignore PKSA-2q83-1815-s24b
+composer update
+php artisan exment:update
+~~~
+
+- 두 번째 줄은 번호 목록을 새로 씁니다. config → audit → ignore에 직접 넣은 번호는 없어집니다. 있으면 모든 번호를 공백으로 구분하여 하나의 명령에 쓰십시오.
+- composer.json에 `aacotroneo/laravel-saml2`가 남아 있는 사이트는 [릴리스 노트](/release_note)의 명령(7.1·7.0, 영어)이나 [Updating Exment](/update_vs_upgrade)의 명령(7.2, 영어)을 사용하십시오.
+- 7.1·7.0의 운영 사이트(APP_ENV=production)에서는 `php artisan exment:update`가 "Are you sure you want to run this command?"라고 묻습니다. 처음에는 No가 선택되어 있으므로 y를 눌러 "● Yes"가 된 것을 확인한 뒤 Enter를 누르십시오. 그대로 Enter를 누르면 "Command cancelled."라고 나오고 데이터베이스는 업데이트되지 않습니다(그때는 다시 실행하십시오).
+
+**6.2 사이트**는 다음 3줄입니다. `-W`는 붙이지 않습니다. 패키지 이름을 쓰지 않는 `composer update`도 사용하지 않습니다.
+
+~~~
+composer require --no-update "exceedone/exment:~6.2.0"
+composer update exceedone/exment exceedone/laravel-admin
+php artisan exment:update
+~~~
+
+- composer.json에 `aacotroneo/laravel-saml2`가 남아 있는 사이트는 v6.2.23 [릴리스 노트](/release_note)(영어)에 있는 해당 사이트용 4줄을 사용하십시오.
+- 6.2의 운영 사이트(APP_ENV=production)에서는 `php artisan exment:update`가 "Are you sure you want to run this command?"라고 묻습니다. 처음에는 No가 선택되어 있으므로 y를 눌러 "● Yes"가 된 것을 확인한 뒤 Enter를 누르십시오. 그대로 Enter를 누르면 "Command cancelled."라고 나오고 데이터베이스는 업데이트되지 않습니다(그때는 다시 실행하십시오).
+
+어느 경우든 마지막에 두 가지를 확인하십시오. `php artisan migrate:status`에 Pending이 없는 것(버전만으로는 데이터베이스가 업데이트되었는지 알 수 없습니다)과 `composer show exceedone/exment`의 버전입니다. 해당 계열의 최신 버전이 아니면 그 버전의 [릴리스 노트](/release_note)(영어)를 보십시오.
 
 - 새 버전이 나온 직후에는 아직 찾지 못할 수 있습니다. 그때는 10~20분 기다린 뒤에 다시 실행하십시오.
 - (7.0~7.3 사이트) `composer update`가 "security advisories"로 멈출 때는 composer.json의 config → audit → ignore를 보세요. 아무것도 없으면 `composer config audit.ignore PKSA-2q83-1815-s24b`를 실행한 뒤 다시 합니다. 이미 번호가 있으면 지워지지 않도록 그 목록에 추가하세요(tcpdf에 관한 알림입니다. 공식 zip 사이트에는 처음부터 들어 있습니다). 멈춰도 사이트는 이전 버전 그대로입니다. 7.3.12 이후 사이트는 그대로 `php artisan exment:update`를 실행해도 이를 고쳐서 업데이트합니다.
@@ -160,7 +185,7 @@ zip으로 설치한 사이트는 먼저 백업한 뒤 다음과 같이 합니다
 | v4.4.x 이하 → v5.0.0 이상 | [v5.0으로 업데이트](/update/v5_0_php8)(영어) |
 | v5.0.x 이하 → v6.0.0 이상 | [v6.0으로 업데이트](/update/v6_0_php8)(영어) |
 | <span class="red bold">v6.x 이하 → v7.0.0 이상</span> | <span class="red bold">[v7.0으로 업데이트](/update/v7_0_0)(영어)</span>(Laravel의 버전과 관리 화면 라이브러리의 네임스페이스가 바뀝니다) |
-| <span class="red bold">v7.2.x 이하 → v7.3.0 이상</span> | <span class="red bold">[v7.3으로 업데이트](/ko/update/v7_3_0)</span>(관리 화면 라이브러리가 2.x가 됩니다. `composer update`만으로는 v7.2 그대로입니다) |
+| <span class="red bold">v7.2.x 이하 → v7.3.0 이상</span> | <span class="red bold">[v7.3으로 업데이트](/ko/update/v7_3_0)</span>(관리 화면 라이브러리가 2.x가 됩니다. composer.json의 내용에 따라서는 `composer update`만으로는 v7.2 그대로입니다) |
 
 - 어느 버전이 언제까지 수정되는지는 [지원 기간](/ko/support_policy)을 보십시오.
 

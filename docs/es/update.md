@@ -29,7 +29,7 @@ Depende de la versión actual y de la versión a la que quiere subir.
 
 | Versión actual | Qué hacer |
 |---|---|
-| **v7.x** (pasar a una más nueva dentro de v7) | Se sube con la «[Actualización normal](/es/update?id=Actualización-normal)» de más abajo. <span class="red bold">Pero de v7.2.x a v7.3.0 o superior: consulte [Actualización a v7.3](/es/update/v7_3_0)</span> (solo con `composer update` se queda en v7.2) |
+| **v7.x** (pasar a una más nueva dentro de v7) | Se sube con la «[Actualización normal](/es/update?id=Actualización-normal)» de más abajo. <span class="red bold">Pero de v7.2.x a v7.3.0 o superior: consulte [Actualización a v7.3](/es/update/v7_3_0)</span> (según el composer.json, solo con `composer update` puede quedarse en v7.2) |
 | **v6.x o inferior** | Antes hacen falta los pasos de «[Al subir desde una versión antigua](/es/update?id=Al-subir-desde-una-versión-antigua)», más abajo |
 
 - Al subir de v7.0.x a v7.1.0 o superior, <span class="red bold">el diseño de pantalla cambia a «Moderno».</span> Para volver al aspecto anterior, elija «Clásico» en el Diseño de pantalla de la [Configuración del sistema](/es/system_setting).
@@ -52,11 +52,13 @@ Colóquelo en la carpeta donde instaló Exment (el directorio raíz del proyecto
 
 | Servidor | Qué hacer |
 |---|---|
-| Windows | Descargue [ExmentUpdateWindows.bat](https://exment.net/downloads/cmd/ExmentUpdateWindows.bat) y colóquelo en la carpeta |
+| Windows | ExmentUpdateWindows.bat (en preparación) |
 | Linux | Los comandos de abajo (`ExmentUpdateLinux.sh`) |
 | Xserver | Los comandos de abajo (`ExmentUpdateLinuxXserver.sh`) |
 | Sakura Internet | Los comandos de abajo (`ExmentUpdateLinuxSakura.sh`) |
 | Mac | Descargue [ExmentUpdateLinux.sh](https://exment.net/downloads/cmd/ExmentUpdateLinux.sh), colóquelo en la carpeta y ejecute `chmod 775 ExmentUpdateLinux.sh` |
+
+El archivo para Windows (ExmentUpdateWindows.bat, `v1.4.0`) está en preparación: se publicará una versión corregida. No lo utilice hasta entonces y detenga las ejecuciones automáticas (Programador de tareas, etc.). En Windows, actualice con los comandos ([Actualización](/es/update), «B. Hacerlo con comandos»).
 
 En Linux, Xserver y Sakura Internet, ejecute los siguientes comandos dentro de la carpeta (solo las 2 líneas de su servidor).
 
@@ -89,9 +91,6 @@ sh ExmentUpdateLinuxXserver.sh
 
 # Sakura Internet
 sh ExmentUpdateLinuxSakura.sh
-
-# Windows
-ExmentUpdateWindows.bat
 ~~~
 
 El script hace lo siguiente, en orden.
@@ -109,6 +108,32 @@ cd (directorio raíz del proyecto)
 composer update
 php artisan exment:update
 ~~~
+
+**Para actualizar sin salir de 7.2, 7.1 o 7.0**, ejecute estas cuatro líneas en lugar de los comandos de arriba (para 7.1 escriba `~7.1.0`; para 7.0, `~7.0.0`). Según el composer.json, `composer update` por sí solo sube el sitio a una línea más nueva, como 7.3.
+
+~~~
+composer require --no-update "exceedone/exment:~7.2.0"
+composer config audit.ignore PKSA-2q83-1815-s24b
+composer update
+php artisan exment:update
+~~~
+
+- La segunda línea escribe la lista de nuevo: los números que usted haya puesto en config → audit → ignore desaparecen. Si tiene alguno, escríbalos todos en un solo comando, separados por espacios.
+- Sitios cuyo composer.json aún contiene `aacotroneo/laravel-saml2`: use los comandos de las [notas de la versión](/release_note) (7.1 y 7.0, en inglés) o de [Updating Exment](/update_vs_upgrade) (7.2, en inglés).
+- En un sitio de producción (APP_ENV=production) con Exment 7.1 o 7.0, `php artisan exment:update` pregunta «Are you sure you want to run this command?». La opción preseleccionada es No: pulse y, compruebe que aparece «● Yes» y pulse Intro. Si solo pulsa Intro, aparece «Command cancelled.» y la base de datos no se actualiza: en ese caso, ejecútelo de nuevo.
+
+**Los sitios con 6.2** ejecutan estas tres líneas. No añada `-W` ni use `composer update` sin nombres de paquetes.
+
+~~~
+composer require --no-update "exceedone/exment:~6.2.0"
+composer update exceedone/exment exceedone/laravel-admin
+php artisan exment:update
+~~~
+
+- Sitios cuyo composer.json aún contiene `aacotroneo/laravel-saml2`: use las cuatro líneas para ellos en las [notas de la versión](/release_note) v6.2.23 (en inglés).
+- En un sitio de producción (APP_ENV=production) con Exment 6.2, `php artisan exment:update` pregunta «Are you sure you want to run this command?». La opción preseleccionada es No: pulse y, compruebe que aparece «● Yes» y pulse Intro. Si solo pulsa Intro, aparece «Command cancelled.» y la base de datos no se actualiza: en ese caso, ejecútelo de nuevo.
+
+En todos los casos, compruebe dos cosas al final: que `php artisan migrate:status` no muestre nada Pending (la versión por sí sola no indica si la base de datos se actualizó) y la versión que muestra `composer show exceedone/exment`. Si no es la más nueva de su línea, consulte las [notas de la versión](/release_note) (en inglés).
 
 - Justo después de salir una versión nueva, puede que todavía no se encuentre. En ese caso, espere de 10 a 20 minutos y ejecútelo otra vez.
 - (Sitios con 7.0 a 7.3) Si `composer update` se detiene con «security advisories», mire config → audit → ignore en composer.json. Si no hay nada, ejecute `composer config audit.ignore PKSA-2q83-1815-s24b` y vuelva a actualizar. Si ya hay identificadores, añada este a la lista para que se conserven (el aviso es de tcpdf; los sitios del zip oficial lo tienen desde el principio). Si se detiene, el sitio sigue en la versión que tenía. Los sitios con 7.3.12 o posterior pueden ejecutar en su lugar `php artisan exment:update`, que lo corrige y actualiza.
@@ -160,7 +185,7 @@ Compruebe todas las páginas de los cambios que hay entre su versión actual y l
 | v4.4.x o inferior → v5.0.0 o superior | [Actualización a v5.0](/update/v5_0_php8) (inglés) |
 | v5.0.x o inferior → v6.0.0 o superior | [Actualización a v6.0](/update/v6_0_php8) (inglés) |
 | <span class="red bold">v6.x o inferior → v7.0.0 o superior</span> | <span class="red bold">[Actualización a v7.0](/update/v7_0_0) (inglés)</span> (cambian la versión de Laravel y el espacio de nombres de la biblioteca de las pantallas de administración) |
-| <span class="red bold">v7.2.x o inferior → v7.3.0 o superior</span> | <span class="red bold">[Actualización a v7.3](/es/update/v7_3_0)</span> (la biblioteca de las pantallas de administración pasa a 2.x: solo con `composer update` se queda en v7.2) |
+| <span class="red bold">v7.2.x o inferior → v7.3.0 o superior</span> | <span class="red bold">[Actualización a v7.3](/es/update/v7_3_0)</span> (la biblioteca de las pantallas de administración pasa a 2.x: según el composer.json, solo con `composer update` puede quedarse en v7.2) |
 
 - Para ver hasta cuándo se corrige cada versión, consulte [Periodo de soporte](/es/support_policy).
 
