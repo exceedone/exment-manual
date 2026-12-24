@@ -985,7 +985,7 @@ This version replaces 7.2.15, which was withdrawn. If you installed 7.2.15, just
     - Run `php artisan up` after `php artisan migrate:status` shows nothing Pending. `composer show exceedone/exment` shows the version.
     - With Composer 2.9.0 or 2.9.1, run `composer self-update` first. If `composer update` stops with "security advisories", see "B. By commands" in [Update](/update).
     - The fixes of Laravel and the other packages come with a `composer update` afterwards (it does not go to 7.3).
-    - The update batch (ExmentUpdate…): on 7.1, use v1.4.1 or later (with v1.4.0 and older, the update of the database and the rest does not run to the end on 7.1); a site already updated with an older one runs `php artisan exment:update` once more. The file for Windows (ExmentUpdateWindows.bat) is still v1.4.0 (being checked): on Windows, update by the commands.
+    - The update batch (ExmentUpdate…): on 7.1, use v1.4.1 or later (with v1.4.0 and older, the update of the database and the rest does not run to the end on 7.1); a site already updated with an older one runs `php artisan exment:update` once more. On Windows: `v1.4.2` or later.
     - There is no database migration from v7.1.2 or later (there are from older versions).
 - Sites on 7.1.4 or older that still have `aacotroneo/laravel-saml2` in composer.json update with these lines (without `-W`):
 
@@ -1154,7 +1154,7 @@ This version replaces 7.2.15, which was withdrawn. If you installed 7.2.15, just
     - Run `php artisan up` after `php artisan migrate:status` shows nothing Pending. `composer show exceedone/exment` shows the version.
     - With Composer 2.9.0 or 2.9.1, run `composer self-update` first. If `composer update` stops with "security advisories", see "B. By commands" in [Update](/update).
     - The fixes of Laravel and the other packages come with a `composer update` afterwards (it does not go to 7.3).
-    - The update batch (ExmentUpdate…): on 7.0, use v1.4.1 or later (with v1.4.0 and older, the update of the database and the rest does not run to the end on 7.0); a site already updated with an older one runs `php artisan exment:update` once more. The file for Windows (ExmentUpdateWindows.bat) is still v1.4.0 (being checked): on Windows, update by the commands.
+    - The update batch (ExmentUpdate…): on 7.0, use v1.4.1 or later (with v1.4.0 and older, the update of the database and the rest does not run to the end on 7.0); a site already updated with an older one runs `php artisan exment:update` once more. On Windows: `v1.4.2` or later.
     - There is no database migration from v7.0.4 or later (there are from older versions).
 - Sites on 7.0.7 or older that still have `aacotroneo/laravel-saml2` in composer.json update with these lines (without `-W`):
 
@@ -1312,7 +1312,7 @@ This version replaces 7.2.15, which was withdrawn. If you installed 7.2.15, just
     - <span class="red bold">On a production site (APP_ENV=production) `php artisan exment:update` asks "Are you sure you want to run this command?".</span> **No is preselected**: press y, see that it shows "● Yes", then Enter. With Enter alone it says "Command cancelled." and the database isn't updated (run it again then).
     - Finally run `php artisan migrate:status`: when nothing is Pending, the update is complete.
     - With Composer 2.9.0 or 2.9.1, run `composer self-update` first.
-    - On 6.2, 7.0 and 7.1, use the update batch (ExmentUpdate...) v1.4.1 or later (older ones do not finish the update of the database). If you have used an older one, run `php artisan exment:update` once more. The file for Windows (ExmentUpdateWindows.bat) is still v1.4.0 (being checked): on Windows, update by the commands.
+    - On 6.2, 7.0 and 7.1, use the update batch (ExmentUpdate...) v1.4.1 or later (older ones do not finish the update of the database). If you have used an older one, run `php artisan exment:update` once more. On Windows: `v1.4.2` or later.
     - There is no database migration from v6.2.14 or later (there are from older versions). `php artisan exment:update` may add one menu item (the system performance log).
 - Sites that still have `aacotroneo/laravel-saml2` update with these four lines (without `-W`):
 

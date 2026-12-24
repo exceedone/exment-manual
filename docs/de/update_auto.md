@@ -119,4 +119,72 @@ home_path='/home/xxx'
 
 
 ### Einrichtung (Windows)
-> <span class="red bold">Das automatische Update für Windows ist in Vorbereitung. Bitte richten Sie es jetzt nicht ein.</span> Die Datei für Windows (ExmentUpdateWindows.bat, `v1.4.0`) ist in Vorbereitung: Eine korrigierte Version wird veröffentlicht. Verwenden Sie sie bis dahin bitte nicht, und halten Sie automatische Ausführungen an (Aufgabenplanung usw.). Aktualisieren Sie unter Windows mit den Befehlen ([Aktualisierung](/de/update), „B. Mit Befehlen“).
+**(1) Das Update-Skript und das Programm für das automatische Update ablegen**
+
+1. Laden Sie das [Update-Skript ExmentUpdateWindows.bat](https://exment.net/downloads/cmd/ExmentUpdateWindows.bat) herunter und legen Sie es in den Projektordner von Exment.
+
+2. Laden Sie [hier](https://exment.net/downloads/cmd/ExmentAutoUpdateWindows.zip) die zip-Datei des Programms für das automatische Update herunter.
+
+3. Entpacken Sie die heruntergeladene zip-Datei und legen Sie den ganzen Ordner "ExmentAutoUpdateWindows" in den Projektordner von Exment.
+
+```
+# Ordnerstruktur (Ausschnitt)
+- app
+- bootstrap
+- config
+- ExmentUpdateWindows.bat
+- ExmentAutoUpdateWindows
+    - ExmentAutoUpdate.exe
+    - ExmentAutoUpdate.exe.config
+    - Newtonsoft.Json.dll
+```
+
+> ExmentAutoUpdate.exe findet neue Versionen möglicherweise nicht (es prüft eine alte Adresse). Starten Sie ExmentUpdateWindows.bat direkt über die Aufgabenplanung oder aktualisieren Sie von Hand.
+
+**(2) In der Aufgabenplanung registrieren**
+
+1. Geben Sie im Menü von Windows „task“ ein und starten Sie die Aufgabenplanung.  
+![Einstellung der Windows-Aufgabenplanung](../img/quickstart/task_windows2.png)
+
+2. Klicken Sie in der Aufgabenplanung auf „Aufgabe erstellen“.  
+![Einstellung der Windows-Aufgabenplanung](../img/quickstart/task_windows6.png)
+
+3. Stellen Sie auf der Registerkarte „Allgemein“ Folgendes ein. (Der „Name“ ist beliebig.)  
+![Einstellung der Windows-Aufgabenplanung](../img/quickstart/task_windows1.png)
+
+4. Klicken Sie auf die Registerkarte „Trigger“. Erstellen Sie einen Trigger.  
+    (1) Klicken Sie auf die Schaltfläche „Neu“.  
+    Geben Sie danach Folgendes ein.  
+    - Aufgabe starten: Nach einem Zeitplan
+    - Start: die Uhrzeit der Ausführung am Startdatum
+    - Wiederholung: 1 Tag
+    - Häkchen bei „Aktiviert“  
+    Klicken Sie zum Schluss auf „OK“.  
+![Einstellung der Windows-Aufgabenplanung](../ja/img/quickstart/task_update_windows1.png)
+
+5. Klicken Sie auf der Registerkarte „Aktionen“ auf die Schaltfläche „Neu“.  
+Geben Sie danach Folgendes ein.
+    - Aktion: Programm starten
+    - Programm/Skript: der Pfad bis zur abgelegten Datei „ExmentAutoUpdate.exe“
+
+    ![Einstellung der Windows-Aufgabenplanung](../ja/img/quickstart/task_update_windows2.png)
+
+6. Bei einem Notebook entfernen Sie auf der Registerkarte „Bedingungen“ das Häkchen bei „Aufgabe nur starten, falls Computer im Netzbetrieb ausgeführt wird“.  
+![Einstellung der Windows-Aufgabenplanung](../img/quickstart/task_windows9.png)
+
+7. Wenn Sie bis hierher alles eingestellt haben, klicken Sie auf OK.  
+Danach erscheint ein Bildschirm für die Anmeldeinformationen des Benutzers. Geben Sie das Passwort ein.  
+![Einstellung der Windows-Aufgabenplanung](../img/quickstart/task_windows7.png)
+
+8. Wählen Sie nach der Einstellung in der „Aufgabenplanungsbibliothek“ die erstellte Aufgabe und klicken Sie auf „Ausführen“.  
+![Einstellung der Windows-Aufgabenplanung](../img/quickstart/task_windows8.png)
+
+Damit ist die Einrichtung abgeschlossen.
+
+
+
+
+
+#### Einrichtung abgeschlossen
+- Damit läuft ExmentAutoUpdate.exe jeden Tag zu einer festen Zeit. Wenn es eine neuere Version gibt, wird automatisch aktualisiert.
+
