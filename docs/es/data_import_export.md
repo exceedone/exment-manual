@@ -270,7 +270,7 @@ Nota: si un campo configurado como "[Obligatorio](/es/column)" en la configuraci
 
 
 ### Al importar un archivo exportado de otro sitio
-No importe tal cual un archivo exportado de otro sitio en una tabla que ya tiene datos. Cada sitio tiene sus propios números de ID, por lo que se pueden sobrescribir datos que no tienen nada que ver, o puede cambiar el ID de los datos existentes y sus líneas de detalle quedan separadas de los datos principales. Haga siempre una copia de seguridad antes de importar.
+No importe tal cual un archivo exportado de otro sitio en una tabla que ya tiene datos. Cada sitio tiene sus propios números de ID, por lo que se pueden sobrescribir datos que no tienen nada que ver, o puede cambiar el ID de los datos existentes y sus líneas de detalle quedan separadas de los datos principales. Aunque se sobrescriban datos, puede que no aparezca ningún error y que la pantalla solo muestre "¡Importación completada!". Haga siempre una copia de seguridad antes de importar.
 
 En tablas vacías puede importarlo con "ID" como clave principal (cuando también están vacías las tablas de detalle, las tablas asociadas de "n:n" y la papelera). Importe primero las tablas a las que se hace referencia. Las columnas de archivo no se importan. En las columnas para elegir un usuario puede aparecer otra persona, porque los números son distintos en cada sitio.
 

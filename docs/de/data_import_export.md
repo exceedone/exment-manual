@@ -270,7 +270,7 @@ Einzelheiten finden Sie unten unter „Arten des Primärschlüssels“.
 
 
 ### Dateien importieren, die auf einer anderen Website exportiert wurden
-Importieren Sie eine Datei, die auf einer anderen Website exportiert wurde, nicht unverändert in eine Tabelle, die schon Daten enthält. Jede Website hat ihre eigenen ID-Nummern. Deshalb können Daten überschrieben werden, die nichts damit zu tun haben, oder die ID vorhandener Daten ändert sich und die Detaildaten verlieren ihre übergeordneten Daten. Erstellen Sie vor dem Import immer eine Sicherung.
+Importieren Sie eine Datei, die auf einer anderen Website exportiert wurde, nicht unverändert in eine Tabelle, die schon Daten enthält. Jede Website hat ihre eigenen ID-Nummern. Deshalb können Daten überschrieben werden, die nichts damit zu tun haben, oder die ID vorhandener Daten ändert sich und die Detaildaten verlieren ihre übergeordneten Daten. Auch wenn Daten überschrieben werden, erscheint unter Umständen kein Fehler, sondern nur „Import erfolgreich!“. Erstellen Sie vor dem Import immer eine Sicherung.
 
 In leere Tabellen können Sie die Datei mit „ID“ als Primärschlüssel importieren (wenn auch die Detailtabellen, die Partnertabellen von „n:n“ und der Papierkorb leer sind). Importieren Sie zuerst die Tabellen, auf die verwiesen wird. Dateispalten werden nicht importiert. In Spalten zur Auswahl eines Benutzers kann eine andere Person stehen, weil die Nummern auf jeder Website andere sind.
 

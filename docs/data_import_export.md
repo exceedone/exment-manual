@@ -309,7 +309,7 @@ Note: the import does not succeed when an item set as "[Required](/column?id=ent
 
 
 ### When you import a file exported from another site
-Do not import a file exported from another site as it is into a table that already has data. Each site has its own ID numbers, so data that has nothing to do with it may be overwritten, or the ID of existing data may change and its detail records may lose their parent. Always take a backup before you import.
+Do not import a file exported from another site as it is into a table that already has data. Each site has its own ID numbers, so data that has nothing to do with it may be overwritten, or the ID of existing data may change and its detail records may lose their parent. Even when data is overwritten, no error may be shown: the screen may just say "Success Import!". Always take a backup before you import.
 
 You can import it into empty tables with "ID" as the primary key (when the detail tables, the partner tables of "n:n" and the trash are empty too). Import the referenced tables first. File columns are not imported. Columns that select a user may show another person, because the numbers differ from site to site.
 
