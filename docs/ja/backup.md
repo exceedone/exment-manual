@@ -158,7 +158,7 @@ mysqldump のクライアントとデータベースの組み合わせによっ�
 <a id="backup-db-rights"></a>
 
 #### バックアップに要る、データベースのユーザーの権限
-[サーバーの構築](/ja/server)の手順のとおり、`GRANT ALL PRIVILEGES` で作ったユーザーなら、足りています。権限をしぼっているときは、`SELECT` のほかに `LOCK TABLES` が要ります。ビューも書き出す版（7.0・7.1 など）では、`SHOW VIEW` も要ります。足りないと、`mysqldump` が失敗します。
+[サーバーの構築](/ja/server)の手順のとおり、`GRANT ALL PRIVILEGES` で作ったユーザーなら、足りています。権限をしぼっているときは、`SELECT` のほかに `LOCK TABLES` が要ります。6.2.20 まで・7.0.9 まで・7.1.6 まで・7.2.9 までの版は、ビューも書き出すので、`SHOW VIEW` も要ります。足りないと、`mysqldump` が失敗します。
 
 <a id="mysqldump-mysql"></a>
 

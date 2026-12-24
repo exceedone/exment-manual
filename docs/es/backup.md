@@ -131,7 +131,7 @@ En las versiones hasta 6.2.19, en 7.0 y 7.1, y hasta 7.2.8, con algunas combinac
 <a id="backup-db-rights"></a>
 
 #### Permisos que necesita el usuario de la base de datos para la copia
-Un usuario creado con `GRANT ALL PRIVILEGES`, como en los pasos de [Servidor](/es/server), tiene suficientes permisos. Si los limita, además de `SELECT` hace falta `LOCK TABLES`; las versiones que también vuelcan las vistas (7.0 y 7.1, por ejemplo) necesitan además `SHOW VIEW`. Sin ellos, `mysqldump` falla.
+Un usuario creado con `GRANT ALL PRIVILEGES`, como en los pasos de [Servidor](/es/server), tiene suficientes permisos. Si los limita, además de `SELECT` hace falta `LOCK TABLES`; las versiones hasta 6.2.20, 7.0.9, 7.1.6 y 7.2.9 también vuelcan las vistas y necesitan además `SHOW VIEW`. Sin ellos, `mysqldump` falla.
 
 <a id="mysqldump-mysql"></a>
 

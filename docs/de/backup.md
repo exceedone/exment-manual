@@ -131,7 +131,7 @@ In den Versionen bis 6.2.19, in 7.0 und 7.1 sowie bis 7.2.8 konnte bei manchen K
 <a id="backup-db-rights"></a>
 
 #### Rechte, die der Datenbankbenutzer für eine Sicherung braucht
-Ein Benutzer, der wie unter [Server](/de/server) mit `GRANT ALL PRIVILEGES` angelegt wurde, hat genug Rechte. Wenn Sie die Rechte einschränken, ist neben `SELECT` auch `LOCK TABLES` nötig; Versionen, die auch die Views sichern (zum Beispiel 7.0 und 7.1), brauchen zusätzlich `SHOW VIEW`. Ohne sie schlägt `mysqldump` fehl.
+Ein Benutzer, der wie unter [Server](/de/server) mit `GRANT ALL PRIVILEGES` angelegt wurde, hat genug Rechte. Wenn Sie die Rechte einschränken, ist neben `SELECT` auch `LOCK TABLES` nötig; die Versionen bis 6.2.20, 7.0.9, 7.1.6 und 7.2.9 sichern auch die Views und brauchen zusätzlich `SHOW VIEW`. Ohne sie schlägt `mysqldump` fehl.
 
 <a id="mysqldump-mysql"></a>
 

@@ -131,7 +131,7 @@ php artisan exment:backup --target=database,attachment
 <a id="backup-db-rights"></a>
 
 #### Quyền của người dùng cơ sở dữ liệu cần cho việc sao lưu
-Người dùng được tạo bằng `GRANT ALL PRIVILEGES` như trong các bước ở [Máy chủ](/vi/server) là đủ quyền. Nếu bạn giới hạn quyền, ngoài `SELECT` còn cần `LOCK TABLES`; các phiên bản dump cả view (ví dụ 7.0 và 7.1) cần thêm `SHOW VIEW`. Nếu thiếu, `mysqldump` sẽ thất bại.
+Người dùng được tạo bằng `GRANT ALL PRIVILEGES` như trong các bước ở [Máy chủ](/vi/server) là đủ quyền. Nếu bạn giới hạn quyền, ngoài `SELECT` còn cần `LOCK TABLES`; các phiên bản đến 6.2.20, 7.0.9, 7.1.6 và 7.2.9 dump cả view nên cần thêm `SHOW VIEW`. Nếu thiếu, `mysqldump` sẽ thất bại.
 
 <a id="mysqldump-mysql"></a>
 

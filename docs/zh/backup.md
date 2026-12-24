@@ -131,7 +131,7 @@ php artisan exment:backup --target=database,attachment
 <a id="backup-db-rights"></a>
 
 #### 备份所需的数据库用户权限
-按照[服务器](/zh/server)的步骤用 `GRANT ALL PRIVILEGES` 创建的用户，权限已经足够。如果限制了权限，除 `SELECT` 之外，还需要 `LOCK TABLES`；在同时转储视图的版本（如 7.0、7.1）中，还需要 `SHOW VIEW`。缺少时 `mysqldump` 会失败。
+按照[服务器](/zh/server)的步骤用 `GRANT ALL PRIVILEGES` 创建的用户，权限已经足够。如果限制了权限，除 `SELECT` 之外，还需要 `LOCK TABLES`；6.2.20、7.0.9、7.1.6、7.2.9 及之前的版本会同时转储视图，还需要 `SHOW VIEW`。缺少时 `mysqldump` 会失败。
 
 <a id="mysqldump-mysql"></a>
 

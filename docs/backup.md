@@ -159,7 +159,7 @@ On versions up to 6.2.19, on 7.0 and 7.1, and up to 7.2.8, with some combination
 <a id="backup-db-rights"></a>
 
 #### Rights the database user needs for a backup
-A user made with `GRANT ALL PRIVILEGES`, as in the steps of [Server](/server), has enough. If you limit the rights, `LOCK TABLES` is needed besides `SELECT`; versions that also dump the views (7.0 and 7.1, for example) need `SHOW VIEW`, too. Without them `mysqldump` fails.
+A user made with `GRANT ALL PRIVILEGES`, as in the steps of [Server](/server), has enough. If you limit the rights, `LOCK TABLES` is needed besides `SELECT`; versions up to 6.2.20, 7.0.9, 7.1.6 and 7.2.9 also dump the views and need `SHOW VIEW`, too. Without them `mysqldump` fails.
 
 <a id="mysqldump-mysql"></a>
 

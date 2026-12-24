@@ -131,7 +131,7 @@ php artisan exment:backup --target=database,attachment
 <a id="backup-db-rights"></a>
 
 #### 백업에 필요한 데이터베이스 사용자의 권한
-[서버](/ko/server)의 절차대로 `GRANT ALL PRIVILEGES`로 만든 사용자라면 충분합니다. 권한을 제한하고 있을 때는 `SELECT` 외에 `LOCK TABLES`가 필요합니다. 뷰도 덤프하는 버전(7.0·7.1 등)에서는 `SHOW VIEW`도 필요합니다. 없으면 `mysqldump`가 실패합니다.
+[서버](/ko/server)의 절차대로 `GRANT ALL PRIVILEGES`로 만든 사용자라면 충분합니다. 권한을 제한하고 있을 때는 `SELECT` 외에 `LOCK TABLES`가 필요합니다. 6.2.20, 7.0.9, 7.1.6, 7.2.9까지의 버전은 뷰도 덤프하므로 `SHOW VIEW`도 필요합니다. 없으면 `mysqldump`가 실패합니다.
 
 <a id="mysqldump-mysql"></a>
 
