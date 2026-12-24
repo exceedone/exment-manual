@@ -161,6 +161,20 @@ docker compose -f docker-compose.mysql.yml exec -T mysql sh -c 'MYSQL_PWD="$MYSQ
 
 Tabellen, die nach dem Dump hinzugekommen sind, bleiben beim Zurückspielen erhalten.
 
+<a id="mysqldump-mariadb"></a>
+
+#### Wenn Sie mysqldump selbst verwenden (MariaDB-Server)
+Wird der Dump einer Tabelle mit vielen Zeilen in einen MariaDB-Server eingespielt, kann die CPU-Auslastung der Datenbank auch nach dem Ende des Einspielens hoch bleiben. Unter MariaDB 10.6 kann die Datenbank außerdem ihren Speicher aufbrauchen und anhalten. Das betrifft Tabellen, die eine Spalte mit Suchindex haben. Es ist ein Verhalten von MariaDB, kein Fehler von Exment.
+
+- **Ergänzen Sie `--skip-add-locks`**, wenn Sie den Dump erstellen. Bei unseren Prüfungen mit MariaDB 10.6, 10.11 und 11.4 trat es mit dieser Option nicht auf.
+- Gibt es kein `mysqldump`, verwenden Sie `mariadb-dump`. Die Optionen sind dieselben.
+- Bei der Sicherung und Wiederherstellung von Exment trat es nicht auf (geprüft mit MariaDB 10.11).
+- Für einen MySQL-Server ist die Option nicht nötig.
+
+~~~
+mysqldump -h (Server) -u root -p --single-transaction --routines --triggers --hex-blob --default-character-set=utf8mb4 --skip-add-locks --result-file=exment.sql exment_database
+~~~
+
 #### Optionen für mysqldump und mysql
 Passen die TLS-Einstellungen von Client und Server nicht zusammen, können Sie Optionen in der `.env` ergänzen (ab v7.2.9).
 

@@ -189,6 +189,20 @@ docker compose -f docker-compose.mysql.yml exec -T mysql sh -c 'MYSQL_PWD="$MYSQ
 
 Tables that were added after the dump stay when it is put back.
 
+<a id="mysqldump-mariadb"></a>
+
+#### When you use mysqldump yourself (MariaDB server)
+When a dump of a table with many rows is loaded into a MariaDB server, the CPU use of the database can stay high even after the loading has ended. On MariaDB 10.6 the database can also use up its memory and stop. This happens with tables that have a column with a search index. It is a behavior of MariaDB, not a bug of Exment.
+
+- **Add `--skip-add-locks`** when you take the dump. In our checks on MariaDB 10.6, 10.11 and 11.4, it did not happen with this option.
+- If there is no `mysqldump`, use `mariadb-dump`. The options are the same.
+- It did not happen with the backup and restore of Exment (checked on MariaDB 10.11).
+- For a MySQL server, the option is not needed.
+
+~~~
+mysqldump -h (server) -u root -p --single-transaction --routines --triggers --hex-blob --default-character-set=utf8mb4 --skip-add-locks --result-file=exment.sql exment_database
+~~~
+
 #### Options for mysqldump and mysql
 When the TLS settings of the client and the server don't match, you can add options in `.env` (from v7.2.9).
 

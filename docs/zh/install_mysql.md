@@ -174,6 +174,8 @@ net start MySQL84
    mysqldump -h (旧服务器) -u root -p --single-transaction --routines --triggers --hex-blob --default-character-set=utf8mb4 --result-file=exment.sql exment_database
    ~~~
 
+   **对 MariaDB 服务器做转储时**，请同时加上 `--skip-add-locks`（[详细](/zh/backup?id=mysqldump-mariadb)）。
+
 4. 在新服务器上创建空的数据库和用户。
 
    ~~~

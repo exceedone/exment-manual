@@ -174,6 +174,8 @@ MySQL5.7 がインストール済みかどうかによって、手順が異な�
    mysqldump -h (古いサーバー) -u root -p --single-transaction --routines --triggers --hex-blob --default-character-set=utf8mb4 --result-file=exment.sql exment_database
    ~~~
 
+   **MariaDB のサーバーのダンプを取るとき**は、`--skip-add-locks` も付けてください（[くわしく](/ja/backup?id=mysqldump-mariadb)）。
+
 4. 新しいサーバーに、空のデータベースとユーザーを作ります。
 
    ~~~

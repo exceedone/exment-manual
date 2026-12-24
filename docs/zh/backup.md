@@ -161,6 +161,20 @@ docker compose -f docker-compose.mysql.yml exec -T mysql sh -c 'MYSQL_PWD="$MYSQ
 
 转储之后添加的表，恢复后仍会保留。
 
+<a id="mysqldump-mariadb"></a>
+
+#### 自己使用 mysqldump 时（MariaDB 服务器）
+把行数较多的表的转储导入 MariaDB 服务器时，导入结束后，数据库的 CPU 使用率有时仍会居高不下。在 MariaDB 10.6 中，数据库还可能用尽内存而停止。这会发生在有使用搜索索引的列的表上。这是 MariaDB 的行为，不是 Exment 的缺陷。
+
+- 做转储时，**请加上 `--skip-add-locks`。** 我们在 MariaDB 10.6、10.11、11.4 上确认过，加上后没有发生。
+- 没有 `mysqldump` 时，请使用 `mariadb-dump`。选项相同。
+- 使用 Exment 的备份和还原时没有发生（在 MariaDB 10.11 上确认）。
+- MySQL 服务器不需要加这个选项。
+
+~~~
+mysqldump -h (服务器) -u root -p --single-transaction --routines --triggers --hex-blob --default-character-set=utf8mb4 --skip-add-locks --result-file=exment.sql exment_database
+~~~
+
 #### 给 mysqldump・mysql 传递选项
 客户端与服务器的 TLS 设置不一致时，可以在 `.env` 中添加选项（v7.2.9 起）。
 

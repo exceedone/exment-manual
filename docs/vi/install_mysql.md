@@ -174,6 +174,8 @@ Máy chủ cũ không bị động đến nên đây là cách an toàn nhất. 
    mysqldump -h (máy chủ cũ) -u root -p --single-transaction --routines --triggers --hex-blob --default-character-set=utf8mb4 --result-file=exment.sql exment_database
    ~~~
 
+   **Khi lấy dump của máy chủ MariaDB**, hãy thêm cả `--skip-add-locks` ([chi tiết](/vi/backup?id=mysqldump-mariadb)).
+
 4. Tạo cơ sở dữ liệu trống và người dùng trên máy chủ mới.
 
    ~~~

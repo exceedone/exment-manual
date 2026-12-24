@@ -161,6 +161,20 @@ docker compose -f docker-compose.mysql.yml exec -T mysql sh -c 'MYSQL_PWD="$MYSQ
 
 덤프 이후에 추가된 테이블은 되돌려도 없어지지 않고 남습니다.
 
+<a id="mysqldump-mariadb"></a>
+
+#### 직접 mysqldump를 사용할 때(MariaDB 서버)
+행이 많은 테이블의 덤프를 MariaDB 서버에 넣으면, 다 넣은 뒤에도 데이터베이스의 CPU 사용률이 높은 채로 내려가지 않을 수 있습니다. MariaDB 10.6에서는 메모리를 다 써서 데이터베이스가 멈출 수도 있습니다. 검색 인덱스를 사용한 열이 있는 테이블에서 일어납니다. Exment의 버그가 아니라 MariaDB의 동작입니다.
+
+- 덤프를 만들 때 **`--skip-add-locks`를 붙이십시오.** MariaDB 10.6, 10.11, 11.4에서 확인한 결과, 붙이면 일어나지 않았습니다.
+- `mysqldump`가 없으면 `mariadb-dump`를 사용하십시오. 옵션은 같습니다.
+- Exment의 백업과 복원에서는 일어나지 않았습니다(MariaDB 10.11에서 확인).
+- MySQL 서버에서는 붙일 필요가 없습니다.
+
+~~~
+mysqldump -h (서버) -u root -p --single-transaction --routines --triggers --hex-blob --default-character-set=utf8mb4 --skip-add-locks --result-file=exment.sql exment_database
+~~~
+
 #### mysqldump·mysql에 옵션 전달하기
 클라이언트와 서버의 TLS 설정이 맞지 않을 때는 `.env`에서 옵션을 추가할 수 있습니다(v7.2.9부터).
 
