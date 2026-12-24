@@ -22,7 +22,7 @@ The steps are different for Linux and Windows.
 | Server | Where to look | What is used |
 |---|---|---|
 | Linux (including Sakura Internet and XServer) | Setup steps (Linux) | The update batch, ExmentAutoUpdate.bash, jq, cron |
-| Windows | Setup steps (Windows) | The update batch, ExmentAutoUpdate.exe, Task Scheduler |
+| Windows | Setup steps (Windows) | The update batch (run it by hand) |
 
 ### Setup steps (Linux)
 **(1) Put the update batch in place**
@@ -123,72 +123,10 @@ home_path='/home/xxx'
 
 
 ### Setup steps (Windows)
-**(1) Put the update batch and the auto update program in place**
+For now, please run ExmentUpdateWindows.bat by hand (how to register it to run automatically will be added later).
 
 1. Download the [update batch ExmentUpdateWindows.bat](https://exment.net/downloads/cmd/ExmentUpdateWindows.bat) and put it in the project folder of Exment.
 
-2. Download the zip of the auto update program from [here](https://exment.net/downloads/cmd/ExmentAutoUpdateWindows.zip).
+2. In the Command Prompt, go to the project folder of Exment and run `ExmentUpdateWindows.bat`. See [Update](/update) for details.
 
-3. Extract the downloaded zip file, and put the whole "ExmentAutoUpdateWindows" folder in the project folder of Exment.
-
-```
-# Folder structure (part)
-- app
-- bootstrap
-- config
-- ExmentUpdateWindows.bat
-- ExmentAutoUpdateWindows
-    - ExmentAutoUpdate.exe
-    - ExmentAutoUpdate.exe.config
-    - Newtonsoft.Json.dll
-```
-
-> ExmentAutoUpdate.exe may not find new versions (it checks an old address). Run ExmentUpdateWindows.bat directly from Task Scheduler, or update by hand.
-
-**(2) Register it in Task Scheduler**
-
-1. Type "task" in the Windows menu and start Task Scheduler.  
-![Windows Task Scheduler settings](img/quickstart/task_windows2.png)
-
-2. In Task Scheduler, click "Create Task".  
-![Windows Task Scheduler settings](img/quickstart/task_windows6.png)
-
-3. On the "General" tab, set as follows. ("Name" can be any name.)  
-![Windows Task Scheduler settings](img/quickstart/task_windows1.png)
-
-4. Click the "Triggers" tab. Create a trigger.  
-    (1) Click the "New" button.  
-    Then enter as follows.  
-    - Begin the task: On a schedule
-    - Start: the time to run, on the date to start
-    - Recur every: 1 day
-    - Check "Enabled"  
-    When done, click "OK".  
-![Windows Task Scheduler settings](ja/img/quickstart/task_update_windows1.png)
-
-5. On the "Actions" tab, click the "New" button.  
-Then enter as follows.
-    - Action: Start a program
-    - Program/script: the path to the "ExmentAutoUpdate.exe" you put in place
-
-    ![Windows Task Scheduler settings](ja/img/quickstart/task_update_windows2.png)
-
-6. On a notebook PC, on the "Conditions" tab, uncheck "Start the task only if the computer is on AC power".  
-![Windows Task Scheduler settings](img/quickstart/task_windows9.png)
-
-7. When you have set everything so far, click OK.  
-Then a screen for entering the user's credentials appears. Enter the password.  
-![Windows Task Scheduler settings](img/quickstart/task_windows7.png)
-
-8. When the settings are done, select the task you made in "Task Scheduler Library" and click "Run".  
-![Windows Task Scheduler settings](img/quickstart/task_windows8.png)
-
-The setup is now complete.
-
-
-
-
-
-#### Setup complete
-- Now ExmentAutoUpdate.exe runs every day at the fixed time. If there is a newer version, it is installed automatically.
-
+> If you registered ExmentAutoUpdate.exe in Task Scheduler before, please stop that task. ExmentAutoUpdate.exe may not find new versions (it checks an old address).

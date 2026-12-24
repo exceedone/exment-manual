@@ -22,7 +22,7 @@ Linux と Windows で手順が異なります。
 | サーバー | 参照先 | 使用するもの |
 |---|---|---|
 | Linux（さくらインターネット、XServer を含む） | 設定手順(Linux) | アップデートバッチ、ExmentAutoUpdate.bash、jq、cron |
-| Windows | 設定手順(Windows) | アップデートバッチ、ExmentAutoUpdate.exe、タスクスケジューラ |
+| Windows | 設定手順(Windows) | アップデートバッチ（手で動かします） |
 
 ### 設定手順(Linux)
 **(1) アップデートバッチを配置する**
@@ -123,72 +123,10 @@ home_path='/home/xxx'
 
 
 ### 設定手順(Windows)
-**(1) アップデートバッチと、自動アップデートのプログラムを配置する**
+いまは、ExmentUpdateWindows.bat を手で動かしてください（自動の登録のしかたは、あとで足します）。
 
 1. [アップデートバッチ ExmentUpdateWindows.bat](https://exment.net/downloads/cmd/ExmentUpdateWindows.bat)をダウンロードし、Exment のプロジェクトフォルダーに配置します。
 
-2. [こちら](https://exment.net/downloads/cmd/ExmentAutoUpdateWindows.zip)から、自動アップデートプログラムの zip ファイルをダウンロードします。
+2. コマンド プロンプトで、Exment のプロジェクトフォルダーに移ってから、`ExmentUpdateWindows.bat` を実行します。くわしくは、[アップデート](/ja/update)をご覧ください。
 
-3. ダウンロードした zip ファイルを解凍し、"ExmentAutoUpdateWindows"フォルダーごと、Exment のプロジェクトフォルダーに配置します。
-
-```
-# フォルダ階層(一部)
-- app
-- bootstrap
-- config
-- ExmentUpdateWindows.bat
-- ExmentAutoUpdateWindows
-    - ExmentAutoUpdate.exe
-    - ExmentAutoUpdate.exe.config
-    - Newtonsoft.Json.dll
-```
-
-> ExmentAutoUpdate.exe は、新しい版を見つけられないことがあります（版を調べる先が古いため）。タスク スケジューラで ExmentUpdateWindows.bat を直接動かすか、手で更新してください。
-
-**(2) タスクスケジューラに登録する**
-
-1. Windows のメニューで「task」と入力し、タスクスケジューラを起動します。  
-![Windowsタスクスケジューラ設定](img/quickstart/task_windows2.png)
-
-2. タスクスケジューラで、「タスクの作成」をクリックします。  
-![Windowsタスクスケジューラ設定](img/quickstart/task_windows6.png)
-
-3. 「全般」タブで、次のように設定します。（「名前」は任意です）  
-![Windowsタスクスケジューラ設定](img/quickstart/task_windows1.png)
-
-4. 「トリガー」タブをクリックし、トリガーを作成します。  
-    (1)「新規」ボタンをクリックします。  
-    次に、以下のように入力します。  
-    - タスクの開始：スケジュールに従う
-    - 開始：開始する日付と実行時刻
-    - 間隔：1日
-    - 「有効」にチェック  
-    入力が終わったら「OK」をクリックします。  
-![Windowsタスクスケジューラ設定](img/quickstart/task_update_windows1.png)
-
-5. 「操作」タブで、「新規」ボタンをクリックします。  
-次に、以下のように入力します。
-    - 操作：プログラムの開始
-    - プログラム/スクリプト：配置した「ExmentAutoUpdate.exe」のパス
-
-    ![Windowsタスクスケジューラ設定](img/quickstart/task_update_windows2.png)
-
-6. ノート PC の場合は、「条件」タブで「コンピューターをAC電源で使用している場合のみタスクを開始する」のチェックを外します。  
-![Windowsタスクスケジューラ設定](img/quickstart/task_windows9.png)
-
-7. ここまで設定したら、「OK」をクリックします。  
-ユーザーの資格情報を入力する画面が表示されるので、パスワードを入力してください。  
-![Windowsタスクスケジューラ設定](img/quickstart/task_windows7.png)
-
-8. 設定が終わったら、「タスク スケジューラ ライブラリ」で作成したタスクを選択し、「実行」をクリックしてください。  
-![Windowsタスクスケジューラ設定](img/quickstart/task_windows8.png)
-
-以上で設定は完了です。
-
-
-
-
-
-#### 設定完了
-- 以上で、毎日決まった時刻に ExmentAutoUpdate.exe が実行されます。最新バージョンがあれば、自動でアップデートされます。
-
+> 前に ExmentAutoUpdate.exe をタスク スケジューラに登録した方は、そのタスクを止めてください。ExmentAutoUpdate.exe は、新しい版を見つけられないことがあります（版を調べる先が古いため）。

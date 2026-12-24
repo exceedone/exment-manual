@@ -18,7 +18,7 @@ Los pasos son distintos en Linux y en Windows.
 | Servidor | Dónde mirar | Qué se usa |
 |---|---|---|
 | Linux (incluidos Sakura Internet y XServer) | Pasos de configuración (Linux) | Batch de actualización, ExmentAutoUpdate.bash, jq, cron |
-| Windows | Pasos de configuración (Windows) | Batch de actualización, ExmentAutoUpdate.exe, Programador de tareas |
+| Windows | Pasos de configuración (Windows) | Batch de actualización (ejecútelo a mano) |
 
 ### Pasos de configuración (Linux)
 **(1) Colocar el batch de actualización**
@@ -119,72 +119,10 @@ home_path='/home/xxx'
 
 
 ### Pasos de configuración (Windows)
-**(1) Colocar el batch de actualización y el programa de actualización automática**
+Por ahora, ejecute ExmentUpdateWindows.bat a mano (más adelante añadiremos cómo registrarlo para que se ejecute automáticamente).
 
 1. Descargue el [batch de actualización ExmentUpdateWindows.bat](https://exment.net/downloads/cmd/ExmentUpdateWindows.bat) y colóquelo en la carpeta del proyecto de Exment.
 
-2. Descargue [aquí](https://exment.net/downloads/cmd/ExmentAutoUpdateWindows.zip) el zip del programa de actualización automática.
+2. En el Símbolo del sistema, vaya a la carpeta del proyecto de Exment y ejecute `ExmentUpdateWindows.bat`. Para más detalles, consulte [Actualización](/es/update).
 
-3. Descomprima el archivo zip descargado y coloque la carpeta "ExmentAutoUpdateWindows" entera en la carpeta del proyecto de Exment.
-
-```
-# Estructura de carpetas (parte)
-- app
-- bootstrap
-- config
-- ExmentUpdateWindows.bat
-- ExmentAutoUpdateWindows
-    - ExmentAutoUpdate.exe
-    - ExmentAutoUpdate.exe.config
-    - Newtonsoft.Json.dll
-```
-
-> Es posible que ExmentAutoUpdate.exe no encuentre las versiones nuevas (consulta una dirección antigua). Ejecute ExmentUpdateWindows.bat directamente desde el Programador de tareas o actualice a mano.
-
-**(2) Registrar en el Programador de tareas**
-
-1. En el menú de Windows, escriba «task» e inicie el Programador de tareas.  
-![Configuración del Programador de tareas de Windows](../img/quickstart/task_windows2.png)
-
-2. En el Programador de tareas, haga clic en «Crear tarea».  
-![Configuración del Programador de tareas de Windows](../img/quickstart/task_windows6.png)
-
-3. En la pestaña «General», configure como sigue. («Nombre» puede ser cualquier nombre.)  
-![Configuración del Programador de tareas de Windows](../img/quickstart/task_windows1.png)
-
-4. Haga clic en la pestaña «Desencadenadores». Cree un desencadenador.  
-    (1) Haga clic en el botón «Nuevo».  
-    Después, escriba lo siguiente.  
-    - Iniciar la tarea: Según una programación
-    - Inicio: la hora de ejecución, en la fecha de inicio
-    - Intervalo: 1 día
-    - Marque «Habilitado»  
-    Cuando termine, haga clic en «Aceptar».  
-![Configuración del Programador de tareas de Windows](../ja/img/quickstart/task_update_windows1.png)
-
-5. En la pestaña «Acciones», haga clic en el botón «Nuevo».  
-Después, escriba lo siguiente.
-    - Acción: Iniciar un programa
-    - Programa o script: la ruta hasta el «ExmentAutoUpdate.exe» que ha colocado
-
-    ![Configuración del Programador de tareas de Windows](../ja/img/quickstart/task_update_windows2.png)
-
-6. En un portátil, en la pestaña «Condiciones», quite la marca de «Iniciar la tarea solo si el equipo está conectado a la corriente alterna».  
-![Configuración del Programador de tareas de Windows](../img/quickstart/task_windows9.png)
-
-7. Cuando haya configurado todo esto, haga clic en Aceptar.  
-Después aparece una pantalla para escribir las credenciales del usuario. Escriba la contraseña.  
-![Configuración del Programador de tareas de Windows](../img/quickstart/task_windows7.png)
-
-8. Cuando termine la configuración, en «Biblioteca del Programador de tareas» elija la tarea creada y haga clic en «Ejecutar».  
-![Configuración del Programador de tareas de Windows](../img/quickstart/task_windows8.png)
-
-Con esto termina la configuración.
-
-
-
-
-
-#### Fin de la configuración
-- Con esto, ExmentAutoUpdate.exe se ejecuta cada día a la hora fijada. Si hay una versión nueva, se actualiza automáticamente.
-
+> Si antes registró ExmentAutoUpdate.exe en el Programador de tareas, detenga esa tarea. Es posible que ExmentAutoUpdate.exe no encuentre las versiones nuevas (consulta una dirección antigua).
