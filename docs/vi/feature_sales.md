@@ -66,14 +66,13 @@ Nhóm vai trò được xem, tạo và sửa tất cả dữ liệu của 7 bả
 Ghi `sales` vào `EXMENT_FEATURES_LOCKED` trong `.env` của máy chủ thì tính năng này bị cố định ở "không dùng" và cũng không hiện ở màn hình thiết lập ban đầu. Xem [Khóa tính năng bằng thiết lập máy chủ](/vi/feature?id=khóa-tính-năng-bằng-thiết-lập-máy-chủ).
 
 ## Kiểm tra hóa đơn "Đã gồm thuế"
-Từ v7.3.0, khi ô "Thuế" của hóa đơn là "Đã gồm thuế", số tiền trên bản in và trong email bị cộng thuế thêm một lần nữa (tổng trên màn hình là đúng). Với hóa đơn mới, hãy chọn "Chưa gồm thuế" và nhập đơn giá chưa thuế. Lịch trong "Tự động tạo hóa đơn" (tạo hóa đơn hằng tháng) đặt là "Đã gồm thuế" cũng vậy: hãy sửa lịch thành "Chưa gồm thuế" và đơn giá chưa thuế.
+Từ v7.3.0, khi ô "Thuế" của hóa đơn là "Đã gồm thuế", số tiền trên bản in và trong email bị cộng thuế thêm một lần nữa (tổng trên màn hình là đúng). Với hóa đơn mới, hãy chọn "Chưa gồm thuế" và nhập đơn giá chưa thuế. Hóa đơn "Đã gồm thuế" do lịch trong "Tự động tạo hóa đơn" (tạo hóa đơn hằng tháng) tạo ra cũng vậy: trước khi gửi, hãy sửa hóa đơn đó thành "Chưa gồm thuế" và đơn giá chưa thuế.
 
 Ví dụ: màn hình 11,000 thì bản in 12,100 (10%); 10,800 thì 11,664 (8%); 16,000 thì 17,100 (dòng chi tiết 10% và 0%).
 
 ### Tạo hóa đơn với "Chưa gồm thuế"
 - Đổi ô "Thuế" thành "Chưa gồm thuế" và **sửa cả đơn giá thành giá chưa thuế** (ví dụ: đơn giá 11,000 → 10,000). Nếu chỉ đổi thành "Chưa gồm thuế", tổng trên màn hình cũng bị lớn hơn.
 - Giữ nguyên đơn giá của dòng "0% (miễn thuế)".
-- Hãy sửa lịch trong "Tự động tạo hóa đơn" theo cách tương tự.
 - Với một số số tiền, khi chọn "Chưa gồm thuế" sẽ lệch 1 yên và không tạo được cùng tổng (ví dụ 1,000 yên đã gồm thuế 10%). Khi đó hãy chờ đến khi cài bản đã sửa, hoặc tạo hóa đơn bằng cách khác.
 
 ### Tìm hóa đơn "Đã gồm thuế"

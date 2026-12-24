@@ -66,14 +66,13 @@ A role group that may see, make and edit all the data of the 7 tables above. Add
 With `sales` in `EXMENT_FEATURES_LOCKED` of the server's `.env`, this feature stays off and is not shown on the initial setting screen either. See [Lock features on the server](/feature?id=lock-features-on-the-server).
 
 ## Check invoices with "Tax included"
-Since v7.3.0, when "Tax" of an invoice is "Tax included", the tax is added a second time in the amounts on the printed paper and in the mail (the total on the screen is right). For new invoices, choose "Tax excluded" and enter the unit prices without tax. The same happens with "Invoice schedules" (the invoices made every month) that are set to "Tax included": change them to "Tax excluded" and unit prices without tax, too.
+Since v7.3.0, when "Tax" of an invoice is "Tax included", the tax is added a second time in the amounts on the printed paper and in the mail (the total on the screen is right). For new invoices, choose "Tax excluded" and enter the unit prices without tax. The same happens with invoices with "Tax included" made by "Invoice schedules" (the invoices made every month): before you send such an invoice, change it to "Tax excluded" and unit prices without tax.
 
 Examples: 11,000 on the screen and 12,100 on the paper (10%), 10,800 and 11,664 (8%), 16,000 and 17,100 (lines with 10% and 0%).
 
 ### Make the invoices with "Tax excluded"
 - Change "Tax" to "Tax excluded" and **correct the unit prices to the prices without tax, too** (example: unit price 11,000 → 10,000). If you only change it to "Tax excluded", the total on the screen becomes too large as well.
 - Leave the unit prices of lines with "0% (exempt)" as they are.
-- Do the same in "Invoice schedules".
 - With some amounts, "Tax excluded" is off by 1 yen, and the same total cannot be made (for example 1,000 yen with 10% tax included). In this case wait until the corrected version is installed, or make the invoice in another way.
 
 ### Find the invoices with "Tax included"

@@ -66,14 +66,13 @@ Un grupo de roles que puede ver, crear y editar todos los datos de las 7 tablas 
 Con `sales` en `EXMENT_FEATURES_LOCKED` del `.env` del servidor, esta función queda en «no usar» y tampoco aparece en la pantalla de configuración inicial. Vea [Fijar con la configuración del servidor](/es/feature?id=Fijar-con-la-configuración-del-servidor).
 
 ## Comprobar las facturas «Con impuestos»
-Desde la v7.3.0, cuando «Impuestos» de una factura está en «Con impuestos», el impuesto se suma otra vez en los importes del documento impreso y del correo (el total de la pantalla es correcto). En las facturas nuevas, elija «Sin impuestos» y escriba los precios unitarios sin impuestos. Lo mismo ocurre con los «Programas de facturas» (crean facturas cada mes) que están en «Con impuestos»: cámbielos también a «Sin impuestos» y a precios unitarios sin impuestos.
+Desde la v7.3.0, cuando «Impuestos» de una factura está en «Con impuestos», el impuesto se suma otra vez en los importes del documento impreso y del correo (el total de la pantalla es correcto). En las facturas nuevas, elija «Sin impuestos» y escriba los precios unitarios sin impuestos. Lo mismo ocurre con las facturas «Con impuestos» creadas por los «Programas de facturas» (crean facturas cada mes): antes de enviar una de ellas, cámbiela a «Sin impuestos» y a precios unitarios sin impuestos.
 
 Ejemplos: 11 000 en la pantalla y 12 100 en el papel (10 %), 10 800 y 11 664 (8 %), 16 000 y 17 100 (líneas con 10 % y 0 %).
 
 ### Hacer las facturas «Sin impuestos»
 - Cambie «Impuestos» a «Sin impuestos» y **corrija también los precios unitarios a los precios sin impuestos** (ejemplo: precio unitario 11 000 → 10 000). Si solo cambia a «Sin impuestos», el total de la pantalla también queda demasiado alto.
 - Deje como están los precios unitarios de las líneas con «0 % (exento)».
-- Haga lo mismo en los «Programas de facturas».
 - Con algunos importes, «Sin impuestos» se desvía en 1 yen y no se puede obtener el mismo total (por ejemplo, 1000 yenes con un 10 % incluido). En ese caso, espere a instalar la versión corregida o haga la factura de otra manera.
 
 ### Buscar las facturas «Con impuestos»

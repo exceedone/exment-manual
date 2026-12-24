@@ -66,14 +66,13 @@ Eine Rollengruppe, die alle Daten der 7 Tabellen oben sehen, anlegen und bearbei
 Mit `sales` in `EXMENT_FEATURES_LOCKED` der `.env` des Servers bleibt diese Funktion auf „Nicht verwenden“ und erscheint auch nicht im Bildschirm der Ersteinrichtung. Siehe [In der Einstellung des Servers festlegen](/de/feature?id=In-der-Einstellung-des-Servers-festlegen).
 
 ## Rechnungen mit „Brutto“ prüfen
-Seit v7.3.0 wird, wenn „Steuer“ einer Rechnung auf „Brutto“ steht, die Steuer in den Beträgen auf dem gedruckten Dokument und in der E-Mail ein zweites Mal hinzugerechnet (die Summe auf dem Bildschirm stimmt). Wählen Sie für neue Rechnungen „Netto“ und geben Sie die Einzelpreise ohne Steuer ein. Dasselbe gilt für „Rechnungspläne“ (die monatlich Rechnungen anlegen), die auf „Brutto“ stehen: Stellen Sie auch diese auf „Netto“ und Einzelpreise ohne Steuer um.
+Seit v7.3.0 wird, wenn „Steuer“ einer Rechnung auf „Brutto“ steht, die Steuer in den Beträgen auf dem gedruckten Dokument und in der E-Mail ein zweites Mal hinzugerechnet (die Summe auf dem Bildschirm stimmt). Wählen Sie für neue Rechnungen „Netto“ und geben Sie die Einzelpreise ohne Steuer ein. Dasselbe gilt für Rechnungen mit „Brutto“, die aus „Rechnungsplänen“ (die monatlich Rechnungen anlegen) entstehen: Stellen Sie eine solche Rechnung vor dem Versand auf „Netto“ und Einzelpreise ohne Steuer um.
 
 Beispiele: 11.000 auf dem Bildschirm und 12.100 auf dem Papier (10 %), 10.800 und 11.664 (8 %), 16.000 und 17.100 (Positionen mit 10 % und 0 %).
 
 ### Rechnungen mit „Netto“ erstellen
 - Stellen Sie „Steuer“ auf „Netto“ und **korrigieren Sie auch die Einzelpreise auf die Preise ohne Steuer** (Beispiel: Einzelpreis 11.000 → 10.000). Stellen Sie nur auf „Netto“ um, wird auch die Summe auf dem Bildschirm zu groß.
 - Die Einzelpreise von Positionen mit „0 % (steuerfrei)“ bleiben unverändert.
-- Ändern Sie die „Rechnungspläne“ ebenso.
 - Bei manchen Beträgen weicht „Netto“ um 1 Yen ab, und dieselbe Summe ist nicht möglich (zum Beispiel 1.000 Yen inklusive 10 % Steuer). Warten Sie dann, bis die korrigierte Version installiert ist, oder erstellen Sie die Rechnung auf andere Weise.
 
 ### Rechnungen mit „Brutto“ finden
