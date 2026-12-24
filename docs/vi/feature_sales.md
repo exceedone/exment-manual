@@ -91,7 +91,7 @@ Không tìm được bằng "Lọc" của danh sách. (Số tiền thuế cũng 
 - Hóa đơn được sửa sau khi phát hành cũng khác số tiền. Hãy xem tổng lúc phát hành trong "Lịch sử cập nhật".
 - Hóa đơn chỉ có dòng "0% (miễn thuế)" và hóa đơn có thiết lập bố cục chứng từ là đã gồm thuế thì số tiền đúng (màn hình và PDF bằng nhau).
 
-Nếu số tiền đã gửi bị sai, xin thông báo số tiền đúng cho bên nhận. Sửa hóa đơn không làm thay đổi tệp PDF đã gửi. Hãy sửa hóa đơn như trên, phát hành lại bằng "Chứng từ" → "Phát hành và lưu làm tệp đính kèm" rồi gửi tệp PDF mới ([Sửa chứng từ đã phát hành](/vi/sales_documents_flow)).
+Nếu số tiền đã gửi bị sai, xin thông báo số tiền đúng cho bên nhận. Sửa hóa đơn không làm thay đổi tệp PDF đã gửi. Hãy sửa hóa đơn như trên, phát hành lại bằng "Chứng từ" → "Phát hành và lưu làm tệp đính kèm" rồi gửi tệp PDF mới ([Sửa chứng từ đã phát hành](/vi/sales_documents_flow)). Các liên kết nhận chứng từ đã tạo trước đó vẫn hiện số tiền cũ, dù đã sửa hoặc phát hành lại hóa đơn. Hãy dừng bằng "Dừng liên kết" ở màn hình "Gửi qua email" rồi gửi liên kết mới.
 
 ## Mục liên quan
 - [Quản lý tính năng](/vi/feature)

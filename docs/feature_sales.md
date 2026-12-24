@@ -91,7 +91,7 @@ The "Filter" of the list cannot be used for this. (The amount of tax is also cal
 - An invoice changed after it was issued also differs. Look in "Update History" for the total at the time it was issued.
 - Invoices that have only lines with "0% (exempt)", and documents whose document layout is set to tax included, show the right amounts (the screen and the PDF are the same).
 
-If the amount you sent was wrong, please tell the receiver the right amount. Correcting the invoice does not change the PDF you sent. Correct the invoice as described above, issue it again with "Documents" → "Issue and keep as an attachment", and send the new PDF ([Change an issued document](/sales_documents_flow)).
+If the amount you sent was wrong, please tell the receiver the right amount. Correcting the invoice does not change the PDF you sent. Correct the invoice as described above, issue it again with "Documents" → "Issue and keep as an attachment", and send the new PDF ([Change an issued document](/sales_documents_flow)). The links to receive the document that you made before keep showing the old amount, also after you correct the invoice or issue it again. Stop them with "Stop the link" on the page "Send by mail", and send a new link.
 
 ## Related
 - [Feature Management](/feature)

@@ -91,7 +91,7 @@ No se pueden buscar con «Filtrar» de la lista. (La cuota del impuesto se llama
 - Una factura modificada después de emitirla también tiene otro importe. Consulte en «Historial de actualizaciones» el total que tenía al emitirla.
 - Las facturas que solo tienen líneas con «0 % (exento)» y aquellas cuyo diseño de documento está configurado con impuestos incluidos muestran los importes correctos (la pantalla y el PDF coinciden).
 
-Si el importe enviado era incorrecto, comunique al destinatario el importe correcto. Corregir la factura no cambia el PDF que envió. Corrija la factura como se explica arriba, emítala de nuevo con «Documentos» → «Emitir y guardar como adjunto» y envíe el PDF nuevo.
+Si el importe enviado era incorrecto, comunique al destinatario el importe correcto. Corregir la factura no cambia el PDF que envió. Corrija la factura como se explica arriba, emítala de nuevo con «Documentos» → «Emitir y guardar como adjunto» y envíe el PDF nuevo. Los enlaces de recepción creados antes siguen mostrando el importe anterior, aunque corrija la factura o la emita de nuevo. Deténgalos con «Detener el enlace» en la pantalla «Enviar por correo» y envíe un enlace nuevo.
 
 ## Temas relacionados
 - [Gestión de funciones](/es/feature)

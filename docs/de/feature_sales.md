@@ -91,7 +91,7 @@ Mit dem „Filter“ der Liste geht das nicht. (Auch der Steuerbetrag heißt „
 - Auch bei einer Rechnung, die nach der Ausstellung geändert wurde, weichen die Beträge ab. Sehen Sie im „Änderungsverlauf“ die Summe bei der Ausstellung nach.
 - Bei Rechnungen, die nur Positionen mit „0 % (steuerfrei)“ haben, und bei Rechnungen, deren Dokumentlayout auf Brutto eingestellt ist, stimmen die Beträge (Bildschirm und PDF sind gleich).
 
-War der versandte Betrag falsch, teilen Sie dem Empfänger bitte den richtigen Betrag mit. Wenn Sie die Rechnung korrigieren, ändert sich das versandte PDF nicht. Korrigieren Sie die Rechnung wie oben beschrieben, stellen Sie sie mit „Belege“ → „Ausstellen und als Anhang speichern“ erneut aus und senden Sie das neue PDF.
+War der versandte Betrag falsch, teilen Sie dem Empfänger bitte den richtigen Betrag mit. Wenn Sie die Rechnung korrigieren, ändert sich das versandte PDF nicht. Korrigieren Sie die Rechnung wie oben beschrieben, stellen Sie sie mit „Belege“ → „Ausstellen und als Anhang speichern“ erneut aus und senden Sie das neue PDF. Früher erstellte Links zum Abrufen des Dokuments zeigen weiter den alten Betrag, auch wenn Sie die Rechnung korrigieren oder erneut ausstellen. Stoppen Sie sie auf der Seite „Per E-Mail senden“ mit „Link stoppen“ und senden Sie einen neuen Link.
 
 ## Verwandte Themen
 - [Funktionsverwaltung](/de/feature)
