@@ -257,6 +257,7 @@ Sie führen den Import im Bildschirm aus.
 ![Datenbildschirm](../img/data/data_import7.png)  
 
 - Wählen Sie bei „Importdatei“ die Vorlagendatei, in die Sie die Daten geschrieben haben.  
+  **Steht mitten in der Datei eine Zeile nur aus Kommas (`,,,,`) oder nur aus Leerzeichen, werden die Zeilen danach unter Umständen nicht importiert.** Es erscheint kein Fehler, sondern nur „Import erfolgreich!“. Wenn Sie in Excel eine Tabelle mit leeren Zeilen als CSV speichern, können Zeilen nur aus Kommas entstehen. Löschen Sie vor dem Import die leeren Zeilen in der Mitte und prüfen Sie nach dem Import die Anzahl der Daten.
 
 - Wählen Sie bei „Primärschlüssel“ den Primärschlüssel, an dem beim Einlesen erkannt wird, ob Daten neu sind oder aktualisiert werden.  
 Einzelheiten finden Sie unten unter „Arten des Primärschlüssels“.
