@@ -66,7 +66,7 @@ Comments can be written in Markdown. Headings, lists, bold, code, links and tabl
 Note: **comments written before the update to v7.1.0 are shown as plain text, as before** (they are not read as Markdown). Comments written after the update are shown as Markdown.  
 Note: HTML written in a comment is not output as HTML; it is shown as text. Links to external sites open in a new tab.  
 Note: an image is shown only to users who are logged in and can see the data the file is attached to. SVG images and images of other sites are not shown as images in comments; they are shown as links.  
-Note: comments can also be listed, added and deleted with the API. See the [API reference](https://exment.net/reference/en/webapi.html) for details.
+Note: comments can also be listed, added and deleted with the API. See the [API reference](https://exment.net/reference/webapi.html) for details.
 
 #### Mentions (notify a member with @)
 You can name a user in a comment and notify that user.
