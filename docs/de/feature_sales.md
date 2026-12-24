@@ -70,6 +70,12 @@ Seit v7.3.0 wird, wenn „Steuer“ einer Rechnung auf „Brutto“ steht, die S
 
 Beispiele: 11.000 auf dem Bildschirm und 12.100 auf dem Papier (10 %), 10.800 und 11.664 (8 %), 16.000 und 17.100 (Positionen mit 10 % und 0 %).
 
+### Rechnungen mit „Netto“ erstellen
+- Stellen Sie „Steuer“ auf „Netto“ und **korrigieren Sie auch die Einzelpreise auf die Preise ohne Steuer** (Beispiel: Einzelpreis 11.000 → 10.000). Stellen Sie nur auf „Netto“ um, wird auch die Summe auf dem Bildschirm zu groß.
+- Die Einzelpreise von Positionen mit „0 % (steuerfrei)“ bleiben unverändert.
+- Ändern Sie die „Rechnungspläne“ ebenso.
+- Bei manchen Beträgen weicht „Netto“ um 1 Yen ab, und dieselbe Summe ist nicht möglich (zum Beispiel 1.000 Yen inklusive 10 % Steuer). Warten Sie dann, bis die korrigierte Version installiert ist, oder erstellen Sie die Rechnung auf andere Weise.
+
 ### Rechnungen mit „Brutto“ finden
 Mit dem „Filter“ der Liste geht das nicht. (Auch der Steuerbetrag heißt „Steuer“. Suchen Sie die Spalte mit den Werten „Brutto“ und „Netto“.)
 
@@ -85,7 +91,7 @@ Mit dem „Filter“ der Liste geht das nicht. (Auch der Steuerbetrag heißt „
 - Auch bei einer Rechnung, die nach der Ausstellung geändert wurde, weichen die Beträge ab. Sehen Sie im „Änderungsverlauf“ die Summe bei der Ausstellung nach.
 - Bei Rechnungen, die nur Positionen mit „0 % (steuerfrei)“ haben, und bei Rechnungen, deren Dokumentlayout auf Brutto eingestellt ist, stimmen die Beträge (Bildschirm und PDF sind gleich).
 
-War der versandte Betrag falsch, teilen Sie dem Empfänger bitte den richtigen Betrag mit.
+War der versandte Betrag falsch, teilen Sie dem Empfänger bitte den richtigen Betrag mit. Wenn Sie die Rechnung korrigieren, ändert sich das versandte PDF nicht. Korrigieren Sie die Rechnung wie oben beschrieben, stellen Sie sie mit „Belege“ → „Ausstellen und als Anhang speichern“ erneut aus und senden Sie das neue PDF.
 
 ## Verwandte Themen
 - [Funktionsverwaltung](/de/feature)

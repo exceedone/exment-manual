@@ -70,6 +70,12 @@ Desde la v7.3.0, cuando «Impuestos» de una factura está en «Con impuestos»,
 
 Ejemplos: 11 000 en la pantalla y 12 100 en el papel (10 %), 10 800 y 11 664 (8 %), 16 000 y 17 100 (líneas con 10 % y 0 %).
 
+### Hacer las facturas «Sin impuestos»
+- Cambie «Impuestos» a «Sin impuestos» y **corrija también los precios unitarios a los precios sin impuestos** (ejemplo: precio unitario 11 000 → 10 000). Si solo cambia a «Sin impuestos», el total de la pantalla también queda demasiado alto.
+- Deje como están los precios unitarios de las líneas con «0 % (exento)».
+- Haga lo mismo en los «Programas de facturas».
+- Con algunos importes, «Sin impuestos» se desvía en 1 yen y no se puede obtener el mismo total (por ejemplo, 1000 yenes con un 10 % incluido). En ese caso, espere a instalar la versión corregida o haga la factura de otra manera.
+
 ### Buscar las facturas «Con impuestos»
 No se pueden buscar con «Filtrar» de la lista. (La cuota del impuesto se llama «Impuesto». Busque la columna cuyos valores son «Con impuestos» y «Sin impuestos».)
 
@@ -85,7 +91,7 @@ No se pueden buscar con «Filtrar» de la lista. (La cuota del impuesto se llama
 - Una factura modificada después de emitirla también tiene otro importe. Consulte en «Historial de actualizaciones» el total que tenía al emitirla.
 - Las facturas que solo tienen líneas con «0 % (exento)» y aquellas cuyo diseño de documento está configurado con impuestos incluidos muestran los importes correctos (la pantalla y el PDF coinciden).
 
-Si el importe enviado era incorrecto, comunique al destinatario el importe correcto.
+Si el importe enviado era incorrecto, comunique al destinatario el importe correcto. Corregir la factura no cambia el PDF que envió. Corrija la factura como se explica arriba, emítala de nuevo con «Documentos» → «Emitir y guardar como adjunto» y envíe el PDF nuevo.
 
 ## Temas relacionados
 - [Gestión de funciones](/es/feature)

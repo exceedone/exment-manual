@@ -70,6 +70,12 @@ Since v7.3.0, when "Tax" of an invoice is "Tax included", the tax is added a sec
 
 Examples: 11,000 on the screen and 12,100 on the paper (10%), 10,800 and 11,664 (8%), 16,000 and 17,100 (lines with 10% and 0%).
 
+### Make the invoices with "Tax excluded"
+- Change "Tax" to "Tax excluded" and **correct the unit prices to the prices without tax, too** (example: unit price 11,000 → 10,000). If you only change it to "Tax excluded", the total on the screen becomes too large as well.
+- Leave the unit prices of lines with "0% (exempt)" as they are.
+- Do the same in "Invoice schedules".
+- With some amounts, "Tax excluded" is off by 1 yen, and the same total cannot be made (for example 1,000 yen with 10% tax included). In this case wait until the corrected version is installed, or make the invoice in another way.
+
 ### Find the invoices with "Tax included"
 The "Filter" of the list cannot be used for this. (The amount of tax is also called "Tax". Look for the column whose values are "Tax included" and "Tax excluded".)
 
@@ -85,7 +91,7 @@ The "Filter" of the list cannot be used for this. (The amount of tax is also cal
 - An invoice changed after it was issued also differs. Look in "Update History" for the total at the time it was issued.
 - Invoices that have only lines with "0% (exempt)", and documents whose document layout is set to tax included, show the right amounts (the screen and the PDF are the same).
 
-If the amount you sent was wrong, please tell the receiver the right amount.
+If the amount you sent was wrong, please tell the receiver the right amount. Correcting the invoice does not change the PDF you sent. Correct the invoice as described above, issue it again with "Documents" → "Issue and keep as an attachment", and send the new PDF ([Change an issued document](/sales_documents_flow)).
 
 ## Related
 - [Feature Management](/feature)
