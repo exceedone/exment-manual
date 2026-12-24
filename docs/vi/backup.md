@@ -168,11 +168,18 @@ Khi nạp dump của bảng có nhiều dòng vào máy chủ MariaDB, mức dù
 
 - Khi lấy dump, **hãy thêm `--skip-add-locks`.** Khi chúng tôi kiểm tra trên MariaDB 10.6, 10.11 và 11.4, có tùy chọn này thì không xảy ra.
 - Nếu không có `mysqldump`, hãy dùng `mariadb-dump`. Các tùy chọn giống nhau.
-- Với chức năng sao lưu và khôi phục của Exment thì không xảy ra (đã kiểm tra trên MariaDB 10.11).
+- Với chức năng sao lưu và khôi phục của Exment thì không xảy ra (đã kiểm tra trên MariaDB 10.6 và 10.11).
 - Với máy chủ MySQL thì không cần tùy chọn này.
 
 ~~~
 mysqldump -h (máy chủ) -u root -p --single-transaction --routines --triggers --hex-blob --default-character-set=utf8mb4 --skip-add-locks --result-file=exment.sql exment_database
+~~~
+
+Với bản dump đã có, hãy bỏ các dòng khóa bảng trong khi nạp. Chạy trong terminal Linux. Tệp gốc không bị thay đổi và dữ liệu nạp vào vẫn giống như cũ (đã kiểm tra trên MariaDB 10.6, 10.11 và 11.4).
+
+~~~
+# khôi phục (dữ liệu hiện tại bị ghi đè và mất)
+sed -e '/^LOCK TABLES `.*` WRITE;$/d' -e '/^UNLOCK TABLES;$/d' exment.sql | mariadb -h (máy chủ) -u root -p --default-character-set=utf8mb4 exment_database
 ~~~
 
 #### Truyền tùy chọn cho mysqldump và mysql

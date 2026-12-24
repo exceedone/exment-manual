@@ -168,11 +168,18 @@ docker compose -f docker-compose.mysql.yml exec -T mysql sh -c 'MYSQL_PWD="$MYSQ
 
 - 덤프를 만들 때 **`--skip-add-locks`를 붙이십시오.** MariaDB 10.6, 10.11, 11.4에서 확인한 결과, 붙이면 일어나지 않았습니다.
 - `mysqldump`가 없으면 `mariadb-dump`를 사용하십시오. 옵션은 같습니다.
-- Exment의 백업과 복원에서는 일어나지 않았습니다(MariaDB 10.11에서 확인).
+- Exment의 백업과 복원에서는 일어나지 않았습니다(MariaDB 10.6, 10.11에서 확인).
 - MySQL 서버에서는 붙일 필요가 없습니다.
 
 ~~~
 mysqldump -h (서버) -u root -p --single-transaction --routines --triggers --hex-blob --default-character-set=utf8mb4 --skip-add-locks --result-file=exment.sql exment_database
+~~~
+
+이미 받아 둔 덤프는 테이블을 잠그는 줄을 빼면서 넣습니다. Linux 터미널에서 실행하십시오. 원래 파일은 바뀌지 않으며, 들어가는 데이터도 같습니다(MariaDB 10.6, 10.11, 11.4에서 확인).
+
+~~~
+# 되돌리기(지금 데이터는 덮어써져 없어집니다)
+sed -e '/^LOCK TABLES `.*` WRITE;$/d' -e '/^UNLOCK TABLES;$/d' exment.sql | mariadb -h (서버) -u root -p --default-character-set=utf8mb4 exment_database
 ~~~
 
 #### mysqldump·mysql에 옵션 전달하기

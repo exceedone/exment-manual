@@ -168,11 +168,18 @@ docker compose -f docker-compose.mysql.yml exec -T mysql sh -c 'MYSQL_PWD="$MYSQ
 
 - 做转储时，**请加上 `--skip-add-locks`。** 我们在 MariaDB 10.6、10.11、11.4 上确认过，加上后没有发生。
 - 没有 `mysqldump` 时，请使用 `mariadb-dump`。选项相同。
-- 使用 Exment 的备份和还原时没有发生（在 MariaDB 10.11 上确认）。
+- 使用 Exment 的备份和还原时没有发生（在 MariaDB 10.6、10.11 上确认）。
 - MySQL 服务器不需要加这个选项。
 
 ~~~
 mysqldump -h (服务器) -u root -p --single-transaction --routines --triggers --hex-blob --default-character-set=utf8mb4 --skip-add-locks --result-file=exment.sql exment_database
+~~~
+
+已有的转储，请在导入时去掉锁定表的行。请在 Linux 终端中执行。原文件不会改变，导入的数据也相同（在 MariaDB 10.6、10.11、11.4 上确认）。
+
+~~~
+# 恢复（现在的数据会被覆盖并丢失）
+sed -e '/^LOCK TABLES `.*` WRITE;$/d' -e '/^UNLOCK TABLES;$/d' exment.sql | mariadb -h (服务器) -u root -p --default-character-set=utf8mb4 exment_database
 ~~~
 
 #### 给 mysqldump・mysql 传递选项

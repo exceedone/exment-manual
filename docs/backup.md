@@ -196,11 +196,18 @@ When a dump of a table with many rows is loaded into a MariaDB server, the CPU u
 
 - **Add `--skip-add-locks`** when you take the dump. In our checks on MariaDB 10.6, 10.11 and 11.4, it did not happen with this option.
 - If there is no `mysqldump`, use `mariadb-dump`. The options are the same.
-- It did not happen with the backup and restore of Exment (checked on MariaDB 10.11).
+- It did not happen with the backup and restore of Exment (checked on MariaDB 10.6 and 10.11).
 - For a MySQL server, the option is not needed.
 
 ~~~
 mysqldump -h (server) -u root -p --single-transaction --routines --triggers --hex-blob --default-character-set=utf8mb4 --skip-add-locks --result-file=exment.sql exment_database
+~~~
+
+If you already have a dump, leave out the lines that lock the tables while you load it. Run this in a Linux terminal. The file itself is not changed, and the loaded data is the same (checked on MariaDB 10.6, 10.11 and 11.4).
+
+~~~
+# put it back (the data of today is overwritten and lost)
+sed -e '/^LOCK TABLES `.*` WRITE;$/d' -e '/^UNLOCK TABLES;$/d' exment.sql | mariadb -h (server) -u root -p --default-character-set=utf8mb4 exment_database
 ~~~
 
 #### Options for mysqldump and mysql

@@ -195,11 +195,18 @@ MariaDB のサーバーに、行の多いテーブルのダンプを戻すと、
 
 - ダンプを取るときに、**`--skip-add-locks` を付けてください。** MariaDB 10.6・10.11・11.4 で確かめたところ、付けると起きませんでした。
 - `mysqldump` がないときは、`mariadb-dump` を使ってください。オプションは同じです。
-- Exment のバックアップとリストアでは起きませんでした（MariaDB 10.11 で確認）。
+- Exment のバックアップとリストアでは起きませんでした（MariaDB 10.6・10.11 で確認）。
 - MySQL のサーバーでは、付ける必要はありません。
 
 ~~~
 mysqldump -h (サーバー) -u root -p --single-transaction --routines --triggers --hex-blob --default-character-set=utf8mb4 --skip-add-locks --result-file=exment.sql exment_database
+~~~
+
+もう取ってあるダンプは、テーブルをロックする行を抜きながら戻します。Linux の端末で実行してください。元のファイルは変わらず、戻るデータも同じです（MariaDB 10.6・10.11・11.4 で確認）。
+
+~~~
+# 戻す（今のデータは上書きされて、なくなります）
+sed -e '/^LOCK TABLES `.*` WRITE;$/d' -e '/^UNLOCK TABLES;$/d' exment.sql | mariadb -h (サーバー) -u root -p --default-character-set=utf8mb4 exment_database
 ~~~
 
 #### mysqldump・mysql にオプションを渡す

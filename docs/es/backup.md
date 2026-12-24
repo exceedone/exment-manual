@@ -168,11 +168,18 @@ Al cargar en un servidor MariaDB el volcado de una tabla con muchas filas, el us
 
 - **Añada `--skip-add-locks`** al hacer el volcado. En nuestras pruebas con MariaDB 10.6, 10.11 y 11.4 no ocurrió con esta opción.
 - Si no existe `mysqldump`, use `mariadb-dump`. Las opciones son las mismas.
-- No ocurrió con la copia de seguridad y la restauración de Exment (comprobado en MariaDB 10.11).
+- No ocurrió con la copia de seguridad y la restauración de Exment (comprobado en MariaDB 10.6 y 10.11).
 - Para un servidor MySQL no hace falta esta opción.
 
 ~~~
 mysqldump -h (servidor) -u root -p --single-transaction --routines --triggers --hex-blob --default-character-set=utf8mb4 --skip-add-locks --result-file=exment.sql exment_database
+~~~
+
+Si ya tiene un volcado, omita al cargarlo las líneas que bloquean las tablas. Ejecute esto en una terminal de Linux. El archivo no cambia y los datos cargados son los mismos (comprobado en MariaDB 10.6, 10.11 y 11.4).
+
+~~~
+# restaurarlo (los datos actuales se sobrescriben y se pierden)
+sed -e '/^LOCK TABLES `.*` WRITE;$/d' -e '/^UNLOCK TABLES;$/d' exment.sql | mariadb -h (servidor) -u root -p --default-character-set=utf8mb4 exment_database
 ~~~
 
 #### Opciones para mysqldump y mysql
