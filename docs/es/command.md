@@ -146,7 +146,7 @@ php artisan exment:refreshtable (nombre de la tabla)
 ### Eliminar el registro de operaciones
 Elimina los datos del [registro de operaciones](/es/logs). Se pueden indicar las siguientes opciones.
 
-- --keep-days=(número de días. Elimina el registro de operaciones anterior al número de días indicado. Indique un entero igual o mayor que 1. Si no se indica, se elimina todo el registro de operaciones)
+- --keep-days=(número de días. Elimina el registro de operaciones anterior a las 0:00 del día de hace el número de días indicado (con 1: el anterior a las 0:00 de ayer). Indique un entero igual o mayor que 1. Si no se indica, se elimina todo el registro de operaciones)
 - --force(si se indica, se ejecuta sin mostrar el mensaje de confirmación previo a la eliminación)
 
 <span class="red">※Tenga cuidado: si no indica "--keep-days", se elimina todo el registro de operaciones.</span>  
