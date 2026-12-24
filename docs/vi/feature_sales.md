@@ -65,6 +65,33 @@ Nhóm vai trò được xem, tạo và sửa tất cả dữ liệu của 7 bả
 ## Khóa bằng thiết lập máy chủ
 Ghi `sales` vào `EXMENT_FEATURES_LOCKED` trong `.env` của máy chủ thì tính năng này bị cố định ở "không dùng" và cũng không hiện ở màn hình thiết lập ban đầu. Xem [Khóa tính năng bằng thiết lập máy chủ](/vi/feature?id=khóa-tính-năng-bằng-thiết-lập-máy-chủ).
 
+## Kiểm tra hóa đơn "Đã gồm thuế"
+Từ v7.3.0, khi ô "Thuế" của hóa đơn là "Đã gồm thuế", số tiền trên bản in và trong email bị cộng thuế thêm một lần nữa (tổng trên màn hình là đúng). Với hóa đơn mới, hãy chọn "Chưa gồm thuế" và nhập đơn giá chưa thuế. Hóa đơn "Đã gồm thuế" do lịch trong "Tự động tạo hóa đơn" (tạo hóa đơn hằng tháng) tạo ra cũng vậy: trước khi gửi, hãy sửa hóa đơn đó thành "Chưa gồm thuế" và đơn giá chưa thuế.
+
+Ví dụ: màn hình 11,000 thì bản in 12,100 (10%); 10,800 thì 11,664 (8%); 16,000 thì 17,100 (dòng chi tiết 10% và 0%).
+
+### Tạo hóa đơn với "Chưa gồm thuế"
+- Đổi ô "Thuế" thành "Chưa gồm thuế" và **sửa cả đơn giá thành giá chưa thuế** (ví dụ: đơn giá 11,000 → 10,000). Nếu chỉ đổi thành "Chưa gồm thuế", tổng trên màn hình cũng bị lớn hơn.
+- Giữ nguyên đơn giá của dòng "0% (miễn thuế)".
+- Với một số số tiền, khi chọn "Chưa gồm thuế" sẽ lệch 1 yên và không tạo được cùng tổng (ví dụ 1,000 yên đã gồm thuế 10%). Khi đó hãy chờ đến khi cài bản đã sửa, hoặc tạo hóa đơn bằng cách khác.
+
+### Tìm hóa đơn "Đã gồm thuế"
+Không tìm được bằng "Lọc" của danh sách. (Số tiền thuế cũng có tên là "Thuế". Hãy tìm cột có giá trị "Đã gồm thuế" và "Chưa gồm thuế".)
+
+- **Khi có ít:** hiển thị cột đó trong chế độ xem (cần quyền tạo chế độ xem).
+    1. Ở danh sách hóa đơn, mở menu chế độ xem ở góc trên bên phải → "Mở cài đặt" → "Nhân bản chế độ xem hiện tại".
+    2. Nhập tên vào "Tên hiển thị của chế độ xem". Ở "Chọn cột hiển thị", nhấn "Thêm mới", chọn "Thuế" rồi nhấn "Lưu".
+    3. Danh sách sẽ hiện "Đã gồm thuế" hoặc "Chưa gồm thuế" cho từng hóa đơn.
+- **Khi có nhiều:** "Nhập/Xuất" → "Xuất (tất cả cột hệ thống/cột tùy chỉnh)" → "Tất cả". Trong tệp, dòng có cột `value.price_mode` (dòng thứ hai là "Thuế") là `inclusive` chính là "Đã gồm thuế". Với CSV, hãy mở `sales_invoice.csv` trong tệp zip.
+
+### Xem số tiền có sai không
+- Mở hóa đơn "Đã gồm thuế" và so sánh "Tổng (gồm thuế)" trên màn hình với tổng trong tệp PDF đã gửi (nằm trong "Tệp đính kèm" của hóa đơn đó). Nếu khác nhau, số tiền đã gửi là sai.
+- Đừng so sánh với bản xem trước hiện tại hoặc bản in lại, mà hãy so sánh với tệp PDF đã gửi.
+- Hóa đơn được sửa sau khi phát hành cũng khác số tiền. Hãy xem tổng lúc phát hành trong "Lịch sử cập nhật".
+- Hóa đơn chỉ có dòng "0% (miễn thuế)" và hóa đơn có thiết lập bố cục chứng từ là đã gồm thuế thì số tiền đúng (màn hình và PDF bằng nhau).
+
+Nếu số tiền đã gửi bị sai, xin thông báo số tiền đúng cho bên nhận. Sửa hóa đơn không làm thay đổi tệp PDF đã gửi. Hãy sửa hóa đơn như trên, phát hành lại bằng "Chứng từ" → "Phát hành và lưu làm tệp đính kèm" rồi gửi tệp PDF mới ([Sửa chứng từ đã phát hành](/vi/sales_documents_flow)). Các liên kết nhận chứng từ đã tạo trước đó vẫn hiện số tiền cũ, dù đã sửa hoặc phát hành lại hóa đơn. Hãy dừng bằng "Dừng liên kết" ở màn hình "Gửi qua email" rồi gửi liên kết mới.
+
 ## Mục liên quan
 - [Quản lý tính năng](/vi/feature)
 - [Nhóm vai trò / Thiết lập quyền](/vi/role_group)

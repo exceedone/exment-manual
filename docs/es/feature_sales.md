@@ -65,6 +65,33 @@ Un grupo de roles que puede ver, crear y editar todos los datos de las 7 tablas 
 ## Bloquearla en el servidor
 Con `sales` en `EXMENT_FEATURES_LOCKED` del `.env` del servidor, esta función queda en «no usar» y tampoco aparece en la pantalla de configuración inicial. Vea [Fijar con la configuración del servidor](/es/feature?id=Fijar-con-la-configuración-del-servidor).
 
+## Comprobar las facturas «Con impuestos»
+Desde la v7.3.0, cuando «Impuestos» de una factura está en «Con impuestos», el impuesto se suma otra vez en los importes del documento impreso y del correo (el total de la pantalla es correcto). En las facturas nuevas, elija «Sin impuestos» y escriba los precios unitarios sin impuestos. Lo mismo ocurre con las facturas «Con impuestos» creadas por los «Programas de facturas» (crean facturas cada mes): antes de enviar una de ellas, cámbiela a «Sin impuestos» y a precios unitarios sin impuestos.
+
+Ejemplos: 11 000 en la pantalla y 12 100 en el papel (10 %), 10 800 y 11 664 (8 %), 16 000 y 17 100 (líneas con 10 % y 0 %).
+
+### Hacer las facturas «Sin impuestos»
+- Cambie «Impuestos» a «Sin impuestos» y **corrija también los precios unitarios a los precios sin impuestos** (ejemplo: precio unitario 11 000 → 10 000). Si solo cambia a «Sin impuestos», el total de la pantalla también queda demasiado alto.
+- Deje como están los precios unitarios de las líneas con «0 % (exento)».
+- Con algunos importes, «Sin impuestos» se desvía en 1 yen y no se puede obtener el mismo total (por ejemplo, 1000 yenes con un 10 % incluido). En ese caso, espere a instalar la versión corregida o haga la factura de otra manera.
+
+### Buscar las facturas «Con impuestos»
+No se pueden buscar con «Filtrar» de la lista. (La cuota del impuesto se llama «Impuesto». Busque la columna cuyos valores son «Con impuestos» y «Sin impuestos».)
+
+- **Si son pocas:** muestre la columna en una vista (hace falta el permiso para crear vistas).
+    1. En la lista de facturas, abra el menú de la vista, arriba a la derecha → «Abrir configuración» → «Duplicar la vista actual».
+    2. Escriba un nombre en «Nombre visible de la vista». En «Seleccionar columnas de la vista», pulse «Nuevo», elija «Impuestos» y pulse «Guardar».
+    3. La lista muestra entonces «Con impuestos» o «Sin impuestos» en cada factura.
+- **Si son muchas:** «Importar/Exportar» → «Exportar (todas las columnas del sistema y personalizadas)» → «Todas». En el archivo, busque el valor `inclusive` en la columna `value.price_mode` («Impuestos» en la segunda línea). Con CSV, abra el archivo `sales_invoice.csv` del zip.
+
+### Ver si el importe era incorrecto
+- Abra una factura «Con impuestos» y compare «Total (imp. incl.)» de la pantalla con el total del PDF que envió (está entre los archivos adjuntos de la factura). Si son distintos, el importe enviado era incorrecto.
+- No compare con una vista previa o impresión nueva, sino con el PDF que envió.
+- Una factura modificada después de emitirla también tiene otro importe. Consulte en «Historial de actualizaciones» el total que tenía al emitirla.
+- Las facturas que solo tienen líneas con «0 % (exento)» y aquellas cuyo diseño de documento está configurado con impuestos incluidos muestran los importes correctos (la pantalla y el PDF coinciden).
+
+Si el importe enviado era incorrecto, comunique al destinatario el importe correcto. Corregir la factura no cambia el PDF que envió. Corrija la factura como se explica arriba, emítala de nuevo con «Documentos» → «Emitir y guardar como adjunto» y envíe el PDF nuevo. Los enlaces de recepción creados antes siguen mostrando el importe anterior, aunque corrija la factura o la emita de nuevo. Deténgalos con «Detener el enlace» en la pantalla «Enviar por correo» y envíe un enlace nuevo.
+
 ## Temas relacionados
 - [Gestión de funciones](/es/feature)
 - [Grupos de roles y configuración de permisos](/es/role_group)

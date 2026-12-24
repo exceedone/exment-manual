@@ -65,6 +65,33 @@ A role group that may see, make and edit all the data of the 7 tables above. Add
 ## Lock it on the server
 With `sales` in `EXMENT_FEATURES_LOCKED` of the server's `.env`, this feature stays off and is not shown on the initial setting screen either. See [Lock features on the server](/feature?id=lock-features-on-the-server).
 
+## Check invoices with "Tax included"
+Since v7.3.0, when "Tax" of an invoice is "Tax included", the tax is added a second time in the amounts on the printed paper and in the mail (the total on the screen is right). For new invoices, choose "Tax excluded" and enter the unit prices without tax. The same happens with invoices with "Tax included" made by "Invoice schedules" (the invoices made every month): before you send such an invoice, change it to "Tax excluded" and unit prices without tax.
+
+Examples: 11,000 on the screen and 12,100 on the paper (10%), 10,800 and 11,664 (8%), 16,000 and 17,100 (lines with 10% and 0%).
+
+### Make the invoices with "Tax excluded"
+- Change "Tax" to "Tax excluded" and **correct the unit prices to the prices without tax, too** (example: unit price 11,000 → 10,000). If you only change it to "Tax excluded", the total on the screen becomes too large as well.
+- Leave the unit prices of lines with "0% (exempt)" as they are.
+- With some amounts, "Tax excluded" is off by 1 yen, and the same total cannot be made (for example 1,000 yen with 10% tax included). In this case wait until the corrected version is installed, or make the invoice in another way.
+
+### Find the invoices with "Tax included"
+The "Filter" of the list cannot be used for this. (The amount of tax is also called "Tax". Look for the column whose values are "Tax included" and "Tax excluded".)
+
+- **When there are few:** show the column in a view (you need the right to make views).
+    1. In the list of invoices, open "View : List" at the top right → "Open Setting" → "Duplicate current view".
+    2. Enter a name in "View display name". In "Select view columns", press "New", choose "Tax" and press "Save".
+    3. The list then shows "Tax included" or "Tax excluded" for each invoice.
+- **When there are many:** "Import/Export" → "Export(All System/Custom Columns)" → "All". In the file, look for the value `inclusive` in the column `value.price_mode` ("Tax" in the second line). For CSV, open the file `sales_invoice.csv` in the zip.
+
+### See whether the amount was wrong
+- Open an invoice with "Tax included", and compare "Total (tax incl.)" on the screen with the total in the PDF you sent (among the attachments of the invoice). If they differ, the amount you sent was wrong.
+- Do not compare with a new preview or print, but with the PDF you sent.
+- An invoice changed after it was issued also differs. Look in "Update History" for the total at the time it was issued.
+- Invoices that have only lines with "0% (exempt)", and documents whose document layout is set to tax included, show the right amounts (the screen and the PDF are the same).
+
+If the amount you sent was wrong, please tell the receiver the right amount. Correcting the invoice does not change the PDF you sent. Correct the invoice as described above, issue it again with "Documents" → "Issue and keep as an attachment", and send the new PDF ([Change an issued document](/sales_documents_flow)). The links to receive the document that you made before keep showing the old amount, also after you correct the invoice or issue it again. Stop them with "Stop the link" on the page "Send by mail", and send a new link.
+
 ## Related
 - [Feature Management](/feature)
 - [Role group](/role_group)
