@@ -19,6 +19,7 @@ Hãy sao lưu dữ liệu trước khi cập nhật. Chi tiết vui lòng xem [S
 - Bấm nút [Backup] ở góc trên bên phải. Bản sao lưu dữ liệu và tệp đính kèm sẽ được tạo.
 - Bấm vào tệp sao lưu và tải về.
 - Mở tệp zip đã tải về và xem dung lượng của các tệp có tên kết thúc bằng `.sql`. Nếu có tệp 0 byte thì bản sao lưu chưa đầy đủ: hãy sao lưu lại trước khi cập nhật. Chi tiết: [cách kiểm tra bản sao lưu](/vi/backup?id=check_backup_db).
+- Hãy sao chép cả `composer.json` và `composer.lock` ra ngoài thư mục Exment. Chúng cần thiết khi [trở về phiên bản trước khi cập nhật](/vi/update?id=go-back).
 
 Lưu ý: batch cập nhật ở dưới sẽ tự sao lưu.
 
@@ -53,13 +54,11 @@ Có 3 cách. Cả 3 đều làm cùng các việc (sao lưu → lấy chương t
 
 | Máy chủ | Việc cần làm |
 |---|---|
-| Windows | ExmentUpdateWindows.bat (đang chuẩn bị) |
+| Windows | Tải [ExmentUpdateWindows.bat](https://exment.net/downloads/cmd/ExmentUpdateWindows.bat) và đặt vào thư mục |
 | Linux | Các lệnh ở dưới (`ExmentUpdateLinux.sh`) |
 | Xserver | Các lệnh ở dưới (`ExmentUpdateLinuxXserver.sh`) |
 | Sakura Internet | Các lệnh ở dưới (`ExmentUpdateLinuxSakura.sh`) |
 | Mac | Tải [ExmentUpdateLinux.sh](https://exment.net/downloads/cmd/ExmentUpdateLinux.sh), đặt vào thư mục rồi chạy `chmod 775 ExmentUpdateLinux.sh` |
-
-Tệp dành cho Windows (ExmentUpdateWindows.bat, `v1.4.0`) đang được chuẩn bị: bản đã sửa sẽ được phát hành. Vui lòng không sử dụng cho đến lúc đó, và dừng việc chạy tự động (Task Scheduler, v.v.). Trên Windows, hãy cập nhật bằng lệnh ([Cập nhật](/vi/update), "B. Bằng lệnh").
 
 Với Linux, Xserver và Sakura Internet, chạy các lệnh sau trong thư mục (chỉ 2 dòng của máy chủ bạn dùng).
 
@@ -92,6 +91,9 @@ sh ExmentUpdateLinuxXserver.sh
 
 # Sakura Internet
 sh ExmentUpdateLinuxSakura.sh
+
+# Windows
+ExmentUpdateWindows.bat
 ~~~
 
 Batch lần lượt làm các việc sau.
@@ -99,6 +101,21 @@ Batch lần lượt làm các việc sau.
 - Sao lưu dữ liệu
 - Lấy chương trình mới và thay vào
 - Cập nhật cơ sở dữ liệu
+
+**Kiểm tra bản sao lưu (batch có dòng 2 là `v1.4.2` trở lên):** trước khi cập nhật, batch xem bên trong bản sao lưu vừa tạo. Nếu tệp của cơ sở dữ liệu trống, bị cắt giữa chừng, hoặc thiếu bảng cần thiết, batch dừng lại trước khi thay đổi bất cứ điều gì. Trang vẫn như cũ. Batch không đọc mọi tệp đến cuối, nên có thể không nhận ra tệp `.sql` ngoài 5 bảng chính bị cắt giữa chừng.
+
+- Trên Windows, chỉ dùng tệp có dòng 2 là `v1.4.2` trở lên. Nếu còn tệp `v1.4.0`, hãy thay bằng tệp mới.
+- Khi batch đã dừng, đừng khôi phục từ bản sao lưu đó. Hãy xử lý nguyên nhân hiện trên màn hình (trong log, khi chạy tự động) rồi chạy lại.
+- Thường gặp nhất là người dùng cơ sở dữ liệu thiếu quyền: xem [các quyền cần thiết và lệnh cấp quyền](/vi/backup?id=backup-db-rights).
+- Nếu không cấp quyền được (ví dụ trên máy chủ thuê), hãy sao lưu cơ sở dữ liệu bằng cách khác như phpMyAdmin, rồi cập nhật theo "B. Bằng lệnh" ở dưới.
+- Nếu bản sao lưu được đặt trên S3, FTP hoặc SFTP, batch không xem được bên trong: batch hiện một dòng thông báo rồi tiếp tục cập nhật. Hãy tự kiểm tra theo [cách kiểm tra bản sao lưu](/vi/backup?id=check_backup_db).
+- Batch cập nhật Exment 6.2, 7.0, 7.1, 7.2 và 7.3, mỗi bản trong dòng của nó. Với phiên bản khác (8.0, bản phát triển, v.v.) hoặc khi không biết phiên bản, batch dừng trước khi cập nhật.
+- Không thể chạy hai batch cùng lúc trong cùng một thư mục (bản cho Linux, Mac, Xserver, Sakura). Khi đang chạy, trong thư mục Exment có thư mục `exment-update.lock`; khi kết thúc nó được xóa. Nếu batch bị buộc dừng (ví dụ máy chủ ngừng), thư mục này còn lại. Nếu nó cũ hơn 12 giờ, lần chạy sau hiện một dòng thông báo rồi tiếp tục cập nhật. Trước đó, batch chỉ hiện "Another run of this script is going on …" mà không làm gì. Nếu muốn chạy ngay, hãy chắc chắn không có batch nào đang chạy, chạy `rm -r exment-update.lock` trong thư mục Exment, rồi chạy lại batch. Batch cho Windows cũng không chạy hai lần cùng lúc; dù bị buộc dừng cũng không còn lại gì cần xóa.
+- Khi việc cập nhật bị ngắt giữa chừng và Exment không khởi động được, hãy chạy lại batch: những việc cần làm sẽ được hiện ra (bản cho Linux, Xserver, Sakura đưa về các gói trước đó, bản cho Windows cài lại các gói mới). Hãy làm theo rồi chạy batch thêm một lần. Trang vốn không có `composer.lock` không trở về phiên bản trước; lần chạy tiếp theo sẽ hoàn tất việc cập nhật.
+- Khi `composer update` trước đó bị ngắt giữa chừng và phiên bản trong `composer.lock` khác dòng với Exment đang cài, batch dừng trước khi cập nhật và hiện cách tiếp tục. Hãy làm theo rồi chạy lại batch.
+- Không dùng được ở trang dùng SQL Server: chức năng sao lưu của Exment không hoạt động ở đó nên batch luôn dừng trước khi cập nhật. Hãy [sao lưu SQL Server](/vi/backup_sqlserver) rồi cập nhật theo "B. Bằng lệnh" ở dưới.
+- v1.4.2 chưa được kiểm tra trên máy chủ thật của Xserver và Sakura Internet.
+- Khi việc cập nhật cơ sở dữ liệu bị dừng và không khắc phục được, hãy xem [Trở về phiên bản trước khi cập nhật](/vi/update?id=go-back).
 
 #### B. Bằng lệnh
 Trước tiên hãy làm "2. Sao lưu" ở trên.  
@@ -195,6 +212,36 @@ Vui lòng xem trang của mọi mốc nằm giữa phiên bản hiện tại và
 - Kiểm tra ở "System Setting" → "System version information" xem đã là phiên bản mới chưa.
 - Nếu xảy ra lỗi, vui lòng xem [Xử lý sự cố](/vi/troubleshooting).
 - Sau khi cập nhật, hãy kiểm tra phiên bản mới của plugin chính thức đi kèm trong "Quản lý tính năng" (xem "[Cập nhật và plugin chính thức đi kèm](/vi/update?id=cập-nhật-và-plugin-chính-thức-đi-kèm)" bên dưới).
+
+<a id="go-back"></a>
+
+### Trở về phiên bản trước khi cập nhật
+Trước hết hãy khắc phục nguyên nhân hiện trên màn hình hoặc trong log rồi cập nhật lại. Chỉ khi không khắc phục được, hãy trở về phiên bản trước khi cập nhật theo các bước sau (ví dụ cho trang cài bằng composer; trên Windows hãy làm tương tự bằng Explorer, v.v.).
+
+<span class="red bold">Dữ liệu nhập hoặc sửa sau khi sao lưu sẽ mất.</span> Hãy xuất trước những gì cần thiết.
+
+Cần có: `composer.json` và `composer.lock` trước khi cập nhật, và tệp zip sao lưu trước khi cập nhật (trong `storage/app/backup/list`). Hãy [kiểm tra bên trong tệp zip](/vi/backup?id=check_backup_db) trước. Ở trang mà batch cập nhật dừng khi cập nhật cơ sở dữ liệu, hai tệp trước khi cập nhật còn trong thư mục Exment với tên `composer.json.before-update` và `composer.lock.before-update`.
+
+1. Dừng cron, queue worker và cập nhật tự động.
+2. Chạy các lệnh sau trong thư mục Exment. **Khôi phục chương trình trước, cơ sở dữ liệu sau** (nếu làm ngược lại, cơ sở dữ liệu sẽ lại chuyển sang dạng mới). Ghi tên tệp zip không có `.zip`.
+
+~~~
+mv vendor vendor.failed
+cp (thư mục chứa bản sao)/composer.json composer.json
+cp (thư mục chứa bản sao)/composer.lock composer.lock
+composer install --no-plugins
+php artisan exment:restore (tên tệp zip) --yes
+php artisan exment:update
+~~~
+
+- **Khi trở về phiên bản 6.2:** sau `composer install` và trước khi khôi phục, hãy chạy một dòng lệnh ở [Trước khi khôi phục trên 6.2](/vi/backup?id=restore-emoji-62).
+- Dòng cuối `php artisan exment:update`: trên trang chính thức (APP_ENV=production), khi được hỏi hãy trả lời yes. Đừng bỏ qua: tệp màn hình của phiên bản mới sẽ còn lại và các trang sau khi đăng nhập có thể báo lỗi (500).
+- Trong khi đang trở về (từ `composer install` đến `exment:update` cuối cùng), các trang có thể báo lỗi (500). Khi chạy xong tất cả các dòng thì trang mở được.
+- Khi phiên bản trở về là 7.2.16 trở lên (dòng 7.2) hoặc 7.3.12 trở lên (dòng 7.3), hãy viết dòng cuối là `php artisan exment:update --no-composer`. Nếu không, composer sẽ lại nâng lên phiên bản mới. Cách này đã được kiểm tra trên Linux.
+- Với MySQL 8, khi trở về 6.2, 7.0, 7.1 hoặc phiên bản đến 7.2.8, hãy bật `local_infile` trên máy chủ MySQL trước khi khôi phục ([Sao lưu](/vi/backup)). Nếu vẫn tắt, bảng có thể bị trống.
+- Kiểm tra có đăng nhập được không và phiên bản bằng `composer show exceedone/exment`, rồi chạy lại những gì đã dừng. Sau đó có thể xóa thư mục `vendor.failed`.
+- Nếu không có bản sao `composer.lock`, cách chỉ định số phiên bản bằng `composer require` có thể bị từ chối với phiên bản cũ có cảnh báo bảo mật. Nếu có bản sao lưu cả thư mục, hãy trở về bản đó.
+- Sau khi nâng cấp sang dòng khác (ví dụ 7.2 → 7.3), hãy xem phần trở về phiên bản cũ ở trang của phiên bản đó. Không dùng `php artisan migrate:rollback`.
 
 ## Cập nhật và plugin chính thức đi kèm
 Từ Exment v7.2.1, các plugin chính thức miễn phí (quản lý dự án, Bộ phận hỗ trợ, Groupware) được đi kèm Exment (gói exceedone/exment-plugins-release).

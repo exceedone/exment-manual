@@ -19,6 +19,7 @@ Erstellen Sie vor der Aktualisierung eine Sicherung der Daten. Einzelheiten steh
 - Klicken Sie oben rechts auf die Schaltfläche [Sicherung]. Es entsteht eine Sicherung der Daten und der Anhänge.
 - Klicken Sie auf die entstandene Sicherungsdatei und laden Sie sie herunter.
 - Öffnen Sie die heruntergeladene zip-Datei und sehen Sie sich die Größe der Dateien an, deren Name auf `.sql` endet. Hat eine davon 0 Byte, ist die Sicherung nicht vollständig: Erstellen Sie eine neue, bevor Sie aktualisieren. Einzelheiten: [Prüfen, ob eine Sicherung die Datenbank enthält](/de/backup?id=check_backup_db).
+- Kopieren Sie auch `composer.json` und `composer.lock` an einen Ort außerhalb des Exment-Ordners. Sie brauchen sie, um [zur Version vor der Aktualisierung zurückzukehren](/de/update?id=go-back).
 
 ※ Wenn Sie das „Update-Skript“ unten nutzen, erstellt das Skript die Sicherung automatisch.
 
@@ -53,13 +54,11 @@ Legen Sie es in den Ordner, in dem Exment installiert ist (das Stammverzeichnis 
 
 | Server | Was zu tun ist |
 |---|---|
-| Windows | ExmentUpdateWindows.bat (in Vorbereitung) |
+| Windows | [ExmentUpdateWindows.bat](https://exment.net/downloads/cmd/ExmentUpdateWindows.bat) herunterladen und in den Ordner legen |
 | Linux | Die Befehle unten (`ExmentUpdateLinux.sh`) |
 | Xserver | Die Befehle unten (`ExmentUpdateLinuxXserver.sh`) |
 | Sakura Internet | Die Befehle unten (`ExmentUpdateLinuxSakura.sh`) |
 | Mac | [ExmentUpdateLinux.sh](https://exment.net/downloads/cmd/ExmentUpdateLinux.sh) herunterladen, in den Ordner legen und `chmod 775 ExmentUpdateLinux.sh` ausführen |
-
-Die Datei für Windows (ExmentUpdateWindows.bat, `v1.4.0`) ist in Vorbereitung: Eine korrigierte Version wird veröffentlicht. Verwenden Sie sie bis dahin bitte nicht, und halten Sie automatische Ausführungen an (Aufgabenplanung usw.). Aktualisieren Sie unter Windows mit den Befehlen ([Aktualisierung](/de/update), „B. Mit Befehlen“).
 
 Bei Linux, Xserver und Sakura Internet führen Sie im Ordner die folgenden Befehle aus (nur die 2 Zeilen für Ihren Server).
 
@@ -92,6 +91,9 @@ sh ExmentUpdateLinuxXserver.sh
 
 # Sakura Internet
 sh ExmentUpdateLinuxSakura.sh
+
+# Windows
+ExmentUpdateWindows.bat
 ~~~
 
 Das Skript erledigt der Reihe nach Folgendes.
@@ -99,6 +101,21 @@ Das Skript erledigt der Reihe nach Folgendes.
 - Sicherung der Daten
 - Das neue Programm holen und austauschen
 - Die Datenbank aktualisieren
+
+**Prüfung der Sicherung (Skripte mit `v1.4.2` oder höher in Zeile 2):** Vor der Aktualisierung sieht das Skript in die gerade erstellte Sicherung. Sind die Dateien der Datenbank leer oder abgeschnitten oder fehlen benötigte Tabellen, hält es an, bevor etwas geändert wird. Die Website bleibt, wie sie war. Es liest nicht jede Datei bis zum Ende und bemerkt daher möglicherweise nicht, dass eine andere `.sql`-Datei als die der fünf Haupttabellen abgeschnitten ist.
+
+- Verwenden Sie unter Windows nur eine Datei, deren Zeile 2 `v1.4.2` oder höher angibt. Haben Sie noch die Datei `v1.4.0`, ersetzen Sie sie durch die neue.
+- Hat das Skript angehalten, stellen Sie diese Sicherung nicht wieder her. Beheben Sie den angezeigten Grund (bei automatischer Ausführung steht er im Protokoll) und führen Sie das Skript noch einmal aus.
+- Häufig fehlt dem Datenbankbenutzer ein Recht: siehe [die benötigten Rechte und den Befehl, der sie vergibt](/de/backup?id=backup-db-rights).
+- Können Sie keine Rechte vergeben (zum Beispiel bei einem Hoster), sichern Sie die Datenbank auf einem anderen Weg, etwa mit phpMyAdmin, und aktualisieren Sie mit „B. Mit Befehlen“ weiter unten.
+- Liegen die Sicherungen auf S3, FTP oder SFTP, kann das Skript nicht hineinsehen: Es zeigt eine Zeile dazu an und aktualisiert weiter. Prüfen Sie die Sicherung selbst, wie unter [Prüfen, ob eine Sicherung die Datenbank enthält](/de/backup?id=check_backup_db) beschrieben.
+- Es aktualisiert Exment 6.2, 7.0, 7.1, 7.2 und 7.3, jeweils innerhalb der Versionslinie. Bei einer anderen Version (8.0, Entwicklungsversion usw.) oder wenn die Version nicht bekannt ist, hält es vor der Aktualisierung an.
+- Zwei Läufe gleichzeitig im selben Ordner sind nicht möglich (Skripte für Linux, Mac, Xserver und Sakura). Während eines Laufs liegt im Exment-Ordner ein Ordner `exment-update.lock`, der am Ende entfernt wird. Wurde ein Lauf gewaltsam beendet (zum Beispiel durch einen Ausfall des Servers), bleibt er liegen. Ist er älter als 12 Stunden, weist der nächste Lauf in einer Zeile darauf hin und aktualisiert weiter. Bis dahin meldet ein Lauf nur „Another run of this script is going on …“. Um das Skript sofort auszuführen, vergewissern Sie sich, dass kein Lauf aktiv ist, führen Sie im Exment-Ordner `rm -r exment-update.lock` aus und starten Sie das Skript erneut. Auch das Skript für Windows läuft nicht zweimal gleichzeitig; nach einem gewaltsamen Ende bleibt nichts liegen, das Sie löschen müssten.
+- Wurde eine Aktualisierung unterbrochen und startet Exment nicht mehr, führen Sie das Skript erneut aus: Es zeigt, was zu tun ist (die Skripte für Linux, Xserver und Sakura kehren zu den früheren Paketen zurück, das für Windows installiert die neuen Pakete noch einmal). Tun Sie das und starten Sie das Skript danach noch einmal. Eine Website ohne `composer.lock` kehrt nicht zur früheren Version zurück; der nächste Lauf schließt die Aktualisierung ab.
+- Wurde ein früheres `composer update` unterbrochen und gehört die Version in `composer.lock` zu einer anderen Versionslinie als das installierte Exment, hält das Skript vor der Aktualisierung an und zeigt, wie es weitergeht. Führen Sie dies aus und starten Sie das Skript danach erneut.
+- Auf Websites mit SQL Server ist es nicht verwendbar: Die Sicherung von Exment funktioniert dort nicht, daher hält das Skript immer vor der Aktualisierung an. Erstellen Sie eine [Sicherung für SQL Server](/de/backup_sqlserver) und aktualisieren Sie mit „B. Mit Befehlen“ weiter unten.
+- v1.4.2 wurde auf echten Servern von Xserver und Sakura Internet noch nicht geprüft.
+- Hält die Aktualisierung der Datenbank an und können Sie die Ursache nicht beheben, siehe [Zur Version vor der Aktualisierung zurückkehren](/de/update?id=go-back).
 
 #### B. Mit Befehlen
 Führen Sie zuerst „2. Eine Sicherung erstellen“ oben aus.  
@@ -195,6 +212,36 @@ Bitte lesen Sie die Seiten aller Versionswechsel, die zwischen Ihrer aktuellen V
 - Prüfen Sie unter „Systemeinstellungen“ → „Informationen zur Systemversion“, ob die neue Version da ist.
 - Bei einem Fehler lesen Sie [Fehlerbehebung](/de/troubleshooting).
 - Prüfen Sie nach der Aktualisierung in der „Funktionsverwaltung“ die neuen Versionen der mitgelieferten offiziellen Plugins (siehe unten „[Aktualisierungen und die mitgelieferten offiziellen Plugins](/de/update?id=aktualisierungen-und-die-mitgelieferten-offiziellen-plugins)“).
+
+<a id="go-back"></a>
+
+### Zur Version vor der Aktualisierung zurückkehren
+Beheben Sie zuerst den Grund, der auf dem Bildschirm oder im Protokoll steht, und aktualisieren Sie erneut. Nur wenn das nicht möglich ist, kehren Sie wie folgt zur Version vor der Aktualisierung zurück (Beispiel für eine mit composer installierte Website; unter Windows tun Sie dasselbe etwa mit dem Explorer).
+
+<span class="red bold">Daten, die nach der Sicherung eingegeben oder geändert wurden, gehen verloren.</span> Exportieren Sie vorher, was Sie brauchen.
+
+Sie brauchen `composer.json` und `composer.lock` von vor der Aktualisierung und das Zip der Sicherung von vor der Aktualisierung (in `storage/app/backup/list`). [Sehen Sie zuerst in das Zip](/de/backup?id=check_backup_db). Hat das Update-Skript bei der Aktualisierung der Datenbank angehalten, liegen die beiden früheren Dateien im Exment-Ordner unter den Namen `composer.json.before-update` und `composer.lock.before-update`.
+
+1. Halten Sie cron, die Queue-Worker und die automatische Aktualisierung an.
+2. Führen Sie im Exment-Ordner diese Befehle aus. **Zuerst die Programme, danach die Datenbank** (umgekehrt wird die Datenbank wieder in die neue Form gebracht). Schreiben Sie den Namen der Zip-Datei ohne `.zip`.
+
+~~~
+mv vendor vendor.failed
+cp (Ordner mit den Kopien)/composer.json composer.json
+cp (Ordner mit den Kopien)/composer.lock composer.lock
+composer install --no-plugins
+php artisan exment:restore (Name der Zip-Datei) --yes
+php artisan exment:update
+~~~
+
+- **Wenn Sie zu einer Version von 6.2 zurückkehren:** Führen Sie nach `composer install` und vor der Wiederherstellung die Zeile unter [Vor dem Wiederherstellen auf 6.2](/de/backup?id=restore-emoji-62) aus.
+- Die letzte Zeile `php artisan exment:update`: Antworten Sie auf einer produktiven Website (APP_ENV=production) mit yes, wenn gefragt wird. Lassen Sie sie nicht weg: Sonst bleiben Bildschirmdateien der neueren Version liegen, und Seiten nach der Anmeldung können einen Fehler (500) zeigen.
+- Während der Rückkehr (von `composer install` bis zum letzten `exment:update`) können Seiten einen Fehler (500) zeigen. Nach der letzten Zeile öffnen sie sich wieder.
+- Ist die Version, zu der Sie zurückkehren, 7.2.16 oder neuer (7.2) bzw. 7.3.12 oder neuer (7.3), schreiben Sie die letzte Zeile als `php artisan exment:update --no-composer`. Ohne die Option aktualisiert composer wieder auf die neuere Version. Dies wurde unter Linux geprüft.
+- Kehren Sie unter MySQL 8 zu 6.2, 7.0, 7.1 oder einer Version bis 7.2.8 zurück, schalten Sie vor der Wiederherstellung `local_infile` auf dem MySQL-Server ein ([Sicherung](/de/backup)). Ist es ausgeschaltet, können Tabellen leer bleiben.
+- Prüfen Sie die Anmeldung und mit `composer show exceedone/exment` die Version und starten Sie dann, was Sie angehalten haben. Den Ordner `vendor.failed` können Sie danach löschen.
+- Ohne Kopie von `composer.lock` kann `composer require` mit der Versionsnummer bei einer älteren Version mit Sicherheitshinweisen abgelehnt werden. Haben Sie eine Sicherung des ganzen Ordners, kehren Sie zu dieser zurück.
+- Nach dem Wechsel auf eine andere Versionslinie (zum Beispiel 7.2 → 7.3) lesen Sie auf der Seite dieser Version, wie Sie zurückkehren. Verwenden Sie `php artisan migrate:rollback` nicht.
 
 ## Aktualisierungen und die mitgelieferten offiziellen Plugins
 Ab Exment v7.2.1 werden die kostenlosen offiziellen Plugins (Projektverwaltung, Support-Desk, Groupware) mit Exment ausgeliefert (das Paket exceedone/exment-plugins-release).

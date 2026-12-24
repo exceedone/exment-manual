@@ -18,7 +18,7 @@ exment.net が配っている、アップデートを 1 回で行うためのフ
 | ExmentUpdateLinux.sh | Linux（下の 2 つ以外）・Mac | [https://exment.net/downloads/cmd/ExmentUpdateLinux.sh](https://exment.net/downloads/cmd/ExmentUpdateLinux.sh) |
 | ExmentUpdateLinuxSakura.sh | さくらインターネット | [https://exment.net/downloads/cmd/ExmentUpdateLinuxSakura.sh](https://exment.net/downloads/cmd/ExmentUpdateLinuxSakura.sh) |
 | ExmentUpdateLinuxXserver.sh | Xserver | [https://exment.net/downloads/cmd/ExmentUpdateLinuxXserver.sh](https://exment.net/downloads/cmd/ExmentUpdateLinuxXserver.sh) |
-| ExmentUpdateWindows.bat | Windows | 準備中 |
+| ExmentUpdateWindows.bat | Windows | [https://exment.net/downloads/cmd/ExmentUpdateWindows.bat](https://exment.net/downloads/cmd/ExmentUpdateWindows.bat) |
 
 ふだんの使い方は、[アップデート](/ja/update)の「A. アップデートバッチ」にあります。
 
@@ -50,7 +50,7 @@ This site is in production (APP_ENV=production). To update its database without 
 `--force` は「聞かずに進める」という意味です。  
 2026 年 12 月 14 日より前のファイルには `--force` が付いていないため、自動で動かすと、ここで止まります。2026 年 12 月 14 日に公開した新しいファイル（2 行目が `v1.4.0`）には、`--force` が付いています。
 
-Exment 6.2・7.0・7.1 の `exment:update` には、`--force` がありません。2 行目が `v1.4.0` のファイルは、これらの版にも `--force` を付けるため、`The "--force" option does not exist.` と出て、データベースの更新の手前で止まります。これらの版では、2 行目が `v1.4.1` 以上のファイルをお使いください（`--force` は、使える版のときだけ付けます）。Windows 用（ExmentUpdateWindows.bat）は、まだ `v1.4.0` です。Windows 用は確かめ中です。6.2・7.0・7.1 のサイトは、コマンドで更新してください。また、これらの版の `exment:update` は、本番のサイト（`APP_ENV=production`）で自動で動かすと、中の `migrate` が断られても成功として終わります。`v1.4.1` は、そのあと `php artisan migrate --force` を実行し、最後に、残っている更新がないかを確かめます。
+Exment 6.2・7.0・7.1 の `exment:update` には、`--force` がありません。2 行目が `v1.4.0` のファイルは、これらの版にも `--force` を付けるため、`The "--force" option does not exist.` と出て、データベースの更新の手前で止まります。これらの版では、2 行目が `v1.4.1` 以上のファイルをお使いください（`--force` は、使える版のときだけ付けます）。また、これらの版の `exment:update` は、本番のサイト（`APP_ENV=production`）で自動で動かすと、中の `migrate` が断られても成功として終わります。`v1.4.1` は、そのあと `php artisan migrate --force` を実行し、最後に、残っている更新がないかを確かめます。Windows 用は `v1.4.2` 以上です。
 
 - 古いファイルは、止まったあとも最後に `Finish Update!` と出します。そのため、うまくいったように見えます。
 - 自動アップデート（ExmentAutoUpdate.bash など）を使っている場合、次の日になっても直りません。プログラムはもう新しい版なので、「新しい版はない」と判断して、何もしないためです。
@@ -81,10 +81,10 @@ Exment 6.2・7.0・7.1 の `exment:update` には、`--force` がありません
     chmod 775 ExmentUpdateLinux.sh
     ~~~
 
-    Windows 用のファイル（ExmentUpdateWindows.bat、`v1.4.0`）は準備中です。直した版を公開するまで、使わないでください。タスク スケジューラなどで自動で動かしている場合は、自動の実行を止めてください。Windows のサイトは、コマンドで更新してください（[アップデート](/ja/update)の「B. コマンドで行う」）。
+    Windows は、[ExmentUpdateWindows.bat](https://exment.net/downloads/cmd/ExmentUpdateWindows.bat) をダウンロードして、Exment のフォルダーにある古いファイルと入れかえます。
 
     - 古いファイルで `composer_path`（composer の場所）や `home_path`（Xserver のホームフォルダー）を書きかえていた場合は、新しいファイルにも同じように書いてください（上の例では、古いファイルを `ExmentUpdateLinux.sh.old` として残しています）。
-    - 新しいファイルの 2 行目が `v1.4.0` 以上（Exment 6.2・7.0・7.1 のサイトは `v1.4.1` 以上。Windows 用は上を見てください）になっていることを確かめてください。
+    - 新しいファイルの 2 行目が `v1.4.0` 以上（Exment 6.2・7.0・7.1 のサイトは `v1.4.1` 以上。Windows 用は `v1.4.2` 以上）になっていることを確かめてください。
 
 2. **一度だけ、自分で動かす**
 
@@ -93,6 +93,9 @@ Exment 6.2・7.0・7.1 の `exment:update` には、`--force` がありません
     ~~~
     # Linux（さくらインターネットは ExmentUpdateLinuxSakura.sh、Xserver は ExmentUpdateLinuxXserver.sh）
     sh ExmentUpdateLinux.sh
+
+    # Windows（コマンド プロンプトで、Exment のフォルダーに移ってから）
+    ExmentUpdateWindows.bat
     ~~~
 
     ファイルを動かす代わりに、次のコマンドを一度だけ実行してもかまいません（データベースの更新だけを行います）。

@@ -127,11 +127,18 @@ En las versiones hasta 6.2.19, en 7.0 y 7.1, y hasta 7.2.8, con algunas combinac
 - Desde v7.2.9, la copia falla con el motivo y una pista cuando mysqldump falla o escribe un archivo vacío. La restauración comprueba todos los archivos y la conexión antes de cambiar la base de datos y, si una comprobación falla, se detiene con un mensaje que dice que no se restauró nada y que la base de datos no cambió. Una copia automática fallida se registra en el log. Restaurar un zip de copia vacío (0 bytes) se detiene de la misma manera (antes decía que todo era correcto pero no restauraba nada). Sin embargo, un archivo que no tiene 0 bytes pero está cortado no siempre se rechaza, tampoco desde v7.2.9. Compruebe las copias hechas con versiones anteriores como se indica arriba antes de restaurarlas.
 - En las copias automáticas, en las versiones hasta 6.2.19, en 7.0 y 7.1, y hasta 7.2.8, una ejecución fallida también cuenta entre las copias que se conservan. Si fallan varias seguidas, se borran las copias correctas, empezando por las más antiguas. Compruebe de vez en cuando también los zip de las copias automáticas.
 - Compruebe que hay espacio libre donde se guardan las copias y compare el tamaño del zip con el del día anterior. Si de repente es menor, mire su contenido.
+- Desde 6.2.21, 7.2.10 y 7.3.0, las vistas de la base de datos no están en la copia. Las vistas de Exment se crean de nuevo al restaurar. Si ha creado vistas propias, guarde aparte una copia de ellas.
 
 <a id="backup-db-rights"></a>
 
 #### Permisos que necesita el usuario de la base de datos para la copia
 Un usuario creado con `GRANT ALL PRIVILEGES`, como en los pasos de [Servidor](/es/server), tiene suficientes permisos. Si los limita, además de `SELECT` hace falta `LOCK TABLES`; las versiones hasta 6.2.20, 7.0.9, 7.1.6 y 7.2.9 también vuelcan las vistas y necesitan además `SHOW VIEW`. Sin ellos, `mysqldump` falla.
+
+Como administrador de la base de datos, concédalos así. Cambie los nombres de la base de datos, del usuario y del host (después de `@`: `localhost`, `%`, etc.) por los que usa su sitio. `SELECT CURRENT_USER();`, ejecutado con el usuario del sitio, muestra el usuario y el host. `Can't find any matching row in the user table` o `You are not allowed to create a user with GRANT` significa que ese nombre no es correcto.
+
+~~~sql
+GRANT SELECT, LOCK TABLES, SHOW VIEW ON exment_database.* TO 'exment_user'@'localhost';
+~~~
 
 <a id="mysqldump-mysql"></a>
 
@@ -295,6 +302,29 @@ Para más detalles, vea [Limpieza de los datos personalizados](/es/refresh_data)
 ### Si usa SQL Server
 Si usa SQLServer, ahora Exment no admite la copia de seguridad ni la restauración desde la pantalla. Hay que hacer el trabajo a mano.  
 Para más detalles, vea [Copia de seguridad y restauración (SQL Server)](/es/backup_sqlserver).
+
+<a id="restore-emoji-62"></a>
+
+### Antes de restaurar en 6.2 (emojis y caracteres como 𠮷)
+Hasta la 6.2.23, si los datos de las tablas personalizadas tienen emojis o caracteres como 𠮷, la restauración puede no devolverlos bien. En MySQL 8 se detiene con el error 1300 y las tablas personalizadas quedan vacías. En MariaDB estos caracteres pueden convertirse en «????» sin ningún error. Los datos de las tablas personalizadas en la propia copia son correctos. En la 7.0 o posterior no ocurre.
+
+Si restaura en la 6.2.23 o anterior, ejecute una vez esta línea en la carpeta de Exment antes de restaurar.
+
+Linux, Mac
+
+~~~
+sed -i.bak "s/CHARACTER SET 'UTF8'/CHARACTER SET 'utf8mb4'/" vendor/exceedone/exment/src/Database/MySqlConnection.php
+~~~
+
+Windows (en el **Símbolo del sistema**; no funciona en PowerShell)
+
+~~~
+php -r "$f='vendor/exceedone/exment/src/Database/MySqlConnection.php';$q=chr(39);file_put_contents($f,str_replace('CHARACTER SET '.$q.'UTF8'.$q,'CHARACTER SET '.$q.'utf8mb4'.$q,file_get_contents($f)));"
+~~~
+
+- Si la restauración se detuvo con el error 1300 y las tablas personalizadas quedaron vacías, la copia (zip) sigue ahí. Ejecute la línea de arriba y restaure de nuevo el mismo zip: los datos de las tablas personalizadas vuelven (comprobado con la 6.2 en MySQL 8.4).
+- Los datos que ya se convirtieron en «????» no se recuperan. Si conserva el zip de la copia, ejecute la línea de arriba y restáurelo de nuevo. Los datos actuales se sustituyen por los de la copia.
+- En las otras tablas (la configuración, etc.), estos caracteres pueden haberse perdido al crear la copia.
 
 
 

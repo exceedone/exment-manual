@@ -155,11 +155,18 @@ On versions up to 6.2.19, on 7.0 and 7.1, and up to 7.2.8, with some combination
 - From v7.2.9, a backup fails with the reason and a hint when mysqldump fails or writes an empty file. A restore checks every file and the connection before it changes the database, and when a check fails it stops with "Nothing was restored: the database was not changed." A failed scheduled backup is written to the log. Restoring an empty (0-byte) backup zip stops the same way (before, it said success but restored nothing). However, a file that is not 0 bytes but was cut off is not always refused by v7.2.9 or later. Check backups made by older versions as above before you restore them.
 - With automatic backups, a failed run also counts as one of the "Number of preservation generations" on versions up to 6.2.19, on 7.0 and 7.1, and up to 7.2.8. When runs keep failing, the good backups are deleted, the oldest first. Check the zips of the automatic backups the same way from time to time.
 - See that there is free space where the backups are kept, and compare the size of the zip with the one of the day before. If it has suddenly become smaller, look into it.
+- From 6.2.21, 7.2.10 and 7.3.0, the views of the database are not in the backup. Exment's own views are made again at a restore. If you have made views yourself, keep a copy of them separately.
 
 <a id="backup-db-rights"></a>
 
 #### Rights the database user needs for a backup
 A user made with `GRANT ALL PRIVILEGES`, as in the steps of [Server](/server), has enough. If you limit the rights, `LOCK TABLES` is needed besides `SELECT`; versions up to 6.2.20, 7.0.9, 7.1.6 and 7.2.9 also dump the views and need `SHOW VIEW`, too. Without them `mysqldump` fails.
+
+As the administrator of the database, grant them like this. Change the names of the database, the user and the host (after the `@`: `localhost`, `%` and so on) to those your site uses. `SELECT CURRENT_USER();`, run as the user of the site, shows the user and the host. `Can't find any matching row in the user table` or `You are not allowed to create a user with GRANT` means that this name is not right.
+
+~~~sql
+GRANT SELECT, LOCK TABLES, SHOW VIEW ON exment_database.* TO 'exment_user'@'localhost';
+~~~
 
 <a id="mysqldump-mysql"></a>
 
@@ -375,6 +382,29 @@ For details, see [Refreshing custom data](/refresh_data).
 ### When you use SQL Server
 When you use SQL Server, Exment does not currently support backup and restore from the screen. You need to do the work by hand.  
 For details, see [Backup and restore (SQL Server)](/backup_sqlserver).
+
+<a id="restore-emoji-62"></a>
+
+### Before you restore on 6.2 (emoji and characters such as 𠮷)
+Up to 6.2.23, a restore may not bring back the data of the custom tables rightly when it has emoji or characters such as 𠮷. On MySQL 8 the restore stops with the error 1300 and the custom tables are empty. On MariaDB these characters can become "????" without an error. The data of the custom tables in the backup itself is right. It does not happen on 7.0 or later.
+
+When you restore on 6.2.23 or older, run this line once in the folder of Exment before the restore.
+
+Linux, Mac
+
+~~~
+sed -i.bak "s/CHARACTER SET 'UTF8'/CHARACTER SET 'utf8mb4'/" vendor/exceedone/exment/src/Database/MySqlConnection.php
+~~~
+
+Windows (in the **Command Prompt**; it does not work in PowerShell)
+
+~~~
+php -r "$f='vendor/exceedone/exment/src/Database/MySqlConnection.php';$q=chr(39);file_put_contents($f,str_replace('CHARACTER SET '.$q.'UTF8'.$q,'CHARACTER SET '.$q.'utf8mb4'.$q,file_get_contents($f)));"
+~~~
+
+- When a restore stopped with the error 1300 and the custom tables are empty, the backup (zip) is still there. Run the line above, then restore the same zip again: the data of the custom tables comes back (checked with 6.2 on MySQL 8.4).
+- Data that has already become "????" does not come back. If you still have the zip of the backup, run the line above, then restore it again. The data of today is replaced by the data of the backup.
+- In the other tables (the settings and so on) these characters may have been lost when the backup was made.
 
 
 
