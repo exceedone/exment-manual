@@ -18,6 +18,9 @@ Exment의 화면에서 특정 조작(데이터의 저장, 워크플로의 실행
 | notify_executing | 알림 실행 직전 | 알림 실행의 직전에 처리가 시작됩니다. |
 | notify_executed | 알림 실행 후 | 알림 실행 후에 처리가 시작됩니다. |
 
+### 저장을 거절하려면
+저장을 거절하려면 [플러그인(유효성 검사)](/ko/plugin_quickstart_validate)을 쓰십시오. 저장 이벤트(saving·saved) 안에서 예외를 던져 저장을 거절하지 마십시오.
+
 ## 만드는 방법
 
 ### config.json 만들기

@@ -18,6 +18,9 @@ Trang này giải thích cách làm plugin (Sự kiện). Bạn tạo config.jso
 | notify_executing | Trước khi thông báo | Xử lý được khởi động ngay trước khi chạy thông báo. |
 | notify_executed | Sau khi thông báo | Xử lý được khởi động sau khi chạy thông báo. |
 
+### Khi muốn từ chối việc lưu
+Để từ chối việc lưu, hãy dùng [Plugin (validation)](/vi/plugin_quickstart_validate). Đừng từ chối việc lưu bằng cách ném ngoại lệ (exception) trong các sự kiện lưu (saving, saved).
+
 ## Cách tạo
 
 ### Tạo config.json

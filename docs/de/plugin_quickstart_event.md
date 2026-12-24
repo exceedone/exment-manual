@@ -18,6 +18,9 @@ Diese Seite erklärt die Erstellung eines Plugins (Ereignis). Sie erstellen conf
 | notify_executing | Vor der Benachrichtigung | Die Verarbeitung startet unmittelbar vor der Ausführung der Benachrichtigung. |
 | notify_executed | Nach der Benachrichtigung | Die Verarbeitung startet nach der Ausführung der Benachrichtigung. |
 
+### Ein Speichern ablehnen
+Um ein Speichern abzulehnen, verwenden Sie ein [Plugin (Validierung)](/de/plugin_quickstart_validate). Lehnen Sie das Speichern nicht ab, indem Sie in den Ereignissen des Speicherns (saving, saved) eine Ausnahme werfen.
+
 ## Erstellung
 
 ### config.json erstellen

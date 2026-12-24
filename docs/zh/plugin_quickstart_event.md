@@ -18,6 +18,9 @@
 | notify_executing | 通知前 | 在即将执行通知之前启动处理。 |
 | notify_executed | 通知后 | 在执行通知之后启动处理。 |
 
+### 要拒绝保存时
+要拒绝保存时，请使用[插件(验证)](/zh/plugin_quickstart_validate)。请不要在保存的事件（saving、saved）中抛出异常来拒绝保存。
+
 ## 创建方法
 
 ### 创建 config.json
