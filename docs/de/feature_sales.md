@@ -65,6 +65,28 @@ Eine Rollengruppe, die alle Daten der 7 Tabellen oben sehen, anlegen und bearbei
 ## Auf dem Server sperren
 Mit `sales` in `EXMENT_FEATURES_LOCKED` der `.env` des Servers bleibt diese Funktion auf „Nicht verwenden“ und erscheint auch nicht im Bildschirm der Ersteinrichtung. Siehe [In der Einstellung des Servers festlegen](/de/feature?id=In-der-Einstellung-des-Servers-festlegen).
 
+## Rechnungen mit „Brutto“ prüfen
+Seit v7.3.0 wird, wenn „Steuer“ einer Rechnung auf „Brutto“ steht, die Steuer in den Beträgen auf dem gedruckten Dokument und in der E-Mail ein zweites Mal hinzugerechnet (die Summe auf dem Bildschirm stimmt). Wählen Sie für neue Rechnungen „Netto“ und geben Sie die Einzelpreise ohne Steuer ein. Dasselbe gilt für „Rechnungspläne“ (die monatlich Rechnungen anlegen), die auf „Brutto“ stehen: Stellen Sie auch diese auf „Netto“ und Einzelpreise ohne Steuer um.
+
+Beispiele: 11.000 auf dem Bildschirm und 12.100 auf dem Papier (10 %), 10.800 und 11.664 (8 %), 16.000 und 17.100 (Positionen mit 10 % und 0 %).
+
+### Rechnungen mit „Brutto“ finden
+Mit dem „Filter“ der Liste geht das nicht. (Auch der Steuerbetrag heißt „Steuer“. Suchen Sie die Spalte mit den Werten „Brutto“ und „Netto“.)
+
+- **Bei wenigen Rechnungen:** Zeigen Sie die Spalte in einer Ansicht an (Sie brauchen das Recht, Ansichten anzulegen).
+    1. Öffnen Sie in der Liste der Rechnungen oben rechts das Menü der Ansicht → „Einstellungen öffnen“ → „Aktuelle Ansicht duplizieren“.
+    2. Geben Sie bei „Anzeigename der Ansicht“ einen Namen ein. Klicken Sie bei „Anzeigespalten auswählen“ auf „Neu“, wählen Sie „Steuer“ und klicken Sie auf „Speichern“.
+    3. Die Liste zeigt dann bei jeder Rechnung „Brutto“ oder „Netto“.
+- **Bei vielen Rechnungen:** „Import/Export“ → „Export (alle System-/benutzerdefinierten Spalten)“ → „Alle“. Suchen Sie in der Datei in der Spalte `value.price_mode` (in der zweiten Zeile „Steuer“) den Wert `inclusive`. Bei CSV öffnen Sie die Datei `sales_invoice.csv` in der Zip-Datei.
+
+### Prüfen, ob der Betrag falsch war
+- Öffnen Sie eine Rechnung mit „Brutto“ und vergleichen Sie „Summe (inkl. Steuer)“ auf dem Bildschirm mit der Summe im versandten PDF (bei den Anhängen der Rechnung). Weichen sie voneinander ab, war der versandte Betrag falsch.
+- Vergleichen Sie nicht mit einer neuen Vorschau oder einem neuen Ausdruck, sondern mit dem versandten PDF.
+- Auch bei einer Rechnung, die nach der Ausstellung geändert wurde, weichen die Beträge ab. Sehen Sie im „Änderungsverlauf“ die Summe bei der Ausstellung nach.
+- Sind die Beträge gleich, ist alles in Ordnung (zum Beispiel, wenn alle Positionen 0 % haben).
+
+War der versandte Betrag falsch, teilen Sie dem Empfänger bitte den richtigen Betrag mit.
+
 ## Verwandte Themen
 - [Funktionsverwaltung](/de/feature)
 - [Rollengruppen und Berechtigungen](/de/role_group)

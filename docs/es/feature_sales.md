@@ -65,6 +65,28 @@ Un grupo de roles que puede ver, crear y editar todos los datos de las 7 tablas 
 ## Bloquearla en el servidor
 Con `sales` en `EXMENT_FEATURES_LOCKED` del `.env` del servidor, esta función queda en «no usar» y tampoco aparece en la pantalla de configuración inicial. Vea [Fijar con la configuración del servidor](/es/feature?id=Fijar-con-la-configuración-del-servidor).
 
+## Comprobar las facturas «Con impuestos»
+Desde la v7.3.0, cuando «Impuestos» de una factura está en «Con impuestos», el impuesto se suma otra vez en los importes del documento impreso y del correo (el total de la pantalla es correcto). En las facturas nuevas, elija «Sin impuestos» y escriba los precios unitarios sin impuestos. Lo mismo ocurre con los «Programas de facturas» (crean facturas cada mes) que están en «Con impuestos»: cámbielos también a «Sin impuestos» y a precios unitarios sin impuestos.
+
+Ejemplos: 11 000 en la pantalla y 12 100 en el papel (10 %), 10 800 y 11 664 (8 %), 16 000 y 17 100 (líneas con 10 % y 0 %).
+
+### Buscar las facturas «Con impuestos»
+No se pueden buscar con «Filtrar» de la lista. (La cuota del impuesto se llama «Impuesto». Busque la columna cuyos valores son «Con impuestos» y «Sin impuestos».)
+
+- **Si son pocas:** muestre la columna en una vista (hace falta el permiso para crear vistas).
+    1. En la lista de facturas, abra el menú de la vista, arriba a la derecha → «Abrir configuración» → «Duplicar la vista actual».
+    2. Escriba un nombre en «Nombre visible de la vista». En «Seleccionar columnas de la vista», pulse «Nuevo», elija «Impuestos» y pulse «Guardar».
+    3. La lista muestra entonces «Con impuestos» o «Sin impuestos» en cada factura.
+- **Si son muchas:** «Importar/Exportar» → «Exportar (todas las columnas del sistema y personalizadas)» → «Todas». En el archivo, busque el valor `inclusive` en la columna `value.price_mode` («Impuestos» en la segunda línea). Con CSV, abra el archivo `sales_invoice.csv` del zip.
+
+### Ver si el importe era incorrecto
+- Abra una factura «Con impuestos» y compare «Total (imp. incl.)» de la pantalla con el total del PDF que envió (está entre los archivos adjuntos de la factura). Si son distintos, el importe enviado era incorrecto.
+- No compare con una vista previa o impresión nueva, sino con el PDF que envió.
+- Una factura modificada después de emitirla también tiene otro importe. Consulte en «Historial de actualizaciones» el total que tenía al emitirla.
+- Si los importes son iguales, no hay ningún problema (por ejemplo, si todas las líneas son del 0 %).
+
+Si el importe enviado era incorrecto, comunique al destinatario el importe correcto.
+
 ## Temas relacionados
 - [Gestión de funciones](/es/feature)
 - [Grupos de roles y configuración de permisos](/es/role_group)
