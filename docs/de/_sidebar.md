@@ -37,6 +37,7 @@
   * [Relationseinstellungen](/de/relation)
   * [Benutzerdefiniertes Formular](/de/form)
   * [Benutzerdefinierte Ansichten](/de/view)
+  * [Verknüpfte Ansichten](/de/view_relational)
   * [Kanban-Ansicht](/de/view_kanban)
   * [Gantt-Diagramm-Ansicht](/de/view_gantt)
   * [Darstellungsvorlagen](/de/cell_style_preset)

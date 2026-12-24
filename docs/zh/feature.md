@@ -126,6 +126,7 @@ EXMENT_FEATURES_LOCKED=file_server,studio
 | --- | --- |
 | `file_server` | 文件共享 |
 | `studio` | Studio（包含手机应用） |
+| `relational_views` | [关联视图](/zh/view_relational) |
 | `sales` | 销售（CRM・SFA） |
 
 固定的功能在这个页面显示为“此环境中不可用”。
