@@ -54,11 +54,13 @@ Colóquelo en la carpeta donde instaló Exment (el directorio raíz del proyecto
 
 | Servidor | Qué hacer |
 |---|---|
-| Windows | Descargue [ExmentUpdateWindows.bat](https://exment.net/downloads/cmd/ExmentUpdateWindows.bat) y colóquelo en la carpeta |
+| Windows | ExmentUpdateWindows.bat (en preparación) |
 | Linux | Los comandos de abajo (`ExmentUpdateLinux.sh`) |
 | Xserver | Los comandos de abajo (`ExmentUpdateLinuxXserver.sh`) |
 | Sakura Internet | Los comandos de abajo (`ExmentUpdateLinuxSakura.sh`) |
 | Mac | Descargue [ExmentUpdateLinux.sh](https://exment.net/downloads/cmd/ExmentUpdateLinux.sh), colóquelo en la carpeta y ejecute `chmod 775 ExmentUpdateLinux.sh` |
+
+El archivo para Windows (ExmentUpdateWindows.bat, `v1.4.0`) está en preparación: se publicará una versión corregida. No lo utilice hasta entonces y detenga las ejecuciones automáticas (Programador de tareas, etc.). En Windows, actualice con los comandos ([Actualización](/es/update), «B. Hacerlo con comandos»).
 
 En Linux, Xserver y Sakura Internet, ejecute los siguientes comandos dentro de la carpeta (solo las 2 líneas de su servidor).
 
@@ -91,9 +93,6 @@ sh ExmentUpdateLinuxXserver.sh
 
 # Sakura Internet
 sh ExmentUpdateLinuxSakura.sh
-
-# Windows
-ExmentUpdateWindows.bat
 ~~~
 
 El script hace lo siguiente, en orden.
@@ -102,16 +101,15 @@ El script hace lo siguiente, en orden.
 - Obtiene el programa nuevo y lo sustituye
 - Actualiza la base de datos
 
-**Comprobación de la copia de seguridad (scripts cuya línea 2 indica `v1.4.2` o superior):** antes de actualizar, el script mira dentro de la copia que acaba de hacer. Si los archivos de la base de datos están vacíos o cortados, o faltan tablas necesarias, se detiene antes de cambiar nada. El sitio sigue como estaba. No lee todos los archivos hasta el final, por lo que puede no notar que está cortado un archivo `.sql` distinto de los de las cinco tablas principales.
+**Comprobación de la copia de seguridad (scripts cuya línea 2 indica `v1.4.2` o superior):** antes de actualizar, el script mira dentro de la copia que acaba de hacer. Si los archivos de la base de datos están vacíos o cortados, o faltan tablas necesarias, se detiene antes de cambiar nada. El sitio sigue como estaba. No lee todos los archivos hasta el final, por lo que puede no notar que está cortado un archivo `.sql` distinto de los de las cinco tablas principales. Los puntos siguientes también se refieren a los scripts `v1.4.2` o superiores.
 
-- En Windows, use solo un archivo cuya línea 2 indique `v1.4.2` o superior. Si todavía tiene el archivo `v1.4.0`, sustitúyalo por el nuevo.
 - Si se ha detenido, no restaure esa copia. Corrija el motivo que se muestra (en el log, cuando se ejecuta automáticamente) y ejecute el script otra vez.
 - A menudo al usuario de la base de datos le falta un permiso: consulte [los permisos necesarios y el comando que los concede](/es/backup?id=backup-db-rights).
 - Si no puede conceder permisos (por ejemplo, en un alojamiento compartido), haga la copia de la base de datos de otra forma, como phpMyAdmin, y actualice con «B. Hacerlo con comandos», más abajo.
 - Si las copias se guardan en S3, FTP o SFTP, el script no puede mirar dentro: muestra una línea sobre ello y sigue actualizando. Compruebe la copia usted mismo como se explica en [Comprobar que una copia tiene la base de datos](/es/backup?id=check_backup_db).
 - Actualiza Exment 6.2, 7.0, 7.1, 7.2 y 7.3, cada uno dentro de su línea. Con otra versión (8.0, una versión de desarrollo, etc.), o si no se conoce la versión, se detiene antes de actualizar.
-- No se pueden hacer dos ejecuciones a la vez en la misma carpeta (scripts para Linux, Mac, Xserver y Sakura). Durante la ejecución hay una carpeta `exment-update.lock` en la carpeta de Exment, que se elimina al final. Si la ejecución terminó a la fuerza (por ejemplo, porque se detuvo el servidor), la carpeta se queda. Si tiene más de 12 horas, la siguiente ejecución lo indica en una línea y sigue con la actualización. Hasta entonces, el script solo muestra «Another run of this script is going on …». Para ejecutarlo enseguida, asegúrese de que no haya otra en marcha, ejecute `rm -r exment-update.lock` en la carpeta de Exment y vuelva a ejecutar el script. El script para Windows tampoco se ejecuta dos veces a la vez; tras un final forzado no queda nada que borrar.
-- Si una actualización se cortó y Exment ya no arranca, ejecute el script otra vez: muestra lo que hay que hacer (los scripts para Linux, Xserver y Sakura vuelven a los paquetes anteriores; el de Windows instala de nuevo los paquetes nuevos). Hágalo y después ejecute el script una vez más. Un sitio que no tenía `composer.lock` no vuelve a la versión anterior; la siguiente ejecución termina la actualización.
+- No se pueden hacer dos ejecuciones a la vez en la misma carpeta (scripts para Linux, Mac, Xserver y Sakura). Durante la ejecución hay una carpeta `exment-update.lock` en la carpeta de Exment, que se elimina al final. Si la ejecución terminó a la fuerza (por ejemplo, porque se detuvo el servidor), la carpeta se queda. Si tiene más de 12 horas, la siguiente ejecución lo indica en una línea y sigue con la actualización. Hasta entonces, el script solo muestra «Another run of this script is going on …». Para ejecutarlo enseguida, asegúrese de que no haya otra en marcha, ejecute `rm -r exment-update.lock` en la carpeta de Exment y vuelva a ejecutar el script.
+- Si una actualización se cortó y Exment ya no arranca, ejecute el script otra vez: muestra lo que hay que hacer. Hágalo y después ejecute el script una vez más. Un sitio que no tenía `composer.lock` no vuelve a la versión anterior; la siguiente ejecución termina la actualización.
 - Si un `composer update` anterior se cortó y la versión de `composer.lock` es de otra línea que el Exment instalado, el script se detiene antes de actualizar y muestra cómo seguir. Hágalo y vuelva a ejecutar el script.
 - No se puede usar en un sitio con SQL Server: la copia de seguridad de Exment no funciona allí, así que el script siempre se detiene antes de actualizar. Haga la [copia de seguridad de SQL Server](/es/backup_sqlserver) y actualice con «B. Hacerlo con comandos», más abajo.
 - v1.4.2 aún no se ha probado en servidores reales de Xserver y Sakura Internet.
@@ -220,7 +218,7 @@ Primero corrija el motivo que aparece en la pantalla o en el log y actualice otr
 
 <span class="red bold">Los datos introducidos o cambiados después de la copia se pierden.</span> Exporte antes lo que necesite.
 
-Necesita `composer.json` y `composer.lock` de antes de la actualización y el zip de la copia de antes de la actualización (en `storage/app/backup/list`). [Mire antes dentro del zip](/es/backup?id=check_backup_db). En un sitio donde el script se detuvo al actualizar la base de datos, los dos archivos de antes están en la carpeta de Exment con los nombres `composer.json.before-update` y `composer.lock.before-update`.
+Necesita `composer.json` y `composer.lock` de antes de la actualización y el zip de la copia de antes de la actualización (en `storage/app/backup/list`). [Mire antes dentro del zip](/es/backup?id=check_backup_db). En un sitio donde un script `v1.4.2` o superior se detuvo al actualizar la base de datos, los dos archivos de antes están en la carpeta de Exment con los nombres `composer.json.before-update` y `composer.lock.before-update`.
 
 1. Detenga cron, los workers de la cola y la actualización automática.
 2. Ejecute estos comandos en la carpeta de Exment. **Primero vuelven los programas y después la base de datos** (al revés, la base de datos pasa otra vez a la forma nueva). Escriba el nombre del archivo zip sin `.zip`.

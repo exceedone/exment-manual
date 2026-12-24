@@ -54,11 +54,13 @@ Exment를 설치한 폴더(프로젝트의 루트 디렉터리)에 둡니다.
 
 | 서버 | 할 일 |
 |---|---|
-| Windows | [ExmentUpdateWindows.bat](https://exment.net/downloads/cmd/ExmentUpdateWindows.bat)을 다운로드하여 폴더에 둔다 |
+| Windows | ExmentUpdateWindows.bat (준비 중) |
 | Linux | 아래의 명령(`ExmentUpdateLinux.sh`) |
 | Xserver | 아래의 명령(`ExmentUpdateLinuxXserver.sh`) |
 | 사쿠라 인터넷 | 아래의 명령(`ExmentUpdateLinuxSakura.sh`) |
 | Mac | [ExmentUpdateLinux.sh](https://exment.net/downloads/cmd/ExmentUpdateLinux.sh)를 다운로드하여 폴더에 두고 `chmod 775 ExmentUpdateLinux.sh`를 실행한다 |
+
+Windows용 파일(ExmentUpdateWindows.bat, `v1.4.0`)은 준비 중입니다. 수정한 버전을 공개할 때까지 사용하지 마십시오. 작업 스케줄러 등으로 자동 실행하고 있는 경우에는 자동 실행을 중지해 주십시오. Windows 사이트는 명령으로 업데이트하십시오([업데이트](/ko/update)의 "B. 명령으로 한다").
 
 Linux·Xserver·사쿠라 인터넷은 폴더 안에서 다음 명령을 실행합니다(쓰시는 서버의 2행만).
 
@@ -91,9 +93,6 @@ sh ExmentUpdateLinuxXserver.sh
 
 # 사쿠라 인터넷
 sh ExmentUpdateLinuxSakura.sh
-
-# Windows
-ExmentUpdateWindows.bat
 ~~~
 
 배치는 다음 일을 차례로 합니다.
@@ -102,16 +101,15 @@ ExmentUpdateWindows.bat
 - 새 프로그램을 받아서 바꿔 넣는다
 - 데이터베이스를 새롭게 한다
 
-**백업 확인(2번째 줄이 `v1.4.2` 이상인 배치):** 업데이트 전에 방금 만든 백업의 내용을 확인합니다. 데이터베이스 파일이 비어 있거나 도중에 잘려 있거나 필요한 테이블이 없으면, 아무것도 바꾸지 않고 멈춥니다. 사이트는 이전 그대로입니다. 모든 파일을 끝까지 보는 것은 아니므로, 주요 테이블 5개 이외의 `.sql`이 도중에 잘린 것은 알아차리지 못할 수 있습니다.
+**백업 확인(2번째 줄이 `v1.4.2` 이상인 배치):** 업데이트 전에 방금 만든 백업의 내용을 확인합니다. 데이터베이스 파일이 비어 있거나 도중에 잘려 있거나 필요한 테이블이 없으면, 아무것도 바꾸지 않고 멈춥니다. 사이트는 이전 그대로입니다. 모든 파일을 끝까지 보는 것은 아니므로, 주요 테이블 5개 이외의 `.sql`이 도중에 잘린 것은 알아차리지 못할 수 있습니다. 아래 항목도 `v1.4.2` 이상인 배치의 동작입니다.
 
-- Windows용은 2번째 줄이 `v1.4.2` 이상인 파일만 사용하십시오. `v1.4.0` 파일이 남아 있으면 새 파일로 바꾸십시오.
 - 멈췄을 때는 그 백업으로 복원하지 마십시오. 화면(자동 실행일 때는 로그)에 나오는 이유를 해결하고 다시 실행합니다.
 - 데이터베이스 사용자의 권한이 부족한 경우가 많습니다. [필요한 권한과 부여하는 명령](/ko/backup?id=backup-db-rights)을 보십시오.
 - 권한을 부여할 수 없을 때(호스팅 서버 등)는 phpMyAdmin 등 다른 방법으로 데이터베이스를 백업하고, 아래의 "B. 명령으로 한다"로 업데이트하십시오.
 - 백업을 S3·FTP·SFTP 등에 두는 사이트에서는 배치가 안을 볼 수 없습니다. 이에 대한 안내를 한 줄 표시하고 그대로 업데이트합니다. [백업 확인 방법](/ko/backup?id=check_backup_db)대로 직접 확인하십시오.
 - 업데이트할 수 있는 버전은 Exment 6.2·7.0·7.1·7.2·7.3이며, 각 계열 안에서 업데이트합니다. 다른 버전(8.0, 개발 버전 등)이거나 버전을 알 수 없을 때는 업데이트 전에 멈춥니다.
-- 같은 폴더에서 두 개를 동시에 실행할 수 없습니다(Linux·Mac·Xserver·Sakura용). 실행 중에는 Exment 폴더에 `exment-update.lock` 폴더가 생기고, 끝나면 없어집니다. 강제로 끝났을 때(서버가 멈췄을 때 등)는 남습니다. 12시간보다 오래된 것은 한 줄 안내를 표시하고 그대로 업데이트를 계속합니다. 그 전에는 "Another run of this script is going on …"이라고만 나오고 아무것도 하지 않습니다. 바로 실행하려면, 다른 실행이 없는지 확인한 뒤 Exment 폴더에서 `rm -r exment-update.lock`을 실행하고 다시 실행하십시오. Windows용도 동시에 두 개를 실행할 수 없습니다. 강제로 끝나도 지워야 할 것은 남지 않습니다.
-- 업데이트가 도중에 끊겨 Exment가 시작되지 않을 때는, 다시 실행하면 해야 할 일이 표시됩니다(Linux·Xserver·Sakura용은 이전 패키지로 되돌리고, Windows용은 새 패키지를 다시 설치합니다). 그대로 실행한 뒤 한 번 더 실행하십시오. `composer.lock`이 없던 사이트는 이전 버전으로 돌아가지 않고, 다음 실행에서 업데이트가 끝납니다.
+- 같은 폴더에서 두 개를 동시에 실행할 수 없습니다(Linux·Mac·Xserver·Sakura용). 실행 중에는 Exment 폴더에 `exment-update.lock` 폴더가 생기고, 끝나면 없어집니다. 강제로 끝났을 때(서버가 멈췄을 때 등)는 남습니다. 12시간보다 오래된 것은 한 줄 안내를 표시하고 그대로 업데이트를 계속합니다. 그 전에는 "Another run of this script is going on …"이라고만 나오고 아무것도 하지 않습니다. 바로 실행하려면, 다른 실행이 없는지 확인한 뒤 Exment 폴더에서 `rm -r exment-update.lock`을 실행하고 다시 실행하십시오.
+- 업데이트가 도중에 끊겨 Exment가 시작되지 않을 때는, 다시 실행하면 해야 할 일이 표시됩니다. 그대로 실행한 뒤 한 번 더 실행하십시오. `composer.lock`이 없던 사이트는 이전 버전으로 돌아가지 않고, 다음 실행에서 업데이트가 끝납니다.
 - 이전의 `composer update`가 도중에 끊겨 `composer.lock`의 버전과 설치된 Exment의 계열이 다를 때는, 업데이트 전에 멈추고 계속하는 방법을 표시합니다. 그대로 실행한 뒤 다시 실행하십시오.
 - SQL Server 사이트에서는 쓸 수 없습니다. Exment의 백업이 동작하지 않아 항상 업데이트 전에 멈춥니다. [SQL Server 백업](/ko/backup_sqlserver)을 받고, 아래의 "B. 명령으로 한다"로 업데이트하십시오.
 - v1.4.2는 Xserver와 Sakura Internet의 실제 서버에서는 아직 확인하지 않았습니다.
@@ -220,7 +218,7 @@ zip으로 설치한 사이트는 먼저 백업한 뒤 다음과 같이 합니다
 
 <span class="red bold">백업 후에 입력하거나 수정한 데이터는 없어집니다.</span> 필요한 것은 먼저 내보내십시오.
 
-필요한 것: 업데이트 전의 `composer.json`과 `composer.lock`, 업데이트 전의 백업 zip(`storage/app/backup/list`에 있습니다). 먼저 [zip의 내용을 확인](/ko/backup?id=check_backup_db)하십시오. 업데이트 배치가 데이터베이스 업데이트에서 멈춘 사이트에서는, 업데이트 전의 두 파일이 Exment 폴더에 `composer.json.before-update`, `composer.lock.before-update`라는 이름으로 남아 있습니다.
+필요한 것: 업데이트 전의 `composer.json`과 `composer.lock`, 업데이트 전의 백업 zip(`storage/app/backup/list`에 있습니다). 먼저 [zip의 내용을 확인](/ko/backup?id=check_backup_db)하십시오. `v1.4.2` 이상의 업데이트 배치가 데이터베이스 업데이트에서 멈춘 사이트에서는, 업데이트 전의 두 파일이 Exment 폴더에 `composer.json.before-update`, `composer.lock.before-update`라는 이름으로 남아 있습니다.
 
 1. cron, 큐 워커, 자동 업데이트를 멈춥니다.
 2. Exment 폴더에서 다음 명령을 실행합니다. **프로그램을 먼저, 데이터베이스를 나중에 되돌립니다**(반대로 하면 데이터베이스가 다시 새 형태가 됩니다). zip 파일명은 `.zip`을 빼고 씁니다.

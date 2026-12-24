@@ -4,9 +4,9 @@ Exment の新しいバージョンがリリースされたときに、自動で�
 
 - 通常のアップデート手順や、アップデートされるバージョンの範囲については、[アップデート](/ja/update)をご覧ください。
 
-> <span class="red bold">2026 年 12 月 14 日より前にダウンロードしたアップデートバッチで自動アップデートしている方へ</span>：最後のデータベースの更新の手前で止まっていることがあります。アップデートバッチを新しいもの（2 行目が `v1.4.0` 以上。Exment 6.2・7.0・7.1 のサイトは `v1.4.1` 以上）に上書きして、一度だけ自分で実行してください。詳しくは[自動で更新している方へ](/ja/update_auto_force)をご覧ください。Windows 用は `v1.4.2` 以上です。
+> <span class="red bold">2026 年 12 月 14 日より前にダウンロードしたアップデートバッチで自動アップデートしている方へ</span>：最後のデータベースの更新の手前で止まっていることがあります。アップデートバッチを新しいもの（2 行目が `v1.4.0` 以上。Exment 6.2・7.0・7.1 のサイトは `v1.4.1` 以上）に上書きして、一度だけ自分で実行してください。詳しくは[自動で更新している方へ](/ja/update_auto_force)をご覧ください。
 
-> <span class="red bold">Exment 6.2・7.0・7.1 のサイトへ</span>：自動アップデートには、2 行目が `v1.4.1` 以上のアップデートバッチをお使いください。それより前のバッチで更新したサイトは、`php artisan exment:update` をもう 1 回実行し（確認の質問が出たら yes）、`php artisan migrate:status` に Pending が残っていないことを確かめてください。Windows 用は `v1.4.2` 以上です。
+> <span class="red bold">Exment 6.2・7.0・7.1 のサイトへ</span>：自動アップデートには、2 行目が `v1.4.1` 以上のアップデートバッチをお使いください（Linux・Xserver・さくら）。Windows 用（ExmentUpdateWindows.bat）は、まだ `v1.4.0` です。Windows 用は確かめ中です。6.2・7.0・7.1 のサイトは、コマンドで更新してください。それより前のバッチで更新したサイトは、`php artisan exment:update` をもう 1 回実行し（確認の質問が出たら yes）、`php artisan migrate:status` に Pending が残っていないことを確かめてください。
 
 ## 自動アップデート仕様
 登録した処理は、実行のたびに次のことを行います。
@@ -35,7 +35,7 @@ Linux と Windows で手順が異なります。
 - それ以外の場合 : ExmentUpdateLinux.sh
 
 > アップデートを行うシェルが更新されましたので、[アップデート](/ja/update)をご確認いただき、差し替えをお願いします。  
-シェルファイルの2行目に「v1.4.0」以上のバージョンが記載されていることをご確認ください（v1.4.0 から、本番のサイトでも止まらずにデータベースを更新します。[自動で更新している方へ](/ja/update_auto_force)）。Exment 6.2・7.0・7.1 のサイトは「v1.4.1」以上をお使いください（v1.4.1 から、これらの版でもデータベースを更新します。6.2 で新しい Composer（2.9 以上）が `composer update` を止めたときは、Exment だけを更新します）。Windows 用は `v1.4.2` 以上です。
+シェルファイルの2行目に「v1.4.0」以上のバージョンが記載されていることをご確認ください（v1.4.0 から、本番のサイトでも止まらずにデータベースを更新します。[自動で更新している方へ](/ja/update_auto_force)）。Exment 6.2・7.0・7.1 のサイトは「v1.4.1」以上をお使いください（v1.4.1 から、これらの版でもデータベースを更新します。6.2 で新しい Composer（2.9 以上）が `composer update` を止めたときは、Exment だけを更新します）。Windows 用（ExmentUpdateWindows.bat）は、まだ `v1.4.0` です。Windows 用は確かめ中です。6.2・7.0・7.1 のサイトは、コマンドで更新してください。
 
 **(2) 更新チェック用のバッチをダウンロードする**
 
@@ -123,72 +123,4 @@ home_path='/home/xxx'
 
 
 ### 設定手順(Windows)
-**(1) アップデートバッチと、自動アップデートのプログラムを配置する**
-
-1. [アップデートバッチ ExmentUpdateWindows.bat](https://exment.net/downloads/cmd/ExmentUpdateWindows.bat)をダウンロードし、Exment のプロジェクトフォルダーに配置します。
-
-2. [こちら](https://exment.net/downloads/cmd/ExmentAutoUpdateWindows.zip)から、自動アップデートプログラムの zip ファイルをダウンロードします。
-
-3. ダウンロードした zip ファイルを解凍し、"ExmentAutoUpdateWindows"フォルダーごと、Exment のプロジェクトフォルダーに配置します。
-
-```
-# フォルダ階層(一部)
-- app
-- bootstrap
-- config
-- ExmentUpdateWindows.bat
-- ExmentAutoUpdateWindows
-    - ExmentAutoUpdate.exe
-    - ExmentAutoUpdate.exe.config
-    - Newtonsoft.Json.dll
-```
-
-> ExmentAutoUpdate.exe は、新しい版を見つけられないことがあります（版を調べる先が古いため）。タスク スケジューラで ExmentUpdateWindows.bat を直接動かすか、手で更新してください。
-
-**(2) タスクスケジューラに登録する**
-
-1. Windows のメニューで「task」と入力し、タスクスケジューラを起動します。  
-![Windowsタスクスケジューラ設定](img/quickstart/task_windows2.png)
-
-2. タスクスケジューラで、「タスクの作成」をクリックします。  
-![Windowsタスクスケジューラ設定](img/quickstart/task_windows6.png)
-
-3. 「全般」タブで、次のように設定します。（「名前」は任意です）  
-![Windowsタスクスケジューラ設定](img/quickstart/task_windows1.png)
-
-4. 「トリガー」タブをクリックし、トリガーを作成します。  
-    (1)「新規」ボタンをクリックします。  
-    次に、以下のように入力します。  
-    - タスクの開始：スケジュールに従う
-    - 開始：開始する日付と実行時刻
-    - 間隔：1日
-    - 「有効」にチェック  
-    入力が終わったら「OK」をクリックします。  
-![Windowsタスクスケジューラ設定](img/quickstart/task_update_windows1.png)
-
-5. 「操作」タブで、「新規」ボタンをクリックします。  
-次に、以下のように入力します。
-    - 操作：プログラムの開始
-    - プログラム/スクリプト：配置した「ExmentAutoUpdate.exe」のパス
-
-    ![Windowsタスクスケジューラ設定](img/quickstart/task_update_windows2.png)
-
-6. ノート PC の場合は、「条件」タブで「コンピューターをAC電源で使用している場合のみタスクを開始する」のチェックを外します。  
-![Windowsタスクスケジューラ設定](img/quickstart/task_windows9.png)
-
-7. ここまで設定したら、「OK」をクリックします。  
-ユーザーの資格情報を入力する画面が表示されるので、パスワードを入力してください。  
-![Windowsタスクスケジューラ設定](img/quickstart/task_windows7.png)
-
-8. 設定が終わったら、「タスク スケジューラ ライブラリ」で作成したタスクを選択し、「実行」をクリックしてください。  
-![Windowsタスクスケジューラ設定](img/quickstart/task_windows8.png)
-
-以上で設定は完了です。
-
-
-
-
-
-#### 設定完了
-- 以上で、毎日決まった時刻に ExmentAutoUpdate.exe が実行されます。最新バージョンがあれば、自動でアップデートされます。
-
+> <span class="red bold">Windows の自動アップデートは準備中です。いまは設定しないでください。</span>Windows 用のファイル（ExmentUpdateWindows.bat、`v1.4.0`）は準備中です。直した版を公開するまで、使わないでください。タスク スケジューラなどで自動で動かしている場合は、自動の実行を止めてください。Windows のサイトは、コマンドで更新してください（[アップデート](/ja/update)の「B. コマンドで行う」）。

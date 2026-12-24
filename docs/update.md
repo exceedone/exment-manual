@@ -52,7 +52,7 @@ There are four ways. All of them do the same things (backup → get the new prog
 **Sites on 7.3.10 / 7.2.14 or earlier** may need a separate step once, the first time (with the usual steps the site may stay on the previous version without any error, or `composer update` may stop on Composer 2.9 or later). See the quick answer in [Updating Exment](/update_vs_upgrade).
 
 #### A. The update batch (recommended)
-> <span class="red bold">Sites on Exment 6.2, 7.0 and 7.1</span>: use an update batch whose line 2 says `v1.4.1` or later. If you have already updated with an older batch, run `php artisan exment:update` once more (answer yes if it asks for a confirmation), and check that `php artisan migrate:status` shows no Pending.
+> <span class="red bold">Sites on Exment 6.2, 7.0 and 7.1</span>: use an update batch whose line 2 says `v1.4.1` or later (Linux, Xserver, Sakura). The file for Windows (ExmentUpdateWindows.bat) is still `v1.4.0`: it is being checked. On Windows, update sites on 6.2, 7.0 and 7.1 by the commands. If you have already updated with an older batch, run `php artisan exment:update` once more (answer yes if it asks for a confirmation), and check that `php artisan migrate:status` shows no Pending.
 
 **(1) Download the batch (the first time only)**
 
@@ -60,11 +60,13 @@ Put it in the folder where Exment is installed (the root directory of the projec
 
 | Server | What to do |
 |---|---|
-| Windows | Download [ExmentUpdateWindows.bat](https://exment.net/downloads/cmd/ExmentUpdateWindows.bat) and put it in the folder |
+| Windows | ExmentUpdateWindows.bat (in preparation) |
 | Linux | The commands below (`ExmentUpdateLinux.sh`) |
 | Xserver | The commands below (`ExmentUpdateLinuxXserver.sh`) |
 | Sakura Internet | The commands below (`ExmentUpdateLinuxSakura.sh`) |
 | Mac | Download [ExmentUpdateLinux.sh](https://exment.net/downloads/cmd/ExmentUpdateLinux.sh), put it in the folder and run `chmod 775 ExmentUpdateLinux.sh` |
+
+The file for Windows (ExmentUpdateWindows.bat, `v1.4.0`) is in preparation: a corrected version will be published. Please do not use it until then, and stop it if it runs automatically (Task Scheduler and so on). On Windows, update by the commands ("B. By commands" below).
 
 On Linux, Xserver and Sakura Internet, run these commands in the folder (only the two lines of your server).
 
@@ -98,9 +100,6 @@ sh ExmentUpdateLinuxXserver.sh
 
 # Sakura Internet
 sh ExmentUpdateLinuxSakura.sh
-
-# Windows
-ExmentUpdateWindows.bat
 ~~~
 
 The batch does these in order.
@@ -109,22 +108,21 @@ The batch does these in order.
 - Gets the new program and puts it in place
 - Updates the database
 
-**The check of the backup (batches whose line 2 says `v1.4.2` or later):** before the update, the batch looks into the backup it has just made. When the files of the database are empty or cut off, or tables that are needed are missing, it stops before anything is changed. The site stays as it was. It does not read every file to the end, so it may not notice that a `.sql` file other than those of the five main tables is cut off.
+**The check of the backup (batches whose line 2 says `v1.4.2` or later):** before the update, the batch looks into the backup it has just made. When the files of the database are empty or cut off, or tables that are needed are missing, it stops before anything is changed. The site stays as it was. It does not read every file to the end, so it may not notice that a `.sql` file other than those of the five main tables is cut off. The points below are about these batches, too.
 
-- On Windows, use only a file whose line 2 says `v1.4.2` or later. If you still have the file `v1.4.0`, replace it with the new one.
 - When it has stopped, do not restore from that backup. Correct the reason shown on the screen (in the log, when it runs automatically), and run the batch again.
 - Often the database user lacks a right: see [the rights needed and the command that grants them](/backup?id=backup-db-rights).
 - If you cannot grant rights (on a hosted server, for example), back up the database in another way, such as phpMyAdmin, and update with "B. By commands" below.
 - On a site that keeps its backups on S3, FTP or SFTP, the batch cannot look inside: it shows one line about this and goes on with the update. Check the backup yourself as described in [Check that a backup has the database](/backup?id=check_backup_db).
 - It updates Exment 6.2, 7.0, 7.1, 7.2 and 7.3, each within its line. With another version (8.0, a development version and so on), or when the version is not known, it stops before the update.
-- Two runs in the same folder at the same time are not possible (the batches for Linux, Mac, Xserver and Sakura). During a run there is a folder `exment-update.lock` in the folder of Exment; it is removed at the end. After a run that was ended by force (the server went down, for example) it stays. When it is older than 12 hours, the next run says so in one line and goes on with the update. Until then a run only says "Another run of this script is going on …". To run it at once, make sure that no run is going on, run `rm -r exment-update.lock` in the folder of Exment, and start the batch again. The batch for Windows does not run twice at the same time either; after an end by force nothing stays that you have to remove.
-- When an update was cut off and Exment does not start any more, run the batch again: it shows what to do (the batches for Linux, Xserver and Sakura go back to the earlier packages, the one for Windows installs the new packages again). Do that, then run the batch once more. A site that had no `composer.lock` does not go back to the earlier version; the next run finishes the update.
+- Two runs in the same folder at the same time are not possible (the batches for Linux, Mac, Xserver and Sakura). During a run there is a folder `exment-update.lock` in the folder of Exment; it is removed at the end. After a run that was ended by force (the server went down, for example) it stays. When it is older than 12 hours, the next run says so in one line and goes on with the update. Until then a run only says "Another run of this script is going on …". To run it at once, make sure that no run is going on, run `rm -r exment-update.lock` in the folder of Exment, and start the batch again.
+- When an update was cut off and Exment does not start any more, run the batch again: it shows what to do. Do that, then run the batch once more. A site that had no `composer.lock` does not go back to the earlier version; the next run finishes the update.
 - When an earlier `composer update` was cut off and the version in `composer.lock` is of another line than the Exment that is installed, the batch stops before the update and shows how to go on. Do that, then run the batch again.
 - It cannot be used on a site with SQL Server: the backup of Exment does not work there, so the batch always stops before the update. Make a [backup for SQL Server](/backup_sqlserver) and update with "B. By commands" below.
 - v1.4.2 has not been tried on real servers of Xserver and Sakura yet.
 - When the update of the database stopped and you cannot correct the cause, see [Go back to the version before the update](/update?id=go-back).
 
-On sites with Exment 6.2, 7.0 or 7.1, use a batch whose line 2 says `v1.4.1` or later (other versions: `v1.4.0` or later). v1.4.1 updates the database on these versions too. On 6.2, when a newer Composer (2.9 or later) stops `composer update`, it updates Exment alone (Laravel and the other packages stay as they are).
+On sites with Exment 6.2, 7.0 or 7.1, use a batch whose line 2 says `v1.4.1` or later (other versions: `v1.4.0` or later). v1.4.1 updates the database on these versions too. The file for Windows (ExmentUpdateWindows.bat) is still `v1.4.0`: it is being checked. On Windows, update sites on 6.2, 7.0 and 7.1 by the commands. On 6.2, when a newer Composer (2.9 or later) stops `composer update`, it updates Exment alone (Laravel and the other packages stay as they are).
 
 #### B. By commands
 First do "2. Take a backup" above.  
@@ -238,7 +236,7 @@ First correct the reason shown on the screen or in the log, and update again. On
 
 <span class="red bold">Data entered or changed after the backup is lost.</span> Export what you need first.
 
-You need `composer.json` and `composer.lock` from before the update, and the zip of the backup made before the update (in `storage/app/backup/list`). [Look into the zip](/backup?id=check_backup_db) first. On a site where the update batch stopped at the update of the database, the two files from before are in the folder of Exment, named `composer.json.before-update` and `composer.lock.before-update`.
+You need `composer.json` and `composer.lock` from before the update, and the zip of the backup made before the update (in `storage/app/backup/list`). [Look into the zip](/backup?id=check_backup_db) first. On a site where an update batch `v1.4.2` or later stopped at the update of the database, the two files from before are in the folder of Exment, named `composer.json.before-update` and `composer.lock.before-update`.
 
 1. Stop cron, the queue workers and the automatic update.
 2. Run these commands in the folder of Exment. **The programs go back first, the database after them** (the other way round, the database is brought to the new form again). Write the name of the zip file without `.zip`.
