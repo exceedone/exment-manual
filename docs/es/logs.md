@@ -185,7 +185,7 @@ En la parte inferior de la pantalla del registro de operaciones se puede configu
 
 #### Período de retención de registros (días)
 - Indica el número de días que se conservan los registros de operaciones.
-- Los registros más antiguos que el número de días indicado se eliminan automáticamente.
+- Se eliminan automáticamente los registros anteriores a las 0:00 del día de hace el número de días indicado (con 1: los anteriores a las 0:00 de ayer). Se elimina como mucho una vez al día.
 - Introduzca un valor de 1 o más.
 - Esta opción solo se muestra cuando "Eliminar automáticamente los registros de operaciones" está en SÍ.
 - El valor predeterminado es "180".
@@ -218,7 +218,7 @@ En la parte inferior de la pantalla del registro de operaciones se puede configu
 
 #### Minuto de ejecución
 - Indica el minuto en que se ejecuta la eliminación automática.
-- Si no se elige nada, se ejecuta en cualquier minuto.
+- La eliminación automática solo se comprueba en el minuto 0 de cada hora: déjelo vacío o elija 0. Con cualquier otro minuto, la eliminación automática no se ejecuta nunca.
 - El texto de ayuda del campo es "Todos".
 
 

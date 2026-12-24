@@ -141,7 +141,7 @@ php artisan exment:refreshtable (table name)
 ### Delete operation logs
 Deletes the data of the [operation logs](/logs). You can specify the following options.
 
-- --keep-days=(Number of days. Deletes the operation logs older than the specified number of days. Specify an integer of 1 or more. If not specified, all operation logs are deleted)
+- --keep-days=(Number of days. Deletes the operation logs older than 0:00 of the day the specified number of days ago (with 1: those before 0:00 of yesterday). Specify an integer of 1 or more. If not specified, all operation logs are deleted)
 - --force(If specified, runs without displaying the confirmation message before deletion)
 
 <span class="red">※Please note that all operation logs are deleted if "--keep-days" is not specified.</span>  

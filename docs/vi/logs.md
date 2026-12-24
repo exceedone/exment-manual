@@ -192,7 +192,7 @@ php artisan exment:patchdata patch_log_opelation
 
 #### Thời gian lưu nhật ký (ngày)
 - Chỉ định số ngày lưu nhật ký thao tác.
-- Log cũ hơn số ngày đã chỉ định được tự động xóa.
+- Log cũ hơn 0:00 của ngày cách đây số ngày đã chỉ định được tự động xóa (với 1: các log trước 0:00 hôm qua). Việc xóa chạy tối đa một lần mỗi ngày.
 - Hãy nhập giá trị từ 1 trở lên.
 - Thiết lập này chỉ hiển thị khi "Tự động xóa nhật ký thao tác" là YES.
 - Giá trị mặc định là "180".
@@ -225,7 +225,7 @@ php artisan exment:patchdata patch_log_opelation
 
 #### Phút thực hiện
 - Chỉ định phút để chạy tự động xóa.
-- Nếu không chọn, chạy bất kể phút nào.
+- Việc tự động xóa chỉ được kiểm tra vào phút 0 của mỗi giờ: hãy để trống hoặc chọn 0. Nếu chọn phút khác 0, việc tự động xóa sẽ không bao giờ chạy.
 - Placeholder là "Tất cả".
 
 
