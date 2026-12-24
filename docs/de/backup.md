@@ -117,11 +117,19 @@ php artisan exment:backup --target=database,attachment
 
 <h3 id="check_backup_db"><a href="#/de/backup?id=check_backup_db" data-id="check_backup_db" class="anchor"><span>Prüfen, ob eine Sicherung die Datenbank enthält</span></a></h3>
 
-Bis v7.2.8 konnte bei manchen Kombinationen aus mysqldump-Client und Datenbankserver eine Sicherung ohne die Datenbank gespeichert werden, obwohl sie als erfolgreich angezeigt wurde (die `.sql`-Dateien haben 0 Byte). Zum Beispiel: die MariaDB-Client-Tools ab 11.4 mit einem MySQL-8-Server mit selbstsigniertem Zertifikat oder mit einem MariaDB-Server ohne TLS. **Wird eine solche Sicherung wiederhergestellt, ist die Datenbank danach leer.**
+In den Versionen bis 6.2.19, in 7.0 und 7.1 sowie bis 7.2.8 konnte bei manchen Kombinationen aus mysqldump-Client und Datenbankserver eine Sicherung ohne die Datenbank gespeichert werden, obwohl sie als erfolgreich angezeigt wurde (die `.sql`-Dateien haben 0 Byte). Zum Beispiel: die MariaDB-Client-Tools ab 11.4 mit einem MySQL-8-Server mit selbstsigniertem Zertifikat oder mit einem MariaDB-Server ohne TLS. Dasselbe geschieht immer, wenn mysqldump fehlschlägt. **Wird eine solche Sicherung wiederhergestellt, sind bei 6.2, 7.0, 7.1 und bis 7.2.8 Tabellen wie die der Benutzer und der Einstellungen danach leer, ohne Fehlermeldung.**
 
-- Öffnen Sie die ZIP-Datei der Sicherung und sehen Sie sich die Größe von `table_definition.sql` auf der obersten Ebene an. **Hat sie 0 Byte, ist die Datenbank nicht in dieser Sicherung. Stellen Sie sie nicht wieder her.**
-- Aktualisieren Sie auf v7.2.9, erstellen Sie eine neue Sicherung und prüfen Sie sie auf dieselbe Weise.
-- Ab v7.2.9 schlägt eine Sicherung mit dem Grund und einem Hinweis fehl, wenn mysqldump fehlschlägt oder eine leere Datei schreibt. Eine Wiederherstellung prüft vor jeder Änderung an der Datenbank alle Dateien und die Verbindung; schlägt eine Prüfung fehl, bricht sie mit der Meldung ab, dass nichts wiederhergestellt und die Datenbank nicht geändert wurde. Eine fehlgeschlagene automatische Sicherung wird protokolliert. Die Wiederherstellung aus einer leeren ZIP-Datei (0 Byte) bricht ebenso ab (früher wurde Erfolg gemeldet, aber nichts wiederhergestellt).
+- Öffnen Sie die ZIP-Datei der Sicherung und sehen Sie sich die Größe der `.sql`-Dateien auf der obersten Ebene an. **Hat eine davon 0 Byte oder weniger als 1 KB (nur der Kopf), ist die Datenbank nicht vollständig in dieser Sicherung. Stellen Sie sie nicht wieder her.**
+- Öffnen Sie außerdem `table_definition.sql` in einem Texteditor und prüfen Sie, ob die letzte Zeile mit `-- Dump completed` beginnt. Wenn nicht, wurde der Dump unterwegs abgebrochen.
+- Aktualisieren Sie bei 6.2 auf 6.2.20 oder höher, bei 7.2 auf 7.2.9 oder höher, erstellen Sie eine neue Sicherung und prüfen Sie sie auf dieselbe Weise. Prüfen Sie bei 7.0 und 7.1 jede Sicherung.
+- Ab v7.2.9 schlägt eine Sicherung mit dem Grund und einem Hinweis fehl, wenn mysqldump fehlschlägt oder eine leere Datei schreibt. Eine Wiederherstellung prüft vor jeder Änderung an der Datenbank alle Dateien und die Verbindung; schlägt eine Prüfung fehl, bricht sie mit der Meldung ab, dass nichts wiederhergestellt und die Datenbank nicht geändert wurde. Eine fehlgeschlagene automatische Sicherung wird protokolliert. Die Wiederherstellung aus einer leeren ZIP-Datei (0 Byte) bricht ebenso ab (früher wurde Erfolg gemeldet, und die Tabellen waren leer).
+- Bei automatischen Sicherungen zählt in den Versionen bis 6.2.19, in 7.0 und 7.1 sowie bis 7.2.8 auch ein fehlgeschlagener Lauf zu den aufbewahrten Sicherungen. Schlagen mehrere Läufe hintereinander fehl, werden die guten Sicherungen gelöscht, die ältesten zuerst. Prüfen Sie von Zeit zu Zeit auch die zip-Dateien der automatischen Sicherungen.
+- Achten Sie darauf, dass am Speicherort der Sicherungen genug Platz frei ist, und vergleichen Sie die Größe der zip-Datei mit der vom Vortag. Ist sie plötzlich kleiner, sehen Sie hinein.
+
+<a id="backup-db-rights"></a>
+
+#### Rechte, die der Datenbankbenutzer für eine Sicherung braucht
+Ein Benutzer, der wie unter [Server](/de/server) mit `GRANT ALL PRIVILEGES` angelegt wurde, hat genug Rechte. Wenn Sie die Rechte einschränken, ist neben `SELECT` auch `LOCK TABLES` nötig; Versionen, die auch die Views sichern (zum Beispiel 7.0 und 7.1), brauchen zusätzlich `SHOW VIEW`. Ohne sie schlägt `mysqldump` fehl.
 
 <a id="mysqldump-mysql"></a>
 

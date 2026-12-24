@@ -19,7 +19,7 @@ Take a backup of the data before the update. See [Backup](/backup) for details.
 - Log in to Exment as an administrator and open "Settings: System" → "Backup" in the left menu (on sites used since older versions, "Admin Setting" → "Backup").
 - Press the [Backup] button at the top right. A backup of the data and the attached files is made.
 - Click the backup file and download it.
-- Open the downloaded zip and look at the sizes of the files that end with `.sql`. If one of them is 0 bytes, the backup is not complete: make a new one before you update.
+- Open the downloaded zip and look at the sizes of the files that end with `.sql`. If one of them is 0 bytes, the backup is not complete: make a new one before you update. For details, see [Check that a backup has the database](/backup?id=check_backup_db).
 
 Note: the update batch below takes a backup by itself.
 

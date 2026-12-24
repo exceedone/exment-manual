@@ -117,11 +117,19 @@ php artisan exment:backup --target=database,attachment
 
 <h3 id="check_backup_db"><a href="#/vi/backup?id=check_backup_db" data-id="check_backup_db" class="anchor"><span>Kiểm tra bản sao lưu có cơ sở dữ liệu hay không</span></a></h3>
 
-Đến v7.2.8, với một số tổ hợp giữa trình khách mysqldump và máy chủ cơ sở dữ liệu, bản sao lưu có thể được lưu mà không có cơ sở dữ liệu dù màn hình báo thành công (các tệp `.sql` có 0 byte). Ví dụ: công cụ trình khách MariaDB từ 11.4 với máy chủ MySQL 8 dùng chứng chỉ tự ký, hoặc với máy chủ MariaDB không có TLS. **Khôi phục từ bản sao lưu như vậy sẽ làm cơ sở dữ liệu trống.**
+Ở các phiên bản đến 6.2.19, 7.0, 7.1 và đến 7.2.8, với một số tổ hợp giữa trình khách mysqldump và máy chủ cơ sở dữ liệu, bản sao lưu có thể được lưu mà không có cơ sở dữ liệu dù màn hình báo thành công (các tệp `.sql` có 0 byte). Ví dụ: công cụ trình khách MariaDB từ 11.4 với máy chủ MySQL 8 dùng chứng chỉ tự ký, hoặc với máy chủ MariaDB không có TLS. Điều tương tự xảy ra mỗi khi mysqldump thất bại. **Ở 6.2, 7.0, 7.1 và đến 7.2.8, khôi phục từ bản sao lưu như vậy sẽ làm trống các bảng như người dùng và thiết lập mà không báo lỗi.**
 
-- Mở tệp zip của bản sao lưu và xem kích thước của `table_definition.sql` ở cấp trên cùng. **Nếu là 0 byte, bản sao lưu đó không có cơ sở dữ liệu. Đừng khôi phục từ bản đó.**
-- Cập nhật lên v7.2.9, tạo bản sao lưu mới và kiểm tra theo cách tương tự.
-- Từ v7.2.9, khi mysqldump thất bại hoặc chỉ ghi ra tệp trống, việc sao lưu sẽ thất bại kèm lý do và gợi ý. Việc khôi phục kiểm tra mọi tệp và kết nối trước khi thay đổi cơ sở dữ liệu; nếu kiểm tra không đạt, nó dừng lại với thông báo rằng chưa khôi phục gì và cơ sở dữ liệu không thay đổi. Lỗi của sao lưu tự động được ghi vào log. Khôi phục từ tệp zip sao lưu trống (0 byte) cũng dừng lại như vậy (trước đây báo thành công nhưng không khôi phục gì).
+- Mở tệp zip của bản sao lưu và xem kích thước của các tệp `.sql` ở cấp trên cùng. **Nếu có tệp 0 byte hoặc nhỏ hơn 1 KB (chỉ có phần đầu), thì bản sao lưu đó không chứa đầy đủ cơ sở dữ liệu. Đừng khôi phục từ bản đó.**
+- Hãy mở cả `table_definition.sql` bằng trình soạn thảo văn bản và xem dòng cuối có bắt đầu bằng `-- Dump completed` không. Nếu không, việc dump đã dừng giữa chừng.
+- Cập nhật lên 6.2.20 trở lên (với 6.2) hoặc 7.2.9 trở lên (với 7.2), tạo bản sao lưu mới và kiểm tra theo cách tương tự. Với 7.0 và 7.1, hãy kiểm tra mỗi khi sao lưu.
+- Từ v7.2.9, khi mysqldump thất bại hoặc chỉ ghi ra tệp trống, việc sao lưu sẽ thất bại kèm lý do và gợi ý. Việc khôi phục kiểm tra mọi tệp và kết nối trước khi thay đổi cơ sở dữ liệu; nếu kiểm tra không đạt, nó dừng lại với thông báo rằng chưa khôi phục gì và cơ sở dữ liệu không thay đổi. Lỗi của sao lưu tự động được ghi vào log. Khôi phục từ tệp zip sao lưu trống (0 byte) cũng dừng lại như vậy (trước đây báo thành công và các bảng bị trống).
+- Với sao lưu tự động, ở các phiên bản đến 6.2.19, 7.0, 7.1 và đến 7.2.8, lần chạy thất bại cũng được tính vào số bản lưu giữ lại. Nếu thất bại liên tiếp, các bản sao lưu đúng sẽ bị xóa dần từ bản cũ nhất. Thỉnh thoảng hãy kiểm tra cả các tệp zip của sao lưu tự động theo cách tương tự.
+- Hãy chắc chắn nơi lưu bản sao lưu còn dung lượng trống, và so sánh kích thước tệp zip với ngày hôm trước. Nếu đột nhiên nhỏ đi, hãy xem bên trong.
+
+<a id="backup-db-rights"></a>
+
+#### Quyền của người dùng cơ sở dữ liệu cần cho việc sao lưu
+Người dùng được tạo bằng `GRANT ALL PRIVILEGES` như trong các bước ở [Máy chủ](/vi/server) là đủ quyền. Nếu bạn giới hạn quyền, ngoài `SELECT` còn cần `LOCK TABLES`; các phiên bản dump cả view (ví dụ 7.0 và 7.1) cần thêm `SHOW VIEW`. Nếu thiếu, `mysqldump` sẽ thất bại.
 
 <a id="mysqldump-mysql"></a>
 

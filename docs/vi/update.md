@@ -18,7 +18,7 @@ Hãy sao lưu dữ liệu trước khi cập nhật. Chi tiết vui lòng xem [S
 - Đăng nhập Exment bằng tài khoản quản trị, mở "Admin Setting" → "Backup" ở menu bên trái.
 - Bấm nút [Backup] ở góc trên bên phải. Bản sao lưu dữ liệu và tệp đính kèm sẽ được tạo.
 - Bấm vào tệp sao lưu và tải về.
-- Mở tệp zip đã tải về và xem dung lượng của các tệp có tên kết thúc bằng `.sql`. Nếu có tệp 0 byte thì bản sao lưu chưa đầy đủ: hãy sao lưu lại trước khi cập nhật.
+- Mở tệp zip đã tải về và xem dung lượng của các tệp có tên kết thúc bằng `.sql`. Nếu có tệp 0 byte thì bản sao lưu chưa đầy đủ: hãy sao lưu lại trước khi cập nhật. Chi tiết: [cách kiểm tra bản sao lưu](/vi/backup?id=check_backup_db).
 
 Lưu ý: batch cập nhật ở dưới sẽ tự sao lưu.
 

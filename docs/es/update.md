@@ -18,7 +18,7 @@ Antes de actualizar, haga una copia de seguridad de los datos. Para más detalle
 - Inicie sesión en Exment como administrador y abra «Configuración de administración» → «Copia de seguridad» en el menú de la izquierda.
 - Pulse el botón [Copia de seguridad], arriba a la derecha. Se hace una copia de seguridad de los datos y de los archivos adjuntos.
 - Pulse el archivo de la copia de seguridad creada y descárguelo.
-- Abra el zip descargado y mire el tamaño de los archivos cuyo nombre termina en `.sql`. Si alguno tiene 0 bytes, la copia no está completa: haga otra antes de actualizar.
+- Abra el zip descargado y mire el tamaño de los archivos cuyo nombre termina en `.sql`. Si alguno tiene 0 bytes, la copia no está completa: haga otra antes de actualizar. Para más detalles, consulte [cómo comprobar una copia](/es/backup?id=check_backup_db).
 
 ※ Si usa el «script de actualización» de más abajo, el script hace la copia de seguridad automáticamente.
 

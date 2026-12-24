@@ -117,11 +117,19 @@ php artisan exment:backup --target=database,attachment
 
 <h3 id="check_backup_db"><a href="#/es/backup?id=check_backup_db" data-id="check_backup_db" class="anchor"><span>Comprobar que una copia de seguridad contiene la base de datos</span></a></h3>
 
-Hasta v7.2.8, con algunas combinaciones del cliente mysqldump y el servidor de base de datos, una copia de seguridad podía guardarse sin la base de datos aunque se mostraba como correcta (los archivos `.sql` tienen 0 bytes). Por ejemplo: las herramientas cliente de MariaDB desde 11.4 con un servidor MySQL 8 que usa su certificado autofirmado, o con un servidor MariaDB sin TLS. **Al restaurar una copia así, la base de datos queda vacía.**
+En las versiones hasta 6.2.19, en 7.0 y 7.1, y hasta 7.2.8, con algunas combinaciones del cliente mysqldump y el servidor de base de datos, una copia de seguridad podía guardarse sin la base de datos aunque se mostraba como correcta (los archivos `.sql` tienen 0 bytes). Por ejemplo: las herramientas cliente de MariaDB desde 11.4 con un servidor MySQL 8 que usa su certificado autofirmado, o con un servidor MariaDB sin TLS. Lo mismo ocurre siempre que mysqldump falla. **Al restaurar una copia así, en 6.2, 7.0, 7.1 y hasta 7.2.8 quedan vacías tablas como las de los usuarios y la configuración, sin ningún error.**
 
-- Abra el zip de la copia y mire el tamaño de `table_definition.sql`, en el primer nivel. **Si tiene 0 bytes, la base de datos no está en esa copia. No la restaure.**
-- Actualice a v7.2.9, haga una nueva copia y compruébela de la misma manera.
-- Desde v7.2.9, la copia falla con el motivo y una pista cuando mysqldump falla o escribe un archivo vacío. La restauración comprueba todos los archivos y la conexión antes de cambiar la base de datos y, si una comprobación falla, se detiene con un mensaje que dice que no se restauró nada y que la base de datos no cambió. Una copia automática fallida se registra en el log. Restaurar un zip de copia vacío (0 bytes) se detiene de la misma manera (antes decía que todo era correcto pero no restauraba nada).
+- Abra el zip de la copia y mire el tamaño de los archivos `.sql` del primer nivel. **Si alguno tiene 0 bytes o menos de 1 KB (solo la cabecera), la base de datos no está completa en esa copia. No la restaure.**
+- Abra también `table_definition.sql` con un editor de texto y compruebe que la última línea empieza por `-- Dump completed`. Si no, el volcado se detuvo a mitad.
+- Actualice a 6.2.20 o superior en 6.2, o a 7.2.9 o superior en 7.2, haga una nueva copia y compruébela de la misma manera. En 7.0 y 7.1, compruebe cada copia que haga.
+- Desde v7.2.9, la copia falla con el motivo y una pista cuando mysqldump falla o escribe un archivo vacío. La restauración comprueba todos los archivos y la conexión antes de cambiar la base de datos y, si una comprobación falla, se detiene con un mensaje que dice que no se restauró nada y que la base de datos no cambió. Una copia automática fallida se registra en el log. Restaurar un zip de copia vacío (0 bytes) se detiene de la misma manera (antes decía que todo era correcto y las tablas quedaban vacías).
+- En las copias automáticas, en las versiones hasta 6.2.19, en 7.0 y 7.1, y hasta 7.2.8, una ejecución fallida también cuenta entre las copias que se conservan. Si fallan varias seguidas, se borran las copias correctas, empezando por las más antiguas. Compruebe de vez en cuando también los zip de las copias automáticas.
+- Compruebe que hay espacio libre donde se guardan las copias y compare el tamaño del zip con el del día anterior. Si de repente es menor, mire su contenido.
+
+<a id="backup-db-rights"></a>
+
+#### Permisos que necesita el usuario de la base de datos para la copia
+Un usuario creado con `GRANT ALL PRIVILEGES`, como en los pasos de [Servidor](/es/server), tiene suficientes permisos. Si los limita, además de `SELECT` hace falta `LOCK TABLES`; las versiones que también vuelcan las vistas (7.0 y 7.1, por ejemplo) necesitan además `SHOW VIEW`. Sin ellos, `mysqldump` falla.
 
 <a id="mysqldump-mysql"></a>
 

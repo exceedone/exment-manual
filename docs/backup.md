@@ -147,11 +147,19 @@ php artisan exment:backup --target=database,attachment
 
 <h3 id="check_backup_db"><a href="#check_backup_db" data-id="check_backup_db" class="anchor"><span>Check that a backup has the database</span></a></h3>
 
-Up to v7.2.8, with some combinations of the mysqldump client and the database server, a backup could be saved without the database while it was shown as a success (the `.sql` files are 0 bytes). For example: the MariaDB client tools from 11.4 with a MySQL 8 server that uses its self-signed certificate, or with a MariaDB server without TLS. **Restoring such a backup empties the database.**
+On versions up to 6.2.19, on 7.0 and 7.1, and up to 7.2.8, with some combinations of the mysqldump client and the database server, a backup could be saved without the database while it was shown as a success (the `.sql` files are 0 bytes). For example: the MariaDB client tools from 11.4 with a MySQL 8 server that uses its self-signed certificate, or with a MariaDB server without TLS. The same happens whenever mysqldump fails. **Restoring such a backup empties tables such as the users and the settings without an error on 6.2, 7.0, 7.1 and up to 7.2.8.**
 
-- Open the backup zip and look at the size of `table_definition.sql` at its top. **If it is 0 bytes, the database is not in that backup. Do not restore it.**
-- Update to v7.2.9, take a new backup, and check it the same way.
-- From v7.2.9, a backup fails with the reason and a hint when mysqldump fails or writes an empty file. A restore checks every file and the connection before it changes the database, and when a check fails it stops with "Nothing was restored: the database was not changed." A failed scheduled backup is written to the log. Restoring an empty (0-byte) backup zip stops the same way (before, it said success but restored nothing).
+- Open the backup zip and look at the sizes of the `.sql` files at its top. **If one of them is 0 bytes or smaller than 1 KB (only the header), the database is not completely in that backup. Do not restore it.**
+- Open `table_definition.sql` in a text editor, too, and see whether its last line begins with `-- Dump completed`. If not, the dump stopped on the way.
+- Update to 6.2.20 or later on 6.2, or to 7.2.9 or later on 7.2, take a new backup, and check it the same way. On 7.0 and 7.1, check every backup you take.
+- From v7.2.9, a backup fails with the reason and a hint when mysqldump fails or writes an empty file. A restore checks every file and the connection before it changes the database, and when a check fails it stops with "Nothing was restored: the database was not changed." A failed scheduled backup is written to the log. Restoring an empty (0-byte) backup zip stops the same way (before, it said success and the tables were empty).
+- With automatic backups, a failed run also counts as one of the "Number of preservation generations" on versions up to 6.2.19, on 7.0 and 7.1, and up to 7.2.8. When runs keep failing, the good backups are deleted, the oldest first. Check the zips of the automatic backups the same way from time to time.
+- See that there is free space where the backups are kept, and compare the size of the zip with the one of the day before. If it has suddenly become smaller, look into it.
+
+<a id="backup-db-rights"></a>
+
+#### Rights the database user needs for a backup
+A user made with `GRANT ALL PRIVILEGES`, as in the steps of [Server](/server), has enough. If you limit the rights, `LOCK TABLES` is needed besides `SELECT`; versions that also dump the views (7.0 and 7.1, for example) need `SHOW VIEW`, too. Without them `mysqldump` fails.
 
 <a id="mysqldump-mysql"></a>
 
