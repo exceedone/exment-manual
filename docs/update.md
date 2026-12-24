@@ -19,6 +19,7 @@ Take a backup of the data before the update. See [Backup](/backup) for details.
 - Log in to Exment as an administrator and open "Settings: System" → "Backup" in the left menu (on sites used since older versions, "Admin Setting" → "Backup").
 - Press the [Backup] button at the top right. A backup of the data and the attached files is made.
 - Click the backup file and download it.
+- Open the downloaded zip and look at the sizes of the files that end with `.sql`. If one of them is 0 bytes, the backup is not complete: make a new one before you update.
 
 Note: the update batch below takes a backup by itself.
 
@@ -129,7 +130,7 @@ php artisan exment:update
 
 - The second line writes the list anew: numbers that you have put into config → audit → ignore yourself disappear. If you have any, write all of them in one command, separated by spaces.
 - Sites that still have `aacotroneo/laravel-saml2` in composer.json: use the commands in the [release notes](/release_note) (7.1 and 7.0) or in [Updating Exment](/update_vs_upgrade) (7.2).
-- On a production site (APP_ENV=production) with Exment 7.1 or 7.0, `php artisan exment:update` asks "Are you sure you want to run this command?". No is preselected: press y, see that it shows "● Yes", then Enter. With Enter alone it says "Command cancelled." and the database is not updated: run it again then.
+- On a production site (APP_ENV=production) with Exment 7.1 or 7.0, `php artisan exment:update` asks "Are you sure you want to run this command?". No is preselected: press y, see that it shows "● Yes", then Enter. With Enter alone it says "Command cancelled." and the database is not updated: run it again then. Without a terminal (cron, for example) it does not ask: it says "Command cancelled." and the database is not updated (the exit code is 0). In that case, run `php artisan migrate --force` right after it.
 
 **Sites on 6.2** run these three lines. Do not add `-W`, and do not run a plain `composer update`.
 
@@ -140,7 +141,7 @@ php artisan exment:update
 ~~~
 
 - Sites that still have `aacotroneo/laravel-saml2` in composer.json: use the four lines for them in the [release notes](/release_note) of v6.2.23.
-- On a production site (APP_ENV=production) with Exment 6.2, `php artisan exment:update` asks "Are you sure you want to run this command?". No is preselected: press y, see that it shows "● Yes", then Enter. With Enter alone it says "Command cancelled." and the database is not updated: run it again then.
+- On a production site (APP_ENV=production) with Exment 6.2, `php artisan exment:update` asks "Are you sure you want to run this command?". No is preselected: press y, see that it shows "● Yes", then Enter. With Enter alone it says "Command cancelled." and the database is not updated: run it again then. Without a terminal (cron, for example) it does not ask: it says "Command cancelled." and the database is not updated (the exit code is 0). In that case, run `php artisan migrate --force` right after it.
 
 In all cases, check two things at the end: `php artisan migrate:status` shows nothing Pending (the version alone does not show whether the database was updated), and `composer show exceedone/exment` shows the version. If it is not the newest one of your line, see the [release notes](/release_note) of that version.
 

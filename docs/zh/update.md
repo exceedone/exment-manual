@@ -18,6 +18,7 @@
 - 以管理员登录 Exment，打开左侧菜单的“管理员设置”→“备份”。
 - 点击右上角的［备份］按钮。会生成数据和附件的备份。
 - 点击生成的备份文件，下载保存。
+- 打开下载的 zip，查看文件名以 `.sql` 结尾的文件的大小。如果有 0 字节的文件，说明备份不完整，请重新备份后再更新。
 
 ※ 使用下面的“更新批处理”时，批处理会自动进行备份。
 
@@ -120,7 +121,7 @@ php artisan exment:update
 
 - 第 2 行会重新写入编号列表，您自己在 config → audit → ignore 中添加的编号会消失。如果有，请把所有编号用空格分隔，写在同一条命令中。
 - composer.json 中仍有 `aacotroneo/laravel-saml2` 的站点，请使用[发行说明](/release_note)中的命令（7.1、7.0，英文）或 [Updating Exment](/update_vs_upgrade) 中的命令（7.2，英文）。
-- 7.1、7.0 的生产站点（APP_ENV=production）中，`php artisan exment:update` 会询问“Are you sure you want to run this command?”。最初选中的是 No，请按 y，看到显示“● Yes”后再按 Enter。如果直接按 Enter，会显示“Command cancelled.”，数据库不会更新（这时请重新执行）。
+- 7.1、7.0 的生产站点（APP_ENV=production）中，`php artisan exment:update` 会询问“Are you sure you want to run this command?”。最初选中的是 No，请按 y，看到显示“● Yes”后再按 Enter。如果直接按 Enter，会显示“Command cancelled.”，数据库不会更新（这时请重新执行）。在没有终端的环境（如 cron）中，不会询问，而是显示“Command cancelled.”，数据库不会更新（退出代码为 0）。这时请接着执行 `php artisan migrate --force`。
 
 **6.2 的站点**执行下面 3 行。不要加 `-W`，也不要使用不写包名的 `composer update`。
 
@@ -131,7 +132,7 @@ php artisan exment:update
 ~~~
 
 - composer.json 中仍有 `aacotroneo/laravel-saml2` 的站点，请使用 v6.2.23 [发行说明](/release_note)（英文）中针对这些站点的 4 行。
-- 6.2 的生产站点（APP_ENV=production）中，`php artisan exment:update` 会询问“Are you sure you want to run this command?”。最初选中的是 No，请按 y，看到显示“● Yes”后再按 Enter。如果直接按 Enter，会显示“Command cancelled.”，数据库不会更新（这时请重新执行）。
+- 6.2 的生产站点（APP_ENV=production）中，`php artisan exment:update` 会询问“Are you sure you want to run this command?”。最初选中的是 No，请按 y，看到显示“● Yes”后再按 Enter。如果直接按 Enter，会显示“Command cancelled.”，数据库不会更新（这时请重新执行）。在没有终端的环境（如 cron）中，不会询问，而是显示“Command cancelled.”，数据库不会更新（退出代码为 0）。这时请接着执行 `php artisan migrate --force`。
 
 无论哪种情况，最后都请确认两点：`php artisan migrate:status` 中没有 Pending（只看版本无法知道数据库是否已更新），以及 `composer show exceedone/exment` 显示的版本。如果不是该系列的最新版本，请参阅该版本的[发行说明](/release_note)（英文）。
 

@@ -18,6 +18,7 @@ Exment를 새 버전으로 하는 절차입니다.
 - 관리자로 Exment에 로그인하고 왼쪽 메뉴의 "관리자 설정" → "백업"을 엽니다.
 - 오른쪽 위의 [백업] 버튼을 누릅니다. 데이터와 첨부 파일의 백업이 만들어집니다.
 - 만들어진 백업 파일을 눌러 다운로드해 둡니다.
+- 다운로드한 zip을 열어 이름이 `.sql`로 끝나는 파일의 크기를 확인합니다. 0바이트인 파일이 있으면 백업이 완전하지 않으므로, 다시 백업한 뒤 업데이트하십시오.
 
 ※ 아래의 "업데이트 배치"를 쓸 때는 배치가 자동으로 백업을 받습니다.
 
@@ -120,7 +121,7 @@ php artisan exment:update
 
 - 두 번째 줄은 번호 목록을 새로 씁니다. config → audit → ignore에 직접 넣은 번호는 없어집니다. 있으면 모든 번호를 공백으로 구분하여 하나의 명령에 쓰십시오.
 - composer.json에 `aacotroneo/laravel-saml2`가 남아 있는 사이트는 [릴리스 노트](/release_note)의 명령(7.1·7.0, 영어)이나 [Updating Exment](/update_vs_upgrade)의 명령(7.2, 영어)을 사용하십시오.
-- 7.1·7.0의 운영 사이트(APP_ENV=production)에서는 `php artisan exment:update`가 "Are you sure you want to run this command?"라고 묻습니다. 처음에는 No가 선택되어 있으므로 y를 눌러 "● Yes"가 된 것을 확인한 뒤 Enter를 누르십시오. 그대로 Enter를 누르면 "Command cancelled."라고 나오고 데이터베이스는 업데이트되지 않습니다(그때는 다시 실행하십시오).
+- 7.1·7.0의 운영 사이트(APP_ENV=production)에서는 `php artisan exment:update`가 "Are you sure you want to run this command?"라고 묻습니다. 처음에는 No가 선택되어 있으므로 y를 눌러 "● Yes"가 된 것을 확인한 뒤 Enter를 누르십시오. 그대로 Enter를 누르면 "Command cancelled."라고 나오고 데이터베이스는 업데이트되지 않습니다(그때는 다시 실행하십시오). cron 등 터미널이 없는 곳에서는 묻지 않고 "Command cancelled."라고 나오며 데이터베이스는 업데이트되지 않습니다(종료 코드는 0입니다). 그때는 이어서 `php artisan migrate --force`를 실행하십시오.
 
 **6.2 사이트**는 다음 3줄입니다. `-W`는 붙이지 않습니다. 패키지 이름을 쓰지 않는 `composer update`도 사용하지 않습니다.
 
@@ -131,7 +132,7 @@ php artisan exment:update
 ~~~
 
 - composer.json에 `aacotroneo/laravel-saml2`가 남아 있는 사이트는 v6.2.23 [릴리스 노트](/release_note)(영어)에 있는 해당 사이트용 4줄을 사용하십시오.
-- 6.2의 운영 사이트(APP_ENV=production)에서는 `php artisan exment:update`가 "Are you sure you want to run this command?"라고 묻습니다. 처음에는 No가 선택되어 있으므로 y를 눌러 "● Yes"가 된 것을 확인한 뒤 Enter를 누르십시오. 그대로 Enter를 누르면 "Command cancelled."라고 나오고 데이터베이스는 업데이트되지 않습니다(그때는 다시 실행하십시오).
+- 6.2의 운영 사이트(APP_ENV=production)에서는 `php artisan exment:update`가 "Are you sure you want to run this command?"라고 묻습니다. 처음에는 No가 선택되어 있으므로 y를 눌러 "● Yes"가 된 것을 확인한 뒤 Enter를 누르십시오. 그대로 Enter를 누르면 "Command cancelled."라고 나오고 데이터베이스는 업데이트되지 않습니다(그때는 다시 실행하십시오). cron 등 터미널이 없는 곳에서는 묻지 않고 "Command cancelled."라고 나오며 데이터베이스는 업데이트되지 않습니다(종료 코드는 0입니다). 그때는 이어서 `php artisan migrate --force`를 실행하십시오.
 
 어느 경우든 마지막에 두 가지를 확인하십시오. `php artisan migrate:status`에 Pending이 없는 것(버전만으로는 데이터베이스가 업데이트되었는지 알 수 없습니다)과 `composer show exceedone/exment`의 버전입니다. 해당 계열의 최신 버전이 아니면 그 버전의 [릴리스 노트](/release_note)(영어)를 보십시오.
 

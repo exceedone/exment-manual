@@ -18,6 +18,7 @@ Antes de actualizar, haga una copia de seguridad de los datos. Para más detalle
 - Inicie sesión en Exment como administrador y abra «Configuración de administración» → «Copia de seguridad» en el menú de la izquierda.
 - Pulse el botón [Copia de seguridad], arriba a la derecha. Se hace una copia de seguridad de los datos y de los archivos adjuntos.
 - Pulse el archivo de la copia de seguridad creada y descárguelo.
+- Abra el zip descargado y mire el tamaño de los archivos cuyo nombre termina en `.sql`. Si alguno tiene 0 bytes, la copia no está completa: haga otra antes de actualizar.
 
 ※ Si usa el «script de actualización» de más abajo, el script hace la copia de seguridad automáticamente.
 
@@ -120,7 +121,7 @@ php artisan exment:update
 
 - La segunda línea escribe la lista de nuevo: los números que usted haya puesto en config → audit → ignore desaparecen. Si tiene alguno, escríbalos todos en un solo comando, separados por espacios.
 - Sitios cuyo composer.json aún contiene `aacotroneo/laravel-saml2`: use los comandos de las [notas de la versión](/release_note) (7.1 y 7.0, en inglés) o de [Updating Exment](/update_vs_upgrade) (7.2, en inglés).
-- En un sitio de producción (APP_ENV=production) con Exment 7.1 o 7.0, `php artisan exment:update` pregunta «Are you sure you want to run this command?». La opción preseleccionada es No: pulse y, compruebe que aparece «● Yes» y pulse Intro. Si solo pulsa Intro, aparece «Command cancelled.» y la base de datos no se actualiza: en ese caso, ejecútelo de nuevo.
+- En un sitio de producción (APP_ENV=production) con Exment 7.1 o 7.0, `php artisan exment:update` pregunta «Are you sure you want to run this command?». La opción preseleccionada es No: pulse y, compruebe que aparece «● Yes» y pulse Intro. Si solo pulsa Intro, aparece «Command cancelled.» y la base de datos no se actualiza: en ese caso, ejecútelo de nuevo. Sin terminal (por ejemplo, con cron) no pregunta: aparece «Command cancelled.» y la base de datos no se actualiza (el código de salida es 0). En ese caso, ejecute a continuación `php artisan migrate --force`.
 
 **Los sitios con 6.2** ejecutan estas tres líneas. No añada `-W` ni use `composer update` sin nombres de paquetes.
 
@@ -131,7 +132,7 @@ php artisan exment:update
 ~~~
 
 - Sitios cuyo composer.json aún contiene `aacotroneo/laravel-saml2`: use las cuatro líneas para ellos en las [notas de la versión](/release_note) v6.2.23 (en inglés).
-- En un sitio de producción (APP_ENV=production) con Exment 6.2, `php artisan exment:update` pregunta «Are you sure you want to run this command?». La opción preseleccionada es No: pulse y, compruebe que aparece «● Yes» y pulse Intro. Si solo pulsa Intro, aparece «Command cancelled.» y la base de datos no se actualiza: en ese caso, ejecútelo de nuevo.
+- En un sitio de producción (APP_ENV=production) con Exment 6.2, `php artisan exment:update` pregunta «Are you sure you want to run this command?». La opción preseleccionada es No: pulse y, compruebe que aparece «● Yes» y pulse Intro. Si solo pulsa Intro, aparece «Command cancelled.» y la base de datos no se actualiza: en ese caso, ejecútelo de nuevo. Sin terminal (por ejemplo, con cron) no pregunta: aparece «Command cancelled.» y la base de datos no se actualiza (el código de salida es 0). En ese caso, ejecute a continuación `php artisan migrate --force`.
 
 En todos los casos, compruebe dos cosas al final: que `php artisan migrate:status` no muestre nada Pending (la versión por sí sola no indica si la base de datos se actualizó) y la versión que muestra `composer show exceedone/exment`. Si no es la más nueva de su línea, consulte las [notas de la versión](/release_note) (en inglés).
 

@@ -18,6 +18,7 @@ Hãy sao lưu dữ liệu trước khi cập nhật. Chi tiết vui lòng xem [S
 - Đăng nhập Exment bằng tài khoản quản trị, mở "Admin Setting" → "Backup" ở menu bên trái.
 - Bấm nút [Backup] ở góc trên bên phải. Bản sao lưu dữ liệu và tệp đính kèm sẽ được tạo.
 - Bấm vào tệp sao lưu và tải về.
+- Mở tệp zip đã tải về và xem dung lượng của các tệp có tên kết thúc bằng `.sql`. Nếu có tệp 0 byte thì bản sao lưu chưa đầy đủ: hãy sao lưu lại trước khi cập nhật.
 
 Lưu ý: batch cập nhật ở dưới sẽ tự sao lưu.
 
@@ -120,7 +121,7 @@ php artisan exment:update
 
 - Dòng thứ hai ghi lại danh sách từ đầu: các mã bạn tự thêm trong config → audit → ignore sẽ mất. Nếu có, hãy ghi tất cả các mã trong một lệnh, cách nhau bằng dấu cách.
 - Trang mà composer.json vẫn còn `aacotroneo/laravel-saml2`: hãy dùng các lệnh trong [ghi chú phát hành](/release_note) (7.1 và 7.0, tiếng Anh) hoặc trong [Updating Exment](/update_vs_upgrade) (7.2, tiếng Anh).
-- Trên trang chạy thật (APP_ENV=production) với Exment 7.1 hoặc 7.0, `php artisan exment:update` hỏi "Are you sure you want to run this command?". Lựa chọn ban đầu là No: hãy nhấn y, thấy hiện "● Yes" rồi mới nhấn Enter. Nếu chỉ nhấn Enter, sẽ hiện "Command cancelled." và cơ sở dữ liệu không được cập nhật: khi đó hãy chạy lại.
+- Trên trang chạy thật (APP_ENV=production) với Exment 7.1 hoặc 7.0, `php artisan exment:update` hỏi "Are you sure you want to run this command?". Lựa chọn ban đầu là No: hãy nhấn y, thấy hiện "● Yes" rồi mới nhấn Enter. Nếu chỉ nhấn Enter, sẽ hiện "Command cancelled." và cơ sở dữ liệu không được cập nhật: khi đó hãy chạy lại. Khi không có terminal (ví dụ cron), lệnh không hỏi mà hiện "Command cancelled." và cơ sở dữ liệu không được cập nhật (mã kết thúc là 0). Khi đó, hãy chạy tiếp `php artisan migrate --force`.
 
 **Trang đang ở 6.2** chạy ba dòng sau. Không thêm `-W`, và không dùng `composer update` mà không ghi tên gói.
 
@@ -131,7 +132,7 @@ php artisan exment:update
 ~~~
 
 - Trang mà composer.json vẫn còn `aacotroneo/laravel-saml2`: hãy dùng bốn dòng dành cho các trang đó trong [ghi chú phát hành](/release_note) của v6.2.23 (tiếng Anh).
-- Trên trang chạy thật (APP_ENV=production) với Exment 6.2, `php artisan exment:update` hỏi "Are you sure you want to run this command?". Lựa chọn ban đầu là No: hãy nhấn y, thấy hiện "● Yes" rồi mới nhấn Enter. Nếu chỉ nhấn Enter, sẽ hiện "Command cancelled." và cơ sở dữ liệu không được cập nhật: khi đó hãy chạy lại.
+- Trên trang chạy thật (APP_ENV=production) với Exment 6.2, `php artisan exment:update` hỏi "Are you sure you want to run this command?". Lựa chọn ban đầu là No: hãy nhấn y, thấy hiện "● Yes" rồi mới nhấn Enter. Nếu chỉ nhấn Enter, sẽ hiện "Command cancelled." và cơ sở dữ liệu không được cập nhật: khi đó hãy chạy lại. Khi không có terminal (ví dụ cron), lệnh không hỏi mà hiện "Command cancelled." và cơ sở dữ liệu không được cập nhật (mã kết thúc là 0). Khi đó, hãy chạy tiếp `php artisan migrate --force`.
 
 Trong mọi trường hợp, cuối cùng hãy kiểm tra hai điều: `php artisan migrate:status` không còn Pending (chỉ xem phiên bản thì không biết cơ sở dữ liệu đã được cập nhật hay chưa), và phiên bản do `composer show exceedone/exment` hiển thị. Nếu chưa phải là bản mới nhất của dòng đang dùng, hãy xem [ghi chú phát hành](/release_note) (tiếng Anh) của phiên bản đó.
 
