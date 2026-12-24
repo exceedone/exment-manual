@@ -242,6 +242,7 @@ php artisan exment:update
 - Trong khi đang trở về (từ `composer install` đến `exment:update` cuối cùng), các trang có thể báo lỗi (500). Khi chạy xong tất cả các dòng thì trang mở được.
 - Khi phiên bản trở về là 7.2.16 trở lên (dòng 7.2) hoặc 7.3.12 trở lên (dòng 7.3), hãy viết dòng cuối là `php artisan exment:update --no-composer`. Nếu không, composer sẽ lại nâng lên phiên bản mới. Cách này đã được kiểm tra với dòng 7.2, trên Linux và Windows.
 - Với MySQL 8, khi trở về 6.2, 7.0, 7.1 hoặc phiên bản đến 7.2.8, hãy bật `local_infile` trên máy chủ MySQL trước khi khôi phục ([Sao lưu](/vi/backup)). Nếu vẫn tắt, bảng có thể bị trống.
+- Với trang dùng queue worker và `.env` có `QUEUE_CONNECTION=database`: sau `exment:restore` và trước khi chạy lại worker, hãy chạy `php artisan queue:clear database --queue=default --force`. Lệnh này giúp email và webhook đang chờ lúc sao lưu không bị gửi lại lần nữa. Các việc đang chờ khác và những gì chưa được gửi cũng bị xóa.
 - Kiểm tra có đăng nhập được không và phiên bản bằng `composer show exceedone/exment`, rồi chạy lại những gì đã dừng. Sau đó có thể xóa thư mục `vendor.failed`.
 - Nếu không có bản sao `composer.lock`, cách chỉ định số phiên bản bằng `composer require` có thể bị từ chối với phiên bản cũ có cảnh báo bảo mật. Nếu có bản sao lưu cả thư mục, hãy trở về bản đó.
 - Sau khi nâng cấp sang dòng khác (ví dụ 7.2 → 7.3), hãy xem phần trở về phiên bản cũ ở trang của phiên bản đó. Không dùng `php artisan migrate:rollback`.

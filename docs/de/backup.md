@@ -125,7 +125,7 @@ In den Versionen bis 6.2.19, in 7.0 und 7.1 sowie bis 7.2.8 konnte bei manchen K
 - Öffnen Sie außerdem `table_definition.sql` in einem Texteditor und prüfen Sie, ob die letzte Zeile mit `-- Dump completed` beginnt. Wenn nicht, wurde der Dump unterwegs abgebrochen: Stellen Sie diese Sicherung nicht wieder her.
 - Aktualisieren Sie bei 6.2 auf 6.2.20 oder höher, bei 7.2 auf 7.2.9 oder höher, erstellen Sie eine neue Sicherung und prüfen Sie sie auf dieselbe Weise. Prüfen Sie bei 7.0 und 7.1 jede Sicherung.
 - Ab v7.2.9 schlägt eine Sicherung mit dem Grund und einem Hinweis fehl, wenn mysqldump fehlschlägt oder eine leere Datei schreibt. Eine Wiederherstellung prüft vor jeder Änderung an der Datenbank alle Dateien und die Verbindung; schlägt eine Prüfung fehl, bricht sie mit der Meldung ab, dass nichts wiederhergestellt und die Datenbank nicht geändert wurde. Eine fehlgeschlagene automatische Sicherung wird protokolliert. Die Wiederherstellung aus einer leeren ZIP-Datei (0 Byte) bricht ebenso ab (früher wurde Erfolg gemeldet, aber nichts wiederhergestellt). Eine Datei, die nicht 0 Byte hat, aber abgeschnitten ist, wird jedoch auch ab v7.2.9 nicht immer abgelehnt. Prüfen Sie Sicherungen aus älteren Versionen wie oben beschrieben, bevor Sie sie wiederherstellen.
-- Auch ab 6.2.24, 7.0.10 und 7.1.7 hält eine Wiederherstellung an, bevor sie die Datenbank ändert, wenn eine `.sql`-Datei der Sicherung leer oder abgeschnitten ist.
+- Auch ab 6.2.24, 7.0.10 und 7.1.7 hält eine Wiederherstellung an, bevor sie die Datenbank ändert, wenn eine `.sql`-Datei leer ist oder wenn sie feststellt, dass eine `.sql`-Datei mit den Daten der Tabellen abgeschnitten ist. Eine abgeschnittene `table_definition.sql` wird möglicherweise nicht erkannt: Prüfen Sie wie oben beschrieben die letzte Zeile.
 - Bei automatischen Sicherungen zählt in den Versionen bis 6.2.19, in 7.0 und 7.1 sowie bis 7.2.8 auch ein fehlgeschlagener Lauf zu den aufbewahrten Sicherungen. Schlagen mehrere Läufe hintereinander fehl, werden die guten Sicherungen gelöscht, die ältesten zuerst. Prüfen Sie von Zeit zu Zeit auch die zip-Dateien der automatischen Sicherungen.
 - Achten Sie darauf, dass am Speicherort der Sicherungen genug Platz frei ist, und vergleichen Sie die Größe der zip-Datei mit der vom Vortag. Ist sie plötzlich kleiner, sehen Sie hinein.
 - Ab 6.2.21, 7.2.10 und 7.3.0 sind die Views der Datenbank nicht in der Sicherung enthalten. Die Views von Exment werden beim Wiederherstellen neu erstellt. Wenn Sie selbst Views angelegt haben, bewahren Sie davon gesondert eine Kopie auf.
@@ -186,7 +186,7 @@ EXMENT_DB_RESTORE_OPTIONS=--skip-ssl-verify-server-cert
 #### MySQL 8 mit local_infile OFF
 Bei MySQL 8 ist `local_infile` standardmäßig OFF. Dort konnte eine Wiederherstellung bis v7.2.8 Tabellen mittendrin leeren: `LOAD DATA LOCAL INFILE` schlug fehl, nachdem die Tabellen ersetzt worden waren. **Stellen Sie auf einem solchen Server nicht mit v7.2.8 oder älter wieder her, sondern aktualisieren Sie zuerst auf v7.2.9.**
 
-v7.2.9 prüft dies, bevor die Datenbank geändert wird, und bricht bei einem Fehler mit einem Hinweis ab. Schalten Sie vor der Wiederherstellung `local_infile` auf dem MySQL-Server ein (wie unten in der my.cnf des Servers eintragen und neu starten, oder `SET GLOBAL local_infile=1;` ausführen).
+Ab 6.2.24, 7.0.10, 7.1.7 und 7.2.9 wird dies geprüft, bevor die Datenbank geändert wird; die Wiederherstellung bricht bei einem Fehler mit einem Hinweis ab. Schalten Sie vor der Wiederherstellung `local_infile` auf dem MySQL-Server ein (wie unten in der my.cnf des Servers eintragen und neu starten, oder `SET GLOBAL local_infile=1;` ausführen).
 
 ~~~
 [mysqld]
@@ -227,7 +227,7 @@ php artisan exment:update
     Auch die Sicherung kann Benachrichtigungen enthalten, die damals warteten: Sehen Sie nach dem Zurückgehen noch einmal nach, bevor Sie den Worker starten.
 
 - Nach der Wiederherstellung werden Sie automatisch abgemeldet. Melden Sie sich mit der ID und dem Passwort eines gesicherten Benutzers an.  
-- Prüfen Sie nach der Wiederherstellung, ob die Anzahl der Daten Ihrer wichtigsten Tabellen der zum Zeitpunkt der Sicherung entspricht. Ist die Datendatei (`.tsv`) einer auf dem Bildschirm angelegten Tabelle abgeschnitten, können Daten fehlen, obwohl die Wiederherstellung als erfolgreich gemeldet wird.  
+- Prüfen Sie nach der Wiederherstellung, ob die Anzahl der Datensätze Ihrer wichtigsten Tabellen und der Benutzer der zum Zeitpunkt der Sicherung entspricht. Ist die Datendatei (`.tsv`) einer selbst angelegten Tabelle oder der Benutzer abgeschnitten, können Datensätze fehlen und einzelne Benutzer sich nicht anmelden, obwohl die Wiederherstellung als erfolgreich gemeldet wird.  
 
 - Ab v4.1.0 ist Exment während der Wiederherstellung im Wartungsmodus.  
 Nach der Wiederherstellung wird der Wartungsmodus automatisch beendet. Sollte der Wartungsmodus aus irgendeinem Grund nicht beendet werden, beenden Sie ihn nach den Schritten unter [Wartungsmodus beenden](/de/troubleshooting).

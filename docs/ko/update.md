@@ -242,6 +242,7 @@ php artisan exment:update
 - 되돌리는 도중(`composer install`부터 마지막 `exment:update`까지)에는 화면이 오류(500)가 될 수 있습니다. 끝까지 실행하면 열립니다.
 - 되돌린 버전이 7.2.16 이상(7.2 계열) 또는 7.3.12 이상(7.3 계열)이면 마지막 줄을 `php artisan exment:update --no-composer`로 하십시오. 붙이지 않으면 composer가 다시 새 버전으로 올립니다. 이 방식은 7.2 계열에서, Linux와 Windows에서 확인했습니다.
 - MySQL 8에서 6.2, 7.0, 7.1 또는 7.2.8까지의 버전으로 되돌릴 때는, 복원 전에 MySQL 서버에서 `local_infile`을 ON으로 하십시오([백업](/ko/backup)). OFF인 채로는 테이블이 비게 될 수 있습니다.
+- 큐 워커를 쓰고 `.env`의 `QUEUE_CONNECTION`이 `database`인 사이트: `exment:restore` 뒤, 워커를 실행하기 전에 `php artisan queue:clear database --queue=default --force`를 실행하십시오. 백업할 때 기다리고 있던 메일과 webhook이 다시 보내지는 것을 막습니다. 기다리고 있던 다른 처리와 아직 보내지 않은 것도 지워집니다.
 - 로그인할 수 있는지와 `composer show exceedone/exment`의 버전을 확인한 뒤, 멈춘 것을 다시 시작합니다. `vendor.failed` 폴더는 그 후에 삭제할 수 있습니다.
 - `composer.lock`의 복사본이 없을 때, 버전 번호를 써서 `composer require`를 하는 방법은 보안 정보가 있는 이전 버전에서는 거부될 수 있습니다. 폴더 전체의 백업이 있으면 그것으로 되돌립니다.
 - 계열을 넘어 올렸을 때(7.2 → 7.3 등)는 그 버전 페이지의 되돌리는 방법을 보십시오. `php artisan migrate:rollback`은 사용하지 마십시오.

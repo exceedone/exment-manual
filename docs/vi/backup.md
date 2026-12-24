@@ -125,7 +125,7 @@ php artisan exment:backup --target=database,attachment
 - Hãy mở cả `table_definition.sql` bằng trình soạn thảo văn bản và xem dòng cuối có bắt đầu bằng `-- Dump completed` không. Nếu không, việc dump đã dừng giữa chừng: đừng khôi phục từ bản đó.
 - Cập nhật lên 6.2.20 trở lên (với 6.2) hoặc 7.2.9 trở lên (với 7.2), tạo bản sao lưu mới và kiểm tra theo cách tương tự. Với 7.0 và 7.1, hãy kiểm tra mỗi khi sao lưu.
 - Từ v7.2.9, khi mysqldump thất bại hoặc chỉ ghi ra tệp trống, việc sao lưu sẽ thất bại kèm lý do và gợi ý. Việc khôi phục kiểm tra mọi tệp và kết nối trước khi thay đổi cơ sở dữ liệu; nếu kiểm tra không đạt, nó dừng lại với thông báo rằng chưa khôi phục gì và cơ sở dữ liệu không thay đổi. Lỗi của sao lưu tự động được ghi vào log. Khôi phục từ tệp zip sao lưu trống (0 byte) cũng dừng lại như vậy (trước đây báo thành công nhưng không khôi phục gì). Tuy nhiên, tệp không phải 0 byte nhưng bị cắt giữa chừng thì không phải lúc nào cũng bị từ chối, kể cả từ v7.2.9. Với các bản sao lưu tạo bằng phiên bản cũ, hãy kiểm tra như trên trước khi khôi phục.
-- Từ 6.2.24, 7.0.10 và 7.1.7, việc khôi phục cũng dừng trước khi thay đổi cơ sở dữ liệu nếu tệp `.sql` trong bản sao lưu trống hoặc bị cắt giữa chừng.
+- Từ 6.2.24, 7.0.10 và 7.1.7, việc khôi phục cũng dừng trước khi thay đổi cơ sở dữ liệu khi tệp `.sql` trống, hoặc khi phát hiện tệp `.sql` chứa dữ liệu của các bảng bị cắt giữa chừng. Việc `table_definition.sql` bị cắt giữa chừng có thể không được phát hiện: hãy xem dòng cuối của tệp như đã nêu ở trên.
 - Với sao lưu tự động, ở các phiên bản đến 6.2.19, 7.0, 7.1 và đến 7.2.8, lần chạy thất bại cũng được tính vào số bản lưu giữ lại. Nếu thất bại liên tiếp, các bản sao lưu đúng sẽ bị xóa dần từ bản cũ nhất. Thỉnh thoảng hãy kiểm tra cả các tệp zip của sao lưu tự động theo cách tương tự.
 - Hãy chắc chắn nơi lưu bản sao lưu còn dung lượng trống, và so sánh kích thước tệp zip với ngày hôm trước. Nếu đột nhiên nhỏ đi, hãy xem bên trong.
 - Từ 6.2.21, 7.2.10 và 7.3.0, các view của cơ sở dữ liệu không có trong bản sao lưu. Các view của Exment được tạo lại khi khôi phục. Nếu bạn tự tạo view, hãy lưu riêng một bản.
@@ -186,7 +186,7 @@ EXMENT_DB_RESTORE_OPTIONS=--skip-ssl-verify-server-cert
 #### MySQL 8 với local_infile là OFF
 Trên MySQL 8, `local_infile` mặc định là OFF. Khi đó, việc khôi phục ở v7.2.8 trở về trước có thể làm trống các bảng giữa chừng: `LOAD DATA LOCAL INFILE` thất bại sau khi các bảng đã bị thay thế. **Trên máy chủ như vậy, đừng khôi phục bằng v7.2.8 trở về trước; hãy cập nhật lên v7.2.9 trước.**
 
-v7.2.9 kiểm tra điều này trước khi thay đổi cơ sở dữ liệu và dừng lại kèm gợi ý nếu không đạt. Trước khi khôi phục, hãy bật `local_infile` trên máy chủ MySQL (ghi vào my.cnf của máy chủ như dưới đây rồi khởi động lại, hoặc chạy `SET GLOBAL local_infile=1;`).
+Từ 6.2.24, 7.0.10, 7.1.7 và 7.2.9, việc khôi phục kiểm tra điều này trước khi thay đổi cơ sở dữ liệu và dừng lại kèm gợi ý nếu không đạt. Trước khi khôi phục, hãy bật `local_infile` trên máy chủ MySQL (ghi vào my.cnf của máy chủ như dưới đây rồi khởi động lại, hoặc chạy `SET GLOBAL local_infile=1;`).
 
 ~~~
 [mysqld]
@@ -227,7 +227,7 @@ php artisan exment:update
     Bản sao lưu cũng có thể chứa các thông báo đang chờ vào lúc sao lưu: hãy xem lại một lần nữa sau khi quay lại, trước khi chạy worker.
 
 - Sau khi khôi phục, bạn sẽ tự động bị đăng xuất. Hãy đăng nhập bằng ID và mật khẩu của người dùng đã được sao lưu.  
-- Sau khi khôi phục, hãy xem số lượng dữ liệu của các bảng chính có khớp với lúc sao lưu không. Nếu tệp dữ liệu (`.tsv`) của bảng tạo trên màn hình bị cắt giữa chừng, một phần dữ liệu có thể không được khôi phục dù màn hình báo thành công.  
+- Sau khi khôi phục, hãy xem số lượng dữ liệu của các bảng chính và của người dùng có khớp với lúc sao lưu không. Nếu tệp dữ liệu (`.tsv`) của bảng tạo trên màn hình hoặc của người dùng bị cắt giữa chừng, một phần dữ liệu có thể không được khôi phục và có người không đăng nhập được, dù màn hình báo thành công.  
 
 - Từ v7.3.2, "Tệp cấu hình" không chứa các bí mật của `.env` (khóa, mật khẩu, token `EXMENT_`...). Khi khôi phục sang máy chủ khác, hãy đặt chúng vào `.env` của máy chủ đó. Xem [Bảo vệ bí mật](/vi/secrets).
 

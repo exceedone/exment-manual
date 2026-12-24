@@ -219,7 +219,7 @@ Please read the pages of every border between your current version and the newes
 ## 4. Check after the update
 - Press **Ctrl+F5** (super reload) in the browser to load the screens again.
 - Check in "System Setting" → "System version information" that the version is the new one.
-- See whether your main tables have the same number of records as before the update.
+- Check that your main tables have the same number of records as before the update.
 - Open some records and see that the values and the attached files are shown. Also try the pages you use every day once each (lists, new records, saving, printing documents and so on).
 - Run `php artisan migrate:status` on the server and see that nothing is "Pending". If something is, run `php artisan exment:update` again.
 - If you get an error, see [Troubleshooting](/troubleshooting).
@@ -260,6 +260,7 @@ php artisan exment:update
 - While you go back (from `composer install` to the last `exment:update`), pages may answer with an error (500). They open once all the lines have been run.
 - When the version you go back to is 7.2.16 or later (7.2) or 7.3.12 or later (7.3), write the last line as `php artisan exment:update --no-composer`. Without the option, composer updates to the newer version again. This was checked on the 7.2 line, on Linux and Windows.
 - On MySQL 8, when you go back to 6.2, 7.0, 7.1 or a version up to 7.2.8, turn on `local_infile` on the MySQL server before the restore ([Backup](/backup)). When it is off, tables may be left empty.
+- On sites with a queue worker whose `.env` has `QUEUE_CONNECTION=database`: after `exment:restore` and before you start the worker, run `php artisan queue:clear database --queue=default --force`. It keeps mails and webhooks that were waiting when the backup was made from being sent a second time. The other waiting jobs, and what had not been sent yet, are deleted too.
 - Check that you can log in, and the version with `composer show exceedone/exment`. Then start again what you stopped. The folder `vendor.failed` can be deleted after that.
 - Without the copy of `composer.lock`, `composer require` with the number of the version may be refused for an older version with security advisories. If you have a backup of the whole folder, go back to that.
 - After an update to another line (7.2 to 7.3, for example), see "To go back" on the page of that version. Do not use `php artisan migrate:rollback`.

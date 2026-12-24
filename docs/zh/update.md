@@ -19,7 +19,7 @@
 - 点击右上角的［备份］按钮。会生成数据和附件的备份。
 - 点击生成的备份文件，下载保存。
 - 打开下载的 zip，查看文件名以 `.sql` 结尾的文件的大小。如果有 0 字节的文件，说明备份不完整，请重新备份后再更新。详情请看[备份的确认方法](/zh/backup?id=check_backup_db)。
-- 记下主要表的数据件数，以便更新之后比较。
+- 记下主要表的数据条数，以便更新之后比较。
 - 也请把 `composer.json` 和 `composer.lock` 复制到 Exment 文件夹之外。[恢复到更新之前的版本](/zh/update?id=go-back)时需要。
 
 ※ 使用下面的“更新批处理”时，批处理会自动进行备份。
@@ -209,7 +209,7 @@ php artisan exment:update
 ## 4. 更新之后确认
 - 请在浏览器中按 **Ctrl+F5**（强制刷新），重新加载页面。
 - 在“系统设置”→“系统版本信息”中确认是否已成为新版本。
-- 查看主要表的数据件数是否与更新之前相同。
+- 查看主要表的数据条数是否与更新之前相同。
 - 打开几条数据，确认值和附件能正常显示。平时使用的页面（列表、新建、保存、打印单据等）也请各试一次。
 - 在服务器上执行 `php artisan migrate:status`，确认没有“Pending”。如果还有，请再次执行 `php artisan exment:update`。
 - 出现错误时，请看[故障排除](/zh/troubleshooting)。
@@ -242,6 +242,7 @@ php artisan exment:update
 - 恢复过程中（从 `composer install` 到最后的 `exment:update`），页面可能会出错（500）。全部执行完后即可打开。
 - 恢复到 7.2.16 及以上（7.2 系列）或 7.3.12 及以上（7.3 系列）时，请将最后一行写为 `php artisan exment:update --no-composer`。不加此选项时，composer 会再次升级到新版本。这种写法已在 7.2 系列上，于 Linux 和 Windows 确认。
 - 使用 MySQL 8，并且要恢复到 6.2、7.0、7.1 或 7.2.8 及以前的版本时，请在还原之前将 MySQL 服务器的 `local_infile` 设为 ON（[备份](/zh/backup)）。保持 OFF 时，表可能会变空。
+- 使用队列 worker，且 `.env` 中 `QUEUE_CONNECTION` 为 `database` 的站点：在 `exment:restore` 之后、启动 worker 之前，请执行 `php artisan queue:clear database --queue=default --force`。这样可以防止备份时正在等待的邮件和 webhook 再次发送。其他等待中的处理和尚未发送的内容也会被删除。
 - 确认可以登录，并用 `composer show exceedone/exment` 确认版本之后，再启动已停止的处理。之后可以删除 `vendor.failed` 文件夹。
 - 没有 `composer.lock` 的副本时，用 `composer require` 指定版本号的方法，对于有安全公告的旧版本可能会被拒绝。如果有整个文件夹的备份，请恢复到该备份。
 - 跨系列升级后（例如 7.2 → 7.3），请看该版本页面中关于恢复的说明。请不要使用 `php artisan migrate:rollback`。
