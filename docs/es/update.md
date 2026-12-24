@@ -123,6 +123,7 @@ php artisan exment:update
 
 - La segunda línea escribe la lista de nuevo: los números que usted haya puesto en config → audit → ignore desaparecen. Si tiene alguno, escríbalos todos en un solo comando, separados por espacios.
 - Sitios cuyo composer.json aún contiene `aacotroneo/laravel-saml2`: use los comandos de las [notas de la versión](/release_note) (7.1 y 7.0, en inglés) o de [Updating Exment](/update_vs_upgrade) (7.2, en inglés).
+- En un sitio de producción (APP_ENV=production) con Exment 7.1 o 7.0, `php artisan exment:update` pregunta «Are you sure you want to run this command?». La opción preseleccionada es No: pulse y, compruebe que aparece «● Yes» y pulse Intro. Si solo pulsa Intro, aparece «Command cancelled.» y la base de datos no se actualiza: en ese caso, ejecútelo de nuevo.
 
 **Los sitios con 6.2** ejecutan estas tres líneas. No añada `-W` ni use `composer update` sin nombres de paquetes.
 
@@ -132,7 +133,10 @@ composer update exceedone/exment exceedone/laravel-admin
 php artisan exment:update
 ~~~
 
-En todos los casos, compruebe la versión al final: `composer show exceedone/exment`. Si no es la más nueva de su línea, consulte las [notas de la versión](/release_note) (en inglés).
+- Sitios cuyo composer.json aún contiene `aacotroneo/laravel-saml2`: use las cuatro líneas para ellos en las [notas de la versión](/release_note) v6.2.23 (en inglés).
+- En un sitio de producción (APP_ENV=production) con Exment 6.2, `php artisan exment:update` pregunta «Are you sure you want to run this command?». La opción preseleccionada es No: pulse y, compruebe que aparece «● Yes» y pulse Intro. Si solo pulsa Intro, aparece «Command cancelled.» y la base de datos no se actualiza: en ese caso, ejecútelo de nuevo.
+
+En todos los casos, compruebe dos cosas al final: que `php artisan migrate:status` no muestre nada Pending (la versión por sí sola no indica si la base de datos se actualizó) y la versión que muestra `composer show exceedone/exment`. Si no es la más nueva de su línea, consulte las [notas de la versión](/release_note) (en inglés).
 
 - Justo después de salir una versión nueva, puede que todavía no se encuentre. En ese caso, espere de 10 a 20 minutos y ejecútelo otra vez.
 - (Sitios con 7.0 a 7.3) Si `composer update` se detiene con «security advisories», mire config → audit → ignore en composer.json. Si no hay nada, ejecute `composer config audit.ignore PKSA-2q83-1815-s24b` y vuelva a actualizar. Si ya hay identificadores, añada este a la lista para que se conserven (el aviso es de tcpdf; los sitios del zip oficial lo tienen desde el principio). Si se detiene, el sitio sigue en la versión que tenía. Los sitios con 7.3.12 o posterior pueden ejecutar en su lugar `php artisan exment:update`, que lo corrige y actualiza.

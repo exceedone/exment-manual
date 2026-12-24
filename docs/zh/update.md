@@ -123,6 +123,7 @@ php artisan exment:update
 
 - 第 2 行会重新写入编号列表，您自己在 config → audit → ignore 中添加的编号会消失。如果有，请把所有编号用空格分隔，写在同一条命令中。
 - composer.json 中仍有 `aacotroneo/laravel-saml2` 的站点，请使用[发行说明](/release_note)中的命令（7.1、7.0，英文）或 [Updating Exment](/update_vs_upgrade) 中的命令（7.2，英文）。
+- 7.1、7.0 的生产站点（APP_ENV=production）中，`php artisan exment:update` 会询问“Are you sure you want to run this command?”。最初选中的是 No，请按 y，看到显示“● Yes”后再按 Enter。如果直接按 Enter，会显示“Command cancelled.”，数据库不会更新（这时请重新执行）。
 
 **6.2 的站点**执行下面 3 行。不要加 `-W`，也不要使用不写包名的 `composer update`。
 
@@ -132,7 +133,10 @@ composer update exceedone/exment exceedone/laravel-admin
 php artisan exment:update
 ~~~
 
-无论哪种情况，最后都请确认版本：`composer show exceedone/exment`。如果不是该系列的最新版本，请参阅该版本的[发行说明](/release_note)（英文）。
+- composer.json 中仍有 `aacotroneo/laravel-saml2` 的站点，请使用 v6.2.23 [发行说明](/release_note)（英文）中针对这些站点的 4 行。
+- 6.2 的生产站点（APP_ENV=production）中，`php artisan exment:update` 会询问“Are you sure you want to run this command?”。最初选中的是 No，请按 y，看到显示“● Yes”后再按 Enter。如果直接按 Enter，会显示“Command cancelled.”，数据库不会更新（这时请重新执行）。
+
+无论哪种情况，最后都请确认两点：`php artisan migrate:status` 中没有 Pending（只看版本无法知道数据库是否已更新），以及 `composer show exceedone/exment` 显示的版本。如果不是该系列的最新版本，请参阅该版本的[发行说明](/release_note)（英文）。
 
 - 新版本刚发布时，有时还找不到。这时请等 10～20 分钟后再执行一次。
 - （7.0～7.3 的站点）`composer update` 显示“security advisories”并停止时，请查看 composer.json 的 config → audit → ignore。如果没有内容，请执行 `composer config audit.ignore PKSA-2q83-1815-s24b` 后重新更新。如果已经写有编号，请添加到该列表中，以免原有编号丢失（这是关于 tcpdf 的通知；通过官方 zip 安装的站点从一开始就已包含）。即使停止，站点也仍保持原来的版本。7.3.12 及以后的站点也可以直接执行 `php artisan exment:update`，它会修正并更新。

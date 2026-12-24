@@ -123,6 +123,7 @@ php artisan exment:update
 
 - Dòng thứ hai ghi lại danh sách từ đầu: các mã bạn tự thêm trong config → audit → ignore sẽ mất. Nếu có, hãy ghi tất cả các mã trong một lệnh, cách nhau bằng dấu cách.
 - Trang mà composer.json vẫn còn `aacotroneo/laravel-saml2`: hãy dùng các lệnh trong [ghi chú phát hành](/release_note) (7.1 và 7.0, tiếng Anh) hoặc trong [Updating Exment](/update_vs_upgrade) (7.2, tiếng Anh).
+- Trên trang chạy thật (APP_ENV=production) với Exment 7.1 hoặc 7.0, `php artisan exment:update` hỏi "Are you sure you want to run this command?". Lựa chọn ban đầu là No: hãy nhấn y, thấy hiện "● Yes" rồi mới nhấn Enter. Nếu chỉ nhấn Enter, sẽ hiện "Command cancelled." và cơ sở dữ liệu không được cập nhật: khi đó hãy chạy lại.
 
 **Trang đang ở 6.2** chạy ba dòng sau. Không thêm `-W`, và không dùng `composer update` mà không ghi tên gói.
 
@@ -132,7 +133,10 @@ composer update exceedone/exment exceedone/laravel-admin
 php artisan exment:update
 ~~~
 
-Trong mọi trường hợp, cuối cùng hãy kiểm tra phiên bản: `composer show exceedone/exment`. Nếu chưa phải là bản mới nhất của dòng đang dùng, hãy xem [ghi chú phát hành](/release_note) (tiếng Anh) của phiên bản đó.
+- Trang mà composer.json vẫn còn `aacotroneo/laravel-saml2`: hãy dùng bốn dòng dành cho các trang đó trong [ghi chú phát hành](/release_note) của v6.2.23 (tiếng Anh).
+- Trên trang chạy thật (APP_ENV=production) với Exment 6.2, `php artisan exment:update` hỏi "Are you sure you want to run this command?". Lựa chọn ban đầu là No: hãy nhấn y, thấy hiện "● Yes" rồi mới nhấn Enter. Nếu chỉ nhấn Enter, sẽ hiện "Command cancelled." và cơ sở dữ liệu không được cập nhật: khi đó hãy chạy lại.
+
+Trong mọi trường hợp, cuối cùng hãy kiểm tra hai điều: `php artisan migrate:status` không còn Pending (chỉ xem phiên bản thì không biết cơ sở dữ liệu đã được cập nhật hay chưa), và phiên bản do `composer show exceedone/exment` hiển thị. Nếu chưa phải là bản mới nhất của dòng đang dùng, hãy xem [ghi chú phát hành](/release_note) (tiếng Anh) của phiên bản đó.
 
 - Ngay sau khi phát hành, có thể chưa tìm thấy phiên bản mới nhất. Hãy chờ 10–20 phút rồi chạy lại.
 - (Trang 7.0–7.3) Nếu `composer update` dừng với "security advisories", hãy xem config → audit → ignore trong composer.json. Nếu không có gì, chạy `composer config audit.ignore PKSA-2q83-1815-s24b` rồi cập nhật lại. Nếu đã có mã, hãy thêm mã này vào danh sách để các mã cũ không mất (đây là thông báo về tcpdf; trang từ zip chính thức đã có sẵn). Khi bị dừng, trang vẫn ở phiên bản cũ. Trang từ 7.3.12 trở đi có thể chạy luôn `php artisan exment:update`, lệnh này sẽ sửa và cập nhật.

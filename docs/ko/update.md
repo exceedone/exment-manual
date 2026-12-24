@@ -123,6 +123,7 @@ php artisan exment:update
 
 - 두 번째 줄은 번호 목록을 새로 씁니다. config → audit → ignore에 직접 넣은 번호는 없어집니다. 있으면 모든 번호를 공백으로 구분하여 하나의 명령에 쓰십시오.
 - composer.json에 `aacotroneo/laravel-saml2`가 남아 있는 사이트는 [릴리스 노트](/release_note)의 명령(7.1·7.0, 영어)이나 [Updating Exment](/update_vs_upgrade)의 명령(7.2, 영어)을 사용하십시오.
+- 7.1·7.0의 운영 사이트(APP_ENV=production)에서는 `php artisan exment:update`가 "Are you sure you want to run this command?"라고 묻습니다. 처음에는 No가 선택되어 있으므로 y를 눌러 "● Yes"가 된 것을 확인한 뒤 Enter를 누르십시오. 그대로 Enter를 누르면 "Command cancelled."라고 나오고 데이터베이스는 업데이트되지 않습니다(그때는 다시 실행하십시오).
 
 **6.2 사이트**는 다음 3줄입니다. `-W`는 붙이지 않습니다. 패키지 이름을 쓰지 않는 `composer update`도 사용하지 않습니다.
 
@@ -132,7 +133,10 @@ composer update exceedone/exment exceedone/laravel-admin
 php artisan exment:update
 ~~~
 
-어느 경우든 마지막에 버전을 확인하십시오: `composer show exceedone/exment`. 해당 계열의 최신 버전이 아니면 그 버전의 [릴리스 노트](/release_note)(영어)를 보십시오.
+- composer.json에 `aacotroneo/laravel-saml2`가 남아 있는 사이트는 v6.2.23 [릴리스 노트](/release_note)(영어)에 있는 해당 사이트용 4줄을 사용하십시오.
+- 6.2의 운영 사이트(APP_ENV=production)에서는 `php artisan exment:update`가 "Are you sure you want to run this command?"라고 묻습니다. 처음에는 No가 선택되어 있으므로 y를 눌러 "● Yes"가 된 것을 확인한 뒤 Enter를 누르십시오. 그대로 Enter를 누르면 "Command cancelled."라고 나오고 데이터베이스는 업데이트되지 않습니다(그때는 다시 실행하십시오).
+
+어느 경우든 마지막에 두 가지를 확인하십시오. `php artisan migrate:status`에 Pending이 없는 것(버전만으로는 데이터베이스가 업데이트되었는지 알 수 없습니다)과 `composer show exceedone/exment`의 버전입니다. 해당 계열의 최신 버전이 아니면 그 버전의 [릴리스 노트](/release_note)(영어)를 보십시오.
 
 - 새 버전이 나온 직후에는 아직 찾지 못할 수 있습니다. 그때는 10~20분 기다린 뒤에 다시 실행하십시오.
 - (7.0~7.3 사이트) `composer update`가 "security advisories"로 멈출 때는 composer.json의 config → audit → ignore를 보세요. 아무것도 없으면 `composer config audit.ignore PKSA-2q83-1815-s24b`를 실행한 뒤 다시 합니다. 이미 번호가 있으면 지워지지 않도록 그 목록에 추가하세요(tcpdf에 관한 알림입니다. 공식 zip 사이트에는 처음부터 들어 있습니다). 멈춰도 사이트는 이전 버전 그대로입니다. 7.3.12 이후 사이트는 그대로 `php artisan exment:update`를 실행해도 이를 고쳐서 업데이트합니다.

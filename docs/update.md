@@ -31,7 +31,7 @@ It depends on your current version and the version you want.
 | Current version | What to do |
 |---|---|
 | **Within 6.2** (6.2.x → 6.2.23) | Not "v6.x or lower to v7" below. Use the commands (three lines) of v6.2.23 in the [release notes](/release_note), or "D. Replacing the files with the zip" below |
-| **Within 7.0 or 7.1** (7.0.x → 7.0.9, 7.1.x → 7.1.6) | Not a plain `composer update`: use the commands of v7.0.9 or v7.1.6 in the [release notes](/release_note), or "D. Replacing the files with the zip" below |
+| **Within 7.0 or 7.1** (7.0.x → 7.0.9, 7.1.x → 7.1.6) | Not a plain `composer update`: use the four lines in "B. By commands" below, the commands of v7.0.9 or v7.1.6 in the [release notes](/release_note), or "D. Replacing the files with the zip" below |
 | **v7.x** (a newer v7) | The "[usual update](/update?id=The-usual-update)" below. <span class="red bold">But v7.2.x → v7.3.0 or higher: see [Update to v7.3](/update/v7_3_0)</span> (depending on composer.json, `composer update` alone may stay on v7.2) |
 | **v6.x or lower to v7** | First the steps in "[Updating from an old version](/update?id=Updating-from-an-old-version)" below |
 
@@ -132,6 +132,7 @@ php artisan exment:update
 
 - The second line writes the list anew: numbers that you have put into config → audit → ignore yourself disappear. If you have any, write all of them in one command, separated by spaces.
 - Sites that still have `aacotroneo/laravel-saml2` in composer.json: use the commands in the [release notes](/release_note) (7.1 and 7.0) or in [Updating Exment](/update_vs_upgrade) (7.2).
+- On a production site (APP_ENV=production) with Exment 7.1 or 7.0, `php artisan exment:update` asks "Are you sure you want to run this command?". No is preselected: press y, see that it shows "● Yes", then Enter. With Enter alone it says "Command cancelled." and the database is not updated: run it again then.
 
 **Sites on 6.2** run these three lines. Do not add `-W`, and do not run a plain `composer update`.
 
@@ -141,7 +142,10 @@ composer update exceedone/exment exceedone/laravel-admin
 php artisan exment:update
 ~~~
 
-In all cases, look at the version at the end: `composer show exceedone/exment`. If it is not the newest one of your line, see the [release notes](/release_note) of that version.
+- Sites that still have `aacotroneo/laravel-saml2` in composer.json: use the four lines for them in the [release notes](/release_note) of v6.2.23.
+- On a production site (APP_ENV=production) with Exment 6.2, `php artisan exment:update` asks "Are you sure you want to run this command?". No is preselected: press y, see that it shows "● Yes", then Enter. With Enter alone it says "Command cancelled." and the database is not updated: run it again then.
+
+In all cases, check two things at the end: `php artisan migrate:status` shows nothing Pending (the version alone does not show whether the database was updated), and `composer show exceedone/exment` shows the version. If it is not the newest one of your line, see the [release notes](/release_note) of that version.
 
 - Right after a release, the newest version may not be found yet. Wait 10 to 20 minutes and run the commands again.
 - (Sites on 7.0 to 7.3) If `composer update` stops with "security advisories", look at config → audit → ignore in composer.json. If there is nothing, run `composer config audit.ignore PKSA-2q83-1815-s24b` and run the update again. If there are ids already, add this one to the list so that they are kept (the advisory is about tcpdf; sites from the official zip have it from the start). The site stays on the version it had when it stops. Sites on 7.3.12 or later may instead go on to `php artisan exment:update`, which corrects it and updates.
