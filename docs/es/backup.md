@@ -115,6 +115,8 @@ php artisan exment:backup --target=database,attachment
 ~~~
 
 
+<a id="check-backup-db"></a>
+
 <h3 id="check_backup_db"><a href="#/es/backup?id=check_backup_db" data-id="check_backup_db" class="anchor"><span>Comprobar que una copia de seguridad contiene la base de datos</span></a></h3>
 
 En las versiones hasta 6.2.19, en 7.0 y 7.1, y hasta 7.2.8, con algunas combinaciones del cliente mysqldump y el servidor de base de datos, una copia de seguridad podía guardarse sin la base de datos aunque se mostraba como correcta (los archivos `.sql` tienen 0 bytes). Por ejemplo: las herramientas cliente de MariaDB desde 11.4 con un servidor MySQL 8 que usa su certificado autofirmado, o con un servidor MariaDB sin TLS. Lo mismo ocurre siempre que mysqldump falla. **Al restaurar una copia así, en 6.2, 7.0, 7.1 y hasta 7.2.8 quedan vacías tablas como las de los usuarios y la configuración, sin ningún error.**

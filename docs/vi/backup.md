@@ -115,6 +115,8 @@ php artisan exment:backup --target=database,attachment
 ~~~
 
 
+<a id="check-backup-db"></a>
+
 <h3 id="check_backup_db"><a href="#/vi/backup?id=check_backup_db" data-id="check_backup_db" class="anchor"><span>Kiểm tra bản sao lưu có cơ sở dữ liệu hay không</span></a></h3>
 
 Ở các phiên bản đến 6.2.19, 7.0, 7.1 và đến 7.2.8, với một số tổ hợp giữa trình khách mysqldump và máy chủ cơ sở dữ liệu, bản sao lưu có thể được lưu mà không có cơ sở dữ liệu dù màn hình báo thành công (các tệp `.sql` có 0 byte). Ví dụ: công cụ trình khách MariaDB từ 11.4 với máy chủ MySQL 8 dùng chứng chỉ tự ký, hoặc với máy chủ MariaDB không có TLS. Điều tương tự xảy ra mỗi khi mysqldump thất bại. **Ở 6.2, 7.0, 7.1 và đến 7.2.8, khôi phục từ bản sao lưu như vậy sẽ làm trống các bảng như người dùng và thiết lập mà không báo lỗi.**

@@ -115,6 +115,8 @@ php artisan exment:backup --target=database,attachment
 ~~~
 
 
+<a id="check-backup-db"></a>
+
 <h3 id="check_backup_db"><a href="#/de/backup?id=check_backup_db" data-id="check_backup_db" class="anchor"><span>Prüfen, ob eine Sicherung die Datenbank enthält</span></a></h3>
 
 In den Versionen bis 6.2.19, in 7.0 und 7.1 sowie bis 7.2.8 konnte bei manchen Kombinationen aus mysqldump-Client und Datenbankserver eine Sicherung ohne die Datenbank gespeichert werden, obwohl sie als erfolgreich angezeigt wurde (die `.sql`-Dateien haben 0 Byte). Zum Beispiel: die MariaDB-Client-Tools ab 11.4 mit einem MySQL-8-Server mit selbstsigniertem Zertifikat oder mit einem MariaDB-Server ohne TLS. Dasselbe geschieht immer, wenn mysqldump fehlschlägt. **Wird eine solche Sicherung wiederhergestellt, sind bei 6.2, 7.0, 7.1 und bis 7.2.8 Tabellen wie die der Benutzer und der Einstellungen danach leer, ohne Fehlermeldung.**

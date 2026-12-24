@@ -115,6 +115,8 @@ php artisan exment:backup --target=database,attachment
 ~~~
 
 
+<a id="check-backup-db"></a>
+
 <h3 id="check_backup_db"><a href="#/zh/backup?id=check_backup_db" data-id="check_backup_db" class="anchor"><span>确认备份中是否包含数据库</span></a></h3>
 
 在 6.2.19 及之前、7.0、7.1，以及 7.2.8 及之前的版本中，根据 mysqldump 客户端与数据库服务器的组合，备份有时显示“成功”却没有包含数据库（`.sql` 文件为 0 字节）。例如：MariaDB 11.4 及以后的客户端工具，与使用自签名证书的 MySQL 8，或与没有 TLS 的 MariaDB 组合时。mysqldump 失败时也会发生同样的情况。**在 6.2、7.0、7.1 以及 7.2.8 及之前的版本中，用这样的备份还原时，不会报错，但用户、设置等表会被清空。**

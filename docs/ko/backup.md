@@ -115,6 +115,8 @@ php artisan exment:backup --target=database,attachment
 ~~~
 
 
+<a id="check-backup-db"></a>
+
 <h3 id="check_backup_db"><a href="#/ko/backup?id=check_backup_db" data-id="check_backup_db" class="anchor"><span>백업에 DB가 들어 있는지 확인하기</span></a></h3>
 
 6.2.19까지, 7.0, 7.1, 7.2.8까지의 버전에서는 mysqldump 클라이언트와 데이터베이스 서버의 조합에 따라, 백업이 「성공」으로 표시되어도 데이터베이스가 들어 있지 않은 경우가 있었습니다(`.sql` 파일이 0바이트). 예: MariaDB 11.4 이후의 클라이언트 도구와 자체 서명 인증서를 쓰는 MySQL 8, 또는 TLS가 없는 MariaDB의 조합입니다. mysqldump가 실패할 때도 같은 일이 일어납니다. **이런 백업으로 복원하면, 6.2·7.0·7.1과 7.2.8까지의 버전에서는 오류 없이 사용자·설정 등의 테이블이 비게 됩니다.**
