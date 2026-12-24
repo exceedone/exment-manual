@@ -109,7 +109,7 @@ Batch lần lượt làm các việc sau.
 - Thường gặp nhất là người dùng cơ sở dữ liệu thiếu quyền: xem [các quyền cần thiết và lệnh cấp quyền](/vi/backup?id=backup-db-rights).
 - Nếu không cấp quyền được (ví dụ trên máy chủ thuê), hãy sao lưu cơ sở dữ liệu bằng cách khác như phpMyAdmin, rồi cập nhật theo "B. Bằng lệnh" ở dưới.
 - Nếu bản sao lưu được đặt trên S3, FTP hoặc SFTP, batch không xem được bên trong: batch hiện một dòng thông báo rồi tiếp tục cập nhật. Hãy tự kiểm tra theo [cách kiểm tra bản sao lưu](/vi/backup?id=check_backup_db).
-- Batch cập nhật Exment 6.2, 7.0, 7.1, 7.2 và 7.3, mỗi bản trong dòng của nó. Với phiên bản khác (8.0, bản phát triển, v.v.) hoặc khi không biết phiên bản, batch dừng trước khi cập nhật.
+- Batch cập nhật Exment 6.2, 7.0, 7.1, 7.2 và 7.3, mỗi bản trong dòng của nó. Với phiên bản khác (bản phát triển, v.v.) hoặc khi không biết phiên bản, batch dừng trước khi cập nhật.
 - Không thể chạy hai batch cùng lúc trong cùng một thư mục (bản cho Linux, Mac, Xserver, Sakura). Khi đang chạy, trong thư mục Exment có thư mục `exment-update.lock`; khi kết thúc nó được xóa. Nếu batch bị buộc dừng (ví dụ máy chủ ngừng), thư mục này còn lại. Nếu nó cũ hơn 12 giờ, lần chạy sau hiện một dòng thông báo rồi tiếp tục cập nhật. Trước đó, batch chỉ hiện "Another run of this script is going on …" mà không làm gì. Nếu muốn chạy ngay, hãy chắc chắn không có batch nào đang chạy, chạy `rm -r exment-update.lock` trong thư mục Exment, rồi chạy lại batch. Batch cho Windows cũng không chạy hai lần cùng lúc; dù bị buộc dừng cũng không còn lại gì cần xóa.
 - Khi việc cập nhật bị ngắt giữa chừng và Exment không khởi động được, hãy chạy lại batch: những việc cần làm sẽ được hiện ra (bản cho Linux, Xserver, Sakura đưa về các gói trước đó, bản cho Windows cài lại các gói mới). Hãy làm theo rồi chạy batch thêm một lần. Trang vốn không có `composer.lock` không trở về phiên bản trước; lần chạy tiếp theo sẽ hoàn tất việc cập nhật.
 - Khi `composer update` trước đó bị ngắt giữa chừng và phiên bản trong `composer.lock` khác dòng với Exment đang cài, batch dừng trước khi cập nhật và hiện cách tiếp tục. Hãy làm theo rồi chạy lại batch.
@@ -234,6 +234,7 @@ php artisan exment:restore (tên tệp zip) --yes
 php artisan exment:update
 ~~~
 
+- Trên Xserver, hãy thêm cả `--ignore-platform-reqs` vào `composer install`.
 - **Khi trở về phiên bản 6.2:** sau `composer install` và trước khi khôi phục, hãy chạy một dòng lệnh ở [Trước khi khôi phục trên 6.2](/vi/backup?id=restore-emoji-62).
 - Dòng cuối `php artisan exment:update`: trên trang chính thức (APP_ENV=production), khi được hỏi hãy trả lời yes. Đừng bỏ qua: tệp màn hình của phiên bản mới sẽ còn lại và các trang sau khi đăng nhập có thể báo lỗi (500).
 - Trong khi đang trở về (từ `composer install` đến `exment:update` cuối cùng), các trang có thể báo lỗi (500). Khi chạy xong tất cả các dòng thì trang mở được.

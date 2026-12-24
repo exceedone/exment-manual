@@ -109,7 +109,7 @@ ExmentUpdateWindows.bat
 - 常见的原因是数据库用户缺少权限，请看[所需权限与授予权限的命令](/zh/backup?id=backup-db-rights)。
 - 无法授予权限时（租用服务器等），请用 phpMyAdmin 等其他方法备份数据库，然后按下面的“B. 用命令进行”更新。
 - 把备份放在 S3、FTP、SFTP 等位置的站点，批处理无法查看其内容，会显示一行提示并继续更新。请按[备份的确认方法](/zh/backup?id=check_backup_db)自行确认。
-- 可以更新的是 Exment 6.2、7.0、7.1、7.2、7.3，并且只在各自的系列内更新。如果是其他版本（8.0、开发版等）或无法得知版本，会在更新之前停止。
+- 可以更新的是 Exment 6.2、7.0、7.1、7.2、7.3，并且只在各自的系列内更新。如果是其他版本（开发版等）或无法得知版本，会在更新之前停止。
 - 同一文件夹中不能同时运行 2 个（Linux、Mac、Xserver、Sakura 用）。运行期间，Exment 的文件夹中会有 `exment-update.lock` 文件夹，结束后会删除。被强制结束时（例如服务器停机）它会留下。超过 12 小时的，会显示一行提示并继续更新。在此之前运行时，只显示“Another run of this script is going on …”，不做任何处理。需要立即运行时，请确认没有其他批处理在运行，然后在 Exment 的文件夹中执行 `rm -r exment-update.lock`，再重新运行。Windows 用的批处理同样不能同时运行 2 个；即使被强制结束，也不会留下需要删除的内容。
 - 更新中途中断、Exment 无法启动时，再次运行批处理，会显示应执行的操作（Linux、Xserver、Sakura 用的会恢复原有软件包，Windows 用的会重新安装新的软件包）。请照此执行，然后再运行一次。原来没有 `composer.lock` 的站点不会回到以前的版本，下次运行时会完成更新。
 - 之前的 `composer update` 中途中断、`composer.lock` 中的版本与已安装的 Exment 属于不同系列时，会在更新之前停止，并显示继续的方法。请照此执行，然后再运行一次。
@@ -234,6 +234,7 @@ php artisan exment:restore (zip文件名) --yes
 php artisan exment:update
 ~~~
 
+- 在 Xserver 上，`composer install` 还要加上 `--ignore-platform-reqs`。
 - **恢复到 6.2 的版本时：** 请在 `composer install` 之后、还原之前，执行[在 6.2 上还原之前](/zh/backup?id=restore-emoji-62)中的 1 行命令。
 - 最后的 `php artisan exment:update`：在正式站点（APP_ENV=production）上询问时，请回答 yes。请不要省略。否则新版本的页面文件会留下，登录后的页面可能会出错（500）。
 - 恢复过程中（从 `composer install` 到最后的 `exment:update`），页面可能会出错（500）。全部执行完后即可打开。

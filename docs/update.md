@@ -116,7 +116,7 @@ The batch does these in order.
 - Often the database user lacks a right: see [the rights needed and the command that grants them](/backup?id=backup-db-rights).
 - If you cannot grant rights (on a hosted server, for example), back up the database in another way, such as phpMyAdmin, and update with "B. By commands" below.
 - On a site that keeps its backups on S3, FTP or SFTP, the batch cannot look inside: it shows one line about this and goes on with the update. Check the backup yourself as described in [Check that a backup has the database](/backup?id=check_backup_db).
-- It updates Exment 6.2, 7.0, 7.1, 7.2 and 7.3, each within its line. With another version (8.0, a development version and so on), or when the version is not known, it stops before the update.
+- It updates Exment 6.2, 7.0, 7.1, 7.2 and 7.3, each within its line. With another version (a development version, for example), or when the version is not known, it stops before the update.
 - Two runs in the same folder at the same time are not possible (the batches for Linux, Mac, Xserver and Sakura). During a run there is a folder `exment-update.lock` in the folder of Exment; it is removed at the end. After a run that was ended by force (the server went down, for example) it stays. When it is older than 12 hours, the next run says so in one line and goes on with the update. Until then a run only says "Another run of this script is going on …". To run it at once, make sure that no run is going on, run `rm -r exment-update.lock` in the folder of Exment, and start the batch again. The batch for Windows does not run twice at the same time either; after an end by force nothing stays that you have to remove.
 - When an update was cut off and Exment does not start any more, run the batch again: it shows what to do (the batches for Linux, Xserver and Sakura go back to the earlier packages, the one for Windows installs the new packages again). Do that, then run the batch once more. A site that had no `composer.lock` does not go back to the earlier version; the next run finishes the update.
 - When an earlier `composer update` was cut off and the version in `composer.lock` is of another line than the Exment that is installed, the batch stops before the update and shows how to go on. Do that, then run the batch again.
@@ -252,6 +252,7 @@ php artisan exment:restore (zip file name) --yes
 php artisan exment:update
 ~~~
 
+- On Xserver, add `--ignore-platform-reqs` to `composer install`, too.
 - **When you go back to a version of 6.2:** after `composer install` and before the restore, run the line in [Before you restore on 6.2](/backup?id=restore-emoji-62).
 - The last line, `php artisan exment:update`: on a production site (APP_ENV=production) answer yes when it asks. Do not leave it out: files of the screens of the newer version would stay, and pages after signing in may answer with an error (500).
 - While you go back (from `composer install` to the last `exment:update`), pages may answer with an error (500). They open once all the lines have been run.
