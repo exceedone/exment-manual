@@ -188,6 +188,27 @@ docker compose -f docker-compose.mysql.yml exec -T mysql sh -c 'MYSQL_PWD="$MYSQ
 
 ダンプのあとに足されたテーブルは、戻しても消えずに残ります。
 
+<a id="mysqldump-mariadb"></a>
+
+#### 自分で mysqldump を使うとき（MariaDB のサーバー）
+MariaDB のサーバーに、行の多いテーブルのダンプを戻すと、戻し終わったあとも、データベースの CPU の使用率が高いまま下がらないことがあります。MariaDB 10.6 では、メモリーを使い切って、データベースが止まることもあります。検索インデックスを使った列のあるテーブルで起きます。Exment の不具合ではなく、MariaDB の動きです。
+
+- ダンプを取るときに、**`--skip-add-locks` を付けてください。** MariaDB 10.6・10.11・11.4 で確かめたところ、付けると起きませんでした。
+- `mysqldump` がないときは、`mariadb-dump` を使ってください。オプションは同じです。
+- Exment のバックアップとリストアでは起きませんでした（MariaDB 10.6・10.11 で確認）。
+- MySQL のサーバーでは、付ける必要はありません。
+
+~~~
+mysqldump -h (サーバー) -u root -p --single-transaction --routines --triggers --hex-blob --default-character-set=utf8mb4 --skip-add-locks --result-file=exment.sql exment_database
+~~~
+
+もう取ってあるダンプは、テーブルをロックする行を抜きながら戻します。Linux の端末で実行してください。元のファイルは変わらず、戻るデータも同じです（MariaDB 10.6・10.11・11.4 で確認）。
+
+~~~
+# 戻す（今のデータは上書きされて、なくなります）
+sed -e '/^LOCK TABLES `.*` WRITE;$/d' -e '/^UNLOCK TABLES;$/d' exment.sql | mariadb -h (サーバー) -u root -p --default-character-set=utf8mb4 exment_database
+~~~
+
 #### mysqldump・mysql にオプションを渡す
 クライアントとサーバーで TLS の設定が合わないときは、`.env` でオプションを足せます（v7.2.9 から）。
 

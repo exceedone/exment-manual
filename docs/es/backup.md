@@ -161,6 +161,27 @@ docker compose -f docker-compose.mysql.yml exec -T mysql sh -c 'MYSQL_PWD="$MYSQ
 
 Las tablas añadidas después del volcado se quedan al restaurarlo.
 
+<a id="mysqldump-mariadb"></a>
+
+#### Si usa mysqldump por su cuenta (servidor MariaDB)
+Al cargar en un servidor MariaDB el volcado de una tabla con muchas filas, el uso de CPU de la base de datos puede seguir alto incluso después de terminar la carga. En MariaDB 10.6, la base de datos también puede agotar la memoria y detenerse. Ocurre con tablas que tienen una columna con índice de búsqueda. Es un comportamiento de MariaDB, no un error de Exment.
+
+- **Añada `--skip-add-locks`** al hacer el volcado. En nuestras pruebas con MariaDB 10.6, 10.11 y 11.4 no ocurrió con esta opción.
+- Si no existe `mysqldump`, use `mariadb-dump`. Las opciones son las mismas.
+- No ocurrió con la copia de seguridad y la restauración de Exment (comprobado en MariaDB 10.6 y 10.11).
+- Para un servidor MySQL no hace falta esta opción.
+
+~~~
+mysqldump -h (servidor) -u root -p --single-transaction --routines --triggers --hex-blob --default-character-set=utf8mb4 --skip-add-locks --result-file=exment.sql exment_database
+~~~
+
+Si ya tiene un volcado, omita al cargarlo las líneas que bloquean las tablas. Ejecute esto en una terminal de Linux. El archivo no cambia y los datos cargados son los mismos (comprobado en MariaDB 10.6, 10.11 y 11.4).
+
+~~~
+# restaurarlo (los datos actuales se sobrescriben y se pierden)
+sed -e '/^LOCK TABLES `.*` WRITE;$/d' -e '/^UNLOCK TABLES;$/d' exment.sql | mariadb -h (servidor) -u root -p --default-character-set=utf8mb4 exment_database
+~~~
+
 #### Opciones para mysqldump y mysql
 Si la configuración TLS del cliente y del servidor no coincide, puede añadir opciones en `.env` (desde v7.2.9).
 

@@ -174,6 +174,8 @@ El servidor antiguo no se toca, por lo que es el método más seguro. El nuevo p
    mysqldump -h (servidor antiguo) -u root -p --single-transaction --routines --triggers --hex-blob --default-character-set=utf8mb4 --result-file=exment.sql exment_database
    ~~~
 
+   **Si hace el volcado de un servidor MariaDB**, añada también `--skip-add-locks` ([detalles](/es/backup?id=mysqldump-mariadb)).
+
 4. Cree en el servidor nuevo una base de datos vacía y el usuario.
 
    ~~~

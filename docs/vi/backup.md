@@ -161,6 +161,27 @@ docker compose -f docker-compose.mysql.yml exec -T mysql sh -c 'MYSQL_PWD="$MYSQ
 
 Các bảng được thêm sau khi lấy dump vẫn còn khi khôi phục.
 
+<a id="mysqldump-mariadb"></a>
+
+#### Khi bạn tự dùng mysqldump (máy chủ MariaDB)
+Khi nạp dump của bảng có nhiều dòng vào máy chủ MariaDB, mức dùng CPU của cơ sở dữ liệu có thể vẫn cao dù đã nạp xong. Trên MariaDB 10.6, cơ sở dữ liệu còn có thể dùng hết bộ nhớ và dừng lại. Việc này xảy ra với bảng có cột dùng chỉ mục tìm kiếm. Đây là hoạt động của MariaDB, không phải lỗi của Exment.
+
+- Khi lấy dump, **hãy thêm `--skip-add-locks`.** Khi chúng tôi kiểm tra trên MariaDB 10.6, 10.11 và 11.4, có tùy chọn này thì không xảy ra.
+- Nếu không có `mysqldump`, hãy dùng `mariadb-dump`. Các tùy chọn giống nhau.
+- Với chức năng sao lưu và khôi phục của Exment thì không xảy ra (đã kiểm tra trên MariaDB 10.6 và 10.11).
+- Với máy chủ MySQL thì không cần tùy chọn này.
+
+~~~
+mysqldump -h (máy chủ) -u root -p --single-transaction --routines --triggers --hex-blob --default-character-set=utf8mb4 --skip-add-locks --result-file=exment.sql exment_database
+~~~
+
+Với bản dump đã có, hãy bỏ các dòng khóa bảng trong khi nạp. Chạy trong terminal Linux. Tệp gốc không bị thay đổi và dữ liệu nạp vào vẫn giống như cũ (đã kiểm tra trên MariaDB 10.6, 10.11 và 11.4).
+
+~~~
+# khôi phục (dữ liệu hiện tại bị ghi đè và mất)
+sed -e '/^LOCK TABLES `.*` WRITE;$/d' -e '/^UNLOCK TABLES;$/d' exment.sql | mariadb -h (máy chủ) -u root -p --default-character-set=utf8mb4 exment_database
+~~~
+
 #### Truyền tùy chọn cho mysqldump và mysql
 Khi cài đặt TLS của trình khách và máy chủ không khớp, bạn có thể thêm tùy chọn trong `.env` (từ v7.2.9).
 

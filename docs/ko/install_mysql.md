@@ -174,6 +174,8 @@ MySQL5.7이 이미 들어 있는지 없는지에 따라 절차가 다릅니다.
    mysqldump -h (이전 서버) -u root -p --single-transaction --routines --triggers --hex-blob --default-character-set=utf8mb4 --result-file=exment.sql exment_database
    ~~~
 
+   **MariaDB 서버의 덤프를 만들 때**는 `--skip-add-locks`도 붙이십시오([자세히](/ko/backup?id=mysqldump-mariadb)).
+
 4. 새 서버에 빈 데이터베이스와 사용자를 만듭니다.
 
    ~~~
