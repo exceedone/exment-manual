@@ -270,7 +270,7 @@ Chi tiết vui lòng xem "Các loại khóa chính" ở dưới.
 
 
 ### Khi nhập tệp được xuất từ trang khác
-Không nhập nguyên tệp được xuất từ trang khác vào bảng đã có dữ liệu. Số ID ở mỗi trang là khác nhau, nên dữ liệu không liên quan có thể bị ghi đè, hoặc ID của dữ liệu hiện có bị thay đổi và các dòng chi tiết bị tách khỏi dữ liệu cha. Trước khi nhập, hãy luôn sao lưu.
+Không nhập nguyên tệp được xuất từ trang khác vào bảng đã có dữ liệu. Số ID ở mỗi trang là khác nhau, nên dữ liệu không liên quan có thể bị ghi đè, hoặc ID của dữ liệu hiện có bị thay đổi và các dòng chi tiết bị tách khỏi dữ liệu cha. Dù dữ liệu bị ghi đè, màn hình vẫn có thể không báo lỗi mà chỉ hiển thị "Nhập thành công!". Trước khi nhập, hãy luôn sao lưu.
 
 Bạn có thể nhập vào bảng trống với khóa chính là "ID" (khi các bảng chi tiết, bảng đối ứng của "n:n" và thùng rác cũng trống). Hãy nhập các bảng được tham chiếu trước. Cột tệp không được nhập. Cột chọn người dùng có thể thành người khác, vì số ở mỗi trang là khác nhau.
 
