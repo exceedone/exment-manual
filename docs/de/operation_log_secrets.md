@@ -21,8 +21,8 @@ Nach dem Update auf v6.2.24, v7.0.10, v7.1.7, v7.2.19 oder v7.3.22 enthalten neu
 - **Teilweise gespeichert**: ein Teil des Passworts von Personen, deren Passwort ein doppeltes Anführungszeichen (") enthält, beim Anmelden (auch bei Tippfehlern) oder beim Ändern des Passworts. Passwörter ohne doppeltes Anführungszeichen wurden nicht gespeichert.
 
 ### 7.0 bis 7.2
-- Auch bei den Anfangseinstellungen: die Webhook-URL der Benachrichtigungseinstellungen und der Schlüssel der CRUD-API eines Plugins
-- Nur auf Websites, die `operation_log.mask_columns` oder `operation_log.mask_columns_by_uri` in `config/exment.php` gekürzt haben: die aus der Liste entfernten geheimen Werte (das E-Mail-Passwort, der private Schlüssel von SAML, die geheimen Werte von OAuth und reCAPTCHA, die beim Abruf eines API-Tokens gesendeten geheimen Werte usw.)
+- Auch bei den Anfangseinstellungen: die Webhook-URL der Benachrichtigungseinstellungen
+- Nur auf Websites, die `operation_log.mask_columns` oder `operation_log.mask_columns_by_uri` in `config/exment.php` gekürzt haben: die aus der Liste entfernten geheimen Werte (das E-Mail-Passwort, der Schlüssel der CRUD-API eines Plugins, der private Schlüssel von SAML, die geheimen Werte von OAuth und reCAPTCHA, die beim Abruf eines API-Tokens gesendeten geheimen Werte usw.)
 
 ## Was zu tun ist, in dieser Reihenfolge
 ### 1. Zuerst aktualisieren
@@ -55,9 +55,10 @@ Der Befehl löscht **alle** Einträge des Vorgangsprotokolls, auch die des heuti
 
 **Auf der Seite (wenn Sie keine Befehle verwenden können; ab 6.2.10, ab 7.0.0)**
 
-1. Stellen Sie auf der Seite „Vorgangsprotokoll“ unter „Vorgangsprotokolle automatisch löschen“ die „Aufbewahrungsdauer der Protokolle (Tage)“ auf 1. Wenn „Ausführungsminute“ auf einen anderen Wert als 0 eingestellt ist, leeren Sie das Feld (sonst läuft das automatische Löschen nicht).
-2. Prüfen Sie zwei Tage nach dem Update, ob die Einträge bis zum Tag des Updates verschwunden sind.
-3. Stellen Sie die „Aufbewahrungsdauer der Protokolle (Tage)“ wieder auf den vorherigen Wert.
+1. Notieren Sie auf der Seite „Vorgangsprotokoll“ unter „Vorgangsprotokolle automatisch löschen“ die jetzigen Einstellungen (ein oder aus und die in Schritt 2 genannten Felder).
+2. Schalten Sie „Vorgangsprotokolle automatisch löschen“ ein und stellen Sie die „Aufbewahrungsdauer der Protokolle (Tage)“ auf 1. Leeren Sie „Ausführungswochentag“, „Ausführungsmonat“, „Ausführungstag“, „Ausführungsstunde“ und „Ausführungsminute“, und speichern Sie (ist ein Feld ausgefüllt, läuft das Löschen nur zu einer passenden Zeit).
+3. Prüfen Sie zwei Tage nach dem Update, ob die Einträge bis zum Tag des Updates verschwunden sind.
+4. Stellen Sie die notierten Einstellungen wieder her.
 
 Das automatische Löschen wird vom Zeitplaner des Servers ausgeführt (`php artisan schedule:run` in cron).
 

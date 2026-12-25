@@ -21,8 +21,8 @@ Sau khi cập nhật lên v6.2.24, v7.0.10, v7.1.7, v7.2.19 hoặc v7.3.22, các
 - **Còn một phần**: một phần mật khẩu của những người có dấu ngoặc kép (") trong mật khẩu, khi họ đăng nhập (kể cả khi gõ sai) hoặc đổi mật khẩu. Mật khẩu không có dấu ngoặc kép không bị ghi lại.
 
 ### 7.0 đến 7.2
-- Kể cả với thiết lập ban đầu: URL Webhook của thiết lập thông báo và khóa của API CRUD của plugin
-- Chỉ những trang web đã rút ngắn `operation_log.mask_columns` hoặc `operation_log.mask_columns_by_uri` trong `config/exment.php`: các thông tin mật đã bị bỏ khỏi danh sách (mật khẩu email, khóa riêng của SAML, thông tin mật của OAuth và reCAPTCHA, thông tin mật được gửi khi lấy token API, v.v.)
+- Kể cả với thiết lập ban đầu: URL Webhook của thiết lập thông báo
+- Chỉ những trang web đã rút ngắn `operation_log.mask_columns` hoặc `operation_log.mask_columns_by_uri` trong `config/exment.php`: các thông tin mật đã bị bỏ khỏi danh sách (mật khẩu email, khóa của API CRUD của plugin, khóa riêng của SAML, thông tin mật của OAuth và reCAPTCHA, thông tin mật được gửi khi lấy token API, v.v.)
 
 ## Những việc cần làm, theo thứ tự này
 ### 1. Cập nhật trước
@@ -55,9 +55,10 @@ Lệnh này xóa **toàn bộ** nhật ký thao tác, kể cả của ngày hôm
 
 **Xóa trên màn hình (khi không dùng được lệnh; từ 6.2.10, từ 7.0.0)**
 
-1. Ở "Tự động xóa nhật ký thao tác" trên màn hình "Nhật ký thao tác", đặt "Thời gian lưu nhật ký (ngày)" thành 1. Nếu "Phút thực hiện" đang khác 0, hãy để trống (nếu khác 0, việc xóa tự động không chạy).
-2. Hai ngày sau khi cập nhật, kiểm tra xem các bản ghi đến ngày cập nhật đã mất chưa.
-3. Đưa "Thời gian lưu nhật ký (ngày)" về giá trị cũ.
+1. Ở "Tự động xóa nhật ký thao tác" trên màn hình "Nhật ký thao tác", ghi lại thiết lập hiện tại (bật hay tắt, và các mục nêu ở bước 2).
+2. Bật "Tự động xóa nhật ký thao tác" và đặt "Thời gian lưu nhật ký (ngày)" thành 1. Để trống tất cả các mục "Thứ thực hiện", "Tháng thực hiện", "Ngày thực hiện", "Giờ thực hiện", "Phút thực hiện" rồi lưu (nếu có mục được điền, việc xóa chỉ chạy vào lúc khớp với mục đó).
+3. Hai ngày sau khi cập nhật, kiểm tra xem các bản ghi đến ngày cập nhật đã mất chưa.
+4. Đưa về thiết lập đã ghi lại.
 
 Việc xóa tự động chạy bằng bộ lập lịch của máy chủ (`php artisan schedule:run` trong cron).
 

@@ -21,8 +21,8 @@ Después de actualizar a v6.2.24, v7.0.10, v7.1.7, v7.2.19 o v7.3.22, las entrad
 - **Quedaron en parte**: una parte de la contraseña de las personas cuya contraseña contiene comillas dobles ("), al iniciar sesión (también al escribirla mal) o al cambiarla. Las contraseñas sin comillas dobles no quedaron.
 
 ### De 7.0 a 7.2
-- También con la configuración inicial: la URL de Webhook de la configuración de notificaciones y la clave de la API CRUD de un plugin
-- Solo en los sitios que acortaron `operation_log.mask_columns` u `operation_log.mask_columns_by_uri` en `config/exment.php`: los valores secretos quitados de la lista (la contraseña del correo, la clave privada de SAML, los secretos de OAuth y reCAPTCHA, los secretos enviados para obtener un token de la API, etc.)
+- También con la configuración inicial: la URL de Webhook de la configuración de notificaciones
+- Solo en los sitios que acortaron `operation_log.mask_columns` u `operation_log.mask_columns_by_uri` en `config/exment.php`: los valores secretos quitados de la lista (la contraseña del correo, la clave de la API CRUD de un plugin, la clave privada de SAML, los secretos de OAuth y reCAPTCHA, los secretos enviados para obtener un token de la API, etc.)
 
 ## Qué hacer, en este orden
 ### 1. Primero, actualizar
@@ -55,9 +55,10 @@ Elimina **todas** las entradas del registro de operaciones, también las del dí
 
 **En la página (si no puede usar comandos; 6.2.10 o posterior, 7.0.0 o posterior)**
 
-1. En «Eliminar automáticamente los registros de operaciones» de la página «Registro de operaciones», ponga «Período de retención de registros (días)» en 1. Si «Minuto de ejecución» tiene un valor distinto de 0, déjelo vacío (de lo contrario, la eliminación automática no se ejecuta).
-2. Dos días después de la actualización, compruebe que han desaparecido las entradas hasta el día de la actualización.
-3. Vuelva a poner «Período de retención de registros (días)» en el valor anterior.
+1. En «Eliminar automáticamente los registros de operaciones» de la página «Registro de operaciones», anote la configuración actual (activado o no, y los campos del paso 2).
+2. Active «Eliminar automáticamente los registros de operaciones» y ponga «Período de retención de registros (días)» en 1. Deje vacíos «Día de la semana de ejecución», «Mes de ejecución», «Día de ejecución», «Hora de ejecución» y «Minuto de ejecución», y guarde (si alguno está rellenado, la eliminación solo se ejecuta cuando coincide).
+3. Dos días después de la actualización, compruebe que han desaparecido las entradas hasta el día de la actualización.
+4. Vuelva a poner la configuración que anotó.
 
 La eliminación automática la ejecuta el programador del servidor (`php artisan schedule:run` en cron).
 

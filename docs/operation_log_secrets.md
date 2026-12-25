@@ -21,8 +21,8 @@ After the update to v6.2.24, v7.0.10, v7.1.7, v7.2.19 or v7.3.22, new entries do
 - **Kept in part**: a part of the password of people whose password has a double quote (") in it, when they logged in (also after a typing mistake) or changed the password. Passwords without a double quote were not kept.
 
 ### 7.0 to 7.2
-- Also with the settings as they are at first: the Webhook URL of the notification settings, and the key of the CRUD API of a plugin
-- Only on sites that shortened `operation_log.mask_columns` or `operation_log.mask_columns_by_uri` in `config/exment.php`: the secrets taken out of the list (the mail password, the private key of SAML, the secrets of OAuth and reCAPTCHA, the secrets sent to get an API token, and so on)
+- Also with the settings as they are at first: the Webhook URL of the notification settings
+- Only on sites that shortened `operation_log.mask_columns` or `operation_log.mask_columns_by_uri` in `config/exment.php`: the secrets taken out of the list (the mail password, the key of the CRUD API of a plugin, the private key of SAML, the secrets of OAuth and reCAPTCHA, the secrets sent to get an API token, and so on)
 
 ## What to do, in this order
 ### 1. Update first
@@ -55,9 +55,10 @@ It deletes **all** entries of the operation log, those of today too. Once, right
 
 **On the page (when you cannot use commands; 6.2.10 or later, 7.0.0 or later)**
 
-1. Under "Auto-delete operation logs" on the "Operation log" page, set "Log retention period (days)" to 1. If "Execution Minute" is set to anything but 0, make it empty (otherwise the automatic deletion does not run).
-2. Two days after the update, check that the entries up to the day of the update are gone.
-3. Set "Log retention period (days)" back to the value from before.
+1. Under "Auto-delete operation logs" on the "Operation log" page, write down the settings as they are now (on or off, and the fields named in step 2).
+2. Turn "Auto-delete operation logs" on and set "Log retention period (days)" to 1. Make "Run day of week", "Run month", "Run day", "Run hour" and "Run minute" all empty, then save (when one is filled in, the deletion runs only at a time that fits it).
+3. Two days after the update, check that the entries up to the day of the update are gone.
+4. Put back the settings you wrote down.
 
 The automatic deletion is run by the scheduler of the server (`php artisan schedule:run` in cron).
 
