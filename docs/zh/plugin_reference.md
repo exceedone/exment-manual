@@ -15,6 +15,7 @@
 | ---- | ---- | ---- | ---- |
 | storage_column_ready | | 全部 | 8.0 起。为 `true` 时，此插件创建的新表遵循站点的“新表的存储方式”（物理列）。不写时为 JSON。[详情](#storage-column-ready-与-storage-mode) |
 | storage_mode | | 全部 | 8.0 起。为 `json` 时，此插件创建的表始终为 JSON（优先于 `storage_column_ready`） |
+| storage_physical_only_ready | | 全部 | 8.0 起。为 `true` 时，声明此插件不直接读写值的 JSON。此插件创建的新表仅用物理列（没有 JSON 副本），并且可以清理此插件所使用的表的副本。不写时视为尚未支持。 |
 
 ### storage_column_ready 与 storage_mode
 从 Exment 8.0 起，表的值也可以保存在物理列中（每一列对应一个有自身类型的数据库列）。插件直接写入数据库可能导致物理列的值不一致，因此只有当插件声明已支持时，插件创建的表才会使用物理列。
@@ -31,6 +32,27 @@
 4. 已在使用物理列的表上试过安装、保存、读取以及列表的排序和筛选。
 
 对于未声明的插件创建的表，管理员仍然可以转换。此时请先向作者确认插件不会直接写入该表，再进行转换。
+
+#### storage_physical_only_ready
+
+在 Exment 8.0.0 中，物理列的表可以采用“仅物理列（没有 JSON 副本）”（[功能管理](/zh/feature)）。在这样的表中，单值列的值不在值的 JSON（`value`）中。用 `value->列` 等 SQL 直接读取 JSON 时，单值列会显示为空；在 JSON 中写入了单值列的键的行会被拒绝保存。
+
+- 仅当同时写了 `"storage_physical_only_ready": true` 和 `"storage_column_ready": true` 时，此插件创建的新表才仅用物理列。缺少任何一个，则为有副本的物理列（或 JSON）。
+- 已启用插件所使用的表（`target_tables` 中的表，或该插件创建的表），如果该插件没有声明，管理员就不能清理副本（`php artisan exment:storage-clean` 会拒绝）。
+- 写之前，除上面的 1～3 外，还请确认插件不直接读取值的 JSON（`value->`、`json_extract`、只用 `select('value')` 读取等），并在仅用物理列的表上试用安装、保存、读取以及列表的排序和筛选。
+
+### 放入缓存的值（v8.0）
+插件使用 `Cache::put`、`Cache::remember` 时，请只放入数组以及字符串、数值等值（`->toArray()`、`->all()`，日期时间用字符串或时间戳）。模型、Collection、Carbon 请在读取之后重新创建。
+
+用 v8.0 的 zip 或 Laravel 13 的骨架新安装的站点，以及用 v8.0 的 zip 升级的站点，`config/cache.php` 中有 `'serializable_classes' => false`。在这样的站点中放入对象时，创建时的第 1 次（`Cache::remember`）可以运行，而下次从缓存读取时会变成 `__PHP_Incomplete_Class`。用 composer 升级的站点保留原来的 `config/cache.php`，因此没有此设置。
+
+~~~php
+// 不能使用的写法：放入模型的 Collection
+$rows = Cache::remember('my_plugin.rows', 60, fn () => MyModel::all());
+
+// 可以使用的写法：放入数组
+$rows = Cache::remember('my_plugin.rows', 60, fn () => MyModel::all()->toArray());
+~~~
 
 ## PluginBase / 插件通用类
 

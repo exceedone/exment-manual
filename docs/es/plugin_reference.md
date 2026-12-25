@@ -15,6 +15,7 @@ Aquí solo están los campos del almacenamiento de las tablas (desde 8.0). Los d
 | ---- | ---- | ---- | ---- |
 | storage_column_ready | | todos | Desde 8.0. Con `true`, las tablas nuevas que crea este plugin siguen el ajuste "almacenamiento de las tablas nuevas" del sitio (columnas físicas). Sin él, son JSON. [Detalles](#storage-column-ready-y-storage-mode) |
 | storage_mode | | todos | Desde 8.0. Con `json`, las tablas que crea este plugin son siempre JSON (tiene prioridad sobre `storage_column_ready`) |
+| storage_physical_only_ready | | todos | Desde 8.0. Con `true`, el plugin declara que no lee ni escribe directamente el JSON de los valores. Las tablas nuevas que crea este plugin tienen solo columnas físicas (sin copia JSON), y se puede quitar la copia de las tablas que usa. Sin él, se considera que el plugin no está preparado. |
 
 ### storage_column_ready y storage_mode
 Desde Exment 8.0, los valores de una tabla también pueden guardarse en columnas físicas (una columna de la base de datos con su propio tipo para cada columna). Un plugin que escribe directamente en la base de datos podría dejar mal las columnas físicas, por eso las tablas de un plugin solo usan columnas físicas cuando el plugin declara que está preparado.
@@ -31,6 +32,27 @@ Antes de escribir `"storage_column_ready": true`, compruebe todo lo siguiente.
 4. Se han probado la configuración, el guardado, la lectura y la ordenación y el filtrado de las listas con una tabla en columnas físicas.
 
 El administrador puede convertir igualmente una tabla creada por un plugin que no lo declara. En ese caso, confirme con el autor que el plugin no escribe directamente en la tabla antes de convertirla.
+
+#### storage_physical_only_ready
+
+En Exment 8.0.0, una tabla en columnas físicas puede tener «solo columnas físicas (sin copia JSON)» ([Gestión de funciones](/es/feature)). En esa tabla, los valores de las columnas de un solo valor no están en el JSON de los valores (`value`). El código que lee el JSON directamente (por ejemplo, SQL con `value->columna`) ve vacías las columnas de un solo valor, y no se puede guardar una fila en cuyo JSON se escribió la clave de una columna de un solo valor.
+
+- Solo cuando se escriben `"storage_physical_only_ready": true` y `"storage_column_ready": true`, las tablas nuevas que crea este plugin tienen solo columnas físicas. Si falta uno, son columnas físicas con copia (o JSON).
+- El administrador no puede quitar la copia de una tabla que usa un plugin activo (una tabla de `target_tables` o una tabla creada por el plugin) mientras el plugin no lo haya declarado (`php artisan exment:storage-clean` se niega).
+- Antes de escribirlo, compruebe, además de los puntos 1 a 3 de arriba, que el plugin no lee directamente el JSON de los valores (`value->`, `json_extract`, leer solo `select('value')`, etc.), y pruebe la configuración, el guardado, la lectura y la ordenación y el filtrado de las listas con una tabla con solo columnas físicas.
+
+### Valores que se guardan en la caché (v8.0)
+Cuando un plugin usa `Cache::put` o `Cache::remember`, guarde solo arrays y valores simples como textos y números (`->toArray()`, `->all()`; las fechas, como texto o marca de tiempo). Los modelos, las Collection y los Carbon se crean de nuevo después de leer.
+
+En un sitio instalado de nuevo con el zip de v8.0 o con el esqueleto de Laravel 13, y en un sitio actualizado con el zip de v8.0, `config/cache.php` tiene `'serializable_classes' => false`. Ahí, un objeto funciona la primera vez, cuando `Cache::remember` lo crea, y al leerlo después de la caché se convierte en `__PHP_Incomplete_Class`. Un sitio actualizado con composer conserva su `config/cache.php` y no recibe este ajuste.
+
+~~~php
+// No funciona: una Collection de modelos
+$rows = Cache::remember('my_plugin.rows', 60, fn () => MyModel::all());
+
+// Funciona: un array
+$rows = Cache::remember('my_plugin.rows', 60, fn () => MyModel::all()->toArray());
+~~~
 
 ## PluginBase / Clase común de los plugins
 
