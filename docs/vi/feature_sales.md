@@ -63,16 +63,18 @@ Nhóm vai trò được xem, tạo và sửa tất cả dữ liệu của 7 bả
 - **Trang đã cài template bán hàng cũ**: ở trang đã cài [Mẫu](/vi/template) cũ "Sales pack" (営業パック), chỉ thêm những gì còn thiếu như trên. Cột giai đoạn của cơ hội bán hàng giữ tên cũ (tiếng Nhật là 「状態」; trang mới cài là 「段階」). Muốn đổi, hãy đổi ở màn hình [Cột tùy chỉnh](/vi/column).
 
 ## Nhập dòng chi tiết cho lịch tự động tạo hóa đơn
-Màn hình "Tự động tạo hóa đơn" không hiển thị chỗ nhập dòng chi tiết (dự kiến sửa ở phiên bản sau). Hãy nhập như sau.
+Màn hình "Tự động tạo hóa đơn" không hiển thị chỗ nhập dòng chi tiết. Hãy nhập như sau.
 
-1. Trong menu, mở "Bán hàng & khách hàng" > "Tự động tạo hóa đơn", nhấn "Thêm mới" để tạo lịch rồi lưu.
+1. Trong menu, mở "Bán hàng & khách hàng" > "Tự động tạo hóa đơn", nhấn "Thêm mới". Nhập "Tên lịch", "Khách hàng", "Ngày bắt đầu", kiểm tra "Ngày lập hóa đơn" và "Mấy tháng một lần" rồi lưu.
 2. Trong danh sách, mở chi tiết của lịch đó. Nhấn "Tìm kiếm dữ liệu liên quan" ở trên cùng bên phải.
 3. Nhấn dấu "+" màu xanh ở bên phải "Chi tiết tự động tạo hóa đơn".
 4. Ở mục "Tự động tạo hóa đơn" trên cùng, chọn tên lịch đã tạo ở bước 1.
 5. Nhập "Tên hàng", "Số lượng", "Đơn giá". "Thành tiền" được điền tự động. Kiểm tra "Thuế suất" rồi nhấn "Lưu".
 6. Nếu có từ hai dòng trở lên, hãy lặp lại bước 3 đến 5.
 
-Sau khi lưu lịch, hãy nhập ngay các dòng chi tiết. Nếu đến ngày lập hóa đơn mà chưa có dòng nào, một hóa đơn 0 yên sẽ được tạo dưới dạng bản nháp. Để nhập dòng chi tiết, cần có cả quyền chỉnh sửa "Chi tiết tự động tạo hóa đơn" (nhóm vai trò "Bán hàng" đã có sẵn quyền này).
+**Sau khi lưu lịch, hãy nhập ngay các dòng chi tiết.** Nếu không có dòng nào, vào ngày tạo hóa đơn, một hóa đơn 0 yên sẽ được tạo dưới dạng bản nháp và dùng mất một số hóa đơn (không tự động gửi). Ngày tạo hóa đơn là ngày trước ngày lập hóa đơn đúng bằng số ngày ở mục "Tạo trước mấy ngày" (nếu là 0 thì chính là ngày lập hóa đơn). Hãy xem lại các dòng chi tiết trước ngày đó.
+
+Người trong nhóm vai trò "Bán hàng" làm được tất cả các bước này. Ở trang web tự đặt quyền, cần có quyền chỉnh sửa "Tự động tạo hóa đơn" và "Chi tiết tự động tạo hóa đơn", cùng quyền xem "Khách hàng". Người không có quyền với dòng chi tiết sẽ không thấy "Tìm kiếm dữ liệu liên quan". Nếu người tạo lịch không có quyền tạo hóa đơn thì hóa đơn không được tạo, và người đó nhận được thông báo.
 
 Có thể xem các dòng đã nhập ở màn hình "Tìm kiếm dữ liệu liên quan" của bước 2. Mục ở bước 4 để trống khi mở, vì vậy nên đặt "Tên lịch" dễ hiểu để không chọn nhầm.
 

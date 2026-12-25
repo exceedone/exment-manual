@@ -63,16 +63,18 @@ Un grupo de roles que puede ver, crear y editar todos los datos de las 7 tablas 
 - **Sitios que instalaron la antigua plantilla de ventas**: en un sitio que instaló la antigua [plantilla](/es/template) «Sales pack» (営業パック), solo se añade lo que falta, como arriba. La columna de la etapa de las oportunidades conserva su nombre antiguo (en japonés 「状態」; en una instalación nueva 「段階」). Si quiere cambiarlo, use la pantalla de [columnas personalizadas](/es/column).
 
 ## Introducir las líneas de un programa de facturas
-La página de «Programas de facturas» no muestra un lugar para las líneas (está previsto corregirlo en una versión posterior). Introdúzcalas así:
+La página de «Programas de facturas» no muestra un lugar para las líneas. Introdúzcalas así:
 
-1. Abra «Ventas y clientes» > «Programas de facturas» en el menú, cree un programa con «Nuevo» y guárdelo.
+1. Abra «Ventas y clientes» > «Programas de facturas» en el menú y pulse «Nuevo». Introduzca «Nombre del programa», «Cliente» y «Fecha de inicio», compruebe «Día de factura» y «Cada cuántos meses», y guarde.
 2. En la lista, abra los detalles de ese programa. Pulse «Buscar datos relacionados», arriba a la derecha.
 3. Pulse el «+» azul a la derecha de «Líneas de los programas de facturas».
 4. En «Programas de facturas», arriba del todo, elija el nombre del programa creado en el paso 1.
 5. Introduzca «Descripción», «Cantidad» y «Precio unitario». «Importe» se rellena automáticamente. Compruebe «Tipo impositivo» y pulse «Guardar».
 6. Si hay más de una línea, repita los pasos 3 a 5.
 
-Introduzca las líneas justo después de guardar el programa. Si llega la fecha de factura y no hay líneas, se crea como borrador una factura de 0. Para introducir líneas también hace falta el permiso para editar «Líneas de los programas de facturas» (el grupo de roles «Ventas» lo tiene desde el principio).
+**Introduzca las líneas justo después de guardar el programa.** Sin líneas, el día en que se crea la factura se crea como borrador una factura de 0, que además consume un número de factura (no se envía automáticamente). La factura se crea tantos días antes de la fecha de factura como indique «Crear cuántos días antes» (con 0, en la propia fecha). Revise las líneas antes de ese día.
+
+Las personas del grupo de roles «Ventas» pueden hacer todos estos pasos. En un sitio en el que usted asigna los permisos, hacen falta el permiso para editar «Programas de facturas» y «Líneas de los programas de facturas» y el de ver «Clientes». A quien no tiene permiso para las líneas no se le muestra «Buscar datos relacionados». Si la persona que creó el programa no puede crear facturas, no se crea ninguna factura y esa persona recibe un aviso.
 
 Las líneas introducidas se ven en la página «Buscar datos relacionados» del paso 2. El campo del paso 4 está vacío al abrirse: un «Nombre del programa» claro ayuda a elegir el correcto.
 
