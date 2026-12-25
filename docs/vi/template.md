@@ -80,6 +80,8 @@ Hãy tải tệp mẫu Excel đã tạo lên từ màn hình.
 Sau khi làm một trong các cách trên, nhấp "Gửi". Mẫu đã chọn, hoặc mẫu đã tải lên, sẽ được nhập vào hệ thống.  
 Thông tin về bảng, biểu mẫu, view, bảng điều khiển, v.v. định nghĩa trong mẫu được cài vào hệ thống.
 
+※Từ v8.0.0, khi việc nhập tạo bảng dùng cột vật lý, các bảng đó ở trạng thái đang chuẩn bị cho đến khi nhập xong. Nếu mở dữ liệu của bảng, hoặc đọc hay ghi qua API trong lúc nhập, hệ thống trả về HTTP 503 (kèm header `Retry-After`). Khi nhập xong thì dùng được ([Quản lý tính năng](/vi/feature)).
+
 
 ### Plugin trong mẫu (từ v8.0.0)
 Khi bật "Plugin trong mẫu" (`template_plugins`) trong [Quản lý tính năng](/vi/feature) (ban đầu tắt):

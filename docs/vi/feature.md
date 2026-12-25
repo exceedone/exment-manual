@@ -97,10 +97,154 @@ Các cột một giá trị của bảng có thể được lưu trong cột th�
 - Cột có nhiều giá trị vẫn ở JSON. Trên MariaDB, bộ lọc trên cột lựa chọn chưa nhanh hơn.
 - `EXMENT_STORAGE_NEW_TABLE_MODE` (`column` hoặc `json`) trong `.env` được ưu tiên hơn Thiết lập hệ thống. Khi tính năng đang tắt, bảng mới được tạo bằng JSON.
 - Trước bước sao chép ("Bắt đầu backfill"), hãy đánh dấu tất cả các ô của "Xác nhận rằng các tiến trình ghi trực tiếp đã dừng hoặc bị loại trừ" và điền "Nội dung đã thực hiện". Nếu thiếu mục nào, bước này không chạy tiếp. Khi chuyển và khi quay lại đọc từ JSON cũng vậy.
-- Mức tham khảo về thời gian và ổ đĩa: trên một máy chủ thử nghiệm (MySQL 8), một bảng khoảng 500.000 dòng mất tổng cộng khoảng 12 phút (trong đó sao chép khoảng 608 giây). Bảng dùng cột vật lý vẫn giữ cả bản sao JSON, nên dữ liệu chiếm khoảng 1,8 lần dung lượng ổ đĩa (cả sau khi chuyển đổi và với bảng được tạo bằng cột vật lý ngay từ đầu). Đây là số liệu ước chừng đo trên một máy chủ thử nghiệm; sẽ khác tùy máy chủ và dữ liệu.
+- Mức tham khảo về thời gian và ổ đĩa: trên một máy chủ thử nghiệm (MySQL 8), một bảng khoảng 500.000 dòng mất tổng cộng khoảng 12 phút (trong đó sao chép khoảng 608 giây). Bảng dùng cột vật lý vẫn giữ cả bản sao JSON, nên dữ liệu chiếm khoảng 1,8 lần dung lượng ổ đĩa (cả sau khi chuyển đổi; từ v8.0.0, với thiết lập ban đầu, bảng mới tạo không có bản sao, xem "Chỉ cột vật lý (không có bản sao JSON)" bên dưới). Đây là số liệu ước chừng đo trên một máy chủ thử nghiệm; sẽ khác tùy máy chủ và dữ liệu.
 - Từ v8.0, trên MySQL 8 và MariaDB, bảng mới được tạo bằng cột vật lý. Các bảng hiện có không thay đổi. Trong [Thiết lập hệ thống](/vi/system_setting), mục "Cách lưu của bảng mới" cho phép tạo bảng mới bằng JSON trở lại. Nếu plugin tự làm hoặc hệ thống khác đọc hoặc ghi trực tiếp JSON của các giá trị bằng SQL, hãy chọn JSON.
 
-> **Bảng lớn và vùng đệm (buffer pool) của DB**: bảng dùng cột vật lý vẫn giữ nguyên giá trị JSON và có thêm cùng các giá trị đó trong cột vật lý. Vì vậy kích thước bảng khoảng gấp 1,8–2 lần khi dùng JSON (ví dụ đo được: một bảng 100.000 dòng tăng từ 71 MB lên 146 MB). Trước khi đưa một bảng lớn sang cột vật lý (khi chuyển đổi, hoặc khi tạo mới một bảng lớn), hãy kiểm tra vùng đệm của DB (`innodb_buffer_pool_size` của MySQL và MariaDB) còn đủ chỗ. Nếu dữ liệu của bảng không vừa, việc tính tổng và bảng điều khiển (dashboard) đọc mọi dòng có thể chậm hơn (ví dụ đo được: MariaDB, vùng đệm 128 MB, tính tổng chậm hơn khoảng 20%). Mức tham khảo: tổng dữ liệu và chỉ mục của các bảng hay dùng nằm vừa trong vùng đệm; với bảng dùng cột vật lý, hãy tính khoảng gấp 1,8–2 lần khi dùng JSON. Sau khi chuyển đổi xong, tạo lại bảng (`OPTIMIZE TABLE <tên bảng>` của MySQL và MariaDB) sẽ loại bỏ khoảng trống do chuyển đổi để lại, và bảng nhỏ đi 20–30%. Trong lúc tạo lại, bảng được sao chép nên mất thời gian (ví dụ đo được: khoảng 20 giây với 100.000 dòng) và tải của DB cũng tăng. Hãy làm vào lúc ít người dùng.
+> **Bảng lớn và vùng đệm (buffer pool) của DB**: khi chuyển một bảng hiện có sang cột vật lý, bảng vẫn giữ nguyên giá trị JSON (bản sao) và có thêm cùng các giá trị đó trong cột vật lý. Vì vậy, cho đến khi dọn bản sao, kích thước bảng khoảng gấp 1,8–2 lần khi dùng JSON (ví dụ đo được: một bảng 100.000 dòng tăng từ 71 MB lên 146 MB). Trước khi đưa một bảng lớn sang cột vật lý (khi chuyển đổi, hoặc khi tạo mới một bảng lớn), hãy kiểm tra vùng đệm của DB (`innodb_buffer_pool_size` của MySQL và MariaDB) còn đủ chỗ. Nếu dữ liệu của bảng không vừa, việc tính tổng và bảng điều khiển (dashboard) đọc mọi dòng có thể chậm hơn (ví dụ đo được: MariaDB, vùng đệm 128 MB, tính tổng chậm hơn khoảng 20%). Mức tham khảo: tổng dữ liệu và chỉ mục của các bảng hay dùng nằm vừa trong vùng đệm; với bảng dùng cột vật lý, hãy tính khoảng gấp 1,8–2 lần khi dùng JSON. Sau khi chuyển đổi xong, tạo lại bảng (`OPTIMIZE TABLE <tên bảng>` của MySQL và MariaDB) sẽ loại bỏ khoảng trống do chuyển đổi để lại, và bảng nhỏ đi 20–30%. Trong lúc tạo lại, bảng được sao chép nên mất thời gian (ví dụ đo được: khoảng 20 giây với 100.000 dòng) và tải của DB cũng tăng. Hãy làm vào lúc ít người dùng.
+
+#### Chỉ cột vật lý (không có bản sao JSON)
+※Từ Exment v8.0.0. Chỉ MySQL và MariaDB.
+Cho đến nay, bảng dùng cột vật lý lưu giá trị của các cột một giá trị ở hai nơi: trong cột vật lý và trong JSON của các giá trị (bản sao). "Chỉ cột vật lý" là cách lưu chỉ giữ giá trị của các cột một giá trị trong cột vật lý và không ghi bản sao JSON (giá trị bị đổi dạng khi đưa vào cột vật lý, ví dụ "1.50" hoặc "007", còn được giữ dạng gốc trong cột lưu dự phòng của cột vật lý). Các cột có nhiều giá trị vẫn nằm trong JSON như trước.
+
+- Giá trị hiện trên màn hình, trong API, khi nhập và xuất CSV, Excel và trong lịch sử đều giống nhau, dù có bản sao hay không.
+- Vì không lưu cùng một giá trị ở hai nơi, bảng nhỏ đi đúng bằng phần bản sao. Các con số ở trên ("khoảng 1,8 lần", "khoảng gấp 1,8–2 lần") là của bảng có bản sao.
+
+**Bảng nào chỉ dùng cột vật lý**
+
+| Bảng | Cách lưu |
+| ---- | ---- |
+| Bảng mới được tạo bằng cột vật lý từ v8.0.0 (màn hình bảng, sao chép, mẫu, gói, Studio, MCP) | Chỉ cột vật lý ngay từ đầu. Trạng thái trên trang chuyển đổi là "Đã dọn dẹp JSON". |
+| Bảng do plugin tạo | Chỉ dùng cột vật lý khi plugin khai báo là đã sẵn sàng (`storage_physical_only_ready`, xem "Plugin" bên dưới). Các plugin chính thức dành cho v8.0.0 (Quản lý dự án, Bộ phận hỗ trợ, Nhân sự, CRM, Bán hàng, Groupware, SNS, Yêu cầu và Xuất tệp đính kèm) đã khai báo, nên bảng mới của chúng chỉ dùng cột vật lý. Bảng của plugin không khai báo thì có bản sao |
+| Bảng hệ thống (kể cả của trang mới) | Vẫn có bản sao. Trong v8.0.0, chỉ bảng của người dùng và bảng của plugin đã khai báo sẵn sàng mới chỉ dùng cột vật lý |
+| Bảng hiện có dùng cột vật lý (có bản sao, trạng thái "Đọc từ cột vật lý") | Không thay đổi. Khi dọn bản sao bằng lệnh bên dưới, bảng sẽ chỉ còn cột vật lý |
+| Bảng JSON hiện có | Không thay đổi. Muốn bảng chỉ dùng cột vật lý, hãy chuyển bảng sang cột vật lý theo các bước ở trên (đến hết bước chuyển), rồi dọn bản sao bằng lệnh bên dưới |
+| Bảng JSON trống hiện có được tạo lại bằng cột vật lý trên trang chuyển đổi | Có bản sao |
+
+- **SQL Server:** không áp dụng (bảng vẫn ở JSON). Cũng không dùng được lệnh bên dưới.
+- Khi chọn JSON bằng `EXMENT_STORAGE_NEW_TABLE_MODE=json` trong `.env` hoặc ở mục "Cách lưu của bảng mới" trong Thiết lập hệ thống, bảng mới được tạo bằng JSON.
+- Bảng mới được tạo bằng cột vật lý sẽ ở trạng thái "Đang khởi tạo" (đang chuẩn bị) trong vài giây sau khi tạo. Nếu mở bảng trong lúc đó, màn hình hiện "Bảng này đang được chuẩn bị." và một lát sau tự động mở lại. API và ajax nhận HTTP 503 kèm header `Retry-After` (5 giây).
+- Bảng được tạo khi nhập mẫu cũng ở trạng thái đang chuẩn bị cho đến khi nhập xong: các yêu cầu đọc hoặc ghi dữ liệu của bảng trong lúc nhập nhận HTTP 503 kèm header `Retry-After`. Khi màn hình nhập trả lời thì bảng đã nhận dữ liệu.
+
+**Thiết lập (`.env`)**
+
+`EXMENT_STORAGE_PHYSICAL_ONLY` (ban đầu là `true`)
+
+- `true` (kể cả khi không ghi): bảng mới dùng cột vật lý được tạo chỉ với cột vật lý.
+- `false`: bảng mới dùng cột vật lý được tạo có bản sao như trước. Nếu plugin tự làm hoặc hệ thống khác đọc hoặc ghi trực tiếp JSON của các giá trị (`value`) bằng SQL, hãy đặt `false`.
+- Dù chọn cách nào, các bảng hiện có cũng không thay đổi. Sau khi sửa, hãy chạy `php artisan config:clear`.
+
+**Lệnh dọn bản sao và ghi lại bản sao**
+
+Để dọn bản sao của bảng hiện có dùng cột vật lý, hoặc để ghi lại bản sao, hãy dùng lệnh sau. Trong v8.0.0, trang chuyển đổi không có nút cho việc này; hãy làm bằng lệnh.
+
+Chỉ những bảng đã chuyển sang cột vật lý từ trước (có bản sao) mới cần dọn. Bảng mới tạo từ v8.0.0 không có bản sao ngay từ đầu nên không cần dọn.
+
+```
+php artisan exment:storage-clean {tên bảng hoặc ID} [--all] [--dry-run] [--rehydrate] [--repair] [--take=typed|json] [--rows=ID,ID,...] [--force]
+```
+
+| Tùy chọn | Ý nghĩa |
+| ---- | ---- |
+| (không có) | Dọn bản sao của bảng đã ghi (tên hoặc ID) |
+| `--all` | Tất cả các bảng đang ở trạng thái có thể dọn (hoặc ghi lại) |
+| `--dry-run` | Ghi nhận tình trạng trước khi chạy (bên dưới) và chỉ cho biết sẽ làm gì. Không thay đổi gì. Khi dùng cùng `--repair`, chỉ liệt kê các ô sẽ được ghi lại theo dạng "giá trị cũ → giá trị mới" |
+| `--rehydrate` | Ghi lại bản sao (chỉ cột vật lý → có bản sao) |
+| `--repair` | Khi bước kiểm tra (xác minh) tìm thấy giá trị chỉ khác về dạng (ví dụ cột văn bản chứa số JSON 123), lệnh ghi lại giá trị JSON theo giá trị hiện tại của cột (giá trị hiện trên màn hình) rồi kiểm tra lại. Các ô khác hẳn giá trị (JSON bị sửa từ bên ngoài Exment) không được sửa chỉ bằng `--repair`, và bảng cũng không được dọn (`--take`) |
+| `--take=typed` | Dùng cùng `--repair`. Với cả các ô khác hẳn giá trị, giữ giá trị hiện trên màn hình (cột vật lý) và ghi lại JSON |
+| `--take=json` | Dùng cùng `--repair`. Với cả các ô khác hẳn giá trị, lấy giá trị JSON và ghi lại cột vật lý. Giá trị hiện trên màn hình thay đổi và được ghi vào lịch sử thay đổi của dòng |
+| `--rows=ID,ID,...` | Dùng cùng `--repair` (và `--dry-run`). Chỉ xử lý các dòng có ID đã ghi. Nhờ vậy có thể dùng `--take=typed` hoặc `--take=json` tùy từng dòng |
+| `--force` | Chạy mà không hỏi lại. Trên môi trường thật (`APP_ENV=production`) thì bắt buộc phải có, trừ khi dùng `--dry-run`. Bảng chưa sửa collation (quy tắc so sánh chữ) của các cột văn bản cũng được dọn, kèm cảnh báo (bên dưới) |
+
+Dọn bản sao (không có `--rehydrate`):
+
+1. Đối tượng là các bảng ở trạng thái "Đọc từ cột vật lý" (bảng ở trạng thái "Đang dọn dẹp JSON" do bị dừng giữa chừng sẽ được làm tiếp).
+2. Trước hết, lệnh ghi nhận số dòng (kể cả dòng đã xóa), checksum của giá trị ở mọi dòng và checksum của 1.000 dòng đầu đọc qua model (tình trạng trước khi chạy).
+3. Lệnh kiểm tra (xác minh) xem cột vật lý và JSON có giống nhau không. Nếu không đạt thì dừng.
+4. Trạng thái chuyển thành "Đang dọn dẹp JSON", và ở từng dòng chỉ các khóa của cột một giá trị bị lấy ra khỏi JSON. Cột vật lý, cột lưu dự phòng của cột vật lý, cột có nhiều giá trị và các khóa Exment không biết đều không thay đổi. Lệnh xử lý theo từng nhóm dòng; nếu dừng giữa chừng, chạy lại thì làm tiếp từ chỗ đó.
+5. Khi xong, trạng thái chuyển thành "Đã dọn dẹp JSON". Lệnh ghi nhận tình trạng sau khi chạy, so với trước khi chạy và báo nếu có khác biệt (mã thoát 1).
+
+- Nếu có dòng mà giá trị JSON khác giá trị của cột vật lý (dòng được ghi từ bên ngoài Exment), lệnh không sửa dòng đó, cho biết ID của dòng và cột, rồi dừng. Bảng vẫn ở "Đang dọn dẹp JSON". Hãy sửa dòng, hoặc chọn giá trị cần lấy bằng `--repair` và `--take` (bên dưới) rồi chạy lại; hoặc ghi lại bản sao bằng `--rehydrate`.
+- Khi bước kiểm tra (xác minh) tìm thấy khác biệt, lệnh cho biết từng ô khác thế nào (không hiện giá trị: khóa JSON, `null` hoặc kiểu, cột vật lý có trống không, cột lưu dự phòng) và cần làm gì. Các giá trị ghi bằng SQL hoặc script mà chỉ khác về dạng có thể sửa bằng cách chạy với `--repair`.
+- Với ô có giá trị JSON bị sửa từ bên ngoài Exment và khác hẳn cột vật lý, chỉ `--repair` thì không quyết định bên nào đúng: bảng không được dọn và các ô đó được liệt kê. Hãy chọn bên cần lấy rồi chạy lại:
+  - `--repair --take=typed`: giữ giá trị hiện trên màn hình và ghi lại JSON.
+  - `--repair --take=json`: lấy giá trị JSON và ghi lại cột vật lý. Việc này được ghi vào lịch sử thay đổi của dòng.
+  - `--rows=ID,ID,...`: chỉ xử lý các dòng đã ghi. Có thể chọn khác nhau tùy từng dòng. Các dòng không ghi thì không thay đổi. Khi không còn dòng nào khác, bảng được dọn.
+  - Khi thêm `--dry-run`, lệnh chỉ liệt kê từng ô theo dạng "giá trị cũ → giá trị mới" và không ghi gì. Hãy kiểm tra trước bằng `--dry-run`.
+- Với bảng không được dọn, lệnh cho biết lý do và việc cần làm. Cuối cùng có phần tóm tắt theo từng bảng (trạng thái, lý do).
+- Lệnh từ chối khi: trạng thái không phù hợp, cơ sở dữ liệu là SQL Server, hoặc plugin đang bật có dùng bảng đó chưa khai báo sẵn sàng ("Plugin" bên dưới).
+- Lệnh cũng từ chối bảng chưa sửa collation của các cột vật lý kiểu văn bản (bảng đã chuyển từ trước mà chưa chạy `php artisan exment:storage-text-collation`), vì sau khi dọn bản sao, việc tìm kiếm trên cột văn bản sẽ đọc từ cột vật lý. Hãy chạy `php artisan exment:storage-text-collation {tên bảng}` trước. Khi thêm `--force`, bảng vẫn được dọn, kèm cảnh báo rằng kết quả tìm kiếm có thể thay đổi (chữ toàn góc và nửa góc, hiragana và katakana, dấu dakuten, v.v.).
+- Trong lúc chạy, đừng ghi vào `value` của bảng từ bên ngoài Exment (plugin, script, SQL). Khi không có `--force`, lệnh hỏi về điều này và hỏi bạn đã sao lưu chưa.
+- Bảng ở "Đang dọn dẹp JSON" và "Đã dọn dẹp JSON" vẫn xem và lưu được. Dòng có khóa của cột một giá trị trong JSON (được ghi từ bên ngoài Exment) thì không lưu được.
+- Với bảng ở "Đã dọn dẹp JSON", bạn thêm, sửa và xóa cột được. Trong lúc "Đang dọn dẹp JSON" và "Đang ghi lại bản sao JSON" thì không thêm hoặc xóa cột được.
+
+Ghi lại bản sao (`--rehydrate`):
+
+1. Đối tượng là các bảng ở trạng thái "Đã dọn dẹp JSON", "Đang dọn dẹp JSON" và "Đang ghi lại bản sao JSON".
+2. Trạng thái chuyển thành "Đang ghi lại bản sao JSON", và bản sao JSON của từng dòng được ghi lại từ giá trị của cột vật lý. Nếu dừng giữa chừng, chạy lại thì làm tiếp từ chỗ đó.
+3. Khi xong, trạng thái trở về "Đọc từ cột vật lý" (có bản sao) và lệnh chạy bước kiểm tra (xác minh). Tình trạng trước và sau khi chạy cũng được so sánh.
+4. Muốn quay về hẳn bảng JSON, sau đó hãy quay lại JSON trên trang chuyển đổi như trước.
+
+- Các khóa có giá trị `null` trong JSON chỉ được ghi lại khi `EXMENT_STORAGE_JSON_NULL_AS_TEXT` ("Giá trị trống" bên dưới) là `true`. Khi là `false`, chúng trở thành giá trị không có khóa (trống).
+
+**Plugin**
+
+Nếu plugin đọc hoặc ghi trực tiếp JSON của các giá trị (`value`), thì với bảng chỉ dùng cột vật lý, các cột một giá trị sẽ có vẻ trống hoặc việc lưu bị từ chối. Vì vậy, plugin khai báo là đã sẵn sàng bằng cách ghi `"storage_physical_only_ready": true` trong config.json ([Tài liệu tham khảo plugin](/vi/plugin_reference)).
+
+- Bảng mới do plugin tạo chỉ dùng cột vật lý khi cả `storage_column_ready` và `storage_physical_only_ready` đều là `true`. Nếu thiếu một trong hai thì có bản sao.
+- Các plugin chính thức dành cho v8.0.0 (Quản lý dự án, Bộ phận hỗ trợ, Nhân sự, CRM, Bán hàng, Groupware, SNS, Yêu cầu và Xuất tệp đính kèm) khai báo cả hai. Bảng mới do chúng tạo chỉ dùng cột vật lý.
+- Không dọn được bản sao của bảng mà một plugin đang bật sử dụng (bảng đích của plugin hoặc bảng do plugin đó tạo) khi plugin đó chưa khai báo (lệnh từ chối và cho biết tên plugin).
+
+**Giá trị trống và tìm kiếm trên cột văn bản**
+
+Dòng có `null` được ghi vào JSON từ bên ngoài Exment (ví dụ ghi trực tiếp bằng SQL) được coi là chữ "null" khi tìm kiếm đọc từ JSON: không nằm trong bộ lọc "trống", nằm trong bộ lọc "không bằng", và khi sắp xếp thì đứng ở vị trí của chữ "n". Khi tìm kiếm đọc từ cột vật lý, theo thiết lập ban đầu, ô như vậy được coi giống ô không có giá trị: nằm trong "trống", không nằm trong "không bằng", và khi sắp xếp thì đứng cùng các giá trị trống. Giá trị được xóa trống trên màn hình của Exment, qua API hoặc khi nhập CSV, Excel vốn không để lại khóa trong JSON, nên ở cả hai cách đều là "trống" và không thay đổi.
+
+Có các thiết lập và lệnh sau (chỉ MySQL và MariaDB; sau khi sửa `.env`, hãy chạy `php artisan config:clear`).
+
+- `EXMENT_STORAGE_JSON_NULL_AS_TEXT` (ban đầu là `false`): khi là `false`, tìm kiếm đọc từ cột vật lý coi cả các dòng có `null` được ghi vào JSON từ bên ngoài là "trống". Khi lưu, Exment không ghi `null` vào JSON, nên với dữ liệu thông thường kết quả không thay đổi. Khi là `true`, kết quả giống như trước (chữ "null"). Riêng bộ lọc "trống" và "không trống" của cột không có chỉ mục tìm kiếm thì kết quả vẫn có thể khác dù là `true` (vì tìm kiếm đọc từ JSON tính `null` trong JSON là "trống"). Chỉ có tác dụng khi `EXMENT_STORAGE_TEXT_ON_PCOL` là `true`.
+- `EXMENT_STORAGE_TEXT_ON_PCOL` (ban đầu là `true`): khi là `true`, các cột văn bản (văn bản, lựa chọn, email, tệp, v.v.) của bảng dùng cột vật lý được tìm kiếm, sắp xếp và tổng hợp bằng cột vật lý. Khi là `false`, các cột văn bản được đọc từ JSON như phiên bản trước. Thiết lập này chỉ dành cho MySQL và MariaDB (SQL Server đọc từ JSON).
+- `php artisan exment:storage-text-collation [tên bảng hoặc ID ...] [--dry-run]`: sửa collation của các cột vật lý kiểu văn bản ở bảng đã chuyển từ trước (mỗi bảng một lệnh `ALTER TABLE`). Khi không chỉ định bảng, lệnh sửa tất cả các bảng có cột vật lý. Khi `EXMENT_STORAGE_JSON_NULL_AS_TEXT` là `true`, lệnh cũng ghi lại các dòng đã ghi từ trước có JSON là `null`. Cho đến khi chạy lệnh này, bảng đã chuyển từ trước đọc các cột văn bản có chỉ mục tìm kiếm từ JSON (kết quả của bảng đó không thay đổi cho đến lúc ấy). Lệnh chỉ có tác dụng khi bạn chạy. Mỗi bảng được tạo lại nên bảng lớn sẽ mất thời gian. `--dry-run` chỉ cho biết sẽ làm gì.
+
+**Chỉ mục của các cột có chỉ mục tìm kiếm**
+
+Với bảng không có bản sao (chỉ cột vật lý), cột vật lý của cột có chỉ mục tìm kiếm được tạo chỉ mục trong cơ sở dữ liệu: khi tạo bảng, khi thêm cột và khi bật chỉ mục tìm kiếm. Bảng được chuyển đổi hoặc dọn bản sao bằng bản release candidate (rc) trước của 8.0 có thể chưa có chỉ mục này. Hãy thêm bằng lệnh sau.
+
+```
+php artisan exment:storage-reindex --all --dry-run   # chỉ cho biết các chỉ mục sẽ tạo
+php artisan exment:storage-reindex --all
+```
+
+- Ghi tên bảng hoặc ID thay cho `--all` thì chỉ xử lý bảng đó.
+- Thêm chỉ mục không làm thay đổi giá trị. Trong lúc tạo chỉ mục, bảng vẫn dùng được.
+- Bảng có nhiều dòng có thể mất thời gian. Hãy kiểm tra trước bằng `--dry-run`.
+
+**Sao lưu và quay lại**
+
+- <span class="red bold">Trước khi dọn bản sao, nhất định phải sao lưu cơ sở dữ liệu.</span> Nên kiểm tra các bảng và trạng thái bằng `--dry-run` trước, chạy thử một lần trên môi trường thử nghiệm, rồi mới làm trên môi trường thật.
+- Để ghi lại bản sao, dùng `--rehydrate`. Cách cuối cùng là khôi phục từ bản sao lưu đã tạo trước khi dọn.
+- Bản sao lưu của trang có bảng chỉ dùng cột vật lý chứa dấu hiệu của định dạng lưu (`storage_format`) và tên các bảng đó. Bản sao lưu có định dạng mới hơn mà phiên bản này không đọc được sẽ bị từ chối khi khôi phục (có thông báo). Khi quay lại phiên bản Exment trước, hãy ghi lại bản sao bằng `--rehydrate` trước, rồi tạo bản sao lưu mới.
+- Khi có bảng ở trạng thái "Đang dọn dẹp JSON" hoặc "Đang ghi lại bản sao JSON" thì không khôi phục được.
+
+**Đưa bảng bị dừng ở "Đang khởi tạo" trở lại**
+
+Ở bản release candidate (rc) trước của 8.0, nếu việc tạo bảng mới bằng cột vật lý bị dừng giữa chừng, bảng đó có thể nằm lại ở trạng thái "Đang khởi tạo". Bảng này từ chối mọi việc đọc và ghi dữ liệu mãi mãi (HTTP 503, "đang chuẩn bị"). Bảng như vậy có thể được đưa về bảng thông thường có bản sao JSON bằng lệnh sau (bảng nhận lại dữ liệu). Trang chuyển đổi cũng hiện lệnh này ở bảng nằm lâu ở "Đang khởi tạo".
+
+```
+php artisan exment:storage-release [tên bảng hoặc ID ...] [--all] [--older-than=10] [--dry-run] [--force]
+```
+
+| Tùy chọn | Ý nghĩa |
+| ---- | ---- |
+| (không có bảng và không có `--all`) | Chỉ liệt kê các bảng của người dùng ở "Đang khởi tạo" (cả bảng bị dừng và bảng đang được chuẩn bị). Không thay đổi gì |
+| tên bảng hoặc ID | Đưa các bảng bị dừng trong số bảng đã ghi trở lại |
+| `--all` | Đưa tất cả các bảng bị dừng trở lại. Bảng vừa thay đổi gần đây được bỏ qua |
+| `--older-than` | Bảng có lần thay đổi cách lưu gần nhất cách đây hơn số phút này được coi là "bị dừng". Ban đầu là 10 (phút) |
+| `--dry-run` | Chỉ cho biết sẽ đưa bảng nào trở lại. Không thay đổi gì |
+| `--force` | Trên môi trường thật (`APP_ENV=production`) thì bắt buộc phải có, trừ khi dùng `--dry-run`. Bảng được ghi bằng tên hoặc ID sẽ được đưa trở lại dù vừa thay đổi gần đây |
+
+- Chỉ các bảng có lần thay đổi cách lưu gần nhất cách đây hơn số phút của `--older-than` (ban đầu là 10 phút) mới được đưa trở lại. Bảng đang được khởi tạo thì không bị động đến, trừ khi bạn ghi tên hoặc ID và thêm `--force`.
+- Bảng được đưa trở lại thành bảng thông thường có bản sao JSON (bảng JSON nhận dữ liệu). Các cột vật lý trống bị xóa khi tính năng cột vật lý dùng được. Việc này được ghi vào lịch sử của cách lưu.
+- Bảng hệ thống không bị thay đổi (kể cả khi ghi tên và thêm `--force`).
+- <span class="red bold">Trước khi chạy, hãy sao lưu cơ sở dữ liệu.</span>
 
 ## Plugin
 Các plugin đã cài đặt cũng nằm trên cùng màn hình.  

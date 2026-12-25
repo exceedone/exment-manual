@@ -80,6 +80,8 @@ Das Dateiformat ist xlsx.
 Wenn Sie einen der oberen Schritte ausgeführt haben, klicken Sie auf „Absenden“. Die gewählte oder die hochgeladene Vorlage wird in das System importiert.  
 Die in der Vorlage definierten Tabellen, Formulare, Ansichten, Dashboards usw. werden im System installiert.
 
+※Ab v8.0.0: Legt der Import Tabellen in physischen Spalten an, sind diese Tabellen bis zum Ende des Imports in Vorbereitung. Wer während des Imports ihre Daten öffnet oder über die API liest oder schreibt, erhält HTTP 503 (mit dem Header `Retry-After`). Nach dem Ende des Imports lassen sie sich verwenden (siehe [Funktionsverwaltung](/de/feature)).
+
 
 ### Plugins in Vorlagen (ab v8.0.0)
 Wenn „Plugins in Vorlagen“ (`template_plugins`) in der [Funktionsverwaltung](/de/feature) eingeschaltet ist (zuerst aus):
