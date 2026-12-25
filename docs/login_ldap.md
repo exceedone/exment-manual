@@ -78,6 +78,14 @@ Enter the settings of LDAP.
 (For openLDAP)
 ![Login setting](ja/img/login/login_ldap6.png)  
 
+#### Certificates when you connect with SSL or TLS
+When you connect with "Use SSL" (LDAPS, usually port 636) or "Use TLS" (STARTTLS, usually port 389), check these two points.
+
+- **Enter the same name as on the certificate of the LDAP server in "Host Name".** An IP address, or any other name that is not on the certificate, does not connect.
+- **The web server trusts the certificate of the LDAP server.** If you use a certificate from an in-house certificate authority, on Linux set the certificate file of the authority in `TLS_CACERT` in the ldap.conf of the web server (`/etc/ldap/ldap.conf` on Ubuntu, `/etc/openldap/ldap.conf` on Amazon Linux 2023). Restart PHP after the change.
+
+If either does not match, the login shows "Failed to acquire login information from provider.", and the log (storage/logs) has "Can't contact LDAP server". The connection never falls back to one without encryption.
+
 ### Mapping Setting
 The field names returned from the provider have to be matched to the field names of the "User" table of Exment.  
 
