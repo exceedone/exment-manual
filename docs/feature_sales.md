@@ -62,6 +62,18 @@ A role group that may see, make and edit all the data of the 7 tables above. Add
 - **If the site has tables with the same names**: if the site already has its own tables with the same names as the sales tables (`sales_customer`, `sales_deal` and the others starting with `sales_`), no new table is made; the missing columns are added to those tables. Their columns and data stay as they are.
 - **Sites that installed the old sales template**: on a site that installed the old [template](/template) "Sales pack", only what is missing is added, as above. The stage column of the deals keeps its old name (「状態」 in Japanese; on a new installation it is 「段階」). To change it, use the [custom column](/column) page.
 
+## Enter the lines of an invoice schedule
+The page of "Invoice schedules" does not show a place for the lines (this is to be corrected in a later version). Enter them as follows.
+
+1. Open "Sales & customers" > "Invoice schedules" in the menu, make a schedule with "New" and save it.
+2. In the list, open the details of that schedule. Press "Search Relation Data" at the top right.
+3. Press the blue "+" to the right of "Invoice schedule lines".
+4. In "Invoice schedules" at the top, choose the name of the schedule made in step 1.
+5. Enter "Item name", "Quantity" and "Unit price". "Amount" is filled in automatically. Check "Tax rate" and press "Save".
+6. For more than one line, repeat steps 3 to 5.
+
+The lines you entered are shown on the "Search Relation Data" page of step 2. The field of step 4 is empty when the page opens: a clear "Schedule name" helps you choose the right one.
+
 ## Lock it on the server
 With `sales` in `EXMENT_FEATURES_LOCKED` of the server's `.env`, this feature stays off and is not shown on the initial setting screen either. See [Lock features on the server](/feature?id=lock-features-on-the-server).
 

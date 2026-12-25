@@ -62,6 +62,18 @@ Nhóm vai trò được xem, tạo và sửa tất cả dữ liệu của 7 bả
 - **Khi trang có bảng trùng tên**: nếu trang đã có bảng riêng trùng tên với các bảng bán hàng (`sales_customer`, `sales_deal` và các bảng khác bắt đầu bằng `sales_`), sẽ không tạo bảng mới mà thêm các cột còn thiếu vào các bảng đó. Cột và dữ liệu hiện có vẫn giữ nguyên.
 - **Trang đã cài template bán hàng cũ**: ở trang đã cài [Mẫu](/vi/template) cũ "Sales pack" (営業パック), chỉ thêm những gì còn thiếu như trên. Cột giai đoạn của cơ hội bán hàng giữ tên cũ (tiếng Nhật là 「状態」; trang mới cài là 「段階」). Muốn đổi, hãy đổi ở màn hình [Cột tùy chỉnh](/vi/column).
 
+## Nhập dòng chi tiết cho lịch tự động tạo hóa đơn
+Màn hình "Tự động tạo hóa đơn" không hiển thị chỗ nhập dòng chi tiết (dự kiến sửa ở phiên bản sau). Hãy nhập như sau.
+
+1. Trong menu, mở "Bán hàng & khách hàng" > "Tự động tạo hóa đơn", nhấn "Thêm mới" để tạo lịch rồi lưu.
+2. Trong danh sách, mở chi tiết của lịch đó. Nhấn "Tìm kiếm dữ liệu liên quan" ở trên cùng bên phải.
+3. Nhấn dấu "+" màu xanh ở bên phải "Chi tiết tự động tạo hóa đơn".
+4. Ở mục "Tự động tạo hóa đơn" trên cùng, chọn tên lịch đã tạo ở bước 1.
+5. Nhập "Tên hàng", "Số lượng", "Đơn giá". "Thành tiền" được điền tự động. Kiểm tra "Thuế suất" rồi nhấn "Lưu".
+6. Nếu có từ hai dòng trở lên, hãy lặp lại bước 3 đến 5.
+
+Có thể xem các dòng đã nhập ở màn hình "Tìm kiếm dữ liệu liên quan" của bước 2. Mục ở bước 4 để trống khi mở, vì vậy nên đặt "Tên lịch" dễ hiểu để không chọn nhầm.
+
 ## Khóa bằng thiết lập máy chủ
 Ghi `sales` vào `EXMENT_FEATURES_LOCKED` trong `.env` của máy chủ thì tính năng này bị cố định ở "không dùng" và cũng không hiện ở màn hình thiết lập ban đầu. Xem [Khóa tính năng bằng thiết lập máy chủ](/vi/feature?id=khóa-tính-năng-bằng-thiết-lập-máy-chủ).
 
