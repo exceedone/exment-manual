@@ -89,6 +89,7 @@
   * [LINE 연동](/ko/line)
   * [안부 확인](/ko/safety_check)
   * [로그](/ko/logs)
+    * [작업 로그에 남은 비밀 정보](/ko/operation_log_secrets)
 
 * 【10. 기능 확장】
   * [API 설정](/ko/api)

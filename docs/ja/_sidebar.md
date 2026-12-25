@@ -117,6 +117,7 @@
   * [LINE連携](/ja/line)
   * [安否確認](/ja/safety_check)
   * [ログ](/ja/logs)
+    * [操作ログに残った秘密の情報](/ja/operation_log_secrets)
     * [ログの見張り](/ja/log_watch)
 
 * 【10. 機能拡張】

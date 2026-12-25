@@ -105,6 +105,7 @@
   * [Liên kết LINE](/vi/line)
   * [Xác nhận an toàn](/vi/safety_check)
   * [Log](/vi/logs)
+    * [Thông tin mật còn lại trong nhật ký thao tác](/vi/operation_log_secrets)
     * [Giám sát nhật ký](/vi/log_watch)
 
 * 【10. Mở rộng chức năng】
