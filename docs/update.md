@@ -236,6 +236,8 @@ First correct the reason shown on the screen or in the log, and update again. On
 
 <span class="red bold">Data entered or changed after the backup is lost.</span> Export what you need first.
 
+**Before you go back, look at the date and time of the backup.** When the update batch stopped two times in a row, the steps shown on the screen use the backup made before the first update. If the site was used after the first one, the data entered in between is lost. Do not delete the newer backup made at the beginning of the second run (in `storage/app/backup/list`). If data was entered after the first run, contact us before you go back.
+
 You need `composer.json` and `composer.lock` from before the update, and the zip of the backup made before the update (in `storage/app/backup/list`). [Look into the zip](/backup?id=check_backup_db) first. On a site where an update batch `v1.4.2` or later stopped at the update of the database, the two files from before are in the folder of Exment, named `composer.json.before-update` and `composer.lock.before-update`.
 
 1. Stop cron, the queue workers and the automatic update.
