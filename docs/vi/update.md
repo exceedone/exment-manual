@@ -220,6 +220,8 @@ Trước hết hãy khắc phục nguyên nhân hiện trên màn hình hoặc t
 
 <span class="red bold">Dữ liệu nhập hoặc sửa sau khi sao lưu sẽ mất.</span> Hãy xuất trước những gì cần thiết.
 
+**Trước khi trở về, hãy xem ngày giờ của bản sao lưu.** Khi batch cập nhật dừng hai lần liên tiếp, các bước hiện trên màn hình dùng bản sao lưu tạo trước lần cập nhật đầu tiên. Nếu trang vẫn được sử dụng sau lần đầu, dữ liệu nhập trong khoảng đó sẽ mất. Đừng xóa bản sao lưu mới hơn được tạo ở đầu lần thứ hai (trong `storage/app/backup/list`). Nếu đã nhập dữ liệu sau lần đầu, hãy hỏi quản trị viên của trang hoặc công ty đã cài đặt trước khi trở về.
+
 Cần có: `composer.json` và `composer.lock` trước khi cập nhật, và tệp zip sao lưu trước khi cập nhật (trong `storage/app/backup/list`). Hãy [kiểm tra bên trong tệp zip](/vi/backup?id=check_backup_db) trước. Ở trang mà batch cập nhật `v1.4.2` trở lên dừng khi cập nhật cơ sở dữ liệu, hai tệp trước khi cập nhật còn trong thư mục Exment với tên `composer.json.before-update` và `composer.lock.before-update`.
 
 1. Dừng cron, queue worker và cập nhật tự động.
@@ -238,6 +240,9 @@ php artisan exment:update
 - **Khi trở về phiên bản 6.2:** sau `composer install` và trước khi khôi phục, hãy chạy một dòng lệnh ở [Trước khi khôi phục trên 6.2](/vi/backup?id=restore-emoji-62).
 - Dòng cuối `php artisan exment:update`: trên trang chính thức (APP_ENV=production), khi được hỏi hãy trả lời yes. Đừng bỏ qua: tệp màn hình của phiên bản mới sẽ còn lại và các trang sau khi đăng nhập có thể báo lỗi (500).
 - Trong khi đang trở về (từ `composer install` đến `exment:update` cuối cùng), các trang có thể báo lỗi (500). Khi chạy xong tất cả các dòng thì trang mở được.
+- Nếu sau khi trở về mà màn hình đăng nhập vẫn báo lỗi (500), có thể các tệp màn hình do phiên bản mới tạo ra vẫn còn. `php artisan view:clear` hiển thị "cleared successfully" cả khi không xóa được. Trên Linux, khi người dùng gõ lệnh khác với người dùng của máy chủ web, hãy chạy `sudo -u www-data find storage/framework/views -maxdepth 1 -type f -name '*.php' -delete` trong thư mục Exment (thay `www-data` bằng tên người dùng của máy chủ web, ví dụ có thể là `apache` hoặc `nginx`). Lệnh này chỉ xóa các tệp màn hình; chúng được tạo lại khi mở trang.
+- Khi trong các dòng lệnh để trở về mà batch cập nhật hiển thị có `php artisan view:clear`, hãy gõ đến dòng đó, kể cả khi `composer install` trước đó kết thúc với lỗi. Sau đó, khắc phục nguyên nhân gây lỗi và gõ lại dòng `composer install` hiển thị trên màn hình.
+- Với Composer cũ (ví dụ 2.5), `composer install` có thể dừng với lỗi "TypeError". Khi đó, hãy chạy lại đúng dòng đó một lần nữa, rồi làm tiếp các dòng sau.
 - Khi phiên bản trở về là 7.2.16 trở lên (dòng 7.2) hoặc 7.3.12 trở lên (dòng 7.3), hãy viết dòng cuối là `php artisan exment:update --no-composer`. Nếu không, composer sẽ lại nâng lên phiên bản mới. Cách này đã được kiểm tra với dòng 7.2, trên Linux và Windows.
 - Với MySQL 8, khi trở về 6.2, 7.0, 7.1 hoặc phiên bản đến 7.2.8, hãy bật `local_infile` trên máy chủ MySQL trước khi khôi phục ([Sao lưu](/vi/backup)). Nếu vẫn tắt, bảng có thể bị trống.
 - Kiểm tra có đăng nhập được không và phiên bản bằng `composer show exceedone/exment`, rồi chạy lại những gì đã dừng. Sau đó có thể xóa thư mục `vendor.failed`.

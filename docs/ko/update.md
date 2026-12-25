@@ -220,6 +220,8 @@ zip으로 설치한 사이트는 먼저 백업한 뒤 다음과 같이 합니다
 
 <span class="red bold">백업 후에 입력하거나 수정한 데이터는 없어집니다.</span> 필요한 것은 먼저 내보내십시오.
 
+**되돌리기 전에 백업의 날짜와 시각을 확인하십시오.** 업데이트 배치가 두 번 연속으로 멈췄을 때, 화면에 나오는 절차는 첫 번째 업데이트 전의 백업을 사용합니다. 첫 번째 이후에도 사이트를 사용했다면 그 사이에 입력한 데이터는 없어집니다. 두 번째 실행을 시작할 때 만들어진 새 백업(`storage/app/backup/list`)은 삭제하지 마십시오. 첫 번째 이후에 데이터를 입력했다면, 되돌리기 전에 사이트 관리자나 설치를 맡은 회사와 상의하십시오.
+
 필요한 것: 업데이트 전의 `composer.json`과 `composer.lock`, 업데이트 전의 백업 zip(`storage/app/backup/list`에 있습니다). 먼저 [zip의 내용을 확인](/ko/backup?id=check_backup_db)하십시오. `v1.4.2` 이상의 업데이트 배치가 데이터베이스 업데이트에서 멈춘 사이트에서는, 업데이트 전의 두 파일이 Exment 폴더에 `composer.json.before-update`, `composer.lock.before-update`라는 이름으로 남아 있습니다.
 
 1. cron, 큐 워커, 자동 업데이트를 멈춥니다.
@@ -238,6 +240,9 @@ php artisan exment:update
 - **6.2 버전으로 되돌릴 때:** `composer install` 후, 복원 전에 [6.2에서 복원하기 전에](/ko/backup?id=restore-emoji-62)의 한 줄을 실행하십시오.
 - 마지막 `php artisan exment:update`는 운영 사이트(APP_ENV=production)에서 물으면 yes라고 답합니다. 생략하지 마십시오. 새 버전의 화면 파일이 남아, 로그인 후의 화면이 오류(500)가 될 수 있습니다.
 - 되돌리는 도중(`composer install`부터 마지막 `exment:update`까지)에는 화면이 오류(500)가 될 수 있습니다. 끝까지 실행하면 열립니다.
+- 되돌린 뒤에도 로그인 화면이 오류(500)이면 새 버전에서 만들어진 화면 파일이 남아 있을 수 있습니다. `php artisan view:clear`는 지우지 못했을 때도 "cleared successfully"라고 표시합니다. Linux에서 명령을 입력하는 사용자와 웹 서버의 사용자가 다를 때는 Exment 폴더에서 `sudo -u www-data find storage/framework/views -maxdepth 1 -type f -name '*.php' -delete` 명령을 실행하십시오(`www-data`는 그 서버의 웹 서버 사용자 이름으로 바꿉니다. `apache`, `nginx` 등일 수도 있습니다). 지워지는 것은 화면 파일뿐이며, 사이트를 열면 다시 만들어집니다.
+- 업데이트 배치의 화면에 되돌리는 줄로 `php artisan view:clear`가 나와 있으면, 그 앞의 `composer install` 끝에 오류가 나와도 `php artisan view:clear`까지 입력하십시오. 그다음 오류의 원인을 고치고, 화면에 나와 있는 `composer install` 줄을 다시 입력합니다.
+- 오래된 Composer(2.5 등)에서는 `composer install`이 "TypeError"로 멈출 수 있습니다. 그때는 같은 줄을 한 번 더 실행한 다음, 다음 줄로 진행하십시오.
 - 되돌린 버전이 7.2.16 이상(7.2 계열) 또는 7.3.12 이상(7.3 계열)이면 마지막 줄을 `php artisan exment:update --no-composer`로 하십시오. 붙이지 않으면 composer가 다시 새 버전으로 올립니다. 이 방식은 7.2 계열에서, Linux와 Windows에서 확인했습니다.
 - MySQL 8에서 6.2, 7.0, 7.1 또는 7.2.8까지의 버전으로 되돌릴 때는, 복원 전에 MySQL 서버에서 `local_infile`을 ON으로 하십시오([백업](/ko/backup)). OFF인 채로는 테이블이 비게 될 수 있습니다.
 - 로그인할 수 있는지와 `composer show exceedone/exment`의 버전을 확인한 뒤, 멈춘 것을 다시 시작합니다. `vendor.failed` 폴더는 그 후에 삭제할 수 있습니다.

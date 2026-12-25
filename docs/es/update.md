@@ -220,6 +220,8 @@ Primero corrija el motivo que aparece en la pantalla o en el log y actualice otr
 
 <span class="red bold">Los datos introducidos o cambiados después de la copia se pierden.</span> Exporte antes lo que necesite.
 
+**Antes de volver, mire la fecha y la hora de la copia.** Si el lote de actualización se detuvo dos veces seguidas, los pasos que aparecen en la pantalla usan la copia hecha antes de la primera actualización. Si el sitio se siguió usando después de la primera, los datos introducidos entre ambas se pierden. No borre la copia más reciente, hecha al comienzo de la segunda ejecución (en `storage/app/backup/list`). Si se introdujeron datos después de la primera, consulte al administrador del sitio o a la empresa que lo instaló antes de volver.
+
 Necesita `composer.json` y `composer.lock` de antes de la actualización y el zip de la copia de antes de la actualización (en `storage/app/backup/list`). [Mire antes dentro del zip](/es/backup?id=check_backup_db). En un sitio donde un script `v1.4.2` o superior se detuvo al actualizar la base de datos, los dos archivos de antes están en la carpeta de Exment con los nombres `composer.json.before-update` y `composer.lock.before-update`.
 
 1. Detenga cron, los workers de la cola y la actualización automática.
@@ -238,6 +240,9 @@ php artisan exment:update
 - **Si vuelve a una versión de 6.2:** después de `composer install` y antes de restaurar, ejecute la línea de [Antes de restaurar en 6.2](/es/backup?id=restore-emoji-62).
 - La última línea, `php artisan exment:update`: en un sitio en producción (APP_ENV=production) responda yes cuando pregunte. No la omita: quedarían archivos de las pantallas de la versión nueva y las páginas después de iniciar sesión pueden dar un error (500).
 - Mientras vuelve atrás (desde `composer install` hasta el último `exment:update`), las páginas pueden dar un error (500). Se abren cuando se han ejecutado todas las líneas.
+- Si después de volver atrás la página de inicio de sesión sigue dando un error (500), puede que queden archivos de las pantallas creados por la versión nueva. `php artisan view:clear` dice «cleared successfully» aunque no haya podido borrarlos. En Linux, si el usuario que escribe los comandos no es el del servidor web, ejecute `sudo -u www-data find storage/framework/views -maxdepth 1 -type f -name '*.php' -delete` en la carpeta de Exment (en lugar de `www-data` ponga el usuario de su servidor web; puede ser `apache` o `nginx`, por ejemplo). Solo se borran los archivos de las pantallas; se crean de nuevo al abrir el sitio.
+- Si entre las líneas que muestra el script de actualización para volver atrás está `php artisan view:clear`, escriba también esa línea, aunque el `composer install` anterior haya terminado con un error. Después corrija la causa del error y escriba de nuevo la línea de `composer install` que aparece en la pantalla.
+- Con un Composer antiguo (por ejemplo, 2.5), `composer install` puede detenerse con «TypeError». Ejecute la misma línea una vez más y continúe después con las líneas siguientes.
 - Si la versión a la que vuelve es la 7.2.16 o posterior (7.2) o la 7.3.12 o posterior (7.3), escriba la última línea como `php artisan exment:update --no-composer`. Sin la opción, composer vuelve a actualizar a la versión nueva. Se comprobó con la línea 7.2, en Linux y Windows.
 - En MySQL 8, si vuelve a 6.2, 7.0, 7.1 o a una versión hasta la 7.2.8, active `local_infile` en el servidor MySQL antes de restaurar ([Copia de seguridad](/es/backup)). Si está desactivado, pueden quedar tablas vacías.
 - Compruebe que puede iniciar sesión y la versión con `composer show exceedone/exment`; después vuelva a iniciar lo que detuvo. La carpeta `vendor.failed` se puede borrar entonces.

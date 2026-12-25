@@ -238,6 +238,8 @@ First correct the reason shown on the screen or in the log, and update again. On
 
 <span class="red bold">Data entered or changed after the backup is lost.</span> Export what you need first.
 
+**Before you go back, look at the date and time of the backup.** When the update batch stopped two times in a row, the steps shown on the screen use the backup made before the first update. If the site was used after the first one, the data entered in between is lost. Do not delete the newer backup made at the beginning of the second run (in `storage/app/backup/list`). If data was entered after the first run, ask the administrator of the site or the company that set it up before you go back.
+
 You need `composer.json` and `composer.lock` from before the update, and the zip of the backup made before the update (in `storage/app/backup/list`). [Look into the zip](/backup?id=check_backup_db) first. On a site where an update batch `v1.4.2` or later stopped at the update of the database, the two files from before are in the folder of Exment, named `composer.json.before-update` and `composer.lock.before-update`.
 
 1. Stop cron, the queue workers and the automatic update.
@@ -256,6 +258,9 @@ php artisan exment:update
 - **When you go back to a version of 6.2:** after `composer install` and before the restore, run the line in [Before you restore on 6.2](/backup?id=restore-emoji-62).
 - The last line, `php artisan exment:update`: on a production site (APP_ENV=production) answer yes when it asks. Do not leave it out: files of the screens of the newer version would stay, and pages after signing in may answer with an error (500).
 - While you go back (from `composer install` to the last `exment:update`), pages may answer with an error (500). They open once all the lines have been run.
+- If the login page still answers with an error (500) after you went back, files of the screens made by the newer version may be left. `php artisan view:clear` says "cleared successfully" even when it could not delete them. On Linux, when the user who types the commands is not the user of the web server, run `sudo -u www-data find storage/framework/views -maxdepth 1 -type f -name '*.php' -delete` in the folder of Exment (put the name of the user of your web server for `www-data`; it may be `apache` or `nginx`, for example). Only the files of the screens are deleted; they are made again when the site is opened.
+- When the lines shown by the update batch end with `php artisan view:clear`, type that line too, even if `composer install` before it ended with an error. Then correct the cause of the error and type the `composer install` line shown on the screen again.
+- With an old Composer (2.5, for example), `composer install` can stop with "TypeError". Run the same line once more, then go on with the next lines.
 - When the version you go back to is 7.2.16 or later (7.2) or 7.3.12 or later (7.3), write the last line as `php artisan exment:update --no-composer`. Without the option, composer updates to the newer version again. This was checked on the 7.2 line, on Linux and Windows.
 - On MySQL 8, when you go back to 6.2, 7.0, 7.1 or a version up to 7.2.8, turn on `local_infile` on the MySQL server before the restore ([Backup](/backup)). When it is off, tables may be left empty.
 - Check that you can log in, and the version with `composer show exceedone/exment`. Then start again what you stopped. The folder `vendor.failed` can be deleted after that.
