@@ -55,12 +55,14 @@ Lệnh này xóa **toàn bộ** nhật ký thao tác, kể cả của ngày hôm
 
 **Xóa trên màn hình (khi không dùng được lệnh; từ 6.2.10, từ 7.0.0)**
 
-1. Ở "Tự động xóa nhật ký thao tác" trên màn hình "Nhật ký thao tác", ghi lại thiết lập hiện tại (bật hay tắt, và các mục nêu ở bước 2).
-2. Bật "Tự động xóa nhật ký thao tác" và đặt "Thời gian lưu nhật ký (ngày)" thành 1. Để trống tất cả các mục "Thứ thực hiện", "Tháng thực hiện", "Ngày thực hiện", "Giờ thực hiện", "Phút thực hiện" rồi lưu (nếu có mục được điền, việc xóa chỉ chạy vào lúc khớp với mục đó).
-3. Hai ngày sau khi cập nhật, kiểm tra xem các bản ghi đến ngày cập nhật đã mất chưa.
-4. Đưa về thiết lập đã ghi lại.
+Cách này xóa toàn bộ nhật ký thao tác đến hết ngày hôm kia, không chỉ các bản ghi chứa thông tin mật. Với trang web lưu nhật ký lâu dài, hãy xuất ra trước.
 
-Việc xóa tự động chạy bằng bộ lập lịch của máy chủ (`php artisan schedule:run` trong cron).
+1. Ở "Tự động xóa nhật ký thao tác" trên màn hình "Nhật ký thao tác", ghi lại thiết lập hiện tại. Khi đang tắt, các mục khác không hiển thị: hãy ghi lại là đang tắt, rồi bật công tắc. Các mục sẽ hiện ra; ghi lại "Thời gian lưu nhật ký (ngày)" và các mục khác (chưa lưu).
+2. Bật "Tự động xóa nhật ký thao tác" và đặt "Thời gian lưu nhật ký (ngày)" thành 1. Để trống tất cả các mục "Thứ thực hiện", "Tháng thực hiện", "Ngày thực hiện", "Giờ thực hiện", "Phút thực hiện" rồi lưu (nếu có mục được điền, việc xóa chỉ chạy vào lúc khớp với mục đó). Với mục đang có giá trị, nhấn "×" ở bên phải thì mục đó trở thành trống và hiển thị "Tất cả".
+3. Hai ngày sau khi cập nhật, kiểm tra xem các bản ghi đến ngày cập nhật đã mất chưa.
+4. Đưa về thiết lập đã ghi lại. Nếu ban đầu là tắt, hãy lưu làm hai lần: (1) vẫn để bật, đưa "Thời gian lưu nhật ký (ngày)" về số ngày đã ghi lại rồi lưu; (2) tắt "Tự động xóa nhật ký thao tác" rồi lưu. Nếu chỉ tắt thì số ngày vẫn là 1, và lần sau khi bật lên, các bản ghi cũ sẽ bị xóa.
+
+Việc xóa tự động được thực hiện khi `php artisan schedule:run` trong cron chạy vào phút 0 của mỗi giờ. Trang web có cron không chạy vào phút 0 (ví dụ chỉ chạy vào phút 15) thì không xóa. Khi đó, trên màn hình "Nhật ký thao tác", hãy nhấn "Lọc", nhập cả ngày bắt đầu và ngày cập nhật vào "Ngày giờ tạo", rồi nhấn "Tìm kiếm". Đánh dấu ô ở đầu bảng, chọn "Xóa hàng loạt" trong menu "Đã chọn … mục", rồi nhấn "Xác nhận". Mỗi lần chỉ xóa các bản ghi của trang đang hiển thị. Hãy lặp lại cho đến khi không còn bản ghi nào.
 
 **Chỉ xóa một phần bản ghi (khi thao tác trực tiếp được trên MySQL)**
 

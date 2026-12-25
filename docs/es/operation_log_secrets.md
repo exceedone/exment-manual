@@ -55,12 +55,14 @@ Elimina **todas** las entradas del registro de operaciones, también las del dí
 
 **En la página (si no puede usar comandos; 6.2.10 o posterior, 7.0.0 o posterior)**
 
-1. En «Eliminar automáticamente los registros de operaciones» de la página «Registro de operaciones», anote la configuración actual (activado o no, y los campos del paso 2).
-2. Active «Eliminar automáticamente los registros de operaciones» y ponga «Período de retención de registros (días)» en 1. Deje vacíos «Día de la semana de ejecución», «Mes de ejecución», «Día de ejecución», «Hora de ejecución» y «Minuto de ejecución», y guarde (si alguno está rellenado, la eliminación solo se ejecuta cuando coincide).
-3. Dos días después de la actualización, compruebe que han desaparecido las entradas hasta el día de la actualización.
-4. Vuelva a poner la configuración que anotó.
+Este método elimina todos los registros de operaciones hasta anteayer inclusive, no solo las entradas que contienen valores secretos. Si su sitio los conserva mucho tiempo, expórtelos antes.
 
-La eliminación automática la ejecuta el programador del servidor (`php artisan schedule:run` en cron).
+1. En «Eliminar automáticamente los registros de operaciones» de la página «Registro de operaciones», anote la configuración actual. Si está desactivado, los demás campos no se ven: anote que estaba desactivado y active el interruptor. Aparecen los campos; anote «Período de retención de registros (días)» y los demás (no guarde todavía).
+2. Active «Eliminar automáticamente los registros de operaciones» y ponga «Período de retención de registros (días)» en 1. Deje vacíos «Día de la semana de ejecución», «Mes de ejecución», «Día de ejecución», «Hora de ejecución» y «Minuto de ejecución», y guarde (si alguno está rellenado, la eliminación solo se ejecuta cuando coincide). Un campo con valor queda vacío y muestra «Todos» al pulsar la «×» de su derecha.
+3. Dos días después de la actualización, compruebe que han desaparecido las entradas hasta el día de la actualización.
+4. Vuelva a poner la configuración que anotó. Si estaba desactivado, guarde en dos pasos: (1) déjelo activado, vuelva a poner en «Período de retención de registros (días)» el número que anotó y guarde; (2) desactive «Eliminar automáticamente los registros de operaciones» y guarde. Si solo lo desactiva, el número de días se queda en 1 y la próxima vez que se active se eliminarán las entradas antiguas.
+
+La eliminación automática se hace cuando `php artisan schedule:run` de cron se ejecuta en el minuto 0 de una hora. En los sitios cuyo cron no se ejecuta en el minuto 0 (por ejemplo, solo en el minuto 15) no se elimina nada. En ese caso, pulse «Filtrar» en la página «Registro de operaciones», rellene en «Fecha de creación» tanto un día de inicio como el día de la actualización y pulse «Buscar». Marque la casilla de la parte superior de la tabla, elija «Eliminar por lotes» en el menú «… elementos seleccionados» y pulse «Confirmar». Cada vez se eliminan solo las entradas de la página que se muestra. Repita hasta que no quede ninguna.
 
 **Solo una parte de las entradas (si puede trabajar directamente en MySQL)**
 

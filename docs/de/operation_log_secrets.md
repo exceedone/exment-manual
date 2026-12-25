@@ -55,12 +55,14 @@ Der Befehl löscht **alle** Einträge des Vorgangsprotokolls, auch die des heuti
 
 **Auf der Seite (wenn Sie keine Befehle verwenden können; ab 6.2.10, ab 7.0.0)**
 
-1. Notieren Sie auf der Seite „Vorgangsprotokoll“ unter „Vorgangsprotokolle automatisch löschen“ die jetzigen Einstellungen (ein oder aus und die in Schritt 2 genannten Felder).
-2. Schalten Sie „Vorgangsprotokolle automatisch löschen“ ein und stellen Sie die „Aufbewahrungsdauer der Protokolle (Tage)“ auf 1. Leeren Sie „Ausführungswochentag“, „Ausführungsmonat“, „Ausführungstag“, „Ausführungsstunde“ und „Ausführungsminute“, und speichern Sie (ist ein Feld ausgefüllt, läuft das Löschen nur zu einer passenden Zeit).
-3. Prüfen Sie zwei Tage nach dem Update, ob die Einträge bis zum Tag des Updates verschwunden sind.
-4. Stellen Sie die notierten Einstellungen wieder her.
+Damit werden alle Vorgangsprotokolle bis einschließlich vorgestern gelöscht, nicht nur die Einträge mit geheimen Werten. Bewahrt Ihre Website sie lange auf, exportieren Sie sie vorher.
 
-Das automatische Löschen wird vom Zeitplaner des Servers ausgeführt (`php artisan schedule:run` in cron).
+1. Notieren Sie auf der Seite „Vorgangsprotokoll“ unter „Vorgangsprotokolle automatisch löschen“ die jetzigen Einstellungen. Ist die Funktion ausgeschaltet, sind die anderen Felder nicht zu sehen: Notieren Sie, dass sie ausgeschaltet war, und schalten Sie sie ein. Die Felder erscheinen; notieren Sie „Aufbewahrungsdauer der Protokolle (Tage)“ und die übrigen (noch nicht speichern).
+2. Schalten Sie „Vorgangsprotokolle automatisch löschen“ ein und stellen Sie die „Aufbewahrungsdauer der Protokolle (Tage)“ auf 1. Leeren Sie „Ausführungswochentag“, „Ausführungsmonat“, „Ausführungstag“, „Ausführungsstunde“ und „Ausführungsminute“, und speichern Sie (ist ein Feld ausgefüllt, läuft das Löschen nur zu einer passenden Zeit). Ein ausgefülltes Feld wird mit dem „×“ rechts geleert und zeigt dann „Alle“.
+3. Prüfen Sie zwei Tage nach dem Update, ob die Einträge bis zum Tag des Updates verschwunden sind.
+4. Stellen Sie die notierten Einstellungen wieder her. War die Funktion ausgeschaltet, speichern Sie in zwei Schritten: (1) Lassen Sie sie eingeschaltet, setzen Sie „Aufbewahrungsdauer der Protokolle (Tage)“ auf die notierte Zahl zurück, und speichern Sie. (2) Schalten Sie „Vorgangsprotokolle automatisch löschen“ aus, und speichern Sie. Schalten Sie sie nur aus, bleibt die Zahl der Tage bei 1, und beim nächsten Einschalten werden alte Einträge gelöscht.
+
+Das automatische Löschen erfolgt, wenn `php artisan schedule:run` in cron zur Minute 0 einer Stunde läuft. Auf Websites, deren cron nicht zur Minute 0 läuft (zum Beispiel nur zur Minute 15), wird nichts gelöscht. Klicken Sie dann auf der Seite „Vorgangsprotokoll“ auf „Filter“, geben Sie bei „Erstellt am“ sowohl einen Anfangstag als auch den Tag des Updates ein, und klicken Sie auf „Suche“. Setzen Sie das Häkchen oben in der Tabelle, wählen Sie im Menü „… Einträge ausgewählt“ den Punkt „Chargenlöschung“, und klicken Sie auf „Bestätigen“. Gelöscht werden jeweils nur die Einträge der angezeigten Seite. Wiederholen Sie das, bis keine mehr übrig sind.
 
 **Nur einen Teil der Einträge (wenn Sie direkt in MySQL arbeiten können)**
 

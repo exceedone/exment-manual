@@ -55,12 +55,14 @@ It deletes **all** entries of the operation log, those of today too. Once, right
 
 **On the page (when you cannot use commands; 6.2.10 or later, 7.0.0 or later)**
 
-1. Under "Auto-delete operation logs" on the "Operation log" page, write down the settings as they are now (on or off, and the fields named in step 2).
-2. Turn "Auto-delete operation logs" on and set "Log retention period (days)" to 1. Make "Run day of week", "Run month", "Run day", "Run hour" and "Run minute" all empty, then save (when one is filled in, the deletion runs only at a time that fits it).
-3. Two days after the update, check that the entries up to the day of the update are gone.
-4. Put back the settings you wrote down.
+This deletes all operation logs up to the day before yesterday, not only the entries that hold secrets. If your site keeps them for long, export them first.
 
-The automatic deletion is run by the scheduler of the server (`php artisan schedule:run` in cron).
+1. Under "Auto-delete operation logs" on the "Operation log" page, write down the settings as they are now. When it is off, the other fields are not shown: write down that it was off, then turn the switch on. The fields appear; write down "Log retention period (days)" and the others (do not save yet).
+2. Turn "Auto-delete operation logs" on and set "Log retention period (days)" to 1. Make "Run day of week", "Run month", "Run day", "Run hour" and "Run minute" all empty, then save (when one is filled in, the deletion runs only at a time that fits it). A field that has a value becomes empty and shows "All" when you press the "×" at its right.
+3. Two days after the update, check that the entries up to the day of the update are gone.
+4. Put back the settings you wrote down. If it was off, save in two steps: (1) leave it on, put "Log retention period (days)" back to the number you wrote down, and save; (2) turn "Auto-delete operation logs" off and save. If you only turn it off, the number of days stays 1, and old entries are deleted the next time it is turned on.
+
+The automatic deletion is done when `php artisan schedule:run` in cron runs at minute 0 of an hour. On a site where cron does not run at minute 0 (for example, only at minute 15), nothing is deleted. In that case, press "Filter" on the "Operation log" page, fill in both a start day and the day of the update in "Created At", and press "Search". Tick the box at the top of the table, choose "Batch delete" in the menu "… items selected", and press "Confirm". Each time, only the entries of the page shown are deleted. Repeat until none are left.
 
 **Only a part of the entries (when you can work on MySQL directly)**
 
