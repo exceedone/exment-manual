@@ -72,6 +72,8 @@ Màn hình "Tự động tạo hóa đơn" không hiển thị chỗ nhập dòn
 5. Nhập "Tên hàng", "Số lượng", "Đơn giá". "Thành tiền" được điền tự động. Kiểm tra "Thuế suất" rồi nhấn "Lưu".
 6. Nếu có từ hai dòng trở lên, hãy lặp lại bước 3 đến 5.
 
+Sau khi lưu lịch, hãy nhập ngay các dòng chi tiết. Nếu đến ngày lập hóa đơn mà chưa có dòng nào, một hóa đơn 0 yên sẽ được tạo dưới dạng bản nháp. Để nhập dòng chi tiết, cần có cả quyền chỉnh sửa "Chi tiết tự động tạo hóa đơn" (nhóm vai trò "Bán hàng" đã có sẵn quyền này).
+
 Có thể xem các dòng đã nhập ở màn hình "Tìm kiếm dữ liệu liên quan" của bước 2. Mục ở bước 4 để trống khi mở, vì vậy nên đặt "Tên lịch" dễ hiểu để không chọn nhầm.
 
 ## Khóa bằng thiết lập máy chủ

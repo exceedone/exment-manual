@@ -72,6 +72,8 @@ La página de «Programas de facturas» no muestra un lugar para las líneas (es
 5. Introduzca «Descripción», «Cantidad» y «Precio unitario». «Importe» se rellena automáticamente. Compruebe «Tipo impositivo» y pulse «Guardar».
 6. Si hay más de una línea, repita los pasos 3 a 5.
 
+Introduzca las líneas justo después de guardar el programa. Si llega la fecha de factura y no hay líneas, se crea como borrador una factura de 0. Para introducir líneas también hace falta el permiso para editar «Líneas de los programas de facturas» (el grupo de roles «Ventas» lo tiene desde el principio).
+
 Las líneas introducidas se ven en la página «Buscar datos relacionados» del paso 2. El campo del paso 4 está vacío al abrirse: un «Nombre del programa» claro ayuda a elegir el correcto.
 
 ## Bloquearla en el servidor

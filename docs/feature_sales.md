@@ -72,6 +72,8 @@ The page of "Invoice schedules" does not show a place for the lines (this is to 
 5. Enter "Item name", "Quantity" and "Unit price". "Amount" is filled in automatically. Check "Tax rate" and press "Save".
 6. For more than one line, repeat steps 3 to 5.
 
+Enter the lines right after you save the schedule. If the invoice date comes and there are no lines, an invoice with a total of 0 is made as a draft. To enter lines you also need the permission to edit "Invoice schedule lines" (the role group "Sales" has it from the start).
+
 The lines you entered are shown on the "Search Relation Data" page of step 2. The field of step 4 is empty when the page opens: a clear "Schedule name" helps you choose the right one.
 
 ## Lock it on the server

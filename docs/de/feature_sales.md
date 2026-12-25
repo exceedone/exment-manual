@@ -72,6 +72,8 @@ Die Seite „Rechnungspläne“ zeigt kein Feld für die Positionen (dies soll i
 5. Geben Sie „Bezeichnung“, „Menge“ und „Einzelpreis“ ein. „Betrag“ wird automatisch ausgefüllt. Prüfen Sie den „Steuersatz“ und klicken Sie auf „Speichern“.
 6. Bei mehreren Positionen wiederholen Sie die Schritte 3 bis 5.
 
+Geben Sie die Positionen gleich nach dem Speichern des Plans ein. Kommt das Rechnungsdatum und es gibt keine Positionen, wird eine Rechnung über 0 als Entwurf erstellt. Zum Eingeben brauchen Sie auch die Berechtigung, „Positionen der Rechnungspläne“ zu bearbeiten (die Rollengruppe „Vertrieb“ hat sie von Anfang an).
+
 Die eingegebenen Positionen sehen Sie auf der Seite „Verknüpfte Daten suchen“ aus Schritt 2. Das Feld in Schritt 4 ist beim Öffnen leer: Ein eindeutiger „Name des Plans“ hilft, den richtigen zu wählen.
 
 ## Auf dem Server sperren
