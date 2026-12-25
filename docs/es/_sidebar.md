@@ -37,6 +37,7 @@
   * [Configuración de relaciones](/es/relation)
   * [Formulario personalizado](/es/form)
   * [Vista personalizada](/es/view)
+  * [Vistas combinadas](/es/view_relational)
   * [Vista Kanban](/es/view_kanban)
   * [Vista de diagrama de Gantt](/es/view_gantt)
   * [Ajustes predefinidos de estilo de celda](/es/cell_style_preset)

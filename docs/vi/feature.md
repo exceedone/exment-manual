@@ -151,6 +151,7 @@ EXMENT_FEATURES_LOCKED=file_server,studio
 | --- | --- |
 | `file_server` | Chia sẻ tệp |
 | `studio` | Studio (gồm cả ứng dụng điện thoại) |
+| `relational_views` | [Khung nhìn kết nối](/vi/view_relational) |
 | `sales` | Bán hàng (CRM / SFA) |
 | `country_filter` | Giới hạn truy cập theo quốc gia |
 | `menu_favorites` | Mục yêu thích của menu |

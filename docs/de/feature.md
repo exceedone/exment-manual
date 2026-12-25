@@ -126,6 +126,7 @@ EXMENT_FEATURES_LOCKED=file_server,studio
 | --- | --- |
 | `file_server` | Dateifreigabe |
 | `studio` | Studio (einschließlich der Smartphone-App) |
+| `relational_views` | [Verknüpfte Ansichten](/de/view_relational) |
 | `sales` | Vertrieb (CRM / SFA) |
 
 Bei einer so festgelegten Funktion steht in diesem Bildschirm „In dieser Umgebung nicht verfügbar“.

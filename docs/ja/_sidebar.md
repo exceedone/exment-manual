@@ -52,6 +52,7 @@
   * [リレーション設定](/ja/relation)
   * [カスタムフォーム](/ja/form)
   * [カスタムビュー](/ja/view)
+  * [結合ビュー](/ja/view_relational)
   * [カンバンビュー](/ja/view_kanban)
   * [ガントチャートビュー](/ja/view_gantt)
   * [名前を言語ごとに持つ](/ja/name_locales)

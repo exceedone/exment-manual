@@ -37,6 +37,7 @@
   * [关联设置](/zh/relation)
   * [自定义表单](/zh/form)
   * [自定义视图](/zh/view)
+  * [关联视图](/zh/view_relational)
   * [看板视图](/zh/view_kanban)
   * [甘特图视图](/zh/view_gantt)
   * [显示预设](/zh/cell_style_preset)
