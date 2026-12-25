@@ -127,11 +127,18 @@ php artisan exment:backup --target=database,attachment
 - Từ v7.2.9, khi mysqldump thất bại hoặc chỉ ghi ra tệp trống, việc sao lưu sẽ thất bại kèm lý do và gợi ý. Việc khôi phục kiểm tra mọi tệp và kết nối trước khi thay đổi cơ sở dữ liệu; nếu kiểm tra không đạt, nó dừng lại với thông báo rằng chưa khôi phục gì và cơ sở dữ liệu không thay đổi. Lỗi của sao lưu tự động được ghi vào log. Khôi phục từ tệp zip sao lưu trống (0 byte) cũng dừng lại như vậy (trước đây báo thành công nhưng không khôi phục gì). Tuy nhiên, tệp không phải 0 byte nhưng bị cắt giữa chừng thì không phải lúc nào cũng bị từ chối, kể cả từ v7.2.9. Với các bản sao lưu tạo bằng phiên bản cũ, hãy kiểm tra như trên trước khi khôi phục.
 - Với sao lưu tự động, ở các phiên bản đến 6.2.19, 7.0, 7.1 và đến 7.2.8, lần chạy thất bại cũng được tính vào số bản lưu giữ lại. Nếu thất bại liên tiếp, các bản sao lưu đúng sẽ bị xóa dần từ bản cũ nhất. Thỉnh thoảng hãy kiểm tra cả các tệp zip của sao lưu tự động theo cách tương tự.
 - Hãy chắc chắn nơi lưu bản sao lưu còn dung lượng trống, và so sánh kích thước tệp zip với ngày hôm trước. Nếu đột nhiên nhỏ đi, hãy xem bên trong.
+- Từ 6.2.21, 7.2.10 và 7.3.0, các view của cơ sở dữ liệu không có trong bản sao lưu. Các view của Exment được tạo lại khi khôi phục. Nếu bạn tự tạo view, hãy lưu riêng một bản.
 
 <a id="backup-db-rights"></a>
 
 #### Quyền của người dùng cơ sở dữ liệu cần cho việc sao lưu
 Người dùng được tạo bằng `GRANT ALL PRIVILEGES` như trong các bước ở [Máy chủ](/vi/server) là đủ quyền. Nếu bạn giới hạn quyền, ngoài `SELECT` còn cần `LOCK TABLES`; các phiên bản đến 6.2.20, 7.0.9, 7.1.6 và 7.2.9 dump cả view nên cần thêm `SHOW VIEW`. Nếu thiếu, `mysqldump` sẽ thất bại.
+
+Với tư cách quản trị viên cơ sở dữ liệu, hãy cấp quyền như sau. Đổi tên cơ sở dữ liệu, người dùng và host (sau `@`: `localhost`, `%`, v.v.) thành tên mà trang đang dùng. Chạy `SELECT CURRENT_USER();` bằng người dùng của trang sẽ hiện người dùng và host. Nếu hiện `Can't find any matching row in the user table` hoặc `You are not allowed to create a user with GRANT` thì tên này chưa đúng.
+
+~~~sql
+GRANT SELECT, LOCK TABLES, SHOW VIEW ON exment_database.* TO 'exment_user'@'localhost';
+~~~
 
 <a id="mysqldump-mysql"></a>
 
@@ -355,6 +362,29 @@ Có thể khôi phục nguyên bản sao lưu lấy ở v6 lên máy chủ mới
 ### Khi dùng SQL Server
 Khi dùng SQLServer, hiện tại Exment chưa hỗ trợ sao lưu / khôi phục từ màn hình. Bạn cần làm thủ công.  
 Chi tiết vui lòng xem [Sao lưu / Khôi phục (SQL Server)](/vi/backup_sqlserver).
+
+<a id="restore-emoji-62"></a>
+
+### Trước khi khôi phục trên 6.2 (emoji và chữ Hán như “𠮷”)
+Ở phiên bản đến 6.2.23, nếu dữ liệu của bảng tùy chỉnh có emoji hoặc chữ Hán như “𠮷”, việc khôi phục có thể không đúng. Trên MySQL 8, việc khôi phục dừng với lỗi 1300 và các bảng tùy chỉnh bị trống. Trên MariaDB, các ký tự này có thể thành “????” mà không báo lỗi. Dữ liệu của bảng tùy chỉnh trong bản sao lưu vẫn đúng. Lỗi này không xảy ra từ 7.0 trở lên.
+
+Khi khôi phục trên phiên bản đến 6.2.23, trước khi khôi phục hãy chạy một lần dòng lệnh sau trong thư mục Exment.
+
+Linux, Mac
+
+~~~
+sed -i.bak "s/CHARACTER SET 'UTF8'/CHARACTER SET 'utf8mb4'/" vendor/exceedone/exment/src/Database/MySqlConnection.php
+~~~
+
+Windows (chạy trong **Command Prompt**; không dùng được trong PowerShell)
+
+~~~
+php -r "$f='vendor/exceedone/exment/src/Database/MySqlConnection.php';$q=chr(39);file_put_contents($f,str_replace('CHARACTER SET '.$q.'UTF8'.$q,'CHARACTER SET '.$q.'utf8mb4'.$q,file_get_contents($f)));"
+~~~
+
+- Khi việc khôi phục dừng với lỗi 1300 và các bảng tùy chỉnh bị trống, bản sao lưu (zip) vẫn còn. Hãy chạy dòng lệnh trên rồi khôi phục lại cùng tệp zip đó: dữ liệu của các bảng tùy chỉnh sẽ trở lại (đã kiểm tra với 6.2 trên MySQL 8.4).
+- Dữ liệu đã thành “????” không trở lại được. Nếu còn bản sao lưu gốc (zip), hãy chạy dòng lệnh trên rồi khôi phục lại. Dữ liệu hiện tại sẽ được thay bằng dữ liệu lúc sao lưu.
+- Ở các bảng khác (thiết lập, v.v.), các ký tự này có thể đã mất khi tạo bản sao lưu.
 
 
 

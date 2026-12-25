@@ -19,6 +19,7 @@ Exment를 새 버전으로 하는 절차입니다.
 - 오른쪽 위의 [백업] 버튼을 누릅니다. 데이터와 첨부 파일의 백업이 만들어집니다.
 - 만들어진 백업 파일을 눌러 다운로드해 둡니다.
 - 다운로드한 zip을 열어 이름이 `.sql`로 끝나는 파일의 크기를 확인합니다. 0바이트인 파일이 있으면 백업이 완전하지 않으므로, 다시 백업한 뒤 업데이트하십시오. 자세한 내용은 [백업 확인 방법](/ko/backup?id=check_backup_db)을 보십시오.
+- `composer.json`과 `composer.lock`도 Exment 폴더 밖에 복사해 둡니다. [업데이트 전 버전으로 되돌릴](/ko/update?id=go-back) 때 필요합니다.
 
 ※ 아래의 "업데이트 배치"를 쓸 때는 배치가 자동으로 백업을 받습니다.
 
@@ -99,6 +100,20 @@ sh ExmentUpdateLinuxSakura.sh
 - 데이터의 백업
 - 새 프로그램을 받아서 바꿔 넣는다
 - 데이터베이스를 새롭게 한다
+
+**백업 확인(2번째 줄이 `v1.4.2` 이상인 배치):** 업데이트 전에 방금 만든 백업의 내용을 확인합니다. 데이터베이스 파일이 비어 있거나 도중에 잘려 있거나 필요한 테이블이 없으면, 아무것도 바꾸지 않고 멈춥니다. 사이트는 이전 그대로입니다. 모든 파일을 끝까지 보는 것은 아니므로, 주요 테이블 5개 이외의 `.sql`이 도중에 잘린 것은 알아차리지 못할 수 있습니다. 아래 항목도 `v1.4.2` 이상인 배치의 동작입니다.
+
+- 멈췄을 때는 그 백업으로 복원하지 마십시오. 화면(자동 실행일 때는 로그)에 나오는 이유를 해결하고 다시 실행합니다.
+- 데이터베이스 사용자의 권한이 부족한 경우가 많습니다. [필요한 권한과 부여하는 명령](/ko/backup?id=backup-db-rights)을 보십시오.
+- 권한을 부여할 수 없을 때(호스팅 서버 등)는 phpMyAdmin 등 다른 방법으로 데이터베이스를 백업하고, 아래의 "B. 명령으로 한다"로 업데이트하십시오.
+- 백업을 S3·FTP·SFTP 등에 두는 사이트에서는 배치가 안을 볼 수 없습니다. 이에 대한 안내를 한 줄 표시하고 그대로 업데이트합니다. [백업 확인 방법](/ko/backup?id=check_backup_db)대로 직접 확인하십시오.
+- 업데이트할 수 있는 버전은 Exment 6.2·7.0·7.1·7.2·7.3이며, 각 계열 안에서 업데이트합니다. 다른 버전(개발 버전 등)이거나 버전을 알 수 없을 때는 업데이트 전에 멈춥니다.
+- 같은 폴더에서 두 개를 동시에 실행할 수 없습니다(Linux·Mac·Xserver·Sakura용). 실행 중에는 Exment 폴더에 `exment-update.lock` 폴더가 생기고, 끝나면 없어집니다. 강제로 끝났을 때(서버가 멈췄을 때 등)는 남습니다. 12시간보다 오래된 것은 한 줄 안내를 표시하고 그대로 업데이트를 계속합니다. 그 전에는 "Another run of this script is going on …"이라고만 나오고 아무것도 하지 않습니다. 바로 실행하려면, 다른 실행이 없는지 확인한 뒤 Exment 폴더에서 `rm -r exment-update.lock`을 실행하고 다시 실행하십시오.
+- 업데이트가 도중에 끊겨 Exment가 시작되지 않을 때는, 다시 실행하면 해야 할 일이 표시됩니다. 그대로 실행한 뒤 한 번 더 실행하십시오. `composer.lock`이 없던 사이트는 이전 버전으로 돌아가지 않고, 다음 실행에서 업데이트가 끝납니다.
+- 이전의 `composer update`가 도중에 끊겨 `composer.lock`의 버전과 설치된 Exment의 계열이 다를 때는, 업데이트 전에 멈추고 계속하는 방법을 표시합니다. 그대로 실행한 뒤 다시 실행하십시오.
+- SQL Server 사이트에서는 쓸 수 없습니다. Exment의 백업이 동작하지 않아 항상 업데이트 전에 멈춥니다. [SQL Server 백업](/ko/backup_sqlserver)을 받고, 아래의 "B. 명령으로 한다"로 업데이트하십시오.
+- v1.4.2는 Xserver와 Sakura Internet의 실제 서버에서는 아직 확인하지 않았습니다.
+- 데이터베이스 업데이트에서 멈추고 해결할 수 없을 때는 [업데이트 전 버전으로 되돌리기](/ko/update?id=go-back)를 보십시오.
 
 #### B. 명령으로 한다
 먼저 위의 "2. 백업을 받는다"를 하십시오.  
@@ -195,6 +210,42 @@ zip으로 설치한 사이트는 먼저 백업한 뒤 다음과 같이 합니다
 - "시스템 설정" → "시스템 버전 정보"에서 새 버전이 되어 있는지를 확인합니다.
 - 오류가 나왔을 때는 [문제 해결](/ko/troubleshooting)을 보십시오.
 - 업데이트한 뒤에 "기능 관리"에서 포함된 공식 플러그인의 새 버전을 확인합니다(아래의 "[업데이트와 포함된 공식 플러그인](/ko/update?id=업데이트와-포함된-공식-플러그인)").
+
+<a id="go-back"></a>
+
+### 업데이트 전 버전으로 되돌리기
+먼저 화면이나 로그에 나온 이유를 해결하고 다시 업데이트하십시오. 해결할 수 없을 때만 다음 절차로 업데이트 전 버전으로 되돌립니다(composer로 설치한 사이트의 예입니다. Windows에서는 탐색기 등으로 같은 작업을 합니다).
+
+<span class="red bold">백업 후에 입력하거나 수정한 데이터는 없어집니다.</span> 필요한 것은 먼저 내보내십시오.
+
+**되돌리기 전에 백업의 날짜와 시각을 확인하십시오.** 업데이트 배치가 두 번 연속으로 멈췄을 때, 화면에 나오는 절차는 첫 번째 업데이트 전의 백업을 사용합니다. 첫 번째 이후에도 사이트를 사용했다면 그 사이에 입력한 데이터는 없어집니다. 두 번째 실행을 시작할 때 만들어진 새 백업(`storage/app/backup/list`)은 삭제하지 마십시오. 첫 번째 이후에 데이터를 입력했다면, 되돌리기 전에 사이트 관리자나 설치를 맡은 회사와 상의하십시오.
+
+필요한 것: 업데이트 전의 `composer.json`과 `composer.lock`, 업데이트 전의 백업 zip(`storage/app/backup/list`에 있습니다). 먼저 [zip의 내용을 확인](/ko/backup?id=check_backup_db)하십시오. `v1.4.2` 이상의 업데이트 배치가 데이터베이스 업데이트에서 멈춘 사이트에서는, 업데이트 전의 두 파일이 Exment 폴더에 `composer.json.before-update`, `composer.lock.before-update`라는 이름으로 남아 있습니다.
+
+1. cron, 큐 워커, 자동 업데이트를 멈춥니다.
+2. Exment 폴더에서 다음 명령을 실행합니다. **프로그램을 먼저, 데이터베이스를 나중에 되돌립니다**(반대로 하면 데이터베이스가 다시 새 형태가 됩니다). zip 파일명은 `.zip`을 빼고 씁니다.
+
+~~~
+mv vendor vendor.failed
+cp (복사본이 있는 폴더)/composer.json composer.json
+cp (복사본이 있는 폴더)/composer.lock composer.lock
+composer install --no-plugins
+php artisan exment:restore (zip파일명) --yes
+php artisan exment:update
+~~~
+
+- Xserver에서는 `composer install`에 `--ignore-platform-reqs`도 붙입니다.
+- **6.2 버전으로 되돌릴 때:** `composer install` 후, 복원 전에 [6.2에서 복원하기 전에](/ko/backup?id=restore-emoji-62)의 한 줄을 실행하십시오.
+- 마지막 `php artisan exment:update`는 운영 사이트(APP_ENV=production)에서 물으면 yes라고 답합니다. 생략하지 마십시오. 새 버전의 화면 파일이 남아, 로그인 후의 화면이 오류(500)가 될 수 있습니다.
+- 되돌리는 도중(`composer install`부터 마지막 `exment:update`까지)에는 화면이 오류(500)가 될 수 있습니다. 끝까지 실행하면 열립니다.
+- 되돌린 뒤에도 로그인 화면이 오류(500)이면 새 버전에서 만들어진 화면 파일이 남아 있을 수 있습니다. `php artisan view:clear`는 지우지 못했을 때도 "cleared successfully"라고 표시합니다. Linux에서 명령을 입력하는 사용자와 웹 서버의 사용자가 다를 때는 Exment 폴더에서 `sudo -u www-data find storage/framework/views -maxdepth 1 -type f -name '*.php' -delete` 명령을 실행하십시오(`www-data`는 그 서버의 웹 서버 사용자 이름으로 바꿉니다. `apache`, `nginx` 등일 수도 있습니다). 지워지는 것은 화면 파일뿐이며, 사이트를 열면 다시 만들어집니다.
+- 업데이트 배치의 화면에 되돌리는 줄로 `php artisan view:clear`가 나와 있으면, 그 앞의 `composer install` 끝에 오류가 나와도 `php artisan view:clear`까지 입력하십시오. 그다음 오류의 원인을 고치고, 화면에 나와 있는 `composer install` 줄을 다시 입력합니다.
+- 오래된 Composer(2.5 등)에서는 `composer install`이 "TypeError"로 멈출 수 있습니다. 그때는 같은 줄을 한 번 더 실행한 다음, 다음 줄로 진행하십시오.
+- 되돌린 버전이 7.2.16 이상(7.2 계열) 또는 7.3.12 이상(7.3 계열)이면 마지막 줄을 `php artisan exment:update --no-composer`로 하십시오. 붙이지 않으면 composer가 다시 새 버전으로 올립니다. 이 방식은 7.2 계열에서, Linux와 Windows에서 확인했습니다.
+- MySQL 8에서 6.2, 7.0, 7.1 또는 7.2.8까지의 버전으로 되돌릴 때는, 복원 전에 MySQL 서버에서 `local_infile`을 ON으로 하십시오([백업](/ko/backup)). OFF인 채로는 테이블이 비게 될 수 있습니다.
+- 로그인할 수 있는지와 `composer show exceedone/exment`의 버전을 확인한 뒤, 멈춘 것을 다시 시작합니다. `vendor.failed` 폴더는 그 후에 삭제할 수 있습니다.
+- `composer.lock`의 복사본이 없을 때, 버전 번호를 써서 `composer require`를 하는 방법은 보안 정보가 있는 이전 버전에서는 거부될 수 있습니다. 폴더 전체의 백업이 있으면 그것으로 되돌립니다.
+- 계열을 넘어 올렸을 때(7.2 → 7.3 등)는 그 버전 페이지의 되돌리는 방법을 보십시오. `php artisan migrate:rollback`은 사용하지 마십시오.
 
 ## 업데이트와 포함된 공식 플러그인
 Exment v7.2.1부터 무료 공식 플러그인(프로젝트 관리·서포트 데스크·Groupware)이 Exment에 포함되어 있습니다(패키지 exceedone/exment-plugins-release).

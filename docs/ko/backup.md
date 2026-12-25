@@ -127,11 +127,18 @@ php artisan exment:backup --target=database,attachment
 - v7.2.9부터는 mysqldump가 실패하거나 빈 파일만 만들어지면 백업이 실패로 끝나고, 이유와 힌트가 표시됩니다. 복원은 데이터베이스를 바꾸기 전에 모든 파일과 연결을 확인하고, 확인에 실패하면 복원하지 않았고 데이터베이스는 바뀌지 않았다고 표시하고 멈춥니다. 자동 백업의 실패는 로그에 남습니다. 빈(0바이트) 백업 zip으로 복원할 때도 같은 방법으로 멈춥니다(전에는 「성공」으로 표시되었지만 아무것도 복원하지 않았습니다). 다만 0바이트가 아니라 도중에 잘린 파일은 v7.2.9 이상에서도 거부되지 않을 수 있습니다. 이전 버전에서 만든 백업은 복원하기 전에 위와 같이 확인하세요.
 - 자동 백업에서는 6.2.19까지, 7.0, 7.1, 7.2.8까지의 버전에서 실패한 회차도 보존하는 백업 수에 포함됩니다. 실패가 이어지면 올바른 백업이 오래된 것부터 지워집니다. 자동 백업의 zip도 가끔 같은 방법으로 확인하세요.
 - 백업을 두는 곳에 빈 공간이 있는지 확인하고, zip의 크기를 전날의 것과 비교하세요. 갑자기 작아졌으면 안을 확인합니다.
+- 6.2.21, 7.2.10, 7.3.0부터는 데이터베이스의 뷰가 백업에 들어가지 않습니다. Exment의 뷰는 복원할 때 다시 만듭니다. 직접 만든 뷰가 있으면 따로 보관하세요.
 
 <a id="backup-db-rights"></a>
 
 #### 백업에 필요한 데이터베이스 사용자의 권한
 [서버](/ko/server)의 절차대로 `GRANT ALL PRIVILEGES`로 만든 사용자라면 충분합니다. 권한을 제한하고 있을 때는 `SELECT` 외에 `LOCK TABLES`가 필요합니다. 6.2.20, 7.0.9, 7.1.6, 7.2.9까지의 버전은 뷰도 덤프하므로 `SHOW VIEW`도 필요합니다. 없으면 `mysqldump`가 실패합니다.
+
+데이터베이스 관리자로 다음과 같이 권한을 부여합니다. 데이터베이스·사용자·호스트(`@` 뒤, `localhost`나 `%` 등)의 이름은 사이트가 사용하는 것으로 바꾸십시오. 사이트의 사용자로 접속하여 `SELECT CURRENT_USER();`를 실행하면 사용자와 호스트가 나옵니다. `Can't find any matching row in the user table`나 `You are not allowed to create a user with GRANT`라고 나오면 이 이름이 다른 것입니다.
+
+~~~sql
+GRANT SELECT, LOCK TABLES, SHOW VIEW ON exment_database.* TO 'exment_user'@'localhost';
+~~~
 
 <a id="mysqldump-mysql"></a>
 
@@ -316,6 +323,29 @@ php artisan exment:update
 ### SQL Server를 쓰는 경우
 SQLServer를 쓰는 경우, 현재 Exment에서는 화면에서의 백업/복원을 지원하지 않습니다. 수동으로 작업해야 합니다.  
 자세한 내용은 [백업·복원(SQL Server)](/ko/backup_sqlserver)을 참조하십시오.
+
+<a id="restore-emoji-62"></a>
+
+### 6.2에서 복원하기 전에(이모지와 "𠮷" 같은 한자)
+6.2.23까지의 버전에서는 사용자 정의 테이블의 데이터에 이모지나 "𠮷" 같은 한자가 있으면 복원에서 올바르게 돌아오지 않을 수 있습니다. MySQL 8에서는 오류(1300)로 멈추고 사용자 정의 테이블이 비게 됩니다. MariaDB에서는 오류 없이 "????"가 될 수 있습니다. 백업 안의 사용자 정의 테이블 데이터는 올바른 그대로입니다. 7.0 이상에서는 일어나지 않습니다.
+
+6.2.23까지의 버전에서 복원할 때는, 복원 전에 Exment 폴더에서 다음 한 줄을 한 번 실행하십시오.
+
+Linux, Mac
+
+~~~
+sed -i.bak "s/CHARACTER SET 'UTF8'/CHARACTER SET 'utf8mb4'/" vendor/exceedone/exment/src/Database/MySqlConnection.php
+~~~
+
+Windows(**명령 프롬프트**에서 실행합니다. PowerShell에서는 쓸 수 없습니다)
+
+~~~
+php -r "$f='vendor/exceedone/exment/src/Database/MySqlConnection.php';$q=chr(39);file_put_contents($f,str_replace('CHARACTER SET '.$q.'UTF8'.$q,'CHARACTER SET '.$q.'utf8mb4'.$q,file_get_contents($f)));"
+~~~
+
+- 복원이 오류(1300)로 멈추고 사용자 정의 테이블이 비었을 때도 백업(zip)은 남아 있습니다. 위의 한 줄을 실행한 뒤 같은 zip을 다시 복원하면 사용자 정의 테이블의 데이터가 돌아옵니다(6.2와 MySQL 8.4에서 확인했습니다).
+- 이미 "????"가 된 데이터는 돌아오지 않습니다. 원래의 백업(zip)이 남아 있으면, 위의 한 줄을 실행한 뒤 다시 복원하십시오. 지금의 데이터는 백업 당시의 데이터로 바뀝니다.
+- 다른 테이블(설정 등)에서는 백업을 만들 때 이 문자가 없어졌을 수 있습니다.
 
 
 

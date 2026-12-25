@@ -127,11 +127,18 @@ php artisan exment:backup --target=database,attachment
 - 从 v7.2.9 起，mysqldump 失败或只生成空文件时，备份会失败，并显示原因和提示。还原会在修改数据库之前确认所有文件和连接，确认失败时会显示没有还原、数据库没有改变，并停止。自动备份失败时会写入日志。用空的（0 字节）备份 zip 还原时，也会同样停止（以前显示“成功”，但什么都没有还原）。但是，不是 0 字节而是中途被截断的文件，在 v7.2.9 及以上版本中也不一定会被拒绝。用旧版本制作的备份，请在还原之前按上面的方法确认。
 - 自动备份时，在 6.2.19 及之前、7.0、7.1，以及 7.2.8 及之前的版本中，失败的备份也会计入保留份数。如果连续失败，正确的备份会从最旧的开始被删除。请不时用同样的方法确认自动备份的 zip。
 - 请确认保存备份的位置有剩余空间，并把 zip 的大小与前一天的进行比较。如果突然变小，请查看里面的内容。
+- 从 6.2.21、7.2.10、7.3.0 起，备份中不包含数据库的视图。Exment 的视图会在还原时重新创建。如果您自己创建了视图，请另外保存。
 
 <a id="backup-db-rights"></a>
 
 #### 备份所需的数据库用户权限
 按照[服务器](/zh/server)的步骤用 `GRANT ALL PRIVILEGES` 创建的用户，权限已经足够。如果限制了权限，除 `SELECT` 之外，还需要 `LOCK TABLES`；6.2.20、7.0.9、7.1.6、7.2.9 及之前的版本会同时转储视图，还需要 `SHOW VIEW`。缺少时 `mysqldump` 会失败。
+
+请以数据库管理员身份按如下方式授予权限。请把数据库、用户、主机（`@` 之后，如 `localhost`、`%`）的名称改为站点所使用的名称。用站点的用户连接并执行 `SELECT CURRENT_USER();`，即可看到用户和主机。如果显示 `Can't find any matching row in the user table` 或 `You are not allowed to create a user with GRANT`，说明该名称不对。
+
+~~~sql
+GRANT SELECT, LOCK TABLES, SHOW VIEW ON exment_database.* TO 'exment_user'@'localhost';
+~~~
 
 <a id="mysqldump-mysql"></a>
 
@@ -316,6 +323,29 @@ php artisan exment:update
 ### 使用 SQL Server 时
 使用 SQLServer 时，现在 Exment 不支持从画面备份和还原。需要手动操作。  
 详情请参阅[备份与还原（SQL Server）](/zh/backup_sqlserver)。
+
+<a id="restore-emoji-62"></a>
+
+### 在 6.2 上还原之前（表情符号和“𠮷”这样的汉字）
+在 6.2.23 及以前的版本中，如果自定义表的数据中有表情符号或“𠮷”这样的汉字，还原时可能无法正确恢复。在 MySQL 8 上，会因错误（1300）停止，自定义表变空。在 MariaDB 上，可能不报错而变成“????”。备份中自定义表的数据本身是正确的。7.0 及以上不会发生。
+
+在 6.2.23 及以前的版本上还原时，请在还原之前，在 Exment 的文件夹中执行一次下面的 1 行命令。
+
+Linux、Mac
+
+~~~
+sed -i.bak "s/CHARACTER SET 'UTF8'/CHARACTER SET 'utf8mb4'/" vendor/exceedone/exment/src/Database/MySqlConnection.php
+~~~
+
+Windows（请在**命令提示符**中执行，不能在 PowerShell 中使用）
+
+~~~
+php -r "$f='vendor/exceedone/exment/src/Database/MySqlConnection.php';$q=chr(39);file_put_contents($f,str_replace('CHARACTER SET '.$q.'UTF8'.$q,'CHARACTER SET '.$q.'utf8mb4'.$q,file_get_contents($f)));"
+~~~
+
+- 即使还原因错误（1300）停止、自定义表变空，备份（zip）仍然保留。执行上面的 1 行命令之后，再次还原同一个 zip，自定义表的数据就会恢复（已在 6.2 和 MySQL 8.4 上确认）。
+- 已经变成“????”的数据无法恢复。如果还保留着原来的备份（zip），请执行上面的 1 行命令之后，再次还原。现在的数据会被替换为备份时的数据。
+- 其他表（设置等）中，这些字符可能在生成备份时就已丢失。
 
 
 

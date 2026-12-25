@@ -19,6 +19,7 @@ Antes de actualizar, haga una copia de seguridad de los datos. Para más detalle
 - Pulse el botón [Copia de seguridad], arriba a la derecha. Se hace una copia de seguridad de los datos y de los archivos adjuntos.
 - Pulse el archivo de la copia de seguridad creada y descárguelo.
 - Abra el zip descargado y mire el tamaño de los archivos cuyo nombre termina en `.sql`. Si alguno tiene 0 bytes, la copia no está completa: haga otra antes de actualizar. Para más detalles, consulte [cómo comprobar una copia](/es/backup?id=check_backup_db).
+- Copie también `composer.json` y `composer.lock` fuera de la carpeta de Exment. Los necesita para [volver a la versión anterior a la actualización](/es/update?id=go-back).
 
 ※ Si usa el «script de actualización» de más abajo, el script hace la copia de seguridad automáticamente.
 
@@ -99,6 +100,20 @@ El script hace lo siguiente, en orden.
 - Copia de seguridad de los datos
 - Obtiene el programa nuevo y lo sustituye
 - Actualiza la base de datos
+
+**Comprobación de la copia de seguridad (scripts cuya línea 2 indica `v1.4.2` o superior):** antes de actualizar, el script mira dentro de la copia que acaba de hacer. Si los archivos de la base de datos están vacíos o cortados, o faltan tablas necesarias, se detiene antes de cambiar nada. El sitio sigue como estaba. No lee todos los archivos hasta el final, por lo que puede no notar que está cortado un archivo `.sql` distinto de los de las cinco tablas principales. Los puntos siguientes también se refieren a los scripts `v1.4.2` o superiores.
+
+- Si se ha detenido, no restaure esa copia. Corrija el motivo que se muestra (en el log, cuando se ejecuta automáticamente) y ejecute el script otra vez.
+- A menudo al usuario de la base de datos le falta un permiso: consulte [los permisos necesarios y el comando que los concede](/es/backup?id=backup-db-rights).
+- Si no puede conceder permisos (por ejemplo, en un alojamiento compartido), haga la copia de la base de datos de otra forma, como phpMyAdmin, y actualice con «B. Hacerlo con comandos», más abajo.
+- Si las copias se guardan en S3, FTP o SFTP, el script no puede mirar dentro: muestra una línea sobre ello y sigue actualizando. Compruebe la copia usted mismo como se explica en [Comprobar que una copia tiene la base de datos](/es/backup?id=check_backup_db).
+- Actualiza Exment 6.2, 7.0, 7.1, 7.2 y 7.3, cada uno dentro de su línea. Con otra versión (una versión de desarrollo, por ejemplo), o si no se conoce la versión, se detiene antes de actualizar.
+- No se pueden hacer dos ejecuciones a la vez en la misma carpeta (scripts para Linux, Mac, Xserver y Sakura). Durante la ejecución hay una carpeta `exment-update.lock` en la carpeta de Exment, que se elimina al final. Si la ejecución terminó a la fuerza (por ejemplo, porque se detuvo el servidor), la carpeta se queda. Si tiene más de 12 horas, la siguiente ejecución lo indica en una línea y sigue con la actualización. Hasta entonces, el script solo muestra «Another run of this script is going on …». Para ejecutarlo enseguida, asegúrese de que no haya otra en marcha, ejecute `rm -r exment-update.lock` en la carpeta de Exment y vuelva a ejecutar el script.
+- Si una actualización se cortó y Exment ya no arranca, ejecute el script otra vez: muestra lo que hay que hacer. Hágalo y después ejecute el script una vez más. Un sitio que no tenía `composer.lock` no vuelve a la versión anterior; la siguiente ejecución termina la actualización.
+- Si un `composer update` anterior se cortó y la versión de `composer.lock` es de otra línea que el Exment instalado, el script se detiene antes de actualizar y muestra cómo seguir. Hágalo y vuelva a ejecutar el script.
+- No se puede usar en un sitio con SQL Server: la copia de seguridad de Exment no funciona allí, así que el script siempre se detiene antes de actualizar. Haga la [copia de seguridad de SQL Server](/es/backup_sqlserver) y actualice con «B. Hacerlo con comandos», más abajo.
+- v1.4.2 aún no se ha probado en servidores reales de Xserver y Sakura Internet.
+- Si la actualización de la base de datos se detuvo y no puede corregir la causa, consulte [Volver a la versión anterior a la actualización](/es/update?id=go-back).
 
 #### B. Hacerlo con comandos
 Antes, haga «2. Hacer una copia de seguridad», más arriba.  
@@ -195,6 +210,42 @@ Compruebe todas las páginas de los cambios que hay entre su versión actual y l
 - En «Configuración del sistema» → «Información de la versión del sistema», compruebe que ya es la versión nueva.
 - Si aparece un error, consulte [Solución de problemas](/es/troubleshooting).
 - Después de actualizar, compruebe en «Gestión de funciones» las versiones nuevas de los plugins oficiales incluidos (vea «[Las actualizaciones y los plugins oficiales incluidos](/es/update?id=las-actualizaciones-y-los-plugins-oficiales-incluidos)» más abajo).
+
+<a id="go-back"></a>
+
+### Volver a la versión anterior a la actualización
+Primero corrija el motivo que aparece en la pantalla o en el log y actualice otra vez. Solo si no es posible, vuelva a la versión anterior a la actualización como sigue (ejemplo para un sitio instalado con composer; en Windows haga lo mismo con el Explorador, por ejemplo).
+
+<span class="red bold">Los datos introducidos o cambiados después de la copia se pierden.</span> Exporte antes lo que necesite.
+
+**Antes de volver, mire la fecha y la hora de la copia.** Si el lote de actualización se detuvo dos veces seguidas, los pasos que aparecen en la pantalla usan la copia hecha antes de la primera actualización. Si el sitio se siguió usando después de la primera, los datos introducidos entre ambas se pierden. No borre la copia más reciente, hecha al comienzo de la segunda ejecución (en `storage/app/backup/list`). Si se introdujeron datos después de la primera, consulte al administrador del sitio o a la empresa que lo instaló antes de volver.
+
+Necesita `composer.json` y `composer.lock` de antes de la actualización y el zip de la copia de antes de la actualización (en `storage/app/backup/list`). [Mire antes dentro del zip](/es/backup?id=check_backup_db). En un sitio donde un script `v1.4.2` o superior se detuvo al actualizar la base de datos, los dos archivos de antes están en la carpeta de Exment con los nombres `composer.json.before-update` y `composer.lock.before-update`.
+
+1. Detenga cron, los workers de la cola y la actualización automática.
+2. Ejecute estos comandos en la carpeta de Exment. **Primero vuelven los programas y después la base de datos** (al revés, la base de datos pasa otra vez a la forma nueva). Escriba el nombre del archivo zip sin `.zip`.
+
+~~~
+mv vendor vendor.failed
+cp (carpeta con las copias)/composer.json composer.json
+cp (carpeta con las copias)/composer.lock composer.lock
+composer install --no-plugins
+php artisan exment:restore (nombre del archivo zip) --yes
+php artisan exment:update
+~~~
+
+- En Xserver, añada también `--ignore-platform-reqs` a `composer install`.
+- **Si vuelve a una versión de 6.2:** después de `composer install` y antes de restaurar, ejecute la línea de [Antes de restaurar en 6.2](/es/backup?id=restore-emoji-62).
+- La última línea, `php artisan exment:update`: en un sitio en producción (APP_ENV=production) responda yes cuando pregunte. No la omita: quedarían archivos de las pantallas de la versión nueva y las páginas después de iniciar sesión pueden dar un error (500).
+- Mientras vuelve atrás (desde `composer install` hasta el último `exment:update`), las páginas pueden dar un error (500). Se abren cuando se han ejecutado todas las líneas.
+- Si después de volver atrás la página de inicio de sesión sigue dando un error (500), puede que queden archivos de las pantallas creados por la versión nueva. `php artisan view:clear` dice «cleared successfully» aunque no haya podido borrarlos. En Linux, si el usuario que escribe los comandos no es el del servidor web, ejecute `sudo -u www-data find storage/framework/views -maxdepth 1 -type f -name '*.php' -delete` en la carpeta de Exment (en lugar de `www-data` ponga el usuario de su servidor web; puede ser `apache` o `nginx`, por ejemplo). Solo se borran los archivos de las pantallas; se crean de nuevo al abrir el sitio.
+- Si entre las líneas que muestra el script de actualización para volver atrás está `php artisan view:clear`, escriba también esa línea, aunque el `composer install` anterior haya terminado con un error. Después corrija la causa del error y escriba de nuevo la línea de `composer install` que aparece en la pantalla.
+- Con un Composer antiguo (por ejemplo, 2.5), `composer install` puede detenerse con «TypeError». Ejecute la misma línea una vez más y continúe después con las líneas siguientes.
+- Si la versión a la que vuelve es la 7.2.16 o posterior (7.2) o la 7.3.12 o posterior (7.3), escriba la última línea como `php artisan exment:update --no-composer`. Sin la opción, composer vuelve a actualizar a la versión nueva. Se comprobó con la línea 7.2, en Linux y Windows.
+- En MySQL 8, si vuelve a 6.2, 7.0, 7.1 o a una versión hasta la 7.2.8, active `local_infile` en el servidor MySQL antes de restaurar ([Copia de seguridad](/es/backup)). Si está desactivado, pueden quedar tablas vacías.
+- Compruebe que puede iniciar sesión y la versión con `composer show exceedone/exment`; después vuelva a iniciar lo que detuvo. La carpeta `vendor.failed` se puede borrar entonces.
+- Sin la copia de `composer.lock`, `composer require` con el número de versión puede rechazarse en una versión antigua con avisos de seguridad. Si tiene una copia de toda la carpeta, vuelva a ella.
+- Tras actualizar a otra línea (por ejemplo, de 7.2 a 7.3), consulte en la página de esa versión cómo volver atrás. No use `php artisan migrate:rollback`.
 
 ## Las actualizaciones y los plugins oficiales incluidos
 Desde Exment v7.2.1, los plugins oficiales gratuitos (gestión de proyectos, mesa de soporte, Groupware) se incluyen con Exment (el paquete exceedone/exment-plugins-release).

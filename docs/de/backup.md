@@ -127,11 +127,18 @@ In den Versionen bis 6.2.19, in 7.0 und 7.1 sowie bis 7.2.8 konnte bei manchen K
 - Ab v7.2.9 schlägt eine Sicherung mit dem Grund und einem Hinweis fehl, wenn mysqldump fehlschlägt oder eine leere Datei schreibt. Eine Wiederherstellung prüft vor jeder Änderung an der Datenbank alle Dateien und die Verbindung; schlägt eine Prüfung fehl, bricht sie mit der Meldung ab, dass nichts wiederhergestellt und die Datenbank nicht geändert wurde. Eine fehlgeschlagene automatische Sicherung wird protokolliert. Die Wiederherstellung aus einer leeren ZIP-Datei (0 Byte) bricht ebenso ab (früher wurde Erfolg gemeldet, aber nichts wiederhergestellt). Eine Datei, die nicht 0 Byte hat, aber abgeschnitten ist, wird jedoch auch ab v7.2.9 nicht immer abgelehnt. Prüfen Sie Sicherungen aus älteren Versionen wie oben beschrieben, bevor Sie sie wiederherstellen.
 - Bei automatischen Sicherungen zählt in den Versionen bis 6.2.19, in 7.0 und 7.1 sowie bis 7.2.8 auch ein fehlgeschlagener Lauf zu den aufbewahrten Sicherungen. Schlagen mehrere Läufe hintereinander fehl, werden die guten Sicherungen gelöscht, die ältesten zuerst. Prüfen Sie von Zeit zu Zeit auch die zip-Dateien der automatischen Sicherungen.
 - Achten Sie darauf, dass am Speicherort der Sicherungen genug Platz frei ist, und vergleichen Sie die Größe der zip-Datei mit der vom Vortag. Ist sie plötzlich kleiner, sehen Sie hinein.
+- Ab 6.2.21, 7.2.10 und 7.3.0 sind die Views der Datenbank nicht in der Sicherung enthalten. Die Views von Exment werden beim Wiederherstellen neu erstellt. Wenn Sie selbst Views angelegt haben, bewahren Sie davon gesondert eine Kopie auf.
 
 <a id="backup-db-rights"></a>
 
 #### Rechte, die der Datenbankbenutzer für eine Sicherung braucht
 Ein Benutzer, der wie unter [Server](/de/server) mit `GRANT ALL PRIVILEGES` angelegt wurde, hat genug Rechte. Wenn Sie die Rechte einschränken, ist neben `SELECT` auch `LOCK TABLES` nötig; die Versionen bis 6.2.20, 7.0.9, 7.1.6 und 7.2.9 sichern auch die Views und brauchen zusätzlich `SHOW VIEW`. Ohne sie schlägt `mysqldump` fehl.
+
+Vergeben Sie sie als Administrator der Datenbank wie folgt. Ersetzen Sie die Namen von Datenbank, Benutzer und Host (nach dem `@`: `localhost`, `%` usw.) durch die, die Ihre Website verwendet. `SELECT CURRENT_USER();`, als Benutzer der Website ausgeführt, zeigt Benutzer und Host. `Can't find any matching row in the user table` oder `You are not allowed to create a user with GRANT` bedeutet, dass dieser Name nicht stimmt.
+
+~~~sql
+GRANT SELECT, LOCK TABLES, SHOW VIEW ON exment_database.* TO 'exment_user'@'localhost';
+~~~
 
 <a id="mysqldump-mysql"></a>
 
@@ -316,6 +323,29 @@ Einzelheiten finden Sie unter [Benutzerdefinierte Daten auffrischen](/de/refresh
 ### Wenn Sie SQL Server verwenden
 Mit SQLServer unterstützt Exment zurzeit keine Sicherung und Wiederherstellung über die Seite. Sie müssen die Arbeit von Hand ausführen.  
 Einzelheiten finden Sie unter [Sicherung/Wiederherstellung (SQL Server)](/de/backup_sqlserver).
+
+<a id="restore-emoji-62"></a>
+
+### Vor dem Wiederherstellen auf 6.2 (Emoji und Schriftzeichen wie 𠮷)
+Bis 6.2.23 werden die Daten der benutzerdefinierten Tabellen bei einer Wiederherstellung möglicherweise nicht richtig übernommen, wenn sie Emoji oder Schriftzeichen wie 𠮷 enthalten. Unter MySQL 8 hält die Wiederherstellung mit dem Fehler 1300 an, und die benutzerdefinierten Tabellen sind leer. Unter MariaDB können diese Zeichen ohne Fehlermeldung zu „????“ werden. Die Daten der benutzerdefinierten Tabellen in der Sicherung selbst sind richtig. Ab 7.0 tritt es nicht auf.
+
+Wenn Sie auf 6.2.23 oder älter wiederherstellen, führen Sie vorher einmal diese Zeile im Exment-Ordner aus.
+
+Linux, Mac
+
+~~~
+sed -i.bak "s/CHARACTER SET 'UTF8'/CHARACTER SET 'utf8mb4'/" vendor/exceedone/exment/src/Database/MySqlConnection.php
+~~~
+
+Windows (in der **Eingabeaufforderung**; in PowerShell funktioniert sie nicht)
+
+~~~
+php -r "$f='vendor/exceedone/exment/src/Database/MySqlConnection.php';$q=chr(39);file_put_contents($f,str_replace('CHARACTER SET '.$q.'UTF8'.$q,'CHARACTER SET '.$q.'utf8mb4'.$q,file_get_contents($f)));"
+~~~
+
+- Hat die Wiederherstellung mit dem Fehler 1300 angehalten und sind die benutzerdefinierten Tabellen leer, ist die Sicherung (Zip) noch vorhanden. Führen Sie die Zeile oben aus und stellen Sie dasselbe Zip erneut wieder her: Die Daten der benutzerdefinierten Tabellen kommen zurück (geprüft mit 6.2 auf MySQL 8.4).
+- Daten, die bereits zu „????“ geworden sind, kommen nicht zurück. Haben Sie das Zip der Sicherung noch, führen Sie die Zeile oben aus und stellen Sie es erneut wieder her. Die heutigen Daten werden durch die Daten der Sicherung ersetzt.
+- In den anderen Tabellen (Einstellungen usw.) können diese Zeichen schon beim Erstellen der Sicherung verloren gegangen sein.
 
 
 
