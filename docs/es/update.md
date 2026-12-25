@@ -218,6 +218,8 @@ Primero corrija el motivo que aparece en la pantalla o en el log y actualice otr
 
 <span class="red bold">Los datos introducidos o cambiados después de la copia se pierden.</span> Exporte antes lo que necesite.
 
+**Antes de volver, mire la fecha y la hora de la copia.** Si el lote de actualización se detuvo dos veces seguidas, los pasos que aparecen en la pantalla usan la copia hecha antes de la primera actualización. Si el sitio se siguió usando después de la primera, los datos introducidos entre ambas se pierden. No borre la copia más reciente, hecha al comienzo de la segunda ejecución (en `storage/app/backup/list`). Si se introdujeron datos después de la primera, consulte al administrador del sitio o a la empresa que lo instaló antes de volver.
+
 Necesita `composer.json` y `composer.lock` de antes de la actualización y el zip de la copia de antes de la actualización (en `storage/app/backup/list`). [Mire antes dentro del zip](/es/backup?id=check_backup_db). En un sitio donde un script `v1.4.2` o superior se detuvo al actualizar la base de datos, los dos archivos de antes están en la carpeta de Exment con los nombres `composer.json.before-update` y `composer.lock.before-update`.
 
 1. Detenga cron, los workers de la cola y la actualización automática.

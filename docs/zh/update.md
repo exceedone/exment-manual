@@ -218,6 +218,8 @@ php artisan exment:update
 
 <span class="red bold">备份之后输入或修改的数据会丢失。</span>需要的数据请先导出。
 
+**恢复之前，请确认备份的日期和时间。** 更新批处理连续两次停止时，页面上显示的步骤使用第一次更新之前的备份。如果第一次之后仍在使用网站，其间输入的数据会丢失。请不要删除第二次开始时生成的较新的备份（位于 `storage/app/backup/list`）。如果第一次之后输入过数据，请在恢复之前咨询网站管理员或负责安装的公司。
+
 需要：更新之前的 `composer.json` 和 `composer.lock`，以及更新之前的备份 zip（位于 `storage/app/backup/list`）。请先[确认 zip 的内容](/zh/backup?id=check_backup_db)。如果 `v1.4.2` 或以上的更新批处理在数据库更新时停止，更新前的这 2 个文件会以 `composer.json.before-update`、`composer.lock.before-update` 的名称留在 Exment 的文件夹中。
 
 1. 停止 cron、队列的 worker、自动更新。

@@ -218,6 +218,8 @@ Trước hết hãy khắc phục nguyên nhân hiện trên màn hình hoặc t
 
 <span class="red bold">Dữ liệu nhập hoặc sửa sau khi sao lưu sẽ mất.</span> Hãy xuất trước những gì cần thiết.
 
+**Trước khi trở về, hãy xem ngày giờ của bản sao lưu.** Khi batch cập nhật dừng hai lần liên tiếp, các bước hiện trên màn hình dùng bản sao lưu tạo trước lần cập nhật đầu tiên. Nếu trang vẫn được sử dụng sau lần đầu, dữ liệu nhập trong khoảng đó sẽ mất. Đừng xóa bản sao lưu mới hơn được tạo ở đầu lần thứ hai (trong `storage/app/backup/list`). Nếu đã nhập dữ liệu sau lần đầu, hãy hỏi quản trị viên của trang hoặc công ty đã cài đặt trước khi trở về.
+
 Cần có: `composer.json` và `composer.lock` trước khi cập nhật, và tệp zip sao lưu trước khi cập nhật (trong `storage/app/backup/list`). Hãy [kiểm tra bên trong tệp zip](/vi/backup?id=check_backup_db) trước. Ở trang mà batch cập nhật `v1.4.2` trở lên dừng khi cập nhật cơ sở dữ liệu, hai tệp trước khi cập nhật còn trong thư mục Exment với tên `composer.json.before-update` và `composer.lock.before-update`.
 
 1. Dừng cron, queue worker và cập nhật tự động.

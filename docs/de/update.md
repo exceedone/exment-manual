@@ -218,6 +218,8 @@ Beheben Sie zuerst den Grund, der auf dem Bildschirm oder im Protokoll steht, un
 
 <span class="red bold">Daten, die nach der Sicherung eingegeben oder geändert wurden, gehen verloren.</span> Exportieren Sie vorher, was Sie brauchen.
 
+**Sehen Sie vor dem Zurückkehren nach, von wann die Sicherung ist.** Wenn der Aktualisierungs-Batch zweimal hintereinander angehalten hat, verwenden die angezeigten Schritte die Sicherung von vor der ersten Aktualisierung. Wurde die Website danach weiter benutzt, gehen die dazwischen eingegebenen Daten verloren. Löschen Sie die neuere Sicherung vom Beginn des zweiten Laufs (in `storage/app/backup/list`) nicht. Wurden nach dem ersten Lauf Daten eingegeben, fragen Sie vor dem Zurückkehren den Administrator der Website oder die Firma, die sie eingerichtet hat.
+
 Sie brauchen `composer.json` und `composer.lock` von vor der Aktualisierung und das Zip der Sicherung von vor der Aktualisierung (in `storage/app/backup/list`). [Sehen Sie zuerst in das Zip](/de/backup?id=check_backup_db). Hat ein Update-Skript ab `v1.4.2` bei der Aktualisierung der Datenbank angehalten, liegen die beiden früheren Dateien im Exment-Ordner unter den Namen `composer.json.before-update` und `composer.lock.before-update`.
 
 1. Halten Sie cron, die Queue-Worker und die automatische Aktualisierung an.
