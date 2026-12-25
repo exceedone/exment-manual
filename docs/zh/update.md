@@ -239,6 +239,7 @@ php artisan exment:update
 - 最后的 `php artisan exment:update`：在正式站点（APP_ENV=production）上询问时，请回答 yes。请不要省略。否则新版本的页面文件会留下，登录后的页面可能会出错（500）。
 - 恢复过程中（从 `composer install` 到最后的 `exment:update`），页面可能会出错（500）。全部执行完后即可打开。
 - 恢复之后，如果登录页面仍然出错（500），可能是新版本生成的页面文件还留着。`php artisan view:clear` 在无法删除时也会显示“cleared successfully”。在 Linux 上，如果输入命令的用户与 Web 服务器的用户不同，请在 Exment 文件夹中执行 `sudo -u www-data find storage/framework/views -maxdepth 1 -type f -name '*.php' -delete`（请把 `www-data` 换成该服务器上 Web 服务器的用户名，也可能是 `apache`、`nginx` 等）。删除的只是页面文件，打开站点时会重新生成。
+- 如果更新批处理的画面上显示的恢复命令中有 `php artisan view:clear`，即使前面的 `composer install` 在最后出错，也请执行到 `php artisan view:clear`。之后，解决出错的原因，再次执行画面上显示的 `composer install` 那一行。
 - 恢复到 7.2.16 及以上（7.2 系列）或 7.3.12 及以上（7.3 系列）时，请将最后一行写为 `php artisan exment:update --no-composer`。不加此选项时，composer 会再次升级到新版本。这种写法已在 7.2 系列上，于 Linux 和 Windows 确认。
 - 使用 MySQL 8，并且要恢复到 6.2、7.0、7.1 或 7.2.8 及以前的版本时，请在还原之前将 MySQL 服务器的 `local_infile` 设为 ON（[备份](/zh/backup)）。保持 OFF 时，表可能会变空。
 - 确认可以登录，并用 `composer show exceedone/exment` 确认版本之后，再启动已停止的处理。之后可以删除 `vendor.failed` 文件夹。
