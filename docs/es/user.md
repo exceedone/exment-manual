@@ -69,7 +69,7 @@ Para editar un usuario, haga clic en el enlace [Editar] de su fila.
 ![Pantalla de usuarios](../img/user/user_edit.png)
 
 ### Eliminar
-**Antes de eliminar un usuario que está en uso (versiones hasta la v7.3.22):** si más tarde se abre y se guarda un registro que contiene ese usuario, el campo puede quedar vacío. Hasta que se publique la versión corregida, no elimine el usuario de una persona que se ha ido; impida solo el inicio de sesión. Para quienes inician sesión con una contraseña de Exment, edite el usuario en «Usuario con acceso» y ponga «Conceder acceso de inicio de sesión» en NO. Para quienes usan SSO, bloquéelo en el lado del SSO.
+**Antes de eliminar un usuario que está en uso:** si más tarde se abre y se guarda un registro que contiene ese usuario, el campo puede quedar vacío. Hasta que se publique la versión corregida, no elimine el usuario de una persona que se ha ido; impida solo el inicio de sesión. Para quienes inician sesión con una contraseña de Exment, edite el usuario en «Usuario con acceso» y ponga «Conceder acceso de inicio de sesión» en NO. Para quienes usan SSO, bloquéelo en el lado del SSO.
 
 Para eliminar un usuario, haga clic en el enlace [Eliminar] de su fila.  
 ![Pantalla de usuarios](../img/user/user_delete.png)

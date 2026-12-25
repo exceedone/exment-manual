@@ -80,7 +80,7 @@ Cũng có thể chạy bằng lệnh (`php artisan exment:db-maintenance status`
 Khi dữ liệu và log tích lại nhiều, danh sách, tổng hợp, lưu và sao lưu sẽ chậm đi. Hãy đưa những thứ cũ, không còn dùng ra khỏi cơ sở dữ liệu.
 
 ### Lưu trữ dữ liệu
-<span class="red bold">Đến v7.3.22, khi có lỗi giữa chừng lúc lưu trữ, tệp đã xuất sẽ mất, và các dòng đã xóa, tệp đính kèm, bình luận có thể bị mất. Cho đến khi có bản sửa, hãy tắt "Lưu trữ dữ liệu" trong [Quản lý tính năng](/vi/feature) (khi tắt, lưu trữ tự động ban đêm cũng không chạy). Chạy bằng tay cũng gặp lỗi như vậy.</span>
+<span class="red bold">Đến v7.3.22, khi có lỗi lúc lưu trữ chẳng hạn, tệp đã xuất, các dòng đã xóa, tệp đính kèm, bình luận có thể bị mất. Cho đến khi có bản sửa, hãy tắt "Lưu trữ dữ liệu" trong [Quản lý tính năng](/vi/feature) (khi tắt, lưu trữ tự động ban đêm cũng không chạy). Chạy bằng tay cũng gặp lỗi như vậy.</span>
 
 Giữ dữ liệu cũ trong tệp nén và xóa khỏi cơ sở dữ liệu. Các dòng chỉ bị xóa sau khi đọc lại tệp từ nơi lưu và kiểm tra. Có thể khôi phục từ màn hình.
 
@@ -98,7 +98,7 @@ Giữ dữ liệu cũ trong tệp nén và xóa khỏi cơ sở dữ liệu. Cá
 - Khi số dòng rất nhiều, màn hình không lưu trữ mà hiện lệnh để chạy trên máy chủ.
 
 #### Kiểm tra xem lỗi đã từng xảy ra chưa
-Ở màn hình "Lưu trữ dữ liệu", thẻ "Bản lưu trữ", hãy tìm các lần chạy có "Trạng thái" là "Lỗi". Trong những lần đó, dữ liệu có thể đã bị mất. Khi tắt tính năng thì không mở được màn hình này, nên hãy xem trước khi tắt.
+Ở màn hình "Lưu trữ dữ liệu", thẻ "Bản lưu trữ", hãy tìm các lần chạy có "Trạng thái" là "Lỗi". Trong những lần đó, dữ liệu có thể đã bị mất. Ngay cả ở lần chạy hiện "Đã xóa khỏi CSDL", tệp đính kèm không đọc được và nội dung sửa trong lúc lưu trữ cũng có thể đã bị mất. Khi tắt tính năng thì không mở được màn hình này, nên hãy xem trước khi tắt.
 
 <!-- 確認: Tài liệu chưa có trang chi tiết cho lưu trữ dữ liệu (nút "?" của tính năng mở trang Quản lý log). -->
 

@@ -83,7 +83,7 @@ Trường nhập giờ. Khi đăng ký dữ liệu, có thể thay đổi giờ 
 Trường nhập ngày giờ. Khi đăng ký dữ liệu, có thể thay đổi ngày giờ từ lịch và đồng hồ.  
 ![Màn hình view tùy chỉnh](../ja/img/column/column_type11.png)
 #### Choice (Lựa chọn)
-**Trước khi bỏ lựa chọn đang được sử dụng (các phiên bản đến v7.3.22):** khi mở và lưu lại dữ liệu có giá trị đó, ô đó có thể bị trống. Cho đến khi có bản sửa, hãy giữ nguyên lựa chọn, hoặc sửa các dữ liệu có giá trị đó trước khi bỏ.
+**Trước khi bỏ lựa chọn đang được sử dụng:** khi mở và lưu lại dữ liệu có giá trị đó, ô đó có thể bị trống. Cho đến khi có bản sửa, hãy giữ nguyên lựa chọn, hoặc sửa các dữ liệu có giá trị đó trước khi bỏ.
 
 Trường nhập dạng lựa chọn. Danh sách lựa chọn có giá trị và tiêu đề giống nhau.  
 ![Màn hình view tùy chỉnh](../ja/img/column/column_type12.png)

@@ -83,7 +83,7 @@ Es un campo de hora. Al registrar datos, se puede cambiar la hora desde un reloj
 Es un campo de fecha y hora. Al registrar datos, se pueden cambiar la fecha y la hora desde un calendario y un reloj.  
 ![Pantalla de vistas personalizadas](../ja/img/column/column_type11.png)
 #### Selección (valores fijos)
-**Antes de quitar una opción que está en uso (versiones hasta la v7.3.22):** si más tarde se abre y se guarda un registro con ese valor, el campo puede quedar vacío. Hasta que se publique la versión corregida, deje la opción, o corrija antes los registros que tienen el valor.
+**Antes de quitar una opción que está en uso:** si más tarde se abre y se guarda un registro con ese valor, el campo puede quedar vacío. Hasta que se publique la versión corregida, deje la opción, o corrija antes los registros que tienen el valor.
 
 Es un campo de selección. Es una lista de opciones en la que el valor y la etiqueta son iguales.  
 ![Pantalla de vistas personalizadas](../ja/img/column/column_type12.png)
