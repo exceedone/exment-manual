@@ -257,7 +257,7 @@ php artisan exment:update
 - もどしている途中（`composer install` から、最後の `exment:update` まで）は、画面がエラー（500）になることがあります。最後まで実行すると開きます。
 - 戻した先が 7.2.16 以上（7.2 系）か 7.3.12 以上（7.3 系）のときは、最後の行を `php artisan exment:update --no-composer` にしてください。付けないと、composer がまた新しい版に上げます。この書き方は、7.2 系で、Linux と Windows で確かめました。
 - MySQL 8 で、戻す先が 6.2・7.0・7.1・7.2.8 までの版のときは、リストアの前に、MySQL のサーバーで `local_infile` を ON にしてください（[バックアップ](/ja/backup)）。OFF のままだと、途中でテーブルが空になることがあります。
-- キューのワーカーを使うサイトで、`.env` の `QUEUE_CONNECTION` が `database` のとき：`exment:restore` のあと、ワーカーを動かす前に、`php artisan queue:clear database --queue=default --force` を実行してください。バックアップを取ったときに待っていたメールや webhook が、もう一度送られるのを防ぎます。待っていたほかの処理や、まだ送っていなかったものも消えます。
+- キューのワーカーを使うサイトで、`.env` の `QUEUE_CONNECTION` が `database` のとき：`exment:restore` の前にワーカーを止めておき、リストアのあと、ワーカーを動かす前に、`php artisan queue:clear database --queue=default --force` を実行してください。バックアップを取ったときに待っていたメールや webhook が、もう一度送られるのを防ぎます。待っていたほかの処理や、まだ送っていなかったものも消えます。
 - ログインできることと、`composer show exceedone/exment` の版を確かめてから、止めたものを動かします。`vendor.failed` のフォルダーは、そのあとで消せます。
 - `composer.lock` の写しがないとき、版の番号を書いて `composer require` する方法は、セキュリティの情報のある古い版では止まることがあります。フォルダー全体のバックアップがあれば、それに戻します。
 - 系列をまたいで上げたとき（7.2 → 7.3 など）は、その版のページの「元に戻すとき」をご覧ください。`php artisan migrate:rollback` は使わないでください。

@@ -242,7 +242,7 @@ php artisan exment:update
 - 恢复过程中（从 `composer install` 到最后的 `exment:update`），页面可能会出错（500）。全部执行完后即可打开。
 - 恢复到 7.2.16 及以上（7.2 系列）或 7.3.12 及以上（7.3 系列）时，请将最后一行写为 `php artisan exment:update --no-composer`。不加此选项时，composer 会再次升级到新版本。这种写法已在 7.2 系列上，于 Linux 和 Windows 确认。
 - 使用 MySQL 8，并且要恢复到 6.2、7.0、7.1 或 7.2.8 及以前的版本时，请在还原之前将 MySQL 服务器的 `local_infile` 设为 ON（[备份](/zh/backup)）。保持 OFF 时，表可能会变空。
-- 使用队列 worker，且 `.env` 中 `QUEUE_CONNECTION` 为 `database` 的站点：在 `exment:restore` 之后、启动 worker 之前，请执行 `php artisan queue:clear database --queue=default --force`。这样可以防止备份时正在等待的邮件和 webhook 再次发送。其他等待中的处理和尚未发送的内容也会被删除。
+- 使用队列 worker，且 `.env` 中 `QUEUE_CONNECTION` 为 `database` 的站点：请在 `exment:restore` 之前停止 worker，并在还原之后、启动 worker 之前执行 `php artisan queue:clear database --queue=default --force`。这样可以防止备份时正在等待的邮件和 webhook 再次发送。其他等待中的处理和尚未发送的内容也会被删除。
 - 确认可以登录，并用 `composer show exceedone/exment` 确认版本之后，再启动已停止的处理。之后可以删除 `vendor.failed` 文件夹。
 - 没有 `composer.lock` 的副本时，用 `composer require` 指定版本号的方法，对于有安全公告的旧版本可能会被拒绝。如果有整个文件夹的备份，请恢复到该备份。
 - 跨系列升级后（例如 7.2 → 7.3），请看该版本页面中关于恢复的说明。请不要使用 `php artisan migrate:rollback`。
