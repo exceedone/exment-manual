@@ -69,6 +69,8 @@ Sau khi nhập các thiết lập, vui lòng nhấp vào [Gửi].
 ![Màn hình người dùng](../img/user/user_edit.png)
 
 ### Xóa
+**Trước khi xóa người dùng đang được sử dụng (các phiên bản đến v7.3.22):** khi mở và lưu lại dữ liệu có người dùng đó, ô đó có thể bị trống. Cho đến khi có bản sửa, đừng xóa người dùng của người đã nghỉ mà chỉ dừng việc đăng nhập. Với người đăng nhập bằng mật khẩu của Exment, hãy sửa người dùng trong "Người dùng đăng nhập" và đặt "Cấp quyền đăng nhập" thành NO. Với người đăng nhập bằng SSO, hãy dừng ở phía SSO.
+
 Để xóa người dùng, vui lòng nhấp vào liên kết [Xóa] ở dòng tương ứng.  
 ![Màn hình người dùng](../img/user/user_delete.png)
 

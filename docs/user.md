@@ -76,6 +76,8 @@ To edit a user, click the [Edit] link of that row.
 ![User screen](img/user/user_edit.png)
 
 ### Delete
+**Before you delete a user that is in use (versions up to v7.3.22):** when a record that has the user in it is opened and saved later, the field may become empty. Until the corrected version is released, do not delete the user of a person who has left; only stop the sign-in. For people who sign in with a password of Exment, edit the user in "Login user" and set "Login Authorization Granted" to NO. For people who sign in with SSO, stop it on the SSO side.
+
 To delete a user, click the [Delete] link of that row.  
 ![User screen](img/user/user_delete.png)
 

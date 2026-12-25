@@ -69,6 +69,8 @@ Um einen Benutzer zu bearbeiten, klicken Sie in seiner Zeile auf den Link [Bearb
 ![Benutzerbildschirm](../img/user/user_edit.png)
 
 ### Löschen
+**Bevor Sie einen Benutzer löschen, der in Daten verwendet wird (Versionen bis v7.3.22):** Wird ein Datensatz mit diesem Benutzer später geöffnet und gespeichert, kann das Feld leer werden. Löschen Sie bis zum Erscheinen der korrigierten Version den Benutzer einer ausgeschiedenen Person nicht, sondern sperren Sie nur die Anmeldung. Bei Personen, die sich mit einem Passwort von Exment anmelden, bearbeiten Sie den Benutzer unter „Login-Benutzer“ und stellen „Anmeldeberechtigung erteilen“ auf NO. Bei Personen, die sich per SSO anmelden, sperren Sie die Anmeldung auf der Seite des SSO.
+
 Um einen Benutzer zu löschen, klicken Sie in seiner Zeile auf den Link [Löschen].  
 ![Benutzerbildschirm](../img/user/user_delete.png)
 

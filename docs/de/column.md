@@ -83,6 +83,8 @@ Ein Feld für die Uhrzeit. Beim Anlegen der Daten lässt sich die Uhrzeit an der
 Ein Feld für Datum und Uhrzeit. Beim Anlegen der Daten lassen sich Datum und Uhrzeit im Kalender und an der Uhr ändern.  
 ![Bildschirm der benutzerdefinierten Ansicht](../ja/img/column/column_type11.png)
 #### Auswahl (feste Werte)
+**Bevor Sie einen verwendeten Auswahlwert entfernen (Versionen bis v7.3.22):** Wird ein Datensatz mit diesem Wert später geöffnet und gespeichert, kann das Feld leer werden. Lassen Sie den Auswahlwert bis zum Erscheinen der korrigierten Version stehen, oder korrigieren Sie vor dem Entfernen die Datensätze, die ihn enthalten.
+
 Ein Auswahlfeld. Eine Auswahlliste, bei der Wert und Bezeichnung gleich sind.  
 ![Bildschirm der benutzerdefinierten Ansicht](../ja/img/column/column_type12.png)
 #### Auswahl (Wert und Bezeichnung speichern)

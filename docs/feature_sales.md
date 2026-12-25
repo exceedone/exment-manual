@@ -65,6 +65,17 @@ A role group that may see, make and edit all the data of the 7 tables above. Add
 ## Lock it on the server
 With `sales` in `EXMENT_FEATURES_LOCKED` of the server's `.env`, this feature stays off and is not shown on the initial setting screen either. See [Lock features on the server](/feature?id=lock-features-on-the-server).
 
+## Totals and numbers: what to watch
+This concerns the versions up to v7.3.22. Until the corrected version is released, please do the following.
+
+- **Quotations, orders, delivery notes and invoices that have only a total typed by hand, and no lines (since v7.3.0):** the next save makes the total 0 (also when only the note is changed). Put in one line first: any item name (for example "Set"), quantity 1, the total as the unit price, and the tax rate "0% (exempt)". The tax is then 0 and the subtotal is the same as the total. To show the tax as before, too, enter the former subtotal as the unit price and the former tax rate, and check the total (it may differ by 1 yen).
+- **Documents that have lines and whose total was changed by hand (since v7.3.0):** the next save sets the total back to the one calculated from the lines. Enter a discount or the like as a line.
+- **Sites that come from 7.2 or older and use the quotations of the sales template:** when the total typed by hand differs from the total of the lines, the next save replaces it with the one calculated from the lines (with tax when the lines have a tax rate; an empty tax rate counts as 0%). The update alone changes nothing. If you want to keep an amount, write it down before you save the quotation.
+- **To see the total it had before:** open the document and press an earlier date and time in "Update History" at the bottom. This can sometimes show it. Correct the lines so that they give that amount. Do not use "Restore This Revision" (everything changed after it is undone, too).
+- **Quotations, orders, delivery notes and invoices restored from the trash:** the total becomes 0 (the lines come back). After restoring, open the document and save it once: the total is calculated again from the lines (a total retyped by hand does not come back).
+- **Documents that get their number automatically, such as quotations and invoices:** when several people save them at the same time, one may be left without a number (mostly at the beginning of a month). Look in the list for documents without a number (for invoices: open "Filter", tick "Empty" of "Invoice No." and press "Search"). Open such a document and save it: it gets the next number of the month of its date (the order of the numbers then differs from the order in which the documents were made).
+- **Sites whose unit price column in the lines takes decimals:** the unit price is rounded to whole yen before it is multiplied by the quantity, so the amount may be wrong (for example, 10.5 yen × 100 becomes 1,100 yen). Please check the amounts of the lines. This does not happen on sites whose unit prices are whole numbers only (the setting at first).
+
 ## Check invoices with "Tax included"
 Since v7.3.0, when "Tax" of an invoice is "Tax included", the tax is added a second time in the amounts on the printed paper and in the mail (the total on the screen is right). For new invoices, choose "Tax excluded" and enter the unit prices without tax. The same happens with invoices with "Tax included" made by "Invoice schedules" (the invoices made every month): before you send such an invoice, change it to "Tax excluded" and unit prices without tax.
 
