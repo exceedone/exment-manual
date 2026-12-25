@@ -62,7 +62,9 @@ Cách này xóa toàn bộ nhật ký thao tác đến hết ngày hôm kia, kh�
 3. Hai ngày sau khi cập nhật, kiểm tra xem các bản ghi đến ngày cập nhật đã mất chưa.
 4. Đưa về thiết lập đã ghi lại. Nếu ban đầu là tắt, hãy lưu làm hai lần: (1) vẫn để bật, đưa "Thời gian lưu nhật ký (ngày)" về số ngày đã ghi lại rồi lưu; (2) tắt "Tự động xóa nhật ký thao tác" rồi lưu. Nếu chỉ tắt thì số ngày vẫn là 1, và lần sau khi bật lên, các bản ghi cũ sẽ bị xóa.
 
-Việc xóa tự động được thực hiện khi `php artisan schedule:run` trong cron chạy vào phút 0 của mỗi giờ. Trang web có cron không chạy vào phút 0 (ví dụ chỉ chạy vào phút 15) thì không xóa. Khi đó, trên màn hình "Nhật ký thao tác", hãy nhấn "Lọc", nhập cả ngày bắt đầu và ngày cập nhật vào "Ngày giờ tạo", rồi nhấn "Tìm kiếm". Đánh dấu ô ở đầu bảng, chọn "Xóa hàng loạt" trong menu "Đã chọn … mục", rồi nhấn "Xác nhận". Mỗi lần chỉ xóa các bản ghi của trang đang hiển thị. Hãy lặp lại cho đến khi không còn bản ghi nào.
+Việc xóa tự động được thực hiện khi `php artisan schedule:run` trong cron chạy vào phút 0 của mỗi giờ. Trang web có cron không chạy vào phút 0 (ví dụ chỉ chạy vào phút 15) thì không xóa. Khi đó, trên màn hình "Nhật ký thao tác", hãy nhấn "Lọc", nhập cả ngày bắt đầu và ngày cập nhật vào "Ngày giờ tạo", rồi nhấn "Tìm kiếm". Đánh dấu ô ở đầu bảng, nhấn "▼" ở bên phải "Đã chọn … mục", chọn "Xóa hàng loạt", rồi nhấn "Xác nhận". Mỗi lần chỉ xóa các bản ghi của trang đang hiển thị. Hãy lặp lại cho đến khi không còn bản ghi nào.
+
+Trên trang web 7.3 có dùng "Phát hiện giả mạo nhật ký", đừng dùng "Xóa hàng loạt". Các dòng đã xóa sẽ bị phát hiện là "Bị xóa", và quản trị viên nhận thông báo mỗi đêm. Hãy dùng lệnh ở trên, hoặc cho cron chạy cả vào phút 0 của mỗi giờ và dùng "Tự động xóa nhật ký thao tác". Nếu thông báo đã xuất hiện sau khi xóa hàng loạt, thông báo sẽ dừng khi một trong hai cách này xóa đến ngày của các dòng đã xóa.
 
 **Chỉ xóa một phần bản ghi (khi thao tác trực tiếp được trên MySQL)**
 
@@ -81,7 +83,7 @@ AND (path LIKE 'admin/system%' OR path LIKE 'admin/login_setting%' OR path LIKE 
 ~~~
 
 - Trong nhật ký của 6.2 trở về trước, một phần của mật khẩu có dấu ngoặc kép còn nằm ở cả các dòng của màn hình đăng nhập và màn hình người dùng. Để xóa cả phần đó, hãy chạy mà không có `AND (path LIKE ...)`: khi đó mọi dòng khác GET đều bị xóa.
-- Trên trang web 7.3 có dùng chức năng kiểm tra việc sửa đổi nhật ký, việc xóa dòng bằng SQL sẽ bị báo trong lần kiểm tra ban đêm.
+- Trên trang web 7.3 có dùng "Phát hiện giả mạo nhật ký", nếu xóa dòng bằng SQL thì quản trị viên nhận thông báo mỗi đêm. Hãy dùng lệnh ở trên.
 
 **Trang web 7.3 có dùng lưu trữ (archive) của "Quản lý log"**
 

@@ -62,7 +62,9 @@ Este método elimina todos los registros de operaciones hasta anteayer inclusive
 3. Dos días después de la actualización, compruebe que han desaparecido las entradas hasta el día de la actualización.
 4. Vuelva a poner la configuración que anotó. Si estaba desactivado, guarde en dos pasos: (1) déjelo activado, vuelva a poner en «Período de retención de registros (días)» el número que anotó y guarde; (2) desactive «Eliminar automáticamente los registros de operaciones» y guarde. Si solo lo desactiva, el número de días se queda en 1 y la próxima vez que se active se eliminarán las entradas antiguas.
 
-La eliminación automática se hace cuando `php artisan schedule:run` de cron se ejecuta en el minuto 0 de una hora. En los sitios cuyo cron no se ejecuta en el minuto 0 (por ejemplo, solo en el minuto 15) no se elimina nada. En ese caso, pulse «Filtrar» en la página «Registro de operaciones», rellene en «Fecha de creación» tanto un día de inicio como el día de la actualización y pulse «Buscar». Marque la casilla de la parte superior de la tabla, elija «Eliminar por lotes» en el menú «… elementos seleccionados» y pulse «Confirmar». Cada vez se eliminan solo las entradas de la página que se muestra. Repita hasta que no quede ninguna.
+La eliminación automática se hace cuando `php artisan schedule:run` de cron se ejecuta en el minuto 0 de una hora. En los sitios cuyo cron no se ejecuta en el minuto 0 (por ejemplo, solo en el minuto 15) no se elimina nada. En ese caso, pulse «Filtrar» en la página «Registro de operaciones», rellene en «Fecha de creación» tanto un día de inicio como el día de la actualización y pulse «Buscar». Marque la casilla de la parte superior de la tabla, pulse «▼» a la derecha de «… elementos seleccionados», elija «Eliminar por lotes» y pulse «Confirmar». Cada vez se eliminan solo las entradas de la página que se muestra. Repita hasta que no quede ninguna.
+
+En un sitio 7.3 que usa «Detección de manipulación de registros», no use «Eliminar por lotes». Las filas eliminadas se detectan como «Eliminadas» y los administradores reciben un aviso cada noche. Use el comando de arriba, o haga que cron se ejecute también en el minuto 0 de cada hora y use «Eliminar automáticamente los registros de operaciones». Si después de eliminar por lotes ya llegan avisos, cesan cuando uno de estos dos métodos elimina las entradas hasta la fecha de las filas eliminadas.
 
 **Solo una parte de las entradas (si puede trabajar directamente en MySQL)**
 
@@ -81,7 +83,7 @@ AND (path LIKE 'admin/system%' OR path LIKE 'admin/login_setting%' OR path LIKE 
 ~~~
 
 - En las entradas de la 6.2 y anteriores, una parte de las contraseñas con comillas dobles está también en las líneas de la página de inicio de sesión y de las páginas de usuarios. Para eliminarlas también, ejecútelo sin `AND (path LIKE ...)`: así se eliminan todas las líneas que no sean GET.
-- En un sitio 7.3 que usa la comprobación de registros modificados, la comprobación nocturna avisa de las líneas eliminadas con SQL.
+- En un sitio 7.3 que usa «Detección de manipulación de registros», eliminar filas con SQL hace que los administradores reciban un aviso cada noche. Use en su lugar el comando de arriba.
 
 **Sitios 7.3 que usan el archivo de «Gestión de registros»**
 

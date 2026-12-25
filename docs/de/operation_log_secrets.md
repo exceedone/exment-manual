@@ -62,7 +62,9 @@ Damit werden alle Vorgangsprotokolle bis einschließlich vorgestern gelöscht, n
 3. Prüfen Sie zwei Tage nach dem Update, ob die Einträge bis zum Tag des Updates verschwunden sind.
 4. Stellen Sie die notierten Einstellungen wieder her. War die Funktion ausgeschaltet, speichern Sie in zwei Schritten: (1) Lassen Sie sie eingeschaltet, setzen Sie „Aufbewahrungsdauer der Protokolle (Tage)“ auf die notierte Zahl zurück, und speichern Sie. (2) Schalten Sie „Vorgangsprotokolle automatisch löschen“ aus, und speichern Sie. Schalten Sie sie nur aus, bleibt die Zahl der Tage bei 1, und beim nächsten Einschalten werden alte Einträge gelöscht.
 
-Das automatische Löschen erfolgt, wenn `php artisan schedule:run` in cron zur Minute 0 einer Stunde läuft. Auf Websites, deren cron nicht zur Minute 0 läuft (zum Beispiel nur zur Minute 15), wird nichts gelöscht. Klicken Sie dann auf der Seite „Vorgangsprotokoll“ auf „Filter“, geben Sie bei „Erstellt am“ sowohl einen Anfangstag als auch den Tag des Updates ein, und klicken Sie auf „Suche“. Setzen Sie das Häkchen oben in der Tabelle, wählen Sie im Menü „… Einträge ausgewählt“ den Punkt „Chargenlöschung“, und klicken Sie auf „Bestätigen“. Gelöscht werden jeweils nur die Einträge der angezeigten Seite. Wiederholen Sie das, bis keine mehr übrig sind.
+Das automatische Löschen erfolgt, wenn `php artisan schedule:run` in cron zur Minute 0 einer Stunde läuft. Auf Websites, deren cron nicht zur Minute 0 läuft (zum Beispiel nur zur Minute 15), wird nichts gelöscht. Klicken Sie dann auf der Seite „Vorgangsprotokoll“ auf „Filter“, geben Sie bei „Erstellt am“ sowohl einen Anfangstag als auch den Tag des Updates ein, und klicken Sie auf „Suche“. Setzen Sie das Häkchen oben in der Tabelle, klicken Sie rechts neben „… Einträge ausgewählt“ auf „▼“, wählen Sie „Chargenlöschung“, und klicken Sie auf „Bestätigen“. Gelöscht werden jeweils nur die Einträge der angezeigten Seite. Wiederholen Sie das, bis keine mehr übrig sind.
+
+Verwenden Sie auf einer 7.3-Website mit „Manipulationserkennung für Protokolle“ die „Chargenlöschung“ nicht. Die gelöschten Zeilen werden als „Gelöscht“ gefunden, und die Administratoren werden jede Nacht benachrichtigt. Verwenden Sie den Befehl oben, oder lassen Sie cron auch zur Minute 0 jeder Stunde laufen, und verwenden Sie „Vorgangsprotokolle automatisch löschen“. Kommen nach einer Chargenlöschung bereits Benachrichtigungen, hören sie auf, sobald einer dieser beiden Wege die Einträge bis zum Datum der gelöschten Zeilen gelöscht hat.
 
 **Nur einen Teil der Einträge (wenn Sie direkt in MySQL arbeiten können)**
 
@@ -81,7 +83,7 @@ AND (path LIKE 'admin/system%' OR path LIKE 'admin/login_setting%' OR path LIKE 
 ~~~
 
 - In den Einträgen von 6.2 und älter steht ein Teil der Passwörter mit doppeltem Anführungszeichen auch in den Zeilen der Anmeldeseite und der Benutzerseiten. Um auch diese zu löschen, führen Sie den Befehl ohne `AND (path LIKE ...)` aus: Dann werden alle Zeilen außer GET gelöscht.
-- Auf einer 7.3-Website, die die Prüfung auf veränderte Protokolle verwendet, meldet die nächtliche Prüfung das Löschen von Zeilen mit SQL.
+- Auf einer 7.3-Website mit „Manipulationserkennung für Protokolle“ führt das Löschen von Zeilen mit SQL jede Nacht zu einer Benachrichtigung der Administratoren. Verwenden Sie stattdessen den Befehl oben.
 
 **7.3-Websites, die das Archiv der „Protokollverwaltung“ verwenden**
 
