@@ -24,20 +24,20 @@ php artisan exment:update
 7.3 用：
 
 ~~~
-composer config audit.ignore PKSA-2q83-1815-s24b && composer remove --no-update aacotroneo/laravel-saml2 && composer remove --dev --no-update laravel/pint && composer require --no-update "exceedone/exment:^7.3.10" "onelogin/php-saml:^4.6" "robrichards/xmlseclibs:^4.0.2" && composer update && php artisan exment:update --force
+(composer config audit.ignore PKSA-2q83-1815-s24b || composer --version) && composer remove --no-update aacotroneo/laravel-saml2 && composer remove --dev --no-update laravel/pint && composer require --no-update "exceedone/exment:^7.3.10" "onelogin/php-saml:^4.6" "robrichards/xmlseclibs:^4.0.2" && composer update && php artisan exment:update --force
 ~~~
 
 7.2 用（7.2 のままです）：
 
 ~~~
-composer config audit.ignore PKSA-2q83-1815-s24b && composer remove --no-update aacotroneo/laravel-saml2 && composer remove --dev --no-update laravel/pint && composer require --no-update "exceedone/exment:~7.2.14" "onelogin/php-saml:^4.6" "robrichards/xmlseclibs:^4.0.2" && composer update && php artisan exment:update --force
+(composer config audit.ignore PKSA-2q83-1815-s24b || composer --version) && composer remove --no-update aacotroneo/laravel-saml2 && composer remove --dev --no-update laravel/pint && composer require --no-update "exceedone/exment:~7.2.14" "onelogin/php-saml:^4.6" "robrichards/xmlseclibs:^4.0.2" && composer update && php artisan exment:update --force
 ~~~
 
 <details>
 <summary>この手順がしていること</summary>
 
 - 古い SAML の部品（`aacotroneo/laravel-saml2`）を外し、新しい部品（`onelogin/php-saml` 4.6・`robrichards/xmlseclibs` 4.0.2）にします。composer.json に古い部品が書かれたままだと、`composer update` はエラーを出さずに前の版を選びます。
-- `composer config audit.ignore PKSA-2q83-1815-s24b`：Composer 2.9 以上で、PDF のライブラリー（tecnickcom/tcpdf 6）のセキュリティ情報のために `composer update` が止まらないようにします（Exment はその機能を使いません）。
+- `composer config audit.ignore PKSA-2q83-1815-s24b`：Composer 2.9 以上で、PDF のライブラリー（tecnickcom/tcpdf 6）のセキュリティ情報のために `composer update` が止まらないようにします（Exment はその機能を使いません）。古い Composer では、はじめに「Setting audit.ignore does not exist」と出ますが、この設定は要らないので、そのまま続きます。
 - 開発用の `laravel/pint` を外します。PHP 8.2 の環境（exment.net の zip から作ったサイトを含む）では、Composer 2.9 以上で `composer update` が止まるためです。
 - SAML ログインで、IdP がアサーションを RSA-1.5 で暗号化している場合は、先に IdP の設定を RSA-OAEP に切り替えてください。
 

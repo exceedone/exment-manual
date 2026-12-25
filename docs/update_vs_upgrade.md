@@ -24,20 +24,20 @@ For sites on 7.3.10 / 7.2.14 or earlier, once, the first time. It fixes the old 
 For 7.3:
 
 ~~~
-composer config audit.ignore PKSA-2q83-1815-s24b && composer remove --no-update aacotroneo/laravel-saml2 && composer remove --dev --no-update laravel/pint && composer require --no-update "exceedone/exment:^7.3.10" "onelogin/php-saml:^4.6" "robrichards/xmlseclibs:^4.0.2" && composer update && php artisan exment:update --force
+(composer config audit.ignore PKSA-2q83-1815-s24b || composer --version) && composer remove --no-update aacotroneo/laravel-saml2 && composer remove --dev --no-update laravel/pint && composer require --no-update "exceedone/exment:^7.3.10" "onelogin/php-saml:^4.6" "robrichards/xmlseclibs:^4.0.2" && composer update && php artisan exment:update --force
 ~~~
 
 For 7.2 (the site stays on 7.2):
 
 ~~~
-composer config audit.ignore PKSA-2q83-1815-s24b && composer remove --no-update aacotroneo/laravel-saml2 && composer remove --dev --no-update laravel/pint && composer require --no-update "exceedone/exment:~7.2.14" "onelogin/php-saml:^4.6" "robrichards/xmlseclibs:^4.0.2" && composer update && php artisan exment:update --force
+(composer config audit.ignore PKSA-2q83-1815-s24b || composer --version) && composer remove --no-update aacotroneo/laravel-saml2 && composer remove --dev --no-update laravel/pint && composer require --no-update "exceedone/exment:~7.2.14" "onelogin/php-saml:^4.6" "robrichards/xmlseclibs:^4.0.2" && composer update && php artisan exment:update --force
 ~~~
 
 <details>
 <summary>What these steps do</summary>
 
 - It removes the old SAML parts (`aacotroneo/laravel-saml2`) and puts in the new ones (`onelogin/php-saml` 4.6, `robrichards/xmlseclibs` 4.0.2). While composer.json still names the old parts, `composer update` picks the previous version without any error.
-- `composer config audit.ignore PKSA-2q83-1815-s24b` keeps `composer update` from stopping on Composer 2.9 or later because of an advisory of the PDF library (tecnickcom/tcpdf 6). Exment does not use the affected feature.
+- `composer config audit.ignore PKSA-2q83-1815-s24b` keeps `composer update` from stopping on Composer 2.9 or later because of an advisory of the PDF library (tecnickcom/tcpdf 6). Exment does not use the affected feature. With an older Composer, "Setting audit.ignore does not exist" is shown first. The setting is not needed there, and the rest of the line goes on.
 - It removes the development tool `laravel/pint`: on PHP 8.2 (including sites made from the exment.net zip), it stops `composer update` on Composer 2.9 or later.
 - If your SAML IdP encrypts assertions with RSA-1.5, switch the IdP to RSA-OAEP first.
 
