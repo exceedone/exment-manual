@@ -62,6 +62,22 @@ Eine Rollengruppe, die alle Daten der 7 Tabellen oben sehen, anlegen und bearbei
 - **Wenn die Website Tabellen mit denselben Namen hat**: Hat die Website schon eigene Tabellen mit denselben Namen wie die Vertriebstabellen (`sales_customer`, `sales_deal` und die anderen mit `sales_`), wird keine neue Tabelle angelegt; die fehlenden Spalten werden diesen Tabellen hinzugefügt. Ihre Spalten und Daten bleiben.
 - **Websites mit der alten Vertriebsvorlage**: Auf einer Website, die die alte [Vorlage](/de/template) „Sales pack“ (営業パック) installiert hat, wird wie oben nur das Fehlende hinzugefügt. Die Spalte der Phase der Verkaufschancen behält ihren alten Namen (auf Japanisch 「状態」; bei einer neuen Installation 「段階」). Ändern Sie ihn bei Bedarf im Bildschirm der [benutzerdefinierten Spalten](/de/column).
 
+## Positionen eines Rechnungsplans eingeben
+Die Seite „Rechnungspläne“ zeigt kein Feld für die Positionen. Geben Sie sie so ein:
+
+1. Öffnen Sie im Menü „Vertrieb & Kunden“ > „Rechnungspläne“, und klicken Sie auf „Neu“. Geben Sie „Name des Plans“, „Kunde“ und „Startdatum“ ein, prüfen Sie „Rechnungstag“ und „Alle wie viele Monate“, und speichern Sie.
+2. Öffnen Sie in der Liste die Details dieses Plans. Klicken Sie oben rechts auf „Verknüpfte Daten suchen“.
+3. Klicken Sie rechts neben „Positionen der Rechnungspläne“ auf das blaue „+“.
+4. Wählen Sie ganz oben unter „Rechnungspläne“ den Namen des Plans aus Schritt 1.
+5. Geben Sie „Bezeichnung“, „Menge“ und „Einzelpreis“ ein. „Betrag“ wird automatisch ausgefüllt. Prüfen Sie den „Steuersatz“ und klicken Sie auf „Speichern“.
+6. Bei mehreren Positionen wiederholen Sie die Schritte 3 bis 5.
+
+**Geben Sie die Positionen gleich nach dem Speichern des Plans ein.** Ohne Positionen wird an dem Tag, an dem die Rechnung erstellt wird, eine Rechnung über 0 als Entwurf erstellt, und sie verbraucht eine Rechnungsnummer (sie wird nicht automatisch gesendet). Die Rechnung wird so viele Tage vor dem Rechnungsdatum erstellt, wie unter „Wie viele Tage vorher erstellen“ steht (bei 0 am Rechnungsdatum). Prüfen Sie die Positionen vor diesem Tag.
+
+Personen in der Rollengruppe „Vertrieb“ können alle diese Schritte ausführen. Wenn Sie die Berechtigungen selbst vergeben, sind die Berechtigung zum Bearbeiten von „Rechnungspläne“ und „Positionen der Rechnungspläne“ und zum Anzeigen von „Kunden“ nötig. Wer keine Berechtigung für die Positionen hat, sieht „Verknüpfte Daten suchen“ nicht. Darf die Person, die den Plan angelegt hat, keine Rechnungen erstellen, wird keine Rechnung erstellt, und diese Person erhält eine Benachrichtigung.
+
+Die eingegebenen Positionen sehen Sie auf der Seite „Verknüpfte Daten suchen“ aus Schritt 2. Das Feld in Schritt 4 ist beim Öffnen leer: Ein eindeutiger „Name des Plans“ hilft, den richtigen zu wählen.
+
 ## Auf dem Server sperren
 Mit `sales` in `EXMENT_FEATURES_LOCKED` der `.env` des Servers bleibt diese Funktion auf „Nicht verwenden“ und erscheint auch nicht im Bildschirm der Ersteinrichtung. Siehe [In der Einstellung des Servers festlegen](/de/feature?id=In-der-Einstellung-des-Servers-festlegen).
 
