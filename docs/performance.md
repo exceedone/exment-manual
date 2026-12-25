@@ -78,6 +78,8 @@ You can also run it from the command line (`php artisan exment:db-maintenance st
 When data and logs pile up, lists, aggregation, saving and backups get slower. Move what is old and no longer used out of the database.
 
 ### Data archive
+<span class="red bold">Up to v7.3.22, when an error occurs in the middle of the archive, the exported file is lost, and the deleted rows, attached files and comments may be lost. Until the corrected version is released, turn off "Data archive" in [Feature Management](/feature) (the automatic archive at night then does not run, either). The same happens when you run it by hand.</span>
+
 Keeps old data in compressed files and deletes it from the database. The rows are deleted only after the file is read again and checked where it is stored. You can restore them from the screen.
 
 - **Before you use it**: turn on "Data archive" in [Feature Management](/feature). The system administrators use it (the people with the "Audit" permission can only see it).
@@ -92,6 +94,9 @@ Keeps old data in compressed files and deletes it from the database. The rows ar
     3. When you enter days in "Archive automatically (older than days)", the rows older than that are archived every night.
     4. After many rows are deleted, you can give the free space back to the disk with "Compact" in [3. Take care of the database](?id=_3-take-care-of-the-database).
 - When there are very many rows, the screen does not archive them and shows a command to run on the server instead.
+
+#### Whether it has already happened
+On the page "Data archive", tab "Archives", look for runs whose "Status" is "Failed". In such a run, data may have been lost. The page cannot be opened while the feature is off, so look before you turn it off.
 
 <!-- 確認: The manual has no detailed page for the data archive yet (the "?" of the feature opens the Log Management page). -->
 
