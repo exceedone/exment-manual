@@ -18,7 +18,7 @@ Die Schritte sind bei Linux und Windows verschieden.
 | Server | Wo Sie nachsehen | Was Sie verwenden |
 |---|---|---|
 | Linux (einschließlich Sakura Internet und XServer) | Einrichtung (Linux) | Update-Skript, ExmentAutoUpdate.bash, jq, cron |
-| Windows | Einrichtung (Windows) | Update-Skript, ExmentAutoUpdate.exe, Aufgabenplanung |
+| Windows | Einrichtung (Windows) | Update-Skript (von Hand starten) |
 
 ### Einrichtung (Linux)
 **(1) Das Update-Skript ablegen**
@@ -119,4 +119,10 @@ home_path='/home/xxx'
 
 
 ### Einrichtung (Windows)
-> <span class="red bold">Das automatische Update für Windows ist in Vorbereitung. Bitte richten Sie es jetzt nicht ein.</span> Die Datei für Windows (ExmentUpdateWindows.bat, `v1.4.0`) ist in Vorbereitung: Eine korrigierte Version wird veröffentlicht. Verwenden Sie sie bis dahin bitte nicht, und halten Sie automatische Ausführungen an (Aufgabenplanung usw.). Aktualisieren Sie unter Windows mit den Befehlen ([Aktualisierung](/de/update), „B. Mit Befehlen“).
+Starten Sie ExmentUpdateWindows.bat zurzeit bitte von Hand (wie man es für den automatischen Start registriert, ergänzen wir später).
+
+1. Laden Sie das [Update-Skript ExmentUpdateWindows.bat](https://exment.net/downloads/cmd/ExmentUpdateWindows.bat) herunter und legen Sie es in den Projektordner von Exment.
+
+2. Wechseln Sie in der Eingabeaufforderung in den Projektordner von Exment und führen Sie `ExmentUpdateWindows.bat` aus. Einzelheiten finden Sie unter [Update](/de/update).
+
+> Wenn Sie früher ExmentAutoUpdate.exe in der Aufgabenplanung registriert haben, stoppen Sie bitte diese Aufgabe. ExmentAutoUpdate.exe findet neue Versionen möglicherweise nicht (es prüft eine alte Adresse).

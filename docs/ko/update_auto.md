@@ -18,7 +18,7 @@ Linux와 Windows에서 절차가 다릅니다.
 | 서버 | 볼 곳 | 사용하는 것 |
 |---|---|---|
 | Linux(사쿠라 인터넷, XServer 포함) | 설정 절차(Linux) | 업데이트 배치, ExmentAutoUpdate.bash, jq, cron |
-| Windows | 설정 절차(Windows) | 업데이트 배치, ExmentAutoUpdate.exe, 작업 스케줄러 |
+| Windows | 설정 절차(Windows) | 업데이트 배치(직접 실행합니다) |
 
 ### 설정 절차(Linux)
 **(1) 업데이트 배치를 둔다**
@@ -119,4 +119,10 @@ home_path='/home/xxx'
 
 
 ### 설정 절차(Windows)
-> <span class="red bold">Windows 자동 업데이트는 준비 중입니다. 지금은 설정하지 마십시오.</span> Windows용 파일(ExmentUpdateWindows.bat, `v1.4.0`)은 준비 중입니다. 수정한 버전을 공개할 때까지 사용하지 마십시오. 작업 스케줄러 등으로 자동 실행하고 있는 경우에는 자동 실행을 중지해 주십시오. Windows 사이트는 명령으로 업데이트하십시오([업데이트](/ko/update)의 "B. 명령으로 한다").
+지금은 ExmentUpdateWindows.bat를 직접 실행하십시오(자동으로 실행하도록 등록하는 방법은 나중에 추가합니다).
+
+1. [업데이트 배치 ExmentUpdateWindows.bat](https://exment.net/downloads/cmd/ExmentUpdateWindows.bat)를 내려받아 Exment의 프로젝트 폴더에 둡니다.
+
+2. 명령 프롬프트에서 Exment의 프로젝트 폴더로 이동한 뒤 `ExmentUpdateWindows.bat`를 실행합니다. 자세한 내용은 [업데이트](/ko/update)를 보십시오.
+
+> 이전에 ExmentAutoUpdate.exe를 작업 스케줄러에 등록했다면 그 작업을 중지하십시오. ExmentAutoUpdate.exe는 새 버전을 찾지 못할 수 있습니다(오래된 주소를 확인하기 때문입니다).

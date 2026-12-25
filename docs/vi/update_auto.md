@@ -18,7 +18,7 @@ Các bước khác nhau giữa Linux và Windows.
 | Máy chủ | Phần cần xem | Thứ cần dùng |
 |---|---|---|
 | Linux (bao gồm Sakura Internet, XServer) | Các bước thiết lập (Linux) | Batch cập nhật, ExmentAutoUpdate.bash, jq, cron |
-| Windows | Các bước thiết lập (Windows) | Batch cập nhật, ExmentAutoUpdate.exe, Task Scheduler |
+| Windows | Các bước thiết lập (Windows) | Batch cập nhật (chạy thủ công) |
 
 ### Các bước thiết lập (Linux)
 **(1) Đặt batch cập nhật**
@@ -119,4 +119,10 @@ home_path='/home/xxx'
 
 
 ### Các bước thiết lập (Windows)
-> <span class="red bold">Cập nhật tự động dành cho Windows đang được chuẩn bị. Hiện tại xin đừng thiết lập.</span> Tệp dành cho Windows (ExmentUpdateWindows.bat, `v1.4.0`) đang được chuẩn bị: bản đã sửa sẽ được phát hành. Vui lòng không sử dụng cho đến lúc đó, và dừng việc chạy tự động (Task Scheduler, v.v.). Trên Windows, hãy cập nhật bằng lệnh ([Cập nhật](/vi/update), "B. Bằng lệnh").
+Hiện tại, hãy chạy ExmentUpdateWindows.bat thủ công (cách đăng ký để chạy tự động sẽ được bổ sung sau).
+
+1. Tải [batch cập nhật ExmentUpdateWindows.bat](https://exment.net/downloads/cmd/ExmentUpdateWindows.bat) và đặt vào thư mục dự án của Exment.
+
+2. Trong Command Prompt, chuyển đến thư mục dự án của Exment rồi chạy `ExmentUpdateWindows.bat`. Chi tiết xem [Cập nhật](/vi/update).
+
+> Nếu trước đây đã đăng ký ExmentAutoUpdate.exe trong Task Scheduler, hãy dừng tác vụ đó. ExmentAutoUpdate.exe có thể không tìm thấy phiên bản mới (vì nó kiểm tra một địa chỉ cũ).

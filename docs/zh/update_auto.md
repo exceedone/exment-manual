@@ -18,7 +18,7 @@ Linux 和 Windows 的步骤不同。
 | 服务器 | 看哪里 | 使用的东西 |
 |---|---|---|
 | Linux（包括 Sakura Internet、XServer） | 设置步骤（Linux） | 更新批处理、ExmentAutoUpdate.bash、jq、cron |
-| Windows | 设置步骤（Windows） | 更新批处理、ExmentAutoUpdate.exe、任务计划程序 |
+| Windows | 设置步骤（Windows） | 更新批处理（手动运行） |
 
 ### 设置步骤（Linux）
 **(1) 放置更新批处理**
@@ -119,4 +119,10 @@ home_path='/home/xxx'
 
 
 ### 设置步骤（Windows）
-> <span class="red bold">Windows 的自动更新正在准备中，目前请不要设置。</span>Windows 用文件（ExmentUpdateWindows.bat，`v1.4.0`）正在准备中。在发布修正版之前，请不要使用。如果通过任务计划程序等自动运行，请停止自动运行。Windows 站点请用命令更新（[更新](/zh/update)的“B. 用命令进行”）。
+目前请手动运行 ExmentUpdateWindows.bat（登记为自动运行的方法，以后会补充）。
+
+1. 下载[更新批处理 ExmentUpdateWindows.bat](https://exment.net/downloads/cmd/ExmentUpdateWindows.bat)，放到 Exment 的项目文件夹中。
+
+2. 在命令提示符中，进入 Exment 的项目文件夹后运行 `ExmentUpdateWindows.bat`。详情请参阅[更新](/zh/update)。
+
+> 以前在任务计划程序中登记过 ExmentAutoUpdate.exe 的用户，请停止该任务。ExmentAutoUpdate.exe 可能找不到新版本（因为它检查的是旧地址）。

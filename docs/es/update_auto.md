@@ -18,7 +18,7 @@ Los pasos son distintos en Linux y en Windows.
 | Servidor | Dónde mirar | Qué se usa |
 |---|---|---|
 | Linux (incluidos Sakura Internet y XServer) | Pasos de configuración (Linux) | Batch de actualización, ExmentAutoUpdate.bash, jq, cron |
-| Windows | Pasos de configuración (Windows) | Batch de actualización, ExmentAutoUpdate.exe, Programador de tareas |
+| Windows | Pasos de configuración (Windows) | Batch de actualización (ejecútelo a mano) |
 
 ### Pasos de configuración (Linux)
 **(1) Colocar el batch de actualización**
@@ -119,4 +119,10 @@ home_path='/home/xxx'
 
 
 ### Pasos de configuración (Windows)
-> <span class="red bold">La actualización automática para Windows está en preparación. No la configure por ahora.</span> El archivo para Windows (ExmentUpdateWindows.bat, `v1.4.0`) está en preparación: se publicará una versión corregida. No lo utilice hasta entonces y detenga las ejecuciones automáticas (Programador de tareas, etc.). En Windows, actualice con los comandos ([Actualización](/es/update), «B. Hacerlo con comandos»).
+Por ahora, ejecute ExmentUpdateWindows.bat a mano (más adelante añadiremos cómo registrarlo para que se ejecute automáticamente).
+
+1. Descargue el [batch de actualización ExmentUpdateWindows.bat](https://exment.net/downloads/cmd/ExmentUpdateWindows.bat) y colóquelo en la carpeta del proyecto de Exment.
+
+2. En el Símbolo del sistema, vaya a la carpeta del proyecto de Exment y ejecute `ExmentUpdateWindows.bat`. Para más detalles, consulte [Actualización](/es/update).
+
+> Si antes registró ExmentAutoUpdate.exe en el Programador de tareas, detenga esa tarea. Es posible que ExmentAutoUpdate.exe no encuentre las versiones nuevas (consulta una dirección antigua).

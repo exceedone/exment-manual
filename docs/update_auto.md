@@ -4,9 +4,9 @@ You register on the server a job that runs every day at a fixed time (the period
 
 - For the usual way to update, and how far the version goes up, see [Update](/update).
 
-> <span class="red bold">If your auto update uses an update batch downloaded before December 14, 2026</span>: it may have stopped just before the last step, the database update. Overwrite the update batch with the new one (line 2 says `v1.4.0` or later; `v1.4.1` or later for sites on Exment 6.2, 7.0 and 7.1) and run it once yourself. See [If you update automatically](/update_auto_force).
+> <span class="red bold">If your auto update uses an update batch downloaded before December 14, 2026</span>: it may have stopped just before the last step, the database update. Overwrite the update batch with the new one (line 2 says `v1.4.0` or later; `v1.4.1` or later for sites on Exment 6.2, 7.0 and 7.1) and run it once yourself. See [If you update automatically](/update_auto_force). On Windows: `v1.4.2` or later.
 
-> <span class="red bold">Sites on Exment 6.2, 7.0 and 7.1</span>: use an update batch whose line 2 says `v1.4.1` or later for the auto update (Linux, Xserver, Sakura). The file for Windows (ExmentUpdateWindows.bat) is still `v1.4.0`: it is being checked. On Windows, update sites on 6.2, 7.0 and 7.1 by the commands. If you have already updated with an older batch, run `php artisan exment:update` once more (answer yes if it asks for a confirmation), and check that `php artisan migrate:status` shows no Pending.
+> <span class="red bold">Sites on Exment 6.2, 7.0 and 7.1</span>: use an update batch whose line 2 says `v1.4.1` or later for the auto update. If you have already updated with an older batch, run `php artisan exment:update` once more (answer yes if it asks for a confirmation), and check that `php artisan migrate:status` shows no Pending. On Windows: `v1.4.2` or later.
 
 ## Specification of the auto update
 Every time it runs, the registered job does the following.
@@ -22,7 +22,7 @@ The steps are different for Linux and Windows.
 | Server | Where to look | What is used |
 |---|---|---|
 | Linux (including Sakura Internet and XServer) | Setup steps (Linux) | The update batch, ExmentAutoUpdate.bash, jq, cron |
-| Windows | Setup steps (Windows) | The update batch, ExmentAutoUpdate.exe, Task Scheduler |
+| Windows | Setup steps (Windows) | The update batch (run it by hand) |
 
 ### Setup steps (Linux)
 **(1) Put the update batch in place**
@@ -35,7 +35,7 @@ Download the file that fits your environment.
 - For others : ExmentUpdateLinux.sh
 
 > The shell that does the update has been updated. Please check [Update](/update) and replace your file.  
-Please check that the second line of the shell file shows the version "v1.4.0" or higher (from v1.4.0, it updates the database without stopping on a production site too; see [If you update automatically](/update_auto_force)). On sites with Exment 6.2, 7.0 or 7.1, use "v1.4.1" or higher (from v1.4.1, it updates the database on these versions too; on 6.2, when a newer Composer (2.9 or later) stops `composer update`, it updates Exment alone). The file for Windows (ExmentUpdateWindows.bat) is still `v1.4.0`: it is being checked. On Windows, update sites on 6.2, 7.0 and 7.1 by the commands.
+Please check that the second line of the shell file shows the version "v1.4.0" or higher (from v1.4.0, it updates the database without stopping on a production site too; see [If you update automatically](/update_auto_force)). On sites with Exment 6.2, 7.0 or 7.1, use "v1.4.1" or higher (from v1.4.1, it updates the database on these versions too; on 6.2, when a newer Composer (2.9 or later) stops `composer update`, it updates Exment alone). On Windows: `v1.4.2` or later.
 
 **(2) Download the batch that checks for updates**
 
@@ -123,4 +123,10 @@ home_path='/home/xxx'
 
 
 ### Setup steps (Windows)
-> <span class="red bold">The auto update for Windows is in preparation. Please do not set it up now.</span> The file for Windows (ExmentUpdateWindows.bat, `v1.4.0`) is in preparation: a corrected version will be published. Please do not use it until then, and stop it if it runs automatically (Task Scheduler and so on). On Windows, update by the commands ([B. By commands](/update)).
+For now, please run ExmentUpdateWindows.bat by hand (how to register it to run automatically will be added later).
+
+1. Download the [update batch ExmentUpdateWindows.bat](https://exment.net/downloads/cmd/ExmentUpdateWindows.bat) and put it in the project folder of Exment.
+
+2. In the Command Prompt, go to the project folder of Exment and run `ExmentUpdateWindows.bat`. See [Update](/update) for details.
+
+> If you registered ExmentAutoUpdate.exe in Task Scheduler before, please stop that task. ExmentAutoUpdate.exe may not find new versions (it checks an old address).
