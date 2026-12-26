@@ -47,7 +47,7 @@ sudo dnf -y install httpd wget unzip mariadb1011-client-utils
 sudo dnf -y install php8.3 php8.3-fpm php8.3-mysqlnd php8.3-pdo php8.3-gd php8.3-mbstring php8.3-xml php8.3-intl php8.3-zip php8.3-bcmath php8.3-opcache php8.3-sodium
 ~~~
 
-※Cài PHP 8.3 cho phù hợp với môi trường hoạt động của Exment 7.3 ([Máy chủ](/vi/server?id=môi-trường-hoạt-động)). `mariadb1011-client-utils` cung cấp lệnh `mysql` và `mysqldump` (Exment dùng khi sao lưu). Dù không cài MySQL trên cùng máy chủ, vẫn cần các lệnh này.
+※Cài PHP 8.3 cho phù hợp với môi trường hoạt động của Exment 8.0 ([Máy chủ](/vi/server?id=môi-trường-hoạt-động)). `mariadb1011-client-utils` cung cấp lệnh `mysql` và `mysqldump` (Exment dùng khi sao lưu). Dù không cài MySQL trên cùng máy chủ, vẫn cần các lệnh này.
 
 - Chạy các lệnh sau để khởi động php-fpm và Apache, và thiết lập tự khởi động.  
 Trên Amazon Linux 2023, Apache chạy PHP thông qua php-fpm.

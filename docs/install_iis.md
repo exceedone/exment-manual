@@ -15,7 +15,7 @@ The overall flow is as follows.
 The steps on this page were made with the following environment.
 - Windows Server 2019 Standard Japanese version
 - IIS 10
-- PHP 8.2.X
+- PHP 8.2.X (Exment 8.0 needs PHP 8.3 to 8.5; the steps below are written for 8.3)
 - MySQL 8.4.X
 
 The differences when Windows 10 is used for testing are written at each place.
@@ -52,7 +52,7 @@ If the IIS feature is not enabled on the server, first install the IIS feature.
 ### Preparing PHP
 Download and install PHP
 1. Access https://windows.php.net/download/
-2. Download the ZIP file of \[VS16 x64 Non Thread Safe\] of \[PHP 8.2\]  
+2. Download the ZIP file of \[VS16 x64 Non Thread Safe\] of \[PHP 8.3\]  
    > If you use a 32-bit version of Windows in a Windows 10 environment, download the ZIP file of \[VS16 x86 Non Thread Safe \]
 3. Right-click the downloaded ZIP file and show its properties, check "Unblock" in \[Security\] on the \[General\] tab and click \[OK\]  
    ![Unblock](img/iis/iis_s04.png)
@@ -413,7 +413,7 @@ The following example is the steps to add the permission to the storage folder.
 ## Correspondence when upgrading PHP version
 When you change the PHP version, upgrade by the following steps.  
 Note: Exment cannot be accessed during the upgrade work.  
-Note: the example below is the steps for updating from PHP7.4 to PHP8.2.  
+Note: the example below is the steps for updating from PHP7.4 to PHP8.3.  
 Note: the way to upgrade may differ depending on the environment, the time of installation, the version and the way of installation.  
 
 - First, stop IIS.
@@ -423,7 +423,7 @@ Note: the way to upgrade may differ depending on the environment, the time of in
 - Download the new PHP.  
 
    1. Access https://windows.php.net/download/
-   2. Download the ZIP file of \[VS16 x64 Non Thread Safe\] of \[PHP 8.2\]  
+   2. Download the ZIP file of \[VS16 x64 Non Thread Safe\] of \[PHP 8.3\]  
       > If you use a 32-bit version of Windows in a Windows 10 environment, download the ZIP file of \[VS16 x86 Non Thread Safe \]
    3. Extract the contents of the ZIP file to the same path as the previous PHP.  
    Note: this assumes that the PATH is set in the environment variables.  
@@ -445,7 +445,7 @@ Note: the way to upgrade may differ depending on the environment, the time of in
 
 - Start IIS.  
 
-- Check with the Command Prompt or the like that the PHP version is 8.2.X.
+- Check with the Command Prompt or the like that the PHP version is 8.3.X.
 
 ~~~
 php -v

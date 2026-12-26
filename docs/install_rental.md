@@ -19,7 +19,7 @@ The rough flow is the same for both.
 
 ## Points to note when building on a rental server
 - Exment requires the following environment.
-    1. PHP 8.2 or higher
+    1. PHP 8.3 to 8.5 (<span class="red">the requirement of Exment 8.0; Exment 7.3 runs on PHP 8.2 to 8.4.</span> Check first that you can choose it in the control panel of the rental server. In the paths of the examples below, read "8.2.9" as the version you chose)
     1. MySQL 8.0 or higher (recommended: 8.4)  
     or MariaDB 10.11 or higher  
   <span class="red">In particular, the MySQL version of some rental servers does not meet the requirements.  

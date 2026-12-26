@@ -15,7 +15,7 @@
 本页的步骤是在下面的环境中编写的。
 - Windows Server 2019 Standard 日语版
 - IIS 10
-- PHP 8.2.X
+- PHP 8.2.X（Exment 8.0 使用 PHP 8.3～8.5。下面的步骤按 8.3 编写）
 - MySQL 8.4.X
 
 为了验证而使用 Windows 10 时的不同之处，会在相应的地方说明。
@@ -52,8 +52,8 @@ Windows Server 的管理、创建数据库、命令等一般的 IT 知识没有�
 ### 准备 PHP
 下载并安装 PHP
 1. 访问 https://windows.php.net/download/
-2. 下载 \[PHP 8.2\] 的 \[VC15 x64 Non Thread Safe\] 的 ZIP 文件  
-   > 在 Windows 10 环境中使用 32 位版 Windows 时，请下载 \[VC15 x86 Non Thread Safe \] 的 ZIP 文件
+2. 下载 \[PHP 8.3\] 的 \[VS16 x64 Non Thread Safe\] 的 ZIP 文件  
+   > 在 Windows 10 环境中使用 32 位版 Windows 时，请下载 \[VS16 x86 Non Thread Safe \] 的 ZIP 文件
 3. 右键单击下载的 ZIP 文件，显示属性，勾选 \[常规\] 选项卡的\[安全\] 中的“解除锁定”，单击 \[确定\]  
    ![解除锁定](../img/iis/iis_s04.png)
 4. 把 ZIP 文件的内容解压到合适的文件夹（例 C:\PHP）
@@ -417,7 +417,7 @@ Windows Server 的管理、创建数据库、命令等一般的 IT 知识没有�
 ## PHP 版本升级时的处理
 更改 PHP 的版本时，请按下面的步骤升级。  
 ※升级作业期间，无法访问 Exment。  
-※下面的例子是从 PHP7.4 更新到 PHP8.2 的步骤。  
+※下面的例子是从 PHP7.4 更新到 PHP8.3 的步骤。  
 ※根据环境、导入时期、版本和安装方法，升级方法可能不同。  
 
 - 首先，停止 IIS。
@@ -427,8 +427,8 @@ Windows Server 的管理、创建数据库、命令等一般的 IT 知识没有�
 - 下载新的 PHP。  
 
    1. 访问 https://windows.php.net/download/
-   2. 下载 \[PHP 8.2\] 的 \[VC15 x64 Non Thread Safe\] 的 ZIP 文件  
-      > 在 Windows 10 环境中使用 32 位版 Windows 时，请下载 \[VC15 x86 Non Thread Safe \] 的 ZIP 文件
+   2. 下载 \[PHP 8.3\] 的 \[VS16 x64 Non Thread Safe\] 的 ZIP 文件  
+      > 在 Windows 10 环境中使用 32 位版 Windows 时，请下载 \[VS16 x86 Non Thread Safe \] 的 ZIP 文件
    3. 把 ZIP 文件的内容解压到与以前的 PHP 相同的路径。  
    ※ 前提是环境变量中已经设置了 PATH。  
 
@@ -449,7 +449,7 @@ Windows Server 的管理、创建数据库、命令等一般的 IT 知识没有�
 
 - 启动 IIS。  
 
-- 用命令提示符等确认 PHP 的版本是 8.2.X。
+- 用命令提示符等确认 PHP 的版本是 8.3.X。
 
 ~~~
 php -v

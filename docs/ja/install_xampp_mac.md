@@ -18,7 +18,7 @@ XAMPP は、PHP・Apache・MySQL を一括でインストールできるソフ�
 1. 次のサイトから、XAMPP をダウンロードします。  
 [XAMPPダウンロード](https://www.apachefriends.org/jp/download.html)  
 
-2. 「OS X向けXAMPP」の中から「PHP8.2」のものを選択し、ダウンロードしてください。  
+2. 「OS X向けXAMPP」の中から「PHP8.3」〜「PHP8.5」のものを選択し、ダウンロードしてください。  
 
 ![XAMPPインストール画面](img/xampp_mac/xampp_mac1.png)
 

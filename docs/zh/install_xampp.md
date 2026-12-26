@@ -18,7 +18,7 @@ XAMPP 是可以一次装好 PHP、Apache、MySQL 的软件。从头搭建开发�
 1. 从下面的网站下载 XAMPP。  
 [下载 XAMPP](https://www.apachefriends.org/jp/download.html)
 
-2. 请选择“PHP8.2”以上的版本下载。  
+2. 请选择“PHP8.3”～“PHP8.5”的版本下载（Exment 8.0 可在 PHP 8.3～8.5 上运行，不能在 8.2 和 8.6 上运行）。  
 ![XAMPP 安装页面](../img/xampp/xampp_win.png)
 
 3. 继续安装 XAMPP。  
@@ -171,7 +171,7 @@ php artisan config:cache
 更改 PHP 的版本时，请按下面的步骤进行。
 
 - 版本升级的作业过程中，无法访问 Exment。
-- 下面的例子是从 PHP7.4 更新到 PHP8.2 的步骤。这是不更新整个 XAMPP、只替换 PHP 的方法。
+- 下面的例子是从 PHP7.4 更新到 PHP8.3 的步骤。这是不更新整个 XAMPP、只替换 PHP 的方法。
 - 根据环境、导入的时期、版本和安装方法，步骤可能不同。
 
 1. 作为作业的准备，停止 Apache 和 MySQL，退出 XAMPP 控制面板。

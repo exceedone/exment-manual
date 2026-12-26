@@ -18,7 +18,7 @@ Gehen Sie in der folgenden Reihenfolge vor.
 1. Laden Sie XAMPP von der folgenden Website herunter.  
 [XAMPP herunterladen](https://www.apachefriends.org/jp/download.html)  
 
-2. Wählen Sie unter „XAMPP für OS X“ die Version mit „PHP8.2“ und laden Sie sie herunter.  
+2. Wählen Sie unter „XAMPP für OS X“ eine Version mit „PHP8.3“ bis „PHP8.5“ und laden Sie sie herunter.  
 
 ![XAMPP-Installationsbildschirm](../img/xampp_mac/xampp_mac1.png)
 

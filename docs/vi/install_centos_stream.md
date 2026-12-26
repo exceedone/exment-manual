@@ -13,7 +13,7 @@ Trình tự chung như sau.
 Các bước ở trang này được dựng với môi trường sau.  
 - CentOS Stream
 - Apache 2.4.37
-- PHP 8.2.x
+- PHP 8.2.x (Exment 8.0 cần PHP 8.3 đến 8.5; các bước dưới đây viết cho 8.3)
 - MySQL 8
 
 ## Lưu ý
@@ -59,11 +59,11 @@ dnf install dnf-utils -y
 
 ~~~
 dnf module reset php -y
-dnf module enable php:remi-8.2 -y
+dnf module enable php:remi-8.3 -y
 ~~~
 
 - Kiểm tra package PHP đang dùng và danh sách các package PHP dùng được.  
-Nếu remi-8.2 có [e] thì OK.
+Nếu remi-8.3 có [e] thì OK.
 
 ~~~
 dnf module list php
@@ -75,7 +75,7 @@ dnf module list php
 dnf install php php-cli php-common php-mbstring php-mysqli php-dom php-gd php-zip php-sodium -y
 ~~~
 
-- Kiểm tra rằng phiên bản PHP là 8.2.  
+- Kiểm tra rằng phiên bản PHP là 8.3.  
 
 ~~~
 php -v

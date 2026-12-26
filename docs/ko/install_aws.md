@@ -1,4 +1,6 @@
 # (고급 사용자용, 베타 버전) AWS로 환경 구축 - 이중화 구성
+<span class="red bold">이 페이지의 절차는 PHP 8.2를 설치합니다. Exment 8.0(`exment.zip`의 내용)에는 PHP 8.3~8.5가 필요합니다. Exment 8.0은 Amazon Linux 2023과 PHP 8.3을 쓰는 영어 페이지를 따르십시오: [Amazon Linux 2023](/install_aws). PHP 8.2 그대로라면 [다운로드 페이지](https://exment.net/download/)의 7.3 zip을 사용하십시오.</span>
+
 AWS의 Amazon Linux2에 Exment를 설치하는 절차입니다.  
 Web 서버의 설치부터 시작해서, 아무것도 없는 상태에서 만듭니다.  
 이 절차는 **Web 서버를 이중화한(여러 대로 한) 구성**입니다.  

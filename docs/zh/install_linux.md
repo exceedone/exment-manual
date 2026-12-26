@@ -13,7 +13,7 @@
 本页的步骤是在下面的环境中编写的。  
 - Red Hat Enterprise Linux release 8.6
 - Apache 2.4.37
-- PHP 8.2.x
+- PHP 8.2.x（Exment 8.0 使用 PHP 8.3～8.5。下面的步骤按 8.3 编写）
 - MySQL 8
 
 ## 注意事项
@@ -58,11 +58,11 @@ dnf install -y https://rpms.remirepo.net/enterprise/remi-release-8.rpm
 
 ~~~
 dnf module reset php -y
-dnf module enable php:remi-8.2 -y
+dnf module enable php:remi-8.3 -y
 ~~~
 
 - 确认现在使用的 PHP 软件包和可以使用的 PHP 软件包的列表。  
-remi-8.2 带有 [e] 就可以了。
+remi-8.3 带有 [e] 就可以了。
 
 ~~~
 dnf module list php
@@ -74,7 +74,7 @@ dnf module list php
 dnf install php php-cli php-common php-mbstring php-mysqli php-dom php-gd php-zip php-sodium -y
 ~~~
 
-- 确认 PHP 的版本是 8.2。  
+- 确认 PHP 的版本是 8.3。  
 
 ~~~
 php -v

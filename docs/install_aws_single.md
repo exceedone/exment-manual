@@ -47,7 +47,7 @@ sudo dnf -y install httpd wget unzip mariadb1011-client-utils
 sudo dnf -y install php8.3 php8.3-fpm php8.3-mysqlnd php8.3-pdo php8.3-gd php8.3-mbstring php8.3-xml php8.3-intl php8.3-zip php8.3-bcmath php8.3-opcache php8.3-sodium
 ~~~
 
-Note: PHP 8.3 is installed to match the requirements of Exment 7.3 ([Server](/server?id=operating-environment)). `mariadb1011-client-utils` gives the `mysql` and `mysqldump` commands (Exment uses them for backups). These commands are needed even when MySQL is not installed on the same server.
+Note: PHP 8.3 is installed to match the requirements of Exment 8.0 ([Server](/server?id=operating-environment)). `mariadb1011-client-utils` gives the `mysql` and `mysqldump` commands (Exment uses them for backups). These commands are needed even when MySQL is not installed on the same server.
 
 - Run the following commands to start php-fpm and Apache and set them to start automatically.  
 On Amazon Linux 2023, Apache runs PHP through php-fpm.

@@ -18,7 +18,7 @@ Tiến hành theo thứ tự sau.
 1. Tải XAMPP từ trang sau.  
 [Tải XAMPP](https://www.apachefriends.org/jp/download.html)
 
-2. Hãy chọn bản "PHP8.2" trở lên và tải về.  
+2. Hãy chọn bản từ "PHP8.3" đến "PHP8.5" và tải về (Exment 8.0 chạy với PHP 8.3 đến 8.5, không chạy với 8.2 và 8.6).  
 ![Màn hình cài đặt XAMPP](../img/xampp/xampp_win.png)
 
 3. Tiến hành cài đặt XAMPP.  
@@ -171,7 +171,7 @@ php artisan config:cache
 Khi đổi phiên bản PHP, hãy làm theo các bước sau.
 
 - Trong lúc nâng phiên bản, không truy cập được Exment.
-- Ví dụ dưới đây là các bước cập nhật từ PHP7.4 lên PHP8.2. Đây là cách chỉ thay PHP mà không cập nhật toàn bộ XAMPP.
+- Ví dụ dưới đây là các bước cập nhật từ PHP7.4 lên PHP8.3. Đây là cách chỉ thay PHP mà không cập nhật toàn bộ XAMPP.
 - Tùy môi trường, thời điểm cài, phiên bản và cách cài đặt mà các bước có thể khác.
 
 1. Để chuẩn bị, hãy dừng Apache và MySQL, rồi thoát XAMPP Control Panel.
