@@ -25,7 +25,7 @@ Cada mañana: abrir el inicio de servicios generales → resolver de arriba abaj
 
 ## Requisitos
 - Exment 7.3.0 o superior (PHP 8.2 o superior)
-- Los contratos y documentos son tablas del [paquete de gestión de contratos](/es/pack_contract), el calendario de inspecciones del [paquete de servicios generales](/es/pack_general) (los dos en Exment 7.4), y el mantenimiento de activos del [paquete de gestión de activos](/es/pack_asset). En Exment 7.3, solo muestra las tablas que hay (el mantenimiento de activos, por ejemplo).
+- Los contratos y documentos son tablas del [paquete de gestión de contratos](/es/pack_contract), el calendario de inspecciones del [paquete de servicios generales](/es/pack_general) (los dos en Exment 8.0), y el mantenimiento de activos del [paquete de gestión de activos](/es/pack_asset). En Exment 7.3, solo muestra las tablas que hay (el mantenimiento de activos, por ejemplo).
 
 ## Instalación y primeros ajustes
 Nota: está en preparación para su publicación. Cuando se publique, se podrá instalar como los demás plugins oficiales, desde "Plugins oficiales gratuitos (incluidos con Exment)" de la "Gestión de funciones" y desde [Releases de GitHub](https://github.com/exceedone/exment-plugins/releases) ([Lista de plugins oficiales y paquetes](/es/plugin_official)).
@@ -50,7 +50,7 @@ Nota: está en preparación para su publicación. Cuando se publique, se podrá 
 ## Preguntas frecuentes
 | Problema | Dónde mirar |
 | --- | --- |
-| No aparecen los contratos ni las inspecciones | ¿Instaló el paquete de contratos y el paquete de servicios generales en Exment 7.4? En Exment 7.3 solo aparece el mantenimiento de activos |
+| No aparecen los contratos ni las inspecciones | ¿Instaló el paquete de contratos y el paquete de servicios generales en Exment 8.0? En Exment 7.3 solo aparece el mantenimiento de activos |
 | No aparece el mantenimiento de activos | ¿Tiene la tabla de activos la columna "Próximo mantenimiento"? |
 | Los empleados no pueden abrir la aplicación | ¿Pulsó [Dar el permiso a estos grupos de roles] en el inicio? |
 

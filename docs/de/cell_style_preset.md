@@ -35,7 +35,7 @@ Darstellungsvorlagen werden in den folgenden 4 Bildschirmen verwendet.
 
 Öffnen Sie im Browser `(Adresse von Exment)/cell_style_preset`.
 
-> ※ Diese URL gilt für die Standardeinstellung ohne „/admin“ (Sites, die mit v7.2.1 oder später neu installiert wurden). Wenn `ADMIN_ROUTE_PREFIX` in der `.env` einen Wert hat (bei Sites, die mit einer früheren Version installiert wurden: „admin“), hängen Sie diesen Wert an die URL der Site an (Beispiel: `http(s)://(URL von Exment)/admin/cell_style_preset`). Einzelheiten finden Sie unter [„admin“ in der URL ändern oder entfernen](/de/additional_prefix).
+> ※ Die URLs stehen hier ohne Präfix. Bei einer Website, die über den Einrichtungsbildschirm von v8.0 neu installiert wurde, fügen Sie `/app` hinzu (Beispiel: `http(s)://(URL von Exment)/app/cell_style_preset`). Bei einer Website, die vor v7.2.1 installiert wurde, fügen Sie `/admin` hinzu (Beispiel: `http(s)://(URL von Exment)/admin/cell_style_preset`). Bei einer mit v7.2.1 bis v7.3 installierten Website gelten sie unverändert. Ein Update ändert die URLs nicht. Einzelheiten finden Sie unter [„admin“ in der URL ändern oder entfernen](/de/additional_prefix).
 
 Damit Sie die Seite jederzeit öffnen können, fügen Sie sie in den Einstellungen für das [Menü](/de/menu) dem Menü hinzu.
 

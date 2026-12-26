@@ -19,6 +19,15 @@
   * [性能调优](/zh/tuning)
   * [安全检查](/zh/security_check)
   * [计划任务](/zh/scheduled_jobs)
+  * [业务自动化](/zh/automation)
+  * [合同期限与汇总](/zh/contract_app)
+  * [销售前景](/zh/sales_app)
+  * [资产概况](/zh/asset_app)
+  * [人事概况](/zh/hr_app)
+  * [费用概况](/zh/expense_app)
+  * [总务包与总务概况](/zh/general_app)
+  * [导出设计书](/zh/site_spec)
+  * [记录模板](/zh/record_templates)
   * [维护模式](/zh/maintenance)
   * [（面向高级用户）冗余化](/zh/redundant)
   * [邮件发送设置](/zh/mailsend_setting)
@@ -57,6 +66,7 @@
   * [数据导入、导出（命令）](/zh/data_cmd_import_export)
   * [大量数据批量导入](/zh/data_bulk_insert)
   * [搜索](/zh/search)
+    * [搜索附件的内容](/zh/search_file_text)
 
 * 【6. 用户 / 组织 / 角色组】
   * [角色、权限的概要](/zh/permission)

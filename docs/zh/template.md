@@ -17,7 +17,7 @@ http(s)://(Exment的URL)/template
 这样就会显示模板画面。  
 ![模板画面](../img/template/template1.png)  
 
-> ※这个 URL 是不带“/admin”的标准设置（v7.2.1 及以后新安装的站点）下的 URL。如果 `.env` 的 `ADMIN_ROUTE_PREFIX` 有值（用以前的版本安装的站点是“admin”），请在站点 URL 的后面加上这个值（例：`http(s)://(Exment的URL)/admin/template`）。详情请参阅[更改或删除 URL 中的“admin”](/zh/additional_prefix)。
+> ※URL 按不带前缀的形式书写。用 v8.0 的设置画面新安装的站点，请加上 `/app`（例：`http(s)://(Exment的URL)/app/template`）。v7.2.1 之前安装的站点，请加上 `/admin`（例：`http(s)://(Exment的URL)/admin/template`）。用 v7.2.1〜v7.3 安装的站点，按原样使用。升级不会改变 URL。详情请参阅[更改或删除 URL 中的“admin”](/zh/additional_prefix)。
 
 
 ## 导出
@@ -80,6 +80,15 @@ http(s)://(Exment的URL)/template
 完成上面任何一项后，点击“提交”。选择的模板或上传的模板会被导入到系统中。  
 模板中定义的表、表单、视图、仪表板等信息会被安装到系统中。
 
+
+### 模板中的插件（v8.0.0 及以后）
+在[功能管理](/zh/feature)中开启“模板中的插件”（`template_plugins`，初始关闭）后：
+
+- **导出**：选择表所使用的插件（事件插件等），它们会放入 zip。
+- **导入**：列出 zip 中的插件。只有系统管理员勾选“同时安装插件”并确认列表时才安装（有签名的官方插件也一样）。使用命令时：`php artisan exment:template-import (zip 文件) --with-plugins`。
+- 插件是在站点上运行的程序。没有签名的插件，只从可信的模板安装。
+- 关闭了插件上传的站点（`EXMENT_PLUGIN_UPLOAD_ENABLED=false`）不安装任何插件。导入时会显示未安装的插件。
+- 站点上已有相同或更新版本的插件时，不会再次安装。
 
 ### 内置模板“申请包”
 （v7.2.1 及以后）这个模板把审批申请（签呈）、费用报销、出差申请、付款申请、请假申请，连同审批的工作流一起装入。从“安装模板”中选择“申请包”导入。

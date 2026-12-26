@@ -8,7 +8,7 @@ Esta página es para los administradores del sistema que añaden, actualizan y d
 | [Ventas (CRM / SFA)](/es/feature_sales) | Clientes, contactos, oportunidades, presupuestos, pedidos, albaranes, facturas, cobros, actividades y el panel de ventas | [Ventas (ExmentCRM)](/es/plugin_crm), [Documentos comerciales (ExmentSales)](/es/plugin_sales) |
 | [Activos](/es/pack_asset) | Activos, préstamos, inventarios, solicitudes y mantenimiento | [Gestión de activos](/es/plugin_assets), [Servicios generales](/es/plugin_ga) |
 | [Contratos](/es/pack_contract) | Contratos, modificaciones y anexos, plazos de fin y de rescisión | [Servicios generales](/es/plugin_ga) |
-| [Servicios generales](/es/pack_general) (Exment 7.4) | Reservas de salas y equipos, calendario de inspecciones, plazos de trámites y renovaciones | [Servicios generales](/es/plugin_ga) |
+| [Servicios generales](/es/pack_general) (Exment 8.0) | Reservas de salas y equipos, calendario de inspecciones, plazos de trámites y renovaciones | [Servicios generales](/es/plugin_ga) |
 | [RR. HH.](/es/pack_hr) | Lista de personal, trámites de altas y bajas, tareas | [RR. HH.](/es/plugin_hr) |
 | [Solicitudes y aprobaciones](/es/pack_request) | Solicitudes de aprobación (ringi), reembolsos de gastos, viajes de trabajo, pagos y permisos | [Solicitudes y aprobaciones](/es/plugin_requests) |
 

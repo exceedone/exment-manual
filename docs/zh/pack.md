@@ -8,7 +8,7 @@
 | [销售（CRM・SFA）](/zh/feature_sales) | 客户、联系人、商机、报价、订单、送货、请款、收款、活动，以及销售仪表板 | [销售（ExmentCRM）](/zh/plugin_crm)・[单据（ExmentSales）](/zh/plugin_sales) |
 | [资产管理](/zh/pack_asset) | 资产、借出、盘点、申请、维护 | [资产管理](/zh/plugin_assets)・[总务](/zh/plugin_ga) |
 | [合同管理](/zh/pack_contract) | 合同、修订与备忘录、结束与解约的期限 | [总务](/zh/plugin_ga) |
-| [总务](/zh/pack_general)（Exment 7.4） | 设施与备品的预约、点检计划、申报与更新的期限 | [总务](/zh/plugin_ga) |
+| [总务](/zh/pack_general)（Exment 8.0） | 设施与备品的预约、点检计划、申报与更新的期限 | [总务](/zh/plugin_ga) |
 | [人事](/zh/pack_hr) | 员工名册、入职与离职手续、待办 | [人事](/zh/plugin_hr) |
 | [申请・审批](/zh/pack_request) | 签呈、费用报销、出差、付款、请假 | [申请与审批](/zh/plugin_requests) |
 

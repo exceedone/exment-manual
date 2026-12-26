@@ -1,5 +1,5 @@
 # Gói hành chính
-Gói này quản lý việc đặt phòng họp, xe công ty và thiết bị, thời hạn hồ sơ và gia hạn, cùng lịch kiểm tra tòa nhà và thiết bị (Exment 7.4). Bật "Sử dụng" cho "Hành chính" trong "Cài đặt quản trị" → "Quản lý tính năng" thì gói được thêm vào. Cách thêm, cập nhật và hoàn tác, vui lòng xem [Gói](/vi/pack).
+Gói này quản lý việc đặt phòng họp, xe công ty và thiết bị, thời hạn hồ sơ và gia hạn, cùng lịch kiểm tra tòa nhà và thiết bị (Exment 8.0). Bật "Sử dụng" cho "Hành chính" trong "Cài đặt quản trị" → "Quản lý tính năng" thì gói được thêm vào. Cách thêm, cập nhật và hoàn tác, vui lòng xem [Gói](/vi/pack).
 
 ## Những gì được thêm
 | Bảng | Nội dung |

@@ -27,7 +27,18 @@
     * [秘密が漏れたかもしれないとき](/ja/secret_leak)
   * [国別のアクセス制限](/ja/country_filter)
   * [決まった時間の処理](/ja/scheduled_jobs)
+  * [業務の自動化](/ja/automation)
+  * [テーマの設定（会社名・フッターのリンクなど）](/ja/site_theme_settings)
+  * [契約の期限と集計](/ja/contract_app)
+  * [営業の見通し](/ja/sales_app)
+  * [資産の見通し](/ja/asset_app)
+  * [人事の見通し](/ja/hr_app)
+  * [経費の見通し](/ja/expense_app)
+  * [総務パックと総務の見通し](/ja/general_app)
+  * [設計書の書き出し](/ja/site_spec)
+  * [レコードのテンプレート](/ja/record_templates)
   * [ログの管理](/ja/log_management)
+  * [ストレージの使用量](/ja/storage_usage)
   * [インサイト](/ja/insights)
   * [権限の見直し（棚卸し）](/ja/access_review)
   * [国別のアクセス制限](/ja/country_filter)
@@ -39,9 +50,9 @@
 
 * 【3. ログイン設定】
   * [ログイン設定](/ja/login_setting)
-  * [2段階認証設定](/ja/login_2factor_setting)
+  * [二要素認証設定](/ja/login_2factor_setting)
   * [SSO認証設定](/ja/login_sso)
-  * [ログイン(2段階認証)](/ja/login_2factor)
+  * [ログイン(二要素認証)](/ja/login_2factor)
 
 * 【4. テーブル設定】
   * [スタジオ](/ja/studio)
@@ -75,6 +86,7 @@
   * [インポート・エクスポート（コマンド）](/ja/data_cmd_import_export)
   * [インポート（大量データ）](/ja/data_bulk_insert)
   * [検索](/ja/search)
+    * [添付ファイルの中身の検索](/ja/search_file_text)
 
 * 【6. ユーザー・組織・役割グループ】
   * [役割・権限の概要](/ja/permission)
@@ -181,6 +193,7 @@
     * [ページ](/ja/plugin_quickstart_page)
     * [ダッシュボード](/ja/plugin_quickstart_dashboard)
     * [ビュー](/ja/plugin_quickstart_view)
+    * [列の種類](/ja/plugin_quickstart_column)
     * [CRUDページ](/ja/plugin_quickstart_crud)
     * [バッチ](/ja/plugin_quickstart_batch)
     * [API](/ja/plugin_quickstart_api)

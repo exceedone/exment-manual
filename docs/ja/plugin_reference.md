@@ -33,6 +33,8 @@
 | all_user_enabled | | page・api・button など | `true` のときは、すべてのユーザーが使えます |
 | requirement | | すべて | 必要なライブラリのチェック。[くわしく](/ja/plugin_quickstart?id=インストール時に必須ライブラリチェックを行う) |
 | templates | | すべて | `true` のときは、`templates` フォルダーのテンプレートも入れます。[くわしく](/ja/plugin_quickstart?id=インストール時にテンプレートをインストールする) |
+| storage_column_ready | | すべて | 8.0 から。`true` のときは、このプラグインが作る新しいテーブルが、サイトの「新しいテーブルの保存方式」（物理列）に従います。書かないときは JSON です。[くわしく](#storage-column-ready-と-storage-mode) |
+| storage_mode | | すべて | 8.0 から。`json` のときは、このプラグインが作るテーブルを、いつも JSON にします（`storage_column_ready` より強い） |
 
 - target_tables・event_triggers・label・icon・batch_hour などは、アップロードのあとの初めの値です。画面で変えられます。
 - 新しく入れたプラグインは、有効の状態で始まります。ただし、種類がバッチだけのプラグインは、無効の状態で始まります。
@@ -41,6 +43,22 @@
 - `resources/views` の Blade は `exment_(plugin_name のスネークケース)::` で、`resources/lang` の言語ファイルも同じ名前で読めます。ページ・ダッシュボード・ボタン・ビュー・CRUDページのクラスでは、`$this->pluginView('Blade の名前', $data)` と書くと、この名前を付けずに Blade を読めます。
 - 種類を 1 つだけ書いたときは、クラスのファイルを `Plugin.php` にします。カンマ区切りでいくつも書いたときは、種類ごとに `PluginPage.php`・`PluginBatch.php` のように分けます（独自の設定は `PluginSetting.php`。[PluginSettingBase](#pluginsettingbase) をご覧ください）。
 - `database/migrations` に Laravel のマイグレーションを入れると、アップロードのときに動きます。ふつうは[カスタムテーブル](/ja/table)（テンプレート）で足ります。
+
+### storage_column_ready と storage_mode
+Exment 8.0 では、テーブルの値を物理列（列ごとの型を持つデータベースの列）にも持てます。プラグインがデータベースに直接書くと、物理列の値がずれるおそれがあるため、プラグインが作るテーブルは、プラグインが対応を宣言したときだけ物理列になります。
+
+- 対象は、このプラグインが作る**新しいテーブル**だけです（`templates` のテンプレート、セットアップやアップグレードのコードで取り込むテンプレート）。
+- すでにある JSON のテーブルは変わりません。物理列にするときは、管理者が「テーブル保存方式の変換」の画面で変換します。
+- `"storage_mode": "json"` のときは、`storage_column_ready` があっても JSON にします。
+
+`"storage_column_ready": true` を書く前に、次をすべて確かめてください。
+
+1. カスタムデータのテーブル（`exm__` で始まるテーブル）に、直接書いていないこと。`DB::table(...)->insert / update`・生の SQL・`value` への `JSON_SET` などを使わないでください。
+2. 保存は、すべて Exment のモデル（`CustomValue` の `save()`）か、Exment のまとめての書き込み（`ValueBulkWriter`）を通していること。
+3. 移行や取り込みで、どうしても行を直接入れるときは、Exment の変換（`Exceedone\Exment\Services\Storage\Projection`）で物理列の値も一緒に書いていること（ExmentPM のデータ移行がこの書き方です）。
+4. 物理列のテーブルで、セットアップ・保存・読み込み・一覧の並べ替えと絞り込みを試したこと。
+
+宣言していないプラグインが作ったテーブルも、管理者は変換できます。そのときは、プラグインが直接書いていないことを作者に確かめてから変換してください。
 
 ## PluginBase / プラグイン共通クラス
 

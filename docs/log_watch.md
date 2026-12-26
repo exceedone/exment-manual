@@ -41,7 +41,7 @@ Every hour, the logs of the hour before are read. When one of the following is f
 ### Open the page
 Only system administrators can open the page of the alerts. The URL is `/log_alerts`.
 
-> Note: This URL is for the standard setting without "/admin". When `ADMIN_ROUTE_PREFIX` of `.env` has a value (sites installed with an older version have "admin"), add it, as in `/admin/log_alerts`. See [Changing or removing "admin" in the URL](/additional_prefix).
+> Note: the URLs are written without a prefix. On a site newly installed on the setup screen of v8.0, add `/app` (e.g. `/app/log_alerts`). On a site installed before v7.2.1, add `/admin` (e.g. `/admin/log_alerts`). A site installed with v7.2.1 to v7.3 uses them as they are. An update does not change the URLs. See [Changing or removing "admin" in the URL](/additional_prefix).
 
 - Open it from "Settings: System" > "Alerts of the logs" in the menu. On sites used since older versions, it is under "Admin Setting".
 - The menu row is shown when "Show" under "Menu" of "Alerts of the logs" is turned on in Feature Management and saved.

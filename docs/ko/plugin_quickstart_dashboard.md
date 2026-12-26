@@ -59,7 +59,7 @@ https://www.famkruithof.net/uuid/uuidgen
     - function: 실행할 Controller 안의 메서드
 - route에는 반드시 uri가 빈 것("")을 포함해 주십시오. 메뉴에서 플러그인의 페이지로 이동할 때 이 엔드포인트에 접속합니다.
 
-> ※URL은 "/admin"이 붙지 않는 표준 설정(v7.2.1 이상에서 새로 설치한 사이트)의 경우입니다. `.env` 의 `ADMIN_ROUTE_PREFIX` 에 값이 있는 경우(이전 버전에서 설치한 사이트는 "admin")에는 사이트 URL 뒤에 그 값을 붙여 주십시오(예: `http(s)://(Exment의 URL)/admin/dashboardbox/plugin/(플러그인 관리 화면에서 설정한 URL)/(대시보드 항목의 ID)/(지정한 uri)`). 자세한 내용은 [URL에 포함된 "admin"의 변경·삭제](/ko/additional_prefix)를 참조하십시오.
+> ※URL은 앞에 붙는 값이 없는 형태로 썼습니다. v8.0의 설정 화면에서 새로 설치한 사이트는 `/app`을 붙입니다(예: `http(s)://(Exment의 URL)/app/dashboardbox/plugin/(플러그인 관리 화면에서 설정한 URL)/(대시보드 항목의 ID)/(지정한 uri)`). v7.2.1 이전에 설치한 사이트는 `/admin`을 붙입니다(예: `http(s)://(Exment의 URL)/admin/dashboardbox/plugin/(플러그인 관리 화면에서 설정한 URL)/(대시보드 항목의 ID)/(지정한 uri)`). v7.2.1~v7.3에서 설치한 사이트는 그대로입니다. 업데이트해도 URL은 바뀌지 않습니다. 자세한 내용은 [URL에 포함된 "admin"의 변경·삭제](/ko/additional_prefix)을 참조하십시오.
 
 ### Plugin 파일 만들기
 

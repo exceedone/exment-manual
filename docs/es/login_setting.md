@@ -20,7 +20,7 @@ Después de introducir los datos del usuario e iniciar sesión, se introduce el 
 http(s)://(URL de Exment)/login_setting  
 ※Se puede acceder después de hacer el «cambio de la configuración del sistema» indicado arriba.
 
-> ※La URL es la de la configuración estándar, sin «/admin» (sitios instalados de nuevo con v7.2.1 o posterior). Si `ADMIN_ROUTE_PREFIX` de `.env` tiene un valor (en los sitios instalados con versiones anteriores es «admin»), añada ese valor después de la URL del sitio (ejemplo: `http(s)://(URL de Exment)/admin/oauth/token`). Para más detalles, consulte [Cambiar o quitar «admin» de la URL](/es/additional_prefix).
+> ※Las URL de la API son las de un sitio instalado de nuevo con la pantalla de configuración de la v8.0 (`http(s)://(URL de Exment)/oauth/token`). En un sitio instalado antes de la v7.2.1, añada `/admin`, como en las pantallas (ejemplo: `http(s)://(URL de Exment)/admin/oauth/token`). En un sitio instalado con la v7.2.1 a la v7.3, se usan tal cual. Una actualización no cambia las URL. Para más detalles, vea [Cambiar o quitar «admin» de la URL](/es/additional_prefix).
 
 - Desde v7.1.0, también se puede abrir desde «Configuración de administración» → «Configuración de inicio de sesión» en el menú de la izquierda.
 - En v7.0 y anteriores, «Configuración de inicio de sesión» no aparece en el menú al principio. Para añadirla al menú, abra la página «Configuración de administración» > «Menú» y elija el tipo de menú «Menú del sistema». En el destino aparece «Configuración de inicio de sesión»; elíjala y guarde.

@@ -47,7 +47,9 @@ Therefore, authentication depends on laravel/passport. This manual introduces th
 ## Change system settings
 To use the API in Exment, change "API Available" to YES from the menu "Admin Setting > System Setting".
 
-> Note: the URLs are for the default without "/admin" (a site newly installed with v7.2.1 or later). If `ADMIN_ROUTE_PREFIX` in `.env` has a value (an older site has "admin"), add it after the URL of the site (e.g. `http(s)://(Exment URL)/admin/oauth/token`). For details, see [Change / delete "admin" included in URL](/additional_prefix).
+> Note: the API URLs are those of a site newly installed on the setup screen of v8.0 (`http(s)://(Exment URL)/oauth/token`). On a site installed before v7.2.1, add `/admin`, as for the screens (e.g. `http(s)://(Exment URL)/admin/oauth/token`). A site installed with v7.2.1 to v7.3 uses them as they are. An update does not change the URLs. See [Change / delete "admin" included in URL](/additional_prefix).
+
+> Note: the token URL is `<prefix>/oauth/token`, with the same prefix as the API URLs (`/oauth/token` on a site without a prefix, `/admin/oauth/token` on a site whose prefix is admin). On a site with a prefix, `/oauth/token` also gives a token. Both URLs apply the API's IP and country restrictions and maintenance mode, and have a rate limit (60 requests per minute per site and IP address).
 
 ## Who may use the API (7.3.0)
 From Exment 7.3.0 you can choose who may use the API. In System settings → [Advanced] → "Users of the API", choose users, organizations (with the organizations below them) and role groups.
@@ -122,7 +124,7 @@ http(s)://(Exment URL)/api_setting
 
 
 - After saving, the Client ID and Client Secret required for authentication are displayed. Copy them.  
-※The Client Secret is displayed by clicking the eye icon.
+※From v8.0, the Client Secret is shown only once: on this page right after saving (click the eye icon to display it). Once you leave the page, it cannot be shown again. Copy it now.
 
 ![API authentication screen](img/api/api_setting3.png)  
 
@@ -243,7 +245,7 @@ http(s)://(Exment URL)/api_setting
 
 
 - After saving, the Client ID and Client Secret required for authentication are displayed. Copy them.  
-※The Client Secret is displayed by clicking the eye icon.
+※From v8.0, the Client Secret is shown only once: on this page right after saving (click the eye icon to display it). Once you leave the page, it cannot be shown again. Copy it now.
 
 ![API authentication screen](img/api/api_setting5.png)  
 
@@ -364,7 +366,7 @@ http(s)://(Exment URL)/api_setting
 
 
 - After saving, the Client ID, Client Secret and API key required for authentication are displayed. Copy them.  
-※The Client Secret and the API key are displayed by clicking the eye icon.
+※The API key is displayed by clicking the eye icon. From v8.0, the Client Secret is shown only once: on this page right after saving (click the eye icon to display it). Once you leave the page, it cannot be shown again. Copy it now.
 
 ![API authentication screen](ja/img/api/api_setting6.png)  
 
@@ -398,6 +400,11 @@ Content-Type: application/json
 
 Use this access token to execute the API.
 
+
+## Keeping the Client Secret (from v8.0)
+- `php artisan exment:update` of v8.0 stores the Client Secrets again as hashes. The API clients you use keep working.
+- The screen shows a Client Secret only once: on the page right after the client is made and saved. Note it at that time. When you open the client later, it shows `********`. If you did not note it, make a new client in "API Setting" and set its new Client ID and Client Secret (and the API key, for the API Key format) in the programs that use the API.
+- If you go back to v7.3 with the v8.0 database, the API clients cannot sign in (the Client Secrets are hashes). To go back, restore the database from the backup taken before the update. See [Update to v8.0.0](/update/v8_0_0).
 
 ## API execution method
 To execute the API, add the following to the request header.
@@ -451,7 +458,7 @@ Result:
 }
 ~~~
 
-> Note: the URLs are for the default without "/admin" (a site newly installed with v7.2.1 or later). If `ADMIN_ROUTE_PREFIX` in `.env` has a value (an older site has "admin"), add it after the URL of the site (e.g. `http(s)://(Exment URL)/admin/oauth/token`). For details, see [Change / delete "admin" included in URL](/additional_prefix).
+> Note: the API URLs are those of a site newly installed on the setup screen of v8.0 (`http(s)://(Exment URL)/oauth/token`). On a site installed before v7.2.1, add `/admin`, as for the screens (e.g. `http(s)://(Exment URL)/admin/oauth/token`). A site installed with v7.2.1 to v7.3 uses them as they are. An update does not change the URLs. See [Change / delete "admin" included in URL](/additional_prefix).
 
 ## Example: read the "customer" table with curl
 This example goes all the way, with a user for batches, until it reads the data of the table named `customer`.

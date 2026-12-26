@@ -19,7 +19,9 @@ Exment 使用 [laravel/passport](https://github.com/laravel/passport) 进行认�
 ## 系统设置变更
 要在 Exment 中使用 API，请从菜单“管理员设置 > 系统设置”中把“使用 API”改为 YES。
 
-> ※此 URL 是不带“/admin”的标准设置（v7.2.1 及以上版本新安装的站点）时的写法。`.env` 的 `ADMIN_ROUTE_PREFIX` 有值时（用以前的版本安装的站点为“admin”），请在站点的 URL 后面加上该值（例：`http(s)://(Exment的URL)/admin/oauth/token`）。详情请参阅[更改、删除 URL 中包含的“admin”](/zh/additional_prefix)。
+> ※API 的 URL 是用 v8.0 的设置画面新安装的站点的形式（`http(s)://(Exment的URL)/oauth/token`）。v7.2.1 之前安装的站点，与画面一样加上 `/admin`（例：`http(s)://(Exment的URL)/admin/oauth/token`）。用 v7.2.1〜v7.3 安装的站点，按原样使用。升级不会改变 URL。详情请参阅[更改、删除 URL 中包含的“admin”](/zh/additional_prefix)。
+
+> ※令牌的 URL 是与 API 的 URL 相同前缀的 `<前缀>/oauth/token`（没有前缀的站点为 `/oauth/token`，前缀为 admin 的站点为 `/admin/oauth/token`）。有前缀的站点也可以用 `/oauth/token` 获取令牌。两个 URL 都适用 API 的 IP、国家限制和维护模式，并有次数限制（每个站点和 IP 每分钟 60 次）。
 
 ## API 认证方法
 认证方式有 3 种。请选择适合用法的一种。
@@ -84,7 +86,7 @@ http(s)://(Exment的URL)/api_setting
 
 
 - 保存完成后，会显示认证所需的 Client ID 和 Client Secret，请复制。  
-※点击眼睛图标可以显示 Client Secret。  
+※从 v8.0 起，Client Secret 只在保存后的这个画面显示一次（点击眼睛图标可以显示）。离开画面后就无法再显示。请在此时务必记下。  
 
 ![API 认证页面](../img/api/api_setting3.png)  
 
@@ -203,7 +205,7 @@ http(s)://(Exment的URL)/api_setting
 
 
 - 保存完成后，会显示认证所需的 Client ID 和 Client Secret，请复制。  
-※点击眼睛图标可以显示 Client Secret。  
+※从 v8.0 起，Client Secret 只在保存后的这个画面显示一次（点击眼睛图标可以显示）。离开画面后就无法再显示。请在此时务必记下。  
 
 ![API 认证页面](../img/api/api_setting5.png)  
 
@@ -324,7 +326,7 @@ http(s)://(Exment的URL)/api_setting
 
 
 - 保存完成后，会显示认证所需的 Client ID、Client Secret 和 API 密钥，请复制。  
-※点击眼睛图标可以显示 Client Secret 和 API 密钥。  
+※点击眼睛图标可以显示 API 密钥。从 v8.0 起，Client Secret 只在保存后的这个画面显示一次（点击眼睛图标可以显示）。离开画面后就无法再显示。请在此时务必记下。  
 
 ![API 认证页面（日语界面）](../ja/img/api/api_setting6.png)  
 
@@ -358,6 +360,11 @@ Content-Type: application/json
 
 使用这个访问令牌执行 API。
 
+
+## 记下 Client Secret（v8.0 起）
+- v8.0 的 `php artisan exment:update` 会把 Client Secret 重新保存为哈希值。正在使用的 API 客户端可以照常使用。
+- 画面只在创建并保存客户端后的画面显示一次 Client Secret。请在那时记下。之后再打开该客户端时，会显示`********`。如果没有记下，请在“API 应用设置”中创建新的客户端，并把新的 Client ID 和 Client Secret（API 密钥形式时还有 API 密钥）设置到使用 API 的程序中。
+- 如果保留 v8.0 的数据库而退回 v7.3，API 客户端将无法登录（因为 Client Secret 是哈希值）。要退回时，请从更新前取得的备份恢复数据库。请参阅[更新到 v8.0.0](/zh/update/v8_0_0)。
 
 ## API 执行方法
 执行 API 时，在请求头中添加以下内容。  
@@ -411,7 +418,7 @@ Authorization: Bearer eyJ0eXAiOiJKV1Qi......
 }
 ~~~
 
-> ※此 URL 是不带“/admin”的标准设置（v7.2.1 及以上版本新安装的站点）时的写法。`.env` 的 `ADMIN_ROUTE_PREFIX` 有值时（用以前的版本安装的站点为“admin”），请在站点的 URL 后面加上该值（例：`http(s)://(Exment的URL)/admin/oauth/token`）。详情请参阅[更改、删除 URL 中包含的“admin”](/zh/additional_prefix)。
+> ※API 的 URL 是用 v8.0 的设置画面新安装的站点的形式（`http(s)://(Exment的URL)/oauth/token`）。v7.2.1 之前安装的站点，与画面一样加上 `/admin`（例：`http(s)://(Exment的URL)/admin/oauth/token`）。用 v7.2.1〜v7.3 安装的站点，按原样使用。升级不会改变 URL。详情请参阅[更改、删除 URL 中包含的“admin”](/zh/additional_prefix)。
 
 ## 令牌刷新
 访问令牌过了一定时间后会过期，无法再使用。  

@@ -56,7 +56,7 @@ php artisan exment:checkrequire
 ```
 
 ### Kiểm tra biểu mẫu và view bị hỏng do nhập template
-Trên trang đã nhập lại cùng một template (với tên bảng khác) cho đến bản 7.3.5, biểu mẫu và view của bảng trước có thể đã chuyển sang bảng mới, và các cột có thể bị xếp lặp lại 2, 3 lần. Quản trị viên của những trang như vậy hãy chạy lệnh sau sau khi nâng lên 7.3.6 hoặc 7.4.0.
+Trên trang đã nhập lại cùng một template (với tên bảng khác) cho đến bản 7.3.5, biểu mẫu và view của bảng trước có thể đã chuyển sang bảng mới, và các cột có thể bị xếp lặp lại 2, 3 lần. Quản trị viên của những trang như vậy hãy chạy lệnh sau sau khi nâng lên 7.3.6 hoặc 8.0.0.
 
 ```
 php artisan exment:check-template-views {--fix} {--table=tên_bảng}

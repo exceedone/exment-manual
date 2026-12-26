@@ -27,10 +27,10 @@
 ### 安装 Laravel（创建项目）
 - 在命令行中执行下面的命令。  
 ※创建的项目的文件夹，在本手册中叫做“根目录”。  
-※Exment 目前只支持 Laravel 的版本 12.X。请不要用其他版本安装。  
+※Exment 目前只支持 Laravel 的版本 13.X。请不要用其他版本安装。  
 
 ~~~
-composer create-project "laravel/laravel=12.*" (项目名)
+composer create-project "laravel/laravel=13.*" (项目名)
 cd (项目名)
 composer config audit.ignore PKSA-2q83-1815-s24b
 ~~~
@@ -42,7 +42,7 @@ composer config audit.ignore PKSA-2q83-1815-s24b
 
 打开 ".env"，添加、更改下面的内容。
 
-- <span class="red bold">.env 的更改，请在下面的“安装 Exment”之前进行。</span>在 Laravel12 的初始设置中，数据库是“sqlite”。在更改之前安装 Exment 的话，会显示错误。
+- <span class="red bold">.env 的更改，请在下面的“安装 Exment”之前进行。</span>在 Laravel13 的初始设置中，数据库是“sqlite”。在更改之前安装 Exment 的话，会显示错误。
 - <span class="red bold">请特别确认下面的值。</span>
 
 | 项目 | 说明 |
@@ -52,7 +52,10 @@ composer config audit.ignore PKSA-2q83-1815-s24b
 | APP_TIMEZONE、APP_LOCALE | 语言和时区。请在安装之前填入值 |
 | SESSION_DRIVER、CACHE_STORE、QUEUE_CONNECTION | 会话、缓存、队列的设置。请改成下面的值（理由请看紧接着的说明） |
 
-- 在 Laravel12 中，会话、缓存、队列的初始值是“database”。保持这样的话，在安装之前打开页面时会出错。另外，发送邮件等通知会一直积压在队列中，不被执行。
+- 在 Laravel13 中，会话、缓存、队列的初始值是“database”。保持这样的话，在安装之前打开页面时会出错。另外，发送邮件等通知会一直积压在队列中，不被执行。
+- <span class="red bold">请在用浏览器打开任何页面（包括安装页面）之前更改 SESSION_DRIVER。</span>保持“database”的话，因为会话的表还不存在，所有页面都会出现“500 错误”。如果已经打开过，请更改 `.env`，执行 `php artisan config:clear` 后重新打开。简单安装的 zip 一开始就是这些值，不需要更改。
+- <span class="red bold">数据库的设置（DB_CONNECTION、DB_HOST、DB_PORT、DB_DATABASE、DB_USERNAME、DB_PASSWORD）也请在打开安装页面之前写好。</span>Laravel13 的 `.env` 是 `DB_CONNECTION=sqlite`，`DB_HOST` 等行用 `#` 注释掉了。请把 `DB_CONNECTION` 改为 `mysql`、`mariadb` 或 `sqlsrv`，删除其他行的 `#` 并写上值。保持 sqlite 的话，所有页面都会出现“500 错误”。
+- **使用自签名证书的 SQL Server**：在 `.env` 中写 `DB_TRUST_SERVER_CERTIFICATE=true`，并删除 `config/database.php` 的 `sqlsrv` 中 `// 'trust_server_certificate' => env('DB_TRUST_SERVER_CERTIFICATE', 'false'),` 这一行的 `//`。在 Laravel13 中这一行一开始是注释；保持注释的话，会因“certificate verify failed”而无法连接。另请参阅[安装 SQL Server](/zh/install_sqlserver)。
 - 为了与 v6.x 以前（Laravel10）的动作相同，请改成下面的值。使用队列时，请参考[延迟执行通知处理](/zh/additional_queue)。
 
 ~~~
@@ -78,7 +81,7 @@ DB_PASSWORD=secret #Exment 用数据库的密码
 APP_TIMEZONE=Asia/Tokyo
 APP_LOCALE=ja
 
-# 会话、缓存、队列的设置。从 Laravel12 的初始值（database）更改
+# 会话、缓存、队列的设置。从 Laravel13 的初始值（database）更改
 SESSION_DRIVER=file
 CACHE_STORE=file
 QUEUE_CONNECTION=sync
@@ -103,10 +106,10 @@ BCRYPT_ROUNDS=12
 
 ~~~
 composer config --no-plugins allow-plugins.kylekatarnls/update-helper true
-composer require exceedone/exment=^7.0 -W
+composer require exceedone/exment=^8.0 -W
 
-# 想指定 Exment 的版本时，改为执行下面的命令。例：v7.0.0
-composer require exceedone/exment=7.0.0 -W
+# 想指定 Exment 的版本时，改为执行下面的命令。例：v8.0.0
+composer require exceedone/exment=8.0.0 -W
 ~~~
 
 
@@ -118,6 +121,8 @@ php artisan vendor:publish --provider="Exceedone\Exment\ExmentServiceProvider"
 php artisan passport:keys
 php artisan exment:install
 ~~~
+
+- 也可以不执行 `php artisan exment:install`，而在浏览器中安装：请打开 `http://(网站的 URL)/admin/install`。在安装完成之前，网站的首页（`/`）仍是 Laravel 的“Welcome”页面。
 
 ## 设置完成
 安装完成后，请接着进行[初始设置](/zh/first_setting)。  

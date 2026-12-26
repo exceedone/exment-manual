@@ -104,7 +104,7 @@ Ví dụ: khi đã lưu cài đặt quan hệ n:n giữa "Thông tin tổ chức
 - Với cả định dạng CSV và Excel, dòng 1 là tên cột (chữ và số), dòng 2 là tên hiển thị của cột (tiếng Nhật). Với định dạng CSV, tiêu đề cũng gồm 2 dòng. Mong bạn thông cảm.  
 - Tệp xuất với định dạng CSV có mã ký tự UTF-8, mã xuống dòng LF, không có BOM.  
 - Khi nhiều dữ liệu được xuất do cài đặt quan hệ, định dạng Excel sẽ có nhiều sheet, còn định dạng CSV sẽ gom nhiều tệp csv vào một tệp zip.  
-- Với bảng có nhiều dòng, nên xuất bằng định dạng CSV. Định dạng Excel (xlsx) được tạo toàn bộ trong bộ nhớ trước khi ghi ra tệp, nên với bảng rất lớn có thể bị thiếu bộ nhớ.  
+- Với bảng có nhiều dòng, nên xuất bằng định dạng CSV. Định dạng Excel (xlsx) được tạo toàn bộ trong bộ nhớ trước khi ghi ra tệp, nên với bảng rất lớn có thể bị thiếu bộ nhớ. Định dạng CSV được đọc và ghi theo từng số dòng nhất định; số dòng này có thể đổi bằng `EXMENT_EXPORT_BATCH_SIZE` ([giá trị thiết lập](/vi/config)).  
 
 
 ### Thay đổi giá trị xuất khi xuất dữ liệu

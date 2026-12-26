@@ -28,7 +28,7 @@ The operation log screen is opened by a system administrator. There are two ways
 - Enter the following URL.  
 http(s)://(Exment URL)/auth/logs  
 
-> Note: the URL is for the default without "/admin" (a site newly installed with v7.2.1 or later). If `ADMIN_ROUTE_PREFIX` in `.env` has a value (an older site has "admin"), add it after the URL of the site (e.g. `http(s)://(Exment URL)/admin/auth/logs`). For details, see [Change / delete "admin" included in URL](/additional_prefix).
+> Note: the URLs are written without a prefix. On a site newly installed on the setup screen of v8.0, add `/app` (e.g. `http(s)://(Exment URL)/app/auth/logs`). On a site installed before v7.2.1, add `/admin` (e.g. `http(s)://(Exment URL)/admin/auth/logs`). A site installed with v7.2.1 to v7.3 uses them as they are. An update does not change the URLs. See [Change / delete "admin" included in URL](/additional_prefix).
 
 - Or open "Operation log" from the menu. On sites newly installed with v7.2.1 or later it is under "Settings: Users & Permissions".  
 If it is not in the menu, add it: open the "Admin Setting" > "Menu" page and select the menu type "System Menu". "Operation log" appears in the target; select it and save.

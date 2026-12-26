@@ -44,7 +44,7 @@ Exment runs on a web server where PHP works, with a database.
 | What you need | Details |
 |---|---|
 | Web server | Apache, nginx, IIS and so on |
-| PHP | 8.2 or higher (8.3 or higher is recommended) |
+| PHP | 8.3 or higher (8.4 is recommended) |
 | Database | One of MySQL 8.0 or higher, MariaDB 10.11 or higher, SQL Server 13.0 or higher |
 
 For the detailed requirements and settings, see [Server settings](/server). There are also steps for each environment.
