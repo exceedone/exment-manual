@@ -3,6 +3,8 @@ These are the steps to put Exment on Azure App Service (Web Apps) on Linux, with
 
 > **These steps were tried once on a real Azure subscription (December 2026: Exment 7.3.1, App Service Linux PHP 8.3 Basic B1, Azure Database for MySQL Flexible Server 8.4 Burstable B1ms).** The installation, the upload of 10MB files, and the backup from the command worked. On the Basic plan, the screens and the scheduled tasks were slow (see step 7). For production, the checked ways are to install Exment on a virtual machine (Linux) with [Environment construction using Linux](/install_linux), or to use [Docker](/install_docker).
 
+> **Not yet checked on 8.0**: the trial above was with Exment 7.3.1. For Exment 8.0 (Laravel 13, PHP 8.3 or later), only the PHP version and the commands (`laravel/laravel=13.*`, `exceedone/exment=^8.0`) have been changed on this page. The steps have not been run end to end on Azure with 8.0 yet.
+
 The overall flow is as follows.
 
 1. Create MySQL
@@ -18,7 +20,7 @@ The overall flow is as follows.
 This page builds the following configuration.
 
 - Azure App Service (Linux)
-    - Runtime: PHP 8.3 (the [requirements](/server?id=operating-environment) of Exment 7.3 are PHP 8.2 or later; 8.3 is recommended)
+    - Runtime: PHP 8.3 (the [requirements](/server?id=operating-environment) of Exment 8.0 are PHP 8.3 or later)
     - Web server: nginx (included in the PHP environment of App Service)
     - Pricing plan: Basic or higher (to use "Always on")
 - Azure Database for MySQL - Flexible Server
@@ -202,7 +204,7 @@ Install PHP 8.3 and composer on your PC, and make the Exment folder with the ste
 Note: use the same PHP version as App Service (8.3).
 
 ~~~
-composer create-project "laravel/laravel=12.*" exment
+composer create-project "laravel/laravel=13.*" exment
 cd exment
 composer config audit.ignore PKSA-2q83-1815-s24b
 ~~~
@@ -237,13 +239,13 @@ ADMIN_TRUST_PROXY_IPS=*
 ~~~
 
 - For the meaning of `ADMIN_HTTPS` and the others, see [Settings when using a reverse proxy](/additional_reverse_proxy).
-- `MYSQL_ATTR_SSL_CA` is a setting read by `config/database.php` of Laravel 12. Your PC may not have this file, so do not run the database processing of Exment on your PC.
+- `MYSQL_ATTR_SSL_CA` is a setting read by `config/database.php` of Laravel 13. Your PC may not have this file, so do not run the database processing of Exment on your PC.
 
 Then install Exment.
 
 ~~~
 composer config --no-plugins allow-plugins.kylekatarnls/update-helper true
-composer require exceedone/exment=^7.0 -W
+composer require exceedone/exment=^8.0 -W
 php artisan vendor:publish --provider="Exceedone\Exment\ExmentServiceProvider"
 php artisan passport:keys
 ~~~
