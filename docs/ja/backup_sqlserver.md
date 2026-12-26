@@ -42,6 +42,7 @@ SQL Server のバックアップを作成する手順です。
 ~~~
 プラグインファイル：(プロジェクトのルートディレクトリ)/storage/app/plugins
 添付ファイル　　　：(プロジェクトのルートディレクトリ)/storage/app/admin
+アーカイブ　　　　：(プロジェクトのルートディレクトリ)/storage/app/data_archive（［データのアーカイブ］を使っているとき）
 ログファイル　　　：(プロジェクトのルートディレクトリ)/storage/logs
 設定ファイル　　　：(プロジェクトのルートディレクトリ)/config
 .envファイル　　　：(プロジェクトのルートディレクトリ)/.env
@@ -97,6 +98,7 @@ php artisan exment:update
 ~~~
 プラグインファイル：(プロジェクトのルートディレクトリ)/storage/app/plugins
 添付ファイル　　　：(プロジェクトのルートディレクトリ)/storage/app/admin
+アーカイブ　　　　：(プロジェクトのルートディレクトリ)/storage/app/data_archive（［データのアーカイブ］を使っているとき）
 ログファイル　　　：(プロジェクトのルートディレクトリ)/storage/logs
 設定ファイル　　　：(プロジェクトのルートディレクトリ)/config
 ~~~

@@ -42,6 +42,7 @@ Los archivos siguientes están en carpetas fijas del servidor. Guárdelos, carpe
 ~~~
 Archivos de plugins        : (directorio raíz del proyecto)/storage/app/plugins
 Archivos adjuntos          : (directorio raíz del proyecto)/storage/app/admin
+Archivos del archivo de datos: (directorio raíz del proyecto)/storage/app/data_archive (si usa [Archivo de datos])
 Archivos de registro (log) : (directorio raíz del proyecto)/storage/logs
 Archivos de configuración  : (directorio raíz del proyecto)/config
 Archivo .env               : (directorio raíz del proyecto)/.env
@@ -97,6 +98,7 @@ Devuelva a su sitio los archivos guardados, carpeta por carpeta, con el Explorad
 ~~~
 Archivos de plugins        : (directorio raíz del proyecto)/storage/app/plugins
 Archivos adjuntos          : (directorio raíz del proyecto)/storage/app/admin
+Archivos del archivo de datos: (directorio raíz del proyecto)/storage/app/data_archive (si usa [Archivo de datos])
 Archivos de registro (log) : (directorio raíz del proyecto)/storage/logs
 Archivos de configuración  : (directorio raíz del proyecto)/config
 ~~~

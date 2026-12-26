@@ -42,6 +42,7 @@
 ~~~
 插件文件　：(项目的根目录)/storage/app/plugins
 附件　　　：(项目的根目录)/storage/app/admin
+归档文件　：(项目的根目录)/storage/app/data_archive（使用［数据归档］时）
 日志文件　：(项目的根目录)/storage/logs
 设置文件　：(项目的根目录)/config
 .env文件　：(项目的根目录)/.env
@@ -97,6 +98,7 @@ php artisan exment:update
 ~~~
 插件文件　：(项目的根目录)/storage/app/plugins
 附件　　　：(项目的根目录)/storage/app/admin
+归档文件　：(项目的根目录)/storage/app/data_archive（使用［数据归档］时）
 日志文件　：(项目的根目录)/storage/logs
 设置文件　：(项目的根目录)/config
 ~~~

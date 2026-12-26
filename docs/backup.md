@@ -53,6 +53,8 @@ Be sure to check beforehand.
 - <span class="red">At present, automatic backup and restore are not supported on SQL Server.  </span>
 Please back up and restore by hand with the steps of [Backup and restore (SQL Server)](/backup_sqlserver).
 
+- If you use [Data archive], the archive files (the folder `storage/app/data_archive`) are not in this backup. Copy the whole folder separately. When they are kept in "Where the backups go (S3, ...)", it is the folder `data_archive` in that place.
+
 ## screen
 - Select "Admin Setting > Backup" in the left menu.  
 Or open the following URL.  

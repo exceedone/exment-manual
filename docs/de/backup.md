@@ -35,6 +35,8 @@ Prüfen Sie das unbedingt vorher.
 - <span class="red">Zurzeit werden die automatische Sicherung und Wiederherstellung mit SQLServer nicht unterstützt.  </span>
 Bitte sichern und wiederherstellen Sie von Hand nach den Schritten unter [Sicherung/Wiederherstellung (SQL Server)](/de/backup_sqlserver).
 
+- Wenn Sie das [Datenarchiv] verwenden: Die Archivdateien (Ordner `storage/app/data_archive`) sind in dieser Sicherung nicht enthalten. Kopieren Sie den ganzen Ordner gesondert. Liegen sie am "Ort der Sicherungen (S3 usw.)", ist es dort der Ordner `data_archive`.
+
 ## Seite
 - Wählen Sie im linken Menü „Administratoreinstellungen > Sicherung“.  
 Oder rufen Sie die folgende URL auf.  

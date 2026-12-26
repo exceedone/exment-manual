@@ -42,6 +42,7 @@ Các tệp sau nằm trong những thư mục cố định trên máy chủ. Hã
 ~~~
 Tệp plugin    : (thư mục gốc của dự án)/storage/app/plugins
 Tệp đính kèm  : (thư mục gốc của dự án)/storage/app/admin
+Tệp lưu trữ   : (thư mục gốc của dự án)/storage/app/data_archive (nếu dùng [Lưu trữ dữ liệu])
 Tệp log       : (thư mục gốc của dự án)/storage/logs
 Tệp thiết lập : (thư mục gốc của dự án)/config
 Tệp .env      : (thư mục gốc của dự án)/.env
@@ -97,6 +98,7 @@ Dùng Explorer, v.v. để đưa cả thư mục các tệp đã lưu trở lạ
 ~~~
 Tệp plugin    : (thư mục gốc của dự án)/storage/app/plugins
 Tệp đính kèm  : (thư mục gốc của dự án)/storage/app/admin
+Tệp lưu trữ   : (thư mục gốc của dự án)/storage/app/data_archive (nếu dùng [Lưu trữ dữ liệu])
 Tệp log       : (thư mục gốc của dự án)/storage/logs
 Tệp thiết lập : (thư mục gốc của dự án)/config
 ~~~

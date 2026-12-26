@@ -42,6 +42,7 @@ Die folgenden Dateien liegen in festen Ordnern auf dem Server. Speichern Sie die
 ~~~
 Plugin-Dateien       : (Stammverzeichnis des Projekts)/storage/app/plugins
 Anhänge              : (Stammverzeichnis des Projekts)/storage/app/admin
+Archivdateien        : (Stammverzeichnis des Projekts)/storage/app/data_archive (bei Verwendung von [Datenarchiv])
 Log-Dateien          : (Stammverzeichnis des Projekts)/storage/logs
 Einstellungsdateien  : (Stammverzeichnis des Projekts)/config
 .env-Datei           : (Stammverzeichnis des Projekts)/.env
@@ -97,6 +98,7 @@ Legen Sie die gespeicherten Dateien als ganze Ordner zurück, zum Beispiel mit d
 ~~~
 Plugin-Dateien       : (Stammverzeichnis des Projekts)/storage/app/plugins
 Anhänge              : (Stammverzeichnis des Projekts)/storage/app/admin
+Archivdateien        : (Stammverzeichnis des Projekts)/storage/app/data_archive (bei Verwendung von [Datenarchiv])
 Log-Dateien          : (Stammverzeichnis des Projekts)/storage/logs
 Einstellungsdateien  : (Stammverzeichnis des Projekts)/config
 ~~~

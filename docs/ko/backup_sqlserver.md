@@ -42,6 +42,7 @@ SQL Server의 백업을 받는 절차입니다.
 ~~~
 플러그인 파일: (프로젝트의 루트 디렉터리)/storage/app/plugins
 첨부 파일    : (프로젝트의 루트 디렉터리)/storage/app/admin
+아카이브 파일: (프로젝트의 루트 디렉터리)/storage/app/data_archive([데이터 아카이브]를 사용하는 경우)
 로그 파일    : (프로젝트의 루트 디렉터리)/storage/logs
 설정 파일    : (프로젝트의 루트 디렉터리)/config
 .env 파일    : (프로젝트의 루트 디렉터리)/.env
@@ -97,6 +98,7 @@ php artisan exment:update
 ~~~
 플러그인 파일: (프로젝트의 루트 디렉터리)/storage/app/plugins
 첨부 파일    : (프로젝트의 루트 디렉터리)/storage/app/admin
+아카이브 파일: (프로젝트의 루트 디렉터리)/storage/app/data_archive([데이터 아카이브]를 사용하는 경우)
 로그 파일    : (프로젝트의 루트 디렉터리)/storage/logs
 설정 파일    : (프로젝트의 루트 디렉터리)/config
 ~~~

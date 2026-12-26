@@ -35,6 +35,8 @@
 - <span class="red">现在，SQLServer 不支持自动的备份和还原。  </span>
 请按[备份与还原（SQL Server）](/zh/backup_sqlserver)的步骤手动备份和还原。
 
+- 使用［数据归档］时，归档文件（`storage/app/data_archive` 文件夹）不包含在此备份中。请将整个文件夹另行复制。如果保存位置为“与备份相同的位置（S3 等）”，则为该位置中的 `data_archive` 文件夹。
+
 ## 画面
 - 在左侧菜单中选择“管理员设置 > 备份”。  
 或者访问下面的 URL。  

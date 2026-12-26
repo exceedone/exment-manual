@@ -42,6 +42,7 @@ The following files are in fixed folders on the server. Using Explorer or simila
 ~~~
 Plugin files     : (Project root directory)/storage/app/plugins
 Attachments      : (Project root directory)/storage/app/admin
+Archive files    : (Project root directory)/storage/app/data_archive (if you use [Data archive])
 Log files        : (Project root directory)/storage/logs
 Setting files    : (Project root directory)/config
 .env file        : (Project root directory)/.env
@@ -97,6 +98,7 @@ Using Explorer or similar, put the saved files back folder by folder.
 ~~~
 Plugin files     : (Project root directory)/storage/app/plugins
 Attachments      : (Project root directory)/storage/app/admin
+Archive files    : (Project root directory)/storage/app/data_archive (if you use [Data archive])
 Log files        : (Project root directory)/storage/logs
 Setting files    : (Project root directory)/config
 ~~~

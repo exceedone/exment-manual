@@ -35,6 +35,8 @@ Nhất định hãy kiểm tra từ trước.
 - <span class="red">Hiện tại, với SQLServer, sao lưu / khôi phục tự động chưa được hỗ trợ.  </span>
 Xin hãy sao lưu / khôi phục thủ công theo các bước ở [Sao lưu / Khôi phục (SQL Server)](/vi/backup_sqlserver).
 
+- Nếu dùng [Lưu trữ dữ liệu], các tệp lưu trữ (thư mục `storage/app/data_archive`) không nằm trong bản sao lưu này. Hãy chép riêng cả thư mục. Nếu lưu ở "Nơi lưu bản sao lưu (S3...)" thì đó là thư mục `data_archive` ở nơi đó.
+
 ## Màn hình
 - Chọn "Cài đặt quản trị > Sao lưu" từ menu bên trái.  
 Hoặc truy cập URL dưới đây.  
