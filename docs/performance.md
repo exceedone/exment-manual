@@ -82,6 +82,12 @@ When data and logs pile up, lists, aggregation, saving and backups get slower. M
 
 Keeps old data in compressed files and deletes it from the database. The rows are deleted only after the file is read again and checked where it is stored. You can restore them from the screen.
 
+**Do not use the data archive when the database is SQL Server.** With the present version, data stored with [Data archive] cannot be restored when the database is SQL Server. **Do not use the archive until a corrected version is out.** The data is still in the archive files, even when the screen says "The archive file is not there." We plan to correct this in a later version.
+
+- Clear the days in "Archive automatically (older than days)" for every source and press [Save]. For the data of a table, open [Change the settings] in the list, clear the days there and press [Save]. While days are left, rows are archived every night.
+- Keep the archives you already have; do not put them in the trash ([To the trash]) either. For those already in the trash, press [Back from the trash] before the day in "Purged on".
+- Copy the folder of the archive files (`storage/app/data_archive`) in your backups too.
+
 - **Before you use it**: turn on "Data archive" in [Feature Management](/feature). The system administrators use it (the people with the "Audit" permission can only see it).
 - **Where**: the [Data archive] button on the [Log Management](/log_management) page (the URL is `/data_archive`). You can also open it from the links in Insights.
 - **What can be archived**:

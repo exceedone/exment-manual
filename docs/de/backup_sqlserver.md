@@ -100,3 +100,10 @@ Anhänge              : (Stammverzeichnis des Projekts)/storage/app/admin
 Log-Dateien          : (Stammverzeichnis des Projekts)/storage/logs
 Einstellungsdateien  : (Stammverzeichnis des Projekts)/config
 ~~~
+
+## Verwenden Sie das Datenarchiv nicht (SQL Server)
+In der jetzigen Version lassen sich Daten, die mit [Datenarchiv] gespeichert wurden, nicht wiederherstellen, wenn die Datenbank SQL Server ist. **Verwenden Sie das Archiv nicht, bis eine korrigierte Version erscheint.** Die Daten sind weiterhin in den Archivdateien, auch wenn "Die Archivdatei ist nicht vorhanden." angezeigt wird. Wir planen, dies in einer späteren Version zu beheben.
+
+- Leeren Sie bei allen Quellen die Tage unter "Automatisch archivieren (älter als Tage)" und klicken Sie auf [Speichern]. Für die Daten einer Tabelle öffnen Sie in der Liste [Einstellungen ändern], leeren dort die Tage und klicken auf [Speichern]. Solange Tage eingetragen sind, wird jede Nacht archiviert.
+- Bewahren Sie vorhandene Archive auf und legen Sie sie auch nicht in den Papierkorb ([In den Papierkorb]). Für Archive, die schon dort sind, klicken Sie vor dem Tag unter "Endgültig gelöscht am" auf [Aus dem Papierkorb holen].
+- Kopieren Sie bei der Sicherung auch den Ordner der Archivdateien (`storage/app/data_archive`).
