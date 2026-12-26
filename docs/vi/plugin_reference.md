@@ -34,6 +34,7 @@ Các mục của `config.json` đặt trong tệp zip của plugin. Exment đọ
 | templates | | tất cả | Khi là `true`, cài cả các mẫu trong thư mục `templates`. [Chi tiết](/vi/plugin_quickstart) |
 | storage_column_ready | | tất cả | Từ 8.0. Khi là `true`, các bảng mới mà plugin này tạo sẽ theo "cách lưu của bảng mới" của trang (cột vật lý). Nếu không viết, bảng là JSON. [Chi tiết](#storage-column-ready-va-storage-mode) |
 | storage_mode | | tất cả | Từ 8.0. Khi là `json`, các bảng mà plugin này tạo luôn là JSON (mạnh hơn `storage_column_ready`) |
+| storage_physical_only_ready | | tất cả | Từ 8.0. Khi là `true`, plugin khai báo rằng nó không đọc hoặc ghi trực tiếp JSON của các giá trị. Các bảng mới mà plugin này tạo chỉ dùng cột vật lý (không có bản sao JSON), và có thể dọn bản sao của các bảng mà plugin này sử dụng. Nếu không viết, plugin được coi là chưa sẵn sàng. |
 
 - target_tables, event_triggers, label, icon, batch_hour, v.v. là giá trị ban đầu sau khi tải lên. Có thể đổi trên màn hình.
 - Plugin mới cài bắt đầu ở trạng thái bật. Plugin chỉ có loại batch bắt đầu ở trạng thái tắt.
@@ -58,6 +59,27 @@ Trước khi viết `"storage_column_ready": true`, hãy kiểm tra tất cả c
 4. Đã thử cài đặt, lưu, đọc, sắp xếp và lọc danh sách trên bảng dùng cột vật lý.
 
 Quản trị viên vẫn có thể chuyển đổi bảng do plugin chưa khai báo tạo ra. Khi đó, hãy hỏi tác giả để chắc rằng plugin không ghi thẳng vào bảng rồi mới chuyển đổi.
+
+#### storage_physical_only_ready
+
+Trong Exment 8.0.0, bảng dùng cột vật lý có thể ở dạng "chỉ cột vật lý (không có bản sao JSON)" ([Quản lý tính năng](/vi/feature)). Ở bảng này, giá trị của các cột một giá trị không nằm trong JSON của các giá trị (`value`). Nếu đọc trực tiếp JSON, ví dụ bằng SQL với `value->cột`, các cột một giá trị sẽ có vẻ trống; và dòng có khóa của cột một giá trị được ghi vào JSON sẽ bị từ chối khi lưu.
+
+- Chỉ khi viết cả `"storage_physical_only_ready": true` và `"storage_column_ready": true` thì các bảng mới mà plugin này tạo mới chỉ dùng cột vật lý. Nếu thiếu một trong hai, bảng dùng cột vật lý có bản sao (hoặc JSON).
+- Quản trị viên không dọn được bản sao của bảng mà một plugin đang bật sử dụng (bảng trong `target_tables`, hoặc bảng do plugin đó tạo) khi plugin đó chưa khai báo (`php artisan exment:storage-clean` từ chối).
+- Trước khi viết, ngoài các điểm 1 đến 3 ở trên, hãy kiểm tra rằng plugin không đọc trực tiếp JSON của các giá trị (`value->`, `json_extract`, chỉ đọc bằng `select('value')`, v.v.), và thử cài đặt, lưu, đọc, sắp xếp và lọc danh sách trên bảng chỉ dùng cột vật lý.
+
+### Giá trị đưa vào cache (v8.0)
+Khi plugin dùng `Cache::put` hoặc `Cache::remember`, chỉ đưa vào mảng và các giá trị như chuỗi, số (`->toArray()`, `->all()`; ngày giờ ở dạng chuỗi hoặc timestamp). Model, Collection và Carbon thì tạo lại sau khi đọc.
+
+Trên trang mới cài bằng zip của v8.0 hoặc bộ khung (skeleton) của Laravel 13, và trên trang đã cập nhật bằng zip của v8.0, `config/cache.php` có `'serializable_classes' => false`. Ở các trang này, nếu đưa đối tượng vào, lần đầu khi `Cache::remember` tạo ra thì chạy được, nhưng lần sau đọc từ cache sẽ thành `__PHP_Incomplete_Class`. Trang cập nhật bằng composer vẫn giữ `config/cache.php` cũ nên không có thiết lập này.
+
+~~~php
+// Không dùng được: đưa Collection của model vào
+$rows = Cache::remember('my_plugin.rows', 60, fn () => MyModel::all());
+
+// Dùng được: đưa mảng vào
+$rows = Cache::remember('my_plugin.rows', 60, fn () => MyModel::all()->toArray());
+~~~
 
 ## PluginBase / Lớp dùng chung của plugin
 

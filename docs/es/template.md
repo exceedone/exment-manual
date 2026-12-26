@@ -80,6 +80,8 @@ El formato del archivo es xlsx.
 Después de hacer una de las cosas anteriores, haga clic en "Enviar". La plantilla elegida o la plantilla subida se importa en el sistema.  
 Se instala en el sistema la información de tablas, formularios, vistas, paneles, etc. definida en la plantilla.
 
+※Desde la v8.0.0, cuando la importación crea tablas en columnas físicas, esas tablas están en preparación hasta que termina la importación. Si durante la importación se abren sus datos, o se leen o escriben por la API, se devuelve HTTP 503 (con la cabecera `Retry-After`). Cuando termina la importación, se pueden usar (consulte [Gestión de funciones](/es/feature)).
+
 
 ### Plugins en plantillas (v8.0.0 o posterior)
 Cuando «Plugins en plantillas» (`template_plugins`) está activado en [Gestión de funciones](/es/feature) (apagado al principio):

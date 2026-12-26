@@ -35,6 +35,7 @@
 | templates | | すべて | `true` のときは、`templates` フォルダーのテンプレートも入れます。[くわしく](/ja/plugin_quickstart?id=インストール時にテンプレートをインストールする) |
 | storage_column_ready | | すべて | 8.0 から。`true` のときは、このプラグインが作る新しいテーブルが、サイトの「新しいテーブルの保存方式」（物理列）に従います。書かないときは JSON です。[くわしく](#storage-column-ready-と-storage-mode) |
 | storage_mode | | すべて | 8.0 から。`json` のときは、このプラグインが作るテーブルを、いつも JSON にします（`storage_column_ready` より強い） |
+| storage_physical_only_ready | | すべて | 8.0 から。`true` のときは、このプラグインが値の JSON を直接読み書きしないことを宣言します。このプラグインが作る新しいテーブルを物理列だけ（JSON の写しなし）で作り、このプラグインが使うテーブルの写しを片づけられます。書かないときは対応していないものとします。 |
 
 - target_tables・event_triggers・label・icon・batch_hour などは、アップロードのあとの初めの値です。画面で変えられます。
 - 新しく入れたプラグインは、有効の状態で始まります。ただし、種類がバッチだけのプラグインは、無効の状態で始まります。
@@ -59,6 +60,27 @@ Exment 8.0 では、テーブルの値を物理列（列ごとの型を持つデ
 4. 物理列のテーブルで、セットアップ・保存・読み込み・一覧の並べ替えと絞り込みを試したこと。
 
 宣言していないプラグインが作ったテーブルも、管理者は変換できます。そのときは、プラグインが直接書いていないことを作者に確かめてから変換してください。
+
+#### storage_physical_only_ready
+
+Exment 8.0.0 では、物理列のテーブルを「物理列だけ（JSON の写しなし）」で持てます（[機能の管理](/ja/feature)）。このテーブルでは、単一値の列の値が値の JSON（`value`）に入っていません。`value->列` の SQL などで JSON を直接読むと単一値の列が空に見え、JSON に単一値の列のキーを書いた行は保存を断られます。
+
+- `"storage_physical_only_ready": true` と `"storage_column_ready": true` の両方を書いたときだけ、このプラグインが作る新しいテーブルは物理列だけになります。どちらかがなければ、写しありの物理列（または JSON）です。
+- 有効なプラグインが使うテーブル（`target_tables` のテーブル、またはそのプラグインが作ったテーブル）は、そのプラグインが宣言していないと、管理者は写しを片づけられません（`php artisan exment:storage-clean` が断ります）。
+- 書く前に、上の 1〜3 に加えて、値の JSON を直接読んでいないこと（`value->`・`json_extract`・`select('value')` だけの読み込みなど）を確かめ、物理列だけのテーブルで、セットアップ・保存・読み込み・一覧の並べ替えと絞り込みを試してください。
+
+### キャッシュに入れる値（v8.0）
+プラグインで `Cache::put`・`Cache::remember` を使うときは、配列と、文字・数などの値だけを入れてください（`->toArray()`・`->all()`、日時は文字かタイムスタンプ）。モデル・Collection・Carbon は、読んだあとに作りなおします。
+
+v8.0 の zip か Laravel 13 のスケルトンで新しく入れたサイトと、v8.0 の zip で上げたサイトでは、`config/cache.php` に `'serializable_classes' => false` があります。このサイトでは、オブジェクトを入れると、作った 1 回目（`Cache::remember`）は動き、次にキャッシュから読むと `__PHP_Incomplete_Class` になります。composer で上げたサイトは、今までの `config/cache.php` のままなので、この設定は入りません。
+
+~~~php
+// 使えない書き方：モデルの Collection を入れる
+$rows = Cache::remember('my_plugin.rows', 60, fn () => MyModel::all());
+
+// 使える書き方：配列を入れる
+$rows = Cache::remember('my_plugin.rows', 60, fn () => MyModel::all()->toArray());
+~~~
 
 ## PluginBase / プラグイン共通クラス
 

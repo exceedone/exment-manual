@@ -15,6 +15,7 @@ Hier stehen nur die Felder für die Speicherart der Tabellen (ab 8.0). Die übri
 | ---- | ---- | ---- | ---- |
 | storage_column_ready | | alle | Ab 8.0. Bei `true` folgen die neuen Tabellen, die dieses Plugin erstellt, der Einstellung „Speicherung neuer Tabellen“ der Website (physische Spalten). Ohne den Eintrag sind sie JSON. [Details](#storage-column-ready-und-storage-mode) |
 | storage_mode | | alle | Ab 8.0. Bei `json` sind die Tabellen, die dieses Plugin erstellt, immer JSON (stärker als `storage_column_ready`) |
+| storage_physical_only_ready | | alle | Ab 8.0. Bei `true` erklärt das Plugin, dass es das JSON der Werte nicht direkt liest oder schreibt. Die neuen Tabellen, die dieses Plugin erstellt, haben nur physische Spalten (keine JSON-Kopie), und die Kopie der Tabellen, die es verwendet, lässt sich entfernen. Ohne den Eintrag gilt das Plugin als nicht bereit. |
 
 ### storage_column_ready und storage_mode
 Ab Exment 8.0 können die Werte einer Tabelle auch in physischen Spalten liegen (für jede Spalte eine Datenbankspalte mit eigenem Typ). Ein Plugin, das direkt in die Datenbank schreibt, könnte die physischen Spalten verfälschen. Darum erhalten die Tabellen eines Plugins nur dann physische Spalten, wenn das Plugin erklärt, dass es dafür bereit ist.
@@ -31,6 +32,27 @@ Prüfen Sie vor `"storage_column_ready": true` alle folgenden Punkte.
 4. Einrichtung, Speichern, Lesen sowie Sortieren und Filtern der Listen wurden mit einer Tabelle auf physischen Spalten ausprobiert.
 
 Der Administrator kann eine Tabelle, die ein Plugin ohne diese Erklärung erstellt hat, trotzdem umwandeln. Klären Sie in diesem Fall vorher mit dem Autor, dass das Plugin nicht direkt in die Tabelle schreibt.
+
+#### storage_physical_only_ready
+
+In Exment 8.0.0 kann eine Tabelle in physischen Spalten „nur physische Spalten (keine JSON-Kopie)“ haben ([Funktionsverwaltung](/de/feature)). Bei einer solchen Tabelle stehen die Werte der einwertigen Spalten nicht im JSON der Werte (`value`). Code, der das JSON direkt liest (z. B. SQL mit `value->Spalte`), sieht die einwertigen Spalten leer, und eine Zeile, in deren JSON der Schlüssel einer einwertigen Spalte geschrieben wurde, lässt sich nicht speichern.
+
+- Nur wenn `"storage_physical_only_ready": true` und `"storage_column_ready": true` beide eingetragen sind, haben die neuen Tabellen, die dieses Plugin erstellt, nur physische Spalten. Sonst haben sie physische Spalten mit Kopie (oder JSON).
+- Die Kopie einer Tabelle, die ein aktives Plugin verwendet (eine Tabelle in `target_tables` oder eine vom Plugin erstellte Tabelle), kann der Administrator nicht entfernen, solange das Plugin es nicht erklärt hat (`php artisan exment:storage-clean` lehnt ab).
+- Prüfen Sie vor dem Eintrag zusätzlich zu 1 bis 3 oben, dass das Plugin das JSON der Werte nicht direkt liest (`value->`, `json_extract`, Lesen nur mit `select('value')` usw.), und testen Sie Einrichtung, Speichern, Lesen sowie Sortieren und Filtern von Listen mit einer Tabelle nur mit physischen Spalten.
+
+### Werte für den Cache (v8.0)
+Wenn ein Plugin `Cache::put` oder `Cache::remember` verwendet, legen Sie nur Arrays und einfache Werte wie Texte und Zahlen ab (`->toArray()`, `->all()`; Datum und Uhrzeit als Text oder Zeitstempel). Modelle, Collections und Carbon erzeugen Sie nach dem Lesen neu.
+
+Auf einer Website, die mit dem Zip von v8.0 oder dem Skeleton von Laravel 13 neu installiert wurde, und auf einer mit dem Zip von v8.0 aktualisierten Website steht in `config/cache.php` `'serializable_classes' => false`. Dort funktioniert ein Objekt beim ersten Mal, wenn `Cache::remember` es erzeugt, und wird beim nächsten Lesen aus dem Cache zu `__PHP_Incomplete_Class`. Eine mit composer aktualisierte Website behält ihre bisherige `config/cache.php` und erhält diese Einstellung nicht.
+
+~~~php
+// Funktioniert nicht: eine Collection von Modellen
+$rows = Cache::remember('my_plugin.rows', 60, fn () => MyModel::all());
+
+// Funktioniert: ein Array
+$rows = Cache::remember('my_plugin.rows', 60, fn () => MyModel::all()->toArray());
+~~~
 
 ## PluginBase / Gemeinsame Klasse der Plugins
 

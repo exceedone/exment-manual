@@ -15,6 +15,7 @@
 | ---- | ---- | ---- | ---- |
 | storage_column_ready | | 모두 | 8.0부터. `true`이면 이 플러그인이 만드는 새 테이블이 사이트의 "새 테이블의 저장 방식"(물리 열)을 따릅니다. 쓰지 않으면 JSON입니다. [자세히](#storage-column-ready와-storage-mode) |
 | storage_mode | | 모두 | 8.0부터. `json`이면 이 플러그인이 만드는 테이블은 항상 JSON입니다(`storage_column_ready`보다 우선) |
+| storage_physical_only_ready | | 모두 | 8.0부터. `true`이면 이 플러그인이 값의 JSON을 직접 읽거나 쓰지 않는다고 선언합니다. 이 플러그인이 만드는 새 테이블을 물리 열만(JSON 사본 없음)으로 만들고, 이 플러그인이 쓰는 테이블의 사본을 정리할 수 있습니다. 쓰지 않으면 대응하지 않은 것으로 봅니다. |
 
 ### storage_column_ready와 storage_mode
 Exment 8.0부터는 테이블의 값을 물리 열(열마다 자기 형식을 가진 데이터베이스의 열)에도 가질 수 있습니다. 플러그인이 데이터베이스에 직접 쓰면 물리 열의 값이 어긋날 수 있으므로, 플러그인이 만드는 테이블은 플러그인이 대응을 선언했을 때만 물리 열이 됩니다.
@@ -31,6 +32,27 @@ Exment 8.0부터는 테이블의 값을 물리 열(열마다 자기 형식을 �
 4. 물리 열의 테이블에서 설정, 저장, 읽기, 목록의 정렬과 필터를 시험해 볼 것.
 
 선언하지 않은 플러그인이 만든 테이블도 관리자는 변환할 수 있습니다. 그때는 플러그인이 직접 쓰지 않는지 작성자에게 확인한 뒤에 변환하세요.
+
+#### storage_physical_only_ready
+
+Exment 8.0.0에서는 물리 열 테이블을 "물리 열만(JSON 사본 없음)"으로 가질 수 있습니다([기능 관리](/ko/feature)). 이 테이블에서는 단일 값 열의 값이 값의 JSON(`value`)에 들어 있지 않습니다. `value->열` 같은 SQL로 JSON을 직접 읽으면 단일 값 열이 비어 보이고, JSON에 단일 값 열의 키를 쓴 행은 저장이 거절됩니다.
+
+- `"storage_physical_only_ready": true`와 `"storage_column_ready": true`를 모두 썼을 때만 이 플러그인이 만드는 새 테이블이 물리 열만이 됩니다. 어느 하나라도 없으면 사본이 있는 물리 열(또는 JSON)입니다.
+- 활성 플러그인이 쓰는 테이블(`target_tables`의 테이블 또는 그 플러그인이 만든 테이블)은 그 플러그인이 선언하지 않으면 관리자가 사본을 정리할 수 없습니다(`php artisan exment:storage-clean`이 거절합니다).
+- 쓰기 전에 위의 1~3에 더해, 값의 JSON을 직접 읽지 않는지(`value->`, `json_extract`, `select('value')`만으로 읽기 등) 확인하고, 물리 열만인 테이블에서 설정, 저장, 읽기, 목록의 정렬과 필터를 시험해 보세요.
+
+### 캐시에 넣는 값(v8.0)
+플러그인에서 `Cache::put`이나 `Cache::remember`를 쓸 때는 배열과, 문자열·숫자 같은 값만 넣으세요(`->toArray()`, `->all()`, 날짜와 시각은 문자열이나 타임스탬프). 모델·Collection·Carbon은 읽은 뒤에 다시 만듭니다.
+
+v8.0의 zip이나 Laravel 13의 스켈레톤으로 새로 설치한 사이트와, v8.0의 zip으로 올린 사이트에는 `config/cache.php`에 `'serializable_classes' => false`가 있습니다. 이런 사이트에서 객체를 넣으면, 만든 첫 번째(`Cache::remember`)는 동작하지만 다음에 캐시에서 읽을 때 `__PHP_Incomplete_Class`가 됩니다. composer로 올린 사이트는 지금까지의 `config/cache.php` 그대로이므로 이 설정이 들어가지 않습니다.
+
+~~~php
+// 쓸 수 없는 방법: 모델의 Collection을 넣기
+$rows = Cache::remember('my_plugin.rows', 60, fn () => MyModel::all());
+
+// 쓸 수 있는 방법: 배열을 넣기
+$rows = Cache::remember('my_plugin.rows', 60, fn () => MyModel::all()->toArray());
+~~~
 
 ## PluginBase / 플러그인 공통 클래스
 
