@@ -3,6 +3,8 @@
 
 > **Các bước này đã được chạy thử một lần trên một subscription Azure thực tế (tháng 12 năm 2026: Exment 7.3.1, App Service Linux PHP 8.3 gói Basic B1, Azure Database for MySQL Flexible Server 8.4 Burstable B1ms).** Việc cài đặt, tải lên tệp 10MB và sao lưu bằng lệnh đã chạy được. Ở gói Basic, màn hình và xử lý định kỳ bị chậm (xem bước 7). Khi dùng cho môi trường production, cách đã được kiểm tra là cài lên máy ảo (Linux) theo [Xây dựng môi trường trên Linux](/vi/install_linux), hoặc dùng [Docker](/vi/install_docker).
 
+> **Chưa kiểm tra trên 8.0**: lần chạy thử ở trên là với Exment 7.3.1. Với Exment 8.0 (Laravel 13, PHP 8.3 trở lên), trang này mới chỉ đổi phiên bản PHP và các lệnh (`laravel/laravel=13.*`, `exceedone/exment=^8.0`). Các bước chưa được chạy trọn vẹn trên Azure với 8.0.
+
 Trình tự chung như sau.
 
 1. Tạo MySQL
@@ -18,7 +20,7 @@ Trình tự chung như sau.
 Trang này dựng theo cấu hình sau.
 
 - Azure App Service (Linux)
-    - Runtime: PHP 8.3 ([môi trường hoạt động](/vi/server?id=môi-trường-hoạt-động) của Exment 7.3 là PHP 8.2 trở lên, khuyến nghị 8.3)
+    - Runtime: PHP 8.3 ([môi trường hoạt động](/vi/server?id=môi-trường-hoạt-động) của Exment 8.0 là PHP 8.3 trở lên)
     - Máy chủ Web: nginx (có sẵn trong môi trường PHP của App Service)
     - Gói giá: Basic trở lên (để dùng "Always on")
 - Azure Database for MySQL - Flexible Server
@@ -201,7 +203,7 @@ Cài PHP 8.3 và composer trên máy tính, rồi tạo thư mục Exment theo c
 ※Hãy dùng cùng phiên bản PHP với App Service (8.3).
 
 ~~~
-composer create-project "laravel/laravel=12.*" exment
+composer create-project "laravel/laravel=13.*" exment
 cd exment
 composer config audit.ignore PKSA-2q83-1815-s24b
 ~~~
@@ -236,13 +238,13 @@ ADMIN_TRUST_PROXY_IPS=*
 ~~~
 
 - Về ý nghĩa của `ADMIN_HTTPS` và các giá trị khác, vui lòng xem [Thiết lập khi dùng reverse proxy](/vi/additional_reverse_proxy).
-- `MYSQL_ATTR_SSL_CA` là thiết lập được `config/database.php` của Laravel 12 đọc. Máy tính của bạn có thể không có tệp này, nên đừng chạy các xử lý cơ sở dữ liệu của Exment trên máy tính.
+- `MYSQL_ATTR_SSL_CA` là thiết lập được `config/database.php` của Laravel 13 đọc. Máy tính của bạn có thể không có tệp này, nên đừng chạy các xử lý cơ sở dữ liệu của Exment trên máy tính.
 
 Tiếp theo, cài Exment.
 
 ~~~
 composer config --no-plugins allow-plugins.kylekatarnls/update-helper true
-composer require exceedone/exment=^7.0 -W
+composer require exceedone/exment=^8.0 -W
 php artisan vendor:publish --provider="Exceedone\Exment\ExmentServiceProvider"
 php artisan passport:keys
 ~~~

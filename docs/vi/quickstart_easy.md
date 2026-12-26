@@ -48,7 +48,7 @@ Khi đã chuẩn bị xong máy chủ, bạn đặt ứng dụng Exment vào.
 
 - Tải tệp zip từ liên kết sau.  
 <a id="link" href="https://exment.net/downloads/ja/exment.zip" target="_blank">[Tệp zip Exment (phiên bản mới nhất)]</a>  
-Phiên bản mới nhất hiện nay là **v7.2.4** (phát hành ngày 24/11/2026, PHP 8.2 trở lên). Tệp zip, ngày phát hành, SHA-256 và phiên bản PHP tương ứng của từng phiên bản có ở [trang tải về](https://exment.net/download/) (ở đó bạn cũng kiểm tra được tệp đã tải có bị hỏng không).            
+Số phiên bản và ngày phát hành của bản mới nhất, cùng tệp zip, SHA-256 và phiên bản PHP tương ứng của từng phiên bản, có ở [trang tải về](https://exment.net/download/) (ở đó bạn cũng kiểm tra được tệp đã tải có bị hỏng không).            
   
 - Nếu nhất định phải dùng PHP7.4, hãy tải từ liên kết sau. Phiên bản này nằm ngoài phạm vi hỗ trợ, liên hệ, Github issue, v.v. Ngoài ra, nó có thể bị xóa mà không báo trước.  
 <a href="https://exment.net/downloads/ja/exment_v4_4_2.zip" target="_blank">[Tệp zip Exment (phiên bản cuối cùng chạy được trên PHP 7.4: v4.4.2)]</a>

@@ -1,5 +1,6 @@
 # (面向高级用户、测试版)用 Azure Web Apps 搭建环境
 <span class="red bold">※本页是以 Exment v7.0.0 之前的版本(Laravel6、PHP7.4)为前提的旧步骤。在 Exment v7.0.0(PHP8.2 以上、Laravel12)中，按本步骤原样操作无法安装。安装步骤请确认[手动安装](/zh/quickstart_manual)。</span>  
+※本页的步骤适用于旧版本。现在的步骤（适用于 Exment 8.0）请看英语页面：[Environment construction with Azure Web Apps](/install_azure_web_apps)（英语）。  
 本页说明用 Azure Web Apps 搭建 Exment 的步骤。  
 这是创建并运行 Azure Web Apps 和 MySQL 的步骤。
 
