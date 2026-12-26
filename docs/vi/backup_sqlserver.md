@@ -104,7 +104,7 @@ Tệp thiết lập : (thư mục gốc của dự án)/config
 ~~~
 
 ## Xin đừng dùng Lưu trữ dữ liệu (SQL Server)
-Ở phiên bản hiện tại, nếu cơ sở dữ liệu là SQL Server thì không thể khôi phục dữ liệu đã lưu bằng [Lưu trữ dữ liệu]. **Xin đừng dùng chức năng lưu trữ cho đến khi có phiên bản đã sửa.** Dữ liệu vẫn còn trong tệp lưu trữ, kể cả khi màn hình hiện "Không có tệp lưu trữ.". Chúng tôi dự định sửa ở một phiên bản sau.
+Ở phiên bản hiện tại, nếu cơ sở dữ liệu là SQL Server thì không thể khôi phục dữ liệu đã lưu bằng [Lưu trữ dữ liệu]. **Xin đừng dùng chức năng lưu trữ cho đến khi có phiên bản đã sửa.** Dữ liệu vẫn còn trong tệp lưu trữ, kể cả khi màn hình hiện "Không có tệp lưu trữ.". Chúng tôi dự định sửa ở một phiên bản sau. Sau khi cập nhật lên phiên bản đã sửa, có thể khôi phục dữ liệu từ các tệp lưu trữ hiện có.
 
 - Ở tất cả các đối tượng, hãy để trống số ngày của "Tự động lưu trữ (cũ hơn số ngày)" rồi nhấn [Lưu]. Với dữ liệu của bảng, hãy mở [Đổi cài đặt] trong danh sách, để trống số ngày ở đó rồi nhấn [Lưu]. Nếu còn số ngày, dữ liệu sẽ được lưu trữ mỗi đêm.
 - Hãy giữ lại các bản lưu trữ đã có, và cũng đừng đưa chúng vào thùng rác ([Vào thùng rác]). Với bản đã ở trong thùng rác, hãy nhấn [Lấy ra khỏi thùng rác] trước ngày ghi ở "Xóa hẳn vào".

@@ -104,7 +104,7 @@ Archivos de configuración  : (directorio raíz del proyecto)/config
 ~~~
 
 ## No use el archivo de datos (SQL Server)
-En la versión actual, los datos guardados con [Archivo de datos] no se pueden restaurar cuando la base de datos es SQL Server. **No use el archivo hasta que salga una versión corregida.** Los datos siguen en los archivos guardados, aunque aparezca "El archivo no existe.". Tenemos previsto corregirlo en una versión posterior.
+En la versión actual, los datos guardados con [Archivo de datos] no se pueden restaurar cuando la base de datos es SQL Server. **No use el archivo hasta que salga una versión corregida.** Los datos siguen en los archivos guardados, aunque aparezca "El archivo no existe.". Tenemos previsto corregirlo en una versión posterior. Después de actualizar a la versión corregida, los datos se podrán restaurar desde los archivos que ya tiene.
 
 - Deje vacíos los días de "Archivar automáticamente (más de días)" en todos los orígenes y pulse [Guardar]. Para los datos de una tabla, abra [Cambiar la configuración] en la lista, deje vacíos los días y pulse [Guardar]. Mientras queden días, se archiva cada noche.
 - Conserve los archivos que ya tiene y no los envíe tampoco a la papelera ([A la papelera]). En los que ya están en la papelera, pulse [Sacar de la papelera] antes del día indicado en "Se elimina el".
