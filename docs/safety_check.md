@@ -277,6 +277,10 @@ Click [Resend], and click [Confirm] in the confirmation dialog. "Started resendi
 - Users added after the first sending, or who became targets after it, also receive it, and "Target Count" is updated. Users who stopped being targets after the first sending do not receive it again.
 - Resending is also executed after the screen is shown.
 
+※ If the database is SQL Server, set "Manual Resend Interval (minutes)" of the [safety check settings](/safety_check?id=safety-check-settings) to **0** in the current versions. With 1 or more (5 at first), [Resend] ends with an error, and neither LINE nor email is sent. The first sending works as it is.  
+If an error screen is shown after [Resend], nothing was sent. Set "Manual Resend Interval (minutes)" to 0, and click [Resend] again.  
+With 0 there is no limit on the interval: if you click [Resend] repeatedly, the users who have not answered yet receive it each time. After one click, check that "Started resending." is shown.
+
 ![Resend](img/safety_check/safety_check_resend.png)
 
 - [Resend] cannot be executed again until "Manual Resend Interval (minutes)" (5 minutes by default) has passed since the previous [Resend]. A message such as "Please wait at least 5 minutes between re-sends." is shown.
