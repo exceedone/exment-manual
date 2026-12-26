@@ -254,6 +254,10 @@ Bấm [Gửi lại], rồi bấm [Xác nhận] ở hộp thoại xác nhận. Th
 - Người dùng được thêm, hoặc trở thành người nhận, sau lần gửi đầu cũng được gửi, và "Số người đối tượng" được cập nhật. Người dùng không còn là người nhận sau lần gửi đầu thì không được gửi lại.
 - Việc gửi lại cũng được làm sau khi màn hình hiển thị.
 
+※ Nếu dùng SQL Server làm cơ sở dữ liệu, ở các phiên bản hiện tại, hãy đặt "Khoảng cách gửi lại thủ công (phút)" trong [Cài đặt xác nhận an toàn](/vi/safety_check?id=cài-đặt-xác-nhận-an-toàn) là **0**. Nếu để từ 1 trở lên (mặc định 5), [Gửi lại] sẽ bị lỗi và không gửi được cả LINE lẫn email. Lần gửi đầu vẫn gửi được bình thường.  
+Nếu màn hình lỗi hiện ra khi [Gửi lại] thì thông báo chưa được gửi. Hãy đặt "Khoảng cách gửi lại thủ công (phút)" là 0, rồi bấm [Gửi lại] lần nữa.  
+Khi đặt là 0 thì không có giới hạn khoảng cách: nếu bấm [Gửi lại] nhiều lần liên tiếp, người dùng chưa trả lời sẽ nhận được thông báo mỗi lần. Sau khi bấm một lần, hãy kiểm tra xem thông báo "Đã bắt đầu gửi lại." có hiển thị không.
+
 ![Gửi lại](../img/safety_check/safety_check_resend.png)
 
 - Cho đến khi qua "Khoảng cách gửi lại thủ công (phút)" (mặc định 5 phút) kể từ lần [Gửi lại] trước, không gửi lại được. Thông báo hiển thị có dạng "Vui lòng chờ ít nhất 5 phút giữa các lần gửi lại.".

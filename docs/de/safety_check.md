@@ -249,6 +249,10 @@ Klicken Sie auf [Erneut senden] und im Bestätigungsdialog auf [Bestätigen]. Es
 - Auch an Benutzer, die nach dem ersten Versand hinzugekommen sind, wird gesendet. „Anzahl Empfänger“ wird aktualisiert.
 - Auch das erneute Senden läuft, nachdem die Seite angezeigt wurde.
 
+※ Wenn Sie SQL Server als Datenbank verwenden, stellen Sie in den aktuellen Versionen „Intervall für manuelles erneutes Senden (Minuten)“ in den [Einstellungen zur Sicherheitsabfrage](/de/safety_check?id=einstellungen-zur-sicherheitsabfrage) auf **0**. Bei 1 oder mehr (Anfangswert: 5) endet [Erneut senden] mit einem Fehler, und es wird weder über LINE noch per E-Mail gesendet. Der erste Versand funktioniert ohne Änderung.  
+Wenn nach [Erneut senden] eine Fehlerseite erscheint, wurde nichts gesendet. Stellen Sie „Intervall für manuelles erneutes Senden (Minuten)“ auf 0 und klicken Sie noch einmal auf [Erneut senden].  
+Bei 0 gibt es keine Begrenzung des Intervalls: Wenn Sie mehrmals hintereinander auf [Erneut senden] klicken, erhalten die Benutzer, die noch nicht geantwortet haben, jedes Mal eine Nachricht. Prüfen Sie nach einem Klick, ob „Der erneute Versand wurde gestartet.“ erscheint.
+
 ![Erneut senden](../img/safety_check/safety_check_resend.png)
 
 - Bis seit dem letzten [Erneut senden] das „Intervall für manuelles erneutes Senden (Minuten)“ (Anfangswert: 5 Minuten) vergangen ist, können Sie nicht erneut senden. Es erscheint eine Meldung wie „Bitte warten Sie zwischen zwei erneuten Sendungen mindestens 5 Minuten.“
