@@ -40,10 +40,10 @@ Administrador: ve en los informes la recepción, la resolución, el cumplimiento
 ```
 
 ## Requisitos
-- Exment 7.0 o superior (PHP 8.2 o superior). No hacen falta extensiones de PHP adicionales.
+- Exment 7.2 o superior (PHP 8.2 o superior; Mesa de soporte 1.3.5 o superior). No hacen falta extensiones de PHP adicionales.
 - Para recibir correo hace falta un buzón de recepción (IMAP). El envío usa la [configuración del envío de correo](/es/mailsend_setting) de Exment.
 - Los procesos automáticos (recepción de correo, SLA, espera de respuesta, cierre y vencimientos de los activos) se ejecutan cada 5 minutos. Configure la [programación de tareas](/es/additional_task_schedule).
-- Las pantallas están solo en japonés.
+- Las pantallas están en japonés, inglés, alemán, español, coreano, vietnamita y chino simplificado, según el idioma de Exment de cada usuario (inglés desde la 1.2.0; los demás desde la 1.3.0).
 
 ## Instalación
 1. Instale el plugin. Desde Exment v7.2.1 se hace desde "Gestión de funciones"; en versiones anteriores, cargando el zip. Vea [Lista de plugins oficiales y paquetes](/es/plugin_official).

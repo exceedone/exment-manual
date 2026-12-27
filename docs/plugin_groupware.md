@@ -5,6 +5,7 @@ This page is for the system administrators who install and set up Groupware, and
 - **Web mail**: a mail program in the browser, like Outlook or Gmail
 - **Office**: see and edit Word (.docx), Excel (.xlsx) and PowerPoint (.pptx) files with an Office that runs in the browser ([ibisOffice](https://github.com/ibisjp/ibis-office) by ibis inc.)
 - **Chat**: talk in group rooms and rooms for two people. Voice calls for up to 4 people too (turned on in Feature Management)
+- **Calendar**: see and make events of your own, other people and organizations. Rooms and equipment can be booked too (turned on in Feature Management)
 - **Calendar links**: export your calendar as ICS. Read other calendars (an ICS URL, Google Calendar, a Microsoft 365 calendar)
 
 - Source code and docs: [exceedone/exment-plugins (groupware)](https://github.com/exceedone/exment-plugins/tree/main/groupware)
@@ -63,6 +64,8 @@ When the system admin puts it in and turns on the features, users open them from
 | Connect Microsoft 365 or Gmail mail | [When you use Microsoft 365 or Google](/plugin_groupware?id=When-you-use-Microsoft-365-or-Google) |
 | Open and edit Word, Excel and PowerPoint without downloading | [Office](/plugin_groupware?id=Office) |
 | Talk in chat, or by voice | [Chat](/plugin_groupware?id=Chat) |
+| Make events, and see other people's events | [Calendar](/plugin_groupware?id=Calendar) |
+| Book a room or equipment | [Booking rooms and equipment](/plugin_groupware?id=Booking-rooms-and-equipment) |
 | See Exment events in another calendar | [Calendar links](/plugin_groupware?id=Calendar-links) |
 | Read Google Calendar or Microsoft 365 events into Exment | [Calendar links](/plugin_groupware?id=Calendar-links) |
 | Something does not work | [Common problems](/plugin_groupware?id=Common-problems) |
@@ -151,6 +154,45 @@ Talk in group rooms and in rooms for two people. It is not used at first. Turn o
 - Only the members can read a room.
 - The users need a role group with the "Access" permission for Groupware (without it, they get 403).
 
+## Calendar
+See and make your own events and see those of other people inside Exment. Rooms and equipment can be booked too. It is off at first. Turn on **Calendar** in "Admin Setting" > "Feature Management", and it opens from "Calendar" in the menu.
+
+### What the calendar does
+- **Views**: day, week, month and list. "People" shows the events of other people side by side (up to 20 people). Japan's national holidays are shown too.
+- **Events**: a title, the date and time (or all day), a place, notes and attendees (up to 100).
+- **Repeat**: every day, weekdays, every week, every month or every year. When you change or delete one, choose "This occurrence" or "All occurrences".
+- **Replies**: attendees answer "Going", "Not going" or "Maybe".
+- **Reminder**: when the event starts, or from 5 minutes to 2 days before, the person who made it and the attendees (except those who answered "Not going") are told by the bell and by mail. If Project Management (ExmentPM) is there, its notice settings of each person are followed.
+- **Issues of Project Management**: if ExmentPM is there, the dates and due dates of its issues can be shown on the calendar.
+- **Calls**: if **Calls** is on in Feature Management, a call can be started from an event.
+
+### How to use the calendar
+1. Press "New event", or press an empty place in the calendar.
+2. Enter the title and the time, and choose attendees, rooms and a reminder if you need them.
+3. Choose "Visibility", and save.
+
+Only the person who made an event can change or delete it.
+
+### Visibility
+| Visibility | The person who made it, and the attendees | Everyone else |
+| --- | --- | --- |
+| Everyone | See everything | See everything |
+| Organization | See everything | Members of the chosen organization see everything. The others see only "Busy" |
+| Attendees only | See everything | See only "Busy" |
+| Show as busy only | See everything | See only "Busy" |
+
+"Busy" shows only the time. The title, place, notes, attendees and rooms are not shown.
+
+### Booking rooms and equipment
+1. A system administrator registers the rooms and equipment (name, kind, capacity and note) in [Rooms] > [Rooms & equipment list] of the calendar.
+2. When you make an event, choose from "Rooms & equipment" (up to 10 for one event).
+3. Press [Rooms] to see what is free and what is booked that day.
+
+- If the time overlaps another event, you are told before it is saved. You can still save after checking.
+- To refuse overlapping bookings, set "When rooms or equipment overlap" in the plugin's settings to "Do not allow saving".
+- For a repeating event, overlaps are checked up to one year ahead.
+- For a room no longer used, clear "In use (can be booked)" in the list. The earlier bookings stay.
+
 ## Calendar links
 You can see your calendar in other calendar software (export), and read other calendars into the Exment calendar. It is not used at first. Turn on **Calendar links (ICS)** in "Admin Setting" > "Feature Management" (the calendar is needed), and [Links] appears in the calendar toolbar.
 
@@ -195,9 +237,10 @@ You can see your calendar in other calendar software (export), and read other ca
 - The web mail is shown in "Admin Setting" > "[Feature Management](/feature)" as "Mail" (`exment_groupware.mail`). A system administrator chooses whether to use it, and the role groups that may use it.
 - Sites that had this plugin installed before keep it "Use" after the update. **On a newly installed site, it is "Don't use" at first**. Set "Mail" to "Use" in Feature Management (while it is "Don't use", the mail screen gives 404).
 - Office follows the setting of the File sharing feature. When File sharing is "Don't use", "Open in Office" of File sharing cannot be used.
+- The calendar is shown as "Calendar", and the links with other calendars as "Calendar links (ICS)". Both are "Don't use" at first.
 
 ## Requirements
-- Exment 7.1 or later (checked on 7.1 and 7.2) and PHP 8.2 or later. Web mail and attachments of data work on both versions.
+- Exment 7.2 or later and PHP 8.2 or later (Groupware 0.6.5 or later).
 - To open files of File sharing, an Exment with File sharing (v7.2.1 or later) is needed. Without it, only that part does not work.
 - To install ibisOffice, the PHP `zip` extension and a writable `public/` of the site (about 125 MB) are needed.
 - To use Office, a browser with WebGPU (Chrome, Edge, or Safari 26 or later) and an HTTPS site are needed.

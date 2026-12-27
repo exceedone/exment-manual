@@ -98,10 +98,10 @@ This page is for the system administrators who install and set up Support Desk, 
 
 
 ## Requirements
-- Exment 7.0 or later (PHP 8.2 or later). No extra PHP extension is needed.
+- Exment 7.2 or later (PHP 8.2 or later; Support Desk 1.3.5 or later). No extra PHP extension is needed.
 - To receive mail, a mailbox for requests (IMAP) is needed. Sending uses Exment's [Email sending settings](/mailsend_setting).
 - The automatic jobs (receiving mail, SLA, waiting for replies, closing, asset dates) run every 5 minutes. Set up the [task schedule](/additional_task_schedule).
-- The screens are in Japanese only.
+- The screens are in Japanese, English, German, Spanish, Korean, Vietnamese and Simplified Chinese, following the Exment language of each user (English from 1.2.0, the others from 1.3.0).
 
 ## Install
 1. Install the plugin. On Exment v7.2.1 or later, install it from "Feature Management"; on older versions, upload the zip. See [Official plugins and packs](/plugin_official).

@@ -5,6 +5,7 @@ Diese Seite richtet sich an Systemadministratoren, die Groupware installieren un
 - **Webmail**: ein E-Mail-Programm im Browser, ähnlich wie Outlook oder Gmail
 - **Office**: Dateien von Word (.docx), Excel (.xlsx) und PowerPoint (.pptx) mit einem Office ansehen und bearbeiten, das im Browser läuft ([ibisOffice](https://github.com/ibisjp/ibis-office) der ibis inc.)
 - **Chat**: in Gruppenräumen und Räumen für zwei Personen sprechen. Auch Sprachanrufe mit bis zu 4 Personen (in der Funktionsverwaltung einschalten)
+- **Kalender**: eigene Termine und die anderer Personen und Organisationen ansehen, eigene anlegen. Auch Räume und Geräte lassen sich buchen (in der Funktionsverwaltung einschalten)
 - **Kalenderverknüpfungen**: den eigenen Kalender als ICS exportieren. Andere Kalender (ICS-URL, Google Kalender, Kalender von Microsoft 365) einlesen
 
 - Quellcode und Beschreibung: [exceedone/exment-plugins (groupware)](https://github.com/exceedone/exment-plugins/tree/main/groupware)
@@ -85,6 +86,45 @@ Sie sprechen in Gruppenräumen und Räumen für zwei Personen. Am Anfang ist der
 - Einen Raum können nur seine Mitglieder lesen.
 - Wer den Chat nutzt, braucht eine Rollengruppe mit dem Zugriff auf das Plugin Groupware (sonst erscheint 403).
 
+## Kalender
+In Exment eigene Termine anlegen und die Termine anderer ansehen. Auch Räume und Geräte lassen sich buchen. Anfangs ist der Kalender aus. Schalten Sie unter „Administratoreinstellungen“ → „Funktionsverwaltung“ den **Kalender** ein; danach öffnen Sie ihn über „Kalender“ im Menü.
+
+### Was der Kalender kann
+- **Ansichten**: Tag, Woche, Monat und Liste. „Personen“ zeigt die Termine anderer nebeneinander (bis zu 20 Personen). Auch die japanischen Feiertage werden angezeigt.
+- **Termine**: Titel, Datum und Uhrzeit (oder ganztägig), Ort, Notiz und Teilnehmer (bis zu 100).
+- **Wiederholen**: täglich, werktags, wöchentlich, monatlich oder jährlich. Beim Ändern oder Löschen wählen Sie „Nur dieser Termin“ oder „Alle Termine der Serie“.
+- **Antworten**: Teilnehmer antworten mit „Zusagen“, „Absagen“ oder „Vielleicht“.
+- **Erinnerung**: zum Beginn oder 5 Minuten bis 2 Tage vorher, per Glocke und E-Mail, an den Ersteller und die Teilnehmer (außer an die, die abgesagt haben). Wenn die Projektverwaltung (ExmentPM) vorhanden ist, gelten deren Benachrichtigungseinstellungen der jeweiligen Person.
+- **Aufgaben der Projektverwaltung**: Wenn ExmentPM vorhanden ist, lassen sich Zeiträume und Fristen der Aufgaben im Kalender einblenden.
+- **Anrufe**: Wenn Anrufe in der Funktionsverwaltung eingeschaltet sind, lässt sich aus einem Termin ein Anruf starten.
+
+### Den Kalender verwenden
+1. Klicken Sie auf „Neuer Termin“ oder auf eine freie Stelle im Kalender.
+2. Geben Sie Titel und Zeit ein und wählen Sie bei Bedarf Teilnehmer, Räume und eine Erinnerung.
+3. Wählen Sie die „Sichtbarkeit“ und speichern Sie.
+
+Nur wer einen Termin angelegt hat, kann ihn ändern oder löschen.
+
+### Sichtbarkeit
+| Sichtbarkeit | Ersteller und Teilnehmer | Alle anderen |
+| --- | --- | --- |
+| Alle | Sehen alles | Sehen alles |
+| Organisation | Sehen alles | Mitglieder der gewählten Organisation sehen alles, die anderen nur „Beschäftigt“ |
+| Nur Teilnehmer | Sehen alles | Sehen nur „Beschäftigt“ |
+| Nur als „beschäftigt“ anzeigen | Sehen alles | Sehen nur „Beschäftigt“ |
+
+Bei „Beschäftigt“ ist nur die Zeit zu sehen, nicht Titel, Ort, Notiz, Teilnehmer oder Räume.
+
+### Räume und Geräte buchen
+1. Ein Systemadministrator trägt im Kalender unter [Räume] → [Liste der Räume & Geräte] die Räume und Geräte ein (Name, Art, Plätze, Notiz).
+2. Beim Anlegen eines Termins wählen Sie unter „Räume & Geräte“ aus (bis zu 10 je Termin).
+3. Mit [Räume] sehen Sie, was an dem Tag frei und was gebucht ist.
+
+- Überschneidet sich die Zeit mit einem anderen Termin, werden Sie vor dem Speichern gewarnt. Nach der Prüfung können Sie trotzdem speichern.
+- Sollen sich überschneidende Buchungen nicht gespeichert werden, stellen Sie in den Plugin-Einstellungen „Wenn sich Räume oder Geräte überschneiden“ auf „Speichern nicht zulassen“.
+- Bei Serienterminen werden Überschneidungen bis zu einem Jahr im Voraus geprüft.
+- Bei einem nicht mehr genutzten Raum entfernen Sie in der Liste „In Gebrauch (buchbar)“. Frühere Buchungen bleiben erhalten.
+
 ## Kalenderverknüpfungen
 Sie können Ihren Kalender in anderen Kalenderprogrammen ansehen (Export) und andere Kalender in den Kalender von Exment einlesen. Am Anfang ist das nicht in Gebrauch. Wenn Sie unter „Administratoreinstellungen“ → „Funktionsverwaltung“ **Kalenderverknüpfungen (ICS)** einschalten (der Kalender ist nötig), erscheint in der Werkzeugleiste des Kalenders [Verknüpfungen].
 
@@ -127,9 +167,10 @@ Sie können Ihren Kalender in anderen Kalenderprogrammen ansehen (Export) und an
 - Webmail erscheint unter „Administratoreinstellungen“ → „[Funktionsverwaltung](/de/feature)“ als „E-Mail“ (`exment_groupware.mail`). Ein Systemadministrator wählt „Verwenden“ oder „Nicht verwenden“ und die Rollengruppen, die es nutzen dürfen.
 - Auf Websites, die dieses Plugin schon vorher installiert hatten, bleibt es nach der Aktualisierung auf „Verwenden“. **Auf neu installierten Websites ist der Anfangszustand „Nicht verwenden“**. Stellen Sie deshalb in der Funktionsverwaltung „E-Mail“ auf „Verwenden“ (solange es auf „Nicht verwenden“ steht, antwortet die E-Mail-Seite mit 404).
 - Office richtet sich nach der Einstellung der Funktion Dateifreigabe. Wenn die Dateifreigabe auf „Nicht verwenden“ steht, lässt sich „In Office öffnen“ der Dateifreigabe nicht verwenden.
+- Der Kalender erscheint als „Kalender“, die Verknüpfung mit anderen Kalendern als eigener Eintrag. Beide stehen anfangs auf „Nicht verwenden“.
 
 ## Voraussetzungen
-- Exment 7.1 oder neuer (geprüft mit 7.1 und 7.2) und PHP 8.2 oder neuer. Webmail und die Anhänge von Daten laufen mit beiden Versionen.
+- Exment 7.2 oder neuer und PHP 8.2 oder neuer (Groupware 0.6.5 oder neuer).
 - Um Dateien der Dateifreigabe zu öffnen, brauchen Sie ein Exment mit Dateifreigabe (ab v7.2.1). Ohne sie arbeitet nur dieser Teil nicht.
 - Für die Installation von ibisOffice brauchen Sie die PHP-Erweiterung `zip` und ein beschreibbares `public/` der Website (etwa 125 MB).
 - Für Office brauchen Sie einen Browser mit WebGPU (Chrome, Edge oder Safari ab 26) und eine Website mit HTTPS.
