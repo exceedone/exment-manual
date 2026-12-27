@@ -3,7 +3,7 @@ Ein Plugin ist ein Programm, das Exment um Funktionen erweitert.
 Diese Seite erklärt die Arten von Plugins sowie das Hochladen, Einstellen, Löschen und die Berechtigungen.
 
 - Wenn Sie gleich wissen möchten, wie man ein Plugin installiert, lesen Sie „[Verwaltung](/de/plugin?id=Verwaltung)“.
-- Die offiziellen Plugins von Exceed One stehen unter [Offizielle Plugins](/de/plugin_official).
+- Die offiziellen Plugins von Kajitori stehen unter [Offizielle Plugins](/de/plugin_official).
 - Wenn Sie selbst ein Plugin entwickeln möchten, lesen Sie [Plugin-Entwicklung](/de/plugin_quickstart).
 
 ## Was ist ein Plugin
@@ -180,7 +180,7 @@ Setzen Sie künftig „Schaltfläche“ oder „Ereignis“ ein.
 
 
 ## Offizielle Plugins
-Das sind die offiziellen Plugins, die Exceed One entwickelt und unterstützt. Sie können sie auf GitHub unter [exceedone/exment-plugins](https://github.com/exceedone/exment-plugins) herunterladen.  
+Das sind die offiziellen Plugins, die Kajitori entwickelt und unterstützt. Sie können sie auf GitHub unter [exceedone/exment-plugins](https://github.com/exceedone/exment-plugins) herunterladen.  
 Die Installation steht unter [Offizielle Plugins](/de/plugin_official).
 
 | Plugin | Was es kann |

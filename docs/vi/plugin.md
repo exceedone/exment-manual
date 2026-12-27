@@ -3,7 +3,7 @@ Plugin là chương trình để thêm chức năng cho Exment.
 Trang này giải thích các loại plugin và cách tải lên, thiết lập, xóa, phân quyền.
 
 - Nếu muốn biết ngay cách cài, vui lòng xem "[Cách quản lý](/vi/plugin?id=cách-quản-lý)".
-- Về plugin chính thức do Exceed One làm, vui lòng xem [Plugin chính thức](/vi/plugin_official).
+- Về plugin chính thức do Kajitori làm, vui lòng xem [Plugin chính thức](/vi/plugin_official).
 - Nếu tự làm plugin, vui lòng xem [Cách phát triển plugin](/vi/plugin_quickstart).
 
 ## Plugin là gì
@@ -186,7 +186,7 @@ Từ nay, hãy cài đặt bằng "Nút" hoặc "Sự kiện".
 
 
 ## Plugin chính thức
-Đây là các plugin chính thức do Exceed One làm và hỗ trợ. Tải được từ [exceedone/exment-plugins](https://github.com/exceedone/exment-plugins) trên GitHub.  
+Đây là các plugin chính thức do Kajitori làm và hỗ trợ. Tải được từ [exceedone/exment-plugins](https://github.com/exceedone/exment-plugins) trên GitHub.  
 Cách cài vui lòng xem [Plugin chính thức](/vi/plugin_official).
 
 | Plugin | Chức năng |

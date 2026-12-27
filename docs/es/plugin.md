@@ -3,7 +3,7 @@ Un plugin es un programa que añade funciones a Exment.
 En esta página se explican los tipos de plugin y cómo cargarlos, configurarlos, eliminarlos y darles permisos.
 
 - Si quiere saber enseguida cómo instalarlos, vea "[Cómo administrarlos](/es/plugin?id=Cómo-administrarlos)".
-- Para los plugins oficiales creados por Exceed One, vea [Plugins oficiales](/es/plugin_official).
+- Para los plugins oficiales creados por Kajitori, vea [Plugins oficiales](/es/plugin_official).
 - Si va a crear un plugin usted mismo, vea [Cómo crear un plugin](/es/plugin_quickstart).
 
 ## Qué es un plugin
@@ -180,7 +180,7 @@ A partir de ahora, impleméntelo con "Botón" o "Evento".
 
 
 ## Plugins oficiales
-Son los plugins oficiales, creados y mantenidos por Exceed One. Se pueden descargar de [exceedone/exment-plugins](https://github.com/exceedone/exment-plugins) en GitHub.  
+Son los plugins oficiales, creados y mantenidos por Kajitori. Se pueden descargar de [exceedone/exment-plugins](https://github.com/exceedone/exment-plugins) en GitHub.  
 Para la forma de instalarlos, vea [Plugins oficiales](/es/plugin_official).
 
 | Plugin | Qué permite hacer |

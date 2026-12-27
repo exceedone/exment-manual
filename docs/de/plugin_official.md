@@ -1,5 +1,5 @@
 # Liste der offiziellen Plugins und Pakete
-Offizielle Plugins sind kostenlose Plugins für Exment. Exceed One entwickelt, testet und unterstützt sie. Der Quellcode aller Plugins ist öffentlich ([exceedone/exment-plugins](https://github.com/exceedone/exment-plugins), GPL-3.0).  
+Offizielle Plugins sind kostenlose Plugins für Exment. Kajitori entwickelt, testet und unterstützt sie. Der Quellcode aller Plugins ist öffentlich ([exceedone/exment-plugins](https://github.com/exceedone/exment-plugins), GPL-3.0).  
 Pakete sind Sammlungen von Tabellen, Ansichten und Dashboards für ein Arbeitsgebiet, die in Exment selbst enthalten sind. Sie werden angelegt, wenn Sie sie in der „Funktionsverwaltung“ verwenden. Viele offizielle Plugins sind Fachanwendungen, die auf einem Paket aufbauen.  
 Diese Seite richtet sich an Systemadministratoren, die offizielle Plugins und Pakete auswählen, installieren und aktualisieren.
 

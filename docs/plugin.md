@@ -12,7 +12,7 @@ This page is for system administrators who install and use plugins. It explains 
 > A plugin is a program that runs on the server with the same rights as Exment. Install only plugins from people you know and trust.
 
 - To see how to install one right away, see "[Management method](/plugin?id=management-method)".
-- For the official plugins made by Exceed One, see [Official plugins](/plugin_official).
+- For the official plugins made by Kajitori, see [Official plugins](/plugin_official).
 - To make a plugin yourself, see the [Developer guide](/developer) and [Your first plugin in 10 minutes](/plugin_first).
 
 ## What is a plugin
@@ -201,7 +201,7 @@ From now on, please implement with a "button" or an "event".
 
 
 ## Official plugins
-Official plugins are made and supported by Exceed One. From Exment v7.2.1 they come with Exment and are installed from Feature Management. For an older Exment, download them from the Releases of [exceedone/exment-plugins](https://github.com/exceedone/exment-plugins) on GitHub.  
+Official plugins are made and supported by Kajitori. From Exment v7.2.1 they come with Exment and are installed from Feature Management. For an older Exment, download them from the Releases of [exceedone/exment-plugins](https://github.com/exceedone/exment-plugins) on GitHub.  
 For how to install them, see [Official plugins](/plugin_official).
 
 | Plugin | What it does |

@@ -1,6 +1,6 @@
 # Quản lý dự án (plugin chính thức)
 
-"Quản lý dự án" là **plugin chính thức** của Exment do Exceed One phát triển, kiểm thử và hỗ trợ.  
+"Quản lý dự án" là **plugin chính thức** của Exment do Kajitori phát triển, kiểm thử và hỗ trợ.  
 Plugin quản lý dự án và ticket (vấn đề) trên các bảng của Exment. Miễn phí.  
 Trang này dành cho quản trị viên hệ thống cài đặt và thiết lập Quản lý dự án, và cho người thực hiện dự án. Nếu mới dùng lần đầu, hãy đọc theo thứ tự [Cài đặt](/vi/plugin_pm) → [Bắt đầu sử dụng](/vi/plugin_pm) → [Cách sử dụng](/vi/plugin_pm).
 

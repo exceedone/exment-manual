@@ -107,7 +107,7 @@ EXMENT_SITE_THEME=ExmentThemeCorporate
 ログイン画面の背景の色と画像は、これまでどおり[ログイン設定](/ja/login_setting)で変更します。外観の「ログインの画面」に、ログイン設定へのリンクがあります。
 
 ## 公式テーマ Corporate（企業）
-エクシード・ワンが提供するテーマのプラグインです（プラグイン名 `ExmentThemeCorporate`）。会社のサイトや社内ポータル向けの見た目にします。
+カジトリが提供するテーマのプラグインです（プラグイン名 `ExmentThemeCorporate`）。会社のサイトや社内ポータル向けの見た目にします。
 
 ![Corporate のダッシュボード](img/site_theme/corporate_dashboard.png)
 

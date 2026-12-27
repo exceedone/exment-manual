@@ -1,6 +1,6 @@
 # Project Management (official plugin)
 
-"Project Management" is an **official plugin** of Exment, made, tested and supported by Exceed One.  
+"Project Management" is an **official plugin** of Exment, made, tested and supported by Kajitori.  
 It manages projects and tickets (issues) on Exment's own tables. It is free.  
 This page is for the system administrators who install and set it up, and for the people who run projects with it. If you are new, read [Install](#install) → [Getting started](#getting-started) → [How to use](#how-to-use) in this order.
 

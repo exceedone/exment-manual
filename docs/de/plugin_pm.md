@@ -1,6 +1,6 @@
 # Projektverwaltung (offizielles Plugin)
 
-Die „Projektverwaltung“ ist ein **offizielles Plugin** für Exment. Exceed One entwickelt, testet und unterstützt es.  
+Die „Projektverwaltung“ ist ein **offizielles Plugin** für Exment. Kajitori entwickelt, testet und unterstützt es.  
 Damit verwalten Sie Projekte und Tickets (Aufgaben) auf den Tabellen von Exment. Das Plugin ist kostenlos.  
 Diese Seite richtet sich an Systemadministratoren, die die Projektverwaltung installieren und einrichten, und an alle, die Projekte voranbringen. Wenn Sie neu sind, lesen Sie in dieser Reihenfolge: [Installation](#installation) → [Erste Einstellungen](#erste-einstellungen) → [Bedienung](#bedienung).
 
