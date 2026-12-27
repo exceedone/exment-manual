@@ -17,7 +17,8 @@ EXMENT_ARCHIVE_MAIL_ATTACHMENT=1
 
 ## Windows
 - 암호화된 zip 파일을 만들기 위해 7-zip을 설치합니다.  
-[7-zip](https://sevenzip.osdn.jp/)
+[7-Zip](https://www.7-zip.org/)
+- 7-Zip을 "C:\Program Files\7-Zip"이 아닌 곳에 설치한 경우에는 `.env`의 `EXMENT_7ZIP_DIR`에 7z.exe가 있는 폴더를 설정하십시오.
 
 ## Linux
 - yum 등 OS의 패키지 명령으로 zip을 설치합니다.

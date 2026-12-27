@@ -31,7 +31,7 @@ Laden Sie je nach Umgebung die folgende Datei herunter.
 - In allen anderen Fällen : ExmentUpdateLinux.sh
 
 > Die Shell-Datei für das Update wurde aktualisiert. Bitte sehen Sie unter [Update](/de/update) nach und tauschen Sie die Datei aus.  
-Prüfen Sie, ob in der 2. Zeile der Shell-Datei die Version „v1.1.0“ oder höher steht.
+Prüfen Sie, ob in der 2. Zeile der Shell-Datei die Version „v1.4.0“ oder höher steht (ab v1.4.0 wird die Datenbank auch auf einer Produktivseite ohne Halt aktualisiert; siehe [If you update automatically](/update_auto_force), Englisch). Für Exment 6.2, 7.0 und 7.1 verwenden Sie „v1.4.1“ oder höher. Für Windows ist es `v1.4.2` oder höher.
 
 **(2) Das Skript für die Update-Prüfung herunterladen**
 

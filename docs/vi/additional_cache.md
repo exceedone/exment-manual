@@ -27,5 +27,7 @@ EXMENT_USE_CACHE=true
 php artisan cache:clear
 ~~~
 
+- Từ v7.2.3, cũng dùng được "php artisan exment:cache-clear", lệnh chỉ xóa cache của Exment. Hãy chạy lệnh này khi Exment chạy trên nhiều máy chủ, hoặc khi cơ sở dữ liệu đã được thay đổi từ bên ngoài Exment. Cache của tất cả máy chủ sẽ được cập nhật.
+
 
 [←Quay lại danh sách thiết lập bổ sung](/vi/quickstart_more)

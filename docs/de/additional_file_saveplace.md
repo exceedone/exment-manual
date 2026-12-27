@@ -391,6 +391,8 @@ Exment verwaltet eigene Treiber mit der Funktion des [Dateisystems von Laravel](
 Deshalb unterstützt die Dateiverwaltung von Exment nur Dienste, für die es ein Dateisystem von Laravel gibt. (Oder Sie müssen den Treiber selbst bereitstellen.)
 
 ### Entwicklung
+※Die Schritte für Dropbox auf dieser Seite gelten für eine ältere Version. Zugriffstoken von Dropbox laufen heute nach etwa 4 Stunden ab. Die aktuellen Schritte finden Sie auf der englischen Seite: [How to develop](/additional_file_saveplace?id=how-to-develop).
+
 Als Beispiel wird hier erklärt, wie Sie Dropbox als Upload-Ziel der Dateien einrichten.  
 ※Zu den Einstellungen auf der Seite von Dropbox siehe [Referenz: So erhalten Sie das Zugriffstoken von Dropbox](/de/additional_file_saveplace?id=Referenz:-So-erhalten-Sie-das-Zugriffstoken-von-Dropbox).  
 

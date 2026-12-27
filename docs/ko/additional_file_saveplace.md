@@ -391,6 +391,8 @@ Exment에서는 [Laravel의 파일 시스템](https://readouble.com/laravel/12.x
 그래서 Laravel의 파일 시스템이 준비되어 있는 서비스만 Exment의 파일 관리에 대응합니다. (또는 직접 드라이버를 준비해야 합니다.)
 
 ### 개발 방법
+※ 이 페이지의 Dropbox 절차는 이전 버전용입니다. 지금 Dropbox의 액세스 토큰은 약 4시간이면 만료됩니다. 현재의 절차는 영어 페이지 [How to develop](/additional_file_saveplace?id=how-to-develop)를 보십시오.
+
 여기서는 예로, 파일의 업로드 위치를 Dropbox로 하는 방법을 설명합니다.  
 ※ Dropbox 쪽의 설정은 [참고: Dropbox의 액세스 토큰 가져오는 방법](/ko/additional_file_saveplace?id=참고:-Dropbox의-액세스-토큰-가져오는-방법)을 확인하십시오.  
 

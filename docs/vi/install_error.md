@@ -13,7 +13,7 @@ Khi chạy lệnh "php artisan exment:install", có thể xảy ra lỗi như sa
 - Nguyên nhân: xảy ra khi phiên bản MySQL thấp hơn 5.7.7.
 - Cách xử lý: hãy nâng MySQL lên phiên bản 8.0 trở lên.
 
-## Sau lần cài đặt đầu tiên, khi truy cập màn hình quản trị thì xảy ra lỗi "SQLSTATE[HY000][202] Permission denied"
+## Sau lần cài đặt đầu tiên, khi truy cập màn hình quản trị thì xảy ra lỗi "SQLSTATE[HY000] [2002] Permission denied"
 Khi Apache truy cập MySQL, có thể cần thiết lập SELinux (chức năng bảo mật của Linux).  
 Khi gặp lỗi này, hãy chạy lệnh sau.
 

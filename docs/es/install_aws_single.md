@@ -1,4 +1,5 @@
 # Creación del entorno en AWS: configuración simple
+※Los pasos de esta página son para Amazon Linux 2. Los pasos actuales (para Amazon Linux 2023) están en la página en inglés: [Environment construction with AWS - single configuration](/install_aws_single).  
 Estos son los pasos para instalar Exment en Amazon Linux2 de AWS.  
 Se empieza por la instalación del servidor web y se crea todo desde cero.  
 Este procedimiento es para **una configuración sencilla, con 1 servidor web**.  

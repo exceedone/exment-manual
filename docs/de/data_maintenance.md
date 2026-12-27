@@ -1,7 +1,7 @@
 # Datenpflege
 In diesem Bildschirm bereinigt der Administrator einer Tabelle die Daten der Tabelle auf einmal. Sie öffnen „Datenpflege“ über „Tabellen-Detaileinstellungen“ oben rechts im Bildschirm der Tabelle (die URL ist `/data_maintenance/(Tabellenname)`).
 
-※ Diesen Bildschirm gibt es ab Exment v7.3.0.  
+※ Diesen Bildschirm gibt es ab Exment v7.2.6.  
 ※ Stellen Sie „Datenpflege“ in der „Funktionsverwaltung“ auf „Verwenden“. Am Anfang steht es auf „Nicht verwenden“.  
 ※ Diesen Bildschirm können Benutzer verwenden, die für die Tabelle die Berechtigung „Tabelleneinstellungen“ haben (einschließlich Systemadministratoren).
 

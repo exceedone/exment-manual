@@ -13,7 +13,7 @@ Wenn Sie den Befehl „php artisan exment:install“ ausführen, kann ein Fehler
 - Ursache: Der Fehler tritt auf, wenn die MySQL-Version älter als 5.7.7 ist.
 - Abhilfe: Aktualisieren Sie MySQL auf Version 8.0 oder höher.
 
-## Nach der ersten Installation tritt beim Aufruf der Verwaltungsseite der Fehler „SQLSTATE[HY000][202] Permission denied“ auf
+## Nach der ersten Installation tritt beim Aufruf der Verwaltungsseite der Fehler „SQLSTATE[HY000] [2002] Permission denied“ auf
 Wenn Apache auf MySQL zugreift, kann eine Einstellung von SELinux (einer Sicherheitsfunktion von Linux) nötig sein.  
 Wenn dieser Fehler auftritt, führen Sie bitte den folgenden Befehl aus.
 

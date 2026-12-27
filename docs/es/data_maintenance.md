@@ -1,7 +1,7 @@
 # Mantenimiento de datos
 Es la pantalla en la que el administrador de una tabla ordena de una vez los datos de la tabla. Se abre con "Mantenimiento de datos" desde "Configuración detallada de la tabla", arriba a la derecha de la pantalla de la tabla (la URL es `/data_maintenance/(nombre de la tabla)`).
 
-Nota: esta pantalla se puede usar desde Exment v7.3.0.  
+Nota: esta pantalla se puede usar desde Exment v7.2.6.  
 Nota: en "Gestión de funciones", configure "Mantenimiento de datos" para usarlo. Al principio está en "No usar".  
 Nota: pueden usar esta pantalla los usuarios con el permiso "Configuración de la tabla" de esa tabla (incluidos los administradores del sistema).
 

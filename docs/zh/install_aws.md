@@ -1,4 +1,5 @@
 # (面向高级用户、测试版)用 AWS 搭建环境-冗余结构
+※本页的步骤适用于 Amazon Linux 2。目前的步骤（适用于 Amazon Linux 2023）请看英语页面 [(For advanced users, beta version) Environment construction with AWS - Redundant configuration](/install_aws)。  
 这是在 AWS 的 Amazon Linux2 上安装 Exment 的步骤。  
 从安装 Web 服务器开始，从零搭建。  
 本步骤是**Web 服务器冗余化（使用多台）的结构**。  
@@ -300,7 +301,7 @@ sudo usermod -a -G apache ec2-user
 
 ~~~
 cd /var/www
-sudo wget https://exment.net/downloads/ja/exment.zip
+sudo wget https://exment.net/downloads/en/exment.zip
 sudo unzip exment.zip
 sudo rm exment.zip -f
 cd exment

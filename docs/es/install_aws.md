@@ -1,4 +1,5 @@
 # (Para usuarios avanzados, versión beta) Creación del entorno en AWS: configuración redundante
+※Los pasos de esta página son para Amazon Linux 2. Los pasos actuales (para Amazon Linux 2023) están en la página en inglés: [(For advanced users, beta version) Environment construction with AWS - Redundant configuration](/install_aws).  
 Estos son los pasos para instalar Exment en Amazon Linux2 de AWS.  
 Se empieza por la instalación del servidor web y se crea todo desde cero.  
 Este procedimiento es para **una configuración con el servidor web redundante (varios servidores)**.  

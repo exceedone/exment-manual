@@ -31,7 +31,7 @@ Linux 和 Windows 的步骤不同。
 - 其他情况 : ExmentUpdateLinux.sh
 
 > 进行更新的 shell 已经更新，请查看[更新](/zh/update)并替换。  
-请确认 shell 文件的第 2 行写着“v1.1.0”以上的版本。
+请确认 shell 文件的第 2 行写着“v1.4.0”以上的版本（从 v1.4.0 起，在正式站点上也不会中途停止，会更新数据库。请看 [If you update automatically（英语）](/update_auto_force)）。Exment 6.2、7.0、7.1 的站点请使用“v1.4.1”以上。Windows 用的是 `v1.4.2` 以上。
 
 **(2) 下载检查更新用的批处理**
 

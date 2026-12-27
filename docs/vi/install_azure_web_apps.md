@@ -280,7 +280,7 @@ az webapp deploy --resource-group <resource-group-name> --name <app-name> --src-
 - Giới hạn kích thước zip là 2.048 MB.
 - Cũng có thể dùng cách deploy khác, như GitHub Actions.
 
-※Bạn cũng có thể dùng zip cho [Cài đặt đơn giản](/vi/quickstart_easy) (`https://exment.net/downloads/ja/exment.zip`). Khi giải nén sẽ có thư mục `exment`. Đặt `default` vào đó, nén nội dung của thư mục `exment` thành zip rồi deploy.
+※Bạn cũng có thể dùng zip cho [Cài đặt đơn giản](/vi/quickstart_easy) (`https://exment.net/downloads/en/exment.zip`). Khi giải nén sẽ có thư mục `exment`. Đặt `default` vào đó, nén nội dung của thư mục `exment` thành zip rồi deploy.
 
 ### 6. Cài đặt
 Mở SSH bằng "Development Tools" → "SSH" → "Go" của Web app, và chạy các lệnh sau.

@@ -391,6 +391,8 @@ Exment 使用 [Laravel 的文件系统](https://readouble.com/laravel/12.x/ja/fi
 因此，只有提供了 Laravel 文件系统的服务，才能用于 Exment 的文件管理。（或者，需要自己准备驱动。）
 
 ### 开发方法
+※本页的 Dropbox 步骤适用于旧版本。现在 Dropbox 的访问令牌约 4 小时后就会失效。目前的步骤请看英语页面 [How to develop](/additional_file_saveplace?id=how-to-develop)。
+
 这里以把文件的上传位置设为 Dropbox 为例进行说明。  
 ※Dropbox 一侧的设置，请查看[参考：取得 Dropbox 访问令牌的方法](/zh/additional_file_saveplace?id=参考：取得-Dropbox-访问令牌的方法)。  
 

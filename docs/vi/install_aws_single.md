@@ -124,7 +124,7 @@ sudo usermod -a -G apache ec2-user
 
 ~~~
 cd /var/www
-sudo wget https://exment.net/downloads/ja/exment.zip
+sudo wget https://exment.net/downloads/en/exment.zip
 sudo unzip exment.zip
 sudo rm exment.zip -f
 cd exment

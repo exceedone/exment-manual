@@ -27,5 +27,7 @@ EXMENT_USE_CACHE=true
 php artisan cache:clear
 ~~~
 
+- From v7.2.3, "php artisan exment:cache-clear", which deletes only the cache of Exment, can also be used. Run this one when Exment runs on several servers, or after the database was changed from outside Exment. The cache of every server is renewed.
+
 
 [←Back to list of additional settings](/quickstart_more)

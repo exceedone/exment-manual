@@ -1,4 +1,5 @@
 # 用 AWS 搭建环境-单机结构
+※本页的步骤适用于 Amazon Linux 2。目前的步骤（适用于 Amazon Linux 2023）请看英语页面 [Environment construction with AWS - single configuration](/install_aws_single)。  
 这是在 AWS 的 Amazon Linux2 上安装 Exment 的步骤。  
 从安装 Web 服务器开始，从零搭建。  
 本步骤是**简单的、只有 1 台 Web 服务器的结构**。  
@@ -146,7 +147,7 @@ sudo yum -y install mysql-community-client
 
 ~~~
 cd /var/www
-sudo wget https://exment.net/downloads/ja/exment.zip
+sudo wget https://exment.net/downloads/en/exment.zip
 sudo unzip exment.zip
 sudo rm exment.zip -f
 cd exment

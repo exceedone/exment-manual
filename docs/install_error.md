@@ -13,7 +13,7 @@ When the command "php artisan exment:install" is executed, the following error m
 - Cause: it occurs when the MySQL version is lower than 5.7.7.
 - What to do: update MySQL to version 8.0 or higher.
 
-## SQLSTATE [HY000] [202] Permission denied" error occurs when accessing the management screen after initial installation
+## The error "SQLSTATE[HY000] [2002] Permission denied" occurs when accessing the management screen after initial installation
 To access MySQL from Apache, a setting of SELinux (a security feature of Linux) may be required.  
 When this error occurs, run the following command.
 

@@ -180,7 +180,7 @@ dnf -y install mysql-community-client
 
 ~~~
 cd /var/www
-wget https://exment.net/downloads/ja/exment.zip
+wget https://exment.net/downloads/en/exment.zip
 unzip exment.zip
 rm exment.zip -f
 cd exment

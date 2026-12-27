@@ -13,7 +13,7 @@
 - 原因：MySQL 的版本低于 5.7.7 时会出现。
 - 处理：请把 MySQL 升级到 8.0 以上。
 
-## 首次安装后，访问管理页面时出现“SQLSTATE[HY000][202] Permission denied”错误
+## 首次安装后，访问管理页面时出现“SQLSTATE[HY000] [2002] Permission denied”错误
 从 Apache 访问 MySQL 时，有时需要设置 SELinux（Linux 的安全功能）。  
 出现这个错误时，请执行下面的命令。
 
