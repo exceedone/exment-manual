@@ -352,6 +352,9 @@ A column set to YES for both "Unique" and "Index Enabled" in the custom column s
 How to write a value on import differs with the kind of the custom column.  
 Check the contents below.
 
+**An empty cell means "make it empty".** When a registered record is updated and a cell is empty, the present value is erased. For a file or image column, the file is taken off the record.  
+Delete the whole column from the file to import when its values should not change. A column that is not in the file keeps its present values.
+
 ##### Select (Save Value and Label)  
 Enter the "value" registered in the database, or the "label" shown on the screen.  
 

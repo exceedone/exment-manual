@@ -313,6 +313,9 @@ Las columnas configuradas como "Único" en la configuración de columnas persona
 La forma de escribir el valor al importar cambia según el tipo de la columna personalizada.  
 Consulte lo siguiente.
 
+**Una celda vacía significa «dejar vacío».** Si al actualizar un registro existente una celda está vacía, se borra el valor actual. En una columna de archivo o imagen, el archivo se quita del registro.  
+Si no quiere cambiar los valores de una columna, elimine la columna entera del archivo de importación. Las columnas que no están en el archivo conservan sus valores actuales.
+
 ##### Selección (guardar valor y etiqueta)  
 Introduzca el "valor" que se registra en la base de datos o la "etiqueta" que aparece en la pantalla.  
 
