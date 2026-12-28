@@ -1,5 +1,7 @@
 # Gói quản lý hợp đồng
-Gói này quản lý các hợp đồng của công ty (hợp đồng với đối tác, thuê, bảo trì, giấy phép phần mềm, v.v.) cùng các sửa đổi và biên bản ghi nhớ (Exment 7.4). Bật "Sử dụng" cho "Quản lý hợp đồng" trong "Cài đặt quản trị" → "Quản lý tính năng" thì gói được thêm vào. Cách thêm, cập nhật và hoàn tác, vui lòng xem [Gói](/vi/pack).
+> **Gói này chưa được phát hành.** Không dùng được trên Exment 7.3 hiện tại.
+
+Gói này quản lý các hợp đồng của công ty (hợp đồng với đối tác, thuê, bảo trì, giấy phép phần mềm, v.v.) cùng các sửa đổi và biên bản ghi nhớ. Bật "Sử dụng" cho "Quản lý hợp đồng" trong "Cài đặt quản trị" → "Quản lý tính năng" thì gói được thêm vào. Cách thêm, cập nhật và hoàn tác, vui lòng xem [Gói](/vi/pack).
 
 ## Những gì được thêm
 | Bảng | Nội dung |

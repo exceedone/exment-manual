@@ -43,14 +43,12 @@ Every table shows only the rows the person can see.
 | --- | --- |
 | Put it in for the first time | [Install and first settings](/plugin_ga?id=Install-and-first-settings) |
 | Deal with items near or past their date | [How to use](/plugin_ga?id=How-to-use) |
-| Manage contracts | [Contract management pack](/pack_contract) |
-| Manage inspections, filings, bookings | [General affairs pack](/pack_general) |
 | Update, or undo | [Update and undo](/plugin_ga?id=Update-and-undo) |
 | Something does not work | [FAQ](/plugin_ga?id=FAQ) |
 
 ## Requirements
 - Exment 7.3.0 or later (PHP 8.2 or later)
-- Contracts and documents are tables of the [contract management pack](/pack_contract), inspection schedules of the [general affairs pack](/pack_general) (both Exment 7.4), and asset maintenance of the [asset management pack](/pack_asset). On Exment 7.3, only the tables that are there (such as asset maintenance) are shown.
+- On the current Exment 7.3, it shows the asset maintenance of the [asset management pack](/pack_asset).
 
 ## Install and first settings
 Note: being prepared for release. Once released, it is installed like the other official plugins, from "Free official plugins" of Feature Management or from [GitHub Releases](https://github.com/exceedone/exment-plugins/releases) ([Official plugins and packs](/plugin_official)).
@@ -75,11 +73,9 @@ Note: being prepared for release. Once released, it is installed like the other 
 ## FAQ
 | Problem | Where to look |
 | --- | --- |
-| Contracts and inspections are not shown | Is it Exment 7.4, with the contract management pack and the general affairs pack added? On Exment 7.3, only asset maintenance is shown |
+| Contracts and inspections are not shown | On Exment 7.3, only asset maintenance is shown |
 | Asset maintenance is not shown | Does the assets table have the column "Next maintenance"? |
 | Staff cannot open the app | Did you press [Give these role groups the permission] on the home? |
 
 ## Related
-- [Contract management pack](/pack_contract)
-- [General affairs pack](/pack_general)
 - [Asset management pack](/pack_asset)

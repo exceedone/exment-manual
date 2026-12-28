@@ -56,7 +56,7 @@ php artisan exment:checkrequire
 ```
 
 ### Kiểm tra biểu mẫu và view bị hỏng do nhập template
-Trên trang đã nhập lại cùng một template (với tên bảng khác) cho đến bản 7.3.5, biểu mẫu và view của bảng trước có thể đã chuyển sang bảng mới, và các cột có thể bị xếp lặp lại 2, 3 lần. Quản trị viên của những trang như vậy hãy chạy lệnh sau sau khi nâng lên 7.3.6 hoặc 7.4.0.
+Trên trang đã nhập lại cùng một template (với tên bảng khác) cho đến bản 7.3.5, biểu mẫu và view của bảng trước có thể đã chuyển sang bảng mới, và các cột có thể bị xếp lặp lại 2, 3 lần. Quản trị viên của những trang như vậy hãy chạy lệnh sau sau khi nâng lên 7.3.6 trở lên.
 
 ```
 php artisan exment:check-template-views {--fix} {--table=tên_bảng}
@@ -339,7 +339,7 @@ php artisan exment:patchdata {hành động thực hiện}
 ### Kiểm tra kết nối cơ sở dữ liệu
 Kiểm tra xem có đang kết nối với cơ sở dữ liệu hay không.  
 Nếu đang kết nối, lệnh hiển thị "Connected" và kết thúc với mã thoát 0; nếu chưa kết nối, lệnh hiển thị "Not Connected" và kết thúc với mã thoát khác 0 (1).  
-(Từ v7.3.13 và v8.0.0. Đến v7.3.12 thì ngược lại: trả về 1 nếu đang kết nối, 0 nếu chưa kết nối.)
+(Từ v7.3.13. Đến v7.3.12 thì ngược lại: trả về 1 nếu đang kết nối, 0 nếu chưa kết nối.)
 
 ```
 php artisan exment:check-connection

@@ -1,5 +1,7 @@
 # General affairs pack
-A pack to manage bookings of meeting rooms, company cars and equipment, the deadlines of filings and renewals, and the inspection schedules of buildings and facilities (Exment 7.4). Set "General affairs" to "Use" in "Settings: System" ("Admin Setting" on sites used since older versions) → "Feature Management" to add it. For how to add, update and undo it, see [Packs](/pack).
+> **This pack is not released yet.** It cannot be used with the current Exment 7.3.
+
+A pack to manage bookings of meeting rooms, company cars and equipment, the deadlines of filings and renewals, and the inspection schedules of buildings and facilities. Set "General affairs" to "Use" in "Settings: System" ("Admin Setting" on sites used since older versions) → "Feature Management" to add it. For how to add, update and undo it, see [Packs](/pack).
 
 ## What it adds
 | Table | Contents |

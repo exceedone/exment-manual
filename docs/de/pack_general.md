@@ -1,5 +1,7 @@
 # Paket Verwaltung
-Ein Paket zur Verwaltung der Buchungen von Besprechungsräumen, Firmenwagen und Geräten, der Fristen für Meldungen und Verlängerungen sowie der Prüftermine für Gebäude und Anlagen (Exment 7.4). Es wird hinzugefügt, wenn Sie unter „Administratoreinstellungen“ → „Funktionsverwaltung“ „Verwaltung“ auf „Verwenden“ stellen. Wie Sie es hinzufügen, aktualisieren und rückgängig machen, steht unter [Pakete](/de/pack).
+> **Dieses Paket ist noch nicht veröffentlicht.** Mit dem aktuellen Exment 7.3 kann es nicht verwendet werden.
+
+Ein Paket zur Verwaltung der Buchungen von Besprechungsräumen, Firmenwagen und Geräten, der Fristen für Meldungen und Verlängerungen sowie der Prüftermine für Gebäude und Anlagen. Es wird hinzugefügt, wenn Sie unter „Administratoreinstellungen“ → „Funktionsverwaltung“ „Verwaltung“ auf „Verwenden“ stellen. Wie Sie es hinzufügen, aktualisieren und rückgängig machen, steht unter [Pakete](/de/pack).
 
 ## Was hinzugefügt wird
 | Tabelle | Inhalt |

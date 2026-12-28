@@ -22,7 +22,7 @@ php artisan exment:update
 
 | いまの版 | 実行するもの |
 |---|---|
-| **7.3.12・7.2.16・8.0 以降** | いつもの `composer update` のあと `php artisan exment:update`。古い部品が残っていれば、このコマンドが自分で直します |
+| **7.3.12 以降・7.2.16 以降** | いつもの `composer update` のあと `php artisan exment:update`。古い部品が残っていれば、このコマンドが自分で直します |
 | **7.3.10・7.2.14 以前** | 最初の 1 回だけ、下の「[composer.json の修正手順](/ja/update_vs_upgrade?id=composer-json-の修正手順)」を行ってください。そのあとは、いつもの `composer update` のあと `php artisan exment:update --force` |
 
 - 7.3.11・7.2.15（取り下げた版）を入れた方も、いつもの手順で 7.3.12・7.2.16 に上げてください。
@@ -57,7 +57,7 @@ php artisan exment:update
 </details>
 
 ## --force とは
-「進めますか？」と聞かずに進めます。**7.3.12・7.2.16・8.0 以降は、`exment:update` は聞かないので要りません**（付けてもかまいません）。
+「進めますか？」と聞かずに進めます。**7.3.12 以降・7.2.16 以降は、`exment:update` は聞かないので要りません**（付けてもかまいません）。
 
 - 7.3.10・7.2.14 以前は、本番のサイト（`.env` が `APP_ENV=production`。画面からインストールしたサイトはこれです）で「更新しますか？」と聞き、答えられない場所（スクリプト、cron、自動アップデート、端末を開かない SSH など）では何も変えずに止まります。そのため、これらの版では `--force` を付けてください。
 - 6.2・7.0・7.1 では `--force` は使えません。`php artisan exment:update` のあとに `php artisan migrate --force` を実行してください。
@@ -81,8 +81,8 @@ docker compose exec -u www-data php composer update
 docker compose exec -u www-data php php artisan exment:update
 ~~~
 
-**Q. 7.3 から 8.0 にも、これで上がりますか？**  
-A. いいえ。8.0 は PHP 8.3 以上・Laravel 13 になる大きな版なので、v8.0 へのアップデートの手順（8.0 の公開のときにご案内します）で上げてください。上の表は、同じ系の中（7.3 は 7.3 の中、7.2 は 7.2 の中）で上げるときのものです。
+**Q. 7.2 から 7.3 のように、新しい系にも、これで上がりますか？**  
+A. いいえ。上の表は、同じ系の中（7.3 は 7.3 の中、7.2 は 7.2 の中）で上げるときのものです。7.2 から 7.3 へは、[v7.3 へのアップデート](/ja/update/v7_3_0)の手順で上げてください。
 
 **Q. うまくいかないときは？**  
 A. 表示されたメッセージを添えて[お問い合わせ](https://exceedone.co.jp/contact-us/)ください。データを元に戻すときは、先に取ったバックアップを[リストア](/ja/backup)します。

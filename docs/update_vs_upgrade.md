@@ -22,7 +22,7 @@ For the whole flow of an update, for sites on 6.2, 7.0 and 7.1, and for going fr
 
 | Your version | What to run |
 |---|---|
-| **7.3.12, 7.2.16, 8.0 or later** | Your usual `composer update`, then `php artisan exment:update`. If old parts remain, this command fixes them itself |
+| **7.3.12 or later, 7.2.16 or later** | Your usual `composer update`, then `php artisan exment:update`. If old parts remain, this command fixes them itself |
 | **7.3.10, 7.2.14 or earlier** | Once, the first time: do "[Fix composer.json](/update_vs_upgrade?id=fix-composer-json)" below. After that, your usual `composer update`, then `php artisan exment:update --force` |
 
 - If you installed 7.3.11 or 7.2.15 (withdrawn versions), update to 7.3.12 / 7.2.16 with the usual steps.
@@ -57,7 +57,7 @@ For 7.2 (the site stays on 7.2):
 </details>
 
 ## What --force means
-It goes on without asking "Go on?". **From 7.3.12, 7.2.16 and 8.0, `exment:update` does not ask, so it is not needed** (adding it does no harm).
+It goes on without asking "Go on?". **From 7.3.12 and 7.2.16, `exment:update` does not ask, so it is not needed** (adding it does no harm).
 
 - On 7.3.10 / 7.2.14 or earlier, a production site (`APP_ENV=production` in `.env`, which every site installed from the screen has) is asked "Update the database now?", and where nobody can answer (a script, cron, the auto update, SSH without a terminal) it stops without changing anything. So add `--force` on those versions.
 - `--force` cannot be used on 6.2, 7.0 and 7.1: there, run `php artisan exment:update`, then `php artisan migrate --force`.
@@ -81,8 +81,8 @@ docker compose exec -u www-data php composer update
 docker compose exec -u www-data php php artisan exment:update
 ~~~
 
-**Q. Does this also move a site from 7.3 to 8.0?**  
-A. No. 8.0 is a big version (PHP 8.3 or later, Laravel 13): use the steps for the update to v8.0 (published with 8.0). The table above is for updates within a line (7.3 within 7.3, 7.2 within 7.2).
+**Q. Does this also move a site to a new line, such as from 7.2 to 7.3?**  
+A. No. The table above is for updates within a line (7.3 within 7.3, 7.2 within 7.2). To go from 7.2 to 7.3, use the steps in [Update to v7.3](/update/v7_3_0).
 
 **Q. It does not work**  
 A. Please [contact us](https://exceedone.co.jp/en/contact-us/) with the message that was shown. To put the data back, [restore](/backup) the backup you took first.

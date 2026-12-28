@@ -1,5 +1,7 @@
 # Vertragspaket
-Ein Paket zur Verwaltung der Verträge des Unternehmens (Verträge mit Geschäftspartnern, Leasing, Wartung, Softwarelizenzen usw.) sowie ihrer Änderungen und Zusatzvereinbarungen (Exment 7.4). Es wird hinzugefügt, wenn Sie unter „Administratoreinstellungen“ → „Funktionsverwaltung“ „Verträge“ auf „Verwenden“ stellen. Wie Sie es hinzufügen, aktualisieren und rückgängig machen, steht unter [Pakete](/de/pack).
+> **Dieses Paket ist noch nicht veröffentlicht.** Mit dem aktuellen Exment 7.3 kann es nicht verwendet werden.
+
+Ein Paket zur Verwaltung der Verträge des Unternehmens (Verträge mit Geschäftspartnern, Leasing, Wartung, Softwarelizenzen usw.) sowie ihrer Änderungen und Zusatzvereinbarungen. Es wird hinzugefügt, wenn Sie unter „Administratoreinstellungen“ → „Funktionsverwaltung“ „Verträge“ auf „Verwenden“ stellen. Wie Sie es hinzufügen, aktualisieren und rückgängig machen, steht unter [Pakete](/de/pack).
 
 ## Was hinzugefügt wird
 | Tabelle | Inhalt |
