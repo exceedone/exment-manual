@@ -54,7 +54,7 @@ Click the [Filter] button to show the items for narrowing down.
 
 - For text-type columns, whether the entered keyword matches the beginning of the value (forward match) or a part of it (partial match) follows "Data search method" in the [System setting](/system_setting?id=data-search-method). The initial value is forward match.
 
->Among the items shown as choices, the words of an item that has a relation setting can be changed in the [Heading display column setting](/table?id=heading-display-column-setting).
+>Among the items shown as choices, the words of an item that has a relation setting can be changed in the [Headline display column setting](/table?id=heading-display-column-setting).
 
 ### The view
 The view button of the custom table now shown.  

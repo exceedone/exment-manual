@@ -38,7 +38,7 @@
 
 ### Step1.ステータス設定
 
-![ワークフロー画面](img/workflow/workflow_status1.png)  
+![Step1.ステータス設定の入力例](img/workflow/workflow_example_status1.png)  
 
 - **ワークフロー表示名** : 任意の名称
 
@@ -57,7 +57,7 @@
 
 ### Step2.アクション設定
 
-![ワークフロー画面](img/workflow/workflow_action0.png)  
+![Step2.アクション設定の入力例（申請・承認・却下）](img/workflow/workflow_example_action0.png)  
 
 - **アクション設定 1行目**  
 アクション名：「申請」  

@@ -219,7 +219,7 @@ An item added to a box appears with a label like the following.
 
 ![Custom form page](img/form/item_details_button.png)
 
-![Detail setting dialog](img/form/item_details_dialog.png)
+![The setting dialog of a form item](img/form/item_details_dialog.png)
 
 ##### Heading display format
 You can decide how the heading is shown for each item.
@@ -268,10 +268,10 @@ See [Related refinement settings](/form?id=related-refinement-settings).
 When the form has an item that chooses data of another table, the content of the chosen data can be copied to another item of the form.  
 Example: when "Customer" is chosen in the "Contract" form, the value of "Customer name" in the "Customer" data is copied to "Customer name" in the "Contract" form.
 
-![Custom form page](img/form/form_changedata1.png)
+!["Customer" and "Customer name" on the page for a new contract](img/form/form_changedata1.png)
 The "Contract" form has a "Customer" option and a "Customer name" one-line text,  
   
-![Custom form page](img/form/form_changedata2.png) 
+![Choosing one of the candidates of "Customer"](img/form/form_changedata2.png) 
 and when "Customer" is chosen, 
 
 ![Custom form page](img/form/form_changedata3.png)
@@ -318,16 +318,16 @@ When the "Customer" column is chosen, you want to narrow down the option candida
 ![Custom form page](ja/img/form/1.n.png)  
 
 With data like the following,
-![Custom form page](img/form/relation_filter2.png)  
+![The contact persons: three of Company A and two of Company B](img/form/relation_filter2.png)  
 
 on the contract information screen,
-![Custom form page](img/form/relation_filter3.png) 
+![The page for a new contract](img/form/relation_filter3.png) 
 
 when "Company A" is chosen in "Customer", the contact persons who belong to Company A become the option candidates,
-![Custom form page](img/form/relation_filter4.png)  
+![With Company A chosen, the candidates are the three contact persons of Company A](img/form/relation_filter4.png)  
 
 and when "Company B" is chosen in "Customer", the contact persons who belong to Company B become the option candidates.
-![Custom form page](img/form/relation_filter5.png)  
+![With Company B chosen, the candidates are the two contact persons of Company B](img/form/relation_filter5.png)  
 
 #### Procedure
 - Open the custom form screen.  
@@ -338,7 +338,7 @@ Press the setting icon of the "Contact person" column in the form items.
 The options shown are the list of the columns, in the same form, that are the parent of the chosen column.  
 In this example, the column of the "Customer" table, which is the parent table of the "Contact person" table, is shown in the options.  
 Note: the "Relation Filter Setting" button is shown when the custom column is "Select (From Table)", "User" or "Organization".
-![Custom form page](img/form/relation_filter7.png)
+!["Relation Filter Setting" in the dialog of the form item](img/form/relation_filter7.png)
 
 - After setting, press the "Setting" button.  
 
@@ -355,10 +355,10 @@ By deciding conditions and priorities, the form used for creating data and on th
 
 ### Create New
 Make one with the [New] button to the right of Form Display Condition Setting.
-![Form priority](img/form/form_display_conditions.png)
+![The [New] button of Form Display Condition Setting](img/form/form_display_conditions.png)
 
 ### Setting Page
-![Form priority](img/form/form_priority.png)
+![Example of the form priority: users of Accounting get another form](img/form/form_priority.png)
 
 ##### Target Form  
 Choose the form you want to use when the conditions are met.

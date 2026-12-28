@@ -221,7 +221,7 @@ On the screen these are two items, "Add to the Default Form" and "Add to the Def
 
 - ##### Add to the Table Label
 The custom column you make can be added to the heading columns.  
-Note: this setting appears only when the custom column is newly made. To change it later, change it in the [Heading display column setting](/table?id=heading-display-column-setting).
+Note: this setting appears only when the custom column is newly made. To change it later, change it in the [Headline display column setting](/table?id=heading-display-column-setting).
 
 - ##### Cell appearance
 Sets with what look (color, tag, badge and so on) the value of this column is shown in the data list.  
@@ -238,7 +238,7 @@ When none is checked, all types of characters can be entered.
 
 - ##### Suggest Input (One-Line Text)
 From the values already saved in the same custom column, the ones that fit what was entered are shown as input candidates.
-![Custom column screen](img/column/suggest.png)
+![The candidates that match the entered text](img/column/suggest.png)
 
 - ##### Regular expression (One-Line Text)
 What was entered can be checked with a regular expression (a way of writing a rule for the order of characters). See [Regular expression](/column?id=regular-expression) for details.
@@ -282,12 +282,12 @@ You can decide the type of the initial value when data is newly added.
 - ##### Select Target Table (Select (From Table))
 Decide the table shown as the candidates of the options.  
 
->The text shown in the list as an option can be changed in the [Heading display column setting](/table?id=heading-display-column-setting).
+>The text shown in the list as an option can be changed in the [Headline display column setting](/table?id=heading-display-column-setting).
 
 - ##### Narrow down the choices (Select (From Table), User, Organization)
 Usually, the options on the data edit screen show all the candidates in a list when the screen is loaded.  
 
-![Custom column screen](ja/img/column/select_table_1.png)
+![A choice that lists all the candidates](img/column/select_table_1.png)
 
 When this setting is YES, the options are not loaded at first; the data is searched with what the user enters, and the candidates are narrowed down.  
 
@@ -363,20 +363,20 @@ See the following page for the parameter variables that can be set.
 ## Search index
 A "search index" is something set in the database in advance to make data search faster.  
 In Exment, some features can be used only on columns whose Index Enabled is YES.
-![Search index](img/column/column_index.png)    
+!["Index Enabled" in the column setting](img/column/column_index.png)    
 
 When YES, the following features work.  
-- It is shown in "Target column" of the "Conditions" setting of a [custom view](/view)  
-![Custom view_display condition](img/column/custom_view_filter.png)    
+- It is shown in "Condition Item" of the "View Filter" setting of a [custom view](/view)  
+!["Condition Item" of View Filter](img/column/custom_view_filter.png)    
 
-- It is shown in "Target column" of the "Sort" setting of a [custom view](/view)  
-![Custom view_sort](img/column/custom_view_sort.png)    
+- It is shown in "View target column" of the "Sort data" setting of a [custom view](/view)  
+!["View target column" of Sort data](img/column/custom_view_sort.png)    
 
 - It is shown in the items of the "Filter" setting of the [data list](/data_grid)  
-![Data_filter](img/column/data_filter.png)    
+![The columns shown in "Filter" of the data list](img/column/data_filter.png)    
 
 - The icon for "sorting" in the [data list](/data_grid) is shown
-![Data_sort](img/column/data_sort.png)    
+![The sort icons in the header of the data list](img/column/data_sort.png)    
 
 - When a user enters a word in the search bar at the top of the page, the column is a target of the data search. Set it to YES for columns you want searched on the search screen, such as codes and names.  
 
@@ -458,11 +458,11 @@ When the custom column type is "Integer", "Decimal" or "Currency", a calc formul
 When items are entered on the data entry screen, the value is calculated automatically by the formula you set.  
 
 ### Setting method
-- When the custom column type is "Integer", "Decimal" or "Currency", the "Calc Formula" item is shown. Click it.  
-![Search index](ja/img/column/calc1.png)    
+- When the custom column type is "Integer", "Decimal" or "Currency", the "Calc Formula" item is shown. Click [Change].  
+![The [Change] button of "Calc Formula" in the column setting](img/column/calc1.png)    
 
 - The dialog for the calc formula appears.  
-![Search index](ja/img/column/calc2.png)  
+![The Calc Formula dialog](img/column/calc2.png)  
 
 - Enter the formula. Enter it by pressing the buttons in the right column, or by hand.
 Note: the variables that can be entered are described later.

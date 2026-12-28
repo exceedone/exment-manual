@@ -101,11 +101,11 @@ Note: the table must be shown in the menu beforehand.
 
 ## Add new view
 - On the "Custom view setting" screen, click the [New] button at the top right of the page.
-![Custom view screen](img/view/view_new1.png)
+![The [New] button at the top right of the list of views](img/view/view_new1.png)
 In the dialog, click the button of the kind you want to make.  
 ![Custom view screen](ja/img/view/view_new7.png)  
 - The screen for adding a new view is shown. Enter the necessary items.
-![Custom view screen](img/view/view_new2.png)
+![The page for adding a normal view](img/view/view_new2.png)
 
 ## View settings
 #### View display name
@@ -148,10 +148,12 @@ When set to [YES], an information box can be shown above the view.
 Enter a title and a body to show what the work is about, or a message to the users.
 ![Custom view screen](ja/img/view/view_information_box.png)
 
-#### Display column selection
+<a id="display-column-selection"></a>
+
+#### Select view columns
 The setting of the columns shown in the view.  
 The columns set here are shown on the data list screen and so on.
-![Custom view screen](img/view/view_columns.png)
+![Example of Select view columns](img/view/view_columns.png)
 
 ##### View target column
 The column shown in the view.  
@@ -176,21 +178,25 @@ Deletes the item from the view.
 Adds a new display column to the view.
 
 
-#### Data display conditions
+<a id="data-display-conditions"></a>
+
+#### View Filter
 The conditions that narrow down the data shown in the view.  
 Add a condition when you want to narrow down, such as "show only the ones within a period" or "show only the ones of a certain status".  
 Note: apart from this setting, the data is narrowed down so that only the data the logged-in user has permission for is shown. Data without permission is not shown, whatever this setting is.
-![Custom view screen](img/view/view_filter.png)
->When the column type of the condition item is Select (From Table), the words shown as the condition value can be changed in the [Heading display column setting](/table?id=heading-display-column-setting).
+![Example of View Filter](img/view/view_filter.png)
+>When the column type of the condition item is Select (From Table), the words shown as the condition value can be changed in the [Headline display column setting](/table?id=heading-display-column-setting).
 
-##### View target column
+##### Condition Item
 The column used for the narrowing condition.  
   
 ##### Search Condition
 Select the content of the condition.  
 For details, see [About search conditions](/view?id=about-search-conditions).  
 
-##### Filter Condition Value
+<a id="filter-condition-value"></a>
+
+##### Condition Value
 Enter the value to compare with the condition.  
   
 ##### [Delete] button
@@ -228,9 +234,11 @@ The data is shown in the view when its value is the same as the logged-in user.
 - Not Match Login User    
 The data is shown in the view when its value is different from the logged-in user.  
 
-#### Data Sorting
+<a id="data-sorting"></a>
+
+#### Sort data
 Set the sorting (display order) of the data shown in the view.
-![Data sorting](img/view/view_sort_order.png)
+![Example of Sort data](img/view/view_sort_order.png)
  
 ##### Target Column  
 The column used for sorting.  
@@ -250,10 +258,12 @@ Deletes the data sorting from the view.
 ##### [New] Button
 Adds a new data sorting.
 
-#### Specifying "Filter" Items in the View
+<a id="specifying-filter-items-in-the-view"></a>
+
+#### View filter item setting
 
 Specify the columns offered as choices in the "Filter" shown above the view.
-![Specifying "Filter" items in the view](img/view/view_filter2.png)  
+![Example of View filter item setting](img/view/view_filter2.png)  
 
 ##### Target Column  
 The column shown in the "Filter".  
@@ -275,7 +285,7 @@ Adds a new display column to the "Filter" of the view.
 ![Custom view screen](img/view/view_new3.png)
 
 - The screen for adding a new summary view is shown. Enter the necessary items.
-![Custom view screen](img/view/view_new4.png)
+![The page for adding a summary view](img/view/view_new4.png)
 
 ## Aggregation view settings
 
@@ -285,7 +295,7 @@ These are the same setting items as [View settings](/view?id=view-settings) abov
 #### Group column selection
 The data is put into groups by the value of the column selected here, and summarized.  
 When several columns are set, the data is divided and summarized by each combination of those items.
-![Custom view screen](img/view/view_group_column.png)
+![Example of Select grouping columns](img/view/view_group_column.png)
 
 
 ##### View target column  
@@ -338,7 +348,9 @@ Adds a new group column to the view.
 
 #### Calculation column selection
 The values of the column selected here are summarized.  
-![Custom view screen](img/view/view_summary_column.png)
+![Example of Select summary columns](img/view/view_summary_column.png)
+<a id="view-target-column-3"></a>
+
 ##### View target column  
 The column whose values are summarized.  
 
@@ -355,21 +367,29 @@ Deletes the summary column of the view.
 ##### [New] button  
 Adds a new summary column to the view.
 
-#### Display condition
+<a id="display-condition"></a>
+
+#### View Filter
 The conditions that narrow down the data shown in the view.  
 Add a condition when you want to narrow down, such as "show only the ones within a period" or "show only the ones of a certain status".  
 Note: apart from this setting, the data is narrowed down so that only the data the logged-in user has permission for is shown. Data without permission is not shown, whatever this setting is.
-![Custom view screen](img/view/view_filter.png)
->When the column type of the condition item is Select (From Table), the words shown as the condition value can be changed in the [Heading display column setting](/table?id=heading-display-column-setting).
+![Example of View Filter](img/view/view_filter.png)
+>When the column type of the condition item is Select (From Table), the words shown as the condition value can be changed in the [Headline display column setting](/table?id=heading-display-column-setting).
 
-##### View target column  
+<a id="view-target-column-4"></a>
+
+##### Condition Item
 The column used for the narrowing condition.  
   
-##### Filter Condition  
+<a id="filter-condition"></a>
+
+##### Search Condition
 Select the content of the condition.  
 For details, see [About search conditions](/view?id=about-search-conditions).  
   
-##### Filter Condition Value  
+<a id="filter-condition-value-1"></a>
+
+##### Condition Value
 Enter the value to compare with the condition.  
   
 ##### [Delete] button  
@@ -386,14 +406,16 @@ Adds a new display condition to the view.
 ![Custom view screen](img/view/view_new5.png)
 
 - The screen for adding a new calendar view is shown. Enter the necessary items.
-![Custom view screen](img/view/view_new6.png)
+![The page for adding a calendar view](img/view/view_new6.png)
 
 ## Calendar view settings
 
 #### View display name, view authority, default
 These are the same setting items as [View settings](/view?id=view-settings) above.
 
-#### Display column selection
+<a id="display-column-selection-1"></a>
+
+#### Select view columns
 The setting of the columns shown in the view.  
 In the calendar view, when a start date and an end date are set, the data of the date columns can be shown as a period.  
 Note: to show the data on one day only, specify only the start date.
@@ -419,21 +441,29 @@ Deletes the item from the view.
 ##### [New] button  
 Adds a new display column to the view.
 
-#### Display condition
+<a id="display-condition-1"></a>
+
+#### View Filter
 The conditions that narrow down the data shown in the view.  
 Add a condition when you want to narrow down, such as "show only the ones within a period" or "show only the ones of a certain status".  
 Note: apart from this setting, the data is narrowed down so that only the data the logged-in user has permission for is shown. Data without permission is not shown, whatever this setting is.
-![Custom view screen](img/view/view_filter.png)
->When the column type of the condition item is Select (From Table), the words shown as the condition value can be changed in the [Heading display column setting](/table?id=heading-display-column-setting).
+![Example of View Filter](img/view/view_filter.png)
+>When the column type of the condition item is Select (From Table), the words shown as the condition value can be changed in the [Headline display column setting](/table?id=heading-display-column-setting).
 
-##### View target column  
+<a id="view-target-column-5"></a>
+
+##### Condition Item
 The column used for the narrowing condition.  
   
-##### Filter Condition  
+<a id="filter-condition-1"></a>
+
+##### Search Condition
 Select the content of the condition.  
 For details, see [About search conditions](/view?id=about-search-conditions).  
   
-##### Filter Condition Value  
+<a id="filter-condition-value-2"></a>
+
+##### Condition Value
 Enter the value to compare with the condition.  
   
 ##### [Delete] button  
@@ -446,7 +476,7 @@ Adds a new display condition to the view.
 As in the example of the image, the calendar view shows a heading at the date of each record.  
 
 ![Custom view screen](img/view/view_calender_heading.png ':size=270')
-- The heading shown is the one set in the [Heading display column setting](/table?id=heading-display-column-setting).
+- The heading shown is the one set in the [Headline display column setting](/table?id=heading-display-column-setting).
 
 - Also, when a column whose custom column type is "Date and Time" is set as the start date of the display column selection, the time of the data is shown at the beginning of the heading.  
 
@@ -459,23 +489,23 @@ You can check the look before saving the settings.
 
 - The [Preview] button is shown for the normal view, the all data view, the kanban view and the gantt chart view. It is not shown for the summary view, the calendar view, the condition view and so on.  
 - The preview does not save the settings. To refresh the display after changing the settings, click the [Preview] button again on the original screen.  
-- Rows of "Display column selection", "Data display conditions" and "Data Sorting" whose target column or condition is not chosen are not reflected in the preview. In that case, the preview screen shows "N row(s) are left out of this preview: their column or condition is not chosen yet."
+- Rows of "Select view columns", "View Filter" and "Sort data" whose target column or condition is not chosen are not reflected in the preview. In that case, the preview screen shows "N row(s) are left out of this preview: their column or condition is not chosen yet."
 
 ## Edit
-To edit a view, click the [Edit] link of that row.  
-![Custom view screen](img/view/view_edit.png)
+To edit a view, click the edit icon (a pencil) under "Action" in that row.  
+![The edit icon in the list of views](img/view/view_edit.png)
 
 ## Delete
-To delete a view, click the [Delete] link of that row.  
-![Custom view screen](img/view/view_delete.png)
+To delete a view, click the delete icon (a trash can) under "Action" in that row.  
+![The delete icon in the list of views](img/view/view_delete.png)
 
 ## Duplicate custom view
-Click the [Duplicate this view] link to make a view with the same settings and only the view display name left blank.
-![Custom view screen](img/view/view_duplicate.png)
+Click the copy icon under "Action" in that row (two overlapping squares; "This View's Copy" appears when you point at it) to make a view with the same settings and only the view display name left blank.
+![The copy icon in the list of views](img/view/view_duplicate.png)
 
 ## Data list display
-Click the [List data in this view] button to show the data list with the settings of that view.
-![Custom view screen](img/view/view_list.png)
+Click the data list icon under "Action" in that row (a cylinder; "List data in this view" appears when you point at it) to show the data list with the settings of that view.
+![The data list icon in the list of views](img/view/view_list.png)
 
 ## Sharing a custom view
 Share a custom view you made with other users and organizations.  
@@ -485,13 +515,13 @@ Note: only users or organizations that have access permission to the table can b
 #### How to share
 1. Click the "Share" button on the edit screen of the custom view.  
 Note: this button is not shown when creating a new view.  
-![Data screen](ja/img/view/view_share1.png)
+![The [Share] button on the edit page of a view](img/view/view_share1.png)
 
 2. The dialog for sharing the custom view is shown.  
-![Data screen](ja/img/view/view_share2.png)
+![The Share dialog of a view](img/view/view_share2.png)
 
 3. Add the users or organizations you want to share with, and click "Submit". The view is now shared.  
-![Data screen](ja/img/view/view_share3.png)  
+![The [Submit] button of the Share dialog, with a user and an organization added](img/view/view_share3.png)  
 
 ## Example: see only the tasks "In progress", by due date
 Say a "Task" table has the columns "Subject", "Owner" (User), "Status" (Select: To do, In progress, Done) and "Due date" (Date).
@@ -499,16 +529,16 @@ Say a "Task" table has the columns "Subject", "Owner" (User), "Status" (Select: 
 1. Set the [search index](/column#search-index) of "Status" and "Due date" to YES (they are used in the conditions and sorting).
 2. In the list of views of the task table, press [New] and then "Normal view".
 3. Enter "Tasks in progress" as the view display name.
-4. In "Display column selection", add Subject, Owner and Due date.
-5. In "Data display conditions", add the target column "Status", the condition "Equal" and the search value "In progress".
-6. In "Data sort", add the target column "Due date" and "Asending".
+4. In "Select view columns", add Subject, Owner and Due date.
+5. In "View Filter", add the condition item "Status", the search condition "Include search value" and the condition value "In progress".
+6. In "Sort data", add the target column "Due date" and "Ascending".
 7. Check how it looks with [Preview] at the top right, then press [Save].
 8. On the data list screen, switch the view at the top right to "Tasks in progress".
 
 ## Common problems
 | Problem | Where to look |
 | --- | --- |
-| A column is not offered as the "target column" of conditions or sorting | Set the [search index](/column#search-index) of the column to YES |
+| A column is not offered as the "Condition Item" of the filter or the "View target column" of the sorting | Set the [search index](/column#search-index) of the column to YES |
 | Other people cannot see a view you made | A user view belongs to the person who made it. [Share](#sharing-a-custom-view) it, or make a system view |
 | General users cannot make views | Set "Use User View" to YES in the [system settings](/system_setting) |
 | You set "default" to YES but another view opens | Only one view per table can be the default. The one set to YES last is used |

@@ -38,7 +38,7 @@
 ![ダッシュボード画面](img/dashboard/dashboard_grid1.png)
 
 2. 必要事項を設定します。各項目については、下の「ダッシュボードの設定項目」をご覧ください。  
-![ダッシュボード画面](img/dashboard/dashboard_grid2.png)
+![ダッシュボードの新規作成画面](img/dashboard/dashboard_grid2.png)
 
 
 ## ダッシュボードの設定項目
@@ -116,7 +116,7 @@
 作成したダッシュボードの各列の右上にある［新規］から、表示したいアイテムを選択します。アイテムは、「データ一覧」「システム」「チャート」「カレンダー」の4種類です。  
 ※[プラグイン(ダッシュボード)](/ja/plugin_quickstart_dashboard)をインストールしている場合は、「プラグイン」も選択できます。
 
-![ダッシュボード画面](img/dashboard/dashboard_grid4.png)  
+![ダッシュボードの［新規］から選択するアイテムの種類](img/dashboard/dashboard_grid4.png)  
 
 このあと、アイテムごとに、表示する内容を設定します。
 
@@ -124,10 +124,10 @@
 テーブルとビューを選択して、そのデータの一覧をダッシュボードに表示します。
 
 ### データ一覧の表示例
-![ダッシュボード画面](img/dashboard/dashboard_detalist1.png)
+![ダッシュボードに表示したデータ一覧](img/dashboard/dashboard_detalist1.png)
 
 ### データ一覧の設定項目
-![ダッシュボード画面](img/dashboard/dashboard_detalist2.png)
+![データ一覧の設定画面](img/dashboard/dashboard_detalist2.png)
 #### アイテム表示名
 画面に表示するアイテムの名前を入力します。
 
@@ -194,7 +194,7 @@ Exmentのビュー（ビュー・全件ビュー・集計ビューなど）の�
 ![ダッシュボード画面](img/dashboard/dashboard_chart3.png)
 
 ### チャートの設定項目
-![ダッシュボード画面](img/dashboard/dashboard_chart4.png)
+![チャートの設定画面](img/dashboard/dashboard_chart4.png)
 
 #### アイテム表示名
 画面に表示するアイテムの名前を入力します。
@@ -446,7 +446,7 @@ Y軸の選択肢には、以下の2種類が表示されます。いずれかを
 ![データ画面](img/dashboard/dashboard_share1.png)
 
 2. ダッシュボードの共有ダイアログが表示されます。
-![データ画面](img/dashboard/dashboard_share2.png)
+![ダッシュボードの共有ダイアログ](img/dashboard/dashboard_share2.png)
 
 3. 共有したいユーザーまたは組織を追加して、「送信」をクリックします。これで共有されます。  
 ![データ画面](img/dashboard/dashboard_share3.png)  

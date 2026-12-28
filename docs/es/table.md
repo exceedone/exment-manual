@@ -196,7 +196,7 @@ Ejemplo: al crear la tabla «Manual», si elige «Configuración de administraci
 ※Es un campo que solo aparece al crear la tabla. Para cambiar los ajustes de la notificación después de añadirla, hágalo en la pantalla de [Notificación](/es/notify).  ![Pantalla de tablas personalizadas](../img/table/table_detail18.png)
 
 ## Guardar
-- Al pulsar el botón [Enviar], la configuración se guarda y la tabla se crea con ese contenido.
+- Al pulsar el botón [Guardar], la configuración se guarda y la tabla se crea con ese contenido.
 
 - Cuando se crea una tabla, después de guardar se pasa a la [pantalla de lista de columnas personalizadas](/es/column).  
 A continuación, registre las columnas personalizadas.

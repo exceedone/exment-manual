@@ -24,7 +24,7 @@
 ![Màn hình cột tùy chỉnh](../img/column/column_new1.png)
 
 ## Lưu
-Nhập thiết lập xong, hãy bấm [Gửi].
+Nhập thiết lập xong, hãy bấm [Lưu].
 
 ## Chỉnh sửa
 Khi muốn sửa cột, hãy bấm liên kết [Chỉnh sửa] ở dòng đó.  
@@ -227,7 +227,7 @@ Bạn đặt được loại của giá trị ban đầu khi đăng ký mới d�
 - ##### Search choices each time (Tìm kiếm lựa chọn mỗi lần nhập) (Choice (select from a list of values in another table), User, Organization)
 Thông thường, lựa chọn trên màn hình chỉnh sửa dữ liệu hiện toàn bộ các mục để chọn thành danh sách khi tải màn hình.  
 
-![Màn hình cột tùy chỉnh](../ja/img/column/select_table_1.png)
+![Màn hình cột tùy chỉnh](../img/column/select_table_1.png)
 
 Khi đặt thiết lập này là YES, lúc đầu hệ thống không tải các lựa chọn, mà tìm dữ liệu theo giá trị người dùng nhập rồi thu hẹp các mục để chọn.  
 
@@ -370,11 +370,11 @@ Khi loại cột tùy chỉnh là "Số nguyên", "Số thập phân" hoặc "Ti
 Khi nhập các mục trên màn hình nhập dữ liệu, giá trị được tính tự động theo công thức đã đặt.  
 
 ### Cách thiết lập
-- Khi loại cột tùy chỉnh là "Số nguyên", "Số thập phân" hoặc "Tiền tệ", mục "Công thức tính" hiện ra, hãy bấm vào.  
-![Công thức tính](../ja/img/column/calc1.png)    
+- Khi loại cột tùy chỉnh là "Số nguyên", "Số thập phân" hoặc "Tiền tệ", mục "Công thức tính" hiện ra, hãy bấm [Thay đổi].  
+![Công thức tính](../img/column/calc1.png)    
 
 - Hộp thoại dành cho công thức tính hiện ra.  
-![Công thức tính](../ja/img/column/calc2.png)  
+![Công thức tính](../img/column/calc2.png)  
 
 - Hãy nhập công thức tính. Công thức được nhập bằng cách bấm các nút ở cột bên phải, hoặc nhập bằng tay.
 ※Các biến nhập được sẽ nói ở phần sau.

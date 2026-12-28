@@ -24,7 +24,7 @@
 ![自定义列页面](../img/column/column_new1.png)
 
 ## 保存
-输入设置后，请点击［提交］。
+输入设置后，请点击［保存］。
 
 ## 编辑
 想修改列时，请点击那一行的［编辑］链接。  
@@ -227,7 +227,7 @@ id,suuid,parent_id,parent_type,created_at,updated_at,deleted_at,created_user,upd
 - ##### 每次搜索选项(选项（从其他表中选择）、用户、组织）
 通常，数据编辑页面的选项在加载页面时以列表显示所有候选。  
 
-![自定义列页面](../ja/img/column/select_table_1.png)
+![自定义列页面](../img/column/select_table_1.png)
 
 把这个设置设为 YES 后，一开始不加载选项，而是用用户输入的值搜索数据，筛选候选。  
 
@@ -370,11 +370,11 @@ id,suuid,parent_id,parent_type,created_at,updated_at,deleted_at,created_user,upd
 在数据输入页面中输入项目后，会按设置的计算公式自动计算。  
 
 ### 设置方法
-- 自定义列类型为“整数”“小数”“货币”时，会显示“计算公式”项目，请点击。  
-![搜索索引](../ja/img/column/calc1.png)    
+- 自定义列类型为“整数”“小数”“货币”时，会显示“计算公式”项目，请点击［更改］。  
+![搜索索引](../img/column/calc1.png)    
 
 - 显示计算公式用的对话框。  
-![搜索索引](../ja/img/column/calc2.png)  
+![搜索索引](../img/column/calc2.png)  
 
 - 请输入计算公式。公式可以点击右边一列的按钮输入，也可以手动输入。
 ※可以输入的变量在后面说明。

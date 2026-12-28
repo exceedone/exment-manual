@@ -25,7 +25,7 @@ So richten Sie einen einfachen Ablauf ein: Daten beantragen und genehmigen oder 
 
 ### Schritt 1: Statuseinstellungen
 
-![Workflow-Seite](../img/workflow/workflow_status1.png)  
+![Workflow-Seite](../img/workflow/workflow_example_status1.png)  
 
 - **Anzeigename des Workflows**: beliebiger Name
 
@@ -44,7 +44,7 @@ Daten nicht bearbeitbar: „YES“
 
 ### Schritt 2: Aktionseinstellungen
 
-![Workflow-Seite](../img/workflow/workflow_action0.png)  
+![Workflow-Seite](../img/workflow/workflow_example_action0.png)  
 
 - **Aktionseinstellungen, Zeile 1**  
 Aktionsname: „Antrag“  

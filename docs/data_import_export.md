@@ -69,7 +69,7 @@ The file format is csv or xlsx (recommended).
 ![Data screen](img/data/data_grid1.png)  
 
 - The [Import/Export] button is shown at the top right of the page. Click it.  
-![Data screen](img/data/data_export1.png)  
+![The [Import/Export] button at the top right of the data list](img/data/data_export1.png)  
 
 
 - A menu is shown. Select the item you want to output.  
@@ -115,7 +115,7 @@ The date and time the data was created, updated and deleted are each output.
 Example: a relation setting is saved with "Contract information" as 1 and "Contract detail information" as n  
 ![1:n relation](img/data/data_export4.png)  
 - When the data export is run on the "Contract information" screen (note: the "customers" in the image are test data)  
-![1:n relation](img/data/data_export5.png)  
+![The [Import/Export] button on the list of contracts](img/data/data_export5.png)  
 - The data of both "Contract information" and "Contract detail information" is output.
 ![1:n relation](img/data/data_export6.png)  
 ![1:n relation](img/data/data_export7.png)  
@@ -127,7 +127,7 @@ Example: a relation setting is saved with "Contract information" as 1 and "Contr
 Example: a relation setting is saved with "Organization information" and "User information" as n:n  
 ![n:n relation](img/data/data_export8.png)  
 - When the data export is run on the "Organization information" screen,  
-![n:n relation](img/data/data_export9.png)  
+![The [Import/Export] button on the list of organizations](img/data/data_export9.png)  
 - the data of "Organization information" is output. In addition, the data that links "User information" and "Organization information" is output.
 ![n:n relation](img/data/data_export10.png)  
 ![n:n relation](img/data/data_export11.png)  
@@ -190,7 +190,7 @@ The file format is csv or xlsx (recommended).
 ![Data screen](img/data/data_grid1.png)  
 
 - The [Import/Export] button is shown at the top right of the page. Click it.  
-![Data screen](img/data/data_export1.png)  
+![The [Import/Export] button at the top right of the data list](img/data/data_export1.png)  
 
 
 - A menu is shown. Select the item you want to output.
@@ -232,7 +232,7 @@ Output the template file for taking data in.
 ![Data screen](img/data/data_grid1.png)  
 
 - The [Import/Export] button is shown at the top right of the page. Click it.  
-![Data screen](img/data/data_export1.png)  
+![The [Import/Export] button at the top right of the data list](img/data/data_export1.png)  
 
 - Under the template output of the import, click [CSV] or [Excel].
 ![Data screen](img/data/data_import1.png)  
@@ -283,13 +283,13 @@ Run the import from the screen.
 ![Data screen](img/data/data_grid1.png)  
 
 - The [Import/Export] button is shown at the top right of the page. Click it.  
-![Data screen](img/data/data_export1.png)  
+![The [Import/Export] button at the top right of the data list](img/data/data_export1.png)  
 
 - Under "Import (CSV)" or "Import (Excel)", click "Import".
 ![Data screen](img/data/data_import6.png)  
 
 - The import dialog is shown.  
-![Data screen](img/data/data_import7.png)  
+![The import dialog](img/data/data_import7.png)  
 
 - In "Import File", select the import template file in which you wrote the data.  
   **When there is a row of only commas (`,,,,`) or only blanks in the middle of the file, the rows after it may not be imported.** No error is shown: the screen just says "Success Import!". Saving a sheet that has empty rows as CSV in Excel can make rows of only commas. Delete the empty rows in the middle before you import, and check the number of records after the import.
@@ -299,16 +299,15 @@ For details, check "Primary key type" below.
 
 - When the settings are done, click [Submit] of the dialog.
 
-- You can also choose the following.
+- The following items are shown only when they apply.
 
   | Item | Content |
   | --- | --- |
-  | Error Handling | When some rows have errors, choose "Do not capture all data." (import nothing) or "Normal data is captured, but error data is not imported." |
-  | Time zone of the date and times of the file | Choose whether the date and times in the file are in the time zone of the site or in your time zone. Columns of only a date do not change |
-  | Import Plugin | To import a file of your own format, choose an [import plugin](/plugin_quickstart_import) uploaded beforehand |
+  | Time zone of the date and times of the file | Choose whether the date and times in the file are in the time zone of the site or in your time zone (when your time zone is not that of the site). Columns of only a date do not change |
+  | Import Plugin | To import a file of your own format, choose an [import plugin](/plugin_quickstart_import) uploaded beforehand (when there is one) |
 
-- When there is a problem in the import data, "Error Message" shows the row number after the header and the contents of the error.
-![Import error](img/data/data_import8.png)
+- When there is a problem in the import data, "Error Message" shows the row number after the header and the contents of the error. When even one row has an error, no data is imported, not even the correct rows. Correct the file and import it again.
+![Error messages in the import dialog](img/data/data_import8.png)
 Note: the import does not succeed when an item set as "[Required](/column?id=entry-details-common)" in the custom column setting has no value. Check that nothing is missing in the import template file.
 - When the import ends correctly, the dialog closes and the data is loaded again.
 

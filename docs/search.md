@@ -61,7 +61,7 @@ In that case, with this "related data search", you can see the contract data lin
 The related data search is done in the following cases.  
 - When you enter a word in the search bar and select a candidate that appears  
 ![Search 4](img/search/search4.png)  
->The words listed as candidates can be changed in the [Heading display column setting](/table?id=heading-display-column-setting).
+>The words listed as candidates can be changed in the [Headline display column setting](/table?id=heading-display-column-setting).
 
 - When you do a word search and select the [Search Relation Data] icon shown in the results  
 ![Search 3](img/search/search3.png)  

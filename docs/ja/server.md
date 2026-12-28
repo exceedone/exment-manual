@@ -144,7 +144,7 @@ GRANT ALL PRIVILEGES ON exment_database.* TO 'exment_user'@'localhost';
 ## システム要件確認
 サーバーが Exment の要件を満たしているか、設定値が足りているかを、画面またはコマンドで確かめられます。
 
-![インストール画面_設定](img/quickstart/setting_windows4.png)
+![インストール画面：システム要件の確認](img/quickstart/setting_windows4.png)
 
 ### 確認方法
 次のどれかで確かめられます。

@@ -38,7 +38,7 @@ How to set a simple flow where data is applied for, and approved or rejected.
 
 ### Step1. Status setting
 
-![Workflow screen](img/workflow/workflow_status1.png)  
+![Step1. Status setting, filled in for this example](img/workflow/workflow_example_status1.png)  
 
 - **Workflow View Name** : any name
 
@@ -57,7 +57,7 @@ Cannot Edit Data: "YES"
 
 ### Step2.Action setting
 
-![Workflow screen](img/workflow/workflow_action0.png)  
+![Step2. Action setting, filled in for this example (Apply, Approve, Reject)](img/workflow/workflow_example_action0.png)  
 
 - **Action setting, 1st row**  
 Action Name: "Apply"  
@@ -146,7 +146,7 @@ Before Status: "Not applied"
 Action Setting > After Status: see the image below  
 
 ![Workflow screen](img/workflow/workflow_example2_3.png)  
->When the column type of a condition item is "Select (from the list of values in another table)", the text shown as the condition value can be changed in the [Heading display column setting](/table?id=heading-display-column-setting).
+>When the column type of a condition item is "Select (from the list of values in another table)", the text shown as the condition value can be changed in the [Headline display column setting](/table?id=heading-display-column-setting).
 
 Executable user : "Created User"  
 Option Setting > Condition to advance to next status : "1 or more people execute"  

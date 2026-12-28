@@ -25,7 +25,7 @@ Cómo configurar un flujo sencillo en el que se solicita un dato y se aprueba o 
 
 ### Step1.Configuración de estados
 
-![Pantalla del flujo de trabajo](../img/workflow/workflow_status1.png)  
+![Pantalla del flujo de trabajo](../img/workflow/workflow_example_status1.png)  
 
 - **Nombre visible del flujo de trabajo**: el nombre que quiera
 
@@ -44,7 +44,7 @@ No permitir editar los datos: "YES"
 
 ### Step2.Configuración de acciones
 
-![Pantalla del flujo de trabajo](../img/workflow/workflow_action0.png)  
+![Pantalla del flujo de trabajo](../img/workflow/workflow_example_action0.png)  
 
 - **Configuración de acciones, fila 1**  
 Nombre de la acción: "Solicitar"  

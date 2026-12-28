@@ -158,7 +158,7 @@ El destino se decide a partir de la información del usuario que ejecuta el fluj
 
 ※Para usar esta función, el administrador del sistema tiene que añadir antes, en la tabla "Usuario", columnas del tipo de columna personalizada "Usuario" u "Organización". Además, esas columnas deben tener "Índice de búsqueda" en YES.
 
-![Pantalla del flujo de trabajo](../ja/img/workflow/workflow_action11.png)
+![Pantalla del flujo de trabajo](../img/workflow/workflow_action11.png)
 
 **■Usuario de referencia**
 
@@ -241,7 +241,7 @@ Si elimina un flujo de trabajo que ya tiene configuración de uso, tenga en cuen
 - Los flujos de trabajo en curso quedan desactivados.
 - **Aunque "No permitir editar los datos" esté en YES en la configuración de estados, los datos que no se podían editar vuelven a poder editarse.**
 
-![Pantalla del flujo de trabajo](../ja/img/workflow/workflow4.png)  
+![Pantalla del flujo de trabajo](../img/workflow/workflow4.png)  
 
 
 

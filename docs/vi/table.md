@@ -196,7 +196,7 @@ Ví dụ: khi tạo bảng mới "Hướng dẫn sử dụng", nếu chọn "Cà
 ※Mục này chỉ hiện khi tạo bảng mới. Sau khi đã thêm vào thông báo, khi muốn đổi thiết lập của thông báo, hãy làm ở màn hình [Thông báo](/vi/notify.md).  ![Màn hình bảng tùy chỉnh](../img/table/table_detail18.png)
 
 ## Lưu
-- Khi bấm nút [Gửi], thiết lập được lưu và bảng được tạo theo nội dung đó.
+- Khi bấm nút [Lưu], thiết lập được lưu và bảng được tạo theo nội dung đó.
 
 - Khi tạo bảng mới, sau khi lưu, màn hình chuyển sang [màn hình danh sách cột tùy chỉnh](/vi/column.md).  
 Hãy đăng ký tiếp các cột tùy chỉnh.

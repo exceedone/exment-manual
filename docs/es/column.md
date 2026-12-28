@@ -24,7 +24,7 @@ En esta página se crean, modifican y eliminan las columnas de las tablas person
 ![Pantalla de columnas personalizadas](../img/column/column_new1.png)
 
 ## Guardar
-Cuando haya introducido la configuración, pulse [Enviar].
+Cuando haya introducido la configuración, pulse [Guardar].
 
 ## Editar
 Si quiere modificar una columna, pulse el enlace [Editar] de su fila.  
@@ -227,7 +227,7 @@ Decide la tabla que se muestra como candidata de las opciones.
 - ##### Buscar las opciones cada vez (Selección (desde tabla), Usuario, Organización)
 Normalmente, las opciones de la pantalla de edición de datos muestran en una lista todos los candidatos al cargar la pantalla.  
 
-![Pantalla de columnas personalizadas](../ja/img/column/select_table_1.png)
+![Pantalla de columnas personalizadas](../img/column/select_table_1.png)
 
 Si pone este ajuste en YES, al principio no se cargan las opciones: se buscan los datos con lo que introduce el usuario y se reducen los candidatos.  
 
@@ -370,11 +370,11 @@ Cuando el tipo de columna personalizada es «Entero», «Decimal» o «Moneda»,
 Al introducir los campos en la pantalla de entrada de datos, se calcula automáticamente con la fórmula configurada.  
 
 ### Cómo configurarla
-- Cuando el tipo de columna personalizada es «Entero», «Decimal» o «Moneda», aparece el campo «Fórmula de cálculo»; haga clic en él.  
-![Índice de búsqueda](../ja/img/column/calc1.png)    
+- Cuando el tipo de columna personalizada es «Entero», «Decimal» o «Moneda», aparece el campo «Fórmula de cálculo»; haga clic en [Cambiar].  
+![Índice de búsqueda](../img/column/calc1.png)    
 
 - Aparece el diálogo de la fórmula de cálculo.  
-![Índice de búsqueda](../ja/img/column/calc2.png)  
+![Índice de búsqueda](../img/column/calc2.png)  
 
 - Introduzca la fórmula. Puede introducirla pulsando los botones de la columna de la derecha o escribiéndola a mano.
 ※Las variables que se pueden introducir se explican más adelante.

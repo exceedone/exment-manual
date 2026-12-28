@@ -1,7 +1,7 @@
 # Add a label column with the API
 When you get a data list with the API, or create or update data, you can add a "label" column to the result. This page explains how to set it.
 
-- The "label" column is the text decided by the [Heading display column setting](/table?id=heading-display-column-setting) of the data. It is shown as a candidate in the search bar and in select lists.
+- The "label" column is the text decided by the [Headline display column setting](/table?id=heading-display-column-setting) of the data. It is shown as a candidate in the search bar and in select lists.
 - There are two ways to set it. See "Method 1" (add it for all APIs) or "Method 2" (add it for that request only) below.
 
 > In v3.1.1 and earlier, the label column was returned by default. To improve performance, it is now not returned by default.  

@@ -25,7 +25,7 @@ Cách thiết lập luồng đơn giản: gửi yêu cầu cho dữ liệu rồi
 
 ### Step1. Thiết lập trạng thái
 
-![Màn hình workflow](../img/workflow/workflow_status1.png)  
+![Màn hình workflow](../img/workflow/workflow_example_status1.png)  
 
 - **Tên hiển thị quy trình làm việc** : tên tùy ý
 
@@ -44,7 +44,7 @@ Không cho chỉnh sửa dữ liệu: "YES"
 
 ### Step2. Thiết lập hành động
 
-![Màn hình workflow](../img/workflow/workflow_action0.png)  
+![Màn hình workflow](../img/workflow/workflow_example_action0.png)  
 
 - **Cài đặt hành động dòng 1**  
 Tên hành động: "Gửi yêu cầu"  
