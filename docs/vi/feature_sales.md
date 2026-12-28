@@ -82,11 +82,13 @@ Có thể xem các dòng đã nhập ở màn hình "Tìm kiếm dữ liệu li�
 Ghi `sales` vào `EXMENT_FEATURES_LOCKED` trong `.env` của máy chủ thì tính năng này bị cố định ở "không dùng" và cũng không hiện ở màn hình thiết lập ban đầu. Xem [Khóa tính năng bằng thiết lập máy chủ](/vi/feature?id=khóa-tính-năng-bằng-thiết-lập-máy-chủ).
 
 ## Kiểm tra hóa đơn "Đã gồm thuế"
-Từ v7.3.0, khi ô "Thuế" của hóa đơn là "Đã gồm thuế", số tiền trên bản in và trong email bị cộng thuế thêm một lần nữa (tổng trên màn hình là đúng). Với hóa đơn mới, hãy chọn "Chưa gồm thuế" và nhập đơn giá chưa thuế. Hóa đơn "Đã gồm thuế" do lịch trong "Tự động tạo hóa đơn" (tạo hóa đơn hằng tháng) tạo ra cũng vậy: trước khi gửi, hãy sửa hóa đơn đó thành "Chưa gồm thuế" và đơn giá chưa thuế.
+Từ v7.3.0 đến v7.3.21, khi ô "Thuế" của hóa đơn là "Đã gồm thuế", số tiền trên bản in và trong email bị cộng thuế thêm một lần nữa (tổng trên màn hình là đúng). **Lỗi này đã được sửa ở v7.3.22. Sau khi cập nhật, có thể dùng "Đã gồm thuế" như bình thường.** Với các hóa đơn "Đã gồm thuế" đã gửi, hãy kiểm tra số tiền như bên dưới (kể cả hóa đơn do lịch trong "Tự động tạo hóa đơn" tạo ra hằng tháng). Khi trong bố cục chứng từ có ghi tay là chưa gồm thuế (`exclusive`), thiết lập đó vẫn được dùng sau khi cập nhật.
 
 Ví dụ: màn hình 11,000 thì bản in 12,100 (10%); 10,800 thì 11,664 (8%); 16,000 thì 17,100 (dòng chi tiết 10% và 0%).
 
 ### Tạo hóa đơn với "Chưa gồm thuế"
+Đây là cách dùng cho các phiên bản đến v7.3.21 khi chưa thể cập nhật. Từ v7.3.22 thì không cần.
+
 - Đổi ô "Thuế" thành "Chưa gồm thuế" và **sửa cả đơn giá thành giá chưa thuế** (ví dụ: đơn giá 11,000 → 10,000). Nếu chỉ đổi thành "Chưa gồm thuế", tổng trên màn hình cũng bị lớn hơn.
 - Giữ nguyên đơn giá của dòng "0% (miễn thuế)".
 - Với một số số tiền, khi chọn "Chưa gồm thuế" sẽ lệch 1 yên và không tạo được cùng tổng (ví dụ 1,000 yên đã gồm thuế 10%). Khi đó hãy chờ đến khi cài bản đã sửa, hoặc tạo hóa đơn bằng cách khác.
@@ -106,7 +108,7 @@ Không tìm được bằng "Lọc" của danh sách. (Số tiền thuế cũng 
 - Hóa đơn được sửa sau khi phát hành cũng khác số tiền. Hãy xem tổng lúc phát hành trong "Lịch sử cập nhật".
 - Hóa đơn chỉ có dòng "0% (miễn thuế)" và hóa đơn có thiết lập bố cục chứng từ là đã gồm thuế thì số tiền đúng (màn hình và PDF bằng nhau).
 
-Nếu số tiền đã gửi bị sai, xin thông báo số tiền đúng cho bên nhận. Sửa hóa đơn không làm thay đổi tệp PDF đã gửi. Hãy sửa hóa đơn như trên, phát hành lại bằng "Chứng từ" → "Phát hành và lưu làm tệp đính kèm" rồi gửi tệp PDF mới ([Sửa chứng từ đã phát hành](/vi/sales_documents_flow)). Các liên kết nhận chứng từ đã tạo trước đó vẫn hiện số tiền cũ, dù đã sửa hoặc phát hành lại hóa đơn. Hãy dừng bằng "Dừng liên kết" ở màn hình "Gửi qua email" rồi gửi liên kết mới.
+Nếu số tiền đã gửi bị sai, xin thông báo số tiền đúng cho bên nhận. Sửa hóa đơn không làm thay đổi tệp PDF đã gửi. Hãy sửa hóa đơn như trên, phát hành lại bằng "Chứng từ" → "Phát hành và lưu làm tệp đính kèm" rồi gửi tệp PDF mới ([Sửa chứng từ đã phát hành](/vi/sales_documents_flow)). Các liên kết nhận chứng từ đã tạo trước đó vẫn hiện số tiền cũ, dù đã sửa hoặc phát hành lại hóa đơn. Hãy dừng bằng "Dừng liên kết" ở màn hình "Gửi qua email" rồi gửi liên kết mới. Từ v7.3.22, hãy giữ hóa đơn ở "Đã gồm thuế" và phát hành lại, không cần đổi thành "Chưa gồm thuế".
 
 ## Mục liên quan
 - [Quản lý tính năng](/vi/feature)
