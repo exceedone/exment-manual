@@ -8,6 +8,8 @@
 ## 選べる置き場所
 `.env` の `EXMENT_DATA_KEY_PROVIDER` で選択します。
 
+<span class="red bold">すでに `DATA_ENCRYPTION_KEYS` で暗号化した値があるサイトは、下の手順だけで `aws_kms`・`vault` に切り替えないでください。</span>切り替えると `DATA_ENCRYPTION_KEYS` は使われず、`generate` は新しい鍵を作るだけなので、前の値が読めなくなります。まず、今の鍵の写しをサーバーの外に残し、切り替える前にご相談ください。`aws_secrets_manager` では、今の `DATA_ENCRYPTION_KEYS` の値（`k1:...`）を、そのままシークレットに登録してください。
+
 | 値 | 置き場所 | 適した環境 |
 |---|---|---|
 | `env`（初期値） | `.env` の `DATA_ENCRYPTION_KEYS` | 従来どおり |
@@ -73,6 +75,7 @@
 ## 鍵の入れ替え
 - KMS の鍵：KMS の自動ローテーションを使用します。以前のラップした鍵も、そのまま復号できます。Exment の設定を変更する必要はありません。
 - データの鍵：`php artisan exment:data-key generate` で新しい鍵を生成して先頭に追加し、`php artisan exment:data-key rotate` を実行します。暗号化した列の値と、下記の設定の秘密情報が、新しい鍵で暗号化し直されます。古い鍵は、`php artisan exment:data-key status` で件数が 0 になったことを確認してから削除します。`rotate` のコマンドも、[メンテナンスモード](/ja/maintenance)にして、だれもデータを保存しない間に実行してください。実行の間に保存した内容が、前の値にもどることがあります。
+- 古い鍵を消す前に：2 段階認証・ログイン設定・通知・共有リンクなどの秘密も、同じ鍵で暗号化しています。`data-key status` の数には入らないので、0 でも前の鍵が要ることがあります。[バックアップ](/ja/backup)を取り、`php artisan exment:app-key migrate` を実行してください。`php artisan exment:app-key status` の「to move」「not read」「failed」がすべて 0 で、`php artisan exment:data-key status` でも前の鍵の値が 0 なのを確かめてから、前の鍵を外します。前のバックアップを残す間は、前の鍵の写しを、サーバーとは別の安全な場所に残してください。
 
 ## 鍵のサービスにつながらないとき
 - 暗号化した列だけ「今は読めません」と表示されます。ほかの画面や列は通常どおり使用できます。

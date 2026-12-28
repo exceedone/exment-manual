@@ -333,6 +333,8 @@ YES로 하면 검색 바에 문자열을 넣어 검색을 할 때 검색 대상�
 ### 키 교체
 `exment:data-key generate` 로 새 키를 만들어 `DATA_ENCRYPTION_KEYS` 의 맨 앞에 넣고, `php artisan exment:data-key rotate` 를 실행합니다. `php artisan exment:data-key status` 로 키별 값의 수를 알 수 있습니다. 오래된 키는 수가 0 이 된 뒤에 지우세요. 다만 이전에 만든 백업을 복원할 때는 그때의 오래된 키도 필요합니다(`DATA_ENCRYPTION_KEYS` 의 맨 앞에 지금의 키, 그 뒤에 오래된 키를 씁니다). 백업에는 키가 들어 있지 않습니다. 이전 백업을 남겨 두는 동안에는 오래된 키를 안전한 다른 곳에 보관하십시오.
 
+**이전 키를 지우기 전에:** 2단계 인증·로그인 설정·알림·공유 링크 등의 비밀 정보도 같은 키로 암호화되어 있습니다. `data-key status`의 수에는 포함되지 않으므로, 0이어도 이전 키가 필요할 수 있습니다. [백업](/ko/backup)을 만들고 `php artisan exment:app-key migrate`를 실행하십시오. `php artisan exment:app-key status`의 "to move", "not read", "failed"가 모두 0이고 `php artisan exment:data-key status`에서도 이전 키의 값이 0인 것을 확인한 뒤, 이전 키를 뺍니다.
+
 `rotate` 명령도 [유지보수 모드](/ko/maintenance)로 하고, 아무도 데이터를 저장하지 않는 동안에 실행하십시오. 실행 중에 저장한 내용이 이전 값으로 돌아갈 수 있습니다.
 
 ## 라벨에서 사용

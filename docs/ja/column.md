@@ -416,6 +416,8 @@ YESにすると、検索バーに文字列を入力して検索するときの�
 ### 鍵の入れ替え
 新しい鍵を `exment:data-key generate` で作成し、`DATA_ENCRYPTION_KEYS` の先頭に追加してから、`php artisan exment:data-key rotate` を実行します。古い鍵で暗号化された値が、新しい鍵で暗号化し直されます。`php artisan exment:data-key status` で、鍵ごとの値の件数を確認できます。古い鍵は、件数が 0 になってから削除してください。ただし、前に取ったバックアップを戻すときは、そのときの古い鍵も要ります（`DATA_ENCRYPTION_KEYS` の先頭に今の鍵、そのあとに古い鍵を書きます）。バックアップに鍵は入っていません。前のバックアップを残す間は、古い鍵を安全な別の場所に保管してください。
 
+**前の鍵を消す前に：** 2 段階認証・ログイン設定・通知・共有リンクなどの秘密も、同じ鍵で暗号化しています。`data-key status` の数には入らないので、0 でも前の鍵が要ることがあります。[バックアップ](/ja/backup)を取り、`php artisan exment:app-key migrate` を実行してください。`php artisan exment:app-key status` の「to move」「not read」「failed」がすべて 0 で、`php artisan exment:data-key status` でも前の鍵の値が 0 なのを確かめてから、前の鍵を外します。
+
 `rotate` のコマンドも、[メンテナンスモード](/ja/maintenance)にして、だれもデータを保存しない間に実行してください。実行の間に保存した内容が、前の値にもどることがあります。
 
 ### 鍵の置き場所

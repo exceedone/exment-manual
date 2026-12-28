@@ -125,9 +125,11 @@ rm exment.zip
 Make "$HOME/(domain name)/public_html" a symbolic link to the "$HOME/(domain name)/laravel/exment/public" folder you just created.  
 This way, the Laravel program and the setting values stay outside the folder that is open to the web, and only the public folder of Laravel is in public_html.
 
+<span class="red bold">If a website is already open on this domain, its pages will no longer be shown.</span> Check what is in "public_html" first, and save the files you need. The commands below do not delete the current "public_html"; they keep it under the name "public_html_old".
+
 ~~~ bash
-## Delete the default public_html
-rm -r $HOME/(domain name)/public_html
+## Keep the current public_html under another name
+mv $HOME/(domain name)/public_html $HOME/(domain name)/public_html_old
 ln -s $HOME/(domain name)/laravel/exment/public $HOME/(domain name)/public_html
 ~~~
 

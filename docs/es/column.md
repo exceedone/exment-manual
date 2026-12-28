@@ -333,6 +333,8 @@ Una columna cifrada no se puede usar para búsqueda parcial, orden, totales, gr�
 ### Cambiar la clave
 Cree una clave nueva con `exment:data-key generate`, póngala al principio de `DATA_ENCRYPTION_KEYS` y ejecute `php artisan exment:data-key rotate`. `php artisan exment:data-key status` muestra cuántos valores tiene cada clave. Quite una clave antigua solo cuando tenga 0. Sin embargo, para restaurar una copia de seguridad anterior también hace falta la clave antigua de ese momento (en `DATA_ENCRYPTION_KEYS`, primero la clave actual y después la antigua). La copia de seguridad no contiene las claves. Mientras conserve copias anteriores, guarde la clave antigua en otro lugar seguro.
 
+**Antes de quitar la clave antigua:** Los secretos de la autenticación en dos pasos, los ajustes de inicio de sesión, las notificaciones, los enlaces compartidos, etc. también se cifran con las mismas claves. `data-key status` no los cuenta, así que la clave antigua puede seguir siendo necesaria aunque muestre 0. Haga una [copia de seguridad](/es/backup) y ejecute `php artisan exment:app-key migrate`. Compruebe que «to move», «not read» y «failed» de `php artisan exment:app-key status` son todos 0 y que `php artisan exment:data-key status` muestra 0 valores para la clave antigua. Después quite la clave antigua.
+
 Ejecute también el comando `rotate` en [modo de mantenimiento](/es/maintenance), mientras nadie guarde datos: lo que se guarde mientras se ejecuta puede volver al valor anterior.
 
 ## Usar en la etiqueta

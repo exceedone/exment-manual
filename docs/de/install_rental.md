@@ -125,9 +125,11 @@ rm exment.zip
 Machen Sie „$HOME/(Domainname)/public_html“ zu einem symbolischen Link auf den eben angelegten Ordner „$HOME/(Domainname)/laravel/exment/public“.  
 So bleiben Laravel selbst und die Einstellungen außerhalb des Ordners, der im Web veröffentlicht wird. Nur der Ordner public von laravel liegt in public_html.
 
+<span class="red bold">Wenn unter dieser Domain bereits eine Website veröffentlicht ist, werden deren Seiten nicht mehr angezeigt.</span> Prüfen Sie zuerst den Inhalt von „public_html“ und sichern Sie die benötigten Dateien. Die folgenden Befehle löschen das bisherige „public_html“ nicht, sondern behalten es unter dem Namen „public_html_old“.
+
 ~~~ bash
-## Das vorgegebene public_html löschen
-rm -r $HOME/(Domainname)/public_html
+## Das bisherige public_html unter anderem Namen behalten
+mv $HOME/(Domainname)/public_html $HOME/(Domainname)/public_html_old
 ln -s $HOME/(Domainname)/laravel/exment/public $HOME/(Domainname)/public_html
 ~~~
 

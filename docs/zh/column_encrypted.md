@@ -90,7 +90,8 @@ php artisan exment:encrypt-column (表名) (列名)
 - 更换密钥时：
   1. 用 `php artisan exment:data-key generate` 生成新密钥，加到 `DATA_ENCRYPTION_KEYS` 的**最前面**（旧密钥不要删除，保留在后面）。例：`DATA_ENCRYPTION_KEYS="k2:(新密钥),k1:(旧密钥)"`
   2. 用 `php artisan exment:data-key rotate`，把旧密钥加密的值用新密钥重新加密。`rotate` 命令也请在[维护模式](/zh/maintenance)中、没有人保存数据的期间执行。执行期间保存的内容可能会恢复为以前的值。
-  3. 用 `php artisan exment:data-key status` 确认没有值再使用旧密钥后，再移除旧密钥。
+  3. 两步验证、登录设置、通知、共享链接等的机密信息也用同一密钥加密。`data-key status` 的数量不包含这些，因此即使为 0，也可能仍需要旧密钥。请先做好[备份](/zh/backup)，然后执行 `php artisan exment:app-key migrate`。
+  4. 确认 `php artisan exment:app-key status` 的“to move”“not read”“failed”全部为 0，并且 `php artisan exment:data-key status` 中旧密钥的值也为 0 之后，再移除旧密钥。在保留以前的备份期间，请将旧密钥的副本保存在服务器以外的安全位置。
 
 ## 通知、文档的参数
 - `${file:列名}` 只能用于“文件”“图片”列的附件。写其他列（包括加密列）时，结果为空（[参数](/zh/params)）。

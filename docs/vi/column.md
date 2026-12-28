@@ -333,6 +333,8 @@ Cột đã mã hóa không dùng được cho tìm kiếm một phần, sắp x�
 ### Thay khóa
 Tạo khóa mới bằng `exment:data-key generate`, đặt nó ở đầu `DATA_ENCRYPTION_KEYS`, rồi chạy `php artisan exment:data-key rotate`. `php artisan exment:data-key status` cho biết số giá trị của từng khóa. Chỉ xóa khóa cũ khi số đó là 0. Tuy nhiên, để khôi phục bản sao lưu đã tạo trước đó, bạn cũng cần khóa cũ của thời điểm đó (trong `DATA_ENCRYPTION_KEYS`, đặt khóa hiện tại ở đầu, rồi đến khóa cũ). Bản sao lưu không chứa khóa. Trong thời gian còn giữ các bản sao lưu cũ, hãy cất khóa cũ ở một nơi an toàn khác.
 
+**Trước khi bỏ khóa cũ:** Thông tin bí mật của xác thực hai bước, thiết lập đăng nhập, thông báo, liên kết chia sẻ, v.v. cũng được mã hóa bằng cùng khóa. `data-key status` không đếm chúng, nên dù là 0 vẫn có thể cần khóa cũ. Hãy tạo [bản sao lưu](/vi/backup) rồi chạy `php artisan exment:app-key migrate`. Kiểm tra rằng "to move", "not read" và "failed" của `php artisan exment:app-key status` đều là 0, và `php artisan exment:data-key status` cho thấy khóa cũ còn 0 giá trị. Sau đó mới bỏ khóa cũ.
+
 Cũng hãy chạy lệnh `rotate` trong [chế độ bảo trì](/vi/maintenance), khi không có ai lưu dữ liệu: nội dung được lưu trong lúc lệnh chạy có thể trở về giá trị cũ.
 
 ## Sử dụng làm nhãn

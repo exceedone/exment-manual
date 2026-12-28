@@ -90,7 +90,8 @@ php artisan exment:encrypt-column (tên bảng) (tên cột)
 - Khi đổi khóa:
   1. Tạo khóa mới bằng `php artisan exment:data-key generate` và đặt nó **ở đầu** `DATA_ENCRYPTION_KEYS` (giữ khóa cũ ở phía sau). Ví dụ: `DATA_ENCRYPTION_KEYS="k2:(khóa mới),k1:(khóa cũ)"`
   2. Chạy `php artisan exment:data-key rotate` để mã hóa lại các giá trị của khóa cũ bằng khóa mới. Cũng hãy chạy lệnh `rotate` trong [chế độ bảo trì](/vi/maintenance), khi không có ai lưu dữ liệu: nội dung được lưu trong lúc lệnh chạy có thể trở về giá trị cũ.
-  3. Kiểm tra bằng `php artisan exment:data-key status` rằng không còn giá trị nào dùng khóa cũ, rồi bỏ khóa cũ.
+  3. Thông tin bí mật của xác thực hai bước, thiết lập đăng nhập, thông báo, liên kết chia sẻ, v.v. cũng được mã hóa bằng cùng khóa. `data-key status` không đếm chúng, nên dù là 0 vẫn có thể cần khóa cũ. Hãy tạo [bản sao lưu](/vi/backup) rồi chạy `php artisan exment:app-key migrate`.
+  4. Kiểm tra rằng "to move", "not read" và "failed" của `php artisan exment:app-key status` đều là 0, và `php artisan exment:data-key status` cho thấy khóa cũ còn 0 giá trị. Sau đó mới bỏ khóa cũ. Trong thời gian còn giữ các bản sao lưu cũ, hãy giữ một bản sao của khóa cũ ở nơi an toàn ngoài máy chủ.
 
 ## Tham số của thông báo và tài liệu
 - `${file:tên cột}` chỉ dùng được cho tệp đính kèm của cột "Tệp" và "Hình ảnh". Các cột khác (kể cả cột mã hóa) cho giá trị trống ([Tham số](/vi/params)).

@@ -333,6 +333,8 @@ Eine verschlüsselte Spalte kann nicht für Teilsuche, Sortierung, Summen, Diagr
 ### Schlüssel wechseln
 Erzeugen Sie mit `exment:data-key generate` einen neuen Schlüssel, setzen Sie ihn an den Anfang von `DATA_ENCRYPTION_KEYS` und führen Sie `php artisan exment:data-key rotate` aus. `php artisan exment:data-key status` zeigt die Anzahl der Werte je Schlüssel. Entfernen Sie einen alten Schlüssel erst bei 0. Zum Wiederherstellen einer früheren Sicherung brauchen Sie jedoch auch den damaligen alten Schlüssel (in `DATA_ENCRYPTION_KEYS` zuerst der aktuelle, danach der alte Schlüssel). Eine Sicherung enthält die Schlüssel nicht. Bewahren Sie den alten Schlüssel an einem anderen sicheren Ort auf, solange Sie frühere Sicherungen behalten.
 
+**Bevor Sie den alten Schlüssel entfernen:** Auch die Geheimnisse der Zwei-Faktor-Authentifizierung, der Anmeldeeinstellungen, der Benachrichtigungen, der Freigabelinks usw. sind mit denselben Schlüsseln verschlüsselt. `data-key status` zählt sie nicht mit; auch bei 0 kann der alte Schlüssel also noch nötig sein. Erstellen Sie eine [Sicherung](/de/backup) und führen Sie `php artisan exment:app-key migrate` aus. Prüfen Sie, dass bei `php artisan exment:app-key status` „to move“, „not read“ und „failed“ überall 0 sind und `php artisan exment:data-key status` für den alten Schlüssel 0 Werte zeigt. Entfernen Sie erst dann den alten Schlüssel.
+
 Führen Sie auch den Befehl `rotate` im [Wartungsmodus](/de/maintenance) aus, während niemand Daten speichert: Was währenddessen gespeichert wird, kann auf den früheren Wert zurückfallen.
 
 ## In der Bezeichnung verwenden

@@ -8,6 +8,8 @@ The keys can be kept in a key service instead. Then the files of the server alon
 ## The places
 Choose with `EXMENT_DATA_KEY_PROVIDER` in `.env`.
 
+<span class="red bold">If the site already has values encrypted with `DATA_ENCRYPTION_KEYS`, do not switch to `aws_kms` or `vault` with the steps below alone.</span> After the switch `DATA_ENCRYPTION_KEYS` is not used, and `generate` only makes a new key, so the values saved before cannot be read. Keep a copy of the current keys outside the server and ask us before you switch. For `aws_secrets_manager`, put the current value of `DATA_ENCRYPTION_KEYS` (`k1:...`) in the secret as it is.
+
 | Value | Where | For |
 |---|---|---|
 | `env` (default) | `DATA_ENCRYPTION_KEYS` in `.env` | As before |
@@ -73,6 +75,7 @@ The data key (32 bytes) is wrapped by a KMS key and only the wrapped one is put 
 ## Rotating the keys
 - The KMS key: use the automatic rotation of KMS. The wrapped keys made before still open. Nothing changes in Exment.
 - The data key: make a new one with `php artisan exment:data-key generate`, put it first, and run `php artisan exment:data-key rotate`. The values of the encrypted columns and the secrets of the settings below are encrypted again with it. Remove an old key only when `php artisan exment:data-key status` shows 0 for it. Run the `rotate` command in [maintenance mode](/maintenance) too, while nobody saves records: what is saved while it runs may be replaced by the former value.
+- Before you remove an old key: The secrets of two-step authentication, login settings, notifications, share links and others are encrypted with the same keys. `data-key status` does not count them, so the old key may still be needed even at 0. Make a [backup](/backup), and run `php artisan exment:app-key migrate`. Check that "to move", "not read" and "failed" of `php artisan exment:app-key status` are all 0 and that `php artisan exment:data-key status` shows 0 values for the old key. Then remove the old key. While you keep older backups, keep a copy of the old key in a safe place outside the server.
 
 ## When the key service is not reached
 - Only the encrypted columns show "cannot be read now". The other pages and columns work as usual.

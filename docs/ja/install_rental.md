@@ -125,9 +125,11 @@ rm exment.zip
 「$HOME/(ドメイン名)/public_html」を、先ほど作成した「$HOME/(ドメイン名)/laravel/exment/public」フォルダーへのシンボリックリンクに置き換えます。  
 これにより、Laravel の本体や設定値を Web に公開されるフォルダーの外に置いたまま、public フォルダーだけを public_html として公開できます。
 
+<span class="red bold">すでにホームページなどを公開しているドメインでは、今のページが表示されなくなります。</span>先に「public_html」の中を確かめ、必要なファイルを手元に保存してください。次のコマンドは、今の「public_html」を消さずに、「public_html_old」という名前で残します。
+
 ~~~ bash
-## デフォルトのpublic_htmlの削除
-rm -r $HOME/(ドメイン名)/public_html
+## 今のpublic_htmlの名前を変えて残す
+mv $HOME/(ドメイン名)/public_html $HOME/(ドメイン名)/public_html_old
 ln -s $HOME/(ドメイン名)/laravel/exment/public $HOME/(ドメイン名)/public_html
 ~~~
 

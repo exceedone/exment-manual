@@ -333,6 +333,8 @@ id,suuid,parent_id,parent_type,created_at,updated_at,deleted_at,created_user,upd
 ### 更换密钥
 用 `exment:data-key generate` 生成新密钥，放在 `DATA_ENCRYPTION_KEYS` 的最前面，然后运行 `php artisan exment:data-key rotate`。`php artisan exment:data-key status` 可以查看每个密钥的值的数量。旧密钥请在数量变为 0 之后再删除。但是，还原以前的备份时，还需要当时的旧密钥（在 `DATA_ENCRYPTION_KEYS` 中，最前面写当前密钥，后面写旧密钥）。备份中不包含密钥。在保留以前的备份期间，请把旧密钥保管在另一个安全的地方。
 
+**删除旧密钥之前：** 两步验证、登录设置、通知、共享链接等的机密信息也用同一密钥加密。`data-key status` 的数量不包含这些，因此即使为 0，也可能仍需要旧密钥。请先做好[备份](/zh/backup)，然后执行 `php artisan exment:app-key migrate`。确认 `php artisan exment:app-key status` 的“to move”“not read”“failed”全部为 0，并且 `php artisan exment:data-key status` 中旧密钥的值也为 0 之后，再移除旧密钥。
+
 `rotate` 命令也请在[维护模式](/zh/maintenance)中、没有人保存数据的期间执行。执行期间保存的内容可能会恢复为以前的值。
 
 ## 用于标签

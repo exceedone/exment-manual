@@ -125,9 +125,11 @@ rm exment.zip
 Đổi "$HOME/(tên miền)/public_html" thành symbolic link tới thư mục "$HOME/(tên miền)/laravel/exment/public" vừa tạo.  
 Làm như vậy, phần chính của Laravel và các giá trị thiết lập vẫn nằm ngoài thư mục được công khai trên Web, chỉ có thư mục public của laravel nằm ở public_html.
 
+<span class="red bold">Nếu tên miền này đang có trang web, các trang đó sẽ không còn hiển thị.</span> Trước tiên hãy kiểm tra nội dung của "public_html" và lưu lại các tệp cần thiết. Các lệnh dưới đây không xóa "public_html" hiện tại mà giữ lại với tên "public_html_old".
+
 ~~~ bash
-## Xóa public_html mặc định
-rm -r $HOME/(tên miền)/public_html
+## Giữ lại public_html hiện tại với tên khác
+mv $HOME/(tên miền)/public_html $HOME/(tên miền)/public_html_old
 ln -s $HOME/(tên miền)/laravel/exment/public $HOME/(tên miền)/public_html
 ~~~
 
