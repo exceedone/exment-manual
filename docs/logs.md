@@ -37,7 +37,8 @@ The operation log list screen is displayed.
 
 ![Operation Log List](img/logs/auth_logs1.png)  
 
-Click a row to see the details of that operation.
+Click a row to see the details of that operation.  
+From v7.3.0, the values that were sent are kept as `***` (only the names of the items can be seen). To keep the values too, turn on "Keep the input in the logs" in "Log Management".
 
 ![Operation Log Detail](img/logs/auth_logs2.png)  
 

@@ -103,13 +103,19 @@ Ejemplo: http://localhost/oauth/authorize?response_type=code&client_id=aaaaaaaa-
 
 - Ejemplo:
 ~~~ php
+use Illuminate\Http\Request;
+use Illuminate\Support\Str;
+
 // Implementación en el servicio web
-Route::get('/redirect', function () {
+Route::get('/redirect', function (Request $request) {
+    $request->session()->put('state', $state = Str::random(40));
+
     $query = http_build_query([
         'client_id' => '(Client ID copiado)',
         'redirect_uri' => '(URL de callback introducida)',
         'response_type' => 'code',
         'scope' => 'me',
+        'state' => $state,
     ]);
 
     return redirect('(URL de Exment)/oauth/authorize?'.$query);
@@ -133,8 +139,18 @@ Content-Type: application/json
 
 - Ejemplo:
 ~~~ php
+use Illuminate\Http\Request;
+
 // Implementación en el servicio web. El endpoint es la URL de callback introducida
 Route::get('/callback', function (Request $request) {
+    $state = $request->session()->pull('state');
+
+    throw_unless(
+        strlen($state) > 0 && $state === $request->state,
+        InvalidArgumentException::class,
+        'Invalid state value.'
+    );
+
     $http = new GuzzleHttp\Client;
 
     $response = $http->post('(URL de Exment)/oauth/token', [

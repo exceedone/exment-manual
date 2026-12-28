@@ -17,7 +17,7 @@ What the Studio makes is the same as what the usual setting screens make. You ca
 Note: the features written here are all in Exment v7.2.1.
 
 ## Getting started
-- The Studio is off at first. When a system administrator turns "Studio" on in "Admin Setting" > "[Feature Management](/feature)", a "Studio" menu appears (the URL is `/studio`). On a newly installed site it is in "Settings: Data & Screens"; on a site used since an older version it is under "Admin Setting".
+- The Studio is off at first. When a system administrator turns "Studio" on in "Settings: System" ("Admin Setting" on sites used since older versions) > "[Feature Management](/feature)", a "Studio" menu appears (the URL is `/studio`). On a newly installed site it is in "Settings: Data & Screens"; on a site used since an older version it is under "Admin Setting".
 - Of those chosen in Feature Management, the Studio opens for those with the permission to set a table, its forms or its views on any table, and for system administrators.
 
 | To | Permission needed |

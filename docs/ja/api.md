@@ -142,13 +142,19 @@ scope: (アクセスを行うためのスコープ。一覧は下記に記載。
 
 - 例：
 ~~~ php
+use Illuminate\Http\Request;
+use Illuminate\Support\Str;
+
 // Webサービス側の実装
-Route::get('/redirect', function () {
+Route::get('/redirect', function (Request $request) {
+    $request->session()->put('state', $state = Str::random(40));
+
     $query = http_build_query([
         'client_id' => '(コピーしたClient ID)',
         'redirect_uri' => '(入力したcallback URL)',
         'response_type' => 'code',
         'scope' => 'me',
+        'state' => $state,
     ]);
 
     return redirect('(ExmentのURL)/oauth/authorize?'.$query);
@@ -172,8 +178,18 @@ Content-Type: application/json
 
 - 例：
 ~~~ php
+use Illuminate\Http\Request;
+
 // Webサービス側の実装。エンドポイントは、入力したcallback URL
 Route::get('/callback', function (Request $request) {
+    $state = $request->session()->pull('state');
+
+    throw_unless(
+        strlen($state) > 0 && $state === $request->state,
+        InvalidArgumentException::class,
+        'Invalid state value.'
+    );
+
     $http = new GuzzleHttp\Client;
 
     $response = $http->post('(ExmentのURL)/oauth/token', [

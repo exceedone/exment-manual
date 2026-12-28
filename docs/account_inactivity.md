@@ -181,7 +181,7 @@ These mail templates are used. They are made the first time they are needed. You
 | "This account is stopped. Ask an administrator." and the person cannot sign in | The account is stopped. A system administrator brings it back in "Accounts stopped and accounts told" |
 | A person brought back was stopped again | Bringing back does not change "the last use". Ask the person to sign in after bringing them back. Put people who never use it in "Users not counted" |
 | The API does not work after bringing back | The API keys are not brought back. Make a new API key |
-| An integration account may be stopped | Turn on "For accounts that use API keys, a day the key was used counts as a sign-in", or put it in "Users not counted" |
+| An integration account may be stopped | Turn on "For accounts that use API keys, a day the key was used counts as a sign-in", or put it in "Users not counted". A day an OAuth token was used does not count, so put an account that connects with OAuth in "Users not counted" |
 | "This is the last system administrator, so it cannot be stopped." | No other system administrator who is not stopped remains. Make another system administrator first |
 | "You cannot stop your own account." | Ask another system administrator |
 | "That user was not found." | Check the mail address or user code |

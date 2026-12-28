@@ -32,7 +32,7 @@ This page is for users who want to use Exment from their own scripts or AI tools
 | Item | What it is |
 |---|---|
 | Name | A name that tells what the key is for |
-| What it can do | "Read only" (me, table_read, view_read, value_read, workflow_read, notify_read), "For MCP" (what the tools of the [MCP server](/mcp) read), or "Choose" to pick the scopes |
+| What is it for? | Choose "Read only (for yourself)" (me, table_read, view_read, value_read, workflow_read, notify_read), "Connect from AI (MCP)" (what the tools of the [MCP server](/mcp) read), "Connect another system by the API" (also adds and updates data) or "WebDAV (file server)" (a password to [open file sharing in WebDAV](/file_server_webdav)). You can also pick the scopes with "Choose" |
 | Tables | All the tables you can see, or only the chosen tables. With chosen tables, only the API of those tables and your own information (me) can be called |
 | Allowed IP addresses | One per line (ranges allowed). IPv4 and IPv6 (from 7.3.0: `2001:db8::/32`, `2001:db8:1:2::/64`). Empty: from anywhere (the site-wide API IP filter still applies) |
 | End date | 7, 30, 90 (default), 180 or 365 days. People who log in with SSO: at most 30 days |
@@ -54,7 +54,7 @@ curl -H "Authorization: Bearer exk_xxxxxxxx" https://(Exment URL)/api/data/(tabl
 A key stops working when it expires or is stopped, when its user or login is removed, when the user leaves the allowed role groups, when the allowed IP addresses or the certificate do not match, or when it calls outside its tables (no reason is returned).
 
 ### Example: read your "customer" data
-1. Make a key with "Read only", "Only the chosen tables" with `customer`, and an end date of 30 days.
+1. Make a key with "Read only (for yourself)", "Only the chosen tables" with `customer`, and an end date of 30 days.
 2. Call it like this:
 
 ~~~bash
@@ -78,7 +78,7 @@ On the admin page of "API keys" (the URL is `/api_keys`, or [API keys and MCP of
 | There is no [API keys & MCP] button | Is "API keys of the users" on in Feature Management, with your role group chosen? Is "API Available" YES in the system setting? |
 | You lost a key | It cannot be shown again. Stop it and make a new one |
 | 401 comes back | Check the end date, whether it was stopped, the allowed IP addresses and the client certificate |
-| 403 comes back | The call is outside "What it can do" or "Tables" of the key, or you have no rights on that table |
+| 403 comes back | The call is outside what was chosen in "What is it for?" or "Tables" of the key, or you have no rights on that table |
 | Behind a load balancer the IP does not match | Has the administrator set `ADMIN_TRUST_PROXY_IPS`? |
 
 ## Related

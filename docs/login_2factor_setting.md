@@ -33,7 +33,7 @@ After you log in with the ID and password, two-factor authentication is done wit
 
 - Two-factor authentication is used when the login method is "Standard" or "LDAP". When users log in with OAuth or SAML, the two-factor screen does not appear.
 
-- When the method is "Google 2-Step Verification", an email for registering Google Authenticator is sent to the registered email address when a user logs in for the first time.  
+- When the method is "Google 2-Step Verification", an email for registering Google Authenticator is sent to the registered email address when a user clicks [Submit] on the screen shown at the first login.  
 ![System setting screen](img/login/login_2factor5.png)  
 By pressing the link in the email, users can set up two-factor authentication themselves.  
 Once it is set up, from the second time on they only enter the authentication code shown in Google Authenticator.  

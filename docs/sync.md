@@ -91,7 +91,7 @@ Before sending, a test first shows "Creates a new one / Updates the one in the s
 ## Keys and permissions
 - System administrators can use the data sync screens.
 - The secrets of a connection (API tokens, passwords, secrets, tokens) are stored encrypted and are not shown on the screen or in the logs ("Set (not shown)").
-- The encryption key is `DATA_ENCRYPTION_KEYS` in `.env`. Without it, `APP_KEY` is used. `APP_KEY` goes into backups, so set `DATA_ENCRYPTION_KEYS` (the screen also shows a warning).
+- The encryption key is `DATA_ENCRYPTION_KEYS` in `.env`. Without it, `APP_KEY` is used. `APP_KEY` goes into backups, so set `DATA_ENCRYPTION_KEYS` (the screen also shows a warning). Make the key with `php artisan exment:data-key generate` on the server. If the key is lost, the saved secrets can no longer be read, so also keep a copy in a safe place outside the server.
 - If read-only rights are enough for the key of the service, make it read-only (give write rights only when you use export).
 
 ## FAQ

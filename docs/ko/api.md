@@ -103,13 +103,19 @@ scope: (접근하기 위한 스코프. 목록은 아래에 기재. 여러 개인
 
 - 예:
 ~~~ php
+use Illuminate\Http\Request;
+use Illuminate\Support\Str;
+
 // 웹 서비스 쪽의 구현
-Route::get('/redirect', function () {
+Route::get('/redirect', function (Request $request) {
+    $request->session()->put('state', $state = Str::random(40));
+
     $query = http_build_query([
         'client_id' => '(복사한 Client ID)',
         'redirect_uri' => '(입력한 callback URL)',
         'response_type' => 'code',
         'scope' => 'me',
+        'state' => $state,
     ]);
 
     return redirect('(Exment의 URL)/oauth/authorize?'.$query);
@@ -133,8 +139,18 @@ Content-Type: application/json
 
 - 예:
 ~~~ php
+use Illuminate\Http\Request;
+
 // 웹 서비스 쪽의 구현. 엔드포인트는 입력한 callback URL
 Route::get('/callback', function (Request $request) {
+    $state = $request->session()->pull('state');
+
+    throw_unless(
+        strlen($state) > 0 && $state === $request->state,
+        InvalidArgumentException::class,
+        'Invalid state value.'
+    );
+
     $http = new GuzzleHttp\Client;
 
     $response = $http->post('(Exment의 URL)/oauth/token', [

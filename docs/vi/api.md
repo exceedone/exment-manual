@@ -102,13 +102,19 @@ Ví dụ: http://localhost/oauth/authorize?response_type=code&client_id=aaaaaaaa
 
 - Ví dụ:
 ~~~ php
+use Illuminate\Http\Request;
+use Illuminate\Support\Str;
+
 // Phần cài đặt ở phía dịch vụ web
-Route::get('/redirect', function () {
+Route::get('/redirect', function (Request $request) {
+    $request->session()->put('state', $state = Str::random(40));
+
     $query = http_build_query([
         'client_id' => '(Client ID đã sao chép)',
         'redirect_uri' => '(callback URL đã nhập)',
         'response_type' => 'code',
         'scope' => 'me',
+        'state' => $state,
     ]);
 
     return redirect('(URL của Exment)/oauth/authorize?'.$query);
@@ -132,8 +138,18 @@ Content-Type: application/json
 
 - Ví dụ:
 ~~~ php
+use Illuminate\Http\Request;
+
 // Phần cài đặt ở phía dịch vụ web. Endpoint là callback URL đã nhập
 Route::get('/callback', function (Request $request) {
+    $state = $request->session()->pull('state');
+
+    throw_unless(
+        strlen($state) > 0 && $state === $request->state,
+        InvalidArgumentException::class,
+        'Invalid state value.'
+    );
+
     $http = new GuzzleHttp\Client;
 
     $response = $http->post('(URL của Exment)/oauth/token', [

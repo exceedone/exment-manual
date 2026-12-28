@@ -28,7 +28,7 @@ The policy of the whole site.
 | Mode | One of the three below |
 | Count | The number of older versions kept in the mode "By count" |
 | Days | In the mode "By age", versions older than this are removed. 0 removes none |
-| Maximum | The most older versions kept for one file. When a file is replaced, the ones beyond it are removed at once |
+| Maximum | The most older versions kept for one file. When a file is replaced, the ones beyond it are deleted for good at once (they do not go to the trash and cannot be brought back) |
 | Removed in a night | The most versions moved to the trash in one night |
 | Days in the trash | After this many days, they are deleted for good with their files |
 | Days before a cheaper S3 class | Shown only when the files are on S3. See "The cheaper storage of S3" below |

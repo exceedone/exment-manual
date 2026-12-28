@@ -64,7 +64,7 @@ When you enter the authentication code correctly and send it, the login with two
 
 6. From the next time, you only enter the code shown in the app after the ID and password.
 
-> If you enter a wrong authentication code 5 times in a row, that user cannot log in for a while (60 minutes by default). Please be careful.
+> If you enter a wrong authentication code 5 times in a row, that user cannot log in for a while (60 minutes by default). To unlock the user at once, run `php artisan exment:login-unlock (user code or email address)` on the server.
 
 ## Common problems
 | Problem | What to do |

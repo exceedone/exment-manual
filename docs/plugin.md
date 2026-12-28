@@ -276,7 +276,7 @@ To run a batch at its time, the [task schedule](/quickstart_more#task-schedule) 
 ## Remove plugin
 To delete a plugin, click the [Delete] link in the row of that plugin on the list screen.  
 ![Plugin screen](img/plugin/plugin_delete.png)  
-※[Delete] deletes the plugin file itself.  
+※[Delete] deletes the plugin file itself. The values set for the plugin are deleted too, so write down the ones you need first.  
 If you only want to stop the plugin for a while, do not delete it; set "Active Flg" to NO.
 
 

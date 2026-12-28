@@ -78,6 +78,7 @@ Note: this item is shown only to users who have the administrator permission of 
 
 ### Bulk update
 Updates several selected records in one go.  
+There is no way to undo the update of all the rows together. Check the ticked rows first and, if you are not sure, [export](/data_import_export) the data beforehand.  
 When you select rows with the checkbox at the left of each row, the number of selected rows and a ▼ icon are shown at the top left.
 ![Data screen](img/data/data_grid_mass_update1.png)  
 
