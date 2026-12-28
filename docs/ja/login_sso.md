@@ -17,20 +17,24 @@ Exment では、標準のログインのほかに、いくつかのログイン�
 
 OAuth と SAML では、ログイン画面はプロバイダ側に表示されます。LDAP では、Exment のログイン画面で入力された ID・パスワードを、Exment が LDAP サーバーに照合します。
 
-<svg class="flow" viewBox="0 0 760 250" role="img" aria-label="SSO のログインの流れの図">
-<title>OAuth と SAML は、Exment のログインボタンからプロバイダの画面に移動し、ログイン後に Exment に戻る。LDAP は、Exment が LDAP サーバーに ID とパスワードを照合する。いずれも、Exment のユーザーを検索または作成してからログインする</title>
-<defs><marker id="so1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="head" d="M0 0L10 5L0 10z"/></marker></defs>
-<rect class="box" x="10" y="90" width="150" height="70" rx="8"/><text x="85" y="116">Exment の</text><text x="85" y="138">ログイン画面</text>
-<rect class="box" x="230" y="20" width="200" height="70" rx="8"/><text x="330" y="46">プロバイダの画面</text><text class="sub" x="330" y="68">OAuth・SAML</text>
-<rect class="box" x="230" y="160" width="200" height="70" rx="8"/><text x="330" y="186">LDAP サーバー</text><text class="sub" x="330" y="208">Exment が照合する</text>
-<rect class="box main" x="500" y="90" width="250" height="70" rx="8"/><text x="625" y="116">Exment のユーザーを検索</text><text class="sub" x="625" y="138">なければ作成（ユーザー新規作成）</text>
-<path class="line" marker-end="url(#so1)" d="M160 110C195 110 195 55 228 55"/>
-<path class="line" marker-end="url(#so1)" d="M160 140C195 140 195 195 228 195"/>
-<path class="line" marker-end="url(#so1)" d="M430 55C470 55 470 110 498 110"/>
-<path class="line" marker-end="url(#so1)" d="M430 195C470 195 470 140 498 140"/>
-<text class="sub" x="195" y="80">ボタン</text>
-<text class="sub" x="195" y="178">ID・パスワード</text>
-</svg>
+<figure class="dg" data-dg="sso" role="group" aria-label="SSO のログインの流れの図">
+<div class="dg-row">
+<div class="dg-node c-teal v"><i class="dg-i i-login"></i><div class="dg-t"><b>Exment のログイン画面</b></div></div>
+<div class="dg-col lanes">
+<div class="dg-row keep">
+<div class="dg-arrow"><span>ボタン</span></div>
+<div class="dg-node c-violet h"><i class="dg-i i-globe"></i><div class="dg-t"><b>プロバイダの画面</b><small>OAuth・SAML</small></div></div>
+</div>
+<div class="dg-row keep">
+<div class="dg-arrow"><span>ID・パスワード</span></div>
+<div class="dg-node c-gray h"><i class="dg-i i-server"></i><div class="dg-t"><b>LDAP サーバー</b><small>Exment が照合する</small></div></div>
+</div>
+</div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-blue main v"><i class="dg-i i-user"></i><div class="dg-t"><b>Exment のユーザーを検索</b><small>なければ作成（ユーザー新規作成）</small></div></div>
+</div>
+<figcaption>OAuth と SAML は、Exment のログインボタンからプロバイダの画面に移動し、ログイン後に Exment に戻る。LDAP は、Exment が LDAP サーバーに ID とパスワードを照合する。いずれも、Exment のユーザーを検索または作成してからログインする</figcaption>
+</figure>
 
 ### 標準
 Exment のデータベースにユーザーを登録してパスワードを設定し、そのユーザーとパスワードでログインする方式です。  

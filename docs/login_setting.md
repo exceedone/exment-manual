@@ -16,21 +16,23 @@ How to reset a password by a command is also on this page.
 
 A login goes like this.
 
-<svg class="flow" viewBox="0 0 760 290" role="img" aria-label="How a login goes">
-<title>From the login page, standard and LDAP use an ID and password, then two-factor authentication only when it is used. OAuth and SAML log in on the provider's page and come back, without two-factor authentication. Both end in Exment</title>
-<defs><marker id="ls1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="head" d="M0 0L10 5L0 10z"/></marker></defs>
-<rect class="box" x="10" y="110" width="140" height="70" rx="8"/><text x="80" y="136">Login page</text><text class="sub" x="80" y="158">/auth/login</text>
-<rect class="box" x="200" y="30" width="180" height="64" rx="8"/><text x="290" y="54">ID and password</text><text class="sub" x="290" y="76">standard, LDAP</text>
-<rect class="box" x="430" y="30" width="150" height="64" rx="8"/><text x="505" y="54">Two-factor</text><text class="sub" x="505" y="76">only when used</text>
-<rect class="box" x="200" y="196" width="180" height="64" rx="8"/><text x="290" y="220">Provider's page</text><text class="sub" x="290" y="242">OAuth, SAML</text>
-<rect class="box main" x="620" y="110" width="130" height="70" rx="8"/><text x="685" y="136">Use Exment</text><text class="sub" x="685" y="158">dashboard</text>
-<path class="line" marker-end="url(#ls1)" d="M150 132C176 132 176 62 198 62"/>
-<path class="line" marker-end="url(#ls1)" d="M150 158C176 158 176 228 198 228"/>
-<path class="line" marker-end="url(#ls1)" d="M380 62H428"/>
-<path class="line" marker-end="url(#ls1)" d="M580 62C604 62 604 132 618 132"/>
-<path class="line" marker-end="url(#ls1)" d="M380 228C560 228 600 228 610 190L618 166"/>
-<text class="sub" x="500" y="246">no two-factor step</text>
-</svg>
+<figure class="dg" data-dg="login_setting" role="group" aria-label="How a login goes">
+<div class="dg-row">
+<div class="dg-node c-teal v"><i class="dg-i i-login"></i><div class="dg-t"><b>Login page</b><small>/auth/login</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-col lanes">
+<div class="dg-row keep">
+<div class="dg-node c-blue v"><i class="dg-i i-key"></i><div class="dg-t"><b>ID and password</b><small>standard, LDAP</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-amber ghost v"><i class="dg-i i-phone"></i><div class="dg-t"><b>Two-factor</b><small>only when used</small></div></div>
+</div>
+<div class="dg-node c-violet h"><i class="dg-i i-globe"></i><div class="dg-t"><b>Provider's page</b><small>OAuth, SAML</small><small>no two-factor step</small></div></div>
+</div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-green v"><i class="dg-i i-home"></i><div class="dg-t"><b>Use Exment</b><small>dashboard</small></div></div>
+</div>
+<figcaption>From the login page, standard and LDAP use an ID and password, then two-factor authentication only when it is used. OAuth and SAML log in on the provider's page and come back, without two-factor authentication. Both end in Exment</figcaption>
+</figure>
 
 ## Two-step certification
 Exment supports two-factor authentication.  

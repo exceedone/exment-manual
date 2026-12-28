@@ -36,6 +36,8 @@ const movedPages = `(function () {
 
 const base = process.env.MANUAL_BASE || '/docs/'
 
+const logoMark = 'data:image/svg+xml;base64,' + readFileSync(fileURLToPath(new URL('../../docs/img/common/exment_mark.svg', import.meta.url))).toString('base64')
+
 // the way back to the site (exment.net) from the header, in the language of the page
 const backToSite = (link: string) => [{ text: '← exment.net', link, target: '_self' }]
 
@@ -85,6 +87,64 @@ const searchAll = {
   options: { ...search.options, miniSearch: { options: { tokenize }, searchOptions: { ...searchOptions, combineWith: 'AND' as const } } },
 }
 
+// The look of a page (theme/manual.css has the styles):
+// - a picture alone in a paragraph gets a frame; its alt text is the caption when it says something
+//   (16 characters or more: "the screen of ..." and the like; a short name stays hidden)
+// - a paragraph that starts with "※" or "Note:" is a note
+// - "**1. Title**" alone in a paragraph is the title of a step, with a round number
+// - a diagram drawn as SVG (class "flow") gets the frame of the diagrams, with its name under it
+const NOTE = /^(※|Note:|NOTE:|Lưu ý:|Hinweis:|Nota:|注意：|注：|참고:)/
+const CAPTION_MIN = 16
+const escapeHtml = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
+function frameSvg(html: string) {
+  return html.replace(/<svg class="(flow(?: has-tall|-tall)?)"([^>]*)>[\s\S]*?<\/svg>/g, (all, cls: string, rest: string) => {
+    const kind = cls === 'flow-tall' ? ' tall' : cls === 'flow has-tall' ? ' has-tall' : ''
+    const label = (rest.match(/aria-label="([^"]*)"/) || [])[1] || ''
+    const caption = kind !== ' tall' && label ? `<figcaption>${label}</figcaption>` : ''
+    return `<figure class="dgx${kind}">${all}${caption}</figure>`
+  })
+}
+function manualLook(md: any) {
+  // before the text is read: "<figure" starts a block of HTML wherever the SVG is written
+  md.core.ruler.before('normalize', 'manual_frame_svg', (state: any) => {
+    if (state.src.includes('<svg class="flow')) state.src = frameSvg(state.src)
+  })
+  md.core.ruler.push('manual_look', (state: any) => {
+    const tokens = state.tokens
+    for (let i = 0; i < tokens.length; i++) {
+      const open = tokens[i]
+      if (open.type !== 'paragraph_open' || open.hidden) continue
+      const inline = tokens[i + 1]
+      const close = tokens[i + 2]
+      if (!inline || inline.type !== 'inline' || !close || close.type !== 'paragraph_close') continue
+      const kids = (inline.children || []).filter((t: any) => !(t.type === 'text' && t.content.trim() === ''))
+      if (kids.length === 1 && kids[0].type === 'image') {
+        open.tag = close.tag = 'figure'
+        open.attrJoin('class', 'shot')
+        const alt = (kids[0].content || '').trim()
+        if (alt.length >= CAPTION_MIN) {
+          const cap = new state.Token('html_inline', '', 0)
+          cap.content = `<figcaption>${escapeHtml(alt)}</figcaption>`
+          inline.children.push(cap)
+        }
+        continue
+      }
+      if (NOTE.test(inline.content)) {
+        open.attrJoin('class', 'note')
+        continue
+      }
+      const m = kids.length === 3 && kids[0].type === 'strong_open' && kids[1].type === 'text' && kids[2].type === 'strong_close' && kids[1].content.match(/^(\d+)[.．]\s*(.+)$/)
+      if (m) {
+        open.attrJoin('class', 'step-title')
+        const n = new state.Token('html_inline', '', 0)
+        n.content = `<span class="step-n">${m[1]}</span>`
+        kids[1].content = m[2]
+        inline.children.unshift(n)
+      }
+    }
+  })
+}
+
 export default defineConfig({
   srcDir: 'src',
   base,
@@ -131,10 +191,15 @@ export default defineConfig({
     attrs: { disable: true },
     // ":/" in "http(s)://(URL of Exment)" is text, not a face (":smile:" and the like still work)
     emoji: { shortcuts: {} },
+    // the pictures are loaded when the reader comes near them
+    image: { lazyLoading: true },
+    config: (md) => md.use(manualLook),
   },
   themeConfig: {
-    logo: 'https://exment.net/docs/img/common/exment_logo_side.png',
-    siteTitle: false,
+    // the mark of Exment (docs/img/common/exment_mark.svg, put into the page itself) and the name as text:
+    // the name is read in the dark mode too
+    logo: { src: logoMark, alt: '' },
+    siteTitle: 'Exment',
     search,
     socialLinks: [{ icon: 'github', link: 'https://github.com/exceedone/exment' }],
     outline: { level: [2, 3] },

@@ -5,18 +5,20 @@ It is for administrators who set up tables.
 ## How a notification works
 A notification is made of three things.
 
-<svg class="flow has-tall" viewBox="0 0 760 190" role="img" aria-label="How a notification works">
-<title>The trigger decides when, the target and the action decide who and how, and the template gives the subject and body</title>
-<defs><marker id="nt1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="head" d="M0 0L10 5L0 10z"/></marker></defs>
-<rect class="box" x="10" y="30" width="170" height="90" rx="8"/><text x="95" y="56">Notify trigger</text><text class="sub" x="95" y="80">when</text><text class="sub" x="95" y="100">time, save, button and more</text>
-<rect class="box" x="210" y="30" width="170" height="90" rx="8"/><text x="295" y="56">Target view</text><text class="sub" x="295" y="80">which data (optional)</text><text class="sub" x="295" y="100">narrowed by a filter view</text>
-<rect class="box main" x="410" y="30" width="170" height="90" rx="8"/><text x="495" y="56">Notify action</text><text class="sub" x="495" y="80">how, and to whom</text><text class="sub" x="495" y="100">email, alert, Slack and more</text>
-<rect class="box" x="610" y="30" width="140" height="90" rx="8"/><text x="680" y="56">Template</text><text class="sub" x="680" y="80">subject and body</text><text class="sub" x="680" y="100">variables for the data</text>
-<path class="line" marker-end="url(#nt1)" d="M180 75H208"/>
-<path class="line" marker-end="url(#nt1)" d="M380 75H408"/>
-<path class="line" marker-end="url(#nt1)" d="M580 75H608"/>
-<text class="sub" x="380" y="160">One notification can have several actions (for example email and an in-system alert)</text>
-</svg><svg class="flow-tall" viewBox="0 0 360 415" role="img" aria-label="How a notification works"><rect width="360" height="415" rx="12" fill="#ffffff"/><rect x="14" y="14" width="332" height="80" rx="10" fill="#eef4ff" stroke="#1d5fd6" stroke-width="1.5"/><circle cx="36" cy="34" r="13" fill="#1d5fd6"/><text x="36" y="39" font-size="15" fill="#ffffff" font-weight="700" text-anchor="middle">1</text><text x="58" y="39" font-size="16" fill="#0f2150" font-weight="700">When (trigger)</text><text x="58" y="61" font-size="14" fill="#0f172a">On saving, near a due date,</text><text x="58" y="82" font-size="14" fill="#0f172a">with a button and so on</text><rect x="14" y="104" width="332" height="59" rx="10" fill="#eef4ff" stroke="#1d5fd6" stroke-width="1.5"/><circle cx="36" cy="124" r="13" fill="#1d5fd6"/><text x="36" y="129" font-size="15" fill="#ffffff" font-weight="700" text-anchor="middle">2</text><text x="58" y="129" font-size="16" fill="#0f2150" font-weight="700">Which data (target view, optional)</text><text x="58" y="151" font-size="14" fill="#0f172a">Narrow it with conditions</text><rect x="14" y="173" width="332" height="80" rx="10" fill="#eef4ff" stroke="#127f8e" stroke-width="1.5"/><circle cx="36" cy="193" r="13" fill="#127f8e"/><text x="36" y="198" font-size="15" fill="#ffffff" font-weight="700" text-anchor="middle">3</text><text x="58" y="198" font-size="16" fill="#0f2150" font-weight="700">How and to whom (action)</text><text x="58" y="220" font-size="14" fill="#0f172a">Email, the bell on the screen,</text><text x="58" y="241" font-size="14" fill="#0f172a">Slack, Teams, LINE and so on</text><rect x="14" y="263" width="332" height="59" rx="10" fill="#eef4ff" stroke="#1d5fd6" stroke-width="1.5"/><circle cx="36" cy="283" r="13" fill="#1d5fd6"/><text x="36" y="288" font-size="15" fill="#ffffff" font-weight="700" text-anchor="middle">4</text><text x="58" y="288" font-size="16" fill="#0f2150" font-weight="700">Subject and body (template)</text><text x="58" y="310" font-size="14" fill="#0f172a">Values of the data can be put in</text><text x="14" y="346" font-size="14" fill="#0f172a">Email needs the mail setting first.</text><text x="14" y="367" font-size="14" fill="#0f172a">Notifications by due date need the</text><text x="14" y="388" font-size="14" fill="#0f172a">task schedule first.</text></svg>
+<figure class="dg" data-dg="notify" role="group" aria-label="How a notification works">
+<div class="dg-row">
+<div class="dg-node c-amber"><i class="dg-i i-clock"></i><div class="dg-t"><b>Notify trigger</b><span class="dg-chips"><span>when</span></span><small>time, save, button and more</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-teal"><i class="dg-i i-list"></i><div class="dg-t"><b>Target view</b><span class="dg-chips"><span>which data (optional)</span></span><small>narrowed by a filter view</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-blue main"><i class="dg-i i-bell"></i><div class="dg-t"><b>Notify action</b><span class="dg-chips"><span>how, and to whom</span></span><small>email, alert, Slack and more</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-violet"><i class="dg-i i-mail"></i><div class="dg-t"><b>Template</b><span class="dg-chips"><span>subject and body</span></span><small>variables for the data</small></div></div>
+</div>
+<div class="dg-foot">One notification can have several actions (for example email and an in-system alert)</div>
+<div class="dg-foot box">Email needs the mail setting first. Notifications by due date need the task schedule first.</div>
+<figcaption>The trigger decides when, the target and the action decide who and how, and the template gives the subject and body</figcaption>
+</figure>
 
 | What to decide | Contents | Where to look |
 |---|---|---|

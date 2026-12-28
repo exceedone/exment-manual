@@ -1,12 +1,26 @@
+---
+pageClass: manual-home
+aside: false
+---
+<div class="home-hero"><div>
+
+<span class="home-kicker">MANUAL</span>
+
 # Exment manual
-<p align="center">
-<img src="https://exment.net/docs/img/common/exment_logo_side.png" alt="Exment" style="border:none;">
-</p>
 
 **Exment is a free web database: you build your business apps on the screen, without code.** Plugins let you add any feature you need. From this page, open the guide for the feature you want to use.
 
-<div class="row entrances">
-<div class="col-sm-4"><div class="entrance">
+<div class="home-actions">
+
+[Installation overview](/quickstart) [Try the demo](https://exment.net/en/demo-env/)
+
+</div>
+</div>
+<svg class="home-art" viewBox="0 0 380 250" aria-hidden="true" focusable="false"><defs><linearGradient id="ha1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3b82f6"/><stop offset="1" stop-color="#1d4ed8"/></linearGradient></defs><rect x="14" y="18" width="300" height="196" rx="14" fill="#0b1a40" opacity="0.35"/><rect x="8" y="10" width="300" height="196" rx="14" fill="#ffffff"/><path d="M8 24a14 14 0 0 1 14-14h272a14 14 0 0 1 14 14v14H8z" fill="#e6efff"/><circle cx="26" cy="24" r="4" fill="#f87171"/><circle cx="40" cy="24" r="4" fill="#fbbf24"/><circle cx="54" cy="24" r="4" fill="#34d399"/><rect x="74" y="18" width="120" height="12" rx="6" fill="#ffffff"/><rect x="20" y="50" width="52" height="144" rx="8" fill="#f1f5fd"/><rect x="28" y="60" width="36" height="7" rx="3.5" fill="#1d5fd6"/><rect x="28" y="76" width="30" height="6" rx="3" fill="#c3d2ee"/><rect x="28" y="90" width="34" height="6" rx="3" fill="#c3d2ee"/><rect x="28" y="104" width="26" height="6" rx="3" fill="#c3d2ee"/><rect x="28" y="118" width="32" height="6" rx="3" fill="#c3d2ee"/><rect x="84" y="50" width="212" height="24" rx="6" fill="#e6efff"/><rect x="94" y="59" width="44" height="6" rx="3" fill="#1d5fd6"/><rect x="164" y="59" width="36" height="6" rx="3" fill="#1d5fd6"/><rect x="236" y="59" width="40" height="6" rx="3" fill="#1d5fd6"/><g fill="#c3d2ee"><rect x="94" y="88" width="56" height="6" rx="3"/><rect x="94" y="114" width="48" height="6" rx="3"/><rect x="94" y="140" width="60" height="6" rx="3"/><rect x="94" y="166" width="42" height="6" rx="3"/><rect x="236" y="88" width="44" height="6" rx="3"/><rect x="236" y="114" width="36" height="6" rx="3"/><rect x="236" y="140" width="48" height="6" rx="3"/><rect x="236" y="166" width="30" height="6" rx="3"/></g><rect x="162" y="83" width="42" height="16" rx="8" fill="#dcf3e5"/><rect x="170" y="88.500" width="26" height="5" rx="2.500" fill="#1a7f4b"/><rect x="162" y="109" width="42" height="16" rx="8" fill="#fdeecd"/><rect x="170" y="114.500" width="26" height="5" rx="2.500" fill="#a86400"/><rect x="162" y="135" width="42" height="16" rx="8" fill="#e6efff"/><rect x="170" y="140.500" width="26" height="5" rx="2.500" fill="#1d5fd6"/><rect x="162" y="161" width="42" height="16" rx="8" fill="#dcf3e5"/><rect x="170" y="166.500" width="26" height="5" rx="2.500" fill="#1a7f4b"/><g stroke="#e8eef9" stroke-width="1"><path d="M84 104h212M84 130h212M84 156h212"/></g><rect x="236" y="128" width="136" height="112" rx="14" fill="#0b1a40" opacity="0.3"/><rect x="230" y="120" width="136" height="112" rx="14" fill="#ffffff"/><rect x="244" y="134" width="50" height="7" rx="3.500" fill="#0f2150"/><rect x="246" y="186" width="16" height="32" rx="4" fill="#93c5fd"/><rect x="270" y="168" width="16" height="50" rx="4" fill="url(#ha1)"/><rect x="294" y="178" width="16" height="40" rx="4" fill="#93c5fd"/><rect x="318" y="154" width="16" height="64" rx="4" fill="url(#ha1)"/><path d="M244 219h96" stroke="#c3d2ee" stroke-width="2" stroke-linecap="round"/><circle cx="318" cy="52" r="26" fill="#0b1a40" opacity="0.3"/><circle cx="314" cy="46" r="26" fill="#22c55e"/><path d="M302 46.500l8.500 8.500 15-16" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+</div>
+
+<div class="entrances">
+<div class="entrance c-teal"><i class="dg-i i-flag"></i>
 
 ### New to Exment
 
@@ -17,8 +31,8 @@
 - [Make a table](/table)
 - If you only enter data: [Data basics](/data)
 
-</div></div>
-<div class="col-sm-4"><div class="entrance">
+</div>
+<div class="entrance c-blue"><i class="dg-i i-gear"></i>
 
 ### Administrators
 
@@ -29,8 +43,8 @@
 - [Security check](/security_check)
 - [Troubleshooting](/troubleshooting)
 
-</div></div>
-<div class="col-sm-4"><div class="entrance">
+</div>
+<div class="entrance c-violet"><i class="dg-i i-code"></i>
 
 ### Developers
 
@@ -41,71 +55,143 @@
 - [Plugin reference](/plugin_reference)
 - [List of settings](/config)
 
-</div></div>
+</div>
 </div>
 
 ## Pages people often open
 
-<div class="row">
-<div class="col-sm-6">
+<div class="quick-links">
 
-- [Installation overview](/quickstart)
-- [Update](/update)
-- [Custom columns](/column)
-- [Custom views](/view)
-- [Data import / export](/data_import_export)
+- [<i class="dg-i i-rocket"></i>Installation overview](/quickstart)
+- [<i class="dg-i i-update"></i>Update](/update)
+- [<i class="dg-i i-column"></i>Custom columns](/column)
+- [<i class="dg-i i-kanban"></i>Custom views](/view)
+- [<i class="dg-i i-import"></i>Data import / export](/data_import_export)
+- [<i class="dg-i i-shield"></i>Role groups and permissions](/role_group)
+- [<i class="dg-i i-flow"></i>Workflow settings](/workflow_setting)
+- [<i class="dg-i i-bell"></i>Notification settings](/notify)
+- [<i class="dg-i i-zip"></i>Backup and restore](/backup)
+- [<i class="dg-i i-wrench"></i>Troubleshooting](/troubleshooting)
 
-</div>
-<div class="col-sm-6">
-
-- [Role groups and permissions](/role_group)
-- [Workflow settings](/workflow_setting)
-- [Notification settings](/notify)
-- [Backup and restore](/backup)
-- [Troubleshooting](/troubleshooting)
-
-</div>
 </div>
 
 ## Find by what you want to do
 
-| What you want to do | Page |
-|---|---|
-| Install Exment and start | [Installation flow](/quickstart) |
-| Settings before you start | [Initial setting](/first_setting) |
-| Start from a template | [Template](/template) |
-| Make tables and columns | [Tables](/table) / [Columns](/column) |
-| Arrange the input screen | [Forms](/form) |
-| Bring in data from Excel or CSV | [Data import](/data_import_export?id=data-import) |
-| See data as a list, kanban, Gantt chart or calendar | [Views](/view) |
-| Put charts and summaries on the home page | [Dashboard](/dashboard) |
-| Find data | [Search](/search) |
-| Run requests and approvals | [Workflow](/workflow_setting) / [Request pack](/template?id=bundled-template-request-pack) |
-| Make Exment able to send mail | [Mail sending settings](/mailsend_setting) |
-| Tell people when something changes | [Notifications](/notify) / [LINE](/line) |
-| Let people outside fill in a form | [Public forms](/publicform) |
-| Add users and organizations | [Users](/user) / [Organizations](/organization) |
-| Decide who can see what | [Permissions](/permission) / [Role groups](/role_group) |
-| Decide how people log in (SSO, two-factor) | [Login settings](/login_setting) / [Two-factor login: settings](/login_2factor_setting) / [Log in with two factors](/login_2factor) |
-| Use it on a phone or tablet | [Phones and tablets](/mobile) |
-| Share files in a team | [File sharing](/file_server) |
-| Choose the features to use | [Features](/feature) |
-| Connect other systems | [API](/api) / [API keys](/api_key) |
-| Read data from AI (such as Claude) | [MCP](/mcp) |
-| Add your own features | [Developer guide](/developer) / [Plugins](/plugin) / [How to make one](/plugin_quickstart) |
-| Bring back deleted data | [Deleted data](/deleted_data) |
-| Back up | [Backup and restore](/backup) |
-| When screens are slow | [Tuning](/tuning) |
-| Update to a new version | [Update](/update) |
-| Nobody can log in because the password is lost | [Password reset command](/login_setting?id=password-reset-command) |
-| When something does not work | [Troubleshooting](/troubleshooting) |
+<div class="task-grid">
+<div class="task-card">
+
+### <i class="dg-i i-rocket"></i>1. Getting started and installation
+
+- Install Exment and start <span>[Installation flow](/quickstart)</span>
+- Settings before you start <span>[Initial setting](/first_setting)</span>
+- Start from a template <span>[Template](/template)</span>
+
+</div>
+<div class="task-card">
+
+### <i class="dg-i i-table"></i>2. Build tables and screens
+
+- Make tables and columns <span>[Tables](/table) / [Columns](/column)</span>
+- Arrange the input screen <span>[Forms](/form)</span>
+- See data as a list, kanban, Gantt chart or calendar <span>[Views](/view)</span>
+- Put charts and summaries on the home page <span>[Dashboard](/dashboard)</span>
+- Let people outside fill in a form <span>[Public forms](/publicform)</span>
+
+</div>
+<div class="task-card">
+
+### <i class="dg-i i-data"></i>3. Enter and view data
+
+- Bring in data from Excel or CSV <span>[Data import](/data_import_export?id=data-import)</span>
+- Find data <span>[Search](/search)</span>
+- Use it on a phone or tablet <span>[Phones and tablets](/mobile)</span>
+- Bring back deleted data <span>[Deleted data](/deleted_data)</span>
+
+</div>
+<div class="task-card">
+
+### <i class="dg-i i-users"></i>4. Users, permissions and login
+
+- Add users and organizations <span>[Users](/user) / [Organizations](/organization)</span>
+- Decide who can see what <span>[Permissions](/permission) / [Role groups](/role_group)</span>
+- Decide how people log in (SSO, two-factor) <span>[Login settings](/login_setting) / [Two-factor login: settings](/login_2factor_setting) / [Log in with two factors](/login_2factor)</span>
+- Nobody can log in because the password is lost <span>[Password reset command](/login_setting?id=password-reset-command)</span>
+
+</div>
+<div class="task-card">
+
+### <i class="dg-i i-flow"></i>5. Workflow and notifications
+
+- Run requests and approvals <span>[Workflow](/workflow_setting) / [Request pack](/template?id=bundled-template-request-pack)</span>
+- Tell people when something changes <span>[Notifications](/notify) / [LINE](/line)</span>
+
+</div>
+<div class="task-card">
+
+### <i class="dg-i i-folder"></i>6. Business apps, documents, files
+
+- Share files in a team <span>[File sharing](/file_server)</span>
+
+</div>
+<div class="task-card">
+
+### <i class="dg-i i-gear"></i>7. Administration and operation
+
+- Make Exment able to send mail <span>[Mail sending settings](/mailsend_setting)</span>
+- Choose the features to use <span>[Features](/feature)</span>
+- Back up <span>[Backup and restore](/backup)</span>
+- When screens are slow <span>[Tuning](/tuning)</span>
+- Update to a new version <span>[Update](/update)</span>
+
+</div>
+<div class="task-card">
+
+### <i class="dg-i i-plug"></i>8. Integration and development
+
+- Connect other systems <span>[API](/api) / [API keys](/api_key)</span>
+- Read data from AI (such as Claude) <span>[MCP](/mcp)</span>
+- Add your own features <span>[Developer guide](/developer) / [Plugins](/plugin) / [How to make one](/plugin_quickstart)</span>
+
+</div>
+<div class="task-card">
+
+### <i class="dg-i i-help"></i>9. Troubleshooting and reference
+
+- When something does not work <span>[Troubleshooting](/troubleshooting)</span>
+
+</div>
+</div>
 
 ## Main features
 Click a name to open its guide. The tag on the right is the version you need ("Standard" means it has been there for a long time).
 
-<svg class="flow" viewBox="0 0 760 300" role="img" aria-label="What Exment can do"><title>Data goes into tables through forms, import and public forms. See it as a list, kanban, calendar or dashboard. Run requests and approvals with workflows, and get notifications</title><defs><marker id="tp1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="head" d="M0 0L10 5L0 10z"></path></marker></defs><rect class="box group" x="10" y="30" width="190" height="230" rx="10"></rect><text x="105" y="52">Enter</text><rect x="30" y="72" width="64" height="82" rx="5" style="fill:var(--vp-c-bg);stroke:var(--vp-c-divider);stroke-width:1.2"></rect><rect x="38" y="81" width="19.2" height="4" rx="2" style="fill:var(--vp-c-text-3);opacity:0.55"></rect><rect x="38" y="88" width="48" height="9" rx="2" style="fill:var(--vp-c-brand-soft);stroke:none"></rect><rect x="38" y="101" width="19.2" height="4" rx="2" style="fill:var(--vp-c-text-3);opacity:0.55"></rect><rect x="38" y="108" width="48" height="9" rx="2" style="fill:var(--vp-c-brand-soft);stroke:none"></rect><rect x="38" y="121" width="19.2" height="4" rx="2" style="fill:var(--vp-c-text-3);opacity:0.55"></rect><rect x="38" y="128" width="48" height="9" rx="2" style="fill:var(--vp-c-brand-soft);stroke:none"></rect><rect x="60" y="140" width="26" height="9" rx="3" style="fill:var(--vp-c-brand-1)"></rect><text class="sub" x="62" y="168">Forms</text><rect x="116" y="72" width="64" height="82" rx="5" style="fill:var(--vp-c-bg);stroke:var(--vp-c-divider);stroke-width:1.2"></rect><rect x="116" y="72" width="64" height="16.4" rx="5" style="fill:var(--vp-c-brand-soft);stroke:none"></rect><rect x="119.84" y="94.10000000000001" width="16.64" height="5" rx="2.5" style="fill:var(--vp-c-text-3);opacity:0.55"></rect><rect x="141.6" y="94.10000000000001" width="12.8" height="5" rx="2.5" style="fill:var(--vp-c-text-3);opacity:0.55"></rect><rect x="160.8" y="94.10000000000001" width="12.8" height="5" rx="2.5" style="fill:var(--vp-c-text-3);opacity:0.55"></rect><rect x="119.84" y="110.5" width="16.64" height="5" rx="2.5" style="fill:var(--vp-c-text-3);opacity:0.55"></rect><rect x="141.6" y="110.5" width="12.8" height="5" rx="2.5" style="fill:var(--vp-c-text-3);opacity:0.55"></rect><rect x="160.8" y="110.5" width="12.8" height="5" rx="2.5" style="fill:var(--vp-c-text-3);opacity:0.55"></rect><rect x="119.84" y="126.89999999999998" width="16.64" height="5" rx="2.5" style="fill:var(--vp-c-text-3);opacity:0.55"></rect><rect x="141.6" y="126.89999999999998" width="12.8" height="5" rx="2.5" style="fill:var(--vp-c-text-3);opacity:0.55"></rect><rect x="160.8" y="126.89999999999998" width="12.8" height="5" rx="2.5" style="fill:var(--vp-c-text-3);opacity:0.55"></rect><rect x="119.84" y="143.29999999999998" width="16.64" height="5" rx="2.5" style="fill:var(--vp-c-text-3);opacity:0.55"></rect><rect x="141.6" y="143.29999999999998" width="12.8" height="5" rx="2.5" style="fill:var(--vp-c-text-3);opacity:0.55"></rect><rect x="160.8" y="143.29999999999998" width="12.8" height="5" rx="2.5" style="fill:var(--vp-c-text-3);opacity:0.55"></rect><text class="sub" x="148" y="168">Import</text><rect class="box" x="30" y="190" width="150" height="50" rx="8"></rect><text class="sub" x="105" y="215">Public forms</text><rect class="box main" x="270" y="80" width="190" height="130" rx="8"></rect><text x="365" y="104">Tables and columns</text><rect x="295" y="122" width="140" height="72" rx="5" style="fill:var(--vp-c-bg);stroke:var(--vp-c-divider);stroke-width:1.2"></rect><rect x="295" y="122" width="140" height="18.0" rx="5" style="fill:var(--vp-c-brand-soft);stroke:none"></rect><rect x="303.4" y="146.5" width="36.4" height="5" rx="2.5" style="fill:var(--vp-c-text-3);opacity:0.55"></rect><rect x="351.0" y="146.5" width="28.0" height="5" rx="2.5" style="fill:var(--vp-c-text-3);opacity:0.55"></rect><rect x="393.0" y="146.5" width="28.0" height="5" rx="2.5" style="fill:var(--vp-c-text-3);opacity:0.55"></rect><rect x="303.4" y="164.5" width="36.4" height="5" rx="2.5" style="fill:var(--vp-c-text-3);opacity:0.55"></rect><rect x="351.0" y="164.5" width="28.0" height="5" rx="2.5" style="fill:var(--vp-c-text-3);opacity:0.55"></rect><rect x="393.0" y="164.5" width="28.0" height="5" rx="2.5" style="fill:var(--vp-c-text-3);opacity:0.55"></rect><rect x="303.4" y="182.5" width="36.4" height="5" rx="2.5" style="fill:var(--vp-c-text-3);opacity:0.55"></rect><rect x="351.0" y="182.5" width="28.0" height="5" rx="2.5" style="fill:var(--vp-c-text-3);opacity:0.55"></rect><rect x="393.0" y="182.5" width="28.0" height="5" rx="2.5" style="fill:var(--vp-c-text-3);opacity:0.55"></rect><path class="line" marker-end="url(#tp1)" d="M200 145H268"></path><path class="line" marker-end="url(#tp1)" d="M460 145H528"></path><rect class="box group" x="530" y="30" width="220" height="230" rx="10"></rect><text x="640" y="52">See</text><rect x="550" y="72" width="84" height="60" rx="5" style="fill:var(--vp-c-bg);stroke:var(--vp-c-divider);stroke-width:1.2"></rect><rect x="550" y="72" width="84" height="15.0" rx="5" style="fill:var(--vp-c-brand-soft);stroke:none"></rect><rect x="555.04" y="92.0" width="21.84" height="5" rx="2.5" style="fill:var(--vp-c-text-3);opacity:0.55"></rect><rect x="583.6" y="92.0" width="16.8" height="5" rx="2.5" style="fill:var(--vp-c-text-3);opacity:0.55"></rect><rect x="608.8" y="92.0" width="16.8" height="5" rx="2.5" style="fill:var(--vp-c-text-3);opacity:0.55"></rect><rect x="555.04" y="107.0" width="21.84" height="5" rx="2.5" style="fill:var(--vp-c-text-3);opacity:0.55"></rect><rect x="583.6" y="107.0" width="16.8" height="5" rx="2.5" style="fill:var(--vp-c-text-3);opacity:0.55"></rect><rect x="608.8" y="107.0" width="16.8" height="5" rx="2.5" style="fill:var(--vp-c-text-3);opacity:0.55"></rect><rect x="555.04" y="122.0" width="21.84" height="5" rx="2.5" style="fill:var(--vp-c-text-3);opacity:0.55"></rect><rect x="583.6" y="122.0" width="16.8" height="5" rx="2.5" style="fill:var(--vp-c-text-3);opacity:0.55"></rect><rect x="608.8" y="122.0" width="16.8" height="5" rx="2.5" style="fill:var(--vp-c-text-3);opacity:0.55"></rect><text class="sub" x="592" y="144">List</text><rect x="646" y="72" width="24.6667" height="82" rx="5" style="fill:var(--vp-c-bg);stroke:var(--vp-c-divider);stroke-width:1.2"></rect><rect x="652.0" y="79" width="12.333333333333334" height="5" rx="2.5" style="fill:var(--vp-c-text-3);opacity:0.55"></rect><rect x="650" y="90" width="16.6667" height="16" rx="3" style="fill:var(--vp-c-brand-soft);stroke:none"></rect><rect x="654.0" y="96" width="12.333333333333334" height="4" rx="2" style="fill:var(--vp-c-text-3);opacity:0.55"></rect><rect x="650" y="110" width="16.6667" height="16" rx="3" style="fill:var(--vp-c-brand-soft);stroke:none"></rect><rect x="654.0" y="116" width="12.333333333333334" height="4" rx="2" style="fill:var(--vp-c-text-3);opacity:0.55"></rect><rect x="650" y="130" width="16.6667" height="16" rx="3" style="fill:var(--vp-c-brand-soft);stroke:none"></rect><rect x="654.0" y="136" width="12.333333333333334" height="4" rx="2" style="fill:var(--vp-c-text-3);opacity:0.55"></rect><rect x="675.667" y="72" width="24.6667" height="82" rx="5" style="fill:var(--vp-c-bg);stroke:var(--vp-c-divider);stroke-width:1.2"></rect><rect x="681.6666666666666" y="79" width="12.333333333333334" height="5" rx="2.5" style="fill:var(--vp-c-text-3);opacity:0.55"></rect><rect x="679.667" y="90" width="16.6667" height="16" rx="3" style="fill:var(--vp-c-yellow-soft);stroke:none"></rect><rect x="683.6666666666666" y="96" width="12.333333333333334" height="4" rx="2" style="fill:var(--vp-c-text-3);opacity:0.55"></rect><rect x="679.667" y="110" width="16.6667" height="16" rx="3" style="fill:var(--vp-c-yellow-soft);stroke:none"></rect><rect x="683.6666666666666" y="116" width="12.333333333333334" height="4" rx="2" style="fill:var(--vp-c-text-3);opacity:0.55"></rect><rect x="705.333" y="72" width="24.6667" height="82" rx="5" style="fill:var(--vp-c-bg);stroke:var(--vp-c-divider);stroke-width:1.2"></rect><rect x="711.3333333333334" y="79" width="12.333333333333334" height="5" rx="2.5" style="fill:var(--vp-c-text-3);opacity:0.55"></rect><rect x="709.333" y="90" width="16.6667" height="16" rx="3" style="fill:var(--vp-c-green-soft);stroke:none"></rect><rect x="713.3333333333334" y="96" width="12.333333333333334" height="4" rx="2" style="fill:var(--vp-c-text-3);opacity:0.55"></rect><text class="sub" x="688" y="166">Kanban</text><rect x="550" y="160" width="84" height="60" rx="5" style="fill:var(--vp-c-bg);stroke:var(--vp-c-divider);stroke-width:1.2"></rect><rect x="550" y="160" width="84" height="10.799999999999999" rx="5" style="fill:var(--vp-c-brand-soft);stroke:none"></rect><circle cx="556" cy="176.95" r="2" style="fill:var(--vp-c-text-3);opacity:.6"></circle><circle cx="556" cy="189.25" r="2" style="fill:var(--vp-c-text-3);opacity:.6"></circle><circle cx="556" cy="201.55" r="2" style="fill:var(--vp-c-text-3);opacity:.6"></circle><circle cx="556" cy="213.85" r="2" style="fill:var(--vp-c-text-3);opacity:.6"></circle><circle cx="568" cy="176.95" r="2" style="fill:var(--vp-c-text-3);opacity:.6"></circle><circle cx="568" cy="189.25" r="2" style="fill:var(--vp-c-text-3);opacity:.6"></circle><circle cx="568" cy="201.55" r="2" style="fill:var(--vp-c-text-3);opacity:.6"></circle><circle cx="568" cy="213.85" r="2" style="fill:var(--vp-c-text-3);opacity:.6"></circle><circle cx="580" cy="176.95" r="2" style="fill:var(--vp-c-text-3);opacity:.6"></circle><circle cx="580" cy="189.25" r="2" style="fill:var(--vp-c-text-3);opacity:.6"></circle><circle cx="580" cy="201.55" r="2" style="fill:var(--vp-c-text-3);opacity:.6"></circle><circle cx="580" cy="213.85" r="2" style="fill:var(--vp-c-text-3);opacity:.6"></circle><circle cx="592" cy="176.95" r="2" style="fill:var(--vp-c-text-3);opacity:.6"></circle><circle cx="592" cy="189.25" r="2" style="fill:var(--vp-c-text-3);opacity:.6"></circle><circle cx="592" cy="201.55" r="2" style="fill:var(--vp-c-text-3);opacity:.6"></circle><circle cx="592" cy="213.85" r="2" style="fill:var(--vp-c-text-3);opacity:.6"></circle><circle cx="604" cy="176.95" r="2" style="fill:var(--vp-c-text-3);opacity:.6"></circle><circle cx="604" cy="189.25" r="2" style="fill:var(--vp-c-text-3);opacity:.6"></circle><circle cx="604" cy="201.55" r="2" style="fill:var(--vp-c-text-3);opacity:.6"></circle><circle cx="604" cy="213.85" r="2" style="fill:var(--vp-c-text-3);opacity:.6"></circle><circle cx="616" cy="176.95" r="2" style="fill:var(--vp-c-text-3);opacity:.6"></circle><circle cx="616" cy="189.25" r="2" style="fill:var(--vp-c-text-3);opacity:.6"></circle><circle cx="616" cy="201.55" r="2" style="fill:var(--vp-c-text-3);opacity:.6"></circle><circle cx="616" cy="213.85" r="2" style="fill:var(--vp-c-text-3);opacity:.6"></circle><circle cx="628" cy="176.95" r="2" style="fill:var(--vp-c-text-3);opacity:.6"></circle><circle cx="628" cy="189.25" r="2" style="fill:var(--vp-c-text-3);opacity:.6"></circle><circle cx="628" cy="201.55" r="2" style="fill:var(--vp-c-text-3);opacity:.6"></circle><circle cx="628" cy="213.85" r="2" style="fill:var(--vp-c-text-3);opacity:.6"></circle><rect x="563.2" y="184.94500000000002" width="32.400000000000006" height="8.61" rx="3" style="fill:var(--vp-c-brand-1);opacity:.75"></rect><rect x="599.2" y="197.245" width="21.6" height="8.61" rx="3" style="fill:var(--vp-c-green-1);opacity:.75"></rect><text class="sub" x="592" y="232">Calendar</text><rect x="646" y="180" width="84" height="46" rx="5" style="fill:var(--vp-c-bg);stroke:var(--vp-c-divider);stroke-width:1.2"></rect><rect x="656.08" y="204.955" width="10.92" height="15.525" rx="2" style="fill:var(--vp-c-brand-1);opacity:.75"></rect><rect x="673.72" y="194.605" width="10.92" height="25.875" rx="2" style="fill:var(--vp-c-brand-1);opacity:.75"></rect><rect x="691.36" y="208.405" width="10.92" height="12.075" rx="2" style="fill:var(--vp-c-brand-1);opacity:.75"></rect><rect x="709" y="199.78" width="10.92" height="20.7" rx="2" style="fill:var(--vp-c-brand-1);opacity:.75"></rect><text class="sub" x="688" y="238">Dashboard</text><rect class="box" x="270" y="238" width="190" height="50" rx="8"></rect><text class="sub" x="365" y="263">Workflow, notifications</text><path class="line" marker-end="url(#tp1)" d="M365 210V236"></path></svg>
+<figure class="dg" data-dg="home" role="group" aria-label="What Exment can do">
+<div class="dg-row">
+<div class="dg-group c-teal"><div class="dg-title"><i class="dg-i i-pencil"></i>Enter</div><div class="dg-node c-teal sm"><i class="dg-i i-form"></i><div class="dg-t"><b>Forms</b></div></div>
+<div class="dg-node c-teal sm"><i class="dg-i i-import"></i><div class="dg-t"><b>Import</b></div></div>
+<div class="dg-node c-teal sm"><i class="dg-i i-globe"></i><div class="dg-t"><b>Public forms</b></div></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-col mid">
+<div class="dg-node c-blue main v"><i class="dg-i i-table"></i><div class="dg-t"><b>Tables and columns</b></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-amber sm"><i class="dg-i i-flow"></i><div class="dg-t"><b>Workflow, notifications</b></div></div>
+</div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-group c-green wide"><div class="dg-title"><i class="dg-i i-eye"></i>See</div><div class="dg-row keep">
+<div class="dg-node c-green sm v"><i class="dg-i i-list"></i><div class="dg-t"><b>List</b></div></div>
+<div class="dg-node c-green sm v"><i class="dg-i i-kanban"></i><div class="dg-t"><b>Kanban</b></div></div>
+</div>
+<div class="dg-row keep">
+<div class="dg-node c-green sm v"><i class="dg-i i-calendar"></i><div class="dg-t"><b>Calendar</b></div></div>
+<div class="dg-node c-green sm v"><i class="dg-i i-chart"></i><div class="dg-t"><b>Dashboard</b></div></div>
+</div></div>
+</div>
+<figcaption>Data goes into tables through forms, import and public forms. See it as a list, kanban, calendar or dashboard. Run requests and approvals with workflows, and get notifications</figcaption>
+</figure>
 
 ### The database
+
+<div class="feature-grid">
 
 **🗂️ [Tables and columns](/table)**　`Standard`  
 Make the tables that hold your data, and their items (columns), on the screen. Text, numbers, dates, choices, files and many more types.
@@ -134,7 +220,11 @@ Search all tables by words. With a lot of data, Meilisearch makes it faster.
 **📥 [Import and export](/data_import_export)**　`Standard`  
 Bring in many rows from Excel or CSV. You can also export a list to a file.
 
+</div>
+
 ### Running your work
+
+<div class="feature-grid">
 
 **✅ [Workflow (requests and approvals)](/workflow_setting)**　`7.0`  
 Make the flow of request, approval and sending back. From 7.0, you can [draw the flow](/workflow_design).
@@ -148,7 +238,11 @@ Make a form that people outside your company can fill in without logging in.
 **👥 [Permissions and organizations](/permission)**　`Standard`  
 Decide who can see or change which tables and data, with [role groups](/role_group) and [organizations](/organization).
 
+</div>
+
 ### Extending Exment (plugins and more)
+
+<div class="feature-grid">
 
 **🔌 [Plugins](/plugin)**　`Standard`  
 Add your own buttons, pages, views, batches, APIs and more. The most flexible way to extend Exment. See also [how to make one](/plugin_quickstart).
@@ -165,7 +259,11 @@ Share folders and files in a space for each team. You can go back to an older ve
 **🤖 [API keys](/api_key) and [MCP (connect from AI)](/mcp)**　`NEW (7.2.1)`  
 Users can make their own API keys. AI such as Claude can read Exment data with that user's permissions.
 
+</div>
+
 ### Managing Exment
+
+<div class="feature-grid">
 
 **⚙️ [Features](/feature)**　`NEW (7.2.1)`  
 On one screen, decide whether to use each new feature and plugin, and who can use it.
@@ -181,6 +279,8 @@ Save your data and files, and bring them back later. It can also save automatica
 
 **🌏 [Language and time zone per user](/user_locale)**　`NEW (7.2.4)`  
 Each user can choose the language and time zone of the screen.
+
+</div>
 
 ## What is Exment
 ### Move your work out of spreadsheets and scattered files.

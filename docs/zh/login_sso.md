@@ -17,20 +17,24 @@ Exment 除了标准的登录之外，还可以使用几种登录方式。
 
 在 OAuth 和 SAML 中，登录画面显示在提供商一侧。在 LDAP 中，Exment 会把在 Exment 登录画面中输入的 ID 和密码拿到 LDAP 服务器上核对。
 
-<svg class="flow" viewBox="0 0 760 250" role="img" aria-label="SSO 登录流程图">
-<title>OAuth 和 SAML 从 Exment 的登录按钮转到提供商的画面，登录后返回 Exment。LDAP 由 Exment 把 ID 和密码拿到 LDAP 服务器上核对。无论哪种方式，都会先查找或创建 Exment 的用户，然后再登录</title>
-<defs><marker id="so1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="head" d="M0 0L10 5L0 10z"/></marker></defs>
-<rect class="box" x="10" y="90" width="150" height="70" rx="8"/><text x="85" y="116">Exment 的</text><text x="85" y="138">登录画面</text>
-<rect class="box" x="230" y="20" width="200" height="70" rx="8"/><text x="330" y="46">提供商的画面</text><text class="sub" x="330" y="68">OAuth・SAML</text>
-<rect class="box" x="230" y="160" width="200" height="70" rx="8"/><text x="330" y="186">LDAP 服务器</text><text class="sub" x="330" y="208">由 Exment 核对</text>
-<rect class="box main" x="500" y="90" width="250" height="70" rx="8"/><text x="625" y="116">查找 Exment 的用户</text><text class="sub" x="625" y="138">没有则创建（新建用户）</text>
-<path class="line" marker-end="url(#so1)" d="M160 110C195 110 195 55 228 55"/>
-<path class="line" marker-end="url(#so1)" d="M160 140C195 140 195 195 228 195"/>
-<path class="line" marker-end="url(#so1)" d="M430 55C470 55 470 110 498 110"/>
-<path class="line" marker-end="url(#so1)" d="M430 195C470 195 470 140 498 140"/>
-<text class="sub" x="195" y="80">按钮</text>
-<text class="sub" x="195" y="178">ID・密码</text>
-</svg>
+<figure class="dg" data-dg="sso" role="group" aria-label="SSO 登录流程图">
+<div class="dg-row">
+<div class="dg-node c-teal v"><i class="dg-i i-login"></i><div class="dg-t"><b>Exment 的登录画面</b></div></div>
+<div class="dg-col lanes">
+<div class="dg-row keep">
+<div class="dg-arrow"><span>按钮</span></div>
+<div class="dg-node c-violet h"><i class="dg-i i-globe"></i><div class="dg-t"><b>提供商的画面</b><small>OAuth・SAML</small></div></div>
+</div>
+<div class="dg-row keep">
+<div class="dg-arrow"><span>ID・密码</span></div>
+<div class="dg-node c-gray h"><i class="dg-i i-server"></i><div class="dg-t"><b>LDAP 服务器</b><small>由 Exment 核对</small></div></div>
+</div>
+</div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-blue main v"><i class="dg-i i-user"></i><div class="dg-t"><b>查找 Exment 的用户</b><small>没有则创建（新建用户）</small></div></div>
+</div>
+<figcaption>OAuth 和 SAML 从 Exment 的登录按钮转到提供商的画面，登录后返回 Exment。LDAP 由 Exment 把 ID 和密码拿到 LDAP 服务器上核对。无论哪种方式，都会先查找或创建 Exment 的用户，然后再登录</figcaption>
+</figure>
 
 ### 标准
 在 Exment 的数据库中登记用户并设置密码，用这个用户和密码登录的方式。  

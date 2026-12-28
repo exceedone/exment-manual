@@ -16,25 +16,30 @@ Exment を自社のサーバーにインストールし、最初のデータを�
 ## インストール方法を選ぶ
 どのインストール方法でも、最後は同じ「インストール画面」と「初期設定」に進みます。
 
-<svg class="flow has-tall" viewBox="0 0 760 330" role="img" aria-label="Exment のインストール方法の図">
-<title>かんたんインストール・レンタルサーバー用のインストーラー・手動インストール・Docker のいずれかでインストールすると、インストール画面、初期設定と進んで使い始める。Exment SaaS はインストール不要で使い始める</title>
-<defs><marker id="qs1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="head" d="M0 0L10 5L0 10z"/></marker></defs>
-<rect class="box" x="10" y="10" width="220" height="56" rx="8"/><text x="120" y="30">かんたんインストール</text><text class="sub" x="120" y="50">zip を配置して画面で進める</text>
-<rect class="box" x="10" y="80" width="220" height="56" rx="8"/><text x="120" y="100">レンタルサーバー用</text><text class="sub" x="120" y="120">ファイル 1 つをアップロード</text>
-<rect class="box" x="10" y="150" width="220" height="56" rx="8"/><text x="120" y="170">手動インストール</text><text class="sub" x="120" y="190">composer とコマンド</text>
-<rect class="box" x="10" y="220" width="220" height="56" rx="8"/><text x="120" y="240">Docker</text><text class="sub" x="120" y="260">コンテナで動かす</text>
-<rect class="box main" x="290" y="100" width="190" height="96" rx="8"/><text x="385" y="124">インストール画面</text><text class="sub" x="385" y="148">言語・データベース</text><text class="sub" x="385" y="166">要件の確認・インストール実行</text>
-<rect class="box" x="530" y="100" width="100" height="96" rx="8"/><text x="580" y="140">初期設定</text><text class="sub" x="580" y="162">管理者・テンプレート</text>
-<rect class="box" x="660" y="100" width="90" height="96" rx="8"/><text x="705" y="140">使い始める</text>
-<rect class="box" x="10" y="290" width="220" height="34" rx="8"/><text x="120" y="307">Exment SaaS（インストール不要）</text>
-<path class="line" marker-end="url(#qs1)" d="M230 38C262 38 262 120 288 120"/>
-<path class="line" marker-end="url(#qs1)" d="M230 108C258 108 258 134 288 134"/>
-<path class="line" marker-end="url(#qs1)" d="M230 178C258 178 258 162 288 162"/>
-<path class="line" marker-end="url(#qs1)" d="M230 248C262 248 262 176 288 176"/>
-<path class="line" marker-end="url(#qs1)" d="M480 148H528"/>
-<path class="line" marker-end="url(#qs1)" d="M630 148H658"/>
-<path class="line" marker-end="url(#qs1)" d="M230 307H705V198"/>
-</svg><svg class="flow-tall" viewBox="0 0 360 553" role="img" aria-label="インストール方法の選び方。自社でサーバーを持たないなら Exment SaaS。レンタルサーバーで SSH を使わないならレンタルサーバー用のかんたんインストール。コンテナで動かすなら Docker。バージョンを指定するかコマンドで入れるなら手動インストール。どれでもなければかんたんインストール。"><rect width="360" height="553" rx="12" fill="#ffffff"/><text x="14" y="28" font-size="15" fill="#0f2150" font-weight="700">サーバーを自社で持たない</text><rect x="14" y="36" width="332" height="59" rx="10" fill="#eef4ff" stroke="#127f8e" stroke-width="1.5"/><text x="26" y="61" font-size="16" fill="#0f2150" font-weight="700">→ Exment SaaS</text><text x="26" y="83" font-size="14" fill="#0f172a">インストールは不要</text><text x="14" y="121" font-size="15" fill="#0f2150" font-weight="700">レンタルサーバーで、SSH を使わない</text><rect x="14" y="129" width="332" height="59" rx="10" fill="#eef4ff" stroke="#127f8e" stroke-width="1.5"/><text x="26" y="154" font-size="16" fill="#0f2150" font-weight="700">→ レンタルサーバー用</text><text x="26" y="176" font-size="14" fill="#0f172a">ファイル 1 つをアップロード</text><text x="14" y="214" font-size="15" fill="#0f2150" font-weight="700">コンテナで動かしたい</text><rect x="14" y="222" width="332" height="59" rx="10" fill="#eef4ff" stroke="#127f8e" stroke-width="1.5"/><text x="26" y="247" font-size="16" fill="#0f2150" font-weight="700">→ Docker</text><text x="26" y="269" font-size="14" fill="#0f172a">ローカルで試すときにも</text><text x="14" y="307" font-size="15" fill="#0f2150" font-weight="700">バージョンの指定・コマンドで入れる</text><rect x="14" y="315" width="332" height="59" rx="10" fill="#eef4ff" stroke="#127f8e" stroke-width="1.5"/><text x="26" y="340" font-size="16" fill="#0f2150" font-weight="700">→ 手動インストール</text><text x="26" y="362" font-size="14" fill="#0f172a">composer とコマンド</text><text x="14" y="400" font-size="15" fill="#0f2150" font-weight="700">どれでもない・迷ったとき</text><rect x="14" y="408" width="332" height="59" rx="10" fill="#eef4ff" stroke="#1d5fd6" stroke-width="1.5"/><text x="26" y="433" font-size="16" fill="#0f2150" font-weight="700">→ かんたんインストール</text><text x="26" y="455" font-size="14" fill="#0f172a">zip を置いて、画面で進める</text><path d="M180 470V482" stroke="#0f2150" stroke-width="2.5" fill="none"/><path d="M173 480h14l-7 9z" fill="#0f2150"/><text x="14" y="505" font-size="14" fill="#0f172a">サーバーに入れる方法は、最後は同じ</text><text x="14" y="526" font-size="14" fill="#0f172a">「インストール画面」→「初期設定」です。</text></svg>
+<figure class="dg" data-dg="quickstart" role="group" aria-label="Exment のインストール方法の図">
+<div class="dg-row">
+<div class="dg-group c-gray"><div class="dg-title"><i class="dg-i i-server"></i>インストール方法</div><div class="dg-row">
+<div class="dg-node c-blue h"><i class="dg-i i-zip"></i><div class="dg-t"><b>かんたんインストール</b><small class="dg-when">どれでもない・迷ったとき</small><small>zip を配置して画面で進める</small></div></div>
+<div class="dg-node c-blue h"><i class="dg-i i-upload"></i><div class="dg-t"><b>レンタルサーバー用</b><small class="dg-when">レンタルサーバーで、SSH を使わない</small><small>ファイル 1 つをアップロード</small></div></div>
+</div>
+<div class="dg-row">
+<div class="dg-node c-blue h"><i class="dg-i i-terminal"></i><div class="dg-t"><b>手動インストール</b><small class="dg-when">バージョンの指定・コマンドで入れる</small><small>composer とコマンド</small></div></div>
+<div class="dg-node c-blue h"><i class="dg-i i-box"></i><div class="dg-t"><b>Docker</b><small class="dg-when">コンテナで動かしたい・ローカルで試すときにも</small><small>コンテナで動かす</small></div></div>
+</div></div>
+</div>
+<div class="dg-arrow down" aria-hidden="true"></div>
+<div class="dg-row">
+<div class="dg-node c-blue main"><i class="dg-i i-window"></i><div class="dg-t"><b>インストール画面</b><small>言語・データベース</small><small>要件の確認・インストール実行</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-blue"><i class="dg-i i-gear"></i><div class="dg-t"><b>初期設定</b><small>管理者・テンプレート</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-green"><i class="dg-i i-check"></i><div class="dg-t"><b>使い始める</b></div></div>
+<div class="dg-arrow back c-teal" aria-hidden="true"></div>
+<div class="dg-node c-teal ghost"><i class="dg-i i-cloud"></i><div class="dg-t"><b>Exment SaaS</b><small>インストール不要</small><small class="dg-when">サーバーを自社で持たない</small></div></div>
+</div>
+<div class="dg-foot">サーバーに入れる方法は、最後は同じ「インストール画面」→「初期設定」です。</div>
+<figcaption>かんたんインストール・レンタルサーバー用のインストーラー・手動インストール・Docker のいずれかでインストールすると、インストール画面、初期設定と進んで使い始める。Exment SaaS はインストール不要で使い始める</figcaption>
+</figure>
 
 | 用途 | インストール方法 | 手順 |
 |---|---|---|

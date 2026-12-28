@@ -14,28 +14,29 @@ Exment に機能を追加したい開発者向けのページです。
 プラグインは、Exment 本体（Laravel アプリケーション）の中で動作する PHP プログラムです。  
 ログイン、権限、CSRF のチェック、操作ログは本体が処理します。プラグインはその内側で動作します。
 
-<svg class="flow" viewBox="0 0 760 400" role="img" aria-label="Exment の中でのプラグインの位置づけ">
-<title>ブラウザーや API から Exment 本体にアクセスし、本体の中でプラグインが動作して、データベース・ファイル・外部サービスを利用する</title>
-<defs><marker id="dg1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="head" d="M0 0L10 5L0 10z"/></marker></defs>
-<rect class="box" x="10" y="150" width="150" height="70" rx="8"/><text x="85" y="176">ブラウザー</text><text class="sub" x="85" y="198">ユーザー・管理者</text>
-<rect class="box" x="10" y="250" width="150" height="70" rx="8"/><text x="85" y="276">API・MCP</text><text class="sub" x="85" y="298">他システム・AI</text>
-<rect class="box group" x="200" y="10" width="340" height="380" rx="10"/><text x="370" y="32">Exment 本体（Laravel）</text>
-<rect class="box main" x="220" y="50" width="300" height="44" rx="8"/><text x="370" y="72">ログイン・権限・CSRF・操作ログ</text>
-<path class="line" marker-end="url(#dg1)" d="M370 94V106"/>
-<rect class="box" x="220" y="108" width="300" height="46" rx="8"/><text x="370" y="124">画面の追加</text><text class="sub" x="370" y="143">ページ・ダッシュボード・ビュー・CRUD</text>
-<rect class="box" x="220" y="164" width="300" height="46" rx="8"/><text x="370" y="180">操作に応じた処理</text><text class="sub" x="370" y="199">イベント・ボタン・バリデーション</text>
-<rect class="box" x="220" y="220" width="300" height="46" rx="8"/><text x="370" y="236">データの入出力</text><text class="sub" x="370" y="255">インポート・エクスポート・ドキュメント</text>
-<rect class="box" x="220" y="276" width="300" height="46" rx="8"/><text x="370" y="292">バックグラウンド処理</text><text class="sub" x="370" y="311">バッチ・API</text>
-<rect class="box" x="220" y="332" width="300" height="46" rx="8"/><text x="370" y="348">画面の見た目の変更</text><text class="sub" x="370" y="367">スクリプト・スタイル</text>
-<rect class="box" x="590" y="120" width="160" height="70" rx="8"/><text x="670" y="146">データベース</text><text class="sub" x="670" y="168">テーブル・データ</text>
-<rect class="box" x="590" y="210" width="160" height="70" rx="8"/><text x="670" y="236">ファイル</text><text class="sub" x="670" y="258">添付・プラグイン</text>
-<rect class="box" x="590" y="300" width="160" height="70" rx="8"/><text x="670" y="326">外部サービス</text><text class="sub" x="670" y="348">API・メールなど</text>
-<path class="line" marker-end="url(#dg1)" d="M160 185H218"/>
-<path class="line" marker-end="url(#dg1)" d="M160 285H218"/>
-<path class="line" marker-end="url(#dg1)" d="M540 155H588"/>
-<path class="line" marker-end="url(#dg1)" d="M540 245H588"/>
-<path class="line" marker-end="url(#dg1)" d="M540 335H588"/>
-</svg>
+<figure class="dg" data-dg="developer" role="group" aria-label="Exment の中でのプラグインの位置づけ">
+<div class="dg-row">
+<div class="dg-col side">
+<div class="dg-node c-teal v"><i class="dg-i i-window"></i><div class="dg-t"><b>ブラウザー</b><small>ユーザー・管理者</small></div></div>
+<div class="dg-node c-violet v"><i class="dg-i i-ai"></i><div class="dg-t"><b>API・MCP</b><small>他システム・AI</small></div></div>
+</div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-group c-blue wide2"><div class="dg-title"><i class="dg-i i-server"></i>Exment 本体（Laravel）</div><div class="dg-node c-blue main sm h"><i class="dg-i i-shield"></i><div class="dg-t"><b>ログイン・権限・CSRF・操作ログ</b></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-group c-violet"><div class="dg-title"><i class="dg-i i-puzzle"></i>プラグイン</div><div class="dg-node c-violet sm"><i class="dg-i i-window"></i><div class="dg-t"><b>画面の追加</b><small>ページ・ダッシュボード・ビュー・CRUD</small></div></div>
+<div class="dg-node c-violet sm"><i class="dg-i i-flow"></i><div class="dg-t"><b>操作に応じた処理</b><small>イベント・ボタン・バリデーション</small></div></div>
+<div class="dg-node c-violet sm"><i class="dg-i i-import"></i><div class="dg-t"><b>データの入出力</b><small>インポート・エクスポート・ドキュメント</small></div></div>
+<div class="dg-node c-violet sm"><i class="dg-i i-clock"></i><div class="dg-t"><b>バックグラウンド処理</b><small>バッチ・API</small></div></div>
+<div class="dg-node c-violet sm"><i class="dg-i i-pencil"></i><div class="dg-t"><b>画面の見た目の変更</b><small>スクリプト・スタイル</small></div></div></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-col side">
+<div class="dg-node c-gray v"><i class="dg-i i-data"></i><div class="dg-t"><b>データベース</b><small>テーブル・データ</small></div></div>
+<div class="dg-node c-gray v"><i class="dg-i i-file"></i><div class="dg-t"><b>ファイル</b><small>添付・プラグイン</small></div></div>
+<div class="dg-node c-gray v"><i class="dg-i i-cloud"></i><div class="dg-t"><b>外部サービス</b><small>API・メールなど</small></div></div>
+</div>
+</div>
+<figcaption>ブラウザーや API から Exment 本体にアクセスし、本体の中でプラグインが動作して、データベース・ファイル・外部サービスを利用する</figcaption>
+</figure>
 
 ## 作れるもの（プラグインの種類）
 config.json の `plugin_type` に指定する値です。値は Exment の `PluginType` の定義と同じです。

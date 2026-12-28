@@ -17,20 +17,24 @@ Ngoài đăng nhập tiêu chuẩn, Exment còn có một số phương thức �
 
 Với OAuth và SAML, màn hình đăng nhập hiện ở phía provider. Với LDAP, Exment đối chiếu ID và mật khẩu nhập trên màn hình đăng nhập của Exment với máy chủ LDAP.
 
-<svg class="flow" viewBox="0 0 760 250" role="img" aria-label="Sơ đồ luồng đăng nhập SSO">
-<title>Với OAuth và SAML, từ nút đăng nhập của Exment chuyển sang màn hình của provider, đăng nhập xong thì quay lại Exment. Với LDAP, Exment đối chiếu ID và mật khẩu với máy chủ LDAP. Trong mọi trường hợp, Exment tìm hoặc tạo người dùng rồi mới đăng nhập</title>
-<defs><marker id="so1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="head" d="M0 0L10 5L0 10z"/></marker></defs>
-<rect class="box" x="10" y="90" width="150" height="70" rx="8"/><text x="85" y="116">Màn hình đăng</text><text x="85" y="138">nhập Exment</text>
-<rect class="box" x="230" y="20" width="200" height="70" rx="8"/><text x="330" y="46">Màn hình provider</text><text class="sub" x="330" y="68">OAuth, SAML</text>
-<rect class="box" x="230" y="160" width="200" height="70" rx="8"/><text x="330" y="186">Máy chủ LDAP</text><text class="sub" x="330" y="208">Exment đối chiếu</text>
-<rect class="box main" x="500" y="90" width="250" height="70" rx="8"/><text x="625" y="116">Tìm người dùng Exment</text><text class="sub" x="625" y="138">Không có thì tạo (Tạo người dùng mới)</text>
-<path class="line" marker-end="url(#so1)" d="M160 110C195 110 195 55 228 55"/>
-<path class="line" marker-end="url(#so1)" d="M160 140C195 140 195 195 228 195"/>
-<path class="line" marker-end="url(#so1)" d="M430 55C470 55 470 110 498 110"/>
-<path class="line" marker-end="url(#so1)" d="M430 195C470 195 470 140 498 140"/>
-<text class="sub" x="195" y="80">Nút</text>
-<text class="sub" x="195" y="178">ID, mật khẩu</text>
-</svg>
+<figure class="dg" data-dg="sso" role="group" aria-label="Sơ đồ luồng đăng nhập SSO">
+<div class="dg-row">
+<div class="dg-node c-teal v"><i class="dg-i i-login"></i><div class="dg-t"><b>Màn hình đăng nhập Exment</b></div></div>
+<div class="dg-col lanes">
+<div class="dg-row keep">
+<div class="dg-arrow"><span>Nút</span></div>
+<div class="dg-node c-violet h"><i class="dg-i i-globe"></i><div class="dg-t"><b>Màn hình provider</b><small>OAuth, SAML</small></div></div>
+</div>
+<div class="dg-row keep">
+<div class="dg-arrow"><span>ID, mật khẩu</span></div>
+<div class="dg-node c-gray h"><i class="dg-i i-server"></i><div class="dg-t"><b>Máy chủ LDAP</b><small>Exment đối chiếu</small></div></div>
+</div>
+</div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-blue main v"><i class="dg-i i-user"></i><div class="dg-t"><b>Tìm người dùng Exment</b><small>Không có thì tạo (Tạo người dùng mới)</small></div></div>
+</div>
+<figcaption>Với OAuth và SAML, từ nút đăng nhập của Exment chuyển sang màn hình của provider, đăng nhập xong thì quay lại Exment. Với LDAP, Exment đối chiếu ID và mật khẩu với máy chủ LDAP. Trong mọi trường hợp, Exment tìm hoặc tạo người dùng rồi mới đăng nhập</figcaption>
+</figure>
 
 ### Tiêu chuẩn
 Đây là phương thức đăng ký người dùng vào cơ sở dữ liệu của Exment, đặt mật khẩu, rồi đăng nhập bằng người dùng và mật khẩu đó.  

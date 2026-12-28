@@ -6,17 +6,18 @@ This page is for users who want an AI tool to search and read Exment data, and f
 ※It is off at first. A system administrator sets "MCP (connect from an AI)" to be used in "Settings: System" > "[Feature Management](/feature)" and chooses the role groups that may use it. "API Available" in the system setting must be YES too.  
 ※It **only reads**.
 
-<svg class="flow" viewBox="0 0 760 170" role="img" aria-label="How the MCP server works">
-<title>An AI tool calls the MCP server with an API key; the MCP server reads, as that user, only the tables and data the user can see</title>
-<defs><marker id="mc1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="head" d="M0 0L10 5L0 10z"/></marker></defs>
-<rect class="box" x="10" y="40" width="190" height="90" rx="8"/><text x="105" y="70">AI tool</text><text class="sub" x="105" y="96">Claude Code, Claude Desktop</text>
-<rect class="box group" x="250" y="10" width="500" height="150" rx="10"/><text class="left" x="266" y="30">Exment</text>
-<rect class="box main" x="270" y="50" width="200" height="90" rx="8"/><text x="370" y="78">MCP server</text><text class="sub" x="370" y="102">/api/mcp, read only</text><text class="sub" x="370" y="122">"MCP" in the operation log</text>
-<rect class="box" x="520" y="50" width="210" height="90" rx="8"/><text x="625" y="78">Tables and data</text><text class="sub" x="625" y="102">only what the user</text><text class="sub" x="625" y="122">can see</text>
-<path class="line" marker-end="url(#mc1)" d="M200 85H268"/>
-<text class="sub" x="234" y="72">API key</text>
-<path class="line" marker-end="url(#mc1)" d="M470 95H518"/>
-</svg>
+<figure class="dg" data-dg="mcp" role="group" aria-label="How the MCP server works">
+<div class="dg-row">
+<div class="dg-node c-violet"><i class="dg-i i-ai"></i><div class="dg-t"><b>AI tool</b><small>Claude Code, Claude Desktop</small></div></div>
+<div class="dg-arrow"><span>API key</span></div>
+<div class="dg-group c-blue wide3"><div class="dg-title"><i class="dg-i i-server"></i>Exment</div><div class="dg-row">
+<div class="dg-node c-blue main"><i class="dg-i i-plug"></i><div class="dg-t"><b>MCP server</b><small>/api/mcp, read only</small><small>"MCP" in the operation log</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-green"><i class="dg-i i-data"></i><div class="dg-t"><b>Tables and data</b><small>only what the user can see</small></div></div>
+</div></div>
+</div>
+<figcaption>An AI tool calls the MCP server with an API key; the MCP server reads, as that user, only the tables and data the user can see</figcaption>
+</figure>
 
 ## Connecting
 - Address: `https://(Exment URL)/api/mcp` (`/admin/api/mcp` on a site with "/admin")

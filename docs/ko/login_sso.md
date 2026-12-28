@@ -17,20 +17,24 @@ Exment에서는 표준 로그인 외에도 몇 가지 로그인 방식을 사용
 
 OAuth와 SAML에서는 로그인 화면이 프로바이더 쪽에 표시됩니다. LDAP에서는 Exment의 로그인 화면에서 입력된 ID·비밀번호를 Exment가 LDAP 서버에 대조합니다.
 
-<svg class="flow" viewBox="0 0 760 250" role="img" aria-label="SSO 로그인 흐름의 그림">
-<title>OAuth와 SAML은 Exment의 로그인 버튼에서 프로바이더의 화면으로 이동하고, 로그인 뒤 Exment로 돌아온다. LDAP는 Exment가 LDAP 서버에 ID와 비밀번호를 대조한다. 어느 쪽이든 Exment의 사용자를 검색하거나 만든 뒤 로그인한다</title>
-<defs><marker id="so1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="head" d="M0 0L10 5L0 10z"/></marker></defs>
-<rect class="box" x="10" y="90" width="150" height="70" rx="8"/><text x="85" y="116">Exment의</text><text x="85" y="138">로그인 화면</text>
-<rect class="box" x="230" y="20" width="200" height="70" rx="8"/><text x="330" y="46">프로바이더의 화면</text><text class="sub" x="330" y="68">OAuth·SAML</text>
-<rect class="box" x="230" y="160" width="200" height="70" rx="8"/><text x="330" y="186">LDAP 서버</text><text class="sub" x="330" y="208">Exment가 대조한다</text>
-<rect class="box main" x="500" y="90" width="250" height="70" rx="8"/><text x="625" y="116">Exment의 사용자를 검색</text><text class="sub" x="625" y="138">없으면 만듦(사용자 새로 만들기)</text>
-<path class="line" marker-end="url(#so1)" d="M160 110C195 110 195 55 228 55"/>
-<path class="line" marker-end="url(#so1)" d="M160 140C195 140 195 195 228 195"/>
-<path class="line" marker-end="url(#so1)" d="M430 55C470 55 470 110 498 110"/>
-<path class="line" marker-end="url(#so1)" d="M430 195C470 195 470 140 498 140"/>
-<text class="sub" x="195" y="80">버튼</text>
-<text class="sub" x="195" y="178">ID·비밀번호</text>
-</svg>
+<figure class="dg" data-dg="sso" role="group" aria-label="SSO 로그인 흐름의 그림">
+<div class="dg-row">
+<div class="dg-node c-teal v"><i class="dg-i i-login"></i><div class="dg-t"><b>Exment의 로그인 화면</b></div></div>
+<div class="dg-col lanes">
+<div class="dg-row keep">
+<div class="dg-arrow"><span>버튼</span></div>
+<div class="dg-node c-violet h"><i class="dg-i i-globe"></i><div class="dg-t"><b>프로바이더의 화면</b><small>OAuth·SAML</small></div></div>
+</div>
+<div class="dg-row keep">
+<div class="dg-arrow"><span>ID·비밀번호</span></div>
+<div class="dg-node c-gray h"><i class="dg-i i-server"></i><div class="dg-t"><b>LDAP 서버</b><small>Exment가 대조한다</small></div></div>
+</div>
+</div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-blue main v"><i class="dg-i i-user"></i><div class="dg-t"><b>Exment의 사용자를 검색</b><small>없으면 만듦(사용자 새로 만들기)</small></div></div>
+</div>
+<figcaption>OAuth와 SAML은 Exment의 로그인 버튼에서 프로바이더의 화면으로 이동하고, 로그인 뒤 Exment로 돌아온다. LDAP는 Exment가 LDAP 서버에 ID와 비밀번호를 대조한다. 어느 쪽이든 Exment의 사용자를 검색하거나 만든 뒤 로그인한다</figcaption>
+</figure>
 
 ### 표준
 Exment의 데이터베이스에 사용자를 등록하고 비밀번호를 설정하여, 그 사용자와 비밀번호로 로그인하는 방식입니다.  

@@ -14,28 +14,29 @@ If you are new, read the pages in this order.
 A plugin is PHP code that runs inside Exment (a Laravel application).  
 Exment itself handles login, permissions, the CSRF check and the operation log. Plugins run inside that.
 
-<svg class="flow" viewBox="0 0 760 400" role="img" aria-label="Where a plugin fits in Exment">
-<title>Requests from the browser or the API enter Exment; plugins run inside Exment and use the database, files and outside services</title>
-<defs><marker id="dg1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="head" d="M0 0L10 5L0 10z"/></marker></defs>
-<rect class="box" x="10" y="150" width="150" height="70" rx="8"/><text x="85" y="176">Browser</text><text class="sub" x="85" y="198">users, administrators</text>
-<rect class="box" x="10" y="250" width="150" height="70" rx="8"/><text x="85" y="276">API / MCP</text><text class="sub" x="85" y="298">other systems, AI</text>
-<rect class="box group" x="200" y="10" width="340" height="380" rx="10"/><text x="370" y="32">Exment (Laravel)</text>
-<rect class="box main" x="220" y="50" width="300" height="44" rx="8"/><text x="370" y="72">Login, permissions, CSRF, log</text>
-<path class="line" marker-end="url(#dg1)" d="M370 94V106"/>
-<rect class="box" x="220" y="108" width="300" height="46" rx="8"/><text x="370" y="124">Add screens</text><text class="sub" x="370" y="143">page, dashboard, view, CRUD</text>
-<rect class="box" x="220" y="164" width="300" height="46" rx="8"/><text x="370" y="180">React to operations</text><text class="sub" x="370" y="199">event, button, validator</text>
-<rect class="box" x="220" y="220" width="300" height="46" rx="8"/><text x="370" y="236">Bring data in and out</text><text class="sub" x="370" y="255">import, export, document</text>
-<rect class="box" x="220" y="276" width="300" height="46" rx="8"/><text x="370" y="292">Run in the background</text><text class="sub" x="370" y="311">batch, API</text>
-<rect class="box" x="220" y="332" width="300" height="46" rx="8"/><text x="370" y="348">Change the look</text><text class="sub" x="370" y="367">script, style</text>
-<rect class="box" x="590" y="120" width="160" height="70" rx="8"/><text x="670" y="146">Database</text><text class="sub" x="670" y="168">tables, data</text>
-<rect class="box" x="590" y="210" width="160" height="70" rx="8"/><text x="670" y="236">Files</text><text class="sub" x="670" y="258">attachments, plugins</text>
-<rect class="box" x="590" y="300" width="160" height="70" rx="8"/><text x="670" y="326">Outside services</text><text class="sub" x="670" y="348">APIs, mail</text>
-<path class="line" marker-end="url(#dg1)" d="M160 185H218"/>
-<path class="line" marker-end="url(#dg1)" d="M160 285H218"/>
-<path class="line" marker-end="url(#dg1)" d="M540 155H588"/>
-<path class="line" marker-end="url(#dg1)" d="M540 245H588"/>
-<path class="line" marker-end="url(#dg1)" d="M540 335H588"/>
-</svg>
+<figure class="dg" data-dg="developer" role="group" aria-label="Where a plugin fits in Exment">
+<div class="dg-row">
+<div class="dg-col side">
+<div class="dg-node c-teal v"><i class="dg-i i-window"></i><div class="dg-t"><b>Browser</b><small>users, administrators</small></div></div>
+<div class="dg-node c-violet v"><i class="dg-i i-ai"></i><div class="dg-t"><b>API / MCP</b><small>other systems, AI</small></div></div>
+</div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-group c-blue wide2"><div class="dg-title"><i class="dg-i i-server"></i>Exment (Laravel)</div><div class="dg-node c-blue main sm h"><i class="dg-i i-shield"></i><div class="dg-t"><b>Login, permissions, CSRF, log</b></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-group c-violet"><div class="dg-title"><i class="dg-i i-puzzle"></i>Plugins</div><div class="dg-node c-violet sm"><i class="dg-i i-window"></i><div class="dg-t"><b>Add screens</b><small>page, dashboard, view, CRUD</small></div></div>
+<div class="dg-node c-violet sm"><i class="dg-i i-flow"></i><div class="dg-t"><b>React to operations</b><small>event, button, validator</small></div></div>
+<div class="dg-node c-violet sm"><i class="dg-i i-import"></i><div class="dg-t"><b>Bring data in and out</b><small>import, export, document</small></div></div>
+<div class="dg-node c-violet sm"><i class="dg-i i-clock"></i><div class="dg-t"><b>Run in the background</b><small>batch, API</small></div></div>
+<div class="dg-node c-violet sm"><i class="dg-i i-pencil"></i><div class="dg-t"><b>Change the look</b><small>script, style</small></div></div></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-col side">
+<div class="dg-node c-gray v"><i class="dg-i i-data"></i><div class="dg-t"><b>Database</b><small>tables, data</small></div></div>
+<div class="dg-node c-gray v"><i class="dg-i i-file"></i><div class="dg-t"><b>Files</b><small>attachments, plugins</small></div></div>
+<div class="dg-node c-gray v"><i class="dg-i i-cloud"></i><div class="dg-t"><b>Outside services</b><small>APIs, mail</small></div></div>
+</div>
+</div>
+<figcaption>Requests from the browser or the API enter Exment; plugins run inside Exment and use the database, files and outside services</figcaption>
+</figure>
 
 ## What you can build (plugin types)
 These are the values of `plugin_type` in config.json. They are the same as the list in Exment's `PluginType`.

@@ -23,22 +23,23 @@ The following are backed up. You can choose them in "Target Backup" on the scree
 - Log files
 - Config files
 
-<svg class="flow has-tall" viewBox="0 0 760 220" role="img" aria-label="What a backup holds and where it goes">
-<title>The database, plugins, attached files, logs and config files are put in one zip in storage/app/backup/list on the server; download it to keep a copy elsewhere; a restore brings everything back from the zip</title>
-<defs><marker id="bk1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="head" d="M0 0L10 5L0 10z"/></marker></defs>
-<rect class="box group" x="10" y="10" width="230" height="200" rx="10"/><text x="125" y="30">Backup targets</text>
-<rect class="box" x="30" y="44" width="190" height="28" rx="6"/><text class="sub" x="125" y="58">Database</text>
-<rect class="box" x="30" y="76" width="190" height="28" rx="6"/><text class="sub" x="125" y="90">Plugin files</text>
-<rect class="box" x="30" y="108" width="190" height="28" rx="6"/><text class="sub" x="125" y="122">Attached files</text>
-<rect class="box" x="30" y="140" width="190" height="28" rx="6"/><text class="sub" x="125" y="154">Log files</text>
-<rect class="box" x="30" y="172" width="190" height="28" rx="6"/><text class="sub" x="125" y="186">Config files</text>
-<rect class="box main" x="300" y="70" width="200" height="80" rx="8"/><text x="400" y="96">Backup zip</text><text class="sub" x="400" y="122">storage/app/backup/list</text>
-<rect class="box" x="560" y="20" width="190" height="70" rx="8"/><text x="655" y="44">Download</text><text class="sub" x="655" y="68">keep a copy elsewhere</text>
-<rect class="box" x="560" y="130" width="190" height="70" rx="8"/><text x="655" y="154">Restore</text><text class="sub" x="655" y="178">from the list or an upload</text>
-<path class="line" marker-end="url(#bk1)" d="M240 110H298"/><text class="sub" x="270" y="100">zip</text>
-<path class="line" marker-end="url(#bk1)" d="M500 95C530 95 530 55 558 55"/>
-<path class="line" marker-end="url(#bk1)" d="M500 125C530 125 530 165 558 165"/>
-</svg><svg class="flow-tall" viewBox="0 0 360 396" role="img" aria-label="Backup and restore"><rect width="360" height="396" rx="12" fill="#ffffff"/><rect x="14" y="14" width="332" height="80" rx="10" fill="#eef4ff" stroke="#1d5fd6" stroke-width="1.5"/><text x="26" y="39" font-size="16" fill="#0f2150" font-weight="700">The data of Exment</text><text x="26" y="61" font-size="14" fill="#0f172a">Database, attached files,</text><text x="26" y="82" font-size="14" fill="#0f172a">plugins, settings, logs</text><path d="M180 97V109" stroke="#0f2150" stroke-width="2.5" fill="none"/><path d="M173 107h14l-7 9z" fill="#0f2150"/><text x="194" y="111.0" font-size="14" fill="#0f2150" font-weight="700">[Backup]</text><rect x="14" y="118" width="332" height="59" rx="10" fill="#eef4ff" stroke="#127f8e" stroke-width="1.5"/><text x="26" y="143" font-size="16" fill="#0f2150" font-weight="700">A backup zip</text><text x="26" y="165" font-size="14" fill="#0f172a">made on the server</text><path d="M180 180V192" stroke="#0f2150" stroke-width="2.5" fill="none"/><path d="M173 190h14l-7 9z" fill="#0f2150"/><text x="194" y="194.0" font-size="14" fill="#0f2150" font-weight="700">Download</text><rect x="14" y="201" width="332" height="59" rx="10" fill="#eef4ff" stroke="#127f8e" stroke-width="1.5"/><text x="26" y="226" font-size="16" fill="#0f2150" font-weight="700">Keep a copy elsewhere</text><text x="26" y="248" font-size="14" fill="#0f172a">in case the server breaks</text><text x="14" y="292" font-size="15" fill="#0f2150" font-weight="700">To go back (restore)</text><rect x="14" y="302" width="332" height="80" rx="10" fill="#ffffff" stroke="#0f2150" stroke-width="1.5"/><text x="26" y="327" font-size="16" fill="#0f2150" font-weight="700">Choose a backup and restore</text><text x="26" y="349" font-size="14" fill="#0f172a">Choose it in the list. If it is not</text><text x="26" y="370" font-size="14" fill="#0f172a">there, upload the zip</text></svg>
+<figure class="dg" data-dg="backup" role="group" aria-label="What a backup holds and where it goes">
+<div class="dg-row">
+<div class="dg-group c-gray wide"><div class="dg-title">Backup targets</div><div class="dg-node c-gray sm"><i class="dg-i i-data"></i><div class="dg-t"><b>Database</b></div></div>
+<div class="dg-node c-gray sm"><i class="dg-i i-plug"></i><div class="dg-t"><b>Plugin files</b></div></div>
+<div class="dg-node c-gray sm"><i class="dg-i i-file"></i><div class="dg-t"><b>Attached files</b></div></div>
+<div class="dg-node c-gray sm"><i class="dg-i i-list"></i><div class="dg-t"><b>Log files</b></div></div>
+<div class="dg-node c-gray sm"><i class="dg-i i-gear"></i><div class="dg-t"><b>Config files</b></div></div></div>
+<div class="dg-arrow"><span>zip</span></div>
+<div class="dg-node c-blue main v"><i class="dg-i i-zip"></i><div class="dg-t"><b>Backup zip</b><small>storage/app/backup/list</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-col wide">
+<div class="dg-node c-teal"><i class="dg-i i-download"></i><div class="dg-t"><b>Download</b><small>keep a copy elsewhere</small><small>in case the server breaks</small></div></div>
+<div class="dg-node c-green"><i class="dg-i i-restore"></i><div class="dg-t"><b>Restore</b><small>from the list or an upload</small><small>If it is not in the list, upload the zip</small></div></div>
+</div>
+</div>
+<figcaption>The database, plugins, attached files, logs and config files are put in one zip in storage/app/backup/list on the server; download it to keep a copy elsewhere; a restore brings everything back from the zip</figcaption>
+</figure>
 
 ## Caution
 - When you move to another environment, it may not complete correctly, depending on the environment.  

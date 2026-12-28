@@ -10,21 +10,17 @@ Exment では、データを「カスタムテーブル」（表）に格納し�
 ## テーブル・列・フォーム・ビューの関係
 1 つのテーブルには、列・フォーム・ビューが関連付いています。テーブルを作成したら、次の順に設定します。
 
-<svg class="flow has-tall" viewBox="0 0 760 300" role="img" aria-label="テーブルと列・フォーム・ビュー・データの関係">
-<title>テーブルの中に列があり、フォームは列を並べた入力画面、ビューは列を並べた一覧画面。フォームで入力したデータを、ビューで閲覧できる</title>
-<defs><marker id="tb1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="head" d="M0 0L10 5L0 10z"/></marker></defs>
-<rect class="box group" x="10" y="10" width="300" height="280" rx="10"/><text class="left" x="26" y="32">カスタムテーブル（例：顧客）</text>
-<rect class="box main" x="30" y="50" width="260" height="96" rx="8"/><text x="160" y="72">カスタム列</text><text class="sub" x="160" y="98">顧客名・電話番号・担当者…</text><text class="sub" x="160" y="120">項目の種類と入力のルール</text>
-<rect class="box" x="30" y="170" width="260" height="96" rx="8"/><text x="160" y="192">データ</text><text class="sub" x="160" y="218">1 件 1 件の顧客</text><text class="sub" x="160" y="240">添付ファイル・コメント・履歴</text>
-<rect class="box" x="450" y="30" width="300" height="80" rx="8"/><text x="600" y="56">カスタムフォーム</text><text class="sub" x="600" y="82">入力画面：どの列を、どう並べるか</text>
-<rect class="box" x="450" y="190" width="300" height="80" rx="8"/><text x="600" y="216">カスタムビュー</text><text class="sub" x="600" y="242">一覧画面：どの列を、どの条件で</text>
-<path class="line" marker-end="url(#tb1)" d="M290 80H448"/>
-<path class="line" marker-end="url(#tb1)" d="M290 120C370 120 370 230 448 230"/>
-<path class="line" marker-end="url(#tb1)" d="M600 110V150H160V168"/>
-<text class="sub" x="380" y="142">入力</text>
-<path class="line" marker-end="url(#tb1)" d="M290 250H448"/>
-<text class="sub" x="370" y="266">閲覧</text>
-</svg><svg class="flow-tall" viewBox="0 0 360 381" role="img" aria-label="テーブルのしくみ。フォームから入力したデータがテーブルにたまり、ビューで一覧として見る。テーブルの項目が列。"><rect width="360" height="381" rx="12" fill="#ffffff"/><rect x="14" y="14" width="332" height="80" rx="10" fill="#eef4ff" stroke="#127f8e" stroke-width="1.5"/><text x="26" y="39" font-size="16" fill="#0f2150" font-weight="700">カスタムフォーム</text><text x="26" y="61" font-size="14" fill="#0f172a">入力する画面</text><text x="26" y="82" font-size="14" fill="#0f172a">どの列を、どう並べるか</text><path d="M180 97V109" stroke="#0f2150" stroke-width="2.5" fill="none"/><path d="M173 107h14l-7 9z" fill="#0f2150"/><text x="194" y="111.0" font-size="14" fill="#0f2150" font-weight="700">入力</text><rect x="14" y="118" width="332" height="59" rx="10" fill="#eef4ff" stroke="#1d5fd6" stroke-width="1.5"/><text x="26" y="143" font-size="16" fill="#0f2150" font-weight="700">カスタムテーブル（例：顧客）</text><text x="26" y="165" font-size="14" fill="#0f172a">データをためる表</text><rect x="14" y="183" width="161" height="80" rx="10" fill="#eef4ff" stroke="#1d5fd6" stroke-width="1.5"/><text x="26" y="208" font-size="16" fill="#0f2150" font-weight="700">カスタム列</text><text x="26" y="230" font-size="14" fill="#0f172a">顧客名・電話番号</text><text x="26" y="251" font-size="14" fill="#0f172a">などの項目</text><rect x="185" y="183" width="161" height="80" rx="10" fill="#eef4ff" stroke="#1d5fd6" stroke-width="1.5"/><text x="197" y="208" font-size="16" fill="#0f2150" font-weight="700">データ</text><text x="197" y="230" font-size="14" fill="#0f172a">1 件ずつの顧客</text><text x="197" y="251" font-size="14" fill="#0f172a">（1 行が 1 件）</text><path d="M180 266V278" stroke="#0f2150" stroke-width="2.5" fill="none"/><path d="M173 276h14l-7 9z" fill="#0f2150"/><text x="194" y="280.0" font-size="14" fill="#0f2150" font-weight="700">見る</text><rect x="14" y="287" width="332" height="80" rx="10" fill="#eef4ff" stroke="#127f8e" stroke-width="1.5"/><text x="26" y="312" font-size="16" fill="#0f2150" font-weight="700">カスタムビュー</text><text x="26" y="334" font-size="14" fill="#0f172a">一覧の画面</text><text x="26" y="355" font-size="14" fill="#0f172a">どの列を、どの条件で出すか</text></svg>
+<figure class="dg" data-dg="table" role="group" aria-label="テーブルと列・フォーム・ビュー・データの関係">
+<div class="dg-row">
+<div class="dg-node c-teal"><i class="dg-i i-form"></i><div class="dg-t"><b>カスタムフォーム</b><small>入力画面：どの列を、どう並べるか</small></div></div>
+<div class="dg-arrow"><span>入力</span></div>
+<div class="dg-group c-blue wide"><div class="dg-title"><i class="dg-i i-table"></i>カスタムテーブル（例：顧客）</div><div class="dg-node c-blue main"><i class="dg-i i-column"></i><div class="dg-t"><b>カスタム列</b><span class="dg-chips"><span>顧客名</span><span>電話番号</span><span>担当者…</span></span><small>項目の種類と入力のルール</small></div></div>
+<div class="dg-node c-blue"><i class="dg-i i-data"></i><div class="dg-t"><b>データ</b><small>1 件 1 件の顧客</small><small>添付ファイル・コメント・履歴</small></div></div></div>
+<div class="dg-arrow"><span>閲覧</span></div>
+<div class="dg-node c-green"><i class="dg-i i-list"></i><div class="dg-t"><b>カスタムビュー</b><small>一覧画面：どの列を、どの条件で</small></div></div>
+</div>
+<figcaption>テーブルの中に列があり、フォームは列を並べた入力画面、ビューは列を並べた一覧画面。フォームで入力したデータを、ビューで閲覧できる</figcaption>
+</figure>
 
 | 順番 | 設定 | ページ |
 | --- | --- | --- |

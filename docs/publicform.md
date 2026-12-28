@@ -8,25 +8,28 @@ You can make questionnaires, inquiry forms, application forms and so on, share t
 This page is for administrators who make public forms.
 
 ## How a public form works
-<svg class="flow" viewBox="0 0 760 300" role="img" aria-label="How a public form works">
-<title>A visitor opens the URL of the public form and goes through the entry screen, the confirmation screen (only when used) and the completion screen. The data is saved in the table as the execution user, and completion notifications go to the person who sent it and to the administrator</title>
-<defs><marker id="pfm1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="head" d="M0 0L10 5L0 10z"/></marker></defs>
-<rect class="box" x="30" y="30" width="145" height="70" rx="8"/><text x="102" y="56">Visitor</text><text class="sub" x="102" y="80">not logged in</text>
-<rect class="box" x="215" y="30" width="145" height="70" rx="8"/><text x="287" y="56">Entry screen</text><text class="sub" x="287" y="80">a custom form</text>
-<rect class="box group" x="400" y="30" width="145" height="70" rx="8"/><text x="472" y="56">Confirmation</text><text class="sub" x="472" y="80">only when used</text>
-<rect class="box" x="585" y="30" width="145" height="70" rx="8"/><text x="657" y="56">Completion</text><text class="sub" x="657" y="80">saved here</text>
-<path class="line" marker-end="url(#pfm1)" d="M175 65H213"/>
-<path class="line" marker-end="url(#pfm1)" d="M360 65H398"/>
-<path class="line" marker-end="url(#pfm1)" d="M545 65H583"/>
-<rect class="box group" x="30" y="150" width="330" height="60" rx="8"/><text x="195" y="170">URL of the public form</text><text class="sub" x="195" y="192">http(s)://(Exment URL)/publicform/(UUID)</text>
-<path class="line" marker-end="url(#pfm1)" d="M287 150V102"/>
-<rect class="box main" x="400" y="150" width="330" height="60" rx="8"/><text x="565" y="170">The data is saved in the table</text><text class="sub" x="565" y="192">created and updated by the "execution user"</text>
-<path class="line" marker-end="url(#pfm1)" d="M650 100V148"/>
-<rect class="box" x="400" y="240" width="160" height="50" rx="8"/><text x="480" y="258">Mail to the sender</text><text class="sub" x="480" y="278">to the general user</text>
-<rect class="box" x="570" y="240" width="160" height="50" rx="8"/><text x="650" y="258">Notify the staff</text><text class="sub" x="650" y="278">to the administrator</text>
-<path class="line" marker-end="url(#pfm1)" d="M480 210V238"/>
-<path class="line" marker-end="url(#pfm1)" d="M650 210V238"/>
-</svg>
+<figure class="dg" data-dg="publicform" role="group" aria-label="How a public form works">
+<div class="dg-foot box"><i class="dg-i sm i-link"></i> URL of the public form: http(s)://(Exment URL)/publicform/(UUID)</div>
+<div class="dg-row">
+<div class="dg-node c-teal"><i class="dg-i i-user"></i><div class="dg-t"><b>Visitor</b><small>not logged in</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-blue main"><i class="dg-i i-form"></i><div class="dg-t"><b>Entry screen</b><small>a custom form</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-gray ghost"><i class="dg-i i-eye"></i><div class="dg-t"><b>Confirmation</b><small>only when used</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-green"><i class="dg-i i-check"></i><div class="dg-t"><b>Completion</b><small>saved here</small></div></div>
+</div>
+<div class="dg-arrow down" aria-hidden="true"></div>
+<div class="dg-row">
+<div class="dg-node c-blue main h"><i class="dg-i i-data"></i><div class="dg-t"><b>The data is saved in the table</b><small>created and updated by the "execution user"</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-col">
+<div class="dg-node c-teal sm"><i class="dg-i i-mail"></i><div class="dg-t"><b>Mail to the sender</b><small>to the general user</small></div></div>
+<div class="dg-node c-amber sm"><i class="dg-i i-bell"></i><div class="dg-t"><b>Notify the staff</b><small>to the administrator</small></div></div>
+</div>
+</div>
+<figcaption>A visitor opens the URL of the public form and goes through the entry screen, the confirmation screen (only when used) and the completion screen. The data is saved in the table as the execution user, and completion notifications go to the person who sent it and to the administrator</figcaption>
+</figure>
 
 ## About public form setting specifications
 

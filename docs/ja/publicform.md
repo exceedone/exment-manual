@@ -8,25 +8,28 @@
 このページは、公開フォームを作る管理者のためのページです。
 
 ## 公開フォームのしくみ
-<svg class="flow" viewBox="0 0 760 300" role="img" aria-label="公開フォームのしくみの図">
-<title>公開フォームの URL を開いた人が、入力画面、確認画面（使うときだけ）、完了画面と進む。データは実行ユーザーとしてテーブルに保存され、一般ユーザーと管理者に完了通知が送られる</title>
-<defs><marker id="pfm1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="head" d="M0 0L10 5L0 10z"/></marker></defs>
-<rect class="box" x="30" y="30" width="145" height="70" rx="8"/><text x="102" y="56">訪問者</text><text class="sub" x="102" y="80">ログインしない</text>
-<rect class="box" x="215" y="30" width="145" height="70" rx="8"/><text x="287" y="56">入力画面</text><text class="sub" x="287" y="80">カスタムフォーム</text>
-<rect class="box group" x="400" y="30" width="145" height="70" rx="8"/><text x="472" y="56">確認画面</text><text class="sub" x="472" y="80">使うときだけ</text>
-<rect class="box" x="585" y="30" width="145" height="70" rx="8"/><text x="657" y="56">完了画面</text><text class="sub" x="657" y="80">ここで保存</text>
-<path class="line" marker-end="url(#pfm1)" d="M175 65H213"/>
-<path class="line" marker-end="url(#pfm1)" d="M360 65H398"/>
-<path class="line" marker-end="url(#pfm1)" d="M545 65H583"/>
-<rect class="box group" x="30" y="150" width="330" height="60" rx="8"/><text x="195" y="170">公開フォームの URL</text><text class="sub" x="195" y="192">http(s)://(ExmentのURL)/publicform/(UUID)</text>
-<path class="line" marker-end="url(#pfm1)" d="M287 150V102"/>
-<rect class="box main" x="400" y="150" width="330" height="60" rx="8"/><text x="565" y="170">テーブルにデータを保存</text><text class="sub" x="565" y="192">作成ユーザー・更新ユーザーは「実行ユーザー」</text>
-<path class="line" marker-end="url(#pfm1)" d="M650 100V148"/>
-<rect class="box" x="400" y="240" width="160" height="50" rx="8"/><text x="480" y="258">入力した人にメール</text><text class="sub" x="480" y="278">完了通知(一般ユーザー)</text>
-<rect class="box" x="570" y="240" width="160" height="50" rx="8"/><text x="650" y="258">担当者に通知</text><text class="sub" x="650" y="278">完了通知(管理者)</text>
-<path class="line" marker-end="url(#pfm1)" d="M480 210V238"/>
-<path class="line" marker-end="url(#pfm1)" d="M650 210V238"/>
-</svg>
+<figure class="dg" data-dg="publicform" role="group" aria-label="公開フォームのしくみの図">
+<div class="dg-foot box"><i class="dg-i sm i-link"></i> 公開フォームの URL： http(s)://(ExmentのURL)/publicform/(UUID)</div>
+<div class="dg-row">
+<div class="dg-node c-teal"><i class="dg-i i-user"></i><div class="dg-t"><b>訪問者</b><small>ログインしない</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-blue main"><i class="dg-i i-form"></i><div class="dg-t"><b>入力画面</b><small>カスタムフォーム</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-gray ghost"><i class="dg-i i-eye"></i><div class="dg-t"><b>確認画面</b><small>使うときだけ</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-green"><i class="dg-i i-check"></i><div class="dg-t"><b>完了画面</b><small>ここで保存</small></div></div>
+</div>
+<div class="dg-arrow down" aria-hidden="true"></div>
+<div class="dg-row">
+<div class="dg-node c-blue main h"><i class="dg-i i-data"></i><div class="dg-t"><b>テーブルにデータを保存</b><small>作成ユーザー・更新ユーザーは「実行ユーザー」</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-col">
+<div class="dg-node c-teal sm"><i class="dg-i i-mail"></i><div class="dg-t"><b>入力した人にメール</b><small>完了通知(一般ユーザー)</small></div></div>
+<div class="dg-node c-amber sm"><i class="dg-i i-bell"></i><div class="dg-t"><b>担当者に通知</b><small>完了通知(管理者)</small></div></div>
+</div>
+</div>
+<figcaption>公開フォームの URL を開いた人が、入力画面、確認画面（使うときだけ）、完了画面と進む。データは実行ユーザーとしてテーブルに保存され、一般ユーザーと管理者に完了通知が送られる</figcaption>
+</figure>
 
 ## 公開フォーム設定の仕様について
 

@@ -1,12 +1,26 @@
+---
+pageClass: manual-home
+aside: false
+---
+<div class="home-hero"><div>
+
+<span class="home-kicker">MANUAL</span>
+
 # Exmentマニュアル
-<p align="center">
-<img src="https://exment.net/docs/img/common/exment_logo_side.png" alt="Exment" style="border:none;">
-</p>
 
 **Exment（エクスメント）は、画面の設定だけで業務アプリを作れる、無料の Web データベースです。** プラグインで、いくらでも機能を足せます。このページから、使いたい機能の説明を開けます。
 
-<div class="row entrances">
-<div class="col-sm-4"><div class="entrance">
+<div class="home-actions">
+
+[インストールの流れ](/ja/quickstart) [デモを触ってみる](https://exment.net/demo-env/)
+
+</div>
+</div>
+<svg class="home-art" viewBox="0 0 380 250" aria-hidden="true" focusable="false"><defs><linearGradient id="ha1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3b82f6"/><stop offset="1" stop-color="#1d4ed8"/></linearGradient></defs><rect x="14" y="18" width="300" height="196" rx="14" fill="#0b1a40" opacity="0.35"/><rect x="8" y="10" width="300" height="196" rx="14" fill="#ffffff"/><path d="M8 24a14 14 0 0 1 14-14h272a14 14 0 0 1 14 14v14H8z" fill="#e6efff"/><circle cx="26" cy="24" r="4" fill="#f87171"/><circle cx="40" cy="24" r="4" fill="#fbbf24"/><circle cx="54" cy="24" r="4" fill="#34d399"/><rect x="74" y="18" width="120" height="12" rx="6" fill="#ffffff"/><rect x="20" y="50" width="52" height="144" rx="8" fill="#f1f5fd"/><rect x="28" y="60" width="36" height="7" rx="3.5" fill="#1d5fd6"/><rect x="28" y="76" width="30" height="6" rx="3" fill="#c3d2ee"/><rect x="28" y="90" width="34" height="6" rx="3" fill="#c3d2ee"/><rect x="28" y="104" width="26" height="6" rx="3" fill="#c3d2ee"/><rect x="28" y="118" width="32" height="6" rx="3" fill="#c3d2ee"/><rect x="84" y="50" width="212" height="24" rx="6" fill="#e6efff"/><rect x="94" y="59" width="44" height="6" rx="3" fill="#1d5fd6"/><rect x="164" y="59" width="36" height="6" rx="3" fill="#1d5fd6"/><rect x="236" y="59" width="40" height="6" rx="3" fill="#1d5fd6"/><g fill="#c3d2ee"><rect x="94" y="88" width="56" height="6" rx="3"/><rect x="94" y="114" width="48" height="6" rx="3"/><rect x="94" y="140" width="60" height="6" rx="3"/><rect x="94" y="166" width="42" height="6" rx="3"/><rect x="236" y="88" width="44" height="6" rx="3"/><rect x="236" y="114" width="36" height="6" rx="3"/><rect x="236" y="140" width="48" height="6" rx="3"/><rect x="236" y="166" width="30" height="6" rx="3"/></g><rect x="162" y="83" width="42" height="16" rx="8" fill="#dcf3e5"/><rect x="170" y="88.500" width="26" height="5" rx="2.500" fill="#1a7f4b"/><rect x="162" y="109" width="42" height="16" rx="8" fill="#fdeecd"/><rect x="170" y="114.500" width="26" height="5" rx="2.500" fill="#a86400"/><rect x="162" y="135" width="42" height="16" rx="8" fill="#e6efff"/><rect x="170" y="140.500" width="26" height="5" rx="2.500" fill="#1d5fd6"/><rect x="162" y="161" width="42" height="16" rx="8" fill="#dcf3e5"/><rect x="170" y="166.500" width="26" height="5" rx="2.500" fill="#1a7f4b"/><g stroke="#e8eef9" stroke-width="1"><path d="M84 104h212M84 130h212M84 156h212"/></g><rect x="236" y="128" width="136" height="112" rx="14" fill="#0b1a40" opacity="0.3"/><rect x="230" y="120" width="136" height="112" rx="14" fill="#ffffff"/><rect x="244" y="134" width="50" height="7" rx="3.500" fill="#0f2150"/><rect x="246" y="186" width="16" height="32" rx="4" fill="#93c5fd"/><rect x="270" y="168" width="16" height="50" rx="4" fill="url(#ha1)"/><rect x="294" y="178" width="16" height="40" rx="4" fill="#93c5fd"/><rect x="318" y="154" width="16" height="64" rx="4" fill="url(#ha1)"/><path d="M244 219h96" stroke="#c3d2ee" stroke-width="2" stroke-linecap="round"/><circle cx="318" cy="52" r="26" fill="#0b1a40" opacity="0.3"/><circle cx="314" cy="46" r="26" fill="#22c55e"/><path d="M302 46.500l8.500 8.500 15-16" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+</div>
+
+<div class="entrances">
+<div class="entrance c-teal"><i class="dg-i i-flag"></i>
 
 ### はじめての方
 
@@ -17,8 +31,8 @@
 - [最初のテーブルを作る](/ja/table?id=例：顧客のテーブルを作る)
 - 入力するだけの方：[データの基本操作](/ja/data)
 
-</div></div>
-<div class="col-sm-4"><div class="entrance">
+</div>
+<div class="entrance c-blue"><i class="dg-i i-gear"></i>
 
 ### 管理する方
 
@@ -29,8 +43,8 @@
 - [セキュリティチェック](/ja/security_check)
 - [トラブルシューティング](/ja/troubleshooting)
 
-</div></div>
-<div class="col-sm-4"><div class="entrance">
+</div>
+<div class="entrance c-violet"><i class="dg-i i-code"></i>
 
 ### 開発する方
 
@@ -41,72 +55,144 @@
 - [プラグインリファレンス](/ja/plugin_reference)
 - [設定値一覧](/ja/config)
 
-</div></div>
+</div>
 </div>
 
 ## よく見るページ
 
-<div class="row">
-<div class="col-sm-6">
+<div class="quick-links">
 
-- [インストールの流れ](/ja/quickstart)
-- [アップデート](/ja/update)
-- [カスタム列](/ja/column)
-- [カスタムビュー](/ja/view)
-- [データインポート・エクスポート](/ja/data_import_export)
+- [<i class="dg-i i-rocket"></i>インストールの流れ](/ja/quickstart)
+- [<i class="dg-i i-update"></i>アップデート](/ja/update)
+- [<i class="dg-i i-column"></i>カスタム列](/ja/column)
+- [<i class="dg-i i-kanban"></i>カスタムビュー](/ja/view)
+- [<i class="dg-i i-import"></i>データインポート・エクスポート](/ja/data_import_export)
+- [<i class="dg-i i-shield"></i>役割グループ・権限設定](/ja/role_group)
+- [<i class="dg-i i-flow"></i>ワークフロー設定](/ja/workflow_setting)
+- [<i class="dg-i i-bell"></i>通知の設定](/ja/notify)
+- [<i class="dg-i i-zip"></i>バックアップ・リストア](/ja/backup)
+- [<i class="dg-i i-wrench"></i>トラブルシューティング](/ja/troubleshooting)
 
-</div>
-<div class="col-sm-6">
-
-- [役割グループ・権限設定](/ja/role_group)
-- [ワークフロー設定](/ja/workflow_setting)
-- [通知の設定](/ja/notify)
-- [バックアップ・リストア](/ja/backup)
-- [トラブルシューティング](/ja/troubleshooting)
-
-</div>
 </div>
 
 ## やりたいことから探す
 
-| やりたいこと | 見るページ |
-|---|---|
-| インストールして使い始める | [インストールの流れ](/ja/quickstart) |
-| 使い始める前に設定すること | [初期設定](/ja/first_setting) |
-| テンプレートから始める | [テンプレート](/ja/template) |
-| 表（テーブル）と項目（列）を作る | [テーブル](/ja/table)・[列](/ja/column) |
-| 入力の画面を整える | [フォーム](/ja/form) |
-| Excel や CSV のデータを入れる | [データのインポート](/ja/data_import_export?id=データインポート) |
-| 一覧・カンバン・ガント・カレンダーで見る | [ビュー](/ja/view) |
-| グラフや集計をホームに並べる | [ダッシュボード](/ja/dashboard) |
-| データを探す | [検索](/ja/search) |
-| 申請と承認を回す | [ワークフロー](/ja/workflow_setting)・[申請パック](/ja/template?id=同梱テンプレート「申請パック」) |
-| メールを送れるようにする | [メール送信設定](/ja/mailsend_setting) |
-| 変わったら知らせる | [通知](/ja/notify)・[LINE 連携](/ja/line) |
-| 社外の人に入力してもらう | [公開フォーム](/ja/publicform) |
-| ユーザーと組織を登録する | [ユーザー](/ja/user)・[組織](/ja/organization) |
-| だれが何を見られるか決める | [権限の概要](/ja/permission)・[役割グループ](/ja/role_group) |
-| ログインのしかたを決める（SSO・2 段階認証） | [ログイン設定](/ja/login_setting)・[2 段階認証の設定](/ja/login_2factor_setting)・[2 段階認証でログインする](/ja/login_2factor) |
-| スマホ・タブレットで使う | [スマホ・タブレットの画面](/ja/mobile) |
-| ファイルをチームで共有する | [ファイル共有](/ja/file_server) |
-| 使う機能を選ぶ | [機能の管理](/ja/feature) |
-| ほかのシステムとつなぐ | [API](/ja/api)・[API キー](/ja/api_key) |
-| AI（Claude など）からデータを読む | [MCP](/ja/mcp) |
-| 機能を自分で足す | [開発者ガイド](/ja/developer)・[プラグイン](/ja/plugin)・[作り方](/ja/plugin_quickstart) |
-| 消したデータを元に戻す | [削除済データ](/ja/deleted_data) |
-| バックアップする | [バックアップ・リストア](/ja/backup) |
-| 画面がおそいとき | [チューニング](/ja/tuning) |
-| 新しいバージョンにする（アップデート・バージョンアップ） | [アップデート](/ja/update) |
-| パスワードを忘れて、だれもログインできない | [パスワードリセットコマンド](/ja/login_setting?id=パスワードリセットコマンド) |
-| 通知やメールが届かない | [メール送信設定](/ja/mailsend_setting?id=よくある問題)・[通知](/ja/notify?id=よくある問題) |
-| うまく動かないとき | [トラブルシューティング](/ja/troubleshooting) |
+<div class="task-grid">
+<div class="task-card">
+
+### <i class="dg-i i-rocket"></i>1. はじめに・インストール
+
+- インストールして使い始める <span>[インストールの流れ](/ja/quickstart)</span>
+- 使い始める前に設定すること <span>[初期設定](/ja/first_setting)</span>
+- テンプレートから始める <span>[テンプレート](/ja/template)</span>
+
+</div>
+<div class="task-card">
+
+### <i class="dg-i i-table"></i>2. テーブルと画面を作る
+
+- 表（テーブル）と項目（列）を作る <span>[テーブル](/ja/table)・[列](/ja/column)</span>
+- 入力の画面を整える <span>[フォーム](/ja/form)</span>
+- 一覧・カンバン・ガント・カレンダーで見る <span>[ビュー](/ja/view)</span>
+- グラフや集計をホームに並べる <span>[ダッシュボード](/ja/dashboard)</span>
+- 社外の人に入力してもらう <span>[公開フォーム](/ja/publicform)</span>
+
+</div>
+<div class="task-card">
+
+### <i class="dg-i i-data"></i>3. データを入れる・見る
+
+- Excel や CSV のデータを入れる <span>[データのインポート](/ja/data_import_export?id=データインポート)</span>
+- データを探す <span>[検索](/ja/search)</span>
+- スマホ・タブレットで使う <span>[スマホ・タブレットの画面](/ja/mobile)</span>
+- 消したデータを元に戻す <span>[削除済データ](/ja/deleted_data)</span>
+
+</div>
+<div class="task-card">
+
+### <i class="dg-i i-users"></i>4. ユーザー・権限・ログイン
+
+- ユーザーと組織を登録する <span>[ユーザー](/ja/user)・[組織](/ja/organization)</span>
+- だれが何を見られるか決める <span>[権限の概要](/ja/permission)・[役割グループ](/ja/role_group)</span>
+- ログインのしかたを決める（SSO・2 段階認証） <span>[ログイン設定](/ja/login_setting)・[2 段階認証の設定](/ja/login_2factor_setting)・[2 段階認証でログインする](/ja/login_2factor)</span>
+- パスワードを忘れて、だれもログインできない <span>[パスワードリセットコマンド](/ja/login_setting?id=パスワードリセットコマンド)</span>
+
+</div>
+<div class="task-card">
+
+### <i class="dg-i i-flow"></i>5. ワークフロー・通知
+
+- 申請と承認を回す <span>[ワークフロー](/ja/workflow_setting)・[申請パック](/ja/template?id=同梱テンプレート「申請パック」)</span>
+- 変わったら知らせる <span>[通知](/ja/notify)・[LINE 連携](/ja/line)</span>
+
+</div>
+<div class="task-card">
+
+### <i class="dg-i i-folder"></i>6. 業務アプリ・帳票・ファイル
+
+- ファイルをチームで共有する <span>[ファイル共有](/ja/file_server)</span>
+
+</div>
+<div class="task-card">
+
+### <i class="dg-i i-gear"></i>7. 管理と運用
+
+- メールを送れるようにする <span>[メール送信設定](/ja/mailsend_setting)</span>
+- 使う機能を選ぶ <span>[機能の管理](/ja/feature)</span>
+- バックアップする <span>[バックアップ・リストア](/ja/backup)</span>
+- 画面がおそいとき <span>[チューニング](/ja/tuning)</span>
+- 新しいバージョンにする（アップデート・バージョンアップ） <span>[アップデート](/ja/update)</span>
+- 通知やメールが届かない <span>[メール送信設定](/ja/mailsend_setting?id=よくある問題)・[通知](/ja/notify?id=よくある問題)</span>
+
+</div>
+<div class="task-card">
+
+### <i class="dg-i i-plug"></i>8. 連携と開発
+
+- ほかのシステムとつなぐ <span>[API](/ja/api)・[API キー](/ja/api_key)</span>
+- AI（Claude など）からデータを読む <span>[MCP](/ja/mcp)</span>
+- 機能を自分で足す <span>[開発者ガイド](/ja/developer)・[プラグイン](/ja/plugin)・[作り方](/ja/plugin_quickstart)</span>
+
+</div>
+<div class="task-card">
+
+### <i class="dg-i i-help"></i>9. 困ったとき・資料
+
+- うまく動かないとき <span>[トラブルシューティング](/ja/troubleshooting)</span>
+
+</div>
+</div>
 
 ## 主な機能
 名前を押すと、その機能の説明を開きます。右の印は、使える版です（「標準」は前の版からある機能です）。
 
-<svg class="flow" viewBox="0 0 760 300" role="img" aria-label="Exment でできること"><title>フォーム・取り込み・公開フォームでデータをテーブルに入れ、一覧・カンバン・カレンダー・ダッシュボードで見る。ワークフローで申請と承認を回し、変わったら通知する</title><defs><marker id="tp1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="head" d="M0 0L10 5L0 10z"></path></marker></defs><rect class="box group" x="10" y="30" width="190" height="230" rx="10"></rect><text x="105" y="52">入れる</text><rect x="30" y="72" width="64" height="82" rx="5" style="fill:var(--vp-c-bg);stroke:var(--vp-c-divider);stroke-width:1.2"></rect><rect x="38" y="81" width="19.2" height="4" rx="2" style="fill:var(--vp-c-text-3);opacity:0.55"></rect><rect x="38" y="88" width="48" height="9" rx="2" style="fill:var(--vp-c-brand-soft);stroke:none"></rect><rect x="38" y="101" width="19.2" height="4" rx="2" style="fill:var(--vp-c-text-3);opacity:0.55"></rect><rect x="38" y="108" width="48" height="9" rx="2" style="fill:var(--vp-c-brand-soft);stroke:none"></rect><rect x="38" y="121" width="19.2" height="4" rx="2" style="fill:var(--vp-c-text-3);opacity:0.55"></rect><rect x="38" y="128" width="48" height="9" rx="2" style="fill:var(--vp-c-brand-soft);stroke:none"></rect><rect x="60" y="140" width="26" height="9" rx="3" style="fill:var(--vp-c-brand-1)"></rect><text class="sub" x="62" y="168">フォーム</text><rect x="116" y="72" width="64" height="82" rx="5" style="fill:var(--vp-c-bg);stroke:var(--vp-c-divider);stroke-width:1.2"></rect><rect x="116" y="72" width="64" height="16.4" rx="5" style="fill:var(--vp-c-brand-soft);stroke:none"></rect><rect x="119.84" y="94.10000000000001" width="16.64" height="5" rx="2.5" style="fill:var(--vp-c-text-3);opacity:0.55"></rect><rect x="141.6" y="94.10000000000001" width="12.8" height="5" rx="2.5" style="fill:var(--vp-c-text-3);opacity:0.55"></rect><rect x="160.8" y="94.10000000000001" width="12.8" height="5" rx="2.5" style="fill:var(--vp-c-text-3);opacity:0.55"></rect><rect x="119.84" y="110.5" width="16.64" height="5" rx="2.5" style="fill:var(--vp-c-text-3);opacity:0.55"></rect><rect x="141.6" y="110.5" width="12.8" height="5" rx="2.5" style="fill:var(--vp-c-text-3);opacity:0.55"></rect><rect x="160.8" y="110.5" width="12.8" height="5" rx="2.5" style="fill:var(--vp-c-text-3);opacity:0.55"></rect><rect x="119.84" y="126.89999999999998" width="16.64" height="5" rx="2.5" style="fill:var(--vp-c-text-3);opacity:0.55"></rect><rect x="141.6" y="126.89999999999998" width="12.8" height="5" rx="2.5" style="fill:var(--vp-c-text-3);opacity:0.55"></rect><rect x="160.8" y="126.89999999999998" width="12.8" height="5" rx="2.5" style="fill:var(--vp-c-text-3);opacity:0.55"></rect><rect x="119.84" y="143.29999999999998" width="16.64" height="5" rx="2.5" style="fill:var(--vp-c-text-3);opacity:0.55"></rect><rect x="141.6" y="143.29999999999998" width="12.8" height="5" rx="2.5" style="fill:var(--vp-c-text-3);opacity:0.55"></rect><rect x="160.8" y="143.29999999999998" width="12.8" height="5" rx="2.5" style="fill:var(--vp-c-text-3);opacity:0.55"></rect><text class="sub" x="148" y="168">取り込み</text><rect class="box" x="30" y="190" width="150" height="50" rx="8"></rect><text class="sub" x="105" y="215">公開フォーム（社外の人）</text><rect class="box main" x="270" y="80" width="190" height="130" rx="8"></rect><text x="365" y="104">テーブルと列</text><rect x="295" y="122" width="140" height="72" rx="5" style="fill:var(--vp-c-bg);stroke:var(--vp-c-divider);stroke-width:1.2"></rect><rect x="295" y="122" width="140" height="18.0" rx="5" style="fill:var(--vp-c-brand-soft);stroke:none"></rect><rect x="303.4" y="146.5" width="36.4" height="5" rx="2.5" style="fill:var(--vp-c-text-3);opacity:0.55"></rect><rect x="351.0" y="146.5" width="28.0" height="5" rx="2.5" style="fill:var(--vp-c-text-3);opacity:0.55"></rect><rect x="393.0" y="146.5" width="28.0" height="5" rx="2.5" style="fill:var(--vp-c-text-3);opacity:0.55"></rect><rect x="303.4" y="164.5" width="36.4" height="5" rx="2.5" style="fill:var(--vp-c-text-3);opacity:0.55"></rect><rect x="351.0" y="164.5" width="28.0" height="5" rx="2.5" style="fill:var(--vp-c-text-3);opacity:0.55"></rect><rect x="393.0" y="164.5" width="28.0" height="5" rx="2.5" style="fill:var(--vp-c-text-3);opacity:0.55"></rect><rect x="303.4" y="182.5" width="36.4" height="5" rx="2.5" style="fill:var(--vp-c-text-3);opacity:0.55"></rect><rect x="351.0" y="182.5" width="28.0" height="5" rx="2.5" style="fill:var(--vp-c-text-3);opacity:0.55"></rect><rect x="393.0" y="182.5" width="28.0" height="5" rx="2.5" style="fill:var(--vp-c-text-3);opacity:0.55"></rect><path class="line" marker-end="url(#tp1)" d="M200 145H268"></path><path class="line" marker-end="url(#tp1)" d="M460 145H528"></path><rect class="box group" x="530" y="30" width="220" height="230" rx="10"></rect><text x="640" y="52">見る</text><rect x="550" y="72" width="84" height="60" rx="5" style="fill:var(--vp-c-bg);stroke:var(--vp-c-divider);stroke-width:1.2"></rect><rect x="550" y="72" width="84" height="15.0" rx="5" style="fill:var(--vp-c-brand-soft);stroke:none"></rect><rect x="555.04" y="92.0" width="21.84" height="5" rx="2.5" style="fill:var(--vp-c-text-3);opacity:0.55"></rect><rect x="583.6" y="92.0" width="16.8" height="5" rx="2.5" style="fill:var(--vp-c-text-3);opacity:0.55"></rect><rect x="608.8" y="92.0" width="16.8" height="5" rx="2.5" style="fill:var(--vp-c-text-3);opacity:0.55"></rect><rect x="555.04" y="107.0" width="21.84" height="5" rx="2.5" style="fill:var(--vp-c-text-3);opacity:0.55"></rect><rect x="583.6" y="107.0" width="16.8" height="5" rx="2.5" style="fill:var(--vp-c-text-3);opacity:0.55"></rect><rect x="608.8" y="107.0" width="16.8" height="5" rx="2.5" style="fill:var(--vp-c-text-3);opacity:0.55"></rect><rect x="555.04" y="122.0" width="21.84" height="5" rx="2.5" style="fill:var(--vp-c-text-3);opacity:0.55"></rect><rect x="583.6" y="122.0" width="16.8" height="5" rx="2.5" style="fill:var(--vp-c-text-3);opacity:0.55"></rect><rect x="608.8" y="122.0" width="16.8" height="5" rx="2.5" style="fill:var(--vp-c-text-3);opacity:0.55"></rect><text class="sub" x="592" y="144">一覧</text><rect x="646" y="72" width="24.6667" height="82" rx="5" style="fill:var(--vp-c-bg);stroke:var(--vp-c-divider);stroke-width:1.2"></rect><rect x="652.0" y="79" width="12.333333333333334" height="5" rx="2.5" style="fill:var(--vp-c-text-3);opacity:0.55"></rect><rect x="650" y="90" width="16.6667" height="16" rx="3" style="fill:var(--vp-c-brand-soft);stroke:none"></rect><rect x="654.0" y="96" width="12.333333333333334" height="4" rx="2" style="fill:var(--vp-c-text-3);opacity:0.55"></rect><rect x="650" y="110" width="16.6667" height="16" rx="3" style="fill:var(--vp-c-brand-soft);stroke:none"></rect><rect x="654.0" y="116" width="12.333333333333334" height="4" rx="2" style="fill:var(--vp-c-text-3);opacity:0.55"></rect><rect x="650" y="130" width="16.6667" height="16" rx="3" style="fill:var(--vp-c-brand-soft);stroke:none"></rect><rect x="654.0" y="136" width="12.333333333333334" height="4" rx="2" style="fill:var(--vp-c-text-3);opacity:0.55"></rect><rect x="675.667" y="72" width="24.6667" height="82" rx="5" style="fill:var(--vp-c-bg);stroke:var(--vp-c-divider);stroke-width:1.2"></rect><rect x="681.6666666666666" y="79" width="12.333333333333334" height="5" rx="2.5" style="fill:var(--vp-c-text-3);opacity:0.55"></rect><rect x="679.667" y="90" width="16.6667" height="16" rx="3" style="fill:var(--vp-c-yellow-soft);stroke:none"></rect><rect x="683.6666666666666" y="96" width="12.333333333333334" height="4" rx="2" style="fill:var(--vp-c-text-3);opacity:0.55"></rect><rect x="679.667" y="110" width="16.6667" height="16" rx="3" style="fill:var(--vp-c-yellow-soft);stroke:none"></rect><rect x="683.6666666666666" y="116" width="12.333333333333334" height="4" rx="2" style="fill:var(--vp-c-text-3);opacity:0.55"></rect><rect x="705.333" y="72" width="24.6667" height="82" rx="5" style="fill:var(--vp-c-bg);stroke:var(--vp-c-divider);stroke-width:1.2"></rect><rect x="711.3333333333334" y="79" width="12.333333333333334" height="5" rx="2.5" style="fill:var(--vp-c-text-3);opacity:0.55"></rect><rect x="709.333" y="90" width="16.6667" height="16" rx="3" style="fill:var(--vp-c-green-soft);stroke:none"></rect><rect x="713.3333333333334" y="96" width="12.333333333333334" height="4" rx="2" style="fill:var(--vp-c-text-3);opacity:0.55"></rect><text class="sub" x="688" y="166">カンバン</text><rect x="550" y="160" width="84" height="60" rx="5" style="fill:var(--vp-c-bg);stroke:var(--vp-c-divider);stroke-width:1.2"></rect><rect x="550" y="160" width="84" height="10.799999999999999" rx="5" style="fill:var(--vp-c-brand-soft);stroke:none"></rect><circle cx="556" cy="176.95" r="2" style="fill:var(--vp-c-text-3);opacity:.6"></circle><circle cx="556" cy="189.25" r="2" style="fill:var(--vp-c-text-3);opacity:.6"></circle><circle cx="556" cy="201.55" r="2" style="fill:var(--vp-c-text-3);opacity:.6"></circle><circle cx="556" cy="213.85" r="2" style="fill:var(--vp-c-text-3);opacity:.6"></circle><circle cx="568" cy="176.95" r="2" style="fill:var(--vp-c-text-3);opacity:.6"></circle><circle cx="568" cy="189.25" r="2" style="fill:var(--vp-c-text-3);opacity:.6"></circle><circle cx="568" cy="201.55" r="2" style="fill:var(--vp-c-text-3);opacity:.6"></circle><circle cx="568" cy="213.85" r="2" style="fill:var(--vp-c-text-3);opacity:.6"></circle><circle cx="580" cy="176.95" r="2" style="fill:var(--vp-c-text-3);opacity:.6"></circle><circle cx="580" cy="189.25" r="2" style="fill:var(--vp-c-text-3);opacity:.6"></circle><circle cx="580" cy="201.55" r="2" style="fill:var(--vp-c-text-3);opacity:.6"></circle><circle cx="580" cy="213.85" r="2" style="fill:var(--vp-c-text-3);opacity:.6"></circle><circle cx="592" cy="176.95" r="2" style="fill:var(--vp-c-text-3);opacity:.6"></circle><circle cx="592" cy="189.25" r="2" style="fill:var(--vp-c-text-3);opacity:.6"></circle><circle cx="592" cy="201.55" r="2" style="fill:var(--vp-c-text-3);opacity:.6"></circle><circle cx="592" cy="213.85" r="2" style="fill:var(--vp-c-text-3);opacity:.6"></circle><circle cx="604" cy="176.95" r="2" style="fill:var(--vp-c-text-3);opacity:.6"></circle><circle cx="604" cy="189.25" r="2" style="fill:var(--vp-c-text-3);opacity:.6"></circle><circle cx="604" cy="201.55" r="2" style="fill:var(--vp-c-text-3);opacity:.6"></circle><circle cx="604" cy="213.85" r="2" style="fill:var(--vp-c-text-3);opacity:.6"></circle><circle cx="616" cy="176.95" r="2" style="fill:var(--vp-c-text-3);opacity:.6"></circle><circle cx="616" cy="189.25" r="2" style="fill:var(--vp-c-text-3);opacity:.6"></circle><circle cx="616" cy="201.55" r="2" style="fill:var(--vp-c-text-3);opacity:.6"></circle><circle cx="616" cy="213.85" r="2" style="fill:var(--vp-c-text-3);opacity:.6"></circle><circle cx="628" cy="176.95" r="2" style="fill:var(--vp-c-text-3);opacity:.6"></circle><circle cx="628" cy="189.25" r="2" style="fill:var(--vp-c-text-3);opacity:.6"></circle><circle cx="628" cy="201.55" r="2" style="fill:var(--vp-c-text-3);opacity:.6"></circle><circle cx="628" cy="213.85" r="2" style="fill:var(--vp-c-text-3);opacity:.6"></circle><rect x="563.2" y="184.94500000000002" width="32.400000000000006" height="8.61" rx="3" style="fill:var(--vp-c-brand-1);opacity:.75"></rect><rect x="599.2" y="197.245" width="21.6" height="8.61" rx="3" style="fill:var(--vp-c-green-1);opacity:.75"></rect><text class="sub" x="592" y="232">カレンダー</text><rect x="646" y="180" width="84" height="46" rx="5" style="fill:var(--vp-c-bg);stroke:var(--vp-c-divider);stroke-width:1.2"></rect><rect x="656.08" y="204.955" width="10.92" height="15.525" rx="2" style="fill:var(--vp-c-brand-1);opacity:.75"></rect><rect x="673.72" y="194.605" width="10.92" height="25.875" rx="2" style="fill:var(--vp-c-brand-1);opacity:.75"></rect><rect x="691.36" y="208.405" width="10.92" height="12.075" rx="2" style="fill:var(--vp-c-brand-1);opacity:.75"></rect><rect x="709" y="199.78" width="10.92" height="20.7" rx="2" style="fill:var(--vp-c-brand-1);opacity:.75"></rect><text class="sub" x="688" y="238">ダッシュボード</text><rect class="box" x="270" y="238" width="190" height="50" rx="8"></rect><text class="sub" x="365" y="263">ワークフロー・通知</text><path class="line" marker-end="url(#tp1)" d="M365 210V236"></path></svg>
+<figure class="dg" data-dg="home" role="group" aria-label="Exment でできること">
+<div class="dg-row">
+<div class="dg-group c-teal"><div class="dg-title"><i class="dg-i i-pencil"></i>入れる</div><div class="dg-node c-teal sm"><i class="dg-i i-form"></i><div class="dg-t"><b>フォーム</b></div></div>
+<div class="dg-node c-teal sm"><i class="dg-i i-import"></i><div class="dg-t"><b>取り込み</b></div></div>
+<div class="dg-node c-teal sm"><i class="dg-i i-globe"></i><div class="dg-t"><b>公開フォーム（社外の人）</b></div></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-col mid">
+<div class="dg-node c-blue main v"><i class="dg-i i-table"></i><div class="dg-t"><b>テーブルと列</b></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-amber sm"><i class="dg-i i-flow"></i><div class="dg-t"><b>ワークフロー・通知</b></div></div>
+</div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-group c-green wide"><div class="dg-title"><i class="dg-i i-eye"></i>見る</div><div class="dg-row keep">
+<div class="dg-node c-green sm v"><i class="dg-i i-list"></i><div class="dg-t"><b>一覧</b></div></div>
+<div class="dg-node c-green sm v"><i class="dg-i i-kanban"></i><div class="dg-t"><b>カンバン</b></div></div>
+</div>
+<div class="dg-row keep">
+<div class="dg-node c-green sm v"><i class="dg-i i-calendar"></i><div class="dg-t"><b>カレンダー</b></div></div>
+<div class="dg-node c-green sm v"><i class="dg-i i-chart"></i><div class="dg-t"><b>ダッシュボード</b></div></div>
+</div></div>
+</div>
+<figcaption>フォーム・取り込み・公開フォームでデータをテーブルに入れ、一覧・カンバン・カレンダー・ダッシュボードで見る。ワークフローで申請と承認を回し、変わったら通知する</figcaption>
+</figure>
 
 ### データベースの基本
+
+<div class="feature-grid">
 
 **🗂️ [テーブルと列](/ja/table)**　`標準`  
 データを入れる表（テーブル）と、その項目（列）を画面で作ります。文字・数字・日付・選択肢・ファイルなど、多くの種類があります。
@@ -135,7 +221,11 @@
 **📥 [データの取り込み・書き出し](/ja/data_import_export)**　`標準`  
 Excel や CSV から、データをまとめて入れます。一覧をファイルに書き出すこともできます。
 
+</div>
+
 ### 仕事を回す
+
+<div class="feature-grid">
 
 **✅ [ワークフロー（申請と承認）](/ja/workflow_setting)**　`7.0`  
 申請 → 承認 → 差し戻しの流れを作ります。7.0 から、[図で流れを作れます](/ja/workflow_design)。
@@ -149,7 +239,11 @@ Excel や CSV から、データをまとめて入れます。一覧をファイ
 **👥 [権限・組織](/ja/permission)**　`標準`  
 だれが、どのテーブルやデータを見られるか・直せるかを、[役割グループ](/ja/role_group) と [組織](/ja/organization) で決めます。
 
+</div>
+
 ### 機能を広げる（プラグインなど）
+
+<div class="feature-grid">
 
 **🔌 [プラグイン](/ja/plugin)**　`標準`  
 ボタン・画面・一覧・バッチ・API などを、自分で足せます。Exment をいちばん自由に広げる方法です。[作り方](/ja/plugin_quickstart) もあります。
@@ -166,7 +260,11 @@ Excel や CSV から、データをまとめて入れます。一覧をファイ
 **🤖 [API キー](/ja/api_key)・[MCP（AI からつなぐ）](/ja/mcp)**　`NEW（7.2.1）`  
 ユーザーが自分で API キーを作れます。Claude などの AI から、その人の権限のまま Exment のデータを読めます。
 
+</div>
+
 ### 管理する
+
+<div class="feature-grid">
 
 **⚙️ [機能の管理](/ja/feature)**　`NEW（7.2.1）`  
 新しい機能とプラグインを、使うかどうか・だれが使えるかを、1 つの画面で決めます。
@@ -182,6 +280,8 @@ Excel や CSV から、データをまとめて入れます。一覧をファイ
 
 **🌏 [ユーザーごとの言語とタイムゾーン](/ja/user_locale)**　`NEW（7.2.4）`  
 ユーザーが、画面の言語とタイムゾーンを自分で選べます。
+
+</div>
 
 ## Exmentとは
 ### Excel とバラバラのファイルから、卒業しよう。
