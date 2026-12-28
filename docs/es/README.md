@@ -313,16 +313,16 @@ Los menús marcados con «<span style="color:red;">*</span>» tienen un contenid
             <div class="col-sm-6 tile">
                 <a href="#/es/workflow_setting">
                     <div class="tile-inner important-topic">
-                        <h5>Ejemplos de configuración del flujo de trabajo</h5>
-                        <p>Ejemplos de configuración de flujos de trabajo.</p>
+                        <h5>Configuración del flujo de trabajo</h5>
+                        <p>La configuración del flujo de trabajo que hace el administrador.</p>
                     </div>
                 </a>
             </div>
             <div class="col-sm-6 tile">
                 <a href="#/es/workflow_example">
                     <div class="tile-inner">
-                        <h5>Configuración del flujo de trabajo</h5>
-                        <p>La configuración del flujo de trabajo que hace el administrador.</p>
+                        <h5>Ejemplos de configuración del flujo de trabajo</h5>
+                        <p>Ejemplos de configuración de flujos de trabajo.</p>
                     </div>
                 </a>
             </div>

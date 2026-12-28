@@ -313,16 +313,16 @@ Exment(엑스멘트)는 **노코드로 우리 회사의 업무 앱을 만들 수
             <div class="col-sm-6 tile">
                 <a href="#/ko/workflow_setting">
                     <div class="tile-inner important-topic">
-                        <h5>워크플로 설정 예</h5>
-                        <p>워크플로의 설정 예를 적었습니다.</p>
+                        <h5>워크플로 설정</h5>
+                        <p>관리자가 워크플로를 설정합니다.</p>
                     </div>
                 </a>
             </div>
             <div class="col-sm-6 tile">
                 <a href="#/ko/workflow_example">
                     <div class="tile-inner">
-                        <h5>워크플로 설정</h5>
-                        <p>관리자가 워크플로를 설정합니다.</p>
+                        <h5>워크플로 설정 예</h5>
+                        <p>워크플로의 설정 예를 적었습니다.</p>
                     </div>
                 </a>
             </div>

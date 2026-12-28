@@ -313,16 +313,16 @@ Các mục có dấu "<span style="color:red;">*</span>" là những nội dung 
             <div class="col-sm-6 tile">
                 <a href="#/vi/workflow_setting">
                     <div class="tile-inner important-topic">
-                        <h5>Ví dụ thiết lập workflow</h5>
-                        <p>Các ví dụ thiết lập workflow.</p>
+                        <h5>Thiết lập workflow</h5>
+                        <p>Quản trị viên thiết lập workflow.</p>
                     </div>
                 </a>
             </div>
             <div class="col-sm-6 tile">
                 <a href="#/vi/workflow_example">
                     <div class="tile-inner">
-                        <h5>Thiết lập workflow</h5>
-                        <p>Quản trị viên thiết lập workflow.</p>
+                        <h5>Ví dụ thiết lập workflow</h5>
+                        <p>Các ví dụ thiết lập workflow.</p>
                     </div>
                 </a>
             </div>

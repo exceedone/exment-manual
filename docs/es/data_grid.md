@@ -28,7 +28,7 @@ Las columnas que aparecen cambian según la configuración de columnas de la vis
 
 ##### Actualización masiva  
 Actualiza de una vez los datos de varias filas elegidas.  
-Antes hay que configurar las columnas y los valores de actualización en la [Configuración de actualización masiva](/es/mass_update).
+Antes hay que configurar las columnas y los valores de actualización en la [Configuración de actualización masiva](/es/operation).
 
 
 ## Detalle de las funciones  
@@ -82,5 +82,5 @@ Al elegir filas con la casilla de la izquierda de cada fila, arriba a la izquier
 
 - Al hacer clic en el icono ▼, aparecen como opciones la eliminación masiva y las configuraciones de actualización masiva ya creadas.  
 
-- Al hacer clic en la opción del contenido que quiere actualizar, aparece un mensaje para confirmar si se puede hacer la actualización masiva. Haga clic en el botón de confirmación. Las columnas indicadas en la [Configuración de actualización masiva](/es/mass_update) cambian al valor de actualización.
+- Al hacer clic en la opción del contenido que quiere actualizar, aparece un mensaje para confirmar si se puede hacer la actualización masiva. Haga clic en el botón de confirmación. Las columnas indicadas en la [Configuración de actualización masiva](/es/operation) cambian al valor de actualización.
 ![Pantalla de datos](../img/data/data_grid_mass_update2.png)  
