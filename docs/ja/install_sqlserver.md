@@ -1,5 +1,5 @@
 # SQL Serverインストール手順
-Exment のデータベースとして SQL Server を使用するための手順です。
+Exment のデータベースとして SQL Server（sqlserver と書かれることもあります）を使用するための手順です。
 
 - <span class="red bold">※現在、バックアップ・リストア機能には対応していません。</span>
 - 手順は、OS やバージョン、インストールの時期などによって異なる場合があります。
