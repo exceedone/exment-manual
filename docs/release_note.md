@@ -1,6 +1,59 @@
 # Release notes
 * Click [here](/patch_weakness) for the patch / vulnerability list.
 
+## v7.3.23 (2026/12/29)
+<span class="red bold">A workflow could sometimes not be approved when a notification has a "Target view". This is corrected. It is the only change on top of v7.3.22.</span>
+
+**What is corrected**
+
+Only approving fails: it ends in an error and the page comes back as it was, while sending back and rejecting work. The workflow status of the record does not change. This can happen on sites where a notification on creating or updating data has a "Target view" ([#3526](https://github.com/exceedone/exment/issues/3526)).
+
+- After the update, approving works with the notifications and the workflows as they are set now.
+- If you took the "Target view" away to be able to approve, set it again after the update.
+- **Versions 7.2 and older have the same problem. It will be corrected in their next releases.** Until then, approving works when you take the "Target view" away from the notification on creating or updating data. Meanwhile the data is not narrowed by the view, so more notifications are sent than before.
+
+If your site is on v7.3.21 or older, please also read the release notes of [v7.3.22](https://github.com/exceedone/exment/releases/tag/v7.3.22): it contains security fixes and things to check after the update.
+
+#### How to update
+
+1. Take a backup (also of `.env`).
+2. **Sites on 7.3.12 or later:** run the two steps one at a time, in the folder of Exment.
+
+   **Step 1**
+
+   ```
+   composer update
+   ```
+
+   - If it stops with "tecnickcom/tcpdf" and "affected by security advisories", go on to step 2 (step 2 corrects the setting and updates).
+   - If it stops with "robrichards/xmlseclibs" and "affected by security advisories", run `composer update exceedone/exment -o`, then go on to step 2. Only Exment is updated; the other packages stay on the version they have.
+   - If it stops for another reason, do not go on to step 2: read the message.
+   - Even when step 1 succeeds, always go on to step 2 (on some sites, such as those installed from an older zip, step 1 does not bring the version up).
+
+   **Step 2**
+
+   ```
+   php artisan exment:update
+   ```
+
+   - Step 2 may take a few minutes. When composer.json or the packages need fixing (for example when step 1 stopped with "tecnickcom/tcpdf"), the site shows a maintenance page (503) meanwhile (nearly 2 minutes on sites with much data in "Store encrypted" columns), and may answer an error for a moment: update at a time when nobody uses it.
+   - If the update is cut off (the window was closed, the connection was lost), run it again from step 1. If the maintenance page (503) stays, `php artisan up` ends it. If `php artisan` itself fails, run step 1 first.
+   - In that case step 2 also corrects a version fixed in composer.json and the like, and runs composer itself. If composer fails, composer.json and composer.lock are put back and the page says so (the folder vendor may be half updated: the steps to put it back are shown).
+   - If step 2 stops and names "robrichards/xmlseclibs", run `composer update exceedone/exment -o` and then `php artisan exment:update --no-composer`. To this version, update with the steps above, not with `php artisan exment:upgrade` (it can stop for the same reason).
+   - Check the version after step 2 (point 5).
+3. **Sites on 7.3.11 or older:** follow the quick table of [Updating Exment](/update_vs_upgrade).
+4. **Sites installed from the zip, on servers where commands of composer cannot be used:** always follow the steps in "D. Replacing the files with the zip" in [Update](/update). The zip is the one of 7.3.23, `exment_v7_3_23.zip` (the 7.3 row of https://exment.net/download/).
+   - **Do not unpack the zip over the present folder, nor next to it:** the zip has its own `.env`, which would overwrite the settings of the database and `APP_KEY` of your site, and its folder is called `exment`.
+   - In short: unpack the zip in another folder (such as `/tmp`), delete the `storage` of the unpacked folder, copy into it the present `storage` (as a whole), `.env`, `app/Exment` and `app/Admin` (if there are) and your own files of `public` and `config`, then swap the folders and run `php artisan exment:update`.
+   - A site with packages added with composer (SAML, LDAP, S3...) uses the composer way.
+5. Check the version: log in as a system administrator → "System Setting" → "System version information" → "Current Version" shows 7.3.23.
+
+If the version does not go up, see [Updating Exment](/update_vs_upgrade). This is an update within 7.3; it does not move the site to 8.0.
+
+This version has no migration: the form of the tables does not change. After the update, restart the queue workers if you use them (for example `php artisan queue:restart`).
+
+Full list: https://github.com/exceedone/exment/compare/v7.3.22...v7.3.23
+
 ## v7.3.22 (2026/12/28)
 <span class="red bold">Security fixes, and fixes for cases in which data could be lost. Also: a change that somebody else saved meanwhile is no longer overwritten after a file is deleted, records with more than 100 rows are calculated correctly, and a save without an answer or a file that did not arrive is told on the page. On top of v7.3.21.</span>
 

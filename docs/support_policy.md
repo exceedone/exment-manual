@@ -15,7 +15,7 @@ This page is for the people who run the server and plan the updates.
 
 | Line | Latest | PHP | Laravel | Database | Fixes | Until |
 |---|---|---|---|---|---|---|
-| 7.3 (latest) | 7.3.22 | 8.2 – 8.4 | 12 | MySQL 8.0+, MariaDB 10.11+, SQL Server 13.0+ | Bugs, small features, security | Until 8.0 is released, then 6 months of security fixes only |
+| 7.3 (latest) | 7.3.23 | 8.2 – 8.4 | 12 | MySQL 8.0+, MariaDB 10.11+, SQL Server 13.0+ | Bugs, small features, security | Until 8.0 is released, then 6 months of security fixes only |
 | 7.2 | 7.2.19 | 8.2 – 8.4 | 12 | MySQL 8.0+, MariaDB 10.11+, SQL Server 13.0+ | Security only | 2027-06-01 |
 | 7.1 | 7.1.7 | 8.2 – 8.4 | 12 | same | Security only | 2027-03-31 |
 | 7.0 | 7.0.10 | 8.2 – 8.4 | 12 | same | Security only | 2027-03-31 |

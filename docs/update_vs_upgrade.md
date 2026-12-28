@@ -45,7 +45,7 @@ For 7.2 (the site stays on 7.2):
 (composer config audit.ignore PKSA-2q83-1815-s24b || composer --version) && composer remove --no-update aacotroneo/laravel-saml2 onelogin/php-saml robrichards/xmlseclibs && composer remove --dev --no-update laravel/pint && composer require --no-update "exceedone/exment:~7.2.14" && composer update && php artisan exment:update --force
 ~~~
 
-- To update to v7.3.22 or v7.2.19, do not use `php artisan exment:upgrade`. It adds the SAML packages even to a site that does not use SAML, so it stops with Composer 2.9 or later.
+- To update to v7.3.22, v7.3.23 or v7.2.19, do not use `php artisan exment:upgrade`. It adds the SAML packages even to a site that does not use SAML, so it stops with Composer 2.9 or later.
 
 <details>
 <summary>What these steps do</summary>
