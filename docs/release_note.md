@@ -2,15 +2,15 @@
 * Click [here](/patch_weakness) for the patch / vulnerability list.
 
 ## v7.3.23 (2026/12/29)
-<span class="red bold">A workflow could sometimes not be approved when a notification has a "Target view". This is corrected. It is the only change on top of v7.3.22.</span>
+<span class="red bold">Sometimes a workflow could not be approved when a notification has a "Target view". This is corrected. It is the only change on top of v7.3.22.</span>
 
 **What is corrected**
 
-Only approving fails: it ends in an error and the page comes back as it was, while sending back and rejecting work. The workflow status of the record does not change. This can happen on sites where a notification on creating or updating data has a "Target view" ([#3526](https://github.com/exceedone/exment/issues/3526)).
+Sending back and rejecting work; only approving does not finish, and the status of the record does not change. This can happen on sites where a notification on creating or updating data has a "Target view" ([#3526](https://github.com/exceedone/exment/issues/3526)).
 
 - After the update, approving works with the notifications and the workflows as they are set now.
-- If you took the "Target view" away to be able to approve, set it again after the update.
-- **Versions 7.2 and older have the same problem. It will be corrected in their next releases.** Until then, approving works when you take the "Target view" away from the notification on creating or updating data. Meanwhile the data is not narrowed by the view, so more notifications are sent than before.
+- If you removed the "Target view" to be able to approve, set it again after the update.
+- **Versions 7.2 and older have the same problem. It will be corrected in their next releases.** Until then, approving works when you remove the "Target view" from the notification on creating or updating data. Meanwhile the data is not narrowed by the view, so more notifications are sent than before.
 
 If your site is on v7.3.21 or older, please also read the release notes of [v7.3.22](https://github.com/exceedone/exment/releases/tag/v7.3.22): it contains security fixes and things to check after the update.
 
