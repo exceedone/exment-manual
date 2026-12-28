@@ -46,8 +46,7 @@ Các đối tượng chọn được là "Bảng", "Menu", "Bảng điều khi�
 
 ##### Bảng cần xuất
 Khi đã chọn "Bảng", "Menu", "Nhóm vai trò", "Quy trình làm việc" ở "Đối tượng xuất", chỉ những nội dung liên quan đến các bảng chọn ở đây được xuất.  
-Hãy chọn khi muốn tạo mẫu chỉ gồm các nội dung liên quan đến bảng do mình tạo.  
-※ Nếu không chọn, tất cả các mục đều được xuất.
+※ Khi xuất, hãy luôn chọn bảng. Không chọn các bảng hệ thống như người dùng, tổ chức. Nếu xuất mà không chọn bảng nào, tất cả các bảng sẽ được đưa vào.  
 ![Màn hình mẫu](../img/template/template_export2.png)  
 
 ##### Lưu
@@ -60,6 +59,10 @@ Hiện có 3 loại mẫu nhập được như sau.
 - Mẫu tải lên từ màn hình
 - Mẫu đã từng tải lên hệ thống đó (có thể nhập lại)
 ![Màn hình mẫu](../img/template/template_import0.png)  
+
+> Trước khi nhập, hãy [sao lưu](/vi/backup). Nếu nhập vào trang đã có bảng trùng tên bảng (chữ và số), thiết lập của bảng đó và của các cột sẽ đổi theo nội dung của mẫu.
+>
+> Với mẫu có chọn người dùng, tổ chức hoặc dữ liệu cụ thể trong điều kiện của view, quy trình làm việc, biểu mẫu hoặc trong giá trị ban đầu của cột, sau khi nhập hãy chọn lại các điều kiện và giá trị ban đầu đó.
 
 Hãy thực hiện nhập bằng một trong các cách sau.
 

@@ -46,8 +46,7 @@ Se puede elegir entre "Tabla", "Menú", "Panel", "Grupo de roles" y "Flujo de tr
 
 ##### Tablas de destino
 Cuando en "Elementos a exportar" se elige "Tabla", "Menú", "Grupo de roles" o "Flujo de trabajo", solo se exporta el contenido relacionado con las tablas elegidas aquí.  
-Elíjalas cuando quiera crear la plantilla solo con el contenido relacionado con las tablas que usted creó.  
-※Si no elige ninguna, se exportan todos los elementos.
+※Al exportar, elija siempre las tablas. No elija tablas del sistema, como las de usuarios y organizaciones. Si exporta sin elegir ninguna tabla, se incluyen todas las tablas.  
 ![Pantalla de plantillas](../img/template/template_export2.png)  
 
 ##### Guardar
@@ -60,6 +59,10 @@ Ahora se pueden importar los 3 tipos de plantilla siguientes.
 - Plantillas subidas desde la pantalla
 - Plantillas subidas antes en ese sistema (se pueden importar otra vez)
 ![Pantalla de plantillas](../img/template/template_import0.png)  
+
+> Antes de importar, haga una [copia de seguridad](/es/backup). Si importa en un sitio que ya tiene una tabla con el mismo nombre de tabla (alfanumérico), la configuración de esa tabla y de sus columnas cambia al contenido de la plantilla.
+>
+> Si en una plantilla se han elegido usuarios, organizaciones o datos concretos en las condiciones de vistas, flujos de trabajo o formularios, o en los valores iniciales de las columnas, vuelva a elegir esas condiciones y esos valores después de importarla.
 
 Haga la importación con una de las siguientes formas.
 

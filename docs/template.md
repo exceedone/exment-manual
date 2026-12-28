@@ -62,8 +62,7 @@ Note: a template holds settings only, not the data you saved. Move data with [da
 
 ##### Target Tables
 When "Table", "Menu", "Role group" or "Workflow" is selected in "Export Target", only the contents related to the tables selected here are exported.  
-Select them when you want to make a template only from the contents related to the tables you created.  
-Note: when nothing is selected, all items are exported.
+Note: when you export, always select the tables. Do not select system tables such as users and organizations. If you export without selecting any table, all tables are included.  
 ![Template screen](img/template/template_export2.png)  
 
 ##### Save
@@ -76,6 +75,10 @@ There are currently the following three kinds of templates that can be imported.
 - Templates uploaded from the screen
 - Templates uploaded to the system in the past (they can be imported again)
 ![Template screen](img/template/template_import0.png)  
+
+> Before you import, make a [backup](/backup). When you import into a site that already has a table with the same table name (alphanumeric), the settings of that table and its columns change to the contents of the template.
+>
+> If a template selects specific users, organizations or data in the conditions of views, workflows or forms, or in the default values of columns, select those conditions and default values again after you import it.
 
 Do the import in one of the following ways.
 
@@ -220,7 +223,7 @@ We recommend trying it in a test environment first and then importing it into th
 | Problem | Where to look |
 | --- | --- |
 | The import did not bring any data | A template holds settings only. Move data with [data import and export](/data_import_export) |
-| A table with the same name exists | Importing adds the settings to the table with the same table name. Try it in a test environment first |
+| A table with the same name exists | When you import, the settings of the table with the same table name and of its columns change to the contents of the template. Make a backup first, and try it in a test environment |
 | Some settings are missing after the import | Set the items in the "not imported" list on the screen by hand |
 | The Excel template gives an error | Did you change sheet names or columns? Make "calculation" columns on the screen (see the notes above) |
 | Other users cannot open an imported table | Give rights in [role groups](/role_group) |
