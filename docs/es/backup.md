@@ -35,6 +35,8 @@ Haga siempre una comprobación previa.
 - <span class="red">Ahora, en SQLServer no se admiten la copia de seguridad ni la restauración automáticas.  </span>
 Haga la copia de seguridad y la restauración a mano con los pasos de [Copia de seguridad y restauración (SQL Server)](/es/backup_sqlserver).
 
+- Si usa el [Archivo de datos], sus archivos (la carpeta `storage/app/data_archive`) no entran en esta copia de seguridad. Copie la carpeta entera por separado. Si se guardan en "Donde van las copias de seguridad (S3, ...)", es la carpeta `data_archive` de ese lugar.
+
 ## Pantalla
 - En el menú de la izquierda, elija "Configuración de administración > Copia de seguridad".  
 O bien abra la siguiente URL.  

@@ -176,6 +176,8 @@ El servidor antiguo no se toca, por lo que es el método más seguro. El nuevo p
 
    **Si hace el volcado de un servidor MariaDB**, añada también `--skip-add-locks` ([detalles](/es/backup?id=mysqldump-mariadb)).
 
+   <span class="red bold">Si el servidor nuevo está en el mismo equipo con otro puerto, añada `-h 127.0.0.1 -P (puerto)` a todos los comandos.</span> Si no, puede cargar el volcado en el servidor antiguo.
+
 4. Cree en el servidor nuevo una base de datos vacía y el usuario.
 
    ~~~

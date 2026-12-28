@@ -176,6 +176,8 @@ Der alte Server bleibt unberührt, deshalb ist dies der sicherste Weg. Der neue 
 
    **Wenn Sie den Dump eines MariaDB-Servers erstellen**, ergänzen Sie auch `--skip-add-locks` ([Einzelheiten](/de/backup?id=mysqldump-mariadb)).
 
+   <span class="red bold">Läuft der neue Server auf demselben Computer an einem anderen Port, ergänzen Sie bei allen Befehlen `-h 127.0.0.1 -P (Port)`.</span> Ohne diese Angabe laden Sie den Dump womöglich in den alten Server.
+
 4. Legen Sie auf dem neuen Server eine leere Datenbank und den Benutzer an.
 
    ~~~

@@ -176,6 +176,8 @@ Máy chủ cũ không bị động đến nên đây là cách an toàn nhất. 
 
    **Khi lấy dump của máy chủ MariaDB**, hãy thêm cả `--skip-add-locks` ([chi tiết](/vi/backup?id=mysqldump-mariadb)).
 
+   <span class="red bold">Nếu máy chủ mới nằm trên cùng máy tính với cổng khác, hãy thêm `-h 127.0.0.1 -P (cổng)` vào mọi lệnh.</span> Nếu không, bạn có thể nạp nhầm bản dump vào máy chủ cũ.
+
 4. Tạo cơ sở dữ liệu trống và người dùng trên máy chủ mới.
 
    ~~~

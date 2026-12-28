@@ -313,6 +313,9 @@ Spalten, die in den Einstellungen der benutzerdefinierten Spalte auf „Eindeuti
 Je nach Typ der benutzerdefinierten Spalte werden die Werte beim Import anders geschrieben.  
 Sehen Sie dazu den folgenden Inhalt.
 
+**Eine leere Zelle bedeutet „leeren“.** Ist beim Aktualisieren eines vorhandenen Datensatzes eine Zelle leer, wird der bisherige Wert gelöscht. Bei einer Datei- oder Bildspalte wird die Datei vom Datensatz entfernt.  
+Sollen sich die Werte einer Spalte nicht ändern, löschen Sie die ganze Spalte aus der Importdatei. Spalten, die nicht in der Datei stehen, behalten ihre bisherigen Werte.
+
 ##### Auswahl (Wert und Bezeichnung speichern)  
 Geben Sie den „Wert“ ein, der in der Datenbank gespeichert wird, oder die „Bezeichnung“, die im Bildschirm erscheint.  
 

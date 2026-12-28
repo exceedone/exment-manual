@@ -313,6 +313,9 @@ Cột được đặt là "Duy nhất" trong thiết lập cột tùy chỉnh c�
 Cách ghi giá trị khi nhập khác nhau tùy theo loại cột tùy chỉnh.  
 Vui lòng xem nội dung dưới đây.
 
+**Ô trống có nghĩa là "xóa trống".** Khi cập nhật dữ liệu đã đăng ký, nếu ô để trống thì giá trị hiện tại bị xóa. Với cột tệp hoặc hình ảnh, tệp sẽ bị gỡ khỏi dữ liệu.  
+Nếu không muốn thay đổi giá trị của cột nào, hãy xóa cả cột đó khỏi tệp nhập. Cột không có trong tệp sẽ giữ nguyên giá trị hiện tại.
+
 ##### Lựa chọn (lưu giá trị và nhãn)  
 Hãy nhập "giá trị" đăng ký trong cơ sở dữ liệu, hoặc "nhãn" hiển thị trên màn hình.  
 

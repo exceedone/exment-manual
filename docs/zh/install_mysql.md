@@ -176,6 +176,8 @@ net start MySQL84
 
    **对 MariaDB 服务器做转储时**，请同时加上 `--skip-add-locks`（[详细](/zh/backup?id=mysqldump-mariadb)）。
 
+   <span class="red bold">新服务器在同一台电脑的另一个端口上时，请在所有命令中加上 `-h 127.0.0.1 -P (端口)`。</span>否则可能会把转储导入到旧服务器。
+
 4. 在新服务器上创建空的数据库和用户。
 
    ~~~

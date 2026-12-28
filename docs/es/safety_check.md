@@ -249,6 +249,10 @@ Pulse [Reenviar] y, en el cuadro de diálogo de confirmación, pulse [Confirmar]
 - También se envía a los usuarios añadidos después del primer envío, y se actualiza "Número de destinatarios".
 - El reenvío también se hace después de mostrarse la pantalla.
 
+※ Si usa SQL Server como base de datos, en las versiones actuales ponga en **0** el "Intervalo de reenvío manual (minutos)" de la [configuración de la confirmación de seguridad](/es/safety_check?id=configuración-de-la-confirmación-de-seguridad). Con 1 o más (valor inicial: 5), [Reenviar] termina con un error y no se envía nada, ni por LINE ni por correo. El primer envío funciona sin cambiar nada.  
+Si después de [Reenviar] aparece una pantalla de error, no se ha enviado nada. Ponga en 0 el "Intervalo de reenvío manual (minutos)" y pulse otra vez [Reenviar].  
+Con 0 no hay límite de intervalo: si pulsa [Reenviar] varias veces seguidas, los usuarios que aún no han respondido reciben el mensaje cada vez. Después de pulsar una vez, compruebe que aparece "Se ha iniciado el reenvío."
+
 ![Reenviar](../img/safety_check/safety_check_resend.png)
 
 - No se puede reenviar hasta que pasa el "Intervalo de reenvío manual (minutos)" (5 minutos con la configuración inicial) desde el [Reenviar] anterior. Aparece un mensaje como "Espere al menos 5 minutos entre reenvíos."
