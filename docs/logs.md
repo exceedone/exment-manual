@@ -85,6 +85,8 @@ The same mark is shown next to "Updated user" in the comparison of the change hi
 
 
 ### Masking Confidential Information
+If you used v7.3.21 or earlier, secret values may still be in the old entries. What to do: [Secret values left in the operation log](/operation_log_secrets)
+
 ※This setting is available from Exment v7.0.0. In v6.x, only the items listed in "Other" above (except the two LINE items) are masked.
 
 The operation log may record values entered by users, values sent by APIs, and values contained in the URL path.

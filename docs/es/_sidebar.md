@@ -89,6 +89,7 @@
   * [Integración con LINE](/es/line)
   * [Comprobación de seguridad del personal](/es/safety_check)
   * [Registros](/es/logs)
+    * [Valores secretos que quedaron en el registro de operaciones](/es/operation_log_secrets)
 
 * 【10. Extensión de funciones】
   * [Configuración de la API](/es/api)

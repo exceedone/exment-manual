@@ -89,6 +89,7 @@
   * [LINE-Anbindung](/de/line)
   * [Sicherheitsabfrage](/de/safety_check)
   * [Protokolle](/de/logs)
+    * [Geheime Werte, die im Vorgangsprotokoll geblieben sind](/de/operation_log_secrets)
 
 * 【10. Funktionserweiterung】
   * [API-Einstellungen](/de/api)

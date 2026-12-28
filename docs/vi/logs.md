@@ -84,6 +84,8 @@ Dấu này cũng hiện cạnh "Người cập nhật" khi so sánh lịch sử 
 
 
 ### Che thông tin mật
+Trang web từng dùng v7.3.21 trở về trước có thể còn thông tin mật trong các bản ghi cũ. Việc cần làm: [Thông tin mật còn lại trong nhật ký thao tác](/vi/operation_log_secrets)
+
 ※Thiết lập này dùng được từ Exment v7.0.0. Ở v6.x, chỉ các mục ghi ở phần "Khác" bên trên (trừ 2 mục của LINE) được che.
 
 Nhật ký thao tác có thể ghi lại giá trị người dùng đã nhập, giá trị gửi từ API và giá trị nằm trong đường dẫn của URL.

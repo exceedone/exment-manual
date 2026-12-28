@@ -77,6 +77,8 @@ Nota: "system_line_channel_token" y "system_line_channel_secret" se enmascaran d
 
 
 ### Enmascaramiento de la información confidencial
+En los sitios que usaron v7.3.21 o anteriores pueden quedar valores secretos en las entradas antiguas. Qué hacer: [Valores secretos que quedaron en el registro de operaciones](/es/operation_log_secrets)
+
 Nota: esta configuración se puede usar desde Exment v7.0.0. En v6.x solo se enmascaran los campos indicados arriba en "Otros" (excepto los 2 campos de LINE).
 
 En el registro de operaciones pueden quedar anotados los valores que introduce el usuario, los valores enviados desde la API y los valores incluidos en la ruta de la URL.

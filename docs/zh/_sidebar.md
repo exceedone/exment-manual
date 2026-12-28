@@ -89,6 +89,7 @@
   * [LINE 关联](/zh/line)
   * [安全确认](/zh/safety_check)
   * [日志](/zh/logs)
+    * [残留在操作日志中的机密信息](/zh/operation_log_secrets)
 
 * 【10. 功能扩展】
   * [API 设置](/zh/api)

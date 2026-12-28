@@ -77,6 +77,8 @@ Datum und Uhrzeit des Vorgangs.
 
 
 ### Maskierung vertraulicher Informationen
+Auf Websites, die v7.3.21 oder älter verwendet haben, können in alten Einträgen noch geheime Werte stehen. Was zu tun ist: [Geheime Werte, die im Vorgangsprotokoll geblieben sind](/de/operation_log_secrets)
+
 ※Diese Einstellung gibt es ab Exment v7.0.0. In v6.x werden nur die oben unter „Sonstiges“ genannten Felder maskiert (ohne die beiden LINE-Felder).
 
 Im Vorgangsprotokoll können Werte stehen, die Benutzer eingegeben haben, die über die API gesendet wurden oder die im Pfad der URL enthalten sind.

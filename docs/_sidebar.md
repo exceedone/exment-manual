@@ -115,6 +115,7 @@
   * [LINE integration](/line)
   * [Safety check](/safety_check)
   * [Log](/logs)
+    * [Secret values left in the operation log](/operation_log_secrets)
     * [Watching the logs](/log_watch)
 
 * 【10. Function extension】
