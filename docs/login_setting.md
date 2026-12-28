@@ -60,7 +60,7 @@ The "Login Setting" screen has these parts.
 | "Detail Setting" | Password policy, login page setting and SSO setting (explained below) |
 | "Two-Step Authentication" | Shown only when two-factor authentication is turned on in `.env` ([Two-factor authentication system settings](/login_2factor_setting)) |
 
-After you change "Detail Setting", press "Submit" in that box to save.
+After you change "Detail Setting", press "Save" in that box to save.
 
 
 ### Password policy settings

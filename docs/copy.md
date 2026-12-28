@@ -26,7 +26,7 @@ Note: the table has to be shown in the menu.
 1. On the "Data Copy Setting" page, press [New] at the top right.
 1. In the dialog, choose the "Copy-to table".
 1. "Pair the columns of the same name" is on at first. With it on, the columns whose name is the same in both tables are put in "Copy column settings" from the start ([Copy column settings](#copy-column-settings)).
-1. Fill in the settings and press [Submit].
+1. Fill in the settings and press [Save].
 
 ## Editing and deleting
 Use [Edit] and [Delete] of the row in the list.

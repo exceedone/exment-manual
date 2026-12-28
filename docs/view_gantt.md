@@ -22,7 +22,7 @@ The gantt chart is read only. A bar cannot be dragged on the chart to change its
 ## The smallest setup
 1. Give the table a start date and a due date column ("Date" or "Date and Time").
 2. In the list of views, press [New], choose "Gantt chart view new creation" and enter the view display name.
-3. Choose the "Start date column" and the "End (due) date column" and press [Submit].
+3. Choose the "Start date column" and the "End (due) date column" and press [Save].
 
 When you switch the data list to this view, each record is shown as a bar. To see the progress too, choose an integer column in "Progress column (0-100)".
 

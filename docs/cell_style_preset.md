@@ -150,7 +150,7 @@ Position in the pickers. Smaller comes first.
 
 ![Preview](img/cell_style_preset/preset_preview.png)
 
-5. Save with the [Submit] button at the bottom of the screen.
+5. Save with the [Save] button at the bottom of the screen.
 
 ### Colour per value
 

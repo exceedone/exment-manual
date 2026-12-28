@@ -306,7 +306,7 @@ Example: when you newly make a "Manual" table and select "Admin Setting" as the 
 Note: this item appears only when the table is newly made. To change the notification settings after it is added, do it on the [Notification](/notify) screen.  ![Custom table screen](img/table/table_detail18.png)
 
 ## Save
-- Press the [Submit] button. The settings are saved, and the table is made with them.
+- Press the [Save] button. The settings are saved, and the table is made with them.
 
 - When you newly made a table, the screen changes to the [custom column list screen](/column) after saving.  
 Go on to register custom columns.

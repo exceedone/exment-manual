@@ -82,7 +82,7 @@ Note: the table must be shown in the menu beforehand.
 
 
 ## Save
-After entering the settings, click [Submit].
+After entering the settings, click [Save].
 
 ## Edit
 To edit a data update setting, click the [Edit] link of that row.  
@@ -199,7 +199,7 @@ Say a "Task" table has a select column "Status" (To do, In progress, Done) and a
    - target column "Status", update type "Fixed Value", value "Done"
    - target column "Done on", update type "System Value", value "Execute Datetime"
 4. In the update conditions, add the condition that "Status" is not "Done" (so that it cannot be pressed on finished tasks).
-5. Press [Submit]. A [Done] button appears on the details screen of the tasks.
+5. Press [Save]. A [Done] button appears on the details screen of the tasks.
 
 ## Common problems
 | Problem | Where to look |

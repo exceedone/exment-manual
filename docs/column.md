@@ -46,7 +46,7 @@ Note: the setting that shows the table in the menu is needed beforehand.
 ![Custom column screen](img/column/column_new1.png)
 
 ## Save
-After entering the settings, press [Submit].
+After entering the settings, press [Save].
 
 ## Edit
 When you want to change a column, press the [Edit] link of its row.  

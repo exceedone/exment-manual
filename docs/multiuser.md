@@ -121,7 +121,7 @@ The setting for the example in "Background" above (vendor companies A, B and C e
 
 1. In [Organization](/organization), make "Company A", "Company B" and "Company C", and put each company's staff in it.
 2. In a role group, give the vendor staff "Edit Personnel Data" for "Product information" ([Role group / Authority setting](/role_group)).
-3. Under "Organization Setting" in [Detail Setting] of the system setting, set "User Organization Filter" to "Organization to which the logged-in user belongs. And, the users to which they belong", and click [Submit].
+3. Under "Organization Setting" in [Detail Setting] of the system setting, set "User Organization Filter" to "Organization to which the logged-in user belongs. And, the users to which they belong", and click [Save].
 4. Log in as a person of company A, open a new "Product information" record, and check that only people of company A are in the choices of "Person in charge".
 
 For your own staff, give "Get All User and Org" under "System permissions" of a role group, and they can choose everyone as before.

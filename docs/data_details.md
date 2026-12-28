@@ -47,7 +47,7 @@ The previous file remains as an "older version". Press the label such as "Versio
 ## comment
 ![Data screen](img/data/data_comment.png)  
 
-- Enter a comment and click the [Submit] button to add a comment to the data.
+- Enter a comment and click the [Save] button to add a comment to the data.
 - The date and time of the comment and the user name are entered automatically.
 - A comment can be deleted with the [Delete] button.  
 

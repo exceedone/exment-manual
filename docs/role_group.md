@@ -70,7 +70,7 @@ The list of role groups opens.
 1. Click the [New] button at the top right of the list.
 ![Role group screen](img/role/role_group3.png)
 
-2. On the new screen, enter "Role Group Name", "Role Group View Name" and so on, and click [Submit].
+2. On the new screen, enter "Role Group Name", "Role Group View Name" and so on, and click [Save].
 ![Role group screen](img/role/role_group4.png)
 
 3. You are back on the list, and the new role group is shown.
@@ -82,7 +82,7 @@ The list of role groups opens.
 Or click the [Permission Setting] link.
 ![Role group screen](img/role/role_group6.png)
 
-2. On the permission setting screen, check the rights and click [Submit]. See "Type and list of permissions" below for the kinds.
+2. On the permission setting screen, check the rights and click [Save]. See "Type and list of permissions" below for the kinds.
 ![Role group screen](img/role/role_group7.png)
 
 
@@ -207,7 +207,7 @@ How to change the users and organizations in a role group.
 Or click the [User/organization setting] button at the top right of the permission setting screen.
 ![Role group screen](img/role/role_group9.png)  
 
-2. On the user/organization setting screen, choose the users and organizations for this role group, and click [Submit].
+2. On the user/organization setting screen, choose the users and organizations for this role group, and click [Save].
 ![Role group screen](img/role/role_group10.png)
 
 You can also put a user into role groups from "Role group" on the user's edit screen ([User / Login user](/user)).
@@ -231,8 +231,8 @@ There is no setting that "takes away" a right. If any group gives a stronger rig
 
 ## Example: only Sales can edit "Customer"
 1. With [New], make a role group with Role Group Name "sales" and Role Group View Name "Sales group".
-2. Open [Permission Setting] of "Sales group", check "Edit All Data" and "Export" for "Customer" under "Table permissions", and click [Submit].
-3. With [User/organization setting], choose the organization "Sales" and click [Submit].
+2. Open [Permission Setting] of "Sales group", check "Edit All Data" and "Export" for "Customer" under "Table permissions", and click [Save].
+3. With [User/organization setting], choose the organization "Sales" and click [Save].
 4. In [Permission Setting] of "General group", give "View All Data" for "Customer", and put the other staff in it with [User/organization setting].
 5. Log in as a user in Sales and check that "Customer" can be edited.
 

@@ -72,7 +72,7 @@ Enter the authentication code written in the email in the "Authentication Code" 
 ![System setting screen](img/login/login_2factor3.png)  
 ![System setting screen](img/login/login_2factor4.png)  
 
-8. Finally, press [Submit] in that box to save the settings.
+8. Finally, press [Save] in that box to save the settings.
 
 Note: when you press the [Authentication code transmission] button, an error like the image below can appear.  
 This error appears after an update from a version lower than v1.4.0.  

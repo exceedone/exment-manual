@@ -123,7 +123,7 @@ Nothing is written from Exment to the other service.
     | Update User Info | YES: at every login, the Exment user information is updated with the provider's values |
 
 7. In "Login Button Setting", decide the name and colors of the button on the login page (OAuth, SAML).
-8. Click "Submit" to save. The login is not active yet.
+8. Click "Save" to save. The login is not active yet.
 9. On the edit screen, press "Login Test" at the top right and check that the login works.
 10. Press "Activate". Now the login can be used on the login page.
 

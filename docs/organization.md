@@ -37,14 +37,14 @@ Note: when you set "EXMENT_SHOW_ORGANIZATION_TREE=true" in the [config](/config?
 1. On the "Organization" list screen, click the [New] button at the top right.
 2. Enter the organization code, the organization name and so on.  
 In "Parent organization", choose the organization one level above. Leave it empty for the top organization (the company and so on).
-3. Click [Submit].
+3. Click [Save].
 
 Making them from the top down makes it easy to choose the parent. Users are put into organizations with "Affiliation settings" on the edit screen of each [user](/user).
 
 ![Organization screen](img/organization/organization4.png)
 
 ### Save
-When you have finished entering, click [Submit].
+When you have finished entering, click [Save].
 
 ### Edit
 To edit an organization, click the [Edit] link in its row.

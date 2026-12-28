@@ -162,7 +162,7 @@ Where you open the notification settings depends on the trigger (the place chang
 1. Press the [New] button at the top right of the notification list.
 2. On the new notification screen, enter what is needed.  
    See "[Setting item details](#setting-item-details)" below.
-3. Press [Submit]. The notification is created.
+3. Press [Save]. The notification is created.
 
 ## Edit
 - Click the [Edit] link of the row you want to change.  
@@ -201,7 +201,7 @@ Say a "Deals" table has a date column "Due date" and a user column "Person in ch
    | Notify Target | Person in charge |
    | Notify Mail Template | the template to use (make one first in [Notification template](/mail) if there is none) |
 
-4. Press [Submit].
+4. Press [Save].
 5. To try it at once, run `php artisan exment:notify --name=deal_limit_3days` on the server (see "[Running a notification (passage of time) by command](#running-a-notification-passage-of-time-by-command)" below).
 
 > To skip deals that are already done, make a [condition view](/view?id=condition-view) such as "status is not done" and choose it in "Target view".
