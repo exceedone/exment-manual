@@ -44,6 +44,7 @@ New features of Exment itself:
 | --- | --- | --- |
 | File sharing | Workspaces, folders, versions and share links. Turning it off does not remove the files ([File sharing](/file_server)) | `file_server` |
 | Studio | The list of screens, making screens, and the phone app (/app) ([Studio](/studio)) | `studio` |
+| [Relational views](/view_relational) | Combine records from related tables, filter them and calculate totals. | `relational_views` |
 | API keys of the users | The users of the chosen role groups make API keys of their own ([API keys](/api_key)) | `api_keys` |
 | API for the members of organizations and role groups | Read and change the users of an organization and the users and organizations of a role group with the API | `api_members` |
 | MCP (connect from an AI) | An AI such as Claude searches and reads the data the person may see ([MCP server](/mcp)) | `mcp` |

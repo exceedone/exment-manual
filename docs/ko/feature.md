@@ -126,6 +126,7 @@ EXMENT_FEATURES_LOCKED=file_server,studio
 | --- | --- |
 | `file_server` | 파일 공유 |
 | `studio` | 스튜디오(스마트폰 앱 포함) |
+| `relational_views` | [연결 뷰](/ko/view_relational) |
 | `sales` | 영업 (CRM・SFA) |
 
 고정한 기능은 이 화면에서 "이 환경에서는 사용할 수 없습니다"라고 나옵니다.

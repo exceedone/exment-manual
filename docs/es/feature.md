@@ -126,6 +126,7 @@ EXMENT_FEATURES_LOCKED=file_server,studio
 | --- | --- |
 | `file_server` | Archivos compartidos |
 | `studio` | Studio (incluida la aplicación para teléfono) |
+| `relational_views` | [Vistas combinadas](/es/view_relational) |
 | `sales` | Ventas (CRM / SFA) |
 
 Las funciones fijadas aparecen en esta pantalla como «No disponible en este entorno».

@@ -50,6 +50,7 @@
   * [Relation settings](/relation)
   * [Custom form](/form)
   * [Custom views](/view)
+  * [Relational views](/view_relational)
   * [Kanban view](/view_kanban)
   * [Gantt chart view](/view_gantt)
   * [Cell style presets](/cell_style_preset)

@@ -37,6 +37,7 @@
   * [관계 설정](/ko/relation)
   * [사용자 정의 폼](/ko/form)
   * [사용자 정의 뷰](/ko/view)
+  * [연결 뷰](/ko/view_relational)
   * [칸반 뷰](/ko/view_kanban)
   * [간트 차트 뷰](/ko/view_gantt)
   * [표시 프리셋](/ko/cell_style_preset)

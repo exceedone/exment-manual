@@ -42,6 +42,7 @@
   * [Thiết lập quan hệ (relation)](/vi/relation)
   * [Form tùy chỉnh](/vi/form)
   * [View tùy chỉnh](/vi/view)
+  * [Khung nhìn kết nối](/vi/view_relational)
   * [View Kanban](/vi/view_kanban)
   * [View biểu đồ Gantt](/vi/view_gantt)
   * [Mẫu hiển thị](/vi/cell_style_preset)
