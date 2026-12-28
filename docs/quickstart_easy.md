@@ -98,7 +98,7 @@ Example: `https://example.com/`
 > Note: with the zip of 7.1, 7.0 or 6.2, add `/admin` after the URL of the site (example: `https://example.com/admin`).
 
 ### Language and time zone settings
-Decide the language and the time zone. Change them from the initial values if needed, and press [Next].
+Decide the language and the time zone. Change them from the initial values if needed, and press [Next]. This first screen may be shown in Japanese, as in the image: the button "次へ" is [Next].
 
 ![Install page: choosing the language and the time zone](img/quickstart/setting_windows1.png)
 

@@ -410,14 +410,14 @@ Only the following choice is shown for the X axis.
 - The "Data heading" item.  
 ![Dashboard screen](img/dashboard/setting_x1.png)  
 
-When selected, the values set in ["Group column selection" of the custom view settings](/view?id=group-column-selection) are shown on the X axis.  
+When selected, the values set in ["Select grouping columns" of the custom view settings](/view?id=group-column-selection) are shown on the X axis.  
 ![Dashboard screen](img/dashboard/setting_x5.png)  
 ![Dashboard screen](img/dashboard/setting_x6.png)  
 
 #### Y-axis items
 The following 2 kinds of choices are shown for the Y axis. Select one of them.
 
-- Among the items shown in ["Group column selection" of the custom view settings](/view?id=group-column-selection), the columns of the following types. When selected, the values of the selected column are shown on the Y axis.
+- Among the items shown in ["Select grouping columns" of the custom view settings](/view?id=group-column-selection), the columns of the following types. When selected, the values of the selected column are shown on the Y axis.
     - Integer
     - Decimal
     - Currency
@@ -427,7 +427,7 @@ The following 2 kinds of choices are shown for the Y axis. Select one of them.
 ![Dashboard screen](img/dashboard/setting_x8.png)  
 
 
-- The items shown in ["Calculation column selection" of the custom view settings](/view?id=calculation-column-selection). When selected, the values of the selected column are shown on the Y axis.
+- The items shown in ["Select summary columns" of the custom view settings](/view?id=calculation-column-selection). When selected, the values of the selected column are shown on the Y axis.
 
 ![Dashboard screen](img/dashboard/setting_x7.png)  
 
