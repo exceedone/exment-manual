@@ -173,30 +173,34 @@ for (const lang of ['', 'ja', 'vi', 'zh', 'ko', 'de', 'es']) {
   }
 }
 
-// the sidebar: "* 【group】" with "  * [title](/ja/page)" under it
+// the sidebar: "* 【group】" with "  * [title](/ja/page)" under it, and "    * [..]" under that:
+// an item with items under it is closed until it is opened. "  * 【name】" is a name without a page.
 function sidebar(file) {
   const groups = []
-  let group = null
+  let stack = []
   for (const line of readFileSync(file, 'utf8').split(/\r?\n/)) {
     const m = line.match(/^(\s*)\*\s+(.*)$/)
     if (!m) {
       continue
     }
-    const indent = m[1].length
+    const depth = Math.floor(m[1].length / 2)
     const body = m[2].trim()
     const link = body.match(/^\[(.+?)\]\((.+?)\)/)
-    if (indent === 0 && !link) {
-      group = { text: body.replace(/^【|】$/g, ''), collapsed: true, items: [] }
-      groups.push(group)
-    } else if (link) {
-      const item = { text: link[1], link: link[2].replace(/\.md$/, '') }
-      if (indent === 0 || !group) {
-        groups.push({ items: [item] })
-        group = null
-      } else {
-        group.items.push(item)
-      }
+    const item = link
+      ? { text: link[1], link: link[2].replace(/\.md$/, '') }
+      : { text: body.replace(/^【|】$/g, ''), collapsed: true, items: [] }
+    if (depth === 0) {
+      groups.push(link ? { items: [item] } : item)
+      stack = [item]
+      continue
     }
+    const parent = stack[Math.min(depth, stack.length) - 1]
+    if (!parent.items) {
+      parent.items = []
+      parent.collapsed = true
+    }
+    parent.items.push(item)
+    stack = [...stack.slice(0, depth), item]
   }
   return groups
 }
@@ -213,7 +217,7 @@ if (existsSync(overlay)) {
   cpSync(overlay, src, { recursive: true })
   const tasks = join(overlay, 'tasks.json')
   if (existsSync(tasks)) {
-    // "what you want to do" comes first in the sidebar
+    // "what you want to do" comes first in the sidebar, for a language whose home page does not have it
     const t = JSON.parse(readFileSync(tasks, 'utf8'))
     // Vietnamese: its page when there is one, the English one when not
     for (const item of t['/vi/']?.items ?? []) {

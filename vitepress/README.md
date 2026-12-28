@@ -14,8 +14,8 @@ npm run preview    # http://localhost:4173/docs/
   - `page?id=heading` becomes `page#heading`.
   - `{{` outside code is escaped.
   - A `<script>` in a page is left out. The zip link of the install page gets the time of the build instead.
-  - `_sidebar.md` becomes the sidebar.
-- `overlay/tasks.json`: the "what you want to do" group at the top of the sidebar (ja, en).
+  - `_sidebar.md` becomes the sidebar. An item with items under it (two more spaces) is closed until it is opened. `* 【name】` is a name without a page.
+- `overlay/tasks.json`: the "what you want to do" group at the top of the sidebar, closed (vi). The home pages of ja and en have it as a table.
 - The old URLs (`/docs/#/ja/page?id=heading`) are sent to the new page and heading by a script in the head.
 - A link to a page that is not there stops the build (`localhost` links are allowed). Set `MANUAL_DEAD_LINKS=ignore` to build anyway.
 - `check-html.mjs` lists the pages whose HTML Vue cannot read.
