@@ -68,7 +68,7 @@ Check the following page.
 | Problem | Where to look |
 | --- | --- |
 | The initial setting screen does not appear; an error shows instead | The installation may have stopped halfway. See [Errors during the installation](/install_error) |
-| You forgot the administrator's password | [Troubleshooting](/troubleshooting) |
+| You forgot the administrator's password | Set a new one with the [password reset command](/login_setting?id=password-reset-command) |
 | You forgot to install a template | Install it later on the [Template](/template) page |
 | Notification emails do not arrive | Make the [email sending settings](/mailsend_setting) and send a test email |
 

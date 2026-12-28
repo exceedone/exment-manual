@@ -28,7 +28,7 @@ Welche Spalten erscheinen, hängt von den Spalteneinstellungen der Ansicht ab.
 
 ##### Massenaktualisierung  
 Aktualisiert die Daten mehrerer gewählter Zeilen zusammen.  
-Vorher müssen Sie in den [Einstellungen zur Massenaktualisierung](/de/mass_update) die Spalten und die Aktualisierungswerte einstellen.
+Vorher müssen Sie in den [Einstellungen zur Massenaktualisierung](/de/operation) die Spalten und die Aktualisierungswerte einstellen.
 
 
 ## Einzelheiten der Funktionen  
@@ -82,5 +82,5 @@ Wenn Sie mit den Kontrollkästchen links in jeder Zeile Zeilen wählen, erschein
 
 - Mit einem Klick auf das Symbol ▼ erscheinen als Auswahl das Löschen mehrerer Zeilen und die angelegten Einstellungen zur Massenaktualisierung.  
 
-- Wenn Sie auf den Eintrag klicken, mit dem Sie aktualisieren möchten, erscheint eine Meldung mit der Frage, ob die Massenaktualisierung ausgeführt werden darf. Klicken Sie auf die Schaltfläche zum Bestätigen. Die Spalten, die in den [Einstellungen zur Massenaktualisierung](/de/mass_update) angegeben sind, bekommen den Aktualisierungswert.
+- Wenn Sie auf den Eintrag klicken, mit dem Sie aktualisieren möchten, erscheint eine Meldung mit der Frage, ob die Massenaktualisierung ausgeführt werden darf. Klicken Sie auf die Schaltfläche zum Bestätigen. Die Spalten, die in den [Einstellungen zur Massenaktualisierung](/de/operation) angegeben sind, bekommen den Aktualisierungswert.
 ![Datenbildschirm](../img/data/data_grid_mass_update2.png)

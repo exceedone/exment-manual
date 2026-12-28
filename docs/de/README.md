@@ -313,16 +313,16 @@ Menüpunkte mit „<span style="color:red;">*</span>“ sind besonders wichtig.
             <div class="col-sm-6 tile">
                 <a href="#/de/workflow_setting">
                     <div class="tile-inner important-topic">
-                        <h5>Beispiele für Workflow-Einstellungen</h5>
-                        <p>Hier stehen Beispiele für die Einstellung von Workflows.</p>
+                        <h5>Workflow-Einstellungen</h5>
+                        <p>Der Administrator richtet die Workflows ein.</p>
                     </div>
                 </a>
             </div>
             <div class="col-sm-6 tile">
                 <a href="#/de/workflow_example">
                     <div class="tile-inner">
-                        <h5>Workflow-Einstellungen</h5>
-                        <p>Der Administrator richtet die Workflows ein.</p>
+                        <h5>Beispiele für Workflow-Einstellungen</h5>
+                        <p>Hier stehen Beispiele für die Einstellung von Workflows.</p>
                     </div>
                 </a>
             </div>

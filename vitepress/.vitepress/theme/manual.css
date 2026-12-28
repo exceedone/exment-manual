@@ -46,6 +46,12 @@
 .vp-doc .tile-inner.important-topic h5::after { content: " *"; color: var(--vp-c-danger-1); }
 .vp-doc .tile-inner p { margin: 0; font-weight: normal; }
 
+/* the three entrances of the home pages (ja, en) */
+.vp-doc .entrances { row-gap: 10px; margin-top: 16px; }
+.vp-doc .entrance { box-sizing: border-box; height: 100%; padding: 14px 16px; border: 1px solid var(--vp-c-divider); border-radius: 8px; background-color: var(--vp-c-bg-soft); }
+.vp-doc .entrance h3 { margin: 0; font-size: 16px; }
+.vp-doc .entrance ul { margin: 8px 0 0; padding-left: 1.1rem; font-size: 14px; }
+
 /* the tables of the functions (develop_memo) */
 .vp-doc table.Funclist { display: table; width: 100%; }
 .vp-doc table.Funclist th { background-color: var(--vp-c-bg-soft); }

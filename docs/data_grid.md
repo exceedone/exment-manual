@@ -29,7 +29,7 @@ The columns shown change with the column setting of the view.
 
 ##### Batch update  
 Updates the data of several selected rows in one go.  
-The columns to update and the update values must be set beforehand in the [Batch update settings](/mass_update).
+The columns to update and the update values must be set beforehand in the [Batch update settings](/operation).
 
 
 ## detail of function
@@ -83,7 +83,7 @@ When you select rows with the checkbox at the left of each row, the number of se
 
 - Click the ▼ icon: batch deletion and the batch update settings already made are shown as choices.  
 
-- Click the choice of what you want to update: a message asks whether the batch update may be run. Click the confirmation button. The columns specified in the [Batch update settings](/mass_update) change to the update values.
+- Click the choice of what you want to update: a message asks whether the batch update may be run. Click the confirmation button. The columns specified in the [Batch update settings](/operation) change to the update values.
 ![Data screen](img/data/data_grid_mass_update2.png)  
 
 ## Common problems
@@ -91,7 +91,7 @@ When you select rows with the checkbox at the left of each row, the number of se
 | --- | --- |
 | Data you expect is not shown | Check your permissions (you see only the data you may see), the filter of the view and the filter of the list. [Reset] clears the filter |
 | A column you want to filter by is not offered | Set "Index Enabled" of that column to YES ([custom columns](/column)) |
-| The ▼ menu has no mass update | Make a [mass update setting](/mass_update) first |
+| The ▼ menu has no mass update | Make a [mass update setting](/operation) first |
 | The view menu has no "Setting" | It is shown only to people with the administrator permission of the table |
 | Searching for part of a word finds nothing | It is a prefix match at first. "Data search method" in the [system settings](/system_setting) can make it a partial match |
 

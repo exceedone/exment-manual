@@ -28,7 +28,7 @@ Các cột hiển thị thay đổi theo thiết lập cột của view.
 
 ##### Cập nhật hàng loạt  
 Cập nhật cùng lúc dữ liệu của nhiều dòng đã chọn.  
-Cần thiết lập trước cột cần cập nhật hàng loạt và giá trị cập nhật ở [Cài đặt cập nhật hàng loạt](/vi/mass_update).
+Cần thiết lập trước cột cần cập nhật hàng loạt và giá trị cập nhật ở [Cài đặt cập nhật hàng loạt](/vi/operation).
 
 
 ## Chi tiết chức năng  
@@ -82,5 +82,5 @@ Khi chọn dòng bằng ô đánh dấu ở bên trái mỗi dòng, số dòng �
 
 - Khi nhấp vào biểu tượng ▼, chức năng xóa hàng loạt và các cài đặt cập nhật hàng loạt đã tạo hiển thị dưới dạng lựa chọn.  
 
-- Khi nhấp vào lựa chọn của nội dung muốn cập nhật, thông báo xác nhận có cập nhật hàng loạt hay không sẽ hiển thị. Hãy nhấp vào nút xác nhận. Các cột đã chỉ định ở [Cài đặt cập nhật hàng loạt](/vi/mass_update) sẽ đổi thành giá trị cập nhật.
+- Khi nhấp vào lựa chọn của nội dung muốn cập nhật, thông báo xác nhận có cập nhật hàng loạt hay không sẽ hiển thị. Hãy nhấp vào nút xác nhận. Các cột đã chỉ định ở [Cài đặt cập nhật hàng loạt](/vi/operation) sẽ đổi thành giá trị cập nhật.
 ![Màn hình dữ liệu](../img/data/data_grid_mass_update2.png)  

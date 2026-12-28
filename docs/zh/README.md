@@ -313,16 +313,16 @@ Exment 是**不写代码就能做出自己公司业务应用的、免费的开�
             <div class="col-sm-6 tile">
                 <a href="#/zh/workflow_setting">
                     <div class="tile-inner important-topic">
-                        <h5>工作流设置示例</h5>
-                        <p>介绍工作流的设置示例。</p>
+                        <h5>工作流设置</h5>
+                        <p>由管理员设置工作流。</p>
                     </div>
                 </a>
             </div>
             <div class="col-sm-6 tile">
                 <a href="#/zh/workflow_example">
                     <div class="tile-inner">
-                        <h5>工作流设置</h5>
-                        <p>由管理员设置工作流。</p>
+                        <h5>工作流设置示例</h5>
+                        <p>介绍工作流的设置示例。</p>
                     </div>
                 </a>
             </div>
