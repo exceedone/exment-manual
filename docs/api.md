@@ -127,6 +127,16 @@ http(s)://(Exment URL)/api_setting
 
 ![API authentication screen](img/api/api_setting3.png)  
 
+- On a site with Exment 7.3 or earlier that was installed with Composer and not from the official zip, "Unauthenticated." may be shown after login and the process stops. In that case, create `config/passport.php` in the Exment project with the following content and run `php artisan config:clear`. If the file already exists, change only `guard` to `admin`.
+
+~~~ php
+<?php
+
+return [
+    'guard' => 'admin',
+];
+~~~
+
 ##### Web service side implementation developed independently
 - On the Web service side, create an endpoint for calling the Exment authentication screen.
 
@@ -161,6 +171,8 @@ Route::get('/redirect', function (Request $request) {
 });
 ~~~
 
+- The `scope` in the example above is only `me` (your own information). To get data as well, add the scopes you need, for example `'scope' => 'me value_read'`.
+
 - After the Exment authentication is completed, create an endpoint on the Web service side to get an access token.
 
 ~~~
@@ -176,7 +188,7 @@ Content-Type: application/json
 }
 ~~~
 
-- Example:
+- Example (when you write it in the same file as the example above, write `use Illuminate\Http\Request;` only once):
 ~~~ php
 use Illuminate\Http\Request;
 

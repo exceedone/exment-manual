@@ -99,6 +99,18 @@ EXMENT_LOGIN_USE_2FACTOR=false
 With this setting, two-factor authentication is off even when "Use Two-Step Authentication" is set on the screen.  
 On a site that uses the configuration cache, run `php artisan config:cache` again after changing `.env`.
 
+<a id="reset-phone"></a>
+
+## Redo the registration of a user who lost the smartphone
+
+When a user of Google 2-Step Verification has lost the smartphone, or it was stolen, the system administrator redoes the registration with these steps.
+
+1. In "[Login User](/user)", open the edit screen of that user. Set "Login Authorization Granted" to NO and save.
+2. Open the edit screen again, set "Login Authorization Granted" to YES, decide a new password and save.
+3. The user logs in with the new password and registers Google 2-Step Verification again.
+
+After these steps, the old password, the API keys that the user made and the OAuth access tokens no longer work, and browsers that are logged in are logged out. Make the API keys again. Permissions, organizations and personal settings do not change.
+
 ## Common problems
 | Problem | Where to look |
 | --- | --- |

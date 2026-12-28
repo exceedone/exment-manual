@@ -128,7 +128,7 @@ composer update
 php artisan exment:update
 ~~~
 
-**Para actualizar sin salir de 7.2, 7.1 o 7.0**, ejecute estas cuatro líneas en lugar de los comandos de arriba (para 7.1 escriba `~7.1.0`; para 7.0, `~7.0.0`). Según el composer.json, `composer update` por sí solo sube el sitio a una línea más nueva, como 7.3.
+**Para actualizar sin salir de 7.2, 7.1 o 7.0, y para subir de 7.0 o 7.1 a 7.2**, ejecute estas cuatro líneas en lugar de los comandos de arriba (para subir a 7.2, deje `~7.2.0`; para seguir en 7.1 escriba `~7.1.0`; para seguir en 7.0, `~7.0.0`). Según el composer.json, `composer update` por sí solo sube el sitio a una línea más nueva, como 7.3.
 
 ~~~
 composer require --no-update "exceedone/exment:~7.2.0"

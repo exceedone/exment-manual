@@ -94,4 +94,16 @@ Mit dieser Einstellung ist die Zwei-Faktor-Authentifizierung deaktiviert, auch w
 Wenn die Website den Konfigurations-Cache verwendet, führen Sie nach der Änderung der `.env` `php artisan config:cache` erneut aus.
   
   
+<a id="reset-phone"></a>
+
+## Registrierung wiederholen, wenn jemand das Smartphone verloren hat
+
+Wenn jemand, der Google Authenticator verwendet, das Smartphone verloren hat oder es gestohlen wurde, wiederholt der Systemadministrator die Registrierung mit den folgenden Schritten.
+
+1. Öffnen Sie unter „[Login-Benutzer](/de/user)“ den Bearbeitungsbildschirm dieser Person. Stellen Sie „Anmeldeberechtigung erteilen“ auf NO und speichern Sie.
+2. Öffnen Sie den Bearbeitungsbildschirm noch einmal, stellen Sie „Anmeldeberechtigung erteilen“ auf YES, legen Sie ein neues Passwort fest und speichern Sie.
+3. Die Person meldet sich mit dem neuen Passwort an und registriert Google Authenticator neu.
+
+Nach diesen Schritten funktionieren das alte Passwort, die von der Person selbst erstellten API-Schlüssel und die OAuth-Zugriffstoken nicht mehr, und angemeldete Browser werden abgemeldet. Erstellen Sie die API-Schlüssel neu. Berechtigungen, Organisationen und persönliche Einstellungen ändern sich nicht.
+
 [←Zurück zu den Anmeldeeinstellungen](/de/login_setting)

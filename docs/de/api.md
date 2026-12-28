@@ -88,6 +88,16 @@ http(s)://(URL von Exment)/api_setting
 
 ![Seite der API-Authentifizierung](../img/api/api_setting3.png)  
 
+- Bei Websites mit Exment bis 7.3, die mit Composer und nicht mit der offiziellen zip-Datei installiert wurden, erscheint nach der Anmeldung unter Umständen „Unauthenticated.“, und der Vorgang bleibt stehen. Erstellen Sie in diesem Fall im Exment-Projekt die Datei `config/passport.php` mit dem folgenden Inhalt und führen Sie `php artisan config:clear` aus. Wenn die Datei schon vorhanden ist, ändern Sie nur `guard` auf `admin`.
+
+~~~ php
+<?php
+
+return [
+    'guard' => 'admin',
+];
+~~~
+
 ##### Umsetzung im selbst entwickelten Webdienst
 - Erstellen Sie im Webdienst einen Endpunkt, der die Authentifizierungsseite von Exment aufruft.
 
@@ -122,6 +132,8 @@ Route::get('/redirect', function (Request $request) {
 });
 ~~~
 
+- Der `scope` im Beispiel oben ist nur `me` (die eigenen Informationen). Um auch Daten abzurufen, ergänzen Sie die nötigen Scopes, zum Beispiel `'scope' => 'me value_read'`.
+
 - Erstellen Sie im Webdienst einen Endpunkt, der nach der Authentifizierung bei Exment das Zugriffstoken holt.
 
 ~~~
@@ -137,7 +149,7 @@ Content-Type: application/json
 }
 ~~~
 
-- Beispiel:
+- Beispiel (wenn Sie es in dieselbe Datei wie das Beispiel oben schreiben, schreiben Sie `use Illuminate\Http\Request;` nur einmal):
 ~~~ php
 use Illuminate\Http\Request;
 

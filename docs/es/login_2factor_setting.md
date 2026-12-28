@@ -94,4 +94,16 @@ Con este ajuste, la autenticación de dos factores queda desactivada aunque en l
 En los sitios que usan la caché de configuración, vuelva a ejecutar `php artisan config:cache` después de cambiar `.env`.
   
   
+<a id="reset-phone"></a>
+
+## Repetir el registro de una persona que ha perdido el smartphone
+
+Cuando una persona que usa Google Authenticator pierde el smartphone o se lo roban, el administrador del sistema repite el registro con estos pasos.
+
+1. En la [gestión de usuarios con acceso](/es/user), abra la pantalla de edición de esa persona. Ponga «Conceder acceso de inicio de sesión» en NO y guarde.
+2. Abra otra vez la pantalla de edición, ponga «Conceder acceso de inicio de sesión» en YES, decida una contraseña nueva y guarde.
+3. La persona inicia sesión con la contraseña nueva y registra de nuevo Google Authenticator.
+
+Con estos pasos dejan de funcionar la contraseña anterior, las claves API que creó esa persona y los tokens de acceso de OAuth, y se cierra la sesión en los navegadores que la tenían abierta. Vuelva a crear las claves API. Los permisos, las organizaciones y la configuración personal no cambian.
+
 [←Volver a Configuración de inicio de sesión](/es/login_setting)

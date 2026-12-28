@@ -128,7 +128,7 @@ composer update
 php artisan exment:update
 ~~~
 
-**Wenn Sie bei 7.2, 7.1 oder 7.0 bleiben möchten**, führen Sie statt der obigen Befehle diese vier Zeilen aus (für 7.1 `~7.1.0`, für 7.0 `~7.0.0`). Je nach composer.json bringt `composer update` allein die Website auf eine neuere Linie wie 7.3.
+**Wenn Sie bei 7.2, 7.1 oder 7.0 bleiben oder von 7.0 oder 7.1 auf 7.2 aktualisieren möchten**, führen Sie statt der obigen Befehle diese vier Zeilen aus (für 7.2 unverändert `~7.2.0`; um bei 7.1 zu bleiben `~7.1.0`, um bei 7.0 zu bleiben `~7.0.0`). Je nach composer.json bringt `composer update` allein die Website auf eine neuere Linie wie 7.3.
 
 ~~~
 composer require --no-update "exceedone/exment:~7.2.0"

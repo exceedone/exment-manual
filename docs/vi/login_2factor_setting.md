@@ -94,4 +94,16 @@ Khi làm thiết lập này, dù trên màn hình đã đặt "Sử dụng xác 
 Với site dùng bộ nhớ đệm cấu hình, hãy chạy lại `php artisan config:cache` sau khi sửa `.env`.
   
   
+<a id="reset-phone"></a>
+
+## Đăng ký lại cho người bị mất điện thoại
+
+Khi người dùng Google Authenticator bị mất điện thoại hoặc bị trộm, quản trị viên hệ thống đăng ký lại theo các bước sau.
+
+1. Trong "[Người dùng đăng nhập](/vi/user)", mở màn hình chỉnh sửa của người đó. Đặt "Cấp quyền đăng nhập" là NO rồi lưu.
+2. Mở lại màn hình chỉnh sửa, đặt "Cấp quyền đăng nhập" là YES, đặt mật khẩu mới rồi lưu.
+3. Người đó đăng nhập bằng mật khẩu mới và đăng ký lại Google Authenticator.
+
+Sau các bước này, mật khẩu cũ, các khóa API do người đó tự tạo và access token OAuth không dùng được nữa, và các trình duyệt đang đăng nhập sẽ bị đăng xuất. Hãy tạo lại khóa API. Quyền, tổ chức và thiết lập cá nhân không thay đổi.
+
 [←Quay lại Thiết lập đăng nhập](/vi/login_setting)

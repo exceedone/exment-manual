@@ -71,7 +71,8 @@ When you enter the authentication code correctly and send it, the login with two
 | --- | --- |
 | The code email does not arrive | Look in the spam folder. If it is not there, ask the administrator to check your email address and the mail settings |
 | "Certification failed" appears | The code is wrong or has expired. An email code works for 10 minutes; log in again and use the new code |
-| You changed your smartphone or removed the app | Ask your administrator |
+| You changed your smartphone or removed the app | On the authentication code page, click "Resend Google 2-Step Verification System Registration Email.". Open the link in the email and scan the QR code with the new smartphone. The old smartphone keeps showing the same codes, so delete the entry that remains on it |
+| Your smartphone was lost or stolen | Contact your administrator at once. For administrators: [how to redo the registration](/login_2factor_setting?id=reset-phone) |
 | Too many wrong tries, and you cannot log in | Wait for a while and try again |
 
 ## Next

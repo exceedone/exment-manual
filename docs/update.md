@@ -55,7 +55,7 @@ Find the row of your current version in the table first.
 | **7.2.14 or earlier 7.2** | Within 7.2 | Once, the first time: [Fix composer.json](/update_vs_upgrade?id=fix-composer-json). After that, [the usual update](/update?id=The-usual-update) |
 | **7.2.x** | 7.3 | <span class="red bold">[Update to v7.3](/update/v7_3_0)</span> |
 | **7.0.x, 7.1.x** | The newest version of 7.0 or 7.1 | The four lines in "B. By commands" below, the commands of that version in the [release notes](/release_note), or "D. Replacing the files with the zip" below |
-| **7.0.x, 7.1.x** | 7.2 | [The usual update](/update?id=The-usual-update). To reach 7.3, update to 7.2 first, then follow the "7.2.x" row above |
+| **7.0.x, 7.1.x** | 7.2 | The four lines in "B. By commands" below (with `~7.2.0`). `composer update` alone may move the site up to 7.3. To reach 7.3, update to 7.2 first, then follow the "7.2.x" row above |
 | **6.2.x** | The newest version of 6.2 | The commands of that version in the [release notes](/release_note), or "D. Replacing the files with the zip" below |
 | **6.x or lower** | 7 | First the steps in [Updating from an old version](/update?id=Updating-from-an-old-version) |
 
@@ -162,7 +162,7 @@ composer update
 php artisan exment:update
 ~~~
 
-**To update and stay on 7.2, 7.1 or 7.0**, run these four lines instead of the ones above (for 7.1 write `~7.1.0`, for 7.0 `~7.0.0`). Depending on composer.json, `composer update` alone moves the site up to a newer line such as 7.3.
+**To update and stay on 7.2, 7.1 or 7.0, and to go from 7.0 or 7.1 to 7.2**, run these four lines instead of the ones above (to go to 7.2, use `~7.2.0` as it is; to stay on 7.1 write `~7.1.0`, to stay on 7.0 `~7.0.0`). Depending on composer.json, `composer update` alone moves the site up to a newer line such as 7.3.
 
 ~~~
 composer require --no-update "exceedone/exment:~7.2.0"

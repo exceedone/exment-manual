@@ -128,7 +128,7 @@ composer update
 php artisan exment:update
 ~~~
 
-**Để cập nhật mà vẫn ở dòng 7.2, 7.1 hoặc 7.0**, hãy chạy bốn dòng sau thay cho các lệnh ở trên (với 7.1 ghi `~7.1.0`, với 7.0 ghi `~7.0.0`). Tùy theo composer.json, chỉ riêng `composer update` cũng có thể đưa trang lên dòng mới hơn như 7.3.
+**Để cập nhật mà vẫn ở dòng 7.2, 7.1 hoặc 7.0, và để nâng từ 7.0 hoặc 7.1 lên 7.2**, hãy chạy bốn dòng sau thay cho các lệnh ở trên (để nâng lên 7.2, giữ nguyên `~7.2.0`; để ở lại 7.1 ghi `~7.1.0`, để ở lại 7.0 ghi `~7.0.0`). Tùy theo composer.json, chỉ riêng `composer update` cũng có thể đưa trang lên dòng mới hơn như 7.3.
 
 ~~~
 composer require --no-update "exceedone/exment:~7.2.0"

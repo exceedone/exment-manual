@@ -88,6 +88,16 @@ http(s)://(Exment의 URL)/api_setting
 
 ![API 인증 화면](../img/api/api_setting3.png)  
 
+- Exment 7.3까지의 버전을 공식 zip을 쓰지 않고 Composer로 설치한 사이트에서는, 로그인한 뒤에 "Unauthenticated."가 표시되고 멈추는 경우가 있습니다. 그때는 Exment 프로젝트에 `config/passport.php`를 다음 내용으로 만들고 `php artisan config:clear`를 실행하십시오. 이 파일이 이미 있으면 `guard`만 `admin`으로 바꿉니다.
+
+~~~ php
+<?php
+
+return [
+    'guard' => 'admin',
+];
+~~~
+
 ##### 직접 개발하는 웹 서비스 쪽의 구현
 - 웹 서비스 쪽에서 Exment 인증 화면을 호출하기 위한 엔드포인트를 만듭니다.
 
@@ -122,6 +132,8 @@ Route::get('/redirect', function (Request $request) {
 });
 ~~~
 
+- 위 예의 `scope`는 `me`(자신의 정보)뿐입니다. 데이터도 가져오려면 `'scope' => 'me value_read'`처럼 필요한 스코프를 추가하십시오.
+
 - Exment 인증이 끝난 뒤에 액세스 토큰을 받기 위한 엔드포인트를 웹 서비스 쪽에서 만듭니다.
 
 ~~~
@@ -137,7 +149,7 @@ Content-Type: application/json
 }
 ~~~
 
-- 예:
+- 예(위의 예와 같은 파일에 쓸 때는 `use Illuminate\Http\Request;`를 한 번만 쓰십시오):
 ~~~ php
 use Illuminate\Http\Request;
 

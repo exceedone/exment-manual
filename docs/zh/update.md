@@ -128,7 +128,7 @@ composer update
 php artisan exment:update
 ~~~
 
-**要保持在 7.2、7.1 或 7.0 系列内更新时**，请执行下面 4 行来代替上面的命令（7.1 写 `~7.1.0`，7.0 写 `~7.0.0`）。根据 composer.json 的写法，仅执行 `composer update` 就可能使站点升级到 7.3 等更新的系列。
+**要保持在 7.2、7.1 或 7.0 系列内更新时，以及从 7.0、7.1 升级到 7.2 时**，请执行下面 4 行来代替上面的命令（升级到 7.2 时保持 `~7.2.0` 不变；停留在 7.1 时写 `~7.1.0`，停留在 7.0 时写 `~7.0.0`）。根据 composer.json 的写法，仅执行 `composer update` 就可能使站点升级到 7.3 等更新的系列。
 
 ~~~
 composer require --no-update "exceedone/exment:~7.2.0"
