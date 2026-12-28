@@ -28,33 +28,22 @@ Misoca の取引先・品目・見積書・請求書・納品書を、Exment の
 - Exment 7.3.1 以上（データ同期と、営業パックの帳票のテーブル）。機能の管理で「データ同期」と「営業（CRM・SFA）」がオン。
 
 ## 設定
-<svg class="flow" viewBox="0 0 760 174" role="img" aria-label="はじめて設定するときの流れ">
-<title>アプリを登録（コールバック URL） → Misoca の接続を作る → ［接続］で許可する → 取りこみの対応を作る → 取引先 → 品目 →帳票の順に</title>
-<defs><marker id="mic1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="head" d="M0 0L10 5L0 10z"/></marker></defs>
-<rect class="box group" x="6" y="14" width="748" height="66" rx="10"/>
-<text class="left" x="18" y="47">Misoca</text>
-<rect class="box main" x="160" y="22" width="128" height="50" rx="8"/>
-<text x="224" y="38" style="font-size:13px">アプリを登録</text>
-<text x="224" y="56" style="font-size:13px">（コールバック URL）</text>
-<rect class="box group" x="6" y="92" width="748" height="66" rx="10"/>
-<text class="left" x="18" y="125">Exment</text>
-<rect class="box" x="160" y="100" width="125" height="50" rx="8"/>
-<text x="222" y="116" style="font-size:13px">Misoca の</text>
-<text x="222" y="134" style="font-size:13px">接続を作る</text>
-<rect class="box" x="315" y="100" width="125" height="50" rx="8"/>
-<text x="378" y="116" style="font-size:13px">［接続］で</text>
-<text x="378" y="134" style="font-size:13px">許可する</text>
-<path class="line" marker-end="url(#mic1)" d="M285 125H313"/>
-<rect class="box" x="470" y="100" width="125" height="50" rx="8"/>
-<text x="532" y="116" style="font-size:13px">取りこみの</text>
-<text x="532" y="134" style="font-size:13px">対応を作る</text>
-<path class="line" marker-end="url(#mic1)" d="M440 125H468"/>
-<rect class="box" x="625" y="100" width="125" height="50" rx="8"/>
-<text x="688" y="116" style="font-size:13px">取引先 → 品目 →</text>
-<text x="688" y="134" style="font-size:13px">帳票の順に</text>
-<path class="line" marker-end="url(#mic1)" d="M595 125H623"/>
-<path class="line" marker-end="url(#mic1)" d="M224 72V86H222V98"/>
-</svg>
+<figure class="dg" data-dg="plugin_misoca" role="group" aria-label="はじめて設定するときの流れ">
+<div class="dg-group c-teal"><div class="dg-title"><i class="dg-i i-cloud"></i>Misoca</div><div class="dg-row">
+<div class="dg-node c-teal sm main"><i class="dg-i i-window"></i><div class="dg-t"><b>アプリを登録</b><small>（コールバック URL）</small></div></div>
+</div></div>
+<div class="dg-arrow down" aria-hidden="true"></div>
+<div class="dg-group c-blue"><div class="dg-title"><i class="dg-i i-server"></i>Exment</div><div class="dg-row">
+<div class="dg-node c-blue sm"><i class="dg-i i-link"></i><div class="dg-t"><b>Misoca の接続を作る</b></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-blue sm"><i class="dg-i i-check"></i><div class="dg-t"><b>［接続］で許可する</b></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-blue sm"><i class="dg-i i-flow"></i><div class="dg-t"><b>取りこみの対応を作る</b></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-blue sm"><i class="dg-i i-import"></i><div class="dg-t"><b>取引先 → 品目 → 帳票の順に</b></div></div>
+</div></div>
+<figcaption>はじめて設定するときの流れ</figcaption>
+</figure>
 
 1. Misoca の画面（アプリケーション）で、アプリを登録します。コールバック URL は、データ同期の接続の画面に出る「コールバック URL」（例：`https://（サイト）/sync/oauth/callback/misoca`）です。
 2. 「データ同期」で、つなぎ先「Misoca」の接続を作り、アプリケーション ID とシークレットを入れます。

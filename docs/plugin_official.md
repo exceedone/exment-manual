@@ -18,44 +18,29 @@ This page is for system administrators who choose, install and update the offici
 ## How to choose
 Choose by the work you want to do. For a business app plugin, add its pack first (this is written in "Getting started" of the plugin).
 
-<svg class="flow" viewBox="0 0 760 278" role="img" aria-label="The order to put in official plugins and packs">
-<title>Decide thework to do → Choose in thetables below → Put in the pack(Feature Management) → Put in thebusiness app plugin → Put the usersin role groups → Put in the sync orintegration plugin → Run itand check</title>
-<defs><marker id="of1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="head" d="M0 0L10 5L0 10z"/></marker></defs>
-<rect class="box group" x="6" y="14" width="748" height="66" rx="10"/>
-<text class="left" x="18" y="47">Decide</text>
-<rect class="box main" x="160" y="22" width="280" height="50" rx="8"/>
-<text x="300" y="38" style="font-size:13px">Decide the</text>
-<text x="300" y="56" style="font-size:13px">work to do</text>
-<rect class="box" x="470" y="22" width="280" height="50" rx="8"/>
-<text x="610" y="38" style="font-size:13px">Choose in the</text>
-<text x="610" y="56" style="font-size:13px">tables below</text>
-<path class="line" marker-end="url(#of1)" d="M440 47H468"/>
-<rect class="box group" x="6" y="92" width="748" height="66" rx="10"/>
-<text class="left" x="18" y="125">System admin</text>
-<rect class="box" x="160" y="100" width="177" height="50" rx="8"/>
-<text x="248" y="116" style="font-size:13px">Put in the pack</text>
-<text x="248" y="134" style="font-size:13px">(Feature Management)</text>
-<rect class="box" x="367" y="100" width="177" height="50" rx="8"/>
-<text x="455" y="116" style="font-size:13px">Put in the</text>
-<text x="455" y="134" style="font-size:13px">business app plugin</text>
-<path class="line" marker-end="url(#of1)" d="M337 125H365"/>
-<rect class="box" x="573" y="100" width="177" height="50" rx="8"/>
-<text x="662" y="116" style="font-size:13px">Put the users</text>
-<text x="662" y="134" style="font-size:13px">in role groups</text>
-<path class="line" marker-end="url(#of1)" d="M543 125H571"/>
-<rect class="box group" x="6" y="170" width="748" height="66" rx="10"/>
-<text class="left" x="18" y="203">To connect</text>
-<rect class="box" x="160" y="178" width="280" height="50" rx="8"/>
-<text x="300" y="194" style="font-size:13px">Put in the sync or</text>
-<text x="300" y="212" style="font-size:13px">integration plugin</text>
-<rect class="box" x="470" y="178" width="280" height="50" rx="8"/>
-<text x="610" y="194" style="font-size:13px">Run it</text>
-<text x="610" y="212" style="font-size:13px">and check</text>
-<path class="line" marker-end="url(#of1)" d="M440 203H468"/>
-<path class="line" marker-end="url(#of1)" d="M610 72V86H248V98"/>
-<path class="line" marker-end="url(#of1)" d="M662 150V164H300V176"/>
-<text class="sub" x="380" y="264">Plugins that need no pack (Project Management, Support Desk, Groupware) skip the pack</text>
-</svg>
+<figure class="dg" data-dg="plugin_official" role="group" aria-label="The order to put in official plugins and packs">
+<div class="dg-group c-blue"><div class="dg-title"><i class="dg-i i-search"></i>Decide</div><div class="dg-row">
+<div class="dg-node c-blue sm main"><i class="dg-i i-flag"></i><div class="dg-t"><b>Decide the work to do</b></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-blue sm"><i class="dg-i i-list"></i><div class="dg-t"><b>Choose in the tables below</b></div></div>
+</div></div>
+<div class="dg-arrow down" aria-hidden="true"></div>
+<div class="dg-group c-teal"><div class="dg-title"><i class="dg-i i-gear"></i>System admin</div><div class="dg-row">
+<div class="dg-node c-teal sm"><i class="dg-i i-zip"></i><div class="dg-t"><b>Put in the pack</b><small>(Feature Management)</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-teal sm"><i class="dg-i i-puzzle"></i><div class="dg-t"><b>Put in the business app plugin</b></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-teal sm"><i class="dg-i i-users"></i><div class="dg-t"><b>Put the users in role groups</b></div></div>
+</div></div>
+<div class="dg-arrow down" aria-hidden="true"></div>
+<div class="dg-group c-violet"><div class="dg-title"><i class="dg-i i-link"></i>To connect</div><div class="dg-row">
+<div class="dg-node c-violet sm"><i class="dg-i i-plug"></i><div class="dg-t"><b>Put in the sync or integration plugin</b></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-violet sm"><i class="dg-i i-check"></i><div class="dg-t"><b>Run it and check</b></div></div>
+</div></div>
+<div class="dg-foot box">Plugins that need no pack (Project Management, Support Desk, Groupware) skip the pack</div>
+<figcaption>The order to put in official plugins and packs</figcaption>
+</figure>
 
 ## Business apps
 | Plugin | What it does | Pack it uses | Version | Price |

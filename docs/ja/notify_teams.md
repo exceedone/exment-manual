@@ -8,16 +8,17 @@ Exment が Teams の **ワークフロー**（Power Automate）に通知の内�
 - 通知テンプレートの件名と本文は、受信者の言語（[ユーザーの言語](/ja/user_locale)）のものを使用します
 - 送信先の Teams アカウントは、Exment のユーザーの **メールアドレス** で特定します
 
-<svg class="flow" viewBox="0 0 760 150" role="img" aria-label="Teams の個人のチャットに届くまで">
-<title>Exment の通知が、Teams のワークフローの URL に送られ、ワークフローがフロー ボットとして、その人のチャットに投稿する</title>
-<defs><marker id="tm1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="head" d="M0 0L10 5L0 10z"/></marker></defs>
-<rect class="box" x="10" y="30" width="200" height="80" rx="8"/><text x="110" y="56">Exment の通知</text><text class="sub" x="110" y="82">実施アクション「Teams（個人あて）」</text>
-<rect class="box main" x="280" y="30" width="200" height="80" rx="8"/><text x="380" y="56">Teams のワークフロー</text><text class="sub" x="380" y="82">Webhook 要求を受信したとき</text>
-<rect class="box" x="550" y="30" width="200" height="80" rx="8"/><text x="650" y="56">その人のチャット</text><text class="sub" x="650" y="82">フロー ボットからカード</text>
-<path class="line" marker-end="url(#tm1)" d="M210 70H278"/>
-<path class="line" marker-end="url(#tm1)" d="M480 70H548"/>
-<text class="sub" x="380" y="135">送り先は、Exment のユーザーのメールアドレス（＝ Teams のアカウント）</text>
-</svg>
+<figure class="dg" data-dg="notify_teams" role="group" aria-label="Teams の個人のチャットに届くまで">
+<div class="dg-row">
+<div class="dg-node c-blue"><i class="dg-i i-bell"></i><div class="dg-t"><b>Exment の通知</b><small>実施アクション「Teams（個人あて）」</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-violet main"><i class="dg-i i-flow"></i><div class="dg-t"><b>Teams のワークフロー</b><small>Webhook 要求を受信したとき</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-green"><i class="dg-i i-chat"></i><div class="dg-t"><b>その人のチャット</b><small>フロー ボットからカード</small></div></div>
+</div>
+<div class="dg-foot box">送り先は、Exment のユーザーのメールアドレス（＝ Teams のアカウント）</div>
+<figcaption>Exment の通知が、Teams のワークフローの URL に送られ、ワークフローがフロー ボットとして、その人のチャットに投稿する</figcaption>
+</figure>
 
 > 従来のチャネルへの送信方法（[Webhook](/ja/notify_webhook) の Microsoft Teams）で使用している Office 365 コネクタは、Microsoft が廃止を進めています。同じワークフローを使って、チャネルにも送信できます（後述の「チャネルに送るとき」を参照）。
 

@@ -5,15 +5,17 @@
 設定自体は、システム設定の 1 項目を変更するだけです。先に手順を確認したい場合は、下記の「[設定方法](/ja/multiuser?id=設定方法)」をご覧ください。  
 社外のユーザーにも Exment を利用してもらうシステム管理者向けのページです。
 
-<svg class="flow" viewBox="0 0 760 220" role="img" aria-label="ユーザー・組織のフィルターの図">
-<title>A社の担当者がユーザーの列を選択するとき、フィルターなしではA社・B社・C社の全員が表示される。フィルターありでは、A社のユーザーだけが表示される</title>
-<defs><marker id="mu1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="head" d="M0 0L10 5L0 10z"/></marker></defs>
-<rect class="box main" x="10" y="80" width="170" height="70" rx="8"/><text x="95" y="106">A社の担当者</text><text class="sub" x="95" y="128">「担当者」の列を選択</text>
-<rect class="box" x="300" y="20" width="450" height="70" rx="8"/><text x="525" y="46">絞り込みを行わない（初期値）</text><text class="sub" x="525" y="68">A社・B社・C社の全員が選択肢に表示される</text>
-<rect class="box" x="300" y="130" width="450" height="70" rx="8"/><text x="525" y="156">ログインユーザーが所属する組織…</text><text class="sub" x="525" y="178">A社（と、その所属ユーザー）だけが表示される</text>
-<path class="line" marker-end="url(#mu1)" d="M180 105C240 105 240 55 298 55"/>
-<path class="line" marker-end="url(#mu1)" d="M180 125C240 125 240 165 298 165"/>
-</svg>
+<figure class="dg" data-dg="multiuser" role="group" aria-label="ユーザー・組織のフィルターの図">
+<div class="dg-row">
+<div class="dg-node c-teal main v"><i class="dg-i i-user"></i><div class="dg-t"><b>A社の担当者</b><small>「担当者」の列を選択</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-col wide2">
+<div class="dg-node c-amber"><i class="dg-i i-users"></i><div class="dg-t"><b>絞り込みを行わない（初期値）</b><small>A社・B社・C社の全員が選択肢に表示される</small></div></div>
+<div class="dg-node c-green"><i class="dg-i i-org"></i><div class="dg-t"><b>ログインユーザーが所属する組織…</b><small>A社（と、その所属ユーザー）だけが表示される</small></div></div>
+</div>
+</div>
+<figcaption>A社の担当者がユーザーの列を選択するとき、フィルターなしではA社・B社・C社の全員が表示される。フィルターありでは、A社のユーザーだけが表示される</figcaption>
+</figure>
 
 ## 背景
 元々Exmentでは、主に以下のような用途を想定していました。  

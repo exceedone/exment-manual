@@ -18,47 +18,29 @@ Exment 本体の [LINE連携](/ja/line)（社員に Exment の通知を送る機
 ## はじめての方へ
 システム管理者がインストールし、LINE のアカウントをつないで、機能を使うようにします。そのあと、担当者がタグとメッセージの型を作って送ります。
 
-<svg class="flow" viewBox="0 0 760 200" role="img" aria-label="SNS ツールの使いはじめ">
-<title>入れて「SNS ツール」を使う → セットアップ → LINE のアカウントを足す（チャネル ID・シークレット） → Webhook の URL を入れ、送信を使う → タグとメッセージの型 → シナリオ（ステップ配信） → 一斉配信：テスト送信のあと送る → 送信の記録とダッシュボード</title>
-<defs><marker id="sns0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="head" d="M0 0L10 5L0 10z"/></marker></defs>
-<rect class="box group" x="6" y="14" width="748" height="66" rx="10"/>
-<text class="left" x="18" y="38">システム</text>
-<text class="left" x="18" y="56">管理者</text>
-<rect class="box main" x="160" y="22" width="125" height="50" rx="8"/>
-<text x="222" y="38" style="font-size:13px">入れて「SNS</text>
-<text x="222" y="56" style="font-size:13px">ツール」を使う</text>
-<rect class="box" x="315" y="22" width="125" height="50" rx="8"/>
-<text x="378" y="47" style="font-size:13px">セットアップ</text>
-<path class="line" marker-end="url(#sns0)" d="M285 47H313"/>
-<rect class="box" x="470" y="22" width="125" height="50" rx="8"/>
-<text x="532" y="38" style="font-size:13px">LINE の</text>
-<text x="532" y="56" style="font-size:13px">アカウントを足す</text>
-<path class="line" marker-end="url(#sns0)" d="M440 47H468"/>
-<rect class="box" x="625" y="22" width="125" height="50" rx="8"/>
-<text x="688" y="38" style="font-size:13px">Webhook の URL、</text>
-<text x="688" y="56" style="font-size:13px">送信を使う</text>
-<path class="line" marker-end="url(#sns0)" d="M595 47H623"/>
-<rect class="box group" x="6" y="92" width="748" height="66" rx="10"/>
-<text class="left" x="18" y="116">SNS 担当・</text>
-<text class="left" x="18" y="134">SNS 送信者</text>
-<rect class="box" x="160" y="100" width="125" height="50" rx="8"/>
-<text x="222" y="116" style="font-size:13px">タグと</text>
-<text x="222" y="134" style="font-size:13px">メッセージの型</text>
-<rect class="box" x="315" y="100" width="125" height="50" rx="8"/>
-<text x="378" y="116" style="font-size:13px">シナリオ</text>
-<text x="378" y="134" style="font-size:13px">（ステップ配信）</text>
-<path class="line" marker-end="url(#sns0)" d="M285 125H313"/>
-<rect class="box" x="470" y="100" width="125" height="50" rx="8"/>
-<text x="532" y="116" style="font-size:13px">一斉配信：</text>
-<text x="532" y="134" style="font-size:13px">テストして送る</text>
-<path class="line" marker-end="url(#sns0)" d="M440 125H468"/>
-<rect class="box" x="625" y="100" width="125" height="50" rx="8"/>
-<text x="688" y="116" style="font-size:13px">送信の記録と</text>
-<text x="688" y="134" style="font-size:13px">ダッシュボード</text>
-<path class="line" marker-end="url(#sns0)" d="M595 125H623"/>
-<path class="line" marker-end="url(#sns0)" d="M688 72V86H222V98"/>
-<text class="sub" x="380" y="186">機能は最初は止まっています。「SNS へ送る」を使うようにするまで、何も送りません</text>
-</svg>
+<figure class="dg" data-dg="plugin_sns" role="group" aria-label="SNS ツールの使いはじめ">
+<div class="dg-group c-blue"><div class="dg-title"><i class="dg-i i-gear"></i>システム管理者</div><div class="dg-row">
+<div class="dg-node c-blue sm main"><i class="dg-i i-puzzle"></i><div class="dg-t"><b>入れて「SNS ツール」を使う</b></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-blue sm"><i class="dg-i i-wrench"></i><div class="dg-t"><b>セットアップ</b></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-blue sm"><i class="dg-i i-chat"></i><div class="dg-t"><b>LINE のアカウントを足す</b></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-blue sm"><i class="dg-i i-link"></i><div class="dg-t"><b>Webhook の URL、送信を使う</b></div></div>
+</div></div>
+<div class="dg-arrow down" aria-hidden="true"></div>
+<div class="dg-group c-teal"><div class="dg-title"><i class="dg-i i-users"></i>SNS 担当・SNS 送信者</div><div class="dg-row">
+<div class="dg-node c-teal sm"><i class="dg-i i-list"></i><div class="dg-t"><b>タグとメッセージの型</b></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-teal sm"><i class="dg-i i-flow"></i><div class="dg-t"><b>シナリオ</b><small>（ステップ配信）</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-teal sm"><i class="dg-i i-share"></i><div class="dg-t"><b>一斉配信：テストして送る</b></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-teal sm"><i class="dg-i i-chart"></i><div class="dg-t"><b>送信の記録とダッシュボード</b></div></div>
+</div></div>
+<div class="dg-foot box">機能は最初は止まっています。「SNS へ送る」を使うようにするまで、何も送りません</div>
+<figcaption>SNS ツールの使いはじめ</figcaption>
+</figure>
 
 ## やりたいことから探す
 | やりたいこと | 見るところ |

@@ -10,26 +10,25 @@ Web サーバーを 2 台以上にして、1 台が停止しても利用を続�
 ## はじめに
 このページでは、次のような構成を構築します。
 
-<svg class="flow" viewBox="0 0 760 300" role="img" aria-label="冗長化の構成の図">
-<title>ブラウザーからロードバランサーを通って 2 台の Web サーバーに分かれ、どちらの Web サーバーも同じデータベース、同じ S3、同じ Redis を使う</title>
-<defs><marker id="rd1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="head" d="M0 0L10 5L0 10z"/></marker></defs>
-<rect class="box" x="10" y="115" width="120" height="60" rx="8"/><text x="70" y="137">ブラウザー</text><text class="sub" x="70" y="157">利用者</text>
-<rect class="box" x="170" y="115" width="140" height="60" rx="8"/><text x="240" y="137">ロードバランサー</text><text class="sub" x="240" y="157">ALB など</text>
-<rect class="box main" x="350" y="40" width="150" height="70" rx="8"/><text x="425" y="66">Web サーバー 1</text><text class="sub" x="425" y="88">Exment</text>
-<rect class="box main" x="350" y="180" width="150" height="70" rx="8"/><text x="425" y="206">Web サーバー 2</text><text class="sub" x="425" y="228">Exment（同じ版・同じ .env）</text>
-<rect class="box" x="570" y="20" width="180" height="60" rx="8"/><text x="660" y="42">データベース</text><text class="sub" x="660" y="62">MySQL・MariaDB など</text>
-<rect class="box" x="570" y="115" width="180" height="60" rx="8"/><text x="660" y="137">ファイル（S3）</text><text class="sub" x="660" y="157">添付・バックアップ・プラグイン</text>
-<rect class="box" x="570" y="210" width="180" height="60" rx="8"/><text x="660" y="232">Redis</text><text class="sub" x="660" y="252">セッション・キャッシュ</text>
-<path class="line" marker-end="url(#rd1)" d="M130 145H168"/>
-<path class="line" marker-end="url(#rd1)" d="M310 140C330 140 330 75 348 75"/>
-<path class="line" marker-end="url(#rd1)" d="M310 150C330 150 330 215 348 215"/>
-<path class="line" marker-end="url(#rd1)" d="M500 70C535 70 535 50 568 50"/>
-<path class="line" marker-end="url(#rd1)" d="M500 80C535 80 535 140 568 140"/>
-<path class="line" marker-end="url(#rd1)" d="M500 90C540 90 540 235 568 235"/>
-<path class="line" marker-end="url(#rd1)" d="M500 205C535 205 535 55 568 55"/>
-<path class="line" marker-end="url(#rd1)" d="M500 215C535 215 535 150 568 150"/>
-<path class="line" marker-end="url(#rd1)" d="M500 225C535 225 535 240 568 240"/>
-</svg>
+<figure class="dg" data-dg="redundant" role="group" aria-label="冗長化の構成の図">
+<div class="dg-row">
+<div class="dg-node c-teal h"><i class="dg-i i-globe"></i><div class="dg-t"><b>ブラウザー</b><small>利用者</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-gray h"><i class="dg-i i-share"></i><div class="dg-t"><b>ロードバランサー</b><small>ALB など</small></div></div>
+</div>
+<div class="dg-arrow down" aria-hidden="true"></div>
+<div class="dg-row">
+<div class="dg-node c-blue main"><i class="dg-i i-server"></i><div class="dg-t"><b>Web サーバー 1</b><small>Exment</small></div></div>
+<div class="dg-node c-blue main"><i class="dg-i i-server"></i><div class="dg-t"><b>Web サーバー 2</b><small>Exment（同じ版・同じ .env）</small></div></div>
+</div>
+<div class="dg-arrow down" aria-hidden="true"></div>
+<div class="dg-row">
+<div class="dg-node c-green"><i class="dg-i i-data"></i><div class="dg-t"><b>データベース</b><small>MySQL・MariaDB など</small></div></div>
+<div class="dg-node c-green"><i class="dg-i i-file"></i><div class="dg-t"><b>ファイル（S3）</b><small>添付・バックアップ・プラグイン</small></div></div>
+<div class="dg-node c-green"><i class="dg-i i-clock"></i><div class="dg-t"><b>Redis</b><small>セッション・キャッシュ</small></div></div>
+</div>
+<figcaption>ブラウザーからロードバランサーを通って 2 台の Web サーバーに分かれ、どちらの Web サーバーも同じデータベース、同じ S3、同じ Redis を使う</figcaption>
+</figure>
 
 ### 冗長化する際に考慮すること
 Web サーバーが 1 台（シングル構成）の場合と異なり、次の点を考慮する必要があります。

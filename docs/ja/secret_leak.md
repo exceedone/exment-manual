@@ -5,19 +5,22 @@
 ※コマンドの一部（`exment:app-key`）は、Exment v7.3.3 以降で使えます。ログの管理・暗号化の列は v7.3.0 以降です。古い版のときは、先に[アップデート](/ja/update)を考えてください。  
 ※漏れたかどうかがはっきりしないときも、「漏れた」として進めるのがおすすめです。秘密を入れかえても、困ることはほとんどありません。
 
-<svg class="flow" viewBox="0 0 760 150" role="img" aria-label="秘密が漏れたかもしれないときの流れ">
-<title>止める、入れかえる、ログで確かめる、キャッシュとバックアップを片づける、知らせて記録する</title>
-<defs><marker id="sl1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="head" d="M0 0L10 5L0 10z"/></marker></defs>
-<rect class="box" x="10" y="30" width="130" height="80" rx="8"/><text x="75" y="56">1. 止める</text><text class="sub" x="75" y="82">メンテナンスモード</text>
-<rect class="box main" x="164" y="30" width="130" height="80" rx="8"/><text x="229" y="56">2. 入れかえる</text><text class="sub" x="229" y="82">鍵・パスワード</text>
-<rect class="box" x="318" y="30" width="130" height="80" rx="8"/><text x="383" y="56">3. 確かめる</text><text class="sub" x="383" y="82">ログ</text>
-<rect class="box" x="472" y="30" width="130" height="80" rx="8"/><text x="537" y="56">4. 片づける</text><text class="sub" x="537" y="82">キャッシュ・バックアップ</text>
-<rect class="box" x="626" y="30" width="124" height="80" rx="8"/><text x="688" y="56">5. 知らせる</text><text class="sub" x="688" y="82">使う人・記録</text>
-<path class="line" marker-end="url(#sl1)" d="M140 70H162"/>
-<path class="line" marker-end="url(#sl1)" d="M294 70H316"/>
-<path class="line" marker-end="url(#sl1)" d="M448 70H470"/>
-<path class="line" marker-end="url(#sl1)" d="M602 70H624"/>
-</svg>
+<figure class="dg" data-dg="secret_leak" role="group" aria-label="秘密が漏れたかもしれないときの流れ">
+<div class="dg-row">
+<div class="dg-node c-amber"><i class="dg-n corner">1</i><i class="dg-i i-warn"></i><div class="dg-t"><b>止める</b><small>メンテナンスモード</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-blue main"><i class="dg-n corner">2</i><i class="dg-i i-key"></i><div class="dg-t"><b>入れかえる</b><small>鍵・パスワード</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-blue"><i class="dg-n corner">3</i><i class="dg-i i-search"></i><div class="dg-t"><b>確かめる</b><small>ログ</small></div></div>
+</div>
+<div class="dg-arrow down" aria-hidden="true"></div>
+<div class="dg-row">
+<div class="dg-node c-gray"><i class="dg-n corner">4</i><i class="dg-i i-box"></i><div class="dg-t"><b>片づける</b><small>キャッシュ・バックアップ</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-green"><i class="dg-n corner">5</i><i class="dg-i i-bell"></i><div class="dg-t"><b>知らせる</b><small>使う人・記録</small></div></div>
+</div>
+<figcaption>止める、入れかえる、ログで確かめる、キャッシュとバックアップを片づける、知らせて記録する</figcaption>
+</figure>
 
 | したいこと | 見るところ |
 |---|---|

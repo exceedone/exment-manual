@@ -16,39 +16,26 @@
 - 入社・退社の手続きのやることを、担当ごとに進めたいところ。
 
 ## 仕事の流れ
-<svg class="flow" viewBox="0 0 760 252" role="img" aria-label="仕事の流れ">
-<title>社員名簿に登録する → 上長の列に上長を入れる → 名簿で人を探す → 自分のやることを完了にする → 部下の項目と手続きを見る → 人数・入退社・進み具合を見る</title>
-<defs><marker id="wf3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="head" d="M0 0L10 5L0 10z"/></marker></defs>
-<rect class="box group" x="6" y="14" width="748" height="66" rx="10"/>
-<text class="left" x="18" y="47">人事</text>
-<rect class="box main" x="160" y="22" width="150" height="50" rx="8"/>
-<text x="235" y="38" style="font-size:13px">社員名簿に</text>
-<text x="235" y="56" style="font-size:13px">登録する</text>
-<rect class="box" x="340" y="22" width="150" height="50" rx="8"/>
-<text x="415" y="38" style="font-size:13px">上長の列に</text>
-<text x="415" y="56" style="font-size:13px">上長を入れる</text>
-<path class="line" marker-end="url(#wf3)" d="M310 47H338"/>
-<rect class="box group" x="6" y="92" width="748" height="66" rx="10"/>
-<text class="left" x="18" y="125">社員</text>
-<rect class="box" x="160" y="100" width="150" height="50" rx="8"/>
-<text x="235" y="116" style="font-size:13px">名簿で</text>
-<text x="235" y="134" style="font-size:13px">人を探す</text>
-<rect class="box" x="340" y="100" width="150" height="50" rx="8"/>
-<text x="415" y="116" style="font-size:13px">自分のやることを</text>
-<text x="415" y="134" style="font-size:13px">完了にする</text>
-<path class="line" marker-end="url(#wf3)" d="M310 125H338"/>
-<rect class="box group" x="6" y="170" width="748" height="66" rx="10"/>
-<text class="left" x="18" y="203">上長・人事</text>
-<rect class="box" x="160" y="178" width="150" height="50" rx="8"/>
-<text x="235" y="194" style="font-size:13px">部下の項目と</text>
-<text x="235" y="212" style="font-size:13px">手続きを見る</text>
-<rect class="box" x="340" y="178" width="150" height="50" rx="8"/>
-<text x="415" y="194" style="font-size:13px">人数・入退社・</text>
-<text x="415" y="212" style="font-size:13px">進み具合を見る</text>
-<path class="line" marker-end="url(#wf3)" d="M310 203H338"/>
-<path class="line" marker-end="url(#wf3)" d="M415 72V86H235V98"/>
-<path class="line" marker-end="url(#wf3)" d="M415 150V164H235V176"/>
-</svg>
+<figure class="dg" data-dg="plugin_hr" role="group" aria-label="仕事の流れ">
+<div class="dg-group c-blue"><div class="dg-title"><i class="dg-i i-idcard"></i>人事</div><div class="dg-row">
+<div class="dg-node c-blue sm main"><i class="dg-i i-list"></i><div class="dg-t"><b>社員名簿に登録する</b></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-blue sm"><i class="dg-i i-org"></i><div class="dg-t"><b>上長の列に上長を入れる</b></div></div>
+</div></div>
+<div class="dg-arrow down" aria-hidden="true"></div>
+<div class="dg-group c-teal"><div class="dg-title"><i class="dg-i i-user"></i>社員</div><div class="dg-row">
+<div class="dg-node c-teal sm"><i class="dg-i i-search"></i><div class="dg-t"><b>名簿で人を探す</b></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-teal sm"><i class="dg-i i-check"></i><div class="dg-t"><b>自分のやることを完了にする</b></div></div>
+</div></div>
+<div class="dg-arrow down" aria-hidden="true"></div>
+<div class="dg-group c-green"><div class="dg-title"><i class="dg-i i-users"></i>上長・人事</div><div class="dg-row">
+<div class="dg-node c-green sm"><i class="dg-i i-eye"></i><div class="dg-t"><b>部下の項目と手続きを見る</b></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-green sm"><i class="dg-i i-chart"></i><div class="dg-t"><b>人数・入退社・進み具合を見る</b></div></div>
+</div></div>
+<figcaption>仕事の流れ</figcaption>
+</figure>
 
 ## やりたいことから探す
 | やりたいこと | 見るところ |

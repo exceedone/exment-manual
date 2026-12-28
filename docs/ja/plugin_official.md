@@ -18,44 +18,29 @@
 ## 選び方
 どの業務をしたいかで選びます。業務アプリのプラグインは、先にそのパックを入れてください（プラグインの「最初の設定」に書いてあります）。
 
-<svg class="flow" viewBox="0 0 760 278" role="img" aria-label="公式プラグインとパックを入れる順番">
-<title>やりたい業務を決める → このページの表で選ぶ → パックを入れる（機能の管理） → 業務アプリのプラグインを入れる → 使う人を役割グループに入れる → 同期・連携のプラグインを入れる → 動かして確かめる</title>
-<defs><marker id="of1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="head" d="M0 0L10 5L0 10z"/></marker></defs>
-<rect class="box group" x="6" y="14" width="748" height="66" rx="10"/>
-<text class="left" x="18" y="47">決める</text>
-<rect class="box main" x="160" y="22" width="280" height="50" rx="8"/>
-<text x="300" y="38" style="font-size:13px">やりたい業務を</text>
-<text x="300" y="56" style="font-size:13px">決める</text>
-<rect class="box" x="470" y="22" width="280" height="50" rx="8"/>
-<text x="610" y="38" style="font-size:13px">このページの</text>
-<text x="610" y="56" style="font-size:13px">表で選ぶ</text>
-<path class="line" marker-end="url(#of1)" d="M440 47H468"/>
-<rect class="box group" x="6" y="92" width="748" height="66" rx="10"/>
-<text class="left" x="18" y="125">システム管理者</text>
-<rect class="box" x="160" y="100" width="177" height="50" rx="8"/>
-<text x="248" y="116" style="font-size:13px">パックを入れる</text>
-<text x="248" y="134" style="font-size:13px">（機能の管理）</text>
-<rect class="box" x="367" y="100" width="177" height="50" rx="8"/>
-<text x="455" y="116" style="font-size:13px">業務アプリの</text>
-<text x="455" y="134" style="font-size:13px">プラグインを入れる</text>
-<path class="line" marker-end="url(#of1)" d="M337 125H365"/>
-<rect class="box" x="573" y="100" width="177" height="50" rx="8"/>
-<text x="662" y="116" style="font-size:13px">使う人を</text>
-<text x="662" y="134" style="font-size:13px">役割グループに入れる</text>
-<path class="line" marker-end="url(#of1)" d="M543 125H571"/>
-<rect class="box group" x="6" y="170" width="748" height="66" rx="10"/>
-<text class="left" x="18" y="203">外とつなぐとき</text>
-<rect class="box" x="160" y="178" width="280" height="50" rx="8"/>
-<text x="300" y="194" style="font-size:13px">同期・連携の</text>
-<text x="300" y="212" style="font-size:13px">プラグインを入れる</text>
-<rect class="box" x="470" y="178" width="280" height="50" rx="8"/>
-<text x="610" y="194" style="font-size:13px">動かして</text>
-<text x="610" y="212" style="font-size:13px">確かめる</text>
-<path class="line" marker-end="url(#of1)" d="M440 203H468"/>
-<path class="line" marker-end="url(#of1)" d="M610 72V86H248V98"/>
-<path class="line" marker-end="url(#of1)" d="M662 150V164H300V176"/>
-<text class="sub" x="380" y="264">パックの要らないプラグイン（プロジェクト管理・サポートデスク・Groupware）は、パックを飛ばします</text>
-</svg>
+<figure class="dg" data-dg="plugin_official" role="group" aria-label="公式プラグインとパックを入れる順番">
+<div class="dg-group c-blue"><div class="dg-title"><i class="dg-i i-search"></i>決める</div><div class="dg-row">
+<div class="dg-node c-blue sm main"><i class="dg-i i-flag"></i><div class="dg-t"><b>やりたい業務を決める</b></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-blue sm"><i class="dg-i i-list"></i><div class="dg-t"><b>このページの表で選ぶ</b></div></div>
+</div></div>
+<div class="dg-arrow down" aria-hidden="true"></div>
+<div class="dg-group c-teal"><div class="dg-title"><i class="dg-i i-gear"></i>システム管理者</div><div class="dg-row">
+<div class="dg-node c-teal sm"><i class="dg-i i-zip"></i><div class="dg-t"><b>パックを入れる</b><small>（機能の管理）</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-teal sm"><i class="dg-i i-puzzle"></i><div class="dg-t"><b>業務アプリのプラグインを入れる</b></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-teal sm"><i class="dg-i i-users"></i><div class="dg-t"><b>使う人を役割グループに入れる</b></div></div>
+</div></div>
+<div class="dg-arrow down" aria-hidden="true"></div>
+<div class="dg-group c-violet"><div class="dg-title"><i class="dg-i i-link"></i>外とつなぐとき</div><div class="dg-row">
+<div class="dg-node c-violet sm"><i class="dg-i i-plug"></i><div class="dg-t"><b>同期・連携のプラグインを入れる</b></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-violet sm"><i class="dg-i i-check"></i><div class="dg-t"><b>動かして確かめる</b></div></div>
+</div></div>
+<div class="dg-foot box">パックの要らないプラグイン（プロジェクト管理・サポートデスク・Groupware）は、パックを飛ばします</div>
+<figcaption>公式プラグインとパックを入れる順番</figcaption>
+</figure>
 
 ## 業務アプリ
 | プラグイン | できること | 使うパック | 版 | 料金 |

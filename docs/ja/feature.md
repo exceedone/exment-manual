@@ -178,19 +178,22 @@ EXMENT_FEATURES_LOCKED=file_server,studio
 ## 利用可否の判定順序
 利用できるかどうかは、次の1〜4の順に判定されます。後の段階の設定で、前の段階の設定の範囲を超えて許可を広げることはできません。
 
-<svg class="flow" viewBox="0 0 760 120" role="img" aria-label="機能を使えるかどうかを決める順番">
-<title>サーバーの設定、サイトの使う・使わない、使える人、機能の中の権限の順に確かめ、全部を通ったときだけ使える</title>
-<defs><marker id="ft1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="head" d="M0 0L10 5L0 10z"/></marker></defs>
-<rect class="box" x="10" y="24" width="150" height="72" rx="8"/><text x="85" y="48">1. サーバー</text><text class="sub" x="85" y="72">FEATURES_LOCKED</text>
-<rect class="box" x="186" y="24" width="150" height="72" rx="8"/><text x="261" y="48">2. 使う／使わない</text><text class="sub" x="261" y="72">この画面</text>
-<rect class="box" x="362" y="24" width="150" height="72" rx="8"/><text x="437" y="48">3. 使える人</text><text class="sub" x="437" y="72">役割グループ</text>
-<rect class="box" x="538" y="24" width="120" height="72" rx="8"/><text x="598" y="48">4. 機能の中</text><text class="sub" x="598" y="72">テーブルの権限など</text>
-<rect class="box main" x="684" y="24" width="66" height="72" rx="8"/><text x="717" y="60">使える</text>
-<path class="line" marker-end="url(#ft1)" d="M160 60H184"/>
-<path class="line" marker-end="url(#ft1)" d="M336 60H360"/>
-<path class="line" marker-end="url(#ft1)" d="M512 60H536"/>
-<path class="line" marker-end="url(#ft1)" d="M658 60H682"/>
-</svg>
+<figure class="dg" data-dg="feature" role="group" aria-label="機能を使えるかどうかを決める順番">
+<div class="dg-row">
+<div class="dg-node c-gray"><i class="dg-n corner">1</i><i class="dg-i i-server"></i><div class="dg-t"><b>サーバー</b><small>FEATURES_<wbr>LOCKED</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-blue"><i class="dg-n corner">2</i><i class="dg-i i-gear"></i><div class="dg-t"><b>使う／使わない</b><small>この画面</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-teal"><i class="dg-n corner">3</i><i class="dg-i i-users"></i><div class="dg-t"><b>使える人</b><small>役割グループ</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-violet"><i class="dg-n corner">4</i><i class="dg-i i-shield"></i><div class="dg-t"><b>機能の中</b><small>テーブルの権限など</small></div></div>
+</div>
+<div class="dg-arrow down" aria-hidden="true"></div>
+<div class="dg-row">
+<div class="dg-node c-green main"><i class="dg-i i-check"></i><div class="dg-t"><b>使える</b></div></div>
+</div>
+<figcaption>サーバーの設定、サイトの使う・使わない、使える人、機能の中の権限の順に確かめ、全部を通ったときだけ使える</figcaption>
+</figure>
 
 1. **サーバーの設定**：`EXMENT_FEATURES_LOCKED`に指定した機能は、利用できません。
 2. **サイトの「使う」「使わない」**：「使わない」の機能は、どのユーザーも利用できません。

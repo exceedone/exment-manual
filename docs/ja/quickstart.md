@@ -8,7 +8,22 @@ Exment を自社のサーバーにインストールし、最初のデータを�
 
 </div>
 
-<div><svg class="flow-tall" viewBox="0 0 360 561" role="img" aria-label="使い始めるまでの 5 つの手順。1 インストール、2 初期設定、3 テーブルと列を作る、4 ユーザーと権限を決める、5 データを入れて使う。"><rect width="360" height="561" rx="12" fill="#ffffff"/><rect x="14" y="14" width="332" height="80" rx="10" fill="#eef4ff" stroke="#1d5fd6" stroke-width="1.5"/><circle cx="36" cy="34" r="13" fill="#1d5fd6"/><text x="36" y="39" font-size="15" fill="#ffffff" font-weight="700" text-anchor="middle">1</text><text x="58" y="39" font-size="16" fill="#0f2150" font-weight="700">インストール</text><text x="58" y="61" font-size="14" fill="#0f172a">サーバーにインストールする</text><text x="58" y="82" font-size="14" fill="#0f172a">（インフラ担当者）</text><path d="M180 97V109" stroke="#0f2150" stroke-width="2.5" fill="none"/><path d="M173 107h14l-7 9z" fill="#0f2150"/><rect x="14" y="118" width="332" height="80" rx="10" fill="#eef4ff" stroke="#1d5fd6" stroke-width="1.5"/><circle cx="36" cy="138" r="13" fill="#1d5fd6"/><text x="36" y="143" font-size="15" fill="#ffffff" font-weight="700" text-anchor="middle">2</text><text x="58" y="143" font-size="16" fill="#0f2150" font-weight="700">初期設定</text><text x="58" y="165" font-size="14" fill="#0f172a">サイト名と、最初の管理者を</text><text x="58" y="186" font-size="14" fill="#0f172a">決める（管理者）</text><path d="M180 201V213" stroke="#0f2150" stroke-width="2.5" fill="none"/><path d="M173 211h14l-7 9z" fill="#0f2150"/><rect x="14" y="222" width="332" height="80" rx="10" fill="#eef4ff" stroke="#127f8e" stroke-width="1.5"/><circle cx="36" cy="242" r="13" fill="#127f8e"/><text x="36" y="247" font-size="15" fill="#ffffff" font-weight="700" text-anchor="middle">3</text><text x="58" y="247" font-size="16" fill="#0f2150" font-weight="700">テーブルと列を作る</text><text x="58" y="269" font-size="14" fill="#0f172a">入れたいデータの表を作る</text><text x="58" y="290" font-size="14" fill="#0f172a">（管理者）</text><path d="M180 305V317" stroke="#0f2150" stroke-width="2.5" fill="none"/><path d="M173 315h14l-7 9z" fill="#0f2150"/><rect x="14" y="326" width="332" height="80" rx="10" fill="#eef4ff" stroke="#1d5fd6" stroke-width="1.5"/><circle cx="36" cy="346" r="13" fill="#1d5fd6"/><text x="36" y="351" font-size="15" fill="#ffffff" font-weight="700" text-anchor="middle">4</text><text x="58" y="351" font-size="16" fill="#0f2150" font-weight="700">ユーザーと権限を決める</text><text x="58" y="373" font-size="14" fill="#0f172a">だれが見られるか、直せるか</text><text x="58" y="394" font-size="14" fill="#0f172a">（管理者）</text><path d="M180 409V421" stroke="#0f2150" stroke-width="2.5" fill="none"/><path d="M173 419h14l-7 9z" fill="#0f2150"/><rect x="14" y="430" width="332" height="59" rx="10" fill="#eef4ff" stroke="#127f8e" stroke-width="1.5"/><circle cx="36" cy="450" r="13" fill="#127f8e"/><text x="36" y="455" font-size="15" fill="#ffffff" font-weight="700" text-anchor="middle">5</text><text x="58" y="455" font-size="16" fill="#0f2150" font-weight="700">データを入れて使う</text><text x="58" y="477" font-size="14" fill="#0f172a">ユーザーが登録・検索する</text><text x="14" y="513" font-size="14" fill="#0f172a">まず 1 人で試すなら、4 はあとでも</text><text x="14" y="534" font-size="14" fill="#0f172a">かまいません。</text></svg></div>
+<div><figure class="dg" data-dg="quickstart_steps" role="group" aria-label="使い始めるまでの 5 つの手順。1 インストール、2 初期設定、3 テーブルと列を作る、4 ユーザーと権限を決める、5 データを入れて使う。">
+<div class="dg-row">
+<div class="dg-node c-gray"><i class="dg-n corner">1</i><i class="dg-i i-server"></i><div class="dg-t"><b>インストール</b><small>サーバーにインストールする（インフラ担当者）</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-blue"><i class="dg-n corner">2</i><i class="dg-i i-gear"></i><div class="dg-t"><b>初期設定</b><small>サイト名と、最初の管理者を決める（管理者）</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-blue"><i class="dg-n corner">3</i><i class="dg-i i-table"></i><div class="dg-t"><b>テーブルと列を作る</b><small>入れたいデータの表を作る（管理者）</small></div></div>
+</div>
+<div class="dg-arrow down" aria-hidden="true"></div>
+<div class="dg-row">
+<div class="dg-node c-blue"><i class="dg-n corner">4</i><i class="dg-i i-users"></i><div class="dg-t"><b>ユーザーと権限を決める</b><small>だれが見られるか、直せるか（管理者）</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-green main"><i class="dg-n corner">5</i><i class="dg-i i-check"></i><div class="dg-t"><b>データを入れて使う</b><small>ユーザーが登録・検索する</small></div></div>
+</div>
+<div class="dg-foot box">まず 1 人で試すなら、4 はあとでもかまいません。</div>
+</figure></div>
 
 > **サーバーを用意せずに使いたい場合**  
 > インストール不要で使える **Exment SaaS** もあります（サーバーの準備とインストールは不要です）。まず試してみたい場合は、[デモ](https://exment.net/demo-env/)をご利用ください。詳しくは[料金・サポート](https://exment.net/plan/)をご覧ください。

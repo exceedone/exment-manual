@@ -88,22 +88,23 @@ Hay 6 estados:
 
 Nuevo → Abierto → Esperando al cliente / En espera (interno) → Resuelto → Cerrado
 
-<svg class="flow" viewBox="0 0 760 170" role="img" aria-label="Flujo de los estados de un ticket">
-<title>De Nuevo a Abierto. De Abierto pasa a Esperando al cliente o En espera, y vuelve a Abierto. De Abierto a Resuelto, y de Resuelto a Cerrado a los 7 días. Si el cliente escribe, vuelve a Abierto</title>
-<defs><marker id="sd1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="head" d="M0 0L10 5L0 10z"/></marker></defs>
-<rect class="box" x="10" y="20" width="120" height="60" rx="8"/><text x="70" y="44">Nuevo</text><text class="sub" x="70" y="64">Correo, formulario</text>
-<rect class="box main" x="180" y="20" width="130" height="60" rx="8"/><text x="245" y="44">Abierto</text><text class="sub" x="245" y="64">El agente responde</text>
-<rect class="box" x="180" y="110" width="130" height="50" rx="8"/><text x="245" y="130">Esperando, en espera</text><text class="sub" x="245" y="148">Aviso a 3 días, resuelto a 7</text>
-<rect class="box" x="370" y="20" width="130" height="60" rx="8"/><text x="435" y="44">Resuelto</text><text class="sub" x="435" y="64">Pregunta satisfacción</text>
-<rect class="box" x="560" y="20" width="130" height="60" rx="8"/><text x="625" y="44">Cerrado</text><text class="sub" x="625" y="64">7 días tras resolver</text>
-<path class="line" marker-end="url(#sd1)" d="M130 50H178"/>
-<path class="line" marker-end="url(#sd1)" d="M225 80V108"/>
-<path class="line" marker-end="url(#sd1)" d="M265 108V82"/>
-<path class="line" marker-end="url(#sd1)" d="M310 50H368"/>
-<path class="line" marker-end="url(#sd1)" d="M500 50H558"/>
-<path class="line" marker-end="url(#sd1)" d="M435 20V8H245V18"/>
-<text class="sub" x="340" y="14">Si el cliente escribe, vuelve a Abierto</text>
-</svg>
+<figure class="dg" data-dg="ticket_status" role="group" aria-label="Flujo de los estados de un ticket">
+<div class="dg-row">
+<div class="dg-node c-teal v"><i class="dg-i i-mail"></i><div class="dg-t"><b>Nuevo</b><small>Correo, formulario</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-col wide">
+<div class="dg-node c-blue main v"><i class="dg-i i-chat"></i><div class="dg-t"><b>Abierto</b><small>El agente responde</small></div></div>
+<div class="dg-arrow both" aria-hidden="true"></div>
+<div class="dg-node c-amber v"><i class="dg-i i-clock"></i><div class="dg-t"><b>Esperando, en espera</b><small>Aviso a 3 días, resuelto a 7</small></div></div>
+</div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-green v"><i class="dg-i i-check"></i><div class="dg-t"><b>Resuelto</b><small>Pregunta satisfacción</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-gray v"><i class="dg-i i-lock"></i><div class="dg-t"><b>Cerrado</b><small>7 días tras resolver</small></div></div>
+</div>
+<div class="dg-foot box"><i class="dg-i sm i-back"></i> Si el cliente escribe, vuelve a Abierto</div>
+<figcaption>De Nuevo a Abierto. De Abierto pasa a Esperando al cliente o En espera, y vuelve a Abierto. De Abierto a Resuelto, y de Resuelto a Cerrado a los 7 días. Si el cliente escribe, vuelve a Abierto</figcaption>
+</figure>
 
 - Los tickets que llegan por correo o por el formulario de recepción empiezan como "Nuevo". Cuando el agente responde al cliente, pasan a "Abierto". Los tickets que registra un agente empiezan como "Abierto".
 - Con "Estado después de enviar" del cuadro de respuesta, el estado cambia al enviar (por ejemplo, "Esperando al cliente" después de hacer una pregunta al cliente).

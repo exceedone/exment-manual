@@ -20,28 +20,19 @@ Notices:
 - Companies that do not want to miss the cancel notice deadline of contracts with auto renewal.
 
 ## Flow of the work
-<svg class="flow" viewBox="0 0 760 122" role="img" aria-label="Flow of the work">
-<title>Register it(end date, PDF) → Approval (request→ check → decide) → Notices 90 and30 days before → Keep itor end it</title>
-<defs><marker id="wf7" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="head" d="M0 0L10 5L0 10z"/></marker></defs>
-<rect class="box group" x="6" y="14" width="748" height="66" rx="10"/>
-<text class="left" x="18" y="47">Contract</text>
-<rect class="box main" x="160" y="22" width="125" height="50" rx="8"/>
-<text x="222" y="38" style="font-size:13px">Register it</text>
-<text x="222" y="56" style="font-size:13px">(end date, PDF)</text>
-<rect class="box" x="315" y="22" width="125" height="50" rx="8"/>
-<text x="378" y="38" style="font-size:13px">Approval (request</text>
-<text x="378" y="56" style="font-size:13px">→ check → decide)</text>
-<path class="line" marker-end="url(#wf7)" d="M285 47H313"/>
-<rect class="box" x="470" y="22" width="125" height="50" rx="8"/>
-<text x="532" y="38" style="font-size:13px">Notices 90 and</text>
-<text x="532" y="56" style="font-size:13px">30 days before</text>
-<path class="line" marker-end="url(#wf7)" d="M440 47H468"/>
-<rect class="box" x="625" y="22" width="125" height="50" rx="8"/>
-<text x="688" y="38" style="font-size:13px">Keep it</text>
-<text x="688" y="56" style="font-size:13px">or end it</text>
-<path class="line" marker-end="url(#wf7)" d="M595 47H623"/>
-<text class="sub" x="380" y="108">Revisions and memorandums are added to &quot;Contract revisions and memorandums&quot;</text>
-</svg>
+<figure class="dg" data-dg="pack_contract" role="group" aria-label="Flow of the work">
+<div class="dg-group c-blue"><div class="dg-title"><i class="dg-i i-file"></i>Contract</div><div class="dg-row">
+<div class="dg-node c-blue sm main"><i class="dg-i i-pencil"></i><div class="dg-t"><b>Register it</b><small>(end date, PDF)</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-blue sm"><i class="dg-i i-shield"></i><div class="dg-t"><b>Approval</b><small>(request → check → decide)</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-blue sm"><i class="dg-i i-bell"></i><div class="dg-t"><b>Notices 90 and 30 days before</b></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-blue sm"><i class="dg-i i-flag"></i><div class="dg-t"><b>Keep it or end it</b></div></div>
+</div></div>
+<div class="dg-foot box">Revisions and memorandums are added to "Contract revisions and memorandums"</div>
+<figcaption>Flow of the work</figcaption>
+</figure>
 
 ## First settings
 1. Put the users in the role group of the pack.

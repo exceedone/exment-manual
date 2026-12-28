@@ -8,16 +8,17 @@ Exment sends it to a Teams **workflow** (Power Automate), and the workflow posts
 - The subject and the body of the notification template are used in the language of the person ([User language](/user_locale))
 - The Teams account is the person's **e-mail address** in Exment
 
-<svg class="flow" viewBox="0 0 760 150" role="img" aria-label="How a notification reaches a Teams chat">
-<title>An Exment notification is sent to the URL of a Teams workflow, and the workflow posts it to the person's chat as the Flow bot</title>
-<defs><marker id="tm1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="head" d="M0 0L10 5L0 10z"/></marker></defs>
-<rect class="box" x="10" y="30" width="200" height="80" rx="8"/><text x="110" y="56">Exment notification</text><text class="sub" x="110" y="82">action "Teams (personal)"</text>
-<rect class="box main" x="280" y="30" width="200" height="80" rx="8"/><text x="380" y="56">Teams workflow</text><text class="sub" x="380" y="82">webhook request received</text>
-<rect class="box" x="550" y="30" width="200" height="80" rx="8"/><text x="650" y="56">The person's chat</text><text class="sub" x="650" y="82">a card from the Flow bot</text>
-<path class="line" marker-end="url(#tm1)" d="M210 70H278"/>
-<path class="line" marker-end="url(#tm1)" d="M480 70H548"/>
-<text class="sub" x="380" y="135">The recipient is the Exment user's email address (= the Teams account)</text>
-</svg>
+<figure class="dg" data-dg="notify_teams" role="group" aria-label="How a notification reaches a Teams chat">
+<div class="dg-row">
+<div class="dg-node c-blue"><i class="dg-i i-bell"></i><div class="dg-t"><b>Exment notification</b><small>action "Teams (personal)"</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-violet main"><i class="dg-i i-flow"></i><div class="dg-t"><b>Teams workflow</b><small>webhook request received</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-green"><i class="dg-i i-chat"></i><div class="dg-t"><b>The person's chat</b><small>a card from the Flow bot</small></div></div>
+</div>
+<div class="dg-foot box">The recipient is the Exment user's email address (= the Teams account)</div>
+<figcaption>An Exment notification is sent to the URL of a Teams workflow, and the workflow posts it to the person's chat as the Flow bot</figcaption>
+</figure>
 
 > The way to post to a channel used until now ([Webhook](/notify_webhook), Microsoft Teams) relies on the Office 365 connectors, which Microsoft is retiring. The same workflow can post to a channel too (see "To a channel" below).
 

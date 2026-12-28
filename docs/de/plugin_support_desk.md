@@ -88,22 +88,23 @@ Es gibt diese 6 Status.
 
 Neu → In Bearbeitung → Warten auf Kunden / Zurückgestellt (intern) → Gelöst → Geschlossen
 
-<svg class="flow" viewBox="0 0 760 170" role="img" aria-label="Ablauf der Status eines Tickets">
-<title>Von Neu zu In Bearbeitung. Von In Bearbeitung zu Warten auf Kunden oder Zurückgestellt und wieder zurück zu In Bearbeitung. Von In Bearbeitung zu Gelöst, von Gelöst nach 7 Tagen zu Geschlossen. Wenn der Kunde schreibt, geht es zurück zu In Bearbeitung</title>
-<defs><marker id="sd1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="head" d="M0 0L10 5L0 10z"/></marker></defs>
-<rect class="box" x="10" y="20" width="120" height="60" rx="8"/><text x="70" y="44">Neu</text><text class="sub" x="70" y="64">E-Mail, Formular</text>
-<rect class="box main" x="180" y="20" width="130" height="60" rx="8"/><text x="245" y="44">In Bearbeitung</text><text class="sub" x="245" y="64">Bearbeiter antwortet</text>
-<rect class="box" x="180" y="110" width="130" height="50" rx="8"/><text x="245" y="130">Warten, zurückgestellt</text><text class="sub" x="245" y="148">3 T. Erinnerung, 7 T. gelöst</text>
-<rect class="box" x="370" y="20" width="130" height="60" rx="8"/><text x="435" y="44">Gelöst</text><text class="sub" x="435" y="64">Zufriedenheit erfragen</text>
-<rect class="box" x="560" y="20" width="130" height="60" rx="8"/><text x="625" y="44">Geschlossen</text><text class="sub" x="625" y="64">7 Tage nach Lösung</text>
-<path class="line" marker-end="url(#sd1)" d="M130 50H178"/>
-<path class="line" marker-end="url(#sd1)" d="M225 80V108"/>
-<path class="line" marker-end="url(#sd1)" d="M265 108V82"/>
-<path class="line" marker-end="url(#sd1)" d="M310 50H368"/>
-<path class="line" marker-end="url(#sd1)" d="M500 50H558"/>
-<path class="line" marker-end="url(#sd1)" d="M435 20V8H245V18"/>
-<text class="sub" x="340" y="14">Kunde schreibt: zurück zu In Bearbeitung</text>
-</svg>
+<figure class="dg" data-dg="ticket_status" role="group" aria-label="Ablauf der Status eines Tickets">
+<div class="dg-row">
+<div class="dg-node c-teal v"><i class="dg-i i-mail"></i><div class="dg-t"><b>Neu</b><small>E-Mail, Formular</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-col wide">
+<div class="dg-node c-blue main v"><i class="dg-i i-chat"></i><div class="dg-t"><b>In Bearbeitung</b><small>Bearbeiter antwortet</small></div></div>
+<div class="dg-arrow both" aria-hidden="true"></div>
+<div class="dg-node c-amber v"><i class="dg-i i-clock"></i><div class="dg-t"><b>Warten, zurückgestellt</b><small>3 T. Erinnerung, 7 T. gelöst</small></div></div>
+</div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-green v"><i class="dg-i i-check"></i><div class="dg-t"><b>Gelöst</b><small>Zufriedenheit erfragen</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-gray v"><i class="dg-i i-lock"></i><div class="dg-t"><b>Geschlossen</b><small>7 Tage nach Lösung</small></div></div>
+</div>
+<div class="dg-foot box"><i class="dg-i sm i-back"></i> Kunde schreibt: zurück zu In Bearbeitung</div>
+<figcaption>Von Neu zu In Bearbeitung. Von In Bearbeitung zu Warten auf Kunden oder Zurückgestellt und wieder zurück zu In Bearbeitung. Von In Bearbeitung zu Gelöst, von Gelöst nach 7 Tagen zu Geschlossen. Wenn der Kunde schreibt, geht es zurück zu In Bearbeitung</figcaption>
+</figure>
 
 - Tickets aus E-Mail und Anfrageformular beginnen als „Neu“. Wenn ein Bearbeiter dem Kunden antwortet, wird daraus „In Bearbeitung“. Tickets, die ein Bearbeiter einträgt, beginnen gleich als „In Bearbeitung“.
 - Mit „Status nach dem Senden“ im Antwortfeld ändern Sie den Status beim Senden (zum Beispiel „Warten auf Kunden“, wenn Sie dem Kunden eine Frage stellen).

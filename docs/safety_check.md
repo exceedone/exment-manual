@@ -5,21 +5,24 @@ The answers can be checked on the safety check screen and in the safety check an
 ※ The safety check is available from v7.0.0.  
 This page is for system administrators who prepare and send safety checks.
 
-<svg class="flow" viewBox="0 0 760 200" role="img" aria-label="The flow of a safety check">
-<title>Sent by hand, as a drill or by an earthquake, it reaches people by LINE and email; they answer; the administrator checks the answers and resends to those who have not answered</title>
-<defs><marker id="sc1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="head" d="M0 0L10 5L0 10z"/></marker></defs>
-<rect class="box" x="10" y="60" width="150" height="80" rx="8"/><text x="85" y="86">Start</text><text class="sub" x="85" y="112">manual, drill, earthquake</text>
-<rect class="box main" x="200" y="60" width="150" height="80" rx="8"/><text x="275" y="86">Send</text><text class="sub" x="275" y="112">an answer record per user</text>
-<rect class="box" x="390" y="20" width="150" height="60" rx="8"/><text x="465" y="42">LINE</text><text class="sub" x="465" y="62">buttons on a card</text>
-<rect class="box" x="390" y="120" width="150" height="60" rx="8"/><text x="465" y="142">Email</text><text class="sub" x="465" y="162">answer page from the link</text>
-<rect class="box" x="590" y="60" width="160" height="80" rx="8"/><text x="670" y="86">Check the answers</text><text class="sub" x="670" y="112">safety check screen</text>
-<path class="line" marker-end="url(#sc1)" d="M160 100H198"/>
-<path class="line" marker-end="url(#sc1)" d="M350 90C370 90 370 50 388 50"/>
-<path class="line" marker-end="url(#sc1)" d="M350 110C370 110 370 150 388 150"/>
-<path class="line" marker-end="url(#sc1)" d="M540 50C565 50 565 90 588 90"/>
-<path class="line" marker-end="url(#sc1)" d="M540 150C565 150 565 110 588 110"/>
-<path class="line" marker-end="url(#sc1)" d="M670 140V190H275V142"/><text class="sub" x="472" y="184">resend to those not answered, then close</text>
-</svg>
+<figure class="dg" data-dg="safety_check" role="group" aria-label="The flow of a safety check">
+<div class="dg-row">
+<div class="dg-node c-amber"><i class="dg-i i-warn"></i><div class="dg-t"><b>Start</b><small>manual, drill, earthquake</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-blue main"><i class="dg-i i-share"></i><div class="dg-t"><b>Send</b><small>an answer record per user</small></div></div>
+</div>
+<div class="dg-arrow down" aria-hidden="true"></div>
+<div class="dg-row">
+<div class="dg-node c-green"><i class="dg-i i-chat"></i><div class="dg-t"><b>LINE</b><small>buttons on a card</small></div></div>
+<div class="dg-node c-teal"><i class="dg-i i-mail"></i><div class="dg-t"><b>Email</b><small>answer page from the link</small></div></div>
+</div>
+<div class="dg-arrow down" aria-hidden="true"></div>
+<div class="dg-row">
+<div class="dg-node c-blue"><i class="dg-i i-eye"></i><div class="dg-t"><b>Check the answers</b><small>safety check screen</small></div></div>
+</div>
+<div class="dg-foot box"><i class="dg-i sm i-back"></i> resend to those not answered, then close</div>
+<figcaption>Sent by hand, as a drill or by an earthquake, it reaches people by LINE and email; they answer; the administrator checks the answers and resends to those who have not answered</figcaption>
+</figure>
 
 The steps until you use it are as follows.
 

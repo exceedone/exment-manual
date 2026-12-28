@@ -25,7 +25,38 @@ To change a form just by placing parts, you can also use the [Studio](/studio).
 
 ## Example: put the items in two columns
 
-<svg class="flow" viewBox="0 0 760 270" role="img" aria-label="Custom form and the data form screen"><title>In the custom form, drag items from the candidate list into the boxes of Form items. The data form screen gets the same layout</title><defs><marker id="fm1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="head" d="M0 0L10 5L0 10z"></path></marker></defs><text x="230" y="16">Custom form (setting)</text><rect class="box group" x="10" y="34" width="150" height="226" rx="10"></rect><text class="sub" x="85" y="56">Candidate list</text><rect class="box" x="24" y="72" width="122" height="32" rx="5"></rect><text class="sub" x="85" y="88">Customer name</text><rect class="box" x="24" y="116" width="122" height="32" rx="5"></rect><text class="sub" x="85" y="132">Phone</text><rect class="box" x="24" y="160" width="122" height="32" rx="5"></rect><text class="sub" x="85" y="176">Owner</text><rect class="box" x="24" y="204" width="122" height="32" rx="5"></rect><text class="sub" x="85" y="220">Heading</text><rect class="box group" x="200" y="34" width="250" height="226" rx="10"></rect><text class="sub" x="325" y="56">Form items</text><rect class="box main" x="214" y="72" width="222" height="34" rx="5"></rect><text class="sub" x="325" y="89">Heading</text><rect class="box" x="214" y="118" width="106" height="84" rx="5"></rect><rect class="box" x="330" y="118" width="106" height="84" rx="5"></rect><rect x="217" y="126" width="100" height="28" rx="4" style="fill:var(--vp-c-brand-soft);stroke:none"></rect><text class="sub" x="267" y="140">Customer name</text><rect x="217" y="164" width="100" height="28" rx="4" style="fill:var(--vp-c-brand-soft);stroke:none"></rect><text class="sub" x="267" y="178">Phone</text><rect x="333" y="126" width="100" height="28" rx="4" style="fill:var(--vp-c-brand-soft);stroke:none"></rect><text class="sub" x="383" y="140">Owner</text><text class="sub" x="325" y="226">Drag into the boxes</text><path class="line" marker-end="url(#fm1)" d="M146 88C185 88 180 140 218 140"></path><path class="line" marker-end="url(#fm1)" d="M450 150H518"></path><text x="635" y="16">Data form (input)</text><rect class="box main" x="520" y="34" width="230" height="226" rx="8"></rect><text class="left" x="536" y="60">Basic information</text><path d="M536 74H734" style="stroke:var(--vp-c-divider);stroke-width:1.5"></path><text class="sub left" x="536" y="94">Customer name</text><rect x="536" y="106" width="92" height="24" rx="4" style="fill:var(--vp-c-bg);stroke:var(--vp-c-divider);stroke-width:1.2"></rect><text class="sub left" x="536" y="150">Phone</text><rect x="536" y="162" width="92" height="24" rx="4" style="fill:var(--vp-c-bg);stroke:var(--vp-c-divider);stroke-width:1.2"></rect><text class="sub left" x="642" y="94">Owner</text><rect x="642" y="106" width="92" height="24" rx="4" style="fill:var(--vp-c-bg);stroke:var(--vp-c-divider);stroke-width:1.2"></rect><rect x="664" y="220" width="70" height="26" rx="5" style="fill:var(--vp-c-brand-1)"></rect><text class="sub" x="699" y="234" style="fill:var(--vp-c-bg)">Save</text></svg>
+<figure class="dg" data-dg="form" role="group" aria-label="Custom form and the data form screen">
+<div class="dg-group c-blue"><div class="dg-title"><i class="dg-i i-gear"></i>Custom form (setting)</div><div class="dg-row">
+<div class="dg-group c-gray"><div class="dg-title">Candidate list</div><div class="dg-node c-gray sm"><div class="dg-t"><b>Customer name</b></div></div>
+<div class="dg-node c-gray sm"><div class="dg-t"><b>Phone</b></div></div>
+<div class="dg-node c-gray sm"><div class="dg-t"><b>Owner</b></div></div>
+<div class="dg-node c-gray sm"><div class="dg-t"><b>Heading</b></div></div></div>
+<div class="dg-arrow"><span>Drag into the boxes</span></div>
+<div class="dg-group c-blue wide"><div class="dg-title">Form items</div><div class="dg-node c-blue sm main"><div class="dg-t"><b>Heading</b></div></div>
+<div class="dg-row keep">
+<div class="dg-col">
+<div class="dg-node c-blue sm"><div class="dg-t"><b>Customer name</b></div></div>
+<div class="dg-node c-blue sm"><div class="dg-t"><b>Phone</b></div></div>
+</div>
+<div class="dg-col">
+<div class="dg-node c-blue sm"><div class="dg-t"><b>Owner</b></div></div>
+</div>
+</div></div>
+</div></div>
+<div class="dg-arrow down" aria-hidden="true"></div>
+<div class="dg-group c-green"><div class="dg-title"><i class="dg-i i-form"></i>Data form (input)</div><div class="dg-node c-green sm main"><div class="dg-t"><b>Basic information</b></div></div>
+<div class="dg-row keep">
+<div class="dg-col">
+<div class="dg-node c-green sm"><div class="dg-t"><b>Customer name</b></div></div>
+<div class="dg-node c-green sm"><div class="dg-t"><b>Phone</b></div></div>
+</div>
+<div class="dg-col">
+<div class="dg-node c-green sm"><div class="dg-t"><b>Owner</b></div></div>
+<div class="dg-node c-green sm main"><i class="dg-i i-check"></i><div class="dg-t"><b>Save</b></div></div>
+</div>
+</div></div>
+<figcaption>In the custom form, drag items from the candidate list into the boxes of Form items. The data form screen gets the same layout</figcaption>
+</figure>
 
 1. In the form list, press [Edit] of the default form.
 2. Press "+" beside the box of "Form items" to make two columns.

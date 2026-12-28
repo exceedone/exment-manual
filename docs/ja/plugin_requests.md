@@ -15,36 +15,24 @@
 - 経費の今月・先月の合計を、申請者は自分の分、承認者は全体で見たいところ。
 
 ## 仕事の流れ
-<svg class="flow" viewBox="0 0 760 174" role="img" aria-label="仕事の流れ">
-<title>ホームの［新しい申請］ → 入れて申請する → ホームで状態を見る → ホームの承認の受け箱 → ［開く］ → 承認する／差し戻す</title>
-<defs><marker id="wf2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="head" d="M0 0L10 5L0 10z"/></marker></defs>
-<rect class="box group" x="6" y="14" width="748" height="66" rx="10"/>
-<text class="left" x="18" y="47">申請者</text>
-<rect class="box main" x="160" y="22" width="150" height="50" rx="8"/>
-<text x="235" y="38" style="font-size:13px">ホームの</text>
-<text x="235" y="56" style="font-size:13px">［新しい申請］</text>
-<rect class="box" x="340" y="22" width="150" height="50" rx="8"/>
-<text x="415" y="38" style="font-size:13px">入れて</text>
-<text x="415" y="56" style="font-size:13px">申請する</text>
-<path class="line" marker-end="url(#wf2)" d="M310 47H338"/>
-<rect class="box" x="520" y="22" width="150" height="50" rx="8"/>
-<text x="595" y="38" style="font-size:13px">ホームで</text>
-<text x="595" y="56" style="font-size:13px">状態を見る</text>
-<path class="line" marker-end="url(#wf2)" d="M490 47H518"/>
-<rect class="box group" x="6" y="92" width="748" height="66" rx="10"/>
-<text class="left" x="18" y="125">承認者</text>
-<rect class="box" x="160" y="100" width="150" height="50" rx="8"/>
-<text x="235" y="116" style="font-size:13px">ホームの</text>
-<text x="235" y="134" style="font-size:13px">承認の受け箱</text>
-<rect class="box" x="340" y="100" width="150" height="50" rx="8"/>
-<text x="415" y="125">［開く］</text>
-<path class="line" marker-end="url(#wf2)" d="M310 125H338"/>
-<rect class="box" x="520" y="100" width="150" height="50" rx="8"/>
-<text x="595" y="116" style="font-size:13px">承認する／</text>
-<text x="595" y="134" style="font-size:13px">差し戻す</text>
-<path class="line" marker-end="url(#wf2)" d="M490 125H518"/>
-<path class="line" marker-end="url(#wf2)" d="M595 72V86H235V98"/>
-</svg>
+<figure class="dg" data-dg="plugin_requests" role="group" aria-label="仕事の流れ">
+<div class="dg-group c-blue"><div class="dg-title"><i class="dg-i i-user"></i>申請者</div><div class="dg-row">
+<div class="dg-node c-blue sm main"><i class="dg-i i-pencil"></i><div class="dg-t"><b>ホームの［新しい申請］</b></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-blue sm"><i class="dg-i i-upload"></i><div class="dg-t"><b>入れて申請する</b></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-blue sm"><i class="dg-i i-eye"></i><div class="dg-t"><b>ホームで状態を見る</b></div></div>
+</div></div>
+<div class="dg-arrow down" aria-hidden="true"></div>
+<div class="dg-group c-green"><div class="dg-title"><i class="dg-i i-shield"></i>承認者</div><div class="dg-row">
+<div class="dg-node c-green sm"><i class="dg-i i-mail"></i><div class="dg-t"><b>ホームの承認の受け箱</b></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-green sm"><i class="dg-i i-window"></i><div class="dg-t"><b>［開く］</b></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-green sm"><i class="dg-i i-check"></i><div class="dg-t"><b>承認する／差し戻す</b></div></div>
+</div></div>
+<figcaption>仕事の流れ</figcaption>
+</figure>
 
 ## やりたいことから探す
 | やりたいこと | 見るところ |

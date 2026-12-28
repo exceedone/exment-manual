@@ -73,20 +73,23 @@ Web サーバーやデータベースサーバーをまだ準備していない�
 ## 初期データのインストール
 画面の案内に従って、Exment をインストールします。入力する画面は次の 4 つです。画面の上部に「設定(1/4)」のように、現在の位置が表示されます。［インストール実行］をクリックしたあとは、進み具合を表示する「インストール中です」の画面に切り替わります（v7.3.0 以降）。
 
-<svg class="flow has-tall" viewBox="0 0 760 130" role="img" aria-label="インストールの画面の流れ">
-<title>言語とタイムゾーン、データベース設定、システム要件の確認、その他設定・初期データインストールと進み、最後に初期設定の画面が表示される</title>
-<defs><marker id="qe1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="head" d="M0 0L10 5L0 10z"/></marker></defs>
-<rect class="box" x="10" y="24" width="130" height="72" rx="8"/><text x="75" y="48">1. 言語と</text><text x="75" y="72">タイムゾーン</text>
-<rect class="box" x="164" y="24" width="130" height="72" rx="8"/><text x="229" y="48">2. データベース</text><text class="sub" x="229" y="72">接続の設定</text>
-<rect class="box" x="318" y="24" width="130" height="72" rx="8"/><text x="383" y="48">3. 要件の確認</text><text class="sub" x="383" y="72">✗ があると進めない</text>
-<rect class="box main" x="472" y="24" width="130" height="72" rx="8"/><text x="537" y="48">4. インストール</text><text class="sub" x="537" y="72">［インストール実行］</text>
-<rect class="box" x="626" y="24" width="124" height="72" rx="8"/><text x="688" y="48">初期設定</text><text class="sub" x="688" y="72">次のページ</text>
-<path class="line" marker-end="url(#qe1)" d="M140 60H162"/>
-<path class="line" marker-end="url(#qe1)" d="M294 60H316"/>
-<path class="line" marker-end="url(#qe1)" d="M448 60H470"/>
-<path class="line" marker-end="url(#qe1)" d="M602 60H624"/>
-<text class="sub" x="380" y="118">各画面の［リセット］で、1 の言語とタイムゾーンからやり直せます</text>
-</svg><svg class="flow-tall" viewBox="0 0 360 508" role="img" aria-label="インストール画面の 4 つの画面。1 言語とタイムゾーン、2 データベース設定、3 システム要件の確認、4 その他設定と初期データインストール。終わると初期設定の画面が出る。"><rect width="360" height="508" rx="12" fill="#ffffff"/><rect x="14" y="14" width="332" height="59" rx="10" fill="#eef4ff" stroke="#1d5fd6" stroke-width="1.5"/><circle cx="36" cy="34" r="13" fill="#1d5fd6"/><text x="36" y="39" font-size="15" fill="#ffffff" font-weight="700" text-anchor="middle">1</text><text x="58" y="39" font-size="16" fill="#0f2150" font-weight="700">言語とタイムゾーン</text><text x="58" y="61" font-size="14" fill="#0f172a">選んで［次へ］</text><path d="M180 76V84" stroke="#0f2150" stroke-width="2.5" fill="none"/><path d="M173 82h14l-7 9z" fill="#0f2150"/><rect x="14" y="93" width="332" height="101" rx="10" fill="#eef4ff" stroke="#1d5fd6" stroke-width="1.5"/><circle cx="36" cy="113" r="13" fill="#1d5fd6"/><text x="36" y="118" font-size="15" fill="#ffffff" font-weight="700" text-anchor="middle">2</text><text x="58" y="118" font-size="16" fill="#0f2150" font-weight="700">データベース設定</text><text x="58" y="140" font-size="14" fill="#0f172a">種類・ホスト名・ポート・</text><text x="58" y="161" font-size="14" fill="#0f172a">データベース・ユーザー名・</text><text x="58" y="182" font-size="14" fill="#0f172a">パスワード</text><path d="M180 197V205" stroke="#0f2150" stroke-width="2.5" fill="none"/><path d="M173 203h14l-7 9z" fill="#0f2150"/><rect x="14" y="214" width="332" height="80" rx="10" fill="#eef4ff" stroke="#1d5fd6" stroke-width="1.5"/><circle cx="36" cy="234" r="13" fill="#1d5fd6"/><text x="36" y="239" font-size="15" fill="#ffffff" font-weight="700" text-anchor="middle">3</text><text x="58" y="239" font-size="16" fill="#0f2150" font-weight="700">システム要件の確認</text><text x="58" y="261" font-size="14" fill="#0f172a">✗ があると、次に進めない</text><text x="58" y="282" font-size="14" fill="#0f172a">⚠ は、そのまま進める</text><path d="M180 297V305" stroke="#0f2150" stroke-width="2.5" fill="none"/><path d="M173 303h14l-7 9z" fill="#0f2150"/><rect x="14" y="314" width="332" height="80" rx="10" fill="#eef4ff" stroke="#1d5fd6" stroke-width="1.5"/><circle cx="36" cy="334" r="13" fill="#1d5fd6"/><text x="36" y="339" font-size="15" fill="#ffffff" font-weight="700" text-anchor="middle">4</text><text x="58" y="339" font-size="16" fill="#0f2150" font-weight="700">その他設定・初期データ</text><text x="58" y="361" font-size="14" fill="#0f172a">［インストール実行］を押す</text><text x="58" y="382" font-size="14" fill="#0f172a">時間がかかるので待つ</text><path d="M180 397V405" stroke="#0f2150" stroke-width="2.5" fill="none"/><path d="M173 403h14l-7 9z" fill="#0f2150"/><rect x="14" y="414" width="332" height="80" rx="10" fill="#eef4ff" stroke="#127f8e" stroke-width="1.5"/><text x="26" y="439" font-size="16" fill="#0f2150" font-weight="700">初期設定</text><text x="26" y="461" font-size="14" fill="#0f172a">サイト名と、最初の管理者を</text><text x="26" y="482" font-size="14" fill="#0f172a">決める（次のページ）</text></svg>
+<figure class="dg" data-dg="quickstart_easy" role="group" aria-label="インストールの画面の流れ">
+<div class="dg-row">
+<div class="dg-node c-blue"><i class="dg-n corner">1</i><i class="dg-i i-globe"></i><div class="dg-t"><b>言語とタイムゾーン</b><small>選んで［次へ］</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-blue"><i class="dg-n corner">2</i><i class="dg-i i-data"></i><div class="dg-t"><b>データベース設定</b><small>種類・ホスト名・ポート・データベース・ユーザー名・パスワード</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-amber"><i class="dg-n corner">3</i><i class="dg-i i-list"></i><div class="dg-t"><b>システム要件の確認</b><small>✗ があると、次に進めない</small><small>⚠ は、そのまま進める</small></div></div>
+</div>
+<div class="dg-arrow down" aria-hidden="true"></div>
+<div class="dg-row">
+<div class="dg-node c-blue main"><i class="dg-n corner">4</i><i class="dg-i i-rocket"></i><div class="dg-t"><b>その他設定・初期データ</b><small>［インストール実行］を押す</small><small>時間がかかるので待つ</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-green"><i class="dg-i i-gear"></i><div class="dg-t"><b>初期設定</b><small>サイト名と、最初の管理者を決める（次のページ）</small></div></div>
+</div>
+<div class="dg-foot box">各画面の［リセット］で、1 の言語とタイムゾーンからやり直せます</div>
+<figcaption>言語とタイムゾーン、データベース設定、システム要件の確認、その他設定・初期データインストールと進み、最後に初期設定の画面が表示される</figcaption>
+</figure>
 
 ### インストール画面にアクセス
 ブラウザーで、サイトの URL を開きます。インストール画面が表示されます。  

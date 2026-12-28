@@ -30,57 +30,37 @@
 - 監視（Zabbix・Mackerel など）のアラートと、お客様の IT 資産（PC・サーバー・ライセンス）を、チケットと一緒に見たいところ。
 
 ## 仕事の流れ
-<svg class="flow" viewBox="0 0 760 356" role="img" aria-label="サポートデスクの仕事の流れ">
-<title>メール・受付フォーム・電話で依頼する → 監視のアラートも自動で受ける → チケットを作る → 種類・お客様・SLA・担当を決める → 返信する・社内メモを書く → お客様の返事を待つ → 解決にする → リンクか顧客ポータルで進み具合を見る → 満足度に答える → しばらくして自動で完了</title>
-<defs><marker id="sd0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="head" d="M0 0L10 5L0 10z"/></marker></defs>
-<rect class="box group" x="6" y="14" width="748" height="66" rx="10"/>
-<text class="left" x="18" y="47">お客様</text>
-<rect class="box main" x="160" y="22" width="280" height="50" rx="8"/>
-<text x="300" y="38" style="font-size:13px">メール・受付フォーム・</text>
-<text x="300" y="56" style="font-size:13px">電話で依頼する</text>
-<rect class="box" x="470" y="22" width="280" height="50" rx="8"/>
-<text x="610" y="38" style="font-size:13px">監視のアラートも</text>
-<text x="610" y="56" style="font-size:13px">自動で受ける</text>
-<path class="line" marker-end="url(#sd0)" d="M440 47H468"/>
-<rect class="box group" x="6" y="92" width="748" height="66" rx="10"/>
-<text class="left" x="18" y="116">サポートデスク</text>
-<text class="left" x="18" y="134">（自動）</text>
-<rect class="box" x="160" y="100" width="280" height="50" rx="8"/>
-<text x="300" y="125">チケットを作る</text>
-<rect class="box" x="470" y="100" width="280" height="50" rx="8"/>
-<text x="610" y="116" style="font-size:13px">種類・お客様・</text>
-<text x="610" y="134" style="font-size:13px">SLA・担当を決める</text>
-<path class="line" marker-end="url(#sd0)" d="M440 125H468"/>
-<rect class="box group" x="6" y="170" width="748" height="66" rx="10"/>
-<text class="left" x="18" y="203">担当者</text>
-<rect class="box" x="160" y="178" width="177" height="50" rx="8"/>
-<text x="248" y="194" style="font-size:13px">返信する・</text>
-<text x="248" y="212" style="font-size:13px">社内メモを書く</text>
-<rect class="box" x="367" y="178" width="177" height="50" rx="8"/>
-<text x="455" y="194" style="font-size:13px">お客様の</text>
-<text x="455" y="212" style="font-size:13px">返事を待つ</text>
-<path class="line" marker-end="url(#sd0)" d="M337 203H365"/>
-<rect class="box" x="573" y="178" width="177" height="50" rx="8"/>
-<text x="662" y="203">解決にする</text>
-<path class="line" marker-end="url(#sd0)" d="M543 203H571"/>
-<rect class="box group" x="6" y="248" width="748" height="66" rx="10"/>
-<text class="left" x="18" y="281">お客様</text>
-<rect class="box" x="160" y="256" width="177" height="50" rx="8"/>
-<text x="248" y="272" style="font-size:13px">リンクか顧客ポータル</text>
-<text x="248" y="290" style="font-size:13px">で進み具合を見る</text>
-<rect class="box" x="367" y="256" width="177" height="50" rx="8"/>
-<text x="455" y="272" style="font-size:13px">満足度に</text>
-<text x="455" y="290" style="font-size:13px">答える</text>
-<path class="line" marker-end="url(#sd0)" d="M337 281H365"/>
-<rect class="box" x="573" y="256" width="177" height="50" rx="8"/>
-<text x="662" y="272" style="font-size:13px">しばらくして</text>
-<text x="662" y="290" style="font-size:13px">自動で完了</text>
-<path class="line" marker-end="url(#sd0)" d="M543 281H571"/>
-<path class="line" marker-end="url(#sd0)" d="M610 72V86H300V98"/>
-<path class="line" marker-end="url(#sd0)" d="M610 150V164H248V176"/>
-<path class="line" marker-end="url(#sd0)" d="M662 228V242H248V254"/>
-<text class="sub" x="380" y="342">管理者：レポートで、受付・解決・SLA の達成率・お客様ごとの作業時間を見ます</text>
-</svg>
+<figure class="dg" data-dg="plugin_support_desk" role="group" aria-label="サポートデスクの仕事の流れ">
+<div class="dg-group c-teal"><div class="dg-title"><i class="dg-i i-user"></i>お客様</div><div class="dg-row">
+<div class="dg-node c-teal sm main"><i class="dg-i i-mail"></i><div class="dg-t"><b>メール・受付フォーム・電話で依頼する</b></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-teal sm"><i class="dg-i i-warn"></i><div class="dg-t"><b>監視のアラートも自動で受ける</b></div></div>
+</div></div>
+<div class="dg-arrow down" aria-hidden="true"></div>
+<div class="dg-group c-blue"><div class="dg-title"><i class="dg-i i-ai"></i>サポートデスク（自動）</div><div class="dg-row">
+<div class="dg-node c-blue sm"><i class="dg-i i-file"></i><div class="dg-t"><b>チケットを作る</b></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-blue sm"><i class="dg-i i-idcard"></i><div class="dg-t"><b>種類・お客様・SLA・担当を決める</b></div></div>
+</div></div>
+<div class="dg-arrow down" aria-hidden="true"></div>
+<div class="dg-group c-violet"><div class="dg-title"><i class="dg-i i-users"></i>担当者</div><div class="dg-row">
+<div class="dg-node c-violet sm"><i class="dg-i i-chat"></i><div class="dg-t"><b>返信する・社内メモを書く</b></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-violet sm"><i class="dg-i i-clock"></i><div class="dg-t"><b>お客様の返事を待つ</b></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-violet sm"><i class="dg-i i-check"></i><div class="dg-t"><b>解決にする</b></div></div>
+</div></div>
+<div class="dg-arrow down" aria-hidden="true"></div>
+<div class="dg-group c-teal"><div class="dg-title"><i class="dg-i i-user"></i>お客様</div><div class="dg-row">
+<div class="dg-node c-teal sm"><i class="dg-i i-eye"></i><div class="dg-t"><b>リンクか顧客ポータルで進み具合を見る</b></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-teal sm"><i class="dg-i i-star"></i><div class="dg-t"><b>満足度に答える</b></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-teal sm"><i class="dg-i i-check"></i><div class="dg-t"><b>しばらくして自動で完了</b></div></div>
+</div></div>
+<div class="dg-foot box">管理者：レポートで、受付・解決・SLA の達成率・お客様ごとの作業時間を見ます</div>
+<figcaption>サポートデスクの仕事の流れ</figcaption>
+</figure>
 
 ## やりたいことから探す
 | やりたいこと | 見るところ |
@@ -145,22 +125,23 @@
 
 新規 → 対応中 → お客様の返事待ち／保留（社内） → 解決 → 完了
 
-<svg class="flow" viewBox="0 0 760 170" role="img" aria-label="チケットの状態の流れ">
-<title>新規から対応中へ。対応中からお客様の返事待ちか保留へ移り、再び対応中へ戻る。対応中から解決、解決から 7 日で完了。お客様が書き込むと対応中に戻る</title>
-<defs><marker id="sd1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="head" d="M0 0L10 5L0 10z"/></marker></defs>
-<rect class="box" x="10" y="20" width="120" height="60" rx="8"/><text x="70" y="44">新規</text><text class="sub" x="70" y="64">メール・フォーム</text>
-<rect class="box main" x="180" y="20" width="130" height="60" rx="8"/><text x="245" y="44">対応中</text><text class="sub" x="245" y="64">担当者が返信</text>
-<rect class="box" x="180" y="110" width="130" height="50" rx="8"/><text x="245" y="130">返事待ち・保留</text><text class="sub" x="245" y="148">3 日で催促・7 日で解決</text>
-<rect class="box" x="370" y="20" width="130" height="60" rx="8"/><text x="435" y="44">解決</text><text class="sub" x="435" y="64">満足度を聞く</text>
-<rect class="box" x="560" y="20" width="130" height="60" rx="8"/><text x="625" y="44">完了</text><text class="sub" x="625" y="64">解決から 7 日</text>
-<path class="line" marker-end="url(#sd1)" d="M130 50H178"/>
-<path class="line" marker-end="url(#sd1)" d="M225 80V108"/>
-<path class="line" marker-end="url(#sd1)" d="M265 108V82"/>
-<path class="line" marker-end="url(#sd1)" d="M310 50H368"/>
-<path class="line" marker-end="url(#sd1)" d="M500 50H558"/>
-<path class="line" marker-end="url(#sd1)" d="M435 20V8H245V18"/>
-<text class="sub" x="340" y="14">お客様が書き込むと対応中へ</text>
-</svg>
+<figure class="dg" data-dg="ticket_status" role="group" aria-label="チケットの状態の流れ">
+<div class="dg-row">
+<div class="dg-node c-teal v"><i class="dg-i i-mail"></i><div class="dg-t"><b>新規</b><small>メール・フォーム</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-col wide">
+<div class="dg-node c-blue main v"><i class="dg-i i-chat"></i><div class="dg-t"><b>対応中</b><small>担当者が返信</small></div></div>
+<div class="dg-arrow both" aria-hidden="true"></div>
+<div class="dg-node c-amber v"><i class="dg-i i-clock"></i><div class="dg-t"><b>返事待ち・保留</b><small>3 日で催促・7 日で解決</small></div></div>
+</div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-green v"><i class="dg-i i-check"></i><div class="dg-t"><b>解決</b><small>満足度を聞く</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-gray v"><i class="dg-i i-lock"></i><div class="dg-t"><b>完了</b><small>解決から 7 日</small></div></div>
+</div>
+<div class="dg-foot box"><i class="dg-i sm i-back"></i> お客様が書き込むと対応中へ</div>
+<figcaption>新規から対応中へ。対応中からお客様の返事待ちか保留へ移り、再び対応中へ戻る。対応中から解決、解決から 7 日で完了。お客様が書き込むと対応中に戻る</figcaption>
+</figure>
 
 - メール・受付フォームから届いたチケットは「新規」です。担当者がお客様へ返信すると「対応中」になります。担当者が登録したチケットは、最初から「対応中」です。
 - 返信欄の「送ったあとの状態」で、送信と同時に状態を変更できます（例：お客様に質問したら「お客様の返事待ち」にする）。

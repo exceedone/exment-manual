@@ -5,15 +5,17 @@ It is recommended when people from different companies log in to one Exment (for
 The setting itself is only one item of the System Setting. If you want to know the steps first, see "[Setting method](/multiuser?id=setting-method)" below.  
 This page is for system administrators who let people outside the company use Exment.
 
-<svg class="flow" viewBox="0 0 760 220" role="img" aria-label="How the user and organization filter works">
-<title>When a person of company A chooses a user column, without the filter everyone of A, B and C is shown. With the filter, only the people of A are shown</title>
-<defs><marker id="mu1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="head" d="M0 0L10 5L0 10z"/></marker></defs>
-<rect class="box main" x="10" y="80" width="170" height="70" rx="8"/><text x="95" y="106">Person of company A</text><text class="sub" x="95" y="128">chooses "Person in charge"</text>
-<rect class="box" x="300" y="20" width="450" height="70" rx="8"/><text x="525" y="46">Not filter (default)</text><text class="sub" x="525" y="68">everyone of A, B and C is in the choices</text>
-<rect class="box" x="300" y="130" width="450" height="70" rx="8"/><text x="525" y="156">Organization to which the logged-in user belongs…</text><text class="sub" x="525" y="178">only company A (and its users) is shown</text>
-<path class="line" marker-end="url(#mu1)" d="M180 105C240 105 240 55 298 55"/>
-<path class="line" marker-end="url(#mu1)" d="M180 125C240 125 240 165 298 165"/>
-</svg>
+<figure class="dg" data-dg="multiuser" role="group" aria-label="How the user and organization filter works">
+<div class="dg-row">
+<div class="dg-node c-teal main v"><i class="dg-i i-user"></i><div class="dg-t"><b>Person of company A</b><small>chooses "Person in charge"</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-col wide2">
+<div class="dg-node c-amber"><i class="dg-i i-users"></i><div class="dg-t"><b>Not filter (default)</b><small>everyone of A, B and C is in the choices</small></div></div>
+<div class="dg-node c-green"><i class="dg-i i-org"></i><div class="dg-t"><b>Organization to which the logged-in user belongs…</b><small>only company A (and its users) is shown</small></div></div>
+</div>
+</div>
+<figcaption>When a person of company A chooses a user column, without the filter everyone of A, B and C is shown. With the filter, only the people of A are shown</figcaption>
+</figure>
 
 ## Background
 Originally, Exment was mainly intended for the following uses.

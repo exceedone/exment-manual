@@ -20,28 +20,19 @@
 - 自動更新の契約の、解約の申し出の期限を逃したくないところ。
 
 ## 仕事の流れ
-<svg class="flow" viewBox="0 0 760 122" role="img" aria-label="仕事の流れ">
-<title>契約を登録する（終了日・PDF） → 承認（申請 →確認 → 決裁） → 90 日前・30 日前に知らせ → 続ける／やめるを決める</title>
-<defs><marker id="wf7" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="head" d="M0 0L10 5L0 10z"/></marker></defs>
-<rect class="box group" x="6" y="14" width="748" height="66" rx="10"/>
-<text class="left" x="18" y="47">契約</text>
-<rect class="box main" x="160" y="22" width="125" height="50" rx="8"/>
-<text x="222" y="38" style="font-size:13px">契約を登録する</text>
-<text x="222" y="56" style="font-size:13px">（終了日・PDF）</text>
-<rect class="box" x="315" y="22" width="125" height="50" rx="8"/>
-<text x="378" y="38" style="font-size:13px">承認（申請 →</text>
-<text x="378" y="56" style="font-size:13px">確認 → 決裁）</text>
-<path class="line" marker-end="url(#wf7)" d="M285 47H313"/>
-<rect class="box" x="470" y="22" width="125" height="50" rx="8"/>
-<text x="532" y="38" style="font-size:13px">90 日前・30 日前</text>
-<text x="532" y="56" style="font-size:13px">に知らせ</text>
-<path class="line" marker-end="url(#wf7)" d="M440 47H468"/>
-<rect class="box" x="625" y="22" width="125" height="50" rx="8"/>
-<text x="688" y="38" style="font-size:13px">続ける／</text>
-<text x="688" y="56" style="font-size:13px">やめるを決める</text>
-<path class="line" marker-end="url(#wf7)" d="M595 47H623"/>
-<text class="sub" x="380" y="108">改定・覚書は「契約の改定・覚書」に足していきます</text>
-</svg>
+<figure class="dg" data-dg="pack_contract" role="group" aria-label="仕事の流れ">
+<div class="dg-group c-blue"><div class="dg-title"><i class="dg-i i-file"></i>契約</div><div class="dg-row">
+<div class="dg-node c-blue sm main"><i class="dg-i i-pencil"></i><div class="dg-t"><b>契約を登録する</b><small>（終了日・PDF）</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-blue sm"><i class="dg-i i-shield"></i><div class="dg-t"><b>承認</b><small>（申請 → 確認 → 決裁）</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-blue sm"><i class="dg-i i-bell"></i><div class="dg-t"><b>90 日前・30 日前に知らせ</b></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-blue sm"><i class="dg-i i-flag"></i><div class="dg-t"><b>続ける／やめるを決める</b></div></div>
+</div></div>
+<div class="dg-foot box">改定・覚書は「契約の改定・覚書」に足していきます</div>
+<figcaption>仕事の流れ</figcaption>
+</figure>
 
 ## 最初の設定
 1. 使う人を、パックの役割グループに入れます。

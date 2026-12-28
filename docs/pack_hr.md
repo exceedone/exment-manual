@@ -19,39 +19,25 @@ Notice: the planned date of a procedure is told 7 days before.
 - Companies that do not want to miss the contract end of contract employees or the end of qualifications.
 
 ## Flow of the work
-<svg class="flow" viewBox="0 0 760 200" role="img" aria-label="Flow of the work">
-<title>Register in thestaff list → Make a procedurefor joining, leaving → Add tasks(person, deadline) → A notice7 days before → Mark thetasks done → Mark theprocedure done</title>
-<defs><marker id="wf9" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="head" d="M0 0L10 5L0 10z"/></marker></defs>
-<rect class="box group" x="6" y="14" width="748" height="66" rx="10"/>
-<text class="left" x="18" y="47">HR</text>
-<rect class="box main" x="160" y="22" width="150" height="50" rx="8"/>
-<text x="235" y="38" style="font-size:13px">Register in the</text>
-<text x="235" y="56" style="font-size:13px">staff list</text>
-<rect class="box" x="340" y="22" width="150" height="50" rx="8"/>
-<text x="415" y="38" style="font-size:13px">Make a procedure</text>
-<text x="415" y="56" style="font-size:13px">for joining, leaving</text>
-<path class="line" marker-end="url(#wf9)" d="M310 47H338"/>
-<rect class="box" x="520" y="22" width="150" height="50" rx="8"/>
-<text x="595" y="38" style="font-size:13px">Add tasks</text>
-<text x="595" y="56" style="font-size:13px">(person, deadline)</text>
-<path class="line" marker-end="url(#wf9)" d="M490 47H518"/>
-<rect class="box group" x="6" y="92" width="748" height="66" rx="10"/>
-<text class="left" x="18" y="116">Person in</text>
-<text class="left" x="18" y="134">charge</text>
-<rect class="box" x="160" y="100" width="150" height="50" rx="8"/>
-<text x="235" y="116" style="font-size:13px">A notice</text>
-<text x="235" y="134" style="font-size:13px">7 days before</text>
-<rect class="box" x="340" y="100" width="150" height="50" rx="8"/>
-<text x="415" y="116" style="font-size:13px">Mark the</text>
-<text x="415" y="134" style="font-size:13px">tasks done</text>
-<path class="line" marker-end="url(#wf9)" d="M310 125H338"/>
-<rect class="box" x="520" y="100" width="150" height="50" rx="8"/>
-<text x="595" y="116" style="font-size:13px">Mark the</text>
-<text x="595" y="134" style="font-size:13px">procedure done</text>
-<path class="line" marker-end="url(#wf9)" d="M490 125H518"/>
-<path class="line" marker-end="url(#wf9)" d="M595 72V86H235V98"/>
-<text class="sub" x="380" y="186">Employees find names, departments and extensions in the directory of the HR app</text>
-</svg>
+<figure class="dg" data-dg="pack_hr" role="group" aria-label="Flow of the work">
+<div class="dg-group c-blue"><div class="dg-title"><i class="dg-i i-idcard"></i>HR</div><div class="dg-row">
+<div class="dg-node c-blue sm main"><i class="dg-i i-list"></i><div class="dg-t"><b>Register in the staff list</b></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-blue sm"><i class="dg-i i-flow"></i><div class="dg-t"><b>Make a procedure for joining, leaving</b></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-blue sm"><i class="dg-i i-pencil"></i><div class="dg-t"><b>Add tasks</b><small>(person, deadline)</small></div></div>
+</div></div>
+<div class="dg-arrow down" aria-hidden="true"></div>
+<div class="dg-group c-teal"><div class="dg-title"><i class="dg-i i-user"></i>Person in charge</div><div class="dg-row">
+<div class="dg-node c-teal sm"><i class="dg-i i-bell"></i><div class="dg-t"><b>A notice 7 days before</b></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-teal sm"><i class="dg-i i-list"></i><div class="dg-t"><b>Mark the tasks done</b></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-teal sm"><i class="dg-i i-check"></i><div class="dg-t"><b>Mark the procedure done</b></div></div>
+</div></div>
+<div class="dg-foot box">Employees find names, departments and extensions in the directory of the HR app</div>
+<figcaption>Flow of the work</figcaption>
+</figure>
 
 ## First settings
 1. Put the HR people in the role group "HR & general affairs" and the employees in "Staff".

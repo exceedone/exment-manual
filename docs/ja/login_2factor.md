@@ -2,17 +2,20 @@
 2段階認証（二段階認証）を使用して Exment にログインする方法を説明します。Exment を利用するすべてのユーザー向けのページです。  
 2段階認証を使用するための設定は、管理者が行います（[2段階認証 システム設定](/ja/login_2factor_setting)）。
 
-<svg class="flow" viewBox="0 0 760 150" role="img" aria-label="2段階認証でのログインの流れ">
-<title>ID とパスワードでログインし、メールまたはスマートフォンのアプリで認証コードを確認して入力すると、Exment を利用できる</title>
-<defs><marker id="l2f1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="head" d="M0 0L10 5L0 10z"/></marker></defs>
-<rect class="box" x="10" y="30" width="170" height="80" rx="8"/><text x="95" y="58">1. ID・パスワード</text><text class="sub" x="95" y="84">ログイン画面</text>
-<rect class="box" x="210" y="30" width="170" height="80" rx="8"/><text x="295" y="58">2. コードを確認</text><text class="sub" x="295" y="84">メール・認証アプリ</text>
-<rect class="box" x="410" y="30" width="170" height="80" rx="8"/><text x="495" y="58">3. コードを入力</text><text class="sub" x="495" y="84">2段階認証の画面</text>
-<rect class="box main" x="610" y="30" width="140" height="80" rx="8"/><text x="680" y="58">4. 利用開始</text><text class="sub" x="680" y="84">ダッシュボード</text>
-<path class="line" marker-end="url(#l2f1)" d="M180 70H208"/>
-<path class="line" marker-end="url(#l2f1)" d="M380 70H408"/>
-<path class="line" marker-end="url(#l2f1)" d="M580 70H608"/>
-</svg>
+<figure class="dg" data-dg="login_2factor" role="group" aria-label="2段階認証でのログインの流れ">
+<div class="dg-row">
+<div class="dg-node c-blue"><i class="dg-n corner">1</i><i class="dg-i i-key"></i><div class="dg-t"><b>ID・パスワード</b><small>ログイン画面</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-teal"><i class="dg-n corner">2</i><i class="dg-i i-mail"></i><div class="dg-t"><b>コードを確認</b><small>メール・認証アプリ</small></div></div>
+</div>
+<div class="dg-arrow down" aria-hidden="true"></div>
+<div class="dg-row">
+<div class="dg-node c-blue"><i class="dg-n corner">3</i><i class="dg-i i-phone"></i><div class="dg-t"><b>コードを入力</b><small>2段階認証の画面</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-green main"><i class="dg-n corner">4</i><i class="dg-i i-home"></i><div class="dg-t"><b>利用開始</b><small>ダッシュボード</small></div></div>
+</div>
+<figcaption>ID とパスワードでログインし、メールまたはスマートフォンのアプリで認証コードを確認して入力すると、Exment を利用できる</figcaption>
+</figure>
 
 ## 2段階認証の方式
 現在使用できる 2段階認証の方式は、次の 2 つです。  

@@ -23,28 +23,19 @@
 - インボイス制度に合う請求書（登録番号・税率ごとの消費税）を、顧客・案件のデータと一緒に残したいところ。
 
 ## 仕事の流れ
-<svg class="flow" viewBox="0 0 760 122" role="img" aria-label="仕事の流れ">
-<title>見積を作る（A4 で確かめる） → 受注したら注文請書・納品書 → 「保存して請求書も作る」 → PDF を確かめて発行する</title>
-<defs><marker id="wf1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="head" d="M0 0L10 5L0 10z"/></marker></defs>
-<rect class="box group" x="6" y="14" width="748" height="66" rx="10"/>
-<text class="left" x="18" y="47">営業・事務</text>
-<rect class="box main" x="160" y="22" width="125" height="50" rx="8"/>
-<text x="222" y="38" style="font-size:13px">見積を作る</text>
-<text x="222" y="56" style="font-size:13px">（A4 で確かめる）</text>
-<rect class="box" x="315" y="22" width="125" height="50" rx="8"/>
-<text x="378" y="38" style="font-size:13px">受注したら</text>
-<text x="378" y="56" style="font-size:13px">注文請書・納品書</text>
-<path class="line" marker-end="url(#wf1)" d="M285 47H313"/>
-<rect class="box" x="470" y="22" width="125" height="50" rx="8"/>
-<text x="532" y="38" style="font-size:13px">「保存して請求書</text>
-<text x="532" y="56" style="font-size:13px">も作る」</text>
-<path class="line" marker-end="url(#wf1)" d="M440 47H468"/>
-<rect class="box" x="625" y="22" width="125" height="50" rx="8"/>
-<text x="688" y="38" style="font-size:13px">PDF を確かめて</text>
-<text x="688" y="56" style="font-size:13px">発行する</text>
-<path class="line" marker-end="url(#wf1)" d="M595 47H623"/>
-<text class="sub" x="380" y="108">発行した帳票は、データの添付に残ります</text>
-</svg>
+<figure class="dg" data-dg="plugin_sales" role="group" aria-label="仕事の流れ">
+<div class="dg-group c-blue"><div class="dg-title"><i class="dg-i i-user"></i>営業・事務</div><div class="dg-row">
+<div class="dg-node c-blue sm main"><i class="dg-i i-file"></i><div class="dg-t"><b>見積を作る</b><small>（A4 で確かめる）</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-blue sm"><i class="dg-i i-box"></i><div class="dg-t"><b>受注したら注文請書・納品書</b></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-blue sm"><i class="dg-i i-zip"></i><div class="dg-t"><b>「保存して請求書も作る」</b></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-blue sm"><i class="dg-i i-check"></i><div class="dg-t"><b>PDF を確かめて発行する</b></div></div>
+</div></div>
+<div class="dg-foot box">発行した帳票は、データの添付に残ります</div>
+<figcaption>仕事の流れ</figcaption>
+</figure>
 
 ## やりたいことから探す
 | やりたいこと | 見るところ |

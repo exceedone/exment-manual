@@ -6,19 +6,20 @@ This page is for system administrators who start using file sharing, and for peo
 
 Note: This feature is available in Exment v7.2.1 or later.
 
-<svg class="flow" viewBox="0 0 760 230" role="img" aria-label="Workspaces, folders, files and permissions">
-<title>A workspace has members and permissions; folders and files take the permissions of their parent; stopping inheritance gives a folder its own permissions; share links give files to people outside</title>
-<defs><marker id="fs1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="head" d="M0 0L10 5L0 10z"/></marker></defs>
-<rect class="box main" x="10" y="20" width="220" height="90" rx="8"/><text x="120" y="46">Workspace</text><text class="sub" x="120" y="70">members (users, organizations)</text><text class="sub" x="120" y="90">view, upload, edit, manage</text>
-<rect class="box" x="290" y="20" width="200" height="80" rx="8"/><text x="390" y="46">Folder</text><text class="sub" x="390" y="72">takes the parent's permissions</text>
-<rect class="box" x="550" y="20" width="200" height="80" rx="8"/><text x="650" y="46">File</text><text class="sub" x="650" y="72">versions, check-out, preview</text>
-<rect class="box" x="290" y="140" width="200" height="70" rx="8"/><text x="390" y="164">Stop inheriting</text><text class="sub" x="390" y="188">own permissions for it</text>
-<rect class="box group" x="550" y="140" width="200" height="70" rx="8"/><text x="650" y="164">External share link</text><text class="sub" x="650" y="188">expiry and password</text>
-<path class="line" marker-end="url(#fs1)" d="M230 60H288"/>
-<path class="line" marker-end="url(#fs1)" d="M490 60H548"/>
-<path class="line" marker-end="url(#fs1)" d="M390 100V138"/>
-<path class="line" marker-end="url(#fs1)" d="M650 100V138"/>
-</svg>
+<figure class="dg" data-dg="file_server" role="group" aria-label="Workspaces, folders, files and permissions">
+<div class="dg-row">
+<div class="dg-node c-blue main v"><i class="dg-i i-users"></i><div class="dg-t"><b>Workspace</b><small>members (users, organizations)</small><small>view, upload, edit, manage</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-group c-teal"><div class="dg-node c-teal v"><i class="dg-i i-folder"></i><div class="dg-t"><b>Folder</b><small>takes the parent's permissions</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-amber v"><i class="dg-i i-lock"></i><div class="dg-t"><b>Stop inheriting</b><small>own permissions for it</small></div></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-group c-teal"><div class="dg-node c-teal v"><i class="dg-i i-file"></i><div class="dg-t"><b>File</b><small>versions, check-out, preview</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-green ghost v"><i class="dg-i i-share"></i><div class="dg-t"><b>External share link</b><small>expiry and password</small></div></div></div>
+</div>
+<figcaption>A workspace has members and permissions; folders and files take the permissions of their parent; stopping inheritance gives a folder its own permissions; share links give files to people outside</figcaption>
+</figure>
 
 ## Getting started
 File sharing is off at first. When a system administrator turns "File sharing" on in "Settings: System" ("Admin Setting" on sites used since older versions) → "[Feature Management](/feature)", "File sharing" appears in the side menu. Who may use it (role groups) is also chosen in Feature Management.

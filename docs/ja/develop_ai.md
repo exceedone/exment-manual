@@ -4,26 +4,26 @@ Claude Code・GitHub Copilot・Cursor などの AI コーディングツール�
 Exment の公式プラグインを実際にどのように開発しているかは、[実際の作り方](#real-case)をご覧ください（9 つの手順・人はレビューに集中・役割を分けた AI・コツ・依頼文のひな形）。
 
 ## 全体の流れ
-<svg class="flow" viewBox="0 0 760 300" role="img" aria-label="AI ツールでの開発の流れ">
-<title>あなたが AI ツールに依頼し、AI は Exment のソースとマニュアルを読んでプラグインのコードを書く。チェックと手元の Exment での動作確認を通ったらアップロードする。うまく動かないときは修正を依頼する</title>
-<defs><marker id="ai1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="head" d="M0 0L10 5L0 10z"/></marker></defs>
-<rect class="box" x="10" y="110" width="130" height="72" rx="8"/><text x="75" y="134">あなた</text><text class="sub" x="75" y="158">依頼・レビュー</text>
-<rect class="box" x="190" y="10" width="180" height="62" rx="8"/><text x="280" y="32">読み込ませる資料</text><text class="sub" x="280" y="54">Exment のソース・マニュアル</text>
-<rect class="box main" x="190" y="110" width="180" height="72" rx="8"/><text x="280" y="134">AI のコーディング</text><text x="280" y="158">ツール</text>
-<rect class="box" x="410" y="110" width="150" height="72" rx="8"/><text x="485" y="134">プラグインの</text><text x="485" y="158">コード</text>
-<rect class="box" x="600" y="10" width="150" height="72" rx="8"/><text x="675" y="34">チェック</text><text class="sub" x="675" y="58">php -l・PHPStan</text>
-<rect class="box" x="600" y="110" width="150" height="72" rx="8"/><text x="675" y="134">手元で動作確認</text><text class="sub" x="675" y="158">Docker の Exment</text>
-<rect class="box" x="600" y="210" width="150" height="62" rx="8"/><text x="675" y="232">アップロード</text><text class="sub" x="675" y="254">本番は最後に</text>
-<path class="line" marker-end="url(#ai1)" d="M140 136H188"/>
-<path class="line" marker-end="url(#ai1)" d="M188 158H142"/>
-<path class="line" marker-end="url(#ai1)" d="M280 72V108"/>
-<path class="line" marker-end="url(#ai1)" d="M370 146H408"/>
-<path class="line" marker-end="url(#ai1)" d="M560 130C580 130 580 46 598 46"/>
-<path class="line" marker-end="url(#ai1)" d="M675 82V108"/>
-<path class="line" marker-end="url(#ai1)" d="M675 182V208"/>
-<path class="line" marker-end="url(#ai1)" d="M600 166H585V288H75V184"/>
-<text class="sub" x="330" y="272">うまく動かないときは、エラーを伝えて修正を依頼する</text>
-</svg>
+<figure class="dg" data-dg="ai_flow" role="group" aria-label="AI ツールでの開発の流れ">
+<div class="dg-row">
+<div class="dg-group c-gray wide"><div class="dg-node c-teal"><i class="dg-i i-user"></i><div class="dg-t"><b>あなた</b><small>依頼・レビュー</small></div></div>
+<div class="dg-node c-gray"><i class="dg-i i-book"></i><div class="dg-t"><b>読み込ませる資料</b><small>Exment のソース・マニュアル</small></div></div></div>
+<div class="dg-arrow both" aria-hidden="true"></div>
+<div class="dg-node c-violet main v"><i class="dg-i i-ai"></i><div class="dg-t"><b>AI のコーディングツール</b></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-blue v"><i class="dg-i i-code"></i><div class="dg-t"><b>プラグインのコード</b></div></div>
+</div>
+<div class="dg-arrow down" aria-hidden="true"></div>
+<div class="dg-row">
+<div class="dg-node c-amber"><i class="dg-i i-search"></i><div class="dg-t"><b>チェック</b><small>php -l・PHPStan</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-blue"><i class="dg-i i-play"></i><div class="dg-t"><b>手元で動作確認</b><small>Docker の Exment</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-green"><i class="dg-i i-upload"></i><div class="dg-t"><b>アップロード</b><small>本番は最後に</small></div></div>
+</div>
+<div class="dg-foot box"><i class="dg-i sm i-back"></i> うまく動かないときは、エラーを伝えて修正を依頼する</div>
+<figcaption>あなたが AI ツールに依頼し、AI は Exment のソースとマニュアルを読んでプラグインのコードを書く。チェックと手元の Exment での動作確認を通ったらアップロードする。うまく動かないときは修正を依頼する</figcaption>
+</figure>
 
 ## 1. AI に正しい資料を読ませる
 AI は、Exment について十分な知識を持っていません。古い書き方をしたり、存在しない関数を使ったりすることがあります。  
@@ -142,37 +142,39 @@ AI が書く場合でも、ルールは人が書く場合と同じです。
 ### 9 つの手順
 公式プラグインの開発で使っている流れです。どのプラグインにも同じように適用できます。
 
-<svg class="flow" viewBox="0 0 760 350" role="img" aria-label="AI で作るときの 9 つの手順">
-<title>1 依頼する、2 AI が資料を読んで計画を出す、3 あなたが決める、4 AI がコードとテストを書く、5 CI で確認する、6 画面で試す、7 マージ、8 リリース、9 アップロードしてインストールする。5 と 6 で問題があれば 4 に戻る。仕様・コード・テストの結果は、それぞれ複数人でレビューする。1・3・8・9 は人が行う</title>
-<defs><marker id="ai3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="head" d="M0 0L10 5L0 10z"/></marker></defs>
-<rect class="box main" x="10" y="40" width="124" height="72" rx="8"/><text x="72" y="64">① 依頼する</text><text class="sub" x="72" y="88">やりたいことを書く</text>
-<rect class="box" x="162" y="40" width="124" height="72" rx="8"/><text x="224" y="64">② 計画</text><text class="sub" x="224" y="88">AI が読んで考える</text>
-<rect class="box main" x="314" y="40" width="124" height="72" rx="8"/><text x="376" y="64">③ 決める</text><text class="sub" x="376" y="88">あなたが選ぶ</text>
-<rect class="box" x="466" y="40" width="124" height="72" rx="8"/><text x="528" y="64">④ 書く</text><text class="sub" x="528" y="88">AI がコードとテスト</text>
-<rect class="box" x="618" y="40" width="124" height="72" rx="8"/><text x="680" y="64">⑤ CI</text><text class="sub" x="680" y="88">テスト・チェック</text>
-<rect class="box" x="618" y="170" width="124" height="72" rx="8"/><text x="680" y="194">⑥ 画面で試す</text><text class="sub" x="680" y="218">人か、試す係の AI</text>
-<rect class="box" x="466" y="170" width="124" height="72" rx="8"/><text x="528" y="194">⑦ マージ</text><text class="sub" x="528" y="218">CI が通ったら</text>
-<rect class="box main" x="314" y="170" width="124" height="72" rx="8"/><text x="376" y="194">⑧ リリース</text><text class="sub" x="376" y="218">バージョン更新・zip</text>
-<rect class="box main" x="162" y="170" width="124" height="72" rx="8"/><text x="224" y="194">⑨ インストール</text><text class="sub" x="224" y="218">zip をアップロード</text>
-<path class="line" marker-end="url(#ai3)" d="M134 76H160"/>
-<path class="line" marker-end="url(#ai3)" d="M286 76H312"/>
-<path class="line" marker-end="url(#ai3)" d="M438 76H464"/>
-<path class="line" marker-end="url(#ai3)" d="M590 76H616"/>
-<path class="line" marker-end="url(#ai3)" d="M680 112V168"/>
-<path class="line" marker-end="url(#ai3)" d="M618 206H592"/>
-<path class="line" marker-end="url(#ai3)" d="M466 206H440"/>
-<path class="line" marker-end="url(#ai3)" d="M314 206H288"/>
-<path class="line" marker-end="url(#ai3)" d="M680 40V22H528V38"/>
-<text class="sub" x="604" y="10">失敗したら修正</text>
-<rect class="box main" x="20" y="170" width="24" height="16" rx="3"/><text class="sub left" x="52" y="178">人が行う</text>
-<rect class="box" x="20" y="196" width="24" height="16" rx="3"/><text class="sub left" x="52" y="204">AI・CI</text>
-<rect class="box group" x="20" y="222" width="24" height="16" rx="8"/><text class="sub left" x="52" y="230">レビュー</text>
-<rect class="box group" x="306" y="116" width="140" height="38" rx="12"/><text class="sub" x="376" y="128">仕様のレビュー</text><text class="sub" x="376" y="143">複数人で確認</text>
-<rect class="box group" x="458" y="250" width="140" height="38" rx="12"/><text class="sub" x="528" y="262">コードのレビュー</text><text class="sub" x="528" y="277">複数人で確認</text>
-<rect class="box group" x="610" y="250" width="140" height="38" rx="12"/><text class="sub" x="680" y="262">テスト結果のレビュー</text><text class="sub" x="680" y="277">複数人で確認</text>
-<text class="sub" x="380" y="312">⑤・⑥ で問題があれば、④ に戻って AI が修正します</text>
-<text class="sub" x="380" y="334">本番環境にインストールする前に、バックアップを取ります</text>
-</svg>
+<figure class="dg" data-dg="ai_steps" role="group" aria-label="AI で作るときの 9 つの手順">
+<div class="dg-row">
+<div class="dg-node c-blue main"><i class="dg-n corner">1</i><i class="dg-i i-pencil"></i><div class="dg-t"><b>依頼する</b><small>やりたいことを書く</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-violet"><i class="dg-n corner">2</i><i class="dg-i i-book"></i><div class="dg-t"><b>計画</b><small>AI が読んで考える</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-blue main"><i class="dg-n corner">3</i><i class="dg-i i-check"></i><div class="dg-t"><b>決める</b><small class="dg-when">仕様のレビュー：複数人で確認</small><small>あなたが選ぶ</small></div></div>
+</div>
+<div class="dg-arrow down" aria-hidden="true"></div>
+<div class="dg-row">
+<div class="dg-node c-violet"><i class="dg-n corner">4</i><i class="dg-i i-code"></i><div class="dg-t"><b>書く</b><small>AI がコードとテスト</small></div></div>
+<div class="dg-two"><div class="dg-arrow" aria-hidden="true"></div><div class="dg-arrow back c-amber"><span>失敗したら修正</span></div></div>
+<div class="dg-node c-violet"><i class="dg-n corner">5</i><i class="dg-i i-terminal"></i><div class="dg-t"><b>CI</b><small>テスト・チェック</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-violet"><i class="dg-n corner">6</i><i class="dg-i i-window"></i><div class="dg-t"><b>画面で試す</b><small class="dg-when">テスト結果のレビュー：複数人で確認</small><small>人か、試す係の AI</small></div></div>
+</div>
+<div class="dg-arrow down" aria-hidden="true"></div>
+<div class="dg-row">
+<div class="dg-node c-violet"><i class="dg-n corner">7</i><i class="dg-i i-flow"></i><div class="dg-t"><b>マージ</b><small class="dg-when">コードのレビュー：複数人で確認</small><small>CI が通ったら</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-blue main"><i class="dg-n corner">8</i><i class="dg-i i-zip"></i><div class="dg-t"><b>リリース</b><small>バージョン更新・zip</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-blue main"><i class="dg-n corner">9</i><i class="dg-i i-upload"></i><div class="dg-t"><b>インストール</b><small>zip をアップロード</small></div></div>
+</div>
+<div class="dg-row">
+<div class="dg-node c-blue sm main h"><i class="dg-i i-user"></i><div class="dg-t"><b>人が行う</b></div></div>
+<div class="dg-node c-violet sm h"><i class="dg-i i-ai"></i><div class="dg-t"><b>AI・CI</b></div></div>
+<div class="dg-node c-amber sm h"><i class="dg-i i-eye"></i><div class="dg-t"><b>レビュー</b></div></div>
+</div>
+<div class="dg-foot">5・6 で問題があれば、4 に戻って AI が修正します</div>
+<div class="dg-foot box">本番環境にインストールする前に、バックアップを取ります</div>
+<figcaption>1 依頼する、2 AI が資料を読んで計画を出す、3 あなたが決める、4 AI がコードとテストを書く、5 CI で確認する、6 画面で試す、7 マージ、8 リリース、9 アップロードしてインストールする。5 と 6 で問題があれば 4 に戻る。仕様・コード・テストの結果は、それぞれ複数人でレビューする。1・3・8・9 は人が行う</figcaption>
+</figure>
 
 1. **依頼する**：実現したいことを、普段の言葉で書きます（GitHub の Issue など）。「だれが・どの画面で・何に困っているか」を書くと、よい案が出やすくなります。
 2. **計画**：AI が Exment 本体のソースとマニュアル、プラグインのリポジトリーを読み、実装方針の案を出します。選択肢があるところは、複数の案を並べてもらいます。
@@ -204,27 +206,31 @@ AI が書く場合でも、ルールは人が書く場合と同じです。
 ### 役割を分けた、いくつもの AI のセッション
 大きな作業では、AI のセッションを複数開いて役割を分けると、進めやすくなります。重要な判断は、人が承認します。
 
-<svg class="flow" viewBox="0 0 760 344" role="img" aria-label="役割を分けた AI のセッション">
-<title>あなたはまとめ役の AI に依頼し、報告を受ける。まとめ役は、書く AI と試す AI に作業を依頼する。書く AI は PR を作成し、GitHub の CI が判定する。試す AI はそのブランチをテスト用の Exment で試す。リリースと本番環境への反映は、あなたが承認したときだけ。鍵とパスワードは人だけが持つ</title>
-<defs><marker id="ai4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="head" d="M0 0L10 5L0 10z"/></marker></defs>
-<rect class="box" x="10" y="20" width="200" height="72" rx="8"/><text x="110" y="44">鍵・パスワード</text><text class="sub" x="110" y="68">人だけが持つ・AI に渡さない</text>
-<rect class="box main" x="280" y="20" width="200" height="72" rx="8"/><text x="380" y="44">あなた</text><text class="sub" x="380" y="68">設計・リリース・本番に OK</text>
-<rect class="box" x="550" y="20" width="200" height="72" rx="8"/><text x="650" y="44">リリース・本番</text><text class="sub" x="650" y="68">人が OK したときだけ</text>
-<rect class="box" x="280" y="140" width="200" height="72" rx="8"/><text x="380" y="164">まとめ役の AI</text><text class="sub" x="380" y="188">計画・作業の割り振り・報告</text>
-<rect class="box" x="10" y="260" width="200" height="72" rx="8"/><text x="110" y="284">書く AI</text><text class="sub" x="110" y="308">ブランチでコードとテスト</text>
-<rect class="box" x="280" y="260" width="200" height="72" rx="8"/><text x="380" y="284">GitHub</text><text class="sub" x="380" y="308">PR・CI（テストが判定）</text>
-<rect class="box" x="550" y="260" width="200" height="72" rx="8"/><text x="650" y="284">試す AI</text><text class="sub" x="650" y="308">テスト用の Exment で画面</text>
-<path class="line" marker-start="url(#ai4)" marker-end="url(#ai4)" d="M380 94V138"/>
-<text class="sub left" x="390" y="116">依頼・報告</text>
-<path class="line" marker-end="url(#ai4)" d="M480 56H548"/>
-<text class="sub" x="514" y="46">OK</text>
-<path class="line" marker-start="url(#ai4)" marker-end="url(#ai4)" d="M278 176H110V258"/>
-<path class="line" marker-start="url(#ai4)" marker-end="url(#ai4)" d="M482 176H650V258"/>
-<path class="line" marker-end="url(#ai4)" d="M210 296H278"/>
-<text class="sub" x="244" y="286">PR</text>
-<path class="line" marker-end="url(#ai4)" d="M480 296H548"/>
-<text class="sub" x="514" y="286">ブランチ</text>
-</svg>
+<figure class="dg" data-dg="ai_roles" role="group" aria-label="役割を分けた AI のセッション">
+<div class="dg-row">
+<div class="dg-node c-green"><i class="dg-i i-rocket"></i><div class="dg-t"><b>リリース・本番</b><small>人が OK したときだけ</small></div></div>
+</div>
+<div class="dg-arrow down back"><span>OK</span></div>
+<div class="dg-row">
+<div class="dg-node c-teal main"><i class="dg-i i-user"></i><div class="dg-t"><b>あなた</b><small>設計・リリース・本番に OK</small></div></div>
+</div>
+<div class="dg-arrow down both"><span>依頼・報告</span></div>
+<div class="dg-row">
+<div class="dg-node c-violet main"><i class="dg-i i-ai"></i><div class="dg-t"><b>まとめ役の AI</b><small>計画・作業の割り振り・報告</small></div></div>
+</div>
+<div class="dg-arrow down both" aria-hidden="true"></div>
+<div class="dg-row">
+<div class="dg-node c-violet"><i class="dg-i i-code"></i><div class="dg-t"><b>書く AI</b><small>ブランチでコードとテスト</small></div></div>
+<div class="dg-arrow"><span>PR</span></div>
+<div class="dg-node c-gray"><i class="dg-i i-flow"></i><div class="dg-t"><b>GitHub</b><small>PR・CI（テストが判定）</small></div></div>
+<div class="dg-arrow"><span>ブランチ</span></div>
+<div class="dg-node c-violet"><i class="dg-i i-window"></i><div class="dg-t"><b>試す AI</b><small>テスト用の Exment で画面</small></div></div>
+</div>
+<div class="dg-row">
+<div class="dg-node c-amber ghost h"><i class="dg-i i-key"></i><div class="dg-t"><b>鍵・パスワード</b><small>人だけが持つ・AI に渡さない</small></div></div>
+</div>
+<figcaption>あなたはまとめ役の AI に依頼し、報告を受ける。まとめ役は、書く AI と試す AI に作業を依頼する。書く AI は PR を作成し、GitHub の CI が判定する。試す AI はそのブランチをテスト用の Exment で試す。リリースと本番環境への反映は、あなたが承認したときだけ。鍵とパスワードは人だけが持つ</figcaption>
+</figure>
 
 - **まとめ役**：作業を分割してほかのセッションに依頼し、結果をまとめてあなたに報告します。
 - **書く係**：ブランチでコードとテストを書き、PR を作成します。
@@ -324,20 +330,18 @@ AI から Exment を使う方法は 2 つあります。目的に応じて使い
 ### MCP サーバー
 Exment には、AI から接続できる MCP サーバーが組み込まれています（v7.2.1 以降）。現在のバージョンでできるのは、**データの読み取りだけ**です。
 
-<svg class="flow" viewBox="0 0 760 230" role="img" aria-label="MCP のしくみの図">
-<title>MCP に対応した AI が API キーで Exment の MCP サーバーに接続し、そのユーザーの権限の範囲内のデータを読み取る。使用したツールは操作ログに記録される</title>
-<defs><marker id="ai2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="head" d="M0 0L10 5L0 10z"/></marker></defs>
-<rect class="box" x="10" y="40" width="180" height="80" rx="8"/><text x="100" y="68">MCP に対応した AI</text><text class="sub" x="100" y="94">AI のクライアント</text>
-<rect class="box main" x="270" y="40" width="170" height="80" rx="8"/><text x="355" y="68">MCP サーバー</text><text class="sub" x="355" y="94">/api/mcp・読み取り専用</text>
-<rect class="box" x="530" y="40" width="220" height="80" rx="8"/><text x="640" y="68">Exment のデータ</text><text class="sub" x="640" y="94">キーのユーザーの権限の範囲内</text>
-<rect class="box" x="270" y="160" width="170" height="56" rx="8"/><text x="355" y="182">操作ログ</text><text class="sub" x="355" y="202">使用したツールを記録</text>
-<path class="line" marker-end="url(#ai2)" d="M190 72H268"/>
-<path class="line" marker-end="url(#ai2)" d="M268 96H192"/>
-<text class="sub" x="230" y="58">API キー</text>
-<path class="line" marker-end="url(#ai2)" d="M440 72H528"/>
-<path class="line" marker-end="url(#ai2)" d="M528 96H442"/>
-<path class="line" marker-end="url(#ai2)" d="M355 120V158"/>
-</svg>
+<figure class="dg" data-dg="ai_mcp" role="group" aria-label="MCP のしくみの図">
+<div class="dg-row">
+<div class="dg-node c-violet"><i class="dg-i i-ai"></i><div class="dg-t"><b>MCP に対応した AI</b><small>AI のクライアント</small></div></div>
+<div class="dg-arrow both"><span>API キー</span></div>
+<div class="dg-group c-blue wide"><div class="dg-node c-blue main"><i class="dg-i i-plug"></i><div class="dg-t"><b>MCP サーバー</b><small>/api/mcp・読み取り専用</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-gray"><i class="dg-i i-list"></i><div class="dg-t"><b>操作ログ</b><small>使用したツールを記録</small></div></div></div>
+<div class="dg-arrow both" aria-hidden="true"></div>
+<div class="dg-node c-green"><i class="dg-i i-data"></i><div class="dg-t"><b>Exment のデータ</b><small>キーのユーザーの権限の範囲内</small></div></div>
+</div>
+<figcaption>MCP に対応した AI が API キーで Exment の MCP サーバーに接続し、そのユーザーの権限の範囲内のデータを読み取る。使用したツールは操作ログに記録される</figcaption>
+</figure>
 
 - 接続には [API キー](/ja/api_key)を使います。キーのスコープ（例：`value_read`）とテーブルは、必要なものだけに絞ってください。
 - 開発中は、本番環境ではなく手元の Exment に接続すると安全です。

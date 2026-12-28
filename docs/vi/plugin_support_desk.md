@@ -88,22 +88,23 @@ Có 6 trạng thái sau.
 
 Mới → Đang xử lý → Chờ khách hàng trả lời / Tạm hoãn (nội bộ) → Đã giải quyết → Đã đóng
 
-<svg class="flow" viewBox="0 0 760 170" role="img" aria-label="Luồng trạng thái của phiếu">
-<title>Từ Mới sang Đang xử lý. Từ Đang xử lý chuyển sang Chờ khách hàng trả lời hoặc Tạm hoãn, rồi quay lại Đang xử lý. Từ Đang xử lý sang Đã giải quyết, từ Đã giải quyết sau 7 ngày thành Đã đóng. Khi khách hàng viết thì quay lại Đang xử lý</title>
-<defs><marker id="sd1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="head" d="M0 0L10 5L0 10z"/></marker></defs>
-<rect class="box" x="10" y="20" width="120" height="60" rx="8"/><text x="70" y="44">Mới</text><text class="sub" x="70" y="64">Email, biểu mẫu</text>
-<rect class="box main" x="180" y="20" width="130" height="60" rx="8"/><text x="245" y="44">Đang xử lý</text><text class="sub" x="245" y="64">Người phụ trách trả lời</text>
-<rect class="box" x="180" y="110" width="130" height="50" rx="8"/><text x="245" y="130">Chờ trả lời, tạm hoãn</text><text class="sub" x="245" y="148">Nhắc sau 3 ngày, giải quyết sau 7 ngày</text>
-<rect class="box" x="370" y="20" width="130" height="60" rx="8"/><text x="435" y="44">Đã giải quyết</text><text class="sub" x="435" y="64">Hỏi mức hài lòng</text>
-<rect class="box" x="560" y="20" width="130" height="60" rx="8"/><text x="625" y="44">Đã đóng</text><text class="sub" x="625" y="64">7 ngày sau giải quyết</text>
-<path class="line" marker-end="url(#sd1)" d="M130 50H178"/>
-<path class="line" marker-end="url(#sd1)" d="M225 80V108"/>
-<path class="line" marker-end="url(#sd1)" d="M265 108V82"/>
-<path class="line" marker-end="url(#sd1)" d="M310 50H368"/>
-<path class="line" marker-end="url(#sd1)" d="M500 50H558"/>
-<path class="line" marker-end="url(#sd1)" d="M435 20V8H245V18"/>
-<text class="sub" x="340" y="14">Khách hàng viết thì về Đang xử lý</text>
-</svg>
+<figure class="dg" data-dg="ticket_status" role="group" aria-label="Luồng trạng thái của phiếu">
+<div class="dg-row">
+<div class="dg-node c-teal v"><i class="dg-i i-mail"></i><div class="dg-t"><b>Mới</b><small>Email, biểu mẫu</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-col wide">
+<div class="dg-node c-blue main v"><i class="dg-i i-chat"></i><div class="dg-t"><b>Đang xử lý</b><small>Người phụ trách trả lời</small></div></div>
+<div class="dg-arrow both" aria-hidden="true"></div>
+<div class="dg-node c-amber v"><i class="dg-i i-clock"></i><div class="dg-t"><b>Chờ trả lời, tạm hoãn</b><small>Nhắc sau 3 ngày, giải quyết sau 7 ngày</small></div></div>
+</div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-green v"><i class="dg-i i-check"></i><div class="dg-t"><b>Đã giải quyết</b><small>Hỏi mức hài lòng</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-gray v"><i class="dg-i i-lock"></i><div class="dg-t"><b>Đã đóng</b><small>7 ngày sau giải quyết</small></div></div>
+</div>
+<div class="dg-foot box"><i class="dg-i sm i-back"></i> Khách hàng viết thì về Đang xử lý</div>
+<figcaption>Từ Mới sang Đang xử lý. Từ Đang xử lý chuyển sang Chờ khách hàng trả lời hoặc Tạm hoãn, rồi quay lại Đang xử lý. Từ Đang xử lý sang Đã giải quyết, từ Đã giải quyết sau 7 ngày thành Đã đóng. Khi khách hàng viết thì quay lại Đang xử lý</figcaption>
+</figure>
 
 - Phiếu đến từ email và biểu mẫu tiếp nhận ở trạng thái "Mới". Khi người phụ trách trả lời khách hàng, phiếu thành "Đang xử lý". Phiếu do người phụ trách đăng ký thì ngay từ đầu là "Đang xử lý".
 - Bằng "Trạng thái sau khi gửi" ở ô trả lời, có thể đổi trạng thái cùng lúc với việc gửi (ví dụ: hỏi khách hàng thì đặt thành "Chờ khách hàng trả lời").
