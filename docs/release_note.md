@@ -6,7 +6,7 @@
 
 **What is corrected**
 
-Sending back and rejecting work; only approving does not finish, and the status of the record does not change. This can happen on sites where a notification on creating or updating data has a "Target view" ([#3526](https://github.com/exceedone/exment/issues/3526)).
+Only approving does not finish, and the status of the record does not change; sending back and rejecting work. This can happen on sites where a notification on creating or updating data has a "Target view" ([#3526](https://github.com/exceedone/exment/issues/3526)).
 
 - After the update, approving works with the notifications and the workflows as they are set now.
 - If you removed the "Target view" to be able to approve, set it again after the update.
