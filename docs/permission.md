@@ -61,7 +61,7 @@ If everyone should get view only, you can set "All Users Can View" to YES in the
 
 ## Whether to use authority
 When you do not use rights at all, switch "Use Role Management" to NO in the [system setting](/system_setting).  
-Then everybody who logs in can do almost everything a system administrator can: change the system settings, install plugins, and see and edit the data of all tables (some screens, such as Backup, stay for the users set as "System Administrator").  
+Then everybody who logs in can do almost everything a system administrator can: change the system settings, install plugins, and see and edit the data of all tables (some screens, such as Backup, stay for the users set as "System Administrator": in every version of v7.3, and from v7.2.19, v7.1.7, v7.0.10 and v6.2.24).  
 When several people use the site, set "Use Role Management" to YES.
 
 ![Roles and permissions](img/role/role_system2.png)
