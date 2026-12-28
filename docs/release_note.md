@@ -95,6 +95,7 @@ This concerns the following sites.
    ```
 
    - If it stops with "tecnickcom/tcpdf" and "affected by security advisories", go on to step 2 (step 2 corrects the setting and updates).
+   - If it stops with "robrichards/xmlseclibs" and "affected by security advisories", run `composer update exceedone/exment -o`, then go on to step 2. Only Exment is updated; the other packages stay on the version they have.
    - If it stops for another reason, do not go on to step 2: read the message.
    - Even when step 1 succeeds, always go on to step 2 (on some sites, such as those installed from an older zip, step 1 does not bring the version up).
 
@@ -107,6 +108,7 @@ This concerns the following sites.
    - Step 2 may take a few minutes. When composer.json or the packages need fixing (for example when step 1 stopped with "tecnickcom/tcpdf"), the site shows a maintenance page (503) meanwhile (nearly 2 minutes on sites with much data in "Store encrypted" columns), and may answer an error for a moment: update at a time when nobody uses it.
    - If the update is cut off (the window was closed, the connection was lost), run it again from step 1. If the maintenance page (503) stays, `php artisan up` ends it. If `php artisan` itself fails, run step 1 first.
    - In that case step 2 also corrects a version fixed in composer.json and the like, and runs composer itself. If composer fails, composer.json and composer.lock are put back and the page says so (the folder vendor may be half updated: the steps to put it back are shown).
+   - If step 2 stops and names "robrichards/xmlseclibs", run `composer update exceedone/exment -o` and then `php artisan exment:update --no-composer`. To this version, update with the steps above, not with `php artisan exment:upgrade` (it can stop for the same reason).
    - Check the version after step 2 (point 5).
 3. **Sites on 7.3.11 or older:** follow the quick table of [Updating Exment](/update_vs_upgrade).
 4. **Sites installed from the zip, on servers where commands of composer cannot be used:** always follow the steps in "D. Replacing the files with the zip" in [Update](/update). The zip is the one of 7.3.22, `exment_v7_3_22.zip` (the 7.3 row of https://exment.net/download/).
@@ -894,6 +896,7 @@ A site that came from 6.2 or earlier: see also "Secret values in the operation l
    - The first line keeps the site on 7.2. Without it, `composer update` moves many sites to 7.3 (when composer.json says `^7.2`, `^7.1` or `^7.0`).
 
    - If it stops with "tecnickcom/tcpdf" and "affected by security advisories", go on to step 2 (step 2 corrects the setting and updates).
+   - If it stops with "robrichards/xmlseclibs" and "affected by security advisories", run `composer update exceedone/exment -o`, then go on to step 2. Only Exment is updated; the other packages stay on the version they have.
    - If it stops for another reason, do not go on to step 2: read the message.
    - Even when step 1 succeeds, always go on to step 2 (on some sites, such as those installed from an older zip, step 1 does not bring the version up).
 
@@ -906,6 +909,7 @@ A site that came from 6.2 or earlier: see also "Secret values in the operation l
    - Step 2 may take a few minutes. When composer.json or the packages need fixing (for example when step 1 stopped with "tecnickcom/tcpdf"), the site shows a maintenance page (503) meanwhile, and may answer an error for a moment: update at a time when nobody uses it.
    - If the update is cut off (the window was closed, the connection was lost), run it again from step 1. If the maintenance page (503) stays, `php artisan up` ends it. If `php artisan` itself fails, run step 1 first.
    - In that case step 2 also corrects a version fixed in composer.json and the like, and runs composer itself. If composer fails, composer.json and composer.lock are put back and the page says so (the folder vendor may be half updated: the steps to put it back are shown).
+   - If step 2 stops and names "robrichards/xmlseclibs", run `composer update exceedone/exment -o` and then `php artisan exment:update --no-composer`. To this version, update with the steps above, not with `php artisan exment:upgrade` (it can stop for the same reason).
    - Check the version after step 2 (point 5).
 3. **Sites on 7.2.15 or older:** follow the quick table of [Updating Exment](/update_vs_upgrade).
 4. **Sites installed from the zip, on servers where commands of composer cannot be used:** always follow the steps in "D. Replacing the files with the zip" in [Update](/update). The zip is the one of 7.2.19, `exment_v7_2_19.zip` (the 7.2 row of https://exment.net/download/).
@@ -1365,14 +1369,11 @@ A site that came from 6.2 or earlier: see also "Secret values in the operation l
    - With Composer 2.9 or later that `composer update` may stop at a security advisory of tcpdf. If it does, run `composer config audit.ignore PKSA-2q83-1815-s24b` once and then run it again (numbers you have added yourself are replaced: write all of them in this one command). Even if it stops, the update of Exment itself is done.
    - At the end, check the version (`composer show exceedone/exment`).
 
-   Sites on 7.1.4 or older that still have `aacotroneo/laravel-saml2` in composer.json:
+   Sites on 7.1.4 or older that still have `aacotroneo/laravel-saml2` in composer.json: run this line before the `composer require` line above (it takes out the SAML packages).
    ```
-   composer remove --no-update aacotroneo/laravel-saml2
-   composer require --no-update "exceedone/exment:~7.1.7" "onelogin/php-saml:^4.6" "robrichards/xmlseclibs:^4.0.2"
-   composer update exceedone/exment exceedone/exment-admin-core onelogin/php-saml robrichards/xmlseclibs phpseclib/phpseclib
-   php artisan exment:update
+   composer remove --no-update aacotroneo/laravel-saml2 onelogin/php-saml robrichards/xmlseclibs
    ```
-   If your IdP encrypts assertions with RSA-1.5, switch it to RSA-OAEP before the update (see v7.1.5).
+   **If your site signs in with SAML, [contact us](https://exceedone.co.jp/contact-us/) before you update.** After this line, signing in with SAML does not work. As of 2026/12/28, the new SAML packages cannot be installed with Composer 2.9 or later, because of a security advisory. Composer suggests a setting that ignores the advisory; do not add it.
 3. **Sites installed from the zip, on servers where commands of composer cannot be used:** use the zip of this version, **`exment_v7_1_7.zip`** (the 7.1 row of the "maintained versions" table on https://exment.net/download/). **Do not use `exment.zip`**: it is always the latest version and does not update a 7.1 site. **Do not unpack the zip over the present folder:** the zip has its own `.env`, and the settings of the database and `APP_KEY` of your site would be overwritten. In this order (the site shows a maintenance page meanwhile, not errors):
    1. In the present folder of Exment: `php artisan down --render="errors::503"`.
    2. Unpack the zip somewhere else (the folder in the zip is called `exment`: unpacked beside the present folder, it would overwrite it), and name the folder, for example, `exment_new`.
@@ -1470,11 +1471,13 @@ Full list: https://github.com/exceedone/exment/compare/v7.1.6...v7.1.7
     - There is no database migration from v7.1.2 or later (there are from older versions).
 - Sites on 7.1.4 or older that still have `aacotroneo/laravel-saml2` in composer.json update with these lines (without `-W`):
 
+    **If your site signs in with SAML, [contact us](https://exceedone.co.jp/contact-us/) before you update.** These lines take out the SAML packages, so signing in with SAML does not work after them. As of 2026/12/28, the new SAML packages cannot be installed with Composer 2.9 or later.
+
     ```
     php artisan down --render="errors::503"
-    composer remove --no-update aacotroneo/laravel-saml2
-    composer require --no-update "exceedone/exment:~7.1.6" "onelogin/php-saml:^4.6" "robrichards/xmlseclibs:^4.0.2"
-    composer update exceedone/exment exceedone/exment-admin-core onelogin/php-saml robrichards/xmlseclibs phpseclib/phpseclib
+    composer remove --no-update aacotroneo/laravel-saml2 onelogin/php-saml robrichards/xmlseclibs
+    composer require --no-update "exceedone/exment:~7.1.6"
+    composer update exceedone/exment exceedone/exment-admin-core
     php artisan exment:update
     php artisan migrate:status
     php artisan up
@@ -1504,6 +1507,7 @@ Full list: https://github.com/exceedone/exment/compare/v7.1.6...v7.1.7
     - SAML: a SAML response is checked before it is processed, and a user whose login fails sees a general message (the reason is logged and shown by the login test of the login settings). The response size limit is `EXMENT_SAML_RESPONSE_MAX_BYTES` (default 512 KB) ([#2965](https://github.com/exceedone/exment/pull/2965))
 1. Notes for the update
     - <span class="red bold">Sites that use SAML, and every site made from exment-boilerplate (also without SAML), must change composer.json before `composer update`.</span> In the folder of Exment, run `composer remove --no-update aacotroneo/laravel-saml2` and `composer require -W onelogin/php-saml:^4.6 robrichards/xmlseclibs:^4.0.2`. While composer.json still asks for the old libraries, `composer update` does not install this version. On a site with `laravel/socialite` 5.31 or later, add `laravel/socialite:5.30.0` to the same command ([Update](/update?id=the-usual-update)).
+        - Added on 2026/12/28: with Composer 2.9 or later, these commands now stop. Update with the steps of v7.1.7 instead.
     - If your IdP encrypts assertions with RSA-1.5, switch it to RSA-OAEP before the update (onelogin/php-saml 4.6 does not accept RSA-1.5 by default).
     - With Composer 2.9 or later, run `composer config audit.ignore PKSA-2q83-1815-s24b` once before `composer update` (an advisory of the PDF library stops it; Exment does not use the affected feature).
 
@@ -1672,14 +1676,11 @@ A site that came from 6.2 or earlier: see also "Secret values in the operation l
    - With Composer 2.9 or later that `composer update` may stop at a security advisory of tcpdf. If it does, run `composer config audit.ignore PKSA-2q83-1815-s24b` once and then run it again (numbers you have added yourself are replaced: write all of them in this one command). Even if it stops, the update of Exment itself is done.
    - At the end, check the version (`composer show exceedone/exment`).
 
-   Sites on 7.0.7 or older that still have `aacotroneo/laravel-saml2` in composer.json:
+   Sites on 7.0.7 or older that still have `aacotroneo/laravel-saml2` in composer.json: run this line before the `composer require` line above (it takes out the SAML packages).
    ```
-   composer remove --no-update aacotroneo/laravel-saml2
-   composer require --no-update "exceedone/exment:~7.0.10" "onelogin/php-saml:^4.6" "robrichards/xmlseclibs:^4.0.2"
-   composer update exceedone/exment exceedone/exment-admin-core onelogin/php-saml robrichards/xmlseclibs phpseclib/phpseclib
-   php artisan exment:update
+   composer remove --no-update aacotroneo/laravel-saml2 onelogin/php-saml robrichards/xmlseclibs
    ```
-   If your IdP encrypts assertions with RSA-1.5, switch it to RSA-OAEP before the update (see v7.0.8).
+   **If your site signs in with SAML, [contact us](https://exceedone.co.jp/contact-us/) before you update.** After this line, signing in with SAML does not work. As of 2026/12/28, the new SAML packages cannot be installed with Composer 2.9 or later, because of a security advisory. Composer suggests a setting that ignores the advisory; do not add it.
 3. **Sites installed from the zip, on servers where commands of composer cannot be used:** use the zip of this version, **`exment_v7_0_10.zip`** (the 7.0 row of the "maintained versions" table on https://exment.net/download/). **Do not use `exment.zip`**: it is always the latest version and does not update a 7.0 site. **Do not unpack the zip over the present folder:** the zip has its own `.env`, and the settings of the database and `APP_KEY` of your site would be overwritten. In this order (the site shows a maintenance page meanwhile, not errors):
    1. In the present folder of Exment: `php artisan down --render="errors::503"`.
    2. Unpack the zip somewhere else (the folder in the zip is called `exment`: unpacked beside the present folder, it would overwrite it), and name the folder, for example, `exment_new`.
@@ -1777,11 +1778,13 @@ Full list: https://github.com/exceedone/exment/compare/v7.0.9...v7.0.10
     - There is no database migration from v7.0.4 or later (there are from older versions).
 - Sites on 7.0.7 or older that still have `aacotroneo/laravel-saml2` in composer.json update with these lines (without `-W`):
 
+    **If your site signs in with SAML, [contact us](https://exceedone.co.jp/contact-us/) before you update.** These lines take out the SAML packages, so signing in with SAML does not work after them. As of 2026/12/28, the new SAML packages cannot be installed with Composer 2.9 or later.
+
     ```
     php artisan down --render="errors::503"
-    composer remove --no-update aacotroneo/laravel-saml2
-    composer require --no-update "exceedone/exment:~7.0.9" "onelogin/php-saml:^4.6" "robrichards/xmlseclibs:^4.0.2"
-    composer update exceedone/exment exceedone/exment-admin-core onelogin/php-saml robrichards/xmlseclibs phpseclib/phpseclib
+    composer remove --no-update aacotroneo/laravel-saml2 onelogin/php-saml robrichards/xmlseclibs
+    composer require --no-update "exceedone/exment:~7.0.9"
+    composer update exceedone/exment exceedone/exment-admin-core
     php artisan exment:update
     php artisan migrate:status
     php artisan up
@@ -1811,6 +1814,7 @@ Full list: https://github.com/exceedone/exment/compare/v7.0.9...v7.0.10
     - SAML: a SAML response is checked before it is processed, and a user whose login fails sees a general message (the reason is logged and shown by the login test of the login settings). The response size limit is `EXMENT_SAML_RESPONSE_MAX_BYTES` (default 512 KB) ([#2966](https://github.com/exceedone/exment/pull/2966))
 1. Notes for the update
     - <span class="red bold">Sites that use SAML, and every site made from exment-boilerplate (also without SAML), must change composer.json before `composer update`.</span> In the folder of Exment, run `composer remove --no-update aacotroneo/laravel-saml2` and `composer require -W onelogin/php-saml:^4.6 robrichards/xmlseclibs:^4.0.2`. While composer.json still asks for the old libraries, `composer update` does not install this version. On a site with `laravel/socialite` 5.31 or later, add `laravel/socialite:5.30.0` to the same command ([Update](/update?id=the-usual-update)).
+        - Added on 2026/12/28: with Composer 2.9 or later, these commands now stop. Update with the steps of v7.0.10 instead.
     - If your IdP encrypts assertions with RSA-1.5, switch it to RSA-OAEP before the update (onelogin/php-saml 4.6 does not accept RSA-1.5 by default).
     - With Composer 2.9 or later, run `composer config audit.ignore PKSA-2q83-1815-s24b` once before `composer update` (an advisory of the PDF library stops it; Exment does not use the affected feature).
 
@@ -1987,13 +1991,11 @@ The steps in full: [Secret values left in the operation log](/operation_log_secr
    composer update exceedone/exment exceedone/laravel-admin
    php artisan exment:update
    ```
-   Sites that still have the old SAML package (`aacotroneo/laravel-saml2` in composer.json) run these instead:
+   Sites that still have the old SAML package (`aacotroneo/laravel-saml2` in composer.json) run this line before the `composer require` line above (it takes out the SAML packages).
    ```
-   composer remove --no-update aacotroneo/laravel-saml2
-   composer require --no-update "exceedone/exment:~6.2.24" "onelogin/php-saml:^4.6" "robrichards/xmlseclibs:^4.0.2"
-   composer update exceedone/exment exceedone/laravel-admin onelogin/php-saml robrichards/xmlseclibs phpseclib/phpseclib
-   php artisan exment:update
+   composer remove --no-update aacotroneo/laravel-saml2 onelogin/php-saml robrichards/xmlseclibs
    ```
+   **If your site signs in with SAML, [contact us](https://exceedone.co.jp/contact-us/) before you update.** After this line, signing in with SAML does not work. As of 2026/12/28, the new SAML packages cannot be installed with Composer 2.9 or later, because of a security advisory. Composer suggests a setting that ignores the advisory; do not add it.
    On a production site (APP_ENV=production) it asks "Are you sure you want to run this command?". No is preselected: press `y`, see that it shows "● Yes", then Enter. With Enter alone it says "Command cancelled." and the database is not updated (run it again then). Without a terminal (cron, for example) it does not ask: it says "Command cancelled." and the database is not updated (the exit code is 0). In that case, run `php artisan migrate --force` right after it. Afterwards `php artisan migrate:status` must show no Pending.
 
    Do not add `-W`. Only Exment and the packages named are updated, not Laravel. The usual `composer update` may stop with newer versions of Composer (security advisories; every version of Laravel 10 is concerned), and on a site installed from the zip it keeps the version it has. A stopped update changes nothing: the site stays on its version. Composer 2.9.0 and 2.9.1 stop here: run `composer self-update` first. At the end Composer lists the known advisories of those packages; the update itself is done.
@@ -2083,10 +2085,12 @@ Full list: https://github.com/exceedone/exment/compare/v6.2.23...v6.2.24
     - There is no database migration from v6.2.14 or later (there are from older versions). `php artisan exment:update` may add one menu item (the system performance log).
 - Sites that still have `aacotroneo/laravel-saml2` update with these four lines (without `-W`):
 
+    **If your site signs in with SAML, [contact us](https://exceedone.co.jp/contact-us/) before you update.** These lines take out the SAML packages, so signing in with SAML does not work after them. As of 2026/12/28, the new SAML packages cannot be installed with Composer 2.9 or later.
+
     ```
-    composer remove --no-update aacotroneo/laravel-saml2
-    composer require --no-update "exceedone/exment:~6.2.23" "onelogin/php-saml:^4.6" "robrichards/xmlseclibs:^4.0.2"
-    composer update exceedone/exment exceedone/laravel-admin onelogin/php-saml robrichards/xmlseclibs phpseclib/phpseclib
+    composer remove --no-update aacotroneo/laravel-saml2 onelogin/php-saml robrichards/xmlseclibs
+    composer require --no-update "exceedone/exment:~6.2.23"
+    composer update exceedone/exment exceedone/laravel-admin
     php artisan exment:update
     ```
 
@@ -2113,6 +2117,7 @@ Full list: https://github.com/exceedone/exment/compare/v6.2.23...v6.2.24
     - SFTP storage: it now uses `league/flysystem-sftp-v3` (phpseclib 3), as Exment 7 does, so a site with SAML and SFTP can update ([#2967](https://github.com/exceedone/exment/pull/2967))
 1. Notes for the update
     - <span class="red bold">Sites that use SAML, and every site made from exment-boilerplate (also without SAML), must change composer.json before `composer update`.</span> In the folder of Exment, run `composer remove --no-update aacotroneo/laravel-saml2` and `composer require -W onelogin/php-saml:^4.6 robrichards/xmlseclibs:^4.0.2`. While composer.json still asks for the old libraries, `composer update` does not install this version. On a site with `laravel/socialite` 5.31 or later, add `laravel/socialite:5.30.0` to the same command ([Update](/update?id=the-usual-update)).
+        - Added on 2026/12/28: with Composer 2.9 or later, these commands now stop. Update with the steps of v6.2.24 instead.
     - If your IdP encrypts assertions with RSA-1.5, switch it to RSA-OAEP before the update (onelogin/php-saml 4.6 does not accept RSA-1.5 by default).
     - With Composer 2.9 or later, run `composer config audit.ignore PKSA-2q83-1815-s24b` once before `composer update` (an advisory of the PDF library stops it; Exment does not use the affected feature).
     - <span class="red bold">Sites that use the SFTP storage: before `composer update`, run `composer remove --no-update league/flysystem-sftp` and `composer require -W league/flysystem-sftp-v3:~3.0`.</span> Without it, the SFTP storage does not work after this update.
