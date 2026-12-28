@@ -1,5 +1,7 @@
 # 利用者向けサイト構築
 
+> **この見本は、作り方を説明するためのものです。** このままでは、サインインしていない人も、データを見たり、変えたり、消したりできます。公開する前に、ログインの確認と、見せてよいデータの条件を入れてください。
+
 開発者向けのページです。  
 Exment では、エンドポイント（URL の入り口）を変更することで、Exment のサイトとは別に、開発者が独自に開発した一般ユーザー向けのサイト（利用者向けサイト）を構築できます。
 
@@ -81,6 +83,7 @@ app/Http/Controllers フォルダーに IndexController.php を作成し、次�
 
 - CustomTable：Exment の「カスタムテーブル」に相当する Model です。
 - CustomTable::getEloquent('information')->getValueModel()：Exment のテーブルのデータ用の Model です。ユーザーが入力した各データを表します。
+- `where('value->view_flg', '1')`：「表示フラグ」が YES のデータだけを取り出す条件の例です。公開してよいデータだけが出るように、条件は、使うテーブルに合わせて変えてください。
 
 ※そのほかのコントローラーの書き方は、[Laravel のコントローラーの説明](https://readouble.com/laravel/12.x/ja/controllers.html)をご覧ください。
 
@@ -97,7 +100,10 @@ class IndexController extends BaseController
 {
     //一覧画面
     public function index(Request $request){
-        $items = CustomTable::getEloquent('information')->getValueModel()->get();
+        // 公開してよいデータ（表示フラグが YES）だけ
+        $items = CustomTable::getEloquent('information')->getValueModel()
+            ->where('value->view_flg', '1')
+            ->get();
         return view('index', [
             'items' => $items,
         ]);
@@ -180,7 +186,7 @@ resources/views に index.blade.php を作成し、次のように記述しま�
         @foreach($items as $item)
             <tr>
                 <td>{{$item->id}}</td>
-                <td>{{$item->getValue('title', 'html')}}</td>
+                <td>{{$item->getValue('title')}}</td>
                 <td>{{$item->created_at}}</td>
                 <td>{{$item->updated_at}}</td>
                 <td><a href="{{asset($item->id)}}">詳細</a></td>
@@ -202,7 +208,8 @@ resources/views に index.blade.php を作成し、次のように記述しま�
 ![利用者向けサイト構築画面](img/public_site/public_site5.png)
 
 #### データ詳細画面作成
-データ詳細画面を作成します。次の 3 つのファイルに追記します。
+データ詳細画面を作成します。次の 3 つのファイルに追記します。  
+※「表示フラグ」が NO のデータは、一覧にも詳細にも出ません。新規作成や編集で NO にして保存したときは、一覧に戻ります。
 
 routes/web.php
 ~~~
@@ -215,7 +222,10 @@ app/Http/Controllers/IndexController.php（index 関数の下に追記）
 ~~~
   //詳細画面
     public function show(Request $request, $id){
-        $item = CustomTable::getEloquent('information')->getValueModel()->find($id);
+        // 公開してよいデータ（表示フラグが YES）だけ
+        $item = CustomTable::getEloquent('information')->getValueModel()
+            ->where('value->view_flg', '1')
+            ->find($id);
         if(!$item){
             return redirect('');
         }
@@ -240,7 +250,7 @@ resources/views/show.blade.php（新規作成）
             </tr>
             <tr>
                 <th>タイトル</th>
-                <td>{{$item->getValue('title', 'html')}}</td>
+                <td>{{$item->getValue('title')}}</td>
             </tr>
             <tr>
                 <th>本文</th>
@@ -248,15 +258,15 @@ resources/views/show.blade.php（新規作成）
             </tr>
             <tr>
                 <th>表示フラグ</th>
-                <td>{!! $item->getValue('view_flg', 'html') !!}</td>
+                <td>{{$item->getValue('view_flg', true)}}</td>
             </tr>
             <tr>
                 <th>表示順</th>
-                <td>{!! $item->getValue('order', 'html') !!}</td>
+                <td>{{$item->getValue('order', true)}}</td>
             </tr>
             <tr>
                 <th>重要度</th>
-                <td>{!! $item->getValue('priority', 'html') !!}</td>
+                <td>{{$item->getValue('priority', true)}}</td>
             </tr>
             <tr>
                 <th>作成日時</th>
@@ -412,6 +422,9 @@ app/Http/Controllers/IndexController.php（store 関数の下に追記）
     public function update(Request $request, $id){
         // データ保存のModel作成
         $custom_value = CustomTable::getEloquent('information')->getValueModel()->find($id);
+        if(!$custom_value){
+            return redirect('/');
+        }
 
         // 値のセット
         $custom_value->setValueStrictly([
@@ -447,19 +460,19 @@ resources/views/edit.blade.php（新規作成）
             </tr>
             <tr>
                 <th>タイトル</th>
-                <td><input type="text" name="title" value="{{old('title', $item->getValue('title', 'html'))}}" /></td>
+                <td><input type="text" name="title" value="{{old('title', $item->getValue('title'))}}" /></td>
             </tr>
             <tr>
                 <th>本文</th>
                 <td>
-                    <textarea name="body">{{old('body', $item->getValue('body', 'html'))}}</textarea>
+                    <textarea name="body">{{old('body', $item->getValue('body'))}}</textarea>
                 </td>
             </tr>
             <tr>
                 <th>表示フラグ</th>
                 <td>
                     <select name="view_flg">
-                    <option value="{{old('view_flg', $item->getValue('view_flg', 'html'))}}" selected>{{old('view_flg', $item->getValue('view_flg', 'html'))}}</option>
+                    <option value="{{old('view_flg', $item->getValue('view_flg'))}}" selected>{{$item->getValue('view_flg', true)}}</option>
                             <option value="0">NO</option>
                             <option value="1">YES</option>
                     </select>
@@ -468,14 +481,14 @@ resources/views/edit.blade.php（新規作成）
             <tr>
                 <th>表示順</th>
                 <td>
-                    <input type="number" name="order" value="{{old('order', $item->getValue('order', 'html'))}}"></input>
+                    <input type="number" name="order" value="{{old('order', $item->getValue('order'))}}"></input>
                 </td>
             </tr>
             <tr>
                 <th>重要度</th>
                 <td>
                     <select name="priority">
-                            <option value="{{old('priority', $item->getValue('priority', 'html'))}}" selected>{{old('priority', $item->getValue('priority', 'html'))}}</option>
+                            <option value="{{old('priority', $item->getValue('priority'))}}" selected>{{$item->getValue('priority', true)}}</option>
                             <option value="1">非常に低い</option>
                             <option value="2">低い</option>
                             <option value="3">通常</option>
@@ -524,12 +537,13 @@ resources/views/index.blade.php（td タグの中身を書き換え）
 ![利用者向けサイト構築画面](img/public_site/public_site8.png)
 
 #### データ削除画面
-データを削除できるようにします。次の 4 つのファイルに追記します（または書き換えます）。
+データを削除できるようにします。次の 4 つのファイルに追記します（または書き換えます）。  
+※削除は、リンク（GET）ではなく、フォーム（POST）で送ります。リンクにすると、開いただけでデータが消えるためです。
 
 routes/web.php
 ~~~
 ///// 削除
-Route::get('/delete/{id}', [\App\Http\Controllers\IndexController::class, 'delete']);
+Route::delete('/{id}', [\App\Http\Controllers\IndexController::class, 'delete']);
 ~~~
 
 app/Http/Controllers/IndexController.php（update 関数の下に追記）
@@ -538,6 +552,9 @@ app/Http/Controllers/IndexController.php（update 関数の下に追記）
     public function delete(Request $request, $id){
         // 削除するデータの取得
         $custom_value = CustomTable::getEloquent('information')->getValueModel()->find($id);
+        if(!$custom_value){
+            return redirect('/');
+        }
 
         // データ削除
         $custom_value->delete();
@@ -551,13 +568,24 @@ resources/views/show.blade.php（1 つ目の div タグの中身を書き換え�
 ~~~
     <div>
         <a href="{{asset('/edit/' . $item->id)}}">編集</a>
-        &nbsp;&nbsp;<a href="{{asset('/delete/' . $item->id)}}">削除</a>
+        &nbsp;&nbsp;
+        <form method="post" action="{{asset('/' . $item->id)}}" style="display:inline" onsubmit="return confirm('削除しますか？')">
+            @csrf
+            @method('DELETE')
+            <button type="submit">削除</button>
+        </form>
     </div>
 ~~~
 
 resources/views/index.blade.php（td タグの中身を書き換え）
 ~~~
-<td><a href="{{asset($item->id)}}">詳細</a>&nbsp;&nbsp;<a href="{{asset('edit/'.$item->id)}}">編集</a>&nbsp;&nbsp;<a href="{{asset('/delete/' . $item->id)}}">削除</a></td>
+<td><a href="{{asset($item->id)}}">詳細</a>&nbsp;&nbsp;<a href="{{asset('edit/'.$item->id)}}">編集</a>&nbsp;&nbsp;
+    <form method="post" action="{{asset('/' . $item->id)}}" style="display:inline" onsubmit="return confirm('削除しますか？')">
+        @csrf
+        @method('DELETE')
+        <button type="submit">削除</button>
+    </form>
+</td>
 ~~~
 
 #### 結果表示

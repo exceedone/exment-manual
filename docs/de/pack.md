@@ -1,6 +1,8 @@
 # Pakete
-Ein Paket ist eine Funktion von Exment selbst, die die Tabellen, Spalten, Formulare, Ansichten, Dashboards, Menüs, Benachrichtigungen und Rollengruppen für eine Geschäftsaufgabe auf einmal hinzufügt (ab Exment 7.3). Es wird hinzugefügt, wenn Sie es unter „Administratoreinstellungen“ → „[Funktionsverwaltung](/de/feature)“ auf „Verwenden“ stellen.  
+Ein Paket ist eine Funktion von Exment selbst, die die Tabellen, Spalten, Formulare, Ansichten, Dashboards, Menüs, Benachrichtigungen und Rollengruppen für eine Geschäftsaufgabe auf einmal hinzufügt (das Vertriebspaket ab Exment 7.3, die anderen Pakete ab 8.0). Es wird hinzugefügt, wenn Sie es unter „Administratoreinstellungen“ → „[Funktionsverwaltung](/de/feature)“ auf „Verwenden“ stellen.  
 Diese Seite richtet sich an Systemadministratoren, die Pakete hinzufügen, aktualisieren und rückgängig machen. Die Geschäftsanwendungen (offizielle Plugins), die auf den Paketen laufen, finden Sie unter [Offizielle Plugins und Pakete](/de/plugin_official).
+
+> **Mit dem aktuellen Exment 7.3 können Sie über die „Funktionsverwaltung“ nur das Vertriebspaket hinzufügen.** Die Pakete für Anlagen, Personal und Anträge fügen Sie bitte über den [Bildschirm „Vorlagen“](/de/template) hinzu (wählen Sie „Asset-Paket“, „Personal-Paket“ oder „Antrags-Paket“). Das Hinzufügen über die „Funktionsverwaltung“, [Paket aktualisieren], das Rückgängigmachen der letzten Aktualisierung und die Auswertungsseiten wie „Anlagenübersicht“ sind ab 8.0 verfügbar.
 
 ## Liste der Pakete
 | Name in der Funktionsverwaltung | Was hinzugefügt wird | Geschäftsanwendung darauf |

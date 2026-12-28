@@ -1,5 +1,7 @@
 # 이용자용 사이트 구축
 
+> **이 예제는 만드는 방법을 설명하기 위한 것입니다.** 이대로는 로그인하지 않은 사람도 데이터를 보고, 바꾸고, 삭제할 수 있습니다. 공개하기 전에 로그인 확인과, 보여도 되는 데이터의 조건을 넣으십시오.
+
 개발하는 분을 위한 페이지입니다.  
 Exment에서는 엔드포인트(URL의 입구)를 바꾸어, Exment 사이트 외에 개발자가 직접 만든 일반 사용자용 사이트(이용자용 사이트)를 만들 수 있습니다.
 
@@ -81,6 +83,7 @@ app/Http/Controllers 폴더에 IndexController.php를 만들고, 다음과 같�
 
 - CustomTable: Exment의 "사용자 정의 테이블"에 해당하는 Model입니다.
 - CustomTable::getEloquent('information')->getValueModel(): Exment의 테이블 데이터용 Model입니다. 사용자가 입력한 각 데이터를 나타냅니다.
+- `where('value->view_flg', '1')`: "표시 플래그"가 YES인 데이터만 가져오는 조건의 예입니다. 공개해도 되는 데이터만 나오도록, 조건은 사용하는 테이블에 맞게 바꾸십시오.
 
 ※그 밖의 컨트롤러 작성법은 [Laravel의 컨트롤러 설명(일본어)](https://readouble.com/laravel/8.x/ja/controllers.html)을 확인해 주십시오.
 
@@ -97,7 +100,10 @@ class IndexController extends BaseController
 {
     //목록 화면
     public function index(Request $request){
-        $items = CustomTable::getEloquent('information')->getValueModel()->get();
+        // 공개해도 되는 데이터(표시 플래그가 YES)만
+        $items = CustomTable::getEloquent('information')->getValueModel()
+            ->where('value->view_flg', '1')
+            ->get();
         return view('index', [
             'items' => $items,
         ]);
@@ -180,7 +186,7 @@ resources/views에 index.blade.php를 만들고, 다음과 같이 씁니다.
         @foreach($items as $item)
             <tr>
                 <td>{{$item->id}}</td>
-                <td>{{$item->getValue('title', 'html')}}</td>
+                <td>{{$item->getValue('title')}}</td>
                 <td>{{$item->created_at}}</td>
                 <td>{{$item->updated_at}}</td>
                 <td><a href="{{asset($item->id)}}">상세</a></td>
@@ -202,7 +208,8 @@ resources/views에 index.blade.php를 만들고, 다음과 같이 씁니다.
 ![이용자용 사이트 구축 화면](../ja/img/public_site/public_site5.png)
 
 #### 데이터 상세 화면 만들기
-데이터 상세 화면을 만듭니다. 다음 3개 파일에 내용을 추가합니다.
+데이터 상세 화면을 만듭니다. 다음 3개 파일에 내용을 추가합니다.  
+※"표시 플래그"가 NO인 데이터는 목록에도 상세에도 나오지 않습니다. 새로 만들기나 편집에서 NO로 저장하면 목록으로 돌아갑니다.
 
 routes/web.php
 ~~~
@@ -215,7 +222,10 @@ app/Http/Controllers/IndexController.php(index 함수 아래에 추가)
 ~~~
   //상세 화면
     public function show(Request $request, $id){
-        $item = CustomTable::getEloquent('information')->getValueModel()->find($id);
+        // 공개해도 되는 데이터(표시 플래그가 YES)만
+        $item = CustomTable::getEloquent('information')->getValueModel()
+            ->where('value->view_flg', '1')
+            ->find($id);
         if(!$item){
             return redirect('');
         }
@@ -240,7 +250,7 @@ resources/views/show.blade.php(새로 만들기)
             </tr>
             <tr>
                 <th>제목</th>
-                <td>{{$item->getValue('title', 'html')}}</td>
+                <td>{{$item->getValue('title')}}</td>
             </tr>
             <tr>
                 <th>본문</th>
@@ -248,15 +258,15 @@ resources/views/show.blade.php(새로 만들기)
             </tr>
             <tr>
                 <th>표시 플래그</th>
-                <td>{!! $item->getValue('view_flg', 'html') !!}</td>
+                <td>{{$item->getValue('view_flg', true)}}</td>
             </tr>
             <tr>
                 <th>표시 순서</th>
-                <td>{!! $item->getValue('order', 'html') !!}</td>
+                <td>{{$item->getValue('order', true)}}</td>
             </tr>
             <tr>
                 <th>중요도</th>
-                <td>{!! $item->getValue('priority', 'html') !!}</td>
+                <td>{{$item->getValue('priority', true)}}</td>
             </tr>
             <tr>
                 <th>작성 일시</th>
@@ -412,6 +422,9 @@ app/Http/Controllers/IndexController.php(store 함수 아래에 추가)
     public function update(Request $request, $id){
         // 데이터 저장용 Model 만들기
         $custom_value = CustomTable::getEloquent('information')->getValueModel()->find($id);
+        if(!$custom_value){
+            return redirect('/');
+        }
 
         // 값 설정
         $custom_value->setValueStrictly([
@@ -447,19 +460,19 @@ resources/views/edit.blade.php(새로 만들기)
             </tr>
             <tr>
                 <th>제목</th>
-                <td><input type="text" name="title" value="{{old('title', $item->getValue('title', 'html'))}}" /></td>
+                <td><input type="text" name="title" value="{{old('title', $item->getValue('title'))}}" /></td>
             </tr>
             <tr>
                 <th>본문</th>
                 <td>
-                    <textarea name="body">{{old('body', $item->getValue('body', 'html'))}}</textarea>
+                    <textarea name="body">{{old('body', $item->getValue('body'))}}</textarea>
                 </td>
             </tr>
             <tr>
                 <th>표시 플래그</th>
                 <td>
                     <select name="view_flg">
-                    <option value="{{old('view_flg', $item->getValue('view_flg', 'html'))}}" selected>{{old('view_flg', $item->getValue('view_flg', 'html'))}}</option>
+                    <option value="{{old('view_flg', $item->getValue('view_flg'))}}" selected>{{$item->getValue('view_flg', true)}}</option>
                             <option value="0">NO</option>
                             <option value="1">YES</option>
                     </select>
@@ -468,14 +481,14 @@ resources/views/edit.blade.php(새로 만들기)
             <tr>
                 <th>표시 순서</th>
                 <td>
-                    <input type="number" name="order" value="{{old('order', $item->getValue('order', 'html'))}}"></input>
+                    <input type="number" name="order" value="{{old('order', $item->getValue('order'))}}"></input>
                 </td>
             </tr>
             <tr>
                 <th>중요도</th>
                 <td>
                     <select name="priority">
-                            <option value="{{old('priority', $item->getValue('priority', 'html'))}}" selected>{{old('priority', $item->getValue('priority', 'html'))}}</option>
+                            <option value="{{old('priority', $item->getValue('priority'))}}" selected>{{$item->getValue('priority', true)}}</option>
                             <option value="1">매우 낮음</option>
                             <option value="2">낮음</option>
                             <option value="3">보통</option>
@@ -524,12 +537,13 @@ resources/views/index.blade.php(td 태그의 내용을 고쳐 쓰기)
 ![이용자용 사이트 구축 화면](../ja/img/public_site/public_site8.png)
 
 #### 데이터 삭제 화면
-데이터를 삭제할 수 있게 합니다. 다음 4개 파일에 내용을 추가합니다(또는 고쳐 씁니다).
+데이터를 삭제할 수 있게 합니다. 다음 4개 파일에 내용을 추가합니다(또는 고쳐 씁니다).  
+※삭제는 링크(GET)가 아니라 폼(POST)으로 보냅니다. 링크로 하면 열기만 해도 데이터가 삭제되기 때문입니다.
 
 routes/web.php
 ~~~
 ///// 삭제
-Route::get('/delete/{id}', [\App\Http\Controllers\IndexController::class, 'delete']);
+Route::delete('/{id}', [\App\Http\Controllers\IndexController::class, 'delete']);
 ~~~
 
 app/Http/Controllers/IndexController.php(update 함수 아래에 추가)
@@ -538,6 +552,9 @@ app/Http/Controllers/IndexController.php(update 함수 아래에 추가)
     public function delete(Request $request, $id){
         // 삭제할 데이터 가져오기
         $custom_value = CustomTable::getEloquent('information')->getValueModel()->find($id);
+        if(!$custom_value){
+            return redirect('/');
+        }
 
         // 데이터 삭제
         $custom_value->delete();
@@ -551,13 +568,24 @@ resources/views/show.blade.php(첫 번째 div 태그의 내용을 고쳐 쓰기)
 ~~~
     <div>
         <a href="{{asset('/edit/' . $item->id)}}">편집</a>
-        &nbsp;&nbsp;<a href="{{asset('/delete/' . $item->id)}}">삭제</a>
+        &nbsp;&nbsp;
+        <form method="post" action="{{asset('/' . $item->id)}}" style="display:inline" onsubmit="return confirm('삭제하시겠습니까?')">
+            @csrf
+            @method('DELETE')
+            <button type="submit">삭제</button>
+        </form>
     </div>
 ~~~
 
 resources/views/index.blade.php(td 태그의 내용을 고쳐 쓰기)
 ~~~
-<td><a href="{{asset($item->id)}}">상세</a>&nbsp;&nbsp;<a href="{{asset('edit/'.$item->id)}}">편집</a>&nbsp;&nbsp;<a href="{{asset('/delete/' . $item->id)}}">삭제</a></td>
+<td><a href="{{asset($item->id)}}">상세</a>&nbsp;&nbsp;<a href="{{asset('edit/'.$item->id)}}">편집</a>&nbsp;&nbsp;
+    <form method="post" action="{{asset('/' . $item->id)}}" style="display:inline" onsubmit="return confirm('삭제하시겠습니까?')">
+        @csrf
+        @method('DELETE')
+        <button type="submit">삭제</button>
+    </form>
+</td>
 ~~~
 
 #### 결과 표시

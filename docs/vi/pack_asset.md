@@ -1,5 +1,7 @@
 # Gói quản lý tài sản
-Gói này quản lý tài sản của công ty như máy tính, bàn ghế, máy móc, cùng việc cho mượn, kiểm kê, yêu cầu và bảo trì (Exment 7.3 trở đi). Bật "Sử dụng" cho "Quản lý tài sản" trong "Cài đặt quản trị" → "Quản lý tính năng" thì gói được thêm vào. Cách thêm, cập nhật và hoàn tác, vui lòng xem [Gói](/vi/pack).
+Gói này quản lý tài sản của công ty như máy tính, bàn ghế, máy móc, cùng việc cho mượn, kiểm kê, yêu cầu và bảo trì (thêm từ "Quản lý tính năng" dùng được từ 8.0). Bật "Sử dụng" cho "Quản lý tài sản" trong "Cài đặt quản trị" → "Quản lý tính năng" thì gói được thêm vào. Cách thêm, cập nhật và hoàn tác, vui lòng xem [Gói](/vi/pack).
+
+> **Với Exment 7.3 hiện tại, vui lòng chọn "Gói tài sản" trên [màn hình mẫu](/vi/template) để thêm gói.** Việc thêm từ "Quản lý tính năng" và màn hình "Tổng quan tài sản" dùng được từ 8.0. Gói của 7.3 có thể có ít cột hơn bảng trên trang này.
 
 ## Những gì được thêm
 | Bảng | Nội dung |

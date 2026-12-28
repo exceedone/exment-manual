@@ -90,7 +90,8 @@ Wenn Sie die Zwei-Faktor-Authentifizierung aus irgendeinem Grund zwangsweise dea
 EXMENT_LOGIN_USE_2FACTOR=false
 ~~~
 
-Mit dieser Einstellung ist die Zwei-Faktor-Authentifizierung deaktiviert, auch wenn am Bildschirm „Zwei-Faktor-Authentifizierung verwenden“ gewählt ist.
+Mit dieser Einstellung ist die Zwei-Faktor-Authentifizierung deaktiviert, auch wenn am Bildschirm „Zwei-Faktor-Authentifizierung verwenden“ gewählt ist.  
+Wenn die Website den Konfigurations-Cache verwendet, führen Sie nach der Änderung der `.env` `php artisan config:cache` erneut aus.
   
   
 [←Zurück zu den Anmeldeeinstellungen](/de/login_setting)

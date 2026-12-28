@@ -152,7 +152,7 @@ Route::get('/redirect', function () {
     ]);
 
     return redirect('(Exment URL)/oauth/authorize?'.$query);
-}
+});
 ~~~
 
 - After the Exment authentication is completed, create an endpoint on the Web service side to get an access token.

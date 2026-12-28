@@ -170,7 +170,7 @@ Quản trị viên hệ thống làm được mọi việc mà Quản trị SNS 
 - Channel secret và access token được mã hóa và lưu riêng với các bảng bạn nhìn thấy. Chúng không bao giờ hiện trên màn hình và không bao giờ ghi vào nhật ký (kể cả nội dung hay header của yêu cầu).
 - **Ban đầu việc gửi đang tắt.** Không gửi gì cho đến khi bật "Gửi đến SNS" trong Quản lý tính năng; tắt nó sẽ dừng mọi việc gửi ngay lập tức.
 - Yêu cầu webhook không có chữ ký đúng của LINE bị từ chối. Khi có quá nhiều yêu cầu sai từ cùng một địa chỉ, địa chỉ đó bị từ chối trong 30 phút.
-- Khi `APP_KEY` thay đổi, `php artisan exment:app-key` cũng chuyển các bí mật của plugin.
+- Khi đổi `APP_KEY`, không dùng `php artisan key:generate` (các bí mật đã lưu sẽ không đọc được nữa). Hãy sao lưu, rồi chạy `php artisan exment:app-key rotate`, tiếp theo là `php artisan exment:app-key migrate`. Các bí mật của plugin cũng được chuyển.
 - ID, tên hiển thị, hình ảnh và tin nhắn của người bạn là dữ liệu cá nhân. Hãy ghi mục đích và liên kết đến điều khoản sử dụng trong mẫu lời chào. Sự đồng ý có thể lưu trong "Đồng ý SNS".
 
 ## Sắp có: Meta, X và Google

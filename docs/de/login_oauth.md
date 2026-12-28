@@ -90,8 +90,7 @@ Auch die inoffiziellen Anbieter enthalten keine Verarbeitung, die den Avatar (da
 ## Einstellungen im Bildschirm
 Wenn die Einstellungen am Server fertig sind, fügen Sie im [Bildschirm Anmeldeeinstellungen](/de/login_setting) den Anbieter hinzu.
 
-1. Öffnen Sie mit einem Administratorkonto den Bildschirm Systemeinstellungen.  
-Öffnen Sie über die Schaltfläche „Anmeldeeinstellungen“ oben rechts auf der Seite den Bildschirm Anmeldeeinstellungen.  
+1. Öffnen Sie mit einem Administratorkonto im linken Menü „Einstellungen: Benutzer & Berechtigungen“ (auf Websites, die schon mit älteren Versionen liefen: „Administratoreinstellungen“) → „Anmeldeeinstellungen“.  
 ![Bildschirm Anmeldeeinstellungen](../ja/img/login/login_setting1.png)  
 
 2. Drücken Sie die Schaltfläche Neu und erstellen Sie eine Anmeldeeinstellung. Die Eingabefelder sind unten beschrieben.

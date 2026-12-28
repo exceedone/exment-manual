@@ -1,6 +1,8 @@
 # Gói
-Gói là tính năng của chính Exment, thêm cùng lúc các bảng, cột, biểu mẫu, chế độ xem, bảng điều khiển, menu, thông báo và nhóm vai trò dùng cho một loại công việc (Exment 7.3 trở đi). Bật "Sử dụng" trong "Cài đặt quản trị" → "[Quản lý tính năng](/vi/feature)" thì gói được thêm vào.  
+Gói là tính năng của chính Exment, thêm cùng lúc các bảng, cột, biểu mẫu, chế độ xem, bảng điều khiển, menu, thông báo và nhóm vai trò dùng cho một loại công việc (gói bán hàng từ Exment 7.3, các gói khác từ 8.0). Bật "Sử dụng" trong "Cài đặt quản trị" → "[Quản lý tính năng](/vi/feature)" thì gói được thêm vào.  
 Trang này dành cho quản trị viên hệ thống thêm, cập nhật và hoàn tác gói. Các ứng dụng nghiệp vụ (plugin chính thức) chạy trên gói, vui lòng xem [Danh sách plugin chính thức và gói](/vi/plugin_official).
+
+> **Với Exment 7.3 hiện tại, gói duy nhất thêm được từ "Quản lý tính năng" là gói bán hàng.** Các gói tài sản, nhân sự và đề nghị, vui lòng thêm từ [màn hình mẫu](/vi/template) (chọn "Gói tài sản", "Gói nhân sự" hoặc "Gói yêu cầu"). Việc thêm từ "Quản lý tính năng", [Cập nhật gói], hoàn tác lần cập nhật cuối và các màn hình tổng hợp như "Tổng quan tài sản" dùng được từ 8.0.
 
 ## Danh sách gói
 | Tên trong Quản lý tính năng | Những gì được thêm | Ứng dụng nghiệp vụ chạy trên gói |

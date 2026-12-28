@@ -267,7 +267,7 @@ http(s)://(Exment URL)/data/safety_check_answer
 #### Examples of views
 Creating [custom views](/view) for the Safety Check Answers table makes the answers easier to check.
 
-- **List of users who have not answered** : Create a view (normal view) and add the condition "Answer Status" is "not_answered" to the data display conditions. Add a condition on "Event" to narrow down to a specific safety check.
+- **List of users who have not answered** : Create a view (normal view) and add the condition "Answer Status" is "Not Answered" to the data display conditions. Add a condition on "Event" to narrow down to a specific safety check.
 - **Number of users by answer status** : Create a summary view that groups by "Answer Status" and shows the count.
 
 ## Resending and closing

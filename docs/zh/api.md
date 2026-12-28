@@ -113,7 +113,7 @@ Route::get('/redirect', function () {
     ]);
 
     return redirect('(Exment的URL)/oauth/authorize?'.$query);
-}
+});
 ~~~
 
 - 在 Web 服务一侧，创建 Exment 认证完成后用来获取访问令牌的端点。

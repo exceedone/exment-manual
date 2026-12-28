@@ -90,7 +90,8 @@ Si por algún motivo quiere desactivar a la fuerza la autenticación de dos fact
 EXMENT_LOGIN_USE_2FACTOR=false
 ~~~
 
-Con este ajuste, la autenticación de dos factores queda desactivada aunque en la pantalla esté puesto «Usar autenticación de dos factores».
+Con este ajuste, la autenticación de dos factores queda desactivada aunque en la pantalla esté puesto «Usar autenticación de dos factores».  
+En los sitios que usan la caché de configuración, vuelva a ejecutar `php artisan config:cache` después de cambiar `.env`.
   
   
 [←Volver a Configuración de inicio de sesión](/es/login_setting)

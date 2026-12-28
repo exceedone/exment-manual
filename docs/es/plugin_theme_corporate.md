@@ -12,7 +12,7 @@ El aspecto del sitio (tema) pensado para el sitio de una empresa o un portal int
 - Mantiene los colores del tema también en el modo oscuro.
 
 ## Requisitos
-- Exment 7.3.3 o superior. "Diseño del sitio (etapa 1)" activado en la Gestión de funciones.
+- Exment 7.3.3 o superior. "Separar el menú en trabajo y administración" activado en la Gestión de funciones.
 
 ## Instalación
 1. Instale el plugin ([Lista de plugins oficiales y paquetes](/es/plugin_official)).

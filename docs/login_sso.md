@@ -175,6 +175,12 @@ EXMENT_CUSTOM_LOGIN_DISABLED=true
 
 With this setting, the ordinary login form with ID and password is shown on the login screen. When you have fixed the setting, remove the line.
 
+If you have no Exment password, make one with the following command on the server (`--random=1` makes the password automatically).
+
+~~~
+php artisan exment:resetpassword --user_code=(user code) --random=1
+~~~
+
 
 ### About validation at SSO login
 At an SSO login, the user information received from the provider (the "provider user" below) is checked (validated) by the following rules.  

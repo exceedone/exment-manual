@@ -124,12 +124,12 @@ Solo se pueden usar con la sesión iniciada. No se pueden usar al notificar desd
 | ${login_user:(nombre de la columna)} | Se pone el valor de la columna indicada del usuario conectado |
 
 #### Restablecimiento de la contraseña
-Solo se pueden usar al enviar el correo de restablecimiento de la contraseña.
+Se pueden usar en los correos que informan a los usuarios de su contraseña. El correo en que se puede usar cada uno es distinto.
 
 | Elemento | Descripción |
 | ---- | ---- |
-| ${system:password_reset_url} | URL de restablecimiento de la contraseña del sistema |
-| ${user:password} | Contraseña de inicio de sesión del usuario al que se envía el correo |
+| ${system:password_reset_url} | URL de restablecimiento de la contraseña del sistema (solo en el correo que se envía cuando el usuario restablece su propia contraseña) |
+| ${user:password} | Contraseña de inicio de sesión del usuario al que se envía el correo (solo en el aviso a un usuario nuevo y en el correo que se envía cuando un administrador restablece la contraseña) |
 
 #### Formulario público
 Solo se pueden usar en las notificaciones del formulario público.

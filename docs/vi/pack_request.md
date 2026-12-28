@@ -1,5 +1,7 @@
 # Gói đề nghị và phê duyệt
-Gói này quản lý các đề nghị tờ trình, thanh toán chi phí, công tác, thanh toán và nghỉ phép, cùng việc phê duyệt chúng (Exment 7.3 trở đi). Bật "Sử dụng" cho "Đề nghị và phê duyệt" trong "Cài đặt quản trị" → "Quản lý tính năng" thì gói được thêm vào. Cách thêm, cập nhật và hoàn tác, vui lòng xem [Gói](/vi/pack).
+Gói này quản lý các đề nghị tờ trình, thanh toán chi phí, công tác, thanh toán và nghỉ phép, cùng việc phê duyệt chúng (thêm từ "Quản lý tính năng" dùng được từ 8.0). Bật "Sử dụng" cho "Đề nghị và phê duyệt" trong "Cài đặt quản trị" → "Quản lý tính năng" thì gói được thêm vào. Cách thêm, cập nhật và hoàn tác, vui lòng xem [Gói](/vi/pack).
+
+> **Với Exment 7.3 hiện tại, vui lòng chọn "Gói yêu cầu" trên [màn hình mẫu](/vi/template) để thêm gói.** Việc thêm từ "Quản lý tính năng" và màn hình "Tổng quan chi phí" dùng được từ 8.0. Gói của 7.3 có thể có ít cột hơn bảng trên trang này.
 
 ## Những gì được thêm
 | Bảng | Nội dung |

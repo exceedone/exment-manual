@@ -115,6 +115,11 @@ The following is the default `operation_log` in `config/exment.php`. (Some comme
         // LINE Messaging API channel information
         'system_line_channel_token',
         'system_line_channel_secret',
+        // The URL of Teams (workflow)
+        'system_teams_workflow_url',
+        'system_teams_workflow_url_new',
+        // The secret of the mail with OAuth 2.0
+        'system_mail_oauth_client_secret',
         // Plugin database connection password
         'custom_password',
         // Plugin (CRUD page) credentials
@@ -124,6 +129,8 @@ The following is the default `operation_log` in `config/exment.php`. (Some comme
 
     // Item names masked only on specific screens / APIs
     'mask_columns_by_uri' => [
+        // The screen that connects the mail with OAuth 2.0
+        'mail_oauth_setting/*' => ['code', 'state'],
         // API setting screens
         'api_setting*' => ['id', 'secret', 'client_api_key'],
         // OAuth token APIs

@@ -90,7 +90,8 @@ Nếu vì lý do nào đó muốn buộc tắt xác thực hai yếu tố, hãy 
 EXMENT_LOGIN_USE_2FACTOR=false
 ~~~
 
-Khi làm thiết lập này, dù trên màn hình đã đặt "Sử dụng xác thực hai yếu tố", xác thực hai yếu tố vẫn bị tắt.
+Khi làm thiết lập này, dù trên màn hình đã đặt "Sử dụng xác thực hai yếu tố", xác thực hai yếu tố vẫn bị tắt.  
+Với site dùng bộ nhớ đệm cấu hình, hãy chạy lại `php artisan config:cache` sau khi sửa `.env`.
   
   
 [←Quay lại Thiết lập đăng nhập](/vi/login_setting)

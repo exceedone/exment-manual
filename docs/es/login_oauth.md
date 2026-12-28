@@ -90,8 +90,7 @@ Los proveedores no oficiales tampoco incluyen el proceso para obtener el avatar 
 ## Configuración en pantalla
 Cuando termine la configuración del servidor, añada el proveedor en la [pantalla de configuración de inicio de sesión](/es/login_setting).
 
-1. Abra la pantalla de configuración del sistema con una cuenta de administrador.  
-Abra la pantalla de configuración de inicio de sesión con el botón «Configuración de inicio de sesión», arriba a la derecha de la página.  
+1. Con una cuenta de administrador, abra en el menú de la izquierda "Configuración: usuarios y permisos" ("Configuración de administración" en los sitios usados desde versiones anteriores) → "Configuración de inicio de sesión".  
 ![Pantalla de configuración de inicio de sesión](../ja/img/login/login_setting1.png)  
 
 2. Pulse el botón Nuevo y cree una configuración de inicio de sesión. Los campos que hay que rellenar son los siguientes.

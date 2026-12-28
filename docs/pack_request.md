@@ -1,5 +1,7 @@
 # Requests and approvals pack
-A pack to manage requests for ringi (approval requests), expense claims, business trips, payments and leave, and their approval (Exment 7.3 and later). Set "Requests and approvals" to "Use" in "Settings: System" ("Admin Setting" on sites used since older versions) → "Feature Management" to add it. For how to add, update and undo it, see [Packs](/pack).
+A pack to manage requests for ringi (approval requests), expense claims, business trips, payments and leave, and their approval (adding it from "Feature Management" is available from 8.0). Set "Requests and approvals" to "Use" in "Settings: System" ("Admin Setting" on sites used since older versions) → "Feature Management" to add it. For how to add, update and undo it, see [Packs](/pack).
+
+> **With the current Exment 7.3, choose "Request pack" on the [template screen](/template) to add it.** Adding it from "Feature Management" and the page "Expense outlook" are available from 8.0. The pack of 7.3 may have fewer columns than the table on this page.
 
 ## What it adds
 | Table | Contents |

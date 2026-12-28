@@ -113,7 +113,7 @@ Route::get('/redirect', function () {
     ]);
 
     return redirect('(URL von Exment)/oauth/authorize?'.$query);
-}
+});
 ~~~
 
 - Erstellen Sie im Webdienst einen Endpunkt, der nach der Authentifizierung bei Exment das Zugriffstoken holt.

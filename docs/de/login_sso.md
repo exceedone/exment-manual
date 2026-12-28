@@ -175,6 +175,12 @@ EXMENT_CUSTOM_LOGIN_DISABLED=true
 
 Mit dieser Einstellung erscheint im Anmeldebildschirm das normale Anmeldeformular mit ID und Passwort. Wenn die Korrektur erledigt ist, löschen Sie diese Zeile wieder.
 
+Wenn Sie kein Exment-Passwort haben, erstellen Sie eines mit dem folgenden Befehl auf dem Server (`--random=1` erzeugt das Passwort automatisch).
+
+~~~
+php artisan exment:resetpassword --user_code=(Benutzercode) --random=1
+~~~
+
 
 ### Validierung bei der SSO-Anmeldung
 Bei der Anmeldung über SSO werden die Benutzerdaten, die vom Provider kommen (im Folgenden „Provider-Benutzer“), nach den folgenden Regeln geprüft (validiert).  

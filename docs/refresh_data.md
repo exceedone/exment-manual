@@ -56,7 +56,7 @@ Not everything is deleted at once: how it is deleted depends on the kind of data
 
 ### Data that deletes all and the id serial number becomes 1.
 - The data in the specified custom table
-- If the specified custom table is the parent side of a 1:n relation, the data in the custom table on the child side
+- If the specified custom table is the parent side of a 1:n relation, the data in the custom table on the child side. ※Only the direct child is emptied. The data of grandchild tables remains and may become attached to other data made later. If there are grandchild tables, specify them together (example: `"parent,child,grandchild"`).
 - If the specified custom table is the parent side or the child side of an n:n relation, the n:n relation data information. ※The data itself in the custom table at the other end of the relation is not deleted.
 
 ### Delete only the data related to the table to be deleted (including the internal table)

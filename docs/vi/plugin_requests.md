@@ -27,7 +27,7 @@ Người phê duyệt: hộp phê duyệt trên trang chủ → [Mở] → phê 
 ## Cách cài đặt
 ※Đang chuẩn bị phát hành (0.1.0). Sau khi phát hành, giống các plugin chính thức khác, có thể cài từ "Plugin chính thức miễn phí (đi kèm Exment)" trong "Quản lý tính năng" và từ [Releases trên GitHub](https://github.com/exceedone/exment-plugins/releases) ([Danh sách plugin chính thức và gói](/vi/plugin_official)).
 
-1. Trong "Cài đặt quản trị" → "Quản lý tính năng", bật "Đề nghị và phê duyệt" để thêm [gói đề nghị và phê duyệt](/vi/pack_request). Đưa người gửi đề nghị vào nhóm vai trò "Người yêu cầu", và người phê duyệt vào "Người phê duyệt".
+1. Trong "Cài đặt quản trị" → "Quản lý tính năng", bật "Đề nghị và phê duyệt" để thêm [gói đề nghị và phê duyệt](/vi/pack_request). Đưa người gửi đề nghị vào nhóm vai trò "Người yêu cầu", và người phê duyệt vào "Người phê duyệt". Với Exment 7.3 hiện tại, thêm gói bằng cách chọn "Gói yêu cầu" trên [màn hình mẫu](/vi/template) (từ "Quản lý tính năng" dùng được từ 8.0).
 2. Cài plugin, rồi bật "Ứng dụng đề nghị" trong Cài đặt quản trị → "Quản lý tính năng" (ban đầu tắt).
 3. Khi quản trị viên mở trang chủ của ứng dụng, các nhóm vai trò của gói chưa có quyền và nút "Cấp quyền cho các nhóm vai trò này" sẽ hiện ra (chỉ quản trị viên thấy). Bấm và xác nhận thì người trong các nhóm vai trò đó dùng được ứng dụng, và việc này được ghi vào nhật ký thao tác. Muốn đổi sau này thì đổi trên màn hình nhóm vai trò. Chỉ mở trang thì quyền không thay đổi.
 
@@ -49,7 +49,7 @@ Danh sách các đề nghị mà hiện tại bạn có thể phê duyệt hoặ
 
 ## Cập nhật và hoàn tác
 - Phiên bản mới được cập nhật từ thông báo trong Quản lý tính năng ([Danh sách plugin chính thức và gói](/vi/plugin_official)).
-- Khi cập nhật lên phiên bản Exment có thêm bảng hoặc cột cho gói đề nghị và phê duyệt, thêm chúng bằng [Cập nhật gói] trong Quản lý tính năng ([Gói](/vi/pack)).
+- Khi cập nhật lên phiên bản Exment có thêm bảng hoặc cột cho gói đề nghị và phê duyệt, thêm chúng bằng [Cập nhật gói] trong Quản lý tính năng ([Gói](/vi/pack)). [Cập nhật gói] dùng được từ 8.0.
 
 ## Câu hỏi thường gặp
 | Vấn đề | Chỗ cần xem |

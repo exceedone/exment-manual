@@ -107,6 +107,11 @@ A continuación se muestran los valores predeterminados de `operation_log` escri
         // Datos del canal de LINE Messaging API
         'system_line_channel_token',
         'system_line_channel_secret',
+        // La URL de Teams (flujo de trabajo)
+        'system_teams_workflow_url',
+        'system_teams_workflow_url_new',
+        // El secreto del correo con OAuth 2.0
+        'system_mail_oauth_client_secret',
         // Contraseña de conexión a la base de datos de los plugins
         'custom_password',
         // Datos de autenticación de los plugins (página CRUD)
@@ -116,6 +121,8 @@ A continuación se muestran los valores predeterminados de `operation_log` escri
 
     // Nombres de campo que se enmascaran solo en pantallas o API concretas
     'mask_columns_by_uri' => [
+        // Pantalla para conectar el correo con OAuth 2.0
+        'mail_oauth_setting/*' => ['code', 'state'],
         // Pantalla de configuración de la API
         'api_setting*' => ['id', 'secret', 'client_api_key'],
         // API de obtención del token de OAuth

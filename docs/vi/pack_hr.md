@@ -1,5 +1,7 @@
 # Gói nhân sự
-Gói này quản lý danh sách nhân viên, thủ tục vào làm và nghỉ việc, và các việc cần làm trong thủ tục (Exment 7.3 trở đi). Bật "Sử dụng" cho "Nhân sự" trong "Cài đặt quản trị" → "Quản lý tính năng" thì gói được thêm vào. Cách thêm, cập nhật và hoàn tác, vui lòng xem [Gói](/vi/pack).
+Gói này quản lý danh sách nhân viên, thủ tục vào làm và nghỉ việc, và các việc cần làm trong thủ tục (thêm từ "Quản lý tính năng" dùng được từ 8.0). Bật "Sử dụng" cho "Nhân sự" trong "Cài đặt quản trị" → "Quản lý tính năng" thì gói được thêm vào. Cách thêm, cập nhật và hoàn tác, vui lòng xem [Gói](/vi/pack).
+
+> **Với Exment 7.3 hiện tại, vui lòng chọn "Gói nhân sự" trên [màn hình mẫu](/vi/template) để thêm gói.** Việc thêm từ "Quản lý tính năng" và màn hình "Tổng quan nhân sự" dùng được từ 8.0. Gói của 7.3 có thể có ít cột hơn bảng trên trang này.
 
 ## Những gì được thêm
 | Bảng | Nội dung |

@@ -236,7 +236,7 @@ http(s)://(URL von Exment)/data/safety_check_answer
 #### Beispiele für Ansichten
 Mit [benutzerdefinierten Ansichten](/de/view) für die Tabelle der Antworten behalten Sie den Stand leichter im Blick.
 
-- **Liste der Personen ohne Antwort**: Erstellen Sie eine Ansicht (Listenansicht) und stellen Sie unter „Filter der Ansicht“ die Bedingung ein, dass „Antwortstatus“ gleich „not_answered“ ist. Mit einer weiteren Bedingung für „Ereignis“ grenzen Sie auf eine bestimmte Sicherheitsabfrage ein.
+- **Liste der Personen ohne Antwort**: Erstellen Sie eine Ansicht (Listenansicht) und stellen Sie unter „Filter der Ansicht“ die Bedingung ein, dass „Antwortstatus“ gleich „Nicht beantwortet“ ist. Mit einer weiteren Bedingung für „Ereignis“ grenzen Sie auf eine bestimmte Sicherheitsabfrage ein.
 - **Zahl der Personen je Antwortstatus**: Erstellen Sie eine Auswertungsansicht, gruppieren Sie nach „Antwortstatus“ und zeigen Sie die Anzahl an.
 
 ## Erneut senden und Abschließen

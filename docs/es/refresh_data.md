@@ -56,7 +56,7 @@ No se elimina todo de una vez: la forma de eliminar cambia según el tipo de dat
 
 ### Datos que se eliminan por completo y cuya numeración de id vuelve a 1
 - Los datos de la tabla personalizada indicada
-- Si la tabla personalizada indicada es el lado padre de una relación 1:n, los datos de la tabla personalizada del lado hijo
+- Si la tabla personalizada indicada es el lado padre de una relación 1:n, los datos de la tabla personalizada del lado hijo. ※ Solo se vacía la tabla hija directa. Los datos de las tablas nietas se conservan y pueden quedar unidos a otros datos creados después. Si hay tablas nietas, indíquelas también (ejemplo: `"parent,child,grandchild"`).
 - Si la tabla personalizada indicada es el lado padre o el lado hijo de una relación n:n, la información de los datos de relación n:n. ※ Los datos de la tabla personalizada relacionada no se eliminan.
 
 ### Se eliminan solo los datos relacionados con la tabla que se elimina (incluidas las tablas internas)

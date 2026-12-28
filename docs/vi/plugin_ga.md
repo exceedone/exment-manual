@@ -30,7 +30,7 @@ Mỗi sáng: mở trang chủ hành chính → xử lý từ trên xuống nhữ
 ## Cách cài đặt và thiết lập ban đầu
 ※Đang chuẩn bị phát hành. Sau khi phát hành, giống các plugin chính thức khác, có thể cài từ "Plugin chính thức miễn phí (đi kèm Exment)" trong "Quản lý tính năng" và từ [Releases trên GitHub](https://github.com/exceedone/exment-plugins/releases) ([Danh sách plugin chính thức và gói](/vi/plugin_official)).
 
-1. Trong Quản lý tính năng, bật các gói sẽ dùng (quản lý hợp đồng, hành chính, quản lý tài sản) ([Gói](/vi/pack)). Đưa người làm hành chính vào nhóm vai trò "Hành chính", và nhân viên vào "Nhân viên". Hành chính xem tất cả; nhân viên chỉ xem những gì mình phụ trách.
+1. Trong Quản lý tính năng, bật các gói sẽ dùng (quản lý hợp đồng, hành chính, quản lý tài sản) ([Gói](/vi/pack)). Đưa người làm hành chính vào nhóm vai trò "Hành chính", và nhân viên vào "Nhân viên". Hành chính xem tất cả; nhân viên chỉ xem những gì mình phụ trách. Gói quản lý hợp đồng và gói hành chính dùng được từ 8.0. Với Exment 7.3 hiện tại, thêm gói tài sản bằng cách chọn "Gói tài sản" trên [màn hình mẫu](/vi/template).
 2. Cài plugin, rồi bật "Ứng dụng hành chính tổng hợp" trong "Cài đặt quản trị" → "Quản lý tính năng" (ban đầu tắt).
 3. Khi quản trị viên mở trang chủ của ứng dụng, các nhóm vai trò của gói chưa có quyền và nút [Cấp quyền cho các nhóm vai trò này] sẽ hiện ra (chỉ quản trị viên thấy). Bấm và xác nhận thì người trong các nhóm vai trò đó dùng được ứng dụng, và việc này được ghi vào nhật ký thao tác. Muốn đổi sau này thì đổi trên màn hình nhóm vai trò. Chỉ mở trang thì quyền không thay đổi.
 
@@ -45,7 +45,7 @@ Mỗi sáng: mở trang chủ hành chính → xử lý từ trên xuống nhữ
 
 ## Cập nhật và hoàn tác
 - Phiên bản mới được cập nhật từ thông báo trong Quản lý tính năng ([Danh sách plugin chính thức và gói](/vi/plugin_official)).
-- Khi cập nhật lên phiên bản Exment có thêm bảng hoặc cột cho gói, thêm chúng bằng [Cập nhật gói] trong Quản lý tính năng ([Gói](/vi/pack)).
+- Khi cập nhật lên phiên bản Exment có thêm bảng hoặc cột cho gói, thêm chúng bằng [Cập nhật gói] trong Quản lý tính năng ([Gói](/vi/pack)). [Cập nhật gói] dùng được từ 8.0.
 
 ## Câu hỏi thường gặp
 | Vấn đề | Chỗ cần xem |

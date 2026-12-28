@@ -62,8 +62,7 @@ sudo systemctl restart php-fpm httpd
 ## Thiết lập trên màn hình
 Sau khi thiết lập máy chủ xong, hãy thêm nhà cung cấp ở [màn hình cài đặt đăng nhập](/vi/login_setting).
 
-1. Mở màn hình cài đặt hệ thống bằng tài khoản quản trị.  
-Từ nút "Cài đặt đăng nhập" ở góc trên bên phải của trang, mở màn hình cài đặt đăng nhập.  
+1. Bằng tài khoản quản trị, mở "Cài đặt: Người dùng và quyền" (với site đã dùng từ phiên bản cũ: "Cài đặt quản trị") → "Cài đặt đăng nhập" ở menu bên trái.  
 ![Màn hình cài đặt đăng nhập](../ja/img/login/login_setting1.png)  
 
 2. Bấm nút tạo mới để tạo cài đặt đăng nhập. Các mục cần nhập như dưới đây.

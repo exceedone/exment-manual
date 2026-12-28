@@ -112,7 +112,7 @@ Route::get('/redirect', function () {
     ]);
 
     return redirect('(URL của Exment)/oauth/authorize?'.$query);
-}
+});
 ~~~
 
 - Ở phía dịch vụ web, tạo endpoint để lấy access token sau khi xác thực Exment hoàn tất.

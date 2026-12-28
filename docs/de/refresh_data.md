@@ -56,7 +56,7 @@ Es wird nicht alles auf einmal gelöscht. Je nach Art der Daten ist die Art des 
 
 ### Daten, die ganz gelöscht werden und deren fortlaufende id wieder bei 1 beginnt
 - Die Daten in der angegebenen benutzerdefinierten Tabelle
-- Wenn die angegebene benutzerdefinierte Tabelle die übergeordnete Seite einer 1:n-Beziehung ist: die Daten in der untergeordneten benutzerdefinierten Tabelle
+- Wenn die angegebene benutzerdefinierte Tabelle die übergeordnete Seite einer 1:n-Beziehung ist: die Daten in der untergeordneten benutzerdefinierten Tabelle. ※Geleert wird nur die direkt untergeordnete Tabelle. Die Daten der darunter liegenden Tabellen bleiben und können später angelegten, anderen Daten zugeordnet werden. Geben Sie solche Tabellen mit an (Beispiel: `"parent,child,grandchild"`).
 - Wenn die angegebene benutzerdefinierte Tabelle die übergeordnete oder untergeordnete Seite einer n:n-Beziehung ist: die Daten der n:n-Beziehung. ※Die Daten in der verknüpften benutzerdefinierten Tabelle selbst werden nicht gelöscht.
 
 ### Nur die Daten löschen, die zur gelöschten Tabelle gehören (einschließlich interner Tabellen)

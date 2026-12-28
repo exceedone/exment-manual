@@ -230,7 +230,7 @@ In Spalten vom Typ „Bild“ und „Datei“ können Sie Anhänge auf einmal sp
 ![Dateiimport](../ja/img/import/file_import1.png)  
 
 ### Verhalten
-- Wenn Sie in eine benutzerdefinierte Spalte, in der schon ein Anhang gespeichert ist, einen neuen Anhang einlesen, wird die frühere Datei gelöscht.
+- Wenn Sie in eine benutzerdefinierte Spalte, in der schon ein Anhang gespeichert ist, einen neuen Anhang einlesen, wird die frühere Datei gelöscht. Laden Sie benötigte Dateien vorher herunter. In Spalten, die mehrere Dateien erlauben, bleiben die früheren Dateien erhalten und die neue Datei kommt hinzu.
 
 
 ### Importdaten vorbereiten
@@ -259,7 +259,7 @@ In Spalten vom Typ „Bild“ und „Datei“ können Sie Anhänge auf einmal sp
     2. „(Name der benutzerdefinierten Tabelle).(laufende Nummer).csv“   ※ Beispiel: client.1.csv, client.002.csv
     3. „(laufende Nummer).(Name der benutzerdefinierten Tabelle).csv“   ※ Beispiel: 01.client.csv, 02.estimate.csv
 
-- Bei xlsx ist der Dateiname frei. Verwenden Sie für den Blattnamen die folgende Form.  
+- Verwenden Sie auch bei xlsx eine der obigen Formen für den Dateinamen, mit der Endung „.xlsx“ (Beispiel: client.xlsx). Die Zieltabelle ergibt sich aus dem Dateinamen. Verwenden Sie für den Blattnamen die folgende Form.  
 
     1. „(Name der benutzerdefinierten Tabelle)“    ※ Beispiel: client
 
@@ -343,7 +343,7 @@ Bei den Dokumenten (Anhängen) von benutzerdefinierten Daten können Sie Dateien
     2. „(Name der benutzerdefinierten Tabelle).(laufende Nummer).csv“   ※ Beispiel: client.1.csv, client.002.csv
     3. „(laufende Nummer).(Name der benutzerdefinierten Tabelle).csv“   ※ Beispiel: 01.client.csv, 02.estimate.csv
 
-- Bei xlsx ist der Dateiname frei. Verwenden Sie für den Blattnamen die folgende Form.  
+- Verwenden Sie auch bei xlsx eine der obigen Formen für den Dateinamen, mit der Endung „.xlsx“ (Beispiel: client.xlsx). Die Zieltabelle ergibt sich aus dem Dateinamen. Verwenden Sie für den Blattnamen die folgende Form.  
 
     1. „(Name der benutzerdefinierten Tabelle)“    ※ Beispiel: client
 

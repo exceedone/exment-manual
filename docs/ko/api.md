@@ -113,7 +113,7 @@ Route::get('/redirect', function () {
     ]);
 
     return redirect('(Exment의 URL)/oauth/authorize?'.$query);
-}
+});
 ~~~
 
 - Exment 인증이 끝난 뒤에 액세스 토큰을 받기 위한 엔드포인트를 웹 서비스 쪽에서 만듭니다.

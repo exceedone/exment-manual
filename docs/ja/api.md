@@ -152,7 +152,7 @@ Route::get('/redirect', function () {
     ]);
 
     return redirect('(ExmentのURL)/oauth/authorize?'.$query);
-}
+});
 ~~~
 
 - Exment認証完了後に、アクセストークンを取得するためのエンドポイントを、Webサービス側で作成します。

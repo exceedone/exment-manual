@@ -30,7 +30,7 @@ Nhân sự: xem số người, người vào làm và nghỉ việc, tiến đ�
 ## Cách cài đặt
 ※Đang chuẩn bị phát hành (0.1.0). Sau khi phát hành, giống các plugin chính thức khác, có thể cài từ "Plugin chính thức miễn phí (đi kèm Exment)" trong "Quản lý tính năng" và từ [Releases trên GitHub](https://github.com/exceedone/exment-plugins/releases) ([Danh sách plugin chính thức và gói](/vi/plugin_official)).
 
-1. Trong "Cài đặt quản trị" → "Quản lý tính năng", bật "Nhân sự" để thêm [gói nhân sự](/vi/pack_hr). Đưa người làm nhân sự vào nhóm vai trò "Nhân sự & hành chính", và nhân viên vào "Nhân viên".
+1. Trong "Cài đặt quản trị" → "Quản lý tính năng", bật "Nhân sự" để thêm [gói nhân sự](/vi/pack_hr). Đưa người làm nhân sự vào nhóm vai trò "Nhân sự & hành chính", và nhân viên vào "Nhân viên". Với Exment 7.3 hiện tại, thêm gói bằng cách chọn "Gói nhân sự" trên [màn hình mẫu](/vi/template) (từ "Quản lý tính năng" dùng được từ 8.0).
 2. Cài plugin, rồi bật "Ứng dụng nhân sự" trong Cài đặt quản trị → "Quản lý tính năng" (ban đầu tắt).
 3. Khi quản trị viên mở trang chủ của ứng dụng, các nhóm vai trò của gói chưa có quyền và nút "Cấp quyền cho các nhóm vai trò này" sẽ hiện ra (chỉ quản trị viên thấy). Bấm và xác nhận thì người trong các nhóm vai trò đó dùng được ứng dụng, và việc này được ghi vào nhật ký thao tác. Muốn đổi sau này thì đổi trên màn hình nhóm vai trò. Chỉ mở trang thì quyền không thay đổi.
 
@@ -66,7 +66,7 @@ Với người làm nhân sự, hiện số người đang làm việc, tạm ng
 
 ## Cập nhật và hoàn tác
 - Phiên bản mới được cập nhật từ thông báo trong Quản lý tính năng ([Danh sách plugin chính thức và gói](/vi/plugin_official)).
-- Khi cập nhật lên phiên bản Exment có thêm bảng hoặc cột cho gói nhân sự, thêm chúng bằng [Cập nhật gói] trong Quản lý tính năng ([Gói](/vi/pack)).
+- Khi cập nhật lên phiên bản Exment có thêm bảng hoặc cột cho gói nhân sự, thêm chúng bằng [Cập nhật gói] trong Quản lý tính năng ([Gói](/vi/pack)). [Cập nhật gói] dùng được từ 8.0.
 
 ## Câu hỏi thường gặp
 | Vấn đề | Chỗ cần xem |

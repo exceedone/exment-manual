@@ -39,8 +39,7 @@ http(s)://(Exment URL)/saml/login/(the SAML name you add later)/acs
 ## On-screen settings
 When the server settings are done, add the provider on the [login setting screen](/login_setting).
 
-1. Open the System Setting screen with an administrator account.  
-Open the login setting screen from the "Login Setting" button at the top right of the page.  
+1. With an administrator account, open "Settings: Users & Permissions" ("Admin Setting" on sites used since older versions) → "Login Setting" in the left menu.  
 ![Login setting screen](ja/img/login/login_setting1.png)  
 
 2. Press the New button to create a login setting. The items to enter are as below.

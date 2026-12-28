@@ -168,7 +168,7 @@ Stellen Sie je Spalte ein, wie viele Karten sie gleichzeitig höchstens haben da
 | Feld | Inhalt |
 | --- | --- |
 | Zielspalte | Die Spalte, für die das Limit gilt (aus den Auswahlwerten der Tabelle wählen) |
-| Limit | Wie viele Karten gleichzeitig in dieser Spalte stehen dürfen (1 bis 999. Beim Hinzufügen einer Zeile 5) |
+| Limit | Wie viele Karten gleichzeitig in dieser Spalte stehen dürfen (1 bis 999. Beim Hinzufügen einer Zeile 5). 1 bis 999 gilt beim Zählen der Karten. Wenn „WIP-Limit zählen nach (Zahlenspalte)“ gewählt ist, geben Sie die Obergrenze für die Summe dieser Spalte ein; sie darf größer als 999 sein |
 
 #### WIP-Limit zählen nach (Zahlenspalte)
 Das WIP-Limit zählt dann nicht die „Anzahl“, sondern die Summe dieses Zahlenfeldes.  

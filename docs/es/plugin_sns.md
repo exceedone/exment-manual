@@ -170,7 +170,7 @@ Los administradores del sistema pueden hacer todo lo que puede un administrador 
 - El secreto del canal y los tokens de acceso se guardan cifrados, aparte de las tablas que se ven. Nunca se muestran en las pantallas ni se escriben en los registros (tampoco el cuerpo ni los encabezados de una solicitud).
 - **El envío está desactivado al principio.** No se envía nada hasta que se activa "Enviar a SNS" en la gestión de funciones, y al desactivarlo se detiene todo envío de inmediato.
 - Se rechaza toda solicitud de webhook sin una firma correcta de LINE. Tras demasiadas solicitudes incorrectas desde la misma dirección, esta se rechaza durante 30 minutos.
-- Cuando cambia `APP_KEY`, `php artisan exment:app-key` traslada también los secretos del plugin.
+- Para cambiar `APP_KEY`, no use `php artisan key:generate` (los secretos guardados ya no se podrían leer). Haga una copia de seguridad y ejecute `php artisan exment:app-key rotate` y, después, `php artisan exment:app-key migrate`. También se trasladan los secretos del plugin.
 - El ID, el nombre visible, la imagen y los mensajes de un amigo son datos personales. Escriba la finalidad y un enlace a sus condiciones en la plantilla de saludo. Los consentimientos se pueden guardar en "Consentimientos de SNS".
 
 ## Próximamente: Meta, X y Google

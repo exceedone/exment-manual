@@ -25,7 +25,7 @@ A look of the site (theme) for company sites and internal portals. It is free.
 </figure>
 
 ## Requirements
-- Exment 7.3.3 or later, with "Site design (stage 1)" turned on in Feature Management.
+- Exment 7.3.3 or later, with "Split the menu into work and admin" turned on in Feature Management.
 
 ## Install
 1. Install the plugin ([Official plugins and packs](/plugin_official)).

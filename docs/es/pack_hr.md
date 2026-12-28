@@ -1,5 +1,7 @@
 # Paquete de RR. HH.
-Un paquete para gestionar la lista de personal, los trámites de altas y bajas, y las tareas de esos trámites (Exment 7.3 o posterior). Se añade cuando pone "RR. HH." en "Usar" en "Configuración de administración" → "Gestión de funciones". Para saber cómo añadirlo, actualizarlo y deshacerlo, vea [Paquetes](/es/pack).
+Un paquete para gestionar la lista de personal, los trámites de altas y bajas, y las tareas de esos trámites (añadirlo desde la "Gestión de funciones" está disponible desde la 8.0). Se añade cuando pone "RR. HH." en "Usar" en "Configuración de administración" → "Gestión de funciones". Para saber cómo añadirlo, actualizarlo y deshacerlo, vea [Paquetes](/es/pack).
+
+> **Con la versión actual, Exment 7.3, elija "Paquete de RR. HH." en la [pantalla de plantillas](/es/template) para añadirlo.** Añadirlo desde la "Gestión de funciones" y la pantalla "Resumen de personal" están disponibles desde la 8.0. El paquete de la 7.3 puede tener menos columnas que la tabla de esta página.
 
 ## Lo que añade
 | Tabla | Contenido |

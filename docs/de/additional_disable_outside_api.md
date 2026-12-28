@@ -6,6 +6,9 @@ Exment kommuniziert für die folgenden Zwecke manchmal mit anderen Servern.
 
 - Um festzustellen, ob es eine neuere Version von Exment gibt, kommuniziert Exment mit dem Paketsystem und ruft die Information zur neuesten Version ab
 - Für die Anzeige unter „Exment-Neuigkeiten“ im Dashboard kommuniziert Exment mit der offiziellen Exment-Website (exment.net) und ruft die Neuigkeiten ab
+- Für die automatische Aktualisierung der Länder- und IP-Adressdaten, die für die Beschränkung nach Ländern verwendet werden
+
+※Diese Einstellung stoppt nur die oben genannte Kommunikation. E-Mails, Webhooks, LINE-Benachrichtigungen, die Datensynchronisierung usw. werden nicht gestoppt. Schalten Sie diese bei Bedarf in den jeweiligen Einstellungen ab.
 
 ### Einrichtung 
 > Diese Schritte haben sich mit v1.3.0 geändert.

@@ -96,7 +96,8 @@ Note: see [Setting value list](/config) for how to edit the setting file.
 EXMENT_LOGIN_USE_2FACTOR=false
 ~~~
 
-With this setting, two-factor authentication is off even when "Use Two-Step Authentication" is set on the screen.
+With this setting, two-factor authentication is off even when "Use Two-Step Authentication" is set on the screen.  
+On a site that uses the configuration cache, run `php artisan config:cache` again after changing `.env`.
 
 ## Common problems
 | Problem | Where to look |

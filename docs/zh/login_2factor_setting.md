@@ -90,7 +90,8 @@ EXMENT_LOGIN_USE_2FACTOR=true
 EXMENT_LOGIN_USE_2FACTOR=false
 ~~~
 
-进行这个设置后，即使在页面上设为“使用双重验证”，双重验证也会停用。
+进行这个设置后，即使在页面上设为“使用双重验证”，双重验证也会停用。  
+使用配置缓存的站点，更改 `.env` 后请重新执行 `php artisan config:cache`。
   
   
 [←返回登录设置](/zh/login_setting)

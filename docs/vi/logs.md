@@ -114,6 +114,11 @@ Dưới đây là giá trị mặc định của `operation_log` ghi trong `conf
         // Thông tin channel của LINE Messaging API
         'system_line_channel_token',
         'system_line_channel_secret',
+        // URL của Teams (quy trình làm việc)
+        'system_teams_workflow_url',
+        'system_teams_workflow_url_new',
+        // Bí mật của việc gửi email bằng OAuth 2.0
+        'system_mail_oauth_client_secret',
         // Mật khẩu kết nối cơ sở dữ liệu của plugin
         'custom_password',
         // Thông tin xác thực của plugin (trang CRUD)
@@ -123,6 +128,8 @@ Dưới đây là giá trị mặc định của `operation_log` ghi trong `conf
 
     // Tên các mục chỉ được che trên màn hình/API cụ thể
     'mask_columns_by_uri' => [
+        // Màn hình kết nối gửi email bằng OAuth 2.0
+        'mail_oauth_setting/*' => ['code', 'state'],
         // Màn hình cài đặt API
         'api_setting*' => ['id', 'secret', 'client_api_key'],
         // API lấy token của OAuth

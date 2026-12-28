@@ -1,5 +1,7 @@
 # Building a site for end users
 
+> **This sample only explains how to build a site.** As it is, people who have not signed in can also view, change and delete the data. Before you publish the site, add a sign-in check and conditions that limit the data to what may be shown.
+
 This page is for developers.  
 In Exment, by changing the endpoint (the entrance of the URL), you can build, besides the Exment site, a site for general users that the developer makes (a site for end users).
 
@@ -81,6 +83,7 @@ Make IndexController.php in the app/Http/Controllers folder and write it as foll
 
 - CustomTable: the Model for a "custom table" of Exment.
 - CustomTable::getEloquent('information')->getValueModel(): the Model for the data of an Exment table. It stands for each piece of data that users entered.
+- `where('value->view_flg', '1')`: an example of a condition that takes only the data whose "Display flag" is YES. Change the condition to suit your table, so that only the data that may be shown appears.
 
 Note: For other ways to write controllers, see the [Laravel description of controllers](https://laravel.com/docs/12.x/controllers).
 
@@ -97,7 +100,10 @@ class IndexController extends BaseController
 {
     //List screen
     public function index(Request $request){
-        $items = CustomTable::getEloquent('information')->getValueModel()->get();
+        // only the data that may be shown (view flag is YES)
+        $items = CustomTable::getEloquent('information')->getValueModel()
+            ->where('value->view_flg', '1')
+            ->get();
         return view('index', [
             'items' => $items,
         ]);
@@ -180,7 +186,7 @@ Note: For other ways to write Blade, see the [Laravel description of Blade](http
         @foreach($items as $item)
             <tr>
                 <td>{{$item->id}}</td>
-                <td>{{$item->getValue('title', 'html')}}</td>
+                <td>{{$item->getValue('title')}}</td>
                 <td>{{$item->created_at}}</td>
                 <td>{{$item->updated_at}}</td>
                 <td><a href="{{asset($item->id)}}">Details</a></td>
@@ -202,7 +208,8 @@ Note: The "Create new" and "Details" links cannot be opened yet at this point. Y
 ![Screen of a site for end users](ja/img/public_site/public_site5.png)
 
 #### Making the data details screen
-Make the data details screen. Add to the following three files.
+Make the data details screen. Add to the following three files.  
+※Data whose "Display flag" is NO appears neither in the list nor in the details. When you save data with NO in the create or edit page, you return to the list.
 
 routes/web.php
 ~~~
@@ -215,7 +222,10 @@ app/Http/Controllers/IndexController.php (add below the index function)
 ~~~
   //Details screen
     public function show(Request $request, $id){
-        $item = CustomTable::getEloquent('information')->getValueModel()->find($id);
+        // only the data that may be shown (view flag is YES)
+        $item = CustomTable::getEloquent('information')->getValueModel()
+            ->where('value->view_flg', '1')
+            ->find($id);
         if(!$item){
             return redirect('');
         }
@@ -240,7 +250,7 @@ resources/views/show.blade.php (new file)
             </tr>
             <tr>
                 <th>Title</th>
-                <td>{{$item->getValue('title', 'html')}}</td>
+                <td>{{$item->getValue('title')}}</td>
             </tr>
             <tr>
                 <th>Body</th>
@@ -248,15 +258,15 @@ resources/views/show.blade.php (new file)
             </tr>
             <tr>
                 <th>Display flag</th>
-                <td>{!! $item->getValue('view_flg', 'html') !!}</td>
+                <td>{{$item->getValue('view_flg', true)}}</td>
             </tr>
             <tr>
                 <th>Display order</th>
-                <td>{!! $item->getValue('order', 'html') !!}</td>
+                <td>{{$item->getValue('order', true)}}</td>
             </tr>
             <tr>
                 <th>Priority</th>
-                <td>{!! $item->getValue('priority', 'html') !!}</td>
+                <td>{{$item->getValue('priority', true)}}</td>
             </tr>
             <tr>
                 <th>Created at</th>
@@ -412,6 +422,9 @@ app/Http/Controllers/IndexController.php (add below the store function)
     public function update(Request $request, $id){
         // Create the Model to save the data
         $custom_value = CustomTable::getEloquent('information')->getValueModel()->find($id);
+        if(!$custom_value){
+            return redirect('/');
+        }
 
         // Set the values
         $custom_value->setValueStrictly([
@@ -447,19 +460,19 @@ resources/views/edit.blade.php (new file)
             </tr>
             <tr>
                 <th>Title</th>
-                <td><input type="text" name="title" value="{{old('title', $item->getValue('title', 'html'))}}" /></td>
+                <td><input type="text" name="title" value="{{old('title', $item->getValue('title'))}}" /></td>
             </tr>
             <tr>
                 <th>Body</th>
                 <td>
-                    <textarea name="body">{{old('body', $item->getValue('body', 'html'))}}</textarea>
+                    <textarea name="body">{{old('body', $item->getValue('body'))}}</textarea>
                 </td>
             </tr>
             <tr>
                 <th>Display flag</th>
                 <td>
                     <select name="view_flg">
-                    <option value="{{old('view_flg', $item->getValue('view_flg', 'html'))}}" selected>{{old('view_flg', $item->getValue('view_flg', 'html'))}}</option>
+                    <option value="{{old('view_flg', $item->getValue('view_flg'))}}" selected>{{$item->getValue('view_flg', true)}}</option>
                             <option value="0">NO</option>
                             <option value="1">YES</option>
                     </select>
@@ -468,14 +481,14 @@ resources/views/edit.blade.php (new file)
             <tr>
                 <th>Display order</th>
                 <td>
-                    <input type="number" name="order" value="{{old('order', $item->getValue('order', 'html'))}}"></input>
+                    <input type="number" name="order" value="{{old('order', $item->getValue('order'))}}"></input>
                 </td>
             </tr>
             <tr>
                 <th>Priority</th>
                 <td>
                     <select name="priority">
-                            <option value="{{old('priority', $item->getValue('priority', 'html'))}}" selected>{{old('priority', $item->getValue('priority', 'html'))}}</option>
+                            <option value="{{old('priority', $item->getValue('priority'))}}" selected>{{$item->getValue('priority', true)}}</option>
                             <option value="1">Very low</option>
                             <option value="2">Low</option>
                             <option value="3">Normal</option>
@@ -524,12 +537,13 @@ resources/views/index.blade.php (rewrite the content of the td tag)
 ![Screen of a site for end users](ja/img/public_site/public_site8.png)
 
 #### The data delete screen
-Make it possible to delete data. Add to (or rewrite) the following four files.
+Make it possible to delete data. Add to (or rewrite) the following four files.  
+※The deletion is sent with a form (POST), not with a link (GET), because with a link the data would be deleted just by opening it.
 
 routes/web.php
 ~~~
 ///// Delete
-Route::get('/delete/{id}', [\App\Http\Controllers\IndexController::class, 'delete']);
+Route::delete('/{id}', [\App\Http\Controllers\IndexController::class, 'delete']);
 ~~~
 
 app/Http/Controllers/IndexController.php (add below the update function)
@@ -538,6 +552,9 @@ app/Http/Controllers/IndexController.php (add below the update function)
     public function delete(Request $request, $id){
         // Get the data to delete
         $custom_value = CustomTable::getEloquent('information')->getValueModel()->find($id);
+        if(!$custom_value){
+            return redirect('/');
+        }
 
         // Delete the data
         $custom_value->delete();
@@ -551,13 +568,24 @@ resources/views/show.blade.php (rewrite the content of the first div tag)
 ~~~
     <div>
         <a href="{{asset('/edit/' . $item->id)}}">Edit</a>
-        &nbsp;&nbsp;<a href="{{asset('/delete/' . $item->id)}}">Delete</a>
+        &nbsp;&nbsp;
+        <form method="post" action="{{asset('/' . $item->id)}}" style="display:inline" onsubmit="return confirm('Delete this data?')">
+            @csrf
+            @method('DELETE')
+            <button type="submit">Delete</button>
+        </form>
     </div>
 ~~~
 
 resources/views/index.blade.php (rewrite the content of the td tag)
 ~~~
-<td><a href="{{asset($item->id)}}">Details</a>&nbsp;&nbsp;<a href="{{asset('edit/'.$item->id)}}">Edit</a>&nbsp;&nbsp;<a href="{{asset('/delete/' . $item->id)}}">Delete</a></td>
+<td><a href="{{asset($item->id)}}">Details</a>&nbsp;&nbsp;<a href="{{asset('edit/'.$item->id)}}">Edit</a>&nbsp;&nbsp;
+    <form method="post" action="{{asset('/' . $item->id)}}" style="display:inline" onsubmit="return confirm('Delete this data?')">
+        @csrf
+        @method('DELETE')
+        <button type="submit">Delete</button>
+    </form>
+</td>
 ~~~
 
 #### Result

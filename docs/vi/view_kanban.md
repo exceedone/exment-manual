@@ -168,7 +168,7 @@ Thiết lập cho từng cột "giới hạn số lượng được giữ cùng 
 | Mục | Nội dung |
 | --- | --- |
 | Cột áp dụng | Cột cần đặt giới hạn (chọn từ các lựa chọn của bảng) |
-| Giới hạn | Số lượng có thể đặt cùng lúc ở cột đó (1–999. Khi thêm dòng thì là 5) |
+| Giới hạn | Số lượng có thể đặt cùng lúc ở cột đó (1–999. Khi thêm dòng thì là 5). 1–999 áp dụng khi đếm số thẻ. Khi chọn "Cách đếm giới hạn WIP (cột số)", hãy nhập giới hạn cho tổng của cột đó; có thể lớn hơn 999 |
 
 #### Cách đếm giới hạn WIP (cột số)
 Giới hạn WIP được đếm bằng tổng của mục số này, thay vì "số lượng".  
