@@ -33,13 +33,25 @@ Note: if you take a dump of a MySQL server with `mysqldump` yourself, first read
 ### Which steps to use
 It depends on your current version and the version you want.
 
-| Current version | What to do |
-|---|---|
-| **Within 6.2** (6.2.x → 6.2.24) | Not "v6.x or lower to v7" below. Use the commands of v6.2.24 in the [release notes](/release_note), or "D. Replacing the files with the zip" below |
-| **Within 7.0 or 7.1** (7.0.x → 7.0.10, 7.1.x → 7.1.7) | Not a plain `composer update`: use the four lines in "B. By commands" below, the commands of v7.0.10 or v7.1.7 in the [release notes](/release_note), or "D. Replacing the files with the zip" below |
-| **v7.x** (a newer v7) | The "[usual update](/update?id=The-usual-update)" below. <span class="red bold">But v7.2.x → v7.3.0 or higher: see [Update to v7.3](/update/v7_3_0)</span> (depending on composer.json, `composer update` alone may stay on v7.2) |
-| **v6.x or lower to v7** | First the steps in "[Updating from an old version](/update?id=Updating-from-an-old-version)" below |
+Find the row of your current version in the table first.
 
+| Current version | Update to | What to do |
+|---|---|---|
+| **7.3.11 or later** | Within 7.3 | [The usual update](/update?id=The-usual-update) |
+| **7.3.10 or earlier 7.3** | Within 7.3 | Once, the first time: [Fix composer.json](/update_vs_upgrade?id=fix-composer-json). After that, [the usual update](/update?id=The-usual-update) |
+| **7.2.15 or later** | Within 7.2 | [The usual update](/update?id=The-usual-update) |
+| **7.2.14 or earlier 7.2** | Within 7.2 | Once, the first time: [Fix composer.json](/update_vs_upgrade?id=fix-composer-json). After that, [the usual update](/update?id=The-usual-update) |
+| **7.2.x** | 7.3 | <span class="red bold">[Update to v7.3](/update/v7_3_0)</span> |
+| **7.0.x, 7.1.x** | 7.0.10, 7.1.7 | The four lines in "B. By commands" below, the commands of v7.0.10 or v7.1.7 in the [release notes](/release_note), or "D. Replacing the files with the zip" below |
+| **6.2.x** | 6.2.24 | The commands of v6.2.24 in the [release notes](/release_note), or "D. Replacing the files with the zip" below |
+| **6.x or lower** | 7 | First the steps in [Updating from an old version](/update?id=Updating-from-an-old-version) |
+
+**Points to note**
+
+- **Sites that sign in with SAML**: do not run "Fix composer.json". Read [the caution on that page](/update_vs_upgrade?id=fix-composer-json) first.
+- **Sites on 7.3.10 / 7.2.14 or earlier**: with the usual steps the site may stay on the previous version without any error, or `composer update` may stop on Composer 2.9 or later.
+- **7.2.x to 7.3**: depending on composer.json, `composer update` alone may stay on 7.2.
+- **Within 7.0 or 7.1**: a plain `composer update` is not used.
 - From v7.0.x to v7.1.0 or higher, <span class="red bold">the screen design becomes "Modern".</span> To go back to the previous look, select "Classic" in the [Screen design](/system_setting?id=screen-design) of the system setting.
 
 ### The usual update
@@ -51,8 +63,6 @@ There are four ways. All of them do the same things (backup → get the new prog
 | **B. By commands** | You want to run each step yourself |
 | **C. The auto update** | You want new versions installed every day by themselves ([auto update](/update_auto)) |
 | **D. Replacing the files with the zip** | Commands of composer cannot be used (sites installed from the zip) |
-
-**Sites on 7.3.10 / 7.2.14 or earlier** may need a separate step once, the first time (with the usual steps the site may stay on the previous version without any error, or `composer update` may stop on Composer 2.9 or later). See the quick answer in [Updating Exment](/update_vs_upgrade).
 
 #### A. The update batch (recommended)
 > <span class="red bold">Sites on Exment 6.2, 7.0 and 7.1</span>: use an update batch whose line 2 says `v1.4.1` or later. If you have already updated with an older batch, run `php artisan exment:update` once more (answer yes if it asks for a confirmation), and check that `php artisan migrate:status` shows no Pending.
