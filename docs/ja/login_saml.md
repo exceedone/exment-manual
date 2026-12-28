@@ -25,7 +25,7 @@ composer require -W onelogin/php-saml:^4.6 robrichards/xmlseclibs:^4.0.2 laravel
 
 > ※`laravel/socialite:5.30.0` も一緒に指定します。onelogin/php-saml 4.6 が使う robrichards/xmlseclibs 4 は phpseclib 3 だけに対応し、laravel/socialite 5.30.1 以降は phpseclib 4 だけに対応するためです。指定しないと、laravel/socialite 5.30.1 以降が入っているサイト（新しくインストールしたサイトなど）では、コマンドが「依存関係を解決できない」で止まります。このとき guzzlehttp/guzzle は 7.x になります。
 
-> ※Exment v7.3.10・v7.2.14 以降のコマンドです。前の版は `aacotroneo/laravel-saml2` を使っていました。前の版で SAML を使っているサイトは、[アップデート](/ja/update)の手順で onelogin/php-saml 4.6 に切り替えてください。
+> ※Exment v7.3.10・v7.2.14 以降のコマンドです。前の版は `aacotroneo/laravel-saml2` を使っていました。前の版で SAML を使っているサイトは、onelogin/php-saml 4.6 への切り替えが要りますが、2026/12/28 現在、Composer 2.9 以上では新しい部品を入れられません。アップデートの前に[お問い合わせ](https://exceedone.co.jp/contact-us/)ください。Composer の画面は、知らせを無視する設定をすすめますが、足さないでください。
 
 2. 各 SAML プロバイダで、Exment 用のアプリケーションを作成します。  
 ※callback URL は次のとおりです。  

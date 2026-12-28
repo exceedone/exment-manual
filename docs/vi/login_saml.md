@@ -25,7 +25,7 @@ composer require -W onelogin/php-saml:^4.6 robrichards/xmlseclibs:^4.0.2 laravel
 
 > ※Hãy chỉ định cả `laravel/socialite:5.30.0`. robrichards/xmlseclibs 4 mà onelogin/php-saml 4.6 sử dụng chỉ chạy với phpseclib 3, còn laravel/socialite 5.30.1 trở lên chỉ chạy với phpseclib 4. Nếu không chỉ định, trên trang có laravel/socialite 5.30.1 trở lên (ví dụ trang mới cài đặt), lệnh sẽ dừng với "Your requirements could not be resolved". Khi đó guzzlehttp/guzzle là 7.x.
 
-> ※Lệnh này dành cho Exment v7.3.10 và v7.2.14 trở lên. Các phiên bản trước dùng `aacotroneo/laravel-saml2`. Trang dùng SAML ở phiên bản trước hãy chuyển sang onelogin/php-saml 4.6 theo các bước trong [Cập nhật](/vi/update).
+> ※Lệnh này dành cho Exment v7.3.10 và v7.2.14 trở lên. Các phiên bản trước dùng `aacotroneo/laravel-saml2`. Trang dùng SAML ở phiên bản trước cần chuyển sang onelogin/php-saml 4.6, nhưng tính đến 28/12/2026, không thể cài các gói mới với Composer 2.9 trở lên. Hãy [liên hệ](https://exceedone.co.jp/contact-us/) trước khi cập nhật. Composer gợi ý một thiết lập để bỏ qua cảnh báo; đừng thêm thiết lập đó.
 
 2. Tạo ứng dụng dùng cho Exment ở từng nhà cung cấp SAML.  
 ※ callback URL như sau.  
