@@ -164,6 +164,7 @@ php artisan exment:update
 
 - 新しいバージョンの公開直後は、まだ取得できない場合があります。その場合は、10〜20 分待ってから、もう一度実行してください。
 - （7.0〜7.3 のサイト）`composer update` が「security advisories」と出て止まるときは、composer.json の config → audit → ignore を見てください。何もなければ、`composer config audit.ignore PKSA-2q83-1815-s24b` を実行してからやり直します。もう番号が書いてあるときは、消えないように、その並びに書き足してください（tcpdf の知らせです。公式の zip のサイトには、はじめから入っています）。止まっても、サイトは前の版のままです。7.3.12 以降のサイトは、そのまま `php artisan exment:update` を実行しても、これを直して更新します。
+- （7.2・7.3 のサイト）`robrichards/xmlseclibs` の名前と「security advisories」が出て止まるときは、`composer update exceedone/exment -o` を実行してから、`php artisan exment:update --no-composer` に進んでください。Exment だけが新しくなり、ほかの部品は今の版のままです。止まっても、サイトは前の版のままです。この知らせは、無視する設定に入れないでください。`--no-composer` を付けると、直すものと、手で打つ命令（`composer require …`、`composer update -W`）が画面に出ますが、いまは打たないでください。
 - スクリプトや cron から動かすときは、[Exment の更新](/ja/update_vs_upgrade)の早見表をご覧ください（版によっては付けるものがあります）。
 
 **レンタルサーバー（Xserver など）のとき**

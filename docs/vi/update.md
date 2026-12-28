@@ -155,6 +155,7 @@ Trong mọi trường hợp, cuối cùng hãy kiểm tra hai điều: `php arti
 
 - Ngay sau khi phát hành, có thể chưa tìm thấy phiên bản mới nhất. Hãy chờ 10–20 phút rồi chạy lại.
 - (Trang 7.0–7.3) Nếu `composer update` dừng với "security advisories", hãy xem config → audit → ignore trong composer.json. Nếu không có gì, chạy `composer config audit.ignore PKSA-2q83-1815-s24b` rồi cập nhật lại. Nếu đã có mã, hãy thêm mã này vào danh sách để các mã cũ không mất (đây là thông báo về tcpdf; trang từ zip chính thức đã có sẵn). Khi bị dừng, trang vẫn ở phiên bản cũ. Trang từ 7.3.12 trở đi có thể chạy luôn `php artisan exment:update`, lệnh này sẽ sửa và cập nhật.
+- (Trang 7.2, 7.3) Nếu lệnh dừng với "security advisories" và có tên `robrichards/xmlseclibs`, hãy chạy `composer update exceedone/exment -o`, rồi chạy tiếp `php artisan exment:update --no-composer`. Chỉ Exment được cập nhật; các gói khác giữ nguyên phiên bản hiện tại. Khi bị dừng, trang vẫn ở phiên bản cũ. Không thêm thông báo này vào danh sách bỏ qua. Khi dùng `--no-composer`, màn hình hiển thị những điểm cần sửa và các lệnh để chạy bằng tay (`composer require …`, `composer update -W`); hiện tại đừng chạy các lệnh đó.
 - Trên site production (`APP_ENV=production`), sẽ có câu hỏi xác nhận trước khi thay đổi cơ sở dữ liệu. Ở nơi không có terminal (script, cron, CI), hãy dùng `php artisan exment:update --force`. Ở 6.2, 7.0 và 7.1 không dùng được `--force`: hãy chạy `php artisan exment:update`, rồi chạy `php artisan migrate --force`.
 
 **Với máy chủ thuê (Xserver, v.v.)**
