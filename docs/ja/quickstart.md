@@ -35,7 +35,7 @@ Exment を自社のサーバーにインストールし、最初のデータを�
 <div class="dg-arrow" aria-hidden="true"></div>
 <div class="dg-node c-green"><i class="dg-i i-check"></i><div class="dg-t"><b>使い始める</b></div></div>
 <div class="dg-arrow back c-teal" aria-hidden="true"></div>
-<div class="dg-node c-teal ghost"><i class="dg-i i-cloud"></i><div class="dg-t"><b>Exment SaaS（インストール不要）</b><small class="dg-when">サーバーを自社で持たない</small></div></div>
+<div class="dg-node c-teal ghost"><i class="dg-i i-cloud"></i><div class="dg-t"><b>Exment SaaS</b><small>インストール不要</small><small class="dg-when">サーバーを自社で持たない</small></div></div>
 </div>
 <div class="dg-foot">サーバーに入れる方法は、最後は同じ「インストール画面」→「初期設定」です。</div>
 <figcaption>かんたんインストール・レンタルサーバー用のインストーラー・手動インストール・Docker のいずれかでインストールすると、インストール画面、初期設定と進んで使い始める。Exment SaaS はインストール不要で使い始める</figcaption>

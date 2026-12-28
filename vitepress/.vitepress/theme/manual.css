@@ -376,6 +376,7 @@
 .vp-doc .home-hero p { margin: 14px 0 0; color: #dbe7ff; font-size: 15.5px; line-height: 1.85; }
 .vp-doc .home-hero p strong { color: #fff; }
 .vp-doc .home-hero .home-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+.vp-doc .home-hero .home-actions > p { display: flex; flex-wrap: wrap; gap: 10px; margin: 0; }
 .vp-doc .home-hero .home-actions a { display: inline-flex; align-items: center; gap: 6px; padding: 9px 18px; border: 1px solid rgba(255, 255, 255, 0.5); border-radius: 10px; color: #fff; font-size: 14.5px; font-weight: 700; line-height: 1.4; text-decoration: none; transition: background-color 0.2s, transform 0.2s; }
 .vp-doc .home-hero .home-actions a:first-child { border-color: #2f74f0; background: #2f74f0; }
 .vp-doc .home-hero .home-actions a:hover { background: rgba(255, 255, 255, 0.14); transform: translateY(-1px); }
