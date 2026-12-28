@@ -1,5 +1,6 @@
 # Các bước cài đặt (cài đặt thủ công)
 Đây là các bước cài Exment thủ công, chạy từng lệnh một.  
+※ Nếu chưa biết chọn cách nào, chúng tôi khuyên dùng [cài đặt đơn giản](/vi/quickstart_easy) từ file zip. Cách này không cần composer.  
 ※ Trang này là các bước cài đặt cho Exment v7.0.0 trở đi. Với Exment v6.x trở về trước (Laravel10.X, thư viện màn hình quản trị là laravel-admin), phiên bản Laravel, các package cần cài, v.v. khác với trang này. Về khác biệt giữa v6.x và v7.0.0, vui lòng xem [Các bước cập nhật v7.0.0](/update/v7_0_0).  
 
 ## Trình tự cài đặt

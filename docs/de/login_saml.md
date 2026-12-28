@@ -21,6 +21,8 @@ Bevor Sie im Bildschirm Anmeldeeinstellungen einen Anbieter hinzufügen, müssen
 composer require -W onelogin/php-saml:^4.6 robrichards/xmlseclibs:^4.0.2 laravel/socialite:5.30.0
 ~~~
 
+> ※Stand 28.12.2026 bricht dieser Befehl ab Composer 2.9 mit „security advisories“ zu `robrichards/xmlseclibs` ab; die SAML-Pakete lassen sich nicht neu installieren. Behoben ist es in robrichards/xmlseclibs 5.0.3, das aktuelle onelogin/php-saml (4.6.0) funktioniert aber nur mit Version 4: Eine Kombination mit der behobenen Version gibt es noch nicht. Zum Aktualisieren einer Website, die die SAML-Pakete schon hat, siehe [Aktualisierung](/de/update).
+
 > ※Geben Sie `laravel/socialite:5.30.0` mit an. robrichards/xmlseclibs 4, das onelogin/php-saml 4.6 verwendet, funktioniert nur mit phpseclib 3, laravel/socialite ab 5.30.1 nur mit phpseclib 4. Ohne diese Angabe bricht der Befehl auf einer Website mit laravel/socialite ab 5.30.1 (z. B. einer neu installierten) mit „Your requirements could not be resolved“ ab. guzzlehttp/guzzle ist dann 7.x.
 
 > ※Dieser Befehl gilt ab Exment v7.3.10 und v7.2.14. Frühere Versionen nutzten `aacotroneo/laravel-saml2`. Websites, die SAML mit einer früheren Version nutzen, wechseln mit den Schritten unter [Aktualisierung](/de/update) zu onelogin/php-saml 4.6.

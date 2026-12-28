@@ -21,6 +21,8 @@ Exment에서는 [로그인 설정](/ko/login_setting)에서 싱글 사인온을 
 composer require -W onelogin/php-saml:^4.6 robrichards/xmlseclibs:^4.0.2 laravel/socialite:5.30.0
 ~~~
 
+> ※2026/12/28 현재 Composer 2.9 이상에서는 이 명령이 `robrichards/xmlseclibs`의 "security advisories"로 멈춰 SAML 패키지를 새로 설치할 수 없습니다. 수정된 버전은 robrichards/xmlseclibs 5.0.3이지만 현재의 onelogin/php-saml(4.6.0)은 4 계열에서만 동작하므로, 수정된 버전과의 조합은 아직 없습니다. SAML 패키지가 이미 설치된 사이트의 업데이트는 [업데이트](/ko/update)를 참조하세요.
+
 > ※`laravel/socialite:5.30.0`도 함께 지정합니다. onelogin/php-saml 4.6이 사용하는 robrichards/xmlseclibs 4는 phpseclib 3에서만 동작하고, laravel/socialite 5.30.1 이상은 phpseclib 4에서만 동작하기 때문입니다. 지정하지 않으면 laravel/socialite 5.30.1 이상이 설치된 사이트(새로 설치한 사이트 등)에서 "Your requirements could not be resolved"로 명령이 멈춥니다. 이때 guzzlehttp/guzzle은 7.x가 됩니다.
 
 > ※Exment v7.3.10·v7.2.14 이상용 명령입니다. 이전 버전은 `aacotroneo/laravel-saml2`를 사용했습니다. 이전 버전에서 SAML을 쓰는 사이트는 [업데이트](/ko/update)의 절차로 onelogin/php-saml 4.6으로 바꾸세요.

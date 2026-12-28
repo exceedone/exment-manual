@@ -71,7 +71,7 @@ The headers for safety and what must not be seen from outside are checked by the
 |---|---|
 | ⚠ ("Could not be checked") is shown | "When it says "could not check"" above |
 | The headers were added, but it still shows ✕ | Did you reload the web server? With nginx, did you also write `add_header` inside `location { }`? |
-| APP_KEY is still the sample value | Run `php artisan key:generate` on the server. Changing the key makes everyone log in again, and the values saved encrypted (such as the mail password) must be entered again |
+| APP_KEY is still the sample value | From v7.3.3, change it with `php artisan exment:app-key` on the server. The values saved encrypted (such as the mail password) stay readable. For the steps, see [Protecting secrets](/secrets?id=changing-app_key). On an earlier version, [update](/update) first. If you only run `php artisan key:generate` on a site in use, the saved values can no longer be read |
 | You want to fix it but cannot touch the server | Give the "How to fix" of this page to the server administrator |
 
 ## Related
