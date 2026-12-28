@@ -3,7 +3,7 @@ Open the workspaces of [file sharing](/file_server) from the Windows Explorer or
 This page is for system administrators who turn WebDAV on, and for people who open file sharing from their computer.
 
 Note: This feature is available in Exment v7.3.3 or later.  
-Note: It is off at first. A system administrator turns on both "File sharing" and "File server in WebDAV" in "Admin Setting" > "[Feature Management](/feature)".
+Note: It is off at first. A system administrator turns on both "File sharing" and "File server in WebDAV" in "Settings: System" ("Admin Setting" on sites used since older versions) → "[Feature Management](/feature)".
 
 ## What you can do
 It works with the same permissions as the screens. A workspace or folder you cannot see on the screens is not shown in WebDAV either.

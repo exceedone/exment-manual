@@ -28,7 +28,7 @@ A theme is applied to the site screens only (the login page also gets the theme'
 
 ## Getting started
 1. In [Feature management](/feature), set "Site design (stage 1)" to "Use".
-2. "Appearance" is added at the end of "Admin Setting" in the left menu (URL `/appearance`).
+2. "Appearance" is added at the end of "Settings: System" ("Admin Setting" on sites used since older versions) in the left menu (URL `/appearance`).
 
 ![Feature management: "Site design (stage 1)"](img/site_theme/feature_site_design.png)
 
@@ -57,7 +57,7 @@ If you put items of daily work and items of the settings together in a folder yo
 The folders Exment makes from the start ("Manage Master", "Admin Setting" and so on) already mix settings and tables. Items in these folders, and items moved out of a folder, are sorted by the URL they link to.
 
 ## Appearance: Theme
-Choose the theme of the site screens in "Admin Setting" → "Appearance" → "Theme".
+Choose the theme of the site screens in "Settings: System" ("Admin Setting" on sites used since older versions) → "Appearance" → "Theme".
 
 ![Appearance: Theme](img/site_theme/appearance_theme.png)
 

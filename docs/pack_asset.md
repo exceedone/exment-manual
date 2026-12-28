@@ -1,5 +1,5 @@
 # Asset management pack
-A pack to manage the assets of a company, such as PCs, desks and machines, and their lending, stocktakes, requests and maintenance (Exment 7.3 and later). Set "Assets" to "Use" in "Admin Setting" → "Feature Management" to add it. For how to add, update and undo it, see [Packs](/pack).
+A pack to manage the assets of a company, such as PCs, desks and machines, and their lending, stocktakes, requests and maintenance (Exment 7.3 and later). Set "Assets" to "Use" in "Settings: System" ("Admin Setting" on sites used since older versions) → "Feature Management" to add it. For how to add, update and undo it, see [Packs](/pack).
 
 ## What it adds
 | Table | Contents |
@@ -57,7 +57,7 @@ Notices:
 </svg>
 
 ## First settings
-1. Put the users in the role group of the pack ("Admin Setting" → "Role group").
+1. Put the users in the role group of the pack ("Settings: Users & Permissions" → "Role group").
 2. Change the choices of category, location and managing department to fit your company (in the settings of the columns of the table).
 3. If you have an asset list now, [import](/data_import_export) it into the assets table.
 

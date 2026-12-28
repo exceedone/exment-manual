@@ -59,7 +59,7 @@ The user whose turn it is to execute the next action.
 
 
 ## List screen display
-The system administrator clicks "Admin Setting > Workflow" in the menu.  
+The system administrator clicks "Settings: Data & Screens" ("Admin Setting" on sites used since older versions) → "Workflow" in the menu.  
 A list of the saved workflows is displayed.
 
 
@@ -274,7 +274,7 @@ To actually execute a workflow, see [Workflow execution](/workflow_execution).
 This builds the "Not applied → Applying → Completed" flow of the picture above, from start to end.  
 First make an "Expense request" table and an organization "Accounting".
 
-1. Open "Admin Setting > Workflow" and press [New].
+1. Open "Settings: Data & Screens" ("Admin Setting" on sites used since older versions) → "Workflow" and press [New].
 2. In **Step1. Status setting**, enter the following and save.
    - Workflow display name: "Expense request flow"
    - Workflow Type: "Generic"

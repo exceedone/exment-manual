@@ -58,7 +58,7 @@ Nothing is written from Exment to kintone.
 <path class="line" marker-end="url(#kic1)" d="M224 72V86H222V98"/>
 </svg>
 
-1. Install the plugin, and turn on "Data sync" in "Admin Setting" > "Feature Management".
+1. Install the plugin, and turn on "Data sync" in "Settings: System" ("Admin Setting" on sites used since older versions) → "Feature Management".
 2. Make a connection in "Data sync" > "kintone". Enter the subdomain, the app ID, and either API tokens (one per app, separated by commas) or a user's login name and password, and press [Connection test].
 3. On the screen of this plugin (`/plugins/exment_kintone`), make a table from an app, or add a mapping to an existing table in "Data sync". A mapping made by the plugin has automatic sync turned off.
 4. [Dry run] → [Sync now] → turn on automatic sync of the mapping.

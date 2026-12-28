@@ -91,14 +91,14 @@ Do not use the channel that Exment's [LINE integration](/line) uses for notifica
 ## Install and setup
 Note: being prepared for release (0.2.0). Once released, it is installed like the other official plugins, from "Free official plugins" of Feature Management or from [GitHub Releases](https://github.com/exceedone/exment-plugins/releases) ([Official plugins and packs](/plugin_official)).
 
-1. Install the plugin, and set "SNS tool" to "Use" in "Admin Setting" > "[Feature Management](/feature)" (see the next section).
+1. Install the plugin, and set "SNS tool" to "Use" in "Settings: System" ("Admin Setting" on sites used since older versions) → "[Feature Management](/feature)" (see the next section).
 2. Open "SNS" in the left menu (or `/admin/plugins/exment_sns`), open "Setup" and press "Run setup". The tables (accounts, friends, tags, message templates, scenarios and their steps, broadcasts, consents) and the role groups (SNS admins, SNS staff, SNS senders) are made.
 3. Put the users in the role groups ([Roles and permissions](/plugin_sns?id=Roles-and-permissions)).
 
 Running the setup again keeps what is already there, including what you changed ("Run again (add what is missing)"). Run it again after an update when the screen says that newer tables are there.
 
 ## Turn on the features (Feature Management)
-The plugin has three rows in "Admin Setting" > "Feature Management". **All of them are "Don't use" when the plugin is installed.** While a row is off, its screens and addresses answer 404.
+The plugin has three rows in "Settings: System" ("Admin Setting" on sites used since older versions) → "Feature Management". **All of them are "Don't use" when the plugin is installed.** While a row is off, its screens and addresses answer 404.
 
 | Row | What it covers |
 | --- | --- |

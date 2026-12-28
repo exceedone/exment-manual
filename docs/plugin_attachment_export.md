@@ -48,7 +48,7 @@ A plugin that downloads, as one zip, the attachments of the data shown in a data
 
 ## Install and settings
 1. Install the plugin ([Official plugins and packs](/plugin_official)). On Exment SaaS, install it from the market.
-2. In "Admin Setting" → "Plugin" → this plugin, choose the tables to use it with (`target_tables`).
+2. In "Settings: System" ("Admin Setting" on sites used since older versions) → "Plugin" → this plugin, choose the tables to use it with (`target_tables`).
 
 | Setting | Default | Contents |
 | --- | --- | --- |

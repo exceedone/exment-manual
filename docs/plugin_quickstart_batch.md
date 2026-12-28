@@ -128,9 +128,9 @@ php artisan exment:batch --uuid=b5c0a5d2-2716-4161-98d0-b490c1ebc521
 [External database linkage](https://github.com/exment-git/plugin-sample/tree/main/batch/PluginSyncBatch)  
 - A batch that imports the information stored in an external database into an Exment table all at once.  
 - As preparation, do the following.
-    1. Import the [template](https://exment.net/downloads/sample/template/city_template.zip) from "Admin Setting" → "Template" of Exment.  
+    1. Import the [template](https://exment.net/downloads/sample/template/city_template.zip) from "Settings: Data & Screens" ("Admin Setting" on sites used since older versions) → "Template" of Exment.  
     2. Create an external database. This plugin uses the MySQL sample database "world". Download the zip from [the official website](https://dev.mysql.com/doc/index-other.html) and run the unzipped SQL in your MySQL (or MariaDB) environment.
 ![MySQL download page](img/plugin/plugin_event1.png)  
-    3. Upload the [plugin](https://github.com/exment-git/plugin-sample/tree/main/batch/PluginSyncBatch) from "Admin Setting" → "Plugin" of Exment.  
+    3. Upload the [plugin](https://github.com/exment-git/plugin-sample/tree/main/batch/PluginSyncBatch) from "Settings: System" → "Plugin" of Exment.  
     4. Open the setting screen of the plugin, enter the connection information of the external database made in step 2 and save.  
 ![Plugin setting page](img/plugin/plugin_event2.png)  

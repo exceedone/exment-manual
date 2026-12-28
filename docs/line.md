@@ -91,7 +91,7 @@ Enter the three values in Exment.
 
 **(1) Open the detail setting of the system setting**
 
-Click "Admin Setting" > "System Setting" in the left menu, and switch to [Detail Setting] with the button at the top right.  
+Click "Settings: System" ("Admin Setting" on sites used since older versions) → "System Setting" in the left menu, and switch to [Detail Setting] with the button at the top right.  
 You can also open it from the following URL.
 
 ~~~

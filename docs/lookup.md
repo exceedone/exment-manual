@@ -6,7 +6,7 @@ Three features that help to enter data (Exment 7.3.0 or later):
 - **Find a company by corporate number**: search a company by its name or corporate number, and fill its name and address into columns
 - **Check an invoice registration number**: on save, check that the registration number is registered now
 
-All of them are off at first. Turn on the ones you use in "Admin settings → [Feature Management](/feature)". Their settings are on the page "Address and company lookup" (system administrators only, shown while one of them is on).
+All of them are off at first. Turn on the ones you use in "Settings: System" ("Admin Setting" on sites used since older versions) → "[Feature Management](/feature)". Their settings are on the page "Address and company lookup" (system administrators only, shown while one of them is on).
 
 > **About the Web-API of the National Tax Agency**
 > "Find a company by corporate number" and "Check an invoice registration number" use the Corporate Number Web-API and the Qualified Invoice Issuer Web-API of the National Tax Agency (NTA) of Japan.

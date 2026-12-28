@@ -31,7 +31,7 @@ http(s)://(Exment URL)/auth/logs
 > Note: the URL is for the default without "/admin" (a site newly installed with v7.2.1 or later). If `ADMIN_ROUTE_PREFIX` in `.env` has a value (an older site has "admin"), add it after the URL of the site (e.g. `http(s)://(Exment URL)/admin/auth/logs`). For details, see [Change / delete "admin" included in URL](/additional_prefix).
 
 - Or open "Operation log" from the menu. On sites newly installed with v7.2.1 or later it is under "Settings: Users & Permissions".  
-If it is not in the menu, add it: open the "Admin Setting" > "Menu" page and select the menu type "System Menu". "Operation log" appears in the target; select it and save.
+If it is not in the menu, add it: open the "Settings: Data & Screens" ("Admin Setting" on sites used since older versions) → "Menu" page and select the menu type "System Menu". "Operation log" appears in the target; select it and save.
 
 The operation log list screen is displayed.
 

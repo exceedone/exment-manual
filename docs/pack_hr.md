@@ -1,5 +1,5 @@
 # HR pack
-A pack to manage the staff list, joining and leaving procedures, and the tasks of the procedures (Exment 7.3 and later). Set "HR" to "Use" in "Admin Setting" → "Feature Management" to add it. For how to add, update and undo it, see [Packs](/pack).
+A pack to manage the staff list, joining and leaving procedures, and the tasks of the procedures (Exment 7.3 and later). Set "HR" to "Use" in "Settings: System" ("Admin Setting" on sites used since older versions) → "Feature Management" to add it. For how to add, update and undo it, see [Packs](/pack).
 
 ## What it adds
 | Table | Contents |
@@ -11,7 +11,7 @@ A pack to manage the staff list, joining and leaving procedures, and the tasks o
 Role groups: "HR & general affairs", "Staff".  
 Notice: the planned date of a procedure is told 7 days before.
 
-> **Permissions of the staff list**: the staff list is personal data. Up to Exment 7.3.3, the HR pack gave the role group "Staff" "View All Data" on the staff list, so employees could see all the fields of other people on the data pages. On sites where it is already added, remove "View All Data" on the staff list in "Admin Setting" → "Role group" → "Staff". Have the employees use the directory of the [HR app](/plugin_hr) (only name, department, title, extension and work location).
+> **Permissions of the staff list**: the staff list is personal data. Up to Exment 7.3.3, the HR pack gave the role group "Staff" "View All Data" on the staff list, so employees could see all the fields of other people on the data pages. On sites where it is already added, remove "View All Data" on the staff list in "Settings: Users & Permissions" ("Admin Setting" on sites used since older versions) → "Role group" → "Staff". Have the employees use the directory of the [HR app](/plugin_hr) (only name, department, title, extension and work location).
 
 ## Good for
 - Companies that keep the staff list in Excel and want to keep the department, title and extension always up to date.

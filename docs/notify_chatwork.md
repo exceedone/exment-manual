@@ -9,7 +9,7 @@ Exment posts a message to the room with the Chatwork API (v2).
 
 ## 1. Turn the feature on
 
-In "Admin Setting" → "Feature Management", set **Notifications to Chatwork** to "Use".
+In "Settings: System" ("Admin Setting" on sites used since older versions) → "Feature Management", set **Notifications to Chatwork** to "Use".
 It is not used at first, because the data leaves the site (for Chatwork). While it is not used, Chatwork is not offered as a notify action and nothing is sent.
 
 ## 2. Set the token of the site

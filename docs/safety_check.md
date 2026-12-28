@@ -53,7 +53,7 @@ A safety check has the following trigger types.
 | JMA Auto | Sent automatically when an earthquake at or above the set seismic intensity occurs. |
 
 ## Preparation
-First, a system administrator turns "Safety check" on in "Admin Setting" > "[Feature Management](/feature)". On a new site it is off at first (sites that already used the safety check keep it on).
+First, a system administrator turns "Safety check" on in "Settings: System" ("Admin Setting" on sites used since older versions) → "[Feature Management](/feature)". On a new site it is off at first (sites that already used the safety check keep it on).
 
 The other preparation depends on how you use it.
 

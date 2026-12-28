@@ -72,7 +72,7 @@ If no connector is installed, "No connector is available" is shown.
 - Data written by a sync sends no notifications.
 
 ## Settings
-1. In "Admin Setting" > "Feature Management", turn on "Data sync". Install the connector plugin too.
+1. In "Settings: System" ("Admin Setting" on sites used since older versions) → "Feature Management", turn on "Data sync". Install the connector plugin too.
 2. Open "Data sync" in the menu (`/sync` in the URL; on an older site with the admin prefix, `/admin/sync`).
 3. Make a "Connection". Enter a name, the address of the service and the keys (an API token, an ID and secret, and so on), and press [Connection test]. For a service connected with OAuth (Misoca, freee), register the "Callback URL" shown in the app settings of the service (the redirect URI) first, then press [Connect].
 4. In "Add a mapping", choose the object of the service, the Exment table and how the fields match. Fields not chosen are not imported. Users are matched by email address.

@@ -39,10 +39,10 @@ Open `(your Exment address)/cell_style_preset` in the browser.
 On a newly installed site, "Cell style presets" is in "Settings: Data & Screens" in the menu on the left.
 If it is not in the menu, add it with the [menu](/menu) setting.
 
-1. Open "Admin Setting" &gt; "Menu".
+1. Open "Settings: Data & Screens" ("Admin Setting" on sites used since older versions) → "Menu".
 2. Click [New] at the top right.
 3. Choose "System Menu" as the menu type and "Cell style presets" as the menu name.
-4. Choose the parent menu to show it under ("Admin Setting", for example), and save.
+4. Choose the parent menu to show it under ("Settings: Data & Screens", for example), and save.
 
 ![Preset list](img/cell_style_preset/preset_grid.png)
 

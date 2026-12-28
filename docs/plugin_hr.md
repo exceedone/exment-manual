@@ -67,8 +67,8 @@ An official plugin that turns the tables of the HR pack (staff list, joining and
 ## Install
 Note: being prepared for release (0.1.0). Once released, it is installed like the other official plugins, from "Free official plugins" of Feature Management or from [GitHub Releases](https://github.com/exceedone/exment-plugins/releases) ([Official plugins and packs](/plugin_official)).
 
-1. In "Admin Setting" → "Feature Management", set "HR" to "Use" to add the [HR pack](/pack_hr). Put HR people in the role group "HR & general affairs" and employees in "Staff".
-2. Install the plugin and turn on "HR app" in "Admin Setting" → "Feature Management" (off at first).
+1. In "Settings: System" ("Admin Setting" on sites used since older versions) → "Feature Management", set "HR" to "Use" to add the [HR pack](/pack_hr). Put HR people in the role group "HR & general affairs" and employees in "Staff".
+2. Install the plugin and turn on "HR app" in "Settings: System" → "Feature Management" (off at first).
 3. When an administrator opens the home of the app, the role groups of the pack that do not have the permission yet are shown, with a button "Give these role groups the permission" (administrators only). After you press it and confirm, the members of those role groups can use the app, and it is written to the operation log. To change it later, use the role group page. Only opening the home changes no permission.
 
 ![The permission button](img/plugin_apps/requests_r5-access-button.png)
@@ -85,7 +85,7 @@ Note: being prepared for release (0.1.0). Once released, it is installed like th
 - Opening the page of an employee with personal fields is written to the operation log of Exment (who saw whom).
 - The fields shown are fixed in the app. No setting or URL can widen them.
 
-**Permissions of the HR pack**: up to Exment 7.3.3, the HR pack gives the role "Staff" "View All Data" on the staff list, so staff can see all the fields of other people on the data pages of Exment. Remove "View All Data" on the staff list in "Admin Setting" → "Role group" → "Staff" (the first permissions of the pack are planned to be fixed in Exment 7.3.4). The directory of this app still shows name, department, title, extension and work location.
+**Permissions of the HR pack**: up to Exment 7.3.3, the HR pack gives the role "Staff" "View All Data" on the staff list, so staff can see all the fields of other people on the data pages of Exment. Remove "View All Data" on the staff list in "Settings: Users & Permissions" ("Admin Setting" on sites used since older versions) → "Role group" → "Staff" (the first permissions of the pack are planned to be fixed in Exment 7.3.4). The directory of this app still shows name, department, title, extension and work location.
 
 ![Directory (staff)](img/plugin_apps/hr_h1-directory-staff.png)
 

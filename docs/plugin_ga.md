@@ -56,7 +56,7 @@ Every table shows only the rows the person can see.
 Note: being prepared for release. Once released, it is installed like the other official plugins, from "Free official plugins" of Feature Management or from [GitHub Releases](https://github.com/exceedone/exment-plugins/releases) ([Official plugins and packs](/plugin_official)).
 
 1. In Feature Management, set the packs you use (contract management, general affairs, asset management) to "Use" ([Packs](/pack)). Put the general affairs people in the role group "General affairs" and the employees in "Staff". General affairs sees everything; staff see only what they are in charge of.
-2. Install the plugin and turn on "General affairs app" in "Admin Setting" → "Feature Management" (off at first).
+2. Install the plugin and turn on "General affairs app" in "Settings: System" ("Admin Setting" on sites used since older versions) → "Feature Management" (off at first).
 3. When an administrator opens the home of the app, the role groups of the pack that do not have the permission yet are shown, with a button [Give these role groups the permission] (administrators only). After you press it and confirm, the members of those role groups can use the app, and it is written to the operation log. To change it later, use the role group page. Only opening the home changes no permission.
 
 ![The permission button](img/plugin_apps/requests_r5-access-button.png)

@@ -67,7 +67,7 @@ This page is for system administrators who install and set up the sales app, and
 - [Sales pack](/feature_sales) ("Sales (CRM / SFA)" in Feature Management)
 
 ## Install
-1. In "Admin Setting" → "Feature Management", set "Sales (CRM / SFA)" to "Use" (the tables of the sales pack are made).
+1. In "Settings: System" ("Admin Setting" on sites used since older versions) → "Feature Management", set "Sales (CRM / SFA)" to "Use" (the tables of the sales pack are made).
 2. On the same screen, set "Sales app" to "Use" (it is off at first).
 3. Open "Sales & customers" → "Sales app" in the left menu, and a system administrator presses [Setup].
 

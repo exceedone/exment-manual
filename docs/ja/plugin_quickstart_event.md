@@ -91,9 +91,9 @@ zipファイル名は、「(plugin_name).zip」にしてください。
 - カスタムデータを保存したときに、外部データベースと連携するサンプルです。  
 - Exmentの都市テーブルで追加・更新・削除を行うと、外部データベースのcityテーブルに反映されます。  
 - 事前準備として、以下の処理を順に実行してください。
-    1. Exmentの管理者設定→テンプレートから、[テンプレート](https://exment.net/downloads/sample/template/city_template.zip)をインポートします。  
+    1. Exmentの「設定：データと画面」（以前のバージョンから使っているサイトでは「管理者設定」）→テンプレートから、[テンプレート](https://exment.net/downloads/sample/template/city_template.zip)をインポートします。  
     2. 外部データベースを作成します。本プラグインではMySQLのサンプルデータベース「world」を利用しています。[公式サイト](https://dev.mysql.com/doc/index-other.html)からzipをダウンロードして解凍し、お使いのMySQL（またはMariaDB）環境でSQLを実行してください。
 ![MySQLダウンロード画面](img/plugin/plugin_event1.png)  
-    3. Exmentの管理者設定→プラグインから、[プラグイン](https://github.com/exment-git/plugin-sample/tree/main/event/PluginSyncCity)をアップロードします。  
+    3. Exmentの「設定：システム」→プラグインから、[プラグイン](https://github.com/exment-git/plugin-sample/tree/main/event/PluginSyncCity)をアップロードします。  
     4. プラグインの設定画面を開き、2.で設定した外部データベースの接続情報を入力して保存してください。    
 ![プラグイン設定画面](img/plugin/plugin_event2.png)  

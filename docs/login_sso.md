@@ -105,7 +105,7 @@ Nothing is written from Exment to the other service.
 - System administrators can use the login setting screen.
 
 ## Login setting management method
-1. As a system administrator, open "Admin Setting" → "Login Setting" in the left menu (the URL is `http(s)://(Exment URL)/login_setting`).
+1. As a system administrator, open "Settings: Users & Permissions" ("Admin Setting" on sites used since older versions) → "Login Setting" in the left menu (the URL is `http(s)://(Exment URL)/login_setting`).
 2. Press "+ New" at the top right.
 3. In "Login Type", choose "OAuth", "SAML" or "LDAP". It cannot be changed after you save.
 4. In "Login Setting Display Name", enter a name to tell it apart in the list.
@@ -130,7 +130,7 @@ Nothing is written from Exment to the other service.
 > Note: the URLs are for the default without "/admin" (a site newly installed with v7.2.1 or later). If `ADMIN_ROUTE_PREFIX` in `.env` has a value (a site installed with an older version has "admin"), add it after the URL of the site (e.g. `http(s)://(Exment URL)/admin/login_setting`). For details, see [Change / delete "admin" included in URL](/additional_prefix).
 
 - In v7.0 and earlier, add "Login Setting" to the menu.  
-Open the "Admin Setting" > "Menu" page and select the menu type "System Menu". "Login Setting" appears as a target; select it and save.  
+Open the "Settings: Data & Screens" → "Menu" page and select the menu type "System Menu". "Login Setting" appears as a target; select it and save.  
 Note: in v7.0 and earlier, "Login Setting" is not shown in the menu by default.
 
 ![Login setting list](img/login/login_setting4.png)  

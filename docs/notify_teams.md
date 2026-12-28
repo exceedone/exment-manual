@@ -70,7 +70,7 @@ When you use the "Request Body JSON Schema" of the trigger, put this in.
 
 ## 2. Set it in Exment
 
-1. In "Admin Setting" → "Feature Management", set **Teams notifications (personal chat)** to "Use" (it is not used at first)
+1. In "Settings: System" ("Admin Setting" on sites used since older versions) → "Feature Management", set **Teams notifications (personal chat)** to "Use" (it is not used at first)
 2. In "System Setting" (Detail Setting), under **Teams (workflow)**, put the copied URL in "New address" and save
    - The address is a secret: after saving it is not shown on the screen again (only "Set (not shown)"). Saving with the field empty keeps the address. To remove it, turn on "Delete the address" and save
    - The address is not written to the operation log either

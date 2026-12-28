@@ -45,7 +45,7 @@ Therefore, authentication depends on laravel/passport. This manual introduces th
 ※For the "API keys" that users make and use by themselves (v7.2.1 or later), see [API keys](/api_key). It is a different function from "API Key(API Key Format)" on this page.
 
 ## Change system settings
-To use the API in Exment, change "API Available" to YES from the menu "Admin Setting > System Setting".
+To use the API in Exment, change "API Available" to YES from the menu "Settings: System" ("Admin Setting" on sites used since older versions) → "System Setting".
 
 > Note: the URLs are for the default without "/admin" (a site newly installed with v7.2.1 or later). If `ADMIN_ROUTE_PREFIX` in `.env` has a value (an older site has "admin"), add it after the URL of the site (e.g. `http(s)://(Exment URL)/admin/oauth/token`). For details, see [Change / delete "admin" included in URL](/additional_prefix).
 
@@ -99,7 +99,7 @@ It can also be built with other languages and frameworks.
 http(s)://(Exment URL)/api_setting  
 ※You can open it after doing "Change system settings" above.
 
-- From v7.1.0, you can also open it from "Admin Setting" > "API Setting" in the left menu (when "API Available" is YES).
+- From v7.1.0, you can also open it from "Settings: Users & Permissions" ("Admin Setting" on sites used since older versions) → "API Setting" in the left menu (when "API Available" is YES).
 - In v7.0 and earlier, "API Setting" is not displayed in the menu by default. To add it to the menu, open the "Admin Setting" > "Menu" page and select the menu type "System Menu". "API Setting" appears in the target; select it and save.
 
 
@@ -224,7 +224,7 @@ It can also be built with other languages and frameworks.
 http(s)://(Exment URL)/api_setting  
 ※You can open it after doing "Change system settings" above.
 
-- From v7.1.0, you can also open it from "Admin Setting" > "API Setting" in the left menu (when "API Available" is YES).
+- From v7.1.0, you can also open it from "Settings: Users & Permissions" → "API Setting" in the left menu (when "API Available" is YES).
 - In v7.0 and earlier, "API Setting" is not displayed in the menu by default. To add it to the menu, open the "Admin Setting" > "Menu" page and select the menu type "System Menu". "API Setting" appears in the target; select it and save.
 
 ![API authentication screen](img/api/api_setting1.png)  
@@ -345,7 +345,7 @@ We recommend setting the user and the role group in these steps.
 http(s)://(Exment URL)/api_setting  
 ※You can open it after doing "Change system settings" above.
 
-- From v7.1.0, you can also open it from "Admin Setting" > "API Setting" in the left menu (when "API Available" is YES).
+- From v7.1.0, you can also open it from "Settings: Users & Permissions" → "API Setting" in the left menu (when "API Available" is YES).
 - In v7.0 and earlier, "API Setting" is not displayed in the menu by default. To add it to the menu, open the "Admin Setting" > "Menu" page and select the menu type "System Menu". "API Setting" appears in the target; select it and save.
 
 ![API authentication screen](img/api/api_setting1.png)  
@@ -456,10 +456,10 @@ Result:
 ## Example: read the "customer" table with curl
 This example goes all the way, with a user for batches, until it reads the data of the table named `customer`.
 
-1. In "Admin Setting" → "System Setting", set "API Available" to YES and save.
+1. In "Settings: System" ("Admin Setting" on sites used since older versions) → "System Setting", set "API Available" to YES and save.
 2. Make a [role group](/role_group) with the "API Application" permission and a permission on the `customer` table, such as "View All Data".
 3. Make a user for the batch and put it in the role group of step 2.
-4. Log in as that user, open "Admin Setting" → "API Setting" and click [New]. Choose "API Key" as the authentication format, give an app name such as "Customer import", and save.
+4. Log in as that user, open "Settings: Users & Permissions" → "API Setting" and click [New]. Choose "API Key" as the authentication format, give an app name such as "Customer import", and save.
 5. Copy the Client ID, Client Secret and API key that are shown.
 6. Get a token.
 
@@ -672,7 +672,7 @@ This is the list of the error codes and the status codes of the HTTP response.
 
 To allow more calls for a while, for example for an import, turn on "Temporary raise of the API rate limit" in [Feature management](/feature). A system administrator can then raise the calls of a user or an API client until a time (by default at most 24 hours).
 
-The IP addresses that may call the API are set in "Admin Setting" → "System Setting" → [Detail Setting], "IP Filter Setting" → "API".
+The IP addresses that may call the API are set in "Settings: System" ("Admin Setting" on sites used since older versions) → "System Setting" → [Detail Setting], "IP Filter Setting" → "API".
 
 ## Common problems
 | Problem | Where to look |

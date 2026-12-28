@@ -56,7 +56,7 @@ Please back up and restore by hand with the steps of [Backup and restore (SQL Se
 - If you use [Data archive], the archive files (the folder `storage/app/data_archive`) are not in this backup. Copy the whole folder separately. When they are kept in "Where the backups go (S3, ...)", it is the folder `data_archive` in that place.
 
 ## screen
-- Select "Admin Setting > Backup" in the left menu.  
+- Select "Settings: System" ("Admin Setting" on sites used since older versions) → "Backup" in the left menu.  
 Or open the following URL.  
 http(s)://(URL of Exment)/backup  
 The backup screen is displayed.

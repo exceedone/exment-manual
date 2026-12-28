@@ -43,7 +43,7 @@ Note: two-factor authentication can be used when the login method is "Standard" 
 
 ## Login setting management method
 1. Log in as a system administrator.
-2. Open "Admin Setting" → "Login Setting" in the left menu.  
+2. Open "Settings: Users & Permissions" ("Admin Setting" on sites used since older versions) → "Login Setting" in the left menu.  
    The URL is `http(s)://(Exment URL)/login_setting`.
 
 > Note: the URLs are for the default without "/admin" (a site newly installed with v7.2.1 or later). If `ADMIN_ROUTE_PREFIX` in `.env` has a value (a site installed with an older version has "admin"), add it after the URL of the site (e.g. `http(s)://(Exment URL)/admin/login_setting`). For details, see [Change / delete "admin" included in URL](/additional_prefix).
