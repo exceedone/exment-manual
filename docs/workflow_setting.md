@@ -139,6 +139,7 @@ The contents depend on the workflow type.
 ![Workflow screen](img/workflow/workflow_action1.png ':size=700')
   Note: when the workflow type is "Table Only":  
 Set the conditions for executing the action and the status after execution. Up to three combinations of condition and status can be set.
+
 ![The Action Setting dialog: the status after execution depends on the amount](img/workflow/workflow_action3.png)
 
 > When the column type of a condition item is "Select (from the list of values in another table)", the text shown as the condition value can be changed in the [Headline display column setting](/table?id=heading-display-column-setting).
