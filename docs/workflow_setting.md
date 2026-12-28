@@ -26,16 +26,16 @@ When you set a workflow in Exment, you can execute a flow such as the following.
 
 Drawn with statuses (boxes) and actions (arrows), it looks like this.
 
-<svg class="flow has-tall" viewBox="0 0 760 210" role="img" aria-label="An expense request workflow">
-<title>From Not applied, "Apply" leads to Applying; from Applying, "Approve" leads to Completed and "Send back" returns to Not applied</title>
-<defs><marker id="ws1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="head" d="M0 0L10 5L0 10z"/></marker></defs>
-<rect class="box" x="20" y="50" width="160" height="70" rx="8"/><text x="100" y="74">Not applied</text><text class="sub" x="100" y="98">start status</text>
-<rect class="box" x="300" y="50" width="160" height="70" rx="8"/><text x="380" y="74">Applying</text><text class="sub" x="380" y="98">Cannot Edit Data: YES</text>
-<rect class="box main" x="580" y="50" width="160" height="70" rx="8"/><text x="660" y="74">Completed</text><text class="sub" x="660" y="98">last row of the table</text>
-<path class="line" marker-end="url(#ws1)" d="M180 85H298"/><text x="240" y="70">Apply</text><text class="sub" x="240" y="102">created user</text>
-<path class="line" marker-end="url(#ws1)" d="M460 85H578"/><text x="520" y="70">Approve</text><text class="sub" x="520" y="102">Accounting</text>
-<path class="line" style="stroke-dasharray:6 4" marker-end="url(#ws1)" d="M380 120V165H100V122"/><text x="240" y="182">Send back</text><text class="sub" x="240" y="200">Accounting, special action</text>
-</svg><svg class="flow-tall" viewBox="0 0 360 346" role="img" aria-label="An expense request workflow"><rect width="360" height="346" rx="12" fill="#ffffff"/><rect x="14" y="14" width="332" height="59" rx="10" fill="#eef4ff" stroke="#1d5fd6" stroke-width="1.5"/><text x="26" y="39" font-size="16" fill="#0f2150" font-weight="700">Not applied</text><text x="26" y="61" font-size="14" fill="#0f172a">The first status</text><path d="M180 76V98" stroke="#0f2150" stroke-width="2.5" fill="none"/><path d="M173 96h14l-7 9z" fill="#0f2150"/><text x="194" y="95.0" font-size="14" fill="#0f2150" font-weight="700">Apply (the creator)</text><rect x="14" y="107" width="332" height="59" rx="10" fill="#eef4ff" stroke="#127f8e" stroke-width="1.5"/><text x="26" y="132" font-size="16" fill="#0f2150" font-weight="700">Applying</text><text x="26" y="154" font-size="14" fill="#0f172a">The data cannot be edited</text><path d="M180 169V191" stroke="#0f2150" stroke-width="2.5" fill="none"/><path d="M173 189h14l-7 9z" fill="#0f2150"/><text x="194" y="188.0" font-size="14" fill="#0f2150" font-weight="700">Approve (Accounting)</text><rect x="14" y="200" width="332" height="59" rx="10" fill="#eef4ff" stroke="#0f2150" stroke-width="1.5"/><text x="26" y="225" font-size="16" fill="#0f2150" font-weight="700">Completed</text><text x="26" y="247" font-size="14" fill="#0f172a">The last status</text><rect x="14" y="273" width="332" height="59" rx="10" fill="#ffffff" stroke="#0f2150" stroke-width="1.5" stroke-dasharray="5 4"/><text x="26" y="298" font-size="16" fill="#0f2150" font-weight="700">Send back (Accounting)</text><text x="26" y="320" font-size="14" fill="#0f172a">Applying → back to Not applied</text></svg>
+<figure class="dg" data-dg="workflow" role="group" aria-label="An expense request workflow">
+<div class="dg-row">
+<div class="dg-node c-gray"><i class="dg-i i-pencil"></i><div class="dg-t"><b>Not applied</b><small>start status</small></div></div>
+<div class="dg-two"><div class="dg-arrow"><span>Apply<em>created user</em></span></div><div class="dg-arrow back c-amber"><span>Send back<em>Accounting, special action</em></span></div></div>
+<div class="dg-node c-blue main"><i class="dg-i i-clock"></i><div class="dg-t"><b>Applying</b><small>Cannot Edit Data: YES</small></div></div>
+<div class="dg-arrow c-green"><span>Approve<em>Accounting</em></span></div>
+<div class="dg-node c-green"><i class="dg-i i-check"></i><div class="dg-t"><b>Completed</b><small>last row of the table</small></div></div>
+</div>
+<figcaption>From Not applied, "Apply" leads to Applying; from Applying, "Approve" leads to Completed and "Send back" returns to Not applied</figcaption>
+</figure>
 
 
 ## Glossary

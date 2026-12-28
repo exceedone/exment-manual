@@ -12,28 +12,22 @@
 リレーションを設定できるのは、システム管理者と、親テーブルの「テーブル」の権限を持つユーザーです。
 
 ## 3 つのつなぎ方
-<svg class="flow" viewBox="0 0 760 330" role="img" aria-label="テーブルの関連付け方法 3 種類の図">
-<title>1対多のリレーションでは、親の見積に子の見積明細が複数紐付く。多対多のリレーションでは、組織とユーザーが互いに複数紐付く。選択肢の列では、契約の列から顧客のデータを 1 件選択する</title>
-<defs><marker id="rl1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="head" d="M0 0L10 5L0 10z"/></marker></defs>
-<rect class="box group" x="10" y="10" width="240" height="310" rx="10"/><text x="130" y="32">(1) 1対多のリレーション</text>
-<rect class="box main" x="40" y="56" width="180" height="56" rx="8"/><text x="130" y="76">見積（親）</text><text class="sub" x="130" y="96">見積日・件名</text>
-<rect class="box" x="40" y="160" width="180" height="40" rx="8"/><text x="130" y="180">見積明細（子）1</text>
-<rect class="box" x="40" y="210" width="180" height="40" rx="8"/><text x="130" y="230">見積明細（子）2</text>
-<rect class="box" x="40" y="260" width="180" height="40" rx="8"/><text x="130" y="280">見積明細（子）3</text>
-<path class="line" marker-end="url(#rl1)" d="M130 112V158"/>
-<text class="sub" x="130" y="140">親を削除すると子も削除</text>
-<rect class="box group" x="260" y="10" width="240" height="310" rx="10"/><text x="380" y="32">(1) 多対多のリレーション</text>
-<rect class="box main" x="290" y="56" width="180" height="56" rx="8"/><text x="380" y="76">組織</text><text class="sub" x="380" y="96">営業部・開発部</text>
-<rect class="box" x="290" y="210" width="180" height="56" rx="8"/><text x="380" y="230">ユーザー</text><text class="sub" x="380" y="250">兼任も可能</text>
-<path class="line" marker-start="url(#rl1)" marker-end="url(#rl1)" d="M380 114V208"/>
-<text class="sub" x="380" y="160">どちらも複数紐付く</text>
-<rect class="box group" x="510" y="10" width="240" height="310" rx="10"/><text x="630" y="32">(2) 選択肢の列</text>
-<rect class="box" x="540" y="56" width="180" height="56" rx="8"/><text x="630" y="76">契約</text><text class="sub" x="630" y="96">列「顧客」</text>
-<rect class="box main" x="540" y="210" width="180" height="56" rx="8"/><text x="630" y="230">顧客</text><text class="sub" x="630" y="250">選択されるだけ</text>
-<path class="line" marker-end="url(#rl1)" d="M630 112V208"/>
-<text class="sub" x="630" y="160">1 件を選択</text>
-<text class="sub" x="630" y="290">顧客を削除しても契約は残る</text>
-</svg>
+<figure class="dg" data-dg="relation" role="group" aria-label="テーブルの関連付け方法 3 種類の図">
+<div class="dg-row top">
+<div class="dg-group c-blue"><div class="dg-title">(1) 1対多のリレーション</div><div class="dg-node c-blue main"><i class="dg-i i-file"></i><div class="dg-t"><b>見積（親）</b><small>見積日・件名</small></div></div>
+<div class="dg-arrow"><span>親を削除すると子も削除</span></div>
+<div class="dg-node c-blue sm"><i class="dg-i i-list"></i><div class="dg-t"><b>見積明細（子）1</b></div></div>
+<div class="dg-node c-blue sm"><i class="dg-i i-list"></i><div class="dg-t"><b>見積明細（子）2</b></div></div>
+<div class="dg-node c-blue sm"><i class="dg-i i-list"></i><div class="dg-t"><b>見積明細（子）3</b></div></div></div>
+<div class="dg-group c-teal"><div class="dg-title">(1) 多対多のリレーション</div><div class="dg-node c-teal main"><i class="dg-i i-org"></i><div class="dg-t"><b>組織</b><small>営業部・開発部</small></div></div>
+<div class="dg-arrow both"><span>どちらも複数紐付く</span></div>
+<div class="dg-node c-teal"><i class="dg-i i-user"></i><div class="dg-t"><b>ユーザー</b><small>兼任も可能</small></div></div></div>
+<div class="dg-group c-amber"><div class="dg-title">(2) 選択肢の列</div><div class="dg-node c-amber"><i class="dg-i i-file"></i><div class="dg-t"><b>契約</b><small>列「顧客」</small></div></div>
+<div class="dg-arrow"><span>1 件を選択</span></div>
+<div class="dg-node c-amber main"><i class="dg-i i-idcard"></i><div class="dg-t"><b>顧客</b><small>選択されるだけ</small></div></div><small>顧客を削除しても契約は残る</small></div>
+</div>
+<figcaption>1対多のリレーションでは、親の見積に子の見積明細が複数紐付く。多対多のリレーションでは、組織とユーザーが互いに複数紐付く。選択肢の列では、契約の列から顧客のデータを 1 件選択する</figcaption>
+</figure>
 
 | 用途 | 使用する方法 | 例 |
 | --- | --- | --- |

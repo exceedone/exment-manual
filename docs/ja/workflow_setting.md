@@ -26,16 +26,16 @@ Exmentでワークフローを設定すると、たとえば次のような流�
 
 ステータス（四角）とアクション（矢印）で表すと、次のようになります。
 
-<svg class="flow has-tall" viewBox="0 0 760 210" role="img" aria-label="経費申請のワークフローの図">
-<title>未申請から「申請」で申請中へ、申請中から「承認」で完了へ進む。申請中から「差し戻し」で未申請に戻る</title>
-<defs><marker id="ws1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="head" d="M0 0L10 5L0 10z"/></marker></defs>
-<rect class="box" x="20" y="50" width="160" height="70" rx="8"/><text x="100" y="74">未申請</text><text class="sub" x="100" y="98">開始ステータス</text>
-<rect class="box" x="300" y="50" width="160" height="70" rx="8"/><text x="380" y="74">申請中</text><text class="sub" x="380" y="98">データの編集不可：YES</text>
-<rect class="box main" x="580" y="50" width="160" height="70" rx="8"/><text x="660" y="74">完了</text><text class="sub" x="660" y="98">表の最終行</text>
-<path class="line" marker-end="url(#ws1)" d="M180 85H298"/><text x="240" y="70">申請</text><text class="sub" x="240" y="102">作成ユーザー</text>
-<path class="line" marker-end="url(#ws1)" d="M460 85H578"/><text x="520" y="70">承認</text><text class="sub" x="520" y="102">経理部</text>
-<path class="line" style="stroke-dasharray:6 4" marker-end="url(#ws1)" d="M380 120V165H100V122"/><text x="240" y="182">差し戻し</text><text class="sub" x="240" y="200">経理部・特殊なアクション</text>
-</svg><svg class="flow-tall" viewBox="0 0 360 346" role="img" aria-label="経費申請のワークフロー。未申請から、作成したユーザーが申請すると申請中になる。経理部が承認すると完了、差し戻すと未申請に戻る。"><rect width="360" height="346" rx="12" fill="#ffffff"/><rect x="14" y="14" width="332" height="59" rx="10" fill="#eef4ff" stroke="#1d5fd6" stroke-width="1.5"/><text x="26" y="39" font-size="16" fill="#0f2150" font-weight="700">未申請</text><text x="26" y="61" font-size="14" fill="#0f172a">最初のステータス</text><path d="M180 76V98" stroke="#0f2150" stroke-width="2.5" fill="none"/><path d="M173 96h14l-7 9z" fill="#0f2150"/><text x="194" y="95.0" font-size="14" fill="#0f2150" font-weight="700">申請（作成した人）</text><rect x="14" y="107" width="332" height="59" rx="10" fill="#eef4ff" stroke="#127f8e" stroke-width="1.5"/><text x="26" y="132" font-size="16" fill="#0f2150" font-weight="700">申請中</text><text x="26" y="154" font-size="14" fill="#0f172a">データは編集できない</text><path d="M180 169V191" stroke="#0f2150" stroke-width="2.5" fill="none"/><path d="M173 189h14l-7 9z" fill="#0f2150"/><text x="194" y="188.0" font-size="14" fill="#0f2150" font-weight="700">承認（経理部）</text><rect x="14" y="200" width="332" height="59" rx="10" fill="#eef4ff" stroke="#0f2150" stroke-width="1.5"/><text x="26" y="225" font-size="16" fill="#0f2150" font-weight="700">完了</text><text x="26" y="247" font-size="14" fill="#0f172a">最後のステータス</text><rect x="14" y="273" width="332" height="59" rx="10" fill="#ffffff" stroke="#0f2150" stroke-width="1.5" stroke-dasharray="5 4"/><text x="26" y="298" font-size="16" fill="#0f2150" font-weight="700">差し戻し（経理部）</text><text x="26" y="320" font-size="14" fill="#0f172a">申請中 → 未申請 に戻る</text></svg>
+<figure class="dg" data-dg="workflow" role="group" aria-label="経費申請のワークフローの図">
+<div class="dg-row">
+<div class="dg-node c-gray"><i class="dg-i i-pencil"></i><div class="dg-t"><b>未申請</b><small>開始ステータス</small></div></div>
+<div class="dg-two"><div class="dg-arrow"><span>申請<em>作成ユーザー</em></span></div><div class="dg-arrow back c-amber"><span>差し戻し<em>経理部・特殊なアクション</em></span></div></div>
+<div class="dg-node c-blue main"><i class="dg-i i-clock"></i><div class="dg-t"><b>申請中</b><small>データの編集不可：YES</small></div></div>
+<div class="dg-arrow c-green"><span>承認<em>経理部</em></span></div>
+<div class="dg-node c-green"><i class="dg-i i-check"></i><div class="dg-t"><b>完了</b><small>表の最終行</small></div></div>
+</div>
+<figcaption>未申請から「申請」で申請中へ、申請中から「承認」で完了へ進む。申請中から「差し戻し」で未申請に戻る</figcaption>
+</figure>
 
 
 ## 用語集

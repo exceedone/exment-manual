@@ -17,20 +17,24 @@ Besides the standard login, Exment has several login methods.
 
 With OAuth and SAML, the login screen is on the provider's side. With LDAP, Exment checks the ID and password entered on its own login page against the LDAP server.
 
-<svg class="flow" viewBox="0 0 760 250" role="img" aria-label="How an SSO login goes">
-<title>With OAuth and SAML, the login button of Exment moves to the provider's page, and after the login it comes back to Exment. With LDAP, Exment checks the ID and password with the LDAP server. In every case Exment then finds the user, or makes one</title>
-<defs><marker id="so1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="head" d="M0 0L10 5L0 10z"/></marker></defs>
-<rect class="box" x="10" y="90" width="150" height="70" rx="8"/><text x="85" y="116">Exment</text><text x="85" y="138">login page</text>
-<rect class="box" x="230" y="20" width="200" height="70" rx="8"/><text x="330" y="46">Provider's page</text><text class="sub" x="330" y="68">OAuth, SAML</text>
-<rect class="box" x="230" y="160" width="200" height="70" rx="8"/><text x="330" y="186">LDAP server</text><text class="sub" x="330" y="208">Exment asks it</text>
-<rect class="box main" x="500" y="90" width="250" height="70" rx="8"/><text x="625" y="116">Find the Exment user</text><text class="sub" x="625" y="138">or make one (Create User)</text>
-<path class="line" marker-end="url(#so1)" d="M160 110C195 110 195 55 228 55"/>
-<path class="line" marker-end="url(#so1)" d="M160 140C195 140 195 195 228 195"/>
-<path class="line" marker-end="url(#so1)" d="M430 55C470 55 470 110 498 110"/>
-<path class="line" marker-end="url(#so1)" d="M430 195C470 195 470 140 498 140"/>
-<text class="sub" x="195" y="80">button</text>
-<text class="sub" x="195" y="178">ID, password</text>
-</svg>
+<figure class="dg" data-dg="sso" role="group" aria-label="How an SSO login goes">
+<div class="dg-row">
+<div class="dg-node c-teal v"><i class="dg-i i-login"></i><div class="dg-t"><b>Exment login page</b></div></div>
+<div class="dg-col lanes">
+<div class="dg-row keep">
+<div class="dg-arrow"><span>button</span></div>
+<div class="dg-node c-violet h"><i class="dg-i i-globe"></i><div class="dg-t"><b>Provider's page</b><small>OAuth, SAML</small></div></div>
+</div>
+<div class="dg-row keep">
+<div class="dg-arrow"><span>ID, password</span></div>
+<div class="dg-node c-gray h"><i class="dg-i i-server"></i><div class="dg-t"><b>LDAP server</b><small>Exment asks it</small></div></div>
+</div>
+</div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-blue main v"><i class="dg-i i-user"></i><div class="dg-t"><b>Find the Exment user</b><small>or make one (Create User)</small></div></div>
+</div>
+<figcaption>With OAuth and SAML, the login button of Exment moves to the provider's page, and after the login it comes back to Exment. With LDAP, Exment checks the ID and password with the LDAP server. In every case Exment then finds the user, or makes one</figcaption>
+</figure>
 
 ### Standard
 You register a user in the database of Exment, set a password, and log in with that user and password.  

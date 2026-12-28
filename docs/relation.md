@@ -12,28 +12,22 @@ This page explains how to set the connections between tables.
 Relations are set by system administrators and by people who have the "Table" permission for the parent table.
 
 ## Three ways to connect tables
-<svg class="flow" viewBox="0 0 760 330" role="img" aria-label="The three ways to connect tables">
-<title>In a one-to-many relation, a parent quotation has many child quotation details. In a many-to-many relation, organizations and users each have many of the other. A select column in a contract picks one customer</title>
-<defs><marker id="rl1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="head" d="M0 0L10 5L0 10z"/></marker></defs>
-<rect class="box group" x="10" y="10" width="240" height="310" rx="10"/><text x="130" y="32">(1) One-to-many relation</text>
-<rect class="box main" x="40" y="56" width="180" height="56" rx="8"/><text x="130" y="76">Quotation (parent)</text><text class="sub" x="130" y="96">date, subject</text>
-<rect class="box" x="40" y="160" width="180" height="40" rx="8"/><text x="130" y="180">Detail (child) 1</text>
-<rect class="box" x="40" y="210" width="180" height="40" rx="8"/><text x="130" y="230">Detail (child) 2</text>
-<rect class="box" x="40" y="260" width="180" height="40" rx="8"/><text x="130" y="280">Detail (child) 3</text>
-<path class="line" marker-end="url(#rl1)" d="M130 112V158"/>
-<text class="sub" x="130" y="140">deleting the parent deletes them</text>
-<rect class="box group" x="260" y="10" width="240" height="310" rx="10"/><text x="380" y="32">(1) Many-to-many relation</text>
-<rect class="box main" x="290" y="56" width="180" height="56" rx="8"/><text x="380" y="76">Organization</text><text class="sub" x="380" y="96">Sales, Development</text>
-<rect class="box" x="290" y="210" width="180" height="56" rx="8"/><text x="380" y="230">User</text><text class="sub" x="380" y="250">can belong to several</text>
-<path class="line" marker-start="url(#rl1)" marker-end="url(#rl1)" d="M380 114V208"/>
-<text class="sub" x="380" y="160">any number on both sides</text>
-<rect class="box group" x="510" y="10" width="240" height="310" rx="10"/><text x="630" y="32">(2) Select column</text>
-<rect class="box" x="540" y="56" width="180" height="56" rx="8"/><text x="630" y="76">Contract</text><text class="sub" x="630" y="96">column "Customer"</text>
-<rect class="box main" x="540" y="210" width="180" height="56" rx="8"/><text x="630" y="230">Customer</text><text class="sub" x="630" y="250">only chosen</text>
-<path class="line" marker-end="url(#rl1)" d="M630 112V208"/>
-<text class="sub" x="630" y="160">picks one</text>
-<text class="sub" x="630" y="290">contracts stay if it is deleted</text>
-</svg>
+<figure class="dg" data-dg="relation" role="group" aria-label="The three ways to connect tables">
+<div class="dg-row top">
+<div class="dg-group c-blue"><div class="dg-title">(1) One-to-many relation</div><div class="dg-node c-blue main"><i class="dg-i i-file"></i><div class="dg-t"><b>Quotation (parent)</b><small>date, subject</small></div></div>
+<div class="dg-arrow"><span>deleting the parent deletes them</span></div>
+<div class="dg-node c-blue sm"><i class="dg-i i-list"></i><div class="dg-t"><b>Detail (child) 1</b></div></div>
+<div class="dg-node c-blue sm"><i class="dg-i i-list"></i><div class="dg-t"><b>Detail (child) 2</b></div></div>
+<div class="dg-node c-blue sm"><i class="dg-i i-list"></i><div class="dg-t"><b>Detail (child) 3</b></div></div></div>
+<div class="dg-group c-teal"><div class="dg-title">(1) Many-to-many relation</div><div class="dg-node c-teal main"><i class="dg-i i-org"></i><div class="dg-t"><b>Organization</b><small>Sales, Development</small></div></div>
+<div class="dg-arrow both"><span>any number on both sides</span></div>
+<div class="dg-node c-teal"><i class="dg-i i-user"></i><div class="dg-t"><b>User</b><small>can belong to several</small></div></div></div>
+<div class="dg-group c-amber"><div class="dg-title">(2) Select column</div><div class="dg-node c-amber"><i class="dg-i i-file"></i><div class="dg-t"><b>Contract</b><small>column "Customer"</small></div></div>
+<div class="dg-arrow"><span>picks one</span></div>
+<div class="dg-node c-amber main"><i class="dg-i i-idcard"></i><div class="dg-t"><b>Customer</b><small>only chosen</small></div></div><small>contracts stay if it is deleted</small></div>
+</div>
+<figcaption>In a one-to-many relation, a parent quotation has many child quotation details. In a many-to-many relation, organizations and users each have many of the other. A select column in a contract picks one customer</figcaption>
+</figure>
 
 | When | Use | Examples |
 | --- | --- | --- |

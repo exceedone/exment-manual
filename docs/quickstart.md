@@ -16,25 +16,30 @@ It is for the infrastructure staff and administrators who install Exment for the
 ## Choose how to install
 Whichever way you choose, you end on the same installation screen and initial setting.
 
-<svg class="flow has-tall" viewBox="0 0 760 330" role="img" aria-label="The ways to install Exment">
-<title>Install with the easy installation, the installer for rental servers, the manual installation or Docker; then the installation screen and the initial setting, and you start using it. Exment SaaS starts without an installation</title>
-<defs><marker id="qs1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="head" d="M0 0L10 5L0 10z"/></marker></defs>
-<rect class="box" x="10" y="10" width="220" height="56" rx="8"/><text x="120" y="30">Easy installation</text><text class="sub" x="120" y="50">put the zip, follow the screen</text>
-<rect class="box" x="10" y="80" width="220" height="56" rx="8"/><text x="120" y="100">Rental server installer</text><text class="sub" x="120" y="120">upload one file</text>
-<rect class="box" x="10" y="150" width="220" height="56" rx="8"/><text x="120" y="170">Manual installation</text><text class="sub" x="120" y="190">composer and commands</text>
-<rect class="box" x="10" y="220" width="220" height="56" rx="8"/><text x="120" y="240">Docker</text><text class="sub" x="120" y="260">run it in containers</text>
-<rect class="box main" x="290" y="100" width="190" height="96" rx="8"/><text x="385" y="124">Installation screen</text><text class="sub" x="385" y="148">language, database</text><text class="sub" x="385" y="166">requirements, Execute Install</text>
-<rect class="box" x="530" y="100" width="100" height="96" rx="8"/><text x="580" y="140">Initial setting</text><text class="sub" x="580" y="162">admin, templates</text>
-<rect class="box" x="660" y="100" width="90" height="96" rx="8"/><text x="705" y="140">Use it</text>
-<rect class="box" x="10" y="290" width="220" height="34" rx="8"/><text x="120" y="307">Exment SaaS (no installation)</text>
-<path class="line" marker-end="url(#qs1)" d="M230 38C262 38 262 120 288 120"/>
-<path class="line" marker-end="url(#qs1)" d="M230 108C258 108 258 134 288 134"/>
-<path class="line" marker-end="url(#qs1)" d="M230 178C258 178 258 162 288 162"/>
-<path class="line" marker-end="url(#qs1)" d="M230 248C262 248 262 176 288 176"/>
-<path class="line" marker-end="url(#qs1)" d="M480 148H528"/>
-<path class="line" marker-end="url(#qs1)" d="M630 148H658"/>
-<path class="line" marker-end="url(#qs1)" d="M230 307H705V198"/>
-</svg><svg class="flow-tall" viewBox="0 0 360 553" role="img" aria-label="How to choose the way to install"><rect width="360" height="553" rx="12" fill="#ffffff"/><text x="14" y="28" font-size="15" fill="#0f2150" font-weight="700">You do not want your own server</text><rect x="14" y="36" width="332" height="59" rx="10" fill="#eef4ff" stroke="#127f8e" stroke-width="1.5"/><text x="26" y="61" font-size="16" fill="#0f2150" font-weight="700">→ Exment SaaS</text><text x="26" y="83" font-size="14" fill="#0f172a">No installation</text><text x="14" y="121" font-size="15" fill="#0f2150" font-weight="700">A rental server, without SSH</text><rect x="14" y="129" width="332" height="59" rx="10" fill="#eef4ff" stroke="#127f8e" stroke-width="1.5"/><text x="26" y="154" font-size="16" fill="#0f2150" font-weight="700">→ For rental servers</text><text x="26" y="176" font-size="14" fill="#0f172a">Upload one file</text><text x="14" y="214" font-size="15" fill="#0f2150" font-weight="700">You want to run it in a container</text><rect x="14" y="222" width="332" height="59" rx="10" fill="#eef4ff" stroke="#127f8e" stroke-width="1.5"/><text x="26" y="247" font-size="16" fill="#0f2150" font-weight="700">→ Docker</text><text x="26" y="269" font-size="14" fill="#0f172a">Also to try it on your own PC</text><text x="14" y="307" font-size="15" fill="#0f2150" font-weight="700">A fixed version, or by commands</text><rect x="14" y="315" width="332" height="59" rx="10" fill="#eef4ff" stroke="#127f8e" stroke-width="1.5"/><text x="26" y="340" font-size="16" fill="#0f2150" font-weight="700">→ Manual installation</text><text x="26" y="362" font-size="14" fill="#0f172a">composer and commands</text><text x="14" y="400" font-size="15" fill="#0f2150" font-weight="700">None of these, or not sure</text><rect x="14" y="408" width="332" height="59" rx="10" fill="#eef4ff" stroke="#1d5fd6" stroke-width="1.5"/><text x="26" y="433" font-size="16" fill="#0f2150" font-weight="700">→ Easy installation</text><text x="26" y="455" font-size="14" fill="#0f172a">Place the zip and go on in the browser</text><path d="M180 470V482" stroke="#0f2150" stroke-width="2.5" fill="none"/><path d="M173 480h14l-7 9z" fill="#0f2150"/><text x="14" y="505" font-size="14" fill="#0f172a">On your own server, each way ends with</text><text x="14" y="526" font-size="14" fill="#0f172a">"Install screen" → "Initial setting".</text></svg>
+<figure class="dg" data-dg="quickstart" role="group" aria-label="The ways to install Exment">
+<div class="dg-row">
+<div class="dg-group c-gray"><div class="dg-title"><i class="dg-i i-server"></i>Ways to install</div><div class="dg-row">
+<div class="dg-node c-blue h"><i class="dg-i i-zip"></i><div class="dg-t"><b>Easy installation</b><small class="dg-when">None of these, or not sure</small><small>put the zip, follow the screen</small></div></div>
+<div class="dg-node c-blue h"><i class="dg-i i-upload"></i><div class="dg-t"><b>Rental server installer</b><small class="dg-when">A rental server, without SSH</small><small>upload one file</small></div></div>
+</div>
+<div class="dg-row">
+<div class="dg-node c-blue h"><i class="dg-i i-terminal"></i><div class="dg-t"><b>Manual installation</b><small class="dg-when">A fixed version, or by commands</small><small>composer and commands</small></div></div>
+<div class="dg-node c-blue h"><i class="dg-i i-box"></i><div class="dg-t"><b>Docker</b><small class="dg-when">You want to run it in a container; also to try it on your own PC</small><small>run it in containers</small></div></div>
+</div></div>
+</div>
+<div class="dg-arrow down" aria-hidden="true"></div>
+<div class="dg-row">
+<div class="dg-node c-blue main"><i class="dg-i i-window"></i><div class="dg-t"><b>Installation screen</b><small>language, database</small><small>requirements, Execute Install</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-blue"><i class="dg-i i-gear"></i><div class="dg-t"><b>Initial setting</b><small>admin, templates</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-green"><i class="dg-i i-check"></i><div class="dg-t"><b>Use it</b></div></div>
+<div class="dg-arrow back c-teal" aria-hidden="true"></div>
+<div class="dg-node c-teal ghost"><i class="dg-i i-cloud"></i><div class="dg-t"><b>Exment SaaS (no installation)</b><small class="dg-when">You do not want your own server</small></div></div>
+</div>
+<div class="dg-foot">On your own server, each way ends with "Install screen" → "Initial setting".</div>
+<figcaption>Install with the easy installation, the installer for rental servers, the manual installation or Docker; then the installation screen and the initial setting, and you start using it. Exment SaaS starts without an installation</figcaption>
+</figure>
 
 | When | Choose | Steps |
 |---|---|---|

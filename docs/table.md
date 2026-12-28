@@ -11,21 +11,17 @@ Tables are made by system administrators, and by people who have the "Table" per
 ## How tables, columns, forms and views fit together
 A table has columns, forms and views. After you make a table, set them up in this order.
 
-<svg class="flow has-tall" viewBox="0 0 760 300" role="img" aria-label="How a table, its columns, forms, views and data fit together">
-<title>A table holds columns. A form places columns on the entry screen, a view places columns on the list. Data entered with a form is seen in a view</title>
-<defs><marker id="tb1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="head" d="M0 0L10 5L0 10z"/></marker></defs>
-<rect class="box group" x="10" y="10" width="300" height="280" rx="10"/><text class="left" x="26" y="32">Custom table (e.g. Customer)</text>
-<rect class="box main" x="30" y="50" width="260" height="96" rx="8"/><text x="160" y="72">Custom columns</text><text class="sub" x="160" y="98">name, phone, owner...</text><text class="sub" x="160" y="120">type and input rules of each item</text>
-<rect class="box" x="30" y="170" width="260" height="96" rx="8"/><text x="160" y="192">Data</text><text class="sub" x="160" y="218">each customer</text><text class="sub" x="160" y="240">attachments, comments, history</text>
-<rect class="box" x="450" y="30" width="300" height="80" rx="8"/><text x="600" y="56">Custom form</text><text class="sub" x="600" y="82">entry screen: which columns, what layout</text>
-<rect class="box" x="450" y="190" width="300" height="80" rx="8"/><text x="600" y="216">Custom view</text><text class="sub" x="600" y="242">list: which columns, which filters</text>
-<path class="line" marker-end="url(#tb1)" d="M290 80H448"/>
-<path class="line" marker-end="url(#tb1)" d="M290 120C370 120 370 230 448 230"/>
-<path class="line" marker-end="url(#tb1)" d="M600 110V150H160V168"/>
-<text class="sub" x="380" y="142">enter</text>
-<path class="line" marker-end="url(#tb1)" d="M290 250H448"/>
-<text class="sub" x="370" y="266">see</text>
-</svg><svg class="flow-tall" viewBox="0 0 360 381" role="img" aria-label="How a table works"><rect width="360" height="381" rx="12" fill="#ffffff"/><rect x="14" y="14" width="332" height="80" rx="10" fill="#eef4ff" stroke="#127f8e" stroke-width="1.5"/><text x="26" y="39" font-size="16" fill="#0f2150" font-weight="700">Custom form</text><text x="26" y="61" font-size="14" fill="#0f172a">The entry screen</text><text x="26" y="82" font-size="14" fill="#0f172a">Which columns, in which order</text><path d="M180 97V109" stroke="#0f2150" stroke-width="2.5" fill="none"/><path d="M173 107h14l-7 9z" fill="#0f2150"/><text x="194" y="111.0" font-size="14" fill="#0f2150" font-weight="700">Enter</text><rect x="14" y="118" width="332" height="59" rx="10" fill="#eef4ff" stroke="#1d5fd6" stroke-width="1.5"/><text x="26" y="143" font-size="16" fill="#0f2150" font-weight="700">Custom table (e.g. Customer)</text><text x="26" y="165" font-size="14" fill="#0f172a">Where the data is kept</text><rect x="14" y="183" width="161" height="80" rx="10" fill="#eef4ff" stroke="#1d5fd6" stroke-width="1.5"/><text x="26" y="208" font-size="16" fill="#0f2150" font-weight="700">Custom column</text><text x="26" y="230" font-size="14" fill="#0f172a">Items such as</text><text x="26" y="251" font-size="14" fill="#0f172a">name and phone</text><rect x="185" y="183" width="161" height="80" rx="10" fill="#eef4ff" stroke="#1d5fd6" stroke-width="1.5"/><text x="197" y="208" font-size="16" fill="#0f2150" font-weight="700">Data</text><text x="197" y="230" font-size="14" fill="#0f172a">One customer each</text><text x="197" y="251" font-size="14" fill="#0f172a">(1 row = 1 record)</text><path d="M180 266V278" stroke="#0f2150" stroke-width="2.5" fill="none"/><path d="M173 276h14l-7 9z" fill="#0f2150"/><text x="194" y="280.0" font-size="14" fill="#0f2150" font-weight="700">See</text><rect x="14" y="287" width="332" height="80" rx="10" fill="#eef4ff" stroke="#127f8e" stroke-width="1.5"/><text x="26" y="312" font-size="16" fill="#0f2150" font-weight="700">Custom view</text><text x="26" y="334" font-size="14" fill="#0f172a">The list screen</text><text x="26" y="355" font-size="14" fill="#0f172a">Which columns, on which conditions</text></svg>
+<figure class="dg" data-dg="table" role="group" aria-label="How a table, its columns, forms, views and data fit together">
+<div class="dg-row">
+<div class="dg-node c-teal"><i class="dg-i i-form"></i><div class="dg-t"><b>Custom form</b><small>entry screen: which columns, what layout</small></div></div>
+<div class="dg-arrow"><span>enter</span></div>
+<div class="dg-group c-blue wide"><div class="dg-title"><i class="dg-i i-table"></i>Custom table (e.g. Customer)</div><div class="dg-node c-blue main"><i class="dg-i i-column"></i><div class="dg-t"><b>Custom columns</b><span class="dg-chips"><span>name</span><span>phone</span><span>owner...</span></span><small>type and input rules of each item</small></div></div>
+<div class="dg-node c-blue"><i class="dg-i i-data"></i><div class="dg-t"><b>Data</b><small>each customer</small><small>attachments, comments, history</small></div></div></div>
+<div class="dg-arrow"><span>see</span></div>
+<div class="dg-node c-green"><i class="dg-i i-list"></i><div class="dg-t"><b>Custom view</b><small>list: which columns, which filters</small></div></div>
+</div>
+<figcaption>A table holds columns. A form places columns on the entry screen, a view places columns on the list. Data entered with a form is seen in a view</figcaption>
+</figure>
 
 | Order | Setting | Page |
 | --- | --- | --- |

@@ -14,20 +14,21 @@ Choose the way to call it:
 | An app that cannot show a screen, logging in with ID and password | [2. Password format](#_2-password-grant-token-password-format) | access token (with a time limit) |
 | A night batch or the like, always as one user | [3. API key format](#_3-api-key-api-key-format), or an [API key](/api_key) of that user | access token (with a time limit) |
 
-<svg class="flow" viewBox="0 0 760 200" role="img" aria-label="The flow of an API call">
-<title>A program calls the API with a token or a key; Exment checks the rights and scopes of the user, then returns the data</title>
-<defs><marker id="ap1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="head" d="M0 0L10 5L0 10z"/></marker></defs>
-<rect class="box" x="10" y="60" width="160" height="80" rx="8"/><text x="90" y="88">Program or AI</text><text class="sub" x="90" y="112">another system</text>
-<rect class="box" x="210" y="10" width="170" height="64" rx="8"/><text x="295" y="34">Get a token</text><text class="sub" x="295" y="56">/oauth/token (OAuth)</text>
-<rect class="box" x="210" y="126" width="170" height="64" rx="8"/><text x="295" y="150">API key</text><text class="sub" x="295" y="172">exk_... (made by a user)</text>
-<rect class="box main" x="420" y="50" width="190" height="100" rx="8"/><text x="515" y="76">Exment API</text><text class="sub" x="515" y="100">/api/...</text><text class="sub" x="515" y="122">user rights, scopes, IP</text>
-<rect class="box" x="650" y="60" width="100" height="80" rx="8"/><text x="700" y="88">Data</text><text class="sub" x="700" y="112">only what it may see</text>
-<path class="line" marker-end="url(#ap1)" d="M170 90C190 90 190 42 208 42"/>
-<path class="line" marker-end="url(#ap1)" d="M170 112C190 112 190 158 208 158"/>
-<path class="line" marker-end="url(#ap1)" d="M380 42C400 42 400 80 418 80"/>
-<path class="line" marker-end="url(#ap1)" d="M380 158C400 158 400 122 418 122"/>
-<path class="line" marker-end="url(#ap1)" d="M610 100H648"/>
-</svg>
+<figure class="dg" data-dg="api" role="group" aria-label="The flow of an API call">
+<div class="dg-row">
+<div class="dg-node c-violet"><i class="dg-i i-code"></i><div class="dg-t"><b>Program or AI</b><small>another system</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-col wide">
+<div class="dg-node c-amber"><i class="dg-i i-idcard"></i><div class="dg-t"><b>Get a token</b><small>/oauth/token (OAuth)</small></div></div>
+<div class="dg-node c-amber"><i class="dg-i i-key"></i><div class="dg-t"><b>API key</b><small>exk_... (made by a user)</small></div></div>
+</div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-blue main"><i class="dg-i i-plug"></i><div class="dg-t"><b>Exment API</b><small>/api/...</small><small>user rights, scopes, IP</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-green"><i class="dg-i i-data"></i><div class="dg-t"><b>Data</b><small>only what it may see</small></div></div>
+</div>
+<figcaption>A program calls the API with a token or a key; Exment checks the rights and scopes of the user, then returns the data</figcaption>
+</figure>
 
 ## The steps with OAuth
 The steps until you use the API with OAuth (the three methods on this page) are as follows.

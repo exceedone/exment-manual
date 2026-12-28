@@ -17,20 +17,24 @@ Además del inicio de sesión estándar, Exment tiene varios métodos de inicio 
 
 Con OAuth y SAML, la pantalla de inicio de sesión aparece en el lado del proveedor. Con LDAP, Exment comprueba en el servidor LDAP el ID y la contraseña introducidos en la pantalla de inicio de sesión de Exment.
 
-<svg class="flow" viewBox="0 0 760 250" role="img" aria-label="Diagrama del flujo de inicio de sesión con SSO">
-<title>Con OAuth y SAML, desde el botón de inicio de sesión de Exment se pasa a la pantalla del proveedor y, después de iniciar sesión, se vuelve a Exment. Con LDAP, Exment comprueba el ID y la contraseña en el servidor LDAP. En todos los casos, se busca o se crea el usuario de Exment y después se inicia sesión</title>
-<defs><marker id="so1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="head" d="M0 0L10 5L0 10z"/></marker></defs>
-<rect class="box" x="10" y="90" width="150" height="70" rx="8"/><text x="85" y="116">Inicio de sesión</text><text x="85" y="138">de Exment</text>
-<rect class="box" x="230" y="20" width="200" height="70" rx="8"/><text x="330" y="46">Pantalla del proveedor</text><text class="sub" x="330" y="68">OAuth, SAML</text>
-<rect class="box" x="230" y="160" width="200" height="70" rx="8"/><text x="330" y="186">Servidor LDAP</text><text class="sub" x="330" y="208">Exment lo comprueba</text>
-<rect class="box main" x="500" y="90" width="250" height="70" rx="8"/><text x="625" y="116">Buscar el usuario de Exment</text><text class="sub" x="625" y="138">Si no existe, crearlo (Crear usuario)</text>
-<path class="line" marker-end="url(#so1)" d="M160 110C195 110 195 55 228 55"/>
-<path class="line" marker-end="url(#so1)" d="M160 140C195 140 195 195 228 195"/>
-<path class="line" marker-end="url(#so1)" d="M430 55C470 55 470 110 498 110"/>
-<path class="line" marker-end="url(#so1)" d="M430 195C470 195 470 140 498 140"/>
-<text class="sub" x="195" y="80">Botón</text>
-<text class="sub" x="195" y="178">ID y contraseña</text>
-</svg>
+<figure class="dg" data-dg="sso" role="group" aria-label="Diagrama del flujo de inicio de sesión con SSO">
+<div class="dg-row">
+<div class="dg-node c-teal v"><i class="dg-i i-login"></i><div class="dg-t"><b>Inicio de sesión de Exment</b></div></div>
+<div class="dg-col lanes">
+<div class="dg-row keep">
+<div class="dg-arrow"><span>Botón</span></div>
+<div class="dg-node c-violet h"><i class="dg-i i-globe"></i><div class="dg-t"><b>Pantalla del proveedor</b><small>OAuth, SAML</small></div></div>
+</div>
+<div class="dg-row keep">
+<div class="dg-arrow"><span>ID y contraseña</span></div>
+<div class="dg-node c-gray h"><i class="dg-i i-server"></i><div class="dg-t"><b>Servidor LDAP</b><small>Exment lo comprueba</small></div></div>
+</div>
+</div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-blue main v"><i class="dg-i i-user"></i><div class="dg-t"><b>Buscar el usuario de Exment</b><small>Si no existe, crearlo (Crear usuario)</small></div></div>
+</div>
+<figcaption>Con OAuth y SAML, desde el botón de inicio de sesión de Exment se pasa a la pantalla del proveedor y, después de iniciar sesión, se vuelve a Exment. Con LDAP, Exment comprueba el ID y la contraseña en el servidor LDAP. En todos los casos, se busca o se crea el usuario de Exment y después se inicia sesión</figcaption>
+</figure>
 
 ### Estándar
 Es el método en el que se registra un usuario en la base de datos de Exment, se le pone una contraseña y se inicia sesión con ese usuario y esa contraseña.  

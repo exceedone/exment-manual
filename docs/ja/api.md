@@ -14,20 +14,21 @@ API は、常に特定の Exment ユーザーとして実行されます。そ�
 | 画面を表示できないアプリから、ID とパスワードでログインする | [2. パスワード形式](?id=_2-password-grant-token-パスワード形式) | アクセストークン（期限つき） |
 | 夜間のバッチなど、特定のユーザーで実行する | [3. APIキー形式](#_3-api-key-apiキー形式) か、そのユーザーの [API キー](/ja/api_key) | アクセストークン（期限つき） |
 
-<svg class="flow" viewBox="0 0 760 200" role="img" aria-label="API を呼び出すときの流れ">
-<title>プログラムがトークンかキーを付けて API を呼び出すと、Exment はそのユーザーの権限とスコープを確認してから、データを返す</title>
-<defs><marker id="ap1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="head" d="M0 0L10 5L0 10z"/></marker></defs>
-<rect class="box" x="10" y="60" width="160" height="80" rx="8"/><text x="90" y="88">プログラム・AI</text><text class="sub" x="90" y="112">ほかのシステム</text>
-<rect class="box" x="210" y="10" width="170" height="64" rx="8"/><text x="295" y="34">トークンを取得</text><text class="sub" x="295" y="56">/oauth/token（OAuth）</text>
-<rect class="box" x="210" y="126" width="170" height="64" rx="8"/><text x="295" y="150">API キー</text><text class="sub" x="295" y="172">exk_...（ユーザーが作成）</text>
-<rect class="box main" x="420" y="50" width="190" height="100" rx="8"/><text x="515" y="76">Exment の API</text><text class="sub" x="515" y="100">/api/...</text><text class="sub" x="515" y="122">ユーザーの権限・スコープ・IP</text>
-<rect class="box" x="650" y="60" width="100" height="80" rx="8"/><text x="700" y="88">データ</text><text class="sub" x="700" y="112">閲覧できる範囲</text>
-<path class="line" marker-end="url(#ap1)" d="M170 90C190 90 190 42 208 42"/>
-<path class="line" marker-end="url(#ap1)" d="M170 112C190 112 190 158 208 158"/>
-<path class="line" marker-end="url(#ap1)" d="M380 42C400 42 400 80 418 80"/>
-<path class="line" marker-end="url(#ap1)" d="M380 158C400 158 400 122 418 122"/>
-<path class="line" marker-end="url(#ap1)" d="M610 100H648"/>
-</svg>
+<figure class="dg" data-dg="api" role="group" aria-label="API を呼び出すときの流れ">
+<div class="dg-row">
+<div class="dg-node c-violet"><i class="dg-i i-code"></i><div class="dg-t"><b>プログラム・AI</b><small>ほかのシステム</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-col wide">
+<div class="dg-node c-amber"><i class="dg-i i-idcard"></i><div class="dg-t"><b>トークンを取得</b><small>/oauth/token（OAuth）</small></div></div>
+<div class="dg-node c-amber"><i class="dg-i i-key"></i><div class="dg-t"><b>API キー</b><small>exk_...（ユーザーが作成）</small></div></div>
+</div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-blue main"><i class="dg-i i-plug"></i><div class="dg-t"><b>Exment の API</b><small>/api/...</small><small>ユーザーの権限・スコープ・IP</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-green"><i class="dg-i i-data"></i><div class="dg-t"><b>データ</b><small>閲覧できる範囲</small></div></div>
+</div>
+<figcaption>プログラムがトークンかキーを付けて API を呼び出すと、Exment はそのユーザーの権限とスコープを確認してから、データを返す</figcaption>
+</figure>
 
 ## OAuth で使うまでの流れ
 OAuth（このページで説明する 3 つの認証方式）で API を使用するまでの流れは、次のとおりです。

@@ -6,6 +6,7 @@ import { useRoute } from 'vitepress'
 import { nextTick, onMounted, watch } from 'vue'
 import mediumZoom from 'medium-zoom'
 import './manual.css'
+import './icons.css'
 
 // The screenshots open larger on a click (and close on a click, Esc or scroll).
 // Only the images in the text of a page; not one in a link (it keeps its link),
