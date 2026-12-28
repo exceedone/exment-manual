@@ -43,7 +43,7 @@ Find the row of your current version in the table first.
 | **7.2.14 or earlier 7.2** | Within 7.2 | Once, the first time: [Fix composer.json](/update_vs_upgrade?id=fix-composer-json). After that, [the usual update](/update?id=The-usual-update) |
 | **7.2.x** | 7.3 | <span class="red bold">[Update to v7.3](/update/v7_3_0)</span> |
 | **7.0.x, 7.1.x** | 7.0.10, 7.1.7 | The four lines in "B. By commands" below, the commands of v7.0.10 or v7.1.7 in the [release notes](/release_note), or "D. Replacing the files with the zip" below |
-| **7.0.x, 7.1.x** | A newer line of v7 | [The usual update](/update?id=The-usual-update) |
+| **7.0.x, 7.1.x** | 7.2 | [The usual update](/update?id=The-usual-update). To reach 7.3, update to 7.2 first, then follow the "7.2.x" row above |
 | **6.2.x** | 6.2.24 | The commands of v6.2.24 in the [release notes](/release_note), or "D. Replacing the files with the zip" below |
 | **6.x or lower** | 7 | First the steps in [Updating from an old version](/update?id=Updating-from-an-old-version) |
 

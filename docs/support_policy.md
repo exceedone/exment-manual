@@ -8,7 +8,7 @@ This page is for the people who run the server and plan the updates.
 | A new installation | Install the latest version (7.3). [Installation](/quickstart) |
 | You use 7.3 | When a new 7.3.x comes out, update in the usual way. [Update](/update) |
 | You use 7.2 | Until the end date you get security fixes only. Please plan the [update to v7.3](/update/v7_3_0). Until then, [update](/update) within 7.2.x |
-| You use 7.1 or 7.0 | Until the end date you get security fixes only. Move to 7.3 soon. [Update to v7.3](/update/v7_3_0) |
+| You use 7.1 or 7.0 | Until the end date you get security fixes only. Soon, [update](/update) to 7.2 first, then plan the [update to v7.3](/update/v7_3_0) |
 | You use 6.2 | Its framework is no longer supported. Move to v7 by hand. [Update to v7.0.0](/update/v7_0_0) |
 
 ## Fixes by version line
