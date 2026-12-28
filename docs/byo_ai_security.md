@@ -31,7 +31,7 @@ By provider, when the server calls the AI. The providers may change their rules 
 ## What is sent
 | Feature | Sent | Never sent |
 | --- | --- | --- |
-| AI agents ([BYO AI: AI agents](/byo_ai)) | The row of the work and the data of the tables it may read (limited and masked as below) | The columns "Not given to AI", the tables "Hidden from AI", the encrypted columns |
+| AI agents ([BYO AI: AI agents](/byo_ai)) | The row of the work and the data of the tables it may read (limited and masked as below). When "Reads the text of attachments" is YES, also the text of the files of the row (masked the same way) | The columns "Not given to AI", the tables "Hidden from AI", the encrypted columns |
 | MCP ([MCP server](/mcp)) | The data of the tables the AI reads (limited and masked the same way) | The columns "Not given to AI", the tables "Hidden from AI". The encrypted columns are masked |
 | AI-OCR | The image or the PDF of the document (as it is), the names of the columns read and their choices (masked) | The name of the file, the columns "Not given to AI", the encrypted columns. Not on a table "Hidden from AI" |
 | The chatbot | The question and the last 10 turns of the conversation (masked) | No data of Exment (no table, row or file) |
@@ -61,10 +61,20 @@ Set on [BYO AI: masking] (URL `/ai_masking`). <span class="red bold">On by defau
 | Phone number | Numbers of Japan beginning with 0 (10 digits; 11 for mobile, IP and 0800) and +81. With hyphens, parentheses or full-width digits too |
 | Personal number (My Number) | 12 digits whose last digit is a right check digit |
 | Credit card number | 13 to 19 digits beginning with 3 to 6 that pass the Luhn check |
-| Bank account | 7 digits right after "口座", "普通", "当座" or "貯蓄" |
+| Bank account | 7 digits near "口座", "普通", "当座", "貯蓄" and the like |
+| API key or token | OpenAI, Stripe, AWS, GitHub, JWT and others |
+| Private key | `-----BEGIN ... PRIVATE KEY-----` |
+| Password or secret | The value after "password:", a password in a URL, a long random string |
+| IP address | IP addresses |
+| Date of birth | The date after "date of birth" or "生年月日" |
+| Number of a license, passport or insurance card | The number after its label |
+| Address | From the street number on, with its postal code (the prefecture and the city stay) |
 
-- Each form can be turned off, and forms can be added as regular expressions.
-- The masking finds forms. <span class="red bold">Names, addresses, diseases and other text without a form are not masked.</span> Set "Not given to AI" on such columns. Phone numbers of other countries are not masked either: add a regular expression if needed.
+- Each form can be turned off. You can add these three for your company:
+  - **Words to mask**: names of people, companies, projects and so on. One a line, 2 to 100 characters, up to 200. A word is masked wherever it is written (upper and lower case letters are not told apart).
+  - **Labels to mask**: one a line, up to 40 characters, up to 30. The value written as "label: value" or "label is value" is masked (for example "Customer ID").
+  - **More forms**: "name: regular expression", up to 30.
+- <span class="red bold">Names of people and companies, diseases and other text without a form are not masked as they are.</span> Write the words you know in "Words to mask", and set "Not given to AI" on the columns that hold such values. Phone numbers of other countries are not masked either: add them to "More forms" if needed.
 - The other way round, a number of 10 digits beginning with 0 that is not a phone number may be masked.
 - How many were masked (by form only) is kept in the records; never the values.
 
@@ -138,7 +148,7 @@ Open [See the records of the AI calls] on [BYO AI: data given to AI] (URL `/ai_u
 1. Turn on only the features you use, and limit who may use them with role groups.
 2. On [BYO AI: guard], choose the AI and limit the models (only contracts whose data is not used for training). Gemini with a paid key only. Only base URLs you trust. On a SaaS, `EXMENT_AI_ALLOW_PRIVATE_BASE_URL=false`.
 3. Set "Not given to AI" on the columns of personal or confidential data, and "Hidden from AI" on the tables of HR and such.
-4. Keep the masking on, and add the forms of your company.
+4. Keep the masking on, and add the words, the labels and the forms of your company.
 5. Set "Limits of use (cost)" for your company (30 USD a month by default), and a spending limit on the side of the AI service too. Enter the prices of the OpenAI-compatible and Gemini models. For a local LLM, set a limit of requests or tokens.
 6. Tell the people who use AI-OCR not to read documents showing what must not go to an AI.
 7. Check "Records of the AI calls" and "Data given to AI" from time to time.

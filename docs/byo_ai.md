@@ -31,13 +31,30 @@ In "Settings: System" → "Features", "BYO AI: AI agents" → [AI agents] (the p
 | Instruction | The instruction of the work for the AI (at most 4,000 characters). The "Description for the workers" of the workflow action comes after it |
 | Who may act for it | Users, organizations, role groups. Only these people take the work of this AI agent |
 | Tables it may look into | The tables the AI may read besides the data of the work |
-| Columns it may write | The columns the AI may write (texts, choices, numbers, dates). Encrypted columns and the columns "Not given to AI" cannot be chosen |
+| Columns it may write | The columns the AI may write (texts, choices, numbers, dates). Encrypted columns and the columns "Not given to AI" cannot be chosen. The columns of a child table (one to many) of the table of the work can be chosen too (see "Add rows to a child table" below) |
 | May write a comment | When YES, the AI writes one comment on the data of the work |
+| Reads the text of attachments | When YES, the AI may read the text of the attachments of the data of the work and of its file columns (NO at first; see "Read the text of attachments" below) |
 | Active | When NO, no new work is made and it cannot be taken through MCP |
 
 - The AI reads only **the data both the user of the AI and the person doing the work may read**.
 - <span class="red bold">Put the user of the AI in a role group that may read the tables it works on (and edit them when it writes columns).</span> Without it, the work is given back to a person with the reason "no_permission". Set it in [Role group / Authority setting](/role_group): add the user of the AI to the members of a group with the permission on the table.
 - When the user of the AI reads more than a person chosen by name, a yellow warning is shown on the settings page. If it is not needed, narrow the permissions of the user of the AI.
+
+### Add rows to a child table
+When you choose columns of a child table (one to many) of the table of the work in "Columns it may write", the AI may add rows to that child table under the data of the work (for example, the draft of a reply under a ticket).
+
+- One plan adds 5 rows at most. The parent is always the data of the work; the AI does not choose it.
+- The rows are saved as **drafts**, and nobody is notified. When a person opens a draft and saves it, the notifications and so on work as for a new row.
+- [Undo] deletes the rows that are still drafts. A row a person saved is kept, and you are told.
+- The AI also reads the rows that child table has now (the newest 20 at most).
+
+### Read the text of attachments
+When "Reads the text of attachments" is YES, the AI may read the text of the attachments of the data of the work and of its file columns.
+
+- At most 5 files of the kinds whose text can be taken, and 200 KB of text a file. A longer text is cut, and the AI is told so.
+- The text is masked like the rest of the data before it is given.
+- The files of a column "Not given to AI" and of an encrypted column are not read, nor the files of other rows.
+- Each file read counts as one row in the data given to AI and in the daily limits.
 
 ## Put it in a workflow
 1. In the workflow settings, make **both the user of the AI agent and people** the workers of the actions of the step where the AI works. People run the action.
@@ -60,6 +77,7 @@ The AI uses these tools.
 | `list_ai_tasks` | The works of the AI agents you may act for |
 | `get_ai_task` | Open a work (the instruction, the data, the columns it may write). Who opens it keeps it for 30 minutes |
 | `search_data`, `get_data` (with `task`) | Read only the tables the work may look into |
+| `read_ai_task_attachments` | Read the text of the attachments of a work you opened (when "Reads the text of attachments" is YES) |
 | `plan_ai_task` | Give a plan. Exment checks it and returns a confirmation |
 | `submit_ai_task` | Write the plan the person said yes to |
 
@@ -75,7 +93,8 @@ A box is shown on the page of the data the AI worked on (the last 5 works).
 - The AI agent, who asked, who did the work, the AI used, the state
 - Each column written, before and after; the summary, the comment, the points to check
 - The data referred to, checked every time with the permissions of who looks. Data they may not read shows only "Data without permission"
-- [Undo]: the columns the AI wrote go back to their values before. A column a person changed since is left, and you are told
+- [Undo]: the columns the AI wrote go back to their values before. A column a person changed since is left, and you are told. The rows the AI added are deleted while they are still drafts
+- Rows added (drafts): the rows the AI added to a child table
 - [Stop the AI work]: stop a work that waits; a person handles it
 
 ### The list of the works (system administrators and Audit)
@@ -89,7 +108,7 @@ Three settings narrow what is given to the AI. They work for the plain MCP answe
 | --- | --- | --- |
 | "Not given to AI (BYO AI)" of a column | The detail settings of the column | The values of the column are not given to the AI, and the AI cannot write it |
 | "Hidden from AI (BYO AI)" of a table | The settings of the table | The whole table is not shown to the AI |
-| Masking | [BYO AI: masking] on the page "BYO AI: AI agents" (URL `/ai_masking`) | Phone numbers, mail addresses, credit card numbers, My Number (Japan) and bank account numbers are given as "＊＊＊". Each pattern can be turned off, and you can add patterns (regular expressions) |
+| Masking | [BYO AI: masking] on the page "BYO AI: AI agents" (URL `/ai_masking`) | Phone numbers, mail addresses, card numbers, My Number (Japan), addresses and more are given as "＊＊＊". Each form can be turned off, and you can add words, labels and regular expressions (the list of the forms: [BYO AI security](/byo_ai_security)) |
 
 - <span class="red bold">Masking is on by default, also on a site that was updated.</span> Phone numbers and mail addresses in the MCP answers become "＊＊＊". To let the AI read phone numbers and the like, turn the pattern off on the masking page.
 - A masked value cannot be written back by the AI. How many were masked (by pattern only, never the values) is kept on the work.
