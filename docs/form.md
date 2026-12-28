@@ -258,7 +258,9 @@ Use this setting for items you do not want tampered with or changed, such as int
 ##### Data linkage settings (item)  
 See [Data linkage settings](/form?id=data-linkage-settings).  
 
-##### Related refinement settings (items)  
+<a id="related-refinement-settings-items"></a>
+
+##### Relation Filter Setting (item)  
 See [Related refinement settings](/form?id=related-refinement-settings).  
 
 
@@ -337,7 +339,7 @@ Press the setting icon of the "Contact person" column in the form items.
 - The dialog that opens has the "Relation Filter Setting" item.  
 The options shown are the list of the columns, in the same form, that are the parent of the chosen column.  
 In this example, the column of the "Customer" table, which is the parent table of the "Contact person" table, is shown in the options.  
-Note: the "Relation Filter Setting" button is shown when the custom column is "Select (From Table)", "User" or "Organization".
+Note: "Relation Filter Setting" is shown when the custom column is "Select (From Table)", "User" or "Organization".
 !["Relation Filter Setting" in the dialog of the form item](img/form/relation_filter7.png)
 
 - After setting, press the "Setting" button.  

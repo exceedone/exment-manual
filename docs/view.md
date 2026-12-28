@@ -52,7 +52,7 @@ Currently, there are the following kinds.
 
 ### View (normal view)
 ![Custom view screen](img/view/view_sample1.png)
-This is the ordinary view: a data list.  
+This is the ordinary view: a data list. On the screen its type is shown as "List view".  
 It lists the registered data.
 
 ### Summary view
@@ -214,20 +214,24 @@ When "Reverse condition" is checked, the data that does not match the conditions
 Note: the summary view cannot use the reversal of conditions.
 
 #### About search conditions
-The choices of the condition change with the kind of the column selected in "View target column" ("Date", "User" and so on).  
+The choices of the condition change with the kind of the column selected in "Condition Item" ("Date", "User" and so on).  
 Only the search conditions that need an explanation are written here.
 
-##### When the target column type is "date"
+<a id="when-the-target-column-type-is-date"></a>
+
+##### When the type of the condition item is "Date"
 - After the date X days ago  
 - After the date X days later  
 - Before the date X days ago  
 - Before the date X days later  
 The data is shown in the view when its date is in that range.  
 
-Example: the current date is 1/15 and the search value is registered as "8"  
+Example: the current date is 1/15 and the condition value is registered as "8"  
 ![Custom view screen](img/view/view_filter_day.png)
 
-##### When the target column type is "User"
+<a id="when-the-target-column-type-is-user"></a>
+
+##### When the type of the condition item is "User"
 - Match Login User  
 The data is shown in the view when its value is the same as the logged-in user.  
 
@@ -292,7 +296,9 @@ Adds a new display column to the "Filter" of the view.
 #### View display name, view authority, default
 These are the same setting items as [View settings](/view?id=view-settings) above.
 
-#### Group column selection
+<a id="group-column-selection"></a>
+
+#### Select grouping columns
 The data is put into groups by the value of the column selected here, and summarized.  
 When several columns are set, the data is divided and summarized by each combination of those items.
 ![Example of Select grouping columns](img/view/view_group_column.png)
@@ -338,7 +344,7 @@ Choose "ascending order (smallest first)" or "descending order (largest first)".
 
 ##### [Arrow] buttons
 Set the order of the columns in the summary view.  
-The higher an item is in the group column selection, the further left it is shown in the summary view.  
+The higher an item is in "Select grouping columns", the further left it is shown in the summary view.  
 
 ##### [Delete] button  
 Deletes the group column of the view.
@@ -346,7 +352,9 @@ Deletes the group column of the view.
 ##### [New] button  
 Adds a new group column to the view.
 
-#### Calculation column selection
+<a id="calculation-column-selection"></a>
+
+#### Select summary columns
 The values of the column selected here are summarized.  
 ![Example of Select summary columns](img/view/view_summary_column.png)
 <a id="view-target-column-3"></a>
@@ -527,7 +535,7 @@ Note: this button is not shown when creating a new view.
 Say a "Task" table has the columns "Subject", "Owner" (User), "Status" (Select: To do, In progress, Done) and "Due date" (Date).
 
 1. Set the [search index](/column#search-index) of "Status" and "Due date" to YES (they are used in the conditions and sorting).
-2. In the list of views of the task table, press [New] and then "Normal view".
+2. In the list of views of the task table, press [New] and then "List view".
 3. Enter "Tasks in progress" as the view display name.
 4. In "Select view columns", add Subject, Owner and Due date.
 5. In "View Filter", add the condition item "Status", the search condition "Include search value" and the condition value "In progress".
