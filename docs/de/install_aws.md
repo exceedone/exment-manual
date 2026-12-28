@@ -1,4 +1,5 @@
 # (Für Fortgeschrittene, Beta) Aufbau auf AWS – redundant
+※Die Schritte auf dieser Seite gelten für Amazon Linux 2. Die aktuellen Schritte (für Amazon Linux 2023) finden Sie auf der englischen Seite: [(For advanced users, beta version) Environment construction with AWS - Redundant configuration](/install_aws).  
 Hier steht, wie Sie Exment auf Amazon Linux2 von AWS installieren.  
 Die Schritte beginnen mit der Installation des Webservers und bauen alles von Grund auf.  
 Diese Anleitung beschreibt einen **Aufbau mit redundantem Webserver (mehrere Server)**.  

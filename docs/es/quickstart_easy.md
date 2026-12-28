@@ -48,7 +48,7 @@ Cuando el servidor esté preparado, coloque la aplicación Exment.
 
 - Descargue el archivo zip desde el siguiente enlace.  
 <a id="link" href="https://exment.net/downloads/en/exment.zip" target="_blank">[Archivo zip de Exment (última versión)]</a>  
-La última versión ahora es **v7.2.4** (publicada el 2026/11/24, PHP 8.2 o superior). El zip de cada versión, su fecha de publicación, su SHA-256 y el PHP compatible están en la [página de descargas](https://exment.net/es/download/) (allí también puede comprobar que el archivo descargado no está dañado).            
+El número y la fecha de publicación de la última versión, y el zip, el SHA-256 y el PHP compatible de cada versión, están en la [página de descargas](https://exment.net/es/download/) (allí también puede comprobar que el archivo descargado no está dañado).            
   
 - Si no tiene más remedio que usar PHP7.4, descárguelo desde el siguiente enlace. Esta versión queda fuera del soporte, las consultas, los issues de Github, etc. Además, puede eliminarse sin previo aviso.  
 <a href="https://exment.net/downloads/en/exment_v4_4_2.zip" target="_blank">[Archivo zip de Exment (la última versión que funciona con PHP 7.4: v4.4.2)]</a>

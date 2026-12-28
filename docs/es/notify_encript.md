@@ -17,7 +17,8 @@ EXMENT_ARCHIVE_MAIL_ATTACHMENT=1
 
 ## Windows
 - Para crear archivos zip cifrados, instale 7-zip.  
-[7-zip](https://sevenzip.osdn.jp/)
+[7-Zip](https://www.7-zip.org/)
+- Si instaló 7-Zip en una ubicación distinta de «C:\Program Files\7-Zip», indique en `EXMENT_7ZIP_DIR` de `.env` la carpeta que contiene 7z.exe.
 
 ## Linux
 - Instale zip con el comando de paquetes del sistema operativo, por ejemplo yum.

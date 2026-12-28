@@ -48,7 +48,7 @@ Wenn der Server bereit ist, legen Sie die Exment-Anwendung ab.
 
 - Laden Sie die zip-Datei über den folgenden Link herunter.  
 <a id="link" href="https://exment.net/downloads/en/exment.zip" target="_blank">[Exment zip-Datei (neueste Version)]</a>  
-Die neueste Version ist jetzt **v7.2.4** (veröffentlicht am 2026/11/24, PHP 8.2 oder höher). Die zip-Datei jeder Version mit Veröffentlichungsdatum, SHA-256 und unterstütztem PHP finden Sie auf der [Download-Seite](https://exment.net/de/download/) (dort können Sie auch prüfen, ob eine heruntergeladene Datei unbeschädigt ist).            
+Die Nummer und das Veröffentlichungsdatum der neuesten Version sowie die zip-Datei, SHA-256 und das unterstützte PHP jeder Version finden Sie auf der [Download-Seite](https://exment.net/de/download/) (dort können Sie auch prüfen, ob eine heruntergeladene Datei unbeschädigt ist).            
   
 - Wenn Sie unbedingt PHP7.4 verwenden müssen, laden Sie die Datei über den folgenden Link herunter. Für diese Version gibt es keinen Support, keine Anfragen, keine Github issues usw. Außerdem kann sie ohne Ankündigung entfernt werden.  
 <a href="https://exment.net/downloads/en/exment_v4_4_2.zip" target="_blank">[Exment zip-Datei (die letzte Version, die mit PHP 7.4 läuft: v4.4.2)]</a>

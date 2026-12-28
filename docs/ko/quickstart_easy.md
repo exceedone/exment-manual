@@ -48,7 +48,7 @@ zip 파일을 두고 화면의 안내에 따라 Exment를 설치하는 절차입
 
 - 다음 링크에서 zip 파일을 다운로드합니다.  
 <a id="link" href="https://exment.net/downloads/en/exment.zip" target="_blank">[Exment zip 파일(최신 버전)]</a>  
-지금의 최신 버전은 **v7.2.4**(2026/11/24 공개·PHP 8.2 이상)입니다. 버전별 zip·공개일·SHA-256·대응하는 PHP는 [다운로드 페이지](https://exment.net/ko/download/)에 있습니다(다운로드한 파일이 손상되지 않았는지도 거기에서 확인할 수 있습니다).            
+최신 버전의 번호와 공개일, 버전별 zip·SHA-256·대응하는 PHP는 [다운로드 페이지](https://exment.net/ko/download/)에 있습니다(다운로드한 파일이 손상되지 않았는지도 거기에서 확인할 수 있습니다).            
   
 - 꼭 PHP7.4를 써야 할 때는 다음 링크에서 다운로드하십시오. 이 버전은 지원·문의·Github issue 등의 대상이 아닙니다. 또 예고 없이 삭제할 수 있습니다.  
 <a href="https://exment.net/downloads/en/exment_v4_4_2.zip" target="_blank">[Exment zip 파일(PHP 7.4에서 동작하는 마지막 버전: v4.4.2)]</a>

@@ -27,5 +27,7 @@ EXMENT_USE_CACHE=true
 php artisan cache:clear
 ~~~
 
+- 从 v7.2.3 起，也可以使用只删除 Exment 缓存的“php artisan exment:cache-clear”。在多台服务器上运行 Exment，或者从 Exment 之外更改了数据库时，请执行这个命令。所有服务器的缓存都会更新。
+
 
 [←返回追加设置一览](/zh/quickstart_more)

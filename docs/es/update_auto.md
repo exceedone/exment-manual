@@ -31,7 +31,7 @@ Descargue el archivo que corresponda a su entorno.
 - En los demás casos : ExmentUpdateLinux.sh
 
 > El script de shell que hace la actualización se ha actualizado. Consulte [Actualización](/es/update) y sustitúyalo.  
-Compruebe que en la segunda línea del archivo de shell figura la versión «v1.1.0» o superior.
+Compruebe que en la segunda línea del archivo de shell figura la versión «v1.4.0» o superior (desde v1.4.0, la base de datos se actualiza sin detenerse también en un sitio de producción; consulte [If you update automatically](/update_auto_force), en inglés). En los sitios con Exment 6.2, 7.0 y 7.1, use «v1.4.1» o superior. Para Windows, `v1.4.2` o superior.
 
 **(2) Descargar el batch que comprueba si hay actualizaciones**
 

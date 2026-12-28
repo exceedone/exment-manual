@@ -12,7 +12,7 @@
 > プラグインは、サーバー上で Exment と同じ権限で動作するプログラムです。作成者が明らかで、信頼できるものだけを導入してください。
 
 - 導入方法をすぐに知りたい方は、「[管理方法](/ja/plugin?id=管理方法)」をご覧ください。
-- エクシード・ワンが開発した公式プラグインについては、[公式プラグイン](/ja/plugin_official)をご覧ください。
+- カジトリが開発した公式プラグインについては、[公式プラグイン](/ja/plugin_official)をご覧ください。
 - プラグインを自分で開発する方は、[開発者ガイド](/ja/developer)と[はじめてのプラグイン（10 分）](/ja/plugin_first)をご覧ください。
 
 ## プラグインとは
@@ -201,7 +201,7 @@ Excelとjsonだけで帳票開発ができるクラウド帳票エンジン **Do
 
 
 ## 公式プラグイン
-エクシード・ワンが開発・サポートしている公式プラグインです。Exment v7.2.1 以降は Exment に同梱されており、「機能の管理」からインストールします。それより前のバージョンでは、GitHub の [exceedone/exment-plugins](https://github.com/exceedone/exment-plugins) の Releases からダウンロードします。  
+カジトリが開発・サポートしている公式プラグインです。Exment v7.2.1 以降は Exment に同梱されており、「機能の管理」からインストールします。それより前のバージョンでは、GitHub の [exceedone/exment-plugins](https://github.com/exceedone/exment-plugins) の Releases からダウンロードします。  
 インストール方法は、[公式プラグイン](/ja/plugin_official)をご覧ください。
 
 | プラグイン | 主な機能 |

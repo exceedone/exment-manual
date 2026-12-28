@@ -5,6 +5,7 @@ Trang này dành cho quản trị viên hệ thống cài đặt và thiết l�
 - **Web mail**: phần mềm email trên trình duyệt, như Outlook hay Gmail
 - **Office**: xem và sửa tệp Word (.docx), Excel (.xlsx), PowerPoint (.pptx) bằng Office chạy trên trình duyệt ([ibisOffice](https://github.com/ibisjp/ibis-office) của ibis inc.)
 - **Trò chuyện**: nói chuyện trong phòng nhóm hoặc phòng 2 người. Có cả cuộc gọi thoại tối đa 4 người (bật trong Quản lý tính năng)
+- **Lịch**: xem lịch của mình, của người khác và của tổ chức; tạo sự kiện của mình. Đặt được cả phòng và thiết bị (bật trong Quản lý tính năng)
 - **Liên kết lịch**: xuất lịch của mình bằng ICS. Đọc lịch khác (URL ICS, Google Calendar, lịch của Microsoft 365)
 
 - Mã nguồn và tài liệu: [exceedone/exment-plugins (groupware)](https://github.com/exceedone/exment-plugins/tree/main/groupware)
@@ -91,6 +92,45 @@ Nói chuyện trong phòng nhóm hoặc phòng 2 người. Ban đầu không dù
 - Chỉ thành viên mới đọc được phòng.
 - Người dùng cần thuộc nhóm vai trò có quyền "Sử dụng/truy cập" plugin Groupware (nếu không sẽ là 403).
 
+## Lịch
+Tạo sự kiện của mình và xem lịch của người khác ngay trong Exment. Cũng có thể đặt phòng và thiết bị. Ban đầu chức năng này tắt. Hãy bật **Lịch** trong "Cài đặt quản trị" → "Quản lý tính năng", rồi mở từ "Lịch" trong menu.
+
+### Lịch làm được gì
+- **Cách xem**: theo ngày, tuần, tháng và danh sách. "Theo người" đặt lịch của nhiều người cạnh nhau (tối đa 20 người). Ngày lễ của Nhật Bản cũng được hiển thị.
+- **Sự kiện**: tiêu đề, ngày giờ (hoặc cả ngày), địa điểm, ghi chú và người tham dự (tối đa 100 người).
+- **Lặp lại**: mỗi ngày, ngày làm việc, mỗi tuần, mỗi tháng hoặc mỗi năm. Khi sửa hoặc xóa, chọn "Chỉ lần này" hoặc "Tất cả các lần".
+- **Trả lời**: người tham dự trả lời "Tham dự", "Không tham dự" hoặc "Có thể".
+- **Nhắc**: lúc bắt đầu, hoặc từ 5 phút đến 2 ngày trước, người tạo và người tham dự (trừ người đã trả lời "Không tham dự") được báo bằng chuông và email. Nếu có Quản lý dự án (ExmentPM), cách báo theo cài đặt thông báo của từng người ở đó.
+- **Vấn đề của Quản lý dự án**: nếu có ExmentPM, có thể xem thời gian và hạn của các vấn đề trên lịch.
+- **Cuộc gọi**: nếu cuộc gọi được bật trong Quản lý tính năng, có thể bắt đầu cuộc gọi từ một sự kiện.
+
+### Cách dùng lịch
+1. Nhấn "Sự kiện mới", hoặc nhấn vào chỗ trống trên lịch.
+2. Nhập tiêu đề và thời gian; nếu cần, chọn người tham dự, phòng và nhắc.
+3. Chọn "Phạm vi hiển thị" rồi lưu.
+
+Chỉ người tạo sự kiện mới sửa hoặc xóa được sự kiện đó.
+
+### Phạm vi hiển thị
+| Phạm vi hiển thị | Người tạo và người tham dự | Những người khác |
+| --- | --- | --- |
+| Mọi người | Thấy tất cả | Thấy tất cả |
+| Tổ chức | Thấy tất cả | Người thuộc tổ chức đã chọn thấy tất cả. Người khác chỉ thấy "Bận" |
+| Chỉ người tham dự | Thấy tất cả | Chỉ thấy "Bận" |
+| Chỉ hiển thị là bận | Thấy tất cả | Chỉ thấy "Bận" |
+
+Với "Bận", chỉ thấy thời gian. Tiêu đề, địa điểm, ghi chú, người tham dự và phòng không hiển thị.
+
+### Đặt phòng và thiết bị
+1. Quản trị viên hệ thống đăng ký phòng và thiết bị (tên, loại, sức chứa, ghi chú) trong [Phòng] → [Danh sách phòng & thiết bị] của lịch.
+2. Khi tạo sự kiện, chọn trong "Phòng & thiết bị" (tối đa 10 mục cho một sự kiện).
+3. Nhấn [Phòng] để xem phòng nào trống và phòng nào đã được đặt trong ngày.
+
+- Nếu trùng giờ với sự kiện khác, hệ thống báo trước khi lưu. Sau khi kiểm tra, vẫn có thể lưu.
+- Để không cho lưu khi trùng, đặt "Khi phòng hoặc thiết bị bị trùng" trong cài đặt plugin thành "Không cho phép lưu".
+- Với sự kiện lặp lại, việc trùng giờ được kiểm tra đến 1 năm sau.
+- Với phòng không còn dùng, bỏ chọn "Đang dùng (có thể đặt)" trong danh sách. Các lần đặt trước vẫn còn.
+
 ## Liên kết lịch
 Có thể xem lịch của mình bằng phần mềm lịch khác (xuất), và đọc lịch khác vào lịch của Exment. Ban đầu không dùng. Khi bật **Liên kết lịch (ICS)** ở "Cài đặt quản trị" → "Quản lý tính năng" (cần có lịch), nút [Liên kết] hiện trên thanh công cụ của lịch.
 
@@ -133,9 +173,10 @@ Có thể xem lịch của mình bằng phần mềm lịch khác (xuất), và 
 - Web mail hiện thành "Thư" (`exment_groupware.mail`) trong "Cài đặt quản trị" → "[Quản lý tính năng](/vi/feature)". Quản trị viên hệ thống chọn sử dụng / không sử dụng và các nhóm vai trò được dùng.
 - Với site đã cài plugin này từ trước, sau khi cập nhật vẫn là "Sử dụng". **Site cài mới bắt đầu từ "Không sử dụng"**. Hãy đặt "Thư" thành "Sử dụng" trong Quản lý tính năng (trong lúc "Không sử dụng", màn hình email trả về 404).
 - Office theo cài đặt của tính năng chia sẻ tệp. Khi chia sẻ tệp là "Không sử dụng", không dùng được "Mở trong Office" của chia sẻ tệp.
+- Lịch hiện thành "Lịch"; liên kết với lịch khác là một tính năng riêng. Cả hai bắt đầu từ "Không sử dụng".
 
 ## Yêu cầu
-- Exment 7.1 trở lên (đã kiểm tra trên 7.1 và 7.2) và PHP 8.2 trở lên. Web mail và tệp đính kèm của dữ liệu chạy được trên cả hai phiên bản.
+- Exment 7.2 trở lên và PHP 8.2 trở lên (Groupware 0.6.5 trở lên).
 - Để mở tệp của chia sẻ tệp, cần Exment có chia sẻ tệp (v7.2.1 trở đi). Nếu không có, chỉ riêng phần đó không chạy.
 - Để cài ibisOffice, cần extension `zip` của PHP và thư mục `public/` của site ghi được (khoảng 125MB).
 - Để dùng Office, cần trình duyệt có WebGPU (Chrome, Edge, hoặc Safari 26 trở lên) và site chạy HTTPS.

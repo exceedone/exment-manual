@@ -31,7 +31,7 @@ Hãy tải tệp sau tùy theo môi trường.
 - Các trường hợp khác : ExmentUpdateLinux.sh
 
 > Shell thực hiện cập nhật đã được cập nhật, vui lòng xem [Cập nhật](/vi/update) và thay bằng tệp mới.  
-Hãy kiểm tra rằng dòng thứ 2 của tệp shell có ghi phiên bản "v1.1.0" trở lên.
+Hãy kiểm tra rằng dòng thứ 2 của tệp shell có ghi phiên bản "v1.4.0" trở lên (từ v1.4.0, trên site production cũng cập nhật cơ sở dữ liệu mà không dừng giữa chừng; xem [If you update automatically (English)](/update_auto_force)). Với site Exment 6.2, 7.0, 7.1, hãy dùng "v1.4.1" trở lên. Bản dành cho Windows là `v1.4.2` trở lên.
 
 **(2) Tải batch kiểm tra cập nhật**
 

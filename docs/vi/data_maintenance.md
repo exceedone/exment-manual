@@ -1,7 +1,7 @@
 # Bảo trì dữ liệu
 Đây là màn hình để quản trị viên của bảng sắp xếp dữ liệu của bảng cùng lúc. Mở "Bảo trì dữ liệu" từ "Cài đặt chi tiết bảng" ở phía trên bên phải màn hình của bảng (URL là `/data_maintenance/(tên bảng)`).
 
-※Màn hình này dùng được từ Exment v7.3.0 trở đi.  
+※Màn hình này dùng được từ Exment v7.2.6 trở đi.  
 ※Hãy đặt "Bảo trì dữ liệu" thành dùng ở "Quản lý tính năng". Lúc đầu là "không dùng".  
 ※Người dùng được màn hình này là người dùng có quyền "Cài đặt bảng" của bảng đó (gồm cả quản trị viên hệ thống).
 

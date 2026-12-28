@@ -17,7 +17,8 @@ EXMENT_ARCHIVE_MAIL_ATTACHMENT=1
 
 ## Windows
 - Để tạo tệp zip đã mã hóa, hãy cài 7-zip.  
-[7-zip](https://sevenzip.osdn.jp/)
+[7-Zip](https://www.7-zip.org/)
+- Nếu cài 7-Zip ở nơi khác "C:\Program Files\7-Zip", hãy đặt thư mục có 7z.exe vào `EXMENT_7ZIP_DIR` trong `.env`.
 
 ## Linux
 - Cài zip bằng lệnh quản lý package của hệ điều hành, như yum.

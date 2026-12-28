@@ -48,7 +48,7 @@
 
 - 从下面的链接下载 zip 文件。  
 <a id="link" href="https://exment.net/downloads/en/exment.zip" target="_blank">[Exment zip 文件（最新版）]</a>  
-现在的最新版是 **v7.2.4**（2026/11/24 发布，PHP 8.2 以上）。各版本的 zip、发布日期、SHA-256 和对应的 PHP 在[下载页面](https://exment.net/zh/download/)中（也可以在那里确认下载的文件是否损坏）。            
+最新版的版本号和发布日期，以及各版本的 zip、SHA-256 和对应的 PHP，都在[下载页面](https://exment.net/zh/download/)中（也可以在那里确认下载的文件是否损坏）。            
   
 - 无论如何都要使用 PHP7.4 时，请从下面的链接下载。这个版本不在支持、咨询、Github issue 等的范围内。另外，可能不经预告就删除。  
 <a href="https://exment.net/downloads/en/exment_v4_4_2.zip" target="_blank">[Exment zip 文件（能在 PHP 7.4 上运行的最后一个版本：v4.4.2）]</a>

@@ -17,7 +17,8 @@ EXMENT_ARCHIVE_MAIL_ATTACHMENT=1
 
 ## Windows
 - 为了创建加密的 zip 文件，安装 7-zip。  
-[7-zip](https://sevenzip.osdn.jp/)
+[7-Zip](https://www.7-zip.org/)
+- 如果 7-Zip 安装在“C:\Program Files\7-Zip”以外的位置，请在 `.env` 的 `EXMENT_7ZIP_DIR` 中设置 7z.exe 所在的文件夹。
 
 ## Linux
 - 用 yum 等操作系统的软件包命令安装 zip。

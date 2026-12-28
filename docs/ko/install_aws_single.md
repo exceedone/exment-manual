@@ -1,4 +1,5 @@
 # AWS로 환경 구축 - 단일 구성
+※ 이 페이지의 절차는 Amazon Linux 2용입니다. 현재의 절차(Amazon Linux 2023용)는 영어 페이지 [Environment construction with AWS - single configuration](/install_aws_single)를 보십시오.  
 AWS의 Amazon Linux2에 Exment를 설치하는 절차입니다.  
 Web 서버의 설치부터 시작해서, 아무것도 없는 상태에서 만듭니다.  
 이 절차는 **단순한, Web 서버 1대의 구성**입니다.  

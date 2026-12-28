@@ -1,4 +1,5 @@
 # Aufbau auf AWS – Einzelserver
+※Die Schritte auf dieser Seite gelten für Amazon Linux 2. Die aktuellen Schritte (für Amazon Linux 2023) finden Sie auf der englischen Seite: [Environment construction with AWS - single configuration](/install_aws_single).  
 Hier steht, wie Sie Exment auf Amazon Linux2 von AWS installieren.  
 Die Schritte beginnen mit der Installation des Webservers und bauen alles von Grund auf.  
 Diese Anleitung beschreibt einen **einfachen Aufbau mit 1 Webserver**.  

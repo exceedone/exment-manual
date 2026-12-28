@@ -40,10 +40,10 @@ Administrator: sieht in den Berichten Eingang, Lösung, SLA-Erfüllung und Arbei
 ```
 
 ## Voraussetzungen
-- Exment 7.0 oder neuer (PHP 8.2 oder neuer). Zusätzliche PHP-Erweiterungen sind nicht nötig.
+- Exment 7.2 oder neuer (PHP 8.2 oder neuer; Support-Desk 1.3.5 oder neuer). Zusätzliche PHP-Erweiterungen sind nicht nötig.
 - Für den Empfang von E-Mails brauchen Sie ein Postfach für Anfragen (IMAP). Gesendet wird mit den [Einstellungen für den E-Mail-Versand](/de/mailsend_setting) von Exment.
 - Die automatischen Abläufe (E-Mail-Empfang, SLA, Warten auf Antwort, Abschluss, Fristen der Anlagen) laufen alle 5 Minuten. Richten Sie die [Aufgabenplanung](/de/additional_task_schedule) ein.
-- Die Seiten gibt es nur auf Japanisch.
+- Die Seiten gibt es auf Japanisch, Englisch, Deutsch, Spanisch, Koreanisch, Vietnamesisch und vereinfachtem Chinesisch. Sie richten sich nach der Exment-Sprache des jeweiligen Benutzers (Englisch ab 1.2.0, die anderen ab 1.3.0).
 
 ## Installation
 1. Installieren Sie das Plugin. Ab Exment v7.2.1 geht das über die „Funktionsverwaltung“, in älteren Versionen laden Sie die ZIP-Datei hoch. Lesen Sie [Liste der offiziellen Plugins und Pakete](/de/plugin_official).

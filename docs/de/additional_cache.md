@@ -27,5 +27,7 @@ EXMENT_USE_CACHE=true
 php artisan cache:clear
 ~~~
 
+- Ab v7.2.3 gibt es auch „php artisan exment:cache-clear“. Dieser Befehl löscht nur den Cache von Exment. Verwenden Sie ihn, wenn Exment auf mehreren Servern läuft oder wenn die Datenbank von außerhalb von Exment geändert wurde. Der Cache aller Server wird erneuert.
+
 
 [←Zurück zur Liste der zusätzlichen Einstellungen](/de/quickstart_more)

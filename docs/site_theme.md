@@ -107,7 +107,7 @@ While the feature is on, the system settings screen shows "The logos, the favico
 The background color and image of the login page are still changed in the [login settings](/login_setting). "Login page" in Appearance has a link to the login settings.
 
 ## Official theme Corporate
-A theme plugin provided by Exceedone (plugin name `ExmentThemeCorporate`). It gives the site the look of a company site or an internal portal.
+A theme plugin provided by Kajitori (plugin name `ExmentThemeCorporate`). It gives the site the look of a company site or an internal portal.
 
 ![The dashboard with Corporate](img/site_theme/corporate_dashboard.png)
 

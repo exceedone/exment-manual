@@ -282,7 +282,7 @@ sudo systemctl restart httpd
 - 把 Exment 放到服务器上。下载最新的 Exment 文件并解压。  
 ~~~
 cd /var/www
-sudo wget https://exment.net/downloads/ja/exment.zip
+sudo wget https://exment.net/downloads/en/exment.zip
 sudo unzip exment.zip
 sudo rm exment.zip -f
 cd exment

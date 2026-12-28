@@ -1,5 +1,5 @@
 # 공식 플러그인과 팩 목록
-공식 플러그인은 Exceed One이 만들고, 테스트하고, 지원하는 Exment의 무료 플러그인입니다. 모두 소스 코드를 공개하고 있습니다([exceedone/exment-plugins](https://github.com/exceedone/exment-plugins), GPL-3.0).  
+공식 플러그인은 Kajitori가 만들고, 테스트하고, 지원하는 Exment의 무료 플러그인입니다. 모두 소스 코드를 공개하고 있습니다([exceedone/exment-plugins](https://github.com/exceedone/exment-plugins), GPL-3.0).  
 팩은 Exment 본체에 들어 있는 업무용 테이블·뷰·대시보드의 묶음입니다. "기능 관리"에서 사용으로 하면 설치됩니다. 많은 공식 플러그인은 팩 위에서 동작하는 업무 앱입니다.  
 이 페이지는 공식 플러그인과 팩을 골라서 설치하고 업데이트하는 시스템 관리자를 위한 페이지입니다.
 

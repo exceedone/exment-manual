@@ -3,7 +3,7 @@
 이 페이지에서는 플러그인의 종류와 업로드·설정·삭제·권한을 다루는 방법을 설명합니다.
 
 - 설치 방법을 바로 알고 싶은 분은 "[관리 방법](/ko/plugin?id=관리-방법)"을 참조하십시오.
-- Exceed One이 만든 공식 플러그인은 [공식 플러그인](/ko/plugin_official)을 참조하십시오.
+- Kajitori가 만든 공식 플러그인은 [공식 플러그인](/ko/plugin_official)을 참조하십시오.
 - 플러그인을 직접 만드는 분은 [플러그인 개발 방법](/ko/plugin_quickstart)을 참조하십시오.
 
 ## 플러그인이란
@@ -180,7 +180,7 @@ Excel과 json만으로 장표를 개발할 수 있는 클라우드 장표 엔진
 
 
 ## 공식 플러그인
-Exceed One이 만들고 지원하는 공식 플러그인입니다. GitHub의 [exceedone/exment-plugins](https://github.com/exceedone/exment-plugins)에서 다운로드할 수 있습니다.  
+Kajitori가 만들고 지원하는 공식 플러그인입니다. GitHub의 [exceedone/exment-plugins](https://github.com/exceedone/exment-plugins)에서 다운로드할 수 있습니다.  
 설치 방법은 [공식 플러그인](/ko/plugin_official)을 참조하십시오.
 
 | 플러그인 | 할 수 있는 것 |

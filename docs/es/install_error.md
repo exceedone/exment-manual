@@ -13,7 +13,7 @@ Al ejecutar el comando "php artisan exment:install", puede aparecer un error com
 - Causa: se produce cuando la versión de MySQL es anterior a la 5.7.7.
 - Solución: actualice MySQL a la versión 8.0 o posterior.
 
-## Después de la primera instalación, al acceder a la pantalla de administración aparece el error "SQLSTATE[HY000][202] Permission denied"
+## Después de la primera instalación, al acceder a la pantalla de administración aparece el error "SQLSTATE[HY000] [2002] Permission denied"
 Para acceder a MySQL desde Apache, a veces hace falta configurar SELinux (una función de seguridad de Linux).  
 Si aparece este error, ejecute el siguiente comando.
 

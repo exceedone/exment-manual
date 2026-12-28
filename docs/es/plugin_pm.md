@@ -1,6 +1,6 @@
 # Gestión de proyectos (plugin oficial)
 
-"Gestión de proyectos" es un **plugin oficial** de Exment, creado, probado y mantenido por Exceed One.  
+"Gestión de proyectos" es un **plugin oficial** de Exment, creado, probado y mantenido por Kajitori.  
 Permite gestionar proyectos y tickets (incidencias) sobre las tablas de Exment. Es gratuito.  
 Esta página es para los administradores del sistema que instalan y configuran Gestión de proyectos, y para las personas que llevan los proyectos. Si es la primera vez, lea en este orden: [Instalación](?id=instalación) → [Primeros ajustes](#primeros-ajustes) → [Cómo se usa](?id=cómo-se-usa).
 

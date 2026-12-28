@@ -1,5 +1,5 @@
 # Danh sách plugin chính thức và gói
-Plugin chính thức là các plugin miễn phí của Exment do Exceed One phát triển, kiểm thử và hỗ trợ. Mã nguồn của tất cả đều được công khai ([exceedone/exment-plugins](https://github.com/exceedone/exment-plugins), GPL-3.0).  
+Plugin chính thức là các plugin miễn phí của Exment do Kajitori phát triển, kiểm thử và hỗ trợ. Mã nguồn của tất cả đều được công khai ([exceedone/exment-plugins](https://github.com/exceedone/exment-plugins), GPL-3.0).  
 Gói là tập hợp các bảng, view và dashboard cho nghiệp vụ, có sẵn trong Exment. Gói được cài khi bật "Sử dụng" trong "Quản lý tính năng". Nhiều plugin chính thức là ứng dụng nghiệp vụ chạy trên một gói.  
 Trang này dành cho quản trị viên hệ thống chọn, cài và cập nhật plugin chính thức và gói.
 

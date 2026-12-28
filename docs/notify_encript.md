@@ -17,7 +17,8 @@ EXMENT_ARCHIVE_MAIL_ATTACHMENT=1
 
 ## Windows
 - Install 7-zip to create an encrypted zip file.  
-[7-zip](https://sevenzip.osdn.jp/)
+[7-Zip](https://www.7-zip.org/)
+- If you installed 7-Zip in a place other than "C:\Program Files\7-Zip", set the folder that has 7z.exe in `EXMENT_7ZIP_DIR` in `.env`.
 
 ## Linux
 - Install zip using the package command of the OS, such as yum.

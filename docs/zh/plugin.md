@@ -3,7 +3,7 @@
 本页说明插件的种类，以及上传、设置、删除和权限的操作方法。
 
 - 想马上了解安装方法的读者，请参阅“[管理方法](/zh/plugin?id=管理方法)”。
-- Exceed One 开发的官方插件，请参阅[官方插件](/zh/plugin_official)。
+- Kajitori 开发的官方插件，请参阅[官方插件](/zh/plugin_official)。
 - 要自己开发插件的读者，请参阅[插件开发方法](/zh/plugin_quickstart)。
 
 ## 什么是插件
@@ -180,7 +180,7 @@
 
 
 ## 官方插件
-这些是 Exceed One 开发并提供支持的官方插件。可以从 GitHub 的 [exceedone/exment-plugins](https://github.com/exceedone/exment-plugins) 下载。  
+这些是 Kajitori 开发并提供支持的官方插件。可以从 GitHub 的 [exceedone/exment-plugins](https://github.com/exceedone/exment-plugins) 下载。  
 安装方法请参阅[官方插件](/zh/plugin_official)。
 
 | 插件 | 可以做的事 |

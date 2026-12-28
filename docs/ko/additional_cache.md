@@ -27,5 +27,7 @@ EXMENT_USE_CACHE=true
 php artisan cache:clear
 ~~~
 
+- v7.2.3부터는 Exment의 캐시만 삭제하는 "php artisan exment:cache-clear"도 쓸 수 있습니다. 여러 서버에서 Exment를 운영하거나, Exment 밖에서 데이터베이스를 변경한 경우에는 이 명령을 실행하십시오. 모든 서버의 캐시가 갱신됩니다.
+
 
 [←추가 설정 목록으로 돌아가기](/ko/quickstart_more)

@@ -1,5 +1,5 @@
 # Official plugins and packs
-The official plugins are free plugins of Exment, made, tested and supported by Exceed One. Their source code is public ([exceedone/exment-plugins](https://github.com/exceedone/exment-plugins), GPL-3.0).  
+The official plugins are free plugins of Exment, made, tested and supported by Kajitori. Their source code is public ([exceedone/exment-plugins](https://github.com/exceedone/exment-plugins), GPL-3.0).  
 A pack is a set of business tables, views and dashboards that comes with Exment itself. It is added when you turn it on in "Feature Management". Many official plugins are business apps that work on top of a pack.  
 This page is for system administrators who choose, install and update the official plugins and packs.
 

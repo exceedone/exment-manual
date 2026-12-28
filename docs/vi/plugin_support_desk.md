@@ -40,10 +40,10 @@ Quản trị viên: xem tiếp nhận, giải quyết, tỷ lệ đạt SLA, th�
 ```
 
 ## Yêu cầu
-- Exment 7.0 trở lên (PHP 8.2 trở lên). Không cần thêm extension PHP.
+- Exment 7.2 trở lên (PHP 8.2 trở lên; Bộ phận hỗ trợ 1.3.5 trở lên). Không cần thêm extension PHP.
 - Để nhận email cần hộp thư tiếp nhận (IMAP). Gửi email dùng [cài đặt gửi email](/vi/mailsend_setting) của Exment.
 - Xử lý tự động (nhận email, SLA, chờ trả lời, đóng, hạn tài sản) chạy mỗi 5 phút. Hãy thiết lập [lịch tác vụ](/vi/additional_task_schedule).
-- Màn hình chỉ có tiếng Nhật.
+- Màn hình có tiếng Nhật, Anh, Đức, Tây Ban Nha, Hàn, Việt và Trung (giản thể), theo ngôn ngữ Exment của từng người dùng (tiếng Anh từ 1.2.0, các ngôn ngữ khác từ 1.3.0).
 
 ## Cài đặt
 1. Cài plugin. Với Exment v7.2.1 trở đi thì từ "Quản lý tính năng", với bản cũ hơn thì tải lên tệp zip. Vui lòng xem [Danh sách plugin chính thức và gói](/vi/plugin_official).

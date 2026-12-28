@@ -1,5 +1,5 @@
 # Lista de plugins oficiales y paquetes
-Los plugins oficiales son plugins gratuitos de Exment creados, probados y mantenidos por Exceed One. El código fuente de todos ellos es público ([exceedone/exment-plugins](https://github.com/exceedone/exment-plugins), GPL-3.0).  
+Los plugins oficiales son plugins gratuitos de Exment creados, probados y mantenidos por Kajitori. El código fuente de todos ellos es público ([exceedone/exment-plugins](https://github.com/exceedone/exment-plugins), GPL-3.0).  
 Un paquete es un conjunto de tablas, vistas y paneles de trabajo que viene con Exment. Se añade cuando lo activa en "Gestión de funciones". Muchos plugins oficiales son aplicaciones de trabajo que funcionan sobre un paquete.  
 Esta página es para los administradores del sistema que eligen, instalan y actualizan los plugins oficiales y los paquetes.
 

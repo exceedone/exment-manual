@@ -5,6 +5,7 @@ Esta página es para los administradores del sistema que instalan y configuran G
 - **Correo web**: un programa de correo en el navegador, como Outlook o Gmail
 - **Office**: ver y editar archivos de Word (.docx), Excel (.xlsx) y PowerPoint (.pptx) con un Office que funciona en el navegador ([ibisOffice](https://github.com/ibisjp/ibis-office), de ibis inc.)
 - **Chat**: hablar en salas de grupo o de 2 personas. También llamadas de voz de hasta 4 personas (se activan en Gestión de funciones)
+- **Calendario**: ver sus eventos y los de otras personas y organizaciones, y crear los suyos. También se pueden reservar salas y equipos (se activa en Gestión de funciones)
 - **Vínculos de calendario**: exportar su calendario en ICS. Leer otros calendarios (URL de ICS, Google Calendar, el calendario de Microsoft 365)
 
 - Código fuente y explicación: [exceedone/exment-plugins (groupware)](https://github.com/exceedone/exment-plugins/tree/main/groupware)
@@ -85,6 +86,45 @@ Se habla en salas de grupo o de 2 personas. Al principio no se usa. Si activa **
 - Solo los miembros pueden leer una sala.
 - Los usuarios necesitan un grupo de roles con "acceso al plugin" de Groupware (sin él, aparece 403).
 
+## Calendario
+Permite crear sus eventos y ver los de otras personas dentro de Exment. También se pueden reservar salas y equipos. Al principio está desactivado. Active **Calendario** en "Configuración de administración" → "Gestión de funciones" y ábralo desde "Calendario" en el menú.
+
+### Qué permite hacer el calendario
+- **Vistas**: día, semana, mes y lista. "Personas" muestra los eventos de otras personas uno al lado del otro (hasta 20 personas). También se muestran los festivos de Japón.
+- **Eventos**: título, fecha y hora (o todo el día), lugar, notas y asistentes (hasta 100).
+- **Repetir**: cada día, días laborables, cada semana, cada mes o cada año. Al cambiar o eliminar, elija "Solo esta vez" o "Todas las repeticiones".
+- **Respuestas**: los asistentes responden "Asistiré", "No asistiré" o "Quizás".
+- **Recordatorio**: al empezar, o entre 5 minutos y 2 días antes, se avisa con la campana y por correo a quien creó el evento y a los asistentes (salvo a quienes respondieron "No asistiré"). Si está la gestión de proyectos (ExmentPM), se siguen los ajustes de avisos de cada persona en ella.
+- **Tareas de la gestión de proyectos**: si está ExmentPM, se pueden mostrar en el calendario las fechas y los plazos de sus tareas.
+- **Llamadas**: si las llamadas están activadas en Gestión de funciones, se puede iniciar una llamada desde un evento.
+
+### Cómo se usa el calendario
+1. Pulse "Nuevo evento" o un hueco libre del calendario.
+2. Escriba el título y la hora y, si hace falta, elija asistentes, salas y un recordatorio.
+3. Elija la "Visibilidad" y guarde.
+
+Solo quien creó un evento puede cambiarlo o eliminarlo.
+
+### Visibilidad
+| Visibilidad | Quien lo creó y los asistentes | Las demás personas |
+| --- | --- | --- |
+| Todos | Ven todo | Ven todo |
+| Organización | Ven todo | Los miembros de la organización elegida ven todo. Los demás, solo "Ocupado" |
+| Solo los asistentes | Ven todo | Ven solo "Ocupado" |
+| Mostrar solo como ocupado | Ven todo | Ven solo "Ocupado" |
+
+Con "Ocupado" solo se ve la hora. No se ven el título, el lugar, las notas, los asistentes ni las salas.
+
+### Reservar salas y equipos
+1. Un administrador del sistema registra las salas y los equipos (nombre, tipo, capacidad y nota) en [Salas] → [Lista de salas y equipos] del calendario.
+2. Al crear un evento, elija en "Salas y equipos" (hasta 10 por evento).
+3. Pulse [Salas] para ver qué está libre y qué está reservado ese día.
+
+- Si la hora se solapa con otro evento, se avisa antes de guardar. Después de comprobarlo, se puede guardar igualmente.
+- Para no permitir reservas solapadas, ponga "Cuando se solapan salas o equipos" en "No permitir guardar" en la configuración del plugin.
+- En los eventos que se repiten, se comprueban los solapamientos hasta un año después.
+- Si una sala ya no se usa, desmarque "En uso (se puede reservar)" en la lista. Las reservas anteriores se conservan.
+
 ## Vínculos de calendario
 Puede ver su calendario en otro programa de calendario (exportación) y leer otros calendarios en el calendario de Exment. Al principio no se usa. Si activa **Vínculos de calendario (ICS)** en "Configuración de administración" → "Gestión de funciones" (hace falta el calendario), aparece [Vínculos] en la barra de herramientas del calendario.
 
@@ -127,9 +167,10 @@ Puede ver su calendario en otro programa de calendario (exportación) y leer otr
 - El correo web aparece en "Configuración de administración" → "[Gestión de funciones](/es/feature)" como "Correo" (`exment_groupware.mail`). El administrador del sistema elige si se usa o no y los grupos de roles que pueden usarlo.
 - En los sitios que ya tenían instalado este plugin, sigue en "Usar" después de actualizar. **En los sitios donde se instala por primera vez, empieza en "no usar"**. Ponga "Correo" en "Usar" en Gestión de funciones (mientras está en "no usar", la pantalla de correo da 404).
 - Office sigue la configuración de la función Archivos compartidos. Si Archivos compartidos está en "no usar", no se puede usar "Abrir en Office" de Archivos compartidos.
+- El calendario aparece como "Calendario", y los vínculos con otros calendarios, como una función aparte. Las dos empiezan en "no usar".
 
 ## Requisitos
-- Exment 7.1 o superior (comprobado con 7.1 y 7.2) y PHP 8.2 o superior. El correo web y los adjuntos de los datos funcionan con cualquiera de las dos versiones.
+- Exment 7.2 o superior y PHP 8.2 o superior (Groupware 0.6.5 o superior).
 - Para abrir los archivos de Archivos compartidos hace falta un Exment con Archivos compartidos (v7.2.1 o posterior). Si no lo hay, solo esa parte no funciona.
 - Para instalar ibisOffice hacen falta la extensión `zip` de PHP y que se pueda escribir en `public/` del sitio (unos 125MB).
 - Para usar Office hacen falta un navegador con WebGPU (Chrome, Edge o Safari 26 o posterior) y un sitio con HTTPS.

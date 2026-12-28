@@ -1,5 +1,5 @@
 # 官方插件与包一览
-官方插件是由 Exceed One 开发、测试并提供支持的 Exment 免费插件。所有插件都公开了源代码（[exceedone/exment-plugins](https://github.com/exceedone/exment-plugins)，GPL-3.0）。  
+官方插件是由 Kajitori 开发、测试并提供支持的 Exment 免费插件。所有插件都公开了源代码（[exceedone/exment-plugins](https://github.com/exceedone/exment-plugins)，GPL-3.0）。  
 包是 Exment 本体中自带的业务用表、视图和仪表盘的组合。在“功能管理”中设为使用后即会安装。许多官方插件是在包之上运行的业务应用。  
 本页面向选择、安装和更新官方插件与包的系统管理员。
 

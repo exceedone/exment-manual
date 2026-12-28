@@ -391,6 +391,8 @@ Exment gestiona los controladores propios con la función del [sistema de archiv
 Por eso, la gestión de archivos de Exment solo admite los servicios para los que existe un sistema de archivos de Laravel. (O bien, tiene que preparar el controlador usted mismo.)
 
 ### Cómo desarrollarlo
+※Los pasos para Dropbox de esta página son de una versión anterior. Hoy los tokens de acceso de Dropbox caducan en unas 4 horas. Los pasos actuales están en la página en inglés: [How to develop](/additional_file_saveplace?id=how-to-develop).
+
 Aquí se explica, como ejemplo, cómo hacer que el destino de subida de los archivos sea Dropbox.  
 ※Para la configuración del lado de Dropbox, consulte [Referencia: cómo obtener el token de acceso de Dropbox](/es/additional_file_saveplace?id=Referencia:-cómo-obtener-el-token-de-acceso-de-Dropbox).  
 
