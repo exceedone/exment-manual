@@ -143,6 +143,8 @@ Salvo cuando esté comprobando la programación, borre el valor EXMENT_DEBUG_MOD
 
 ### Ejecutar el comando directamente
 Si las notificaciones o la copia de seguridad no funcionan bien, también puede comprobarlo ejecutando usted mismo el comando de programación de Exment.  
+**Al ejecutarlo, las notificaciones que coinciden se envían de verdad y la copia de seguridad también empieza de verdad.** Hágalo a una hora que afecte poco a los usuarios.
+
 Ejecute el comando siguiente.
 
 ```

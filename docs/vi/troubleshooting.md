@@ -56,6 +56,8 @@ Làm một trong hai việc sau có thể giải quyết được.
 Hãy tạo swap (vùng dùng đĩa thay cho bộ nhớ khi thiếu bộ nhớ) bằng các lệnh sau, rồi cài đặt hoặc cập nhật lại.  
 ※Tùy môi trường, hãy thêm "sudo" vào đầu lệnh.
 
+Ví dụ này tạo một tệp 4 GB. Trước tiên hãy kiểm tra dung lượng trống bằng `df -h` và swap hiện tại bằng `swapon --show`. Nếu đã có `/swapfile`, đừng chạy các lệnh này. Khi khởi động lại máy chủ, swap này sẽ bị tắt. Để tiếp tục dùng, hãy thêm dòng `/swapfile none swap sw 0 0` vào `/etc/fstab`.
+
 ~~~
 dd if=/dev/zero of=/swapfile bs=2M count=2048
 chmod 600 /swapfile
@@ -160,14 +162,21 @@ Khi chạy lệnh composer update, có thể xảy ra lỗi như sau.
 
 #### Trong trường hợp này, hãy tắt việc dùng API bằng các lệnh sau rồi tạo key của Laravel.
 
-```
-# Tắt việc dùng API.
+1. Trong cơ sở dữ liệu, chạy câu SQL sau (tắt việc dùng API).
+
+```sql
 UPDATE `systems` SET `system_value` = '0' WHERE `systems`.`system_name` = 'api_available';
+```
 
-# Tạo key của Laravel
-php artisan passport:keys	
+2. Trong thư mục của Exment, chạy lệnh sau (tạo key của Laravel).
 
-# Bật việc dùng API.
+```
+php artisan passport:keys
+```
+
+3. Trong cơ sở dữ liệu, chạy câu SQL sau (bật việc dùng API).
+
+```sql
 UPDATE `systems` SET `system_value` = '1' WHERE `systems`.`system_name` = 'api_available';
 ```
 
@@ -222,7 +231,7 @@ extension=zip
 
 
 
-### Sau lần cài đặt đầu tiên, khi truy cập màn hình quản trị thì xảy ra lỗi "SQLSTATE[HY000][202] Permission denied"
+### Sau lần cài đặt đầu tiên, khi truy cập màn hình quản trị thì xảy ra lỗi "SQLSTATE[HY000][2002] Permission denied"
 Khi Apache truy cập MySQL, có thể cần thiết lập SELinux (chức năng bảo mật của Linux).  
 Khi gặp lỗi này, hãy chạy lệnh sau.
 

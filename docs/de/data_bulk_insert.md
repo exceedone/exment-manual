@@ -10,6 +10,8 @@ Der Ablauf ist wie folgt.
 ## Hinweise
 Beim Bulk Insert hat die Geschwindigkeit Vorrang. Beachten Sie deshalb bitte die folgenden Punkte.
 
+- **Legen Sie zuerst eine [Sicherung](/de/backup) an.** Probieren Sie es mit einer Datei mit nur wenigen Datensätzen aus, prüfen Sie das Ergebnis auf dem Bildschirm und fügen Sie erst dann alle Daten ein.
+
 - **Auch wenn die erstellte csv-Datei oder der Inhalt der Daten Fehler hat, gibt es keine genaue Fehlerprüfung.** Prüfen Sie die Dateien beim Erstellen gut. Wenn ein Problem auftritt, lesen Sie zur Kontrolle zum Beispiel einen Teil der Daten mit dem Import über den Bildschirm ein.
 
 - „[Angabe der Daten einer anderen Tabelle ändern](/de/data_import_export)“, das beim [normalen Import](/de/data_import_export) möglich ist, geht mit dieser Funktion nicht. Schreiben Sie die id in die Spalte und importieren Sie.
@@ -38,7 +40,7 @@ Zuerst erstellen Sie die csv-Dateien für den Import.
 | value.(Spaltenname der benutzerdefinierten Spalte) | Der Spaltenname, der in den Einstellungen der benutzerdefinierten Spalten gespeichert ist. Setzen Sie unbedingt value. davor |
 
 - Wenn es keinen besonderen Grund gibt, schreiben Sie in die csv-Datei nur die benutzerdefinierten Spalten (die anderen Felder werden automatisch gefüllt).  
-- **Anders als beim normalen Import wird nicht aktualisiert, auch wenn Sie dieselbe id wie bei vorhandenen Daten angeben.**  
+- **Anders als beim normalen Import wird nicht aktualisiert, auch wenn Sie dieselbe id wie bei vorhandenen Daten angeben.** Eine Zeile mit derselben id wird übersprungen, die vorhandenen Daten bleiben unverändert. Die Anzahl der übersprungenen Zeilen wird nicht angezeigt; prüfen Sie deshalb zum Schluss die Anzahl der Daten.  
 
 #### Beispieldatei (client.csv)
 - Ein Beispiel, das Daten in die Kundentabelle (client) einfügt. Es enthält den Kundencode (client_code) und den Kundennamen (client_name). Nur beim 3. Datensatz stehen der Zeitpunkt der Löschung (deleted_at) und die ID des löschenden Benutzers (deleted_user_id).  

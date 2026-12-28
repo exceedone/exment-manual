@@ -416,7 +416,7 @@ An encrypted column cannot be used for a partial search, sorting, totals, charts
 - **To change a value, enter the whole new value.** A masked value that is not the masked form of the value there now (such as `****0000`) makes that row an error.
 
 ### Rotating the key
-Make a new key with `exment:data-key generate`, put it first in `DATA_ENCRYPTION_KEYS`, and run `php artisan exment:data-key rotate`: the values of the old keys are encrypted again with it. `php artisan exment:data-key status` shows how many values each key has. Remove an old key only when it has 0.
+Make a new key with `exment:data-key generate`, put it first in `DATA_ENCRYPTION_KEYS`, and run `php artisan exment:data-key rotate`: the values of the old keys are encrypted again with it. `php artisan exment:data-key status` shows how many values each key has. Remove an old key only when it has 0. However, to restore a backup made earlier, you also need the old key of that time (put the current key first in `DATA_ENCRYPTION_KEYS`, and the old key after it). A backup does not contain the keys. While you keep older backups, keep the old key in a separate safe place.
 
 Run the `rotate` command in [maintenance mode](/maintenance) too, while nobody saves records: what is saved while it runs may be replaced by the former value.
 

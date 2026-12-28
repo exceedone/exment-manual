@@ -521,6 +521,8 @@ To do so, set "Sync automatic data Sharing settings When Updating" in the option
 
 ![Custom table screen](img/table/table_extended_share7.png)
 
+When this is YES, people you shared the data with by hand are also removed from the sharing when the data is updated. The setting works when "Data Share Setting" has one or more rows whose trigger is "Updated". The user who updated the data, and the organizations of that user, are not removed.
+
 
 ### Non-executable setting from the screen
 

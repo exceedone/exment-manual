@@ -377,6 +377,8 @@ Khi đổi thiết lập, lúc cập nhật dữ liệu, bạn bỏ được kh�
 
 ![Màn hình bảng tùy chỉnh](../img/table/table_extended_share7.png)
 
+Khi đặt YES, những người mà bạn đã chia sẻ thủ công cũng bị bỏ khỏi phần chia sẻ khi cập nhật dữ liệu. Thiết lập này có tác dụng khi "Cài đặt tự động chia sẻ dữ liệu" có ít nhất một dòng có thời điểm kích hoạt là "Khi cập nhật". Người dùng đã cập nhật và các tổ chức của người đó không bị bỏ.
+
 
 ### Thiết lập không cho phép thực hiện từ màn hình
 

@@ -331,7 +331,7 @@ Una columna cifrada no se puede usar para búsqueda parcial, orden, totales, gr�
 - **Para cambiar un valor, escriba el valor nuevo completo.** Otro valor oculto (como `****0000`) hace que esa fila dé error.
 
 ### Cambiar la clave
-Cree una clave nueva con `exment:data-key generate`, póngala al principio de `DATA_ENCRYPTION_KEYS` y ejecute `php artisan exment:data-key rotate`. `php artisan exment:data-key status` muestra cuántos valores tiene cada clave. Quite una clave antigua solo cuando tenga 0.
+Cree una clave nueva con `exment:data-key generate`, póngala al principio de `DATA_ENCRYPTION_KEYS` y ejecute `php artisan exment:data-key rotate`. `php artisan exment:data-key status` muestra cuántos valores tiene cada clave. Quite una clave antigua solo cuando tenga 0. Sin embargo, para restaurar una copia de seguridad anterior también hace falta la clave antigua de ese momento (en `DATA_ENCRYPTION_KEYS`, primero la clave actual y después la antigua). La copia de seguridad no contiene las claves. Mientras conserve copias anteriores, guarde la clave antigua en otro lugar seguro.
 
 Ejecute también el comando `rotate` en [modo de mantenimiento](/es/maintenance), mientras nadie guarde datos: lo que se guarde mientras se ejecuta puede volver al valor anterior.
 

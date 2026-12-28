@@ -45,6 +45,8 @@ Para corregir una organización, haga clic en el enlace [Editar] de su fila.
 ### Eliminar
 Para eliminar una organización, haga clic en el enlace [Eliminar] de su fila.  
 
+Al eliminar una organización no se eliminan sus usuarios. Cuando la organización se elimina por completo, se quita de los grupos de roles y de las organizaciones de los usuarios. Compruebe antes dónde se usa, con «[Dónde se usan las organizaciones](?id=dónde-se-usan-las-organizaciones)», más abajo.
+
 ## Dónde se usan las organizaciones
 Las organizaciones registradas se pueden usar en los siguientes lugares.
 

@@ -56,6 +56,8 @@ Fatal error: Allowed memory size of XXXXXXXX bytes exhausted
 다음 명령으로 swap(메모리가 부족할 때 디스크를 메모리 대신 쓰는 영역)을 만든 다음, 다시 설치나 업데이트를 하십시오.  
 ※ 환경에 따라 명령 앞에 "sudo"를 추가하십시오.
 
+이 예에서는 4 GB의 파일을 만듭니다. 먼저 `df -h` 로 빈 용량을, `swapon --show` 로 지금의 swap을 확인하십시오. `/swapfile` 이 이미 있을 때는 이 명령을 실행하지 마십시오. 서버를 다시 시작하면 이 swap은 해제됩니다. 계속 사용하려면 `/etc/fstab` 에 `/swapfile none swap sw 0 0` 행을 추가하십시오.
+
 ~~~
 dd if=/dev/zero of=/swapfile bs=2M count=2048
 chmod 600 /swapfile
@@ -160,14 +162,21 @@ composer update 명령을 실행했을 때 다음과 같은 오류가 날 수 �
 
 #### 이 경우, 다음 명령으로 API 사용을 비활성화한 다음 Laravel의 키를 만드십시오.
 
-```
-# API 사용을 비활성화한다.
+1. 데이터베이스에서 다음 SQL을 실행합니다(API 사용을 비활성화).
+
+```sql
 UPDATE `systems` SET `system_value` = '0' WHERE `systems`.`system_name` = 'api_available';
+```
 
-# Laravel의 키를 만든다
-php artisan passport:keys	
+2. Exment 폴더에서 다음 명령을 실행합니다(Laravel의 키를 만들기).
 
-# API 사용을 활성화한다.
+```
+php artisan passport:keys
+```
+
+3. 데이터베이스에서 다음 SQL을 실행합니다(API 사용을 활성화).
+
+```sql
 UPDATE `systems` SET `system_value` = '1' WHERE `systems`.`system_name` = 'api_available';
 ```
 
@@ -222,7 +231,7 @@ extension=zip
 
 
 
-### 처음 설치한 후 관리 화면에 접속할 때 "SQLSTATE[HY000][202] Permission denied" 오류가 발생한다
+### 처음 설치한 후 관리 화면에 접속할 때 "SQLSTATE[HY000][2002] Permission denied" 오류가 발생한다
 Apache에서 MySQL에 접속할 때, SELinux(Linux의 보안 기능)의 설정이 필요할 수 있습니다.  
 이 오류가 나면 다음 명령을 실행하십시오.
 

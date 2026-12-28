@@ -170,11 +170,13 @@ When you want to edit a relation, click the [Edit] link of its row.
 When you want to delete a relation, click the [Delete] link of its row.  
 ![Related table screen](img/relation/relation_delete.png)
 
+Deleting a relation does not delete the data of the parent and the child. However, the block of the child table in the parent's form, and the columns, conditions and totals of the child table used in the parent's views, are deleted. Check first where the forms and views use them.
+
 ## Common problems
 | Problem | Where to look |
 | --- | --- |
 | The child table is not on the entry screen of the parent | Did you check "Available" for the child table block in the parent's [form](/form#form-block-settings)? |
-| The child table cannot be deleted | A table that is the child of a relation cannot be deleted. Delete the relation first |
+| The parent table cannot be deleted | A table that is the parent of a relation cannot be deleted. Delete the relation first |
 | You chose one-to-many instead of many-to-many | The type cannot be changed later. Delete the relation and make it again |
 | People who can see the parent should also see the children | "[Viewable with permissions of parent data](/table#viewable-with-permissions-of-parent-data)" of the child table |
 | You want to copy values of the chosen data into your own columns | [Data linkage settings](/form#data-linkage-settings) of the form |

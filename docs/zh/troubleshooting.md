@@ -56,6 +56,8 @@ Fatal error: Allowed memory size of XXXXXXXX bytes exhausted
 请用下面的命令创建 swap（内存不足时，用磁盘代替内存的区域），然后再次进行安装或更新。  
 ※请根据环境，在命令开头加上"sudo"。
 
+这个例子会创建一个 4 GB 的文件。请先用 `df -h` 确认剩余空间，用 `swapon --show` 确认当前的 swap。如果 `/swapfile` 已经存在，请不要执行这些命令。重启服务器后，这个 swap 会失效。要继续使用时，请在 `/etc/fstab` 中添加一行 `/swapfile none swap sw 0 0`。
+
 ~~~
 dd if=/dev/zero of=/swapfile bs=2M count=2048
 chmod 600 /swapfile
@@ -160,14 +162,21 @@ rm /usr/bin/composer
 
 #### 这时，请用下面的命令先禁用 API，再创建 Laravel 的密钥。
 
-```
-# 禁用 API。
+1. 在数据库中执行下面的 SQL（禁用 API）。
+
+```sql
 UPDATE `systems` SET `system_value` = '0' WHERE `systems`.`system_name` = 'api_available';
+```
 
-# 创建 Laravel 的密钥
-php artisan passport:keys	
+2. 在 Exment 的文件夹中执行下面的命令（创建 Laravel 的密钥）。
 
-# 启用 API。
+```
+php artisan passport:keys
+```
+
+3. 在数据库中执行下面的 SQL（启用 API）。
+
+```sql
 UPDATE `systems` SET `system_value` = '1' WHERE `systems`.`system_name` = 'api_available';
 ```
 
@@ -222,7 +231,7 @@ extension=zip
 
 
 
-### 首次安装后，访问管理页面时出现“SQLSTATE[HY000][202] Permission denied”错误
+### 首次安装后，访问管理页面时出现“SQLSTATE[HY000][2002] Permission denied”错误
 从 Apache 访问 MySQL 时，有时需要设置 SELinux（Linux 的安全功能）。  
 出现这个错误时，请执行下面的命令。
 

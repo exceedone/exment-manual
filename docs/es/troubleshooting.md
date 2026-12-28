@@ -56,6 +56,8 @@ Puede resolverse haciendo una de las dos cosas siguientes.
 Cree swap (un espacio que usa el disco en lugar de la memoria cuando la memoria no alcanza) con el siguiente comando, y después vuelva a hacer la instalación o la actualización.  
 ※Según el entorno, añada "sudo" al principio del comando.
 
+En este ejemplo se crea un archivo de 4 GB. Compruebe antes el espacio libre con `df -h` y el swap actual con `swapon --show`. Si `/swapfile` ya existe, no ejecute estos comandos. Al reiniciar el servidor, este swap se desactiva. Para seguir usándolo, añada a `/etc/fstab` la línea `/swapfile none swap sw 0 0`.
+
 ~~~
 dd if=/dev/zero of=/swapfile bs=2M count=2048
 chmod 600 /swapfile
@@ -160,14 +162,21 @@ Al ejecutar el comando composer update, puede aparecer un error como el siguient
 
 #### En este caso, desactive el uso de la API con los siguientes comandos y después cree las claves de Laravel.
 
-```
-# Desactivar el uso de la API.
+1. En la base de datos, ejecute el siguiente SQL (desactivar el uso de la API).
+
+```sql
 UPDATE `systems` SET `system_value` = '0' WHERE `systems`.`system_name` = 'api_available';
+```
 
-# Crear las claves de Laravel
-php artisan passport:keys	
+2. En la carpeta de Exment, ejecute el siguiente comando (crear las claves de Laravel).
 
-# Activar el uso de la API.
+```
+php artisan passport:keys
+```
+
+3. En la base de datos, ejecute el siguiente SQL (activar el uso de la API).
+
+```sql
 UPDATE `systems` SET `system_value` = '1' WHERE `systems`.`system_name` = 'api_available';
 ```
 
@@ -222,7 +231,7 @@ extension=zip
 
 
 
-### Después de la primera instalación, al acceder a la pantalla de administración aparece el error "SQLSTATE[HY000][202] Permission denied"
+### Después de la primera instalación, al acceder a la pantalla de administración aparece el error "SQLSTATE[HY000][2002] Permission denied"
 Para acceder a MySQL desde Apache, a veces hace falta configurar SELinux (una función de seguridad de Linux).  
 Si aparece este error, ejecute el siguiente comando.
 

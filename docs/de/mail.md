@@ -34,7 +34,8 @@ Um eine Vorlage zu bearbeiten, klicken Sie in ihrer Zeile auf den Link [Bearbeit
 ### Löschen
 Um eine Vorlage zu löschen, klicken Sie in der betreffenden Zeile auf den Link [Löschen].  
 ![Seite der Benachrichtigungsvorlagen](../img/mail/mail_delete.png)
-**<span style="color: red; ">※ Vorlagen, die auf der Seite der Benachrichtigungen eingestellt sind, können aber nicht gelöscht werden.</span>**
+**<span style="color: red; ">※ Vorlagen, die auf der Seite der Benachrichtigungen eingestellt sind, können aber nicht gelöscht werden.</span>**  
+Auch Vorlagen, die Exment selbst verwendet (z. B. für das Zurücksetzen des Passworts oder Workflow-Benachrichtigungen), können nicht gelöscht werden.
 
 ## Anhänge und benutzerdefinierte Anhänge
 Bei einer Benachrichtigung per E-Mail können Dateien, die in der Benachrichtigungsvorlage eingestellt sind, als Anhang mitgesendet werden.  

@@ -52,6 +52,8 @@ To edit an organization, click the [Edit] link in its row.
 ### Delete
 To delete an organization, click the [Delete] link in its row.
 
+Deleting an organization does not delete its users. When the organization is deleted completely, it is removed from the role groups and from the organizations of the users. Check first where it is used, with "[Where the organization is used](?id=where-the-organization-is-used)" below.
+
 ## Where the organization is used
 The registered organizations can be used in the following places.
 

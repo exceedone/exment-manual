@@ -122,3 +122,5 @@ Wenn Sie eine Relation bearbeiten möchten, klicken Sie in der betreffenden Zeil
 Wenn Sie eine Relation löschen möchten, klicken Sie in der betreffenden Zeile auf den Link [Löschen].  
 ![Bildschirm der verknüpften Tabellen](../img/relation/relation_delete.png)
 
+Beim Löschen einer Relation werden die Daten der übergeordneten und der untergeordneten Tabelle nicht gelöscht. Gelöscht werden aber der Block der untergeordneten Tabelle im Formular der übergeordneten Tabelle sowie die Spalten, Bedingungen und Summen der untergeordneten Tabelle in deren Ansichten. Prüfen Sie vorher, wo Formulare und Ansichten sie verwenden.
+

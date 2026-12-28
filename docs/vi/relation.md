@@ -121,3 +121,5 @@ Khi muốn chỉnh sửa quan hệ, hãy bấm liên kết [Chỉnh sửa] ở d
 ### Xóa
 Khi muốn xóa quan hệ, hãy bấm liên kết [Xóa] ở dòng tương ứng.  
 ![Màn hình bảng liên quan](../img/relation/relation_delete.png)
+
+Khi xóa quan hệ, dữ liệu của bảng cha và bảng con không bị xóa. Tuy nhiên, khối của bảng con trong form của bảng cha, cùng các cột, điều kiện, tổng hợp của bảng con dùng trong view của bảng cha sẽ bị xóa. Hãy kiểm tra trước những nơi form và view đang dùng.

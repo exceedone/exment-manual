@@ -331,7 +331,7 @@ id,suuid,parent_id,parent_type,created_at,updated_at,deleted_at,created_user,upd
 - **要更改值时，请输入完整的新值。** 输入与当前值不同的遮盖形式（例如 `****0000`）时，该行会出错。
 
 ### 更换密钥
-用 `exment:data-key generate` 生成新密钥，放在 `DATA_ENCRYPTION_KEYS` 的最前面，然后运行 `php artisan exment:data-key rotate`。`php artisan exment:data-key status` 可以查看每个密钥的值的数量。旧密钥请在数量变为 0 之后再删除。
+用 `exment:data-key generate` 生成新密钥，放在 `DATA_ENCRYPTION_KEYS` 的最前面，然后运行 `php artisan exment:data-key rotate`。`php artisan exment:data-key status` 可以查看每个密钥的值的数量。旧密钥请在数量变为 0 之后再删除。但是，还原以前的备份时，还需要当时的旧密钥（在 `DATA_ENCRYPTION_KEYS` 中，最前面写当前密钥，后面写旧密钥）。备份中不包含密钥。在保留以前的备份期间，请把旧密钥保管在另一个安全的地方。
 
 `rotate` 命令也请在[维护模式](/zh/maintenance)中、没有人保存数据的期间执行。执行期间保存的内容可能会恢复为以前的值。
 

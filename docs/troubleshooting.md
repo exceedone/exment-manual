@@ -131,6 +131,8 @@ Doing one of the following may solve it.
 Create swap (an area that uses the disk in place of memory when memory runs short) with the following commands, and then install or update again.  
 ※Add "sudo" to the beginning of the commands, depending on your environment.
 
+This example makes a 4 GB file. First check the free space with `df -h`, and the current swap with `swapon --show`. If `/swapfile` already exists, do not run these commands. The swap is turned off when the server restarts. To keep using it, add the line `/swapfile none swap sw 0 0` to `/etc/fstab`.
+
 ~~~
 dd if=/dev/zero of=/swapfile bs=2M count=2048
 chmod 600 /swapfile
@@ -235,14 +237,21 @@ When you run the composer update command, the following error may occur.
 
 #### In this case, please disable the use of the API and then create a Laravel key with the following command.
 
-```
-# Disable the use of the API.
+1. In the database, run the following SQL (disable the use of the API).
+
+```sql
 UPDATE `systems` SET `system_value` = '0' WHERE `systems`.`system_name` = 'api_available';
+```
 
-# Create the Laravel keys
-php artisan passport:keys	
+2. In the Exment folder, run the following command (create the Laravel keys).
 
-# Enable the use of the API.
+```
+php artisan passport:keys
+```
+
+3. In the database, run the following SQL (enable the use of the API).
+
+```sql
 UPDATE `systems` SET `system_value` = '1' WHERE `systems`.`system_name` = 'api_available';
 ```
 
@@ -297,7 +306,7 @@ extension=zip
 
 
 
-### After the initial installation, when accessing the management screen, a "SQLSTATE [HY000] [202] Permission denied" error occurs.
+### After the initial installation, when accessing the management screen, a "SQLSTATE [HY000] [2002] Permission denied" error occurs.
 To access MySQL from Apache, a setting of SELinux (a security feature of Linux) may be required.  
 When this error occurs, run the following command.
 

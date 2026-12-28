@@ -117,7 +117,7 @@ The mailbox that sends is "connected" once on the screen. Exment keeps its refre
 
 1. In the [Google Cloud console](https://console.cloud.google.com/), create a project and set up the "OAuth consent screen". With Google Workspace, the user type "Internal" is the simplest.
 With "External" left in "Testing", the refresh token expires in 7 days: set it to "In production".
-2. In "Credentials" > "Create credentials" > "OAuth client ID", create one of the type "Web application". As the "Authorized redirect URI", enter the URI shown on the "Mail OAuth authentication" page of Exment (`https://(URL of Exment)/admin/mail_oauth_setting/google/callback`). Note the client ID and the client secret.
+2. In "Credentials" > "Create credentials" > "OAuth client ID", create one of the type "Web application". As the "Authorized redirect URI", copy and enter the URI shown on the "Mail OAuth authentication" page of Exment as it is (`https://(URL of Exment)/mail_oauth_setting/google/callback` with the default setting; on a [site whose URL has "admin"](/additional_prefix), `https://(URL of Exment)/admin/mail_oauth_setting/google/callback`). Note the client ID and the client secret.
 3. In "Mail OAuth authentication" of Exment, choose "Google (Workspace / Gmail)", enter the client ID and the client secret, and save.
 4. Press "Connect with Google", log in to Google with the mailbox that sends (the user name of the system settings) and allow it. When "The mailbox is connected" is shown, it is done.
 5. Send a [test email](#send-test-email) to check.

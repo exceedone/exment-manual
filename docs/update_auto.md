@@ -89,7 +89,7 @@ The Cron setting screen appears. Write the following.
 ~~~
 
 ###Add the lines below
-(minute to run) (hour to run) * * * cd /(root directory of Exment); bash ExmentAutoUpdate.bash
+(minute to run) (hour to run) * * * cd /(root directory of Exment); bash ExmentAutoUpdate.bash >> storage/logs/ExmentAutoUpdate.log 2>&1
 # Example: to run the Exment under the path /var/www/exment every day at 3:00
 0 3 * * * cd /var/www/exment; bash ExmentAutoUpdate.bash >> storage/logs/ExmentAutoUpdate.log  2>&1
 ~~~

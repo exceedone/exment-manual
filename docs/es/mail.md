@@ -34,7 +34,8 @@ Para editar una plantilla, haga clic en el enlace [Editar] de su fila.
 ### Eliminar
 Si quiere eliminar una plantilla, haga clic en el enlace [Eliminar] de su fila.  
 ![Pantalla de plantillas de notificación](../img/mail/mail_delete.png)
-**<span style="color: red; ">※Pero las plantillas ya usadas en la pantalla de notificaciones no se pueden eliminar.</span>**
+**<span style="color: red; ">※Pero las plantillas ya usadas en la pantalla de notificaciones no se pueden eliminar.</span>**  
+Tampoco se pueden eliminar las plantillas que usa el propio Exment (por ejemplo, la de restablecer la contraseña o las notificaciones del flujo de trabajo).
 
 ## Archivos adjuntos y adjuntos personalizados
 Al notificar por correo, se pueden enviar adjuntos los archivos puestos en la plantilla de notificación.  

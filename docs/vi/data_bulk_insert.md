@@ -10,6 +10,8 @@ Các bước như sau.
 ## Lưu ý
 Bulk insert ưu tiên tốc độ. Vì vậy, vui lòng lưu ý các điểm sau.
 
+- **Hãy tạo [bản sao lưu](/vi/backup) trước.** Đầu tiên hãy thử với tệp chỉ có vài dữ liệu, kiểm tra kết quả trên màn hình, rồi mới đưa toàn bộ dữ liệu vào.
+
 - **Dù tệp csv đã tạo hoặc nội dung dữ liệu có sai sót, chức năng này không kiểm tra lỗi chi tiết**. Hãy kiểm tra kỹ tệp khi tạo. Khi xảy ra vấn đề, hãy kiểm tra bằng cách thử nhập một phần dữ liệu bằng chức năng nhập từ màn hình, v.v.
 
 - Chức năng "[Thay đổi cách chỉ định dữ liệu của bảng khác](/vi/data_import_export?id=thay-đổi-cách-chỉ-định-dữ-liệu-của-bảng-khác)" làm được với [nhập thông thường](/vi/data_import_export) thì không làm được với chức năng này. Hãy ghi id vào cột rồi nhập.
@@ -38,7 +40,7 @@ Trước tiên, tạo tệp csv dùng để nhập.
 | value.(tên cột của cột tùy chỉnh) | Tên cột đã đăng ký ở cài đặt cột tùy chỉnh. Nhất định phải thêm value. ở đầu |
 
 - Nếu không có lý do đặc biệt, chỉ ghi cột tùy chỉnh vào tệp csv (các mục khác được tự động đặt).  
-- **Khác với nhập thông thường, dù chỉ định id giống với dữ liệu đang có, việc cập nhật không được thực hiện**.  
+- **Khác với nhập thông thường, dù chỉ định id giống với dữ liệu đang có, việc cập nhật không được thực hiện**. Dòng có cùng id sẽ bị bỏ qua, và dữ liệu đang có được giữ nguyên. Số dòng bị bỏ qua không được hiển thị, nên khi xong hãy kiểm tra số lượng dữ liệu.  
 
 #### Tệp mẫu (client.csv)
 - Đây là mẫu đưa dữ liệu vào bảng khách hàng (client). Mã khách hàng (client_code) và tên khách hàng (client_name) được nhập, và chỉ dữ liệu thứ 3 có ngày giờ xóa (deleted_at) và ID người dùng xóa (deleted_user_id).  

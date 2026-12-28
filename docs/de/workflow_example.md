@@ -2,6 +2,8 @@
 Hier finden Sie Beispiele für Workflow-Einstellungen. Wählen Sie das Beispiel, das Ihrem gewünschten Ablauf am nächsten kommt, und geben Sie die Werte genauso ein.  
 Was die einzelnen Punkte bedeuten, lesen Sie unter [Workflow-Einstellungen](/de/workflow_setting).
 
+Führen Sie bei jedem Beispiel nach der Eingabe und dem Speichern von Schritt 2 noch „[Nach den Einstellungen](?id=nach-den-einstellungen)“ aus. Danach ist der Workflow verwendbar.
+
 | Gewünschter Ablauf | Beispiel |
 |---|---|
 | Ein einfacher Ablauf: nur beantragen und genehmigen oder ablehnen | [Antrag → Genehmigung/Ablehnung](/de/workflow_example?id=example1) |
@@ -18,8 +20,8 @@ Was die einzelnen Punkte bedeuten, lesen Sie unter [Workflow-Einstellungen](/de/
 So richten Sie einen einfachen Ablauf ein: Daten beantragen und genehmigen oder ablehnen.  
 
 ![Workflow-Seite](../img/workflow/workflow1.png)  
-- Der Benutzer stellt bei der Verwaltung einen Antrag
-- Die Verwaltung genehmigt den Antrag oder lehnt ihn ab
+- Der Benutzer stellt bei der Verwaltungsgruppe einen Antrag
+- Die Verwaltungsgruppe genehmigt den Antrag oder lehnt ihn ab
 - Genehmigte Daten können danach nicht mehr geändert werden
 
 
@@ -128,7 +130,10 @@ Daten nicht bearbeitbar: „YES“
 - **Aktionseinstellungen, Zeile 1**  
 Aktionsname: „Antrag“  
 Status vorher: „Nicht beantragt“  
-Aktionseinstellungen > Status nachher: siehe Bild unten  
+Aktionseinstellungen > Status nachher: Stellen Sie die folgenden zwei Bedingungen ein.
+
+- Bedingung 1: „Antrag beim Bereichsleiter“. „Betrag“, „Größer als oder gleich dem Suchwert“, „100000“
+- Bedingung 2 (zur Verwendung das Häkchen setzen): „Antrag beim Abteilungsleiter“. „Betrag“, „Kleiner als der Suchwert“, „100000“
 
 ![Workflow-Seite](../img/workflow/workflow_example2_3.png)  
 >Wenn der Spaltentyp der Bedingung „Auswahl (aus Tabelle)“ ist, können Sie den Text, der als Bedingungswert angezeigt wird, in den [Einstellungen der Überschriftenspalten](/de/table) ändern.
@@ -440,3 +445,8 @@ Optionseinstellungen > Bedingung für den Wechsel zum nächsten Status: „1 ode
 Optionseinstellungen > Kommentar: „Optional“  
 Optionseinstellungen > Sonderaktion: Häkchen gesetzt  
 
+## Nach den Einstellungen
+Führen Sie bei jedem Beispiel nach Schritt 2 die folgenden zwei Punkte aus. Sonst erscheinen die Aktionsschaltflächen nicht auf der Datenseite.
+
+1. Klicken Sie oben rechts auf der Einstellungsseite des Workflows auf [Einstellung abschließen] ([Einstellung abschließen](/de/workflow_setting?id=einstellung-abschließen)). Danach können Sie Status nicht mehr hinzufügen, löschen oder umsortieren. Prüfen Sie deshalb vorher die Status.
+2. Setzen Sie in den Verwendungseinstellungen bei der Tabelle, die den Workflow verwendet, das Häkchen bei „Verwenden“ und speichern Sie ([Schritt 4: Verwendungseinstellungen](/de/workflow_setting?id=schritt-4-verwendungseinstellungen)).

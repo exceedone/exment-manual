@@ -85,7 +85,7 @@ Aparece la pantalla de configuración de Cron. Escriba el siguiente contenido.
 ~~~
 
 ###Añada la siguiente línea
-(minuto de ejecución) (hora de ejecución) * * * cd /(directorio raíz de Exment); bash ExmentAutoUpdate.bash
+(minuto de ejecución) (hora de ejecución) * * * cd /(directorio raíz de Exment); bash ExmentAutoUpdate.bash >> storage/logs/ExmentAutoUpdate.log 2>&1
 # Ejemplo: ejecutar cada día a las 3:00 el Exment que está en la ruta /var/www/exment
 0 3 * * * cd /var/www/exment; bash ExmentAutoUpdate.bash >> storage/logs/ExmentAutoUpdate.log  2>&1
 ~~~

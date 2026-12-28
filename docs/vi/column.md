@@ -331,7 +331,7 @@ Cột đã mã hóa không dùng được cho tìm kiếm một phần, sắp x�
 - **Để thay đổi giá trị, hãy nhập toàn bộ giá trị mới.** Một giá trị che khác (ví dụ `****0000`) sẽ làm dòng đó bị lỗi.
 
 ### Thay khóa
-Tạo khóa mới bằng `exment:data-key generate`, đặt nó ở đầu `DATA_ENCRYPTION_KEYS`, rồi chạy `php artisan exment:data-key rotate`. `php artisan exment:data-key status` cho biết số giá trị của từng khóa. Chỉ xóa khóa cũ khi số đó là 0.
+Tạo khóa mới bằng `exment:data-key generate`, đặt nó ở đầu `DATA_ENCRYPTION_KEYS`, rồi chạy `php artisan exment:data-key rotate`. `php artisan exment:data-key status` cho biết số giá trị của từng khóa. Chỉ xóa khóa cũ khi số đó là 0. Tuy nhiên, để khôi phục bản sao lưu đã tạo trước đó, bạn cũng cần khóa cũ của thời điểm đó (trong `DATA_ENCRYPTION_KEYS`, đặt khóa hiện tại ở đầu, rồi đến khóa cũ). Bản sao lưu không chứa khóa. Trong thời gian còn giữ các bản sao lưu cũ, hãy cất khóa cũ ở một nơi an toàn khác.
 
 Cũng hãy chạy lệnh `rotate` trong [chế độ bảo trì](/vi/maintenance), khi không có ai lưu dữ liệu: nội dung được lưu trong lúc lệnh chạy có thể trở về giá trị cũ.
 

@@ -143,6 +143,8 @@ Ngoài lúc kiểm tra schedule, hãy xóa giá trị thiết lập EXMENT_DEBUG
 
 ### Chạy lệnh trực tiếp
 Khi thông báo hoặc sao lưu không hoạt động đúng, cũng có cách tự chạy lệnh schedule của Exment để kiểm tra.  
+**Khi chạy, các thông báo trùng khớp sẽ được gửi thật và việc sao lưu cũng bắt đầu thật.** Hãy chạy vào thời gian ít ảnh hưởng đến người dùng.
+
 Hãy chạy lệnh sau.
 
 ```

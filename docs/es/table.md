@@ -377,6 +377,8 @@ Para ello, ponga en YES «Sincronizar la configuración de uso compartido autom�
 
 ![Pantalla de tablas personalizadas](../img/table/table_extended_share7.png)
 
+Con YES, al actualizar el dato también se quitan del uso compartido las personas con las que lo compartió a mano. Este ajuste funciona cuando en «Configuración de uso compartido automático de datos» hay al menos una fila con el desencadenador «Al actualizar». No se quitan el usuario que actualiza ni sus organizaciones.
+
 
 ### Impedir la ejecución desde la pantalla
 

@@ -54,6 +54,13 @@ Setting files    : (Project root directory)/config
 This is the procedure for restoring a SQL Server backup.  
 Be sure to check that no users are using Exment before you do this.  
 
+<span class="red bold">When you restore, the current data is replaced with the data at the time of the backup. Data entered or changed after the backup is lost.</span>
+
+Before you restore, do the following.
+
+1. **Take a backup of the current state.** Save both the [database backup](?id=database-backup) and the [backup of various files](?id=backup-of-various-files) above under a different name. If something goes wrong, restore it to return to the current state.
+2. **Check the name and date of the file to restore, and the name of the database to restore to.**
+
 - Start Microsoft SQL Server Management Studio (SSMS).  
 **Note: be sure to log in as a member of the sysadmin or dbcreator server role, or as the database owner (dbo).**
 ![Backup screen](img/backup/sqlserver1.png)  
@@ -94,6 +101,7 @@ Using Explorer or similar, put the saved files back folder by folder.
 
 - Plugin files and attachments are linked with the data in the database. Restore the ones backed up at the same time, together with the database.
 - We recommend that you do not overwrite log files as they are, but save them with a different name in the same folder.
+- When you restore to another server, set `APP_KEY` in the `.env` of that server to the same value as in the former `.env`. If you use column encryption, set `DATA_ENCRYPTION_KEYS` to the same value, too. With different values, encrypted data cannot be read.
   
 ~~~
 Plugin files     : (Project root directory)/storage/app/plugins

@@ -85,7 +85,7 @@ Cron 설정 화면이 나오므로 다음 내용을 적습니다.
 ~~~
 
 ###아래 내용을 추가
-(실행할 분) (실행할 시) * * * cd /(Exment의 루트 디렉터리); bash ExmentAutoUpdate.bash
+(실행할 분) (실행할 시) * * * cd /(Exment의 루트 디렉터리); bash ExmentAutoUpdate.bash >> storage/logs/ExmentAutoUpdate.log 2>&1
 # 예: 경로 /var/www/exment 아래의 Exment를 매일 3:00에 실행하는 경우
 0 3 * * * cd /var/www/exment; bash ExmentAutoUpdate.bash >> storage/logs/ExmentAutoUpdate.log  2>&1
 ~~~

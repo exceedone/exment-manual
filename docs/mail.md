@@ -44,7 +44,8 @@ To edit a template, click the [Edit] link in its row.
 ### Delete
 To delete a template, click the [Delete] link in its row.  
 ![Notification template screen](img/mail/mail_delete.png)
-**<span style="color: red; ">Note: a template that is already set on a notification screen cannot be deleted.</span>**
+**<span style="color: red; ">Note: a template that is already set on a notification screen cannot be deleted.</span>**  
+Templates that Exment itself uses (such as password reset and workflow notifications) cannot be deleted either.
 
 ## Attached files and custom attached files
 When a notification is sent by mail, the files set in the notification template can be attached and sent.  

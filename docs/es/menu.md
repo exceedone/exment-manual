@@ -106,7 +106,8 @@ Es la URI que se abre al hacer clic.
 
 - Si el tipo de menú es "URL personalizada": escriba la URI que se abre al hacer clic.  
 ※La URL de la página que se abre de verdad es la siguiente.
-http(s)://(URL de Exment)/(URI escrita)
+http(s)://(URL de Exment)/(URI escrita)  
+Para abrir otro sitio, escriba su URL tal cual, empezando por `https://` (se abre en una pestaña nueva).  
 ![Pantalla del menú](../img/menu/menu_new8.png)
 
 > En los sitios cuya primera instalación se hizo con una versión anterior a la v3.0.2, el máximo de caracteres que se podía registrar en la URI estaba puesto en menos de 50. Para registrar una URI con más caracteres, siga [Corrección de error: la URL del menú admite hasta 50 caracteres](/patch/menu_uri_length) (inglés).
@@ -158,5 +159,7 @@ Para editar un menú, haga clic en el enlace [Editar] de su fila.
 ### Eliminar
 Para eliminar un menú, haga clic en el enlace [Eliminar] de su fila.  
 ![Pantalla del menú](../img/menu/menu_delete.png)
+
+Al eliminar un menú superior, se eliminan también los menús que contiene. Saque antes de él los menús que quiera conservar. Al eliminar un menú no se eliminan la tabla ni sus datos.
 
 > En los sitios instalados antes de la v7.2.1, **Registro de operaciones** no se muestra entre los elementos del menú. Si lo necesita, configúrelo desde la lista. En los sitios instalados de nuevo con la v7.2.1 o posterior, se muestra en "Configuración: usuarios y permisos".

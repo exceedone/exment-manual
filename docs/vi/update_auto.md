@@ -85,7 +85,7 @@ Màn hình thiết lập Cron xuất hiện, hãy ghi nội dung sau.
 ~~~
 
 ###Thêm nội dung dưới đây
-(phút chạy) (giờ chạy) * * * cd /(thư mục gốc của Exment); bash ExmentAutoUpdate.bash
+(phút chạy) (giờ chạy) * * * cd /(thư mục gốc của Exment); bash ExmentAutoUpdate.bash >> storage/logs/ExmentAutoUpdate.log 2>&1
 # Ví dụ: chạy Exment nằm trong đường dẫn /var/www/exment vào 3:00 mỗi ngày
 0 3 * * * cd /var/www/exment; bash ExmentAutoUpdate.bash >> storage/logs/ExmentAutoUpdate.log  2>&1
 ~~~

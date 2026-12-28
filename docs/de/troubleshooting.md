@@ -56,6 +56,8 @@ Eine der beiden folgenden Maßnahmen kann das Problem lösen.
 Legen Sie mit den folgenden Befehlen swap an (einen Bereich, in dem die Festplatte anstelle des Arbeitsspeichers verwendet wird, wenn dieser nicht ausreicht) und führen Sie dann die Installation oder Aktualisierung noch einmal aus.  
 ※Stellen Sie den Befehlen je nach Umgebung "sudo" voran.
 
+In diesem Beispiel entsteht eine 4 GB große Datei. Prüfen Sie zuerst mit `df -h` den freien Speicherplatz und mit `swapon --show` den aktuellen swap. Wenn `/swapfile` schon vorhanden ist, führen Sie diese Befehle nicht aus. Nach einem Neustart des Servers ist dieser swap nicht mehr aktiv. Wenn Sie ihn weiter verwenden möchten, ergänzen Sie in `/etc/fstab` die Zeile `/swapfile none swap sw 0 0`.
+
 ~~~
 dd if=/dev/zero of=/swapfile bs=2M count=2048
 chmod 600 /swapfile
@@ -160,14 +162,21 @@ Wenn Sie den Befehl composer update ausführen, kann ein Fehler wie der folgende
 
 #### Deaktivieren Sie in diesem Fall mit den folgenden Befehlen die API-Nutzung und erstellen Sie dann die Schlüssel von Laravel.
 
-```
-# Die API-Nutzung deaktivieren.
+1. Führen Sie in der Datenbank das folgende SQL aus (API-Nutzung deaktivieren).
+
+```sql
 UPDATE `systems` SET `system_value` = '0' WHERE `systems`.`system_name` = 'api_available';
+```
 
-# Die Schlüssel von Laravel erstellen
-php artisan passport:keys	
+2. Führen Sie im Ordner von Exment den folgenden Befehl aus (Schlüssel von Laravel erstellen).
 
-# Die API-Nutzung aktivieren.
+```
+php artisan passport:keys
+```
+
+3. Führen Sie in der Datenbank das folgende SQL aus (API-Nutzung aktivieren).
+
+```sql
 UPDATE `systems` SET `system_value` = '1' WHERE `systems`.`system_name` = 'api_available';
 ```
 
@@ -222,7 +231,7 @@ extension=zip
 
 
 
-### Nach der ersten Installation tritt beim Aufruf der Verwaltungsseite der Fehler „SQLSTATE[HY000][202] Permission denied“ auf
+### Nach der ersten Installation tritt beim Aufruf der Verwaltungsseite der Fehler „SQLSTATE[HY000][2002] Permission denied“ auf
 Wenn Apache auf MySQL zugreift, kann eine Einstellung von SELinux (einer Sicherheitsfunktion von Linux) nötig sein.  
 Wenn dieser Fehler auftritt, führen Sie bitte den folgenden Befehl aus.
 

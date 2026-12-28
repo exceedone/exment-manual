@@ -377,6 +377,8 @@ Setzen Sie dafür in den Optionseinstellungen „Einstellungen für automatische
 
 ![Bildschirm der benutzerdefinierten Tabellen](../img/table/table_extended_share7.png)
 
+Bei YES werden beim Aktualisieren der Daten auch diejenigen aus der Freigabe entfernt, mit denen Sie die Daten von Hand geteilt haben. Die Einstellung wirkt, wenn unter „Einstellungen für automatisches Teilen von Daten“ mindestens eine Zeile mit dem Auslöser „Aktualisiert“ vorhanden ist. Der Benutzer, der aktualisiert hat, und dessen Organisationen werden nicht entfernt.
+
 
 ### Vorgänge über die Oberfläche sperren
 

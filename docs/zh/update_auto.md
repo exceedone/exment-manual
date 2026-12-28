@@ -85,7 +85,7 @@ crontab -e
 ~~~
 
 ###添加下面的内容
-(执行的分) (执行的时) * * * cd /(Exment的根目录); bash ExmentAutoUpdate.bash
+(执行的分) (执行的时) * * * cd /(Exment的根目录); bash ExmentAutoUpdate.bash >> storage/logs/ExmentAutoUpdate.log 2>&1
 # 例：每天 3:00 执行路径 /var/www/exment 下的 Exment 时
 0 3 * * * cd /var/www/exment; bash ExmentAutoUpdate.bash >> storage/logs/ExmentAutoUpdate.log  2>&1
 ~~~

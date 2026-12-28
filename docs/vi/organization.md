@@ -45,6 +45,8 @@ Khi muốn sửa tổ chức, hãy nhấp vào liên kết [Chỉnh sửa] ở d
 ### Xóa
 Khi muốn xóa tổ chức, hãy nhấp vào liên kết [Xóa] ở dòng tương ứng.  
 
+Khi xóa tổ chức, người dùng không bị xóa. Khi xóa hoàn toàn, tổ chức đó bị bỏ khỏi các nhóm vai trò và khỏi tổ chức trực thuộc của người dùng. Hãy xem trước "[Những nơi sử dụng tổ chức](?id=những-nơi-sử-dụng-tổ-chức)" ở dưới để kiểm tra những nơi đang dùng.
+
 ## Những nơi sử dụng tổ chức
 Tổ chức đã đăng ký có thể dùng ở các nơi sau.
 

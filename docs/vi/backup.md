@@ -448,7 +448,7 @@ Cũng có thể đặt tệp sao lưu ở nơi khác. Nếu đặt ở nơi khá
 
 ![Cảnh báo về view (nhật ký thực thi)](img/backup/view_unreadable.png)
 
-Trên MySQL và MariaDB, view của cơ sở dữ liệu lưu người dùng đã tạo ra nó (DEFINER). Ở site đã chuyển sang máy chủ khác hoặc người dùng cơ sở dữ liệu khác, người dùng đó có thể không tồn tại và view không đọc được. Từ v7.3.3, các view được kiểm tra trước khi sao lưu, và view không đọc được sẽ hiển thị cảnh báo. Việc sao lưu vẫn tiếp tục mà không gồm view (từ v7.2.9, bản sao lưu không gồm view).
+Trên MySQL và MariaDB, view của cơ sở dữ liệu lưu người dùng đã tạo ra nó (DEFINER). Ở site đã chuyển sang máy chủ khác hoặc người dùng cơ sở dữ liệu khác, người dùng đó có thể không tồn tại và view không đọc được. Từ v7.3.3, các view được kiểm tra trước khi sao lưu, và view không đọc được sẽ hiển thị cảnh báo. Việc sao lưu vẫn tiếp tục mà không gồm view (từ v7.2.10, bản sao lưu không gồm view).
 
 - **View của Exment** (`view_workflow_start`, `view_workflow_value_unions`): màn hình quy trình có thể không mở được. Chạy lệnh sau trên máy chủ để tạo lại view bằng người dùng cơ sở dữ liệu hiện tại.
 

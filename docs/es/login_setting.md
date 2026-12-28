@@ -86,10 +86,11 @@ Puede restablecer la contraseña de un usuario con un comando.
 - El administrador del sistema ejecuta el siguiente comando en la consola.
 
 ~~~
-php artisan exment:resetpassword --email=foobar@test.com --password=P@ssw0rd!
+php artisan exment:resetpassword --email=user@example.com --password=P@ssw0rd!
 ~~~
 
-- Este comando pone la contraseña "P@ssw0rd!" al usuario cuya dirección de correo electrónico es "foobar@test.com".
+- Este comando pone la contraseña `P@ssw0rd!` al usuario cuya dirección de correo electrónico es `user@example.com`.
+- Una contraseña escrita en el comando puede quedar en el historial de comandos del servidor. Si no lo desea, use `--random=1`, descrito más abajo.
 
 
 ### Argumentos del comando
@@ -142,8 +143,8 @@ php artisan exment:resetpassword --id=1 --password=P@ssw0rd!
 # Ejemplo: poner una contraseña al azar al usuario con código de usuario "user1" y enviarla por correo
 php artisan exment:resetpassword --user_code=user1 --random=1 --send=1
 
-# Ejemplo: poner una contraseña al azar al usuario con dirección de correo electrónico "foobar@test.com"
-php artisan exment:resetpassword --email=foobar@test.com --random=1
+# Ejemplo: poner una contraseña al azar al usuario con dirección de correo electrónico "user@example.com"
+php artisan exment:resetpassword --email=user@example.com --random=1
 Se ha restablecido la contraseña. Contraseña nueva: XXXXXXXXXX #La contraseña cambiada se muestra en la consola
 ~~~
 

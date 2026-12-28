@@ -492,7 +492,7 @@ Especially on rental servers, **FTP and so on may be restricted by the settings 
 
 ![The warning of a view (the record of the run)](img/backup/view_unreadable.png)
 
-On MySQL and MariaDB, a view of the database keeps the user who made it (DEFINER). On a site moved to another server or another database user, that user may not exist, and the view cannot be read. From v7.3.3, the views are checked before a backup, and a warning is shown for a view that cannot be read. The backup goes on without the views (since v7.2.9, a backup does not include the views).
+On MySQL and MariaDB, a view of the database keeps the user who made it (DEFINER). On a site moved to another server or another database user, that user may not exist, and the view cannot be read. From v7.3.3, the views are checked before a backup, and a warning is shown for a view that cannot be read. The backup goes on without the views (since v7.2.10, a backup does not include the views).
 
 - **A view of Exment** (`view_workflow_start`, `view_workflow_value_unions`): the workflow screens may not open. Run the following command on the server to make the views again as the current database user.
 

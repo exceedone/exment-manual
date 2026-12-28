@@ -143,6 +143,8 @@ Löschen Sie den Einstellungswert EXMENT_DEBUG_MODE_SCHEDULE, außer wenn Sie de
 
 ### Befehl direkt ausführen
 Wenn Benachrichtigung oder Sicherung nicht richtig laufen, können Sie auch den Zeitplan-Befehl von Exment selbst ausführen und so prüfen.  
+**Beim Ausführen werden passende Benachrichtigungen tatsächlich gesendet, und auch die Sicherung startet tatsächlich.** Führen Sie den Befehl zu einer Zeit aus, die die Benutzer wenig beeinträchtigt.
+
 Führen Sie den folgenden Befehl aus.
 
 ```

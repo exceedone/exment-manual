@@ -106,7 +106,8 @@ Die URI, die beim Klick geöffnet wird.
 
 - Menütyp „Benutzerdefinierte URL“: Tragen Sie die URI ein, die beim Klick geöffnet wird.  
 ※ Die URL der Seite, die tatsächlich geöffnet wird, lautet wie folgt.
-http(s)://(URL von Exment)/(eingetragene URI)
+http(s)://(URL von Exment)/(eingetragene URI)  
+Um eine andere Website zu öffnen, tragen Sie deren vollständige URL ein, die mit `https://` beginnt (sie wird in einem neuen Tab geöffnet).  
 ![Seite des Menüs](../img/menu/menu_new8.png)
 
 > Bei Websites, deren Erstinstallation mit einer Version vor v3.0.2 erfolgte, war die Obergrenze für die Zeichenzahl der URI auf unter 50 Zeichen eingestellt. Um eine längere URI zu registrieren, gehen Sie nach [Fehlerbehebung: URL des Menüs auf 50 Zeichen begrenzt](/patch/menu_uri_length) (Englisch) vor.
@@ -158,5 +159,7 @@ Um ein Menü zu bearbeiten, klicken Sie in seiner Zeile auf den Link [Bearbeiten
 ### Löschen
 Um ein Menü zu löschen, klicken Sie in seiner Zeile auf den Link [Löschen].  
 ![Seite des Menüs](../img/menu/menu_delete.png)
+
+Wenn Sie ein übergeordnetes Menü löschen, werden auch die Menüs darin gelöscht. Verschieben Sie Menüs, die Sie behalten möchten, vorher nach außen. Tabellen und Daten werden beim Löschen eines Menüs nicht gelöscht.
 
 > Bei Websites, die vor v7.2.1 installiert wurden, erscheint die **Liste des Betriebsprotokolls** nicht unter den Menüeinträgen. Richten Sie sie bei Bedarf über die Liste ein. Bei Websites, die ab v7.2.1 neu installiert wurden, steht sie unter „Einstellungen: Benutzer & Berechtigungen“.

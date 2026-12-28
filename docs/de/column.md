@@ -331,7 +331,7 @@ Eine verschlüsselte Spalte kann nicht für Teilsuche, Sortierung, Summen, Diagr
 - **Um einen Wert zu ändern, geben Sie den ganzen neuen Wert ein.** Ein anderer maskierter Wert (z. B. `****0000`) macht die Zeile zu einem Fehler.
 
 ### Schlüssel wechseln
-Erzeugen Sie mit `exment:data-key generate` einen neuen Schlüssel, setzen Sie ihn an den Anfang von `DATA_ENCRYPTION_KEYS` und führen Sie `php artisan exment:data-key rotate` aus. `php artisan exment:data-key status` zeigt die Anzahl der Werte je Schlüssel. Entfernen Sie einen alten Schlüssel erst bei 0.
+Erzeugen Sie mit `exment:data-key generate` einen neuen Schlüssel, setzen Sie ihn an den Anfang von `DATA_ENCRYPTION_KEYS` und führen Sie `php artisan exment:data-key rotate` aus. `php artisan exment:data-key status` zeigt die Anzahl der Werte je Schlüssel. Entfernen Sie einen alten Schlüssel erst bei 0. Zum Wiederherstellen einer früheren Sicherung brauchen Sie jedoch auch den damaligen alten Schlüssel (in `DATA_ENCRYPTION_KEYS` zuerst der aktuelle, danach der alte Schlüssel). Eine Sicherung enthält die Schlüssel nicht. Bewahren Sie den alten Schlüssel an einem anderen sicheren Ort auf, solange Sie frühere Sicherungen behalten.
 
 Führen Sie auch den Befehl `rotate` im [Wartungsmodus](/de/maintenance) aus, während niemand Daten speichert: Was währenddessen gespeichert wird, kann auf den früheren Wert zurückfallen.
 

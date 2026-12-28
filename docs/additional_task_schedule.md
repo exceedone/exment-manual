@@ -143,6 +143,8 @@ Remove the setting value EXMENT_DEBUG_MODE_SCHEDULE except when you are checking
 
 ### Run the command directly
 When notifications or backups do not work correctly, you can also run the schedule command of Exment yourself to check.  
+**When you run it, notifications that match are really sent, and the backup really starts.** Run it at a time that has little effect on the users.
+
 Run the following command.
 
 ```

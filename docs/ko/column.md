@@ -331,7 +331,7 @@ YES로 하면 검색 바에 문자열을 넣어 검색을 할 때 검색 대상�
 - **값을 바꿀 때는 새 값을 전부 입력하세요.** 지금 값과 다른 가린 형태(예: `****0000`)를 넣으면 그 행은 오류가 됩니다.
 
 ### 키 교체
-`exment:data-key generate` 로 새 키를 만들어 `DATA_ENCRYPTION_KEYS` 의 맨 앞에 넣고, `php artisan exment:data-key rotate` 를 실행합니다. `php artisan exment:data-key status` 로 키별 값의 수를 알 수 있습니다. 오래된 키는 수가 0 이 된 뒤에 지우세요.
+`exment:data-key generate` 로 새 키를 만들어 `DATA_ENCRYPTION_KEYS` 의 맨 앞에 넣고, `php artisan exment:data-key rotate` 를 실행합니다. `php artisan exment:data-key status` 로 키별 값의 수를 알 수 있습니다. 오래된 키는 수가 0 이 된 뒤에 지우세요. 다만 이전에 만든 백업을 복원할 때는 그때의 오래된 키도 필요합니다(`DATA_ENCRYPTION_KEYS` 의 맨 앞에 지금의 키, 그 뒤에 오래된 키를 씁니다). 백업에는 키가 들어 있지 않습니다. 이전 백업을 남겨 두는 동안에는 오래된 키를 안전한 다른 곳에 보관하십시오.
 
 `rotate` 명령도 [유지보수 모드](/ko/maintenance)로 하고, 아무도 데이터를 저장하지 않는 동안에 실행하십시오. 실행 중에 저장한 내용이 이전 값으로 돌아갈 수 있습니다.
 

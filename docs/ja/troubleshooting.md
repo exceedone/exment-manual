@@ -131,6 +131,8 @@ Fatal error: Allowed memory size of XXXXXXXX bytes exhausted
 次のコマンドでswap(メモリ不足時に、ディスクをメモリの代わりに使用する領域)を作成してから、もう一度インストールやアップデートを行ってください。  
 ※環境に応じて、コマンドの頭に"sudo"を追加してください。
 
+この例では、4 GB のファイルを作ります。先に `df -h` で空き容量を、`swapon --show` で今の swap を確かめてください。`/swapfile` がすでにあるときは、この手順を行わないでください。サーバーを再起動すると、この swap は外れます。続けて使うときは、`/etc/fstab` に `/swapfile none swap sw 0 0` の行を足してください。
+
 ~~~
 dd if=/dev/zero of=/swapfile bs=2M count=2048
 chmod 600 /swapfile
@@ -235,14 +237,21 @@ composer updateコマンドの実行時に、次のようなエラーが発生�
 
 #### この場合、以下のコマンドで、API利用を無効化してから、Laravelのキーを作成してください。
 
-```
-# API利用を無効化する。
+1. データベースで、次の SQL を実行します（API利用を無効化）。
+
+```sql
 UPDATE `systems` SET `system_value` = '0' WHERE `systems`.`system_name` = 'api_available';
+```
 
-# Laravelのキーを作成する
-php artisan passport:keys	
+2. Exment のフォルダーで、次のコマンドを実行します（Laravelのキーを作成）。
 
-# API利用を有効化する。
+```
+php artisan passport:keys
+```
+
+3. データベースで、次の SQL を実行します（API利用を有効化）。
+
+```sql
 UPDATE `systems` SET `system_value` = '1' WHERE `systems`.`system_name` = 'api_available';
 ```
 

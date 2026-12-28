@@ -2,6 +2,8 @@
 Examples of workflow settings, for the system administrators who build workflows. Choose the example closest to the flow you want to make, and enter it as shown.  
 For the meaning of each item, see [Workflow settings](/workflow_setting).
 
+In every example, after you enter up to Step2 and save, do "[What to do after the settings](?id=what-to-do-after-the-settings)" to make the workflow usable.
+
 | The flow you want to make | Example |
 |---|---|
 | A simple flow: apply, then approve or reject | [Apply → Approve / Reject](#example1) |
@@ -20,8 +22,8 @@ For the meaning of each item, see [Workflow settings](/workflow_setting).
 How to set a simple flow where data is applied for, and approved or rejected.
 
 ![Workflow screen](img/workflow/workflow1.png)  
-- A user applies to the administration department
-- The administration department approves the application, or rejects it
+- A user applies to the administration group
+- The administration group approves the application, or rejects it
 - Approved data cannot be modified afterwards
 
 <figure class="dg" data-dg="workflow_example" role="group" aria-label="The flow of Apply → Approve / Reject">
@@ -143,7 +145,10 @@ Cannot Edit Data: "YES"
 - **Action setting, 1st row**  
 Action Name: "Apply"  
 Before Status: "Not applied"  
-Action Setting > After Status: see the image below  
+Action Setting > After Status: set the following two conditions.
+
+- Condition 1: "Applying to general manager". "Amount", "Greater than or equal to the search value", "100000"
+- Condition 2 (check it to use it): "Applying to section manager". "Amount", "Less than search value", "100000"
 
 ![Workflow screen](img/workflow/workflow_example2_3.png)  
 >When the column type of a condition item is "Select (from the list of values in another table)", the text shown as the condition value can be changed in the [Headline display column setting](/table?id=heading-display-column-setting).
@@ -461,6 +466,12 @@ Option Setting > Condition to advance to next status : "1 or more people execute
 Option Setting > Comment : "Nullable"  
 Option Setting > Special action : checked  
 
+
+## What to do after the settings
+In every example, do the following two things after Step2. Otherwise, the action buttons do not appear on the data screen.
+
+1. Click [Setting Complete] at the top right of the workflow setting page ([Setup completed](/workflow_setting?id=setup-completed)). After that, you cannot add, delete or reorder the statuses, so check the statuses first.
+2. In the usage settings, check "Available" for the table that uses the workflow, and save ([Step4.Usage settings](/workflow_setting?id=step4-usage-settings)).
 
 ## Common problems
 | Problem | Where to look |
