@@ -1,5 +1,6 @@
 # Pasos de la instalación (instalación manual)
 Estos son los pasos para instalar Exment a mano, comando por comando.  
+※ Si no sabe cuál elegir, recomendamos la [instalación sencilla](/es/quickstart_easy) desde el zip. No necesita composer.  
 ※ Esta página describe la instalación de Exment v7.0.0 o posterior. En Exment v6.x o anterior (Laravel10.X, con laravel-admin como biblioteca de la pantalla de administración), la versión de Laravel y los paquetes que se instalan son distintos. Para ver las diferencias entre v6.x y v7.0.0, consulte [Pasos de actualización v7.0.0](/update/v7_0_0) (inglés).  
 
 ## Resumen de la instalación

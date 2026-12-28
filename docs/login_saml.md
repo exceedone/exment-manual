@@ -21,6 +21,8 @@ Before you add a provider on the login setting screen, you need to run commands 
 composer require -W onelogin/php-saml:^4.6 robrichards/xmlseclibs:^4.0.2 laravel/socialite:5.30.0
 ~~~
 
+> ※As of 2026/12/28, with Composer 2.9 or later this command stops with "security advisories" for `robrichards/xmlseclibs`, so the SAML packages cannot be newly installed. The fixed version is robrichards/xmlseclibs 5.0.3, but the current onelogin/php-saml (4.6.0) works only with version 4: there is no combination with the fixed version yet. To update a site that already has the SAML packages, see [Update](/update).
+
 > ※Give `laravel/socialite:5.30.0` with it. robrichards/xmlseclibs 4, which onelogin/php-saml 4.6 uses, works only with phpseclib 3, while laravel/socialite 5.30.1 and later work only with phpseclib 4. Without it, the command stops with "Your requirements could not be resolved" on a site that has laravel/socialite 5.30.1 or later (such as a newly installed site). guzzlehttp/guzzle becomes 7.x then.
 
 > ※This command is for Exment v7.3.10 and v7.2.14 or later. Earlier versions used `aacotroneo/laravel-saml2`. Sites that use SAML on an earlier version switch to onelogin/php-saml 4.6 with the steps of [Update](/update).

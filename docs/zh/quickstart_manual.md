@@ -1,5 +1,6 @@
 # 安装步骤（手动安装）
 这是用命令一步一步手动安装 Exment 的步骤。  
+※如果不确定用哪种方法，建议使用 zip 的[简易安装](/zh/quickstart_easy)，不需要 composer。  
 ※本页是 Exment v7.0.0 以后的安装步骤。在 Exment v6.x 以前（Laravel10.X，管理页面的库是 laravel-admin），Laravel 的版本、要安装的软件包等不同。关于 v6.x 和 v7.0.0 的不同，请看[更新步骤 v7.0.0](/update/v7_0_0)（英语）。  
 
 ## 安装的流程
