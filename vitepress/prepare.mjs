@@ -215,21 +215,6 @@ for (const [lang, file] of [['/', join(docs, '_sidebar.md')], ['/ja/', join(docs
 // the pages of the trial
 if (existsSync(overlay)) {
   cpSync(overlay, src, { recursive: true })
-  const tasks = join(overlay, 'tasks.json')
-  if (existsSync(tasks)) {
-    // "what you want to do" comes first in the sidebar, for a language whose home page does not have it
-    const t = JSON.parse(readFileSync(tasks, 'utf8'))
-    // Vietnamese: its page when there is one, the English one when not
-    for (const item of t['/vi/']?.items ?? []) {
-      if (existsSync(join(src, 'vi', item.link.replace(/^\//, '') + '.md'))) {
-        item.link = '/vi' + item.link
-      }
-    }
-    for (const lang of Object.keys(t)) {
-      bars[lang] = [t[lang], ...(bars[lang] || [])]
-    }
-    rmSync(join(src, 'tasks.json'))
-  }
 }
 
 mkdirSync(join(here, '.vitepress'), { recursive: true })
