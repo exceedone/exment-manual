@@ -8,7 +8,7 @@
 | [영업 (CRM・SFA)](/ko/feature_sales) | 고객·담당자·영업 기회·견적·수주·납품·청구·입금·활동, 영업 대시보드 | [영업(ExmentCRM)](/ko/plugin_crm)·[장표(ExmentSales)](/ko/plugin_sales) |
 | [자산 관리](/ko/pack_asset) | 자산·대여·재고 조사·신청·보수 | [자산 관리](/ko/plugin_assets)·[총무](/ko/plugin_ga) |
 | [계약 관리](/ko/pack_contract) | 계약·개정과 각서·종료와 해지의 기한 | [총무](/ko/plugin_ga) |
-| [총무](/ko/pack_general)(Exment 7.4) | 시설·비품의 예약·점검 일정·신고와 갱신의 기한 | [총무](/ko/plugin_ga) |
+| [총무](/ko/pack_general)(Exment 8.0) | 시설·비품의 예약·점검 일정·신고와 갱신의 기한 | [총무](/ko/plugin_ga) |
 | [인사](/ko/pack_hr) | 직원 명부·입사·퇴사 절차·할 일 | [인사](/ko/plugin_hr) |
 | [신청・승인](/ko/pack_request) | 품의·경비 정산·출장·지급·휴가 | [신청과 승인](/ko/plugin_requests) |
 

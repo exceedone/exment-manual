@@ -177,3 +177,5 @@ Follow the procedure [here](https://docs.microsoft.com/en-us/sql/connect/php/ins
     - Database : the name of the database you created
     - User Name : the user name you created
     - Password : the password of the user you created
+
+- **SQL Server with a self-signed certificate**: ODBC Driver 18 checks the certificate of the server. To connect to a SQL Server with a self-signed certificate (as the SQL Server container of docker-exment), put `DB_TRUST_SERVER_CERTIFICATE=true` in `.env`. If the line `'trust_server_certificate' => env('DB_TRUST_SERVER_CERTIFICATE', 'false'),` of `sqlsrv` in `config/database.php` is commented out with `//`, remove the `//`. While it is commented out, the setting is not used and the installation stops with "certificate verify failed".

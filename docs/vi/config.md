@@ -478,8 +478,8 @@ Chi tiết vui lòng xem [tại đây](/vi/mailsend_setting).
 
 #### Thời gian bỏ qua thông báo email liên tiếp (phút)
 - Khóa thiết lập : EXMENT_NOTIFY_SAVED_SKIP_MINUTES
-- Giá trị mặc định : 5
-- Vai trò : Với thông báo email khi tạo mới hoặc cập nhật dữ liệu, nếu cùng một dữ liệu được cập nhật liên tiếp thì email từ lần thứ 2 trở đi bị bỏ qua. Đây là thời gian (phút) để xác định các thông báo liên tiếp đó.
+- Giá trị mặc định : 0 (không bỏ qua; mỗi lần lưu đều gửi thông báo)
+- Vai trò : Với thông báo email khi tạo mới hoặc cập nhật dữ liệu, nếu cùng một dữ liệu được cập nhật liên tiếp thì email từ lần thứ 2 trở đi bị bỏ qua. Đây là thời gian (phút) để xác định các thông báo liên tiếp đó. Muốn bỏ qua thì đặt giá trị trong `.env` (ví dụ `EXMENT_NOTIFY_SAVED_SKIP_MINUTES=5`).
 
 #### Mã hóa tệp đính kèm của email
 - Khóa thiết lập : EXMENT_ARCHIVE_MAIL_ATTACHMENT
@@ -973,6 +973,11 @@ Chi tiết vui lòng xem [công việc chờ xử lý](/vi/workflow_task?id=thô
 - Khóa thiết lập : EXMENT_EXPORT_APPEND_CSV_BOM
 - Giá trị mặc định : false
 - Vai trò : Khi đặt là true, BOM được thêm khi xuất dữ liệu CSV. (Mở bằng Excel cũng không bị lỗi hiển thị ký tự.)
+
+#### Số dòng đọc mỗi lần khi xuất
+- Khóa thiết lập : EXMENT_EXPORT_BATCH_SIZE
+- Giá trị mặc định : 1000
+- Vai trò : Số dòng mà việc xuất toàn bộ dữ liệu đọc và ghi mỗi lần. Định dạng CSV được ghi vào tệp theo từng số dòng này, nên bộ nhớ sử dụng vẫn nhỏ ngay cả với bảng có nhiều dòng. Thông thường không cần đổi. Đặt là 0 thì quay về cách đọc trước đây (mỗi lần 100 dòng).
 
 #### Số dòng tối đa khi nhập từ màn hình
 - Khóa thiết lập : EXMENT_IMPORT_MAX_ROW_COUNT

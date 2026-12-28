@@ -20,19 +20,27 @@ The order of the work is as follows.
 ![Screen of a site for end users](ja/img/public_site/public_site1.png)
 
 ## Checking the access
-You can access the site for end users even after Exment has been set up.
+You can access the site for end users even after Exment has been set up. Put the site for end users at "/", and the screens of Exment at a URL other than "/".
 
 | End of the URL | Site that opens |
 |---|---|
-| "/admin" | The administrator site (Exment) |
+| "/app" | The screens of Exment (a site newly installed with the setup screen of v8.0) |
+| "/admin" | The screens of Exment (a site installed before v7.2.1, or a site whose `ADMIN_ROUTE_PREFIX` is set to "admin") |
 | "/" | The site for end users |
 
-- To put the site for end users at "/", set `ADMIN_ROUTE_PREFIX` in `.env` to "admin". This is because, in a new installation of v7.2.1 or later, Exment is at "/" by default. See [Change / delete "admin" included in URL](/additional_prefix) for details.
+Where the screens of Exment are depends on the version the site was installed with.
+
+- **A site newly installed with the setup screen of v8.0**: the screens of Exment are at "/app" (`ADMIN_ROUTE_PREFIX=app`). At first, however, opening "/" moves on to "/app" (on a site whose `.env` has `EXMENT_MANAGE_ROUTE_PREFIX`). To put the site for end users at "/", set `EXMENT_MANAGE_ROUTE_PREFIX=` (empty) in `.env`. In v8.0 this value only decides whether "/" moves on to "/app": with it empty, the screens of Exment, the settings and the login stay at "/app" (the login is "/app/auth/login"; the settings screens are under "/app/system" and so on, not "/app/manage"). If you use the config cache, run `php artisan config:clear` afterward. Also, the API is at "/api" and "/oauth", so on the site for end users, do not use URLs that start with these or with the words that Exment uses (`publicform`, `forms`, `install`, `files` and so on).
+- **A site updated to v8.0**: the URLs stay as they were before the update.
+  - On a site newly installed with v7.2.1 to v7.3, the screens of Exment are at "/". To put the site for end users at "/", set `ADMIN_ROUTE_PREFIX` in `.env` to "admin" or the like. The login is then "/admin/auth/login". The API moves too, to "/admin/api" and "/admin/oauth"; to keep it at "/api" and "/oauth", also write `EXMENT_API_ROUTE_PREFIX=` (empty). Do not write `EXMENT_MANAGE_ROUTE_PREFIX` (with it, "/" moves on to the screens of Exment).
+  - On a site installed before v7.2.1, the screens of Exment are at "/admin". "/" can be used for the site for end users as it is.
+
+See [Change / delete "admin" included in URL](/additional_prefix) for details.
 
 ■ Endpoint "/"
 ![Screen of a site for end users](ja/img/public_site/public_site2.png)
 
-■ Endpoint "/admin"
+■ Endpoint "/admin" (the screens of Exment; the same screens on a site at "/app")
 ![Screen of a site for end users](ja/img/public_site/public_site3.png)
 
 ## Making the pages
@@ -75,6 +83,8 @@ use Illuminate\Support\Facades\Route;
 ///// List page
 Route::get('/', [\App\Http\Controllers\IndexController::class, 'index']);
 ~~~
+
+Note: after you change the routes, the old routes may be served for up to about 2 seconds because of opcache (if you use the route cache, run `php artisan route:clear` or reload PHP-FPM).
 
 #### Controller
 Make IndexController.php in the app/Http/Controllers folder and write it as follows.
@@ -207,8 +217,11 @@ Make the data details screen. Add to the following three files.
 routes/web.php
 ~~~
 ///// Details page
-Route::get('/{id}', [\App\Http\Controllers\IndexController::class, 'show']);
+Route::get('/{id}', [\App\Http\Controllers\IndexController::class, 'show'])
+    ->where('id', '^(?!app|api|oauth|admin|publicformapi).*$');
 ~~~
+
+The `where` keeps one-segment URLs such as "/api", "/admin" and "/publicformapi" from being caught by the site for end users (without it, old "/admin" links would also not move on to "/app").
 
 
 app/Http/Controllers/IndexController.php (add below the index function)

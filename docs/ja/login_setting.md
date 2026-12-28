@@ -1,6 +1,6 @@
 # ログイン設定
 Exment へのログインに関する設定を行うページです。システム管理者向けのページです。  
-パスワードのルール（パスワードポリシー）、ログイン画面の表示、2段階認証、SSO（外部サービスのアカウントによるログイン）を、「ログイン設定」画面で設定します。  
+パスワードのルール（パスワードポリシー）、ログイン画面の表示、二要素認証、SSO（外部サービスのアカウントによるログイン）を、「ログイン設定」画面で設定します。  
 コマンドでパスワードをリセットする方法も、このページで説明します。
 
 > SSO（OAuth・SAML・LDAP）の設定は、[ログイン設定(SSO)](/ja/login_sso)をご覧ください。
@@ -12,16 +12,16 @@ Exment へのログインに関する設定を行うページです。システ�
 | Google・Microsoft などのアカウントでログインしたい | OAuth | [シングルサインオン(OAuth)](/ja/login_oauth) |
 | 会社の認証サーバー（Keycloak・ADFS など）でログインしたい | SAML | [シングルサインオン(SAML)](/ja/login_saml) |
 | Active Directory の ID・パスワードでログインしたい | LDAP | [ログイン設定(LDAP)](/ja/login_ldap) |
-| パスワードに加えて、確認コードの入力を求めたい | 2段階認証（標準・LDAP の場合） | [2段階認証 システム設定](/ja/login_2factor_setting) |
+| パスワードに加えて、確認コードの入力を求めたい | 二要素認証（標準・LDAP の場合） | [二要素認証 システム設定](/ja/login_2factor_setting) |
 
 ログインの流れは次のとおりです。
 
 <svg class="flow" viewBox="0 0 760 290" role="img" aria-label="ログインの流れ">
-<title>ログイン画面から、標準と LDAP は ID とパスワードを入力し、設定している場合のみ 2段階認証を行う。OAuth と SAML はプロバイダの画面でログインして戻り、2段階認証は行わない。いずれも最後に Exment を利用できる</title>
+<title>ログイン画面から、標準と LDAP は ID とパスワードを入力し、設定している場合のみ 二要素認証を行う。OAuth と SAML はプロバイダの画面でログインして戻り、二要素認証は行わない。いずれも最後に Exment を利用できる</title>
 <defs><marker id="ls1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="head" d="M0 0L10 5L0 10z"/></marker></defs>
 <rect class="box" x="10" y="110" width="140" height="70" rx="8"/><text x="80" y="136">ログイン画面</text><text class="sub" x="80" y="158">/auth/login</text>
 <rect class="box" x="200" y="30" width="180" height="64" rx="8"/><text x="290" y="54">ID・パスワード</text><text class="sub" x="290" y="76">標準・LDAP</text>
-<rect class="box" x="430" y="30" width="150" height="64" rx="8"/><text x="505" y="54">2段階認証</text><text class="sub" x="505" y="76">設定時のみ</text>
+<rect class="box" x="430" y="30" width="150" height="64" rx="8"/><text x="505" y="54">二要素認証</text><text class="sub" x="505" y="76">設定時のみ</text>
 <rect class="box" x="200" y="196" width="180" height="64" rx="8"/><text x="290" y="220">プロバイダの画面</text><text class="sub" x="290" y="242">OAuth・SAML</text>
 <rect class="box main" x="620" y="110" width="130" height="70" rx="8"/><text x="685" y="136">Exment を利用</text><text class="sub" x="685" y="158">ダッシュボード</text>
 <path class="line" marker-end="url(#ls1)" d="M150 132C176 132 176 62 198 62"/>
@@ -29,16 +29,16 @@ Exment へのログインに関する設定を行うページです。システ�
 <path class="line" marker-end="url(#ls1)" d="M380 62H428"/>
 <path class="line" marker-end="url(#ls1)" d="M580 62C604 62 604 132 618 132"/>
 <path class="line" marker-end="url(#ls1)" d="M380 228C560 228 600 228 610 190L618 166"/>
-<text class="sub" x="500" y="246">2段階認証は行いません</text>
+<text class="sub" x="500" y="246">二要素認証は行いません</text>
 </svg>
 
-## 2段階認証
-Exment は、2段階認証に対応しています。  
+## 二要素認証
+Exment は、二要素認証に対応しています。  
 ユーザー情報を入力してログインしたあと、Eメールで届いたコード、または Google認証システムに表示されるコードを入力すると、Exment を利用できるようになります。  
-※2段階認証は、ログイン方式が「標準」「LDAP」の場合に利用できます。OAuth・SAML でログインした場合、2段階認証の画面は表示されません。
+※二要素認証は、ログイン方式が「標準」「LDAP」の場合に利用できます。OAuth・SAML でログインした場合、二要素認証の画面は表示されません。
 
-- [2段階認証 システム設定](/ja/login_2factor_setting)
-- [ログイン(2段階認証)](/ja/login_2factor)
+- [二要素認証 システム設定](/ja/login_2factor_setting)
+- [ログイン(二要素認証)](/ja/login_2factor)
 
 
 ## ログイン設定管理方法
@@ -46,7 +46,7 @@ Exment は、2段階認証に対応しています。
 2. 左メニューの「管理者設定」→「ログイン設定」を開きます。  
    URL は `http(s)://(ExmentのURL)/login_setting` です。
 
-> ※URL は、「/admin」が付かない標準の設定（v7.2.1 以降に新しくインストールしたサイト）の場合です。`.env` の `ADMIN_ROUTE_PREFIX` に値がある場合（以前のバージョンでインストールしたサイトでは「admin」）は、サイトの URL のあとにその値を付けてください（例：`http(s)://(ExmentのURL)/admin/login_setting`）。詳しくは[URLに含む「admin」の変更・削除](/ja/additional_prefix)をご覧ください。
+> ※URL は、頭の付かない形で書いています。v8.0 のセットアップの画面で新しく入れたサイトは `/app` を足します（例：`http(s)://(ExmentのURL)/app/login_setting`）。v7.2.1 より前に入れたサイトは `/admin` を足します（例：`http(s)://(ExmentのURL)/admin/login_setting`）。v7.2.1〜v7.3 で入れたサイトは、このままです。アップデートしても URL は変わりません。詳しくは[URLに含む「admin」の変更・削除](/ja/additional_prefix)をご覧ください。
 
 - v7.0以前は、初期状態では「ログイン設定」がメニューに表示されません。メニューに追加するには、「管理者設定」 > 「メニュー」ページを開き、「メニュー種類」で「システムメニュー」を選択します。「対象」に「ログイン設定」が表示されるので、選択して保存してください。
 
@@ -58,7 +58,7 @@ Exment は、2段階認証に対応しています。
 | --- | --- |
 | 上部の一覧 | SSO のプロバイダ（OAuth・SAML・LDAP）の一覧です。右上の［＋新規］で追加します（[ログイン設定(SSO)](/ja/login_sso)） |
 | 「詳細設定」 | パスワードポリシー・ログインページ設定・SSO設定（後述） |
-| 「2段階認証」 | `.env` で 2段階認証を有効にした場合のみ表示されます（[2段階認証 システム設定](/ja/login_2factor_setting)） |
+| 「二要素認証」 | `.env` で 二要素認証を有効にした場合のみ表示されます（[二要素認証 システム設定](/ja/login_2factor_setting)） |
 
 「詳細設定」の項目を変更したら、その枠の［送信］をクリックして保存します。
 
@@ -117,6 +117,18 @@ Exment は、2段階認証に対応しています。
 SSO のプロバイダが 1 件以上登録されている場合のみ表示されます。「既定のログインを表示する」「SSOログインにリダイレクト」「ログイン許可ドメイン」を設定します。  
 詳しくは[ログイン設定(SSO)](/ja/login_sso#sso設定)をご覧ください。
 
+
+### ログインの失敗の制限 (v8.0.0 以降)
+ログインに続けて失敗したとき、そのユーザー名と IP アドレスからのログインを止めます。
+
+|項目|内容|
+|---|---|
+|続けて失敗できる回数|この回数を続けて失敗すると止めます。3〜20 回（3 より小さい値は 3）|
+|止める時間（分）|止めたログインを、この分のあいだ受け付けません。5〜1440 分|
+
+- 空のときは、サーバーの設定（`.env` の `EXMENT_MAX_ATTEMPTS`・`EXMENT_DECAY_MINUTES`。初めは 5 回・60 分）のままです。欄の説明に、今の値が出ます。
+- ログイン画面・SSO・2 段階認証・API のパスワードでのトークンの、すべてに使います。
+- SaaS など、サーバーで決めているサイトでは、この欄は出ません。
 
 ### 新しい場所からのログイン (v7.3.0 以降)
 ふだんと違うIPアドレスからログインがあったとき、本人に知らせます。
@@ -226,9 +238,9 @@ php artisan exment:resetpassword --email=foobar@test.com --random=1
 | パスワードを忘れ、誰もログインできない | [パスワードリセットコマンド](?id=パスワードリセットコマンド)で、システム管理者のパスワードを再設定します |
 | 何度も間違えたあと、正しいパスワードでもログインできない | 時間をおいてから再度ログインします（初期値は 60 分）。設定は[その他](#その他)の `EXMENT_MAX_ATTEMPTS`・`EXMENT_DECAY_MINUTES` をご覧ください |
 | 新しいパスワードが受け付けられない | 「複雑なパスワード」と「パスワードの履歴件数」の設定を満たしているか |
-| 「2段階認証」の枠が表示されない | `.env` に `EXMENT_LOGIN_USE_2FACTOR=true` が設定されているか（[2段階認証 システム設定](/ja/login_2factor_setting)） |
+| 「二要素認証」の枠が表示されない | `.env` に `EXMENT_LOGIN_USE_2FACTOR=true` が設定されているか（[二要素認証 システム設定](/ja/login_2factor_setting)） |
 | SSO の設定を誤ってログインできない | [SSOログイン設定無効化](/ja/login_sso?id=ssoログイン設定無効化) |
 
 ## 次のページ
 - [ログイン設定(SSO)](/ja/login_sso)
-- [2段階認証 システム設定](/ja/login_2factor_setting)
+- [二要素認証 システム設定](/ja/login_2factor_setting)

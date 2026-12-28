@@ -32,6 +32,8 @@ Các mục của `config.json` đặt trong tệp zip của plugin. Exment đọ
 | all_user_enabled | | page, api, button, v.v. | Khi là `true`, tất cả người dùng đều dùng được |
 | requirement | | tất cả | Kiểm tra các thư viện cần thiết. [Chi tiết](/vi/plugin_quickstart) |
 | templates | | tất cả | Khi là `true`, cài cả các mẫu trong thư mục `templates`. [Chi tiết](/vi/plugin_quickstart) |
+| storage_column_ready | | tất cả | Từ 8.0. Khi là `true`, các bảng mới mà plugin này tạo sẽ theo "cách lưu của bảng mới" của trang (cột vật lý). Nếu không viết, bảng là JSON. [Chi tiết](#storage-column-ready-va-storage-mode) |
+| storage_mode | | tất cả | Từ 8.0. Khi là `json`, các bảng mà plugin này tạo luôn là JSON (mạnh hơn `storage_column_ready`) |
 
 - target_tables, event_triggers, label, icon, batch_hour, v.v. là giá trị ban đầu sau khi tải lên. Có thể đổi trên màn hình.
 - Plugin mới cài bắt đầu ở trạng thái bật. Plugin chỉ có loại batch bắt đầu ở trạng thái tắt.
@@ -40,6 +42,22 @@ Các mục của `config.json` đặt trong tệp zip của plugin. Exment đọ
 - Tệp Blade trong `resources/views` được đọc bằng `exment_(plugin_name ở dạng snake case)::`, và tệp ngôn ngữ trong `resources/lang` cũng bằng tên này. Trong lớp của page, dashboard, button, view và trang CRUD, viết `$this->pluginView('tên blade', $data)` thì đọc được Blade mà không cần viết tên này.
 - Khi chỉ có một loại, tệp lớp là `Plugin.php`. Khi có nhiều loại phân cách bằng dấu phẩy, viết một tệp cho mỗi loại, như `PluginPage.php`, `PluginBatch.php` (cài đặt riêng của plugin đặt trong `PluginSetting.php`; xem [PluginSettingBase](#pluginsettingbase)).
 - Migration của Laravel đặt trong `database/migrations` sẽ chạy khi tải plugin lên. Thông thường, [bảng tùy chỉnh](/vi/table) (trong mẫu) là đủ.
+
+### storage_column_ready và storage_mode
+Từ Exment 8.0, giá trị của bảng có thể được lưu cả trong cột vật lý (mỗi cột là một cột của cơ sở dữ liệu có kiểu riêng). Plugin ghi thẳng vào cơ sở dữ liệu có thể làm giá trị của cột vật lý bị sai, vì vậy bảng do plugin tạo chỉ dùng cột vật lý khi plugin khai báo là đã sẵn sàng.
+
+- Chỉ áp dụng cho **các bảng mới** mà plugin này tạo (mẫu trong `templates`, và mẫu được nhập bởi mã cài đặt hoặc nâng cấp của plugin).
+- Các bảng JSON đã có không thay đổi. Để chuyển sang cột vật lý, quản trị viên chuyển đổi trên màn hình chuyển đổi cách lưu.
+- Khi có `"storage_mode": "json"`, bảng là JSON kể cả khi có `storage_column_ready`.
+
+Trước khi viết `"storage_column_ready": true`, hãy kiểm tra tất cả các điểm sau.
+
+1. Plugin không ghi thẳng vào bảng dữ liệu tùy chỉnh (bảng có tên bắt đầu bằng `exm__`): không dùng `DB::table(...)->insert / update`, SQL thô, hay `JSON_SET` trên `value`.
+2. Mọi việc lưu đều qua model của Exment (`save()` của `CustomValue`) hoặc cách ghi hàng loạt của Exment (`ValueBulkWriter`).
+3. Việc chuyển dữ liệu hoặc nhập dữ liệu buộc phải chèn hàng trực tiếp thì cũng ghi cột vật lý bằng phép chiếu của Exment (`Exceedone\Exment\Services\Storage\Projection`), như việc chuyển dữ liệu của ExmentPM.
+4. Đã thử cài đặt, lưu, đọc, sắp xếp và lọc danh sách trên bảng dùng cột vật lý.
+
+Quản trị viên vẫn có thể chuyển đổi bảng do plugin chưa khai báo tạo ra. Khi đó, hãy hỏi tác giả để chắc rằng plugin không ghi thẳng vào bảng rồi mới chuyển đổi.
 
 ## PluginBase / Lớp dùng chung của plugin
 

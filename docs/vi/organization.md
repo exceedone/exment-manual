@@ -23,7 +23,7 @@ http(s)://(URL của Exment)/data/organization
 Danh sách các tổ chức hiện đang được đăng ký trong hệ thống sẽ được hiển thị.
 ![Màn hình quản lý tổ chức](../img/organization/organization2.png)  
 
-> Lưu ý: URL là theo thiết lập chuẩn không có "/admin" (site cài mới từ v7.2.1 trở đi). Nếu `ADMIN_ROUTE_PREFIX` trong `.env` có giá trị (site cài từ phiên bản trước là "admin"), hãy thêm giá trị đó sau URL của site (ví dụ: `http(s)://(URL của Exment)/admin/data/organization`). Chi tiết vui lòng xem [Thay đổi hoặc xóa "admin" trong URL](/vi/additional_prefix).
+> ※ URL được viết không có tiền tố. Site cài mới bằng màn hình thiết lập của v8.0 thì thêm `/app` (ví dụ: `http(s)://(URL của Exment)/app/data/organization`). Site cài trước v7.2.1 thì thêm `/admin` (ví dụ: `http(s)://(URL của Exment)/admin/data/organization`). Site cài bằng v7.2.1 đến v7.3 thì dùng nguyên như vậy. Cập nhật không làm thay đổi URL. Chi tiết vui lòng xem [Thay đổi hoặc xóa "admin" trong URL](/vi/additional_prefix).
   
 ※ Nếu đặt "EXMENT_SHOW_ORGANIZATION_TREE=true" trong [giá trị thiết lập](/vi/config), cấu trúc phân cấp sẽ được hiển thị.
 

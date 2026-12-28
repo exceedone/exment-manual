@@ -126,7 +126,8 @@ It looks at the setting values of the web server and so on, and shows a warning 
 This is the "Initial Data Installation" screen.
 
 1. If needed, decide these two:
-    - **Value in front of the URLs**: when empty, the URL of the site is the URL of Exment. With "admin" it is "(site URL)/admin" (the default of older versions). Letters, digits, "-" and "_" only. You can change it later with `ADMIN_ROUTE_PREFIX` in `.env` ([Change or remove "admin" in the URL](/additional_prefix)).
+    - **Prefixes of the URLs**: from v8.0.0 there are three fields: "Prefix of the public site" (empty at first), "Prefix of the screens" (`app` at first; e.g. (site URL)/app) and "Prefix of the admin screens" (`admin` at first; for now the admin screens are among the screens). The API is at `/api`. You can change them later in `.env` ([Change or remove "admin" in the URL](/additional_prefix)).
+    - **Value in front of the URLs** (up to v7.3): when empty, the URL of the site is the URL of Exment. With "admin" it is "(site URL)/admin" (the default of older versions). Letters, digits, "-" and "_" only. You can change it later with `ADMIN_ROUTE_PREFIX` in `.env` ([Change or remove "admin" in the URL](/additional_prefix)).
     - **Install as Debug Mode**: shows the details of errors on the screen. Leave it off for a production site.
 2. Press [Execute Install]. It puts in the initial data, so it takes some time.
 

@@ -17,7 +17,7 @@ http(s)://(URL von Exment)/template
 Damit erscheint die Seite der Vorlagen.  
 ![Seite der Vorlagen](../img/template/template1.png)  
 
-> ※ Die URL gilt für die Standardeinstellung ohne „/admin“ (Websites, die ab v7.2.1 neu installiert wurden). Wenn `ADMIN_ROUTE_PREFIX` in der `.env` einen Wert hat (bei Websites aus früheren Versionen „admin“), fügen Sie diesen Wert hinter der URL der Website ein (Beispiel: `http(s)://(URL von Exment)/admin/template`). Einzelheiten finden Sie unter [„admin“ in der URL ändern oder entfernen](/de/additional_prefix).
+> ※ Die URLs stehen hier ohne Präfix. Bei einer Website, die über den Einrichtungsbildschirm von v8.0 neu installiert wurde, fügen Sie `/app` hinzu (Beispiel: `http(s)://(URL von Exment)/app/template`). Bei einer Website, die vor v7.2.1 installiert wurde, fügen Sie `/admin` hinzu (Beispiel: `http(s)://(URL von Exment)/admin/template`). Bei einer mit v7.2.1 bis v7.3 installierten Website gelten sie unverändert. Ein Update ändert die URLs nicht. Einzelheiten finden Sie unter [„admin“ in der URL ändern oder entfernen](/de/additional_prefix).
 
 
 ## Export
@@ -80,6 +80,15 @@ Das Dateiformat ist xlsx.
 Wenn Sie einen der oberen Schritte ausgeführt haben, klicken Sie auf „Absenden“. Die gewählte oder die hochgeladene Vorlage wird in das System importiert.  
 Die in der Vorlage definierten Tabellen, Formulare, Ansichten, Dashboards usw. werden im System installiert.
 
+
+### Plugins in Vorlagen (ab v8.0.0)
+Wenn „Plugins in Vorlagen“ (`template_plugins`) in der [Funktionsverwaltung](/de/feature) eingeschaltet ist (zuerst aus):
+
+- **Export**: Wählen Sie die Plugins, die die Tabellen verwenden (Ereignis-Plugins usw.). Sie kommen in das Zip.
+- **Import**: Die Plugins im Zip werden aufgelistet. Sie werden nur installiert, wenn ein Systemadministrator „Auch die Plugins installieren“ ankreuzt und die Liste bestätigt (auch signierte offizielle Plugins). Per Befehl: `php artisan exment:template-import (Zip-Datei) --with-plugins`.
+- Ein Plugin ist ein Programm, das auf der Website läuft. Installieren Sie nicht signierte Plugins nur aus einer Vorlage, der Sie vertrauen.
+- Wo das Hochladen von Plugins ausgeschaltet ist (`EXMENT_PLUGIN_UPLOAD_ENABLED=false`), wird nichts installiert. Der Import nennt die ausgelassenen Plugins.
+- Ein Plugin, das auf der Website in derselben oder einer neueren Version vorhanden ist, wird nicht erneut installiert.
 
 ### Mitgelieferte Vorlage „Antrags-Paket“
 (Ab v7.2.1) Eine Vorlage, die Genehmigungsantrag (Ringi), Spesenabrechnung, Dienstreiseantrag, Zahlungsantrag und Urlaubsantrag zusammen mit einem Genehmigungs-Workflow einrichtet. Wählen Sie unter „Vorlage installieren“ das „Antrags-Paket“ und importieren Sie es.

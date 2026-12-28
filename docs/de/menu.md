@@ -47,6 +47,26 @@ Bei Websites, deren Reihenfolge sich beim Update nicht geändert hat (Websites m
 - Nur Systemadministratoren können diese Funktion verwenden.
 
 
+### Das Menü ab v8.0.0
+Eine neu mit v8.0.0 installierte Website legt die Einstellungen in acht Gruppen ab. Eine Gruppe, in der der Benutzer nichts sehen darf, wird nicht angezeigt.
+
+| Gruppe | Wichtigste Einträge (nur sichtbar, solange ihre Funktion eingeschaltet ist) |
+| ---- | ---- |
+| Verwaltung: Daten | Benutzerdefinierte Tabelle, Studio, Vorlage, Zellstil-Vorlagen, E-Mail-Vorlage, Dokumentlayouts, Aussteller der Belege, Einstellungen der Volltextsuche |
+| Verwaltung: Benutzer & Berechtigungen | Login-Benutzer, Rollengruppe, Anmeldeeinstellungen, Gäste, Nicht genutzte Konten, Überprüfung der Berechtigungen, Einstellungen der API-Apps, Zugriff nach Land |
+| Verwaltung: Automatisierung | Workflow, Automatisierungen, Geplante Aufgaben, Datensynchronisierung |
+| Verwaltung: Darstellung | Erscheinungsbild, Menü |
+| Verwaltung: Plugins | Plugin |
+| Verwaltung: Einstellungen | Systemeinstellungen, Funktionsverwaltung, Einstellungen zur Sicherheitsabfrage, Optimierung, Wartungsmodus, Tabellenspeicher-Konvertierung |
+| Verwaltung: Protokolle & Prüfung | Protokollverwaltung, Betriebsprotokoll, Protokollwarnungen, Manipulationserkennung der Protokolle, Einblicke, Sicherheitsprüfung |
+| Verwaltung: Werkzeuge | Sicherung, Ausdünnen älterer Dateiversionen, Speichernutzung, Fehlgeschlagene Mails und Warteschlange |
+
+- Der Papierkorb steht oben, direkt vor „Stammdaten“. Die Sicherheitsabfrage kommt in die Personalgruppe, wenn die Website eine hat.
+- Eine von Exment angelegte Gruppe, in der der Benutzer nur einen Eintrag sehen darf, wird als dieser Eintrag angezeigt.
+- **Eine von v7.3 aktualisierte Website**: Das Menü bleibt, wie es ist. Auf der Seite „Menü“ bietet [In Standardreihenfolge anordnen] auch [In die Verwaltungsgruppen von 8.0 ordnen] an, mit der Liste dessen, was verschoben wird. Eigene Menüs, Tabellenmenüs und Plugin-Menüs bleiben an ihrem Platz, und kein Menü wird gelöscht. [Rückgängig] stellt das Menü wieder her.
+- Das Update auf v8.0 ändert Namen und Symbole und verschiebt den Papierkorb und die Sicherheitsabfrage nur bei Menüs, die noch so sind, wie Exment sie angelegt hat. Ein Name, ein Symbol, ein Platz oder eine Reihenfolge, die Sie geändert haben, bleibt.
+- Die Namen der Plugins und der Menüs, die Plugins und Pakete anlegen, erscheinen in der Sprache des Benutzers ([Names in each language (v7.3.0 or later)](/name_locales)).
+
 ## Menüverwaltung
 So fügen Sie Menüs hinzu, sortieren sie um, bearbeiten und löschen sie.  
 
@@ -58,7 +78,7 @@ http(s)://(URL von Exment)/auth/menu
 Sie sehen die Liste der Menüs, die im System registriert sind.
 ![Seite des Menüs](../img/menu/menu_grid1.png)
 
-> ※ Die URL gilt für die Standardeinstellung ohne „/admin“ (Websites, die ab v7.2.1 neu installiert wurden). Wenn `ADMIN_ROUTE_PREFIX` in der `.env` einen Wert hat (bei Websites aus früheren Versionen „admin“), fügen Sie diesen Wert hinter der URL der Website ein (Beispiel: `http(s)://(URL von Exment)/admin/auth/menu`). Einzelheiten finden Sie unter [„admin“ in der URL ändern oder entfernen](/de/additional_prefix).
+> ※ Die URLs stehen hier ohne Präfix. Bei einer Website, die über den Einrichtungsbildschirm von v8.0 neu installiert wurde, fügen Sie `/app` hinzu (Beispiel: `http(s)://(URL von Exment)/app/auth/menu`). Bei einer Website, die vor v7.2.1 installiert wurde, fügen Sie `/admin` hinzu (Beispiel: `http(s)://(URL von Exment)/admin/auth/menu`). Bei einer mit v7.2.1 bis v7.3 installierten Website gelten sie unverändert. Ein Update ändert die URLs nicht. Einzelheiten finden Sie unter [„admin“ in der URL ändern oder entfernen](/de/additional_prefix).
 
 ### Menü neu hinzufügen
 Geben Sie auf der Listenseite „Menü“ im Feld „Neu“ rechts auf der Seite die nötigen Angaben ein.  

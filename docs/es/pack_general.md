@@ -1,5 +1,5 @@
 # Paquete de servicios generales
-Un paquete para gestionar las reservas de salas de reuniones, coches de empresa y equipos, los plazos de trámites y renovaciones, y el calendario de inspecciones de edificios e instalaciones (Exment 7.4). Se añade cuando pone "Servicios generales" en "Usar" en "Configuración de administración" → "Gestión de funciones". Para saber cómo añadirlo, actualizarlo y deshacerlo, vea [Paquetes](/es/pack).
+Un paquete para gestionar las reservas de salas de reuniones, coches de empresa y equipos, los plazos de trámites y renovaciones, y el calendario de inspecciones de edificios e instalaciones (Exment 8.0). Se añade cuando pone "Servicios generales" en "Usar" en "Configuración de administración" → "Gestión de funciones". Para saber cómo añadirlo, actualizarlo y deshacerlo, vea [Paquetes](/es/pack).
 
 ## Lo que añade
 | Tabla | Contenido |

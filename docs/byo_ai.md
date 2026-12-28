@@ -3,7 +3,7 @@ People write what they want done in plain words, and the AI they already use (Cl
 The AI writes only a draft. People check it, correct it and move the work on.  
 This page is for the system administrators who make the AI workers, and for the people who let an AI do the work.
 
-※This feature is available in Exment v7.5.0 or later.  
+※This feature is available in Exment v8.0.0 or later.  
 ※It is off at first. A system administrator turns on "BYO AI: AI agents" in "Settings: System" → "[Features](/feature)". To connect from your own AI, also turn on "MCP (connect from an AI)" and the API keys ([MCP server](/mcp)).  
 ※The AI is the one you already pay for. When people connect their own AI, Exment pays nothing for the AI.
 
@@ -125,7 +125,7 @@ $run = AiAgents::requestOf($ticket, 'Support reply draft', \Exment::user(), [
 - While the feature is off, it throws `AiAgentException` (`feature_off`).
 
 ## Stop, narrow and count (management)
-*Exment v7.5.0 and later.*
+*Exment v8.0.0 and later.*
 
 ### Stop at once
 On the page "BYO AI: AI workers", [Stop all of BYO AI] stops the work of AI on the site at once. You can write a reason.

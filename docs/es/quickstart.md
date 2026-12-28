@@ -12,7 +12,7 @@ Exment funciona si tiene un servidor web donde funcione PHP y una base de datos.
 | Lo que necesita | Contenido |
 |---|---|
 | Servidor web | Apache, nginx, IIS, etc. |
-| PHP | 8.2 o superior |
+| PHP | 8.3 o superior |
 | Base de datos | Una de estas: MySQL 8.0 o superior, MariaDB 10.11 o superior, SQL Server 13.0 o superior |
 
 Para ver el entorno de funcionamiento y los ajustes en detalle, consulte [Configuración del servidor](/es/server). También hay pasos para cada entorno.

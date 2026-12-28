@@ -10,7 +10,7 @@
 
 ![基本情報ー画面](img/base_info/base_info.png)
 
-> ※この URL は、「/admin」が付かない標準の設定（v7.2.1 以降に新規インストールしたサイト）の場合です。`.env` の `ADMIN_ROUTE_PREFIX` に値が設定されている場合（それより前のバージョンでインストールしたサイトは「admin」）は、サイトの URL のあとにその値を追加してください（例：`http(s)://(ExmentのURL)/admin/data/base_info`）。詳しくは[URLに含む「admin」の変更・削除](/ja/additional_prefix)をご覧ください。
+> ※URL は、頭の付かない形で書いています。v8.0 のセットアップの画面で新しく入れたサイトは `/app` を足します（例：`http(s)://(ExmentのURL)/app/data/base_info`）。v7.2.1 より前に入れたサイトは `/admin` を足します（例：`http(s)://(ExmentのURL)/admin/data/base_info`）。v7.2.1〜v7.3 で入れたサイトは、このままです。アップデートしても URL は変わりません。詳しくは[URLに含む「admin」の変更・削除](/ja/additional_prefix)をご覧ください。
 
 ## 編集
 1. 会社名・会社カナ・郵便番号・電話番号・FAX・都道府県・住所・会社ロゴ・会社印などを入力します。

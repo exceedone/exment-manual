@@ -30,6 +30,14 @@ Vì có nhiều tính năng, "Tính năng của Exment" được chia thành 4 t
 - Thẻ đã mở được ghi nhớ trong khi thẻ trình duyệt còn mở. `#core`, `#integration`, `#ai`, `#plugin` trong URL sẽ mở thẻ đó.
 - Người làm plugin có thể chọn thẻ cho tính năng của mình bằng `category` của `Features::register()`.
 
+### Nhóm và tiêu đề (từ v8.0.0)
+- Các tab có nhiều tính năng hiện tiêu đề theo lĩnh vực (ứng dụng nghiệp vụ, gói và chứng từ, dữ liệu và tệp, màn hình, bảo mật và nhật ký, vận hành và bảo trì, thông báo, API và kết nối). Nhấn vào tiêu đề để thu gọn nhóm. Trình duyệt ghi nhớ điều này.
+- Tính năng đang tắt hiện mờ.
+- Trình duyệt ghi nhớ bộ lọc "đang dùng / không dùng".
+- Mỗi dòng tính năng của Exment có liên kết đến hướng dẫn.
+- Số đếm trên các tab thay đổi theo tìm kiếm.
+- Trên trang cài mới bằng v8.0.0, trang này ở "Quản trị: Cài đặt" → "Quản lý tính năng".
+
 ## Tính năng của Exment
 Đây là các tính năng mới của bản thân Exment. Hiện có các tính năng sau.
 
@@ -68,6 +76,31 @@ Cột trạng thái hiện như sau.
 ※Việc có sử dụng API, biểu mẫu công khai, v.v. hay không vẫn nằm ở [Thiết lập hệ thống](/vi/system_setting) như trước.
 
 <!-- Ảnh màn hình: một dòng tính năng của Exment (Sử dụng, Người được sử dụng, Menu) (img/feature/feature_core.png). Chụp sau khi #1861 được merge -->
+
+### Mới trong v8.0 (ban đầu tắt)
+| Tính năng | Chức năng | Khóa |
+| ---- | ---- | ---- |
+| Plugin trong mẫu | Mẫu mang theo các plugin mà bảng của nó cần ([Mẫu](/vi/template)) | `template_plugins` |
+| Site công khai | Biểu mẫu công khai cũng mở ở `forms` dưới tiền tố của site công khai (`EXMENT_PUBLIC_ROUTE_PREFIX`), ví dụ `/forms/...`. Các URL `/publicform/...` vẫn dùng được | `public_site` |
+| Tự động hóa | Lấy việc tạo hoặc cập nhật dữ liệu, quy trình, giờ cố định hoặc nút làm điều kiện kích hoạt, tự động cập nhật giá trị, tạo dữ liệu, gửi thông báo và webhook. Chỉ quản trị viên hệ thống dùng được. [Tự động hóa](/vi/automation) | `automations` |
+| Cột vật lý (chuyển đổi cách lưu) | Trên MySQL và MariaDB, bật từ v8.0. Xem bên dưới | `storage_conversion` |
+
+#### Cột vật lý (chuyển đổi cách lưu)
+Các cột một giá trị của bảng có thể được lưu trong cột thông thường thay vì JSON, để tìm kiếm, sắp xếp và tính tổng dùng được chỉ mục. Trên MySQL và MariaDB, tính năng này bật từ v8.0, kể cả trên trang đã cập nhật lên v8.0 mà chưa chọn cách lưu của bảng mới: các bảng tạo sau đó dùng cột vật lý. Các bảng hiện có vẫn ở JSON cho đến khi bạn chuyển đổi theo các bước bên dưới. Trên SQL Server, bảng vẫn ở JSON.
+
+1. Trên MySQL và MariaDB, không cần ghi gì vào `.env`. Với `EXMENT_STORAGE_CONVERSION_ENABLED=false` trong `.env`, tính năng bị dừng: không có trong danh sách, không mở được trang của nó, và bảng mới được tạo bằng JSON.
+2. Chạy một queue worker nhận hàng đợi lưu trữ, ví dụ `php artisan queue:work --queue=exment-storage,default`. Bắt buộc phải có queue worker. Với `QUEUE_CONNECTION=sync`, nút "Chuẩn bị cột vật lý" bị tắt. Nếu cùng một worker còn chạy các việc khác, hãy thêm `exment-storage` vào `--queue=` ([Thực hiện trễ xử lý thông báo](/vi/additional_queue)).
+3. Kiểm tra trên trang này rằng "Cột vật lý (chuyển đổi cách lưu)" đang bật (nếu đang tắt thì bật lên).
+4. Mở "Chuyển đổi cách lưu bảng" (trong "Quản trị: Cài đặt") và chuyển đổi bảng từng bước (chuẩn bị, sao chép, kiểm tra, chuyển, dọn dẹp). Bước nào cũng quay lại JSON được.
+
+- <span class="red bold">Hãy sao lưu trước khi chuyển đổi.</span>
+- Cột có nhiều giá trị vẫn ở JSON. Trên MariaDB, bộ lọc trên cột lựa chọn chưa nhanh hơn.
+- `EXMENT_STORAGE_NEW_TABLE_MODE` (`column` hoặc `json`) trong `.env` được ưu tiên hơn Thiết lập hệ thống. Khi tính năng đang tắt, bảng mới được tạo bằng JSON.
+- Trước bước sao chép ("Bắt đầu backfill"), hãy đánh dấu tất cả các ô của "Xác nhận rằng các tiến trình ghi trực tiếp đã dừng hoặc bị loại trừ" và điền "Nội dung đã thực hiện". Nếu thiếu mục nào, bước này không chạy tiếp. Khi chuyển và khi quay lại đọc từ JSON cũng vậy.
+- Mức tham khảo về thời gian và ổ đĩa: trên một máy chủ thử nghiệm (MySQL 8), một bảng khoảng 500.000 dòng mất tổng cộng khoảng 12 phút (trong đó sao chép khoảng 608 giây). Bảng dùng cột vật lý vẫn giữ cả bản sao JSON, nên dữ liệu chiếm khoảng 1,8 lần dung lượng ổ đĩa (cả sau khi chuyển đổi và với bảng được tạo bằng cột vật lý ngay từ đầu). Đây là số liệu ước chừng đo trên một máy chủ thử nghiệm; sẽ khác tùy máy chủ và dữ liệu.
+- Từ v8.0, trên MySQL 8 và MariaDB, bảng mới được tạo bằng cột vật lý. Các bảng hiện có không thay đổi. Trong [Thiết lập hệ thống](/vi/system_setting), mục "Cách lưu của bảng mới" cho phép tạo bảng mới bằng JSON trở lại. Nếu plugin tự làm hoặc hệ thống khác đọc hoặc ghi trực tiếp JSON của các giá trị bằng SQL, hãy chọn JSON.
+
+> **Bảng lớn và vùng đệm (buffer pool) của DB**: bảng dùng cột vật lý vẫn giữ nguyên giá trị JSON và có thêm cùng các giá trị đó trong cột vật lý. Vì vậy kích thước bảng khoảng gấp 1,8–2 lần khi dùng JSON (ví dụ đo được: một bảng 100.000 dòng tăng từ 71 MB lên 146 MB). Trước khi đưa một bảng lớn sang cột vật lý (khi chuyển đổi, hoặc khi tạo mới một bảng lớn), hãy kiểm tra vùng đệm của DB (`innodb_buffer_pool_size` của MySQL và MariaDB) còn đủ chỗ. Nếu dữ liệu của bảng không vừa, việc tính tổng và bảng điều khiển (dashboard) đọc mọi dòng có thể chậm hơn (ví dụ đo được: MariaDB, vùng đệm 128 MB, tính tổng chậm hơn khoảng 20%). Mức tham khảo: tổng dữ liệu và chỉ mục của các bảng hay dùng nằm vừa trong vùng đệm; với bảng dùng cột vật lý, hãy tính khoảng gấp 1,8–2 lần khi dùng JSON. Sau khi chuyển đổi xong, tạo lại bảng (`OPTIMIZE TABLE <tên bảng>` của MySQL và MariaDB) sẽ loại bỏ khoảng trống do chuyển đổi để lại, và bảng nhỏ đi 20–30%. Trong lúc tạo lại, bảng được sao chép nên mất thời gian (ví dụ đo được: khoảng 20 giây với 100.000 dòng) và tải của DB cũng tăng. Hãy làm vào lúc ít người dùng.
 
 ## Plugin
 Các plugin đã cài đặt cũng nằm trên cùng màn hình.  

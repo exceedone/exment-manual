@@ -357,8 +357,8 @@ Para más detalles, consulte [esta página](/es/mailsend_setting).
 
 #### Tiempo durante el que se ignoran las notificaciones por correo seguidas (minutos)
 - Clave de configuración : EXMENT_NOTIFY_SAVED_SKIP_MINUTES
-- Valor predeterminado : 5
-- Función : En la notificación por correo al crear o actualizar datos, cuando el mismo dato se actualiza varias veces seguidas, se omiten los correos a partir del segundo. Es el tiempo (en minutos) con el que se decide qué notificaciones cuentan como seguidas.
+- Valor predeterminado : 0 (no se omite nada; se notifica cada vez que se guarda)
+- Función : En la notificación por correo al crear o actualizar datos, cuando el mismo dato se actualiza varias veces seguidas, se omiten los correos a partir del segundo. Es el tiempo (en minutos) con el que se decide qué notificaciones cuentan como seguidas. Para omitirlas, configúrelo en `.env` (por ejemplo, `EXMENT_NOTIFY_SAVED_SKIP_MINUTES=5`).
 
 #### Cifrar los archivos adjuntos del correo
 - Clave de configuración : EXMENT_ARCHIVE_MAIL_ATTACHMENT
@@ -708,6 +708,11 @@ Para más detalles, consulte [Tareas pendientes](/es/workflow_task).
 - Clave de configuración : EXMENT_EXPORT_APPEND_CSV_BOM
 - Valor predeterminado : false
 - Función : Si se pone en true, se añade el BOM al exportar datos CSV. (Así los caracteres no se ven mal al abrirlo con Excel.)
+
+#### Número de filas que una exportación lee cada vez
+- Clave de configuración : EXMENT_EXPORT_BATCH_SIZE
+- Valor predeterminado : 1000
+- Función : El número de filas que una exportación de todos los datos lee y escribe cada vez. El formato CSV se escribe en el archivo cada este número de filas, de modo que la memoria usada sigue siendo pequeña también con una tabla de muchas filas. Normalmente no hace falta cambiarlo. Con 0 se vuelve a la forma anterior de leer (100 filas cada vez).
 
 #### Número máximo de filas de la importación desde la pantalla
 - Clave de configuración : EXMENT_IMPORT_MAX_ROW_COUNT

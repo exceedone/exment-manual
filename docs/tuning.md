@@ -112,7 +112,7 @@ With the `sync` queue, mails are sent inside the request and the screen waits un
 # .env
 QUEUE_CONNECTION=database
 # keep a worker running
-php artisan queue:work --tries=3
+php artisan queue:work --queue=default,exment-storage --tries=3
 ~~~
 
 ### Dashboard aggregation cache (EXMENT_DASHBOARD_CACHE_SECONDS)

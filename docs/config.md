@@ -478,8 +478,8 @@ Please check [here](/mailsend_setting) for details.
 
 #### E-mail continuous notification ignore time (minutes)
 - Setting key : EXMENT_NOTIFY_SAVED_SKIP_MINUTES
-- Default value : 5
-- Role : In mail notifications for creating and updating data, when the same data is updated several times in a row, the second and later mails are skipped. This is the time (minutes) used to judge such notifications in a row.
+- Default value : 0 (no skipping; a notification is sent on every save)
+- Role : In mail notifications for creating and updating data, when the same data is updated several times in a row, the second and later mails are skipped. This is the time (minutes) used to judge such notifications in a row. To skip them, set it in `.env` (for example `EXMENT_NOTIFY_SAVED_SKIP_MINUTES=5`).
 
 #### Email attachment encryption
 - Setting key : EXMENT_ARCHIVE_MAIL_ATTACHMENT
@@ -973,6 +973,11 @@ Please check [Pending tasks](/workflow_task?id=notifying-the-other-members-of-th
 - Setting key : EXMENT_EXPORT_APPEND_CSV_BOM
 - Default value : false
 - Role : By setting to true, a BOM is added when CSV data is exported. (The characters are not garbled when the file is opened in Excel.)
+
+#### Number of rows read at a time by an export
+- Setting key : EXMENT_EXPORT_BATCH_SIZE
+- Default value : 1000
+- Role : The number of rows an export of all data reads and writes at a time. The CSV format is written to the file this many rows at a time, so the memory in use stays small for a table with many rows too. Usually there is no need to change it. 0 goes back to the previous way of reading (100 rows at a time).
 
 #### Maximum number of rows for import from the screen
 - Setting key : EXMENT_IMPORT_MAX_ROW_COUNT

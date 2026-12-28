@@ -1,7 +1,8 @@
 # Change / delete "admin" included in URL
 The value in front of the URLs of Exment (such as "/admin") is set by `ADMIN_ROUTE_PREFIX` in `.env`.
 
-- **A site newly installed with v7.2.1 or later**: nothing by default. Example: http://localhost
+- **A site newly installed on the setup screen of v8.0**: the screens are at "app". Example: http://localhost/app . The API is at `/api` (see "Three prefixes on the setup page" below).
+- **A site newly installed with v7.2.1 to v7.3**: nothing by default. Example: http://localhost
 - **A site installed with an older version**: "admin" (`ADMIN_ROUTE_PREFIX=admin`, or no setting and the old default). Example: http://localhost/admin . An update does not change it.
 
 The URLs of this manual are for the default without a value. On a site with "admin" or another value, add it after the URL of the site (e.g. `(Exment URL)/auth/login` → `(Exment URL)/admin/auth/login`).
@@ -45,5 +46,20 @@ Also update the URLs registered in other systems (API authentication and executi
 | Plugin (page) | (Exment URL)/plugins/(URL) | (Exment URL)/admin/plugins/(URL) | (Exment URL)/admin184628/plugins/(URL) |
 
 
+
+### Three prefixes on the setup page (v8.0.0 or later)
+The setup page of v8.0.0 has three fields for the prefixes of the URLs.
+
+| Field | At first | `.env` |
+| ---- | ---- | ---- |
+| Public site | (empty) | `EXMENT_PUBLIC_ROUTE_PREFIX` |
+| Screens | `app` (e.g. `http://localhost/app`) | `ADMIN_ROUTE_PREFIX` |
+| Settings | `admin` (in v8.0 it only decides whether "/" moves on to the screens; the settings screens stay under the screens prefix, e.g. `/app/system`) | `EXMENT_MANAGE_ROUTE_PREFIX` |
+
+- A site installed on this page has the API apart from the screens, at `/api` and `/oauth` (`EXMENT_API_ROUTE_PREFIX=` empty).
+- A site updated from v7.3 keeps all its URLs, the API included (`/admin/api` on a site with "admin"). Without `EXMENT_API_ROUTE_PREFIX` in `.env`, the API is under `ADMIN_ROUTE_PREFIX` as before.
+- With `app`, add `/app` to the URLs of the screens in this manual (e.g. `(Exment URL)/app/auth/login`).
+- The public site prefix is used by the public forms while the feature "Public site" is on ([Feature Management](/feature)).
+- Words that Exment uses (`api`, `oauth`, `publicform`, `forms`, `install`, `files` and others) cannot be used.
 
 [←Back to list of additional settings](/quickstart_more)

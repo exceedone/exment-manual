@@ -25,7 +25,7 @@ Exment의 로그는 2종류가 있습니다.
 - 아래 URL을 입력합니다.  
 http(s)://(Exment의 URL)/auth/logs    
 
-> ※URL은 "/admin"이 붙지 않는 표준 설정(v7.2.1 이상에서 새로 설치한 사이트)의 경우입니다. `.env` 의 `ADMIN_ROUTE_PREFIX` 에 값이 있는 경우(이전 버전에서 설치한 사이트는 "admin")에는 사이트 URL 뒤에 그 값을 붙여 주십시오(예: `http(s)://(Exment의 URL)/admin/auth/logs`). 자세한 내용은 [URL에 포함된 "admin"의 변경·삭제](/ko/additional_prefix)를 참조하십시오.
+> ※URL은 앞에 붙는 값이 없는 형태로 썼습니다. v8.0의 설정 화면에서 새로 설치한 사이트는 `/app`을 붙입니다(예: `http(s)://(Exment의 URL)/app/auth/logs`). v7.2.1 이전에 설치한 사이트는 `/admin`을 붙입니다(예: `http(s)://(Exment의 URL)/admin/auth/logs`). v7.2.1~v7.3에서 설치한 사이트는 그대로입니다. 업데이트해도 URL은 바뀌지 않습니다. 자세한 내용은 [URL에 포함된 "admin"의 변경·삭제](/ko/additional_prefix)을 참조하십시오.
 
 - 또는 메뉴에 "작업 로그"를 추가하여 거기에서 엽니다.  
 "작업 로그"는 기본 설정에서는 메뉴에 표시되지 않습니다. 추가하려면 "관리자 설정" > "메뉴" 페이지를 열고, 메뉴 종류 "시스템 메뉴"를 선택합니다. 대상에 "작업 로그"가 표시되므로 선택하여 저장해 주십시오.

@@ -30,7 +30,7 @@ http(s)://(URL of Exment)/template
 The template screen is displayed.  
 ![Template screen](img/template/template1.png)  
 
-> Note: the URL is for the default setting without "/admin" (a site newly installed with v7.2.1 or later). If `ADMIN_ROUTE_PREFIX` in `.env` has a value (a site installed with an older version has "admin"), add that value after the URL of the site (e.g. `http(s)://(URL of Exment)/admin/template`). For details, see [Change / delete "admin" included in URL](/additional_prefix).
+> Note: the URLs are written without a prefix. On a site newly installed on the setup screen of v8.0, add `/app` (e.g. `http(s)://(URL of Exment)/app/template`). On a site installed before v7.2.1, add `/admin` (e.g. `http(s)://(URL of Exment)/admin/template`). A site installed with v7.2.1 to v7.3 uses them as they are. An update does not change the URLs. See [Change / delete "admin" included in URL](/additional_prefix).
 
 
 ## Export
@@ -94,6 +94,15 @@ Note: for details, see ["Excel template"](#import-excel).
 After doing one of the above, click "Submit". The selected template, or the uploaded template, is imported into the system.  
 The information of the tables, forms, views, dashboards and so on defined in the template is installed in the system.
 
+
+### Plugins in templates (v8.0.0 or later)
+When "Plugins in templates" (`template_plugins`) is turned on in [Feature Management](/feature) (off at first):
+
+- **Export**: choose the plugins the tables use (event plugins and so on). They are put in the zip.
+- **Import**: the plugins in the zip are listed. They are installed only when a system administrator checks "Install the plugins too" and confirms the list (signed official plugins too). With the command: `php artisan exment:template-import (zip file) --with-plugins`.
+- A plugin is a program that runs on the site. Install plugins that are not signed only from a template you trust.
+- Nothing is installed where plugin uploads are off (`EXMENT_PLUGIN_UPLOAD_ENABLED=false`). The import says which plugins were left out.
+- A plugin whose version on the site is the same or newer is not installed again.
 
 ### Bundled template: Request pack
 (From v7.2.1) A template that adds approval requests (ringi), expense claims, business trip requests, payment requests and leave requests, together with an approval workflow. Select "Request pack" in "Install Template" and import it.

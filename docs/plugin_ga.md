@@ -50,7 +50,7 @@ Every table shows only the rows the person can see.
 
 ## Requirements
 - Exment 7.3.0 or later (PHP 8.2 or later)
-- Contracts and documents are tables of the [contract management pack](/pack_contract), inspection schedules of the [general affairs pack](/pack_general) (both Exment 7.4), and asset maintenance of the [asset management pack](/pack_asset). On Exment 7.3, only the tables that are there (such as asset maintenance) are shown.
+- Contracts and documents are tables of the [contract management pack](/pack_contract), inspection schedules of the [general affairs pack](/pack_general) (both Exment 8.0), and asset maintenance of the [asset management pack](/pack_asset). On Exment 7.3, only the tables that are there (such as asset maintenance) are shown.
 
 ## Install and first settings
 Note: being prepared for release. Once released, it is installed like the other official plugins, from "Free official plugins" of Feature Management or from [GitHub Releases](https://github.com/exceedone/exment-plugins/releases) ([Official plugins and packs](/plugin_official)).
@@ -75,7 +75,7 @@ Note: being prepared for release. Once released, it is installed like the other 
 ## FAQ
 | Problem | Where to look |
 | --- | --- |
-| Contracts and inspections are not shown | Is it Exment 7.4, with the contract management pack and the general affairs pack added? On Exment 7.3, only asset maintenance is shown |
+| Contracts and inspections are not shown | Is it Exment 8.0, with the contract management pack and the general affairs pack added? On Exment 7.3, only asset maintenance is shown |
 | Asset maintenance is not shown | Does the assets table have the column "Next maintenance"? |
 | Staff cannot open the app | Did you press [Give these role groups the permission] on the home? |
 

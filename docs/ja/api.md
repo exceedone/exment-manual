@@ -47,7 +47,9 @@ Exmentでは、[laravel/passport](https://github.com/laravel/passport)を使用�
 ## システム設定変更
 ExmentでAPIを使用するには、メニュー「管理者設定 > システム設定」より、「APIを使用する」をYESに変更してください。
 
-> ※URL は、「/admin」が付かない標準の設定（v7.2.1 以降に新規インストールしたサイト）の場合です。`.env` の `ADMIN_ROUTE_PREFIX` に値が設定されている場合（それより前のバージョンでインストールしたサイトは「admin」）は、サイトの URL のあとにその値を追加してください（例：`http(s)://(ExmentのURL)/admin/oauth/token`）。詳しくは[URLに含む「admin」の変更・削除](/ja/additional_prefix)をご覧ください。
+> ※API の URL は、v8.0 のセットアップの画面で新しく入れたサイトの形です（`http(s)://(ExmentのURL)/oauth/token`）。v7.2.1 より前に入れたサイトは、画面と同じく `/admin` を足します（例：`http(s)://(ExmentのURL)/admin/oauth/token`）。v7.2.1〜v7.3 で入れたサイトは、このままです。アップデートしても URL は変わりません。詳しくは[URLに含む「admin」の変更・削除](/ja/additional_prefix)をご覧ください。
+
+> ※トークンの URL は、API の URL と同じ接頭辞の `<接頭辞>/oauth/token` です（接頭辞のないサイトは `/oauth/token`、接頭辞が admin のサイトは `/admin/oauth/token`）。接頭辞のあるサイトでも、`/oauth/token` でトークンを取れます。どちらの URL にも API の IP・国の制限とメンテナンスが効き、回数の制限（サイトと IP ごとに 1 分 60 回）があります。
 
 ## APIを使える人（7.3.0）
 Exment 7.3.0 から、API を使える人を決められます。システム設定の［詳細設定］の「API を使えるユーザー」で、ユーザー・組織（その下の組織も）・役割グループを選びます。
@@ -122,7 +124,7 @@ http(s)://(ExmentのURL)/api_setting
 
 
 - 保存完了後、認証に必要なClient IDとClient Secretが表示されるので、コピーします。  
-※Client Secretは、目のアイコンをクリックすると表示されます。  
+※v8.0 から、Client Secret が出るのは、保存した直後のこの画面の 1 回だけです（目のアイコンをクリックすると表示されます）。画面を離れると、もう出せません。このときに必ず控えてください。  
 
 ![API認証画面](img/api/api_setting3.png)  
 
@@ -243,7 +245,7 @@ http(s)://(ExmentのURL)/api_setting
 
 
 - 保存完了後、認証に必要なClient IDとClient Secretが表示されるので、コピーします。  
-※Client Secretは、目のアイコンをクリックすると表示されます。  
+※v8.0 から、Client Secret が出るのは、保存した直後のこの画面の 1 回だけです（目のアイコンをクリックすると表示されます）。画面を離れると、もう出せません。このときに必ず控えてください。  
 
 ![API認証画面](img/api/api_setting5.png)  
 
@@ -364,7 +366,7 @@ http(s)://(ExmentのURL)/api_setting
 
 
 - 保存完了後、認証に必要なClient IDとClient Secret、APIキーが表示されるので、コピーします。  
-※Client Secret、APIキーは、目のアイコンをクリックすると表示されます。  
+※APIキーは、目のアイコンをクリックすると表示されます。Client Secret は、v8.0 から、保存した直後のこの画面の 1 回だけ出ます（目のアイコンをクリックすると表示されます）。画面を離れると、もう出せません。このときに必ず控えてください。  
 
 ![API認証画面](img/api/api_setting6.png)  
 
@@ -398,6 +400,11 @@ Content-Type: application/json
 
 このアクセストークンを使用して、APIを実行します。
 
+
+## Client Secret の控え（v8.0 から）
+- v8.0 の `php artisan exment:update` は、Client Secret をハッシュにして保存しなおします。今使っている API のクライアントは、そのまま動きます。
+- 画面に Client Secret が出るのは、クライアントを作って保存した直後の画面の 1 回だけです。そのときに控えてください。あとで開くと`********`と出ます。控えていないときは、「APIアプリ設定」で新しいクライアントを作り、新しい Client ID と Client Secret（APIキー形式のときは APIキーも）を、API を使うプログラムに設定してください。
+- v8.0 のデータベースのまま v7.3 に戻すと、API のクライアントはログインできません（Client Secret がハッシュになっているためです）。戻すときは、上げる前に取ったバックアップからデータベースを戻してください。[v8.0.0 へのアップデート](/ja/update/v8_0_0)をご覧ください。
 
 ## API実行方法
 APIの実行には、リクエストヘッダに、以下を追加します。  
@@ -451,7 +458,7 @@ Authorization: Bearer eyJ0eXAiOiJKV1Qi......
 }
 ~~~
 
-> ※URL は、「/admin」が付かない標準の設定（v7.2.1 以降に新規インストールしたサイト）の場合です。`.env` の `ADMIN_ROUTE_PREFIX` に値が設定されている場合（それより前のバージョンでインストールしたサイトは「admin」）は、サイトの URL のあとにその値を追加してください（例：`http(s)://(ExmentのURL)/admin/oauth/token`）。詳しくは[URLに含む「admin」の変更・削除](/ja/additional_prefix)をご覧ください。
+> ※API の URL は、v8.0 のセットアップの画面で新しく入れたサイトの形です（`http(s)://(ExmentのURL)/oauth/token`）。v7.2.1 より前に入れたサイトは、画面と同じく `/admin` を足します（例：`http(s)://(ExmentのURL)/admin/oauth/token`）。v7.2.1〜v7.3 で入れたサイトは、このままです。アップデートしても URL は変わりません。詳しくは[URLに含む「admin」の変更・削除](/ja/additional_prefix)をご覧ください。
 
 ## 例：curl で「顧客」テーブルのデータを読む
 バッチ用のユーザーで、テーブル名 `customer` のデータを取得するまでの一連の手順の例です。

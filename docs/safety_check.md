@@ -149,7 +149,7 @@ Click "Admin Setting" > "Safety Check" in the left menu (in v7.0 it is at the to
 http(s)://(Exment URL)/safety_check
 ~~~
 
-> Note: the URL is for the default without "/admin" (a site newly installed with v7.2.1 or later). If `ADMIN_ROUTE_PREFIX` in `.env` has a value (an older site has "admin"), add it after the URL of the site (e.g. `http(s)://(Exment URL)/admin/safety_check`). For details, see [Change / delete "admin" included in URL](/additional_prefix).
+> Note: the URLs are written without a prefix. On a site newly installed on the setup screen of v8.0, add `/app` (e.g. `http(s)://(Exment URL)/app/safety_check`). On a site installed before v7.2.1, add `/admin` (e.g. `http(s)://(Exment URL)/admin/safety_check`). A site installed with v7.2.1 to v7.3 uses them as they are. An update does not change the URLs. See [Change / delete "admin" included in URL](/additional_prefix).
 
 ### Sending manually or as a drill
 1. Enter the title of the safety check in "Title" of "Send New" (example: Typhoon No. 15 safety check).

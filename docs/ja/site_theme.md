@@ -126,7 +126,7 @@ EXMENT_SITE_THEME=ExmentThemeCorporate
 2. [プラグイン](/ja/plugin)の画面で、テーマのプラグイン（zip ファイル）をアップロードします。
 3. 「外観」の「テーマ」で「企業 (Corporate)」の［使う］をクリックします。
 
-フッターのリンクは、テーマの `theme.json` の `settings.footer_links` で設定します。
+フッターのリンクは、テーマの `theme.json` の `settings.footer_links` で設定します。v8.0.0 からは、「外観」の「テーマの設定」で、会社名やフッターのリンクを画面から変えられます（[テーマの設定](/ja/site_theme_settings)）。
 
 ## テーマを作成する（開発者向け）
 テーマは、PHP のクラスが不要な、ファイルだけで構成するプラグインです。1 つのフォルダーに、次のファイルを配置します。

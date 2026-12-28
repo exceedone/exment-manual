@@ -12,7 +12,7 @@ Exment chạy được khi có máy chủ Web chạy PHP và cơ sở dữ liệ
 | Thứ cần có | Nội dung |
 |---|---|
 | Máy chủ Web | Apache, nginx, IIS, v.v. |
-| PHP | 8.2 trở lên |
+| PHP | 8.3 trở lên |
 | Cơ sở dữ liệu | Một trong: MySQL 8.0 trở lên, MariaDB 10.11 trở lên, SQL Server 13.0 trở lên |
 
 Môi trường hoạt động và thiết lập chi tiết vui lòng xem [Thiết lập máy chủ](/vi/server). Cũng có các bước cho từng môi trường.

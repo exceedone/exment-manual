@@ -77,7 +77,7 @@ Choose by the work you want to do. For a business app plugin, add its pack first
 | Sales pack | Customers, deals, quotes, orders, deliveries, invoices, payments, activities | Sales, Documents | [Sales (CRM / SFA)](/feature_sales) |
 | Asset pack | Assets, lending, stocktakes, maintenance | Assets, General affairs | [Asset pack](/pack_asset) |
 | Contract pack | Contracts, renewal deadlines | General affairs | [Contract pack](/pack_contract) |
-| General affairs pack (Exment 7.4) | Booking of rooms and equipment, inspection plans, deadlines of filings and renewals | General affairs | [General affairs pack](/pack_general) |
+| General affairs pack (Exment 8.0) | Booking of rooms and equipment, inspection plans, deadlines of filings and renewals | General affairs | [General affairs pack](/pack_general) |
 | HR pack | Employee directory, joining and leaving procedures, tasks | HR | [HR pack](/pack_hr) |
 | Request pack | Approval requests, expense claims, business trips, payments, leave | Requests and approvals | [Request and approval pack](/pack_request) |
 

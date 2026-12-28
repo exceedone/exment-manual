@@ -345,7 +345,7 @@ Windows Server 的管理、创建数据库、命令等一般的 IT 知识没有�
     7. 单击 2 次 \[确定\]，关闭属性
 -->
 
-17.  启动浏览器 (Chrome 或 Microsoft Edge)，访问 http://localhost/(虚拟目录的别名) (例 http://localhost/exment 。`ADMIN_ROUTE_PREFIX` 中有“admin”的站点是 http://localhost/exment/admin)  
+17.  启动浏览器 (Chrome 或 Microsoft Edge)，访问 http://localhost/(虚拟目录的别名) (例 http://localhost/exment 。用 v8.0 的设置画面安装后，画面在 http://localhost/exment/app；v7.2.1 之前安装、`ADMIN_ROUTE_PREFIX` 中有“admin”的站点是 http://localhost/exment/admin)  
     会显示 Exment 的安装页面。
 > Exment 不支持在 Internet Explorer 中显示。访问 Exment 时请使用 Chrome 或 Microsoft Edge
 

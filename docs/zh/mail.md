@@ -13,7 +13,7 @@ http(s)://(Exment的URL)/data/mail_template
 这样就会显示通知模板画面。  
 ![通知模板画面](../img/mail/mail_grid1.png)  
 
-> ※这个 URL 是不带“/admin”的标准设置（v7.2.1 及以后新安装的站点）下的 URL。如果 `.env` 的 `ADMIN_ROUTE_PREFIX` 有值（用以前的版本安装的站点是“admin”），请在站点 URL 的后面加上这个值（例：`http(s)://(Exment的URL)/admin/data/mail_template`）。详情请参阅[更改或删除 URL 中的“admin”](/zh/additional_prefix)。
+> ※URL 按不带前缀的形式书写。用 v8.0 的设置画面新安装的站点，请加上 `/app`（例：`http(s)://(Exment的URL)/app/data/mail_template`）。v7.2.1 之前安装的站点，请加上 `/admin`（例：`http(s)://(Exment的URL)/admin/data/mail_template`）。用 v7.2.1〜v7.3 安装的站点，按原样使用。升级不会改变 URL。详情请参阅[更改或删除 URL 中的“admin”](/zh/additional_prefix)。
 
 ### 新增模板
 1. 在“通知模板”画面，点击页面右上角的［新增］按钮。

@@ -73,7 +73,7 @@ También se puede abrir con la URL siguiente.
 http(s)://(URL de Exment)/system?advanced=1
 ~~~
 
-> Nota: la URL corresponde a la configuración estándar sin "/admin" (sitios instalados por primera vez con v7.2.1 o posterior). Si `ADMIN_ROUTE_PREFIX` de `.env` tiene un valor (en los sitios instalados con versiones anteriores es "admin"), añada ese valor después de la URL del sitio (ejemplo: `http(s)://(URL de Exment)/admin/system?advanced=1`). Para más detalles, consulte [Cambiar o eliminar el "admin" incluido en la URL](/es/additional_prefix).
+> ※Las URL se escriben sin prefijo. En un sitio instalado de nuevo con la pantalla de configuración de la v8.0, añada `/app` (ejemplo: `http(s)://(URL de Exment)/app/system?advanced=1`). En un sitio instalado antes de la v7.2.1, añada `/admin` (ejemplo: `http(s)://(URL de Exment)/admin/system?advanced=1`). En un sitio instalado con la v7.2.1 a la v7.3, se usan tal cual. Una actualización no cambia las URL. Para más detalles, vea [Cambiar o eliminar el "admin" incluido en la URL](/es/additional_prefix).
 
 **(2) Rellenar "Configuración de LINE"**
 

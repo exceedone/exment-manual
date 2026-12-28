@@ -17,7 +17,7 @@ http(s)://(URL de Exment)/template
 Así se muestra la pantalla de plantillas.  
 ![Pantalla de plantillas](../img/template/template1.png)  
 
-> ※La URL corresponde a la configuración estándar, sin "/admin" (sitios instalados de nuevo con la v7.2.1 o posterior). Si `ADMIN_ROUTE_PREFIX` del archivo `.env` tiene un valor (en los sitios instalados con una versión anterior es "admin"), añada ese valor después de la URL del sitio (ejemplo: `http(s)://(URL de Exment)/admin/template`). Para más detalles, vea [Cambiar o quitar el "admin" de la URL](/es/additional_prefix).
+> ※Las URL se escriben sin prefijo. En un sitio instalado de nuevo con la pantalla de configuración de la v8.0, añada `/app` (ejemplo: `http(s)://(URL de Exment)/app/template`). En un sitio instalado antes de la v7.2.1, añada `/admin` (ejemplo: `http(s)://(URL de Exment)/admin/template`). En un sitio instalado con la v7.2.1 a la v7.3, se usan tal cual. Una actualización no cambia las URL. Para más detalles, vea [Cambiar o quitar el "admin" de la URL](/es/additional_prefix).
 
 
 ## Exportar
@@ -80,6 +80,15 @@ El formato del archivo es xlsx.
 Después de hacer una de las cosas anteriores, haga clic en "Enviar". La plantilla elegida o la plantilla subida se importa en el sistema.  
 Se instala en el sistema la información de tablas, formularios, vistas, paneles, etc. definida en la plantilla.
 
+
+### Plugins en plantillas (v8.0.0 o posterior)
+Cuando «Plugins en plantillas» (`template_plugins`) está activado en [Gestión de funciones](/es/feature) (apagado al principio):
+
+- **Exportar**: elija los plugins que usan las tablas (plugins de eventos, etc.). Se ponen en el zip.
+- **Importar**: se listan los plugins del zip. Solo se instalan cuando un administrador del sistema marca «Instalar también los plugins» y confirma la lista (también los plugins oficiales firmados). Con el comando: `php artisan exment:template-import (archivo zip) --with-plugins`.
+- Un plugin es un programa que se ejecuta en el sitio. Instale plugins sin firma solo desde una plantilla de confianza.
+- Donde la subida de plugins está desactivada (`EXMENT_PLUGIN_UPLOAD_ENABLED=false`), no se instala nada. La importación indica qué plugins se dejaron fuera.
+- Un plugin cuya versión en el sitio es igual o más nueva no se vuelve a instalar.
 
 ### Plantilla incluida "Paquete de solicitudes"
 (Desde la v7.2.1) Es una plantilla que incorpora las solicitudes de aprobación (ringi), los reembolsos de gastos, las solicitudes de viaje de trabajo, las solicitudes de pago y las solicitudes de permiso, junto con el flujo de trabajo de aprobación. Se importa eligiendo "Paquete de solicitudes" en "Plantilla de instalación".

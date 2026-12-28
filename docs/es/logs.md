@@ -25,7 +25,7 @@ La pantalla del registro de operaciones la abre el administrador del sistema. Ha
 - Introduzca la URL siguiente.  
 http(s)://(URL de Exment)/auth/logs    
 
-> Nota: la URL corresponde a la configuración estándar sin "/admin" (sitios instalados por primera vez con v7.2.1 o posterior). Si `ADMIN_ROUTE_PREFIX` de `.env` tiene un valor (en los sitios instalados con versiones anteriores es "admin"), añada ese valor después de la URL del sitio (ejemplo: `http(s)://(URL de Exment)/admin/auth/logs`). Para más detalles, consulte [Cambiar o eliminar el "admin" incluido en la URL](/es/additional_prefix).
+> ※Las URL se escriben sin prefijo. En un sitio instalado de nuevo con la pantalla de configuración de la v8.0, añada `/app` (ejemplo: `http(s)://(URL de Exment)/app/auth/logs`). En un sitio instalado antes de la v7.2.1, añada `/admin` (ejemplo: `http(s)://(URL de Exment)/admin/auth/logs`). En un sitio instalado con la v7.2.1 a la v7.3, se usan tal cual. Una actualización no cambia las URL. Para más detalles, vea [Cambiar o eliminar el "admin" incluido en la URL](/es/additional_prefix).
 
 - O bien, añada "Registro de operaciones" al menú y ábralo desde allí.  
 "Registro de operaciones" no aparece en el menú con la configuración predeterminada. Para añadirlo, abra la página "Configuración de administración" > "Menú" y elija el tipo de menú "Menú del sistema". En "Destino" aparece "Registro de operaciones"; elíjalo y guarde.

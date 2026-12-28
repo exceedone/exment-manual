@@ -21,7 +21,7 @@
 composer require -W onelogin/php-saml:^4.6 robrichards/xmlseclibs:^4.0.2 laravel/socialite:5.30.0
 ~~~
 
-> ※请同时指定 `laravel/socialite:5.30.0`。onelogin/php-saml 4.6 使用的 robrichards/xmlseclibs 4 仅支持 phpseclib 3，而 laravel/socialite 5.30.1 及以后仅支持 phpseclib 4。不指定时，在已安装 laravel/socialite 5.30.1 及以后的站点（如新安装的站点）中，命令会以“Your requirements could not be resolved”停止。此时 guzzlehttp/guzzle 为 7.x。
+> ※请同时指定 `laravel/socialite:5.30.0`。onelogin/php-saml 4.6 使用的 robrichards/xmlseclibs 4 仅支持 phpseclib 3，而 laravel/socialite 5.30.1 及以后仅支持 phpseclib 4。不指定时，在新安装的 Exment 8.0 中，命令会以“Your requirements could not be resolved”停止。此时 guzzlehttp/guzzle 为 7.x；Exment 在 7.x 和 8.x 下都能运行。
 
 > ※此命令适用于 Exment v7.3.10・v7.2.14 及以后。以前的版本使用 `aacotroneo/laravel-saml2`。在以前的版本中使用 SAML 的站点，请按照[更新](/zh/update)的步骤改为 onelogin/php-saml 4.6。
 
@@ -29,7 +29,7 @@ composer require -W onelogin/php-saml:^4.6 robrichards/xmlseclibs:^4.0.2 laravel
 ※callback URL 如下。  
 http(s)://(Exment的URL)/saml/login/(之后添加的SAML名称)/acs  
 
-> ※这里的 URL 是不带“/admin”的标准设置（v7.2.1 以后新安装的站点）的情况。`.env` 的 `ADMIN_ROUTE_PREFIX` 有值时（用以前的版本安装的站点是“admin”），请在站点的 URL 后面加上这个值（例：`http(s)://(Exment的URL)/admin/saml/login/(之后添加的SAML名称)/acs`）。详情请看[更改或删除 URL 中包含的“admin”](/zh/additional_prefix)。
+> ※URL 按不带前缀的形式书写。用 v8.0 的设置画面新安装的站点，请加上 `/app`（例：`http(s)://(Exment的URL)/app/saml/login/(之后添加的SAML名称)/acs`）。v7.2.1 之前安装的站点，请加上 `/admin`（例：`http(s)://(Exment的URL)/admin/saml/login/(之后添加的SAML名称)/acs`）。用 v7.2.1〜v7.3 安装的站点，按原样使用。升级不会改变 URL。详情请参阅[更改或删除 URL 中包含的“admin”](/zh/additional_prefix)。
 
 3. 进行[在页面上设置](/zh/login_saml?id=在页面上设置)。
 

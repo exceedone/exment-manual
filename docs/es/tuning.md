@@ -101,7 +101,7 @@ Cuando la cola es `sync`, el envío de correos y otros procesos se hacen dentro 
 # .env
 QUEUE_CONNECTION=database
 # Mantener el worker en marcha
-php artisan queue:work --tries=3
+php artisan queue:work --queue=default,exment-storage --tries=3
 ~~~
 
 ### Caché de agregación del panel (EXMENT_DASHBOARD_CACHE_SECONDS)

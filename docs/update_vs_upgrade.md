@@ -69,7 +69,7 @@ docker compose exec -u www-data php php artisan exment:update
 ~~~
 
 **Q. Does this also move a site from 7.3 to 8.0?**  
-A. No. 8.0 is a big version (PHP 8.3 or later, Laravel 13): use the steps for the update to v8.0 (published with 8.0). The table above is for updates within a line (7.3 within 7.3, 7.2 within 7.2).
+A. No. 8.0 is a big version (PHP 8.3 or later, Laravel 13): use the steps of [Update to v8.0](/update/v8_0_0). The table above is for updates within a line (7.3 within 7.3, 7.2 within 7.2).
 
 **Q. It does not work**  
 A. Please [contact us](https://exceedone.co.jp/en/contact-us/) with the message that was shown. To put the data back, [restore](/backup) the backup you took first.

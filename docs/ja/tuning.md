@@ -112,7 +112,7 @@ SESSION_DRIVER=redis
 # .env
 QUEUE_CONNECTION=database
 # ワーカーを動かし続ける
-php artisan queue:work --tries=3
+php artisan queue:work --queue=default,exment-storage --tries=3
 ~~~
 
 ### ダッシュボードの集計のキャッシュ（EXMENT_DASHBOARD_CACHE_SECONDS）

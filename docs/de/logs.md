@@ -25,7 +25,7 @@ Die Seite des Vorgangsprotokolls öffnet ein Systemadministrator. Es gibt zwei W
 - Geben Sie die folgende URL ein.  
 http(s)://(URL von Exment)/auth/logs    
 
-> ※Die URL gilt für die Standardeinstellung ohne „/admin“ (Websites, die ab v7.2.1 neu installiert wurden). Wenn `ADMIN_ROUTE_PREFIX` in der `.env` einen Wert hat (bei Websites aus älteren Versionen ist es „admin“), hängen Sie diesen Wert an die URL der Website an (Beispiel: `http(s)://(URL von Exment)/admin/auth/logs`). Einzelheiten stehen unter [„admin“ in der URL ändern oder entfernen](/de/additional_prefix).
+> ※ Die URLs stehen hier ohne Präfix. Bei einer Website, die über den Einrichtungsbildschirm von v8.0 neu installiert wurde, fügen Sie `/app` hinzu (Beispiel: `http(s)://(URL von Exment)/app/auth/logs`). Bei einer Website, die vor v7.2.1 installiert wurde, fügen Sie `/admin` hinzu (Beispiel: `http(s)://(URL von Exment)/admin/auth/logs`). Bei einer mit v7.2.1 bis v7.3 installierten Website gelten sie unverändert. Ein Update ändert die URLs nicht. Einzelheiten finden Sie unter [„admin“ in der URL ändern oder entfernen](/de/additional_prefix).
 
 - Oder fügen Sie „Vorgangsprotokoll“ zum Menü hinzu und öffnen Sie die Seite von dort.  
 „Vorgangsprotokoll“ steht in der Standardeinstellung nicht im Menü. Zum Hinzufügen öffnen Sie die Seite „Administratoreinstellungen“ > „Menü“ und wählen den Menütyp „Systemmenü“. Unter „Ziel“ erscheint „Vorgangsprotokoll“. Wählen Sie es aus und speichern Sie.

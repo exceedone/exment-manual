@@ -122,7 +122,7 @@ ${answer_url}
 http(s)://(Exment的URL)/safety_check
 ~~~
 
-> ※此 URL 是不带“/admin”的标准设置（v7.2.1 及以上版本新安装的站点）时的写法。`.env` 的 `ADMIN_ROUTE_PREFIX` 有值时（用以前的版本安装的站点为“admin”），请在站点的 URL 后面加上该值（例：`http(s)://(Exment的URL)/admin/safety_check`）。详情请参阅[更改、删除 URL 中包含的“admin”](/zh/additional_prefix)。
+> ※URL 按不带前缀的形式书写。用 v8.0 的设置画面新安装的站点，请加上 `/app`（例：`http(s)://(Exment的URL)/app/safety_check`）。v7.2.1 之前安装的站点，请加上 `/admin`（例：`http(s)://(Exment的URL)/admin/safety_check`）。用 v7.2.1〜v7.3 安装的站点，按原样使用。升级不会改变 URL。详情请参阅[更改、删除 URL 中包含的“admin”](/zh/additional_prefix)。
 
 ### 以手动、演练方式发送
 1. 在“新建发送”的“标题”中输入安全确认的标题（例：台风 15 号 安全确认）。

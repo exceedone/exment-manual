@@ -343,7 +343,7 @@ Sobald die mindestens nötigen Zugriffsrechte bekannt sind, wird dieser Teil ent
     7. Klicken Sie zweimal auf \[OK\], um die Eigenschaften zu schließen
 -->
 
-17.  Starten Sie einen Browser (Chrome oder Microsoft Edge) und öffnen Sie http://localhost/(Alias des virtuellen Verzeichnisses) (Beispiel: http://localhost/exment. Bei einer Website mit „admin“ in `ADMIN_ROUTE_PREFIX` ist es http://localhost/exment/admin)  
+17.  Starten Sie einen Browser (Chrome oder Microsoft Edge) und öffnen Sie http://localhost/(Alias des virtuellen Verzeichnisses) (Beispiel: http://localhost/exment. Nach einer Installation über den Einrichtungsbildschirm von v8.0 liegen die Bildschirme unter http://localhost/exment/app; bei einer vor v7.2.1 installierten Website mit „admin“ in `ADMIN_ROUTE_PREFIX` ist es http://localhost/exment/admin)  
     Die Installationsseite von Exment wird angezeigt.
 > Exment unterstützt die Anzeige im Internet Explorer nicht. Verwenden Sie für den Zugriff auf Exment Chrome oder Microsoft Edge
 

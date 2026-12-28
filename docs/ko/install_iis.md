@@ -345,7 +345,7 @@ Exment에 필요한 PHP 라이브러리 관리 도구 (Composer)를 설치합니
     7. \[확인\]을 2번 클릭해서 속성을 닫습니다
 -->
 
-17.  브라우저 (Chrome 또는 Microsoft Edge)를 시작하고 http://localhost/(가상 디렉터리의 별칭) 에 접속합니다 (예 http://localhost/exment . `ADMIN_ROUTE_PREFIX`에 "admin"이 있는 사이트는 http://localhost/exment/admin)  
+17.  브라우저 (Chrome 또는 Microsoft Edge)를 시작하고 http://localhost/(가상 디렉터리의 별칭) 에 접속합니다 (예 http://localhost/exment . v8.0의 설정 화면에서 설치한 뒤의 화면은 http://localhost/exment/app, v7.2.1 이전에 설치하여 `ADMIN_ROUTE_PREFIX`에 "admin"이 있는 사이트는 http://localhost/exment/admin)  
     Exment의 설치 페이지가 표시됩니다.
 > Exment는 Internet Explorer에서의 표시를 지원하지 않습니다. Exment에 접속할 때는 Chrome 또는 Microsoft Edge를 쓰십시오
 

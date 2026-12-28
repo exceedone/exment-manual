@@ -21,7 +21,7 @@ Exment では、[ログイン設定](/ja/login_setting)でシングルサイン�
 composer require -W onelogin/php-saml:^4.6 robrichards/xmlseclibs:^4.0.2 laravel/socialite:5.30.0
 ~~~
 
-> ※`laravel/socialite:5.30.0` も一緒に指定します。onelogin/php-saml 4.6 が使う robrichards/xmlseclibs 4 は phpseclib 3 だけに対応し、laravel/socialite 5.30.1 以降は phpseclib 4 だけに対応するためです。指定しないと、laravel/socialite 5.30.1 以降が入っているサイト（新しくインストールしたサイトなど）では、コマンドが「依存関係を解決できない」で止まります。このとき guzzlehttp/guzzle は 7.x になります。
+> ※`laravel/socialite:5.30.0` も一緒に指定します。onelogin/php-saml 4.6 が使う robrichards/xmlseclibs 4 は phpseclib 3 だけに対応し、laravel/socialite 5.30.1 以降は phpseclib 4 だけに対応するためです。指定しないと、新しくインストールした Exment 8.0 では、コマンドが「依存関係を解決できない」で止まります。このとき guzzlehttp/guzzle は 7.x になりますが、Exment は 7.x・8.x のどちらでも動きます。
 
 > ※Exment v7.3.10・v7.2.14 以降のコマンドです。前の版は `aacotroneo/laravel-saml2` を使っていました。前の版で SAML を使っているサイトは、[アップデート](/ja/update)の手順で onelogin/php-saml 4.6 に切り替えてください。
 
@@ -29,7 +29,7 @@ composer require -W onelogin/php-saml:^4.6 robrichards/xmlseclibs:^4.0.2 laravel
 ※callback URL は次のとおりです。  
 http(s)://(ExmentのURL)/saml/login/(後ほど追加するSAML名)/acs  
 
-> ※URL は、「/admin」が付かない標準の設定（v7.2.1 以降に新しくインストールしたサイト）の場合です。`.env` の `ADMIN_ROUTE_PREFIX` に値がある場合（以前のバージョンでインストールしたサイトは「admin」）は、サイトの URL のあとにその値を追加してください（例：`http(s)://(ExmentのURL)/admin/saml/login/(後ほど追加するSAML名)/acs`）。詳しくは[URLに含む「admin」の変更・削除](/ja/additional_prefix)をご覧ください。
+> ※URL は、頭の付かない形で書いています。v8.0 のセットアップの画面で新しく入れたサイトは `/app` を足します（例：`http(s)://(ExmentのURL)/app/saml/login/(後ほど追加するSAML名)/acs`）。v7.2.1 より前に入れたサイトは `/admin` を足します（例：`http(s)://(ExmentのURL)/admin/saml/login/(後ほど追加するSAML名)/acs`）。v7.2.1〜v7.3 で入れたサイトは、このままです。アップデートしても URL は変わりません。詳しくは[URLに含む「admin」の変更・削除](/ja/additional_prefix)をご覧ください。
 
 3. [画面での設定](?id=画面での設定)を行います。
 

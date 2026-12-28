@@ -41,7 +41,7 @@ http(s)://(Exment의 URL)/data/user
 지금 시스템에 등록된 사용자의 목록이 나옵니다.
 ![사용자 화면](../img/user/user_grid1.png)
 
-> ※ URL은 "/admin"이 붙지 않는 표준 설정(v7.2.1 이후에 새로 설치한 사이트)인 경우입니다. `.env`의 `ADMIN_ROUTE_PREFIX`에 값이 있는 경우(이전 버전에서 설치한 사이트는 "admin")에는 사이트 URL 뒤에 그 값을 붙이십시오(예: `http(s)://(Exment의 URL)/admin/data/user`). 자세한 내용은 [URL에 포함된 "admin"의 변경·삭제](/ko/additional_prefix)를 참고하십시오.
+> ※URL은 앞에 붙는 값이 없는 형태로 썼습니다. v8.0의 설정 화면에서 새로 설치한 사이트는 `/app`을 붙입니다(예: `http(s)://(Exment의 URL)/app/data/user`). v7.2.1 이전에 설치한 사이트는 `/admin`을 붙입니다(예: `http(s)://(Exment의 URL)/admin/data/user`). v7.2.1~v7.3에서 설치한 사이트는 그대로입니다. 업데이트해도 URL은 바뀌지 않습니다. 자세한 내용은 [URL에 포함된 "admin"의 변경·삭제](/ko/additional_prefix)을 참조하십시오.
 
 ### 사용자 새로 추가
 - "사용자"의 목록 화면에서 페이지 오른쪽 위의 ［새로 만들기］ 버튼을 클릭합니다.

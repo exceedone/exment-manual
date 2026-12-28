@@ -59,7 +59,7 @@ https://www.famkruithof.net/uuid/uuidgen
     - function：実行するController内のメソッド
 - uriが空（""）のGETを定義しない場合は、Exmentが自動で追加し、関数「body」を呼び出します。
 
-> ※URL は、「/admin」が付かない標準の設定（v7.2.1 以降に新規インストールしたサイト）の場合です。`.env` の `ADMIN_ROUTE_PREFIX` に値が設定されている場合（それより前のバージョンでインストールしたサイトは「admin」）は、サイトの URL のあとにその値を追加してください（例：`http(s)://(ExmentのURL)/admin/dashboardbox/plugin/(プラグイン管理画面で設定したURL)/(ダッシュボードの項目のID)/(指定したuri)`）。詳しくは[URLに含む「admin」の変更・削除](/ja/additional_prefix)をご覧ください。
+> ※URL は、頭の付かない形で書いています。v8.0 のセットアップの画面で新しく入れたサイトは `/app` を足します（例：`http(s)://(ExmentのURL)/app/dashboardbox/plugin/(プラグイン管理画面で設定したURL)/(ダッシュボードの項目のID)/(指定したuri)`）。v7.2.1 より前に入れたサイトは `/admin` を足します（例：`http(s)://(ExmentのURL)/admin/dashboardbox/plugin/(プラグイン管理画面で設定したURL)/(ダッシュボードの項目のID)/(指定したuri)`）。v7.2.1〜v7.3 で入れたサイトは、このままです。アップデートしても URL は変わりません。詳しくは[URLに含む「admin」の変更・削除](/ja/additional_prefix)をご覧ください。
 
 ### Pluginファイル作成
 

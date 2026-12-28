@@ -33,7 +33,7 @@ Quyết định nghiệp vụ muốn làm
 | Gói bán hàng | Khách hàng, cơ hội, báo giá, đơn hàng, giao hàng, hóa đơn, thanh toán, hoạt động | Bán hàng, chứng từ | [Bán hàng (CRM / SFA)](/vi/feature_sales) |
 | Gói tài sản | Tài sản, cho mượn, kiểm kê, bảo trì | Quản lý tài sản, hành chính | [Gói quản lý tài sản](/vi/pack_asset) |
 | Gói quản lý hợp đồng | Hợp đồng, hạn gia hạn | Hành chính | [Gói quản lý hợp đồng](/vi/pack_contract) |
-| Gói hành chính (Exment 7.4) | Đặt phòng và thiết bị, lịch kiểm tra, hạn nộp hồ sơ và gia hạn | Hành chính | [Gói hành chính](/vi/pack_general) |
+| Gói hành chính (Exment 8.0) | Đặt phòng và thiết bị, lịch kiểm tra, hạn nộp hồ sơ và gia hạn | Hành chính | [Gói hành chính](/vi/pack_general) |
 | Gói nhân sự | Danh sách nhân viên, thủ tục vào và nghỉ việc, việc cần làm | Nhân sự | [Gói nhân sự](/vi/pack_hr) |
 | Gói đề nghị | Đề nghị phê duyệt, thanh toán chi phí, công tác, thanh toán, nghỉ phép | Đề nghị và phê duyệt | [Gói đề nghị và phê duyệt](/vi/pack_request) |
 

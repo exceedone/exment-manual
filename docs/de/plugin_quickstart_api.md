@@ -53,7 +53,7 @@ https://www.famkruithof.net/uuid/uuidgen
     - function: der Name der Methode im Controller, die ausgeführt wird.
     - Beispiel: Wenn der gemeinsame Endpunkt des Plugins „sampleapi“ ist, die uri der Verarbeitung „column“ und die method „get“, dann gilt „http(s)://(URL von Exment)/api/plugins/sampleapi/column (Methode: GET)“.
 
-> ※ Die URL gilt für die Standardeinstellung ohne „/admin“ (Websites, die ab v7.2.1 neu installiert wurden). Wenn `ADMIN_ROUTE_PREFIX` in der `.env` einen Wert hat (bei Websites, die mit einer früheren Version installiert wurden, ist es „admin“), fügen Sie diesen Wert nach der URL der Website ein (Beispiel: `http(s)://(URL von Exment)/admin/api/plugins/sampleapi/column`). Einzelheiten finden Sie unter [„admin“ in der URL ändern oder entfernen](/de/additional_prefix).
+> ※ Die API-URLs sind die einer Website, die über den Einrichtungsbildschirm von v8.0 neu installiert wurde (`http(s)://(URL von Exment)/api/plugins/sampleapi/column`). Bei einer Website, die vor v7.2.1 installiert wurde, fügen Sie wie bei den Bildschirmen `/admin` hinzu (Beispiel: `http(s)://(URL von Exment)/admin/api/plugins/sampleapi/column`). Bei einer mit v7.2.1 bis v7.3 installierten Website gelten sie unverändert. Ein Update ändert die URLs nicht. Einzelheiten finden Sie unter [„admin“ in der URL ändern oder entfernen](/de/additional_prefix).
 
 ### Plugin-Datei erstellen
 

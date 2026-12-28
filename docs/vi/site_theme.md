@@ -126,7 +126,7 @@ Plugin theme do Exceedone cung cấp (tên plugin `ExmentThemeCorporate`). Tạo
 2. Tải plugin theme (tệp zip) lên ở màn hình [plugin](/vi/plugin).
 3. Trong "Theme" của "Giao diện", nhấn [Dùng] ở "企業 (Corporate)".
 
-Các liên kết của footer được thiết lập trong `settings.footer_links` của `theme.json` của theme.
+Các liên kết của footer được thiết lập trong `settings.footer_links` của `theme.json` của theme. Từ v8.0.0, có thể đổi tên công ty và các liên kết của footer ngay trên màn hình, ở "Cài đặt của theme" trong "Giao diện" ([Cài đặt của theme](/vi/site_theme_settings)).
 
 ## Tạo theme (dành cho nhà phát triển)
 Theme là plugin chỉ gồm các tệp, không cần lớp PHP. Đặt các tệp sau vào một thư mục.

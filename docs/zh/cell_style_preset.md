@@ -35,7 +35,7 @@
 
 用浏览器打开 `(Exment的地址)/cell_style_preset`。
 
-> ※这个 URL 是不带“/admin”的标准设置（v7.2.1 及以后新安装的站点）时的 URL。`.env` 的 `ADMIN_ROUTE_PREFIX` 有值时（以前的版本安装的站点为“admin”），请在站点的 URL 后面加上该值（例：`http(s)://(Exment的URL)/admin/cell_style_preset`）。详情请参阅[更改、删除 URL 中的“admin”](/zh/additional_prefix)。
+> ※URL 按不带前缀的形式书写。用 v8.0 的设置画面新安装的站点，请加上 `/app`（例：`http(s)://(Exment的URL)/app/cell_style_preset`）。v7.2.1 之前安装的站点，请加上 `/admin`（例：`http(s)://(Exment的URL)/admin/cell_style_preset`）。用 v7.2.1〜v7.3 安装的站点，按原样使用。升级不会改变 URL。详情请参阅[更改、删除 URL 中的“admin”](/zh/additional_prefix)。
 
 要随时都能打开，请在[菜单](/zh/menu)设置中添加到菜单。
 

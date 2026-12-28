@@ -19,7 +19,9 @@ Die Authentifizierung hängt deshalb von laravel/passport ab. Dieses Handbuch st
 ## Systemeinstellungen ändern
 Um die API in Exment zu verwenden, stellen Sie im Menü „Administratoreinstellungen > Systemeinstellungen“ den Punkt „API verwenden“ auf YES.
 
-> ※Die URL gilt für die Standardeinstellung ohne „/admin“ (Websites, die ab v7.2.1 neu installiert wurden). Wenn `ADMIN_ROUTE_PREFIX` in der `.env` einen Wert hat (bei Websites aus älteren Versionen ist es „admin“), hängen Sie diesen Wert an die URL der Website an (Beispiel: `http(s)://(URL von Exment)/admin/oauth/token`). Einzelheiten stehen unter [„admin“ in der URL ändern oder entfernen](/de/additional_prefix).
+> ※ Die API-URLs sind die einer Website, die über den Einrichtungsbildschirm von v8.0 neu installiert wurde (`http(s)://(URL von Exment)/oauth/token`). Bei einer Website, die vor v7.2.1 installiert wurde, fügen Sie wie bei den Bildschirmen `/admin` hinzu (Beispiel: `http(s)://(URL von Exment)/admin/oauth/token`). Bei einer mit v7.2.1 bis v7.3 installierten Website gelten sie unverändert. Ein Update ändert die URLs nicht. Einzelheiten finden Sie unter [„admin“ in der URL ändern oder entfernen](/de/additional_prefix).
+
+> ※ Die Token-URL ist `<Präfix>/oauth/token`, mit demselben Präfix wie die API-URLs (`/oauth/token` bei einer Website ohne Präfix, `/admin/oauth/token` bei einer Website mit dem Präfix admin). Auch bei einer Website mit Präfix erhalten Sie den Token über `/oauth/token`. Für beide URLs gelten die IP- und Länderbeschränkungen der API sowie der Wartungsmodus, und es gibt eine Begrenzung der Anfragen (60 pro Minute je Website und IP-Adresse).
 
 ## API-Authentifizierung
 Es gibt drei Authentifizierungsarten. Wählen Sie die Art, die zu Ihrer Nutzung passt.
@@ -84,7 +86,7 @@ http(s)://(URL von Exment)/api_setting
 
 
 - Nach dem Speichern erscheinen die Client ID und das Client Secret, die für die Authentifizierung nötig sind. Kopieren Sie beide.  
-※Das Client Secret erscheint, wenn Sie auf das Augensymbol klicken.  
+※Ab v8.0 erscheint das Client Secret nur einmal: auf dieser Seite direkt nach dem Speichern (klicken Sie auf das Augensymbol, um es anzuzeigen). Wenn Sie die Seite verlassen, lässt es sich nicht mehr anzeigen. Kopieren Sie es jetzt.  
 
 ![Seite der API-Authentifizierung](../img/api/api_setting3.png)  
 
@@ -203,7 +205,7 @@ http(s)://(URL von Exment)/api_setting
 
 
 - Nach dem Speichern erscheinen die Client ID und das Client Secret, die für die Authentifizierung nötig sind. Kopieren Sie beide.  
-※Das Client Secret erscheint, wenn Sie auf das Augensymbol klicken.  
+※Ab v8.0 erscheint das Client Secret nur einmal: auf dieser Seite direkt nach dem Speichern (klicken Sie auf das Augensymbol, um es anzuzeigen). Wenn Sie die Seite verlassen, lässt es sich nicht mehr anzeigen. Kopieren Sie es jetzt.  
 
 ![Seite der API-Authentifizierung](../img/api/api_setting5.png)  
 
@@ -324,7 +326,7 @@ http(s)://(URL von Exment)/api_setting
 
 
 - Nach dem Speichern erscheinen die Client ID, das Client Secret und der API-Schlüssel, die für die Authentifizierung nötig sind. Kopieren Sie sie.  
-※Das Client Secret und der API-Schlüssel erscheinen, wenn Sie auf das Augensymbol klicken.  
+※Der API-Schlüssel erscheint, wenn Sie auf das Augensymbol klicken. Ab v8.0 erscheint das Client Secret nur einmal: auf dieser Seite direkt nach dem Speichern (klicken Sie auf das Augensymbol, um es anzuzeigen). Wenn Sie die Seite verlassen, lässt es sich nicht mehr anzeigen. Kopieren Sie es jetzt.  
 
 ![Seite der API-Authentifizierung](../ja/img/api/api_setting6.png)  
 
@@ -358,6 +360,11 @@ Content-Type: application/json
 
 Mit diesem Zugriffstoken rufen Sie die API auf.
 
+
+## Client Secret notieren (ab v8.0)
+- `php artisan exment:update` von v8.0 speichert die Client Secrets neu als Hashes. Die API-Clients, die Sie verwenden, funktionieren weiter.
+- Die Oberfläche zeigt ein Client Secret nur einmal: auf der Seite direkt nach dem Anlegen und Speichern des Clients. Notieren Sie es dann. Wenn Sie den Client später öffnen, erscheint `********`. Wenn Sie es nicht notiert haben, legen Sie in den „API-Einstellungen“ einen neuen Client an und tragen Sie seine neue Client ID und sein neues Client Secret (beim Format API Key auch den API-Schlüssel) in den Programmen ein, die die API verwenden.
+- Wenn Sie mit der Datenbank von v8.0 zu v7.3 zurückkehren, können sich die API-Clients nicht anmelden (die Client Secrets sind Hashes). Stellen Sie zum Zurückkehren die Datenbank aus der Sicherung wieder her, die Sie vor dem Update erstellt haben. Siehe [Update auf v8.0.0](/de/update/v8_0_0).
 
 ## API ausführen
 Für den Aufruf der API fügen Sie dem Anfrage-Header Folgendes hinzu.  
@@ -411,7 +418,7 @@ Ergebnis:
 }
 ~~~
 
-> ※Die URL gilt für die Standardeinstellung ohne „/admin“ (Websites, die ab v7.2.1 neu installiert wurden). Wenn `ADMIN_ROUTE_PREFIX` in der `.env` einen Wert hat (bei Websites aus älteren Versionen ist es „admin“), hängen Sie diesen Wert an die URL der Website an (Beispiel: `http(s)://(URL von Exment)/admin/oauth/token`). Einzelheiten stehen unter [„admin“ in der URL ändern oder entfernen](/de/additional_prefix).
+> ※ Die API-URLs sind die einer Website, die über den Einrichtungsbildschirm von v8.0 neu installiert wurde (`http(s)://(URL von Exment)/oauth/token`). Bei einer Website, die vor v7.2.1 installiert wurde, fügen Sie wie bei den Bildschirmen `/admin` hinzu (Beispiel: `http(s)://(URL von Exment)/admin/oauth/token`). Bei einer mit v7.2.1 bis v7.3 installierten Website gelten sie unverändert. Ein Update ändert die URLs nicht. Einzelheiten finden Sie unter [„admin“ in der URL ändern oder entfernen](/de/additional_prefix).
 
 ## Token erneuern
 Ein Zugriffstoken läuft nach einer bestimmten Zeit ab und funktioniert dann nicht mehr.  

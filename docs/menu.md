@@ -48,6 +48,26 @@ On a site whose order did not change with the update (a site where the menus wer
 - Only system administrators can use it.
 
 
+### The menu from v8.0.0
+A site newly installed with v8.0.0 puts the settings in eight groups. A group with nothing the user may see is not shown.
+
+| Group | Main items (shown only while their feature is on) |
+| ---- | ---- |
+| Admin: Data | Custom Table, Studio, Template, Cell Style Preset, Mail Template, Document layouts, Document issuer, Full-text Search Settings |
+| Admin: Users & Permissions | Login user, Role group, Login Settings, Guests, Accounts not used, Review of permissions, API App Settings, Access by country |
+| Admin: Automation | Workflow, Automations, Scheduled Jobs, Data Sync |
+| Admin: Appearance | Appearance, Menu |
+| Admin: Plugins | Plugin |
+| Admin: Settings | System settings, Feature management, Safety Check Settings, Tuning, Maintenance Mode, Table Storage Conversion |
+| Admin: Logs & Audit | Log Management, Operation Log, Alerts of the logs, Tamper detection of the logs, Insights, Security Check |
+| Admin: Tools | Backup, Thinning of older file versions, Storage usage, Failed Mails and Queue |
+
+- The trash is at the top, just before "Master". The safety check goes into the HR group when the site has one.
+- A group made by Exment with only one item the user may see is shown as that item.
+- **A site updated from v7.3**: the menu stays as it is. On the "Menu" page, [Arrange in the standard order] also offers [Arrange in the admin groups of 8.0], with the list of what moves. Menus you made, table menus and plugin menus stay where they are, and no menu is removed. [Undo] puts the menu back.
+- The update to v8.0 changes the names and icons, and moves the trash and the safety check, only for the menus that are still as Exment made them. A name, icon, place or order you changed stays.
+- The names of plugins, and of the menus that plugins and packs make, are shown in the language of the user ([Names in each language (v7.3.0 or later)](/name_locales)).
+
 ## Menu management
 How to add, reorder, edit and delete menus.
 
@@ -71,7 +91,7 @@ http(s)://(URL of Exment)/auth/menu
 A list of the menus currently registered in the system is displayed.
 ![Menu screen](img/menu/menu_grid1.png)
 
-> Note: the URL is for the default setting without "/admin" (a site newly installed with v7.2.1 or later). If `ADMIN_ROUTE_PREFIX` in `.env` has a value (a site installed with an older version has "admin"), add that value after the URL of the site (e.g. `http(s)://(URL of Exment)/admin/auth/menu`). For details, see [Change / delete "admin" included in URL](/additional_prefix).
+> Note: the URLs are written without a prefix. On a site newly installed on the setup screen of v8.0, add `/app` (e.g. `http(s)://(URL of Exment)/app/auth/menu`). On a site installed before v7.2.1, add `/admin` (e.g. `http(s)://(URL of Exment)/admin/auth/menu`). A site installed with v7.2.1 to v7.3 uses them as they are. An update does not change the URLs. See [Change / delete "admin" included in URL](/additional_prefix).
 
 ### Add new menu
 On the "Menu" list screen, enter the necessary items in the "New" box on the right of the page.  

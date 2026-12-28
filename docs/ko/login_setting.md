@@ -20,7 +20,7 @@ Exment는 2단계 인증에 대응합니다.
 http(s)://(Exment의 URL)/login_setting  
 ※ 위에 적은 "시스템 설정 변경"을 하면 접속할 수 있게 됩니다.
 
-> ※ URL은 "/admin"이 붙지 않는 표준 설정(v7.2.1 이후에 새로 설치한 사이트)의 경우입니다. `.env`의 `ADMIN_ROUTE_PREFIX`에 값이 있는 경우(이전 버전에서 설치한 사이트는 "admin")는 사이트의 URL 뒤에 그 값을 더하십시오(예: `http(s)://(Exment의 URL)/admin/oauth/token`). 자세한 내용은 [URL에 포함되는 "admin"의 변경·삭제](/ko/additional_prefix)를 보십시오.
+> ※API의 URL은 v8.0의 설정 화면에서 새로 설치한 사이트의 형태입니다(`http(s)://(Exment의 URL)/oauth/token`). v7.2.1 이전에 설치한 사이트는 화면과 같이 `/admin`을 붙입니다(예: `http(s)://(Exment의 URL)/admin/oauth/token`). v7.2.1~v7.3에서 설치한 사이트는 그대로입니다. 업데이트해도 URL은 바뀌지 않습니다. 자세한 내용은 [URL에 포함되는 "admin"의 변경·삭제](/ko/additional_prefix)을 참조하십시오.
 
 - v7.1.0 이후는 왼쪽 메뉴의 "관리자 설정" → "로그인 설정"에서도 열 수 있습니다.
 - v7.0 이전은 "로그인 설정"이 처음에는 메뉴에 나오지 않습니다. 메뉴에 더하려면 "관리자 설정" > "메뉴" 페이지를 열고 메뉴 종류 "시스템 메뉴"를 고릅니다. 대상에 "로그인 설정"이 나오니, 고르고 저장하십시오.

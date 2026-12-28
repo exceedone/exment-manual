@@ -127,7 +127,7 @@ No se escribe nada de Exment a los otros servicios.
 9. Pulse [Prueba de inicio de sesión], arriba a la derecha de la pantalla de edición, y compruebe que se puede iniciar sesión.
 10. Al pulsar [Habilitar], se puede usar en la pantalla de inicio de sesión.
 
-> ※La URL es la de la configuración estándar, sin «/admin» (sitios instalados de nuevo con v7.2.1 o posterior). Si `ADMIN_ROUTE_PREFIX` de `.env` tiene un valor (en los sitios instalados con versiones anteriores es «admin»), añada ese valor después de la URL del sitio (ejemplo: `http(s)://(URL de Exment)/admin/login_setting`). Para más detalles, consulte [Cambiar o quitar «admin» de la URL](/es/additional_prefix).
+> ※Las URL se escriben sin prefijo. En un sitio instalado de nuevo con la pantalla de configuración de la v8.0, añada `/app` (ejemplo: `http(s)://(URL de Exment)/app/login_setting`). En un sitio instalado antes de la v7.2.1, añada `/admin` (ejemplo: `http(s)://(URL de Exment)/admin/login_setting`). En un sitio instalado con la v7.2.1 a la v7.3, se usan tal cual. Una actualización no cambia las URL. Para más detalles, vea [Cambiar o quitar «admin» de la URL](/es/additional_prefix).
 
 - En v7.0 y anteriores, añada «Configuración de inicio de sesión» al menú.  
 Abra la página «Configuración de administración» > «Menú» y elija el tipo de menú «Menú del sistema». En el destino aparece «Configuración de inicio de sesión»; elíjala y guarde.  

@@ -41,7 +41,7 @@ Mỗi giờ, hệ thống đọc nhật ký của 1 giờ trước. Khi tìm th�
 ### Mở màn hình
 Chỉ quản trị viên hệ thống mở được màn hình cảnh báo. URL là `/log_alerts`.
 
-> ※ URL này dành cho thiết lập chuẩn không có "/admin". Khi `ADMIN_ROUTE_PREFIX` trong `.env` có giá trị (các trang cài từ phiên bản cũ là "admin"), hãy thêm giá trị đó, ví dụ `/admin/log_alerts`. Xem [Thay đổi hoặc bỏ "admin" trong URL](/vi/additional_prefix).
+> ※ URL được viết không có tiền tố. Site cài mới bằng màn hình thiết lập của v8.0 thì thêm `/app` (ví dụ: `/app/log_alerts`). Site cài trước v7.2.1 thì thêm `/admin` (ví dụ: `/admin/log_alerts`). Site cài bằng v7.2.1 đến v7.3 thì dùng nguyên như vậy. Cập nhật không làm thay đổi URL. Chi tiết vui lòng xem [Thay đổi hoặc bỏ "admin" trong URL](/vi/additional_prefix).
 
 - Mở từ "Cài đặt: Hệ thống" > "Cảnh báo nhật ký" trên menu. Ở các trang dùng từ phiên bản cũ, mục này nằm dưới "Cài đặt quản trị".
 - Dòng menu hiện khi bật "Hiển thị" ở "Menu" của "Cảnh báo nhật ký" trong Quản lý tính năng và lưu.

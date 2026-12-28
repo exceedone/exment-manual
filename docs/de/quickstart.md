@@ -12,7 +12,7 @@ Exment läuft, sobald ein Webserver mit PHP und eine Datenbank vorhanden sind.
 | Was nötig ist | Inhalt |
 |---|---|
 | Webserver | Apache, nginx, IIS usw. |
-| PHP | 8.2 oder höher |
+| PHP | 8.3 oder höher |
 | Datenbank | Eine von: MySQL 8.0 oder höher, MariaDB 10.11 oder höher, SQL Server 13.0 oder höher |
 
 Die genaue Betriebsumgebung und die Einstellungen stehen unter [Servereinstellungen](/de/server). Es gibt auch Anleitungen für jede Umgebung.

@@ -3,6 +3,8 @@ This page lists, in order, what to do when a password, a key or another "secret"
 It is for the people who manage the Exment server, and for the system administrators.
 
 Note: Some commands (`exment:app-key`) need Exment v7.3.2 or later. Log Management and the encrypted columns need v7.3.0 or later. On an older version, think about [updating](/update) first.  
+Note: From v8.0.0, the API keys of BYO AI and the item "Change of the secrets" of the security check are added (the items marked "v8.0.0" on this page).  
+Note: The URLs of the pages are written without a prefix (add `/app` or `/admin` on a site that has one; [Changing or removing "admin" in the URL](/additional_prefix)).  
 Note: When you are not sure that it leaked, we recommend going on as if it did. Changing a secret seldom does any harm.
 
 <svg class="flow" viewBox="0 0 760 150" role="img" aria-label="The flow when a secret may have leaked">
@@ -42,6 +44,7 @@ Change these when they may have leaked.
 | The secrets of SSO (OAuth, SAML, LDAP) | The login settings pages | with some IdPs, get into other applications too | "SSO" below |
 | The OAuth client secrets and the API keys of the API | The "API Setting" page | use Exment from a program | "API" below |
 | The API keys of the users (`exk_...`) | Made by each user | use the API and MCP with the rights of that user | "API" below |
+| The API keys of BYO AI (Anthropic, OpenAI compatible, Gemini; v8.0.0) | `.env` (`EXMENT_AI_ANTHROPIC_API_KEY`, `EXMENT_AI_OPENAI_API_KEY`, `EXMENT_AI_GEMINI_API_KEY`), a secrets service, or the "BYO AI: guard" page | use AI on the contract of the site (it costs money) | "The API keys of BYO AI" below |
 | The secrets of notifications, data sync and plugins (Webhook secrets, the Chatwork token, the private key of LINE WORKS, the keys of the services connected, and more) | Their settings pages | use the services connected | "Notifications, data sync and plugins" below |
 | Other secrets of the server (`REDIS_PASSWORD`, `AWS_SECRET_ACCESS_KEY` of S3, `EXMENT_LOG_INTEGRITY_KEYS`, the token of a secrets service, and more) | `.env`, or a secrets service | each of them | "Other secrets of the server" below |
 | A backup zip | `storage/app/backup/list`, and the copies downloaded | the contents of the database, and `APP_KEY` | "5. Backups" below |
@@ -63,6 +66,7 @@ php artisan exment:maintenance on --api=stop --message="Not available for a chec
 - The public forms, the share links and the like stop too (with `--keep-public` they do not).
 - When "Maintenance mode" is not used in the feature management, the command stops. Turn it on on the screen, or the person who manages the server runs it with `--operator`.
 - To stop the API only, you can also set "API Available" in the system settings to NO.
+- When you use [BYO AI](/byo_ai), [Stop all of BYO AI] on the "BYO AI: AI agents" page stops the work of AI at once too (v8.0.0).
 
 Before you stop it, keep copies to look into later.
 
@@ -141,6 +145,15 @@ Make the secrets of [OAuth](/login_oauth), [SAML](/login_saml) and [LDAP](/login
 - API keys of the users: a system administrator stops them on the admin page of "API keys" (the URL is `/api_keys`). "Stop all the keys of this user" can also be used. Ask the users to make new keys ([API keys](/api_key)).
 - API applications (OAuth clients, the API key type): the client secret cannot be made again. On "API Setting", delete the application and make a new one. Put the new client ID and secret (API key) in the programs that used it, and get the tokens again.
 
+### The API keys of BYO AI (v8.0.0)
+1. On the admin page of the AI service (Anthropic, OpenAI, Google and others), disable the key that may have leaked and make a new one. Check the usage and the costs there too.
+2. Put in the new key.
+    - When it is on the server: correct `EXMENT_AI_ANTHROPIC_API_KEY` and the others in `.env` (or in the secrets service), and do "4. Caches and running processes" below. The key on the server is used before the key on the screen.
+    - When it is saved on the screen: on "BYO AI: guard" (the URL is `/ai_guard`), in "The AI to connect (BYO AI)", put it in "New API key" and save. Remove a key no longer used with "Remove the saved key".
+
+- A key saved on the screen is kept encrypted, and never shown again.
+- Also review the limits of the cost of AI ("Limits of use (cost)" on "BYO AI: guard").
+
 ### Notifications, data sync and plugins
 - Notifications ([Webhook](/notify_webhook), [Chatwork](/notify_chatwork), [LINE WORKS](/notify_lineworks), [Teams](/notify_teams)): make the secret or the URL again at the other service, and put it again in the notification settings of Exment.
 - [Data sync](/sync): make the keys again at the service connected, and put them again in the settings of the connection.
@@ -168,6 +181,7 @@ Find out whether the secrets were used, from the time they may have leaked until
 | Reads and writes of the data | "Log Management" → "Reads and writes of the data" ([Watching the logs](/log_watch)) | Many rows read, exported or deleted |
 | API keys | The admin page of "API keys" (`/api_keys`) | Keys you do not know, the date, time and IP of the last use |
 | MCP log | "Log Management" → "MCP log" ([MCP server](/mcp); only when it is used) | Calls from AI |
+| The work of BYO AI and the data given to AI (v8.0.0) | "BYO AI: AI work" (`/ai_agent_runs`), "BYO AI: data given to AI" (`/ai_usage`) ([BYO AI](/byo_ai)) | Unusual amounts, AI applications you do not know |
 | Application log | `storage/logs` (also from "Log Management") | Errors, unusual requests |
 | Logs of the web server, the database and the cloud | Each service | Access that did not go through Exment |
 
@@ -195,7 +209,7 @@ php artisan queue:restart
 - With `queue:restart`, the queue workers stop after their job of now. What watches the workers (Supervisor and others) starts them again with the new values.
 - To leave no session before, maintenance mode logs out the people logged in ("1. Stop first" above).
 
-At the end, open the [security check](/security_check) and look for warnings. End maintenance mode.
+At the end, open the [security check](/security_check) and look for warnings. From v8.0.0, its item "Change of the secrets" also shows the secrets not changed for a year or more (`APP_KEY`, the passwords of the database, mail and Redis) and the API keys of the old type still left. End maintenance mode.
 
 ```
 php artisan exment:maintenance off
@@ -226,7 +240,7 @@ php artisan exment:maintenance off
 - [ ] Turned on maintenance mode (when needed)
 - [ ] Kept copies of the logs and the server
 - [ ] Took a backup
-- [ ] Changed the secrets that may have leaked (`APP_KEY`, `DATA_ENCRYPTION_KEYS`, database, mail, SSO, API, notifications, data sync, plugins, others)
+- [ ] Changed the secrets that may have leaked (`APP_KEY`, `DATA_ENCRYPTION_KEYS`, database, mail, SSO, API, BYO AI, notifications, data sync, plugins, others)
 - [ ] Finished up to `forget-previous` (when `APP_KEY` was changed)
 - [ ] Cleared the caches, and restarted the workers and PHP (on every server)
 - [ ] Checked in the logs whether the secrets were used

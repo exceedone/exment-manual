@@ -135,7 +135,7 @@ ln -s $HOME/(tên miền)/laravel/exment/public $HOME/(tên miền)/public_html
 
 Đến đây đã sẵn sàng để mở Exment.  
 Hãy hoàn tất thiết lập theo [các bước cài đặt](/vi/quickstart).  
-※ Từ v7.2.1 trở đi, Exment mở ở chính URL này. Với site có "admin" ở `ADMIN_ROUTE_PREFIX` trong `.env` (site đã cài bằng phiên bản trước), hãy thêm "/admin" vào cuối URL.  
+※ Quá trình thiết lập bắt đầu ở URL này. Sau khi cài bằng màn hình thiết lập của v8.0, các màn hình nằm ở URL này có thêm "/app" ở cuối (hoặc giá trị đã chọn khi thiết lập). Với site cài trước v7.2.1 (`ADMIN_ROUTE_PREFIX` trong `.env` là "admin"), hãy thêm "/admin".  
 
 
 #### PHP dùng cho lệnh và cron
@@ -158,7 +158,7 @@ Vì vậy, với các lệnh artisan và cron, hãy chạy **PHP cùng phiên b�
 Với hàng đợi ([thực thi trễ xử lý thông báo](/vi/additional_queue)), trên máy chủ thuê không thể đặt worker chạy thường trực. Hãy giữ `QUEUE_CONNECTION` trong `.env` là `sync` (giá trị lúc cài đặt). Nếu đặt là `database`, hãy dùng cron để mỗi phút xử lý các job đang tồn.
 
 ~~~
-* * * * * cd /home/(ID máy chủ)/(tên miền)/laravel/exment && nice -n 15 /usr/bin/php8.3 artisan queue:work --stop-when-empty --max-time=50 >> /dev/null 2>&1
+* * * * * cd /home/(ID máy chủ)/(tên miền)/laravel/exment && nice -n 15 /usr/bin/php8.3 artisan queue:work --queue=default,exment-storage --stop-when-empty --max-time=50 >> /dev/null 2>&1
 ~~~
 
 
@@ -294,7 +294,7 @@ ln -s $HOME/laravel/exment/public $HOME/www/exment
 
 Đến đây đã sẵn sàng để mở Exment.  
 Hãy hoàn tất thiết lập theo [các bước cài đặt](/vi/quickstart).  
-※ Từ v7.2.1 trở đi, Exment mở ở chính URL này. Với site có "admin" ở `ADMIN_ROUTE_PREFIX` trong `.env` (site đã cài bằng phiên bản trước), hãy thêm "/admin" vào cuối URL.  
+※ Quá trình thiết lập bắt đầu ở URL này. Sau khi cài bằng màn hình thiết lập của v8.0, các màn hình nằm ở URL này có thêm "/app" ở cuối (hoặc giá trị đã chọn khi thiết lập). Với site cài trước v7.2.1 (`ADMIN_ROUTE_PREFIX` trong `.env` là "admin"), hãy thêm "/admin".  
 
 
 

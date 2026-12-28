@@ -44,7 +44,7 @@ http(s)://(URL von Exment)/auth/login/(provider-Name von socialite)/callback
     - Beispiel 2, bei Facebook: http(s)://(URL von Exment)/auth/login/facebook/callback  
     - Beispiel 3, bei Google: http(s)://(URL von Exment)/auth/login/google/callback  
 
-> ※Die URLs gelten für die Standardeinstellung ohne „/admin“ (eine Website, die mit v7.2.1 oder neuer neu installiert wurde). Wenn `ADMIN_ROUTE_PREFIX` in der `.env` einen Wert hat (bei einer Website, die mit einer früheren Version installiert wurde, ist es „admin“), fügen Sie diesen Wert hinter der URL der Website ein (Beispiel: `http(s)://(URL von Exment)/admin/auth/login/google/callback`). Einzelheiten finden Sie unter [Das „admin“ in der URL ändern oder entfernen](/de/additional_prefix).
+> ※ Die URLs stehen hier ohne Präfix. Bei einer Website, die über den Einrichtungsbildschirm von v8.0 neu installiert wurde, fügen Sie `/app` hinzu (Beispiel: `http(s)://(URL von Exment)/app/auth/login/google/callback`). Bei einer Website, die vor v7.2.1 installiert wurde, fügen Sie `/admin` hinzu (Beispiel: `http(s)://(URL von Exment)/admin/auth/login/google/callback`). Bei einer mit v7.2.1 bis v7.3 installierten Website gelten sie unverändert. Ein Update ändert die URLs nicht. Einzelheiten finden Sie unter [Das „admin“ in der URL ändern oder entfernen](/de/additional_prefix).
 
 - Führen Sie den folgenden Befehl im Stammverzeichnis von Exment aus.
 

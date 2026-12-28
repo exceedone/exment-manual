@@ -101,7 +101,7 @@ Wenn die Warteschlange auf `sync` steht, werden zum Beispiel E-Mails innerhalb d
 # .env
 QUEUE_CONNECTION=database
 # Den Worker dauerhaft laufen lassen
-php artisan queue:work --tries=3
+php artisan queue:work --queue=default,exment-storage --tries=3
 ~~~
 
 ### Aggregations-Cache des Dashboards (EXMENT_DASHBOARD_CACHE_SECONDS)

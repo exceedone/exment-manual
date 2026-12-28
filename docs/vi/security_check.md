@@ -33,6 +33,7 @@ Khi cài đặt, trên màn hình "Kiểm tra yêu cầu hệ thống" cũng hi�
 | Phiên bản PHP và cơ sở dữ liệu | Dùng phiên bản vẫn còn nhận bản sửa bảo mật (PHP 8.3 trở lên, MySQL 8.0, MariaDB 10.11, SQL Server 2016 trở lên) |
 | Cookie phiên | Cookie đăng nhập không đọc được từ JavaScript, không gửi kèm yêu cầu từ trang khác, và chỉ gửi qua https khi trang dùng https |
 | Nơi đặt khóa mã hóa | Khi khóa của các cột mã hóa được đặt ở dịch vụ khóa (AWS KMS, Secrets Manager, Vault), kiểm tra hiện có đọc được từ đó không ([Nơi đặt khóa mã hóa](/data_key_provider), tiếng Anh). Từ v7.3.0 |
+| Bản sao khóa mã hóa | Khi khóa nằm trong .env và có cột mã hóa, kiểm tra đã tạo bản sao khóa chưa. Có cảnh báo cho đến khi tạo bản sao bằng `php artisan exment:data-key export`. Nếu mất khóa, giá trị đã mã hóa không đọc được, và bản sao lưu của Exment không chứa khóa ([Giữ bản sao khóa tách khỏi máy chủ](/vi/column_encrypted?id=giữ-bản-sao-khóa-tách-khỏi-máy-chủ)). Từ v8.0.0 |
 
 ### Ví dụ thiết lập header bảo mật
 Thêm các dòng sau vào máy chủ Web. Thêm xong thì nạp lại máy chủ Web (.htaccess của Apache có hiệu lực ngay), rồi kiểm tra lại trên màn hình này.

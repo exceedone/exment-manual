@@ -21,7 +21,7 @@ Antes de añadir el proveedor en la pantalla de configuración de inicio de sesi
 composer require -W onelogin/php-saml:^4.6 robrichards/xmlseclibs:^4.0.2 laravel/socialite:5.30.0
 ~~~
 
-> ※Indique también `laravel/socialite:5.30.0`. robrichards/xmlseclibs 4, que usa onelogin/php-saml 4.6, solo funciona con phpseclib 3, y laravel/socialite 5.30.1 o posterior solo con phpseclib 4. Sin esto, en un sitio con laravel/socialite 5.30.1 o posterior (como un sitio recién instalado) el comando se detiene con "Your requirements could not be resolved". guzzlehttp/guzzle queda en 7.x.
+> ※Indique también `laravel/socialite:5.30.0`. robrichards/xmlseclibs 4, que usa onelogin/php-saml 4.6, solo funciona con phpseclib 3, y laravel/socialite 5.30.1 o posterior solo con phpseclib 4. Sin esto, en un Exment 8.0 recién instalado el comando se detiene con "Your requirements could not be resolved". guzzlehttp/guzzle queda en 7.x; Exment funciona con 7.x y 8.x.
 
 > ※Este comando es para Exment v7.3.10 y v7.2.14 o posterior. Las versiones anteriores usaban `aacotroneo/laravel-saml2`. Los sitios que usan SAML con una versión anterior pasan a onelogin/php-saml 4.6 con los pasos de [Actualización](/es/update).
 
@@ -29,7 +29,7 @@ composer require -W onelogin/php-saml:^4.6 robrichards/xmlseclibs:^4.0.2 laravel
 ※ La callback URL es la siguiente.  
 http(s)://(URL de Exment)/saml/login/(nombre de SAML que añadirá después)/acs  
 
-> ※La URL es la de la configuración estándar, sin «/admin» (sitios instalados de nuevo con v7.2.1 o posterior). Si `ADMIN_ROUTE_PREFIX` de `.env` tiene un valor (en los sitios instalados con versiones anteriores es «admin»), añada ese valor después de la URL del sitio (ejemplo: `http(s)://(URL de Exment)/admin/saml/login/(nombre de SAML que añadirá después)/acs`). Para más detalles, consulte [Cambiar o quitar el «admin» de la URL](/es/additional_prefix).
+> ※Las URL se escriben sin prefijo. En un sitio instalado de nuevo con la pantalla de configuración de la v8.0, añada `/app` (ejemplo: `http(s)://(URL de Exment)/app/saml/login/(nombre de SAML que añadirá después)/acs`). En un sitio instalado antes de la v7.2.1, añada `/admin` (ejemplo: `http(s)://(URL de Exment)/admin/saml/login/(nombre de SAML que añadirá después)/acs`). En un sitio instalado con la v7.2.1 a la v7.3, se usan tal cual. Una actualización no cambia las URL. Para más detalles, vea [Cambiar o quitar el «admin» de la URL](/es/additional_prefix).
 
 3. Haga la [Configuración en pantalla](/es/login_saml?id=Configuración-en-pantalla).
 

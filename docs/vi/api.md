@@ -19,7 +19,9 @@ Vì vậy, việc xác thực phụ thuộc vào laravel/passport, và tài li�
 ## Thay đổi cài đặt hệ thống
 Để dùng API trên Exment, hãy đổi "Sử dụng API" thành YES từ menu "Cài đặt quản trị > Cài đặt hệ thống".
 
-> ※URL trên là của thiết lập chuẩn không có "/admin" (site mới cài từ v7.2.1). Nếu `ADMIN_ROUTE_PREFIX` trong `.env` có giá trị (site cài bằng phiên bản trước là "admin"), hãy thêm giá trị đó vào sau URL của site (ví dụ: `http(s)://(URL của Exment)/admin/oauth/token`). Chi tiết vui lòng xem [Đổi hoặc bỏ "admin" trong URL](/vi/additional_prefix).
+> ※ URL của API là dạng của site cài mới bằng màn hình thiết lập của v8.0 (`http(s)://(URL của Exment)/oauth/token`). Site cài trước v7.2.1 thì thêm `/admin` giống như màn hình (ví dụ: `http(s)://(URL của Exment)/admin/oauth/token`). Site cài bằng v7.2.1 đến v7.3 thì dùng nguyên như vậy. Cập nhật không làm thay đổi URL. Chi tiết vui lòng xem [Đổi hoặc bỏ "admin" trong URL](/vi/additional_prefix).
+
+> ※ URL lấy token là `<tiền tố>/oauth/token`, cùng tiền tố với URL của API (`/oauth/token` với trang không có tiền tố, `/admin/oauth/token` với trang có tiền tố là admin). Trên trang có tiền tố, `/oauth/token` cũng lấy được token. Cả hai URL đều áp dụng giới hạn IP, quốc gia của API và chế độ bảo trì, và có giới hạn số lần gọi (60 lần mỗi phút cho mỗi trang và địa chỉ IP).
 
 ## Cách xác thực API
 Có 3 hình thức xác thực. Hãy chọn hình thức hợp với cách dùng.
@@ -83,7 +85,7 @@ http(s)://(URL của Exment)/api_setting
 
 
 - Sau khi lưu xong, Client ID và Client Secret cần cho xác thực được hiển thị, hãy sao chép.  
-※Client Secret hiển thị khi bấm biểu tượng con mắt.  
+※Từ v8.0, Client Secret chỉ hiển thị một lần: trên màn hình này ngay sau khi lưu (bấm biểu tượng con mắt để xem). Rời khỏi màn hình thì không thể hiển thị lại. Hãy ghi lại ngay lúc đó.  
 
 ![Màn hình xác thực API](../img/api/api_setting3.png)  
 
@@ -202,7 +204,7 @@ http(s)://(URL của Exment)/api_setting
 
 
 - Sau khi lưu xong, Client ID và Client Secret cần cho xác thực được hiển thị, hãy sao chép.  
-※Client Secret hiển thị khi bấm biểu tượng con mắt.  
+※Từ v8.0, Client Secret chỉ hiển thị một lần: trên màn hình này ngay sau khi lưu (bấm biểu tượng con mắt để xem). Rời khỏi màn hình thì không thể hiển thị lại. Hãy ghi lại ngay lúc đó.  
 
 ![Màn hình xác thực API](../img/api/api_setting5.png)  
 
@@ -323,7 +325,7 @@ http(s)://(URL của Exment)/api_setting
 
 
 - Sau khi lưu xong, Client ID, Client Secret và khóa API cần cho xác thực được hiển thị, hãy sao chép.  
-※Client Secret và khóa API hiển thị khi bấm biểu tượng con mắt.  
+※Khóa API hiển thị khi bấm biểu tượng con mắt. Từ v8.0, Client Secret chỉ hiển thị một lần: trên màn hình này ngay sau khi lưu (bấm biểu tượng con mắt để xem). Rời khỏi màn hình thì không thể hiển thị lại. Hãy ghi lại ngay lúc đó.  
 
 ![Màn hình xác thực API](../ja/img/api/api_setting6.png)  
 
@@ -357,6 +359,11 @@ Content-Type: application/json
 
 Dùng access token này để thực thi API.
 
+
+## Ghi lại Client Secret (từ v8.0)
+- `php artisan exment:update` của v8.0 lưu lại Client Secret dưới dạng hash. Các API client đang dùng vẫn hoạt động như cũ.
+- Màn hình chỉ hiển thị Client Secret một lần: trên màn hình ngay sau khi tạo và lưu client. Hãy ghi lại vào lúc đó. Khi mở client sau đó, sẽ hiển thị `********`. Nếu chưa ghi lại, hãy tạo client mới trong "Cài đặt ứng dụng API", rồi đặt Client ID và Client Secret mới (với hình thức API Key thì cả khóa API) vào các chương trình dùng API.
+- Nếu quay lại v7.3 mà vẫn dùng cơ sở dữ liệu của v8.0, các API client không thể đăng nhập (vì Client Secret là hash). Khi quay lại, hãy khôi phục cơ sở dữ liệu từ bản sao lưu đã lấy trước khi cập nhật. Xem [Cập nhật lên v8.0.0](/vi/update/v8_0_0).
 
 ## Cách thực thi API
 Để thực thi API, thêm nội dung sau vào request header.  
@@ -410,7 +417,7 @@ Kết quả:
 }
 ~~~
 
-> ※URL trên là của thiết lập chuẩn không có "/admin" (site mới cài từ v7.2.1). Nếu `ADMIN_ROUTE_PREFIX` trong `.env` có giá trị (site cài bằng phiên bản trước là "admin"), hãy thêm giá trị đó vào sau URL của site (ví dụ: `http(s)://(URL của Exment)/admin/oauth/token`). Chi tiết vui lòng xem [Đổi hoặc bỏ "admin" trong URL](/vi/additional_prefix).
+> ※ URL của API là dạng của site cài mới bằng màn hình thiết lập của v8.0 (`http(s)://(URL của Exment)/oauth/token`). Site cài trước v7.2.1 thì thêm `/admin` giống như màn hình (ví dụ: `http(s)://(URL của Exment)/admin/oauth/token`). Site cài bằng v7.2.1 đến v7.3 thì dùng nguyên như vậy. Cập nhật không làm thay đổi URL. Chi tiết vui lòng xem [Đổi hoặc bỏ "admin" trong URL](/vi/additional_prefix).
 
 ## Làm mới token
 Access token hết hạn sau một khoảng thời gian nhất định và không dùng được nữa.  

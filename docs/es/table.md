@@ -33,7 +33,7 @@ Las tablas importadas con plantillas también aparecen en esta lista.
 - El nombre de la tabla tiene que tener 30 caracteres como máximo y empezar por una letra.  
 - Solo se puede decidir al crear la tabla. Después de guardar, no se puede cambiar.  
 
-> ※La URL es la de la configuración estándar, sin «/admin» (sitios instalados de nuevo con v7.2.1 o posterior). Si `ADMIN_ROUTE_PREFIX` de `.env` tiene un valor (en los sitios instalados con versiones anteriores es «admin»), añada ese valor después de la URL del sitio (ejemplo: `http(s)://(URL de Exment)/admin/oauth/token`). Para más detalles, consulte [Cambiar o quitar «admin» de la URL](/es/additional_prefix).
+> ※Las URL de la API son las de un sitio instalado de nuevo con la pantalla de configuración de la v8.0 (`http(s)://(URL de Exment)/oauth/token`). En un sitio instalado antes de la v7.2.1, añada `/admin`, como en las pantallas (ejemplo: `http(s)://(URL de Exment)/admin/oauth/token`). En un sitio instalado con la v7.2.1 a la v7.3, se usan tal cual. Una actualización no cambia las URL. Para más detalles, vea [Cambiar o quitar «admin» de la URL](/es/additional_prefix).
 
 ![Pantalla de tablas personalizadas](../img/table/table_detail1.png)
 

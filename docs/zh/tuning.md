@@ -101,7 +101,7 @@ SESSION_DRIVER=redis
 # .env
 QUEUE_CONNECTION=database
 # 让 worker 一直运行
-php artisan queue:work --tries=3
+php artisan queue:work --queue=default,exment-storage --tries=3
 ~~~
 
 ### 仪表板汇总缓存（EXMENT_DASHBOARD_CACHE_SECONDS）

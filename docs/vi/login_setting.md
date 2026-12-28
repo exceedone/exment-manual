@@ -20,7 +20,7 @@ Sau khi nhập thông tin người dùng và đăng nhập, bạn nhập mã nh�
 http(s)://(URL của Exment)/login_setting  
 ※Truy cập được sau khi làm việc "thay đổi thiết lập hệ thống" đã ghi ở trên.
 
-> ※URL này là của thiết lập tiêu chuẩn không có "/admin" (trang cài mới từ v7.2.1 trở đi). Nếu `ADMIN_ROUTE_PREFIX` trong `.env` có giá trị (trang cài ở phiên bản trước là "admin"), hãy thêm giá trị đó vào sau URL của trang (ví dụ: `http(s)://(URL của Exment)/admin/oauth/token`). Chi tiết vui lòng xem [Thay đổi hoặc xóa "admin" trong URL](/vi/additional_prefix).
+> ※ URL của API là dạng của site cài mới bằng màn hình thiết lập của v8.0 (`http(s)://(URL của Exment)/oauth/token`). Site cài trước v7.2.1 thì thêm `/admin` giống như màn hình (ví dụ: `http(s)://(URL của Exment)/admin/oauth/token`). Site cài bằng v7.2.1 đến v7.3 thì dùng nguyên như vậy. Cập nhật không làm thay đổi URL. Chi tiết vui lòng xem [Thay đổi hoặc xóa "admin" trong URL](/vi/additional_prefix).
 
 - Từ v7.1.0 trở đi, cũng mở được từ "Cài đặt quản trị" → "Cài đặt đăng nhập" ở menu bên trái.
 - Ở v7.0 trở về trước, lúc đầu "Cài đặt đăng nhập" không hiện trên menu. Để thêm vào menu, mở trang "Cài đặt quản trị" > "Menu" rồi chọn loại menu "Menu hệ thống". "Cài đặt đăng nhập" sẽ hiện ở mục đối tượng, hãy chọn rồi lưu.

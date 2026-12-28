@@ -177,3 +177,5 @@ extension=php_pdo_sqlsrv_82_ts_x64.dll
     - データベース : 作成したデータベース名
     - ユーザー名 : 作成したユーザー名
     - パスワード : 作成したユーザーのパスワード
+
+- **自己署名の証明書の SQL Server**：ODBC Driver 18 は、サーバーの証明書を確かめます。自己署名の証明書の SQL Server（docker-exment の SQL Server のコンテナなど）に接続するときは、`.env` に `DB_TRUST_SERVER_CERTIFICATE=true` を書きます。`config/database.php` の `sqlsrv` の `'trust_server_certificate' => env('DB_TRUST_SERVER_CERTIFICATE', 'false'),` の行が `//` でコメントになっている場合は、`//` を消してください。コメントのままだとこの設定は使われず、インストールが「certificate verify failed」で止まります。

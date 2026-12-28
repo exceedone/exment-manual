@@ -51,7 +51,7 @@ php artisan exment:checkrequire
 ```
 
 ### Check forms and views broken by a template import
-On a site that, up to 7.3.5, imported the same template again (with other table names), the forms and views of the earlier table may have moved to the new table, and their columns may be lined up two or three times. The administrator of such a site should run the following command after updating to 7.3.6 or 7.4.0.
+On a site that, up to 7.3.5, imported the same template again (with other table names), the forms and views of the earlier table may have moved to the new table, and their columns may be lined up two or three times. The administrator of such a site should run the following command after updating to 7.3.6 or 8.0.0.
 
 ```
 php artisan exment:check-template-views {--fix} {--table=table_name}

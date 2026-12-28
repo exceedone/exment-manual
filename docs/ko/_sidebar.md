@@ -19,6 +19,15 @@
   * [튜닝](/ko/tuning)
   * [보안 점검](/ko/security_check)
   * [예약 작업](/ko/scheduled_jobs)
+  * [업무 자동화](/ko/automation)
+  * [계약 기한과 집계](/ko/contract_app)
+  * [영업 전망](/ko/sales_app)
+  * [자산 현황](/ko/asset_app)
+  * [인사 현황](/ko/hr_app)
+  * [경비 현황](/ko/expense_app)
+  * [총무 팩과 현황](/ko/general_app)
+  * [설계서 내보내기](/ko/site_spec)
+  * [레코드 템플릿](/ko/record_templates)
   * [유지보수 모드](/ko/maintenance)
   * [(상급자용) 이중화](/ko/redundant)
   * [메일 전송 설정](/ko/mailsend_setting)
@@ -57,6 +66,7 @@
   * [데이터 가져오기·내보내기(명령)](/ko/data_cmd_import_export)
   * [대량 데이터 일괄 투입](/ko/data_bulk_insert)
   * [검색](/ko/search)
+    * [첨부 파일 내용 검색](/ko/search_file_text)
 
 * 【6. 사용자 / 조직 / 역할 그룹】
   * [역할·권한의 개요](/ko/permission)

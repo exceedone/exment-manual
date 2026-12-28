@@ -41,6 +41,11 @@ The API and MCP also give the names in other languages, read only, in `name_loca
 ## Templates
 When a template that has `lang/<locale>/lang.json` is imported, the tables, columns and views get the names in every language of the template, not only in the language of the person who imports it.
 
+## Plugins and packs (v8.0.0 or later)
+- The names of plugins are shown in the language of the user when the plugin gives them (`plugin_view_name_<locale>` in `config.json`): Feature Management, the plugin list, role groups, the dashboard and so on.
+- The menus that plugins make (assets, sales, HR, requests, general affairs and so on) and the menu groups of the packs (such as "General affairs") are shown in the language of the user.
+- A name changed by hand stays. On an updated site, the update gives the names only where the title is still the default.
+
 ## Not included
 The templates of notifications and mails do not have names in each language.
 

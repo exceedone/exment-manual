@@ -135,7 +135,7 @@ ln -s $HOME/(domain name)/laravel/exment/public $HOME/(domain name)/public_html
 
 Now you are ready to open Exment.  
 Please finish the settings by following the [installation steps](/quickstart).  
-※From v7.2.1, Exment opens at this URL. On a site with "admin" in `ADMIN_ROUTE_PREFIX` of `.env` (a site installed with an older version), add "/admin" to the end of the URL.  
+※The setup starts at this URL. After an install on the setup screen of v8.0, the screens are at this URL with "/app" at the end (or the value you chose in the setup). On a site installed before v7.2.1 (`ADMIN_ROUTE_PREFIX` in `.env` is "admin"), add "/admin".  
 
 
 #### PHP for commands and cron
@@ -158,7 +158,7 @@ Set the [task schedule](/additional_task_schedule) in "Cron settings" on the Xse
 For the queue ([delayed notifications](/additional_queue)), a rental server cannot keep a worker running all the time. Keep `QUEUE_CONNECTION` in `.env` as `sync` (the value set at installation). If you use `database`, let cron clear the waiting jobs every minute.
 
 ~~~
-* * * * * cd /home/(server ID)/(domain name)/laravel/exment && nice -n 15 /usr/bin/php8.3 artisan queue:work --stop-when-empty --max-time=50 >> /dev/null 2>&1
+* * * * * cd /home/(server ID)/(domain name)/laravel/exment && nice -n 15 /usr/bin/php8.3 artisan queue:work --queue=default,exment-storage --stop-when-empty --max-time=50 >> /dev/null 2>&1
 ~~~
 
 
@@ -294,7 +294,7 @@ ln -s $HOME/laravel/exment/public $HOME/www/exment
 
 Now you are ready to open Exment.  
 Please finish the settings by following the [installation steps](/quickstart).  
-※From v7.2.1, Exment opens at this URL. On a site with "admin" in `ADMIN_ROUTE_PREFIX` of `.env` (a site installed with an older version), add "/admin" to the end of the URL.  
+※The setup starts at this URL. After an install on the setup screen of v8.0, the screens are at this URL with "/app" at the end (or the value you chose in the setup). On a site installed before v7.2.1 (`ADMIN_ROUTE_PREFIX` in `.env` is "admin"), add "/admin".  
 
 
 

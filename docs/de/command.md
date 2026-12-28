@@ -56,7 +56,7 @@ php artisan exment:checkrequire
 ```
 
 ### Durch einen Vorlagenimport beschädigte Formulare und Ansichten prüfen
-Auf einer Website, die bis 7.3.5 dieselbe Vorlage (mit anderen Tabellennamen) noch einmal importiert hat, können Formulare und Ansichten der früheren Tabelle in die neue Tabelle gewandert sein, und ihre Spalten können zwei- oder dreimal hintereinander stehen. Der Administrator einer solchen Website sollte nach dem Update auf 7.3.6 oder 7.4.0 den folgenden Befehl ausführen.
+Auf einer Website, die bis 7.3.5 dieselbe Vorlage (mit anderen Tabellennamen) noch einmal importiert hat, können Formulare und Ansichten der früheren Tabelle in die neue Tabelle gewandert sein, und ihre Spalten können zwei- oder dreimal hintereinander stehen. Der Administrator einer solchen Website sollte nach dem Update auf 7.3.6 oder 8.0.0 den folgenden Befehl ausführen.
 
 ```
 php artisan exment:check-template-views {--fix} {--table=Tabellenname}

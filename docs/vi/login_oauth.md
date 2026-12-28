@@ -43,7 +43,7 @@ http(s)://(URL của Exment)/auth/login/(tên provider của socialite)/callback
     - Ví dụ 2, trường hợp Facebook: http(s)://(URL của Exment)/auth/login/facebook/callback  
     - Ví dụ 3, trường hợp Google: http(s)://(URL của Exment)/auth/login/google/callback  
 
-> ※ Các URL trên là với thiết lập tiêu chuẩn không có "/admin" (site cài mới từ v7.2.1 trở đi). Nếu `ADMIN_ROUTE_PREFIX` trong `.env` có giá trị (site đã cài bằng phiên bản trước thì là "admin"), hãy thêm giá trị đó vào sau URL của site (ví dụ: `http(s)://(URL của Exment)/admin/auth/login/google/callback`). Chi tiết vui lòng xem [Thay đổi, xóa "admin" trong URL](/vi/additional_prefix).
+> ※ URL được viết không có tiền tố. Site cài mới bằng màn hình thiết lập của v8.0 thì thêm `/app` (ví dụ: `http(s)://(URL của Exment)/app/auth/login/google/callback`). Site cài trước v7.2.1 thì thêm `/admin` (ví dụ: `http(s)://(URL của Exment)/admin/auth/login/google/callback`). Site cài bằng v7.2.1 đến v7.3 thì dùng nguyên như vậy. Cập nhật không làm thay đổi URL. Chi tiết vui lòng xem [Thay đổi, xóa "admin" trong URL](/vi/additional_prefix).
 
 - Chạy lệnh sau trong thư mục gốc của Exment.
 

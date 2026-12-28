@@ -357,8 +357,8 @@ Einzelheiten finden Sie [hier](/de/mailsend_setting).
 
 #### Zeit, in der aufeinanderfolgende E-Mail-Benachrichtigungen ignoriert werden (Minuten)
 - Einstellungsschlüssel : EXMENT_NOTIFY_SAVED_SKIP_MINUTES
-- Standardwert : 5
-- Aufgabe : Bei der E-Mail-Benachrichtigung über neu erstellte oder geänderte Daten werden bei aufeinanderfolgenden Änderungen desselben Datensatzes die E-Mails ab der zweiten übersprungen. Dies ist die Zeit (Minuten), nach der beurteilt wird, ob Benachrichtigungen aufeinanderfolgen.
+- Standardwert : 0 (nichts wird übersprungen; bei jedem Speichern wird benachrichtigt)
+- Aufgabe : Bei der E-Mail-Benachrichtigung über neu erstellte oder geänderte Daten werden bei aufeinanderfolgenden Änderungen desselben Datensatzes die E-Mails ab der zweiten übersprungen. Dies ist die Zeit (Minuten), nach der beurteilt wird, ob Benachrichtigungen aufeinanderfolgen. Um sie zu überspringen, setzen Sie den Wert in `.env` (z. B. `EXMENT_NOTIFY_SAVED_SKIP_MINUTES=5`).
 
 #### E-Mail-Anhänge verschlüsseln
 - Einstellungsschlüssel : EXMENT_ARCHIVE_MAIL_ATTACHMENT
@@ -708,6 +708,11 @@ Einzelheiten finden Sie unter [Offene Aufgaben](/de/workflow_task).
 - Einstellungsschlüssel : EXMENT_EXPORT_APPEND_CSV_BOM
 - Standardwert : false
 - Aufgabe : Bei true wird beim Export von CSV-Daten ein BOM hinzugefügt. (Die Zeichen werden dann auch beim Öffnen in Excel richtig angezeigt.)
+
+#### Zahl der Zeilen, die ein Export auf einmal liest
+- Einstellungsschlüssel : EXMENT_EXPORT_BATCH_SIZE
+- Standardwert : 1000
+- Aufgabe : Die Zahl der Zeilen, die ein Export aller Daten auf einmal liest und schreibt. Das CSV-Format wird jeweils nach dieser Zahl von Zeilen in die Datei geschrieben, sodass der Speicherbedarf auch bei einer Tabelle mit vielen Zeilen klein bleibt. In der Regel muss der Wert nicht geändert werden. Bei 0 wird wieder wie früher gelesen (jeweils 100 Zeilen).
 
 #### Höchstzahl der Zeilen beim Import über den Bildschirm
 - Einstellungsschlüssel : EXMENT_IMPORT_MAX_ROW_COUNT

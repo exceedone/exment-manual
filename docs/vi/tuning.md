@@ -101,7 +101,7 @@ Khi hàng đợi là `sync`, việc gửi email, v.v. được làm ngay trong x
 # .env
 QUEUE_CONNECTION=database
 # Giữ cho worker luôn chạy
-php artisan queue:work --tries=3
+php artisan queue:work --queue=default,exment-storage --tries=3
 ~~~
 
 ### Bộ nhớ đệm tổng hợp của bảng điều khiển (EXMENT_DASHBOARD_CACHE_SECONDS)

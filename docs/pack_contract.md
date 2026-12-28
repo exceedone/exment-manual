@@ -1,5 +1,5 @@
 # Contract management pack
-A pack to manage the contracts of a company (contracts with business partners, leases, maintenance, software licenses and so on) and their revisions and memorandums (Exment 7.4). Set "Contracts" to "Use" in "Admin Setting" → "Feature Management" to add it. For how to add, update and undo it, see [Packs](/pack).
+A pack to manage the contracts of a company (contracts with business partners, leases, maintenance, software licenses and so on) and their revisions and memorandums (Exment 8.0). Set "Contracts" to "Use" in "Admin Setting" → "Feature Management" to add it. For how to add, update and undo it, see [Packs](/pack).
 
 ## What it adds
 | Table | Contents |

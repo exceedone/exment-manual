@@ -25,7 +25,7 @@ Jeden Morgen: Startseite der Verwaltung öffnen → Überschrittenes und bald F�
 
 ## Voraussetzungen
 - Exment 7.3.0 oder neuer (PHP 8.2 oder neuer)
-- Verträge und Dokumente sind Tabellen des [Vertragspakets](/de/pack_contract), Prüftermine des [Pakets Verwaltung](/de/pack_general) (beide Exment 7.4), die Wartung der Anlagen des [Anlagenpakets](/de/pack_asset). Unter Exment 7.3 werden nur die vorhandenen Tabellen gezeigt (zum Beispiel die Wartung der Anlagen).
+- Verträge und Dokumente sind Tabellen des [Vertragspakets](/de/pack_contract), Prüftermine des [Pakets Verwaltung](/de/pack_general) (beide Exment 8.0), die Wartung der Anlagen des [Anlagenpakets](/de/pack_asset). Unter Exment 7.3 werden nur die vorhandenen Tabellen gezeigt (zum Beispiel die Wartung der Anlagen).
 
 ## Installation und erste Einstellungen
 ※Die Veröffentlichung wird vorbereitet. Danach können Sie es wie die anderen offiziellen Plugins unter „Kostenlose offizielle Plugins“ in der „Funktionsverwaltung“ und aus den [Releases auf GitHub](https://github.com/exceedone/exment-plugins/releases) installieren ([Offizielle Plugins und Pakete](/de/plugin_official)).
@@ -50,7 +50,7 @@ Jeden Morgen: Startseite der Verwaltung öffnen → Überschrittenes und bald F�
 ## Häufige Fragen
 | Problem | Was Sie prüfen |
 | --- | --- |
-| Verträge und Prüfungen erscheinen nicht | Ob unter Exment 7.4 das Vertragspaket und das Paket Verwaltung hinzugefügt wurden. Unter Exment 7.3 erscheint nur die Wartung der Anlagen |
+| Verträge und Prüfungen erscheinen nicht | Ob unter Exment 8.0 das Vertragspaket und das Paket Verwaltung hinzugefügt wurden. Unter Exment 7.3 erscheint nur die Wartung der Anlagen |
 | Die Wartung der Anlagen erscheint nicht | Ob die Tabelle der Anlagen die Spalte „Nächste Wartung“ hat |
 | Mitarbeiter können die Anwendung nicht öffnen | Ob auf der Startseite [Diesen Rollengruppen die Berechtigung geben] geklickt wurde |
 

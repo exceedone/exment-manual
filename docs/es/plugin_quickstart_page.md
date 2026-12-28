@@ -79,7 +79,7 @@ https://www.famkruithof.net/uuid/uuidgen
     - Ejemplo: si la URL configurada en la pantalla de gestión de plugins es "youtube_search", el uri indicado en config.json es "list" y el method indicado es "get", la URL es "http(s)://(URL de Exment)/plugins/youtube_search/list (método: GET)".
 - En route, incluya siempre un elemento con el uri vacío (""). Cuando se pasa del menú a la página del plugin, se accede a este endpoint.
 
-> Nota: la URL corresponde a la configuración estándar, sin "/admin" (sitios instalados por primera vez con v7.2.1 o posterior). Si `ADMIN_ROUTE_PREFIX` de `.env` tiene un valor (en los sitios instalados con una versión anterior es "admin"), añada ese valor después de la URL del sitio (ejemplo: `http(s)://(URL de Exment)/admin/plugins/youtube_search/list`). Para más detalles, consulte [Cambiar o eliminar el "admin" incluido en la URL](/es/additional_prefix).
+> ※Las URL se escriben sin prefijo. En un sitio instalado de nuevo con la pantalla de configuración de la v8.0, añada `/app` (ejemplo: `http(s)://(URL de Exment)/app/plugins/youtube_search/list`). En un sitio instalado antes de la v7.2.1, añada `/admin` (ejemplo: `http(s)://(URL de Exment)/admin/plugins/youtube_search/list`). En un sitio instalado con la v7.2.1 a la v7.3, se usan tal cual. Una actualización no cambia las URL. Para más detalles, vea [Cambiar o eliminar el "admin" incluido en la URL](/es/additional_prefix).
 
 ### Crear el archivo del plugin
 

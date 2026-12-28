@@ -8,7 +8,7 @@ This page is for system administrators who add, update and undo packs. For the b
 | [Sales (CRM / SFA)](/feature_sales) | Customers, contacts, deals, quotes, orders, deliveries, invoices, payments, activities, the sales dashboard | [Sales (ExmentCRM)](/plugin_crm), [Documents (ExmentSales)](/plugin_sales) |
 | [Assets](/pack_asset) | Assets, lending, stocktakes, requests, maintenance | [Assets](/plugin_assets), [General affairs](/plugin_ga) |
 | [Contracts](/pack_contract) | Contracts, revisions and memorandums, deadlines to end and cancel | [General affairs](/plugin_ga) |
-| [General affairs](/pack_general) (Exment 7.4) | Bookings of rooms and equipment, inspection schedules, deadlines of filings and renewals | [General affairs](/plugin_ga) |
+| [General affairs](/pack_general) (Exment 8.0) | Bookings of rooms and equipment, inspection schedules, deadlines of filings and renewals | [General affairs](/plugin_ga) |
 | [HR](/pack_hr) | Employee directory, joining and leaving procedures, tasks | [HR](/plugin_hr) |
 | [Requests and approvals](/pack_request) | Ringi (approval requests), expense claims, business trips, payments, leave | [Requests and approvals](/plugin_requests) |
 

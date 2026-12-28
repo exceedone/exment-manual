@@ -13,7 +13,7 @@ There are four steps.
 Open the Exment page.  
 http(s)://(your site URL)
 
-> Note: the URLs are for the default without "/admin" (a site newly installed with v7.2.1 or later). If `ADMIN_ROUTE_PREFIX` in `.env` has a value (a site installed with an older version has "admin"), add it after the URL of the site (e.g. `http(s)://(Exment URL)/admin`). For details, see [Change / delete "admin" included in URL](/additional_prefix).
+> Note: the URLs are written without a prefix. On a site newly installed on the setup screen of v8.0, add `/app` (e.g. `http(s)://(Exment URL)/app`). On a site installed before v7.2.1, add `/admin` (e.g. `http(s)://(Exment URL)/admin`). A site installed with v7.2.1 to v7.3 uses them as they are. An update does not change the URLs. See [Change / delete "admin" included in URL](/additional_prefix).
 
 ## Initial setting screen
 If the installation has finished correctly, the initial setting screen of Exment ("Exment Install") appears.

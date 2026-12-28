@@ -33,7 +33,7 @@ Die gewünschte Arbeit festlegen
 | Vertriebspaket | Kunden, Verkaufschancen, Angebote, Aufträge, Lieferungen, Rechnungen, Zahlungseingänge, Aktivitäten | Vertrieb, Belege | [Vertrieb (CRM / SFA)](/de/feature_sales) |
 | Anlagenpaket | Anlagen, Ausleihe, Inventur, Wartung | Anlagenverwaltung, Verwaltung | [Anlagenpaket](/de/pack_asset) |
 | Vertragspaket | Verträge, Verlängerungsfristen | Verwaltung | [Vertragspaket](/de/pack_contract) |
-| Verwaltungspaket (Exment 7.4) | Reservierung von Räumen und Ausstattung, Prüfungstermine, Meldungen und Verlängerungsfristen | Verwaltung | [Verwaltungspaket](/de/pack_general) |
+| Verwaltungspaket (Exment 8.0) | Reservierung von Räumen und Ausstattung, Prüfungstermine, Meldungen und Verlängerungsfristen | Verwaltung | [Verwaltungspaket](/de/pack_general) |
 | Personalpaket | Mitarbeiterverzeichnis, Abläufe bei Eintritt und Austritt, Aufgaben | Personal | [Personalpaket](/de/pack_hr) |
 | Antragspaket | Genehmigungsanträge, Spesenabrechnung, Dienstreisen, Zahlungen, Urlaub | Anträge und Genehmigungen | [Antrags- und Genehmigungspaket](/de/pack_request) |
 

@@ -53,7 +53,7 @@ https://www.famkruithof.net/uuid/uuidgen
     - function: the name of the method in the Controller to run.
     - Example: when the endpoint common to the plugin is "sampleapi", the uri of the process is "column" and the method is "get", it is "http(s)://(Exment URL)/api/plugins/sampleapi/column (method: GET)".
 
-> Note: the URLs are for the default setting without "/admin" (a site newly installed with v7.2.1 or later). If `ADMIN_ROUTE_PREFIX` in `.env` has a value (a site installed with an earlier version has "admin"), add that value after the URL of the site (e.g. `http(s)://(Exment URL)/admin/api/plugins/sampleapi/column`). For details, see [Change / delete "admin" included in URL](/additional_prefix).
+> Note: the API URLs are those of a site newly installed on the setup screen of v8.0 (`http(s)://(Exment URL)/api/plugins/sampleapi/column`). On a site installed before v7.2.1, add `/admin`, as for the screens (e.g. `http(s)://(Exment URL)/admin/api/plugins/sampleapi/column`). A site installed with v7.2.1 to v7.3 uses them as they are. An update does not change the URLs. See [Change / delete "admin" included in URL](/additional_prefix).
 
 ### Plugin file creation
 
