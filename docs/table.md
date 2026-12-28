@@ -2,8 +2,9 @@
 In Exment, data is kept and managed in "custom tables". You make a table for each thing you want to manage, such as customers, quotations and tasks.  
 This page explains how to make, change and delete a table, and the settings of each table (the features that can be used with its data, permissions and so on).
 
-- When you make a table for the first time: read "Create New" → "Details of setting items" → "Save" below, in this order.
-- Settings that use several columns, such as the duplicate check and the text shown in search suggestions: see "Extended settings" below.
+- **When you make a table for the first time**: follow [Example: make a customer table](#example-make-a-customer-table) below.
+- To look up what an item means: [Details of setting items](#details-of-setting-items)
+- Settings that use several columns, such as the duplicate check and the text shown in search suggestions: [Extended settings](#extended-settings)
 
 Tables are made by system administrators, and by people who have the "Table" permission in a role group.
 
@@ -39,20 +40,50 @@ A table has columns, forms and views. After you make a table, set them up in thi
 > For common work, a [template](/template) saves you from building it from scratch.
 
 ## Example: make a customer table
-1. Open "Custom Table" in the menu on the left and press [New] at the top right.
-2. Enter `customer` in "Table Name" and `Customer` in "Table View Name".
-3. Set "Add Menu" to YES and press [Submit].
-4. After saving, the "Custom Column" screen opens. Add these columns with [New]:
+This example makes a "Customer" table and enters one record.
 
-   | Column name | Column view name | Column type | Other settings |
-   | --- | --- | --- | --- |
-   | `customer_name` | Customer name | One-Line Text | Required; Index Enabled set to YES |
-   | `tel` | Phone | One-Line Text | |
-   | `owner` | Owner | User | Show an "assign to me" button |
+**1. Open the screen to make a table**
 
-5. If you set "Add to the Default Form" and "Add to the Default View" to YES when you add a column, it appears on the entry screen and in the list right away.
-6. Open "Customer" in the menu on the left and add one record with [New].
-7. To change how the list looks, make a [view](/view). Decide who can use it in [role groups](/role_group).
+Open "Settings: Data & Screens" → "Custom Table" in the left menu and press [New] at the top right (on sites used since older versions, "Admin Setting" → "Custom Table").
+
+**2. Enter the names**
+
+| Item | Value |
+| --- | --- |
+| Table Name | `customer` (cannot be changed later) |
+| Table View Name | `Customer` |
+
+![The screen to make a custom table: "Table Name" and "Table View Name" at the top](img/table/table_new2.png)
+
+**3. Show it in the menu and save**
+
+Go down the screen, set "Add Menu" to YES and press [Save]. You can leave the other items as they are.  
+After saving, the "Custom Column" screen opens.
+
+**4. Add columns**
+
+Add these columns one by one with [New] at the top right.
+
+| Column name | Column view name | Column type | Other settings |
+| --- | --- | --- | --- |
+| `customer_name` | Customer name | One-Line Text | Required; Index Enabled set to YES |
+| `tel` | Phone | One-Line Text | |
+| `owner` | Owner | User | Show an "assign to me" button |
+
+If you set "Add to the Default Form" and "Add to the Default View" to YES, the column appears on the entry screen and in the list right away.
+
+**5. Enter one record**
+
+Open "Customer" in the left menu and press [New] at the top right. Enter the customer name and so on, and press [Save].  
+When the list has one more row, you are done.
+
+Note: if "Customer" is not in the left menu, reload the browser.
+
+**What to do next**
+
+- Change how the list looks: [Views](/view)
+- Decide who can use it: [Role groups](/role_group)
+- Enter data from Excel or CSV at once: [Import and export of data](/data_import_export)
 
 ## List
 Press "Custom Table" in the menu (the URL is `/table`).
@@ -95,7 +126,7 @@ Tables imported by a template also appear in this list.
 - The table name must be 30 characters or less and must begin with a letter.  
 - It can be decided only when the table is newly made. It cannot be changed after saving.  
 
-> Note: the URLs are for the default without "/admin" (a site newly installed with v7.2.1 or later). If `ADMIN_ROUTE_PREFIX` in `.env` has a value (a site installed with an older version has "admin"), add it after the URL of the site (e.g. `http(s)://(Exment URL)/admin/oauth/token`). For details, see [Change / delete "admin" included in URL](/additional_prefix).
+> Note: the URLs are for the default without "/admin" (a site newly installed with v7.2.1 or later). If `ADMIN_ROUTE_PREFIX` in `.env` has a value (a site installed with an older version has "admin"), add it after the URL of the site (e.g. `http(s)://(Exment URL)/admin/data/user`). For details, see [Change / delete "admin" included in URL](/additional_prefix).
 
 ![Custom table screen](img/table/table_detail1.png)
 

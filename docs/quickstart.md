@@ -1,5 +1,5 @@
 # Installation flow
-This is the path from installing Exment on your own server to using it.  
+This is the path from installing Exment on your own server to entering the first record.  
 It is for the infrastructure staff and administrators who install Exment for the first time. There are four steps in all.
 
 ![Until you start using Exment](ja/img/quickstart/quickstart_first1.png)
@@ -77,11 +77,22 @@ When the installation is finished, the initial setting screen ("Exment Install")
 See [Initial setting](/first_setting) for details.
 
 ## 4. Start using it
-1. **Do this first (needed on every site)**: set up the [task schedule](/additional_task_schedule) (cron). Notifications, schedules, the automatic backup and so on run with it.
-2. Check the settings for safety and speed with the [security check](/security_check) and [tuning](/tuning).
-3. If Exment sends email, make the [email sending settings](/mailsend_setting) and send a test email.
-4. In [Feature Management](/feature), choose the features you use and the free official plugins (project management, Support Desk, Groupware).
-5. Make [tables](/table), [forms](/form) and [views](/view) to fit your work.
+
+### First, enter one record
+Follow [Example: make a customer table](/table#example-make-a-customer-table): you make one table and enter one record.
+
+For common work (customer management, requests and so on), you can also import a [template](/template).
+
+### Before everyone starts using it
+
+| What to do | Sites that need it | Page |
+|---|---|---|
+| Set up the task schedule (cron). Notifications, schedules, the automatic backup and so on run with it | All | [Task schedule](/additional_task_schedule) |
+| Check the settings for safety and speed | All | [Security check](/security_check), [Tuning](/tuning) |
+| Make the email sending settings and send a test email | Sites that send email | [Email sending settings](/mailsend_setting) |
+| Register the users and decide the permissions | Sites used by two or more people | [Users](/user), [Overview of permissions](/permission) |
+| Choose the features you use and the free official plugins (project management, Support Desk, Groupware) | When needed | [Feature Management](/feature) |
+| Make tables, forms and views to fit your work | All | [Tables](/table), [Forms](/form), [Views](/view) |
 
 The other settings (where files are saved, the queue and so on) are in [Additional settings](/quickstart_more).
 
@@ -96,5 +107,6 @@ The other settings (where files are saved, the queue and so on) are in [Addition
 - We do not accept individual inquiries about the installation or about building a server for free. If you need individual help, please use the [paid support](https://exment.net/en/plan/).
 
 ## Next
-- [Server settings](/server)
-- [Easy installation](/quickstart_easy)
+- You have no server yet: [Server settings](/server)
+- You have a server: [Easy installation](/quickstart_easy)
+- The installation is done: [Initial setting](/first_setting) → [Example: make a customer table](/table#example-make-a-customer-table)

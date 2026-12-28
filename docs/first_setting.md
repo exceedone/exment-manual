@@ -1,17 +1,10 @@
 # Initial setting
-These are the steps of the first settings after the installation. You decide the information of the site, the login ID of the first administrator and so on.  
-This page is for the administrator who has just finished the installation. The screen appears only once.
-
-There are four steps.
-
-1. Open the Exment page
-2. Enter the necessary information on the initial setting screen
-3. Choose the templates you want to use
-4. Press the "Submit" button
+When the installation is finished, this screen ("Exment Install") appears. You decide the site name, the first administrator and so on.  
+This page is for the administrator who has just finished the installation. The screen appears only once. You can change the information of the site later in [System Setting](/system_setting).
 
 ## URL access
-Open the Exment page.  
-http(s)://(your site URL)
+If you closed the screen, open the URL of the site again.  
+Example: `https://example.com/`
 
 > Note: the URLs are for the default without "/admin" (a site newly installed with v7.2.1 or later). If `ADMIN_ROUTE_PREFIX` in `.env` has a value (a site installed with an older version has "admin"), add it after the URL of the site (e.g. `http(s)://(Exment URL)/admin`). For details, see [Change / delete "admin" included in URL](/additional_prefix).
 
@@ -26,7 +19,7 @@ Enter the information needed to set up the system, from the top.
 | --- | --- |
 | Site basic information | Site name, short site name, logos, site skin, menu layout, screen design, whether to use the API and permission management, and so on. You can change them later in [System Setting](/system_setting) |
 | Administrator Information | "User Code", "User Name", "Email", "Password" and "Password(Confirm)" of the first system administrator. You log in with the user code and the password |
-| To make it faster (optional) | "Settings Exment can make by itself" (the Exment cache, the config cache, the file permissions and so on). The checked ones are made when you save. Uncheck the ones you do not want ([Tuning](/tuning)). With the config cache, run `php artisan config:clear` after editing ".env" by hand later. |
+| To make it faster (optional) | They are checked from the start. If in doubt, go on as it is. Uncheck the ones you do not want. With the config cache, run `php artisan config:clear` after editing `.env` later. See [Tuning](/tuning) for details |
 | Templates | "Template settings" below |
 
 Note: for a detailed explanation of the items, see [System Setting](/system_setting).
@@ -50,10 +43,11 @@ See [Template](/template) for details.
 ![Installation screen_template](img/install/install_template.png)
 
 The list shows the templates that are in the system from the start and the templates imported so far.  
-Choose the templates you want to install. You can also go on without any; templates can be installed later on the [Template](/template) page.
+**If in doubt, you can go on without choosing any.** Templates can be installed later on the [Template](/template) page.
 
 ## Initial setting completed
-Enter the necessary items and press the "Submit" button. The settings are saved, and you can use Exment.
+Enter the necessary items and press the "Save" button. The settings are saved, and you can use Exment.  
+Next, enter your first record with [Example: make a customer table](/table#example-make-a-customer-table).
 
 - The settings checked under "To make it faster (optional)" are made at this time.
 - If the [security check](/security_check) finds something to fix right away, its page opens. If it finds other things to fix, a notice says so.
@@ -73,5 +67,6 @@ Check the following page.
 | Notification emails do not arrive | Make the [email sending settings](/mailsend_setting) and send a test email |
 
 ## Next
-- [Additional settings](/quickstart_more) (above all the [task schedule](/additional_task_schedule))
-- [System Setting](/system_setting)
+- Try it first: [Example: make a customer table](/table#example-make-a-customer-table)
+- Before everyone starts using it: [Additional settings](/quickstart_more) (above all the [task schedule](/additional_task_schedule))
+- To change the site name or the logo: [System Setting](/system_setting)
