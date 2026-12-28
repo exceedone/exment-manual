@@ -31,6 +31,10 @@ Khi muốn sửa cột, hãy bấm liên kết [Chỉnh sửa] ở dòng đó.
 ![Màn hình cột tùy chỉnh](../img/column/column_edit.png)
 
 ## Xóa
+<span class="red bold">Khi xóa cột, giá trị đã nhập trong cột đó cũng bị xóa khỏi toàn bộ dữ liệu. Không thể khôi phục từ màn hình.</span> Cột đó trong form và view, cùng các thiết lập dùng cột đó như điều kiện, sắp xếp và tổng hợp của view, cũng bị xóa.
+
+Trước khi xóa, hãy lưu dữ liệu bằng [xuất dữ liệu](/vi/data_import_export) và tạo [bản sao lưu](/vi/backup). Hãy kiểm tra cả việc cột đó có đang được dùng trong công thức tính, thông báo, v.v. hay không.
+
 Khi muốn xóa cột, hãy bấm liên kết [Xóa] ở dòng đó.  
 ![Màn hình cột tùy chỉnh](../img/column/column_delete.png)
 **<span style="color: red; ">※Tuy nhiên, không xóa được các cột do hệ thống cài đặt sẵn.</span>**

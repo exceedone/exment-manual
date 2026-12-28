@@ -31,6 +31,10 @@ Wenn Sie eine Spalte ändern möchten, klicken Sie in ihrer Zeile auf den Link [
 ![Bildschirm der benutzerdefinierten Spalten](../img/column/column_edit.png)
 
 ## Löschen
+<span class="red bold">Wenn Sie eine Spalte löschen, werden die darin eingegebenen Werte aus allen Daten gelöscht. Über den Bildschirm lassen sie sich nicht wiederherstellen.</span> Auch die Spalte in Formularen und Ansichten sowie Einstellungen, die sie verwenden (Bedingungen, Sortierung und Summen der Ansichten usw.), werden gelöscht.
+
+Speichern Sie vor dem Löschen die Daten per [Export](/de/data_import_export) und legen Sie eine [Sicherung](/de/backup) an. Prüfen Sie auch, ob die Spalte in Berechnungsformeln, Benachrichtigungen usw. verwendet wird.
+
 Wenn Sie eine Spalte löschen möchten, klicken Sie in ihrer Zeile auf den Link [Löschen].  
 ![Bildschirm der benutzerdefinierten Spalten](../img/column/column_delete.png)
 **<span style="color: red; ">※Spalten, die vom System installiert wurden, lassen sich aber nicht löschen.</span>**

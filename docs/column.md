@@ -85,6 +85,10 @@ When you want to change a column, press the [Edit] link of its row.
 ![Custom column screen](img/column/column_edit.png)
 
 ## Delete
+<span class="red bold">When you delete a column, the values entered in it are deleted from all the data. They cannot be restored from the screen.</span> The column in forms and views, and the settings that use it, such as the conditions, sort order and totals of views, are deleted as well.
+
+Before you delete it, save the data with [export](/data_import_export) and take a [backup](/backup). Also check that the column is not used in calculation formulas, notifications and so on.
+
 When you want to delete a column, press the [Delete] link of its row.  
 ![Custom column screen](img/column/column_delete.png)
 **<span style="color: red; ">Note: however, the columns installed by the system cannot be deleted.</span>**

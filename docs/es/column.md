@@ -31,6 +31,10 @@ Si quiere modificar una columna, pulse el enlace [Editar] de su fila.
 ![Pantalla de columnas personalizadas](../img/column/column_edit.png)
 
 ## Eliminar
+<span class="red bold">Al eliminar una columna, los valores introducidos en ella se eliminan de todos los datos. No se pueden recuperar desde la pantalla.</span> También se eliminan la columna en los formularios y las vistas, y los ajustes que la usan, como las condiciones, el orden y los totales de las vistas.
+
+Antes de eliminarla, guarde los datos con la [exportación](/es/data_import_export) y haga una [copia de seguridad](/es/backup). Compruebe también que la columna no se usa en fórmulas de cálculo, notificaciones, etc.
+
 Si quiere eliminar una columna, pulse el enlace [Eliminar] de su fila.  
 ![Pantalla de columnas personalizadas](../img/column/column_delete.png)
 **<span style="color: red; ">※Sin embargo, las columnas instaladas por el sistema no se pueden eliminar.</span>**

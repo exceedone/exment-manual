@@ -332,14 +332,18 @@ The screen changes to the edit screen, where you can change the settings.
 
 
 ## Delete
+<span class="red bold">When you delete a table, all the data in it is deleted too, including the data in the trash. It cannot be restored from the screen.</span> The forms, views, notifications and menu items of the table are deleted as well.
+
+Before you delete it, save the data with [export](/data_import_export) and take a [backup](/backup). You can get the table back by restoring the backup, but then the whole site, not only that table, returns to the state at the time of the backup.
+
 - When you want to delete a table, first open the edit screen by the same steps as "Edit" above.
 
 - Next, press the [Delete] button at the top right of the edit screen.  
 
 ![The [Delete] button on the edit page of a table](img/table/table_delete.png)  
 
-- A confirmation screen like the image below appears. Enter delete me in the text area and press the [Confirm] button, and the table is deleted.  
-**<span style="color: red; ">Note: however, tables of the following kinds cannot be deleted.<br />- Tables installed by the system<br />- Tables set as the child of a relation</span>**
+- A confirmation screen like the image below appears. Make sure that it is the right table, enter `delete me` in the text area and press the [Confirm] button, and the table is deleted.  
+**<span style="color: red; ">Note: however, tables of the following kinds cannot be deleted.<br />- Tables installed by the system<br />- Tables set as the parent of a relation<br />- Tables referred to by a column of another table</span>**
 
 ![Custom table screen](img/table/table_delete2.png)
 
@@ -578,7 +582,7 @@ ${value:user_name}&lt;${value:email}&gt;
 | Problem | Where to look |
 | --- | --- |
 | You want to change the table name | "Table Name" cannot be changed later; the view name can. If you really need another name, make a new table with [Copy a table](#copy-a-table) |
-| A table cannot be deleted | System tables, and tables that are the child of a relation, cannot be deleted. Delete the [relation](/relation) first |
+| A table cannot be deleted | System tables cannot be deleted. For a table that is the parent of a relation, delete the [relation](/relation) first. For a table referred to by a column of another table, check that column first |
 | A new table is not in the menu | Did you set "Add Menu" to YES? To add it later, use [Menu](/menu). It appears after you reload the browser |
 | Other users cannot open the table | Did you give rights in a [role group](/role_group), or set "All Users Can View" or a similar option to YES? |
 | The search bar does not find the data | Is "Search Enabled" YES, and is the [search index](/column#search-index) of the column YES? |

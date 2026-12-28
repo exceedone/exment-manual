@@ -31,6 +31,10 @@
 ![自定义列页面](../img/column/column_edit.png)
 
 ## 删除
+<span class="red bold">删除列后，所有数据中该列的值也会被删除，不能从画面上恢复。</span>表单和视图中的该列，以及视图的条件、排序、汇总等使用该列的设置也会被删除。
+
+删除之前，请用[导出](/zh/data_import_export)保存数据，并进行[备份](/zh/backup)。还请确认计算公式、通知等没有使用该列。
+
 想删除列时，请点击那一行的［删除］链接。  
 ![自定义列页面](../img/column/column_delete.png)
 **<span style="color: red; ">※不过，系统安装的列不能删除。</span>**
