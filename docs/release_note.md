@@ -1,6 +1,208 @@
 # Release notes
 * Click [here](/patch_weakness) for the patch / vulnerability list.
 
+## v7.3.22 (2026/12/28)
+<span class="red bold">Security fixes, and fixes for cases in which data could be lost. Also: a change that somebody else saved meanwhile is no longer overwritten after a file is deleted, records with more than 100 rows are calculated correctly, and a save without an answer or a file that did not arrive is told on the page. On top of v7.3.21.</span>
+
+**This version contains security fixes. Please update soon**, especially sites that use public forms, notification mails in HTML, columns with "Store encrypted", or API keys limited to some tables.
+
+**New versions of official plugins come out on the same day.** Sites that use ExmentPM, Support Desk or Groupware and have columns of their tables set to "Store encrypted" should **update Exment and all of these plugins that they use**: [ExmentPM 1.15.4](https://github.com/exceedone/exment-plugins/releases/tag/ExmentPM-v1.15.4), [Support Desk 1.3.7](https://github.com/exceedone/exment-plugins/releases/tag/ExmentSupportDesk-v1.3.7) and [Groupware 0.6.6](https://github.com/exceedone/exment-plugins/releases/tag/ExmentGroupware-v0.6.6). The order does not matter, but with only some of them updated the corrections are not complete: all of them are needed (the pages of Groupware also show values of ExmentPM).
+
+#### After the update
+
+The main points by site (details below):
+
+| Your site | What to do |
+|---|---|
+| Every site | Reload the pages that were open (F5). Restart the queue workers, if you use them |
+| Sent invoices with "Tax included" | Compare the total in the PDF you sent with the total on the screen |
+| Has quotations, orders, delivery notes or invoices with only a total typed by hand | Put in one line before you save them |
+| Uses documents that get their number automatically | Look in the list for documents without a number |
+| Has columns with "Store encrypted" | Look for records whose value became empty. Update ExmentPM, Support Desk and Groupware too, if you use them |
+| Has such columns, and has ever turned on "Keep the input in the logs" | Run `php artisan exment:encrypt-column --all --logs` |
+| Uses the archive of data or logs | Turn off "Data archive" in "Feature Management" |
+
+- Pages that were open since before the update keep the old behaviour until they are reloaded (F5). Reload them.
+- **When you print an invoice with "Tax included" again after the update:** for an invoice you issued before, the total on the paper you print again and in a mail you newly send may differ from the earlier paper (the new figure is the right one). To check the invoices you have already sent, see "Amounts of invoices ("Tax included")" below.
+- **Quotations, orders, delivery notes and invoices that have only a total typed by hand, and no lines (or only lines with empty or 0 amounts):** the next save makes the total 0 (also when only the note is changed). Until the corrected version is released, put in one line first: any item name (for example "Set"), quantity 1, the former subtotal (without tax) as the unit price, and the former tax rate. Then check the total (it may differ by 1 yen). Use the total as the unit price with the tax rate "0% (exempt)" only when no tax applies (otherwise the tax on the paper is 0, and the invoice is wrong).
+- **Sites that come from 7.2 or older and use the quotations of the sales template:** when the total typed by hand differs from the total of the lines, the next save replaces it with the one calculated from the lines (with tax when the lines have a tax rate; an empty tax rate counts as 0%). The update alone changes nothing. If you want to keep an amount, write it down before you save the quotation.
+- The total it had before can sometimes be seen: open the document and press an earlier date and time in "Update History" at the bottom. Correct the lines so that they give that amount (if there are no lines, put in one line as described above). If you only type the total again, saving replaces it with the one calculated from the lines. Do not use "Restore This Revision" (everything changed after it is undone, too).
+- **Quotations, orders, delivery notes and invoices restored from the trash:** when the lines have amounts, the total becomes 0. Open the document and save it once: the total is calculated again from the lines (a total retyped by hand does not come back). When there are no lines, the total is still there, but the next save makes it 0: put in one line before you save. When the amounts of all lines are empty or 0, the total becomes 0 and does not come back by saving. We will correct this in a later version.
+- **Before you delete a user or take out a choice that is in use:** when a record with that value is opened and saved later, the field may become empty. Until the corrected version is released, do not delete the user of a person who has left; only stop the sign-in (for people who sign in with a password of Exment: edit the user in "Login user" and set "Login Authorization Granted" to NO; for people who sign in with SSO: on the SSO side). Leave the choice in the settings of the column, or correct the records that have the value before you take it out.
+- **Sites that use the archive of data or logs:** when an error occurs, for example, the exported file, the deleted rows, attached files and comments may be lost. Also in a run that finished, attached files that could not be read and changes made during the archive may be lost. Until the corrected version is released, turn off "Data archive" in "Feature Management" (the automatic archive at night then does not run, either). The same happens when you run it by hand.
+- **Sites whose unit price column in the lines of quotations, invoices and so on takes decimals:** the unit price is rounded to whole yen before it is multiplied by the quantity, so the amount may be wrong (for example, 10.5 yen × 100 becomes 1,100 yen). Please check the amounts of the lines (also in the invoices made by "Invoice schedules"). We plan to correct this in a later version.
+- **Documents that get their number automatically, such as quotations and invoices:** when several people save them at the same time, one may be left without a number (mostly at the beginning of a month). Please look in the list for documents without a number (for invoices: open "Filter", tick "Empty" of "Invoice No." and press "Search"). Open such a document and save it: it gets the next number of the month of its date (the order of the numbers then differs from the order in which the documents were made). We will correct this in a later version.
+- v7.3.21 and earlier may have saved some records without a word in a wrong state. The update does not repair them; please look at:
+  - Records with more than about 100 rows whose total people can type in: the total may not match. Open the record, change the quantity of one row to another number, then back, and save.
+  - Records whose file is gone: when a file did not arrive whole (too large for the server, or no room on the server), the record was saved without it, and the file it had before was deleted. Attach the file again.
+  - Columns that allow no duplicates: there may already be two records with the same number or day in another spelling (`1000` and `1,000`, `2026-01-12` and `2026/01/12`). Please correct one of the two. Until then, a record can still be saved, or imported one at a time, as long as that value is not changed; but the save writes the value in its usual form (`0777` becomes `777`), so that both records then have the same value, and from the next time on even a change of only the memo is refused. An import file that has both of them is refused from the start.
+
+**Sites that use columns with "Store encrypted"**
+**Look for records whose value became empty on the edit page (v7.3.0 to v7.3.21).** After a column was changed to "Store encrypted", and before the values already there were converted, saving the edit page with that field left empty could remove the value, although the page said that an empty field keeps the present value. The same with the rows of a child table saved on the page of the parent, and in the edit window of the kanban.
+- How to find them: make a view, and in its View Filter choose the encrypted column with the condition "Empty". It lists the records without a value (the search of the list cannot find them). Records that were always empty are in it too, so see whether the history of the record has the value before.
+- How to bring them back: after the update, go back to the version before with "Restore This Revision" in the history of the record (also when another value was entered since). Later changes to other columns of the record go back too. For a table that keeps no history, use a backup.
+
+**Values that were stored without encryption are encrypted by the update itself.** The values of columns with "Store encrypted" could be stored in the database without encryption (the pages showed them masked all the same) by: rewriting with `exment:fix-decimal-notation` (v7.3.20 and v7.3.21), your own plugins and programs that save with `saveQuietly()` or the like, deleting old attachments, the automatic deletion of the trash, and the operation log when "Keep the input in the logs" is on.
+- The update corrects the records and their history, and shows how many.
+- **A site on which "Keep the input in the logs" has ever been on should also run `php artisan exment:encrypt-column --all --logs` after the update.** The update alone does not correct the values in the operation log; this command changes them to `***`. On a site that uses "Tamper detection of the logs" it stops unless you add `--force`; with it, the check reports the changed entries, and it goes on reporting them: note down their number.
+- To see only how many are left, run `php artisan exment:encrypt-column --all --check`. If some are in the kept rows of the trash, correct them with `--all --archives`.
+- When the update or the command says "entries of the history were left as they are" with numbers (revisions.id), these entries of the change history would be too long for the database once they are encrypted. They still hold the value from before the encryption: delete them if you do not need them. A single entry cannot be deleted on the screen. Take a backup, then delete the rows with these numbers as `id` in the table `revisions` of the database.
+- **Entries of the change history that were very long and were cut off when they were saved (more than about 64 KB each) cannot be checked in this version.** They are not reported with a number either. Values from before the encryption may be left in the database and in backups.
+- **Backups taken before the update may still hold values without encryption.** Check where they are kept and who can open them.
+- A site that chose an encrypted column for a Webhook in JSON sent the value as it is. Delete what the receiver has kept, if needed.
+- On some pages, people who can see the record could get the value without the mask.
+
+**Restart the queue workers after the update** (`php artisan queue:restart`, for example): a worker that was running before keeps the old behaviour. On a server with PHP-FPM, restart PHP-FPM too.
+
+**The command that rewrites decimal and currency values**
+In the notes of v7.3.20 we asked you to run `exment:fix-decimal-notation` only with `--dry-run` for now. **From this version on you may rewrite the values.**
+1. Take a backup and update to this version.
+2. Run `php artisan exment:fix-decimal-notation --all --restore-from-revisions --dry-run` and check the list for rows that were set to 0 on purpose.
+3. When it is right, run it again without `--dry-run`.
+
+A site that has already rewritten the values with v7.3.20 or v7.3.21 does not need to do it again (encrypted columns are corrected by the update, see above).
+
+**Sites on which "Use Role Management" is off**
+On a site where "Use Role Management" is off, every user can do every operation. When several people use the site, turn it on (first choose a system administrator in the system settings, and decide the roles and give them to the users). Details: [Permissions](/permission) in the manual.
+- A site that came from 7.2 or earlier with it off: see also "The backup page and "Use Role Management"" of [v7.2.19](https://github.com/exceedone/exment/releases/tag/v7.2.19).
+
+**Secret values in the operation log**
+The operation log of v7.3.21 and earlier may still hold secret values. System administrators, and people who can open the database or a backup, can see it. **On a site where "Use Role Management" is off, the menu entries for administrators are shown to every user who logs in. The operation log, too, can be seen by all of them.** People who are not logged in cannot see it. From this version on, the secrets are masked in new entries. Who can open the page does not change, so on a site where role management is off the old entries stay visible to all users until you delete them. We recommend turning "Use Role Management" on. How to open the page of the operation log: [Confirmation Method](/logs#confirmation-method) on the page "Log" of the manual.
+
+This concerns the following sites.
+- Sites on which "Keep the input in the logs" was on in v7.3.0 to v7.3.13: the Webhook URL of the notification settings (masked since v7.3.14)
+- Sites that turned on "Keep the input in the logs" and shortened the list of masked names in `config/exment.php` (`operation_log.mask_columns`): the secrets taken out of the list
+- Sites that came from 7.0 to 7.2 (the entries from before the update): the Webhook URL of the notification settings
+- Sites that came from 6.2 or earlier (the entries from before the update): these hold the most, so please see "What to do" under "Secret values in the operation log" of [v6.2.24](https://github.com/exceedone/exment/releases/tag/v6.2.24). For the update, this 7.3.22 is enough.
+
+**Please do this in this order.**
+1. Update to this version first. If you change a secret before the update, the new one goes into the log again.
+2. Renew the values above that you use. Get a new Webhook URL from the service that receives the notifications. When you change a key, change it at the same time in the systems that use it.
+3. If you like, delete the old operation log: `php artisan exment:log-clear --force`. **It deletes all entries, those of today too.** Ask first when your company needs them, for an audit for example. On a site that uses the archive of "Log Management", the deleted entries go into the files of the archive: delete those files too, or move them to a place that only few people can open.
+4. The backups hold the same values. Check where they are kept and who can open them. If you collect the operation log in another place, by the API or by exports, delete those copies too, or move them to a place that only few people can open.
+- A site that came from 7.0 to 7.2: see also "Secret values in the operation log" of [v7.2.19](https://github.com/exceedone/exment/releases/tag/v7.2.19).
+- The steps in full: [Secret values left in the operation log](/operation_log_secrets) in the manual
+
+#### How to update
+
+1. Take a backup (also of `.env`).
+2. **Sites on 7.3.12 or later:** run the two steps one at a time, in the folder of Exment.
+
+   **Step 1**
+
+   ```
+   composer update
+   ```
+
+   - If it stops with "tecnickcom/tcpdf" and "affected by security advisories", go on to step 2 (step 2 corrects the setting and updates).
+   - If it stops for another reason, do not go on to step 2: read the message.
+   - Even when step 1 succeeds, always go on to step 2 (on some sites, such as those installed from an older zip, step 1 does not bring the version up).
+
+   **Step 2**
+
+   ```
+   php artisan exment:update
+   ```
+
+   - Step 2 may take a few minutes. When composer.json or the packages need fixing (for example when step 1 stopped with "tecnickcom/tcpdf"), the site shows a maintenance page (503) meanwhile (nearly 2 minutes on sites with much data in "Store encrypted" columns), and may answer an error for a moment: update at a time when nobody uses it.
+   - If the update is cut off (the window was closed, the connection was lost), run it again from step 1. If the maintenance page (503) stays, `php artisan up` ends it. If `php artisan` itself fails, run step 1 first.
+   - In that case step 2 also corrects a version fixed in composer.json and the like, and runs composer itself. If composer fails, composer.json and composer.lock are put back and the page says so (the folder vendor may be half updated: the steps to put it back are shown).
+   - Check the version after step 2 (point 5).
+3. **Sites on 7.3.11 or older:** follow the quick table of [Updating Exment](/update_vs_upgrade).
+4. **Sites installed from the zip, on servers where commands of composer cannot be used:** always follow the steps in "D. Replacing the files with the zip" in [Update](/update). The zip is the one of 7.3.22, `exment_v7_3_22.zip` (the 7.3 row of https://exment.net/download/).
+   - **Do not unpack the zip over the present folder, nor next to it:** the zip has its own `.env`, which would overwrite the settings of the database and `APP_KEY` of your site, and its folder is called `exment`.
+   - In short: unpack the zip in another folder (such as `/tmp`), delete the `storage` of the unpacked folder, copy into it the present `storage` (as a whole), `.env`, `app/Exment` and `app/Admin` (if there are) and your own files of `public` and `config`, then swap the folders and run `php artisan exment:update`.
+   - A site with packages added with composer (SAML, LDAP, S3...) uses the composer way.
+5. Check the version: log in as a system administrator → "System Setting" → "System version information" → "Current Version" shows 7.3.22.
+
+If the version does not go up, see [Updating Exment](/update_vs_upgrade). This is an update within 7.3; it does not move the site to 8.0.
+
+Sites on 7.3.12 to 7.3.20 go straight to 7.3.22 with the same steps. Then please also read the release notes of [v7.3.20](https://github.com/exceedone/exment/releases/tag/v7.3.20) ("Please check") and [v7.3.21](https://github.com/exceedone/exment/releases/tag/v7.3.21) ("After the update").
+
+This version has no migration: the form of the tables does not change. **On a site with columns that are "Store encrypted"**, `php artisan exment:update` looks at its end for values and history entries that are not encrypted yet, and encrypts them (the date of the update, the number of history entries and the notifications do not change). On other sites, no data is changed.
+- Time: about 60 seconds at most (less when PHP has a limit on the run time). On the site we tried (1,000,000 records and 1,000,000 history entries, MySQL), looking at them took about 30 seconds. When the update also runs composer, the maintenance page stays that much longer.
+- When the time is not enough, the update says so, and the next one goes on from there. To finish at once, run `php artisan exment:encrypt-column --all`. On the site we tried, this command took about 10 and a half minutes with 1,000,000 values and 1,000,000 history entries to correct (MySQL; it depends on the server).
+- When the key is missing or does not fit, nothing is changed and you are told. The update does not stop.
+
+#### Amounts of invoices ("Tax included")
+
+When "Tax" of an invoice was set to "Tax included", the tax was added a second time in the amounts on the printed paper and in the mail. This is corrected (7.3.0 to 7.3.21; the total on the screen was right). **From this version on you can make invoices with "Tax included" again.** Invoices you changed to "Tax excluded", as the notes of v7.3.21 asked, can stay as they are.
+- **Invoices with "Tax included" you have already sent** (also those made by "Invoice schedules"): compare the total in the PDF you sent with "Total (tax incl.)" on the screen. If they differ, issue the invoice again. The PDFs already issued and the mails already sent do not change.
+- **When you print it again:** the amounts differ from the earlier paper. The new figure is the right one, the same as "Total (tax incl.)" on the screen. When a document layout says tax excluded (`exclusive`) by hand, that setting is used as before, and the amounts stay as before.
+- **Links to receive the document that you made before:** they keep showing the old amount, also after you correct the invoice or issue it again. Stop them with "Stop the link" on the page "Send by mail", and send a new link.
+- How to check them and send them again: "Check invoices with "Tax included"" in the [manual](/feature_sales).
+
+#### Fixes
+**Security and data**
+- Public forms: the checks when a file or a picture is opened are stricter.
+- Notifications: in mails in HTML and in the notices on the page, the values of the data are always shown as text.
+- Files: on sites that use the setting to show files in the page (`EXMENT_FILE_DOWNLOAD_INLINE_EXTENSIONS`), only certain types are shown there (see "Changed behaviour").
+- File columns: the checks when a file is deleted are stricter. The files of a read-only column cannot be deleted on the page.
+- MCP: with an API key limited to some tables, the tools that read users, organizations and role groups work only when the tables of the key include both "User" and "Organization".
+- Columns with "Store encrypted": Exment's own saves encrypt the value, whichever way they go. Values that your own programs write straight into the database are encrypted at the next update, or by `exment:encrypt-column`. In the Webhook in JSON, on some pages and in the operation log, the value is masked.
+- Operation log: the secret values entered on the settings pages are always masked, whatever the list in `config/exment.php` says.
+- Public forms: the way the value of a read-only column is handled is corrected (see "Changed behaviour").
+- Columns with "Store encrypted": saving the edit page with the field left empty could remove a value that was not converted yet (see "After the update").
+- When the encryption of a column was switched, or the key was replaced, a record saved at that very moment could go back to the values from before the save.
+- Copying a record with its file column: deleting or replacing the file of the copy could delete the file of the original too, and the other way round. New copies have files of their own.
+- When a save does not end successfully, the file the record had before now stays.
+- Deleting for good: when it failed on the way, the files could be gone while the record stayed. When it fails now, the record, its child records, attachments and files stay.
+- Rich text (editor) columns: two or more images pasted at once are saved.
+
+**Other fixes**
+- Files: when somebody else had changed the same record since you opened its edit page, deleting a file with the trash button and then saving overwrote the other person's change without the usual notice (a known issue of 7.3.20 and 7.3.21). The button now deletes nothing and says that the data was updated (#3408). While a file is being deleted, pressing Save says to wait a moment (#3413).
+- Files: a file that was sent but did not arrive whole (cut on the way, no room on the server, or larger than PHP's `upload_max_filesize`) was taken as "no file", the record was saved without it, and the file it had before was deleted. When a file did not arrive, the save is now refused beforehand, with the name of the column and the largest size, and the file the record had stays. The same for attachments and public forms (#3450).
+- Calculation: when more than about 100 rows were worked out again at once (a rate of the parent was changed, for example), "calc loop count is over 100" was shown and the total could stay the old one. All rows and the total are now worked out (#3433).
+- Saving: when a save gets no answer (a proxy that stops waiting, a broken connection), the page now says that it may have been saved, and to look at the list before saving again. Before, nothing was shown, and pressing Save again could make the record twice. While the site is in maintenance, the page says that nothing was saved (#3433).
+- Saving: when a chosen file was moved, deleted or changed before saving, the page now names the file. Before, nothing happened (#3433).
+- Saving: when a save was refused (a value that is there already, for example), the page could go back to the list without the reason and without what was typed. It now stays on the form with both (#3433).
+- "Data Copy Setting": saving without choosing the table to copy to showed an error page. It now says that the table is required (#3433).
+- Number and date columns that allow no duplicates are now compared in the form they are saved. `007` when `7` is there, `1,000` when `1000` is there, and `2026/01/12` when `2026-01-12` is there are refused as the same value on the screen, by the API and in an import (before, the second record was saved). Records that already have the same value in another spelling: please correct one of them (see "After the update"). Importing two such records together in one file, such as `1,000` and `1000` or `2026/01/12` and `2026-01-12`, is refused as a duplicate. (#3440, #3432)
+- Import with a date as its key: a date in another spelling now finds the record and updates it. Before, a second record was made (#3432).
+- Import into a table with a column that allows no duplicates: the time of the check no longer grows with the square of the number of rows. On our test machine, importing 1,000 new rows into a table with two such columns took about 10 seconds instead of about 150, on MySQL and on MariaDB. Updating 1,000 records took about 27 seconds instead of about 170 on MySQL, and about 11 instead of about 155 on MariaDB. It depends on the server and the table (#3440).
+- Queue workers with Redis or Memcached: a job that started within a second of the one before could work with the settings from before a change (#3441).
+- `.env` is never empty for a moment while Exment writes it, on Windows too (#3437).
+- Saving at the same moment as somebody adds a search index to a column of the table could answer with an error (500) after the record was saved (#3437).
+
+#### Changed behaviour
+- **Sites that show files in the page** (`EXMENT_FILE_DOWNLOAD_INLINE_EXTENSIONS`; empty at first, and then every file is downloaded): only pictures, PDF, text files, video and sound are shown in the page, each with one fixed type for its extension. SVG, HTML, XML and other extensions such as Word, Excel and zip are downloaded, also when they are in the setting. A file whose contents are found not to fit its name is downloaded too. Text files are shown as text.
+- After the update, browsers get each file once again.
+- On sites that keep the files on the disk of the server, files downloaded with the API are no longer kept by servers on the way (a CDN, for example).
+- When a picture is missing in a public form, put the picture into this form again. The address of a picture of a public form that is pasted into a mail template or another site may also stop opening: replace it with the address of the picture you put into the form again.
+- Your own plugins: to give HTML on purpose as a value of a mail in HTML, pass `new \Illuminate\Support\HtmlString($html)`. A plain string is shown as text, tags included.
+- In the "Send email" window, a `'` in a value is seen as `&#039;` when the mail is in HTML. The mail that arrives is right.
+- Sites that read users and organizations through MCP with an API key limited to some tables: choose "User" and "Organization" among the tables of the key too.
+- Values in the URL of a public form: for a read-only column, a value that is not among the choices, or that the page cannot show, is stored empty. So are "1,234" for a whole-number column and "foo,bar" (as one value) for a column with several choices.
+- In `values` of a Webhook in JSON and in some answers of the API, the values of columns with "Store encrypted" are masked (with the default setting only the last 4 characters are shown, for example `****1234`; a value of 8 characters or fewer is masked completely, `****`). Please check this when the receiver uses the value.
+- A column with "Store encrypted" cannot be emptied on the edit page (an empty field means "keep the present value", as before). To empty it, use the API or an import.
+- When a plugin that runs at a deletion ends with an error, the error is shown. When the record was to be deleted for good, the record, its child records, attachments and files stay. With an ordinary deletion, the record may already be in the trash (as before; it can be taken back from there).
+- Records copied with earlier versions share their files with the original. When the "Data Copy Setting" is deleted, deleting one of the two records for good, or replacing or deleting its file, may also make the file of the other impossible to open. Keep the setting.
+- When the amounts or totals could not be worked out before saving, the message now says how to work them out again: change the quantity or another value once to something else, then back. Pressing Save once more saves the old amounts (#3433).
+- The value recommended for PHP's `max_input_vars` on the requirements page is now 10000, as in the manual (before: 3000) (#3433).
+- `php artisan exment:check-connection` says what to set in `.env` when the connection is not one of Exment's (`DB_CONNECTION=sqlite`, for example) (#3437).
+
+#### Known issues
+- **Deleting for good:** when a plugin that runs at a deletion passes over an error of the database, the page may say that the data was deleted although it stays, or only the record goes and its child records stay. The files stay. Only sites that made and use a plugin that passes over errors are affected.
+  - After a deletion, look at the list. If the data is still there, delete it again. In your own plugins, do not pass over an error of the database: let it go on.
+  - On SQL Server, what the same operation saves after the error may not be kept, either. The same goes for the nightly deletion of old data in the trash; what is left is deleted the next night.
+  - We plan to correct this in a version in January.
+- Even when the comment column is "Store encrypted", the text of a comment is shown as it is on the page of the record and in the notice sent to people named with `@` (it is encrypted in the database). Do not write anything in a comment that others should not see.
+- A file that is too large when you choose it: a red text appears below the file field, but Save can still be pressed. The record is then saved without this file, because the browser does not send it (as in earlier versions). A file the record already has stays. In a column for several files, the smaller files chosen together with it are not saved either. When the red text appears, choose the files again before you save.
+- A choice column that has the choice "0": when a record in which it is empty is opened on the edit page, the choice "0" looks chosen, and saving the record stores "0" (the same when a new record is made).
+  - To avoid it: set "Displayed in radio button / check box format" in the settings of the column to YES (the field then stays empty). Without this setting, press the "×" at the right end of the field before you save, each time you edit. For the choices of new columns, use another value than 0.
+  - For example, in the lines of a quote and the like of the sales template ("Sales (CRM / SFA)" in Feature Management): when the tax rate of a line is empty, opening the quote and saving it, even with only the note changed, turns the tax rate into "0%" (not taxed). The amounts do not change, but you no longer see that the tax rate was forgotten.
+  - For lines that came from a CSV file or the API, first export the table of the lines ("Import/Export") and look for rows without a tax rate (as the template is set up, the list cannot be filtered by the tax rate).
+  - When "Displayed in radio button / check box format" of the column of the tax rate is YES, it stays empty in the lines, too. Setting the column to required does not help.
+- A choice column with choices that are the same as a number, such as `1` and `01`: the edit page marks both of them when one is chosen. In a column that takes one choice, saving the record can change the value into the other one (`1` into `01`, or `01` into `1`, by the order of the choices); in a column that takes several choices, both are saved.
+  - To avoid it: in a column that takes one choice, set "Displayed in radio button / check box format" to YES (the value then stays). In a column that takes several choices this does not help: take out the choice you did not choose before you save, each time you edit. For the choices of new columns, do not use values that are the same as a number.
+- A column changed from several choices to one ("Approval Multiple Select" set to NO; choice, reference, user columns and the like): the setting is saved without a warning. Lists, detail pages and the API still show the values, but the edit page shows the field empty, and saving the record empties it, also when it had only one value. An update of another column by the API keeps only the first value of reference and user columns (as in earlier versions).
+  - To avoid it: do not set "Approval Multiple Select" to NO on a column that has data: make a new column and move the data there.
+  - If you have already changed it: first set "Approval Multiple Select" back to YES. Records not edited since then are right again with this. For records whose values are gone, go back to the version before in the history of the record ("Restore This Revision"), after you have set the setting back (when the table keeps the history).
+- Dates written like 1/2/2026 (the year at the end) are not seen as the same day in the check for duplicates (as in earlier versions). Write dates as 2026-01-02.
+- API: when a program reads a view that is not a summary view in several pages (`api/viewdata/{table}/{view}`), the pages do not follow the order of the view: which records a page holds goes by their ID, and only the records within a page are sorted as the view says (as in earlier versions). Reading all pages gives every record once, as long as no records are added or deleted meanwhile. When all records are on one page, and in the list on the screen, the order is right. If your program needs the order, read all pages first and sort the records in the program.
+
+Full list: https://github.com/exceedone/exment/compare/v7.3.21...v7.3.22
+
 ## v7.3.21 (2026/12/23)
 <span class="red bold">On v7.3.20 and earlier, some records may have been saved without their file, or only in part. After the update, please check them as in "Notes for the update" below.</span>
 
@@ -634,6 +836,147 @@ This version replaces 7.3.11, which was withdrawn. If you installed 7.3.11, just
     - Security hardening
     - Names and other values in the messages of plugins and errors are shown as text ([#2332](https://github.com/exceedone/exment/pull/2332), [#2337](https://github.com/exceedone/exment/pull/2337))
 
+## v7.2.19 (2026/12/28)
+<span class="red bold">Security fixes, and fixes for cases in which data could be lost. Also: a form that is cut on the way and a file that did not arrive are no longer saved in part without a word, a form waits for its calculations before it is saved, and the application key of an installed site is never replaced by itself. On top of v7.2.18. The site stays on 7.2.</span>
+
+**Support:** the 7.2 line gets security fixes only, until 2027-06-01. The other fixes in this version are an exception. We recommend moving to Exment 7.3.
+
+**This version contains security fixes. Please update soon**, especially sites that use public forms, notification mails in HTML, or API keys limited to some tables.
+
+#### After the update
+
+- Pages that were open since before the update keep the old behaviour until they are reloaded (F5). Reload them.
+- v7.2.18 and earlier may have saved some records without a word in a wrong state. The update does not repair them; please look at:
+  - Records with very many rows, and role groups of a site with very many tables or members: a form cut on the way may have saved only a part (the last rows missing, members or rights removed). Raise PHP's `max_input_vars` to 10000 or so, then save them again.
+  - Records whose file seems to be missing: a file chosen just before saving, more files at once than PHP's `max_file_uploads`, or a file that did not arrive whole may not have been saved. In the last case the file the record had before was deleted too. Attach the files again. Answers of public forms whose file is missing: ask the sender again.
+  - Records saved right after a number was typed: the amount of a row or the total may be the old one. Change the quantity to another number, then back, and save.
+
+**The backup page and "Use Role Management"**
+**This notice is for sites on which "Use Role Management" is off (or was off at some time).**
+
+When "Use Role Management" is off, every user who logs in can do every operation: that is how the setting works (details: [Permissions](/permission) in the manual). In v7.2.18 and earlier all of them could use the backup page too, and download backups. With the settings as they are at first, a backup holds the database, the plugins, the attached files, the log files and the settings files (the whole config folder, and `APP_KEY`, the lines that begin with `EXMENT_` and a few others of `.env`). Passwords and keys written directly in the files of the config folder are in it too.
+
+From this version on, only the system administrators chosen in the system settings can open the backup page. **But on a site where "Use Role Management" is off, every user who logs in can change the system settings. To protect your data reliably, turn it on.** When nobody is chosen as system administrator, choose one in the system settings. The commands and the automatic backup at a set time are not changed in this version.
+
+**What to do**
+1. **When several people use the site, turn "Use Role Management" on. This is the most important step.** First choose a system administrator in the system settings, and decide the roles (permissions) and give them to the users. Without this, people may not be able to do their work after it is turned on, and nobody may be able to open the settings. A site that cannot update at once should do this first too.
+2. Update to this version.
+3. **Before you delete the operation log**, look whether somebody you do not expect took a backup. The "Operation log" page (how to open it: [Confirmation Method](/logs#confirmation-method) on the page "Log" of the manual) may still have lines whose path contains `backup/download`. Such a line is a hint who took a backup and when. **But when there is no such line, this does not prove that nobody took one:** on a site where "Use Role Management" is off every user can delete the operation log, and lines removed by the automatic deletion are missing too. If you are worried, do step 4.
+4. If somebody may have taken one, renew the secrets saved on the pages of Exment (the password of the mail, the private key of SAML, the OAuth secrets, API keys, Webhook URLs and so on), the keys in the lines of `.env` that begin with `EXMENT_`, and the passwords and keys written directly in the files of the config folder. If you are worried, renew the password of the database too. The passwords of the users are stored in a form that cannot be read as it is; ask the users to change them if you are worried. When `APP_KEY` is changed, encrypted values may become unreadable: contact us before you change it.
+5. Delete old backups you do not need.
+
+**Secret values in the operation log**
+The operation log of v7.2.18 and earlier kept these values as they are. System administrators, and people who can open the database or a backup, can see it (who could use the backup page: see "The backup page and "Use Role Management"" above). **On a site where "Use Role Management" is off, the menu entries for administrators are shown to every user who logs in. The operation log, too, can be seen by all of them.** People who are not logged in cannot see it. From this version on, the secrets are masked in new entries. Who can open the page does not change, so on a site where role management is off the old entries stay visible to all users until you delete them. We recommend turning "Use Role Management" on. The values are:
+- also with the settings as they are at first: the Webhook URL of the notification settings
+- only on sites that shortened `operation_log.mask_columns` or `operation_log.mask_columns_by_uri` in `config/exment.php`: the secrets taken out of the list (the mail password, the key of the CRUD API of a plugin, the private key of SAML, the secrets of OAuth and reCAPTCHA, the secrets sent to get an API token, and so on)
+
+A site that came from 6.2 or earlier: see also "Secret values in the operation log" of [v6.2.24](https://github.com/exceedone/exment/releases/tag/v6.2.24).
+
+**Please do this in this order.**
+1. Update to this version first. If you change a secret before the update, the new one goes into the log again.
+2. Renew the values above that you use. Get a new Webhook URL from the service that receives the notifications. When you change a key, change it at the same time in the systems that use it.
+3. If you like, delete the old operation log: `php artisan exment:log-clear --force`. **It deletes all entries, those of today too.** Ask first when your company needs them, for an audit for example. A site on which "Use Role Management" was off should first do step 3 of "The backup page and "Use Role Management"" above.
+4. The backups hold the same values. Check where they are kept and who can open them. If you collect the operation log in another place, by the API or by exports, delete those copies too, or move them to a place that only few people can open.
+- The steps in full: [Secret values left in the operation log](/operation_log_secrets) in the manual
+
+#### How to update
+
+1. Take a backup (also of `.env`).
+2. **Sites on 7.2.16 or later:** run the two steps one at a time, in the folder of Exment.
+
+   **Step 1**
+
+   ```
+   composer require --no-update "exceedone/exment:~7.2.19"
+   composer update
+   ```
+
+   - The first line keeps the site on 7.2. Without it, `composer update` moves many sites to 7.3 (when composer.json says `^7.2`, `^7.1` or `^7.0`).
+
+   - If it stops with "tecnickcom/tcpdf" and "affected by security advisories", go on to step 2 (step 2 corrects the setting and updates).
+   - If it stops for another reason, do not go on to step 2: read the message.
+   - Even when step 1 succeeds, always go on to step 2 (on some sites, such as those installed from an older zip, step 1 does not bring the version up).
+
+   **Step 2**
+
+   ```
+   php artisan exment:update
+   ```
+
+   - Step 2 may take a few minutes. When composer.json or the packages need fixing (for example when step 1 stopped with "tecnickcom/tcpdf"), the site shows a maintenance page (503) meanwhile, and may answer an error for a moment: update at a time when nobody uses it.
+   - If the update is cut off (the window was closed, the connection was lost), run it again from step 1. If the maintenance page (503) stays, `php artisan up` ends it. If `php artisan` itself fails, run step 1 first.
+   - In that case step 2 also corrects a version fixed in composer.json and the like, and runs composer itself. If composer fails, composer.json and composer.lock are put back and the page says so (the folder vendor may be half updated: the steps to put it back are shown).
+   - Check the version after step 2 (point 5).
+3. **Sites on 7.2.15 or older:** follow the quick table of [Updating Exment](/update_vs_upgrade).
+4. **Sites installed from the zip, on servers where commands of composer cannot be used:** always follow the steps in "D. Replacing the files with the zip" in [Update](/update). The zip is the one of 7.2.19, `exment_v7_2_19.zip` (the 7.2 row of https://exment.net/download/).
+   - **Do not unpack the zip over the present folder, nor next to it:** the zip has its own `.env`, which would overwrite the settings of the database and `APP_KEY` of your site, and its folder is called `exment`.
+   - In short: unpack the zip in another folder (such as `/tmp`), delete the `storage` of the unpacked folder, copy into it the present `storage` (as a whole), `.env`, `app/Exment` and `app/Admin` (if there are) and your own files of `public` and `config`, then swap the folders and run `php artisan exment:update`.
+   - A site with packages added with composer (SAML, LDAP, S3...) uses the composer way.
+5. Check the version: log in as a system administrator → "System Setting" → "System version information" → "Current Version" shows 7.2.19.
+
+If the version does not go up, see [Updating Exment](/update_vs_upgrade). The site stays on 7.2; it does not move to 7.3.
+
+The database is not changed by the update: this version has no migration.
+
+#### Fixes
+**Security and data**
+- Public forms: the checks when a file or a picture is opened are stricter.
+- Notifications: in mails in HTML and in the notices on the page, the values of the data are always shown as text.
+- Files: on sites that use the setting to show files in the page (`EXMENT_FILE_DOWNLOAD_INLINE_EXTENSIONS`), only certain types are shown there (see "Changed behaviour").
+- Only the system administrators chosen in the system settings can open the backup page (as in 7.3).
+- File columns: the checks when a file is deleted are stricter. The files of a read-only column cannot be deleted on the page.
+- MCP: with an API key limited to some tables, the tools that read users, organizations and role groups work only when the tables of the key include both "User" and "Organization".
+- Operation log: the secret values entered on the settings pages, and the secrets sent to get an API token, are always masked, whatever the list in `config/exment.php` says.
+- Public forms: the way the value of a read-only column is handled is corrected (see "Changed behaviour").
+- Rows of a child table: a column that the form shows as read-only is kept as on the parent. A row that is already there keeps its value, and a new row gets the default of the column.
+- Copying a record with its file column: deleting or replacing the file of the copy could delete the file of the original too, and the other way round. New copies have files of their own.
+- When a save does not end successfully, the file the record had before now stays.
+- Deleting for good: when it failed on the way, the files could be gone while the record stayed. When it fails now, the record, its child records, attachments and files stay.
+- Rich text (editor) columns: two or more images pasted at once are saved.
+
+**Other fixes**
+- Pages with very many fields: when the form is cut on the way because PHP's `max_input_vars` is exceeded, it is no longer saved, and the page says why, with the value to set (all settings pages, role groups, organizations, public forms) (#3442).
+- File fields: saving at once after choosing files could save the record without the files. Such files are no longer lost (#3442).
+- Files: a file that was sent but did not arrive whole (cut on the way, no room on the server, or larger than PHP's `upload_max_filesize`) was taken as "no file", the record was saved without it, and the file it had before was deleted. When a file did not arrive, the save is now refused beforehand, with the name of the column and the largest size, and the file the record had stays. The same for attachments and public forms (#3453).
+- Calculation: when a form is saved right after a number was typed, it now waits until the amounts and totals are worked out (10 seconds at most). Before, the old amount or total was saved. When they could not be worked out, the page says so, and how to work them out again (#3443).
+- Calculation: a read-only column with a formula keeps its saved result until something the formula reads is changed. Before, saving only a memo could change the amounts of an old record, when a price in another table had changed since (#3371).
+- Application key: when several requests came at the same time on a site without the config cache (seen on Windows XAMPP), `APP_KEY` in `.env` could be replaced with a new key, and values encrypted with the old key could no longer be read. An installed site no longer makes a new key by itself, and `.env` is written by one request at a time (#3350).
+
+#### Changed behaviour
+- **Sites that show files in the page** (`EXMENT_FILE_DOWNLOAD_INLINE_EXTENSIONS`; empty at first, and then every file is downloaded): only pictures, PDF, text files, video and sound are shown in the page, each with one fixed type for its extension. SVG, HTML, XML and other extensions such as Word, Excel and zip are downloaded, also when they are in the setting. A file whose contents are found not to fit its name is downloaded too. Text files are shown as text.
+- On sites that keep the files on the disk of the server, files are no longer kept by servers on the way (a CDN, for example).
+- When a picture is missing in a public form, put the picture into this form again. The address of a picture of a public form that is pasted into a mail template or another site may also stop opening: replace it with the address of the picture you put into the form again.
+- Your own plugins: to give HTML on purpose as a value of a mail in HTML, pass `new \Illuminate\Support\HtmlString($html)`. A plain string is shown as text, tags included.
+- In the "Send email" window, a `'` in a value is seen as `&#039;` when the mail is in HTML. The mail that arrives is right.
+- Sites that read users and organizations through MCP with an API key limited to some tables: choose "User" and "Organization" among the tables of the key too.
+- Values in the URL of a public form: for a read-only column, a value that is not among the choices, or that the page cannot show, is stored empty. So are "1,234" for a whole-number column and "foo,bar" (as one value) for a column with several choices.
+- Rows of a child table: a value that your own JavaScript puts into a column set to "Read Only" is not saved in rows that are already there; a new row gets the default of the column. If it should be saved, choose another kind than "Read Only" for the column in the form settings.
+- When a plugin that runs at a deletion ends with an error, the error is shown. When the record was to be deleted for good, the record, its child records, attachments and files stay. With an ordinary deletion, the record may already be in the trash (as before; it can be taken back from there).
+- Records copied with earlier versions share their files with the original. When the "Data Copy Setting" is deleted, deleting one of the two records for good, or replacing or deleting its file, may also make the file of the other impossible to open. Keep the setting.
+- API: a form-encoded post with more items than PHP's `max_input_vars` (usually 1,000) is refused with 413. Before, it was saved cut. Posts in JSON have no such limit (#3442).
+- File fields: choosing more files than PHP's `max_file_uploads` (20 by default) is told when choosing, and such a save is refused (#3442).
+- A post larger than PHP's `post_max_size` is told before sending (#3442).
+- The value recommended for PHP's `max_input_vars` on the requirements page is now 10000 (before: 3000) (#3442).
+
+#### Known issues
+- **Deleting for good:** when a plugin that runs at a deletion passes over an error of the database, the page may say that the data was deleted although it stays, or only the record goes and its child records stay. The files stay. Only sites that made and use a plugin that passes over errors are affected.
+  - After a deletion, look at the list. If the data is still there, delete it again. In your own plugins, do not pass over an error of the database: let it go on.
+  - On SQL Server, what the same operation saves after the error may not be kept, either.
+  - We plan to correct this in a later version.
+- A file that is too large when you choose it: a red text appears below the file field, but Save can still be pressed. The record is then saved without this file, because the browser does not send it (as in earlier versions). A file the record already has stays. In a column for several files, the smaller files chosen together with it are not saved either. When the red text appears, choose the files again before you save.
+- After pressing the trash button of a file (also when you choose "Cancel"), reload the page before you make your other changes and save (as in earlier versions). Without this the record may not be saved, or a change that somebody else made meanwhile may be overwritten without the usual notice.
+- In a record with more than about 100 rows, when a value of the parent (a rate, for example) is changed and all rows are worked out again, "calc loop count is over 100" may be shown and the total may not match (as in earlier versions). After saving, check the total; if it does not match, change the quantity of one row to another number, then back to the original number, and save (typing the same number again does not help).
+- A choice column that has the choice "0": when a record in which it is empty is opened on the edit page, the choice "0" looks chosen, and saving the record stores "0" (the same when a new record is made).
+  - To avoid it: set "Displayed in radio button / check box format" in the settings of the column to YES (the field then stays empty). Without this setting, press the "×" at the right end of the field before you save, each time you edit. For the choices of new columns, use another value than 0.
+- A choice column with choices that are the same as a number, such as `1` and `01`: the edit page marks both of them when one is chosen. In a column that takes one choice, saving the record can change the value into the other one (`1` into `01`, or `01` into `1`, by the order of the choices); in a column that takes several choices, both are saved.
+  - To avoid it: in a column that takes one choice, set "Displayed in radio button / check box format" to YES (the value then stays). In a column that takes several choices this does not help: take out the choice you did not choose before you save, each time you edit. For the choices of new columns, do not use values that are the same as a number.
+- A column changed from several choices to one ("Approval Multiple Select" set to NO; choice, reference, user columns and the like): the setting is saved without a warning. Lists, detail pages and the API still show the values, but the edit page shows the field empty, and saving the record empties it, also when it had only one value. An update of another column by the API keeps only the first value of reference and user columns (as in earlier versions).
+  - To avoid it: do not set "Approval Multiple Select" to NO on a column that has data: make a new column and move the data there.
+  - If you have already changed it: first set "Approval Multiple Select" back to YES. Records not edited since then are right again with this. For records whose values are gone, go back to the version before in the history of the record ("Restore This Revision"), after you have set the setting back (when the table keeps the history).
+- In columns that allow no duplicates, the same number or day in another spelling is not seen as a duplicate (`1,000` and `1000`, `2026/01/12` and `2026-01-12`, 1/12/2026; as in earlier versions). Write numbers without commas and dates as 2026-01-12.
+
+Full list: https://github.com/exceedone/exment/compare/v7.2.18...v7.2.19
+
 ## v7.2.18 (2026/12/17)
 <span class="red bold">How to update</span>: take a backup, run your usual `composer update` (sites installed from the zip: replace the files with the 7.2.18 zip), then run `php artisan exment:update`. To stay on 7.2, use the four lines in "B. By commands" of [Update](/update) (depending on composer.json, `composer update` alone moves the site to 7.3). If the version does not go up, see [Updating Exment](/update_vs_upgrade).
 
@@ -967,6 +1310,144 @@ This version replaces 7.2.15, which was withdrawn. If you installed 7.2.15, just
 1. Bug fixes
     - On Windows, backup and restore with 7-Zip could fail when a path had `%` or `!`, after the change in v7.1.2. The command is back as it was, and it checks that the password is only letters and digits ([#1855](https://github.com/exceedone/exment/pull/1855))
 
+## v7.1.7 (2026/12/28)
+<span class="red bold">Security fixes, and fixes for cases in which data could be lost. Also, a form that is too large for the server is no longer saved in part. On top of v7.1.6. The site stays on 7.1.</span>
+
+**Support:** the 7.1 line gets security fixes only, until 2027-03-31. The fixes for cases in which data could be lost are an exception. We recommend moving to Exment 7.3.
+
+**This version contains security fixes. Please update soon**, especially sites that use public forms or notification mails in HTML.
+
+**The backup page and "Use Role Management"**
+**This notice is for sites on which "Use Role Management" is off (or was off at some time).**
+
+When "Use Role Management" is off, every user who logs in can do every operation: that is how the setting works (details: [Permissions](/permission) in the manual). In v7.1.6 and earlier the backup page had no check that limits it to system administrators either, so all of them may have been able to download backups. With the settings as they are at first, a backup holds the database, the plugins, the attached files, the log files and the settings files (the whole config folder, and `APP_KEY`, the lines that begin with `EXMENT_` and a few others of `.env`). Passwords and keys written directly in the files of the config folder are in it too.
+
+From this version on, only the system administrators chosen in the system settings can open the backup page. **But on a site where "Use Role Management" is off, every user who logs in can change the system settings. To protect your data reliably, turn it on.** When nobody is chosen as system administrator, choose one in the system settings. The commands and the automatic backup at a set time are not changed in this version.
+
+**What to do**
+1. **When several people use the site, turn "Use Role Management" on. This is the most important step.** First choose a system administrator in the system settings, and decide the roles (permissions) and give them to the users. Without this, people may not be able to do their work after it is turned on, and nobody may be able to open the settings. A site that cannot update at once should do this first too.
+2. Update to this version.
+3. **Before you delete the operation log**, look whether somebody you do not expect took a backup. The "Operation log" page (how to open it: [Confirmation Method](/logs#confirmation-method) on the page "Log" of the manual) may still have lines whose path contains `backup/download`. Such a line is a hint who took a backup and when. **But when there is no such line, this does not prove that nobody took one:** on a site where "Use Role Management" is off every user can delete the operation log, and lines removed by the automatic deletion are missing too. If you are worried, do step 4.
+4. If somebody may have taken one, renew the secrets saved on the pages of Exment (the password of the mail, the private key of SAML, the OAuth secrets, API keys, Webhook URLs and so on), the keys in the lines of `.env` that begin with `EXMENT_`, and the passwords and keys written directly in the files of the config folder. If you are worried, renew the password of the database too. The passwords of the users are stored in a form that cannot be read as it is; ask the users to change them if you are worried. When `APP_KEY` is changed, encrypted values may become unreadable: contact us before you change it.
+5. Delete old backups you do not need.
+
+**Secret values in the operation log**
+The operation log of v7.1.6 and earlier kept these values as they are. System administrators, and people who can open the database or a backup, can see it (who could use the backup page: see "The backup page and "Use Role Management"" above). **On a site where "Use Role Management" is off, the menu entries for administrators are shown to every user who logs in. The operation log, too, can be seen by all of them.** People who are not logged in cannot see it. From this version on, the secrets are masked in new entries. Who can open the page does not change, so on a site where role management is off the old entries stay visible to all users until you delete them. We recommend turning "Use Role Management" on. The values are:
+- also with the settings as they are at first: the Webhook URL of the notification settings
+- only on sites that shortened `operation_log.mask_columns` or `operation_log.mask_columns_by_uri` in `config/exment.php`: the secrets taken out of the list (the mail password, the key of the CRUD API of a plugin, the private key of SAML, the secrets of OAuth and reCAPTCHA, the secrets sent to get an API token, and so on)
+
+A site that came from 6.2 or earlier: see also "Secret values in the operation log" of [v6.2.24](https://github.com/exceedone/exment/releases/tag/v6.2.24).
+
+**Please do this in this order.**
+1. Update to this version first. If you change a secret before the update, the new one goes into the log again.
+2. Renew the values above that you use. Get a new Webhook URL from the service that receives the notifications. When you change a key, change it at the same time in the systems that use it.
+3. If you like, delete the old operation log: `php artisan exment:log-clear --force`. **It deletes all entries, those of today too.** Ask first when your company needs them, for an audit for example. A site on which "Use Role Management" was off should first do step 3 of "The backup page and "Use Role Management"" above.
+4. The backups hold the same values. Check where they are kept and who can open them. If you collect the operation log in another place, by the API or by exports, delete those copies too, or move them to a place that only few people can open.
+- The steps in full: [Secret values left in the operation log](/operation_log_secrets) in the manual
+
+#### How to update
+
+1. Take a backup (the database and the files: `storage`, and `.env`).
+2. **Sites where commands of composer can be used** (every 7.1.x, also sites installed from the official zip): in the folder of Exment, run
+   ```
+   php artisan down --render="errors::503"
+   composer require --no-update "exceedone/exment:~7.1.7"
+   composer update exceedone/exment exceedone/exment-admin-core
+   php artisan exment:update
+   php artisan up
+   ```
+   - If a command stops, run `php artisan up` to end the maintenance page, then read the message. If `php artisan up` fails too, the packages are only partly installed: correct the cause, run `composer update exceedone/exment exceedone/exment-admin-core` again, and go on with the next lines.
+   - On a production site (APP_ENV=production) `php artisan exment:update` asks "Are you sure you want to run this command?". **No is preselected**: press y, see that it shows "● Yes", then Enter. With Enter alone it says "Command cancelled." and the database isn't updated (run it again then). Without a terminal (cron, for example) it does not ask: it says "Command cancelled." and the database is not updated (the exit code is 0). In that case, run `php artisan migrate --force` right after it. Finally run `php artisan migrate:status`: when nothing is Pending, the update is complete.
+   - The update batch (ExmentUpdate…): on 7.1, use v1.4.1 or later (line 2 of the file shows the version; for Linux, Xserver and Sakura: /update). With v1.4.0 and older, the update of the database and the rest does not run to the end on 7.1: a site updated with one of them runs `php artisan exment:update` once more. On Windows (ExmentUpdateWindows.bat), use only a file whose line 2 says v1.4.2 or later; replace an older file with the new one. After the batch, too, check the version as in the step below.
+   - Do not add `-W`. **Not a plain `composer update` first:** with `"exceedone/exment": "^7.0"` or `"^7.1"` in composer.json it moves the site to 7.3, so run the lines above with `~7.1.7` first; and a fixed version (`v7.1.6`) would not move at all. Older sites need a newer `exceedone/exment-admin-core` too, so it is in the line.
+   - With Composer 2.9.0 or 2.9.1, run `composer self-update` first.
+   - Only Exment and its admin core go up; to take the fixes of Laravel and the other packages too, run `composer update` afterwards (composer.json now has `"~7.1.7"`, so it does not go to 7.3).
+   - With Composer 2.9 or later that `composer update` may stop at a security advisory of tcpdf. If it does, run `composer config audit.ignore PKSA-2q83-1815-s24b` once and then run it again (numbers you have added yourself are replaced: write all of them in this one command). Even if it stops, the update of Exment itself is done.
+   - At the end, check the version (`composer show exceedone/exment`).
+
+   Sites on 7.1.4 or older that still have `aacotroneo/laravel-saml2` in composer.json:
+   ```
+   composer remove --no-update aacotroneo/laravel-saml2
+   composer require --no-update "exceedone/exment:~7.1.7" "onelogin/php-saml:^4.6" "robrichards/xmlseclibs:^4.0.2"
+   composer update exceedone/exment exceedone/exment-admin-core onelogin/php-saml robrichards/xmlseclibs phpseclib/phpseclib
+   php artisan exment:update
+   ```
+   If your IdP encrypts assertions with RSA-1.5, switch it to RSA-OAEP before the update (see v7.1.5).
+3. **Sites installed from the zip, on servers where commands of composer cannot be used:** use the zip of this version, **`exment_v7_1_7.zip`** (the 7.1 row of the "maintained versions" table on https://exment.net/download/). **Do not use `exment.zip`**: it is always the latest version and does not update a 7.1 site. **Do not unpack the zip over the present folder:** the zip has its own `.env`, and the settings of the database and `APP_KEY` of your site would be overwritten. In this order (the site shows a maintenance page meanwhile, not errors):
+   1. In the present folder of Exment: `php artisan down --render="errors::503"`.
+   2. Unpack the zip somewhere else (the folder in the zip is called `exment`: unpacked beside the present folder, it would overwrite it), and name the folder, for example, `exment_new`.
+   3. In `exment_new`, delete `storage`, and copy from the present folder: `storage` as a whole (the plugins and the uploaded files are in it too), `.env`, `app/Exment` and `app/Admin` (if there are), and the files in `public` and `config` that you added or changed (none if you changed nothing). Give the files the same owner and permissions as in the present folder. A site that added packages with composer (SAML, LDAP, S3...) uses the steps for composer above, not the zip.
+   4. Empty `exment_new/bootstrap/cache/*.php` (keep the folder).
+   5. Rename the present folder to `exment_old`, and `exment_new` to the name of the present folder (`exment`).
+   6. In the new folder: `php artisan exment:update` (on a production site, answer the question as in 2), `php artisan migrate:status` (nothing Pending), then `php artisan up`. If you go back to `exment_old`, run `php artisan up` there too.
+   7. If you unpacked the zip as root, give all these folders (`storage`, `bootstrap/cache`, `.env`, and also `config`, `app`, `public`, `resources`) to the user of the web server; otherwise the site answers HTTP 500.
+   The same steps are in the manual: "D. Replacing the files with the zip" in [Update](/update).
+4. Check the version: log in as a system administrator → "System Setting" → "System version information" → "Current Version" shows 7.1.7.
+   After the update the dashboard still says that a new version is available: that is not a failure.
+5. Sites that come from 7.1.4 or 7.1.5: also check your data as in "Please check" of the release note of [v7.1.6](https://github.com/exceedone/exment/releases/tag/v7.1.6).
+
+PHP 8.2 – 8.4, Laravel 12. No database migration from v7.1.2 or later (there are migrations from older versions).
+
+#### After the update
+- After the update, make a backup and check it: open the zip of the backup, and see that none of the `.sql` files at its top is 0 bytes and that the last line of `table_definition.sql` begins with `-- Dump completed`. On the versions before, a failed backup also counted as one of the backups to keep, so good ones may have been deleted. See /backup.
+- A backup that was shown as a success until now may be shown as failed after the update (for example when the database user has no `LOCK TABLES` right). It failed before, too, but nothing was said. Correct the reason and make the backup again. The rights needed: /backup#backup-db-rights
+- When a backup made by this version is restored into an empty database with an older version (up to 7.1.6), the views are missing and the list of workflow tasks shows an error. Restore it with the same version or a newer one (into the site in use, an older version can restore it, too).
+
+#### Fixes
+**Security and data**
+- Public forms: the checks when a file or a picture is opened are stricter.
+- Notifications: in mails in HTML and in the notices on the page, the values of the data are always shown as text.
+- Files: on sites that use the setting to show files in the page (`EXMENT_FILE_DOWNLOAD_INLINE_EXTENSIONS`), only certain types are shown there (see "Changed behaviour").
+- Only the system administrators chosen in the system settings can open the backup page (as in 7.3).
+- File columns: the checks when a file is deleted are stricter. The files of a read-only column cannot be deleted on the page.
+- Operation log: the secret values entered on the settings pages, and the secrets sent to get an API token, are always masked, whatever the list in `config/exment.php` says.
+- Public forms: the way the value of a read-only column is handled is corrected (see "Changed behaviour").
+- Rows of a child table: a column that the form shows as read-only keeps the stored value in rows that are already there.
+- Copying a record with its file column: deleting or replacing the file of the copy could delete the file of the original too, and the other way round. New copies have files of their own.
+- When a save does not end successfully, the file the record had before now stays.
+- Deleting for good: when it failed on the way, the files could be gone while the record stayed. When it fails now, the record, its child records, attachments and files stay.
+- Restore: when the database server does not allow the loading a restore needs (`local_infile`), the restore stops before anything is changed and says why. Before, it could stop on the way and leave tables empty.
+
+**Other fixes**
+- Pages with very many fields (a record with very many rows, the role group of a site with very many tables): when a form was cut on the way because PHP's `max_input_vars` (1,000 by default) was exceeded, it could be saved in part, with "saved" on the page, after the menu settings or the notification settings had been opened in the same tab: the last rows were missing, or rights of the last tables were removed. Such a form is no longer saved. The page says that it has expired; the message was not shown before (#3434).
+
+If your site has such pages, please look at records with very many rows and at role groups: raise `max_input_vars` to 10000 or so, then correct and save them again.
+
+- Backup: when the dump of the database (`mysqldump`) fails, the backup now fails and says why, and no backup file is kept. `exment:backup` ends with exit code 1. Before, it was shown as a success, and a file without the data was kept. A failed automatic backup is written to the log (#3489).
+- Backup: from this version, the views of the database are not in the backup. Exment's own views are made again at a restore. If you have made views yourself, keep a copy of them separately: they are not there after a restore into an empty database. The database user no longer needs the `SHOW VIEW` right. Before, without this right the table definition was cut off while the backup was shown as a success (#3489).
+- Restore: when a database file (`.sql`) in the backup is empty or found to be cut off, the restore now stops before anything is changed and names the file. Before, tables such as the users and the settings could be emptied without an error (#3491). A `table_definition.sql` that is cut off may not be noticed: before the restore, see that its last line begins with `-- Dump completed`. When the data file (`.tsv`) of a table made on the screen or of the users is cut off, this cannot be noticed. After the restore, please check the number of records of your main tables and of the users.
+- Restore: a backup made without the `SHOW VIEW` right (its table definition is cut off at the view) no longer removes the workflow tables (#3491).
+- If you run `exment:restore` automatically: when the views could not be made again (for example, the database user has no `CREATE VIEW` right) or a folder such as the attachments could not be restored, it now says "Restore finished with errors" and ends with exit code 1. Before, it ended with 0. The data of the database are back. Correct the cause and restore again (#3489).
+
+#### Changed behaviour
+- **Sites that show files in the page** (`EXMENT_FILE_DOWNLOAD_INLINE_EXTENSIONS`; empty at first, and then every file is downloaded): only pictures, PDF, text files, video and sound are shown in the page, each with one fixed type for its extension. SVG, HTML, XML and other extensions such as Word, Excel and zip are downloaded, also when they are in the setting. A file whose contents are found not to fit its name is downloaded too. Text files are shown as text.
+- On sites that keep the files on the disk of the server, files are no longer kept by servers on the way (a CDN, for example).
+- When a picture is missing in a public form, put the picture into this form again. The address of a picture of a public form that is pasted into a mail template or another site may also stop opening: replace it with the address of the picture you put into the form again.
+- Your own plugins: to give HTML on purpose as a value of a mail in HTML, pass `new \Illuminate\Support\HtmlString($html)`. A plain string is shown as text, tags included.
+- In the "Send email" window, a `'` in a value is seen as `&#039;` when the mail is in HTML. The mail that arrives is right.
+- Values in the URL of a public form: for a read-only column, a value that is not among the choices, or that the page cannot show, is stored empty. So are "1,234" for a whole-number column and "foo,bar" (as one value) for a column with several choices.
+- Rows of a child table: a value that your own JavaScript puts into a column set to "Read Only" is not saved in rows that are already there. If it should be saved, choose another kind than "Read Only" for the column in the form settings.
+- When a plugin that runs at a deletion ends with an error, the error is shown. When the record was to be deleted for good, the record, its child records, attachments and files stay. With an ordinary deletion, the record may already be in the trash (as before; it can be taken back from there).
+- Records copied with earlier versions share their files with the original. When the "Data Copy Setting" is deleted, deleting one of the two records for good, or replacing or deleting its file, may also make the file of the other impossible to open. Keep the setting.
+
+#### Known issues
+- **Deleting for good:** when a plugin that runs at a deletion passes over an error of the database, the page may say that the data was deleted although it stays, or only the record goes and its child records stay. The files stay. Only sites that made and use a plugin that passes over errors are affected.
+  - After a deletion, look at the list. If the data is still there, delete it again. In your own plugins, do not pass over an error of the database: let it go on.
+  - On SQL Server, what the same operation saves after the error may not be kept, either.
+  - We plan to correct this in a later version.
+- After pressing the trash button of a file (also when you choose "Cancel"), reload the page, then make your other changes and save. Without this the record may not be saved, or a change that somebody else made meanwhile may be overwritten without the usual notice.
+- When two or more images are pasted at once into a rich text (editor) column, saving may be refused with "The pasted image is no longer available.". Paste the images one at a time: wait until the image is shown, then paste the next one. If saving still fails, paste one image and save, then edit again and paste the next one.
+- A choice column that has the choice "0": when a record in which it is empty is opened on the edit page, the choice "0" looks chosen, and saving the record stores "0" (the same when a new record is made).
+  - To avoid it: set "Displayed in radio button / check box format" in the settings of the column to YES (the field then stays empty). Without this setting, press the "×" at the right end of the field before you save, each time you edit. For the choices of new columns, use another value than 0.
+- A choice column with choices that are the same as a number, such as `1` and `01`: the edit page marks both of them when one is chosen. In a column that takes one choice, saving the record can change the value into the other one (`1` into `01`, or `01` into `1`, by the order of the choices); in a column that takes several choices, both are saved.
+  - To avoid it: in a column that takes one choice, set "Displayed in radio button / check box format" to YES (the value then stays). In a column that takes several choices this does not help: take out the choice you did not choose before you save, each time you edit. For the choices of new columns, do not use values that are the same as a number.
+- A column changed from several choices to one ("Approval Multiple Select" set to NO; choice, reference, user columns and the like): the setting is saved without a warning. Lists, detail pages and the API still show the values, but the edit page shows the field empty, and saving the record empties it, also when it had only one value. An update of another column by the API keeps only the first value of reference and user columns (as in earlier versions).
+  - To avoid it: do not set "Approval Multiple Select" to NO on a column that has data: make a new column and move the data there.
+  - If you have already changed it: first set "Approval Multiple Select" back to YES. Records not edited since then are right again with this. For records whose values are gone, go back to the version before in the history of the record ("Restore This Revision"), after you have set the setting back (when the table keeps the history).
+- A form with more fields than PHP's `max_input_vars` is not saved, and what was typed may be lost. Set `max_input_vars` to 10000 or so on sites with very large forms.
+
+Full list: https://github.com/exceedone/exment/compare/v7.1.6...v7.1.7
+
 ## v7.1.6 (2026/12/22)
 - <span class="red bold">If your site ran v7.1.4 or v7.1.5 with forms that have read-only columns, please check your data after the update ("Notes for the update" below).</span> The 7.1 line gets security fixes only; this release is an exception, because data could be lost.
 - Take a backup first, then run in the folder of Exment (every 7.1.x, also sites installed from the official zip):
@@ -1136,6 +1617,144 @@ This version replaces 7.2.15, which was withdrawn. If you installed 7.2.15, just
 1. Security
     - Record permissions are checked in the data API and the data update operations (the same fix as v7.0.1) ([#1782](https://github.com/exceedone/exment/pull/1782))
 
+## v7.0.10 (2026/12/28)
+<span class="red bold">Security fixes, and fixes for cases in which data could be lost. Also, a form that is too large for the server is no longer saved in part. On top of v7.0.9. The site stays on 7.0.</span>
+
+**Support:** the 7.0 line gets security fixes only, until 2027-03-31. The fixes for cases in which data could be lost are an exception. We recommend moving to Exment 7.3.
+
+**This version contains security fixes. Please update soon**, especially sites that use public forms or notification mails in HTML.
+
+**The backup page and "Use Role Management"**
+**This notice is for sites on which "Use Role Management" is off (or was off at some time).**
+
+When "Use Role Management" is off, every user who logs in can do every operation: that is how the setting works (details: [Permissions](/permission) in the manual). In v7.0.9 and earlier the backup page had no check that limits it to system administrators either, so all of them may have been able to download backups. With the settings as they are at first, a backup holds the database, the plugins, the attached files, the log files and the settings files (the whole config folder, and `APP_KEY`, the lines that begin with `EXMENT_` and a few others of `.env`). Passwords and keys written directly in the files of the config folder are in it too.
+
+From this version on, only the system administrators chosen in the system settings can open the backup page. **But on a site where "Use Role Management" is off, every user who logs in can change the system settings. To protect your data reliably, turn it on.** When nobody is chosen as system administrator, choose one in the system settings. The commands and the automatic backup at a set time are not changed in this version.
+
+**What to do**
+1. **When several people use the site, turn "Use Role Management" on. This is the most important step.** First choose a system administrator in the system settings, and decide the roles (permissions) and give them to the users. Without this, people may not be able to do their work after it is turned on, and nobody may be able to open the settings. A site that cannot update at once should do this first too.
+2. Update to this version.
+3. **Before you delete the operation log**, look whether somebody you do not expect took a backup. The "Operation log" page (how to open it: [Confirmation Method](/logs#confirmation-method) on the page "Log" of the manual) may still have lines whose path contains `backup/download`. Such a line is a hint who took a backup and when. **But when there is no such line, this does not prove that nobody took one:** on a site where "Use Role Management" is off every user can delete the operation log, and lines removed by the automatic deletion are missing too. If you are worried, do step 4.
+4. If somebody may have taken one, renew the secrets saved on the pages of Exment (the password of the mail, the private key of SAML, the OAuth secrets, API keys, Webhook URLs and so on), the keys in the lines of `.env` that begin with `EXMENT_`, and the passwords and keys written directly in the files of the config folder. If you are worried, renew the password of the database too. The passwords of the users are stored in a form that cannot be read as it is; ask the users to change them if you are worried. When `APP_KEY` is changed, encrypted values may become unreadable: contact us before you change it.
+5. Delete old backups you do not need.
+
+**Secret values in the operation log**
+The operation log of v7.0.9 and earlier kept these values as they are. System administrators, and people who can open the database or a backup, can see it (who could use the backup page: see "The backup page and "Use Role Management"" above). **On a site where "Use Role Management" is off, the menu entries for administrators are shown to every user who logs in. The operation log, too, can be seen by all of them.** People who are not logged in cannot see it. From this version on, the secrets are masked in new entries. Who can open the page does not change, so on a site where role management is off the old entries stay visible to all users until you delete them. We recommend turning "Use Role Management" on. The values are:
+- also with the settings as they are at first: the Webhook URL of the notification settings
+- only on sites that shortened `operation_log.mask_columns` or `operation_log.mask_columns_by_uri` in `config/exment.php`: the secrets taken out of the list (the mail password, the key of the CRUD API of a plugin, the private key of SAML, the secrets of OAuth and reCAPTCHA, the secrets sent to get an API token, and so on)
+
+A site that came from 6.2 or earlier: see also "Secret values in the operation log" of [v6.2.24](https://github.com/exceedone/exment/releases/tag/v6.2.24).
+
+**Please do this in this order.**
+1. Update to this version first. If you change a secret before the update, the new one goes into the log again.
+2. Renew the values above that you use. Get a new Webhook URL from the service that receives the notifications. When you change a key, change it at the same time in the systems that use it.
+3. If you like, delete the old operation log: `php artisan exment:log-clear --force`. **It deletes all entries, those of today too.** Ask first when your company needs them, for an audit for example. A site on which "Use Role Management" was off should first do step 3 of "The backup page and "Use Role Management"" above.
+4. The backups hold the same values. Check where they are kept and who can open them. If you collect the operation log in another place, by the API or by exports, delete those copies too, or move them to a place that only few people can open.
+- The steps in full: [Secret values left in the operation log](/operation_log_secrets) in the manual
+
+#### How to update
+
+1. Take a backup (the database and the files: `storage`, and `.env`).
+2. **Sites where commands of composer can be used** (every 7.0.x, also sites installed from the official zip): in the folder of Exment, run
+   ```
+   php artisan down --render="errors::503"
+   composer require --no-update "exceedone/exment:~7.0.10"
+   composer update exceedone/exment exceedone/exment-admin-core
+   php artisan exment:update
+   php artisan up
+   ```
+   - If a command stops, run `php artisan up` to end the maintenance page, then read the message. If `php artisan up` fails too, the packages are only partly installed: correct the cause, run `composer update exceedone/exment exceedone/exment-admin-core` again, and go on with the next lines.
+   - On a production site (APP_ENV=production) it asks "Are you sure you want to run this command?". No is preselected: press `y`, see that it shows "● Yes", then Enter. With Enter alone it says "Command cancelled." and the database is not updated (run it again then). Without a terminal (cron, for example) it does not ask: it says "Command cancelled." and the database is not updated (the exit code is 0). In that case, run `php artisan migrate --force` right after it. Afterwards `php artisan migrate:status` must show no Pending.
+   - The update batch (ExmentUpdate…): on 7.0, use v1.4.1 or later (line 2 of the file shows the version; for Linux, Xserver and Sakura: /update). With v1.4.0 and older, the update of the database and the rest does not run to the end on 7.0: a site updated with one of them runs `php artisan exment:update` once more. On Windows (ExmentUpdateWindows.bat), use only a file whose line 2 says v1.4.2 or later; replace an older file with the new one. After the batch, too, check the version as in the step below.
+   - Do not add `-W`. Not a plain `composer update`: with `"exceedone/exment": "^7.0"` it would move the site to 7.3, and a fixed version (`v7.0.9`) would not move at all. Older sites need a newer `exceedone/exment-admin-core` too, so it is in the line.
+   - With Composer 2.9.0 or 2.9.1, run `composer self-update` first.
+   - Only Exment and its admin core go up; to take the fixes of Laravel and the other packages too, run `composer update` afterwards (composer.json now has `"~7.0.10"`, so it does not go to 7.3).
+   - With Composer 2.9 or later that `composer update` may stop at a security advisory of tcpdf. If it does, run `composer config audit.ignore PKSA-2q83-1815-s24b` once and then run it again (numbers you have added yourself are replaced: write all of them in this one command). Even if it stops, the update of Exment itself is done.
+   - At the end, check the version (`composer show exceedone/exment`).
+
+   Sites on 7.0.7 or older that still have `aacotroneo/laravel-saml2` in composer.json:
+   ```
+   composer remove --no-update aacotroneo/laravel-saml2
+   composer require --no-update "exceedone/exment:~7.0.10" "onelogin/php-saml:^4.6" "robrichards/xmlseclibs:^4.0.2"
+   composer update exceedone/exment exceedone/exment-admin-core onelogin/php-saml robrichards/xmlseclibs phpseclib/phpseclib
+   php artisan exment:update
+   ```
+   If your IdP encrypts assertions with RSA-1.5, switch it to RSA-OAEP before the update (see v7.0.8).
+3. **Sites installed from the zip, on servers where commands of composer cannot be used:** use the zip of this version, **`exment_v7_0_10.zip`** (the 7.0 row of the "maintained versions" table on https://exment.net/download/). **Do not use `exment.zip`**: it is always the latest version and does not update a 7.0 site. **Do not unpack the zip over the present folder:** the zip has its own `.env`, and the settings of the database and `APP_KEY` of your site would be overwritten. In this order (the site shows a maintenance page meanwhile, not errors):
+   1. In the present folder of Exment: `php artisan down --render="errors::503"`.
+   2. Unpack the zip somewhere else (the folder in the zip is called `exment`: unpacked beside the present folder, it would overwrite it), and name the folder, for example, `exment_new`.
+   3. In `exment_new`, delete `storage`, and copy from the present folder: `storage` as a whole (the plugins and the uploaded files are in it too), `.env`, `app/Exment` and `app/Admin` (if there are), and the files in `public` and `config` that you added or changed (none if you changed nothing). Give the files the same owner and permissions as in the present folder. A site that added packages with composer (SAML, LDAP, S3...) uses the steps for composer above, not the zip.
+   4. Empty `exment_new/bootstrap/cache/*.php` (keep the folder).
+   5. Rename the present folder to `exment_old`, and `exment_new` to the name of the present folder (`exment`).
+   6. In the new folder: `php artisan exment:update` (on a production site, answer the question as in 2), `php artisan migrate:status` (nothing Pending), then `php artisan up`. If you go back to `exment_old`, run `php artisan up` there too.
+   7. If you unpacked the zip as root, give all these folders (`storage`, `bootstrap/cache`, `.env`, and also `config`, `app`, `public`, `resources`) to the user of the web server; otherwise the site answers HTTP 500.
+   The same steps are in the manual: "D. Replacing the files with the zip" in [Update](/update).
+4. Check the version: log in as a system administrator → "System Setting" → "System version information" → "Current Version" shows 7.0.10.
+   After the update the dashboard still says that a new version is available: that is not a failure.
+5. Sites that come from 7.0.7 or 7.0.8: also check your data as in "Please check" of the release note of [v7.0.9](https://github.com/exceedone/exment/releases/tag/v7.0.9).
+
+PHP 8.2 – 8.4, Laravel 12. No database migration from v7.0.4 or later (there are migrations from older versions).
+
+#### After the update
+- After the update, make a backup and check it: open the zip of the backup, and see that none of the `.sql` files at its top is 0 bytes and that the last line of `table_definition.sql` begins with `-- Dump completed`. On the versions before, a failed backup also counted as one of the backups to keep, so good ones may have been deleted. See /backup.
+- A backup that was shown as a success until now may be shown as failed after the update (for example when the database user has no `LOCK TABLES` right). It failed before, too, but nothing was said. Correct the reason and make the backup again. The rights needed: /backup#backup-db-rights
+- When a backup made by this version is restored into an empty database with an older version (up to 7.0.9), the views are missing and the list of workflow tasks shows an error. Restore it with the same version or a newer one (into the site in use, an older version can restore it, too).
+
+#### Fixes
+**Security and data**
+- Public forms: the checks when a file or a picture is opened are stricter.
+- Notifications: in mails in HTML and in the notices on the page, the values of the data are always shown as text.
+- Files: on sites that use the setting to show files in the page (`EXMENT_FILE_DOWNLOAD_INLINE_EXTENSIONS`), only certain types are shown there (see "Changed behaviour").
+- Only the system administrators chosen in the system settings can open the backup page (as in 7.3).
+- File columns: the checks when a file is deleted are stricter. The files of a read-only column cannot be deleted on the page.
+- Operation log: the secret values entered on the settings pages, and the secrets sent to get an API token, are always masked, whatever the list in `config/exment.php` says.
+- Public forms: the way the value of a read-only column is handled is corrected (see "Changed behaviour").
+- Rows of a child table: a column that the form shows as read-only keeps the stored value in rows that are already there.
+- Copying a record with its file column: deleting or replacing the file of the copy could delete the file of the original too, and the other way round. New copies have files of their own.
+- When a save does not end successfully, the file the record had before now stays.
+- Deleting for good: when it failed on the way, the files could be gone while the record stayed. When it fails now, the record, its child records, attachments and files stay.
+- Restore: when the database server does not allow the loading a restore needs (`local_infile`), the restore stops before anything is changed and says why. Before, it could stop on the way and leave tables empty.
+
+**Other fixes**
+- Pages with very many fields (a record with very many rows, the role group of a site with very many tables): when a form was cut on the way because PHP's `max_input_vars` (1,000 by default) was exceeded, it could be saved in part, with "saved" on the page, after the menu settings or the notification settings had been opened in the same tab: the last rows were missing, or rights of the last tables were removed. Such a form is no longer saved. The page says that it has expired; the message was not shown before (#3435).
+
+If your site has such pages, please look at records with very many rows and at role groups: raise `max_input_vars` to 10000 or so, then correct and save them again.
+
+- Backup: when the dump of the database (`mysqldump`) fails, the backup now fails and says why, and no backup file is kept. `exment:backup` ends with exit code 1. Before, it was shown as a success, and a file without the data was kept. A failed automatic backup is written to the log (#3490).
+- Backup: from this version, the views of the database are not in the backup. Exment's own views are made again at a restore. If you have made views yourself, keep a copy of them separately: they are not there after a restore into an empty database. The database user no longer needs the `SHOW VIEW` right. Before, without this right the table definition was cut off while the backup was shown as a success (#3490).
+- Restore: when a database file (`.sql`) in the backup is empty or found to be cut off, the restore now stops before anything is changed and names the file. Before, tables such as the users and the settings could be emptied without an error (#3493). A `table_definition.sql` that is cut off may not be noticed: before the restore, see that its last line begins with `-- Dump completed`. When the data file (`.tsv`) of a table made on the screen or of the users is cut off, this cannot be noticed. After the restore, please check the number of records of your main tables and of the users.
+- Restore: a backup made without the `SHOW VIEW` right (its table definition is cut off at the view) no longer removes the workflow tables (#3493).
+- If you run `exment:restore` automatically: when the views could not be made again (for example, the database user has no `CREATE VIEW` right) or a folder such as the attachments could not be restored, it now says "Restore finished with errors" and ends with exit code 1. Before, it ended with 0. The data of the database are back. Correct the cause and restore again (#3490).
+
+#### Changed behaviour
+- **Sites that show files in the page** (`EXMENT_FILE_DOWNLOAD_INLINE_EXTENSIONS`; empty at first, and then every file is downloaded): only pictures, PDF, text files, video and sound are shown in the page, each with one fixed type for its extension. SVG, HTML, XML and other extensions such as Word, Excel and zip are downloaded, also when they are in the setting. A file whose contents are found not to fit its name is downloaded too. Text files are shown as text.
+- On sites that keep the files on the disk of the server, files are no longer kept by servers on the way (a CDN, for example).
+- When a picture is missing in a public form, put the picture into this form again. The address of a picture of a public form that is pasted into a mail template or another site may also stop opening: replace it with the address of the picture you put into the form again.
+- Your own plugins: to give HTML on purpose as a value of a mail in HTML, pass `new \Illuminate\Support\HtmlString($html)`. A plain string is shown as text, tags included.
+- In the "Send email" window, a `'` in a value is seen as `&#039;` when the mail is in HTML. The mail that arrives is right.
+- Values in the URL of a public form: for a read-only column, a value that is not among the choices, or that the page cannot show, is stored empty. So are "1,234" for a whole-number column and "foo,bar" (as one value) for a column with several choices.
+- Rows of a child table: a value that your own JavaScript puts into a column set to "Read Only" is not saved in rows that are already there. If it should be saved, choose another kind than "Read Only" for the column in the form settings.
+- When a plugin that runs at a deletion ends with an error, the error is shown. When the record was to be deleted for good, the record, its child records, attachments and files stay. With an ordinary deletion, the record may already be in the trash (as before; it can be taken back from there).
+- Records copied with earlier versions share their files with the original. When the "Data Copy Setting" is deleted, deleting one of the two records for good, or replacing or deleting its file, may also make the file of the other impossible to open. Keep the setting.
+
+#### Known issues
+- **Deleting for good:** when a plugin that runs at a deletion passes over an error of the database, the page may say that the data was deleted although it stays, or only the record goes and its child records stay. The files stay. Only sites that made and use a plugin that passes over errors are affected.
+  - After a deletion, look at the list. If the data is still there, delete it again. In your own plugins, do not pass over an error of the database: let it go on.
+  - On SQL Server, what the same operation saves after the error may not be kept, either.
+  - We plan to correct this in a later version.
+- After pressing the trash button of a file (also when you choose "Cancel"), reload the page, then make your other changes and save. Without this the record may not be saved, or a change that somebody else made meanwhile may be overwritten without the usual notice.
+- When two or more images are pasted at once into a rich text (editor) column, saving may be refused with "The pasted image is no longer available.". Paste the images one at a time: wait until the image is shown, then paste the next one. If saving still fails, paste one image and save, then edit again and paste the next one.
+- A choice column that has the choice "0": when a record in which it is empty is opened on the edit page, the choice "0" looks chosen, and saving the record stores "0" (the same when a new record is made).
+  - To avoid it: set "Displayed in radio button / check box format" in the settings of the column to YES (the field then stays empty). Without this setting, press the "×" at the right end of the field before you save, each time you edit. For the choices of new columns, use another value than 0.
+- A choice column with choices that are the same as a number, such as `1` and `01`: the edit page marks both of them when one is chosen. In a column that takes one choice, saving the record can change the value into the other one (`1` into `01`, or `01` into `1`, by the order of the choices); in a column that takes several choices, both are saved.
+  - To avoid it: in a column that takes one choice, set "Displayed in radio button / check box format" to YES (the value then stays). In a column that takes several choices this does not help: take out the choice you did not choose before you save, each time you edit. For the choices of new columns, do not use values that are the same as a number.
+- A column changed from several choices to one ("Approval Multiple Select" set to NO; choice, reference, user columns and the like): the setting is saved without a warning. Lists, detail pages and the API still show the values, but the edit page shows the field empty, and saving the record empties it, also when it had only one value. An update of another column by the API keeps only the first value of reference and user columns (as in earlier versions).
+  - To avoid it: do not set "Approval Multiple Select" to NO on a column that has data: make a new column and move the data there.
+  - If you have already changed it: first set "Approval Multiple Select" back to YES. Records not edited since then are right again with this. For records whose values are gone, go back to the version before in the history of the record ("Restore This Revision"), after you have set the setting back (when the table keeps the history).
+- A form with more fields than PHP's `max_input_vars` is not saved, and what was typed may be lost. Set `max_input_vars` to 10000 or so on sites with very large forms.
+
+Full list: https://github.com/exceedone/exment/compare/v7.0.9...v7.0.10
+
 ## v7.0.9 (2026/12/22)
 - <span class="red bold">If your site ran v7.0.7 or v7.0.8 with forms that have read-only columns, please check your data after the update ("Notes for the update" below).</span> The 7.0 line gets security fixes only; this release is an exception, because data could be lost.
 - Take a backup first, then run in the folder of Exment (every 7.0.x, also sites installed from the official zip):
@@ -1297,6 +1916,154 @@ This version replaces 7.2.15, which was withdrawn. If you installed 7.2.15, just
     - Passwords hashed with a hashing cost different from the current setting are now re-hashed automatically at login. Details [here](/update/v7_0_0)
     - Changed "Reload" on the data list to "Auto refresh" (off / 30 seconds / 1 minute / 5 minutes). Details [here](/data_grid_tools?id=auto-refresh)
     - Changed the location of the admin library assets (CSS, JavaScript, etc.) from "public/vendor/laravel-admin" to "public/vendor/open-admin". Details [here](/update/v7_0_0)
+
+## v6.2.24 (2026/12/28)
+<span class="red bold">Security fixes, and fixes for cases in which data could be lost. Also, a form that is too large for the server is no longer saved in part. On top of v6.2.23. The site stays on 6.2.</span>
+
+**Support:** the 6.2 line gets security fixes only, until 2027-03-31. The fixes for cases in which data could be lost are an exception. We recommend moving to Exment 7.3.
+
+**This version contains security fixes. We recommend that every site updates soon.** **Sites that have used 6.2.23 or earlier have more to do than the update.** Please read "Secret values in the operation log" just below. Sites that use public forms or notification mails in HTML should update especially soon.
+
+**The backup page and "Use Role Management"**
+**This notice is for sites on which "Use Role Management" is off (or was off at some time).**
+
+When "Use Role Management" is off, every user who logs in can do every operation: that is how the setting works (details: [Permissions](/permission) in the manual). In v6.2.23 and earlier all of them could use the backup page too, and download backups. With the settings as they are at first, a backup holds the database, the plugins, the attached files, the log files and the settings files (the whole config folder, and `APP_KEY`, the lines that begin with `EXMENT_` and a few others of `.env`). Passwords and keys written directly in the files of the config folder are in it too.
+
+From this version on, only the system administrators chosen in the system settings can open the backup page. **But on a site where "Use Role Management" is off, every user who logs in can change the system settings. To protect your data reliably, turn it on.** When nobody is chosen as system administrator, choose one in the system settings. The commands and the automatic backup at a set time are not changed in this version.
+
+**What to do**
+1. **When several people use the site, turn "Use Role Management" on. This is the most important step.** First choose a system administrator in the system settings, and decide the roles (permissions) and give them to the users. Without this, people may not be able to do their work after it is turned on, and nobody may be able to open the settings. A site that cannot update at once should do this first too.
+2. Update to this version.
+3. **Before you delete the operation log**, look whether somebody you do not expect took a backup. The "Operation log" page (how to open it: [Confirmation Method](/logs#confirmation-method) on the page "Log" of the manual) may still have lines whose path contains `backup/download`. Such a line is a hint who took a backup and when. **But when there is no such line, this does not prove that nobody took one:** on a site where "Use Role Management" is off every user can delete the operation log, and lines removed by the automatic deletion are missing too. If you are worried, do step 4.
+4. If somebody may have taken one, renew the secrets saved on the pages of Exment (the password of the mail, the private key of SAML, the OAuth secrets, API keys, Webhook URLs and so on), the keys in the lines of `.env` that begin with `EXMENT_`, and the passwords and keys written directly in the files of the config folder. If you are worried, renew the password of the database too. The passwords of the users are stored in a form that cannot be read as it is; ask the users to change them if you are worried. When `APP_KEY` is changed, encrypted values may become unreadable: contact us before you change it.
+5. Delete old backups you do not need.
+
+**Secret values in the operation log: for every site that has used 6.2.23 or earlier**
+v6.2.23 and earlier (also versions before 6.2) kept secret values in the "Operation log" that should have been masked.
+
+**Is your site concerned?**
+If you use, or have used, 6.2.23 or earlier and any one of these is true, please do the steps under "What to do".
+- (a) A secret has ever been saved on a settings page (the mail password, the private key of SAML, the secrets of OAuth and reCAPTCHA, passwords and keys of the database or the API of a plugin, the secret of the API settings, the Webhook URL of the notifications)
+- (b) A user has a password with a double quote (") in it
+- (c) The API is used
+
+**Sites on 6.1 or earlier**: there is no corrected version. Please update to 6.2.24 or 7.3. Before the update, check the requirements (the version of PHP and so on).
+**Sites that came from 6.2 or earlier to 7.x**: the entries from before the update are still there. Update to the latest version of your 7.x line.
+
+**Who could see them**
+- System administrators of Exment (on the "Operation log" page)
+- People who can open the database or a backup file (who could use the backup page: see "The backup page and "Use Role Management"" above)
+- **On a site where "Use Role Management" is off, the menu entries for administrators are shown to every user who logs in. The operation log, too, can be seen by all of them.** From this version on, the secrets are masked in new entries. Who can open the page does not change, so on a site where role management is off the old entries stay visible to all users until you delete them. We recommend turning "Use Role Management" on.
+
+People who are not logged in cannot see them.
+
+**What was kept**
+- **Secrets saved on the settings pages** ((a) above)
+- **On sites that use the API**: the secret (client_secret) and the API key that other systems send each time they get a token
+- **A part of the password of people whose password has a double quote (") in it**. It was kept when they logged in or changed the password. Passwords without a double quote were not kept.
+
+**What to do, in this order**
+1. **Update to 6.2.24.** Until the update, a renewed secret is kept in the log again. That is why the update comes first.
+2. **Renew those of the secrets above that you use**, so that nobody who has seen the old entries can use them.
+    - When you change a secret or a key of the API, change it at the same time in the systems that connect to Exment. Otherwise they can no longer connect.
+    - When you change the key of SAML, change the registration at the sign-in service (Entra ID, for example) together with it. Until both fit, nobody may be able to log in, so agree on a time.
+3. **Ask the people whose password has a double quote (") in it to change it**. If they use the same password for another service, they should change it there too. Nobody needs to tell the administrator the password.
+4. **Delete the old operation log.** After the update, run `php artisan exment:log-clear --force` on the server once. **It deletes all entries, those of today too.** If your company needs them, for an audit for example, ask first. A site on which "Use Role Management" was off should first do step 3 of "The backup page and "Use Role Management"" above.
+5. **Look through your backups.** Earlier backups hold the same entries. Delete those you do not need, and keep the others where only few people can open them. If you collect the operation log in another place, by the API or by exports, delete those copies too, or move them to such a place.
+
+**When you cannot update at once**
+- Keep only the system administrators you need.
+- Choose and delete old entries on the "Operation log" page (a site on which "Use Role Management" was off should first do step 3 of "The backup page and "Use Role Management"" above).
+- New entries are kept until the update. After the update, do steps 2 to 5 again.
+
+The steps in full: [Secret values left in the operation log](/operation_log_secrets) in the manual
+
+#### How to update
+
+1. Take a backup (the database and the files: `storage`, and `.env`).
+2. **Update with composer:** in the folder of Exment, run these commands. They work from every 6.2 version, for sites installed with composer and for sites installed from the zip:
+   ```
+   composer require --no-update "exceedone/exment:~6.2.24"
+   composer update exceedone/exment exceedone/laravel-admin
+   php artisan exment:update
+   ```
+   Sites that still have the old SAML package (`aacotroneo/laravel-saml2` in composer.json) run these instead:
+   ```
+   composer remove --no-update aacotroneo/laravel-saml2
+   composer require --no-update "exceedone/exment:~6.2.24" "onelogin/php-saml:^4.6" "robrichards/xmlseclibs:^4.0.2"
+   composer update exceedone/exment exceedone/laravel-admin onelogin/php-saml robrichards/xmlseclibs phpseclib/phpseclib
+   php artisan exment:update
+   ```
+   On a production site (APP_ENV=production) it asks "Are you sure you want to run this command?". No is preselected: press `y`, see that it shows "● Yes", then Enter. With Enter alone it says "Command cancelled." and the database is not updated (run it again then). Without a terminal (cron, for example) it does not ask: it says "Command cancelled." and the database is not updated (the exit code is 0). In that case, run `php artisan migrate --force` right after it. Afterwards `php artisan migrate:status` must show no Pending.
+
+   Do not add `-W`. Only Exment and the packages named are updated, not Laravel. The usual `composer update` may stop with newer versions of Composer (security advisories; every version of Laravel 10 is concerned), and on a site installed from the zip it keeps the version it has. A stopped update changes nothing: the site stays on its version. Composer 2.9.0 and 2.9.1 stop here: run `composer self-update` first. At the end Composer lists the known advisories of those packages; the update itself is done.
+
+   The update batch (ExmentUpdate…): on 6.2, use v1.4.1 or later (line 2 of the file shows the version; for Linux, Xserver and Sakura: /update). With v1.4.0 and older, the update of the database and the rest does not run to the end on 6.2: a site updated with one of them runs `php artisan exment:update` once more. On Windows (ExmentUpdateWindows.bat), use only a file whose line 2 says v1.4.2 or later; replace an older file with the new one. After the batch, too, check the version as in the step below.
+3. **Or with the zip** (sites installed from the zip): use the zip of this version, **`exment_v6_2_24.zip`** (the 6.2 row of the "maintained versions" table on https://exment.net/download/).
+   - **Do not use `exment.zip`**: it is always the latest version and does not update a 6.2 site.
+   - **Do not unpack the zip over the present folder, nor next to it:** the zip has its own `.env`, and the settings of the database and `APP_KEY` of your site would be overwritten; the folder in the zip is called `exment`, so unpacking it next to the present `exment` folder overwrites it too.
+   - In this order: put the site into maintenance (`php artisan down --render="errors::503"`), unpack the zip in another folder (such as `/tmp`), delete the `storage` of the unpacked folder, copy into it from the present folder `storage` (the whole folder), `.env`, `app/Exment` and `app/Admin` (if they are there), and the files in `public` and `config` you added or changed, and delete `bootstrap/cache/*.php` in the unpacked folder. **Only when everything has been copied,** rename the present folder (for example to `exment_old`) and move the unpacked folder to the old name. Then, in the new folder, run `php artisan exment:update`, `php artisan migrate:status` (nothing Pending) and `php artisan up`.
+   - If you go back to the old folder, run `php artisan up` there too.
+   - Sites that added packages with composer (SAML, LDAP, S3) use step 2 instead of the zip.
+   - Keep the old folder until you have checked the site. The same steps are in the manual: "D. Replacing the files with the zip" in [Update](/update).
+4. Check the version: log in as a system administrator → "System Setting" → "System version information" → "Current Version" shows 6.2.24.
+5. Sites that come from 6.2.21 or 6.2.22: also check your data as in "Please check" of the release note of [v6.2.23](https://github.com/exceedone/exment/releases/tag/v6.2.23).
+
+PHP 8.2. No database migration from v6.2.14 or later (there are migrations from older versions).
+
+#### After the update
+- Sites that update from 6.2.19 or older: make a backup and check it: open the zip of the backup, and see that none of the `.sql` files at its top is 0 bytes and that the last line of `table_definition.sql` begins with `-- Dump completed`. See /backup.
+- Sites that have restored a backup with 6.2.23 or older: if your data had emoji or characters such as 𠮷, look for "????" in the data. The new version does not bring back data that has already become "????". If you still have the zip of that backup, restore it again with 6.2.24: the data of the custom tables comes back rightly from backups made by an earlier version too. In the other tables (the settings and so on) these characters may have been lost when the backup was made. A restore replaces the data of today with the data of the backup, so export what was entered since then first.
+
+#### Fixes
+**Security and data**
+- Public forms: the checks when a file or a picture is opened are stricter.
+- Notifications: in mails in HTML and in the notices on the page, the values of the data are always shown as text.
+- Files: on sites that use the setting to show files in the page (`EXMENT_FILE_DOWNLOAD_INLINE_EXTENSIONS`), only certain types are shown there (see "Changed behaviour").
+- Only the system administrators chosen in the system settings can open the backup page (as in 7.3).
+- File columns: the checks when a file is deleted are stricter. The files of a read-only column cannot be deleted on the page.
+- Operation log: the secret values entered on the settings pages, and the secrets sent to get an API token, are masked. A password is masked as a whole, whatever characters it has.
+- Public forms: the way the value of a read-only column is handled is corrected (see "Changed behaviour").
+- Rows of a child table: a column that the form shows as read-only keeps the stored value in rows that are already there.
+- Copying a record with its file column: deleting or replacing the file of the copy could delete the file of the original too, and the other way round. New copies have files of their own.
+- When a save does not end successfully, the file the record had before now stays.
+- Deleting for good: when it failed on the way, the files could be gone while the record stayed. When it fails now, the record, its child records, attachments and files stay.
+- Restore: when the database server does not allow the loading a restore needs (`local_infile`), the restore stops before anything is changed and says why. Before, it could stop on the way and leave tables empty.
+
+**Other fixes**
+- Pages with very many fields (a record with very many rows, the role group of a site with very many tables): when a form was cut on the way because PHP's `max_input_vars` (1,000 by default) was exceeded, it could be saved in part, with "saved" on the page, after the menu settings or the notification settings had been opened in the same tab: the last rows were missing, or rights of the last tables were removed. Such a form is no longer saved. The page says that it has expired; the message was not shown before (#3436).
+
+If your site has such pages, please look at records with very many rows and at role groups: raise `max_input_vars` to 10000 or so, then correct and save them again.
+
+- Restore: when a database file (`.sql`) in the backup is empty or found to be cut off, the restore now stops before anything is changed and names the file. Before, tables such as the users and the settings could be emptied without an error (#3492). A `table_definition.sql` that is cut off may not be noticed: before the restore, see that its last line begins with `-- Dump completed`. When the data file (`.tsv`) of a table made on the screen or of the users is cut off, this cannot be noticed. After the restore, please check the number of records of your main tables and of the users.
+- Restore: the data of the custom tables with emoji or characters such as 𠮷 is restored as it was. Before, on MariaDB these characters could become "????" without an error, and on MySQL 8 the restore stopped with the error 1300 and the custom tables were left empty. The data of the custom tables in the backup itself was right (#3512).
+
+#### Changed behaviour
+- **Sites that show files in the page** (`EXMENT_FILE_DOWNLOAD_INLINE_EXTENSIONS`; empty at first, and then every file is downloaded): only pictures, PDF, text files, video and sound are shown in the page, each with one fixed type for its extension. SVG, HTML, XML and other extensions such as Word, Excel and zip are downloaded, also when they are in the setting. A file whose contents are found not to fit its name is downloaded too. Text files are shown as text.
+- When a picture is missing in a public form, put the picture into this form again. The address of a picture of a public form that is pasted into a mail template or another site may also stop opening: replace it with the address of the picture you put into the form again.
+- Your own plugins: to give HTML on purpose as a value of a mail in HTML, pass `new \Illuminate\Support\HtmlString($html)`. A plain string is shown as text, tags included.
+- In the "Send email" window, a `'` in a value is seen as `&#039;` when the mail is in HTML. The mail that arrives is right.
+- Values in the URL of a public form: for a read-only column, a value that is not among the choices, or that the page cannot show, is stored empty. So are "1,234" for a whole-number column and "foo,bar" (as one value) for a column with several choices.
+- Rows of a child table: a value that your own JavaScript puts into a column set to "Read Only" is not saved in rows that are already there. If it should be saved, choose another kind than "Read Only" for the column in the form settings.
+- When a plugin that runs at a deletion ends with an error, the error is shown. When the record was to be deleted for good, the record, its child records, attachments and files stay. With an ordinary deletion, the record may already be in the trash (as before; it can be taken back from there).
+- Records copied with earlier versions share their files with the original. When the "Data Copy Setting" is deleted, deleting one of the two records for good, or replacing or deleting its file, may also make the file of the other impossible to open. Keep the setting.
+
+#### Known issues
+- **Deleting for good:** when a plugin that runs at a deletion passes over an error of the database, the page may say that the data was deleted although it stays, or only the record goes and its child records stay. The files stay. Only sites that made and use a plugin that passes over errors are affected.
+  - After a deletion, look at the list. If the data is still there, delete it again. In your own plugins, do not pass over an error of the database: let it go on.
+  - On SQL Server, what the same operation saves after the error may not be kept, either.
+  - We plan to correct this in a later version.
+- After pressing the trash button of a file (also when you choose "Cancel"), reload the page, then make your other changes and save. Without this the record may not be saved, or a change that somebody else made meanwhile may be overwritten without the usual notice.
+- A choice column that has the choice "0": when a record in which it is empty is opened on the edit page, the choice "0" looks chosen, and saving the record stores "0" (the same when a new record is made).
+  - To avoid it: set "Displayed in radio button / check box format" in the settings of the column to YES (the field then stays empty). Without this setting, press the "×" at the right end of the field before you save, each time you edit. For the choices of new columns, use another value than 0.
+- A choice column with choices that are the same as a number, such as `1` and `01`: the edit page marks both of them when one is chosen. In a column that takes one choice, saving the record can change the value into the other one (`1` into `01`, or `01` into `1`, by the order of the choices); in a column that takes several choices, both are saved.
+  - To avoid it: in a column that takes one choice, set "Displayed in radio button / check box format" to YES (the value then stays). In a column that takes several choices this does not help: take out the choice you did not choose before you save, each time you edit. For the choices of new columns, do not use values that are the same as a number.
+- A column changed from several choices to one ("Approval Multiple Select" set to NO; choice, reference, user columns and the like): the setting is saved without a warning. Lists, detail pages and the API still show the values, but the edit page shows the field empty, and saving the record empties it, also when it had only one value. An update of another column by the API keeps only the first value of reference and user columns (as in earlier versions).
+  - To avoid it: do not set "Approval Multiple Select" to NO on a column that has data: make a new column and move the data there.
+  - If you have already changed it: first set "Approval Multiple Select" back to YES. Records not edited since then are right again with this. For records whose values are gone, go back to the version before in the history of the record ("Restore This Revision"), after you have set the setting back (when the table keeps the history).
+- A form with more fields than PHP's `max_input_vars` is not saved, and what was typed may be lost. Set `max_input_vars` to 10000 or so on sites with very large forms.
+
+Full list: https://github.com/exceedone/exment/compare/v6.2.23...v6.2.24
 
 ## v6.2.23 (2026/12/22)
 - <span class="red bold">If your site ran v6.2.21 or v6.2.22 with forms that have read-only columns, please check your data after the update ("Notes for the update" below).</span> The 6.2 line gets security fixes only; this release is an exception, because data could be lost.
