@@ -9,6 +9,8 @@ Exment を新しいバージョンにアップデートする手順を説明し�
 3. **アップデートする**（現在のバージョンによって手順が異なります）
 4. **アップデート後に確認する**（同梱の公式プラグインの新しいバージョンも確認します）
 
+<svg class="flow" viewBox="0 0 760 244" role="img" aria-label="アップデートの流れ"><title>現在のバージョンを確認し、バックアップを取り、アップデートし、アップデート後に確認する。アップデートの手順は現在のバージョンによって異なるので、「どの手順を使うか」の表で確認する</title><defs><marker id="up1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="head" d="M0 0L10 5L0 10z"></path></marker></defs><rect class="box" x="10" y="34" width="170" height="96" rx="8"></rect><circle cx="95" cy="34" r="15" style="fill:var(--vp-c-brand-1)"></circle><text x="95" y="35" style="fill:var(--vp-c-bg);font-weight:700">1</text><text x="95" y="72" style="font-size:14px">バージョンを確認</text><text class="sub" x="95" y="97">システム設定</text><path class="line" marker-end="url(#up1)" d="M180 82H198"></path><rect class="box" x="200" y="34" width="170" height="96" rx="8"></rect><circle cx="285" cy="34" r="15" style="fill:var(--vp-c-brand-1)"></circle><text x="285" y="35" style="fill:var(--vp-c-bg);font-weight:700">2</text><text x="285" y="72" style="font-size:14px">バックアップを取る</text><text class="sub" x="285" y="97">zip をダウンロード</text><path class="line" marker-end="url(#up1)" d="M370 82H388"></path><rect class="box main" x="390" y="34" width="170" height="96" rx="8"></rect><circle cx="475" cy="34" r="15" style="fill:var(--vp-c-brand-1)"></circle><text x="475" y="35" style="fill:var(--vp-c-bg);font-weight:700">3</text><text x="475" y="72" style="font-size:14px">アップデートする</text><text class="sub" x="475" y="97">手順を選ぶ</text><path class="line" marker-end="url(#up1)" d="M560 82H578"></path><rect class="box" x="580" y="34" width="170" height="96" rx="8"></rect><circle cx="665" cy="34" r="15" style="fill:var(--vp-c-brand-1)"></circle><text x="665" y="35" style="fill:var(--vp-c-bg);font-weight:700">4</text><text x="665" y="72" style="font-size:14px">確認する</text><text class="sub" x="665" y="97">アップデートの後</text><path class="line" marker-end="url(#up1)" d="M475 130V166"></path><rect class="box group" x="260" y="168" width="430" height="62" rx="8"></rect><text x="475" y="189" style="font-size:14px">現在のバージョンによって、手順が異なります</text><text class="sub" x="475" y="212">「どの手順を使うか」の表で確認する</text></svg>
+
 ## 1. 現在のバージョンを確認する
 - 画面で確認する場合：「システム設定」の［基本設定］にある「システムのバージョン情報」→「現在のバージョン」
 - ファイルで確認する場合：`composer.lock` の `exceedone/exment` の `version`
@@ -33,8 +35,8 @@ Exment を新しいバージョンにアップデートする手順を説明し�
 
 | 現在のバージョン | 手順 |
 |---|---|
-| **6.2 の中で上げる**（6.2.x → 6.2.23） | 下の「v6.x 以下から v7 へ」ではありません。[リリースノート](/ja/release_note)の v6.2.23 のコマンド（3 行）か、下記の「D. zip で差しかえる」で行います |
-| **7.0・7.1 の中で上げる**（7.0.x → 7.0.9、7.1.x → 7.1.6） | ふつうの `composer update` ではなく、下記の「B. コマンドで行う」の 4 行か、[リリースノート](/ja/release_note)の v7.0.9・v7.1.6 のコマンドか、下記の「D. zip で差しかえる」で行います |
+| **6.2 の中で上げる**（6.2.x → 6.2.24） | 下の「v6.x 以下から v7 へ」ではありません。[リリースノート](/ja/release_note)の v6.2.24 のコマンドか、下記の「D. zip で差しかえる」で行います |
+| **7.0・7.1 の中で上げる**（7.0.x → 7.0.10、7.1.x → 7.1.7） | ふつうの `composer update` ではなく、下記の「B. コマンドで行う」の 4 行か、[リリースノート](/ja/release_note)の v7.0.10・v7.1.7 のコマンドか、下記の「D. zip で差しかえる」で行います |
 | **v7.x**（v7 の中でアップデートする） | 下記の「[ふつうのアップデート](/ja/update?id=ふつうのアップデート)」でアップデートできます。<span class="red bold">ただし、v7.2.x から v7.3.0 以上にする場合は「[v7.3 へのアップデート](/ja/update/v7_3_0)」</span>をご覧ください（composer.json の書き方によっては、`composer update` だけでは v7.2 のままです） |
 | **v6.x 以下から v7 へ** | 先に、下記の「[古い版から上げるとき](/ja/update?id=古い版から上げるとき)」の手順が必要です |
 
@@ -158,7 +160,7 @@ composer update exceedone/exment exceedone/laravel-admin
 php artisan exment:update
 ~~~
 
-- composer.json に `aacotroneo/laravel-saml2` が残っているサイトは、[リリースノート](/ja/release_note)の v6.2.23 にある、そのサイト用の 4 行を使ってください。
+- composer.json に `aacotroneo/laravel-saml2` が残っているサイトは、[リリースノート](/ja/release_note)の v6.2.24 にある、そのサイト用の手順を使ってください。
 - 6.2 の本番のサイト（APP_ENV=production）では、`php artisan exment:update` が「Are you sure you want to run this command?」と聞きます。はじめは No なので、y を押して「● Yes」になったのを見てから Enter を押してください。そのまま Enter を押すと「Command cancelled.」と出て、データベースは更新されません（そのときは、もう一度実行してください）。cron など、端末のない所では、聞かずに「Command cancelled.」と出て、データベースは更新されません（終わりのコードは 0 です）。そのときは、続けて `php artisan migrate --force` を実行してください。
 
 どの場合も、最後に 2 つ確かめてください。`php artisan migrate:status` に Pending がないこと（版だけを見ても、データベースが更新されたかは分かりません）と、`composer show exceedone/exment` の版です。その系列のいちばん新しい版になっていないときは、その版の[リリースノート](/ja/release_note)をご覧ください。
@@ -320,7 +322,7 @@ Exment のバージョン番号は、「メジャー . マイナー . パッチ�
 |---|---|
 | `composer update` で新しいバージョンが見つからない | 公開直後は、10〜20 分待ってからもう一度実行します |
 | Xserver で `composer update` が止まる | `composer update --ignore-platform-reqs` を使用します（上記の「レンタルサーバー（Xserver など）のとき」） |
-| v6.2 のサイトで、`composer update` が止まる（新しい Composer のセキュリティの情報）、または版が上がらない（公式の zip など） | `composer require --no-update "exceedone/exment:~6.2.23"`、`composer update exceedone/exment exceedone/laravel-admin`、`php artisan exment:update` を実行します（`-W` は付けません）。`aacotroneo/laravel-saml2` が残っているサイト、Composer 2.9.0・2.9.1、zip で入れかえるときの注意は、[リリースノート](/ja/release_note)の v6.2.23 をご覧ください |
+| v6.2 のサイトで、`composer update` が止まる（新しい Composer のセキュリティの情報）、または版が上がらない（公式の zip など） | `composer require --no-update "exceedone/exment:~6.2.24"`、`composer update exceedone/exment exceedone/laravel-admin`、`php artisan exment:update` を実行します（`-W` は付けません）。`aacotroneo/laravel-saml2` が残っているサイト、Composer 2.9.0・2.9.1、zip で入れかえるときの注意は、[リリースノート](/ja/release_note)の v6.2.23 をご覧ください |
 | アップデート後、画面のレイアウトが崩れる | ブラウザーで Ctrl+F5 を押します |
 | アップデート後、エラーで画面が開かない | [トラブルシューティング](/ja/troubleshooting)をご覧ください。エラーの詳細は `storage/logs/laravel.log` に記録されます |
 | バージョンが上がらない（v6 のまま など） | メジャーバージョンをまたぐ場合は、[古い版から上げるとき](/ja/update?id=古い版から上げるとき)の手順が必要です |

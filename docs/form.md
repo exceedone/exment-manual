@@ -24,11 +24,14 @@ To change a form just by placing parts, you can also use the [Studio](/studio).
 | Let people outside the company enter data | [Public form](/publicform) |
 
 ## Example: put the items in two columns
+
+<svg class="flow" viewBox="0 0 760 270" role="img" aria-label="Custom form and the data form screen"><title>In the custom form, drag items from the candidate list into the boxes of Form items. The data form screen gets the same layout</title><defs><marker id="fm1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="head" d="M0 0L10 5L0 10z"></path></marker></defs><text x="230" y="16">Custom form (setting)</text><rect class="box group" x="10" y="34" width="150" height="226" rx="10"></rect><text class="sub" x="85" y="56">Candidate list</text><rect class="box" x="24" y="72" width="122" height="32" rx="5"></rect><text class="sub" x="85" y="88">Customer name</text><rect class="box" x="24" y="116" width="122" height="32" rx="5"></rect><text class="sub" x="85" y="132">Phone</text><rect class="box" x="24" y="160" width="122" height="32" rx="5"></rect><text class="sub" x="85" y="176">Owner</text><rect class="box" x="24" y="204" width="122" height="32" rx="5"></rect><text class="sub" x="85" y="220">Heading</text><rect class="box group" x="200" y="34" width="250" height="226" rx="10"></rect><text class="sub" x="325" y="56">Form items</text><rect class="box main" x="214" y="72" width="222" height="34" rx="5"></rect><text class="sub" x="325" y="89">Heading</text><rect class="box" x="214" y="118" width="106" height="84" rx="5"></rect><rect class="box" x="330" y="118" width="106" height="84" rx="5"></rect><rect x="217" y="126" width="100" height="28" rx="4" style="fill:var(--vp-c-brand-soft);stroke:none"></rect><text class="sub" x="267" y="140">Customer name</text><rect x="217" y="164" width="100" height="28" rx="4" style="fill:var(--vp-c-brand-soft);stroke:none"></rect><text class="sub" x="267" y="178">Phone</text><rect x="333" y="126" width="100" height="28" rx="4" style="fill:var(--vp-c-brand-soft);stroke:none"></rect><text class="sub" x="383" y="140">Owner</text><text class="sub" x="325" y="226">Drag into the boxes</text><path class="line" marker-end="url(#fm1)" d="M146 88C185 88 180 140 218 140"></path><path class="line" marker-end="url(#fm1)" d="M450 150H518"></path><text x="635" y="16">Data form (input)</text><rect class="box main" x="520" y="34" width="230" height="226" rx="8"></rect><text class="left" x="536" y="60">Basic information</text><path d="M536 74H734" style="stroke:var(--vp-c-divider);stroke-width:1.5"></path><text class="sub left" x="536" y="94">Customer name</text><rect x="536" y="106" width="92" height="24" rx="4" style="fill:var(--vp-c-bg);stroke:var(--vp-c-divider);stroke-width:1.2"></rect><text class="sub left" x="536" y="150">Phone</text><rect x="536" y="162" width="92" height="24" rx="4" style="fill:var(--vp-c-bg);stroke:var(--vp-c-divider);stroke-width:1.2"></rect><text class="sub left" x="642" y="94">Owner</text><rect x="642" y="106" width="92" height="24" rx="4" style="fill:var(--vp-c-bg);stroke:var(--vp-c-divider);stroke-width:1.2"></rect><rect x="664" y="220" width="70" height="26" rx="5" style="fill:var(--vp-c-brand-1)"></rect><text class="sub" x="699" y="234" style="fill:var(--vp-c-bg)">Save</text></svg>
+
 1. In the form list, press [Edit] of the default form.
 2. Press "+" beside the box of "Form items" to make two columns.
 3. Drag items from "Table column" in the candidate list into the left and right boxes (e.g. "Customer name" and "Phone" on the left, "Owner" on the right).
 4. Drag "Heading" from "Other" in the candidate list to the top, and enter "Basic information" with its gear icon.
-5. Press [Submit] at the bottom of the page. Open the screen for new data and check the layout.
+5. Press [Save] at the bottom of the page. Open the screen for new data and check the layout.
 
 ## Page display
 - In the custom table list, check the table you want to set and press "Table Detail Setting" at the top right.  
@@ -268,7 +271,7 @@ In this example, choose "Customer name".
 The dialog closes, and "Already Setting" appears next to the [Data Linkage Setting] button.  
 ![Custom form page](img/form/form_changedata_manual5.png)
 
-- Press the [Submit] button at the bottom of the page to save the settings.
+- Press the [Save] button at the bottom of the page to save the settings.
 
 
 

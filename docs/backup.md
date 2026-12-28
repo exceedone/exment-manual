@@ -289,7 +289,7 @@ php artisan exment:update
 - After the restore, you are signed out automatically. Log in with the ID and password of a user that was backed up.
 - After the restore, check that the number of records of your main tables and of the users is the same as at the time of the backup. When a data file (`.tsv`) of a table made on the screen or of the users is cut off, some of the records may be missing, and some users may not be able to log in, although the restore says that it succeeded.
 
-- From v7.3.2, "Config files" does not hold the secrets of `.env` (`EXMENT_` keys, passwords, tokens and the like). When you restore to another server, set them in the `.env` of that server. See [Protecting secrets](/secrets).
+- From v7.3.3, "Config files" does not hold the secrets of `.env` (`EXMENT_` keys, passwords, tokens and the like). When you restore to another server, set them in the `.env` of that server. See [Protecting secrets](/secrets).
 
 - From v4.1.0, Exment is in maintenance mode while a restore is running.  
 When the restore ends, maintenance mode is released automatically. If maintenance mode is not released for some reason, release it with the steps of [Canceling maintenance mode](/troubleshooting?id=canceling-maintenance-mode).
@@ -356,7 +356,7 @@ In that case, restore with one of the following steps.
 - The backup file you put there has been added to the backup list. Restore with the steps of "Select from backup list" above.
 
 
-### Restoring a backup of an older version (v7.3.2 or later)
+### Restoring a backup of an older version (v7.3.3 or later)
 - A backup taken by an older version (such as v6.2) can be restored as it is. After the restore, the database is brought to the form of this version.
 - Some backups of older versions have a table definition that stops half way: the database tool stopped while the backup was made. Then the tables of the custom tables are made again from the table settings in the backup before their data is loaded, and their index columns are made as the columns say.
 - When the backup was converted, "The backup was converted to fit this version (n changes)" is shown at the end. What was done is in the log of the run.
@@ -383,12 +383,12 @@ Check [Troubleshooting](/troubleshooting?id=backup-restore-fails) and change the
 
 
 ### Restoring a backup of v6 on v7
-* Available in v7.3.2 or later.
+* Available in v7.3.3 or later.
 
 A backup taken on v6 can be restored as it is on a server with a new install of v7 (no need to restore it on a v6 server and update it to v7).
 
 1. On the v6 server, update Exment to v6.2.20 or later and take a backup (every target).
-2. Install Exment v7.3.2 or later on the new server and finish the initial settings.
+2. Install Exment v7.3.3 or later on the new server and finish the initial settings.
 3. Upload the zip of the backup on the backup screen and restore it, or put the zip in `storage/app/backup/list` and run `php artisan exment:restore <file name without .zip>`.
 4. After the restore you are signed out. Log in with a user and password of v6.
 
@@ -459,7 +459,7 @@ php artisan exment:restore (zip file name)
 php artisan exment:restore (zip file name) --yes
 ~~~
 
-From v7.3.2, after a restore the command prints the same notes as the screen: that the config files of the backup were skipped, and that the table definition of the backup is cut short (its tables are kept).
+From v7.3.3, after a restore the command prints the same notes as the screen: that the config files of the backup were skipped, and that the table definition of the backup is cut short (its tables are kept).
 
 <h3 id="change_backup_target"><a href="#change_backup_target" data-id="change_backup_target" class="anchor"><span>(For advanced users) Change backup destination</span></a></h3>
 

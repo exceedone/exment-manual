@@ -238,7 +238,7 @@ In diesem Beispiel wählen Sie „Kundenname“.
 Der Dialog schließt sich, und neben der Schaltfläche [Einstellungen zur Datenverknüpfung] steht „Eingerichtet“.  
 ![Bildschirm des benutzerdefinierten Formulars](../img/form/form_changedata_manual5.png)
 
-- Klicken Sie unten auf der Seite auf die Schaltfläche [Absenden] und speichern Sie die Einstellungen.
+- Klicken Sie unten auf der Seite auf die Schaltfläche [Speichern] und speichern Sie die Einstellungen.
 
 
 

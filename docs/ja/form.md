@@ -24,11 +24,14 @@ Exmentの[データフォーム画面](/ja/data_form.md)（データを入力す
 | 社外の方に入力してもらう | [公開フォーム](/ja/publicform) |
 
 ## 例：項目を 2 列に並べる
+
+<svg class="flow" viewBox="0 0 760 270" role="img" aria-label="カスタムフォームとデータフォーム画面"><title>カスタムフォームで、候補一覧の項目をフォーム項目のボックスにドラッグして並べると、データフォーム画面が同じ並びになる</title><defs><marker id="fm1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="head" d="M0 0L10 5L0 10z"></path></marker></defs><text x="230" y="16">カスタムフォーム（設定）</text><rect class="box group" x="10" y="34" width="150" height="226" rx="10"></rect><text class="sub" x="85" y="56">候補一覧</text><rect class="box" x="24" y="72" width="122" height="32" rx="5"></rect><text class="sub" x="85" y="88">顧客名</text><rect class="box" x="24" y="116" width="122" height="32" rx="5"></rect><text class="sub" x="85" y="132">電話番号</text><rect class="box" x="24" y="160" width="122" height="32" rx="5"></rect><text class="sub" x="85" y="176">担当者</text><rect class="box" x="24" y="204" width="122" height="32" rx="5"></rect><text class="sub" x="85" y="220">見出し</text><rect class="box group" x="200" y="34" width="250" height="226" rx="10"></rect><text class="sub" x="325" y="56">フォーム項目</text><rect class="box main" x="214" y="72" width="222" height="34" rx="5"></rect><text class="sub" x="325" y="89">見出し</text><rect class="box" x="214" y="118" width="106" height="84" rx="5"></rect><rect class="box" x="330" y="118" width="106" height="84" rx="5"></rect><rect x="217" y="126" width="100" height="28" rx="4" style="fill:var(--vp-c-brand-soft);stroke:none"></rect><text class="sub" x="267" y="140">顧客名</text><rect x="217" y="164" width="100" height="28" rx="4" style="fill:var(--vp-c-brand-soft);stroke:none"></rect><text class="sub" x="267" y="178">電話番号</text><rect x="333" y="126" width="100" height="28" rx="4" style="fill:var(--vp-c-brand-soft);stroke:none"></rect><text class="sub" x="383" y="140">担当者</text><text class="sub" x="325" y="226">ボックスにドラッグする</text><path class="line" marker-end="url(#fm1)" d="M146 88C185 88 180 140 218 140"></path><path class="line" marker-end="url(#fm1)" d="M450 150H518"></path><text x="635" y="16">データフォーム画面（入力）</text><rect class="box main" x="520" y="34" width="230" height="226" rx="8"></rect><text class="left" x="536" y="60">基本情報</text><path d="M536 74H734" style="stroke:var(--vp-c-divider);stroke-width:1.5"></path><text class="sub left" x="536" y="94">顧客名</text><rect x="536" y="106" width="92" height="24" rx="4" style="fill:var(--vp-c-bg);stroke:var(--vp-c-divider);stroke-width:1.2"></rect><text class="sub left" x="536" y="150">電話番号</text><rect x="536" y="162" width="92" height="24" rx="4" style="fill:var(--vp-c-bg);stroke:var(--vp-c-divider);stroke-width:1.2"></rect><text class="sub left" x="642" y="94">担当者</text><rect x="642" y="106" width="92" height="24" rx="4" style="fill:var(--vp-c-bg);stroke:var(--vp-c-divider);stroke-width:1.2"></rect><rect x="664" y="220" width="70" height="26" rx="5" style="fill:var(--vp-c-brand-1)"></rect><text class="sub" x="699" y="234" style="fill:var(--vp-c-bg)">保存</text></svg>
+
 1. フォームの一覧で、既定のフォームの［編集］をクリックします。
 2. 「フォーム項目」のボックスの隣の「+」をクリックして、2 列にします。
 3. 「候補一覧」の「テーブル列」から、項目を左右のボックスにドラッグします（例：左に「顧客名」「電話番号」、右に「担当者」）。
 4. 「候補一覧」の「その他」から「見出し」を上にドラッグし、歯車アイコンをクリックして「基本情報」と入力します。
-5. ページ下部の［送信］をクリックします。データの新規作成画面を開いて、項目の配置を確認します。
+5. ページ下部の［保存］をクリックします。データの新規作成画面を開いて、項目の配置を確認します。
 
 ## ページ表示
 - カスタムテーブル一覧で、設定するテーブルにチェックを入れて、右上の「テーブル詳細設定」をクリックします。  
@@ -266,7 +269,7 @@ HTMLに加えて、[パラメータ](/ja/params)で指定した形式の文字�
 ダイアログが閉じて、［データ連動設定］ボタンの隣に「設定済」と表示されます。  
 ![カスタムフォーム画面](img/form/form_changedata_manual5.png)
 
-- ページ下部の［送信］ボタンをクリックして、設定を保存してください。
+- ページ下部の［保存］ボタンをクリックして、設定を保存してください。
 
 
 

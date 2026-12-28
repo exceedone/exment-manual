@@ -127,7 +127,7 @@ Note: the tables, forms and workflow can be changed in the same way as ordinary 
 | Role group | Sales (see, make and edit everything) |
 | Menu | Sales & customers ▸ Customers, Deals, Quotes, Contracts (shown only to Sales and system administrators) |
 
-Note: from v7.3.2 the sales pack also has activities, items, orders, delivery notes, invoices, receipts and scheduled invoices (orders, delivery notes, invoices and scheduled invoices with lines).
+Note: from v7.3.3 the sales pack also has activities, items, orders, delivery notes, invoices, receipts and scheduled invoices (orders, delivery notes, invoices and scheduled invoices with lines).
 
 After importing, put the sales staff in **Sales** in "Role Group".
 

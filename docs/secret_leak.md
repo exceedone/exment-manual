@@ -2,7 +2,7 @@
 This page lists, in order, what to do when a password, a key or another "secret" may have leaked.  
 It is for the people who manage the Exment server, and for the system administrators.
 
-Note: Some commands (`exment:app-key`) need Exment v7.3.2 or later. Log Management and the encrypted columns need v7.3.0 or later. On an older version, think about [updating](/update) first.  
+Note: Some commands (`exment:app-key`) need Exment v7.3.3 or later. Log Management and the encrypted columns need v7.3.0 or later. On an older version, think about [updating](/update) first.  
 Note: When you are not sure that it leaked, we recommend going on as if it did. Changing a secret seldom does any harm.
 
 <svg class="flow" viewBox="0 0 760 150" role="img" aria-label="The flow when a secret may have leaked">
