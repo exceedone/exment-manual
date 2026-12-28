@@ -23,7 +23,7 @@ Exmentのデータを保存しておく「バックアップ」と、保存し�
 - ログファイル
 - 設定ファイル
 
-<svg class="flow" viewBox="0 0 760 220" role="img" aria-label="バックアップに入るものと置き場所">
+<svg class="flow has-tall" viewBox="0 0 760 220" role="img" aria-label="バックアップに入るものと置き場所">
 <title>データベース・プラグイン・添付ファイル・ログ・設定ファイルを 1 つの zip にし、サーバーの storage/app/backup/list に置く。ダウンロードしてほかの場所にも残し、リストアでは zip から元に戻す</title>
 <defs><marker id="bk1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="head" d="M0 0L10 5L0 10z"/></marker></defs>
 <rect class="box group" x="10" y="10" width="230" height="200" rx="10"/><text x="125" y="30">バックアップ対象</text>
@@ -38,7 +38,7 @@ Exmentのデータを保存しておく「バックアップ」と、保存し�
 <path class="line" marker-end="url(#bk1)" d="M240 110H298"/><text class="sub" x="270" y="100">まとめる</text>
 <path class="line" marker-end="url(#bk1)" d="M500 95C530 95 530 55 558 55"/>
 <path class="line" marker-end="url(#bk1)" d="M500 125C530 125 530 165 558 165"/>
-</svg>
+</svg><svg class="flow-tall" viewBox="0 0 360 396" role="img" aria-label="バックアップとリストア。画面の右上のバックアップを押すと zip ができる。ダウンロードして別の場所にも残す。戻すときは一覧から選ぶか、zip をアップロードしてリストアする。"><rect width="360" height="396" rx="12" fill="#ffffff"/><rect x="14" y="14" width="332" height="80" rx="10" fill="#eef4ff" stroke="#1d5fd6" stroke-width="1.5"/><text x="26" y="39" font-size="16" fill="#0f2150" font-weight="700">Exment のデータ</text><text x="26" y="61" font-size="14" fill="#0f172a">データベース・添付ファイル・</text><text x="26" y="82" font-size="14" fill="#0f172a">プラグイン・設定・ログ</text><path d="M180 97V109" stroke="#0f2150" stroke-width="2.5" fill="none"/><path d="M173 107h14l-7 9z" fill="#0f2150"/><text x="194" y="111.0" font-size="14" fill="#0f2150" font-weight="700">［バックアップ］</text><rect x="14" y="118" width="332" height="59" rx="10" fill="#eef4ff" stroke="#127f8e" stroke-width="1.5"/><text x="26" y="143" font-size="16" fill="#0f2150" font-weight="700">バックアップの zip</text><text x="26" y="165" font-size="14" fill="#0f172a">サーバーの中にできる</text><path d="M180 180V192" stroke="#0f2150" stroke-width="2.5" fill="none"/><path d="M173 190h14l-7 9z" fill="#0f2150"/><text x="194" y="194.0" font-size="14" fill="#0f2150" font-weight="700">ダウンロード</text><rect x="14" y="201" width="332" height="59" rx="10" fill="#eef4ff" stroke="#127f8e" stroke-width="1.5"/><text x="26" y="226" font-size="16" fill="#0f2150" font-weight="700">別の場所にも残す</text><text x="26" y="248" font-size="14" fill="#0f172a">サーバーが壊れたときのため</text><text x="14" y="292" font-size="15" fill="#0f2150" font-weight="700">元に戻すとき（リストア）</text><rect x="14" y="302" width="332" height="80" rx="10" fill="#ffffff" stroke="#0f2150" stroke-width="1.5"/><text x="26" y="327" font-size="16" fill="#0f2150" font-weight="700">バックアップを選んでリストア</text><text x="26" y="349" font-size="14" fill="#0f172a">一覧から選ぶ。一覧にないときは、</text><text x="26" y="370" font-size="14" fill="#0f172a">zip をアップロードする</text></svg>
 
 ## 注意
 - 別の環境に移行するときは、環境によっては、正常に完了しないことがあります。  

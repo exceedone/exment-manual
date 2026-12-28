@@ -23,7 +23,7 @@ The following are backed up. You can choose them in "Target Backup" on the scree
 - Log files
 - Config files
 
-<svg class="flow" viewBox="0 0 760 220" role="img" aria-label="What a backup holds and where it goes">
+<svg class="flow has-tall" viewBox="0 0 760 220" role="img" aria-label="What a backup holds and where it goes">
 <title>The database, plugins, attached files, logs and config files are put in one zip in storage/app/backup/list on the server; download it to keep a copy elsewhere; a restore brings everything back from the zip</title>
 <defs><marker id="bk1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="head" d="M0 0L10 5L0 10z"/></marker></defs>
 <rect class="box group" x="10" y="10" width="230" height="200" rx="10"/><text x="125" y="30">Backup targets</text>
@@ -38,7 +38,7 @@ The following are backed up. You can choose them in "Target Backup" on the scree
 <path class="line" marker-end="url(#bk1)" d="M240 110H298"/><text class="sub" x="270" y="100">zip</text>
 <path class="line" marker-end="url(#bk1)" d="M500 95C530 95 530 55 558 55"/>
 <path class="line" marker-end="url(#bk1)" d="M500 125C530 125 530 165 558 165"/>
-</svg>
+</svg><svg class="flow-tall" viewBox="0 0 360 396" role="img" aria-label="Backup and restore"><rect width="360" height="396" rx="12" fill="#ffffff"/><rect x="14" y="14" width="332" height="80" rx="10" fill="#eef4ff" stroke="#1d5fd6" stroke-width="1.5"/><text x="26" y="39" font-size="16" fill="#0f2150" font-weight="700">The data of Exment</text><text x="26" y="61" font-size="14" fill="#0f172a">Database, attached files,</text><text x="26" y="82" font-size="14" fill="#0f172a">plugins, settings, logs</text><path d="M180 97V109" stroke="#0f2150" stroke-width="2.5" fill="none"/><path d="M173 107h14l-7 9z" fill="#0f2150"/><text x="194" y="111.0" font-size="14" fill="#0f2150" font-weight="700">[Backup]</text><rect x="14" y="118" width="332" height="59" rx="10" fill="#eef4ff" stroke="#127f8e" stroke-width="1.5"/><text x="26" y="143" font-size="16" fill="#0f2150" font-weight="700">A backup zip</text><text x="26" y="165" font-size="14" fill="#0f172a">made on the server</text><path d="M180 180V192" stroke="#0f2150" stroke-width="2.5" fill="none"/><path d="M173 190h14l-7 9z" fill="#0f2150"/><text x="194" y="194.0" font-size="14" fill="#0f2150" font-weight="700">Download</text><rect x="14" y="201" width="332" height="59" rx="10" fill="#eef4ff" stroke="#127f8e" stroke-width="1.5"/><text x="26" y="226" font-size="16" fill="#0f2150" font-weight="700">Keep a copy elsewhere</text><text x="26" y="248" font-size="14" fill="#0f172a">in case the server breaks</text><text x="14" y="292" font-size="15" fill="#0f2150" font-weight="700">To go back (restore)</text><rect x="14" y="302" width="332" height="80" rx="10" fill="#ffffff" stroke="#0f2150" stroke-width="1.5"/><text x="26" y="327" font-size="16" fill="#0f2150" font-weight="700">Choose a backup and restore</text><text x="26" y="349" font-size="14" fill="#0f172a">Choose it in the list. If it is not</text><text x="26" y="370" font-size="14" fill="#0f172a">there, upload the zip</text></svg>
 
 ## Caution
 - When you move to another environment, it may not complete correctly, depending on the environment.  

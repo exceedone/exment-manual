@@ -5,7 +5,7 @@
 ## 通知のしくみ
 通知は、次の 3 つを設定して作成します。
 
-<svg class="flow" viewBox="0 0 760 190" role="img" aria-label="通知のしくみ">
+<svg class="flow has-tall" viewBox="0 0 760 190" role="img" aria-label="通知のしくみ">
 <title>通知トリガーでいつ通知するかを決め、通知対象と通知アクションでだれに何で通知するかを決め、通知テンプレートの件名と本文で送信する</title>
 <defs><marker id="nt1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="head" d="M0 0L10 5L0 10z"/></marker></defs>
 <rect class="box" x="10" y="30" width="170" height="90" rx="8"/><text x="95" y="56">通知トリガー</text><text class="sub" x="95" y="80">いつ</text><text class="sub" x="95" y="100">時間の経過・保存・ボタンなど</text>
@@ -16,7 +16,7 @@
 <path class="line" marker-end="url(#nt1)" d="M380 75H408"/>
 <path class="line" marker-end="url(#nt1)" d="M580 75H608"/>
 <text class="sub" x="380" y="160">1 つの通知に、複数の通知アクションを設定できます（例：Eメールとシステム内アラート）</text>
-</svg>
+</svg><svg class="flow-tall" viewBox="0 0 360 415" role="img" aria-label="通知のしくみ。いつ、どのデータ、何でだれに、件名と本文の 4 つを決める。"><rect width="360" height="415" rx="12" fill="#ffffff"/><rect x="14" y="14" width="332" height="80" rx="10" fill="#eef4ff" stroke="#1d5fd6" stroke-width="1.5"/><circle cx="36" cy="34" r="13" fill="#1d5fd6"/><text x="36" y="39" font-size="15" fill="#ffffff" font-weight="700" text-anchor="middle">1</text><text x="58" y="39" font-size="16" fill="#0f2150" font-weight="700">いつ（通知トリガー）</text><text x="58" y="61" font-size="14" fill="#0f172a">保存したとき・期限が近いとき・</text><text x="58" y="82" font-size="14" fill="#0f172a">ボタンを押したとき など</text><rect x="14" y="104" width="332" height="59" rx="10" fill="#eef4ff" stroke="#1d5fd6" stroke-width="1.5"/><circle cx="36" cy="124" r="13" fill="#1d5fd6"/><text x="36" y="129" font-size="15" fill="#ffffff" font-weight="700" text-anchor="middle">2</text><text x="58" y="129" font-size="16" fill="#0f2150" font-weight="700">どのデータ（対象ビュー・任意）</text><text x="58" y="151" font-size="14" fill="#0f172a">条件で絞り込む</text><rect x="14" y="173" width="332" height="80" rx="10" fill="#eef4ff" stroke="#127f8e" stroke-width="1.5"/><circle cx="36" cy="193" r="13" fill="#127f8e"/><text x="36" y="198" font-size="15" fill="#ffffff" font-weight="700" text-anchor="middle">3</text><text x="58" y="198" font-size="16" fill="#0f2150" font-weight="700">何で・だれに（通知アクション）</text><text x="58" y="220" font-size="14" fill="#0f172a">メール・画面のベル・</text><text x="58" y="241" font-size="14" fill="#0f172a">Slack・Teams・LINE など</text><rect x="14" y="263" width="332" height="59" rx="10" fill="#eef4ff" stroke="#1d5fd6" stroke-width="1.5"/><circle cx="36" cy="283" r="13" fill="#1d5fd6"/><text x="36" y="288" font-size="15" fill="#ffffff" font-weight="700" text-anchor="middle">4</text><text x="58" y="288" font-size="16" fill="#0f2150" font-weight="700">件名と本文（通知テンプレート）</text><text x="58" y="310" font-size="14" fill="#0f172a">データの値を埋め込める</text><text x="14" y="346" font-size="14" fill="#0f172a">メールは、先に「メール設定」が必要です。</text><text x="14" y="367" font-size="14" fill="#0f172a">期限の通知は、先に「タスクスケジュール」</text><text x="14" y="388" font-size="14" fill="#0f172a">が必要です。</text></svg>
 
 | 設定する内容 | 説明 | 参照先 |
 |---|---|---|
