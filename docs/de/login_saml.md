@@ -23,7 +23,7 @@ composer require -W onelogin/php-saml:^4.6 robrichards/xmlseclibs:^4.0.2 laravel
 
 > ※Geben Sie `laravel/socialite:5.30.0` mit an. robrichards/xmlseclibs 4, das onelogin/php-saml 4.6 verwendet, funktioniert nur mit phpseclib 3, laravel/socialite ab 5.30.1 nur mit phpseclib 4. Ohne diese Angabe bricht der Befehl auf einer Website mit laravel/socialite ab 5.30.1 (z. B. einer neu installierten) mit „Your requirements could not be resolved“ ab. guzzlehttp/guzzle ist dann 7.x.
 
-> ※Dieser Befehl gilt ab Exment v7.3.10 und v7.2.14. Frühere Versionen nutzten `aacotroneo/laravel-saml2`. Websites, die SAML mit einer früheren Version nutzen, wechseln mit den Schritten unter [Aktualisierung](/de/update) zu onelogin/php-saml 4.6.
+> ※Dieser Befehl gilt ab Exment v7.3.10 und v7.2.14. Frühere Versionen nutzten `aacotroneo/laravel-saml2`. Websites, die SAML mit einer früheren Version nutzen, müssen zu onelogin/php-saml 4.6 wechseln. Stand 28.12.2026 lassen sich die neuen Pakete ab Composer 2.9 aber nicht installieren. Bitte [kontaktieren Sie uns](https://exceedone.co.jp/contact-us/) vor der Aktualisierung. Composer schlägt eine Einstellung vor, die den Hinweis ignoriert; fügen Sie sie nicht hinzu.
 
 2. Legen Sie beim jeweiligen SAML-Anbieter eine Anwendung für Exment an.  
 ※Die callback URL lautet wie folgt.  
