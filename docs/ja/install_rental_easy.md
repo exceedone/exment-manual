@@ -5,7 +5,7 @@
 SSH を使って自分で入れるときは、[レンタルサーバーによる環境構築](/ja/install_rental)を見てください。
 
 ## 要るもの
-- PHP 8.2 以上（サーバーの管理画面で選べます）
+- PHP 8.2〜8.4（サーバーの管理画面で選べます）
     - v7.3.3 から、PHP の安全のためのサポートが 120 日以内に終わるとき、または終わっているときは、サーバーのチェックに ⚠ が出ます（インストールは続けられます）。PHP 8.2 のサポートは 2026-12-31 までです。サーバーで選べるなら 8.3 以上にしてください。
 - MySQL 8.0 以上、または MariaDB 10.11 以上の、**空の**データベース
 - FTP、またはサーバーのファイルマネージャー（ファイルを上げる・開くため）
@@ -14,7 +14,7 @@ SSH を使って自分で入れるときは、[レンタルサーバーによる
 ## 手順
 <div><figure class="dg" data-dg="install_rental_easy" role="group" aria-label="レンタルサーバーのかんたんインストールの流れ。1 準備、2 ファイルをアップロード、3 ブラウザーで開いてキーを入れる、4 サーバーの確認、5 ダウンロード、6 データベースの確認、7 Exment のインストール画面へ。">
 <div class="dg-row">
-<div class="dg-node c-gray"><i class="dg-n corner">1</i><i class="dg-i i-server"></i><div class="dg-t"><b>準備する</b><small>PHP 8.2 以上</small><small>空のデータベース</small></div></div>
+<div class="dg-node c-gray"><i class="dg-n corner">1</i><i class="dg-i i-server"></i><div class="dg-t"><b>準備する</b><small>PHP 8.2〜8.4</small><small>空のデータベース</small></div></div>
 <div class="dg-arrow" aria-hidden="true"></div>
 <div class="dg-node c-blue"><i class="dg-n corner">2</i><i class="dg-i i-upload"></i><div class="dg-t"><b>ファイルをアップロードする</b><small>exment-installer.php を 1 つ公開フォルダーに置く</small></div></div>
 <div class="dg-arrow" aria-hidden="true"></div>

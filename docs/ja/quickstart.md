@@ -4,7 +4,7 @@ Exment を自社のサーバーにインストールし、最初のデータを�
 
 <figure class="dg" data-dg="quickstart_steps" role="group" aria-label="Exment を使い始めるまで">
 <div class="dg-row">
-<div class="dg-node c-blue h"><i class="dg-n corner">1</i><i class="dg-i i-server"></i><div class="dg-t"><b>サーバーの準備</b><span class="dg-chips"><span>サーバーの管理者</span></span><small>Web サーバー（Apache・nginx・IIS）</small><small>PHP 8.2 以上</small><small>MySQL・MariaDB・SQL Server</small><small>Docker・レンタルサーバー・AWS も</small></div></div>
+<div class="dg-node c-blue h"><i class="dg-n corner">1</i><i class="dg-i i-server"></i><div class="dg-t"><b>サーバーの準備</b><span class="dg-chips"><span>サーバーの管理者</span></span><small>Web サーバー（Apache・nginx・IIS）</small><small>PHP 8.2〜8.4</small><small>MySQL・MariaDB・SQL Server</small><small>Docker・レンタルサーバー・AWS も</small></div></div>
 <div class="dg-arrow" aria-hidden="true"></div>
 <div class="dg-node c-blue h"><i class="dg-n corner">2</i><i class="dg-i i-download"></i><div class="dg-t"><b>インストール</b><span class="dg-chips"><span>サーバーの管理者</span></span><small>zip を展開（かんたん）</small><small>composer（手動）・Docker</small><small>画面でデータベースを設定</small><small>URL の頭の値（/admin なしが標準）</small></div></div>
 </div>
@@ -62,7 +62,7 @@ Exment は、PHP が動作する Web サーバーとデータベースがあれ�
 | 必要なもの | 内容 |
 |---|---|
 | Web サーバー | Apache・nginx・IIS など |
-| PHP | 8.2 以上（8.3 以上を推奨） |
+| PHP | 8.2〜8.4（8.3 以上を推奨） |
 | データベース | MySQL 8.0 以上・MariaDB 10.11 以上・SQL Server 13.0 以上のいずれか |
 
 詳しい動作環境と設定は、[サーバー設定](/ja/server)をご覧ください。環境ごとの手順は次のとおりです。

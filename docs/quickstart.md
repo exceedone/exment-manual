@@ -4,7 +4,7 @@ It is for the infrastructure staff and administrators who install Exment for the
 
 <figure class="dg" data-dg="quickstart_steps" role="group" aria-label="Until you start using Exment">
 <div class="dg-row">
-<div class="dg-node c-blue h"><i class="dg-n corner">1</i><i class="dg-i i-server"></i><div class="dg-t"><b>Prepare the server</b><span class="dg-chips"><span>Server administrator</span></span><small>Web server (Apache, nginx, IIS)</small><small>PHP 8.2 or higher</small><small>MySQL, MariaDB, SQL Server</small><small>Also Docker, rental servers, AWS</small></div></div>
+<div class="dg-node c-blue h"><i class="dg-n corner">1</i><i class="dg-i i-server"></i><div class="dg-t"><b>Prepare the server</b><span class="dg-chips"><span>Server administrator</span></span><small>Web server (Apache, nginx, IIS)</small><small>PHP 8.2 to 8.4</small><small>MySQL, MariaDB, SQL Server</small><small>Also Docker, rental servers, AWS</small></div></div>
 <div class="dg-arrow" aria-hidden="true"></div>
 <div class="dg-node c-blue h"><i class="dg-n corner">2</i><i class="dg-i i-download"></i><div class="dg-t"><b>Install</b><span class="dg-chips"><span>Server administrator</span></span><small>Unpack the zip (easy)</small><small>composer (manual), Docker</small><small>Set the database on the screen</small><small>URL prefix (no /admin by default)</small></div></div>
 </div>
@@ -62,7 +62,7 @@ Exment runs on a web server where PHP works, with a database.
 | What you need | Details |
 |---|---|
 | Web server | Apache, nginx, IIS and so on |
-| PHP | 8.2 or higher (8.3 or higher is recommended) |
+| PHP | 8.2 to 8.4 (8.3 or higher is recommended) |
 | Database | One of MySQL 8.0 or higher, MariaDB 10.11 or higher, SQL Server 13.0 or higher |
 
 For the detailed requirements and settings, see [Server settings](/server). There are also steps for each environment.
