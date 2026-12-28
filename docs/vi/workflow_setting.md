@@ -158,7 +158,7 @@ Quyết định nơi gửi từ thông tin của người dùng thực hiện wo
 
 ※Để sử dụng chức năng này, quản trị viên hệ thống cần thêm trước vào bảng "Người dùng" các cột có loại cột tùy chỉnh là "Người dùng" hoặc "Tổ chức". Ngoài ra, cần đặt "Chỉ mục tìm kiếm" của các cột này là YES.
 
-![Màn hình workflow](../ja/img/workflow/workflow_action11.png)
+![Màn hình workflow](../img/workflow/workflow_action11.png)
 
 **■Người dùng cơ sở**
 
@@ -241,7 +241,7 @@ Khi xóa thiết lập workflow đã được thiết lập sử dụng, vui lò
 - Các workflow đang tiến hành sẽ bị vô hiệu hóa.
 - **Ngay cả khi thiết lập "Không cho chỉnh sửa dữ liệu" trong phần thiết lập trạng thái là YES, các dữ liệu đang bị khóa chỉnh sửa sẽ lại có thể chỉnh sửa được.**
 
-![Màn hình workflow](../ja/img/workflow/workflow4.png)  
+![Màn hình workflow](../img/workflow/workflow4.png)  
 
 
 

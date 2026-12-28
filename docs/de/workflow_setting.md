@@ -158,7 +158,7 @@ Das Ziel wird aus den Daten des Benutzers bestimmt, der den Workflow ausführt. 
 
 ※ Für diese Funktion muss der Systemadministrator vorher in der Tabelle „Benutzer“ Spalten mit dem Spaltentyp „Benutzer“ oder „Organisation“ hinzufügen. Außerdem muss bei diesen Spalten „Suchindex“ auf YES stehen.
 
-![Workflow-Seite](../ja/img/workflow/workflow_action11.png)
+![Workflow-Seite](../img/workflow/workflow_action11.png)
 
 **■ Bezugsbenutzer**
 
@@ -241,7 +241,7 @@ Wenn Sie eine Workflow-Einstellung löschen, die bereits verwendet wird, beachte
 - Laufende Workflows werden ungültig.
 - **Auch wenn in den Statuseinstellungen „Daten nicht bearbeitbar“ auf YES steht, werden gesperrte Daten wieder bearbeitbar.**
 
-![Workflow-Seite](../ja/img/workflow/workflow4.png)  
+![Workflow-Seite](../img/workflow/workflow4.png)  
 
 
 

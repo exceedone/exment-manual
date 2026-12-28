@@ -100,7 +100,7 @@ Example: `https://example.com/`
 ### Language and time zone settings
 Decide the language and the time zone. Change them from the initial values if needed, and press [Next].
 
-![Installation screen_Settings](img/quickstart/setting_windows1.png)
+![Install page: choosing the language and the time zone](img/quickstart/setting_windows1.png)
 
 ### Database Settings
 On the "Database Settings" screen, enter the following to fit your environment.  
@@ -114,7 +114,7 @@ Note: if you do not know a value, it is written in the steps of each environment
 | Database | The name of the database you made for Exment |
 | User Name, Password | A user who can use that database |
 
-![Installation screen_Settings](img/quickstart/setting_windows2.png)
+![Install page: database settings](img/quickstart/setting_windows2.png)
 
 ### Check System Requirements
 This screen checks the server settings needed to run Exment.  
@@ -125,7 +125,7 @@ It looks at the setting values of the web server and so on, and shows a warning 
 - The results of the [security check](/security_check) are on the same screen too (only to look at; they do not stop the installation).
 - For a detailed explanation of this screen, see [Check system requirements](/server#check-system-requirements).
 
-![Installation screen_Settings](img/quickstart/setting_windows4.png)
+![Install page: check of the system requirements](img/quickstart/setting_windows4.png)
 
 ### Execute Install
 This is the "Initial Data Installation" screen.
@@ -135,7 +135,7 @@ This is the "Initial Data Installation" screen.
     - **Install as Debug Mode**: shows the details of errors on the screen. Leave it off for a production site.
 2. Press [Execute Install]. It puts in the initial data, so it takes some time.
 
-![Installation screen_Settings](img/quickstart/setting_windows3.png)
+![Install page: initial data installation](img/quickstart/setting_windows3.png)
 
 > **Optional: password hashing cost**  
 > Passwords are hashed with bcrypt, and the default of the cost (rounds) is 12. To change it, add `BCRYPT_ROUNDS` to ".env". See [Manual installation](/quickstart_manual) for an example.

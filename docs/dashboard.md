@@ -38,7 +38,7 @@ This page has the following contents.
 ![Dashboard screen](img/dashboard/dashboard_grid1.png)
 
 2. Set the necessary items. For the meaning of the items, see "Dashboard settings" below.  
-![Dashboard screen](img/dashboard/dashboard_grid2.png)
+![The page for a new dashboard](img/dashboard/dashboard_grid2.png)
 
 
 ## Dashboard settings
@@ -116,7 +116,7 @@ Set the items shown on the filter bar, one per row. Add rows with "New".
 Select the item you want to display from [New] at the top right of each column of the created dashboard. There are four types of items: "Data List", "System", "Chart" and "Calendar".  
 Note: If a [plugin (dashboard)](/plugin_quickstart_dashboard) is installed, "Plugin" can also be selected.
 
-![Dashboard screen](img/dashboard/dashboard_grid4.png)  
+![The kinds of items under [New] on the dashboard](img/dashboard/dashboard_grid4.png)  
 
 After this, set what is displayed for each item.
 
@@ -124,10 +124,10 @@ After this, set what is displayed for each item.
 Select a table and a view, and the list of that data is displayed on the dashboard.
 
 ### Display example of data list
-![Dashboard screen](img/dashboard/dashboard_detalist1.png)
+![A data list on the dashboard](img/dashboard/dashboard_detalist1.png)
 
 ### Data list setting items
-![Dashboard screen](img/dashboard/dashboard_detalist2.png)
+![The settings of a data list](img/dashboard/dashboard_detalist2.png)
 
 #### Item display name
 Enter the name of the item to be displayed on the screen.  
@@ -193,7 +193,7 @@ Note: See [Chart settings details](#chart-settings-details) for details.
 ![Dashboard screen](img/dashboard/dashboard_chart3.png)
 
 ### Chart setting items
-![Dashboard screen](img/dashboard/dashboard_chart4.png)
+![The settings of a chart](img/dashboard/dashboard_chart4.png)
 
 #### Item display name
 Enter the name of the item to be displayed on the screen.
@@ -349,7 +349,7 @@ Note: **Show axis label**, **Show axis name**, and **Start at zero** are availab
 
 ## Calendar
 Displays the data of a calendar view of Exment on the dashboard. The display format can be chosen from two types: "Monthly" and "List".
->The displayed text can be changed in [Heading display column setting](/table?id=heading-display-column-setting).
+>The displayed text can be changed in [Headline display column setting](/table?id=heading-display-column-setting).
 
 ### Monthly display example
 ![Dashboard screen](img/dashboard/dashboard_calendar1.png)  
@@ -390,14 +390,14 @@ When selected, the [heading display column setting of the custom table](/table?i
 ![Dashboard screen](img/dashboard/setting_x2.png)  
 
 
-- The items shown in ["Display column selection" of the custom view settings](/view?id=display-column-selection). When selected, the values of the selected column are shown on the X axis.  
+- The items shown in ["Select view columns" of the custom view settings](/view?id=display-column-selection). When selected, the values of the selected column are shown on the X axis.  
 ![Dashboard screen](img/dashboard/setting_x4.png)  
 
 
 #### Y-axis items
 Only the following choice is shown for the Y axis.
 
-- Among the items shown in ["Display column selection" of the custom view settings](/view?id=display-column-selection), the columns of the following types. When selected, the values of the selected column are shown on the Y axis.
+- Among the items shown in ["Select view columns" of the custom view settings](/view?id=display-column-selection), the columns of the following types. When selected, the values of the selected column are shown on the Y axis.
     - Integer
     - Decimal
     - Currency
@@ -443,7 +443,7 @@ Note: This button is not shown when creating a new dashboard.
 ![Data screen](img/dashboard/dashboard_share1.png)  
 
 2. The dashboard sharing dialog is displayed.
-![Data screen](img/dashboard/dashboard_share2.png)  
+![The Share dialog of a dashboard](img/dashboard/dashboard_share2.png)  
 
 3. Add the users or organizations to share with, and click "Submit". The dashboard is now shared.  
 ![Data screen](img/dashboard/dashboard_share3.png)  

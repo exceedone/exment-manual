@@ -71,7 +71,7 @@ A list of the saved workflows is displayed.
 ### Step1. Status setting
 Set the statuses of the workflow.
 
-![Workflow screen](img/workflow/workflow_status1.png)  
+![Workflow setting, Step1. Status setting](img/workflow/workflow_status1.png)  
 
 #### Workflow display name ※ required
 - The name of the workflow shown on the screen. Japanese can also be used. Up to 30 characters. (Example: Approval flow)
@@ -111,7 +111,9 @@ Example: the data can be edited and deleted while "Not applied", but you do not 
 
 ### Step2.Action setting
 
-![Workflow screen](img/workflow/workflow_action0.png)  
+"Flow Preview" on the right of the page draws the flow you are setting. Click [Hide preview] to hide it and give the settings more room (it is hidden in the image below).
+
+![Workflow setting, Step2. Action setting (the flow preview is hidden)](img/workflow/workflow_action0.png)  
 #### Workflow View Name  
 The display name set in the status setting is shown.
 #### Status Name  
@@ -137,14 +139,14 @@ The contents depend on the workflow type.
 ![Workflow screen](img/workflow/workflow_action1.png ':size=700')
   Note: when the workflow type is "Table Only":  
 Set the conditions for executing the action and the status after execution. Up to three combinations of condition and status can be set.
-![Workflow screen](img/workflow/workflow_action3.png)
+![The Action Setting dialog: the status after execution depends on the amount](img/workflow/workflow_action3.png)
 
-> When the column type of a condition item is "Select (from the list of values in another table)", the text shown as the condition value can be changed in the [Heading display column setting](/table?id=heading-display-column-setting).
+> When the column type of a condition item is "Select (from the list of values in another table)", the text shown as the condition value can be changed in the [Headline display column setting](/table?id=heading-display-column-setting).
 
 #### Work User (executable users)  
 
 Select the users, organizations and so on that can execute this action. Click the [Change] button to change the setting.
-![Workflow screen](img/workflow/workflow_action4.png)  
+![The Work User dialog with the organization "Accounting" chosen](img/workflow/workflow_action4.png)  
 
 There are three ways to choose.
 
@@ -191,7 +193,7 @@ The destination is decided from the information of the user who executes the wor
 
 Note: for this function, the system administrator must add columns of the custom column type "User" or "Organization" to the "User" table beforehand. Also, "Index Enabled" must be YES for these columns.
 
-![Workflow screen](ja/img/workflow/workflow_action11.png)
+!["Supervisor" and "Approval organization" added to the columns of the user table](img/workflow/workflow_action11.png)
 
 **■ Base user**
 
@@ -256,7 +258,7 @@ Set the notifications sent when the workflow is executed. For the setting items,
 
 ### Step4.Usage settings
 Set which workflow is executed in which table.  
-![Workflow screen](img/workflow/workflow_beginning2.png)  
+![Usage settings with "Available" checked for "Expense request"](img/workflow/workflow_beginning2.png)  
 
 - For each table, the workflows shown are the "Generic" ones and the ones created only for that table, whose setting is completed.
 
@@ -306,7 +308,7 @@ When you delete a workflow setting that is already in use, note the following.
 - Workflows in progress become invalid.
 - **Even when "Cannot Edit Data" is YES in the status setting, the data that could not be edited becomes editable again.**
 
-![Workflow screen](ja/img/workflow/workflow4.png)  
+![The Delete Workflow dialog](img/workflow/workflow4.png)  
 
 
 

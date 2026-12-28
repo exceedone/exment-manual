@@ -6,7 +6,7 @@ Các bước thiết lập như sau.
 
 1. Mở danh sách view ("Hiển thị trang")  
 2. Bấm [Mới] và chọn loại view muốn tạo ("Thêm mới view")  
-3. Nhập các mục thiết lập rồi bấm [Gửi] để lưu
+3. Nhập các mục thiết lập rồi bấm [Lưu] để lưu
 
 ## Các loại view
 Hiện tại có các loại view sau đây.
@@ -416,7 +416,7 @@ Như trong hình ví dụ, trên view lịch có thể hiển thị tiêu đề 
 - Ngoài ra, khi cột có loại cột tùy chỉnh là "Ngày và giờ" được thiết lập làm ngày bắt đầu trong phần chọn cột hiển thị, giờ của dữ liệu đã đăng ký sẽ được hiển thị ở đầu tiêu đề.  
 
 ## Lưu
-Sau khi nhập các thiết lập, vui lòng nhấp vào [Gửi].
+Sau khi nhập các thiết lập, vui lòng nhấp vào [Lưu].
 
 ## Xem trước
 Trên màn hình tạo mới hoặc chỉnh sửa view, khi nhấp vào nút [Xem trước] ở phía trên bên phải của trang, kết quả hiển thị dữ liệu (danh sách dữ liệu, Kanban, biểu đồ Gantt) theo nội dung thiết lập đang nhập sẽ được hiển thị trong một cửa sổ khác.  
@@ -450,10 +450,10 @@ Chia sẻ view tùy chỉnh đã tạo với người dùng hoặc tổ chức k
 #### Cách chia sẻ
 1. Nhấp vào nút "Chia sẻ" trên màn hình chỉnh sửa view tùy chỉnh.  
 ※Nút này không được hiển thị khi tạo mới.  
-![Màn hình dữ liệu](../ja/img/view/view_share1.png)  
+![Màn hình dữ liệu](../img/view/view_share1.png)  
 
 2. Hộp thoại chia sẻ view tùy chỉnh sẽ hiển thị.  
-![Màn hình dữ liệu](../ja/img/view/view_share2.png)  
+![Màn hình dữ liệu](../img/view/view_share2.png)  
 
 3. Thêm người dùng hoặc tổ chức muốn chia sẻ, rồi nhấp vào "Gửi". Việc chia sẻ hoàn tất.  
-![Màn hình dữ liệu](../ja/img/view/view_share3.png)
+![Màn hình dữ liệu](../img/view/view_share3.png)

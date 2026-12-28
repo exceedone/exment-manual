@@ -196,7 +196,7 @@ Beispiel: Wenn Sie beim Anlegen der Tabelle „Handbuch“ als übergeordnetes M
 ※Dieses Feld erscheint nur beim Anlegen einer Tabelle. Wenn Sie nach dem Hinzufügen die Einstellungen der Benachrichtigung ändern möchten, tun Sie das im Bildschirm [Benachrichtigung](/de/notify).  ![Bildschirm der benutzerdefinierten Tabellen](../img/table/table_detail18.png)
 
 ## Speichern
-- Wenn Sie auf die Schaltfläche [Absenden] klicken, werden die Einstellungen gespeichert, und die Tabelle entsteht mit diesem Inhalt.
+- Wenn Sie auf die Schaltfläche [Speichern] klicken, werden die Einstellungen gespeichert, und die Tabelle entsteht mit diesem Inhalt.
 
 - Nach dem Anlegen einer neuen Tabelle wechselt der Bildschirm nach dem Speichern zur [Liste der benutzerdefinierten Spalten](/de/column).  
 Legen Sie anschließend die benutzerdefinierten Spalten an.

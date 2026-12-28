@@ -144,7 +144,7 @@ See [Changing PHP settings](/additional_php_ini) for how to change them.
 ## Check system requirements
 You can check on the screen or by a command whether the server meets the requirements of Exment and whether the setting values are enough.
 
-![Installation screen_Settings](img/quickstart/setting_windows4.png)
+![Install page: check of the system requirements](img/quickstart/setting_windows4.png)
 
 ### Confirmation method
 You can check in one of the following ways.

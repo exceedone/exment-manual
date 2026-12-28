@@ -25,7 +25,7 @@
 
 ### Step1.状态设置
 
-![工作流画面](../img/workflow/workflow_status1.png)  
+![工作流画面](../img/workflow/workflow_example_status1.png)  
 
 - **工作流显示名称** : 任意的名称
 
@@ -44,7 +44,7 @@
 
 ### Step2.操作设置
 
-![工作流画面](../img/workflow/workflow_action0.png)  
+![工作流画面](../img/workflow/workflow_example_action0.png)  
 
 - **操作设置 第1行**  
 操作名称：“申请”  

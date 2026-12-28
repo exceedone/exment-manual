@@ -24,7 +24,7 @@ Auf dieser Seite legen Sie die Spalten einer benutzerdefinierten Tabelle („ben
 ![Bildschirm der benutzerdefinierten Spalten](../img/column/column_new1.png)
 
 ## Speichern
-Wenn Sie die Einstellungen eingegeben haben, klicken Sie auf [Absenden].
+Wenn Sie die Einstellungen eingegeben haben, klicken Sie auf [Speichern].
 
 ## Bearbeiten
 Wenn Sie eine Spalte ändern möchten, klicken Sie in ihrer Zeile auf den Link [Bearbeiten].  
@@ -227,7 +227,7 @@ Sie legen die Tabelle fest, deren Einträge als Optionen erscheinen.
 - ##### Auswahloptionen bei Bedarf suchen (Auswahl (aus Tabelle), Benutzer, Organisation)
 Normalerweise zeigt die Auswahl im Bearbeitungsbildschirm der Daten beim Laden des Bildschirms alle Optionen als Liste.  
 
-![Bildschirm der benutzerdefinierten Spalten](../ja/img/column/select_table_1.png)
+![Bildschirm der benutzerdefinierten Spalten](../img/column/select_table_1.png)
 
 Bei YES werden die Optionen zuerst nicht geladen. Die Daten werden mit der Eingabe des Benutzers gesucht, und die Optionen werden so eingegrenzt.  
 
@@ -370,11 +370,11 @@ Bei den Spaltentypen „Ganzzahl“, „Dezimalzahl“ und „Währung“ lässt
 Wenn Sie im Eingabebildschirm der Daten die Felder ausfüllen, wird automatisch mit der eingestellten Formel gerechnet.  
 
 ### Einstellung
-- Bei den Spaltentypen „Ganzzahl“, „Dezimalzahl“ und „Währung“ erscheint das Feld „Berechnungsformel“. Klicken Sie darauf.  
-![Suchindex](../ja/img/column/calc1.png)    
+- Bei den Spaltentypen „Ganzzahl“, „Dezimalzahl“ und „Währung“ erscheint das Feld „Berechnungsformel“. Klicken Sie auf [Ändern].  
+![Suchindex](../img/column/calc1.png)    
 
 - Der Dialog für die Berechnungsformel erscheint.  
-![Suchindex](../ja/img/column/calc2.png)  
+![Suchindex](../img/column/calc2.png)  
 
 - Geben Sie die Formel ein. Sie geben sie mit den Schaltflächen der rechten Spalte ein oder von Hand.
 ※Die möglichen Variablen stehen weiter unten.

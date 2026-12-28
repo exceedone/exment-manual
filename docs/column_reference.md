@@ -60,7 +60,7 @@ Mainly used in:
 - Returned in this type when the second argument of getValue is true or is "ValueType::TEXT".
 
 Mainly used in:  
-- [Heading display column](/table?id=heading-display-column-setting)
+- [Headline display column](/table?id=heading-display-column-setting)
 - [Data export (view format)](/data_import_export)
 - [Parameter variables](/params)
 

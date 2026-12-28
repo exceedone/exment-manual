@@ -158,7 +158,7 @@
 
 ※要实现这个功能，系统管理员需要事先在“用户”表中添加自定义列类型为“用户”“组织”的列。另外，这些列的“搜索索引”需要设为 YES。
 
-![工作流画面](../ja/img/workflow/workflow_action11.png)
+![工作流画面](../img/workflow/workflow_action11.png)
 
 **■基准用户**
 
@@ -241,7 +241,7 @@
 - 进行中的工作流会失效。
 - **即使状态设置中的“禁止编辑数据”设置为 YES，原来不能编辑的数据也会重新变成可以编辑。**
 
-![工作流画面](../ja/img/workflow/workflow4.png)  
+![工作流画面](../img/workflow/workflow4.png)  
 
 
 

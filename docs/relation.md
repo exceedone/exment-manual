@@ -84,7 +84,7 @@ Example (the customers are test data):
 ![Related table screen](img/relation/relation_select_table3.png)
 ![Related table screen](img/relation/relation_select_table4.png)
 
->The text shown in the list as an option can be changed in the [Heading display column setting](/table?id=heading-display-column-setting).
+>The text shown in the list as an option can be changed in the [Headline display column setting](/table?id=heading-display-column-setting).
 
 ### Determining the relation setting method
 Whether to use (1) or (2) is an easy point to get lost on.

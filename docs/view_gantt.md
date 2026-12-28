@@ -98,8 +98,8 @@ When more records match the view filter, "The number of records exceeds the limi
 
 ## Sort data and View Filter
 
-The setting items are the same as "Data Sorting" and "Data display conditions" in [View settings](/view?id=view-settings).  
-"Data display conditions" narrows down the records drawn on the chart.
+The setting items are the same as "Sort data" and "View Filter" in [View settings](/view?id=view-settings).  
+"View Filter" narrows down the records drawn on the chart.
 
 Whatever the sort setting, the rows on the chart are drawn by start date, earliest first, within each group (records with no start date last). The sort setting decides which records are drawn when they are more than "Max records".
 

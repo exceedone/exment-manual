@@ -6,7 +6,7 @@ El flujo de configuración es el siguiente.
 
 1. Abrir la lista de vistas ("Abrir la página")  
 2. Con [Nuevo], elegir el tipo de vista que se quiere crear ("Añadir una vista nueva")  
-3. Rellenar las opciones y guardar con [Enviar]
+3. Rellenar las opciones y hacer clic en [Guardar]
 
 ## Tipos de vista
 Actualmente existen los siguientes tipos.
@@ -416,7 +416,7 @@ Como en el ejemplo de la imagen, en la vista de calendario aparece un encabezado
 - Además, si en la fecha de inicio de la selección de columnas se configura una columna personalizada de tipo "Fecha y hora", la hora del dato aparece al principio del encabezado.  
 
 ## Guardar
-Cuando haya introducido la configuración, haga clic en [Enviar].
+Cuando haya introducido la configuración, haga clic en [Guardar].
 
 ## Vista previa
 En la pantalla de creación o edición de una vista, al hacer clic en el botón [Vista previa], arriba a la derecha de la página, se puede comprobar en otra ventana cómo se ven los datos (lista de datos, Kanban o diagrama de Gantt) con la configuración que se está introduciendo.  
@@ -450,10 +450,10 @@ Nota: Como destino se pueden elegir los usuarios u organizaciones con permiso de
 #### Cómo compartir
 1. Haga clic en el botón "Compartir" de la pantalla de edición de la vista personalizada.  
 Nota: Este botón no aparece al crear una vista nueva.  
-![Pantalla de datos](../ja/img/view/view_share1.png)
+![Pantalla de datos](../img/view/view_share1.png)
 
 2. Aparece el cuadro de diálogo para compartir la vista personalizada.  
-![Pantalla de datos](../ja/img/view/view_share2.png)
+![Pantalla de datos](../img/view/view_share2.png)
 
 3. Añada los usuarios u organizaciones con los que quiere compartir y haga clic en "Enviar". Con esto queda compartida.  
-![Pantalla de datos](../ja/img/view/view_share3.png)
+![Pantalla de datos](../img/view/view_share3.png)

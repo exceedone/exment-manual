@@ -6,7 +6,7 @@ Checks of character types and numbers of digits can be done with the custom colu
 
 > For a validation that simply compares two values, also try the [setting on the screen](/table?id=compare-two-columns).
 
-![Compare two columns](img/table/compare1.png)    
+![Example of Compare 2 columns](img/table/compare1.png)    
 
 ## How to make
 

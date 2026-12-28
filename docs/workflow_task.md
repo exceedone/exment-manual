@@ -122,7 +122,7 @@ Note: While the list is narrowed down, only the tasks that match the conditions 
 ### Free word
 
 Enter text in the box to the right of the "Filter" button and click the search icon.  
-The tasks whose label (the columns set in [Heading display column setting](/table?id=heading-display-column-setting)) contains the text are shown.  
+The tasks whose label (the columns set in [Headline display column setting](/table?id=heading-display-column-setting)) contains the text are shown.  
 You can also search by the ID of the data (for example "#15" or "15").
 
 ### Filter

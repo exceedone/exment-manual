@@ -2,7 +2,7 @@
 This page explains the screen that shows the contents of one record. It opens when you click the data you want to see in the [list of data](/data_grid).  
 It is for everyone who uses data. Attaching files, writing comments, going back to an older version and sharing with others are done on this screen too.
 
-- The data list shows what is specified in [Display column selection](/view?id=display-column-selection) of the view setting.  
+- The data list shows what is specified in [Select view columns](/view?id=display-column-selection) of the view setting.  
 - The data details show the items of the form that matched, following the priority order of the [Form priority settings](/form?id=form-priority-settings).  
 
 The data details screen shows the following four kinds of information.  

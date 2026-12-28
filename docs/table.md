@@ -193,7 +193,7 @@ Set it to NO when you do not want it in the search results, for example for a ta
 ![Custom table screen](img/table/table_detail7.png)
 
 #### Use ID for labels
-- In the search suggestions shown in the search bar, the ID of the data can be put at the head of the label. See [Heading display column setting](/table?id=heading-display-column-setting) for details. The default is NO.  
+- In the search suggestions shown in the search bar, the ID of the data can be put at the head of the label. See [Headline display column setting](/table?id=heading-display-column-setting) for details. The default is NO.  
 
 
 ![Custom table screen](img/table/table_detail8.png)
@@ -336,7 +336,7 @@ The screen changes to the edit screen, where you can change the settings.
 
 - Next, press the [Delete] button at the top right of the edit screen.  
 
-![Custom table screen](img/table/table_delete.png)  
+![The [Delete] button on the edit page of a table](img/table/table_delete.png)  
 
 - A confirmation screen like the image below appears. Enter delete me in the text area and press the [Confirm] button, and the table is deleted.  
 **<span style="color: red; ">Note: however, tables of the following kinds cannot be deleted.<br />- Tables installed by the system<br />- Tables set as the child of a relation</span>**
@@ -368,29 +368,33 @@ Here you make the settings that use several columns of a table (the duplicate ch
 
 
 
-### Composite unique key setting
+<a id="composite-unique-key-setting"></a>
+
+### Compound unique key setting
 When several columns together are made a unique key (a combination that may not be duplicated), saving the same combination of values twice is prevented when new data is added.  
 
 - Select two or three columns whose combination you want to keep from being duplicated.
 - When new data is added, it is an error if, for all the selected columns, the values to be saved are the same as values already saved.  
 
 Example: when "Next scheduled date" and "Name" are the unique key as in the image below, the same name cannot be saved several times for the same next scheduled date.  
-![Custom table screen](img/table/table_extended_setting2.png)
+!["Next scheduled date" and "Name" as the compound unique key](img/table/table_extended_setting2.png)
 
 Note: when you want to prevent duplicates in one column only, set Unique of that column to YES in the [custom column settings](/column).
 
 Note: with a 1:N relation (see [Relation settings in Exment](/relation)), when you set a composite unique key on the child table, the parent table can also be selected as one of the unique keys.  
 This way, duplicates are checked only inside the same parent data.
 
-### Compare two columns
+<a id="compare-two-columns"></a>
+
+### Compare 2 columns
 Two columns are compared when data is created and updated. The data can be saved only when the values of the columns meet the condition you set. When they do not, an error message is shown.  
 You can use it in cases like the following.  
 
 - It can be saved only when the "start date" is on or before the "end date".
-- It can be saved only when the value of "X" is greater than or equal to the value of "Y".
+- It can be saved only when "Amount" is greater than or equal to "Cost".
 - It can be saved only when the "person in charge" and the "checker" are different.
 
-![Compare two columns](img/table/compare1.png)    
+![Example of Compare 2 columns](img/table/compare1.png)    
 
 #### Handling when not entered
 When one or both of the items are not entered, the result depends on the selected condition.  
@@ -420,35 +424,35 @@ However, at present this check is not done at saving. Select two columns whose t
 
 
 
-<a id="headline-display-column-setting"></a>
+<a id="heading-display-column-setting"></a>
 
-### Heading display column setting
+### Headline display column setting
 This setting decides from which columns' values the text (heading) shown in the suggestions of the search bar and in lists of options is made.  
   
 For example, suppose there is a table called "Customer information" like the one below.  
 The customer information table has columns such as "Customer code", "Customer name", "Phone number" and "Email address".  
-![Heading display column setting](img/table/label1.png)    
+![Headline display column setting](img/table/label1.png)    
 
 When you enter a search word in the search bar, search suggestions appear.  
 Suppose you want the suggestions shown like this.  
 "(Customer code) (Customer name)"  
-![Heading display column setting](img/table/label2.png)    
+![Headline display column setting](img/table/label2.png)    
   
 In that case, on the extended settings screen of the custom table, register the columns you want in the heading as follows.  
-![Heading display column setting](img/table/label3.png)  
+!["Customer code" and "Customer name" as the headline columns](img/table/label3.png)  
   
 With this, when you enter text in the search bar at the top of the page, the suggestions appear as follows.  
 The text of a suggestion follows the order of the columns registered from the top on the extended settings screen.  
-![Heading display column setting](img/table/label5.png)  
+![The candidates in the search bar as "customer code, customer name"](img/table/label5.png)  
   
 When you also want to show the "Email address", add the "Email address" column.  
-![Heading display column setting](img/table/label4.png)  
-![Heading display column setting](img/table/label6.png)  
+!["Email address" added to the headline columns](img/table/label4.png)  
+![Headline display column setting](img/table/label6.png)  
   
 The custom table settings also have the item "Use ID as Label".
-![Heading display column setting](img/table/label7.png)  
+![Headline display column setting](img/table/label7.png)  
 When this is YES, the text "#(id)" is added at the head of the label.  
-![Heading display column setting](img/table/label8.png)  
+![Headline display column setting](img/table/label8.png)  
 
 #### Other
 - When this heading display column setting is not registered, the value of the first column of the custom column settings is shown.
@@ -568,7 +572,7 @@ ${value:user_name}&lt;${value:email}&gt;
 
 
 #### Other
-- When this heading display format setting is set, the "Heading display column setting" is not used.
+- When this heading display format setting is set, the "Headline display column setting" is not used.
 
 ## Common problems
 | Problem | Where to look |
@@ -578,7 +582,7 @@ ${value:user_name}&lt;${value:email}&gt;
 | A new table is not in the menu | Did you set "Add Menu" to YES? To add it later, use [Menu](/menu). It appears after you reload the browser |
 | Other users cannot open the table | Did you give rights in a [role group](/role_group), or set "All Users Can View" or a similar option to YES? |
 | The search bar does not find the data | Is "Search Enabled" YES, and is the [search index](/column#search-index) of the column YES? |
-| You want to change the text shown when data is chosen | [Heading display column setting](#heading-display-column-setting) |
+| You want to change the text shown when data is chosen | [Headline display column setting](#heading-display-column-setting) |
 
 ## Next
 - [Custom columns](/column)

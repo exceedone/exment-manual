@@ -11,15 +11,15 @@ It is for the people who apply and approve. The administrator must do the [workf
 
 ## Workflow implementation
 1. When you open data, the current status and the working users / organizations who take the next action are displayed.
-![Workflow screen](img/workflow/workflow_data2.png)  
+!["Current Status" and "Current Work Users" on the data detail page](img/workflow/workflow_data2.png)  
 
 
 2. When the login user has permission to take the next action, action buttons (for example [Apply], [Approve]) are displayed at the top right of the page.  
-![Workflow screen](img/workflow/workflow_data1.png)  
+![The [Apply] button at the top right of the data detail page](img/workflow/workflow_data1.png)  
 
 
 3. Click a button. The confirmation dialog for executing the action is displayed.  
-![Workflow screen](img/workflow/workflow_data3.png)  
+![The dialog that confirms the action](img/workflow/workflow_data3.png)  
 
    | Item | What it is |
    | --- | --- |
@@ -33,7 +33,7 @@ It is for the people who apply and approve. The administrator must do the [workf
 5. When the action is executed, the "current status" and the "current working users" change.  
 Note: depending on the workflow settings, a key mark is shown on the "current status". In that case, the data is locked and cannot be edited or deleted.
 
-![Workflow screen](img/workflow/workflow_data4.png)  
+![The detail page after applying: the status is "Applying" with a lock mark](img/workflow/workflow_data4.png)  
 
 Note: from v7.1.0, you can also execute the action of several data checked in the data list at once. For details, see [Data list tools](/data_grid_tools?id=run-workflow).
 

@@ -6,7 +6,7 @@ Der Ablauf der Einstellung ist wie folgt.
 
 1. Die Liste der Ansichten öffnen („Seite öffnen“)  
 2. Mit [Neu] die Art der Ansicht wählen, die Sie anlegen möchten („Neue Ansicht hinzufügen“)  
-3. Die Einstellungen eingeben und mit [Absenden] speichern
+3. Die Einstellungen eingeben und auf [Speichern] klicken
 
 ## Arten von Ansichten
 Zurzeit gibt es die folgenden Arten.
@@ -416,7 +416,7 @@ Wie im Beispiel des Bildes erscheint in der Kalenderansicht beim Datum der Daten
 - Wenn als Startdatum unter „Anzeigespalten auswählen“ eine benutzerdefinierte Spalte vom Typ „Datum und Uhrzeit“ eingestellt ist, steht außerdem die Uhrzeit der Daten am Anfang der Überschrift.  
 
 ## Speichern
-Wenn Sie die Einstellungen eingegeben haben, klicken Sie auf [Absenden].
+Wenn Sie die Einstellungen eingegeben haben, klicken Sie auf [Speichern].
 
 ## Vorschau
 Wenn Sie im Bildschirm zum Anlegen oder Bearbeiten einer Ansicht oben rechts auf die Schaltfläche [Vorschau] klicken, sehen Sie in einem anderen Fenster, wie die Daten mit den gerade eingegebenen Einstellungen aussehen (Datenliste, Kanban, Gantt-Diagramm).  
@@ -450,10 +450,10 @@ Sie teilen eine angelegte benutzerdefinierte Ansicht mit anderen Benutzern und O
 #### So teilen Sie
 1. Klicken Sie im Bearbeitungsbildschirm der benutzerdefinierten Ansicht auf die Schaltfläche „Teilen“.  
 ※ Beim neuen Anlegen erscheint diese Schaltfläche nicht.  
-![Datenbildschirm](../ja/img/view/view_share1.png)
+![Datenbildschirm](../img/view/view_share1.png)
 
 2. Der Dialog zum Teilen der benutzerdefinierten Ansicht erscheint.  
-![Datenbildschirm](../ja/img/view/view_share2.png)
+![Datenbildschirm](../img/view/view_share2.png)
 
 3. Fügen Sie die Benutzer oder Organisationen hinzu, mit denen Sie teilen möchten, und klicken Sie auf „Absenden“. Damit ist die Ansicht geteilt.  
-![Datenbildschirm](../ja/img/view/view_share3.png)
+![Datenbildschirm](../img/view/view_share3.png)

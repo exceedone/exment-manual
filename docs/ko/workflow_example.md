@@ -25,7 +25,7 @@
 
 ### Step1.상태 설정
 
-![워크플로 화면](../img/workflow/workflow_status1.png)  
+![워크플로 화면](../img/workflow/workflow_example_status1.png)  
 
 - **워크플로 표시 이름** : 임의의 이름
 
@@ -44,7 +44,7 @@
 
 ### Step2.액션 설정
 
-![워크플로 화면](../img/workflow/workflow_action0.png)  
+![워크플로 화면](../img/workflow/workflow_example_action0.png)  
 
 - **액션 설정 1번째 행**  
 액션 이름: "신청"  
