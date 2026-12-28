@@ -75,6 +75,12 @@
 .vp-doc svg.flow text.left { text-anchor: start; }
 .vp-doc svg.flow .line { fill: none; stroke: var(--vp-c-text-2); stroke-width: 1.5; }
 .vp-doc svg.flow .head { fill: var(--vp-c-text-2); }
+/* a tall figure for phones; it takes the place of the wide one (.has-tall), if the page has one */
+.vp-doc svg.flow-tall { display: none; width: 100%; max-width: 420px; height: auto; margin: 16px auto; font-family: var(--vp-font-family-base); }
+@media (max-width: 559px) {
+  .vp-doc .has-tall, .vp-doc svg.flow.has-tall { display: none; }
+  .vp-doc svg.flow-tall { display: block; }
+}
 
 /* the button over a video that starts muted (theme/index.ts addSoundButtons) */
 .vp-doc .video-sound-box { position: relative; display: inline-block; max-width: 100%; }

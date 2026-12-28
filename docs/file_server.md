@@ -21,7 +21,7 @@ Note: This feature is available in Exment v7.2.1 or later.
 </svg>
 
 ## Getting started
-File sharing is off at first. When a system administrator turns "File sharing" on in "Admin Setting" > "[Feature Management](/feature)", "File sharing" appears in the side menu. Who may use it (role groups) is also chosen in Feature Management.
+File sharing is off at first. When a system administrator turns "File sharing" on in "Settings: System" ("Admin Setting" on sites used since older versions) → "[Feature Management](/feature)", "File sharing" appears in the side menu. Who may use it (role groups) is also chosen in Feature Management.
 
 ![A workspace (Japanese screen)](ja/img/file_server/file_server_workspace.png)
 

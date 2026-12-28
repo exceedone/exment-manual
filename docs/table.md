@@ -2,15 +2,16 @@
 In Exment, data is kept and managed in "custom tables". You make a table for each thing you want to manage, such as customers, quotations and tasks.  
 This page explains how to make, change and delete a table, and the settings of each table (the features that can be used with its data, permissions and so on).
 
-- When you make a table for the first time: read "Create New" → "Details of setting items" → "Save" below, in this order.
-- Settings that use several columns, such as the duplicate check and the text shown in search suggestions: see "Extended settings" below.
+- **When you make a table for the first time**: follow [Example: make a customer table](#example-make-a-customer-table) below.
+- To look up what an item means: [Details of setting items](#details-of-setting-items)
+- Settings that use several columns, such as the duplicate check and the text shown in search suggestions: [Extended settings](#extended-settings)
 
 Tables are made by system administrators, and by people who have the "Table" permission in a role group.
 
 ## How tables, columns, forms and views fit together
 A table has columns, forms and views. After you make a table, set them up in this order.
 
-<svg class="flow" viewBox="0 0 760 300" role="img" aria-label="How a table, its columns, forms, views and data fit together">
+<svg class="flow has-tall" viewBox="0 0 760 300" role="img" aria-label="How a table, its columns, forms, views and data fit together">
 <title>A table holds columns. A form places columns on the entry screen, a view places columns on the list. Data entered with a form is seen in a view</title>
 <defs><marker id="tb1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="head" d="M0 0L10 5L0 10z"/></marker></defs>
 <rect class="box group" x="10" y="10" width="300" height="280" rx="10"/><text class="left" x="26" y="32">Custom table (e.g. Customer)</text>
@@ -24,7 +25,7 @@ A table has columns, forms and views. After you make a table, set them up in thi
 <text class="sub" x="380" y="142">enter</text>
 <path class="line" marker-end="url(#tb1)" d="M290 250H448"/>
 <text class="sub" x="370" y="266">see</text>
-</svg>
+</svg><svg class="flow-tall" viewBox="0 0 360 381" role="img" aria-label="How a table works"><rect width="360" height="381" rx="12" fill="#ffffff"/><rect x="14" y="14" width="332" height="80" rx="10" fill="#eef4ff" stroke="#127f8e" stroke-width="1.5"/><text x="26" y="39" font-size="16" fill="#0f2150" font-weight="700">Custom form</text><text x="26" y="61" font-size="14" fill="#0f172a">The entry screen</text><text x="26" y="82" font-size="14" fill="#0f172a">Which columns, in which order</text><path d="M180 97V109" stroke="#0f2150" stroke-width="2.5" fill="none"/><path d="M173 107h14l-7 9z" fill="#0f2150"/><text x="194" y="111.0" font-size="14" fill="#0f2150" font-weight="700">Enter</text><rect x="14" y="118" width="332" height="59" rx="10" fill="#eef4ff" stroke="#1d5fd6" stroke-width="1.5"/><text x="26" y="143" font-size="16" fill="#0f2150" font-weight="700">Custom table (e.g. Customer)</text><text x="26" y="165" font-size="14" fill="#0f172a">Where the data is kept</text><rect x="14" y="183" width="161" height="80" rx="10" fill="#eef4ff" stroke="#1d5fd6" stroke-width="1.5"/><text x="26" y="208" font-size="16" fill="#0f2150" font-weight="700">Custom column</text><text x="26" y="230" font-size="14" fill="#0f172a">Items such as</text><text x="26" y="251" font-size="14" fill="#0f172a">name and phone</text><rect x="185" y="183" width="161" height="80" rx="10" fill="#eef4ff" stroke="#1d5fd6" stroke-width="1.5"/><text x="197" y="208" font-size="16" fill="#0f2150" font-weight="700">Data</text><text x="197" y="230" font-size="14" fill="#0f172a">One customer each</text><text x="197" y="251" font-size="14" fill="#0f172a">(1 row = 1 record)</text><path d="M180 266V278" stroke="#0f2150" stroke-width="2.5" fill="none"/><path d="M173 276h14l-7 9z" fill="#0f2150"/><text x="194" y="280.0" font-size="14" fill="#0f2150" font-weight="700">See</text><rect x="14" y="287" width="332" height="80" rx="10" fill="#eef4ff" stroke="#127f8e" stroke-width="1.5"/><text x="26" y="312" font-size="16" fill="#0f2150" font-weight="700">Custom view</text><text x="26" y="334" font-size="14" fill="#0f172a">The list screen</text><text x="26" y="355" font-size="14" fill="#0f172a">Which columns, on which conditions</text></svg>
 
 | Order | Setting | Page |
 | --- | --- | --- |
@@ -39,20 +40,52 @@ A table has columns, forms and views. After you make a table, set them up in thi
 > For common work, a [template](/template) saves you from building it from scratch.
 
 ## Example: make a customer table
-1. Open "Custom Table" in the menu on the left and press [New] at the top right.
-2. Enter `customer` in "Table Name" and `Customer` in "Table View Name".
-3. Set "Add Menu" to YES and press [Submit].
-4. After saving, the "Custom Column" screen opens. Add these columns with [New]:
+This example makes a "Customer" table and enters one record.
 
-   | Column name | Column view name | Column type | Other settings |
-   | --- | --- | --- | --- |
-   | `customer_name` | Customer name | One-Line Text | Required; Index Enabled set to YES |
-   | `tel` | Phone | One-Line Text | |
-   | `owner` | Owner | User | Show an "assign to me" button |
+<div><svg class="flow-tall" viewBox="0 0 360 582" role="img" aria-label="Make the first table and enter one record"><rect width="360" height="582" rx="12" fill="#ffffff"/><rect x="14" y="14" width="332" height="80" rx="10" fill="#eef4ff" stroke="#1d5fd6" stroke-width="1.5"/><circle cx="36" cy="34" r="13" fill="#1d5fd6"/><text x="36" y="39" font-size="15" fill="#ffffff" font-weight="700" text-anchor="middle">1</text><text x="58" y="39" font-size="16" fill="#0f2150" font-weight="700">Make a new table</text><text x="58" y="61" font-size="14" fill="#0f172a">"Custom Table" in the left menu</text><text x="58" y="82" font-size="14" fill="#0f172a">→ [New] at the top right</text><path d="M180 97V109" stroke="#0f2150" stroke-width="2.5" fill="none"/><path d="M173 107h14l-7 9z" fill="#0f2150"/><rect x="14" y="118" width="332" height="80" rx="10" fill="#eef4ff" stroke="#1d5fd6" stroke-width="1.5"/><circle cx="36" cy="138" r="13" fill="#1d5fd6"/><text x="36" y="143" font-size="15" fill="#ffffff" font-weight="700" text-anchor="middle">2</text><text x="58" y="143" font-size="16" fill="#0f2150" font-weight="700">Enter the names</text><text x="58" y="165" font-size="14" fill="#0f172a">Table Name: customer</text><text x="58" y="186" font-size="14" fill="#0f172a">Table View Name: Customer</text><path d="M180 201V213" stroke="#0f2150" stroke-width="2.5" fill="none"/><path d="M173 211h14l-7 9z" fill="#0f2150"/><rect x="14" y="222" width="332" height="80" rx="10" fill="#eef4ff" stroke="#1d5fd6" stroke-width="1.5"/><circle cx="36" cy="242" r="13" fill="#1d5fd6"/><text x="36" y="247" font-size="15" fill="#ffffff" font-weight="700" text-anchor="middle">3</text><text x="58" y="247" font-size="16" fill="#0f2150" font-weight="700">Show it in the menu and save</text><text x="58" y="269" font-size="14" fill="#0f172a">Set "Add Menu" to YES</text><text x="58" y="290" font-size="14" fill="#0f172a">→ press [Save]</text><path d="M180 305V317" stroke="#0f2150" stroke-width="2.5" fill="none"/><path d="M173 315h14l-7 9z" fill="#0f2150"/><rect x="14" y="326" width="332" height="80" rx="10" fill="#eef4ff" stroke="#1d5fd6" stroke-width="1.5"/><circle cx="36" cy="346" r="13" fill="#1d5fd6"/><text x="36" y="351" font-size="15" fill="#ffffff" font-weight="700" text-anchor="middle">4</text><text x="58" y="351" font-size="16" fill="#0f2150" font-weight="700">Add columns</text><text x="58" y="373" font-size="14" fill="#0f172a">[New] → customer name, phone ...</text><text x="58" y="394" font-size="14" fill="#0f172a">Column type: "One-Line Text"</text><path d="M180 409V421" stroke="#0f2150" stroke-width="2.5" fill="none"/><path d="M173 419h14l-7 9z" fill="#0f2150"/><rect x="14" y="430" width="332" height="80" rx="10" fill="#eef4ff" stroke="#127f8e" stroke-width="1.5"/><circle cx="36" cy="450" r="13" fill="#127f8e"/><text x="36" y="455" font-size="15" fill="#ffffff" font-weight="700" text-anchor="middle">5</text><text x="58" y="455" font-size="16" fill="#0f2150" font-weight="700">Enter one record</text><text x="58" y="477" font-size="14" fill="#0f172a">"Customer" in the left menu → [New]</text><text x="58" y="498" font-size="14" fill="#0f172a">→ enter the values and [Save]</text><text x="14" y="534" font-size="14" fill="#0f172a">The alphanumeric names and the column</text><text x="14" y="555" font-size="14" fill="#0f172a">types cannot be changed later.</text></svg></div>
 
-5. If you set "Add to the Default Form" and "Add to the Default View" to YES when you add a column, it appears on the entry screen and in the list right away.
-6. Open "Customer" in the menu on the left and add one record with [New].
-7. To change how the list looks, make a [view](/view). Decide who can use it in [role groups](/role_group).
+**1. Open the screen to make a table**
+
+Open "Settings: Data & Screens" → "Custom Table" in the left menu and press [New] at the top right (on sites used since older versions, "Admin Setting" → "Custom Table").
+
+**2. Enter the names**
+
+| Item | Value |
+| --- | --- |
+| Table Name | `customer` (cannot be changed later) |
+| Table View Name | `Customer` |
+
+![The screen to make a custom table: "Table Name" and "Table View Name" at the top](img/table/table_new2.png)
+
+**3. Show it in the menu and save**
+
+Go down the screen, set "Add Menu" to YES and press [Save]. You can leave the other items as they are.  
+After saving, the "Custom Column" screen opens.
+
+**4. Add columns**
+
+Add these columns one by one with [New] at the top right.
+
+| Column name | Column view name | Column type | Other settings |
+| --- | --- | --- | --- |
+| `customer_name` | Customer name | One-Line Text | Required; Index Enabled set to YES |
+| `tel` | Phone | One-Line Text | |
+| `owner` | Owner | User | Show an "assign to me" button |
+
+If you set "Add to the Default Form" and "Add to the Default View" to YES, the column appears on the entry screen and in the list right away.
+
+**5. Enter one record**
+
+Open "Customer" in the left menu and press [New] at the top right. Enter the customer name and so on, and press [Save].  
+When the list has one more row, you are done.
+
+Note: if "Customer" is not in the left menu, reload the browser.
+
+**What to do next**
+
+- Change how the list looks: [Views](/view)
+- Decide who can use it: [Role groups](/role_group)
+- Enter data from Excel or CSV at once: [Import and export of data](/data_import_export)
 
 ## List
 Press "Custom Table" in the menu (the URL is `/table`).
@@ -95,7 +128,7 @@ Tables imported by a template also appear in this list.
 - The table name must be 30 characters or less and must begin with a letter.  
 - It can be decided only when the table is newly made. It cannot be changed after saving.  
 
-> Note: the URLs are for the default without "/admin" (a site newly installed with v7.2.1 or later). If `ADMIN_ROUTE_PREFIX` in `.env` has a value (a site installed with an older version has "admin"), add it after the URL of the site (e.g. `http(s)://(Exment URL)/admin/oauth/token`). For details, see [Change / delete "admin" included in URL](/additional_prefix).
+> Note: the URLs are for the default without "/admin" (a site newly installed with v7.2.1 or later). If `ADMIN_ROUTE_PREFIX` in `.env` has a value (a site installed with an older version has "admin"), add it after the URL of the site (e.g. `http(s)://(Exment URL)/admin/data/user`). For details, see [Change / delete "admin" included in URL](/additional_prefix).
 
 ![Custom table screen](img/table/table_detail1.png)
 
@@ -275,7 +308,7 @@ Example: when you newly make a "Manual" table and select "Admin Setting" as the 
 Note: this item appears only when the table is newly made. To change the notification settings after it is added, do it on the [Notification](/notify) screen.  ![Custom table screen](img/table/table_detail18.png)
 
 ## Save
-- Press the [Submit] button. The settings are saved, and the table is made with them.
+- Press the [Save] button. The settings are saved, and the table is made with them.
 
 - When you newly made a table, the screen changes to the [custom column list screen](/column) after saving.  
 Go on to register custom columns.

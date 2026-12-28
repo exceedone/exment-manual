@@ -73,7 +73,7 @@ Example 3 (XServer): $HOME/domain.com.foobar/exment/
 ## Installation of initial data
 Install Exment by following the guidance on the screen. There are four screens to fill in; the top of each shows where you are, such as "(1/4)". After you press [Execute Install], the "Installing" screen appears and shows the progress (v7.3.0 or later).
 
-<svg class="flow" viewBox="0 0 760 130" role="img" aria-label="The screens of the installation">
+<svg class="flow has-tall" viewBox="0 0 760 130" role="img" aria-label="The screens of the installation">
 <title>Language and time zone, Database Settings, Check System Requirements, Initial Data Installation, then the initial setting screen</title>
 <defs><marker id="qe1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="head" d="M0 0L10 5L0 10z"/></marker></defs>
 <rect class="box" x="10" y="24" width="130" height="72" rx="8"/><text x="75" y="48">1. Language</text><text x="75" y="72">and time zone</text>
@@ -86,11 +86,13 @@ Install Exment by following the guidance on the screen. There are four screens t
 <path class="line" marker-end="url(#qe1)" d="M448 60H470"/>
 <path class="line" marker-end="url(#qe1)" d="M602 60H624"/>
 <text class="sub" x="380" y="118">[Reset] on any screen starts again from 1, the language and time zone</text>
-</svg>
+</svg><svg class="flow-tall" viewBox="0 0 360 508" role="img" aria-label="The install screens"><rect width="360" height="508" rx="12" fill="#ffffff"/><rect x="14" y="14" width="332" height="59" rx="10" fill="#eef4ff" stroke="#1d5fd6" stroke-width="1.5"/><circle cx="36" cy="34" r="13" fill="#1d5fd6"/><text x="36" y="39" font-size="15" fill="#ffffff" font-weight="700" text-anchor="middle">1</text><text x="58" y="39" font-size="16" fill="#0f2150" font-weight="700">Language and time zone</text><text x="58" y="61" font-size="14" fill="#0f172a">Choose, then [Next]</text><path d="M180 76V84" stroke="#0f2150" stroke-width="2.5" fill="none"/><path d="M173 82h14l-7 9z" fill="#0f2150"/><rect x="14" y="93" width="332" height="101" rx="10" fill="#eef4ff" stroke="#1d5fd6" stroke-width="1.5"/><circle cx="36" cy="113" r="13" fill="#1d5fd6"/><text x="36" y="118" font-size="15" fill="#ffffff" font-weight="700" text-anchor="middle">2</text><text x="58" y="118" font-size="16" fill="#0f2150" font-weight="700">Database settings</text><text x="58" y="140" font-size="14" fill="#0f172a">Type, host name, port,</text><text x="58" y="161" font-size="14" fill="#0f172a">database, user name</text><text x="58" y="182" font-size="14" fill="#0f172a">and password</text><path d="M180 197V205" stroke="#0f2150" stroke-width="2.5" fill="none"/><path d="M173 203h14l-7 9z" fill="#0f2150"/><rect x="14" y="214" width="332" height="80" rx="10" fill="#eef4ff" stroke="#1d5fd6" stroke-width="1.5"/><circle cx="36" cy="234" r="13" fill="#1d5fd6"/><text x="36" y="239" font-size="15" fill="#ffffff" font-weight="700" text-anchor="middle">3</text><text x="58" y="239" font-size="16" fill="#0f2150" font-weight="700">Check of the requirements</text><text x="58" y="261" font-size="14" fill="#0f172a">You cannot go on with a ✗</text><text x="58" y="282" font-size="14" fill="#0f172a">You can go on with a ⚠</text><path d="M180 297V305" stroke="#0f2150" stroke-width="2.5" fill="none"/><path d="M173 303h14l-7 9z" fill="#0f2150"/><rect x="14" y="314" width="332" height="80" rx="10" fill="#eef4ff" stroke="#1d5fd6" stroke-width="1.5"/><circle cx="36" cy="334" r="13" fill="#1d5fd6"/><text x="36" y="339" font-size="15" fill="#ffffff" font-weight="700" text-anchor="middle">4</text><text x="58" y="339" font-size="16" fill="#0f2150" font-weight="700">Other settings, initial data</text><text x="58" y="361" font-size="14" fill="#0f172a">Press the install button</text><text x="58" y="382" font-size="14" fill="#0f172a">It takes time: please wait</text><path d="M180 397V405" stroke="#0f2150" stroke-width="2.5" fill="none"/><path d="M173 403h14l-7 9z" fill="#0f2150"/><rect x="14" y="414" width="332" height="80" rx="10" fill="#eef4ff" stroke="#127f8e" stroke-width="1.5"/><text x="26" y="439" font-size="16" fill="#0f2150" font-weight="700">Initial setting</text><text x="26" y="461" font-size="14" fill="#0f172a">Decide the site name and the first</text><text x="26" y="482" font-size="14" fill="#0f172a">administrator (the next page)</text></svg>
 
 ### Open the installation screen
-Open the Exment page in the browser.  
-Example: http(s)://(your site URL)/admin
+Open the URL of the site in the browser. The installation screen appears.  
+Example: `https://example.com/`
+
+> Note: with the zip of 7.1, 7.0 or 6.2, add `/admin` after the URL of the site (example: `https://example.com/admin`).
 
 ### Language and time zone settings
 Decide the language and the time zone. Change them from the initial values if needed, and press [Next].
@@ -138,7 +140,7 @@ This is the "Initial Data Installation" screen.
 ### Installing screen
 When you press [Execute Install], the "Installing" screen appears. The installation goes on in several parts, and the screen shows the progress in this order: "Preparing the files" → "Creating the tables" → "Adding the initial data" → "Finishing". When it is done, the next screen appears by itself.
 
-- If you close the screen or it stops answering, open the URL of this site (with `/admin`) again in **the same browser**: the installation usually goes on from where it stopped. If you open it in another browser, "An install started in another browser is going on." is shown.
+- If you close the screen or it stops answering, open the URL of the site (with the "Value in front of the URLs", if you entered one) again in **the same browser**: the installation usually goes on from where it stopped. If you open it in another browser, "An install started in another browser is going on." is shown.
 - If "The install stopped." is shown, fix the reason, then press [Run again]. The details are written to `storage/logs/laravel.log` on the server. If it stopped while creating the tables, you may have to delete the tables created half way by hand.
 
 ### Setting completed
@@ -156,7 +158,7 @@ Check the following page.
 | "The database you are using is MariaDB, but you have selected MySQL" | Choose "MariaDB" as the Database Type |
 | "Could not connect to the database" | The host name, port, user name and password, and whether the user has rights to the database |
 | "Failed to write the setting file" | The write permission of `.env` and the folders ([File permission settings](/server#file-permission-settings)) |
-| After [Execute Install], the page showed 504 or a similar error | The installation may still be running on the server. Wait a few minutes and open the URL of the site (with `/admin`) again. The reason is also in `storage/logs/laravel.log` |
+| After [Execute Install], the page showed 504 or a similar error | The installation may still be running on the server. Wait a few minutes and open the URL of the site (with the "Value in front of the URLs", if you entered one) again. The reason is also in `storage/logs/laravel.log` |
 | Other errors | [Errors during the installation](/install_error) / [Troubleshooting](/troubleshooting) |
 
 ## Next

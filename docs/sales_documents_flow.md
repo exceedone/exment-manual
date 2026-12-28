@@ -105,7 +105,7 @@ With an "Invoice schedules" record, a **draft** invoice is made on a set day eve
 - When an invoice is made, the person who made the schedule is told in the notices at the top of the screen.
 
 ### Getting started (system administrators)
-1. In "Admin Setting" > "[Feature Management](/feature)", turn on "Sales (CRM / SFA)" and "Invoice schedules", and save. They are off at first.
+1. In "Settings: System" ("Admin Setting" on sites used since older versions) → "[Feature Management](/feature)", turn on "Sales (CRM / SFA)" and "Invoice schedules", and save. They are off at first.
 2. Make sure the server's cron is running ([Scheduled jobs](/scheduled_jobs)).
 3. Put the people who make schedules in the role group "Sales" ([Role groups](/role_group)). "Sales" can see, make and change both "Invoice schedules" and "Invoices". With another role group, give it the permission to make data in these two tables.
 

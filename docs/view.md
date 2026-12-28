@@ -6,7 +6,7 @@ The flow of the setting is as follows.
 
 1. Open the list of views ("Page display")  
 2. With [New], choose the kind of view you want to make ("Add new view")  
-3. Enter the setting items and save with [Submit]
+3. Enter the setting items and save with [Save]
 
 "System views", which everyone can use, are made by system administrators and by people who have the "Table" or "View" setting permission for the table. Personal "user views" can be made by others only when they are turned on (see "View permissions" below).
 
@@ -438,7 +438,7 @@ As in the example of the image, the calendar view shows a heading at the date of
 - Also, when a column whose custom column type is "Date and Time" is set as the start date of the display column selection, the time of the data is shown at the beginning of the heading.  
 
 ## Save
-After entering the settings, click [Submit].
+After entering the settings, click [Save].
 
 ## Preview
 On the screen for creating or editing a view, click the [Preview] button at the top right of the page to check, in a separate window, how the data looks (data list, kanban, gantt chart) with the settings being entered.  
@@ -489,7 +489,7 @@ Say a "Task" table has the columns "Subject", "Owner" (User), "Status" (Select: 
 4. In "Display column selection", add Subject, Owner and Due date.
 5. In "Data display conditions", add the target column "Status", the condition "Equal" and the search value "In progress".
 6. In "Data sort", add the target column "Due date" and "Asending".
-7. Check how it looks with [Preview] at the top right, then press [Submit].
+7. Check how it looks with [Preview] at the top right, then press [Save].
 8. On the data list screen, switch the view at the top right to "Tasks in progress".
 
 ## Common problems

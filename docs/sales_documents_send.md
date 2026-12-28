@@ -3,7 +3,7 @@ Send issued quotes, invoices, delivery notes, receipts and other documents to yo
 This page is for people who send documents, and for system administrators who turn the feature on.
 
 Note: This feature is available in Exment v7.3.3 or later.  
-Note: It is off at first. A system administrator turns on both "Document layouts" and "Send documents by mail" in "Admin Setting" > "[Feature Management](/feature)".  
+Note: It is off at first. A system administrator turns on both "Document layouts" and "Send documents by mail" in "Settings: System" ("Admin Setting" on sites used since older versions) → "[Feature Management](/feature)".  
 Note: Only documents **issued** from the "Documents" button can be sent. A document only previewed cannot.
 
 ## The flow

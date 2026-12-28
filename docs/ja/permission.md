@@ -9,7 +9,7 @@ Exment で「誰が・何を・どこまで操作できるか」を決めるし�
 ユーザーと組織を**役割グループ**に登録し、役割グループで**システム・テーブル・プラグイン**の権限を設定します。  
 これとは別に、**データ 1 件ごと**に、ユーザーや組織へ共有することもできます。
 
-<svg class="flow" viewBox="0 0 760 360" role="img" aria-label="ユーザー・組織・役割グループと権限の関係の図">
+<svg class="flow has-tall" viewBox="0 0 760 360" role="img" aria-label="ユーザー・組織・役割グループと権限の関係の図">
 <title>ユーザーは組織に所属し、ユーザーと組織は役割グループに登録する。役割グループはシステム・テーブル・プラグインの権限を持つ。データの共有は、データ 1 件ごとにユーザーや組織へ直接設定する</title>
 <defs><marker id="pm1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="head" d="M0 0L10 5L0 10z"/></marker></defs>
 <rect class="box" x="10" y="40" width="160" height="70" rx="8"/><text x="90" y="66">ユーザー</text><text class="sub" x="90" y="88">山田さん・佐藤さん</text>
@@ -26,7 +26,7 @@ Exment で「誰が・何を・どこまで操作できるか」を決めるし�
 <path class="line" marker-end="url(#pm1)" d="M440 155C480 155 480 200 518 200"/>
 <rect class="box group" x="250" y="270" width="500" height="80" rx="10"/><text x="500" y="296">データの共有（データ 1 件ごと）</text><text class="sub" x="500" y="320">「この見積だけ、経理部に閲覧可能で共有する」</text>
 <path class="line" marker-end="url(#pm1)" d="M90 240V310H248"/>
-</svg>
+</svg><svg class="flow-tall" viewBox="0 0 360 450" role="img" aria-label="権限の 3 つの単位。システム全体、テーブル単位、データ単位。ユーザーと組織を役割グループに入れて、システムとテーブルの権限を付ける。データは 1 件ごとに共有できる。"><rect width="360" height="450" rx="12" fill="#ffffff"/><rect x="14" y="14" width="161" height="59" rx="10" fill="#eef4ff" stroke="#1d5fd6" stroke-width="1.5"/><text x="26" y="39" font-size="16" fill="#0f2150" font-weight="700">ユーザー</text><text x="26" y="61" font-size="14" fill="#0f172a">社員など</text><rect x="185" y="14" width="161" height="59" rx="10" fill="#eef4ff" stroke="#127f8e" stroke-width="1.5"/><text x="197" y="39" font-size="16" fill="#0f2150" font-weight="700">組織</text><text x="197" y="61" font-size="14" fill="#0f172a">営業部など</text><path d="M180 76V88" stroke="#0f2150" stroke-width="2.5" fill="none"/><path d="M173 86h14l-7 9z" fill="#0f2150"/><text x="194" y="90.0" font-size="14" fill="#0f2150" font-weight="700">登録する</text><rect x="14" y="97" width="332" height="80" rx="10" fill="#eef4ff" stroke="#1d5fd6" stroke-width="1.5"/><text x="26" y="122" font-size="16" fill="#0f2150" font-weight="700">役割グループ</text><text x="26" y="144" font-size="14" fill="#0f172a">例：営業グループ</text><text x="26" y="165" font-size="14" fill="#0f172a">権限をまとめて付ける</text><path d="M180 180V192" stroke="#0f2150" stroke-width="2.5" fill="none"/><path d="M173 190h14l-7 9z" fill="#0f2150"/><text x="194" y="194.0" font-size="14" fill="#0f2150" font-weight="700">権限を付ける</text><rect x="14" y="201" width="332" height="59" rx="10" fill="#eef4ff" stroke="#127f8e" stroke-width="1.5"/><text x="26" y="226" font-size="16" fill="#0f2150" font-weight="700">(1) システム全体</text><text x="26" y="248" font-size="14" fill="#0f172a">ログインユーザーの管理 など</text><rect x="14" y="268" width="332" height="59" rx="10" fill="#eef4ff" stroke="#127f8e" stroke-width="1.5"/><text x="26" y="293" font-size="16" fill="#0f2150" font-weight="700">(2) テーブル単位</text><text x="26" y="315" font-size="14" fill="#0f172a">「顧客」の全データを編集 など</text><rect x="14" y="349" width="332" height="80" rx="10" fill="#ffffff" stroke="#0f2150" stroke-width="1.5" stroke-dasharray="5 4"/><text x="26" y="374" font-size="16" fill="#0f2150" font-weight="700">(3) データ単位</text><text x="26" y="396" font-size="14" fill="#0f172a">データの画面の「共有」で、</text><text x="26" y="417" font-size="14" fill="#0f172a">この 1 件だけを見せる など</text></svg>
 
 権限は、次の 3 つの単位で管理します。詳しくは、下記の「権限の管理単位」をご覧ください。
 

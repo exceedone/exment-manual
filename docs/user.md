@@ -51,7 +51,7 @@ The list of the users now registered in the system is shown.
 ### Add new user
 1. On the "User" list screen, click the [New] button at the top right.
 2. Enter "User Code", "User Name" and "Email". These three are required.
-3. If needed, fill in the affiliation, role group and login settings below, and click [Submit].
+3. If needed, fill in the affiliation, role group and login settings below, and click [Save].
 
 > A person who is not a system administrator needs "Edit data" for "User" under "Master permission setting" of a role group to add or change users ([Role group / Authority setting](/role_group)).
 ![User screen](img/user/user_new1.png)
@@ -69,7 +69,7 @@ When "Login Authorization Granted" is YES, the user can be made as a login user.
 For how to set it, see [Login user management](#login-user-management) below.
 
 ### Save
-After entering the settings, click [Submit].
+After entering the settings, click [Save].
 
 ### Edit
 To edit a user, click the [Edit] link of that row.  
@@ -137,7 +137,7 @@ On the list screen, click the [Edit] link of a user whose "Login User Setting" c
 
 Change "Login Authorization Granted" to NO.  
 ![Login user screen](img/user/loginuser_remove.png)  
-Then click [Submit].  
+Then click [Save].  
 
 
 ### Bulk import of login user information
@@ -259,7 +259,7 @@ Note: in the example of the image, "user code" is View Only, and "user name" and
 1. Click [New] under "User" in the left menu.
 2. Enter `u0123` as "User Code", "Hanako Yamada" as "User Name", and the email address.
 3. Choose "Sales" in "Affiliation settings" and "Sales group" in the role group setting.
-4. Set "Login Authorization Granted" to YES and "Auto-Create Password" to YES, and click [Submit].
+4. Set "Login Authorization Granted" to YES and "Auto-Create Password" to YES, and click [Save].
 5. Ms Yamada gets an email with the password. She logs in with her email address (or user code) and the password.
 
 If the mail setting is not done yet, set "Auto-Create Password" to NO, enter a password and tell it to her yourself. Setting "Change Password at First Login" to YES is safer.

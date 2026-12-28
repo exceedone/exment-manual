@@ -1,5 +1,7 @@
 # Paquete de gestión de contratos
-Un paquete para gestionar los contratos de la empresa (contratos con socios comerciales, arrendamientos, mantenimiento, licencias de software, etc.) y sus modificaciones y anexos (Exment 7.4). Se añade cuando pone "Contratos" en "Usar" en "Configuración de administración" → "Gestión de funciones". Para saber cómo añadirlo, actualizarlo y deshacerlo, vea [Paquetes](/es/pack).
+> **Este paquete todavía no se ha publicado.** No se puede usar con la versión actual, Exment 7.3.
+
+Un paquete para gestionar los contratos de la empresa (contratos con socios comerciales, arrendamientos, mantenimiento, licencias de software, etc.) y sus modificaciones y anexos. Se añade cuando pone "Contratos" en "Usar" en "Configuración de administración" → "Gestión de funciones". Para saber cómo añadirlo, actualizarlo y deshacerlo, vea [Paquetes](/es/pack).
 
 ## Lo que añade
 | Tabla | Contenido |

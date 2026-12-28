@@ -1,16 +1,22 @@
 # インストールの流れ
-Exment を自社のサーバーにインストールし、使い始めるまでの流れです。  
+Exment を自社のサーバーにインストールし、最初のデータを入れるまでの流れです。  
 初めて Exment をインストールするインフラ担当者・管理者向けのページです。全体は 4 つの手順に分かれます。
+
+<div class="has-tall">
 
 ![Exment を使い始めるまで](img/quickstart/quickstart_first1.png)
 
+</div>
+
+<div><svg class="flow-tall" viewBox="0 0 360 561" role="img" aria-label="使い始めるまでの 5 つの手順。1 インストール、2 初期設定、3 テーブルと列を作る、4 ユーザーと権限を決める、5 データを入れて使う。"><rect width="360" height="561" rx="12" fill="#ffffff"/><rect x="14" y="14" width="332" height="80" rx="10" fill="#eef4ff" stroke="#1d5fd6" stroke-width="1.5"/><circle cx="36" cy="34" r="13" fill="#1d5fd6"/><text x="36" y="39" font-size="15" fill="#ffffff" font-weight="700" text-anchor="middle">1</text><text x="58" y="39" font-size="16" fill="#0f2150" font-weight="700">インストール</text><text x="58" y="61" font-size="14" fill="#0f172a">サーバーにインストールする</text><text x="58" y="82" font-size="14" fill="#0f172a">（インフラ担当者）</text><path d="M180 97V109" stroke="#0f2150" stroke-width="2.5" fill="none"/><path d="M173 107h14l-7 9z" fill="#0f2150"/><rect x="14" y="118" width="332" height="80" rx="10" fill="#eef4ff" stroke="#1d5fd6" stroke-width="1.5"/><circle cx="36" cy="138" r="13" fill="#1d5fd6"/><text x="36" y="143" font-size="15" fill="#ffffff" font-weight="700" text-anchor="middle">2</text><text x="58" y="143" font-size="16" fill="#0f2150" font-weight="700">初期設定</text><text x="58" y="165" font-size="14" fill="#0f172a">サイト名と、最初の管理者を</text><text x="58" y="186" font-size="14" fill="#0f172a">決める（管理者）</text><path d="M180 201V213" stroke="#0f2150" stroke-width="2.5" fill="none"/><path d="M173 211h14l-7 9z" fill="#0f2150"/><rect x="14" y="222" width="332" height="80" rx="10" fill="#eef4ff" stroke="#127f8e" stroke-width="1.5"/><circle cx="36" cy="242" r="13" fill="#127f8e"/><text x="36" y="247" font-size="15" fill="#ffffff" font-weight="700" text-anchor="middle">3</text><text x="58" y="247" font-size="16" fill="#0f2150" font-weight="700">テーブルと列を作る</text><text x="58" y="269" font-size="14" fill="#0f172a">入れたいデータの表を作る</text><text x="58" y="290" font-size="14" fill="#0f172a">（管理者）</text><path d="M180 305V317" stroke="#0f2150" stroke-width="2.5" fill="none"/><path d="M173 315h14l-7 9z" fill="#0f2150"/><rect x="14" y="326" width="332" height="80" rx="10" fill="#eef4ff" stroke="#1d5fd6" stroke-width="1.5"/><circle cx="36" cy="346" r="13" fill="#1d5fd6"/><text x="36" y="351" font-size="15" fill="#ffffff" font-weight="700" text-anchor="middle">4</text><text x="58" y="351" font-size="16" fill="#0f2150" font-weight="700">ユーザーと権限を決める</text><text x="58" y="373" font-size="14" fill="#0f172a">だれが見られるか、直せるか</text><text x="58" y="394" font-size="14" fill="#0f172a">（管理者）</text><path d="M180 409V421" stroke="#0f2150" stroke-width="2.5" fill="none"/><path d="M173 419h14l-7 9z" fill="#0f2150"/><rect x="14" y="430" width="332" height="59" rx="10" fill="#eef4ff" stroke="#127f8e" stroke-width="1.5"/><circle cx="36" cy="450" r="13" fill="#127f8e"/><text x="36" y="455" font-size="15" fill="#ffffff" font-weight="700" text-anchor="middle">5</text><text x="58" y="455" font-size="16" fill="#0f2150" font-weight="700">データを入れて使う</text><text x="58" y="477" font-size="14" fill="#0f172a">ユーザーが登録・検索する</text><text x="14" y="513" font-size="14" fill="#0f172a">まず 1 人で試すなら、4 はあとでも</text><text x="14" y="534" font-size="14" fill="#0f172a">かまいません。</text></svg></div>
+
 > **サーバーを用意せずに使いたい場合**  
-> インストール不要で使える **Exment SaaS** もあります（上の図の 01・02 は不要です）。まず試してみたい場合は、[デモ](https://exment.net/demo-env/)をご利用ください。詳しくは[料金・サポート](https://exment.net/plan/)をご覧ください。
+> インストール不要で使える **Exment SaaS** もあります（サーバーの準備とインストールは不要です）。まず試してみたい場合は、[デモ](https://exment.net/demo-env/)をご利用ください。詳しくは[料金・サポート](https://exment.net/plan/)をご覧ください。
 
 ## インストール方法を選ぶ
 どのインストール方法でも、最後は同じ「インストール画面」と「初期設定」に進みます。
 
-<svg class="flow" viewBox="0 0 760 330" role="img" aria-label="Exment のインストール方法の図">
+<svg class="flow has-tall" viewBox="0 0 760 330" role="img" aria-label="Exment のインストール方法の図">
 <title>かんたんインストール・レンタルサーバー用のインストーラー・手動インストール・Docker のいずれかでインストールすると、インストール画面、初期設定と進んで使い始める。Exment SaaS はインストール不要で使い始める</title>
 <defs><marker id="qs1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="head" d="M0 0L10 5L0 10z"/></marker></defs>
 <rect class="box" x="10" y="10" width="220" height="56" rx="8"/><text x="120" y="30">かんたんインストール</text><text class="sub" x="120" y="50">zip を配置して画面で進める</text>
@@ -28,7 +34,7 @@ Exment を自社のサーバーにインストールし、使い始めるまで�
 <path class="line" marker-end="url(#qs1)" d="M480 148H528"/>
 <path class="line" marker-end="url(#qs1)" d="M630 148H658"/>
 <path class="line" marker-end="url(#qs1)" d="M230 307H705V198"/>
-</svg>
+</svg><svg class="flow-tall" viewBox="0 0 360 553" role="img" aria-label="インストール方法の選び方。自社でサーバーを持たないなら Exment SaaS。レンタルサーバーで SSH を使わないならレンタルサーバー用のかんたんインストール。コンテナで動かすなら Docker。バージョンを指定するかコマンドで入れるなら手動インストール。どれでもなければかんたんインストール。"><rect width="360" height="553" rx="12" fill="#ffffff"/><text x="14" y="28" font-size="15" fill="#0f2150" font-weight="700">サーバーを自社で持たない</text><rect x="14" y="36" width="332" height="59" rx="10" fill="#eef4ff" stroke="#127f8e" stroke-width="1.5"/><text x="26" y="61" font-size="16" fill="#0f2150" font-weight="700">→ Exment SaaS</text><text x="26" y="83" font-size="14" fill="#0f172a">インストールは不要</text><text x="14" y="121" font-size="15" fill="#0f2150" font-weight="700">レンタルサーバーで、SSH を使わない</text><rect x="14" y="129" width="332" height="59" rx="10" fill="#eef4ff" stroke="#127f8e" stroke-width="1.5"/><text x="26" y="154" font-size="16" fill="#0f2150" font-weight="700">→ レンタルサーバー用</text><text x="26" y="176" font-size="14" fill="#0f172a">ファイル 1 つをアップロード</text><text x="14" y="214" font-size="15" fill="#0f2150" font-weight="700">コンテナで動かしたい</text><rect x="14" y="222" width="332" height="59" rx="10" fill="#eef4ff" stroke="#127f8e" stroke-width="1.5"/><text x="26" y="247" font-size="16" fill="#0f2150" font-weight="700">→ Docker</text><text x="26" y="269" font-size="14" fill="#0f172a">ローカルで試すときにも</text><text x="14" y="307" font-size="15" fill="#0f2150" font-weight="700">バージョンの指定・コマンドで入れる</text><rect x="14" y="315" width="332" height="59" rx="10" fill="#eef4ff" stroke="#127f8e" stroke-width="1.5"/><text x="26" y="340" font-size="16" fill="#0f2150" font-weight="700">→ 手動インストール</text><text x="26" y="362" font-size="14" fill="#0f172a">composer とコマンド</text><text x="14" y="400" font-size="15" fill="#0f2150" font-weight="700">どれでもない・迷ったとき</text><rect x="14" y="408" width="332" height="59" rx="10" fill="#eef4ff" stroke="#1d5fd6" stroke-width="1.5"/><text x="26" y="433" font-size="16" fill="#0f2150" font-weight="700">→ かんたんインストール</text><text x="26" y="455" font-size="14" fill="#0f172a">zip を置いて、画面で進める</text><path d="M180 470V482" stroke="#0f2150" stroke-width="2.5" fill="none"/><path d="M173 480h14l-7 9z" fill="#0f2150"/><text x="14" y="505" font-size="14" fill="#0f172a">サーバーに入れる方法は、最後は同じ</text><text x="14" y="526" font-size="14" fill="#0f172a">「インストール画面」→「初期設定」です。</text></svg>
 
 | 用途 | インストール方法 | 手順 |
 |---|---|---|
@@ -77,11 +83,22 @@ Exment は、PHP が動作する Web サーバーとデータベースがあれ�
 詳しくは[初期設定](/ja/first_setting)をご覧ください。
 
 ## 4. 使い始める
-1. **最初に行うこと（すべてのサイトで必要）**：[タスクスケジュール](/ja/additional_task_schedule)（cron）を設定してください。設定すると、通知・スケジュール・自動バックアップなどが動作します。
-2. [セキュリティチェック](/ja/security_check)と[チューニング](/ja/tuning)で、セキュリティとパフォーマンスの設定を確認します。
-3. メールを送信する場合は、[メール送信設定](/ja/mailsend_setting)を行い、テストメールを送信します。
-4. [機能の管理](/ja/feature)で、使用する機能と、無料の公式プラグイン（プロジェクト管理・サポートデスク・Groupware）を選択します。
-5. 業務に合わせて、[テーブル](/ja/table)・[フォーム](/ja/form)・[ビュー](/ja/view)を作成します。
+
+### まず、データを 1 件入れてみる
+[例：顧客のテーブルを作る](/ja/table?id=例：顧客のテーブルを作る)のとおりに進めると、テーブルを 1 つ作り、データを 1 件入れるところまでできます。
+
+一般的な業務（顧客管理・申請など）であれば、[テンプレート](/ja/template)をインポートする方法もあります。
+
+### みんなで使い始める前に
+
+| すること | 必要なサイト | ページ |
+|---|---|---|
+| タスクスケジュール（cron）を設定する。通知・スケジュール・自動バックアップなどが動作します | すべて | [タスクスケジュール](/ja/additional_task_schedule) |
+| セキュリティとパフォーマンスの設定を確認する | すべて | [セキュリティチェック](/ja/security_check)・[チューニング](/ja/tuning) |
+| メール送信を設定し、テストメールを送信する | メールを送信する場合 | [メール送信設定](/ja/mailsend_setting) |
+| ユーザーを登録し、権限を決める | 2 人以上で使う場合 | [ユーザー](/ja/user)・[役割・権限の概要](/ja/permission) |
+| 使用する機能と、無料の公式プラグイン（プロジェクト管理・サポートデスク・Groupware）を選択する | 必要な場合 | [機能の管理](/ja/feature) |
+| 業務に合わせて、テーブル・フォーム・ビューを作成する | すべて | [テーブル](/ja/table)・[フォーム](/ja/form)・[ビュー](/ja/view) |
 
 その他の設定（ファイルの保存先・キューなど）は、[追加設定](/ja/quickstart_more)をご覧ください。
 
@@ -96,5 +113,6 @@ Exment は、PHP が動作する Web サーバーとデータベースがあれ�
 - インストールやサーバー構築についての個別のお問い合わせは、無償では承っておりません。個別対応をご希望の場合は、[有償サポート](https://exment.net/plan/)をご利用ください。
 
 ## 次のページ
-- [サーバー設定](/ja/server)
-- [かんたんインストール](/ja/quickstart_easy)
+- まだサーバーがない：[サーバー設定](/ja/server)
+- サーバーはある：[かんたんインストール](/ja/quickstart_easy)
+- インストールは終わった：[初期設定](/ja/first_setting) → [例：顧客のテーブルを作る](/ja/table?id=例：顧客のテーブルを作る)

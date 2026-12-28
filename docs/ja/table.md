@@ -3,13 +3,14 @@ Exment では、データを「カスタムテーブル」（表）に格納し�
 このページでは、テーブルの作成・編集・削除の方法と、テーブルごとの設定（データで使える機能・権限など）について説明します。  
 テーブルを作成できるのは、システム管理者と、役割グループで「テーブル」の権限を持つユーザーです。
 
-- 初めてテーブルを作成する場合：下の「新規作成」→「設定項目の詳細」→「保存」の順にご覧ください。
-- 重複チェックや検索候補に表示する文言など、複数の列を使う設定：下の「拡張設定」をご覧ください。
+- **初めてテーブルを作成する場合**：下の[例：顧客のテーブルを作る](?id=例：顧客のテーブルを作る)のとおりに進めてください。
+- 各項目の意味を調べる場合：[設定項目の詳細](?id=設定項目の詳細)
+- 重複チェックや検索候補に表示する文言など、複数の列を使う設定：[拡張設定](?id=拡張設定)
 
 ## テーブル・列・フォーム・ビューの関係
 1 つのテーブルには、列・フォーム・ビューが関連付いています。テーブルを作成したら、次の順に設定します。
 
-<svg class="flow" viewBox="0 0 760 300" role="img" aria-label="テーブルと列・フォーム・ビュー・データの関係">
+<svg class="flow has-tall" viewBox="0 0 760 300" role="img" aria-label="テーブルと列・フォーム・ビュー・データの関係">
 <title>テーブルの中に列があり、フォームは列を並べた入力画面、ビューは列を並べた一覧画面。フォームで入力したデータを、ビューで閲覧できる</title>
 <defs><marker id="tb1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="head" d="M0 0L10 5L0 10z"/></marker></defs>
 <rect class="box group" x="10" y="10" width="300" height="280" rx="10"/><text class="left" x="26" y="32">カスタムテーブル（例：顧客）</text>
@@ -23,7 +24,7 @@ Exment では、データを「カスタムテーブル」（表）に格納し�
 <text class="sub" x="380" y="142">入力</text>
 <path class="line" marker-end="url(#tb1)" d="M290 250H448"/>
 <text class="sub" x="370" y="266">閲覧</text>
-</svg>
+</svg><svg class="flow-tall" viewBox="0 0 360 381" role="img" aria-label="テーブルのしくみ。フォームから入力したデータがテーブルにたまり、ビューで一覧として見る。テーブルの項目が列。"><rect width="360" height="381" rx="12" fill="#ffffff"/><rect x="14" y="14" width="332" height="80" rx="10" fill="#eef4ff" stroke="#127f8e" stroke-width="1.5"/><text x="26" y="39" font-size="16" fill="#0f2150" font-weight="700">カスタムフォーム</text><text x="26" y="61" font-size="14" fill="#0f172a">入力する画面</text><text x="26" y="82" font-size="14" fill="#0f172a">どの列を、どう並べるか</text><path d="M180 97V109" stroke="#0f2150" stroke-width="2.5" fill="none"/><path d="M173 107h14l-7 9z" fill="#0f2150"/><text x="194" y="111.0" font-size="14" fill="#0f2150" font-weight="700">入力</text><rect x="14" y="118" width="332" height="59" rx="10" fill="#eef4ff" stroke="#1d5fd6" stroke-width="1.5"/><text x="26" y="143" font-size="16" fill="#0f2150" font-weight="700">カスタムテーブル（例：顧客）</text><text x="26" y="165" font-size="14" fill="#0f172a">データをためる表</text><rect x="14" y="183" width="161" height="80" rx="10" fill="#eef4ff" stroke="#1d5fd6" stroke-width="1.5"/><text x="26" y="208" font-size="16" fill="#0f2150" font-weight="700">カスタム列</text><text x="26" y="230" font-size="14" fill="#0f172a">顧客名・電話番号</text><text x="26" y="251" font-size="14" fill="#0f172a">などの項目</text><rect x="185" y="183" width="161" height="80" rx="10" fill="#eef4ff" stroke="#1d5fd6" stroke-width="1.5"/><text x="197" y="208" font-size="16" fill="#0f2150" font-weight="700">データ</text><text x="197" y="230" font-size="14" fill="#0f172a">1 件ずつの顧客</text><text x="197" y="251" font-size="14" fill="#0f172a">（1 行が 1 件）</text><path d="M180 266V278" stroke="#0f2150" stroke-width="2.5" fill="none"/><path d="M173 276h14l-7 9z" fill="#0f2150"/><text x="194" y="280.0" font-size="14" fill="#0f2150" font-weight="700">見る</text><rect x="14" y="287" width="332" height="80" rx="10" fill="#eef4ff" stroke="#127f8e" stroke-width="1.5"/><text x="26" y="312" font-size="16" fill="#0f2150" font-weight="700">カスタムビュー</text><text x="26" y="334" font-size="14" fill="#0f172a">一覧の画面</text><text x="26" y="355" font-size="14" fill="#0f172a">どの列を、どの条件で出すか</text></svg>
 
 | 順番 | 設定 | ページ |
 | --- | --- | --- |
@@ -38,20 +39,52 @@ Exment では、データを「カスタムテーブル」（表）に格納し�
 > 一般的な業務であれば、[テンプレート](/ja/template)をインポートすると、一から作成する必要はありません。
 
 ## 例：顧客のテーブルを作る
-1. 左のメニューの「カスタムテーブル」を開き、右上の［新規］をクリックします。
-2. 「テーブル名(英数字)」に `customer`、「テーブル表示名」に `顧客` と入力します。
-3. 「メニューに追加する」を YES にして、［送信］をクリックします。
-4. 保存すると「カスタム列設定」画面に切り替わります。［新規］から、次の列を追加します。
+「顧客」のテーブルを作り、データを 1 件入れるところまでの例です。
 
-   | 列名(英数字) | 列表示名 | 列種類 | その他の設定 |
-   | --- | --- | --- | --- |
-   | `customer_name` | 顧客名 | 1行テキスト | 必須・検索インデックスを YES |
-   | `tel` | 電話番号 | 1行テキスト | |
-   | `owner` | 担当者 | ユーザー | 「私が担当」ボタンを表示する |
+<div><svg class="flow-tall" viewBox="0 0 360 582" role="img" aria-label="最初のテーブルを作って、データを 1 件入れる手順。1 カスタムテーブルを開いて新規を押す。2 名前を入れる。3 メニューに追加するを YES にして保存する。4 列を追加する。5 左のメニューから顧客を開き、1 件入れて保存する。"><rect width="360" height="582" rx="12" fill="#ffffff"/><rect x="14" y="14" width="332" height="80" rx="10" fill="#eef4ff" stroke="#1d5fd6" stroke-width="1.5"/><circle cx="36" cy="34" r="13" fill="#1d5fd6"/><text x="36" y="39" font-size="15" fill="#ffffff" font-weight="700" text-anchor="middle">1</text><text x="58" y="39" font-size="16" fill="#0f2150" font-weight="700">テーブルを新しく作る</text><text x="58" y="61" font-size="14" fill="#0f172a">左のメニュー「カスタムテーブル」</text><text x="58" y="82" font-size="14" fill="#0f172a">→ 右上の［新規］</text><path d="M180 97V109" stroke="#0f2150" stroke-width="2.5" fill="none"/><path d="M173 107h14l-7 9z" fill="#0f2150"/><rect x="14" y="118" width="332" height="80" rx="10" fill="#eef4ff" stroke="#1d5fd6" stroke-width="1.5"/><circle cx="36" cy="138" r="13" fill="#1d5fd6"/><text x="36" y="143" font-size="15" fill="#ffffff" font-weight="700" text-anchor="middle">2</text><text x="58" y="143" font-size="16" fill="#0f2150" font-weight="700">名前を入れる</text><text x="58" y="165" font-size="14" fill="#0f172a">テーブル名(英数字)：customer</text><text x="58" y="186" font-size="14" fill="#0f172a">テーブル表示名：顧客</text><path d="M180 201V213" stroke="#0f2150" stroke-width="2.5" fill="none"/><path d="M173 211h14l-7 9z" fill="#0f2150"/><rect x="14" y="222" width="332" height="80" rx="10" fill="#eef4ff" stroke="#1d5fd6" stroke-width="1.5"/><circle cx="36" cy="242" r="13" fill="#1d5fd6"/><text x="36" y="247" font-size="15" fill="#ffffff" font-weight="700" text-anchor="middle">3</text><text x="58" y="247" font-size="16" fill="#0f2150" font-weight="700">メニューに出して保存する</text><text x="58" y="269" font-size="14" fill="#0f172a">「メニューに追加する」を YES</text><text x="58" y="290" font-size="14" fill="#0f172a">→［保存］をクリック</text><path d="M180 305V317" stroke="#0f2150" stroke-width="2.5" fill="none"/><path d="M173 315h14l-7 9z" fill="#0f2150"/><rect x="14" y="326" width="332" height="80" rx="10" fill="#eef4ff" stroke="#1d5fd6" stroke-width="1.5"/><circle cx="36" cy="346" r="13" fill="#1d5fd6"/><text x="36" y="351" font-size="15" fill="#ffffff" font-weight="700" text-anchor="middle">4</text><text x="58" y="351" font-size="16" fill="#0f2150" font-weight="700">列（項目）を足す</text><text x="58" y="373" font-size="14" fill="#0f172a">［新規］→ 顧客名・電話番号など</text><text x="58" y="394" font-size="14" fill="#0f172a">列種類は「1行テキスト」</text><path d="M180 409V421" stroke="#0f2150" stroke-width="2.5" fill="none"/><path d="M173 419h14l-7 9z" fill="#0f2150"/><rect x="14" y="430" width="332" height="80" rx="10" fill="#eef4ff" stroke="#127f8e" stroke-width="1.5"/><circle cx="36" cy="450" r="13" fill="#127f8e"/><text x="36" y="455" font-size="15" fill="#ffffff" font-weight="700" text-anchor="middle">5</text><text x="58" y="455" font-size="16" fill="#0f2150" font-weight="700">データを 1 件入れる</text><text x="58" y="477" font-size="14" fill="#0f172a">左のメニュー「顧客」→［新規］</text><text x="58" y="498" font-size="14" fill="#0f172a">→ 入力して［保存］</text><text x="14" y="534" font-size="14" fill="#0f172a">英数字の名前と列種類は、</text><text x="14" y="555" font-size="14" fill="#0f172a">あとから変えられません。</text></svg></div>
 
-5. 列を追加するときに「既定のフォームに追加する」「既定のビューに追加する」を YES にしておくと、入力画面と一覧画面にもすぐに表示されます。
-6. 左のメニューの「顧客」を開き、［新規］からデータを 1 件登録してみます。
-7. 表示方法を変更する場合は、[ビュー](/ja/view)を作成します。利用できるユーザーは、[役割グループ](/ja/role_group)で設定します。
+**1. テーブルの作成画面を開く**
+
+左のメニューの「設定：データと画面」→「カスタムテーブル」を開き、右上の［新規］をクリックします（以前のバージョンから使用しているサイトでは「管理者設定」→「カスタムテーブル」）。
+
+**2. 名前を入力する**
+
+| 項目 | 入力する値 |
+| --- | --- |
+| テーブル名(英数字) | `customer`（あとから変更できません） |
+| テーブル表示名 | `顧客` |
+
+![カスタムテーブル設定の作成画面。上から「テーブル名(英数字)」と「テーブル表示名」](img/table/table_new2.png)
+
+**3. メニューに出して、保存する**
+
+画面を下に進み、「メニューに追加する」を YES にして、［保存］をクリックします。ほかの項目は、そのままでかまいません。  
+保存すると、「カスタム列設定」の画面に切り替わります。
+
+**4. 列（項目）を追加する**
+
+右上の［新規］から、次の列を 1 つずつ追加します。
+
+| 列名(英数字) | 列表示名 | 列種類 | その他の設定 |
+| --- | --- | --- | --- |
+| `customer_name` | 顧客名 | 1行テキスト | 必須・検索インデックスを YES |
+| `tel` | 電話番号 | 1行テキスト | |
+| `owner` | 担当者 | ユーザー | 「私が担当」ボタンを表示する |
+
+「既定のフォームに追加する」「既定のビューに追加する」を YES にしておくと、入力画面と一覧画面にもすぐに表示されます。
+
+**5. データを 1 件入れる**
+
+左のメニューの「顧客」を開き、右上の［新規］をクリックします。顧客名などを入力して、［保存］をクリックします。  
+一覧に 1 行増えたら、できあがりです。
+
+※左のメニューに「顧客」が表示されないときは、ブラウザーを再読み込みしてください。
+
+**次にすること**
+
+- 一覧の表示方法を変更する：[ビュー](/ja/view)
+- 利用できるユーザーを設定する：[役割グループ](/ja/role_group)
+- Excel や CSV のデータをまとめて入れる：[データのインポート・エクスポート](/ja/data_import_export)
 
 ## 一覧
 メニューの「カスタムテーブル」をクリックします（URL は `/table`）。  
@@ -88,13 +121,13 @@ Exment では、データを「カスタムテーブル」（表）に格納し�
 
 #### テーブル名(英数字) ※必須
 - テーブルの名前を表します。(例：user , information , estimate )  
-- ここで指定した英数字は、テーブルを開いたときの URL などに使用されます。(例：http(s)://(ExmentのURL)/data/user)  
+- ここで指定した英数字は、テーブルを開いたときの URL などに使用されます。(例：`http(s)://(ExmentのURL)/data/user`)  
 - 使用できるのは、半角英数字と記号の "-" と "_" です。
 - 他のテーブルで使用しているテーブル名は使用できません。  
 - テーブル名は30文字以内で、先頭は英字にしてください。  
 - テーブル名は新規作成時にのみ設定できます。保存後は変更できません。  
 
-> ※URL は、「/admin」が付かない標準設定（v7.2.1 以降に新規インストールしたサイト）の場合です。`.env` の `ADMIN_ROUTE_PREFIX` に値が設定されている場合（以前のバージョンでインストールしたサイトでは「admin」）は、サイトの URL のあとにその値を付けてください（例：`http(s)://(ExmentのURL)/admin/oauth/token`）。詳しくは[URLに含む「admin」の変更・削除](/ja/additional_prefix)をご覧ください。
+> ※URL は、「/admin」が付かない標準設定（v7.2.1 以降に新規インストールしたサイト）の場合です。`.env` の `ADMIN_ROUTE_PREFIX` に値が設定されている場合（以前のバージョンでインストールしたサイトでは「admin」）は、サイトの URL のあとにその値を付けてください（例：`http(s)://(ExmentのURL)/admin/data/user`）。詳しくは[URLに含む「admin」の変更・削除](/ja/additional_prefix)をご覧ください。
 
 ![カスタムテーブル画面](img/table/table_detail1.png)
 
@@ -274,7 +307,7 @@ Note: v7.3.0 以降で使用できます。
 ※テーブルの新規作成時にのみ表示される項目です。通知に追加したあとで設定を変更する場合は、[通知](/ja/notify.md)画面で行ってください。  ![カスタムテーブル画面](img/table/table_detail18.png)
 
 ## 保存
-- ［送信］ボタンをクリックすると設定が保存され、その内容でテーブルが作成されます。
+- ［保存］ボタンをクリックすると設定が保存され、その内容でテーブルが作成されます。
 
 - テーブルを新規作成した場合は、保存後に[カスタム列一覧画面](/ja/column.md)に切り替わります。  
 続けて、カスタム列を登録してください。

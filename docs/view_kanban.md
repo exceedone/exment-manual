@@ -22,7 +22,7 @@ These three steps are enough to start. Add the other settings as you use it.
 
 1. Give the table a "Select" column for the state (e.g. "Status" = To do, In progress, Done), with multiple selection set to NO.
 2. In the list of views, press [New], choose "Kanban view new creation" and enter the view display name.
-3. Choose "Status" in "Column for kanban lanes" and press [Submit].
+3. Choose "Status" in "Column for kanban lanes" and press [Save].
 
 When you switch the data list to this view, the cards appear in the columns "To do", "In progress" and "Done". Drag a card to the next column, and its "Status" changes.
 

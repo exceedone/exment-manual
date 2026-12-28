@@ -73,7 +73,7 @@ Web サーバーやデータベースサーバーをまだ準備していない�
 ## 初期データのインストール
 画面の案内に従って、Exment をインストールします。入力する画面は次の 4 つです。画面の上部に「設定(1/4)」のように、現在の位置が表示されます。［インストール実行］をクリックしたあとは、進み具合を表示する「インストール中です」の画面に切り替わります（v7.3.0 以降）。
 
-<svg class="flow" viewBox="0 0 760 130" role="img" aria-label="インストールの画面の流れ">
+<svg class="flow has-tall" viewBox="0 0 760 130" role="img" aria-label="インストールの画面の流れ">
 <title>言語とタイムゾーン、データベース設定、システム要件の確認、その他設定・初期データインストールと進み、最後に初期設定の画面が表示される</title>
 <defs><marker id="qe1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="head" d="M0 0L10 5L0 10z"/></marker></defs>
 <rect class="box" x="10" y="24" width="130" height="72" rx="8"/><text x="75" y="48">1. 言語と</text><text x="75" y="72">タイムゾーン</text>
@@ -86,11 +86,13 @@ Web サーバーやデータベースサーバーをまだ準備していない�
 <path class="line" marker-end="url(#qe1)" d="M448 60H470"/>
 <path class="line" marker-end="url(#qe1)" d="M602 60H624"/>
 <text class="sub" x="380" y="118">各画面の［リセット］で、1 の言語とタイムゾーンからやり直せます</text>
-</svg>
+</svg><svg class="flow-tall" viewBox="0 0 360 508" role="img" aria-label="インストール画面の 4 つの画面。1 言語とタイムゾーン、2 データベース設定、3 システム要件の確認、4 その他設定と初期データインストール。終わると初期設定の画面が出る。"><rect width="360" height="508" rx="12" fill="#ffffff"/><rect x="14" y="14" width="332" height="59" rx="10" fill="#eef4ff" stroke="#1d5fd6" stroke-width="1.5"/><circle cx="36" cy="34" r="13" fill="#1d5fd6"/><text x="36" y="39" font-size="15" fill="#ffffff" font-weight="700" text-anchor="middle">1</text><text x="58" y="39" font-size="16" fill="#0f2150" font-weight="700">言語とタイムゾーン</text><text x="58" y="61" font-size="14" fill="#0f172a">選んで［次へ］</text><path d="M180 76V84" stroke="#0f2150" stroke-width="2.5" fill="none"/><path d="M173 82h14l-7 9z" fill="#0f2150"/><rect x="14" y="93" width="332" height="101" rx="10" fill="#eef4ff" stroke="#1d5fd6" stroke-width="1.5"/><circle cx="36" cy="113" r="13" fill="#1d5fd6"/><text x="36" y="118" font-size="15" fill="#ffffff" font-weight="700" text-anchor="middle">2</text><text x="58" y="118" font-size="16" fill="#0f2150" font-weight="700">データベース設定</text><text x="58" y="140" font-size="14" fill="#0f172a">種類・ホスト名・ポート・</text><text x="58" y="161" font-size="14" fill="#0f172a">データベース・ユーザー名・</text><text x="58" y="182" font-size="14" fill="#0f172a">パスワード</text><path d="M180 197V205" stroke="#0f2150" stroke-width="2.5" fill="none"/><path d="M173 203h14l-7 9z" fill="#0f2150"/><rect x="14" y="214" width="332" height="80" rx="10" fill="#eef4ff" stroke="#1d5fd6" stroke-width="1.5"/><circle cx="36" cy="234" r="13" fill="#1d5fd6"/><text x="36" y="239" font-size="15" fill="#ffffff" font-weight="700" text-anchor="middle">3</text><text x="58" y="239" font-size="16" fill="#0f2150" font-weight="700">システム要件の確認</text><text x="58" y="261" font-size="14" fill="#0f172a">✗ があると、次に進めない</text><text x="58" y="282" font-size="14" fill="#0f172a">⚠ は、そのまま進める</text><path d="M180 297V305" stroke="#0f2150" stroke-width="2.5" fill="none"/><path d="M173 303h14l-7 9z" fill="#0f2150"/><rect x="14" y="314" width="332" height="80" rx="10" fill="#eef4ff" stroke="#1d5fd6" stroke-width="1.5"/><circle cx="36" cy="334" r="13" fill="#1d5fd6"/><text x="36" y="339" font-size="15" fill="#ffffff" font-weight="700" text-anchor="middle">4</text><text x="58" y="339" font-size="16" fill="#0f2150" font-weight="700">その他設定・初期データ</text><text x="58" y="361" font-size="14" fill="#0f172a">［インストール実行］を押す</text><text x="58" y="382" font-size="14" fill="#0f172a">時間がかかるので待つ</text><path d="M180 397V405" stroke="#0f2150" stroke-width="2.5" fill="none"/><path d="M173 403h14l-7 9z" fill="#0f2150"/><rect x="14" y="414" width="332" height="80" rx="10" fill="#eef4ff" stroke="#127f8e" stroke-width="1.5"/><text x="26" y="439" font-size="16" fill="#0f2150" font-weight="700">初期設定</text><text x="26" y="461" font-size="14" fill="#0f172a">サイト名と、最初の管理者を</text><text x="26" y="482" font-size="14" fill="#0f172a">決める（次のページ）</text></svg>
 
 ### インストール画面にアクセス
-ブラウザーで Exment のページを開きます。  
-例 ： http(s)://(あなたのサイトURL)/admin
+ブラウザーで、サイトの URL を開きます。インストール画面が表示されます。  
+例：`https://example.com/`
+
+> ※7.1・7.0・6.2 の zip では、サイトの URL のあとに `/admin` を付けて開きます（例：`https://example.com/admin`）。
 
 ### 言語とタイムゾーン設定
 言語とタイムゾーンを設定します。必要に応じて初期値を変更し、［次へ］をクリックします。
@@ -138,7 +140,7 @@ Web サーバーなどの設定値を調べ、推奨されない設定や問題�
 ### インストール中の画面
 ［インストール実行］をクリックすると、「インストール中です」の画面が表示されます。インストールは何回かに分けて進み、「ファイルの準備」→「テーブルの作成」→「初期データの登録」→「仕上げ」の順に進み具合を表示します。終わると、自動で次の画面に切り替わります。
 
-- 途中で画面を閉じた場合や、応答がなくなった場合は、このサイトの URL（`/admin` まで）を**同じブラウザー**で開き直すと、通常は続きから進みます。別のブラウザーで開くと、「別のブラウザーで始めたインストールが進んでいます。」と表示されます。
+- 途中で画面を閉じた場合や、応答がなくなった場合は、サイトの URL（「URL の頭に付ける値」を入力した場合は、その値まで）を**同じブラウザー**で開き直すと、通常は続きから進みます。別のブラウザーで開くと、「別のブラウザーで始めたインストールが進んでいます。」と表示されます。
 - 「インストールが止まりました。」と表示された場合は、原因を直してから［もう一度実行］をクリックします。詳しい内容は、サーバーの `storage/logs/laravel.log` に出力されます。テーブルの作成の途中で止まった場合は、途中まで作成されたテーブルを手動で削除する必要があることがあります。
 
 ### 設定完了
@@ -156,7 +158,7 @@ Web サーバーなどの設定値を調べ、推奨されない設定や問題�
 | 「お使いのデータベースは MariaDB ですが、MySQL を選択しています」と表示される | 「データベース種類」で「MariaDB」を選択し直します |
 | 「データベースに接続できませんでした」と表示される | ホスト名・ポート・ユーザー名・パスワードが正しいか、ユーザーにデータベースの権限があるか |
 | 「設定ファイルの書き込みに失敗しました」と表示される | `.env` などの書き込み権限（[ファイルパーミッション設定](/ja/server?id=ファイルパーミッション設定)） |
-| ［インストール実行］のあと、504 などのエラーが表示された | サーバー側ではインストールが続いている場合があります。数分待ってから、サイトの URL（`/admin` まで）を開き直してください。原因は `storage/logs/laravel.log` にも記録されます |
+| ［インストール実行］のあと、504 などのエラーが表示された | サーバー側ではインストールが続いている場合があります。数分待ってから、サイトの URL（「URL の頭に付ける値」を入力した場合は、その値まで）を開き直してください。原因は `storage/logs/laravel.log` にも記録されます |
 | そのほかのエラー | [インストール時のエラー](/ja/install_error)・[トラブルシューティング](/ja/troubleshooting) |
 
 ## 次のページ

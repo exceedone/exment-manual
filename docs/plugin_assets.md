@@ -47,8 +47,8 @@ An official plugin that turns the tables of the asset pack into one app: the num
 ## Installing
 Note: being prepared for release (0.1.0). Once released, it is installed like the other official plugins, from "Free official plugins" of Feature management or from [GitHub Releases](https://github.com/exceedone/exment-plugins/releases) ([Official plugins](/plugin_official)).
 
-1. Install the template "Asset pack" (Admin setting → "Templates"). Put asset managers in the role group "Asset managers" and the users in "Asset users".
-2. Install the plugin and turn on "Asset app" in Admin setting → "Feature management" (off at first).
+1. Install the template "Asset pack" ("Settings: Data & Screens" → "Templates"). Put asset managers in the role group "Asset managers" and the users in "Asset users".
+2. Install the plugin and turn on "Asset app" in "Settings: System" ("Admin Setting" on sites used since older versions) → "Feature management" (off at first).
 3. On the home of the app, administrators see the role groups of the pack that do not have the permission yet, with a button "Give these role groups the permission". After a confirmation, the members of those groups can use the app, and it is written to the operation log. Change it later on the page of the role group. Only opening the home changes nothing.
 
 ![The permission button](img/plugin_apps/requests_r5-access-button.png)

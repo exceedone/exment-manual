@@ -146,7 +146,7 @@ Note: the setting that shows the table in the menu is needed beforehand.
 ### Add new
 - On the "Relation Setting" screen, press the [New] button at the top right of the page.
 
-- Select the child table to connect and the type of the relation, and press "Submit".
+- Select the child table to connect and the type of the relation, and press "Save".
 ![Related table screen](img/relation/relation_new2.png)
 
 | Item | What it is |
@@ -163,7 +163,7 @@ Note: the setting that shows the table in the menu is needed beforehand.
 
 ### Example: connect quotations and quotation details
 1. Make the tables "Quotation" (`estimate`) and "Quotation detail" (`estimate_detail`) ([custom table](/table)). Give the details the columns "Item", "Quantity", "Unit price" and "Amount".
-2. On the relation settings screen of "Quotation", press [New], choose "Quotation detail" as the child table and "One to Many" as the relation type, and press [Submit].
+2. On the relation settings screen of "Quotation", press [New], choose "Quotation detail" as the child table and "One to Many" as the relation type, and press [Save].
 3. Open the [form](/form) of "Quotation", check "Available" in the block "Child Table - Quotation detail", set "Make the form in table form." to YES and save.
 4. When you make a quotation, you can enter many detail lines on the same screen.
 5. To show a total on the quotation, put `${sum:estimate_detail.amount}` (when the column name of the amount is `amount`) in the [calc formula](/column#calc-formula) of a "Total" column (Currency) of the quotation.

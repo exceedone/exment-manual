@@ -56,9 +56,9 @@ The steps to set up two-factor authentication.
     EXMENT_LOGIN_USE_2FACTOR=true
     ~~~
 
-3. Make Exment able to send email. Enter the values for sending email in "System mail settings" of "Admin Setting" → "System Setting", and save. See [System mail settings](/system_setting#system-mail-settings) and [Email sending settings](/mailsend_setting).
+3. Make Exment able to send email. Enter the values for sending email in "System mail settings" of "Settings: System" ("Admin Setting" on sites used since older versions) → "System Setting", and save. See [System mail settings](/system_setting#system-mail-settings) and [Email sending settings](/mailsend_setting).
 
-4. With an administrator account, open "Admin Setting" → "Login Setting". After step 2, the "Two-Step Authentication" box appears in the lower part of the screen.  
+4. With an administrator account, open "Settings: Users & Permissions" → "Login Setting". After step 2, the "Two-Step Authentication" box appears in the lower part of the screen.  
 ![System setting screen](img/login/login_2factor1.png)  
 
 5. Set "Use Two-Step Authentication" to "YES".  
@@ -72,7 +72,7 @@ Enter the authentication code written in the email in the "Authentication Code" 
 ![System setting screen](img/login/login_2factor3.png)  
 ![System setting screen](img/login/login_2factor4.png)  
 
-8. Finally, press [Submit] in that box to save the settings.
+8. Finally, press [Save] in that box to save the settings.
 
 Note: when you press the [Authentication code transmission] button, an error like the image below can appear.  
 This error appears after an update from a version lower than v1.4.0.  

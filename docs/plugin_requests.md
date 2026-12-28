@@ -63,8 +63,8 @@ An official plugin that shows, in one app, the status of your requests, the appr
 ## Install
 Note: being prepared for release (0.1.0). Once released, it is installed like the other official plugins, from "Free official plugins" of Feature Management or from [GitHub Releases](https://github.com/exceedone/exment-plugins/releases) ([Official plugins and packs](/plugin_official)).
 
-1. In "Admin Setting" → "Feature Management", set "Requests and approvals" to "Use" to add the [Requests and approvals pack](/pack_request). Put the people who make requests in the role group "Applicants" and the people who approve in "Approvers".
-2. Install the plugin and turn on "Request app" in "Admin Setting" → "Feature Management" (off at first).
+1. In "Settings: System" ("Admin Setting" on sites used since older versions) → "Feature Management", set "Requests and approvals" to "Use" to add the [Requests and approvals pack](/pack_request). Put the people who make requests in the role group "Applicants" and the people who approve in "Approvers".
+2. Install the plugin and turn on "Request app" in "Settings: System" → "Feature Management" (off at first).
 3. When an administrator opens the home of the app, the role groups of the pack that do not have the permission yet are shown, with a button "Give these role groups the permission" (administrators only). After you press it and confirm, the members of those role groups can use the app, and it is written to the operation log. To change it later, use the role group page. Only opening the home changes no permission.
 
 ![The permission button](img/plugin_apps/requests_r5-access-button.png)

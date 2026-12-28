@@ -107,7 +107,7 @@ This page is for the system administrators who install and set it up, and for th
 - The script and style of the screens are files under `public/exment-pm/` that browsers keep a year (the plugin writes a `.htaccess` and a `web.config` there). Apache needs mod_headers or mod_expires (Ubuntu: `sudo a2enmod headers && sudo systemctl reload apache2`). With nginx, add `location /exment-pm/ { expires 1y; }` to its config.
 
 ## Install
-※From Exment v7.2.1, Project Management comes with Exment. No download or upload is needed: press "Use (install)" in "Free official plugins" of "Admin Setting" > "Feature Management", then go on to "[3. First-time setup](/plugin_pm)". Right after installing from Feature Management, there is no "Project Management" in the left menu yet (it appears after the first-time setup). See [Official plugins](/plugin_official) for details.
+※From Exment v7.2.1, Project Management comes with Exment. No download or upload is needed: press "Use (install)" in "Free official plugins" of "Settings: System" ("Admin Setting" on sites used since older versions) → "Feature Management", then go on to "[3. First-time setup](/plugin_pm)". Right after installing from Feature Management, there is no "Project Management" in the left menu yet (it appears after the first-time setup). See [Official plugins](/plugin_official) for details.
 
 
 ### 1. Download
@@ -121,7 +121,7 @@ Download the newest zip from [Releases](https://github.com/exceedone/exment-plug
 
 ### 2. Upload
 - Log in to Exment as a system administrator.
-- Open "Admin Setting" > "Plugin", choose the downloaded zip in "Plugin Upload" and press "Upload". See [Plugin](/plugin) for details.
+- Open "Settings: System" → "Plugin", choose the downloaded zip in "Plugin Upload" and press "Upload". See [Plugin](/plugin) for details.
 
 ![Plugin upload](img/plugin_pm/pm_upload.png)
 
@@ -156,7 +156,7 @@ The first time, set things up in this order.
 ### 1. Put the users in role groups
 Everyone who uses Project Management must be in one of its role groups. For a user who is not, "Project Management" is not shown in the menu, and opening it shows "You do not have the permission." (System administrators can use it without this.)
 
-In "Admin Setting" > "Role group", add users or organizations to the following groups made by the first-time setup. See [Role group](/role_group) for details.
+In "Settings: Users & Permissions" ("Admin Setting" on sites used since older versions) → "Role group", add users or organizations to the following groups made by the first-time setup. See [Role group](/role_group) for details.
 
 | Role group | Name (alphanumeric) | What it allows |
 | --- | --- | --- |
@@ -248,7 +248,7 @@ Both are off at first. Project Management works fine without them.
 **AI auto-fill**  
 The issue screen gets an "Autofill with AI" button. Press it, and the AI fills the empty "Issue type", "Category" and "Priority". People can check and change the values before saving.
 - The AI is TypeSafe (an outside service). The subject and the details of the issue are sent to TypeSafe's server. Email addresses and phone numbers are hidden before sending.
-- A system administrator enters the API key in "AI autofill (TypeSafe)" on the settings screen of "Admin Setting" > "Plugin" > "Exment Plugin PM" (if the server environment variable `TYPESAFE_KEY` is set, it is used instead).
+- A system administrator enters the API key in "AI autofill (TypeSafe)" on the settings screen of "Settings: System" → "Plugin" > "Exment Plugin PM" (if the server environment variable `TYPESAFE_KEY` is set, it is used instead).
 - In the project's "Settings" > "AI auto-fill", tick "Use AI auto-fill" and save. "Test connection" checks whether it can connect.
 - With "Also auto-fill the assignee" on, an empty assignee is filled too. The assignee is chosen by a rule, not by the AI: the default assignee of the category, otherwise the member with the fewest open issues.
 
@@ -389,7 +389,7 @@ Use "Data migration" in "⚙ Project Management settings" on both the source and
 ## On Exment SaaS
 On Exment SaaS (`*.exments.com`), no zip download or upload is needed.
 
-1. The system administrator of the tenant presses "Use (install)" for Project Management in "Free official plugins" of "Admin Setting" > "[Feature Management](/feature)". The install and the first-time setup (making the tables) are done automatically.
+1. The system administrator of the tenant presses "Use (install)" for Project Management in "Free official plugins" of "Settings: System" ("Admin Setting" on sites used since older versions) → "[Feature Management](/feature)". The install and the first-time setup (making the tables) are done automatically.
 2. Open "Project Management" in the left menu (`/plugins/exment_pm`). After that, it is the same as [Getting started](/plugin_pm).
 
 - The address is `https://(tenant name).exments.com/plugins/exment_pm` (without `/admin`).
@@ -398,7 +398,7 @@ On Exment SaaS (`*.exments.com`), no zip download or upload is needed.
 ## FAQ and common problems
 
 ### "Project Management" is not in the menu, or "You do not have the permission." is shown
-The user is not in a Project Management role group. A system administrator should add the user to the Project administrators group, the Project members group or the Project viewers group in "Admin Setting" > "Role group" ([Put the users in role groups](/plugin_pm)).
+The user is not in a Project Management role group. A system administrator should add the user to the Project administrators group, the Project members group or the Project viewers group in "Settings: Users & Permissions" ("Admin Setting" on sites used since older versions) → "Role group" ([Put the users in role groups](/plugin_pm)).
 
 ### The screen opens, but the project is not shown
 The user is not in the project's "Participants". The project manager or a system administrator should add the user in "Settings" > "Participants" and save.

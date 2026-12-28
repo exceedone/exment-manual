@@ -158,7 +158,7 @@ Note: this only divides what is shown. The permissions do not change. The tables
 Note: when exported to a template, the role groups are written by name. If the site that imports it has role groups of the same name, they are linked to those.
 
 ### Save
-After entering the settings, click [Submit].  
+After entering the settings, click [Save].  
 Note: after saving, reload the browser or access Exment again, and the item appears in the left menu.
 
 ### Sort order
@@ -184,13 +184,13 @@ To delete a menu, click the [Delete] link in its row.
 After making the tables "Customer" and "Deal", make a "Sales" group in the menu and put them under it.
 
 1. Open the "Menu" screen.
-2. In "New" on the right, enter the following and press [Submit].
+2. In "New" on the right, enter the following and press [Save].
    - Parent ID: ROOT
    - Menu type: Parent Node
    - Menu name: `sales`
    - Menu display name: Sales
    - Icon: any (for example `fa-briefcase`)
-3. Enter "New" again and press [Submit].
+3. Enter "New" again and press [Save].
    - Parent ID: Sales
    - Menu type: Table Data
    - Target: Customer (the menu name, display name and icon are filled in for you)

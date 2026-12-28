@@ -25,7 +25,7 @@ For what to run on each version, see [Updating Exment](/update_vs_upgrade).
 php artisan exment:update
 ```
 
-From 7.3.12, 7.2.16 and 8.0, it goes on without asking. To run an earlier version from a script or cron, see [Updating Exment](/update_vs_upgrade).
+From 7.3.12 and 7.2.16, it goes on without asking. To run an earlier version from a script or cron, see [Updating Exment](/update_vs_upgrade).
 
 ### Publish css / js files, etc.
 Publishes the set of css, js and image files, configuration files, etc. in the package to the default paths of laravel.
@@ -51,7 +51,7 @@ php artisan exment:checkrequire
 ```
 
 ### Check forms and views broken by a template import
-On a site that, up to 7.3.5, imported the same template again (with other table names), the forms and views of the earlier table may have moved to the new table, and their columns may be lined up two or three times. The administrator of such a site should run the following command after updating to 7.3.6 or 7.4.0.
+On a site that, up to 7.3.5, imported the same template again (with other table names), the forms and views of the earlier table may have moved to the new table, and their columns may be lined up two or three times. The administrator of such a site should run the following command after updating to 7.3.6 or later.
 
 ```
 php artisan exment:check-template-views {--fix} {--table=table_name}
@@ -363,7 +363,7 @@ php artisan exment:patchdata {action}
 ### Database connection check
 Checks whether the database is connected.  
 Prints "Connected" and exits with code 0 if connected; prints "Not Connected" and exits with a non-zero code (1) if not connected.  
-(From v7.3.13 and v8.0.0. Up to v7.3.12 it was the other way around: 1 if connected, 0 if not.)
+(From v7.3.13. Up to v7.3.12 it was the other way around: 1 if connected, 0 if not.)
 
 ```
 php artisan exment:check-connection

@@ -34,7 +34,7 @@ The template screen is displayed.
 
 
 ## Export
-Fill in the necessary items in "Export" toward the top of the page and click "Submit". A zip file containing the settings is output.  
+Fill in the necessary items in "Export" toward the top of the page and click "Save". A zip file containing the settings is output.  
 ![Template screen](img/template/template_export0.png)  
 
 ##### Template Name  
@@ -65,7 +65,7 @@ Note: when nothing is selected, all items are exported.
 ![Template screen](img/template/template_export2.png)  
 
 ##### Save
-When you have finished entering, click [Submit]. The template file is exported with the entered contents. The data format is a zip file.
+When you have finished entering, click [Save]. The template file is exported with the entered contents. The data format is a zip file.
 
 
 ## Import
@@ -91,7 +91,7 @@ The file format is xlsx.
 Note: for details, see ["Excel template"](#import-excel).
 
 ##### Save  
-After doing one of the above, click "Submit". The selected template, or the uploaded template, is imported into the system.  
+After doing one of the above, click "Save". The selected template, or the uploaded template, is imported into the system.  
 The information of the tables, forms, views, dashboards and so on defined in the template is installed in the system.
 
 
@@ -210,8 +210,8 @@ We recommend trying it in a test environment first and then importing it into th
    - Template display name: Customer management
    - Export Target: "Table" and "Menu"
    - Export target tables: "Customer" and "Customer contact"
-3. Press [Submit]. A zip file is downloaded.
-4. On the target Exment, open "Template", choose the zip in "Template upload (zip)" under "Import", and press [Submit].
+3. Press [Save]. A zip file is downloaded.
+4. On the target Exment, open "Template", choose the zip in "Template upload (zip)" under "Import", and press [Save].
 5. The tables "Customer" and "Customer contact", with their columns, forms and views, and the menu are made. Role groups were not included, so give rights in [role groups](/role_group).
 
 ## Common problems

@@ -56,7 +56,7 @@ php artisan exment:checkrequire
 ```
 
 ### Comprobar los formularios y las vistas dañados por una importación de plantillas
-En un sitio que, hasta la 7.3.5, importó otra vez la misma plantilla (con otros nombres de tabla), los formularios y las vistas de la tabla anterior pueden haber pasado a la tabla nueva, y sus columnas pueden aparecer dos o tres veces seguidas. El administrador de un sitio así debe ejecutar el siguiente comando después de actualizar a la 7.3.6 o a la 7.4.0.
+En un sitio que, hasta la 7.3.5, importó otra vez la misma plantilla (con otros nombres de tabla), los formularios y las vistas de la tabla anterior pueden haber pasado a la tabla nueva, y sus columnas pueden aparecer dos o tres veces seguidas. El administrador de un sitio así debe ejecutar el siguiente comando después de actualizar a la 7.3.6 o superior.
 
 ```
 php artisan exment:check-template-views {--fix} {--table=nombre_de_tabla}
@@ -339,7 +339,7 @@ php artisan exment:patchdata {acción}
 ### Comprobar la conexión con la base de datos
 Comprueba si hay conexión con la base de datos.  
 Si está conectada, muestra "Connected" y termina con el código de salida 0; si no lo está, muestra "Not Connected" y termina con un código distinto de 0 (1).  
-(Desde v7.3.13 y v8.0.0. Hasta v7.3.12 era al revés: 1 si está conectada y 0 si no.)
+(Desde v7.3.13. Hasta v7.3.12 era al revés: 1 si está conectada y 0 si no.)
 
 ```
 php artisan exment:check-connection

@@ -87,7 +87,7 @@ Exment does not have a mail server. Like Outlook, it connects to the mail server
 | Others | Password | Any IMAP / SMTP server |
 
 ### When you use Microsoft 365 or Google
-A system administrator registers an app once and enters its information in the plugin settings ("Admin Setting" > "Plugin" > "Exment Plugin Groupware" > "Settings"). The redirect URI to register (`…/plugins/exment_groupware/mail/oauth/callback`) is shown on the settings screen.
+A system administrator registers an app once and enters its information in the plugin settings ("Settings: System" → "Plugin" > "Exment Plugin Groupware" > "Settings"). The redirect URI to register (`…/plugins/exment_groupware/mail/oauth/callback`) is shown on the settings screen.
 
 - Microsoft: make a web app in "App registrations" of the Azure portal. The delegated permissions of Office 365 Exchange Online `IMAP.AccessAsUser.All` and `SMTP.Send`, and `offline_access openid email profile` are needed. Also, the tenant administrator must allow SMTP authentication (SMTP AUTH) for the user.
 - Google: make an OAuth client ID (web application) in the Google Cloud console. The scope is `https://mail.google.com/`. For a Google Workspace used inside the company, if you make the app "Internal", no review by Google is needed.
@@ -133,7 +133,7 @@ When you open Office for the first time, ibisOffice offers to download about 100
 - The fonts are downloaded from ibisOffice's site on GitHub (not from the Exment server) and kept only in the browser (IndexedDB), for each browser and each site. Nothing is stored on the server. Clearing the browser's site data removes them.
 
 ## Chat
-Talk in group rooms and in rooms for two people. It is not used at first. Turn on **Chat** in "Admin Setting" > "Feature Management", and it opens from "Chat" in the menu.
+Talk in group rooms and in rooms for two people. It is not used at first. Turn on **Chat** in "Settings: System" ("Admin Setting" on sites used since older versions) → "Feature Management", and it opens from "Chat" in the menu.
 
 ![A group room in chat](img/plugin_groupware/gw_chat.png)
 
@@ -155,7 +155,7 @@ Talk in group rooms and in rooms for two people. It is not used at first. Turn o
 - The users need a role group with the "Access" permission for Groupware (without it, they get 403).
 
 ## Calendar
-See and make your own events and see those of other people inside Exment. Rooms and equipment can be booked too. It is off at first. Turn on **Calendar** in "Admin Setting" > "Feature Management", and it opens from "Calendar" in the menu.
+See and make your own events and see those of other people inside Exment. Rooms and equipment can be booked too. It is off at first. Turn on **Calendar** in "Settings: System" ("Admin Setting" on sites used since older versions) → "Feature Management", and it opens from "Calendar" in the menu.
 
 ### What the calendar does
 - **Views**: day, week, month and list. "People" shows the events of other people side by side (up to 20 people). Japan's national holidays are shown too.
@@ -194,7 +194,7 @@ Only the person who made an event can change or delete it.
 - For a room no longer used, clear "In use (can be booked)" in the list. The earlier bookings stay.
 
 ## Calendar links
-You can see your calendar in other calendar software (export), and read other calendars into the Exment calendar. It is not used at first. Turn on **Calendar links (ICS)** in "Admin Setting" > "Feature Management" (the calendar is needed), and [Links] appears in the calendar toolbar.
+You can see your calendar in other calendar software (export), and read other calendars into the Exment calendar. It is not used at first. Turn on **Calendar links (ICS)** in "Settings: System" ("Admin Setting" on sites used since older versions) → "Feature Management" (the calendar is needed), and [Links] appears in the calendar toolbar.
 
 ### What is synced in which direction
 | Action | Direction | Content | When |
@@ -234,7 +234,7 @@ You can see your calendar in other calendar software (export), and read other ca
 - The export URL may not work when there is a route cache (`php artisan route:cache`). On a site that caches routes, make the cache again after installing the plugin.
 
 ## Feature Management (Exment v7.2.1 or later)
-- The web mail is shown in "Admin Setting" > "[Feature Management](/feature)" as "Mail" (`exment_groupware.mail`). A system administrator chooses whether to use it, and the role groups that may use it.
+- The web mail is shown in "Settings: System" ("Admin Setting" on sites used since older versions) → "[Feature Management](/feature)" as "Mail" (`exment_groupware.mail`). A system administrator chooses whether to use it, and the role groups that may use it.
 - Sites that had this plugin installed before keep it "Use" after the update. **On a newly installed site, it is "Don't use" at first**. Set "Mail" to "Use" in Feature Management (while it is "Don't use", the mail screen gives 404).
 - Office follows the setting of the File sharing feature. When File sharing is "Don't use", "Open in Office" of File sharing cannot be used.
 - The calendar is shown as "Calendar", and the links with other calendars as "Calendar links (ICS)". Both are "Don't use" at first.

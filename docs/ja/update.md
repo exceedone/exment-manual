@@ -9,7 +9,7 @@ Exment を新しいバージョンにアップデートする手順を説明し�
 3. **アップデートする**（現在のバージョンによって手順が異なります）
 4. **アップデート後に確認する**（同梱の公式プラグインの新しいバージョンも確認します）
 
-<svg class="flow" viewBox="0 0 760 244" role="img" aria-label="アップデートの流れ"><title>現在のバージョンを確認し、バックアップを取り、アップデートし、アップデート後に確認する。アップデートの手順は現在のバージョンによって異なるので、「どの手順を使うか」の表で確認する</title><defs><marker id="up1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="head" d="M0 0L10 5L0 10z"></path></marker></defs><rect class="box" x="10" y="34" width="170" height="96" rx="8"></rect><circle cx="95" cy="34" r="15" style="fill:var(--vp-c-brand-1)"></circle><text x="95" y="35" style="fill:var(--vp-c-bg);font-weight:700">1</text><text x="95" y="72" style="font-size:14px">バージョンを確認</text><text class="sub" x="95" y="97">システム設定</text><path class="line" marker-end="url(#up1)" d="M180 82H198"></path><rect class="box" x="200" y="34" width="170" height="96" rx="8"></rect><circle cx="285" cy="34" r="15" style="fill:var(--vp-c-brand-1)"></circle><text x="285" y="35" style="fill:var(--vp-c-bg);font-weight:700">2</text><text x="285" y="72" style="font-size:14px">バックアップを取る</text><text class="sub" x="285" y="97">zip をダウンロード</text><path class="line" marker-end="url(#up1)" d="M370 82H388"></path><rect class="box main" x="390" y="34" width="170" height="96" rx="8"></rect><circle cx="475" cy="34" r="15" style="fill:var(--vp-c-brand-1)"></circle><text x="475" y="35" style="fill:var(--vp-c-bg);font-weight:700">3</text><text x="475" y="72" style="font-size:14px">アップデートする</text><text class="sub" x="475" y="97">手順を選ぶ</text><path class="line" marker-end="url(#up1)" d="M560 82H578"></path><rect class="box" x="580" y="34" width="170" height="96" rx="8"></rect><circle cx="665" cy="34" r="15" style="fill:var(--vp-c-brand-1)"></circle><text x="665" y="35" style="fill:var(--vp-c-bg);font-weight:700">4</text><text x="665" y="72" style="font-size:14px">確認する</text><text class="sub" x="665" y="97">アップデートの後</text><path class="line" marker-end="url(#up1)" d="M475 130V166"></path><rect class="box group" x="260" y="168" width="430" height="62" rx="8"></rect><text x="475" y="189" style="font-size:14px">現在のバージョンによって、手順が異なります</text><text class="sub" x="475" y="212">「どの手順を使うか」の表で確認する</text></svg>
+<svg class="flow has-tall" viewBox="0 0 760 244" role="img" aria-label="アップデートの流れ"><title>現在のバージョンを確認し、バックアップを取り、アップデートし、アップデート後に確認する。アップデートの手順は現在のバージョンによって異なるので、「どの手順を使うか」の表で確認する</title><defs><marker id="up1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="head" d="M0 0L10 5L0 10z"></path></marker></defs><rect class="box" x="10" y="34" width="170" height="96" rx="8"></rect><circle cx="95" cy="34" r="15" style="fill:var(--vp-c-brand-1)"></circle><text x="95" y="35" style="fill:var(--vp-c-bg);font-weight:700">1</text><text x="95" y="72" style="font-size:14px">バージョンを確認</text><text class="sub" x="95" y="97">システム設定</text><path class="line" marker-end="url(#up1)" d="M180 82H198"></path><rect class="box" x="200" y="34" width="170" height="96" rx="8"></rect><circle cx="285" cy="34" r="15" style="fill:var(--vp-c-brand-1)"></circle><text x="285" y="35" style="fill:var(--vp-c-bg);font-weight:700">2</text><text x="285" y="72" style="font-size:14px">バックアップを取る</text><text class="sub" x="285" y="97">zip をダウンロード</text><path class="line" marker-end="url(#up1)" d="M370 82H388"></path><rect class="box main" x="390" y="34" width="170" height="96" rx="8"></rect><circle cx="475" cy="34" r="15" style="fill:var(--vp-c-brand-1)"></circle><text x="475" y="35" style="fill:var(--vp-c-bg);font-weight:700">3</text><text x="475" y="72" style="font-size:14px">アップデートする</text><text class="sub" x="475" y="97">手順を選ぶ</text><path class="line" marker-end="url(#up1)" d="M560 82H578"></path><rect class="box" x="580" y="34" width="170" height="96" rx="8"></rect><circle cx="665" cy="34" r="15" style="fill:var(--vp-c-brand-1)"></circle><text x="665" y="35" style="fill:var(--vp-c-bg);font-weight:700">4</text><text x="665" y="72" style="font-size:14px">確認する</text><text class="sub" x="665" y="97">アップデートの後</text><path class="line" marker-end="url(#up1)" d="M475 130V166"></path><rect class="box group" x="260" y="168" width="430" height="62" rx="8"></rect><text x="475" y="189" style="font-size:14px">現在のバージョンによって、手順が異なります</text><text class="sub" x="475" y="212">「どの手順を使うか」の表で確認する</text></svg><svg class="flow-tall" viewBox="0 0 360 420" role="img" aria-label="アップデートの流れ。1 いまのバージョンを確認、2 バックアップを取る、3 アップデートする、4 終わったあとに確認する。"><rect width="360" height="420" rx="12" fill="#ffffff"/><rect x="14" y="14" width="332" height="80" rx="10" fill="#eef4ff" stroke="#1d5fd6" stroke-width="1.5"/><circle cx="36" cy="34" r="13" fill="#1d5fd6"/><text x="36" y="39" font-size="15" fill="#ffffff" font-weight="700" text-anchor="middle">1</text><text x="58" y="39" font-size="16" fill="#0f2150" font-weight="700">いまのバージョンを確認する</text><text x="58" y="61" font-size="14" fill="#0f172a">「システム設定」の</text><text x="58" y="82" font-size="14" fill="#0f172a">「システムのバージョン情報」</text><path d="M180 97V109" stroke="#0f2150" stroke-width="2.5" fill="none"/><path d="M173 107h14l-7 9z" fill="#0f2150"/><rect x="14" y="118" width="332" height="80" rx="10" fill="#eef4ff" stroke="#1d5fd6" stroke-width="1.5"/><circle cx="36" cy="138" r="13" fill="#1d5fd6"/><text x="36" y="143" font-size="15" fill="#ffffff" font-weight="700" text-anchor="middle">2</text><text x="58" y="143" font-size="16" fill="#0f2150" font-weight="700">バックアップを取る</text><text x="58" y="165" font-size="14" fill="#0f172a">zip をダウンロードし、中の .sql が</text><text x="58" y="186" font-size="14" fill="#0f172a">0 バイトでないことを見る</text><path d="M180 201V213" stroke="#0f2150" stroke-width="2.5" fill="none"/><path d="M173 211h14l-7 9z" fill="#0f2150"/><rect x="14" y="222" width="332" height="80" rx="10" fill="#eef4ff" stroke="#1d5fd6" stroke-width="1.5"/><circle cx="36" cy="242" r="13" fill="#1d5fd6"/><text x="36" y="247" font-size="15" fill="#ffffff" font-weight="700" text-anchor="middle">3</text><text x="58" y="247" font-size="16" fill="#0f2150" font-weight="700">アップデートする</text><text x="58" y="269" font-size="14" fill="#0f172a">いまのバージョンで手順が違う</text><text x="58" y="290" font-size="14" fill="#0f172a">（ページの表で選ぶ）</text><path d="M180 305V317" stroke="#0f2150" stroke-width="2.5" fill="none"/><path d="M173 315h14l-7 9z" fill="#0f2150"/><rect x="14" y="326" width="332" height="80" rx="10" fill="#eef4ff" stroke="#127f8e" stroke-width="1.5"/><circle cx="36" cy="346" r="13" fill="#127f8e"/><text x="36" y="351" font-size="15" fill="#ffffff" font-weight="700" text-anchor="middle">4</text><text x="58" y="351" font-size="16" fill="#0f2150" font-weight="700">終わったあとに確認する</text><text x="58" y="373" font-size="14" fill="#0f172a">「現在のバージョン」が新しいか</text><text x="58" y="394" font-size="14" fill="#0f172a">画面が開くか</text></svg>
 
 ## 1. 現在のバージョンを確認する
 - 画面で確認する場合：「システム設定」の［基本設定］にある「システムのバージョン情報」→「現在のバージョン」
@@ -33,13 +33,26 @@ Exment を新しいバージョンにアップデートする手順を説明し�
 ### どの手順を使うか
 現在のバージョンと、アップデート先のバージョンによって決まります。
 
-| 現在のバージョン | 手順 |
-|---|---|
-| **6.2 の中で上げる**（6.2.x → 6.2.24） | 下の「v6.x 以下から v7 へ」ではありません。[リリースノート](/ja/release_note)の v6.2.24 のコマンドか、下記の「D. zip で差しかえる」で行います |
-| **7.0・7.1 の中で上げる**（7.0.x → 7.0.10、7.1.x → 7.1.7） | ふつうの `composer update` ではなく、下記の「B. コマンドで行う」の 4 行か、[リリースノート](/ja/release_note)の v7.0.10・v7.1.7 のコマンドか、下記の「D. zip で差しかえる」で行います |
-| **v7.x**（v7 の中でアップデートする） | 下記の「[ふつうのアップデート](/ja/update?id=ふつうのアップデート)」でアップデートできます。<span class="red bold">ただし、v7.2.x から v7.3.0 以上にする場合は「[v7.3 へのアップデート](/ja/update/v7_3_0)」</span>をご覧ください（composer.json の書き方によっては、`composer update` だけでは v7.2 のままです） |
-| **v6.x 以下から v7 へ** | 先に、下記の「[古い版から上げるとき](/ja/update?id=古い版から上げるとき)」の手順が必要です |
+まず表で、現在のバージョンの行を見てください。
 
+| 現在のバージョン | 上げる先 | すること |
+|---|---|---|
+| **7.3.11 以上** | 7.3 の中 | [ふつうのアップデート](/ja/update?id=ふつうのアップデート) |
+| **7.3.10 以前の 7.3** | 7.3 の中 | 最初の 1 回だけ[composer.json の修正手順](/ja/update_vs_upgrade?id=composer-json-の修正手順)。次からは[ふつうのアップデート](/ja/update?id=ふつうのアップデート) |
+| **7.2.15 以上** | 7.2 の中 | [ふつうのアップデート](/ja/update?id=ふつうのアップデート) |
+| **7.2.14 以前の 7.2** | 7.2 の中 | 最初の 1 回だけ[composer.json の修正手順](/ja/update_vs_upgrade?id=composer-json-の修正手順)。次からは[ふつうのアップデート](/ja/update?id=ふつうのアップデート) |
+| **7.2.x** | 7.3 | <span class="red bold">[v7.3 へのアップデート](/ja/update/v7_3_0)</span> |
+| **7.0.x・7.1.x** | 7.0.10・7.1.7 | 下記の「B. コマンドで行う」の 4 行か、[リリースノート](/ja/release_note)の v7.0.10・v7.1.7 のコマンドか、下記の「D. zip で差しかえる」 |
+| **7.0.x・7.1.x** | 7.2 | [ふつうのアップデート](/ja/update?id=ふつうのアップデート)。7.3 へは、7.2 にしたあとで、上の「7.2.x」の行のとおりに上げます |
+| **6.2.x** | 6.2.24 | [リリースノート](/ja/release_note)の v6.2.24 のコマンドか、下記の「D. zip で差しかえる」 |
+| **6.x 以下** | 7 | 先に[古い版から上げるとき](/ja/update?id=古い版から上げるとき)の手順 |
+
+**気をつけること**
+
+- **SAML でログインしているサイト**は、「composer.json の修正手順」を行わないでください。先に、[そのページの注意](/ja/update_vs_upgrade?id=composer-json-の修正手順)をお読みください。
+- **7.3.10・7.2.14 以前のサイト**は、いつもの手順では、エラーが出ずに前の版のままになったり、Composer 2.9 以上で `composer update` が止まったりすることがあります。
+- **7.2.x から 7.3 へ**は、composer.json の書き方によっては、`composer update` だけでは 7.2 のままです。
+- **7.0・7.1 の中で上げるとき**は、ふつうの `composer update` ではありません。
 - v7.0.x から v7.1.0 以上にアップデートすると、<span class="red bold">画面のデザインが「モダン」に変わります。</span>以前の表示に戻す場合は、「システム設定」の[画面のデザイン](/ja/system_setting?id=画面のデザイン)で「クラシック」を選択してください。
 
 ### ふつうのアップデート
@@ -51,8 +64,6 @@ Exment を新しいバージョンにアップデートする手順を説明し�
 | **B. コマンドで行う** | 1 つずつ自分で実行したい |
 | **C. 自動アップデート** | 毎日、自動で最新のバージョンにしたい（[自動アップデート](/ja/update_auto)） |
 | **D. zip で差しかえる** | composer のコマンドを使えない（zip で入れたサイト） |
-
-**7.3.10・7.2.14 以前のサイト**は、最初の 1 回だけ、別の手順が要ることがあります（いつもの手順では、エラーが出ずに前の版のままになったり、Composer 2.9 以上で `composer update` が止まったりします）。手順は[Exment の更新](/ja/update_vs_upgrade)の早見表をご覧ください。
 
 #### A. アップデートバッチ（おすすめ）
 > <span class="red bold">Exment 6.2・7.0・7.1 のサイトへ</span>：2 行目が `v1.4.1` 以上のアップデートバッチをお使いください。それより前のバッチで更新したサイトは、`php artisan exment:update` をもう 1 回実行し（確認の質問が出たら yes）、`php artisan migrate:status` に Pending が残っていないことを確かめてください。

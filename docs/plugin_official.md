@@ -76,8 +76,6 @@ Choose by the work you want to do. For a business app plugin, add its pack first
 | --- | --- | --- | --- |
 | Sales pack | Customers, deals, quotes, orders, deliveries, invoices, payments, activities | Sales, Documents | [Sales (CRM / SFA)](/feature_sales) |
 | Asset pack | Assets, lending, stocktakes, maintenance | Assets, General affairs | [Asset pack](/pack_asset) |
-| Contract pack | Contracts, renewal deadlines | General affairs | [Contract pack](/pack_contract) |
-| General affairs pack (Exment 7.4) | Booking of rooms and equipment, inspection plans, deadlines of filings and renewals | General affairs | [General affairs pack](/pack_general) |
 | HR pack | Employee directory, joining and leaving procedures, tasks | HR | [HR pack](/pack_hr) |
 | Request pack | Approval requests, expense claims, business trips, payments, leave | Requests and approvals | [Request and approval pack](/pack_request) |
 
@@ -101,16 +99,16 @@ For how to add, update and undo a pack, see [Packs](/pack).
 | Corporate theme (ExmentThemeCorporate) | A look for company sites and in-house portals (dark blue, a navy left menu, a two-column login screen) | 0.1 | [Corporate theme](/plugin_theme_corporate) |
 | Bulk download of attachments (ExmentAttachmentExport) | From the data list, puts the attachments in one folder per data, all in one zip | 0.1 | [Bulk download of attachments](/plugin_attachment_export) |
 
-The versions are the released versions when this page was written (December 2026). You can check the version installed now in "Admin Setting" > "[Plugin](/plugin)".
+The versions are the released versions when this page was written (December 2026). You can check the version installed now in "Settings: System" ("Admin Setting" on sites used since older versions) → "[Plugin](/plugin)".
 
 ## Install
 ### Exment v7.2.1 or later
-1. Open "Admin Setting" > "Feature Management".
+1. Open "Settings: System" ("Admin Setting" on sites used since older versions) → "Feature Management".
 2. In "Free official plugins (bundled with Exment)", click [Use (install)] for the plugin you want.
 3. Click OK on the confirmation; the plugin is installed. Some plugins then need their first-time setup (see the page of each plugin, such as [Project Management](/plugin_pm)).
 4. Make its settings on the "[Plugin](/plugin)" page (after "Use", the plugin is shown there too).
 
-The official plugins come with Exment. A system administrator presses "Use (install)" in "[Free official plugins (bundled with Exment)](/feature)" of "Admin Setting" > "Feature Management". Nothing is installed or loaded until then.
+The official plugins come with Exment. A system administrator presses "Use (install)" in "[Free official plugins (bundled with Exment)](/feature)" of "Settings: System" → "Feature Management". Nothing is installed or loaded until then.
 
 - Exment 7.2.1 comes with Project Management (ExmentPM) 1.7.15, Support Desk (ExmentITSupport) 1.0.9 and Groupware (ExmentGroupware) 0.4.7 (package exceedone/exment-plugins-release 7.2.14).
 - A bundled plugin is installed only after its signature by Exceed One is checked.
@@ -121,7 +119,7 @@ The official plugins come with Exment. A system administrator presses "Use (inst
 - Updating Exment brings the new bundled versions, but the plugins in use are not switched by themselves ([Updates and the bundled official plugins](/update)).
 
 ### Older Exment
-Download the zip from [Releases](https://github.com/exceedone/exment-plugins/releases) on GitHub and upload it in "Admin Setting" > "[Plugin](/plugin)". Do not unzip it (do not use the green "Code → Download ZIP" button).
+Download the zip from [Releases](https://github.com/exceedone/exment-plugins/releases) on GitHub and upload it in "Settings: System" → "[Plugin](/plugin)". Do not unzip it (do not use the green "Code → Download ZIP" button).
 
 ### Exment SaaS
 On Exment SaaS (`*.exments.com`) too, when the system administrator of the tenant presses "Use" in "Feature Management", the install and the first-time setup are done automatically. The operators update them to new versions, together with the data structure update and the like.

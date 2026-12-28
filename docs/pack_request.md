@@ -1,5 +1,5 @@
 # Requests and approvals pack
-A pack to manage requests for ringi (approval requests), expense claims, business trips, payments and leave, and their approval (Exment 7.3 and later). Set "Requests and approvals" to "Use" in "Admin Setting" → "Feature Management" to add it. For how to add, update and undo it, see [Packs](/pack).
+A pack to manage requests for ringi (approval requests), expense claims, business trips, payments and leave, and their approval (Exment 7.3 and later). Set "Requests and approvals" to "Use" in "Settings: System" ("Admin Setting" on sites used since older versions) → "Feature Management" to add it. For how to add, update and undo it, see [Packs](/pack).
 
 ## What it adds
 | Table | Contents |
@@ -56,7 +56,7 @@ Notices: requests, approvals and sending back are told.
 
 ## First settings
 1. Put the people who make requests in the role group "Applicants" and the people who approve in "Approvers".
-2. To fit the approvers and steps to your company, change "Requests and approvals (standard)" in "Admin Setting" → "[Workflow](/workflow_setting)".
+2. To fit the approvers and steps to your company, change "Requests and approvals (standard)" in "Settings: Data & Screens" ("Admin Setting" on sites used since older versions) → "[Workflow](/workflow_setting)".
 3. Change the choices of the expense accounts and leave types to fit your company.
 
 ## Outlook page and business apps

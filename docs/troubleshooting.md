@@ -1,7 +1,69 @@
 # Frequently Asked Questions, Troubleshooting
 This page collects frequently asked questions about installing, updating and operating Exment, and what to do when you are in trouble.  
-When an error occurs, first check what the error is in the "logfile" below, and then see the item that applies.  
+See "[Find by symptom](#find-by-symptom)" below first. If nothing fits, check what the error is in the "[logfile](#logfile)".  
 The contents will be updated from time to time.  
+
+<div><svg class="flow-tall" viewBox="0 0 360 399" role="img" aria-label="What to do when you are in trouble"><rect width="360" height="399" rx="12" fill="#ffffff"/><rect x="14" y="14" width="332" height="80" rx="10" fill="#eef4ff" stroke="#1d5fd6" stroke-width="1.5"/><circle cx="36" cy="34" r="13" fill="#1d5fd6"/><text x="36" y="39" font-size="15" fill="#ffffff" font-weight="700" text-anchor="middle">1</text><text x="58" y="39" font-size="16" fill="#0f2150" font-weight="700">Copy the message on the screen</text><text x="58" y="61" font-size="14" fill="#0f172a">The error, the URL you had open,</text><text x="58" y="82" font-size="14" fill="#0f172a">what you did just before</text><path d="M180 97V109" stroke="#0f2150" stroke-width="2.5" fill="none"/><path d="M173 107h14l-7 9z" fill="#0f2150"/><rect x="14" y="118" width="332" height="80" rx="10" fill="#eef4ff" stroke="#1d5fd6" stroke-width="1.5"/><circle cx="36" cy="138" r="13" fill="#1d5fd6"/><text x="36" y="143" font-size="15" fill="#ffffff" font-weight="700" text-anchor="middle">2</text><text x="58" y="143" font-size="16" fill="#0f2150" font-weight="700">Look at the log file</text><text x="58" y="165" font-size="14" fill="#0f172a">The bottom (newest lines) of</text><text x="58" y="186" font-size="14" fill="#0f172a">storage/logs/laravel.log</text><path d="M180 201V213" stroke="#0f2150" stroke-width="2.5" fill="none"/><path d="M173 211h14l-7 9z" fill="#0f2150"/><rect x="14" y="222" width="332" height="59" rx="10" fill="#eef4ff" stroke="#127f8e" stroke-width="1.5"/><circle cx="36" cy="242" r="13" fill="#127f8e"/><text x="36" y="247" font-size="15" fill="#ffffff" font-weight="700" text-anchor="middle">3</text><text x="58" y="247" font-size="16" fill="#0f2150" font-weight="700">Look in the table</text><text x="58" y="269" font-size="14" fill="#0f172a">"Find by symptom" on this page</text><path d="M180 284V296" stroke="#0f2150" stroke-width="2.5" fill="none"/><path d="M173 294h14l-7 9z" fill="#0f2150"/><rect x="14" y="305" width="332" height="80" rx="10" fill="#eef4ff" stroke="#1d5fd6" stroke-width="1.5"/><circle cx="36" cy="325" r="13" fill="#1d5fd6"/><text x="36" y="330" font-size="15" fill="#ffffff" font-weight="700" text-anchor="middle">4</text><text x="58" y="330" font-size="16" fill="#0f2150" font-weight="700">If it is not solved</text><text x="58" y="352" font-size="14" fill="#0f172a">Ask with the contents of 1 and 2</text><text x="58" y="373" font-size="14" fill="#0f172a">Take out passwords and the like</text></svg></div>
+
+## Find by symptom
+Choose the row that is close to the message on the screen or to your problem.
+
+### An error appears on the screen
+
+| Symptom | What to check first |
+| --- | --- |
+| "The page has expired" (419) | It appears when a page has been open for a long time. Open the page again and repeat the operation |
+| "The form is too large, so nothing has been saved yet" | Use smaller files or save in several steps. To change the limit, see [Change file upload limit size](/additional_php_ini?id=change-file-upload-limit-size) |
+| "The save was refused on its way" (403, 406, 413) | A firewall or a proxy in front of the server stopped it. See [When a firewall or a proxy stops a save](/troubleshooting_firewall) |
+| "The data in question has been updated by another user" | Someone else saved first. Refresh the page and enter again |
+| A 500 error or an empty page | Check the last error in the [logfile](#logfile). On IIS, see [IIS shows a 500 error with an empty page](#iis-shows-a-500-error-with-an-empty-page) |
+| "Permission denied" | [Permissions of files and folders](#permission-denied-occurs-on-files-and-folders) |
+| "The site is currently under maintenance" does not go away | Make sure that the update or the restore has finished, then see [Canceling maintenance mode](#canceling-maintenance-mode) |
+
+### You cannot log in
+
+| Symptom | What to check first |
+| --- | --- |
+| You forgot the password (there is another administrator) | The administrator [resets the password](/user?id=reset-password) |
+| No administrator can log in | Run the [password reset command](/login_setting?id=password-reset-command) on the server |
+| "There are too many login attempts" | Wait for the time shown, then log in again |
+| Nobody can log in after a change of the SSO settings | [Disable the SSO login settings](/login_sso?id=disable-sso-login-settings) on the server |
+| You can log in, but nothing is shown | [Common problems of role groups and permissions](/role_group?id=common-problems) |
+
+### Data or a menu is missing
+
+| Symptom | What to check first |
+| --- | --- |
+| Data you expect is not in the list | [Common problems of the data list](/data_grid?id=common-problems) (permissions, views, filters) |
+| A search finds nothing | [Common problems of the search](/search?id=common-problems) |
+| A menu you added does not show | [Common problems of the menu](/menu?id=common-problems) |
+| A column you added is not on the entry screen | [Common problems of the form](/form?id=common-problems) |
+| You deleted data by mistake | [Restore deleted data](/deleted_data?id=restore) |
+
+### Email, notifications or automatic jobs do not run
+
+| Symptom | What to check first |
+| --- | --- |
+| No email arrives at all | [Send test email](/mailsend_setting?id=send-test-email) and [Common problems](/mailsend_setting?id=common-problems) |
+| Notifications by date or the automatic backup do not run | [Cron](/scheduled_jobs?id=cron) and [checking the task schedule](/additional_task_schedule?id=checking-when-it-does-not-work-v4-0-6-or-later) |
+
+### Saving, importing or a backup fails
+
+| Symptom | What to check first |
+| --- | --- |
+| A screen with many items cannot be saved | [Sending a large number of input items fails](#sending-a-large-number-of-input-items-fails) |
+| Some of the attached files are not saved | [Some files are not saved when more than 20 files are attached at once](#some-files-are-not-saved-when-more-than-20-files-are-attached-at-once) |
+| CSV or Excel cannot be imported | [Common problems of importing data](/data_import_export?id=common-problems) |
+| A backup or a restore fails | [Backup / restore fails](#backup-restore-fails) |
+
+### An installation or an update fails
+
+| Symptom | What to check first |
+| --- | --- |
+| "Could not connect to the database" | Follow the message and check the host name, the database name, the user name and the password |
+| "SQLSTATE[HY000] [2002]" | [The error after the initial installation](/install_error?id=the-error-sqlstate-hy000-2002-permission-denied-occurs-when-accessing-the-management-screen-after-initial-installation) |
+| It stops with "Killed", or the memory is not enough | [composer require or update batch ends prematurely](#composer-require-or-update-batch-ends-prematurely) |
+| The version is still the old one after an update | [Common problems of the update](/update?id=common-problems) |
 
 ## logfile
 When an error or the like occurs, its contents are written to the log file.  
@@ -23,13 +85,14 @@ Add write permission for this user to the following folders of the Exment projec
 - storage
 - bootstrap/cache
 
-For the "[easy installation](/quickstart)", which installs from the web screen, the same user also needs write permission to the following, in addition to the above.  
+For the "[easy installation](/quickstart_easy)", which installs from the web screen, the same user also needs write permission to the following, in addition to the above.  
 ※It is needed only during installation. To set the permissions more strictly, remove the write permission from the folders after the easy installation.
 
 - .env
 - app
 - config
 - public
+- resources
 
 ### IIS shows a 500 error with an empty page
 Make `storage` and `bootstrap\cache` writable for the IIS user (IIS_IUSRS), and make sure the `bootstrap\cache` folder exists (without it, Laravel stops before the pages of Exment).

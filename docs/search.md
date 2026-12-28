@@ -130,7 +130,7 @@ The word search of data is a forward match by default.
 This is to make the search fast. With a partial match, the search is not fast enough.  
   
 However, it can be switched to a partial match.  
-In the menu "Admin Setting > System Setting (Detail Setting)", change "Data search method" to the partial match.  
+In the menu "Settings: System" ("Admin Setting" on sites used since older versions) → "System Setting (Detail Setting)", change "Data search method" to the partial match.  
   
 ![Search 1](ja/img/search/search13.png)  
 

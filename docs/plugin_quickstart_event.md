@@ -91,9 +91,9 @@ The zip file name should be "(plugin_name).zip".
 - This is a sample that links with an external database when custom data is saved.
 - When you add, update or delete data in the city table of Exment, it is reflected in the city table of the external database.
 - As preparation, do the following in order.
-    1. Import the [template](https://exment.net/downloads/sample/template/city_template.zip) from "Admin Setting" → "Template" of Exment.
+    1. Import the [template](https://exment.net/downloads/sample/template/city_template.zip) from "Settings: Data & Screens" ("Admin Setting" on sites used since older versions) → "Template" of Exment.
     2. Create the external database. This plugin uses the MySQL sample database "world". Download the zip from the [official site](https://dev.mysql.com/doc/index-other.html) and execute the unzipped SQL in your MySQL (or MariaDB) environment.
 ![MySQL download page](img/plugin/plugin_event1.png)  
-    3. Upload the [plugin](https://github.com/exment-git/plugin-sample/tree/main/event/PluginSyncCity) from "Admin Setting" → "Plugin" of Exment.
+    3. Upload the [plugin](https://github.com/exment-git/plugin-sample/tree/main/event/PluginSyncCity) from "Settings: System" → "Plugin" of Exment.
     4. Open the settings screen of the plugin, enter the connection information of the external database set in 2. and save.  
 ![Plugin setting page](img/plugin/plugin_event2.png)

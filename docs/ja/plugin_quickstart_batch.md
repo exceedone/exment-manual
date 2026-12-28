@@ -128,9 +128,9 @@ php artisan exment:batch --uuid=b5c0a5d2-2716-4161-98d0-b490c1ebc521
 [外部データベース連携](https://github.com/exment-git/plugin-sample/tree/main/batch/PluginSyncBatch)  
 - 外部データベースに保存された情報をExmentのテーブルに一括で取り込むバッチです。  
 - 事前準備として、以下の処理を実行してください。
-    1. Exmentの管理者設定→テンプレートから、[テンプレート](https://exment.net/downloads/sample/template/city_template.zip)をインポートします。  
+    1. Exmentの「設定：データと画面」（以前のバージョンから使っているサイトでは「管理者設定」）→テンプレートから、[テンプレート](https://exment.net/downloads/sample/template/city_template.zip)をインポートします。  
     2. 外部データベースを作成します。本プラグインではMySQLのサンプルデータベース「world」を利用しています。[公式サイト](https://dev.mysql.com/doc/index-other.html)からzipをダウンロードして解凍し、お使いのMySQL（またはMariaDB）環境でSQLを実行してください。
 ![MySQLダウンロード画面](img/plugin/plugin_event1.png)  
-    3. Exmentの管理者設定→プラグインから、[プラグイン](https://github.com/exment-git/plugin-sample/tree/main/batch/PluginSyncBatch)をアップロードします。  
+    3. Exmentの「設定：システム」→プラグインから、[プラグイン](https://github.com/exment-git/plugin-sample/tree/main/batch/PluginSyncBatch)をアップロードします。  
     4. プラグインの設定画面を開き、2.で作成した外部データベースの接続情報を入力して保存してください。  
 ![プラグイン設定画面](img/plugin/plugin_event2.png)  

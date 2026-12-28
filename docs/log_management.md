@@ -1,6 +1,6 @@
 # Log Management
 
-"Admin Setting" → "Settings: System" → "Log Management" manages the logs of the site in one page (Exment 7.3.0 or later).
+"Settings: System" ("Admin Setting" on sites used since older versions) → "Log Management" manages the logs of the site in one page (Exment 7.3.0 or later).
 The system administrators and the role groups with **Audit** see it. Only the system administrators change the settings and download the files and the archives.
 
 ## Kinds of logs

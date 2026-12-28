@@ -60,7 +60,7 @@ This page is for system administrators who install and set up the documents scre
 
 ## Install and first settings
 1. Update Exment to 7.3.1 or later.
-2. In "Admin Setting" → "Feature Management", set "Sales (CRM / SFA)" and "Document layouts" to "Use".
+2. In "Settings: System" ("Admin Setting" on sites used since older versions) → "Feature Management", set "Sales (CRM / SFA)" and "Document layouts" to "Use".
 3. On the "Document layouts" screen, press [Make the documents of the sales pack], check the contents, then press [Make active] (needed for the A4 on the right).
 4. In "Document issuer", enter the company name, address, registration number, bank account and seal.
 5. Install this plugin ([Official plugins and packs](/plugin_official)), and open `/plugins/exment_sales`.

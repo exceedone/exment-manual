@@ -5,11 +5,11 @@ Verwenden Sie normalerweise die neueste Version. Die folgende Tabelle zeigt, wie
 
 | Version | Neueste | PHP | Laravel | Datenbank | Inhalt der Korrekturen | Frist |
 |---|---|---|---|---|---|---|
-| 7.3 (neueste Version) | 7.3.22 | 8.2 bis 8.4 | 12 | MySQL 8.0 oder höher, MariaDB 10.11 oder höher, SQL Server 13.0 oder höher | Fehler, kleine Funktionen, Sicherheit | Wird hier bekannt gegeben, nachdem 8.0 erschienen ist |
-| 7.2 | 7.2.8 | 8.2 bis 8.4 | 12 | MySQL 8.0 oder höher, MariaDB 10.11 oder höher, SQL Server 13.0 oder höher | Fehler, kleine Funktionen, Sicherheit | Bis 7.3 erscheint. Danach 6 Monate lang nur Sicherheit |
-| 7.1 | 7.1.3 | 8.2 bis 8.4 | 12 | wie oben | Nur Sicherheit | 2027-03-31 |
-| 7.0 | 7.0.6 | 8.2 bis 8.4 | 12 | wie oben | Nur Sicherheit | 2027-03-31 |
-| 6.2 | 6.2.19 | 8.2 | 10 | wie oben | Nur Sicherheit | 2027-03-31 |
+| 7.3 (neueste Version) | 7.3.22 | 8.2 bis 8.4 | 12 | MySQL 8.0 oder höher, MariaDB 10.11 oder höher, SQL Server 13.0 oder höher | Fehler, kleine Funktionen, Sicherheit | Bis 8.0 erscheint. Danach 6 Monate lang nur Sicherheit |
+| 7.2 | 7.2.19 | 8.2 bis 8.4 | 12 | MySQL 8.0 oder höher, MariaDB 10.11 oder höher, SQL Server 13.0 oder höher | Nur Sicherheit | 2027-06-01 |
+| 7.1 | 7.1.7 | 8.2 bis 8.4 | 12 | wie oben | Nur Sicherheit | 2027-03-31 |
+| 7.0 | 7.0.10 | 8.2 bis 8.4 | 12 | wie oben | Nur Sicherheit | 2027-03-31 |
+| 6.2 | 6.2.24 | 8.2 | 10 | wie oben | Nur Sicherheit | 2027-03-31 |
 | Letzte Version, die mit PHP 7.4 läuft | 4.4.3 | 7.3 bis 7.4 | — | — | Keine Korrekturen | Beendet |
 
 - Der PHP-Bereich ergibt sich aus der `composer.json` der jeweiligen Version (`^8.2.0`) und aus dem Bereich, den die Installationsseite prüft (v7: 8.2 oder höher und unter 8.5; 6.2: 8.2 oder höher und unter 8.3).
@@ -19,9 +19,9 @@ Verwenden Sie normalerweise die neueste Version. Die folgende Tabelle zeigt, wie
 
 | Version | Aktualisierungsschritte | Versionshinweise |
 |---|---|---|
-| 7.2 | [Aktualisierung](/de/update) | [Versionshinweise](/release_note) (Englisch) |
-| 7.1, 7.0 | [Aktualisierung](/de/update) (auf 7.2 können Sie mit den normalen Schritten aktualisieren) | [v7.1.3](https://github.com/exceedone/exment/releases/tag/v7.1.3), [v7.0.6](https://github.com/exceedone/exment/releases/tag/v7.0.6) |
-| 6.2 | [Aktualisierung auf v7.0.0](/update/v7_0_0) (Englisch; eine manuelle Aktualisierung ist nötig) | [v6.2.19](https://github.com/exceedone/exment/releases/tag/v6.2.19) |
+| 7.3, 7.2 | [Aktualisierung](/de/update) | [Versionshinweise](/release_note) (Englisch) |
+| 7.1, 7.0 | [Aktualisierung](/de/update) (auf 7.2 können Sie mit den normalen Schritten aktualisieren) | [v7.1.7](https://github.com/exceedone/exment/releases/tag/v7.1.7), [v7.0.10](https://github.com/exceedone/exment/releases/tag/v7.0.10) |
+| 6.2 | [Aktualisierung auf v7.0.0](/update/v7_0_0) (Englisch; eine manuelle Aktualisierung ist nötig) | [v6.2.24](https://github.com/exceedone/exment/releases/tag/v6.2.24) |
 
 ## Support für Framework und PHP
 - <span class="red bold">Die Sicherheitskorrekturen für Laravel 10 sind am 4. Februar 2025 ausgelaufen.</span> 6.2 läuft auf einem Framework, dessen Support beendet ist. Aktualisieren Sie so bald wie möglich auf v7.

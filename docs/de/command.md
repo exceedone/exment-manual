@@ -56,7 +56,7 @@ php artisan exment:checkrequire
 ```
 
 ### Durch einen Vorlagenimport beschädigte Formulare und Ansichten prüfen
-Auf einer Website, die bis 7.3.5 dieselbe Vorlage (mit anderen Tabellennamen) noch einmal importiert hat, können Formulare und Ansichten der früheren Tabelle in die neue Tabelle gewandert sein, und ihre Spalten können zwei- oder dreimal hintereinander stehen. Der Administrator einer solchen Website sollte nach dem Update auf 7.3.6 oder 7.4.0 den folgenden Befehl ausführen.
+Auf einer Website, die bis 7.3.5 dieselbe Vorlage (mit anderen Tabellennamen) noch einmal importiert hat, können Formulare und Ansichten der früheren Tabelle in die neue Tabelle gewandert sein, und ihre Spalten können zwei- oder dreimal hintereinander stehen. Der Administrator einer solchen Website sollte nach dem Update auf 7.3.6 oder höher den folgenden Befehl ausführen.
 
 ```
 php artisan exment:check-template-views {--fix} {--table=Tabellenname}
@@ -339,7 +339,7 @@ php artisan exment:patchdata {Aktion}
 ### Verbindung zur Datenbank prüfen
 Prüft, ob eine Verbindung zur Datenbank besteht.  
 Gibt „Connected“ aus und endet mit dem Exit-Code 0, wenn die Verbindung besteht; gibt „Not Connected“ aus und endet mit einem Exit-Code ungleich 0 (1), wenn sie nicht besteht.  
-(Ab v7.3.13 und v8.0.0. Bis v7.3.12 war es umgekehrt: 1 bei Verbindung, 0 ohne Verbindung.)
+(Ab v7.3.13. Bis v7.3.12 war es umgekehrt: 1 bei Verbindung, 0 ohne Verbindung.)
 
 ```
 php artisan exment:check-connection

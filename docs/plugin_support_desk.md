@@ -105,9 +105,9 @@ This page is for the system administrators who install and set up Support Desk, 
 
 ## Install
 1. Install the plugin. On Exment v7.2.1 or later, install it from "Feature Management"; on older versions, upload the zip. See [Official plugins and packs](/plugin_official).
-2. On Exment v7.2.1 or later, turn on "Support Desk: agent desk" in "Admin Setting" > "[Feature Management](/feature)" (while it is off, the setup screen does not open either). You can choose the role groups that may use the agent screen. To use the customer portal (`/support`), mail intake and tickets from monitoring, also turn on "Support Desk: customer portal" (it works only while the agent screen is on).
+2. On Exment v7.2.1 or later, turn on "Support Desk: agent desk" in "Settings: System" ("Admin Setting" on sites used since older versions) → "[Feature Management](/feature)" (while it is off, the setup screen does not open either). You can choose the role groups that may use the agent screen. To use the customer portal (`/support`), mail intake and tickets from monitoring, also turn on "Support Desk: customer portal" (it works only while the agent screen is on).
    - On a newly installed site, both are off at first. On sites that used Support Desk before Feature Management came, both stay on.
-   - When the agent screen is set to "Not in use", "Support Desk" is not shown in the menu either. The tables (tickets and so on) stay as data, and can be opened as ordinary Exment tables by URL (such as `/data/sd_ticket`) or from "Admin Setting" > "Custom Table". To show them in the menu, add the tables in "Admin Setting" > "Menu". To hide them, remove the table permissions in the role groups.
+   - When the agent screen is set to "Not in use", "Support Desk" is not shown in the menu either. The tables (tickets and so on) stay as data, and can be opened as ordinary Exment tables by URL (such as `/data/sd_ticket`) or from "Settings: Data & Screens" → "Custom Table". To show them in the menu, add the tables in "Settings: Data & Screens" → "Menu". To hide them, remove the table permissions in the role groups.
 3. Open "Support Desk" in the menu (or `/plugins/exment_support_desk`) and click "Set up". Tables, menus, permissions, SLA, kinds and templates are made, and also sample FAQ.
    - The left menu has only one item, "Support Desk" (it opens the boxes). The ticket table, knowledge, customers, contacts, IT assets and templates open from the menu at the top of the boxes, and every table (ticket kinds and SLA too) opens from "Tables and permissions" in "Settings".
    - The "ITサポート" (IT support) folder of 1.0.6 and before (the boxes and 8 tables) is put together into one item the first time the boxes are opened after the update to 1.0.7. Menus an administrator added stay.
@@ -336,7 +336,7 @@ With "Data sync" of Exment 7.3 or later, the hosts of Mackerel and Zabbix can be
 Fields written by people, such as customer, user and notes, are not changed. Nothing is written from Exment to the tools.
 
 ### Settings
-1. In "Admin Setting" > "Feature Management", turn on "Data sync".
+1. In "Settings: System" ("Admin Setting" on sites used since older versions) → "Feature Management", turn on "Data sync".
 2. On the data sync screen, make a "Connection". Mackerel needs an API key, and Zabbix needs the URL and an API token. Read-only rights are enough for both (the key values are not written in the manual; make them on the admin screen of each tool).
 3. Make a "Mapping" and set its target to the IT asset table.
 4. First, check with "Dry run" which assets it links to, then set it to "Use".
