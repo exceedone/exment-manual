@@ -20,39 +20,27 @@ Notices: requests, approvals and sending back are told.
 - Companies that want to keep the record of approvals and the attached receipts and invoices, so they can be found later.
 
 ## Flow of the work
-<svg class="flow" viewBox="0 0 760 278" role="img" aria-label="Flow of the work">
-<title>Make a request(ringi, expenses…) → Submit it → Gets anotice → Approve /send back → See theapproved ones → Process them</title>
-<defs><marker id="wf10" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="head" d="M0 0L10 5L0 10z"/></marker></defs>
-<rect class="box group" x="6" y="14" width="748" height="66" rx="10"/>
-<text class="left" x="18" y="47">Applicant</text>
-<rect class="box main" x="160" y="22" width="150" height="50" rx="8"/>
-<text x="235" y="38" style="font-size:13px">Make a request</text>
-<text x="235" y="56" style="font-size:13px">(ringi, expenses…)</text>
-<rect class="box" x="340" y="22" width="150" height="50" rx="8"/>
-<text x="415" y="47">Submit it</text>
-<path class="line" marker-end="url(#wf10)" d="M310 47H338"/>
-<rect class="box group" x="6" y="92" width="748" height="66" rx="10"/>
-<text class="left" x="18" y="125">Approver</text>
-<rect class="box" x="160" y="100" width="150" height="50" rx="8"/>
-<text x="235" y="116" style="font-size:13px">Gets a</text>
-<text x="235" y="134" style="font-size:13px">notice</text>
-<rect class="box" x="340" y="100" width="150" height="50" rx="8"/>
-<text x="415" y="116" style="font-size:13px">Approve /</text>
-<text x="415" y="134" style="font-size:13px">send back</text>
-<path class="line" marker-end="url(#wf10)" d="M310 125H338"/>
-<rect class="box group" x="6" y="170" width="748" height="66" rx="10"/>
-<text class="left" x="18" y="194">Accounting,</text>
-<text class="left" x="18" y="212">GA</text>
-<rect class="box" x="160" y="178" width="150" height="50" rx="8"/>
-<text x="235" y="194" style="font-size:13px">See the</text>
-<text x="235" y="212" style="font-size:13px">approved ones</text>
-<rect class="box" x="340" y="178" width="150" height="50" rx="8"/>
-<text x="415" y="203">Process them</text>
-<path class="line" marker-end="url(#wf10)" d="M310 203H338"/>
-<path class="line" marker-end="url(#wf10)" d="M415 72V86H235V98"/>
-<path class="line" marker-end="url(#wf10)" d="M415 150V164H235V176"/>
-<text class="sub" x="380" y="264">If sent back, the applicant fixes it and submits it again</text>
-</svg>
+<figure class="dg" data-dg="pack_request" role="group" aria-label="Flow of the work">
+<div class="dg-group c-blue"><div class="dg-title"><i class="dg-i i-user"></i>Applicant</div><div class="dg-row">
+<div class="dg-node c-blue sm main"><i class="dg-i i-pencil"></i><div class="dg-t"><b>Make a request</b><small>(ringi, expenses…)</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-blue sm"><i class="dg-i i-upload"></i><div class="dg-t"><b>Submit it</b></div></div>
+</div></div>
+<div class="dg-arrow down" aria-hidden="true"></div>
+<div class="dg-group c-teal"><div class="dg-title"><i class="dg-i i-shield"></i>Approver</div><div class="dg-row">
+<div class="dg-node c-teal sm"><i class="dg-i i-bell"></i><div class="dg-t"><b>Gets a notice</b></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-teal sm"><i class="dg-i i-check"></i><div class="dg-t"><b>Approve / send back</b></div></div>
+</div></div>
+<div class="dg-arrow down" aria-hidden="true"></div>
+<div class="dg-group c-green"><div class="dg-title"><i class="dg-i i-chart"></i>Accounting, GA</div><div class="dg-row">
+<div class="dg-node c-green sm"><i class="dg-i i-eye"></i><div class="dg-t"><b>See the approved ones</b></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-green sm"><i class="dg-i i-gear"></i><div class="dg-t"><b>Process them</b></div></div>
+</div></div>
+<div class="dg-foot box">If sent back, the applicant fixes it and submits it again</div>
+<figcaption>Flow of the work</figcaption>
+</figure>
 
 ## First settings
 1. Put the people who make requests in the role group "Applicants" and the people who approve in "Approvers".

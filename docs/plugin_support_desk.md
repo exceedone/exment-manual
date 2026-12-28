@@ -30,58 +30,37 @@ This page is for the system administrators who install and set up Support Desk, 
 - Teams that want to see the alerts of monitoring (Zabbix, Mackerel and others) and the customers' IT assets (PCs, servers, licenses) together with the tickets.
 
 ## Flow of the work
-<svg class="flow" viewBox="0 0 760 356" role="img" aria-label="The flow of work in Support Desk">
-<title>Asks by mail, therequest form or phone → Monitoring alertscome in too → Makes aticket → Sets the type, customer,SLA and assignee → Replies, writesinternal notes → Waits for thecustomer → Resolves it → Sees progress by thelink or the portal → Answers thesatisfaction → Closedautomatically later</title>
-<defs><marker id="sd0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="head" d="M0 0L10 5L0 10z"/></marker></defs>
-<rect class="box group" x="6" y="14" width="748" height="66" rx="10"/>
-<text class="left" x="18" y="47">Customer</text>
-<rect class="box main" x="160" y="22" width="280" height="50" rx="8"/>
-<text x="300" y="38" style="font-size:13px">Asks by mail, the</text>
-<text x="300" y="56" style="font-size:13px">request form or phone</text>
-<rect class="box" x="470" y="22" width="280" height="50" rx="8"/>
-<text x="610" y="38" style="font-size:13px">Monitoring alerts</text>
-<text x="610" y="56" style="font-size:13px">come in too</text>
-<path class="line" marker-end="url(#sd0)" d="M440 47H468"/>
-<rect class="box group" x="6" y="92" width="748" height="66" rx="10"/>
-<text class="left" x="18" y="116">Support Desk</text>
-<text class="left" x="18" y="134">(automatic)</text>
-<rect class="box" x="160" y="100" width="280" height="50" rx="8"/>
-<text x="300" y="116" style="font-size:13px">Makes a</text>
-<text x="300" y="134" style="font-size:13px">ticket</text>
-<rect class="box" x="470" y="100" width="280" height="50" rx="8"/>
-<text x="610" y="116" style="font-size:13px">Sets the type, customer,</text>
-<text x="610" y="134" style="font-size:13px">SLA and assignee</text>
-<path class="line" marker-end="url(#sd0)" d="M440 125H468"/>
-<rect class="box group" x="6" y="170" width="748" height="66" rx="10"/>
-<text class="left" x="18" y="203">Agent</text>
-<rect class="box" x="160" y="178" width="177" height="50" rx="8"/>
-<text x="248" y="194" style="font-size:13px">Replies, writes</text>
-<text x="248" y="212" style="font-size:13px">internal notes</text>
-<rect class="box" x="367" y="178" width="177" height="50" rx="8"/>
-<text x="455" y="194" style="font-size:13px">Waits for the</text>
-<text x="455" y="212" style="font-size:13px">customer</text>
-<path class="line" marker-end="url(#sd0)" d="M337 203H365"/>
-<rect class="box" x="573" y="178" width="177" height="50" rx="8"/>
-<text x="662" y="203">Resolves it</text>
-<path class="line" marker-end="url(#sd0)" d="M543 203H571"/>
-<rect class="box group" x="6" y="248" width="748" height="66" rx="10"/>
-<text class="left" x="18" y="281">Customer</text>
-<rect class="box" x="160" y="256" width="177" height="50" rx="8"/>
-<text x="248" y="272" style="font-size:13px">Sees progress by the</text>
-<text x="248" y="290" style="font-size:13px">link or the portal</text>
-<rect class="box" x="367" y="256" width="177" height="50" rx="8"/>
-<text x="455" y="272" style="font-size:13px">Answers the</text>
-<text x="455" y="290" style="font-size:13px">satisfaction</text>
-<path class="line" marker-end="url(#sd0)" d="M337 281H365"/>
-<rect class="box" x="573" y="256" width="177" height="50" rx="8"/>
-<text x="662" y="272" style="font-size:13px">Closed</text>
-<text x="662" y="290" style="font-size:13px">automatically later</text>
-<path class="line" marker-end="url(#sd0)" d="M543 281H571"/>
-<path class="line" marker-end="url(#sd0)" d="M610 72V86H300V98"/>
-<path class="line" marker-end="url(#sd0)" d="M610 150V164H248V176"/>
-<path class="line" marker-end="url(#sd0)" d="M662 228V242H248V254"/>
-<text class="sub" x="380" y="342">Admin: sees intake, resolution, SLA rate and work time per customer in the reports</text>
-</svg>
+<figure class="dg" data-dg="plugin_support_desk" role="group" aria-label="The flow of work in Support Desk">
+<div class="dg-group c-teal"><div class="dg-title"><i class="dg-i i-user"></i>Customer</div><div class="dg-row">
+<div class="dg-node c-teal sm main"><i class="dg-i i-mail"></i><div class="dg-t"><b>Asks by mail, the request form or phone</b></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-teal sm"><i class="dg-i i-warn"></i><div class="dg-t"><b>Monitoring alerts come in too</b></div></div>
+</div></div>
+<div class="dg-arrow down" aria-hidden="true"></div>
+<div class="dg-group c-blue"><div class="dg-title"><i class="dg-i i-ai"></i>Support Desk (automatic)</div><div class="dg-row">
+<div class="dg-node c-blue sm"><i class="dg-i i-file"></i><div class="dg-t"><b>Makes a ticket</b></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-blue sm"><i class="dg-i i-idcard"></i><div class="dg-t"><b>Sets the type, customer, SLA and assignee</b></div></div>
+</div></div>
+<div class="dg-arrow down" aria-hidden="true"></div>
+<div class="dg-group c-violet"><div class="dg-title"><i class="dg-i i-users"></i>Agent</div><div class="dg-row">
+<div class="dg-node c-violet sm"><i class="dg-i i-chat"></i><div class="dg-t"><b>Replies, writes internal notes</b></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-violet sm"><i class="dg-i i-clock"></i><div class="dg-t"><b>Waits for the customer</b></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-violet sm"><i class="dg-i i-check"></i><div class="dg-t"><b>Resolves it</b></div></div>
+</div></div>
+<div class="dg-arrow down" aria-hidden="true"></div>
+<div class="dg-group c-teal"><div class="dg-title"><i class="dg-i i-user"></i>Customer</div><div class="dg-row">
+<div class="dg-node c-teal sm"><i class="dg-i i-eye"></i><div class="dg-t"><b>Sees progress by the link or the portal</b></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-teal sm"><i class="dg-i i-star"></i><div class="dg-t"><b>Answers the satisfaction</b></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-teal sm"><i class="dg-i i-check"></i><div class="dg-t"><b>Closed automatically later</b></div></div>
+</div></div>
+<div class="dg-foot box">Admin: sees intake, resolution, SLA rate and work time per customer in the reports</div>
+<figcaption>The flow of work in Support Desk</figcaption>
+</figure>
 
 ## Find by what you want to do
 | What you want to do | Where to look |
@@ -146,22 +125,23 @@ There are these 6 statuses.
 
 New → Open → Waiting for customer / On hold (internal) → Resolved → Closed
 
-<svg class="flow" viewBox="0 0 760 170" role="img" aria-label="The flow of ticket statuses">
-<title>New goes to Open. Open goes to Waiting for customer or On hold, and comes back to Open. Open goes to Resolved, and Resolved becomes Closed after 7 days. When the customer writes, it goes back to Open</title>
-<defs><marker id="sd1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="head" d="M0 0L10 5L0 10z"/></marker></defs>
-<rect class="box" x="10" y="20" width="120" height="60" rx="8"/><text x="70" y="44">New</text><text class="sub" x="70" y="64">mail, form</text>
-<rect class="box main" x="180" y="20" width="130" height="60" rx="8"/><text x="245" y="44">Open</text><text class="sub" x="245" y="64">an agent replies</text>
-<rect class="box" x="180" y="110" width="130" height="50" rx="8"/><text x="245" y="130">Waiting / on hold</text><text class="sub" x="245" y="148">remind 3 d, resolve 7 d</text>
-<rect class="box" x="370" y="20" width="130" height="60" rx="8"/><text x="435" y="44">Resolved</text><text class="sub" x="435" y="64">asks for a rating</text>
-<rect class="box" x="560" y="20" width="130" height="60" rx="8"/><text x="625" y="44">Closed</text><text class="sub" x="625" y="64">7 days after resolved</text>
-<path class="line" marker-end="url(#sd1)" d="M130 50H178"/>
-<path class="line" marker-end="url(#sd1)" d="M225 80V108"/>
-<path class="line" marker-end="url(#sd1)" d="M265 108V82"/>
-<path class="line" marker-end="url(#sd1)" d="M310 50H368"/>
-<path class="line" marker-end="url(#sd1)" d="M500 50H558"/>
-<path class="line" marker-end="url(#sd1)" d="M435 20V8H245V18"/>
-<text class="sub" x="340" y="14">the customer writes: back to Open</text>
-</svg>
+<figure class="dg" data-dg="ticket_status" role="group" aria-label="The flow of ticket statuses">
+<div class="dg-row">
+<div class="dg-node c-teal v"><i class="dg-i i-mail"></i><div class="dg-t"><b>New</b><small>mail, form</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-col wide">
+<div class="dg-node c-blue main v"><i class="dg-i i-chat"></i><div class="dg-t"><b>Open</b><small>an agent replies</small></div></div>
+<div class="dg-arrow both" aria-hidden="true"></div>
+<div class="dg-node c-amber v"><i class="dg-i i-clock"></i><div class="dg-t"><b>Waiting / on hold</b><small>remind 3 d, resolve 7 d</small></div></div>
+</div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-green v"><i class="dg-i i-check"></i><div class="dg-t"><b>Resolved</b><small>asks for a rating</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-gray v"><i class="dg-i i-lock"></i><div class="dg-t"><b>Closed</b><small>7 days after resolved</small></div></div>
+</div>
+<div class="dg-foot box"><i class="dg-i sm i-back"></i> the customer writes: back to Open</div>
+<figcaption>New goes to Open. Open goes to Waiting for customer or On hold, and comes back to Open. Open goes to Resolved, and Resolved becomes Closed after 7 days. When the customer writes, it goes back to Open</figcaption>
+</figure>
 
 - Tickets from mail and the request form are "New". When an agent replies to the customer, the ticket becomes "Open". Tickets entered by agents are "Open" from the start.
 - With "Status after sending" in the reply box, you can change the status when you send (for example, set "Waiting for customer" after you ask the customer a question).

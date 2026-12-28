@@ -2,17 +2,20 @@
 How to log in to Exment with two-factor authentication. This page is for every user of Exment.  
 The settings that make two-factor authentication usable are made by the administrator ([Two-factor authentication system settings](/login_2factor_setting)).
 
-<svg class="flow" viewBox="0 0 760 150" role="img" aria-label="The flow of a two-factor login">
-<title>Log in with the ID and password, look at the code in the email or the phone app, enter it, and you can use Exment</title>
-<defs><marker id="l2f1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="head" d="M0 0L10 5L0 10z"/></marker></defs>
-<rect class="box" x="10" y="30" width="170" height="80" rx="8"/><text x="95" y="58">1. ID, password</text><text class="sub" x="95" y="84">login page</text>
-<rect class="box" x="210" y="30" width="170" height="80" rx="8"/><text x="295" y="58">2. Get the code</text><text class="sub" x="295" y="84">email or app</text>
-<rect class="box" x="410" y="30" width="170" height="80" rx="8"/><text x="495" y="58">3. Enter the code</text><text class="sub" x="495" y="84">two-factor page</text>
-<rect class="box main" x="610" y="30" width="140" height="80" rx="8"/><text x="680" y="58">4. You are in</text><text class="sub" x="680" y="84">dashboard</text>
-<path class="line" marker-end="url(#l2f1)" d="M180 70H208"/>
-<path class="line" marker-end="url(#l2f1)" d="M380 70H408"/>
-<path class="line" marker-end="url(#l2f1)" d="M580 70H608"/>
-</svg>
+<figure class="dg" data-dg="login_2factor" role="group" aria-label="The flow of a two-factor login">
+<div class="dg-row">
+<div class="dg-node c-blue"><i class="dg-n corner">1</i><i class="dg-i i-key"></i><div class="dg-t"><b>ID, password</b><small>login page</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-teal"><i class="dg-n corner">2</i><i class="dg-i i-mail"></i><div class="dg-t"><b>Get the code</b><small>email or app</small></div></div>
+</div>
+<div class="dg-arrow down" aria-hidden="true"></div>
+<div class="dg-row">
+<div class="dg-node c-blue"><i class="dg-n corner">3</i><i class="dg-i i-phone"></i><div class="dg-t"><b>Enter the code</b><small>two-factor page</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-green main"><i class="dg-n corner">4</i><i class="dg-i i-home"></i><div class="dg-t"><b>You are in</b><small>dashboard</small></div></div>
+</div>
+<figcaption>Log in with the ID and password, look at the code in the email or the phone app, enter it, and you can use Exment</figcaption>
+</figure>
 
 ## Two-factor authentication method
 The two-factor authentication methods that can be used now are the following two.  

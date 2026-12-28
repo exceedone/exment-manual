@@ -39,7 +39,16 @@
 
 ### 例：経費を申請して、承認してもらう
 
-<svg class="flow" viewBox="0 0 760 222" role="img" aria-label="申請から完了までの流れ"><title>申請者が申請すると、未申請から申請中になり、データは編集できなくなる。経理部のユーザーが承認すると完了になる。差し戻すと未申請に戻り、申請者が修正できる</title><defs><marker id="we1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="head" d="M0 0L10 5L0 10z"></path></marker></defs><rect class="box" x="10" y="70" width="180" height="84" rx="8"></rect><text x="100" y="98">未申請</text><text class="sub" x="100" y="126">申請者が修正できる</text><rect class="box main" x="290" y="70" width="180" height="84" rx="8"></rect><text x="380" y="98">申請中</text><text class="sub" x="380" y="126">編集できない</text><rect class="box" x="570" y="70" width="180" height="84" rx="8"></rect><text x="660" y="98">完了</text><text class="sub" x="660" y="126">承認された</text><path d="M308 94v-4a4 4 0 0 1 8 0v4" style="fill:none;stroke:var(--vp-c-text-2);stroke-width:1.6"></path><rect x="306" y="94" width="12" height="9" rx="2" style="fill:var(--vp-c-text-2)"></rect><path class="line" marker-end="url(#we1)" d="M190 112H288"></path><path class="line" marker-end="url(#we1)" d="M470 112H568"></path><rect x="202" y="44" width="74" height="28" rx="14" style="fill:var(--vp-c-brand-1)"></rect><text class="sub" x="239" y="59" style="fill:var(--vp-c-bg);font-weight:600">申請</text><rect x="482" y="44" width="74" height="28" rx="14" style="fill:var(--vp-c-green-1)"></rect><text class="sub" x="519" y="59" style="fill:var(--vp-c-bg);font-weight:600">承認</text><text class="sub" x="239" y="24">申請者</text><text class="sub" x="519" y="24">経理部のユーザー</text><path class="line" marker-end="url(#we1)" d="M380 154V200H100V156"></path><rect class="box" x="188" y="186" width="104" height="28" rx="14"></rect><text class="sub" x="240" y="201">差し戻し</text></svg>
+<figure class="dg" data-dg="workflow_execution" role="group" aria-label="申請から完了までの流れ">
+<div class="dg-row">
+<div class="dg-node c-gray"><i class="dg-i i-pencil"></i><div class="dg-t"><b>未申請</b><small>申請者が修正できる</small></div></div>
+<div class="dg-two"><div class="dg-arrow"><span>申請 <em>申請者</em></span></div><div class="dg-arrow back c-amber"><span>差し戻し</span></div></div>
+<div class="dg-node c-blue main"><i class="dg-i i-lock"></i><div class="dg-t"><b>申請中</b><small>編集できない</small></div></div>
+<div class="dg-arrow c-green"><span>承認 <em>経理部のユーザー</em></span></div>
+<div class="dg-node c-green"><i class="dg-i i-check"></i><div class="dg-t"><b>完了</b><small>承認された</small></div></div>
+</div>
+<figcaption>申請者が申請すると、未申請から申請中になり、データは編集できなくなる。経理部のユーザーが承認すると完了になる。差し戻すと未申請に戻り、申請者が修正できる</figcaption>
+</figure>
 
 [ワークフロー設定](/ja/workflow_setting#例-経費申請のワークフローを作る)の例で作成したワークフローを使い、一連の流れを説明します。
 

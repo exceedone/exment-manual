@@ -24,16 +24,16 @@
 - 管理部は、申請を承認する。もしくは却下する
 - 承認されたデータは、以降修正することはできない
 
-<svg class="flow" viewBox="0 0 760 210" role="img" aria-label="申請 → 承認・却下のフロー">
-<title>未実施から「申請」で申請中へ、申請中から「承認」で完了へ進む。申請中から「却下」で未実施に戻る</title>
-<defs><marker id="we1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="head" d="M0 0L10 5L0 10z"/></marker></defs>
-<rect class="box" x="20" y="50" width="160" height="70" rx="8"/><text x="100" y="74">未実施</text><text class="sub" x="100" y="98">開始ステータス</text>
-<rect class="box" x="300" y="50" width="160" height="70" rx="8"/><text x="380" y="74">申請中</text><text class="sub" x="380" y="98">編集不可</text>
-<rect class="box main" x="580" y="50" width="160" height="70" rx="8"/><text x="660" y="74">完了</text><text class="sub" x="660" y="98">編集不可</text>
-<path class="line" marker-end="url(#we1)" d="M180 85H298"/><text x="240" y="70">申請</text><text class="sub" x="240" y="102">作成ユーザー</text>
-<path class="line" marker-end="url(#we1)" d="M460 85H578"/><text x="520" y="70">承認</text><text class="sub" x="520" y="102">管理グループ 2 人</text>
-<path class="line" style="stroke-dasharray:6 4" marker-end="url(#we1)" d="M380 120V165H100V122"/><text x="240" y="182">却下</text><text class="sub" x="240" y="200">管理グループ・特殊なアクション</text>
-</svg>
+<figure class="dg" data-dg="workflow_example" role="group" aria-label="申請 → 承認・却下のフロー">
+<div class="dg-row">
+<div class="dg-node c-gray"><i class="dg-i i-pencil"></i><div class="dg-t"><b>未実施</b><small>開始ステータス</small></div></div>
+<div class="dg-two"><div class="dg-arrow"><span>申請 <em>作成ユーザー</em></span></div><div class="dg-arrow back c-amber"><span>却下 <em>管理グループ・特殊なアクション</em></span></div></div>
+<div class="dg-node c-blue main"><i class="dg-i i-lock"></i><div class="dg-t"><b>申請中</b><small>編集不可</small></div></div>
+<div class="dg-arrow c-green"><span>承認 <em>管理グループ 2 人</em></span></div>
+<div class="dg-node c-green"><i class="dg-i i-lock"></i><div class="dg-t"><b>完了</b><small>編集不可</small></div></div>
+</div>
+<figcaption>未実施から「申請」で申請中へ、申請中から「承認」で完了へ進む。申請中から「却下」で未実施に戻る</figcaption>
+</figure>
 
 
 ### Step1.ステータス設定

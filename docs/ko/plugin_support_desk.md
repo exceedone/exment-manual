@@ -88,22 +88,23 @@
 
 신규 → 처리 중 → 고객 답장 대기/보류(내부) → 해결 → 완료
 
-<svg class="flow" viewBox="0 0 760 170" role="img" aria-label="티켓 상태의 흐름">
-<title>신규에서 처리 중으로. 처리 중에서 고객 답장 대기나 보류로 옮겨 가고, 다시 처리 중으로 돌아온다. 처리 중에서 해결, 해결에서 7일 뒤 완료. 고객이 글을 쓰면 처리 중으로 돌아간다</title>
-<defs><marker id="sd1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="head" d="M0 0L10 5L0 10z"/></marker></defs>
-<rect class="box" x="10" y="20" width="120" height="60" rx="8"/><text x="70" y="44">신규</text><text class="sub" x="70" y="64">메일·폼</text>
-<rect class="box main" x="180" y="20" width="130" height="60" rx="8"/><text x="245" y="44">처리 중</text><text class="sub" x="245" y="64">담당자가 답장</text>
-<rect class="box" x="180" y="110" width="130" height="50" rx="8"/><text x="245" y="130">답장 대기·보류</text><text class="sub" x="245" y="148">3일에 독촉·7일에 해결</text>
-<rect class="box" x="370" y="20" width="130" height="60" rx="8"/><text x="435" y="44">해결</text><text class="sub" x="435" y="64">만족도를 묻는다</text>
-<rect class="box" x="560" y="20" width="130" height="60" rx="8"/><text x="625" y="44">완료</text><text class="sub" x="625" y="64">해결에서 7일</text>
-<path class="line" marker-end="url(#sd1)" d="M130 50H178"/>
-<path class="line" marker-end="url(#sd1)" d="M225 80V108"/>
-<path class="line" marker-end="url(#sd1)" d="M265 108V82"/>
-<path class="line" marker-end="url(#sd1)" d="M310 50H368"/>
-<path class="line" marker-end="url(#sd1)" d="M500 50H558"/>
-<path class="line" marker-end="url(#sd1)" d="M435 20V8H245V18"/>
-<text class="sub" x="340" y="14">고객이 글을 쓰면 처리 중으로</text>
-</svg>
+<figure class="dg" data-dg="ticket_status" role="group" aria-label="티켓 상태의 흐름">
+<div class="dg-row">
+<div class="dg-node c-teal v"><i class="dg-i i-mail"></i><div class="dg-t"><b>신규</b><small>메일·폼</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-col wide">
+<div class="dg-node c-blue main v"><i class="dg-i i-chat"></i><div class="dg-t"><b>처리 중</b><small>담당자가 답장</small></div></div>
+<div class="dg-arrow both" aria-hidden="true"></div>
+<div class="dg-node c-amber v"><i class="dg-i i-clock"></i><div class="dg-t"><b>답장 대기·보류</b><small>3일에 독촉·7일에 해결</small></div></div>
+</div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-green v"><i class="dg-i i-check"></i><div class="dg-t"><b>해결</b><small>만족도를 묻는다</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-gray v"><i class="dg-i i-lock"></i><div class="dg-t"><b>완료</b><small>해결에서 7일</small></div></div>
+</div>
+<div class="dg-foot box"><i class="dg-i sm i-back"></i> 고객이 글을 쓰면 처리 중으로</div>
+<figcaption>신규에서 처리 중으로. 처리 중에서 고객 답장 대기나 보류로 옮겨 가고, 다시 처리 중으로 돌아온다. 처리 중에서 해결, 해결에서 7일 뒤 완료. 고객이 글을 쓰면 처리 중으로 돌아간다</figcaption>
+</figure>
 
 - 메일·접수 폼으로 온 티켓은 "신규"입니다. 담당자가 고객에게 답장하면 "처리 중"이 됩니다. 담당자가 등록한 티켓은 처음부터 "처리 중"입니다.
 - 답장 칸의 "보낸 후 상태"로, 보내면서 동시에 상태를 바꿀 수 있습니다(예: 고객에게 질문했으면 "고객 답장 대기"로 하기).

@@ -33,57 +33,35 @@ This page is for the system administrators who install and set it up, and for th
 - Companies that want to see and total the issue data in the same place as other Exment tables (customers, deals, assets and so on).
 
 ## Flow of the work
-<svg class="flow" viewBox="0 0 760 278" role="img" aria-label="The flow of work in Project Management">
-<title>Put it in fromFeature Management → First-timesetup → Put the usersin role groups → Make aproject → Add themembers → Statuses, types,milestones → Make anissue → Move it onthe board → Comment, askfor a review → Close it</title>
-<defs><marker id="pm1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="head" d="M0 0L10 5L0 10z"/></marker></defs>
-<rect class="box group" x="6" y="14" width="748" height="66" rx="10"/>
-<text class="left" x="18" y="38">System</text>
-<text class="left" x="18" y="56">admin</text>
-<rect class="box main" x="160" y="22" width="177" height="50" rx="8"/>
-<text x="248" y="38" style="font-size:13px">Put it in from</text>
-<text x="248" y="56" style="font-size:13px">Feature Management</text>
-<rect class="box" x="367" y="22" width="177" height="50" rx="8"/>
-<text x="455" y="38" style="font-size:13px">First-time</text>
-<text x="455" y="56" style="font-size:13px">setup</text>
-<path class="line" marker-end="url(#pm1)" d="M337 47H365"/>
-<rect class="box" x="573" y="22" width="177" height="50" rx="8"/>
-<text x="662" y="38" style="font-size:13px">Put the users</text>
-<text x="662" y="56" style="font-size:13px">in role groups</text>
-<path class="line" marker-end="url(#pm1)" d="M543 47H571"/>
-<rect class="box group" x="6" y="92" width="748" height="66" rx="10"/>
-<text class="left" x="18" y="116">Project</text>
-<text class="left" x="18" y="134">manager</text>
-<rect class="box" x="160" y="100" width="177" height="50" rx="8"/>
-<text x="248" y="116" style="font-size:13px">Make a</text>
-<text x="248" y="134" style="font-size:13px">project</text>
-<rect class="box" x="367" y="100" width="177" height="50" rx="8"/>
-<text x="455" y="116" style="font-size:13px">Add the</text>
-<text x="455" y="134" style="font-size:13px">members</text>
-<path class="line" marker-end="url(#pm1)" d="M337 125H365"/>
-<rect class="box" x="573" y="100" width="177" height="50" rx="8"/>
-<text x="662" y="116" style="font-size:13px">Statuses, types,</text>
-<text x="662" y="134" style="font-size:13px">milestones</text>
-<path class="line" marker-end="url(#pm1)" d="M543 125H571"/>
-<rect class="box group" x="6" y="170" width="748" height="66" rx="10"/>
-<text class="left" x="18" y="203">Members</text>
-<rect class="box" x="160" y="178" width="125" height="50" rx="8"/>
-<text x="222" y="194" style="font-size:13px">Make an</text>
-<text x="222" y="212" style="font-size:13px">issue</text>
-<rect class="box" x="315" y="178" width="125" height="50" rx="8"/>
-<text x="378" y="194" style="font-size:13px">Move it on</text>
-<text x="378" y="212" style="font-size:13px">the board</text>
-<path class="line" marker-end="url(#pm1)" d="M285 203H313"/>
-<rect class="box" x="470" y="178" width="125" height="50" rx="8"/>
-<text x="532" y="194" style="font-size:13px">Comment, ask</text>
-<text x="532" y="212" style="font-size:13px">for a review</text>
-<path class="line" marker-end="url(#pm1)" d="M440 203H468"/>
-<rect class="box" x="625" y="178" width="125" height="50" rx="8"/>
-<text x="688" y="203">Close it</text>
-<path class="line" marker-end="url(#pm1)" d="M595 203H623"/>
-<path class="line" marker-end="url(#pm1)" d="M662 72V86H248V98"/>
-<path class="line" marker-end="url(#pm1)" d="M662 150V164H222V176"/>
-<text class="sub" x="380" y="264">Everyone: gets notices by the bell and mail, and sees progress in the Gantt chart and burndown</text>
-</svg>
+<figure class="dg" data-dg="plugin_pm" role="group" aria-label="The flow of work in Project Management">
+<div class="dg-group c-blue"><div class="dg-title"><i class="dg-i i-gear"></i>System admin</div><div class="dg-row">
+<div class="dg-node c-blue sm main"><i class="dg-i i-puzzle"></i><div class="dg-t"><b>Put it in from Feature Management</b></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-blue sm"><i class="dg-i i-wrench"></i><div class="dg-t"><b>First-time setup</b></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-blue sm"><i class="dg-i i-users"></i><div class="dg-t"><b>Put the users in role groups</b></div></div>
+</div></div>
+<div class="dg-arrow down" aria-hidden="true"></div>
+<div class="dg-group c-teal"><div class="dg-title"><i class="dg-i i-idcard"></i>Project manager</div><div class="dg-row">
+<div class="dg-node c-teal sm"><i class="dg-i i-folder"></i><div class="dg-t"><b>Make a project</b></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-teal sm"><i class="dg-i i-user"></i><div class="dg-t"><b>Add the members</b></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-teal sm"><i class="dg-i i-flag"></i><div class="dg-t"><b>Statuses, types, milestones</b></div></div>
+</div></div>
+<div class="dg-arrow down" aria-hidden="true"></div>
+<div class="dg-group c-green"><div class="dg-title"><i class="dg-i i-users"></i>Members</div><div class="dg-row">
+<div class="dg-node c-green sm"><i class="dg-i i-pencil"></i><div class="dg-t"><b>Make an issue</b></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-green sm"><i class="dg-i i-kanban"></i><div class="dg-t"><b>Move it on the board</b></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-green sm"><i class="dg-i i-chat"></i><div class="dg-t"><b>Comment, ask for a review</b></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-green sm"><i class="dg-i i-check"></i><div class="dg-t"><b>Close it</b></div></div>
+</div></div>
+<div class="dg-foot box">Everyone: gets notices by the bell and mail, and sees progress in the Gantt chart and burndown</div>
+<figcaption>The flow of work in Project Management</figcaption>
+</figure>
 
 ## Find by what you want to do
 | What you want to do | Where to look |

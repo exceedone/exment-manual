@@ -73,20 +73,23 @@ Example 3 (XServer): $HOME/domain.com.foobar/exment/
 ## Installation of initial data
 Install Exment by following the guidance on the screen. There are four screens to fill in; the top of each shows where you are, such as "(1/4)". After you press [Execute Install], the "Installing" screen appears and shows the progress (v7.3.0 or later).
 
-<svg class="flow has-tall" viewBox="0 0 760 130" role="img" aria-label="The screens of the installation">
-<title>Language and time zone, Database Settings, Check System Requirements, Initial Data Installation, then the initial setting screen</title>
-<defs><marker id="qe1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="head" d="M0 0L10 5L0 10z"/></marker></defs>
-<rect class="box" x="10" y="24" width="130" height="72" rx="8"/><text x="75" y="48">1. Language</text><text x="75" y="72">and time zone</text>
-<rect class="box" x="164" y="24" width="130" height="72" rx="8"/><text x="229" y="48">2. Database</text><text class="sub" x="229" y="72">connection</text>
-<rect class="box" x="318" y="24" width="130" height="72" rx="8"/><text x="383" y="48">3. Requirements</text><text class="sub" x="383" y="72">✗ stops you here</text>
-<rect class="box main" x="472" y="24" width="130" height="72" rx="8"/><text x="537" y="48">4. Install</text><text class="sub" x="537" y="72">[Execute Install]</text>
-<rect class="box" x="626" y="24" width="124" height="72" rx="8"/><text x="688" y="48">Initial setting</text><text class="sub" x="688" y="72">next page</text>
-<path class="line" marker-end="url(#qe1)" d="M140 60H162"/>
-<path class="line" marker-end="url(#qe1)" d="M294 60H316"/>
-<path class="line" marker-end="url(#qe1)" d="M448 60H470"/>
-<path class="line" marker-end="url(#qe1)" d="M602 60H624"/>
-<text class="sub" x="380" y="118">[Reset] on any screen starts again from 1, the language and time zone</text>
-</svg><svg class="flow-tall" viewBox="0 0 360 508" role="img" aria-label="The install screens"><rect width="360" height="508" rx="12" fill="#ffffff"/><rect x="14" y="14" width="332" height="59" rx="10" fill="#eef4ff" stroke="#1d5fd6" stroke-width="1.5"/><circle cx="36" cy="34" r="13" fill="#1d5fd6"/><text x="36" y="39" font-size="15" fill="#ffffff" font-weight="700" text-anchor="middle">1</text><text x="58" y="39" font-size="16" fill="#0f2150" font-weight="700">Language and time zone</text><text x="58" y="61" font-size="14" fill="#0f172a">Choose, then [Next]</text><path d="M180 76V84" stroke="#0f2150" stroke-width="2.5" fill="none"/><path d="M173 82h14l-7 9z" fill="#0f2150"/><rect x="14" y="93" width="332" height="101" rx="10" fill="#eef4ff" stroke="#1d5fd6" stroke-width="1.5"/><circle cx="36" cy="113" r="13" fill="#1d5fd6"/><text x="36" y="118" font-size="15" fill="#ffffff" font-weight="700" text-anchor="middle">2</text><text x="58" y="118" font-size="16" fill="#0f2150" font-weight="700">Database settings</text><text x="58" y="140" font-size="14" fill="#0f172a">Type, host name, port,</text><text x="58" y="161" font-size="14" fill="#0f172a">database, user name</text><text x="58" y="182" font-size="14" fill="#0f172a">and password</text><path d="M180 197V205" stroke="#0f2150" stroke-width="2.5" fill="none"/><path d="M173 203h14l-7 9z" fill="#0f2150"/><rect x="14" y="214" width="332" height="80" rx="10" fill="#eef4ff" stroke="#1d5fd6" stroke-width="1.5"/><circle cx="36" cy="234" r="13" fill="#1d5fd6"/><text x="36" y="239" font-size="15" fill="#ffffff" font-weight="700" text-anchor="middle">3</text><text x="58" y="239" font-size="16" fill="#0f2150" font-weight="700">Check of the requirements</text><text x="58" y="261" font-size="14" fill="#0f172a">You cannot go on with a ✗</text><text x="58" y="282" font-size="14" fill="#0f172a">You can go on with a ⚠</text><path d="M180 297V305" stroke="#0f2150" stroke-width="2.5" fill="none"/><path d="M173 303h14l-7 9z" fill="#0f2150"/><rect x="14" y="314" width="332" height="80" rx="10" fill="#eef4ff" stroke="#1d5fd6" stroke-width="1.5"/><circle cx="36" cy="334" r="13" fill="#1d5fd6"/><text x="36" y="339" font-size="15" fill="#ffffff" font-weight="700" text-anchor="middle">4</text><text x="58" y="339" font-size="16" fill="#0f2150" font-weight="700">Other settings, initial data</text><text x="58" y="361" font-size="14" fill="#0f172a">Press the install button</text><text x="58" y="382" font-size="14" fill="#0f172a">It takes time: please wait</text><path d="M180 397V405" stroke="#0f2150" stroke-width="2.5" fill="none"/><path d="M173 403h14l-7 9z" fill="#0f2150"/><rect x="14" y="414" width="332" height="80" rx="10" fill="#eef4ff" stroke="#127f8e" stroke-width="1.5"/><text x="26" y="439" font-size="16" fill="#0f2150" font-weight="700">Initial setting</text><text x="26" y="461" font-size="14" fill="#0f172a">Decide the site name and the first</text><text x="26" y="482" font-size="14" fill="#0f172a">administrator (the next page)</text></svg>
+<figure class="dg" data-dg="quickstart_easy" role="group" aria-label="The screens of the installation">
+<div class="dg-row">
+<div class="dg-node c-blue"><i class="dg-n corner">1</i><i class="dg-i i-globe"></i><div class="dg-t"><b>Language and time zone</b><small>Choose, then [Next]</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-blue"><i class="dg-n corner">2</i><i class="dg-i i-data"></i><div class="dg-t"><b>Database settings</b><small>Type, host name, port, database, user name and password</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-amber"><i class="dg-n corner">3</i><i class="dg-i i-list"></i><div class="dg-t"><b>Check of the requirements</b><small>You cannot go on with a ✗</small><small>You can go on with a ⚠</small></div></div>
+</div>
+<div class="dg-arrow down" aria-hidden="true"></div>
+<div class="dg-row">
+<div class="dg-node c-blue main"><i class="dg-n corner">4</i><i class="dg-i i-rocket"></i><div class="dg-t"><b>Other settings, initial data</b><small>Press [Execute Install]</small><small>It takes time: please wait</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-green"><i class="dg-i i-gear"></i><div class="dg-t"><b>Initial setting</b><small>Decide the site name and the first administrator (the next page)</small></div></div>
+</div>
+<div class="dg-foot box">[Reset] on any screen starts again from 1, the language and time zone</div>
+<figcaption>Language and time zone, Database Settings, Check System Requirements, Initial Data Installation, then the initial setting screen</figcaption>
+</figure>
 
 ### Open the installation screen
 Open the URL of the site in the browser. The installation screen appears.  

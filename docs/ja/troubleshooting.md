@@ -3,7 +3,19 @@ Exmentのインストールやアップデート、操作で、よくある質�
 まず下の「[症状から探す](?id=症状から探す)」をご覧ください。当てはまるものがないときは、「[ログファイル](?id=ログファイル)」でエラーの内容を確認します。  
 内容は随時更新していきます。  
 
-<div><svg class="flow-tall" viewBox="0 0 360 399" role="img" aria-label="困ったときの調べ方。1 画面のメッセージを写す、2 ログファイルを見る、3 早見表でメッセージを探す、4 直らないときは相談する。"><rect width="360" height="399" rx="12" fill="#ffffff"/><rect x="14" y="14" width="332" height="80" rx="10" fill="#eef4ff" stroke="#1d5fd6" stroke-width="1.5"/><circle cx="36" cy="34" r="13" fill="#1d5fd6"/><text x="36" y="39" font-size="15" fill="#ffffff" font-weight="700" text-anchor="middle">1</text><text x="58" y="39" font-size="16" fill="#0f2150" font-weight="700">画面のメッセージを写す</text><text x="58" y="61" font-size="14" fill="#0f172a">エラーの文・開いていた URL・</text><text x="58" y="82" font-size="14" fill="#0f172a">直前にした操作</text><path d="M180 97V109" stroke="#0f2150" stroke-width="2.5" fill="none"/><path d="M173 107h14l-7 9z" fill="#0f2150"/><rect x="14" y="118" width="332" height="80" rx="10" fill="#eef4ff" stroke="#1d5fd6" stroke-width="1.5"/><circle cx="36" cy="138" r="13" fill="#1d5fd6"/><text x="36" y="143" font-size="15" fill="#ffffff" font-weight="700" text-anchor="middle">2</text><text x="58" y="143" font-size="16" fill="#0f2150" font-weight="700">ログファイルを見る</text><text x="58" y="165" font-size="14" fill="#0f172a">storage/logs/laravel.log の</text><text x="58" y="186" font-size="14" fill="#0f172a">いちばん下（新しい記録）</text><path d="M180 201V213" stroke="#0f2150" stroke-width="2.5" fill="none"/><path d="M173 211h14l-7 9z" fill="#0f2150"/><rect x="14" y="222" width="332" height="59" rx="10" fill="#eef4ff" stroke="#127f8e" stroke-width="1.5"/><circle cx="36" cy="242" r="13" fill="#127f8e"/><text x="36" y="247" font-size="15" fill="#ffffff" font-weight="700" text-anchor="middle">3</text><text x="58" y="247" font-size="16" fill="#0f2150" font-weight="700">早見表で探す</text><text x="58" y="269" font-size="14" fill="#0f172a">このページの「症状から探す」</text><path d="M180 284V296" stroke="#0f2150" stroke-width="2.5" fill="none"/><path d="M173 294h14l-7 9z" fill="#0f2150"/><rect x="14" y="305" width="332" height="80" rx="10" fill="#eef4ff" stroke="#1d5fd6" stroke-width="1.5"/><circle cx="36" cy="325" r="13" fill="#1d5fd6"/><text x="36" y="330" font-size="15" fill="#ffffff" font-weight="700" text-anchor="middle">4</text><text x="58" y="330" font-size="16" fill="#0f2150" font-weight="700">直らないとき</text><text x="58" y="352" font-size="14" fill="#0f172a">1 と 2 の内容を添えて相談する</text><text x="58" y="373" font-size="14" fill="#0f172a">パスワードなどは消しておく</text></svg></div>
+<div><figure class="dg" data-dg="troubleshooting" role="group" aria-label="困ったときの調べ方。1 画面のメッセージを写す、2 ログファイルを見る、3 早見表でメッセージを探す、4 直らないときは相談する。">
+<div class="dg-row">
+<div class="dg-node c-blue"><i class="dg-n corner">1</i><i class="dg-i i-window"></i><div class="dg-t"><b>画面のメッセージを写す</b><small>エラーの文・開いていた URL・直前にした操作</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-blue"><i class="dg-n corner">2</i><i class="dg-i i-file"></i><div class="dg-t"><b>ログファイルを見る</b><small>storage/logs/laravel.log のいちばん下（新しい記録）</small></div></div>
+</div>
+<div class="dg-arrow down" aria-hidden="true"></div>
+<div class="dg-row">
+<div class="dg-node c-green"><i class="dg-n corner">3</i><i class="dg-i i-search"></i><div class="dg-t"><b>早見表で探す</b><small>このページの「症状から探す」</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-amber"><i class="dg-n corner">4</i><i class="dg-i i-chat"></i><div class="dg-t"><b>直らないとき</b><small>1 と 2 の内容を添えて相談する</small><small>パスワードなどは消しておく</small></div></div>
+</div>
+</figure></div>
 
 ## 症状から探す
 画面に表示された文や、困っていることに近い行を選んでください。

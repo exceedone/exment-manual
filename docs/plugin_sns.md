@@ -18,48 +18,29 @@ This is not the same as [LINE integration](/line) of Exment itself, which sends 
 ## For first-time users
 A system administrator installs it, connects a LINE account and turns on the features. Then the staff make tags and templates and send.
 
-<svg class="flow" viewBox="0 0 760 200" role="img" aria-label="Getting started with the SNS tool">
-<title>Install it, turn on "SNS tool" → Run setup → Add a LINE account (channel ID, secret) → Webhook URL in LINE, turn on webhook and send → Tags and templates → Scenarios (step messages) → Broadcast: test, then send → Message log and dashboard</title>
-<defs><marker id="sns0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="head" d="M0 0L10 5L0 10z"/></marker></defs>
-<rect class="box group" x="6" y="14" width="748" height="66" rx="10"/>
-<text class="left" x="18" y="38">System</text>
-<text class="left" x="18" y="56">admin</text>
-<rect class="box main" x="160" y="22" width="125" height="50" rx="8"/>
-<text x="222" y="38" style="font-size:13px">Install it, turn</text>
-<text x="222" y="56" style="font-size:13px">on "SNS tool"</text>
-<rect class="box" x="315" y="22" width="125" height="50" rx="8"/>
-<text x="378" y="38" style="font-size:13px">Run</text>
-<text x="378" y="56" style="font-size:13px">setup</text>
-<path class="line" marker-end="url(#sns0)" d="M285 47H313"/>
-<rect class="box" x="470" y="22" width="125" height="50" rx="8"/>
-<text x="532" y="38" style="font-size:13px">Add a LINE account</text>
-<text x="532" y="56" style="font-size:13px">(ID, secret)</text>
-<path class="line" marker-end="url(#sns0)" d="M440 47H468"/>
-<rect class="box" x="625" y="22" width="125" height="50" rx="8"/>
-<text x="688" y="38" style="font-size:13px">Webhook URL,</text>
-<text x="688" y="56" style="font-size:13px">turn on sending</text>
-<path class="line" marker-end="url(#sns0)" d="M595 47H623"/>
-<rect class="box group" x="6" y="92" width="748" height="66" rx="10"/>
-<text class="left" x="18" y="116">SNS staff,</text>
-<text class="left" x="18" y="134">senders</text>
-<rect class="box" x="160" y="100" width="125" height="50" rx="8"/>
-<text x="222" y="116" style="font-size:13px">Tags and</text>
-<text x="222" y="134" style="font-size:13px">templates</text>
-<rect class="box" x="315" y="100" width="125" height="50" rx="8"/>
-<text x="378" y="116" style="font-size:13px">Scenarios</text>
-<text x="378" y="134" style="font-size:13px">(step messages)</text>
-<path class="line" marker-end="url(#sns0)" d="M285 125H313"/>
-<rect class="box" x="470" y="100" width="125" height="50" rx="8"/>
-<text x="532" y="116" style="font-size:13px">Broadcast: test,</text>
-<text x="532" y="134" style="font-size:13px">then send</text>
-<path class="line" marker-end="url(#sns0)" d="M440 125H468"/>
-<rect class="box" x="625" y="100" width="125" height="50" rx="8"/>
-<text x="688" y="116" style="font-size:13px">Message log</text>
-<text x="688" y="134" style="font-size:13px">and dashboard</text>
-<path class="line" marker-end="url(#sns0)" d="M595 125H623"/>
-<path class="line" marker-end="url(#sns0)" d="M688 72V86H222V98"/>
-<text class="sub" x="380" y="186">The features start off: nothing is sent until "Send to SNS" is turned on</text>
-</svg>
+<figure class="dg" data-dg="plugin_sns" role="group" aria-label="Getting started with the SNS tool">
+<div class="dg-group c-blue"><div class="dg-title"><i class="dg-i i-gear"></i>System admin</div><div class="dg-row">
+<div class="dg-node c-blue sm main"><i class="dg-i i-puzzle"></i><div class="dg-t"><b>Install it, turn on "SNS tool"</b></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-blue sm"><i class="dg-i i-wrench"></i><div class="dg-t"><b>Run setup</b></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-blue sm"><i class="dg-i i-chat"></i><div class="dg-t"><b>Add a LINE account</b><small>(ID, secret)</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-blue sm"><i class="dg-i i-link"></i><div class="dg-t"><b>Webhook URL, turn on sending</b></div></div>
+</div></div>
+<div class="dg-arrow down" aria-hidden="true"></div>
+<div class="dg-group c-teal"><div class="dg-title"><i class="dg-i i-users"></i>SNS staff, senders</div><div class="dg-row">
+<div class="dg-node c-teal sm"><i class="dg-i i-list"></i><div class="dg-t"><b>Tags and templates</b></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-teal sm"><i class="dg-i i-flow"></i><div class="dg-t"><b>Scenarios</b><small>(step messages)</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-teal sm"><i class="dg-i i-share"></i><div class="dg-t"><b>Broadcast: test, then send</b></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-teal sm"><i class="dg-i i-chart"></i><div class="dg-t"><b>Message log and dashboard</b></div></div>
+</div></div>
+<div class="dg-foot box">The features start off: nothing is sent until "Send to SNS" is turned on</div>
+<figcaption>Getting started with the SNS tool</figcaption>
+</figure>
 
 ## Find by what you want to do
 | What you want to do | Where to look |

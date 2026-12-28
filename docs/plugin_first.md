@@ -3,21 +3,23 @@ Build a small page plugin, upload it, run it and change it, from start to end.
 Have a local Exment ready first ([Recommended development environment](/develop_environment)). You need to log in as a system administrator.
 
 ## The flow
-<svg class="flow" viewBox="0 0 760 150" role="img" aria-label="The flow of your first plugin">
-<title>Make, zip, upload, run, change. After a change, start again from the zip</title>
-<defs><marker id="pf1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="head" d="M0 0L10 5L0 10z"/></marker></defs>
-<rect class="box" x="10" y="24" width="124" height="72" rx="8"/><text x="72" y="48">1. Make</text><text class="sub" x="72" y="72">three files</text>
-<rect class="box" x="162" y="24" width="124" height="72" rx="8"/><text x="224" y="48">2. Zip</text><text class="sub" x="224" y="72">HelloExment.zip</text>
-<rect class="box" x="314" y="24" width="124" height="72" rx="8"/><text x="376" y="48">3. Upload</text><text class="sub" x="376" y="72">plugin screen</text>
-<rect class="box main" x="466" y="24" width="124" height="72" rx="8"/><text x="528" y="48">4. Run</text><text class="sub" x="528" y="72">/plugins/hello_exment</text>
-<rect class="box" x="618" y="24" width="124" height="72" rx="8"/><text x="680" y="48">5. Change</text><text class="sub" x="680" y="72">raise the version</text>
-<path class="line" marker-end="url(#pf1)" d="M134 60H160"/>
-<path class="line" marker-end="url(#pf1)" d="M286 60H312"/>
-<path class="line" marker-end="url(#pf1)" d="M438 60H464"/>
-<path class="line" marker-end="url(#pf1)" d="M590 60H616"/>
-<path class="line" marker-end="url(#pf1)" d="M680 96V126H224V98"/>
-<text class="sub" x="452" y="140">after a change, zip and upload again</text>
-</svg>
+<figure class="dg" data-dg="plugin_first" role="group" aria-label="The flow of your first plugin">
+<div class="dg-row">
+<div class="dg-node c-violet"><i class="dg-n corner">1</i><i class="dg-i i-code"></i><div class="dg-t"><b>Make</b><small>three files</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-blue"><i class="dg-n corner">2</i><i class="dg-i i-zip"></i><div class="dg-t"><b>Zip</b><small>HelloExment.zip</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-blue"><i class="dg-n corner">3</i><i class="dg-i i-upload"></i><div class="dg-t"><b>Upload</b><small>plugin screen</small></div></div>
+</div>
+<div class="dg-arrow down" aria-hidden="true"></div>
+<div class="dg-row">
+<div class="dg-node c-green main"><i class="dg-n corner">4</i><i class="dg-i i-play"></i><div class="dg-t"><b>Run</b><small>/plugins/hello_exment</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-violet"><i class="dg-n corner">5</i><i class="dg-i i-pencil"></i><div class="dg-t"><b>Change</b><small>raise the version</small></div></div>
+</div>
+<div class="dg-foot box"><i class="dg-i sm i-update"></i> after a change, zip and upload again</div>
+<figcaption>Make, zip, upload, run, change. After a change, start again from the zip</figcaption>
+</figure>
 
 You will build this page:
 

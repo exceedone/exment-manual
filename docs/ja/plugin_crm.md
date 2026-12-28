@@ -20,37 +20,24 @@
 - Salesforce などの専用のサービスほどの費用をかけず、自社の Exment で営業を回したいところ。
 
 ## 仕事の流れ
-<svg class="flow" viewBox="0 0 760 174" role="img" aria-label="仕事の流れ">
-<title>問い合わせから案件を作る → 提案・見積（案件から作る） → 受注／失注（理由を選ぶ） → 契約を作り、活動とフォローを足す → ホームで予実・見込みを見る → 期限をすぎたフォローを見る</title>
-<defs><marker id="wf0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="head" d="M0 0L10 5L0 10z"/></marker></defs>
-<rect class="box group" x="6" y="14" width="748" height="66" rx="10"/>
-<text class="left" x="18" y="47">営業</text>
-<rect class="box main" x="160" y="22" width="125" height="50" rx="8"/>
-<text x="222" y="38" style="font-size:13px">問い合わせから</text>
-<text x="222" y="56" style="font-size:13px">案件を作る</text>
-<rect class="box" x="315" y="22" width="125" height="50" rx="8"/>
-<text x="378" y="38" style="font-size:13px">提案・見積</text>
-<text x="378" y="56" style="font-size:13px">（案件から作る）</text>
-<path class="line" marker-end="url(#wf0)" d="M285 47H313"/>
-<rect class="box" x="470" y="22" width="125" height="50" rx="8"/>
-<text x="532" y="38" style="font-size:13px">受注／失注</text>
-<text x="532" y="56" style="font-size:13px">（理由を選ぶ）</text>
-<path class="line" marker-end="url(#wf0)" d="M440 47H468"/>
-<rect class="box" x="625" y="22" width="125" height="50" rx="8"/>
-<text x="688" y="38" style="font-size:13px">契約を作り、活動</text>
-<text x="688" y="56" style="font-size:13px">とフォローを足す</text>
-<path class="line" marker-end="url(#wf0)" d="M595 47H623"/>
-<rect class="box group" x="6" y="92" width="748" height="66" rx="10"/>
-<text class="left" x="18" y="125">マネージャー</text>
-<rect class="box" x="160" y="100" width="150" height="50" rx="8"/>
-<text x="235" y="116" style="font-size:13px">ホームで予実・</text>
-<text x="235" y="134" style="font-size:13px">見込みを見る</text>
-<rect class="box" x="340" y="100" width="150" height="50" rx="8"/>
-<text x="415" y="116" style="font-size:13px">期限をすぎた</text>
-<text x="415" y="134" style="font-size:13px">フォローを見る</text>
-<path class="line" marker-end="url(#wf0)" d="M310 125H338"/>
-<path class="line" marker-end="url(#wf0)" d="M688 72V86H235V98"/>
-</svg>
+<figure class="dg" data-dg="plugin_crm" role="group" aria-label="仕事の流れ">
+<div class="dg-group c-blue"><div class="dg-title"><i class="dg-i i-user"></i>営業</div><div class="dg-row">
+<div class="dg-node c-blue sm main"><i class="dg-i i-mail"></i><div class="dg-t"><b>問い合わせから案件を作る</b></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-blue sm"><i class="dg-i i-file"></i><div class="dg-t"><b>提案・見積</b><small>（案件から作る）</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-blue sm"><i class="dg-i i-flag"></i><div class="dg-t"><b>受注／失注</b><small>（理由を選ぶ）</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-blue sm"><i class="dg-i i-calendar"></i><div class="dg-t"><b>契約を作り、活動とフォローを足す</b></div></div>
+</div></div>
+<div class="dg-arrow down" aria-hidden="true"></div>
+<div class="dg-group c-green"><div class="dg-title"><i class="dg-i i-users"></i>マネージャー</div><div class="dg-row">
+<div class="dg-node c-green sm"><i class="dg-i i-chart"></i><div class="dg-t"><b>ホームで予実・見込みを見る</b></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-green sm"><i class="dg-i i-clock"></i><div class="dg-t"><b>期限をすぎたフォローを見る</b></div></div>
+</div></div>
+<figcaption>仕事の流れ</figcaption>
+</figure>
 
 ## やりたいことから探す
 | やりたいこと | 見るところ |

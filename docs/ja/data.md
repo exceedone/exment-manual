@@ -4,21 +4,23 @@
 このページは、Exment でデータを入力・利用するユーザー（一般ユーザー）向けの説明です。
 
 ## データの流れ
-<svg class="flow" viewBox="0 0 760 200" role="img" aria-label="データ画面の流れ">
-<title>データ一覧から新規・編集・表示・削除に進みます。削除したデータは削除済データに移り、復元できます</title>
-<defs><marker id="dt1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="head" d="M0 0L10 5L0 10z"/></marker></defs>
-<rect class="box main" x="10" y="70" width="150" height="70" rx="8"/><text x="85" y="96">データ一覧</text><text class="sub" x="85" y="118">閲覧できるデータのみ</text>
-<rect class="box" x="220" y="10" width="160" height="56" rx="8"/><text x="300" y="30">新規・編集・コピー</text><text class="sub" x="300" y="50">フォームで入力して保存</text>
-<rect class="box" x="220" y="77" width="160" height="56" rx="8"/><text x="300" y="97">表示</text><text class="sub" x="300" y="117">データ詳細・コメント・履歴</text>
-<rect class="box" x="220" y="144" width="160" height="56" rx="8"/><text x="300" y="164">削除</text><text class="sub" x="300" y="184">一覧・詳細から</text>
-<rect class="box" x="450" y="144" width="160" height="56" rx="8"/><text x="530" y="164">削除済データ</text><text class="sub" x="530" y="184">復元・完全に削除</text>
-<path class="line" marker-end="url(#dt1)" d="M160 90C190 90 190 38 218 38"/>
-<path class="line" marker-end="url(#dt1)" d="M160 105H218"/>
-<path class="line" marker-end="url(#dt1)" d="M160 120C190 120 190 172 218 172"/>
-<path class="line" marker-end="url(#dt1)" d="M380 172H448"/>
-<path class="line" marker-end="url(#dt1)" d="M530 144V40H382"/>
-<text class="sub" x="620" y="30">復元すると一覧に戻る</text>
-</svg>
+<figure class="dg" data-dg="data" role="group" aria-label="データ画面の流れ">
+<div class="dg-row">
+<div class="dg-node c-blue main v"><i class="dg-i i-list"></i><div class="dg-t"><b>データ一覧</b><small>閲覧できるデータのみ</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-col wide3">
+<div class="dg-node c-teal"><i class="dg-i i-pencil"></i><div class="dg-t"><b>新規・編集・コピー</b><small>フォームで入力して保存</small></div></div>
+<div class="dg-node c-green"><i class="dg-i i-eye"></i><div class="dg-t"><b>表示</b><small>データ詳細・コメント・履歴</small></div></div>
+<div class="dg-row">
+<div class="dg-node c-amber h"><i class="dg-i i-file"></i><div class="dg-t"><b>削除</b><small>一覧・詳細から</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-gray h"><i class="dg-i i-box"></i><div class="dg-t"><b>削除済データ</b><small>復元・完全に削除</small></div></div>
+</div>
+</div>
+</div>
+<div class="dg-foot box"><i class="dg-i sm i-restore"></i> 復元すると一覧に戻る</div>
+<figcaption>データ一覧から新規・編集・表示・削除に進みます。削除したデータは削除済データに移り、復元できます</figcaption>
+</figure>
 
 | したいこと | 参照先 |
 |---|---|

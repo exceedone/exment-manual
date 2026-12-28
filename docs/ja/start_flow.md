@@ -3,21 +3,28 @@ Exment をインストールしてから、業務で使い始めるまでの流�
 初めて Exment を導入する方や、社内での利用開始に向けて準備する方向けのページです。だれが・何を・どの順に行うかをまとめています。
 
 ## 全体の流れ
-<svg class="flow" viewBox="0 0 760 210" role="img" aria-label="業務を始めるまでの流れ">
-<title>インストール、初期設定、テーブルと列の作成、ユーザーと権限の設定、データの登録と利用、の順に進む</title>
-<defs><marker id="sf1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="head" d="M0 0L10 5L0 10z"/></marker></defs>
-<rect class="box" x="10" y="40" width="130" height="80" rx="8"/><text x="75" y="66">1. インストール</text><text class="sub" x="75" y="92">インフラ担当者</text>
-<rect class="box" x="164" y="40" width="130" height="80" rx="8"/><text x="229" y="66">2. 初期設定</text><text class="sub" x="229" y="92">管理者</text>
-<rect class="box" x="318" y="40" width="130" height="80" rx="8"/><text x="383" y="66">3. テーブル・列</text><text class="sub" x="383" y="92">管理者（テンプレートも）</text>
-<rect class="box" x="472" y="40" width="130" height="80" rx="8"/><text x="537" y="66">4. ユーザー・権限</text><text class="sub" x="537" y="92">管理者</text>
-<rect class="box main" x="626" y="40" width="124" height="80" rx="8"/><text x="688" y="66">5. 利用</text><text class="sub" x="688" y="92">ユーザー</text>
-<path class="line" marker-end="url(#sf1)" d="M140 80H162"/>
-<path class="line" marker-end="url(#sf1)" d="M294 80H316"/>
-<path class="line" marker-end="url(#sf1)" d="M448 80H470"/>
-<path class="line" marker-end="url(#sf1)" d="M602 80H624"/>
-<rect class="box group" x="318" y="150" width="284" height="50" rx="8"/><text x="460" y="168">開発者（必要なときだけ）</text><text class="sub" x="460" y="188">プラグインで機能を追加</text>
-<path class="line" marker-end="url(#sf1)" d="M460 150V122"/>
-</svg>
+<figure class="dg" data-dg="start_flow" role="group" aria-label="業務を始めるまでの流れ">
+<div class="dg-row">
+<div class="dg-node c-gray"><i class="dg-n corner">1</i><i class="dg-i i-server"></i><div class="dg-t"><b>インストール</b><small>インフラ担当者</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-blue"><i class="dg-n corner">2</i><i class="dg-i i-gear"></i><div class="dg-t"><b>初期設定</b><small>管理者</small></div></div>
+</div>
+<div class="dg-arrow down" aria-hidden="true"></div>
+<div class="dg-row">
+<div class="dg-col wide3">
+<div class="dg-row">
+<div class="dg-node c-blue"><i class="dg-n corner">3</i><i class="dg-i i-table"></i><div class="dg-t"><b>テーブル・列</b><small>管理者（テンプレートも）</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-blue"><i class="dg-n corner">4</i><i class="dg-i i-users"></i><div class="dg-t"><b>ユーザー・権限</b><small>管理者</small></div></div>
+</div>
+<div class="dg-arrow back" aria-hidden="true"></div>
+<div class="dg-node c-violet ghost"><i class="dg-i i-code"></i><div class="dg-t"><b>開発者（必要なときだけ）</b><small>プラグインで機能を追加</small></div></div>
+</div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-green main"><i class="dg-n corner">5</i><i class="dg-i i-check"></i><div class="dg-t"><b>利用</b><small>ユーザー</small></div></div>
+</div>
+<figcaption>インストール、初期設定、テーブルと列の作成、ユーザーと権限の設定、データの登録と利用、の順に進む</figcaption>
+</figure>
 
 ## 役割
 Exment に関わる人の役割は、次の 4 つです。  

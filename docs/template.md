@@ -11,17 +11,19 @@ A "template" puts the settings of tables, columns, forms, menus, dashboards and 
 When you import a template, you do not need to create custom tables and so on from scratch.  
 This page is for system administrators who set up tables.
 
-<svg class="flow" viewBox="0 0 760 170" role="img" aria-label="Exporting and importing a template">
-<title>Export tables and more from one Exment as a zip and import it into another Exment to get the same tables and menus; bundled templates and Excel files can be imported too</title>
-<defs><marker id="tp1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="head" d="M0 0L10 5L0 10z"/></marker></defs>
-<rect class="box" x="10" y="20" width="200" height="80" rx="8"/><text x="110" y="46">Source Exment</text><text class="sub" x="110" y="72">tables, menus, workflows...</text>
-<rect class="box" x="280" y="20" width="200" height="80" rx="8"/><text x="380" y="46">Template (zip)</text><text class="sub" x="380" y="72">settings only, no data</text>
-<rect class="box main" x="550" y="20" width="200" height="80" rx="8"/><text x="650" y="46">Target Exment</text><text class="sub" x="650" y="72">gets the same settings</text>
-<rect class="box group" x="280" y="120" width="200" height="40" rx="8"/><text class="sub" x="380" y="140">bundled templates, Excel</text>
-<path class="line" marker-end="url(#tp1)" d="M210 60H278"/><text class="sub" x="244" y="50">export</text>
-<path class="line" marker-end="url(#tp1)" d="M480 60H548"/><text class="sub" x="514" y="50">import</text>
-<path class="line" marker-end="url(#tp1)" d="M480 140C520 140 540 100 560 100"/>
-</svg>
+<figure class="dg" data-dg="template" role="group" aria-label="Exporting and importing a template">
+<div class="dg-row">
+<div class="dg-node c-teal"><i class="dg-i i-server"></i><div class="dg-t"><b>Source Exment</b><small>tables, menus, workflows...</small></div></div>
+<div class="dg-arrow"><span>export</span></div>
+<div class="dg-col wide">
+<div class="dg-node c-blue main v"><i class="dg-i i-zip"></i><div class="dg-t"><b>Template (zip)</b><small>settings only, no data</small></div></div>
+<div class="dg-node c-gray ghost v"><i class="dg-i i-file"></i><div class="dg-t"><b>bundled templates, Excel</b></div></div>
+</div>
+<div class="dg-arrow"><span>import</span></div>
+<div class="dg-node c-green"><i class="dg-i i-server"></i><div class="dg-t"><b>Target Exment</b><small>gets the same settings</small></div></div>
+</div>
+<figcaption>Export tables and more from one Exment as a zip and import it into another Exment to get the same tables and menus; bundled templates and Excel files can be imported too</figcaption>
+</figure>
 
 ## Page display
 - Select "Template" in the left menu.  

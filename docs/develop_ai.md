@@ -4,26 +4,26 @@ The idea is the same with any tool: **give it the right material, never give it 
 To see how the official Exment plugins are really built, read [How it is really done](#real-case) (the nine steps, people focusing on review, AI sessions with roles, tips and prompts).
 
 ## The flow
-<svg class="flow" viewBox="0 0 760 300" role="img" aria-label="The flow of development with an AI tool">
-<title>You ask the AI tool; it reads the Exment source and the manual and writes the plugin code. After the checks and a test on a local Exment, you upload it. When it does not work, the AI fixes it</title>
-<defs><marker id="ai1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="head" d="M0 0L10 5L0 10z"/></marker></defs>
-<rect class="box" x="10" y="110" width="130" height="72" rx="8"/><text x="75" y="134">You</text><text class="sub" x="75" y="158">ask, review</text>
-<rect class="box" x="190" y="10" width="180" height="62" rx="8"/><text x="280" y="32">Material to read</text><text class="sub" x="280" y="54">Exment source, manual</text>
-<rect class="box main" x="190" y="110" width="180" height="72" rx="8"/><text x="280" y="134">AI coding</text><text x="280" y="158">tool</text>
-<rect class="box" x="410" y="110" width="150" height="72" rx="8"/><text x="485" y="134">Plugin</text><text x="485" y="158">code</text>
-<rect class="box" x="600" y="10" width="150" height="72" rx="8"/><text x="675" y="34">Checks</text><text class="sub" x="675" y="58">php -l, PHPStan</text>
-<rect class="box" x="600" y="110" width="150" height="72" rx="8"/><text x="675" y="134">Try it locally</text><text class="sub" x="675" y="158">Exment on Docker</text>
-<rect class="box" x="600" y="210" width="150" height="62" rx="8"/><text x="675" y="232">Upload</text><text class="sub" x="675" y="254">production last</text>
-<path class="line" marker-end="url(#ai1)" d="M140 136H188"/>
-<path class="line" marker-end="url(#ai1)" d="M188 158H142"/>
-<path class="line" marker-end="url(#ai1)" d="M280 72V108"/>
-<path class="line" marker-end="url(#ai1)" d="M370 146H408"/>
-<path class="line" marker-end="url(#ai1)" d="M560 130C580 130 580 46 598 46"/>
-<path class="line" marker-end="url(#ai1)" d="M675 82V108"/>
-<path class="line" marker-end="url(#ai1)" d="M675 182V208"/>
-<path class="line" marker-end="url(#ai1)" d="M600 166H585V288H75V184"/>
-<text class="sub" x="330" y="272">when it does not work, show the error and let it fix the code</text>
-</svg>
+<figure class="dg" data-dg="ai_flow" role="group" aria-label="The flow of development with an AI tool">
+<div class="dg-row">
+<div class="dg-group c-gray wide"><div class="dg-node c-teal"><i class="dg-i i-user"></i><div class="dg-t"><b>You</b><small>ask, review</small></div></div>
+<div class="dg-node c-gray"><i class="dg-i i-book"></i><div class="dg-t"><b>Material to read</b><small>Exment source, manual</small></div></div></div>
+<div class="dg-arrow both" aria-hidden="true"></div>
+<div class="dg-node c-violet main v"><i class="dg-i i-ai"></i><div class="dg-t"><b>AI coding tool</b></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-blue v"><i class="dg-i i-code"></i><div class="dg-t"><b>Plugin code</b></div></div>
+</div>
+<div class="dg-arrow down" aria-hidden="true"></div>
+<div class="dg-row">
+<div class="dg-node c-amber"><i class="dg-i i-search"></i><div class="dg-t"><b>Checks</b><small>php -l, PHPStan</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-blue"><i class="dg-i i-play"></i><div class="dg-t"><b>Try it locally</b><small>Exment on Docker</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-green"><i class="dg-i i-upload"></i><div class="dg-t"><b>Upload</b><small>production last</small></div></div>
+</div>
+<div class="dg-foot box"><i class="dg-i sm i-back"></i> when it does not work, show the error and let it fix the code</div>
+<figcaption>You ask the AI tool; it reads the Exment source and the manual and writes the plugin code. After the checks and a test on a local Exment, you upload it. When it does not work, the AI fixes it</figcaption>
+</figure>
 
 ## 1. Give the AI the right material
 AI tools do not know Exment well. They may write old patterns or call functions that do not exist.  
@@ -142,37 +142,39 @@ The AI writes the code, but the rules are the same as for code written by a pers
 ### The nine steps
 This is the flow used for the official plugins. You can do the same with any plugin.
 
-<svg class="flow" viewBox="0 0 760 350" role="img" aria-label="The nine steps of building with AI">
-<title>1 ask, 2 the AI reads and proposes a plan, 3 you decide, 4 the AI writes code and tests, 5 CI checks, 6 try it in a browser, 7 merge, 8 release, 9 upload and install. If 5 or 6 finds a problem, go back to 4. The spec, the code and the test results are each reviewed by several people. People do 1, 3, 8 and 9</title>
-<defs><marker id="ai3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="head" d="M0 0L10 5L0 10z"/></marker></defs>
-<rect class="box main" x="10" y="40" width="124" height="72" rx="8"/><text x="72" y="64">① Ask</text><text class="sub" x="72" y="88">what you want</text>
-<rect class="box" x="162" y="40" width="124" height="72" rx="8"/><text x="224" y="64">② Plan</text><text class="sub" x="224" y="88">AI reads, proposes</text>
-<rect class="box main" x="314" y="40" width="124" height="72" rx="8"/><text x="376" y="64">③ Decide</text><text class="sub" x="376" y="88">you choose</text>
-<rect class="box" x="466" y="40" width="124" height="72" rx="8"/><text x="528" y="64">④ Build</text><text class="sub" x="528" y="88">AI: code + tests</text>
-<rect class="box" x="618" y="40" width="124" height="72" rx="8"/><text x="680" y="64">⑤ CI</text><text class="sub" x="680" y="88">tests, checks</text>
-<rect class="box" x="618" y="170" width="124" height="72" rx="8"/><text x="680" y="194">⑥ Try it</text><text class="sub" x="680" y="218">person or test AI</text>
-<rect class="box" x="466" y="170" width="124" height="72" rx="8"/><text x="528" y="194">⑦ Merge</text><text class="sub" x="528" y="218">when CI passes</text>
-<rect class="box main" x="314" y="170" width="124" height="72" rx="8"/><text x="376" y="194">⑧ Release</text><text class="sub" x="376" y="218">new version, zip</text>
-<rect class="box main" x="162" y="170" width="124" height="72" rx="8"/><text x="224" y="194">⑨ Install</text><text class="sub" x="224" y="218">upload the zip</text>
-<path class="line" marker-end="url(#ai3)" d="M134 76H160"/>
-<path class="line" marker-end="url(#ai3)" d="M286 76H312"/>
-<path class="line" marker-end="url(#ai3)" d="M438 76H464"/>
-<path class="line" marker-end="url(#ai3)" d="M590 76H616"/>
-<path class="line" marker-end="url(#ai3)" d="M680 112V168"/>
-<path class="line" marker-end="url(#ai3)" d="M618 206H592"/>
-<path class="line" marker-end="url(#ai3)" d="M466 206H440"/>
-<path class="line" marker-end="url(#ai3)" d="M314 206H288"/>
-<path class="line" marker-end="url(#ai3)" d="M680 40V22H528V38"/>
-<text class="sub" x="604" y="10">fails: fix it</text>
-<rect class="box main" x="20" y="170" width="24" height="16" rx="3"/><text class="sub left" x="52" y="178">a person</text>
-<rect class="box" x="20" y="196" width="24" height="16" rx="3"/><text class="sub left" x="52" y="204">AI, CI</text>
-<rect class="box group" x="20" y="222" width="24" height="16" rx="8"/><text class="sub left" x="52" y="230">a review</text>
-<rect class="box group" x="306" y="116" width="140" height="38" rx="12"/><text class="sub" x="376" y="128">spec review</text><text class="sub" x="376" y="143">by several people</text>
-<rect class="box group" x="458" y="250" width="140" height="38" rx="12"/><text class="sub" x="528" y="262">code review</text><text class="sub" x="528" y="277">by several people</text>
-<rect class="box group" x="610" y="250" width="140" height="38" rx="12"/><text class="sub" x="680" y="262">test result review</text><text class="sub" x="680" y="277">by several people</text>
-<text class="sub" x="380" y="312">if ⑤ or ⑥ finds a problem, go back to ④ and let the AI fix it</text>
-<text class="sub" x="380" y="334">take a backup before you install on production</text>
-</svg>
+<figure class="dg" data-dg="ai_steps" role="group" aria-label="The nine steps of building with AI">
+<div class="dg-row">
+<div class="dg-node c-blue main"><i class="dg-n corner">1</i><i class="dg-i i-pencil"></i><div class="dg-t"><b>Ask</b><small>what you want</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-violet"><i class="dg-n corner">2</i><i class="dg-i i-book"></i><div class="dg-t"><b>Plan</b><small>AI reads, proposes</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-blue main"><i class="dg-n corner">3</i><i class="dg-i i-check"></i><div class="dg-t"><b>Decide</b><small class="dg-when">spec review by several people</small><small>you choose</small></div></div>
+</div>
+<div class="dg-arrow down" aria-hidden="true"></div>
+<div class="dg-row">
+<div class="dg-node c-violet"><i class="dg-n corner">4</i><i class="dg-i i-code"></i><div class="dg-t"><b>Build</b><small>AI: code + tests</small></div></div>
+<div class="dg-two"><div class="dg-arrow" aria-hidden="true"></div><div class="dg-arrow back c-amber"><span>fails: fix it</span></div></div>
+<div class="dg-node c-violet"><i class="dg-n corner">5</i><i class="dg-i i-terminal"></i><div class="dg-t"><b>CI</b><small>tests, checks</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-violet"><i class="dg-n corner">6</i><i class="dg-i i-window"></i><div class="dg-t"><b>Try it</b><small class="dg-when">test result review by several people</small><small>person or test AI</small></div></div>
+</div>
+<div class="dg-arrow down" aria-hidden="true"></div>
+<div class="dg-row">
+<div class="dg-node c-violet"><i class="dg-n corner">7</i><i class="dg-i i-flow"></i><div class="dg-t"><b>Merge</b><small class="dg-when">code review by several people</small><small>when CI passes</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-blue main"><i class="dg-n corner">8</i><i class="dg-i i-zip"></i><div class="dg-t"><b>Release</b><small>new version, zip</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-blue main"><i class="dg-n corner">9</i><i class="dg-i i-upload"></i><div class="dg-t"><b>Install</b><small>upload the zip</small></div></div>
+</div>
+<div class="dg-row">
+<div class="dg-node c-blue sm main h"><i class="dg-i i-user"></i><div class="dg-t"><b>a person</b></div></div>
+<div class="dg-node c-violet sm h"><i class="dg-i i-ai"></i><div class="dg-t"><b>AI, CI</b></div></div>
+<div class="dg-node c-amber sm h"><i class="dg-i i-eye"></i><div class="dg-t"><b>a review</b></div></div>
+</div>
+<div class="dg-foot">if 5 or 6 finds a problem, go back to 4 and let the AI fix it</div>
+<div class="dg-foot box">take a backup before you install on production</div>
+<figcaption>1 ask, 2 the AI reads and proposes a plan, 3 you decide, 4 the AI writes code and tests, 5 CI checks, 6 try it in a browser, 7 merge, 8 release, 9 upload and install. If 5 or 6 finds a problem, go back to 4. The spec, the code and the test results are each reviewed by several people. People do 1, 3, 8 and 9</figcaption>
+</figure>
 
 1. **Ask**: write what you want in plain words (for example a GitHub issue). Say who needs it, on which screen, and what the problem is; you get better plans.
 2. **Plan**: the AI reads the Exment source, the manual and the plugin repository, and proposes how to build it. Where there is a choice, ask it to list the options.
@@ -204,27 +206,31 @@ This is the flow used for the official plugins. You can do the same with any plu
 ### Several AI sessions with roles
 For larger work, open a few AI sessions and give each a role. A person gives the OK at the important points.
 
-<svg class="flow" viewBox="0 0 760 344" role="img" aria-label="AI sessions with roles">
-<title>You ask the coordinator AI and get its reports. The coordinator asks the coder AI and the tester AI. The coder opens PRs and GitHub CI is the judge. The tester tries the branch on a test Exment. Release and production only after your OK. Only people hold keys and passwords</title>
-<defs><marker id="ai4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="head" d="M0 0L10 5L0 10z"/></marker></defs>
-<rect class="box" x="10" y="20" width="200" height="72" rx="8"/><text x="110" y="44">Keys, passwords</text><text class="sub" x="110" y="68">only people hold them</text>
-<rect class="box main" x="280" y="20" width="200" height="72" rx="8"/><text x="380" y="44">You</text><text class="sub" x="380" y="68">design, release, production</text>
-<rect class="box" x="550" y="20" width="200" height="72" rx="8"/><text x="650" y="44">Release, production</text><text class="sub" x="650" y="68">only after your OK</text>
-<rect class="box" x="280" y="140" width="200" height="72" rx="8"/><text x="380" y="164">Coordinator AI</text><text class="sub" x="380" y="188">plans, assigns, reports</text>
-<rect class="box" x="10" y="260" width="200" height="72" rx="8"/><text x="110" y="284">Coder AI</text><text class="sub" x="110" y="308">code and tests in a branch</text>
-<rect class="box" x="280" y="260" width="200" height="72" rx="8"/><text x="380" y="284">GitHub</text><text class="sub" x="380" y="308">PR and CI (the judge)</text>
-<rect class="box" x="550" y="260" width="200" height="72" rx="8"/><text x="650" y="284">Tester AI</text><text class="sub" x="650" y="308">a test Exment in a browser</text>
-<path class="line" marker-start="url(#ai4)" marker-end="url(#ai4)" d="M380 94V138"/>
-<text class="sub left" x="390" y="116">ask, report</text>
-<path class="line" marker-end="url(#ai4)" d="M480 56H548"/>
-<text class="sub" x="514" y="46">OK</text>
-<path class="line" marker-start="url(#ai4)" marker-end="url(#ai4)" d="M278 176H110V258"/>
-<path class="line" marker-start="url(#ai4)" marker-end="url(#ai4)" d="M482 176H650V258"/>
-<path class="line" marker-end="url(#ai4)" d="M210 296H278"/>
-<text class="sub" x="244" y="286">PR</text>
-<path class="line" marker-end="url(#ai4)" d="M480 296H548"/>
-<text class="sub" x="514" y="286">branch</text>
-</svg>
+<figure class="dg" data-dg="ai_roles" role="group" aria-label="AI sessions with roles">
+<div class="dg-row">
+<div class="dg-node c-green"><i class="dg-i i-rocket"></i><div class="dg-t"><b>Release, production</b><small>only after your OK</small></div></div>
+</div>
+<div class="dg-arrow down back"><span>OK</span></div>
+<div class="dg-row">
+<div class="dg-node c-teal main"><i class="dg-i i-user"></i><div class="dg-t"><b>You</b><small>design, release, production</small></div></div>
+</div>
+<div class="dg-arrow down both"><span>ask, report</span></div>
+<div class="dg-row">
+<div class="dg-node c-violet main"><i class="dg-i i-ai"></i><div class="dg-t"><b>Coordinator AI</b><small>plans, assigns, reports</small></div></div>
+</div>
+<div class="dg-arrow down both" aria-hidden="true"></div>
+<div class="dg-row">
+<div class="dg-node c-violet"><i class="dg-i i-code"></i><div class="dg-t"><b>Coder AI</b><small>code and tests in a branch</small></div></div>
+<div class="dg-arrow"><span>PR</span></div>
+<div class="dg-node c-gray"><i class="dg-i i-flow"></i><div class="dg-t"><b>GitHub</b><small>PR and CI (the judge)</small></div></div>
+<div class="dg-arrow"><span>branch</span></div>
+<div class="dg-node c-violet"><i class="dg-i i-window"></i><div class="dg-t"><b>Tester AI</b><small>a test Exment in a browser</small></div></div>
+</div>
+<div class="dg-row">
+<div class="dg-node c-amber ghost h"><i class="dg-i i-key"></i><div class="dg-t"><b>Keys, passwords</b><small>only people hold them</small></div></div>
+</div>
+<figcaption>You ask the coordinator AI and get its reports. The coordinator asks the coder AI and the tester AI. The coder opens PRs and GitHub CI is the judge. The tester tries the branch on a test Exment. Release and production only after your OK. Only people hold keys and passwords</figcaption>
+</figure>
 
 - **Coordinator**: splits the work, asks the other sessions, and reports the results to you.
 - **Coder**: writes the code and the tests in a branch and opens the PR.
@@ -324,20 +330,18 @@ There are two ways to use Exment from an AI. Choose by what you want to do.
 ### The MCP server
 Exment has an MCP server that AI tools can connect to (v7.2.1 or later). In the current version it can only **read**.
 
-<svg class="flow" viewBox="0 0 760 230" role="img" aria-label="How the MCP server works">
-<title>An MCP-capable AI connects to the MCP server of Exment with an API key and reads data within that user's permissions. The tools used are written to the operation log</title>
-<defs><marker id="ai2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="head" d="M0 0L10 5L0 10z"/></marker></defs>
-<rect class="box" x="10" y="40" width="180" height="80" rx="8"/><text x="100" y="68">MCP-capable AI</text><text class="sub" x="100" y="94">the AI client</text>
-<rect class="box main" x="270" y="40" width="170" height="80" rx="8"/><text x="355" y="68">MCP server</text><text class="sub" x="355" y="94">/api/mcp, read only</text>
-<rect class="box" x="530" y="40" width="220" height="80" rx="8"/><text x="640" y="68">Exment data</text><text class="sub" x="640" y="94">only what the key's user may see</text>
-<rect class="box" x="270" y="160" width="170" height="56" rx="8"/><text x="355" y="182">Operation log</text><text class="sub" x="355" y="202">the tools used</text>
-<path class="line" marker-end="url(#ai2)" d="M190 72H268"/>
-<path class="line" marker-end="url(#ai2)" d="M268 96H192"/>
-<text class="sub" x="230" y="58">API key</text>
-<path class="line" marker-end="url(#ai2)" d="M440 72H528"/>
-<path class="line" marker-end="url(#ai2)" d="M528 96H442"/>
-<path class="line" marker-end="url(#ai2)" d="M355 120V158"/>
-</svg>
+<figure class="dg" data-dg="ai_mcp" role="group" aria-label="How the MCP server works">
+<div class="dg-row">
+<div class="dg-node c-violet"><i class="dg-i i-ai"></i><div class="dg-t"><b>MCP-capable AI</b><small>the AI client</small></div></div>
+<div class="dg-arrow both"><span>API key</span></div>
+<div class="dg-group c-blue wide"><div class="dg-node c-blue main"><i class="dg-i i-plug"></i><div class="dg-t"><b>MCP server</b><small>/api/mcp, read only</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-gray"><i class="dg-i i-list"></i><div class="dg-t"><b>Operation log</b><small>the tools used</small></div></div></div>
+<div class="dg-arrow both" aria-hidden="true"></div>
+<div class="dg-node c-green"><i class="dg-i i-data"></i><div class="dg-t"><b>Exment data</b><small>only what the key's user may see</small></div></div>
+</div>
+<figcaption>An MCP-capable AI connects to the MCP server of Exment with an API key and reads data within that user's permissions. The tools used are written to the operation log</figcaption>
+</figure>
 
 - Connect with an [API key](/api_key). Limit the key to the scopes (e.g. `value_read`) and tables you need.
 - While you develop, connecting to a local Exment instead of production is safer.

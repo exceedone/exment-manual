@@ -3,21 +3,28 @@ This is the path from installing Exment to using it in your daily work.
 It is for people who install Exment for the first time, and for those who get it ready for their company. It shows who does what, and in which order.
 
 ## The whole flow
-<svg class="flow" viewBox="0 0 760 210" role="img" aria-label="The flow until you start using Exment">
-<title>Install, initial setting, make tables and columns, decide users and permissions, then put data in and use it</title>
-<defs><marker id="sf1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="head" d="M0 0L10 5L0 10z"/></marker></defs>
-<rect class="box" x="10" y="40" width="130" height="80" rx="8"/><text x="75" y="66">1. Install</text><text class="sub" x="75" y="92">Infrastructure staff</text>
-<rect class="box" x="164" y="40" width="130" height="80" rx="8"/><text x="229" y="66">2. Initial setting</text><text class="sub" x="229" y="92">Administrator</text>
-<rect class="box" x="318" y="40" width="130" height="80" rx="8"/><text x="383" y="66">3. Tables, columns</text><text class="sub" x="383" y="92">Admin (or a template)</text>
-<rect class="box" x="472" y="40" width="130" height="80" rx="8"/><text x="537" y="66">4. Users, rights</text><text class="sub" x="537" y="92">Administrator</text>
-<rect class="box main" x="626" y="40" width="124" height="80" rx="8"/><text x="688" y="66">5. Use it</text><text class="sub" x="688" y="92">Users</text>
-<path class="line" marker-end="url(#sf1)" d="M140 80H162"/>
-<path class="line" marker-end="url(#sf1)" d="M294 80H316"/>
-<path class="line" marker-end="url(#sf1)" d="M448 80H470"/>
-<path class="line" marker-end="url(#sf1)" d="M602 80H624"/>
-<rect class="box group" x="318" y="150" width="284" height="50" rx="8"/><text x="460" y="168">Developer (only when needed)</text><text class="sub" x="460" y="188">adds features with plugins</text>
-<path class="line" marker-end="url(#sf1)" d="M460 150V122"/>
-</svg>
+<figure class="dg" data-dg="start_flow" role="group" aria-label="The flow until you start using Exment">
+<div class="dg-row">
+<div class="dg-node c-gray"><i class="dg-n corner">1</i><i class="dg-i i-server"></i><div class="dg-t"><b>Install</b><small>Infrastructure staff</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-blue"><i class="dg-n corner">2</i><i class="dg-i i-gear"></i><div class="dg-t"><b>Initial setting</b><small>Administrator</small></div></div>
+</div>
+<div class="dg-arrow down" aria-hidden="true"></div>
+<div class="dg-row">
+<div class="dg-col wide3">
+<div class="dg-row">
+<div class="dg-node c-blue"><i class="dg-n corner">3</i><i class="dg-i i-table"></i><div class="dg-t"><b>Tables, columns</b><small>Admin (or a template)</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-blue"><i class="dg-n corner">4</i><i class="dg-i i-users"></i><div class="dg-t"><b>Users, rights</b><small>Administrator</small></div></div>
+</div>
+<div class="dg-arrow back" aria-hidden="true"></div>
+<div class="dg-node c-violet ghost"><i class="dg-i i-code"></i><div class="dg-t"><b>Developer (only when needed)</b><small>adds features with plugins</small></div></div>
+</div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-green main"><i class="dg-n corner">5</i><i class="dg-i i-check"></i><div class="dg-t"><b>Use it</b><small>Users</small></div></div>
+</div>
+<figcaption>Install, initial setting, make tables and columns, decide users and permissions, then put data in and use it</figcaption>
+</figure>
 
 ## Role
 Four roles take part in Exment.  

@@ -18,24 +18,17 @@
 - 総務の人が、契約・届け出・点検・資産の保守の期限を、毎朝 1 つの画面で確かめたいところ。
 
 ## 仕事の流れ
-<svg class="flow" viewBox="0 0 760 122" role="img" aria-label="仕事の流れ">
-<title>総務のホームを開く → 過ぎたもの・近いものを上から片づける → 契約・点検・届け出・保守を更新する</title>
-<defs><marker id="wf4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="head" d="M0 0L10 5L0 10z"/></marker></defs>
-<rect class="box group" x="6" y="14" width="748" height="66" rx="10"/>
-<text class="left" x="18" y="47">総務（毎朝）</text>
-<rect class="box main" x="160" y="22" width="150" height="50" rx="8"/>
-<text x="235" y="38" style="font-size:13px">総務の</text>
-<text x="235" y="56" style="font-size:13px">ホームを開く</text>
-<rect class="box" x="340" y="22" width="150" height="50" rx="8"/>
-<text x="415" y="38" style="font-size:13px">過ぎたもの・近いもの</text>
-<text x="415" y="56" style="font-size:13px">を上から片づける</text>
-<path class="line" marker-end="url(#wf4)" d="M310 47H338"/>
-<rect class="box" x="520" y="22" width="150" height="50" rx="8"/>
-<text x="595" y="38" style="font-size:13px">契約・点検・届け出・</text>
-<text x="595" y="56" style="font-size:13px">保守を更新する</text>
-<path class="line" marker-end="url(#wf4)" d="M490 47H518"/>
-<text class="sub" x="380" y="108">更新は、契約管理パック・総務パック・資産管理パックの画面でします</text>
-</svg>
+<figure class="dg" data-dg="plugin_ga" role="group" aria-label="仕事の流れ">
+<div class="dg-group c-blue"><div class="dg-title"><i class="dg-i i-user"></i>総務（毎朝）</div><div class="dg-row">
+<div class="dg-node c-blue sm main"><i class="dg-i i-home"></i><div class="dg-t"><b>総務のホームを開く</b></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-blue sm"><i class="dg-i i-clock"></i><div class="dg-t"><b>過ぎたもの・近いものを上から片づける</b></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-blue sm"><i class="dg-i i-update"></i><div class="dg-t"><b>契約・点検・届け出・保守を更新する</b></div></div>
+</div></div>
+<div class="dg-foot box">更新は、契約管理パック・総務パック・資産管理パックの画面でします</div>
+<figcaption>仕事の流れ</figcaption>
+</figure>
 
 ## やりたいことから探す
 | やりたいこと | 見るところ |

@@ -5,19 +5,22 @@ It is for the people who manage the Exment server, and for the system administra
 Note: Some commands (`exment:app-key`) need Exment v7.3.3 or later. Log Management and the encrypted columns need v7.3.0 or later. On an older version, think about [updating](/update) first.  
 Note: When you are not sure that it leaked, we recommend going on as if it did. Changing a secret seldom does any harm.
 
-<svg class="flow" viewBox="0 0 760 150" role="img" aria-label="The flow when a secret may have leaked">
-<title>Stop, change the secrets, check the logs, clear the caches and the backups, tell the users and keep a record</title>
-<defs><marker id="sl1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="head" d="M0 0L10 5L0 10z"/></marker></defs>
-<rect class="box" x="10" y="30" width="130" height="80" rx="8"/><text x="75" y="56">1. Stop</text><text class="sub" x="75" y="82">Maintenance mode</text>
-<rect class="box main" x="164" y="30" width="130" height="80" rx="8"/><text x="229" y="56">2. Change</text><text class="sub" x="229" y="82">Keys, passwords</text>
-<rect class="box" x="318" y="30" width="130" height="80" rx="8"/><text x="383" y="56">3. Check</text><text class="sub" x="383" y="82">The logs</text>
-<rect class="box" x="472" y="30" width="130" height="80" rx="8"/><text x="537" y="56">4. Clean up</text><text class="sub" x="537" y="82">Caches, backups</text>
-<rect class="box" x="626" y="30" width="124" height="80" rx="8"/><text x="688" y="56">5. Tell</text><text class="sub" x="688" y="82">Users, a record</text>
-<path class="line" marker-end="url(#sl1)" d="M140 70H162"/>
-<path class="line" marker-end="url(#sl1)" d="M294 70H316"/>
-<path class="line" marker-end="url(#sl1)" d="M448 70H470"/>
-<path class="line" marker-end="url(#sl1)" d="M602 70H624"/>
-</svg>
+<figure class="dg" data-dg="secret_leak" role="group" aria-label="The flow when a secret may have leaked">
+<div class="dg-row">
+<div class="dg-node c-amber"><i class="dg-n corner">1</i><i class="dg-i i-warn"></i><div class="dg-t"><b>Stop</b><small>Maintenance mode</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-blue main"><i class="dg-n corner">2</i><i class="dg-i i-key"></i><div class="dg-t"><b>Change</b><small>Keys, passwords</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-blue"><i class="dg-n corner">3</i><i class="dg-i i-search"></i><div class="dg-t"><b>Check</b><small>The logs</small></div></div>
+</div>
+<div class="dg-arrow down" aria-hidden="true"></div>
+<div class="dg-row">
+<div class="dg-node c-gray"><i class="dg-n corner">4</i><i class="dg-i i-box"></i><div class="dg-t"><b>Clean up</b><small>Caches, backups</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-green"><i class="dg-n corner">5</i><i class="dg-i i-bell"></i><div class="dg-t"><b>Tell</b><small>Users, a record</small></div></div>
+</div>
+<figcaption>Stop, change the secrets, check the logs, clear the caches and the backups, tell the users and keep a record</figcaption>
+</figure>
 
 | What you want | Where to look |
 |---|---|

@@ -25,7 +25,38 @@ Exmentの[データフォーム画面](/ja/data_form.md)（データを入力す
 
 ## 例：項目を 2 列に並べる
 
-<svg class="flow" viewBox="0 0 760 270" role="img" aria-label="カスタムフォームとデータフォーム画面"><title>カスタムフォームで、候補一覧の項目をフォーム項目のボックスにドラッグして並べると、データフォーム画面が同じ並びになる</title><defs><marker id="fm1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="head" d="M0 0L10 5L0 10z"></path></marker></defs><text x="230" y="16">カスタムフォーム（設定）</text><rect class="box group" x="10" y="34" width="150" height="226" rx="10"></rect><text class="sub" x="85" y="56">候補一覧</text><rect class="box" x="24" y="72" width="122" height="32" rx="5"></rect><text class="sub" x="85" y="88">顧客名</text><rect class="box" x="24" y="116" width="122" height="32" rx="5"></rect><text class="sub" x="85" y="132">電話番号</text><rect class="box" x="24" y="160" width="122" height="32" rx="5"></rect><text class="sub" x="85" y="176">担当者</text><rect class="box" x="24" y="204" width="122" height="32" rx="5"></rect><text class="sub" x="85" y="220">見出し</text><rect class="box group" x="200" y="34" width="250" height="226" rx="10"></rect><text class="sub" x="325" y="56">フォーム項目</text><rect class="box main" x="214" y="72" width="222" height="34" rx="5"></rect><text class="sub" x="325" y="89">見出し</text><rect class="box" x="214" y="118" width="106" height="84" rx="5"></rect><rect class="box" x="330" y="118" width="106" height="84" rx="5"></rect><rect x="217" y="126" width="100" height="28" rx="4" style="fill:var(--vp-c-brand-soft);stroke:none"></rect><text class="sub" x="267" y="140">顧客名</text><rect x="217" y="164" width="100" height="28" rx="4" style="fill:var(--vp-c-brand-soft);stroke:none"></rect><text class="sub" x="267" y="178">電話番号</text><rect x="333" y="126" width="100" height="28" rx="4" style="fill:var(--vp-c-brand-soft);stroke:none"></rect><text class="sub" x="383" y="140">担当者</text><text class="sub" x="325" y="226">ボックスにドラッグする</text><path class="line" marker-end="url(#fm1)" d="M146 88C185 88 180 140 218 140"></path><path class="line" marker-end="url(#fm1)" d="M450 150H518"></path><text x="635" y="16">データフォーム画面（入力）</text><rect class="box main" x="520" y="34" width="230" height="226" rx="8"></rect><text class="left" x="536" y="60">基本情報</text><path d="M536 74H734" style="stroke:var(--vp-c-divider);stroke-width:1.5"></path><text class="sub left" x="536" y="94">顧客名</text><rect x="536" y="106" width="92" height="24" rx="4" style="fill:var(--vp-c-bg);stroke:var(--vp-c-divider);stroke-width:1.2"></rect><text class="sub left" x="536" y="150">電話番号</text><rect x="536" y="162" width="92" height="24" rx="4" style="fill:var(--vp-c-bg);stroke:var(--vp-c-divider);stroke-width:1.2"></rect><text class="sub left" x="642" y="94">担当者</text><rect x="642" y="106" width="92" height="24" rx="4" style="fill:var(--vp-c-bg);stroke:var(--vp-c-divider);stroke-width:1.2"></rect><rect x="664" y="220" width="70" height="26" rx="5" style="fill:var(--vp-c-brand-1)"></rect><text class="sub" x="699" y="234" style="fill:var(--vp-c-bg)">保存</text></svg>
+<figure class="dg" data-dg="form" role="group" aria-label="カスタムフォームとデータフォーム画面">
+<div class="dg-group c-blue"><div class="dg-title"><i class="dg-i i-gear"></i>カスタムフォーム（設定）</div><div class="dg-row">
+<div class="dg-group c-gray"><div class="dg-title">候補一覧</div><div class="dg-node c-gray sm"><div class="dg-t"><b>顧客名</b></div></div>
+<div class="dg-node c-gray sm"><div class="dg-t"><b>電話番号</b></div></div>
+<div class="dg-node c-gray sm"><div class="dg-t"><b>担当者</b></div></div>
+<div class="dg-node c-gray sm"><div class="dg-t"><b>見出し</b></div></div></div>
+<div class="dg-arrow"><span>ボックスにドラッグする</span></div>
+<div class="dg-group c-blue wide"><div class="dg-title">フォーム項目</div><div class="dg-node c-blue sm main"><div class="dg-t"><b>見出し</b></div></div>
+<div class="dg-row keep">
+<div class="dg-col">
+<div class="dg-node c-blue sm"><div class="dg-t"><b>顧客名</b></div></div>
+<div class="dg-node c-blue sm"><div class="dg-t"><b>電話番号</b></div></div>
+</div>
+<div class="dg-col">
+<div class="dg-node c-blue sm"><div class="dg-t"><b>担当者</b></div></div>
+</div>
+</div></div>
+</div></div>
+<div class="dg-arrow down" aria-hidden="true"></div>
+<div class="dg-group c-green"><div class="dg-title"><i class="dg-i i-form"></i>データフォーム画面（入力）</div><div class="dg-node c-green sm main"><div class="dg-t"><b>基本情報</b></div></div>
+<div class="dg-row keep">
+<div class="dg-col">
+<div class="dg-node c-green sm"><div class="dg-t"><b>顧客名</b></div></div>
+<div class="dg-node c-green sm"><div class="dg-t"><b>電話番号</b></div></div>
+</div>
+<div class="dg-col">
+<div class="dg-node c-green sm"><div class="dg-t"><b>担当者</b></div></div>
+<div class="dg-node c-green sm main"><i class="dg-i i-check"></i><div class="dg-t"><b>保存</b></div></div>
+</div>
+</div></div>
+<figcaption>カスタムフォームで、候補一覧の項目をフォーム項目のボックスにドラッグして並べると、データフォーム画面が同じ並びになる</figcaption>
+</figure>
 
 1. フォームの一覧で、既定のフォームの［編集］をクリックします。
 2. 「フォーム項目」のボックスの隣の「+」をクリックして、2 列にします。

@@ -33,55 +33,35 @@
 - 課題のデータを、ほかの Exment のテーブル（顧客・案件・資産など）と同じ場所で見たい・集計したい会社。
 
 ## 仕事の流れ
-<svg class="flow" viewBox="0 0 760 278" role="img" aria-label="プロジェクト管理の仕事の流れ">
-<title>機能の管理で入れる → 初期セットアップ → 使う人を役割グループに入れる → プロジェクトを作る → メンバーを入れる → 状態・種別・マイルストーン → 課題を作る → ボードで進める → コメント・確認の依頼 → 完了にする</title>
-<defs><marker id="pm1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="head" d="M0 0L10 5L0 10z"/></marker></defs>
-<rect class="box group" x="6" y="14" width="748" height="66" rx="10"/>
-<text class="left" x="18" y="38">システム</text>
-<text class="left" x="18" y="56">管理者</text>
-<rect class="box main" x="160" y="22" width="177" height="50" rx="8"/>
-<text x="248" y="38" style="font-size:13px">機能の管理で</text>
-<text x="248" y="56" style="font-size:13px">入れる</text>
-<rect class="box" x="367" y="22" width="177" height="50" rx="8"/>
-<text x="455" y="47">初期セットアップ</text>
-<path class="line" marker-end="url(#pm1)" d="M337 47H365"/>
-<rect class="box" x="573" y="22" width="177" height="50" rx="8"/>
-<text x="662" y="38" style="font-size:13px">使う人を</text>
-<text x="662" y="56" style="font-size:13px">役割グループに入れる</text>
-<path class="line" marker-end="url(#pm1)" d="M543 47H571"/>
-<rect class="box group" x="6" y="92" width="748" height="66" rx="10"/>
-<text class="left" x="18" y="116">プロジェクトの</text>
-<text class="left" x="18" y="134">管理者</text>
-<rect class="box" x="160" y="100" width="177" height="50" rx="8"/>
-<text x="248" y="116" style="font-size:13px">プロジェクトを</text>
-<text x="248" y="134" style="font-size:13px">作る</text>
-<rect class="box" x="367" y="100" width="177" height="50" rx="8"/>
-<text x="455" y="116" style="font-size:13px">メンバーを</text>
-<text x="455" y="134" style="font-size:13px">入れる</text>
-<path class="line" marker-end="url(#pm1)" d="M337 125H365"/>
-<rect class="box" x="573" y="100" width="177" height="50" rx="8"/>
-<text x="662" y="116" style="font-size:13px">状態・種別・</text>
-<text x="662" y="134" style="font-size:13px">マイルストーン</text>
-<path class="line" marker-end="url(#pm1)" d="M543 125H571"/>
-<rect class="box group" x="6" y="170" width="748" height="66" rx="10"/>
-<text class="left" x="18" y="203">メンバー</text>
-<rect class="box" x="160" y="178" width="125" height="50" rx="8"/>
-<text x="222" y="203">課題を作る</text>
-<rect class="box" x="315" y="178" width="125" height="50" rx="8"/>
-<text x="378" y="194" style="font-size:13px">ボードで</text>
-<text x="378" y="212" style="font-size:13px">進める</text>
-<path class="line" marker-end="url(#pm1)" d="M285 203H313"/>
-<rect class="box" x="470" y="178" width="125" height="50" rx="8"/>
-<text x="532" y="194" style="font-size:13px">コメント・</text>
-<text x="532" y="212" style="font-size:13px">確認の依頼</text>
-<path class="line" marker-end="url(#pm1)" d="M440 203H468"/>
-<rect class="box" x="625" y="178" width="125" height="50" rx="8"/>
-<text x="688" y="203">完了にする</text>
-<path class="line" marker-end="url(#pm1)" d="M595 203H623"/>
-<path class="line" marker-end="url(#pm1)" d="M662 72V86H248V98"/>
-<path class="line" marker-end="url(#pm1)" d="M662 150V164H222V176"/>
-<text class="sub" x="380" y="264">みんな：ベル・メールで知らせを受け、ガントチャート・バーンダウンで進み具合を見ます</text>
-</svg>
+<figure class="dg" data-dg="plugin_pm" role="group" aria-label="プロジェクト管理の仕事の流れ">
+<div class="dg-group c-blue"><div class="dg-title"><i class="dg-i i-gear"></i>システム管理者</div><div class="dg-row">
+<div class="dg-node c-blue sm main"><i class="dg-i i-puzzle"></i><div class="dg-t"><b>機能の管理で入れる</b></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-blue sm"><i class="dg-i i-wrench"></i><div class="dg-t"><b>初期セットアップ</b></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-blue sm"><i class="dg-i i-users"></i><div class="dg-t"><b>使う人を役割グループに入れる</b></div></div>
+</div></div>
+<div class="dg-arrow down" aria-hidden="true"></div>
+<div class="dg-group c-teal"><div class="dg-title"><i class="dg-i i-idcard"></i>プロジェクトの管理者</div><div class="dg-row">
+<div class="dg-node c-teal sm"><i class="dg-i i-folder"></i><div class="dg-t"><b>プロジェクトを作る</b></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-teal sm"><i class="dg-i i-user"></i><div class="dg-t"><b>メンバーを入れる</b></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-teal sm"><i class="dg-i i-flag"></i><div class="dg-t"><b>状態・種別・マイルストーン</b></div></div>
+</div></div>
+<div class="dg-arrow down" aria-hidden="true"></div>
+<div class="dg-group c-green"><div class="dg-title"><i class="dg-i i-users"></i>メンバー</div><div class="dg-row">
+<div class="dg-node c-green sm"><i class="dg-i i-pencil"></i><div class="dg-t"><b>課題を作る</b></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-green sm"><i class="dg-i i-kanban"></i><div class="dg-t"><b>ボードで進める</b></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-green sm"><i class="dg-i i-chat"></i><div class="dg-t"><b>コメント・確認の依頼</b></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-green sm"><i class="dg-i i-check"></i><div class="dg-t"><b>完了にする</b></div></div>
+</div></div>
+<div class="dg-foot box">みんな：ベル・メールで知らせを受け、ガントチャート・バーンダウンで進み具合を見ます</div>
+<figcaption>プロジェクト管理の仕事の流れ</figcaption>
+</figure>
 
 ## やりたいことから探す
 | やりたいこと | 見るところ |

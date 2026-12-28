@@ -15,47 +15,29 @@
 ## はじめての方へ
 システム管理者が入れて、使う機能をオンにすると、ユーザーはメニューから使えます。
 
-<svg class="flow" viewBox="0 0 760 200" role="img" aria-label="Groupware を使いはじめるまで">
-<title>機能の管理で入れる → メール・チャット・カレンダーをオン → 使える役割グループを選ぶ → Microsoft 365・Google の登録 → メールのアカウントを足す → Office でファイルを開く → チャットで話す → カレンダーをつなぐ</title>
-<defs><marker id="gw0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="head" d="M0 0L10 5L0 10z"/></marker></defs>
-<rect class="box group" x="6" y="14" width="748" height="66" rx="10"/>
-<text class="left" x="18" y="38">システム</text>
-<text class="left" x="18" y="56">管理者</text>
-<rect class="box main" x="160" y="22" width="125" height="50" rx="8"/>
-<text x="222" y="38" style="font-size:13px">機能の管理で</text>
-<text x="222" y="56" style="font-size:13px">入れる</text>
-<rect class="box" x="315" y="22" width="125" height="50" rx="8"/>
-<text x="378" y="38" style="font-size:13px">メール・チャット・</text>
-<text x="378" y="56" style="font-size:13px">カレンダーをオン</text>
-<path class="line" marker-end="url(#gw0)" d="M285 47H313"/>
-<rect class="box" x="470" y="22" width="125" height="50" rx="8"/>
-<text x="532" y="38" style="font-size:13px">使える</text>
-<text x="532" y="56" style="font-size:13px">役割グループを選ぶ</text>
-<path class="line" marker-end="url(#gw0)" d="M440 47H468"/>
-<rect class="box" x="625" y="22" width="125" height="50" rx="8"/>
-<text x="688" y="38" style="font-size:13px">Microsoft 365・</text>
-<text x="688" y="56" style="font-size:13px">Google の登録</text>
-<path class="line" marker-end="url(#gw0)" d="M595 47H623"/>
-<rect class="box group" x="6" y="92" width="748" height="66" rx="10"/>
-<text class="left" x="18" y="125">ユーザー</text>
-<rect class="box" x="160" y="100" width="125" height="50" rx="8"/>
-<text x="222" y="116" style="font-size:13px">メールの</text>
-<text x="222" y="134" style="font-size:13px">アカウントを足す</text>
-<rect class="box" x="315" y="100" width="125" height="50" rx="8"/>
-<text x="378" y="116" style="font-size:13px">Office で</text>
-<text x="378" y="134" style="font-size:13px">ファイルを開く</text>
-<path class="line" marker-end="url(#gw0)" d="M285 125H313"/>
-<rect class="box" x="470" y="100" width="125" height="50" rx="8"/>
-<text x="532" y="116" style="font-size:13px">チャットで</text>
-<text x="532" y="134" style="font-size:13px">話す</text>
-<path class="line" marker-end="url(#gw0)" d="M440 125H468"/>
-<rect class="box" x="625" y="100" width="125" height="50" rx="8"/>
-<text x="688" y="116" style="font-size:13px">カレンダーを</text>
-<text x="688" y="134" style="font-size:13px">つなぐ</text>
-<path class="line" marker-end="url(#gw0)" d="M595 125H623"/>
-<path class="line" marker-end="url(#gw0)" d="M688 72V86H222V98"/>
-<text class="sub" x="380" y="186">Microsoft 365・Google の登録は、そのサインインを使うときだけです</text>
-</svg>
+<figure class="dg" data-dg="plugin_groupware" role="group" aria-label="Groupware を使いはじめるまで">
+<div class="dg-group c-blue"><div class="dg-title"><i class="dg-i i-gear"></i>システム管理者</div><div class="dg-row">
+<div class="dg-node c-blue sm main"><i class="dg-i i-puzzle"></i><div class="dg-t"><b>機能の管理で入れる</b></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-blue sm"><i class="dg-i i-check"></i><div class="dg-t"><b>メール・チャット・カレンダーをオン</b></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-blue sm"><i class="dg-i i-shield"></i><div class="dg-t"><b>使える役割グループを選ぶ</b></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-blue sm"><i class="dg-i i-cloud"></i><div class="dg-t"><b>Microsoft 365・Google の登録</b></div></div>
+</div></div>
+<div class="dg-arrow down" aria-hidden="true"></div>
+<div class="dg-group c-teal"><div class="dg-title"><i class="dg-i i-users"></i>ユーザー</div><div class="dg-row">
+<div class="dg-node c-teal sm"><i class="dg-i i-mail"></i><div class="dg-t"><b>メールのアカウントを足す</b></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-teal sm"><i class="dg-i i-file"></i><div class="dg-t"><b>Office でファイルを開く</b></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-teal sm"><i class="dg-i i-chat"></i><div class="dg-t"><b>チャットで話す</b></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-teal sm"><i class="dg-i i-calendar"></i><div class="dg-t"><b>カレンダーをつなぐ</b></div></div>
+</div></div>
+<div class="dg-foot box">Microsoft 365・Google の登録は、そのサインインを使うときだけです</div>
+<figcaption>Groupware を使いはじめるまで</figcaption>
+</figure>
 
 ## やりたいことから探す
 | やりたいこと | 見るところ |

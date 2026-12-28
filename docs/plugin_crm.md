@@ -20,37 +20,24 @@ This page is for system administrators who install and set up the sales app, and
 - Companies that want to run sales on their own Exment, without paying as much as for a dedicated service such as Salesforce.
 
 ## Flow of the work
-<svg class="flow" viewBox="0 0 760 174" role="img" aria-label="Flow of the work">
-<title>Make a dealfrom an inquiry → Proposal, quote(from the deal) → Won / lost(choose a reason) → Contract, thenfollow-ups → Target, actual andforecast on the home → Follow-upspast their date</title>
-<defs><marker id="wf0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="head" d="M0 0L10 5L0 10z"/></marker></defs>
-<rect class="box group" x="6" y="14" width="748" height="66" rx="10"/>
-<text class="left" x="18" y="47">Sales</text>
-<rect class="box main" x="160" y="22" width="125" height="50" rx="8"/>
-<text x="222" y="38" style="font-size:13px">Make a deal</text>
-<text x="222" y="56" style="font-size:13px">from an inquiry</text>
-<rect class="box" x="315" y="22" width="125" height="50" rx="8"/>
-<text x="378" y="38" style="font-size:13px">Proposal, quote</text>
-<text x="378" y="56" style="font-size:13px">(from the deal)</text>
-<path class="line" marker-end="url(#wf0)" d="M285 47H313"/>
-<rect class="box" x="470" y="22" width="125" height="50" rx="8"/>
-<text x="532" y="38" style="font-size:13px">Won / lost</text>
-<text x="532" y="56" style="font-size:13px">(choose a reason)</text>
-<path class="line" marker-end="url(#wf0)" d="M440 47H468"/>
-<rect class="box" x="625" y="22" width="125" height="50" rx="8"/>
-<text x="688" y="38" style="font-size:13px">Contract, then</text>
-<text x="688" y="56" style="font-size:13px">follow-ups</text>
-<path class="line" marker-end="url(#wf0)" d="M595 47H623"/>
-<rect class="box group" x="6" y="92" width="748" height="66" rx="10"/>
-<text class="left" x="18" y="125">Manager</text>
-<rect class="box" x="160" y="100" width="150" height="50" rx="8"/>
-<text x="235" y="116" style="font-size:13px">Target, actual and</text>
-<text x="235" y="134" style="font-size:13px">forecast on the home</text>
-<rect class="box" x="340" y="100" width="150" height="50" rx="8"/>
-<text x="415" y="116" style="font-size:13px">Follow-ups</text>
-<text x="415" y="134" style="font-size:13px">past their date</text>
-<path class="line" marker-end="url(#wf0)" d="M310 125H338"/>
-<path class="line" marker-end="url(#wf0)" d="M688 72V86H235V98"/>
-</svg>
+<figure class="dg" data-dg="plugin_crm" role="group" aria-label="Flow of the work">
+<div class="dg-group c-blue"><div class="dg-title"><i class="dg-i i-user"></i>Sales</div><div class="dg-row">
+<div class="dg-node c-blue sm main"><i class="dg-i i-mail"></i><div class="dg-t"><b>Make a deal from an inquiry</b></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-blue sm"><i class="dg-i i-file"></i><div class="dg-t"><b>Proposal, quote</b><small>(from the deal)</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-blue sm"><i class="dg-i i-flag"></i><div class="dg-t"><b>Won / lost</b><small>(choose a reason)</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-blue sm"><i class="dg-i i-calendar"></i><div class="dg-t"><b>Contract, then follow-ups</b></div></div>
+</div></div>
+<div class="dg-arrow down" aria-hidden="true"></div>
+<div class="dg-group c-green"><div class="dg-title"><i class="dg-i i-users"></i>Manager</div><div class="dg-row">
+<div class="dg-node c-green sm"><i class="dg-i i-chart"></i><div class="dg-t"><b>Target, actual and forecast on the home</b></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-green sm"><i class="dg-i i-clock"></i><div class="dg-t"><b>Follow-ups past their date</b></div></div>
+</div></div>
+<figcaption>Flow of the work</figcaption>
+</figure>
 
 ## Find by what you want to do
 | What you want to do | Where to look |

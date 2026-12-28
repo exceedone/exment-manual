@@ -3,18 +3,17 @@ Exmentと、会社のLINE公式アカウントを連携する機能です。
 Exmentの通知をLINEで受け取れます。LINEに届いた通知カードのボタンから、ワークフローのアクション（承認など）も実行できます。  
 このページでは、連携のための設定と、通知の作成方法を説明します。システム管理者と、通知を設定する管理者向けのページです。
 
-<svg class="flow" viewBox="0 0 760 190" role="img" aria-label="LINE 連携のしくみ">
-<title>Exment の通知を LINE 公式アカウントの Messaging API で送り、ユーザーの LINE に届く。ボタンや連携コードは Webhook で Exment に戻る</title>
-<defs><marker id="ln1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="head" d="M0 0L10 5L0 10z"/></marker></defs>
-<rect class="box main" x="10" y="40" width="200" height="90" rx="8"/><text x="110" y="66">Exment</text><text class="sub" x="110" y="90">通知・安否確認</text><text class="sub" x="110" y="110">システム設定の LINE設定</text>
-<rect class="box" x="280" y="40" width="200" height="90" rx="8"/><text x="380" y="66">LINE 公式アカウント</text><text class="sub" x="380" y="90">Messaging API</text><text class="sub" x="380" y="110">チャネル</text>
-<rect class="box" x="550" y="40" width="200" height="90" rx="8"/><text x="650" y="66">ユーザーの LINE</text><text class="sub" x="650" y="90">通知カード</text><text class="sub" x="650" y="110">承認ボタン・連携コード</text>
-<path class="line" marker-end="url(#ln1)" d="M210 70H278"/><text class="sub" x="244" y="60">送信</text>
-<path class="line" marker-end="url(#ln1)" d="M480 70H548"/>
-<path class="line" marker-end="url(#ln1)" d="M548 105H482"/>
-<path class="line" marker-end="url(#ln1)" d="M278 105H212"/><text class="sub" x="244" y="124">Webhook</text>
-<text class="sub" x="380" y="170">ユーザーごとに、先に LINE アカウントを連携しておきます</text>
-</svg>
+<figure class="dg" data-dg="line" role="group" aria-label="LINE 連携のしくみ">
+<div class="dg-row">
+<div class="dg-node c-blue main"><i class="dg-i i-bell"></i><div class="dg-t"><b>Exment</b><small>通知・安否確認</small><small>システム設定の LINE設定</small></div></div>
+<div class="dg-two"><div class="dg-arrow"><span>送信</span></div><div class="dg-arrow back c-teal"><span>Webhook</span></div></div>
+<div class="dg-node c-green"><i class="dg-i i-chat"></i><div class="dg-t"><b>LINE 公式アカウント</b><small>Messaging API チャネル</small></div></div>
+<div class="dg-arrow both" aria-hidden="true"></div>
+<div class="dg-node c-teal"><i class="dg-i i-phone"></i><div class="dg-t"><b>ユーザーの LINE</b><small>通知カード</small><small>承認ボタン・連携コード</small></div></div>
+</div>
+<div class="dg-foot box">ユーザーごとに、先に LINE アカウントを連携しておきます</div>
+<figcaption>Exment の通知を LINE 公式アカウントの Messaging API で送り、ユーザーの LINE に届く。ボタンや連携コードは Webhook で Exment に戻る</figcaption>
+</figure>
 
 - LINEとメールで従業員の安否を確認する機能は、[安否確認](/ja/safety_check)をご確認ください。
 - LINE連携は、v7.0.0より利用できます。

@@ -5,25 +5,28 @@ Run a plugin locally first, before you try it on a production Exment.
 ## The big picture
 We recommend Docker. The parts that run Exment (web server, PHP, database) run in containers, and you open `http://localhost` in your browser.
 
-<svg class="flow" viewBox="0 0 760 330" role="img" aria-label="The development environment">
-<title>Edit the files of a folder with your editor and an AI tool; Exment runs in the Docker containers web, php and mysql; open localhost in the browser</title>
-<defs><marker id="de1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="head" d="M0 0L10 5L0 10z"/></marker></defs>
-<rect class="box group" x="10" y="10" width="740" height="310" rx="10"/><text class="left" x="26" y="30">Your computer</text>
-<rect class="box" x="30" y="60" width="200" height="60" rx="8"/><text x="130" y="82">Editor</text><text class="sub" x="130" y="102">VS Code, etc.</text>
-<rect class="box" x="30" y="140" width="200" height="60" rx="8"/><text x="130" y="162">AI coding tool</text><text class="sub" x="130" y="182">optional</text>
-<rect class="box" x="30" y="230" width="200" height="60" rx="8"/><text x="130" y="252">Browser</text><text class="sub" x="130" y="272">http://localhost</text>
-<rect class="box group" x="270" y="40" width="465" height="265" rx="10"/><text class="left" x="284" y="58">Docker (docker-exment)</text>
-<rect class="box" x="290" y="75" width="190" height="56" rx="8"/><text x="385" y="95">web</text><text class="sub" x="385" y="115">nginx</text>
-<rect class="box" x="290" y="155" width="190" height="56" rx="8"/><text x="385" y="175">php</text><text class="sub" x="385" y="195">PHP-FPM, Exment</text>
-<rect class="box" x="290" y="235" width="190" height="56" rx="8"/><text x="385" y="255">mysql</text><text class="sub" x="385" y="275">database</text>
-<rect class="box main" x="520" y="75" width="200" height="216" rx="8"/><text x="620" y="100">exment-boilerplate/</text><text class="sub" x="620" y="124">a folder on your computer,</text><text class="sub" x="620" y="142">shared with the containers</text><text x="620" y="185">storage/app/plugins/</text><text class="sub" x="620" y="209">uploaded plugins</text><text class="sub" x="620" y="227">are stored here</text>
-<path class="line" marker-end="url(#de1)" d="M230 260C260 260 260 103 288 103"/>
-<path class="line" marker-end="url(#de1)" d="M385 131V153"/>
-<path class="line" marker-end="url(#de1)" d="M385 211V233"/>
-<path class="line" marker-end="url(#de1)" d="M480 183H518"/>
-<path class="line" marker-end="url(#de1)" d="M230 82C252 82 252 24 400 24C580 24 610 40 610 73"/>
-<path class="line" marker-end="url(#de1)" d="M130 140V122"/>
-</svg>
+<figure class="dg" data-dg="develop_environment" role="group" aria-label="The development environment">
+<div class="dg-group c-gray"><div class="dg-title"><i class="dg-i i-window"></i>Your computer</div><div class="dg-row">
+<div class="dg-node c-teal v"><i class="dg-i i-globe"></i><div class="dg-t"><b>Browser</b><small>http://localhost</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-group c-blue wide3"><div class="dg-title"><i class="dg-i i-box"></i>Docker (docker-exment)</div><div class="dg-row">
+<div class="dg-node c-blue sm v"><i class="dg-i i-server"></i><div class="dg-t"><b>web</b><small>nginx</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-blue sm main v"><i class="dg-i i-code"></i><div class="dg-t"><b>php</b><small>PHP-FPM, Exment</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-blue sm v"><i class="dg-i i-data"></i><div class="dg-t"><b>mysql</b><small>database</small></div></div>
+</div></div>
+</div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-group c-amber"><div class="dg-title"><i class="dg-i i-folder"></i>exment-boilerplate/</div><div class="dg-node c-amber sm"><i class="dg-i i-upload"></i><div class="dg-t"><b>storage/app/plugins/</b><small>uploaded plugins are stored here</small></div></div><small>a folder on your computer, shared with the containers</small></div>
+<div class="dg-arrow back" aria-hidden="true"></div>
+<div class="dg-row">
+<div class="dg-node c-teal h"><i class="dg-i i-pencil"></i><div class="dg-t"><b>Editor</b><small>VS Code, etc.</small></div></div>
+<div class="dg-arrow back" aria-hidden="true"></div>
+<div class="dg-node c-violet h"><i class="dg-i i-ai"></i><div class="dg-t"><b>AI coding tool</b><small>optional</small></div></div>
+</div></div>
+<figcaption>Edit the files of a folder with your editor and an AI tool; Exment runs in the Docker containers web, php and mysql; open localhost in the browser</figcaption>
+</figure>
 
 ## Your computer
 | | Guide |

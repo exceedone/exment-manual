@@ -88,22 +88,23 @@
 
 新建 → 处理中 → 等待客户回复／暂缓（内部） → 已解决 → 已关闭
 
-<svg class="flow" viewBox="0 0 760 170" role="img" aria-label="工单状态的流程">
-<title>从新建到处理中。从处理中转到等待客户回复或暂缓，然后再回到处理中。从处理中到已解决，已解决 7 天后变为已关闭。客户写入内容后回到处理中</title>
-<defs><marker id="sd1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="head" d="M0 0L10 5L0 10z"/></marker></defs>
-<rect class="box" x="10" y="20" width="120" height="60" rx="8"/><text x="70" y="44">新建</text><text class="sub" x="70" y="64">邮件・表单</text>
-<rect class="box main" x="180" y="20" width="130" height="60" rx="8"/><text x="245" y="44">处理中</text><text class="sub" x="245" y="64">负责人回复</text>
-<rect class="box" x="180" y="110" width="130" height="50" rx="8"/><text x="245" y="130">等待回复・暂缓</text><text class="sub" x="245" y="148">3 天催促・7 天解决</text>
-<rect class="box" x="370" y="20" width="130" height="60" rx="8"/><text x="435" y="44">已解决</text><text class="sub" x="435" y="64">询问满意度</text>
-<rect class="box" x="560" y="20" width="130" height="60" rx="8"/><text x="625" y="44">已关闭</text><text class="sub" x="625" y="64">解决后 7 天</text>
-<path class="line" marker-end="url(#sd1)" d="M130 50H178"/>
-<path class="line" marker-end="url(#sd1)" d="M225 80V108"/>
-<path class="line" marker-end="url(#sd1)" d="M265 108V82"/>
-<path class="line" marker-end="url(#sd1)" d="M310 50H368"/>
-<path class="line" marker-end="url(#sd1)" d="M500 50H558"/>
-<path class="line" marker-end="url(#sd1)" d="M435 20V8H245V18"/>
-<text class="sub" x="340" y="14">客户写入后回到处理中</text>
-</svg>
+<figure class="dg" data-dg="ticket_status" role="group" aria-label="工单状态的流程">
+<div class="dg-row">
+<div class="dg-node c-teal v"><i class="dg-i i-mail"></i><div class="dg-t"><b>新建</b><small>邮件・表单</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-col wide">
+<div class="dg-node c-blue main v"><i class="dg-i i-chat"></i><div class="dg-t"><b>处理中</b><small>负责人回复</small></div></div>
+<div class="dg-arrow both" aria-hidden="true"></div>
+<div class="dg-node c-amber v"><i class="dg-i i-clock"></i><div class="dg-t"><b>等待回复・暂缓</b><small>3 天催促・7 天解决</small></div></div>
+</div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-green v"><i class="dg-i i-check"></i><div class="dg-t"><b>已解决</b><small>询问满意度</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-gray v"><i class="dg-i i-lock"></i><div class="dg-t"><b>已关闭</b><small>解决后 7 天</small></div></div>
+</div>
+<div class="dg-foot box"><i class="dg-i sm i-back"></i> 客户写入后回到处理中</div>
+<figcaption>从新建到处理中。从处理中转到等待客户回复或暂缓，然后再回到处理中。从处理中到已解决，已解决 7 天后变为已关闭。客户写入内容后回到处理中</figcaption>
+</figure>
 
 - 通过邮件、受理表单收到的工单为“新建”。负责人回复客户后，变为“处理中”。负责人登记的工单，一开始就是“处理中”。
 - 用回复栏的“发送后的状态”，可以在发送的同时更改状态（例：向客户提问后设为“等待客户回复”）。

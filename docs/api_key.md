@@ -6,17 +6,20 @@ This page is for users who want to use Exment from their own scripts or AI tools
 ※It is off at first. A system administrator sets "API keys of the users" to be used in "Settings: System" > "[Feature Management](/feature)" and chooses the role groups that may use it.  
 ※OAuth access tokens ([API setting](/api)) work as before. To choose between them, see [Which way to call the API](/api#which-way-to-call-the-api).
 
-<svg class="flow" viewBox="0 0 760 150" role="img" aria-label="The steps of an API key">
-<title>An administrator turns the feature on, a user makes a key and keeps it, a program or AI calls the API with the key, and the key is stopped when it is not needed</title>
-<defs><marker id="ak1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="head" d="M0 0L10 5L0 10z"/></marker></defs>
-<rect class="box" x="10" y="30" width="170" height="80" rx="8"/><text x="95" y="56">1. Turn it on</text><text class="sub" x="95" y="82">administrator, Feature Mgmt</text>
-<rect class="box" x="204" y="30" width="170" height="80" rx="8"/><text x="289" y="56">2. Make a key</text><text class="sub" x="289" y="82">user, shown only once</text>
-<rect class="box main" x="398" y="30" width="170" height="80" rx="8"/><text x="483" y="56">3. Call the API</text><text class="sub" x="483" y="82">Bearer exk_...</text>
-<rect class="box" x="592" y="30" width="158" height="80" rx="8"/><text x="671" y="56">4. Stop it</text><text class="sub" x="671" y="82">when not needed</text>
-<path class="line" marker-end="url(#ak1)" d="M180 70H202"/>
-<path class="line" marker-end="url(#ak1)" d="M374 70H396"/>
-<path class="line" marker-end="url(#ak1)" d="M568 70H590"/>
-</svg>
+<figure class="dg" data-dg="api_key" role="group" aria-label="The steps of an API key">
+<div class="dg-row">
+<div class="dg-node c-blue"><i class="dg-n corner">1</i><i class="dg-i i-gear"></i><div class="dg-t"><b>Turn it on</b><small>administrator, Feature Mgmt</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-amber"><i class="dg-n corner">2</i><i class="dg-i i-key"></i><div class="dg-t"><b>Make a key</b><small>user, shown only once</small></div></div>
+</div>
+<div class="dg-arrow down" aria-hidden="true"></div>
+<div class="dg-row">
+<div class="dg-node c-violet main"><i class="dg-n corner">3</i><i class="dg-i i-code"></i><div class="dg-t"><b>Call the API</b><small>Bearer exk_...</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-gray"><i class="dg-n corner">4</i><i class="dg-i i-lock"></i><div class="dg-t"><b>Stop it</b><small>when not needed</small></div></div>
+</div>
+<figcaption>An administrator turns the feature on, a user makes a key and keeps it, a program or AI calls the API with the key, and the key is stopped when it is not needed</figcaption>
+</figure>
 
 ## Making your own key
 1. Open "Settings" from the user menu at the top right, and click [API keys & MCP] (the URL is `/auth/api_keys`). System administrators can also open it with [API keys and MCP of the users] on the "API Setting" page.

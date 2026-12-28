@@ -5,21 +5,24 @@
 ※安否確認は、v7.0.0より利用できます。  
 このページは、安否確認の準備と送信を行うシステム管理者向けです。
 
-<svg class="flow" viewBox="0 0 760 200" role="img" aria-label="安否確認の流れ">
-<title>手動・訓練・地震連動で送信すると、LINE とメールで届き、従業員が回答し、管理者が回答状況を確認して、未回答のユーザーに再送する</title>
-<defs><marker id="sc1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="head" d="M0 0L10 5L0 10z"/></marker></defs>
-<rect class="box" x="10" y="60" width="150" height="80" rx="8"/><text x="85" y="86">きっかけ</text><text class="sub" x="85" y="112">手動・訓練・地震連動</text>
-<rect class="box main" x="200" y="60" width="150" height="80" rx="8"/><text x="275" y="86">送信</text><text class="sub" x="275" y="112">対象者分の「安否回答」を作成</text>
-<rect class="box" x="390" y="20" width="150" height="60" rx="8"/><text x="465" y="42">LINE</text><text class="sub" x="465" y="62">カードのボタン</text>
-<rect class="box" x="390" y="120" width="150" height="60" rx="8"/><text x="465" y="142">メール</text><text class="sub" x="465" y="162">リンクの回答画面</text>
-<rect class="box" x="590" y="60" width="160" height="80" rx="8"/><text x="670" y="86">回答状況の確認</text><text class="sub" x="670" y="112">管理画面・安否回答</text>
-<path class="line" marker-end="url(#sc1)" d="M160 100H198"/>
-<path class="line" marker-end="url(#sc1)" d="M350 90C370 90 370 50 388 50"/>
-<path class="line" marker-end="url(#sc1)" d="M350 110C370 110 370 150 388 150"/>
-<path class="line" marker-end="url(#sc1)" d="M540 50C565 50 565 90 588 90"/>
-<path class="line" marker-end="url(#sc1)" d="M540 150C565 150 565 110 588 110"/>
-<path class="line" marker-end="url(#sc1)" d="M670 140V190H275V142"/><text class="sub" x="472" y="184">未回答者に再送・完了後に締切</text>
-</svg>
+<figure class="dg" data-dg="safety_check" role="group" aria-label="安否確認の流れ">
+<div class="dg-row">
+<div class="dg-node c-amber"><i class="dg-i i-warn"></i><div class="dg-t"><b>きっかけ</b><small>手動・訓練・地震連動</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-blue main"><i class="dg-i i-share"></i><div class="dg-t"><b>送信</b><small>対象者分の「安否回答」を作成</small></div></div>
+</div>
+<div class="dg-arrow down" aria-hidden="true"></div>
+<div class="dg-row">
+<div class="dg-node c-green"><i class="dg-i i-chat"></i><div class="dg-t"><b>LINE</b><small>カードのボタン</small></div></div>
+<div class="dg-node c-teal"><i class="dg-i i-mail"></i><div class="dg-t"><b>メール</b><small>リンクの回答画面</small></div></div>
+</div>
+<div class="dg-arrow down" aria-hidden="true"></div>
+<div class="dg-row">
+<div class="dg-node c-blue"><i class="dg-i i-eye"></i><div class="dg-t"><b>回答状況の確認</b><small>管理画面・安否回答</small></div></div>
+</div>
+<div class="dg-foot box"><i class="dg-i sm i-back"></i> 未回答者に再送・完了後に締切</div>
+<figcaption>手動・訓練・地震連動で送信すると、LINE とメールで届き、従業員が回答し、管理者が回答状況を確認して、未回答のユーザーに再送する</figcaption>
+</figure>
 
 使うまでの流れは、次のとおりです。
 

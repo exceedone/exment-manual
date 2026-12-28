@@ -20,47 +20,30 @@ Notices:
 - Companies that do not want to miss deadlines that come a few times a year, such as filings to public offices, renewals of licenses and permits, and inspections of fire and electrical equipment, even when the person in charge changes.
 
 ## Flow of the work
-<svg class="flow" viewBox="0 0 760 252" role="img" aria-label="Flow of the work">
-<title>GA: registerfacilities, items → Staff: book them(start, end) → Register thedeadline, office → A notice30 days before → When submitted,set &quot;Done&quot; → Register the cycle,next date → A notice7 days before → When done, writethe next date</title>
-<defs><marker id="wf8" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="head" d="M0 0L10 5L0 10z"/></marker></defs>
-<rect class="box group" x="6" y="14" width="748" height="66" rx="10"/>
-<text class="left" x="18" y="47">Booking</text>
-<rect class="box main" x="160" y="22" width="150" height="50" rx="8"/>
-<text x="235" y="38" style="font-size:13px">GA: register</text>
-<text x="235" y="56" style="font-size:13px">facilities, items</text>
-<rect class="box" x="340" y="22" width="150" height="50" rx="8"/>
-<text x="415" y="38" style="font-size:13px">Staff: book them</text>
-<text x="415" y="56" style="font-size:13px">(start, end)</text>
-<path class="line" marker-end="url(#wf8)" d="M310 47H338"/>
-<rect class="box group" x="6" y="92" width="748" height="66" rx="10"/>
-<text class="left" x="18" y="125">Filings</text>
-<rect class="box" x="160" y="100" width="150" height="50" rx="8"/>
-<text x="235" y="116" style="font-size:13px">Register the</text>
-<text x="235" y="134" style="font-size:13px">deadline, office</text>
-<rect class="box" x="340" y="100" width="150" height="50" rx="8"/>
-<text x="415" y="116" style="font-size:13px">A notice</text>
-<text x="415" y="134" style="font-size:13px">30 days before</text>
-<path class="line" marker-end="url(#wf8)" d="M310 125H338"/>
-<rect class="box" x="520" y="100" width="150" height="50" rx="8"/>
-<text x="595" y="116" style="font-size:13px">When submitted,</text>
-<text x="595" y="134" style="font-size:13px">set &quot;Done&quot;</text>
-<path class="line" marker-end="url(#wf8)" d="M490 125H518"/>
-<rect class="box group" x="6" y="170" width="748" height="66" rx="10"/>
-<text class="left" x="18" y="203">Inspections</text>
-<rect class="box" x="160" y="178" width="150" height="50" rx="8"/>
-<text x="235" y="194" style="font-size:13px">Register the cycle,</text>
-<text x="235" y="212" style="font-size:13px">next date</text>
-<rect class="box" x="340" y="178" width="150" height="50" rx="8"/>
-<text x="415" y="194" style="font-size:13px">A notice</text>
-<text x="415" y="212" style="font-size:13px">7 days before</text>
-<path class="line" marker-end="url(#wf8)" d="M310 203H338"/>
-<rect class="box" x="520" y="178" width="150" height="50" rx="8"/>
-<text x="595" y="194" style="font-size:13px">When done, write</text>
-<text x="595" y="212" style="font-size:13px">the next date</text>
-<path class="line" marker-end="url(#wf8)" d="M490 203H518"/>
-<path class="line" marker-end="url(#wf8)" d="M415 72V86H235V98"/>
-<path class="line" marker-end="url(#wf8)" d="M595 150V164H235V176"/>
-</svg>
+<figure class="dg" data-dg="pack_general" role="group" aria-label="Flow of the work">
+<div class="dg-group c-blue"><div class="dg-title"><i class="dg-i i-calendar"></i>Booking</div><div class="dg-row">
+<div class="dg-node c-blue sm main"><i class="dg-i i-org"></i><div class="dg-t"><b>GA: register facilities, items</b></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-blue sm"><i class="dg-i i-user"></i><div class="dg-t"><b>Staff: book them</b><small>(start, end)</small></div></div>
+</div></div>
+<div class="dg-arrow down" aria-hidden="true"></div>
+<div class="dg-group c-teal"><div class="dg-title"><i class="dg-i i-file"></i>Filings</div><div class="dg-row">
+<div class="dg-node c-teal sm"><i class="dg-i i-pencil"></i><div class="dg-t"><b>Register the deadline, office</b></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-teal sm"><i class="dg-i i-bell"></i><div class="dg-t"><b>A notice 30 days before</b></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-teal sm"><i class="dg-i i-check"></i><div class="dg-t"><b>When submitted, set "Done"</b></div></div>
+</div></div>
+<div class="dg-arrow down" aria-hidden="true"></div>
+<div class="dg-group c-green"><div class="dg-title"><i class="dg-i i-search"></i>Inspections</div><div class="dg-row">
+<div class="dg-node c-green sm"><i class="dg-i i-clock"></i><div class="dg-t"><b>Register the cycle, next date</b></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-green sm"><i class="dg-i i-bell"></i><div class="dg-t"><b>A notice 7 days before</b></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-green sm"><i class="dg-i i-calendar"></i><div class="dg-t"><b>When done, write the next date</b></div></div>
+</div></div>
+<figcaption>Flow of the work</figcaption>
+</figure>
 
 ## First settings
 1. Put the general affairs people in the role group "General affairs" and the employees in "Staff". General affairs sees everything; employees see only bookings and what they are in charge of.

@@ -26,47 +26,29 @@
 | うまく動かない | [よくある質問](/ja/sync?id=よくある質問) |
 
 ## しくみ
-<svg class="flow" viewBox="0 0 760 200" role="img" aria-label="データ同期の設定と動き">
-<title>接続を作る（サービスと鍵） → マッピング（どこへ入れるか） → テスト実行（書きこまない） → 今すぐ同期 → 5 分ごとに時間を見る → 変わったものだけ取りこむ → 同じものか分からないとき → 「確認待ち」に入れる</title>
-<defs><marker id="sy1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="head" d="M0 0L10 5L0 10z"/></marker></defs>
-<rect class="box group" x="6" y="14" width="748" height="66" rx="10"/>
-<text class="left" x="18" y="38">システム</text>
-<text class="left" x="18" y="56">管理者</text>
-<rect class="box main" x="160" y="22" width="125" height="50" rx="8"/>
-<text x="222" y="38" style="font-size:13px">接続を作る</text>
-<text x="222" y="56" style="font-size:13px">（サービスと鍵）</text>
-<rect class="box" x="315" y="22" width="125" height="50" rx="8"/>
-<text x="378" y="38" style="font-size:13px">マッピング</text>
-<text x="378" y="56" style="font-size:13px">（どこへ入れるか）</text>
-<path class="line" marker-end="url(#sy1)" d="M285 47H313"/>
-<rect class="box" x="470" y="22" width="125" height="50" rx="8"/>
-<text x="532" y="38" style="font-size:13px">テスト実行</text>
-<text x="532" y="56" style="font-size:13px">（書きこまない）</text>
-<path class="line" marker-end="url(#sy1)" d="M440 47H468"/>
-<rect class="box" x="625" y="22" width="125" height="50" rx="8"/>
-<text x="688" y="47">今すぐ同期</text>
-<path class="line" marker-end="url(#sy1)" d="M595 47H623"/>
-<rect class="box group" x="6" y="92" width="748" height="66" rx="10"/>
-<text class="left" x="18" y="116">Exment</text>
-<text class="left" x="18" y="134">（自動）</text>
-<rect class="box" x="160" y="100" width="125" height="50" rx="8"/>
-<text x="222" y="116" style="font-size:13px">5 分ごとに</text>
-<text x="222" y="134" style="font-size:13px">時間を見る</text>
-<rect class="box" x="315" y="100" width="125" height="50" rx="8"/>
-<text x="378" y="116" style="font-size:13px">変わったものだけ</text>
-<text x="378" y="134" style="font-size:13px">取りこむ</text>
-<path class="line" marker-end="url(#sy1)" d="M285 125H313"/>
-<rect class="box" x="470" y="100" width="125" height="50" rx="8"/>
-<text x="532" y="116" style="font-size:13px">同じものか</text>
-<text x="532" y="134" style="font-size:13px">分からないとき</text>
-<path class="line" marker-end="url(#sy1)" d="M440 125H468"/>
-<rect class="box" x="625" y="100" width="125" height="50" rx="8"/>
-<text x="688" y="116" style="font-size:13px">「確認待ち」に</text>
-<text x="688" y="134" style="font-size:13px">入れる</text>
-<path class="line" marker-end="url(#sy1)" d="M595 125H623"/>
-<path class="line" marker-end="url(#sy1)" d="M688 72V86H222V98"/>
-<text class="sub" x="380" y="186">送信（Exment → 連携先）は、人がデータの画面で［送信］を押したときだけ動きます</text>
-</svg>
+<figure class="dg" data-dg="sync" role="group" aria-label="データ同期の設定と動き">
+<div class="dg-group c-blue"><div class="dg-title"><i class="dg-i i-gear"></i>システム管理者</div><div class="dg-row">
+<div class="dg-node c-blue sm main"><i class="dg-i i-key"></i><div class="dg-t"><b>接続を作る</b><small>（サービスと鍵）</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-blue sm"><i class="dg-i i-flow"></i><div class="dg-t"><b>マッピング</b><small>（どこへ入れるか）</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-blue sm"><i class="dg-i i-play"></i><div class="dg-t"><b>テスト実行</b><small>（書きこまない）</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-blue sm"><i class="dg-i i-update"></i><div class="dg-t"><b>今すぐ同期</b></div></div>
+</div></div>
+<div class="dg-arrow down" aria-hidden="true"></div>
+<div class="dg-group c-teal"><div class="dg-title"><i class="dg-i i-server"></i>Exment（自動）</div><div class="dg-row">
+<div class="dg-node c-teal sm"><i class="dg-i i-clock"></i><div class="dg-t"><b>5 分ごとに時間を見る</b></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-teal sm"><i class="dg-i i-import"></i><div class="dg-t"><b>変わったものだけ取りこむ</b></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-teal sm"><i class="dg-i i-help"></i><div class="dg-t"><b>同じものか分からないとき</b></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-teal sm"><i class="dg-i i-list"></i><div class="dg-t"><b>「確認待ち」に入れる</b></div></div>
+</div></div>
+<div class="dg-foot box">送信（Exment → 連携先）は、人がデータの画面で［送信］を押したときだけ動きます</div>
+<figcaption>データ同期の設定と動き</figcaption>
+</figure>
 - 1 回の同期では、前回から変わったものだけを、少しずつ（ジョブに分けて）取りこみます。
 - 連携先のデータと Exment のデータのつながりを、データ同期が覚えています。何回流しても、同じものを 2 回作りません。
 - 同期で書いたデータには、通知を出しません。

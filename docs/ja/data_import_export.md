@@ -25,19 +25,23 @@ Excel などで管理しているデータを Exment に移行したい場合や
 | CSV | 1 つのテーブルだけを取り込む場合や、ほかのシステムから出力したファイルを使う場合 |
 
 ## インポートの流れ
-<svg class="flow has-tall" viewBox="0 0 760 170" role="img" aria-label="画面からインポートする流れ">
-<title>テンプレートを出力し、データを記入してインポートします。エラーがあれば修正して再度インポートします</title>
-<defs><marker id="ie1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="head" d="M0 0L10 5L0 10z"/></marker></defs>
-<rect class="box" x="10" y="24" width="160" height="72" rx="8"/><text x="90" y="48">1. テンプレート出力</text><text class="sub" x="90" y="72">CSV か Excel</text>
-<rect class="box" x="200" y="24" width="160" height="72" rx="8"/><text x="280" y="48">2. データを記入</text><text class="sub" x="280" y="72">3 行目から</text>
-<rect class="box main" x="390" y="24" width="160" height="72" rx="8"/><text x="470" y="48">3. インポート</text><text class="sub" x="470" y="72">主キーを選んで送信</text>
-<rect class="box" x="580" y="24" width="170" height="72" rx="8"/><text x="665" y="48">4. 結果を確認</text><text class="sub" x="665" y="72">一覧が再読み込みされる</text>
-<path class="line" marker-end="url(#ie1)" d="M170 60H198"/>
-<path class="line" marker-end="url(#ie1)" d="M360 60H388"/>
-<path class="line" marker-end="url(#ie1)" d="M550 60H578"/>
-<path class="line" marker-end="url(#ie1)" d="M470 96V140H280V98"/>
-<text class="sub" x="375" y="158">エラーメッセージが表示されたら、該当行を修正して再実行</text>
-</svg><svg class="flow-tall" viewBox="0 0 360 447" role="img" aria-label="ファイルからデータを取り込む流れ。1 テンプレートを出力、2 3 行目からデータを書く、3 インポートして主キーを選ぶ、4 結果を確認。エラーが出たら該当の行を直してもう一度。"><rect width="360" height="447" rx="12" fill="#ffffff"/><rect x="14" y="14" width="332" height="80" rx="10" fill="#eef4ff" stroke="#1d5fd6" stroke-width="1.5"/><circle cx="36" cy="34" r="13" fill="#1d5fd6"/><text x="36" y="39" font-size="15" fill="#ffffff" font-weight="700" text-anchor="middle">1</text><text x="58" y="39" font-size="16" fill="#0f2150" font-weight="700">テンプレートを出力する</text><text x="58" y="61" font-size="14" fill="#0f172a">一覧の［インポート・エクスポート］</text><text x="58" y="82" font-size="14" fill="#0f172a">CSV か Excel を選ぶ</text><path d="M180 97V109" stroke="#0f2150" stroke-width="2.5" fill="none"/><path d="M173 107h14l-7 9z" fill="#0f2150"/><rect x="14" y="118" width="332" height="59" rx="10" fill="#eef4ff" stroke="#1d5fd6" stroke-width="1.5"/><circle cx="36" cy="138" r="13" fill="#1d5fd6"/><text x="36" y="143" font-size="15" fill="#ffffff" font-weight="700" text-anchor="middle">2</text><text x="58" y="143" font-size="16" fill="#0f2150" font-weight="700">データを書く</text><text x="58" y="165" font-size="14" fill="#0f172a">3 行目から、1 行に 1 件</text><path d="M180 180V192" stroke="#0f2150" stroke-width="2.5" fill="none"/><path d="M173 190h14l-7 9z" fill="#0f2150"/><rect x="14" y="201" width="332" height="80" rx="10" fill="#eef4ff" stroke="#1d5fd6" stroke-width="1.5"/><circle cx="36" cy="221" r="13" fill="#1d5fd6"/><text x="36" y="226" font-size="15" fill="#ffffff" font-weight="700" text-anchor="middle">3</text><text x="58" y="226" font-size="16" fill="#0f2150" font-weight="700">インポートする</text><text x="58" y="248" font-size="14" fill="#0f172a">ファイルと「主キー」を選ぶ</text><text x="58" y="269" font-size="14" fill="#0f172a">1 回 5,000 件まで</text><path d="M180 284V296" stroke="#0f2150" stroke-width="2.5" fill="none"/><path d="M173 294h14l-7 9z" fill="#0f2150"/><rect x="14" y="305" width="332" height="59" rx="10" fill="#eef4ff" stroke="#127f8e" stroke-width="1.5"/><circle cx="36" cy="325" r="13" fill="#127f8e"/><text x="36" y="330" font-size="15" fill="#ffffff" font-weight="700" text-anchor="middle">4</text><text x="58" y="330" font-size="16" fill="#0f2150" font-weight="700">結果を確認する</text><text x="58" y="352" font-size="14" fill="#0f172a">一覧が読み込み直される</text><rect x="14" y="374" width="332" height="59" rx="10" fill="#ffffff" stroke="#0f2150" stroke-width="1.5" stroke-dasharray="5 4"/><text x="26" y="399" font-size="16" fill="#0f2150" font-weight="700">エラーが出たとき</text><text x="26" y="421" font-size="14" fill="#0f172a">出た行を直して、3 からやり直す</text></svg>
+<figure class="dg" data-dg="data_import_export" role="group" aria-label="画面からインポートする流れ">
+<div class="dg-row">
+<div class="dg-node c-blue"><i class="dg-n corner">1</i><i class="dg-i i-download"></i><div class="dg-t"><b>テンプレートを出力する</b><small>一覧の［インポート・エクスポート］</small><small>CSV か Excel を選ぶ</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-teal"><i class="dg-n corner">2</i><i class="dg-i i-pencil"></i><div class="dg-t"><b>データを書く</b><small>3 行目から、1 行に 1 件</small></div></div>
+</div>
+<div class="dg-arrow down" aria-hidden="true"></div>
+<div class="dg-row">
+<div class="dg-node c-blue main"><i class="dg-n corner">3</i><i class="dg-i i-import"></i><div class="dg-t"><b>インポートする</b><small>ファイルと「主キー」を選ぶ</small><small>1 回 5,000 件まで</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-green"><i class="dg-n corner">4</i><i class="dg-i i-check"></i><div class="dg-t"><b>結果を確認する</b><small>一覧が読み込み直される</small></div></div>
+</div>
+<div class="dg-row">
+<div class="dg-node c-amber h ghost"><i class="dg-i i-warn"></i><div class="dg-t"><b>エラーが出たとき</b><small>出た行を直して、3 からやり直す</small></div></div>
+</div>
+<figcaption>テンプレートを出力し、データを記入してインポートします。エラーがあれば修正して再度インポートします</figcaption>
+</figure>
 
 ## データエクスポート・インポート機能の種類
 - エクスポート・インポートには、現在、次の種類があります。

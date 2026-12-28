@@ -3,21 +3,23 @@
 事前に、ローカル環境に Exment を用意してください（[おすすめの開発環境](/ja/develop_environment)）。システム管理者でログインできる必要があります。
 
 ## 流れ
-<svg class="flow" viewBox="0 0 760 150" role="img" aria-label="はじめてのプラグインの流れ">
-<title>作成、zip 化、アップロード、動作確認、修正。修正したら zip 化から繰り返す</title>
-<defs><marker id="pf1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="head" d="M0 0L10 5L0 10z"/></marker></defs>
-<rect class="box" x="10" y="24" width="124" height="72" rx="8"/><text x="72" y="48">1. 作成</text><text class="sub" x="72" y="72">3 つのファイル</text>
-<rect class="box" x="162" y="24" width="124" height="72" rx="8"/><text x="224" y="48">2. zip 化</text><text class="sub" x="224" y="72">HelloExment.zip</text>
-<rect class="box" x="314" y="24" width="124" height="72" rx="8"/><text x="376" y="48">3. アップロード</text><text class="sub" x="376" y="72">プラグインの画面</text>
-<rect class="box main" x="466" y="24" width="124" height="72" rx="8"/><text x="528" y="48">4. 動作確認</text><text class="sub" x="528" y="72">/plugins/hello_exment</text>
-<rect class="box" x="618" y="24" width="124" height="72" rx="8"/><text x="680" y="48">5. 修正</text><text class="sub" x="680" y="72">版を上げる</text>
-<path class="line" marker-end="url(#pf1)" d="M134 60H160"/>
-<path class="line" marker-end="url(#pf1)" d="M286 60H312"/>
-<path class="line" marker-end="url(#pf1)" d="M438 60H464"/>
-<path class="line" marker-end="url(#pf1)" d="M590 60H616"/>
-<path class="line" marker-end="url(#pf1)" d="M680 96V126H224V98"/>
-<text class="sub" x="452" y="140">修正後、もう一度 zip にしてアップロード</text>
-</svg>
+<figure class="dg" data-dg="plugin_first" role="group" aria-label="はじめてのプラグインの流れ">
+<div class="dg-row">
+<div class="dg-node c-violet"><i class="dg-n corner">1</i><i class="dg-i i-code"></i><div class="dg-t"><b>作成</b><small>3 つのファイル</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-blue"><i class="dg-n corner">2</i><i class="dg-i i-zip"></i><div class="dg-t"><b>zip 化</b><small>HelloExment.zip</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-blue"><i class="dg-n corner">3</i><i class="dg-i i-upload"></i><div class="dg-t"><b>アップロード</b><small>プラグインの画面</small></div></div>
+</div>
+<div class="dg-arrow down" aria-hidden="true"></div>
+<div class="dg-row">
+<div class="dg-node c-green main"><i class="dg-n corner">4</i><i class="dg-i i-play"></i><div class="dg-t"><b>動作確認</b><small>/plugins/hello_exment</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-violet"><i class="dg-n corner">5</i><i class="dg-i i-pencil"></i><div class="dg-t"><b>修正</b><small>版を上げる</small></div></div>
+</div>
+<div class="dg-foot box"><i class="dg-i sm i-update"></i> 修正後、もう一度 zip にしてアップロード</div>
+<figcaption>作成、zip 化、アップロード、動作確認、修正。修正したら zip 化から繰り返す</figcaption>
+</figure>
 
 作成するのは、次のページです。
 

@@ -20,41 +20,28 @@ Notices:
 - Companies that want to do the stocktake once or twice a year on the screen (QR), not on paper.
 
 ## Flow of the work
-<svg class="flow" viewBox="0 0 760 252" role="img" aria-label="Flow of the work">
-<title>Register an asset(photo, maintenance) → Lend it(planned return) → Return it / a noticethe day after late → &quot;Asset request&quot; → Approval → Make astocktake → Found, not found,wrong place</title>
-<defs><marker id="wf6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="head" d="M0 0L10 5L0 10z"/></marker></defs>
-<rect class="box group" x="6" y="14" width="748" height="66" rx="10"/>
-<text class="left" x="18" y="47">Assets</text>
-<rect class="box main" x="160" y="22" width="150" height="50" rx="8"/>
-<text x="235" y="38" style="font-size:13px">Register an asset</text>
-<text x="235" y="56" style="font-size:13px">(photo, maintenance)</text>
-<rect class="box" x="340" y="22" width="150" height="50" rx="8"/>
-<text x="415" y="38" style="font-size:13px">Lend it</text>
-<text x="415" y="56" style="font-size:13px">(planned return)</text>
-<path class="line" marker-end="url(#wf6)" d="M310 47H338"/>
-<rect class="box" x="520" y="22" width="150" height="50" rx="8"/>
-<text x="595" y="38" style="font-size:13px">Return it / a notice</text>
-<text x="595" y="56" style="font-size:13px">the day after late</text>
-<path class="line" marker-end="url(#wf6)" d="M490 47H518"/>
-<rect class="box group" x="6" y="92" width="748" height="66" rx="10"/>
-<text class="left" x="18" y="125">To get one</text>
-<rect class="box" x="160" y="100" width="150" height="50" rx="8"/>
-<text x="235" y="125">&quot;Asset request&quot;</text>
-<rect class="box" x="340" y="100" width="150" height="50" rx="8"/>
-<text x="415" y="125">Approval</text>
-<path class="line" marker-end="url(#wf6)" d="M310 125H338"/>
-<rect class="box group" x="6" y="170" width="748" height="66" rx="10"/>
-<text class="left" x="18" y="203">Stocktake</text>
-<rect class="box" x="160" y="178" width="150" height="50" rx="8"/>
-<text x="235" y="194" style="font-size:13px">Make a</text>
-<text x="235" y="212" style="font-size:13px">stocktake</text>
-<rect class="box" x="340" y="178" width="150" height="50" rx="8"/>
-<text x="415" y="194" style="font-size:13px">Found, not found,</text>
-<text x="415" y="212" style="font-size:13px">wrong place</text>
-<path class="line" marker-end="url(#wf6)" d="M310 203H338"/>
-<path class="line" marker-end="url(#wf6)" d="M595 72V86H235V98"/>
-<path class="line" marker-end="url(#wf6)" d="M415 150V164H235V176"/>
-</svg>
+<figure class="dg" data-dg="pack_asset" role="group" aria-label="Flow of the work">
+<div class="dg-group c-blue"><div class="dg-title"><i class="dg-i i-box"></i>Assets</div><div class="dg-row">
+<div class="dg-node c-blue sm main"><i class="dg-i i-pencil"></i><div class="dg-t"><b>Register an asset</b><small>(photo, maintenance)</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-blue sm"><i class="dg-i i-share"></i><div class="dg-t"><b>Lend it</b><small>(planned return)</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-blue sm"><i class="dg-i i-bell"></i><div class="dg-t"><b>Return it / a notice the day after late</b></div></div>
+</div></div>
+<div class="dg-arrow down" aria-hidden="true"></div>
+<div class="dg-group c-teal"><div class="dg-title"><i class="dg-i i-user"></i>To get one</div><div class="dg-row">
+<div class="dg-node c-teal sm"><i class="dg-i i-form"></i><div class="dg-t"><b>"Asset request"</b></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-teal sm"><i class="dg-i i-check"></i><div class="dg-t"><b>Approval</b></div></div>
+</div></div>
+<div class="dg-arrow down" aria-hidden="true"></div>
+<div class="dg-group c-green"><div class="dg-title"><i class="dg-i i-list"></i>Stocktake</div><div class="dg-row">
+<div class="dg-node c-green sm"><i class="dg-i i-play"></i><div class="dg-t"><b>Make a stocktake</b></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-green sm"><i class="dg-i i-search"></i><div class="dg-t"><b>Found, not found, wrong place</b></div></div>
+</div></div>
+<figcaption>Flow of the work</figcaption>
+</figure>
 
 ## First settings
 1. Put the users in the role group of the pack ("Settings: Users & Permissions" → "Role group").

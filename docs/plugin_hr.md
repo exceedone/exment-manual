@@ -16,39 +16,26 @@ An official plugin that turns the tables of the HR pack (staff list, joining and
 - Companies that want to move the tasks of joining and leaving procedures forward by each person in charge.
 
 ## Flow of the work
-<svg class="flow" viewBox="0 0 760 252" role="img" aria-label="Flow of the work">
-<title>Register in thestaff list → Put the managerin its column → Find people inthe directory → Mark their owntasks done → See reports&#x27;fields, procedures → Numbers, joinings,leavings, progress</title>
-<defs><marker id="wf3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="head" d="M0 0L10 5L0 10z"/></marker></defs>
-<rect class="box group" x="6" y="14" width="748" height="66" rx="10"/>
-<text class="left" x="18" y="47">HR</text>
-<rect class="box main" x="160" y="22" width="150" height="50" rx="8"/>
-<text x="235" y="38" style="font-size:13px">Register in the</text>
-<text x="235" y="56" style="font-size:13px">staff list</text>
-<rect class="box" x="340" y="22" width="150" height="50" rx="8"/>
-<text x="415" y="38" style="font-size:13px">Put the manager</text>
-<text x="415" y="56" style="font-size:13px">in its column</text>
-<path class="line" marker-end="url(#wf3)" d="M310 47H338"/>
-<rect class="box group" x="6" y="92" width="748" height="66" rx="10"/>
-<text class="left" x="18" y="125">Staff</text>
-<rect class="box" x="160" y="100" width="150" height="50" rx="8"/>
-<text x="235" y="116" style="font-size:13px">Find people in</text>
-<text x="235" y="134" style="font-size:13px">the directory</text>
-<rect class="box" x="340" y="100" width="150" height="50" rx="8"/>
-<text x="415" y="116" style="font-size:13px">Mark their own</text>
-<text x="415" y="134" style="font-size:13px">tasks done</text>
-<path class="line" marker-end="url(#wf3)" d="M310 125H338"/>
-<rect class="box group" x="6" y="170" width="748" height="66" rx="10"/>
-<text class="left" x="18" y="203">Manager, HR</text>
-<rect class="box" x="160" y="178" width="150" height="50" rx="8"/>
-<text x="235" y="194" style="font-size:13px">See reports&#x27;</text>
-<text x="235" y="212" style="font-size:13px">fields, procedures</text>
-<rect class="box" x="340" y="178" width="150" height="50" rx="8"/>
-<text x="415" y="194" style="font-size:13px">Numbers, joinings,</text>
-<text x="415" y="212" style="font-size:13px">leavings, progress</text>
-<path class="line" marker-end="url(#wf3)" d="M310 203H338"/>
-<path class="line" marker-end="url(#wf3)" d="M415 72V86H235V98"/>
-<path class="line" marker-end="url(#wf3)" d="M415 150V164H235V176"/>
-</svg>
+<figure class="dg" data-dg="plugin_hr" role="group" aria-label="Flow of the work">
+<div class="dg-group c-blue"><div class="dg-title"><i class="dg-i i-idcard"></i>HR</div><div class="dg-row">
+<div class="dg-node c-blue sm main"><i class="dg-i i-list"></i><div class="dg-t"><b>Register in the staff list</b></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-blue sm"><i class="dg-i i-org"></i><div class="dg-t"><b>Put the manager in its column</b></div></div>
+</div></div>
+<div class="dg-arrow down" aria-hidden="true"></div>
+<div class="dg-group c-teal"><div class="dg-title"><i class="dg-i i-user"></i>Staff</div><div class="dg-row">
+<div class="dg-node c-teal sm"><i class="dg-i i-search"></i><div class="dg-t"><b>Find people in the directory</b></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-teal sm"><i class="dg-i i-check"></i><div class="dg-t"><b>Mark their own tasks done</b></div></div>
+</div></div>
+<div class="dg-arrow down" aria-hidden="true"></div>
+<div class="dg-group c-green"><div class="dg-title"><i class="dg-i i-users"></i>Manager, HR</div><div class="dg-row">
+<div class="dg-node c-green sm"><i class="dg-i i-eye"></i><div class="dg-t"><b>See reports' fields, procedures</b></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-green sm"><i class="dg-i i-chart"></i><div class="dg-t"><b>Numbers, joinings, leavings, progress</b></div></div>
+</div></div>
+<figcaption>Flow of the work</figcaption>
+</figure>
 
 ## Find by what you want to do
 | What you want to do | Where to look |

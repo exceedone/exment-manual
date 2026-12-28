@@ -23,28 +23,19 @@ This page is for system administrators who install and set up the documents scre
 - Companies that want to keep invoices that meet the Japanese invoice system (registration number, tax for each tax rate) together with the customer and deal data.
 
 ## Flow of the work
-<svg class="flow" viewBox="0 0 760 122" role="img" aria-label="Flow of the work">
-<title>Make a quote(check the A4) → When won: orderconfirm., delivery → &quot;Save and makethe invoice&quot; → Check the PDFand issue it</title>
-<defs><marker id="wf1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="head" d="M0 0L10 5L0 10z"/></marker></defs>
-<rect class="box group" x="6" y="14" width="748" height="66" rx="10"/>
-<text class="left" x="18" y="47">Sales, office</text>
-<rect class="box main" x="160" y="22" width="125" height="50" rx="8"/>
-<text x="222" y="38" style="font-size:13px">Make a quote</text>
-<text x="222" y="56" style="font-size:13px">(check the A4)</text>
-<rect class="box" x="315" y="22" width="125" height="50" rx="8"/>
-<text x="378" y="38" style="font-size:13px">When won: order</text>
-<text x="378" y="56" style="font-size:13px">confirm., delivery</text>
-<path class="line" marker-end="url(#wf1)" d="M285 47H313"/>
-<rect class="box" x="470" y="22" width="125" height="50" rx="8"/>
-<text x="532" y="38" style="font-size:13px">&quot;Save and make</text>
-<text x="532" y="56" style="font-size:13px">the invoice&quot;</text>
-<path class="line" marker-end="url(#wf1)" d="M440 47H468"/>
-<rect class="box" x="625" y="22" width="125" height="50" rx="8"/>
-<text x="688" y="38" style="font-size:13px">Check the PDF</text>
-<text x="688" y="56" style="font-size:13px">and issue it</text>
-<path class="line" marker-end="url(#wf1)" d="M595 47H623"/>
-<text class="sub" x="380" y="108">The issued document is kept as an attachment of the data</text>
-</svg>
+<figure class="dg" data-dg="plugin_sales" role="group" aria-label="Flow of the work">
+<div class="dg-group c-blue"><div class="dg-title"><i class="dg-i i-user"></i>Sales, office</div><div class="dg-row">
+<div class="dg-node c-blue sm main"><i class="dg-i i-file"></i><div class="dg-t"><b>Make a quote</b><small>(check the A4)</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-blue sm"><i class="dg-i i-box"></i><div class="dg-t"><b>When won: order confirm., delivery</b></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-blue sm"><i class="dg-i i-zip"></i><div class="dg-t"><b>"Save and make the invoice"</b></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-blue sm"><i class="dg-i i-check"></i><div class="dg-t"><b>Check the PDF and issue it</b></div></div>
+</div></div>
+<div class="dg-foot box">The issued document is kept as an attachment of the data</div>
+<figcaption>Flow of the work</figcaption>
+</figure>
 
 ## Find by what you want to do
 | What you want to do | Where to look |

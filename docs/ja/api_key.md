@@ -6,17 +6,20 @@
 ※初期状態では「使わない」に設定されています。システム管理者が「設定：システム」→「[機能の管理](/ja/feature)」で「ユーザーの API キー」を「使う」に設定し、利用できる役割グループを選択してください。  
 ※OAuth のアクセストークン（[API設定](/ja/api)）も、これまでどおり利用できます。どちらを使うかは、[どの方法で API を呼ぶか](/ja/api?id=どの方法で-api-を呼ぶか)をご覧ください。
 
-<svg class="flow" viewBox="0 0 760 150" role="img" aria-label="API キーを利用するまでの流れ">
-<title>管理者が機能を有効にし、ユーザーがキーを作成して控え、プログラムや AI がキーを付けて API を呼び出す。不要になったらキーを止める</title>
-<defs><marker id="ak1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="head" d="M0 0L10 5L0 10z"/></marker></defs>
-<rect class="box" x="10" y="30" width="170" height="80" rx="8"/><text x="95" y="56">1. 機能を有効にする</text><text class="sub" x="95" y="82">システム管理者・機能の管理</text>
-<rect class="box" x="204" y="30" width="170" height="80" rx="8"/><text x="289" y="56">2. キーを作成する</text><text class="sub" x="289" y="82">ユーザー・1 回だけ表示</text>
-<rect class="box main" x="398" y="30" width="170" height="80" rx="8"/><text x="483" y="56">3. API を呼び出す</text><text class="sub" x="483" y="82">Bearer exk_...</text>
-<rect class="box" x="592" y="30" width="158" height="80" rx="8"/><text x="671" y="56">4. キーを止める</text><text class="sub" x="671" y="82">不要になったら</text>
-<path class="line" marker-end="url(#ak1)" d="M180 70H202"/>
-<path class="line" marker-end="url(#ak1)" d="M374 70H396"/>
-<path class="line" marker-end="url(#ak1)" d="M568 70H590"/>
-</svg>
+<figure class="dg" data-dg="api_key" role="group" aria-label="API キーを利用するまでの流れ">
+<div class="dg-row">
+<div class="dg-node c-blue"><i class="dg-n corner">1</i><i class="dg-i i-gear"></i><div class="dg-t"><b>機能を有効にする</b><small>システム管理者・機能の管理</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-amber"><i class="dg-n corner">2</i><i class="dg-i i-key"></i><div class="dg-t"><b>キーを作成する</b><small>ユーザー・1 回だけ表示</small></div></div>
+</div>
+<div class="dg-arrow down" aria-hidden="true"></div>
+<div class="dg-row">
+<div class="dg-node c-violet main"><i class="dg-n corner">3</i><i class="dg-i i-code"></i><div class="dg-t"><b>API を呼び出す</b><small>Bearer exk_...</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-gray"><i class="dg-n corner">4</i><i class="dg-i i-lock"></i><div class="dg-t"><b>キーを止める</b><small>不要になったら</small></div></div>
+</div>
+<figcaption>管理者が機能を有効にし、ユーザーがキーを作成して控え、プログラムや AI がキーを付けて API を呼び出す。不要になったらキーを止める</figcaption>
+</figure>
 
 ## 自分のキーを作る
 1. 右上のユーザーメニューの「設定」を開き、［API キー・MCP］をクリックします（URL は `/auth/api_keys`）。システム管理者は、「APIアプリ設定」の画面の［ユーザーの API キー・MCP］からも開けます。

@@ -24,16 +24,16 @@ How to set a simple flow where data is applied for, and approved or rejected.
 - The administration department approves the application, or rejects it
 - Approved data cannot be modified afterwards
 
-<svg class="flow" viewBox="0 0 760 210" role="img" aria-label="The flow of Apply → Approve / Reject">
-<title>From Not done, "Apply" leads to Applying; from Applying, "Approve" leads to Completed and "Reject" returns to Not done</title>
-<defs><marker id="we1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="head" d="M0 0L10 5L0 10z"/></marker></defs>
-<rect class="box" x="20" y="50" width="160" height="70" rx="8"/><text x="100" y="74">Not done</text><text class="sub" x="100" y="98">start status</text>
-<rect class="box" x="300" y="50" width="160" height="70" rx="8"/><text x="380" y="74">Applying</text><text class="sub" x="380" y="98">cannot be edited</text>
-<rect class="box main" x="580" y="50" width="160" height="70" rx="8"/><text x="660" y="74">Completed</text><text class="sub" x="660" y="98">cannot be edited</text>
-<path class="line" marker-end="url(#we1)" d="M180 85H298"/><text x="240" y="70">Apply</text><text class="sub" x="240" y="102">created user</text>
-<path class="line" marker-end="url(#we1)" d="M460 85H578"/><text x="520" y="70">Approve</text><text class="sub" x="520" y="102">2 of the group</text>
-<path class="line" style="stroke-dasharray:6 4" marker-end="url(#we1)" d="M380 120V165H100V122"/><text x="240" y="182">Reject</text><text class="sub" x="240" y="200">Administration group, special action</text>
-</svg>
+<figure class="dg" data-dg="workflow_example" role="group" aria-label="The flow of Apply → Approve / Reject">
+<div class="dg-row">
+<div class="dg-node c-gray"><i class="dg-i i-pencil"></i><div class="dg-t"><b>Not done</b><small>start status</small></div></div>
+<div class="dg-two"><div class="dg-arrow"><span>Apply <em>created user</em></span></div><div class="dg-arrow back c-amber"><span>Reject <em>Administration group, special action</em></span></div></div>
+<div class="dg-node c-blue main"><i class="dg-i i-lock"></i><div class="dg-t"><b>Applying</b><small>cannot be edited</small></div></div>
+<div class="dg-arrow c-green"><span>Approve <em>2 of the group</em></span></div>
+<div class="dg-node c-green"><i class="dg-i i-lock"></i><div class="dg-t"><b>Completed</b><small>cannot be edited</small></div></div>
+</div>
+<figcaption>From Not done, "Apply" leads to Applying; from Applying, "Approve" leads to Completed and "Reject" returns to Not done</figcaption>
+</figure>
 
 
 ### Step1. Status setting

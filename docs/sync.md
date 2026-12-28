@@ -26,47 +26,29 @@ If no connector is installed, "No connector is available" is shown.
 | Something does not work | [FAQ](/sync?id=FAQ) |
 
 ## How it works
-<svg class="flow" viewBox="0 0 760 200" role="img" aria-label="Setting up data sync, and how it runs">
-<title>Make a connection(service and key) → Mapping(where it goes) → Dry run(writes nothing) → Sync now → Checks the timeevery 5 minutes → Takes onlywhat changed → When it cannot tellif it is the same → &quot;Waiting toconfirm&quot;</title>
-<defs><marker id="sy1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="head" d="M0 0L10 5L0 10z"/></marker></defs>
-<rect class="box group" x="6" y="14" width="748" height="66" rx="10"/>
-<text class="left" x="18" y="38">System</text>
-<text class="left" x="18" y="56">admin</text>
-<rect class="box main" x="160" y="22" width="125" height="50" rx="8"/>
-<text x="222" y="38" style="font-size:13px">Make a connection</text>
-<text x="222" y="56" style="font-size:13px">(service and key)</text>
-<rect class="box" x="315" y="22" width="125" height="50" rx="8"/>
-<text x="378" y="38" style="font-size:13px">Mapping</text>
-<text x="378" y="56" style="font-size:13px">(where it goes)</text>
-<path class="line" marker-end="url(#sy1)" d="M285 47H313"/>
-<rect class="box" x="470" y="22" width="125" height="50" rx="8"/>
-<text x="532" y="38" style="font-size:13px">Dry run</text>
-<text x="532" y="56" style="font-size:13px">(writes nothing)</text>
-<path class="line" marker-end="url(#sy1)" d="M440 47H468"/>
-<rect class="box" x="625" y="22" width="125" height="50" rx="8"/>
-<text x="688" y="47">Sync now</text>
-<path class="line" marker-end="url(#sy1)" d="M595 47H623"/>
-<rect class="box group" x="6" y="92" width="748" height="66" rx="10"/>
-<text class="left" x="18" y="116">Exment</text>
-<text class="left" x="18" y="134">(automatic)</text>
-<rect class="box" x="160" y="100" width="125" height="50" rx="8"/>
-<text x="222" y="116" style="font-size:13px">Checks the time</text>
-<text x="222" y="134" style="font-size:13px">every 5 minutes</text>
-<rect class="box" x="315" y="100" width="125" height="50" rx="8"/>
-<text x="378" y="116" style="font-size:13px">Takes only</text>
-<text x="378" y="134" style="font-size:13px">what changed</text>
-<path class="line" marker-end="url(#sy1)" d="M285 125H313"/>
-<rect class="box" x="470" y="100" width="125" height="50" rx="8"/>
-<text x="532" y="116" style="font-size:13px">When it cannot tell</text>
-<text x="532" y="134" style="font-size:13px">if it is the same</text>
-<path class="line" marker-end="url(#sy1)" d="M440 125H468"/>
-<rect class="box" x="625" y="100" width="125" height="50" rx="8"/>
-<text x="688" y="116" style="font-size:13px">&quot;Waiting to</text>
-<text x="688" y="134" style="font-size:13px">confirm&quot;</text>
-<path class="line" marker-end="url(#sy1)" d="M595 125H623"/>
-<path class="line" marker-end="url(#sy1)" d="M688 72V86H222V98"/>
-<text class="sub" x="380" y="186">Sending (Exment to the service) runs only when someone presses [Send] on the data screen</text>
-</svg>
+<figure class="dg" data-dg="sync" role="group" aria-label="Setting up data sync, and how it runs">
+<div class="dg-group c-blue"><div class="dg-title"><i class="dg-i i-gear"></i>System admin</div><div class="dg-row">
+<div class="dg-node c-blue sm main"><i class="dg-i i-key"></i><div class="dg-t"><b>Make a connection</b><small>(service and key)</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-blue sm"><i class="dg-i i-flow"></i><div class="dg-t"><b>Mapping</b><small>(where it goes)</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-blue sm"><i class="dg-i i-play"></i><div class="dg-t"><b>Dry run</b><small>(writes nothing)</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-blue sm"><i class="dg-i i-update"></i><div class="dg-t"><b>Sync now</b></div></div>
+</div></div>
+<div class="dg-arrow down" aria-hidden="true"></div>
+<div class="dg-group c-teal"><div class="dg-title"><i class="dg-i i-server"></i>Exment (automatic)</div><div class="dg-row">
+<div class="dg-node c-teal sm"><i class="dg-i i-clock"></i><div class="dg-t"><b>Checks the time every 5 minutes</b></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-teal sm"><i class="dg-i i-import"></i><div class="dg-t"><b>Takes only what changed</b></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-teal sm"><i class="dg-i i-help"></i><div class="dg-t"><b>When it cannot tell if it is the same</b></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-teal sm"><i class="dg-i i-list"></i><div class="dg-t"><b>"Waiting to confirm"</b></div></div>
+</div></div>
+<div class="dg-foot box">Sending (Exment to the service) runs only when someone presses [Send] on the data screen</div>
+<figcaption>Setting up data sync, and how it runs</figcaption>
+</figure>
 - One sync takes only what changed since the last time, little by little (split into jobs).
 - Data sync remembers the link between the data of the service and the data of Exment. However many times it runs, it does not make the same thing twice.
 - Data written by a sync sends no notifications.

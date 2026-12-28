@@ -13,42 +13,26 @@
 パックのほかに、本体には、パックの表を集計して見せる画面（「営業の見通し」「資産の見通し」「人事の見通し」「経費の見通し」「総務の見通し」「契約の期限と集計」）があります。これも機能の管理で使うにします。
 
 ## 仕事の流れ
-<svg class="flow" viewBox="0 0 760 174" role="img" aria-label="仕事の流れ">
-<title>機能の管理で「使う」にする → 足りないものだけが入る → 使う人を役割グループに → 業務アプリを入れる（必要なら） → 「パックを更新」が出る → 足すものを確かめて押す → 合わないときは元に戻す</title>
-<defs><marker id="wf5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="head" d="M0 0L10 5L0 10z"/></marker></defs>
-<rect class="box group" x="6" y="14" width="748" height="66" rx="10"/>
-<text class="left" x="18" y="47">はじめて</text>
-<rect class="box main" x="160" y="22" width="125" height="50" rx="8"/>
-<text x="222" y="38" style="font-size:13px">機能の管理で</text>
-<text x="222" y="56" style="font-size:13px">「使う」にする</text>
-<rect class="box" x="315" y="22" width="125" height="50" rx="8"/>
-<text x="378" y="38" style="font-size:13px">足りないもの</text>
-<text x="378" y="56" style="font-size:13px">だけが入る</text>
-<path class="line" marker-end="url(#wf5)" d="M285 47H313"/>
-<rect class="box" x="470" y="22" width="125" height="50" rx="8"/>
-<text x="532" y="38" style="font-size:13px">使う人を</text>
-<text x="532" y="56" style="font-size:13px">役割グループに</text>
-<path class="line" marker-end="url(#wf5)" d="M440 47H468"/>
-<rect class="box" x="625" y="22" width="125" height="50" rx="8"/>
-<text x="688" y="38" style="font-size:13px">業務アプリを</text>
-<text x="688" y="56" style="font-size:13px">入れる（必要なら）</text>
-<path class="line" marker-end="url(#wf5)" d="M595 47H623"/>
-<rect class="box group" x="6" y="92" width="748" height="66" rx="10"/>
-<text class="left" x="18" y="116">Exment の</text>
-<text class="left" x="18" y="134">更新のあと</text>
-<rect class="box" x="160" y="100" width="150" height="50" rx="8"/>
-<text x="235" y="116" style="font-size:13px">「パックを更新」</text>
-<text x="235" y="134" style="font-size:13px">が出る</text>
-<rect class="box" x="340" y="100" width="150" height="50" rx="8"/>
-<text x="415" y="116" style="font-size:13px">足すものを</text>
-<text x="415" y="134" style="font-size:13px">確かめて押す</text>
-<path class="line" marker-end="url(#wf5)" d="M310 125H338"/>
-<rect class="box" x="520" y="100" width="150" height="50" rx="8"/>
-<text x="595" y="116" style="font-size:13px">合わないときは</text>
-<text x="595" y="134" style="font-size:13px">元に戻す</text>
-<path class="line" marker-end="url(#wf5)" d="M490 125H518"/>
-<path class="line" marker-end="url(#wf5)" d="M688 72V86H235V98"/>
-</svg>
+<figure class="dg" data-dg="pack" role="group" aria-label="仕事の流れ">
+<div class="dg-group c-blue"><div class="dg-title"><i class="dg-i i-rocket"></i>はじめて</div><div class="dg-row">
+<div class="dg-node c-blue sm main"><i class="dg-i i-gear"></i><div class="dg-t"><b>機能の管理で「使う」にする</b></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-blue sm"><i class="dg-i i-zip"></i><div class="dg-t"><b>足りないものだけが入る</b></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-blue sm"><i class="dg-i i-users"></i><div class="dg-t"><b>使う人を役割グループに</b></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-blue sm"><i class="dg-i i-puzzle"></i><div class="dg-t"><b>業務アプリを入れる（必要なら）</b></div></div>
+</div></div>
+<div class="dg-arrow down" aria-hidden="true"></div>
+<div class="dg-group c-teal"><div class="dg-title"><i class="dg-i i-update"></i>Exment の更新のあと</div><div class="dg-row">
+<div class="dg-node c-teal sm"><i class="dg-i i-bell"></i><div class="dg-t"><b>「パックを更新」が出る</b></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-teal sm"><i class="dg-i i-check"></i><div class="dg-t"><b>足すものを確かめて押す</b></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-teal sm"><i class="dg-i i-restore"></i><div class="dg-t"><b>合わないときは元に戻す</b></div></div>
+</div></div>
+<figcaption>仕事の流れ</figcaption>
+</figure>
 
 ## やりたいことから探す
 | やりたいこと | 見るところ |

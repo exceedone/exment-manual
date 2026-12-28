@@ -3,18 +3,22 @@
 データの一覧・グラフ・カレンダーなどを自由に配置して、Exmentで管理している情報をひと目で確認できるようにします。  
 このページは、ダッシュボードを作成するユーザー（全ユーザー向けのものはシステム管理者）を対象としています。
 
-<svg class="flow" viewBox="0 0 760 210" role="img" aria-label="ダッシュボードのしくみ">
-<title>テーブルとビューのデータを、ダッシュボードの行と列に配置したアイテム（データ一覧・チャート・カレンダー・システム）で表示する。上部のフィルターバーで、チャートをまとめて絞り込む</title>
-<defs><marker id="db1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="head" d="M0 0L10 5L0 10z"/></marker></defs>
-<rect class="box" x="10" y="60" width="160" height="90" rx="8"/><text x="90" y="86">テーブル・ビュー</text><text class="sub" x="90" y="110">表示するデータ</text><text class="sub" x="90" y="130">（ビューで絞り込む）</text>
-<rect class="box group" x="210" y="10" width="540" height="190" rx="10"/><text class="left" x="226" y="30">ダッシュボード（行×列）</text>
-<rect class="box main" x="230" y="44" width="500" height="34" rx="6"/><text class="sub" x="480" y="61">フィルターバー（ダッシュボードフィルター）</text>
-<rect class="box" x="230" y="92" width="118" height="92" rx="6"/><text x="289" y="124">データ一覧</text><text class="sub" x="289" y="148">ビューの一覧</text>
-<rect class="box" x="358" y="92" width="118" height="92" rx="6"/><text x="417" y="124">チャート</text><text class="sub" x="417" y="148">18 種類のグラフ</text>
-<rect class="box" x="486" y="92" width="118" height="92" rx="6"/><text x="545" y="124">カレンダー</text><text class="sub" x="545" y="148">月・リスト</text>
-<rect class="box" x="614" y="92" width="116" height="92" rx="6"/><text x="672" y="124">システム</text><text class="sub" x="672" y="148">案内・HTML など</text>
-<path class="line" marker-end="url(#db1)" d="M170 105H208"/>
-</svg>
+<figure class="dg" data-dg="dashboard" role="group" aria-label="ダッシュボードのしくみ">
+<div class="dg-row">
+<div class="dg-node c-teal"><i class="dg-i i-table"></i><div class="dg-t"><b>テーブル・ビュー</b><small>表示するデータ</small><small>（ビューで絞り込む）</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-group c-blue wide3"><div class="dg-title"><i class="dg-i i-home"></i>ダッシュボード（行×列）</div><div class="dg-node c-blue sm main"><i class="dg-i i-search"></i><div class="dg-t"><b>フィルターバー（ダッシュボードフィルター）</b></div></div>
+<div class="dg-row keep">
+<div class="dg-node c-green sm"><i class="dg-i i-list"></i><div class="dg-t"><b>データ一覧</b><small>ビューの一覧</small></div></div>
+<div class="dg-node c-green sm"><i class="dg-i i-chart"></i><div class="dg-t"><b>チャート</b><small>18 種類のグラフ</small></div></div>
+</div>
+<div class="dg-row keep">
+<div class="dg-node c-green sm"><i class="dg-i i-calendar"></i><div class="dg-t"><b>カレンダー</b><small>月・リスト</small></div></div>
+<div class="dg-node c-green sm"><i class="dg-i i-window"></i><div class="dg-t"><b>システム</b><small>案内・HTML など</small></div></div>
+</div></div>
+</div>
+<figcaption>テーブルとビューのデータを、ダッシュボードの行と列に配置したアイテム（データ一覧・チャート・カレンダー・システム）で表示する。上部のフィルターバーで、チャートをまとめて絞り込む</figcaption>
+</figure>
 
 このページの内容は、次のとおりです。
 

@@ -3,18 +3,17 @@ Connect Exment with your company's LINE Official Account.
 Users can receive Exment notifications on LINE, and execute workflow actions (such as an approval) from the buttons of the notification cards they receive on LINE.  
 This page explains the settings to connect them and how to make notifications. It is for system administrators and the administrators who make notifications.
 
-<svg class="flow" viewBox="0 0 760 190" role="img" aria-label="How LINE integration works">
-<title>Exment sends notifications through the Messaging API of the LINE Official Account to the user's LINE; buttons and link codes come back to Exment by webhook</title>
-<defs><marker id="ln1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="head" d="M0 0L10 5L0 10z"/></marker></defs>
-<rect class="box main" x="10" y="40" width="200" height="90" rx="8"/><text x="110" y="66">Exment</text><text class="sub" x="110" y="90">notifications, safety check</text><text class="sub" x="110" y="110">LINE settings in system settings</text>
-<rect class="box" x="280" y="40" width="200" height="90" rx="8"/><text x="380" y="66">LINE Official Account</text><text class="sub" x="380" y="90">Messaging API</text><text class="sub" x="380" y="110">channel</text>
-<rect class="box" x="550" y="40" width="200" height="90" rx="8"/><text x="650" y="66">The user's LINE</text><text class="sub" x="650" y="90">notification cards</text><text class="sub" x="650" y="110">approve buttons, link code</text>
-<path class="line" marker-end="url(#ln1)" d="M210 70H278"/><text class="sub" x="244" y="60">send</text>
-<path class="line" marker-end="url(#ln1)" d="M480 70H548"/>
-<path class="line" marker-end="url(#ln1)" d="M548 105H482"/>
-<path class="line" marker-end="url(#ln1)" d="M278 105H212"/><text class="sub" x="244" y="124">Webhook</text>
-<text class="sub" x="380" y="170">Each user links their LINE account first</text>
-</svg>
+<figure class="dg" data-dg="line" role="group" aria-label="How LINE integration works">
+<div class="dg-row">
+<div class="dg-node c-blue main"><i class="dg-i i-bell"></i><div class="dg-t"><b>Exment</b><small>notifications, safety check</small><small>LINE settings in system settings</small></div></div>
+<div class="dg-two"><div class="dg-arrow"><span>send</span></div><div class="dg-arrow back c-teal"><span>Webhook</span></div></div>
+<div class="dg-node c-green"><i class="dg-i i-chat"></i><div class="dg-t"><b>LINE Official Account</b><small>Messaging API channel</small></div></div>
+<div class="dg-arrow both" aria-hidden="true"></div>
+<div class="dg-node c-teal"><i class="dg-i i-phone"></i><div class="dg-t"><b>The user's LINE</b><small>notification cards</small><small>approve buttons, link code</small></div></div>
+</div>
+<div class="dg-foot box">Each user links their LINE account first</div>
+<figcaption>Exment sends notifications through the Messaging API of the LINE Official Account to the user's LINE; buttons and link codes come back to Exment by webhook</figcaption>
+</figure>
 
 - For the function that checks the safety of employees by LINE and email, see [Safety check](/safety_check).
 - LINE integration is available from v7.0.0.

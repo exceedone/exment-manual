@@ -178,19 +178,22 @@ Note: after changing `.env` on a server that caches its configuration, run `php 
 ## The order of the rules
 Whether a feature can be used is decided from the top. A lower rule never opens more than the one above it.
 
-<svg class="flow" viewBox="0 0 760 120" role="img" aria-label="The order in which Feature Management decides">
-<title>The server, Use on the site, who may use it, then the permissions inside the feature; only when all pass can it be used</title>
-<defs><marker id="ft1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="head" d="M0 0L10 5L0 10z"/></marker></defs>
-<rect class="box" x="10" y="24" width="150" height="72" rx="8"/><text x="85" y="48">1. Server</text><text class="sub" x="85" y="72">FEATURES_LOCKED</text>
-<rect class="box" x="186" y="24" width="150" height="72" rx="8"/><text x="261" y="48">2. Use</text><text class="sub" x="261" y="72">this page</text>
-<rect class="box" x="362" y="24" width="150" height="72" rx="8"/><text x="437" y="48">3. Who may use it</text><text class="sub" x="437" y="72">role groups</text>
-<rect class="box" x="538" y="24" width="120" height="72" rx="8"/><text x="598" y="48">4. Inside</text><text class="sub" x="598" y="72">table rights etc.</text>
-<rect class="box main" x="684" y="24" width="66" height="72" rx="8"/><text x="717" y="60">Allowed</text>
-<path class="line" marker-end="url(#ft1)" d="M160 60H184"/>
-<path class="line" marker-end="url(#ft1)" d="M336 60H360"/>
-<path class="line" marker-end="url(#ft1)" d="M512 60H536"/>
-<path class="line" marker-end="url(#ft1)" d="M658 60H682"/>
-</svg>
+<figure class="dg" data-dg="feature" role="group" aria-label="The order in which Feature Management decides">
+<div class="dg-row">
+<div class="dg-node c-gray"><i class="dg-n corner">1</i><i class="dg-i i-server"></i><div class="dg-t"><b>Server</b><small>FEATURES_<wbr>LOCKED</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-blue"><i class="dg-n corner">2</i><i class="dg-i i-gear"></i><div class="dg-t"><b>Use</b><small>this page</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-teal"><i class="dg-n corner">3</i><i class="dg-i i-users"></i><div class="dg-t"><b>Who may use it</b><small>role groups</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-violet"><i class="dg-n corner">4</i><i class="dg-i i-shield"></i><div class="dg-t"><b>Inside</b><small>table rights etc.</small></div></div>
+</div>
+<div class="dg-arrow down" aria-hidden="true"></div>
+<div class="dg-row">
+<div class="dg-node c-green main"><i class="dg-i i-check"></i><div class="dg-t"><b>Allowed</b></div></div>
+</div>
+<figcaption>The server, Use on the site, who may use it, then the permissions inside the feature; only when all pass can it be used</figcaption>
+</figure>
 
 1. **The server**: the features in `EXMENT_FEATURES_LOCKED` cannot be used.
 2. **Use on the site**: no one can use a feature that is off.

@@ -11,17 +11,19 @@
 テンプレートを取り込むと、カスタムテーブルなどを一から作成する手間を省けます。  
 このページは、テーブルを設定するシステム管理者向けです。
 
-<svg class="flow" viewBox="0 0 760 170" role="img" aria-label="テンプレートの書き出しと取り込み">
-<title>ある Exment でテーブルなどを zip にエクスポートし、ほかの Exment でインポートすると、同じテーブル・メニューなどが作成される。Exment が用意したテンプレートや Excel ファイルからもインポートできる</title>
-<defs><marker id="tp1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="head" d="M0 0L10 5L0 10z"/></marker></defs>
-<rect class="box" x="10" y="20" width="200" height="80" rx="8"/><text x="110" y="46">作成元の Exment</text><text class="sub" x="110" y="72">テーブル・メニュー・ワークフローなど</text>
-<rect class="box" x="280" y="20" width="200" height="80" rx="8"/><text x="380" y="46">テンプレート（zip）</text><text class="sub" x="380" y="72">設定のみ（データは含まない）</text>
-<rect class="box main" x="550" y="20" width="200" height="80" rx="8"/><text x="650" y="46">導入先の Exment</text><text class="sub" x="650" y="72">同じ設定を再現</text>
-<rect class="box group" x="280" y="120" width="200" height="40" rx="8"/><text class="sub" x="380" y="140">用意されたテンプレート・Excel</text>
-<path class="line" marker-end="url(#tp1)" d="M210 60H278"/><text class="sub" x="244" y="50">エクスポート</text>
-<path class="line" marker-end="url(#tp1)" d="M480 60H548"/><text class="sub" x="514" y="50">インポート</text>
-<path class="line" marker-end="url(#tp1)" d="M480 140C520 140 540 100 560 100"/>
-</svg>
+<figure class="dg" data-dg="template" role="group" aria-label="テンプレートの書き出しと取り込み">
+<div class="dg-row">
+<div class="dg-node c-teal"><i class="dg-i i-server"></i><div class="dg-t"><b>作成元の Exment</b><small>テーブル・メニュー・ワークフローなど</small></div></div>
+<div class="dg-arrow"><span>エクスポート</span></div>
+<div class="dg-col wide">
+<div class="dg-node c-blue main v"><i class="dg-i i-zip"></i><div class="dg-t"><b>テンプレート（zip）</b><small>設定のみ（データは含まない）</small></div></div>
+<div class="dg-node c-gray ghost v"><i class="dg-i i-file"></i><div class="dg-t"><b>用意されたテンプレート・Excel</b></div></div>
+</div>
+<div class="dg-arrow"><span>インポート</span></div>
+<div class="dg-node c-green"><i class="dg-i i-server"></i><div class="dg-t"><b>導入先の Exment</b><small>同じ設定を再現</small></div></div>
+</div>
+<figcaption>ある Exment でテーブルなどを zip にエクスポートし、ほかの Exment でインポートすると、同じテーブル・メニューなどが作成される。Exment が用意したテンプレートや Excel ファイルからもインポートできる</figcaption>
+</figure>
 
 ## ページ表示
 - 左メニューより、「テンプレート」を選択します。  

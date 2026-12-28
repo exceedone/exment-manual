@@ -9,7 +9,39 @@ Columns are made by system administrators and by people who have the "Table" per
 
 ## Which column type to choose
 
-<svg class="flow" viewBox="0 0 760 320" role="img" aria-label="What you enter and the column type"><title>Choose the column type by what you enter: short text is One-Line Text, an amount is Currency, a date is Date, a fixed list is Select (From Static Value), data of another table is Select (From Table), yes or no is YES/NO</title><defs><marker id="cl1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="head" d="M0 0L10 5L0 10z"></path></marker></defs><rect class="box group" x="10" y="10" width="330" height="300" rx="10"></rect><text class="left" x="26" y="34">What you want to enter</text><text class="sub left" x="26" y="69">Name</text><rect x="130" y="54" width="196" height="30" rx="5" style="fill:var(--vp-c-bg);stroke:var(--vp-c-divider);stroke-width:1.2"></rect><text class="sub left" x="142" y="70">Sample Store</text><path class="line" marker-end="url(#cl1)" d="M340 69H438"></path><rect class="box" x="440" y="54" width="310" height="30" rx="6"></rect><text x="595" y="70" style="font-size:14px">One-Line Text</text><text class="sub left" x="26" y="111">Amount</text><rect x="130" y="96" width="196" height="30" rx="5" style="fill:var(--vp-c-bg);stroke:var(--vp-c-divider);stroke-width:1.2"></rect><text class="sub left" x="142" y="112">120,000</text><path class="line" marker-end="url(#cl1)" d="M340 111H438"></path><rect class="box" x="440" y="96" width="310" height="30" rx="6"></rect><text x="595" y="112" style="font-size:14px">Currency</text><text class="sub left" x="26" y="153">Due date</text><rect x="130" y="138" width="196" height="30" rx="5" style="fill:var(--vp-c-bg);stroke:var(--vp-c-divider);stroke-width:1.2"></rect><text class="sub left" x="142" y="154"></text><rect x="304" y="147" width="13" height="12" rx="2" style="fill:var(--vp-c-brand-soft);stroke:none"></rect><rect x="304" y="147" width="13" height="4" rx="2" style="fill:var(--vp-c-brand-1);opacity:1"></rect><path class="line" marker-end="url(#cl1)" d="M340 153H438"></path><rect class="box" x="440" y="138" width="310" height="30" rx="6"></rect><text x="595" y="154" style="font-size:14px">Date</text><text class="sub left" x="26" y="195">Fixed list</text><rect x="130" y="180" width="196" height="30" rx="5" style="fill:var(--vp-c-bg);stroke:var(--vp-c-divider);stroke-width:1.2"></rect><text class="sub left" x="142" y="196">Doing</text><path d="M305 192l5 6l5-6" style="fill:none;stroke:var(--vp-c-text-2);stroke-width:1.5"></path><path class="line" marker-end="url(#cl1)" d="M340 195H438"></path><rect class="box" x="440" y="180" width="310" height="30" rx="6"></rect><text x="595" y="196" style="font-size:14px">Select (From Static Value)</text><text class="sub left" x="26" y="237">Customer</text><rect x="130" y="222" width="196" height="30" rx="5" style="fill:var(--vp-c-bg);stroke:var(--vp-c-divider);stroke-width:1.2"></rect><text class="sub left" x="142" y="238"></text><path d="M305 234l5 6l5-6" style="fill:none;stroke:var(--vp-c-text-2);stroke-width:1.5"></path><path class="line" marker-end="url(#cl1)" d="M340 237H438"></path><rect class="box" x="440" y="222" width="310" height="30" rx="6"></rect><text x="595" y="238" style="font-size:14px">Select (From Table)</text><text class="sub left" x="26" y="279">Yes or no</text><rect x="130" y="264" width="196" height="30" rx="5" style="fill:var(--vp-c-bg);stroke:var(--vp-c-divider);stroke-width:1.2"></rect><text class="sub left" x="142" y="280"></text><rect x="284" y="272" width="32" height="14" rx="7" style="fill:var(--vp-c-brand-1)"></rect><circle cx="309" cy="279" r="5" style="fill:var(--vp-c-bg)"></circle><path class="line" marker-end="url(#cl1)" d="M340 279H438"></path><rect class="box" x="440" y="264" width="310" height="30" rx="6"></rect><text x="595" y="280" style="font-size:14px">YES/NO</text></svg>
+<figure class="dg" data-dg="column" role="group" aria-label="What you enter and the column type">
+<div class="dg-group c-gray"><div class="dg-title"><i class="dg-i i-pencil"></i>What you want to enter</div><div class="dg-row keep">
+<div class="dg-node c-teal sm h"><i class="dg-i i-idcard"></i><div class="dg-t"><b>Name</b><small>Sample Store</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-blue sm main"><div class="dg-t"><b>One-Line Text</b></div></div>
+</div>
+<div class="dg-row keep">
+<div class="dg-node c-teal sm h"><i class="dg-i i-chart"></i><div class="dg-t"><b>Amount</b><small>120,000</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-blue sm main"><div class="dg-t"><b>Currency</b></div></div>
+</div>
+<div class="dg-row keep">
+<div class="dg-node c-teal sm h"><i class="dg-i i-calendar"></i><div class="dg-t"><b>Due date</b></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-blue sm main"><div class="dg-t"><b>Date</b></div></div>
+</div>
+<div class="dg-row keep">
+<div class="dg-node c-teal sm h"><i class="dg-i i-list"></i><div class="dg-t"><b>Fixed list</b><small>Doing</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-blue sm main"><div class="dg-t"><b>Select (From Static Value)</b></div></div>
+</div>
+<div class="dg-row keep">
+<div class="dg-node c-teal sm h"><i class="dg-i i-table"></i><div class="dg-t"><b>Customer</b></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-blue sm main"><div class="dg-t"><b>Select (From Table)</b></div></div>
+</div>
+<div class="dg-row keep">
+<div class="dg-node c-teal sm h"><i class="dg-i i-check"></i><div class="dg-t"><b>Yes or no</b></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-blue sm main"><div class="dg-t"><b>YES/NO</b></div></div>
+</div></div>
+<figcaption>Choose the column type by what you enter: short text is One-Line Text, an amount is Currency, a date is Date, a fixed list is Select (From Static Value), data of another table is Select (From Table), yes or no is YES/NO</figcaption>
+</figure>
 
 | What you want to enter | Column type |
 | --- | --- |
