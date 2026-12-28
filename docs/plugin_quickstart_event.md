@@ -18,6 +18,9 @@ This page explains how to make a plugin (event). You make config.json and Plugin
 | notify_executing | Immediately before notification execution | The process starts just before the notification is executed. |
 | notify_executed | After executing the notification | The process starts after the notification is executed. |
 
+### To refuse a save
+To refuse a save, use a [plugin (validation)](/plugin_quickstart_validate). Do not refuse a save by throwing an exception in the events of the save (saving, saved).
+
 ## How to make
 
 ### Create config.json

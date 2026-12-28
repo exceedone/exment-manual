@@ -18,6 +18,9 @@ Esta página explica cómo crear un plugin (Evento). Se crean config.json y Plug
 | notify_executing | Antes de la notificación | El proceso se inicia justo antes de ejecutar la notificación. |
 | notify_executed | Después de la notificación | El proceso se inicia después de ejecutar la notificación. |
 
+### Para rechazar un guardado
+Para rechazar un guardado, use un [Plugin (Validación)](/es/plugin_quickstart_validate). No rechace el guardado lanzando una excepción en los eventos de guardado (saving, saved).
+
 ## Cómo crearlo
 
 ### Crear config.json
