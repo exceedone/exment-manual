@@ -153,6 +153,7 @@ On versions up to 6.2.19, on 7.0 and 7.1, and up to 7.2.8, with some combination
 - Open `table_definition.sql` in a text editor, too, and see whether its last line begins with `-- Dump completed`. If not, the dump stopped on the way: do not restore this backup.
 - Update to 6.2.20 or later on 6.2, or to 7.2.9 or later on 7.2, take a new backup, and check it the same way. On 7.0 and 7.1, check every backup you take.
 - From v7.2.9, a backup fails with the reason and a hint when mysqldump fails or writes an empty file. A restore checks every file and the connection before it changes the database, and when a check fails it stops with "Nothing was restored: the database was not changed." A failed scheduled backup is written to the log. Restoring an empty (0-byte) backup zip stops the same way (before, it said success but restored nothing). However, a file that is not 0 bytes but was cut off is not always refused by v7.2.9 or later. Check backups made by older versions as above before you restore them.
+- From 6.2.24, 7.0.10 and 7.1.7, too, a restore stops before it changes the database when a `.sql` file is empty, or when it finds that a `.sql` file with the data of the tables is cut off. It may not notice that `table_definition.sql` is cut off: look at its last line as described above.
 - With automatic backups, a failed run also counts as one of the "Number of preservation generations" on versions up to 6.2.19, on 7.0 and 7.1, and up to 7.2.8. When runs keep failing, the good backups are deleted, the oldest first. Check the zips of the automatic backups the same way from time to time.
 - See that there is free space where the backups are kept, and compare the size of the zip with the one of the day before. If it has suddenly become smaller, look into it.
 - From 6.2.21, 7.2.10 and 7.3.0, the views of the database are not in the backup. Exment's own views are made again at a restore. If you have made views yourself, keep a copy of them separately.
@@ -234,7 +235,7 @@ EXMENT_DB_RESTORE_OPTIONS=--skip-ssl-verify-server-cert
 #### MySQL 8 with local_infile OFF
 On MySQL 8, `local_infile` is OFF by default. There, a restore in v7.2.8 and earlier could empty tables partway: `LOAD DATA LOCAL INFILE` failed after the tables were replaced. **On such a server, do not restore with v7.2.8 or earlier; update to v7.2.9 first.**
 
-v7.2.9 checks this before it changes the database, and stops with a hint when it fails. Before you restore, turn on `local_infile` on the MySQL server (write it in the server's my.cnf as below and restart, or run `SET GLOBAL local_infile=1;`).
+From 6.2.24, 7.0.10, 7.1.7 and 7.2.9, a restore checks this before it changes the database, and stops with a hint when it fails. Before you restore, turn on `local_infile` on the MySQL server (write it in the server's my.cnf as below and restart, or run `SET GLOBAL local_infile=1;`).
 
 ~~~
 [mysqld]
@@ -286,6 +287,7 @@ php artisan exment:update
     The backup can also hold notifications that were waiting when it was taken: look again after going back, before you start the worker.
 
 - After the restore, you are signed out automatically. Log in with the ID and password of a user that was backed up.
+- After the restore, check that the number of records of your main tables and of the users is the same as at the time of the backup. When a data file (`.tsv`) of a table made on the screen or of the users is cut off, some of the records may be missing, and some users may not be able to log in, although the restore says that it succeeded.
 
 - From v7.3.2, "Config files" does not hold the secrets of `.env` (`EXMENT_` keys, passwords, tokens and the like). When you restore to another server, set them in the `.env` of that server. See [Protecting secrets](/secrets).
 
@@ -408,6 +410,8 @@ For details, see [Backup and restore (SQL Server)](/backup_sqlserver).
 
 ### Before you restore on 6.2 (emoji and characters such as 𠮷)
 Up to 6.2.23, a restore may not bring back the data of the custom tables rightly when it has emoji or characters such as 𠮷. On MySQL 8 the restore stops with the error 1300 and the custom tables are empty. On MariaDB these characters can become "????" without an error. The data of the custom tables in the backup itself is right. It does not happen on 7.0 or later.
+
+Corrected in 6.2.24: on 6.2.24 the line below is not needed.
 
 When you restore on 6.2.23 or older, run this line once in the folder of Exment before the restore.
 

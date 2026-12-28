@@ -19,6 +19,7 @@ Erstellen Sie vor der Aktualisierung eine Sicherung der Daten. Einzelheiten steh
 - Klicken Sie oben rechts auf die Schaltfläche [Sicherung]. Es entsteht eine Sicherung der Daten und der Anhänge.
 - Klicken Sie auf die entstandene Sicherungsdatei und laden Sie sie herunter.
 - Öffnen Sie die heruntergeladene zip-Datei und sehen Sie sich die Größe der Dateien an, deren Name auf `.sql` endet. Hat eine davon 0 Byte, ist die Sicherung nicht vollständig: Erstellen Sie eine neue, bevor Sie aktualisieren. Einzelheiten: [Prüfen, ob eine Sicherung die Datenbank enthält](/de/backup?id=check_backup_db).
+- Notieren Sie die Anzahl der Datensätze Ihrer wichtigsten Tabellen, um sie nach der Aktualisierung zu vergleichen.
 - Kopieren Sie auch `composer.json` und `composer.lock` an einen Ort außerhalb des Exment-Ordners. Sie brauchen sie, um [zur Version vor der Aktualisierung zurückzukehren](/de/update?id=go-back).
 
 ※ Wenn Sie das „Update-Skript“ unten nutzen, erstellt das Skript die Sicherung automatisch.
@@ -210,6 +211,9 @@ Bitte lesen Sie die Seiten aller Versionswechsel, die zwischen Ihrer aktuellen V
 ## 4. Nach der Aktualisierung prüfen
 - Drücken Sie im Browser **Ctrl+F5** (vollständiges Neuladen) und laden Sie den Bildschirm neu.
 - Prüfen Sie unter „Systemeinstellungen“ → „Informationen zur Systemversion“, ob die neue Version da ist.
+- Prüfen Sie, ob Ihre wichtigsten Tabellen dieselbe Anzahl von Datensätzen haben wie vor der Aktualisierung.
+- Öffnen Sie einige Daten und prüfen Sie, ob die Werte und die angehängten Dateien angezeigt werden. Probieren Sie auch die Seiten, die Sie täglich benutzen, je einmal aus (Listen, Anlegen, Speichern, Drucken von Dokumenten usw.).
+- Führen Sie auf dem Server `php artisan migrate:status` aus und prüfen Sie, dass nichts „Pending“ ist. Ist noch etwas offen, führen Sie `php artisan exment:update` noch einmal aus.
 - Bei einem Fehler lesen Sie [Fehlerbehebung](/de/troubleshooting).
 - Prüfen Sie nach der Aktualisierung in der „Funktionsverwaltung“ die neuen Versionen der mitgelieferten offiziellen Plugins (siehe unten „[Aktualisierungen und die mitgelieferten offiziellen Plugins](/de/update?id=aktualisierungen-und-die-mitgelieferten-offiziellen-plugins)“).
 
@@ -245,6 +249,7 @@ php artisan exment:update
 - Mit einem alten Composer (zum Beispiel 2.5) kann `composer install` mit „TypeError“ abbrechen. Führen Sie dieselbe Zeile noch einmal aus und machen Sie dann mit den nächsten Zeilen weiter.
 - Ist die Version, zu der Sie zurückkehren, 7.2.16 oder neuer (7.2) bzw. 7.3.12 oder neuer (7.3), schreiben Sie die letzte Zeile als `php artisan exment:update --no-composer`. Ohne die Option aktualisiert composer wieder auf die neuere Version. Dies wurde mit der Versionslinie 7.2 unter Linux und Windows geprüft.
 - Kehren Sie unter MySQL 8 zu 6.2, 7.0, 7.1 oder einer Version bis 7.2.8 zurück, schalten Sie vor der Wiederherstellung `local_infile` auf dem MySQL-Server ein ([Sicherung](/de/backup)). Ist es ausgeschaltet, können Tabellen leer bleiben.
+- Websites mit einem Queue-Worker und `QUEUE_CONNECTION=database` in `.env`: Halten Sie den Worker vor `exment:restore` an, und führen Sie nach der Wiederherstellung, vor dem erneuten Start des Workers, `php artisan queue:clear database --queue=default --force` aus. So werden E-Mails und Webhooks, die bei der Sicherung noch warteten, nicht ein zweites Mal gesendet. Auch die anderen wartenden Aufgaben und alles noch nicht Gesendete werden gelöscht.
 - Prüfen Sie die Anmeldung und mit `composer show exceedone/exment` die Version und starten Sie dann, was Sie angehalten haben. Den Ordner `vendor.failed` können Sie danach löschen.
 - Ohne Kopie von `composer.lock` kann `composer require` mit der Versionsnummer bei einer älteren Version mit Sicherheitshinweisen abgelehnt werden. Haben Sie eine Sicherung des ganzen Ordners, kehren Sie zu dieser zurück.
 - Nach dem Wechsel auf eine andere Versionslinie (zum Beispiel 7.2 → 7.3) lesen Sie auf der Seite dieser Version, wie Sie zurückkehren. Verwenden Sie `php artisan migrate:rollback` nicht.

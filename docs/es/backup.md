@@ -125,6 +125,7 @@ En las versiones hasta 6.2.19, en 7.0 y 7.1, y hasta 7.2.8, con algunas combinac
 - Abra también `table_definition.sql` con un editor de texto y compruebe que la última línea empieza por `-- Dump completed`. Si no, el volcado se detuvo a mitad: no restaure esa copia.
 - Actualice a 6.2.20 o superior en 6.2, o a 7.2.9 o superior en 7.2, haga una nueva copia y compruébela de la misma manera. En 7.0 y 7.1, compruebe cada copia que haga.
 - Desde v7.2.9, la copia falla con el motivo y una pista cuando mysqldump falla o escribe un archivo vacío. La restauración comprueba todos los archivos y la conexión antes de cambiar la base de datos y, si una comprobación falla, se detiene con un mensaje que dice que no se restauró nada y que la base de datos no cambió. Una copia automática fallida se registra en el log. Restaurar un zip de copia vacío (0 bytes) se detiene de la misma manera (antes decía que todo era correcto pero no restauraba nada). Sin embargo, un archivo que no tiene 0 bytes pero está cortado no siempre se rechaza, tampoco desde v7.2.9. Compruebe las copias hechas con versiones anteriores como se indica arriba antes de restaurarlas.
+- También desde la 6.2.24, la 7.0.10 y la 7.1.7, la restauración se detiene antes de cambiar la base de datos si un archivo `.sql` está vacío o si detecta que un `.sql` con los datos de las tablas está cortado. Puede no detectar que `table_definition.sql` está cortado: mire su última línea como se indica arriba.
 - En las copias automáticas, en las versiones hasta 6.2.19, en 7.0 y 7.1, y hasta 7.2.8, una ejecución fallida también cuenta entre las copias que se conservan. Si fallan varias seguidas, se borran las copias correctas, empezando por las más antiguas. Compruebe de vez en cuando también los zip de las copias automáticas.
 - Compruebe que hay espacio libre donde se guardan las copias y compare el tamaño del zip con el del día anterior. Si de repente es menor, mire su contenido.
 - Desde 6.2.21, 7.2.10 y 7.3.0, las vistas de la base de datos no están en la copia. Las vistas de Exment se crean de nuevo al restaurar. Si ha creado vistas propias, guarde aparte una copia de ellas.
@@ -206,7 +207,7 @@ EXMENT_DB_RESTORE_OPTIONS=--skip-ssl-verify-server-cert
 #### MySQL 8 con local_infile en OFF
 En MySQL 8, `local_infile` está en OFF de forma predeterminada. Ahí, una restauración con v7.2.8 o anterior podía vaciar tablas a mitad del proceso: `LOAD DATA LOCAL INFILE` fallaba después de reemplazar las tablas. **En un servidor así, no restaure con v7.2.8 o anterior; actualice primero a v7.2.9.**
 
-v7.2.9 lo comprueba antes de cambiar la base de datos y, si falla, se detiene con una pista. Antes de restaurar, active `local_infile` en el servidor MySQL (escríbalo en el my.cnf del servidor como abajo y reinicie, o ejecute `SET GLOBAL local_infile=1;`).
+Desde la 6.2.24, la 7.0.10, la 7.1.7 y la 7.2.9, la restauración lo comprueba antes de cambiar la base de datos y, si falla, se detiene con una pista. Antes de restaurar, active `local_infile` en el servidor MySQL (escríbalo en el my.cnf del servidor como abajo y reinicie, o ejecute `SET GLOBAL local_infile=1;`).
 
 ~~~
 [mysqld]
@@ -247,6 +248,7 @@ php artisan exment:update
     La copia de seguridad también puede contener notificaciones que esperaban en ese momento: vuelva a mirar después de volver atrás, antes de iniciar el worker.
 
 - Después de restaurar, la sesión se cierra automáticamente. Inicie sesión con el ID y la contraseña de un usuario que estaba en la copia de seguridad.  
+- Después de restaurar, compruebe si el número de registros de las tablas principales y de los usuarios coincide con el del momento de la copia. Si el archivo de datos (`.tsv`) de una tabla creada en la pantalla o de los usuarios está cortado, pueden faltar registros y algunos usuarios pueden no poder iniciar sesión, aunque la restauración diga que ha terminado bien.
 
 - Desde la v4.1.0, mientras se hace la restauración, el sistema está en modo de mantenimiento.  
 Al terminar la restauración, el modo de mantenimiento se quita automáticamente. Si por algún motivo el modo de mantenimiento no se quita, quítelo con los pasos de [Quitar el modo de mantenimiento](/es/troubleshooting).
@@ -328,6 +330,8 @@ Para más detalles, vea [Copia de seguridad y restauración (SQL Server)](/es/ba
 
 ### Antes de restaurar en 6.2 (emojis y caracteres como 𠮷)
 Hasta la 6.2.23, si los datos de las tablas personalizadas tienen emojis o caracteres como 𠮷, la restauración puede no devolverlos bien. En MySQL 8 se detiene con el error 1300 y las tablas personalizadas quedan vacías. En MariaDB estos caracteres pueden convertirse en «????» sin ningún error. Los datos de las tablas personalizadas en la propia copia son correctos. En la 7.0 o posterior no ocurre.
+
+Corregido en la 6.2.24: con la 6.2.24 no hace falta la línea siguiente.
 
 Si restaura en la 6.2.23 o anterior, ejecute una vez esta línea en la carpeta de Exment antes de restaurar.
 
