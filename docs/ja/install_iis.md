@@ -51,9 +51,9 @@ Windows Server の管理、データベースの作成、コマンドの操作�
 
 ### PHP の準備
 PHP をダウンロードしてインストールします
-1. https://windows.php.net/download/ にアクセスします
-2. \[PHP 8.2\] の \[VS16 x64 Non Thread Safe\] の ZIP ファイルをダウンロードします  
-   > Windows 10 環境で 32 ビット版 Windows を使用している場合は、\[VS16 x86 Non Thread Safe \] の ZIP ファイルをダウンロードしてください
+1. https://windows.php.net/downloads/releases/ を開きます（Windows 用の PHP の ZIP の一覧です）
+2. `php-8.2.xx-nts-Win32-vs16-x64.zip` の ZIP ファイルをダウンロードします（Non Thread Safe の物です。「xx」は、一覧にあるいちばん新しい番号です）。PHP 8.5 以上は選ばないでください。Exment 7.3 はインストールできません  
+   > Windows 10 環境で 32 ビット版 Windows を使用している場合は、`php-8.2.xx-nts-Win32-vs16-x86.zip` をダウンロードしてください
 3. ダウンロードした ZIP ファイルを右クリックしてプロパティを表示し、\[全般\] タブの\[セキュリティ\] にある「ブロックの解除」にチェックを入れて \[OK\] をクリックします  
    ![ブロックの解除](img/iis/iis_s04.png)
 4. ZIP ファイルの内容を適当なフォルダー（例 C:\PHP）に展開します
@@ -424,9 +424,9 @@ PHP のバージョンを変えるときは、次の手順でバージョンア�
 
 - 新しい PHP をダウンロードします。  
 
-   1. https://windows.php.net/download/ にアクセスします
-   2. \[PHP 8.2\] の \[VS16 x64 Non Thread Safe\] の ZIP ファイルをダウンロードします  
-      > Windows 10 環境で 32 ビット版 Windows を使用している場合は、\[VS16 x86 Non Thread Safe \] の ZIP ファイルをダウンロードしてください
+   1. https://windows.php.net/downloads/releases/ を開きます（Windows 用の PHP の ZIP の一覧です）
+   2. `php-8.2.xx-nts-Win32-vs16-x64.zip` の ZIP ファイルをダウンロードします（Non Thread Safe の物です。「xx」は、一覧にあるいちばん新しい番号です）。PHP 8.5 以上は選ばないでください。Exment 7.3 はインストールできません  
+      > Windows 10 環境で 32 ビット版 Windows を使用している場合は、`php-8.2.xx-nts-Win32-vs16-x86.zip` をダウンロードしてください
    3. ZIP ファイルの内容を、以前の PHP と同じパスに展開します。  
    ※ 環境変数で PATH が通っていることが前提です。  
 
