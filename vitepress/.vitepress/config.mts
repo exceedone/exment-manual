@@ -129,6 +129,8 @@ export default defineConfig({
     lineNumbers: false,
     // "{...}" at the end of a line is text in the manual (as "${sum:(table).(column)}"), not attributes
     attrs: { disable: true },
+    // ":/" in "http(s)://(URL of Exment)" is text, not a face (":smile:" and the like still work)
+    emoji: { shortcuts: {} },
   },
   themeConfig: {
     logo: 'https://exment.net/docs/img/common/exment_logo_side.png',
