@@ -107,6 +107,8 @@ A time form. When data is entered, the time can be changed from a clock.
 A date and time form. When data is entered, the date and time can be changed from a calendar and a clock.  
 ![Custom view screen](ja/img/column/column_type11.png)
 #### Select (From Static Value)
+**Before you take out a choice that is in use:** when a record with that value is opened and saved later, the field may become empty. Until the corrected version is released, leave the choice in the settings, or correct the records that have the value before you take it out.
+
 A form of options. It is a list of options whose value and label are the same.  
 ![Custom view screen](ja/img/column/column_type12.png)
 #### Select (Save Value and Label)
