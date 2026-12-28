@@ -24,7 +24,7 @@ EXMENT_ARCHIVE_MAIL_ATTACHMENT=1
 - 用 yum 等操作系统的软件包命令安装 zip。
 
 ~~~
-// CentOS 时
+# CentOS 时
 yum install zip
 ~~~
 

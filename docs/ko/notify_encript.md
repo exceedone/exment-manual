@@ -24,7 +24,7 @@ EXMENT_ARCHIVE_MAIL_ATTACHMENT=1
 - yum 등 OS의 패키지 명령으로 zip을 설치합니다.
 
 ~~~
-// CentOS의 경우
+# CentOS의 경우
 yum install zip
 ~~~
 

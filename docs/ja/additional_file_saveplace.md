@@ -48,10 +48,10 @@ EXMENT_DRIVER_BACKUP=(バックアップで使用したいドライバのキー�
 EXMENT_DRIVER_TEMPLATE=(テンプレートで使用したいドライバのキー名)
 EXMENT_DRIVER_PLUGIN=(プラグインで使用したいドライバのキー名)
 
-// 例1：バックアップ先のみFTPにしたい場合
+# 例1：バックアップ先のみFTPにしたい場合
 EXMENT_DRIVER_BACKUP=ftp
 
-// 例2：すべてのアップロード先を、Amazon S3に変更したい場合
+# 例2：すべてのアップロード先を、Amazon S3に変更したい場合
 EXMENT_DRIVER_EXMENT=s3
 EXMENT_DRIVER_BACKUP=s3
 EXMENT_DRIVER_TEMPLATE=s3
@@ -149,10 +149,10 @@ FTP_ROOT_BACKUP=(バックアップで使用するFTPのルートパス)
 FTP_ROOT_TEMPLATE=(テンプレートで使用するFTPのルートパス)
 FTP_ROOT_PLUGIN=(プラグインで使用するFTPのルートパス)
 
-// 例1：バックアップのFTPのルートパスを指定
+# 例1：バックアップのFTPのルートパスを指定
 FTP_ROOT_BACKUP=/var/foo/exment/ftp/backup
 
-// 例2：すべてのFTPのルートパスを指定
+# 例2：すべてのFTPのルートパスを指定
 FTP_ROOT_EXMENT=/var/foo/exment/ftp/admin
 FTP_ROOT_BACKUP=/var/foo/exment/ftp/backup
 FTP_ROOT_TEMPLATE=/var/foo/exment/ftp/template
@@ -211,10 +211,10 @@ SFTP_ROOT_BACKUP=(バックアップで使用するSFTPのルートパス)
 SFTP_ROOT_TEMPLATE=(テンプレートで使用するSFTPのルートパス)
 SFTP_ROOT_PLUGIN=(プラグインで使用するSFTPのルートパス)
 
-// 例1：バックアップのSFTPのルートパスを指定
+# 例1：バックアップのSFTPのルートパスを指定
 SFTP_ROOT_BACKUP=/var/foo/exment/sftp/backup
 
-// 例2：すべてのSFTPのルートパスを指定
+# 例2：すべてのSFTPのルートパスを指定
 SFTP_ROOT_EXMENT=/var/foo/exment/sftp/admin
 SFTP_ROOT_BACKUP=/var/foo/exment/sftp/backup
 SFTP_ROOT_TEMPLATE=/var/foo/exment/sftp/template
@@ -274,14 +274,14 @@ AWS_BUCKET_BACKUP=(バックアップで使用するAWS S3のバケット)
 AWS_BUCKET_TEMPLATE=(テンプレートで使用するAWS S3のバケット)
 AWS_BUCKET_PLUGIN=(プラグインで使用するAWS S3のバケット)
 
-// 例1：バックアップのAWS S3のバケットを指定
-AWS_BUCKET_BACKUP=exment_backup
+# 例1：バックアップのAWS S3のバケットを指定
+AWS_BUCKET_BACKUP=exment-backup
 
-// 例2：すべてのAWS S3のバケットを指定
-AWS_BUCKET_EXMENT=exment_default
-AWS_BUCKET_BACKUP=exment_backup
-AWS_BUCKET_TEMPLATE=exment_template
-AWS_BUCKET_PLUGIN=exment_plugin
+# 例2：すべてのAWS S3のバケットを指定
+AWS_BUCKET_EXMENT=exment-default
+AWS_BUCKET_BACKUP=exment-backup
+AWS_BUCKET_TEMPLATE=exment-template
+AWS_BUCKET_PLUGIN=exment-plugin
 ~~~
 
 - 添付ファイルの保存先をAmazon S3にした場合、添付ファイルのダウンロード時は、Amazon S3の一時URL(署名付きURL)へリダイレクトされます。ブラウザが、Exmentを経由せずに、Amazon S3から直接ファイルをダウンロードします。  
@@ -328,14 +328,14 @@ AZURE_STORAGE_CONTAINER_BACKUP=(バックアップで使用するAzure Blobの�
 AZURE_STORAGE_CONTAINER_TEMPLATE=(テンプレートで使用するAzure Blobのコンテナ)
 AZURE_STORAGE_CONTAINER_PLUGIN=(プラグインで使用するAzure Blobのコンテナ)
 
-// 例1：バックアップのAzure Blobのコンテナを指定
-AZURE_STORAGE_CONTAINER_BACKUP=exment_backup
+# 例1：バックアップのAzure Blobのコンテナを指定
+AZURE_STORAGE_CONTAINER_BACKUP=exment-backup
 
-// 例2：すべてのAzure Blobのコンテナを指定
-AZURE_STORAGE_CONTAINER_EXMENT=exment_default
-AZURE_STORAGE_CONTAINER_BACKUP=exment_backup
-AZURE_STORAGE_CONTAINER_TEMPLATE=exment_template
-AZURE_STORAGE_CONTAINER_PLUGIN=exment_plugin
+# 例2：すべてのAzure Blobのコンテナを指定
+AZURE_STORAGE_CONTAINER_EXMENT=exment-default
+AZURE_STORAGE_CONTAINER_BACKUP=exment-backup
+AZURE_STORAGE_CONTAINER_TEMPLATE=exment-template
+AZURE_STORAGE_CONTAINER_PLUGIN=exment-plugin
 ~~~
 
 

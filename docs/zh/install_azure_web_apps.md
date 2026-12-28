@@ -301,7 +301,7 @@ sudo chown -R ec2-user:apache /var/www/exment
 
 ~~~
 mysql -u (MySQL 的用户名) -p(密码) -h (主机名)
-// 作为 MySQL 命令执行
+# 作为 MySQL 命令执行
 create database exment;
 ~~~
 

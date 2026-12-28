@@ -48,10 +48,10 @@ EXMENT_DRIVER_BACKUP=(nombre de la clave del controlador que quiere usar para la
 EXMENT_DRIVER_TEMPLATE=(nombre de la clave del controlador que quiere usar para las plantillas)
 EXMENT_DRIVER_PLUGIN=(nombre de la clave del controlador que quiere usar para los plugins)
 
-// Ejemplo 1: si solo quiere que el destino de la copia de seguridad sea FTP
+# Ejemplo 1: si solo quiere que el destino de la copia de seguridad sea FTP
 EXMENT_DRIVER_BACKUP=ftp
 
-// Ejemplo 2: si quiere cambiar todos los destinos de subida a Amazon S3
+# Ejemplo 2: si quiere cambiar todos los destinos de subida a Amazon S3
 EXMENT_DRIVER_EXMENT=s3
 EXMENT_DRIVER_BACKUP=s3
 EXMENT_DRIVER_TEMPLATE=s3
@@ -149,10 +149,10 @@ FTP_ROOT_BACKUP=(ruta raíz de FTP que se usa para la copia de seguridad)
 FTP_ROOT_TEMPLATE=(ruta raíz de FTP que se usa para las plantillas)
 FTP_ROOT_PLUGIN=(ruta raíz de FTP que se usa para los plugins)
 
-// Ejemplo 1: indicar la ruta raíz de FTP de la copia de seguridad
+# Ejemplo 1: indicar la ruta raíz de FTP de la copia de seguridad
 FTP_ROOT_BACKUP=/var/foo/exment/ftp/backup
 
-// Ejemplo 2: indicar todas las rutas raíz de FTP
+# Ejemplo 2: indicar todas las rutas raíz de FTP
 FTP_ROOT_EXMENT=/var/foo/exment/ftp/admin
 FTP_ROOT_BACKUP=/var/foo/exment/ftp/backup
 FTP_ROOT_TEMPLATE=/var/foo/exment/ftp/template
@@ -211,10 +211,10 @@ SFTP_ROOT_BACKUP=(ruta raíz de SFTP que se usa para la copia de seguridad)
 SFTP_ROOT_TEMPLATE=(ruta raíz de SFTP que se usa para las plantillas)
 SFTP_ROOT_PLUGIN=(ruta raíz de SFTP que se usa para los plugins)
 
-// Ejemplo 1: indicar la ruta raíz de SFTP de la copia de seguridad
+# Ejemplo 1: indicar la ruta raíz de SFTP de la copia de seguridad
 SFTP_ROOT_BACKUP=/var/foo/exment/sftp/backup
 
-// Ejemplo 2: indicar todas las rutas raíz de SFTP
+# Ejemplo 2: indicar todas las rutas raíz de SFTP
 SFTP_ROOT_EXMENT=/var/foo/exment/sftp/admin
 SFTP_ROOT_BACKUP=/var/foo/exment/sftp/backup
 SFTP_ROOT_TEMPLATE=/var/foo/exment/sftp/template
@@ -274,14 +274,14 @@ AWS_BUCKET_BACKUP=(bucket de AWS S3 que se usa para la copia de seguridad)
 AWS_BUCKET_TEMPLATE=(bucket de AWS S3 que se usa para las plantillas)
 AWS_BUCKET_PLUGIN=(bucket de AWS S3 que se usa para los plugins)
 
-// Ejemplo 1: indicar el bucket de AWS S3 de la copia de seguridad
-AWS_BUCKET_BACKUP=exment_backup
+# Ejemplo 1: indicar el bucket de AWS S3 de la copia de seguridad
+AWS_BUCKET_BACKUP=exment-backup
 
-// Ejemplo 2: indicar todos los buckets de AWS S3
-AWS_BUCKET_EXMENT=exment_default
-AWS_BUCKET_BACKUP=exment_backup
-AWS_BUCKET_TEMPLATE=exment_template
-AWS_BUCKET_PLUGIN=exment_plugin
+# Ejemplo 2: indicar todos los buckets de AWS S3
+AWS_BUCKET_EXMENT=exment-default
+AWS_BUCKET_BACKUP=exment-backup
+AWS_BUCKET_TEMPLATE=exment-template
+AWS_BUCKET_PLUGIN=exment-plugin
 ~~~
 
 - Si el lugar de guardado de los archivos adjuntos es Amazon S3, al descargar un archivo adjunto se redirige a una URL temporal (URL firmada) de Amazon S3. El navegador descarga el archivo directamente desde Amazon S3, sin pasar por Exment.  
@@ -328,14 +328,14 @@ AZURE_STORAGE_CONTAINER_BACKUP=(contenedor de Azure Blob que se usa para la copi
 AZURE_STORAGE_CONTAINER_TEMPLATE=(contenedor de Azure Blob que se usa para las plantillas)
 AZURE_STORAGE_CONTAINER_PLUGIN=(contenedor de Azure Blob que se usa para los plugins)
 
-// Ejemplo 1: indicar el contenedor de Azure Blob de la copia de seguridad
-AZURE_STORAGE_CONTAINER_BACKUP=exment_backup
+# Ejemplo 1: indicar el contenedor de Azure Blob de la copia de seguridad
+AZURE_STORAGE_CONTAINER_BACKUP=exment-backup
 
-// Ejemplo 2: indicar todos los contenedores de Azure Blob
-AZURE_STORAGE_CONTAINER_EXMENT=exment_default
-AZURE_STORAGE_CONTAINER_BACKUP=exment_backup
-AZURE_STORAGE_CONTAINER_TEMPLATE=exment_template
-AZURE_STORAGE_CONTAINER_PLUGIN=exment_plugin
+# Ejemplo 2: indicar todos los contenedores de Azure Blob
+AZURE_STORAGE_CONTAINER_EXMENT=exment-default
+AZURE_STORAGE_CONTAINER_BACKUP=exment-backup
+AZURE_STORAGE_CONTAINER_TEMPLATE=exment-template
+AZURE_STORAGE_CONTAINER_PLUGIN=exment-plugin
 ~~~
 
 
