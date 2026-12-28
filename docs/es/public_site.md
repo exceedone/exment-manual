@@ -32,7 +32,7 @@ Se puede acceder al sitio para usuarios finales también después de instalar Ex
 | "/" | Sitio para usuarios finales |
 
 - Para poner el sitio para usuarios finales en "/", ponga `ADMIN_ROUTE_PREFIX` de `.env` en "admin". Es porque, en las instalaciones nuevas de v7.2.1 o posterior, Exment está en "/" de forma estándar. Para más detalles, consulte [Cambiar o eliminar el "admin" incluido en la URL](/es/additional_prefix).
-- Si en `.env` hay una línea `EXMENT_MANAGE_ROUTE_PREFIX`, al abrir "/" se pasa a la pantalla de Exment. Para poner el sitio para usuarios finales en "/", elimine esa línea y ejecute `php artisan config:clear`. Tenga en cuenta que la URL del sitio de administración cambia.
+- Si en `.env` hay una línea `EXMENT_MANAGE_ROUTE_PREFIX`, al abrir "/" se pasa a la pantalla de Exment. Para poner el sitio para usuarios finales en "/", elimine esa línea y ejecute `php artisan config:clear` y `php artisan route:clear`.
 
 ■ Endpoint "/"
 ![Pantalla de creación de un sitio para usuarios finales](../ja/img/public_site/public_site2.png)

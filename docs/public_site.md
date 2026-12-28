@@ -32,7 +32,7 @@ You can access the site for end users even after Exment has been set up.
 | "/" | The site for end users |
 
 - To put the site for end users at "/", set `ADMIN_ROUTE_PREFIX` in `.env` to "admin". This is because, in a new installation of v7.2.1 or later, Exment is at "/" by default. See [Change / delete "admin" included in URL](/additional_prefix) for details.
-- If `.env` has a line `EXMENT_MANAGE_ROUTE_PREFIX`, opening "/" takes you to the Exment screen. To put the site for end users at "/", delete this line and run `php artisan config:clear`. Note that the URL of the administrator site changes.
+- If `.env` has a line `EXMENT_MANAGE_ROUTE_PREFIX`, opening "/" takes you to the Exment screen. To put the site for end users at "/", delete this line and run `php artisan config:clear` and `php artisan route:clear`.
 
 ■ Endpoint "/"
 ![Screen of a site for end users](ja/img/public_site/public_site2.png)

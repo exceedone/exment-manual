@@ -32,7 +32,7 @@ Exment では、エンドポイント（URL の入り口）を変更すること
 | 「/」 | 利用者向けサイト |
 
 - 利用者向けサイトを「/」に配置するには、`.env` の `ADMIN_ROUTE_PREFIX` を「admin」に設定してください。v7.2.1 以降に新規インストールした環境では、初期状態で Exment が「/」に配置されているためです。詳しくは[URLに含む「admin」の変更・削除](/ja/additional_prefix)をご覧ください。
-- `.env` に `EXMENT_MANAGE_ROUTE_PREFIX` の行がある場合は、「/」を開くと Exment の画面に移ります。利用者向けサイトを「/」に置くときは、この行を削除してから、`php artisan config:clear` を実行してください。管理者サイトの URL が変わるので、ご注意ください。
+- `.env` に `EXMENT_MANAGE_ROUTE_PREFIX` の行がある場合は、「/」を開くと Exment の画面に移ります。利用者向けサイトを「/」に置くときは、この行を削除してから、`php artisan config:clear` と `php artisan route:clear` を実行してください。
 
 ■エンドポイント「/」
 ![利用者向けサイト構築画面](img/public_site/public_site2.png)

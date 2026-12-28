@@ -32,7 +32,7 @@ Auf die Website für Endbenutzer können Sie auch zugreifen, nachdem Exment aufg
 | „/“ | Website für Endbenutzer |
 
 - Um die Website für Endbenutzer unter „/“ zu legen, setzen Sie `ADMIN_ROUTE_PREFIX` in der `.env` auf „admin“. Der Grund: Bei einer neuen Installation ab v7.2.1 liegt Exment standardmäßig unter „/“. Einzelheiten finden Sie unter [„admin“ in der URL ändern oder entfernen](/de/additional_prefix).
-- Wenn die `.env` eine Zeile `EXMENT_MANAGE_ROUTE_PREFIX` enthält, gelangen Sie beim Öffnen von „/“ zum Bildschirm von Exment. Um die Website für Endbenutzer unter „/“ zu legen, löschen Sie diese Zeile und führen Sie `php artisan config:clear` aus. Beachten Sie, dass sich dadurch die URL der Administrator-Website ändert.
+- Wenn die `.env` eine Zeile `EXMENT_MANAGE_ROUTE_PREFIX` enthält, gelangen Sie beim Öffnen von „/“ zum Bildschirm von Exment. Um die Website für Endbenutzer unter „/“ zu legen, löschen Sie diese Zeile und führen Sie `php artisan config:clear` und `php artisan route:clear` aus.
 
 ■ Endpunkt „/“
 ![Bildschirm der Website für Endbenutzer](../ja/img/public_site/public_site2.png)

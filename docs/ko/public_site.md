@@ -32,7 +32,7 @@ Exment에서는 엔드포인트(URL의 입구)를 바꾸어, Exment 사이트 �
 | "/" | 이용자용 사이트 |
 
 - 이용자용 사이트를 "/"에 두려면 `.env`의 `ADMIN_ROUTE_PREFIX`를 "admin"으로 해 주십시오. v7.2.1 이후에 새로 설치한 환경은 기본적으로 Exment가 "/"에 있기 때문입니다. 자세한 내용은 [URL에 포함된 "admin"의 변경·삭제](/ko/additional_prefix)를 확인해 주십시오.
-- `.env`에 `EXMENT_MANAGE_ROUTE_PREFIX` 줄이 있으면, "/"를 열 때 Exment 화면으로 이동합니다. 이용자용 사이트를 "/"에 두려면 이 줄을 삭제한 다음 `php artisan config:clear`를 실행해 주십시오. 관리자 사이트의 URL이 바뀌므로 주의하십시오.
+- `.env`에 `EXMENT_MANAGE_ROUTE_PREFIX` 줄이 있으면, "/"를 열 때 Exment 화면으로 이동합니다. 이용자용 사이트를 "/"에 두려면 이 줄을 삭제한 다음 `php artisan config:clear` 및 `php artisan route:clear`를 실행해 주십시오.
 
 ■엔드포인트 "/"
 ![이용자용 사이트 구축 화면](../ja/img/public_site/public_site2.png)

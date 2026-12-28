@@ -32,7 +32,7 @@
 | “/” | 面向使用者的网站 |
 
 - 要把面向使用者的网站放在“/”，请把 `.env` 的 `ADMIN_ROUTE_PREFIX` 设为“admin”。这是因为 v7.2.1 及以后的全新安装，默认情况下 Exment 位于“/”。详情请参阅[更改或删除 URL 中包含的“admin”](/zh/additional_prefix)。
-- 如果 `.env` 中有 `EXMENT_MANAGE_ROUTE_PREFIX` 这一行，打开“/”时会转到 Exment 的画面。要把面向使用者的网站放在“/”，请删除这一行，然后执行 `php artisan config:clear`。请注意，管理员网站的 URL 会随之改变。
+- 如果 `.env` 中有 `EXMENT_MANAGE_ROUTE_PREFIX` 这一行，打开“/”时会转到 Exment 的画面。要把面向使用者的网站放在“/”，请删除这一行，然后执行 `php artisan config:clear` 和 `php artisan route:clear`。
 
 ■端点“/”
 ![面向使用者的网站构建页面](../ja/img/public_site/public_site2.png)

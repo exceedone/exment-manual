@@ -32,7 +32,7 @@ Site cho người dùng vẫn truy cập được sau khi đã cài đặt Exmen
 | "/" | Site cho người dùng |
 
 - Để đặt site cho người dùng ở "/", hãy đặt `ADMIN_ROUTE_PREFIX` trong `.env` thành "admin". Lý do: với bản cài đặt mới từ v7.2.1 trở lên, mặc định Exment nằm ở "/". Chi tiết vui lòng xem [Thay đổi hoặc xóa "admin" trong URL](/vi/additional_prefix).
-- Nếu trong `.env` có dòng `EXMENT_MANAGE_ROUTE_PREFIX`, khi mở "/" bạn sẽ được chuyển đến màn hình Exment. Để đặt site cho người dùng ở "/", hãy xóa dòng này rồi chạy `php artisan config:clear`. Lưu ý rằng URL của site quản trị sẽ thay đổi.
+- Nếu trong `.env` có dòng `EXMENT_MANAGE_ROUTE_PREFIX`, khi mở "/" bạn sẽ được chuyển đến màn hình Exment. Để đặt site cho người dùng ở "/", hãy xóa dòng này rồi chạy `php artisan config:clear` và `php artisan route:clear`.
 
 ■ Endpoint "/"
 ![Màn hình xây dựng site cho người dùng](../ja/img/public_site/public_site2.png)
