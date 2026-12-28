@@ -199,8 +199,8 @@ Wenn Sie den Aktualisierungs-Batch oder den Befehl composer require ausführen, 
 Aktivieren Sie in diesem Fall die angezeigte PHP-Erweiterung (php extension).
 #### Unter Linux
 ~~~
-# Ubuntu server
-sudo apt-get install php8.2-gd php8.2-zip
+# Ubuntu server (an die verwendete PHP-Version anpassen, z. B. PHP 8.3)
+sudo apt-get install php8.3-gd php8.3-zip
 
 # Centos server
 sudo yum install gd gd-devel php-gd php-pecl-zip.x86_64
@@ -330,19 +330,6 @@ EXMENT_MYSQL_BIN_DIR=/usr/bin
 ```
 ※Wenn Sie den Pfad wie in „EXMENT_MYSQL_BIN_DIR="C:\MySQL\bin"“ in doppelte Anführungszeichen setzen, wird er in manchen Umgebungen nicht richtig erkannt. Wir empfehlen, ihn wie in „EXMENT_MYSQL_BIN_DIR=C:\MySQL\bin“ ohne Anführungszeichen zu schreiben.
 
-#### In php.ini "safe_mode=Off" hinzufügen
-※safe_mode ist eine Einstellung, die es seit PHP 5.4 nicht mehr gibt. Im heutigen Exment (PHP 8.2 oder höher) ist dieser Schritt nicht nötig. Prüfen Sie ihn nur, wenn Sie eine alte Umgebung verwenden.  
-
-Damit die Befehle mysql und mysqldump vom Server aus ausgeführt werden können, muss safe_mode auf Off stehen.  
-Führen Sie Folgendes aus.
-
-- Die Datei php.ini öffnen.
-- Den folgenden Inhalt hinzufügen.
-
-```
-safe_mode=Off
-```
-
 ## Sonstiges
 ### Das Senden sehr vieler Eingabefelder schlägt fehl
 Zurzeit kann es auf einigen Einstellungsseiten vorkommen, dass eine Seite mit sehr vielen Eingabefeldern nicht richtig funktioniert.
@@ -355,6 +342,22 @@ Wir haben festgestellt, dass der Fehler zurzeit vor allem bei den folgenden Funk
 - In den Verwendungseinstellungen des Workflows, wenn es viele Tabellen und Workflows gibt
 - Auf der Seite „Einstellungen für benutzerdefinierte Formulare“, wenn sehr viele Spalten eingetragen werden
 - Auf der Eingabeseite für benutzerdefinierte Daten, wenn es sehr viele Felder gibt
+
+## Schritte für alte Versionen
+Diese Schritte sind für alte Umgebungen. Das aktuelle Exment braucht sie nicht.
+
+### In php.ini "safe_mode=Off" hinzufügen
+※safe_mode ist eine Einstellung, die es seit PHP 5.4 nicht mehr gibt. Im heutigen Exment (PHP 8.2 oder höher) ist dieser Schritt nicht nötig. Prüfen Sie ihn nur, wenn Sie eine alte Umgebung verwenden.  
+
+Damit die Befehle mysql und mysqldump vom Server aus ausgeführt werden können, muss safe_mode auf Off stehen.  
+Führen Sie Folgendes aus.
+
+- Die Datei php.ini öffnen.
+- Den folgenden Inhalt hinzufügen.
+
+```
+safe_mode=Off
+```
 
 ### Bei der Dokumentausgabe mit einer Excel-Vorlage schlägt die Ausgabe von Bildern fehl
 Wenn Sie mit der Plugin-Funktion von Exment (Dokumentausgabe oder Export) ein Dokument mit einer Excel-Vorlage ausgeben, die Bilder enthält, kann es vorkommen, dass die erstellte Datei keine Bilder enthält.  

@@ -11,6 +11,8 @@ La programación de tareas se usa para lo siguiente.
 ※Solo se ejecuta cuando «MEILISEARCH_REPAIR_ENABLED» es true, a la hora de «MEILISEARCH_REPAIR_AT». Para más detalles, vea la [página del motor de búsqueda de texto completo (Meilisearch)](/es/additional_meilisearch).
 
 ### Pasos de configuración (Linux)
+Ejecútelo con el mismo usuario que el servidor web. Con otro usuario, puede que las pantallas web no puedan escribir en archivos como los registros. Por ejemplo: `www-data` en Ubuntu (`sudo crontab -u www-data -e`); en un servidor de alquiler, su propio usuario.
+
 **(1) Ejecute el comando siguiente.**
 
 ~~~

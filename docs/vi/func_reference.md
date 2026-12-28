@@ -752,9 +752,9 @@ Thực hiện thông báo bằng email.
     NotifyService::notifyMail([
         'subject' => 'Thử nghiệm',
         'body' => 'Đây là nội dung',
-        'to' => 'foobar@test.com',
-        'cc' => 'foobar1@test.com,foobar2@test.com',
-        'bcc' => 'foobar3@test.com,foobar4@test.com',
+        'to' => 'user@example.com',
+        'cc' => 'user1@example.com,user2@example.com',
+        'bcc' => 'user3@example.com,user4@example.com',
     ]);
     
 
@@ -762,7 +762,7 @@ Thực hiện thông báo bằng email.
     $mail_template = CustomTable::getEloquent('mail_template')->getValueModel()->where('value->mail_key_name', 'foobar')->first();
     NotifyService::notifyMail([
         'mail_template' => $mail_template,
-        'to' => 'foobar1@test.com',
+        'to' => 'user1@example.com',
     ]);
     
 
@@ -770,7 +770,7 @@ Thực hiện thông báo bằng email.
     NotifyService::notifyMail([
         'subject' => 'Thử nghiệm ${prms1} ${prms2}',
         'body' => 'Đây là nội dung. ${prms3} ${prms4}',
-        'to' => 'foobar@test.com',
+        'to' => 'user@example.com',
         'prms' => [
             'prms1' => 'AAA',
             'prms2' => 'BBB',
@@ -786,7 +786,7 @@ Thực hiện thông báo bằng email.
         'subject' => 'Thử nghiệm',
         'body' => 'Đây là nội dung. ${value:contract_code}', // Thay bằng giá trị contract_code của $custom_value
         'custom_value' => $custom_value,
-        'to' => 'foobar@test.com',
+        'to' => 'user@example.com',
     ]);
 ~~~
 

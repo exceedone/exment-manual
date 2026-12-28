@@ -114,12 +114,13 @@ home_path='/home/xxx'
 #### Einrichtung abgeschlossen
 - Damit läuft ExmentAutoUpdate.bash jeden Tag zu einer festen Zeit. Wenn es eine neuere Version gibt, wird automatisch aktualisiert.
 - Das Ausführungsprotokoll des automatischen Updates bleibt in storage/logs/ExmentAutoUpdate.log erhalten.
+- Prüfen Sie am Morgen nach einem automatischen Update das Protokoll und die [Version von Exment](/de/update?id=1-die-aktuelle-version-prüfen). Falls etwas nicht geklappt hat, folgen Sie den Schritten unter [Zur Version vor der Aktualisierung zurückkehren](/de/update?id=zur-version-vor-der-aktualisierung-zurückkehren).
 
 
 
 
 ### Einrichtung (Windows)
-Starten Sie ExmentUpdateWindows.bat zurzeit bitte von Hand (wie man es für den automatischen Start registriert, ergänzen wir später).
+Für Windows gibt es keine Datei für den automatischen Start. Führen Sie die Aktualisierung bitte wie folgt von Hand aus.
 
 1. Laden Sie das [Update-Skript ExmentUpdateWindows.bat](https://exment.net/downloads/cmd/ExmentUpdateWindows.bat) herunter und legen Sie es in den Projektordner von Exment.
 

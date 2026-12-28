@@ -199,8 +199,8 @@ Al ejecutar el script de actualización o el comando composer require, puede mos
 En este caso, active la extensión de PHP (php extension) que se indica.
 #### En Linux
 ~~~
-# Ubuntu server
-sudo apt-get install php8.2-gd php8.2-zip
+# Ubuntu server (según la versión de PHP que use; por ejemplo, PHP 8.3)
+sudo apt-get install php8.3-gd php8.3-zip
 
 # Centos server
 sudo yum install gd gd-devel php-gd php-pecl-zip.x86_64
@@ -330,19 +330,6 @@ EXMENT_MYSQL_BIN_DIR=/usr/bin
 ```
 ※Si escribe la ruta entre comillas dobles, como "EXMENT_MYSQL_BIN_DIR="C:\MySQL\bin"", en algunos entornos puede no reconocerse bien. Se recomienda escribirla tal cual, como "EXMENT_MYSQL_BIN_DIR=C:\MySQL\bin".
 
-#### Añadir "safe_mode=Off" en php.ini
-※safe_mode es un ajuste que desapareció en PHP 5.4. En el Exment actual (PHP 8.2 o posterior), este paso no es necesario. Compruébelo solo si usa un entorno antiguo.  
-
-Para ejecutar los comandos mysql y mysqldump desde el servidor, hay que poner safe_mode en Off.  
-Haga lo siguiente.
-
-- Abra el archivo php.ini.
-- Añada el siguiente contenido.
-
-```
-safe_mode=Off
-```
-
 ## Otros
 ### Falla el envío de una gran cantidad de campos
 Actualmente, en algunas pantallas de configuración, si una sola pantalla tiene muchísimos campos, puede no funcionar bien.
@@ -355,6 +342,22 @@ Actualmente se ha comprobado que ocurre con facilidad en las siguientes funcione
 - En la configuración de uso de flujos de trabajo, cuando hay muchas tablas y muchos flujos de trabajo
 - En la pantalla de configuración del formulario personalizado, cuando el número de columnas que se registran es muy grande
 - En la pantalla de introducción de datos personalizados, cuando el número de campos es muy grande
+
+## Pasos para versiones antiguas
+Estos pasos son para entornos antiguos. El Exment actual no los necesita.
+
+### Añadir "safe_mode=Off" en php.ini
+※safe_mode es un ajuste que desapareció en PHP 5.4. En el Exment actual (PHP 8.2 o posterior), este paso no es necesario. Compruébelo solo si usa un entorno antiguo.  
+
+Para ejecutar los comandos mysql y mysqldump desde el servidor, hay que poner safe_mode en Off.  
+Haga lo siguiente.
+
+- Abra el archivo php.ini.
+- Añada el siguiente contenido.
+
+```
+safe_mode=Off
+```
 
 ### Falla la salida de imágenes en la salida de documentos con Excel como plantilla
 Con la función de plugins de Exment (salida de documentos, o exportación), al generar un documento con una plantilla de Excel que contiene imágenes, puede ocurrir que el archivo creado no incluya las imágenes.  

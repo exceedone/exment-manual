@@ -11,6 +11,8 @@ Task schedule được dùng cho các việc sau.
 ※Chỉ khi "MEILISEARCH_REPAIR_ENABLED" là true thì mới được chạy vào giờ của "MEILISEARCH_REPAIR_AT". Chi tiết vui lòng xem [trang công cụ tìm kiếm toàn văn (Meilisearch)](/vi/additional_meilisearch).
 
 ### Các bước thiết lập (Linux)
+Hãy chạy bằng cùng người dùng với máy chủ web. Nếu chạy bằng người dùng khác, phía màn hình web có thể không ghi được vào các tệp như log. Ví dụ: Ubuntu là `www-data` (`sudo crontab -u www-data -e`), máy chủ thuê là người dùng của chính bạn.
+
 **(1) Chạy lệnh sau.**
 
 ~~~

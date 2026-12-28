@@ -11,6 +11,8 @@
 ※「MEILISEARCH_REPAIR_ENABLED」がtrueの場合のみ、「MEILISEARCH_REPAIR_AT」の時刻に実行されます。詳しくは、[全文検索エンジン(Meilisearch)のページ](/ja/additional_meilisearch)をご覧ください。
 
 ### 設定手順(Linux)
+Web サーバーと同じユーザーで動かしてください。ちがうユーザーで動かすと、ログなどのファイルに、画面の側から書きこめなくなることがあります。例：Ubuntu は `www-data`（`sudo crontab -u www-data -e`）、レンタルサーバーはご自分のユーザーです。
+
 **(1) 次のコマンドを実行します。**
 
 ~~~

@@ -11,6 +11,8 @@
 ※"MEILISEARCH_REPAIR_ENABLED"가 true일 때만 "MEILISEARCH_REPAIR_AT"의 시각에 실행됩니다. 자세한 내용은 [전문 검색 엔진(Meilisearch) 페이지](/ko/additional_meilisearch)를 참조하십시오.
 
 ### 설정 절차(Linux)
+웹 서버와 같은 사용자로 실행하십시오. 다른 사용자로 실행하면 화면 쪽에서 로그 등의 파일에 쓸 수 없게 될 수 있습니다. 예: Ubuntu는 `www-data`(`sudo crontab -u www-data -e`), 임대 서버는 자신의 사용자입니다.
+
 **(1) 다음 명령을 실행합니다.**
 
 ~~~

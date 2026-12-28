@@ -199,8 +199,8 @@ UPDATE `systems` SET `system_value` = '1' WHERE `systems`.`system_name` = 'api_a
 이 경우, 표시된 PHP의 확장 기능(php extension)을 활성화하십시오.
 #### Linux의 경우
 ~~~
-# Ubuntu server
-sudo apt-get install php8.2-gd php8.2-zip
+# Ubuntu server (사용 중인 PHP 버전에 맞추십시오. 예: PHP 8.3)
+sudo apt-get install php8.3-gd php8.3-zip
 
 # Centos server
 sudo yum install gd gd-devel php-gd php-pecl-zip.x86_64
@@ -330,19 +330,6 @@ EXMENT_MYSQL_BIN_DIR=/usr/bin
 ```
 ※ "EXMENT_MYSQL_BIN_DIR="C:\MySQL\bin""처럼 경로를 큰따옴표로 감싸면 일부 환경에서 올바르게 인식되지 않을 수 있습니다. "EXMENT_MYSQL_BIN_DIR=C:\MySQL\bin"처럼 그대로 적는 것을 권장합니다.
 
-#### php.ini에 "safe_mode=Off"를 추가한다
-※ safe_mode는 PHP 5.4에서 없어진 설정입니다. 현재의 Exment(PHP 8.2 이상)에서는 이 절차가 필요 없습니다. 오래된 환경을 사용하는 경우에만 확인하십시오.  
-
-mysql 명령·mysqldump 명령을 서버에서 실행하기 위해 safe_mode를 Off로 해야 합니다.  
-다음 내용을 실행하십시오.
-
-- php.ini 파일을 연다.
-- 다음 내용을 추가한다.
-
-```
-safe_mode=Off
-```
-
 ## 기타
 ### 대량의 입력 항목 전송에 실패한다
 현재 일부 설정 화면에서, 한 화면에 입력 항목이 매우 많으면 정상적으로 동작하지 않을 수 있습니다.
@@ -355,6 +342,22 @@ safe_mode=Off
 - 워크플로 이용 설정에서 테이블 수·워크플로 수가 많을 때
 - 사용자 정의 폼 설정 화면에서 등록하는 열 항목의 건수가 매우 많은 경우
 - 사용자 정의 데이터 입력 화면에서 항목의 건수가 매우 많은 경우
+
+## 오래된 버전의 절차
+오래된 환경을 사용하는 분을 위한 절차입니다. 현재의 Exment에서는 필요 없습니다.
+
+### php.ini에 "safe_mode=Off"를 추가한다
+※ safe_mode는 PHP 5.4에서 없어진 설정입니다. 현재의 Exment(PHP 8.2 이상)에서는 이 절차가 필요 없습니다. 오래된 환경을 사용하는 경우에만 확인하십시오.  
+
+mysql 명령·mysqldump 명령을 서버에서 실행하기 위해 safe_mode를 Off로 해야 합니다.  
+다음 내용을 실행하십시오.
+
+- php.ini 파일을 연다.
+- 다음 내용을 추가한다.
+
+```
+safe_mode=Off
+```
 
 ### Excel을 템플릿으로 한 문서 출력에서 이미지 출력에 실패한다
 Exment의 플러그인(문서 출력 또는 내보내기) 기능에서 이미지가 들어 있는 Excel 템플릿을 사용하여 문서를 출력하면, 만들어진 파일에 이미지가 들어가지 않을 수 있습니다.  

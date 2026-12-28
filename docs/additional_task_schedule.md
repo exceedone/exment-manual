@@ -11,6 +11,8 @@ The task schedule is used for the following.
 Note: It runs at the time of "MEILISEARCH_REPAIR_AT", only when "MEILISEARCH_REPAIR_ENABLED" is true. For details, see [the page of the full-text search engine (Meilisearch)](/additional_meilisearch).
 
 ### Setup steps(Linux)
+Run it as the same user as the web server. With another user, the web screens may become unable to write to files such as the logs. For example: `www-data` on Ubuntu (`sudo crontab -u www-data -e`), your own user on a rental server.
+
 **(1) Run the following command.**
 
 ~~~

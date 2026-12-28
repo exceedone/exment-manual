@@ -114,12 +114,13 @@ home_path='/home/xxx'
 #### 设置完成
 - 这样，ExmentAutoUpdate.bash 会每天在固定时间运行。有最新版时，会自动升级版本。
 - 自动更新的执行日志保留在 storage/logs/ExmentAutoUpdate.log 中。
+- 自动更新后的早上，请查看日志和 [Exment 的版本](/zh/update?id=1-确认现在的版本)。不顺利时，可以按照[恢复到更新之前的版本](/zh/update?id=恢复到更新之前的版本)的步骤恢复。
 
 
 
 
 ### 设置步骤（Windows）
-目前请手动运行 ExmentUpdateWindows.bat（登记为自动运行的方法，以后会补充）。
+Windows 没有用于自动运行的文件。请按下面的步骤手动进行。
 
 1. 下载[更新批处理 ExmentUpdateWindows.bat](https://exment.net/downloads/cmd/ExmentUpdateWindows.bat)，放到 Exment 的项目文件夹中。
 

@@ -274,8 +274,8 @@ When you run the update batch or the composer require command, the following may
 In this case, enable the PHP extension that is displayed.
 #### For Linux
 ~~~
-# Ubuntu server
-sudo apt-get install php8.2-gd php8.2-zip
+# Ubuntu server (match the version of PHP in use; for example, PHP 8.3)
+sudo apt-get install php8.3-gd php8.3-zip
 
 # Centos server
 sudo yum install gd gd-devel php-gd php-pecl-zip.x86_64
@@ -407,19 +407,6 @@ EXMENT_MYSQL_BIN_DIR=/usr/bin
 ```
 ※If the path is enclosed in double quotes, like `EXMENT_MYSQL_BIN_DIR="C:\MySQL\bin"`, it may not be recognized correctly in some environments. We recommend writing it as it is, like `EXMENT_MYSQL_BIN_DIR=C:\MySQL\bin`.
 
-#### Add "safe_mode = Off" in php.ini
-※safe_mode is a setting that was removed in PHP 5.4. The current Exment (PHP 8.2 or higher) does not need this step. Check it only if you use an old environment.  
-
-To run the mysql command and the mysqldump command from the server, safe_mode has to be Off.  
-Please do the following.
-
-- Open the php.ini file.
-- Add the following.
-
-```
-safe_mode=Off
-```
-
 ## Others
 ### Sending a large number of input items fails
 At present, some setting screens may not work correctly when one screen has a very large number of input items.
@@ -436,6 +423,22 @@ At present, we have confirmed that it happens easily in the following functions.
 ### Some files are not saved when more than 20 files are attached at once
 - Cause: the default of the PHP setting "max_file_uploads" (the number of files that can be sent at one time) is 20. When one save sends more than 20 files, PHP does not take the files from the 21st on, and they are not saved.
 - What to do: [change the PHP settings](/additional_php_ini) and make `max_file_uploads` larger (for example 100), or save the files in groups of 20 or fewer.
+
+## Steps for old versions
+These steps are for old environments. The current Exment does not need them.
+
+### Add "safe_mode = Off" in php.ini
+※safe_mode is a setting that was removed in PHP 5.4. The current Exment (PHP 8.2 or higher) does not need this step. Check it only if you use an old environment.  
+
+To run the mysql command and the mysqldump command from the server, safe_mode has to be Off.  
+Please do the following.
+
+- Open the php.ini file.
+- Add the following.
+
+```
+safe_mode=Off
+```
 
 ### Image output fails in document output using Excel as a template
 When you output a document with the Exment plugin function (document output or export) using an Excel template that contains an image, the image may be missing from the created file.  

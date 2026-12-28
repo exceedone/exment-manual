@@ -738,9 +738,9 @@ Hace una notificación por correo.
     NotifyService::notifyMail([
         'subject' => 'Prueba',
         'body' => 'Este es el cuerpo',
-        'to' => 'foobar@test.com',
-        'cc' => 'foobar1@test.com,foobar2@test.com',
-        'bcc' => 'foobar3@test.com,foobar4@test.com',
+        'to' => 'user@example.com',
+        'cc' => 'user1@example.com,user2@example.com',
+        'bcc' => 'user3@example.com,user4@example.com',
     ]);
     
 
@@ -748,7 +748,7 @@ Hace una notificación por correo.
     $mail_template = CustomTable::getEloquent('mail_template')->getValueModel()->where('value->mail_key_name', 'foobar')->first();
     NotifyService::notifyMail([
         'mail_template' => $mail_template,
-        'to' => 'foobar1@test.com',
+        'to' => 'user1@example.com',
     ]);
     
 
@@ -756,7 +756,7 @@ Hace una notificación por correo.
     NotifyService::notifyMail([
         'subject' => 'Prueba ${prms1} ${prms2}',
         'body' => 'Este es el cuerpo. ${prms3} ${prms4}',
-        'to' => 'foobar@test.com',
+        'to' => 'user@example.com',
         'prms' => [
             'prms1' => 'AAA',
             'prms2' => 'BBB',
@@ -772,7 +772,7 @@ Hace una notificación por correo.
         'subject' => 'Prueba',
         'body' => 'Este es el cuerpo. ${value:contract_code}', // Se sustituye por el valor de contract_code de $custom_value
         'custom_value' => $custom_value,
-        'to' => 'foobar@test.com',
+        'to' => 'user@example.com',
     ]);
 ~~~
 

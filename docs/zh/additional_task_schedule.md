@@ -11,6 +11,8 @@
 ※只有“MEILISEARCH_REPAIR_ENABLED”为 true 时，才会在“MEILISEARCH_REPAIR_AT”的时刻执行。详细内容请看[全文搜索引擎(Meilisearch)的页面](/zh/additional_meilisearch)。
 
 ### 设置步骤(Linux)
+请用与 Web 服务器相同的用户运行。用其他用户运行时，画面一侧有时会无法写入日志等文件。例：Ubuntu 是 `www-data`（`sudo crontab -u www-data -e`），租用服务器是您自己的用户。
+
 **(1) 执行下面的命令。**
 
 ~~~

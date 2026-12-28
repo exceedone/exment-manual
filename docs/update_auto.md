@@ -118,12 +118,13 @@ home_path='/home/xxx'
 #### Setup complete
 - Now ExmentAutoUpdate.bash runs every day at the fixed time. If there is a newer version, it is installed automatically.
 - The log of the auto update is kept in storage/logs/ExmentAutoUpdate.log.
+- On the morning after an auto update, check the log and the [version of Exment](/update?id=1-check-your-current-version). If something went wrong, you can go back with the steps of [Go back to the version before the update](/update?id=go-back-to-the-version-before-the-update).
 
 
 
 
 ### Setup steps (Windows)
-For now, please run ExmentUpdateWindows.bat by hand (how to register it to run automatically will be added later).
+On Windows, there is no file for running the update automatically. Please do it by hand as follows.
 
 1. Download the [update batch ExmentUpdateWindows.bat](https://exment.net/downloads/cmd/ExmentUpdateWindows.bat) and put it in the project folder of Exment.
 

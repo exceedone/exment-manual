@@ -274,8 +274,8 @@ UPDATE `systems` SET `system_value` = '1' WHERE `systems`.`system_name` = 'api_a
 この場合、表示されたPHPの拡張機能(php extension)を有効にしてください。
 #### Linuxの場合
 ~~~
-# Ubuntu server
-sudo apt-get install php8.2-gd php8.2-zip
+# Ubuntu server（使っている PHP の版に合わせてください。例：PHP 8.3）
+sudo apt-get install php8.3-gd php8.3-zip
 
 # Centos server
 sudo yum install gd gd-devel php-gd php-pecl-zip.x86_64
@@ -405,19 +405,6 @@ EXMENT_MYSQL_BIN_DIR=/usr/bin
 ```
 ※「EXMENT_MYSQL_BIN_DIR="C:\MySQL\bin"」のようにパスをダブルコーテーションで囲った場合、一部の環境で正しく認識されないことがあります。「EXMENT_MYSQL_BIN_DIR=C:\MySQL\bin」のようにそのまま記載することをお勧めします。
 
-#### php.iniで"safe_mode=Off"を追加する
-※safe_modeは、PHP 5.4で廃止された設定です。現在のExment(PHP 8.2以上)では、この手順は必要ありません。古い環境をお使いの場合のみご確認ください。  
-
-mysqlコマンド・mysqldumpコマンドをサーバーから実行するため、safe_modeをOffにする必要があります。  
-次の手順を実施してください。
-
-- php.iniファイルを開く。
-- 以下の内容を追記する。
-
-```
-safe_mode=Off
-```
-
 ## その他
 ### 大量の入力項目の送信に失敗する
 現在、一部の設定画面で、1つの画面に非常に多くの入力項目があると、正常に動作しないことがあります。
@@ -434,6 +421,22 @@ safe_mode=Off
 ### 一度に 20 個を超えるファイルを付けると、一部が保存されない
 - 原因：PHP の設定値「max_file_uploads（1 回に送れるファイルの数）」の初期値は 20 です。1 回の保存で 20 個を超えるファイルを送ると、21 個目からのファイルは PHP が受け取らず、保存されません。
 - 対応：[PHP設定値変更](/ja/additional_php_ini)で `max_file_uploads` を大きくしてください（例：100）。または、ファイルを 20 個以下ずつに分けて保存してください。
+
+## 古い版の手順
+古い環境をお使いの方のための手順です。現在の Exment では必要ありません。
+
+### php.iniで"safe_mode=Off"を追加する
+※safe_modeは、PHP 5.4で廃止された設定です。現在のExment(PHP 8.2以上)では、この手順は必要ありません。古い環境をお使いの場合のみご確認ください。  
+
+mysqlコマンド・mysqldumpコマンドをサーバーから実行するため、safe_modeをOffにする必要があります。  
+次の手順を実施してください。
+
+- php.iniファイルを開く。
+- 以下の内容を追記する。
+
+```
+safe_mode=Off
+```
 
 ### Excelをテンプレートとしたドキュメント出力で、画像の出力に失敗する
 Exmentのプラグイン(ドキュメント出力、もしくはエクスポート)機能で、画像を含むExcelテンプレートを使ってドキュメント出力を行うと、出力されたファイルに画像が含まれないことがあります。  

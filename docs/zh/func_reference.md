@@ -738,9 +738,9 @@ $value->getUrl(['tag' => true]); // <a href="http://localhost/data/information/1
     NotifyService::notifyMail([
         'subject' => '测试',
         'body' => '这是正文',
-        'to' => 'foobar@test.com',
-        'cc' => 'foobar1@test.com,foobar2@test.com',
-        'bcc' => 'foobar3@test.com,foobar4@test.com',
+        'to' => 'user@example.com',
+        'cc' => 'user1@example.com,user2@example.com',
+        'bcc' => 'user3@example.com,user4@example.com',
     ]);
     
 
@@ -748,7 +748,7 @@ $value->getUrl(['tag' => true]); // <a href="http://localhost/data/information/1
     $mail_template = CustomTable::getEloquent('mail_template')->getValueModel()->where('value->mail_key_name', 'foobar')->first();
     NotifyService::notifyMail([
         'mail_template' => $mail_template,
-        'to' => 'foobar1@test.com',
+        'to' => 'user1@example.com',
     ]);
     
 
@@ -756,7 +756,7 @@ $value->getUrl(['tag' => true]); // <a href="http://localhost/data/information/1
     NotifyService::notifyMail([
         'subject' => '测试 ${prms1} ${prms2}',
         'body' => '这是正文。${prms3} ${prms4}',
-        'to' => 'foobar@test.com',
+        'to' => 'user@example.com',
         'prms' => [
             'prms1' => 'AAA',
             'prms2' => 'BBB',
@@ -772,7 +772,7 @@ $value->getUrl(['tag' => true]); // <a href="http://localhost/data/information/1
         'subject' => '测试',
         'body' => '这是正文。${value:contract_code}', // 用 $custom_value 的 contract_code 的值替换
         'custom_value' => $custom_value,
-        'to' => 'foobar@test.com',
+        'to' => 'user@example.com',
     ]);
 ~~~
 

@@ -199,8 +199,8 @@ UPDATE `systems` SET `system_value` = '1' WHERE `systems`.`system_name` = 'api_a
 这时，请启用显示出来的 PHP 扩展（php extension）。
 #### Linux 时
 ~~~
-# Ubuntu server
-sudo apt-get install php8.2-gd php8.2-zip
+# Ubuntu server（请与所用的 PHP 版本一致。例：PHP 8.3）
+sudo apt-get install php8.3-gd php8.3-zip
 
 # Centos server
 sudo yum install gd gd-devel php-gd php-pecl-zip.x86_64
@@ -330,19 +330,6 @@ EXMENT_MYSQL_BIN_DIR=/usr/bin
 ```
 ※像“EXMENT_MYSQL_BIN_DIR="C:\MySQL\bin"”这样用双引号把路径括起来时，在一部分环境中可能无法正确识别。建议像“EXMENT_MYSQL_BIN_DIR=C:\MySQL\bin”这样直接写。
 
-#### 在 php.ini 中添加"safe_mode=Off"
-※safe_mode 是在 PHP 5.4 中取消的设置。现在的 Exment（PHP 8.2 以上）不需要这个步骤。只有使用旧环境时才请确认。  
-
-因为要从服务器执行 mysql 命令和 mysqldump 命令，所以需要把 safe_mode 设为 Off。  
-请进行下面的内容。
-
-- 打开 php.ini 文件。
-- 追加下面的内容。
-
-```
-safe_mode=Off
-```
-
 ## 其他
 ### 提交大量输入项目时失败
 目前，在一部分设置页面中，一个页面上的输入项目非常多时，可能无法正常运行。
@@ -355,6 +342,22 @@ safe_mode=Off
 - 在工作流使用设置中，表数、工作流数很多时
 - 在自定义表单设置页面中，登记的列项目件数非常多时
 - 在自定义数据输入页面中，项目件数非常多时
+
+## 旧版本的步骤
+这些步骤适用于旧环境。现在的 Exment 不需要。
+
+### 在 php.ini 中添加"safe_mode=Off"
+※safe_mode 是在 PHP 5.4 中取消的设置。现在的 Exment（PHP 8.2 以上）不需要这个步骤。只有使用旧环境时才请确认。  
+
+因为要从服务器执行 mysql 命令和 mysqldump 命令，所以需要把 safe_mode 设为 Off。  
+请进行下面的内容。
+
+- 打开 php.ini 文件。
+- 追加下面的内容。
+
+```
+safe_mode=Off
+```
 
 ### 以 Excel 为模板输出文档时，图片输出失败
 在 Exment 的插件（文档输出或导出）功能中，使用含图片的 Excel 模板输出文档时，生成的文件中可能没有图片。  

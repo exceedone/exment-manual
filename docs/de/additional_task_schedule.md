@@ -11,6 +11,8 @@ Der Aufgabenplan wird für Folgendes verwendet.
 ※Das läuft nur, wenn „MEILISEARCH_REPAIR_ENABLED“ auf true steht, und zwar zur Uhrzeit von „MEILISEARCH_REPAIR_AT“. Einzelheiten stehen auf der [Seite zur Volltextsuchmaschine (Meilisearch)](/de/additional_meilisearch).
 
 ### Einrichtung (Linux)
+Führen Sie ihn mit demselben Benutzer wie den Webserver aus. Bei einem anderen Benutzer kann die Weboberfläche möglicherweise nicht mehr in Dateien wie die Logs schreiben. Beispiele: `www-data` unter Ubuntu (`sudo crontab -u www-data -e`), auf einem Mietserver Ihr eigener Benutzer.
+
 **(1) Führen Sie den folgenden Befehl aus.**
 
 ~~~
