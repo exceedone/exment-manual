@@ -39,6 +39,52 @@ const base = process.env.MANUAL_BASE || '/docs/'
 // the way back to the site (exment.net) from the header, in the language of the page
 const backToSite = (link: string) => [{ text: '← exment.net', link, target: '_self' }]
 
+// The search (MiniSearch) cuts the text at spaces and punctuation only, so a Japanese or Chinese word
+// in the middle of a sentence was not found. Han and kana are cut into pairs of characters
+// ("必須項目" -> "必須", "須項", "項目"); the other scripts stay as they are.
+// "を" is never a part of a word, so it cuts too ("パスワードを忘れた").
+// These functions are written into the page as text: they can use nothing from outside of themselves.
+const tokenize = (text: string) => {
+  const out: string[] = []
+  for (const part of text.split(/[\n\r\p{Z}\p{P}を]+/u)) {
+    for (const run of part.match(/[\p{sc=Han}\p{sc=Hiragana}\p{sc=Katakana}ー]+|[^\p{sc=Han}\p{sc=Hiragana}\p{sc=Katakana}ー]+/gu) ?? []) {
+      if (run.length > 2 && /^[\p{sc=Han}\p{sc=Hiragana}\p{sc=Katakana}ー]/u.test(run)) {
+        for (let i = 0; i < run.length - 1; i++) {
+          out.push(run.slice(i, i + 2))
+        }
+      } else {
+        out.push(run)
+      }
+    }
+  }
+  return out
+}
+const searchOptions = {
+  // a near spelling is for words with letters, not for pairs of Han and kana
+  fuzzy: (term: string) => (/[\p{sc=Han}\p{sc=Hiragana}\p{sc=Katakana}]/u.test(term) ? false : 0.2),
+  // the history of the versions comes after the pages that explain the feature
+  boostDocument: (id: string) => (/\/(update|patch|weakness)\/|\/(release_note|table_definition)\.html/.test(id) ? 0.2 : 1),
+}
+const search = {
+  provider: 'local' as const,
+  options: {
+    miniSearch: { options: { tokenize }, searchOptions },
+    locales: {
+      ja: { translations: { button: { buttonText: '検索' }, modal: { noResultsText: '結果がありませんでした', footer: { selectText: '開く', navigateText: '移動', closeText: '閉じる' } } } },
+      vi: { translations: { button: { buttonText: 'Tìm kiếm' }, modal: { noResultsText: 'Không có kết quả' } } },
+      zh: { translations: { button: { buttonText: '搜索' }, modal: { noResultsText: '没有结果' } } },
+      ko: { translations: { button: { buttonText: '검색' }, modal: { noResultsText: '결과가 없습니다' } } },
+      de: { translations: { button: { buttonText: 'Suchen' }, modal: { noResultsText: 'Keine Ergebnisse' } } },
+      es: { translations: { button: { buttonText: 'Buscar' }, modal: { noResultsText: 'Sin resultados' } } },
+    },
+  },
+}
+// Japanese and Chinese: a section must have all of the words (all of the pairs)
+const searchAll = {
+  ...search,
+  options: { ...search.options, miniSearch: { options: { tokenize }, searchOptions: { ...searchOptions, combineWith: 'AND' as const } } },
+}
+
 export default defineConfig({
   srcDir: 'src',
   base,
@@ -87,19 +133,7 @@ export default defineConfig({
   themeConfig: {
     logo: 'https://exment.net/docs/img/common/exment_logo_side.png',
     siteTitle: false,
-    search: {
-      provider: 'local',
-      options: {
-        locales: {
-          ja: { translations: { button: { buttonText: '検索' }, modal: { noResultsText: '結果がありませんでした', footer: { selectText: '開く', navigateText: '移動', closeText: '閉じる' } } } },
-          vi: { translations: { button: { buttonText: 'Tìm kiếm' }, modal: { noResultsText: 'Không có kết quả' } } },
-          zh: { translations: { button: { buttonText: '搜索' }, modal: { noResultsText: '没有结果' } } },
-          ko: { translations: { button: { buttonText: '검색' }, modal: { noResultsText: '결과가 없습니다' } } },
-          de: { translations: { button: { buttonText: 'Suchen' }, modal: { noResultsText: 'Keine Ergebnisse' } } },
-          es: { translations: { button: { buttonText: 'Buscar' }, modal: { noResultsText: 'Sin resultados' } } },
-        },
-      },
-    },
+    search,
     socialLinks: [{ icon: 'github', link: 'https://github.com/exceedone/exment' }],
     outline: { level: [2, 3] },
   },
@@ -114,6 +148,7 @@ export default defineConfig({
       lang: 'ja',
       link: '/ja/',
       themeConfig: {
+        search: searchAll,
         nav: backToSite('https://exment.net/'),
         sidebar: sidebar['/ja/'] ?? [],
         outline: { level: [2, 3], label: 'このページの内容' },
@@ -134,7 +169,7 @@ export default defineConfig({
       label: '简体中文',
       lang: 'zh-CN',
       link: '/zh/',
-      themeConfig: { nav: backToSite('https://exment.net/zh/'), sidebar: sidebar['/zh/'] ?? [], outline: { level: [2, 3], label: '本页内容' } },
+      themeConfig: { search: searchAll, nav: backToSite('https://exment.net/zh/'), sidebar: sidebar['/zh/'] ?? [], outline: { level: [2, 3], label: '本页内容' } },
     },
     ko: {
       label: '한국어',
