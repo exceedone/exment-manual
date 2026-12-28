@@ -239,7 +239,7 @@ Trong ví dụ này, chọn "Tên khách hàng".
 Hộp thoại đóng lại và "Đã cài đặt" hiện bên cạnh nút [Cài đặt liên kết dữ liệu].  
 ![Màn hình form tùy chỉnh](../img/form/form_changedata_manual5.png)
 
-- Hãy bấm nút [Gửi] ở cuối trang để lưu thiết lập.
+- Hãy bấm nút [Lưu] ở cuối trang để lưu thiết lập.
 
 
 

@@ -250,7 +250,7 @@ php artisan exment:update
 - Sau khi khôi phục, bạn sẽ tự động bị đăng xuất. Hãy đăng nhập bằng ID và mật khẩu của người dùng đã được sao lưu.  
 - Sau khi khôi phục, hãy xem số lượng dữ liệu của các bảng chính và của người dùng có khớp với lúc sao lưu không. Nếu tệp dữ liệu (`.tsv`) của bảng tạo trên màn hình hoặc của người dùng bị cắt giữa chừng, một phần dữ liệu có thể không được khôi phục và có người không đăng nhập được, dù màn hình báo thành công.  
 
-- Từ v7.3.2, "Tệp cấu hình" không chứa các bí mật của `.env` (khóa, mật khẩu, token `EXMENT_`...). Khi khôi phục sang máy chủ khác, hãy đặt chúng vào `.env` của máy chủ đó. Xem [Bảo vệ bí mật](/vi/secrets).
+- Từ v7.3.3, "Tệp cấu hình" không chứa các bí mật của `.env` (khóa, mật khẩu, token `EXMENT_`...). Khi khôi phục sang máy chủ khác, hãy đặt chúng vào `.env` của máy chủ đó. Xem [Bảo vệ bí mật](/vi/secrets).
 
 - Từ v4.1.0, trong khi đang khôi phục, hệ thống ở chế độ bảo trì.  
 Khi khôi phục xong, chế độ bảo trì tự động được hủy. Nếu chẳng may vì lý do nào đó chế độ bảo trì không được hủy, hãy hủy chế độ bảo trì theo các bước ở [Hủy chế độ bảo trì](/vi/troubleshooting).
@@ -315,7 +315,7 @@ Khi đó, hãy khôi phục theo một trong hai cách sau.
 - Tệp sao lưu đã đặt được thêm vào danh sách bản sao lưu. Hãy khôi phục theo các bước ở "Chọn từ danh sách bản sao lưu" ở trên.
 
 
-### Khôi phục bản sao lưu của phiên bản cũ (từ v7.3.2)
+### Khôi phục bản sao lưu của phiên bản cũ (từ v7.3.3)
 - Bản sao lưu tạo bằng phiên bản cũ (như v6.2) có thể khôi phục như vậy. Sau khi khôi phục, cơ sở dữ liệu được chuyển sang dạng của phiên bản này.
 - Một số bản sao lưu của phiên bản cũ có phần định nghĩa bảng bị dừng giữa chừng (công cụ cơ sở dữ liệu dừng lại khi tạo bản sao lưu). Khi đó, bảng của các bảng tùy chỉnh được tạo lại từ thiết lập bảng có trong bản sao lưu rồi mới nạp dữ liệu; các cột chỉ mục cũng được tạo theo thiết lập của cột.
 - Khi bản sao lưu đã được chuyển đổi, cuối cùng sẽ hiện "Bản sao lưu đã được chuyển đổi cho phù hợp với phiên bản này (n chỗ)". Những gì đã làm được ghi trong nhật ký của lần chạy.
@@ -347,12 +347,12 @@ Chi tiết vui lòng xem [Làm mới dữ liệu tùy chỉnh](/vi/refresh_data)
 
 
 ### Khôi phục bản sao lưu của v6 lên v7
-※ Dùng được từ v7.3.2.
+※ Dùng được từ v7.3.3.
 
 Có thể khôi phục nguyên bản sao lưu lấy ở v6 lên máy chủ mới cài v7 (không cần khôi phục trên máy chủ v6 rồi nâng cấp lên v7).
 
 1. Trên máy chủ v6, nâng Exment lên v6.2.20 trở lên rồi sao lưu (tất cả đối tượng).
-2. Cài Exment v7.3.2 trở lên trên máy chủ mới và hoàn tất thiết lập ban đầu.
+2. Cài Exment v7.3.3 trở lên trên máy chủ mới và hoàn tất thiết lập ban đầu.
 3. Tải tệp zip sao lưu lên màn hình sao lưu rồi khôi phục, hoặc đặt tệp zip vào `storage/app/backup/list` rồi chạy `php artisan exment:restore <tên tệp không có .zip>`.
 4. Sau khi khôi phục sẽ tự động đăng xuất. Hãy đăng nhập bằng người dùng và mật khẩu của v6.
 
@@ -416,7 +416,7 @@ php artisan exment:restore (tên tệp zip)
 php artisan exment:restore (tên tệp zip) --yes
 ~~~
 
-Từ v7.3.2, sau khi khôi phục, lệnh cũng in ra các lưu ý giống trên màn hình: đã bỏ qua tệp cấu hình của bản sao lưu, và định nghĩa bảng của bản sao lưu bị cắt ngắn (các bảng đó được giữ lại).
+Từ v7.3.3, sau khi khôi phục, lệnh cũng in ra các lưu ý giống trên màn hình: đã bỏ qua tệp cấu hình của bản sao lưu, và định nghĩa bảng của bản sao lưu bị cắt ngắn (các bảng đó được giữ lại).
 
 <h3 id="change_backup_target"><a href="#/vi/backup?id=change_backup_target" data-id="change_backup_target" class="anchor"><span>(Dành cho người dùng nâng cao) Thay đổi nơi lưu bản sao lưu</span></a></h3>
 

@@ -149,7 +149,7 @@ composer update exceedone/exment exceedone/laravel-admin
 php artisan exment:update
 ~~~
 
-- composer.json 中仍有 `aacotroneo/laravel-saml2` 的站点，请使用 v6.2.23 [发行说明](/release_note)（英文）中针对这些站点的 4 行。
+- composer.json 中仍有 `aacotroneo/laravel-saml2` 的站点，请使用 v6.2.24 [发行说明](/release_note)（英文）中针对这些站点的步骤。
 - 6.2 的生产站点（APP_ENV=production）中，`php artisan exment:update` 会询问“Are you sure you want to run this command?”。最初选中的是 No，请按 y，看到显示“● Yes”后再按 Enter。如果直接按 Enter，会显示“Command cancelled.”，数据库不会更新（这时请重新执行）。在没有终端的环境（如 cron）中，不会询问，而是显示“Command cancelled.”，数据库不会更新（退出代码为 0）。这时请接着执行 `php artisan migrate --force`。
 
 无论哪种情况，最后都请确认两点：`php artisan migrate:status` 中没有 Pending（只看版本无法知道数据库是否已更新），以及 `composer show exceedone/exment` 显示的版本。如果不是该系列的最新版本，请参阅该版本的[发行说明](/release_note)（英文）。

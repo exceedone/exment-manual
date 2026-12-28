@@ -238,7 +238,7 @@ En este ejemplo se elige «Nombre del cliente».
 El diálogo se cierra y al lado del botón [Configuración de vinculación de datos] aparece «Configurado».  
 ![Pantalla de formularios personalizados](../img/form/form_changedata_manual5.png)
 
-- Pulse el botón [Enviar], en la parte de abajo de la página, para guardar la configuración.
+- Pulse el botón [Guardar], en la parte de abajo de la página, para guardar la configuración.
 
 
 

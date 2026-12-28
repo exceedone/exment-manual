@@ -9,6 +9,8 @@ The one command to remember is `php artisan exment:update`. For what to run on e
 3. **Update** (the steps depend on your current version)
 4. **Check after the update** (including the new versions of the bundled official plugins)
 
+<svg class="flow" viewBox="0 0 760 244" role="img" aria-label="The steps of an update"><title>Check your current version, take a backup, update, and check after the update. The steps depend on your current version: see the table in Which steps to use</title><defs><marker id="up1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="head" d="M0 0L10 5L0 10z"></path></marker></defs><rect class="box" x="10" y="34" width="170" height="96" rx="8"></rect><circle cx="95" cy="34" r="15" style="fill:var(--vp-c-brand-1)"></circle><text x="95" y="35" style="fill:var(--vp-c-bg);font-weight:700">1</text><text x="95" y="72" style="font-size:14px">Check the version</text><text class="sub" x="95" y="97">System Setting</text><path class="line" marker-end="url(#up1)" d="M180 82H198"></path><rect class="box" x="200" y="34" width="170" height="96" rx="8"></rect><circle cx="285" cy="34" r="15" style="fill:var(--vp-c-brand-1)"></circle><text x="285" y="35" style="fill:var(--vp-c-bg);font-weight:700">2</text><text x="285" y="72" style="font-size:14px">Take a backup</text><text class="sub" x="285" y="97">Download the zip</text><path class="line" marker-end="url(#up1)" d="M370 82H388"></path><rect class="box main" x="390" y="34" width="170" height="96" rx="8"></rect><circle cx="475" cy="34" r="15" style="fill:var(--vp-c-brand-1)"></circle><text x="475" y="35" style="fill:var(--vp-c-bg);font-weight:700">3</text><text x="475" y="72" style="font-size:14px">Update</text><text class="sub" x="475" y="97">Choose the steps</text><path class="line" marker-end="url(#up1)" d="M560 82H578"></path><rect class="box" x="580" y="34" width="170" height="96" rx="8"></rect><circle cx="665" cy="34" r="15" style="fill:var(--vp-c-brand-1)"></circle><text x="665" y="35" style="fill:var(--vp-c-bg);font-weight:700">4</text><text x="665" y="72" style="font-size:14px">Check</text><text class="sub" x="665" y="97">After the update</text><path class="line" marker-end="url(#up1)" d="M475 130V166"></path><rect class="box group" x="260" y="168" width="430" height="62" rx="8"></rect><text x="475" y="189" style="font-size:14px">The steps depend on your current version</text><text class="sub" x="475" y="212">See the table in &quot;Which steps to use&quot;</text></svg>
+
 ## 1. Check your current version
 - On the screen: "System version information" at the bottom of [Basic Setting] in "System Setting" → "Current version"
 - In a file: the `version` of `exceedone/exment` in `composer.lock`
@@ -33,8 +35,8 @@ It depends on your current version and the version you want.
 
 | Current version | What to do |
 |---|---|
-| **Within 6.2** (6.2.x → 6.2.23) | Not "v6.x or lower to v7" below. Use the commands (three lines) of v6.2.23 in the [release notes](/release_note), or "D. Replacing the files with the zip" below |
-| **Within 7.0 or 7.1** (7.0.x → 7.0.9, 7.1.x → 7.1.6) | Not a plain `composer update`: use the four lines in "B. By commands" below, the commands of v7.0.9 or v7.1.6 in the [release notes](/release_note), or "D. Replacing the files with the zip" below |
+| **Within 6.2** (6.2.x → 6.2.24) | Not "v6.x or lower to v7" below. Use the commands of v6.2.24 in the [release notes](/release_note), or "D. Replacing the files with the zip" below |
+| **Within 7.0 or 7.1** (7.0.x → 7.0.10, 7.1.x → 7.1.7) | Not a plain `composer update`: use the four lines in "B. By commands" below, the commands of v7.0.10 or v7.1.7 in the [release notes](/release_note), or "D. Replacing the files with the zip" below |
 | **v7.x** (a newer v7) | The "[usual update](/update?id=The-usual-update)" below. <span class="red bold">But v7.2.x → v7.3.0 or higher: see [Update to v7.3](/update/v7_3_0)</span> (depending on composer.json, `composer update` alone may stay on v7.2) |
 | **v6.x or lower to v7** | First the steps in "[Updating from an old version](/update?id=Updating-from-an-old-version)" below |
 
@@ -158,7 +160,7 @@ composer update exceedone/exment exceedone/laravel-admin
 php artisan exment:update
 ~~~
 
-- Sites that still have `aacotroneo/laravel-saml2` in composer.json: use the four lines for them in the [release notes](/release_note) of v6.2.23.
+- Sites that still have `aacotroneo/laravel-saml2` in composer.json: use the steps for them in the [release notes](/release_note) of v6.2.24.
 - On a production site (APP_ENV=production) with Exment 6.2, `php artisan exment:update` asks "Are you sure you want to run this command?". No is preselected: press y, see that it shows "● Yes", then Enter. With Enter alone it says "Command cancelled." and the database is not updated: run it again then. Without a terminal (cron, for example) it does not ask: it says "Command cancelled." and the database is not updated (the exit code is 0). In that case, run `php artisan migrate --force` right after it.
 
 In all cases, check two things at the end: `php artisan migrate:status` shows nothing Pending (the version alone does not show whether the database was updated), and `composer show exceedone/exment` shows the version. If it is not the newest one of your line, see the [release notes](/release_note) of that version.
@@ -323,7 +325,7 @@ An Exment version is "major . minor . patch" (for example v7.1.0). Which number 
 |---|---|
 | `composer update` does not find the new version | Right after a release, wait 10 to 20 minutes and run it again |
 | `composer update` stops on Xserver | Use `composer update --ignore-platform-reqs` (see "On a rental server (Xserver, etc.)" above) |
-| On a v6.2 site, `composer update` stops (security advisories, newer versions of Composer), or the version does not change (the official zip) | Run `composer require --no-update "exceedone/exment:~6.2.23"`, `composer update exceedone/exment exceedone/laravel-admin`, then `php artisan exment:update` (without `-W`). For sites that still have `aacotroneo/laravel-saml2`, Composer 2.9.0 and 2.9.1, and the zip, see v6.2.23 in the [release notes](/release_note) |
+| On a v6.2 site, `composer update` stops (security advisories, newer versions of Composer), or the version does not change (the official zip) | Run `composer require --no-update "exceedone/exment:~6.2.24"`, `composer update exceedone/exment exceedone/laravel-admin`, then `php artisan exment:update` (without `-W`). For sites that still have `aacotroneo/laravel-saml2`, Composer 2.9.0 and 2.9.1, and the zip, see v6.2.23 in the [release notes](/release_note) |
 | The screens look broken after the update | Press Ctrl+F5 in the browser |
 | An error after the update; the site does not open | [Troubleshooting](/troubleshooting). The details of the error are in `storage/logs/laravel.log` |
 | The version does not go up (stays on v6 and so on) | A major version change needs the steps of [Updating from an old version](/update?id=updating-from-an-old-version) |

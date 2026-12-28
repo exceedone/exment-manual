@@ -181,7 +181,7 @@ Office のファイルをサーバーで PDF に変換して表示したい場�
 | 共有リンクで「リンクを開けません」と出る | 期限切れ・取り消し済み・回数の上限のどれかです。新しいリンクを作ります |
 
 ## 関連項目
-- [ファイル共有を WebDAV で開く](/ja/file_server_webdav)（v7.3.2 以降）
+- [ファイル共有を WebDAV で開く](/ja/file_server_webdav)（v7.3.3 以降）
 - [機能の管理](/ja/feature)
 - [ファイル保存先の設定](/ja/additional_file_saveplace)
 - [タスクスケジュール](/ja/additional_task_schedule)

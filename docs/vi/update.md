@@ -149,7 +149,7 @@ composer update exceedone/exment exceedone/laravel-admin
 php artisan exment:update
 ~~~
 
-- Trang mà composer.json vẫn còn `aacotroneo/laravel-saml2`: hãy dùng bốn dòng dành cho các trang đó trong [ghi chú phát hành](/release_note) của v6.2.23 (tiếng Anh).
+- Trang mà composer.json vẫn còn `aacotroneo/laravel-saml2`: hãy dùng các bước dành cho các trang đó trong [ghi chú phát hành](/release_note) của v6.2.24 (tiếng Anh).
 - Trên trang chạy thật (APP_ENV=production) với Exment 6.2, `php artisan exment:update` hỏi "Are you sure you want to run this command?". Lựa chọn ban đầu là No: hãy nhấn y, thấy hiện "● Yes" rồi mới nhấn Enter. Nếu chỉ nhấn Enter, sẽ hiện "Command cancelled." và cơ sở dữ liệu không được cập nhật: khi đó hãy chạy lại. Khi không có terminal (ví dụ cron), lệnh không hỏi mà hiện "Command cancelled." và cơ sở dữ liệu không được cập nhật (mã kết thúc là 0). Khi đó, hãy chạy tiếp `php artisan migrate --force`.
 
 Trong mọi trường hợp, cuối cùng hãy kiểm tra hai điều: `php artisan migrate:status` không còn Pending (chỉ xem phiên bản thì không biết cơ sở dữ liệu đã được cập nhật hay chưa), và phiên bản do `composer show exceedone/exment` hiển thị. Nếu chưa phải là bản mới nhất của dòng đang dùng, hãy xem [ghi chú phát hành](/release_note) (tiếng Anh) của phiên bản đó.

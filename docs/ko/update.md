@@ -149,7 +149,7 @@ composer update exceedone/exment exceedone/laravel-admin
 php artisan exment:update
 ~~~
 
-- composer.json에 `aacotroneo/laravel-saml2`가 남아 있는 사이트는 v6.2.23 [릴리스 노트](/release_note)(영어)에 있는 해당 사이트용 4줄을 사용하십시오.
+- composer.json에 `aacotroneo/laravel-saml2`가 남아 있는 사이트는 v6.2.24 [릴리스 노트](/release_note)(영어)에 있는 해당 사이트용 절차를 사용하십시오.
 - 6.2의 운영 사이트(APP_ENV=production)에서는 `php artisan exment:update`가 "Are you sure you want to run this command?"라고 묻습니다. 처음에는 No가 선택되어 있으므로 y를 눌러 "● Yes"가 된 것을 확인한 뒤 Enter를 누르십시오. 그대로 Enter를 누르면 "Command cancelled."라고 나오고 데이터베이스는 업데이트되지 않습니다(그때는 다시 실행하십시오). cron 등 터미널이 없는 곳에서는 묻지 않고 "Command cancelled."라고 나오며 데이터베이스는 업데이트되지 않습니다(종료 코드는 0입니다). 그때는 이어서 `php artisan migrate --force`를 실행하십시오.
 
 어느 경우든 마지막에 두 가지를 확인하십시오. `php artisan migrate:status`에 Pending이 없는 것(버전만으로는 데이터베이스가 업데이트되었는지 알 수 없습니다)과 `composer show exceedone/exment`의 버전입니다. 해당 계열의 최신 버전이 아니면 그 버전의 [릴리스 노트](/release_note)(영어)를 보십시오.
