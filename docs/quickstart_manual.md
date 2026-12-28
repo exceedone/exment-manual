@@ -51,26 +51,29 @@ Open ".env" and add or change the contents below.
 | DB_CONNECTION | The value differs depending on whether your database is MySQL, MariaDB or SQL Server |
 | Prefix of the table names (DB_PREFIX) | Cannot be used. Leave it empty, also `prefix` in `config/database.php` |
 | APP_TIMEZONE, APP_LOCALE | The language and the time zone. Set the values before the installation |
+| APP_ENV, APP_DEBUG | On a site in actual use (production), set `APP_ENV=production` and `APP_DEBUG=false`. With `APP_DEBUG=true`, the details of errors are shown on the screen |
 | SESSION_DRIVER, CACHE_STORE, QUEUE_CONNECTION | The session, cache and queue settings. Change them to the values below (see right below for the reason) |
 
 - In Laravel12, the default value of the session, the cache and the queue is "database". With these defaults, opening the screen before the installation causes an error. Also, notifications such as sending e-mails stay in the queue and are not executed.
 - To make it work in the same way as v6.x or earlier (Laravel10), change them to the values below. To use the queue, see [Delayed execution of notification processing](/additional_queue).
+- The example below is for MySQL. Change `APP_URL` and the values that start with `DB_` to match your environment. If `.env` already has a line with the same name, change that line (if the line starts with `#`, remove the `#`).
 
 ~~~
 # Required items below --------------------
 # Basic settings
 APP_URL=http://XXXX.com # URL to access the site. "admin" is not needed
 
+# Settings for a production site. Details of errors are not shown on the screen
+APP_ENV=production
+APP_DEBUG=false
+
 # Change the database settings
-# For MySQL, the following setting (the default)
+# Write only one DB_CONNECTION line.
+# mysql for MySQL, mariadb for MariaDB, sqlsrv for SQL Server
 DB_CONNECTION=mysql
-# For MariaDB, change to the following setting
-DB_CONNECTION=mariadb
-# For SQL Server, change to the following setting
-DB_CONNECTION=sqlsrv
 
 DB_HOST=127.0.0.1 #Database host name
-DB_PORT=3306 #Database port number
+DB_PORT=3306 #Database port number (the default of SQL Server is 1433)
 DB_DATABASE=homestead #Database name for Exment
 DB_USERNAME=homestead #Database user name for Exment
 DB_PASSWORD=secret #Database password for Exment
@@ -87,8 +90,8 @@ QUEUE_CONNECTION=sync
 
 # Optional items below --------------------
 
-# Add for https communication
-ADMIN_HTTPS=true
+# For https communication, remove the "# " at the start of the next line
+# ADMIN_HTTPS=true
 
 # Cost (rounds) of bcrypt password hashing. Optional: the default is 12.
 # OWASP recommends 10 or more. Set it only when you want to change the default.

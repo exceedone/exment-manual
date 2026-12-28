@@ -431,17 +431,20 @@ When the custom column type is "One-Line Text", what is entered can be checked w
 
 #### Regular expression example
 ~~~
-# Phone number  
-^0\d{2,3}-\d{1,4}-\d{4}$
+# Phone number (with hyphens, e.g. 03-1234-5678, 090-1234-5678, 0120-000-000)
+^0\d{1,4}-\d{1,4}-\d{3,4}$
+
+# Phone number (without hyphens, e.g. 0312345678, 09012345678)
+^0\d{9,10}$
 
 # Postal code  
 ^\d{3}-\d{4}$
 
 # Hiragana only
-^[ぁ-ん]+$
+^[ぁ-んー]+$
 
 # Katakana only
-^[ァ-ヴ]+$
+^[ァ-ヴー]+$
 ~~~
 
 
@@ -505,7 +508,7 @@ Note: we recommend putting in variables with the buttons in the right column of 
 | ${value:(column name)} | ${value:mitsumori_zeigaku} | Another value in the same table is set.<br />(Example: when the quotation amount ${value:mitsumori_zeigaku} is written for the quotation detail table, the value entered in the item "Quotation amount" is set)  |
 | ${select_table:(column name).(column name of the referenced table)} | ${select_table:client.client_shikiri} | For the column types "Select (From Table)", "User" and "Organization" in the same table, the value of a column of the referenced data is set.<br />(Example: when the "Contract information (contract)" table has a "Customer (client)" column that refers to the "Customer information (client)" table, with ${select_table:client.client_shikiri} the value entered in the customer wholesale rate (client_shikiri) of the "Customer information (client)" table is set)  |
 | ${parent:(column name)} | ${parent:mitsumori_value} | Another value of the parent table is set.<br />(Example: when the quotation table and the quotation detail table have a 1:n relation, and the quotation amount of the parent table column ${parent:mitsumori_value} is written for a column of the quotation detail table, the value of the column "Quotation amount" entered in the parent data "Quotation amount" is set)  |
-| ${sum:(child table name).(column name of the child table)} | ${sum:mitsumori_detail.mitsumori_zeigaku} | When there is a 1:n relation and the form enters parent and child data at the same time, the total of the values of the given column of the child table is set.<br />(Example: when the quotation table and the quotation detail table have a 1:n relation, and the quotation detail amount of the child table column ${sum:mitsumori_detail:mitsumori_zeigaku} is written for a column of the quotation table, the total of the values entered in the child data "Quotation amount" over all data is set)  |
+| ${sum:(child table name).(column name of the child table)} | ${sum:mitsumori_detail.mitsumori_zeigaku} | When there is a 1:n relation and the form enters parent and child data at the same time, the total of the values of the given column of the child table is set.<br />(Example: when the quotation table and the quotation detail table have a 1:n relation, and the quotation detail amount of the child table column ${sum:mitsumori_detail.mitsumori_zeigaku} is written for a column of the quotation table, the total of the values entered in the child data "Quotation amount" over all data is set)  |
 | ${count:(child table name)} | ${count:mitsumori_detail} | When there is a 1:n relation and the form enters parent and child data at the same time, the number of data of the child table is set.<br />(Example: when the quotation table and the quotation detail table have a 1:n relation, the number of data of the child table is set)  |
 
 

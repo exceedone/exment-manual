@@ -343,17 +343,20 @@ id,suuid,parent_id,parent_type,created_at,updated_at,deleted_at,created_user,upd
 
 #### 正则表达式的例子
 ~~~
-# 电话号码  
-^0\d{2,3}-\d{1,4}-\d{4}$
+# 电话号码（有连字符。例：03-1234-5678、090-1234-5678、0120-000-000）
+^0\d{1,4}-\d{1,4}-\d{3,4}$
+
+# 电话号码（无连字符。例：0312345678、09012345678）
+^0\d{9,10}$
 
 # 邮政编码  
 ^\d{3}-\d{4}$
 
 # 仅平假名
-^[ぁ-ん]+$
+^[ぁ-んー]+$
 
 # 仅片假名
-^[ァ-ヴ]+$
+^[ァ-ヴー]+$
 ~~~
 
 
@@ -417,7 +420,7 @@ id,suuid,parent_id,parent_type,created_at,updated_at,deleted_at,created_user,upd
 | ${value:(列名)} | ${value:mitsumori_zeigaku} | 设置同一个表内的其他值。<br />(例：对报价明细表填写报价额${value:mitsumori_zeigaku}时，会设置项目“报价额”中输入的值)  |
 | ${select_table:(列名).(引用的表的列名)} | ${select_table:client.client_shikiri} | 同一个表内的列类型为“从其他表中选择”“用户”“组织”时，设置引用的列的值。<br />(例：“合同信息(contract)”表中有“客户(client)”列，并引用“客户信息(client)”表时，设置${select_table:client.client_shikiri}，就会设置“客户信息(client)”表的客户折扣值(client_shikiri)中输入的值)  |
 | ${parent:(列名)} | ${parent:mitsumori_value} | 设置父表的其他值。<br />(例：报价表和报价明细表是 1:n 关联，对报价明细表的列填写父表列的报价额${parent:mitsumori_value}时，会设置父数据“报价额”中输入的列“报价额”的值)  |
-| ${sum:(子表名).(子表的列名)} | ${sum:mitsumori_detail.mitsumori_zeigaku} | 设置了 1:n 关联，并且是同时输入父子数据的表单时，设置子表中指定列的值的合计值。<br />(例：报价表和报价明细表是 1:n 关联，对报价表的列填写子表列的报价明细额${sum:mitsumori_detail:mitsumori_zeigaku}时，会设置子数据“报价额”的所有数据合计的值)  |
+| ${sum:(子表名).(子表的列名)} | ${sum:mitsumori_detail.mitsumori_zeigaku} | 设置了 1:n 关联，并且是同时输入父子数据的表单时，设置子表中指定列的值的合计值。<br />(例：报价表和报价明细表是 1:n 关联，对报价表的列填写子表列的报价明细额${sum:mitsumori_detail.mitsumori_zeigaku}时，会设置子数据“报价额”的所有数据合计的值)  |
 | ${count:(子表名)} | ${count:mitsumori_detail} | 设置了 1:n 关联，并且是同时输入父子数据的表单时，设置子表的条数。<br />(例：报价表和报价明细表是 1:n 关联时，设置子表的条数)  |
 
 

@@ -89,7 +89,7 @@ cron の設定画面が表示されるので、次の内容を記述します。
 ~~~
 
 ###以下の記述を追加
-(実行する分) (実行する時) * * * cd /(Exmentのルートディレクトリ); bash ExmentAutoUpdate.bash
+(実行する分) (実行する時) * * * cd /(Exmentのルートディレクトリ); bash ExmentAutoUpdate.bash >> storage/logs/ExmentAutoUpdate.log 2>&1
 # 例：パス/var/www/exment配下のExmentを、毎日3:00に実行する場合
 0 3 * * * cd /var/www/exment; bash ExmentAutoUpdate.bash >> storage/logs/ExmentAutoUpdate.log  2>&1
 ~~~

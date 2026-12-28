@@ -297,7 +297,7 @@ extension=zip
 
 
 
-### 初回インストール後、管理画面にアクセス時、「SQLSTATE[HY000][202] Permission denied」エラーが発生する
+### 初回インストール後、管理画面にアクセス時、「SQLSTATE[HY000][2002] Permission denied」エラーが発生する
 ApacheからMySQLにアクセスするときに、SELinux(Linuxのセキュリティ機能)の設定が必要になることがあります。  
 このエラーが発生した場合は、次のコマンドを実行してください。
 

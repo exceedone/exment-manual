@@ -54,9 +54,9 @@ Exment を新しいバージョンにアップデートする手順を説明し�
 | **7.2.15 以上** | 7.2 の中 | [ふつうのアップデート](/ja/update?id=ふつうのアップデート) |
 | **7.2.14 以前の 7.2** | 7.2 の中 | 最初の 1 回だけ[composer.json の修正手順](/ja/update_vs_upgrade?id=composer-json-の修正手順)。次からは[ふつうのアップデート](/ja/update?id=ふつうのアップデート) |
 | **7.2.x** | 7.3 | <span class="red bold">[v7.3 へのアップデート](/ja/update/v7_3_0)</span> |
-| **7.0.x・7.1.x** | 7.0.10・7.1.7 | 下記の「B. コマンドで行う」の 4 行か、[リリースノート](/ja/release_note)の v7.0.10・v7.1.7 のコマンドか、下記の「D. zip で差しかえる」 |
+| **7.0.x・7.1.x** | 7.0・7.1 の中の最新の版 | 下記の「B. コマンドで行う」の 4 行か、[リリースノート](/ja/release_note)のその版のコマンドか、下記の「D. zip で差しかえる」 |
 | **7.0.x・7.1.x** | 7.2 | [ふつうのアップデート](/ja/update?id=ふつうのアップデート)。7.3 へは、7.2 にしたあとで、上の「7.2.x」の行のとおりに上げます |
-| **6.2.x** | 6.2.24 | [リリースノート](/ja/release_note)の v6.2.24 のコマンドか、下記の「D. zip で差しかえる」 |
+| **6.2.x** | 6.2 の中の最新の版 | [リリースノート](/ja/release_note)のその版のコマンドか、下記の「D. zip で差しかえる」 |
 | **6.x 以下** | 7 | 先に[古い版から上げるとき](/ja/update?id=古い版から上げるとき)の手順 |
 
 **気をつけること**
@@ -178,12 +178,12 @@ php artisan exment:update
 **6.2 のサイト**は、次の 3 行です。`-W` は付けません。名前を書かない `composer update` も使いません。
 
 ~~~
-composer require --no-update "exceedone/exment:~6.2.0"
+composer require --no-update "exceedone/exment:~6.2.24"
 composer update exceedone/exment exceedone/laravel-admin
 php artisan exment:update
 ~~~
 
-- composer.json に `aacotroneo/laravel-saml2` が残っているサイトは、[リリースノート](/ja/release_note)の v6.2.24 にある、そのサイト用の手順を使ってください。
+- composer.json に `aacotroneo/laravel-saml2` が残っているサイトは、[リリースノート](/ja/release_note)の、6.2 の最新の版の所にある、そのサイト用の手順を使ってください。
 - 6.2 の本番のサイト（APP_ENV=production）では、`php artisan exment:update` が「Are you sure you want to run this command?」と聞きます。はじめは No なので、y を押して「● Yes」になったのを見てから Enter を押してください。そのまま Enter を押すと「Command cancelled.」と出て、データベースは更新されません（そのときは、もう一度実行してください）。cron など、端末のない所では、聞かずに「Command cancelled.」と出て、データベースは更新されません（終わりのコードは 0 です）。そのときは、続けて `php artisan migrate --force` を実行してください。
 
 どの場合も、最後に 2 つ確かめてください。`php artisan migrate:status` に Pending がないこと（版だけを見ても、データベースが更新されたかは分かりません）と、`composer show exceedone/exment` の版です。その系列のいちばん新しい版になっていないときは、その版の[リリースノート](/ja/release_note)をご覧ください。
@@ -204,7 +204,7 @@ php artisan exment:update
 - 自動アップデートでアップデートできるのは、「ふつうのアップデート」の範囲のみです。**v6 から v7 のような、メジャーバージョンをまたぐアップデートはできません**。詳しくは、下記の「[版の番号と、上がる範囲](/ja/update?id=版の番号と、上がる範囲)」をご覧ください。
 
 #### D. zip で差しかえる（composer のコマンドを使えないとき）
-zip で入れたサイトは、バックアップを取ってから次のとおりにします。使う zip は、今の版の系列のものです（6.2 のサイトは `exment_v6_2_23.zip` など。[ダウンロード](https://exment.net/download/)の表をご覧ください）。
+zip で入れたサイトは、バックアップを取ってから次のとおりにします。使う zip は、今の版の系列のものです（6.2 のサイトは、6.2 の最新の zip です。ファイルは、[ダウンロード](https://exment.net/download/)の表で、お使いの系列の行から選んでください）。
 
 <span class="red bold">今のフォルダーの上にも、となりにも展開しないでください（zip の中の `.env` で、データベースの設定と `APP_KEY` が置きかわります。zip の中のフォルダーの名前は `exment` なので、となりで展開しても上書きになります）。</span>
 
@@ -345,7 +345,7 @@ Exment のバージョン番号は、「メジャー . マイナー . パッチ�
 |---|---|
 | `composer update` で新しいバージョンが見つからない | 公開直後は、10〜20 分待ってからもう一度実行します |
 | Xserver で `composer update` が止まる | `composer update --ignore-platform-reqs` を使用します（上記の「レンタルサーバー（Xserver など）のとき」） |
-| v6.2 のサイトで、`composer update` が止まる（新しい Composer のセキュリティの情報）、または版が上がらない（公式の zip など） | `composer require --no-update "exceedone/exment:~6.2.24"`、`composer update exceedone/exment exceedone/laravel-admin`、`php artisan exment:update` を実行します（`-W` は付けません）。`aacotroneo/laravel-saml2` が残っているサイト、Composer 2.9.0・2.9.1、zip で入れかえるときの注意は、[リリースノート](/ja/release_note)の v6.2.23 をご覧ください |
+| v6.2 のサイトで、`composer update` が止まる（新しい Composer のセキュリティの情報）、または版が上がらない（公式の zip など） | `composer require --no-update "exceedone/exment:~6.2.24"`、`composer update exceedone/exment exceedone/laravel-admin`、`php artisan exment:update` を実行します（`-W` は付けません）。`aacotroneo/laravel-saml2` が残っているサイト、Composer 2.9.0・2.9.1、zip で入れかえるときの注意は、[リリースノート](/ja/release_note)の、6.2 の最新の版の所をご覧ください |
 | アップデート後、画面のレイアウトが崩れる | ブラウザーで Ctrl+F5 を押します |
 | アップデート後、エラーで画面が開かない | [トラブルシューティング](/ja/troubleshooting)をご覧ください。エラーの詳細は `storage/logs/laravel.log` に記録されます |
 | バージョンが上がらない（v6 のまま など） | メジャーバージョンをまたぐ場合は、[古い版から上げるとき](/ja/update?id=古い版から上げるとき)の手順が必要です |

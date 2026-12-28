@@ -51,26 +51,29 @@ composer config audit.ignore PKSA-2q83-1815-s24b
 | DB_CONNECTION | 您使用的数据库是 MySQL、MariaDB 还是 SQL Server，值不同 |
 | 表名前缀（DB_PREFIX） | 不能使用。请保持为空（`config/database.php` 中的 `prefix` 也一样） |
 | APP_TIMEZONE、APP_LOCALE | 语言和时区。请在安装之前填入值 |
+| APP_ENV、APP_DEBUG | 实际使用的站点（正式环境），请设为 `APP_ENV=production`、`APP_DEBUG=false`。如果保持 `APP_DEBUG=true`，出错时会在画面上显示错误的详细内容 |
 | SESSION_DRIVER、CACHE_STORE、QUEUE_CONNECTION | 会话、缓存、队列的设置。请改成下面的值（理由请看紧接着的说明） |
 
 - 在 Laravel12 中，会话、缓存、队列的初始值是“database”。保持这样的话，在安装之前打开页面时会出错。另外，发送邮件等通知会一直积压在队列中，不被执行。
 - 为了与 v6.x 以前（Laravel10）的动作相同，请改成下面的值。使用队列时，请参考[延迟执行通知处理](/zh/additional_queue)。
+- 下面的例子是 MySQL 的情况。请把 `APP_URL` 和以 `DB_` 开头的值改成符合您环境的值。`.env` 中已有同名的行时，请更改那一行（行首有 `#` 时，去掉 `#`）。
 
 ~~~
 # 以下是必须设置的项目 --------------------
 #基本设置
 APP_URL=http://XXXX.com #访问这个站点的 URL。不需要 "admin"
 
+# 正式站点的设置。不在画面上显示错误的详细内容
+APP_ENV=production
+APP_DEBUG=false
+
 # 更改数据库的设置值
-# MySQL 时，用下面的设置值（这是默认值）
+# DB_CONNECTION 只写 1 行。
+# MySQL 时写 mysql，MariaDB 时写 mariadb，SQL Server 时写 sqlsrv
 DB_CONNECTION=mysql
-# MariaDB 时，改成下面的设置值
-DB_CONNECTION=mariadb
-# SQL Server 时，改成下面的设置值
-DB_CONNECTION=sqlsrv
 
 DB_HOST=127.0.0.1 #数据库的主机名
-DB_PORT=3306 #数据库的端口号
+DB_PORT=3306 #数据库的端口号（SQL Server 的默认值是 1433）
 DB_DATABASE=homestead #Exment 用的数据库名
 DB_USERNAME=homestead #Exment 用数据库的用户名
 DB_PASSWORD=secret #Exment 用数据库的密码
@@ -87,8 +90,8 @@ QUEUE_CONNECTION=sync
 
 # 以下是可选的设置项目 --------------------
 
-# https 通信时添加
-ADMIN_HTTPS=true
+# https 通信时，去掉下一行开头的“# ”
+# ADMIN_HTTPS=true
 
 # 密码哈希（bcrypt）的计算成本（轮数）。可选设置，默认值是 12。
 # OWASP 推荐 10 以上。只在想更改默认值时设置。

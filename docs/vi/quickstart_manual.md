@@ -51,26 +51,29 @@ Mở ".env" rồi thêm, sửa các nội dung dưới đây.
 | DB_CONNECTION | Giá trị khác nhau tùy theo cơ sở dữ liệu bạn dùng là MySQL, MariaDB hay SQL Server |
 | Tiền tố của tên bảng (DB_PREFIX) | Không dùng được. Hãy để trống (`prefix` trong `config/database.php` cũng vậy) |
 | APP_TIMEZONE, APP_LOCALE | Ngôn ngữ và múi giờ. Hãy nhập giá trị trước khi cài đặt |
+| APP_ENV, APP_DEBUG | Với trang đang dùng thật (môi trường chính thức), hãy đặt `APP_ENV=production` và `APP_DEBUG=false`. Nếu để `APP_DEBUG=true`, khi có lỗi, nội dung chi tiết của lỗi sẽ hiển thị trên màn hình |
 | SESSION_DRIVER, CACHE_STORE, QUEUE_CONNECTION | Thiết lập session, cache và hàng đợi. Hãy đổi thành các giá trị ở dưới (lý do xem ngay bên dưới) |
 
 - Trong Laravel12, giá trị ban đầu của session, cache và hàng đợi là "database". Nếu để nguyên, lỗi sẽ xuất hiện khi mở màn hình trước lúc cài đặt. Ngoài ra, các thông báo như gửi email sẽ nằm lại trong hàng đợi và không được thực hiện.
 - Để hoạt động giống v6.x trở về trước (Laravel10), hãy đổi thành các giá trị ở dưới. Nếu dùng hàng đợi, vui lòng tham khảo [Thực thi trễ xử lý thông báo](/vi/additional_queue).
+- Ví dụ dưới đây dành cho MySQL. Hãy sửa `APP_URL` và các giá trị bắt đầu bằng `DB_` cho phù hợp với môi trường của bạn. Nếu `.env` đã có dòng cùng tên, hãy sửa dòng đó (nếu đầu dòng có `#`, hãy bỏ `#`).
 
 ~~~
 # Dưới đây là các mục thiết lập bắt buộc --------------------
 #Thiết lập cơ bản
 APP_URL=http://XXXX.com #URL để truy cập site đó. Không cần "admin"
 
+# Thiết lập cho trang chính thức. Không hiển thị nội dung chi tiết của lỗi trên màn hình
+APP_ENV=production
+APP_DEBUG=false
+
 # Đổi giá trị thiết lập cơ sở dữ liệu
-# Với MySQL, dùng giá trị sau (giá trị mặc định)
+# Chỉ viết một dòng DB_CONNECTION.
+# MySQL dùng mysql, MariaDB dùng mariadb, SQL Server dùng sqlsrv
 DB_CONNECTION=mysql
-# Với MariaDB, sửa thành giá trị sau
-DB_CONNECTION=mariadb
-# Với SQL Server, sửa thành giá trị sau
-DB_CONNECTION=sqlsrv
 
 DB_HOST=127.0.0.1 #Tên máy chủ của cơ sở dữ liệu
-DB_PORT=3306 #Số cổng của cơ sở dữ liệu
+DB_PORT=3306 #Số cổng của cơ sở dữ liệu (giá trị mặc định của SQL Server là 1433)
 DB_DATABASE=homestead #Tên cơ sở dữ liệu dùng cho Exment
 DB_USERNAME=homestead #Tên người dùng của cơ sở dữ liệu dùng cho Exment
 DB_PASSWORD=secret #Mật khẩu của cơ sở dữ liệu dùng cho Exment
@@ -87,8 +90,8 @@ QUEUE_CONNECTION=sync
 
 # Dưới đây là các mục thiết lập tùy chọn --------------------
 
-# Thêm khi dùng kết nối https
-ADMIN_HTTPS=true
+# Khi dùng kết nối https, bỏ "# " ở đầu dòng tiếp theo
+# ADMIN_HTTPS=true
 
 # Chi phí tính toán (số vòng) của việc băm mật khẩu (bcrypt). Là thiết lập tùy chọn, giá trị mặc định là 12.
 # OWASP khuyến nghị từ 10 trở lên. Chỉ thiết lập khi muốn đổi giá trị mặc định.

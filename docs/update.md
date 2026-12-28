@@ -54,9 +54,9 @@ Find the row of your current version in the table first.
 | **7.2.15 or later** | Within 7.2 | [The usual update](/update?id=The-usual-update) |
 | **7.2.14 or earlier 7.2** | Within 7.2 | Once, the first time: [Fix composer.json](/update_vs_upgrade?id=fix-composer-json). After that, [the usual update](/update?id=The-usual-update) |
 | **7.2.x** | 7.3 | <span class="red bold">[Update to v7.3](/update/v7_3_0)</span> |
-| **7.0.x, 7.1.x** | 7.0.10, 7.1.7 | The four lines in "B. By commands" below, the commands of v7.0.10 or v7.1.7 in the [release notes](/release_note), or "D. Replacing the files with the zip" below |
+| **7.0.x, 7.1.x** | The newest version of 7.0 or 7.1 | The four lines in "B. By commands" below, the commands of that version in the [release notes](/release_note), or "D. Replacing the files with the zip" below |
 | **7.0.x, 7.1.x** | 7.2 | [The usual update](/update?id=The-usual-update). To reach 7.3, update to 7.2 first, then follow the "7.2.x" row above |
-| **6.2.x** | 6.2.24 | The commands of v6.2.24 in the [release notes](/release_note), or "D. Replacing the files with the zip" below |
+| **6.2.x** | The newest version of 6.2 | The commands of that version in the [release notes](/release_note), or "D. Replacing the files with the zip" below |
 | **6.x or lower** | 7 | First the steps in [Updating from an old version](/update?id=Updating-from-an-old-version) |
 
 **Points to note**
@@ -183,7 +183,7 @@ composer update exceedone/exment exceedone/laravel-admin
 php artisan exment:update
 ~~~
 
-- Sites that still have `aacotroneo/laravel-saml2` in composer.json: use the steps for them in the [release notes](/release_note) of v6.2.24.
+- Sites that still have `aacotroneo/laravel-saml2` in composer.json: use the steps for them in the [release notes](/release_note) of the newest version of 6.2.
 - On a production site (APP_ENV=production) with Exment 6.2, `php artisan exment:update` asks "Are you sure you want to run this command?". No is preselected: press y, see that it shows "● Yes", then Enter. With Enter alone it says "Command cancelled." and the database is not updated: run it again then. Without a terminal (cron, for example) it does not ask: it says "Command cancelled." and the database is not updated (the exit code is 0). In that case, run `php artisan migrate --force` right after it.
 
 In all cases, check two things at the end: `php artisan migrate:status` shows nothing Pending (the version alone does not show whether the database was updated), and `composer show exceedone/exment` shows the version. If it is not the newest one of your line, see the [release notes](/release_note) of that version.
@@ -204,7 +204,7 @@ Every day it checks for a new version and, when there is one, runs the update ba
 - The auto update only goes as far as the usual update. **It does not cross a major version, such as v6 to v7**. See "[Version numbers and how far an update goes](/update?id=Version-numbers-and-how-far-an-update-goes)" below.
 
 #### D. Replacing the files with the zip (when commands of composer cannot be used)
-Sites installed from the zip: take a backup first, then do as follows. Use the zip of the series of your present version (for a 6.2 site `exment_v6_2_23.zip` and so on; see the table of the [download page](https://exment.net/download/)).
+Sites installed from the zip: take a backup first, then do as follows. Use the zip of the series of your present version (for a 6.2 site, the newest zip of 6.2; choose the file from the row of your series in the table of the [download page](https://exment.net/download/)).
 
 <span class="red bold">Do not unpack it over the present folder, nor next to it (the `.env` in the zip would replace the database settings and `APP_KEY`; the folder in the zip is called `exment`, so unpacking it next to the present folder overwrites it too).</span>
 
@@ -348,7 +348,7 @@ An Exment version is "major . minor . patch" (for example v7.1.0). Which number 
 |---|---|
 | `composer update` does not find the new version | Right after a release, wait 10 to 20 minutes and run it again |
 | `composer update` stops on Xserver | Use `composer update --ignore-platform-reqs` (see "On a rental server (Xserver, etc.)" above) |
-| On a v6.2 site, `composer update` stops (security advisories, newer versions of Composer), or the version does not change (the official zip) | Run `composer require --no-update "exceedone/exment:~6.2.24"`, `composer update exceedone/exment exceedone/laravel-admin`, then `php artisan exment:update` (without `-W`). For sites that still have `aacotroneo/laravel-saml2`, Composer 2.9.0 and 2.9.1, and the zip, see v6.2.23 in the [release notes](/release_note) |
+| On a v6.2 site, `composer update` stops (security advisories, newer versions of Composer), or the version does not change (the official zip) | Run `composer require --no-update "exceedone/exment:~6.2.0"`, `composer update exceedone/exment exceedone/laravel-admin`, then `php artisan exment:update` (without `-W`). For sites that still have `aacotroneo/laravel-saml2`, Composer 2.9.0 and 2.9.1, and the zip, see the newest version of 6.2 in the [release notes](/release_note) |
 | The screens look broken after the update | Press Ctrl+F5 in the browser |
 | An error after the update; the site does not open | [Troubleshooting](/troubleshooting). The details of the error are in `storage/logs/laravel.log` |
 | The version does not go up (stays on v6 and so on) | A major version change needs the steps of [Updating from an old version](/update?id=updating-from-an-old-version) |

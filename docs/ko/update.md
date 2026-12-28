@@ -144,12 +144,12 @@ php artisan exment:update
 **6.2 사이트**는 다음 3줄입니다. `-W`는 붙이지 않습니다. 패키지 이름을 쓰지 않는 `composer update`도 사용하지 않습니다.
 
 ~~~
-composer require --no-update "exceedone/exment:~6.2.0"
+composer require --no-update "exceedone/exment:~6.2.24"
 composer update exceedone/exment exceedone/laravel-admin
 php artisan exment:update
 ~~~
 
-- composer.json에 `aacotroneo/laravel-saml2`가 남아 있는 사이트는 v6.2.24 [릴리스 노트](/release_note)(영어)에 있는 해당 사이트용 절차를 사용하십시오.
+- composer.json에 `aacotroneo/laravel-saml2`가 남아 있는 사이트는 6.2 최신 버전의 [릴리스 노트](/release_note)(영어)에 있는 해당 사이트용 절차를 사용하십시오.
 - 6.2의 운영 사이트(APP_ENV=production)에서는 `php artisan exment:update`가 "Are you sure you want to run this command?"라고 묻습니다. 처음에는 No가 선택되어 있으므로 y를 눌러 "● Yes"가 된 것을 확인한 뒤 Enter를 누르십시오. 그대로 Enter를 누르면 "Command cancelled."라고 나오고 데이터베이스는 업데이트되지 않습니다(그때는 다시 실행하십시오). cron 등 터미널이 없는 곳에서는 묻지 않고 "Command cancelled."라고 나오며 데이터베이스는 업데이트되지 않습니다(종료 코드는 0입니다). 그때는 이어서 `php artisan migrate --force`를 실행하십시오.
 
 어느 경우든 마지막에 두 가지를 확인하십시오. `php artisan migrate:status`에 Pending이 없는 것(버전만으로는 데이터베이스가 업데이트되었는지 알 수 없습니다)과 `composer show exceedone/exment`의 버전입니다. 해당 계열의 최신 버전이 아니면 그 버전의 [릴리스 노트](/release_note)(영어)를 보십시오.
@@ -170,7 +170,7 @@ php artisan exment:update
 - 자동 업데이트로 올라가는 것은 "일반 업데이트"로 올라가는 범위뿐입니다. **v6에서 v7과 같은 큰 버전의 경계는 올라가지 않습니다**. 자세한 내용은 아래의 "[버전 번호와 올라가는 범위](/ko/update?id=버전-번호와-올라가는-범위)"를 보십시오.
 
 #### D. zip으로 교체한다(composer 명령을 쓸 수 없을 때)
-zip으로 설치한 사이트는 먼저 백업한 뒤 다음과 같이 합니다(지금 버전 계열의 zip, 예: 6.2 사이트는 `exment_v6_2_23.zip`. [다운로드](https://exment.net/download/)를 보세요).
+zip으로 설치한 사이트는 먼저 백업한 뒤 다음과 같이 합니다(지금 버전 계열의 zip을 씁니다. 6.2 사이트는 6.2의 최신 zip입니다. 파일은 [다운로드](https://exment.net/download/)의 표에서 사용 중인 계열의 행에서 고르십시오).
 
 <span class="red bold">지금 폴더 위에도, 옆에도 압축을 풀지 마십시오(zip 안의 `.env`로 데이터베이스 설정과 `APP_KEY`가 바뀝니다. zip 안의 폴더 이름이 `exment`이므로 옆에 풀어도 덮어쓰게 됩니다).</span>
 

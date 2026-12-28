@@ -51,26 +51,29 @@ composer config audit.ignore PKSA-2q83-1815-s24b
 | DB_CONNECTION | お使いのデータベース（MySQL・MariaDB・SQL Server）によって、値が異なります |
 | テーブル名の接頭辞（DB_PREFIX） | 使えません。空のままにしてください（`config/database.php` の `prefix` も同じです） |
 | APP_TIMEZONE、APP_LOCALE | 言語とタイムゾーンです。インストール前に設定してください |
+| APP_ENV、APP_DEBUG | 実際に使うサイト（本番）では、`APP_ENV=production`・`APP_DEBUG=false` にします。`APP_DEBUG=true` のままだと、エラーのときに、エラーの詳しい内容が画面に表示されます |
 | SESSION_DRIVER、CACHE_STORE、QUEUE_CONNECTION | セッション・キャッシュ・キューの設定です。以下の値に変更してください（理由は、表の下をご覧ください） |
 
 - Laravel12 では、セッション・キャッシュ・キューの初期値が「database」になっています。このままでは、インストール前に画面を開いたときにエラーが発生します。また、メール送信などの通知がキューに溜まったまま実行されません。
 - v6.x以前(Laravel10)と同じ動作にするため、以下の値に変更してください。キューを使う場合は、[通知処理の遅延実行](/ja/additional_queue)をご参照ください。
+- 次の例は、MySQL の場合です。`APP_URL` と `DB_` で始まる値を、お使いの環境に合わせて書きかえてください。`.env` に同じ名前の行があるときは、その行を書きかえます（行のはじめに `#` があるときは、`#` を取ります）。
 
 ~~~
 # 以下、必須設定項目 --------------------
 #基本設定
 APP_URL=http://XXXX.com #そのサイトにアクセスするURL。"admin"は不要
 
+# 本番のサイトの設定。エラーの詳しい内容を画面に出しません
+APP_ENV=production
+APP_DEBUG=false
+
 # データベースの設定値変更
-# MySQLの場合、以下の設定値（既定値です）
+# DB_CONNECTION は、1 行だけ書きます。
+# MySQLの場合は mysql、MariaDBの場合は mariadb、SQL Serverの場合は sqlsrv
 DB_CONNECTION=mysql
-# MariaDBの場合、以下の設定値に修正します
-DB_CONNECTION=mariadb
-# SQL Serverの場合、以下の設定値に修正します
-DB_CONNECTION=sqlsrv
 
 DB_HOST=127.0.0.1 #データベースのホスト名
-DB_PORT=3306 #データベースのポート番号
+DB_PORT=3306 #データベースのポート番号（SQL Serverの既定値は1433）
 DB_DATABASE=homestead #データベースのExment用データベース名
 DB_USERNAME=homestead #データベースのExment用データベースのユーザー名
 DB_PASSWORD=secret #データベースのExment用データベースのパスワード
@@ -87,8 +90,8 @@ QUEUE_CONNECTION=sync
 
 # 以下、任意設定項目 --------------------
 
-# https通信の場合に追加
-ADMIN_HTTPS=true
+# https通信の場合は、次の行のはじめの「# 」を取ります
+# ADMIN_HTTPS=true
 
 # パスワードのハッシュ化(bcrypt)の計算コスト(ラウンド数)。任意設定で、既定値は12です。
 # OWASPは10以上を推奨しています。既定値を変更したい場合のみ設定してください。

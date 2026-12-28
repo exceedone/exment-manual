@@ -343,17 +343,20 @@ Cuando el tipo de columna personalizada es «Texto de una línea», puede compro
 
 #### Ejemplos de expresiones regulares
 ~~~
-# Número de teléfono  
-^0\d{2,3}-\d{1,4}-\d{4}$
+# Número de teléfono (con guiones, p. ej. 03-1234-5678, 090-1234-5678, 0120-000-000)
+^0\d{1,4}-\d{1,4}-\d{3,4}$
+
+# Número de teléfono (sin guiones, p. ej. 0312345678, 09012345678)
+^0\d{9,10}$
 
 # Código postal  
 ^\d{3}-\d{4}$
 
 # Solo hiragana
-^[ぁ-ん]+$
+^[ぁ-んー]+$
 
 # Solo katakana
-^[ァ-ヴ]+$
+^[ァ-ヴー]+$
 ~~~
 
 
@@ -417,7 +420,7 @@ Al introducir los campos en la pantalla de entrada de datos, se calcula automát
 | ${value:(nombre de la columna)} | ${value:mitsumori_zeigaku} | Se pone otro valor de la misma tabla.<br />(Ejemplo: si en la tabla de detalle del presupuesto escribe el importe del presupuesto ${value:mitsumori_zeigaku}, se pone el valor introducido en el campo «Importe del presupuesto»)  |
 | ${select_table:(nombre de la columna).(nombre de la columna de la tabla referenciada)} | ${select_table:client.client_shikiri} | En las columnas de la misma tabla de tipo «Selección (desde tabla)», «Usuario» u «Organización», se pone el valor de la columna referenciada.<br />(Ejemplo: si la tabla «Contratos (contract)» tiene una columna «Cliente (client)» que referencia la tabla «Datos de clientes (client)», al poner ${select_table:client.client_shikiri} se pone el valor introducido en el precio de venta al cliente (client_shikiri) de la tabla «Datos de clientes (client)»)  |
 | ${parent:(nombre de la columna)} | ${parent:mitsumori_value} | Se pone otro valor de la tabla padre.<br />(Ejemplo: si la tabla de presupuestos y la tabla de detalle del presupuesto tienen una relación 1:n y en una columna de la tabla de detalle escribe el importe del presupuesto de la tabla padre ${parent:mitsumori_value}, se pone el valor de la columna «Importe del presupuesto» introducido en el dato padre)  |
-| ${sum:(nombre de la tabla hija).(nombre de la columna de la tabla hija)} | ${sum:mitsumori_detail.mitsumori_zeigaku} | Cuando hay una relación 1:n y el formulario permite introducir a la vez los datos padre e hijo, se pone la suma de los valores de la columna indicada de la tabla hija.<br />(Ejemplo: si la tabla de presupuestos y la tabla de detalle del presupuesto tienen una relación 1:n y en una columna de la tabla de presupuestos escribe el importe del detalle de la tabla hija ${sum:mitsumori_detail:mitsumori_zeigaku}, se pone la suma de los valores introducidos en «Importe del presupuesto» de todos los datos hijo)  |
+| ${sum:(nombre de la tabla hija).(nombre de la columna de la tabla hija)} | ${sum:mitsumori_detail.mitsumori_zeigaku} | Cuando hay una relación 1:n y el formulario permite introducir a la vez los datos padre e hijo, se pone la suma de los valores de la columna indicada de la tabla hija.<br />(Ejemplo: si la tabla de presupuestos y la tabla de detalle del presupuesto tienen una relación 1:n y en una columna de la tabla de presupuestos escribe el importe del detalle de la tabla hija ${sum:mitsumori_detail.mitsumori_zeigaku}, se pone la suma de los valores introducidos en «Importe del presupuesto» de todos los datos hijo)  |
 | ${count:(nombre de la tabla hija)} | ${count:mitsumori_detail} | Cuando hay una relación 1:n y el formulario permite introducir a la vez los datos padre e hijo, se pone el número de datos de la tabla hija.<br />(Ejemplo: si la tabla de presupuestos y la tabla de detalle del presupuesto tienen una relación 1:n, se pone el número de datos de la tabla hija)  |
 
 

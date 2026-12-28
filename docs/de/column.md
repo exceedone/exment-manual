@@ -343,17 +343,20 @@ Beim Spaltentyp „Einzeiliger Text“ lässt sich die Eingabe mit einem regulä
 
 #### Beispiele für reguläre Ausdrücke
 ~~~
-# Telefonnummer  
-^0\d{2,3}-\d{1,4}-\d{4}$
+# Telefonnummer (mit Bindestrichen, z. B. 03-1234-5678, 090-1234-5678, 0120-000-000)
+^0\d{1,4}-\d{1,4}-\d{3,4}$
+
+# Telefonnummer (ohne Bindestriche, z. B. 0312345678, 09012345678)
+^0\d{9,10}$
 
 # Postleitzahl  
 ^\d{3}-\d{4}$
 
 # Nur Hiragana
-^[ぁ-ん]+$
+^[ぁ-んー]+$
 
 # Nur Katakana
-^[ァ-ヴ]+$
+^[ァ-ヴー]+$
 ~~~
 
 
@@ -417,7 +420,7 @@ Wenn Sie im Eingabebildschirm der Daten die Felder ausfüllen, wird automatisch 
 | ${value:(Spaltenname)} | ${value:mitsumori_zeigaku} | Ein anderer Wert derselben Tabelle wird eingesetzt.<br />(Beispiel: Wenn Sie in der Tabelle der Angebotspositionen den Angebotsbetrag ${value:mitsumori_zeigaku} schreiben, wird der Wert eingesetzt, der im Feld „Angebotsbetrag“ steht)  |
 | ${select_table:(Spaltenname).(Spaltenname der referenzierten Tabelle)} | ${select_table:client.client_shikiri} | Bei Spalten derselben Tabelle mit dem Spaltentyp „Auswahl (aus Tabelle)“, „Benutzer“ oder „Organisation“ wird der Wert der referenzierten Spalte eingesetzt.<br />(Beispiel: Die Tabelle „Vertragsinformationen (contract)“ hat die Spalte „Kunde (client)“, die auf die Tabelle „Kundeninformationen (client)“ verweist. Mit ${select_table:client.client_shikiri} wird der Wert eingesetzt, der im Händlerpreis des Kunden (client_shikiri) der Tabelle „Kundeninformationen (client)“ steht)  |
 | ${parent:(Spaltenname)} | ${parent:mitsumori_value} | Ein Wert der übergeordneten Tabelle wird eingesetzt.<br />(Beispiel: Die Tabelle der Angebote und die Tabelle der Angebotspositionen haben eine 1:n-Relation. Wenn Sie für eine Spalte der Tabelle der Angebotspositionen den Angebotsbetrag der übergeordneten Tabelle ${parent:mitsumori_value} schreiben, wird der Wert der Spalte „Angebotsbetrag“ eingesetzt, der in den übergeordneten Daten steht)  |
-| ${sum:(Name der untergeordneten Tabelle).(Spaltenname der untergeordneten Tabelle)} | ${sum:mitsumori_detail.mitsumori_zeigaku} | Bei einer 1:n-Relation und einem Formular, in dem über- und untergeordnete Daten zugleich eingegeben werden, wird die Summe der Werte der angegebenen Spalte der untergeordneten Tabelle eingesetzt.<br />(Beispiel: Die Tabelle der Angebote und die Tabelle der Angebotspositionen haben eine 1:n-Relation. Wenn Sie für eine Spalte der Tabelle der Angebote den Positionsbetrag der untergeordneten Tabelle ${sum:mitsumori_detail:mitsumori_zeigaku} schreiben, wird die Summe der Werte „Angebotsbetrag“ aller untergeordneten Daten eingesetzt)  |
+| ${sum:(Name der untergeordneten Tabelle).(Spaltenname der untergeordneten Tabelle)} | ${sum:mitsumori_detail.mitsumori_zeigaku} | Bei einer 1:n-Relation und einem Formular, in dem über- und untergeordnete Daten zugleich eingegeben werden, wird die Summe der Werte der angegebenen Spalte der untergeordneten Tabelle eingesetzt.<br />(Beispiel: Die Tabelle der Angebote und die Tabelle der Angebotspositionen haben eine 1:n-Relation. Wenn Sie für eine Spalte der Tabelle der Angebote den Positionsbetrag der untergeordneten Tabelle ${sum:mitsumori_detail.mitsumori_zeigaku} schreiben, wird die Summe der Werte „Angebotsbetrag“ aller untergeordneten Daten eingesetzt)  |
 | ${count:(Name der untergeordneten Tabelle)} | ${count:mitsumori_detail} | Bei einer 1:n-Relation und einem Formular, in dem über- und untergeordnete Daten zugleich eingegeben werden, wird die Anzahl der Einträge der untergeordneten Tabelle eingesetzt.<br />(Beispiel: Wenn die Tabelle der Angebote und die Tabelle der Angebotspositionen eine 1:n-Relation haben, wird die Anzahl der Einträge der untergeordneten Tabelle eingesetzt)  |
 
 

@@ -224,6 +224,14 @@ Im PHP-Image von docker-exment sind `mysql` und `mysqldump` der MariaDB-Client. 
 ## Wiederherstellen
 Es gibt 2 Wege, Daten wiederherzustellen: „Aus der Sicherungsliste wählen“ und „Hochladen“.  
 
+<span class="red bold">Bei der Wiederherstellung werden die aktuellen Daten durch die Daten zum Zeitpunkt der Sicherung ersetzt. Daten, die nach dieser Sicherung eingegeben oder geändert wurden, gehen verloren.</span>
+
+Gehen Sie vor der Wiederherstellung wie folgt vor.
+
+1. **Sichern Sie den aktuellen Stand.** Wenn etwas nicht klappt, können Sie diese Sicherung wiederherstellen und so zum aktuellen Stand zurückkehren.  
+Ab v7.3.0: Lassen Sie „Die aktuellen Daten sichern (empfohlen)“ auf der Seite der Wiederherstellung auf YES. Dann wird vor der Wiederherstellung automatisch eine Sicherung angelegt (der Dateiname ist „beforerestore“ mit Datum und Uhrzeit). In älteren Versionen führen Sie zuerst eine [manuelle Sicherung](/de/backup?id=Manuelle-Sicherung-ausführen) aus.
+2. **Prüfen Sie Name und Datum der Datei, die Sie wiederherstellen.**
+
 ### Hinweise zur Wiederherstellung
 - Wenn sich die Exment-Version zum Zeitpunkt der Sicherung von der jetzt installierten Exment-Version unterscheidet, muss die Datenbank nach der Wiederherstellung auf den neuesten Stand gebracht werden.  
 Beispiel: 
@@ -259,10 +267,12 @@ Nach der Wiederherstellung wird der Wartungsmodus automatisch beendet. Sollte de
 ### Aus der Sicherungsliste wählen
 Bei diesem Weg wählen Sie die Datei aus der Liste der früheren Sicherungen und stellen die Daten daraus wieder her.  
 
-- Klicken Sie in der Sicherungsliste auf den Link [Wiederherstellen].  
+- Prüfen Sie in der Sicherungsliste Name und Datum der Datei, die Sie wiederherstellen, und klicken Sie dann in dieser Zeile auf [Wiederherstellen].  
 ![Seite der Sicherung](../img/backup/restore1.png)  
 
-- Ein Bestätigungsdialog erscheint. Klicken Sie auf [Bestätigen] und warten Sie.  
+- Eine Bestätigung erscheint. Vergewissern Sie sich, dass die aktuellen Daten ersetzt werden dürfen, und folgen Sie den Anweisungen auf dem Bildschirm.  
+Ab v7.3.0 werden „Was ersetzt wird“ und „Die aktuellen Daten sichern (empfohlen)“ angezeigt. Prüfen Sie den Inhalt, geben Sie bei „Stichwort“ `restore me` ein und senden Sie das Formular ab.
+- Wenn die Wiederherstellung begonnen hat, warten Sie bitte.  
 **※ Die Wiederherstellung dauert sehr lange. Bitte warten Sie, ohne etwas zu bedienen.**
 ![Seite der Sicherung](../img/backup/restore2.png)  
 
@@ -277,7 +287,8 @@ Bei diesem Weg laden Sie eine Sicherung, die bei Ihnen (lokal) gespeichert ist, 
 - Klicken Sie oben rechts auf der Seite auf die Schaltfläche [Wiederherstellen].  
 ![Seite der Sicherung](../img/backup/restore4.png)  
 
-- Der Dialog zum Hochladen der Datei erscheint. Wählen Sie die lokal heruntergeladene Sicherungsdatei und klicken Sie auf „Absenden“.  
+- Der Dialog zum Hochladen der Datei erscheint. Wählen Sie die lokal heruntergeladene Sicherungsdatei. Prüfen Sie Name und Datum der Datei und klicken Sie auf „Absenden“.  
+Ab v7.3.0: Prüfen Sie vor dem Klick auf „Absenden“, dass „Die aktuellen Daten sichern (empfohlen)“ auf YES steht, und geben Sie bei „Stichwort“ `restore me` ein.  
 ![Seite der Sicherung](../img/backup/restore5.png)  
 
 - Warten Sie nach dem Klick auf die Schaltfläche „Absenden“.  

@@ -51,26 +51,29 @@ Abra ".env" y añada o cambie el contenido de abajo.
 | DB_CONNECTION | El valor cambia según la base de datos que use: MySQL, MariaDB o SQL Server |
 | Prefijo de los nombres de las tablas (DB_PREFIX) | No se puede usar. Déjelo vacío, también `prefix` en `config/database.php` |
 | APP_TIMEZONE, APP_LOCALE | Son el idioma y la zona horaria. Escriba los valores antes de la instalación |
+| APP_ENV, APP_DEBUG | En un sitio de uso real (producción), ponga `APP_ENV=production` y `APP_DEBUG=false`. Con `APP_DEBUG=true`, cuando hay un error se muestran sus detalles en la pantalla |
 | SESSION_DRIVER, CACHE_STORE, QUEUE_CONNECTION | Son la configuración de la sesión, la caché y la cola. Cámbielos a los valores de abajo (el motivo está justo debajo) |
 
 - En Laravel12, el valor inicial de la sesión, la caché y la cola es «database». Si lo deja así, aparece un error al abrir la pantalla antes de la instalación. Además, las notificaciones, como el envío de correo, se quedan en la cola y no se ejecutan.
 - Para que funcione igual que en v6.x o anterior (Laravel10), cámbielos a los valores de abajo. Si quiere usar la cola, consulte [Ejecución diferida de las notificaciones](/es/additional_queue).
+- El ejemplo siguiente es para MySQL. Cambie `APP_URL` y los valores que empiezan por `DB_` según su entorno. Si en `.env` ya hay una línea con el mismo nombre, cambie esa línea (si empieza por `#`, quite el `#`).
 
 ~~~
 # A partir de aquí, ajustes obligatorios --------------------
 #Configuración básica
 APP_URL=http://XXXX.com #URL con la que se accede al sitio. No hace falta "admin"
 
+# Configuración de un sitio de producción. No se muestran en la pantalla los detalles de los errores
+APP_ENV=production
+APP_DEBUG=false
+
 # Cambio de los valores de la base de datos
-# Para MySQL, el siguiente valor (es el valor predeterminado)
+# Escriba una sola línea DB_CONNECTION.
+# mysql para MySQL, mariadb para MariaDB, sqlsrv para SQL Server
 DB_CONNECTION=mysql
-# Para MariaDB, cámbielo al siguiente valor
-DB_CONNECTION=mariadb
-# Para SQL Server, cámbielo al siguiente valor
-DB_CONNECTION=sqlsrv
 
 DB_HOST=127.0.0.1 #Nombre del host de la base de datos
-DB_PORT=3306 #Número de puerto de la base de datos
+DB_PORT=3306 #Número de puerto de la base de datos (el valor predeterminado de SQL Server es 1433)
 DB_DATABASE=homestead #Nombre de la base de datos para Exment
 DB_USERNAME=homestead #Nombre de usuario de la base de datos para Exment
 DB_PASSWORD=secret #Contraseña de la base de datos para Exment
@@ -87,8 +90,8 @@ QUEUE_CONNECTION=sync
 
 # A partir de aquí, ajustes opcionales --------------------
 
-# Añadir si la comunicación es por https
-ADMIN_HTTPS=true
+# Si la comunicación es por https, quite el "# " del principio de la línea siguiente
+# ADMIN_HTTPS=true
 
 # Coste de cálculo (número de rondas) del hash de las contraseñas (bcrypt). Es opcional; el valor predeterminado es 12.
 # OWASP recomienda 10 o más. Configúrelo solo si quiere cambiar el valor predeterminado.
