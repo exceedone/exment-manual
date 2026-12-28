@@ -1,6 +1,8 @@
 # 이용자용 사이트 구축
 
-> **이 예제는 만드는 방법을 설명하기 위한 것입니다.** 이대로는 로그인하지 않은 사람도 데이터를 보고, 바꾸고, 삭제할 수 있습니다. 공개하기 전에 로그인 확인과, 보여도 되는 데이터의 조건을 넣으십시오.
+> **이 예제는 만드는 방법을 설명하기 위한 것입니다.** 이대로는 누구나 데이터를 추가하고, "표시 플래그"가 YES인 데이터를 바꾸거나 삭제할 수 있습니다. 공개하기 전에 로그인 확인을 넣으십시오.
+
+> 이미 이 페이지를 참고하여 사이트를 만든 경우에는, 만들기·편집·삭제 화면을 로그인한 사람만 사용할 수 있게 되어 있는지, 공개해도 되는 데이터만 표시하고 있는지 확인해 주십시오.
 
 개발하는 분을 위한 페이지입니다.  
 Exment에서는 엔드포인트(URL의 입구)를 바꾸어, Exment 사이트 외에 개발자가 직접 만든 일반 사용자용 사이트(이용자용 사이트)를 만들 수 있습니다.
@@ -30,6 +32,7 @@ Exment에서는 엔드포인트(URL의 입구)를 바꾸어, Exment 사이트 �
 | "/" | 이용자용 사이트 |
 
 - 이용자용 사이트를 "/"에 두려면 `.env`의 `ADMIN_ROUTE_PREFIX`를 "admin"으로 해 주십시오. v7.2.1 이후에 새로 설치한 환경은 기본적으로 Exment가 "/"에 있기 때문입니다. 자세한 내용은 [URL에 포함된 "admin"의 변경·삭제](/ko/additional_prefix)를 확인해 주십시오.
+- `.env`에 `EXMENT_MANAGE_ROUTE_PREFIX` 줄이 있으면, "/"를 열 때 Exment 화면으로 이동합니다. 이용자용 사이트를 "/"에 두려면 이 줄을 삭제한 다음 `php artisan config:clear`를 실행해 주십시오. 관리자 사이트의 URL이 바뀌므로 주의하십시오.
 
 ■엔드포인트 "/"
 ![이용자용 사이트 구축 화면](../ja/img/public_site/public_site2.png)
@@ -83,7 +86,9 @@ app/Http/Controllers 폴더에 IndexController.php를 만들고, 다음과 같�
 
 - CustomTable: Exment의 "사용자 정의 테이블"에 해당하는 Model입니다.
 - CustomTable::getEloquent('information')->getValueModel(): Exment의 테이블 데이터용 Model입니다. 사용자가 입력한 각 데이터를 나타냅니다.
+- `publicItems()`: 공개해도 되는 데이터만 가져오는 함수입니다. 목록·상세·편집·업데이트·삭제에서 모두 사용합니다.
 - `where('value->view_flg', '1')`: "표시 플래그"가 YES인 데이터만 가져오는 조건의 예입니다. 공개해도 되는 데이터만 나오도록, 조건은 사용하는 테이블에 맞게 바꾸십시오.
+- `withoutGlobalScope(CustomValueModelScope::class)`: Exment는 로그인하지 않은 사람에게는 데이터를 돌려주지 않습니다. 공개하기 위해 여기에서는 이 확인을 뺐습니다. **빼면 권한 확인도 없어집니다.** 보여도 되는 데이터의 조건(`where`)을 반드시 넣으십시오.
 
 ※그 밖의 컨트롤러 작성법은 [Laravel의 컨트롤러 설명(일본어)](https://readouble.com/laravel/8.x/ja/controllers.html)을 확인해 주십시오.
 
@@ -95,15 +100,20 @@ namespace App\Http\Controllers;
 use Illuminate\Routing\Controller as BaseController;
 use Illuminate\Http\Request;
 use Exceedone\Exment\Model\CustomTable;
+use Exceedone\Exment\Model\CustomValueModelScope;
 
 class IndexController extends BaseController
 {
+    // 공개해도 되는 데이터(표시 플래그가 YES)만 가져오기
+    protected function publicItems(){
+        return CustomTable::getEloquent('information')->getValueModel()
+            ->withoutGlobalScope(CustomValueModelScope::class)
+            ->where('value->view_flg', '1');
+    }
+
     //목록 화면
     public function index(Request $request){
-        // 공개해도 되는 데이터(표시 플래그가 YES)만
-        $items = CustomTable::getEloquent('information')->getValueModel()
-            ->where('value->view_flg', '1')
-            ->get();
+        $items = $this->publicItems()->get();
         return view('index', [
             'items' => $items,
         ]);
@@ -222,10 +232,7 @@ app/Http/Controllers/IndexController.php(index 함수 아래에 추가)
 ~~~
   //상세 화면
     public function show(Request $request, $id){
-        // 공개해도 되는 데이터(표시 플래그가 YES)만
-        $item = CustomTable::getEloquent('information')->getValueModel()
-            ->where('value->view_flg', '1')
-            ->find($id);
+        $item = $this->publicItems()->find($id);
         if(!$item){
             return redirect('');
         }
@@ -409,7 +416,7 @@ app/Http/Controllers/IndexController.php(store 함수 아래에 추가)
 ~~~
  // 편집 화면
     public function edit(Request $request, $id){
-        $item = CustomTable::getEloquent('information')->getValueModel()->find($id);
+        $item = $this->publicItems()->find($id);
         if(!$item){
             return redirect('');
         }
@@ -421,7 +428,7 @@ app/Http/Controllers/IndexController.php(store 함수 아래에 추가)
     // 편집 실행
     public function update(Request $request, $id){
         // 데이터 저장용 Model 만들기
-        $custom_value = CustomTable::getEloquent('information')->getValueModel()->find($id);
+        $custom_value = $this->publicItems()->find($id);
         if(!$custom_value){
             return redirect('/');
         }
@@ -551,7 +558,7 @@ app/Http/Controllers/IndexController.php(update 함수 아래에 추가)
 // 삭제 실행
     public function delete(Request $request, $id){
         // 삭제할 데이터 가져오기
-        $custom_value = CustomTable::getEloquent('information')->getValueModel()->find($id);
+        $custom_value = $this->publicItems()->find($id);
         if(!$custom_value){
             return redirect('/');
         }

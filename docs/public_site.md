@@ -1,6 +1,8 @@
 # Building a site for end users
 
-> **This sample only explains how to build a site.** As it is, people who have not signed in can also view, change and delete the data. Before you publish the site, add a sign-in check and conditions that limit the data to what may be shown.
+> **This sample only explains how to build a site.** As it is, anyone can add data, and change or delete the data whose "Display flag" is YES. Before you publish the site, add a sign-in check.
+
+> If you have already built a site based on this page, check that only people who have signed in can use the create, edit and delete pages, and that only the data that may be shown is displayed.
 
 This page is for developers.  
 In Exment, by changing the endpoint (the entrance of the URL), you can build, besides the Exment site, a site for general users that the developer makes (a site for end users).
@@ -30,6 +32,7 @@ You can access the site for end users even after Exment has been set up.
 | "/" | The site for end users |
 
 - To put the site for end users at "/", set `ADMIN_ROUTE_PREFIX` in `.env` to "admin". This is because, in a new installation of v7.2.1 or later, Exment is at "/" by default. See [Change / delete "admin" included in URL](/additional_prefix) for details.
+- If `.env` has a line `EXMENT_MANAGE_ROUTE_PREFIX`, opening "/" takes you to the Exment screen. To put the site for end users at "/", delete this line and run `php artisan config:clear`. Note that the URL of the administrator site changes.
 
 ■ Endpoint "/"
 ![Screen of a site for end users](ja/img/public_site/public_site2.png)
@@ -83,7 +86,9 @@ Make IndexController.php in the app/Http/Controllers folder and write it as foll
 
 - CustomTable: the Model for a "custom table" of Exment.
 - CustomTable::getEloquent('information')->getValueModel(): the Model for the data of an Exment table. It stands for each piece of data that users entered.
+- `publicItems()`: a function that takes only the data that may be shown. It is used everywhere: list, details, edit, update and delete.
 - `where('value->view_flg', '1')`: an example of a condition that takes only the data whose "Display flag" is YES. Change the condition to suit your table, so that only the data that may be shown appears.
+- `withoutGlobalScope(CustomValueModelScope::class)`: Exment returns no data to people who have not signed in. This check is removed here so that the data can be shown to the public. **When you remove it, the permission check is gone as well.** Always add a condition (`where`) for the data that may be shown.
 
 Note: For other ways to write controllers, see the [Laravel description of controllers](https://laravel.com/docs/12.x/controllers).
 
@@ -95,15 +100,20 @@ namespace App\Http\Controllers;
 use Illuminate\Routing\Controller as BaseController;
 use Illuminate\Http\Request;
 use Exceedone\Exment\Model\CustomTable;
+use Exceedone\Exment\Model\CustomValueModelScope;
 
 class IndexController extends BaseController
 {
+    // take only the data that may be shown (view flag is YES)
+    protected function publicItems(){
+        return CustomTable::getEloquent('information')->getValueModel()
+            ->withoutGlobalScope(CustomValueModelScope::class)
+            ->where('value->view_flg', '1');
+    }
+
     //List screen
     public function index(Request $request){
-        // only the data that may be shown (view flag is YES)
-        $items = CustomTable::getEloquent('information')->getValueModel()
-            ->where('value->view_flg', '1')
-            ->get();
+        $items = $this->publicItems()->get();
         return view('index', [
             'items' => $items,
         ]);
@@ -222,10 +232,7 @@ app/Http/Controllers/IndexController.php (add below the index function)
 ~~~
   //Details screen
     public function show(Request $request, $id){
-        // only the data that may be shown (view flag is YES)
-        $item = CustomTable::getEloquent('information')->getValueModel()
-            ->where('value->view_flg', '1')
-            ->find($id);
+        $item = $this->publicItems()->find($id);
         if(!$item){
             return redirect('');
         }
@@ -409,7 +416,7 @@ app/Http/Controllers/IndexController.php (add below the store function)
 ~~~
  // Edit screen
     public function edit(Request $request, $id){
-        $item = CustomTable::getEloquent('information')->getValueModel()->find($id);
+        $item = $this->publicItems()->find($id);
         if(!$item){
             return redirect('');
         }
@@ -421,7 +428,7 @@ app/Http/Controllers/IndexController.php (add below the store function)
     // Save the edit
     public function update(Request $request, $id){
         // Create the Model to save the data
-        $custom_value = CustomTable::getEloquent('information')->getValueModel()->find($id);
+        $custom_value = $this->publicItems()->find($id);
         if(!$custom_value){
             return redirect('/');
         }
@@ -551,7 +558,7 @@ app/Http/Controllers/IndexController.php (add below the update function)
 // Run the delete
     public function delete(Request $request, $id){
         // Get the data to delete
-        $custom_value = CustomTable::getEloquent('information')->getValueModel()->find($id);
+        $custom_value = $this->publicItems()->find($id);
         if(!$custom_value){
             return redirect('/');
         }

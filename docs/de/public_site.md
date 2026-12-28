@@ -1,6 +1,8 @@
 # Aufbau einer Website für Endbenutzer
 
-> **Dieses Beispiel erklärt nur den Aufbau.** So wie es ist, können auch nicht angemeldete Personen die Daten ansehen, ändern und löschen. Ergänzen Sie vor der Veröffentlichung eine Prüfung der Anmeldung und Bedingungen, die nur die Daten zulassen, die gezeigt werden dürfen.
+> **Dieses Beispiel erklärt nur den Aufbau.** So wie es ist, kann jeder Daten hinzufügen und die Daten, deren „Anzeigen“ auf YES steht, ändern und löschen. Ergänzen Sie vor der Veröffentlichung eine Prüfung der Anmeldung.
+
+> Wenn Sie bereits eine Website nach dieser Seite erstellt haben, prüfen Sie bitte, ob nur angemeldete Personen die Seiten zum Anlegen, Bearbeiten und Löschen verwenden können und ob nur Daten angezeigt werden, die gezeigt werden dürfen.
 
 Diese Seite ist für Entwickler.  
 In Exment können Sie den Endpunkt (den Einstieg der URL) ändern. So können Sie neben der Exment-Website eine Website für allgemeine Benutzer bauen, die Sie als Entwickler selbst erstellen (eine Website für Endbenutzer).
@@ -30,6 +32,7 @@ Auf die Website für Endbenutzer können Sie auch zugreifen, nachdem Exment aufg
 | „/“ | Website für Endbenutzer |
 
 - Um die Website für Endbenutzer unter „/“ zu legen, setzen Sie `ADMIN_ROUTE_PREFIX` in der `.env` auf „admin“. Der Grund: Bei einer neuen Installation ab v7.2.1 liegt Exment standardmäßig unter „/“. Einzelheiten finden Sie unter [„admin“ in der URL ändern oder entfernen](/de/additional_prefix).
+- Wenn die `.env` eine Zeile `EXMENT_MANAGE_ROUTE_PREFIX` enthält, gelangen Sie beim Öffnen von „/“ zum Bildschirm von Exment. Um die Website für Endbenutzer unter „/“ zu legen, löschen Sie diese Zeile und führen Sie `php artisan config:clear` aus. Beachten Sie, dass sich dadurch die URL der Administrator-Website ändert.
 
 ■ Endpunkt „/“
 ![Bildschirm der Website für Endbenutzer](../ja/img/public_site/public_site2.png)
@@ -83,7 +86,9 @@ Erstellen Sie im Ordner app/Http/Controllers die Datei IndexController.php und s
 
 - CustomTable: das Model, das der „benutzerdefinierten Tabelle“ von Exment entspricht.
 - CustomTable::getEloquent('information')->getValueModel(): das Model für die Daten einer Exment-Tabelle. Es steht für die einzelnen Daten, die Benutzer eingegeben haben.
+- `publicItems()`: eine Funktion, die nur die Daten holt, die gezeigt werden dürfen. Sie wird überall verwendet: Liste, Details, Bearbeiten, Aktualisieren und Löschen.
 - `where('value->view_flg', '1')`: ein Beispiel für eine Bedingung, die nur die Daten holt, deren „Anzeigen“ auf YES steht. Passen Sie die Bedingung an Ihre Tabelle an, damit nur Daten erscheinen, die gezeigt werden dürfen.
+- `withoutGlobalScope(CustomValueModelScope::class)`: Exment gibt nicht angemeldeten Personen keine Daten zurück. Für die Veröffentlichung wird diese Prüfung hier entfernt. **Damit entfällt auch die Prüfung der Berechtigungen.** Geben Sie immer eine Bedingung (`where`) für die Daten an, die gezeigt werden dürfen.
 
 Hinweis: Andere Schreibweisen für Controller finden Sie in der [Laravel-Beschreibung der Controller](https://readouble.com/laravel/8.x/ja/controllers.html) (Japanisch).
 
@@ -95,15 +100,20 @@ namespace App\Http\Controllers;
 use Illuminate\Routing\Controller as BaseController;
 use Illuminate\Http\Request;
 use Exceedone\Exment\Model\CustomTable;
+use Exceedone\Exment\Model\CustomValueModelScope;
 
 class IndexController extends BaseController
 {
+    // nur Daten holen, die gezeigt werden dürfen (Anzeige-Flag ist YES)
+    protected function publicItems(){
+        return CustomTable::getEloquent('information')->getValueModel()
+            ->withoutGlobalScope(CustomValueModelScope::class)
+            ->where('value->view_flg', '1');
+    }
+
     //Listenseite
     public function index(Request $request){
-        // nur Daten, die gezeigt werden dürfen (Anzeige-Flag ist YES)
-        $items = CustomTable::getEloquent('information')->getValueModel()
-            ->where('value->view_flg', '1')
-            ->get();
+        $items = $this->publicItems()->get();
         return view('index', [
             'items' => $items,
         ]);
@@ -222,10 +232,7 @@ app/Http/Controllers/IndexController.php (unter der Funktion index ergänzen)
 ~~~
   //Detailseite
     public function show(Request $request, $id){
-        // nur Daten, die gezeigt werden dürfen (Anzeige-Flag ist YES)
-        $item = CustomTable::getEloquent('information')->getValueModel()
-            ->where('value->view_flg', '1')
-            ->find($id);
+        $item = $this->publicItems()->find($id);
         if(!$item){
             return redirect('');
         }
@@ -409,7 +416,7 @@ app/Http/Controllers/IndexController.php (unter der Funktion store ergänzen)
 ~~~
  // Bearbeitungsseite
     public function edit(Request $request, $id){
-        $item = CustomTable::getEloquent('information')->getValueModel()->find($id);
+        $item = $this->publicItems()->find($id);
         if(!$item){
             return redirect('');
         }
@@ -421,7 +428,7 @@ app/Http/Controllers/IndexController.php (unter der Funktion store ergänzen)
     // Bearbeitung ausführen
     public function update(Request $request, $id){
         // Model zum Speichern der Daten erstellen
-        $custom_value = CustomTable::getEloquent('information')->getValueModel()->find($id);
+        $custom_value = $this->publicItems()->find($id);
         if(!$custom_value){
             return redirect('/');
         }
@@ -551,7 +558,7 @@ app/Http/Controllers/IndexController.php (unter der Funktion update ergänzen)
 // Löschen ausführen
     public function delete(Request $request, $id){
         // Zu löschende Daten holen
-        $custom_value = CustomTable::getEloquent('information')->getValueModel()->find($id);
+        $custom_value = $this->publicItems()->find($id);
         if(!$custom_value){
             return redirect('/');
         }

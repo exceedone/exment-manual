@@ -1,6 +1,8 @@
 # Creación de un sitio para usuarios finales
 
-> **Este ejemplo solo explica cómo crear el sitio.** Tal como está, también las personas que no han iniciado sesión pueden ver, cambiar y eliminar los datos. Antes de publicarlo, añada una comprobación del inicio de sesión y condiciones que limiten los datos a los que se pueden mostrar.
+> **Este ejemplo solo explica cómo crear el sitio.** Tal como está, cualquiera puede añadir datos, y cambiar o eliminar los datos cuyo "Indicador de visualización" es YES. Antes de publicarlo, añada una comprobación del inicio de sesión.
+
+> Si ya ha creado un sitio a partir de esta página, compruebe que solo las personas que han iniciado sesión puedan usar las pantallas de creación, edición y eliminación, y que se muestren únicamente los datos que se pueden mostrar.
 
 Esta página es para quienes desarrollan.  
 En Exment, si cambia el endpoint (la entrada de la URL), puede crear, además del sitio de Exment, un sitio para usuarios generales hecho por el propio desarrollador (sitio para usuarios finales).
@@ -30,6 +32,7 @@ Se puede acceder al sitio para usuarios finales también después de instalar Ex
 | "/" | Sitio para usuarios finales |
 
 - Para poner el sitio para usuarios finales en "/", ponga `ADMIN_ROUTE_PREFIX` de `.env` en "admin". Es porque, en las instalaciones nuevas de v7.2.1 o posterior, Exment está en "/" de forma estándar. Para más detalles, consulte [Cambiar o eliminar el "admin" incluido en la URL](/es/additional_prefix).
+- Si en `.env` hay una línea `EXMENT_MANAGE_ROUTE_PREFIX`, al abrir "/" se pasa a la pantalla de Exment. Para poner el sitio para usuarios finales en "/", elimine esa línea y ejecute `php artisan config:clear`. Tenga en cuenta que la URL del sitio de administración cambia.
 
 ■ Endpoint "/"
 ![Pantalla de creación de un sitio para usuarios finales](../ja/img/public_site/public_site2.png)
@@ -83,7 +86,9 @@ En la carpeta app/Http/Controllers, cree IndexController.php y escriba lo siguie
 
 - CustomTable: es el Model que corresponde a la «tabla personalizada» de Exment.
 - CustomTable::getEloquent('information')->getValueModel(): es el Model para los datos de la tabla de Exment. Representa cada dato introducido por el usuario.
+- `publicItems()`: función que obtiene solo los datos que se pueden mostrar. Se usa en todas partes: lista, detalles, edición, actualización y eliminación.
 - `where('value->view_flg', '1')`: ejemplo de una condición que obtiene solo los datos cuyo "Indicador de visualización" es YES. Adapte la condición a su tabla para que aparezcan solo los datos que se pueden mostrar.
+- `withoutGlobalScope(CustomValueModelScope::class)`: Exment no devuelve datos a las personas que no han iniciado sesión. Para publicar los datos, aquí se quita esa comprobación. **Al quitarla, desaparece también la comprobación de permisos.** Ponga siempre una condición (`where`) para los datos que se pueden mostrar.
 
 Nota: para otras formas de escribir los controladores, consulte la [explicación de los controladores de Laravel](https://readouble.com/laravel/8.x/ja/controllers.html) (en japonés).
 
@@ -95,15 +100,20 @@ namespace App\Http\Controllers;
 use Illuminate\Routing\Controller as BaseController;
 use Illuminate\Http\Request;
 use Exceedone\Exment\Model\CustomTable;
+use Exceedone\Exment\Model\CustomValueModelScope;
 
 class IndexController extends BaseController
 {
+    // obtener solo los datos que se pueden mostrar (indicador de visualización en YES)
+    protected function publicItems(){
+        return CustomTable::getEloquent('information')->getValueModel()
+            ->withoutGlobalScope(CustomValueModelScope::class)
+            ->where('value->view_flg', '1');
+    }
+
     //Pantalla de lista
     public function index(Request $request){
-        // solo los datos que se pueden mostrar (indicador de visualización en YES)
-        $items = CustomTable::getEloquent('information')->getValueModel()
-            ->where('value->view_flg', '1')
-            ->get();
+        $items = $this->publicItems()->get();
         return view('index', [
             'items' => $items,
         ]);
@@ -222,10 +232,7 @@ app/Http/Controllers/IndexController.php (añadir debajo de la función index)
 ~~~
   //Pantalla de detalle
     public function show(Request $request, $id){
-        // solo los datos que se pueden mostrar (indicador de visualización en YES)
-        $item = CustomTable::getEloquent('information')->getValueModel()
-            ->where('value->view_flg', '1')
-            ->find($id);
+        $item = $this->publicItems()->find($id);
         if(!$item){
             return redirect('');
         }
@@ -409,7 +416,7 @@ app/Http/Controllers/IndexController.php (añadir debajo de la función store)
 ~~~
  // Pantalla de edición
     public function edit(Request $request, $id){
-        $item = CustomTable::getEloquent('information')->getValueModel()->find($id);
+        $item = $this->publicItems()->find($id);
         if(!$item){
             return redirect('');
         }
@@ -421,7 +428,7 @@ app/Http/Controllers/IndexController.php (añadir debajo de la función store)
     // Ejecutar la edición
     public function update(Request $request, $id){
         // Crear el Model para guardar los datos
-        $custom_value = CustomTable::getEloquent('information')->getValueModel()->find($id);
+        $custom_value = $this->publicItems()->find($id);
         if(!$custom_value){
             return redirect('/');
         }
@@ -551,7 +558,7 @@ app/Http/Controllers/IndexController.php (añadir debajo de la función update)
 // Ejecutar la eliminación
     public function delete(Request $request, $id){
         // Obtener el dato que se elimina
-        $custom_value = CustomTable::getEloquent('information')->getValueModel()->find($id);
+        $custom_value = $this->publicItems()->find($id);
         if(!$custom_value){
             return redirect('/');
         }

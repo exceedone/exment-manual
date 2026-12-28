@@ -1,6 +1,8 @@
 # 利用者向けサイト構築
 
-> **この見本は、作り方を説明するためのものです。** このままでは、サインインしていない人も、データを見たり、変えたり、消したりできます。公開する前に、ログインの確認と、見せてよいデータの条件を入れてください。
+> **この見本は、作り方を説明するためのものです。** このままでは、だれでも、データを追加したり、「表示フラグ」が YES のデータを変更・削除したりできます。公開する前に、ログインの確認を入れてください。
+
+> すでにこのページを参考にサイトを作っている場合は、作成・編集・削除の画面をログインした人だけが使える形になっているか、公開してよいデータだけを表示しているかを確認してください。
 
 開発者向けのページです。  
 Exment では、エンドポイント（URL の入り口）を変更することで、Exment のサイトとは別に、開発者が独自に開発した一般ユーザー向けのサイト（利用者向けサイト）を構築できます。
@@ -30,6 +32,7 @@ Exment では、エンドポイント（URL の入り口）を変更すること
 | 「/」 | 利用者向けサイト |
 
 - 利用者向けサイトを「/」に配置するには、`.env` の `ADMIN_ROUTE_PREFIX` を「admin」に設定してください。v7.2.1 以降に新規インストールした環境では、初期状態で Exment が「/」に配置されているためです。詳しくは[URLに含む「admin」の変更・削除](/ja/additional_prefix)をご覧ください。
+- `.env` に `EXMENT_MANAGE_ROUTE_PREFIX` の行がある場合は、「/」を開くと Exment の画面に移ります。利用者向けサイトを「/」に置くときは、この行を削除してから、`php artisan config:clear` を実行してください。管理者サイトの URL が変わるので、ご注意ください。
 
 ■エンドポイント「/」
 ![利用者向けサイト構築画面](img/public_site/public_site2.png)
@@ -83,7 +86,9 @@ app/Http/Controllers フォルダーに IndexController.php を作成し、次�
 
 - CustomTable：Exment の「カスタムテーブル」に相当する Model です。
 - CustomTable::getEloquent('information')->getValueModel()：Exment のテーブルのデータ用の Model です。ユーザーが入力した各データを表します。
+- `publicItems()`：公開してよいデータだけを取り出す関数です。一覧・詳細・編集・更新・削除の、すべてで使います。
 - `where('value->view_flg', '1')`：「表示フラグ」が YES のデータだけを取り出す条件の例です。公開してよいデータだけが出るように、条件は、使うテーブルに合わせて変えてください。
+- `withoutGlobalScope(CustomValueModelScope::class)`：Exment は、ログインしていない人にはデータを返しません。公開するために、この確認を外しています。**外すと、権限の確認もなくなります。** 見せてよいデータの条件（`where`）を、必ず付けてください。
 
 ※そのほかのコントローラーの書き方は、[Laravel のコントローラーの説明](https://readouble.com/laravel/12.x/ja/controllers.html)をご覧ください。
 
@@ -95,15 +100,20 @@ namespace App\Http\Controllers;
 use Illuminate\Routing\Controller as BaseController;
 use Illuminate\Http\Request;
 use Exceedone\Exment\Model\CustomTable;
+use Exceedone\Exment\Model\CustomValueModelScope;
 
 class IndexController extends BaseController
 {
+    // 公開してよいデータ（表示フラグが YES）だけを取り出す
+    protected function publicItems(){
+        return CustomTable::getEloquent('information')->getValueModel()
+            ->withoutGlobalScope(CustomValueModelScope::class)
+            ->where('value->view_flg', '1');
+    }
+
     //一覧画面
     public function index(Request $request){
-        // 公開してよいデータ（表示フラグが YES）だけ
-        $items = CustomTable::getEloquent('information')->getValueModel()
-            ->where('value->view_flg', '1')
-            ->get();
+        $items = $this->publicItems()->get();
         return view('index', [
             'items' => $items,
         ]);
@@ -222,10 +232,7 @@ app/Http/Controllers/IndexController.php（index 関数の下に追記）
 ~~~
   //詳細画面
     public function show(Request $request, $id){
-        // 公開してよいデータ（表示フラグが YES）だけ
-        $item = CustomTable::getEloquent('information')->getValueModel()
-            ->where('value->view_flg', '1')
-            ->find($id);
+        $item = $this->publicItems()->find($id);
         if(!$item){
             return redirect('');
         }
@@ -409,7 +416,7 @@ app/Http/Controllers/IndexController.php（store 関数の下に追記）
 ~~~
  // 編集画面
     public function edit(Request $request, $id){
-        $item = CustomTable::getEloquent('information')->getValueModel()->find($id);
+        $item = $this->publicItems()->find($id);
         if(!$item){
             return redirect('');
         }
@@ -421,7 +428,7 @@ app/Http/Controllers/IndexController.php（store 関数の下に追記）
     // 編集実施
     public function update(Request $request, $id){
         // データ保存のModel作成
-        $custom_value = CustomTable::getEloquent('information')->getValueModel()->find($id);
+        $custom_value = $this->publicItems()->find($id);
         if(!$custom_value){
             return redirect('/');
         }
@@ -551,7 +558,7 @@ app/Http/Controllers/IndexController.php（update 関数の下に追記）
 // 削除実施
     public function delete(Request $request, $id){
         // 削除するデータの取得
-        $custom_value = CustomTable::getEloquent('information')->getValueModel()->find($id);
+        $custom_value = $this->publicItems()->find($id);
         if(!$custom_value){
             return redirect('/');
         }

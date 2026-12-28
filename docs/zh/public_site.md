@@ -1,6 +1,8 @@
 # 构建面向使用者的网站
 
-> **本示例仅用于说明制作方法。** 如果保持原样，未登录的人也可以查看、更改和删除数据。公开之前，请加入登录确认，以及只显示可公开数据的条件。
+> **本示例仅用于说明制作方法。** 如果保持原样，任何人都可以添加数据，也可以更改或删除“显示标志”为 YES 的数据。公开之前，请加入登录确认。
+
+> 如果您已经参考本页制作了网站，请确认新建、编辑、删除页面是否只有已登录的人才能使用，以及是否只显示可公开的数据。
 
 本页面面向开发人员。  
 在 Exment 中，通过更改端点（URL 的入口），除了 Exment 的网站之外，还可以构建由开发人员自己制作的、面向普通用户的网站（面向使用者的网站）。
@@ -30,6 +32,7 @@
 | “/” | 面向使用者的网站 |
 
 - 要把面向使用者的网站放在“/”，请把 `.env` 的 `ADMIN_ROUTE_PREFIX` 设为“admin”。这是因为 v7.2.1 及以后的全新安装，默认情况下 Exment 位于“/”。详情请参阅[更改或删除 URL 中包含的“admin”](/zh/additional_prefix)。
+- 如果 `.env` 中有 `EXMENT_MANAGE_ROUTE_PREFIX` 这一行，打开“/”时会转到 Exment 的画面。要把面向使用者的网站放在“/”，请删除这一行，然后执行 `php artisan config:clear`。请注意，管理员网站的 URL 会随之改变。
 
 ■端点“/”
 ![面向使用者的网站构建页面](../ja/img/public_site/public_site2.png)
@@ -83,7 +86,9 @@ Route::get('/', [\App\Http\Controllers\IndexController::class, 'index']);
 
 - CustomTable：相当于 Exment 的“自定义表”的 Model。
 - CustomTable::getEloquent('information')->getValueModel()：Exment 的表的数据用的 Model。表示用户输入的各条数据。
+- `publicItems()`：只取出可公开的数据的函数。列表、详情、编辑、更新、删除都使用它。
 - `where('value->view_flg', '1')`：只取出“显示标志”为 YES 的数据的条件示例。请根据所用的表修改条件，使页面只显示可公开的数据。
+- `withoutGlobalScope(CustomValueModelScope::class)`：Exment 不会向未登录的人返回数据。为了公开数据，这里去掉了这项确认。**去掉之后，权限的确认也不再进行。** 请务必加上可公开数据的条件（`where`）。
 
 ※其他控制器的写法，请参阅 [Laravel 的控制器说明](https://readouble.com/laravel/8.x/ja/controllers.html)（日语）。
 
@@ -95,15 +100,20 @@ namespace App\Http\Controllers;
 use Illuminate\Routing\Controller as BaseController;
 use Illuminate\Http\Request;
 use Exceedone\Exment\Model\CustomTable;
+use Exceedone\Exment\Model\CustomValueModelScope;
 
 class IndexController extends BaseController
 {
+    // 只取出可公开的数据（显示标志为 YES）
+    protected function publicItems(){
+        return CustomTable::getEloquent('information')->getValueModel()
+            ->withoutGlobalScope(CustomValueModelScope::class)
+            ->where('value->view_flg', '1');
+    }
+
     //列表页面
     public function index(Request $request){
-        // 只取可公开的数据（显示标志为 YES）
-        $items = CustomTable::getEloquent('information')->getValueModel()
-            ->where('value->view_flg', '1')
-            ->get();
+        $items = $this->publicItems()->get();
         return view('index', [
             'items' => $items,
         ]);
@@ -222,10 +232,7 @@ app/Http/Controllers/IndexController.php（追加在 index 函数的下面）
 ~~~
   //详情页面
     public function show(Request $request, $id){
-        // 只取可公开的数据（显示标志为 YES）
-        $item = CustomTable::getEloquent('information')->getValueModel()
-            ->where('value->view_flg', '1')
-            ->find($id);
+        $item = $this->publicItems()->find($id);
         if(!$item){
             return redirect('');
         }
@@ -409,7 +416,7 @@ app/Http/Controllers/IndexController.php（追加在 store 函数的下面）
 ~~~
  // 编辑页面
     public function edit(Request $request, $id){
-        $item = CustomTable::getEloquent('information')->getValueModel()->find($id);
+        $item = $this->publicItems()->find($id);
         if(!$item){
             return redirect('');
         }
@@ -421,7 +428,7 @@ app/Http/Controllers/IndexController.php（追加在 store 函数的下面）
     // 执行编辑
     public function update(Request $request, $id){
         // 创建用于保存数据的 Model
-        $custom_value = CustomTable::getEloquent('information')->getValueModel()->find($id);
+        $custom_value = $this->publicItems()->find($id);
         if(!$custom_value){
             return redirect('/');
         }
@@ -551,7 +558,7 @@ app/Http/Controllers/IndexController.php（追加在 update 函数的下面）
 // 执行删除
     public function delete(Request $request, $id){
         // 获取要删除的数据
-        $custom_value = CustomTable::getEloquent('information')->getValueModel()->find($id);
+        $custom_value = $this->publicItems()->find($id);
         if(!$custom_value){
             return redirect('/');
         }

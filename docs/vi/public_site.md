@@ -1,6 +1,8 @@
 # Xây dựng site cho người dùng
 
-> **Ví dụ này chỉ để giải thích cách xây dựng.** Nếu để nguyên, cả người chưa đăng nhập cũng có thể xem, thay đổi và xóa dữ liệu. Trước khi công khai, vui lòng thêm bước kiểm tra đăng nhập và điều kiện giới hạn những dữ liệu được phép hiển thị.
+> **Ví dụ này chỉ để giải thích cách xây dựng.** Nếu để nguyên, bất kỳ ai cũng có thể thêm dữ liệu, và thay đổi hoặc xóa dữ liệu có "Cờ hiển thị" là YES. Trước khi công khai, vui lòng thêm bước kiểm tra đăng nhập.
+
+> Nếu bạn đã xây dựng site dựa theo trang này, vui lòng kiểm tra xem các màn hình tạo, chỉnh sửa và xóa có chỉ dành cho người đã đăng nhập hay không, và site có chỉ hiển thị những dữ liệu được phép công khai hay không.
 
 Trang này dành cho người phát triển.  
 Trong Exment, bằng cách đổi endpoint (lối vào của URL), ngoài site của Exment, bạn có thể tạo site dành cho người dùng thông thường do người phát triển tự làm (site cho người dùng).
@@ -30,6 +32,7 @@ Site cho người dùng vẫn truy cập được sau khi đã cài đặt Exmen
 | "/" | Site cho người dùng |
 
 - Để đặt site cho người dùng ở "/", hãy đặt `ADMIN_ROUTE_PREFIX` trong `.env` thành "admin". Lý do: với bản cài đặt mới từ v7.2.1 trở lên, mặc định Exment nằm ở "/". Chi tiết vui lòng xem [Thay đổi hoặc xóa "admin" trong URL](/vi/additional_prefix).
+- Nếu trong `.env` có dòng `EXMENT_MANAGE_ROUTE_PREFIX`, khi mở "/" bạn sẽ được chuyển đến màn hình Exment. Để đặt site cho người dùng ở "/", hãy xóa dòng này rồi chạy `php artisan config:clear`. Lưu ý rằng URL của site quản trị sẽ thay đổi.
 
 ■ Endpoint "/"
 ![Màn hình xây dựng site cho người dùng](../ja/img/public_site/public_site2.png)
@@ -83,7 +86,9 @@ Tạo IndexController.php trong thư mục app/Http/Controllers và viết như 
 
 - CustomTable: Model tương ứng với "bảng tùy chỉnh" của Exment.
 - CustomTable::getEloquent('information')->getValueModel(): Model dùng cho dữ liệu của bảng trong Exment. Nó biểu thị từng dữ liệu người dùng đã nhập.
+- `publicItems()`: hàm chỉ lấy những dữ liệu được phép hiển thị. Hàm này được dùng ở mọi nơi: danh sách, chi tiết, chỉnh sửa, cập nhật và xóa.
 - `where('value->view_flg', '1')`: ví dụ về điều kiện chỉ lấy dữ liệu có "Cờ hiển thị" là YES. Hãy sửa điều kiện cho hợp với bảng của bạn, để chỉ những dữ liệu được phép hiển thị mới xuất hiện.
+- `withoutGlobalScope(CustomValueModelScope::class)`: Exment không trả dữ liệu cho người chưa đăng nhập. Để công khai dữ liệu, ở đây bước kiểm tra này được bỏ đi. **Khi bỏ, việc kiểm tra quyền cũng không còn.** Hãy luôn thêm điều kiện (`where`) cho những dữ liệu được phép hiển thị.
 
 ※ Về các cách viết controller khác, vui lòng xem [giải thích về controller của Laravel](https://laravel.com/docs/12.x/controllers).
 
@@ -95,15 +100,20 @@ namespace App\Http\Controllers;
 use Illuminate\Routing\Controller as BaseController;
 use Illuminate\Http\Request;
 use Exceedone\Exment\Model\CustomTable;
+use Exceedone\Exment\Model\CustomValueModelScope;
 
 class IndexController extends BaseController
 {
+    // chỉ lấy dữ liệu được phép hiển thị (cờ hiển thị là YES)
+    protected function publicItems(){
+        return CustomTable::getEloquent('information')->getValueModel()
+            ->withoutGlobalScope(CustomValueModelScope::class)
+            ->where('value->view_flg', '1');
+    }
+
     //Màn hình danh sách
     public function index(Request $request){
-        // chỉ dữ liệu được phép hiển thị (cờ hiển thị là YES)
-        $items = CustomTable::getEloquent('information')->getValueModel()
-            ->where('value->view_flg', '1')
-            ->get();
+        $items = $this->publicItems()->get();
         return view('index', [
             'items' => $items,
         ]);
@@ -222,10 +232,7 @@ app/Http/Controllers/IndexController.php (viết thêm bên dưới hàm index)
 ~~~
   //Màn hình chi tiết
     public function show(Request $request, $id){
-        // chỉ dữ liệu được phép hiển thị (cờ hiển thị là YES)
-        $item = CustomTable::getEloquent('information')->getValueModel()
-            ->where('value->view_flg', '1')
-            ->find($id);
+        $item = $this->publicItems()->find($id);
         if(!$item){
             return redirect('');
         }
@@ -409,7 +416,7 @@ app/Http/Controllers/IndexController.php (viết thêm bên dưới hàm store)
 ~~~
  // Màn hình chỉnh sửa
     public function edit(Request $request, $id){
-        $item = CustomTable::getEloquent('information')->getValueModel()->find($id);
+        $item = $this->publicItems()->find($id);
         if(!$item){
             return redirect('');
         }
@@ -421,7 +428,7 @@ app/Http/Controllers/IndexController.php (viết thêm bên dưới hàm store)
     // Thực hiện chỉnh sửa
     public function update(Request $request, $id){
         // Tạo Model để lưu dữ liệu
-        $custom_value = CustomTable::getEloquent('information')->getValueModel()->find($id);
+        $custom_value = $this->publicItems()->find($id);
         if(!$custom_value){
             return redirect('/');
         }
@@ -551,7 +558,7 @@ app/Http/Controllers/IndexController.php (viết thêm bên dưới hàm update)
 // Thực hiện xóa
     public function delete(Request $request, $id){
         // Lấy dữ liệu cần xóa
-        $custom_value = CustomTable::getEloquent('information')->getValueModel()->find($id);
+        $custom_value = $this->publicItems()->find($id);
         if(!$custom_value){
             return redirect('/');
         }
