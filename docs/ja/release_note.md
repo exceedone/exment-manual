@@ -95,6 +95,7 @@ v7.3.21 までの版の操作ログに、秘密の値が残っていることが
    ```
 
    - 「tecnickcom/tcpdf」「affected by security advisories」と出て止まったときは、そのまま手順 2 に進んでください（手順 2 が設定を直して更新します）。
+   - 「robrichards/xmlseclibs」「affected by security advisories」と出て止まったときは、`composer update exceedone/exment -o` を実行してから、手順 2 に進んでください。Exment だけが上がり、ほかの部品は今の版のままです。
    - ほかの理由で止まったときは、手順 2 に進まず、出た文を確かめてください。
    - 手順 1 が成功しても、必ず手順 2 まで行ってください（手順 1 では版が上がらないサイトもあります。古い zip で入れたサイトなど）。
 
@@ -107,6 +108,7 @@ v7.3.21 までの版の操作ログに、秘密の値が残っていることが
    - 手順 2 は数分かかることがあります。composer.json や部品を直す必要があるとき（たとえば手順 1 が「tecnickcom/tcpdf」で止まったとき）は、そのあいだサイトはメンテナンスの表示（503）になります（「暗号化して保存」の列があり、データが多いサイトでは、2 分近くかかることがあります）。一瞬エラーになることもあるので、人が使わない時間に行ってください。
    - 途中で切れたとき（画面を閉じた、接続が切れたなど）は、手順 1 からもう一度実行してください。メンテナンスの表示（503）が残ったときは、`php artisan up` で外せます。`php artisan` がエラーになるときは、先に手順 1 を実行してください。
    - そのとき手順 2 は、composer.json の版の固定なども直して、composer を自分で実行します。composer が失敗したときは、composer.json と composer.lock を元に戻して知らせます（vendor が途中までのことがあり、元に戻す手順も出ます）。
+   - 手順 2 が「robrichards/xmlseclibs」の名前を出して止まったときは、`composer update exceedone/exment -o` のあとに `php artisan exment:update --no-composer` を実行してください。この版へは、`php artisan exment:upgrade` ではなく、上の手順で上げてください（同じ理由で止まることがあります）。
    - 版を確かめるのは、手順 2 のあとです（5）。
 3. **7.3.11 以前のサイト：** [Exment の更新](/ja/update_vs_upgrade)の早見表のとおりにします。
 4. **zip で入れたサイトで、composer のコマンドを使えないサーバー：** 必ず、[アップデート](/ja/update)の「D. zip で差しかえる」の順で行ってください。使う zip は、7.3.22 の `exment_v7_3_22.zip`（https://exment.net/download/ の 7.3 の行）です。
@@ -894,6 +896,7 @@ v7.2.18 までの版の操作ログに、次の値がそのまま残っていま
    - 1 行目は、サイトを 7.2 のままにするためのものです。これがないと、`composer update` で 7.3 に上がるサイトが多くあります（composer.json が `^7.2`・`^7.1`・`^7.0` のとき）。
 
    - 「tecnickcom/tcpdf」「affected by security advisories」と出て止まったときは、そのまま手順 2 に進んでください（手順 2 が設定を直して更新します）。
+   - 「robrichards/xmlseclibs」「affected by security advisories」と出て止まったときは、`composer update exceedone/exment -o` を実行してから、手順 2 に進んでください。Exment だけが上がり、ほかの部品は今の版のままです。
    - ほかの理由で止まったときは、手順 2 に進まず、出た文を確かめてください。
    - 手順 1 が成功しても、必ず手順 2 まで行ってください（手順 1 では版が上がらないサイトもあります。古い zip で入れたサイトなど）。
 
@@ -906,6 +909,7 @@ v7.2.18 までの版の操作ログに、次の値がそのまま残っていま
    - 手順 2 は数分かかることがあります。composer.json や部品を直す必要があるとき（たとえば手順 1 が「tecnickcom/tcpdf」で止まったとき）は、そのあいだサイトはメンテナンスの表示（503）になります。一瞬エラーになることもあるので、人が使わない時間に行ってください。
    - 途中で切れたとき（画面を閉じた、接続が切れたなど）は、手順 1 からもう一度実行してください。メンテナンスの表示（503）が残ったときは、`php artisan up` で外せます。`php artisan` がエラーになるときは、先に手順 1 を実行してください。
    - そのとき手順 2 は、composer.json の版の固定なども直して、composer を自分で実行します。composer が失敗したときは、composer.json と composer.lock を元に戻して知らせます（vendor が途中までのことがあり、元に戻す手順も出ます）。
+   - 手順 2 が「robrichards/xmlseclibs」の名前を出して止まったときは、`composer update exceedone/exment -o` のあとに `php artisan exment:update --no-composer` を実行してください。この版へは、`php artisan exment:upgrade` ではなく、上の手順で上げてください（同じ理由で止まることがあります）。
    - 版を確かめるのは、手順 2 のあとです（5）。
 3. **7.2.15 以前のサイト：** [Exment の更新](/ja/update_vs_upgrade)の早見表のとおりにします。
 4. **zip で入れたサイトで、composer のコマンドを使えないサーバー：** 必ず、[アップデート](/ja/update)の「D. zip で差しかえる」の順で行ってください。使う zip は、7.2.19 の `exment_v7_2_19.zip`（https://exment.net/download/ の 7.2 の行）です。
@@ -1365,14 +1369,11 @@ v7.1.6 までの版の操作ログに、次の値がそのまま残っていま�
    - その `composer update` は、Composer 2.9 以上だと tcpdf の警告で止まることがあります。止まったときは、`composer config audit.ignore PKSA-2q83-1815-s24b` を 1 回実行してから、もう一度実行してください（自分で入れた番号は消えるので、あるときは全部を 1 つのコマンドに書きます）。止まっても、Exment の更新は終わっています。
    - 最後に版を確かめてください（`composer show exceedone/exment`）。
 
-   7.1.4 以前で、composer.json に `aacotroneo/laravel-saml2` が残っているサイト：
+   7.1.4 以前で、composer.json に `aacotroneo/laravel-saml2` が残っているサイトは、上の `composer require` の行の前に、次の 1 行を実行します（SAML の部品を外します）。
    ```
-   composer remove --no-update aacotroneo/laravel-saml2
-   composer require --no-update "exceedone/exment:~7.1.7" "onelogin/php-saml:^4.6" "robrichards/xmlseclibs:^4.0.2"
-   composer update exceedone/exment exceedone/exment-admin-core onelogin/php-saml robrichards/xmlseclibs phpseclib/phpseclib
-   php artisan exment:update
+   composer remove --no-update aacotroneo/laravel-saml2 onelogin/php-saml robrichards/xmlseclibs
    ```
-   IdP がアサーションを RSA-1.5 で暗号化している場合は、更新の前に RSA-OAEP に切り替えてください（v7.1.5 のリリースノート）。
+   **SAML でログインしているサイトは、更新の前に[お問い合わせ](https://exceedone.co.jp/contact-us/)ください。** この行を実行すると、SAML でログインできなくなります。新しい SAML の部品は、2026/12/28 現在、セキュリティ情報のため、Composer 2.9 以上では入れられません。Composer の画面は、知らせを無視する設定をすすめますが、足さないでください。
 3. **zip で入れたサイトで、composer のコマンドを使えないサーバー：** この版の zip **`exment_v7_1_7.zip`** を使います（https://exment.net/download/ の「保守中のバージョン」の表の 7.1 の行）。**`exment.zip` は使わないでください。** いつも最新の版なので、7.1 のサイトの更新にはなりません。**今のフォルダーの上に展開しないでください。** zip にも `.env` が入っているので、サイトのデータベースの設定と `APP_KEY` が上書きされます。次の順にします（そのあいだ、サイトにはエラーでなくメンテナンスの表示が出ます）。
    1. 今の Exment のフォルダーで `php artisan down --render="errors::503"`
    2. zip をほかの場所で展開し（zip の中のフォルダーの名前は `exment` です。今のフォルダーのとなりで展開すると上書きします）、フォルダーの名前を、たとえば `exment_new` にします。
@@ -1470,11 +1471,13 @@ PHP 8.2〜8.4、Laravel 12。データベースの更新は、v7.1.2 以降か�
     - データベースの更新は、v7.1.2 以降からはありません（それより前からは、あります）。
 - 7.1.4 以前で、composer.json に `aacotroneo/laravel-saml2` が残っているサイトは、次の行で更新します（`-W` は付けません）。
 
+    **SAML でログインしているサイトは、更新の前に[お問い合わせ](https://exceedone.co.jp/contact-us/)ください。** 次の行は SAML の部品を外すので、SAML でログインできなくなります。新しい SAML の部品は、2026/12/28 現在、Composer 2.9 以上では入れられません。
+
     ```
     php artisan down --render="errors::503"
-    composer remove --no-update aacotroneo/laravel-saml2
-    composer require --no-update "exceedone/exment:~7.1.6" "onelogin/php-saml:^4.6" "robrichards/xmlseclibs:^4.0.2"
-    composer update exceedone/exment exceedone/exment-admin-core onelogin/php-saml robrichards/xmlseclibs phpseclib/phpseclib
+    composer remove --no-update aacotroneo/laravel-saml2 onelogin/php-saml robrichards/xmlseclibs
+    composer require --no-update "exceedone/exment:~7.1.6"
+    composer update exceedone/exment exceedone/exment-admin-core
     php artisan exment:update
     php artisan migrate:status
     php artisan up
@@ -1504,6 +1507,7 @@ PHP 8.2〜8.4、Laravel 12。データベースの更新は、v7.1.2 以降か�
     - SAML：SAML の応答を処理する前に確かめます。ログインに失敗したときは、利用者には一般的なメッセージを出します（理由はログと、ログイン設定のログインテストで見られます）。応答の大きさの上限は `EXMENT_SAML_RESPONSE_MAX_BYTES`（初期値 512 KB）です（[#2965](https://github.com/exceedone/exment/pull/2965)）
 1. 更新のときの注意
     - <span class="red bold">SAML を使うサイトと、exment-boilerplate から作ったすべてのサイト（SAML を使っていなくても）は、`composer update` の前に composer.json を変えてください。</span>Exment のフォルダーで `composer remove --no-update aacotroneo/laravel-saml2` と `composer require -W onelogin/php-saml:^4.6 robrichards/xmlseclibs:^4.0.2` を実行します。composer.json が古いライブラリを求めているあいだは、`composer update` でこの版は入りません。`laravel/socialite` 5.31 以降が入っているサイトは、`laravel/socialite:5.30.0` も並べて書いてください（[アップデート](/ja/update?id=ふつうのアップデート)）。
+        - 2026/12/28 追記：この命令は、Composer 2.9 以上では、いまは止まります。v7.1.7 の手順で更新してください。
     - IdP がアサーションを RSA-1.5 で暗号化している場合は、更新の前に RSA-OAEP に切り替えてください（onelogin/php-saml 4.6 は、初期設定で RSA-1.5 を受け付けません）。
     - Composer 2.9 以降では、`composer update` の前に `composer config audit.ignore PKSA-2q83-1815-s24b` を 1 回だけ実行してください（PDF のライブラリのセキュリティ情報で止まるためです。Exment はその機能を使っていません）。
 
@@ -1672,14 +1676,11 @@ v7.0.9 までの版の操作ログに、次の値がそのまま残っていま�
    - その `composer update` は、Composer 2.9 以上だと tcpdf の警告で止まることがあります。止まったときは、`composer config audit.ignore PKSA-2q83-1815-s24b` を 1 回実行してから、もう一度実行してください（自分で入れた番号は消えるので、あるときは全部を 1 つのコマンドに書きます）。止まっても、Exment の更新は終わっています。
    - 最後に版を確かめてください（`composer show exceedone/exment`）。
 
-   7.0.7 以前で、composer.json に `aacotroneo/laravel-saml2` が残っているサイト：
+   7.0.7 以前で、composer.json に `aacotroneo/laravel-saml2` が残っているサイトは、上の `composer require` の行の前に、次の 1 行を実行します（SAML の部品を外します）。
    ```
-   composer remove --no-update aacotroneo/laravel-saml2
-   composer require --no-update "exceedone/exment:~7.0.10" "onelogin/php-saml:^4.6" "robrichards/xmlseclibs:^4.0.2"
-   composer update exceedone/exment exceedone/exment-admin-core onelogin/php-saml robrichards/xmlseclibs phpseclib/phpseclib
-   php artisan exment:update
+   composer remove --no-update aacotroneo/laravel-saml2 onelogin/php-saml robrichards/xmlseclibs
    ```
-   IdP がアサーションを RSA-1.5 で暗号化している場合は、更新の前に RSA-OAEP に切り替えてください（v7.0.8 のリリースノート）。
+   **SAML でログインしているサイトは、更新の前に[お問い合わせ](https://exceedone.co.jp/contact-us/)ください。** この行を実行すると、SAML でログインできなくなります。新しい SAML の部品は、2026/12/28 現在、セキュリティ情報のため、Composer 2.9 以上では入れられません。Composer の画面は、知らせを無視する設定をすすめますが、足さないでください。
 3. **zip で入れたサイトで、composer のコマンドを使えないサーバー：** この版の zip **`exment_v7_0_10.zip`** を使います（https://exment.net/download/ の「保守中のバージョン」の表の 7.0 の行）。**`exment.zip` は使わないでください。** いつも最新の版なので、7.0 のサイトの更新にはなりません。**今のフォルダーの上に展開しないでください。** zip にも `.env` が入っているので、サイトのデータベースの設定と `APP_KEY` が上書きされます。次の順にします（そのあいだ、サイトにはエラーでなくメンテナンスの表示が出ます）。
    1. 今の Exment のフォルダーで `php artisan down --render="errors::503"`
    2. zip をほかの場所で展開し（zip の中のフォルダーの名前は `exment` です。今のフォルダーのとなりで展開すると上書きします）、フォルダーの名前を、たとえば `exment_new` にします。
@@ -1777,11 +1778,13 @@ PHP 8.2〜8.4、Laravel 12。データベースの更新は、v7.0.4 以降か�
     - データベースの更新は、v7.0.4 以降からはありません（それより前からは、あります）。
 - 7.0.7 以前で、composer.json に `aacotroneo/laravel-saml2` が残っているサイトは、次の行で更新します（`-W` は付けません）。
 
+    **SAML でログインしているサイトは、更新の前に[お問い合わせ](https://exceedone.co.jp/contact-us/)ください。** 次の行は SAML の部品を外すので、SAML でログインできなくなります。新しい SAML の部品は、2026/12/28 現在、Composer 2.9 以上では入れられません。
+
     ```
     php artisan down --render="errors::503"
-    composer remove --no-update aacotroneo/laravel-saml2
-    composer require --no-update "exceedone/exment:~7.0.9" "onelogin/php-saml:^4.6" "robrichards/xmlseclibs:^4.0.2"
-    composer update exceedone/exment exceedone/exment-admin-core onelogin/php-saml robrichards/xmlseclibs phpseclib/phpseclib
+    composer remove --no-update aacotroneo/laravel-saml2 onelogin/php-saml robrichards/xmlseclibs
+    composer require --no-update "exceedone/exment:~7.0.9"
+    composer update exceedone/exment exceedone/exment-admin-core
     php artisan exment:update
     php artisan migrate:status
     php artisan up
@@ -1811,6 +1814,7 @@ PHP 8.2〜8.4、Laravel 12。データベースの更新は、v7.0.4 以降か�
     - SAML：SAML の応答を処理する前に確かめます。ログインに失敗したときは、利用者には一般的なメッセージを出します（理由はログと、ログイン設定のログインテストで見られます）。応答の大きさの上限は `EXMENT_SAML_RESPONSE_MAX_BYTES`（初期値 512 KB）です（[#2966](https://github.com/exceedone/exment/pull/2966)）
 1. 更新のときの注意
     - <span class="red bold">SAML を使うサイトと、exment-boilerplate から作ったすべてのサイト（SAML を使っていなくても）は、`composer update` の前に composer.json を変えてください。</span>Exment のフォルダーで `composer remove --no-update aacotroneo/laravel-saml2` と `composer require -W onelogin/php-saml:^4.6 robrichards/xmlseclibs:^4.0.2` を実行します。composer.json が古いライブラリを求めているあいだは、`composer update` でこの版は入りません。`laravel/socialite` 5.31 以降が入っているサイトは、`laravel/socialite:5.30.0` も並べて書いてください（[アップデート](/ja/update?id=ふつうのアップデート)）。
+        - 2026/12/28 追記：この命令は、Composer 2.9 以上では、いまは止まります。v7.0.10 の手順で更新してください。
     - IdP がアサーションを RSA-1.5 で暗号化している場合は、更新の前に RSA-OAEP に切り替えてください（onelogin/php-saml 4.6 は、初期設定で RSA-1.5 を受け付けません）。
     - Composer 2.9 以降では、`composer update` の前に `composer config audit.ignore PKSA-2q83-1815-s24b` を 1 回だけ実行してください（PDF のライブラリのセキュリティ情報で止まるためです。Exment はその機能を使っていません）。
 
@@ -1987,13 +1991,11 @@ v6.2.23 までの版（6.2 より前の版も）は、伏せるはずの秘密�
    composer update exceedone/exment exceedone/laravel-admin
    php artisan exment:update
    ```
-   古い SAML の部品（composer.json に `aacotroneo/laravel-saml2`）が残っているサイトは、代わりに次を実行します。
+   古い SAML の部品（composer.json に `aacotroneo/laravel-saml2`）が残っているサイトは、上の `composer require` の行の前に、次の 1 行を実行します（SAML の部品を外します）。
    ```
-   composer remove --no-update aacotroneo/laravel-saml2
-   composer require --no-update "exceedone/exment:~6.2.24" "onelogin/php-saml:^4.6" "robrichards/xmlseclibs:^4.0.2"
-   composer update exceedone/exment exceedone/laravel-admin onelogin/php-saml robrichards/xmlseclibs phpseclib/phpseclib
-   php artisan exment:update
+   composer remove --no-update aacotroneo/laravel-saml2 onelogin/php-saml robrichards/xmlseclibs
    ```
+   **SAML でログインしているサイトは、更新の前に[お問い合わせ](https://exceedone.co.jp/contact-us/)ください。** この行を実行すると、SAML でログインできなくなります。新しい SAML の部品は、2026/12/28 現在、セキュリティ情報のため、Composer 2.9 以上では入れられません。Composer の画面は、知らせを無視する設定をすすめますが、足さないでください。
    本番のサイト（APP_ENV=production）では、「Are you sure you want to run this command?」と聞かれます。はじめは No なので、`y` を押して「● Yes」になったのを見てから Enter を押してください。そのまま Enter を押すと「Command cancelled.」と出て、データベースは更新されません（そのときは、もう一度実行してください）。cron など、端末のない所では、聞かずに「Command cancelled.」と出て、データベースは更新されません（終わりのコードは 0 です）。そのときは、続けて `php artisan migrate --force` を実行してください。最後に `php artisan migrate:status` に Pending がなければ完了です。
 
    `-W` は付けないでください。Exment と、書いてある部品だけを更新し、Laravel は上がりません。いつもの `composer update` は、新しい Composer ではセキュリティの情報（security advisories。Laravel 10 の全部の版が対象）を理由に止まることがあり、zip で入れたサイトでは版が上がりません。止まっても、サイトは前の版のままです。Composer 2.9.0・2.9.1 では止まるので、先に `composer self-update` を実行してください。最後にセキュリティの情報の件数が表示されますが、更新は終わっています。
@@ -2083,10 +2085,12 @@ PHP 8.2。データベースの更新は、v6.2.14 以降からはありませ�
     - データベースの更新は、v6.2.14 以降からはありません（それより前からは、あります）。`php artisan exment:update` で、メニューに「システムパフォーマンスログ」が 1 つ足されることがあります。
 - `aacotroneo/laravel-saml2` が残っているサイトは、次の 4 行で更新します（`-W` は付けません）。
 
+    **SAML でログインしているサイトは、更新の前に[お問い合わせ](https://exceedone.co.jp/contact-us/)ください。** 次の行は SAML の部品を外すので、SAML でログインできなくなります。新しい SAML の部品は、2026/12/28 現在、Composer 2.9 以上では入れられません。
+
     ```
-    composer remove --no-update aacotroneo/laravel-saml2
-    composer require --no-update "exceedone/exment:~6.2.23" "onelogin/php-saml:^4.6" "robrichards/xmlseclibs:^4.0.2"
-    composer update exceedone/exment exceedone/laravel-admin onelogin/php-saml robrichards/xmlseclibs phpseclib/phpseclib
+    composer remove --no-update aacotroneo/laravel-saml2 onelogin/php-saml robrichards/xmlseclibs
+    composer require --no-update "exceedone/exment:~6.2.23"
+    composer update exceedone/exment exceedone/laravel-admin
     php artisan exment:update
     ```
 
@@ -2113,6 +2117,7 @@ PHP 8.2。データベースの更新は、v6.2.14 以降からはありませ�
     - SFTP のストレージ：Exment 7 と同じ `league/flysystem-sftp-v3`（phpseclib 3）を使うようにしました。SAML と SFTP の両方を使うサイトも更新できます（[#2967](https://github.com/exceedone/exment/pull/2967)）
 1. 更新のときの注意
     - <span class="red bold">SAML を使うサイトと、exment-boilerplate から作ったすべてのサイト（SAML を使っていなくても）は、`composer update` の前に composer.json を変えてください。</span>Exment のフォルダーで `composer remove --no-update aacotroneo/laravel-saml2` と `composer require -W onelogin/php-saml:^4.6 robrichards/xmlseclibs:^4.0.2` を実行します。composer.json が古いライブラリを求めているあいだは、`composer update` でこの版は入りません。`laravel/socialite` 5.31 以降が入っているサイトは、`laravel/socialite:5.30.0` も並べて書いてください（[アップデート](/ja/update?id=ふつうのアップデート)）。
+        - 2026/12/28 追記：この命令は、Composer 2.9 以上では、いまは止まります。v6.2.24 の手順で更新してください。
     - IdP がアサーションを RSA-1.5 で暗号化している場合は、更新の前に RSA-OAEP に切り替えてください（onelogin/php-saml 4.6 は、初期設定で RSA-1.5 を受け付けません）。
     - Composer 2.9 以降では、`composer update` の前に `composer config audit.ignore PKSA-2q83-1815-s24b` を 1 回だけ実行してください（PDF のライブラリのセキュリティ情報で止まるためです。Exment はその機能を使っていません）。
     - <span class="red bold">SFTP のストレージを使うサイトは、`composer update` の前に `composer remove --no-update league/flysystem-sftp` と `composer require -W league/flysystem-sftp-v3:~3.0` を実行してください。</span>入れかえないと、この更新のあと SFTP のストレージは動きません。
