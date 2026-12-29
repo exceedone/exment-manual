@@ -79,6 +79,12 @@ sudo mkswap /swapfile
 sudo swapon /swapfile
 ~~~
 
+- サーバーを再起動したあとも、スワップ領域が使われるようにします。
+
+~~~
+echo '/swapfile none swap sw 0 0' | sudo tee -a /etc/fstab
+~~~
+
 - Composer をインストールします。
 
 ~~~
@@ -89,7 +95,17 @@ php -r "unlink('composer-setup.php');"
 sudo mv composer.phar /usr/local/bin/composer
 ~~~
 
-- PHP の設定値を、Exment の推奨値に変更します（[サーバー](/ja/server?id=推奨設定)の「推奨設定」）。次のコマンドで設定ファイルを作り、php-fpm を再起動します。  
+- PHP（php-fpm）が Composer を見つけられるようにします。設定ファイルを開き、`;env[PATH] = /usr/local/bin:/usr/bin:/bin` の行の頭の `;` を消して保存し、php-fpm を再起動します。
+
+~~~
+sudo vi /etc/php-fpm.d/www.conf
+~~~
+
+~~~
+sudo systemctl restart php-fpm
+~~~
+
+- PHP の設定値を、Exment の推奨値に変更します（[サーバー](/ja/server?id=推奨設定)の「推奨設定」）。OPcache（PHP を速く動かすしくみ）の値も、[チューニング](/ja/tuning)のページのおすすめに合わせます。次のコマンドで設定ファイルを作り、php-fpm を再起動します。  
 [PHP設定値変更](/ja/additional_php_ini)で説明しているメモリ使用量やタイムアウト時間などを変える場合も、このファイルを修正してください。
 
 ~~~
@@ -100,6 +116,9 @@ upload_max_filesize = 10M
 post_max_size = 10M
 max_file_uploads = 100
 max_execution_time = 180
+opcache.memory_consumption = 256
+opcache.interned_strings_buffer = 16
+opcache.max_accelerated_files = 20000
 EOF
 sudo systemctl restart php-fpm
 ~~~
@@ -158,13 +177,35 @@ sudo php artisan exment:setup-dir --easy=1
 sudo php artisan exment:setup-dir
 ~~~
 
-- 手元の PC のブラウザーで、作成した Web サーバーの IP アドレスにアクセスし、Exment の初期インストールを完了させます。開くのは `http://(サーバーの IP アドレス)/admin` です。`/admin` で開かないときは、付けずに開いてください。
+※`exment:setup-dir` は、ユーザー名とグループ名を聞きます。`[ ]` の中に `ec2-user` と `apache` が表示されていれば、何も入力せずに Enter を 2 回押してください。
+
+- 手元の PC のブラウザーで、作成した Web サーバーの IP アドレスにアクセスし、Exment の初期インストールを完了させます。開くのは `http://(サーバーの IP アドレス)/admin` です。`/admin` で開かないときは、付けずに開いてください。  
+※「システム要件の確認」に警告だけがあるときは、「次へ」を押すと「このままインストールしてもよろしいでしょうか？」と表示されます。内容を見て、よければ OK を押して進めてください。
+
+インストール画面の最初のページ：
+
+![インストール画面の「言語とタイムゾーン」](img/install/aws_install_language.webp)
+
+インストール中の画面。数分かかります：
+
+![「インストール中です」の画面](img/install/aws_install_running.webp)
+
+初期設定まで終わると、ダッシュボードが開きます：
+
+![インストールが終わったあとのダッシュボード](img/install/aws_install_dashboard.webp)
 
 - ※かんたんインストールでインストールした場合は、初期インストールの完了後に、次のコマンドを実行してください。インストール時にのみ必要な権限を元に戻します。
 
 ~~~
 cd /var/www/exment
 sudo php artisan exment:setup-dir --easy_clear=1
+~~~
+
+- 初期インストールの完了後に、設定ファイル（`.env`）を、ほかの人が読めないようにします。
+
+~~~
+cd /var/www/exment
+sudo chmod 640 .env
 ~~~
 
 

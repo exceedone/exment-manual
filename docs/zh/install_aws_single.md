@@ -1,7 +1,6 @@
 # 用 AWS 搭建环境-单机结构
-※本页的步骤适用于 Amazon Linux 2。目前的步骤（适用于 Amazon Linux 2023）请看英语页面 [Environment construction with AWS - single configuration](/install_aws_single)。  
-这是在 AWS 的 Amazon Linux2 上安装 Exment 的步骤。  
-从安装 Web 服务器开始，从零搭建。  
+这是在 AWS 的 Amazon Linux 2023 上安装 Exment 的步骤。  
+从安装 Web 服务器开始，从零搭建新的环境。  
 本步骤是**简单的、只有 1 台 Web 服务器的结构**。  
 ※冗余的（使用多台 Web 服务器的）AWS 结构，请看[用 AWS 搭建环境-冗余结构](/zh/install_aws)。
 
@@ -19,21 +18,25 @@
 </figure>
 
 ## 环境
-本页的步骤是在下面的环境中编写的。
-- Amazon Linux 2
-- Apache 2.4.53
-- PHP 8.2.x
-- MySQL 8.4.x
+本页的步骤是在下面的环境中确认的。
+- Amazon Linux 2023
+    - 最新的 Amazon Linux 2023 AMI（64 位 (x86)）
+    - 实例类型：任意（例：t3.micro）
+- Apache 2.4.x
+- PHP 8.3.x（php-fpm）
+- MySQL 8.4.x（Amazon RDS 等其他服务器）
 
 
 ## 注意事项
 
-- 根据您使用的环境和版本，有时不能按本步骤设置。敬请谅解。
+- 根据您使用的环境和版本，可能无法按本步骤设置。敬请谅解。
 
-- 本页只写了让 Exment 在 Linux 上运行的步骤。  
-SSH、创建数据库、Linux 的命令等一般的 IT 知识没有写。敬请谅解。
+- 本页只说明让 Exment 在 Linux 上运行的步骤。  
+SSH、创建数据库、Linux 命令等一般的 IT 知识不作说明。敬请谅解。
 
-- 安装时出现错误的话，请看[常见问题与故障排除](/zh/troubleshooting)。
+- 安装中发生错误时，请看[故障排除](/zh/troubleshooting)。
+
+- 本步骤以 [AWS 教程](https://docs.aws.amazon.com/linux/al2023/ug/ec2-lamp-amazon-linux-2023.html)为基础编写。
 
 
 ## 用 Linux 安装的步骤
@@ -49,40 +52,25 @@ SSH、创建数据库、Linux 的命令等一般的 IT 知识没有写。敬请�
 
 ### Web 服务器
 
-- 首先，更新软件包。
+- 执行下面的命令，更新软件包，并安装需要的软件。
 
 ~~~
-sudo yum -y update
+sudo dnf -y update
+sudo dnf -y install httpd wget unzip mariadb1011-client-utils
+sudo dnf -y install php8.3 php8.3-fpm php8.3-mysqlnd php8.3-pdo php8.3-gd php8.3-mbstring php8.3-xml php8.3-intl php8.3-zip php8.3-bcmath php8.3-opcache php8.3-sodium
 ~~~
 
-- 确认可以安装的 PHP 版本。  
-※PHP8.2 以外的版本处于启用(enabled)状态时，请先把它停用。
+※PHP 按照 Exment 7.3 的[运行环境](/zh/server?id=运行环境)安装 8.3。`mariadb1011-client-utils` 提供 `mysql` 和 `mysqldump` 命令（Exment 备份时使用）。不把 MySQL 安装在同一台服务器上时，也需要这些命令。
+
+- 执行下面的命令，启动 php-fpm 和 Apache，并设为自动启动。  
+在 Amazon Linux 2023 上，Apache 通过 php-fpm 运行 PHP。
 
 ~~~
-sudo amazon-linux-extras | grep php
+sudo systemctl start php-fpm httpd
+sudo systemctl enable php-fpm httpd
 ~~~
 
-- 确认有“php8.2”后，进行安装。
-
-~~~
-sudo amazon-linux-extras install -y php8.2
-~~~
-
-- 安装其他需要的库。
-
-~~~
-sudo yum install -y httpd git
-sudo yum -y install php-pecl-zip.x86_64 php-xml.x86_64 php-mbstring.x86_64 php-gd.x86_64 php-sodium.x86_64 php-dom.x86_64
-~~~
-
-- 执行下面的命令，启动 Apache，并设置为自动启动。
-
-~~~
-sudo systemctl start httpd
-sudo systemctl enable httpd
-~~~
-
-- 创建 swap 区域（内存不够时使用的磁盘区域）。
+- 创建交换空间（内存不足时使用的磁盘空间）。
 
 ~~~
 sudo dd if=/dev/zero of=/swapfile bs=1M count=1024
@@ -91,7 +79,13 @@ sudo mkswap /swapfile
 sudo swapon /swapfile
 ~~~
 
-- 安装 composer。
+- 设置为重新启动服务器后也使用交换空间。
+
+~~~
+echo '/swapfile none swap sw 0 0' | sudo tee -a /etc/fstab
+~~~
+
+- 安装 Composer。
 
 ~~~
 cd ~
@@ -101,11 +95,32 @@ php -r "unlink('composer-setup.php');"
 sudo mv composer.phar /usr/local/bin/composer
 ~~~
 
-- 根据需要修改 php.ini。  
-特别是要进行[更改 PHP 设置值](/zh/additional_php_ini)中的更改内存使用量、更改超时时间等时，请修改这个文件。
+- 让 PHP（php-fpm）能找到 Composer。打开设置文件，删除 `;env[PATH] = /usr/local/bin:/usr/bin:/bin` 这一行开头的 `;` 并保存，然后重新启动 php-fpm。
 
 ~~~
-sudo vi /etc/php.ini
+sudo vi /etc/php-fpm.d/www.conf
+~~~
+
+~~~
+sudo systemctl restart php-fpm
+~~~
+
+- 把 PHP 的设置值改为 Exment 的推荐值（请看[推荐设置](/zh/server?id=推荐设置)）。OPcache（让 PHP 运行更快的功能）的值也按[性能调优](/zh/tuning)页面的推荐设置。用下面的命令创建设置文件，并重新启动 php-fpm。  
+更改[更改 PHP 设置值](/zh/additional_php_ini)中说明的内存使用量、超时时间等时，也请修改这个文件。
+
+~~~
+sudo tee /etc/php.d/99-exment.ini <<'EOF'
+memory_limit = 512M
+max_input_vars = 10000
+upload_max_filesize = 10M
+post_max_size = 10M
+max_file_uploads = 100
+max_execution_time = 180
+opcache.memory_consumption = 256
+opcache.interned_strings_buffer = 16
+opcache.max_accelerated_files = 20000
+EOF
+sudo systemctl restart php-fpm
 ~~~
 
 - 修改 httpd.conf。
@@ -113,19 +128,18 @@ sudo vi /etc/php.ini
 ~~~
 sudo vi /etc/httpd/conf/httpd.conf
 
-# 把下面的内容添加到末尾
+# 在末尾添加下面的内容
 
 <VirtualHost *:80>
   DocumentRoot /var/www/exment/public
   <Directory /var/www/exment/public>
-    Allow from all
     AllowOverride All
     Require all granted
   </Directory>
 </VirtualHost>
 ~~~
 
-- 重新启动 apache。
+- 重新启动 Apache。
 
 ~~~
 sudo systemctl restart httpd
@@ -136,23 +150,6 @@ sudo systemctl restart httpd
 ~~~
 # 把 ec2-user 用户添加到 apache 组
 sudo usermod -a -G apache ec2-user
-~~~
-
-- **(仅在不把 MySQL 安装在同一台服务器上时)**  
-不把 MySQL 安装在同一台服务器上时，为了能执行 mysql 命令，也需要安装 mysql 客户端。  
-※把 MySQL 安装在同一台服务器上时，请跳过这个步骤。
-
-~~~
-sudo rpm -ivh https://dev.mysql.com/get/mysql84-community-release-el7-2.noarch.rpm
-sudo rpm --import https://repo.mysql.com/RPM-GPG-KEY-mysql-2023
-
-# 执行这个命令，确认 mysql-community-client 是否存在
-sudo yum search mysql-community-client
-# 上面的命令显示“Error: Unable to find a match: mysql-community-client”这样表示不存在的消息时，请先执行下面的命令
-sudo yum -y module disable mysql
-
-# 安装 mysql-community-client
-sudo yum -y install mysql-community-client
 ~~~
 
 - 把 Exment 放到服务器上。下载最新的 Exment 文件并解压。  
@@ -172,7 +169,6 @@ cd exment
 # 添加最低限度的权限
 sudo chmod 0775 /var/www/exment
 sudo chown -R ec2-user:apache /var/www/exment
-sudo setfacl -m u:apache:rwx -R /var/www/exment
 
 # 执行下面的命令，给文件夹赋予权限。执行 1 或 2
 # 1. 简易安装时
@@ -181,9 +177,28 @@ sudo php artisan exment:setup-dir --easy=1
 sudo php artisan exment:setup-dir
 ~~~
 
+※`exment:setup-dir` 会询问用户名和组名。`[ ]` 中显示 `ec2-user` 和 `apache` 时，请不输入任何内容，按 2 次 Enter。
+
+- 在您自己电脑的浏览器中，访问所建 Web 服务器的 IP 地址，完成 Exment 的初始安装。打开的地址是 `http://(服务器的 IP 地址)/admin`。加上 `/admin` 打不开时，请去掉它再打开。  
+※系统要求的确认中只有警告时，进入下一步会显示“有项目处于警告状态。确定要继续安装吗？”。请查看内容，没有问题就按 OK 继续。
+
+- ※用简易安装安装时，请在初始安装完成后执行下面的命令。它会收回只在安装时需要的权限。
+
+~~~
+cd /var/www/exment
+sudo php artisan exment:setup-dir --easy_clear=1
+~~~
+
+- 初始安装完成后，把设置文件（`.env`）设为其他人不能读取。
+
+~~~
+cd /var/www/exment
+sudo chmod 640 .env
+~~~
+
 
 #### Web 服务器 更改设置时
-- 更新了 Exment、更新了 PHP 文件或更改了设置值时，请执行下面的命令。
+- 更新了 Exment、更新了 PHP 文件或更改了设置值时，请执行下面的命令。PHP 在 php-fpm 上运行，所以要重新启动 php-fpm。
 
 ~~~
 sudo systemctl restart php-fpm
@@ -194,61 +209,41 @@ sudo systemctl restart php-fpm
 ## PHP 版本升级时的处理
 更改 PHP 的版本时，请按下面的步骤升级。  
 ※升级作业期间，无法访问 Exment。  
-※下面的例子是从 PHP8.0 更新到 PHP8.2 的步骤。  
-※前提是用 Amazon Linux 2 的 Extras Library(amazon-linux-extras) 安装了 PHP。  
+※下面的例子是在 Amazon Linux 2023 上从 PHP 8.2 升级到 PHP 8.3 的步骤。其他版本的步骤相同，请把命令中的“8.2”和“8.3”换成您的版本。  
+※在 Amazon Linux 2023 上，每个 PHP 版本都有单独的软件包（php8.2、php8.3 等）。同时只能安装 1 个版本，所以要先删除旧版本，再安装新版本。  
+※Amazon Linux 2 的服务器不能直接改成 Amazon Linux 2023。请新建 Amazon Linux 2023 的服务器，按本页的步骤安装，然后用[备份](/zh/backup)迁移数据。  
 ※根据环境、导入时期、版本和安装方法，升级方法可能不同。  
 
-- 确认已安装 amazon-linux-extras 软件包。
-
-~~~
-which amazon-linux-extras
-# 没有安装时，请用下面的命令安装。
-# sudo yum install -y amazon-linux-extras
-~~~
-
-- 确认 PHP 的版本和 Extras Library 的主题。  
-※请确认下面 3 点。PHP 的版本是 8.0.X。PHP8.0 的主题是 enabled。有 PHP8.2 的主题。
+- 确认现在的 PHP 版本和已安装的 PHP 软件包。
 
 ~~~
 php -v
-amazon-linux-extras | grep php
+rpm -qa 'php*'
 ~~~
 
-- 停用 PHP8.0 的主题。  
+- 删除已安装的 PHP 8.2 软件包。  
+※写在 `/etc/php.d/99-exment.ini` 中的设置值，删除后也会保留。
 
 ~~~
-sudo amazon-linux-extras disable php8.0
+sudo dnf -y remove 'php8.2*'
 ~~~
 
-- 清空 PHP 文件夹。  
+- 安装 PHP 8.3 和需要的扩展。
 
 ~~~
-sudo yum -y remove php\*
+sudo dnf -y install php8.3 php8.3-fpm php8.3-mysqlnd php8.3-pdo php8.3-gd php8.3-mbstring php8.3-xml php8.3-intl php8.3-zip php8.3-bcmath php8.3-opcache php8.3-sodium
 ~~~
 
-- 启用 PHP8.2 的主题，然后安装。
-
-~~~
-sudo amazon-linux-extras enable php8.2
-sudo amazon-linux-extras install -y php8.2
-~~~
-
-- 安装 PHP 的扩展功能。  
-
-~~~
-sudo yum -y install php-xml.x86_64 php-mbstring.x86_64 php-gd.x86_64 php-sodium.x86_64 php-dom.x86_64
-~~~
-
-- 确认 PHP 的版本是 8.2.X，PHP8.0 的主题是 disabled，PHP8.2 的主题是 enabled。
+- 确认 PHP 的版本是 8.3.X。
 
 ~~~
 php -v
-amazon-linux-extras | grep php
 ~~~
 
-- 请执行下面的命令。
+- 执行下面的命令。删除 php-fpm 时自动启动也会被关闭，所以要重新启用。
 
 ~~~
+sudo systemctl enable php-fpm
 sudo systemctl restart php-fpm
 sudo systemctl restart httpd
 ~~~

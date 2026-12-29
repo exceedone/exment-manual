@@ -79,6 +79,12 @@ sudo mkswap /swapfile
 sudo swapon /swapfile
 ~~~
 
+- Để vùng swap vẫn được dùng sau khi khởi động lại máy chủ.
+
+~~~
+echo '/swapfile none swap sw 0 0' | sudo tee -a /etc/fstab
+~~~
+
 - Cài composer.
 
 ~~~
@@ -89,7 +95,17 @@ php -r "unlink('composer-setup.php');"
 sudo mv composer.phar /usr/local/bin/composer
 ~~~
 
-- Đổi các giá trị thiết lập của PHP thành giá trị khuyến nghị cho Exment ("Thiết lập khuyến nghị" ở trang [Máy chủ](/vi/server?id=thiết-lập-khuyến-nghị)). Chạy các lệnh sau để tạo tệp thiết lập và khởi động lại php-fpm.  
+- Giúp PHP (php-fpm) tìm thấy composer. Mở tệp thiết lập, xóa dấu `;` ở đầu dòng `;env[PATH] = /usr/local/bin:/usr/bin:/bin`, lưu lại rồi khởi động lại php-fpm.
+
+~~~
+sudo vi /etc/php-fpm.d/www.conf
+~~~
+
+~~~
+sudo systemctl restart php-fpm
+~~~
+
+- Đổi các giá trị thiết lập của PHP thành giá trị khuyến nghị cho Exment ("Thiết lập khuyến nghị" ở trang [Máy chủ](/vi/server?id=thiết-lập-khuyến-nghị)). Các giá trị của OPcache (giúp PHP chạy nhanh hơn) cũng đặt theo khuyến nghị ở trang [Tinh chỉnh hiệu năng](/vi/tuning). Chạy các lệnh sau để tạo tệp thiết lập và khởi động lại php-fpm.  
 Khi thay đổi lượng bộ nhớ sử dụng, thời gian timeout, v.v. nêu ở [Thay đổi giá trị thiết lập PHP](/vi/additional_php_ini), cũng hãy sửa tệp này.
 
 ~~~
@@ -98,7 +114,11 @@ memory_limit = 512M
 max_input_vars = 10000
 upload_max_filesize = 10M
 post_max_size = 10M
+max_file_uploads = 100
 max_execution_time = 180
+opcache.memory_consumption = 256
+opcache.interned_strings_buffer = 16
+opcache.max_accelerated_files = 20000
 EOF
 sudo systemctl restart php-fpm
 ~~~
@@ -157,12 +177,23 @@ sudo php artisan exment:setup-dir --easy=1
 sudo php artisan exment:setup-dir
 ~~~
 
-- Trên trình duyệt của máy tính bạn, mở địa chỉ IP của máy chủ Web vừa tạo và hoàn tất cài đặt ban đầu của Exment. Địa chỉ cần mở là `http://(địa chỉ IP của máy chủ)/admin`. Nếu không mở được với `/admin`, hãy mở không có phần đó.
+※`exment:setup-dir` sẽ hỏi tên người dùng và tên nhóm. Nếu trong `[ ]` hiển thị `ec2-user` và `apache`, hãy nhấn Enter 2 lần mà không nhập gì.
+
+- Trên trình duyệt của máy tính bạn, mở địa chỉ IP của máy chủ Web vừa tạo và hoàn tất cài đặt ban đầu của Exment. Địa chỉ cần mở là `http://(địa chỉ IP của máy chủ)/admin`. Nếu không mở được với `/admin`, hãy mở không có phần đó.  
+※Khi phần kiểm tra yêu cầu hệ thống chỉ có cảnh báo, bấm nút để sang bước tiếp theo sẽ hiện "Có mục đang ở trạng thái cảnh báo. Bạn có chắc chắn muốn tiếp tục cài đặt không?". Hãy đọc nội dung cảnh báo, nếu không có vấn đề thì bấm OK để đi tiếp.
 
 - ※Nếu đã cài bằng cách cài đặt đơn giản, hãy chạy lệnh sau sau khi hoàn tất cài đặt ban đầu. Lệnh này trả lại các quyền chỉ cần trong lúc cài đặt.
 
 ~~~
-php artisan exment:setup-dir --easy_clear=1
+cd /var/www/exment
+sudo php artisan exment:setup-dir --easy_clear=1
+~~~
+
+- Sau khi hoàn tất cài đặt ban đầu, hãy đặt để người khác không đọc được tệp thiết lập (`.env`).
+
+~~~
+cd /var/www/exment
+sudo chmod 640 .env
 ~~~
 
 
