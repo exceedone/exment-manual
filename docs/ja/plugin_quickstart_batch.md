@@ -6,7 +6,8 @@
 ## 作成方法
 「論理削除しているデータを、物理削除する」バッチを例に、作成手順を説明します。
 ※Exmentでは標準で、画面から削除したデータは「論理削除」となり、データベースに残ります。
-このデータを完全に削除（物理削除）するバッチです。
+このデータを完全に削除（物理削除）するバッチです。  
+<span class="red">※実行すると、ゴミ箱のデータと、その添付ファイルは元に戻せません。先に[バックアップ](/ja/backup)を取り、テスト用のサイトで試してください。</span>
 
 ### config.json作成
 - 以下のconfig.jsonファイルを作成します。  
@@ -33,7 +34,7 @@ https://www.famkruithof.net/uuid/uuidgen
 - batch_hour(任意) : プラグインを毎日実行する時刻(時)です。0～23の整数で記入してください。
 - batch_cron(任意) : 上級者向けです。プラグインを実行するタイミングを、cron記法で記入します。バッチを起動するタイミングを柔軟に指定できます。
 
-※batch_hourとbatch_cronは、後から画面で変更できます。config.jsonに記述した値は、アップロード後の初期値になります。
+※batch_hourとbatch_cronは、後から画面で変更できます。config.jsonに記述した値は、アップロード後の初期値になります。更新版をアップロードすると、画面で変えた値も、config.jsonの値に戻ります。
 
 
 ### PHPファイル作成
@@ -51,7 +52,10 @@ class Plugin extends PluginBatchBase{
      * execute
      */
     public function execute() {
-        $tables = CustomTable::all();
+        // 添付ファイルの記録（document）は、最後に削除します
+        $tables = CustomTable::all()->sortBy(function ($table) {
+            return $table->table_name === 'document' ? 1 : 0;
+        });
 
         foreach($tables as $table){
             $modelname = getModelName($table);
@@ -59,8 +63,11 @@ class Plugin extends PluginBatchBase{
                 continue;
             }
 
-            $modelname::onlyTrashed()
-                ->forceDelete();
+            $modelname::onlyTrashed()->chunkById(100, function ($values) {
+                foreach ($values as $value) {
+                    $value->forceDelete();
+                }
+            });
         }
     }
     
@@ -119,6 +126,8 @@ php artisan exment:batch --name=harddelete_data
 # uuid指定
 php artisan exment:batch --uuid=b5c0a5d2-2716-4161-98d0-b490c1ebc521
 ~~~
+
+<span class="red">※有効フラグが「無効」でも、コマンドを実行するとプラグインは動きます。この例では、ゴミ箱のデータが完全に削除されます。実行する前に、指定したプラグインが正しいか確認してください。</span>
 
 
 ### サンプルプラグイン

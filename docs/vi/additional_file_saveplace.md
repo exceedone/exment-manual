@@ -40,6 +40,8 @@ Hiện nay Exment hỗ trợ các nơi tải lên (driver) sau.
 ## Cách thiết lập
 
 ### Thiết lập chung
+<span class="red bold">Với trang web đã có tệp, việc đổi nơi lưu không tự động chuyển các tệp cũ.</span> Nếu chỉ đổi thiết lập, sẽ không mở được các tệp đính kèm trước đây. Trước tiên hãy tạo [bản sao lưu](/vi/backup), rồi sao chép các tệp sang nơi lưu mới, giữ nguyên cấu trúc thư mục. Sau khi đổi, hãy kiểm tra các tệp đính kèm cũ có mở được không, và không xóa tệp gốc cho đến khi kiểm tra xong.
+
 - Mở ".env" và chỉ định driver cho từng loại tệp muốn thay đổi.
 
 ~~~

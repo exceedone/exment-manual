@@ -1,4 +1,6 @@
 # Linux로 환경 구축(CentOS7)
+<span class="red bold">지금의 Exment(v7)는 PHP 8.2 이상이 필요하므로 이 절차로는 동작하지 않습니다. 새로 설치할 때는 [Linux](/ko/install_linux)를 보십시오.</span>
+
 Linux 서버에 Exment를 설치하는 절차입니다.  
 Web 서버의 설치부터 시작해서, 아무것도 없는 상태에서 만듭니다.
 

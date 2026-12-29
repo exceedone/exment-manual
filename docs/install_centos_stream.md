@@ -146,10 +146,10 @@ vi /etc/httpd/conf/httpd.conf
 </VirtualHost>
 ~~~
 
-- Restart apache.
+- Restart apache and PHP (php-fpm).
 
 ~~~
-service httpd restart
+systemctl restart php-fpm httpd
 ~~~
 
 - (Recommended) Add the login user to the apache group. Then the login user can freely edit the files in the exment folder. The group takes effect after you reconnect by SSH.  

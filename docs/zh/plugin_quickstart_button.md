@@ -82,7 +82,7 @@ class Plugin extends PluginButtonBase
 
         // true : 显示“执行完成！”，并重定向到别的页面
         // return redirect('https://github.com/exceedone/exment');
-        // return admin_url('/');
+        // return redirect(admin_url('/'));
 
         // false : 显示自己的错误消息“发生了○○的错误”
         // return [
@@ -106,7 +106,9 @@ class Plugin extends PluginButtonBase
         //return $this->custom_value->id % 2 === 0;
 
         // 自定义列的值“status”为“active”时显示按钮
-        return $this->custom_value->getValue('status')  === 'active';
+        // return $this->custom_value->getValue('status')  === 'active';
+
+        return true;
     }
 }
 ~~~
@@ -167,7 +169,6 @@ zip 文件名请设为“(plugin_name).zip”。
 - 创建如下的 PHP 文件。名称请设为“Plugin.php”。
 
 ~~~ php
-///// Plugin.php
 <?php
 namespace App\Plugins\PluginCustomButton;
 
@@ -236,7 +237,6 @@ class Plugin extends PluginButtonBase
 ### 创建 PHP 文件(blade)
 
 ~~~ php
-///// resources/views/buttons.blade.php
 @foreach($buttons as $button)
 <div class="btn-group pull-right" style="margin-right: 5px">
     <a href="{{ array_get($button, 'href')}}" class="btn btn-sm {{ array_get($button, 'btn_class', 'btn-default') }}" title="{{ array_get($button, 'label')}}" target="{{ array_get($button, 'target', '_blank')}}">
@@ -297,7 +297,6 @@ class Plugin extends PluginButtonBase
 - 创建如下的 PHP 文件。名称请设为“Plugin.php”。
 
 ~~~ php
-///// Plugin.php
 <?php
 namespace App\Plugins\TestPluginDownload;
 

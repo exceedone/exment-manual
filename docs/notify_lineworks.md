@@ -25,7 +25,7 @@ A LINE WORKS administrator does this.
 A system administrator does this.
 
 1. Turn on **"Notifications to LINE WORKS"** in [Feature management](/feature) (off at first)
-2. In "System setting" → "Advanced", enter the Client ID, Client Secret, Service Account, Private Key and Bot ID in **"LINE WORKS (bot)"** and save
+2. In "System setting" → "Detail Setting", enter the Client ID, Client Secret, Service Account, Private Key and Bot ID in **"LINE WORKS (bot)"** and save
     - For the Private Key, paste the content of the downloaded key file as it is
     - The Client Secret and the Private Key are stored encrypted and not shown again. To change one, enter a new value; to remove it, turn on "Clear"
 3. For personal messages to a LINE WORKS ID that is not the mail address, choose the user column with that ID in **"Column with the LINE WORKS ID"**

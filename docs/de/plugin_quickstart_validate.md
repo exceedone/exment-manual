@@ -15,7 +15,7 @@ Zeichenarten und Stellenzahl lassen sich in den Einstellungen der benutzerdefini
 
 ~~~ json
 {
-    "plugin_name": "PluginDemoTrigger",
+    "plugin_name": "PluginDemoValidator",
     "uuid": "63d80590-4aad-11e9-b475-0800200c9a66",
     "plugin_view_name": "Plugin Validator",
     "description": "Validiert eine benutzerdefinierte Tabelle.",
@@ -39,7 +39,7 @@ https://www.famkruithof.net/uuid/uuidgen
 
 ~~~ php
 <?php
-namespace App\Plugins\PluginDemoTrigger;
+namespace App\Plugins\PluginDemoValidator;
 
 use Exceedone\Exment\Services\Plugin\PluginValidatorBase;
 class Plugin extends PluginValidatorBase
@@ -49,12 +49,20 @@ class Plugin extends PluginValidatorBase
      */
     public function validate()
     {
+        ///// (ab v3.7.5) Wenn Sie die Art des Aufrufers holen möchten, der die Validierung aufgerufen hat. Nützlich zum Beispiel, wenn die Validierung nur bei einer bestimmten Aufrufart ausgeführt werden soll
+        \Log::debug($this->called_type);
+        ///// Arten von $this->called_type
+        // form : Oberfläche
+        // api : API
+        // import : Datenimport
+        // null : alles andere (andere Plugins usw.)
+
         // Eingabewerte holen
         $xpos = array_get($this->input_value, 'xpos');
         $ypos = array_get($this->input_value, 'ypos');
 
         if (isset($xpos) && isset($ypos)) {
-            if (intval($xpos) > intval($ypos)) {
+            if (intval($xpos) >= intval($ypos)) {
                 // Fehlermeldung setzen (Schlüssel: Spaltenname, Wert: Meldung)
                 $this->messages['ypos'] = 'Bitte geben Sie für Y einen größeren Wert als für X ein.';
                 // false (Fehler aufgetreten) zurückgeben
@@ -64,15 +72,6 @@ class Plugin extends PluginValidatorBase
 
         // true (in Ordnung) zurückgeben
         return true;
-
-        
-        ///// (ab v3.7.5) Wenn Sie die Art des Aufrufers holen möchten, der die Validierung aufgerufen hat. Nützlich zum Beispiel, wenn die Validierung nur bei einer bestimmten Aufrufart ausgeführt werden soll
-        \Log::debug($this->called_type);
-        ///// Arten von $this->called_type
-        // form : Oberfläche
-        // api : API
-        // import : Datenimport
-        // null : alles andere (andere Plugins usw.)
     }
 
     public function validateDestroy($custom_value)
@@ -113,7 +112,7 @@ Einzelheiten zu den Eigenschaften finden Sie in der [Plugin-Referenz](/de/plugin
 ### Als zip komprimieren
 Komprimieren Sie die beiden oben genannten Dateien als Mindestumfang zu einer zip-Datei.  
 Der Name der zip-Datei muss „(plugin_name).zip“ lauten.  
-- PluginDemoTrigger.zip
+- PluginDemoValidator.zip
     - config.json
     - Plugin.php
 

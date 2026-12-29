@@ -47,7 +47,7 @@ To see the real value, a person needs the permission "Show encrypted values" (`c
 - The person also needs permission to read the data.
 - Each press is recorded in the data access log as "Encrypted value shown" ([Logs](/logs)).
 - System administrators can always see it.
-- With the API, `GET (Exment URL)/admin/api/data/(table name)/(id)/reveal/(column name)` gives the real value (the same permission and the API scope `value_read` or `value_write` are needed). This is recorded too.
+- With the API, `GET (Exment URL)/api/data/(table name)/(id)/reveal/(column name)` gives the real value (the same permission and the API scope `value_read` or `value_write` are needed). This is recorded too.
 
 ## Entering data and importing CSV
 - On the data form, the box of an encrypted column is empty (the masked value is shown in light text). **Saving with the box empty keeps the value.** Enter the whole new value only when you change it.

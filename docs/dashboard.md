@@ -34,7 +34,7 @@ This page has the following contents.
 ![Dashboard screen](img/dashboard/dashboard_sample.png)
 
 ## Creating a new dashboard
-1. Click "Create New Dashboard" at the top right of the dashboard screen.
+1. Click "Create Dashboard" at the top right of the dashboard screen.
 ![Dashboard screen](img/dashboard/dashboard_grid1.png)
 
 2. Set the necessary items. For the meaning of the items, see "Dashboard settings" below.  
@@ -382,7 +382,7 @@ The X-axis and Y-axis items set for a chart (graph) depend on the target view.
 #### X-axis item
 The following 2 kinds of choices are shown for the X axis. Select one of them.
 
-- The "Data heading" item.  
+- The "Chart Label" item.  
 ![Dashboard screen](img/dashboard/setting_x1.png)  
 
 When selected, the [heading display column setting of the custom table](/table?id=heading-display-column-setting) is shown on the X axis.  
@@ -407,7 +407,7 @@ Only the following choice is shown for the Y axis.
 #### X-axis item
 Only the following choice is shown for the X axis.
 
-- The "Data heading" item.  
+- The "Chart Label" item.  
 ![Dashboard screen](img/dashboard/setting_x1.png)  
 
 When selected, the values set in ["Select grouping columns" of the custom view settings](/view?id=group-column-selection) are shown on the X axis.  

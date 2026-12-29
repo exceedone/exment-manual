@@ -6,7 +6,7 @@ Exment 是使用 PHP 的开源系统。使用了以下内容。
 
 - 框架：[Laravel](https://laravel.com/)
 - 管理页面库：[exment-admin-core](https://github.com/exceedone/exment-admin-core)（以 laravel-admin / open-admin 为基础的库）
-※Exment v6.x 及以前的版本中，管理页面库使用 [laravel-admin](http://laravel-admin.org/docs/#/)。
+※Exment v6.x 及以前的版本中，管理页面库使用 [laravel-admin](https://github.com/z-song/laravel-admin)。
 
 因此，这些函数和模型全部都可以使用。
 
@@ -734,6 +734,9 @@ $value->getUrl(['tag' => true]); // <a href="http://localhost/data/information/1
 ##### 使用示例
 
 ~~~ php
+    use Exceedone\Exment\Model\CustomTable;
+    use Exceedone\Exment\Services\NotifyService;
+
     // 例1 简单的邮件发送
     NotifyService::notifyMail([
         'subject' => '测试',
@@ -800,6 +803,9 @@ $value->getUrl(['tag' => true]); // <a href="http://localhost/data/information/1
 ##### 使用示例
 
 ~~~ php
+    use Exceedone\Exment\Model\CustomTable;
+    use Exceedone\Exment\Services\NotifyService;
+
     // 例1 给用户 ID 为 1 的用户发送简单的通知
     $user = CustomTable::getEloquent('user')->getValueModel()->find(1);
     NotifyService::notifyNavbar([
@@ -870,6 +876,9 @@ $value->getUrl(['tag' => true]); // <a href="http://localhost/data/information/1
 ##### 使用示例
 
 ~~~ php
+    use Exceedone\Exment\Model\CustomTable;
+    use Exceedone\Exment\Services\NotifyService;
+
     // 例1 向 Slack 发送简单的通知
     NotifyService::notifySlack([
         'webhook_url' => 'https://hooks.slack.com/services/XXXXX/YYYY',
@@ -938,6 +947,9 @@ $value->getUrl(['tag' => true]); // <a href="http://localhost/data/information/1
 ##### 使用示例
 
 ~~~ php
+    use Exceedone\Exment\Model\CustomTable;
+    use Exceedone\Exment\Services\NotifyService;
+
     // 例1 向 Teams 发送简单的通知
     NotifyService::notifyTeams([
         'webhook_url' => 'https://outlook.office.com/webhook/XXXXX/YYYYYY',

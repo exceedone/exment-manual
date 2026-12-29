@@ -49,7 +49,7 @@ The page has "State" at the top and "Settings" below.
 | Data of the countries (IPv4 / IPv6 ranges) | When the data was made and the number of IPv4 and IPv6 ranges. When it could not be taken several times in a row, the count is shown too |
 | Stopped today | The number of requests stopped today. Only the number; the stopped addresses are not kept |
 
-Press [Take it again now] to take the data of the countries at once.
+Press [Update now] to take the data of the countries at once.
 
 ![The state (Japanese screen)](ja/img/country_filter/c03_status.png)
 
@@ -57,7 +57,7 @@ Press [Take it again now] to take the data of the countries at once.
 Without the data, no country appears in the list and nothing is stopped. Take the data first.
 
 1. In [System Setting](/system_setting) under "Settings: System", set "Perform server external communication" to "YES".
-2. On the "Access by country" page, press [Take it again now].
+2. On the "Access by country" page, press [Update now].
 3. When "The data of the countries was taken again" appears, you are done.
 
 - The server must be able to reach the sites of the five registries.
@@ -69,7 +69,7 @@ Without the data, no country appears in the list and nothing is stopped. Take th
 - While "Access by country" is on, the data is taken again every day at 2:40 ("Data of the countries taken again" in [Scheduled jobs](/scheduled_jobs); `php artisan exment:geoip-update`). The cron must be running.
 - The new data is used only when all five tables are there and each matches the `.md5` the registry publishes beside it. Otherwise the last data stays.
 - After 3 failures in a row, the system administrators get a bell notification "The data of the countries could not be taken".
-- The data is not taken (not even by [Take it again now]) when "Perform server external communication" is "NO", or when `.env` has `EXMENT_GEOIP_AUTO_UPDATE=false`.
+- The data is not taken (not even by [Update now]) when "Perform server external communication" is "NO", or when `.env` has `EXMENT_GEOIP_AUTO_UPDATE=false`.
 
 ## Settings
 1. Fill in "Settings" on the page.
@@ -236,7 +236,7 @@ Note: After changing `.env`, run `php artisan config:clear` (or `php artisan con
 | Problem | What to check |
 | --- | --- |
 | It stays "Not stopping" | Is "Use the access by country" on? Is there data? Does `.env` have `EXMENT_COUNTRY_FILTER_DISABLED=true`? |
-| No country in the list | There is no data yet. Press [Take it again now] |
+| No country in the list | There is no data yet. Press [Update now] |
 | "The data of the countries could not be taken" | Is "Perform server external communication" "YES"? Can the server reach outside? Is `EXMENT_GEOIP_AUTO_UPDATE=false`? |
 | Access from other countries gets through | Is "Your IP address" an inside IP (behind a proxy: `ADMIN_TRUST_PROXY_IPS`)? Is a wide range in "Addresses that always pass"? |
 | You are stopped yourself | Turn it off on the server: [When you are shut out](/country_filter?id=when-you-are-shut-out) |

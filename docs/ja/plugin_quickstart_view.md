@@ -7,7 +7,7 @@
 ## はじめに
 Exmentのプラグインページは、次の2つを使って開発します。
 
-- PHPのフレームワーク[Laravel](https://readouble.com/laravel/12.x/ja/)
+- PHPのフレームワーク[Laravel](https://readouble.com/laravel/12.x/ja/documentation.html)
 - 管理画面ライブラリ[exment-admin-core](https://github.com/exceedone/exment-admin-core)(laravel-admin / open-adminをベースとしたライブラリ、v6.x以前はlaravel-admin)
 
 特に、Laravelの知識がある方が開発することをおすすめします。
@@ -103,7 +103,7 @@ use Exceedone\Exment\Model\CustomTable;
 
 class Plugin extends PluginViewBase
 {
-    // (5) プラグイン独自の設定を追加する場合はコメントアウト
+    // (5) プラグイン独自の設定を追加する場合は、次の行のコメントを外す
     // protected $useCustomOption = true;
 
     /**
@@ -122,8 +122,25 @@ class Plugin extends PluginViewBase
     public function update(){
         $value = request()->get('value');
 
+        $id = request()->get('id');
         $custom_table = CustomTable::getEloquent(request()->get('table_name'));
-        $custom_value = $custom_table->getValueModel(request()->get('id'));
+        if (!isset($custom_table) || !is_numeric($id)) {
+            abort(404);
+        }
+        $custom_value = $custom_table->getValueModel($id);
+
+        // 保存の前に、編集できる人かを確かめます
+        if (!isset($custom_value) || $custom_value->enableEdit(true) !== true) {
+            abort(403);
+        }
+
+        // 送られた値が、選択肢にあるかを確かめます
+        foreach ((array)$value as $name => $v) {
+            $column = CustomColumn::getEloquent($name, $custom_table);
+            if (!isset($column) || !is_scalar($v) || !array_key_exists($v, $column->createSelectOptions())) {
+                abort(400);
+            }
+        }
 
         $custom_value->setValue($value)
             ->save();
@@ -225,7 +242,8 @@ class Plugin extends PluginViewBase
                     'id' => "item-id-$item->id",
                     'title' => $item->getLabel(),
                     'dataid' => $item->id,
-                    'table_name' => $this->custom_table->table_name
+                    'table_name' => $this->custom_table->table_name,
+                    'update_url' => $this->plugin->getFullUrl('update'),
                 ];
             }
         }
@@ -266,7 +284,8 @@ class Plugin extends PluginViewBase
 
 
 #### (任意)ビューについて
-画面の表示部分(ビュー)を別のファイルに分ける場合、bladeファイルはフォルダー「resources/views」以下に保存してください。
+画面の表示部分(ビュー)を別のファイルに分ける場合、bladeファイルはフォルダー「resources/views」以下に保存してください。  
+この例では、bladeファイルも必要です。中身は[サンプルプラグイン](https://github.com/exment-git/plugin-sample/tree/main/view/KanbanView)をご覧ください（サンプルプラグインでは、ファイルの名前が`kanban.blade.php`です）。
 
 #### (任意)css、js、それ以外の静的ファイルについて
 - cssファイルは、フォルダー「public/css」に配置してください。  
@@ -276,10 +295,16 @@ class Plugin extends PluginViewBase
 
 
 ### zipに圧縮
-上記2ファイルを最小構成として、zipに圧縮します。  
+次のファイルを最小構成として、zipに圧縮します。  
 zipファイル名は、「(plugin_name).zip」にしてください。  
 - KanbanView.zip
     - config.json
     - Plugin.php
+    - resources/views/sample.blade.php
     - (その他、必要なPHPファイル、画像ファイルなど)
+
+### アップロード
+プラグインをアップロードします。アップロード方法は、[プラグイン](/ja/plugin)をご参照ください。
+
+アップロードしたら、プラグインの設定画面で「対象テーブル」を選んで保存してください。選んだテーブルのビューのメニューに「かんばんビュー」が表示されます。
 

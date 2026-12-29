@@ -19,9 +19,6 @@ Các bước của mục 1 thay đổi tùy theo nhà cung cấp bạn dùng.
 - Exment thực hiện xử lý đăng nhập một lần bằng [Socialite](https://github.com/laravel/socialite).
 - **Tài liệu này viết các bước dành cho người đã hiểu rõ OAuth. Về cách tạo Client ID, Client Secret của từng nhà cung cấp, v.v., vui lòng tham khảo tài liệu của từng nơi.**
 
-#### Liên kết tham khảo
-- [Hỗ trợ SSO bằng tài khoản Google trên cơ sở dữ liệu Web mã nguồn mở "Exment"](https://qiita.com/hirossyi73/items/70dcc35305a96abace08)
-
 
 ## Thiết lập máy chủ và từng nhà cung cấp
 Trước khi thêm nhà cung cấp ở màn hình cài đặt đăng nhập, cần chạy lệnh trên máy chủ để cài phần mở rộng.

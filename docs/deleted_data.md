@@ -10,7 +10,7 @@ It is for people who deleted data by mistake, and for those who want to clear aw
 
 Note: when `EXMENT_DELETE_FORCE_CUSTOM_VALUE=true` is in the `.env` of the server, deleting data deletes it for good at once, and it does not come to this screen.
 
-- Deleted data can be shown only by users who have permission to show deleted data.
+- Deleted data can be shown only by users who have the "Show Trashed Data" permission.
 - Users with edit permission can restore data and delete it permanently.  
 
 Note: for details on permissions, see [Role group](/role_group).

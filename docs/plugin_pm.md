@@ -260,7 +260,7 @@ This section describes the screens of 1.7.18. A project has the tabs "Home", "Bo
 **Body, comments and attachments**
 - The body and comments are written in the project's "Formatting rule" (Markdown or Backlog notation; Markdown at first). There are buttons for headings, bold, lists, checklists, tables, links and more, and "Preview".
 - An image pasted with `Ctrl+V` is attached as it is. Attach files by dropping them or with "Attach file".
-- Write a comment from "Add comment" at the bottom of the issue screen. With the comment, you can also change fields with "Change status" and "Change issue". `Ctrl+Enter` posts it.
+- Write a comment from "Add comment" at the bottom of the issue screen. With the comment, you can also change the "Status" below the comment box. Open "Change other fields too" to change other fields. `Ctrl+Enter` posts it.
 - Type `@` to pick a member, `#` an issue and `~` an attachment.
 - "Comments and change history" can be switched to "Comments only".
 

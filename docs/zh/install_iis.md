@@ -119,7 +119,7 @@ Windows Server 的管理、创建数据库、命令等一般的 IT 知识没有�
     ![运行 PHP](../img/iis/iis_php01.png)
 
     出现找不到 Visual C++ 14.0 运行库的错误时，请从[最新支持的 Visual C++ 下载
-](https://support.microsoft.com/help/2977003/the-latest-supported-visual-c-downloads)下载并安装适用于 Visual Studio 2015、2017 和 2019 的 Visual C++ 可再发行程序包 (vc_redist.x64.exe)  
+](https://learn.microsoft.com/zh-cn/cpp/windows/latest-supported-vc-redist)下载并安装适用于 Visual Studio 2015、2017 和 2019 的 Visual C++ 可再发行程序包 (vc_redist.x64.exe)  
     ![vc_redist](../img/iis/VCredist_01.png)
 
 ### 安装 MySQL
@@ -147,7 +147,7 @@ Windows Server 的管理、创建数据库、命令等一般的 IT 知识没有�
     ![初始化 MySQL](../img/iis/iis_mysql06.png)
 
     出现找不到 Visual C++ 12.0 运行库的错误时，请参考[最新支持的 Visual C++ 下载
-](https://support.microsoft.com/help/2977003/the-latest-supported-visual-c-downloads)，从 \[Update for Visual C++ 2013 Redistributable Package\](https://support.microsoft.com/help/4032938/update-for-visual-c-2013-redistributable-package) 下载并安装与您的 Windows 语言相同的（本例中是日语版 (Japanese)）适用于 Visual Studio 2013 的 Microsoft Visual C++ 可再发行程序包 (vc_redist.x64.exe)  
+](https://learn.microsoft.com/zh-cn/cpp/windows/latest-supported-vc-redist)，从 \[Update for Visual C++ 2013 Redistributable Package\](https://support.microsoft.com/help/4032938/update-for-visual-c-2013-redistributable-package) 下载并安装与您的 Windows 语言相同的（本例中是日语版 (Japanese)）适用于 Visual Studio 2013 的 Microsoft Visual C++ 可再发行程序包 (vc_redist.x64.exe)  
     ![vc_redist](../img/iis/VCredist_02.png)
 10. 执行下面的命令，确认 MySQL 可以启动。显示 "mysqld: ready for connections." 就是正常启动了
     ```

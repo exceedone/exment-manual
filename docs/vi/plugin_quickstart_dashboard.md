@@ -74,6 +74,7 @@ namespace App\Plugins\Dakoku;
 
 use Exceedone\Exment\Services\Plugin\PluginDashboardBase;
 use Exceedone\Exment\Model\CustomTable;
+use Exceedone\Exment\Enums\Permission;
 
 class Plugin extends PluginDashboardBase
 {
@@ -95,7 +96,7 @@ class Plugin extends PluginDashboardBase
         return view('exment_dakoku::dakoku', [
             'dakoku' => $dakoku,
             'params' => $params,
-            'action' => $this->getDashboardUri('post'),
+            'action' => admin_url($this->getDashboardUri('post')),
         ]);
     }
 
@@ -106,13 +107,25 @@ class Plugin extends PluginDashboardBase
      */
     public function post()
     {
+        // Trước khi lưu, kiểm tra người dùng có được chỉnh sửa không
+        $table = CustomTable::getEloquent('dakoku');
+        if (!isset($table) || !$table->hasPermission(Permission::AVAILABLE_EDIT_CUSTOM_VALUE)) {
+            abort(403);
+        }
+
         $dakoku = $this->getDakoku();
-        
+
+        // Kiểm tra nút có được nhấn ở trạng thái hiện tại không
+        $params = $this->getStatusParams($this->getStatus($dakoku));
+        if (!in_array(request()->get('action'), array_column($params['buttons'] ?? [], 'action_name'), true)) {
+            abort(400);
+        }
+
         $now = \Carbon\Carbon::now();
 
         if(!isset($dakoku)){
             $dakoku = CustomTable::getEloquent('dakoku')->getValueModel();
-            $dakoku->setValue('target_date', $now->toDateString());
+            $dakoku->setValue('target_date', $this->getTargetDate());
         }
 
         $status = null;
@@ -159,6 +172,17 @@ class Plugin extends PluginDashboardBase
         }
         
         
+        // Lấy bản ghi chấm công tương ứng
+        $query = getModelName('dakoku')::query();
+        $query->where('value->target_date', $this->getTargetDate())
+            ->where('created_user_id', \Exment::user()->base_user_id);
+
+        $dakoku = $query->first();
+
+        return $dakoku;
+    }
+
+    protected function getTargetDate(){
         // Lấy giờ hiện tại
         $now = \Carbon\Carbon::now();
 
@@ -167,14 +191,7 @@ class Plugin extends PluginDashboardBase
             $now = $now->addDay(-1);
         }
 
-        // Lấy bản ghi chấm công tương ứng
-        $query = getModelName('dakoku')::query();
-        $query->where('value->target_date', $now->toDateString())
-            ->where('created_user_id', \Exment::user()->base_user_id);
-
-        $dakoku = $query->first();
-
-        return $dakoku;
+        return $now->toDateString();
     }
 
     /**
@@ -238,8 +255,8 @@ class Plugin extends PluginDashboardBase
                     'status_text' => 'Đang làm việc',
                     'buttons' => [
                         [
-                            'button_text' => 'Kết thúc nghỉ',
-                            'action_name' => 'kyuukei_syuryo',
+                            'button_text' => 'Tan ca',
+                            'action_name' => 'taikin',
                         ], 
                     ]
                 ]; 
@@ -265,6 +282,8 @@ Ngoài ra, tên class là "Plugin" và kế thừa PluginDashboardBase.
 - (4) Khi muốn lấy endpoint của plugin, hãy dùng hàm "$this->getDashboardUri('tên endpoint')".  
 ※Khi muốn lấy đường dẫn URL đầy đủ, hãy dùng admin_url($this->getDashboardUri('tên endpoint')).
 
+Lưu ý: trong mẫu này, lần chấm công từ 0:00 đến 4:59 được tính cho ngày hôm trước. Để đổi mốc giờ này, hãy đổi số "4" trong hàm getTargetDate.
+
 #### (Tùy chọn) Về view
 Khi tách view, hãy lưu tệp blade dưới thư mục "resources/views".  
 
@@ -279,6 +298,7 @@ Tên tệp zip hãy đặt là "(plugin_name).zip".
 - Dakoku.zip
     - config.json
     - Plugin.php
+    - resources/views/dakoku.blade.php
     - (các tệp PHP, tệp ảnh cần thiết khác, v.v.)
 
 

@@ -199,7 +199,9 @@ class Plugin extends PluginDocumentBase
     */
     public function enableRender(){
         // Hiển thị nút khi giá trị "view_flg" của cột tùy chỉnh là "1"
-        return $this->custom_value->getValue('view_flg')  == 1;
+        // return $this->custom_value->getValue('view_flg')  == 1;
+
+        return true;
     }
 }
 

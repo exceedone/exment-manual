@@ -139,6 +139,14 @@ class Plugin extends PluginCrudBase
     }
 
     /**
+     * 검색란을 표시
+     */
+    public function enableFreewordSearch(array $options = []) : bool
+    {
+        return true;
+    }
+
+    /**
      * (6) 데이터 목록(Paginate)을 가져오기
      * Get data paginate
      *
@@ -173,7 +181,7 @@ class Plugin extends PluginCrudBase
     {
         return \DB::connection('world')
             ->table('city')
-            ->where('ID', $id)->first();
+            ->where('ID', $id)->first() ?? abort(404);
     }
 
     /**
@@ -187,11 +195,11 @@ class Plugin extends PluginCrudBase
         if(!$isCreate){
             $form->display('ID');    
         }
-        $form->text('Name');
+        $form->text('Name')->required();
 
         // 국가 목록 가져오기
         $countries = \DB::connection('world')->table('country')->pluck('Name', 'Code');
-        $form->select('CountryCode')->options($countries);
+        $form->select('CountryCode')->options($countries)->required();
         
         $form->number('Population');
 
@@ -286,6 +294,10 @@ class Plugin extends PluginCrudBase
 
 - (11) 함수 delete는 화면에서 삭제했을 때 호출됩니다. 여기서 데이터를 삭제해 주십시오.
 ※화면에 따라서는 인수 $id에 배열이 설정됩니다.
+
+※이 샘플에서는 "사용·접근" 권한이 있는 사용자가 데이터의 추가·변경·삭제도 할 수 있습니다. 보기만 하는 사용자가 있는 경우에는 [enableCreate·enableEditAll·enableDeleteAll](/ko/plugin_reference_crud?id=enablecreate)로 버튼을 표시하지 않도록 하고, postCreate·putEdit·delete 안에서도 그 사용자가 조작할 수 있는지 확인해 주십시오.
+
+※`required()`는 화면에서만 확인합니다. 필수로 할 항목은 postCreate와 putEdit 안에서도 값이 비어 있지 않은지 확인해 주십시오.
 
 
 ### zip으로 압축

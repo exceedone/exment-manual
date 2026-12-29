@@ -105,7 +105,6 @@ However, written in the following way, multiple plugin types can be put together
 Modify plugin_type in config.json as follows.
 
 ~~~
-// config.json (excerpt)
 "plugin_type": "dashboard,page"
 ~~~
 
@@ -139,8 +138,9 @@ class PluginEvent extends PluginEventBase
 - If you want your own settings as described in "[Make your own settings on the plugin settings screen](#make-your-own-settings-on-the-plugin-settings-screen)", create a "PluginSetting.php" file.
 
 ~~~ php
-// File name: PluginSetting.php
 <?php
+
+// File name: PluginSetting.php
 
 namespace App\Plugins\PageMulti;
 
@@ -196,7 +196,6 @@ Then the screen shows the composer name you want installed.
 Add "requirement" to config.json, with options like the following.
 
 ~~~
-// config.json (excerpt)
 "requirement": [
     {
         "class": "(the class name to check)",
@@ -213,7 +212,6 @@ Add "requirement" to config.json, with options like the following.
 Here we assume that the plugin uses "[azuyalabs/yasumi](https://github.com/azuyalabs/yasumi)", a library that gets the Japanese public holidays at once.
 
 ~~~
-// config.json (excerpt)
 "requirement": [
     {
         "class": "\\Yasumi\\Yasumi",
@@ -235,7 +233,6 @@ Not only the functions of the plugin but also the table settings it needs can be
 Add "templates": true to config.json.
 
 ~~~
-// config.json (excerpt)
 "templates": true
 ~~~
 

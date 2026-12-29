@@ -603,7 +603,7 @@ EXMENT_FILTER_SEARCH_FULL=true
 #### 不使用逻辑删除，始终进行物理删除
 - 设置键 : EXMENT_DELETE_FORCE_CUSTOM_VALUE
 - 默认值 : false
-- 作用 : 设为 true 后，不使用自定义数据的逻辑删除，始终进行物理删除。
+- 作用 : 设为 true 后，不使用自定义数据的逻辑删除，始终进行物理删除。<span class="red">※设为 true 后，删除的数据和附件不会进入回收站，也无法恢复。通常请保持 false。</span>
 
 #### 自定义列“多行文本”的半角空格的显示
 - 设置键 : EXMENT_TEXTAREA_SPACE_TAG

@@ -14,6 +14,19 @@ CRUDページのクラスで使える関数・プロパティをまとめてい�
 - 主に、プラグインの開発者が定義するものを載せています。システムが使うもので、開発者に変えてほしくないものは省いています。
 - 管理画面ライブラリのクラスは、Exment v7.0.0以降の名前空間(「ExmentAdminCore\Admin」)で書いています。v6.x以前をお使いの場合は、「Encore\Admin」に読み替えてください。くわしくは[更新手順 v7.0.0](/ja/update/v7_0_0)をご覧ください。
 
+このページの例では、次のクラスを使っています。使うものを、`Plugin.php` の namespace の下に書いてください。例の中の `getSiteUrl()`・`getSiteDefinitions()`・`getOauthAccessToken()` は、プラグインの中で自分で作る関数です。
+
+``` php
+use ExmentAdminCore\Admin\Widgets\Box;
+use ExmentAdminCore\Admin\Widgets\Form;
+use ExmentAdminCore\Admin\Widgets\Form as WidgetForm;
+use Exceedone\Exment\Validator\ExmentCustomValidator;
+use GuzzleHttp\Client;
+use Illuminate\Pagination\LengthAwarePaginator;
+use Illuminate\Support\Collection;
+use Illuminate\Support\MessageBag;
+```
+
 ## PluginCrudBase
 プラグイン(CRUDページ)の抽象クラスです。CRUDページプラグインを開発する場合、こちらのクラスを継承してください。  
 
@@ -262,6 +275,7 @@ CRUDページの認証の種類を表す文字列を返却します。
             'base_uri' => $this->getSiteUrl(),
         ]);
 
+        $query = [];
         if(array_has($options, 'query')){
             $query['search'] = array_get($options, 'query');
         }
@@ -795,7 +809,7 @@ CREATE(データ新規作成)画面もしくはEDIT(データ編集)画面で、
 
 #### setForm
 CREATE(データ新規作成)画面もしくはEDIT(データ編集)画面で、データの入力フォームを独自に作成する場合に定義します。  
-※記法は、基本的に管理画面ライブラリ「exment-admin-core」の[フォーム](https://github.com/exceedone/exment-admin-core/blob/master/docs/en/model-form-fields.md)の追加する方式です(元となった[laravel-adminのフォーム](https://laravel-admin.org/docs/en/model-form-fields)と同様です)。入力方法については、該当のページをご確認ください。  
+※記法は、基本的に管理画面ライブラリ「exment-admin-core」の[フォーム](https://github.com/exceedone/exment-admin-core/blob/master/docs/en/model-form-fields.md)の追加する方式です(元となった[laravel-adminのフォーム](https://github.com/z-song/laravel-admin/blob/master/docs/en/model-form-fields.md)と同様です)。入力方法については、該当のページをご確認ください。  
 ※本関数を定義しない場合(nullを返した場合)は、getFieldDefinitions関数で、CREATE画面では"create"項目、EDIT画面では"edit"項目が定義されている列が、1行テキスト形式で表示されます。
 
 

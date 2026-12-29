@@ -35,15 +35,14 @@ php artisan exment:update
 ~~~
 
 #### Von der Entwicklungsversion zur neuesten Version zurückkehren
-Mit einem der beiden folgenden Wege wechseln Sie zur neuesten Version.
-
-- Das [Update](/de/update) ausführen.
-- Die folgenden Befehle ausführen.
+Die mit den Befehlen oben installierte Version steht fest in `composer.json`. Das normale [Update](/de/update) führt deshalb nicht zur neuesten Version zurück. Führen Sie die folgenden Befehle aus.
 
 ~~~
-composer require exceedone/exment
+composer require "exceedone/exment:~7.3.0"
 php artisan exment:update
 ~~~
+
+Hinweis: Passen Sie `~7.3.0` an die Version an, die Sie verwenden (bei einer 7.2-Website `~7.2.0`).
 
 
 
@@ -55,13 +54,9 @@ Oder kopieren Sie nur den Quellcode, den Sie gleich austauschen, und benennen Si
 2. Legen Sie den neuen Quellcode an die passende Stelle in „vendor/exceedone/exment“.
 
 #### Von der Entwicklungsversion zur neuesten Version zurückkehren
-Mit einem der beiden folgenden Wege wechseln Sie zur neuesten Version.  
-<span class="red">※ Während der Ausführung kann eine Meldung erscheinen, die fragt, ob Dateien überschrieben werden sollen.</span> Stimmen Sie dann zu und setzen Sie den Austausch fort.
-
-- Das [Update](/de/update) ausführen.
-- Die folgenden Befehle ausführen.
+<span class="red">※ Die ausgetauschten Dateien werden überschrieben.</span> Mit den folgenden Befehlen kehrt das Programm zum Stand vor dem Austausch zurück.
 
 ~~~
-composer require exceedone/exment
+composer reinstall exceedone/exment
 php artisan exment:update
 ~~~

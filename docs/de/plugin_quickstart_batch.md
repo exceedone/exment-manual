@@ -6,7 +6,8 @@ Es eignet sich, wenn Sie zum Beispiel eine Verarbeitung hinzufügen möchten, di
 ## Erstellung
 Wir erklären die Schritte am Beispiel eines Batches, der „logisch gelöschte Daten physisch löscht“.
 ※ Im Standard von Exment werden Daten, die auf der Oberfläche gelöscht wurden, nur „logisch gelöscht“ und bleiben in der Datenbank erhalten.
-Dieser Batch löscht diese Daten vollständig (physisches Löschen).
+Dieser Batch löscht diese Daten vollständig (physisches Löschen).  
+<span class="red">Hinweis: Nach der Ausführung lassen sich die Daten im Papierkorb und ihre Anhänge nicht wiederherstellen. Erstellen Sie zuerst eine [Sicherung](/de/backup) und testen Sie es auf einer Testwebsite.</span>
 
 ### config.json erstellen
 - Erstellen Sie die folgende Datei config.json.  
@@ -51,7 +52,10 @@ class Plugin extends PluginBatchBase{
      * execute
      */
     public function execute() {
-        $tables = CustomTable::all();
+        // Die Einträge der Dateianhänge (document) zuletzt löschen
+        $tables = CustomTable::all()->sortBy(function ($table) {
+            return $table->table_name === 'document' ? 1 : 0;
+        });
 
         foreach($tables as $table){
             $modelname = getModelName($table);
@@ -59,8 +63,11 @@ class Plugin extends PluginBatchBase{
                 continue;
             }
 
-            $modelname::onlyTrashed()
-                ->forceDelete();
+            $modelname::onlyTrashed()->chunkById(100, function ($values) {
+                foreach ($values as $value) {
+                    $value->forceDelete();
+                }
+            });
         }
     }
     
@@ -119,6 +126,8 @@ php artisan exment:batch --name=harddelete_data
 # Angabe der uuid
 php artisan exment:batch --uuid=b5c0a5d2-2716-4161-98d0-b490c1ebc521
 ~~~
+
+<span class="red">※ Auch wenn „Aktiv“ auf „Deaktiviert“ steht, läuft das Plugin, wenn Sie den Befehl ausführen. In diesem Beispiel werden die Daten im Papierkorb endgültig gelöscht. Prüfen Sie vor dem Ausführen, ob Sie das richtige Plugin angegeben haben.</span>
 
 
 ### Beispiel-Plugins

@@ -118,7 +118,7 @@ Descargue PHP e instálelo
     ```
     ![Ejecución de PHP](../img/iis/iis_php01.png)
 
-    Si aparece un error que dice que no se encuentra el runtime de Visual C++ 14.0, descargue e instale el paquete redistribuible de Visual C++ para Visual Studio 2015, 2017 y 2019 (vc_redist.x64.exe) desde [Descargas más recientes compatibles de Visual C++](https://support.microsoft.com/help/2977003/the-latest-supported-visual-c-downloads)  
+    Si aparece un error que dice que no se encuentra el runtime de Visual C++ 14.0, descargue e instale el paquete redistribuible de Visual C++ para Visual Studio 2015, 2017 y 2019 (vc_redist.x64.exe) desde [Descargas más recientes compatibles de Visual C++](https://learn.microsoft.com/es-es/cpp/windows/latest-supported-vc-redist)  
     ![vc_redist](../img/iis/VCredist_01.png)
 
 ### Instalación de MySQL
@@ -145,7 +145,7 @@ Aquí se instala MySQL 8.4.X
     ```
     ![Inicialización de MySQL](../img/iis/iis_mysql06.png)
 
-    Si aparece un error que dice que no se encuentra el runtime de Visual C++ 12.0, consulte [Descargas más recientes compatibles de Visual C++](https://support.microsoft.com/help/2977003/the-latest-supported-visual-c-downloads) y descargue e instale, desde \[Update for Visual C++ 2013 Redistributable Package\](https://support.microsoft.com/help/4032938/update-for-visual-c-2013-redistributable-package), el paquete redistribuible de Microsoft Visual C++ para Visual Studio 2013 (vc_redist.x64.exe) en su idioma  
+    Si aparece un error que dice que no se encuentra el runtime de Visual C++ 12.0, consulte [Descargas más recientes compatibles de Visual C++](https://learn.microsoft.com/es-es/cpp/windows/latest-supported-vc-redist) y descargue e instale, desde \[Update for Visual C++ 2013 Redistributable Package\](https://support.microsoft.com/help/4032938/update-for-visual-c-2013-redistributable-package), el paquete redistribuible de Microsoft Visual C++ para Visual Studio 2013 (vc_redist.x64.exe) en su idioma  
     ![vc_redist](../img/iis/VCredist_02.png)
 10. Ejecute el comando siguiente para comprobar que MySQL se inicia. Si aparece "mysqld: ready for connections.", se ha iniciado bien
     ```

@@ -4,7 +4,7 @@ Exmentに新しい画面を追加できます。
 このページでは、YouTubeを検索するページを例に、プラグイン(ページ)の作り方を説明します。  
 
 ## はじめに
-Exmentのプラグインページは、PHPのフレームワーク[Laravel](https://readouble.com/laravel/12.x/ja/)、ならびに管理画面ライブラリ[exment-admin-core](https://github.com/exceedone/exment-admin-core)(laravel-admin / open-adminをベースとしたライブラリ、v6.x以前はlaravel-admin)を使用して開発します。  
+Exmentのプラグインページは、PHPのフレームワーク[Laravel](https://readouble.com/laravel/12.x/ja/documentation.html)、ならびに管理画面ライブラリ[exment-admin-core](https://github.com/exceedone/exment-admin-core)(laravel-admin / open-adminをベースとしたライブラリ、v6.x以前はlaravel-admin)を使用して開発します。  
 ページの開発を行う場合には、特にLaravelの知識がある方が開発することをおすすめします。
 
 ※管理画面ライブラリのクラスは、Exment v7.0.0以降の名前空間(「ExmentAdminCore\Admin」)で記載しています。  
@@ -94,6 +94,7 @@ namespace App\Plugins\YouTubeSearch;
 
 use ExmentAdminCore\Admin\Widgets\Box;
 use Exceedone\Exment\Model\CustomTable;
+use Exceedone\Exment\Enums\Permission;
 use Exceedone\Exment\Services\Plugin\PluginPageBase;
 use GuzzleHttp\Client;
 
@@ -166,8 +167,14 @@ class Plugin extends PluginPageBase
      * @return void
      */
     public function save(){
+        // 保存の前に、編集できる人かを確かめます
+        $custom_table = CustomTable::getEloquent('youtube');
+        if (!isset($custom_table) || !$custom_table->hasPermission(Permission::AVAILABLE_EDIT_CUSTOM_VALUE)) {
+            abort(403);
+        }
+
         $request = request();
-        $model = CustomTable::getEloquent('youtube')->getValueModel();
+        $model = $custom_table->getValueModel();
         $model->setValue('youtubeId', $request->get('youtubeId'));
         $model->setValue('description', $request->get('description'));
         $model->setValue('viewCount', $request->get('viewCount'));
@@ -232,6 +239,7 @@ class Plugin extends PluginPageBase
 
 #### (任意)ビューについて
 ビューを分離する場合、bladeファイルはフォルダー「resources/views」以下に保存してください。  
+この例では、bladeファイルも必要です。中身は[サンプルプラグイン](https://github.com/exment-git/plugin-sample/tree/main/page/YouTubeSearch)をご覧ください。
 
 #### (任意)css、js、それ以外の静的ファイルについて
 - cssファイルは、フォルダー「public/css」に配置してください。  
@@ -240,11 +248,13 @@ class Plugin extends PluginPageBase
 
 
 ### zipに圧縮
-上記2ファイルを最小構成として、zipに圧縮します。  
+次のファイルを最小構成として、zipに圧縮します。  
 zipファイル名は、「(plugin_name).zip」にしてください。  
 - YouTubeSearch.zip
     - config.json
     - Plugin.php
+    - resources/views/index.blade.php
+    - resources/views/list.blade.php
     - (その他、必要なPHPファイル、画像ファイルなど)
 
 

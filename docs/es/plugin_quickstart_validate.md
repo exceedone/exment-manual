@@ -15,7 +15,7 @@ La comprobación del tipo de caracteres o del número de dígitos se puede hacer
 
 ~~~ json
 {
-    "plugin_name": "PluginDemoTrigger",
+    "plugin_name": "PluginDemoValidator",
     "uuid": "63d80590-4aad-11e9-b475-0800200c9a66",
     "plugin_view_name": "Plugin Validator",
     "description": "Valida una tabla personalizada.",
@@ -39,7 +39,7 @@ https://www.famkruithof.net/uuid/uuidgen
 
 ~~~ php
 <?php
-namespace App\Plugins\PluginDemoTrigger;
+namespace App\Plugins\PluginDemoValidator;
 
 use Exceedone\Exment\Services\Plugin\PluginValidatorBase;
 class Plugin extends PluginValidatorBase
@@ -49,12 +49,20 @@ class Plugin extends PluginValidatorBase
      */
     public function validate()
     {
+        ///// (añadido en v3.7.5) Para obtener el tipo de origen que llamó a la validación. Úselo, por ejemplo, para validar solo con una forma de llamada concreta
+        \Log::debug($this->called_type);
+        ///// Tipos de $this->called_type
+        // form : pantalla
+        // api : API
+        // import : importación de datos
+        // null : otros (otro plugin, etc.)
+
         // Obtiene los valores introducidos
         $xpos = array_get($this->input_value, 'xpos');
         $ypos = array_get($this->input_value, 'ypos');
 
         if (isset($xpos) && isset($ypos)) {
-            if (intval($xpos) > intval($ypos)) {
+            if (intval($xpos) >= intval($ypos)) {
                 // Pone el mensaje de error (clave: nombre de la columna, valor: mensaje)
                 $this->messages['ypos'] = 'En Y, introduzca un valor mayor que X.';
                 // Devuelve false (hay un error)
@@ -64,15 +72,6 @@ class Plugin extends PluginValidatorBase
 
         // Devuelve true (correcto)
         return true;
-
-        
-        ///// (añadido en v3.7.5) Para obtener el tipo de origen que llamó a la validación. Úselo, por ejemplo, para validar solo con una forma de llamada concreta
-        \Log::debug($this->called_type);
-        ///// Tipos de $this->called_type
-        // form : pantalla
-        // api : API
-        // import : importación de datos
-        // null : otros (otro plugin, etc.)
     }
 
     public function validateDestroy($custom_value)
@@ -113,7 +112,7 @@ Para más detalles sobre las propiedades, consulte la [referencia de plugins](/e
 ### Comprimir en zip
 Comprima en un zip los 2 archivos anteriores, que son la composición mínima.  
 El nombre del archivo zip debe ser "(plugin_name).zip".  
-- PluginDemoTrigger.zip
+- PluginDemoValidator.zip
     - config.json
     - Plugin.php
 

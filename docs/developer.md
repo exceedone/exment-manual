@@ -81,13 +81,13 @@ These are the values of `plugin_type` in config.json. They are the same as the l
 ## Where plugins run
 - Plugins run **on the server**. Their PHP runs with the same rights as Exment and connects to the same database.
 - An uploaded zip is stored in `storage/app/plugins/(plugin name)/` on the server (also in the cloud storage, when the file storage is set to one).
-- Pages, APIs and batches are called after Exment has checked the login and the permissions.
+- Pages and APIs are called after Exment has checked the login and the permissions.
 - The PHP and Laravel versions are the same as Exment's (Exment 7.x: PHP 8.2 or later, Laravel 12).
 
 ## Security basics
 A plugin is code that can do anything on the server. Follow these rules.
 
-- **Check permissions**: read data with `CustomTable::getEloquent('table_name')->getValueQuery()`. It returns only what the logged-in user may see. Check the table permission with `hasPermission()`. Raw SQL skips the permission check.
+- **Check permissions**: read data with `CustomTable::getEloquent('table_name')->getValueQuery()`. It returns only what the logged-in user may see. Check the table permission with `hasPermission()`. A batch has no logged-in user, so there `getValueQuery()` returns all the data. Raw SQL skips the permission check.
 - **Decide who can use the plugin**: for pages, APIs and others, choose the users with [role groups](/plugin#role-permission-management). Set "All user can use" to YES only when it is needed.
 - **CSRF**: POST, PUT and DELETE requests to a page are checked for CSRF. Put `@csrf` in your forms. This check cannot be turned off.
 - **Escaping**: output values with Blade's double curly braces, as on the first line below (they are escaped). The second form does not escape; use it only for HTML you built yourself and know is safe.

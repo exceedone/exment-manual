@@ -30,8 +30,8 @@ It is for the people who apply and approve. The administrator must do the [workf
 
 4. When the contents are fine, click [Submit]. The action is executed.
 
-5. When the action is executed, the "current status" and the "current working users" change.  
-Note: depending on the workflow settings, a key mark is shown on the "current status". In that case, the data is locked and cannot be edited or deleted.
+5. When the action is executed, the "Current Status" and the "Current Work Users" change.  
+Note: depending on the workflow settings, a key mark is shown on the "Current Status". In that case, the data is locked and cannot be edited or deleted.
 
 ![The detail page after applying: the status is "Applying" with a lock mark](img/workflow/workflow_data4.png)  
 

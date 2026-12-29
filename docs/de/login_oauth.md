@@ -20,9 +20,6 @@ Schritt 1 hängt vom verwendeten Anbieter ab.
 - **Diese Anleitung richtet sich an Personen, die sich mit OAuth auskennen. Wie Sie zum Beispiel Client ID und Client Secret bei den einzelnen Anbietern erstellen, lesen Sie bitte in deren Unterlagen nach.**
 - <span class="red">Wenn bei v3.0.16 oder älter die Anmeldung mit Google nicht möglich ist, gehen Sie bitte nach [dieser Anleitung](/patch/sso_google) (Englisch) vor.</span>
 
-#### Weiterführende Links
-- [Mit der Open-Source-Webdatenbank „Exment“ SSO mit einem Google-Konto unterstützen](https://qiita.com/hirossyi73/items/70dcc35305a96abace08) (Japanisch)
-
 
 ## Server und Anbieter einrichten
 Bevor Sie im Bildschirm Anmeldeeinstellungen einen Anbieter hinzufügen, müssen Sie auf dem Server Befehle ausführen und die Erweiterung installieren.

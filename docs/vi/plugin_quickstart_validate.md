@@ -15,7 +15,7 @@ Việc kiểm tra loại ký tự và số chữ số làm được bằng cài 
 
 ~~~ json
 {
-    "plugin_name": "PluginDemoTrigger",
+    "plugin_name": "PluginDemoValidator",
     "uuid": "63d80590-4aad-11e9-b475-0800200c9a66",
     "plugin_view_name": "Plugin Validator",
     "description": "Thực hiện validation cho bảng tùy chỉnh.",
@@ -39,7 +39,7 @@ https://www.famkruithof.net/uuid/uuidgen
 
 ~~~ php
 <?php
-namespace App\Plugins\PluginDemoTrigger;
+namespace App\Plugins\PluginDemoValidator;
 
 use Exceedone\Exment\Services\Plugin\PluginValidatorBase;
 class Plugin extends PluginValidatorBase
@@ -49,12 +49,20 @@ class Plugin extends PluginValidatorBase
      */
     public function validate()
     {
+        ///// (Thêm từ v3.7.5) Khi lấy loại nơi đã gọi validation. Hãy dùng khi chỉ muốn thực hiện validation với cách gọi nhất định, v.v.
+        \Log::debug($this->called_type);
+        ///// Các loại của $this->called_type
+        // form : màn hình
+        // api : API
+        // import : nhập dữ liệu
+        // null : ngoài các loại trên (plugin khác, v.v.)
+
         // Lấy giá trị nhập
         $xpos = array_get($this->input_value, 'xpos');
         $ypos = array_get($this->input_value, 'ypos');
 
         if (isset($xpos) && isset($ypos)) {
-            if (intval($xpos) > intval($ypos)) {
+            if (intval($xpos) >= intval($ypos)) {
                 // Đặt thông báo lỗi (khóa: tên cột, giá trị: thông báo)
                 $this->messages['ypos'] = 'Hãy nhập vào Y giá trị lớn hơn X.';
                 // Trả về false (có lỗi)
@@ -64,15 +72,6 @@ class Plugin extends PluginValidatorBase
 
         // Trả về true (bình thường)
         return true;
-
-        
-        ///// (Thêm từ v3.7.5) Khi lấy loại nơi đã gọi validation. Hãy dùng khi chỉ muốn thực hiện validation với cách gọi nhất định, v.v.
-        \Log::debug($this->called_type);
-        ///// Các loại của $this->called_type
-        // form : màn hình
-        // api : API
-        // import : nhập dữ liệu
-        // null : ngoài các loại trên (plugin khác, v.v.)
     }
 
     public function validateDestroy($custom_value)
@@ -113,7 +112,7 @@ Chi tiết về các thuộc tính vui lòng xem [Tài liệu tham khảo plugin
 ### Nén thành zip
 Nén thành zip với cấu hình tối thiểu là 2 tệp trên.  
 Tên tệp zip là "(plugin_name).zip".  
-- PluginDemoTrigger.zip
+- PluginDemoValidator.zip
     - config.json
     - Plugin.php
 

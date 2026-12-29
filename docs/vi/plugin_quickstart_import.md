@@ -16,7 +16,7 @@ Chúng tôi giải thích các bước tạo, lấy ví dụ là plugin "nhập 
 
 ~~~ json
 {
-    "uuid": "b5c0a5d2-2716-4161-98d0-b490c1ebc521",
+    "uuid": "3f6b1c0e-7a52-4d0b-9c4e-5d2a8e61f7b4",
     "plugin_name": "PluginImportContract",
     "plugin_view_name": "Nhập dữ liệu hợp đồng",
     "description": "Nhập dữ liệu hợp đồng bằng logic riêng.",
@@ -44,7 +44,7 @@ Lưu ý: target_tables có thể đổi sau trên màn hình. Nếu chỉ địn
 
 ~~~ php
 <?php
-namespace App\Plugins\Pluginimportcontract;
+namespace App\Plugins\PluginImportContract;
 
 use Exceedone\Exment\Services\Plugin\PluginImportBase;
 use PhpOffice\PhpSpreadsheet\IOFactory;
@@ -63,6 +63,9 @@ class Plugin extends PluginImportBase{
         $sheet = $spreadsheet->getSheetByName('Sheet1');
         $client_name = getCellValue('B4', $sheet, true);
         $client = getModelName('client')::where('value->client_name', $client_name)->first();
+        if (!isset($client)) {
+            return ['result' => false, 'toastr' => 'Không tìm thấy khách hàng: ' . $client_name];
+        }
 
         // Soạn dữ liệu hợp đồng từ thông tin ghi ở phần đầu của Sheet1
         // Đặt giá trị cố định 1 cho status

@@ -1,4 +1,6 @@
 # Creación del entorno en Linux (CentOS7)
+<span class="red bold">El Exment actual (v7) necesita PHP 8.2 o posterior, así que no funciona con estos pasos. Para una instalación nueva, consulte [Linux](/es/install_linux).</span>
+
 Estos son los pasos para instalar Exment en un servidor Linux.  
 Se empieza por la instalación del servidor web y se crea todo desde cero.
 

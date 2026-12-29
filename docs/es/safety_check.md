@@ -42,7 +42,7 @@ La preparación necesaria cambia según el uso.
 | --- | --- |
 | **Para enviar por LINE** | Haga la configuración de la [integración con LINE](/es/line) (preparar la cuenta oficial de LINE, "Configuración de LINE" de la configuración del sistema y configuración del Webhook) y pida a cada usuario que vincule su cuenta de LINE. |
 | **Para enviar por correo** | Haga la [configuración del envío de correo](/es/mailsend_setting). Consulte también [Configuración del correo](/es/safety_check?id=Configuración-del-correo). |
-| **Para enviar automáticamente cuando se produce un terremoto** | Hace falta configurar la [programación de tareas](/es/additional_task_schedule). Además, el servidor de Exment debe poder acceder a la API de la que se obtiene la información de terremotos (https://api.p2pquake.net). |
+| **Para enviar automáticamente cuando se produce un terremoto** | Hace falta configurar la [programación de tareas](/es/additional_task_schedule). Además, el servidor de Exment debe poder acceder a la API de la que se obtiene la información de terremotos (`https://api.p2pquake.net`). |
 
 Nota: la pantalla de gestión de la comprobación de seguridad solo la pueden usar los usuarios con permiso de administrador del sistema.
 

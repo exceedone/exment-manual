@@ -50,7 +50,7 @@ ADMIN_TRUST_PROXY_HEADERS=HEADER_X_FORWARDED_AWS_ELB
 - リバースプロキシサーバー(ロードバランサー、Nginxなど)から Web サーバーへ転送する際に、次のヘッダーを付与する必要があります。  
 ヘッダーが付与されているかをご確認ください。  
 ※これらは、リバースプロキシサーバーまでのアクセス情報を伝えるヘッダーで、Web サーバー側で読み取って使用します。  
-    - X-Forwarded-Host : リバースプロキシサーバーのホスト名
+    - X-Forwarded-Host : 利用者がブラウザーで開くホスト名
     - X-Forwarded-For : クライアントのIPアドレス
     - X-Forwarded-Proto : httpもしくはhttps
     - X-Forwarded-Port : リバースプロキシサーバーまでのポート
@@ -59,12 +59,13 @@ ADMIN_TRUST_PROXY_HEADERS=HEADER_X_FORWARDED_AWS_ELB
 
 ```
     location / {
-        proxy_set_header X-Forwarded-Host localhost;
-        proxy_set_header X-Forwarded-For XXXX;
+        proxy_set_header X-Forwarded-Host $host;
+        proxy_set_header X-Forwarded-For $remote_addr;
         proxy_set_header X-Forwarded-Proto https;
-        proxy_set_header X-Forwarded-Port 10443;
+        proxy_set_header X-Forwarded-Port 443;
     }
 ```
+※ポートは、利用者がブラウザーで開くときのポートに合わせます。この例は、nginx がいちばん外側にあるときの書き方です。
 
 - ※確認のためにリクエストの値やヘッダーの値を出力したい場合は、ルートフォルダーの「.env」に次の行を追加します。storage/logs/laravel.log に出力されます。
 

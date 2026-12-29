@@ -222,7 +222,7 @@ Esta sección describe las pantallas de 1.7.18. Al abrir un proyecto, aparecen l
 **Cuerpo, comentarios y archivos adjuntos**
 - El cuerpo y los comentarios se escriben con las "Reglas de formato" del proyecto (Markdown o Notación de Backlog. Al principio es Markdown). Hay botones para títulos, negrita, listas, listas de comprobación, tablas, enlaces, etc., y "Vista previa".
 - Una imagen pegada con `Ctrl+V` se adjunta tal cual. Los archivos se adjuntan arrastrándolos o con "Adjuntar archivo".
-- Los comentarios se escriben desde "Agregar comentario", en la parte de abajo de la pantalla de la incidencia. Junto con el comentario, también se pueden cambiar campos con "Cambiar estado" o cambiando la incidencia. `Ctrl+Enter` lo registra.
+- Los comentarios se escriben desde "Agregar comentario", en la parte de abajo de la pantalla de la incidencia. Junto con el comentario, también se puede cambiar el "Estado", debajo del cuadro del comentario. Al abrir "Cambiar también otros campos" se pueden cambiar otros campos. `Ctrl+Enter` lo registra.
 - Con `@` se elige un miembro, con `#` una incidencia y con `~` un archivo adjunto.
 - Los comentarios y el historial de cambios se pueden cambiar a "Solo comentarios".
 

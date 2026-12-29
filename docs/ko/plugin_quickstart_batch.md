@@ -6,7 +6,8 @@
 ## 만드는 방법
 "논리 삭제한 데이터를 물리 삭제하는" 배치를 예로, 만드는 순서를 설명합니다.
 ※Exment의 표준에서는, 화면에서 삭제한 데이터는 "논리 삭제"가 되어 데이터베이스에는 그대로 남습니다.
-이 데이터를 완전히 삭제하는(물리 삭제하는) 배치입니다.
+이 데이터를 완전히 삭제하는(물리 삭제하는) 배치입니다.  
+<span class="red">※실행하면 휴지통의 데이터와 그 첨부 파일은 되돌릴 수 없습니다. 먼저 [백업](/ko/backup)을 받고, 테스트용 사이트에서 시험하십시오.</span>
 
 ### config.json 만들기
 - 아래의 config.json 파일을 만듭니다.  
@@ -51,7 +52,10 @@ class Plugin extends PluginBatchBase{
      * execute
      */
     public function execute() {
-        $tables = CustomTable::all();
+        // 첨부 파일의 기록(document)은 마지막에 삭제합니다
+        $tables = CustomTable::all()->sortBy(function ($table) {
+            return $table->table_name === 'document' ? 1 : 0;
+        });
 
         foreach($tables as $table){
             $modelname = getModelName($table);
@@ -59,8 +63,11 @@ class Plugin extends PluginBatchBase{
                 continue;
             }
 
-            $modelname::onlyTrashed()
-                ->forceDelete();
+            $modelname::onlyTrashed()->chunkById(100, function ($values) {
+                foreach ($values as $value) {
+                    $value->forceDelete();
+                }
+            });
         }
     }
     
@@ -119,6 +126,8 @@ php artisan exment:batch --name=harddelete_data
 # uuid 지정
 php artisan exment:batch --uuid=b5c0a5d2-2716-4161-98d0-b490c1ebc521
 ~~~
+
+<span class="red">※"사용 여부"가 "사용 안 함"이어도, 명령을 실행하면 플러그인이 동작합니다. 이 예에서는 휴지통의 데이터가 완전히 삭제됩니다. 실행하기 전에 지정한 플러그인이 맞는지 확인해 주십시오.</span>
 
 
 ### 샘플 플러그인

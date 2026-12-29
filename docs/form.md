@@ -60,8 +60,8 @@ To change a form just by placing parts, you can also use the [Studio](/studio).
 
 1. In the form list, press [Edit] of the default form.
 2. Press "+" beside the box of "Form items" to make two columns.
-3. Drag items from "Table column" in the candidate list into the left and right boxes (e.g. "Customer name" and "Phone" on the left, "Owner" on the right).
-4. Drag "Heading" from "Other" in the candidate list to the top, and enter "Basic information" with its gear icon.
+3. Drag items from "Table column" in "Suggest Items" into the left and right boxes (e.g. "Customer name" and "Phone" on the left, "Owner" on the right).
+4. Drag "Label" from "Other" in "Suggest Items" to the top, and enter "Basic information" with its gear icon.
 5. Press [Save] at the bottom of the page. Open the screen for new data and check the layout.
 
 ## Page display

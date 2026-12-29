@@ -6,13 +6,8 @@ This setting decides which IP addresses can access the Web pages and the API of 
 
 
 ### Setup steps
-1. Set Exment to expert mode. If it is not in expert mode yet, open the ".env" file and add the following value.
-
-~~~
-EXMENT_EXPART_MODE=true
-~~~
-
-2. Open the System Setting screen. The "IP Filter Setting" items have been added.
+1. Open [Detail Setting] in System settings, and enter the IP addresses to allow in "IP Filter Setting".
+2. <span class="red bold">Before you save, check that the IP address of the device you are using is in the list for the web pages.</span> If it is not, you cannot open the pages either. In that case, follow "Forcibly disable IP restrictions" below.
 
 ![IP filter settings](img/quickstart/ip_filter.png)
 
@@ -53,7 +48,7 @@ EXMENT_DISABLE_IP_FILTER=true
 #### Users exempt from the IP filter (7.3.0)
 From Exment 7.3.0 you can choose users who are exempt from the IP filter of the web pages, for example people who work from home or on a business trip.
 
-- In System settings → [Advanced] → "IP Filter Setting", choose from the three items below. If nothing is chosen, nothing changes.
+- In System settings → [Detail Setting] → "IP Filter Setting", choose from the three items below. If nothing is chosen, nothing changes.
 
 | Item | Who is exempt |
 | ---- | ---- |

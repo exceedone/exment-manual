@@ -142,7 +142,7 @@ After importing, put the sales staff in **Sales** in "Role Group".
 | What it adds | Contents |
 |---|---|
 | Tables | Assets (asset no., category, location, managing department, user, purchase date and price, status, photo), asset requests (purchase / transfer / disposal), stocktaking (lines: asset, result found / missing / damaged), lending (lent on, due, returned on) |
-| 2D barcodes | The asset table uses 2D barcodes (QR). Make them with [二次元バーコード新規作成] on the list and stick them on the assets; scanning one opens its asset ([2D barcode](/2d_barcode)) |
+| 2D barcodes | The asset table uses 2D barcodes (QR). Make them with [Create a new 2D barcode] on the list and stick them on the assets; scanning one opens its asset ([2D barcode](/2d_barcode)) |
 | Workflow "資産の申請（標準）" | Asset requests only. The same flow as the Request pack; the approver is chosen when submitting |
 | Role groups | Asset managers (see, make and edit everything), Asset users (see assets and lending, make asset requests) |
 | Menu | Assets ▸ Assets, Asset requests, Stocktaking, Lending (shown only to the two role groups and system administrators) |
@@ -225,7 +225,7 @@ We recommend trying it in a test environment first and then importing it into th
 | The import did not bring any data | A template holds settings only. Move data with [data import and export](/data_import_export) |
 | A table with the same name exists | When you import, the settings of the table with the same table name and of its columns change to the contents of the template. Make a backup first, and try it in a test environment |
 | Some settings are missing after the import | Set the items in the "not imported" list on the screen by hand |
-| The Excel template gives an error | Did you change sheet names or columns? Make "calculation" columns on the screen (see the notes above) |
+| The Excel template gives an error | Did you change sheet names or columns? Make "Calc Formula" columns on the screen (see the notes above) |
 | Other users cannot open an imported table | Give rights in [role groups](/role_group) |
 
 ## Next

@@ -101,7 +101,7 @@ When more records match the view filter, "The number of records exceeds the limi
 The setting items are the same as "Sort data" and "View Filter" in [View settings](/view?id=view-settings).  
 "View Filter" narrows down the records drawn on the chart.
 
-Whatever the sort setting, the rows on the chart are drawn by start date, earliest first, within each group (records with no start date last). The sort setting decides which records are drawn when they are more than "Max records".
+Whatever "Sort data" is set to, the rows on the chart are drawn by start date, earliest first, within each group (records with no start date last). "Sort data" decides which records are drawn when they are more than "Max records".
 
 ## Using the chart
 
@@ -167,7 +167,7 @@ Clicking a bar, or the record label on the left side of a row, goes to the recor
 - The gantt chart is read only. Bars cannot be dragged, and nothing can be edited on the chart.
 - Only records the logged-in user may view are shown.
 - The [Preview] button on the view setting screen shows the chart before saving (see [Custom views](/view?id=preview)).
-- Gantt chart views cannot be chosen in the "List of data" and "chart" boxes of a dashboard (see [Dashboard](/dashboard)).
+- Gantt chart views cannot be chosen in the "Data List" and "Chart" boxes of a dashboard (see [Dashboard](/dashboard)).
 
 ## Common problems
 | Problem | Where to look |

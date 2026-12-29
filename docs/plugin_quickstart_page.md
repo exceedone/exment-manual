@@ -94,6 +94,7 @@ namespace App\Plugins\YouTubeSearch;
 
 use ExmentAdminCore\Admin\Widgets\Box;
 use Exceedone\Exment\Model\CustomTable;
+use Exceedone\Exment\Enums\Permission;
 use Exceedone\Exment\Services\Plugin\PluginPageBase;
 use GuzzleHttp\Client;
 
@@ -166,8 +167,14 @@ class Plugin extends PluginPageBase
      * @return void
      */
     public function save(){
+        // Before saving, check that the user may edit
+        $custom_table = CustomTable::getEloquent('youtube');
+        if (!isset($custom_table) || !$custom_table->hasPermission(Permission::AVAILABLE_EDIT_CUSTOM_VALUE)) {
+            abort(403);
+        }
+
         $request = request();
-        $model = CustomTable::getEloquent('youtube')->getValueModel();
+        $model = $custom_table->getValueModel();
         $model->setValue('youtubeId', $request->get('youtubeId'));
         $model->setValue('description', $request->get('description'));
         $model->setValue('viewCount', $request->get('viewCount'));
@@ -231,7 +238,8 @@ In this case, the access key required to execute the YouTube Data API can be set
 
 
 #### (Optional) About views
-When separating views, save the blade file under the folder "resources/views".
+When separating views, save the blade file under the folder "resources/views".  
+This example needs its blade file too. See the [sample plugin](https://github.com/exment-git/plugin-sample/tree/main/page/YouTubeSearch) for the contents.
 
 #### (Optional) For css, js, and other static files
 - Place the css file in the folder "public/css".
@@ -240,11 +248,13 @@ When separating views, save the blade file under the folder "resources/views".
 
 
 ### Compress to zip
-Compress the above two files, as the minimum set, into a zip.  
+Compress the following files, as the minimum set, into a zip.  
 The zip file name should be "(plugin_name).zip".  
 - YouTubeSearch.zip
     - config.json
     - Plugin.php
+    - resources/views/index.blade.php
+    - resources/views/list.blade.php
     - (Other required PHP files, image files, etc.)
 
 

@@ -121,11 +121,11 @@ When these appear in the data items of the Tuning page, fix them as follows.
 | Item shown | What to do | Details |
 | --- | --- | --- |
 | Deleted data | Set "Days to keep deleted data" in the settings of the table; the oldest are then deleted for good every night (they are kept in an archive) | [Trash](/trash), [Deleted data](/deleted_data) |
-| Revisions | Make "Change history version number" in the settings of the table smaller. When a record is saved, its oldest revisions are deleted | [Custom table](/table) |
+| Revisions | Make "Data Revision Versioning Count" in the settings of the table smaller. When a record is saved, its oldest revisions are deleted | [Custom table](/table) |
 | Attachments | To free disk space, delete the attachments of a table at once | [Data maintenance](/data_maintenance) |
 
 ## 6. Make search faster (Meilisearch)
-- The normal search looks in the database. At first it is a "forward match". When "Data search method" in [System Setting](/system_setting) is a "partial match", the search may be slow when there is a lot of data ([Search](/search)).
+- The normal search looks in the database. At first it is "Forward" (forward match). When "Data search method" in [System Setting](/system_setting) is "All" (partial match), the search may be slow when there is a lot of data ([Search](/search)).
 - When there is a lot of data, or you want to search by partial match, the full-text search engine "Meilisearch" makes the search fast. You also get filters, highlights, sorting and saved searches.
 - **What it costs**:
     - A Meilisearch server (a program that runs all the time). Do not open it to the internet.

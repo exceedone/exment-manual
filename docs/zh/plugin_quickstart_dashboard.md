@@ -74,6 +74,7 @@ namespace App\Plugins\Dakoku;
 
 use Exceedone\Exment\Services\Plugin\PluginDashboardBase;
 use Exceedone\Exment\Model\CustomTable;
+use Exceedone\Exment\Enums\Permission;
 
 class Plugin extends PluginDashboardBase
 {
@@ -95,7 +96,7 @@ class Plugin extends PluginDashboardBase
         return view('exment_dakoku::dakoku', [
             'dakoku' => $dakoku,
             'params' => $params,
-            'action' => $this->getDashboardUri('post'),
+            'action' => admin_url($this->getDashboardUri('post')),
         ]);
     }
 
@@ -106,13 +107,25 @@ class Plugin extends PluginDashboardBase
      */
     public function post()
     {
+        // 保存之前，确认该用户是否可以编辑
+        $table = CustomTable::getEloquent('dakoku');
+        if (!isset($table) || !$table->hasPermission(Permission::AVAILABLE_EDIT_CUSTOM_VALUE)) {
+            abort(403);
+        }
+
         $dakoku = $this->getDakoku();
-        
+
+        // 确认是否为当前状态下可以按的按钮
+        $params = $this->getStatusParams($this->getStatus($dakoku));
+        if (!in_array(request()->get('action'), array_column($params['buttons'] ?? [], 'action_name'), true)) {
+            abort(400);
+        }
+
         $now = \Carbon\Carbon::now();
 
         if(!isset($dakoku)){
             $dakoku = CustomTable::getEloquent('dakoku')->getValueModel();
-            $dakoku->setValue('target_date', $now->toDateString());
+            $dakoku->setValue('target_date', $this->getTargetDate());
         }
 
         $status = null;
@@ -159,6 +172,17 @@ class Plugin extends PluginDashboardBase
         }
         
         
+        // 获取对应的打卡记录
+        $query = getModelName('dakoku')::query();
+        $query->where('value->target_date', $this->getTargetDate())
+            ->where('created_user_id', \Exment::user()->base_user_id);
+
+        $dakoku = $query->first();
+
+        return $dakoku;
+    }
+
+    protected function getTargetDate(){
         // 获取当前时刻
         $now = \Carbon\Carbon::now();
 
@@ -167,14 +191,7 @@ class Plugin extends PluginDashboardBase
             $now = $now->addDay(-1);
         }
 
-        // 获取对应的打卡记录
-        $query = getModelName('dakoku')::query();
-        $query->where('value->target_date', $now->toDateString())
-            ->where('created_user_id', \Exment::user()->base_user_id);
-
-        $dakoku = $query->first();
-
-        return $dakoku;
+        return $now->toDateString();
     }
 
     /**
@@ -238,8 +255,8 @@ class Plugin extends PluginDashboardBase
                     'status_text' => '上班中',
                     'buttons' => [
                         [
-                            'button_text' => '休息结束',
-                            'action_name' => 'kyuukei_syuryo',
+                            'button_text' => '下班',
+                            'action_name' => 'taikin',
                         ], 
                     ]
                 ]; 
@@ -265,6 +282,8 @@ class Plugin extends PluginDashboardBase
 - (4) 想获取插件的端点时，请使用函数“$this->getDashboardUri('端点名')”。  
 ※想获取 URL 的完整路径时，请使用 admin_url($this->getDashboardUri('端点名'))。
 
+※在这个示例中，0 点到 4 点多的打卡算作前一天的打卡。要更改这个分界时间，请更改函数 getTargetDate 中的“4”。
+
 #### (可选)关于视图
 要把视图分离出来时，请把 blade 文件保存在文件夹“resources/views”之下。  
 
@@ -279,6 +298,7 @@ zip 文件名请设为“(plugin_name).zip”。
 - Dakoku.zip
     - config.json
     - Plugin.php
+    - resources/views/dakoku.blade.php
     - (其他需要的 PHP 文件、图片文件等)
 
 

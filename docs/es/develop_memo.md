@@ -66,18 +66,21 @@ Se eliminan físicamente
 
 - Archivos de las columnas personalizadas "Archivo" e "Imagen": se eliminan
 - Archivos adjuntos: se eliminan
-- Relación: se elimina todo físicamente
+- Relación (datos hijos de 1:n): se elimina todo físicamente, incluidos los datos de la papelera
+- Relación (n:n): solo se eliminan los vínculos; los datos del otro lado se conservan
 - Control de permisos: se elimina
 - Revisiones: se eliminan
 - Notificación: no se ejecuta
 - Historial del flujo de trabajo: se elimina
 
 #### En la eliminación física inmediata
-※Si el valor de configuración EXMENT_DELETE_FORCE_CUSTOM_VALUE se pone en 1, la eliminación física es inmediata
+※Si el valor de configuración EXMENT_DELETE_FORCE_CUSTOM_VALUE se pone en 1, la eliminación física es inmediata  
+Con esta configuración, los datos eliminados en la pantalla no quedan en la papelera y desaparecen al momento. No se pueden restaurar desde la pantalla. Haga una [copia de seguridad](/es/backup) antes de activarla.
 
 - Archivos de las columnas personalizadas "Archivo" e "Imagen": se eliminan
 - Archivos adjuntos: se eliminan
-- Relación: se elimina todo físicamente
+- Relación (datos hijos de 1:n): se elimina todo físicamente, incluidos los datos de la papelera
+- Relación (n:n): solo se eliminan los vínculos; los datos del otro lado se conservan
 - Control de permisos: se elimina
 - Revisiones: se eliminan
 - Notificación: se ejecuta
@@ -463,7 +466,7 @@ Con este ajuste, el comportamiento es el siguiente.
         </tr>
         <tr>
             <td>Eliminar una tabla personalizada</td>
-            <td>Elimina una tabla personalizada ya creada.</td>
+            <td>Elimina una tabla personalizada ya creada. Se eliminan todos los datos de la tabla, incluidos los de la papelera, y no se pueden restaurar desde la pantalla.</td>
             <td>Tabla personalizada</td>
         </tr>
         <tr>
@@ -902,7 +905,7 @@ Con este ajuste, el comportamiento es el siguiente.
         <tr>
             <td>Mostrar la lista de datos</td>
             <td>Muestra la lista de los datos de la tabla.</td>
-            <td>Editar datos</td>
+            <td>Ver datos</td>
         </tr>
         <tr>
             <td>Crear</td>
@@ -927,12 +930,12 @@ Con este ajuste, el comportamiento es el siguiente.
         <tr>
             <td>Importar</td>
             <td>Importa datos a la tabla que se muestra.</td>
-            <td>Editar datos</td>
+            <td>Editar datos + Importar</td>
         </tr>
         <tr>
             <td>Exportar</td>
             <td>Exporta los datos de la tabla que se muestra.</td>
-            <td>Ver datos</td>
+            <td>Ver datos + Exportar</td>
         </tr>
         <tr>
             <td>Mostrar datos eliminados</td>
@@ -942,22 +945,22 @@ Con este ajuste, el comportamiento es el siguiente.
         <tr>
             <td>Restaurar</td>
             <td>Restaura los datos eliminados.</td>
-            <td>Mostrar datos eliminados</td>
+            <td>Mostrar datos eliminados + Editar datos</td>
         </tr>
         <tr>
             <td>Eliminar permanentemente</td>
-            <td>Elimina permanentemente (eliminación física) los datos eliminados.</td>
-            <td>Mostrar datos eliminados</td>
+            <td>Elimina permanentemente (eliminación física) los datos eliminados. No se pueden restaurar.</td>
+            <td>Mostrar datos eliminados + Editar datos</td>
         </tr>
         <tr>
             <td>Actualización de datos en bloque</td>
             <td>Se seleccionan varios datos ya registrados y su contenido se actualiza de una vez.</td>
-            <td>Ver datos</td>
+            <td>Editar datos</td>
         </tr>
         <tr>
             <td>Eliminación de datos en bloque</td>
             <td>Se seleccionan varios datos ya registrados y se eliminan de una vez.</td>
-            <td>Ver datos</td>
+            <td>Editar datos</td>
         </tr>
 </table>
 
@@ -977,7 +980,7 @@ Con este ajuste, el comportamiento es el siguiente.
         <tr>
             <td>Eliminar datos</td>
             <td>Elimina datos ya creados.</td>
-            <td>Ver datos</td>
+            <td>Editar datos</td>
         </tr>
         <tr>
             <td>Buscar datos relacionados</td>
@@ -1419,7 +1422,7 @@ Con este ajuste, el comportamiento es el siguiente.
         </tr>
         <tr>
             <td>Restaurar</td>
-            <td>Restaura (recupera) los datos.</td>
+            <td>Restaura (recupera) los datos. Todo el sitio vuelve al estado en que se hizo la copia de seguridad.</td>
             <td>Administración del sistema</td>
         </tr>
         <tr>
@@ -1464,7 +1467,7 @@ Con este ajuste, el comportamiento es el siguiente.
         <tr>
             <td>Crear usuario</td>
             <td>Crea un usuario nuevo.</td>
-            <td>Ver datos</td>
+            <td>Editar datos</td>
         </tr>
         <tr>
             <td>Editar un usuario</td>
@@ -1479,22 +1482,22 @@ Con este ajuste, el comportamiento es el siguiente.
         <tr>
             <td>Conceder acceso de inicio de sesión</td>
             <td>El usuario puede iniciar sesión en el sistema.</td>
-            <td>Editar datos</td>
+            <td>Editar datos + Usuario con sesión iniciada</td>
         </tr>
         <tr>
             <td>Generar contraseña automáticamente</td>
             <td>Genera la contraseña automáticamente y envía un correo al usuario.</td>
-            <td>Editar datos</td>
+            <td>Editar datos + Usuario con sesión iniciada</td>
         </tr>
         <tr>
             <td>Cambiar la contraseña en el primer inicio de sesión</td>
             <td>Cuando el usuario inicia sesión por primera vez, muestra la pantalla para cambiar la contraseña.</td>
-            <td>Editar datos</td>
+            <td>Editar datos + Usuario con sesión iniciada</td>
         </tr>
         <tr>
             <td>Enviar datos del usuario por correo</td>
             <td>Envía al usuario un correo con sus datos de usuario.</td>
-            <td>Editar datos</td>
+            <td>Editar datos + Usuario con sesión iniciada</td>
         </tr>
 </table>
 
@@ -1513,7 +1516,7 @@ Con este ajuste, el comportamiento es el siguiente.
         <tr>
             <td>Crear una organización</td>
             <td>Crea una organización nueva.</td>
-            <td>Ver datos</td>
+            <td>Editar datos</td>
         </tr>
         <tr>
             <td>Editar una organización</td>
@@ -1567,7 +1570,7 @@ Con este ajuste, el comportamiento es el siguiente.
         </tr>
         <tr>
             <td>Eliminar un grupo de roles</td>
-            <td>Elimina un panel ya creado.</td>
+            <td>Elimina un grupo de roles ya creado.</td>
             <td>Gestionar todos los grupos de roles</td>
         </tr>
 </table>

@@ -40,6 +40,8 @@ Actualmente, Exment admite los siguientes destinos de subida (controladores).
 ## Cómo configurarlo
 
 ### Configuración común
+<span class="red bold">En un sitio que ya tiene archivos, cambiar el lugar no los mueve automáticamente.</span> Si solo cambia el ajuste, los archivos adjuntos anteriores dejarán de abrirse. Haga antes una [copia de seguridad](/es/backup) y copie los archivos al nuevo lugar sin cambiar la estructura de carpetas. Después compruebe que se abren los adjuntos anteriores y no elimine los archivos originales hasta haberlo comprobado.
+
 - Abra ".env" e indique el controlador para cada tipo de archivo que quiera cambiar.
 
 ~~~

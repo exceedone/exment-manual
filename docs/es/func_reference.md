@@ -6,7 +6,7 @@ Exment es un sistema de código abierto hecho con PHP. Usa lo siguiente.
 
 - Framework: [Laravel](https://laravel.com/)
 - Biblioteca de la pantalla de administración: [exment-admin-core](https://github.com/exceedone/exment-admin-core) (biblioteca basada en laravel-admin / open-admin)
-Nota: en Exment v6.x y anteriores, la biblioteca de la pantalla de administración es [laravel-admin](http://laravel-admin.org/docs/#/).
+Nota: en Exment v6.x y anteriores, la biblioteca de la pantalla de administración es [laravel-admin](https://github.com/z-song/laravel-admin).
 
 Por eso, se pueden usar todas sus funciones y modelos.
 
@@ -734,6 +734,9 @@ Hace una notificación por correo.
 ##### Ejemplo de uso
 
 ~~~ php
+    use Exceedone\Exment\Model\CustomTable;
+    use Exceedone\Exment\Services\NotifyService;
+
     // Ejemplo 1: envío de un correo sencillo
     NotifyService::notifyMail([
         'subject' => 'Prueba',
@@ -800,6 +803,9 @@ Muestra una notificación en el encabezado, arriba a la derecha de la página.
 ##### Ejemplo de uso
 
 ~~~ php
+    use Exceedone\Exment\Model\CustomTable;
+    use Exceedone\Exment\Services\NotifyService;
+
     // Ejemplo 1: notificación sencilla al usuario con ID de usuario 1
     $user = CustomTable::getEloquent('user')->getValueModel()->find(1);
     NotifyService::notifyNavbar([
@@ -870,6 +876,9 @@ Envía una notificación a Slack.
 ##### Ejemplo de uso
 
 ~~~ php
+    use Exceedone\Exment\Model\CustomTable;
+    use Exceedone\Exment\Services\NotifyService;
+
     // Ejemplo 1: notificación sencilla a Slack
     NotifyService::notifySlack([
         'webhook_url' => 'https://hooks.slack.com/services/XXXXX/YYYY',
@@ -938,6 +947,9 @@ Envía una notificación a Microsoft Teams.
 ##### Ejemplo de uso
 
 ~~~ php
+    use Exceedone\Exment\Model\CustomTable;
+    use Exceedone\Exment\Services\NotifyService;
+
     // Ejemplo 1: notificación sencilla a Teams
     NotifyService::notifyTeams([
         'webhook_url' => 'https://outlook.office.com/webhook/XXXXX/YYYYYY',

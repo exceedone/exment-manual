@@ -55,7 +55,7 @@ Administrator: sieht in den Berichten Eingang, Lösung, SLA-Erfüllung und Arbei
    - Der Ordner „ITサポート“ (IT-Support) bis 1.0.6 (Eingangskorb und 8 Tabellen) wird nach der Aktualisierung auf 1.0.7 zu einem Punkt zusammengefasst, sobald der Eingangskorb zum ersten Mal geöffnet wird. Menüpunkte, die ein Administrator selbst hinzugefügt hat, bleiben.
 4. Tragen Sie unter „Einstellungen“ das Postfach für Anfragen (IMAP) und die Adresse des Kundenzugangs ein, speichern Sie und klicken Sie auf „IMAP-Verbindung testen“. Wenn Sie den E-Mail-Empfang nutzen, tragen Sie auch „Absenderprüfung“ und „Name des Empfangsservers“ ein (der erste Name in Authentication-Results einer empfangenen E-Mail). Bis dahin werden Tickets aus E-Mails als „mögliche Fälschung“ markiert.
 5. Nehmen Sie die Bearbeiter in die Rollengruppe „サポートデスク 担当者“ (Support-Desk Bearbeiter) auf. Kunden, die sich anmelden, kommen in „サポートデスク お客様“ (Support-Desk Kunden) und werden über „Exment-Benutzer“ bei den „Ansprechpartnern der Kunden“ verknüpft.
-6. Teilen Sie den Kunden die URL des Kundenzugangs mit (`https://あなたの Exment/support`, also die Adresse Ihres Exment).
+6. Teilen Sie den Kunden die URL des Kundenzugangs mit (`https://ihr-exment/support`, also die Adresse Ihres Exment).
 
 ## Bedienung
 
@@ -143,7 +143,7 @@ Neu → In Bearbeitung → Warten auf Kunden / Zurückgestellt (intern) → Gel�
 - Mit „Wissensartikel aus diesem Ticket erstellen“ legen Sie einen Entwurf für einen Artikel an.
 
 ### Die Seite der Kunden
-Der Kundenzugang ist `https://あなたの Exment/support` (wenn „Support-Desk: Kundenportal“ und „Verwenden“ unter „Einstellungen“ bei „Kundenportal (ohne Anmeldung)“ beide eingeschaltet sind).
+Der Kundenzugang ist `https://ihr-exment/support` (wenn „Support-Desk: Kundenportal“ und „Verwenden“ unter „Einstellungen“ bei „Kundenportal (ohne Anmeldung)“ beide eingeschaltet sind).
 
 | URL | Inhalt |
 | --- | --- |
@@ -177,7 +177,7 @@ Das Überwachungstool sendet einen Alarm
   → bei der Meldung der Wiederherstellung eine Notiz „Wiederhergestellt“ (je nach Einstellung gelöst oder geschlossen)
 ```
 
-Es gibt eine einzige Ziel-URL: `https://あなたの Exment/support/intake/alert`. Sie funktioniert nur, wenn in der Funktionsverwaltung „Support-Desk: Ansicht für Bearbeiter“ und „Support-Desk: Kundenportal“ beide eingeschaltet sind (sonst 404).
+Es gibt eine einzige Ziel-URL: `https://ihr-exment/support/intake/alert`. Sie funktioniert nur, wenn in der Funktionsverwaltung „Support-Desk: Ansicht für Bearbeiter“ und „Support-Desk: Kundenportal“ beide eingeschaltet sind (sonst 404).
 
 ### 1. Einen Absender anlegen
 
@@ -195,7 +195,7 @@ Es gibt eine einzige Ziel-URL: `https://あなたの Exment/support/intake/alert
 | Signatur | Meldungen ohne Signatur nicht annehmen (nur allgemein und Zabbix) | Auch ohne Signatur annehmen |
 | Absender-IP | Nur von den eingetragenen Adressen und Bereichen annehmen (Beispiel `192.0.2.0/24`). Leer bedeutet von überall | Leer |
 
-- Den Schlüssel können Sie auf vier Wegen senden: im Header `X-SD-Key`, mit `Authorization: Bearer`, mit Basic-Authentifizierung in der URL (`https://sd:キー@あなたの Exment/support/intake/alert`, キー ist der Schlüssel) oder mit `?key=` in der URL. Steht der Schlüssel in der URL, kann er in Zugriffsprotokollen landen. Schränken Sie dann auch die Absender-IP ein.
+- Den Schlüssel können Sie auf vier Wegen senden: im Header `X-SD-Key`, mit `Authorization: Bearer`, mit Basic-Authentifizierung in der URL (`https://sd:Schlüssel@ihr-exment/support/intake/alert`) oder mit `?key=` in der URL. Steht der Schlüssel in der URL, kann er in Zugriffsprotokollen landen. Schränken Sie dann auch die Absender-IP ein.
 - Wenn Sie einen Absender löschen, ist sein Schlüssel sofort ungültig. Bereits angelegte Tickets bleiben erhalten.
 - Dasselbe Problem wird zu einem Ticket zusammengefasst. Beim 2., 10., 100. und 1000. Mal wird eine Notiz geschrieben.
 
@@ -209,7 +209,7 @@ Als dasselbe Problem gilt: die ID des Triggers.
 
 ### 3. Mackerel
 1. Legen Sie in Mackerel unter „Channels“ → „Notification Groups“ einen Webhook-Channel an.
-2. Tragen Sie als URL `https://sd:キー@あなたの Exment/support/intake/alert` (Basic-Authentifizierung) oder `…/support/intake/alert?key=キー` ein. Die Webhooks von Mackerel haben keine Signatur. Sicherer ist es daher, unter Absender-IP die Absenderadressen von Mackerel einzutragen.
+2. Tragen Sie als URL `https://sd:Schlüssel@ihr-exment/support/intake/alert` (Basic-Authentifizierung) oder `…/support/intake/alert?key=Schlüssel` ein. Die Webhooks von Mackerel haben keine Signatur. Sicherer ist es daher, unter Absender-IP die Absenderadressen von Mackerel einzutragen.
 3. Zu senden ist „Alert“. Andere Meldungen wie Tests werden angenommen, lösen aber nichts aus.
 
 Als dasselbe Problem gilt: der Host (bei externer Überwachung ohne Host die Art des Alarms) und der Name der Überwachung. Meldungen mit `status` `ok` oder `isOpen` `false` gelten als Wiederherstellung.
@@ -219,25 +219,25 @@ Als dasselbe Problem gilt: der Host (bei externer Überwachung ohne Host die Art
 receivers:
   - name: exment-support-desk
     webhook_configs:
-      - url: https://あなたの Exment/support/intake/alert
+      - url: https://ihr-exment/support/intake/alert
         send_resolved: true
         http_config:
           authorization:
             type: Bearer
-            credentials: キー
+            credentials: Schlüssel
 ```
 Die Alarme einer Meldung (bis zu 50) werden einzeln behandelt. Als dasselbe Problem gilt der `fingerprint` des Alarms. Der Host wird aus den Labels `instance` (ohne Port), `host`, `hostname` und `nodename` gelesen, der Betreff aus der Annotation `summary` (sonst `alertname`), die Schwere aus dem Label `severity` und der Kunde aus dem Label `customer`.
 
 ### 5. Azure Monitor
-1. Fügen Sie der „Aktionsgruppe“ eine Webhook-Aktion hinzu. Der URI ist `https://あなたの Exment/support/intake/alert?key=キー`. Stellen Sie „Allgemeines Warnungsschema aktivieren“ auf „Ja“.
+1. Fügen Sie der „Aktionsgruppe“ eine Webhook-Aktion hinzu. Der URI ist `https://ihr-exment/support/intake/alert?key=Schlüssel`. Stellen Sie „Allgemeines Warnungsschema aktivieren“ auf „Ja“.
 2. Verwenden Sie diese Aktionsgruppe in der Warnungsregel.
 
 Als dasselbe Problem gilt: die Warnungsregel und die betroffene Ressource. Meldungen mit `monitorCondition` `Resolved` gelten als Wiederherstellung. Die Schwere wird so übernommen: Sev0 → Dringend, Sev1 → Hoch, Sev2 → Normal, Sev3 und Sev4 → Niedrig.
 
 ### 6. Allgemein (JSON) und Protokolle von Anwendungen
 ~~~sh
-curl -X POST https://あなたの Exment/support/intake/alert \
-  -H "X-SD-Key: キー" \
+curl -X POST https://ihr-exment/support/intake/alert \
+  -H "X-SD-Key: Schlüssel" \
   -H "Content-Type: application/json" \
   -d '{"title":"Disk full on web01","source":"web01.example.co.jp","severity":"error","detail":"/var 98%"}'
 ~~~

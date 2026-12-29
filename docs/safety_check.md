@@ -64,7 +64,7 @@ The other preparation depends on how you use it.
 | --- | --- |
 | **To send by LINE** | Set up [LINE integration](/line) (the LINE Official Account, "LINE Setting" in the system settings, and the webhook), and ask each user to link their LINE account. |
 | **To send by email** | Set up [mail sending](/mailsend_setting). Also check [Mail settings](/safety_check?id=mail-settings). |
-| **To send automatically when an earthquake occurs** | You need to set up the [task schedule](/additional_task_schedule). The Exment server must also be able to access the API that provides earthquake information (https://api.p2pquake.net). |
+| **To send automatically when an earthquake occurs** | You need to set up the [task schedule](/additional_task_schedule). The Exment server must also be able to access the API that provides earthquake information (`https://api.p2pquake.net`). |
 
 ※ Only users with the system administrator permission can use the safety check screen.
 

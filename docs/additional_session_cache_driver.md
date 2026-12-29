@@ -37,6 +37,9 @@ vi /etc/redis/redis.conf
 ####Change the bind line as follows
 #bind 127.0.0.1 -::1
 bind 0.0.0.0
+
+####Set a password (long and hard to guess)
+requirepass (long password)
 ~~~
 
 **(3) In the firewall settings, allow access to Redis only from the IP address of the connection source.**
@@ -56,10 +59,10 @@ Note: on Ubuntu, set it with ufw as follows. When you use Amazon Linux 2023 on E
 ufw allow from 192.168.137.0/24 to any port 6379 proto tcp
 ~~~
 
-**(4) Start the service.**
+**(4) Restart the service.**
 
 ~~~
-systemctl start redis
+systemctl restart redis
 ~~~
 
 #### Web server side
@@ -77,7 +80,7 @@ CACHE_DRIVER=redis #To change where the cache is saved. Rewrite to redis (when u
 SESSION_DRIVER=redis #To change where the session is saved. Rewrite to redis
 REDIS_CLIENT=predis #Connect to Redis with "predis" installed above
 REDIS_HOST=127.0.0.1 #redis host name
-REDIS_PASSWORD=XXXXXX #redis password, write it only if one is set
+REDIS_PASSWORD="XXXXXX" #redis password. The same value as requirepass
 REDIS_PORT=6379 #redis port number, write it only if it is not 6379
 ~~~
 

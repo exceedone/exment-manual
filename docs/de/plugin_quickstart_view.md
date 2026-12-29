@@ -122,8 +122,25 @@ class Plugin extends PluginViewBase
     public function update(){
         $value = request()->get('value');
 
+        $id = request()->get('id');
         $custom_table = CustomTable::getEloquent(request()->get('table_name'));
-        $custom_value = $custom_table->getValueModel(request()->get('id'));
+        if (!isset($custom_table) || !is_numeric($id)) {
+            abort(404);
+        }
+        $custom_value = $custom_table->getValueModel($id);
+
+        // Vor dem Speichern prüfen, ob die Person bearbeiten darf
+        if (!isset($custom_value) || $custom_value->enableEdit(true) !== true) {
+            abort(403);
+        }
+
+        // Prüfen, ob der gesendete Wert eine der Auswahlmöglichkeiten ist
+        foreach ((array)$value as $name => $v) {
+            $column = CustomColumn::getEloquent($name, $custom_table);
+            if (!isset($column) || !is_scalar($v) || !array_key_exists($v, $column->createSelectOptions())) {
+                abort(400);
+            }
+        }
 
         $custom_value->setValue($value)
             ->save();
@@ -225,7 +242,8 @@ class Plugin extends PluginViewBase
                     'id' => "item-id-$item->id",
                     'title' => $item->getLabel(),
                     'dataid' => $item->id,
-                    'table_name' => $this->custom_table->table_name
+                    'table_name' => $this->custom_table->table_name,
+                    'update_url' => $this->plugin->getFullUrl('update'),
                 ];
             }
         }
@@ -281,4 +299,10 @@ Der Name der zip-Datei muss „(plugin_name).zip“ lauten.
 - KanbanView.zip
     - config.json
     - Plugin.php
+    - resources/views/sample.blade.php
     - (weitere benötigte PHP-Dateien, Bilddateien usw.)
+
+### Hochladen
+Laden Sie das Plugin hoch. Wie Sie es hochladen, steht unter [Plugin](/de/plugin).
+
+Wählen Sie nach dem Hochladen in den Einstellungen des Plugins die „Zieltabelle“ aus und speichern Sie. Im Ansichtsmenü der gewählten Tabelle erscheint dann „Kanban-Ansicht“.

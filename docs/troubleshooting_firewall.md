@@ -38,7 +38,7 @@ With the browser log on, the row of that request says "not answered by Exment (a
 An administrator opens "Settings: System" → "Security check" and presses "Try" on "A firewall in front of the site". This browser sends a small body with the words above to the site and sees whether it is stopped.
 
 - "OK": nothing in front stops it.
-- "Fix it": it was stopped in front. Review the firewall as below.
+- "Please fix": it was stopped in front. Review the firewall as below.
 
 ### The firewall's records
 

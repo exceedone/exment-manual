@@ -9,7 +9,7 @@ Note: only system administrators can see this screen.
 
 ## Reading the page
 - Each item shows ✓ ("OK") when it is fine, ✕ ("Please fix") when it should be fixed, and ⚠ ("Could not be checked") when this server could not check it.
-- For an item marked "Please fix", follow the "How to fix" shown under it.
+- For an item marked "Please fix", follow the "How to fix" shown under it. For "Application key (APP_KEY)" on a site already in use, first put the `APP_KEY` used before back in `.env`, before you run `php artisan key:generate`. If you have no copy, it is also in the `.env` inside the zip of a [backup](/backup) (when "Config File" was among the backup targets). With a new key, the values saved encrypted can no longer be read.
 - The items with a [Fix] button can be fixed from this page. What was fixed goes to the operation log.
 - "Check the setting method" opens how to set the item.
 - Ask the server administrator to change the server settings (web server, php.ini, .env).

@@ -42,7 +42,7 @@
 | --- | --- |
 | **LINE으로 발송하는 경우** | [LINE 연동](/ko/line) 설정(LINE 공식 계정 준비, 시스템 설정의 "LINE 설정", Webhook 설정)을 하고, 각 사용자가 LINE 계정을 연동하도록 합니다. |
 | **메일로 발송하는 경우** | [메일 전송 설정](/ko/mailsend_setting)을 합니다. 아울러 [메일 설정](/ko/safety_check?id=메일-설정)을 확인해 주십시오. |
-| **지진 발생 시 자동으로 발송하는 경우** | [작업 스케줄](/ko/additional_task_schedule) 설정이 필요합니다. 또한 Exment 서버에서 지진 정보를 가져오는 API(https://api.p2pquake.net)에 접속할 수 있어야 합니다. |
+| **지진 발생 시 자동으로 발송하는 경우** | [작업 스케줄](/ko/additional_task_schedule) 설정이 필요합니다. 또한 Exment 서버에서 지진 정보를 가져오는 API(`https://api.p2pquake.net`)에 접속할 수 있어야 합니다. |
 
 ※안부 확인 관리 화면은 시스템 관리자 권한을 가진 사용자만 사용할 수 있습니다.
 

@@ -94,6 +94,7 @@ namespace App\Plugins\YouTubeSearch;
 
 use ExmentAdminCore\Admin\Widgets\Box;
 use Exceedone\Exment\Model\CustomTable;
+use Exceedone\Exment\Enums\Permission;
 use Exceedone\Exment\Services\Plugin\PluginPageBase;
 use GuzzleHttp\Client;
 
@@ -166,8 +167,14 @@ class Plugin extends PluginPageBase
      * @return void
      */
     public function save(){
+        // Vor dem Speichern prüfen, ob die Person bearbeiten darf
+        $custom_table = CustomTable::getEloquent('youtube');
+        if (!isset($custom_table) || !$custom_table->hasPermission(Permission::AVAILABLE_EDIT_CUSTOM_VALUE)) {
+            abort(403);
+        }
+
         $request = request();
-        $model = CustomTable::getEloquent('youtube')->getValueModel();
+        $model = $custom_table->getValueModel();
         $model->setValue('youtubeId', $request->get('youtubeId'));
         $model->setValue('description', $request->get('description'));
         $model->setValue('viewCount', $request->get('viewCount'));
@@ -245,6 +252,8 @@ Die ZIP-Datei muss „(plugin_name).zip“ heißen.
 - YouTubeSearch.zip
     - config.json
     - Plugin.php
+    - resources/views/index.blade.php
+    - resources/views/list.blade.php
     - (weitere benötigte PHP-Dateien, Bilddateien usw.)
 
 

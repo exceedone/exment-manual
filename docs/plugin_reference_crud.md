@@ -14,6 +14,19 @@ It lists the functions and properties you can use in the class of a CRUD page.
 - This page mainly lists the items that plugin developers define. Items that are used by the system and that developers should not change are omitted.
 - The classes of the admin library are written with the namespace of Exment v7.0.0 or later ("ExmentAdminCore\Admin"). If you are using v6.x or lower, read them as "Encore\Admin". See [Update procedure v7.0.0](/update/v7_0_0) for details.
 
+The examples on this page use the following classes. Write the ones you use below the namespace in `Plugin.php`. `getSiteUrl()`, `getSiteDefinitions()` and `getOauthAccessToken()` in the examples are functions you write yourself in the plugin.
+
+``` php
+use ExmentAdminCore\Admin\Widgets\Box;
+use ExmentAdminCore\Admin\Widgets\Form;
+use ExmentAdminCore\Admin\Widgets\Form as WidgetForm;
+use Exceedone\Exment\Validator\ExmentCustomValidator;
+use GuzzleHttp\Client;
+use Illuminate\Pagination\LengthAwarePaginator;
+use Illuminate\Support\Collection;
+use Illuminate\Support\MessageBag;
+```
+
 ## PluginCrudBase
 An abstract class for plugins (CRUD pages). When developing a CRUD page plugin, inherit this class.  
 
@@ -262,6 +275,7 @@ Note: Implement this function when the function enablePaginate returns false.
             'base_uri' => $this->getSiteUrl(),
         ]);
 
+        $query = [];
         if(array_has($options, 'query')){
             $query['search'] = array_get($options, 'query');
         }
@@ -795,7 +809,7 @@ None
 
 #### setForm
 Define this function when you want to create your own data input form on the CREATE (data creation) page or the EDIT (data edit) page.  
-Note: The notation basically follows the way fields are added in [forms](https://github.com/exceedone/exment-admin-core/blob/master/docs/en/model-form-fields.md) of the admin library "exment-admin-core" (the same as the original [laravel-admin forms](https://laravel-admin.org/docs/en/model-form-fields)). For the input methods, please refer to that page.  
+Note: The notation basically follows the way fields are added in [forms](https://github.com/exceedone/exment-admin-core/blob/master/docs/en/model-form-fields.md) of the admin library "exment-admin-core" (the same as the original [laravel-admin forms](https://github.com/z-song/laravel-admin/blob/master/docs/en/model-form-fields.md)). For the input methods, please refer to that page.  
 Note: If this function is not defined (or returns null), the columns that have "create" (on the CREATE page) or "edit" (on the EDIT page) defined in the function getFieldDefinitions are displayed as single-line text fields.
 
 

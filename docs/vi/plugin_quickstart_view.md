@@ -122,8 +122,25 @@ class Plugin extends PluginViewBase
     public function update(){
         $value = request()->get('value');
 
+        $id = request()->get('id');
         $custom_table = CustomTable::getEloquent(request()->get('table_name'));
-        $custom_value = $custom_table->getValueModel(request()->get('id'));
+        if (!isset($custom_table) || !is_numeric($id)) {
+            abort(404);
+        }
+        $custom_value = $custom_table->getValueModel($id);
+
+        // Trước khi lưu, kiểm tra người dùng có được chỉnh sửa không
+        if (!isset($custom_value) || $custom_value->enableEdit(true) !== true) {
+            abort(403);
+        }
+
+        // Kiểm tra giá trị gửi lên có trong các lựa chọn không
+        foreach ((array)$value as $name => $v) {
+            $column = CustomColumn::getEloquent($name, $custom_table);
+            if (!isset($column) || !is_scalar($v) || !array_key_exists($v, $column->createSelectOptions())) {
+                abort(400);
+            }
+        }
 
         $custom_value->setValue($value)
             ->save();
@@ -225,7 +242,8 @@ class Plugin extends PluginViewBase
                     'id' => "item-id-$item->id",
                     'title' => $item->getLabel(),
                     'dataid' => $item->id,
-                    'table_name' => $this->custom_table->table_name
+                    'table_name' => $this->custom_table->table_name,
+                    'update_url' => $this->plugin->getFullUrl('update'),
                 ];
             }
         }
@@ -281,5 +299,11 @@ Tên tệp zip là "(plugin_name).zip".
 - KanbanView.zip
     - config.json
     - Plugin.php
+    - resources/views/sample.blade.php
     - (các tệp PHP, tệp ảnh cần thiết khác, v.v.)
+
+### Tải lên
+Tải plugin lên. Cách tải lên vui lòng xem [Plugin](/vi/plugin).
+
+Sau khi tải lên, hãy chọn "Bảng mục tiêu" trên màn hình cài đặt của plugin rồi lưu. "Chế độ xem Kanban" sẽ hiển thị trong menu view của bảng đã chọn.
 

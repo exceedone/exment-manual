@@ -210,7 +210,7 @@ Or click the [User/organization setting] button at the top right of the permissi
 2. On the user/organization setting screen, choose the users and organizations for this role group, and click [Save].
 ![Role group screen](img/role/role_group10.png)
 
-You can also put a user into role groups from "Role group" on the user's edit screen ([User / Login user](/user)).
+You can also put a user into role groups from "Role Setting" on the user's edit screen ([User / Login user](/user)).
 
 ### Delete
 In the list of role groups, click the [Delete] link.

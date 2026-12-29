@@ -136,7 +136,7 @@ So we strongly recommend the settings that prevent this problem. Set them with t
 ![XAMPP installation screen](img/xampp/xampp7.png)
 
 6. Now you can open Exment at the URL below.  
-http://exment.localapp
+`http://exment.localapp`
 
 ### Exment installation
 Install Exment by following the Exment [installation steps](/quickstart).  
@@ -190,6 +190,7 @@ To change the PHP version, follow the steps below.
 
 4. Edit the php.ini file if necessary.  
 ※If you had changed the original ini file, the new ini file needs the same changes. Compare the backed-up php.ini with the new php.ini and add the setting values.  
+※The Apache folder is replaced too, so also copy the lines you added to `apache\conf\extra\httpd-vhosts.conf` from the backup into the new file. Without them, Exment does not open.  
 
 5. Start the XAMPP control panel.
 

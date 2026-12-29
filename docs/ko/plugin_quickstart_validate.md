@@ -15,7 +15,7 @@
 
 ~~~ json
 {
-    "plugin_name": "PluginDemoTrigger",
+    "plugin_name": "PluginDemoValidator",
     "uuid": "63d80590-4aad-11e9-b475-0800200c9a66",
     "plugin_view_name": "Plugin Validator",
     "description": "사용자 정의 테이블의 유효성 검사를 합니다.",
@@ -39,7 +39,7 @@ https://www.famkruithof.net/uuid/uuidgen
 
 ~~~ php
 <?php
-namespace App\Plugins\PluginDemoTrigger;
+namespace App\Plugins\PluginDemoValidator;
 
 use Exceedone\Exment\Services\Plugin\PluginValidatorBase;
 class Plugin extends PluginValidatorBase
@@ -49,12 +49,20 @@ class Plugin extends PluginValidatorBase
      */
     public function validate()
     {
+        ///// (v3.7.5부터 추가)유효성 검사를 호출한 실행원의 종류를 가져오는 경우. 특정 호출 방법일 때만 유효성 검사를 하는 경우 등에 이용해 주십시오
+        \Log::debug($this->called_type);
+        ///// $this->called_type의 종류
+        // form : 화면
+        // api : API
+        // import : 데이터 가져오기
+        // null : 그 밖(다른 플러그인 등)
+
         // 입력값을 가져온다
         $xpos = array_get($this->input_value, 'xpos');
         $ypos = array_get($this->input_value, 'ypos');
 
         if (isset($xpos) && isset($ypos)) {
-            if (intval($xpos) > intval($ypos)) {
+            if (intval($xpos) >= intval($ypos)) {
                 // 오류 메시지를 설정한다(키: 열 이름, 값: 메시지)
                 $this->messages['ypos'] = 'Y에는 X보다 큰 값을 입력해 주십시오.';
                 // 반환값으로 false(오류 발생)를 반환한다
@@ -64,15 +72,6 @@ class Plugin extends PluginValidatorBase
 
         // 반환값으로 true(정상)를 반환한다
         return true;
-
-        
-        ///// (v3.7.5부터 추가)유효성 검사를 호출한 실행원의 종류를 가져오는 경우. 특정 호출 방법일 때만 유효성 검사를 하는 경우 등에 이용해 주십시오
-        \Log::debug($this->called_type);
-        ///// $this->called_type의 종류
-        // form : 화면
-        // api : API
-        // import : 데이터 가져오기
-        // null : 그 밖(다른 플러그인 등)
     }
 
     public function validateDestroy($custom_value)
@@ -113,7 +112,7 @@ PluginValidatorBase는 다음 프로퍼티 등을 가지고 있습니다. valida
 ### zip으로 압축
 위 2개 파일을 최소 구성으로 하여 zip으로 압축합니다.  
 zip 파일 이름은 "(plugin_name).zip"으로 해 주십시오.  
-- PluginDemoTrigger.zip
+- PluginDemoValidator.zip
     - config.json
     - Plugin.php
 

@@ -9,14 +9,14 @@
 「見積書（Excel）を契約テーブルと契約明細テーブルにインポートする」プラグインを例に、作成手順を説明します。
 
 - 見積書のヘッダ部分には契約テーブルの情報、明細部分には契約明細テーブルの情報が書かれているものとします。
-- 前提として、PHP、フレームワーク[Laravel](https://readouble.com/laravel/12.x/ja/)、PHPでExcelを操作するためのライブラリ[PhpSpreadsheet](https://github.com/PHPOffice/PhpSpreadsheet)の知識が必要です。
+- 前提として、PHP、フレームワーク[Laravel](https://readouble.com/laravel/12.x/ja/documentation.html)、PHPでExcelを操作するためのライブラリ[PhpSpreadsheet](https://github.com/PHPOffice/PhpSpreadsheet)の知識が必要です。
 
 ### config.json作成
 - 以下のconfig.jsonファイルを作成します。  
 
 ~~~ json
 {
-    "uuid": "b5c0a5d2-2716-4161-98d0-b490c1ebc521",
+    "uuid": "3f6b1c0e-7a52-4d0b-9c4e-5d2a8e61f7b4",
     "plugin_name": "PluginImportContract",
     "plugin_view_name": "契約データのインポート",
     "description": "契約データを独自ロジックでインポートします。",
@@ -44,7 +44,7 @@ https://www.famkruithof.net/uuid/uuidgen
 
 ~~~ php
 <?php
-namespace App\Plugins\Pluginimportcontract;
+namespace App\Plugins\PluginImportContract;
 
 use Exceedone\Exment\Services\Plugin\PluginImportBase;
 use PhpOffice\PhpSpreadsheet\IOFactory;
@@ -63,6 +63,9 @@ class Plugin extends PluginImportBase{
         $sheet = $spreadsheet->getSheetByName('Sheet1');
         $client_name = getCellValue('B4', $sheet, true);
         $client = getModelName('client')::where('value->client_name', $client_name)->first();
+        if (!isset($client)) {
+            return ['result' => false, 'toastr' => '顧客が見つかりません：' . $client_name];
+        }
 
         // Sheet1のヘッダ部分に記載された情報で契約データを編集します
         // statusには固定値:1を設定します

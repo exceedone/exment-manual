@@ -55,7 +55,7 @@
    - 1.0.6까지의 "IT 서포트" 폴더(접수함과 테이블 8개)는 1.0.7로 업데이트한 뒤 처음 접수함을 열었을 때 하나로 합쳐집니다. 관리자가 직접 추가한 메뉴는 남습니다.
 4. "설정"에서 접수용 메일함(IMAP)과 창구의 주소를 입력하여 저장하고, "IMAP 연결 테스트"를 클릭합니다. 메일 수신을 사용하는 경우에는 "발신자 확인"과 "수신 서버 이름"(받은 메일의 Authentication-Results의 맨 앞 이름)도 입력합니다. 입력할 때까지는 메일로 온 티켓이 "스푸핑 의심"이 됩니다.
 5. 담당자를 역할 그룹 "서포트 데스크 담당자"에 추가합니다. 로그인하는 고객은 "서포트 데스크 고객"에 추가하고, "고객 담당자"의 "Exment 사용자"로 연결합니다.
-6. 고객에게는 창구의 URL(`https://あなたの Exment/support`)을 안내합니다.
+6. 고객에게는 창구의 URL(`https://your-exment/support`)을 안내합니다.
 
 ## 사용 방법
 
@@ -143,7 +143,7 @@
 - "이 티켓으로 지식 베이스 만들기"로 글의 초안을 만들 수 있습니다.
 
 ### 고객 쪽
-고객 창구는 `https://あなたの Exment/support` 입니다("서포트 데스크: 고객 포털"과, "설정"의 "고객 포털(로그인 없음)"의 "사용"이 둘 다 켜져 있는 경우).
+고객 창구는 `https://your-exment/support` 입니다("서포트 데스크: 고객 포털"과, "설정"의 "고객 포털(로그인 없음)"의 "사용"이 둘 다 켜져 있는 경우).
 
 | URL | 내용 |
 | --- | --- |
@@ -177,7 +177,7 @@ Zabbix·Mackerel·Prometheus Alertmanager·Azure Monitor의 알림이나 앱의 
   → 복구 알림으로 "복구되었습니다" 메모(설정에 따라 해결·완료)
 ```
 
-보내는 곳의 URL은 하나입니다: `https://あなたの Exment/support/intake/alert`. 기능 관리에서 "서포트 데스크: 담당자 화면"과 "서포트 데스크: 고객 포털"이 둘 다 켜져 있을 때만 동작합니다(꺼져 있으면 404).
+보내는 곳의 URL은 하나입니다: `https://your-exment/support/intake/alert`. 기능 관리에서 "서포트 데스크: 담당자 화면"과 "서포트 데스크: 고객 포털"이 둘 다 켜져 있을 때만 동작합니다(꺼져 있으면 404).
 
 ### 1. 발신처 만들기
 
@@ -195,7 +195,7 @@ Zabbix·Mackerel·Prometheus Alertmanager·Azure Monitor의 알림이나 앱의 
 | 서명 | 서명이 없는 알림을 받지 않음(범용과 Zabbix만) | 서명 없어도 받음 |
 | 발신처 IP | 적은 주소·범위(예 `192.0.2.0/24`)에서만 받음. 비어 있으면 어디서든 | 비어 있음 |
 
-- 키를 보내는 방법은 4가지입니다. 헤더 `X-SD-Key`, `Authorization: Bearer`, URL의 Basic 인증(`https://sd:キー@あなたの Exment/support/intake/alert`), URL의 `?key=`. URL에 넣을 때는 액세스 로그에 남을 수 있으므로 발신처 IP도 좁혀 주십시오.
+- 키를 보내는 방법은 4가지입니다. 헤더 `X-SD-Key`, `Authorization: Bearer`, URL의 Basic 인증(`https://sd:키@your-exment/support/intake/alert`), URL의 `?key=`. URL에 넣을 때는 액세스 로그에 남을 수 있으므로 발신처 IP도 좁혀 주십시오.
 - 발신처를 지우면 그 키는 바로 쓸 수 없게 됩니다. 만들어진 티켓은 남습니다.
 - 같은 문제는 1건으로 모으고, 2·10·100·1000번째에 메모를 씁니다.
 
@@ -209,7 +209,7 @@ Zabbix·Mackerel·Prometheus Alertmanager·Azure Monitor의 알림이나 앱의 
 
 ### 3. Mackerel
 1. Mackerel의 "채널" → "알림 그룹"에서 Webhook 채널을 만듭니다.
-2. URL에 `https://sd:キー@あなたの Exment/support/intake/alert`(Basic 인증)나 `…/support/intake/alert?key=キー` 를 넣습니다. Mackerel의 Webhook에는 서명이 없으므로, 발신처 IP에 Mackerel의 송신 주소를 적어 두면 안전합니다.
+2. URL에 `https://sd:키@your-exment/support/intake/alert`(Basic 인증)나 `…/support/intake/alert?key=키` 를 넣습니다. Mackerel의 Webhook에는 서명이 없으므로, 발신처 IP에 Mackerel의 송신 주소를 적어 두면 안전합니다.
 3. 알릴 내용은 "경고"입니다. 테스트 등 다른 알림은 받아도 아무것도 하지 않습니다.
 
 같은 문제로 보는 것: 호스트(외형 모니터링 등 호스트가 없을 때는 경고의 종류)와 모니터링의 이름. `status` 가 `ok`, 또는 `isOpen` 이 `false` 인 알림을 복구로 봅니다.
@@ -219,25 +219,25 @@ Zabbix·Mackerel·Prometheus Alertmanager·Azure Monitor의 알림이나 앱의 
 receivers:
   - name: exment-support-desk
     webhook_configs:
-      - url: https://あなたの Exment/support/intake/alert
+      - url: https://your-exment/support/intake/alert
         send_resolved: true
         http_config:
           authorization:
             type: Bearer
-            credentials: キー
+            credentials: 키
 ```
 한 번의 알림에 들어 있는 경고(50개까지)를 하나씩 처리합니다. 같은 문제로 보는 것은 경고의 `fingerprint` 입니다. 호스트는 레이블 `instance`(포트 제외)·`host`·`hostname`·`nodename`, 제목은 주석의 `summary`(없으면 `alertname`), 중요도는 레이블 `severity`, 고객은 레이블 `customer` 에서 읽습니다.
 
 ### 5. Azure Monitor
-1. "작업 그룹"에 Webhook 작업을 추가합니다. URI는 `https://あなたの Exment/support/intake/alert?key=キー` 입니다. "공통 경고 스키마 사용"을 "예"로 합니다.
+1. "작업 그룹"에 Webhook 작업을 추가합니다. URI는 `https://your-exment/support/intake/alert?key=키` 입니다. "공통 경고 스키마 사용"을 "예"로 합니다.
 2. 경고 규칙에서 그 작업 그룹을 사용합니다.
 
 같은 문제로 보는 것: 경고 규칙과 대상 리소스. `monitorCondition` 이 `Resolved` 인 알림을 복구로 봅니다. 중요도는 Sev0 → 긴급, Sev1 → 높음, Sev2 → 보통, Sev3·Sev4 → 낮음입니다.
 
 ### 6. 범용(JSON)·앱의 로그
 ~~~sh
-curl -X POST https://あなたの Exment/support/intake/alert \
-  -H "X-SD-Key: キー" \
+curl -X POST https://your-exment/support/intake/alert \
+  -H "X-SD-Key: 키" \
   -H "Content-Type: application/json" \
   -d '{"title":"Disk full on web01","source":"web01.example.co.jp","severity":"error","detail":"/var 98%"}'
 ~~~

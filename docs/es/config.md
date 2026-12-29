@@ -603,7 +603,7 @@ Para más detalles, consulte [Tareas pendientes](/es/workflow_task).
 #### Hacer siempre la eliminación física, sin usar la eliminación lógica
 - Clave de configuración : EXMENT_DELETE_FORCE_CUSTOM_VALUE
 - Valor predeterminado : false
-- Función : Si se pone en true, no se usa la eliminación lógica de los datos personalizados y siempre se hace la eliminación física.
+- Función : Si se pone en true, no se usa la eliminación lógica de los datos personalizados y siempre se hace la eliminación física. <span class="red">Nota: con true, los datos eliminados y sus archivos adjuntos no van a la papelera y no se pueden recuperar. Normalmente, déjelo en false.</span>
 
 #### Visualización de los espacios de la columna personalizada "Texto de varias líneas"
 - Clave de configuración : EXMENT_TEXTAREA_SPACE_TAG

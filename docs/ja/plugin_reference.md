@@ -38,7 +38,7 @@
 - 新しく入れたプラグインは、有効の状態で始まります。ただし、種類がバッチだけのプラグインは、無効の状態で始まります。
 - 上書きのアップロードでは、有効・無効と、プラグイン独自の設定（`setCustomOptionForm`）は変わりません。config.json に書いた項目は、config.json の値に戻ります。`templates` のテンプレートも、管理者が変えたテーブル・ビュー・フォームなどを残して入れます。
 - PHP のファイルは、どれも namespace を `App\Plugins\(名前)`（サブフォルダーでは、そのあとにフォルダー名）にします。`resources`・`database`・`templates` のフォルダー、Blade のファイル、ionCube で暗号化したファイルは、チェックしません。
-- `resources/views` の Blade は `exment_(plugin_name のスネークケース)::` で、`resources/lang` の言語ファイルも同じ名前で読めます。ページ・ダッシュボード・ボタン・ビュー・CRUDページのクラスでは、`$this->pluginView('Blade の名前', $data)` と書くと、この名前を付けずに Blade を読めます。
+- `resources/views` の Blade は `exment_(plugin_name のスネークケース)::` で、`resources/lang` の言語ファイルも同じ名前で読めます。ページ・ダッシュボード・ボタン・ビューのクラスでは、`$this->pluginView('Blade の名前', $data)` と書くと、この名前を付けずに Blade を読めます。
 - 種類を 1 つだけ書いたときは、クラスのファイルを `Plugin.php` にします。カンマ区切りでいくつも書いたときは、種類ごとに `PluginPage.php`・`PluginBatch.php` のように分けます（独自の設定は `PluginSetting.php`。[PluginSettingBase](#pluginsettingbase) をご覧ください）。
 - `database/migrations` に Laravel のマイグレーションを入れると、アップロードのときに動きます。ふつうは[カスタムテーブル](/ja/table)（テンプレート）で足ります。
 
@@ -601,7 +601,7 @@ jsファイルのパスを取得する関数です。
 ---
 
 #### getCssJsUrl
-public フォルダーのファイルの URL を取得する関数です。URL の末尾には、プラグインの版（`?ver=版`）が付きます。
+public フォルダーのファイルの URL を取得する関数です。URL の末尾には、ファイルの中身から作った値（`?ver=…`）が付きます。ファイルを変えると、URL も変わります。
 
 ##### 引数
 | 名前 | 種類 | 説明 |
@@ -695,7 +695,7 @@ config.json の `event_triggers` に、ボタンの値とイベントの値を�
 ##### 戻り値
 | 種類 | 説明 |
 | ---- | ---- |
-| boolean | バリデーションの結果（true：正常、false：エラーあり）。false のときに、messages のエラーメッセージを表示します |
+| boolean | バリデーションの結果（true：正常、false：エラーあり）。false のときに、messages のエラーメッセージを表示します。messages が空のときは、false でも保存されます |
 
 #### validateDestroy
 カスタムデータ削除前に、バリデーションを実行します。実行したい処理は、こちらの関数内に記載してください。

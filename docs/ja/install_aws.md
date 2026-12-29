@@ -59,7 +59,7 @@ AWS・SSH・データベースの作成・Linux のコマンドなど、一般�
 VPC を、次の設定で作成します。
 
 - 名前 : 任意 (例 : exment-vpc)
-- IPv4 CIDR ブロック : XXX.XXX.0.0/16 (例 : 172.32.0.0/16)
+- IPv4 CIDR ブロック : XXX.XXX.0.0/16 (例 : 172.31.0.0/16)
 - IPv6 CIDR ブロック : なし
 - テナンシー : デフォルト
 - DNS解決、DNSホスト名が無効になっている場合、それぞれ「有効」に変更
@@ -71,13 +71,13 @@ VPC を、次の設定で作成します。
 - 名前 : 任意 (例 : exment-subnet-public1)
 - VPC : 上記で作成したVPC
 - アベイラビリティーゾーン : ap-northeast-1a
-- IPv4 CIDR ブロック : XXX.XXX.1.0/24 (例 : 172.32.1.0/24)
+- IPv4 CIDR ブロック : XXX.XXX.1.0/24 (例 : 172.31.1.0/24)
 
 #### パブリックサブネットB
 - 名前 : 任意 (例 : exment-subnet-public2)
 - VPC : 上記で作成したVPC
 - アベイラビリティーゾーン : ap-northeast-1c
-- IPv4 CIDR ブロック : XXX.XXX.2.0/24 (例 : 172.32.2.0/24)
+- IPv4 CIDR ブロック : XXX.XXX.2.0/24 (例 : 172.31.2.0/24)
 
 
 ### インターネットゲートウェイ
@@ -127,6 +127,11 @@ Name は編集できます。(例 : exment-rt)
 ■作成後、インバウンドのルール追加
 - タイプ : HTTP
 - ポート : 80
+- ソース : 0.0.0.0/0, ::/0
+
+ロードバランサーのリスナーを HTTPS にするときは、次のルールも追加します。
+- タイプ : HTTPS
+- ポート : 443
 - ソース : 0.0.0.0/0, ::/0
 
 #### セキュリティグループ-MySQL
@@ -348,7 +353,8 @@ composer require predis/predis
 ~~~
 
 # すでにある設定値の変更
-CACHE_STORE=redis #キャッシュの保存先を変更する場合。redisに書き換え
+CACHE_STORE=redis #キャッシュの保存先。サイトの config/cache.php が読む名前だけが使われるため、両方書きます
+CACHE_DRIVER=redis
 SESSION_DRIVER=redis #セッションの保存先を変更する場合。redisに書き換え
 REDIS_CLIENT=predis #上記でインストールした「predis」を使用してRedisに接続する
 REDIS_HOST=127.0.0.1 #redisのホスト名
@@ -373,12 +379,15 @@ AWS_BUCKET_PLUGIN=(プラグインで使用するAWS S3のバケット)
 ADMIN_HTTPS=true
 ~~~
 
+※ロードバランサーを使うときは、ほかの値も必要です。[リバースプロキシを採用している場合の設定](/ja/additional_reverse_proxy)も行ってください。
+
 - 手元の PC のブラウザーで、作成した Web サーバーの IP アドレスにアクセスし、Exment の初期インストールを完了させます。
 
 - ※かんたんインストールでインストールした場合は、初期インストールの完了後に、次のコマンドを実行してください。インストール時にのみ必要な権限を元に戻します。
 
 ~~~
-php artisan exment:setup-dir --easy_clear=1
+cd /var/www/exment
+sudo php artisan exment:setup-dir --easy_clear=1
 ~~~
 
 #### Webサーバー 設定変更時

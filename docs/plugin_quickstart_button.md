@@ -20,6 +20,7 @@ You implement the process when the button is displayed.
 | Name | Type | Description |
 | ---- | ---- | ---- |
 | grid_menubutton | Menu button on the list screen | Adds a button at the top of the data list screen and raises an event when it is clicked. |
+| calendar_menubutton | Menu button on the calendar view | Adds a button at the top of the calendar view and raises an event when it is clicked. |
 | form_menubutton_show | Menu button on the data details screen | Adds a button at the top of the data details screen and raises an event when it is clicked. |
 | form_menubutton_create | Menu button on the new data creation screen | Adds a button at the top of the new data creation screen and raises an event when it is clicked. |
 | form_menubutton_edit | Menu button on the data update screen | Adds a button at the top of the data update screen and raises an event when it is clicked. |
@@ -71,7 +72,7 @@ class Plugin extends PluginButtonBase
         
 
         // Details of the screen transition by the return value ----------------------------------------------------
-        // true : shows "Execution completed!" at the top right of the screen and reloads that screen
+        // true : shows "Execute Success!" at the top right of the screen and reloads that screen
         return true;
 
         // true : shows your own message, "AAA completed successfully! Please do BBB next"
@@ -80,9 +81,9 @@ class Plugin extends PluginButtonBase
         //     'swaltext' => 'AAA completed successfully! Please do BBB next',
         // ];
 
-        // true : shows "Execution completed!" and redirects to another page
+        // true : shows "Execute Success!" and redirects to another page
         // return redirect('https://github.com/exceedone/exment');
-        // return admin_url('/');
+        // return redirect(admin_url('/'));
 
         // false : shows your own error message, "An error of AAA occurred"
         // return [
@@ -91,7 +92,7 @@ class Plugin extends PluginButtonBase
         // ];
 
 
-        // (from v3.4.1) When called from the "Menu button on the list screen" ---------
+        // (from v3.4.1) When called from the "Menu button on List View" ---------
         // The list of CustomValue objects of the data checked on the list screen. Type: \Illuminate\Support\Collection
         // $custom_values = $this->selected_custom_values; 
     }
@@ -102,15 +103,19 @@ class Plugin extends PluginButtonBase
     * @return bool true: render, false: do not render
     */
     public function enableRender(){
-        // Example 1: show the button when the id of the selected data is 2
+        // Example 1: show the button when the id of the selected data is even
         //return $this->custom_value->id % 2 === 0;
 
         // Show the button when the value of the custom column "status" is "active"
-        return $this->custom_value->getValue('status')  === 'active';
+        // return $this->custom_value->getValue('status')  === 'active';
+
+        return true;
     }
 }
 ~~~
 - The namespace should be **App\Plugins\\(Pascal case of plugin name)**. [Click here for details](/plugin_quickstart?id=plugin-name-namespace)
+
+- In enableRender, `$this->custom_value` is there only for the buttons on the data details and data update screens. On the list and new data screens it is empty, so check it with `isset($this->custom_value)` first.
 
 - When the trigger conditions registered on the plugin management screen are met, the plugin is called and the execute function in Plugin.php is executed.
 
@@ -167,7 +172,6 @@ It is the same as the normal way.
 - Create a PHP file like the one below. Name it "Plugin.php".
 
 ~~~ php
-///// Plugin.php
 <?php
 namespace App\Plugins\PluginCustomButton;
 
@@ -236,7 +240,6 @@ class Plugin extends PluginButtonBase
 ### PHP file (blade) creation
 
 ~~~ php
-///// resources/views/buttons.blade.php
 @foreach($buttons as $button)
 <div class="btn-group pull-right" style="margin-right: 5px">
     <a href="{{ array_get($button, 'href')}}" class="btn btn-sm {{ array_get($button, 'btn_class', 'btn-default') }}" title="{{ array_get($button, 'label')}}" target="{{ array_get($button, 'target', '_blank')}}">
@@ -297,7 +300,6 @@ It is the same as the normal way.
 - Create a PHP file like the one below. Name it "Plugin.php".
 
 ~~~ php
-///// Plugin.php
 <?php
 namespace App\Plugins\TestPluginDownload;
 

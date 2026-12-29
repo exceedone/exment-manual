@@ -49,36 +49,36 @@ Hãy thiết lập theo một trong hai cách 1 hoặc 2.
 2. Sửa các giá trị sau trong tệp php.ini. ※Thường đã có sẵn con số, vì vậy hãy sửa lại con số đó.
 
 ~~~
-### Thay đổi dung lượng tải tệp lên tối đa
-#Dung lượng tối đa cho phép của dữ liệu POST
+; Thay đổi dung lượng tải tệp lên tối đa
+;Dung lượng tối đa cho phép của dữ liệu POST
 post_max_size=20M
-#Dung lượng tối đa cho phép khi tải lên một tệp
+;Dung lượng tối đa cho phép khi tải lên một tệp
 upload_max_filesize=20M
 
 
-### Thay đổi lượng bộ nhớ
-# Khi đổi thành 512M
+; Thay đổi lượng bộ nhớ
+; Khi đổi thành 512M
 memory_limit=512M
-# Khi đổi thành không giới hạn
-memory_limit=-1
 
 
-### Thay đổi thời gian timeout
-#Khi đổi thành 240 giây
+; Thay đổi thời gian timeout
+;Khi đổi thành 240 giây
 max_execution_time=240
-#Khi đổi thành không giới hạn
-max_execution_time=0
 
 
-### Thay đổi số mục tối đa có thể POST một lần
-#Khi đổi thành 10000 mục
+; Thay đổi số mục tối đa có thể POST một lần
+;Khi đổi thành 10000 mục
 max_input_vars=10000
 ~~~
+
+`memory_limit=-1` và `max_execution_time=0` nghĩa là không giới hạn. Không khuyến nghị dùng, vì một tiến trình có thể làm dừng cả máy chủ.
 
 3. Khởi động lại máy chủ.
 
 
 ### Cách 2: sửa tệp .htaccess
+Cách này chỉ dùng được khi Apache chạy PHP dưới dạng module (mod_php). Trên máy chủ chạy PHP bằng PHP-FPM, v.v., có thể xảy ra lỗi 500, vì vậy hãy dùng cách 1. Nếu gặp lỗi 500, hãy xóa các dòng đã thêm.
+
 1. Mở tệp "public/.htaccess" trong thư mục đã cài Exment.
 
 2. Thêm các giá trị sau.
@@ -94,15 +94,11 @@ php_value upload_max_filesize 20M
 ### Thay đổi lượng bộ nhớ
 # Khi đổi thành 512M
 php_value memory_limit 512M
-# Khi đổi thành không giới hạn
-php_value memory_limit -1
 
 
 ### Thay đổi thời gian timeout
 #Khi đổi thành 240 giây
 php_value max_execution_time 240
-#Khi đổi thành không giới hạn
-php_value max_execution_time 0
 
 
 ### Thay đổi số mục tối đa có thể POST một lần

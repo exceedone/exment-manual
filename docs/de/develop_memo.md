@@ -66,18 +66,21 @@ Es wird physisch gelöscht
 
 - Dateien der benutzerdefinierten Spalten „Datei“ und „Bild“: werden gelöscht
 - Anhänge: werden gelöscht
-- Relation: alle werden physisch gelöscht
+- Relation (untergeordnete Daten bei 1:n): alle werden physisch gelöscht, auch die Daten im Papierkorb
+- Relation (n:n): Nur die Verknüpfungen werden gelöscht, die Daten der Gegenseite bleiben erhalten
 - Berechtigungssteuerung: wird gelöscht
 - Revisionen: werden gelöscht
 - Benachrichtigung: wird nicht ausgeführt
 - Workflow-Verlauf: wird gelöscht
 
 #### Beim sofortigen physischen Löschen
-※Wenn der Einstellungswert EXMENT_DELETE_FORCE_CUSTOM_VALUE auf 1 gesetzt ist, wird sofort physisch gelöscht
+※Wenn der Einstellungswert EXMENT_DELETE_FORCE_CUSTOM_VALUE auf 1 gesetzt ist, wird sofort physisch gelöscht  
+Mit dieser Einstellung bleiben gelöschte Daten nicht im Papierkorb, sondern werden sofort entfernt. Sie lassen sich auf dem Bildschirm nicht wiederherstellen. Erstellen Sie vor der Einstellung eine [Sicherung](/de/backup).
 
 - Dateien der benutzerdefinierten Spalten „Datei“ und „Bild“: werden gelöscht
 - Anhänge: werden gelöscht
-- Relation: alle werden physisch gelöscht
+- Relation (untergeordnete Daten bei 1:n): alle werden physisch gelöscht, auch die Daten im Papierkorb
+- Relation (n:n): Nur die Verknüpfungen werden gelöscht, die Daten der Gegenseite bleiben erhalten
 - Berechtigungssteuerung: wird gelöscht
 - Revisionen: werden gelöscht
 - Benachrichtigung: wird ausgeführt
@@ -463,7 +466,7 @@ Mit dieser Einstellung ergibt sich folgendes Verhalten.
         </tr>
         <tr>
             <td>Benutzerdefinierte Tabelle löschen</td>
-            <td>Löscht eine vorhandene benutzerdefinierte Tabelle.</td>
+            <td>Löscht eine vorhandene benutzerdefinierte Tabelle. Alle Daten der Tabelle, auch die im Papierkorb, werden gelöscht und lassen sich auf dem Bildschirm nicht wiederherstellen.</td>
             <td>Tabellenverwaltung</td>
         </tr>
         <tr>
@@ -902,7 +905,7 @@ Mit dieser Einstellung ergibt sich folgendes Verhalten.
         <tr>
             <td>Datenliste anzeigen</td>
             <td>Zeigt die Daten der Tabelle in einer Liste an.</td>
-            <td>Daten bearbeiten</td>
+            <td>Daten anzeigen</td>
         </tr>
         <tr>
             <td>Neu erstellen</td>
@@ -927,12 +930,12 @@ Mit dieser Einstellung ergibt sich folgendes Verhalten.
         <tr>
             <td>Import</td>
             <td>Importiert Daten in die angezeigte Tabelle.</td>
-            <td>Daten bearbeiten</td>
+            <td>Daten bearbeiten + Import</td>
         </tr>
         <tr>
             <td>Export</td>
             <td>Exportiert die Daten der angezeigten Tabelle.</td>
-            <td>Daten anzeigen</td>
+            <td>Daten anzeigen + Export</td>
         </tr>
         <tr>
             <td>Gelöschte Daten anzeigen</td>
@@ -942,22 +945,22 @@ Mit dieser Einstellung ergibt sich folgendes Verhalten.
         <tr>
             <td>Wiederherstellen</td>
             <td>Stellt gelöschte Daten wieder her.</td>
-            <td>Gelöschte Daten anzeigen</td>
+            <td>Gelöschte Daten anzeigen + Daten bearbeiten</td>
         </tr>
         <tr>
             <td>Endgültig löschen</td>
-            <td>Löscht gelöschte Daten endgültig (physisches Löschen).</td>
-            <td>Gelöschte Daten anzeigen</td>
+            <td>Löscht gelöschte Daten endgültig (physisches Löschen). Eine Wiederherstellung ist nicht möglich.</td>
+            <td>Gelöschte Daten anzeigen + Daten bearbeiten</td>
         </tr>
         <tr>
             <td>Daten gesammelt aktualisieren</td>
             <td>Wählt mehrere gespeicherte Datensätze aus und aktualisiert ihren Inhalt auf einmal.</td>
-            <td>Daten anzeigen</td>
+            <td>Daten bearbeiten</td>
         </tr>
         <tr>
             <td>Daten gesammelt löschen</td>
             <td>Wählt mehrere gespeicherte Datensätze aus und löscht sie auf einmal.</td>
-            <td>Daten anzeigen</td>
+            <td>Daten bearbeiten</td>
         </tr>
 </table>
 
@@ -977,7 +980,7 @@ Mit dieser Einstellung ergibt sich folgendes Verhalten.
         <tr>
             <td>Daten löschen</td>
             <td>Löscht vorhandene Daten.</td>
-            <td>Daten anzeigen</td>
+            <td>Daten bearbeiten</td>
         </tr>
         <tr>
             <td>Verknüpfte Daten suchen</td>
@@ -1419,7 +1422,7 @@ Mit dieser Einstellung ergibt sich folgendes Verhalten.
         </tr>
         <tr>
             <td>Wiederherstellen</td>
-            <td>Stellt die Daten wieder her (Restore).</td>
+            <td>Stellt die Daten wieder her (Restore). Die gesamte Website kehrt in den Zustand zum Zeitpunkt der Sicherung zurück.</td>
             <td>Systemverwaltung</td>
         </tr>
         <tr>
@@ -1464,7 +1467,7 @@ Mit dieser Einstellung ergibt sich folgendes Verhalten.
         <tr>
             <td>Benutzer erstellen</td>
             <td>Erstellt einen neuen Benutzer.</td>
-            <td>Daten anzeigen</td>
+            <td>Daten bearbeiten</td>
         </tr>
         <tr>
             <td>Benutzer bearbeiten</td>
@@ -1479,22 +1482,22 @@ Mit dieser Einstellung ergibt sich folgendes Verhalten.
         <tr>
             <td>Anmeldeberechtigung erteilen</td>
             <td>Der Benutzer kann sich am System anmelden.</td>
-            <td>Daten bearbeiten</td>
+            <td>Daten bearbeiten + Login-Benutzer</td>
         </tr>
         <tr>
             <td>Passwort automatisch generieren</td>
             <td>Erzeugt automatisch ein Passwort und sendet dem betreffenden Benutzer eine E-Mail.</td>
-            <td>Daten bearbeiten</td>
+            <td>Daten bearbeiten + Login-Benutzer</td>
         </tr>
         <tr>
             <td>Passwortänderung bei der ersten Anmeldung</td>
             <td>Zeigt bei der ersten Anmeldung des Benutzers den Bildschirm zum Ändern des Passworts an.</td>
-            <td>Daten bearbeiten</td>
+            <td>Daten bearbeiten + Login-Benutzer</td>
         </tr>
         <tr>
             <td>Benutzerinformationen per E-Mail senden</td>
             <td>Sendet dem betreffenden Benutzer eine E-Mail mit den Benutzerinformationen.</td>
-            <td>Daten bearbeiten</td>
+            <td>Daten bearbeiten + Login-Benutzer</td>
         </tr>
 </table>
 
@@ -1513,7 +1516,7 @@ Mit dieser Einstellung ergibt sich folgendes Verhalten.
         <tr>
             <td>Organisation neu erstellen</td>
             <td>Erstellt eine neue Organisation.</td>
-            <td>Daten anzeigen</td>
+            <td>Daten bearbeiten</td>
         </tr>
         <tr>
             <td>Organisation bearbeiten</td>
@@ -1567,7 +1570,7 @@ Mit dieser Einstellung ergibt sich folgendes Verhalten.
         </tr>
         <tr>
             <td>Rollengruppe löschen</td>
-            <td>Löscht ein vorhandenes Dashboard.</td>
+            <td>Löscht eine vorhandene Rollengruppe.</td>
             <td>Alle Rollengruppen verwalten</td>
         </tr>
 </table>

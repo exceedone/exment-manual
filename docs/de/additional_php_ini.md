@@ -49,36 +49,36 @@ Nehmen Sie die Einstellung mit Methode 1 oder Methode 2 vor.
 2. Ändern Sie in der Datei php.ini die folgenden Werte. ※Meist stehen dort schon Zahlen. Überschreiben Sie dann die Zahlen.
 
 ~~~
-### Maximale Größe für den Datei-Upload ändern
-#Maximal erlaubte Größe der POST-Daten
+; Maximale Größe für den Datei-Upload ändern
+;Maximal erlaubte Größe der POST-Daten
 post_max_size=20M
-#Maximal erlaubte Größe für den Upload 1 Datei
+;Maximal erlaubte Größe für den Upload 1 Datei
 upload_max_filesize=20M
 
 
-### Speichermenge ändern
-# Bei Änderung auf 512M
+; Speichermenge ändern
+; Bei Änderung auf 512M
 memory_limit=512M
-# Bei Änderung auf unbegrenzt
-memory_limit=-1
 
 
-### Timeout-Zeit ändern
-#Bei Änderung auf 240 Sekunden
+; Timeout-Zeit ändern
+;Bei Änderung auf 240 Sekunden
 max_execution_time=240
-#Bei Änderung auf unbegrenzt
-max_execution_time=0
 
 
-### Maximale Anzahl pro POST ändern
-#Bei Änderung auf 10000
+; Maximale Anzahl pro POST ändern
+;Bei Änderung auf 10000
 max_input_vars=10000
 ~~~
+
+`memory_limit=-1` und `max_execution_time=0` bedeuten „unbegrenzt“. Das empfehlen wir nicht, weil ein einzelner Vorgang den ganzen Server lahmlegen kann.
 
 3. Starten Sie den Server neu.
 
 
 ### Methode 2: Datei .htaccess ändern
+Diese Methode funktioniert nur, wenn Apache PHP als Modul (mod_php) ausführt. Läuft PHP mit PHP-FPM o. Ä., kann ein Fehler 500 auftreten; verwenden Sie dann Methode 1. Erscheint ein Fehler 500, löschen Sie die hinzugefügten Zeilen.
+
 1. Öffnen Sie die Datei „public/.htaccess“ in dem Ordner, in dem Exment installiert ist.
 
 2. Fügen Sie die folgenden Werte hinzu.
@@ -94,15 +94,11 @@ php_value upload_max_filesize 20M
 ### Speichermenge ändern
 # Bei Änderung auf 512M
 php_value memory_limit 512M
-# Bei Änderung auf unbegrenzt
-php_value memory_limit -1
 
 
 ### Timeout-Zeit ändern
 #Bei Änderung auf 240 Sekunden
 php_value max_execution_time 240
-#Bei Änderung auf unbegrenzt
-php_value max_execution_time 0
 
 
 ### Maximale Anzahl pro POST ändern

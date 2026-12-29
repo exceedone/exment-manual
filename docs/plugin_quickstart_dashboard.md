@@ -74,6 +74,7 @@ namespace App\Plugins\Dakoku;
 
 use Exceedone\Exment\Services\Plugin\PluginDashboardBase;
 use Exceedone\Exment\Model\CustomTable;
+use Exceedone\Exment\Enums\Permission;
 
 class Plugin extends PluginDashboardBase
 {
@@ -95,7 +96,7 @@ class Plugin extends PluginDashboardBase
         return view('exment_dakoku::dakoku', [
             'dakoku' => $dakoku,
             'params' => $params,
-            'action' => $this->getDashboardUri('post'),
+            'action' => admin_url($this->getDashboardUri('post')),
         ]);
     }
 
@@ -106,13 +107,25 @@ class Plugin extends PluginDashboardBase
      */
     public function post()
     {
+        // Before saving, check that the user may edit
+        $table = CustomTable::getEloquent('dakoku');
+        if (!isset($table) || !$table->hasPermission(Permission::AVAILABLE_EDIT_CUSTOM_VALUE)) {
+            abort(403);
+        }
+
         $dakoku = $this->getDakoku();
-        
+
+        // Check that the button can be pressed in the current status
+        $params = $this->getStatusParams($this->getStatus($dakoku));
+        if (!in_array(request()->get('action'), array_column($params['buttons'] ?? [], 'action_name'), true)) {
+            abort(400);
+        }
+
         $now = \Carbon\Carbon::now();
 
         if(!isset($dakoku)){
             $dakoku = CustomTable::getEloquent('dakoku')->getValueModel();
-            $dakoku->setValue('target_date', $now->toDateString());
+            $dakoku->setValue('target_date', $this->getTargetDate());
         }
 
         $status = null;
@@ -159,6 +172,17 @@ class Plugin extends PluginDashboardBase
         }
         
         
+        // Get the time clock record of that day
+        $query = getModelName('dakoku')::query();
+        $query->where('value->target_date', $this->getTargetDate())
+            ->where('created_user_id', \Exment::user()->base_user_id);
+
+        $dakoku = $query->first();
+
+        return $dakoku;
+    }
+
+    protected function getTargetDate(){
         // Get the current time
         $now = \Carbon\Carbon::now();
 
@@ -167,14 +191,7 @@ class Plugin extends PluginDashboardBase
             $now = $now->addDay(-1);
         }
 
-        // Get the time clock record of that day
-        $query = getModelName('dakoku')::query();
-        $query->where('value->target_date', $now->toDateString())
-            ->where('created_user_id', \Exment::user()->base_user_id);
-
-        $dakoku = $query->first();
-
-        return $dakoku;
+        return $now->toDateString();
     }
 
     /**
@@ -238,8 +255,8 @@ class Plugin extends PluginDashboardBase
                     'status_text' => 'At work',
                     'buttons' => [
                         [
-                            'button_text' => 'End break',
-                            'action_name' => 'kyuukei_syuryo',
+                            'button_text' => 'Clock out',
+                            'action_name' => 'taikin',
                         ], 
                     ]
                 ]; 
@@ -265,8 +282,11 @@ Also, the class name should be "Plugin" and inherit PluginDashboardBase.
 - (4) If you want to get the plugin endpoint, use the function "$this->getDashboardUri('endpoint name')".  
 ※ If you want to get the URL full path, use admin_url($this->getDashboardUri('endpoint name')).
 
+Note: in this sample, a time recorded from 0:00 to 4:59 counts as the previous day. To change this time, change the "4" in the function getTargetDate.
+
 #### (Optional) About views
-When separating views, save the blade file under the folder "resources/views".
+When separating views, save the blade file under the folder "resources/views".  
+This example needs its blade file too. See the [sample plugin](https://github.com/exment-git/plugin-sample/tree/main/dashboard/Dakoku) for the contents.
 
 #### (Optional) For css, js, and other static files
 - Place the css file in the folder "public/css".
@@ -274,11 +294,12 @@ When separating views, save the blade file under the folder "resources/views".
 - Other files (such as image files) should be placed in the folder "public/assets".
 
 ### Compress to zip
-Compress the above two files, as the minimum set, into a zip.  
+Compress the following files, as the minimum set, into a zip.  
 The zip file name should be "(plugin_name).zip".  
 - Dakoku.zip
     - config.json
     - Plugin.php
+    - resources/views/dakoku.blade.php
     - (Other required PHP files, image files, etc.)
 
 

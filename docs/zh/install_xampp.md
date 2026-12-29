@@ -136,7 +136,7 @@ EXMENT_MYSQL_BIN_DIR="C:/xampp/mysql/bin"
 ![XAMPP 安装页面](../img/xampp/xampp7.png)
 
 6. 这样，就可以用下面的 URL 打开 Exment 了。  
-http://exment.localapp
+`http://exment.localapp`
 
 ### 安装 Exment
 按照 Exment 的[安装步骤](/zh/quickstart)安装 Exment。  

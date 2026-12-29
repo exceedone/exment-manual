@@ -6,7 +6,7 @@ Exment là hệ thống mã nguồn mở dùng PHP. Exment dùng những thứ s
 
 - Framework: [Laravel](https://laravel.com/)
 - Thư viện màn hình quản trị: [exment-admin-core](https://github.com/exceedone/exment-admin-core) (thư viện dựa trên laravel-admin / open-admin)
-Lưu ý: từ Exment v6.x trở về trước, thư viện màn hình quản trị là [laravel-admin](http://laravel-admin.org/docs/#/).
+Lưu ý: từ Exment v6.x trở về trước, thư viện màn hình quản trị là [laravel-admin](https://github.com/z-song/laravel-admin).
 
 Vì vậy, có thể dùng tất cả các hàm và model của chúng.
 
@@ -748,6 +748,9 @@ Thực hiện thông báo bằng email.
 ##### Ví dụ sử dụng
 
 ~~~ php
+    use Exceedone\Exment\Model\CustomTable;
+    use Exceedone\Exment\Services\NotifyService;
+
     // Ví dụ 1: gửi email đơn giản
     NotifyService::notifyMail([
         'subject' => 'Thử nghiệm',
@@ -819,6 +822,9 @@ Hiển thị thông báo ở header phía trên bên phải của trang.
 ##### Ví dụ sử dụng
 
 ~~~ php
+    use Exceedone\Exment\Model\CustomTable;
+    use Exceedone\Exment\Services\NotifyService;
+
     // Ví dụ 1: thông báo đơn giản cho người dùng có ID người dùng là 1
     $user = CustomTable::getEloquent('user')->getValueModel()->find(1);
     NotifyService::notifyNavbar([
@@ -896,6 +902,9 @@ Lưu ý: để an toàn, webhook đến chính máy chủ Exment hoặc đến �
 ##### Ví dụ sử dụng
 
 ~~~ php
+    use Exceedone\Exment\Model\CustomTable;
+    use Exceedone\Exment\Services\NotifyService;
+
     // Ví dụ 1: thông báo đơn giản đến Slack
     NotifyService::notifySlack([
         'webhook_url' => 'https://hooks.slack.com/services/XXXXX/YYYY',
@@ -971,6 +980,9 @@ Lưu ý: để an toàn, webhook đến chính máy chủ Exment hoặc đến �
 ##### Ví dụ sử dụng
 
 ~~~ php
+    use Exceedone\Exment\Model\CustomTable;
+    use Exceedone\Exment\Services\NotifyService;
+
     // Ví dụ 1: thông báo đơn giản đến Teams
     NotifyService::notifyTeams([
         'webhook_url' => 'https://outlook.office.com/webhook/XXXXX/YYYYYY',

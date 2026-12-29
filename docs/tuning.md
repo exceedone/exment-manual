@@ -111,7 +111,11 @@ With the `sync` queue, mails are sent inside the request and the screen waits un
 ~~~
 # .env
 QUEUE_CONNECTION=database
-# keep a worker running
+~~~
+
+Do not write the next command in `.env`: keep it running on the server.
+
+~~~
 php artisan queue:work --tries=3
 ~~~
 
@@ -142,7 +146,7 @@ With `pm = ondemand` and a short `pm.process_idle_timeout`, the first request af
 Exment adds the routes of plugin pages from the database on every request. With a route cache, plugin pages installed later do not open. **Having none is correct.**
 
 ### Permissions of the secret files (.env, config cache)
-`.env` and the config cache (`bootstrap/cache/config.php`) hold passwords and APP_KEY. Make them unreadable by the other users of the server, e.g. 640 (also fixable in "Settings Exment can set itself" above).
+`.env` and the config cache (`bootstrap/cache/config.php`) hold passwords and APP_KEY. Make them unreadable by the other users of the server, e.g. 640 (also fixable in "Settings Exment can make by itself" above).
 
 ### Screen files (JS, CSS)
 Checks that the JS and CSS the login page and others load are all there, and that browsers may keep them (Cache-Control, Expires). Their URLs carry the version (`?v=`), so a long cache is safe.

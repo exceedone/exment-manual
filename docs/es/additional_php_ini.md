@@ -49,36 +49,36 @@ Configure con el método 1 o con el método 2.
 2. Corrija los valores siguientes del archivo php.ini. ※Muchas veces ya hay un número; cámbielo.
 
 ~~~
-### Cambiar el tamaño máximo de subida de archivos
-#Tamaño máximo permitido para los datos de POST
+; Cambiar el tamaño máximo de subida de archivos
+;Tamaño máximo permitido para los datos de POST
 post_max_size=20M
-#Tamaño máximo permitido para la subida de un archivo
+;Tamaño máximo permitido para la subida de un archivo
 upload_max_filesize=20M
 
 
-### Cambiar la cantidad de memoria
-# Para cambiar a 512M
+; Cambiar la cantidad de memoria
+; Para cambiar a 512M
 memory_limit=512M
-# Para cambiar a sin límite
-memory_limit=-1
 
 
-### Cambiar el tiempo de espera
-#Para cambiar a 240 segundos
+; Cambiar el tiempo de espera
+;Para cambiar a 240 segundos
 max_execution_time=240
-#Para cambiar a sin límite
-max_execution_time=0
 
 
-### Cambiar el número máximo de campos en un POST
-#Para cambiar a 10000
+; Cambiar el número máximo de campos en un POST
+;Para cambiar a 10000
 max_input_vars=10000
 ~~~
+
+`memory_limit=-1` y `max_execution_time=0` significan «sin límite». No lo recomendamos, porque un solo proceso podría detener todo el servidor.
 
 3. Reinicie el servidor.
 
 
 ### Método 2: modificar el archivo .htaccess
+Este método solo sirve cuando Apache ejecuta PHP como módulo (mod_php). En un servidor que usa PHP-FPM o similar puede producirse un error 500; en ese caso use el método 1. Si aparece un error 500, elimine las líneas añadidas.
+
 1. Abra el archivo «public/.htaccess» de la carpeta donde se instaló Exment.
 
 2. Añada los valores siguientes.
@@ -94,15 +94,11 @@ php_value upload_max_filesize 20M
 ### Cambiar la cantidad de memoria
 # Para cambiar a 512M
 php_value memory_limit 512M
-# Para cambiar a sin límite
-php_value memory_limit -1
 
 
 ### Cambiar el tiempo de espera
 #Para cambiar a 240 segundos
 php_value max_execution_time 240
-#Para cambiar a sin límite
-php_value max_execution_time 0
 
 
 ### Cambiar el número máximo de campos en un POST

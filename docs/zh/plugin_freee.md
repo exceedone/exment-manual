@@ -23,7 +23,7 @@
 - Exment 7.3.1 及以上。在功能管理中“数据同步”和“销售（CRM・SFA）”为开。
 
 ## 设置
-1. 在 freee 应用商店的开发者画面中创建应用（权限：读写）。回调 URL 是数据同步的连接画面中显示的“回调 URL”（例：`https://（サイト）/sync/oauth/callback/freee`）。
+1. 在 freee 应用商店的开发者画面中创建应用（权限：读写）。回调 URL 是数据同步的连接画面中显示的“回调 URL”（例：`https://（站点）/sync/oauth/callback/freee`）。
 2. 在“数据同步”中创建连接目标为“freee 会计”的连接，输入 Client ID 和 Client Secret。
 3. 点击［连接］，在 freee 中选择事业所。事业所 ID 会自动填入。
 4. 在插件画面中点击［创建映射］。

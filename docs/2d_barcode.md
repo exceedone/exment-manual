@@ -124,7 +124,7 @@ The "2D barcode" part of the button name can be changed with "EXMENT_TEXT_QR_BUT
 | Making the label PDF gives an error | Does PHP have the gd extension with FreeType? ([Required PHP extension](#required-php-extension-label-pdf)) |
 | There is no "Activate" button | Did you save the settings first? Is the JAN barcode activated? |
 | The labels do not fit the sheet | Match the [2D barcode layout size](#_2d-barcode-layout-size) to your label sheet |
-| No column is offered in "Display column" | Only auto number columns that are unique and required can be chosen |
+| No column is offered in "Represents column" | Only auto number columns that are unique and required can be chosen |
 
 ## Next
 - [JAN barcode settings](/jancode)

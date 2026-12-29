@@ -238,7 +238,7 @@ EXMENT_SEARCH_KEEP_DEFAULT_VIEW=true
 #### URL of the site for the security check
 - Setting key : EXMENT_SITE_PROBE_URL
 - Default value : (None)
-- Role : The URL the [security check](/security_check) uses to request pages of the site (headers, files that must not be seen from outside). If not set, APP_URL is used. Set it when the server itself cannot reach APP_URL (in a container, for example; http://web for docker-exment).
+- Role : The URL the [security check](/security_check) uses to request pages of the site (headers, files that must not be seen from outside). If not set, APP_URL is used. Set it when the server itself cannot reach APP_URL (in a container, for example; `http://web` for docker-exment).
 
 #### Keys of the encrypted columns
 - Setting key : DATA_ENCRYPTION_KEYS
@@ -757,7 +757,7 @@ Please check [Pending tasks](/workflow_task?id=notifying-the-other-members-of-th
 #### Site theme
 - Setting key : EXMENT_SITE_THEME
 - Default value : None
-- Role : Fixes on the server side the theme of the site screens (the `name` of `theme.json`) while "Site design (stage 1)" is used. If set, this value takes priority over the theme chosen in "Appearance", and it can no longer be changed there. If not set, the theme chosen in "Appearance" (the initial value is "Standard") is used. See [Site design (Appearance and themes)](/site_theme) for details.
+- Role : Fixes on the server side the theme of the site screens (the `name` of `theme.json`) while "Split the menu into work and admin" is used. If set, this value takes priority over the theme chosen in "Appearance", and it can no longer be changed there. If not set, the theme chosen in "Appearance" (the initial value is "Standard") is used. See [Site design (Appearance and themes)](/site_theme) for details.
 
 ※Available from v7.3.3.
 
@@ -842,7 +842,7 @@ Please check [Pending tasks](/workflow_task?id=notifying-the-other-members-of-th
 #### Always perform physical deletion without using logical deletion
 - Setting key : EXMENT_DELETE_FORCE_CUSTOM_VALUE
 - Default value : false
-- Role : By setting to true, the logical deletion of custom data is not used, and physical deletion is always done.
+- Role : By setting to true, the logical deletion of custom data is not used, and physical deletion is always done. <span class="red">Note: with true, deleted data and attachments do not go to the trash and cannot be brought back. Normally leave it at false.</span>
 
 #### Display of spaces in the custom column "Multiple-Line Text"
 - Setting key : EXMENT_TEXTAREA_SPACE_TAG

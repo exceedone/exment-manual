@@ -311,7 +311,7 @@ So after an update, a site has two kinds:
 | The bundled plugin | Inside the Exment package (exceedone/exment-plugins-release) | When Exment is updated |
 
 ### How to switch
-1. Open "[Feature management](/feature?id=free-official-plugins-bundled-with-exment)" in "Setting: System". The bundled plugins are listed under "Free official plugins (bundled with Exment)".
+1. Open "[Feature management](/feature?id=free-official-plugins-bundled-with-exment)" in "Settings: System". The bundled plugins are listed under "Free official plugins (bundled with Exment)".
 2. When there is a newer version, "Version ○○ is available." is shown. Press "Update to this version" to switch. The settings, menus and permissions stay.
 3. The version before the switch is kept. If something does not work, go back with "Back to the previous version (○○)".
 

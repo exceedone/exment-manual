@@ -216,7 +216,7 @@ The file format is csv or xlsx (recommended). The data must be prepared beforeha
 
 The flow is as follows.
 
-1. Output the template ("Template output")  
+1. Output the template ("Export Template")  
 2. Write the data you want to take in into the template ("List of import items")  
 3. Run the import ("Execute data import")
 

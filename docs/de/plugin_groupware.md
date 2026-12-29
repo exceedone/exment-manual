@@ -140,7 +140,7 @@ Sie können Ihren Kalender in anderen Kalenderprogrammen ansehen (Export) und an
 - Über die Export-URL sieht man nur das, was jemand ohne Anmeldung im Kalender dieser Person sehen würde (bei Terminen für „Alle“ Betreff und Ort, sonst „Beschäftigt“ usw.).
 
 ### Einstellungen
-1. Erstellen Sie im Kalender mit [Verknüpfungen] → [Adresse erstellen] die Export-URL (`https://（サイト）/gw-calendar/ics/（トークン）.ics`, Website und Token) und tragen Sie sie im Kalenderprogramm ein.
+1. Erstellen Sie im Kalender mit [Verknüpfungen] → [Adresse erstellen] die Export-URL (`https://(Website)/gw-calendar/ics/(Token).ics`) und tragen Sie sie im Kalenderprogramm ein.
 2. Um einen anderen Kalender einzulesen, geben Sie mit [Kalender hinzufügen] den Namen, die ICS-URL und die Anzeige für andere Personen ein (bis zu 10 pro Person).
 3. Um Kalender von Google oder Microsoft einzulesen, registriert ein Systemadministrator eine App bei Google oder Microsoft und trägt Client-ID und Secret in den Einstellungen des Plugins ein („Kalender: Google Kalender einlesen“ usw.). Die Benutzer melden sich mit [Mit Google verbinden] oder [Mit Microsoft verbinden] an.
 

@@ -66,18 +66,21 @@ The data is physically deleted
 
 - Files of the custom columns "File" and "Image": deleted
 - Attachments: deleted
-- Relations: all physically deleted
+- Relations (child data of 1:n): all physically deleted, including the data in the trash
+- Relations (n:n): only the links are deleted; the data on the other side stays
 - Permission control: deleted
 - Revisions: deleted
 - Notifications: not sent
 - Workflow history: deleted
 
 #### On immediate physical deletion
-※If the setting value EXMENT_DELETE_FORCE_CUSTOM_VALUE is set to 1, data is physically deleted at once
+※If the setting value EXMENT_DELETE_FORCE_CUSTOM_VALUE is set to 1, data is physically deleted at once  
+With this setting, data deleted on the screen does not stay in the trash and is gone at once. It cannot be restored on the screen. Take a [backup](/backup) before you turn it on.
 
 - Files of the custom columns "File" and "Image": deleted
 - Attachments: deleted
-- Relations: all physically deleted
+- Relations (child data of 1:n): all physically deleted, including the data in the trash
+- Relations (n:n): only the links are deleted; the data on the other side stays
 - Permission control: deleted
 - Revisions: deleted
 - Notifications: sent
@@ -463,7 +466,7 @@ With this setting, the behavior is as follows.
         </tr>
         <tr>
             <td>Delete custom table</td>
-            <td>Deletes a custom table that has already been created.</td>
+            <td>Deletes a custom table that has already been created. All data in the table, including the data in the trash, is deleted and cannot be restored on the screen.</td>
             <td>Custom Table</td>
         </tr>
         <tr>
@@ -902,7 +905,7 @@ With this setting, the behavior is as follows.
         <tr>
             <td>Display data list</td>
             <td>Displays a list of the data of the table.</td>
-            <td>Edit data</td>
+            <td>View data</td>
         </tr>
         <tr>
             <td>New</td>
@@ -927,12 +930,12 @@ With this setting, the behavior is as follows.
         <tr>
             <td>Import</td>
             <td>Imports data of the displayed table.</td>
-            <td>Edit data</td>
+            <td>Edit data + Import</td>
         </tr>
         <tr>
             <td>Export</td>
             <td>Exports data of the displayed table.</td>
-            <td>View data</td>
+            <td>View data + Export</td>
         </tr>
         <tr>
             <td>Display deleted data</td>
@@ -942,22 +945,22 @@ With this setting, the behavior is as follows.
         <tr>
             <td>Restore</td>
             <td>Restores deleted data.</td>
-            <td>Show Trashed Data</td>
+            <td>Show Trashed Data + Edit data</td>
         </tr>
         <tr>
             <td>Permanently Delete</td>
-            <td>Deletes deleted data completely (physical deletion).</td>
-            <td>Show Trashed Data</td>
+            <td>Deletes deleted data completely (physical deletion). It cannot be restored.</td>
+            <td>Show Trashed Data + Edit data</td>
         </tr>
         <tr>
             <td>Batch update of data</td>
             <td>Selects several data records that are already registered and updates their contents at one time.</td>
-            <td>View data</td>
+            <td>Edit data</td>
         </tr>
         <tr>
             <td>Batch deletion of data</td>
             <td>Selects several data records that are already registered and deletes them at one time.</td>
-            <td>View data</td>
+            <td>Edit data</td>
         </tr>
 </table>
 
@@ -977,7 +980,7 @@ With this setting, the behavior is as follows.
         <tr>
             <td>Delete data</td>
             <td>Deletes data that has already been created.</td>
-            <td>View data</td>
+            <td>Edit data</td>
         </tr>
         <tr>
             <td>Search Relation Data</td>
@@ -1419,7 +1422,7 @@ With this setting, the behavior is as follows.
         </tr>
         <tr>
             <td>Restore</td>
-            <td>Restores the data.</td>
+            <td>Restores the data. The whole site returns to the state when the backup was taken.</td>
             <td>System Setting</td>
         </tr>
         <tr>
@@ -1464,7 +1467,7 @@ With this setting, the behavior is as follows.
         <tr>
             <td>Create User</td>
             <td>Creates a new user.</td>
-            <td>View data</td>
+            <td>Edit data</td>
         </tr>
         <tr>
             <td>Edit user</td>
@@ -1479,22 +1482,22 @@ With this setting, the behavior is as follows.
         <tr>
             <td>Login Authorization Granted</td>
             <td>The user can log in to the system.</td>
-            <td>Edit data</td>
+            <td>Edit data + Manage login user</td>
         </tr>
         <tr>
             <td>Auto-Create Password</td>
             <td>Generates a password automatically and sends a mail to the user.</td>
-            <td>Edit data</td>
+            <td>Edit data + Manage login user</td>
         </tr>
         <tr>
             <td>Change Password at First Login</td>
             <td>When the user logs in for the first time, displays the screen for changing the password.</td>
-            <td>Edit data</td>
+            <td>Edit data + Manage login user</td>
         </tr>
         <tr>
             <td>Send User Info</td>
             <td>Sends a mail with the user information to the user.</td>
-            <td>Edit data</td>
+            <td>Edit data + Manage login user</td>
         </tr>
 </table>
 
@@ -1513,7 +1516,7 @@ With this setting, the behavior is as follows.
         <tr>
             <td>Create organization</td>
             <td>Creates a new organization.</td>
-            <td>View data</td>
+            <td>Edit data</td>
         </tr>
         <tr>
             <td>Edit organization</td>

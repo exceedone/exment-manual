@@ -9,7 +9,7 @@ This page explains the steps to add your own items here (for example "ひらが�
 
 **(1)** Open the "app/Exment" folder in the project root folder, and open the "bootstrap.php" file in it.
 
-> If the "app/Exment/bootstrap.php" file does not exist, create the folder and the PHP file manually.
+> If the "app/Exment/bootstrap.php" file does not exist, create the folder and the PHP file manually. Write `<?php` on the first line of a new file.
 
 **(2)** Add code like the following, and save the file.
 

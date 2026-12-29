@@ -56,41 +56,41 @@ Set it by either way 1 or way 2.
 2. Change the following values in the php.ini file. * In many cases a number is already set, so rewrite the number.
 
 ~~~
-### Change file upload limit size
-#Maximum size allowed for POST data
+; Change file upload limit size
+;Maximum size allowed for POST data
 post_max_size=20M
-#Maximum size allowed for one file upload
+;Maximum size allowed for one file upload
 upload_max_filesize=20M
 
 
-### Change memory amount
-# To change to 512M
+; Change memory amount
+; To change to 512M
 memory_limit=512M
-# To change to unlimited
-memory_limit=-1
 
 
-### Change the timeout time
-#To change to 240 seconds
+; Change the timeout time
+;To change to 240 seconds
 max_execution_time=240
-#To change to unlimited
-max_execution_time=0
 
 
-### Change the number of files in one save
-#To change to 100
+; Change the number of files in one save
+;To change to 100
 max_file_uploads=100
 
 
-### Change the maximum number of items in one POST
-#To change to 10000
+; Change the maximum number of items in one POST
+;To change to 10000
 max_input_vars=10000
 ~~~
+
+`memory_limit=-1` and `max_execution_time=0` mean no limit. We do not recommend them, because one process may stop the whole server.
 
 3. Restart the server.
 
 
 ### Way 2: edit the .htaccess file
+This way works only when Apache runs PHP as a module (mod_php). On a server that runs PHP with PHP-FPM or similar, it may cause a 500 error, so use Way 1. If a 500 error appears, delete the lines you added.
+
 1. Open the "public/.htaccess" file in the folder where Exment is installed.
 
 2. Add the following values.
@@ -106,15 +106,11 @@ php_value upload_max_filesize 20M
 ### Change memory amount
 # To change to 512M
 php_value memory_limit 512M
-# To change to unlimited
-php_value memory_limit -1
 
 
 ### Change the timeout time
 #To change to 240 seconds
 php_value max_execution_time 240
-#To change to unlimited
-php_value max_execution_time 0
 
 
 ### Change the number of files in one save

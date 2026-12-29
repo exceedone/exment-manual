@@ -8,7 +8,7 @@
 ## 選べる置き場所
 `.env` の `EXMENT_DATA_KEY_PROVIDER` で選択します。
 
-<span class="red bold">すでに `DATA_ENCRYPTION_KEYS` で暗号化した値があるサイトは、下の手順だけで `aws_kms`・`vault` に切り替えないでください。</span>切り替えると `DATA_ENCRYPTION_KEYS` は使われず、`generate` は新しい鍵を作るだけなので、前の値が読めなくなります。まず、今の鍵の写しをサーバーの外に残し、切り替える前にご相談ください。`aws_secrets_manager` では、今の `DATA_ENCRYPTION_KEYS` の値（`k1:...`）を、そのままシークレットに登録してください。
+<span class="red bold">すでに `DATA_ENCRYPTION_KEYS` で暗号化した値があるサイトは、下の手順だけで `aws_kms`・`vault` に切り替えないでください。</span>切り替えると `DATA_ENCRYPTION_KEYS` は使われず、`generate` は新しい鍵を作るだけなので、前の値が読めなくなります。まず、今の鍵の写しをサーバーの外に残し、切り替える前に[お問い合わせ](https://exment.net/inquiry/)からご相談ください。`aws_secrets_manager` では、今の `DATA_ENCRYPTION_KEYS` の値（`k1:...`）を、そのままシークレットに登録してください。
 
 | 値 | 置き場所 | 適した環境 |
 |---|---|---|
@@ -80,7 +80,7 @@
 ## 鍵のサービスにつながらないとき
 - 暗号化した列だけ「今は読めません」と表示されます。ほかの画面や列は通常どおり使用できます。
 - 暗号化した列の値は保存できません（暗号化しないまま保存されることはありません）。
-- 「[セキュリティチェック](/ja/security_check)」の「暗号化の鍵の置き場所」が NG になります。`php artisan exment:data-key status` でも確認できます。
+- 「[セキュリティチェック](/ja/security_check)」の「暗号化の鍵の保管場所」が NG になります。`php artisan exment:data-key status` でも確認できます。
 - 接続が回復すると、元の状態に戻ります。
 
 ## 鍵は、メモリーにだけ置きます

@@ -261,6 +261,7 @@ Hinweis: Implementieren Sie diese Funktion, wenn die Funktion enablePaginate fal
             'base_uri' => $this->getSiteUrl(),
         ]);
 
+        $query = [];
         if(array_has($options, 'query')){
             $query['search'] = array_get($options, 'query');
         }
@@ -788,7 +789,7 @@ Keiner
 
 #### setForm
 Erstellen Sie diese Funktion, wenn Sie das Eingabeformular der Daten auf der CREATE-Seite (Daten neu erstellen) oder der EDIT-Seite (Daten bearbeiten) selbst aufbauen.  
-Hinweis: Die Schreibweise ist im Grunde die, mit der man in der Bibliothek für die Verwaltungsoberfläche „exment-admin-core“ [Formularfelder](https://github.com/exceedone/exment-admin-core/blob/master/docs/en/model-form-fields.md) hinzufügt (sie ist dieselbe wie bei den [Formularen von laravel-admin](https://laravel-admin.org/docs/en/model-form-fields), aus denen sie entstanden ist). Wie Sie die Felder schreiben, lesen Sie bitte auf der jeweiligen Seite nach.  
+Hinweis: Die Schreibweise ist im Grunde die, mit der man in der Bibliothek für die Verwaltungsoberfläche „exment-admin-core“ [Formularfelder](https://github.com/exceedone/exment-admin-core/blob/master/docs/en/model-form-fields.md) hinzufügt (sie ist dieselbe wie bei den [Formularen von laravel-admin](https://github.com/z-song/laravel-admin/blob/master/docs/en/model-form-fields.md), aus denen sie entstanden ist). Wie Sie die Felder schreiben, lesen Sie bitte auf der jeweiligen Seite nach.  
 Hinweis: Wenn Sie diese Funktion nicht definieren (wenn null zurückgegeben wird), werden die Spalten als einzeiliger Text angezeigt, für die in der Funktion getFieldDefinitions auf der CREATE-Seite das Element "create" und auf der EDIT-Seite das Element "edit" definiert ist.
 
 

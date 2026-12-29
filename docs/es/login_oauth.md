@@ -20,9 +20,6 @@ Los pasos de la parte 1 cambian según el proveedor que se use.
 - **Los pasos de este manual están pensados para personas que conocen bien OAuth. Para saber cómo crear el Client ID y el Client Secret de cada proveedor, consulte la documentación correspondiente.**
 - <span class="red">Si usa v3.0.16 o anterior y no puede iniciar sesión con Google, siga [estos pasos](/patch/sso_google) (inglés).</span>
 
-#### Enlaces de referencia
-- [Usar el SSO con una cuenta de Google en la base de datos web de código abierto «Exment»](https://qiita.com/hirossyi73/items/70dcc35305a96abace08) (japonés)
-
 
 ## Configuración del servidor y de cada proveedor
 Antes de añadir el proveedor en la pantalla de configuración de inicio de sesión, hay que ejecutar comandos en el servidor para instalar la extensión.

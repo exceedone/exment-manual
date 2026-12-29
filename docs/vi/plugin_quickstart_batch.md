@@ -6,7 +6,8 @@ Nên dùng khi muốn thêm xử lý phải chạy mỗi ngày, v.v.
 ## Cách tạo
 Chúng tôi giải thích các bước tạo, lấy ví dụ là batch "xóa vật lý các dữ liệu đang bị xóa logic".
 Lưu ý: theo chuẩn của Exment, dữ liệu bị xóa trên màn hình là "xóa logic" và vẫn còn trong cơ sở dữ liệu.
-Đây là batch xóa hoàn toàn (xóa vật lý) các dữ liệu đó.
+Đây là batch xóa hoàn toàn (xóa vật lý) các dữ liệu đó.  
+<span class="red">Lưu ý: sau khi chạy, dữ liệu trong thùng rác và tệp đính kèm của chúng không khôi phục được. Hãy [sao lưu](/vi/backup) trước và thử trên một trang thử nghiệm.</span>
 
 ### Tạo config.json
 - Tạo tệp config.json như sau.  
@@ -51,7 +52,10 @@ class Plugin extends PluginBatchBase{
      * execute
      */
     public function execute() {
-        $tables = CustomTable::all();
+        // Xóa bản ghi của tệp đính kèm (document) sau cùng
+        $tables = CustomTable::all()->sortBy(function ($table) {
+            return $table->table_name === 'document' ? 1 : 0;
+        });
 
         foreach($tables as $table){
             $modelname = getModelName($table);
@@ -59,8 +63,11 @@ class Plugin extends PluginBatchBase{
                 continue;
             }
 
-            $modelname::onlyTrashed()
-                ->forceDelete();
+            $modelname::onlyTrashed()->chunkById(100, function ($values) {
+                foreach ($values as $value) {
+                    $value->forceDelete();
+                }
+            });
         }
     }
     
@@ -119,6 +126,8 @@ php artisan exment:batch --name=harddelete_data
 # Chỉ định uuid
 php artisan exment:batch --uuid=b5c0a5d2-2716-4161-98d0-b490c1ebc521
 ~~~
+
+<span class="red">Lưu ý: dù cờ "Kích hoạt" đang tắt, plugin vẫn chạy khi thực thi lệnh. Trong ví dụ này, dữ liệu trong thùng rác sẽ bị xóa vĩnh viễn. Trước khi chạy, hãy kiểm tra đã chỉ định đúng plugin chưa.</span>
 
 
 ### Plugin mẫu

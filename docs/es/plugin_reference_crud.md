@@ -261,6 +261,7 @@ Nota: impleméntela si la función enablePaginate es false.
             'base_uri' => $this->getSiteUrl(),
         ]);
 
+        $query = [];
         if(array_has($options, 'query')){
             $query['search'] = array_get($options, 'query');
         }
@@ -788,7 +789,7 @@ Ninguno
 
 #### setForm
 Se crea cuando quiere hacer de forma propia el formulario de entrada de datos, en la pantalla CREATE (creación de datos) o en la pantalla EDIT (edición de datos).  
-Nota: la notación es, básicamente, la forma de añadir campos del [formulario](https://github.com/exceedone/exment-admin-core/blob/master/docs/en/model-form-fields.md) de la biblioteca de la pantalla de administración "exment-admin-core" (es igual que el [formulario de laravel-admin](https://laravel-admin.org/docs/en/model-form-fields), en el que se basa). Para saber cómo escribirlo, consulte esa página.  
+Nota: la notación es, básicamente, la forma de añadir campos del [formulario](https://github.com/exceedone/exment-admin-core/blob/master/docs/en/model-form-fields.md) de la biblioteca de la pantalla de administración "exment-admin-core" (es igual que el [formulario de laravel-admin](https://github.com/z-song/laravel-admin/blob/master/docs/en/model-form-fields.md), en el que se basa). Para saber cómo escribirlo, consulte esa página.  
 Nota: si no define esta función (si devuelve null), las columnas que tienen definido en la función getFieldDefinitions el elemento "create" (en la pantalla CREATE) o el elemento "edit" (en la pantalla EDIT) se muestran en formato de texto de una línea.
 
 

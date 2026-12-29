@@ -238,7 +238,7 @@ EXMENT_SEARCH_KEEP_DEFAULT_VIEW=true
 #### URL của site dùng cho kiểm tra bảo mật
 - Khóa thiết lập : EXMENT_SITE_PROBE_URL
 - Giá trị mặc định : (không có)
-- Vai trò : URL mà [kiểm tra bảo mật](/vi/security_check) dùng để kiểm tra các trang của site (header, các tệp không được nhìn thấy từ bên ngoài). Nếu không thiết lập, dùng APP_URL. Thiết lập khi chính máy chủ không kết nối được tới APP_URL (ví dụ trong container; với docker-exment là http://web).
+- Vai trò : URL mà [kiểm tra bảo mật](/vi/security_check) dùng để kiểm tra các trang của site (header, các tệp không được nhìn thấy từ bên ngoài). Nếu không thiết lập, dùng APP_URL. Thiết lập khi chính máy chủ không kết nối được tới APP_URL (ví dụ trong container; với docker-exment là `http://web`).
 
 #### Khóa của cột mã hóa
 - Khóa thiết lập : DATA_ENCRYPTION_KEYS
@@ -842,7 +842,7 @@ Chi tiết vui lòng xem [công việc chờ xử lý](/vi/workflow_task?id=thô
 #### Không dùng xóa logic, luôn xóa vật lý
 - Khóa thiết lập : EXMENT_DELETE_FORCE_CUSTOM_VALUE
 - Giá trị mặc định : false
-- Vai trò : Khi đặt là true, không dùng xóa logic với dữ liệu tùy chỉnh mà luôn xóa vật lý.
+- Vai trò : Khi đặt là true, không dùng xóa logic với dữ liệu tùy chỉnh mà luôn xóa vật lý. <span class="red">Lưu ý: khi đặt là true, dữ liệu đã xóa và tệp đính kèm không vào thùng rác và không khôi phục được. Thông thường hãy để là false.</span>
 
 #### Hiển thị khoảng trắng nửa độ rộng của cột tùy chỉnh "Văn bản nhiều dòng"
 - Khóa thiết lập : EXMENT_TEXTAREA_SPACE_TAG

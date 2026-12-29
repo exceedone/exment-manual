@@ -113,7 +113,7 @@ In the workspace settings, make columns for the files (as "Customer" or "Kind").
 - The list can be filtered by a column (also "empty"), sorted and grouped.
 
 ## Links to data
-In "Related data" on the page of a file, link it to records of Exment tables (as a customer). The page of the record shows a "File sharing files" box. Both show only what the user may see.
+In "Related data" on the page of a file, link it to records of Exment tables (as a customer). The page of the record shows a "Files in file sharing" box. Both show only what the user may see.
 
 ## Search
 "Search" finds files by name, column values and the text in the files. Only files the user may see are shown.
@@ -133,7 +133,7 @@ In "Related data" on the page of a file, link it to records of Exment tables (as
 | Follow, comments | When a followed workspace, folder or file changes, a bell notice and mail are sent. `@user code` in a comment notifies that user. |
 
 ### View only
-For users below "Who may download" of the workspace, and for share links without "Allow download", files are shown like this.
+For users below "Who can download" of the workspace, and for share links without "Allow download", files are shown like this.
 
 | File | How it is shown |
 | --- | --- |

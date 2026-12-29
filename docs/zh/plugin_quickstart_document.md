@@ -199,7 +199,9 @@ class Plugin extends PluginDocumentBase
     */
     public function enableRender(){
         // 自定义列的值“view_flg”为“1”时显示按钮
-        return $this->custom_value->getValue('view_flg')  == 1;
+        // return $this->custom_value->getValue('view_flg')  == 1;
+
+        return true;
     }
 }
 

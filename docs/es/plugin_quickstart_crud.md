@@ -139,6 +139,14 @@ class Plugin extends PluginCrudBase
     }
 
     /**
+     * Mostrar el cuadro de búsqueda
+     */
+    public function enableFreewordSearch(array $options = []) : bool
+    {
+        return true;
+    }
+
+    /**
      * (6) Obtiene la lista de datos (Paginate)
      * Get data paginate
      *
@@ -173,7 +181,7 @@ class Plugin extends PluginCrudBase
     {
         return \DB::connection('world')
             ->table('city')
-            ->where('ID', $id)->first();
+            ->where('ID', $id)->first() ?? abort(404);
     }
 
     /**
@@ -187,11 +195,11 @@ class Plugin extends PluginCrudBase
         if(!$isCreate){
             $form->display('ID');    
         }
-        $form->text('Name');
+        $form->text('Name')->required();
 
         // Obtiene la lista de países
         $countries = \DB::connection('world')->table('country')->pluck('Name', 'Code');
-        $form->select('CountryCode')->options($countries);
+        $form->select('CountryCode')->options($countries)->required();
         
         $form->number('Population');
 
@@ -286,6 +294,10 @@ Nota: si no implementa esta función, en la pantalla se muestran los elementos a
 
 - (11) La función delete se llama al eliminar en la pantalla. Elimine aquí el dato.
 Nota: según la pantalla, el argumento $id recibe un array.
+
+Nota: en este ejemplo, los usuarios con el permiso "Acceso" también pueden añadir, modificar y eliminar datos. Si hay usuarios que solo deben ver los datos, oculte los botones con [enableCreate, enableEditAll y enableDeleteAll](/es/plugin_reference_crud?id=enablecreate) y compruebe también dentro de postCreate, putEdit y delete que el usuario puede hacer la operación.
+
+Nota: `required()` comprueba la entrada solo en la pantalla. En los campos obligatorios, compruebe también dentro de postCreate y putEdit que el valor no está vacío.
 
 
 ### Comprimir en zip

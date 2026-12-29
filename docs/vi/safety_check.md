@@ -42,7 +42,7 @@ Việc cần chuẩn bị thay đổi tùy theo cách dùng.
 | --- | --- |
 | **Khi gửi bằng LINE** | Làm các thiết lập của [Liên kết LINE](/vi/line) (chuẩn bị LINE Official Account, "Cài đặt LINE" trong cài đặt hệ thống, thiết lập Webhook), và nhờ từng người dùng liên kết tài khoản LINE. |
 | **Khi gửi bằng email** | Làm [thiết lập gửi email](/vi/mailsend_setting). Ngoài ra, vui lòng xem [Thiết lập email](/vi/safety_check?id=thiết-lập-email). |
-| **Khi gửi tự động lúc xảy ra động đất** | Cần thiết lập [task schedule](/vi/additional_task_schedule). Ngoài ra, máy chủ Exment phải truy cập được API lấy thông tin động đất (https://api.p2pquake.net). |
+| **Khi gửi tự động lúc xảy ra động đất** | Cần thiết lập [task schedule](/vi/additional_task_schedule). Ngoài ra, máy chủ Exment phải truy cập được API lấy thông tin động đất (`https://api.p2pquake.net`). |
 
 ※Chỉ người dùng có quyền quản trị viên hệ thống mới dùng được màn hình Quản lý xác nhận an toàn.
 

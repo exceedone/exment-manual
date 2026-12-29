@@ -136,7 +136,7 @@ EXMENT_MYSQL_BIN_DIR="C:/xampp/mysql/bin"
 ![XAMPPインストール画面](img/xampp/xampp7.png)
 
 6. これで、次の URL で Exment にアクセスできるようになります。  
-http://exment.localapp
+`http://exment.localapp`
 
 ### Exmentインストール
 Exment の[インストール手順](/ja/quickstart)に従って、Exment をインストールします。  
@@ -190,6 +190,7 @@ PHP のバージョンを変更する場合は、次の手順で行ってくだ�
 
 4. 必要に応じて、php.ini ファイルを修正します。  
 ※元の ini ファイルを変更していた場合は、新しい ini ファイルにも同じ変更が必要です。バックアップした php.ini と新しい php.ini を比較し、設定値などを追加してください。  
+※Apache のフォルダーも入れかわるため、バックアップした `apache\conf\extra\httpd-vhosts.conf` の内容（上の「サブドメイン設定」で足した行）も、新しいファイルに書き写してください。書き写さないと、Exment が開かなくなります。  
 
 5. XAMPP コントロールパネルを起動します。
 

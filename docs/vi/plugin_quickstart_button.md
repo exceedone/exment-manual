@@ -82,7 +82,7 @@ class Plugin extends PluginButtonBase
 
         // true : hiển thị thông báo đã chạy xong, rồi chuyển hướng sang trang khác
         // return redirect('https://github.com/exceedone/exment');
-        // return admin_url('/');
+        // return redirect(admin_url('/'));
 
         // false : hiển thị thông báo lỗi riêng, như "Đã xảy ra lỗi ○○"
         // return [
@@ -106,7 +106,9 @@ class Plugin extends PluginButtonBase
         //return $this->custom_value->id % 2 === 0;
 
         // Hiển thị nút khi giá trị "status" của cột tùy chỉnh là "active"
-        return $this->custom_value->getValue('status')  === 'active';
+        // return $this->custom_value->getValue('status')  === 'active';
+
+        return true;
     }
 }
 ~~~
@@ -167,7 +169,6 @@ Giống cách tạo thông thường.
 - Tạo tệp PHP như sau. Tên tệp là "Plugin.php".
 
 ~~~ php
-///// Plugin.php
 <?php
 namespace App\Plugins\PluginCustomButton;
 
@@ -236,7 +237,6 @@ class Plugin extends PluginButtonBase
 ### Tạo tệp PHP (blade)
 
 ~~~ php
-///// resources/views/buttons.blade.php
 @foreach($buttons as $button)
 <div class="btn-group pull-right" style="margin-right: 5px">
     <a href="{{ array_get($button, 'href')}}" class="btn btn-sm {{ array_get($button, 'btn_class', 'btn-default') }}" title="{{ array_get($button, 'label')}}" target="{{ array_get($button, 'target', '_blank')}}">
@@ -297,7 +297,6 @@ Giống cách tạo thông thường.
 - Tạo tệp PHP như sau. Tên tệp là "Plugin.php".
 
 ~~~ php
-///// Plugin.php
 <?php
 namespace App\Plugins\TestPluginDownload;
 

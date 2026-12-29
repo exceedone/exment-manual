@@ -139,6 +139,14 @@ class Plugin extends PluginCrudBase
     }
 
     /**
+     * 显示搜索栏
+     */
+    public function enableFreewordSearch(array $options = []) : bool
+    {
+        return true;
+    }
+
+    /**
      * (6) 取得数据列表(Paginate)
      * Get data paginate
      *
@@ -173,7 +181,7 @@ class Plugin extends PluginCrudBase
     {
         return \DB::connection('world')
             ->table('city')
-            ->where('ID', $id)->first();
+            ->where('ID', $id)->first() ?? abort(404);
     }
 
     /**
@@ -187,11 +195,11 @@ class Plugin extends PluginCrudBase
         if(!$isCreate){
             $form->display('ID');    
         }
-        $form->text('Name');
+        $form->text('Name')->required();
 
         // 取得国家列表
         $countries = \DB::connection('world')->table('country')->pluck('Name', 'Code');
-        $form->select('CountryCode')->options($countries);
+        $form->select('CountryCode')->options($countries)->required();
         
         $form->number('Population');
 
@@ -286,6 +294,10 @@ class Plugin extends PluginCrudBase
 
 - (11) 函数 delete 在页面中删除时被调用。请在这里删除数据。
 ※根据页面的不同，参数 $id 中会设置数组。
+
+※在这个示例中，拥有“使用/访问”权限的用户也可以添加、更改和删除数据。如果有只能查看的用户，请用 [enableCreate、enableEditAll、enableDeleteAll](/zh/plugin_reference_crud?id=enablecreate) 不显示按钮，并且在 postCreate、putEdit、delete 中也确认该用户是否可以操作。
+
+※`required()` 只在页面上进行检查。对于必填的项目，请在 postCreate 和 putEdit 中也确认值不为空。
 
 
 ### 压缩为 zip

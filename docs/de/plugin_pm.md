@@ -222,7 +222,7 @@ Dieser Abschnitt beschreibt die Seiten von 1.7.18. Wenn Sie ein Projekt öffnen,
 **Text, Kommentare und Anhänge**
 - Text und Kommentare schreiben Sie nach der „Formatierungsregel“ des Projekts (Markdown oder Backlog-Notation, am Anfang Markdown). Es gibt Schaltflächen für Überschriften, Fettdruck, Listen, Checklisten, Tabellen, Links und mehr sowie „Vorschau“.
 - Ein Bild, das Sie mit `Ctrl+V` einfügen, wird direkt angehängt. Dateien hängen Sie per Ablegen oder mit „Datei anhängen“ an.
-- Kommentare schreiben Sie unten auf der Seite der Aufgabe unter „Kommentar hinzufügen“. Zusammen mit dem Kommentar können Sie mit „Status ändern“ und „Aufgabe ändern“ auch Felder ändern. Mit `Ctrl+Enter` speichern Sie.
+- Kommentare schreiben Sie unten auf der Seite der Aufgabe unter „Kommentar hinzufügen“. Zusammen mit dem Kommentar können Sie unter dem Kommentarfeld den „Status“ ändern. Wenn Sie „Auch andere Felder ändern“ öffnen, können Sie auch andere Felder ändern. Mit `Ctrl+Enter` speichern Sie.
 - Mit `@` wählen Sie ein Mitglied, mit `#` eine Aufgabe und mit `~` einen Anhang und fügen ihn ein.
 - „Kommentare und Änderungsverlauf“ lässt sich auf „Nur Kommentare“ umschalten.
 
@@ -308,7 +308,7 @@ Dazu nutzen Sie die „Datenmigration“ unter „⚙ Einstellungen des Projektm
 
 ### 2. Importieren (im Ziel ausführen)
 1. Wählen Sie unter „Migrationsdatei (ZIP)“ die exportierte ZIP-Datei.
-2. Schreiben Sie in „Benutzerzuordnung“, welcher Benutzer des Ziels jedem Benutzer der Quelle entspricht. Schreiben Sie eine Person pro Zeile in der Form `旧ユーザーコード=新ユーザーコード` (alter Benutzercode=neuer Benutzercode). Eine Zeile `*=ユーザーコード` (Benutzercode) gilt für alle, die nicht aufgeführt sind.
+2. Schreiben Sie in „Benutzerzuordnung“, welcher Benutzer des Ziels jedem Benutzer der Quelle entspricht. Schreiben Sie eine Person pro Zeile in der Form `alter Benutzercode=neuer Benutzercode`. Eine Zeile `*=Benutzercode` gilt für alle, die nicht aufgeführt sind.
     ```
     yamada=t.yamada
     sato=h.sato
@@ -323,7 +323,7 @@ Dazu nutzen Sie die „Datenmigration“ unter „⚙ Einstellungen des Projektm
     - Bei einem Fehler wird nichts geschrieben.
     - Wenn der Vorgang unterwegs fehlschlägt, wird alles zurückgenommen.
 
-※Ein `@ユーザー名` (Benutzername) im Text von Kommentaren wird nicht umgeschrieben.  
+※Ein `@Benutzername` im Text von Kommentaren wird nicht umgeschrieben.  
 ※Berechtigungen von Organisationen werden nicht übertragen. Prüfen Sie im Ziel „Beteiligte“ des Projekts.
 
 ## Bei Exment SaaS
@@ -332,7 +332,7 @@ Bei Exment SaaS (`*.exments.com`) sind Herunterladen und Hochladen der ZIP-Datei
 1. Der Systemadministrator des Mandanten klickt unter „Administratoreinstellungen“ → „[Funktionsverwaltung](/de/feature)“ bei „Kostenlose offizielle Plugins“ für die Projektverwaltung auf „Verwenden (installieren)“. Installation und Ersteinrichtung (Anlegen der Tabellen) laufen automatisch.
 2. Öffnen Sie im linken Menü „Projektmanagement“ (`/plugins/exment_pm`). Danach geht es weiter wie unter [Erste Einstellungen](/de/plugin_pm?id=erste-einstellungen).
 
-- Die Adresse ist `https://（テナント名）.exments.com/plugins/exment_pm` (Mandantenname; ohne `/admin`).
+- Die Adresse ist `https://(Mandantenname).exments.com/plugins/exment_pm` (ohne `/admin`).
 - Neue Versionen spielt der Betreiber ein. Dabei führt der Betreiber auch die Aktualisierung der Datenstruktur aus. Der Administrator des Mandanten muss nicht auf „Aktualisierung ausführen“ klicken.
 
 ## Häufige Fragen und Stolperstellen

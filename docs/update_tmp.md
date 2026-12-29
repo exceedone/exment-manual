@@ -35,15 +35,14 @@ php artisan exment:update
 ~~~
 
 #### Going back from a development version to the latest version
-Doing either of the following replaces it with the latest version.
-
-- Do the [update](/update).
-- Run the following commands.
+The version installed with the commands above is fixed in `composer.json`, so the usual [update](/update) does not bring back the latest version. Run the following commands. To go back to the database of before, see [Go back to the version before the update](/update?id=go-back).
 
 ~~~
-composer require exceedone/exment
+composer require "exceedone/exment:~7.3.0"
 php artisan exment:update
 ~~~
+
+Note: change `~7.3.0` to match the version you use (`~7.2.0` for a 7.2 site).
 
 
 
@@ -55,13 +54,9 @@ Or copy only the source code you are going to replace, and rename the copy.
 2. Put the replacement source code in the matching place under "vendor/exceedone/exment".
 
 #### Going back from a development version to the latest version
-Doing either of the following replaces it with the latest version.  
-<span class="red">※ In the middle of the run, a message may ask whether to overwrite files.</span> In that case, agree and continue the replacement.
-
-- Do the [update](/update).
-- Run the following commands.
+<span class="red">Note: the replaced files are overwritten.</span> The following commands put back the program of before the replacement.
 
 ~~~
-composer require exceedone/exment
+composer reinstall exceedone/exment
 php artisan exment:update
 ~~~

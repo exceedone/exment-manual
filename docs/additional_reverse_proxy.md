@@ -50,7 +50,7 @@ ADMIN_TRUST_PROXY_HEADERS=HEADER_X_FORWARDED_AWS_ELB
 - When the reverse proxy server (load balancer, Nginx, etc.) forwards requests to the Web server, the following headers must be added.  
 Please check that the headers are added.  
 Note: These headers carry the access information up to the reverse proxy server. The Web server reads and uses them.  
-    - X-Forwarded-Host : Host name of the reverse proxy server
+    - X-Forwarded-Host : Host name that users open in their browsers
     - X-Forwarded-For : IP address of the client
     - X-Forwarded-Proto : http or https
     - X-Forwarded-Port : Port used to access the reverse proxy server
@@ -59,12 +59,13 @@ Note: These headers carry the access information up to the reverse proxy server.
 
 ```
     location / {
-        proxy_set_header X-Forwarded-Host localhost;
-        proxy_set_header X-Forwarded-For XXXX;
+        proxy_set_header X-Forwarded-Host $host;
+        proxy_set_header X-Forwarded-For $remote_addr;
         proxy_set_header X-Forwarded-Proto https;
-        proxy_set_header X-Forwarded-Port 10443;
+        proxy_set_header X-Forwarded-Port 443;
     }
 ```
+Note: set the port that users open in their browsers. This example is for nginx as the outermost server.
 
 - * To output the request values and header values for verification, add the following to ".env" in the root folder. They are output to storage/logs/laravel.log.
 

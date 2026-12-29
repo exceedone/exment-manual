@@ -1,7 +1,7 @@
 # SQL Serverインストール手順
 Exment のデータベースとして SQL Server（sqlserver と書かれることもあります）を使用するための手順です。
 
-- <span class="red bold">※現在、バックアップ・リストア機能には対応していません。</span>
+- <span class="red bold">※Exment の画面・コマンドからのバックアップとリストアは使えません。</span>[SQL Server のバックアップ・リストア](/ja/backup_sqlserver)の手順で、定期的にバックアップを取ってください。
 - 手順は、OS やバージョン、インストールの時期などによって異なる場合があります。
 
 ## 手順の流れ
@@ -154,10 +154,11 @@ https://docs.microsoft.com/ja-jp/sql/connect/php/download-drivers-php-sql-server
 
 ```
 extension=php_pdo_sqlsrv_82_ts_x64.dll
-# "82"部分：利用しているPHPのバージョン。PHP8.3を使用していれば83
-# "ts"部分：コマンド「php -i | find "Thread Safety"」を実施時に、「enabled」と出れば「ts」を、「disabled」と出れば「nts」を記入
-# "x64"部分：コマンド「php -v」を実施時に、1行目に「x64」が含まれていれば「x64」を、そうでなければ「x86」を記入
 ```
+
+- "82"部分：利用しているPHPのバージョン。PHP8.3を使用していれば83
+- "ts"部分：コマンド`php -i | find "Thread Safety"`を実施時に、「enabled」と出れば「ts」を、「disabled」と出れば「nts」を記入
+- "x64"部分：コマンド`php -v`を実施時に、1行目に「x64」が含まれていれば「x64」を、そうでなければ「x86」を記入
 
 7. PHP を再起動します。以上で、Windows での設定は完了です。
 

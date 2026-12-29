@@ -199,7 +199,9 @@ class Plugin extends PluginDocumentBase
     */
     public function enableRender(){
         // Die Schaltfläche anzeigen, wenn der Wert der benutzerdefinierten Spalte „view_flg“ gleich „1“ ist
-        return $this->custom_value->getValue('view_flg')  == 1;
+        // return $this->custom_value->getValue('view_flg')  == 1;
+
+        return true;
     }
 }
 

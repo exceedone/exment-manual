@@ -8,7 +8,7 @@ Exment is an open source system written in PHP. It uses the following.
 
 - Framework: [Laravel](https://laravel.com/)
 - Admin library: [exment-admin-core](https://github.com/exceedone/exment-admin-core) (a library based on laravel-admin / open-admin)
-Note: Exment v6.x or earlier uses [laravel-admin](http://laravel-admin.org/docs/#/) as the admin library.
+Note: Exment v6.x or earlier uses [laravel-admin](https://github.com/z-song/laravel-admin) as the admin library.
 
 Therefore, all of their functions and models can be used.
 
@@ -750,6 +750,9 @@ Sends an email notification.
 ##### Example of use
 
 ~~~ php
+    use Exceedone\Exment\Model\CustomTable;
+    use Exceedone\Exment\Services\NotifyService;
+
     // Example 1: a simple email
     NotifyService::notifyMail([
         'subject' => 'Test',
@@ -821,6 +824,9 @@ Shows a header notification at the top right of the page.
 ##### Example of use
 
 ~~~ php
+    use Exceedone\Exment\Model\CustomTable;
+    use Exceedone\Exment\Services\NotifyService;
+
     // Example 1: a simple notification to the user with user ID 1
     $user = CustomTable::getEloquent('user')->getValueModel()->find(1);
     NotifyService::notifyNavbar([
@@ -898,6 +904,9 @@ Note: for safety, a webhook to the Exment server itself or to an internal networ
 ##### Example of use
 
 ~~~ php
+    use Exceedone\Exment\Model\CustomTable;
+    use Exceedone\Exment\Services\NotifyService;
+
     // Example 1: a simple notification to Slack
     NotifyService::notifySlack([
         'webhook_url' => 'https://hooks.slack.com/services/XXXXX/YYYY',
@@ -973,6 +982,9 @@ Note: for safety, a webhook to the Exment server itself or to an internal networ
 ##### Example of use
 
 ~~~ php
+    use Exceedone\Exment\Model\CustomTable;
+    use Exceedone\Exment\Services\NotifyService;
+
     // Example 1: a simple notification to Teams
     NotifyService::notifyTeams([
         'webhook_url' => 'https://outlook.office.com/webhook/XXXXX/YYYYYY',
@@ -1103,7 +1115,7 @@ Note: when $custom_column is given, the old files tied to the same column of the
 | ---- | ---- | ---- |
 | $custom_value_id | string,int | The ID of the CustomValue |
 | $custom_column | CustomColumn,string,int,null | When the file type is custom column: the CustomColumn instance / the ID of the custom column / the column name (alphanumeric). The default is null |
-| $custom_table | CustomTable | The CustomTable instance. The default is null |
+| $custom_table | CustomTable | The CustomTable instance. The default is null. Always give it when you pass $custom_value_id |
 
 ##### Return value
 | Type | Description |

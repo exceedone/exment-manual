@@ -262,6 +262,7 @@ Mỗi phần tử của danh sách phải là mảng kết hợp, và các khóa
             'base_uri' => $this->getSiteUrl(),
         ]);
 
+        $query = [];
         if(array_has($options, 'query')){
             $query['search'] = array_get($options, 'query');
         }
@@ -795,7 +796,7 @@ Không có
 
 #### setForm
 Viết hàm này khi muốn tự tạo biểu mẫu nhập dữ liệu trên màn hình CREATE (tạo mới dữ liệu) hoặc màn hình EDIT (chỉnh sửa dữ liệu).  
-※ Cách viết về cơ bản là cách thêm [biểu mẫu](https://github.com/exceedone/exment-admin-core/blob/master/docs/en/model-form-fields.md) của thư viện màn hình quản trị "exment-admin-core" (giống với [biểu mẫu của laravel-admin](https://laravel-admin.org/docs/en/model-form-fields), thư viện gốc). Về cách nhập, vui lòng xem các trang đó.  
+※ Cách viết về cơ bản là cách thêm [biểu mẫu](https://github.com/exceedone/exment-admin-core/blob/master/docs/en/model-form-fields.md) của thư viện màn hình quản trị "exment-admin-core" (giống với [biểu mẫu của laravel-admin](https://github.com/z-song/laravel-admin/blob/master/docs/en/model-form-fields.md), thư viện gốc). Về cách nhập, vui lòng xem các trang đó.  
 ※ Nếu không định nghĩa hàm này (trả về null), các cột được định nghĩa mục "create" (với màn hình CREATE) hoặc mục "edit" (với màn hình EDIT) trong hàm getFieldDefinitions sẽ được hiển thị ở dạng văn bản một dòng.
 
 

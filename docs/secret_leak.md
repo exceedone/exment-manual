@@ -61,10 +61,10 @@ Stop it from spreading. When you do not know what leaked, or someone may have go
 php artisan exment:maintenance on --api=stop --message="Not available for a check for a while."
 ```
 
-- Only the system administrators, the person who started the maintenance and the "IP addresses let in" get in. The other users logged in are logged out.
+- Only the system administrators, the person who started the maintenance and the "IP addresses that get in" get in. The other users logged in are logged out.
 - `--api=stop` stops the API too (OAuth and API keys). With the default `admin`, the API of the system administrators still works.
 - The public forms, the share links and the like stop too (with `--keep-public` they do not).
-- When "Maintenance mode" is not used in the feature management, the command stops. Turn it on on the screen, or the person who manages the server runs it with `--operator`.
+- When "Maintenance mode" is not used in the feature management, the command stops. Turn it on on the screen, or the person who manages the server runs it with `--operator --allow-admins` (without `--allow-admins`, the system administrators cannot get in either).
 - To stop the API only, you can also set "API Available" in the system settings to NO.
 
 Before you stop it, keep copies to look into later.
@@ -200,6 +200,8 @@ At the end, open the [security check](/security_check) and look for warnings. En
 ```
 php artisan exment:maintenance off
 ```
+
+If you started it with `--operator`, end it with `php artisan exment:maintenance off --operator`.
 
 ## 5. Backups
 - When the changes are done, take a new backup at once.

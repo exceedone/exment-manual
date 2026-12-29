@@ -40,6 +40,8 @@ Zurzeit unterstützt Exment die folgenden Upload-Ziele (Treiber).
 ## Einstellung
 
 ### Gemeinsame Einstellung
+<span class="red bold">Auf einer Website mit vorhandenen Dateien werden diese beim Ändern des Speicherorts nicht automatisch verschoben.</span> Wenn Sie nur die Einstellung ändern, lassen sich frühere Anhänge nicht mehr öffnen. Erstellen Sie zuerst eine [Sicherung](/de/backup) und kopieren Sie die Dateien mit unveränderter Ordnerstruktur an den neuen Ort. Prüfen Sie danach, ob sich frühere Anhänge öffnen lassen, und löschen Sie die Originaldateien erst dann.
+
 - Öffnen Sie ".env" und geben Sie für jede Dateiart, die Sie ändern möchten, den Treiber an.
 
 ~~~

@@ -64,10 +64,10 @@ This page explains the steps to do the following two things.
 The settings you can choose depend on whether "Use Organization Management" is YES in the system setting (when YES the item is called "User Organization Filter", when NO "User Filter").
 
 ### Setting value (for setting using organization)
-With any of the settings, the login user can get only "the organizations that can be got" and "the users who belong to those organizations" (except for "Not filter").
+With any of the settings, the login user can get only "the organizations that can be got" and "the users who belong to those organizations" (except for "No filter").
 
 #### Do not narrow down
-- This is the default ("Not filter" on the screen). Organizations and users are not narrowed down by the login user.
+- This is the default ("No filter" on the screen). Organizations and users are not narrowed down by the login user.
 
 #### The organization to which the logged-in user belongs and the organization of the parent-child hierarchy. And their affiliated users
 - The login user can get only the information of the organizations the user belongs to and of their parent and child organizations.
@@ -88,7 +88,7 @@ With any of the settings, the login user can get only "the organizations that ca
 
 ### Setting value (when the setting does not use the organization)
 #### Do not narrow down
-- This is the default ("Not filter" on the screen). Users are not narrowed down by the login user.
+- This is the default ("No filter" on the screen). Users are not narrowed down by the login user.
 
 #### Login users only
 - The information of users other than the login user cannot be got ("Only login user" on the screen).

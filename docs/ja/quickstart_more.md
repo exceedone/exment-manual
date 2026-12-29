@@ -12,7 +12,7 @@
 ~~~
 
 - くわしい手順（Linux・Windows・レンタルサーバー）は、[タスクスケジュール](/ja/additional_task_schedule)をご覧ください。
-- 動いているかは、[決まった時間の処理](/ja/scheduled_jobs)の画面か、[チューニング](/ja/tuning)の「決まった時間の処理（schedule:run・cron）」で確かめられます。
+- 動いているかは、[スケジュール処理](/ja/scheduled_jobs)の画面か、[チューニング](/ja/tuning)の「決まった時間の処理（schedule:run・cron）」で確かめられます。
 
 ## 設定内容一覧
 | やりたいこと | ページ |

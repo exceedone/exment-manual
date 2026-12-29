@@ -28,7 +28,7 @@ Dieses Plugin übernimmt Kunden, Artikel, Angebote, Rechnungen und Lieferscheine
 - Exment 7.3.1 oder neuer (Datensynchronisierung und die Tabellen der Belege im Vertriebspaket). In der Funktionsverwaltung sind „Datensynchronisierung“ und „Vertrieb (CRM / SFA)“ eingeschaltet.
 
 ## Einstellungen
-1. Registrieren Sie in Misoca (Anwendungen) eine App. Die Callback-URL ist die „Callback-URL“, die auf der Seite der Verbindung in der Datensynchronisierung steht (Beispiel: `https://（サイト）/sync/oauth/callback/misoca`, mit der Adresse Ihrer Website).
+1. Registrieren Sie in Misoca (Anwendungen) eine App. Die Callback-URL ist die „Callback-URL“, die auf der Seite der Verbindung in der Datensynchronisierung steht (Beispiel: `https://(Website)/sync/oauth/callback/misoca`, mit der Adresse Ihrer Website).
 2. Legen Sie in der „Datensynchronisierung“ eine Verbindung mit dem Ziel „Misoca“ an und tragen Sie Anwendungs-ID und Secret ein.
 3. Klicken Sie auf der Seite der Verbindung auf [Verbinden] und erlauben Sie den Zugriff in Misoca. Nur für die Übernahme reicht Lesen (`read`), wenn Sie auch senden, wählen Sie `read write`.
 4. Klicken Sie auf der Seite des Plugins (`/plugins/exment_misoca`) auf [Import-Zuordnungen erstellen]. Es entstehen 5 Zuordnungen für Kunden, Artikel, Angebote, Rechnungen und Lieferscheine (automatische Synchronisierung ausgeschaltet).

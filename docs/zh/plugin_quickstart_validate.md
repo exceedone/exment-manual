@@ -15,7 +15,7 @@
 
 ~~~ json
 {
-    "plugin_name": "PluginDemoTrigger",
+    "plugin_name": "PluginDemoValidator",
     "uuid": "63d80590-4aad-11e9-b475-0800200c9a66",
     "plugin_view_name": "Plugin Validator",
     "description": "进行自定义表的验证。",
@@ -39,7 +39,7 @@ https://www.famkruithof.net/uuid/uuidgen
 
 ~~~ php
 <?php
-namespace App\Plugins\PluginDemoTrigger;
+namespace App\Plugins\PluginDemoValidator;
 
 use Exceedone\Exment\Services\Plugin\PluginValidatorBase;
 class Plugin extends PluginValidatorBase
@@ -49,12 +49,20 @@ class Plugin extends PluginValidatorBase
      */
     public function validate()
     {
+        ///// （从 v3.7.5 起添加）要取得调用验证的执行来源的种类时。只在特定的调用方式下进行验证等时，请使用
+        \Log::debug($this->called_type);
+        ///// $this->called_type 的种类
+        // form : 页面
+        // api : API
+        // import : 数据导入
+        // null : 其他（其他插件等）
+
         // 取得输入值
         $xpos = array_get($this->input_value, 'xpos');
         $ypos = array_get($this->input_value, 'ypos');
 
         if (isset($xpos) && isset($ypos)) {
-            if (intval($xpos) > intval($ypos)) {
+            if (intval($xpos) >= intval($ypos)) {
                 // 设置错误消息（键：列名，值：消息）
                 $this->messages['ypos'] = '请在 Y 中输入比 X 大的值。';
                 // 返回值返回 false（发生错误）
@@ -64,15 +72,6 @@ class Plugin extends PluginValidatorBase
 
         // 返回值返回 true（正常）
         return true;
-
-        
-        ///// （从 v3.7.5 起添加）要取得调用验证的执行来源的种类时。只在特定的调用方式下进行验证等时，请使用
-        \Log::debug($this->called_type);
-        ///// $this->called_type 的种类
-        // form : 页面
-        // api : API
-        // import : 数据导入
-        // null : 其他（其他插件等）
     }
 
     public function validateDestroy($custom_value)
@@ -113,7 +112,7 @@ PluginValidatorBase 有下面的属性等。在 validate 函数中，可以参�
 ### 压缩为 zip
 以上面 2 个文件为最小构成，压缩为 zip。  
 zip 文件名请设为“(plugin_name).zip”。  
-- PluginDemoTrigger.zip
+- PluginDemoValidator.zip
     - config.json
     - Plugin.php
 

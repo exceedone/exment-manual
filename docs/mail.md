@@ -61,7 +61,7 @@ When parameters are set here, the following kinds of files registered in each da
 ■ Custom columns of the types "File" and "Image"  
 Parameter: ${file:custom column name}  
 
-■ The "File" and "Image" columns of the data selected in a custom column "Select (from the list of values in another table)"  
+■ The "File" and "Image" columns of the data selected in a custom column "Select (From Table)"  
 Parameter: ${file:select_table:custom column name of the select.file column name of the referenced table}  
 Example: to attach the file of the column "contract_file" of the customer selected in the column "customer" (which refers to the customer table)  
 ${file:select_table:customer.contract_file}  

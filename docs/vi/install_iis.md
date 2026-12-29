@@ -118,7 +118,7 @@ Tải và cài PHP
     ```
     ![Chạy PHP](../img/iis/iis_php01.png)
 
-    Nếu gặp lỗi không tìm thấy runtime Visual C++ 14.0, hãy tải và cài Visual C++ Redistributable Package cho Visual Studio 2015, 2017 và 2019 (vc_redist.x64.exe) từ [The latest supported Visual C++ downloads](https://support.microsoft.com/ja-jp/help/2977003/the-latest-supported-visual-c-downloads)  
+    Nếu gặp lỗi không tìm thấy runtime Visual C++ 14.0, hãy tải và cài Visual C++ Redistributable Package cho Visual Studio 2015, 2017 và 2019 (vc_redist.x64.exe) từ [The latest supported Visual C++ downloads](https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist)  
     ![vc_redist](../img/iis/VCredist_01.png)
 
 ### Cài MySQL
@@ -145,7 +145,7 @@ Cài MySQL dùng cho Exment và cấu hình ban đầu
     ```
     ![Khởi tạo MySQL](../img/iis/iis_mysql06.png)
 
-    Nếu gặp lỗi không tìm thấy runtime Visual C++ 12.0, hãy xem [The latest supported Visual C++ downloads](https://support.microsoft.com/ja-jp/help/2977003/the-latest-supported-visual-c-downloads), rồi tải và cài bản tiếng Nhật (Japanese) của Microsoft Visual C++ Redistributable Package cho Visual Studio 2013 (vc_redist.x64.exe) từ \[Update for Visual C++ 2013 Redistributable Package\](https://support.microsoft.com/ja-jp/help/4032938/update-for-visual-c-2013-redistributable-package)  
+    Nếu gặp lỗi không tìm thấy runtime Visual C++ 12.0, hãy xem [The latest supported Visual C++ downloads](https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist), rồi tải và cài bản tiếng Nhật (Japanese) của Microsoft Visual C++ Redistributable Package cho Visual Studio 2013 (vc_redist.x64.exe) từ \[Update for Visual C++ 2013 Redistributable Package\](https://support.microsoft.com/ja-jp/help/4032938/update-for-visual-c-2013-redistributable-package)  
     ![vc_redist](../img/iis/VCredist_02.png)
 10. Chạy lệnh sau để kiểm tra MySQL khởi động. Nếu "mysqld: ready for connections." hiện ra thì đã khởi động đúng
     ```

@@ -16,7 +16,7 @@ The steps are explained with an example: a plugin that "imports a quotation (Exc
 
 ~~~ json
 {
-    "uuid": "b5c0a5d2-2716-4161-98d0-b490c1ebc521",
+    "uuid": "3f6b1c0e-7a52-4d0b-9c4e-5d2a8e61f7b4",
     "plugin_name": "PluginImportContract",
     "plugin_view_name": "Import contract data",
     "description": "Import contract data with custom logic.",
@@ -44,7 +44,7 @@ Note: target_tables can be changed later on the screen. When several are specifi
 
 ~~~ php
 <?php
-namespace App\Plugins\Pluginimportcontract;
+namespace App\Plugins\PluginImportContract;
 
 use Exceedone\Exment\Services\Plugin\PluginImportBase;
 use PhpOffice\PhpSpreadsheet\IOFactory;
@@ -63,6 +63,9 @@ class Plugin extends PluginImportBase{
         $sheet = $spreadsheet->getSheetByName('Sheet1');
         $client_name = getCellValue('B4', $sheet, true);
         $client = getModelName('client')::where('value->client_name', $client_name)->first();
+        if (!isset($client)) {
+            return ['result' => false, 'toastr' => 'The customer was not found: ' . $client_name];
+        }
 
         // Edit contract data with information described in the header part of Sheet1
         // set a fixed value of 1 for status

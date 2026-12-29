@@ -119,7 +119,7 @@ PHP를 다운로드해서 설치합니다
     ![PHP의 실행](../img/iis/iis_php01.png)
 
     Visual C++ 14.0 런타임을 찾을 수 없다는 오류가 나는 경우에는 [지원되는 최신 Visual C++ 다운로드
-](https://support.microsoft.com/help/2977003/the-latest-supported-visual-c-downloads) 에서 Visual Studio 2015, 2017 및 2019용 Visual C++ 재배포 가능 패키지 (vc_redist.x64.exe)를 다운로드·설치하십시오  
+](https://learn.microsoft.com/ko-kr/cpp/windows/latest-supported-vc-redist) 에서 Visual Studio 2015, 2017 및 2019용 Visual C++ 재배포 가능 패키지 (vc_redist.x64.exe)를 다운로드·설치하십시오  
     ![vc_redist](../img/iis/VCredist_01.png)
 
 ### MySQL의 설치
@@ -147,7 +147,7 @@ Exment에서 쓰는 MySQL을 설치하고 초기 구성을 합니다
     ![MySQL의 초기화](../img/iis/iis_mysql06.png)
 
     Visual C++ 12.0 런타임을 찾을 수 없다는 오류가 나는 경우에는 [지원되는 최신 Visual C++ 다운로드
-](https://support.microsoft.com/help/2977003/the-latest-supported-visual-c-downloads) 를 참조해서, \[Update for Visual C++ 2013 Redistributable Package\](https://support.microsoft.com/help/4032938/update-for-visual-c-2013-redistributable-package) 에서 일본어판 (Japanese)의 Visual Studio 2013용 Microsoft Visual C++ 재배포 가능 패키지 (vc_redist.x64.exe)를 다운로드·설치하십시오  
+](https://learn.microsoft.com/ko-kr/cpp/windows/latest-supported-vc-redist) 를 참조해서, \[Update for Visual C++ 2013 Redistributable Package\](https://support.microsoft.com/help/4032938/update-for-visual-c-2013-redistributable-package) 에서 일본어판 (Japanese)의 Visual Studio 2013용 Microsoft Visual C++ 재배포 가능 패키지 (vc_redist.x64.exe)를 다운로드·설치하십시오  
     ![vc_redist](../img/iis/VCredist_02.png)
 10. 아래 명령을 실행해서 MySQL이 시작되는지 확인합니다. "mysqld: ready for connections."가 표시되면 올바르게 시작된 것입니다
     ```

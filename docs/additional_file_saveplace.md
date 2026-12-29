@@ -40,6 +40,8 @@ Currently, Exment supports the following upload destinations (drivers).
 ## Setting method
 
 ### Common setting
+<span class="red bold">On a site that already has files, changing the place does not move them.</span> If you only change the setting, attachments saved before can no longer be opened. Make a [backup](/backup) first, and copy the files to the new place without changing the folder structure. After the change, check that earlier attachments open, and do not delete the original files until you have checked.
+
 - Open ".env" and specify the driver for each file type you want to change.
 
 ~~~
@@ -546,10 +548,9 @@ class DropboxTokenProvider implements TokenProvider
 ```
 
 - ##### Hook
-Add the following to "bootstrap.php" in the "app/Exment" folder.
+Add the following to "bootstrap.php" in the "app/Exment" folder. Keep the `<?php` on the first line of the file (write it there when you create the file).
 
 ``` php
-<?php
 // Run the \Exceedone\Exment\Enums\Driver::extend method
 // First argument: the key name of the adapter
 // Second argument: the class name of the Adapter you implemented
