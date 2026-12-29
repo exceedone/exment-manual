@@ -9,6 +9,15 @@
 | 用命令导入、导出 | [用命令导入、导出数据](/zh/data_cmd_import_export) |
 | 用命令一次性放入大量数据 | [大量数据批量导入](/zh/data_bulk_insert) |
 
+<!-- mv:import -->
+**观看视频（50秒）**  
+从填写模板到在画面上导入的流程。
+
+<video class="mv" muted playsinline controls preload="none" poster="/media/howto/import_en.webp" width="1280" height="720" aria-label="数据导入、导出" style="max-width:100%;height:auto"><source src="/media/howto/import_x.mp4" type="video/mp4"><track kind="captions" srclang="zh" label="简体中文" src="/docs/media/howto/import_zh.vtt" default></video>
+
+<small>语音：英语，Kokoro（合成语音），附中文字幕。画面中的数据和名称均为虚构。</small>
+<!-- /mv:import -->
+
 ## 数据导出、导入功能的种类
 - 导出、导入的功能，目前有以下种类。
     - <span class="heading_smaller_than_h5">导出</span>  

@@ -11,6 +11,15 @@ Tabellen legt der Systemadministrator an. Die Benutzer geben in diese Tabellen W
 | Daten löschen | [Daten löschen](/de/data?id=Daten-löschen) |
 | Daten durch Kopieren anlegen | [Daten kopieren](/de/data?id=Daten-kopieren) |
 
+<!-- mv:first_login -->
+**Als Video ansehen (53 Sekunden)**  
+So melden Sie sich an und finden Menü, Suche und Benachrichtigungen.
+
+<video class="mv" muted playsinline controls preload="none" poster="/media/howto/first_login_en.webp" width="1280" height="720" aria-label="Daten" style="max-width:100%;height:auto"><source src="/media/howto/first_login_x.mp4" type="video/mp4"><track kind="captions" srclang="de" label="Deutsch" src="/docs/media/howto/first_login_de.vtt" default></video>
+
+<small>Sprache: Englisch, Kokoro (synthetische Stimme), mit deutschen Untertiteln. Daten und Namen sind fiktiv.</small>
+<!-- /mv:first_login -->
+
 ## Datenliste
 Die Liste der Daten, die in dieser Tabelle gespeichert sind.  
 In der Liste erscheinen die Daten, die Sie selbst angelegt haben, und die Daten, für die Ihnen eine Berechtigung zugewiesen ist.

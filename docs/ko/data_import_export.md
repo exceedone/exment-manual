@@ -9,6 +9,15 @@
 | 명령으로 가져오기·내보내기를 한다 | [명령으로 데이터 가져오기·내보내기](/ko/data_cmd_import_export) |
 | 대량의 데이터를 명령으로 한꺼번에 넣는다 | [대량 데이터 일괄 투입](/ko/data_bulk_insert) |
 
+<!-- mv:import -->
+**동영상으로 보기(50초)**  
+템플릿에 작성해서 화면에서 가져오기까지의 흐름입니다.
+
+<video class="mv" muted playsinline controls preload="none" poster="/media/howto/import_en.webp" width="1280" height="720" aria-label="데이터 가져오기·내보내기" style="max-width:100%;height:auto"><source src="/media/howto/import_x.mp4" type="video/mp4"><track kind="captions" srclang="ko" label="한국어" src="/docs/media/howto/import_ko.vtt" default></video>
+
+<small>음성: 영어, Kokoro(합성 음성), 한국어 자막. 화면의 데이터와 이름은 가상입니다.</small>
+<!-- /mv:import -->
+
 ## 데이터 내보내기·가져오기 기능의 종류
 - 내보내기·가져오기 기능은 지금 다음 종류가 있습니다.
     - <span class="heading_smaller_than_h5">내보내기</span>  

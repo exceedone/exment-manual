@@ -3,6 +3,15 @@ This page explains the screens for seeing the data of a table as a list, adding 
 Tables are made by the system administrator. Users enter values in those tables and save them.
 This page is for the people who put data in Exment and use it (general users).
 
+<!-- mv:first_login -->
+**Watch the video (53 seconds)**  
+How to log in, and where to find the menu, search and notifications.
+
+<video class="mv" muted playsinline controls preload="none" poster="/media/howto/first_login_en.webp" width="1280" height="720" aria-label="Data" style="max-width:100%;height:auto"><source src="/media/howto/first_login_en.mp4" type="video/mp4"><track kind="captions" srclang="en" label="English" src="/docs/media/howto/first_login_en.vtt"></video>
+
+<small>Voice: Kokoro (synthetic voice). Data and names on the screens are fictional.</small>
+<!-- /mv:first_login -->
+
 ## How the data screens connect
 <figure class="dg" data-dg="data" role="group" aria-label="How the data screens connect">
 <div class="dg-row">

@@ -11,6 +11,15 @@
 | 데이터를 지운다 | [데이터 삭제](/ko/data?id=데이터-삭제) |
 | 데이터를 복사해서 만든다 | [데이터 복사](/ko/data?id=데이터-복사) |
 
+<!-- mv:first_login -->
+**동영상으로 보기(53초)**  
+로그인하는 방법과 메뉴·검색·알림의 위치를 알 수 있습니다.
+
+<video class="mv" muted playsinline controls preload="none" poster="/media/howto/first_login_en.webp" width="1280" height="720" aria-label="데이터" style="max-width:100%;height:auto"><source src="/media/howto/first_login_x.mp4" type="video/mp4"><track kind="captions" srclang="ko" label="한국어" src="/docs/media/howto/first_login_ko.vtt" default></video>
+
+<small>음성: 영어, Kokoro(합성 음성), 한국어 자막. 화면의 데이터와 이름은 가상입니다.</small>
+<!-- /mv:first_login -->
+
 ## 데이터 목록
 그 테이블에 저장된 데이터의 목록입니다.  
 목록에 나오는 것은 자신이 만든 데이터와, 자신에게 권한이 할당된 데이터입니다.

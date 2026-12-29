@@ -2,6 +2,15 @@
 Đây là các bước để người dùng thực hiện hành động của workflow (gửi yêu cầu, phê duyệt, v.v.).  
 Quản trị viên cần thực hiện [thiết lập workflow](/vi/workflow_setting) từ trước.
 
+<!-- mv:workflow -->
+**Xem video (57 giây)**  
+Ví dụ yêu cầu chi phí: thao tác của người gửi và người phê duyệt.
+
+<video class="mv" muted playsinline controls preload="none" poster="/media/howto/workflow_en.webp" width="1280" height="720" aria-label="Thực hiện workflow" style="max-width:100%;height:auto"><source src="/media/howto/workflow_x.mp4" type="video/mp4"><track kind="captions" srclang="vi" label="Tiếng Việt" src="/docs/media/howto/workflow_vi.vtt" default></video>
+
+<small>Giọng đọc: tiếng Anh, Kokoro (giọng tổng hợp), có phụ đề tiếng Việt. Dữ liệu và tên trên màn hình là giả định.</small>
+<!-- /mv:workflow -->
+
 ## Tiến hành workflow
 1. Khi mở dữ liệu, trạng thái hiện tại cùng người dùng / tổ chức xử lý sẽ thực hiện hành động tiếp theo được hiển thị.
 ![Màn hình workflow](../img/workflow/workflow_data2.png)  

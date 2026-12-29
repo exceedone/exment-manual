@@ -10,6 +10,15 @@ It is for people who want to move data from Excel and other places into Exment, 
 | Import and export by command | [Data import / export by command](/data_cmd_import_export) |
 | Put in a large amount of data at once by command | [Bulk data insert](/data_bulk_insert) |
 
+<!-- mv:import -->
+**Watch the video (50 seconds)**  
+From filling in the template to importing it on the screen.
+
+<video class="mv" muted playsinline controls preload="none" poster="/media/howto/import_en.webp" width="1280" height="720" aria-label="Data import / export" style="max-width:100%;height:auto"><source src="/media/howto/import_en.mp4" type="video/mp4"><track kind="captions" srclang="en" label="English" src="/docs/media/howto/import_en.vtt"></video>
+
+<small>Voice: Kokoro (synthetic voice). Data and names on the screens are fictional.</small>
+<!-- /mv:import -->
+
 ## Which way to put data in
 | Way | When it fits | How many | Checks |
 | --- | --- | --- | --- |

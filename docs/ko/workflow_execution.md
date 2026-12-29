@@ -2,6 +2,15 @@
 워크플로의 액션(신청·승인 등)을 사용자가 실행하는 순서입니다.  
 먼저 관리자가 [워크플로 설정](/ko/workflow_setting)을 해 두어야 합니다.
 
+<!-- mv:workflow -->
+**동영상으로 보기(57초)**  
+경비 신청을 예로, 신청하는 사람과 승인하는 사람의 조작을 알 수 있습니다.
+
+<video class="mv" muted playsinline controls preload="none" poster="/media/howto/workflow_en.webp" width="1280" height="720" aria-label="워크플로 실행" style="max-width:100%;height:auto"><source src="/media/howto/workflow_x.mp4" type="video/mp4"><track kind="captions" srclang="ko" label="한국어" src="/docs/media/howto/workflow_ko.vtt" default></video>
+
+<small>음성: 영어, Kokoro(합성 음성), 한국어 자막. 화면의 데이터와 이름은 가상입니다.</small>
+<!-- /mv:workflow -->
+
 ## 워크플로 실시
 1. 데이터를 열면, 현재 상태와 다음에 액션을 할 작업 사용자·조직이 표시됩니다.
 ![워크플로 화면](../img/workflow/workflow_data2.png)  

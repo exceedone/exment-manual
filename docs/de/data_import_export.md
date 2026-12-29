@@ -9,6 +9,15 @@ Diese Seite erklärt den Bildschirm, mit dem Sie die Daten einer Tabelle in eine
 | Mit einem Befehl importieren und exportieren | [Datenimport und -export per Befehl](/de/data_cmd_import_export) |
 | Große Datenmengen mit einem Befehl auf einmal einlesen | [Masseneinfügung großer Datenmengen](/de/data_bulk_insert) |
 
+<!-- mv:import -->
+**Als Video ansehen (50 Sekunden)**  
+Von der ausgefüllten Vorlage bis zum Import auf dem Bildschirm.
+
+<video class="mv" muted playsinline controls preload="none" poster="/media/howto/import_en.webp" width="1280" height="720" aria-label="Datenimport und -export" style="max-width:100%;height:auto"><source src="/media/howto/import_x.mp4" type="video/mp4"><track kind="captions" srclang="de" label="Deutsch" src="/docs/media/howto/import_de.vtt" default></video>
+
+<small>Sprache: Englisch, Kokoro (synthetische Stimme), mit deutschen Untertiteln. Daten und Namen sind fiktiv.</small>
+<!-- /mv:import -->
+
 ## Arten der Export- und Importfunktion
 - Zurzeit gibt es die folgenden Arten von Export und Import.
     - <span class="heading_smaller_than_h5">Export</span>  

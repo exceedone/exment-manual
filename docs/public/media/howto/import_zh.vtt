@@ -1,0 +1,33 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:03.172 line:56%
+批量导入 Excel 数据
+
+00:00:04.172 --> 00:00:07.074 line:84% position:13% size:85% align:start
+在数据列表中点击“Import/Export”（导入、
+导出）。
+
+00:00:09.274 --> 00:00:12.594 line:84% position:13% size:85% align:start
+在“Export Template”下点击“Excel”，
+下载模板。
+
+00:00:14.794 --> 00:00:17.339 line:84% position:13% size:85% align:start
+从第 3 行开始，每行写一条数据。
+
+00:00:19.339 --> 00:00:22.194 line:84% position:13% size:85% align:start
+如果是新数据，ID 列留空即可。
+
+00:00:24.394 --> 00:00:26.989 line:84% position:13% size:85% align:start
+回到同一画面，点击“Import”（导入）。
+
+00:00:29.189 --> 00:00:32.690 line:84% position:13% size:85% align:start
+选择写好的文件，每次最多 5,000 条。
+
+00:00:34.690 --> 00:00:36.669 line:84% position:13% size:85% align:start
+点击“Submit”（提交），开始导入。
+
+00:00:38.669 --> 00:00:43.053 line:84% position:13% size:85% align:start
+如有错误，这里会显示行号和原因。修改后再试一次。
+
+00:00:45.253 --> 00:00:47.912 line:56%
+导入后，请确认件数

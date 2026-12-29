@@ -8,6 +8,15 @@ Các bước thiết lập như sau.
 2. Bấm [Mới] và chọn loại view muốn tạo ("Thêm mới view")  
 3. Nhập các mục thiết lập rồi bấm [Lưu] để lưu
 
+<!-- mv:views -->
+**Xem video (53 giây)**  
+Khi nào nên dùng danh sách, kanban, lịch, biểu đồ Gantt và tổng hợp.
+
+<video class="mv" muted playsinline controls preload="none" poster="/media/howto/views_en.webp" width="1280" height="720" aria-label="View tùy chỉnh" style="max-width:100%;height:auto"><source src="/media/howto/views_x.mp4" type="video/mp4"><track kind="captions" srclang="vi" label="Tiếng Việt" src="/docs/media/howto/views_vi.vtt" default></video>
+
+<small>Giọng đọc: tiếng Anh, Kokoro (giọng tổng hợp), có phụ đề tiếng Việt. Dữ liệu và tên trên màn hình là giả định.</small>
+<!-- /mv:views -->
+
 ## Các loại view
 Hiện tại có các loại view sau đây.
 
