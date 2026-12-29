@@ -129,12 +129,13 @@ Im Projektordner von Exment braucht der Benutzer, unter dem der Webserver läuft
 php artisan exment:setup-dir {--user=} {--group=} {--easy=0} {--easy_clear=0}
 
 # Bei der manuellen Installation
-php artisan exment:setup-dir
+php artisan exment:setup-dir --user=apache --group=apache
 # Bei der einfachen Installation
-php artisan exment:setup-dir --easy=1
+php artisan exment:setup-dir --easy=1 --user=apache --group=apache
 # Um nach der einfachen Installation die Ordnerrechte auf die eigentlichen Werte zurückzusetzen
-php artisan exment:setup-dir --easy_clear=1
+php artisan exment:setup-dir --easy_clear=1 --user=apache --group=apache
 ```
+※`apache` ist ein Beispiel. Ersetzen Sie es durch den Benutzernamen und den Gruppennamen, unter denen Ihr Webserver läuft.
 
 
 

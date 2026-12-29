@@ -248,17 +248,16 @@ chmod 0775 /var/www/exment
 chown -R apache:apache /var/www/exment
 ~~~
 
-- Exment가 쓰는 폴더에 권한을 줍니다. 설치 방법에 맞추어 **둘 중 하나만** 실행하십시오.  
-사용자 이름과 그룹 이름을 묻습니다. `[apache]`라고 표시되어 있으므로 그대로 Enter를 두 번 누릅니다.
+- Exment가 쓰는 폴더에 권한을 줍니다. 설치 방법에 맞추어 **둘 중 하나만** 실행하십시오.
 
 ~~~ bash
 # 간편 설치인 경우
-php artisan exment:setup-dir --easy=1
+php artisan exment:setup-dir --easy=1 --user=apache --group=apache
 ~~~
 
 ~~~ bash
 # 수동 설치인 경우
-php artisan exment:setup-dir
+php artisan exment:setup-dir --user=apache --group=apache
 ~~~
 
 - Apache와 PHP(php-fpm)를 다시 시작합니다.
@@ -313,12 +312,11 @@ setsebool -P httpd_can_network_connect on
 내 PC의 브라우저에서 `http://(서버의 IP 주소)/admin`를 엽니다. 설치 화면이 나오면 [간편 설치](/ko/quickstart_easy)의 절차대로 진행하십시오. `/admin`으로 열리지 않으면 붙이지 않고 여십시오.
 
 #### 14. (간편 설치인 경우에만) 권한을 되돌린다
-초기 설치가 끝나면 다음 명령을 실행하십시오. 설치할 때만 필요한 권한을 원래대로 되돌립니다.  
-여기에서도 사용자 이름과 그룹 이름을 묻습니다. 그대로 Enter를 두 번 누릅니다.
+초기 설치가 끝나면 다음 명령을 실행하십시오. 설치할 때만 필요한 권한을 원래대로 되돌립니다.
 
 ~~~ bash
 cd /var/www/exment
-php artisan exment:setup-dir --easy_clear=1
+php artisan exment:setup-dir --easy_clear=1 --user=apache --group=apache
 ~~~
 
 SELinux의 허용 중에서 설치하는 동안에만 필요한 것도 없앱니다.

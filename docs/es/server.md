@@ -129,12 +129,13 @@ Dentro de la carpeta del proyecto de Exment, las siguientes carpetas y archivos 
 php artisan exment:setup-dir {--user=} {--group=} {--easy=0} {--easy_clear=0}
 
 # Para la instalación manual
-php artisan exment:setup-dir
+php artisan exment:setup-dir --user=apache --group=apache
 # Para la instalación fácil
-php artisan exment:setup-dir --easy=1
+php artisan exment:setup-dir --easy=1 --user=apache --group=apache
 # Para devolver los permisos de las carpetas a los originales después de la instalación fácil
-php artisan exment:setup-dir --easy_clear=1
+php artisan exment:setup-dir --easy_clear=1 --user=apache --group=apache
 ```
+※`apache` es un ejemplo. Cámbielo por el nombre de usuario y el nombre del grupo con los que funciona su servidor web.
 
 
 

@@ -248,17 +248,16 @@ chmod 0775 /var/www/exment
 chown -R apache:apache /var/www/exment
 ~~~
 
-- Vergeben Sie Berechtigungen für die Ordner, in die Exment schreibt. Führen Sie je nach Installationsart **nur einen** der beiden Befehle aus.  
-Sie werden nach dem Benutzernamen und dem Gruppennamen gefragt. `[apache]` wird bereits angezeigt, drücken Sie also einfach zweimal die Eingabetaste.
+- Vergeben Sie Berechtigungen für die Ordner, in die Exment schreibt. Führen Sie je nach Installationsart **nur einen** der beiden Befehle aus.
 
 ~~~ bash
 # Bei der einfachen Installation
-php artisan exment:setup-dir --easy=1
+php artisan exment:setup-dir --easy=1 --user=apache --group=apache
 ~~~
 
 ~~~ bash
 # Bei der manuellen Installation
-php artisan exment:setup-dir
+php artisan exment:setup-dir --user=apache --group=apache
 ~~~
 
 - Starten Sie Apache und PHP (php-fpm) neu.
@@ -313,12 +312,11 @@ setsebool -P httpd_can_network_connect on
 Öffnen Sie im Browser Ihres PCs `http://(IP-Adresse des Servers)/admin`. Wenn der Installationsbildschirm erscheint, folgen Sie den Schritten der [einfachen Installation](/de/quickstart_easy). Öffnet sich die Seite mit `/admin` nicht, lassen Sie `/admin` weg.
 
 #### 14. (Nur bei der einfachen Installation) Berechtigungen zurücknehmen
-Führen Sie nach der Erstinstallation die folgenden Befehle aus. Sie nehmen die Berechtigungen zurück, die nur bei der Installation nötig sind.  
-Auch hier werden Sie nach dem Benutzernamen und dem Gruppennamen gefragt. Drücken Sie zweimal die Eingabetaste.
+Führen Sie nach der Erstinstallation die folgenden Befehle aus. Sie nehmen die Berechtigungen zurück, die nur bei der Installation nötig sind.
 
 ~~~ bash
 cd /var/www/exment
-php artisan exment:setup-dir --easy_clear=1
+php artisan exment:setup-dir --easy_clear=1 --user=apache --group=apache
 ~~~
 
 Entfernen Sie auch die SELinux-Erlaubnisse, die nur während der Installation nötig sind.

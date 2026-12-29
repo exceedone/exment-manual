@@ -201,9 +201,9 @@ chown -R apache:apache /var/www/exment
 # Den folgenden Befehl ausführen und die Benutzer- und Gruppenberechtigungen der Ordner vergeben. 1 oder 2 ausführen  
 # ※Wenn die Berechtigungen nicht reichen, mit stärkeren Berechtigungen ausführen, zum Beispiel mit sudo
 # 1. Bei der einfachen Installation
-php artisan exment:setup-dir --easy=1
+php artisan exment:setup-dir --easy=1 --user=apache --group=apache
 # 2. Bei der manuellen Installation
-php artisan exment:setup-dir
+php artisan exment:setup-dir --user=apache --group=apache
 ~~~
 
 - Öffnen Sie im Browser Ihres PCs die IP-Adresse des angelegten Webservers und schließen Sie die Erstinstallation von Exment ab. Die Adresse ist `http://(IP-Adresse des Servers)/admin`. Öffnet sie sich mit `/admin` nicht, lassen Sie `/admin` weg.
@@ -211,7 +211,7 @@ php artisan exment:setup-dir
 - ※Wenn Sie mit der einfachen Installation installiert haben, führen Sie nach der Erstinstallation den folgenden Befehl aus. Er nimmt die Berechtigungen zurück, die nur bei der Installation nötig sind.
 
 ~~~
-php artisan exment:setup-dir --easy_clear=1
+php artisan exment:setup-dir --easy_clear=1 --user=apache --group=apache
 ~~~
 
 

@@ -248,17 +248,16 @@ chmod 0775 /var/www/exment
 chown -R apache:apache /var/www/exment
 ~~~
 
-- Cấp quyền cho các thư mục mà Exment ghi vào. Tùy cách cài đặt, **chỉ chạy một trong hai** lệnh sau.  
-Lệnh sẽ hỏi tên người dùng và tên nhóm. Vì đã hiển thị sẵn `[apache]`, bạn chỉ cần nhấn Enter hai lần.
+- Cấp quyền cho các thư mục mà Exment ghi vào. Tùy cách cài đặt, **chỉ chạy một trong hai** lệnh sau.
 
 ~~~ bash
 # Với cài đặt đơn giản
-php artisan exment:setup-dir --easy=1
+php artisan exment:setup-dir --easy=1 --user=apache --group=apache
 ~~~
 
 ~~~ bash
 # Với cài đặt thủ công
-php artisan exment:setup-dir
+php artisan exment:setup-dir --user=apache --group=apache
 ~~~
 
 - Khởi động lại Apache và PHP (php-fpm).
@@ -313,12 +312,11 @@ setsebool -P httpd_can_network_connect on
 Trên trình duyệt của máy tính của bạn, mở `http://(địa chỉ IP của máy chủ)/admin`. Khi màn hình cài đặt hiển thị, hãy làm theo các bước của [cài đặt đơn giản](/vi/quickstart_easy). Nếu không mở được với `/admin`, hãy mở không có phần đó.
 
 #### 14. (Chỉ với cài đặt đơn giản) Trả lại quyền
-Sau khi cài đặt ban đầu xong, hãy chạy các lệnh sau. Các lệnh này trả lại những quyền chỉ cần khi cài đặt.  
-Ở đây lệnh cũng hỏi tên người dùng và tên nhóm. Bạn chỉ cần nhấn Enter hai lần.
+Sau khi cài đặt ban đầu xong, hãy chạy các lệnh sau. Các lệnh này trả lại những quyền chỉ cần khi cài đặt.
 
 ~~~ bash
 cd /var/www/exment
-php artisan exment:setup-dir --easy_clear=1
+php artisan exment:setup-dir --easy_clear=1 --user=apache --group=apache
 ~~~
 
 Cũng gỡ các quyền SELinux chỉ cần trong lúc cài đặt.

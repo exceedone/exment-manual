@@ -173,7 +173,9 @@ Se usa, por ejemplo, cuando un error en la configuración del SSO impide que nad
 EXMENT_CUSTOM_LOGIN_DISABLED=true
 ~~~
 
-Con este ajuste, en la pantalla de inicio de sesión aparece el formulario normal de ID y contraseña. Cuando termine de corregirlo, elimine esta línea.
+- Ejecute `php artisan config:cache` en la carpeta de Exment. Hasta entonces, el cambio no se aplica. Para más detalles, consulte [Aplicar el cambio](/es/config?id=Aplicar-el-cambio).
+
+Con este ajuste, en la pantalla de inicio de sesión aparece el formulario normal de ID y contraseña. Cuando termine de corregirlo, elimine esta línea y ejecute otra vez `php artisan config:cache`.
 
 Si no tiene contraseña de Exment, créela con el siguiente comando en el servidor (`--random=1` genera la contraseña automáticamente).
 

@@ -129,12 +129,13 @@ Exment 的项目文件夹中，下面的文件夹和文件需要运行 Web 服�
 php artisan exment:setup-dir {--user=} {--group=} {--easy=0} {--easy_clear=0}
 
 # 手动安装时
-php artisan exment:setup-dir
+php artisan exment:setup-dir --user=apache --group=apache
 # 简易安装时
-php artisan exment:setup-dir --easy=1
+php artisan exment:setup-dir --easy=1 --user=apache --group=apache
 # 简易安装完成后，把文件夹权限恢复为原来的权限时
-php artisan exment:setup-dir --easy_clear=1
+php artisan exment:setup-dir --easy_clear=1 --user=apache --group=apache
 ```
+※`apache` 是示例。请改为运行您的 Web 服务器的用户名和组名。
 
 
 

@@ -129,12 +129,13 @@ Exment의 프로젝트 폴더 중 다음 폴더·파일에는 웹 서버를 실�
 php artisan exment:setup-dir {--user=} {--group=} {--easy=0} {--easy_clear=0}
 
 # 수동 설치의 경우
-php artisan exment:setup-dir
+php artisan exment:setup-dir --user=apache --group=apache
 # 간편 설치의 경우
-php artisan exment:setup-dir --easy=1
+php artisan exment:setup-dir --easy=1 --user=apache --group=apache
 # 간편 설치가 끝난 뒤 폴더 권한을 원래의 것으로 되돌리는 경우
-php artisan exment:setup-dir --easy_clear=1
+php artisan exment:setup-dir --easy_clear=1 --user=apache --group=apache
 ```
+※`apache`는 예입니다. 웹 서버를 실행하는 사용자 이름과 그룹 이름으로 바꾸십시오.
 
 
 

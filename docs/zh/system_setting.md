@@ -208,7 +208,7 @@
 ## IP 筛选设置
 用固定 IP（例：12.3.5.6）或范围指定格式（例：123.4.5.0/24）设置允许通信的 IP 地址。  
 未设置时，允许所有 IP 地址。  
-保存之前，请确认当前使用的设备的 IP 地址已包含在“Web 页面”的列表中。如果没有包含，您自己也将无法打开页面。无法打开时，在服务器的 `.env` 中写入 `EXMENT_DISABLE_IP_FILTER=true`，即可停止限制。
+保存之前，请确认当前使用的设备的 IP 地址已包含在“Web 页面”的列表中。如果没有包含，您自己也将无法打开页面。无法打开时，在服务器的 `.env` 中写入 `EXMENT_DISABLE_IP_FILTER=true`，并执行 `php artisan config:cache`，即可停止限制（[使修改生效](/zh/config?id=使修改生效)）。改正 IP 地址的设置后，请删除这一行，并再次执行 `php artisan config:cache`。
 详情请看[IP 筛选](/zh/additional_ip_filter)。
 
 

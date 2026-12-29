@@ -16,7 +16,20 @@ EXMENT_FILTER_SEARCH_FULL=true
 
 ※“=”的前后请不要加空格。
 
-※已创建设置缓存时（初始设置或性能调优画面，或 `php artisan config:cache`），修改“.env”后请运行 `php artisan config:clear`（或 `php artisan config:cache`）。运行之前，修改不会生效。通过 Exment 的画面写入“.env”时，缓存会自动删除。详情请参阅[性能调优](/zh/tuning)。
+### 使修改生效
+修改“.env”之后，请在 Exment 的文件夹中执行下面的命令，重新创建设置缓存。执行之前，修改不会生效。通过画面安装的网站，可能从一开始就有设置缓存。
+
+~~~
+cd (Exment 的文件夹)
+php artisan config:cache
+~~~
+
+- 在 Linux 上，请用运行 Web 服务器的用户执行。用户是 `apache` 时，命令是 `sudo -u apache php artisan config:cache`。
+- 使用 Windows 的 XAMPP 时，请参阅[创建配置缓存（推荐）](/zh/install_xampp)。
+- 不使用设置缓存的网站，请改为执行 `php artisan config:clear`。这是删除缓存的命令。
+- 通过 Exment 的画面写入“.env”时，缓存会自动删除，因此不需要这一步。
+
+详情请参阅[性能调优](/zh/tuning)。
 
 ## 设置值一览
 

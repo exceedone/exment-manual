@@ -44,5 +44,8 @@ Estos pasos detienen la restricción por IP, por ejemplo cuando se ha equivocado
 EXMENT_DISABLE_IP_FILTER=true
 ~~~
 
+- Ejecute `php artisan config:cache` en la carpeta de Exment. Hasta entonces, el cambio no se aplica. Para más detalles, consulte [Aplicar el cambio](/es/config?id=Aplicar-el-cambio).
+- Cuando haya corregido la configuración de las direcciones IP, elimine esta línea y ejecute otra vez `php artisan config:cache`.
+
 
 [← Volver a la lista de ajustes adicionales](/es/quickstart_more)

@@ -44,5 +44,8 @@ Web 페이지의 IP 주소 설정을 잘못해서 접속할 수 없게 되었을
 EXMENT_DISABLE_IP_FILTER=true
 ~~~
 
+- Exment 폴더에서 `php artisan config:cache`를 실행합니다. 실행할 때까지 변경이 적용되지 않습니다. 자세한 내용은 [변경을 적용한다](/ko/config?id=변경을-적용한다)를 참조하십시오.
+- IP 주소 설정을 고친 뒤에는 이 줄을 삭제하고 `php artisan config:cache`를 다시 실행하십시오.
+
 
 [←추가 설정 목록으로 돌아가기](/ko/quickstart_more)

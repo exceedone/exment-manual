@@ -44,6 +44,9 @@ These steps stop the IP restriction, for example when you set the IP addresses o
 EXMENT_DISABLE_IP_FILTER=true
 ~~~
 
+- Run `php artisan config:cache` in the Exment folder. Until then, the change does not apply. See [Apply the change](/config#apply-the-change) for details.
+- When you have fixed the IP address setting, remove this line and run `php artisan config:cache` again.
+
 
 #### Users exempt from the IP filter (7.3.0)
 From Exment 7.3.0 you can choose users who are exempt from the IP filter of the web pages, for example people who work from home or on a business trip.

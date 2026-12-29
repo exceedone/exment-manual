@@ -16,7 +16,20 @@ EXMENT_FILTER_SEARCH_FULL=true
 
 ※No ponga espacios antes ni después de "=".
 
-※Si la caché de configuración está creada (en la pantalla de configuración inicial o de optimización, o con `php artisan config:cache`), ejecute `php artisan config:clear` (o `php artisan config:cache`) después de modificar «.env». Hasta entonces, el cambio no se aplica. Cuando Exment escribe «.env» desde sus pantallas, la caché se elimina automáticamente. Consulte [Optimización](/es/tuning).
+### Aplicar el cambio
+Después de modificar «.env», ejecute los comandos siguientes en la carpeta de Exment para volver a crear la caché de configuración. Hasta entonces, el cambio no se aplica. Un sitio instalado desde la pantalla puede tener la caché de configuración desde el principio.
+
+~~~
+cd (carpeta de Exment)
+php artisan config:cache
+~~~
+
+- En Linux, ejecútelo con el usuario con el que funciona el servidor web. Si el usuario es `apache`, el comando es `sudo -u apache php artisan config:cache`.
+- Para XAMPP en Windows, consulte [Crear la caché de configuración (recomendado)](/es/install_xampp).
+- En un sitio que no usa la caché de configuración, ejecute en su lugar `php artisan config:clear`. Este comando elimina la caché.
+- Cuando Exment escribe «.env» desde sus pantallas, la caché se elimina automáticamente y este paso no hace falta.
+
+Para más detalles, consulte [Optimización](/es/tuning).
 
 ## Lista de valores de configuración
 

@@ -173,7 +173,9 @@ Das hilft zum Beispiel, wenn sich wegen einer falschen SSO-Einstellung niemand m
 EXMENT_CUSTOM_LOGIN_DISABLED=true
 ~~~
 
-Mit dieser Einstellung erscheint im Anmeldebildschirm das normale Anmeldeformular mit ID und Passwort. Wenn die Korrektur erledigt ist, löschen Sie diese Zeile wieder.
+- Führen Sie im Exment-Ordner `php artisan config:cache` aus. Bis dahin wird die Änderung nicht wirksam. Näheres steht unter [Änderung übernehmen](/de/config?id=Änderung-übernehmen).
+
+Mit dieser Einstellung erscheint im Anmeldebildschirm das normale Anmeldeformular mit ID und Passwort. Wenn die Korrektur erledigt ist, löschen Sie diese Zeile wieder und führen Sie `php artisan config:cache` noch einmal aus.
 
 Wenn Sie kein Exment-Passwort haben, erstellen Sie eines mit dem folgenden Befehl auf dem Server (`--random=1` erzeugt das Passwort automatisch).
 

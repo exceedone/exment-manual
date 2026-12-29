@@ -248,17 +248,16 @@ chmod 0775 /var/www/exment
 chown -R apache:apache /var/www/exment
 ~~~
 
-- Exment が書き込むフォルダーに、権限を付けます。インストールの方法に合わせて、**どちらか 1 つだけ**実行してください。  
-ユーザー名とグループ名を聞かれます。`[apache]` と表示されているので、そのまま Enter を 2 回押します。
+- Exment が書き込むフォルダーに、権限を付けます。インストールの方法に合わせて、**どちらか 1 つだけ**実行してください。
 
 ~~~ bash
 # かんたんインストールの場合
-php artisan exment:setup-dir --easy=1
+php artisan exment:setup-dir --easy=1 --user=apache --group=apache
 ~~~
 
 ~~~ bash
 # 手動インストールの場合
-php artisan exment:setup-dir
+php artisan exment:setup-dir --user=apache --group=apache
 ~~~
 
 - Apache と PHP（php-fpm）を再起動します。
@@ -313,12 +312,11 @@ setsebool -P httpd_can_network_connect on
 手元の PC のブラウザーで `http://(サーバーの IP アドレス)/admin` を開きます。インストールの画面が表示されたら、[かんたんインストール](/ja/quickstart_easy)の手順で進めてください。`/admin` で開かないときは、付けずに開いてください。
 
 #### 14. （かんたんインストールの場合のみ）権限を元に戻す
-初期インストールが終わったら、次のコマンドを実行してください。インストールのときだけ必要な権限を、元に戻します。  
-ここでも、ユーザー名とグループ名を聞かれます。そのまま Enter を 2 回押します。
+初期インストールが終わったら、次のコマンドを実行してください。インストールのときだけ必要な権限を、元に戻します。
 
 ~~~ bash
 cd /var/www/exment
-php artisan exment:setup-dir --easy_clear=1
+php artisan exment:setup-dir --easy_clear=1 --user=apache --group=apache
 ~~~
 
 SELinux の許可のうち、インストールの間だけ必要なものも外します。

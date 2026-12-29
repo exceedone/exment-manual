@@ -114,12 +114,13 @@ The folder structure and the permissions needed at first can also be made with t
 php artisan exment:setup-dir {--user=} {--group=} {--easy=0} {--easy_clear=0}
 
 # For the manual installation
-php artisan exment:setup-dir
+php artisan exment:setup-dir --user=apache --group=apache
 # For the easy installation
-php artisan exment:setup-dir --easy=1
+php artisan exment:setup-dir --easy=1 --user=apache --group=apache
 # To return the folder permissions to the original ones after the easy installation is finished
-php artisan exment:setup-dir --easy_clear=1
+php artisan exment:setup-dir --easy_clear=1 --user=apache --group=apache
 ```
+Note: `apache` is an example. Change it to the user name and the group name that run your web server.
 
 ## Introduced composer
 To use Exment, composer must be installed on the web server. composer is used to install the packages that Exment needs and to update Exment.  

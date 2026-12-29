@@ -114,12 +114,13 @@ Exment のプロジェクトフォルダのうち、次のフォルダ・ファ�
 php artisan exment:setup-dir {--user=} {--group=} {--easy=0} {--easy_clear=0}
 
 # 手動インストールの場合
-php artisan exment:setup-dir
+php artisan exment:setup-dir --user=apache --group=apache
 # かんたんインストールの場合
-php artisan exment:setup-dir --easy=1
+php artisan exment:setup-dir --easy=1 --user=apache --group=apache
 # かんたんインストール完了後、フォルダ権限を本来のものに戻す場合
-php artisan exment:setup-dir --easy_clear=1
+php artisan exment:setup-dir --easy_clear=1 --user=apache --group=apache
 ```
+※`apache` は例です。Web サーバーを動かすユーザー名とグループ名に変えてください。
 
 ## composer導入
 Exment を使うには、Web サーバーに composer を入れる必要があります。composer は、Exment に必要なパッケージのインストールと、Exment のアップデートに使います。  

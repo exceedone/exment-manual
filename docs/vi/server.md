@@ -129,12 +129,13 @@ Trong thư mục dự án của Exment, các thư mục và tệp dưới đây 
 php artisan exment:setup-dir {--user=} {--group=} {--easy=0} {--easy_clear=0}
 
 # Trường hợp cài đặt thủ công
-php artisan exment:setup-dir
+php artisan exment:setup-dir --user=apache --group=apache
 # Trường hợp cài đặt đơn giản
-php artisan exment:setup-dir --easy=1
+php artisan exment:setup-dir --easy=1 --user=apache --group=apache
 # Trường hợp đưa quyền thư mục về như ban đầu sau khi hoàn tất cài đặt đơn giản
-php artisan exment:setup-dir --easy_clear=1
+php artisan exment:setup-dir --easy_clear=1 --user=apache --group=apache
 ```
+※`apache` là ví dụ. Hãy đổi thành tên người dùng và tên nhóm chạy máy chủ Web của bạn.
 
 
 

@@ -248,17 +248,16 @@ chmod 0775 /var/www/exment
 chown -R apache:apache /var/www/exment
 ~~~
 
-- Dé permisos a las carpetas en las que escribe Exment. Ejecute **solo uno** de los dos comandos, según el tipo de instalación.  
-Se le preguntan el nombre de usuario y el nombre del grupo. Ya aparece `[apache]`, así que pulse Intro dos veces.
+- Dé permisos a las carpetas en las que escribe Exment. Ejecute **solo uno** de los dos comandos, según el tipo de instalación.
 
 ~~~ bash
 # Para la instalación fácil
-php artisan exment:setup-dir --easy=1
+php artisan exment:setup-dir --easy=1 --user=apache --group=apache
 ~~~
 
 ~~~ bash
 # Para la instalación manual
-php artisan exment:setup-dir
+php artisan exment:setup-dir --user=apache --group=apache
 ~~~
 
 - Reinicie Apache y PHP (php-fpm).
@@ -313,12 +312,11 @@ setsebool -P httpd_can_network_connect on
 Abra `http://(dirección IP del servidor)/admin` en el navegador de su PC. Cuando aparezca la pantalla de instalación, siga los pasos de la [instalación fácil](/es/quickstart_easy). Si no se abre con `/admin`, ábrala sin él.
 
 #### 14. (Solo para la instalación fácil) Volver a los permisos normales
-Cuando termine la instalación inicial, ejecute los comandos siguientes. Quitan los permisos que solo hacen falta durante la instalación.  
-Aquí también se le preguntan el nombre de usuario y el nombre del grupo. Pulse Intro dos veces.
+Cuando termine la instalación inicial, ejecute los comandos siguientes. Quitan los permisos que solo hacen falta durante la instalación.
 
 ~~~ bash
 cd /var/www/exment
-php artisan exment:setup-dir --easy_clear=1
+php artisan exment:setup-dir --easy_clear=1 --user=apache --group=apache
 ~~~
 
 Quite también los permisos de SELinux que solo hacen falta durante la instalación.

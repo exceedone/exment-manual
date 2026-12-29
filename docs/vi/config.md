@@ -16,7 +16,20 @@ EXMENT_SEARCH_KEEP_DEFAULT_VIEW=true
 
 ※Không để khoảng trắng trước và sau dấu "=".
 
-※Khi đã tạo bộ nhớ đệm cấu hình (ở màn hình cài đặt ban đầu hoặc màn hình tinh chỉnh, hoặc bằng `php artisan config:cache`), hãy chạy `php artisan config:clear` (hoặc `php artisan config:cache`) sau khi sửa ".env". Trước khi chạy, thay đổi sẽ không có hiệu lực. Khi Exment ghi ".env" từ màn hình của Exment, bộ nhớ đệm sẽ tự động được xóa. Xem [Tinh chỉnh hiệu năng](/vi/tuning).
+### Áp dụng thay đổi
+Sau khi sửa ".env", hãy chạy các lệnh sau trong thư mục của Exment để tạo lại bộ nhớ đệm cấu hình. Trước khi chạy, thay đổi sẽ không có hiệu lực. Trang được cài đặt từ màn hình có thể đã có sẵn bộ nhớ đệm cấu hình ngay từ đầu.
+
+~~~
+cd (thư mục của Exment)
+php artisan config:cache
+~~~
+
+- Trên Linux, hãy chạy bằng người dùng chạy máy chủ Web. Khi người dùng là `apache`, lệnh là `sudo -u apache php artisan config:cache`.
+- Với XAMPP trên Windows, hãy xem [Tạo bộ nhớ đệm cấu hình (khuyến nghị)](/vi/install_xampp).
+- Với trang không dùng bộ nhớ đệm cấu hình, hãy chạy `php artisan config:clear` thay thế. Lệnh này xóa bộ nhớ đệm.
+- Khi Exment ghi ".env" từ màn hình của Exment, bộ nhớ đệm sẽ tự động được xóa nên không cần bước này.
+
+Xem chi tiết ở [Tinh chỉnh hiệu năng](/vi/tuning).
 
 ## Danh sách giá trị thiết lập
 

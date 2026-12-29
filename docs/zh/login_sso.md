@@ -173,7 +173,9 @@ Exment 除了标准的登录之外，还可以使用几种登录方式。
 EXMENT_CUSTOM_LOGIN_DISABLED=true
 ~~~
 
-进行这个设置后，登录画面会显示普通的 ID 和密码的登录表单。修改完成后，请删除这一行。
+- 在 Exment 的文件夹中执行 `php artisan config:cache`。执行之前，修改不会生效。详情请参阅[使修改生效](/zh/config?id=使修改生效)。
+
+进行这个设置后，登录画面会显示普通的 ID 和密码的登录表单。修改完成后，请删除这一行，并再次执行 `php artisan config:cache`。
 
 没有 Exment 密码时，请在服务器上执行以下命令生成密码（`--random=1` 会自动生成密码）。
 
