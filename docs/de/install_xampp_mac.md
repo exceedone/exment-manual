@@ -1,4 +1,4 @@
-# Einrichtung mit XAMPP
+# Einrichtung mit XAMPP (Mac)
 So bauen Sie mit XAMPP auf einem Mac eine Umgebung auf, in der Exment läuft.  
 XAMPP ist eine Software, mit der Sie PHP, Apache und MySQL zusammen installieren. Wir empfehlen sie, wenn Sie eine Entwicklungsumgebung von Grund auf aufbauen.
 

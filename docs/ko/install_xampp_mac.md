@@ -1,4 +1,4 @@
-# XAMPP로 환경 구축
+# XAMPP로 환경 구축(Mac)
 XAMPP를 사용하여 Mac에 Exment가 동작하는 환경을 만드는 절차입니다.  
 XAMPP는 PHP·Apache·MySQL을 한꺼번에 설치할 수 있는 소프트웨어입니다. 개발용 환경을 처음부터 만들 때 권장합니다.
 

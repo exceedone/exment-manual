@@ -13,6 +13,29 @@ Estos son los pasos para instalar Exment a mano, comando por comando.
 
 <span class="red bold">El cambio de `.env` del paso 3 debe hacerse siempre antes del paso 4.</span>
 
+<figure class="dg" data-dg="manual_order" role="group" aria-label="Orden de la instalación manual">
+<div class="dg-row">
+<div class="dg-node c-blue h"><i class="dg-n corner">1</i><i class="dg-i i-server"></i><div class="dg-t"><b>Preparar el servidor</b><small>Servidor web y base de datos</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-blue h"><i class="dg-n corner">2</i><i class="dg-i i-terminal"></i><div class="dg-t"><b>Crear el proyecto de Laravel</b><small>Con el comando composer</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-amber h main"><i class="dg-n corner">3</i><i class="dg-i i-pencil"></i><div class="dg-t"><b>Cambiar .env</b><small>Base de datos, idioma, zona horaria</small></div></div>
+</div>
+<div class="dg-arrow down" aria-hidden="true"></div>
+<div class="dg-row">
+<div class="dg-node c-violet h"><i class="dg-n corner">4</i><i class="dg-i i-download"></i><div class="dg-t"><b>Instalar Exment</b><small>composer require</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-violet h"><i class="dg-n corner">5</i><i class="dg-i i-terminal"></i><div class="dg-t"><b>Ejecutar los comandos</b><small>php artisan exment:install y otros</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-green h"><i class="dg-n corner">6</i><i class="dg-i i-check"></i><div class="dg-t"><b>Hacer la configuración inicial</b><small>En el navegador</small></div></div>
+</div>
+<div class="dg-row">
+<div class="dg-node c-green h"><i class="dg-i i-check"></i><div class="dg-t"><b>Hacer el paso 4 después del 3</b><span class="dg-chips"><span>Correcto</span></span><small>Primero ponga en .env la base de datos que usa y después instale Exment</small></div></div>
+<div class="dg-node c-red h"><i class="dg-i i-warn"></i><div class="dg-t"><b>Hacer el paso 4 antes del 3</b><span class="dg-chips"><span>Evitar</span></span><small>La base de datos sigue en el valor inicial, sqlite, y se muestra un error</small></div></div>
+</div>
+<figcaption>Es fácil confundir el orden de los pasos 3 y 4. Cambie siempre .env antes de instalar Exment</figcaption>
+</figure>
+
 ## Notas
 - Si aparece un error durante la instalación, consulte [Solución de problemas](/es/troubleshooting).
 - ※ Lo sentimos mucho, pero por ahora no atendemos consultas individuales sobre los pasos de instalación ni sobre el montaje del servidor. Si desea atención individual, solicite el soporte de pago.  

@@ -23,6 +23,18 @@ Ejemplos:
     - [Configurar con el archivo config o el archivo env](/es/mailsend_setting?id=Configuración-con-el-archivo-config-o-el-archivo-env):  
     Se usa para enviar correos con un método que no es SMTP, como Amazon SES. Hay que modificar archivos de configuración en el servidor o usar composer. ※Es para usuarios avanzados.
 
+<figure class="dg" data-dg="mail_choose" role="group" aria-label="Cómo elegir el método de envío de correo">
+<div class="dg-row">
+<div class="dg-node c-green main"><i class="dg-i i-window"></i><div class="dg-t"><b>Servidor de correo normal (SMTP)</b><span class="dg-chips"><span>Lo habitual</span></span><small>Se introduce en la pantalla de configuración del sistema</small></div></div>
+<div class="dg-node c-gray"><i class="dg-i i-terminal"></i><div class="dg-t"><b>Amazon SES y otros</b><span class="dg-chips"><span>Para usuarios avanzados</span></span><small>Un método que no es SMTP</small><small>Se configura en .env en el servidor</small></div></div>
+</div>
+<div class="dg-arrow down" aria-hidden="true"></div>
+<div class="dg-row">
+<div class="dg-node c-teal h"><i class="dg-i i-mail"></i><div class="dg-t"><b>Enviar un correo de prueba</b><small>Compruebe que llega</small></div></div>
+</div>
+<figcaption>Elija el que corresponde a su servicio de correo. En todos los casos, compruébelo al final con un correo de prueba</figcaption>
+</figure>
+
 ### Configuración desde la pantalla
 - El administrador del sistema abre la pantalla de configuración del sistema.
 
@@ -69,6 +81,17 @@ MAIL_FROM_NAME=(nombre que se muestra como remitente)
 ## Envío de un correo de prueba
 - Con la configuración anterior, puede enviar un correo de prueba.  
 Se puede enviar desde la pantalla o con un comando.
+
+<figure class="dg" data-dg="mail_test" role="group" aria-label="Qué comprobar antes del correo de prueba">
+<div class="dg-row">
+<div class="dg-node c-green h"><i class="dg-i i-check"></i><div class="dg-t"><b>Guardar y después enviar el correo de prueba</b><span class="dg-chips"><span>Correcto</span></span><small>Se envía con la configuración guardada</small></div></div>
+<div class="dg-node c-red h"><i class="dg-i i-warn"></i><div class="dg-t"><b>Enviar el correo de prueba antes de guardar</b><span class="dg-chips"><span>Evitar</span></span><small>La configuración sin guardar no se usa</small></div></div>
+</div>
+<div class="dg-row">
+<div class="dg-node c-amber h"><i class="dg-i i-mail"></i><div class="dg-t"><b>No hay error, pero el correo no llega</b><small>Revise la carpeta de correo no deseado y el registro SPF del dominio</small></div></div>
+</div>
+<figcaption>Si el correo de prueba no funciona, compruebe primero estos 2 puntos</figcaption>
+</figure>
 
 ### Ejecutar desde la pantalla
 - El administrador del sistema abre la pantalla de configuración del sistema.

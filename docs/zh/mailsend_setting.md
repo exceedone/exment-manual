@@ -23,6 +23,18 @@
     - [用config文件或env文件设置](/zh/mailsend_setting?id=设置方法-用config文件或env文件设置)：  
     用 Amazon SES 等不是 SMTP 的方法发送邮件时使用。要在服务器上修改设置文件或使用 composer。※面向高级用户。
 
+<figure class="dg" data-dg="mail_choose" role="group" aria-label="邮件发送方法的选择">
+<div class="dg-row">
+<div class="dg-node c-green main"><i class="dg-i i-window"></i><div class="dg-t"><b>普通的邮件服务器（SMTP）</b><span class="dg-chips"><span>通常用这种</span></span><small>在系统设置页面输入</small></div></div>
+<div class="dg-node c-gray"><i class="dg-i i-terminal"></i><div class="dg-t"><b>Amazon SES 等</b><span class="dg-chips"><span>面向高级用户</span></span><small>SMTP 以外的方法</small><small>在服务器的 .env 中设置</small></div></div>
+</div>
+<div class="dg-arrow down" aria-hidden="true"></div>
+<div class="dg-row">
+<div class="dg-node c-teal h"><i class="dg-i i-mail"></i><div class="dg-t"><b>发送测试邮件</b><small>确认能收到</small></div></div>
+</div>
+<figcaption style="word-break:keep-all;overflow-wrap:anywhere">根据使用的邮件服务选择一种。<wbr>无论哪种方法，<wbr>最后都用测试邮件确认</figcaption>
+</figure>
+
 ### 设置方法-从页面设置
 - 系统管理员打开系统设置页面。
 
@@ -69,6 +81,17 @@ MAIL_FROM_NAME=(显示为发件人的名称)
 ## 发送测试邮件
 - 用上面的设置可以发送测试邮件。  
 从页面和从命令都可以发送。
+
+<figure class="dg" data-dg="mail_test" role="group" aria-label="发送测试邮件之前要确认的事项">
+<div class="dg-row">
+<div class="dg-node c-green h"><i class="dg-i i-check"></i><div class="dg-t"><b>先保存，再发送测试邮件</b><span class="dg-chips"><span>正确</span></span><small>用已保存的设置发送</small></div></div>
+<div class="dg-node c-red h"><i class="dg-i i-warn"></i><div class="dg-t"><b>在保存之前发送测试邮件</b><span class="dg-chips"><span>避免</span></span><small>不会使用尚未保存的设置</small></div></div>
+</div>
+<div class="dg-row">
+<div class="dg-node c-amber h"><i class="dg-i i-mail"></i><div class="dg-t"><b>没有错误却收不到时</b><small>请确认垃圾邮件文件夹和域名的 SPF 记录</small></div></div>
+</div>
+<figcaption style="word-break:keep-all;overflow-wrap:anywhere">测试邮件不成功时，请先确认这 2 点</figcaption>
+</figure>
 
 ### 从页面执行
 - 系统管理员打开系统设置页面。

@@ -1,4 +1,4 @@
-# Einrichtung mit XAMPP
+# Einrichtung mit XAMPP (Windows)
 So bauen Sie mit XAMPP auf einem Windows-PC eine Umgebung auf, in der Exment läuft.  
 XAMPP ist eine Software, mit der Sie PHP, Apache und MySQL zusammen installieren. Wir empfehlen sie, wenn Sie eine Entwicklungsumgebung von Grund auf aufbauen.
 

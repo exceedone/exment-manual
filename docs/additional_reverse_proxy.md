@@ -18,6 +18,27 @@ The additional settings of the reverse proxy server and of Exment that are neede
 
 
 
+<figure class="dg" data-dg="proxy_shape" role="group" aria-label="Traffic and places to set with a reverse proxy">
+<div class="dg-row">
+<div class="dg-node c-teal"><i class="dg-i i-globe"></i><div class="dg-t"><b>Browser</b><small>PC or phone of the user</small></div></div>
+<div class="dg-arrow"><span>HTTPS</span></div>
+<div class="dg-node c-blue main"><i class="dg-i i-shield"></i><div class="dg-t"><b>Reverse proxy server</b><small>Load balancer, nginx and so on</small></div></div>
+<div class="dg-arrow"><span>HTTP</span></div>
+<div class="dg-node c-violet main"><i class="dg-i i-server"></i><div class="dg-t"><b>Web server</b><small>Exment</small></div></div>
+</div>
+<div class="dg-row">
+<div class="dg-group c-blue"><div class="dg-title"><i class="dg-i i-shield"></i>Settings on the reverse proxy</div>
+<div class="dg-node c-blue"><i class="dg-i i-share"></i><div class="dg-t"><b>Add 4 headers when it forwards a request</b><small>X-Forwarded-Host: the host name opened</small><small>X-Forwarded-For: IP address of the user</small><small>X-Forwarded-Proto: http or https</small><small>X-Forwarded-Port: the port</small></div></div>
+</div>
+<div class="dg-group c-violet"><div class="dg-title"><i class="dg-i i-gear"></i>Settings on Exment (.env)</div>
+<div class="dg-node c-violet sm"><i class="dg-i i-link"></i><div class="dg-t"><b>APP_URL</b><small>The URL that users open, starting with https://. Without “admin”</small></div></div>
+<div class="dg-node c-violet sm"><i class="dg-i i-lock"></i><div class="dg-t"><b>ADMIN_HTTPS and ADMIN_USE_APP_URL</b><small>Set both to true</small></div></div>
+<div class="dg-node c-violet sm"><i class="dg-i i-check"></i><div class="dg-t"><b>ADMIN_TRUST_PROXY_IPS</b><small>IP address of the reverse proxy server</small></div></div>
+</div>
+</div>
+<figcaption>The web server receives HTTP, so both settings tell Exment that the user opened the page with https</figcaption>
+</figure>
+
 ### Setup steps - Exment
 
 - Edit the .env file.

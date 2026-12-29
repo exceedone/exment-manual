@@ -13,6 +13,29 @@ How to install Exment manually, one command at a time.
 
 <span class="red bold">Be sure to change `.env` (3) before step 4.</span>
 
+<figure class="dg" data-dg="manual_order" role="group" aria-label="Order of the manual installation">
+<div class="dg-row">
+<div class="dg-node c-blue h"><i class="dg-n corner">1</i><i class="dg-i i-server"></i><div class="dg-t"><b>Prepare the server</b><small>Web server and database</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-blue h"><i class="dg-n corner">2</i><i class="dg-i i-terminal"></i><div class="dg-t"><b>Create a Laravel project</b><small>With the composer command</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-amber h main"><i class="dg-n corner">3</i><i class="dg-i i-pencil"></i><div class="dg-t"><b>Change .env</b><small>Database, language, time zone</small></div></div>
+</div>
+<div class="dg-arrow down" aria-hidden="true"></div>
+<div class="dg-row">
+<div class="dg-node c-violet h"><i class="dg-n corner">4</i><i class="dg-i i-download"></i><div class="dg-t"><b>Install Exment</b><small>composer require</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-violet h"><i class="dg-n corner">5</i><i class="dg-i i-terminal"></i><div class="dg-t"><b>Run the commands</b><small>php artisan exment:install and others</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-green h"><i class="dg-n corner">6</i><i class="dg-i i-check"></i><div class="dg-t"><b>Do the initial settings</b><small>In the browser</small></div></div>
+</div>
+<div class="dg-row">
+<div class="dg-node c-green h"><i class="dg-i i-check"></i><div class="dg-t"><b>Do step 4 after step 3</b><span class="dg-chips"><span>Good</span></span><small>Set the database in .env to the one you use, and then install Exment</small></div></div>
+<div class="dg-node c-red h"><i class="dg-i i-warn"></i><div class="dg-t"><b>Do step 4 before step 3</b><span class="dg-chips"><span>Avoid</span></span><small>The database is still the default, sqlite, so an error is shown</small></div></div>
+</div>
+<figcaption>Steps 3 and 4 are easy to mix up. Always change .env before you install Exment</figcaption>
+</figure>
+
 ## important point
 - If an error occurs during installation, please refer to [Troubleshooting](/troubleshooting).
 - ※We are very sorry, but at present we do not accept individual inquiries about the installation procedure or server construction. If you would like individual support, please request paid support.

@@ -18,6 +18,27 @@ Abajo se describe la configuración adicional del servidor de proxy inverso y de
 
 
 
+<figure class="dg" data-dg="proxy_shape" role="group" aria-label="Comunicación y lugares de configuración con un proxy inverso">
+<div class="dg-row">
+<div class="dg-node c-teal"><i class="dg-i i-globe"></i><div class="dg-t"><b>Navegador</b><small>PC o móvil del usuario</small></div></div>
+<div class="dg-arrow"><span>HTTPS</span></div>
+<div class="dg-node c-blue main"><i class="dg-i i-shield"></i><div class="dg-t"><b>Servidor de proxy inverso</b><small>Balanceador de carga, nginx, etc.</small></div></div>
+<div class="dg-arrow"><span>HTTP</span></div>
+<div class="dg-node c-violet main"><i class="dg-i i-server"></i><div class="dg-t"><b>Servidor web</b><small>Exment</small></div></div>
+</div>
+<div class="dg-row">
+<div class="dg-group c-blue"><div class="dg-title"><i class="dg-i i-shield"></i>Configuración del proxy inverso</div>
+<div class="dg-node c-blue"><i class="dg-i i-share"></i><div class="dg-t"><b>Añadir 4 cabeceras al reenviar</b><small>X-Forwarded-Host: nombre de host abierto</small><small>X-Forwarded-For: dirección IP del usuario</small><small>X-Forwarded-Proto: http o https</small><small>X-Forwarded-Port: puerto</small></div></div>
+</div>
+<div class="dg-group c-violet"><div class="dg-title"><i class="dg-i i-gear"></i>Configuración de Exment (.env)</div>
+<div class="dg-node c-violet sm"><i class="dg-i i-link"></i><div class="dg-t"><b>APP_URL</b><small>La URL que abren los usuarios, que empieza por https://. Sin «admin»</small></div></div>
+<div class="dg-node c-violet sm"><i class="dg-i i-lock"></i><div class="dg-t"><b>ADMIN_HTTPS y ADMIN_USE_APP_URL</b><small>Ponga los dos en true</small></div></div>
+<div class="dg-node c-violet sm"><i class="dg-i i-check"></i><div class="dg-t"><b>ADMIN_TRUST_PROXY_IPS</b><small>Dirección IP del servidor de proxy inverso</small></div></div>
+</div>
+</div>
+<figcaption>Al servidor web le llega HTTP, así que las dos configuraciones indican a Exment que el usuario ha abierto la página con https</figcaption>
+</figure>
+
 ### Pasos de configuración - Exment
 
 - Corrija el archivo .env.

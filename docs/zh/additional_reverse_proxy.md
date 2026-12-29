@@ -18,6 +18,27 @@
 
 
 
+<figure class="dg" data-dg="proxy_shape" role="group" aria-label="有反向代理时的通信和设置位置">
+<div class="dg-row">
+<div class="dg-node c-teal"><i class="dg-i i-globe"></i><div class="dg-t"><b>浏览器</b><small>用户的电脑、手机</small></div></div>
+<div class="dg-arrow"><span>HTTPS</span></div>
+<div class="dg-node c-blue main"><i class="dg-i i-shield"></i><div class="dg-t"><b>反向代理服务器</b><small>负载均衡器、nginx 等</small></div></div>
+<div class="dg-arrow"><span>HTTP</span></div>
+<div class="dg-node c-violet main"><i class="dg-i i-server"></i><div class="dg-t"><b>Web 服务器</b><small>Exment</small></div></div>
+</div>
+<div class="dg-row">
+<div class="dg-group c-blue"><div class="dg-title"><i class="dg-i i-shield"></i>反向代理一侧的设置</div>
+<div class="dg-node c-blue"><i class="dg-i i-share"></i><div class="dg-t"><b>转发时加上 4 个标头</b><small>X-Forwarded-Host：打开的主机名</small><small>X-Forwarded-For：用户的 IP 地址</small><small>X-Forwarded-Proto：<wbr>http 或 https</small><small>X-Forwarded-Port：端口</small></div></div>
+</div>
+<div class="dg-group c-violet"><div class="dg-title"><i class="dg-i i-gear"></i>Exment 一侧的设置（.env）</div>
+<div class="dg-node c-violet sm"><i class="dg-i i-link"></i><div class="dg-t"><b>APP_URL</b><small>用户打开的 URL，<wbr>以 https:// 开头。<wbr>不需要“admin”</small></div></div>
+<div class="dg-node c-violet sm"><i class="dg-i i-lock"></i><div class="dg-t"><b>ADMIN_HTTPS 和 ADMIN_USE_APP_URL</b><small>都设为 true</small></div></div>
+<div class="dg-node c-violet sm"><i class="dg-i i-check"></i><div class="dg-t"><b>ADMIN_TRUST_PROXY_IPS</b><small>反向代理服务器的 IP 地址</small></div></div>
+</div>
+</div>
+<figcaption style="word-break:keep-all;overflow-wrap:anywhere">到达 Web 服务器的通信是 HTTP，<wbr>因此通过两侧的设置告诉 Exment“用户是用 https 打开的”</figcaption>
+</figure>
+
 ### 设置步骤 - Exment
 
 - 修改 .env 文件。

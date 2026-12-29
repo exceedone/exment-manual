@@ -10,6 +10,25 @@
 - 使用全文搜索引擎(Meilisearch)时，每天 1 次自动修复数据库和索引的差异(“exment:meili-reconcile”命令)。  
 ※只有“MEILISEARCH_REPAIR_ENABLED”为 true 时，才会在“MEILISEARCH_REPAIR_AT”的时刻执行。详细内容请看[全文搜索引擎(Meilisearch)的页面](/zh/additional_meilisearch)。
 
+<figure class="dg" data-dg="cron_how" role="group" aria-label="任务计划的运行方式">
+<div class="dg-row">
+<div class="dg-node c-blue"><i class="dg-i i-clock"></i><div class="dg-t"><b>服务器的定时器</b><small>Linux：cron</small><small>Windows：任务计划程序</small></div></div>
+<div class="dg-arrow"><span>每分钟<em>schedule:run</em></span></div>
+<div class="dg-node c-violet main"><i class="dg-i i-box"></i><div class="dg-t"><b>Exment</b><small>确认现在有没有要执行的处理</small></div></div>
+<div class="dg-arrow"><span>在固定的时刻</span></div>
+<div class="dg-col wide">
+<div class="dg-node c-green sm"><i class="dg-i i-data"></i><div class="dg-t"><b>自动备份</b><small>每天在固定的时刻</small></div></div>
+<div class="dg-node c-green sm"><i class="dg-i i-bell"></i><div class="dg-t"><b>通知邮件</b><small>发给符合条件的数据的相关人员</small></div></div>
+<div class="dg-node c-green sm"><i class="dg-i i-warn"></i><div class="dg-t"><b>安否确认</b><small>有符合条件的地震时</small></div></div>
+</div>
+</div>
+<div class="dg-row">
+<div class="dg-node c-green h"><i class="dg-i i-check"></i><div class="dg-t"><b>用与 Web 服务器相同的用户运行</b><span class="dg-chips"><span>正确</span></span><small>例：Ubuntu 是 www-data</small><small>租用服务器是您自己的用户</small></div></div>
+<div class="dg-node c-red h"><i class="dg-i i-warn"></i><div class="dg-t"><b>用其他用户运行</b><span class="dg-chips"><span>避免</span></span><small>画面一侧有时会无法写入日志等文件</small></div></div>
+</div>
+<figcaption style="word-break:keep-all;overflow-wrap:anywhere">在服务器上只需设置“每分钟调用 Exment”。<wbr>什么时候执行什么，<wbr>由 Exment 决定</figcaption>
+</figure>
+
 ### 设置步骤(Linux)
 请用与 Web 服务器相同的用户运行。用其他用户运行时，画面一侧有时会无法写入日志等文件。例：Ubuntu 是 `www-data`（`sudo crontab -u www-data -e`），租用服务器是您自己的用户。
 
@@ -104,6 +123,25 @@ where php
 | 输出日志 | cron 或任务计划程序有没有调用计划 |
 | 直接执行命令 | 通知或备份的设置本身是否正确 |
 
+<figure class="dg" data-dg="cron_check" role="group" aria-label="不能正常运行时的检查方法">
+<div class="dg-row">
+<div class="dg-node c-blue h main"><i class="dg-n corner">1</i><i class="dg-i i-file"></i><div class="dg-t"><b>输出日志</b><small>在 .env 中添加下面这一行</small><small>EXMENT_DEBUG_MODE_<wbr>SCHEDULE=true</small><small>查看 storage/logs/laravel.log</small></div></div>
+</div>
+<div class="dg-arrow down" aria-hidden="true"></div>
+<div class="dg-row">
+<div class="dg-group c-red"><div class="dg-title"><i class="dg-i i-clock"></i>没有每分钟的日志</div>
+<div class="dg-node c-red"><i class="dg-i i-gear"></i><div class="dg-t"><b>重新检查 cron 或任务计划程序的设置</b><small>Exment 没有被调用</small></div></div>
+</div>
+<div class="dg-group wide c-green"><div class="dg-title"><i class="dg-i i-check"></i>有每分钟的日志</div>
+<div class="dg-node c-blue"><i class="dg-n corner">2</i><i class="dg-i i-terminal"></i><div class="dg-t"><b>直接执行命令</b><small>php artisan exment:schedule</small></div></div>
+<div class="dg-arrow down" aria-hidden="true"></div>
+<div class="dg-node c-amber"><i class="dg-i i-pencil"></i><div class="dg-t"><b>没有按预想运行</b><small>重新检查通知或备份的设置</small></div></div>
+</div>
+</div>
+<div class="dg-foot box" style="word-break:keep-all;overflow-wrap:anywhere">直接执行命令后，<wbr>符合条件的通知会真的发送，<wbr>备份也会真的开始。<wbr>请在影响较小的时间执行。</div>
+<figcaption style="word-break:keep-all;overflow-wrap:anywhere">首先确认 Exment 是否每分钟都被调用。<wbr>如果是，<wbr>再检查通知或备份的设置</figcaption>
+</figure>
+
 ### 输出日志
 建议一边输出日志一边确认。  
 v4.0.6 中添加了用于计划执行的调试日志。请按下面的步骤确认。
@@ -121,21 +159,14 @@ EXMENT_DEBUG_MODE_SCHEDULE=true
 
 #### 输出的日志内容
 
-- Exment schedule debug defined.  
-→这是下面的日志输出和计划的设置完成时输出的日志。  
-→没有输出这条日志时，计划的定义或调用可能没有正确完成。请重新检查 cron 的设置或任务计划程序的设置。
+请从下表的上方开始依次确认。
 
-- Exment schedule debug everyMinute called.  
-→这是每分钟输出的日志。计划的定义正确完成时，每分钟都会输出。  
-→没有输出这条日志时，计划的定义或调用可能没有正确完成。请重新检查 cron 的设置或任务计划程序的设置。
-
-- Exment schedule debug hourly called.  
-→这是每小时 0 分输出的日志。计划的定义正确完成时，每小时都会输出。  
-它与 Exment 本来的计划命令是相同的定义。请先确认有没有输出这条日志。
-
-- Exment schedule command called.  
-→这是 Exment 的计划命令开始执行时输出的日志。输出了这条日志，说明至少计划命令已经正确执行。  
-输出了这条日志，但通知或备份没有按预想执行时，请重新检查设置值。
+| 日志 | 输出的时间 | 要确认的内容 |
+| --- | --- | --- |
+| `Exment schedule debug defined.` | 计划的定义完成时 | 没有输出时，计划可能没有被正确调用。请重新检查 cron 或任务计划程序的设置 |
+| `Exment schedule debug everyMinute called.` | 每分钟 | 同上 |
+| `Exment schedule debug hourly called.` | 每小时 0 分（与 Exment 本来的计划命令是相同的定义） | 请先确认这条日志。如果每小时都有输出，说明计划在正常运行 |
+| `Exment schedule command called.` | Exment 的计划命令开始执行时 | 输出了这条日志，但通知或备份没有按预想执行时，请重新检查通知或备份的设置值 |
 
 
 #### 注意事项

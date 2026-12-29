@@ -10,6 +10,25 @@
 - 전문 검색 엔진(Meilisearch)을 쓰고 있을 때, 데이터베이스와 인덱스의 차이를 하루에 1번 자동으로 복구한다("exment:meili-reconcile" 명령).  
 ※"MEILISEARCH_REPAIR_ENABLED"가 true일 때만 "MEILISEARCH_REPAIR_AT"의 시각에 실행됩니다. 자세한 내용은 [전문 검색 엔진(Meilisearch) 페이지](/ko/additional_meilisearch)를 참조하십시오.
 
+<figure class="dg" data-dg="cron_how" role="group" aria-label="작업 스케줄의 구조">
+<div class="dg-row">
+<div class="dg-node c-blue"><i class="dg-i i-clock"></i><div class="dg-t"><b>서버의 타이머</b><small>Linux: cron</small><small>Windows: 작업 스케줄러</small></div></div>
+<div class="dg-arrow"><span>매분<em>schedule:run</em></span></div>
+<div class="dg-node c-violet main"><i class="dg-i i-box"></i><div class="dg-t"><b>Exment</b><small>지금 실행할 처리가 있는지 확인한다</small></div></div>
+<div class="dg-arrow"><span>정해진 시각에</span></div>
+<div class="dg-col wide">
+<div class="dg-node c-green sm"><i class="dg-i i-data"></i><div class="dg-t"><b>자동 백업</b><small>매일 정해진 시각에</small></div></div>
+<div class="dg-node c-green sm"><i class="dg-i i-bell"></i><div class="dg-t"><b>알림 메일</b><small>조건에 맞는 데이터의 관계자에게</small></div></div>
+<div class="dg-node c-green sm"><i class="dg-i i-warn"></i><div class="dg-t"><b>안부 확인</b><small>조건에 맞는 지진이 있을 때</small></div></div>
+</div>
+</div>
+<div class="dg-row">
+<div class="dg-node c-green h"><i class="dg-i i-check"></i><div class="dg-t"><b>웹 서버와 같은 사용자로 실행한다</b><span class="dg-chips"><span>좋은 예</span></span><small>예: Ubuntu는 www-data</small><small>임대 서버는 자신의 사용자</small></div></div>
+<div class="dg-node c-red h"><i class="dg-i i-warn"></i><div class="dg-t"><b>다른 사용자로 실행한다</b><span class="dg-chips"><span>나쁜 예</span></span><small>화면 쪽에서 로그 등의 파일에 쓸 수 없게 될 수 있다</small></div></div>
+</div>
+<figcaption style="word-break:keep-all">서버에서 설정하는 것은 "매분 Exment를 부르는 것"뿐입니다. 언제 무엇을 실행할지는 Exment가 정합니다</figcaption>
+</figure>
+
 ### 설정 절차(Linux)
 웹 서버와 같은 사용자로 실행하십시오. 다른 사용자로 실행하면 화면 쪽에서 로그 등의 파일에 쓸 수 없게 될 수 있습니다. 예: Ubuntu는 `www-data`(`sudo crontab -u www-data -e`), 임대 서버는 자신의 사용자입니다.
 
@@ -104,6 +123,25 @@ where php
 | 로그 출력 | cron이나 작업 스케줄러에서 스케줄이 호출되고 있는지 |
 | 명령을 직접 실행 | 알림이나 백업의 설정 자체가 올바른지 |
 
+<figure class="dg" data-dg="cron_check" role="group" aria-label="잘 동작하지 않을 때의 확인 방법">
+<div class="dg-row">
+<div class="dg-node c-blue h main"><i class="dg-n corner">1</i><i class="dg-i i-file"></i><div class="dg-t"><b>로그를 출력한다</b><small>.env에 다음 줄을 추가한다</small><small>EXMENT_DEBUG_MODE_<wbr>SCHEDULE=true</small><small>storage/logs/laravel.log를 본다</small></div></div>
+</div>
+<div class="dg-arrow down" aria-hidden="true"></div>
+<div class="dg-row">
+<div class="dg-group c-red"><div class="dg-title"><i class="dg-i i-clock"></i>1분마다의 로그가 없다</div>
+<div class="dg-node c-red"><i class="dg-i i-gear"></i><div class="dg-t"><b>cron이나 작업 스케줄러의 설정을 다시 확인한다</b><small>Exment가 호출되지 않는다</small></div></div>
+</div>
+<div class="dg-group wide c-green"><div class="dg-title"><i class="dg-i i-check"></i>1분마다 로그가 나온다</div>
+<div class="dg-node c-blue"><i class="dg-n corner">2</i><i class="dg-i i-terminal"></i><div class="dg-t"><b>명령을 직접 실행한다</b><small>php artisan exment:schedule</small></div></div>
+<div class="dg-arrow down" aria-hidden="true"></div>
+<div class="dg-node c-amber"><i class="dg-i i-pencil"></i><div class="dg-t"><b>생각대로 동작하지 않는다</b><small>알림이나 백업의 설정을 다시 확인한다</small></div></div>
+</div>
+</div>
+<div class="dg-foot box" style="word-break:keep-all">명령을 직접 실행하면 조건에 맞는 알림은 실제로 보내지고, 백업도 실제로 시작됩니다. 영향이 적은 시간에 하십시오.</div>
+<figcaption style="word-break:keep-all">먼저 Exment가 매분 호출되는지 확인합니다. 호출되고 있으면 다음에 알림이나 백업의 설정을 확인합니다</figcaption>
+</figure>
+
 ### 로그 출력
 로그를 내면서 확인하는 것을 권장합니다.  
 v4.0.6에서 스케줄 실행을 위한 디버그 로그를 추가했습니다. 다음 절차로 확인하십시오.
@@ -121,21 +159,14 @@ EXMENT_DEBUG_MODE_SCHEDULE=true
 
 #### 출력 로그 내용
 
-- Exment schedule debug defined.  
-→아래 로그의 출력과 스케줄의 설정이 끝났을 때 나오는 로그입니다.  
-→이 로그가 나오지 않을 때는 스케줄의 정의나 호출이 올바르게 끝나지 않았을 수 있습니다. cron의 설정이나 작업 스케줄러의 설정을 다시 살펴보십시오.
+다음 표의 위에서부터 차례로 확인하십시오.
 
-- Exment schedule debug everyMinute called.  
-→매분 나오는 로그입니다. 스케줄의 정의가 올바르게 끝났으면 매분 나옵니다.  
-→이 로그가 나오지 않을 때는 스케줄의 정의나 호출이 올바르게 끝나지 않았을 수 있습니다. cron의 설정이나 작업 스케줄러의 설정을 다시 살펴보십시오.
-
-- Exment schedule debug hourly called.  
-→매시 0분에 나오는 로그입니다. 스케줄의 정의가 올바르게 끝났으면 매시 나옵니다.  
-Exment 본래의 스케줄 명령과 같은 정의입니다. 먼저 이 로그가 나오는지 확인하십시오.
-
-- Exment schedule command called.  
-→Exment의 스케줄 명령이 실행을 시작했을 때 나오는 로그입니다. 이 로그가 나오면 적어도 스케줄 명령은 올바르게 실행되고 있습니다.  
-이 로그가 나오는데도 알림이나 백업이 생각대로 실행되지 않을 때는 설정값을 다시 살펴보십시오.
+| 로그 | 나오는 때 | 확인할 것 |
+| --- | --- | --- |
+| `Exment schedule debug defined.` | 스케줄의 정의가 끝났을 때 | 나오지 않으면 스케줄이 올바르게 호출되지 않았을 수 있습니다. cron이나 작업 스케줄러의 설정을 다시 살펴보십시오 |
+| `Exment schedule debug everyMinute called.` | 매분 | 위와 같음 |
+| `Exment schedule debug hourly called.` | 매시 0분(Exment 본래의 스케줄 명령과 같은 정의) | 먼저 이 로그를 확인하십시오. 매시 나오면 스케줄은 올바르게 작동하고 있습니다 |
+| `Exment schedule command called.` | Exment의 스케줄 명령이 실행을 시작했을 때 | 이 로그가 나오는데도 알림이나 백업이 생각대로 실행되지 않으면 알림이나 백업의 설정값을 다시 살펴보십시오 |
 
 
 #### 주의점

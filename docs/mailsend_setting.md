@@ -23,6 +23,19 @@ To send emails, settings such as SMTP are needed. There are two ways to set it.
 | [Set from the screen (default)](/mailsend_setting?id=setting-method-set-from-the-screen) | You send emails by ordinary SMTP. Enter the SMTP settings on the System Setting screen |
 | [Set with a config file or the env file](/mailsend_setting?id=setting-method-set-with-config-file-or-env-file) | You send emails by a method that is not SMTP, such as Amazon SES. You edit setting files on the server and use composer. Note: for advanced users |
 
+<figure class="dg" data-dg="mail_choose" role="group" aria-label="How to choose the way to send mail">
+<div class="dg-row">
+<div class="dg-node c-green main"><i class="dg-i i-window"></i><div class="dg-t"><b>Ordinary mail server (SMTP)</b><span class="dg-chips"><span>Usual choice</span></span><small>Enter it on the System Setting screen</small><small>Host name, port, user name, password</small></div></div>
+<div class="dg-node c-blue"><i class="dg-i i-key"></i><div class="dg-t"><b>Microsoft 365, Google</b><small>OAuth 2.0, without a password</small><small>Turn it on in Feature management, then set it on the screen</small></div></div>
+<div class="dg-node c-gray"><i class="dg-i i-terminal"></i><div class="dg-t"><b>Amazon SES and others</b><span class="dg-chips"><span>For advanced users</span></span><small>A method that is not SMTP</small><small>Set it in .env on the server</small></div></div>
+</div>
+<div class="dg-arrow down" aria-hidden="true"></div>
+<div class="dg-row">
+<div class="dg-node c-teal h"><i class="dg-i i-mail"></i><div class="dg-t"><b>Send a test email</b><small>Check that it arrives</small></div></div>
+</div>
+<figcaption>Choose one that fits your mail service. In every case, check with a test email at the end</figcaption>
+</figure>
+
 ### Setting method-Set from the screen
 1. The system administrator opens "Settings: System" → "System Setting" and switches to [Detail Setting] with the button at the top right.
 2. In "System mail settings", enter the following items.
@@ -134,6 +147,21 @@ When the emails you send become junk mail, in many cases the "SPF record" settin
 
 ## Send test email
 With the settings above, you can send a test email, from the screen or by a command.
+
+<figure class="dg" data-dg="mail_test" role="group" aria-label="What to check before the test email">
+<div class="dg-row">
+<div class="dg-node c-green h"><i class="dg-i i-check"></i><div class="dg-t"><b>Match the port and the encryption format</b><span class="dg-chips"><span>Good</span></span><small>tls for 587</small><small>ssl for 465</small></div></div>
+<div class="dg-node c-red h"><i class="dg-i i-warn"></i><div class="dg-t"><b>The port and the encryption format do not match</b><span class="dg-chips"><span>Avoid</span></span><small>Example: ssl with 587. The test email may give an error</small></div></div>
+</div>
+<div class="dg-row">
+<div class="dg-node c-green h"><i class="dg-i i-check"></i><div class="dg-t"><b>Save, and then send the test email</b><span class="dg-chips"><span>Good</span></span><small>It is sent with the saved settings</small></div></div>
+<div class="dg-node c-red h"><i class="dg-i i-warn"></i><div class="dg-t"><b>Send the test email before you save</b><span class="dg-chips"><span>Avoid</span></span><small>Settings that are not saved are not used</small></div></div>
+</div>
+<div class="dg-row">
+<div class="dg-node c-amber h"><i class="dg-i i-mail"></i><div class="dg-t"><b>When there is no error but the mail does not arrive</b><small>Check the junk mail folder and the SPF record of the domain</small></div></div>
+</div>
+<figcaption>When the test email does not work, check these 3 points first</figcaption>
+</figure>
 
 ### Run from screen
 1. The system administrator opens [Detail Setting] of the System Setting screen.

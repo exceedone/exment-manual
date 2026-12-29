@@ -13,6 +13,29 @@ Exment를 명령으로 하나씩 수동으로 설치하는 절차입니다.
 
 <span class="red bold">3의 `.env` 변경은 반드시 4의 앞에 하십시오.</span>
 
+<figure class="dg" data-dg="manual_order" role="group" aria-label="수동 설치의 순서">
+<div class="dg-row">
+<div class="dg-node c-blue h"><i class="dg-n corner">1</i><i class="dg-i i-server"></i><div class="dg-t"><b>서버를 준비한다</b><small>웹 서버와 데이터베이스</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-blue h"><i class="dg-n corner">2</i><i class="dg-i i-terminal"></i><div class="dg-t"><b>Laravel 프로젝트를 만든다</b><small>composer 명령으로</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-amber h main"><i class="dg-n corner">3</i><i class="dg-i i-pencil"></i><div class="dg-t"><b>.env를 바꾼다</b><small>데이터베이스, 언어, 시간대</small></div></div>
+</div>
+<div class="dg-arrow down" aria-hidden="true"></div>
+<div class="dg-row">
+<div class="dg-node c-violet h"><i class="dg-n corner">4</i><i class="dg-i i-download"></i><div class="dg-t"><b>Exment를 설치한다</b><small>composer require</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-violet h"><i class="dg-n corner">5</i><i class="dg-i i-terminal"></i><div class="dg-t"><b>명령을 실행한다</b><small>php artisan exment:install 등</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-green h"><i class="dg-n corner">6</i><i class="dg-i i-check"></i><div class="dg-t"><b>초기 설정을 한다</b><small>브라우저에서</small></div></div>
+</div>
+<div class="dg-row">
+<div class="dg-node c-green h"><i class="dg-i i-check"></i><div class="dg-t"><b>3 다음에 4를 한다</b><span class="dg-chips"><span>좋은 예</span></span><small>.env의 데이터베이스 설정을 사용하는 것으로 바꾼 뒤에 Exment를 설치한다</small></div></div>
+<div class="dg-node c-red h"><i class="dg-i i-warn"></i><div class="dg-t"><b>3보다 먼저 4를 한다</b><span class="dg-chips"><span>나쁜 예</span></span><small>데이터베이스가 초깃값 sqlite 그대로여서 오류가 표시된다</small></div></div>
+</div>
+<figcaption style="word-break:keep-all">헷갈리기 쉬운 것은 3과 4의 순서입니다. .env는 반드시 Exment를 설치하기 전에 바꿉니다</figcaption>
+</figure>
+
 ## 주의점
 - 설치에서 오류가 나온 경우는 [문제 해결](/ko/troubleshooting)을 참조하십시오.
 - ※현재 대단히 죄송하지만, 설치 절차나 서버 구축에 대한 개별 문의는 받지 않고 있습니다. 개별 대응을 원하는 경우는 유상 지원을 신청하십시오.  

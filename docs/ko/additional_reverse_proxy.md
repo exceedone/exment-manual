@@ -18,6 +18,27 @@ Exment 쪽 설정과 리버스 프록시 서버 쪽 설정, 2가지를 합니다
 
 
 
+<figure class="dg" data-dg="proxy_shape" role="group" aria-label="리버스 프록시가 있을 때의 통신과 설정하는 곳">
+<div class="dg-row">
+<div class="dg-node c-teal"><i class="dg-i i-globe"></i><div class="dg-t"><b>브라우저</b><small>사용자의 PC·스마트폰</small></div></div>
+<div class="dg-arrow"><span>HTTPS</span></div>
+<div class="dg-node c-blue main"><i class="dg-i i-shield"></i><div class="dg-t"><b>리버스 프록시 서버</b><small>로드 밸런서, nginx 등</small></div></div>
+<div class="dg-arrow"><span>HTTP</span></div>
+<div class="dg-node c-violet main"><i class="dg-i i-server"></i><div class="dg-t"><b>웹 서버</b><small>Exment</small></div></div>
+</div>
+<div class="dg-row">
+<div class="dg-group c-blue"><div class="dg-title"><i class="dg-i i-shield"></i>리버스 프록시 쪽의 설정</div>
+<div class="dg-node c-blue"><i class="dg-i i-share"></i><div class="dg-t"><b>전달할 때 헤더 4개를 붙인다</b><small>X-Forwarded-Host: 연 호스트 이름</small><small>X-Forwarded-For: 사용자의 IP 주소</small><small>X-Forwarded-Proto: http 또는 https</small><small>X-Forwarded-Port: 포트</small></div></div>
+</div>
+<div class="dg-group c-violet"><div class="dg-title"><i class="dg-i i-gear"></i>Exment 쪽의 설정(.env)</div>
+<div class="dg-node c-violet sm"><i class="dg-i i-link"></i><div class="dg-t"><b>APP_URL</b><small>https://로 시작하는, 사용자가 여는 URL. "admin"은 필요 없음</small></div></div>
+<div class="dg-node c-violet sm"><i class="dg-i i-lock"></i><div class="dg-t"><b>ADMIN_HTTPS와 ADMIN_USE_APP_URL</b><small>둘 다 true로 한다</small></div></div>
+<div class="dg-node c-violet sm"><i class="dg-i i-check"></i><div class="dg-t"><b>ADMIN_TRUST_PROXY_IPS</b><small>리버스 프록시 서버의 IP 주소</small></div></div>
+</div>
+</div>
+<figcaption style="word-break:keep-all">웹 서버에 도착하는 통신은 HTTP이므로, "사용자는 https로 열고 있다"는 것을 양쪽 설정으로 Exment에 알립니다</figcaption>
+</figure>
+
 ### 설정 절차 - Exment
 
 - .env 파일을 고칩니다.

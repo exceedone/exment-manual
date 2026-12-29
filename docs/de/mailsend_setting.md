@@ -23,6 +23,18 @@ Beispiele:
     - [In der config-Datei oder env-Datei einstellen](/de/mailsend_setting?id=Einstellung-in-der-config-Datei-oder-env-Datei):  
     Für den Versand auf anderen Wegen als SMTP, zum Beispiel Amazon SES. Sie ändern Konfigurationsdateien auf dem Server oder nutzen composer. ※Für Fortgeschrittene.
 
+<figure class="dg" data-dg="mail_choose" role="group" aria-label="So wählen Sie den Versandweg für E-Mails">
+<div class="dg-row">
+<div class="dg-node c-green main"><i class="dg-i i-window"></i><div class="dg-t"><b>Normaler Mailserver (SMTP)</b><span class="dg-chips"><span>Standard</span></span><small>Eingabe im Bildschirm der Systemeinstellungen</small></div></div>
+<div class="dg-node c-gray"><i class="dg-i i-terminal"></i><div class="dg-t"><b>Amazon SES usw.</b><span class="dg-chips"><span>Für Fortgeschrittene</span></span><small>Anderer Weg als SMTP</small><small>Einstellung in der .env auf dem Server</small></div></div>
+</div>
+<div class="dg-arrow down" aria-hidden="true"></div>
+<div class="dg-row">
+<div class="dg-node c-teal h"><i class="dg-i i-mail"></i><div class="dg-t"><b>Test-E-Mail senden</b><small>Prüfen, dass sie ankommt</small></div></div>
+</div>
+<figcaption>Wählen Sie den Weg, der zu Ihrem E-Mail-Dienst passt. Prüfen Sie in jedem Fall zum Schluss mit einer Test-E-Mail</figcaption>
+</figure>
+
 ### Einstellung am Bildschirm
 - Der Systemadministrator öffnet den Bildschirm der Systemeinstellungen.
 
@@ -69,6 +81,17 @@ MAIL_FROM_NAME=(Name, der als Absender angezeigt wird)
 ## Test-E-Mail senden
 - Mit den Einstellungen oben können Sie eine Test-E-Mail senden.  
 Das geht am Bildschirm und per Befehl.
+
+<figure class="dg" data-dg="mail_test" role="group" aria-label="Vor der Test-E-Mail prüfen">
+<div class="dg-row">
+<div class="dg-node c-green h"><i class="dg-i i-check"></i><div class="dg-t"><b>Erst speichern, dann die Test-E-Mail senden</b><span class="dg-chips"><span>Richtig</span></span><small>Gesendet wird mit den gespeicherten Einstellungen</small></div></div>
+<div class="dg-node c-red h"><i class="dg-i i-warn"></i><div class="dg-t"><b>Die Test-E-Mail vor dem Speichern senden</b><span class="dg-chips"><span>Vermeiden</span></span><small>Nicht gespeicherte Einstellungen werden nicht verwendet</small></div></div>
+</div>
+<div class="dg-row">
+<div class="dg-node c-amber h"><i class="dg-i i-mail"></i><div class="dg-t"><b>Kein Fehler, aber die E‑Mail kommt nicht an</b><small>Spam-Ordner und SPF-Eintrag der Domain prüfen</small></div></div>
+</div>
+<figcaption>Wenn die Test-E-Mail nicht klappt, prüfen Sie zuerst diese 2 Punkte</figcaption>
+</figure>
 
 ### Am Bildschirm ausführen
 - Der Systemadministrator öffnet den Bildschirm der Systemeinstellungen.

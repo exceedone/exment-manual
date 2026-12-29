@@ -10,6 +10,25 @@ Task schedule được dùng cho các việc sau.
 - Khi dùng công cụ tìm kiếm toàn văn (Meilisearch), tự động sửa sự khác biệt giữa cơ sở dữ liệu và chỉ mục mỗi ngày 1 lần (lệnh "exment:meili-reconcile").  
 ※Chỉ khi "MEILISEARCH_REPAIR_ENABLED" là true thì mới được chạy vào giờ của "MEILISEARCH_REPAIR_AT". Chi tiết vui lòng xem [trang công cụ tìm kiếm toàn văn (Meilisearch)](/vi/additional_meilisearch).
 
+<figure class="dg" data-dg="cron_how" role="group" aria-label="Cách hoạt động của task schedule">
+<div class="dg-row">
+<div class="dg-node c-blue"><i class="dg-i i-clock"></i><div class="dg-t"><b>Bộ hẹn giờ của máy chủ</b><small>Linux: cron</small><small>Windows: Task Scheduler</small></div></div>
+<div class="dg-arrow"><span>Mỗi phút<em>schedule:run</em></span></div>
+<div class="dg-node c-violet main"><i class="dg-i i-box"></i><div class="dg-t"><b>Exment</b><small>Kiểm tra xem bây giờ có xử lý nào cần chạy không</small></div></div>
+<div class="dg-arrow"><span>Vào giờ đã định</span></div>
+<div class="dg-col wide">
+<div class="dg-node c-green sm"><i class="dg-i i-data"></i><div class="dg-t"><b>Sao lưu tự động</b><small>Mỗi ngày vào giờ đã định</small></div></div>
+<div class="dg-node c-green sm"><i class="dg-i i-bell"></i><div class="dg-t"><b>Email thông báo</b><small>Gửi cho người liên quan đến dữ liệu khớp điều kiện</small></div></div>
+<div class="dg-node c-green sm"><i class="dg-i i-warn"></i><div class="dg-t"><b>Xác nhận an toàn</b><small>Khi có động đất khớp điều kiện</small></div></div>
+</div>
+</div>
+<div class="dg-row">
+<div class="dg-node c-green h"><i class="dg-i i-check"></i><div class="dg-t"><b>Chạy bằng cùng người dùng với máy chủ web</b><span class="dg-chips"><span>Nên</span></span><small>Ví dụ: Ubuntu là www-data</small><small>Máy chủ thuê: người dùng của chính bạn</small></div></div>
+<div class="dg-node c-red h"><i class="dg-i i-warn"></i><div class="dg-t"><b>Chạy bằng người dùng khác</b><span class="dg-chips"><span>Không nên</span></span><small>Phía màn hình web có thể không ghi được vào các tệp như log</small></div></div>
+</div>
+<figcaption>Trên máy chủ chỉ cần đặt “gọi Exment mỗi phút”. Chạy gì và khi nào là do Exment quyết định</figcaption>
+</figure>
+
 ### Các bước thiết lập (Linux)
 Hãy chạy bằng cùng người dùng với máy chủ web. Nếu chạy bằng người dùng khác, phía màn hình web có thể không ghi được vào các tệp như log. Ví dụ: Ubuntu là `www-data` (`sudo crontab -u www-data -e`), máy chủ thuê là người dùng của chính bạn.
 
@@ -104,6 +123,25 @@ Khi không hoạt động tốt, hãy dùng 2 cách sau để xác định nguy�
 | Xuất log | Schedule có được gọi từ cron hoặc Task Scheduler hay không |
 | Chạy lệnh trực tiếp | Bản thân thiết lập thông báo và sao lưu có đúng hay không |
 
+<figure class="dg" data-dg="cron_check" role="group" aria-label="Cách kiểm tra khi không hoạt động">
+<div class="dg-row">
+<div class="dg-node c-blue h main"><i class="dg-n corner">1</i><i class="dg-i i-file"></i><div class="dg-t"><b>Xuất log</b><small>Thêm dòng sau vào .env</small><small>EXMENT_DEBUG_MODE_<wbr>SCHEDULE=true</small><small>Xem storage/logs/laravel.log</small></div></div>
+</div>
+<div class="dg-arrow down" aria-hidden="true"></div>
+<div class="dg-row">
+<div class="dg-group c-red"><div class="dg-title"><i class="dg-i i-clock"></i>Không có log mỗi phút</div>
+<div class="dg-node c-red"><i class="dg-i i-gear"></i><div class="dg-t"><b>Xem lại thiết lập cron hoặc Task Scheduler</b><small>Exment không được gọi</small></div></div>
+</div>
+<div class="dg-group wide c-green"><div class="dg-title"><i class="dg-i i-check"></i>Có log mỗi phút</div>
+<div class="dg-node c-blue"><i class="dg-n corner">2</i><i class="dg-i i-terminal"></i><div class="dg-t"><b>Chạy lệnh trực tiếp</b><small>php artisan exment:schedule</small></div></div>
+<div class="dg-arrow down" aria-hidden="true"></div>
+<div class="dg-node c-amber"><i class="dg-i i-pencil"></i><div class="dg-t"><b>Không chạy như mong muốn</b><small>Xem lại thiết lập thông báo hoặc sao lưu</small></div></div>
+</div>
+</div>
+<div class="dg-foot box">Khi chạy lệnh trực tiếp, các thông báo trùng khớp sẽ được gửi thật và việc sao lưu cũng bắt đầu thật. Hãy chạy vào thời gian ít ảnh hưởng đến người dùng.</div>
+<figcaption>Trước tiên kiểm tra Exment có được gọi mỗi phút không. Nếu có, kiểm tra tiếp thiết lập thông báo hoặc sao lưu</figcaption>
+</figure>
+
 ### Xuất log
 Nên vừa xuất log vừa kiểm tra.  
 Từ v4.0.6, đã thêm log debug cho việc chạy schedule. Hãy kiểm tra theo các bước sau.
@@ -121,21 +159,14 @@ Nếu thiết lập task schedule đúng, log sẽ được ghi mỗi phút.
 
 #### Nội dung log được xuất
 
-- Exment schedule debug defined.  
-→Là log được ghi khi đã thiết lập xong việc xuất các log bên dưới và schedule.  
-→Khi log này không được ghi, có thể việc định nghĩa hoặc gọi schedule chưa kết thúc đúng. Hãy xem lại thiết lập cron hoặc thiết lập Task Scheduler.
+Hãy kiểm tra lần lượt từ trên xuống theo bảng sau.
 
-- Exment schedule debug everyMinute called.  
-→Là log được ghi mỗi phút. Nếu việc định nghĩa schedule kết thúc đúng thì log được ghi mỗi phút.  
-→Khi log này không được ghi, có thể việc định nghĩa hoặc gọi schedule chưa kết thúc đúng. Hãy xem lại thiết lập cron hoặc thiết lập Task Scheduler.
-
-- Exment schedule debug hourly called.  
-→Là log được ghi vào phút 0 của mỗi giờ. Nếu việc định nghĩa schedule kết thúc đúng thì log được ghi mỗi giờ.  
-Có cùng định nghĩa với lệnh schedule thật của Exment. Trước tiên, hãy kiểm tra xem log này có được ghi không.
-
-- Exment schedule command called.  
-→Là log được ghi khi lệnh schedule của Exment bắt đầu chạy. Nếu log này được ghi thì ít nhất lệnh schedule đã được chạy đúng.  
-Khi log này được ghi mà thông báo hoặc sao lưu không chạy như mong muốn, hãy xem lại các giá trị thiết lập.
+| Log | Khi nào được ghi | Điều cần kiểm tra |
+| --- | --- | --- |
+| `Exment schedule debug defined.` | Khi việc định nghĩa schedule kết thúc | Nếu không được ghi, có thể schedule chưa được gọi đúng. Hãy xem lại thiết lập cron hoặc Task Scheduler |
+| `Exment schedule debug everyMinute called.` | Mỗi phút | Như trên |
+| `Exment schedule debug hourly called.` | Phút 0 của mỗi giờ (cùng định nghĩa với lệnh schedule thật của Exment) | Trước tiên hãy tìm log này. Nếu được ghi mỗi giờ thì schedule đang hoạt động đúng |
+| `Exment schedule command called.` | Khi lệnh schedule của Exment bắt đầu chạy | Khi log này được ghi mà thông báo hoặc sao lưu không chạy như mong muốn, hãy xem lại thiết lập của thông báo hoặc sao lưu |
 
 
 #### Lưu ý

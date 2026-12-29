@@ -1,4 +1,4 @@
-# Xây dựng môi trường bằng XAMPP
+# Xây dựng môi trường bằng XAMPP (Windows)
 Đây là các bước dùng XAMPP để tạo môi trường chạy Exment trên máy tính Windows.  
 XAMPP là phần mềm cài được PHP, Apache và MySQL cùng một lúc. Chúng tôi khuyên dùng khi tạo môi trường phát triển từ đầu.
 

@@ -1,4 +1,4 @@
-# XAMPPによる環境構築
+# XAMPPによる環境構築（Windows）
 XAMPP を使用して、Windows のパソコンに Exment の動作環境を構築する手順です。  
 XAMPP は、PHP・Apache・MySQL を一括でインストールできるソフトウェアです。開発用の環境を一から構築する場合におすすめします。
 

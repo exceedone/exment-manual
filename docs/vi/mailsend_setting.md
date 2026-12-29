@@ -23,6 +23,18 @@ Ví dụ:
     - [Thiết lập bằng tệp config hoặc tệp env](/vi/mailsend_setting?id=cách-thiết-lập-thiết-lập-bằng-tệp-config-hoặc-tệp-env):  
     Dùng khi gửi email bằng cách không phải SMTP, như Amazon SES. Bạn sửa tệp thiết lập trên máy chủ hoặc dùng composer. ※Dành cho người dùng nâng cao.
 
+<figure class="dg" data-dg="mail_choose" role="group" aria-label="Cách chọn phương pháp gửi email">
+<div class="dg-row">
+<div class="dg-node c-green main"><i class="dg-i i-window"></i><div class="dg-t"><b>Máy chủ email thông thường (SMTP)</b><span class="dg-chips"><span>Thường dùng</span></span><small>Nhập trên màn hình thiết lập hệ thống</small></div></div>
+<div class="dg-node c-gray"><i class="dg-i i-terminal"></i><div class="dg-t"><b>Amazon SES, v.v.</b><span class="dg-chips"><span>Cho người dùng nâng cao</span></span><small>Cách không phải SMTP</small><small>Thiết lập trong .env trên máy chủ</small></div></div>
+</div>
+<div class="dg-arrow down" aria-hidden="true"></div>
+<div class="dg-row">
+<div class="dg-node c-teal h"><i class="dg-i i-mail"></i><div class="dg-t"><b>Gửi email thử</b><small>Kiểm tra email có đến không</small></div></div>
+</div>
+<figcaption>Chọn một cách phù hợp với dịch vụ email bạn dùng. Cách nào cũng kiểm tra bằng email thử ở cuối</figcaption>
+</figure>
+
 ### Cách thiết lập-Thiết lập từ màn hình
 - Quản trị viên hệ thống mở màn hình thiết lập hệ thống.
 
@@ -69,6 +81,17 @@ MAIL_FROM_NAME=(tên hiển thị của người gửi)
 ## Gửi email thử nghiệm
 - Với thiết lập ở trên, bạn gửi được email thử.  
 Gửi được từ màn hình hoặc bằng lệnh.
+
+<figure class="dg" data-dg="mail_test" role="group" aria-label="Những điều cần kiểm tra trước khi gửi email thử">
+<div class="dg-row">
+<div class="dg-node c-green h"><i class="dg-i i-check"></i><div class="dg-t"><b>Lưu rồi mới gửi email thử</b><span class="dg-chips"><span>Nên</span></span><small>Email được gửi bằng thiết lập đã lưu</small></div></div>
+<div class="dg-node c-red h"><i class="dg-i i-warn"></i><div class="dg-t"><b>Gửi email thử khi chưa lưu</b><span class="dg-chips"><span>Không nên</span></span><small>Thiết lập chưa lưu sẽ không được dùng</small></div></div>
+</div>
+<div class="dg-row">
+<div class="dg-node c-amber h"><i class="dg-i i-mail"></i><div class="dg-t"><b>Không báo lỗi nhưng email không đến</b><small>Kiểm tra thư mục thư rác và bản ghi SPF của tên miền</small></div></div>
+</div>
+<figcaption>Khi email thử không thành công, hãy kiểm tra 2 điểm này trước</figcaption>
+</figure>
 
 ### Thực hiện từ màn hình
 - Quản trị viên hệ thống mở màn hình thiết lập hệ thống.

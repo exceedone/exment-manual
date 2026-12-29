@@ -10,6 +10,25 @@
 - 全文検索エンジン(Meilisearch)を使用している場合に、データベースとインデックスの差異を1日1回自動で修復する(「exment:meili-reconcile」コマンド)。  
 ※「MEILISEARCH_REPAIR_ENABLED」がtrueの場合のみ、「MEILISEARCH_REPAIR_AT」の時刻に実行されます。詳しくは、[全文検索エンジン(Meilisearch)のページ](/ja/additional_meilisearch)をご覧ください。
 
+<figure class="dg" data-dg="cron_how" role="group" aria-label="タスクスケジュールのしくみ">
+<div class="dg-row">
+<div class="dg-node c-blue"><i class="dg-i i-clock"></i><div class="dg-t"><b>サーバーのタイマー</b><small>Linux：cron</small><small>Windows：タスク スケジューラ</small></div></div>
+<div class="dg-arrow"><span>毎分<em>schedule:run</em></span></div>
+<div class="dg-node c-violet main"><i class="dg-i i-box"></i><div class="dg-t"><b>Exment</b><small>今、実行する処理があるかを確認する</small></div></div>
+<div class="dg-arrow"><span>決まった時刻に</span></div>
+<div class="dg-col wide">
+<div class="dg-node c-green sm"><i class="dg-i i-data"></i><div class="dg-t"><b>自動バックアップ</b><small>毎日、決まった時刻に</small></div></div>
+<div class="dg-node c-green sm"><i class="dg-i i-bell"></i><div class="dg-t"><b>通知のメール</b><small>条件に合うデータの関係者へ</small></div></div>
+<div class="dg-node c-green sm"><i class="dg-i i-warn"></i><div class="dg-t"><b>安否確認</b><small>条件に合う地震があったとき</small></div></div>
+</div>
+</div>
+<div class="dg-row">
+<div class="dg-node c-green h"><i class="dg-i i-check"></i><div class="dg-t"><b>Web サーバーと同じユーザーで動かす</b><span class="dg-chips"><span>よい</span></span><small>例：Ubuntu は www-data</small><small>レンタルサーバーは、ご自分のユーザー</small></div></div>
+<div class="dg-node c-red h"><i class="dg-i i-warn"></i><div class="dg-t"><b>ちがうユーザーで動かす</b><span class="dg-chips"><span>よくない</span></span><small>ログなどのファイルに、画面の側から書き込めなくなることがある</small></div></div>
+</div>
+<figcaption style="word-break:keep-all;overflow-wrap:anywhere">サーバーで設定するのは「毎分、<wbr>Exment を呼び出すこと」だけです。<wbr>いつ何を実行するかは、<wbr>Exment が決めます</figcaption>
+</figure>
+
 ### 設定手順(Linux)
 Web サーバーと同じユーザーで動かしてください。ちがうユーザーで動かすと、ログなどのファイルに、画面の側から書きこめなくなることがあります。例：Ubuntu は `www-data`（`sudo crontab -u www-data -e`）、レンタルサーバーはご自分のユーザーです。
 
@@ -104,6 +123,25 @@ where php
 | ログ出力 | cron やタスク スケジューラから、スケジュールが呼び出されているか |
 | 直接コマンドを実行 | 通知やバックアップの設定自体が正しいか |
 
+<figure class="dg" data-dg="cron_check" role="group" aria-label="うまく動作しないときの調べ方">
+<div class="dg-row">
+<div class="dg-node c-blue h main"><i class="dg-n corner">1</i><i class="dg-i i-file"></i><div class="dg-t"><b>ログを出力する</b><small>.env に、次の行を追加する</small><small>EXMENT_DEBUG_MODE_<wbr>SCHEDULE=true</small><small>storage/logs/laravel.log を見る</small></div></div>
+</div>
+<div class="dg-arrow down" aria-hidden="true"></div>
+<div class="dg-row">
+<div class="dg-group c-red"><div class="dg-title"><i class="dg-i i-clock"></i>1 分ごとのログが出ない</div>
+<div class="dg-node c-red"><i class="dg-i i-gear"></i><div class="dg-t"><b>cron やタスク スケジューラの設定を見直す</b><small>Exment が呼び出されていない</small></div></div>
+</div>
+<div class="dg-group wide c-green"><div class="dg-title"><i class="dg-i i-check"></i>1 分ごとのログが出る</div>
+<div class="dg-node c-blue"><i class="dg-n corner">2</i><i class="dg-i i-terminal"></i><div class="dg-t"><b>コマンドを直接実行する</b><small>php artisan exment:schedule</small></div></div>
+<div class="dg-arrow down" aria-hidden="true"></div>
+<div class="dg-node c-amber"><i class="dg-i i-pencil"></i><div class="dg-t"><b>想定どおりに動作しない</b><small>通知やバックアップの設定を見直す</small></div></div>
+</div>
+</div>
+<div class="dg-foot box" style="word-break:keep-all;overflow-wrap:anywhere">コマンドを直接実行すると、<wbr>条件に合う通知は本当に送信され、<wbr>バックアップも本当に始まります。<wbr>影響の少ない時間に行ってください。</div>
+<figcaption style="word-break:keep-all;overflow-wrap:anywhere">はじめに、<wbr>Exment が毎分呼び出されているかを確認します。<wbr>呼び出されていれば、<wbr>次に、<wbr>通知やバックアップの設定を確認します</figcaption>
+</figure>
+
 ### ログ出力
 ログを出力して確認することをおすすめします。  
 v4.0.6 で、スケジュール実行用のデバッグログを追加しました。次の手順で確認してください。
@@ -121,21 +159,14 @@ EXMENT_DEBUG_MODE_SCHEDULE=true
 
 #### 出力ログ内容
 
-- Exment schedule debug defined.  
-→以下のログの出力と、スケジュールの設定が完了したときに出力されるログです。  
-→このログが出力されない場合は、スケジュールの定義や呼び出しが正しく完了していない可能性があります。cron やタスク スケジューラの設定を見直してください。
+次の表の上から順に確認してください。
 
-- Exment schedule debug everyMinute called.  
-→毎分出力されるログです。スケジュールの定義が正しく完了していれば、毎分出力されます。  
-→このログが出力されない場合は、スケジュールの定義や呼び出しが正しく完了していない可能性があります。cron やタスク スケジューラの設定を見直してください。
-
-- Exment schedule debug hourly called.  
-→毎時 0 分に出力されるログです。スケジュールの定義が正しく完了していれば、毎時出力されます。  
-Exment 本来のスケジュールコマンドと同じ定義です。まずは、このログが出力されているかを確認してください。
-
-- Exment schedule command called.  
-→Exment のスケジュールコマンドの実行開始時に出力されるログです。このログが出力されていれば、少なくともスケジュールコマンドは正しく実行されています。  
-このログが出力されているのに、通知やバックアップが想定どおりに実行されない場合は、設定値を見直してください。
+| ログ | 出力されるとき | 確認すること |
+| --- | --- | --- |
+| `Exment schedule debug defined.` | スケジュールの定義が完了したとき | 出力されない場合は、スケジュールが正しく呼び出されていない可能性があります。cron やタスク スケジューラの設定を見直してください |
+| `Exment schedule debug everyMinute called.` | 毎分 | 同上 |
+| `Exment schedule debug hourly called.` | 毎時 0 分（Exment 本来のスケジュールコマンドと同じ定義） | まず、このログを確認してください。毎時出力されていれば、スケジュールは正しく動作しています |
+| `Exment schedule command called.` | Exment のスケジュールコマンドの実行を開始したとき | このログが出力されているのに、通知やバックアップが想定どおりに実行されない場合は、通知やバックアップの設定値を見直してください |
 
 
 #### 注意点

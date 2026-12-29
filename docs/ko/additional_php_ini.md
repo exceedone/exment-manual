@@ -12,6 +12,18 @@ PHP의 설정값을 바꾸는 절차입니다. 다음 4가지를 바꿀 수 있�
 바꾸는 방법은 아래의 "[설정 방법](/ko/additional_php_ini?id=설정-방법)"을 참조하십시오.
 
 
+<figure class="dg" data-dg="phpini_which" role="group" aria-label="곤란한 점에서 바꿀 설정을 고르는 그림">
+<div class="dg-row">
+<div class="dg-node c-amber h"><i class="dg-i i-upload"></i><div class="dg-t"><b>큰 파일을 업로드할 수 없다</b><span class="dg-chips"><span>upload_max_filesize와 post_max_size</span></span><small>파일 1개의 상한과 전송 전체의 상한</small></div></div>
+<div class="dg-node c-amber h"><i class="dg-i i-clock"></i><div class="dg-t"><b>가져오기나 백업이 도중에 멈춘다</b><span class="dg-chips"><span>max_execution_time</span></span><small>처리를 끊기까지의 시간</small></div></div>
+</div>
+<div class="dg-row">
+<div class="dg-node c-amber h"><i class="dg-i i-form"></i><div class="dg-t"><b>항목이 많은 화면에서 저장이 올바르게 되지 않는다</b><span class="dg-chips"><span>max_input_vars</span></span><small>한 번에 보낼 수 있는 항목의 수</small></div></div>
+<div class="dg-node c-amber h"><i class="dg-i i-server"></i><div class="dg-t"><b>PHP가 쓰는 메모리를 늘리고 싶다</b><span class="dg-chips"><span>memory_limit</span></span><small>너무 크게 하면 서버의 동작에 영향을 줄 수 있다</small></div></div>
+</div>
+<figcaption style="word-break:keep-all">곤란한 점에 맞는 설정만 바꿉니다. 바꾼 뒤에는 서버를 다시 시작합니다</figcaption>
+</figure>
+
 #### 파일 업로드 최대 크기 변경
 Exment에는 화면에서 파일을 업로드하는 기능이 있습니다.  
 업로드할 수 있는 파일의 크기에는 서버마다 상한이 있습니다.  
@@ -41,6 +53,23 @@ PHP의 타임아웃 시간(처리를 중단할 때까지의 시간)을 바꿉니
 ## 설정 방법
 설정 방법 1과 2 중 하나로 설정하십시오.
 
+
+<figure class="dg" data-dg="phpini_way" role="group" aria-label="설정 방법의 선택">
+<div class="dg-row">
+<div class="dg-group c-green"><div class="dg-title"><i class="dg-i i-file"></i>설정 방법 1: php.ini</div>
+<div class="dg-node c-green main"><i class="dg-i i-server"></i><div class="dg-t"><b>PHP의 설정 파일을 바꾼다</b><small>PHP-FPM 등의 서버에서는 이쪽을 사용한다</small></div></div>
+</div>
+<div class="dg-group c-gray"><div class="dg-title"><i class="dg-i i-file"></i>설정 방법 2: public/.htaccess</div>
+<div class="dg-node c-gray"><i class="dg-i i-server"></i><div class="dg-t"><b>Apache가 PHP를 모듈로 실행할 때만</b><small>mod_php의 경우</small></div></div>
+<div class="dg-node c-red"><i class="dg-i i-warn"></i><div class="dg-t"><b>PHP-FPM 등에서 쓰면 500 오류가 날 수 있다</b><span class="dg-chips"><span>나쁜 예</span></span><small>추가한 줄을 지우면 원래대로 돌아간다</small></div></div>
+</div>
+</div>
+<div class="dg-arrow down" aria-hidden="true"></div>
+<div class="dg-row">
+<div class="dg-node c-blue h main"><i class="dg-i i-update"></i><div class="dg-t"><b>서버를 다시 시작한다</b><small>어느 방법이든 마지막에 한다</small></div></div>
+</div>
+<figcaption style="word-break:keep-all">둘 중 한 가지 방법으로 설정합니다</figcaption>
+</figure>
 
 ### 설정 방법 1 php.ini 수정
 

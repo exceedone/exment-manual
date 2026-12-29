@@ -13,6 +13,29 @@
 
 <span class="red bold">Việc sửa `.env` ở mục 3 nhất định phải làm trước mục 4.</span>
 
+<figure class="dg" data-dg="manual_order" role="group" aria-label="Thứ tự cài đặt thủ công">
+<div class="dg-row">
+<div class="dg-node c-blue h"><i class="dg-n corner">1</i><i class="dg-i i-server"></i><div class="dg-t"><b>Chuẩn bị máy chủ</b><small>Máy chủ Web và cơ sở dữ liệu</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-blue h"><i class="dg-n corner">2</i><i class="dg-i i-terminal"></i><div class="dg-t"><b>Tạo dự án Laravel</b><small>Bằng lệnh composer</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-amber h main"><i class="dg-n corner">3</i><i class="dg-i i-pencil"></i><div class="dg-t"><b>Sửa .env</b><small>Cơ sở dữ liệu, ngôn ngữ, múi giờ</small></div></div>
+</div>
+<div class="dg-arrow down" aria-hidden="true"></div>
+<div class="dg-row">
+<div class="dg-node c-violet h"><i class="dg-n corner">4</i><i class="dg-i i-download"></i><div class="dg-t"><b>Cài Exment</b><small>composer require</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-violet h"><i class="dg-n corner">5</i><i class="dg-i i-terminal"></i><div class="dg-t"><b>Chạy lệnh</b><small>php artisan exment:install, v.v.</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-green h"><i class="dg-n corner">6</i><i class="dg-i i-check"></i><div class="dg-t"><b>Thiết lập ban đầu</b><small>Trên trình duyệt</small></div></div>
+</div>
+<div class="dg-row">
+<div class="dg-node c-green h"><i class="dg-i i-check"></i><div class="dg-t"><b>Làm bước 4 sau bước 3</b><span class="dg-chips"><span>Nên</span></span><small>Đổi cơ sở dữ liệu trong .env sang loại bạn dùng rồi mới cài Exment</small></div></div>
+<div class="dg-node c-red h"><i class="dg-i i-warn"></i><div class="dg-t"><b>Làm bước 4 trước bước 3</b><span class="dg-chips"><span>Không nên</span></span><small>Cơ sở dữ liệu vẫn là giá trị ban đầu sqlite nên lỗi sẽ hiển thị</small></div></div>
+</div>
+<figcaption>Dễ nhầm nhất là thứ tự bước 3 và 4. Luôn sửa .env trước khi cài Exment</figcaption>
+</figure>
+
 ## Lưu ý
 - Nếu xảy ra lỗi khi cài đặt, vui lòng tham khảo [Xử lý sự cố](/vi/troubleshooting).
 - ※ Rất xin lỗi, hiện tại chúng tôi không nhận các câu hỏi riêng về các bước cài đặt và việc xây dựng máy chủ. Nếu muốn được hỗ trợ riêng, vui lòng dùng dịch vụ hỗ trợ có phí.

@@ -12,6 +12,18 @@ Hier steht, wie Sie die Einstellungswerte von PHP ändern. Sie können die folge
 Wie Sie die Werte ändern, steht unten unter „[Einstellung](/de/additional_php_ini?id=Einstellung)“.
 
 
+<figure class="dg" data-dg="phpini_which" role="group" aria-label="Einstellung nach dem Problem auswählen">
+<div class="dg-row">
+<div class="dg-node c-amber h"><i class="dg-i i-upload"></i><div class="dg-t"><b>Große Dateien lassen sich nicht hochladen</b><span class="dg-chips"><span>upload_max_filesize und post_max_size</span></span><small>Grenze für eine Datei und für die ganze Übertragung</small></div></div>
+<div class="dg-node c-amber h"><i class="dg-i i-clock"></i><div class="dg-t"><b>Import oder Sicherung bricht mittendrin ab</b><span class="dg-chips"><span>max_execution_time</span></span><small>Zeit, nach der eine Verarbeitung abgebrochen wird</small></div></div>
+</div>
+<div class="dg-row">
+<div class="dg-node c-amber h"><i class="dg-i i-form"></i><div class="dg-t"><b>Bildschirme mit vielen Feldern werden nicht richtig gespeichert</b><span class="dg-chips"><span>max_input_vars</span></span><small>Zahl der Felder, die auf einmal gesendet werden können</small></div></div>
+<div class="dg-node c-amber h"><i class="dg-i i-server"></i><div class="dg-t"><b>PHP soll mehr Speicher verwenden</b><span class="dg-chips"><span>memory_limit</span></span><small>Ein zu großer Wert kann den Server beeinträchtigen</small></div></div>
+</div>
+<figcaption>Ändern Sie nur die Einstellung, die zum Problem passt. Starten Sie danach den Server neu</figcaption>
+</figure>
+
 #### Maximale Größe für den Datei-Upload ändern
 Exment hat eine Funktion, mit der Sie im Bildschirm Dateien hochladen.  
 Für die Größe der Dateien, die sich hochladen lassen, gibt es je Server eine Obergrenze.  
@@ -41,6 +53,23 @@ Wenn in einem Bildschirm zur Dateneingabe die Anzahl der Felder die Obergrenze �
 ## Einstellung
 Nehmen Sie die Einstellung mit Methode 1 oder Methode 2 vor.
 
+
+<figure class="dg" data-dg="phpini_way" role="group" aria-label="So wählen Sie die Methode">
+<div class="dg-row">
+<div class="dg-group c-green"><div class="dg-title"><i class="dg-i i-file"></i>Methode 1: php.ini</div>
+<div class="dg-node c-green main"><i class="dg-i i-server"></i><div class="dg-t"><b>Einstellungsdatei von PHP ändern</b><small>Für Server mit PHP-FPM o. Ä. diese Methode verwenden</small></div></div>
+</div>
+<div class="dg-group c-gray"><div class="dg-title"><i class="dg-i i-file"></i>Methode 2: public/.htaccess</div>
+<div class="dg-node c-gray"><i class="dg-i i-server"></i><div class="dg-t"><b>Nur wenn Apache PHP als Modul ausführt</b><small>Bei mod_php</small></div></div>
+<div class="dg-node c-red"><i class="dg-i i-warn"></i><div class="dg-t"><b>Mit PHP-FPM o. Ä. kann ein Fehler 500 auftreten</b><span class="dg-chips"><span>Vermeiden</span></span><small>Die hinzugefügten Zeilen wieder löschen</small></div></div>
+</div>
+</div>
+<div class="dg-arrow down" aria-hidden="true"></div>
+<div class="dg-row">
+<div class="dg-node c-blue h main"><i class="dg-i i-update"></i><div class="dg-t"><b>Server neu starten</b><small>Bei beiden Methoden der letzte Schritt</small></div></div>
+</div>
+<figcaption>Verwenden Sie eine der beiden Methoden</figcaption>
+</figure>
 
 ### Methode 1: php.ini ändern
 

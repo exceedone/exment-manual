@@ -144,6 +144,23 @@ net start MySQL84
 | 装有 MySQL5.7 | “已有 MySQL5.7 时（从 MySQL5.7 更新到 MySQL8.4）” |
 | 没有装 MySQL5.7 | “没有 MySQL5.7 时（新安装 MySQL8.4）” |
 
+<figure class="dg" data-dg="mysql_choose" role="group" aria-label="MySQL 安装方法的选择（Linux）">
+<div class="dg-row">
+<div class="dg-group wide c-gray"><div class="dg-title"><i class="dg-i i-data"></i>已安装 MySQL 5.7</div>
+<div class="dg-node c-green main"><i class="dg-i i-share"></i><div class="dg-t"><b>可以准备新服务器</b><span class="dg-chips"><span>推荐</span></span><small>方法 A：迁移数据</small><small>旧服务器保持原样</small></div></div>
+<div class="dg-node c-amber"><i class="dg-i i-update"></i><div class="dg-t"><b>只能使用一台服务器</b><small>方法 B：升级当前服务器</small><small>按 5.7 → 8.0 → 8.4 的顺序。<wbr>不能跳过 8.0</small></div></div>
+</div>
+<div class="dg-group c-gray"><div class="dg-title"><i class="dg-i i-server"></i>没有安装 MySQL 5.7</div>
+<div class="dg-node c-blue main"><i class="dg-i i-download"></i><div class="dg-t"><b>新安装</b><small>前往 MySQL 8.4 的新安装</small></div></div>
+</div>
+</div>
+<div class="dg-row">
+<div class="dg-node c-green h"><i class="dg-i i-check"></i><div class="dg-t"><b>首先进行备份</b><span class="dg-chips"><span>正确</span></span><small>数据库的转储和整个 Exment 文件夹</small><small>还要确认大小不为 0</small></div></div>
+<div class="dg-node c-red h"><i class="dg-i i-warn"></i><div class="dg-t"><b>在保留 5.7 数据的情况下直接安装 8.4</b><span class="dg-chips"><span>避免</span></span><small>MySQL 无法启动</small></div></div>
+</div>
+<figcaption style="word-break:keep-all;overflow-wrap:anywhere">根据当前状态和可用的服务器数量选择方法。<wbr>有 5.7 的数据时，<wbr>请先备份</figcaption>
+</figure>
+
 ### 已有 MySQL5.7 时（从 MySQL5.7 更新到 MySQL8.4）
 **请不要在保留 MySQL 5.7 数据的情况下直接安装 8.4，否则 MySQL 无法启动。** 要继续使用 5.7 的数据时，请用下面两种方法之一迁移。
 
@@ -153,6 +170,22 @@ net start MySQL84
 
 #### 方法 A（推荐）：准备新服务器并迁移数据
 不改动旧服务器，因此最安全。新服务器可以是同一台电脑的其他端口，也可以是其他服务器。示例中的数据库名为 `exment_database`，用户名为 `exment_user`，请按自己站点的 `.env` 更改。
+
+<figure class="dg" data-dg="mysql_move" role="group" aria-label="方法 A 的全貌">
+<div class="dg-row">
+<div class="dg-node c-gray"><i class="dg-i i-data"></i><div class="dg-t"><b>旧服务器</b><small>MySQL 5.7</small><small>暂时保留，不要删除</small></div></div>
+<div class="dg-arrow"><span>创建转储<em>mysqldump</em></span></div>
+<div class="dg-node c-teal"><i class="dg-i i-file"></i><div class="dg-t"><b>exment.sql</b><small>确认最后一行是“Dump completed on …”</small></div></div>
+<div class="dg-arrow"><span>导入转储<em>mysql</em></span></div>
+<div class="dg-node c-blue main"><i class="dg-i i-data"></i><div class="dg-t"><b>新服务器</b><small>MySQL 8.4</small><small>先创建空的数据库和用户</small></div></div>
+</div>
+<div class="dg-arrow down" aria-hidden="true"></div>
+<div class="dg-row">
+<div class="dg-node c-violet h main"><i class="dg-i i-gear"></i><div class="dg-t"><b>Exment 的 .env</b><small>把 DB_HOST 改为新服务器</small></div></div>
+</div>
+<div class="dg-foot box" style="word-break:keep-all;overflow-wrap:anywhere">恢复时，<wbr>把 DB_HOST 改回旧服务器。<wbr>切换之后输入的数据不在旧服务器中。</div>
+<figcaption style="word-break:keep-all;overflow-wrap:anywhere">不改动旧服务器，<wbr>把数据复制过去。<wbr>最后切换 Exment 的连接目标</figcaption>
+</figure>
 
 1. **准备新服务器。** 新服务器的安装方法请参阅下面的“没有 MySQL5.7 时（新安装 MySQL8.4）”。请在两台服务器上执行以下语句，确认**时区设置相同**。如果不同，迁移之后创建时间和更新时间的显示会有偏差。
 

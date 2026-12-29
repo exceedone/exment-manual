@@ -10,6 +10,25 @@ La programación de tareas se usa para lo siguiente.
 - Cuando se usa el motor de búsqueda de texto completo (Meilisearch), reparar automáticamente, una vez al día, las diferencias entre la base de datos y el índice (comando «exment:meili-reconcile»).  
 ※Solo se ejecuta cuando «MEILISEARCH_REPAIR_ENABLED» es true, a la hora de «MEILISEARCH_REPAIR_AT». Para más detalles, vea la [página del motor de búsqueda de texto completo (Meilisearch)](/es/additional_meilisearch).
 
+<figure class="dg" data-dg="cron_how" role="group" aria-label="Cómo funciona la programación de tareas">
+<div class="dg-row">
+<div class="dg-node c-blue"><i class="dg-i i-clock"></i><div class="dg-t"><b>Temporizador del servidor</b><small>Linux: cron</small><small>Windows: Programador de tareas</small></div></div>
+<div class="dg-arrow"><span>Cada minuto<em>schedule:run</em></span></div>
+<div class="dg-node c-violet main"><i class="dg-i i-box"></i><div class="dg-t"><b>Exment</b><small>Comprueba si hay algo que ejecutar ahora</small></div></div>
+<div class="dg-arrow"><span>A la hora fijada</span></div>
+<div class="dg-col wide">
+<div class="dg-node c-green sm"><i class="dg-i i-data"></i><div class="dg-t"><b>Copia de seguridad automática</b><small>Cada día a una hora fija</small></div></div>
+<div class="dg-node c-green sm"><i class="dg-i i-bell"></i><div class="dg-t"><b>Correo de notificación</b><small>A las personas relacionadas con los datos que cumplen las condiciones</small></div></div>
+<div class="dg-node c-green sm"><i class="dg-i i-warn"></i><div class="dg-t"><b>Comprobación de seguridad</b><small>Cuando hay un terremoto que cumple las condiciones</small></div></div>
+</div>
+</div>
+<div class="dg-row">
+<div class="dg-node c-green h"><i class="dg-i i-check"></i><div class="dg-t"><b>Ejecutarlo con el mismo usuario que el servidor web</b><span class="dg-chips"><span>Correcto</span></span><small>Ejemplo: www-data en Ubuntu</small><small>En un servidor de alquiler: su propio usuario</small></div></div>
+<div class="dg-node c-red h"><i class="dg-i i-warn"></i><div class="dg-t"><b>Ejecutarlo con otro usuario</b><span class="dg-chips"><span>Evitar</span></span><small>Puede que las pantallas web no puedan escribir en archivos como los registros</small></div></div>
+</div>
+<figcaption>En el servidor solo se configura «llamar a Exment cada minuto». Exment decide qué se ejecuta y cuándo</figcaption>
+</figure>
+
 ### Pasos de configuración (Linux)
 Ejecútelo con el mismo usuario que el servidor web. Con otro usuario, puede que las pantallas web no puedan escribir en archivos como los registros. Por ejemplo: `www-data` en Ubuntu (`sudo crontab -u www-data -e`); en un servidor de alquiler, su propio usuario.
 
@@ -104,6 +123,25 @@ Si no funciona bien, compruebe dónde está la causa con estos 2 métodos.
 | Salida de registros | Si cron o el Programador de tareas llaman a la programación |
 | Ejecutar el comando directamente | Si la propia configuración de las notificaciones o de la copia de seguridad es correcta |
 
+<figure class="dg" data-dg="cron_check" role="group" aria-label="Cómo comprobarlo cuando no funciona">
+<div class="dg-row">
+<div class="dg-node c-blue h main"><i class="dg-n corner">1</i><i class="dg-i i-file"></i><div class="dg-t"><b>Generar el registro</b><small>Añadir esta línea a .env</small><small>EXMENT_DEBUG_MODE_<wbr>SCHEDULE=true</small><small>Mirar storage/logs/laravel.log</small></div></div>
+</div>
+<div class="dg-arrow down" aria-hidden="true"></div>
+<div class="dg-row">
+<div class="dg-group c-red"><div class="dg-title"><i class="dg-i i-clock"></i>No hay registro cada minuto</div>
+<div class="dg-node c-red"><i class="dg-i i-gear"></i><div class="dg-t"><b>Revisar la configuración de cron o del Programador de tareas</b><small>No se está llamando a Exment</small></div></div>
+</div>
+<div class="dg-group wide c-green"><div class="dg-title"><i class="dg-i i-check"></i>Hay registro cada minuto</div>
+<div class="dg-node c-blue"><i class="dg-n corner">2</i><i class="dg-i i-terminal"></i><div class="dg-t"><b>Ejecutar el comando directamente</b><small>php artisan exment:schedule</small></div></div>
+<div class="dg-arrow down" aria-hidden="true"></div>
+<div class="dg-node c-amber"><i class="dg-i i-pencil"></i><div class="dg-t"><b>No funciona como esperaba</b><small>Revisar la configuración de las notificaciones o de la copia</small></div></div>
+</div>
+</div>
+<div class="dg-foot box">Al ejecutar el comando directamente, las notificaciones que coinciden se envían de verdad y la copia de seguridad también empieza de verdad. Hágalo a una hora que afecte poco a los usuarios.</div>
+<figcaption>Primero compruebe si se llama a Exment cada minuto. Si es así, revise la configuración de las notificaciones o de la copia</figcaption>
+</figure>
+
 ### Salida de registros
 Se recomienda comprobar mientras se escriben registros (logs).  
 En la v4.0.6 se añadió un registro de depuración para la ejecución programada. Compruebe con los pasos siguientes.
@@ -121,21 +159,14 @@ Si la programación de tareas está bien configurada, aparece un registro cada m
 
 #### Contenido de los registros
 
-- Exment schedule debug defined.  
-→Es el registro que aparece cuando terminan la salida de los registros de abajo y la configuración de la programación.  
-→Si no aparece este registro, puede que la definición o la llamada de la programación no hayan terminado bien. Revise la configuración de cron o del Programador de tareas.
+Compruébelos en orden, desde la parte superior de la tabla.
 
-- Exment schedule debug everyMinute called.  
-→Es el registro que aparece cada minuto. Si la definición de la programación ha terminado bien, aparece cada minuto.  
-→Si no aparece este registro, puede que la definición o la llamada de la programación no hayan terminado bien. Revise la configuración de cron o del Programador de tareas.
-
-- Exment schedule debug hourly called.  
-→Es el registro que aparece en el minuto 0 de cada hora. Si la definición de la programación ha terminado bien, aparece cada hora.  
-Tiene la misma definición que el comando de programación real de Exment. Primero compruebe si aparece este registro.
-
-- Exment schedule command called.  
-→Es el registro que aparece cuando el comando de programación de Exment empieza a ejecutarse. Si aparece este registro, al menos el comando de programación se ejecuta bien.  
-Si aparece este registro pero las notificaciones o la copia de seguridad no se ejecutan como esperaba, revise los valores de configuración.
+| Registro | Cuándo aparece | Qué comprobar |
+| --- | --- | --- |
+| `Exment schedule debug defined.` | Cuando termina la definición de la programación | Si no aparece, puede que la programación no se llame bien. Revise la configuración de cron o del Programador de tareas |
+| `Exment schedule debug everyMinute called.` | Cada minuto | Igual que arriba |
+| `Exment schedule debug hourly called.` | En el minuto 0 de cada hora (la misma definición que el comando de programación real de Exment) | Busque primero este registro. Si aparece cada hora, la programación funciona bien |
+| `Exment schedule command called.` | Cuando el comando de programación de Exment empieza a ejecutarse | Si aparece este registro pero las notificaciones o las copias de seguridad no se ejecutan como esperaba, revise su configuración |
 
 
 #### Puntos de atención

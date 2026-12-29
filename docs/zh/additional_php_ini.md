@@ -12,6 +12,18 @@
 更改方法请看下面的“[设置方法](/zh/additional_php_ini?id=设置方法)”。
 
 
+<figure class="dg" data-dg="phpini_which" role="group" aria-label="根据遇到的问题选择要更改的设置">
+<div class="dg-row">
+<div class="dg-node c-amber h"><i class="dg-i i-upload"></i><div class="dg-t"><b>无法上传大文件</b><span class="dg-chips"><span>upload_max_filesize 和 post_max_size</span></span><small>单个文件的上限和整次发送的上限</small></div></div>
+<div class="dg-node c-amber h"><i class="dg-i i-clock"></i><div class="dg-t"><b>导入或备份在中途停止</b><span class="dg-chips"><span>max_execution_time</span></span><small>处理被中断之前的时间</small></div></div>
+</div>
+<div class="dg-row">
+<div class="dg-node c-amber h"><i class="dg-i i-form"></i><div class="dg-t"><b>项目很多的页面不能正确保存</b><span class="dg-chips"><span>max_input_vars</span></span><small>一次可以发送的项目数</small></div></div>
+<div class="dg-node c-amber h"><i class="dg-i i-server"></i><div class="dg-t"><b>想增加 PHP 使用的内存</b><span class="dg-chips"><span>memory_limit</span></span><small>设得过大时，可能影响服务器的运行</small></div></div>
+</div>
+<figcaption style="word-break:keep-all;overflow-wrap:anywhere">只更改与问题对应的设置。更改之后，重新启动服务器</figcaption>
+</figure>
+
 #### 更改文件上传大小上限
 Exment 有从页面上传文件的功能。  
 可以上传的文件大小，每台服务器都有上限。  
@@ -41,6 +53,23 @@ Exment 有从页面上传文件的功能。
 ## 设置方法
 请用设置方法 1、2 中的任意一种进行设置。
 
+
+<figure class="dg" data-dg="phpini_way" role="group" aria-label="设置方法的选择">
+<div class="dg-row">
+<div class="dg-group c-green"><div class="dg-title"><i class="dg-i i-file"></i>设置方法 1：php.ini</div>
+<div class="dg-node c-green main"><i class="dg-i i-server"></i><div class="dg-t"><b>修改 PHP 的设置文件</b><small>使用 PHP-FPM 等的服务器请用这种方法</small></div></div>
+</div>
+<div class="dg-group c-gray"><div class="dg-title"><i class="dg-i i-file"></i>设置方法 2：public/.htaccess</div>
+<div class="dg-node c-gray"><i class="dg-i i-server"></i><div class="dg-t"><b>仅限 Apache 以模块方式运行 PHP 时</b><small>mod_php 的情况</small></div></div>
+<div class="dg-node c-red"><i class="dg-i i-warn"></i><div class="dg-t"><b>在 PHP-FPM 等环境中使用时，<wbr>可能出现 500 错误</b><span class="dg-chips"><span>避免</span></span><small>删除添加的行即可恢复</small></div></div>
+</div>
+</div>
+<div class="dg-arrow down" aria-hidden="true"></div>
+<div class="dg-row">
+<div class="dg-node c-blue h main"><i class="dg-i i-update"></i><div class="dg-t"><b>重新启动服务器</b><small>两种方法都在最后进行</small></div></div>
+</div>
+<figcaption style="word-break:keep-all;overflow-wrap:anywhere">用其中一种方法设置</figcaption>
+</figure>
 
 ### 设置方法1 修改 php.ini
 

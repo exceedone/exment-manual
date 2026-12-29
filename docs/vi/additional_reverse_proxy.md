@@ -18,6 +18,27 @@ Các thiết lập bổ sung của máy chủ reverse proxy và Exment cần cho
 
 
 
+<figure class="dg" data-dg="proxy_shape" role="group" aria-label="Luồng kết nối và nơi thiết lập khi có reverse proxy">
+<div class="dg-row">
+<div class="dg-node c-teal"><i class="dg-i i-globe"></i><div class="dg-t"><b>Trình duyệt</b><small>Máy tính, điện thoại của người dùng</small></div></div>
+<div class="dg-arrow"><span>HTTPS</span></div>
+<div class="dg-node c-blue main"><i class="dg-i i-shield"></i><div class="dg-t"><b>Máy chủ reverse proxy</b><small>Bộ cân bằng tải, nginx, v.v.</small></div></div>
+<div class="dg-arrow"><span>HTTP</span></div>
+<div class="dg-node c-violet main"><i class="dg-i i-server"></i><div class="dg-t"><b>Máy chủ Web</b><small>Exment</small></div></div>
+</div>
+<div class="dg-row">
+<div class="dg-group c-blue"><div class="dg-title"><i class="dg-i i-shield"></i>Thiết lập phía reverse proxy</div>
+<div class="dg-node c-blue"><i class="dg-i i-share"></i><div class="dg-t"><b>Thêm 4 header khi chuyển tiếp</b><small>X-Forwarded-Host: tên máy chủ đã mở</small><small>X-Forwarded-For: địa chỉ IP của người dùng</small><small>X-Forwarded-Proto: http hoặc https</small><small>X-Forwarded-Port: cổng</small></div></div>
+</div>
+<div class="dg-group c-violet"><div class="dg-title"><i class="dg-i i-gear"></i>Thiết lập phía Exment (.env)</div>
+<div class="dg-node c-violet sm"><i class="dg-i i-link"></i><div class="dg-t"><b>APP_URL</b><small>URL người dùng mở, bắt đầu bằng https://. Không cần “admin”</small></div></div>
+<div class="dg-node c-violet sm"><i class="dg-i i-lock"></i><div class="dg-t"><b>ADMIN_HTTPS và ADMIN_USE_APP_URL</b><small>Đặt cả hai là true</small></div></div>
+<div class="dg-node c-violet sm"><i class="dg-i i-check"></i><div class="dg-t"><b>ADMIN_TRUST_PROXY_IPS</b><small>Địa chỉ IP của máy chủ reverse proxy</small></div></div>
+</div>
+</div>
+<figcaption>Kết nối đến máy chủ Web là HTTP, nên cả hai thiết lập cho Exment biết người dùng đang mở bằng https</figcaption>
+</figure>
+
 ### Các bước thiết lập - Exment
 
 - Sửa tệp .env.
