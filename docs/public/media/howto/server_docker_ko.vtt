@@ -1,0 +1,51 @@
+WEBVTT
+
+00:00:00.100 --> 00:00:05.061 line:56%
+Docker로 Exment 실행하기
+
+00:00:05.211 --> 00:00:10.970 line:84% position:13% size:85% align:start
+먼저 Docker를 설치합니다.
+Ubuntu에서 쓰는 명령입니다.
+
+00:00:11.120 --> 00:00:16.655 line:84% position:13% size:85% align:start
+시험 삼아 실행해 이 문장이 나오면
+Docker가 작동 중입니다.
+
+00:00:16.805 --> 00:00:21.491 line:84% position:13% size:85% align:start
+다음으로 Exment를 실행하기
+위한 파일을 내려받습니다.
+
+00:00:21.641 --> 00:00:26.982 line:84% position:13% size:85% align:start
+그 안에 하나 더 넣습니다.
+폴더 이름은 바꾸지 않습니다.
+
+00:00:27.132 --> 00:00:32.624 line:84% position:13% size:85% align:start
+환경을 만듭니다. 처음에는
+끝날 때까지 시간이 걸립니다.
+
+00:00:32.774 --> 00:00:36.859 line:84% position:13% size:85% align:start
+다음 명령으로 Exment를 실행합니다.
+
+00:00:37.009 --> 00:00:42.800 line:84% position:13% size:85% align:start
+이 오류는 다른 프로그램이 같은
+포트를 쓰고 있다는 뜻입니다.
+
+00:00:42.950 --> 00:00:48.152 line:84% position:13% size:85% align:start
+.env의 포트 번호를 바꾸고 다시 실행합니다.
+
+00:00:48.302 --> 00:00:53.730 line:84% position:13% size:85% align:start
+브라우저에서 localhost를 열고 언어를 고릅니다.
+
+00:00:53.880 --> 00:00:58.831 line:84% position:13% size:85% align:start
+데이터베이스의 호스트 이름은 mysql입니다.
+
+00:00:58.981 --> 00:01:04.167 line:84% position:13% size:85% align:start
+"Execute Install"을
+누르고 끝날 때까지 기다립니다.
+
+00:01:04.317 --> 00:01:10.205 line:84% position:13% size:85% align:start
+컴퓨터를 다시 시작한 뒤에는
+같은 명령으로 다시 실행합니다.
+
+00:01:10.355 --> 00:01:14.448 line:56%
+로그인하면 완성입니다

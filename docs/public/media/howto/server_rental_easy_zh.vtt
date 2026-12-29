@@ -1,0 +1,44 @@
+WEBVTT
+
+00:00:00.100 --> 00:00:05.307 line:56%
+在租用服务器上安装 Exment
+
+00:00:05.457 --> 00:00:10.396 line:84% position:13% size:85% align:start
+把下载的一个文件放到公开文件夹。
+
+00:00:10.546 --> 00:00:15.801 line:84% position:13% size:85% align:start
+用浏览器打开该文件，会要求输入密钥。
+
+00:00:15.951 --> 00:00:20.545 line:84% position:13% size:85% align:start
+密钥在同一文件夹中新生成的文件里。
+
+00:00:20.695 --> 00:00:26.050 line:84% position:13% size:85% align:start
+检查服务器。出现警告时，也可以继续。
+
+00:00:26.200 --> 00:00:31.365 line:84% position:13% size:85% align:start
+红色的 ✗ 要先修正，
+再点击“Check again”。
+
+00:00:31.515 --> 00:00:36.191 line:84% position:13% size:85% align:start
+点击“Download”，等待完成。
+
+00:00:36.341 --> 00:00:41.774 line:84% position:13% size:85% align:start
+如果停止，请重新打开页面，
+点击“Continue”。
+
+00:00:41.924 --> 00:00:47.388 line:84% position:13% size:85% align:start
+输入数据库的信息，
+点击“Test the connection”。
+
+00:00:47.538 --> 00:00:52.957 line:84% position:13% size:85% align:start
+使用 Xserver 时，
+在后面的页面选择 MariaDB。
+
+00:00:53.107 --> 00:00:58.264 line:84% position:13% size:85% align:start
+连接成功后，进入 Exment 的安装页面。
+
+00:00:58.414 --> 00:01:04.392 line:84% position:13% size:85% align:start
+接下来按照页面，设置语言、数据库等。
+
+00:01:04.542 --> 00:01:08.645 line:56%
+能登录就完成了

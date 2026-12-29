@@ -24,6 +24,15 @@ El flujo general es el siguiente.
 <figcaption>En una sola máquina funcionan «contenedores», uno por función. El nombre de host de la configuración inicial es el del contenedor de la base de datos</figcaption>
 </figure>
 
+<!-- mv:server_docker -->
+**Ver en vídeo (74 segundos)**  
+Todo el proceso, desde preparar Docker hasta el primer inicio de sesión.
+
+<video class="mv" muted playsinline controls preload="none" poster="/media/howto/server_docker_en.webp" width="1280" height="720" aria-label="Creación del entorno con Docker" style="max-width:100%;height:auto"><source src="/media/howto/server_docker_x.mp4" type="video/mp4"><track kind="captions" srclang="es" label="Español" src="/docs/media/howto/server_docker_es.vtt" default></video>
+
+<small>Voz: inglés, Kokoro (voz sintética), con subtítulos en español. Los datos y nombres son ficticios.</small>
+<!-- /mv:server_docker -->
+
 ## Special thanks!
 La imagen de Docker se ha hecho a partir del [repositorio docker de oreno4649](https://github.com/oreno4649/docker-exment). ¡Muchas gracias!
 

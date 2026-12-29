@@ -24,6 +24,15 @@ Der grobe Ablauf ist der folgende.
 <figcaption>Auf einem Rechner laufen „Container“, je einer pro Aufgabe. Der Hostname in der Ersteinrichtung ist der Name des Datenbank-Containers</figcaption>
 </figure>
 
+<!-- mv:server_docker -->
+**Als Video ansehen (74 Sekunden)**  
+Der ganze Ablauf vom Einrichten von Docker bis zur ersten Anmeldung.
+
+<video class="mv" muted playsinline controls preload="none" poster="/media/howto/server_docker_en.webp" width="1280" height="720" aria-label="Aufbau mit Docker" style="max-width:100%;height:auto"><source src="/media/howto/server_docker_x.mp4" type="video/mp4"><track kind="captions" srclang="de" label="Deutsch" src="/docs/media/howto/server_docker_de.vtt" default></video>
+
+<small>Sprache: Englisch, Kokoro (synthetische Stimme), mit deutschen Untertiteln. Daten und Namen sind fiktiv.</small>
+<!-- /mv:server_docker -->
+
 ## Special thanks!
 Das Docker-Image beruht auf dem [docker-Repository von oreno4649](https://github.com/oreno4649/docker-exment). Vielen herzlichen Dank!
 

@@ -1,0 +1,51 @@
+WEBVTT
+
+00:00:00.100 --> 00:00:05.307 line:56%
+Exment auf einem Mietserver installieren
+
+00:00:05.457 --> 00:00:10.396 line:84% position:13% size:85% align:start
+Legen Sie eine heruntergeladene
+Datei in den öffentlichen Ordner.
+
+00:00:10.546 --> 00:00:15.801 line:84% position:13% size:85% align:start
+Öffnen Sie die Datei im Browser.
+Es wird ein Schlüssel verlangt.
+
+00:00:15.951 --> 00:00:20.545 line:84% position:13% size:85% align:start
+Der Schlüssel steht in einer
+neuen Datei im selben Ordner.
+
+00:00:20.695 --> 00:00:26.050 line:84% position:13% size:85% align:start
+Der Server wird geprüft. Bei einer
+Warnung geht es trotzdem weiter.
+
+00:00:26.200 --> 00:00:31.365 line:84% position:13% size:85% align:start
+Beheben Sie Punkte mit rotem
+Kreuz, dann „Check again“.
+
+00:00:31.515 --> 00:00:36.191 line:84% position:13% size:85% align:start
+Klicken Sie auf „Download“
+und warten Sie bis zum Ende.
+
+00:00:36.341 --> 00:00:41.774 line:84% position:13% size:85% align:start
+Wenn es stehen bleibt, Seite neu
+öffnen und „Continue“ klicken.
+
+00:00:41.924 --> 00:00:47.388 line:84% position:13% size:85% align:start
+Geben Sie die Datenbankdaten ein und
+klicken Sie auf „Test the connection“.
+
+00:00:47.538 --> 00:00:52.957 line:84% position:13% size:85% align:start
+Wählen Sie bei Xserver in den
+nächsten Bildschirmen MariaDB.
+
+00:00:53.107 --> 00:00:58.264 line:84% position:13% size:85% align:start
+Steht die Verbindung, weiter
+zum Installer von Exment.
+
+00:00:58.414 --> 00:01:04.392 line:84% position:13% size:85% align:start
+Folgen Sie nun den Bildschirmen:
+Sprache, Datenbank usw.
+
+00:01:04.542 --> 00:01:08.645 line:56%
+Anmelden, und es ist fertig

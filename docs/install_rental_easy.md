@@ -4,6 +4,15 @@ It is for people who rent a server and want to install Exment on it themselves.
 
 To install it yourself with SSH, see [Rental server](/install_rental).
 
+<!-- mv:server_rental_easy -->
+**Watch the video (69 seconds)**  
+See the flow: from placing one file to opening the installer of Exment.
+
+<video class="mv" muted playsinline controls preload="none" poster="/media/howto/server_rental_easy_en.webp" width="1280" height="720" aria-label="Easy install (rental server)" style="max-width:100%;height:auto"><source src="/media/howto/server_rental_easy_en.mp4" type="video/mp4"><track kind="captions" srclang="en" label="English" src="/docs/media/howto/server_rental_easy_en.vtt"></video>
+
+<small>Voice: Kokoro (synthetic voice). Data and names on the screens are fictional.</small>
+<!-- /mv:server_rental_easy -->
+
 ## What you need
 - PHP 8.2 to 8.4 (chosen in the control panel of the server)
     - From v7.3.3, the server check shows a ⚠ (the install goes on) when the security support of the PHP ends within 120 days or has ended. The security support of PHP 8.2 ends on 2026-12-31: choose 8.3 or later if the server has it.

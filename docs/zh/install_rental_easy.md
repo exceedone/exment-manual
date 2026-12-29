@@ -3,6 +3,15 @@
 
 如需用 SSH 自行安装，请参阅[租用服务器](/zh/install_rental)。
 
+<!-- mv:server_rental_easy -->
+**观看视频（69秒）**  
+了解从放置一个文件到打开 Exment 安装页面的流程。
+
+<video class="mv" muted playsinline controls preload="none" poster="/media/howto/server_rental_easy_en.webp" width="1280" height="720" aria-label="简易安装（租用服务器）" style="max-width:100%;height:auto"><source src="/media/howto/server_rental_easy_x.mp4" type="video/mp4"><track kind="captions" srclang="zh" label="简体中文" src="/docs/media/howto/server_rental_easy_zh.vtt" default></video>
+
+<small>语音：英语，Kokoro（合成语音），附中文字幕。画面中的数据和名称均为虚构。</small>
+<!-- /mv:server_rental_easy -->
+
 ## 需要的东西
 - PHP 8.2～8.4（可在服务器管理界面中选择）
 - MySQL 8.0 以上或 MariaDB 10.11 以上的**空**数据库（创建方法见下面的[各服务器的注意事项](/zh/install_rental_easy?id=各服务器的注意事项)）

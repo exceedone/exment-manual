@@ -24,6 +24,15 @@ The overall flow is as follows.
 <figcaption>On one machine, “containers” run, one for each job. The host name you enter in the initial setup is the name of the database container</figcaption>
 </figure>
 
+<!-- mv:server_docker -->
+**Watch the video (75 seconds)**  
+See the whole flow: from setting up Docker to your first login.
+
+<video class="mv" muted playsinline controls preload="none" poster="/media/howto/server_docker_en.webp" width="1280" height="720" aria-label="Environment construction using Docker" style="max-width:100%;height:auto"><source src="/media/howto/server_docker_en.mp4" type="video/mp4"><track kind="captions" srclang="en" label="English" src="/docs/media/howto/server_docker_en.vtt"></video>
+
+<small>Voice: Kokoro (synthetic voice). Data and names on the screens are fictional.</small>
+<!-- /mv:server_docker -->
+
 ## Special thanks!
 The Docker image is made from the [docker repository by oreno4649](https://github.com/oreno4649/docker-exment). Thank you very much!
 
