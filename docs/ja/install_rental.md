@@ -16,7 +16,7 @@ Xserver と、さくらインターネットの手順を説明します。
 3. Web に公開されないフォルダーに、Exment をインストールする
 4. Exment の「public」フォルダーだけを、Web に公開する
 5. [インストール手順](/ja/quickstart)に従って、設定を完了する
-6. 決まった時間の処理（cron）を設定する
+6. タスクスケジュール（cron）を設定する
 
 ## レンタルサーバーで構築を行う際の注意点
 - Exment には、次の環境が必要です。
@@ -111,7 +111,7 @@ curl -sS https://getcomposer.org/installer | php -- --install-dir=$HOME/bin/
 mv $HOME/bin/composer.phar $HOME/bin/composer
 ## 確認
 composer --version
-# 「Composer version 2.…」のように、版が表示されれば完了です
+# 「Composer version 2.…」のように、バージョンが表示されれば完了です
 ~~~
 
 **(4) Exment をインストールする**
@@ -156,7 +156,7 @@ mv $HOME/(ドメイン名)/public_html_old $HOME/(ドメイン名)/public_html
 ※v7.2.1 以降は、この URL で Exment が表示されます。`.env` の `ADMIN_ROUTE_PREFIX` に「admin」が設定されているサイト（以前のバージョンでインストールしたサイト）では、URL の末尾に「/admin」を付けてください。  
 
 
-**(7) 決まった時間の処理（cron）を設定する**
+**(7) タスクスケジュール（cron）を設定する**
 
 通知や自動バックアップは、cron を設定しないと動きません。インストールのあとで、必ず設定してください。
 
@@ -285,7 +285,7 @@ curl -sS https://getcomposer.org/installer | php -- --install-dir=usr/local/bin/
 mv usr/local/bin/composer.phar usr/local/bin/composer
 ## 確認
 nice -n 20 composer --version
-# 「Composer version 2.…」のように、版が表示されれば完了です
+# 「Composer version 2.…」のように、バージョンが表示されれば完了です
 ~~~
 
 **(5) Exment をインストールする**
@@ -318,7 +318,7 @@ ln -s $HOME/laravel/exment/public $HOME/www/exment
 ※v7.2.1 以降は、この URL で Exment が表示されます。`.env` の `ADMIN_ROUTE_PREFIX` に「admin」が設定されているサイト（以前のバージョンでインストールしたサイト）では、URL の末尾に「/admin」を付けてください。  
 
 
-**(8) 決まった時間の処理（cron）を設定する**
+**(8) タスクスケジュール（cron）を設定する**
 
 通知や自動バックアップは、cron を設定しないと動きません。[タスクスケジュール](/ja/additional_task_schedule)の「さくらインターネット」の例を見て、設定してください。
 
