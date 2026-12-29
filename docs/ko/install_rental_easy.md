@@ -5,23 +5,24 @@ SSH로 직접 설치할 때는 [임대 서버](/ko/install_rental)를 보십시�
 
 ## 필요한 것
 - PHP 8.2~8.4(서버 관리 화면에서 선택할 수 있습니다)
-- MySQL 8.0 이상 또는 MariaDB 10.11 이상의 **빈** 데이터베이스
+- MySQL 8.0 이상 또는 MariaDB 10.11 이상의 **빈** 데이터베이스(만드는 방법은 아래의 [서버별 주의 사항](/ko/install_rental_easy?id=서버별-주의-사항))
 - FTP 또는 서버의 파일 관리자(파일을 올리고 열기 위해)
 - 여유 공간 약 400MB
 
 ## 절차
 1. [exment-installer.zip](https://exment.net/downloads/installer/exment-installer.zip)을 다운로드해서 압축을 풀고, 안의 `exment-installer.php`를 꺼냅니다.
-    zip의 SHA-256은 [exment-installer.zip.sha256](https://exment.net/downloads/installer/exment-installer.zip.sha256)에 적혀 있습니다(현재 `9954da9ff53685451ac2b9376063fd92fc6b5559bc9e010048ddde72b884e5f1`).
+    zip의 SHA-256은 [exment-installer.zip.sha256](https://exment.net/downloads/installer/exment-installer.zip.sha256)에 적혀 있습니다.
 2. Exment를 둘 폴더에 `exment-installer.php`를 올립니다.
     - 도메인의 최상위에서 사용: `public_html`(Sakura는 `www`)
     - 일부 폴더에서 사용: `public_html/exment` 등. **빈 폴더**로 하십시오.
 3. 브라우저로 엽니다(예: `https://example.com/exment-installer.php`).
 4. **키를 입력합니다.** 설치 프로그램은 같은 폴더에 `exment-installer-key.php`를 만듭니다. FTP나 파일 관리자로 이 파일을 열어 `KEY:` 뒤의 문자를 입력합니다.  
-   이 파일은 브라우저로 열어도 아무것도 표시되지 않습니다. 파일을 볼 수 있는 사람(서버의 소유자)만 진행할 수 있도록 하기 위해서입니다.
+   <span class="red bold">이 파일은 브라우저로 열어도 아무것도 표시되지 않습니다.</span> 파일을 볼 수 있는 사람(서버의 소유자)만 진행할 수 있도록 하기 위해서입니다.
 5. **서버 확인**을 봅니다. ✗가 있으면 표시된 방법대로 바꾸고 "다시 확인"을 누릅니다(PHP 버전, memory_limit 등). ⚠는 그대로도 설치할 수 있습니다.
 6. "다운로드"를 누릅니다. exment.net에서 Exment를 다운로드하고, 내용(sha256)을 확인한 후 압축을 풀어 배치합니다. 몇 분 걸립니다. 도중에 멈추면 페이지를 다시 열고 "계속"을 누르면 이어서 진행합니다.
 7. **데이터베이스**: 화면 안내대로 데이터베이스를 만들고 "연결 확인"을 누릅니다. 여기서 입력한 값은 저장하지 않습니다.
-8. "Exment 설치 화면으로 이동"을 누릅니다. 설치 프로그램은 자신(키·작업 파일 포함)을 삭제하고 Exment 설치 화면을 엽니다. 이후는 [설치 절차](/ko/quickstart_easy)대로 진행합니다.
+8. "Exment 설치 화면으로 이동"을 누릅니다. 설치 프로그램은 자신(키·작업 파일 포함)을 삭제하고 Exment 설치 화면을 엽니다. 이후는 [설치 절차](/ko/quickstart_easy)대로 진행합니다.  
+    <span class="red bold">Xserver에서는 데이터베이스 종류로 "MariaDB"를 선택합니다.</span>
 
 ## 배치되는 위치
 - Exment 본체는 **웹에 공개되지 않는 폴더**에 둡니다(예: `public_html` 옆의 `exment`, `public_html/t721`이면 `exment_t721`).
@@ -48,6 +49,14 @@ SSH로 직접 설치할 때는 [임대 서버](/ko/install_rental)를 보십시�
 
 ## 잘 되지 않을 때
 - **"이 릴리스에는 PHP 8.x 이상이 필요합니다"**: 서버 관리 화면에서 PHP 버전을 올리고, 페이지를 다시 열어 "계속"을 누릅니다.
+- **서버 확인에 ⚠가 나온다**: 그대로도 설치할 수 있지만, 다음과 같이 대처해 두면 안심할 수 있습니다.
+
+    | ⚠가 나온 줄 | 그대로 두면 | 대처 방법 |
+    |---|---|---|
+    | PHP 보안 지원 | PHP의 보안 수정이 제공되지 않게 됩니다 | 서버 관리 화면에서 새 버전의 PHP를 선택한다 |
+    | 있으면 좋은 확장 | 일부 기능(다국어·계산·암호화 등)을 쓸 수 없습니다 | 서버 관리 화면에서 활성화한다 |
+    | 메모리(memory_limit) | 큰 데이터를 다룰 때 처리가 도중에 멈출 수 있습니다 | 256M 이상으로 한다(권장 512M) |
+
 - **키를 여러 번 잘못 입력함**: 약 10분 기다린 후 다시 입력합니다.
 - **처음부터 다시 하고 싶음**: 화면 아래의 "처음부터 다시"를 누릅니다(배치한 Exment 파일도 삭제합니다).
 - 그 밖에는 [설치 시 오류](/ko/install_error)를 보십시오.

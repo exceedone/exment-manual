@@ -5,23 +5,24 @@
 
 ## 需要的东西
 - PHP 8.2～8.4（可在服务器管理界面中选择）
-- MySQL 8.0 以上或 MariaDB 10.11 以上的**空**数据库
+- MySQL 8.0 以上或 MariaDB 10.11 以上的**空**数据库（创建方法见下面的[各服务器的注意事项](/zh/install_rental_easy?id=各服务器的注意事项)）
 - FTP 或服务器的文件管理器（用于上传和打开文件）
 - 约 400MB 的可用空间
 
 ## 步骤
 1. 下载 [exment-installer.zip](https://exment.net/downloads/installer/exment-installer.zip) 并解压，取出其中的 `exment-installer.php`。
-    zip 的 SHA-256 写在 [exment-installer.zip.sha256](https://exment.net/downloads/installer/exment-installer.zip.sha256) 中（当前为 `9954da9ff53685451ac2b9376063fd92fc6b5559bc9e010048ddde72b884e5f1`）。
+    zip 的 SHA-256 写在 [exment-installer.zip.sha256](https://exment.net/downloads/installer/exment-installer.zip.sha256) 中。
 2. 将 `exment-installer.php` 上传到要放置 Exment 的文件夹。
     - 在域名的根目录使用：`public_html`（Sakura 为 `www`）
     - 在某个文件夹中使用：`public_html/exment` 等。请使用**空文件夹**。
 3. 用浏览器打开（例：`https://example.com/exment-installer.php`）。
 4. **输入密钥。** 安装程序会在同一文件夹中创建 `exment-installer-key.php`。请用 FTP 或文件管理器打开此文件，输入 `KEY:` 后面的字符。  
-   此文件用浏览器打开不会显示任何内容。这是为了只让能看到文件的人（服务器的所有者）继续操作。
+   <span class="red bold">此文件用浏览器打开不会显示任何内容。</span>这是为了只让能看到文件的人（服务器的所有者）继续操作。
 5. 查看**服务器检查**。出现 ✗ 时，请按显示的方法修改后点击“重新检查”（PHP 版本、memory_limit 等）。⚠ 不影响安装。
 6. 点击“下载”。安装程序会从 exment.net 下载 Exment，检查内容（sha256），然后解压并放置。需要几分钟。中途停止时，重新打开页面并点击“继续”，即可从中断处继续。
 7. **数据库**：按页面说明创建数据库，然后点击“确认连接”。在此输入的值不会保存。
-8. 点击“前往 Exment 的安装界面”。安装程序会删除自身（包括密钥和工作文件），并打开 Exment 的安装界面。之后请按[安装步骤](/zh/quickstart_easy)进行。
+8. 点击“前往 Exment 的安装界面”。安装程序会删除自身（包括密钥和工作文件），并打开 Exment 的安装界面。之后请按[安装步骤](/zh/quickstart_easy)进行。  
+    <span class="red bold">在 Xserver 上，数据库类型请选择“MariaDB”。</span>
 
 ## 放置的位置
 - Exment 本体放在**不对 Web 公开的文件夹**中（例：`public_html` 旁边的 `exment`；若为 `public_html/t721` 则为 `exment_t721`）。
@@ -48,6 +49,14 @@
 
 ## 无法顺利进行时
 - **“此版本需要 PHP 8.x 以上”**：在服务器管理界面中提高 PHP 版本，重新打开页面并点击“继续”。
+- **服务器检查中出现 ⚠**：可以直接安装，但按下面的方法处理会更放心。
+
+    | 出现 ⚠ 的行 | 保持原样时 | 处理方法 |
+    |---|---|---|
+    | PHP 安全支持 | 将不再提供 PHP 的安全修复 | 在服务器管理界面中选择新版本的 PHP |
+    | 建议的扩展 | 部分功能（多语言、计算、加密等）无法使用 | 在服务器管理界面中启用 |
+    | 内存（memory_limit） | 处理大量数据时，处理可能会中途停止 | 设为 256M 以上（推荐 512M） |
+
 - **多次输错密钥**：等待约 10 分钟后重新输入。
 - **想从头开始**：点击页面底部的“从头开始”（已放置的 Exment 文件也会删除）。
 - 其他问题请参阅[安装时的错误](/zh/install_error)。

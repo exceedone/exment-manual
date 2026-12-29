@@ -5,23 +5,24 @@ Zur Installation mit SSH siehe [Mietserver](/de/install_rental).
 
 ## Voraussetzungen
 - PHP 8.2 bis 8.4 (in der Verwaltung des Servers wählbar)
-- Eine **leere** Datenbank: MySQL 8.0 oder neuer, oder MariaDB 10.11 oder neuer
+- Eine **leere** Datenbank: MySQL 8.0 oder neuer, oder MariaDB 10.11 oder neuer (Anlegen: siehe [Hinweise je Server](/de/install_rental_easy?id=Hinweise-je-Server) weiter unten)
 - FTP oder der Dateimanager des Servers (zum Hochladen und Öffnen von Dateien)
 - Etwa 400 MB freier Speicherplatz
 
 ## Schritte
 1. Laden Sie [exment-installer.zip](https://exment.net/downloads/installer/exment-installer.zip) herunter, entpacken Sie es und nehmen Sie `exment-installer.php` heraus.
-    Die SHA-256 des Zip steht in [exment-installer.zip.sha256](https://exment.net/downloads/installer/exment-installer.zip.sha256) (derzeit `9954da9ff53685451ac2b9376063fd92fc6b5559bc9e010048ddde72b884e5f1`).
+    Die SHA-256 des Zip steht in [exment-installer.zip.sha256](https://exment.net/downloads/installer/exment-installer.zip.sha256).
 2. Laden Sie `exment-installer.php` in den Ordner hoch, in dem Exment liegen soll.
     - Oberste Ebene der Domain: `public_html` (bei Sakura `www`)
     - In einem Ordner: z. B. `public_html/exment`. Verwenden Sie einen **leeren Ordner**.
 3. Öffnen Sie sie im Browser (z. B. `https://example.com/exment-installer.php`).
 4. **Schlüssel eingeben.** Der Installer legt im selben Ordner `exment-installer-key.php` an. Öffnen Sie diese Datei per FTP oder mit dem Dateimanager und geben Sie ein, was nach `KEY:` steht.  
-   Im Browser zeigt diese Datei nichts: nur wer die Dateien sehen kann (der Inhaber des Servers), kann fortfahren.
+   <span class="red bold">Im Browser zeigt diese Datei nichts an.</span> So kann nur fortfahren, wer die Dateien sehen kann (der Inhaber des Servers).
 5. Sehen Sie sich die **Serverprüfung** an. Bei einem ✗ ändern Sie, was angezeigt wird, und klicken auf „Erneut prüfen“ (PHP-Version, memory_limit usw.). Ein ⚠ hält die Installation nicht auf.
 6. Klicken Sie auf „Herunterladen“. Der Installer lädt Exment von exment.net, prüft den Inhalt (sha256), entpackt und legt es ab. Das dauert einige Minuten. Bricht es ab, öffnen Sie die Seite erneut und klicken auf „Fortfahren“: es geht dort weiter.
 7. **Datenbank**: Legen Sie die Datenbank wie angezeigt an und klicken Sie auf „Verbindung prüfen“. Die Werte werden nicht gespeichert.
-8. Klicken Sie auf „Weiter zum Installer von Exment“. Der Installer löscht sich selbst (samt Schlüssel und Arbeitsdateien) und öffnet den Installer von Exment. Folgen Sie dann den [Installationsschritten](/de/quickstart_easy).
+8. Klicken Sie auf „Weiter zum Installer von Exment“. Der Installer löscht sich selbst (samt Schlüssel und Arbeitsdateien) und öffnet den Installer von Exment. Folgen Sie dann den [Installationsschritten](/de/quickstart_easy).  
+    <span class="red bold">Bei Xserver wählen Sie als Datenbank „MariaDB“.</span>
 
 ## Wo Exment abgelegt wird
 - Exment selbst kommt in einen Ordner, der **nicht im Web veröffentlicht** ist (z. B. `exment` neben `public_html`; bei `public_html/t721` `exment_t721`).
@@ -48,6 +49,14 @@ Zur Installation mit SSH siehe [Mietserver](/de/install_rental).
 
 ## Wenn es nicht klappt
 - **„Diese Version braucht PHP 8.x oder neuer“**: Erhöhen Sie die PHP-Version in der Verwaltung, öffnen Sie die Seite erneut und klicken Sie auf „Fortfahren“.
+- **Die Serverprüfung zeigt ein ⚠**: Sie können Exment trotzdem installieren; sicherer ist es, wie folgt vorzugehen.
+
+    | Zeile mit dem ⚠ | Wenn Sie es so lassen | Abhilfe |
+    |---|---|---|
+    | Sicherheitsunterstützung von PHP | Für PHP werden keine Sicherheitskorrekturen mehr bereitgestellt | In der Verwaltung des Servers eine neuere PHP-Version wählen |
+    | Empfohlene Erweiterungen | Einige Funktionen (Sprachen, Berechnungen, Verschlüsselung usw.) sind nicht nutzbar | In der Verwaltung des Servers aktivieren |
+    | Speicher (memory_limit) | Die Verarbeitung großer Datenmengen kann mittendrin abbrechen | Auf 256M oder mehr setzen (empfohlen: 512M) |
+
 - **Zu viele falsche Schlüssel**: Warten Sie etwa 10 Minuten und geben Sie ihn erneut ein.
 - **Neu beginnen**: Klicken Sie unten auf „Neu beginnen“ (die abgelegten Exment-Dateien werden ebenfalls gelöscht).
 - Bei anderen Fehlern siehe [Fehler bei der Installation](/de/install_error).

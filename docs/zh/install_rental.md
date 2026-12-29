@@ -16,6 +16,7 @@
 3. 把 Exment 安装到不对 Web 公开的文件夹中
 4. 只把 Exment 的“public”文件夹对 Web 公开
 5. 按照[安装步骤](/zh/quickstart)完成设置
+6. 设置任务计划（cron）
 
 ## 用租用服务器搭建时的注意事项
 - Exment 需要下面的环境。
@@ -43,7 +44,16 @@ SSH、创建数据库、Linux 命令等一般的 IT 知识没有写。请谅解�
 
 **(1) 创建 MySQL**
 
-请事先创建好 Exment 用的 MySQL。
+请事先创建好 Exment 用的**空**的 MySQL 数据库。在服务器面板的“MySQL設定”中创建数据库和用户，并为用户授予该数据库的访问权限。
+
+请记下以下四项。在步骤 (6) 的安装界面中输入。
+
+| 需要记下的内容 | 示例 |
+|---|---|
+| 主机名 | “MySQL設定”中显示的名称 |
+| 数据库名 | 所创建的数据库的名称 |
+| 用户名 | 所创建的用户的名称 |
+| 密码 | 创建用户时设置的密码 |
 
 **(2) 把命令使用的 PHP 设为与管理页面相同的版本**
 
@@ -61,28 +71,26 @@ SSH、创建数据库、Linux 命令等一般的 IT 知识没有写。请谅解�
 3. 用 SSH 连接 Xserver。
 
 4. 用下面的命令查看 Xserver 中安装的 PHP。  
-从结果中复制所记版本的 PHP 的路径。
+从结果中复制所记版本的 PHP 的路径。下面例子中的 `8.3.x` 请换成实际显示的编号。
 
 ~~~ bash
 find /opt/php-*/bin -type f -name 'php'
 
-## /opt/php-8.2.9/bin/php ←本例中是这个
+## /opt/php-8.3.x/bin/php ←本例中是这个
 ~~~
 
 5. 创建文件夹，并创建指向 PHP 的符号链接（指向其他位置的文件，类似快捷方式）。
 
 ~~~
-mkdir $HOME/bin
-ln -s /opt/php-8.2.9/bin/php $HOME/bin/php
+mkdir -p $HOME/bin
+ln -s /opt/php-8.3.x/bin/php $HOME/bin/php
 ~~~
 
-6. 修改 bashrc 文件，把这个 PHP 加入路径。
+6. 在 .bashrc 文件中添加一行，把这个 PHP 加入路径。
 
 ~~~ bash
-vi ~/.bashrc
-
-## 在最后一行写入下面的内容，用“:wq!”保存
-export PATH=$HOME/bin:$PATH
+## 在文件末尾添加一行
+echo 'export PATH=$HOME/bin:$PATH' >> ~/.bashrc
 
 ## 让修改生效
 source ~/.bashrc
@@ -103,7 +111,7 @@ curl -sS https://getcomposer.org/installer | php -- --install-dir=$HOME/bin/
 mv $HOME/bin/composer.phar $HOME/bin/composer
 ## 确认
 composer --version
-# Composer version 2.6.5 2023-10-06 10:11:52
+# 显示出版本（例如“Composer version 2.…”）即为完成
 ~~~
 
 **(4) 安装 Exment**
@@ -133,14 +141,25 @@ mv $HOME/(域名)/public_html $HOME/(域名)/public_html_old
 ln -s $HOME/(域名)/laravel/exment/public $HOME/(域名)/public_html
 ~~~
 
+要恢复为原来的页面时，请执行下面的命令。第一行删除的只是链接，Exment 的文件会保留。
+
+~~~ bash
+unlink $HOME/(域名)/public_html
+mv $HOME/(域名)/public_html_old $HOME/(域名)/public_html
+~~~
+
 **(6) 继续安装**
 
 这样，打开 Exment 的准备就完成了。  
 请按照[安装步骤](/zh/quickstart)完成设置。  
+<span class="red bold">数据库类型请选择“MariaDB”。</span>Xserver 的数据库是 MariaDB；选择“MySQL”会显示“您使用的数据库是 MariaDB，但选择了 MySQL…”并停止。  
 ※v7.2.1 以后，用这个 URL 就可以打开 Exment。`.env` 的 `ADMIN_ROUTE_PREFIX` 中有“admin”的站点（用以前的版本安装的站点），请在 URL 的末尾加上“/admin”。  
 
 
-#### 命令和 cron 使用的 PHP
+**(7) 设置任务计划（cron）**
+
+不设置 cron，通知和自动备份就不会运行。安装之后请务必设置。
+
 在 Xserver 上，Web 使用的 PHP（在管理页面的“PHP Ver.切替”中选择的 PHP），与在 SSH 或 cron 中输入 `php` 时的 PHP <span class="red bold">不同</span>。
 
 - 在 SSH 中输入 `php`，运行的是 `~/bin/php`（上面做了链接的 PHP）。没有做链接时，运行的是服务器的标准 PHP（有时是旧版本）。
@@ -168,7 +187,7 @@ ln -s $HOME/(域名)/laravel/exment/public $HOME/(域名)/public_html
 更改 PHP 的版本时，请按下面的步骤进行。
 
 - 版本升级的作业过程中，无法访问 Exment。
-- 下面的例子是从 PHP7.4 更新到 PHP8.2 的步骤。
+- 下面是从 PHP 8.2 更改为 PHP 8.3 的例子。
 - 根据环境、导入的时期、版本和安装方法，步骤可能不同。
 
 1. 在 Xserver 的管理页面中，点击“PHP Ver.切替”（切换 PHP 版本）。  
@@ -186,27 +205,21 @@ ln -s $HOME/(域名)/laravel/exment/public $HOME/(域名)/public_html
 php --version
 ~~~
 
-5. 解除指向 PHP 的符号链接。
-
-~~~
-unlink $HOME/bin/php
-~~~
-
-6. 查看在“PHPバージョン切替”中选择的版本的路径。
+5. 查看在“PHPバージョン切替”中选择的版本的路径。
 
 ~~~ bash
 find /opt/php-*/bin -type f -name 'php'
 
-## /opt/php-8.2.9/bin/php  ←本例中是这个
+## /opt/php-8.3.x/bin/php  ←本例中是这个
 ~~~
 
-7. 对查到的路径创建符号链接。
+6. 把指向 PHP 的符号链接改为查到的路径。
 
 ~~~
-ln -s /opt/php-8.2.9/bin/php $HOME/bin/php
+ln -sfn /opt/php-8.3.x/bin/php $HOME/bin/php
 ~~~
 
-8. 确认 PHP 的版本。如果是新的版本，就成功了。
+7. 确认 PHP 的版本。如果是新的版本，就完成了。写在 cron 中的 PHP 路径也请改为新的版本。
 
 ~~~ 
 php --version
@@ -219,7 +232,16 @@ php --version
 
 **(1) 创建 MySQL**
 
-请事先创建好 Exment 用的 MySQL。
+请事先创建好 Exment 用的**空**的 MySQL 数据库。在控制面板的数据库中新建（字符集 utf8mb4）。
+
+请记下以下四项。在步骤 (7) 的安装界面中输入。
+
+| 需要记下的内容 | 示例 |
+|---|---|
+| 主机名 | 列表中显示的 `mysqlNNN.db.sakura.ne.jp` |
+| 数据库名 | 所创建的数据库的名称 |
+| 用户名 | 账户名 |
+| 密码 | 创建数据库时设置的密码 |
 
 **(2) 更改公开的文件夹**
 
@@ -244,14 +266,11 @@ chsh -s /usr/local/bin/bash
 # chsh: user information updated
 ~~~
 
-3. 修改 .bash_profile。
+3. 在 .bash_profile 中添加一行。
 
 ~~~ bash
-vi .bash_profile
-
-## 写入下面的内容，用“:wq!”保存
-PATH=$PATH:$HOME/bin:$HOME/usr/local/bin
-export PATH
+## 在文件末尾添加一行
+echo 'export PATH=$PATH:$HOME/bin:$HOME/usr/local/bin' >> ~/.bash_profile
 ~~~
 
 4. 先断开 SSH，再用 SSH 连接一次。
@@ -266,7 +285,7 @@ curl -sS https://getcomposer.org/installer | php -- --install-dir=usr/local/bin/
 mv usr/local/bin/composer.phar usr/local/bin/composer
 ## 确认
 nice -n 20 composer --version
-# Composer version 2.6.5 2023-10-06 10:11:52
+# 显示出版本（例如“Composer version 2.…”）即为完成
 ~~~
 
 **(5) 安装 Exment**
@@ -299,6 +318,10 @@ ln -s $HOME/laravel/exment/public $HOME/www/exment
 ※v7.2.1 以后，用这个 URL 就可以打开 Exment。`.env` 的 `ADMIN_ROUTE_PREFIX` 中有“admin”的站点（用以前的版本安装的站点），请在 URL 的末尾加上“/admin”。  
 
 
+
+**(8) 设置任务计划（cron）**
+
+不设置 cron，通知和自动备份就不会运行。请参照[任务计划](/zh/additional_task_schedule)中“Sakura Internet”的例子进行设置。
 
 #### PHP 版本升级时的处理
 更改 PHP 的版本时，请按下面的步骤进行。
