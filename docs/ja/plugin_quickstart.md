@@ -57,7 +57,7 @@ v6.x以前をご利用の場合は、「Encore\Admin」に読み替えてくだ�
 プラグイン独自の設定項目を、プラグインの設定画面に追加する場合に使用します。  
 例：YouTube Data APIを実行するために必要なアクセスキーを、画面から設定    
 
-![ページ](img/plugin/plugin_page1.png)
+![ページ](img/plugin/plugin_page1-b.png)
 
 - Plugin.phpファイルを、以下のように記載します。
 

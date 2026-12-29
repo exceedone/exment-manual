@@ -227,7 +227,7 @@ Der Klassenname muss „Plugin“ sein, und die Klasse muss von PluginPageBase e
 
 - (3) Die Funktion "public function setCustomOptionForm(&$form)" legt die Felder fest, die auf der Einstellungsseite des Plugins angezeigt werden.  
 In diesem Fall lässt sich damit der Zugriffsschlüssel, der für die YouTube Data API nötig ist, auf der Seite einstellen.  
-![Seite](../img/plugin/plugin_page1.png)
+![Seite](../img/plugin/plugin_page1-b.png)
 ※ Um eigene Einstellungen zu verwenden, fügen Sie „protected $useCustomOption = true;“ hinzu.  
 ※ Den eingestellten Wert lesen Sie mit der Funktion „$this->plugin->getCustomOption('Parametername')“.
 

@@ -11,7 +11,7 @@ On a site installed with a version lower than v3.6.0, the name on some screens i
 Or open the following URL.  
 http(s)://(URL of Exment)/data/mail_template  
 The notification template screen is displayed.  
-![Notification template screen](img/mail/mail_grid1.png)  
+![Notification template screen](img/mail/mail_grid1-b.png)  
 
 > Note: the URL is for the default setting without "/admin" (a site newly installed with v7.2.1 or later). If `ADMIN_ROUTE_PREFIX` in `.env` has a value (a site installed with an older version has "admin"), add that value after the URL of the site (e.g. `http(s)://(URL of Exment)/admin/data/mail_template`). For details, see [Change / delete "admin" included in URL](/additional_prefix).
 

@@ -227,7 +227,7 @@ class Plugin extends PluginPageBase
 
 - (3) 함수 "public function setCustomOptionForm(&$form)"은 플러그인의 설정 화면에 표시되는 항목입니다.  
 이번 경우에는 YouTube Data API를 실행하는 데 필요한 액세스 키를 화면에서 설정할 수 있게 됩니다.  
-![페이지](../img/plugin/plugin_page1.png)
+![페이지](../img/plugin/plugin_page1-b.png)
 ※사용자 정의 설정을 사용하려면 "protected $useCustomOption = true;"를 추가해 주십시오.  
 ※설정한 값을 가져오려면 함수 "$this->plugin->getCustomOption('매개변수 이름')"을 사용해 주십시오.
 

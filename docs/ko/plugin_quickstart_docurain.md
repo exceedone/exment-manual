@@ -31,7 +31,7 @@ Exment의 개발·운용 회사인 주식회사 카지토리는 Docurain의 대�
 
 - 토큰: Docurain 실행 토큰. 토큰 발행은 [문의](https://exment.net/inquiry)에서 문의해 주십시오
 
-![Docurain](../img/docurain/docurain_setting2.png)  
+![Docurain](../img/docurain/docurain_setting2-b.png)  
 
 - 테이블 이름과 장표 파일 이름 목록: 장표를 출력할 테이블 이름, 템플릿 파일 이름, 출력할 장표 파일 이름, 버튼의 레이블을 쉼표로 구분하여 입력해 주십시오. 여러 개 있는 경우에는 줄 바꿈으로 구분해 주십시오.
 ※템플릿 파일 이름에 일본어는 사용할 수 없습니다. (장표 파일 이름과 버튼 레이블에는 사용할 수 있습니다)  

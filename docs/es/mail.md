@@ -11,7 +11,7 @@ En las versiones instaladas antes de la v3.6.0, el nombre de algunas pantallas s
 O bien abra la siguiente URL.  
 http(s)://(URL de Exment)/data/mail_template  
 Así se muestra la pantalla de plantillas de notificación.  
-![Pantalla de plantillas de notificación](../img/mail/mail_grid1.png)  
+![Pantalla de plantillas de notificación](../img/mail/mail_grid1-b.png)  
 
 > ※La URL corresponde a la configuración estándar, sin "/admin" (sitios instalados de nuevo con la v7.2.1 o posterior). Si `ADMIN_ROUTE_PREFIX` del archivo `.env` tiene un valor (en los sitios instalados con una versión anterior es "admin"), añada ese valor después de la URL del sitio (ejemplo: `http(s)://(URL de Exment)/admin/data/mail_template`). Para más detalles, vea [Cambiar o quitar el "admin" de la URL](/es/additional_prefix).
 

@@ -31,7 +31,7 @@ Para los pasos, consulte [Plugin](/es/plugin).
 
 - Token: el token de ejecución de Docurain. Para que se le emita un token, pregunte en la [página de consultas](https://exment.net/inquiry)
 
-![Docurain](../img/docurain/docurain_setting2.png)  
+![Docurain](../img/docurain/docurain_setting2-b.png)  
 
 - Lista de nombres de tabla y de nombres de archivo de formulario: escriba, separados por comas, el nombre de la tabla de la que se genera el formulario, el nombre del archivo de plantilla, el nombre del archivo de formulario que se genera y la etiqueta del botón. Si hay varios, sepárelos con saltos de línea.
 Nota: en el nombre del archivo de plantilla no se puede usar japonés. (Sí se puede usar en el nombre del archivo de formulario y en la etiqueta del botón)  

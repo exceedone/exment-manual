@@ -14,10 +14,10 @@ https://slack.com/services/new/incoming-webhook
 
 2. Wählen Sie den Channel, an den benachrichtigt wird.  
 Klicken Sie danach auf „Incoming Webhook-Integration hinzufügen“.  
-![Benachrichtigung](../img/notify/notify_slack1.png)  
+![Benachrichtigung](../img/notify/notify_slack1-b.png)  
 
 3. Es entsteht eine Webhook URL. Kopieren Sie sie.  
-![Benachrichtigung](../img/notify/notify_slack2.png)  
+![Benachrichtigung](../img/notify/notify_slack2-b.png)  
 
 4. Fügen Sie die kopierte Webhook URL in die Benachrichtigungseinstellungen von Exment ein.
 
@@ -44,7 +44,7 @@ Klicken Sie danach auf „Incoming Webhook-Integration hinzufügen“.
 ![Benachrichtigung](../img/notify/notify_teams7.png)
 
 8. Es entsteht die URL des Webhooks. Kopieren Sie die URL und klicken Sie auf „Fertig“.  
-![Benachrichtigung](../img/notify/notify_teams8.png)
+![Benachrichtigung](../img/notify/notify_teams8-b.png)
 
 9. Fügen Sie die kopierte Webhook URL in die Benachrichtigungseinstellungen von Exment ein.
 

@@ -14,10 +14,10 @@ https://slack.com/services/new/incoming-webhook
 
 2. 选择通知目标的频道。  
 然后点击“添加 Incoming Webhook 集成”。  
-![通知](../img/notify/notify_slack1.png)  
+![通知](../img/notify/notify_slack1-b.png)  
 
 3. Webhook URL 生成后，复制它。  
-![通知](../img/notify/notify_slack2.png)  
+![通知](../img/notify/notify_slack2-b.png)  
 
 4. 把复制的 Webhook URL 粘贴到 Exment 的通知设置中。
 
@@ -44,7 +44,7 @@ https://slack.com/services/new/incoming-webhook
 ![通知](../img/notify/notify_teams7.png)
 
 8. Webhook 的 URL 生成后，复制 URL，点击“完成”。  
-![通知](../img/notify/notify_teams8.png)
+![通知](../img/notify/notify_teams8-b.png)
 
 9. 把复制的 Webhook URL 粘贴到 Exment 的通知设置中。
 

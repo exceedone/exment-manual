@@ -227,7 +227,7 @@ class Plugin extends PluginPageBase
 
 - (3) 函数"public function setCustomOptionForm(&$form)"是显示在插件设置页面中的项目。  
 在这个例子中，可以在页面上设置执行 YouTube Data API 所需的访问密钥。  
-![页面](../img/plugin/plugin_page1.png)
+![页面](../img/plugin/plugin_page1-b.png)
 ※要使用自定义设置，请添加“protected $useCustomOption = true;”。  
 ※要获取设置的值，请使用函数“$this->plugin->getCustomOption('参数名')”。
 

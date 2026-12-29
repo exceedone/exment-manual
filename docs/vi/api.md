@@ -85,7 +85,7 @@ http(s)://(URL của Exment)/api_setting
 - Sau khi lưu xong, Client ID và Client Secret cần cho xác thực được hiển thị, hãy sao chép.  
 ※Client Secret hiển thị khi bấm biểu tượng con mắt.  
 
-![Màn hình xác thực API](../img/api/api_setting3.png)  
+![Màn hình xác thực API](../img/api/api_setting3-b.png)  
 
 - Với site dùng Exment 7.3 trở về trước được cài bằng Composer mà không dùng tệp zip chính thức, sau khi đăng nhập có thể hiện "Unauthenticated." và dừng lại. Trong trường hợp đó, hãy tạo `config/passport.php` trong dự án Exment với nội dung sau rồi chạy `php artisan config:clear`. Nếu tệp này đã có, chỉ đổi `guard` thành `admin`.
 
@@ -232,7 +232,7 @@ http(s)://(URL của Exment)/api_setting
 - Sau khi lưu xong, Client ID và Client Secret cần cho xác thực được hiển thị, hãy sao chép.  
 ※Client Secret hiển thị khi bấm biểu tượng con mắt.  
 
-![Màn hình xác thực API](../img/api/api_setting5.png)  
+![Màn hình xác thực API](../img/api/api_setting5-b.png)  
 
 
 ##### Phần cài đặt ở chương trình tự phát triển
@@ -353,7 +353,7 @@ http(s)://(URL của Exment)/api_setting
 - Sau khi lưu xong, Client ID, Client Secret và khóa API cần cho xác thực được hiển thị, hãy sao chép.  
 ※Client Secret và khóa API hiển thị khi bấm biểu tượng con mắt.  
 
-![Màn hình xác thực API](../ja/img/api/api_setting6.png)  
+![Màn hình xác thực API](../ja/img/api/api_setting6-b.png)  
 
 
 ##### Phần cài đặt ở chương trình tự phát triển
@@ -513,7 +513,7 @@ code: def5020012c32121912561705255XXXXXXXX
 ~~~
 
 - Khi hoàn tất bình thường, response như sau được trả về.  
-![Màn hình xác thực API](../img/api/authorize2.png)  
+![Màn hình xác thực API](../img/api/authorize2-b.png)  
 Lấy access_token từ giá trị json của response này.  
 
 - Thêm access token này vào header của API rồi thực thi API.  

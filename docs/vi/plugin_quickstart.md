@@ -55,7 +55,7 @@ Ngoài cách tạo cơ bản, đây là các thiết lập đặc biệt chỉ d
 Dùng khi muốn thêm mục thiết lập riêng của plugin vào màn hình cài đặt của plugin.  
 Ví dụ: thiết lập từ màn hình access key cần để chạy YouTube Data API    
 
-![Trang](../img/plugin/plugin_page1.png)
+![Trang](../img/plugin/plugin_page1-b.png)
 
 - Viết tệp Plugin.php như sau.
 

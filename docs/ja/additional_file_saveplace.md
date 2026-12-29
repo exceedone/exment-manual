@@ -621,7 +621,7 @@ Amazon Simple Storage Service (Amazon S3) の作成方法について、簡単�
 
 - ユーザーの作成に成功すると、「アクセスキーID」と「シークレットアクセスキー」が表示されます。
 あとで使用するので、必ずメモしておいてください。
-![S3作成ガイド](img/quickstart/saveplace_s3_9.png)  
+![S3作成ガイド](img/quickstart/saveplace_s3_9-b.png)  
 
 #### バケットの作成
 

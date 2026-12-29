@@ -57,7 +57,7 @@ Besides the basic way of making a plugin, these are special settings that you us
 Use this when you want to add the plugin's own setting items to the plugin settings screen.  
 Example: set the access key required to execute the YouTube Data API from the screen
 
-![Page](img/plugin/plugin_page1.png)
+![Page](img/plugin/plugin_page1-b.png)
 
 - Write the Plugin.php file as follows.
 

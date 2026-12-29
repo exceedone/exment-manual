@@ -227,7 +227,7 @@ Also, the class name should be "Plugin" and inherit PluginPageBase.
 
 - (3) The function "public function setCustomOptionForm(&$form)" defines the items displayed on the plugin settings screen.  
 In this case, the access key required to execute the YouTube Data API can be set from the screen.  
-![page](img/plugin/plugin_page1.png)  
+![page](img/plugin/plugin_page1-b.png)  
 ※To use custom settings, add "protected $useCustomOption = true;".  
 ※To get the set value, use the function "$this->plugin->getCustomOption('parameter name')".  
 

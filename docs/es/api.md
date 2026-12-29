@@ -86,7 +86,7 @@ Nota: se puede abrir después de hacer el paso "Cambiar la configuración del si
 - Después de guardar, aparecen el ID de cliente (Client ID) y el secreto de cliente (Client Secret) necesarios para la autenticación; cópielos.  
 Nota: el secreto de cliente se muestra al pulsar el icono del ojo.  
 
-![Pantalla de autenticación de la API](../img/api/api_setting3.png)  
+![Pantalla de autenticación de la API](../img/api/api_setting3-b.png)  
 
 - En los sitios con Exment 7.3 o anterior instalados con Composer, sin usar el zip oficial, después de iniciar sesión puede aparecer «Unauthenticated.» y el proceso se detiene. En ese caso, cree `config/passport.php` en el proyecto de Exment con el siguiente contenido y ejecute `php artisan config:clear`. Si el archivo ya existe, cambie solo `guard` a `admin`.
 
@@ -233,7 +233,7 @@ Nota: se puede abrir después de hacer el paso "Cambiar la configuración del si
 - Después de guardar, aparecen el ID de cliente (Client ID) y el secreto de cliente (Client Secret) necesarios para la autenticación; cópielos.  
 Nota: el secreto de cliente se muestra al pulsar el icono del ojo.  
 
-![Pantalla de autenticación de la API](../img/api/api_setting5.png)  
+![Pantalla de autenticación de la API](../img/api/api_setting5-b.png)  
 
 
 ##### Implementación en el programa de desarrollo propio
@@ -354,7 +354,7 @@ Nota: se puede abrir después de hacer el paso "Cambiar la configuración del si
 - Después de guardar, aparecen el ID de cliente (Client ID), el secreto de cliente (Client Secret) y la clave de API necesarios para la autenticación; cópielos.  
 Nota: el secreto de cliente y la clave de API se muestran al pulsar el icono del ojo.  
 
-![Pantalla de autenticación de la API](../ja/img/api/api_setting6.png)  
+![Pantalla de autenticación de la API](../ja/img/api/api_setting6-b.png)  
 
 
 ##### Implementación en el programa de desarrollo propio
@@ -514,7 +514,7 @@ code: def5020012c32121912561705255XXXXXXXX
 ~~~
   
 - Si termina correctamente, se devuelve una respuesta como la siguiente.  
-![Pantalla de autenticación de la API](../img/api/authorize2.png)  
+![Pantalla de autenticación de la API](../img/api/authorize2-b.png)  
 Obtenga el access_token del valor json de esta respuesta.  
 
 - Añada este token de acceso a la cabecera de la API y ejecute la API.  

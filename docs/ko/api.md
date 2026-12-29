@@ -86,7 +86,7 @@ http(s)://(Exment의 URL)/api_setting
 - 저장이 끝나면 인증에 필요한 Client ID와 Client Secret이 표시되므로 복사합니다.  
 ※Client Secret은 눈 아이콘을 클릭하면 표시됩니다.  
 
-![API 인증 화면](../img/api/api_setting3.png)  
+![API 인증 화면](../img/api/api_setting3-b.png)  
 
 - Exment 7.3까지의 버전을 공식 zip을 쓰지 않고 Composer로 설치한 사이트에서는, 로그인한 뒤에 "Unauthenticated."가 표시되고 멈추는 경우가 있습니다. 그때는 Exment 프로젝트에 `config/passport.php`를 다음 내용으로 만들고 `php artisan config:clear`를 실행하십시오. 이 파일이 이미 있으면 `guard`만 `admin`으로 바꿉니다.
 
@@ -233,7 +233,7 @@ http(s)://(Exment의 URL)/api_setting
 - 저장이 끝나면 인증에 필요한 Client ID와 Client Secret이 표시되므로 복사합니다.  
 ※Client Secret은 눈 아이콘을 클릭하면 표시됩니다.  
 
-![API 인증 화면](../img/api/api_setting5.png)  
+![API 인증 화면](../img/api/api_setting5-b.png)  
 
 
 ##### 직접 개발하는 프로그램 쪽의 구현
@@ -354,7 +354,7 @@ http(s)://(Exment의 URL)/api_setting
 - 저장이 끝나면 인증에 필요한 Client ID와 Client Secret, API 키가 표시되므로 복사합니다.  
 ※Client Secret, API 키는 눈 아이콘을 클릭하면 표시됩니다.  
 
-![API 인증 화면](../ja/img/api/api_setting6.png)  
+![API 인증 화면](../ja/img/api/api_setting6-b.png)  
 
 
 ##### 직접 개발하는 프로그램 쪽의 구현
@@ -514,7 +514,7 @@ code: def5020012c32121912561705255XXXXXXXX
 ~~~
   
 - 정상적으로 끝나면 아래와 같은 응답이 반환됩니다.  
-![API 인증 화면](../img/api/authorize2.png)  
+![API 인증 화면](../img/api/authorize2-b.png)  
 이 응답의 json 값에서 access_token을 얻습니다.  
 
 - 이 액세스 토큰을 API의 헤더에 추가하여 API를 실행합니다.  

@@ -622,7 +622,7 @@ Phần này giải thích ngắn gọn cách tạo Amazon Simple Storage Service
 
 - Khi tạo người dùng thành công, "アクセスキーID" (Access key ID) và "シークレットアクセスキー" (Secret access key) được hiển thị.
 Hai giá trị này sẽ dùng về sau, nên nhất định hãy ghi lại.
-![Hướng dẫn tạo S3](../ja/img/quickstart/saveplace_s3_9.png)  
+![Hướng dẫn tạo S3](../ja/img/quickstart/saveplace_s3_9-b.png)  
 
 #### Tạo bucket
 

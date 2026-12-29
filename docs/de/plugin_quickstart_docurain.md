@@ -31,7 +31,7 @@ Die Schritte finden Sie unter [Plugin hochladen](/de/plugin).
 
 - Token: das Ausführungs-Token von Docurain. Für die Ausstellung eines Tokens wenden Sie sich bitte über die [Anfrageseite](https://exment.net/inquiry) an uns
 
-![Docurain](../img/docurain/docurain_setting2.png)  
+![Docurain](../img/docurain/docurain_setting2-b.png)  
 
 - Liste der Tabellennamen und Formulardateinamen: Geben Sie den Namen der Tabelle ein, für die Formulare ausgegeben werden, den Namen der Vorlagendatei, den Namen der auszugebenden Formulardatei und die Beschriftung der Schaltfläche, jeweils durch Kommas getrennt. Mehrere Einträge trennen Sie durch Zeilenumbrüche.
 ※ Im Namen der Vorlagendatei kann kein Japanisch verwendet werden. (Im Namen der Formulardatei und in der Beschriftung der Schaltfläche ist es möglich.)  

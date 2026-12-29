@@ -31,7 +31,7 @@ For the steps, see [Plugin upload](/plugin?id=plugin-upload).
 
 - Token: the Docurain execution token. To have a token issued, please ask through the [inquiry page](https://exment.net/inquiry)
 
-![Docurain](img/docurain/docurain_setting2.png)  
+![Docurain](img/docurain/docurain_setting2-b.png)  
 
 - List of table names and form file names: enter the name of the table whose forms are output, the template file name, the name of the form file to output and the label of the button, separated by commas. If there are several, separate them with line breaks.
 Note: Japanese cannot be used in the template file name. (It can be used in the form file name and the button label.)  

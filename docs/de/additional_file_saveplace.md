@@ -588,7 +588,7 @@ Aktivieren Sie bei „AWS-Anmeldeinformationstyp auswählen“ die Option „Zug
 
 - Wenn der Benutzer erfolgreich erstellt wurde, werden die „Zugriffsschlüssel-ID“ und der „Geheime Zugriffsschlüssel“ angezeigt.
 Sie brauchen beide später. Notieren Sie sie unbedingt.
-![Anleitung zum Anlegen von S3](../ja/img/quickstart/saveplace_s3_9.png)  
+![Anleitung zum Anlegen von S3](../ja/img/quickstart/saveplace_s3_9-b.png)  
 
 #### Bucket anlegen
 
@@ -630,10 +630,10 @@ Klicken Sie oben links in der Konsole auf Services und wählen Sie „Speicher�
 ![Anleitung zum Anlegen bei Dropbox](../ja/img/quickstart/saveplace_dropbox_6.png)  
 
 - Klicken Sie im Tab Settings unter „OAuth 2“ im Menü „Generated access token“ auf die Schaltfläche „Generate“.
-![Anleitung zum Anlegen bei Dropbox](../ja/img/quickstart/saveplace_dropbox_3.png)  
+![Anleitung zum Anlegen bei Dropbox](../ja/img/quickstart/saveplace_dropbox_3-b.png)  
 
 - Das Zugriffstoken wird neu erstellt. Tragen Sie diesen Wert in die Konfigurationsdatei ein.
-![Anleitung zum Anlegen bei Dropbox](../ja/img/quickstart/saveplace_dropbox_4.png)  
+![Anleitung zum Anlegen bei Dropbox](../ja/img/quickstart/saveplace_dropbox_4-b.png)  
 
 
 [←Zurück zur Liste der zusätzlichen Einstellungen](/de/quickstart_more)

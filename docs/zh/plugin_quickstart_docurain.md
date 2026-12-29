@@ -31,7 +31,7 @@ Exment 的开发、运营公司 Kajitori 株式会社，是 Docurain 的代理�
 
 - 令牌：Docurain 执行令牌。令牌的发放，请通过[咨询](https://exment.net/inquiry)联系
 
-![Docurain](../img/docurain/docurain_setting2.png)  
+![Docurain](../img/docurain/docurain_setting2-b.png)  
 
 - 表名和单据文件名列表： 请用逗号分隔，输入进行单据输出的表名、模板文件名、要输出的单据文件名、按钮的标签。有多个时，请用换行分隔。
 ※模板文件名不能使用日语。（单据文件名和按钮标签可以使用）  
