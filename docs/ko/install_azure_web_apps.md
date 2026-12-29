@@ -28,7 +28,7 @@ Azure App Service(Web Apps)의 Linux와 Azure Database for MySQL에 Exment를 �
 <div class="dg-node c-blue h main"><i class="dg-i i-window"></i><div class="dg-t"><b>Exment</b><small>nginx와 PHP로 동작</small></div></div>
 <div class="dg-row">
 <div class="dg-node c-blue"><i class="dg-i i-file"></i><div class="dg-t"><b>/home 폴더</b><small>Exment와 첨부 파일을 두는 곳</small><small>재시작해도 남음</small></div></div>
-<div class="dg-node c-violet"><i class="dg-i i-clock"></i><div class="dg-t"><b>정해진 시간의 처리</b><small>WebJobs로 1분마다 호출하도록 설정</small></div></div>
+<div class="dg-node c-violet"><i class="dg-i i-clock"></i><div class="dg-t"><b>작업 스케줄</b><small>WebJobs로 1분마다 호출하도록 설정</small></div></div>
 </div>
 </div>
 <div class="dg-arrow down" aria-hidden="true"></div>

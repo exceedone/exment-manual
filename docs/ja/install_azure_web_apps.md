@@ -232,7 +232,7 @@ cd exment
 composer config audit.ignore PKSA-2q83-1815-s24b
 ~~~
 
-- `composer config audit.ignore PKSA-2q83-1815-s24b` は、Composer 2.9 以上で要ります。Composer 2.9 以上は、依存パッケージのセキュリティの確かめ（`PKSA-2q83-1815-s24b`）で、Exment が使う古い PDF のライブラリー（tecnickcom/tcpdf 6）を入れず、あとの `composer require exceedone/exment` がエラーで止まります。これは PDF にインターネット上のファイルを読みこむ機能の問題で、Exment はこの機能を使いません。このコマンドは、この 1 件だけを確かめから外します。Exment が新しい PDF のライブラリーに移ったら要らなくなります。
+- `composer config audit.ignore PKSA-2q83-1815-s24b` は、Composer 2.9 以上で必要です。Composer 2.9 以上は、依存パッケージのセキュリティチェック（`PKSA-2q83-1815-s24b`）で、Exment が使う古い PDF のライブラリー（tecnickcom/tcpdf 6）を入れず、あとの `composer require exceedone/exment` がエラーで止まります。これは PDF にインターネット上のファイルを読みこむ機能の問題で、Exment はこの機能を使いません。このコマンドは、この 1 件だけをチェックの対象から外します。Exment が新しい PDF のライブラリーに移行したあとは、不要になります。
 
 続けて、`.env` を開いて次の値を変えます。それ以外の値（言語・タイムゾーンなど）は、[手動インストール](/ja/quickstart_manual)の「.env変更」と同じです。**`.env` の変更は、次の `composer require` の前に行ってください。**
 
@@ -411,7 +411,7 @@ Web アプリを複数台にする（スケールアウトする）ときは、�
 ~~~
 
 ### バックアップ
-App Service の PHP の環境には、`mysql`・`mysqldump` のコマンドが入っています（2026 年 12 月時点で MariaDB 10.11 のクライアント）。試したところ、MySQL 8.4 に対して `php artisan exment:backup` のバックアップと、`php artisan exment:restore` のリストアは、どちらもエラーなしで終わりました（データがほとんどない状態で、バックアップ 約 2 分、リストア 約 4 分）。[バックアップ](/ja/backup)を見てください。  
+App Service の PHP の環境には、`mysql`・`mysqldump` のコマンドが入っています（2026 年 12 月時点で MariaDB 10.11 のクライアント）。試したところ、MySQL 8.4 に対して `php artisan exment:backup` のバックアップと、`php artisan exment:restore` のリストアは、どちらもエラーなしで終わりました（データがほとんどない状態で、バックアップ 約 2 分、リストア 約 4 分）。[バックアップ](/ja/backup)もご覧ください。  
 あわせてデータベースは、Azure Database for MySQL の自動バックアップを使ってください（初期値で毎日取られ、7 日間残ります。1〜35 日に変えられます。任意の時点に戻せます）。添付ファイルなどは、`/home/site/wwwroot/storage` を別に保存するか、Azure Blob Storage に置いてください。
 
 ### アップデート

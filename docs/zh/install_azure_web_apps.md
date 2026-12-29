@@ -28,7 +28,7 @@
 <div class="dg-node c-blue h main"><i class="dg-i i-window"></i><div class="dg-t"><b>Exment</b><small>通过 nginx 和 PHP 运行</small></div></div>
 <div class="dg-row">
 <div class="dg-node c-blue"><i class="dg-i i-file"></i><div class="dg-t"><b>/home 文件夹</b><small>存放 Exment 和附件</small><small>重启后仍会保留</small></div></div>
-<div class="dg-node c-violet"><i class="dg-i i-clock"></i><div class="dg-t"><b>定时任务</b><small>设置 WebJobs，<span style="white-space:nowrap">每分钟调用一次</span></small></div></div>
+<div class="dg-node c-violet"><i class="dg-i i-clock"></i><div class="dg-t"><b>任务计划</b><small>设置 WebJobs，<span style="white-space:nowrap">每分钟调用一次</span></small></div></div>
 </div>
 </div>
 <div class="dg-arrow down" aria-hidden="true"></div>
