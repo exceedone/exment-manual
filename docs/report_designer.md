@@ -2,6 +2,8 @@
 
 Arrange custom table data on a page and print a PDF. For example, show one row per order line and calculate separate totals for sales and payments. Existing [document layouts](/document_layout) continue to work.
 
+**Use the existing [document layout](/document_layout) if you need numbered documents or a retained copy of each issue.** It supports invoice numbering, issue records and totals by tax rate. Report designer export history does not replace an issued copy.
+
 Keep using existing layouts without migration. Use Report designer when you want to arrange fields on the page and repeat details from several tables.
 
 ## Access
@@ -48,6 +50,10 @@ Set Records per file to 1–100 and choose Queue in parts. With no selection the
 If a deleted field prevents opening a report, the author of the last saved revision can open it and select replacement fields. Resolve all references, preview, save and publish again. Contact an administrator if access to the source has changed.
 
 Schedule a published report for a particular time. Recurring jobs need the server scheduler. Scheduling a saved view selects its records at scheduling time. Files expire one day after generation. Generate a new copy if data or access has changed.
+
+- Monthly jobs use the last day only when the requested day is missing. A job set for January 31 runs on February 28 (29 in a leap year) and March 31. Choose the end-of-month option to always use the last day.
+- If the owner is suspended or their guest access has expired when a job runs, their pending jobs are cancelled. Schedule them again after access is restored.
+- Each user can have up to 25 waiting or running jobs, excluding split jobs. Manual scheduling shows a warning at the limit. For automatic exports triggered by a save or approval, open the report and choose **Refresh jobs** to see when and why an export could not be scheduled. Choose **Retry** when a slot opens.
 
 Each run accepts at most 2,000 source records, 100 pages per PDF and 50 records per ZIP. Related data and the number of items also have limits. Narrow the selection, check permissions and publication, and look for missing fields or large images. Exported designs include images and fixed text. Check field mappings before using a design in a different installation.
 
