@@ -47,7 +47,7 @@ crontab -e
 # 通常のLinux
 * * * * * cd /(Exmentのルートディレクトリ) && php artisan schedule:run >> /dev/null 2>&1
 
-# Xserver(管理画面で選んだ PHP と同じ版を、フルパスで。下記は PHP 8.3 の場合)
+# Xserver(管理画面で選んだ PHP と同じバージョンを、フルパスで。下記は PHP 8.3 の場合)
 * * * * * cd /(Exmentのルートディレクトリ) && nice -n 15 /usr/bin/php8.3 artisan schedule:run >> /dev/null 2>&1
 
 # さくらインターネット

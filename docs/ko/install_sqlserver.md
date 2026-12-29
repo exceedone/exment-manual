@@ -9,6 +9,25 @@ Exment의 데이터베이스로 SQL Server를 사용하기 위한 절차입니�
 2. **연결되는지 확인한다** … "연결 확인"
 3. **Exment에서 연결한다**(PHP 드라이버를 설치하고 Exment를 설치한다) … "Exment 설정"
 
+<figure class="dg" data-dg="sql_flow" role="group" aria-label="SQL Server를 사용하기까지의 순서">
+<div class="dg-row">
+<div class="dg-node c-blue h"><i class="dg-n corner">1</i><i class="dg-i i-download"></i><div class="dg-t"><b>SQL Server 설치</b><small>조작용 도구(SSMS)도 설치한다</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-blue h"><i class="dg-n corner">2</i><i class="dg-i i-gear"></i><div class="dg-t"><b>TCP/IP를 사용하게 한다</b><small>Windows의 경우</small><small>서비스를 다시 시작한다</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-blue h"><i class="dg-n corner">3</i><i class="dg-i i-data"></i><div class="dg-t"><b>데이터베이스와 사용자 생성</b><small>SQL Server 인증도 쓸 수 있게 한다</small></div></div>
+</div>
+<div class="dg-arrow down" aria-hidden="true"></div>
+<div class="dg-row">
+<div class="dg-node c-green h main"><i class="dg-n corner">4</i><i class="dg-i i-check"></i><div class="dg-t"><b>연결 확인</b><small>만든 사용자로 SSMS에 로그인한다</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-amber h"><i class="dg-n corner">5</i><i class="dg-i i-puzzle"></i><div class="dg-t"><b>PHP 드라이버 설정</b><small>ODBC Driver도 설치한다</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-violet h"><i class="dg-n corner">6</i><i class="dg-i i-box"></i><div class="dg-t"><b>Exment 설치</b><small>데이터베이스 종류는 SQL Server</small></div></div>
+</div>
+<figcaption style="word-break:keep-all">4에서 연결되는지 확인한 다음 Exment 설정으로 진행합니다</figcaption>
+</figure>
+
 ## SQL Server 설정
 
 ### SQL Server 설치
@@ -127,6 +146,20 @@ Exment에서 SQL Server에 연결하기 위한 환경 구성과 설정을 합니
 드라이버(PHP에서 SQL Server에 연결하기 위한 부품)를 설치합니다. Exment를 설치한 서버의 OS에 따라 절차가 다릅니다.
 
 #### Windows
+
+<figure class="dg" data-dg="sql_driver" role="group" aria-label="드라이버 파일 이름을 보는 방법">
+<div class="dg-row">
+<div class="dg-node c-violet h main"><i class="dg-i i-file"></i><div class="dg-t"><b>php_pdo_sqlsrv_<wbr>83_ts_x64.dll</b><small>PHP에 맞춰 세 곳이 바뀐다</small></div></div>
+</div>
+<div class="dg-arrow down" aria-hidden="true"></div>
+<div class="dg-row">
+<div class="dg-node c-blue"><i class="dg-i i-code"></i><div class="dg-t"><b>83</b><span class="dg-chips"><span>php -v</span></span><small>PHP 버전</small><small>8.4이면 84</small></div></div>
+<div class="dg-node c-blue"><i class="dg-i i-code"></i><div class="dg-t"><b>ts</b><span class="dg-chips"><span>php -i</span></span><small>Thread Safety 값을 본다</small><small>enabled이면 ts</small><small>disabled이면 nts</small></div></div>
+<div class="dg-node c-blue"><i class="dg-i i-code"></i><div class="dg-t"><b>x64</b><span class="dg-chips"><span>php -v</span></span><small>첫째 줄에 x64가 있으면 x64</small><small>없으면 x86</small></div></div>
+</div>
+<figcaption style="word-break:keep-all">아래 절차 3과 5에서 같은 이름의 파일을 사용합니다</figcaption>
+</figure>
+
 1. 다음 명령을 실행합니다.  
 결과에 파일 경로가 나오므로 메모합니다.
 

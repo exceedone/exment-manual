@@ -11,6 +11,25 @@ Web 서버의 설치부터 시작해서, 아무것도 없는 상태에서 만듭
 5. Composer를 설치한다
 6. Exment를 다운로드하고 실행할 준비를 한다
 
+<figure class="dg" data-dg="iis_flow" role="group" aria-label="Windows Server에 설치하는 순서와 확인 방법">
+<div class="dg-row">
+<div class="dg-node c-blue h"><i class="dg-n corner">1</i><i class="dg-i i-server"></i><div class="dg-t"><b>IIS 설치</b><small>확인: http://localhost 가 열린다</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-blue h"><i class="dg-n corner">2</i><i class="dg-i i-code"></i><div class="dg-t"><b>PHP 준비</b><small>확인: php -v 로 버전이 표시된다</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-blue h"><i class="dg-n corner">3</i><i class="dg-i i-data"></i><div class="dg-t"><b>MySQL 설치</b><small>확인: MySQL에 로그인할 수 있다</small></div></div>
+</div>
+<div class="dg-arrow down" aria-hidden="true"></div>
+<div class="dg-row">
+<div class="dg-node c-amber h"><i class="dg-n corner">4</i><i class="dg-i i-gear"></i><div class="dg-t"><b>IIS 준비</b><small>URL Rewrite와 PHP의 처리기 매핑</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-amber h"><i class="dg-n corner">5</i><i class="dg-i i-puzzle"></i><div class="dg-t"><b>Composer 설치</b><small>확인: 마지막에 Finish 화면이 나온다</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-violet h main"><i class="dg-n corner">6</i><i class="dg-i i-box"></i><div class="dg-t"><b>Exment 설치</b><small>확인: 설치 화면이 열린다</small></div></div>
+</div>
+<figcaption style="word-break:keep-all">한 단계가 끝날 때마다 확인하고 다음으로 진행합니다</figcaption>
+</figure>
+
 ## 환경
 이 페이지의 절차는 다음 환경에서 만들었습니다.
 - Windows Server 2019 Standard 일본어판
@@ -34,6 +53,12 @@ Windows Server의 관리·데이터베이스 만들기·명령 등 일반적인 
 > 작업을 시작하기 전에 Windows Server의 탐색기에서 "파일 확장명"을 표시하는 설정으로 해 두는 것을 권장합니다
 
 ### Web 서버(IIS)의 설치
+
+<figure class="dg" data-dg="iis_step1" role="group" aria-label="6단계 중 1단계" style="padding:12px 16px">
+<div style="display:flex;gap:4px" aria-hidden="true"><span style="flex:1;height:6px;border-radius:3px;background:#2f74f0;opacity:1"></span><span style="flex:1;height:6px;border-radius:3px;background:#2f74f0;opacity:0.2"></span><span style="flex:1;height:6px;border-radius:3px;background:#2f74f0;opacity:0.2"></span><span style="flex:1;height:6px;border-radius:3px;background:#2f74f0;opacity:0.2"></span><span style="flex:1;height:6px;border-radius:3px;background:#2f74f0;opacity:0.2"></span><span style="flex:1;height:6px;border-radius:3px;background:#2f74f0;opacity:0.2"></span></div>
+<div style="margin-top:8px;font-size:14px;line-height:1.5"><b>1 / 6 IIS</b>　<span style="opacity:.75">다음: PHP</span></div>
+</figure>
+
 서버에서 IIS 기능이 켜져 있지 않을 때는 먼저 IIS 기능을 설치합니다.
 1. 서버 관리자의 \[관리\]에서 \[역할 및 기능 추가\] 마법사를 엽니다  
    ![역할 및 기능 추가](../img/iis/iis_s01.png)
@@ -50,6 +75,12 @@ Windows Server의 관리·데이터베이스 만들기·명령 등 일반적인 
 > Windows 10에 설치하는 경우에는 \[제어판\] - \[프로그램\] -\[프로그램 및 기능\] - \[Windows 기능 켜기/끄기] 에서 "인터넷 정보 서비스"를 켜고, \[응용 프로그램 개발 기능\]에서 "CGI"를 켜십시오.
 
 ### PHP의 준비
+
+<figure class="dg" data-dg="iis_step2" role="group" aria-label="6단계 중 2단계" style="padding:12px 16px">
+<div style="display:flex;gap:4px" aria-hidden="true"><span style="flex:1;height:6px;border-radius:3px;background:#2f74f0;opacity:1"></span><span style="flex:1;height:6px;border-radius:3px;background:#2f74f0;opacity:1"></span><span style="flex:1;height:6px;border-radius:3px;background:#2f74f0;opacity:0.2"></span><span style="flex:1;height:6px;border-radius:3px;background:#2f74f0;opacity:0.2"></span><span style="flex:1;height:6px;border-radius:3px;background:#2f74f0;opacity:0.2"></span><span style="flex:1;height:6px;border-radius:3px;background:#2f74f0;opacity:0.2"></span></div>
+<div style="margin-top:8px;font-size:14px;line-height:1.5"><b>2 / 6 PHP</b>　<span style="opacity:.75">다음: MySQL</span></div>
+</figure>
+
 PHP를 다운로드해서 설치합니다
 1. https://windows.php.net/downloads/releases/ 를 엽니다(Windows용 PHP의 ZIP 목록입니다)
 2. `php-8.3.xx-nts-Win32-vs16-x64.zip` ZIP 파일을 다운로드합니다(Non Thread Safe입니다. "xx"는 목록에 있는 가장 새로운 번호입니다). PHP 8.5 이상은 고르지 마십시오. Exment 7.3을 설치할 수 없습니다  
@@ -131,6 +162,12 @@ PHP를 다운로드해서 설치합니다
     ![vc_redist](../img/iis/VCredist_01.png)
 
 ### MySQL의 설치
+
+<figure class="dg" data-dg="iis_step3" role="group" aria-label="6단계 중 3단계" style="padding:12px 16px">
+<div style="display:flex;gap:4px" aria-hidden="true"><span style="flex:1;height:6px;border-radius:3px;background:#2f74f0;opacity:1"></span><span style="flex:1;height:6px;border-radius:3px;background:#2f74f0;opacity:1"></span><span style="flex:1;height:6px;border-radius:3px;background:#2f74f0;opacity:1"></span><span style="flex:1;height:6px;border-radius:3px;background:#2f74f0;opacity:0.2"></span><span style="flex:1;height:6px;border-radius:3px;background:#2f74f0;opacity:0.2"></span><span style="flex:1;height:6px;border-radius:3px;background:#2f74f0;opacity:0.2"></span></div>
+<div style="margin-top:8px;font-size:14px;line-height:1.5"><b>3 / 6 MySQL</b>　<span style="opacity:.75">다음: IIS 준비</span></div>
+</figure>
+
 Exment에서 쓰는 MySQL을 설치하고 초기 구성을 합니다  
 여기서는 MySQL 8.4.X를 설치합니다
 
@@ -214,6 +251,12 @@ Exment에서 쓰는 MySQL을 설치하고 초기 구성을 합니다
     ```
 
 ### IIS의 준비
+
+<figure class="dg" data-dg="iis_step4" role="group" aria-label="6단계 중 4단계" style="padding:12px 16px">
+<div style="display:flex;gap:4px" aria-hidden="true"><span style="flex:1;height:6px;border-radius:3px;background:#2f74f0;opacity:1"></span><span style="flex:1;height:6px;border-radius:3px;background:#2f74f0;opacity:1"></span><span style="flex:1;height:6px;border-radius:3px;background:#2f74f0;opacity:1"></span><span style="flex:1;height:6px;border-radius:3px;background:#2f74f0;opacity:1"></span><span style="flex:1;height:6px;border-radius:3px;background:#2f74f0;opacity:0.2"></span><span style="flex:1;height:6px;border-radius:3px;background:#2f74f0;opacity:0.2"></span></div>
+<div style="margin-top:8px;font-size:14px;line-height:1.5"><b>4 / 6 IIS 준비</b>　<span style="opacity:.75">다음: Composer</span></div>
+</figure>
+
 Exment를 실행하기 위한 IIS의 준비를 합니다
 1. URL Rewrite 모듈을 도입합니다.  
    https://www.iis.net/downloads/microsoft/url-rewrite 에 접속해서 \[Install this extention\]을 클릭합니다
@@ -242,6 +285,12 @@ Exment를 실행하기 위한 IIS의 준비를 합니다
 8. 확인 메시지가 표시되면 \[예\]를 클릭합니다
 
 ### Composer의 설치
+
+<figure class="dg" data-dg="iis_step5" role="group" aria-label="6단계 중 5단계" style="padding:12px 16px">
+<div style="display:flex;gap:4px" aria-hidden="true"><span style="flex:1;height:6px;border-radius:3px;background:#2f74f0;opacity:1"></span><span style="flex:1;height:6px;border-radius:3px;background:#2f74f0;opacity:1"></span><span style="flex:1;height:6px;border-radius:3px;background:#2f74f0;opacity:1"></span><span style="flex:1;height:6px;border-radius:3px;background:#2f74f0;opacity:1"></span><span style="flex:1;height:6px;border-radius:3px;background:#2f74f0;opacity:1"></span><span style="flex:1;height:6px;border-radius:3px;background:#2f74f0;opacity:0.2"></span></div>
+<div style="margin-top:8px;font-size:14px;line-height:1.5"><b>5 / 6 Composer</b>　<span style="opacity:.75">다음: Exment</span></div>
+</figure>
+
 Exment에 필요한 PHP 라이브러리 관리 도구 (Composer)를 설치합니다
 1. [Composer의 다운로드 페이지 (https://getcomposer.org/download/)](https://getcomposer.org/download/) 에 접속해서, "Download and run Composer-Setup.exe - it will install the latest composer version whenever it is executed"라고 적혀 있는 부분에서 Composer-Setup.exe를 다운로드합니다  
    ![Composer의 다운로드 페이지](../img/iis/iis_composer01.png)
@@ -264,6 +313,42 @@ Exment에 필요한 PHP 라이브러리 관리 도구 (Composer)를 설치합니
     ![Composer의 설치](../img/iis/iis_composer09.png)
 
 ### Exment의 다운로드와 실행 준비
+
+<figure class="dg" data-dg="iis_step6" role="group" aria-label="6단계 중 6단계" style="padding:12px 16px">
+<div style="display:flex;gap:4px" aria-hidden="true"><span style="flex:1;height:6px;border-radius:3px;background:#2f74f0;opacity:1"></span><span style="flex:1;height:6px;border-radius:3px;background:#2f74f0;opacity:1"></span><span style="flex:1;height:6px;border-radius:3px;background:#2f74f0;opacity:1"></span><span style="flex:1;height:6px;border-radius:3px;background:#2f74f0;opacity:1"></span><span style="flex:1;height:6px;border-radius:3px;background:#2f74f0;opacity:1"></span><span style="flex:1;height:6px;border-radius:3px;background:#2f74f0;opacity:1"></span></div>
+<div style="margin-top:8px;font-size:14px;line-height:1.5"><b>6 / 6 Exment</b>　<span style="opacity:.75">마지막 단계입니다</span></div>
+</figure>
+
+<figure class="dg" data-dg="iis_place" role="group" aria-label="Exment 폴더를 두는 위치(IIS)">
+<div class="dg-row">
+<div class="dg-group c-green"><div class="dg-title"><i class="dg-i i-check"></i>좋은 예</div>
+<div class="dg-node c-green main"><i class="dg-i i-folder"></i><div class="dg-t"><b>C:\exment</b><small>IIS의 가상 디렉터리에 안에 있는 public만 지정한다</small></div></div>
+<div class="dg-arrow down" aria-hidden="true"></div>
+<div class="dg-node c-green"><i class="dg-i i-lock"></i><div class="dg-t"><b>설정 파일은 외부에서 보이지 않는다</b><small>처음 여는 URL: http://localhost/<wbr>exment/admin</small></div></div>
+</div>
+<div class="dg-group c-red"><div class="dg-title"><i class="dg-i i-warn"></i>나쁜 예</div>
+<div class="dg-node c-red"><i class="dg-i i-folder"></i><div class="dg-t"><b>inetpub\wwwroot 바로 아래</b><small>폴더 안의 내용이 외부에서 보인다</small></div></div>
+<div class="dg-arrow down" aria-hidden="true"></div>
+<div class="dg-node c-red"><i class="dg-i i-warn"></i><div class="dg-t"><b>설정 파일이 외부에서 보인다</b><small>데이터베이스 설정값, 메일 비밀번호 등</small></div></div>
+</div>
+</div>
+<figcaption style="word-break:keep-all">ZIP 파일을 풀 위치를 먼저 정해 둡니다</figcaption>
+</figure>
+
+<figure class="dg" data-dg="iis_perm" role="group" aria-label="쓰기 권한을 바꾸는 순서">
+<div class="dg-row">
+<div class="dg-node c-amber h"><i class="dg-n corner">1</i><i class="dg-i i-folder"></i><div class="dg-t"><b>exment 폴더에 권한을 준다</b><small>IIS_IUSRS에 "쓰기"를 허용한다</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-violet h"><i class="dg-n corner">2</i><i class="dg-i i-window"></i><div class="dg-t"><b>화면에서 설치</b><small>브라우저에서 한다</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-amber h main"><i class="dg-n corner">3</i><i class="dg-i i-lock"></i><div class="dg-t"><b>exment 폴더에서 권한을 뺀다</b><small>"쓰기" 허용을 해제한다</small></div></div>
+</div>
+<div class="dg-arrow down" aria-hidden="true"></div>
+<div class="dg-row">
+<div class="dg-node c-green h"><i class="dg-n corner">4</i><i class="dg-i i-check"></i><div class="dg-t"><b>필요한 곳에만 권한을 준다</b><small>storage와 bootstrap/cache</small><small>업로드용 임시 폴더(예: C:\Temp)</small></div></div>
+</div>
+<figcaption style="word-break:keep-all">설치한 뒤에 쓸 수 있는 곳을 줄입니다. 그 밖에 필요한 곳은 아래 절차의 표에 있습니다</figcaption>
+</figure>
 
 1. Exment의 설치 절차 페이지 ([https://exment.net/docs/#/ko/quickstart](https://exment.net/docs/#/ko/quickstart)) 에서 Exment zip 파일 (exment.zip)을 다운로드합니다
 2. 다운로드한 ZIP 파일을 오른쪽 클릭해서 속성을 표시하고, \[일반\] 탭의 \[보안\]에 있는 "차단 해제"에 체크한 다음 \[확인\]을 클릭합니다  

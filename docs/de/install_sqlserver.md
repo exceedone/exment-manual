@@ -9,6 +9,25 @@ So verwenden Sie SQL Server als Datenbank von Exment.
 2. **Prüfen, ob die Verbindung klappt** … „Verbindung prüfen“
 3. **Von Exment aus verbinden** (den PHP-Treiber installieren und Exment installieren) … „Exment einrichten“
 
+<figure class="dg" data-dg="sql_flow" role="group" aria-label="Reihenfolge bis zur Nutzung von SQL Server">
+<div class="dg-row">
+<div class="dg-node c-blue h"><i class="dg-n corner">1</i><i class="dg-i i-download"></i><div class="dg-t"><b>SQL Server installieren</b><small>Auch das Werkzeug zur Bedienung (SSMS) installieren</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-blue h"><i class="dg-n corner">2</i><i class="dg-i i-gear"></i><div class="dg-t"><b>TCP/IP aktivieren</b><small>Unter Windows</small><small>Dienst neu starten</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-blue h"><i class="dg-n corner">3</i><i class="dg-i i-data"></i><div class="dg-t"><b>Datenbank und Benutzer anlegen</b><small>Auch die SQL Server-Authenti&shy;fizierung zulassen</small></div></div>
+</div>
+<div class="dg-arrow down" aria-hidden="true"></div>
+<div class="dg-row">
+<div class="dg-node c-green h main"><i class="dg-n corner">4</i><i class="dg-i i-check"></i><div class="dg-t"><b>Verbindung prüfen</b><small>Mit dem angelegten Benutzer in SSMS anmelden</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-amber h"><i class="dg-n corner">5</i><i class="dg-i i-puzzle"></i><div class="dg-t"><b>PHP-Treiber einrichten</b><small>Auch den ODBC Driver installieren</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-violet h"><i class="dg-n corner">6</i><i class="dg-i i-box"></i><div class="dg-t"><b>Exment installieren</b><small>Datenbanktyp: SQL Server</small></div></div>
+</div>
+<figcaption>Prüfen Sie in Schritt 4, ob die Verbindung klappt, und richten Sie erst danach Exment ein</figcaption>
+</figure>
+
 ## SQL Server einrichten
 
 ### SQL Server installieren
@@ -127,6 +146,20 @@ Hier bereiten Sie die Umgebung vor und nehmen die Einstellungen vor, damit Exmen
 Installieren Sie den Treiber (das Bauteil, mit dem PHP sich mit SQL Server verbindet). Die Schritte hängen vom Betriebssystem des Servers ab, auf dem Exment installiert ist.
 
 #### Windows
+
+<figure class="dg" data-dg="sql_driver" role="group" aria-label="So lesen Sie den Dateinamen des Treibers">
+<div class="dg-row">
+<div class="dg-node c-violet h main"><i class="dg-i i-file"></i><div class="dg-t"><b>php_pdo_sqlsrv_<wbr>83_ts_x64.dll</b><small>Drei Teile richten sich nach Ihrem PHP</small></div></div>
+</div>
+<div class="dg-arrow down" aria-hidden="true"></div>
+<div class="dg-row">
+<div class="dg-node c-blue"><i class="dg-i i-code"></i><div class="dg-t"><b>83</b><span class="dg-chips"><span>php -v</span></span><small>PHP-Version</small><small>84 bei 8.4</small></div></div>
+<div class="dg-node c-blue"><i class="dg-i i-code"></i><div class="dg-t"><b>ts</b><span class="dg-chips"><span>php -i</span></span><small>Wert von Thread Safety ansehen</small><small>enabled: ts</small><small>disabled: nts</small></div></div>
+<div class="dg-node c-blue"><i class="dg-i i-code"></i><div class="dg-t"><b>x64</b><span class="dg-chips"><span>php -v</span></span><small>x64, wenn in der ersten Zeile x64 steht</small><small>Sonst x86</small></div></div>
+</div>
+<figcaption>Verwenden Sie in den Schritten 3 und 5 unten dieselbe Datei</figcaption>
+</figure>
+
 1. Führen Sie den folgenden Befehl aus.  
 Im Ergebnis steht ein Dateipfad. Notieren Sie ihn.
 

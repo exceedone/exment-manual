@@ -9,6 +9,25 @@ Exment のデータベースとして SQL Server（sqlserver と書かれるこ�
 2. **接続できるかを確認する** … 「接続確認」
 3. **Exment から接続する**（PHP のドライバーをインストールし、Exment をインストールする）… 「Exment設定」
 
+<figure class="dg" data-dg="sql_flow" role="group" aria-label="SQL Server を使うまでの順番">
+<div class="dg-row">
+<div class="dg-node c-blue h"><i class="dg-n corner">1</i><i class="dg-i i-download"></i><div class="dg-t"><b>SQL Server の<wbr>インストール</b><small>操作用のツール（SSMS）も入れる</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-blue h"><i class="dg-n corner">2</i><i class="dg-i i-gear"></i><div class="dg-t"><b>TCP/IP を<wbr>有効にする</b><small>Windows の場合</small><small>サービスを再起動する</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-blue h"><i class="dg-n corner">3</i><i class="dg-i i-data"></i><div class="dg-t"><b>データベースと<wbr>ユーザーの作成</b><small>SQL Server 認証も使えるようにする</small></div></div>
+</div>
+<div class="dg-arrow down" aria-hidden="true"></div>
+<div class="dg-row">
+<div class="dg-node c-green h main"><i class="dg-n corner">4</i><i class="dg-i i-check"></i><div class="dg-t"><b>接続の確認</b><small>作成したユーザーで、SSMS にログインする</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-amber h"><i class="dg-n corner">5</i><i class="dg-i i-puzzle"></i><div class="dg-t"><b>PHP の<wbr>ドライバーの設定</b><small>ODBC Driver も入れる</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-violet h"><i class="dg-n corner">6</i><i class="dg-i i-box"></i><div class="dg-t"><b>Exment の<wbr>インストール</b><small>データベースの種類は SQL Server</small></div></div>
+</div>
+<figcaption style="word-break:keep-all;overflow-wrap:anywhere">4 で接続できることを確かめてから、<wbr>Exment の設定に進みます</figcaption>
+</figure>
+
 ## SQL Server設定
 
 ### SQL Serverインストール
@@ -127,6 +146,20 @@ Exment から SQL Server に接続するための環境構築と設定を行い�
 PHP から SQL Server に接続するためのドライバーをインストールします。手順は、Exment をインストールしているサーバーの OS によって異なります。
 
 #### Windows
+
+<figure class="dg" data-dg="sql_driver" role="group" aria-label="ドライバーのファイルの名前の見方">
+<div class="dg-row">
+<div class="dg-node c-violet h main"><i class="dg-i i-file"></i><div class="dg-t"><b>php_pdo_sqlsrv_<wbr>83_ts_x64.dll</b><small>PHP に合わせて、3 か所が変わる</small></div></div>
+</div>
+<div class="dg-arrow down" aria-hidden="true"></div>
+<div class="dg-row">
+<div class="dg-node c-blue"><i class="dg-i i-code"></i><div class="dg-t"><b>83</b><span class="dg-chips"><span>php -v</span></span><small>PHP のバージョン</small><small>8.4 なら 84</small></div></div>
+<div class="dg-node c-blue"><i class="dg-i i-code"></i><div class="dg-t"><b>ts</b><span class="dg-chips"><span>php -i</span></span><small>Thread Safety の値を見る</small><small>enabled なら ts</small><small>disabled なら nts</small></div></div>
+<div class="dg-node c-blue"><i class="dg-i i-code"></i><div class="dg-t"><b>x64</b><span class="dg-chips"><span>php -v</span></span><small>1 行目に x64 があれば x64</small><small>なければ x86</small></div></div>
+</div>
+<figcaption style="word-break:keep-all;overflow-wrap:anywhere">下の手順 3 と 5 で、<wbr>同じ名前のファイルを使います</figcaption>
+</figure>
+
 1. 次のコマンドを実行します。  
 結果にファイルパスが表示されるので、控えておきます。
 

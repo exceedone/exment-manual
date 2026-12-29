@@ -1,6 +1,6 @@
 # PHP-Einstellungswerte ändern
 
-Hier steht, wie Sie die Einstellungswerte von PHP ändern. Sie können die folgenden 4 Werte ändern.
+Hier steht, wie Sie die Einstellungswerte von PHP ändern. Sie können die folgenden 5 Werte ändern.
 
 | Einstellung | Was sich durch die Änderung ändert |
 | ---- | ---- |
@@ -8,6 +8,7 @@ Hier steht, wie Sie die Einstellungswerte von PHP ändern. Sie können die folge
 | Speichermenge ändern | Die Menge an Speicher, die Exment (PHP) verwendet, ändert sich |
 | Timeout-Zeit ändern | Lang dauernde Verarbeitungen brechen seltener mittendrin ab |
 | Maximale Anzahl pro POST | Auch Bildschirme mit vielen Feldern lassen sich speichern |
+| Zahl der Dateien pro Speichervorgang | Auch bei Formularen mit vielen Dateien werden alle Dateien gespeichert |
 
 Wie Sie die Werte ändern, steht unten unter „[Einstellung](/de/additional_php_ini?id=Einstellung)“.
 
@@ -19,6 +20,9 @@ Wie Sie die Werte ändern, steht unten unter „[Einstellung](/de/additional_php
 </div>
 <div class="dg-row">
 <div class="dg-node c-amber h"><i class="dg-i i-form"></i><div class="dg-t"><b>Bildschirme mit vielen Feldern werden nicht richtig gespeichert</b><span class="dg-chips"><span>max_input_vars</span></span><small>Zahl der Felder, die auf einmal gesendet werden können</small></div></div>
+<div class="dg-node c-amber h"><i class="dg-i i-file"></i><div class="dg-t"><b>Von vielen angehängten Dateien werden einige nicht gespeichert</b><span class="dg-chips"><span>max_file_uploads</span></span><small>Zahl der Dateien pro Speichervorgang. Der Standardwert ist 20</small></div></div>
+</div>
+<div class="dg-row">
 <div class="dg-node c-amber h"><i class="dg-i i-server"></i><div class="dg-t"><b>PHP soll mehr Speicher verwenden</b><span class="dg-chips"><span>memory_limit</span></span><small>Ein zu großer Wert kann den Server beeinträchtigen</small></div></div>
 </div>
 <figcaption>Ändern Sie nur die Einstellung, die zum Problem passt. Starten Sie danach den Server neu</figcaption>
@@ -46,6 +50,12 @@ Wenn in einem Bildschirm zur Dateneingabe die Anzahl der Felder die Obergrenze �
 - In den Verwendungseinstellungen des Workflows, wenn es viele Tabellen und viele Workflows gibt
 - Im Bildschirm „Einstellungen für benutzerdefinierte Formulare“, wenn sehr viele Spalten eingetragen werden
 - Im Eingabebildschirm für benutzerdefinierte Daten, wenn es sehr viele Felder gibt
+
+#### Zahl der Dateien pro Speichervorgang
+Sie legen fest, wie viele Dateien sich mit einem Speichervorgang senden lassen (`max_file_uploads`).
+Der Standardwert von PHP ist 20. Werden bei einem Speichervorgang mehr als 20 Dateien gesendet, nimmt PHP die Dateien ab der 21. nicht an, und sie werden nicht gespeichert.
+Wenn Sie in einem Formular mit vielen Dateispalten oder mit vielen Detailzeilen (untergeordnete Tabelle) mit Dateien viele Dateien auf einmal anhängen, setzen Sie diesen Wert höher (zum Beispiel 100).
+※Die Dateien eines Speichervorgangs müssen zusammen in `post_max_size` unter „Maximale Größe für den Datei-Upload ändern“ passen.
 
 
 
@@ -95,6 +105,11 @@ memory_limit=512M
 max_execution_time=240
 
 
+; Zahl der Dateien pro Speichervorgang ändern
+;Bei Änderung auf 100
+max_file_uploads=100
+
+
 ; Maximale Anzahl pro POST ändern
 ;Bei Änderung auf 10000
 max_input_vars=10000
@@ -128,6 +143,11 @@ php_value memory_limit 512M
 ### Timeout-Zeit ändern
 #Bei Änderung auf 240 Sekunden
 php_value max_execution_time 240
+
+
+### Zahl der Dateien pro Speichervorgang ändern
+#Bei Änderung auf 100
+php_value max_file_uploads 100
 
 
 ### Maximale Anzahl pro POST ändern

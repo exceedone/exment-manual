@@ -14,6 +14,23 @@
 - 日志文件
 - 设置文件
 
+<figure class="dg" data-dg="bsql_what" role="group" aria-label="使用 SQL Server 时要备份的内容">
+<div class="dg-row">
+<div class="dg-group c-blue"><div class="dg-title"><i class="dg-i i-data"></i>1. 数据库</div>
+<div class="dg-node c-blue"><i class="dg-i i-window"></i><div class="dg-t"><b>用 SSMS 备份</b><small>不能从 Exment 的页面执行</small></div></div>
+<div class="dg-arrow down" aria-hidden="true"></div>
+<div class="dg-node c-green"><i class="dg-i i-file"></i><div class="dg-t"><b>.bak 文件</b><small>确认已经生成</small></div></div>
+</div>
+<div class="dg-group c-violet"><div class="dg-title"><i class="dg-i i-folder"></i>2. 文件</div>
+<div class="dg-node c-violet"><i class="dg-i i-folder"></i><div class="dg-t"><b>连同文件夹一起复制</b><small>附件、插件</small><small>日志、设置、.env</small></div></div>
+<div class="dg-arrow down" aria-hidden="true"></div>
+<div class="dg-node c-green"><i class="dg-i i-download"></i><div class="dg-t"><b>其他文件夹或外部介质</b><small>用资源管理器等</small></div></div>
+</div>
+</div>
+<div class="dg-foot box" style="word-break:keep-all;overflow-wrap:anywhere">附件和插件与数据库的数据相对应。<wbr>请在同一时间备份这两者。</div>
+<figcaption style="word-break:keep-all;overflow-wrap:anywhere">数据库和文件两者都需要</figcaption>
+</figure>
+
 ## 数据库的备份
 这是备份 SQL Server 的步骤。  
 请在自己喜欢的时候执行。  
@@ -51,6 +68,28 @@
 **※.env 文件是保存 Laravel 重要设置的文件。建议事先备份。但是，还原时请不要直接替换**。
 
 ## 数据库的还原
+
+<figure class="dg" data-dg="bsql_restore" role="group" aria-label="还原的顺序">
+<div class="dg-row">
+<div class="dg-node c-red h main"><i class="dg-n corner">1</i><i class="dg-i i-data"></i><div class="dg-t"><b>备份现在的状态</b><small>数据库和文件，用另外的名称</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-amber h"><i class="dg-n corner">2</i><i class="dg-i i-check"></i><div class="dg-t"><b>确认文件的名称和日期</b><small>也要确认没有人在使用</small></div></div>
+</div>
+<div class="dg-arrow down" aria-hidden="true"></div>
+<div class="dg-row">
+<div class="dg-node c-blue h"><i class="dg-n corner">3</i><i class="dg-i i-restore"></i><div class="dg-t"><b>还原数据库</b><small>用 SSMS</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-violet h"><i class="dg-n corner">4</i><i class="dg-i i-folder"></i><div class="dg-t"><b>把文件放回原处</b><small>同一时间备份的文件</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-green h"><i class="dg-n corner">5</i><i class="dg-i i-update"></i><div class="dg-t"><b>版本不同时进行更新</b><small>php artisan exment:update</small></div></div>
+</div>
+<div class="dg-row">
+<div class="dg-node c-green h"><i class="dg-i i-check"></i><div class="dg-t"><b>日志文件用另外的名称保存</b><span class="dg-chips"><span>正确</span></span><small>现在的日志会保留</small></div></div>
+<div class="dg-node c-red h"><i class="dg-i i-warn"></i><div class="dg-t"><b>直接覆盖 .env</b><span class="dg-chips"><span>避免</span></span><small>因为其中有重要的设置</small></div></div>
+</div>
+<figcaption style="word-break:keep-all;overflow-wrap:anywhere">还原后，备份之后输入的数据会丢失。请务必从 1 开始</figcaption>
+</figure>
+
 这是把 SQL Server 的备份恢复原状的步骤。  
 请务必先确认没有用户正在使用 Exment，然后再进行。  
 

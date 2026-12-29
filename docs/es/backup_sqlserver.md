@@ -14,6 +14,23 @@ Con SQL Server no se puede hacer la copia de seguridad ni la restauración desde
 - Archivos de registro (log)
 - Archivos de configuración
 
+<figure class="dg" data-dg="bsql_what" role="group" aria-label="Qué copiar con SQL Server">
+<div class="dg-row">
+<div class="dg-group c-blue"><div class="dg-title"><i class="dg-i i-data"></i>1. Base de datos</div>
+<div class="dg-node c-blue"><i class="dg-i i-window"></i><div class="dg-t"><b>Hacer la copia con SSMS</b><small>No se puede hacer desde la pantalla de Exment</small></div></div>
+<div class="dg-arrow down" aria-hidden="true"></div>
+<div class="dg-node c-green"><i class="dg-i i-file"></i><div class="dg-t"><b>Archivo .bak</b><small>Comprobar que se ha creado</small></div></div>
+</div>
+<div class="dg-group c-violet"><div class="dg-title"><i class="dg-i i-folder"></i>2. Archivos</div>
+<div class="dg-node c-violet"><i class="dg-i i-folder"></i><div class="dg-t"><b>Copiar las carpetas completas</b><small>Archivos adjuntos, plugins</small><small>Registros, configuración, .env</small></div></div>
+<div class="dg-arrow down" aria-hidden="true"></div>
+<div class="dg-node c-green"><i class="dg-i i-download"></i><div class="dg-t"><b>Otra carpeta o un medio externo</b><small>Con el Explorador o similar</small></div></div>
+</div>
+</div>
+<div class="dg-foot box">Los archivos adjuntos y los plugins corresponden a los datos de la base de datos. Haga las dos copias en el mismo momento.</div>
+<figcaption>Hacen falta las dos cosas: la base de datos y los archivos</figcaption>
+</figure>
+
 ## Copia de seguridad de la base de datos
 Estos son los pasos para hacer la copia de seguridad de SQL Server.  
 Ejecútelos cuando quiera.  
@@ -51,6 +68,28 @@ Archivo .env               : (directorio raíz del proyecto)/.env
 **※El archivo .env contiene ajustes importantes de Laravel. Se recomienda hacer copia de seguridad de él. Pero al restaurar, no lo sustituya tal cual**.
 
 ## Restauración de la base de datos
+
+<figure class="dg" data-dg="bsql_restore" role="group" aria-label="Orden de la restauración">
+<div class="dg-row">
+<div class="dg-node c-red h main"><i class="dg-n corner">1</i><i class="dg-i i-data"></i><div class="dg-t"><b>Hacer copia del estado actual</b><small>La base de datos y los archivos, con otro nombre</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-amber h"><i class="dg-n corner">2</i><i class="dg-i i-check"></i><div class="dg-t"><b>Comprobar el nombre y la fecha del archivo</b><small>Y que nadie esté usando Exment</small></div></div>
+</div>
+<div class="dg-arrow down" aria-hidden="true"></div>
+<div class="dg-row">
+<div class="dg-node c-blue h"><i class="dg-n corner">3</i><i class="dg-i i-restore"></i><div class="dg-t"><b>Restaurar la base de datos</b><small>Con SSMS</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-violet h"><i class="dg-n corner">4</i><i class="dg-i i-folder"></i><div class="dg-t"><b>Devolver los archivos a su sitio</b><small>Los copiados en el mismo momento</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-green h"><i class="dg-n corner">5</i><i class="dg-i i-update"></i><div class="dg-t"><b>Si la versión es distinta, actualizar</b><small>php artisan exment:update</small></div></div>
+</div>
+<div class="dg-row">
+<div class="dg-node c-green h"><i class="dg-i i-check"></i><div class="dg-t"><b>Guardar los archivos de registro con otro nombre</b><span class="dg-chips"><span>Correcto</span></span><small>Se conservan los registros actuales</small></div></div>
+<div class="dg-node c-red h"><i class="dg-i i-warn"></i><div class="dg-t"><b>Sustituir .env tal cual</b><span class="dg-chips"><span>Evitar</span></span><small>Contiene ajustes importantes</small></div></div>
+</div>
+<figcaption>Al restaurar se pierden los datos introducidos después de la copia. Empiece siempre por el paso 1</figcaption>
+</figure>
+
 Estos son los pasos para restaurar una copia de seguridad de SQL Server.  
 Hágalo siempre después de comprobar que no hay usuarios usando Exment.  
 

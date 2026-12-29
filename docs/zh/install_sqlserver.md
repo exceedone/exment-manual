@@ -9,6 +9,25 @@
 2. **确认能否连接** … “连接确认”
 3. **从 Exment 连接**（安装 PHP 的驱动程序，然后安装 Exment）… “Exment 设置”
 
+<figure class="dg" data-dg="sql_flow" role="group" aria-label="使用 SQL Server 的步骤顺序">
+<div class="dg-row">
+<div class="dg-node c-blue h"><i class="dg-n corner">1</i><i class="dg-i i-download"></i><div class="dg-t"><b>安装 SQL Server</b><small>也安装操作用的工具（SSMS）</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-blue h"><i class="dg-n corner">2</i><i class="dg-i i-gear"></i><div class="dg-t"><b>启用 TCP/IP</b><small>Windows 的情况</small><small>重新启动服务</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-blue h"><i class="dg-n corner">3</i><i class="dg-i i-data"></i><div class="dg-t"><b>创建数据库和用户</b><small>也允许 SQL Server 身份验证</small></div></div>
+</div>
+<div class="dg-arrow down" aria-hidden="true"></div>
+<div class="dg-row">
+<div class="dg-node c-green h main"><i class="dg-n corner">4</i><i class="dg-i i-check"></i><div class="dg-t"><b>确认连接</b><small>用创建的用户登录 SSMS</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-amber h"><i class="dg-n corner">5</i><i class="dg-i i-puzzle"></i><div class="dg-t"><b>设置 PHP 的驱动程序</b><small>也安装 ODBC Driver</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-violet h"><i class="dg-n corner">6</i><i class="dg-i i-box"></i><div class="dg-t"><b>安装 Exment</b><small>数据库类型为 SQL Server</small></div></div>
+</div>
+<figcaption style="word-break:keep-all;overflow-wrap:anywhere">在 4 中确认能连接之后，<wbr>再进行 Exment 的设置</figcaption>
+</figure>
+
 ## SQL Server 设置
 
 ### 安装 SQL Server
@@ -127,6 +146,20 @@ https://docs.microsoft.com/en-us/sql/ssms/download-sql-server-management-studio-
 安装驱动程序（从 PHP 连接 SQL Server 用的部件）。根据安装 Exment 的服务器的操作系统，步骤不同。
 
 #### Windows
+
+<figure class="dg" data-dg="sql_driver" role="group" aria-label="驱动程序文件名的看法">
+<div class="dg-row">
+<div class="dg-node c-violet h main"><i class="dg-i i-file"></i><div class="dg-t"><b>php_pdo_sqlsrv_<wbr>83_ts_x64.dll</b><small>有 3 处随 PHP 而变化</small></div></div>
+</div>
+<div class="dg-arrow down" aria-hidden="true"></div>
+<div class="dg-row">
+<div class="dg-node c-blue"><i class="dg-i i-code"></i><div class="dg-t"><b>83</b><span class="dg-chips"><span>php -v</span></span><small>PHP 的版本</small><small>8.4 就是 84</small></div></div>
+<div class="dg-node c-blue"><i class="dg-i i-code"></i><div class="dg-t"><b>ts</b><span class="dg-chips"><span>php -i</span></span><small>看 Thread Safety 的值</small><small>enabled 就是 ts</small><small>disabled 就是 nts</small></div></div>
+<div class="dg-node c-blue"><i class="dg-i i-code"></i><div class="dg-t"><b>x64</b><span class="dg-chips"><span>php -v</span></span><small>第 1 行有 x64 就是 x64</small><small>没有就是 x86</small></div></div>
+</div>
+<figcaption style="word-break:keep-all;overflow-wrap:anywhere">在下面的步骤 3 和 5 中，使用同名的文件</figcaption>
+</figure>
+
 1. 执行下面的命令。  
 结果中会显示文件路径，请记下来。
 

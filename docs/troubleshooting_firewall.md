@@ -5,6 +5,21 @@ This page tells how to recognize it, and gives examples of how to fix it.
 
 > The notice and the item of the security check come with v7.3.x.
 
+<figure class="dg" data-dg="fw_where" role="group" aria-label="Where the save is stopped">
+<div class="dg-row">
+<div class="dg-node c-teal"><i class="dg-i i-globe"></i><div class="dg-t"><b>Browser</b><small>You press Save</small></div></div>
+<div class="dg-arrow"><span>What you save</span></div>
+<div class="dg-node c-amber main"><i class="dg-i i-shield"></i><div class="dg-t"><b>Firewall</b><small>AWS WAF, Cloudflare,</small><small>a proxy of the company...</small></div></div>
+<div class="dg-arrow"><span>Allowed</span></div>
+<div class="dg-node c-violet"><i class="dg-i i-server"></i><div class="dg-t"><b>Exment</b><small>It is saved</small></div></div>
+</div>
+<div class="dg-row">
+<div class="dg-node c-red h main"><i class="dg-i i-warn"></i><div class="dg-t"><b>The firewall stops it when it has words used in attacks</b><small>Example: http://localhost/, ../, &lt;script&gt;</small><small>It does not reach Exment</small></div></div>
+<div class="dg-node c-blue h"><i class="dg-i i-file"></i><div class="dg-t"><b>The notice on the screen</b><small>“The save was refused on its way (a firewall or similar)”</small><small>What you wrote stays in the form</small></div></div>
+</div>
+<figcaption>It is not a permission problem in Exment. A firewall on the way stops it</figcaption>
+</figure>
+
 ## When it happens
 
 A firewall looks for words used in attacks in the body of what is sent. Words like these can stop an ordinary save:
@@ -48,6 +63,21 @@ Which rule stopped it is in the records of the firewall.
 - Cloudflare: "Security" → "Events"
 
 ## How to fix it
+
+<figure class="dg" data-dg="fw_fix" role="group" aria-label="How to fix the firewall settings">
+<div class="dg-row">
+<div class="dg-node c-blue h"><i class="dg-n corner">1</i><i class="dg-i i-search"></i><div class="dg-t"><b>Find the rule that stopped it</b><small>See the records of the firewall</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-amber h main"><i class="dg-n corner">2</i><i class="dg-i i-link"></i><div class="dg-t"><b>Exclude that rule only for the URL of saving</b><small>Example: /admin/data/</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-green h"><i class="dg-n corner">3</i><i class="dg-i i-check"></i><div class="dg-t"><b>Test again</b><small>“Try” in the security check</small></div></div>
+</div>
+<div class="dg-row">
+<div class="dg-node c-green h"><i class="dg-i i-check"></i><div class="dg-t"><b>Exclude only the URL that was stopped</b><span class="dg-chips"><span>Good</span></span><small>Login, API and others stay protected</small></div></div>
+<div class="dg-node c-red h"><i class="dg-i i-warn"></i><div class="dg-t"><b>Turn the whole rule off</b><span class="dg-chips"><span>Avoid</span></span><small>The other URLs lose their protection too</small></div></div>
+</div>
+<figcaption>Keep what you exclude as small as you can</figcaption>
+</figure>
 
 **Do not turn a whole rule set off.** Exclude the rule only for the path that was stopped; keep the other paths (login, API...) protected as they are.
 

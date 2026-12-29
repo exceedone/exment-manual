@@ -14,6 +14,23 @@ Wenn Sie SQL Server verwenden, sind Sicherung und Wiederherstellung über den Bi
 - Log-Dateien
 - Einstellungsdateien
 
+<figure class="dg" data-dg="bsql_what" role="group" aria-label="Was Sie bei SQL Server sichern">
+<div class="dg-row">
+<div class="dg-group c-blue"><div class="dg-title"><i class="dg-i i-data"></i>1. Datenbank</div>
+<div class="dg-node c-blue"><i class="dg-i i-window"></i><div class="dg-t"><b>Mit SSMS sichern</b><small>Im Bildschirm von Exment nicht möglich</small></div></div>
+<div class="dg-arrow down" aria-hidden="true"></div>
+<div class="dg-node c-green"><i class="dg-i i-file"></i><div class="dg-t"><b>.bak-Datei</b><small>Prüfen, ob sie erstellt wurde</small></div></div>
+</div>
+<div class="dg-group c-violet"><div class="dg-title"><i class="dg-i i-folder"></i>2. Dateien</div>
+<div class="dg-node c-violet"><i class="dg-i i-folder"></i><div class="dg-t"><b>Ganze Ordner kopieren</b><small>Anhänge, Plugins</small><small>Logs, Einstellungen, .env</small></div></div>
+<div class="dg-arrow down" aria-hidden="true"></div>
+<div class="dg-node c-green"><i class="dg-i i-download"></i><div class="dg-t"><b>Anderer Ordner oder externes Medium</b><small>Mit dem Explorer oder Ähnlichem</small></div></div>
+</div>
+</div>
+<div class="dg-foot box">Anhänge und Plugins gehören zu den Daten in der Datenbank. Sichern Sie beides zum selben Zeitpunkt.</div>
+<figcaption>Sie brauchen beides: Datenbank und Dateien</figcaption>
+</figure>
+
 ## Datenbank sichern
 Dies sind die Schritte für eine Sicherung von SQL Server.  
 Führen Sie sie aus, wann Sie möchten.  
@@ -51,6 +68,28 @@ Einstellungsdateien  : (Stammverzeichnis des Projekts)/config
 **※Die Datei .env enthält wichtige Einstellungen von Laravel. Wir empfehlen, sie zu sichern. Ersetzen Sie sie bei der Wiederherstellung aber nicht einfach unverändert**.
 
 ## Datenbank wiederherstellen
+
+<figure class="dg" data-dg="bsql_restore" role="group" aria-label="Reihenfolge der Wiederherstellung">
+<div class="dg-row">
+<div class="dg-node c-red h main"><i class="dg-n corner">1</i><i class="dg-i i-data"></i><div class="dg-t"><b>Aktuellen Stand sichern</b><small>Datenbank und Dateien, unter anderem Namen</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-amber h"><i class="dg-n corner">2</i><i class="dg-i i-check"></i><div class="dg-t"><b>Name und Datum der Datei prüfen</b><small>Und dass niemand Exment verwendet</small></div></div>
+</div>
+<div class="dg-arrow down" aria-hidden="true"></div>
+<div class="dg-row">
+<div class="dg-node c-blue h"><i class="dg-n corner">3</i><i class="dg-i i-restore"></i><div class="dg-t"><b>Datenbank wieder&shy;herstellen</b><small>Mit SSMS</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-violet h"><i class="dg-n corner">4</i><i class="dg-i i-folder"></i><div class="dg-t"><b>Dateien zurückkopieren</b><small>Vom selben Zeitpunkt</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-green h"><i class="dg-n corner">5</i><i class="dg-i i-update"></i><div class="dg-t"><b>Bei anderer Version aktualisieren</b><small>php artisan exment:update</small></div></div>
+</div>
+<div class="dg-row">
+<div class="dg-node c-green h"><i class="dg-i i-check"></i><div class="dg-t"><b>Log-Dateien unter anderem Namen speichern</b><span class="dg-chips"><span>Richtig</span></span><small>Die aktuellen Logs bleiben erhalten</small></div></div>
+<div class="dg-node c-red h"><i class="dg-i i-warn"></i><div class="dg-t"><b>.env unverändert ersetzen</b><span class="dg-chips"><span>Vermeiden</span></span><small>Sie enthält wichtige Einstellungen</small></div></div>
+</div>
+<figcaption>Beim Wiederherstellen gehen Daten verloren, die nach der Sicherung eingegeben wurden. Beginnen Sie immer mit Schritt 1</figcaption>
+</figure>
+
 Dies sind die Schritte, um eine Sicherung von SQL Server zurückzuspielen.  
 Prüfen Sie vorher unbedingt, dass kein Benutzer Exment verwendet.  
 

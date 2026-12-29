@@ -11,6 +11,25 @@ Der grobe Ablauf ist der folgende.
 5. Composer installieren
 6. Exment herunterladen und die Ausführung vorbereiten
 
+<figure class="dg" data-dg="iis_flow" role="group" aria-label="Reihenfolge der Installation unter Windows Server und die Prüfung">
+<div class="dg-row">
+<div class="dg-node c-blue h"><i class="dg-n corner">1</i><i class="dg-i i-server"></i><div class="dg-t"><b>IIS installieren</b><small>Prüfung: http://localhost öffnet sich</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-blue h"><i class="dg-n corner">2</i><i class="dg-i i-code"></i><div class="dg-t"><b>PHP vorbereiten</b><small>Prüfung: php -v zeigt die Version</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-blue h"><i class="dg-n corner">3</i><i class="dg-i i-data"></i><div class="dg-t"><b>MySQL installieren</b><small>Prüfung: Anmeldung bei MySQL gelingt</small></div></div>
+</div>
+<div class="dg-arrow down" aria-hidden="true"></div>
+<div class="dg-row">
+<div class="dg-node c-amber h"><i class="dg-n corner">4</i><i class="dg-i i-gear"></i><div class="dg-t"><b>IIS vorbereiten</b><small>URL Rewrite und die Handler&shy;zuordnung für PHP</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-amber h"><i class="dg-n corner">5</i><i class="dg-i i-puzzle"></i><div class="dg-t"><b>Composer installieren</b><small>Prüfung: Am Ende erscheint der Bildschirm mit Finish</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-violet h main"><i class="dg-n corner">6</i><i class="dg-i i-box"></i><div class="dg-t"><b>Exment installieren</b><small>Prüfung: Der Installations&shy;bildschirm öffnet sich</small></div></div>
+</div>
+<figcaption>Prüfen Sie jeden Schritt, bevor Sie weitergehen</figcaption>
+</figure>
+
 ## Umgebung
 Die Schritte dieser Seite wurden in der folgenden Umgebung erstellt.
 - Windows Server 2019 Standard, japanische Version
@@ -34,6 +53,12 @@ Allgemeines IT-Wissen wie die Verwaltung von Windows Server, das Anlegen einer D
 > Wir empfehlen, vor Beginn der Arbeit im Explorer von Windows Server die Anzeige der „Dateinamenerweiterungen“ einzuschalten
 
 ### Den Webserver (IIS) installieren
+
+<figure class="dg" data-dg="iis_step1" role="group" aria-label="Schritt 1 von 6" style="padding:12px 16px">
+<div style="display:flex;gap:4px" aria-hidden="true"><span style="flex:1;height:6px;border-radius:3px;background:#2f74f0;opacity:1"></span><span style="flex:1;height:6px;border-radius:3px;background:#2f74f0;opacity:0.2"></span><span style="flex:1;height:6px;border-radius:3px;background:#2f74f0;opacity:0.2"></span><span style="flex:1;height:6px;border-radius:3px;background:#2f74f0;opacity:0.2"></span><span style="flex:1;height:6px;border-radius:3px;background:#2f74f0;opacity:0.2"></span><span style="flex:1;height:6px;border-radius:3px;background:#2f74f0;opacity:0.2"></span></div>
+<div style="margin-top:8px;font-size:14px;line-height:1.5"><b>1 / 6 IIS</b>　<span style="opacity:.75">Weiter mit: PHP</span></div>
+</figure>
+
 Wenn das Feature IIS auf dem Server nicht aktiviert ist, installieren Sie zuerst das Feature IIS.
 1. Öffnen Sie im Server-Manager unter \[Verwalten\] den Assistenten \[Rollen und Features hinzufügen\]  
    ![Rollen und Features hinzufügen](../img/iis/iis_s01.png)
@@ -50,6 +75,12 @@ Wenn das Feature IIS auf dem Server nicht aktiviert ist, installieren Sie zuerst
 > Wenn Sie unter Windows 10 installieren, aktivieren Sie unter \[Systemsteuerung\] - \[Programme\] -\[Programme und Features\] - \[Windows-Features aktivieren oder deaktivieren] die „Internetinformationsdienste“ und unter \[Anwendungsentwicklungsfeatures\] „CGI“.
 
 ### PHP vorbereiten
+
+<figure class="dg" data-dg="iis_step2" role="group" aria-label="Schritt 2 von 6" style="padding:12px 16px">
+<div style="display:flex;gap:4px" aria-hidden="true"><span style="flex:1;height:6px;border-radius:3px;background:#2f74f0;opacity:1"></span><span style="flex:1;height:6px;border-radius:3px;background:#2f74f0;opacity:1"></span><span style="flex:1;height:6px;border-radius:3px;background:#2f74f0;opacity:0.2"></span><span style="flex:1;height:6px;border-radius:3px;background:#2f74f0;opacity:0.2"></span><span style="flex:1;height:6px;border-radius:3px;background:#2f74f0;opacity:0.2"></span><span style="flex:1;height:6px;border-radius:3px;background:#2f74f0;opacity:0.2"></span></div>
+<div style="margin-top:8px;font-size:14px;line-height:1.5"><b>2 / 6 PHP</b>　<span style="opacity:.75">Weiter mit: MySQL</span></div>
+</figure>
+
 Laden Sie PHP herunter und installieren Sie es
 1. Öffnen Sie https://windows.php.net/downloads/releases/ (die Liste der ZIP-Dateien von PHP für Windows)
 2. Laden Sie die ZIP-Datei `php-8.3.xx-nts-Win32-vs16-x64.zip` herunter (Non Thread Safe; „xx“ ist die neueste Nummer in der Liste). Wählen Sie nicht PHP 8.5 oder höher: Exment 7.3 lässt sich darauf nicht installieren  
@@ -130,6 +161,12 @@ Laden Sie PHP herunter und installieren Sie es
     ![vc_redist](../img/iis/VCredist_01.png)
 
 ### MySQL installieren
+
+<figure class="dg" data-dg="iis_step3" role="group" aria-label="Schritt 3 von 6" style="padding:12px 16px">
+<div style="display:flex;gap:4px" aria-hidden="true"><span style="flex:1;height:6px;border-radius:3px;background:#2f74f0;opacity:1"></span><span style="flex:1;height:6px;border-radius:3px;background:#2f74f0;opacity:1"></span><span style="flex:1;height:6px;border-radius:3px;background:#2f74f0;opacity:1"></span><span style="flex:1;height:6px;border-radius:3px;background:#2f74f0;opacity:0.2"></span><span style="flex:1;height:6px;border-radius:3px;background:#2f74f0;opacity:0.2"></span><span style="flex:1;height:6px;border-radius:3px;background:#2f74f0;opacity:0.2"></span></div>
+<div style="margin-top:8px;font-size:14px;line-height:1.5"><b>3 / 6 MySQL</b>　<span style="opacity:.75">Weiter mit: IIS vorbereiten</span></div>
+</figure>
+
 Installieren Sie das MySQL, das Exment verwendet, und nehmen Sie die Anfangskonfiguration vor  
 Hier wird MySQL 8.4.X installiert
 
@@ -212,6 +249,12 @@ Hier wird MySQL 8.4.X installiert
     ```
 
 ### IIS vorbereiten
+
+<figure class="dg" data-dg="iis_step4" role="group" aria-label="Schritt 4 von 6" style="padding:12px 16px">
+<div style="display:flex;gap:4px" aria-hidden="true"><span style="flex:1;height:6px;border-radius:3px;background:#2f74f0;opacity:1"></span><span style="flex:1;height:6px;border-radius:3px;background:#2f74f0;opacity:1"></span><span style="flex:1;height:6px;border-radius:3px;background:#2f74f0;opacity:1"></span><span style="flex:1;height:6px;border-radius:3px;background:#2f74f0;opacity:1"></span><span style="flex:1;height:6px;border-radius:3px;background:#2f74f0;opacity:0.2"></span><span style="flex:1;height:6px;border-radius:3px;background:#2f74f0;opacity:0.2"></span></div>
+<div style="margin-top:8px;font-size:14px;line-height:1.5"><b>4 / 6 IIS vorbereiten</b>　<span style="opacity:.75">Weiter mit: Composer</span></div>
+</figure>
+
 Bereiten Sie IIS für die Ausführung von Exment vor
 1. Richten Sie das Modul URL Rewrite ein.  
    Öffnen Sie https://www.iis.net/downloads/microsoft/url-rewrite und klicken Sie auf \[Install this extention\]
@@ -240,6 +283,12 @@ Bereiten Sie IIS für die Ausführung von Exment vor
 8. Wenn eine Bestätigungsmeldung angezeigt wird, klicken Sie auf \[Ja\]
 
 ### Composer installieren
+
+<figure class="dg" data-dg="iis_step5" role="group" aria-label="Schritt 5 von 6" style="padding:12px 16px">
+<div style="display:flex;gap:4px" aria-hidden="true"><span style="flex:1;height:6px;border-radius:3px;background:#2f74f0;opacity:1"></span><span style="flex:1;height:6px;border-radius:3px;background:#2f74f0;opacity:1"></span><span style="flex:1;height:6px;border-radius:3px;background:#2f74f0;opacity:1"></span><span style="flex:1;height:6px;border-radius:3px;background:#2f74f0;opacity:1"></span><span style="flex:1;height:6px;border-radius:3px;background:#2f74f0;opacity:1"></span><span style="flex:1;height:6px;border-radius:3px;background:#2f74f0;opacity:0.2"></span></div>
+<div style="margin-top:8px;font-size:14px;line-height:1.5"><b>5 / 6 Composer</b>　<span style="opacity:.75">Weiter mit: Exment</span></div>
+</figure>
+
 Installieren Sie das Verwaltungswerkzeug für PHP-Bibliotheken (Composer), das Exment braucht
 1. Öffnen Sie die [Downloadseite von Composer (https://getcomposer.org/download/)](https://getcomposer.org/download/) und laden Sie Composer-Setup.exe an der Stelle herunter, an der "Download and run Composer-Setup.exe - it will install the latest composer version whenever it is executed" steht  
    ![Downloadseite von Composer](../img/iis/iis_composer01.png)
@@ -262,6 +311,42 @@ Installieren Sie das Verwaltungswerkzeug für PHP-Bibliotheken (Composer), das E
     ![Composer installieren](../img/iis/iis_composer09.png)
 
 ### Exment herunterladen und die Ausführung vorbereiten
+
+<figure class="dg" data-dg="iis_step6" role="group" aria-label="Schritt 6 von 6" style="padding:12px 16px">
+<div style="display:flex;gap:4px" aria-hidden="true"><span style="flex:1;height:6px;border-radius:3px;background:#2f74f0;opacity:1"></span><span style="flex:1;height:6px;border-radius:3px;background:#2f74f0;opacity:1"></span><span style="flex:1;height:6px;border-radius:3px;background:#2f74f0;opacity:1"></span><span style="flex:1;height:6px;border-radius:3px;background:#2f74f0;opacity:1"></span><span style="flex:1;height:6px;border-radius:3px;background:#2f74f0;opacity:1"></span><span style="flex:1;height:6px;border-radius:3px;background:#2f74f0;opacity:1"></span></div>
+<div style="margin-top:8px;font-size:14px;line-height:1.5"><b>6 / 6 Exment</b>　<span style="opacity:.75">Das ist der letzte Schritt</span></div>
+</figure>
+
+<figure class="dg" data-dg="iis_place" role="group" aria-label="Ablageort des Exment-Ordners (IIS)">
+<div class="dg-row">
+<div class="dg-group c-green"><div class="dg-title"><i class="dg-i i-check"></i>Richtig</div>
+<div class="dg-node c-green main"><i class="dg-i i-folder"></i><div class="dg-t"><b>C:\exment</b><small>Als virtuelles Verzeichnis in IIS nur den Ordner public darin angeben</small></div></div>
+<div class="dg-arrow down" aria-hidden="true"></div>
+<div class="dg-node c-green"><i class="dg-i i-lock"></i><div class="dg-t"><b>Die Einstellungsdatei ist von außen nicht sichtbar</b><small>Zuerst öffnen: http://localhost/<wbr>exment/admin</small></div></div>
+</div>
+<div class="dg-group c-red"><div class="dg-title"><i class="dg-i i-warn"></i>Vermeiden</div>
+<div class="dg-node c-red"><i class="dg-i i-folder"></i><div class="dg-t"><b>Direkt unter inetpub\wwwroot</b><small>Der Inhalt des Ordners ist von außen sichtbar</small></div></div>
+<div class="dg-arrow down" aria-hidden="true"></div>
+<div class="dg-node c-red"><i class="dg-i i-warn"></i><div class="dg-t"><b>Die Einstellungsdatei ist von außen sichtbar</b><small>Datenbankeinstellungen, E-Mail-Passwort und weitere</small></div></div>
+</div>
+</div>
+<figcaption>Legen Sie vorher fest, wohin Sie die ZIP-Datei entpacken</figcaption>
+</figure>
+
+<figure class="dg" data-dg="iis_perm" role="group" aria-label="Reihenfolge beim Ändern der Schreibberechtigung">
+<div class="dg-row">
+<div class="dg-node c-amber h"><i class="dg-n corner">1</i><i class="dg-i i-folder"></i><div class="dg-t"><b>Berechtigung für den Ordner exment setzen</b><small>IIS_IUSRS „Schreiben“ erlauben</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-violet h"><i class="dg-n corner">2</i><i class="dg-i i-window"></i><div class="dg-t"><b>Im Bildschirm installieren</b><small>Im Browser</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-amber h main"><i class="dg-n corner">3</i><i class="dg-i i-lock"></i><div class="dg-t"><b>Berechtigung vom Ordner exment entfernen</b><small>„Schreiben“ abwählen</small></div></div>
+</div>
+<div class="dg-arrow down" aria-hidden="true"></div>
+<div class="dg-row">
+<div class="dg-node c-green h"><i class="dg-n corner">4</i><i class="dg-i i-check"></i><div class="dg-t"><b>Berechtigung nur dort setzen, wo sie nötig ist</b><small>storage und bootstrap/cache</small><small>Temporärer Ordner für Uploads (Beispiel: C:\Temp)</small></div></div>
+</div>
+<figcaption>Nach der Installation schränken Sie die beschreibbaren Stellen ein. Die übrigen Stellen stehen in der Tabelle weiter unten</figcaption>
+</figure>
 
 1. Laden Sie von der Seite mit den Installationsschritten von Exment ([https://exment.net/docs/#/quickstart](https://exment.net/docs/#/quickstart)) die Exment-ZIP-Datei (exment.zip) herunter
 2. Klicken Sie mit der rechten Maustaste auf die heruntergeladene ZIP-Datei und öffnen Sie die Eigenschaften. Setzen Sie auf der Registerkarte \[Allgemein\] unter \[Sicherheit\] das Häkchen bei „Zulassen“ und klicken Sie auf \[OK\]  

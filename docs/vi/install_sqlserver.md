@@ -9,6 +9,25 @@
 2. **Kiểm tra có kết nối được không** … "Kiểm tra kết nối"
 3. **Kết nối từ Exment** (cài driver của PHP rồi cài Exment) … "Thiết lập Exment"
 
+<figure class="dg" data-dg="sql_flow" role="group" aria-label="Thứ tự để dùng SQL Server">
+<div class="dg-row">
+<div class="dg-node c-blue h"><i class="dg-n corner">1</i><i class="dg-i i-download"></i><div class="dg-t"><b>Cài SQL Server</b><small>Cài cả công cụ thao tác (SSMS)</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-blue h"><i class="dg-n corner">2</i><i class="dg-i i-gear"></i><div class="dg-t"><b>Bật TCP/IP</b><small>Với Windows</small><small>Khởi động lại dịch vụ</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-blue h"><i class="dg-n corner">3</i><i class="dg-i i-data"></i><div class="dg-t"><b>Tạo cơ sở dữ liệu và người dùng</b><small>Cho phép cả SQL Server Authentication</small></div></div>
+</div>
+<div class="dg-arrow down" aria-hidden="true"></div>
+<div class="dg-row">
+<div class="dg-node c-green h main"><i class="dg-n corner">4</i><i class="dg-i i-check"></i><div class="dg-t"><b>Kiểm tra kết nối</b><small>Đăng nhập SSMS bằng người dùng đã tạo</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-amber h"><i class="dg-n corner">5</i><i class="dg-i i-puzzle"></i><div class="dg-t"><b>Thiết lập driver của PHP</b><small>Cài cả ODBC Driver</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-violet h"><i class="dg-n corner">6</i><i class="dg-i i-box"></i><div class="dg-t"><b>Cài Exment</b><small>Loại cơ sở dữ liệu: SQL Server</small></div></div>
+</div>
+<figcaption>Kiểm tra kết nối được ở bước 4 rồi mới sang phần thiết lập Exment</figcaption>
+</figure>
+
 ## Thiết lập SQL Server
 
 ### Cài đặt SQL Server
@@ -127,6 +146,20 @@ Xây dựng môi trường và thiết lập để kết nối từ Exment tới
 Cài driver (thành phần để PHP kết nối tới SQL Server). Các bước khác nhau tùy hệ điều hành của máy chủ đang cài Exment.
 
 #### Windows
+
+<figure class="dg" data-dg="sql_driver" role="group" aria-label="Cách đọc tên tệp driver">
+<div class="dg-row">
+<div class="dg-node c-violet h main"><i class="dg-i i-file"></i><div class="dg-t"><b>php_pdo_sqlsrv_<wbr>83_ts_x64.dll</b><small>Có 3 phần thay đổi theo PHP</small></div></div>
+</div>
+<div class="dg-arrow down" aria-hidden="true"></div>
+<div class="dg-row">
+<div class="dg-node c-blue"><i class="dg-i i-code"></i><div class="dg-t"><b>83</b><span class="dg-chips"><span>php -v</span></span><small>Phiên bản PHP</small><small>8.4 thì là 84</small></div></div>
+<div class="dg-node c-blue"><i class="dg-i i-code"></i><div class="dg-t"><b>ts</b><span class="dg-chips"><span>php -i</span></span><small>Xem giá trị Thread Safety</small><small>enabled thì là ts</small><small>disabled thì là nts</small></div></div>
+<div class="dg-node c-blue"><i class="dg-i i-code"></i><div class="dg-t"><b>x64</b><span class="dg-chips"><span>php -v</span></span><small>x64 nếu dòng đầu có x64</small><small>Nếu không có thì là x86</small></div></div>
+</div>
+<figcaption>Ở bước 3 và 5 bên dưới, hãy dùng tệp cùng tên</figcaption>
+</figure>
+
 1. Chạy lệnh sau.  
 Kết quả sẽ hiện đường dẫn tệp, hãy ghi lại.
 

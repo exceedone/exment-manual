@@ -14,6 +14,23 @@ XAMPP は、PHP・Apache・MySQL を一括でインストールできるソフ�
 4. Exment 用の URL を設定する（サブドメイン設定）
 5. Exment をインストールする
 
+<figure class="dg" data-dg="xw_flow" role="group" aria-label="XAMPP で環境を作る順番">
+<div class="dg-row">
+<div class="dg-node c-blue h"><i class="dg-n corner">1</i><i class="dg-i i-download"></i><div class="dg-t"><b>XAMPP の<wbr>インストール</b><small>Apache と MySQL を起動する</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-blue h"><i class="dg-n corner">2</i><i class="dg-i i-terminal"></i><div class="dg-t"><b>mysql コマンドの<wbr>設定</b><small>環境変数の Path に追加する</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-blue h"><i class="dg-n corner">3</i><i class="dg-i i-data"></i><div class="dg-t"><b>データベースの<wbr>作成</b><small>phpMyAdmin の画面で</small></div></div>
+</div>
+<div class="dg-arrow down" aria-hidden="true"></div>
+<div class="dg-row">
+<div class="dg-node c-amber h main"><i class="dg-n corner">4</i><i class="dg-i i-link"></i><div class="dg-t"><b>Exment 用の URL の設定</b><small>サブドメイン設定</small><small>http://exment.localapp で開く</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-violet h"><i class="dg-n corner">5</i><i class="dg-i i-box"></i><div class="dg-t"><b>Exment のインストール</b><small>データベースの種類は MariaDB</small></div></div>
+</div>
+<figcaption style="word-break:keep-all;overflow-wrap:anywhere">XAMPP は、<wbr>Windows のパソコンで試すための環境です。<wbr>本番環境では使用しません</figcaption>
+</figure>
+
 ### XAMPPインストール手順
 1. 次のサイトから、XAMPP をダウンロードします。  
 [XAMPPダウンロード](https://www.apachefriends.org/jp/download.html)
@@ -98,6 +115,22 @@ EXMENT_MYSQL_BIN_DIR="C:/xampp/mysql/bin"
 通常の設定では、"C:\xampp\htdocs" フォルダーの中に Exment のプロジェクトファイルを配置すると、Exment を使用できます。  
 しかし、そのままでは、たとえば [http://localhost/exment/.env](http://localhost/exment/.env) の URL にアクセスすると、データベースの情報を含む設定ファイルが画面に表示されてしまうなど、重大な問題があります。  
 そのため、この問題を防ぐための設定を強くおすすめします。次の手順で設定してください。
+
+<figure class="dg" data-dg="xw_folder" role="group" aria-label="Exment のフォルダーを置く場所">
+<div class="dg-row">
+<div class="dg-group c-green"><div class="dg-title"><i class="dg-i i-check"></i>よい置き方</div>
+<div class="dg-node c-green main"><i class="dg-i i-folder"></i><div class="dg-t"><b>C:\xampp\local\<wbr>exment</b><small>公開されるのは、中の public フォルダーだけ</small></div></div>
+<div class="dg-arrow down" aria-hidden="true"></div>
+<div class="dg-node c-green"><i class="dg-i i-lock"></i><div class="dg-t"><b>設定ファイルは、ブラウザーから見えない</b><small>http://exment.localapp で開く</small></div></div>
+</div>
+<div class="dg-group c-red"><div class="dg-title"><i class="dg-i i-warn"></i>よくない置き方</div>
+<div class="dg-node c-red"><i class="dg-i i-folder"></i><div class="dg-t"><b>C:\xampp\htdocs\<wbr>exment</b><small>フォルダーの中身が、全部公開される</small></div></div>
+<div class="dg-arrow down" aria-hidden="true"></div>
+<div class="dg-node c-red"><i class="dg-i i-warn"></i><div class="dg-t"><b>設定ファイルが、ブラウザーで見えてしまう</b><small>データベースの情報が入っている（.env）</small></div></div>
+</div>
+</div>
+<figcaption style="word-break:keep-all;overflow-wrap:anywhere">Exment は htdocs の外に置いて、<wbr>public フォルダーだけを公開します</figcaption>
+</figure>
 
 1. フォルダー「C:\xampp」の中に、フォルダー「local」を作成します。  
 ![サブドメイン設定](img/xampp/subdomain1.png)
@@ -190,7 +223,7 @@ PHP のバージョンを変更する場合は、次の手順で行ってくだ�
 
 4. 必要に応じて、php.ini ファイルを修正します。  
 ※元の ini ファイルを変更していた場合は、新しい ini ファイルにも同じ変更が必要です。バックアップした php.ini と新しい php.ini を比較し、設定値などを追加してください。  
-※Apache のフォルダーも入れかわるため、バックアップした `apache\conf\extra\httpd-vhosts.conf` の内容（上の「サブドメイン設定」で足した行）も、新しいファイルに書き写してください。書き写さないと、Exment が開かなくなります。  
+※Apache のフォルダーも入れかわるため、バックアップした `apache\conf\extra\httpd-vhosts.conf` の内容（上の「サブドメイン設定」で足した行）も、新しいファイルにコピーしてください。コピーしないと、Exment が開かなくなります。  
 
 5. XAMPP コントロールパネルを起動します。
 
