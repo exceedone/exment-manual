@@ -1,7 +1,7 @@
 # アップデート
 Exment を新しいバージョンにアップデートする手順を説明します。このページは、サーバーで作業するインフラ担当者向けです。  
 各バージョンの変更内容は、[リリースノート](/ja/release_note)をご覧ください。  
-覚えるコマンドは `php artisan exment:update` だけです。版ごとの使い方は、[Exment の更新](/ja/update_vs_upgrade)をご覧ください。
+覚えるコマンドは `php artisan exment:update` だけです。バージョンごとの使い方は、[Exment の更新](/ja/update_vs_upgrade)をご覧ください。
 
 <!-- mv:update -->
 **動画で見る（77秒）**  
@@ -44,7 +44,7 @@ Exment を新しいバージョンにアップデートする手順を説明し�
 - 作成されたバックアップファイルをクリックして、ダウンロードしておきます。
 - ダウンロードした zip を開き、名前が `.sql` で終わるファイルのサイズを見ます。0 バイトのものがあれば、バックアップは完全ではありません。取り直してから、アップデートしてください。くわしくは[バックアップの確かめ方](/ja/backup?id=check_backup_db)をご覧ください。
 - 更新のあとにくらべるために、おもなテーブルのデータの件数を控えておきます。
-- `composer.json` と `composer.lock` も、Exment のフォルダーの外に写しておきます。[更新の前の版に戻す](/ja/update?id=go-back)ときに要ります。
+- `composer.json` と `composer.lock` も、Exment のフォルダーの外にコピーしておきます。[更新の前の版に戻す](/ja/update?id=go-back)ときに必要です。
 
 ※ 後述の「アップデートバッチ」を使用する場合は、バッチが自動でバックアップを取ります。
 
@@ -63,15 +63,15 @@ Exment を新しいバージョンにアップデートする手順を説明し�
 | **7.2.15 以上** | 7.2 の中 | [ふつうのアップデート](/ja/update?id=ふつうのアップデート) |
 | **7.2.14 以前の 7.2** | 7.2 の中 | 最初の 1 回だけ[composer.json の修正手順](/ja/update_vs_upgrade?id=composer-json-の修正手順)。次からは[ふつうのアップデート](/ja/update?id=ふつうのアップデート) |
 | **7.2.x** | 7.3 | <span class="red bold">[v7.3 へのアップデート](/ja/update/v7_3_0)</span> |
-| **7.0.x・7.1.x** | 7.0・7.1 の中の最新の版 | 下記の「B. コマンドで行う」の 4 行か、[リリースノート](/ja/release_note)のその版のコマンドか、下記の「D. zip で差しかえる」 |
+| **7.0.x・7.1.x** | 7.0・7.1 の中の最新のバージョン | 下記の「B. コマンドで行う」の 4 行か、[リリースノート](/ja/release_note)のそのバージョンのコマンドか、下記の「D. zip で差しかえる」 |
 | **7.0.x・7.1.x** | 7.2 | 下記の「B. コマンドで行う」の 4 行（`~7.2.0` と書く形）。`composer update` だけでは、7.3 に上がることがあります。7.3 へは、7.2 にしたあとで、上の「7.2.x」の行のとおりに上げます |
-| **6.2.x** | 6.2 の中の最新の版 | [リリースノート](/ja/release_note)のその版のコマンドか、下記の「D. zip で差しかえる」 |
+| **6.2.x** | 6.2 の中の最新のバージョン | [リリースノート](/ja/release_note)のそのバージョンのコマンドか、下記の「D. zip で差しかえる」 |
 | **6.x 以下** | 7 | 先に[古い版から上げるとき](/ja/update?id=古い版から上げるとき)の手順 |
 
 **気をつけること**
 
 - **SAML でログインしているサイト**は、「composer.json の修正手順」を行わないでください。先に、[そのページの注意](/ja/update_vs_upgrade?id=composer-json-の修正手順)をお読みください。
-- **7.3.10・7.2.14 以前のサイト**は、いつもの手順では、エラーが出ずに前の版のままになったり、Composer 2.9 以上で `composer update` が止まったりすることがあります。
+- **7.3.10・7.2.14 以前のサイト**は、いつもの手順では、エラーが出ずに前のバージョンのままになったり、Composer 2.9 以上で `composer update` が止まったりすることがあります。
 - **7.2.x から 7.3 へ**は、composer.json の書き方によっては、`composer update` だけでは 7.2 のままです。
 - **7.0・7.1 の中で上げるとき**は、ふつうの `composer update` ではありません。
 - v7.0.x から v7.1.0 以上にアップデートすると、<span class="red bold">画面のデザインが「モダン」に変わります。</span>以前の表示に戻す場合は、「システム設定」の[画面のデザイン](/ja/system_setting?id=画面のデザイン)で「クラシック」を選択してください。
@@ -144,22 +144,22 @@ ExmentUpdateWindows.bat
 - 新しいプログラムの取得と置き換え
 - データベースの更新
 
-**バックアップの確かめ（2 行目が `v1.4.2` 以上のバッチ）：** 更新の前に、いま作ったバックアップの中を見ます。データベースのファイルが空のとき、途中で切れているとき、要るテーブルがないときは、何も変えずに止まります。サイトは前のままです。全部のファイルを終わりまで見るわけではないので、おもな 5 つのテーブルのほかの `.sql` が途中で切れていることには、気づかないことがあります。下の項目も、`v1.4.2` 以上のバッチの動きです。
+**バックアップの確かめ（2 行目が `v1.4.2` 以上のバッチ）：** 更新の前に、いま作ったバックアップの中を見ます。データベースのファイルが空のとき、途中で切れているとき、必要なテーブルがないときは、何も変えずに止まります。サイトは前のままです。全部のファイルを終わりまで見るわけではないので、おもな 5 つのテーブルのほかの `.sql` が途中で切れていることには、気づかないことがあります。下の項目も、`v1.4.2` 以上のバッチの動きです。
 
 - Windows 用は、2 行目が `v1.4.2` 以上のファイルだけをお使いください。`v1.4.0` のファイルが残っているときは、新しいファイルに置きかえてください。
 - 止まったときは、そのバックアップでリストアしないでください。画面（自動のときはログ）に出る理由を直して、もう一度実行します。
-- 多いのは、データベースのユーザーに権限が足りないときです。[要る権限と、付けるコマンド](/ja/backup?id=backup-db-rights)をご覧ください。
+- 多いのは、データベースのユーザーに権限が足りないときです。[必要な権限と、付けるコマンド](/ja/backup?id=backup-db-rights)をご覧ください。
 - 権限を付けられないとき（レンタルサーバーなど）は、phpMyAdmin など、ほかの方法でデータベースのバックアップを取り、下の「B. コマンドで行う」で更新してください。
 - バックアップを S3・FTP・SFTP などに置いているサイトでは、バッチは中を見られません。1 行のお知らせを出して、そのまま更新します。[バックアップの確かめ方](/ja/backup?id=check_backup_db)のとおりに、自分で確かめてください。
-- 更新できるのは、Exment 6.2・7.0・7.1・7.2・7.3 です。それぞれの系列の中で更新します。ほかの版（開発版など）や、版が分からないときは、更新の前に止まります。
+- 更新できるのは、Exment 6.2・7.0・7.1・7.2・7.3 です。それぞれの系列の中で更新します。ほかのバージョン（開発版など）や、バージョンが分からないときは、更新の前に止まります。
 - 同じフォルダーで、2 つ同時には動きません（Linux・Mac・Xserver・さくら用）。動いているあいだは、Exment のフォルダーに `exment-update.lock` というフォルダーができ、終わると消えます。強制的に終わったとき（サーバーが止まったときなど）は残ります。12 時間より古いものは、1 行のお知らせを出して、そのまま更新を続けます。それより新しいあいだは「Another run of this script is going on …」と出て、何もしません。すぐに動かすときは、ほかに動いていないことを確かめてから、Exment のフォルダーで `rm -r exment-update.lock` を実行し、もう一度動かしてください。 Windows 用も、2 つ同時には動きません。強制的に終わっても、消すものは残りません。
-- 更新が途中で切れて、Exment が起動しなくなったときは、もう一度動かすと、することが出ます（Linux・Xserver・さくら用は前の部品にもどす、Windows 用は新しい部品を入れ直す）。そのとおりに実行してから、もう一度動かしてください。`composer.lock` がなかったサイトでは、前の版にはもどらず、次に動かしたときに更新が終わります。
-- 前の `composer update` が途中で切れて、`composer.lock` の版と、入っている Exment の版の系列がちがうときは、更新の前に止まり、続け方を出します。そのとおりに実行してから、もう一度動かしてください。
+- 更新が途中で切れて、Exment が起動しなくなったときは、もう一度動かすと、することが出ます（Linux・Xserver・さくら用は前の部品にもどす、Windows 用は新しい部品を入れ直す）。そのとおりに実行してから、もう一度動かしてください。`composer.lock` がなかったサイトでは、前のバージョンにはもどらず、次に動かしたときに更新が終わります。
+- 前の `composer update` が途中で切れて、`composer.lock` のバージョンと、入っている Exment のバージョンの系列がちがうときは、更新の前に止まり、続け方を出します。そのとおりに実行してから、もう一度動かしてください。
 - SQL Server のサイトでは使えません。Exment のバックアップが動かないため、いつも更新の前に止まります。[SQL Server のバックアップ](/ja/backup_sqlserver)を取り、下の「B. コマンドで行う」で更新してください。
 - v1.4.2 は、Xserver・さくらインターネットの実機では、まだ確かめていません。
 - データベースの更新で止まり、直せないときは、[更新の前の版に戻す](/ja/update?id=go-back)をご覧ください。
 
-Exment 6.2・7.0・7.1 のサイトは、2 行目が `v1.4.1` 以上のバッチをお使いください（ほかの版は `v1.4.0` 以上）。v1.4.1 は、これらの版でもデータベースを更新します。また、6.2 で新しい Composer（2.9 以上）が `composer update` を止めたときは、Exment だけを更新します（Laravel などは上がりません）。
+Exment 6.2・7.0・7.1 のサイトは、2 行目が `v1.4.1` 以上のバッチをお使いください（ほかのバージョンは `v1.4.0` 以上）。v1.4.1 は、これらのバージョンでもデータベースを更新します。また、6.2 で新しい Composer（2.9 以上）が `composer update` を止めたときは、Exment だけを更新します（Laravel などは上がりません）。
 
 #### B. コマンドで行う
 先に、上記の「2. バックアップを取る」を行ってください。  
@@ -192,15 +192,15 @@ composer update exceedone/exment exceedone/laravel-admin
 php artisan exment:update
 ~~~
 
-- composer.json に `aacotroneo/laravel-saml2` が残っているサイトは、[リリースノート](/ja/release_note)の、6.2 の最新の版の所にある、そのサイト用の手順を使ってください。
+- composer.json に `aacotroneo/laravel-saml2` が残っているサイトは、[リリースノート](/ja/release_note)の、6.2 の最新のバージョンの所にある、そのサイト用の手順を使ってください。
 - 6.2 の本番のサイト（APP_ENV=production）では、`php artisan exment:update` が「Are you sure you want to run this command?」と聞きます。はじめは No なので、y を押して「● Yes」になったのを見てから Enter を押してください。そのまま Enter を押すと「Command cancelled.」と出て、データベースは更新されません（そのときは、もう一度実行してください）。cron など、端末のない所では、聞かずに「Command cancelled.」と出て、データベースは更新されません（終わりのコードは 0 です）。そのときは、続けて `php artisan migrate --force` を実行してください。
 
-どの場合も、最後に 2 つ確かめてください。`php artisan migrate:status` に Pending がないこと（版だけを見ても、データベースが更新されたかは分かりません）と、`composer show exceedone/exment` の版です。その系列のいちばん新しい版になっていないときは、その版の[リリースノート](/ja/release_note)をご覧ください。
+どの場合も、最後に 2 つ確かめてください。`php artisan migrate:status` に Pending がないこと（バージョンだけを見ても、データベースが更新されたかは分かりません）と、`composer show exceedone/exment` のバージョンです。その系列の最新のバージョンになっていないときは、そのバージョンの[リリースノート](/ja/release_note)をご覧ください。
 
 - 新しいバージョンの公開直後は、まだ取得できない場合があります。その場合は、10〜20 分待ってから、もう一度実行してください。
-- （7.0〜7.3 のサイト）`composer update` が「security advisories」と出て止まるときは、composer.json の config → audit → ignore を見てください。何もなければ、`composer config audit.ignore PKSA-2q83-1815-s24b` を実行してからやり直します。もう番号が書いてあるときは、消えないように、その並びに書き足してください（tcpdf の知らせです。公式の zip のサイトには、はじめから入っています）。止まっても、サイトは前の版のままです。7.3.12 以降のサイトは、そのまま `php artisan exment:update` を実行しても、これを直して更新します。
-- （7.2・7.3 のサイト）`robrichards/xmlseclibs` の名前と「security advisories」が出て止まるときは、`composer update exceedone/exment -o` を実行してから、`php artisan exment:update --no-composer` に進んでください。Exment だけが新しくなり、ほかの部品は今の版のままです。止まっても、サイトは前の版のままです。この知らせは、無視する設定に入れないでください。`--no-composer` を付けると、直すものと、手で打つ命令（`composer require …`、`composer update -W`）が画面に出ますが、いまは打たないでください。
-- スクリプトや cron から動かすときは、[Exment の更新](/ja/update_vs_upgrade)の早見表をご覧ください（版によっては付けるものがあります）。
+- （7.0〜7.3 のサイト）`composer update` が「security advisories」と出て止まるときは、composer.json の config → audit → ignore を見てください。何もなければ、`composer config audit.ignore PKSA-2q83-1815-s24b` を実行してからやり直します。もう番号が書いてあるときは、消えないように、その並びに書き足してください（tcpdf の知らせです。公式の zip のサイトには、はじめから入っています）。止まっても、サイトは前のバージョンのままです。7.3.12 以降のサイトは、そのまま `php artisan exment:update` を実行しても、これを直して更新します。
+- （7.2・7.3 のサイト）`robrichards/xmlseclibs` の名前と「security advisories」が出て止まるときは、`composer update exceedone/exment -o` を実行してから、`php artisan exment:update --no-composer` に進んでください。Exment だけが新しくなり、ほかの部品は今のバージョンのままです。止まっても、サイトは前のバージョンのままです。この知らせは、無視する設定に入れないでください。`--no-composer` を付けると、直すものと、手で打つ命令（`composer require …`、`composer update -W`）が画面に出ますが、いまは打たないでください。
+- スクリプトや cron から動かすときは、[Exment の更新](/ja/update_vs_upgrade)の早見表をご覧ください（バージョンによっては付けるものがあります）。
 
 **レンタルサーバー（Xserver など）のとき**
 
@@ -214,7 +214,7 @@ php artisan exment:update
 - 自動アップデートでアップデートできるのは、「ふつうのアップデート」の範囲のみです。**v6 から v7 のような、メジャーバージョンをまたぐアップデートはできません**。詳しくは、下記の「[版の番号と、上がる範囲](/ja/update?id=版の番号と、上がる範囲)」をご覧ください。
 
 #### D. zip で差しかえる（composer のコマンドを使えないとき）
-zip で入れたサイトは、バックアップを取ってから次のとおりにします。使う zip は、今の版の系列のものです（6.2 のサイトは、6.2 の最新の zip です。ファイルは、[ダウンロード](https://exment.net/download/)の表で、お使いの系列の行から選んでください）。
+zip で入れたサイトは、バックアップを取ってから次のとおりにします。使う zip は、今のバージョンの系列のものです（6.2 のサイトは、6.2 の最新の zip です。ファイルは、[ダウンロード](https://exment.net/download/)の表で、お使いの系列の行から選んでください）。
 
 <span class="red bold">今のフォルダーの上にも、となりにも展開しないでください（zip の中の `.env` で、データベースの設定と `APP_KEY` が置きかわります。zip の中のフォルダーの名前は `exment` なので、となりで展開しても上書きになります）。</span>
 
@@ -236,7 +236,7 @@ zip で入れたサイトは、バックアップを取ってから次のとお�
     ```
 
 - 古いフォルダーにもどしたときも、`php artisan up` をしてください。
-- Exment 6.2・7.0・7.1 の本番のサイト（APP_ENV=production）では、`php artisan exment:update` が「Are you sure you want to run this command?」と聞きます。はじめは No なので、y を押して「● Yes」になったのを見てから Enter を押してください。7.2・7.3 の新しい版は聞きません。
+- Exment 6.2・7.0・7.1 の本番のサイト（APP_ENV=production）では、`php artisan exment:update` が「Are you sure you want to run this command?」と聞きます。はじめは No なので、y を押して「● Yes」になったのを見てから Enter を押してください。7.2・7.3 の新しいバージョンは聞きません。
 - composer で部品を足したサイト（SAML・LDAP・S3 など）は、composer の手順で更新してください。
 
 ### 古い版から上げるとき
@@ -262,7 +262,7 @@ zip で入れたサイトは、バックアップを取ってから次のとお�
 - サーバーで `php artisan migrate:status` を実行し、「Pending」がないことを確かめます。残っているときは、`php artisan exment:update` をもう一度実行してください。
 - エラーが表示された場合は、[トラブルシューティング](/ja/troubleshooting)をご覧ください。
 - アップデート後、「機能の管理」で、同梱の公式プラグインに新しいバージョンがあるかを確認します（下記の「[アップデートと同梱の公式プラグイン](/ja/update?id=アップデートと同梱の公式プラグイン)」）。
-- [セキュリティチェック](/ja/security_check)の「Exment とプラグインの版」でも、新しいバージョンがあるかを確認できます。
+- [セキュリティチェック](/ja/security_check)の「Exment とプラグインのバージョン」でも、新しいバージョンがあるかを確認できます。
 
 ### ダッシュボードの「新しいバージョン」のお知らせ
 新しいバージョンがあると、ダッシュボードにお知らせが表示されます。  
@@ -271,21 +271,21 @@ zip で入れたサイトは、バックアップを取ってから次のとお�
 <a id="go-back"></a>
 
 ### 更新の前の版に戻す
-まず、画面やログに出た理由を直して、もう一度更新してください。直せないときだけ、次の手順で、更新の前の版に戻します（composer で入れたサイトの例です。Windows では、同じことをエクスプローラーなどで行います）。
+まず、画面やログに出た理由を直して、もう一度更新してください。直せないときだけ、次の手順で、更新の前のバージョンに戻します（composer で入れたサイトの例です。Windows では、同じことをエクスプローラーなどで行います）。
 
-<span class="red bold">バックアップのあとに入れた・直したデータは、なくなります。</span>要るものは、先に書き出してください。
+<span class="red bold">バックアップのあとに入れた・直したデータは、なくなります。</span>必要なものは、先に書き出してください。
 
 **どの時刻のバックアップかを、もどす前に見てください。** アップデートバッチが 2 回つづけて止まったときは、画面に出る手順は、1 回目の更新の前のバックアップを使います。1 回目のあともサイトを使っていたときは、その間に入れたデータが、なくなります。2 回目のはじめに作られた新しいバックアップ（`storage/app/backup/list`）は、消さないでください。1 回目のあとにデータを入れていたときは、もどす前に、サイトの管理者か、導入を頼んだ会社に相談してください。
 
-要るもの：更新の前の `composer.json` と `composer.lock`、更新の前のバックアップの zip（`storage/app/backup/list` にあります）。zip は、先に[中を確かめて](/ja/backup?id=check_backup_db)ください。`v1.4.2` 以上のアップデートバッチがデータベースの更新で止まったサイトでは、前の 2 つのファイルが、Exment のフォルダーに `composer.json.before-update`・`composer.lock.before-update` という名前で残っています。
+必要なもの：更新の前の `composer.json` と `composer.lock`、更新の前のバックアップの zip（`storage/app/backup/list` にあります）。zip は、先に[中を確かめて](/ja/backup?id=check_backup_db)ください。`v1.4.2` 以上のアップデートバッチがデータベースの更新で止まったサイトでは、前の 2 つのファイルが、Exment のフォルダーに `composer.json.before-update`・`composer.lock.before-update` という名前で残っています。
 
 1. cron・キューのワーカー・自動アップデートを止めます。
 2. Exment のフォルダーで、次のコマンドを実行します。**プログラムを先に、データベースをあとに戻します**（逆にすると、データベースがまた新しい形に進みます）。zip ファイル名は、`.zip` を除いて書きます。
 
 ~~~
 mv vendor vendor.failed
-cp (写しを置いたフォルダー)/composer.json composer.json
-cp (写しを置いたフォルダー)/composer.lock composer.lock
+cp (コピーを置いたフォルダー)/composer.json composer.json
+cp (コピーを置いたフォルダー)/composer.lock composer.lock
 composer install --no-plugins
 php artisan exment:restore (zipファイル名) --yes
 php artisan exment:update
@@ -293,18 +293,18 @@ php artisan exment:update
 
 - Xserver では、`composer install` に `--ignore-platform-reqs` も付けます。
 - さくらインターネットでは、`composer install` に `--ignore-platform-req=ext-sodium` も付けます。
-- **6.2 の版に戻すとき：** `composer install` のあと、リストアの前に、[6.2 でリストアする前に](/ja/backup?id=restore-emoji-62)の 1 行を実行してください。
-- 最後の `php artisan exment:update` は、本番のサイト（APP_ENV=production）で聞かれたら yes と答えます。省かないでください。新しい版の画面のファイルが残って、ログインのあとの画面がエラー（500）になることがあります。
+- **6.2 のバージョンに戻すとき：** `composer install` のあと、リストアの前に、[6.2 でリストアする前に](/ja/backup?id=restore-emoji-62)の 1 行を実行してください。
+- 最後の `php artisan exment:update` は、本番のサイト（APP_ENV=production）で聞かれたら yes と答えます。省かないでください。新しいバージョンの画面のファイルが残って、ログインのあとの画面がエラー（500）になることがあります。
 - もどしている途中（`composer install` から、最後の `exment:update` まで）は、画面がエラー（500）になることがあります。最後まで実行すると開きます。
-- もどしたあとも、ログインの画面がエラー（500）のときは、新しい版で作られた画面のファイルが残っていることがあります。`php artisan view:clear` は、消せなかったときも「cleared successfully」と出ます。Linux で、コマンドを打つ利用者と、Web サーバーのユーザーがちがうときは、Exment のフォルダーで `sudo -u www-data find storage/framework/views -maxdepth 1 -type f -name '*.php' -delete` を実行してください（`www-data` は、そのサーバーの Web サーバーのユーザーの名前にします。`apache`・`nginx` などのこともあります）。消えるのは画面のファイルだけで、サイトを開くと、また作られます。
+- もどしたあとも、ログインの画面がエラー（500）のときは、新しいバージョンで作られた画面のファイルが残っていることがあります。`php artisan view:clear` は、消せなかったときも「cleared successfully」と出ます。Linux で、コマンドを打つ利用者と、Web サーバーのユーザーがちがうときは、Exment のフォルダーで `sudo -u www-data find storage/framework/views -maxdepth 1 -type f -name '*.php' -delete` を実行してください（`www-data` は、そのサーバーの Web サーバーのユーザーの名前にします。`apache`・`nginx` などのこともあります）。消えるのは画面のファイルだけで、サイトを開くと、また作られます。
 - アップデートバッチの画面に、もどす行として `php artisan view:clear` が出ているときは、その前の `composer install` の終わりにエラーが出ても、`php artisan view:clear` まで打ってください。そのあと、エラーの原因を直して、画面に出ている `composer install` の行をもう一度打ちます。
 - 古い Composer（2.5 など）では、`composer install` が「TypeError」で止まることがあります。そのときは、同じ行をもう一度実行してから、続きの行へ進んでください。
-- 戻した先が 7.2.16 以上（7.2 系）か 7.3.12 以上（7.3 系）のときは、最後の行を `php artisan exment:update --no-composer` にしてください。付けないと、composer がまた新しい版に上げます。この書き方は、7.2 系で、Linux と Windows で確かめました。
-- MySQL 8 で、戻す先が 6.2・7.0・7.1・7.2.8 までの版のときは、リストアの前に、MySQL のサーバーで `local_infile` を ON にしてください（[バックアップ](/ja/backup)）。OFF のままだと、途中でテーブルが空になることがあります。
+- 戻した先が 7.2.16 以上（7.2 系）か 7.3.12 以上（7.3 系）のときは、最後の行を `php artisan exment:update --no-composer` にしてください。付けないと、composer がまた新しいバージョンに上げます。この書き方は、7.2 系で、Linux と Windows で確かめました。
+- MySQL 8 で、戻す先が 6.2・7.0・7.1・7.2.8 までのバージョンのときは、リストアの前に、MySQL のサーバーで `local_infile` を ON にしてください（[バックアップ](/ja/backup)）。OFF のままだと、途中でテーブルが空になることがあります。
 - キューのワーカーを使うサイトで、`.env` の `QUEUE_CONNECTION` が `database` のとき：`exment:restore` の前にワーカーを止めておき、リストアのあと、ワーカーを動かす前に、`php artisan queue:clear database --queue=default --force` を実行してください。バックアップを取ったときに待っていたメールや webhook が、もう一度送られるのを防ぎます。待っていたほかの処理や、まだ送っていなかったものも消えます。
-- ログインできることと、`composer show exceedone/exment` の版を確かめてから、止めたものを動かします。`vendor.failed` のフォルダーは、そのあとで消せます。
-- `composer.lock` の写しがないとき、版の番号を書いて `composer require` する方法は、セキュリティの情報のある古い版では止まることがあります。フォルダー全体のバックアップがあれば、それに戻します。
-- 系列をまたいで上げたとき（7.2 → 7.3 など）は、その版のページの「元に戻すとき」をご覧ください。`php artisan migrate:rollback` は使わないでください。
+- ログインできることと、`composer show exceedone/exment` のバージョンを確かめてから、止めたものを動かします。`vendor.failed` のフォルダーは、そのあとで消せます。
+- `composer.lock` のコピーがないとき、バージョンの番号を書いて `composer require` する方法は、セキュリティの情報のある古いバージョンでは止まることがあります。フォルダー全体のバックアップがあれば、それに戻します。
+- 系列をまたいで上げたとき（7.2 → 7.3 など）は、そのバージョンのページの「元に戻すとき」をご覧ください。`php artisan migrate:rollback` は使わないでください。
 
 ## アップデートと同梱の公式プラグイン
 Exment v7.2.1 から、無料の公式プラグイン（プロジェクト管理・サポートデスク・Groupware）が Exment に同梱されています（パッケージ exceedone/exment-plugins-release）。
@@ -357,7 +357,7 @@ Exment のバージョン番号は、「メジャー . マイナー . パッチ�
 | `composer update` で新しいバージョンが見つからない | 公開直後は、10〜20 分待ってからもう一度実行します |
 | Xserver で `composer update` が止まる | `composer update --ignore-platform-reqs` を使用します（上記の「レンタルサーバー（Xserver など）のとき」） |
 | さくらインターネットで、`ext-sodium` がないと出て `composer update` が止まる | `composer update --ignore-platform-req=ext-sodium` を使用します（上記の「レンタルサーバー（Xserver など）のとき」） |
-| v6.2 のサイトで、`composer update` が止まる（新しい Composer のセキュリティの情報）、または版が上がらない（公式の zip など） | `composer require --no-update "exceedone/exment:~6.2.24"`、`composer update exceedone/exment exceedone/laravel-admin`、`php artisan exment:update` を実行します（`-W` は付けません）。`aacotroneo/laravel-saml2` が残っているサイト、Composer 2.9.0・2.9.1、zip で入れかえるときの注意は、[リリースノート](/ja/release_note)の、6.2 の最新の版の所をご覧ください |
+| v6.2 のサイトで、`composer update` が止まる（新しい Composer のセキュリティの情報）、またはバージョンが上がらない（公式の zip など） | `composer require --no-update "exceedone/exment:~6.2.24"`、`composer update exceedone/exment exceedone/laravel-admin`、`php artisan exment:update` を実行します（`-W` は付けません）。`aacotroneo/laravel-saml2` が残っているサイト、Composer 2.9.0・2.9.1、zip で入れかえるときの注意は、[リリースノート](/ja/release_note)の、6.2 の最新のバージョンの所をご覧ください |
 | アップデート後、画面のレイアウトが崩れる | ブラウザーで Ctrl+F5 を押します |
 | アップデート後、エラーで画面が開かない | [トラブルシューティング](/ja/troubleshooting)をご覧ください。エラーの詳細は `storage/logs/laravel.log` に記録されます |
 | バージョンが上がらない（v6 のまま など） | メジャーバージョンをまたぐ場合は、[古い版から上げるとき](/ja/update?id=古い版から上げるとき)の手順が必要です |
