@@ -15,6 +15,15 @@ El contenido de esta página es el siguiente.
 ### Ejemplo de panel
 ![Pantalla del panel](../img/dashboard/dashboard_sample.png)
 
+<!-- mv:dashboards -->
+**Ver en vídeo (40 segundos)**  
+Desde un panel vacío hasta tener una lista y un gráfico en una pantalla.
+
+<video class="mv" muted playsinline controls preload="none" poster="/media/howto/dashboards_en.webp" width="1280" height="720" aria-label="Panel" style="max-width:100%;height:auto"><source src="/media/howto/dashboards_x.mp4" type="video/mp4"><track kind="captions" srclang="es" label="Español" src="/docs/media/howto/dashboards_es.vtt" default></video>
+
+<small>Voz: inglés, Kokoro (voz sintética), con subtítulos en español. Los datos y nombres son ficticios.</small>
+<!-- /mv:dashboards -->
+
 ## Crear un panel nuevo
 1. Haga clic en "Crear panel", arriba a la derecha de la pantalla del panel.
 ![Pantalla del panel](../img/dashboard/dashboard_grid1.png)

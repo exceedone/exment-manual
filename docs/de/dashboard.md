@@ -15,6 +15,15 @@ Diese Seite hat folgenden Inhalt.
 ### Beispiel für ein Dashboard
 ![Dashboard-Seite](../img/dashboard/dashboard_sample.png)
 
+<!-- mv:dashboards -->
+**Als Video ansehen (40 Sekunden)**  
+Vom leeren Dashboard bis zu Liste und Diagramm auf einem Bildschirm.
+
+<video class="mv" muted playsinline controls preload="none" poster="/media/howto/dashboards_en.webp" width="1280" height="720" aria-label="Dashboard" style="max-width:100%;height:auto"><source src="/media/howto/dashboards_x.mp4" type="video/mp4"><track kind="captions" srclang="de" label="Deutsch" src="/docs/media/howto/dashboards_de.vtt" default></video>
+
+<small>Sprache: Englisch, Kokoro (synthetische Stimme), mit deutschen Untertiteln. Daten und Namen sind fiktiv.</small>
+<!-- /mv:dashboards -->
+
 ## Dashboard neu erstellen
 1. Klicken Sie oben rechts auf der Dashboard-Seite auf „Dashboard erstellen“.
 ![Dashboard-Seite](../img/dashboard/dashboard_grid1.png)

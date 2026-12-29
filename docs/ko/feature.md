@@ -4,6 +4,15 @@ Exment는 많은 사이트에서 쓰이고 있으므로, 새 기능은 처음에
 
 ※ 이 화면은 Exment v7.2.1 이후에서 쓸 수 있습니다.
 
+<!-- mv:features -->
+**동영상으로 보기(37초)**  
+쓰고 싶은 기능만 켜는 방법과 쓸 수 있는 사람을 정하는 법을 알 수 있습니다.
+
+<video class="mv" muted playsinline controls preload="none" poster="/media/howto/features_en.webp" width="1280" height="720" aria-label="기능 관리" style="max-width:100%;height:auto"><source src="/media/howto/features_x.mp4" type="video/mp4"><track kind="captions" srclang="ko" label="한국어" src="/docs/media/howto/features_ko.vtt" default></video>
+
+<small>음성: 영어, Kokoro(합성 음성), 한국어 자막. 화면의 데이터와 이름은 가상입니다.</small>
+<!-- /mv:features -->
+
 ## 설정 화면
 시스템 관리자로 로그인하고 "관리자 설정" → "기능 관리"를 엽니다(URL은 `/feature`).  
 이 화면을 열 수 있는 것은 시스템 관리자뿐입니다.

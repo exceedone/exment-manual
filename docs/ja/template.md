@@ -25,6 +25,15 @@
 <figcaption>ある Exment でテーブルなどを zip にエクスポートし、ほかの Exment でインポートすると、同じテーブル・メニューなどが作成される。Exment が用意したテンプレートや Excel ファイルからもインポートできる</figcaption>
 </figure>
 
+<!-- mv:templates -->
+**動画で見る（53秒）**  
+できあいの設定の取りこみ方と、自分の設定の書き出し方が分かります。
+
+<video class="mv" muted playsinline controls preload="none" poster="/media/howto/templates_ja.webp" width="1280" height="720" aria-label="テンプレート" style="max-width:100%;height:auto"><source src="/media/howto/templates_ja.mp4" type="video/mp4"><track kind="captions" srclang="ja" label="日本語" src="/docs/media/howto/templates_ja.vtt"></video>
+
+<small>声：VOICEVOX:四国めたん（合成音声）。画面のデータと名前は架空です。</small>
+<!-- /mv:templates -->
+
 ## ページ表示
 - 左メニューより、「テンプレート」を選択します。  
 もしくは、以下のURLにアクセスしてください。  

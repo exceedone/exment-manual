@@ -5,6 +5,15 @@ Auf dieser Seite legen Sie die Spalten einer benutzerdefinierten Tabelle („ben
 - Welche Spaltentypen es gibt: Lesen Sie unten „Spaltentyp“.
 - Erklärung der einzelnen Felder: Lesen Sie unten „Die Eingabefelder im Einzelnen (gemeinsam)“ und „Die Eingabefelder im Einzelnen (je Spaltentyp)“.  
 
+<!-- mv:columns -->
+**Als Video ansehen (51 Sekunden)**  
+Die Kundentabelle bekommt eine Spalte mit Auswahl.
+
+<video class="mv" muted playsinline controls preload="none" poster="/media/howto/columns_en.webp" width="1280" height="720" aria-label="Verwaltung der benutzerdefinierten Spalten" style="max-width:100%;height:auto"><source src="/media/howto/columns_x.mp4" type="video/mp4"><track kind="captions" srclang="de" label="Deutsch" src="/docs/media/howto/columns_de.vtt" default></video>
+
+<small>Sprache: Englisch, Kokoro (synthetische Stimme), mit deutschen Untertiteln. Daten und Namen sind fiktiv.</small>
+<!-- /mv:columns -->
+
 ## Einstellungsbildschirm
 - Kreuzen Sie in der Liste der benutzerdefinierten Tabellen genau 1 Tabelle an, die Sie einstellen möchten, und klicken Sie oben rechts auf „Tabellen-Detaileinstellungen“.  
 ![Bildschirm der benutzerdefinierten Spalten](../ja/img/column/column_grid4.png)

@@ -5,6 +5,15 @@ En esta página se crean, modifican y eliminan las columnas de las tablas person
 - Qué tipos de columna hay: vea «Tipo de columna», más abajo.
 - Explicación de cada campo: vea «Detalle de los campos (comunes)» y «Detalle de los campos (por tipo de columna)», más abajo.  
 
+<!-- mv:columns -->
+**Ver en vídeo (51 segundos)**  
+Se añade una columna de opciones a la tabla de clientes.
+
+<video class="mv" muted playsinline controls preload="none" poster="/media/howto/columns_en.webp" width="1280" height="720" aria-label="Gestión de columnas personalizadas" style="max-width:100%;height:auto"><source src="/media/howto/columns_x.mp4" type="video/mp4"><track kind="captions" srclang="es" label="Español" src="/docs/media/howto/columns_es.vtt" default></video>
+
+<small>Voz: inglés, Kokoro (voz sintética), con subtítulos en español. Los datos y nombres son ficticios.</small>
+<!-- /mv:columns -->
+
 ## Pantalla de configuración
 - En la lista de tablas personalizadas, marque 1 tabla, la que quiere configurar, y pulse «Configuración detallada de la tabla», arriba a la derecha.  
 ![Pantalla de columnas personalizadas](../ja/img/column/column_grid4.png)

@@ -12,6 +12,15 @@ Una notificación se crea decidiendo estas 3 cosas.
 **※Para enviar correos con esta función, hay que hacer la [configuración del correo](/es/system_setting).**
 
 
+<!-- mv:notifications -->
+**Ver en vídeo (51 segundos)**  
+Cree un aviso que llega a la campana cuando cambian los datos.
+
+<video class="mv" muted playsinline controls preload="none" poster="/media/howto/notifications_en.webp" width="1280" height="720" aria-label="Configuración de notificaciones y envío de correo" style="max-width:100%;height:auto"><source src="/media/howto/notifications_x.mp4" type="video/mp4"><track kind="captions" srclang="es" label="Español" src="/docs/media/howto/notifications_es.vtt" default></video>
+
+<small>Voz: inglés, Kokoro (voz sintética), con subtítulos en español. Los datos y nombres son ficticios.</small>
+<!-- /mv:notifications -->
+
 ## Tipos de disparadores de notificación
 El disparador de la notificación es lo que decide "cuándo se notifica". Ahora hay los siguientes tipos.
 

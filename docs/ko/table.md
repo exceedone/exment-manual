@@ -5,6 +5,15 @@ Exment에서는 데이터를 "사용자 정의 테이블"(표)에 넣어 관리�
 - 처음 테이블을 만들 때: 아래의 "새로 만들기" → "설정 항목의 상세" → "저장"의 순서로 보십시오.
 - 중복 검사나 검색 후보에 내보내는 문구 등 여러 열을 쓰는 설정: 아래의 "확장 설정"을 보십시오.
 
+<!-- mv:tables -->
+**동영상으로 보기(45초)**  
+"공급처"를 예로, 테이블을 만드는 법을 알 수 있습니다.
+
+<video class="mv" muted playsinline controls preload="none" poster="/media/howto/tables_en.webp" width="1280" height="720" aria-label="사용자 정의 테이블 설정" style="max-width:100%;height:auto"><source src="/media/howto/tables_x.mp4" type="video/mp4"><track kind="captions" srclang="ko" label="한국어" src="/docs/media/howto/tables_ko.vtt" default></video>
+
+<small>음성: 영어, Kokoro(합성 음성), 한국어 자막. 화면의 데이터와 이름은 가상입니다.</small>
+<!-- /mv:tables -->
+
 ## 목록
 메뉴의 "사용자 정의 테이블"을 누릅니다.  
 지금 있는 사용자 정의 테이블의 목록이 나옵니다.  

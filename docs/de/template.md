@@ -10,6 +10,15 @@ Eine „Vorlage“ fasst Einstellungen wie Tabellen, Spalten, Formulare, Menüs 
 
 Wenn Sie eine Vorlage einlesen, müssen Sie benutzerdefinierte Tabellen usw. nicht von Grund auf erstellen.
 
+<!-- mv:templates -->
+**Als Video ansehen (47 Sekunden)**  
+So übernehmen Sie fertige Einstellungen und exportieren eigene.
+
+<video class="mv" muted playsinline controls preload="none" poster="/media/howto/templates_en.webp" width="1280" height="720" aria-label="Vorlage" style="max-width:100%;height:auto"><source src="/media/howto/templates_x.mp4" type="video/mp4"><track kind="captions" srclang="de" label="Deutsch" src="/docs/media/howto/templates_de.vtt" default></video>
+
+<small>Sprache: Englisch, Kokoro (synthetische Stimme), mit deutschen Untertiteln. Daten und Namen sind fiktiv.</small>
+<!-- /mv:templates -->
+
 ## Seite anzeigen
 - Wählen Sie im linken Menü „Vorlage“.  
 Oder rufen Sie die folgende URL auf.  

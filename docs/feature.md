@@ -4,6 +4,15 @@ This page is for system administrators. Exment is used by many sites, so a new f
 
 Note: this screen is available in Exment v7.2.1 or later.
 
+<!-- mv:features -->
+**Watch the video (37 seconds)**  
+How to show only the features you need, and decide who may use them.
+
+<video class="mv" muted playsinline controls preload="none" poster="/media/howto/features_en.webp" width="1280" height="720" aria-label="Feature Management" style="max-width:100%;height:auto"><source src="/media/howto/features_en.mp4" type="video/mp4"><track kind="captions" srclang="en" label="English" src="/docs/media/howto/features_en.vtt"></video>
+
+<small>Voice: Kokoro (synthetic voice). Data and names on the screens are fictional.</small>
+<!-- /mv:features -->
+
 ## The page
 1. Log in as a system administrator and open "Settings: System" → "Feature Management" (on sites used since older versions, "Admin Setting" → "Feature Management"; the URL is `/feature`). Only system administrators can open this page.
 2. Turn on "Use" of the feature you want, and decide "Who may use it" and "Menu".

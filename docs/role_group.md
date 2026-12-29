@@ -8,6 +8,15 @@ This page is for system administrators and for those who set the rights of users
 
 > Before you set up role groups, read the [overview of roles and permissions](/permission). It shows the whole picture.
 
+<!-- mv:roles -->
+**Watch the video (49 seconds)**  
+How to make a role group, and how to share just one record.
+
+<video class="mv" muted playsinline controls preload="none" poster="/media/howto/roles_en.webp" width="1280" height="720" aria-label="Role group / Authority setting" style="max-width:100%;height:auto"><source src="/media/howto/roles_en.mp4" type="video/mp4"><track kind="captions" srclang="en" label="English" src="/docs/media/howto/roles_en.vtt"></video>
+
+<small>Voice: Kokoro (synthetic voice). Data and names on the screens are fictional.</small>
+<!-- /mv:roles -->
+
 ## Image of role group
 You can decide what users can do by their department and job title.  
 For example, rights are given by department and job title, as in the figure below.

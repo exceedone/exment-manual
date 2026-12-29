@@ -15,6 +15,15 @@ Nội dung của trang này như sau.
 ### Ví dụ hiển thị dashboard
 ![Màn hình dashboard](../img/dashboard/dashboard_sample.png)
 
+<!-- mv:dashboards -->
+**Xem video (40 giây)**  
+Từ dashboard trống đến khi có danh sách và biểu đồ trên một màn hình.
+
+<video class="mv" muted playsinline controls preload="none" poster="/media/howto/dashboards_en.webp" width="1280" height="720" aria-label="Dashboard" style="max-width:100%;height:auto"><source src="/media/howto/dashboards_x.mp4" type="video/mp4"><track kind="captions" srclang="vi" label="Tiếng Việt" src="/docs/media/howto/dashboards_vi.vtt" default></video>
+
+<small>Giọng đọc: tiếng Anh, Kokoro (giọng tổng hợp), có phụ đề tiếng Việt. Dữ liệu và tên trên màn hình là giả định.</small>
+<!-- /mv:dashboards -->
+
 ## Tạo mới dashboard
 1. Nhấp vào "Tạo bảng điều khiển mới" ở góc trên bên phải màn hình dashboard.
 ![Màn hình dashboard](../img/dashboard/dashboard_grid1.png)

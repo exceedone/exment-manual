@@ -2,6 +2,15 @@
 指定した条件を満たしたときに、ユーザーや指定のメールアドレスへメールなどで知らせる「通知」を設定するページです。  
 テーブルを設定する管理者向けのページです。
 
+<!-- mv:notifications -->
+**動画で見る（58秒）**  
+データが変わったら、右上のベルに知らせる通知を作ります。
+
+<video class="mv" muted playsinline controls preload="none" poster="/media/howto/notifications_ja.webp" width="1280" height="720" aria-label="通知・メール送信設定" style="max-width:100%;height:auto"><source src="/media/howto/notifications_ja.mp4" type="video/mp4"><track kind="captions" srclang="ja" label="日本語" src="/docs/media/howto/notifications_ja.vtt"></video>
+
+<small>声：VOICEVOX:四国めたん（合成音声）。画面のデータと名前は架空です。</small>
+<!-- /mv:notifications -->
+
 ## 通知のしくみ
 通知は、次の 3 つを設定して作成します。
 

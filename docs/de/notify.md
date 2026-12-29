@@ -12,6 +12,15 @@ Eine Benachrichtigung entsteht aus den folgenden 3 Festlegungen.
 **※ Wenn mit dieser Funktion E-Mails gesendet werden, müssen die [E-Mail-Einstellungen](/de/system_setting) vorgenommen sein.**
 
 
+<!-- mv:notifications -->
+**Als Video ansehen (51 Sekunden)**  
+Eine Benachrichtigung anlegen, die bei Änderungen an der Glocke erscheint.
+
+<video class="mv" muted playsinline controls preload="none" poster="/media/howto/notifications_en.webp" width="1280" height="720" aria-label="Benachrichtigungen und E-Mail-Versand einstellen" style="max-width:100%;height:auto"><source src="/media/howto/notifications_x.mp4" type="video/mp4"><track kind="captions" srclang="de" label="Deutsch" src="/docs/media/howto/notifications_de.vtt" default></video>
+
+<small>Sprache: Englisch, Kokoro (synthetische Stimme), mit deutschen Untertiteln. Daten und Namen sind fiktiv.</small>
+<!-- /mv:notifications -->
+
 ## Arten der Auslöser
 Der Auslöser ist der Anlass, „wann benachrichtigt wird“. Zurzeit gibt es die folgenden Arten.
 

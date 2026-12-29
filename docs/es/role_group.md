@@ -8,6 +8,15 @@ En esta página se explica cómo crear un grupo de roles, decidir sus permisos y
 
 > Antes de configurar los grupos de roles, le recomendamos leer la página [Resumen de roles y permisos en Exment](/es/permission).
 
+<!-- mv:roles -->
+**Ver en vídeo (49 segundos)**  
+Cómo crear un grupo de roles y compartir un solo registro.
+
+<video class="mv" muted playsinline controls preload="none" poster="/media/howto/roles_en.webp" width="1280" height="720" aria-label="Grupos de roles y configuración de permisos" style="max-width:100%;height:auto"><source src="/media/howto/roles_x.mp4" type="video/mp4"><track kind="captions" srclang="es" label="Español" src="/docs/media/howto/roles_es.vtt" default></video>
+
+<small>Voz: inglés, Kokoro (voz sintética), con subtítulos en español. Los datos y nombres son ficticios.</small>
+<!-- /mv:roles -->
+
 ## Esquema de los grupos de roles
 Puede decidir lo que cada usuario puede hacer según su departamento o su cargo.  
 Por ejemplo, como en la figura de abajo, los permisos se reparten por departamento o por cargo.

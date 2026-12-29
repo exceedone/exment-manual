@@ -8,6 +8,15 @@ Was Sie hier einstellen, wirkt im [Datenformular](/de/data_form) der jeweiligen 
 - Eine andere Auswahl passend zum gewählten Wert eingrenzen: „Einstellungen zum Relationsfilter“ unten
 - Das verwendete Formular je nach Bedingung wechseln: „Einstellungen zu Anzeigebedingungen des Formulars“ unten
 
+<!-- mv:forms -->
+**Als Video ansehen (44 Sekunden)**  
+So ändern Sie Reihenfolge und Platz der Felder im Formular.
+
+<video class="mv" muted playsinline controls preload="none" poster="/media/howto/forms_en.webp" width="1280" height="720" aria-label="Benutzerdefiniertes Formular" style="max-width:100%;height:auto"><source src="/media/howto/forms_x.mp4" type="video/mp4"><track kind="captions" srclang="de" label="Deutsch" src="/docs/media/howto/forms_de.vtt" default></video>
+
+<small>Sprache: Englisch, Kokoro (synthetische Stimme), mit deutschen Untertiteln. Daten und Namen sind fiktiv.</small>
+<!-- /mv:forms -->
+
 ## Die Seite anzeigen
 - Kreuzen Sie in der Liste der benutzerdefinierten Tabellen die Tabelle an, die Sie einstellen, und klicken Sie oben rechts auf „Tabellen-Detaileinstellungen“.  
 ![Bildschirm des benutzerdefinierten Formulars](../img/form/form_grid3.png)

@@ -8,6 +8,15 @@ This page explains how to make, change and delete a table, and the settings of e
 
 Tables are made by system administrators, and by people who have the "Table" permission in a role group.
 
+<!-- mv:tables -->
+**Watch the video (45 seconds)**  
+How to make a table, with suppliers as the example.
+
+<video class="mv" muted playsinline controls preload="none" poster="/media/howto/tables_en.webp" width="1280" height="720" aria-label="Custom table settings" style="max-width:100%;height:auto"><source src="/media/howto/tables_en.mp4" type="video/mp4"><track kind="captions" srclang="en" label="English" src="/docs/media/howto/tables_en.vtt"></video>
+
+<small>Voice: Kokoro (synthetic voice). Data and names on the screens are fictional.</small>
+<!-- /mv:tables -->
+
 ## How tables, columns, forms and views fit together
 A table has columns, forms and views. After you make a table, set them up in this order.
 

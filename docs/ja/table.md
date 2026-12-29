@@ -7,6 +7,15 @@ Exment では、データを「カスタムテーブル」（表）に格納し�
 - 各項目の意味を調べる場合：[設定項目の詳細](?id=設定項目の詳細)
 - 重複チェックや検索候補に表示する文言など、複数の列を使う設定：[拡張設定](?id=拡張設定)
 
+<!-- mv:tables -->
+**動画で見る（49秒）**  
+「仕入先」を例に、テーブルの作り方が分かります。
+
+<video class="mv" muted playsinline controls preload="none" poster="/media/howto/tables_ja.webp" width="1280" height="720" aria-label="カスタムテーブル設定" style="max-width:100%;height:auto"><source src="/media/howto/tables_ja.mp4" type="video/mp4"><track kind="captions" srclang="ja" label="日本語" src="/docs/media/howto/tables_ja.vtt"></video>
+
+<small>声：VOICEVOX:四国めたん（合成音声）。画面のデータと名前は架空です。</small>
+<!-- /mv:tables -->
+
 ## テーブル・列・フォーム・ビューの関係
 1 つのテーブルには、列・フォーム・ビューが関連付いています。テーブルを作成したら、次の順に設定します。
 

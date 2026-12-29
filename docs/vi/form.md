@@ -8,6 +8,15 @@ Nội dung thiết lập ở đây được áp dụng vào [màn hình form d�
 - Thu hẹp một lựa chọn khác theo giá trị đã chọn: "Thiết lập lọc liên quan" ở dưới
 - Chuyển form được dùng theo điều kiện: "Thiết lập thứ tự ưu tiên form" ở dưới
 
+<!-- mv:forms -->
+**Xem video (44 giây)**  
+Cách đổi thứ tự và vị trí các mục trên màn hình nhập.
+
+<video class="mv" muted playsinline controls preload="none" poster="/media/howto/forms_en.webp" width="1280" height="720" aria-label="Form tùy chỉnh" style="max-width:100%;height:auto"><source src="/media/howto/forms_x.mp4" type="video/mp4"><track kind="captions" srclang="vi" label="Tiếng Việt" src="/docs/media/howto/forms_vi.vtt" default></video>
+
+<small>Giọng đọc: tiếng Anh, Kokoro (giọng tổng hợp), có phụ đề tiếng Việt. Dữ liệu và tên trên màn hình là giả định.</small>
+<!-- /mv:forms -->
+
 ## Hiển thị trang
 - Ở danh sách bảng tùy chỉnh, đánh dấu bảng sẽ thiết lập rồi bấm "Cài đặt chi tiết bảng" ở góc trên bên phải.  
 ![Màn hình form tùy chỉnh](../img/form/form_grid3.png)

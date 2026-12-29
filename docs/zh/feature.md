@@ -4,6 +4,15 @@ Exment 被很多站点使用，所以新功能一开始是“不使用”。在�
 
 ※这个页面可以在 Exment v7.2.1 以后使用。
 
+<!-- mv:features -->
+**观看视频（37秒）**  
+了解如何只启用需要的功能，以及如何决定谁可以使用。
+
+<video class="mv" muted playsinline controls preload="none" poster="/media/howto/features_en.webp" width="1280" height="720" aria-label="功能管理" style="max-width:100%;height:auto"><source src="/media/howto/features_x.mp4" type="video/mp4"><track kind="captions" srclang="zh" label="简体中文" src="/docs/media/howto/features_zh.vtt" default></video>
+
+<small>语音：英语，Kokoro（合成语音），附中文字幕。画面中的数据和名称均为虚构。</small>
+<!-- /mv:features -->
+
 ## 设置页面
 以系统管理员登录，打开“管理员设置”→“功能管理”（URL 是 `/feature`）。  
 只有系统管理员可以打开这个页面。

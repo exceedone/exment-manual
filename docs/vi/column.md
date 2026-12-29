@@ -5,6 +5,15 @@
 - Có những loại cột nào: vui lòng xem "Loại cột" ở dưới.
 - Giải thích về từng mục: vui lòng xem "Chi tiết các mục nhập (chung)" và "Giải thích chi tiết các mục nhập (theo loại cột)" ở dưới.  
 
+<!-- mv:columns -->
+**Xem video (51 giây)**  
+Thêm một cột lựa chọn vào bảng khách hàng.
+
+<video class="mv" muted playsinline controls preload="none" poster="/media/howto/columns_en.webp" width="1280" height="720" aria-label="Cột tùy chỉnh" style="max-width:100%;height:auto"><source src="/media/howto/columns_x.mp4" type="video/mp4"><track kind="captions" srclang="vi" label="Tiếng Việt" src="/docs/media/howto/columns_vi.vtt" default></video>
+
+<small>Giọng đọc: tiếng Anh, Kokoro (giọng tổng hợp), có phụ đề tiếng Việt. Dữ liệu và tên trên màn hình là giả định.</small>
+<!-- /mv:columns -->
+
 ## Màn hình thiết lập
 - Ở danh sách bảng tùy chỉnh, đánh dấu 1 bảng muốn thiết lập rồi bấm "Cài đặt chi tiết bảng" ở góc trên bên phải.  
 ![Màn hình cột tùy chỉnh](../ja/img/column/column_grid4.png)

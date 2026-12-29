@@ -4,6 +4,15 @@
 
 ※本画面は、Exment v7.2.1以降で利用可能です。
 
+<!-- mv:features -->
+**動画で見る（42秒）**  
+使いたい機能だけを出す方法と、使える人の決め方が分かります。
+
+<video class="mv" muted playsinline controls preload="none" poster="/media/howto/features_ja.webp" width="1280" height="720" aria-label="機能の管理" style="max-width:100%;height:auto"><source src="/media/howto/features_ja.mp4" type="video/mp4"><track kind="captions" srclang="ja" label="日本語" src="/docs/media/howto/features_ja.vtt"></video>
+
+<small>声：VOICEVOX:四国めたん（合成音声）。画面のデータと名前は架空です。</small>
+<!-- /mv:features -->
+
 ## 設定画面
 1. システム管理者でログインし、「設定：システム」→「機能の管理」を開きます（以前のバージョンから利用しているサイトでは「管理者設定」→「機能の管理」。URLは`/feature`）。この画面を開けるのは、システム管理者だけです。
 2. 利用する機能の「使う」をONにし、「使える人」と「メニュー」を設定します。

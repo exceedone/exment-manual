@@ -8,6 +8,15 @@ Diese Seite erklärt, wie Sie eine Rollengruppe anlegen, ihre Berechtigungen fes
 
 > Bevor Sie Rollengruppen einrichten, empfehlen wir, die Seite [Überblick über Rollen und Berechtigungen in Exment](/de/permission) zu lesen.
 
+<!-- mv:roles -->
+**Als Video ansehen (49 Sekunden)**  
+So legen Sie eine Rollengruppe an und geben einen einzelnen Datensatz frei.
+
+<video class="mv" muted playsinline controls preload="none" poster="/media/howto/roles_en.webp" width="1280" height="720" aria-label="Rollengruppen und Berechtigungen" style="max-width:100%;height:auto"><source src="/media/howto/roles_x.mp4" type="video/mp4"><track kind="captions" srclang="de" label="Deutsch" src="/docs/media/howto/roles_de.vtt" default></video>
+
+<small>Sprache: Englisch, Kokoro (synthetische Stimme), mit deutschen Untertiteln. Daten und Namen sind fiktiv.</small>
+<!-- /mv:roles -->
+
 ## Schaubild der Rollengruppen
 Sie können passend zur Abteilung und Position eines Benutzers festlegen, was er tun darf.  
 Zum Beispiel weisen Sie, wie im Bild unten, die Berechtigungen pro Abteilung und Position zu.

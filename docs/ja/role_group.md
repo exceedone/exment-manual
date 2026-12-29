@@ -8,6 +8,15 @@
 
 > 役割グループを設定する前に、[役割・権限の概要](/ja/permission)で全体像をご確認ください。
 
+<!-- mv:roles -->
+**動画で見る（57秒）**  
+役割グループの作り方と、1 件だけ見せる「共有」のしかたが分かります。
+
+<video class="mv" muted playsinline controls preload="none" poster="/media/howto/roles_ja.webp" width="1280" height="720" aria-label="役割グループ・権限設定" style="max-width:100%;height:auto"><source src="/media/howto/roles_ja.mp4" type="video/mp4"><track kind="captions" srclang="ja" label="日本語" src="/docs/media/howto/roles_ja.vtt"></video>
+
+<small>声：VOICEVOX:四国めたん（合成音声）。画面のデータと名前は架空です。</small>
+<!-- /mv:roles -->
+
 ## 役割グループのイメージ図
 ユーザーの部署や役職に合わせて、操作できる内容を設定できます。  
 例えば、下図のように、部署や役職ごとに権限を割り当てます。

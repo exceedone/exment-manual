@@ -8,6 +8,15 @@
 
 > 역할 그룹을 설정하기 전에 [Exment의 역할·권한 개요](/ko/permission) 페이지를 확인하시기를 권장합니다.
 
+<!-- mv:roles -->
+**동영상으로 보기(49초)**  
+역할 그룹을 만드는 법과 한 건만 보여 주는 "공유" 방법을 알 수 있습니다.
+
+<video class="mv" muted playsinline controls preload="none" poster="/media/howto/roles_en.webp" width="1280" height="720" aria-label="역할 그룹·권한 설정" style="max-width:100%;height:auto"><source src="/media/howto/roles_x.mp4" type="video/mp4"><track kind="captions" srclang="ko" label="한국어" src="/docs/media/howto/roles_ko.vtt" default></video>
+
+<small>음성: 영어, Kokoro(합성 음성), 한국어 자막. 화면의 데이터와 이름은 가상입니다.</small>
+<!-- /mv:roles -->
+
 ## 역할 그룹의 개념도
 사용자의 부서나 직책에 맞추어 할 수 있는 일을 정할 수 있습니다.  
 예를 들어, 아래 그림처럼 부서나 직책마다 권한을 할당합니다.
