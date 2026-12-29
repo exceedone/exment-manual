@@ -1,35 +1,35 @@
 WEBVTT
 
-00:00:00.500 --> 00:00:03.577 line:56%
+00:00:00.100 --> 00:00:04.027 line:56%
 数据变化时发出通知
 
-00:00:04.577 --> 00:00:07.796 line:84% position:13% size:85% align:start
+00:00:04.177 --> 00:00:09.446 line:84% position:13% size:85% align:start
 从列表的齿轮打开
 “Notification Setting”（通知设置）。
 
-00:00:09.996 --> 00:00:11.562 line:84% position:13% size:85% align:start
+00:00:09.596 --> 00:00:13.211 line:84% position:13% size:85% align:start
 点击右上角的“New”（新建）。
 
-00:00:13.762 --> 00:00:15.021 line:84% position:13% size:85% align:start
+00:00:13.361 --> 00:00:16.671 line:84% position:13% size:85% align:start
 起一个容易明白的名称。
 
-00:00:17.021 --> 00:00:19.801 line:84% position:13% size:85% align:start
+00:00:16.821 --> 00:00:21.454 line:84% position:13% size:85% align:start
 在“Notify Trigger”
 （触发条件）中选择何时通知。
 
-00:00:21.801 --> 00:00:25.560 line:84% position:13% size:85% align:start
+00:00:21.604 --> 00:00:27.211 line:84% position:13% size:85% align:start
 勾选通知时机：创建、更新、评论等。
 
-00:00:27.760 --> 00:00:31.764 line:84% position:13% size:85% align:start
+00:00:27.361 --> 00:00:33.415 line:84% position:13% size:85% align:start
 “Notify Action”（执行动作）是通知方式。
 要在铃铛显示，选“In-system alert”。
 
-00:00:33.764 --> 00:00:36.322 line:84% position:13% size:85% align:start
+00:00:33.565 --> 00:00:37.973 line:84% position:13% size:85% align:start
 在“Notify Target”（通知对象）中选择通知谁，
 然后保存。
 
-00:00:38.522 --> 00:00:41.285 line:84% position:13% size:85% align:start
+00:00:38.123 --> 00:00:42.937 line:84% position:13% size:85% align:start
 数据变化时，通知会出现在铃铛里。
 
-00:00:43.485 --> 00:00:49.259 line:56%
+00:00:43.087 --> 00:00:51.212 line:56%
 自己的操作默认不会通知自己

@@ -1,35 +1,35 @@
 WEBVTT
 
-00:00:00.500 --> 00:00:04.455 line:56%
+00:00:00.100 --> 00:00:04.905 line:56%
 뷰를 구분해서 쓰는 법
 
-00:00:05.455 --> 00:00:07.582 line:84% position:13% size:85% align:start
+00:00:05.055 --> 00:00:09.232 line:84% position:13% size:85% align:start
 오른쪽 위의 "View"(뷰)로 보기를 전환합니다.
 
-00:00:09.782 --> 00:00:13.542 line:84% position:13% size:85% align:start
+00:00:09.382 --> 00:00:15.192 line:84% position:13% size:85% align:start
 목록은 한 줄에 한 건. 세부
 항목을 비교할 때 좋습니다.
 
-00:00:15.742 --> 00:00:20.038 line:84% position:13% size:85% align:start
+00:00:15.342 --> 00:00:21.688 line:84% position:13% size:85% align:start
 칸반은 진행 단계별 열입니다.
 건수와 합계도 위에 나옵니다.
 
-00:00:22.038 --> 00:00:25.394 line:84% position:13% size:85% align:start
+00:00:21.838 --> 00:00:27.044 line:84% position:13% size:85% align:start
 카드를 옆 열로 옮기면 데이터의 단계도 바뀝니다.
 
-00:00:27.594 --> 00:00:30.167 line:84% position:13% size:85% align:start
+00:00:27.194 --> 00:00:31.819 line:84% position:13% size:85% align:start
 캘린더는 기한이나 예정일을 볼 때 씁니다.
 
-00:00:32.367 --> 00:00:35.657 line:84% position:13% size:85% align:start
+00:00:31.969 --> 00:00:37.309 line:84% position:13% size:85% align:start
 간트 차트는 시작부터 기한까지를
 가로 막대로 보여 줍니다.
 
-00:00:37.657 --> 00:00:41.339 line:84% position:13% size:85% align:start
+00:00:37.459 --> 00:00:42.991 line:84% position:13% size:85% align:start
 세로선이 오늘입니다. 늦어진
 작업을 알아차릴 수 있습니다.
 
-00:00:43.539 --> 00:00:47.093 line:84% position:13% size:85% align:start
+00:00:43.141 --> 00:00:48.745 line:84% position:13% size:85% align:start
 합계나 건수만 보고 싶을 때는 집계 뷰도 있습니다.
 
-00:00:49.293 --> 00:00:51.135 line:56%
+00:00:48.895 --> 00:00:53.087 line:56%
 고민된다면 먼저 목록이나 칸반부터

@@ -1,35 +1,35 @@
 WEBVTT
 
-00:00:00.500 --> 00:00:04.858 line:56%
+00:00:00.100 --> 00:00:05.308 line:56%
 申请与审批
 
-00:00:05.858 --> 00:00:09.053 line:84% position:13% size:85% align:start
-通过“Current Statu
-s”（当前状态）了解进展到哪一步。
+00:00:05.458 --> 00:00:10.703 line:84% position:13% size:85% align:start
+通过“Current Status”
+（当前状态）了解进展到哪一步。
 
-00:00:11.253 --> 00:00:14.493 line:84% position:13% size:85% align:start
+00:00:10.853 --> 00:00:16.143 line:84% position:13% size:85% align:start
 申请人打开数据，点击操作按钮。
 
-00:00:16.693 --> 00:00:19.081 line:84% position:13% size:85% align:start
+00:00:16.293 --> 00:00:20.731 line:84% position:13% size:85% align:start
 确认状态的变化以及下一位处理人。
 
-00:00:21.081 --> 00:00:23.333 line:84% position:13% size:85% align:start
+00:00:20.881 --> 00:00:24.983 line:84% position:13% size:85% align:start
 如有需要说明的事项，请写在评论中。
 
-00:00:25.333 --> 00:00:27.585 line:84% position:13% size:85% align:start
+00:00:25.133 --> 00:00:29.245 line:84% position:13% size:85% align:start
 点击“Submit”（提交），申请完成。
 
-00:00:29.785 --> 00:00:34.111 line:84% position:13% size:85% align:start
+00:00:29.395 --> 00:00:35.776 line:84% position:13% size:85% align:start
 状态变为等待审批。显示锁形图标期间，无法编辑。
 
-00:00:36.311 --> 00:00:38.794 line:84% position:13% size:85% align:start
+00:00:35.926 --> 00:00:40.459 line:84% position:13% size:85% align:start
 审批人可通过右上角的数字得知轮到自己。
 
-00:00:40.994 --> 00:00:44.071 line:84% position:13% size:85% align:start
+00:00:40.609 --> 00:00:45.736 line:84% position:13% size:85% align:start
 查看内容后批准；需要修改时则退回。
 
-00:00:46.271 --> 00:00:49.515 line:84% position:13% size:85% align:start
+00:00:45.886 --> 00:00:51.178 line:84% position:13% size:85% align:start
 审批完成，何人何时处理的记录也会保留。
 
-00:00:51.715 --> 00:00:54.949 line:56%
+00:00:51.328 --> 00:00:56.912 line:56%
 轮到自己时，看右上角的数字

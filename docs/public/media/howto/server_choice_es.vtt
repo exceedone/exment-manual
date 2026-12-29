@@ -1,44 +1,44 @@
 WEBVTT
 
-00:00:00.500 --> 00:00:03.726 line:56%
+00:00:00.100 --> 00:00:04.176 line:56%
 Dónde instalar y por dónde empezar
 
-00:00:04.726 --> 00:00:06.888 line:84% position:13% size:85% align:start
+00:00:04.326 --> 00:00:08.547 line:84% position:13% size:85% align:start
 Elija el lugar según lo que quiera hacer.
 
-00:00:08.888 --> 00:00:11.935 line:84% position:13% size:85% align:start
+00:00:08.697 --> 00:00:13.594 line:84% position:13% size:85% align:start
 Para probarlo: su propio ordenador o Docker.
 
-00:00:13.935 --> 00:00:19.196 line:84% position:13% size:85% align:start
+00:00:13.744 --> 00:00:20.855 line:84% position:13% size:85% align:start
 Para publicarlo con poco
 trabajo: servidor de alquiler.
 
-00:00:21.196 --> 00:00:23.926 line:84% position:13% size:85% align:start
+00:00:21.005 --> 00:00:25.584 line:84% position:13% size:85% align:start
 En su propio servidor:
 Linux o Windows Server.
 
-00:00:25.926 --> 00:00:30.834 line:84% position:13% size:85% align:start
+00:00:25.734 --> 00:00:32.490 line:84% position:13% size:85% align:start
 En la nube: AWS o Azure. La configuración
 redundante es para usuarios avanzados.
 
-00:00:33.034 --> 00:00:35.514 line:84% position:13% size:85% align:start
+00:00:32.640 --> 00:00:37.170 line:84% position:13% size:85% align:start
 Una vez elegido, prepárelo en este orden.
 
-00:00:37.714 --> 00:00:41.813 line:84% position:13% size:85% align:start
+00:00:37.320 --> 00:00:43.473 line:84% position:13% size:85% align:start
 Primero el servidor web; luego
 composer, que instala las piezas.
 
-00:00:44.013 --> 00:00:47.310 line:84% position:13% size:85% align:start
+00:00:43.623 --> 00:00:48.970 line:84% position:13% size:85% align:start
 Cree una base de datos vacía.
 Anote el nombre y la contraseña.
 
-00:00:49.310 --> 00:00:52.758 line:84% position:13% size:85% align:start
+00:00:49.120 --> 00:00:54.418 line:84% position:13% size:85% align:start
 Instale Exment. La instalación
 fácil le guía en la pantalla.
 
-00:00:54.758 --> 00:00:58.708 line:84% position:13% size:85% align:start
+00:00:54.568 --> 00:01:00.368 line:84% position:13% size:85% align:start
 Compruebe los requisitos. Corrija lo
 que salga en rojo antes de seguir.
 
-00:01:00.908 --> 00:01:05.331 line:56%
+00:01:00.518 --> 00:01:07.291 line:56%
 Ahora, abra la guía de su lugar

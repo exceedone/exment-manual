@@ -1,0 +1,50 @@
+WEBVTT
+
+00:00:00.100 --> 00:00:05.762 line:56%
+在 Linux 服务器上安装 Exment
+
+00:00:05.912 --> 00:00:11.457 line:84% position:13% size:85% align:start
+首先安装 PHP 和 We
+b 服务器 Apache。
+
+00:00:11.607 --> 00:00:16.759 line:84% position:13% size:85% align:start
+启动 Apache。
+显示 active 就表示正在运行。
+
+00:00:16.909 --> 00:00:22.683 line:84% position:13% size:85% align:start
+在防火墙中放行 http 和 https。
+
+00:00:22.833 --> 00:00:28.059 line:84% position:13% size:85% align:start
+接下来是 composer，用来安装组件的工具。
+
+00:00:28.209 --> 00:00:34.024 line:84% position:13% size:85% align:start
+只公开 exment 里面
+的 public 文件夹。
+
+00:00:34.174 --> 00:00:38.286 line:84% position:13% size:85% align:start
+下载 Exment 并解压。
+
+00:00:38.436 --> 00:00:44.094 line:84% position:13% size:85% align:start
+设置权限。询问名称时，按两次 Enter。
+
+00:00:44.244 --> 00:00:49.664 line:84% position:13% size:85% align:start
+不要关闭 SELinux，添加本页上的设置。
+
+00:00:49.814 --> 00:00:54.874 line:84% position:13% size:85% align:start
+用浏览器打开服务器，选择语言。
+
+00:00:55.024 --> 00:01:00.389 line:84% position:13% size:85% align:start
+输入准备好的数据库的名称和密码。
+
+00:01:00.539 --> 00:01:06.286 line:84% position:13% size:85% align:start
+确认服务器设置。红色标记要先修正再继续。
+
+00:01:06.436 --> 00:01:11.622 line:84% position:13% size:85% align:start
+点击“Execute Install”，
+等待完成。
+
+00:01:11.772 --> 00:01:17.238 line:84% position:13% size:85% align:start
+完成后，用这个命令恢复权限。
+
+00:01:17.388 --> 00:01:21.491 line:56%
+能登录就完成了
