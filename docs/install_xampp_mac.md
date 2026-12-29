@@ -1,4 +1,4 @@
-# Environment construction with XAMPP
+# Environment construction with XAMPP (Mac)
 How to build an environment that runs Exment on a Mac with XAMPP.  
 XAMPP is software that installs PHP, Apache and MySQL together. We recommend it when you build a development environment from the beginning.
 

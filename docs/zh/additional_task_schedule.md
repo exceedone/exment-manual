@@ -121,21 +121,14 @@ EXMENT_DEBUG_MODE_SCHEDULE=true
 
 #### 输出的日志内容
 
-- Exment schedule debug defined.  
-→这是下面的日志输出和计划的设置完成时输出的日志。  
-→没有输出这条日志时，计划的定义或调用可能没有正确完成。请重新检查 cron 的设置或任务计划程序的设置。
+请从下表的上方开始依次确认。
 
-- Exment schedule debug everyMinute called.  
-→这是每分钟输出的日志。计划的定义正确完成时，每分钟都会输出。  
-→没有输出这条日志时，计划的定义或调用可能没有正确完成。请重新检查 cron 的设置或任务计划程序的设置。
-
-- Exment schedule debug hourly called.  
-→这是每小时 0 分输出的日志。计划的定义正确完成时，每小时都会输出。  
-它与 Exment 本来的计划命令是相同的定义。请先确认有没有输出这条日志。
-
-- Exment schedule command called.  
-→这是 Exment 的计划命令开始执行时输出的日志。输出了这条日志，说明至少计划命令已经正确执行。  
-输出了这条日志，但通知或备份没有按预想执行时，请重新检查设置值。
+| 日志 | 输出的时间 | 要确认的内容 |
+| --- | --- | --- |
+| `Exment schedule debug defined.` | 计划的定义完成时 | 没有输出时，计划可能没有被正确调用。请重新检查 cron 或任务计划程序的设置 |
+| `Exment schedule debug everyMinute called.` | 每分钟 | 同上 |
+| `Exment schedule debug hourly called.` | 每小时 0 分（与 Exment 本来的计划命令是相同的定义） | 请先确认这条日志。如果每小时都有输出，说明计划在正常运行 |
+| `Exment schedule command called.` | Exment 的计划命令开始执行时 | 输出了这条日志，但通知或备份没有按预想执行时，请重新检查通知或备份的设置值 |
 
 
 #### 注意事项

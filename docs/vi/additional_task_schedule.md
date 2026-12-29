@@ -121,21 +121,14 @@ Nếu thiết lập task schedule đúng, log sẽ được ghi mỗi phút.
 
 #### Nội dung log được xuất
 
-- Exment schedule debug defined.  
-→Là log được ghi khi đã thiết lập xong việc xuất các log bên dưới và schedule.  
-→Khi log này không được ghi, có thể việc định nghĩa hoặc gọi schedule chưa kết thúc đúng. Hãy xem lại thiết lập cron hoặc thiết lập Task Scheduler.
+Hãy kiểm tra lần lượt từ trên xuống theo bảng sau.
 
-- Exment schedule debug everyMinute called.  
-→Là log được ghi mỗi phút. Nếu việc định nghĩa schedule kết thúc đúng thì log được ghi mỗi phút.  
-→Khi log này không được ghi, có thể việc định nghĩa hoặc gọi schedule chưa kết thúc đúng. Hãy xem lại thiết lập cron hoặc thiết lập Task Scheduler.
-
-- Exment schedule debug hourly called.  
-→Là log được ghi vào phút 0 của mỗi giờ. Nếu việc định nghĩa schedule kết thúc đúng thì log được ghi mỗi giờ.  
-Có cùng định nghĩa với lệnh schedule thật của Exment. Trước tiên, hãy kiểm tra xem log này có được ghi không.
-
-- Exment schedule command called.  
-→Là log được ghi khi lệnh schedule của Exment bắt đầu chạy. Nếu log này được ghi thì ít nhất lệnh schedule đã được chạy đúng.  
-Khi log này được ghi mà thông báo hoặc sao lưu không chạy như mong muốn, hãy xem lại các giá trị thiết lập.
+| Log | Khi nào được ghi | Điều cần kiểm tra |
+| --- | --- | --- |
+| `Exment schedule debug defined.` | Khi việc định nghĩa schedule kết thúc | Nếu không được ghi, có thể schedule chưa được gọi đúng. Hãy xem lại thiết lập cron hoặc Task Scheduler |
+| `Exment schedule debug everyMinute called.` | Mỗi phút | Như trên |
+| `Exment schedule debug hourly called.` | Phút 0 của mỗi giờ (cùng định nghĩa với lệnh schedule thật của Exment) | Trước tiên hãy tìm log này. Nếu được ghi mỗi giờ thì schedule đang hoạt động đúng |
+| `Exment schedule command called.` | Khi lệnh schedule của Exment bắt đầu chạy | Khi log này được ghi mà thông báo hoặc sao lưu không chạy như mong muốn, hãy xem lại thiết lập của thông báo hoặc sao lưu |
 
 
 #### Lưu ý

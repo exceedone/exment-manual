@@ -1,4 +1,4 @@
-# 用 XAMPP 搭建环境
+# 用 XAMPP 搭建环境（Windows）
 这是用 XAMPP 在 Windows 电脑上搭建 Exment 运行环境的步骤。  
 XAMPP 是可以一次装好 PHP、Apache、MySQL 的软件。从头搭建开发用的环境时，推荐使用。
 

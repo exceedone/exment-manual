@@ -121,21 +121,14 @@ EXMENT_DEBUG_MODE_SCHEDULE=true
 
 #### 출력 로그 내용
 
-- Exment schedule debug defined.  
-→아래 로그의 출력과 스케줄의 설정이 끝났을 때 나오는 로그입니다.  
-→이 로그가 나오지 않을 때는 스케줄의 정의나 호출이 올바르게 끝나지 않았을 수 있습니다. cron의 설정이나 작업 스케줄러의 설정을 다시 살펴보십시오.
+다음 표의 위에서부터 차례로 확인하십시오.
 
-- Exment schedule debug everyMinute called.  
-→매분 나오는 로그입니다. 스케줄의 정의가 올바르게 끝났으면 매분 나옵니다.  
-→이 로그가 나오지 않을 때는 스케줄의 정의나 호출이 올바르게 끝나지 않았을 수 있습니다. cron의 설정이나 작업 스케줄러의 설정을 다시 살펴보십시오.
-
-- Exment schedule debug hourly called.  
-→매시 0분에 나오는 로그입니다. 스케줄의 정의가 올바르게 끝났으면 매시 나옵니다.  
-Exment 본래의 스케줄 명령과 같은 정의입니다. 먼저 이 로그가 나오는지 확인하십시오.
-
-- Exment schedule command called.  
-→Exment의 스케줄 명령이 실행을 시작했을 때 나오는 로그입니다. 이 로그가 나오면 적어도 스케줄 명령은 올바르게 실행되고 있습니다.  
-이 로그가 나오는데도 알림이나 백업이 생각대로 실행되지 않을 때는 설정값을 다시 살펴보십시오.
+| 로그 | 나오는 때 | 확인할 것 |
+| --- | --- | --- |
+| `Exment schedule debug defined.` | 스케줄의 정의가 끝났을 때 | 나오지 않으면 스케줄이 올바르게 호출되지 않았을 수 있습니다. cron이나 작업 스케줄러의 설정을 다시 살펴보십시오 |
+| `Exment schedule debug everyMinute called.` | 매분 | 위와 같음 |
+| `Exment schedule debug hourly called.` | 매시 0분(Exment 본래의 스케줄 명령과 같은 정의) | 먼저 이 로그를 확인하십시오. 매시 나오면 스케줄은 올바르게 작동하고 있습니다 |
+| `Exment schedule command called.` | Exment의 스케줄 명령이 실행을 시작했을 때 | 이 로그가 나오는데도 알림이나 백업이 생각대로 실행되지 않으면 알림이나 백업의 설정값을 다시 살펴보십시오 |
 
 
 #### 주의점

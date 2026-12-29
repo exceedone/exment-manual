@@ -1,4 +1,4 @@
-# Montaje del entorno con XAMPP
+# Montaje del entorno con XAMPP (Mac)
 Estos son los pasos para crear, con XAMPP, un entorno donde funcione Exment en un Mac.  
 XAMPP es un programa que instala PHP, Apache y MySQL de una vez. Lo recomendamos para crear desde cero un entorno de desarrollo.
 

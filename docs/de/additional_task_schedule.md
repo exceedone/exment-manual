@@ -121,21 +121,14 @@ Wenn der Aufgabenplan richtig eingestellt ist, erscheint jede Minute ein Log.
 
 #### Inhalt der ausgegebenen Logs
 
-- Exment schedule debug defined.  
-→Dieses Log erscheint, wenn die Ausgabe der Logs unten und die Einstellung des Zeitplans abgeschlossen sind.  
-→Wenn dieses Log nicht erscheint, sind die Definition oder der Aufruf des Zeitplans möglicherweise nicht richtig abgeschlossen. Prüfen Sie die Einstellungen von cron oder der Aufgabenplanung.
+Prüfen Sie die Logs in der Reihenfolge der Tabelle von oben nach unten.
 
-- Exment schedule debug everyMinute called.  
-→Dieses Log erscheint jede Minute. Wenn die Definition des Zeitplans richtig abgeschlossen ist, erscheint es jede Minute.  
-→Wenn dieses Log nicht erscheint, sind die Definition oder der Aufruf des Zeitplans möglicherweise nicht richtig abgeschlossen. Prüfen Sie die Einstellungen von cron oder der Aufgabenplanung.
-
-- Exment schedule debug hourly called.  
-→Dieses Log erscheint zu jeder vollen Stunde (Minute 0). Wenn die Definition des Zeitplans richtig abgeschlossen ist, erscheint es jede Stunde.  
-Es hat dieselbe Definition wie der eigentliche Zeitplan-Befehl von Exment. Prüfen Sie zuerst, ob dieses Log erscheint.
-
-- Exment schedule command called.  
-→Dieses Log erscheint, wenn der Zeitplan-Befehl von Exment mit der Ausführung beginnt. Wenn dieses Log erscheint, wird zumindest der Zeitplan-Befehl richtig ausgeführt.  
-Wenn dieses Log erscheint, Benachrichtigung oder Sicherung aber nicht wie erwartet laufen, prüfen Sie die Einstellungswerte.
+| Log | Wann es erscheint | Was Sie prüfen |
+| --- | --- | --- |
+| `Exment schedule debug defined.` | Wenn die Definition des Zeitplans abgeschlossen ist | Wenn es nicht erscheint, wird der Zeitplan möglicherweise nicht richtig aufgerufen. Prüfen Sie die Einstellungen von cron oder der Aufgabenplanung |
+| `Exment schedule debug everyMinute called.` | Jede Minute | Wie oben |
+| `Exment schedule debug hourly called.` | Zu jeder vollen Stunde (dieselbe Definition wie der eigentliche Zeitplan-Befehl von Exment) | Suchen Sie zuerst dieses Log. Wenn es jede Stunde erscheint, arbeitet der Zeitplan richtig |
+| `Exment schedule command called.` | Wenn der Zeitplan-Befehl von Exment mit der Ausführung beginnt | Wenn dieses Log erscheint, Benachrichtigungen oder Sicherungen aber nicht wie erwartet laufen, prüfen Sie deren Einstellungen |
 
 
 #### Hinweise

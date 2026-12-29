@@ -121,21 +121,14 @@ If the task schedule is set correctly, a log is written every minute.
 
 #### Contents of the logs
 
-- Exment schedule debug defined.  
-→ This log is written when the output of the logs below and the setting of the schedule are finished.  
-→ If this log is not written, the definition or the call of the schedule may not have finished correctly. Review the cron settings or the Task Scheduler settings.
+Check them from the top of this table.
 
-- Exment schedule debug everyMinute called.  
-→ This log is written every minute. If the definition of the schedule finished correctly, it is written every minute.  
-→ If this log is not written, the definition or the call of the schedule may not have finished correctly. Review the cron settings or the Task Scheduler settings.
-
-- Exment schedule debug hourly called.  
-→ This log is written at minute 0 of every hour. If the definition of the schedule finished correctly, it is written every hour.  
-It has the same definition as the real schedule command of Exment. First check whether this log is written.
-
-- Exment schedule command called.  
-→ This log is written when the schedule command of Exment starts to run. If this log is written, at least the schedule command runs correctly.  
-If this log is written but notifications or backups do not run as you expect, review the setting values.
+| Log | When it is written | What to check |
+| --- | --- | --- |
+| `Exment schedule debug defined.` | When the definition of the schedule is finished | If it is not written, the schedule may not be called correctly. Review the settings of cron or the Task Scheduler |
+| `Exment schedule debug everyMinute called.` | Every minute | Same as above |
+| `Exment schedule debug hourly called.` | At minute 0 of every hour (the same definition as the real schedule command of Exment) | Look for this log first. If it is written every hour, the schedule works correctly |
+| `Exment schedule command called.` | When the schedule command of Exment starts to run | If this log is written but notifications or backups do not run as you expect, review the settings of the notifications or backups |
 
 
 #### Notes

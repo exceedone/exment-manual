@@ -121,21 +121,14 @@ Si la programación de tareas está bien configurada, aparece un registro cada m
 
 #### Contenido de los registros
 
-- Exment schedule debug defined.  
-→Es el registro que aparece cuando terminan la salida de los registros de abajo y la configuración de la programación.  
-→Si no aparece este registro, puede que la definición o la llamada de la programación no hayan terminado bien. Revise la configuración de cron o del Programador de tareas.
+Compruébelos en orden, desde la parte superior de la tabla.
 
-- Exment schedule debug everyMinute called.  
-→Es el registro que aparece cada minuto. Si la definición de la programación ha terminado bien, aparece cada minuto.  
-→Si no aparece este registro, puede que la definición o la llamada de la programación no hayan terminado bien. Revise la configuración de cron o del Programador de tareas.
-
-- Exment schedule debug hourly called.  
-→Es el registro que aparece en el minuto 0 de cada hora. Si la definición de la programación ha terminado bien, aparece cada hora.  
-Tiene la misma definición que el comando de programación real de Exment. Primero compruebe si aparece este registro.
-
-- Exment schedule command called.  
-→Es el registro que aparece cuando el comando de programación de Exment empieza a ejecutarse. Si aparece este registro, al menos el comando de programación se ejecuta bien.  
-Si aparece este registro pero las notificaciones o la copia de seguridad no se ejecutan como esperaba, revise los valores de configuración.
+| Registro | Cuándo aparece | Qué comprobar |
+| --- | --- | --- |
+| `Exment schedule debug defined.` | Cuando termina la definición de la programación | Si no aparece, puede que la programación no se llame bien. Revise la configuración de cron o del Programador de tareas |
+| `Exment schedule debug everyMinute called.` | Cada minuto | Igual que arriba |
+| `Exment schedule debug hourly called.` | En el minuto 0 de cada hora (la misma definición que el comando de programación real de Exment) | Busque primero este registro. Si aparece cada hora, la programación funciona bien |
+| `Exment schedule command called.` | Cuando el comando de programación de Exment empieza a ejecutarse | Si aparece este registro pero las notificaciones o las copias de seguridad no se ejecutan como esperaba, revise su configuración |
 
 
 #### Puntos de atención
