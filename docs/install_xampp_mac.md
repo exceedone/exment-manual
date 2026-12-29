@@ -40,7 +40,6 @@ Go in this order.
 ![XAMPP installation screen](img/xampp_mac/xampp_mac1.png)
 
 3. Proceed with the installation of XAMPP.  
-![XAMPP installation screen](img/xampp_mac/xampp_mac2.png)
 
 4. On the screen for selecting the XAMPP components, check both and press Next.  
 ![XAMPP installation screen](img/xampp_mac/xampp_mac3.png)
@@ -123,7 +122,6 @@ So we strongly recommend the settings that prevent this problem. Set them with t
 </figure>
 
 1. Create the folder "local" in the folder "/Applications/XAMPP".  
-![XAMPP installation screen](img/xampp_mac/xampp_mac9.png)
 
 2. Open "/Applications/XAMPP/xamppfiles/etc/extra/httpd-xampp.conf".
 

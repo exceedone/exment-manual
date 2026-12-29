@@ -155,7 +155,7 @@ Tải và cài PHP
     ```
     php -v
     ```
-    ![Chạy PHP](../img/iis/iis_php01.png)
+    Nếu hiện phiên bản như "PHP 8.x.x (cli)" là đã chạy được PHP
 
     Nếu gặp lỗi không tìm thấy runtime Visual C++ 14.0, hãy tải và cài Visual C++ Redistributable Package cho Visual Studio 2015, 2017 và 2019 (vc_redist.x64.exe) từ [The latest supported Visual C++ downloads](https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist)  
     ![vc_redist](../img/iis/VCredist_01.png)
@@ -180,15 +180,14 @@ Cài MySQL dùng cho Exment và cấu hình ban đầu
    ![Tải về](../img/iis/iis_mysql03.png)
 5. Khi \[Login Now or Sign Up for a free account.\] hiện ra, bấm \[No thanks, just start my download.\] ở dưới cùng. Việc tải về bắt đầu
 6. Bấm chuột phải vào tệp ZIP đã tải để mở Properties, đánh dấu "Unblock" ở \[Security\] trong tab \[General\] rồi bấm \[OK\]  
-   ![Unblock](../img/iis/iis_mysql04.png)
 7. Giải nén nội dung tệp ZIP vào một thư mục thích hợp (ví dụ C:\MySQL)
 8. Khởi động Command Prompt với quyền quản trị và chuyển đến thư mục mysql-8.4.xx-winx64\bin trong thư mục đã giải nén tệp ZIP
-   ![Chuyển thư mục hiện tại](../img/iis/iis_mysql05.png)
+   Ví dụ: `cd C:\MySQL\mysql-8.4.xx-winx64\bin`
 9.  Chạy lệnh sau để khởi tạo MySQL
     ```
     mysqld --initialize
     ```
-    ![Khởi tạo MySQL](../img/iis/iis_mysql06.png)
+    Nếu không hiện gì và dấu nhắc lệnh xuất hiện trở lại thì việc khởi tạo đã xong
 
     Nếu gặp lỗi không tìm thấy runtime Visual C++ 12.0, hãy xem [The latest supported Visual C++ downloads](https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist), rồi tải và cài bản tiếng Nhật (Japanese) của Microsoft Visual C++ Redistributable Package cho Visual Studio 2013 (vc_redist.x64.exe) từ \[Update for Visual C++ 2013 Redistributable Package\](https://support.microsoft.com/ja-jp/help/4032938/update-for-visual-c-2013-redistributable-package)  
     ![vc_redist](../img/iis/VCredist_02.png)
@@ -196,24 +195,22 @@ Cài MySQL dùng cho Exment và cấu hình ban đầu
     ```
     mysqld --console
     ```
-    ![Khởi động MySQL](../img/iis/iis_mysql07.png)
 11. Nhấn Ctrl + C để tạm dừng MySQL
 12. Cài MySQL thành dịch vụ của Windows. Khi cài thành dịch vụ, MySQL được tự động chạy khi Windows khởi động
     ```
     mysqld --install
     ```
-    ![Cài dịch vụ](../img/iis/iis_mysql08.png)
+    Khi hiện "Service successfully installed." là xong
 13. Để khởi động MySQL ngay, chạy lệnh sau
     ```
     net start mysql
     ```
-    ![Bắt đầu dịch vụ](../img/iis/iis_mysql09.png)
+    Khi hiện thông báo dịch vụ MySQL đã được khởi động thì MySQL đang chạy
 14. Xem giá trị ban đầu của mật khẩu quản trị (root) để dùng MySQL  
     Nếu thư mục đã giải nén MySQL là C:\MySQL, trong C:\MySQL\mysql-8.4.xx-winx64\data có tệp có phần mở rộng .err; hãy mở tệp này bằng trình soạn thảo văn bản như Notepad  
     > Trong hình dưới, tên tệp là ExmentServer2.err  
     ![Tệp err](../img/iis/iis_mysql10.png)
-15. Gần đầu tệp có dòng ghi "\[Note\] A temporary password is generated for root@localhost:" (gạch chân đỏ trong hình dưới). Chuỗi ký tự ghi sau đó (trong hình dưới là 1fyr*IXeC2%w) là mật khẩu ban đầu. Hãy ghi lại mật khẩu này
-    ![Mật khẩu ban đầu](../img/iis/iis_mysql11.png)
+15. Gần đầu tệp có dòng ghi "\[Note\] A temporary password is generated for root@localhost:". Chuỗi ký tự ghi sau đó là mật khẩu ban đầu. Hãy ghi lại mật khẩu này
 16. Quay lại Command Prompt với quyền quản trị, chạy lệnh sau để thiết lập ban đầu cho MySQL
     ```
     mysql_secure_installation
@@ -294,7 +291,6 @@ Cài công cụ quản lý thư viện PHP (Composer) mà Exment cần
    ![Trang tải Composer](../img/iis/iis_composer01.png)
 2.  Chạy Composer-Setup.exe đã tải
 3.  Chọn "Install for all users"  
-   ![Cài Composer](../img/iis/iis_composer02.png)
 4.  Không đánh dấu "Developer Mode" và tiếp tục  
    ![Cài Composer](../img/iis/iis_composer03.png)
 5. Kiểm tra rằng đường dẫn PHP hiển thị ở "Setting Check" là đúng rồi tiếp tục  
@@ -306,9 +302,7 @@ Cài công cụ quản lý thư viện PHP (Composer) mà Exment cần
 8. Màn hình xác nhận hiện ra, bấm \[Install\]  
    ![Cài Composer](../img/iis/iis_composer07.png)
 9. Khi "Information" hiện ra, cứ tiếp tục  
-    ![Cài Composer](../img/iis/iis_composer08.png)
 10. Bấm \[Finish\] để hoàn tất  
-    ![Cài Composer](../img/iis/iis_composer09.png)
 
 ### Tải Exment và chuẩn bị chạy
 
@@ -350,9 +344,8 @@ Cài công cụ quản lý thư viện PHP (Composer) mà Exment cần
 
 1. Tải tệp zip của Exment (exment.zip) từ trang các bước cài đặt Exment ([https://exment.net/docs/#/vi/quickstart](https://exment.net/docs/#/vi/quickstart))
 2. Bấm chuột phải vào tệp ZIP đã tải để mở Properties, đánh dấu "Unblock" ở \[Security\] trong tab \[General\] rồi bấm \[OK\]  
-   ![Unblock](../img/iis/iis_exment01.png)
 3. Giải nén nội dung thư mục exment trong tệp ZIP vào một thư mục thích hợp (ví dụ C:\exment)  
-   ![Giải nén Exment](../img/iis/iis_exment02.png)  
+   Nếu ngay bên dưới C:\exment có các thư mục như app, config, public, storage, vendor thì đã giải nén đúng  
    **Tuyệt đối không giải nén ngay bên dưới thư mục "inetpub\wwwroot". Các tệp thiết lập có ghi giá trị thiết lập cơ sở dữ liệu, mật khẩu email, v.v. sẽ bị nhìn thấy từ bên ngoài, dẫn đến rò rỉ thông tin nghiêm trọng**
 4. Tạo virtual directory  
    Mở Internet Information Services (IIS) Manager, ở pane \[Connections\] mở rộng \[(tên máy chủ)\] - \[Sites\], bấm chuột phải vào \[Default Web Site\] rồi chọn \[Add Virtual Directory\]  
@@ -404,8 +397,6 @@ Cài công cụ quản lý thư viện PHP (Composer) mà Exment cần
     Cấp quyền ghi cho người dùng chạy IIS (IIS_IUSRS) đối với thư mục đã giải nén ZIP của Exment và đã cấu hình virtual directory  
     > Trong ví dụ là C:\exment
     
-    ![Mở thư mục](../img/iis/iis_s19.png)
-
 16. Thêm quyền truy cập ghi vào thư mục exment cho người dùng chạy IIS (IIS_IUSRS)
     1. Bấm chuột phải vào thư mục exment và chọn \[Properties\]
     2. Mở tab \[Security\] và bấm \[Edit\]
@@ -438,16 +429,22 @@ Khi biết được quyền truy cập tối thiểu, phần này sẽ được 
     Trang cài đặt của Exment hiện ra.
 > Exment không hỗ trợ hiển thị trên Internet Explorer. Hãy dùng Chrome hoặc Microsoft Edge để truy cập Exment
 
-   1. Kiểm tra Language và Timezone (trong ví dụ, Language là \[日本語\], Timezone là \[(GMT+09:00)日本\]) rồi bấm \[subumit\]
-   ![Các bước cài đặt](../img/iis/iis_s22.png)
+   1. Kiểm tra Language và Timezone (trong ví dụ, Language là \[English\], Timezone là \[(GMT+09:00) 日本\]) rồi bấm \[Next\] (tùy ngôn ngữ hiển thị, nút là \[Tiếp\] hoặc \[次へ\])
+   ![Các bước cài đặt](../img/iis/iis_s22.webp)
 
-   2. Nhập các thiết lập về cơ sở dữ liệu đã tạo rồi bấm \[Gửi\]
+   2. Nhập các thiết lập về cơ sở dữ liệu đã tạo rồi bấm \[Tiếp\]
    > Trong ví dụ: <br />Cơ sở dữ liệu \[exment_database\] <br />Tên người dùng \[exment_user\] <br />Mật khẩu \[M!p3~S$W7fLm\] 
 
-   ![Các bước cài đặt](../img/iis/iis_s23.png)
+   ![Các bước cài đặt](../img/iis/iis_s23.webp)
 
-   3. Bấm \[Thực hiện cài đặt\]  
-   ![Các bước cài đặt](../img/iis/iis_s24.png)
+   3. Ở màn hình "Kiểm tra yêu cầu hệ thống", xem kết quả rồi bấm \[Tiếp\]  
+   Nếu có lỗi (✗), bạn không sang được màn hình tiếp theo. Hãy sửa lỗi rồi kiểm tra lại.  
+   Nếu chỉ có cảnh báo (⚠), màn hình hiện "Có mục đang ở trạng thái cảnh báo. Bạn có chắc chắn muốn tiếp tục cài đặt không?". Hãy đọc nội dung cảnh báo, nếu không có vấn đề thì bấm \[OK\].  
+   Giải thích từng mục có ở [Kiểm tra yêu cầu hệ thống](/vi/server?id=kiểm-tra-yêu-cầu-hệ-thống)
+
+   4. Bấm \[Thực hiện cài đặt\]  
+   ![Các bước cài đặt](../img/iis/iis_s24.webp)
+   Màn hình chuyển sang "Đang cài đặt" và hiển thị tiến độ.  
    Nếu cài đặt hoàn tất bình thường, màn hình thiết lập ban đầu của Exment sẽ hiện ra.  
    Về thiết lập ban đầu, vui lòng xem [tại đây](/vi/first_setting?id=màn-hình-thiết-lập-ban-đầu).
 
@@ -458,7 +455,6 @@ Khi biết được quyền truy cập tối thiểu, phần này sẽ được 
    2. Mở tab \[Security\] và bấm \[Edit\]
    3. Chọn \[IIS_IUSRS\] ở ô \[Group or user names\]
    4. Bấm \[Check Names\] ở \[Permissions\], rồi bỏ đánh dấu \[Allow\] của \[Write\] ở ô \[Permissions\]
-   ![Sửa quyền truy cập](../img/iis/iis_s25.png)
    5. Bấm \[OK\] 2 lần để đóng Properties   
 
 19.  Thêm quyền truy cập ghi cho một số thư mục. Các thư mục và tệp cần thêm như sau.
@@ -485,7 +481,6 @@ Ví dụ dưới đây là các bước thêm quyền cho thư mục storage.
    5. Khi phần hiển thị đổi thành (tên máy tính)\IIS_IUSRS, bấm \[OK\]  
        ![Thêm người dùng](../img/iis/iis_s20_1.png)
    6. Màn hình quay lại \[Permissions for storage\]; bấm IIS_IUSRS ở ô \[Group or user names\], rồi đánh dấu \[Allow\] của \[Write\] ở ô \[Permissions\]  
-    ![Sửa quyền truy cập](../img/iis/iis_s26.png)
    7. Bấm \[OK\] 2 lần để đóng Properties
 
 20.  Để lưu tạm được các tệp tải lên, thêm quyền truy cập ghi cho thư mục đã chỉ định ở upload_tmp_dir của php.ini
@@ -497,7 +492,6 @@ Ví dụ dưới đây là các bước thêm quyền cho thư mục storage.
    5. Khi phần hiển thị đổi thành (tên máy tính)\IIS_IUSRS, bấm \[OK\]  
        ![Thêm người dùng](../img/iis/iis_s20_1.png)
    6. Màn hình quay lại \[Permissions for Temp\]; bấm IIS_IUSRS ở ô \[Group or user names\], rồi đánh dấu \[Allow\] của \[Write\] ở ô \[Permissions\]  
-    ![Sửa quyền truy cập](../img/iis/iis_s27.png)
    7. Bấm \[OK\] 2 lần để đóng Properties
 
    > Về thiết lập ban đầu sau khi cài đặt, vui lòng xem [tại đây](/vi/first_setting?id=màn-hình-thiết-lập-ban-đầu)

@@ -39,7 +39,6 @@ XAMPP 是可以一次装好 PHP、Apache、MySQL 的软件。从头搭建开发�
 ![XAMPP 安装页面](../img/xampp/xampp_win.png)
 
 3. 继续安装 XAMPP。  
-![XAMPP 安装页面](../img/xampp/xampp1.png)
 
 4. 中途会出现选择 XAMPP 组件的页面。选择 Apache、MySQL。  
 “phpMyAdmin”也要勾选。  
@@ -133,7 +132,6 @@ EXMENT_MYSQL_BIN_DIR="C:/xampp/mysql/bin"
 </figure>
 
 1. 在文件夹“C:\xampp”中创建文件夹“local”。  
-![子域名设置](../img/xampp/subdomain1.png)
 
 2. 打开"C:\xampp\apache\conf\extra\httpd-vhosts.conf"。
 

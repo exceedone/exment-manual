@@ -118,7 +118,7 @@ Wählen Sie unter „Mitgliedschaft in Datenbankrolle“ Folgendes.
 - Klicken Sie im „SQL Server-Konfigurations-Manager“ mit der rechten Maustaste auf „TCP/IP“ und dann auf „Eigenschaften“.  
 Öffnen Sie danach die Registerkarte „IP-Adressen“ und prüfen Sie ganz unten den Wert von „Dynamische TCP-Ports“. (Sie brauchen ihn später in den Datenbankeinstellungen von Exment.)  
 ![SQL Server-Installation](../img/database/sqlserver9.png)  
-![SQL Server-Installation](../img/database/sqlserver10.png)  
+![SQL Server-Installation](../img/database/sqlserver_tcpip.png)  
 
 
 ## Verbindung prüfen

@@ -118,7 +118,7 @@ https://docs.microsoft.com/en-us/sql/ssms/download-sql-server-management-studio-
 - 在“SQL Server 配置管理器”中，右键点击“TCP/IP”，点击“属性”。  
 然后打开“IP 地址”选项卡，确认最下面的“TCP 动态端口”的值。（之后在 Exment 的数据库设置中使用。）  
 ![安装 SQL Server](../img/database/sqlserver9.png)  
-![安装 SQL Server](../img/database/sqlserver10.png)  
+![安装 SQL Server](../img/database/sqlserver_tcpip.png)  
 
 
 ## 连接确认

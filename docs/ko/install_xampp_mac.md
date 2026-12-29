@@ -40,7 +40,6 @@ XAMPP는 PHP·Apache·MySQL을 한꺼번에 설치할 수 있는 소프트웨어
 ![XAMPP 설치 화면](../img/xampp_mac/xampp_mac1.png)
 
 3. XAMPP 설치를 진행합니다.  
-![XAMPP 설치 화면](../img/xampp_mac/xampp_mac2.png)
 
 4. XAMPP의 구성 요소를 선택하는 화면에서는 둘 다 체크하고 Next를 누릅니다.  
 ![XAMPP 설치 화면](../img/xampp_mac/xampp_mac3.png)
@@ -123,7 +122,6 @@ http://localhost/phpmyadmin/index.php
 </figure>
 
 1. 폴더 "/Applications/XAMPP"에 폴더 "local"을 만듭니다.  
-![XAMPP 설치 화면](../img/xampp_mac/xampp_mac9.png)
 
 2. "/Applications/XAMPP/xamppfiles/etc/extra/httpd-xampp.conf"를 엽니다.
 

@@ -118,7 +118,7 @@ https://docs.microsoft.com/ko-kr/sql/ssms/download-sql-server-management-studio-
 - "SQL Server 구성 관리자"에서 "TCP/IP"를 마우스 오른쪽 버튼으로 클릭하고 "속성"을 클릭합니다.  
 그런 다음 "IP 주소" 탭을 열고 맨 아래의 "TCP 동적 포트" 값을 확인합니다. (나중에 Exment의 데이터베이스 설정에서 사용합니다.)  
 ![SQL Server 설치](../img/database/sqlserver9.png)  
-![SQL Server 설치](../img/database/sqlserver10.png)  
+![SQL Server 설치](../img/database/sqlserver_tcpip.png)  
 
 
 ## 연결 확인

@@ -155,7 +155,7 @@ Windows Server 的管理、创建数据库、命令等一般的 IT 知识没有�
     ```
     php -v
     ```
-    ![运行 PHP](../img/iis/iis_php01.png)
+    如果显示“PHP 8.x.x (cli)”这样的版本，就说明 PHP 可以运行
 
     出现找不到 Visual C++ 14.0 运行库的错误时，请从[最新支持的 Visual C++ 下载
 ](https://learn.microsoft.com/zh-cn/cpp/windows/latest-supported-vc-redist)下载并安装适用于 Visual Studio 2015、2017 和 2019 的 Visual C++ 可再发行程序包 (vc_redist.x64.exe)  
@@ -181,15 +181,14 @@ Windows Server 的管理、创建数据库、命令等一般的 IT 知识没有�
    ![下载](../img/iis/iis_mysql03.png)
 5. 显示 \[Login Now or Sign Up for a free account.\] 时，单击最下面的 \[No thanks, just start my download.\]。下载开始
 6. 右键单击下载的 ZIP 文件，显示属性，勾选 \[常规\] 选项卡的\[安全\] 中的“解除锁定”，单击 \[确定\]  
-   ![解除锁定](../img/iis/iis_mysql04.png)
 7. 把 ZIP 文件的内容解压到合适的文件夹（例 C:\MySQL）
 8. 启动管理员命令提示符，移动到解压 ZIP 文件的文件夹中的 mysql-8.4.xx-winx64\bin 文件夹
-   ![移动当前目录](../img/iis/iis_mysql05.png)
+   例：`cd C:\MySQL\mysql-8.4.xx-winx64\bin`
 9.  执行下面的命令，初始化 MySQL
     ```
     mysqld --initialize
     ```
-    ![初始化 MySQL](../img/iis/iis_mysql06.png)
+    如果什么都不显示并回到等待输入的状态，初始化就完成了
 
     出现找不到 Visual C++ 12.0 运行库的错误时，请参考[最新支持的 Visual C++ 下载
 ](https://learn.microsoft.com/zh-cn/cpp/windows/latest-supported-vc-redist)，从 \[Update for Visual C++ 2013 Redistributable Package\](https://support.microsoft.com/help/4032938/update-for-visual-c-2013-redistributable-package) 下载并安装与您的 Windows 语言相同的（本例中是日语版 (Japanese)）适用于 Visual Studio 2013 的 Microsoft Visual C++ 可再发行程序包 (vc_redist.x64.exe)  
@@ -198,24 +197,22 @@ Windows Server 的管理、创建数据库、命令等一般的 IT 知识没有�
     ```
     mysqld --console
     ```
-    ![启动 MySQL](../img/iis/iis_mysql07.png)
 11. 按 Ctrl + C，暂时停止 MySQL
 12. 把 MySQL 安装为 Windows 的服务。安装为服务后，Windows 启动时会自动运行 MySQL
     ```
     mysqld --install
     ```
-    ![安装服务](../img/iis/iis_mysql08.png)
+    显示“Service successfully installed.”就完成了
 13. 为了马上启动 MySQL，执行下面的命令
     ```
     net start mysql
     ```
-    ![启动服务](../img/iis/iis_mysql09.png)
+    显示 MySQL 服务已启动的消息，就说明已经启动
 14. 确认使用 MySQL 所需的管理员 (root) 密码的初始值  
     解压 MySQL 的文件夹是 C:\MySQL 时，C:\MySQL\mysql-8.4.xx-winx64\data 中有扩展名为 .err 的文件，请用记事本等文本编辑器打开它  
     > 下图中的文件名是 ExmentServer2.err  
     ![err 文件](../img/iis/iis_mysql10.png)
-15. 文件开头附近有一行写着 "\[Note\] A temporary password is generated for root@localhost:" (下图的红色下划线)。写在它后面的字符串 (下图中是 1fyr*IXeC2%w) 就是初始密码。请记下这个密码
-    ![初始密码](../img/iis/iis_mysql11.png)
+15. 文件开头附近有一行写着 "\[Note\] A temporary password is generated for root@localhost:"。写在它后面的字符串就是初始密码。请记下这个密码
 16. 回到管理员命令提示符，执行下面的命令，进行 MySQL 的初始设置
     ```
     mysql_secure_installation
@@ -296,7 +293,6 @@ Windows Server 的管理、创建数据库、命令等一般的 IT 知识没有�
    ![Composer 的下载页面](../img/iis/iis_composer01.png)
 2.  运行下载的 Composer-Setup.exe
 3.  选择 "Install for all users"  
-   ![安装 Composer](../img/iis/iis_composer02.png)
 4.  不勾选 "Developer Mode"，继续下一步  
    ![安装 Composer](../img/iis/iis_composer03.png)
 5. 确认 "Setting Check" 中显示的 PHP 路径正确，继续下一步  
@@ -308,9 +304,7 @@ Windows Server 的管理、创建数据库、命令等一般的 IT 知识没有�
 8. 会显示确认页面，请单击 \[Install\]  
    ![安装 Composer](../img/iis/iis_composer07.png)
 9. 显示 "Information" 时，直接继续下一步  
-    ![安装 Composer](../img/iis/iis_composer08.png)
 10. 单击 \[Finish\] 完成  
-    ![安装 Composer](../img/iis/iis_composer09.png)
 
 ### 下载 Exment 和运行准备
 
@@ -352,9 +346,8 @@ Windows Server 的管理、创建数据库、命令等一般的 IT 知识没有�
 
 1. 从 Exment 安装步骤的页面 ([https://exment.net/docs/#/zh/quickstart](https://exment.net/docs/#/zh/quickstart)) 下载 Exment zip 文件 (exment.zip)
 2. 右键单击下载的 ZIP 文件，显示属性，勾选 \[常规\] 选项卡的\[安全\] 中的“解除锁定”，单击 \[确定\]  
-   ![解除锁定](../img/iis/iis_exment01.png)
 3. 把 ZIP 文件中 exment 文件夹的内容解压到合适的文件夹（例 C:\exment）  
-   ![解压 Exment](../img/iis/iis_exment02.png)  
+   如果 C:\exment 的正下方有 app、config、public、storage、vendor 等文件夹，就说明解压正确  
    **绝对不要解压到“inetpub\wwwroot”文件夹的正下方。写有数据库设置值、邮件密码等的设置文件会从外部看到，造成严重的信息泄露**
 4. 创建虚拟目录  
    打开 Internet Information Services (IIS)管理器，在 \[连接\] 窗格中依次展开 \[(服务器名)\] - \[网站\]，右键单击 \[Default Web Site\]，选择 \[添加虚拟目录\]  
@@ -408,8 +401,6 @@ Windows Server 的管理、创建数据库、命令等一般的 IT 知识没有�
     给解压 Exment 的 ZIP 并配置了虚拟目录的文件夹，赋予 IIS 的运行用户 (IIS_IUSRS) 写入权限  
     > 例子中是 C:\exment
     
-    ![打开文件夹](../img/iis/iis_s19.png)
-
 16. 给 IIS 运行用户 (IIS_IUSRS) 添加对 exment 文件夹的写入访问权限
     1. 右键单击 exment 文件夹，选择 \[属性\]
     2. 打开 \[安全\] 选项卡，单击 \[编辑\]
@@ -442,16 +433,22 @@ Windows Server 的管理、创建数据库、命令等一般的 IT 知识没有�
     会显示 Exment 的安装页面。
 > Exment 不支持在 Internet Explorer 中显示。访问 Exment 时请使用 Chrome 或 Microsoft Edge
 
-   1. 确认 Language 和 Timezone（例子中 Language 是 \[日本語\]（日语），Timezone 是 \[(GMT+09:00)日本\]），单击 \[提交\]
-   ![安装步骤](../img/iis/iis_s22.png)
+   1. 确认 Language 和 Timezone（例子中 Language 是 \[English\]，Timezone 是 \[(GMT+09:00) 日本\]），单击 \[Next\]（根据显示的语言，也可能是 \[下一步\] 或 \[次へ\]）
+   ![安装步骤](../img/iis/iis_s22.webp)
 
-   2. 输入已创建的数据库的相关设置，单击\[提交\]
+   2. 输入已创建的数据库的相关设置，单击\[下一步\]
    > 例子中，<br />数据库\[exment_database\] <br />用户名\[exment_user\] <br />密码\[M!p3~S$W7fLm\] 
 
-   ![安装步骤](../img/iis/iis_s23.png)
+   ![安装步骤](../img/iis/iis_s23.webp)
 
-   3. 单击 \[执行安装\]  
-   ![安装步骤](../img/iis/iis_s24.png)
+   3. 在“检查系统要求”页面查看结果，单击 \[下一步\]  
+   有错误（✗）时，不能进入下一个页面。请修改后再次检查。  
+   只有警告（⚠）时，会显示“有项目处于警告状态。确定要继续安装吗？”。请查看内容，没有问题就单击 \[OK\]。  
+   各项目的说明请看[服务器设置](/zh/server)
+
+   4. 单击 \[执行安装\]  
+   ![安装步骤](../img/iis/iis_s24.webp)
+   页面会变为“正在安装”，并显示进度。  
    安装正常完成时，会显示 Exment 初始设置页面。  
    初始设置请看[初始设置](/zh/first_setting)。
 
@@ -462,7 +459,6 @@ Windows Server 的管理、创建数据库、命令等一般的 IT 知识没有�
    2. 打开 \[安全\] 选项卡，单击 \[编辑\]
    3. 在 \[组或用户名\] 栏中选择 \[IIS_IUSRS\]
    4. 在 \[权限\] 中单击\[检查名称\]，取消勾选 \[权限\] 栏中 \[写入\] 的 \[允许\]
-   ![编辑权限](../img/iis/iis_s25.png)
    5. 单击 2 次 \[确定\]，关闭属性   
 
 19.  给几个文件夹添加写入访问权限。要添加的文件夹和文件如下。
@@ -489,7 +485,6 @@ Windows Server 的管理、创建数据库、命令等一般的 IT 知识没有�
    5. 显示变为 (计算机名)\IIS_IUSRS 后，单击 \[确定\]  
        ![添加用户](../img/iis/iis_s20_1.png)
    6. 回到 \[storage 的权限\]，在 \[组或用户名\] 栏中单击 IIS_IUSRS，勾选 \[权限\] 栏中 \[写入\] 的 \[允许\]  
-    ![编辑权限](../img/iis/iis_s26.png)
    7. 单击 2 次 \[确定\]，关闭属性
 
 20.  为了能临时保存上传的文件，给 php.ini 的 upload_tmp_dir 指定的文件夹添加写入访问权限
@@ -501,7 +496,6 @@ Windows Server 的管理、创建数据库、命令等一般的 IT 知识没有�
    5. 显示变为 (计算机名)\IIS_IUSRS 后，单击 \[确定\]  
        ![添加用户](../img/iis/iis_s20_1.png)
    6. 回到 \[Temp 的权限\]，在 \[组或用户名\] 栏中单击 IIS_IUSRS，勾选 \[权限\] 栏中 \[写入\] 的 \[允许\]  
-    ![编辑权限](../img/iis/iis_s27.png)
    7. 单击 2 次 \[确定\]，关闭属性
 
    > 安装后的初始设置请看[初始设置](/zh/first_setting)

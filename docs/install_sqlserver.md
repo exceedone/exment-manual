@@ -118,7 +118,7 @@ For "Database role membership", select the following.
 - In "SQL Server Configuration Manager", right-click "TCP/IP" and click "Properties".  
 Then open the "IP Addresses" tab and check the value of "TCP Dynamic Ports" at the bottom. (You will use it later in the database settings of Exment.)  
 ![SQL Server installation](img/database/sqlserver9.png)  
-![SQL Server installation](img/database/sqlserver10.png)  
+![SQL Server installation](img/database/sqlserver_tcpip.png)  
 
 
 ## Connection check

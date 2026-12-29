@@ -155,7 +155,7 @@ Laden Sie PHP herunter und installieren Sie es
     ```
     php -v
     ```
-    ![PHP ausführen](../img/iis/iis_php01.png)
+    Wenn eine Version wie „PHP 8.x.x (cli)“ angezeigt wird, lässt sich PHP ausführen
 
     Wenn ein Fehler erscheint, dass die Laufzeit Visual C++ 14.0 nicht gefunden wurde, laden Sie von [The latest supported Visual C++ downloads](https://learn.microsoft.com/de-de/cpp/windows/latest-supported-vc-redist) das Visual C++ Redistributable Package für Visual Studio 2015, 2017 und 2019 (vc_redist.x64.exe) herunter und installieren Sie es  
     ![vc_redist](../img/iis/VCredist_01.png)
@@ -180,15 +180,14 @@ Hier wird MySQL 8.4.X installiert
    ![Download](../img/iis/iis_mysql03.png)
 5. Wenn \[Login Now or Sign Up for a free account.\] angezeigt wird, klicken Sie ganz unten auf \[No thanks, just start my download.\]. Der Download beginnt
 6. Klicken Sie mit der rechten Maustaste auf die heruntergeladene ZIP-Datei und öffnen Sie die Eigenschaften. Setzen Sie auf der Registerkarte \[Allgemein\] unter \[Sicherheit\] das Häkchen bei „Zulassen“ und klicken Sie auf \[OK\]  
-   ![Blockierung aufheben](../img/iis/iis_mysql04.png)
 7. Entpacken Sie den Inhalt der ZIP-Datei in einen passenden Ordner (Beispiel: C:\MySQL)
 8. Starten Sie die Eingabeaufforderung als Administrator und wechseln Sie in den Ordner mysql-8.4.xx-winx64\bin in dem Ordner, in den Sie die ZIP-Datei entpackt haben
-   ![Aktuellen Ordner wechseln](../img/iis/iis_mysql05.png)
+   Beispiel: `cd C:\MySQL\mysql-8.4.xx-winx64\bin`
 9.  Führen Sie den folgenden Befehl aus, um MySQL zu initialisieren
     ```
     mysqld --initialize
     ```
-    ![MySQL initialisieren](../img/iis/iis_mysql06.png)
+    Wenn nichts angezeigt wird und die Eingabeaufforderung wieder erscheint, ist die Initialisierung abgeschlossen
 
     Wenn ein Fehler erscheint, dass die Laufzeit Visual C++ 12.0 nicht gefunden wurde, lesen Sie [The latest supported Visual C++ downloads](https://learn.microsoft.com/de-de/cpp/windows/latest-supported-vc-redist). Laden Sie von \[Update for Visual C++ 2013 Redistributable Package\](https://support.microsoft.com/help/4032938/update-for-visual-c-2013-redistributable-package) das Microsoft Visual C++ Redistributable Package für Visual Studio 2013 (vc_redist.x64.exe) in der Sprache Ihres Windows herunter (in diesem Beispiel die japanische Version (Japanese)) und installieren Sie es  
     ![vc_redist](../img/iis/VCredist_02.png)
@@ -196,24 +195,22 @@ Hier wird MySQL 8.4.X installiert
     ```
     mysqld --console
     ```
-    ![MySQL starten](../img/iis/iis_mysql07.png)
 11. Drücken Sie Ctrl + C, um MySQL vorerst anzuhalten
 12. Installieren Sie MySQL als Windows-Dienst. Als Dienst installiert, wird MySQL beim Start von Windows automatisch ausgeführt
     ```
     mysqld --install
     ```
-    ![Dienst installieren](../img/iis/iis_mysql08.png)
+    Wenn „Service successfully installed.“ angezeigt wird, ist der Vorgang abgeschlossen
 13. Führen Sie den folgenden Befehl aus, um MySQL sofort zu starten
     ```
     net start mysql
     ```
-    ![Dienst starten](../img/iis/iis_mysql09.png)
+    Wenn die Meldung erscheint, dass der Dienst MySQL gestartet wurde, läuft MySQL
 14. Prüfen Sie den Anfangswert des Passworts des Administrators (root) für MySQL  
     Wenn der Ordner, in den Sie MySQL entpackt haben, C:\MySQL ist, liegt in C:\MySQL\mysql-8.4.xx-winx64\data eine Datei mit der Erweiterung .err. Öffnen Sie sie mit einem Texteditor wie dem Editor  
     > In der Abbildung unten heißt die Datei ExmentServer2.err  
     ![err-Datei](../img/iis/iis_mysql10.png)
-15. Nahe am Anfang der Datei steht eine Zeile mit "\[Note\] A temporary password is generated for root@localhost:" (in der Abbildung unten rot unterstrichen). Die Zeichenfolge dahinter (in der Abbildung 1fyr*IXeC2%w) ist das Anfangspasswort. Notieren Sie dieses Passwort
-    ![Anfangspasswort](../img/iis/iis_mysql11.png)
+15. Nahe am Anfang der Datei steht eine Zeile mit "\[Note\] A temporary password is generated for root@localhost:". Die Zeichenfolge dahinter ist das Anfangspasswort. Notieren Sie dieses Passwort
 16. Gehen Sie zurück zur Eingabeaufforderung des Administrators und führen Sie den folgenden Befehl aus, um die Anfangseinstellungen von MySQL vorzunehmen
     ```
     mysql_secure_installation
@@ -294,7 +291,6 @@ Installieren Sie das Verwaltungswerkzeug für PHP-Bibliotheken (Composer), das E
    ![Downloadseite von Composer](../img/iis/iis_composer01.png)
 2.  Führen Sie die heruntergeladene Composer-Setup.exe aus
 3.  Wählen Sie "Install for all users"  
-   ![Composer installieren](../img/iis/iis_composer02.png)
 4.  Setzen Sie bei "Developer Mode" kein Häkchen und gehen Sie weiter  
    ![Composer installieren](../img/iis/iis_composer03.png)
 5. Prüfen Sie, dass der bei "Setting Check" angezeigte Pfad von PHP richtig ist, und gehen Sie weiter  
@@ -306,9 +302,7 @@ Installieren Sie das Verwaltungswerkzeug für PHP-Bibliotheken (Composer), das E
 8. Ein Bestätigungsbildschirm wird angezeigt. Klicken Sie auf \[Install\]  
    ![Composer installieren](../img/iis/iis_composer07.png)
 9. Wenn "Information" angezeigt wird, gehen Sie ohne Änderung weiter  
-    ![Composer installieren](../img/iis/iis_composer08.png)
 10. Klicken Sie auf \[Finish\], um abzuschließen  
-    ![Composer installieren](../img/iis/iis_composer09.png)
 
 ### Exment herunterladen und die Ausführung vorbereiten
 
@@ -350,9 +344,8 @@ Installieren Sie das Verwaltungswerkzeug für PHP-Bibliotheken (Composer), das E
 
 1. Laden Sie von der Seite mit den Installationsschritten von Exment ([https://exment.net/docs/#/quickstart](https://exment.net/docs/#/quickstart)) die Exment-ZIP-Datei (exment.zip) herunter
 2. Klicken Sie mit der rechten Maustaste auf die heruntergeladene ZIP-Datei und öffnen Sie die Eigenschaften. Setzen Sie auf der Registerkarte \[Allgemein\] unter \[Sicherheit\] das Häkchen bei „Zulassen“ und klicken Sie auf \[OK\]  
-   ![Blockierung aufheben](../img/iis/iis_exment01.png)
 3. Entpacken Sie den Inhalt des Ordners exment in der ZIP-Datei in einen passenden Ordner (Beispiel: C:\exment)  
-   ![Exment entpacken](../img/iis/iis_exment02.png)  
+   Richtig entpackt ist es, wenn Ordner wie app, config, public, storage, vendor direkt unter C:\exment liegen  
    **Entpacken Sie die Dateien auf keinen Fall direkt unter dem Ordner „inetpub\wwwroot“. Sonst sind Konfigurationsdateien von außen sichtbar, in denen zum Beispiel die Einstellungswerte der Datenbank und das Passwort für E-Mails stehen. Das führt zu einem schweren Informationsabfluss**
 4. Erstellen Sie ein virtuelles Verzeichnis  
    Öffnen Sie den Internetinformationsdienste (IIS)-Manager, klappen Sie im Bereich \[Verbindungen\] \[(Servername)\] - \[Sites\] auf, klicken Sie mit der rechten Maustaste auf \[Default Web Site\] und wählen Sie \[Virtuelles Verzeichnis hinzufügen\]  
@@ -406,8 +399,6 @@ Installieren Sie das Verwaltungswerkzeug für PHP-Bibliotheken (Composer), das E
     Geben Sie dem Ausführungsbenutzer von IIS (IIS_IUSRS) Schreibrechte für den Ordner, in den Sie die ZIP-Datei von Exment entpackt und für den Sie das virtuelle Verzeichnis konfiguriert haben  
     > Im Beispiel C:\exment
     
-    ![Ordner öffnen](../img/iis/iis_s19.png)
-
 16. Fügen Sie dem Ausführungsbenutzer von IIS (IIS_IUSRS) die Schreibberechtigung für den Ordner exment hinzu
     1. Klicken Sie mit der rechten Maustaste auf den Ordner exment und wählen Sie \[Eigenschaften\]
     2. Öffnen Sie die Registerkarte \[Sicherheit\] und klicken Sie auf \[Bearbeiten\]
@@ -440,16 +431,22 @@ Sobald die mindestens nötigen Zugriffsrechte bekannt sind, wird dieser Teil ent
     Die Installationsseite von Exment wird angezeigt.
 > Exment unterstützt die Anzeige im Internet Explorer nicht. Verwenden Sie für den Zugriff auf Exment Chrome oder Microsoft Edge
 
-   1. Prüfen Sie Language und Timezone (im Beispiel ist Language \[Japanisch\] und Timezone \[(GMT+09:00)Japan\]) und klicken Sie auf \[Submit\]
-   ![Installationsschritte](../img/iis/iis_s22.png)
+   1. Prüfen Sie Language und Timezone (im Beispiel ist Language \[English\] und Timezone \[(GMT+09:00) 日本\]) und klicken Sie auf \[Next\] (je nach angezeigter Sprache \[Nächste\] oder \[次へ\])
+   ![Installationsschritte](../img/iis/iis_s22.webp)
 
-   2. Geben Sie die Einstellungen der angelegten Datenbank ein und klicken Sie auf \[Absenden\]
+   2. Geben Sie die Einstellungen der angelegten Datenbank ein und klicken Sie auf \[Nächste\]
    > Im Beispiel: <br />Datenbank \[exment_database\] <br />Benutzername \[exment_user\] <br />Passwort \[M!p3~S$W7fLm\] 
 
-   ![Installationsschritte](../img/iis/iis_s23.png)
+   ![Installationsschritte](../img/iis/iis_s23.webp)
 
-   3. Klicken Sie auf \[Installation ausführen\]  
-   ![Installationsschritte](../img/iis/iis_s24.png)
+   3. Prüfen Sie im Bildschirm „Systemanforderungen prüfen“ die Ergebnisse und klicken Sie auf \[Nächste\]  
+   Bei einem Fehler (✗) können Sie nicht zum nächsten Bildschirm weitergehen. Beheben Sie ihn und prüfen Sie erneut.  
+   Wenn es nur Warnungen (⚠) gibt, erscheint „Einige Punkte weisen Warnungen auf. Möchten Sie die Installation wirklich fortsetzen?“. Lesen Sie die Warnungen. Wenn nichts dagegen spricht, klicken Sie auf \[OK\].  
+   Eine Erklärung der einzelnen Punkte steht auf der Seite [Servereinstellungen](/de/server)
+
+   4. Klicken Sie auf \[Installation ausführen\]  
+   ![Installationsschritte](../img/iis/iis_s24.webp)
+   Der Bildschirm wechselt zu „Installation läuft“ und zeigt den Fortschritt.  
    Wenn die Installation normal abgeschlossen ist, wird der Bildschirm der Ersteinrichtung von Exment angezeigt.  
    Zur Ersteinrichtung lesen Sie [diese Seite](/de/first_setting).
 
@@ -460,7 +457,6 @@ Sobald die mindestens nötigen Zugriffsrechte bekannt sind, wird dieser Teil ent
    2. Öffnen Sie die Registerkarte \[Sicherheit\] und klicken Sie auf \[Bearbeiten\]
    3. Wählen Sie im Feld \[Gruppen- oder Benutzernamen\] den Eintrag \[IIS_IUSRS\]
    4. Klicken Sie bei \[Berechtigungen\] auf \[Namen überprüfen\] und entfernen Sie im Feld \[Berechtigungen\] bei \[Schreiben\] das Häkchen unter \[Zulassen\]
-   ![Berechtigungen bearbeiten](../img/iis/iis_s25.png)
    5. Klicken Sie zweimal auf \[OK\], um die Eigenschaften zu schließen   
 
 19.  Fügen Sie für einige Ordner die Schreibberechtigung hinzu. Es sind die folgenden Ordner und Dateien.
@@ -487,7 +483,6 @@ Das folgende Beispiel zeigt die Schritte, um dem Ordner storage die Berechtigung
    5. Wenn die Anzeige zu (Computername)\IIS_IUSRS wechselt, klicken Sie auf \[OK\]  
        ![Benutzer hinzufügen](../img/iis/iis_s20_1.png)
    6. Sie kommen zurück zu \[Berechtigungen für "storage"\]. Klicken Sie im Feld \[Gruppen- oder Benutzernamen\] auf IIS_IUSRS und setzen Sie im Feld \[Berechtigungen\] bei \[Schreiben\] das Häkchen unter \[Zulassen\]  
-    ![Berechtigungen bearbeiten](../img/iis/iis_s26.png)
    7. Klicken Sie zweimal auf \[OK\], um die Eigenschaften zu schließen
 
 20.  Fügen Sie die Schreibberechtigung für den Ordner hinzu, den Sie in php.ini bei upload_tmp_dir angegeben haben, damit hochgeladene Dateien vorläufig abgelegt werden können
@@ -499,7 +494,6 @@ Das folgende Beispiel zeigt die Schritte, um dem Ordner storage die Berechtigung
    5. Wenn die Anzeige zu (Computername)\IIS_IUSRS wechselt, klicken Sie auf \[OK\]  
        ![Benutzer hinzufügen](../img/iis/iis_s20_1.png)
    6. Sie kommen zurück zu \[Berechtigungen für "Temp"\]. Klicken Sie im Feld \[Gruppen- oder Benutzernamen\] auf IIS_IUSRS und setzen Sie im Feld \[Berechtigungen\] bei \[Schreiben\] das Häkchen unter \[Zulassen\]  
-    ![Berechtigungen bearbeiten](../img/iis/iis_s27.png)
    7. Klicken Sie zweimal auf \[OK\], um die Eigenschaften zu schließen
 
    > Zur Ersteinrichtung nach der Installation lesen Sie [diese Seite](/de/first_setting)

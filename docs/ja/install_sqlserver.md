@@ -118,7 +118,7 @@ https://docs.microsoft.com/ja-jp/sql/ssms/download-sql-server-management-studio-
 - 「SQL Server 構成マネージャー」で「TCP/IP」を右クリックし、「プロパティ」をクリックします。  
 次に、「IPアドレス」タブを開き、いちばん下の「TCP 動的ポート」の値を確認します。（この値は、後で Exment のデータベース設定で使用します。）  
 ![SQL Server インストール](img/database/sqlserver9.png)  
-![SQL Server インストール](img/database/sqlserver10.png)  
+![SQL Server インストール](img/database/sqlserver_tcpip.png)  
 
 
 ## 接続確認

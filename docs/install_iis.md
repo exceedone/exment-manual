@@ -155,7 +155,7 @@ Download and install PHP
     ```
     php -v
     ```
-    ![Running PHP](img/iis/iis_php01.png)
+    If a version like "PHP 8.x.x (cli)" is shown, PHP runs correctly
 
     If you get an error that the Visual C++ 14.0 runtime is not found, download and install the Visual C++ Redistributable Package for Visual Studio 2015, 2017 and 2019 (vc_redist.x64.exe) from [The latest supported Visual C++ downloads](https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist)  
     ![vc_redist](img/iis/VCredist_01.png)
@@ -180,15 +180,14 @@ Here MySQL 8.4.X is installed
    ![Download](img/iis/iis_mysql03.png)
 5. When \[Login Now or Sign Up for a free account.\] is shown, click \[No thanks, just start my download.\] at the bottom. The download starts
 6. Right-click the downloaded ZIP file and show its properties, check "Unblock" in \[Security\] on the \[General\] tab and click \[OK\]  
-   ![Unblock](img/iis/iis_mysql04.png)
 7. Extract the contents of the ZIP file to a suitable folder (example: C:\MySQL)
 8. Start an administrator Command Prompt and move to the mysql-8.4.xx-winx64\bin folder in the folder where you extracted the ZIP file
-   ![Moving the current folder](img/iis/iis_mysql05.png)
+   Example: `cd C:\MySQL\mysql-8.4.xx-winx64\bin`
 9.  Run the following command to initialize MySQL
     ```
     mysqld --initialize
     ```
-    ![Initializing MySQL](img/iis/iis_mysql06.png)
+    When nothing is shown and the prompt comes back, the initialization is finished
 
     If you get an error that the Visual C++ 12.0 runtime is not found, see [The latest supported Visual C++ downloads](https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist), and download and install the Microsoft Visual C++ Redistributable Package for Visual Studio 2013 (vc_redist.x64.exe) from \[Update for Visual C++ 2013 Redistributable Package\](https://support.microsoft.com/help/4032938/update-for-visual-c-2013-redistributable-package) in the language of your Windows (the Japanese version (Japanese) in this example)  
     ![vc_redist](img/iis/VCredist_02.png)
@@ -196,24 +195,22 @@ Here MySQL 8.4.X is installed
     ```
     mysqld --console
     ```
-    ![Starting MySQL](img/iis/iis_mysql07.png)
 11. Press Ctrl + C to stop MySQL for now
 12. Install MySQL as a Windows service. When it is installed as a service, MySQL runs automatically when Windows starts
     ```
     mysqld --install
     ```
-    ![Installing the service](img/iis/iis_mysql08.png)
+    When "Service successfully installed." is shown, it is finished
 13. Run the following command to start MySQL right away
     ```
     net start mysql
     ```
-    ![Starting the service](img/iis/iis_mysql09.png)
+    When a message that the MySQL service was started is shown, MySQL is running
 14. Check the initial value of the administrator (root) password for using MySQL  
     If the folder where you extracted MySQL is C:\MySQL, there is a file with the extension .err in C:\MySQL\mysql-8.4.xx-winx64\data. Open it with a text editor such as Notepad  
     > In the figure below, the file name is ExmentServer2.err  
     ![err file](img/iis/iis_mysql10.png)
-15. Near the top of the file there is a line that says "\[Note\] A temporary password is generated for root@localhost:" (the red underline in the figure below). The string written after it (1fyr*IXeC2%w in the figure below) is the initial password. Write this password down
-    ![Initial password](img/iis/iis_mysql11.png)
+15. Near the top of the file there is a line that says "\[Note\] A temporary password is generated for root@localhost:". The string written after it is the initial password. Write this password down
 16. Go back to the administrator Command Prompt and run the following command to do the initial settings of MySQL
     ```
     mysql_secure_installation
@@ -294,7 +291,6 @@ Install the PHP library management tool (Composer) that Exment needs
    ![Composer download page](img/iis/iis_composer01.png)
 2.  Run the downloaded Composer-Setup.exe
 3.  Select "Install for all users"  
-   ![Installing Composer](img/iis/iis_composer02.png)
 4.  Do not check "Developer Mode", and go on  
    ![Installing Composer](img/iis/iis_composer03.png)
 5. Check that the PHP path shown in "Setting Check" is correct, and go on  
@@ -306,9 +302,7 @@ Install the PHP library management tool (Composer) that Exment needs
 8. The confirmation screen is shown, so click \[Install\]  
    ![Installing Composer](img/iis/iis_composer07.png)
 9. When "Information" is shown, go on as it is  
-    ![Installing Composer](img/iis/iis_composer08.png)
 10. Click \[Finish\] to finish  
-    ![Installing Composer](img/iis/iis_composer09.png)
 
 ### Download Exment and prepare to run it
 
@@ -350,9 +344,8 @@ Install the PHP library management tool (Composer) that Exment needs
 
 1. Download the Exment zip file (exment.zip) from the page of the Exment installation steps ([https://exment.net/docs/#/quickstart](https://exment.net/docs/#/quickstart))
 2. Right-click the downloaded ZIP file and show its properties, check "Unblock" in \[Security\] on the \[General\] tab and click \[OK\]  
-   ![Unblock](img/iis/iis_exment01.png)
 3. Extract the contents of the exment folder in the ZIP file to a suitable folder (example: C:\exment)  
-   ![Extracting Exment](img/iis/iis_exment02.png)  
+   It is extracted correctly when folders such as app, config, public, storage, vendor are right under C:\exment  
    **Never extract it right under the "inetpub\wwwroot" folder. The setting files, in which the database settings, the mail password and so on are written, become visible from outside, and this leads to a serious leak of information**
 4. Create a virtual directory  
    Open Internet Information Services (IIS) Manager, expand \[(server name)\] - \[Sites\] in the \[Connections\] pane, right-click \[Default Web Site\] and select \[Add Virtual Directory\]  
@@ -404,8 +397,6 @@ Install the PHP library management tool (Composer) that Exment needs
     Give the write permission of the IIS run user (IIS_IUSRS) to the folder where you extracted the Exment ZIP and configured the virtual directory  
     > C:\exment in the example
     
-    ![Opening the folder](img/iis/iis_s19.png)
-
 16. Add the write access permission for the exment folder to the IIS run user (IIS_IUSRS)
     1. Right-click the exment folder and select \[Properties\]
     2. Open the \[Security\] tab and click \[Edit\]
@@ -438,16 +429,22 @@ When the minimum access rights are known, this part will be revised to match.
     The installation page of Exment is shown.
 > Exment does not support display in Internet Explorer. Use Chrome or Microsoft Edge to access Exment
 
-   1. Check Language and Timezone (in the example, Language is \[Japanese\] and Timezone is \[(GMT+09:00)Japan\]) and click \[Submit\]
-   ![Installation steps](img/iis/iis_s22.png)
+   1. Check Language and Timezone (in the example, Language is \[English\] and Timezone is \[(GMT+09:00) 日本\]) and click \[Next\] (when the page is shown in Japanese, \[次へ\])
+   ![Installation steps](img/iis/iis_s22.webp)
 
-   2. Enter the settings of the database you created and click \[Submit\]
+   2. Enter the settings of the database you created and click \[Next\]
    > In the example, <br />Database \[exment_database\] <br />User Name \[exment_user\] <br />Password \[M!p3~S$W7fLm\] 
 
-   ![Installation steps](img/iis/iis_s23.png)
+   ![Installation steps](img/iis/iis_s23.webp)
 
-   3. Click \[Execute Install\]  
-   ![Installation steps](img/iis/iis_s24.png)
+   3. On the "Check System Requirements" screen, look at the results and click \[Next\]  
+   If there is an error (✗), you cannot go on to the next screen. Fix it and check again.  
+   If there are only warnings (⚠), "Some items are warning. Are you sure you want to install?" is shown. Read the warnings, and if they are fine, click \[OK\].  
+   For an explanation of each item, see [Check system requirements](/server#check-system-requirements)
+
+   4. Click \[Execute Install\]  
+   ![Installation steps](img/iis/iis_s24.webp)
+   The screen changes to "Installing" and shows the progress.  
    If the installation finished normally, the initial setting screen of Exment is shown.  
    For the initial settings, see [Initial setting screen](/first_setting?id=initial-setting-screen).
 
@@ -458,7 +455,6 @@ When the minimum access rights are known, this part will be revised to match.
    2. Open the \[Security\] tab and click \[Edit\]
    3. Select \[IIS_IUSRS\] in the \[Group or user names\] field
    4. Click \[Check Names\] in \[Permissions\], and uncheck \[Allow\] of \[Write\] in the \[Permissions\] field
-   ![Editing the permissions](img/iis/iis_s25.png)
    5. Click \[OK\] twice to close the properties   
 
 19.  Add the write access permission to some folders. The folders and files to add it to are as follows.
@@ -485,7 +481,6 @@ The following example is the steps to add the permission to the storage folder.
    5. When the display changes to (computer name)\IIS_IUSRS, click \[OK\]  
        ![Adding the user](img/iis/iis_s20_1.png)
    6. You return to \[Permissions for storage\], so click IIS_IUSRS in the \[Group or user names\] field and check \[Allow\] of \[Write\] in the \[Permissions\] field  
-    ![Editing the permissions](img/iis/iis_s26.png)
    7. Click \[OK\] twice to close the properties
 
 20.  Add the write access permission to the folder specified by upload_tmp_dir of php.ini, so that uploaded files can be kept there for a while
@@ -497,7 +492,6 @@ The following example is the steps to add the permission to the storage folder.
    5. When the display changes to (computer name)\IIS_IUSRS, click \[OK\]  
        ![Adding the user](img/iis/iis_s20_1.png)
    6. You return to \[Permissions for Temp\], so click IIS_IUSRS in the \[Group or user names\] field and check \[Allow\] of \[Write\] in the \[Permissions\] field  
-    ![Editing the permissions](img/iis/iis_s27.png)
    7. Click \[OK\] twice to close the properties
 
    > For the initial settings after installation, see [Initial setting screen](/first_setting?id=initial-setting-screen)

@@ -40,7 +40,6 @@ Tiến hành theo thứ tự sau.
 ![Màn hình cài đặt XAMPP](../img/xampp_mac/xampp_mac1.png)
 
 3. Tiến hành cài đặt XAMPP.  
-![Màn hình cài đặt XAMPP](../img/xampp_mac/xampp_mac2.png)
 
 4. Ở màn hình chọn các thành phần của XAMPP, đánh dấu chọn cả hai rồi bấm Next.  
 ![Màn hình cài đặt XAMPP](../img/xampp_mac/xampp_mac3.png)
@@ -123,7 +122,6 @@ Vì vậy, chúng tôi đặc biệt khuyến nghị thiết lập để vấn �
 </figure>
 
 1. Tạo thư mục "local" trong thư mục "/Applications/XAMPP".  
-![Màn hình cài đặt XAMPP](../img/xampp_mac/xampp_mac9.png)
 
 2. Mở "/Applications/XAMPP/xamppfiles/etc/extra/httpd-xampp.conf".
 
