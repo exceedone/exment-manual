@@ -1,4 +1,4 @@
-## Plugin (Trang)
+# Plugin (Trang)
 Tạo được màn hình mới trong Exment.  
 Hãy dùng khi muốn có trang hoàn toàn khác với chức năng chuẩn.  
 Trang này giải thích cách làm plugin (Trang), lấy ví dụ là trang tìm kiếm YouTube.  

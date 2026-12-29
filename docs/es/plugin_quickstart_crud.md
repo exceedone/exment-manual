@@ -1,4 +1,4 @@
-## Plugin (Página CRUD)
+# Plugin (Página CRUD)
 Añade a Exment una página CRUD propia.  
 **Nota: el Plugin (CRUD) ofrece muchas funciones. Para más detalles, consulte la [referencia de plugins](/es/plugin_reference_crud).**  
 Nota: las clases de la biblioteca de pantallas de administración se escriben con el espacio de nombres de Exment v7.0.0 o posterior ("ExmentAdminCore\Admin"). Si usa v6.x o anterior, léalo como "Encore\Admin". Para más detalles, consulte [esta página](/update/v7_0_0) (inglés).  

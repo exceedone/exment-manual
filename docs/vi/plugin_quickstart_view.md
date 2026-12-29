@@ -1,4 +1,4 @@
-## Plugin (chế độ xem)
+# Plugin (chế độ xem)
 Đây là plugin thêm vào màn hình danh sách dữ liệu tùy chỉnh một chế độ xem có thiết kế và chức năng riêng.
 Hãy dùng khi bạn muốn có chức năng khác hẳn với các chế độ xem chuẩn (danh sách, tổng hợp, lịch).
 

@@ -1,4 +1,4 @@
-## 插件(API)
+# 插件(API)
 这是向 Exment 添加新的 API 的插件。
 想添加 [API 参考](https://exment.net/reference/webapi.html)中没有的功能时，请使用它。
 

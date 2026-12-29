@@ -1,4 +1,4 @@
-## Plugin (Vista)
+# Plugin (Vista)
 Este plugin añade a la pantalla de lista de los datos personalizados una vista con un diseño y unas funciones propios.
 Úselo cuando quiera funciones totalmente distintas de las vistas estándar (lista, vista de resumen y vista de calendario).
 

@@ -1,4 +1,4 @@
-## Plugin (page)
+# Plugin (page)
 You can create a new screen in Exment.  
 Use this when you want a page that is completely different from the standard functions.  
 This page explains how to make a plugin (page), with a page that searches YouTube as the example.

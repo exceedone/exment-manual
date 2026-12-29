@@ -1,4 +1,4 @@
-## Plugin (API)
+# Plugin (API)
 Este plugin añade una API nueva a Exment.
 Úselo cuando quiera añadir una función que no está en la [referencia de la API](https://exment.net/reference/webapi.html) (inglés).
 

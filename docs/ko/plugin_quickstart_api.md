@@ -1,4 +1,4 @@
-## 플러그인(API)
+# 플러그인(API)
 Exment에 새 API를 추가하는 플러그인입니다.
 [API 레퍼런스](https://exment.net/reference/webapi.html)에 없는 기능을 추가하고 싶을 때 이용해 주십시오.
 

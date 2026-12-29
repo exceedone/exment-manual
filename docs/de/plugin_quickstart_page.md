@@ -1,4 +1,4 @@
-## Plugin (Seite)
+# Plugin (Seite)
 Sie können in Exment eine neue Seite erstellen.  
 Verwenden Sie dieses Plugin, wenn Sie eine Seite brauchen, die sich völlig von den Standardfunktionen unterscheidet.  
 Diese Seite erklärt die Erstellung eines Plugins (Seite) am Beispiel einer Seite, die YouTube durchsucht.  

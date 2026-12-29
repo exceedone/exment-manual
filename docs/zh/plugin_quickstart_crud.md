@@ -1,4 +1,4 @@
-## 插件(CRUD 页面)
+# 插件(CRUD 页面)
 向 Exment 添加自己的 CRUD 页面。  
 **※插件(CRUD)准备了很多功能和函数。详细内容请确认[插件参考](/zh/plugin_reference_crud)。**  
 ※管理页面库的类，按 Exment v7.0.0 及以后的命名空间（“ExmentAdminCore\Admin”）记载。使用 v6.x 及以前的版本时，请换读为“Encore\Admin”。详细内容请确认[这里](/update/v7_0_0)（英语）。  

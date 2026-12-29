@@ -124,7 +124,10 @@ Exment 的数据库需要下面的任意一种。
 
 ## 运行环境
 ### 服务器
-- PHP 8.2 以上（`^8.2.0`。Exment7.0.0 按照所使用的 Laravel12 的要求，需要 PHP8.2 以上）
+- PHP 8.2 以上（`^8.2.0`）。从 Exment 7.0.0 起，按照 Laravel 12 的要求，需要 PHP 8.2 以上。
+    - <span class="red bold">PHP 8.2 的安全支持将于 2026 年 12 月 31 日结束。</span>请更新到 PHP 8.3 以上（推荐 8.4）。Exment 7.3.x 已在 PHP 8.3、8.4 上确认可以运行。7.3.x 无法在 PHP 8.5 上安装。
+    - 更新 PHP 之后，请在 Exment 的文件夹中执行 `composer install`，并确认页面能够显示。
+    - 今后的大版本预计需要 PHP 8.3 以上。准备新服务器时，请选择 PHP 8.3 以上。
 - Laravel12.X（从 Exment7.0.0 起，Laravel 的版本改为 12.X）
 - ※Exment v6.x 时，是 PHP 8.2、Laravel10.X。
 - 数据库：下面的任意一种
@@ -140,9 +143,15 @@ Exment 的数据库需要下面的任意一种。
 
 ### 推荐设置
 
-- PHP 内存最大允许值：512MB
-- 文件上传最大值：10MB
-- 超时时间：180 秒
+| 项目 | 推荐值 | php.ini 中的名称 |
+| --- | --- | --- |
+| PHP 内存最大允许值 | 512MB 以上 | `memory_limit` |
+| 一次可 POST 的最大数量 | 10000 以上 | `max_input_vars` |
+| 文件上传最大值 | 10MB（5MB 以上） | `upload_max_filesize`、`post_max_size` |
+| 一次保存可以发送的文件数 | 100（PHP 的初始值是 20） | `max_file_uploads` |
+| 超时时间 | 180 秒 | `max_execution_time` |
+
+更改方法请看[更改 PHP 设置值](/zh/additional_php_ini)。
 
 
 ## 确认系统要求

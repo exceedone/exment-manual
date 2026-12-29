@@ -1,4 +1,4 @@
-## プラグイン(API)
+# プラグイン(API)
 Exmentに、新しいAPIを追加するプラグインです。
 [APIリファレンス](https://exment.net/reference/ja/webapi.html)にない機能を追加したいときにご利用ください。
 
