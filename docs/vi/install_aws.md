@@ -80,7 +80,7 @@ Các kiến thức IT chung như AWS, SSH, tạo cơ sở dữ liệu, lệnh Li
 Tạo VPC với thiết lập sau.
 
 - Tên : tùy ý (ví dụ : exment-vpc)
-- IPv4 CIDR block : XXX.XXX.0.0/16 (ví dụ : 172.32.0.0/16)
+- IPv4 CIDR block : XXX.XXX.0.0/16 (ví dụ : 172.31.0.0/16)
 - IPv6 CIDR block : không có
 - Tenancy : Default
 - Nếu DNS resolution và DNS hostnames đang tắt, hãy đổi từng mục thành "Enabled"
@@ -92,13 +92,13 @@ Tạo subnet với thiết lập sau.
 - Tên : tùy ý (ví dụ : exment-subnet-public1)
 - VPC : VPC đã tạo ở trên
 - Availability Zone : ap-northeast-1a
-- IPv4 CIDR block : XXX.XXX.1.0/24 (ví dụ : 172.32.1.0/24)
+- IPv4 CIDR block : XXX.XXX.1.0/24 (ví dụ : 172.31.1.0/24)
 
 #### Public subnet B
 - Tên : tùy ý (ví dụ : exment-subnet-public2)
 - VPC : VPC đã tạo ở trên
 - Availability Zone : ap-northeast-1c
-- IPv4 CIDR block : XXX.XXX.2.0/24 (ví dụ : 172.32.2.0/24)
+- IPv4 CIDR block : XXX.XXX.2.0/24 (ví dụ : 172.31.2.0/24)
 
 
 ### Internet gateway
@@ -148,6 +148,11 @@ Tạo các security group với thiết lập sau.
 ■Sau khi tạo, thêm inbound rule
 - Type : HTTP
 - Port : 80
+- Source : 0.0.0.0/0, ::/0
+
+Khi đặt listener của load balancer là HTTPS, thêm cả rule sau.
+- Type : HTTPS
+- Port : 443
 - Source : 0.0.0.0/0, ::/0
 
 #### Security group-MySQL
@@ -280,7 +285,13 @@ sudo mkswap /swapfile
 sudo swapon /swapfile
 ~~~
 
-- Đổi các giá trị thiết lập của PHP thành giá trị khuyến nghị cho Exment ("Thiết lập khuyến nghị" ở trang [Máy chủ](/vi/server?id=thiết-lập-khuyến-nghị)). Chạy các lệnh sau để tạo tệp thiết lập và khởi động lại php-fpm.
+- Để vùng swap vẫn được dùng sau khi khởi động lại máy chủ.
+
+~~~
+echo '/swapfile none swap sw 0 0' | sudo tee -a /etc/fstab
+~~~
+
+- Đổi các giá trị thiết lập của PHP thành giá trị khuyến nghị cho Exment ("Thiết lập khuyến nghị" ở trang [Máy chủ](/vi/server?id=thiết-lập-khuyến-nghị)). Các giá trị của OPcache (giúp PHP chạy nhanh hơn) cũng đặt theo khuyến nghị ở trang [Tinh chỉnh hiệu năng](/vi/tuning). Chạy các lệnh sau để tạo tệp thiết lập và khởi động lại php-fpm.
 
 ~~~
 sudo tee /etc/php.d/99-exment.ini <<'EOF'
@@ -288,7 +299,11 @@ memory_limit = 512M
 max_input_vars = 10000
 upload_max_filesize = 10M
 post_max_size = 10M
+max_file_uploads = 100
 max_execution_time = 180
+opcache.memory_consumption = 256
+opcache.interned_strings_buffer = 16
+opcache.max_accelerated_files = 20000
 EOF
 sudo systemctl restart php-fpm
 ~~~
@@ -300,6 +315,16 @@ php -r "copy('https://getcomposer.org/installer', 'composer-setup.php');"
 php composer-setup.php
 php -r "unlink('composer-setup.php');"
 sudo mv composer.phar /usr/local/bin/composer
+~~~
+
+- Giúp PHP (php-fpm) tìm thấy composer. Mở tệp thiết lập, xóa dấu `;` ở đầu dòng `;env[PATH] = /usr/local/bin:/usr/bin:/bin`, lưu lại rồi khởi động lại php-fpm.
+
+~~~
+sudo vi /etc/php-fpm.d/www.conf
+~~~
+
+~~~
+sudo systemctl restart php-fpm
 ~~~
 
 - Sửa httpd.conf.
@@ -355,6 +380,8 @@ sudo php artisan exment:setup-dir --easy=1
 sudo php artisan exment:setup-dir
 ~~~
 
+※`exment:setup-dir` sẽ hỏi tên người dùng và tên nhóm. Nếu trong `[ ]` hiển thị `ec2-user` và `apache`, hãy nhấn Enter 2 lần mà không nhập gì.
+
 - Để kết nối đến Redis và AWS S3, chạy các lệnh sau.
 
 ~~~
@@ -368,7 +395,8 @@ composer require predis/predis
 ~~~
 
 # Thay đổi các giá trị thiết lập đã có
-CACHE_STORE=redis #Khi đổi nơi lưu cache. Sửa thành redis
+CACHE_STORE=redis #Nơi lưu cache. Chỉ tên mà config/cache.php của trang đọc mới được dùng, nên hãy ghi cả hai
+CACHE_DRIVER=redis
 SESSION_DRIVER=redis #Khi đổi nơi lưu session. Sửa thành redis
 REDIS_CLIENT=predis #Dùng "predis" đã cài ở trên để kết nối Redis
 REDIS_HOST=127.0.0.1 #Tên host của redis
@@ -393,12 +421,23 @@ AWS_BUCKET_PLUGIN=(bucket AWS S3 dùng cho plugin)
 ADMIN_HTTPS=true
 ~~~
 
-- Trên trình duyệt của máy tính của bạn, mở địa chỉ IP của máy chủ Web đã tạo và hoàn tất cài đặt ban đầu của Exment. Địa chỉ cần mở là `http://(địa chỉ IP của máy chủ)/admin`. Nếu không mở được với `/admin`, hãy mở không có phần đó.
+※Khi dùng load balancer, cần thêm các giá trị khác. Hãy làm cả [Thiết lập khi dùng reverse proxy](/vi/additional_reverse_proxy).
+
+- Trên trình duyệt của máy tính của bạn, mở địa chỉ IP của máy chủ Web đã tạo và hoàn tất cài đặt ban đầu của Exment. Địa chỉ cần mở là `http://(địa chỉ IP của máy chủ)/admin`. Nếu không mở được với `/admin`, hãy mở không có phần đó.  
+※Khi phần kiểm tra yêu cầu hệ thống chỉ có cảnh báo, bấm nút để sang bước tiếp theo sẽ hiện "Có mục đang ở trạng thái cảnh báo. Bạn có chắc chắn muốn tiếp tục cài đặt không?". Hãy đọc nội dung cảnh báo, nếu không có vấn đề thì bấm OK để đi tiếp.
 
 - ※Khi cài bằng cách cài đặt đơn giản, sau khi cài đặt ban đầu xong, hãy chạy lệnh sau. Lệnh này trả lại các quyền chỉ cần khi cài đặt.
 
 ~~~
-php artisan exment:setup-dir --easy_clear=1
+cd /var/www/exment
+sudo php artisan exment:setup-dir --easy_clear=1
+~~~
+
+- Sau khi hoàn tất cài đặt ban đầu, hãy đặt để người khác không đọc được tệp thiết lập (`.env`).
+
+~~~
+cd /var/www/exment
+sudo chmod 640 .env
 ~~~
 
 #### Khi đổi thiết lập máy chủ Web

@@ -285,7 +285,13 @@ sudo mkswap /swapfile
 sudo swapon /swapfile
 ~~~
 
-- Change the PHP setting values to the values recommended for Exment ("Recommended settings" of [Server](/server?id=recommended-settings)). Make a settings file with the following commands and restart php-fpm.
+- Make the swap space be used after the server is restarted, too.
+
+~~~
+echo '/swapfile none swap sw 0 0' | sudo tee -a /etc/fstab
+~~~
+
+- Change the PHP setting values to the values recommended for Exment ("Recommended settings" of [Server](/server?id=recommended-settings)). The values of OPcache (it makes PHP faster) are set as recommended on the [Tuning](/tuning) page, too. Make a settings file with the following commands and restart php-fpm.
 
 ~~~
 sudo tee /etc/php.d/99-exment.ini <<'EOF'
@@ -295,6 +301,9 @@ upload_max_filesize = 10M
 post_max_size = 10M
 max_file_uploads = 100
 max_execution_time = 180
+opcache.memory_consumption = 256
+opcache.interned_strings_buffer = 16
+opcache.max_accelerated_files = 20000
 EOF
 sudo systemctl restart php-fpm
 ~~~
@@ -306,6 +315,16 @@ php -r "copy('https://getcomposer.org/installer', 'composer-setup.php');"
 php composer-setup.php
 php -r "unlink('composer-setup.php');"
 sudo mv composer.phar /usr/local/bin/composer
+~~~
+
+- Let PHP (php-fpm) find composer. Open the settings file, remove the `;` at the start of the line `;env[PATH] = /usr/local/bin:/usr/bin:/bin`, save, and restart php-fpm.
+
+~~~
+sudo vi /etc/php-fpm.d/www.conf
+~~~
+
+~~~
+sudo systemctl restart php-fpm
 ~~~
 
 - Edit httpd.conf.
@@ -361,6 +380,8 @@ sudo php artisan exment:setup-dir --easy=1
 sudo php artisan exment:setup-dir
 ~~~
 
+Note: `exment:setup-dir` asks for the user name and the group name. If `[ ]` shows `ec2-user` and `apache`, press Enter twice without typing anything.
+
 - Run the following commands to connect to Redis and AWS S3.
 
 ~~~
@@ -402,13 +423,21 @@ ADMIN_HTTPS=true
 
 Note: with a load balancer, other values are needed too. Also follow [Settings when using a reverse proxy](/additional_reverse_proxy).
 
-- In the browser of your own PC, open the IP address of the web server you made and finish the initial installation of Exment. The address to open is `http://(IP address of the server)/admin`. If it does not open with `/admin`, open it without.
+- In the browser of your own PC, open the IP address of the web server you made and finish the initial installation of Exment. The address to open is `http://(IP address of the server)/admin`. If it does not open with `/admin`, open it without.  
+Note: when the check of the system requirements shows only warnings, clicking the button to go on shows "Some items are warning. Are you sure you want to install?". Read the warnings, and if they are fine, press OK and go on.
 
 - Note: if you installed by the easy installation, run the following command when the initial installation is finished. It puts back the permissions that are needed only during installation.
 
 ~~~
 cd /var/www/exment
 sudo php artisan exment:setup-dir --easy_clear=1
+~~~
+
+- When the initial installation is finished, make the settings file (`.env`) unreadable to other people.
+
+~~~
+cd /var/www/exment
+sudo chmod 640 .env
 ~~~
 
 #### When changing web server settings

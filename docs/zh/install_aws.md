@@ -1,6 +1,5 @@
 # (面向高级用户、测试版)用 AWS 搭建环境-冗余结构
-※本页的步骤适用于 Amazon Linux 2。目前的步骤（适用于 Amazon Linux 2023）请看英语页面 [(For advanced users, beta version) Environment construction with AWS - Redundant configuration](/install_aws)。  
-这是在 AWS 的 Amazon Linux2 上安装 Exment 的步骤。  
+这是在 AWS 的 Amazon Linux 2023 上安装 Exment 的步骤。  
 从安装 Web 服务器开始，从零搭建。  
 本步骤是**Web 服务器冗余化（使用多台）的结构**。  
 ※简单的 1 台结构，请看[用 AWS 搭建环境-单机结构](/zh/install_aws_single)。
@@ -47,17 +46,17 @@
 - Amazon RDS
     - MySQL 8.4.x
 - Amazon ElastiCache
-    - Redis 5.0.5
-- Amazon Linux2-A
-    - amzn2-ami-hvm-2.0.20191116.0-x86_64-gp2
-    - Apache 2.4.41
-    - PHP 8.2.x
-- Amazon Linux2-B
-    - amzn2-ami-hvm-2.0.20191116.0-x86_64-gp2
-    - Apache 2.4.41
-    - PHP 8.2.x
-- Amazon Linux2-跳板机
-    - amzn2-ami-hvm-2.0.20191116.0-x86_64-gp2
+    - Redis OSS 7.1
+- Amazon Linux 2023-A
+    - 最新的 Amazon Linux 2023 AMI
+    - Apache 2.4.x
+    - PHP 8.3.x（php-fpm）
+- Amazon Linux 2023-B
+    - 最新的 Amazon Linux 2023 AMI
+    - Apache 2.4.x
+    - PHP 8.3.x（php-fpm）
+- Amazon Linux 2023-跳板机
+    - 最新的 Amazon Linux 2023 AMI
 - Amazon Elastic Load Balancing
     - Application Load Balancer
 
@@ -73,7 +72,7 @@ AWS、SSH、创建数据库、Linux 的命令等一般的 IT 知识没有写。�
 
 - 安装时出现错误的话，请看[常见问题与故障排除](/zh/troubleshooting)。
 
-- 本步骤是以 [AWS 教程](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-lamp-amazon-linux-2.html#setting-file-permissions-2)为基础编写的。
+- 本步骤是以 [AWS 教程](https://docs.aws.amazon.com/linux/al2023/ug/ec2-lamp-amazon-linux-2023.html)为基础编写的。
 
 ## 步骤
 
@@ -81,7 +80,7 @@ AWS、SSH、创建数据库、Linux 的命令等一般的 IT 知识没有写。�
 按下面的设置创建 VPC。
 
 - 名称 : 任意 (例 : exment-vpc)
-- IPv4 CIDR 块 : XXX.XXX.0.0/16 (例 : 172.32.0.0/16)
+- IPv4 CIDR 块 : XXX.XXX.0.0/16 (例 : 172.31.0.0/16)
 - IPv6 CIDR 块 : 无
 - 租期 : 默认
 - DNS 解析、DNS 主机名处于禁用状态时，分别改为“启用”
@@ -93,13 +92,13 @@ AWS、SSH、创建数据库、Linux 的命令等一般的 IT 知识没有写。�
 - 名称 : 任意 (例 : exment-subnet-public1)
 - VPC : 上面创建的 VPC
 - 可用区 : ap-northeast-1a
-- IPv4 CIDR 块 : XXX.XXX.1.0/24 (例 : 172.32.1.0/24)
+- IPv4 CIDR 块 : XXX.XXX.1.0/24 (例 : 172.31.1.0/24)
 
 #### 公有子网 B
 - 名称 : 任意 (例 : exment-subnet-public2)
 - VPC : 上面创建的 VPC
 - 可用区 : ap-northeast-1c
-- IPv4 CIDR 块 : XXX.XXX.2.0/24 (例 : 172.32.2.0/24)
+- IPv4 CIDR 块 : XXX.XXX.2.0/24 (例 : 172.31.2.0/24)
 
 
 ### 互联网网关
@@ -151,6 +150,11 @@ Name 可以编辑。(例 : exment-rt)
 - 端口 : 80
 - 源 : 0.0.0.0/0, ::/0
 
+负载均衡器的侦听器使用 HTTPS 时，也添加下面的规则。
+- 类型 : HTTPS
+- 端口 : 443
+- 源 : 0.0.0.0/0, ::/0
+
 #### 安全组-MySQL
 - 名称 : 任意 (例 : exment-sg-mysql)
 - 描述 : 任意 (例 : exment-sg-mysql)
@@ -182,9 +186,9 @@ Name 可以编辑。(例 : exment-rt)
 在服务器上安装 MySQL 的方法，请看 [MySQL 安装步骤](/zh/install_mysql)。
 
 - 引擎 : MySQL
-- 版本 : 8.0.x
+- 版本 : 8.4.x
 - 实例标识符 : 任意 (例 : exment-db)
-- 数据库实例类 : 任意 (例 : db.t2.micro)
+- 数据库实例类 : 任意 (例 : db.t4g.micro)
 - 用户名、密码 : 各自设置
 - Virtual Private Cloud : 刚才创建的 VPC
 - 其他连接设置
@@ -196,11 +200,11 @@ Name 可以编辑。(例 : exment-rt)
 > 这里写的是用 ElastiCache 创建 Redis 时的设置。也可以另外创建实例并安装 Redis，再从各台 Web 服务器连接。  
 ※在服务器上安装 Redis 的方法，已移到[更改会话和缓存的驱动](/zh/additional_session_cache_driver)页面。
 
-- 集群引擎 : Redis
+- 集群引擎 : Redis OSS
 - 名称 : 任意 (例 : exment-redis)
-- 引擎版本兼容性 : 5.0.5
+- 引擎版本兼容性 : 7.1
 - 端口 : 6379
-- 节点类型 : 任意 (例 : cache.t2.micro)
+- 节点类型 : 任意 (例 : cache.t4g.micro)
 - 子网组 : 新建
     - 名称 : 任意 (例 : exment-redis-subnet)
     - VPC : 刚才创建的 VPC
@@ -213,8 +217,8 @@ Name 可以编辑。(例 : exment-rt)
 跳板机是用 SSH 连接 Web 服务器时先连接的服务器。
 
 #### 跳板机
-- AMI : Amazon Linux 2 AMI x86
-- 实例大小 : 任意 (例 : t2.nano)
+- AMI : Amazon Linux 2023 AMI（64 位 (x86)，最新的）
+- 实例大小 : 任意 (例 : t3.nano)
 - 实例数 : 1
 - 网络 : 刚才创建的 VPC
 - 子网 : 任意
@@ -223,8 +227,8 @@ Name 可以编辑。(例 : exment-rt)
 - 安全组 : 安全组-SSH
 
 #### Web 服务器
-- AMI : Amazon Linux 2 AMI x86
-- 实例大小 : 任意 (例 : t2.micro)
+- AMI : Amazon Linux 2023 AMI（64 位 (x86)，最新的）
+- 实例大小 : 任意 (例 : t3.micro)
 - 实例数 : 1
 - 网络 : 刚才创建的 VPC
 - 子网 : 公有子网 A
@@ -254,23 +258,25 @@ ssh -i ~/exment_key.pem ec2-user@(Web 服务器 A 的私有 IP 地址)
 
 #### Web 服务器设置
 
-- 执行下面的命令，更新软件包，安装需要的软件。
+- 执行下面的命令，更新软件包，并安装需要的软件。
 
 ~~~
-sudo yum -y update
-sudo amazon-linux-extras install -y php8.2
-sudo yum install -y httpd mysql
-sudo yum -y install php-pecl-zip.x86_64 php-xml.x86_64 php-mbstring.x86_64 php-gd.x86_64 php-sodium.x86_64 php-dom.x86_64
+sudo dnf -y update
+sudo dnf -y install httpd wget unzip mariadb1011-client-utils
+sudo dnf -y install php8.3 php8.3-fpm php8.3-mysqlnd php8.3-pdo php8.3-gd php8.3-mbstring php8.3-xml php8.3-intl php8.3-zip php8.3-bcmath php8.3-opcache php8.3-sodium
 ~~~
 
-- 执行下面的命令，启动 Apache，并设置为自动启动。
+※PHP 按照 Exment 7.3 的[运行环境](/zh/server?id=运行环境)安装 8.3。`mariadb1011-client-utils` 提供 `mysql` 和 `mysqldump` 命令（Exment 备份时使用）。不把 MySQL 安装在同一台服务器上时，也需要这些命令。
+
+- 执行下面的命令，启动 php-fpm 和 Apache，并设为自动启动。  
+在 Amazon Linux 2023 上，Apache 通过 php-fpm 运行 PHP。
 
 ~~~
-sudo systemctl start httpd
-sudo systemctl enable httpd
+sudo systemctl start php-fpm httpd
+sudo systemctl enable php-fpm httpd
 ~~~
 
-- 创建 swap 区域（内存不够时使用的磁盘区域）。
+- 创建交换空间（内存不足时使用的磁盘空间）。
 
 ~~~
 sudo dd if=/dev/zero of=/swapfile bs=1M count=1024
@@ -279,7 +285,14 @@ sudo mkswap /swapfile
 sudo swapon /swapfile
 ~~~
 
-- 安装 composer。
+- 设置为重新启动服务器后也使用交换空间。
+
+~~~
+echo '/swapfile none swap sw 0 0' | sudo tee -a /etc/fstab
+~~~
+
+- 安装 Composer。
+
 ~~~
 cd ~
 php -r "copy('https://getcomposer.org/installer', 'composer-setup.php');"
@@ -288,24 +301,52 @@ php -r "unlink('composer-setup.php');"
 sudo mv composer.phar /usr/local/bin/composer
 ~~~
 
+- 让 PHP（php-fpm）能找到 Composer。打开设置文件，删除 `;env[PATH] = /usr/local/bin:/usr/bin:/bin` 这一行开头的 `;` 并保存，然后重新启动 php-fpm。
+
+~~~
+sudo vi /etc/php-fpm.d/www.conf
+~~~
+
+~~~
+sudo systemctl restart php-fpm
+~~~
+
+- 把 PHP 的设置值改为 Exment 的推荐值（请看[推荐设置](/zh/server?id=推荐设置)）。OPcache（让 PHP 运行更快的功能）的值也按[性能调优](/zh/tuning)页面的推荐设置。用下面的命令创建设置文件，并重新启动 php-fpm。  
+更改[更改 PHP 设置值](/zh/additional_php_ini)中说明的内存使用量、超时时间等时，也请修改这个文件。
+
+~~~
+sudo tee /etc/php.d/99-exment.ini <<'EOF'
+memory_limit = 512M
+max_input_vars = 10000
+upload_max_filesize = 10M
+post_max_size = 10M
+max_file_uploads = 100
+max_execution_time = 180
+opcache.memory_consumption = 256
+opcache.interned_strings_buffer = 16
+opcache.max_accelerated_files = 20000
+EOF
+sudo systemctl restart php-fpm
+~~~
+
 - 修改 httpd.conf。
 
 ~~~
 sudo vi /etc/httpd/conf/httpd.conf
 
-# 把下面的内容添加到末尾
+# 在末尾添加下面的内容
 
 <VirtualHost *:80>
   DocumentRoot /var/www/exment/public
   <Directory /var/www/exment/public>
-    Allow from all
     AllowOverride All
     Require all granted
   </Directory>
 </VirtualHost>
 ~~~
 
-- 重新启动 apache。
+- 重新启动 Apache。
+
 ~~~
 sudo systemctl restart httpd
 ~~~
@@ -342,6 +383,8 @@ sudo php artisan exment:setup-dir --easy=1
 sudo php artisan exment:setup-dir
 ~~~
 
+※`exment:setup-dir` 会询问用户名和组名。`[ ]` 中显示 `ec2-user` 和 `apache` 时，请不输入任何内容，按 2 次 Enter。
+
 - 为了连接 Redis 和 AWS S3，执行下面的命令。
 
 ~~~
@@ -355,7 +398,8 @@ composer require predis/predis
 ~~~
 
 # 更改已有的设置值
-CACHE_STORE=redis #更改缓存的保存位置时。改写为 redis
+CACHE_STORE=redis #缓存的保存位置。只使用站点的 config/cache.php 读取的名称，所以两个都要写
+CACHE_DRIVER=redis
 SESSION_DRIVER=redis #更改会话的保存位置时。改写为 redis
 REDIS_CLIENT=predis #使用上面安装的“predis”连接 Redis
 REDIS_HOST=127.0.0.1 #redis 的主机名
@@ -380,12 +424,23 @@ AWS_BUCKET_PLUGIN=(插件使用的 AWS S3 存储桶)
 ADMIN_HTTPS=true
 ~~~
 
-- 用手边电脑的浏览器打开搭建好的 Web 服务器的 IP 地址，完成 Exment 的初始安装。要打开的地址是 `http://(服务器的 IP 地址)/admin`。如果加 `/admin` 打不开，请去掉后再打开。
+※使用负载均衡器时，还需要其他值。请同时进行[采用反向代理时的设置](/zh/additional_reverse_proxy)。
 
-- ※用简易安装进行安装时，初始安装完成后，请执行下面的命令。把只在安装时需要的权限恢复原状。
+- 在您自己电脑的浏览器中，访问所建 Web 服务器的 IP 地址，完成 Exment 的初始安装。打开的地址是 `http://(服务器的 IP 地址)/admin`。加上 `/admin` 打不开时，请去掉它再打开。  
+※系统要求的确认中只有警告时，进入下一步会显示“有项目处于警告状态。确定要继续安装吗？”。请查看内容，没有问题就按 OK 继续。
+
+- ※用简易安装安装时，请在初始安装完成后执行下面的命令。它会收回只在安装时需要的权限。
 
 ~~~
-php artisan exment:setup-dir --easy_clear=1
+cd /var/www/exment
+sudo php artisan exment:setup-dir --easy_clear=1
+~~~
+
+- 初始安装完成后，把设置文件（`.env`）设为其他人不能读取。
+
+~~~
+cd /var/www/exment
+sudo chmod 640 .env
 ~~~
 
 #### Web 服务器 更改设置时
@@ -411,7 +466,7 @@ sudo systemctl restart php-fpm
 - 在左侧菜单的“AMI”中选择上面创建的映像，单击“启动”按钮。
 
 按下面的设置创建 Web 服务器。
-  - 实例大小 : 任意 (例 : t2.micro)
+  - 实例大小 : 任意 (例 : t3.micro)
   - 实例数 : 1
   - 网络 : 刚才创建的 VPC
   - 子网 : 公有子网 B
