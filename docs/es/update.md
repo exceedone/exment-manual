@@ -2,6 +2,15 @@
 Estos son los pasos para pasar Exment a una versión nueva.  
 Para ver qué cambió en cada versión, consulte las [Notas de la versión](/release_note) (inglés).
 
+<!-- mv:update -->
+**Ver en vídeo (67 segundos)**  
+El orden de una actualización: primero la copia; al final, comprobar la versión y los registros.
+
+<video class="mv" muted playsinline controls preload="none" poster="/media/howto/update_en.webp" width="1280" height="720" aria-label="Actualización" style="max-width:100%;height:auto"><source src="/media/howto/update_x.mp4" type="video/mp4"><track kind="captions" srclang="es" label="Español" src="/docs/media/howto/update_es.vtt" default></video>
+
+<small>Voz: inglés, Kokoro (voz sintética), con subtítulos en español. Los datos y nombres son ficticios.</small>
+<!-- /mv:update -->
+
 ## Pasos de la actualización
 1. **Comprobar la versión actual**
 2. **Hacer una copia de seguridad**

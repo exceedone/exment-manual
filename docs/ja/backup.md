@@ -9,6 +9,15 @@ Exmentのデータを保存しておく「バックアップ」と、保存し�
 | バックアップから元に戻す | リストア |
 | コマンドで行う | (上級者向け)コマンドによるバックアップ・(上級者向け)コマンドによるリストア |
 
+<!-- mv:backup -->
+**動画で見る（62秒）**  
+バックアップの取り方、中のたしかめ方、自動で取る設定が分かります。
+
+<video class="mv" muted playsinline controls preload="none" poster="/media/howto/backup_ja.webp" width="1280" height="720" aria-label="バックアップ・リストア" style="max-width:100%;height:auto"><source src="/media/howto/backup_ja.mp4" type="video/mp4"><track kind="captions" srclang="ja" label="日本語" src="/docs/media/howto/backup_ja.vtt"></video>
+
+<small>声：VOICEVOX:四国めたん（合成音声）。画面のデータと名前は架空です。</small>
+<!-- /mv:backup -->
+
 ## 概要
 バックアップとリストアは、たとえば次のようなときに使います。
 

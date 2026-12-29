@@ -8,6 +8,15 @@ Cách "sao lưu" (backup) để cất giữ dữ liệu của Exment, và cách 
 | Đưa về như cũ từ bản sao lưu | Khôi phục |
 | Làm bằng lệnh | (Dành cho người dùng nâng cao) Sao lưu bằng lệnh, (Dành cho người dùng nâng cao) Khôi phục bằng lệnh |
 
+<!-- mv:backup -->
+**Xem video (57 giây)**  
+Cách sao lưu, kiểm tra bản sao lưu và sao lưu tự động.
+
+<video class="mv" muted playsinline controls preload="none" poster="/media/howto/backup_en.webp" width="1280" height="720" aria-label="Sao lưu / Khôi phục" style="max-width:100%;height:auto"><source src="/media/howto/backup_x.mp4" type="video/mp4"><track kind="captions" srclang="vi" label="Tiếng Việt" src="/docs/media/howto/backup_vi.vtt" default></video>
+
+<small>Giọng đọc: tiếng Anh, Kokoro (giọng tổng hợp), có phụ đề tiếng Việt. Dữ liệu và tên trên màn hình là giả định.</small>
+<!-- /mv:backup -->
+
 ## Tổng quan
 Sao lưu và khôi phục được dùng, ví dụ, trong những lúc sau.
 

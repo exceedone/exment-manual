@@ -5,6 +5,15 @@
 ※初始为“不使用”。请由系统管理员在“设置：系统”→“[功能管理](/zh/feature)”中把“用户的 API 密钥”设为使用，并选择可以使用的角色组。  
 ※OAuth 的访问令牌（[API 设置](/zh/api)）可以照常使用。
 
+<!-- mv:api_keys -->
+**观看视频（82秒）**  
+了解如何创建 API 密钥，并让 AI 读取 Exment 的数据。
+
+<video class="mv" muted playsinline controls preload="none" poster="/media/howto/api_keys_en.webp" width="1280" height="720" aria-label="API 密钥" style="max-width:100%;height:auto"><source src="/media/howto/api_keys_x.mp4" type="video/mp4"><track kind="captions" srclang="zh" label="简体中文" src="/docs/media/howto/api_keys_zh.vtt" default></video>
+
+<small>语音：英语，Kokoro（合成语音），附中文字幕。画面中的数据和名称均为虚构。</small>
+<!-- /mv:api_keys -->
+
 ## 创建自己的密钥
 从右上角用户菜单的“设置”页面中的“API 密钥”打开（URL 为 `/auth/api_keys`）。系统管理员也可以从“API 设置”的列表打开。
 

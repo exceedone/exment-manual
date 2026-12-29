@@ -1,0 +1,46 @@
+WEBVTT
+
+00:00:00.100 --> 00:00:02.936 line:56%
+So sichern Sie Ihre Daten in Exment.
+
+00:00:03.086 --> 00:00:08.925 line:84% position:13% size:85% align:start
+Als Administrator „Settings: System“
+(Einstellungen: System) → „Backup“ öffnen.
+
+00:00:09.075 --> 00:00:12.704 line:84% position:13% size:85% align:start
+Klicken Sie oben rechts
+auf „Backup“ (Sicherung).
+
+00:00:12.854 --> 00:00:16.058 line:84% position:13% size:85% align:start
+Klicken Sie auf „Confirm“ (Bestätigen).
+
+00:00:16.208 --> 00:00:19.924 line:84% position:13% size:85% align:start
+Warten Sie, bis der Vorgang beendet ist.
+
+00:00:20.074 --> 00:00:23.793 line:84% position:13% size:85% align:start
+Prüfen Sie, ob „Succeeded“
+(Erfolgreich) angezeigt wird.
+
+00:00:23.943 --> 00:00:29.032 line:84% position:13% size:85% align:start
+Klicken Sie auf das Symbol ganz
+rechts, um die Datei herunterzuladen.
+
+00:00:29.182 --> 00:00:36.336 line:84% position:13% size:85% align:start
+Öffnen Sie die ZIP-Datei. Hat eine
+.sql-Datei 0 Byte, sichern Sie erneut.
+
+00:00:36.486 --> 00:00:42.451 line:84% position:13% size:85% align:start
+„Auto Backup“ (Automatische Sicherung)
+auf YES: läuft zu fester Zeit.
+
+00:00:42.601 --> 00:00:47.385 line:84% position:13% size:85% align:start
+Wählen Sie Abstand und Uhrzeit
+und klicken Sie auf „Save“.
+
+00:00:47.535 --> 00:00:52.237 line:84% position:13% size:85% align:start
+Für automatische Sicherungen muss auch
+der Aufgabenplan eingerichtet sein.
+
+00:00:52.387 --> 00:00:57.040 line:56%
+Sichern Sie auch vor
+jeder größeren Änderung.

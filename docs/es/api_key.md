@@ -5,6 +5,15 @@ Nota: esta función se puede usar desde Exment v7.2.1.
 Nota: al principio no se usa. El administrador del sistema debe activar "Claves de API de los usuarios" en "Configuración: sistema" → "[Gestión de funciones](/es/feature)" y elegir los grupos de roles que pueden usarla.  
 Nota: los tokens de acceso de OAuth ([Configuración de la API](/es/api)) se pueden usar como hasta ahora.
 
+<!-- mv:api_keys -->
+**Ver en vídeo (82 segundos)**  
+Cómo crear una clave de API y dejar que una IA lea sus datos en Exment.
+
+<video class="mv" muted playsinline controls preload="none" poster="/media/howto/api_keys_en.webp" width="1280" height="720" aria-label="Claves de API" style="max-width:100%;height:auto"><source src="/media/howto/api_keys_x.mp4" type="video/mp4"><track kind="captions" srclang="es" label="Español" src="/docs/media/howto/api_keys_es.vtt" default></video>
+
+<small>Voz: inglés, Kokoro (voz sintética), con subtítulos en español. Los datos y nombres son ficticios.</small>
+<!-- /mv:api_keys -->
+
 ## Crear una clave propia
 Se abre desde "Claves de API", en la pantalla "Configuración" del menú de usuario, arriba a la derecha (la URL es `/auth/api_keys`). Los administradores del sistema también pueden abrirla desde la lista de "Configuración de la API".
 
