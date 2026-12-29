@@ -16,7 +16,7 @@ Azure App Service（Web Apps）の Linux と、Azure Database for MySQL に Exme
 4. PHP の設定をする
 5. Exment を置く
 6. インストールする
-7. タスクスケジュール（cron）を設定する
+7. タスクスケジュール（WebJobs）を設定する
 8. ファイル・セッションの置き場所を決める（スケールアウトするとき）
 
 <figure class="dg" data-dg="azure_shape" role="group" aria-label="Azure に入れたときの、でき上がりの形">
@@ -28,7 +28,7 @@ Azure App Service（Web Apps）の Linux と、Azure Database for MySQL に Exme
 <div class="dg-node c-blue h main"><i class="dg-i i-window"></i><div class="dg-t"><b>Exment</b><small>nginx と PHP で動く</small></div></div>
 <div class="dg-row">
 <div class="dg-node c-blue"><i class="dg-i i-file"></i><div class="dg-t"><b>/home フォルダー</b><small>Exment と添付ファイル</small><small>再起動しても残る</small></div></div>
-<div class="dg-node c-violet"><i class="dg-i i-clock"></i><div class="dg-t"><b>タスクスケジュール（cron）</b><small>WebJobs で、1 分ごとに呼び出す設定にする</small></div></div>
+<div class="dg-node c-violet"><i class="dg-i i-clock"></i><div class="dg-t"><b>タスクスケジュール</b><small>WebJobs で、1 分ごとに呼び出す設定にする</small></div></div>
 </div>
 </div>
 <div class="dg-arrow down" aria-hidden="true"></div>
@@ -337,7 +337,7 @@ php artisan exment:install
 - 権限のエラー（Permission denied）が出たときは、SSH で `php artisan exment:setup-dir` を実行してください（[ファイルパーミッション設定](/ja/server?id=ファイルパーミッション設定)）。
 - App Service の `/home` では、ファイルの権限（パーミッション）を変えられません。そのため、「[セキュリティチェック](/ja/security_check)」の「重要なファイルの権限」と「ログと個人情報」は、「修正してください」のままになります。SSH や「高度なツール（Kudu）」を開ける人は、必要な人だけにしてください。
 
-### 7. タスクスケジュール（cron）を設定する
+### 7. タスクスケジュール（WebJobs）を設定する
 Exment の通知・自動バックアップなどには、`php artisan schedule:run` を毎分動かす設定が必要です（[タスクスケジュール](/ja/additional_task_schedule)）。  
 App Service（Linux）には cron がないため、App Service の **WebJobs**（決まった時間に動くスクリプト）を使います。
 
