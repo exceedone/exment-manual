@@ -17,6 +17,24 @@ Web 서버 설치부터 시작해서 새 환경을 처음부터 구축합니다.
 <figcaption>웹 서버는 1대입니다. 이 서버가 멈추면 Exment도 멈춥니다. 잘 멈추지 않게 하려면 이중화 구성 페이지를 보십시오</figcaption>
 </figure>
 
+<figure class="dg" data-dg="aws_single_flow" role="group" aria-label="AWS에 Exment를 설치하는 흐름">
+<div class="dg-row">
+<div class="dg-node c-amber h"><i class="dg-n corner">1</i><i class="dg-i i-cloud"></i><div class="dg-t"><b>서버 만들기</b><small>웹 서버(EC2)</small><small>데이터베이스(Amazon RDS 등)</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-blue h main"><i class="dg-n corner">2</i><i class="dg-i i-terminal"></i><div class="dg-t"><b>필요한 것 설치하기</b><small>Apache·PHP·Composer</small><small>Exment 파일을 서버에 두기</small></div></div>
+</div>
+<div class="dg-arrow down" aria-hidden="true"></div>
+<div class="dg-row">
+<div class="dg-node c-violet"><i class="dg-n corner">3</i><i class="dg-i i-window"></i><div class="dg-t"><b>초기 설정하기</b><small>브라우저에서 /admin 열기</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-green"><i class="dg-n corner">4</i><i class="dg-i i-check"></i><div class="dg-t"><b>대시보드가 열림</b><small>서버에서 파일 권한을 되돌리기</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-teal"><i class="dg-n corner">5</i><i class="dg-i i-shield"></i><div class="dg-t"><b>백업과 점검</b><small>백업하기</small><small>"보안 점검"과 "튜닝" 화면 보기</small></div></div>
+</div>
+<div class="dg-foot box">HTTPS·메일·정기 실행(cron) 설정은 이 흐름에 포함되어 있지 않습니다.</div>
+<figcaption>1과 2는 AWS 화면과 명령어로 합니다. 3부터는 주로 브라우저에서 합니다</figcaption>
+</figure>
+
 ## 환경
 이 페이지의 절차는 다음 환경에서 확인했습니다.
 - Amazon Linux 2023

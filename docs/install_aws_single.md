@@ -17,6 +17,24 @@ Note: for a redundant AWS configuration (with several web servers), see [Environ
 <figcaption>There is one web server. If it stops, Exment stops. To keep it running, see the page on the redundant configuration</figcaption>
 </figure>
 
+<figure class="dg" data-dg="aws_single_flow" role="group" aria-label="The flow of putting Exment on AWS">
+<div class="dg-row">
+<div class="dg-node c-amber h"><i class="dg-n corner">1</i><i class="dg-i i-cloud"></i><div class="dg-t"><b>Make the servers</b><small>Web server (EC2)</small><small>Database (such as Amazon RDS)</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-blue h main"><i class="dg-n corner">2</i><i class="dg-i i-terminal"></i><div class="dg-t"><b>Install what is needed</b><small>Apache, PHP, Composer</small><small>Put the files of Exment on the server</small></div></div>
+</div>
+<div class="dg-arrow down" aria-hidden="true"></div>
+<div class="dg-row">
+<div class="dg-node c-violet"><i class="dg-n corner">3</i><i class="dg-i i-window"></i><div class="dg-t"><b>Do the initial setup</b><small>Open /admin in a browser</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-green"><i class="dg-n corner">4</i><i class="dg-i i-check"></i><div class="dg-t"><b>The dashboard opens</b><small>On the server, put the file permissions back</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-teal"><i class="dg-n corner">5</i><i class="dg-i i-shield"></i><div class="dg-t"><b>Backup and checks</b><small>Make a backup</small><small>See the Security Check and Tuning screens</small></div></div>
+</div>
+<div class="dg-foot box">The settings for HTTPS, mail and scheduled tasks (cron) are not part of this flow.</div>
+<figcaption>Steps 1 and 2 are done on the AWS screens and with commands. From step 3, you mainly use the browser</figcaption>
+</figure>
+
 ## Environment
 The steps on this page were made with the following environment.
 - Amazon Linux 2023

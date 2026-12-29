@@ -17,6 +17,24 @@ Các bước này dành cho **cấu hình đơn giản với 1 máy chủ Web**.
 <figcaption>Chỉ có một máy chủ Web. Nếu máy này dừng, Exment cũng dừng. Muốn ít bị gián đoạn hơn, hãy xem trang cấu hình dự phòng</figcaption>
 </figure>
 
+<figure class="dg" data-dg="aws_single_flow" role="group" aria-label="Các bước cài Exment lên AWS">
+<div class="dg-row">
+<div class="dg-node c-amber h"><i class="dg-n corner">1</i><i class="dg-i i-cloud"></i><div class="dg-t"><b>Tạo máy chủ</b><small>Máy chủ Web (EC2)</small><small>Cơ sở dữ liệu (như Amazon RDS)</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-blue h main"><i class="dg-n corner">2</i><i class="dg-i i-terminal"></i><div class="dg-t"><b>Cài những thứ cần thiết</b><small>Apache, PHP, Composer</small><small>Đặt các tệp của Exment</small></div></div>
+</div>
+<div class="dg-arrow down" aria-hidden="true"></div>
+<div class="dg-row">
+<div class="dg-node c-violet"><i class="dg-n corner">3</i><i class="dg-i i-window"></i><div class="dg-t"><b>Thiết lập ban đầu</b><small>Mở /admin trên trình duyệt</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-green"><i class="dg-n corner">4</i><i class="dg-i i-check"></i><div class="dg-t"><b>Bảng điều khiển mở ra</b><small>Trên máy chủ, đặt lại quyền của tệp</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-teal"><i class="dg-n corner">5</i><i class="dg-i i-shield"></i><div class="dg-t"><b>Sao lưu và kiểm tra</b><small>Tạo bản sao lưu</small><small>Xem màn hình “Kiểm tra bảo mật” và “Tinh chỉnh hiệu năng”</small></div></div>
+</div>
+<div class="dg-foot box">Các bước này không gồm thiết lập HTTPS, email và tác vụ định kỳ (cron).</div>
+<figcaption>Bước 1 và 2 làm trên màn hình AWS và bằng lệnh. Từ bước 3 chủ yếu dùng trình duyệt</figcaption>
+</figure>
+
 ## Môi trường
 Các bước ở trang này được dựng với môi trường sau.
 - Amazon Linux 2023

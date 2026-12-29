@@ -17,6 +17,24 @@ Este procedimiento es para **una configuración sencilla, con 1 servidor web**.
 <figcaption>Hay un solo servidor web. Si se para, Exment también se para. Para reducir las paradas, vea la página de la configuración redundante</figcaption>
 </figure>
 
+<figure class="dg" data-dg="aws_single_flow" role="group" aria-label="Pasos para instalar Exment en AWS">
+<div class="dg-row">
+<div class="dg-node c-amber h"><i class="dg-n corner">1</i><i class="dg-i i-cloud"></i><div class="dg-t"><b>Crear los servidores</b><small>Servidor web (EC2)</small><small>Base de datos (como Amazon RDS)</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-blue h main"><i class="dg-n corner">2</i><i class="dg-i i-terminal"></i><div class="dg-t"><b>Instalar lo necesario</b><small>Apache, PHP, Composer</small><small>Colocar los archivos de Exment</small></div></div>
+</div>
+<div class="dg-arrow down" aria-hidden="true"></div>
+<div class="dg-row">
+<div class="dg-node c-violet"><i class="dg-n corner">3</i><i class="dg-i i-window"></i><div class="dg-t"><b>Hacer la configuración inicial</b><small>Abrir /admin en el navegador</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-green"><i class="dg-n corner">4</i><i class="dg-i i-check"></i><div class="dg-t"><b>Se abre el panel</b><small>En el servidor, restaurar los permisos de los archivos</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-teal"><i class="dg-n corner">5</i><i class="dg-i i-shield"></i><div class="dg-t"><b>Copia de seguridad y comprobación</b><small>Hacer una copia de seguridad</small><small>Ver las pantallas «Comprobación de seguridad» y «Optimización»</small></div></div>
+</div>
+<div class="dg-foot box">La configuración de HTTPS, correo y tareas periódicas (cron) no está incluida en estos pasos.</div>
+<figcaption>Los pasos 1 y 2 se hacen en las pantallas de AWS y con comandos. Desde el paso 3 se usa sobre todo el navegador</figcaption>
+</figure>
+
 ## Entorno
 Los pasos de esta página se han comprobado en el entorno siguiente.
 - Amazon Linux 2023
