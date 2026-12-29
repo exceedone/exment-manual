@@ -138,28 +138,26 @@ extension_dir => C:\xampp\php\ext => C:\xampp\php\ext
 
 
 2. 从下面的网站下载从 PHP 连接 Microsoft SQL Server 用的驱动程序。  
-https://docs.microsoft.com/en-us/sql/connect/php/download-drivers-php-sql-server?view=sql-server-ver15
+https://docs.microsoft.com/en-us/sql/connect/php/download-drivers-php-sql-server?view=sql-server-ver15  
+使用 PHP 8.3 时，请下载[版本 5.13.3](https://github.com/microsoft/msphpsql/releases/tag/v5.13.3) 的“Windows_5.13.3RTW.zip”。从 5.14 开始，只支持 PHP 8.4 及以上。
 
-3. 运行下载的 EXE 文件。会出现下面这样的对话框。  
-![安装 SQL Server](../img/database/sqlserver2.png)
+3. 解压下载的 ZIP 文件，把与所用 PHP 相符的 dll 文件复制到步骤 1 中记下的文件夹。  
+dll 文件的名称形如 `php_pdo_sqlsrv_83_ts_x64.dll`。选择哪一个，请看步骤 5 的说明。
 
-4. 粘贴步骤 1 中记下的文件路径，点击“OK”。  
-![安装 SQL Server](../img/database/sqlserver3.png)
+4. 安装 [Microsoft ODBC Driver for SQL Server](https://learn.microsoft.com/zh-cn/sql/connect/odbc/download-odbc-driver-for-sql-server)。PHP 的驱动程序通过它连接 SQL Server。
 
-5. 连接 SQL Server 用的 dll 文件会放到 PHP 的扩展库文件夹中。  
-![安装 SQL Server](../img/database/sqlserver4.png)
-
-6. 打开 php.ini 文件，在文件的最后写入下面的内容。  
-※文件名请按照注释的内容更改。
+5. 打开 php.ini 文件，在文件的最后写入下面的内容。  
+※文件名请按照下面的说明更改。
 
 ```
-extension=php_pdo_sqlsrv_82_ts_x64.dll
-# “82”部分：所用 PHP 的版本。使用 PHP8.3 时为 83
-# “ts”部分：执行命令“php -i | find "Thread Safety"”时，显示“enabled”就写“ts”，显示“disabled”就写“nts”
-# “x64”部分：执行命令“php -v”时，第 1 行包含“x64”就写“x64”，否则写“x86”
+extension=php_pdo_sqlsrv_83_ts_x64.dll
 ```
 
-7. 重新启动 PHP。这样，Windows 上的设置就完成了。
+- “83”部分：所用 PHP 的版本。使用 PHP 8.4 时为 84
+- “ts”部分：执行命令 `php -i | find "Thread Safety"` 时，显示“enabled”就写“ts”，显示“disabled”就写“nts”
+- “x64”部分：执行命令 `php -v` 时，第 1 行包含“x64”就写“x64”，否则写“x86”
+
+6. 重新启动 PHP。这样，Windows 上的设置就完成了。
 
 
 #### Linux

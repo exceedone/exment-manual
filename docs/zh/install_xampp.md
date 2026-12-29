@@ -171,7 +171,7 @@ php artisan config:cache
 更改 PHP 的版本时，请按下面的步骤进行。
 
 - 版本升级的作业过程中，无法访问 Exment。
-- 下面的例子是从 PHP7.4 更新到 PHP8.2 的步骤。这是不更新整个 XAMPP、只替换 PHP 的方法。
+- 下面的例子是从 PHP 8.2 更新到 PHP 8.3 的步骤。这是不更新整个 XAMPP、只替换 PHP 的方法。
 - 根据环境、导入的时期、版本和安装方法，步骤可能不同。
 
 1. 作为作业的准备，停止 Apache 和 MySQL，退出 XAMPP 控制面板。
@@ -192,7 +192,8 @@ php artisan config:cache
 
 5. 启动 XAMPP 控制面板。
 
-6. 按 Apache 的 config 按钮，从下拉列表中选择“Apache(httpd-xampp.conf)”。 
+6. 按 Apache 的 config 按钮，从下拉列表中选择“Apache(httpd-xampp.conf)”。  
+   ※只有从 PHP 7 换到 PHP 8 时，才需要步骤 6 和 7。像从 PHP 8.2 换到 PHP 8.3 这样，在 PHP 8 之间更换时，请直接进行步骤 8。  
    ![XAMPP 选择页面](../img/xampp/xampp9.png)
 
 7. 编辑 httpd-xampp.conf。 

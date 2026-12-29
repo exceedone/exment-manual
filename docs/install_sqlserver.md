@@ -138,29 +138,26 @@ extension_dir => C:\xampp\php\ext => C:\xampp\php\ext
 
 
 2. From the following site, download the driver for connecting to Microsoft SQL Server from PHP.  
-https://docs.microsoft.com/en-us/sql/connect/php/download-drivers-php-sql-server?view=sql-server-ver15
+https://docs.microsoft.com/en-us/sql/connect/php/download-drivers-php-sql-server?view=sql-server-ver15  
+If you use PHP 8.3, download "Windows_5.13.3RTW.zip" of [version 5.13.3](https://github.com/microsoft/msphpsql/releases/tag/v5.13.3). Version 5.14 and later are for PHP 8.4 or higher.
 
-3. Run the downloaded EXE file. A dialog like the following appears.  
-![SQL Server installation](img/database/sqlserver2.png)
+3. Extract the downloaded ZIP file, and copy the dll file that matches your PHP to the folder you noted in step 1.  
+The name of the dll file looks like `php_pdo_sqlsrv_83_ts_x64.dll`. To find which one to choose, see the explanation in step 5.
 
-4. Paste the file path you noted in step 1, and click "OK".  
-![SQL Server installation](img/database/sqlserver3.png)
+4. Install the [Microsoft ODBC Driver for SQL Server](https://learn.microsoft.com/en-us/sql/connect/odbc/download-odbc-driver-for-sql-server). The PHP driver uses it to connect to SQL Server.
 
-5. The dll files for connecting to SQL Server are placed in the PHP extension library folder.  
-![SQL Server installation](img/database/sqlserver4.png)
-
-6. Open the php.ini file and write the following at the end of the file.  
-※Change the file name according to the comments.
+5. Open the php.ini file and write the following at the end of the file.  
+※Change the file name according to the explanation below.
 
 ```
-extension=php_pdo_sqlsrv_82_ts_x64.dll
+extension=php_pdo_sqlsrv_83_ts_x64.dll
 ```
 
-- "82" part: the version of PHP you are using. If you are using PHP 8.3, use 83
+- "83" part: the version of PHP you are using. If you are using PHP 8.4, use 84
 - "ts" part: run the command `php -i | find "Thread Safety"`. If it shows "enabled", enter "ts"; if it shows "disabled", enter "nts"
 - "x64" part: run the command `php -v`. If the first line contains "x64", enter "x64"; otherwise enter "x86"
 
-7. Restart PHP. This completes the settings on Windows.
+6. Restart PHP. This completes the settings on Windows.
 
 
 #### Linux

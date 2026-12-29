@@ -138,29 +138,26 @@ extension_dir => C:\xampp\php\ext => C:\xampp\php\ext
 
 
 2. 次のサイトから、PHP から Microsoft SQL Server に接続するためのドライバーをダウンロードします。  
-https://docs.microsoft.com/ja-jp/sql/connect/php/download-drivers-php-sql-server?view=sql-server-ver15
+https://docs.microsoft.com/ja-jp/sql/connect/php/download-drivers-php-sql-server?view=sql-server-ver15  
+PHP 8.3 を使っている場合は、[バージョン 5.13.3](https://github.com/microsoft/msphpsql/releases/tag/v5.13.3) の「Windows_5.13.3RTW.zip」をダウンロードしてください。5.14 からは、PHP 8.4 以上が対象です。
 
-3. ダウンロードした EXE ファイルを実行すると、次のようなダイアログが表示されます。  
-![SQL Server インストール](img/database/sqlserver2.png)
+3. ダウンロードした ZIP ファイルを展開し、使っている PHP に合う dll ファイルを、手順 1 で控えたフォルダーにコピーします。  
+dll ファイルの名前は `php_pdo_sqlsrv_83_ts_x64.dll` の形です。どれを選ぶかは、手順 5 の説明を見てください。
 
-4. 手順 1 で控えたファイルパスを貼り付け、「OK」をクリックします。  
-![SQL Server インストール](img/database/sqlserver3.png)
+4. [Microsoft ODBC Driver for SQL Server](https://learn.microsoft.com/ja-jp/sql/connect/odbc/download-odbc-driver-for-sql-server) をインストールします。PHP のドライバーは、これを使って SQL Server に接続します。
 
-5. SQL Server に接続するための dll ファイルが、PHP の拡張ライブラリのフォルダーに配置されます。  
-![SQL Server インストール](img/database/sqlserver4.png)
-
-6. php.ini ファイルを開き、ファイルの末尾に次の内容を追記します。  
-※ファイル名は、コメントの説明に合わせて変更してください。
+5. php.ini ファイルを開き、ファイルの末尾に次の内容を追記します。  
+※ファイル名は、下の説明に合わせて変更してください。
 
 ```
-extension=php_pdo_sqlsrv_82_ts_x64.dll
+extension=php_pdo_sqlsrv_83_ts_x64.dll
 ```
 
-- "82"部分：利用しているPHPのバージョン。PHP8.3を使用していれば83
+- "83"部分：利用しているPHPのバージョン。PHP8.4を使用していれば84
 - "ts"部分：コマンド`php -i | find "Thread Safety"`を実施時に、「enabled」と出れば「ts」を、「disabled」と出れば「nts」を記入
 - "x64"部分：コマンド`php -v`を実施時に、1行目に「x64」が含まれていれば「x64」を、そうでなければ「x86」を記入
 
-7. PHP を再起動します。以上で、Windows での設定は完了です。
+6. PHP を再起動します。以上で、Windows での設定は完了です。
 
 
 #### Linux

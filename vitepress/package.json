@@ -5,7 +5,7 @@
   "scripts": {
     "prepare-src": "node prepare.mjs",
     "dev": "node prepare.mjs && vitepress dev",
-    "build": "node prepare.mjs && vitepress build && node check-dist.mjs",
+    "build": "node prepare.mjs && vitepress build && node check-dist.mjs && node check-seo.mjs",
     "preview": "vitepress preview"
   },
   "devDependencies": {

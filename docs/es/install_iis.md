@@ -15,7 +15,7 @@ El flujo general es el siguiente.
 Los pasos de esta página se han preparado con el entorno siguiente.
 - Windows Server 2019 Standard, versión japonesa
 - IIS 10
-- PHP 8.2.X
+- PHP 8.3.X
 - MySQL 8.4.X
 
 Las diferencias cuando se usa Windows 10 para pruebas se escriben en cada lugar.
@@ -52,8 +52,8 @@ Si la característica IIS no está habilitada en el servidor, instale primero la
 ### Preparación de PHP
 Descargue PHP e instálelo
 1. Abra https://windows.php.net/downloads/releases/ (la lista de los archivos ZIP de PHP para Windows)
-2. Descargue el archivo ZIP `php-8.2.xx-nts-Win32-vs16-x64.zip` (Non Thread Safe; «xx» es el número más reciente de la lista). No elija PHP 8.5 ni superior: Exment 7.3 no se puede instalar en ella  
-   > Si usa Windows de 32 bits en un entorno Windows 10, descargue `php-8.2.xx-nts-Win32-vs16-x86.zip`
+2. Descargue el archivo ZIP `php-8.3.xx-nts-Win32-vs16-x64.zip` (Non Thread Safe; «xx» es el número más reciente de la lista). No elija PHP 8.5 ni superior: Exment 7.3 no se puede instalar en ella  
+   > Si usa Windows de 32 bits en un entorno Windows 10, descargue `php-8.3.xx-nts-Win32-vs16-x86.zip`
 3. Haga clic con el botón derecho en el archivo ZIP descargado para ver las propiedades, marque «Desbloquear» en \[Seguridad\] de la pestaña \[General\] y haga clic en \[Aceptar\]  
    ![Desbloquear](../img/iis/iis_s04.png)
 4. Descomprima el contenido del archivo ZIP en una carpeta adecuada (ejemplo: C:\PHP)
@@ -81,20 +81,28 @@ Descargue PHP e instálelo
         ```
         por
         ```
-        extension_dir = "ruta de la carpeta donde descomprimió PHP\ext" (ejemplo: extension_dir = "C:\PHP\ext")
+        extension_dir = "C:\PHP\ext"
         ```
-        (quite el ; del principio de la línea para quitar el comentario)
+        (quite el ; del principio de la línea para quitar el comentario; cambie "C:\PHP\ext" por la carpeta donde descomprimió PHP, con \ext al final)
     2. En la sección "Dynamic Extension", cambie
         ```
+        ;extension=curl
         ;extension=gd
+        ;extension=mbstring
         ;extension=openssl
         ;extension=pdo_mysql
+        ;extension=sodium
+        ;extension=zip
         ```
         por
         ```
+        extension=curl
         extension=gd
+        extension=mbstring
         extension=openssl
         extension=pdo_mysql
+        extension=sodium
+        extension=zip
         ```
         (quite el ; del principio de la línea para quitar el comentario)
     3.  En la sección "File Uploads", cambie  
@@ -103,7 +111,7 @@ Descargue PHP e instálelo
         ```
         por
         ```
-        upload_tmp_dir = "ruta de una carpeta de trabajo cualquiera" (ejemplo: upload_tmp_dir = "C:\Temp")
+        upload_tmp_dir = "C:\Temp"
         ```
         (quite el ; del principio de la línea para quitar el comentario)  
         ※La carpeta indicada es el lugar donde se guardan temporalmente los archivos al subirlos.
@@ -415,7 +423,7 @@ El ejemplo siguiente son los pasos para añadir el permiso en la carpeta storage
 ## Qué hacer al actualizar la versión de PHP
 Para cambiar la versión de PHP, actualícela con los pasos siguientes.  
 ※Durante la actualización no se puede acceder a Exment.  
-※El ejemplo de abajo son los pasos para actualizar de PHP7.4 a PHP8.2.  
+※El ejemplo de abajo son los pasos para actualizar de PHP 8.2 a PHP 8.3.  
 ※La forma de actualizar puede ser distinta según el entorno, el momento de la instalación, la versión y el método de instalación.  
 
 - Primero, detenga IIS.
@@ -425,8 +433,8 @@ Para cambiar la versión de PHP, actualícela con los pasos siguientes.
 - Descargue el PHP nuevo.  
 
    1. Abra https://windows.php.net/downloads/releases/ (la lista de los archivos ZIP de PHP para Windows)
-   2. Descargue el archivo ZIP `php-8.2.xx-nts-Win32-vs16-x64.zip` (Non Thread Safe; «xx» es el número más reciente de la lista). No elija PHP 8.5 ni superior: Exment 7.3 no se puede instalar en ella  
-      > Si usa Windows de 32 bits en un entorno Windows 10, descargue `php-8.2.xx-nts-Win32-vs16-x86.zip`
+   2. Descargue el archivo ZIP `php-8.3.xx-nts-Win32-vs16-x64.zip` (Non Thread Safe; «xx» es el número más reciente de la lista). No elija PHP 8.5 ni superior: Exment 7.3 no se puede instalar en ella  
+      > Si usa Windows de 32 bits en un entorno Windows 10, descargue `php-8.3.xx-nts-Win32-vs16-x86.zip`
    3. Descomprima el contenido del archivo ZIP en la misma ruta que el PHP anterior.  
    ※ Se supone que el PATH está puesto en las variables de entorno.  
 
@@ -447,7 +455,7 @@ Para cambiar la versión de PHP, actualícela con los pasos siguientes.
 
 - Inicie IIS.  
 
-- Compruebe, en el símbolo del sistema u otra herramienta, que la versión de PHP es la 8.2.X.
+- Compruebe, en el símbolo del sistema u otra herramienta, que la versión de PHP es la 8.3.X.
 
 ~~~
 php -v

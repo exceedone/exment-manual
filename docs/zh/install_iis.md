@@ -15,7 +15,7 @@
 本页的步骤是在下面的环境中编写的。
 - Windows Server 2019 Standard 日语版
 - IIS 10
-- PHP 8.2.X
+- PHP 8.3.X
 - MySQL 8.4.X
 
 为了验证而使用 Windows 10 时的不同之处，会在相应的地方说明。
@@ -52,8 +52,8 @@ Windows Server 的管理、创建数据库、命令等一般的 IT 知识没有�
 ### 准备 PHP
 下载并安装 PHP
 1. 打开 https://windows.php.net/downloads/releases/（Windows 版 PHP 的 ZIP 文件列表）
-2. 下载 ZIP 文件 `php-8.2.xx-nts-Win32-vs16-x64.zip`（Non Thread Safe 版；“xx”是列表中最新的编号）。请不要选择 PHP 8.5 以上的版本，因为无法安装 Exment 7.3  
-   > 在 Windows 10 环境中使用 32 位版 Windows 时，请下载 `php-8.2.xx-nts-Win32-vs16-x86.zip`
+2. 下载 ZIP 文件 `php-8.3.xx-nts-Win32-vs16-x64.zip`（Non Thread Safe 版；“xx”是列表中最新的编号）。请不要选择 PHP 8.5 以上的版本，因为无法安装 Exment 7.3  
+   > 在 Windows 10 环境中使用 32 位版 Windows 时，请下载 `php-8.3.xx-nts-Win32-vs16-x86.zip`
 3. 右键单击下载的 ZIP 文件，显示属性，勾选 \[常规\] 选项卡的\[安全\] 中的“解除锁定”，单击 \[确定\]  
    ![解除锁定](../img/iis/iis_s04.png)
 4. 把 ZIP 文件的内容解压到合适的文件夹（例 C:\PHP）
@@ -81,20 +81,28 @@ Windows Server 的管理、创建数据库、命令等一般的 IT 知识没有�
         ```
         改为
         ```
-        extension_dir = "解压 PHP 的文件夹的路径\ext" (例 extension_dir = "C:\PHP\ext")
+        extension_dir = "C:\PHP\ext"
         ```
-        (去掉行首的 ; ，取消注释)
+        (去掉行首的 ; ，取消注释；请把 "C:\PHP\ext" 改成解压 PHP 的文件夹)
     2. 把 "Dynamic Extension" 部分的
         ```
+        ;extension=curl
         ;extension=gd
+        ;extension=mbstring
         ;extension=openssl
         ;extension=pdo_mysql
+        ;extension=sodium
+        ;extension=zip
         ```
         改为
         ```
+        extension=curl
         extension=gd
+        extension=mbstring
         extension=openssl
         extension=pdo_mysql
+        extension=sodium
+        extension=zip
         ```
         (去掉行首的 ; ，取消注释)
     3.  把 "File Uploads" 部分的  
@@ -103,7 +111,7 @@ Windows Server 的管理、创建数据库、命令等一般的 IT 知识没有�
         ```
         改为
         ```
-        upload_tmp_dir = "任意的工作用文件夹的路径" (例 upload_tmp_dir = "C:\Temp")
+        upload_tmp_dir = "C:\Temp"
         ```
         (去掉行首的 ; ，取消注释)  
         ※指定的文件夹是上传文件时的临时保存位置。
@@ -417,7 +425,7 @@ Windows Server 的管理、创建数据库、命令等一般的 IT 知识没有�
 ## PHP 版本升级时的处理
 更改 PHP 的版本时，请按下面的步骤升级。  
 ※升级作业期间，无法访问 Exment。  
-※下面的例子是从 PHP7.4 更新到 PHP8.2 的步骤。  
+※下面的例子是从 PHP 8.2 更新到 PHP 8.3 的步骤。  
 ※根据环境、导入时期、版本和安装方法，升级方法可能不同。  
 
 - 首先，停止 IIS。
@@ -427,8 +435,8 @@ Windows Server 的管理、创建数据库、命令等一般的 IT 知识没有�
 - 下载新的 PHP。  
 
    1. 打开 https://windows.php.net/downloads/releases/（Windows 版 PHP 的 ZIP 文件列表）
-   2. 下载 ZIP 文件 `php-8.2.xx-nts-Win32-vs16-x64.zip`（Non Thread Safe 版；“xx”是列表中最新的编号）。请不要选择 PHP 8.5 以上的版本，因为无法安装 Exment 7.3  
-      > 在 Windows 10 环境中使用 32 位版 Windows 时，请下载 `php-8.2.xx-nts-Win32-vs16-x86.zip`
+   2. 下载 ZIP 文件 `php-8.3.xx-nts-Win32-vs16-x64.zip`（Non Thread Safe 版；“xx”是列表中最新的编号）。请不要选择 PHP 8.5 以上的版本，因为无法安装 Exment 7.3  
+      > 在 Windows 10 环境中使用 32 位版 Windows 时，请下载 `php-8.3.xx-nts-Win32-vs16-x86.zip`
    3. 把 ZIP 文件的内容解压到与以前的 PHP 相同的路径。  
    ※ 前提是环境变量中已经设置了 PATH。  
 
@@ -449,7 +457,7 @@ Windows Server 的管理、创建数据库、命令等一般的 IT 知识没有�
 
 - 启动 IIS。  
 
-- 用命令提示符等确认 PHP 的版本是 8.2.X。
+- 用命令提示符等确认 PHP 的版本是 8.3.X。
 
 ~~~
 php -v

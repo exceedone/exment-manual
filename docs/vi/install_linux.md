@@ -71,7 +71,7 @@ dnf module list php
 - Cài Apache, php và các thư viện liên quan.
 
 ~~~
-dnf install -y httpd php php-cli php-common php-fpm php-mbstring php-mysqlnd php-xml php-gd php-zip php-sodium php-intl php-bcmath php-opcache
+dnf install -y httpd php php-cli php-common php-fpm php-mbstring php-mysqlnd php-xml php-gd php-zip php-sodium php-intl php-bcmath php-opcache php-process
 ~~~
 
 - Kiểm tra rằng phiên bản PHP là 8.3.  

@@ -71,7 +71,7 @@ dnf module list php
 - Install Apache, php and the related libraries.
 
 ~~~
-dnf install -y httpd php php-cli php-common php-fpm php-mbstring php-mysqlnd php-xml php-gd php-zip php-sodium php-intl php-bcmath php-opcache
+dnf install -y httpd php php-cli php-common php-fpm php-mbstring php-mysqlnd php-xml php-gd php-zip php-sodium php-intl php-bcmath php-opcache php-process
 ~~~
 
 - Check that the PHP version is 8.3.  
