@@ -17,6 +17,24 @@ Web サーバーのインストールから始めて、新しい環境を一か�
 <figcaption style="word-break:keep-all;overflow-wrap:anywhere">Web サーバーは 1 台。<wbr>このサーバーが<wbr>止まると、<wbr>Exment も<wbr>止まる。<wbr>止まりにくくするには、<wbr>冗長構成の<wbr>ページへ</figcaption>
 </figure>
 
+<figure class="dg" data-dg="aws_single_flow" role="group" aria-label="AWS に Exment を入れる流れ">
+<div class="dg-row">
+<div class="dg-node c-amber h"><i class="dg-n corner">1</i><i class="dg-i i-cloud"></i><div class="dg-t"><b>サーバーを作る</b><small>Web サーバー（EC2）</small><small>データベース（Amazon RDS など）</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-blue h main"><i class="dg-n corner">2</i><i class="dg-i i-terminal"></i><div class="dg-t"><b>必要なものを入れる</b><small>Apache・PHP・Composer</small><small>Exment のファイルを置く</small></div></div>
+</div>
+<div class="dg-arrow down" aria-hidden="true"></div>
+<div class="dg-row">
+<div class="dg-node c-violet"><i class="dg-n corner">3</i><i class="dg-i i-window"></i><div class="dg-t"><b>初期設定をする</b><small>ブラウザーで /admin を開く</small><img src="./img/install/aws_flow_setting.webp" alt="Exment の初期設定の画面" loading="lazy" width="600" height="375" style="display:block;width:100%;height:auto;margin:10px 0 0;border:1px solid rgba(128,140,160,.45);border-radius:8px"></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-green"><i class="dg-n corner">4</i><i class="dg-i i-check"></i><div class="dg-t"><b>ダッシュボードが開く</b><small>サーバーで、ファイルの権限を<wbr>元に戻す</small><img src="./img/install/aws_flow_dashboard.webp" alt="インストールが終わったあとのダッシュボード" loading="lazy" width="600" height="375" style="display:block;width:100%;height:auto;margin:10px 0 0;border:1px solid rgba(128,140,160,.45);border-radius:8px"></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-teal"><i class="dg-n corner">5</i><i class="dg-i i-shield"></i><div class="dg-t"><b>バックアップとチェック</b><small>バックアップを取る</small><small>セキュリティチェックとチューニングの画面を見る</small><img src="./img/install/aws_flow_backup.webp" alt="バックアップが成功したあとの、バックアップの画面" loading="lazy" width="600" height="375" style="display:block;width:100%;height:auto;margin:10px 0 0;border:1px solid rgba(128,140,160,.45);border-radius:8px"></div></div>
+</div>
+<div class="dg-foot box" style="word-break:keep-all;overflow-wrap:anywhere">HTTPS・メール・定期的に動かす処理（cron）の設定は、<wbr>この流れには入っていません。</div>
+<figcaption style="word-break:keep-all;overflow-wrap:anywhere">1 と 2 は、<wbr>AWS の画面とコマンドで行います。<wbr>3 からは、<wbr>主にブラウザーで行います</figcaption>
+</figure>
+
 ## 環境
 このページの手順は、次の環境で検証しています。
 - Amazon Linux 2023

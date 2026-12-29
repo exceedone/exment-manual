@@ -17,6 +17,24 @@
 <figcaption>Web 服务器只有 1 台。它停止时，Exment 也会停止。想减少停机，请看冗余结构的页面</figcaption>
 </figure>
 
+<figure class="dg" data-dg="aws_single_flow" role="group" aria-label="在 AWS 上安装 Exment 的流程">
+<div class="dg-row">
+<div class="dg-node c-amber h"><i class="dg-n corner">1</i><i class="dg-i i-cloud"></i><div class="dg-t"><b>创建服务器</b><small>Web 服务器（EC2）</small><small>数据库（Amazon RDS 等）</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-blue h main"><i class="dg-n corner">2</i><i class="dg-i i-terminal"></i><div class="dg-t"><b>安装所需软件</b><small>Apache、PHP、Composer</small><small>放置 Exment 的文件</small></div></div>
+</div>
+<div class="dg-arrow down" aria-hidden="true"></div>
+<div class="dg-row">
+<div class="dg-node c-violet"><i class="dg-n corner">3</i><i class="dg-i i-window"></i><div class="dg-t"><b>进行初始设置</b><small>在浏览器中打开 /admin</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-green"><i class="dg-n corner">4</i><i class="dg-i i-check"></i><div class="dg-t"><b>仪表板打开</b><small>在服务器上恢复文件权限</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-teal"><i class="dg-n corner">5</i><i class="dg-i i-shield"></i><div class="dg-t"><b>备份和检查</b><small>进行备份</small><small>查看“安全检查”和“性能调优”页面</small></div></div>
+</div>
+<div class="dg-foot box">此流程不包括 HTTPS、邮件和定时任务（cron）的设置。</div>
+<figcaption>1 和 2 在 AWS 页面和命令行中进行。从 3 开始主要在浏览器中进行</figcaption>
+</figure>
+
 ## 环境
 本页的步骤是在下面的环境中确认的。
 - Amazon Linux 2023

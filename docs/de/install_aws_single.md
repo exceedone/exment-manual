@@ -17,6 +17,24 @@ Diese Anleitung beschreibt einen **einfachen Aufbau mit 1 Webserver**.
 <figcaption>Es gibt einen Webserver. Fällt er aus, steht auch Exment. Für mehr Ausfallsicherheit siehe die Seite zum redundanten Aufbau</figcaption>
 </figure>
 
+<figure class="dg" data-dg="aws_single_flow" role="group" aria-label="Ablauf der Installation von Exment auf AWS">
+<div class="dg-row">
+<div class="dg-node c-amber h"><i class="dg-n corner">1</i><i class="dg-i i-cloud"></i><div class="dg-t"><b>Server anlegen</b><small>Webserver (EC2)</small><small>Datenbank (z. B. Amazon RDS)</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-blue h main"><i class="dg-n corner">2</i><i class="dg-i i-terminal"></i><div class="dg-t"><b>Benötigte Software installieren</b><small>Apache, PHP, Composer</small><small>Exment-Dateien auf dem Server ablegen</small></div></div>
+</div>
+<div class="dg-arrow down" aria-hidden="true"></div>
+<div class="dg-row">
+<div class="dg-node c-violet"><i class="dg-n corner">3</i><i class="dg-i i-window"></i><div class="dg-t"><b>Ersteinrichtung durchführen</b><small>/admin im Browser öffnen</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-green"><i class="dg-n corner">4</i><i class="dg-i i-check"></i><div class="dg-t"><b>Das Dashboard öffnet sich</b><small>Auf dem Server die Dateirechte zurücksetzen</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-teal"><i class="dg-n corner">5</i><i class="dg-i i-shield"></i><div class="dg-t"><b>Sicherung und Prüfung</b><small>Eine Sicherung erstellen</small><small>Die Seiten „Sicherheitsprüfung“ und „Optimierung“ ansehen</small></div></div>
+</div>
+<div class="dg-foot box">Die Einstellungen für HTTPS, E-Mail und regelmäßige Aufgaben (cron) gehören nicht zu diesem Ablauf.</div>
+<figcaption>Die Schritte 1 und 2 erfolgen in der AWS-Oberfläche und mit Befehlen. Ab Schritt 3 arbeiten Sie hauptsächlich im Browser</figcaption>
+</figure>
+
 ## Umgebung
 Die Schritte dieser Seite wurden in der folgenden Umgebung geprüft.
 - Amazon Linux 2023
