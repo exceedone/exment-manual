@@ -239,7 +239,7 @@ These features use the existing permissions.
 ## Common problems
 | Problem | Where to look |
 | --- | --- |
-| The columns you chose came back | [Select columns to display] is kept only in the address (URL). Opening the list again from the menu resets it. To always show the same columns, choose them in the [custom view](/view) |
+| The columns you chose came back | [Select columns to show] is kept only in the address (URL). Opening the list again from the menu resets it. To always show the same columns, choose them in the [custom view](/view) |
 | Double-clicking does not start editing | You cannot change that column or data, or a workflow locks it (see "Inline editing" above) |
 | Other people's screens do not change | These settings are only yours. To show everyone the same, change the view |
 

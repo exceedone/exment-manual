@@ -22,7 +22,7 @@ https://github.com/laravel/passport
 https://github.com/webpatser/laravel-uuid
 
 #### Nestable
-https://dbushell.com/Nestable/
+https://github.com/dbushell/Nestable
 
 #### sabre/dav (BSD-3-Clause)
 https://sabre.io/dav/
@@ -47,7 +47,7 @@ https://github.com/wpic/bootstrap-number-input
 
 #### exment-admin-core
 https://github.com/exceedone/exment-admin-core  
-([open-admin](https://github.com/open-admin-org/open-admin)、[laravel-admin](http://laravel-admin.org/)をベースとしたライブラリ。Exment v7.0.0より使用)
+([open-admin](https://github.com/open-admin-org/open-admin)、[laravel-admin](https://github.com/z-song/laravel-admin)をベースとしたライブラリ。Exment v7.0.0より使用)
 
 #### font-awesome
 https://fontawesome.com/?from=io
@@ -59,7 +59,7 @@ https://github.com/farbelous/fontawesome-iconpicker
 https://github.com/defunkt/jquery-pjax
 
 #### laravel-admin
-http://laravel-admin.org/  
+https://github.com/z-song/laravel-admin  
 (Exment v6.x以前で使用)
 
 #### mPDF

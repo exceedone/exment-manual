@@ -139,6 +139,14 @@ class Plugin extends PluginCrudBase
     }
 
     /**
+     * Hiển thị ô tìm kiếm
+     */
+    public function enableFreewordSearch(array $options = []) : bool
+    {
+        return true;
+    }
+
+    /**
      * (6) Lấy danh sách dữ liệu (Paginate)
      * Get data paginate
      *
@@ -173,7 +181,7 @@ class Plugin extends PluginCrudBase
     {
         return \DB::connection('world')
             ->table('city')
-            ->where('ID', $id)->first();
+            ->where('ID', $id)->first() ?? abort(404);
     }
 
     /**
@@ -187,11 +195,11 @@ class Plugin extends PluginCrudBase
         if(!$isCreate){
             $form->display('ID');    
         }
-        $form->text('Name');
+        $form->text('Name')->required();
 
         // Lấy danh sách quốc gia
         $countries = \DB::connection('world')->table('country')->pluck('Name', 'Code');
-        $form->select('CountryCode')->options($countries);
+        $form->select('CountryCode')->options($countries)->required();
         
         $form->number('Population');
 
@@ -286,6 +294,10 @@ Lưu ý: nếu không viết hàm này, các mục đã đặt "create" hoặc "
 
 - (11) Hàm delete được gọi khi xóa trên màn hình. Hãy xóa dữ liệu ở đây.
 Lưu ý: tùy màn hình, tham số $id có thể là một mảng.
+
+Lưu ý: trong mẫu này, người dùng có quyền "Sử dụng/truy cập" cũng có thể thêm, sửa và xóa dữ liệu. Nếu có người dùng chỉ được xem, hãy ẩn các nút bằng [enableCreate, enableEditAll, enableDeleteAll](/vi/plugin_reference_crud?id=enablecreate), và cả trong postCreate, putEdit, delete cũng hãy kiểm tra người dùng đó có được thao tác không.
+
+Lưu ý: `required()` chỉ kiểm tra trên màn hình. Với các mục bắt buộc, hãy kiểm tra cả trong postCreate và putEdit rằng giá trị không để trống.
 
 
 ### Nén thành zip

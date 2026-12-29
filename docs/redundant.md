@@ -46,7 +46,7 @@ Prepare each web server.
 You can install by the [normal installation method](/quickstart), but do the following in addition.
 
 - Put the same version of Exment and the same `.env` (above all the same `APP_KEY`) on every web server. With a different `APP_KEY`, the other servers cannot read the login state and the encrypted values.
-- Run the installation screen (which writes the initial data to the database) on the first server only. On the others, copy the `.env` of the first one.
+- Run the installation screen (which writes the initial data to the database) on the first server only. On the others, copy the `.env` of the first one, and `oauth-private.key` and `oauth-public.key` in its `storage` (the keys of the API, if they exist).
 
 #### Installing additional libraries
 With composer, install the following libraries on the web server.
@@ -83,7 +83,8 @@ REDIS_PORT=6379 #redis port number
 #REDIS_CLIENT=predis #when you use predis/predis
 
 ###Cache
-CACHE_DRIVER=redis #Exment's config/cache.php reads CACHE_DRIVER (CACHE_STORE=redis only if you changed config/cache.php to the Laravel 11 and later style yourself)
+CACHE_STORE=redis #where the cache is saved. Only the name that config/cache.php of the site reads is used, so write both
+CACHE_DRIVER=redis
 ~~~
 
 - For the details of where files are kept, see [Change File Save Location](/additional_file_saveplace).

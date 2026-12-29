@@ -35,15 +35,14 @@ php artisan exment:update
 ~~~
 
 #### Khi quay từ bản phát triển về phiên bản mới nhất
-Làm một trong hai việc sau thì chương trình sẽ được thay bằng phiên bản mới nhất.
-
-- Thực hiện [Cập nhật](/vi/update).
-- Chạy các lệnh sau.
+Phiên bản đã cài bằng lệnh ở trên được ghi cố định trong `composer.json`, nên [cập nhật](/vi/update) thông thường không đưa về phiên bản mới nhất. Hãy chạy các lệnh sau.
 
 ~~~
-composer require exceedone/exment
+composer require "exceedone/exment:~7.3.0"
 php artisan exment:update
 ~~~
+
+Lưu ý: hãy đổi `~7.3.0` cho khớp với phiên bản bạn đang dùng (trang 7.2 thì dùng `~7.2.0`).
 
 
 
@@ -55,13 +54,9 @@ Hoặc chỉ sao chép phần mã nguồn sắp thay và đổi tên để giữ
 2. Đặt mã nguồn thay thế vào vị trí tương ứng trong "vendor/exceedone/exment".
 
 #### Khi quay từ bản phát triển về phiên bản mới nhất
-Làm một trong hai việc sau thì chương trình sẽ được thay bằng phiên bản mới nhất.  
-<span class="red">※ Trong lúc chạy, có thể xuất hiện thông báo hỏi có ghi đè tệp hay không.</span> Khi đó, hãy đồng ý và tiếp tục việc thay.
-
-- Thực hiện [Cập nhật](/vi/update).
-- Chạy các lệnh sau.
+<span class="red">※ Các tệp đã thay sẽ bị ghi đè.</span> Chạy các lệnh sau thì chương trình trở lại như trước khi thay.
 
 ~~~
-composer require exceedone/exment
+composer reinstall exceedone/exment
 php artisan exment:update
 ~~~

@@ -4,7 +4,7 @@ The AI writes only a draft. People check it, correct it and move the work on.
 This page is for the system administrators who make the AI agents, and for the people who let an AI do the work.
 
 <span class="red bold">※This feature is not released yet. It is planned for Exment 8.0, and what it does and its pages may change before the release.</span>  
-※It is off at first. A system administrator turns on "BYO AI: AI agents" in "Settings: System" → "[Features](/feature)". To connect from your own AI, also turn on "MCP (connect from an AI)" and the API keys ([MCP server](/mcp)).  
+※It is off at first. A system administrator turns on "BYO AI: AI agents" in "Settings: System" → "[Feature Management](/feature)". To connect from your own AI, also turn on "MCP (connect from an AI)" and the API keys ([MCP server](/mcp)).  
 ※The AI is the one you already pay for. When people connect their own AI, Exment pays nothing for the AI.
 
 ## How it works
@@ -22,7 +22,7 @@ This page is for the system administrators who make the AI agents, and for the p
 - The person says yes and the reply draft is in the ticket. The person corrects it and sends it.
 
 ## Make an AI agent (system administrators)
-In "Settings: System" → "Features", "BYO AI: AI agents" → [AI agents] (the page "BYO AI: AI agents", URL `/ai_agents`), click [New].
+In "Settings: System" → "Feature Management", "BYO AI: AI agents" → [AI agents] (the page "BYO AI: AI agents", URL `/ai_agents`), click [New].
 
 | Item | What it is |
 | --- | --- |
@@ -48,7 +48,7 @@ In "Settings: System" → "Features", "BYO AI: AI agents" → [AI agents] (the p
 - On a step that locks the data, the AI agent, a worker of the step, still writes the columns chosen.
 
 ## Connect from your own AI (the people doing the work)
-1. In the user menu at the top right, "Settings" → [API keys / MCP], make a key with **"Do the work of AI agents (BYO AI)"** (`ai_work`). While the feature is on, the key "For MCP" has it with the reading.
+1. In the user menu at the top right, "Settings" → [API keys & MCP], make a key with **"Do the work of AI agents (BYO AI)"** (`ai_work`). While the feature is on, the key "For MCP" has it with the reading.
 2. Register the settings shown in your own AI ("Connect" in [MCP server](/mcp)).
 3. Ask your AI: "Show me the AI work of Exment".
 
@@ -163,7 +163,7 @@ On [BYO AI: guard], set daily limits of the data given to AI (0: none, the defau
 ## Records
 - Each work keeps what made it, the data, who asked, the AI agent, how it works, who took it and when, the plan, the data referred to, how many were masked and the result.
 - The values the AI wrote are in the change history and in the operation log, marked "AI". The author is the user of the AI agent; who asked is on the work and in the operation log.
-- The MCP calls are in "MCP records" ([MCP server](/mcp)). The values of a plan are not kept there (only the names of the columns).
+- The MCP calls are in "MCP log" ([MCP server](/mcp)). The values of a plan are not kept there (only the names of the columns).
 
 ## Related
 - [MCP server (use from AI)](/mcp)

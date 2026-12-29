@@ -42,7 +42,7 @@
 | --- | --- |
 | **通过 LINE 发送时** | 进行 [LINE 关联](/zh/line)的设置（准备 LINE 官方账号、系统设置的“LINE 设置”、Webhook 的设置），并请各用户关联 LINE 账号。 |
 | **通过邮件发送时** | 进行[邮件发送设置](/zh/mailsend_setting)。同时请确认[邮件的设置](/zh/safety_check?id=邮件的设置)。 |
-| **发生地震时自动发送时** | 需要设置[任务计划](/zh/additional_task_schedule)。另外，Exment 的服务器必须能访问获取地震信息的 API（https://api.p2pquake.net）。 |
+| **发生地震时自动发送时** | 需要设置[任务计划](/zh/additional_task_schedule)。另外，Exment 的服务器必须能访问获取地震信息的 API（`https://api.p2pquake.net`）。 |
 
 ※只有拥有系统管理员权限的用户才能使用安全确认管理页面。
 

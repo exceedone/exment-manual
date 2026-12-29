@@ -82,7 +82,7 @@ class Plugin extends PluginButtonBase
 
         // true : muestra "¡Ejecución completada!" y redirige a otra página
         // return redirect('https://github.com/exceedone/exment');
-        // return admin_url('/');
+        // return redirect(admin_url('/'));
 
         // false : muestra un mensaje de error propio, como "Se ha producido el error ○○"
         // return [
@@ -106,7 +106,9 @@ class Plugin extends PluginButtonBase
         //return $this->custom_value->id % 2 === 0;
 
         // Muestra el botón si el valor de la columna personalizada "status" es "active"
-        return $this->custom_value->getValue('status')  === 'active';
+        // return $this->custom_value->getValue('status')  === 'active';
+
+        return true;
     }
 }
 ~~~
@@ -167,7 +169,6 @@ Es igual que en la creación normal.
 - Cree un archivo PHP como el siguiente. El nombre debe ser "Plugin.php".
 
 ~~~ php
-///// Plugin.php
 <?php
 namespace App\Plugins\PluginCustomButton;
 
@@ -236,7 +237,6 @@ class Plugin extends PluginButtonBase
 ### Crear el archivo PHP (blade)
 
 ~~~ php
-///// resources/views/buttons.blade.php
 @foreach($buttons as $button)
 <div class="btn-group pull-right" style="margin-right: 5px">
     <a href="{{ array_get($button, 'href')}}" class="btn btn-sm {{ array_get($button, 'btn_class', 'btn-default') }}" title="{{ array_get($button, 'label')}}" target="{{ array_get($button, 'target', '_blank')}}">
@@ -297,7 +297,6 @@ Es igual que en la creación normal.
 - Cree un archivo PHP como el siguiente. El nombre debe ser "Plugin.php".
 
 ~~~ php
-///// Plugin.php
 <?php
 namespace App\Plugins\TestPluginDownload;
 

@@ -199,7 +199,9 @@ class Plugin extends PluginDocumentBase
     */
     public function enableRender(){
         // カスタム列の値「view_flg」が「1」の場合にボタンを表示する
-        return $this->custom_value->getValue('view_flg')  == 1;
+        // return $this->custom_value->getValue('view_flg')  == 1;
+
+        return true;
     }
 }
 

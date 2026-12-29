@@ -42,7 +42,7 @@ Welche Vorbereitungen nötig sind, hängt von der Nutzung ab.
 | --- | --- |
 | **Senden über LINE** | Richten Sie die [LINE-Anbindung](/de/line) ein (offizielles LINE-Konto vorbereiten, „LINE-Einstellungen“ in den Systemeinstellungen, Webhook einstellen) und lassen Sie die Benutzer ihr LINE-Konto verknüpfen. |
 | **Senden per E-Mail** | Nehmen Sie die [Einstellungen für den E-Mail-Versand](/de/mailsend_setting) vor. Lesen Sie außerdem [Einstellungen für E-Mails](/de/safety_check?id=Einstellungen-für-E-Mails). |
-| **Automatisches Senden bei Erdbeben** | Die [Aufgabenplanung](/de/additional_task_schedule) muss eingerichtet sein. Außerdem muss der Server von Exment die API erreichen, die Erdbebeninformationen liefert (https://api.p2pquake.net). |
+| **Automatisches Senden bei Erdbeben** | Die [Aufgabenplanung](/de/additional_task_schedule) muss eingerichtet sein. Außerdem muss der Server von Exment die API erreichen, die Erdbebeninformationen liefert (`https://api.p2pquake.net`). |
 
 ※Die Verwaltungsseite der Sicherheitsabfrage können nur Benutzer mit der Berechtigung eines Systemadministrators nutzen.
 

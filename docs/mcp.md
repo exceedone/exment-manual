@@ -82,7 +82,7 @@ Each call keeps the following.
 
 | Item | Content |
 |---|---|
-| Time, user, IP address | Who called (the IP address as "How IP addresses are kept" of the log management says) |
+| Time, user, IP address | Who called (the IP address as "IP address in the logs" of the log management says) |
 | Tool | The tool used (`search_data`, ...). For a call that is not a tool, its method (`initialize`, `ping`, ...) |
 | Result | OK, tool error (no such data, no permission, ...), error (a JSON-RPC error and its code), refused |
 | Reason | Why it failed or was refused (`rate_limited`: too many calls, `parse_error`: not JSON, `unsupported_version`: another MCP version, ...) |

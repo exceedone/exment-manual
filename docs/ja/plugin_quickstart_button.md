@@ -20,6 +20,7 @@ Exmentの一覧画面またはフォーム画面にボタンを追加し、ク�
 | 名前 | 種類 | 説明 |
 | ---- | ---- | ---- |
 | grid_menubutton | 一覧画面のメニューボタン | データ一覧画面の上部にボタンを追加し、クリック時にイベントを発生させます。 |
+| calendar_menubutton | カレンダービューのメニューボタン | カレンダービューの上部にボタンを追加し、クリック時にイベントを発生させます。 |
 | form_menubutton_show | データ詳細画面のメニューボタン | データ詳細画面の上部にボタンを追加し、クリック時にイベントを発生させます。 |
 | form_menubutton_create | データ新規作成画面のメニューボタン | データの新規作成画面の上部にボタンを追加し、クリック時にイベントを発生させます。 |
 | form_menubutton_edit | データ更新画面のメニューボタン | データの更新画面の上部にボタンを追加し、クリック時にイベントを発生させます。 |
@@ -82,7 +83,7 @@ class Plugin extends PluginButtonBase
 
         // true : 「実行完了しました！」と表示し、別のページにリダイレクトする
         // return redirect('https://github.com/exceedone/exment');
-        // return admin_url('/');
+        // return redirect(admin_url('/'));
 
         // false : 「○○のエラーが発生しました」と、独自エラーメッセージを表示する
         // return [
@@ -102,15 +103,19 @@ class Plugin extends PluginButtonBase
     * @return bool true: 描写する false 描写しない
     */
     public function enableRender(){
-        // 例1：選択しているデータのidが2の場合ボタンを表示する
+        // 例1：選択しているデータのidが偶数の場合ボタンを表示する
         //return $this->custom_value->id % 2 === 0;
 
         // カスタム列の値「status」が「active」の場合にボタンを表示する
-        return $this->custom_value->getValue('status')  === 'active';
+        // return $this->custom_value->getValue('status')  === 'active';
+
+        return true;
     }
 }
 ~~~
 - namespaceは、`App\Plugins\(プラグイン名のパスカルケース)` としてください。[詳細はこちら](/ja/plugin_quickstart?id=プラグイン名のnamespace)
+
+- enableRenderで`$this->custom_value`を使えるのは、データ詳細画面とデータ更新画面のボタンだけです。一覧画面と新規作成画面では値がないため、使う前に`isset($this->custom_value)`で確かめてください。
 
 - プラグイン管理画面で登録したトリガーの条件に合致すると、プラグインが呼び出され、Plugin.php内のexecute関数が実行されます。  
 
@@ -167,7 +172,6 @@ zipファイル名は、「(plugin_name).zip」にしてください。
 - 以下のようなPHPファイルを作成します。名前は「Plugin.php」としてください。
 
 ~~~ php
-///// Plugin.php
 <?php
 namespace App\Plugins\PluginCustomButton;
 
@@ -236,7 +240,6 @@ class Plugin extends PluginButtonBase
 ### PHPファイル(blade)作成
 
 ~~~ php
-///// resources/views/buttons.blade.php
 @foreach($buttons as $button)
 <div class="btn-group pull-right" style="margin-right: 5px">
     <a href="{{ array_get($button, 'href')}}" class="btn btn-sm {{ array_get($button, 'btn_class', 'btn-default') }}" title="{{ array_get($button, 'label')}}" target="{{ array_get($button, 'target', '_blank')}}">
@@ -297,7 +300,6 @@ class Plugin extends PluginButtonBase
 - 以下のようなPHPファイルを作成します。名前は「Plugin.php」としてください。
 
 ~~~ php
-///// Plugin.php
 <?php
 namespace App\Plugins\TestPluginDownload;
 

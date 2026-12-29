@@ -74,6 +74,7 @@ namespace App\Plugins\Dakoku;
 
 use Exceedone\Exment\Services\Plugin\PluginDashboardBase;
 use Exceedone\Exment\Model\CustomTable;
+use Exceedone\Exment\Enums\Permission;
 
 class Plugin extends PluginDashboardBase
 {
@@ -95,7 +96,7 @@ class Plugin extends PluginDashboardBase
         return view('exment_dakoku::dakoku', [
             'dakoku' => $dakoku,
             'params' => $params,
-            'action' => $this->getDashboardUri('post'),
+            'action' => admin_url($this->getDashboardUri('post')),
         ]);
     }
 
@@ -106,13 +107,25 @@ class Plugin extends PluginDashboardBase
      */
     public function post()
     {
+        // 저장하기 전에, 편집할 수 있는 사람인지 확인합니다
+        $table = CustomTable::getEloquent('dakoku');
+        if (!isset($table) || !$table->hasPermission(Permission::AVAILABLE_EDIT_CUSTOM_VALUE)) {
+            abort(403);
+        }
+
         $dakoku = $this->getDakoku();
-        
+
+        // 현재 상태에서 누를 수 있는 버튼인지 확인합니다
+        $params = $this->getStatusParams($this->getStatus($dakoku));
+        if (!in_array(request()->get('action'), array_column($params['buttons'] ?? [], 'action_name'), true)) {
+            abort(400);
+        }
+
         $now = \Carbon\Carbon::now();
 
         if(!isset($dakoku)){
             $dakoku = CustomTable::getEloquent('dakoku')->getValueModel();
-            $dakoku->setValue('target_date', $now->toDateString());
+            $dakoku->setValue('target_date', $this->getTargetDate());
         }
 
         $status = null;
@@ -159,6 +172,17 @@ class Plugin extends PluginDashboardBase
         }
         
         
+        // 해당하는 출퇴근 기록을 가져온다
+        $query = getModelName('dakoku')::query();
+        $query->where('value->target_date', $this->getTargetDate())
+            ->where('created_user_id', \Exment::user()->base_user_id);
+
+        $dakoku = $query->first();
+
+        return $dakoku;
+    }
+
+    protected function getTargetDate(){
         // 현재 시각을 가져온다
         $now = \Carbon\Carbon::now();
 
@@ -167,14 +191,7 @@ class Plugin extends PluginDashboardBase
             $now = $now->addDay(-1);
         }
 
-        // 해당하는 출퇴근 기록을 가져온다
-        $query = getModelName('dakoku')::query();
-        $query->where('value->target_date', $now->toDateString())
-            ->where('created_user_id', \Exment::user()->base_user_id);
-
-        $dakoku = $query->first();
-
-        return $dakoku;
+        return $now->toDateString();
     }
 
     /**
@@ -238,8 +255,8 @@ class Plugin extends PluginDashboardBase
                     'status_text' => '근무 중',
                     'buttons' => [
                         [
-                            'button_text' => '휴식 종료',
-                            'action_name' => 'kyuukei_syuryo',
+                            'button_text' => '퇴근',
+                            'action_name' => 'taikin',
                         ], 
                     ]
                 ]; 
@@ -265,6 +282,8 @@ class Plugin extends PluginDashboardBase
 - (4) 플러그인의 엔드포인트를 가져오고 싶은 경우, 함수 "$this->getDashboardUri('엔드포인트 이름')"을 사용해 주십시오.  
 ※URL 전체 경로를 가져오고 싶은 경우, admin_url($this->getDashboardUri('엔드포인트 이름'))을 사용해 주십시오.
 
+※이 샘플에서는 0시대부터 4시대까지의 출퇴근 기록은 전날의 기록이 됩니다. 기준 시각을 바꾸려면 함수 getTargetDate의 "4"를 바꿔 주십시오.
+
 #### (선택)뷰에 대하여
 뷰를 분리하는 경우, blade 파일은 폴더 "resources/views" 아래에 저장해 주십시오.  
 
@@ -279,6 +298,7 @@ zip 파일 이름은 "(plugin_name).zip"으로 해 주십시오.
 - Dakoku.zip
     - config.json
     - Plugin.php
+    - resources/views/dakoku.blade.php
     - (기타, 필요한 PHP 파일, 이미지 파일 등)
 
 

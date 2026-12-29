@@ -74,6 +74,7 @@ namespace App\Plugins\Dakoku;
 
 use Exceedone\Exment\Services\Plugin\PluginDashboardBase;
 use Exceedone\Exment\Model\CustomTable;
+use Exceedone\Exment\Enums\Permission;
 
 class Plugin extends PluginDashboardBase
 {
@@ -95,7 +96,7 @@ class Plugin extends PluginDashboardBase
         return view('exment_dakoku::dakoku', [
             'dakoku' => $dakoku,
             'params' => $params,
-            'action' => $this->getDashboardUri('post'),
+            'action' => admin_url($this->getDashboardUri('post')),
         ]);
     }
 
@@ -106,13 +107,25 @@ class Plugin extends PluginDashboardBase
      */
     public function post()
     {
+        // Vor dem Speichern prüfen, ob die Person bearbeiten darf
+        $table = CustomTable::getEloquent('dakoku');
+        if (!isset($table) || !$table->hasPermission(Permission::AVAILABLE_EDIT_CUSTOM_VALUE)) {
+            abort(403);
+        }
+
         $dakoku = $this->getDakoku();
-        
+
+        // Prüfen, ob die Schaltfläche im aktuellen Status gedrückt werden kann
+        $params = $this->getStatusParams($this->getStatus($dakoku));
+        if (!in_array(request()->get('action'), array_column($params['buttons'] ?? [], 'action_name'), true)) {
+            abort(400);
+        }
+
         $now = \Carbon\Carbon::now();
 
         if(!isset($dakoku)){
             $dakoku = CustomTable::getEloquent('dakoku')->getValueModel();
-            $dakoku->setValue('target_date', $now->toDateString());
+            $dakoku->setValue('target_date', $this->getTargetDate());
         }
 
         $status = null;
@@ -159,6 +172,17 @@ class Plugin extends PluginDashboardBase
         }
         
         
+        // Den passenden Eintrag der Zeiterfassung holen
+        $query = getModelName('dakoku')::query();
+        $query->where('value->target_date', $this->getTargetDate())
+            ->where('created_user_id', \Exment::user()->base_user_id);
+
+        $dakoku = $query->first();
+
+        return $dakoku;
+    }
+
+    protected function getTargetDate(){
         // Die aktuelle Uhrzeit holen
         $now = \Carbon\Carbon::now();
 
@@ -167,14 +191,7 @@ class Plugin extends PluginDashboardBase
             $now = $now->addDay(-1);
         }
 
-        // Den passenden Eintrag der Zeiterfassung holen
-        $query = getModelName('dakoku')::query();
-        $query->where('value->target_date', $now->toDateString())
-            ->where('created_user_id', \Exment::user()->base_user_id);
-
-        $dakoku = $query->first();
-
-        return $dakoku;
+        return $now->toDateString();
     }
 
     /**
@@ -238,8 +255,8 @@ class Plugin extends PluginDashboardBase
                     'status_text' => 'Anwesend',
                     'buttons' => [
                         [
-                            'button_text' => 'Pause beenden',
-                            'action_name' => 'kyuukei_syuryo',
+                            'button_text' => 'Gehen',
+                            'action_name' => 'taikin',
                         ], 
                     ]
                 ]; 
@@ -265,6 +282,8 @@ Der Klassenname muss „Plugin“ sein, und die Klasse muss von PluginDashboardB
 - (4) Den Endpunkt des Plugins erhalten Sie mit der Funktion „$this->getDashboardUri('Name des Endpunkts')“.  
 ※ Den vollständigen URL-Pfad erhalten Sie mit admin_url($this->getDashboardUri('Name des Endpunkts')).
 
+※ In diesem Beispiel zählt eine Zeiterfassung von 0:00 bis 4:59 Uhr zum Vortag. Um diese Uhrzeit zu ändern, ändern Sie die „4“ in der Funktion getTargetDate.
+
 #### (Optional) Views
 Wenn Sie die view auslagern, speichern Sie die blade-Dateien unterhalb des Ordners „resources/views“.  
 
@@ -279,6 +298,7 @@ Die ZIP-Datei muss „(plugin_name).zip“ heißen.
 - Dakoku.zip
     - config.json
     - Plugin.php
+    - resources/views/dakoku.blade.php
     - (weitere benötigte PHP-Dateien, Bilddateien usw.)
 
 

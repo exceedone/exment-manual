@@ -6,11 +6,11 @@ Note: this feature is in Exment v7.3.0 and later.
 Note: the "Trash" page is off at first. Until a system administrator turns on "Trash" in [Feature management](/feature), the menu is hidden and the URL shows "not found".
 
 ## The Trash page
-Open "Settings: Data and screens" -> "Trash" (URL `/admin/trash`).
+Open "Settings: Data & Screens" -> "Trash" (URL `/admin/trash`).
 
 ### Data you can see
 The deleted data of a table is shown when both of these are true.
-- You have the "View deleted data" permission, or you are an administrator of the table.
+- You have the "Show Trashed Data" permission, or you are an administrator of the table.
 - You can view the data of the table.
 
 For how permissions work, see [Permissions](/permission).

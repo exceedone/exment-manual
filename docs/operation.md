@@ -74,7 +74,7 @@ Note: the table must be shown in the menu beforehand.
 
 
 ## New addition
-1. On the data update setting screen, click the [New] button at the top right of the page.
+1. On the "Mass Update Setting" screen, click the [New] button at the top right of the page.
 
 2. The screen for adding a new data update setting is shown. Enter the necessary items.
 
@@ -103,7 +103,7 @@ The name of this data update setting.
 
 - ##### Update timing
 Choose when the data is updated.  
-See "Update timing type" near the top of this page and choose.
+See "Update timing" near the top of this page and choose.
 
 - ##### Button label
 The words shown on the button on the screen.  
@@ -118,7 +118,7 @@ The HTML class added to the button on the screen.
 Note: shown only when "Update timing" is "Pressing the button on the data details".
 
 - ##### Show Button for Data Locked by Workflow
-Usually, the button is not shown on the data details screen for data whose workflow status is "data cannot be edited".  
+Usually, the button is not shown on the data details screen for data whose workflow status is "Cannot Edit Data".  
 With YES, the button is shown for such data too. The default is NO.  
 The button is shown only to users who have permission to edit that data.  
 Note: shown only when "Update timing" is "Pressing the button on the data details".
@@ -149,7 +149,7 @@ Otherwise, there is only "Fixed Value".
 |---|---|
 | "Date", "Time", "Date and Time" | "Execute Datetime" |
 | "User" | "Login User", "Created user" |
-| "Organization" | "Berong Organizations" (the organizations the user belongs to) |
+| "Organization" | "Belonging organizations" (the organizations the user belongs to) |
 
 
 ### Update conditions
@@ -178,7 +178,7 @@ However, when the update type is "System Value", the values are as follows.
     - When the update value is "Execute Datetime", the date and time when the update was run is set
     - When the update value is "Login User", the ID of the logged-in user who ran the update is set
     - When the update value is "Created user", the ID of the user who created the data is set
-    - When the update value is "Berong Organizations", the ID of the organization the logged-in user who ran the update belongs to is set  
+    - When the update value is "Belonging organizations", the ID of the organization the logged-in user who ran the update belongs to is set  
     Note: when the logged-in user belongs to several organizations and the column to update is not set to "Approval Multiple Select" (allow multiple selection), the first organization is saved in the data.
 
 - When a target table column is selected in the setting item "Input dialog settings", a dialog for entering the update value is shown.  
@@ -187,14 +187,14 @@ However, when the update type is "System Value", the values are as follows.
 
     
 ### Update conditions
-- The update cannot be run on data that does not meet the conditions set in "Update conditions".  
+- The update cannot be run on data that does not meet the conditions set in "Update Condition".  
 - When "Update timing" is "Pressing button on the list page" and you check data that does not meet the conditions and click the update button, an error is shown. In that case, the other data that did meet the conditions is not updated either.
 
 ## Example: make a "Done" button
 Say a "Task" table has a select column "Status" (To do, In progress, Done) and a date column "Done on".
 
 1. On the data update settings screen of the task table, press [New].
-2. Enter "Mark as done" as the name, choose "Pressing the button on the data details" as the timing, and enter "Done" as the button label.
+2. Enter "Mark as done" in "Mass Update Label", choose "Pressing the button on the data details" in "Update timing", and enter "Done" in "Button Label".
 3. Add two rows in the update column settings:
    - target column "Status", update type "Fixed Value", value "Done"
    - target column "Done on", update type "System Value", value "Execute Datetime"

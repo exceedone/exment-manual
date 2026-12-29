@@ -118,7 +118,7 @@ Laden Sie PHP herunter und installieren Sie es
     ```
     ![PHP ausführen](../img/iis/iis_php01.png)
 
-    Wenn ein Fehler erscheint, dass die Laufzeit Visual C++ 14.0 nicht gefunden wurde, laden Sie von [The latest supported Visual C++ downloads](https://support.microsoft.com/help/2977003/the-latest-supported-visual-c-downloads) das Visual C++ Redistributable Package für Visual Studio 2015, 2017 und 2019 (vc_redist.x64.exe) herunter und installieren Sie es  
+    Wenn ein Fehler erscheint, dass die Laufzeit Visual C++ 14.0 nicht gefunden wurde, laden Sie von [The latest supported Visual C++ downloads](https://learn.microsoft.com/de-de/cpp/windows/latest-supported-vc-redist) das Visual C++ Redistributable Package für Visual Studio 2015, 2017 und 2019 (vc_redist.x64.exe) herunter und installieren Sie es  
     ![vc_redist](../img/iis/VCredist_01.png)
 
 ### MySQL installieren
@@ -145,7 +145,7 @@ Hier wird MySQL 8.4.X installiert
     ```
     ![MySQL initialisieren](../img/iis/iis_mysql06.png)
 
-    Wenn ein Fehler erscheint, dass die Laufzeit Visual C++ 12.0 nicht gefunden wurde, lesen Sie [The latest supported Visual C++ downloads](https://support.microsoft.com/help/2977003/the-latest-supported-visual-c-downloads). Laden Sie von \[Update for Visual C++ 2013 Redistributable Package\](https://support.microsoft.com/help/4032938/update-for-visual-c-2013-redistributable-package) das Microsoft Visual C++ Redistributable Package für Visual Studio 2013 (vc_redist.x64.exe) in der Sprache Ihres Windows herunter (in diesem Beispiel die japanische Version (Japanese)) und installieren Sie es  
+    Wenn ein Fehler erscheint, dass die Laufzeit Visual C++ 12.0 nicht gefunden wurde, lesen Sie [The latest supported Visual C++ downloads](https://learn.microsoft.com/de-de/cpp/windows/latest-supported-vc-redist). Laden Sie von \[Update for Visual C++ 2013 Redistributable Package\](https://support.microsoft.com/help/4032938/update-for-visual-c-2013-redistributable-package) das Microsoft Visual C++ Redistributable Package für Visual Studio 2013 (vc_redist.x64.exe) in der Sprache Ihres Windows herunter (in diesem Beispiel die japanische Version (Japanese)) und installieren Sie es  
     ![vc_redist](../img/iis/VCredist_02.png)
 10. Führen Sie den folgenden Befehl aus und prüfen Sie, dass MySQL startet. Wenn "mysqld: ready for connections." angezeigt wird, ist MySQL richtig gestartet
     ```

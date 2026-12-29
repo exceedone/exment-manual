@@ -38,7 +38,7 @@ The fields of the `config.json` in the plugin zip. Exment reads them when the pl
 - A newly installed plugin starts active. A plugin whose only type is batch starts inactive.
 - When an upload replaces a plugin, the active setting and the plugin's own settings (`setCustomOptionForm`) are kept. The fields written in config.json go back to the values of config.json. The templates in `templates` are installed keeping the tables, views, forms and other items that the administrator changed.
 - Every PHP file has the namespace `App\Plugins\(name)` (in a subfolder, the folder name follows). The folders `resources`, `database` and `templates`, Blade files, and files encoded with ionCube are not checked.
-- The Blade files in `resources/views` are read with `exment_(plugin_name in snake case)::`, and the language files in `resources/lang` with the same name. In the classes of page, dashboard, button, view and CRUD page, `$this->pluginView('blade name', $data)` reads a Blade file without writing this name.
+- The Blade files in `resources/views` are read with `exment_(plugin_name in snake case)::`, and the language files in `resources/lang` with the same name. In the classes of page, dashboard, button and view, `$this->pluginView('blade name', $data)` reads a Blade file without writing this name.
 - With one type, the class file is `Plugin.php`. With several types separated by commas, write one file for each type, such as `PluginPage.php` and `PluginBatch.php` (the plugin's own settings go in `PluginSetting.php`; see [PluginSettingBase](#pluginsettingbase)).
 - Laravel migrations in `database/migrations` run when the plugin is uploaded. Usually [custom tables](/table) (in a template) are enough.
 
@@ -595,7 +595,7 @@ A function to get the path of js files.
 ---
 
 #### getCssJsUrl
-A function to get the URL of a file in the public folder. The version of the plugin (`?ver=version`) is added to the end of the URL.
+A function to get the URL of a file in the public folder. A value made from the content of the file (`?ver=...`) is added to the end of the URL.
 
 ##### argument
 | Name | Type | Description |
@@ -689,7 +689,7 @@ None
 ##### Return value
 | Type | Description |
 | ---- | ---- |
-| boolean | Validation result (true: normal, false: error). When false, the error messages in messages are shown |
+| boolean | Validation result (true: normal, false: error). When false, the error messages in messages are shown. When messages is empty, the data is saved even with false |
 
 #### validateDestroy
 Performs validation before custom data is deleted. Describe the processing you want to execute in this function.

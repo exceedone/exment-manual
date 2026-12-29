@@ -109,7 +109,7 @@ Von Exment in andere Dienste wird nichts geschrieben.
 - Die Seite der Anmeldeeinstellungen können Systemadministratoren nutzen.
 
 ## So verwalten Sie die Anmeldeeinstellungen
-1. Öffnen Sie als Systemadministrator im linken Menü „Administratoreinstellungen“ → „Anmeldeeinstellungen“ (die URL ist `http(s)://(ExmentのURL)/login_setting`, also die URL von Exment und `/login_setting`).
+1. Öffnen Sie als Systemadministrator im linken Menü „Administratoreinstellungen“ → „Anmeldeeinstellungen“ (die URL ist `http(s)://(URL von Exment)/login_setting`, also die URL von Exment und `/login_setting`).
 2. Klicken Sie oben rechts auf [+ Neu].
 3. Wählen Sie unter „Anmeldetyp“ „OAuth“, „SAML“ oder „LDAP“. Nach dem Speichern lässt sich das nicht mehr ändern.
 4. Geben Sie unter „Anzeigename der Anmeldeeinstellung“ einen Namen ein, an dem Sie die Einstellung in der Liste erkennen.
@@ -131,7 +131,7 @@ Von Exment in andere Dienste wird nichts geschrieben.
 9. Klicken Sie oben rechts im Bearbeitungsbildschirm auf [Anmeldetest] und prüfen Sie, ob die Anmeldung funktioniert.
 10. Wenn Sie auf [Aktivieren] klicken, lässt sich die Anmeldung im Anmeldebildschirm verwenden.
 
-> ※Die URL gilt für die Standardeinstellung ohne „/admin“ (Websites, die ab v7.2.1 neu installiert wurden). Wenn `ADMIN_ROUTE_PREFIX` in `.env` einen Wert hat (bei Websites aus früheren Versionen ist es „admin“), hängen Sie diesen Wert an die URL der Website an (Beispiel: `http(s)://(ExmentのURL)/admin/login_setting`). Einzelheiten stehen unter [„admin“ in der URL ändern oder entfernen](/de/additional_prefix).
+> ※Die URL gilt für die Standardeinstellung ohne „/admin“ (Websites, die ab v7.2.1 neu installiert wurden). Wenn `ADMIN_ROUTE_PREFIX` in `.env` einen Wert hat (bei Websites aus früheren Versionen ist es „admin“), hängen Sie diesen Wert an die URL der Website an (Beispiel: `http(s)://(URL von Exment)/admin/login_setting`). Einzelheiten stehen unter [„admin“ in der URL ändern oder entfernen](/de/additional_prefix).
 
 - Bis v7.0 nehmen Sie die „Anmeldeeinstellungen“ ins Menü auf.  
 Öffnen Sie die Seite „Administratoreinstellungen“ > „Menü“ und wählen Sie den Menütyp „Systemmenü“. Unter Ziel erscheint „Anmeldeeinstellungen“. Wählen Sie es und speichern Sie.  

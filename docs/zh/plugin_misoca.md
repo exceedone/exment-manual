@@ -28,7 +28,7 @@
 - Exment 7.3.1 及以上（数据同步，以及销售包的单据表）。在功能管理中“数据同步”和“销售（CRM・SFA）”为开。
 
 ## 设置
-1. 在 Misoca 的画面（应用程序）中注册应用。回调 URL 是数据同步的连接画面中显示的“回调 URL”（例：`https://（サイト）/sync/oauth/callback/misoca`）。
+1. 在 Misoca 的画面（应用程序）中注册应用。回调 URL 是数据同步的连接画面中显示的“回调 URL”（例：`https://（站点）/sync/oauth/callback/misoca`）。
 2. 在“数据同步”中创建连接目标为“Misoca”的连接，输入应用 ID 和密钥。
 3. 点击连接画面中的［连接］，在 Misoca 的画面中授权。只导入时选只读（`read`），也要发送时选 `read write`。
 4. 在插件画面（`/plugins/exment_misoca`）中点击［创建导入映射］。会创建往来单位、品目、报价单、发票、送货单这 5 个映射（自动同步为关）。

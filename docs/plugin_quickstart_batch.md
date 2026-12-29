@@ -6,7 +6,8 @@ We recommend it when you want to add, for example, a process that must run every
 ## How to make
 The steps are explained with an example: a batch that "physically deletes the data that has been logically deleted".
 Note: by default in Exment, data deleted on the screen is "logically deleted" and stays in the database.
-This batch deletes that data completely (physical deletion).
+This batch deletes that data completely (physical deletion).  
+<span class="red">Note: once it runs, the data in the trash and its attachments cannot be brought back. Make a [backup](/backup) first, and try it on a test site.</span>
 
 ### Create config.json
 - Create the following config.json file.  
@@ -33,7 +34,7 @@ https://www.famkruithof.net/uuid/uuidgen
 - batch_hour (optional) : the time (hour) at which the plugin runs every day. Enter an integer from 0 to 23.
 - batch_cron (optional) : for advanced users. Enter when the plugin runs in cron notation. This lets you specify flexibly when the batch starts.
 
-Note: batch_hour and batch_cron can be changed later on the screen. The values written in config.json become the initial values after the upload.
+Note: batch_hour and batch_cron can be changed later on the screen. The values written in config.json become the initial values after the upload. When you upload a newer version, values changed on the screen also go back to those of config.json.
 
 
 ### PHP file creation
@@ -51,7 +52,10 @@ class Plugin extends PluginBatchBase{
      * execute
      */
     public function execute() {
-        $tables = CustomTable::all();
+        // Delete the records of attached files (document) last
+        $tables = CustomTable::all()->sortBy(function ($table) {
+            return $table->table_name === 'document' ? 1 : 0;
+        });
 
         foreach($tables as $table){
             $modelname = getModelName($table);
@@ -59,8 +63,11 @@ class Plugin extends PluginBatchBase{
                 continue;
             }
 
-            $modelname::onlyTrashed()
-                ->forceDelete();
+            $modelname::onlyTrashed()->chunkById(100, function ($values) {
+                foreach ($values as $value) {
+                    $value->forceDelete();
+                }
+            });
         }
     }
     
@@ -119,6 +126,8 @@ php artisan exment:batch --name=harddelete_data
 # By uuid
 php artisan exment:batch --uuid=b5c0a5d2-2716-4161-98d0-b490c1ebc521
 ~~~
+
+<span class="red">Note: even when the "Active Flg" is off, the plugin runs when you run the command. In this example, the data in the trash is permanently deleted. Before you run it, check that you specified the right plugin.</span>
 
 
 ### Sample plugin

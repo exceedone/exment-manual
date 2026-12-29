@@ -1,4 +1,6 @@
 # Linuxによる環境構築（CentOS7）
+<span class="red bold">今の Exment（v7）は PHP 8.2 以上が必要なため、この手順では動きません。新しく入れるときは、[Linuxによる環境構築](/ja/install_linux)をご覧ください。</span>
+
 Linux のサーバーに、Exment を入れる手順です。  
 Web サーバーのインストールから始めて、何もないところから作ります。
 

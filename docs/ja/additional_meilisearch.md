@@ -85,7 +85,8 @@ sudo sh vendor/exceedone/exment/resources/meilisearch/install-meilisearch.sh
 |--exment-dir=フォルダー|Exmentのフォルダーです。既定値は、現在のフォルダーです。|
 |--user=ユーザー|WebサーバーがPHPを実行するユーザーです(www-data・apache・nginxなど)。既定値は、「storage」フォルダーの所有者です。|
 |--php=パス|phpコマンドのパスです。Webサーバーと同じバージョンのphpを指定してください(例: --php=/usr/bin/php8.3)。既定値は、PATHにあるphpです。|
-|--version=バージョン|Meilisearchのバージョンです。既定値は「v1.10.3」です。|
+|--version=バージョン|Meilisearchのバージョンです。既定値は「v1.10.3」です。ほかのバージョンにするときは「--sha256=」も必要です。|
+|--sha256=値|ダウンロードするファイルのSHA-256です。「--version」を既定値から変えるときに指定します。|
 |--index=名前|インデックス名です。既定値は「exment_global」です。|
 |--no-cron|スケジューラをcrontabに追加しません。すでに別の方法でスケジューラを実行している場合に指定します。|
 
@@ -677,6 +678,13 @@ sudo systemctl restart exment-meili-worker
 ```
 
 - Windowsの場合
+
+```
+Stop-ScheduledTask -TaskName ExmentMeiliWorker
+Start-ScheduledTask -TaskName ExmentMeiliWorker
+```
+
+v7.3.3 以前のスクリプトなどで、NSSM のサービスとして登録した場合は、次のコマンドを実行します。
 
 ```
 C:\nssm\nssm.exe restart ExmentMeiliWorker

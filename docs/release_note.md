@@ -2989,7 +2989,7 @@ Full list: https://github.com/exceedone/exment/compare/v6.2.23...v6.2.24
 
 
 1. Functional modification
-    - Addition of operation log acquisition function from API. check [Here](https://exment.net/reference/webapi.html#log/get-logs)
+    - Addition of operation log acquisition function from API. check [Here](https://exment.net/reference/webapi.html#operation/get-logs)
 1. Bug fix
     - Fixed a bug that an error that does not exist in the field occurs when adding an administrator on the system setting screen when there are 100 or more users.
     - Fixed a bug that an error occurs when registering a child record of 1: n with "+New" from the parent record screen.
@@ -2998,7 +2998,7 @@ Full list: https://github.com/exceedone/exment/compare/v6.2.23...v6.2.24
 ## v4.0.3 (2021/02/17)
 
 1. Functional modification
-    - Addition of operation log acquisition function from API. check [Here](https://exment.net/reference/webapi.html#log/get-logs)
+    - Addition of operation log acquisition function from API. check [Here](https://exment.net/reference/webapi.html#operation/get-logs)
 1. Bug fix
     - Fixed a bug that an error that does not exist in the field occurs when adding an administrator on the system setting screen when there are 100 or more users.
     - Fixed a bug that an error occurs when registering a child record of 1: n with "+New" from the parent record screen.
@@ -3498,7 +3498,7 @@ Full list: https://github.com/exceedone/exment/compare/v6.2.23...v6.2.24
 - Fixed to add column name class to td tag of dashboard data list table
 - When importing data, if the target file of the URL exists in "File" and "Image" of the custom column, it can be imported.
 - Fixed a bug that an error occurs when saving a role group if the plugin is not installed.
--Fixed a bug that an error occurred when executing the extension: publish command during development with [Develop](https://github.com/exceedone/exment/blob/master/Develop.md).
+-Fixed a bug that an error occurred when executing the extension: publish command during development with Develop.
 - Other minor corrections
 
 ## v3.2.0 (May 05, 2020)
@@ -4100,7 +4100,7 @@ Full list: https://github.com/exceedone/exment/compare/v6.2.23...v6.2.24
 - Aggregate view support. Calculate and display the sum of the amount and numerical value based on the registered data.
 - Graph display on dashboard.
 - REST API fully open. Easy linkage with external systems.
-- Supports URL subdirectories. URLs like " [http://foobar.com/sub](http://foobar.com/sub) " can be used.
+- Supports URL subdirectories. URLs like `http://foobar.com/sub` can be used.
 - Increased data memory retention, reduced access to DB → improved performance.
 - Many other minor corrections
 

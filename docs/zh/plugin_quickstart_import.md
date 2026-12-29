@@ -16,7 +16,7 @@
 
 ~~~ json
 {
-    "uuid": "b5c0a5d2-2716-4161-98d0-b490c1ebc521",
+    "uuid": "3f6b1c0e-7a52-4d0b-9c4e-5d2a8e61f7b4",
     "plugin_name": "PluginImportContract",
     "plugin_view_name": "合同数据的导入",
     "description": "用自己的逻辑导入合同数据。",
@@ -44,7 +44,7 @@ https://www.famkruithof.net/uuid/uuidgen
 
 ~~~ php
 <?php
-namespace App\Plugins\Pluginimportcontract;
+namespace App\Plugins\PluginImportContract;
 
 use Exceedone\Exment\Services\Plugin\PluginImportBase;
 use PhpOffice\PhpSpreadsheet\IOFactory;
@@ -63,6 +63,9 @@ class Plugin extends PluginImportBase{
         $sheet = $spreadsheet->getSheetByName('Sheet1');
         $client_name = getCellValue('B4', $sheet, true);
         $client = getModelName('client')::where('value->client_name', $client_name)->first();
+        if (!isset($client)) {
+            return ['result' => false, 'toastr' => '找不到客户：' . $client_name];
+        }
 
         // 用 Sheet1 的表头部分所写的信息编辑合同数据
         // status 设置固定值:1

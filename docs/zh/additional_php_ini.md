@@ -49,36 +49,36 @@ Exment 有从页面上传文件的功能。
 2. 修改 php.ini 文件中下面的值。※大多已经写有数值，请改写数值。
 
 ~~~
-### 更改文件上传大小上限
-#POST 数据允许的最大大小
+; 更改文件上传大小上限
+;POST 数据允许的最大大小
 post_max_size=20M
-#1 个上传文件允许的最大大小
+;1 个上传文件允许的最大大小
 upload_max_filesize=20M
 
 
-### 更改内存量
-# 改为 512M 时
+; 更改内存量
+; 改为 512M 时
 memory_limit=512M
-# 改为无限制时
-memory_limit=-1
 
 
-### 更改超时时间
-#改为 240 秒时
+; 更改超时时间
+;改为 240 秒时
 max_execution_time=240
-#改为无限制时
-max_execution_time=0
 
 
-### 更改一次可以 POST 的上限数
-#改为 10000 件时
+; 更改一次可以 POST 的上限数
+;改为 10000 件时
 max_input_vars=10000
 ~~~
+
+`memory_limit=-1`、`max_execution_time=0` 表示无限制，但一个处理就可能导致整个服务器停止，因此不建议使用。
 
 3. 重新启动服务器。
 
 
 ### 设置方法2 修改 .htaccess 文件
+此方法仅适用于 Apache 以模块（mod_php）方式运行 PHP 的情况。在使用 PHP-FPM 等运行的服务器上可能会出现 500 错误，请使用设置方法1。出现 500 错误时，删除添加的行即可恢复。
+
 1. 打开安装 Exment 的文件夹中的“public/.htaccess”文件。
 
 2. 添加下面的值。
@@ -94,15 +94,11 @@ php_value upload_max_filesize 20M
 ### 更改内存量
 # 改为 512M 时
 php_value memory_limit 512M
-# 改为无限制时
-php_value memory_limit -1
 
 
 ### 更改超时时间
 #改为 240 秒时
 php_value max_execution_time 240
-#改为无限制时
-php_value max_execution_time 0
 
 
 ### 更改一次可以 POST 的上限数

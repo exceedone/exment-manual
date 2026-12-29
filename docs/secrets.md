@@ -15,7 +15,7 @@ Note: Nothing here is switched in "[Feature Management](/feature)". What a backu
 
 ## Backups and secrets
 ### Secrets not put in a backup
-"Config files" of a [backup](/backup) holds the settings of `.env` that start with `EXMENT_`, and `APP_KEY`, `APP_LOCALE` and `APP_TIMEZONE`.  
+"Config File" of a [backup](/backup) holds the settings of `.env` that start with `EXMENT_`, and `APP_KEY`, `APP_LOCALE` and `APP_TIMEZONE`.  
 From v7.3.3, the secrets among the `EXMENT_` settings are not put in a backup. These are the names that end with:
 
 | End of the name | Example |
@@ -32,7 +32,7 @@ From v7.3.3, the secrets among the `EXMENT_` settings are not put in a backup. T
 - Only the *names* of the secrets left out are written to a file `.env.left-out` in the backup. Their values are not.
 
 ### APP_KEY stays in a backup
-With "Config files" chosen, `APP_KEY` is still put in a backup. Values such as the 2-step verification keys, the SSO and LDAP secrets, the password columns and the shared links are encrypted with `APP_KEY`; without it, another server cannot read them.
+With "Config File" chosen, `APP_KEY` is still put in a backup. Values such as the 2-step verification keys, the SSO and LDAP secrets, the password columns and the shared links are encrypted with `APP_KEY`; without it, another server cannot read them.
 
 - Anyone who has both the backup zip and the database can read the values encrypted with `APP_KEY`. Keep backups as carefully as the database.
 - A backup also holds a fingerprint of `APP_KEY` (the first 12 characters of its SHA-256), never the key itself. A restore uses it to check whether `APP_KEY` is the same.
@@ -44,7 +44,7 @@ With no password, no file is made.
 ## Restoring to another server
 Secrets are not in the backup, so set them yourself in the `.env` of the server you restore to.
 
-1. Set the secrets (`EXMENT_` keys, passwords, tokens and the like) in the `.env` of the server you restore to.
+1. Set the secrets (`EXMENT_` keys, passwords, tokens and the like) in the `.env` of the server you restore to. If the site uses `DATA_ENCRYPTION_KEYS`, always set it too.
 2. [Restore](/backup?id=restore).
 3. Look at the warnings of the restore. If one of these is shown, fix `.env`.
 
@@ -55,9 +55,9 @@ Secrets are not in the backup, so set them yourself in the `.env` of the server 
 
 - A restore with either warning ends as "Warning", not "Succeeded". Restored from the screen, the end screen says plainly that some values may not be read. The names of the missing secrets and the rest are in the history of the backups and the log, after signing in.
 - A name counts as set when `.env` has it (also in the form `export NAME=...`) or when it is in the environment of the server. An empty value or a commented-out line counts as not set.
-- The `APP_KEY` warning is also shown for a backup taken without "Config files".
+- The `APP_KEY` warning is also shown for a backup taken without "Config File".
 - A backup taken before v7.3.3 has neither the list of names nor the fingerprint of `APP_KEY`, so there is no warning.
-- `SECRETS_VAULT_TOKEN` (see "Reading the server's secrets from a service" below) does not start with `EXMENT_`. It is not in a backup and not in the warning's list either: set it yourself on the server you restore to.
+- `SECRETS_VAULT_TOKEN` (see "Reading the server's secrets from a service" below), `DATA_ENCRYPTION_KEYS`, `DATA_KEY_VAULT_TOKEN` and `DATA_KEY_VAULT_SECRET_ID` do not start with `EXMENT_`. They are not in a backup and not in the warning's list either: set them yourself on the server you restore to.
 
 ![The end of a restore and its row in the history, with the warning (Japanese screen)](ja/img/secrets/s01c_restore_done_screen.png)
 ![The end of a restore and its row in the history, with the warning (Japanese screen)](ja/img/secrets/s01a_restore_history_row.png)
@@ -312,7 +312,7 @@ APP_PREVIOUS_KEYS=(the old APP_KEY)
 ## Common problems
 | Problem | Where to look |
 |---|---|
-| After a restore, 2-step verification or SSO does not work | `APP_KEY` differs. Set the `APP_KEY` of the site the backup was taken on in `.env` |
+| After a restore, 2-step verification or SSO does not work | `APP_KEY` or `DATA_ENCRYPTION_KEYS` differs. Set the values of the site the backup was taken on in `.env` |
 | After a restore, some features do not work | Set the secrets named in the restore's warning in `.env` |
 | `migrate` or `rotate` stops with "No backup made in the last 7 days" | Take a backup, then run it again |
 | `forget-previous` stops | "When forget-previous stops" above |

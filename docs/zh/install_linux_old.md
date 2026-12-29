@@ -1,4 +1,6 @@
 # 用 Linux 搭建环境（CentOS7）
+<span class="red bold">当前的 Exment（v7）需要 PHP 8.2 以上，因此无法用本步骤运行。新安装时请参阅 [Linux](/zh/install_linux)。</span>
+
 这是在 Linux 服务器上安装 Exment 的步骤。  
 从安装 Web 服务器开始，从零搭建。
 

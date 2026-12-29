@@ -261,6 +261,7 @@
             'base_uri' => $this->getSiteUrl(),
         ]);
 
+        $query = [];
         if(array_has($options, 'query')){
             $query['search'] = array_get($options, 'query');
         }
@@ -788,7 +789,7 @@
 
 #### setForm
 在 CREATE(新建数据)页面或 EDIT(编辑数据)页面中，要自行制作数据的输入表单时编写。  
-※写法基本上是管理页面库“exment-admin-core”的[表单](https://github.com/exceedone/exment-admin-core/blob/master/docs/en/model-form-fields.md)的添加方式(与其原型 [laravel-admin 的表单](https://laravel-admin.org/docs/en/model-form-fields)相同)。输入方法请查看相应的页面。  
+※写法基本上是管理页面库“exment-admin-core”的[表单](https://github.com/exceedone/exment-admin-core/blob/master/docs/en/model-form-fields.md)的添加方式(与其原型 [laravel-admin 的表单](https://github.com/z-song/laravel-admin/blob/master/docs/en/model-form-fields.md)相同)。输入方法请查看相应的页面。  
 ※不定义本函数时(返回 null 时)，在 getFieldDefinitions 函数中，CREATE 页面定义了 "create" 项目的列、EDIT 页面定义了 "edit" 项目的列，会以单行文本形式显示。
 
 

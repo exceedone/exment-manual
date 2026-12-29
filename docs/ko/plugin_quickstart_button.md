@@ -82,7 +82,7 @@ class Plugin extends PluginButtonBase
 
         // true : "실행을 완료했습니다!"라고 표시하고, 다른 페이지로 리디렉션한다
         // return redirect('https://github.com/exceedone/exment');
-        // return admin_url('/');
+        // return redirect(admin_url('/'));
 
         // false : "○○의 오류가 발생했습니다"라고 독자적인 오류 메시지를 표시한다
         // return [
@@ -106,7 +106,9 @@ class Plugin extends PluginButtonBase
         //return $this->custom_value->id % 2 === 0;
 
         // 사용자 정의 열의 값 "status"가 "active"인 경우에 버튼을 표시한다
-        return $this->custom_value->getValue('status')  === 'active';
+        // return $this->custom_value->getValue('status')  === 'active';
+
+        return true;
     }
 }
 ~~~
@@ -167,7 +169,6 @@ zip 파일 이름은 "(plugin_name).zip"으로 해 주십시오.
 - 아래와 같은 PHP 파일을 만듭니다. 이름은 "Plugin.php"로 해 주십시오.
 
 ~~~ php
-///// Plugin.php
 <?php
 namespace App\Plugins\PluginCustomButton;
 
@@ -236,7 +237,6 @@ class Plugin extends PluginButtonBase
 ### PHP 파일(blade) 만들기
 
 ~~~ php
-///// resources/views/buttons.blade.php
 @foreach($buttons as $button)
 <div class="btn-group pull-right" style="margin-right: 5px">
     <a href="{{ array_get($button, 'href')}}" class="btn btn-sm {{ array_get($button, 'btn_class', 'btn-default') }}" title="{{ array_get($button, 'label')}}" target="{{ array_get($button, 'target', '_blank')}}">
@@ -297,7 +297,6 @@ class Plugin extends PluginButtonBase
 - 아래와 같은 PHP 파일을 만듭니다. 이름은 "Plugin.php"로 해 주십시오.
 
 ~~~ php
-///// Plugin.php
 <?php
 namespace App\Plugins\TestPluginDownload;
 

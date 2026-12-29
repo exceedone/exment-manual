@@ -46,7 +46,7 @@ To use Meilisearch, the following conditions must be satisfied.
 |Queue worker|Updates are not reflected in the index.|
 
 - The index of Meilisearch (the data for searching) is held separately from the database of Exment. So differences can appear between the two. Step 4 sets up the automatic repair once a day.
-- <span class="red">*When "EXMENT_SEARCH_DOCUMENT" is true, Meilisearch is not used on the search screen.</span> The file names of attachments are not put in the index, so even if "MEILISEARCH_GLOBAL_SEARCH" is true, the search screen searches using the database. The input completion of the custom column "Select (select from the list of values of another table)" is not affected.
+- <span class="red">*When "EXMENT_SEARCH_DOCUMENT" is true, Meilisearch is not used on the search screen.</span> The file names of attachments are not put in the index, so even if "MEILISEARCH_GLOBAL_SEARCH" is true, the search screen searches using the database. The input completion of the custom column "Select (From Table)" is not affected.
 - For details on Meilisearch itself, see the [official Meilisearch documentation](https://www.meilisearch.com/docs).
 
 
@@ -85,7 +85,8 @@ Options, when needed:
 |--exment-dir=folder|The folder of Exment. Default: the current folder.|
 |--user=user|The user the web server runs PHP as (www-data, apache, nginx...). Default: the owner of the "storage" folder.|
 |--php=path|The php command. Give the same version as the web server (e.g. --php=/usr/bin/php8.3). Default: php in PATH.|
-|--version=version|The Meilisearch version. Default: "v1.10.3".|
+|--version=version|The Meilisearch version. Default: "v1.10.3". For another version, "--sha256=" is needed too.|
+|--sha256=value|The SHA-256 of the file to download. Give it when you change "--version" from the default.|
 |--index=name|The index name. Default: "exment_global".|
 |--no-cron|Does not add the scheduler to the crontab. Use it when the scheduler already runs in another way.|
 
@@ -671,6 +672,13 @@ sudo systemctl restart exment-meili-worker
 ```
 
 - For Windows
+
+```
+Stop-ScheduledTask -TaskName ExmentMeiliWorker
+Start-ScheduledTask -TaskName ExmentMeiliWorker
+```
+
+If the worker is a service of NSSM (made by the script of v7.3.3 or earlier, for example), run the following.
 
 ```
 C:\nssm\nssm.exe restart ExmentMeiliWorker

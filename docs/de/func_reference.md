@@ -6,7 +6,7 @@ Exment ist ein Open-Source-System, das PHP verwendet. Es nutzt Folgendes.
 
 - Framework: [Laravel](https://laravel.com/)
 - Bibliothek für die Verwaltungsoberfläche: [exment-admin-core](https://github.com/exceedone/exment-admin-core) (eine Bibliothek auf Basis von laravel-admin / open-admin)
-※ Exment v6.x und älter verwendet als Bibliothek für die Verwaltungsoberfläche [laravel-admin](http://laravel-admin.org/docs/#/).
+※ Exment v6.x und älter verwendet als Bibliothek für die Verwaltungsoberfläche [laravel-admin](https://github.com/z-song/laravel-admin).
 
 Deshalb können Sie alle Funktionen und Modelle dieser Werkzeuge verwenden.
 
@@ -734,6 +734,9 @@ Führt eine E-Mail-Benachrichtigung aus.
 ##### Beispiel
 
 ~~~ php
+    use Exceedone\Exment\Model\CustomTable;
+    use Exceedone\Exment\Services\NotifyService;
+
     // Beispiel 1: Einfacher E-Mail-Versand
     NotifyService::notifyMail([
         'subject' => 'Test',
@@ -800,6 +803,9 @@ Zeigt eine Benachrichtigung in der Kopfzeile oben rechts auf der Seite an.
 ##### Beispiel
 
 ~~~ php
+    use Exceedone\Exment\Model\CustomTable;
+    use Exceedone\Exment\Services\NotifyService;
+
     // Beispiel 1: Einfache Benachrichtigung an den Benutzer mit der Benutzer-ID 1
     $user = CustomTable::getEloquent('user')->getValueModel()->find(1);
     NotifyService::notifyNavbar([
@@ -870,6 +876,9 @@ Sendet eine Benachrichtigung an Slack.
 ##### Beispiel
 
 ~~~ php
+    use Exceedone\Exment\Model\CustomTable;
+    use Exceedone\Exment\Services\NotifyService;
+
     // Beispiel 1: Einfache Benachrichtigung an Slack
     NotifyService::notifySlack([
         'webhook_url' => 'https://hooks.slack.com/services/XXXXX/YYYY',
@@ -938,6 +947,9 @@ Sendet eine Benachrichtigung an Microsoft Teams.
 ##### Beispiel
 
 ~~~ php
+    use Exceedone\Exment\Model\CustomTable;
+    use Exceedone\Exment\Services\NotifyService;
+
     // Beispiel 1: Einfache Benachrichtigung an Teams
     NotifyService::notifyTeams([
         'webhook_url' => 'https://outlook.office.com/webhook/XXXXX/YYYYYY',

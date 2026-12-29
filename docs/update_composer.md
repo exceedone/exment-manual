@@ -58,10 +58,11 @@ php artisan --version
 
 - If the result is version5.6.40 or higher, you do not need to do anything.
 
-- If the result is lower than version5.6.40, update the whole project with the following command.  
+- If the result is lower than version5.6.40, make a [backup](/backup) first, and update the whole project with the following command.  
 
 ```
 composer update
+php artisan exment:update
 ```
 
 ### composer update
@@ -74,7 +75,7 @@ composer self-update --2
 composer selfupdate --2
 ```
 
-- If a problem occurs after the update, you can go back to version1.X.X with the following commands.  
+- If a problem occurs after the update, you can go back to version1.X.X with the following commands. With version1.X.X, however, packages can no longer be updated (`composer update`), because Packagist has ended its support.  
 However, run these commands **in a path other than the Exment folder**. Running them inside the Exment folder seems to cause an error.
 
 ```

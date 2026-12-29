@@ -1,4 +1,6 @@
 # Aufbau unter Linux (CentOS7)
+<span class="red bold">Das aktuelle Exment (v7) benötigt PHP 8.2 oder höher und läuft mit dieser Anleitung nicht. Für eine Neuinstallation siehe [Linux](/de/install_linux).</span>
+
 Hier steht, wie Sie Exment auf einem Linux-Server installieren.  
 Die Schritte beginnen mit der Installation des Webservers und bauen alles von Grund auf.
 

@@ -6,7 +6,8 @@
 ## 创建方法
 以“把逻辑删除的数据物理删除”的批处理为例，说明创建步骤。
 ※Exment 的标准做法是，在页面中删除的数据成为“逻辑删除”，仍然留在数据库中。
-这是把这些数据完全删除（物理删除）的批处理。
+这是把这些数据完全删除（物理删除）的批处理。  
+<span class="red">※执行后，回收站中的数据及其附件无法恢复。请先进行[备份](/zh/backup)，并在测试用的网站上试用。</span>
 
 ### 创建 config.json
 - 创建下面的 config.json 文件。  
@@ -51,7 +52,10 @@ class Plugin extends PluginBatchBase{
      * execute
      */
     public function execute() {
-        $tables = CustomTable::all();
+        // 附件的记录（document）最后删除
+        $tables = CustomTable::all()->sortBy(function ($table) {
+            return $table->table_name === 'document' ? 1 : 0;
+        });
 
         foreach($tables as $table){
             $modelname = getModelName($table);
@@ -59,8 +63,11 @@ class Plugin extends PluginBatchBase{
                 continue;
             }
 
-            $modelname::onlyTrashed()
-                ->forceDelete();
+            $modelname::onlyTrashed()->chunkById(100, function ($values) {
+                foreach ($values as $value) {
+                    $value->forceDelete();
+                }
+            });
         }
     }
     
@@ -119,6 +126,8 @@ php artisan exment:batch --name=harddelete_data
 # 指定 uuid
 php artisan exment:batch --uuid=b5c0a5d2-2716-4161-98d0-b490c1ebc521
 ~~~
+
+<span class="red">※即使“启用”是“禁用”，执行命令时插件也会运行。在这个例子中，回收站的数据会被彻底删除。执行之前，请确认指定的插件是否正确。</span>
 
 
 ### 示例插件

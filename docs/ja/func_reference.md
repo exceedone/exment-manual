@@ -8,7 +8,7 @@ ExmentはPHPを使用したオープンソースシステムです。次のも�
 
 - フレームワーク：[Laravel](https://laravel.com/)
 - 管理画面ライブラリ：[exment-admin-core](https://github.com/exceedone/exment-admin-core)(laravel-admin / open-adminをベースとしたライブラリ)
-※Exment v6.x以前では、管理画面ライブラリに[laravel-admin](http://laravel-admin.org/docs/#/)を使用しています。
+※Exment v6.x以前では、管理画面ライブラリに[laravel-admin](https://github.com/z-song/laravel-admin)を使用しています。
 
 そのため、これらの関数やモデルは、すべて使用できます。
 
@@ -750,6 +750,9 @@ $value->getUrl(['tag' => true]); // <a href="http://localhost/data/information/1
 ##### 使用例
 
 ~~~ php
+    use Exceedone\Exment\Model\CustomTable;
+    use Exceedone\Exment\Services\NotifyService;
+
     // 例1 シンプルなメール送信
     NotifyService::notifyMail([
         'subject' => 'テスト',
@@ -821,6 +824,9 @@ $value->getUrl(['tag' => true]); // <a href="http://localhost/data/information/1
 ##### 使用例
 
 ~~~ php
+    use Exceedone\Exment\Model\CustomTable;
+    use Exceedone\Exment\Services\NotifyService;
+
     // 例1 ユーザーID1のユーザーに、シンプルな通知
     $user = CustomTable::getEloquent('user')->getValueModel()->find(1);
     NotifyService::notifyNavbar([
@@ -898,6 +904,9 @@ Slackに通知を送信します。
 ##### 使用例
 
 ~~~ php
+    use Exceedone\Exment\Model\CustomTable;
+    use Exceedone\Exment\Services\NotifyService;
+
     // 例1 Slackにシンプルな通知
     NotifyService::notifySlack([
         'webhook_url' => 'https://hooks.slack.com/services/XXXXX/YYYY',
@@ -973,6 +982,9 @@ Microsoft Teamsに通知を送信します。
 ##### 使用例
 
 ~~~ php
+    use Exceedone\Exment\Model\CustomTable;
+    use Exceedone\Exment\Services\NotifyService;
+
     // 例1 Teamsにシンプルな通知
     NotifyService::notifyTeams([
         'webhook_url' => 'https://outlook.office.com/webhook/XXXXX/YYYYYY',
@@ -1103,7 +1115,7 @@ $url = File::getUrl($file_path);
 | ---- | ---- | ---- |
 | $custom_value_id | string,int | CustomValueのID |
 | $custom_column | CustomColumn,string,int,null | ファイル種類がカスタム列の場合に、CustomColumnのインスタンス／カスタム列のID／列名(英数字)。初期値はnull |
-| $custom_table | CustomTable | CustomTableのインスタンス。初期値はnull |
+| $custom_table | CustomTable | CustomTableのインスタンス。初期値はnull。$custom_value_idを渡すときは、必ず指定してください |
 
 ##### 戻り値
 | 種類 | 説明 |

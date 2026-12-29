@@ -199,7 +199,9 @@ class Plugin extends PluginDocumentBase
     */
     public function enableRender(){
         // Show the button when the value of the custom column "view_flg" is "1"
-        return $this->custom_value->getValue('view_flg')  == 1;
+        // return $this->custom_value->getValue('view_flg')  == 1;
+
+        return true;
     }
 }
 

@@ -1,4 +1,6 @@
 # Dựng môi trường bằng Linux (CentOS7)
+<span class="red bold">Exment hiện tại (v7) cần PHP 8.2 trở lên nên không chạy được với các bước này. Khi cài mới, hãy xem [Linux](/vi/install_linux).</span>
+
 Đây là các bước cài Exment trên máy chủ Linux.  
 Bắt đầu từ việc cài máy chủ Web, dựng từ chỗ chưa có gì.
 

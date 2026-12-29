@@ -35,15 +35,14 @@ php artisan exment:update
 ~~~
 
 #### 개발 버전에서 최신 버전으로 되돌리는 경우
-다음 중 하나를 하면 최신 버전으로 바뀝니다.
-
-- [업데이트](/ko/update)를 한다.
-- 다음 명령을 실행한다.
+위의 명령으로 넣은 버전은 `composer.json`에 고정되므로, 보통의 [업데이트](/ko/update)로는 최신 버전으로 돌아가지 않습니다. 다음 명령을 실행하십시오.
 
 ~~~
-composer require exceedone/exment
+composer require "exceedone/exment:~7.3.0"
 php artisan exment:update
 ~~~
+
+※ `~7.3.0`은 사용하는 버전에 맞게 바꾸십시오(7.2 사이트는 `~7.2.0`).
 
 
 
@@ -55,13 +54,9 @@ php artisan exment:update
 2. "vendor/exceedone/exment"의 해당하는 곳에 바꿔 넣을 소스 코드를 둡니다.
 
 #### 개발 버전에서 최신 버전으로 되돌리는 경우
-다음 중 하나를 하면 최신 버전으로 바뀝니다.  
-<span class="red">※ 실행 도중에 파일을 덮어쓸지 확인하는 메시지가 나오는 경우가 있습니다.</span> 그때는 동의하고 교체를 진행하십시오.
-
-- [업데이트](/ko/update)를 한다.
-- 다음 명령을 실행한다.
+<span class="red">※ 바꿔 넣은 파일은 덮어쓰여집니다.</span> 다음 명령을 실행하면 바꾸기 전의 프로그램으로 돌아갑니다.
 
 ~~~
-composer require exceedone/exment
+composer reinstall exceedone/exment
 php artisan exment:update
 ~~~

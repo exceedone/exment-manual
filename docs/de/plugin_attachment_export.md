@@ -7,7 +7,7 @@ Ein Plugin, das die Anhänge der Daten, die in der Datenliste angezeigt werden, 
 
 ## Was es kann
 - Die Anhänge der in der Liste gefilterten Daten (nach dem Filter der Ansicht und der Suche) sowie die Dateien der Datei- und Bildspalten werden in eine ZIP-Datei gepackt.
-- In der ZIP-Datei gibt es je Datensatz einen Ordner (`見出し_ID/`, also Bezeichnung_ID). Gibt es in einem Ordner Dateien mit demselben Namen, werden sie nummeriert (`a (2).pdf`). In `_README.txt` stehen Anzahl und Größe der Dateien.
+- In der ZIP-Datei gibt es je Datensatz einen Ordner (`Bezeichnung_ID/`). Gibt es in einem Ordner Dateien mit demselben Namen, werden sie nummeriert (`a (2).pdf`). In `_README.txt` stehen Anzahl und Größe der Dateien.
 - Es kommen nur die Dateien von Daten hinein, die die Person sehen darf.
 
 ## Für wen es passt

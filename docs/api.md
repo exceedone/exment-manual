@@ -51,7 +51,7 @@ To use the API in Exment, change "API Available" to YES from the menu "Settings:
 > Note: the URLs are for the default without "/admin" (a site newly installed with v7.2.1 or later). If `ADMIN_ROUTE_PREFIX` in `.env` has a value (an older site has "admin"), add it after the URL of the site (e.g. `http(s)://(Exment URL)/admin/oauth/token`). For details, see [Change / delete "admin" included in URL](/additional_prefix).
 
 ## Who may use the API (7.3.0)
-From Exment 7.3.0 you can choose who may use the API. In System settings → [Advanced] → "Users of the API", choose users, organizations (with the organizations below them) and role groups.
+From Exment 7.3.0 you can choose who may use the API. In System settings → [Detail Setting] → "Users of the API", choose users, organizations (with the organizations below them) and role groups.
 
 - If nothing is chosen (the default), every user may use the API, as before.
 - The system administrators always may.

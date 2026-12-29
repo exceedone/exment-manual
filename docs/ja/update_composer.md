@@ -58,10 +58,11 @@ php artisan --version
 
 - 結果が version5.6.40 以上の場合は、対応は不要です。
 
-- 結果が version5.6.40 未満の場合は、次のコマンドでプロジェクト全体をアップデートします。  
+- 結果が version5.6.40 未満の場合は、先に[バックアップ](/ja/backup)を取り、次のコマンドでプロジェクト全体をアップデートします。  
 
 ```
 composer update
+php artisan exment:update
 ```
 
 ### composerアップデート
@@ -74,7 +75,7 @@ composer self-update --2
 composer selfupdate --2
 ```
 
-- アップデート後に不具合が発生した場合は、次のコマンドで version1.X.X に戻せます。  
+- アップデート後に不具合が発生した場合は、次のコマンドで version1.X.X に戻せます。ただし、version1.X.X では、パッケージの更新（`composer update`）はもうできません（配布元の Packagist が対応を終えたため）。  
 ただし、このコマンドは **Exmentのフォルダー以外のパス**で実行してください。Exment のフォルダー内で実行すると、エラーになることがあります。
 
 ```

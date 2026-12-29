@@ -20,9 +20,6 @@
 - **本手册是面向熟悉 OAuth 的人的步骤。各提供商的 Client ID、Client Secret 的创建方法等，请参考各自的资料。**
 - <span class="red">在 v3.0.16 以下不能用 Google 登录的用户，请按[这里的步骤](/patch/sso_google)（英语）处理。</span>
 
-#### 参考链接
-- [在开源 Web 数据库“Exment”中支持用 Google 账户进行 SSO](https://qiita.com/hirossyi73/items/70dcc35305a96abace08)（日语）
-
 
 ## 服务器和各提供商的设置
 在登录设置页面中添加提供商之前，需要在服务器上执行命令，安装扩展功能。

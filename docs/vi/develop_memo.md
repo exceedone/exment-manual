@@ -66,18 +66,21 @@ Xóa vật lý
 
 - Tệp của cột tùy chỉnh "Tệp", "Hình ảnh": bị xóa
 - Tệp đính kèm: bị xóa
-- Quan hệ: tất cả bị xóa vật lý
+- Quan hệ (dữ liệu con của 1:n): tất cả bị xóa vật lý, kể cả dữ liệu trong thùng rác
+- Quan hệ (n:n): chỉ xóa liên kết, dữ liệu phía bên kia vẫn còn
 - Kiểm soát quyền: bị xóa
 - Phiên bản sửa đổi: bị xóa
 - Thông báo: không được thực hiện
 - Lịch sử quy trình làm việc: bị xóa
 
 #### Khi xóa vật lý ngay
-※Nếu đặt giá trị thiết lập EXMENT_DELETE_FORCE_CUSTOM_VALUE là 1 thì dữ liệu bị xóa vật lý ngay
+※Nếu đặt giá trị thiết lập EXMENT_DELETE_FORCE_CUSTOM_VALUE là 1 thì dữ liệu bị xóa vật lý ngay  
+Với thiết lập này, dữ liệu bị xóa trên màn hình không còn trong thùng rác mà mất ngay. Không thể khôi phục trên màn hình. Hãy [sao lưu](/vi/backup) trước khi thiết lập.
 
 - Tệp của cột tùy chỉnh "Tệp", "Hình ảnh": bị xóa
 - Tệp đính kèm: bị xóa
-- Quan hệ: tất cả bị xóa vật lý
+- Quan hệ (dữ liệu con của 1:n): tất cả bị xóa vật lý, kể cả dữ liệu trong thùng rác
+- Quan hệ (n:n): chỉ xóa liên kết, dữ liệu phía bên kia vẫn còn
 - Kiểm soát quyền: bị xóa
 - Phiên bản sửa đổi: bị xóa
 - Thông báo: được thực hiện
@@ -463,7 +466,7 @@ Với thiết lập này, hành vi như sau.
         </tr>
         <tr>
             <td>Xóa bảng tùy chỉnh</td>
-            <td>Xóa bảng tùy chỉnh đã tạo.</td>
+            <td>Xóa bảng tùy chỉnh đã tạo. Toàn bộ dữ liệu trong bảng, kể cả dữ liệu trong thùng rác, đều bị xóa và không thể khôi phục trên màn hình.</td>
             <td>Quản lý bảng</td>
         </tr>
         <tr>
@@ -902,7 +905,7 @@ Với thiết lập này, hành vi như sau.
         <tr>
             <td>Hiển thị danh sách dữ liệu</td>
             <td>Hiển thị danh sách dữ liệu của bảng.</td>
-            <td>Chỉnh sửa dữ liệu</td>
+            <td>Xem dữ liệu</td>
         </tr>
         <tr>
             <td>Tạo mới</td>
@@ -927,12 +930,12 @@ Với thiết lập này, hành vi như sau.
         <tr>
             <td>Nhập</td>
             <td>Nhập dữ liệu của bảng đang hiển thị.</td>
-            <td>Chỉnh sửa dữ liệu</td>
+            <td>Chỉnh sửa dữ liệu + Nhập</td>
         </tr>
         <tr>
             <td>Xuất</td>
             <td>Xuất dữ liệu của bảng đang hiển thị.</td>
-            <td>Xem dữ liệu</td>
+            <td>Xem dữ liệu + Xuất</td>
         </tr>
         <tr>
             <td>Hiển thị dữ liệu đã xóa</td>
@@ -942,22 +945,22 @@ Với thiết lập này, hành vi như sau.
         <tr>
             <td>Khôi phục</td>
             <td>Khôi phục dữ liệu đã xóa.</td>
-            <td>Hiển thị dữ liệu đã xóa</td>
+            <td>Hiển thị dữ liệu đã xóa + Chỉnh sửa dữ liệu</td>
         </tr>
         <tr>
             <td>Xóa vĩnh viễn</td>
-            <td>Xóa vĩnh viễn (xóa vật lý) dữ liệu đã xóa.</td>
-            <td>Hiển thị dữ liệu đã xóa</td>
+            <td>Xóa vĩnh viễn (xóa vật lý) dữ liệu đã xóa. Không thể khôi phục.</td>
+            <td>Hiển thị dữ liệu đã xóa + Chỉnh sửa dữ liệu</td>
         </tr>
         <tr>
             <td>Cập nhật dữ liệu hàng loạt</td>
             <td>Chọn nhiều dữ liệu đã lưu và cập nhật nội dung hàng loạt.</td>
-            <td>Xem dữ liệu</td>
+            <td>Chỉnh sửa dữ liệu</td>
         </tr>
         <tr>
             <td>Xóa dữ liệu hàng loạt</td>
             <td>Chọn nhiều dữ liệu đã lưu và xóa hàng loạt.</td>
-            <td>Xem dữ liệu</td>
+            <td>Chỉnh sửa dữ liệu</td>
         </tr>
 </table>
 
@@ -977,7 +980,7 @@ Với thiết lập này, hành vi như sau.
         <tr>
             <td>Xóa dữ liệu</td>
             <td>Xóa dữ liệu đã tạo.</td>
-            <td>Xem dữ liệu</td>
+            <td>Chỉnh sửa dữ liệu</td>
         </tr>
         <tr>
             <td>Tìm kiếm dữ liệu liên quan</td>
@@ -1419,7 +1422,7 @@ Với thiết lập này, hành vi như sau.
         </tr>
         <tr>
             <td>Khôi phục</td>
-            <td>Khôi phục dữ liệu.</td>
+            <td>Khôi phục dữ liệu. Toàn bộ trang trở về trạng thái lúc sao lưu.</td>
             <td>Quản trị hệ thống</td>
         </tr>
         <tr>
@@ -1464,7 +1467,7 @@ Với thiết lập này, hành vi như sau.
         <tr>
             <td>Tạo mới người dùng</td>
             <td>Tạo mới người dùng.</td>
-            <td>Xem dữ liệu</td>
+            <td>Chỉnh sửa dữ liệu</td>
         </tr>
         <tr>
             <td>Chỉnh sửa người dùng</td>
@@ -1479,22 +1482,22 @@ Với thiết lập này, hành vi như sau.
         <tr>
             <td>Cấp quyền đăng nhập</td>
             <td>Người dùng có thể đăng nhập vào hệ thống.</td>
-            <td>Chỉnh sửa dữ liệu</td>
+            <td>Chỉnh sửa dữ liệu + Người dùng đăng nhập</td>
         </tr>
         <tr>
             <td>Tự động tạo mật khẩu</td>
             <td>Tự động tạo mật khẩu và gửi email cho người dùng tương ứng.</td>
-            <td>Chỉnh sửa dữ liệu</td>
+            <td>Chỉnh sửa dữ liệu + Người dùng đăng nhập</td>
         </tr>
         <tr>
             <td>Yêu cầu đổi mật khẩu khi đăng nhập lần đầu</td>
             <td>Khi người dùng đăng nhập lần đầu, hiển thị màn hình đổi mật khẩu.</td>
-            <td>Chỉnh sửa dữ liệu</td>
+            <td>Chỉnh sửa dữ liệu + Người dùng đăng nhập</td>
         </tr>
         <tr>
             <td>Gửi thông tin người dùng qua email</td>
             <td>Gửi email thông tin người dùng cho người dùng tương ứng.</td>
-            <td>Chỉnh sửa dữ liệu</td>
+            <td>Chỉnh sửa dữ liệu + Người dùng đăng nhập</td>
         </tr>
 </table>
 
@@ -1513,7 +1516,7 @@ Với thiết lập này, hành vi như sau.
         <tr>
             <td>Tạo mới tổ chức</td>
             <td>Tạo mới tổ chức.</td>
-            <td>Xem dữ liệu</td>
+            <td>Chỉnh sửa dữ liệu</td>
         </tr>
         <tr>
             <td>Chỉnh sửa tổ chức</td>
@@ -1567,7 +1570,7 @@ Với thiết lập này, hành vi như sau.
         </tr>
         <tr>
             <td>Xóa nhóm vai trò</td>
-            <td>Xóa bảng điều khiển đã tạo.</td>
+            <td>Xóa nhóm vai trò đã tạo.</td>
             <td>Quản lý toàn bộ nhóm vai trò</td>
         </tr>
 </table>

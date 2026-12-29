@@ -261,6 +261,7 @@ CRUD 페이지의 인증 종류 문자열을 반환합니다.
             'base_uri' => $this->getSiteUrl(),
         ]);
 
+        $query = [];
         if(array_has($options, 'query')){
             $query['search'] = array_get($options, 'query');
         }
@@ -788,7 +789,7 @@ CREATE(데이터 새로 만들기) 화면 또는 EDIT(데이터 편집) 화면�
 
 #### setForm
 CREATE(데이터 새로 만들기) 화면 또는 EDIT(데이터 편집) 화면에서 데이터의 입력 폼을 직접 만들 때 작성합니다.  
-※작성법은 기본적으로 관리 화면 라이브러리 "exment-admin-core"의 [폼](https://github.com/exceedone/exment-admin-core/blob/master/docs/en/model-form-fields.md)에 항목을 추가하는 방식입니다(바탕이 된 [laravel-admin의 폼](https://laravel-admin.org/docs/en/model-form-fields)과 같습니다). 입력 방법은 해당 페이지를 확인해 주십시오.  
+※작성법은 기본적으로 관리 화면 라이브러리 "exment-admin-core"의 [폼](https://github.com/exceedone/exment-admin-core/blob/master/docs/en/model-form-fields.md)에 항목을 추가하는 방식입니다(바탕이 된 [laravel-admin의 폼](https://github.com/z-song/laravel-admin/blob/master/docs/en/model-form-fields.md)과 같습니다). 입력 방법은 해당 페이지를 확인해 주십시오.  
 ※이 함수를 정의하지 않은 경우(null을 반환한 경우)에는, getFieldDefinitions 함수에서 CREATE 화면은 "create" 항목, EDIT 화면은 "edit" 항목이 정의된 열이 한 줄 텍스트 형식으로 표시됩니다.
 
 

@@ -103,7 +103,7 @@ Sends a mail.
 | Specified email address | The addresses you enter, one per line |
 | Specified user | The users you choose. Only users with rights to the table are offered |
 | Specified organization | The organizations you choose. Shown only when organizations are used; only those with rights to the table are offered |
-| (a column name) | The address in an "Email" column of the data. For a "User" column or a "Select from table" column, the email column of the chosen data. Email columns of the parent table can be chosen too |
+| (a column name) | The address in an "Email" column of the data. For a "User" column or a "Select (From Table)" column, the email column of the chosen data. Email columns of the parent table can be chosen too |
 
 ### In-system alert
 When the target user logs in, an alert is shown on the notification icon at the top right of the page.  
@@ -293,7 +293,7 @@ Sending notifications, by mail or webhook, can take a long time.
 With [delayed notifications](/additional_queue) (for advanced users), Exment goes on without waiting for the notification to finish.
 
 ## Running a notification (passage of time) by command
-A "Passage of time" notification can be run by a command whenever you like, whatever its "Notification time".  
+A notification with the trigger "The Passage of Time" can be run by a command whenever you like, whatever its "Notification time".  
 Run one of these commands.
 
 ~~~
@@ -307,7 +307,7 @@ php artisan exment:notify --name=task_limit_date_notify
 ## Common problems
 | Problem | Where to look |
 | --- | --- |
-| A "Passage of time" notification does not come | Is the task schedule (cron) running on the server ([task schedule](/additional_task_schedule))? Has the "Notification time" come? You can test with the command above |
+| A notification with the trigger "The Passage of Time" does not come | Is the task schedule (cron) running on the server ([task schedule](/additional_task_schedule))? Has the "Notification time" come? You can test with the command above |
 | Mail does not arrive | The [mail settings](/system_setting?id=system-mail-settings) and [mail sending settings](/mailsend_setting). Look in the spam folder too |
 | You changed the data yourself and got nothing | By default the person who made the change is not notified. Set "Notify the worker" to YES |
 | Imported data sends nothing | Imports never notify |

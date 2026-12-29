@@ -47,7 +47,7 @@ Khóa cũng có thể đặt ở AWS KMS, AWS Secrets Manager hoặc Vault (`EXM
 - Cũng cần quyền xem dữ liệu đó.
 - Mỗi lần bấm đều được ghi vào nhật ký truy cập dữ liệu là "Hiện giá trị đã mã hóa" ([Log](/vi/logs)).
 - Quản trị viên hệ thống luôn xem được.
-- Với API, `GET (URL của Exment)/admin/api/data/(tên bảng)/(id)/reveal/(tên cột)` trả về giá trị thật (cần cùng quyền và scope API `value_read` hoặc `value_write`). Việc này cũng được ghi lại.
+- Với API, `GET (URL của Exment)/api/data/(tên bảng)/(id)/reveal/(tên cột)` trả về giá trị thật (cần cùng quyền và scope API `value_read` hoặc `value_write`). Việc này cũng được ghi lại.
 
 ## Nhập dữ liệu và nhập CSV
 - Trên form dữ liệu, ô của cột mã hóa để trống (giá trị đã che hiện bằng chữ mờ). **Lưu khi để trống ô thì giá trị giữ nguyên.** Chỉ nhập toàn bộ giá trị mới khi muốn thay đổi.

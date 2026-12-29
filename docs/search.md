@@ -21,7 +21,7 @@ For data to be found, the administrator sets the following.
 At the top of each page is a search bar.  
 ![Search 1](img/search/search1.png)  
 Enter a word in this search bar to search the data registered in Exment.  
-There are two kinds of search: "word search" and "related data search".  
+There are two kinds of search: "word search" and "Search Relation Data".  
 
 ### Word search
 This is the ordinary search. Data that contains the entered word (forward match) is shown in the results.  
@@ -50,13 +50,13 @@ To change to a partial match, see "(Supplement) Switch data search to partial ma
 
 The data of the search results has the icons [View], [Edit] and [Search Relation Data].  
 ![Search 3](img/search/search3.png)    
-Click the [Search Relation Data] icon to do the "related data search" below.  
+Click the [Search Relation Data] icon to do the "Search Relation Data" below.  
 
 ### Related data search
 The related data search is a function that finds the data linked to a certain record.  
 For example, when there is a "Customer" table, you may want to see the list of "Contract" data linked to that customer.  
 ![Search 6](img/search/search6.png)  
-In that case, with this "related data search", you can see the contract data linked to the customer as a list.  
+In that case, with this "Search Relation Data", you can see the contract data linked to the customer as a list.  
 
 The related data search is done in the following cases.  
 - When you enter a word in the search bar and select a candidate that appears  
@@ -67,7 +67,7 @@ The related data search is done in the following cases.
 ![Search 3](img/search/search3.png)  
   
 The related data search lists the data linked under the following conditions.  
-- Data in which the record selected in the search is chosen in a "select" custom column (however, "Index Enabled" must be YES in the custom column setting)  
+- Data in which the record selected in the search is chosen in a "Select (From Static Value)" custom column (however, "Index Enabled" must be YES in the custom column setting)  
 - Data in which the record selected in the search is registered as the parent, as 1:n or n:n in the relation setting  
   
 The related data search lists the selected record itself and the related data of the conditions above.  
@@ -169,7 +169,7 @@ Example:
 
 ![Search 1](ja/img/search/search16.png)  
 
-- In that "Product master", "Product code" is set in the "heading column setting" of the "table setting (Extended Settings)".  
+- In that "Product master", "Product code" is set in the "Headline display column setting" of the "table setting (Extended Settings)".  
 
 ![Search 1](ja/img/search/search17.png)  
 

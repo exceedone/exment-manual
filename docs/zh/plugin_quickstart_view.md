@@ -122,8 +122,25 @@ class Plugin extends PluginViewBase
     public function update(){
         $value = request()->get('value');
 
+        $id = request()->get('id');
         $custom_table = CustomTable::getEloquent(request()->get('table_name'));
-        $custom_value = $custom_table->getValueModel(request()->get('id'));
+        if (!isset($custom_table) || !is_numeric($id)) {
+            abort(404);
+        }
+        $custom_value = $custom_table->getValueModel($id);
+
+        // 保存之前，确认该用户是否可以编辑
+        if (!isset($custom_value) || $custom_value->enableEdit(true) !== true) {
+            abort(403);
+        }
+
+        // 确认发送的值是否在选项中
+        foreach ((array)$value as $name => $v) {
+            $column = CustomColumn::getEloquent($name, $custom_table);
+            if (!isset($column) || !is_scalar($v) || !array_key_exists($v, $column->createSelectOptions())) {
+                abort(400);
+            }
+        }
 
         $custom_value->setValue($value)
             ->save();
@@ -225,7 +242,8 @@ class Plugin extends PluginViewBase
                     'id' => "item-id-$item->id",
                     'title' => $item->getLabel(),
                     'dataid' => $item->id,
-                    'table_name' => $this->custom_table->table_name
+                    'table_name' => $this->custom_table->table_name,
+                    'update_url' => $this->plugin->getFullUrl('update'),
                 ];
             }
         }
@@ -281,4 +299,10 @@ zip 文件名请设为“(plugin_name).zip”。
 - KanbanView.zip
     - config.json
     - Plugin.php
+    - resources/views/sample.blade.php
     - （其他需要的 PHP 文件、图片文件等）
+
+### 上传
+上传插件。上传方法请参阅[插件](/zh/plugin)。
+
+上传之后，请在插件的设置页面中选择“目标表”并保存。所选表的视图菜单中会显示“看板视图”。

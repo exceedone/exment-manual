@@ -8,7 +8,7 @@ The keys can be kept in a key service instead. Then the files of the server alon
 ## The places
 Choose with `EXMENT_DATA_KEY_PROVIDER` in `.env`.
 
-<span class="red bold">If the site already has values encrypted with `DATA_ENCRYPTION_KEYS`, do not switch to `aws_kms` or `vault` with the steps below alone.</span> After the switch `DATA_ENCRYPTION_KEYS` is not used, and `generate` only makes a new key, so the values saved before cannot be read. Keep a copy of the current keys outside the server and ask us before you switch. For `aws_secrets_manager`, put the current value of `DATA_ENCRYPTION_KEYS` (`k1:...`) in the secret as it is.
+<span class="red bold">If the site already has values encrypted with `DATA_ENCRYPTION_KEYS`, do not switch to `aws_kms` or `vault` with the steps below alone.</span> After the switch `DATA_ENCRYPTION_KEYS` is not used, and `generate` only makes a new key, so the values saved before cannot be read. Keep a copy of the current keys outside the server and [contact us](https://exment.net/en/inquiry/) before you switch. For `aws_secrets_manager`, put the current value of `DATA_ENCRYPTION_KEYS` (`k1:...`) in the secret as it is.
 
 | Value | Where | For |
 |---|---|---|

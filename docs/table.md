@@ -71,7 +71,7 @@ Open "Settings: Data & Screens" → "Custom Table" in the left menu and press [N
 **3. Show it in the menu and save**
 
 Go down the screen, set "Add Menu" to YES and press [Save]. You can leave the other items as they are.  
-After saving, the "Custom Column" screen opens.
+After saving, the "Custom Column Detail Setting" screen opens.
 
 **4. Add columns**
 

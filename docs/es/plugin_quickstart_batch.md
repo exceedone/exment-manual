@@ -6,7 +6,8 @@ Lo recomendamos cuando quiera añadir, por ejemplo, un proceso que debe ejecutar
 ## Cómo crearlo
 Explicamos los pasos con el ejemplo de un lote que "elimina físicamente los datos eliminados de forma lógica".
 Nota: en la configuración estándar de Exment, un dato eliminado desde la pantalla queda "eliminado de forma lógica" y sigue en la base de datos.
-Este lote elimina esos datos por completo (eliminación física).
+Este lote elimina esos datos por completo (eliminación física).  
+<span class="red">Nota: una vez ejecutado, los datos de la papelera y sus archivos adjuntos no se pueden recuperar. Haga antes una [copia de seguridad](/es/backup) y pruébelo en un sitio de pruebas.</span>
 
 ### Crear config.json
 - Cree el siguiente archivo config.json.  
@@ -51,7 +52,10 @@ class Plugin extends PluginBatchBase{
      * execute
      */
     public function execute() {
-        $tables = CustomTable::all();
+        // Los registros de los archivos adjuntos (document) se eliminan al final
+        $tables = CustomTable::all()->sortBy(function ($table) {
+            return $table->table_name === 'document' ? 1 : 0;
+        });
 
         foreach($tables as $table){
             $modelname = getModelName($table);
@@ -59,8 +63,11 @@ class Plugin extends PluginBatchBase{
                 continue;
             }
 
-            $modelname::onlyTrashed()
-                ->forceDelete();
+            $modelname::onlyTrashed()->chunkById(100, function ($values) {
+                foreach ($values as $value) {
+                    $value->forceDelete();
+                }
+            });
         }
     }
     
@@ -119,6 +126,8 @@ php artisan exment:batch --name=harddelete_data
 # Indicar el uuid
 php artisan exment:batch --uuid=b5c0a5d2-2716-4161-98d0-b490c1ebc521
 ~~~
+
+<span class="red">Nota: aunque el indicador "Activo" esté deshabilitado, el plugin se ejecuta al ejecutar el comando. En este ejemplo, los datos de la papelera se eliminan definitivamente. Antes de ejecutarlo, compruebe que ha indicado el plugin correcto.</span>
 
 
 ### Plugins de ejemplo

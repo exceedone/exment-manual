@@ -46,7 +46,7 @@ Web サーバーを、それぞれ用意します。
 [通常のインストール方法](/ja/quickstart)でインストールしますが、次の点だけ追加で対応してください。
 
 - すべての Web サーバーに、同じバージョンの Exment と、同じ `.env`（特に同じ `APP_KEY`）を配置します。`APP_KEY` が異なると、ほかのサーバーでログイン状態や暗号化した値を読み取れません。
-- インストール画面での作業（データベースへの初期データの書き込み）は、1 台目だけで行います。2 台目以降は、1 台目の `.env` をコピーして使用します。
+- インストール画面での作業（データベースへの初期データの書き込み）は、1 台目だけで行います。2 台目以降は、1 台目の `.env` と、`storage` の中の `oauth-private.key`・`oauth-public.key`（API の鍵。ある場合）をコピーして使用します。
 
 #### 追加ライブラリのインストール
 composer で、次のライブラリを Web サーバーにインストールしてください。
@@ -83,7 +83,8 @@ REDIS_PORT=6379 #redisのポート番号
 #REDIS_CLIENT=predis #predis/predis を使うとき
 
 ###キャッシュ
-CACHE_DRIVER=redis #Exment の config/cache.php は CACHE_DRIVER を読みます（自分で config/cache.php を Laravel 11 以降の形にした場合は CACHE_STORE=redis）
+CACHE_STORE=redis #キャッシュの保存先。サイトの config/cache.php が読む名前だけが使われるため、両方書きます
+CACHE_DRIVER=redis
 ~~~
 
 - ファイル保存先の詳しい設定は、[ファイル保存先変更](/ja/additional_file_saveplace)をご覧ください。

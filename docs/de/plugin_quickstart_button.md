@@ -82,7 +82,7 @@ class Plugin extends PluginButtonBase
 
         // true : zeigt „Erfolgreich ausgeführt!“ an und leitet auf eine andere Seite weiter
         // return redirect('https://github.com/exceedone/exment');
-        // return admin_url('/');
+        // return redirect(admin_url('/'));
 
         // false : zeigt die eigene Fehlermeldung „Fehler AAA ist aufgetreten“ an
         // return [
@@ -106,7 +106,9 @@ class Plugin extends PluginButtonBase
         //return $this->custom_value->id % 2 === 0;
 
         // Schaltfläche anzeigen, wenn der Wert der benutzerdefinierten Spalte „status“ gleich „active“ ist
-        return $this->custom_value->getValue('status')  === 'active';
+        // return $this->custom_value->getValue('status')  === 'active';
+
+        return true;
     }
 }
 ~~~
@@ -167,7 +169,6 @@ Wie bei der normalen Erstellung.
 - Erstellen Sie eine PHP-Datei wie die folgende. Sie muss „Plugin.php“ heißen.
 
 ~~~ php
-///// Plugin.php
 <?php
 namespace App\Plugins\PluginCustomButton;
 
@@ -236,7 +237,6 @@ class Plugin extends PluginButtonBase
 ### PHP-Datei (blade) erstellen
 
 ~~~ php
-///// resources/views/buttons.blade.php
 @foreach($buttons as $button)
 <div class="btn-group pull-right" style="margin-right: 5px">
     <a href="{{ array_get($button, 'href')}}" class="btn btn-sm {{ array_get($button, 'btn_class', 'btn-default') }}" title="{{ array_get($button, 'label')}}" target="{{ array_get($button, 'target', '_blank')}}">
@@ -297,7 +297,6 @@ Wie bei der normalen Erstellung.
 - Erstellen Sie eine PHP-Datei wie die folgende. Sie muss „Plugin.php“ heißen.
 
 ~~~ php
-///// Plugin.php
 <?php
 namespace App\Plugins\TestPluginDownload;
 

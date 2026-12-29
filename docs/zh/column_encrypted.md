@@ -47,7 +47,7 @@ DATA_ENCRYPTION_KEYS="k1:(输出的密钥)"
 - 还需要查看该数据的权限。
 - 每次按下“显示”，都会以“显示加密的值”记录在数据访问记录中（[日志](/zh/logs)）。
 - 系统管理员随时都能查看。
-- 通过 API，`GET (Exment的URL)/admin/api/data/(表名)/(id)/reveal/(列名)` 可以读取真实的值（需要同样的权限，以及 API 范围 `value_read` 或 `value_write`）。这时也会留下记录。
+- 通过 API，`GET (Exment的URL)/api/data/(表名)/(id)/reveal/(列名)` 可以读取真实的值（需要同样的权限，以及 API 范围 `value_read` 或 `value_write`）。这时也会留下记录。
 
 ## 输入数据与导入 CSV
 - 在数据编辑页面中，加密列的输入框是空的（以浅色文字显示遮盖的值）。**保持空白保存时，值不变。** 只有要修改时，才输入完整的新值。

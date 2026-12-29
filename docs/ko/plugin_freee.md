@@ -23,7 +23,7 @@ freee 회계와 Exment의 [영업 팩](/ko/feature_sales)을 [데이터 동기�
 - Exment 7.3.1 이상. 기능 관리에서 "데이터 동기화"와 "영업 (CRM・SFA)"가 켜져 있을 것.
 
 ## 설정
-1. freee 앱 스토어의 개발자 화면에서 앱을 만듭니다(권한: 읽기·쓰기). 콜백 URL은 데이터 동기화의 연결 화면에 나오는 "콜백 URL"(예: `https://（サイト）/sync/oauth/callback/freee`)입니다.
+1. freee 앱 스토어의 개발자 화면에서 앱을 만듭니다(권한: 읽기·쓰기). 콜백 URL은 데이터 동기화의 연결 화면에 나오는 "콜백 URL"(예: `https://(사이트)/sync/oauth/callback/freee`)입니다.
 2. "데이터 동기화"에서 연결 대상 "freee 회계"의 연결을 만들고, Client ID와 Client Secret을 넣습니다.
 3. [연결]을 누르고, freee에서 사업소를 고릅니다. 사업소의 ID는 자동으로 들어갑니다.
 4. 플러그인 화면에서 [매핑 만들기]를 누릅니다.

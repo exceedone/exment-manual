@@ -6,7 +6,7 @@ Exment는 PHP를 사용한 오픈 소스 시스템입니다. 다음을 사용하
 
 - 프레임워크: [Laravel](https://laravel.com/)
 - 관리 화면 라이브러리: [exment-admin-core](https://github.com/exceedone/exment-admin-core)(laravel-admin / open-admin을 기반으로 한 라이브러리)
-※Exment v6.x 이전에서는 관리 화면 라이브러리로 [laravel-admin](http://laravel-admin.org/docs/#/)을 사용합니다.
+※Exment v6.x 이전에서는 관리 화면 라이브러리로 [laravel-admin](https://github.com/z-song/laravel-admin)을 사용합니다.
 
 그래서 이들의 함수와 모델은 모두 사용할 수 있습니다.
 
@@ -734,6 +734,9 @@ $value->getUrl(['tag' => true]); // <a href="http://localhost/data/information/1
 ##### 사용 예
 
 ~~~ php
+    use Exceedone\Exment\Model\CustomTable;
+    use Exceedone\Exment\Services\NotifyService;
+
     // 예 1 간단한 메일 전송
     NotifyService::notifyMail([
         'subject' => '테스트',
@@ -800,6 +803,9 @@ $value->getUrl(['tag' => true]); // <a href="http://localhost/data/information/1
 ##### 사용 예
 
 ~~~ php
+    use Exceedone\Exment\Model\CustomTable;
+    use Exceedone\Exment\Services\NotifyService;
+
     // 예 1 사용자 ID 1인 사용자에게 간단한 알림
     $user = CustomTable::getEloquent('user')->getValueModel()->find(1);
     NotifyService::notifyNavbar([
@@ -870,6 +876,9 @@ Slack에 알림을 보냅니다.
 ##### 사용 예
 
 ~~~ php
+    use Exceedone\Exment\Model\CustomTable;
+    use Exceedone\Exment\Services\NotifyService;
+
     // 예 1 Slack에 간단한 알림
     NotifyService::notifySlack([
         'webhook_url' => 'https://hooks.slack.com/services/XXXXX/YYYY',
@@ -938,6 +947,9 @@ Microsoft Teams에 알림을 보냅니다.
 ##### 사용 예
 
 ~~~ php
+    use Exceedone\Exment\Model\CustomTable;
+    use Exceedone\Exment\Services\NotifyService;
+
     // 예 1 Teams에 간단한 알림
     NotifyService::notifyTeams([
         'webhook_url' => 'https://outlook.office.com/webhook/XXXXX/YYYYYY',

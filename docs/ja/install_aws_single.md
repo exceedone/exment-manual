@@ -150,7 +150,8 @@ sudo php artisan exment:setup-dir
 - ※かんたんインストールでインストールした場合は、初期インストールの完了後に、次のコマンドを実行してください。インストール時にのみ必要な権限を元に戻します。
 
 ~~~
-php artisan exment:setup-dir --easy_clear=1
+cd /var/www/exment
+sudo php artisan exment:setup-dir --easy_clear=1
 ~~~
 
 

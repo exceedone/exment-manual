@@ -42,7 +42,7 @@ This page is for the people who run the server and plan the updates.
 Sources: [PHP Supported Versions](https://www.php.net/supported-versions.php), [Laravel Support Policy](https://laravel.com/docs/12.x/releases#support-policy)
 
 ## How to see your current version
-At the bottom of "[System Setting](/system_setting)" in the admin screen: "System version infomation" → "Current Version".
+At the bottom of "[System Setting](/system_setting)" in the admin screen: "System version information" → "Current Version".
 
 ## Announcements
 Security releases are announced on [What's new on exment.net](https://exment.net/en/whats-new/) and as GitHub [Security Advisories](https://github.com/exceedone/exment/security/advisories).
@@ -54,7 +54,7 @@ Security releases are announced on [What's new on exment.net](https://exment.net
 ## Common problems
 | Problem | Where to look |
 | --- | --- |
-| You do not know your version | "System Setting" → "System version infomation" → "Current Version" |
+| You do not know your version | "System Setting" → "System version information" → "Current Version" |
 | PHP is too old to update | Move PHP to 8.2 or later first. [Server settings](/server) |
 | `composer update` does not take 6.2 to 7 | From 6.2 to 7 you need the manual steps. [Update to v7.0.0](/update/v7_0_0) |
 

@@ -8,7 +8,7 @@ Note: it is off at first. Turning it on makes what is listed under "What it adds
 Turn it on in one of these ways.
 
 - **In Feature Management**: log in as a system administrator and open "Settings: System" ("Admin Setting" on sites used since older versions) → "[Feature Management](/feature)". Set "Sales (CRM / SFA)" under "Features of Exment" to "Use" and save.
-- **On the initial setting screen**: on the [initial setting screen](/first_setting) of a new installation, check "Use Sales (CRM / SFA)?" in "Use from the start" under "Features". It is added after the initial setting is saved. You can also turn it on later in Feature Management.
+- **On the initial setting screen**: on the [initial setting screen](/first_setting) of a new installation, check "Use Sales (CRM / SFA)?" in "Use from the start" under "Feature Management". It is added after the initial setting is saved. You can also turn it on later in Feature Management.
 
 When it is added, the message "The tables, views, dashboard, menu and more of "Sales (CRM / SFA)" were added. Add the users to its role group." is shown.  
 Then add the users to the role group "Sales" on the [role group](/role_group) page.

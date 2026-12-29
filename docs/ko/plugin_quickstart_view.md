@@ -122,8 +122,25 @@ class Plugin extends PluginViewBase
     public function update(){
         $value = request()->get('value');
 
+        $id = request()->get('id');
         $custom_table = CustomTable::getEloquent(request()->get('table_name'));
-        $custom_value = $custom_table->getValueModel(request()->get('id'));
+        if (!isset($custom_table) || !is_numeric($id)) {
+            abort(404);
+        }
+        $custom_value = $custom_table->getValueModel($id);
+
+        // 저장하기 전에, 편집할 수 있는 사람인지 확인합니다
+        if (!isset($custom_value) || $custom_value->enableEdit(true) !== true) {
+            abort(403);
+        }
+
+        // 보내온 값이 선택지에 있는지 확인합니다
+        foreach ((array)$value as $name => $v) {
+            $column = CustomColumn::getEloquent($name, $custom_table);
+            if (!isset($column) || !is_scalar($v) || !array_key_exists($v, $column->createSelectOptions())) {
+                abort(400);
+            }
+        }
 
         $custom_value->setValue($value)
             ->save();
@@ -225,7 +242,8 @@ class Plugin extends PluginViewBase
                     'id' => "item-id-$item->id",
                     'title' => $item->getLabel(),
                     'dataid' => $item->id,
-                    'table_name' => $this->custom_table->table_name
+                    'table_name' => $this->custom_table->table_name,
+                    'update_url' => $this->plugin->getFullUrl('update'),
                 ];
             }
         }
@@ -281,4 +299,10 @@ zip 파일 이름은 "(plugin_name).zip"으로 해 주십시오.
 - KanbanView.zip
     - config.json
     - Plugin.php
+    - resources/views/sample.blade.php
     - (그 밖에 필요한 PHP 파일, 이미지 파일 등)
+
+### 업로드
+플러그인을 업로드합니다. 업로드 방법은 [플러그인](/ko/plugin)을 참조해 주십시오.
+
+업로드한 뒤 플러그인 설정 화면에서 "대상 테이블"을 선택하고 저장해 주십시오. 선택한 테이블의 뷰 메뉴에 "칸반 뷰"가 표시됩니다.

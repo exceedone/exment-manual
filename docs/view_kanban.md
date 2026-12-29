@@ -20,7 +20,7 @@ The Exment kanban view can:
 ## The smallest setup
 These three steps are enough to start. Add the other settings as you use it.
 
-1. Give the table a "Select" column for the state (e.g. "Status" = To do, In progress, Done), with multiple selection set to NO.
+1. Give the table a "Select (From Static Value)" column for the state (e.g. "Status" = To do, In progress, Done), with multiple selection set to NO.
 2. In the list of views, press [New], choose "Kanban view new creation" and enter the view display name.
 3. Choose "Status" in "Column for kanban lanes" and press [Save].
 

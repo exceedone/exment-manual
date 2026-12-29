@@ -47,7 +47,7 @@ Um den echten Wert zu sehen, braucht man die Berechtigung „Verschlüsselte Wer
 - Die Berechtigung, die Daten zu lesen, ist ebenfalls nötig.
 - Jeder Klick wird im Datenzugriffsprotokoll als „Verschlüsselter Wert angezeigt“ festgehalten ([Protokolle](/de/logs)).
 - Systemadministratoren können ihn immer sehen.
-- Über die API liefert `GET (Exment-URL)/admin/api/data/(Tabellenname)/(id)/reveal/(Spaltenname)` den echten Wert (dieselbe Berechtigung und der API-Scope `value_read` oder `value_write` sind nötig). Auch das wird festgehalten.
+- Über die API liefert `GET (Exment-URL)/api/data/(Tabellenname)/(id)/reveal/(Spaltenname)` den echten Wert (dieselbe Berechtigung und der API-Scope `value_read` oder `value_write` sind nötig). Auch das wird festgehalten.
 
 ## Daten eingeben und CSV importieren
 - Im Datenformular ist das Feld einer verschlüsselten Spalte leer (der maskierte Wert steht hell darin). **Bleibt das Feld beim Speichern leer, bleibt der Wert erhalten.** Geben Sie nur zum Ändern den ganzen neuen Wert ein.

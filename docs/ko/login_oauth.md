@@ -20,9 +20,6 @@ Exment에서는 [로그인 설정](/ko/login_setting)에서 싱글 사인온을 
 - **이 매뉴얼은 OAuth를 잘 아는 분을 위한 절차입니다. 각 공급자의 Client ID와 Client Secret을 만드는 방법 등은 각 자료를 참조하십시오.**
 - <span class="red">v3.0.16 이하에서 Google 로그인이 되지 않는 분은 [이 절차](/patch/sso_google)(영어)로 대응하십시오.</span>
 
-#### 참고 링크
-- [오픈 소스 웹 데이터베이스 "Exment"에서 Google 계정을 이용한 SSO에 대응하기](https://qiita.com/hirossyi73/items/70dcc35305a96abace08)(일본어)
-
 
 ## 서버·각 공급자 설정
 로그인 설정 화면에서 공급자를 추가하기 전에, 서버에서 명령을 실행하여 확장 기능을 설치해야 합니다.

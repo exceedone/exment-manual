@@ -22,7 +22,7 @@ https://github.com/laravel/passport
 https://github.com/webpatser/laravel-uuid
 
 #### Nestable
-https://dbushell.com/Nestable/
+https://github.com/dbushell/Nestable
 
 #### PhpSpreadsheet
 https://github.com/phpoffice/phpspreadsheet
@@ -44,7 +44,7 @@ https://github.com/wpic/bootstrap-number-input
 
 #### exment-admin-core
 https://github.com/exceedone/exment-admin-core  
-(biblioteca basada en [open-admin](https://github.com/open-admin-org/open-admin) y [laravel-admin](http://laravel-admin.org/). Se usa desde Exment v7.0.0)
+(biblioteca basada en [open-admin](https://github.com/open-admin-org/open-admin) y [laravel-admin](https://github.com/z-song/laravel-admin). Se usa desde Exment v7.0.0)
 
 #### font-awesome
 https://fontawesome.com/?from=io
@@ -56,7 +56,7 @@ https://github.com/farbelous/fontawesome-iconpicker
 https://github.com/defunkt/jquery-pjax
 
 #### laravel-admin
-http://laravel-admin.org/  
+https://github.com/z-song/laravel-admin  
 (se usa en Exment v6.x y anteriores)
 
 #### mPDF

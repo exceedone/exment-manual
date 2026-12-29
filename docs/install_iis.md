@@ -81,20 +81,26 @@ Download and install PHP
         ```
         to
         ```
-        extension_dir = "path of the folder where PHP was extracted\ext" (example: extension_dir = "C:\PHP\ext")
+        extension_dir = "C:\PHP\ext"
         ```
-        (remove the ; at the beginning of the line to uncomment it)
+        (match "C:\PHP\ext" to the folder where you extracted PHP; remove the ; at the beginning of the line to uncomment it)
     2. In the "Dynamic Extension" section, change
         ```
+        ;extension=curl
         ;extension=gd
+        ;extension=mbstring
         ;extension=openssl
         ;extension=pdo_mysql
+        ;extension=zip
         ```
         to
         ```
+        extension=curl
         extension=gd
+        extension=mbstring
         extension=openssl
         extension=pdo_mysql
+        extension=zip
         ```
         (remove the ; at the beginning of the line to uncomment it)
     3.  In the "File Uploads" section, change  
@@ -103,7 +109,7 @@ Download and install PHP
         ```
         to
         ```
-        upload_tmp_dir = "path of any working folder" (example: upload_tmp_dir = "C:\Temp")
+        upload_tmp_dir = "C:\Temp"
         ```
         (remove the ; at the beginning of the line to uncomment it)  
         Note: the folder you specify is the temporary storage place when files are uploaded.
@@ -118,7 +124,7 @@ Download and install PHP
     ```
     ![Running PHP](img/iis/iis_php01.png)
 
-    If you get an error that the Visual C++ 14.0 runtime is not found, download and install the Visual C++ Redistributable Package for Visual Studio 2015, 2017 and 2019 (vc_redist.x64.exe) from [The latest supported Visual C++ downloads](https://support.microsoft.com/help/2977003/the-latest-supported-visual-c-downloads)  
+    If you get an error that the Visual C++ 14.0 runtime is not found, download and install the Visual C++ Redistributable Package for Visual Studio 2015, 2017 and 2019 (vc_redist.x64.exe) from [The latest supported Visual C++ downloads](https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist)  
     ![vc_redist](img/iis/VCredist_01.png)
 
 ### Installing MySQL
@@ -145,7 +151,7 @@ Here MySQL 8.4.X is installed
     ```
     ![Initializing MySQL](img/iis/iis_mysql06.png)
 
-    If you get an error that the Visual C++ 12.0 runtime is not found, see [The latest supported Visual C++ downloads](https://support.microsoft.com/help/2977003/the-latest-supported-visual-c-downloads), and download and install the Microsoft Visual C++ Redistributable Package for Visual Studio 2013 (vc_redist.x64.exe) from \[Update for Visual C++ 2013 Redistributable Package\](https://support.microsoft.com/help/4032938/update-for-visual-c-2013-redistributable-package) in the language of your Windows (the Japanese version (Japanese) in this example)  
+    If you get an error that the Visual C++ 12.0 runtime is not found, see [The latest supported Visual C++ downloads](https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist), and download and install the Microsoft Visual C++ Redistributable Package for Visual Studio 2013 (vc_redist.x64.exe) from \[Update for Visual C++ 2013 Redistributable Package\](https://support.microsoft.com/help/4032938/update-for-visual-c-2013-redistributable-package) in the language of your Windows (the Japanese version (Japanese) in this example)  
     ![vc_redist](img/iis/VCredist_02.png)
 10. Run the following command to check that MySQL starts. If "mysqld: ready for connections." is shown, it has started correctly
     ```

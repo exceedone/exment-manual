@@ -136,7 +136,7 @@ EXMENT_MYSQL_BIN_DIR="C:/xampp/mysql/bin"
 ![XAMPP 설치 화면](../img/xampp/xampp7.png)
 
 6. 이제 다음 URL로 Exment를 열 수 있습니다.  
-http://exment.localapp
+`http://exment.localapp`
 
 ### Exment 설치
 Exment의 [설치 절차](/ko/quickstart)대로 Exment를 설치합니다.  

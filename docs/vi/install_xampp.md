@@ -136,7 +136,7 @@ Vì vậy, chúng tôi đặc biệt khuyến nghị thiết lập để vấn �
 ![Màn hình cài đặt XAMPP](../img/xampp/xampp7.png)
 
 6. Đến đây, có thể mở Exment bằng URL sau.  
-http://exment.localapp
+`http://exment.localapp`
 
 ### Cài đặt Exment
 Cài Exment theo [các bước cài đặt](/vi/quickstart) của Exment.  

@@ -11,7 +11,7 @@ Excel形式のほか、その他のフォーマットでも出力できます。
 
 ## 作成方法(通常)
 ここでは例として、お知らせ情報をヘッダーなしのcsv形式で一覧出力するプラグインを作成します。  
-※前提として、PHPおよびフレームワーク[Laravel](https://readouble.com/laravel/12.x/ja/)の知識が必要です。
+※前提として、PHPおよびフレームワーク[Laravel](https://readouble.com/laravel/12.x/ja/documentation.html)の知識が必要です。
 
 ### config.json作成
 - 以下のconfig.jsonファイルを作成します。  
@@ -131,7 +131,8 @@ class Plugin extends PluginExportBase
 
 ## 作成方法(Excel)
 Excel形式で出力する場合も、基本的な手順は同じです。PHPファイルの作成のみ、より簡単に実装できます。
-※「PHPファイル作成」以外の手順は、「作成方法(通常)」と同じです。
+※「PHPファイル作成」以外の手順は、「作成方法(通常)」と同じです。  
+※config.jsonの`plugin_name`は`ExportTestExcel`にし、`uuid`も新しく作ってください。
 ※PHPでExcelを操作するためのライブラリ[PhpSpreadsheet](https://github.com/PHPOffice/PhpSpreadsheet)を使用しています。 
   
 ここでは例として、以下のサンプルテンプレートファイルに合わせてお知らせ情報をエクスポートする手順を説明します。  

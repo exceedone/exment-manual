@@ -47,7 +47,7 @@ Para ver el valor real, se necesita el permiso «Ver valores cifrados» (`custom
 - También se necesita permiso para leer los datos.
 - Cada pulsación queda en el registro de acceso a los datos como «Valor cifrado mostrado» ([Registros](/es/logs)).
 - Los administradores del sistema siempre pueden verlo.
-- Con la API, `GET (URL de Exment)/admin/api/data/(nombre de tabla)/(id)/reveal/(nombre de columna)` devuelve el valor real (se necesitan el mismo permiso y el ámbito de API `value_read` o `value_write`). También queda registrado.
+- Con la API, `GET (URL de Exment)/api/data/(nombre de tabla)/(id)/reveal/(nombre de columna)` devuelve el valor real (se necesitan el mismo permiso y el ámbito de API `value_read` o `value_write`). También queda registrado.
 
 ## Introducir datos e importar CSV
 - En el formulario de datos, el cuadro de una columna cifrada está vacío (el valor oculto aparece en gris claro). **Si se guarda con el cuadro vacío, el valor no cambia.** Escriba el valor nuevo completo solo cuando quiera cambiarlo.

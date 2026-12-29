@@ -111,7 +111,7 @@ Choose the shape the value is shown in.
 
 #### Text colour
 The colour of the value.  
-On a choice column with no "colour per value" set, a colour is assigned automatically following the order of the choices.
+On a choice column with no "Color per value" set, a colour is assigned automatically following the order of the choices.
 
 #### Background colour
 The background of a tag, pill or filled cell. Built from the text colour when left empty.
@@ -154,7 +154,7 @@ Position in the pickers. Smaller comes first.
 
 ### Colour per value
 
-On a choice column, "Colour per value" gives each choice its own colour.  
+On a choice column, "Color per value" gives each choice its own colour.  
 Values with no colour get one automatically, following the order of the choices.
 
 On a progress bar the value is read as a **threshold**: the bar takes that colour once the value reaches it.

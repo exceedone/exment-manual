@@ -139,6 +139,14 @@ class Plugin extends PluginCrudBase
     }
 
     /**
+     * 検索欄を出す
+     */
+    public function enableFreewordSearch(array $options = []) : bool
+    {
+        return true;
+    }
+
+    /**
      * (6) データ一覧(Paginate)を取得
      * Get data paginate
      *
@@ -173,7 +181,7 @@ class Plugin extends PluginCrudBase
     {
         return \DB::connection('world')
             ->table('city')
-            ->where('ID', $id)->first();
+            ->where('ID', $id)->first() ?? abort(404);
     }
 
     /**
@@ -187,11 +195,11 @@ class Plugin extends PluginCrudBase
         if(!$isCreate){
             $form->display('ID');    
         }
-        $form->text('Name');
+        $form->text('Name')->required();
 
         // 国一覧取得
         $countries = \DB::connection('world')->table('country')->pluck('Name', 'Code');
-        $form->select('CountryCode')->options($countries);
+        $form->select('CountryCode')->options($countries)->required();
         
         $form->number('Population');
 
@@ -286,6 +294,10 @@ class Plugin extends PluginCrudBase
 
 - (11) 関数deleteは、画面で削除したときに呼び出されます。ここで、データを削除してください。
 ※画面によっては、引数$idに配列が設定されます。
+
+※この見本では、「利用・アクセス」の権限があるユーザーは、データの追加・変更・削除もできます。見るだけのユーザーがいる場合は、[enableCreate・enableEditAll・enableDeleteAll](/ja/plugin_reference_crud?id=enablecreate)でボタンを表示しないようにし、postCreate・putEdit・deleteの中でも、そのユーザーが操作できるかを確認してください。
+
+※`required()`は、画面での確認です。必須にしたい項目は、postCreateとputEditの中でも、値が空でないかを確認してください。
 
 
 ### zipに圧縮

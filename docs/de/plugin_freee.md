@@ -23,7 +23,7 @@ Dieses Plugin verbindet freee Accounting mit dem [Vertriebspaket](/de/feature_sa
 - Exment 7.3.1 oder neuer. In der Funktionsverwaltung sind „Datensynchronisierung“ und „Vertrieb (CRM / SFA)“ eingeschaltet.
 
 ## Einstellungen
-1. Legen Sie im Entwicklerbereich des freee App Store eine App an (Berechtigung: Lesen und Schreiben). Die Callback-URL ist die „Callback-URL“, die auf der Seite der Verbindung in der Datensynchronisierung steht (Beispiel: `https://（サイト）/sync/oauth/callback/freee`, mit der Adresse Ihrer Website).
+1. Legen Sie im Entwicklerbereich des freee App Store eine App an (Berechtigung: Lesen und Schreiben). Die Callback-URL ist die „Callback-URL“, die auf der Seite der Verbindung in der Datensynchronisierung steht (Beispiel: `https://(Website)/sync/oauth/callback/freee`, mit der Adresse Ihrer Website).
 2. Legen Sie in der „Datensynchronisierung“ eine Verbindung mit dem Ziel „freee 会計“ (freee Accounting) an und tragen Sie Client ID und Client Secret ein.
 3. Klicken Sie auf [Verbinden] und wählen Sie in freee das Unternehmen. Die ID des Unternehmens wird automatisch eingetragen.
 4. Klicken Sie auf der Seite des Plugins auf [Zuordnungen erstellen].

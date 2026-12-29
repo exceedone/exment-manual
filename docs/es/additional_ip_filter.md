@@ -6,13 +6,8 @@ Este ajuste decide qué direcciones IP pueden acceder a las páginas web y a la 
 
 
 ### Pasos de configuración
-1. Ponga Exment en modo experto. Si todavía no está en modo experto, abra el archivo «.env» y añada el valor siguiente.
-
-~~~
-EXMENT_EXPART_MODE=true
-~~~
-
-2. Abra la pantalla Configuración del sistema. Se han añadido los campos de «Configuración del filtro de IP».
+1. Abra la Configuración del sistema y escriba en «Configuración del filtro de IP» las direcciones IP permitidas.
+2. <span class="red bold">Antes de guardar, compruebe que la dirección IP del dispositivo que está usando figura en la lista de las páginas web.</span> Si no, usted tampoco podrá abrir las páginas. En ese caso, siga los pasos de «Desactivar a la fuerza la restricción por IP», más abajo.
 
 ![Configuración del filtro de IP](../img/quickstart/ip_filter.png)
 

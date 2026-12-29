@@ -35,15 +35,14 @@ php artisan exment:update
 ~~~
 
 #### 開発版から、最新版に戻す場合
-次のいずれかを実行すると、最新版に戻ります。
-
-- [アップデート](/ja/update)を実施する。
-- 次のコマンドを実行する。
+上のコマンドで入れた版は `composer.json` に固定されるため、ふつうの[アップデート](/ja/update)では最新版に戻りません。次のコマンドを実行してください。過去のバージョンを入れる前のデータベースに戻すときは、[更新の前の版に戻す](/ja/update?id=go-back)をご覧ください。
 
 ~~~
-composer require exceedone/exment
+composer require "exceedone/exment:~7.3.0"
 php artisan exment:update
 ~~~
+
+※ `~7.3.0` は、お使いのバージョンに合わせて変えてください（7.2 のサイトは `~7.2.0`）。
 
 
 
@@ -55,13 +54,9 @@ php artisan exment:update
 2. 「vendor/exceedone/exment」内の該当する場所に、差し替えるソースコードを配置します。
 
 #### 開発版から、最新版に戻す場合
-次のいずれかを実行すると、最新版に戻ります。  
-<span class="red">※ 実行中に、ファイルを上書きするかどうかの確認メッセージが表示される場合があります。</span>その場合は同意して、差し替えを進めてください。
-
-- [アップデート](/ja/update)を実施する。
-- 次のコマンドを実行する。
+<span class="red">※ 差し替えたファイルは上書きされます。</span>次のコマンドを実行すると、差し替える前のプログラムに戻ります。
 
 ~~~
-composer require exceedone/exment
+composer reinstall exceedone/exment
 php artisan exment:update
 ~~~

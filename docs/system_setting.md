@@ -22,7 +22,7 @@ Note: the password rules, SSO and two-factor authentication are in [Login settin
 ## Site basic information
 This is on the [Basic Setting] screen. Decide the basic information of the site, such as the name, the logo and the shape of the menu.
 
-> ※In v7.3.3 and later, when "Site design (stage 1)" is set to "Use" in [Feature management](/feature), the site logo, the site logo (small), the site favicon (ico), the site skin, the site menu layout and the screen design are changed in "Appearance", not on this screen. The values are the same settings. See [Site design (Appearance and themes)](/site_theme).
+> ※In v7.3.3 and later, when "Split the menu into work and admin" is set to "Use" in [Feature management](/feature), the site logo, the site logo (small), the site favicon (ico), the site skin, the site menu layout and the screen design are changed in "Appearance", not on this screen. The values are the same settings. See [Site design (Appearance and themes)](/site_theme).
 
 ![The note on "Appearance" in the system settings](img/system_setting/system_setting_moved_to_appearance.png)
 
@@ -150,7 +150,7 @@ Always shown at the bottom of the [Basic Setting] screen.
 | --- | --- |
 | Current version | The version of Exment on this site, and the versions of PHP, the web server, the database and the OS. A copy button copies them all (useful when you ask for support) |
 | Latest version | The latest version published on exment.net (when [Communicate outside the server](#communicate-outside-the-server) is YES) |
-| Version check result | "This system is the latest version.", "There is a new version." and so on |
+| Version check result | "This is latest version.", "New version is available." and so on |
 | How to update | When there is a new version, a link to the steps of the [update](/update) |
 
 ## Display Setting

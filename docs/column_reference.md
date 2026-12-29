@@ -812,18 +812,16 @@ The display label of the selected side.
 
 
 #### setValueStrictly - When setting a value
-Set the value or the label string of one of the two options registered in the custom column settings
+Set the value string of one of the two options registered in the custom column settings (a label is not converted to the value and is not shown correctly)
 
 ``` php
 ///// When the label of option 1 is "Orange" and its value is "val1"
 // OK(1)
 $value->setValueStrictly(['boolean' => 'val1']);
-// OK(2)
-$value->setValueStrictly(['boolean' => 'Orange']);
 ```
 
 #### API - When setting a value
-Set the value or the label string of one of the two options registered in the custom column settings
+Set the value string of one of the two options registered in the custom column settings (a label is not converted to the value and is not shown correctly)
 
 ``` json
 // OK
@@ -883,7 +881,7 @@ The column type stays the same; the values are handled as follows.
 - Database: the encrypted string is saved.
 - getValue: pureValue and value return the decrypted original value. text and html return a masked value such as `****8765` (html adds a "Show" button for users with the permission).
 - setValueStrictly and the API: set the original value as it is. It is encrypted when saved. If a masked value (`****8765`) is set, the value does not change.
-- When data is read with the API, the masked value is returned. The original value can be read with `GET (Exment URL)/admin/api/data/(table name)/(id)/reveal/(column name)` (the permission "Show encrypted values" and the scope `value_read` or `value_write` are needed).
+- When data is read with the API, the masked value is returned. The original value can be read with `GET (Exment URL)/api/data/(table name)/(id)/reveal/(column name)` (the permission "Show encrypted values" and the scope `value_read` or `value_write` are needed).
 - It cannot be used with the search index, unique or multiple selection. Partial-match search, sorting and totals are not available.
 
 ## Next

@@ -81,20 +81,26 @@ PHP をダウンロードしてインストールします
         ```
         を
         ```
-        extension_dir = "PHP を展開したフォルダーのパス\ext" (例 extension_dir = "C:\PHP\ext")
+        extension_dir = "C:\PHP\ext"
         ```
-        に変更 (行頭の ; を取ってコメントを外します)
+        に変更（"C:\PHP\ext" は、PHP を展開したフォルダーに合わせます。行頭の ; を取ってコメントを外します）
     2. "Dynamic Extension" セクションの
         ```
+        ;extension=curl
         ;extension=gd
+        ;extension=mbstring
         ;extension=openssl
         ;extension=pdo_mysql
+        ;extension=zip
         ```
         を
         ```
+        extension=curl
         extension=gd
+        extension=mbstring
         extension=openssl
         extension=pdo_mysql
+        extension=zip
         ```
         に変更 (行頭の ; を取ってコメントを外します)
     3.  "File Uploads" セクションの  
@@ -103,7 +109,7 @@ PHP をダウンロードしてインストールします
         ```
         を
         ```
-        upload_tmp_dir = "任意の作業用フォルダーのパス" (例 upload_tmp_dir = "C:\Temp")
+        upload_tmp_dir = "C:\Temp"
         ```
         に変更 (行頭の ; を取ってコメントを外します)  
         ※指定したフォルダーは、ファイルをアップロードするときの一時的な保管場所になります。
@@ -119,7 +125,7 @@ PHP をダウンロードしてインストールします
     ![PHP の実行](img/iis/iis_php01.png)
 
     Visual C++ 14.0 ランタイムが見つからないというエラーが表示される場合は、[最新のサポートされる Visual C++ のダウンロード
-](https://support.microsoft.com/ja-jp/help/2977003/the-latest-supported-visual-c-downloads) からVisual Studio 2015、2017 および 2019 用の Visual C++ 再頒布可能パッケージ (vc_redist.x64.exe) をダウンロード・インストールしてください  
+](https://learn.microsoft.com/ja-jp/cpp/windows/latest-supported-vc-redist) からVisual Studio 2015、2017 および 2019 用の Visual C++ 再頒布可能パッケージ (vc_redist.x64.exe) をダウンロード・インストールしてください  
     ![vc_redist](img/iis/VCredist_01.png)
 
 ### MySQL のインストール
@@ -147,7 +153,7 @@ Exment で使用する MySQL をインストールし、初期設定を行いま
     ![MySQL の初期化](img/iis/iis_mysql06.png)
 
     Visual C++ 12.0 ランタイムが見つからないというエラーが表示される場合は、[最新のサポートされる Visual C++ のダウンロード
-](https://support.microsoft.com/ja-jp/help/2977003/the-latest-supported-visual-c-downloads) を参照して、\[Update for Visual C++ 2013 Redistributable Package\](https://support.microsoft.com/ja-jp/help/4032938/update-for-visual-c-2013-redistributable-package) から日本語版 (Japanese) の Visual Studio 2013 用 Microsoft Visual C++ 再頒布可能パッケージ (vc_redist.x64.exe) をダウンロード・インストールしてください  
+](https://learn.microsoft.com/ja-jp/cpp/windows/latest-supported-vc-redist) を参照して、\[Update for Visual C++ 2013 Redistributable Package\](https://support.microsoft.com/ja-jp/help/4032938/update-for-visual-c-2013-redistributable-package) から日本語版 (Japanese) の Visual Studio 2013 用 Microsoft Visual C++ 再頒布可能パッケージ (vc_redist.x64.exe) をダウンロード・インストールしてください  
     ![vc_redist](img/iis/VCredist_02.png)
 10. 以下のコマンドを実行して MySQL の起動を確認します。"mysqld: ready for connections." が表示されれば正しく起動できています
     ```

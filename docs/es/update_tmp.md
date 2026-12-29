@@ -35,15 +35,14 @@ php artisan exment:update
 ~~~
 
 #### Volver de la versión de desarrollo a la última versión
-Haga una de estas dos cosas para cambiar a la última versión.
-
-- Hacer la [actualización](/es/update).
-- Ejecutar los siguientes comandos.
+La versión instalada con los comandos anteriores queda fijada en `composer.json`, así que la [actualización](/es/update) normal no vuelve a la última versión. Ejecute los siguientes comandos.
 
 ~~~
-composer require exceedone/exment
+composer require "exceedone/exment:~7.3.0"
 php artisan exment:update
 ~~~
+
+Nota: cambie `~7.3.0` según la versión que use (en un sitio 7.2, `~7.2.0`).
 
 
 
@@ -55,13 +54,9 @@ O bien, copie solo el código fuente que va a cambiar y póngale otro nombre.
 2. Coloque el código fuente nuevo en el lugar correspondiente de «vendor/exceedone/exment».
 
 #### Volver de la versión de desarrollo a la última versión
-Haga una de estas dos cosas para cambiar a la última versión.  
-<span class="red">※ Durante la ejecución puede aparecer un mensaje que pregunta si quiere sobrescribir los archivos.</span> En ese caso, acepte y continúe con el cambio.
-
-- Hacer la [actualización](/es/update).
-- Ejecutar los siguientes comandos.
+<span class="red">※ Los archivos cambiados se sobrescriben.</span> Con los siguientes comandos, el programa vuelve a como estaba antes del cambio.
 
 ~~~
-composer require exceedone/exment
+composer reinstall exceedone/exment
 php artisan exment:update
 ~~~

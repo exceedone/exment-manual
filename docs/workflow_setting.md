@@ -224,7 +224,7 @@ Note: an action set to "Required" has no button on the notification card of [LIN
 The label on the screen is "Ignore as Work User". When it is checked, the "executable users" of this action are not included in the current working users.  
 (The current working users are the users who can execute some workflow action in the current status.)  
 Check it for actions such as one where the administrator approves as a special case.  
-Note: when a working user is assigned only to "special actions", that user is not notified, and is not shown in "Current Work Users" either.
+Note: when a working user is assigned only to actions with "Ignore as Work User", that user is not notified, and is not shown in "Current Work Users" either.
 
 <span class="small">Note: the main use is an action to bring a workflow in progress back to the beginning with administrator permission, or to bring a flow to completion as a special case.</span>
 
@@ -318,9 +318,9 @@ When you delete a workflow setting that is already in use, note the following.
 - With "Executable user: Obtained from execution user information" and "Execution User - Base User: Execution User", when "Option Setting > Condition to advance to next status" is 2 people or more, the next working users are got based on the user who executed last.  
 Example: when "Condition to advance to next status" is 3 people, the base user for getting "the users who execute the next action" is only the third user who executed the action. The information of the first and second users is not got.
 
-- For actions with the same "Before Status", "Executable user: Set in advance" and "Executable user: Selected by the user who executed the previous action" cannot be set at the same time. (Except when "Executable user: Set in advance" is made a "special action".)
+- For actions with the same "Before Status", "Executable user: Set in advance" and "Executable user: Selected by the user who executed the previous action" cannot be set at the same time. (Except when "Executable user: Set in advance" is set to "Ignore as Work User".)
 
-- For actions with the same "Before Status", "Executable user: Obtained from execution user information" and "Executable user: Selected by the user who executed the previous action" cannot be set at the same time. (Except when "Executable user: Obtained from execution user information" is made a "special action".)
+- For actions with the same "Before Status", "Executable user: Obtained from execution user information" and "Executable user: Selected by the user who executed the previous action" cannot be set at the same time. (Except when "Executable user: Obtained from execution user information" is set to "Ignore as Work User".)
 
 
 ## Common problems

@@ -7,7 +7,7 @@ Un plugin que descarga en un solo zip los archivos adjuntos de los datos que se 
 
 ## Qué permite hacer
 - Reúne en un solo zip los archivos adjuntos de los datos filtrados en la lista (según el filtro de la vista y la búsqueda) y los archivos de las columnas de archivo y de imagen.
-- Dentro del zip hay una carpeta por cada dato (`見出し_ID/`: título e ID). Si en la misma carpeta hay archivos con el mismo nombre, se les pone un número (`a (2).pdf`). En `_README.txt` se escriben el número de archivos y su tamaño.
+- Dentro del zip hay una carpeta por cada dato (`título_ID/`). Si en la misma carpeta hay archivos con el mismo nombre, se les pone un número (`a (2).pdf`). En `_README.txt` se escriben el número de archivos y su tamaño.
 - Solo entran los archivos de los datos que esa persona puede ver.
 
 ## Para qué empresas

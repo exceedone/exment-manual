@@ -6,13 +6,8 @@
 
 
 ### Các bước thiết lập
-1. Chuyển Exment sang chế độ chuyên gia. Nếu chưa ở chế độ chuyên gia, hãy mở tệp ".env" và thêm giá trị sau.
-
-~~~
-EXMENT_EXPART_MODE=true
-~~~
-
-2. Mở màn hình "Cài đặt hệ thống". Mục bộ lọc IP đã được thêm vào.
+1. Mở màn hình "Cài đặt hệ thống" và nhập các địa chỉ IP được phép vào mục thiết lập bộ lọc IP.
+2. <span class="red bold">Trước khi lưu, hãy kiểm tra địa chỉ IP của thiết bị đang dùng có trong danh sách dành cho trang web.</span> Nếu không có, chính bạn cũng không mở được màn hình. Khi đó, hãy làm theo mục "Buộc tắt giới hạn IP" bên dưới.
 
 ![Thiết lập bộ lọc IP](../img/quickstart/ip_filter.png)
 

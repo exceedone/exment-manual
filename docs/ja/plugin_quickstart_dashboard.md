@@ -4,7 +4,7 @@ Exmentのダッシュボードに、新しい画面を追加できます。
 このページでは、出退勤の打刻のボタンを例に、プラグイン(ダッシュボード)の作り方を説明します。  
 
 ## はじめに
-Exmentのプラグインページは、PHPのフレームワーク[Laravel](https://readouble.com/laravel/12.x/ja/)、ならびに管理画面ライブラリ[exment-admin-core](https://github.com/exceedone/exment-admin-core)(laravel-admin / open-adminをベースとしたライブラリ、v6.x以前はlaravel-admin)を使用して開発します。  
+Exmentのプラグインページは、PHPのフレームワーク[Laravel](https://readouble.com/laravel/12.x/ja/documentation.html)、ならびに管理画面ライブラリ[exment-admin-core](https://github.com/exceedone/exment-admin-core)(laravel-admin / open-adminをベースとしたライブラリ、v6.x以前はlaravel-admin)を使用して開発します。  
 ページの開発を行う場合には、特にLaravelの知識がある方が開発することをおすすめします。
 
 ## 作成方法
@@ -74,6 +74,7 @@ namespace App\Plugins\Dakoku;
 
 use Exceedone\Exment\Services\Plugin\PluginDashboardBase;
 use Exceedone\Exment\Model\CustomTable;
+use Exceedone\Exment\Enums\Permission;
 
 class Plugin extends PluginDashboardBase
 {
@@ -95,7 +96,7 @@ class Plugin extends PluginDashboardBase
         return view('exment_dakoku::dakoku', [
             'dakoku' => $dakoku,
             'params' => $params,
-            'action' => $this->getDashboardUri('post'),
+            'action' => admin_url($this->getDashboardUri('post')),
         ]);
     }
 
@@ -106,13 +107,25 @@ class Plugin extends PluginDashboardBase
      */
     public function post()
     {
+        // 保存の前に、編集できる人かを確かめます
+        $table = CustomTable::getEloquent('dakoku');
+        if (!isset($table) || !$table->hasPermission(Permission::AVAILABLE_EDIT_CUSTOM_VALUE)) {
+            abort(403);
+        }
+
         $dakoku = $this->getDakoku();
-        
+
+        // 今の状態で押せるボタンかを確かめます
+        $params = $this->getStatusParams($this->getStatus($dakoku));
+        if (!in_array(request()->get('action'), array_column($params['buttons'] ?? [], 'action_name'), true)) {
+            abort(400);
+        }
+
         $now = \Carbon\Carbon::now();
 
         if(!isset($dakoku)){
             $dakoku = CustomTable::getEloquent('dakoku')->getValueModel();
-            $dakoku->setValue('target_date', $now->toDateString());
+            $dakoku->setValue('target_date', $this->getTargetDate());
         }
 
         $status = null;
@@ -159,6 +172,17 @@ class Plugin extends PluginDashboardBase
         }
         
         
+        // 該当の打刻を取得
+        $query = getModelName('dakoku')::query();
+        $query->where('value->target_date', $this->getTargetDate())
+            ->where('created_user_id', \Exment::user()->base_user_id);
+
+        $dakoku = $query->first();
+
+        return $dakoku;
+    }
+
+    protected function getTargetDate(){
         // 現在時刻を取得
         $now = \Carbon\Carbon::now();
 
@@ -167,14 +191,7 @@ class Plugin extends PluginDashboardBase
             $now = $now->addDay(-1);
         }
 
-        // 該当の打刻を取得
-        $query = getModelName('dakoku')::query();
-        $query->where('value->target_date', $now->toDateString())
-            ->where('created_user_id', \Exment::user()->base_user_id);
-
-        $dakoku = $query->first();
-
-        return $dakoku;
+        return $now->toDateString();
     }
 
     /**
@@ -238,8 +255,8 @@ class Plugin extends PluginDashboardBase
                     'status_text' => '出勤中',
                     'buttons' => [
                         [
-                            'button_text' => '休憩終了',
-                            'action_name' => 'kyuukei_syuryo',
+                            'button_text' => '退勤',
+                            'action_name' => 'taikin',
                         ], 
                     ]
                 ]; 
@@ -265,8 +282,11 @@ class Plugin extends PluginDashboardBase
 - (4) プラグインのエンドポイントを取得したい場合、関数「$this->getDashboardUri('エンドポイント名')」を使用してください。  
 ※URLフルパスを取得したい場合、admin_url($this->getDashboardUri('エンドポイント名'))を使用してください。
 
+※この見本では、0時台から4時台までの打刻は、前の日の打刻になります。区切りの時刻を変えるには、関数getTargetDateの「4」を変えてください。
+
 #### (任意)ビューについて
 ビューを分離する場合、bladeファイルはフォルダー「resources/views」以下に保存してください。  
+この例では、bladeファイルも必要です。中身は[サンプルプラグイン](https://github.com/exment-git/plugin-sample/tree/main/dashboard/Dakoku)をご覧ください。
 
 #### (任意)css、js、それ以外の静的ファイルについて
 - cssファイルは、フォルダー「public/css」に配置してください。  
@@ -274,11 +294,12 @@ class Plugin extends PluginDashboardBase
 - それ以外のファイル(画像ファイルなど)は、フォルダー「public/assets」に配置してください。  
 
 ### zipに圧縮
-上記2ファイルを最小構成として、zipに圧縮します。  
+次のファイルを最小構成として、zipに圧縮します。  
 zipファイル名は、「(plugin_name).zip」にしてください。  
 - Dakoku.zip
     - config.json
     - Plugin.php
+    - resources/views/dakoku.blade.php
     - (その他、必要なPHPファイル、画像ファイルなど)
 
 

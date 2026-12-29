@@ -35,15 +35,14 @@ php artisan exment:update
 ~~~
 
 #### 从开发版恢复到最新版时
-进行下面任意一项，就会换成最新版。
-
-- 进行[更新](/zh/update)。
-- 执行下面的命令。
+用上面的命令安装的版本会固定写在 `composer.json` 中，因此普通的[更新](/zh/update)不会回到最新版。请执行下面的命令。
 
 ~~~
-composer require exceedone/exment
+composer require "exceedone/exment:~7.3.0"
 php artisan exment:update
 ~~~
+
+注意：请把 `~7.3.0` 改成与您使用的版本一致（7.2 的站点为 `~7.2.0`）。
 
 
 
@@ -55,13 +54,9 @@ php artisan exment:update
 2. 把要替换的源代码放到“vendor/exceedone/exment”中对应的位置。
 
 #### 从开发版恢复到最新版时
-进行下面任意一项，就会换成最新版。  
-<span class="red">※ 执行的中途，有时会出现确认是否覆盖文件的消息。</span>这时请同意，继续替换。
-
-- 进行[更新](/zh/update)。
-- 执行下面的命令。
+<span class="red">※ 替换过的文件会被覆盖。</span>执行下面的命令后，程序会恢复到替换之前的状态。
 
 ~~~
-composer require exceedone/exment
+composer reinstall exceedone/exment
 php artisan exment:update
 ~~~

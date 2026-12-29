@@ -123,7 +123,7 @@ When this item is YES, an e-mail with the password is sent to the e-mail address
 
 #### Reset Password
 Shown on the edit screen of a user who is already a login user.  
-When YES, you decide a new password, in the same way as "Automatically generate password" and "Password input" below.
+When YES, you decide a new password, in the same way as "Auto-Create Password" and "Password input" below.
 
 #### Change Password at First Login
 When YES, a screen for changing the password is shown when the user logs in for the first time.  
@@ -239,7 +239,7 @@ The login user can show the registered information but cannot edit it.
 
 ##### Editable
 The login user can both show and edit the registered information.
-> When an option such as "can be entered only once" is set, that option has priority.
+> When an option such as "Input Only Once" is set, that option has priority.
 
 ![Viewing and editing personal information](ja/img/user/personal_information1.png)
 
@@ -258,7 +258,7 @@ Note: in the example of the image, "user code" is View Only, and "user name" and
 ## Example: let a new employee log in
 1. Click [New] under "User" in the left menu.
 2. Enter `u0123` as "User Code", "Hanako Yamada" as "User Name", and the email address.
-3. Choose "Sales" in "Affiliation settings" and "Sales group" in the role group setting.
+3. Choose "Sales" in "Affiliation settings" and "Sales group" in "Role Setting".
 4. Set "Login Authorization Granted" to YES and "Auto-Create Password" to YES, and click [Save].
 5. Ms Yamada gets an email with the password. She logs in with her email address (or user code) and the password.
 
@@ -272,7 +272,7 @@ If the mail setting is not done yet, set "Auto-Create Password" to NO, enter a p
 | The password email does not arrive | The mail setting in the [system setting](/system_setting?id=system-mail-settings). If it still does not arrive, enter a password and tell it directly |
 | "Cannot log in for a while" is shown | The password was wrong too many times. Wait, or let an administrator reset the password |
 | "Affiliation settings" is not shown | No organization has been made, or "Use Organization Management" is NO in the system setting |
-| Users cannot change their own email address | Set "viewing and editing personal information" of the column in the user table to "Editable" |
+| Users cannot change their own email address | Set "Viewing / Editing personal information" of the column in the user table to "Editable" |
 | You want users to log in with SSO (Microsoft, Google and so on) | [Login setting](/login_setting) |
 
 ## Next

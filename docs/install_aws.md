@@ -59,7 +59,7 @@ General IT knowledge such as AWS, SSH, creating a database and Linux commands is
 Create a VPC with the following settings.
 
 - Name : any (example : exment-vpc)
-- IPv4 CIDR block : XXX.XXX.0.0/16 (example : 172.32.0.0/16)
+- IPv4 CIDR block : XXX.XXX.0.0/16 (example : 172.31.0.0/16)
 - IPv6 CIDR block : none
 - Tenancy : default
 - If DNS resolution and DNS hostnames are disabled, change each to "Enabled"
@@ -71,13 +71,13 @@ Create the subnets with the following settings.
 - Name : any (example : exment-subnet-public1)
 - VPC : the VPC created above
 - Availability Zone : ap-northeast-1a
-- IPv4 CIDR block : XXX.XXX.1.0/24 (example : 172.32.1.0/24)
+- IPv4 CIDR block : XXX.XXX.1.0/24 (example : 172.31.1.0/24)
 
 #### Public subnet B
 - Name : any (example : exment-subnet-public2)
 - VPC : the VPC created above
 - Availability Zone : ap-northeast-1c
-- IPv4 CIDR block : XXX.XXX.2.0/24 (example : 172.32.2.0/24)
+- IPv4 CIDR block : XXX.XXX.2.0/24 (example : 172.31.2.0/24)
 
 
 ### Internet Gateway
@@ -127,6 +127,11 @@ After creating it, add an inbound rule
 After creating it, add an inbound rule
 - Type : HTTP
 - Port : 80
+- Source : 0.0.0.0/0, ::/0
+
+When the listener of the load balancer is HTTPS, add this rule too.
+- Type : HTTPS
+- Port : 443
 - Source : 0.0.0.0/0, ::/0
 
 #### Security Group - MySQL
@@ -348,7 +353,8 @@ composer require predis/predis
 ~~~
 
 # Change the existing setting values
-CACHE_STORE=redis #To change where the cache is saved. Rewrite to redis
+CACHE_STORE=redis #where the cache is saved. Only the name that config/cache.php of the site reads is used, so write both
+CACHE_DRIVER=redis
 SESSION_DRIVER=redis #To change where the session is saved. Rewrite to redis
 REDIS_CLIENT=predis #Connect to Redis with "predis" installed above
 REDIS_HOST=127.0.0.1 #redis host name
@@ -373,12 +379,15 @@ AWS_BUCKET_PLUGIN=(AWS S3 bucket used for plugins)
 ADMIN_HTTPS=true
 ~~~
 
+Note: with a load balancer, other values are needed too. Also follow [Settings when using a reverse proxy](/additional_reverse_proxy).
+
 - In the browser of your own PC, open the IP address of the web server you made and finish the initial installation of Exment.
 
 - Note: if you installed by the easy installation, run the following command when the initial installation is finished. It puts back the permissions that are needed only during installation.
 
 ~~~
-php artisan exment:setup-dir --easy_clear=1
+cd /var/www/exment
+sudo php artisan exment:setup-dir --easy_clear=1
 ~~~
 
 #### When changing web server settings

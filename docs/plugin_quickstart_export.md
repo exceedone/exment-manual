@@ -131,7 +131,8 @@ Note: see [Plugin](/plugin) for how to upload.
 
 ## Creation method (Excel)
 The basic steps are the same when you output in Excel format. Only the PHP file can be written in a more convenient way.
-Note: the steps other than "PHP file creation" are the same as in "Creation method (normal)".
+Note: the steps other than "PHP file creation" are the same as in "Creation method (normal)".  
+Note: in config.json, set `plugin_name` to `ExportTestExcel` and make a new `uuid`.
 Note: it uses [PhpSpreadsheet](https://github.com/PHPOffice/PhpSpreadsheet), a library for handling Excel with PHP. 
   
 Here, as an example, we describe the steps to export the information data to fit the sample template file below.  

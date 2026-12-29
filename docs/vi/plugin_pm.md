@@ -222,7 +222,7 @@ Phần này viết theo màn hình của 1.7.18. Khi mở dự án, có các tab
 **Nội dung, bình luận, tệp đính kèm**
 - Nội dung và bình luận viết theo "Quy tắc định dạng" của dự án (Markdown hoặc cú pháp Backlog; ban đầu là Markdown). Có các nút cho tiêu đề, chữ đậm, danh sách, danh sách kiểm, bảng, liên kết, v.v., và "Xem trước".
 - Dán ảnh bằng `Ctrl+V` thì ảnh được đính kèm luôn. Tệp thì kéo thả hoặc dùng "Đính kèm tệp".
-- Viết bình luận từ "Thêm bình luận" ở cuối màn hình vấn đề. Cùng với bình luận, có thể đổi các mục bằng "Thay đổi trạng thái" hoặc "課題を変更" (thay đổi vấn đề). Đăng bằng `Ctrl+Enter`.
+- Viết bình luận từ "Thêm bình luận" ở cuối màn hình vấn đề. Cùng với bình luận, có thể đổi "Trạng thái" ở bên dưới ô bình luận. Mở "Thay đổi cả các mục khác" để đổi các mục khác. Đăng bằng `Ctrl+Enter`.
 - Có thể chọn và chèn thành viên bằng `@`, vấn đề bằng `#`, tệp đính kèm bằng `~`.
 - "Bình luận và lịch sử thay đổi" có thể chuyển sang "Chỉ bình luận".
 

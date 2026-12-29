@@ -112,14 +112,14 @@ Note: it can be used only when you have the "Data sharing" permission in the [ro
 3. Add the users you want to share with, and click [Submit]. The data is now shared.  
 ![Data screen](img/data/data_share3.png)  
 
-Note: when the system administrator sets a notification of "data creation, update, sharing and comment" in the [notification setting](/notify), the users the data was shared with can be notified.
+Note: when the system administrator sets a notification of "Data Create/Update" in the [notification setting](/notify), the users the data was shared with can be notified.
 
 ## Common problems
 | Problem | Where to look |
 | --- | --- |
 | "Attachments" or "Comments" are not shown | Check "Use Attachment File" and "Use Comment" of the table ([custom tables](/table)) |
-| "History" is not shown | Set "Use Data Revision" of the table to YES ([custom tables](/table)). Changes made before that are not kept |
-| There is no [Share] button | Check that a role group gives you the "data share" permission ([Role groups and permissions](/role_group)) |
+| "Update History" is not shown | Set "Use Data Revision" of the table to YES ([custom tables](/table)). Changes made before that are not kept |
+| There is no [Share] button | Check that a role group gives you the "Data sharing" permission ([Role groups and permissions](/role_group)) |
 | You cannot delete someone else's comment | You can delete only your own comments |
 | A mention sent no notification | Check that the person has a user code and may see the data |
 

@@ -103,7 +103,7 @@ use Exceedone\Exment\Model\CustomTable;
 
 class Plugin extends PluginViewBase
 {
-    // (5) Uncomment to add plugin-specific settings
+    // (5) Uncomment the next line to add plugin-specific settings
     // protected $useCustomOption = true;
 
     /**
@@ -122,8 +122,25 @@ class Plugin extends PluginViewBase
     public function update(){
         $value = request()->get('value');
 
+        $id = request()->get('id');
         $custom_table = CustomTable::getEloquent(request()->get('table_name'));
-        $custom_value = $custom_table->getValueModel(request()->get('id'));
+        if (!isset($custom_table) || !is_numeric($id)) {
+            abort(404);
+        }
+        $custom_value = $custom_table->getValueModel($id);
+
+        // Before saving, check that the user may edit
+        if (!isset($custom_value) || $custom_value->enableEdit(true) !== true) {
+            abort(403);
+        }
+
+        // Check that the sent value is one of the options
+        foreach ((array)$value as $name => $v) {
+            $column = CustomColumn::getEloquent($name, $custom_table);
+            if (!isset($column) || !is_scalar($v) || !array_key_exists($v, $column->createSelectOptions())) {
+                abort(400);
+            }
+        }
 
         $custom_value->setValue($value)
             ->save();
@@ -225,7 +242,8 @@ class Plugin extends PluginViewBase
                     'id' => "item-id-$item->id",
                     'title' => $item->getLabel(),
                     'dataid' => $item->id,
-                    'table_name' => $this->custom_table->table_name
+                    'table_name' => $this->custom_table->table_name,
+                    'update_url' => $this->plugin->getFullUrl('update'),
                 ];
             }
         }
@@ -266,7 +284,8 @@ Note: to get the full path of the URL, use admin_url($this->getRouteUri('endpoin
 
 
 #### (Optional) About View
-When you put the display part of the screen (the view) in a separate file, save the blade file under the folder "resources/views".
+When you put the display part of the screen (the view) in a separate file, save the blade file under the folder "resources/views".  
+This example needs its blade file too. See the [sample plugin](https://github.com/exment-git/plugin-sample/tree/main/view/KanbanView) for the contents (in the sample plugin, the file is `kanban.blade.php`).
 
 #### (Optional) About css, js and other static files
 - Put css files in the folder "public/css".  
@@ -276,9 +295,15 @@ Note: this sample has js and css for making the Kanban view.
 
 
 ### Compress to zip
-Compress the above two files, as the minimum configuration, into a zip.  
+Compress the following files, as the minimum configuration, into a zip.  
 The zip file name should be "(plugin_name).zip".  
 - KanbanView.zip
     - config.json
     - Plugin.php
+    - resources/views/sample.blade.php
     - (Other necessary PHP files, image files, etc.)
+
+### Upload
+Upload the plugin. For how to upload, see [Plugin](/plugin).
+
+After the upload, select "target Table" on the settings screen of the plugin and save. "Kanban View" then appears in the view menu of the selected table.

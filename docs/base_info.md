@@ -24,7 +24,7 @@ The values of the basic information can be put into texts on other screens.
 | The body and subject of notification emails | `${base_info:company_name}` puts in the company name ([Parameter variables](/params)) |
 | Documents such as quotations ([Document](/plugin_quickstart_document)) | Write it the same way in the Excel template |
 
-`company_name` is the column name of the basic information. You can check the column names on the "Custom column" screen of the basic information table.
+`company_name` is the column name of the basic information. You can check the column names on the "Custom Column Detail Setting" screen of the basic information table.
 
 ## Common problems
 | Problem | Where to look |

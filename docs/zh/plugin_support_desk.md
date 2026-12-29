@@ -55,7 +55,7 @@
    - 1.0.6 及以前的“ITサポート”（IT 支持）文件夹（受理箱和 8 个表），在升级到 1.0.7 之后第一次打开受理箱时会合并为 1 项。管理员自己添加的菜单会保留。
 4. 在“设置”中输入受理用的邮箱（IMAP）和窗口的地址并保存，然后点击“测试 IMAP 连接”。要使用邮件的接收时，还要输入“发件人核验”和“接收服务器名称”（收到的邮件中 Authentication-Results 开头的名称）。在输入之前，通过邮件收到的工单会被标为“疑似冒充”。
 5. 把负责人加入角色组“サポートデスク 担当者”（支持服务台 负责人）。把登录的客户加入“サポートデスク お客様”（支持服务台 客户），并用“客户联系人”的“Exment 用户”关联。
-6. 向客户告知窗口的 URL（`https://あなたの Exment/support`）。
+6. 向客户告知窗口的 URL（`https://your-exment/support`）。
 
 ## 使用方法
 
@@ -143,7 +143,7 @@
 - 用“从此工单创建知识库文章”可以创建文章的草稿。
 
 ### 客户一侧
-客户窗口为 `https://あなたの Exment/support`（“支持服务台：客户门户”，以及“设置”中“客户门户（无需登录）”的“使用”都打开时）。
+客户窗口为 `https://your-exment/support`（“支持服务台：客户门户”，以及“设置”中“客户门户（无需登录）”的“使用”都打开时）。
 
 | URL | 内容 |
 | --- | --- |
@@ -177,7 +177,7 @@
   → 收到恢复通知时写入“已恢复”的备注（根据设置设为已解决、已关闭）
 ```
 
-发送目标 URL 只有一个：`https://あなたの Exment/support/intake/alert`。只在功能管理中“支持服务台：负责人界面”和“支持服务台：客户门户”都打开时运行（关闭时返回 404）。
+发送目标 URL 只有一个：`https://your-exment/support/intake/alert`。只在功能管理中“支持服务台：负责人界面”和“支持服务台：客户门户”都打开时运行（关闭时返回 404）。
 
 ### 1. 创建发送方
 
@@ -195,7 +195,7 @@
 | 签名 | 不接收没有签名的通知（仅限通用和 Zabbix） | 也接收没有签名的 |
 | 发送方 IP | 只接收来自填写的地址、范围（例 `192.0.2.0/24`）的通知。为空时接收来自任何地方的通知 | 空 |
 
-- 发送密钥的方法有 4 种：请求头 `X-SD-Key`、`Authorization: Bearer`、URL 中的 Basic 认证（`https://sd:キー@あなたの Exment/support/intake/alert`）、URL 中的 `?key=`。放在 URL 中时可能会留在访问日志中，所以也请限制发送方 IP。
+- 发送密钥的方法有 4 种：请求头 `X-SD-Key`、`Authorization: Bearer`、URL 中的 Basic 认证（`https://sd:密钥@your-exment/support/intake/alert`）、URL 中的 `?key=`。放在 URL 中时可能会留在访问日志中，所以也请限制发送方 IP。
 - 删除发送方后，该密钥立即失效。已创建的工单会保留。
 - 相同的问题合并为 1 条，在第 2、10、100、1000 次时写入备注。
 
@@ -209,7 +209,7 @@
 
 ### 3. Mackerel
 1. 在 Mackerel 的“频道”→“通知组”中，创建 Webhook 频道。
-2. 在 URL 中填入 `https://sd:キー@あなたの Exment/support/intake/alert`（Basic 认证）或 `…/support/intake/alert?key=キー`。Mackerel 的 Webhook 没有签名，所以在发送方 IP 中填写 Mackerel 的发送源地址会更安全。
+2. 在 URL 中填入 `https://sd:密钥@your-exment/support/intake/alert`（Basic 认证）或 `…/support/intake/alert?key=密钥`。Mackerel 的 Webhook 没有签名，所以在发送方 IP 中填写 Mackerel 的发送源地址会更安全。
 3. 通知的内容为“告警”。测试等其他通知即使收到也不做任何处理。
 
 视为相同问题的依据：主机（外部监控等没有主机时为告警的种类）和监控的名称。`status` 为 `ok`，或 `isOpen` 为 `false` 的通知视为恢复。
@@ -219,25 +219,25 @@
 receivers:
   - name: exment-support-desk
     webhook_configs:
-      - url: https://あなたの Exment/support/intake/alert
+      - url: https://your-exment/support/intake/alert
         send_resolved: true
         http_config:
           authorization:
             type: Bearer
-            credentials: キー
+            credentials: 密钥
 ```
 一次通知中包含的告警（最多 50 个）逐个处理。视为相同问题的依据是告警的 `fingerprint`。主机从标签 `instance`（去掉端口）、`host`、`hostname`、`nodename` 读取，标题从注释的 `summary`（没有时为 `alertname`）读取，严重程度从标签 `severity` 读取，客户从标签 `customer` 读取。
 
 ### 5. Azure Monitor
-1. 在“操作组”中添加 Webhook 操作。URI 为 `https://あなたの Exment/support/intake/alert?key=キー`。把“启用通用警报架构”设为“是”。
+1. 在“操作组”中添加 Webhook 操作。URI 为 `https://your-exment/support/intake/alert?key=密钥`。把“启用通用警报架构”设为“是”。
 2. 在警报规则中使用该操作组。
 
 视为相同问题的依据：警报规则和对象资源。`monitorCondition` 为 `Resolved` 的通知视为恢复。严重程度为 Sev0 → 紧急、Sev1 → 高、Sev2 → 中、Sev3・Sev4 → 低。
 
 ### 6. 通用（JSON）・应用的日志
 ~~~sh
-curl -X POST https://あなたの Exment/support/intake/alert \
-  -H "X-SD-Key: キー" \
+curl -X POST https://your-exment/support/intake/alert \
+  -H "X-SD-Key: 密钥" \
   -H "Content-Type: application/json" \
   -d '{"title":"Disk full on web01","source":"web01.example.co.jp","severity":"error","detail":"/var 98%"}'
 ~~~

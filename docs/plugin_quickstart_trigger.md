@@ -13,8 +13,11 @@ This page explains the trigger types and how to make one (create config.json and
 
 | Name | Type | Description |
 | ---- | ---- | ---- |
+| loading | When loading | The processing starts when the data is loaded. |
+| loaded | After loading | The processing starts after the data is loaded. |
 | saving | Immediately before saving | The processing starts immediately before the data is saved. |
 | saved | After saving | The processing starts after the data is saved. |
+| deleted | After deleting | The processing starts after the data is deleted. |
 | grid_menubutton | Menu button on the list screen | Adds a button at the top of the data list screen and fires an event when it is clicked. |
 | form_menubutton_show | Menu button on the data detail screen | Adds a button at the top of the data detail screen and fires an event when it is clicked. |
 | form_menubutton_create | Menu button on the new data creation screen | Adds a button at the top of the new data creation screen and fires an event when it is clicked. |

@@ -19,9 +19,6 @@ Exment では、[ログイン設定](/ja/login_setting)でシングルサイン�
 - Exmentでは、[Socialite](https://github.com/laravel/socialite)でシングルサインオン処理を実装しています。
 - **このマニュアルは、OAuthに詳しい方向けの手順です。各プロバイダのClient IDやClient Secretの作成方法などは、それぞれの資料をご参照ください。**
 
-#### 参考リンク
-- [オープンソースWebデータベース『Exment』で、GoogleアカウントによるSSOに対応する](https://qiita.com/hirossyi73/items/70dcc35305a96abace08)
-
 
 ## サーバー・各プロバイダ設定
 ログイン設定画面でプロバイダを追加する前に、サーバーでコマンドを実行して、拡張機能をインストールする必要があります。

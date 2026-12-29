@@ -882,6 +882,6 @@ Loại cột vẫn giữ nguyên; giá trị được xử lý như sau.
 - Cơ sở dữ liệu: lưu chuỗi đã mã hóa.
 - getValue: pureValue và value trả về giá trị gốc đã giải mã. text và html trả về giá trị đã che như `****8765` (html thêm nút "Hiện" cho người dùng có quyền).
 - setValueStrictly và API: đặt nguyên giá trị gốc. Giá trị được mã hóa khi lưu. Nếu đặt giá trị đã che (`****8765`), giá trị không thay đổi.
-- Khi lấy dữ liệu bằng API, giá trị đã che được trả về. Có thể lấy giá trị gốc bằng `GET (URL của Exment)/admin/api/data/(tên bảng)/(id)/reveal/(tên cột)` (cần quyền "Xem giá trị đã mã hóa" và scope `value_read` hoặc `value_write`).
+- Khi lấy dữ liệu bằng API, giá trị đã che được trả về. Có thể lấy giá trị gốc bằng `GET (URL của Exment)/api/data/(tên bảng)/(id)/reveal/(tên cột)` (cần quyền "Xem giá trị đã mã hóa" và scope `value_read` hoặc `value_write`).
 - Không thể dùng cùng chỉ mục tìm kiếm, duy nhất (unique) hoặc chọn nhiều. Không thể tìm kiếm khớp một phần, sắp xếp hay tổng hợp.
 

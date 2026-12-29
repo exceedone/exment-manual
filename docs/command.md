@@ -1,5 +1,5 @@
 # Command list
-A list of the commands available in Exment.  
+A list of the main commands available in Exment.  
 It includes commands used inside the system and commands for development.  
 Where an item has a link to a detailed explanation, please check the linked page too.
 
@@ -121,6 +121,7 @@ php artisan exment:bulkinsert {folder name}
 ### Refresh custom data
 Refreshes (deletes in a batch) the custom data registered in Exment.  
 Use it, for example, when you want to delete the test data and keep only the table definitions.  
+<span class="red">Note: deleted data cannot be brought back. Make a [backup](/backup) first.</span>  
 Please check [here](/refresh_data) for details.
 
 ```
@@ -131,6 +132,7 @@ php artisan exment:refreshdata
 ### Refresh custom data (specified table)
 Of the custom data registered in Exment, refreshes (deletes in a batch) the data of the specified table.  
 Use it, for example, when you want to delete the test data and keep only the table definitions.  
+<span class="red">Note: deleted data cannot be brought back. Make a [backup](/backup) first.</span>  
 Please check [here](/refresh_data) for details.
 
 ```
@@ -201,6 +203,7 @@ php artisan exment:backup
 
 ### Restore
 Runs an Exment restore. It does the same as the restore function run from the screen.  
+<span class="red">Note: the current data is replaced with the contents of the backup.</span> With `--backup-first`, a backup of the current data is made first.  
 Please see [here](/backup?id=restore_command) for details.  
 
 ```
@@ -253,7 +256,7 @@ php artisan exment:notifyschedule
 
 ### Safety check (checking earthquake information)
 Gets earthquake information and, if there is an earthquake that meets the conditions for automatic sending, sends a [safety check](/safety_check).  
-It is run every minute by the [task schedule](/additional_task_schedule).  
+It is run every 5 minutes (the default; `EXMENT_SAFETY_CHECK_WATCH_INTERVAL` changes it) by the [task schedule](/additional_task_schedule).  
 ※Nothing is run when "Auto-send on Earthquake" in the system setting is NO.
 
 ```
@@ -304,6 +307,7 @@ php artisan passport:clientlist
 
 ### Resetting workflow data
 You can reset the data of a workflow in progress. Run it when a workflow cannot proceed for some reason.  
+<span class="red">Note: the history of the actions is deleted too and cannot be brought back. It runs at once, without asking.</span>  
 Please check [here](/workflow_execution?id=resetting-the-workflow-of-data) for details.
 
 ```
@@ -326,7 +330,7 @@ php artisan exment:line-linkcode (user ID)
 
 ### Test data creation
 Creates a set of Exment test data.  
-<span class="red">※Please note that all registered data will be deleted.</span>
+<span class="red">Note: this deletes every table of the database and installs again. Not only the data but also the table settings, users and system settings are deleted. Do not run it on a site in use.</span>
 
 ```
 php artisan exment:inittest

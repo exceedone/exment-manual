@@ -6,13 +6,8 @@ Mit dieser Einstellung legen Sie fest, welche IP-Adressen auf die Webseiten und 
 
 
 ### Einrichtung
-1. Schalten Sie Exment in den Expertenmodus. Wenn der Expertenmodus noch nicht aktiv ist, öffnen Sie die Datei „.env“ und fügen Sie den folgenden Wert hinzu.
-
-~~~
-EXMENT_EXPART_MODE=true
-~~~
-
-2. Öffnen Sie den Bildschirm „Systemeinstellungen“. Dort sind jetzt die Felder unter „IP-Filter-Einstellungen“ hinzugekommen.
+1. Öffnen Sie die Systemeinstellungen und tragen Sie unter „IP-Filter-Einstellungen“ die erlaubten IP-Adressen ein.
+2. <span class="red bold">Prüfen Sie vor dem Speichern, ob die IP-Adresse des Geräts, das Sie gerade verwenden, in der Liste für die Webseiten steht.</span> Sonst können auch Sie die Seiten nicht mehr öffnen. In diesem Fall gehen Sie wie unten unter „IP-Einschränkung zwangsweise ausschalten“ vor.
 
 ![IP-Filter-Einstellungen](../img/quickstart/ip_filter.png)
 

@@ -136,7 +136,7 @@ Wir empfehlen deshalb dringend eine Einstellung, die dieses Problem verhindert. 
 ![XAMPP-Installationsbildschirm](../img/xampp/xampp7.png)
 
 6. Jetzt können Sie Exment unter der folgenden URL öffnen.  
-http://exment.localapp
+`http://exment.localapp`
 
 ### Exment installieren
 Installieren Sie Exment nach der [Installationsanleitung](/de/quickstart) von Exment.  

@@ -22,7 +22,7 @@ https://github.com/laravel/passport
 https://github.com/webpatser/laravel-uuid
 
 #### Nestable
-https://dbushell.com/Nestable/
+https://github.com/dbushell/Nestable
 
 #### PhpSpreadsheet
 https://github.com/phpoffice/phpspreadsheet
@@ -44,7 +44,7 @@ https://github.com/wpic/bootstrap-number-input
 
 #### exment-admin-core
 https://github.com/exceedone/exment-admin-core  
-（以 [open-admin](https://github.com/open-admin-org/open-admin)、[laravel-admin](http://laravel-admin.org/) 为基础的库。从 Exment v7.0.0 开始使用）
+（以 [open-admin](https://github.com/open-admin-org/open-admin)、[laravel-admin](https://github.com/z-song/laravel-admin) 为基础的库。从 Exment v7.0.0 开始使用）
 
 #### font-awesome
 https://fontawesome.com/?from=io
@@ -56,7 +56,7 @@ https://github.com/farbelous/fontawesome-iconpicker
 https://github.com/defunkt/jquery-pjax
 
 #### laravel-admin
-http://laravel-admin.org/  
+https://github.com/z-song/laravel-admin  
 （在 Exment v6.x 及更早的版本中使用）
 
 #### mPDF

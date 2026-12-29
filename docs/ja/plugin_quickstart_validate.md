@@ -15,7 +15,7 @@
 
 ~~~ json
 {
-    "plugin_name": "PluginDemoTrigger",
+    "plugin_name": "PluginDemoValidator",
     "uuid": "63d80590-4aad-11e9-b475-0800200c9a66",
     "plugin_view_name": "Plugin Validator",
     "description": "カスタムテーブルのバリデーションを行います。",
@@ -39,7 +39,7 @@ https://www.famkruithof.net/uuid/uuidgen
 
 ~~~ php
 <?php
-namespace App\Plugins\PluginDemoTrigger;
+namespace App\Plugins\PluginDemoValidator;
 
 use Exceedone\Exment\Services\Plugin\PluginValidatorBase;
 class Plugin extends PluginValidatorBase
@@ -49,12 +49,20 @@ class Plugin extends PluginValidatorBase
      */
     public function validate()
     {
+        ///// (v3.7.5より追加)バリデーションを呼び出した実行元の種類を取得する場合。特定の呼び出し方でのみバリデーションを実施する場合などにご利用ください
+        \Log::debug($this->called_type);
+        ///// $this->called_typeの種類
+        // form : 画面
+        // api : API
+        // import : データインポート
+        // null : それ以外(他のプラグインなど)
+
         // 入力値を取得する
         $xpos = array_get($this->input_value, 'xpos');
         $ypos = array_get($this->input_value, 'ypos');
 
         if (isset($xpos) && isset($ypos)) {
-            if (intval($xpos) > intval($ypos)) {
+            if (intval($xpos) >= intval($ypos)) {
                 // エラーメッセージを設定する（キー：列名、値：メッセージ）
                 $this->messages['ypos'] = 'YにはXよりも大きな値を入力してください。';
                 // 戻り値にfalse（エラー発生）を返す
@@ -64,15 +72,6 @@ class Plugin extends PluginValidatorBase
 
         // 戻り値にtrue（正常）を返す
         return true;
-
-        
-        ///// (v3.7.5より追加)バリデーションを呼び出した実行元の種類を取得する場合。特定の呼び出し方でのみバリデーションを実施する場合などにご利用ください
-        \Log::debug($this->called_type);
-        ///// $this->called_typeの種類
-        // form : 画面
-        // api : API
-        // import : データインポート
-        // null : それ以外(他のプラグインなど)
     }
 
     public function validateDestroy($custom_value)
@@ -97,7 +96,7 @@ class Plugin extends PluginValidatorBase
 
 - **保存するとき**：プラグイン管理画面で設定した「対象テーブル」のデータを保存する直前に、プラグインが呼び出され、Plugin.php内のvalidate関数が実行されます。
     - validate関数がtrueを返した場合、処理はそのまま続行されます。
-    - falseを返した場合、処理を中断して、プロパティ$messagesに設定したエラーメッセージを画面に表示します。
+    - falseを返した場合、処理を中断して、プロパティ$messagesに設定したエラーメッセージを画面に表示します。$messagesが空のときは、falseを返しても保存されます。必ず1件以上のメッセージを設定してください。
 
 - **削除するとき**：「対象テーブル」のデータを削除する直前に、プラグインが呼び出され、Plugin.php内のvalidateDestroy関数が実行されます。
     - validateDestroy関数で'status'がtrueの配列を返した場合、データが削除されます。
@@ -113,7 +112,7 @@ PluginValidatorBaseは、次のプロパティなどを持っています。vali
 ### zipに圧縮
 上記2ファイルを最小構成として、zipに圧縮します。  
 zipファイル名は、「(plugin_name).zip」にしてください。  
-- PluginDemoTrigger.zip
+- PluginDemoValidator.zip
     - config.json
     - Plugin.php
 

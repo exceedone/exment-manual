@@ -30,7 +30,7 @@ Data that meets all of the following conditions is shown as a task.
 
 Note: Only the tasks of the logged-in user are shown. Even a system administrator does not see the tasks of other users.  
 Note: Data at the start status (for example, data that has not been applied for yet) is shown as a task to the users who can execute the first action (for example, "Apply").  
-Note: Even after the "End date" of a workflow has passed, data already in progress is shown as a task until it is completed.
+Note: Even after the "Use End Date" of a workflow has passed, data already in progress is shown as a task until it is completed.
 
 ## Opening the screen
 

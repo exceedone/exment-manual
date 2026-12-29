@@ -3,7 +3,7 @@ This feature separates the screens for settings (the admin screens) from the scr
 This page is for system administrators and for developers who make themes.
 
 ※This feature is available in Exment v7.3.3 and later.  
-※Set "Site design (stage 1)" to "Use" in [Feature management](/feature). It is off at first.
+※Set "Split the menu into work and admin" to "Use" in [Feature management](/feature). It is off at first.
 
 | What you want to do | Where to look |
 |---|---|
@@ -27,10 +27,10 @@ The login page, the API and public forms belong to neither group.
 A theme is applied to the site screens only (the login page also gets the theme's colors and stylesheets). The admin screens keep Exment's standard look whatever theme is chosen, so you can always go back from the admin screens if a theme causes a problem.
 
 ## Getting started
-1. In [Feature management](/feature), set "Site design (stage 1)" to "Use".
+1. In [Feature management](/feature), set "Split the menu into work and admin" to "Use".
 2. "Appearance" is added at the end of "Settings: System" ("Admin Setting" on sites used since older versions) in the left menu (URL `/appearance`).
 
-![Feature management: "Site design (stage 1)"](img/site_theme/feature_site_design.png)
+![Feature management: "Split the menu into work and admin"](img/site_theme/feature_site_design.png)
 
 Turning the feature on does not change the look. The only change is that the left menu is split in two (see "Left menu" below). The look of the site screens changes when you choose a theme other than "Standard".
 
@@ -122,7 +122,7 @@ A theme plugin provided by Kajitori (plugin name `ExmentThemeCorporate`). It giv
 - In dark mode, the colors of the dark mode are used
 
 ### How to use it
-1. Turn on "Site design (stage 1)".
+1. Turn on "Split the menu into work and admin".
 2. Upload the theme plugin (zip file) on the [plugin](/plugin) screen.
 3. In "Theme" of "Appearance", click [Use] for "企業 (Corporate)".
 
@@ -226,7 +226,7 @@ In `based_on`, set for each replaced view the sha256 of the view of Exment it wa
 When an update of Exment changes such a view, a warning is shown in "Appearance". After applying the change to the theme, set the new sha256 in `based_on`. Views without `based_on` are not compared.
 
 ### Where a theme is applied
-A theme is applied to the site screens and the login page only. It is not applied to the admin screens, the API and so on. With "Site design (stage 1)" set to "Do not use", it is applied nowhere.
+A theme is applied to the site screens and the login page only. It is not applied to the admin screens, the API and so on. With "Split the menu into work and admin" set to "Do not use", it is applied nowhere.
 
 ## Notes
 - Only system administrators can use "Appearance".

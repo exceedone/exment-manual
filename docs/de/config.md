@@ -603,7 +603,7 @@ Einzelheiten finden Sie unter [Offene Aufgaben](/de/workflow_task).
 #### Kein logisches Löschen verwenden, sondern immer physisch löschen
 - Einstellungsschlüssel : EXMENT_DELETE_FORCE_CUSTOM_VALUE
 - Standardwert : false
-- Aufgabe : Bei true wird das logische Löschen der benutzerdefinierten Daten nicht verwendet, sondern immer physisch gelöscht.
+- Aufgabe : Bei true wird das logische Löschen der benutzerdefinierten Daten nicht verwendet, sondern immer physisch gelöscht. <span class="red">Hinweis: Bei true kommen gelöschte Daten und Anhänge nicht in den Papierkorb und können nicht wiederhergestellt werden. Lassen Sie den Wert normalerweise auf false.</span>
 
 #### Anzeige von Leerzeichen in der benutzerdefinierten Spalte „Mehrzeiliger Text“
 - Einstellungsschlüssel : EXMENT_TEXTAREA_SPACE_TAG

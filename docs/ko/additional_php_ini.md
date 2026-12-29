@@ -49,36 +49,36 @@ PHP의 타임아웃 시간(처리를 중단할 때까지의 시간)을 바꿉니
 2. php.ini 파일의 다음 값을 고칩니다. ※이미 숫자가 들어 있는 경우가 많으므로 숫자를 바꿔 쓰십시오.
 
 ~~~
-### 파일 업로드 최대 크기 변경
-#POST 데이터에 허용되는 최대 크기
+; 파일 업로드 최대 크기 변경
+;POST 데이터에 허용되는 최대 크기
 post_max_size=20M
-#파일 1개의 업로드에 허용되는 최대 크기
+;파일 1개의 업로드에 허용되는 최대 크기
 upload_max_filesize=20M
 
 
-### 메모리 양 변경
-# 512M로 바꾸는 경우
+; 메모리 양 변경
+; 512M로 바꾸는 경우
 memory_limit=512M
-# 무제한으로 바꾸는 경우
-memory_limit=-1
 
 
-### 타임아웃 시간 변경
-#240초로 바꾸는 경우
+; 타임아웃 시간 변경
+;240초로 바꾸는 경우
 max_execution_time=240
-#무제한으로 바꾸는 경우
-max_execution_time=0
 
 
-### 한 번에 POST할 수 있는 상한 수 변경
-#10000건으로 바꾸는 경우
+; 한 번에 POST할 수 있는 상한 수 변경
+;10000건으로 바꾸는 경우
 max_input_vars=10000
 ~~~
+
+`memory_limit=-1`, `max_execution_time=0`으로 하면 무제한이 되지만, 처리 하나가 서버 전체를 멈추게 할 수 있으므로 권장하지 않습니다.
 
 3. 서버를 다시 시작합니다.
 
 
 ### 설정 방법 2 .htaccess 파일 수정
+이 방법은 Apache가 PHP를 모듈(mod_php)로 실행할 때만 사용할 수 있습니다. PHP-FPM 등으로 실행하는 서버에서는 500 오류가 날 수 있으므로 설정 방법 1을 사용하십시오. 500 오류가 나면 추가한 줄을 지우면 원래대로 돌아갑니다.
+
 1. Exment를 설치한 폴더의 "public/.htaccess" 파일을 엽니다.
 
 2. 다음 값을 추가합니다.
@@ -94,15 +94,11 @@ php_value upload_max_filesize 20M
 ### 메모리 양 변경
 # 512M로 바꾸는 경우
 php_value memory_limit 512M
-# 무제한으로 바꾸는 경우
-php_value memory_limit -1
 
 
 ### 타임아웃 시간 변경
 #240초로 바꾸는 경우
 php_value max_execution_time 240
-#무제한으로 바꾸는 경우
-php_value max_execution_time 0
 
 
 ### 한 번에 POST할 수 있는 상한 수 변경

@@ -146,10 +146,10 @@ vi /etc/httpd/conf/httpd.conf
 </VirtualHost>
 ~~~
 
-- apache を再起動します。
+- apache と PHP（php-fpm）を再起動します。
 
 ~~~
-service httpd restart
+systemctl restart php-fpm httpd
 ~~~
 
 - (推奨)ログインユーザーを、apache グループに追加します。こうすると、ログインユーザーが、exment フォルダーの中のファイルを自由に編集できます。グループは、SSH でつなぎ直したあとに反映されます。  

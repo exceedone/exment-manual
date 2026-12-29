@@ -105,7 +105,6 @@ class Plugin extends PluginXXXXBase
 config.json内のplugin_typeを、以下のように修正します。
 
 ~~~
-// config.json 一部抜粋
 "plugin_type": "dashboard,page"
 ~~~
 
@@ -139,8 +138,9 @@ class PluginEvent extends PluginEventBase
 - 「[プラグイン設定画面で独自の設定を行う](?id=プラグイン設定画面で独自の設定を行う)」で記載した独自の設定を行いたい場合、「PluginSetting.php」ファイルを作成します。  
 
 ~~~ php
-// ファイル名：PluginSetting.php
 <?php
+
+// ファイル名：PluginSetting.php
 
 namespace App\Plugins\PageMulti;
 
@@ -196,7 +196,6 @@ composerなどでインストールするライブラリを前提とするプラ
 config.jsonに、"requirement"を追加し、以下のようなオプションを追加します。
 
 ~~~
-// config.json 一部抜粋
 "requirement": [
     {
         "class": "(チェックするクラス名)",
@@ -213,7 +212,6 @@ config.jsonに、"requirement"を追加し、以下のようなオプション�
 ここでは、日本の祝日を一括で取得するライブラリ「[azuyalabs/yasumi](https://github.com/azuyalabs/yasumi)」をプラグインで使用することを想定します。
 
 ~~~
-// config.json 一部抜粋
 "requirement": [
     {
         "class": "\\Yasumi\\Yasumi",
@@ -235,7 +233,6 @@ config.jsonに、"requirement"を追加し、以下のようなオプション�
 config.jsonに、"templates": trueを追加します。
 
 ~~~
-// config.json 一部抜粋
 "templates": true
 ~~~
 

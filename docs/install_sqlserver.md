@@ -1,7 +1,7 @@
 # SQL Server installation procedure
 These are the steps for using SQL Server as the database of Exment.
 
-- <span class="red bold">※Currently, the backup and restore functions are not supported.</span>
+- <span class="red bold">※Backup and restore from the screens and commands of Exment cannot be used.</span> Make backups regularly with the steps in [Backup and restore of SQL Server](/backup_sqlserver).
 - The steps may differ depending on the OS, the version, when it was installed, and so on.
 
 ## Flow of the steps
@@ -154,10 +154,11 @@ https://docs.microsoft.com/en-us/sql/connect/php/download-drivers-php-sql-server
 
 ```
 extension=php_pdo_sqlsrv_82_ts_x64.dll
-# "82" part: the version of PHP you are using. If you are using PHP 8.3, use 83
-# "ts" part: run the command "php -i | find "Thread Safety"". If it shows "enabled", enter "ts"; if it shows "disabled", enter "nts"
-# "x64" part: run the command "php -v". If the first line contains "x64", enter "x64"; otherwise enter "x86"
 ```
+
+- "82" part: the version of PHP you are using. If you are using PHP 8.3, use 83
+- "ts" part: run the command `php -i | find "Thread Safety"`. If it shows "enabled", enter "ts"; if it shows "disabled", enter "nts"
+- "x64" part: run the command `php -v`. If the first line contains "x64", enter "x64"; otherwise enter "x86"
 
 7. Restart PHP. This completes the settings on Windows.
 

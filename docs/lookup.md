@@ -6,16 +6,16 @@ Three features that help to enter data (Exment 7.3.0 or later):
 - **Find a company by corporate number**: search a company by its name or corporate number, and fill its name and address into columns
 - **Check an invoice registration number**: on save, check that the registration number is registered now
 
-All of them are off at first. Turn on the ones you use in "Settings: System" ("Admin Setting" on sites used since older versions) → "[Feature Management](/feature)". Their settings are on the page "Address and company lookup" (system administrators only, shown while one of them is on).
+All of them are off at first. Turn on the ones you use in "Settings: System" ("Admin Setting" on sites used since older versions) → "[Feature Management](/feature)". Their settings are on the page "Address and company search" (system administrators only, shown while one of them is on).
 
 > **About the Web-API of the National Tax Agency**
-> "Find a company by corporate number" and "Check an invoice registration number" use the Corporate Number Web-API and the Qualified Invoice Issuer Web-API of the National Tax Agency (NTA) of Japan.
+> "Company search by corporate number" and "Invoice registration number check" use the Corporate Number Web-API and the Qualified Invoice Issuer Web-API of the National Tax Agency (NTA) of Japan.
 > **This service uses the NTA's Web-API, but the content of the service is not guaranteed by the NTA.**
 
 ## 1. Postal code to address
 
-1. Turn on "Postal code to address" in Feature Management
-2. In the settings of "Address and company lookup", choose where the postal codes come from
+1. Turn on "Address from a postal code" in Feature Management
+2. In the settings of "Address and company search", choose where the postal codes come from
    - **Japan Post data imported on the server** (recommended): nothing is asked outside while you type. Once imported, it works without the internet
    - **Japan Post postal code and digital address API**: needs a registration with Japan Post. Enter the client ID, the secret key and the IP address of the registered server. Digital addresses can be looked up too
      > The Japan Post postal-code API client has not yet been tested against the real service. Check that it works with your registered account before you rely on it.
@@ -39,16 +39,16 @@ All of them are off at first. Turn on the ones you use in "Settings: System" ("A
 ## 2. Find a company by corporate number
 
 1. Register an application ID for the NTA "Corporate Number Web-API" (free). If you also check invoice numbers, use an **application ID for invoices**
-2. Turn on "Find a company by corporate number" in Feature Management, and enter the application ID in the settings of "Address and company lookup". The ID is stored encrypted and never shown again
-3. In the settings of the text column of a company name or corporate number, set "Company lookup". Choose what this column holds (name or number), and the columns for the name, furigana, corporate number, postal code, prefecture, city, street and address
-4. On the data page, press "Find a company" and search by a part of the name or the 13-digit corporate number. Choose one of the candidates (name, address, number, closed), and the chosen columns are filled
+2. Turn on "Company search by corporate number" in Feature Management, and enter the application ID in the settings of "Address and company search". The ID is stored encrypted and never shown again
+3. In the settings of the text column of a company name or corporate number, set "Company search". Choose what this column holds (name or number), and the columns for the name, furigana, corporate number, postal code, prefecture, city, street and address
+4. On the data page, press "Search company" and search by a part of the name or the 13-digit corporate number. Choose one of the candidates (name, address, number, closed), and the chosen columns are filled
 
 - What you type is sent from the server to the NTA, never from the browser
 - The check digit of a 13-digit corporate number is checked first (no request for a wrong number)
 
 ## 3. Check an invoice registration number
 
-1. Turn on "Check an invoice registration number" in Feature Management, and enter the application ID (for invoices)
+1. Turn on "Invoice registration number check" in Feature Management, and enter the application ID (for invoices)
 2. In the settings of the text column of the registration number, set "Invoice registration number". Choose what happens when it does not match (warn / do not save), and the column of the name to compare
 3. On save, it checks
    - the form: T and 13 digits

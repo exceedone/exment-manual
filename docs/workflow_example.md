@@ -479,7 +479,7 @@ In every example, do the following two things after Step2. Otherwise, the action
 | You entered it as in the example, but the organization is not offered as a work user | Does that organization have rights to see the table ([role groups](/role_group))? |
 | Columns such as "Superior 1" are not offered as work users | In the "User" table, is that column set to "Index Enabled" YES? |
 | In the example that divides by amount, neither action is shown | Does the amount match one of the conditions? Check the border of "or more" and "less than" |
-| The people who reject or send back get no notification | The work users of a "special action" are not counted as work users and get no notification |
+| The people who reject or send back get no notification | The work users of an action with "Ignore as Work User" are not counted as work users and get no notification |
 
 ## Next
 - [Workflow settings](/workflow_setting) (the meaning of the items)
