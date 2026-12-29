@@ -349,7 +349,7 @@ Khi biết được quyền truy cập tối thiểu, phần này sẽ được 
     7. Bấm \[OK\] 2 lần để đóng Properties
 -->
 
-17.  Khởi động trình duyệt (Chrome hoặc Microsoft Edge) và truy cập http://localhost/(alias của virtual directory) (ví dụ http://localhost/exment. Với site có "admin" ở `ADMIN_ROUTE_PREFIX` thì là http://localhost/exment/admin)  
+17.  Khởi động trình duyệt (Chrome hoặc Microsoft Edge) và truy cập http://localhost/(alias của virtual directory)/admin (ví dụ `http://localhost/exment/admin`). Nếu không mở được với `/admin`, hãy mở không có phần đó.  
     Trang cài đặt của Exment hiện ra.
 > Exment không hỗ trợ hiển thị trên Internet Explorer. Hãy dùng Chrome hoặc Microsoft Edge để truy cập Exment
 

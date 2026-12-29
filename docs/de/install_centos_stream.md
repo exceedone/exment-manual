@@ -309,7 +309,7 @@ setsebool -P httpd_can_network_connect on
 ~~~
 
 #### 13. Die Erstinstallation im Browser ausführen
-Öffnen Sie im Browser Ihres PCs `http://(IP-Adresse des Servers)/`. Wenn der Installationsbildschirm erscheint, folgen Sie den Schritten der [einfachen Installation](/de/quickstart_easy).
+Öffnen Sie im Browser Ihres PCs `http://(IP-Adresse des Servers)/admin`. Wenn der Installationsbildschirm erscheint, folgen Sie den Schritten der [einfachen Installation](/de/quickstart_easy). Öffnet sich die Seite mit `/admin` nicht, lassen Sie `/admin` weg.
 
 #### 14. (Nur bei der einfachen Installation) Berechtigungen zurücknehmen
 Führen Sie nach der Erstinstallation die folgenden Befehle aus. Sie nehmen die Berechtigungen zurück, die nur bei der Installation nötig sind.  

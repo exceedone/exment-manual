@@ -312,9 +312,9 @@ cd /home/site/wwwroot
 php artisan exment:install
 ~~~
 
-インストールが終わったら、ブラウザーで `https://(Web アプリ名).azurewebsites.net` を開き、[初期設定](/ja/first_setting)を行います。
+インストールが終わったら、ブラウザーで `https://(Web アプリ名).azurewebsites.net/admin` を開き、[初期設定](/ja/first_setting)を行います。`/admin` で開かないときは、付けずに開いてください。
 
-- かんたんインストール用の zip を使ったときは、SSH のコマンドの代わりに、ブラウザーで Web アプリの URL を開き、画面の案内（[かんたんインストール](/ja/quickstart_easy)）にそってインストールします。
+- かんたんインストール用の zip を使ったときは、SSH のコマンドの代わりに、ブラウザーで Web アプリの URL（末尾に `/admin` を付けます）を開き、画面の案内（[かんたんインストール](/ja/quickstart_easy)）にそってインストールします。
 - SSH の中で変えたファイルのうち、残るのは `/home` の下だけです。
 - 権限のエラー（Permission denied）が出たときは、SSH で `php artisan exment:setup-dir` を実行してください（[ファイルパーミッション設定](/ja/server?id=ファイルパーミッション設定)）。
 

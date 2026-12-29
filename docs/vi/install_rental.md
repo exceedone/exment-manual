@@ -171,7 +171,7 @@ mv $HOME/(tên miền)/public_html_old $HOME/(tên miền)/public_html
 Đến đây đã sẵn sàng để mở Exment.  
 Hãy hoàn tất thiết lập theo [các bước cài đặt](/vi/quickstart).  
 <span class="red bold">Hãy chọn "MariaDB" làm cơ sở dữ liệu.</span> Cơ sở dữ liệu của Xserver là MariaDB; chọn "MySQL" sẽ dừng với thông báo "Cơ sở dữ liệu của bạn là MariaDB nhưng bạn đã chọn MySQL...".  
-※ Từ v7.2.1 trở đi, Exment mở ở chính URL này. Với site có "admin" ở `ADMIN_ROUTE_PREFIX` trong `.env` (site đã cài bằng phiên bản trước), hãy thêm "/admin" vào cuối URL.  
+※ Khi cài đặt lần đầu, hãy mở URL của site với "/admin" ở cuối. Nếu không mở được với "/admin", hãy mở không có phần đó. URL sau khi cài đặt do mục "Tiền tố URL" trên màn hình cài đặt quyết định (để trống thì không có "/admin").  
 
 
 **(7) Thiết lập lịch tác vụ (cron)**
@@ -339,7 +339,7 @@ ln -s $HOME/laravel/exment/public $HOME/www/exment
 
 Đến đây đã sẵn sàng để mở Exment.  
 Hãy hoàn tất thiết lập theo [các bước cài đặt](/vi/quickstart).  
-※ Từ v7.2.1 trở đi, Exment mở ở chính URL này. Với site có "admin" ở `ADMIN_ROUTE_PREFIX` trong `.env` (site đã cài bằng phiên bản trước), hãy thêm "/admin" vào cuối URL.  
+※ Khi cài đặt lần đầu, hãy mở URL của site với "/admin" ở cuối. Nếu không mở được với "/admin", hãy mở không có phần đó. URL sau khi cài đặt do mục "Tiền tố URL" trên màn hình cài đặt quyết định (để trống thì không có "/admin").  
 
 
 

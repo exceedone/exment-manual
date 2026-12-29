@@ -311,9 +311,9 @@ cd /home/site/wwwroot
 php artisan exment:install
 ~~~
 
-Sau khi cài đặt xong, mở `https://(tên Web app).azurewebsites.net` trên trình duyệt và thực hiện [thiết lập ban đầu](/vi/first_setting).
+Sau khi cài đặt xong, mở `https://(tên Web app).azurewebsites.net/admin` trên trình duyệt và thực hiện [thiết lập ban đầu](/vi/first_setting). Nếu không mở được với `/admin`, hãy mở không có phần đó.
 
-- Nếu dùng zip cho cài đặt đơn giản, thay vì chạy lệnh trong SSH, hãy mở URL của Web app trên trình duyệt và cài đặt theo hướng dẫn trên màn hình ([Cài đặt đơn giản](/vi/quickstart_easy)).
+- Nếu dùng zip cho cài đặt đơn giản, thay vì chạy lệnh trong SSH, hãy mở URL của Web app (thêm `/admin` ở cuối) trên trình duyệt và cài đặt theo hướng dẫn trên màn hình ([Cài đặt đơn giản](/vi/quickstart_easy)).
 - Trong các tệp bạn đổi trong SSH, chỉ những tệp dưới `/home` được giữ lại.
 - Nếu có lỗi quyền (Permission denied), hãy chạy `php artisan exment:setup-dir` trong SSH ([Thiết lập quyền truy cập tệp](/vi/server?id=thiết-lập-quyền-truy-cập-tệp)).
 

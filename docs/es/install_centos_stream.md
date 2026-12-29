@@ -309,7 +309,7 @@ setsebool -P httpd_can_network_connect on
 ~~~
 
 #### 13. Hacer la instalación inicial en el navegador
-Abra `http://(dirección IP del servidor)/` en el navegador de su PC. Cuando aparezca la pantalla de instalación, siga los pasos de la [instalación fácil](/es/quickstart_easy).
+Abra `http://(dirección IP del servidor)/admin` en el navegador de su PC. Cuando aparezca la pantalla de instalación, siga los pasos de la [instalación fácil](/es/quickstart_easy). Si no se abre con `/admin`, ábrala sin él.
 
 #### 14. (Solo para la instalación fácil) Volver a los permisos normales
 Cuando termine la instalación inicial, ejecute los comandos siguientes. Quitan los permisos que solo hacen falta durante la instalación.  

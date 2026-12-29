@@ -365,7 +365,7 @@ AWS_BUCKET_PLUGIN=(插件使用的 AWS S3 存储桶)
 ADMIN_HTTPS=true
 ~~~
 
-- 在手边电脑的浏览器中输入创建的 Web 服务器的 IP 地址，完成 Exment 的初始安装。
+- 在手边电脑的浏览器中输入创建的 Web 服务器的 IP 地址，完成 Exment 的初始安装。要打开的地址是 `http://(服务器的 IP 地址)/admin`。如果加 `/admin` 打不开，请去掉后再打开。
 
 #### Web 服务器 更改设置时
 - 更新了 Exment、更新了 PHP 文件或更改了设置值时，请执行下面的命令。

@@ -157,7 +157,7 @@ sudo php artisan exment:setup-dir --easy=1
 sudo php artisan exment:setup-dir
 ~~~
 
-- Trên trình duyệt của máy tính bạn, mở địa chỉ IP của máy chủ Web vừa tạo và hoàn tất cài đặt ban đầu của Exment.
+- Trên trình duyệt của máy tính bạn, mở địa chỉ IP của máy chủ Web vừa tạo và hoàn tất cài đặt ban đầu của Exment. Địa chỉ cần mở là `http://(địa chỉ IP của máy chủ)/admin`. Nếu không mở được với `/admin`, hãy mở không có phần đó.
 
 - ※Nếu đã cài bằng cách cài đặt đơn giản, hãy chạy lệnh sau sau khi hoàn tất cài đặt ban đầu. Lệnh này trả lại các quyền chỉ cần trong lúc cài đặt.
 

@@ -171,7 +171,7 @@ mv $HOME/(Domainname)/public_html_old $HOME/(Domainname)/public_html
 Jetzt ist alles bereit, um Exment zu öffnen.  
 Schließen Sie die Einstellungen nach der [Installationsanleitung](/de/quickstart) ab.  
 <span class="red bold">Wählen Sie als Datenbank „MariaDB“.</span> Die Datenbanken von Xserver sind MariaDB; mit „MySQL“ bricht die Installation mit „Ihre Datenbank ist MariaDB, aber MySQL ist ausgewählt…“ ab.  
-※Ab v7.2.1 öffnet sich Exment unter dieser URL. Bei Websites, deren `.env` unter `ADMIN_ROUTE_PREFIX` „admin“ enthält (Websites, die mit einer früheren Version installiert wurden), hängen Sie „/admin“ an das Ende der URL an.  
+※Öffnen Sie bei der ersten Installation die URL der Website mit „/admin“ am Ende. Öffnet sich die Seite mit „/admin“ nicht, lassen Sie es weg. Die URL nach der Installation bestimmt „Präfix vor den URLs“ im Installationsbildschirm (leer: ohne „/admin“).  
 
 
 **(7) Den Aufgabenplan (cron) einrichten**
@@ -339,7 +339,7 @@ ln -s $HOME/laravel/exment/public $HOME/www/exment
 
 Jetzt ist alles bereit, um Exment zu öffnen.  
 Schließen Sie die Einstellungen nach der [Installationsanleitung](/de/quickstart) ab.  
-※Ab v7.2.1 öffnet sich Exment unter dieser URL. Bei Websites, deren `.env` unter `ADMIN_ROUTE_PREFIX` „admin“ enthält (Websites, die mit einer früheren Version installiert wurden), hängen Sie „/admin“ an das Ende der URL an.  
+※Öffnen Sie bei der ersten Installation die URL der Website mit „/admin“ am Ende. Öffnet sich die Seite mit „/admin“ nicht, lassen Sie es weg. Die URL nach der Installation bestimmt „Präfix vor den URLs“ im Installationsbildschirm (leer: ohne „/admin“).  
 
 
 

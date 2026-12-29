@@ -312,9 +312,9 @@ cd /home/site/wwwroot
 php artisan exment:install
 ~~~
 
-When the installation is finished, open `https://(web app name).azurewebsites.net` in the browser and do the [initial settings](/first_setting).
+When the installation is finished, open `https://(web app name).azurewebsites.net/admin` in the browser and do the [initial settings](/first_setting). If it does not open with `/admin`, open it without.
 
-- If you used the zip for easy installation, open the URL of the web app in the browser instead of running the SSH commands, and install by following the screen ([Easy installation](/quickstart_easy)).
+- If you used the zip for easy installation, open the URL of the web app (with `/admin` at the end) in the browser instead of running the SSH commands, and install by following the screen ([Easy installation](/quickstart_easy)).
 - Of the files you change in SSH, only those under `/home` are kept.
 - If a permission error (Permission denied) appears, run `php artisan exment:setup-dir` in SSH ([File permission settings](/server?id=file-permission-settings)).
 
