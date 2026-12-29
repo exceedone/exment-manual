@@ -333,11 +333,21 @@ php artisan exment:install
 
 Öffnen Sie nach der Installation im Browser `https://(Name der Web-App).azurewebsites.net/admin` und führen Sie die [Ersteinrichtung](/de/first_setting) durch. Öffnet sich die Seite mit `/admin` nicht, rufen Sie sie ohne diesen Zusatz auf.
 
+![Die Seite der Ersteinrichtung nach der Installation (auf Englisch)](../img/install/azure_initialize.webp)
+
+Nach der Ersteinrichtung und dem Login öffnet sich das Dashboard. Die Bilder auf dieser Seite zeigen die englische Anzeige.
+
+![Das Dashboard nach dem Login (auf Englisch)](../img/install/azure_home.webp)
+
 - Mit der ZIP-Datei der einfachen Installation können Sie statt der SSH-Befehle oben auch die URL der Web-App (mit `/admin` am Ende) im Browser öffnen und nach den Anweisungen auf dem Bildschirm installieren ([einfache Installation](/de/quickstart_easy)).
 - „Speichern“ in der Ersteinrichtung dauerte bei Basic B1 etwa 40 Sekunden. Warten Sie, bis es fertig ist, und schließen Sie die Seite nicht.
 - Von den Dateien, die Sie per SSH ändern, bleiben nur die unter `/home` erhalten.
 - Erscheint ein Berechtigungsfehler (Permission denied), führen Sie per SSH `php artisan exment:setup-dir` aus ([Einstellung der Dateiberechtigungen](/de/server?id=Einstellung-der-Dateiberechtigungen)).
 - Unter `/home` lassen sich in App Service die Berechtigungen der Dateien nicht ändern. Deshalb bleiben „Berechtigungen der wichtigen Dateien“ und „Protokolle und personenbezogene Daten“ in der [Sicherheitsprüfung](/de/security_check) auf „Bitte beheben“. Geben Sie nur den Personen Zugang zu SSH und „Advanced Tools (Kudu)“, die ihn wirklich brauchen.
+
+„Berechtigungen der wichtigen Dateien“ wird wie folgt angezeigt (Bild aus unserem Test am 30. Dezember).
+
+![„Berechtigungen der wichtigen Dateien“ in der Sicherheitsprüfung (auf Englisch)](../img/install/azure_security.webp)
 
 ### 7. Aufgabenplan (WebJobs) einrichten
 Für Benachrichtigungen, automatische Sicherungen und andere Funktionen von Exment muss `php artisan schedule:run` jede Minute laufen ([Aufgabenplan](/de/additional_task_schedule)).  

@@ -333,11 +333,21 @@ php artisan exment:install
 
 安装完成后，在浏览器中打开 `https://(Web 应用名称).azurewebsites.net/admin`，进行[初始设置](/zh/first_setting)。用 `/admin` 无法打开时，请去掉后再打开。
 
+![安装后打开的初始设置画面（英文）](../img/install/azure_initialize.webp)
+
+完成初始设置并登录后，会打开仪表板。本页的图片为英文画面。
+
+![登录后的仪表板（英文）](../img/install/azure_home.webp)
+
 - 使用简易安装用的 zip 时，除了上述 SSH 命令之外，也可以在浏览器中打开 Web 应用的 URL（末尾加上 `/admin`），按照画面提示安装（[简易安装](/zh/quickstart_easy)）。
 - 初始设置的“保存”在 Basic B1 上需要约 40 秒。完成之前请不要关闭画面。
 - 在 SSH 中更改的文件，只有 `/home` 下的会保留。
 - 出现权限错误（Permission denied）时，请在 SSH 中执行 `php artisan exment:setup-dir`（[文件权限设置](/zh/server?id=文件权限设置)）。
 - 在 App Service 的 `/home` 中无法更改文件的权限。因此，[安全检查](/zh/security_check)中的“重要文件的权限”和“日志与个人信息”会一直显示“请修复”。请只让有需要的人打开 SSH 和“Advanced Tools（Kudu）”。
+
+“重要文件的权限”会显示如下（12 月 30 日测试时的画面）。
+
+![安全检查中的“重要文件的权限”（英文）](../img/install/azure_security.webp)
 
 ### 7. 设置任务计划（WebJobs）
 Exment 的通知、自动备份等功能需要设置为每分钟执行 `php artisan schedule:run`（[任务计划](/zh/additional_task_schedule)）。  

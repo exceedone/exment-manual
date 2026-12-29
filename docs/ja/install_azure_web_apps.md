@@ -331,11 +331,21 @@ php artisan exment:install
 
 インストールが終わったら、ブラウザーで `https://(Web アプリ名).azurewebsites.net/admin` を開き、[初期設定](/ja/first_setting)を行います。`/admin` で開かないときは、付けずに開いてください。
 
+![インストールのあとに開く「Exment初期設定」の画面](img/install/azure_initialize.webp)
+
+初期設定が終わってログインすると、ダッシュボードが開きます。
+
+![ログインしたあとのダッシュボード](img/install/azure_home.webp)
+
 - かんたんインストール用の zip を使ったときは、上の SSH のコマンドのほかに、ブラウザーで Web アプリの URL（末尾に `/admin` を付けます）を開き、画面の案内（[かんたんインストール](/ja/quickstart_easy)）にそってインストールする方法もあります。
 - 初期設定の「保存」は、Basic B1 では 40 秒ほどかかりました。終わるまで、画面を閉じずにお待ちください。
 - SSH の中で変えたファイルのうち、残るのは `/home` の下だけです。
 - 権限のエラー（Permission denied）が出たときは、SSH で `php artisan exment:setup-dir` を実行してください（[ファイルパーミッション設定](/ja/server?id=ファイルパーミッション設定)）。
 - App Service の `/home` では、ファイルの権限（パーミッション）を変えられません。そのため、「[セキュリティチェック](/ja/security_check)」の「重要なファイルの権限」と「ログと個人情報」は、「修正してください」のままになります。SSH や「高度なツール（Kudu）」を開ける人は、必要な人だけにしてください。
+
+「重要なファイルの権限」は、次のように表示されます（12 月 30 日に試したときの画面）。
+
+![セキュリティチェックの「重要なファイルの権限」](img/install/azure_security.webp)
 
 ### 7. タスクスケジュール（WebJobs）を設定する
 Exment の通知・自動バックアップなどには、`php artisan schedule:run` を毎分動かす設定が必要です（[タスクスケジュール](/ja/additional_task_schedule)）。  

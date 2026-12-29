@@ -333,11 +333,21 @@ php artisan exment:install
 
 설치가 끝나면 브라우저에서 `https://(웹 앱 이름).azurewebsites.net/admin`을 열고 [초기 설정](/ko/first_setting)을 합니다. `/admin`으로 열리지 않으면 붙이지 않고 여십시오.
 
+![설치한 뒤에 열리는 초기 설정 화면(영어)](../img/install/azure_initialize.webp)
+
+초기 설정을 마치고 로그인하면 대시보드가 열립니다. 이 페이지의 그림은 영어 화면입니다.
+
+![로그인한 뒤의 대시보드(영어)](../img/install/azure_home.webp)
+
 - 간편 설치용 zip을 사용했을 때는 위의 SSH 명령 외에, 브라우저에서 웹 앱의 URL(끝에 `/admin`을 붙입니다)을 열고 화면의 안내([간편 설치](/ko/quickstart_easy))에 따라 설치하는 방법도 있습니다.
 - 초기 설정의 "저장"은 Basic B1에서 40초 정도 걸렸습니다. 끝날 때까지 화면을 닫지 말고 기다리십시오.
 - SSH에서 바꾼 파일 가운데 남는 것은 `/home` 아래뿐입니다.
 - 권한 오류(Permission denied)가 나오면 SSH에서 `php artisan exment:setup-dir`을 실행하십시오([파일 권한 설정](/ko/server?id=파일-권한-설정)).
 - App Service의 `/home`에서는 파일의 권한을 바꿀 수 없습니다. 그래서 [보안 점검](/ko/security_check)의 "중요 파일의 권한"과 "로그와 개인 정보"는 "수정이 필요합니다" 그대로 남습니다. SSH와 "Advanced Tools(Kudu)"는 꼭 필요한 사람만 열 수 있게 하십시오.
+
+"중요 파일의 권한"은 다음과 같이 표시됩니다(12월 30일에 시험했을 때의 화면).
+
+![보안 점검의 "중요 파일의 권한"(영어)](../img/install/azure_security.webp)
 
 ### 7. 작업 스케줄(WebJobs) 설정하기
 Exment의 알림, 자동 백업 등에는 `php artisan schedule:run`을 1분마다 실행하는 설정이 필요합니다([작업 스케줄](/ko/additional_task_schedule)).  

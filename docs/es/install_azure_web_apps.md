@@ -333,11 +333,21 @@ php artisan exment:install
 
 Cuando termine la instalación, abra `https://(nombre de la aplicación web).azurewebsites.net/admin` en el navegador y haga la [configuración inicial](/es/first_setting). Si no se abre con `/admin`, ábralo sin esa parte.
 
+![La pantalla de la configuración inicial tras la instalación (en inglés)](../img/install/azure_initialize.webp)
+
+Cuando termina la configuración inicial e inicia sesión, se abre el panel. Las imágenes de esta página muestran la pantalla en inglés.
+
+![El panel después de iniciar sesión (en inglés)](../img/install/azure_home.webp)
+
 - Si usó el zip de la instalación fácil, además de los comandos SSH anteriores, también puede abrir la URL de la aplicación web (con `/admin` al final) en el navegador e instalar siguiendo las indicaciones de la pantalla ([instalación fácil](/es/quickstart_easy)).
 - "Guardar" en la configuración inicial tardó unos 40 segundos en Basic B1. Espere a que termine sin cerrar la pantalla.
 - De los archivos que cambie por SSH, solo se conservan los que están en `/home`.
 - Si aparece un error de permisos (Permission denied), ejecute `php artisan exment:setup-dir` por SSH ([Configuración de los permisos de archivos](/es/server?id=Configuración-de-los-permisos-de-archivos)).
 - En `/home` de App Service no se pueden cambiar los permisos de los archivos. Por eso, "Permisos de los archivos importantes" y "Registros y datos personales" de la [comprobación de seguridad](/es/security_check) siguen en "Corríjalo". Permita abrir SSH y "Advanced Tools (Kudu)" solo a las personas que lo necesiten.
+
+"Permisos de los archivos importantes" se muestra así (pantalla de nuestra prueba del 30 de diciembre).
+
+!["Permisos de los archivos importantes" en la comprobación de seguridad (en inglés)](../img/install/azure_security.webp)
 
 ### 7. Configurar la programación de tareas (WebJobs)
 Las notificaciones, las copias de seguridad automáticas y otras funciones de Exment necesitan que `php artisan schedule:run` se ejecute cada minuto ([Programación de tareas](/es/additional_task_schedule)).  

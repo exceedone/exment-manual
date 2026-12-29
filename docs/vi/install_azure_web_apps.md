@@ -331,11 +331,21 @@ php artisan exment:install
 
 Sau khi cài đặt xong, mở `https://(tên Web app).azurewebsites.net/admin` trên trình duyệt và thực hiện [thiết lập ban đầu](/vi/first_setting). Nếu không mở được với `/admin`, hãy mở không có phần đó.
 
+![Màn hình thiết lập ban đầu mở ra sau khi cài đặt (tiếng Anh)](../img/install/azure_initialize.webp)
+
+Khi thiết lập ban đầu xong và bạn đăng nhập, bảng điều khiển sẽ mở ra. Ảnh trên trang này là màn hình tiếng Anh.
+
+![Bảng điều khiển sau khi đăng nhập (tiếng Anh)](../img/install/azure_home.webp)
+
 - Nếu dùng zip cho cài đặt đơn giản, ngoài các lệnh SSH ở trên, bạn cũng có thể mở URL của Web app (thêm `/admin` ở cuối) trên trình duyệt và cài đặt theo hướng dẫn trên màn hình ([Cài đặt đơn giản](/vi/quickstart_easy)).
 - Ở Basic B1, thao tác "Lưu" của thiết lập ban đầu mất khoảng 40 giây. Hãy chờ đến khi xong, đừng đóng màn hình.
 - Trong các tệp bạn đổi trong SSH, chỉ những tệp dưới `/home` được giữ lại.
 - Nếu có lỗi quyền (Permission denied), hãy chạy `php artisan exment:setup-dir` trong SSH ([Thiết lập quyền truy cập tệp](/vi/server?id=thiết-lập-quyền-truy-cập-tệp)).
 - Trong `/home` của App Service, không đổi được quyền của tệp. Vì vậy, "Quyền của các tệp quan trọng" và "Log và thông tin cá nhân" trong [Kiểm tra bảo mật](/vi/security_check) vẫn hiện "Cần khắc phục". Hãy chỉ cho những người cần thiết mở SSH và "Advanced Tools (Kudu)".
+
+"Quyền của các tệp quan trọng" hiện như sau (màn hình khi chạy thử ngày 30/12).
+
+!["Quyền của các tệp quan trọng" trong Kiểm tra bảo mật (tiếng Anh)](../img/install/azure_security.webp)
 
 ### 7. Thiết lập lịch tác vụ (WebJobs)
 Thông báo, sao lưu tự động và các chức năng khác của Exment cần `php artisan schedule:run` chạy mỗi phút ([Lịch tác vụ](/vi/additional_task_schedule)).  

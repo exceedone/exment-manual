@@ -331,11 +331,21 @@ php artisan exment:install
 
 When the installation is finished, open `https://(web app name).azurewebsites.net/admin` in the browser and do the [initial settings](/first_setting). If it does not open with `/admin`, open it without.
 
+![The "Exment Install" screen that opens after the installation](img/install/azure_initialize.webp)
+
+When the initial settings are finished and you log in, the dashboard opens.
+
+![The dashboard after logging in](img/install/azure_home.webp)
+
 - If you used the zip for easy installation, you can also install from the browser instead of the SSH commands above: open the URL of the web app (with `/admin` at the end) and follow the screen ([Easy installation](/quickstart_easy)).
 - "Save" of the initial settings took about 40 seconds on Basic B1. Wait until it finishes, without closing the screen.
 - Of the files you change in SSH, only those under `/home` are kept.
 - If a permission error (Permission denied) appears, run `php artisan exment:setup-dir` in SSH ([File permission settings](/server?id=file-permission-settings)).
 - In `/home` of App Service, the permissions of files cannot be changed. For this reason, "Permissions of the important files" and "Logs and personal data" in the [Security Check](/security_check) stay at "Please fix". Let only the people who need it open SSH and "Advanced Tools (Kudu)".
+
+"Permissions of the important files" is shown as follows (the screen when we tried it on December 30).
+
+!["Permissions of the important files" in the Security Check](img/install/azure_security.webp)
 
 ### 7. Set up the task schedule (WebJobs)
 Notifications, automatic backups, and other features of Exment need `php artisan schedule:run` to run every minute ([Task schedule](/additional_task_schedule)).  
