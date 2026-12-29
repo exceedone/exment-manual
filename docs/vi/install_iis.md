@@ -11,6 +11,25 @@ Trình tự chung như sau.
 5. Cài Composer
 6. Tải Exment và chuẩn bị chạy
 
+<figure class="dg" data-dg="iis_flow" role="group" aria-label="Thứ tự cài trên Windows Server và cách kiểm tra">
+<div class="dg-row">
+<div class="dg-node c-blue h"><i class="dg-n corner">1</i><i class="dg-i i-server"></i><div class="dg-t"><b>Cài IIS</b><small>Kiểm tra: mở được http://localhost</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-blue h"><i class="dg-n corner">2</i><i class="dg-i i-code"></i><div class="dg-t"><b>Chuẩn bị PHP</b><small>Kiểm tra: php -v hiện phiên bản</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-blue h"><i class="dg-n corner">3</i><i class="dg-i i-data"></i><div class="dg-t"><b>Cài MySQL</b><small>Kiểm tra: đăng nhập được vào MySQL</small></div></div>
+</div>
+<div class="dg-arrow down" aria-hidden="true"></div>
+<div class="dg-row">
+<div class="dg-node c-amber h"><i class="dg-n corner">4</i><i class="dg-i i-gear"></i><div class="dg-t"><b>Chuẩn bị IIS</b><small>URL Rewrite và handler mapping cho PHP</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-amber h"><i class="dg-n corner">5</i><i class="dg-i i-puzzle"></i><div class="dg-t"><b>Cài Composer</b><small>Kiểm tra: cuối cùng hiện màn hình Finish</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-violet h main"><i class="dg-n corner">6</i><i class="dg-i i-box"></i><div class="dg-t"><b>Cài Exment</b><small>Kiểm tra: mở được màn hình cài đặt</small></div></div>
+</div>
+<figcaption>Xong mỗi bước, hãy kiểm tra rồi mới sang bước sau</figcaption>
+</figure>
+
 ## Môi trường
 Các bước ở trang này được dựng với môi trường sau.
 - Windows Server 2019 Standard bản tiếng Nhật
@@ -34,6 +53,12 @@ Các kiến thức IT chung như quản trị Windows Server, tạo cơ sở d�
 > Trước khi bắt đầu, nên thiết lập Explorer của Windows Server để hiển thị "File name extensions"
 
 ### Cài máy chủ Web (IIS)
+
+<figure class="dg" data-dg="iis_step1" role="group" aria-label="Bước 1 trên 6" style="padding:12px 16px">
+<div style="display:flex;gap:4px" aria-hidden="true"><span style="flex:1;height:6px;border-radius:3px;background:#2f74f0;opacity:1"></span><span style="flex:1;height:6px;border-radius:3px;background:#2f74f0;opacity:0.2"></span><span style="flex:1;height:6px;border-radius:3px;background:#2f74f0;opacity:0.2"></span><span style="flex:1;height:6px;border-radius:3px;background:#2f74f0;opacity:0.2"></span><span style="flex:1;height:6px;border-radius:3px;background:#2f74f0;opacity:0.2"></span><span style="flex:1;height:6px;border-radius:3px;background:#2f74f0;opacity:0.2"></span></div>
+<div style="margin-top:8px;font-size:14px;line-height:1.5"><b>1 / 6 IIS</b>　<span style="opacity:.75">Tiếp theo: PHP</span></div>
+</figure>
+
 Nếu chức năng IIS chưa được bật trên máy chủ, trước tiên hãy cài chức năng IIS.
 1. Mở wizard \[Add Roles and Features\] từ \[Manage\] của Server Manager  
    ![Add Roles and Features](../img/iis/iis_s01.png)
@@ -50,6 +75,12 @@ Nếu chức năng IIS chưa được bật trên máy chủ, trước tiên hã
 > Khi cài trên Windows 10, hãy bật "Internet Information Services" ở \[Control Panel\] - \[Programs\] - \[Programs and Features\] - \[Turn Windows features on or off], rồi bật "CGI" ở \[Application Development Features\].
 
 ### Chuẩn bị PHP
+
+<figure class="dg" data-dg="iis_step2" role="group" aria-label="Bước 2 trên 6" style="padding:12px 16px">
+<div style="display:flex;gap:4px" aria-hidden="true"><span style="flex:1;height:6px;border-radius:3px;background:#2f74f0;opacity:1"></span><span style="flex:1;height:6px;border-radius:3px;background:#2f74f0;opacity:1"></span><span style="flex:1;height:6px;border-radius:3px;background:#2f74f0;opacity:0.2"></span><span style="flex:1;height:6px;border-radius:3px;background:#2f74f0;opacity:0.2"></span><span style="flex:1;height:6px;border-radius:3px;background:#2f74f0;opacity:0.2"></span><span style="flex:1;height:6px;border-radius:3px;background:#2f74f0;opacity:0.2"></span></div>
+<div style="margin-top:8px;font-size:14px;line-height:1.5"><b>2 / 6 PHP</b>　<span style="opacity:.75">Tiếp theo: MySQL</span></div>
+</figure>
+
 Tải và cài PHP
 1. Mở https://windows.php.net/downloads/releases/ (danh sách các tệp ZIP của PHP cho Windows)
 2. Tải tệp ZIP `php-8.3.xx-nts-Win32-vs16-x64.zip` (loại Non Thread Safe; "xx" là số mới nhất trong danh sách). Không chọn PHP 8.5 trở lên: không cài được Exment 7.3  
@@ -130,6 +161,12 @@ Tải và cài PHP
     ![vc_redist](../img/iis/VCredist_01.png)
 
 ### Cài MySQL
+
+<figure class="dg" data-dg="iis_step3" role="group" aria-label="Bước 3 trên 6" style="padding:12px 16px">
+<div style="display:flex;gap:4px" aria-hidden="true"><span style="flex:1;height:6px;border-radius:3px;background:#2f74f0;opacity:1"></span><span style="flex:1;height:6px;border-radius:3px;background:#2f74f0;opacity:1"></span><span style="flex:1;height:6px;border-radius:3px;background:#2f74f0;opacity:1"></span><span style="flex:1;height:6px;border-radius:3px;background:#2f74f0;opacity:0.2"></span><span style="flex:1;height:6px;border-radius:3px;background:#2f74f0;opacity:0.2"></span><span style="flex:1;height:6px;border-radius:3px;background:#2f74f0;opacity:0.2"></span></div>
+<div style="margin-top:8px;font-size:14px;line-height:1.5"><b>3 / 6 MySQL</b>　<span style="opacity:.75">Tiếp theo: Chuẩn bị IIS</span></div>
+</figure>
+
 Cài MySQL dùng cho Exment và cấu hình ban đầu  
 Ở đây cài MySQL 8.4.X
 
@@ -212,6 +249,12 @@ Cài MySQL dùng cho Exment và cấu hình ban đầu
     ```
 
 ### Chuẩn bị IIS
+
+<figure class="dg" data-dg="iis_step4" role="group" aria-label="Bước 4 trên 6" style="padding:12px 16px">
+<div style="display:flex;gap:4px" aria-hidden="true"><span style="flex:1;height:6px;border-radius:3px;background:#2f74f0;opacity:1"></span><span style="flex:1;height:6px;border-radius:3px;background:#2f74f0;opacity:1"></span><span style="flex:1;height:6px;border-radius:3px;background:#2f74f0;opacity:1"></span><span style="flex:1;height:6px;border-radius:3px;background:#2f74f0;opacity:1"></span><span style="flex:1;height:6px;border-radius:3px;background:#2f74f0;opacity:0.2"></span><span style="flex:1;height:6px;border-radius:3px;background:#2f74f0;opacity:0.2"></span></div>
+<div style="margin-top:8px;font-size:14px;line-height:1.5"><b>4 / 6 Chuẩn bị IIS</b>　<span style="opacity:.75">Tiếp theo: Composer</span></div>
+</figure>
+
 Chuẩn bị IIS để chạy Exment
 1. Cài module URL Rewrite.  
    Truy cập https://www.iis.net/downloads/microsoft/url-rewrite và bấm \[Install this extention\]
@@ -240,6 +283,12 @@ Chuẩn bị IIS để chạy Exment
 8. Khi thông báo xác nhận hiện ra, bấm \[Yes\]
 
 ### Cài Composer
+
+<figure class="dg" data-dg="iis_step5" role="group" aria-label="Bước 5 trên 6" style="padding:12px 16px">
+<div style="display:flex;gap:4px" aria-hidden="true"><span style="flex:1;height:6px;border-radius:3px;background:#2f74f0;opacity:1"></span><span style="flex:1;height:6px;border-radius:3px;background:#2f74f0;opacity:1"></span><span style="flex:1;height:6px;border-radius:3px;background:#2f74f0;opacity:1"></span><span style="flex:1;height:6px;border-radius:3px;background:#2f74f0;opacity:1"></span><span style="flex:1;height:6px;border-radius:3px;background:#2f74f0;opacity:1"></span><span style="flex:1;height:6px;border-radius:3px;background:#2f74f0;opacity:0.2"></span></div>
+<div style="margin-top:8px;font-size:14px;line-height:1.5"><b>5 / 6 Composer</b>　<span style="opacity:.75">Tiếp theo: Exment</span></div>
+</figure>
+
 Cài công cụ quản lý thư viện PHP (Composer) mà Exment cần
 1. Truy cập [trang tải Composer (https://getcomposer.org/download/)](https://getcomposer.org/download/) và tải Composer-Setup.exe từ phần ghi "Download and run Composer-Setup.exe - it will install the latest composer version whenever it is executed"  
    ![Trang tải Composer](../img/iis/iis_composer01.png)
@@ -262,6 +311,42 @@ Cài công cụ quản lý thư viện PHP (Composer) mà Exment cần
     ![Cài Composer](../img/iis/iis_composer09.png)
 
 ### Tải Exment và chuẩn bị chạy
+
+<figure class="dg" data-dg="iis_step6" role="group" aria-label="Bước 6 trên 6" style="padding:12px 16px">
+<div style="display:flex;gap:4px" aria-hidden="true"><span style="flex:1;height:6px;border-radius:3px;background:#2f74f0;opacity:1"></span><span style="flex:1;height:6px;border-radius:3px;background:#2f74f0;opacity:1"></span><span style="flex:1;height:6px;border-radius:3px;background:#2f74f0;opacity:1"></span><span style="flex:1;height:6px;border-radius:3px;background:#2f74f0;opacity:1"></span><span style="flex:1;height:6px;border-radius:3px;background:#2f74f0;opacity:1"></span><span style="flex:1;height:6px;border-radius:3px;background:#2f74f0;opacity:1"></span></div>
+<div style="margin-top:8px;font-size:14px;line-height:1.5"><b>6 / 6 Exment</b>　<span style="opacity:.75">Đây là bước cuối cùng</span></div>
+</figure>
+
+<figure class="dg" data-dg="iis_place" role="group" aria-label="Nơi đặt thư mục Exment (IIS)">
+<div class="dg-row">
+<div class="dg-group c-green"><div class="dg-title"><i class="dg-i i-check"></i>Nên</div>
+<div class="dg-node c-green main"><i class="dg-i i-folder"></i><div class="dg-t"><b>C:\exment</b><small>Chỉ định riêng thư mục public bên trong làm thư mục ảo của IIS</small></div></div>
+<div class="dg-arrow down" aria-hidden="true"></div>
+<div class="dg-node c-green"><i class="dg-i i-lock"></i><div class="dg-t"><b>Bên ngoài không xem được tệp cấu hình</b><small>URL mở lần đầu: http://localhost/<wbr>exment/admin</small></div></div>
+</div>
+<div class="dg-group c-red"><div class="dg-title"><i class="dg-i i-warn"></i>Không nên</div>
+<div class="dg-node c-red"><i class="dg-i i-folder"></i><div class="dg-t"><b>Ngay dưới inetpub\wwwroot</b><small>Bên ngoài xem được nội dung thư mục</small></div></div>
+<div class="dg-arrow down" aria-hidden="true"></div>
+<div class="dg-node c-red"><i class="dg-i i-warn"></i><div class="dg-t"><b>Bên ngoài xem được tệp cấu hình</b><small>Thiết lập cơ sở dữ liệu, mật khẩu email, v.v.</small></div></div>
+</div>
+</div>
+<figcaption>Hãy quyết định trước nơi giải nén tệp ZIP</figcaption>
+</figure>
+
+<figure class="dg" data-dg="iis_perm" role="group" aria-label="Thứ tự thay đổi quyền ghi">
+<div class="dg-row">
+<div class="dg-node c-amber h"><i class="dg-n corner">1</i><i class="dg-i i-folder"></i><div class="dg-t"><b>Cấp quyền cho thư mục exment</b><small>Cho phép IIS_IUSRS quyền “Write”</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-violet h"><i class="dg-n corner">2</i><i class="dg-i i-window"></i><div class="dg-t"><b>Cài trên màn hình</b><small>Trên trình duyệt</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-amber h main"><i class="dg-n corner">3</i><i class="dg-i i-lock"></i><div class="dg-t"><b>Bỏ quyền khỏi thư mục exment</b><small>Bỏ chọn “Write”</small></div></div>
+</div>
+<div class="dg-arrow down" aria-hidden="true"></div>
+<div class="dg-row">
+<div class="dg-node c-green h"><i class="dg-n corner">4</i><i class="dg-i i-check"></i><div class="dg-t"><b>Chỉ cấp quyền ở nơi cần thiết</b><small>storage và bootstrap/cache</small><small>Thư mục tạm cho tệp tải lên (ví dụ: C:\Temp)</small></div></div>
+</div>
+<figcaption>Sau khi cài đặt, hãy thu hẹp những nơi được phép ghi. Các nơi cần thiết khác có trong bảng ở các bước bên dưới</figcaption>
+</figure>
 
 1. Tải tệp zip của Exment (exment.zip) từ trang các bước cài đặt Exment ([https://exment.net/docs/#/vi/quickstart](https://exment.net/docs/#/vi/quickstart))
 2. Bấm chuột phải vào tệp ZIP đã tải để mở Properties, đánh dấu "Unblock" ở \[Security\] trong tab \[General\] rồi bấm \[OK\]  

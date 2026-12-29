@@ -14,6 +14,23 @@ XAMPP 是可以一次装好 PHP、Apache、MySQL 的软件。从头搭建开发�
 4. 创建 Exment 用的 URL（子域名设置）
 5. 安装 Exment
 
+<figure class="dg" data-dg="xw_flow" role="group" aria-label="用 XAMPP 搭建环境的顺序">
+<div class="dg-row">
+<div class="dg-node c-blue h"><i class="dg-n corner">1</i><i class="dg-i i-download"></i><div class="dg-t"><b>安装 XAMPP</b><small>启动 Apache 和 MySQL</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-blue h"><i class="dg-n corner">2</i><i class="dg-i i-terminal"></i><div class="dg-t"><b>设置 mysql 命令</b><small>添加到环境变量 Path</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-blue h"><i class="dg-n corner">3</i><i class="dg-i i-data"></i><div class="dg-t"><b>创建数据库</b><small>在 phpMyAdmin 页面上</small></div></div>
+</div>
+<div class="dg-arrow down" aria-hidden="true"></div>
+<div class="dg-row">
+<div class="dg-node c-amber h main"><i class="dg-n corner">4</i><i class="dg-i i-link"></i><div class="dg-t"><b>设置 Exment 用的 URL</b><small>子域名设置</small><small>用 http://exment.localapp 打开</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-violet h"><i class="dg-n corner">5</i><i class="dg-i i-box"></i><div class="dg-t"><b>安装 Exment</b><small>数据库类型为 MariaDB</small></div></div>
+</div>
+<figcaption style="word-break:keep-all;overflow-wrap:anywhere">XAMPP 是在 Windows 电脑上试用的环境。<wbr>请不要用于正式环境</figcaption>
+</figure>
+
 ### XAMPP 安装步骤
 1. 从下面的网站下载 XAMPP。  
 [下载 XAMPP](https://www.apachefriends.org/jp/download.html)
@@ -98,6 +115,22 @@ EXMENT_MYSQL_BIN_DIR="C:/xampp/mysql/bin"
 在通常的设置下，把 Exment 的项目文件放到"C:\xampp\htdocs"文件夹中，就可以使用 Exment。  
 但是，这样会有很大的问题。例如打开 [http://localhost/exment/.env](http://localhost/exment/.env) 这个 URL，包含数据库信息的设置文件就会显示在页面上。  
 所以，强烈建议进行避免这个问题的设置。请按下面的步骤设置。
+
+<figure class="dg" data-dg="xw_folder" role="group" aria-label="Exment 文件夹的放置位置">
+<div class="dg-row">
+<div class="dg-group c-green"><div class="dg-title"><i class="dg-i i-check"></i>正确</div>
+<div class="dg-node c-green main"><i class="dg-i i-folder"></i><div class="dg-t"><b>C:\xampp\local\<wbr>exment</b><small>公开的只有其中的 public 文件夹</small></div></div>
+<div class="dg-arrow down" aria-hidden="true"></div>
+<div class="dg-node c-green"><i class="dg-i i-lock"></i><div class="dg-t"><b>浏览器中看不到设置文件</b><small>用 http://exment.localapp 打开</small></div></div>
+</div>
+<div class="dg-group c-red"><div class="dg-title"><i class="dg-i i-warn"></i>避免</div>
+<div class="dg-node c-red"><i class="dg-i i-folder"></i><div class="dg-t"><b>C:\xampp\htdocs\<wbr>exment</b><small>文件夹中的内容会全部公开</small></div></div>
+<div class="dg-arrow down" aria-hidden="true"></div>
+<div class="dg-node c-red"><i class="dg-i i-warn"></i><div class="dg-t"><b>浏览器中能看到设置文件</b><small>其中有数据库的信息（.env）</small></div></div>
+</div>
+</div>
+<figcaption style="word-break:keep-all;overflow-wrap:anywhere">把 Exment 放在 htdocs 之外，<wbr>只公开 public 文件夹</figcaption>
+</figure>
 
 1. 在文件夹“C:\xampp”中创建文件夹“local”。  
 ![子域名设置](../img/xampp/subdomain1.png)

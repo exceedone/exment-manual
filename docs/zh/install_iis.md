@@ -11,6 +11,25 @@
 5. 安装 Composer
 6. 下载 Exment，做好运行的准备
 
+<figure class="dg" data-dg="iis_flow" role="group" aria-label="在 Windows Server 上安装的顺序和确认方法">
+<div class="dg-row">
+<div class="dg-node c-blue h"><i class="dg-n corner">1</i><i class="dg-i i-server"></i><div class="dg-t"><b>安装 IIS</b><small>确认：能打开 http://localhost</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-blue h"><i class="dg-n corner">2</i><i class="dg-i i-code"></i><div class="dg-t"><b>准备 PHP</b><small>确认：php -v 显示版本</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-blue h"><i class="dg-n corner">3</i><i class="dg-i i-data"></i><div class="dg-t"><b>安装 MySQL</b><small>确认：能登录 MySQL</small></div></div>
+</div>
+<div class="dg-arrow down" aria-hidden="true"></div>
+<div class="dg-row">
+<div class="dg-node c-amber h"><i class="dg-n corner">4</i><i class="dg-i i-gear"></i><div class="dg-t"><b>准备 IIS</b><small>URL Rewrite 和 PHP 的处理程序映射</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-amber h"><i class="dg-n corner">5</i><i class="dg-i i-puzzle"></i><div class="dg-t"><b>安装 Composer</b><small>确认：最后出现 Finish 页面</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-violet h main"><i class="dg-n corner">6</i><i class="dg-i i-box"></i><div class="dg-t"><b>安装 Exment</b><small>确认：能打开安装页面</small></div></div>
+</div>
+<figcaption style="word-break:keep-all;overflow-wrap:anywhere">每完成一步，确认后再进行下一步</figcaption>
+</figure>
+
 ## 环境
 本页的步骤是在下面的环境中编写的。
 - Windows Server 2019 Standard 日语版
@@ -34,6 +53,12 @@ Windows Server 的管理、创建数据库、命令等一般的 IT 知识没有�
 > 开始作业之前，建议先在 Windows Server 的资源管理器中设置为显示“文件扩展名”
 
 ### 安装 Web 服务器（IIS）
+
+<figure class="dg" data-dg="iis_step1" role="group" aria-label="共 6 步，第 1 步" style="padding:12px 16px">
+<div style="display:flex;gap:4px" aria-hidden="true"><span style="flex:1;height:6px;border-radius:3px;background:#2f74f0;opacity:1"></span><span style="flex:1;height:6px;border-radius:3px;background:#2f74f0;opacity:0.2"></span><span style="flex:1;height:6px;border-radius:3px;background:#2f74f0;opacity:0.2"></span><span style="flex:1;height:6px;border-radius:3px;background:#2f74f0;opacity:0.2"></span><span style="flex:1;height:6px;border-radius:3px;background:#2f74f0;opacity:0.2"></span><span style="flex:1;height:6px;border-radius:3px;background:#2f74f0;opacity:0.2"></span></div>
+<div style="margin-top:8px;font-size:14px;line-height:1.5"><b>1 / 6 IIS</b>　<span style="opacity:.75">下一步：PHP</span></div>
+</figure>
+
 服务器上没有启用 IIS 功能时，首先安装 IIS 的功能。
 1. 从服务器管理器的 \[管理\] 打开 \[添加角色和功能\] 向导  
    ![添加角色和功能](../img/iis/iis_s01.png)
@@ -50,6 +75,12 @@ Windows Server 的管理、创建数据库、命令等一般的 IT 知识没有�
 > 安装到 Windows 10 时，请在 \[控制面板\] - \[程序\] -\[程序和功能\] - \[启用或关闭 Windows 功能] 中启用“Internet Information Services”，并在 \[应用程序开发功能\] 中启用“CGI”。
 
 ### 准备 PHP
+
+<figure class="dg" data-dg="iis_step2" role="group" aria-label="共 6 步，第 2 步" style="padding:12px 16px">
+<div style="display:flex;gap:4px" aria-hidden="true"><span style="flex:1;height:6px;border-radius:3px;background:#2f74f0;opacity:1"></span><span style="flex:1;height:6px;border-radius:3px;background:#2f74f0;opacity:1"></span><span style="flex:1;height:6px;border-radius:3px;background:#2f74f0;opacity:0.2"></span><span style="flex:1;height:6px;border-radius:3px;background:#2f74f0;opacity:0.2"></span><span style="flex:1;height:6px;border-radius:3px;background:#2f74f0;opacity:0.2"></span><span style="flex:1;height:6px;border-radius:3px;background:#2f74f0;opacity:0.2"></span></div>
+<div style="margin-top:8px;font-size:14px;line-height:1.5"><b>2 / 6 PHP</b>　<span style="opacity:.75">下一步：MySQL</span></div>
+</figure>
+
 下载并安装 PHP
 1. 打开 https://windows.php.net/downloads/releases/ （Windows 版 PHP 的 ZIP 文件列表）
 2. 下载 ZIP 文件 `php-8.3.xx-nts-Win32-vs16-x64.zip`（Non Thread Safe 版；“xx”是列表中最新的编号）。请不要选择 PHP 8.5 以上的版本，因为无法安装 Exment 7.3  
@@ -131,6 +162,12 @@ Windows Server 的管理、创建数据库、命令等一般的 IT 知识没有�
     ![vc_redist](../img/iis/VCredist_01.png)
 
 ### 安装 MySQL
+
+<figure class="dg" data-dg="iis_step3" role="group" aria-label="共 6 步，第 3 步" style="padding:12px 16px">
+<div style="display:flex;gap:4px" aria-hidden="true"><span style="flex:1;height:6px;border-radius:3px;background:#2f74f0;opacity:1"></span><span style="flex:1;height:6px;border-radius:3px;background:#2f74f0;opacity:1"></span><span style="flex:1;height:6px;border-radius:3px;background:#2f74f0;opacity:1"></span><span style="flex:1;height:6px;border-radius:3px;background:#2f74f0;opacity:0.2"></span><span style="flex:1;height:6px;border-radius:3px;background:#2f74f0;opacity:0.2"></span><span style="flex:1;height:6px;border-radius:3px;background:#2f74f0;opacity:0.2"></span></div>
+<div style="margin-top:8px;font-size:14px;line-height:1.5"><b>3 / 6 MySQL</b>　<span style="opacity:.75">下一步：准备 IIS</span></div>
+</figure>
+
 安装 Exment 使用的 MySQL，并进行初始配置  
 这里安装的是 MySQL 8.4.X
 
@@ -214,6 +251,12 @@ Windows Server 的管理、创建数据库、命令等一般的 IT 知识没有�
     ```
 
 ### 准备 IIS
+
+<figure class="dg" data-dg="iis_step4" role="group" aria-label="共 6 步，第 4 步" style="padding:12px 16px">
+<div style="display:flex;gap:4px" aria-hidden="true"><span style="flex:1;height:6px;border-radius:3px;background:#2f74f0;opacity:1"></span><span style="flex:1;height:6px;border-radius:3px;background:#2f74f0;opacity:1"></span><span style="flex:1;height:6px;border-radius:3px;background:#2f74f0;opacity:1"></span><span style="flex:1;height:6px;border-radius:3px;background:#2f74f0;opacity:1"></span><span style="flex:1;height:6px;border-radius:3px;background:#2f74f0;opacity:0.2"></span><span style="flex:1;height:6px;border-radius:3px;background:#2f74f0;opacity:0.2"></span></div>
+<div style="margin-top:8px;font-size:14px;line-height:1.5"><b>4 / 6 准备 IIS</b>　<span style="opacity:.75">下一步：Composer</span></div>
+</figure>
+
 进行运行 Exment 所需的 IIS 准备
 1. 安装 URL Rewrite 模块。  
    访问 https://www.iis.net/downloads/microsoft/url-rewrite ，单击 \[Install this extention\]
@@ -242,6 +285,12 @@ Windows Server 的管理、创建数据库、命令等一般的 IT 知识没有�
 8. 显示确认消息时，单击 \[是\]
 
 ### 安装 Composer
+
+<figure class="dg" data-dg="iis_step5" role="group" aria-label="共 6 步，第 5 步" style="padding:12px 16px">
+<div style="display:flex;gap:4px" aria-hidden="true"><span style="flex:1;height:6px;border-radius:3px;background:#2f74f0;opacity:1"></span><span style="flex:1;height:6px;border-radius:3px;background:#2f74f0;opacity:1"></span><span style="flex:1;height:6px;border-radius:3px;background:#2f74f0;opacity:1"></span><span style="flex:1;height:6px;border-radius:3px;background:#2f74f0;opacity:1"></span><span style="flex:1;height:6px;border-radius:3px;background:#2f74f0;opacity:1"></span><span style="flex:1;height:6px;border-radius:3px;background:#2f74f0;opacity:0.2"></span></div>
+<div style="margin-top:8px;font-size:14px;line-height:1.5"><b>5 / 6 Composer</b>　<span style="opacity:.75">下一步：Exment</span></div>
+</figure>
+
 安装 Exment 所需的 PHP 库管理工具 (Composer)
 1. 访问 [Composer 的下载页面 (https://getcomposer.org/download/)](https://getcomposer.org/download/)，从写着 "Download and run Composer-Setup.exe - it will install the latest composer version whenever it is executed" 的部分下载 Composer-Setup.exe  
    ![Composer 的下载页面](../img/iis/iis_composer01.png)
@@ -264,6 +313,42 @@ Windows Server 的管理、创建数据库、命令等一般的 IT 知识没有�
     ![安装 Composer](../img/iis/iis_composer09.png)
 
 ### 下载 Exment 和运行准备
+
+<figure class="dg" data-dg="iis_step6" role="group" aria-label="共 6 步，第 6 步" style="padding:12px 16px">
+<div style="display:flex;gap:4px" aria-hidden="true"><span style="flex:1;height:6px;border-radius:3px;background:#2f74f0;opacity:1"></span><span style="flex:1;height:6px;border-radius:3px;background:#2f74f0;opacity:1"></span><span style="flex:1;height:6px;border-radius:3px;background:#2f74f0;opacity:1"></span><span style="flex:1;height:6px;border-radius:3px;background:#2f74f0;opacity:1"></span><span style="flex:1;height:6px;border-radius:3px;background:#2f74f0;opacity:1"></span><span style="flex:1;height:6px;border-radius:3px;background:#2f74f0;opacity:1"></span></div>
+<div style="margin-top:8px;font-size:14px;line-height:1.5"><b>6 / 6 Exment</b>　<span style="opacity:.75">这是最后一步</span></div>
+</figure>
+
+<figure class="dg" data-dg="iis_place" role="group" aria-label="Exment 文件夹的放置位置（IIS）">
+<div class="dg-row">
+<div class="dg-group c-green"><div class="dg-title"><i class="dg-i i-check"></i>正确</div>
+<div class="dg-node c-green main"><i class="dg-i i-folder"></i><div class="dg-t"><b>C:\exment</b><small>在 IIS 的虚拟目录中，只指定其中的 public</small></div></div>
+<div class="dg-arrow down" aria-hidden="true"></div>
+<div class="dg-node c-green"><i class="dg-i i-lock"></i><div class="dg-t"><b>从外部看不到设置文件</b><small>首次打开的 URL：<wbr>http://localhost/<wbr>exment/admin</small></div></div>
+</div>
+<div class="dg-group c-red"><div class="dg-title"><i class="dg-i i-warn"></i>避免</div>
+<div class="dg-node c-red"><i class="dg-i i-folder"></i><div class="dg-t"><b>直接放在 inetpub\wwwroot 下</b><small>从外部能看到文件夹中的内容</small></div></div>
+<div class="dg-arrow down" aria-hidden="true"></div>
+<div class="dg-node c-red"><i class="dg-i i-warn"></i><div class="dg-t"><b>从外部能看到设置文件</b><small>数据库的设置值、邮件密码等</small></div></div>
+</div>
+</div>
+<figcaption style="word-break:keep-all;overflow-wrap:anywhere">请先决定 ZIP 文件的解压位置</figcaption>
+</figure>
+
+<figure class="dg" data-dg="iis_perm" role="group" aria-label="更改写入权限的顺序">
+<div class="dg-row">
+<div class="dg-node c-amber h"><i class="dg-n corner">1</i><i class="dg-i i-folder"></i><div class="dg-t"><b>给 exment 文件夹加上权限</b><small>允许 IIS_IUSRS“写入”</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-violet h"><i class="dg-n corner">2</i><i class="dg-i i-window"></i><div class="dg-t"><b>在页面上安装</b><small>在浏览器中进行</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-amber h main"><i class="dg-n corner">3</i><i class="dg-i i-lock"></i><div class="dg-t"><b>去掉 exment 文件夹的权限</b><small>取消允许“写入”</small></div></div>
+</div>
+<div class="dg-arrow down" aria-hidden="true"></div>
+<div class="dg-row">
+<div class="dg-node c-green h"><i class="dg-n corner">4</i><i class="dg-i i-check"></i><div class="dg-t"><b>只给需要的地方加上权限</b><small>storage 和 bootstrap/cache</small><small>上传用的临时文件夹（例：C:\Temp）</small></div></div>
+</div>
+<figcaption style="word-break:keep-all;overflow-wrap:anywhere">安装后，<wbr>缩小可以写入的范围。<wbr>其他需要的地方，<wbr>请看下面步骤中的表格</figcaption>
+</figure>
 
 1. 从 Exment 安装步骤的页面 ([https://exment.net/docs/#/zh/quickstart](https://exment.net/docs/#/zh/quickstart)) 下载 Exment zip 文件 (exment.zip)
 2. 右键单击下载的 ZIP 文件，显示属性，勾选 \[常规\] 选项卡的\[安全\] 中的“解除锁定”，单击 \[确定\]  

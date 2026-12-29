@@ -99,7 +99,7 @@ WantedBy=multi-user.target
 - `QUEUE_CONNECTION=sync`（初期値）のときは、何もしません。
 
 ### ワーカーを動かし続けられないとき（レンタルサーバーなど）
-レンタルサーバーなどで、ワーカーを動かし続けられないときは、cron で毎分、たまったジョブを片付けます（`--stop-when-empty` でジョブがなくなったら終わり、`--max-time=50` で次の cron までに終わります）。php は、Web と同じ版をフルパスで書いてください。
+レンタルサーバーなどで、ワーカーを動かし続けられないときは、cron で毎分、たまったジョブを片付けます（`--stop-when-empty` でジョブがなくなったら終わり、`--max-time=50` で次の cron までに終わります）。php は、Web と同じバージョンのものを、フルパスで書いてください。
 
 ```
 * * * * * cd /(Exmentのルートディレクトリ) && nice -n 15 /usr/bin/php8.3 artisan queue:work --queue=default,meili-reindex --stop-when-empty --max-time=50 >> /dev/null 2>&1
@@ -136,7 +136,7 @@ php artisan queue:restart
 ```
 
 - ワーカーを Supervisor・systemd で動かしているときは、`supervisorctl restart exment-queue` や `systemctl restart exment-queue` で動かしなおしても、同じです（こちらのほうが確かです）。
-- v7.3.0 から、Exment のキャッシュを消す処理（設定の保存・`php artisan exment:update`）は、queue:restart の合図を消しません。前の版では、アップデートのあとに queue:restart を動かしても、キャッシュを消すと合図が消えて、ワーカーが古いコードのまま動き続けることがありました。前の版では、アップデートが終わってから最後に queue:restart を動かしてください。
+- v7.3.0 から、Exment のキャッシュを消す処理（設定の保存・`php artisan exment:update`）は、queue:restart の合図を消しません。以前のバージョンでは、アップデートのあとに queue:restart を動かしても、キャッシュを消すと合図が消えて、ワーカーが古いコードのまま動き続けることがありました。以前のバージョンでは、アップデートが終わってから最後に queue:restart を動かしてください。
 
 
 ## 実行中ジョブの確認

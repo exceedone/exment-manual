@@ -18,7 +18,7 @@ Exment の画面の URL の先頭に付ける値（「/admin」など）は、`.
 ADMIN_ROUTE_PREFIX=
 # http://localhost が、ExmentのURLになる
 
-### 2.「admin」を付ける（前の版のサイトと同じ）
+### 2.「admin」を付ける（以前のバージョンのサイトと同じ）
 ADMIN_ROUTE_PREFIX=admin
 # http://localhost/admin が、ExmentのURLになる
 

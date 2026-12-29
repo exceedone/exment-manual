@@ -14,7 +14,7 @@ Exment を自社のサーバーにインストールし、最初のデータを�
 <div class="dg-arrow" aria-hidden="true"></div>
 <div class="dg-node c-green h main"><i class="dg-n corner">4</i><i class="dg-i i-rocket"></i><div class="dg-t"><b>使い始める</b><span class="dg-chips"><span>みんな</span></span><small>テーブル・フォーム・ビューを作る</small><small>申請・承認、通知、ダッシュボード</small><small>機能の管理で使う機能を選ぶ</small><small>公式プラグイン（無料・同梱）</small></div></div>
 </div>
-<figcaption>サーバーを用意して、zip を置いて、画面の案内どおりに進めるだけ。SaaS なら 1・2 は要りません。</figcaption>
+<figcaption>サーバーを用意して、zip を置いて、画面の案内どおりに進めるだけ。SaaS なら 1・2 は不要です。</figcaption>
 </figure>
 
 > **サーバーを用意せずに使いたい場合**  

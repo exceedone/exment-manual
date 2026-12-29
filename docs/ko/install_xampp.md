@@ -14,6 +14,23 @@ XAMPP는 PHP·Apache·MySQL을 한꺼번에 설치할 수 있는 소프트웨어
 4. Exment용 URL을 만든다(서브도메인 설정)
 5. Exment를 설치한다
 
+<figure class="dg" data-dg="xw_flow" role="group" aria-label="XAMPP로 환경을 만드는 순서">
+<div class="dg-row">
+<div class="dg-node c-blue h"><i class="dg-n corner">1</i><i class="dg-i i-download"></i><div class="dg-t"><b>XAMPP 설치</b><small>Apache와 MySQL을 실행한다</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-blue h"><i class="dg-n corner">2</i><i class="dg-i i-terminal"></i><div class="dg-t"><b>mysql 명령 설정</b><small>환경 변수 Path에 추가한다</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-blue h"><i class="dg-n corner">3</i><i class="dg-i i-data"></i><div class="dg-t"><b>데이터베이스 생성</b><small>phpMyAdmin 화면에서</small></div></div>
+</div>
+<div class="dg-arrow down" aria-hidden="true"></div>
+<div class="dg-row">
+<div class="dg-node c-amber h main"><i class="dg-n corner">4</i><i class="dg-i i-link"></i><div class="dg-t"><b>Exment용 URL 설정</b><small>서브도메인 설정</small><small>http://exment.localapp 으로 연다</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-violet h"><i class="dg-n corner">5</i><i class="dg-i i-box"></i><div class="dg-t"><b>Exment 설치</b><small>데이터베이스 종류는 MariaDB</small></div></div>
+</div>
+<figcaption style="word-break:keep-all">XAMPP는 Windows PC에서 시험해 보기 위한 환경입니다. 운영 환경에서는 사용하지 않습니다</figcaption>
+</figure>
+
 ### XAMPP 설치 절차
 1. 다음 사이트에서 XAMPP를 내려받습니다.  
 [XAMPP 다운로드](https://www.apachefriends.org/jp/download.html)
@@ -98,6 +115,22 @@ EXMENT_MYSQL_BIN_DIR="C:/xampp/mysql/bin"
 보통의 설정에서는 "C:\xampp\htdocs" 폴더 안에 Exment의 프로젝트 파일을 두면 Exment를 사용할 수 있습니다.  
 하지만 그대로 두면, 예를 들어 [http://localhost/exment/.env](http://localhost/exment/.env) URL을 열었을 때 데이터베이스 정보가 들어 있는 설정 파일이 화면에 표시되는 등 큰 문제가 있습니다.  
 그러므로 이 문제가 생기지 않게 하는 설정을 강력히 권장합니다. 다음 절차로 설정하십시오.
+
+<figure class="dg" data-dg="xw_folder" role="group" aria-label="Exment 폴더를 두는 위치">
+<div class="dg-row">
+<div class="dg-group c-green"><div class="dg-title"><i class="dg-i i-check"></i>좋은 예</div>
+<div class="dg-node c-green main"><i class="dg-i i-folder"></i><div class="dg-t"><b>C:\xampp\local\<wbr>exment</b><small>공개되는 것은 안에 있는 public 폴더뿐</small></div></div>
+<div class="dg-arrow down" aria-hidden="true"></div>
+<div class="dg-node c-green"><i class="dg-i i-lock"></i><div class="dg-t"><b>설정 파일은 브라우저에서 보이지 않는다</b><small>http://exment.localapp 으로 연다</small></div></div>
+</div>
+<div class="dg-group c-red"><div class="dg-title"><i class="dg-i i-warn"></i>나쁜 예</div>
+<div class="dg-node c-red"><i class="dg-i i-folder"></i><div class="dg-t"><b>C:\xampp\htdocs\<wbr>exment</b><small>폴더 안의 내용이 모두 공개된다</small></div></div>
+<div class="dg-arrow down" aria-hidden="true"></div>
+<div class="dg-node c-red"><i class="dg-i i-warn"></i><div class="dg-t"><b>설정 파일이 브라우저에서 보인다</b><small>데이터베이스 정보가 들어 있다(.env)</small></div></div>
+</div>
+</div>
+<figcaption style="word-break:keep-all">Exment는 htdocs 밖에 두고 public 폴더만 공개합니다</figcaption>
+</figure>
 
 1. 폴더 "C:\xampp"에 폴더 "local"을 만듭니다.  
 ![서브도메인 설정](../img/xampp/subdomain1.png)

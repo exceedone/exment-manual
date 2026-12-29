@@ -1,6 +1,6 @@
 # Thay đổi giá trị thiết lập PHP
 
-Đây là các bước thay đổi giá trị thiết lập của PHP. Bạn có thể thay đổi 4 mục sau.
+Đây là các bước thay đổi giá trị thiết lập của PHP. Bạn có thể thay đổi 5 mục sau.
 
 | Thiết lập | Khi thay đổi thì sao |
 | ---- | ---- |
@@ -8,6 +8,7 @@
 | Thay đổi lượng bộ nhớ | Lượng bộ nhớ mà Exment (PHP) sử dụng sẽ thay đổi |
 | Thay đổi thời gian timeout | Các xử lý tốn thời gian sẽ khó bị dừng giữa chừng hơn |
 | Số mục tối đa có thể POST một lần | Màn hình có nhiều mục cũng lưu được |
+| Số tệp trong một lần lưu | Biểu mẫu có nhiều tệp cũng lưu được tất cả các tệp |
 
 Cách thay đổi vui lòng xem "[Cách thiết lập](/vi/additional_php_ini?id=cách-thiết-lập)" ở dưới.
 
@@ -19,6 +20,9 @@ Cách thay đổi vui lòng xem "[Cách thiết lập](/vi/additional_php_ini?id
 </div>
 <div class="dg-row">
 <div class="dg-node c-amber h"><i class="dg-i i-form"></i><div class="dg-t"><b>Màn hình có nhiều mục không lưu đúng</b><span class="dg-chips"><span>max_input_vars</span></span><small>Số mục có thể gửi một lần</small></div></div>
+<div class="dg-node c-amber h"><i class="dg-i i-file"></i><div class="dg-t"><b>Đính kèm nhiều tệp nhưng một số tệp không được lưu</b><span class="dg-chips"><span>max_file_uploads</span></span><small>Số tệp trong một lần lưu. Mặc định là 20</small></div></div>
+</div>
+<div class="dg-row">
 <div class="dg-node c-amber h"><i class="dg-i i-server"></i><div class="dg-t"><b>Muốn tăng bộ nhớ mà PHP dùng</b><span class="dg-chips"><span>memory_limit</span></span><small>Đặt quá lớn có thể ảnh hưởng đến máy chủ</small></div></div>
 </div>
 <figcaption>Chỉ đổi thiết lập phù hợp với vấn đề. Sau khi đổi, hãy khởi động lại máy chủ</figcaption>
@@ -46,6 +50,12 @@ Quyết định số mục tối đa có thể POST (gửi từ màn hình) tron
 - Ở "Cài đặt sử dụng" của quy trình làm việc, khi số bảng và số quy trình làm việc nhiều
 - Ở màn hình thiết lập biểu mẫu tùy chỉnh, khi số mục cột đăng ký rất nhiều
 - Ở màn hình nhập dữ liệu tùy chỉnh, khi số mục rất nhiều
+
+#### Số tệp trong một lần lưu
+Quyết định số tệp có thể gửi trong một lần lưu (`max_file_uploads`).
+Giá trị mặc định của PHP là 20. Khi một lần lưu gửi hơn 20 tệp, PHP không nhận các tệp từ tệp thứ 21 trở đi, nên các tệp đó không được lưu.
+Nếu đính kèm nhiều tệp cùng lúc trong biểu mẫu có nhiều cột tệp, hoặc có nhiều dòng chi tiết (bảng con) có tệp, hãy tăng giá trị này (ví dụ 100).
+※Tổng dung lượng các tệp gửi trong một lần lưu phải nằm trong `post_max_size` ở mục "Thay đổi dung lượng tải tệp lên tối đa".
 
 
 
@@ -95,6 +105,11 @@ memory_limit=512M
 max_execution_time=240
 
 
+; Thay đổi số tệp trong một lần lưu
+;Khi đổi thành 100 tệp
+max_file_uploads=100
+
+
 ; Thay đổi số mục tối đa có thể POST một lần
 ;Khi đổi thành 10000 mục
 max_input_vars=10000
@@ -128,6 +143,11 @@ php_value memory_limit 512M
 ### Thay đổi thời gian timeout
 #Khi đổi thành 240 giây
 php_value max_execution_time 240
+
+
+### Thay đổi số tệp trong một lần lưu
+#Khi đổi thành 100 tệp
+php_value max_file_uploads 100
 
 
 ### Thay đổi số mục tối đa có thể POST một lần

@@ -14,6 +14,23 @@ Khi dùng SQL Server, không thể sao lưu / khôi phục từ màn hình Exmen
 - Tệp log
 - Tệp thiết lập
 
+<figure class="dg" data-dg="bsql_what" role="group" aria-label="Những thứ cần sao lưu khi dùng SQL Server">
+<div class="dg-row">
+<div class="dg-group c-blue"><div class="dg-title"><i class="dg-i i-data"></i>1. Cơ sở dữ liệu</div>
+<div class="dg-node c-blue"><i class="dg-i i-window"></i><div class="dg-t"><b>Sao lưu bằng SSMS</b><small>Không thực hiện được từ màn hình Exment</small></div></div>
+<div class="dg-arrow down" aria-hidden="true"></div>
+<div class="dg-node c-green"><i class="dg-i i-file"></i><div class="dg-t"><b>Tệp .bak</b><small>Kiểm tra xem đã được tạo chưa</small></div></div>
+</div>
+<div class="dg-group c-violet"><div class="dg-title"><i class="dg-i i-folder"></i>2. Tệp</div>
+<div class="dg-node c-violet"><i class="dg-i i-folder"></i><div class="dg-t"><b>Sao chép cả thư mục</b><small>Tệp đính kèm, plugin</small><small>Log, cấu hình, .env</small></div></div>
+<div class="dg-arrow down" aria-hidden="true"></div>
+<div class="dg-node c-green"><i class="dg-i i-download"></i><div class="dg-t"><b>Thư mục khác hoặc thiết bị lưu trữ ngoài</b><small>Bằng Explorer, v.v.</small></div></div>
+</div>
+</div>
+<div class="dg-foot box">Tệp đính kèm và plugin đi cùng dữ liệu trong cơ sở dữ liệu. Hãy sao lưu cả hai vào cùng một thời điểm.</div>
+<figcaption>Cần cả cơ sở dữ liệu và tệp</figcaption>
+</figure>
+
 ## Sao lưu cơ sở dữ liệu
 Đây là các bước sao lưu SQL Server.  
 Hãy thực hiện vào lúc bạn muốn.  
@@ -51,6 +68,28 @@ Tệp .env      : (thư mục gốc của dự án)/.env
 **※Tệp .env là tệp chứa các thiết lập quan trọng của Laravel. Nên sao lưu tệp này. Tuy nhiên, khi khôi phục, đừng thay thế nguyên tệp đó**.
 
 ## Khôi phục cơ sở dữ liệu
+
+<figure class="dg" data-dg="bsql_restore" role="group" aria-label="Thứ tự khôi phục">
+<div class="dg-row">
+<div class="dg-node c-red h main"><i class="dg-n corner">1</i><i class="dg-i i-data"></i><div class="dg-t"><b>Sao lưu trạng thái hiện tại</b><small>Cơ sở dữ liệu và tệp, với tên khác</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-amber h"><i class="dg-n corner">2</i><i class="dg-i i-check"></i><div class="dg-t"><b>Kiểm tra tên và ngày của tệp</b><small>Và không có ai đang dùng Exment</small></div></div>
+</div>
+<div class="dg-arrow down" aria-hidden="true"></div>
+<div class="dg-row">
+<div class="dg-node c-blue h"><i class="dg-n corner">3</i><i class="dg-i i-restore"></i><div class="dg-t"><b>Khôi phục cơ sở dữ liệu</b><small>Bằng SSMS</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-violet h"><i class="dg-n corner">4</i><i class="dg-i i-folder"></i><div class="dg-t"><b>Đưa tệp về chỗ cũ</b><small>Bản sao lưu cùng thời điểm</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-green h"><i class="dg-n corner">5</i><i class="dg-i i-update"></i><div class="dg-t"><b>Nếu khác phiên bản thì cập nhật</b><small>php artisan exment:update</small></div></div>
+</div>
+<div class="dg-row">
+<div class="dg-node c-green h"><i class="dg-i i-check"></i><div class="dg-t"><b>Lưu tệp log với tên khác</b><span class="dg-chips"><span>Nên</span></span><small>Log hiện tại được giữ lại</small></div></div>
+<div class="dg-node c-red h"><i class="dg-i i-warn"></i><div class="dg-t"><b>Ghi đè nguyên tệp .env</b><span class="dg-chips"><span>Không nên</span></span><small>Vì có các thiết lập quan trọng</small></div></div>
+</div>
+<figcaption>Khi khôi phục, dữ liệu nhập sau lần sao lưu sẽ mất. Luôn bắt đầu từ bước 1</figcaption>
+</figure>
+
 Đây là các bước đưa bản sao lưu SQL Server trở lại.  
 Nhất định phải kiểm tra rằng không có người dùng nào đang dùng Exment rồi mới thực hiện.  
 

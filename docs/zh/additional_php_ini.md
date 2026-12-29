@@ -1,6 +1,6 @@
 # 更改 PHP 设置值
 
-这是更改 PHP 设置值的步骤。可以更改下面 4 项。
+这是更改 PHP 设置值的步骤。可以更改下面 5 项。
 
 | 设置 | 更改后会怎样 |
 | ---- | ---- |
@@ -8,6 +8,7 @@
 | 更改内存量 | Exment(PHP) 使用的内存量会改变 |
 | 更改超时时间 | 耗时较长的处理不容易在中途停止 |
 | 一次可以 POST 的上限数 | 项目很多的页面也可以保存 |
+| 一次保存的文件数 | 文件很多的表单也能保存全部文件 |
 
 更改方法请看下面的“[设置方法](/zh/additional_php_ini?id=设置方法)”。
 
@@ -19,6 +20,9 @@
 </div>
 <div class="dg-row">
 <div class="dg-node c-amber h"><i class="dg-i i-form"></i><div class="dg-t"><b>项目很多的页面不能正确保存</b><span class="dg-chips"><span>max_input_vars</span></span><small>一次可以发送的项目数</small></div></div>
+<div class="dg-node c-amber h"><i class="dg-i i-file"></i><div class="dg-t"><b>添加很多文件时，<wbr>部分文件没有保存</b><span class="dg-chips"><span>max_file_uploads</span></span><small>一次保存的文件数。默认值是 20</small></div></div>
+</div>
+<div class="dg-row">
 <div class="dg-node c-amber h"><i class="dg-i i-server"></i><div class="dg-t"><b>想增加 PHP 使用的内存</b><span class="dg-chips"><span>memory_limit</span></span><small>设得过大时，可能影响服务器的运行</small></div></div>
 </div>
 <figcaption style="word-break:keep-all;overflow-wrap:anywhere">只更改与问题对应的设置。更改之后，重新启动服务器</figcaption>
@@ -46,6 +50,12 @@ Exment 有从页面上传文件的功能。
 - 在工作流使用设置中，表的数量、工作流的数量很多时
 - 在自定义表单设置页面中，要登记的列的项目非常多时
 - 在自定义数据输入页面中，项目非常多时
+
+#### 一次保存的文件数
+决定一次保存可以发送的文件数（`max_file_uploads`）。
+PHP 的默认值是 20。一次保存发送的文件超过 20 个时，PHP 不接收第 21 个及以后的文件，这些文件不会被保存。
+在有很多文件字段的表单，或有很多带文件的明细行（子表）的表单中一次添加很多文件时，请把这个值设得大一些（例如 100）。
+※一次保存发送的文件，合计大小必须在“更改文件上传大小上限”的 `post_max_size` 以内。
 
 
 
@@ -95,6 +105,11 @@ memory_limit=512M
 max_execution_time=240
 
 
+; 更改一次保存的文件数
+;改为 100 个时
+max_file_uploads=100
+
+
 ; 更改一次可以 POST 的上限数
 ;改为 10000 件时
 max_input_vars=10000
@@ -128,6 +143,11 @@ php_value memory_limit 512M
 ### 更改超时时间
 #改为 240 秒时
 php_value max_execution_time 240
+
+
+### 更改一次保存的文件数
+#改为 100 个时
+php_value max_file_uploads 100
 
 
 ### 更改一次可以 POST 的上限数

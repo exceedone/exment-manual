@@ -1,6 +1,6 @@
 # Cambiar los valores de PHP
 
-Estos son los pasos para cambiar los valores de configuración de PHP. Se pueden cambiar estos 4.
+Estos son los pasos para cambiar los valores de configuración de PHP. Se pueden cambiar estos 5.
 
 | Ajuste | Qué pasa al cambiarlo |
 | ---- | ---- |
@@ -8,6 +8,7 @@ Estos son los pasos para cambiar los valores de configuración de PHP. Se pueden
 | Cambiar la cantidad de memoria | Cambia la cantidad de memoria que usa Exment (PHP) |
 | Cambiar el tiempo de espera | Los procesos largos se interrumpen con menos facilidad |
 | Número máximo de campos en un POST | Se pueden guardar también las pantallas con muchos campos |
+| Número de archivos por guardado | Se guardan todos los archivos también en los formularios con muchos archivos |
 
 Para saber cómo cambiarlos, vea «[Método de configuración](/es/additional_php_ini?id=Método-de-configuración)» más abajo.
 
@@ -19,6 +20,9 @@ Para saber cómo cambiarlos, vea «[Método de configuración](/es/additional_ph
 </div>
 <div class="dg-row">
 <div class="dg-node c-amber h"><i class="dg-i i-form"></i><div class="dg-t"><b>Una pantalla con muchos campos no se guarda bien</b><span class="dg-chips"><span>max_input_vars</span></span><small>El número de campos que se pueden enviar de una vez</small></div></div>
+<div class="dg-node c-amber h"><i class="dg-i i-file"></i><div class="dg-t"><b>De muchos archivos adjuntos, algunos no se guardan</b><span class="dg-chips"><span>max_file_uploads</span></span><small>El número de archivos por guardado. Por defecto es 20</small></div></div>
+</div>
+<div class="dg-row">
 <div class="dg-node c-amber h"><i class="dg-i i-server"></i><div class="dg-t"><b>Quiere que PHP use más memoria</b><span class="dg-chips"><span>memory_limit</span></span><small>Un valor demasiado grande puede afectar al servidor</small></div></div>
 </div>
 <figcaption>Cambie solo el ajuste que corresponde al problema. Después, reinicie el servidor</figcaption>
@@ -46,6 +50,12 @@ En una pantalla de entrada de datos, si el número de campos supera el límite, 
 - En la configuración de uso del flujo de trabajo, cuando hay muchas tablas o muchos flujos de trabajo
 - En la pantalla Configuración del formulario personalizado, cuando hay muchísimos campos de columnas que registrar
 - En la pantalla de entrada de datos personalizados, cuando hay muchísimos campos
+
+#### Número de archivos por guardado
+Decide cuántos archivos se pueden enviar al guardar una vez (`max_file_uploads`).
+El valor por defecto de PHP es 20. Si al guardar se envían más de 20 archivos, PHP no acepta los archivos a partir del 21.º y no se guardan.
+Si adjunta muchos archivos de una vez en un formulario con muchas columnas de archivo, o con muchas filas de detalle (tabla hija) que tienen archivos, aumente este valor (por ejemplo, 100).
+※Los archivos que se envían al guardar una vez deben caber, en total, en el `post_max_size` de «Cambiar el tamaño máximo de subida de archivos».
 
 
 
@@ -95,6 +105,11 @@ memory_limit=512M
 max_execution_time=240
 
 
+; Cambiar el número de archivos por guardado
+;Para cambiar a 100
+max_file_uploads=100
+
+
 ; Cambiar el número máximo de campos en un POST
 ;Para cambiar a 10000
 max_input_vars=10000
@@ -128,6 +143,11 @@ php_value memory_limit 512M
 ### Cambiar el tiempo de espera
 #Para cambiar a 240 segundos
 php_value max_execution_time 240
+
+
+### Cambiar el número de archivos por guardado
+#Para cambiar a 100
+php_value max_file_uploads 100
 
 
 ### Cambiar el número máximo de campos en un POST

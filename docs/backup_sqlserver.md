@@ -14,6 +14,23 @@ If you are using SQL Server, you cannot back up and restore from the Exment scre
 - Log files
 - Setting files
 
+<figure class="dg" data-dg="bsql_what" role="group" aria-label="What to back up with SQL Server">
+<div class="dg-row">
+<div class="dg-group c-blue"><div class="dg-title"><i class="dg-i i-data"></i>1. Database</div>
+<div class="dg-node c-blue"><i class="dg-i i-window"></i><div class="dg-t"><b>Back up with SSMS</b><small>You cannot do it from the Exment screen</small></div></div>
+<div class="dg-arrow down" aria-hidden="true"></div>
+<div class="dg-node c-green"><i class="dg-i i-file"></i><div class="dg-t"><b>The .bak file</b><small>Check that it has been made</small></div></div>
+</div>
+<div class="dg-group c-violet"><div class="dg-title"><i class="dg-i i-folder"></i>2. Files</div>
+<div class="dg-node c-violet"><i class="dg-i i-folder"></i><div class="dg-t"><b>Copy the whole folders</b><small>Attachments, plugins</small><small>Logs, settings, .env</small></div></div>
+<div class="dg-arrow down" aria-hidden="true"></div>
+<div class="dg-node c-green"><i class="dg-i i-download"></i><div class="dg-t"><b>Another folder or external media</b><small>With Explorer or similar</small></div></div>
+</div>
+</div>
+<div class="dg-foot box">The attachments and plugins go together with the data in the database. Back up both at the same time.</div>
+<figcaption>You need both the database and the files</figcaption>
+</figure>
+
 ## Database backup
 This is the procedure for backing up SQL Server.  
 You can run it at any time.  
@@ -51,6 +68,28 @@ Setting files    : (Project root directory)/config
 **Note: the .env file holds important Laravel settings. We recommend backing it up. But do not replace it as it is when restoring**.
 
 ## Database restore
+
+<figure class="dg" data-dg="bsql_restore" role="group" aria-label="Order of the restore">
+<div class="dg-row">
+<div class="dg-node c-red h main"><i class="dg-n corner">1</i><i class="dg-i i-data"></i><div class="dg-t"><b>Back up the current state</b><small>The database and the files, under another name</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-amber h"><i class="dg-n corner">2</i><i class="dg-i i-check"></i><div class="dg-t"><b>Check the file name and date</b><small>And that nobody is using Exment</small></div></div>
+</div>
+<div class="dg-arrow down" aria-hidden="true"></div>
+<div class="dg-row">
+<div class="dg-node c-blue h"><i class="dg-n corner">3</i><i class="dg-i i-restore"></i><div class="dg-t"><b>Restore the database</b><small>With SSMS</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-violet h"><i class="dg-n corner">4</i><i class="dg-i i-folder"></i><div class="dg-t"><b>Put the files back</b><small>Those backed up at the same time</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-green h"><i class="dg-n corner">5</i><i class="dg-i i-update"></i><div class="dg-t"><b>If the version differs, update</b><small>php artisan exment:update</small></div></div>
+</div>
+<div class="dg-row">
+<div class="dg-node c-green h"><i class="dg-i i-check"></i><div class="dg-t"><b>Save the log files under another name</b><span class="dg-chips"><span>Good</span></span><small>The current logs are kept</small></div></div>
+<div class="dg-node c-red h"><i class="dg-i i-warn"></i><div class="dg-t"><b>Replace .env as it is</b><span class="dg-chips"><span>Avoid</span></span><small>It holds important settings</small></div></div>
+</div>
+<figcaption>A restore removes the data entered after the backup. Always start with step 1</figcaption>
+</figure>
+
 This is the procedure for restoring a SQL Server backup.  
 Be sure to check that no users are using Exment before you do this.  
 

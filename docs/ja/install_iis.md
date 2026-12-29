@@ -11,6 +11,25 @@ Web サーバーのインストールから始めて、新しい環境を一か�
 5. Composer をインストールする
 6. Exment をダウンロードして、実行の準備をする
 
+<figure class="dg" data-dg="iis_flow" role="group" aria-label="Windows Server に入れる順番と、確かめ方">
+<div class="dg-row">
+<div class="dg-node c-blue h"><i class="dg-n corner">1</i><i class="dg-i i-server"></i><div class="dg-t"><b>IIS の<wbr>インストール</b><small>確かめ方：http://localhost が開く</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-blue h"><i class="dg-n corner">2</i><i class="dg-i i-code"></i><div class="dg-t"><b>PHP の準備</b><small>確かめ方：php -v で、バージョンが出る</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-blue h"><i class="dg-n corner">3</i><i class="dg-i i-data"></i><div class="dg-t"><b>MySQL の<wbr>インストール</b><small>確かめ方：MySQL にログインできる</small></div></div>
+</div>
+<div class="dg-arrow down" aria-hidden="true"></div>
+<div class="dg-row">
+<div class="dg-node c-amber h"><i class="dg-n corner">4</i><i class="dg-i i-gear"></i><div class="dg-t"><b>IIS の準備</b><small>URL Rewrite と、PHP のハンドラー マッピング</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-amber h"><i class="dg-n corner">5</i><i class="dg-i i-puzzle"></i><div class="dg-t"><b>Composer の<wbr>インストール</b><small>確かめ方：最後に Finish の画面が出る</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-violet h main"><i class="dg-n corner">6</i><i class="dg-i i-box"></i><div class="dg-t"><b>Exment の<wbr>インストール</b><small>確かめ方：インストールの画面が開く</small></div></div>
+</div>
+<figcaption style="word-break:keep-all;overflow-wrap:anywhere">1 つ終わるごとに、<wbr>確かめてから次へ進みます</figcaption>
+</figure>
+
 ## 環境
 このページの手順は、次の環境で検証しています。
 - Windows Server 2019 Standard 日本語版
@@ -34,6 +53,12 @@ Windows Server の管理、データベースの作成、コマンドの操作�
 > 作業を始める前に、Windows Server のエクスプローラーで、「ファイル名拡張子」を表示する設定にしておくことをおすすめします
 
 ### Webサーバー（IIS）のインストール
+
+<figure class="dg" data-dg="iis_step1" role="group" aria-label="6 段のうち 1 段め" style="padding:12px 16px">
+<div style="display:flex;gap:4px" aria-hidden="true"><span style="flex:1;height:6px;border-radius:3px;background:#2f74f0;opacity:1"></span><span style="flex:1;height:6px;border-radius:3px;background:#2f74f0;opacity:0.2"></span><span style="flex:1;height:6px;border-radius:3px;background:#2f74f0;opacity:0.2"></span><span style="flex:1;height:6px;border-radius:3px;background:#2f74f0;opacity:0.2"></span><span style="flex:1;height:6px;border-radius:3px;background:#2f74f0;opacity:0.2"></span><span style="flex:1;height:6px;border-radius:3px;background:#2f74f0;opacity:0.2"></span></div>
+<div style="margin-top:8px;font-size:14px;line-height:1.5"><b>1 / 6　IIS</b>　<span style="opacity:.75">次は、PHP</span></div>
+</figure>
+
 サーバーで IIS の機能が有効になっていない場合は、最初に IIS の機能をインストールします。
 1. サーバー マネージャーの \[管理\] から \[役割と機能の追加\] ウィザードを開きます  
    ![役割と機能の追加](img/iis/iis_s01.png)
@@ -50,9 +75,15 @@ Windows Server の管理、データベースの作成、コマンドの操作�
 > Windows 10 にインストールする場合は、\[コントロール パネル\] - \[プログラム\] -\[プログラムと機能\] - \[Windows の機能の有効化または無効化] で「インターネット インフォメーション サービス」を有効にし、\[アプリケーション開発機能\] で「CGI」を有効にしてください。
 
 ### PHP の準備
+
+<figure class="dg" data-dg="iis_step2" role="group" aria-label="6 段のうち 2 段め" style="padding:12px 16px">
+<div style="display:flex;gap:4px" aria-hidden="true"><span style="flex:1;height:6px;border-radius:3px;background:#2f74f0;opacity:1"></span><span style="flex:1;height:6px;border-radius:3px;background:#2f74f0;opacity:1"></span><span style="flex:1;height:6px;border-radius:3px;background:#2f74f0;opacity:0.2"></span><span style="flex:1;height:6px;border-radius:3px;background:#2f74f0;opacity:0.2"></span><span style="flex:1;height:6px;border-radius:3px;background:#2f74f0;opacity:0.2"></span><span style="flex:1;height:6px;border-radius:3px;background:#2f74f0;opacity:0.2"></span></div>
+<div style="margin-top:8px;font-size:14px;line-height:1.5"><b>2 / 6　PHP</b>　<span style="opacity:.75">次は、MySQL</span></div>
+</figure>
+
 PHP をダウンロードしてインストールします
 1. https://windows.php.net/downloads/releases/ を開きます（Windows 用の PHP の ZIP の一覧です）
-2. `php-8.3.xx-nts-Win32-vs16-x64.zip` の ZIP ファイルをダウンロードします（Non Thread Safe の物です。「xx」は、一覧にあるいちばん新しい番号です）。PHP 8.5 以上は選ばないでください。Exment 7.3 はインストールできません  
+2. `php-8.3.xx-nts-Win32-vs16-x64.zip` の ZIP ファイルをダウンロードします（Non Thread Safe のものです。「xx」は、一覧にある最新の番号です）。PHP 8.5 以上は選ばないでください。Exment 7.3 はインストールできません  
    > Windows 10 環境で 32 ビット版 Windows を使用している場合は、`php-8.3.xx-nts-Win32-vs16-x86.zip` をダウンロードしてください
 3. ダウンロードした ZIP ファイルを右クリックしてプロパティを表示し、\[全般\] タブの\[セキュリティ\] にある「ブロックの解除」にチェックを入れて \[OK\] をクリックします  
    ![ブロックの解除](img/iis/iis_s04.png)
@@ -131,6 +162,12 @@ PHP をダウンロードしてインストールします
     ![vc_redist](img/iis/VCredist_01.png)
 
 ### MySQL のインストール
+
+<figure class="dg" data-dg="iis_step3" role="group" aria-label="6 段のうち 3 段め" style="padding:12px 16px">
+<div style="display:flex;gap:4px" aria-hidden="true"><span style="flex:1;height:6px;border-radius:3px;background:#2f74f0;opacity:1"></span><span style="flex:1;height:6px;border-radius:3px;background:#2f74f0;opacity:1"></span><span style="flex:1;height:6px;border-radius:3px;background:#2f74f0;opacity:1"></span><span style="flex:1;height:6px;border-radius:3px;background:#2f74f0;opacity:0.2"></span><span style="flex:1;height:6px;border-radius:3px;background:#2f74f0;opacity:0.2"></span><span style="flex:1;height:6px;border-radius:3px;background:#2f74f0;opacity:0.2"></span></div>
+<div style="margin-top:8px;font-size:14px;line-height:1.5"><b>3 / 6　MySQL</b>　<span style="opacity:.75">次は、IIS の準備</span></div>
+</figure>
+
 Exment で使用する MySQL をインストールし、初期設定を行います  
 ここでは MySQL 8.4.X をインストールしています
 
@@ -214,6 +251,12 @@ Exment で使用する MySQL をインストールし、初期設定を行いま
     ```
 
 ### IIS の準備
+
+<figure class="dg" data-dg="iis_step4" role="group" aria-label="6 段のうち 4 段め" style="padding:12px 16px">
+<div style="display:flex;gap:4px" aria-hidden="true"><span style="flex:1;height:6px;border-radius:3px;background:#2f74f0;opacity:1"></span><span style="flex:1;height:6px;border-radius:3px;background:#2f74f0;opacity:1"></span><span style="flex:1;height:6px;border-radius:3px;background:#2f74f0;opacity:1"></span><span style="flex:1;height:6px;border-radius:3px;background:#2f74f0;opacity:1"></span><span style="flex:1;height:6px;border-radius:3px;background:#2f74f0;opacity:0.2"></span><span style="flex:1;height:6px;border-radius:3px;background:#2f74f0;opacity:0.2"></span></div>
+<div style="margin-top:8px;font-size:14px;line-height:1.5"><b>4 / 6　IIS の準備</b>　<span style="opacity:.75">次は、Composer</span></div>
+</figure>
+
 Exment を実行するために IIS を準備します
 1. URL Rewrite モジュールを導入します。  
    https://www.iis.net/downloads/microsoft/url-rewrite にアクセスし、\[Install this extention\] をクリックします
@@ -242,6 +285,12 @@ Exment を実行するために IIS を準備します
 8. 確認メッセージが表示されたら \[はい\] をクリックします
 
 ### Composer のインストール
+
+<figure class="dg" data-dg="iis_step5" role="group" aria-label="6 段のうち 5 段め" style="padding:12px 16px">
+<div style="display:flex;gap:4px" aria-hidden="true"><span style="flex:1;height:6px;border-radius:3px;background:#2f74f0;opacity:1"></span><span style="flex:1;height:6px;border-radius:3px;background:#2f74f0;opacity:1"></span><span style="flex:1;height:6px;border-radius:3px;background:#2f74f0;opacity:1"></span><span style="flex:1;height:6px;border-radius:3px;background:#2f74f0;opacity:1"></span><span style="flex:1;height:6px;border-radius:3px;background:#2f74f0;opacity:1"></span><span style="flex:1;height:6px;border-radius:3px;background:#2f74f0;opacity:0.2"></span></div>
+<div style="margin-top:8px;font-size:14px;line-height:1.5"><b>5 / 6　Composer</b>　<span style="opacity:.75">次は、Exment</span></div>
+</figure>
+
 Exment に必要な PHP ライブラリー管理ツール (Composer) をインストールします
 1. [Composer のダウンロードページ (https://getcomposer.org/download/)](https://getcomposer.org/download/) にアクセスし、"Download and run Composer-Setup.exe - it will install the latest composer version whenever it is executed" と書かれている部分から Composer-Setup.exe をダウンロードします  
    ![Composerのダウンロードページ](img/iis/iis_composer01.png)
@@ -264,6 +313,42 @@ Exment に必要な PHP ライブラリー管理ツール (Composer) をイン�
     ![Composerのインストール](img/iis/iis_composer09.png)
 
 ### Exment のダウンロードと実行準備
+
+<figure class="dg" data-dg="iis_step6" role="group" aria-label="6 段のうち 6 段め" style="padding:12px 16px">
+<div style="display:flex;gap:4px" aria-hidden="true"><span style="flex:1;height:6px;border-radius:3px;background:#2f74f0;opacity:1"></span><span style="flex:1;height:6px;border-radius:3px;background:#2f74f0;opacity:1"></span><span style="flex:1;height:6px;border-radius:3px;background:#2f74f0;opacity:1"></span><span style="flex:1;height:6px;border-radius:3px;background:#2f74f0;opacity:1"></span><span style="flex:1;height:6px;border-radius:3px;background:#2f74f0;opacity:1"></span><span style="flex:1;height:6px;border-radius:3px;background:#2f74f0;opacity:1"></span></div>
+<div style="margin-top:8px;font-size:14px;line-height:1.5"><b>6 / 6　Exment</b>　<span style="opacity:.75">これで最後です</span></div>
+</figure>
+
+<figure class="dg" data-dg="iis_place" role="group" aria-label="Exment のフォルダーを置く場所（IIS）">
+<div class="dg-row">
+<div class="dg-group c-green"><div class="dg-title"><i class="dg-i i-check"></i>よい置き方</div>
+<div class="dg-node c-green main"><i class="dg-i i-folder"></i><div class="dg-t"><b>C:\exment</b><small>IIS の仮想ディレクトリに、中の public だけを指定する</small></div></div>
+<div class="dg-arrow down" aria-hidden="true"></div>
+<div class="dg-node c-green"><i class="dg-i i-lock"></i><div class="dg-t"><b>設定ファイルは、外から見えない</b><small>はじめに開く URL：http://localhost/<wbr>exment/admin</small></div></div>
+</div>
+<div class="dg-group c-red"><div class="dg-title"><i class="dg-i i-warn"></i>よくない置き方</div>
+<div class="dg-node c-red"><i class="dg-i i-folder"></i><div class="dg-t"><b>inetpub\wwwroot の直下</b><small>フォルダーの中身が、外から見える</small></div></div>
+<div class="dg-arrow down" aria-hidden="true"></div>
+<div class="dg-node c-red"><i class="dg-i i-warn"></i><div class="dg-t"><b>設定ファイルが、外から見えてしまう</b><small>データベースの設定値や、メールのパスワードなど</small></div></div>
+</div>
+</div>
+<figcaption style="word-break:keep-all;overflow-wrap:anywhere">ZIP を展開する場所を、<wbr>はじめに決めておきます</figcaption>
+</figure>
+
+<figure class="dg" data-dg="iis_perm" role="group" aria-label="書き込みの権限を変える順番">
+<div class="dg-row">
+<div class="dg-node c-amber h"><i class="dg-n corner">1</i><i class="dg-i i-folder"></i><div class="dg-t"><b>exment フォルダーに<wbr>権限を付ける</b><small>IIS_IUSRS に「書き込み」を許可する</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-violet h"><i class="dg-n corner">2</i><i class="dg-i i-window"></i><div class="dg-t"><b>画面で<wbr>インストール</b><small>ブラウザーで行う</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-amber h main"><i class="dg-n corner">3</i><i class="dg-i i-lock"></i><div class="dg-t"><b>exment フォルダーから<wbr>権限を外す</b><small>「書き込み」の許可を外す</small></div></div>
+</div>
+<div class="dg-arrow down" aria-hidden="true"></div>
+<div class="dg-row">
+<div class="dg-node c-green h"><i class="dg-n corner">4</i><i class="dg-i i-check"></i><div class="dg-t"><b>必要な所だけに、権限を付ける</b><small>storage と bootstrap/cache</small><small>アップロードの一時フォルダー<wbr>（例：C:\Temp）</small></div></div>
+</div>
+<figcaption style="word-break:keep-all;overflow-wrap:anywhere">インストールのあとに、<wbr>書き込める所をせまくします。<wbr>ほかに必要な所は、<wbr>下の手順の表にあります</figcaption>
+</figure>
 
 1. Exment のインストール手順のページ ([https://exment.net/docs/#/ja/quickstart](https://exment.net/docs/#/ja/quickstart)) から Exment zipファイル (exment.zip) をダウンロードします
 2. ダウンロードした ZIP ファイルを右クリックしてプロパティを表示し、\[全般\] タブの\[セキュリティ\] にある「ブロックの解除」にチェックを入れて \[OK\] をクリックします  
@@ -433,7 +518,7 @@ PHP のバージョンを変えるときは、次の手順でバージョンア�
 - 新しい PHP をダウンロードします。  
 
    1. https://windows.php.net/downloads/releases/ を開きます（Windows 用の PHP の ZIP の一覧です）
-   2. `php-8.3.xx-nts-Win32-vs16-x64.zip` の ZIP ファイルをダウンロードします（Non Thread Safe の物です。「xx」は、一覧にあるいちばん新しい番号です）。PHP 8.5 以上は選ばないでください。Exment 7.3 はインストールできません  
+   2. `php-8.3.xx-nts-Win32-vs16-x64.zip` の ZIP ファイルをダウンロードします（Non Thread Safe のものです。「xx」は、一覧にある最新の番号です）。PHP 8.5 以上は選ばないでください。Exment 7.3 はインストールできません  
       > Windows 10 環境で 32 ビット版 Windows を使用している場合は、`php-8.3.xx-nts-Win32-vs16-x86.zip` をダウンロードしてください
    3. ZIP ファイルの内容を、以前の PHP と同じパスに展開します。  
    ※ 環境変数で PATH が通っていることが前提です。  

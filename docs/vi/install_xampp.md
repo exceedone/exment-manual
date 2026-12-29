@@ -14,6 +14,23 @@ Tiến hành theo thứ tự sau.
 4. Tạo URL cho Exment (thiết lập subdomain)
 5. Cài Exment
 
+<figure class="dg" data-dg="xw_flow" role="group" aria-label="Thứ tự tạo môi trường bằng XAMPP">
+<div class="dg-row">
+<div class="dg-node c-blue h"><i class="dg-n corner">1</i><i class="dg-i i-download"></i><div class="dg-t"><b>Cài XAMPP</b><small>Chạy Apache và MySQL</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-blue h"><i class="dg-n corner">2</i><i class="dg-i i-terminal"></i><div class="dg-t"><b>Thiết lập lệnh mysql</b><small>Thêm vào biến môi trường Path</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-blue h"><i class="dg-n corner">3</i><i class="dg-i i-data"></i><div class="dg-t"><b>Tạo cơ sở dữ liệu</b><small>Trên màn hình phpMyAdmin</small></div></div>
+</div>
+<div class="dg-arrow down" aria-hidden="true"></div>
+<div class="dg-row">
+<div class="dg-node c-amber h main"><i class="dg-n corner">4</i><i class="dg-i i-link"></i><div class="dg-t"><b>Thiết lập URL cho Exment</b><small>Thiết lập subdomain</small><small>Mở bằng http://exment.localapp</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-violet h"><i class="dg-n corner">5</i><i class="dg-i i-box"></i><div class="dg-t"><b>Cài Exment</b><small>Loại cơ sở dữ liệu: MariaDB</small></div></div>
+</div>
+<figcaption>XAMPP là môi trường để dùng thử trên máy tính Windows. Không dùng cho môi trường chạy thật</figcaption>
+</figure>
+
 ### Các bước cài đặt XAMPP
 1. Tải XAMPP từ trang sau.  
 [Tải XAMPP](https://www.apachefriends.org/jp/download.html)
@@ -98,6 +115,22 @@ EXMENT_MYSQL_BIN_DIR="C:/xampp/mysql/bin"
 Với thiết lập thông thường, đặt các tệp dự án của Exment vào trong thư mục "C:\xampp\htdocs" là dùng được Exment.  
 Tuy nhiên, nếu để như vậy thì có vấn đề lớn: ví dụ khi mở URL [http://localhost/exment/.env](http://localhost/exment/.env), tệp thiết lập có chứa thông tin cơ sở dữ liệu sẽ hiển thị trên màn hình.  
 Vì vậy, chúng tôi đặc biệt khuyến nghị thiết lập để vấn đề này không xảy ra. Hãy thiết lập theo các bước sau.
+
+<figure class="dg" data-dg="xw_folder" role="group" aria-label="Nơi đặt thư mục Exment">
+<div class="dg-row">
+<div class="dg-group c-green"><div class="dg-title"><i class="dg-i i-check"></i>Nên</div>
+<div class="dg-node c-green main"><i class="dg-i i-folder"></i><div class="dg-t"><b>C:\xampp\local\<wbr>exment</b><small>Chỉ thư mục public bên trong được công khai</small></div></div>
+<div class="dg-arrow down" aria-hidden="true"></div>
+<div class="dg-node c-green"><i class="dg-i i-lock"></i><div class="dg-t"><b>Không xem được tệp cấu hình trên trình duyệt</b><small>Mở bằng http://exment.localapp</small></div></div>
+</div>
+<div class="dg-group c-red"><div class="dg-title"><i class="dg-i i-warn"></i>Không nên</div>
+<div class="dg-node c-red"><i class="dg-i i-folder"></i><div class="dg-t"><b>C:\xampp\htdocs\<wbr>exment</b><small>Toàn bộ nội dung thư mục bị công khai</small></div></div>
+<div class="dg-arrow down" aria-hidden="true"></div>
+<div class="dg-node c-red"><i class="dg-i i-warn"></i><div class="dg-t"><b>Xem được tệp cấu hình trên trình duyệt</b><small>Có thông tin cơ sở dữ liệu (.env)</small></div></div>
+</div>
+</div>
+<figcaption>Đặt Exment ngoài htdocs và chỉ công khai thư mục public</figcaption>
+</figure>
 
 1. Tạo thư mục "local" trong thư mục "C:\xampp".  
 ![Thiết lập subdomain](../img/xampp/subdomain1.png)

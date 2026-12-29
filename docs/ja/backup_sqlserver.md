@@ -14,6 +14,23 @@ SQL Server を使用している場合は、Exment の画面からバックア�
 - ログファイル
 - 設定ファイル
 
+<figure class="dg" data-dg="bsql_what" role="group" aria-label="SQL Server のときに、バックアップする物">
+<div class="dg-row">
+<div class="dg-group c-blue"><div class="dg-title"><i class="dg-i i-data"></i>1. データベース</div>
+<div class="dg-node c-blue"><i class="dg-i i-window"></i><div class="dg-t"><b>SSMS でバックアップする</b><small>Exment の画面からは実行できない</small></div></div>
+<div class="dg-arrow down" aria-hidden="true"></div>
+<div class="dg-node c-green"><i class="dg-i i-file"></i><div class="dg-t"><b>.bak ファイル</b><small>作成されたことを確認する</small></div></div>
+</div>
+<div class="dg-group c-violet"><div class="dg-title"><i class="dg-i i-folder"></i>2. ファイル</div>
+<div class="dg-node c-violet"><i class="dg-i i-folder"></i><div class="dg-t"><b>フォルダーごとコピーする</b><small>添付ファイル・プラグイン</small><small>ログ・設定・.env</small></div></div>
+<div class="dg-arrow down" aria-hidden="true"></div>
+<div class="dg-node c-green"><i class="dg-i i-download"></i><div class="dg-t"><b>別のフォルダーや外部メディア</b><small>エクスプローラーなどで</small></div></div>
+</div>
+</div>
+<div class="dg-foot box" style="word-break:keep-all;overflow-wrap:anywhere">添付ファイルとプラグインは、<wbr>データベースのデータと対応しています。<wbr>2 つを、<wbr>同じタイミングで取ってください。</div>
+<figcaption style="word-break:keep-all;overflow-wrap:anywhere">データベースとファイルの、<wbr>両方が必要です</figcaption>
+</figure>
+
 ## データベースのバックアップ
 SQL Server のバックアップを作成する手順です。  
 任意のタイミングで実行してください。  
@@ -51,6 +68,28 @@ SQL Server のバックアップを作成する手順です。
 **※.env ファイルには、Laravel の重要な設定が含まれています。バックアップしておくことをおすすめします。ただし、リストアのときに、そのまま上書きしないでください**。
 
 ## データベースのリストア
+
+<figure class="dg" data-dg="bsql_restore" role="group" aria-label="リストアの順番">
+<div class="dg-row">
+<div class="dg-node c-red h main"><i class="dg-n corner">1</i><i class="dg-i i-data"></i><div class="dg-t"><b>今の状態をバックアップする</b><small>データベースとファイルを、別の名前で</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-amber h"><i class="dg-n corner">2</i><i class="dg-i i-check"></i><div class="dg-t"><b>ファイルの名前と日付を確認する</b><small>使用している人がいないことも</small></div></div>
+</div>
+<div class="dg-arrow down" aria-hidden="true"></div>
+<div class="dg-row">
+<div class="dg-node c-blue h"><i class="dg-n corner">3</i><i class="dg-i i-restore"></i><div class="dg-t"><b>データベースを復元する</b><small>SSMS で</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-violet h"><i class="dg-n corner">4</i><i class="dg-i i-folder"></i><div class="dg-t"><b>ファイルを元に戻す</b><small>同じタイミングで取ったもの</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-green h"><i class="dg-n corner">5</i><i class="dg-i i-update"></i><div class="dg-t"><b>バージョンがちがうときは更新する</b><small>php artisan exment:update</small></div></div>
+</div>
+<div class="dg-row">
+<div class="dg-node c-green h"><i class="dg-i i-check"></i><div class="dg-t"><b>ログファイルは、別の名前で保存する</b><span class="dg-chips"><span>よい</span></span><small>今のログが残る</small></div></div>
+<div class="dg-node c-red h"><i class="dg-i i-warn"></i><div class="dg-t"><b>.env を、そのまま上書きする</b><span class="dg-chips"><span>よくない</span></span><small>重要な設定が入っているため</small></div></div>
+</div>
+<figcaption style="word-break:keep-all;overflow-wrap:anywhere">リストアすると、<wbr>バックアップのあとに入れたデータは、<wbr>なくなります。<wbr>必ず 1 から始めます</figcaption>
+</figure>
+
 SQL Server のバックアップからデータベースを復元する手順です。  
 Exment を使用しているユーザーがいないことを確認してから実行してください。  
 
@@ -112,7 +151,7 @@ php artisan exment:update
 ~~~
 
 ## データのアーカイブを使わないでください（SQL Server）
-いまの版では、データベースに SQL Server をお使いの場合、［データのアーカイブ］で保存したデータを元に戻せません。**直した版が出るまで、アーカイブを使わないでください。** データはアーカイブのファイルに残っています。「アーカイブのファイルが見つかりません。」と表示されても、ファイルは残っています。あとの版で直す予定です。直した版に上げると、いまあるアーカイブのファイルから戻せます。
+現在のバージョンでは、データベースに SQL Server をお使いの場合、［データのアーカイブ］で保存したデータを元に戻せません。**修正したバージョンが出るまで、アーカイブを使わないでください。** データはアーカイブのファイルに残っています。「アーカイブのファイルが見つかりません。」と表示されても、ファイルは残っています。今後のバージョンで修正する予定です。修正したバージョンにアップデートすると、今あるアーカイブのファイルから戻せます。
 
 - 「自動でアーカイブ（日より古い）」の日数を、すべての対象で空にして、［保存］を押してください。テーブルのデータは、一覧の［設定を変更］を開いて空にし、［保存］を押します。日数が残っていると、毎晩アーカイブします。
 - もう作ったアーカイブは、消さずに取っておいてください。［ゴミ箱へ］にも入れないでください。ゴミ箱に入れてあるものは、「完全に削除される日」の前に［ゴミ箱から戻す］を押してください。

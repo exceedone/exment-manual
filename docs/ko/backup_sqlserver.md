@@ -14,6 +14,23 @@ SQL Server를 쓰고 있을 때는 Exment 화면에서 백업/복원을 할 수 
 - 로그 파일
 - 설정 파일
 
+<figure class="dg" data-dg="bsql_what" role="group" aria-label="SQL Server일 때 백업할 것">
+<div class="dg-row">
+<div class="dg-group c-blue"><div class="dg-title"><i class="dg-i i-data"></i>1. 데이터베이스</div>
+<div class="dg-node c-blue"><i class="dg-i i-window"></i><div class="dg-t"><b>SSMS로 백업한다</b><small>Exment 화면에서는 실행할 수 없다</small></div></div>
+<div class="dg-arrow down" aria-hidden="true"></div>
+<div class="dg-node c-green"><i class="dg-i i-file"></i><div class="dg-t"><b>.bak 파일</b><small>만들어졌는지 확인한다</small></div></div>
+</div>
+<div class="dg-group c-violet"><div class="dg-title"><i class="dg-i i-folder"></i>2. 파일</div>
+<div class="dg-node c-violet"><i class="dg-i i-folder"></i><div class="dg-t"><b>폴더째 복사한다</b><small>첨부 파일, 플러그인</small><small>로그, 설정, .env</small></div></div>
+<div class="dg-arrow down" aria-hidden="true"></div>
+<div class="dg-node c-green"><i class="dg-i i-download"></i><div class="dg-t"><b>다른 폴더나 외부 미디어</b><small>탐색기 등으로</small></div></div>
+</div>
+</div>
+<div class="dg-foot box" style="word-break:keep-all">첨부 파일과 플러그인은 데이터베이스의 데이터와 짝을 이룹니다. 두 가지를 같은 시점에 백업하십시오.</div>
+<figcaption style="word-break:keep-all">데이터베이스와 파일이 모두 필요합니다</figcaption>
+</figure>
+
 ## 데이터베이스의 백업
 SQL Server의 백업을 받는 절차입니다.  
 원하는 때에 실행하십시오.  
@@ -51,6 +68,28 @@ SQL Server의 백업을 받는 절차입니다.
 **※.env 파일은 Laravel의 중요한 설정이 들어 있는 파일입니다. 백업해 두는 것을 권장합니다. 다만 복원할 때 그대로 바꿔 넣지 마십시오**.
 
 ## 데이터베이스의 복원
+
+<figure class="dg" data-dg="bsql_restore" role="group" aria-label="복원 순서">
+<div class="dg-row">
+<div class="dg-node c-red h main"><i class="dg-n corner">1</i><i class="dg-i i-data"></i><div class="dg-t"><b>지금 상태를 백업한다</b><small>데이터베이스와 파일을 다른 이름으로</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-amber h"><i class="dg-n corner">2</i><i class="dg-i i-check"></i><div class="dg-t"><b>파일의 이름과 날짜를 확인한다</b><small>사용 중인 사람이 없는지도</small></div></div>
+</div>
+<div class="dg-arrow down" aria-hidden="true"></div>
+<div class="dg-row">
+<div class="dg-node c-blue h"><i class="dg-n corner">3</i><i class="dg-i i-restore"></i><div class="dg-t"><b>데이터베이스를 복원한다</b><small>SSMS로</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-violet h"><i class="dg-n corner">4</i><i class="dg-i i-folder"></i><div class="dg-t"><b>파일을 원래 자리로 되돌린다</b><small>같은 시점에 백업한 것</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-green h"><i class="dg-n corner">5</i><i class="dg-i i-update"></i><div class="dg-t"><b>버전이 다르면 업데이트한다</b><small>php artisan exment:update</small></div></div>
+</div>
+<div class="dg-row">
+<div class="dg-node c-green h"><i class="dg-i i-check"></i><div class="dg-t"><b>로그 파일은 다른 이름으로 저장한다</b><span class="dg-chips"><span>좋은 예</span></span><small>지금 로그가 남는다</small></div></div>
+<div class="dg-node c-red h"><i class="dg-i i-warn"></i><div class="dg-t"><b>.env를 그대로 덮어쓴다</b><span class="dg-chips"><span>나쁜 예</span></span><small>중요한 설정이 들어 있기 때문</small></div></div>
+</div>
+<figcaption style="word-break:keep-all">복원하면 백업한 뒤에 입력한 데이터는 없어집니다. 반드시 1부터 시작합니다</figcaption>
+</figure>
+
 SQL Server의 백업을 원래대로 되돌리는 절차입니다.  
 반드시 Exment를 쓰고 있는 사용자가 없는 것을 확인한 다음에 하십시오.  
 

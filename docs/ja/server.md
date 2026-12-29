@@ -27,7 +27,7 @@ Exment を入れる前に用意する、Web サーバーとデータベースの
 <figcaption style="word-break:keep-all;overflow-wrap:anywhere">Web サーバー、<wbr>composer、<wbr>データベースの<wbr>順に<wbr>用意し、<wbr>Exment を<wbr>入れて、<wbr>動くかを<wbr>確かめる</figcaption>
 </figure>
 
-必要な PHP・データベースの版は、下の「[動作環境](/ja/server?id=動作環境)」にあります。
+必要な PHP・データベースのバージョンは、下の「[動作環境](/ja/server?id=動作環境)」にあります。
 
 - <span class="red bold">※インストール手順やサーバー構築についての個別のお問い合わせは、お受けしていません。個別の対応が必要なときは、有償のサポートをご利用ください。</span>
 - 下の一覧にない環境のマニュアルは、ご用意していません。ご了承ください。
@@ -127,7 +127,7 @@ Exment を使うには、Web サーバーに composer を入れる必要があ�
 - [Linux版 解説サイト](https://weblabo.oscasierra.net/php-composer-centos-install/)
 - [Mac版 解説サイト](https://weblabo.oscasierra.net/php-composer-macos-homebrew-install/)
 
-※レンタルサーバーで[かんたんインストール（レンタルサーバー）](/ja/install_rental_easy)を使うときは、composer は要りません。
+※レンタルサーバーで[かんたんインストール（レンタルサーバー）](/ja/install_rental_easy)を使うときは、composer は不要です。
 
 ## データベース
 Exment のデータベースには、次のどれかが必要です。
@@ -170,7 +170,7 @@ GRANT ALL PRIVILEGES ON exment_database.* TO 'exment_user'@'localhost';
     - <span class="red bold">PHP 8.2 のセキュリティサポートは 2026 年 12 月 31 日に終了します。</span>PHP 8.3 以上（8.4 を推奨）への更新をお願いします。Exment 7.3.x は、PHP 8.3・8.4 で動作を確認しています。7.3.x は、PHP 8.5 ではインストールできません。
     - PHP を更新したあとは、Exment のフォルダーで `composer install` を実行し、画面が表示されることを確認してください。
     - 今後の大きなバージョンでは、PHP 8.3 以上が必要になる予定です。新しくサーバーを用意するときは、PHP 8.3 以上を選んでください。
-- Laravel 12.X（Exment 7.0.0 から、Laravel の版が 12.X になりました）
+- Laravel 12.X（Exment 7.0.0 から、Laravel のバージョンが 12.X になりました）
 - ※Exment v6.x の場合は、PHP 8.2、Laravel 10.X です。
 - データベース：以下のいずれか
     - MySQL 8.0以上
@@ -274,7 +274,7 @@ php artisan exment:checkrequire
 | --- | --- |
 | 画面に `.env` の中身や、ファイルの一覧が出てしまう | Web サーバーの公開フォルダー（ドキュメントルート）を、Exment の `public` にしてください |
 | 書き込めないというエラーが出る | 上の[ファイルパーミッション設定](/ja/server?id=ファイルパーミッション設定)。`exment:setup-dir` で直せます |
-| コマンドの PHP と画面の PHP の版がちがう | [PHP のバージョン](/ja/server?id=php-のバージョン)。レンタルサーバーでは、PHP の場所を全部書いて動かします |
+| コマンドの PHP と画面の PHP のバージョンがちがう | [PHP のバージョン](/ja/server?id=php-のバージョン)。レンタルサーバーでは、PHP の場所を全部書いて動かします |
 | データベースにつながらない | ホスト名・ポート・ユーザーの権限。MariaDB を使うときは、データベースの種類に「MariaDB」を選びます |
 
 ## 次のページ

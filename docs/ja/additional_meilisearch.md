@@ -134,7 +134,7 @@ docker compose -f docker-compose.yml -f docker-compose.mysql.yml -f docker-compo
 docker compose -f docker-compose.yml -f docker-compose.mysql.yml -f docker-compose.meilisearch.yml exec -u www-data php php artisan exment:meili-setup
 ```
 
-> 起動の直後に `exment:meili-setup` を実行すると、MySQL がまだ起動しておらず「Connection refused」になることがあります。Exment v7.3.4 以降は、最大 60 秒待ちます（`--wait-db` で変更できます）。それより前の版では、30 秒ほど待ってから実行してください。
+> 起動の直後に `exment:meili-setup` を実行すると、MySQL がまだ起動しておらず「Connection refused」になることがあります。Exment v7.3.4 以降は、最大 60 秒待ちます（`--wait-db` で変更できます）。それより前のバージョンでは、30 秒ほど待ってから実行してください。
 
 ### Exmentの設定だけを行う場合
 Meilisearchがすでに動作している場合(別のサーバーに用意した場合など)は、Exmentのフォルダーで以下のコマンドを実行します。手で入れる場合の「[2. Exmentの設定](#_2-exmentの設定)」をまとめて実行します。

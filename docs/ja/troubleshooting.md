@@ -3,9 +3,9 @@ Exmentのインストールやアップデート、操作で、よくある質�
 まず下の「[症状から探す](?id=症状から探す)」をご覧ください。当てはまるものがないときは、「[ログファイル](?id=ログファイル)」でエラーの内容を確認します。  
 内容は随時更新していきます。  
 
-<div><figure class="dg" data-dg="troubleshooting" role="group" aria-label="困ったときの調べ方。1 画面のメッセージを写す、2 ログファイルを見る、3 早見表でメッセージを探す、4 直らないときは相談する。">
+<div><figure class="dg" data-dg="troubleshooting" role="group" aria-label="困ったときの調べ方。1 画面のメッセージをコピーする、2 ログファイルを見る、3 早見表でメッセージを探す、4 直らないときは相談する。">
 <div class="dg-row">
-<div class="dg-node c-blue"><i class="dg-n corner">1</i><i class="dg-i i-window"></i><div class="dg-t"><b>画面のメッセージを写す</b><small>エラーの文・開いていた URL・直前にした操作</small></div></div>
+<div class="dg-node c-blue"><i class="dg-n corner">1</i><i class="dg-i i-window"></i><div class="dg-t"><b>画面のメッセージをコピーする</b><small>エラーの文・開いていた URL・直前にした操作</small></div></div>
 <div class="dg-arrow" aria-hidden="true"></div>
 <div class="dg-node c-blue"><i class="dg-n corner">2</i><i class="dg-i i-file"></i><div class="dg-t"><b>ログファイルを見る</b><small>storage/logs/laravel.log のいちばん下（新しい記録）</small></div></div>
 </div>
@@ -274,7 +274,7 @@ UPDATE `systems` SET `system_value` = '1' WHERE `systems`.`system_name` = 'api_a
 この場合、表示されたPHPの拡張機能(php extension)を有効にしてください。
 #### Linuxの場合
 ~~~
-# Ubuntu server（使っている PHP の版に合わせてください。例：PHP 8.3）
+# Ubuntu server（使っている PHP のバージョンに合わせてください。例：PHP 8.3）
 sudo apt-get install php8.3-gd php8.3-zip
 
 # Centos server

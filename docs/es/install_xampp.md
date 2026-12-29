@@ -14,6 +14,23 @@ Siga este orden.
 4. Crear la URL para Exment (configuración del subdominio)
 5. Instalar Exment
 
+<figure class="dg" data-dg="xw_flow" role="group" aria-label="Orden para montar el entorno con XAMPP">
+<div class="dg-row">
+<div class="dg-node c-blue h"><i class="dg-n corner">1</i><i class="dg-i i-download"></i><div class="dg-t"><b>Instalar XAMPP</b><small>Iniciar Apache y MySQL</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-blue h"><i class="dg-n corner">2</i><i class="dg-i i-terminal"></i><div class="dg-t"><b>Configurar el comando mysql</b><small>Añadirlo a la variable de entorno Path</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-blue h"><i class="dg-n corner">3</i><i class="dg-i i-data"></i><div class="dg-t"><b>Crear la base de datos</b><small>En la pantalla de phpMyAdmin</small></div></div>
+</div>
+<div class="dg-arrow down" aria-hidden="true"></div>
+<div class="dg-row">
+<div class="dg-node c-amber h main"><i class="dg-n corner">4</i><i class="dg-i i-link"></i><div class="dg-t"><b>Configurar la URL de Exment</b><small>Configuración del subdominio</small><small>Se abre en http://exment.localapp</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-violet h"><i class="dg-n corner">5</i><i class="dg-i i-box"></i><div class="dg-t"><b>Instalar Exment</b><small>Tipo de base de datos: MariaDB</small></div></div>
+</div>
+<figcaption>XAMPP sirve para probar Exment en un PC con Windows. No lo use en producción</figcaption>
+</figure>
+
 ### Pasos de instalación de XAMPP
 1. Descargue XAMPP desde el siguiente sitio.  
 [Descarga de XAMPP](https://www.apachefriends.org/jp/download.html)
@@ -98,6 +115,22 @@ Con esto, la base de datos está creada.
 Con la configuración normal, si coloca los archivos del proyecto de Exment en la carpeta "C:\xampp\htdocs", puede usar Exment.  
 Pero así hay problemas graves. Por ejemplo, al abrir la URL [http://localhost/exment/.env](http://localhost/exment/.env), se muestra en pantalla el archivo de configuración, que contiene la información de la base de datos.  
 Por eso recomendamos encarecidamente una configuración que evita este problema. Configúrela con los siguientes pasos.
+
+<figure class="dg" data-dg="xw_folder" role="group" aria-label="Dónde colocar la carpeta de Exment">
+<div class="dg-row">
+<div class="dg-group c-green"><div class="dg-title"><i class="dg-i i-check"></i>Correcto</div>
+<div class="dg-node c-green main"><i class="dg-i i-folder"></i><div class="dg-t"><b>C:\xampp\local\<wbr>exment</b><small>Solo se publica la carpeta public que contiene</small></div></div>
+<div class="dg-arrow down" aria-hidden="true"></div>
+<div class="dg-node c-green"><i class="dg-i i-lock"></i><div class="dg-t"><b>El archivo de configuración no se ve en el navegador</b><small>Se abre en http://exment.localapp</small></div></div>
+</div>
+<div class="dg-group c-red"><div class="dg-title"><i class="dg-i i-warn"></i>Evitar</div>
+<div class="dg-node c-red"><i class="dg-i i-folder"></i><div class="dg-t"><b>C:\xampp\htdocs\<wbr>exment</b><small>Se publica todo el contenido de la carpeta</small></div></div>
+<div class="dg-arrow down" aria-hidden="true"></div>
+<div class="dg-node c-red"><i class="dg-i i-warn"></i><div class="dg-t"><b>El archivo de configuración se ve en el navegador</b><small>Contiene los datos de la base de datos (.env)</small></div></div>
+</div>
+</div>
+<figcaption>Coloque Exment fuera de htdocs y publique solo la carpeta public</figcaption>
+</figure>
 
 1. Cree la carpeta «local» en la carpeta «C:\xampp».  
 ![Configuración del subdominio](../img/xampp/subdomain1.png)

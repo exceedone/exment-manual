@@ -1,6 +1,6 @@
 # PHP 설정값 변경
 
-PHP의 설정값을 바꾸는 절차입니다. 다음 4가지를 바꿀 수 있습니다.
+PHP의 설정값을 바꾸는 절차입니다. 다음 5가지를 바꿀 수 있습니다.
 
 | 설정 | 바꾸면 어떻게 되는가 |
 | ---- | ---- |
@@ -8,6 +8,7 @@ PHP의 설정값을 바꾸는 절차입니다. 다음 4가지를 바꿀 수 있�
 | 메모리 양 변경 | Exment(PHP)가 쓰는 메모리의 양이 바뀝니다 |
 | 타임아웃 시간 변경 | 시간이 걸리는 처리가 도중에 잘 멈추지 않게 됩니다 |
 | 한 번에 POST할 수 있는 상한 수 | 항목이 많은 화면에서도 저장할 수 있게 됩니다 |
+| 한 번에 저장할 수 있는 파일의 수 | 파일이 많은 폼에서도 모든 파일이 저장됩니다 |
 
 바꾸는 방법은 아래의 "[설정 방법](/ko/additional_php_ini?id=설정-방법)"을 참조하십시오.
 
@@ -19,6 +20,9 @@ PHP의 설정값을 바꾸는 절차입니다. 다음 4가지를 바꿀 수 있�
 </div>
 <div class="dg-row">
 <div class="dg-node c-amber h"><i class="dg-i i-form"></i><div class="dg-t"><b>항목이 많은 화면에서 저장이 올바르게 되지 않는다</b><span class="dg-chips"><span>max_input_vars</span></span><small>한 번에 보낼 수 있는 항목의 수</small></div></div>
+<div class="dg-node c-amber h"><i class="dg-i i-file"></i><div class="dg-t"><b>첨부한 많은 파일 중 일부가 저장되지 않는다</b><span class="dg-chips"><span>max_file_uploads</span></span><small>한 번에 저장할 수 있는 수. 초기값은 20</small></div></div>
+</div>
+<div class="dg-row">
 <div class="dg-node c-amber h"><i class="dg-i i-server"></i><div class="dg-t"><b>PHP가 쓰는 메모리를 늘리고 싶다</b><span class="dg-chips"><span>memory_limit</span></span><small>너무 크게 하면 서버의 동작에 영향을 줄 수 있다</small></div></div>
 </div>
 <figcaption style="word-break:keep-all">곤란한 점에 맞는 설정만 바꿉니다. 바꾼 뒤에는 서버를 다시 시작합니다</figcaption>
@@ -46,6 +50,12 @@ PHP의 타임아웃 시간(처리를 중단할 때까지의 시간)을 바꿉니
 - 워크플로 이용 설정에서 테이블 수와 워크플로 수가 많을 때
 - 사용자 정의 폼 설정 화면에서 등록할 열 항목이 매우 많을 때
 - 사용자 정의 데이터 입력 화면에서 항목이 매우 많을 때
+
+#### 한 번에 저장할 수 있는 파일의 수
+한 번 저장할 때 보낼 수 있는 파일의 수를 정합니다(`max_file_uploads`).
+PHP의 초기값은 20입니다. 한 번 저장할 때 20개를 넘는 파일을 보내면 PHP가 21번째부터의 파일을 받지 않아서 저장되지 않습니다.
+파일 열이 많은 폼이나, 파일이 있는 상세 행(자식 테이블)이 많은 폼에서 한 번에 많은 파일을 첨부할 때는 이 값을 크게 하십시오(예: 100).
+※한 번 저장할 때 보내는 파일은 모두 합쳐서 "파일 업로드 최대 크기 변경"의 `post_max_size` 안에 들어가야 합니다.
 
 
 
@@ -95,6 +105,11 @@ memory_limit=512M
 max_execution_time=240
 
 
+; 한 번에 저장할 수 있는 파일의 수 변경
+;100개로 바꾸는 경우
+max_file_uploads=100
+
+
 ; 한 번에 POST할 수 있는 상한 수 변경
 ;10000건으로 바꾸는 경우
 max_input_vars=10000
@@ -128,6 +143,11 @@ php_value memory_limit 512M
 ### 타임아웃 시간 변경
 #240초로 바꾸는 경우
 php_value max_execution_time 240
+
+
+### 한 번에 저장할 수 있는 파일의 수 변경
+#100개로 바꾸는 경우
+php_value max_file_uploads 100
 
 
 ### 한 번에 POST할 수 있는 상한 수 변경
