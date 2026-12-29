@@ -2,11 +2,23 @@
 
 Arrange custom table data on a page and print a PDF. For example, show one row per order line and calculate separate totals for sales and payments. Existing [document layouts](/document_layout) continue to work.
 
+Keep using existing layouts without migration. Use Report designer when you want to arrange fields on the page and repeat details from several tables.
+
 ## Access
 
 An administrator enables Report designer in [feature management](/feature) and selects the role groups that can use it. It is off by default. Check read and export access to the source and each related table. Designers also need permission to manage system views on the source table.
 
 Under Reports, set role groups separately for viewing, using data sources, creating, editing, deleting, publishing, duplicating, printing, batch export, scheduling, output history and template export. Allow viewing, data sources and printing for print operators. Add batch export for multiple records and scheduling for jobs. Opening a draft requires editing. Designers can read the definition in their browser. Keep sensitive information out of fixed text and images.
+
+### Check access as a print operator
+
+1. In feature management, restrict Report designer to the print operators’ role group and save. This restriction also applies to every individual operation.
+2. Sign in as a non-administrator in that group and print a published report. For example, suppose each of 100 source records has one matching record, but the operator can read only ten matches.
+3. When keeping all source rows, check that counting the matched IDs gives 10 and counting the source IDs gives 100. Amounts from the other 90 matches must also be absent from totals.
+
+### Server setup
+
+For Japanese text, set `EXMENT_DOCUMENT_FONT_FILE` to a TrueType font licensed for embedding and refresh the configuration cache. Only PDF backgrounds require running `composer require setasign/fpdi:^2.6.12` in the application directory. Scheduled output requires the Laravel scheduler and writable private storage.
 
 ## Print order lines
 
