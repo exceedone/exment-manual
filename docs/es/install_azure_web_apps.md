@@ -28,7 +28,7 @@ El procedimiento general es el siguiente.
 <div class="dg-node c-blue h main"><i class="dg-i i-window"></i><div class="dg-t"><b>Exment</b><small>Funciona con nginx y PHP</small></div></div>
 <div class="dg-row">
 <div class="dg-node c-blue"><i class="dg-i i-file"></i><div class="dg-t"><b>Carpeta /home</b><small>Contiene Exment y los archivos adjuntos</small><small>Se conserva tras reiniciar</small></div></div>
-<div class="dg-node c-violet"><i class="dg-i i-clock"></i><div class="dg-t"><b>Programación de tareas</b><small>Configurar WebJobs para llamarlas cada minuto</small></div></div>
+<div class="dg-node c-violet"><i class="dg-i i-clock"></i><div class="dg-t"><b>Programación de tareas</b><small>Configurar WebJobs para llamarla cada minuto</small></div></div>
 </div>
 </div>
 <div class="dg-arrow down" aria-hidden="true"></div>
