@@ -171,6 +171,7 @@ php artisan exment:update
 **租用服务器（Xserver 等）时**
 
 - 在 Xserver 上，请执行 `composer update --ignore-platform-reqs` 来代替 `composer update`。因为 Xserver 一开始没有安装 PHP 的 Sodium 扩展（无论如何都想安装时，请咨询 Xserver 的支持）。
+- 在 Sakura Internet 上，请执行 `nice -n 20 composer update --ignore-platform-req=ext-sodium` 来代替 `composer update`。因为 Sakura 租用服务器的 PHP 没有 sodium 扩展。更新批处理和自动更新也可能因为同样的原因停止。停止时，请用本节（B）的命令更新。
 - SSH 中使用的 `php` 有时与在服务器的管理页面中选择的 PHP 版本不同。请用 `php --version` 确认是否是同一个版本。不同时，把 `~/bin/php` 链接到那个版本，或者像 `/usr/bin/php8.3 artisan exment:update` 这样写出完整的位置来运行（[租用服务器](/zh/install_rental)）。
 
 #### C. 自动更新
@@ -251,6 +252,7 @@ php artisan exment:update
 ~~~
 
 - 在 Xserver 上，`composer install` 还要加上 `--ignore-platform-reqs`。
+- 在 Sakura Internet 上，`composer install` 还要加上 `--ignore-platform-req=ext-sodium`。
 - **恢复到 6.2 的版本时：** 请在 `composer install` 之后、还原之前，执行[在 6.2 上还原之前](/zh/backup?id=restore-emoji-62)中的 1 行命令。
 - 最后的 `php artisan exment:update`：在正式站点（APP_ENV=production）上询问时，请回答 yes。请不要省略。否则新版本的页面文件会留下，登录后的页面可能会出错（500）。
 - 恢复过程中（从 `composer install` 到最后的 `exment:update`），页面可能会出错（500）。全部执行完后即可打开。

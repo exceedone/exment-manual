@@ -246,7 +246,8 @@ php --version
 ### Trường hợp Sakura Internet
 ※ Đã kiểm tra hoạt động với gói Standard.  
 ※ Trên Sakura Internet, việc chạy "composer" có thể bị kết thúc giữa chừng.  
-Vì vậy, hãy chạy kèm "nice -n 20", ví dụ "nice -n 20 composer".
+Vì vậy, hãy chạy kèm "nice -n 20", ví dụ "nice -n 20 composer".  
+※ Đến Exment 7.3, khi chạy `composer update`, `composer install` hoặc `composer require` trong thư mục Exment, hãy thêm cả `--ignore-platform-req=ext-sodium` (ví dụ: `nice -n 20 composer update --ignore-platform-req=ext-sodium`), vì PHP của máy chủ thuê Sakura không có extension sodium.  
 
 **(1) Tạo MySQL**
 
@@ -345,7 +346,8 @@ Hãy hoàn tất thiết lập theo [các bước cài đặt](/vi/quickstart).
 
 **(8) Thiết lập lịch tác vụ (cron)**
 
-Nếu không thiết lập cron, thông báo và sao lưu tự động sẽ không hoạt động. Hãy thiết lập theo ví dụ của "Sakura Internet" ở trang [Task schedule](/vi/additional_task_schedule).
+Nếu không thiết lập cron, thông báo và sao lưu tự động sẽ không hoạt động. Hãy thiết lập theo ví dụ của "Sakura Internet" ở trang [Task schedule](/vi/additional_task_schedule).  
+Trên Sakura Internet, không dùng được lệnh `crontab` qua SSH. Hãy đăng ký ở bảng điều khiển, mục "スクリプト" (script) → "CRON設定" (thiết lập CRON).
 
 #### Việc cần làm khi nâng phiên bản PHP
 Khi đổi phiên bản PHP, hãy làm theo các bước sau.

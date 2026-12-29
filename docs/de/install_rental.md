@@ -246,7 +246,8 @@ php --version
 ### Bei Sakura Internet
 ※Der Betrieb wurde mit dem Tarif Standard geprüft.  
 ※Bei Sakura Internet kann die Ausführung von „composer“ mittendrin abbrechen.  
-Führen Sie den Befehl deshalb mit „nice -n 20“ davor aus, also „nice -n 20 composer“.
+Führen Sie den Befehl deshalb mit „nice -n 20“ davor aus, also „nice -n 20 composer“.  
+※Bis Exment 7.3 fügen Sie im Ordner von Exment bei `composer update`, `composer install` und `composer require` auch `--ignore-platform-req=ext-sodium` hinzu (Beispiel: `nice -n 20 composer update --ignore-platform-req=ext-sodium`), denn dem PHP des Mietservers von Sakura fehlt die Erweiterung sodium.  
 
 **(1) MySQL anlegen**
 
@@ -345,7 +346,8 @@ Schließen Sie die Einstellungen nach der [Installationsanleitung](/de/quickstar
 
 **(8) Den Aufgabenplan (cron) einrichten**
 
-Ohne cron funktionieren Benachrichtigungen und automatische Backups nicht. Richten Sie ihn nach dem Beispiel für „Sakura Internet“ auf der Seite [Aufgabenplan](/de/additional_task_schedule) ein.
+Ohne cron funktionieren Benachrichtigungen und automatische Backups nicht. Richten Sie ihn nach dem Beispiel für „Sakura Internet“ auf der Seite [Aufgabenplan](/de/additional_task_schedule) ein.  
+Bei Sakura Internet kann der Befehl `crontab` nicht über SSH verwendet werden. Tragen Sie den Zeitplan in der Verwaltungsoberfläche unter „スクリプト“ (Skripte) → „CRON設定“ (CRON-Einstellungen) ein.
 
 #### Vorgehen beim Wechsel der PHP-Version
 Wenn Sie die PHP-Version ändern, gehen Sie nach den folgenden Schritten vor.

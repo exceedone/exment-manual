@@ -171,6 +171,7 @@ php artisan exment:update
 **임대 서버(Xserver 등)일 때**
 
 - Xserver에서는 `composer update` 대신 `composer update --ignore-platform-reqs`를 실행하십시오. Xserver는 PHP의 Sodium 확장이 처음부터 들어 있지 않기 때문입니다(꼭 넣고 싶을 때는 Xserver의 지원 창구에 문의하십시오).
+- 사쿠라 인터넷에서는 `composer update` 대신 `nice -n 20 composer update --ignore-platform-req=ext-sodium`을 실행하십시오. 사쿠라 렌탈 서버의 PHP에는 sodium 확장 기능이 없기 때문입니다. 업데이트 배치와 자동 업데이트도 같은 이유로 멈출 수 있습니다. 멈추면 이 항목(B)의 명령으로 업데이트하십시오.
 - SSH에서 쓰는 `php`가 서버의 관리 화면에서 고른 PHP와 다른 버전일 수 있습니다. `php --version`으로 같은 버전인지 확인하십시오. 다를 때는 `~/bin/php`를 그 버전에 링크하거나, `/usr/bin/php8.3 artisan exment:update`처럼 위치를 전부 써서 실행합니다([임대 서버](/ko/install_rental)).
 
 #### C. 자동 업데이트
@@ -251,6 +252,7 @@ php artisan exment:update
 ~~~
 
 - Xserver에서는 `composer install`에 `--ignore-platform-reqs`도 붙입니다.
+- 사쿠라 인터넷에서는 `composer install`에 `--ignore-platform-req=ext-sodium`도 붙입니다.
 - **6.2 버전으로 되돌릴 때:** `composer install` 후, 복원 전에 [6.2에서 복원하기 전에](/ko/backup?id=restore-emoji-62)의 한 줄을 실행하십시오.
 - 마지막 `php artisan exment:update`는 운영 사이트(APP_ENV=production)에서 물으면 yes라고 답합니다. 생략하지 마십시오. 새 버전의 화면 파일이 남아, 로그인 후의 화면이 오류(500)가 될 수 있습니다.
 - 되돌리는 도중(`composer install`부터 마지막 `exment:update`까지)에는 화면이 오류(500)가 될 수 있습니다. 끝까지 실행하면 열립니다.

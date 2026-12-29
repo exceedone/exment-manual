@@ -205,6 +205,7 @@ In all cases, check two things at the end: `php artisan migrate:status` shows no
 **On a rental server (Xserver, etc.)**
 
 - On Xserver, run `composer update --ignore-platform-reqs` instead of `composer update`, because Xserver does not have the PHP Sodium extension by default (if you really need it installed, contact the Xserver support).
+- On Sakura Internet, run `nice -n 20 composer update --ignore-platform-req=ext-sodium` instead of `composer update`, because PHP on the Sakura rental server does not have the sodium extension. The update batch and the automatic update may stop for the same reason. When they stop, update with these commands (B).
 - `php` over SSH can be a different version from the PHP chosen on the control panel. Check with `php --version` that it is the same version. If not, link `~/bin/php` to that version, or run it by the full path, like `/usr/bin/php8.3 artisan exment:update` ([rental server](/install_rental)).
 
 #### C. The auto update
@@ -294,6 +295,7 @@ php artisan exment:update
 ~~~
 
 - On Xserver, add `--ignore-platform-reqs` to `composer install`, too.
+- On Sakura Internet, add `--ignore-platform-req=ext-sodium` to `composer install`, too.
 - **When you go back to a version of 6.2:** after `composer install` and before the restore, run the line in [Before you restore on 6.2](/backup?id=restore-emoji-62).
 - The last line, `php artisan exment:update`: on a production site (APP_ENV=production) answer yes when it asks. Do not leave it out: files of the screens of the newer version would stay, and pages after signing in may answer with an error (500).
 - While you go back (from `composer install` to the last `exment:update`), pages may answer with an error (500). They open once all the lines have been run.
@@ -357,6 +359,7 @@ An Exment version is "major . minor . patch" (for example v7.1.0). Which number 
 |---|---|
 | `composer update` does not find the new version | Right after a release, wait 10 to 20 minutes and run it again |
 | `composer update` stops on Xserver | Use `composer update --ignore-platform-reqs` (see "On a rental server (Xserver, etc.)" above) |
+| On Sakura Internet, `composer update` stops and says that `ext-sodium` is missing | Use `composer update --ignore-platform-req=ext-sodium` (see "On a rental server (Xserver, etc.)" above) |
 | On a v6.2 site, `composer update` stops (security advisories, newer versions of Composer), or the version does not change (the official zip) | Run `composer require --no-update "exceedone/exment:~6.2.0"`, `composer update exceedone/exment exceedone/laravel-admin`, then `php artisan exment:update` (without `-W`). For sites that still have `aacotroneo/laravel-saml2`, Composer 2.9.0 and 2.9.1, and the zip, see the newest version of 6.2 in the [release notes](/release_note) |
 | The screens look broken after the update | Press Ctrl+F5 in the browser |
 | An error after the update; the site does not open | [Troubleshooting](/troubleshooting). The details of the error are in `storage/logs/laravel.log` |

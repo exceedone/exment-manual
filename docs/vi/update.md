@@ -171,6 +171,7 @@ Trong mọi trường hợp, cuối cùng hãy kiểm tra hai điều: `php arti
 **Với máy chủ thuê (Xserver, v.v.)**
 
 - Trên Xserver, hãy chạy `composer update --ignore-platform-reqs` thay cho `composer update`, vì Xserver mặc định không có extension Sodium của PHP (nếu thật sự cần cài, hãy liên hệ bộ phận hỗ trợ của Xserver).
+- Trên Sakura Internet, hãy chạy `nice -n 20 composer update --ignore-platform-req=ext-sodium` thay cho `composer update`, vì PHP của máy chủ thuê Sakura không có extension sodium. Batch cập nhật và cập nhật tự động cũng có thể dừng vì lý do này. Khi bị dừng, hãy cập nhật bằng các lệnh ở mục này (B).
 - `php` khi dùng SSH có thể khác phiên bản với PHP đã chọn trên màn hình quản lý máy chủ. Hãy kiểm tra bằng `php --version`. Nếu khác, hãy liên kết `~/bin/php` tới phiên bản đó, hoặc chạy bằng đường dẫn đầy đủ như `/usr/bin/php8.3 artisan exment:update` ([máy chủ thuê](/vi/install_rental)).
 
 #### C. Cập nhật tự động
@@ -251,6 +252,7 @@ php artisan exment:update
 ~~~
 
 - Trên Xserver, hãy thêm cả `--ignore-platform-reqs` vào `composer install`.
+- Trên Sakura Internet, hãy thêm cả `--ignore-platform-req=ext-sodium` vào `composer install`.
 - **Khi trở về phiên bản 6.2:** sau `composer install` và trước khi khôi phục, hãy chạy một dòng lệnh ở [Trước khi khôi phục trên 6.2](/vi/backup?id=restore-emoji-62).
 - Dòng cuối `php artisan exment:update`: trên trang chính thức (APP_ENV=production), khi được hỏi hãy trả lời yes. Đừng bỏ qua: tệp màn hình của phiên bản mới sẽ còn lại và các trang sau khi đăng nhập có thể báo lỗi (500).
 - Trong khi đang trở về (từ `composer install` đến `exment:update` cuối cùng), các trang có thể báo lỗi (500). Khi chạy xong tất cả các dòng thì trang mở được.
