@@ -246,7 +246,8 @@ php --version
 ### さくらインターネットの場合
 ※スタンダードプランで動作確認を行っています。  
 ※さくらインターネットでは、「composer」の実行が途中で停止する場合があります。  
-そのため、「nice -n 20 composer」のように、「nice -n 20」を付けて実行します。
+そのため、「nice -n 20 composer」のように、「nice -n 20」を付けて実行します。  
+※Exment 7.3 までは、Exment のフォルダーで `composer update`・`composer install`・`composer require` を実行するときに、`--ignore-platform-req=ext-sodium` も付けます（例：`nice -n 20 composer update --ignore-platform-req=ext-sodium`）。さくらのレンタルサーバの PHP には sodium 拡張機能がないためです。  
 
 **(1) MySQL データベースを作成する**
 
@@ -344,7 +345,8 @@ ln -s $HOME/laravel/exment/public $HOME/www/exment
 
 **(8) タスクスケジュール（cron）を設定する**
 
-通知や自動バックアップは、cron を設定しないと動きません。[タスクスケジュール](/ja/additional_task_schedule)の「さくらインターネット」の例を見て、設定してください。
+通知や自動バックアップは、cron を設定しないと動きません。[タスクスケジュール](/ja/additional_task_schedule)の「さくらインターネット」の例を見て、設定してください。  
+さくらインターネットでは、SSH の `crontab` コマンドは使えません。コントロールパネルの「スクリプト」→「CRON設定」で登録します。
 
 #### PHPバージョンアップ時の対応
 PHP のバージョンを変更する場合は、次の手順で行ってください。

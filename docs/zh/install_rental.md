@@ -246,7 +246,8 @@ php --version
 ### Sakura Internet 的情况
 ※已在标准套餐（スタンダードプラン）上确认可以运行。  
 ※在 Sakura Internet 上，“composer”的执行有时会中途结束。  
-所以要像“nice -n 20 composer”这样，加上“nice -n 20”来执行。
+所以要像“nice -n 20 composer”这样，加上“nice -n 20”来执行。  
+※在 Exment 7.3 及以前的版本中，在 Exment 的文件夹里执行 `composer update`、`composer install`、`composer require` 时，还要加上 `--ignore-platform-req=ext-sodium`（例：`nice -n 20 composer update --ignore-platform-req=ext-sodium`）。因为 Sakura 租用服务器的 PHP 没有 sodium 扩展。  
 
 **(1) 创建 MySQL**
 
@@ -345,7 +346,8 @@ ln -s $HOME/laravel/exment/public $HOME/www/exment
 
 **(8) 设置任务计划（cron）**
 
-不设置 cron，通知和自动备份就不会运行。请参照[任务计划](/zh/additional_task_schedule)中“Sakura Internet”的例子进行设置。
+不设置 cron，通知和自动备份就不会运行。请参照[任务计划](/zh/additional_task_schedule)中“Sakura Internet”的例子进行设置。  
+在 Sakura Internet 上，不能通过 SSH 使用 `crontab` 命令。请在控制面板的“スクリプト”（脚本）→“CRON設定”（CRON 设置）中登记。
 
 #### PHP 版本升级时的处理
 更改 PHP 的版本时，请按下面的步骤进行。

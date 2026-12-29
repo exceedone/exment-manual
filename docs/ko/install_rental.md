@@ -246,7 +246,8 @@ php --version
 ### 사쿠라 인터넷의 경우
 ※ 스탠더드 플랜에서 동작을 확인했습니다.  
 ※ 사쿠라 인터넷에서는 "composer" 실행이 도중에 끝나 버리는 경우가 있습니다.  
-그래서 "nice -n 20 composer"처럼 "nice -n 20"을 붙여서 실행합니다.
+그래서 "nice -n 20 composer"처럼 "nice -n 20"을 붙여서 실행합니다.  
+※ Exment 7.3까지는 Exment 폴더에서 `composer update`·`composer install`·`composer require`를 실행할 때 `--ignore-platform-req=ext-sodium`도 붙입니다(예: `nice -n 20 composer update --ignore-platform-req=ext-sodium`). 사쿠라 렌탈 서버의 PHP에는 sodium 확장 기능이 없기 때문입니다.  
 
 **(1) MySQL을 만든다**
 
@@ -345,7 +346,8 @@ ln -s $HOME/laravel/exment/public $HOME/www/exment
 
 **(8) 작업 스케줄(cron)을 설정한다**
 
-알림과 자동 백업은 cron을 설정하지 않으면 동작하지 않습니다. [작업 스케줄](/ko/additional_task_schedule)의 "사쿠라 인터넷" 예를 보고 설정하십시오.
+알림과 자동 백업은 cron을 설정하지 않으면 동작하지 않습니다. [작업 스케줄](/ko/additional_task_schedule)의 "사쿠라 인터넷" 예를 보고 설정하십시오.  
+사쿠라 인터넷에서는 SSH에서 `crontab` 명령을 사용할 수 없습니다. 제어판의 "スクリプト"(스크립트) → "CRON設定"(CRON 설정)에서 등록합니다.
 
 #### PHP 버전을 올릴 때의 대응
 PHP 버전을 바꿀 때는 다음 절차로 진행하십시오.

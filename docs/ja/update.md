@@ -205,6 +205,7 @@ php artisan exment:update
 **レンタルサーバー（Xserver など）のとき**
 
 - Xserver では、`composer update` の代わりに `composer update --ignore-platform-reqs` を実行してください。Xserver には、PHP の Sodium 拡張が初期状態でインストールされていないためです（インストールが必要な場合は、Xserver のサポートにお問い合わせください）。
+- さくらインターネットでは、`composer update` の代わりに `nice -n 20 composer update --ignore-platform-req=ext-sodium` を実行してください。さくらのレンタルサーバの PHP には sodium 拡張機能がないためです。アップデートバッチと自動アップデートも、同じ理由で止まることがあります。止まったときは、この「B. コマンドで行う」で更新してください。
 - SSH で使用する `php` のバージョンが、サーバーの管理画面で選択した PHP と異なる場合があります。`php --version` で、同じバージョンかを確認してください。異なる場合は、`~/bin/php` をそのバージョンにリンクするか、`/usr/bin/php8.3 artisan exment:update` のようにフルパスで実行します（[レンタルサーバー](/ja/install_rental)）。
 
 #### C. 自動アップデート
@@ -291,6 +292,7 @@ php artisan exment:update
 ~~~
 
 - Xserver では、`composer install` に `--ignore-platform-reqs` も付けます。
+- さくらインターネットでは、`composer install` に `--ignore-platform-req=ext-sodium` も付けます。
 - **6.2 の版に戻すとき：** `composer install` のあと、リストアの前に、[6.2 でリストアする前に](/ja/backup?id=restore-emoji-62)の 1 行を実行してください。
 - 最後の `php artisan exment:update` は、本番のサイト（APP_ENV=production）で聞かれたら yes と答えます。省かないでください。新しい版の画面のファイルが残って、ログインのあとの画面がエラー（500）になることがあります。
 - もどしている途中（`composer install` から、最後の `exment:update` まで）は、画面がエラー（500）になることがあります。最後まで実行すると開きます。
@@ -354,6 +356,7 @@ Exment のバージョン番号は、「メジャー . マイナー . パッチ�
 |---|---|
 | `composer update` で新しいバージョンが見つからない | 公開直後は、10〜20 分待ってからもう一度実行します |
 | Xserver で `composer update` が止まる | `composer update --ignore-platform-reqs` を使用します（上記の「レンタルサーバー（Xserver など）のとき」） |
+| さくらインターネットで、`ext-sodium` がないと出て `composer update` が止まる | `composer update --ignore-platform-req=ext-sodium` を使用します（上記の「レンタルサーバー（Xserver など）のとき」） |
 | v6.2 のサイトで、`composer update` が止まる（新しい Composer のセキュリティの情報）、または版が上がらない（公式の zip など） | `composer require --no-update "exceedone/exment:~6.2.24"`、`composer update exceedone/exment exceedone/laravel-admin`、`php artisan exment:update` を実行します（`-W` は付けません）。`aacotroneo/laravel-saml2` が残っているサイト、Composer 2.9.0・2.9.1、zip で入れかえるときの注意は、[リリースノート](/ja/release_note)の、6.2 の最新の版の所をご覧ください |
 | アップデート後、画面のレイアウトが崩れる | ブラウザーで Ctrl+F5 を押します |
 | アップデート後、エラーで画面が開かない | [トラブルシューティング](/ja/troubleshooting)をご覧ください。エラーの詳細は `storage/logs/laravel.log` に記録されます |

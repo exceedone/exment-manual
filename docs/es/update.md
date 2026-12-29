@@ -171,6 +171,7 @@ En todos los casos, compruebe dos cosas al final: que `php artisan migrate:statu
 **En un servidor de alquiler (Xserver, etc.)**
 
 - En Xserver, ejecute `composer update --ignore-platform-reqs` en lugar de `composer update`. Es porque Xserver no trae instalada de entrada la extensión Sodium de PHP (si necesita instalarla, pregunte al soporte de Xserver).
+- En Sakura Internet, ejecute `nice -n 20 composer update --ignore-platform-req=ext-sodium` en lugar de `composer update`, porque el PHP del alojamiento de Sakura no tiene la extensión sodium. El script de actualización y la actualización automática también pueden detenerse por el mismo motivo. Si se detienen, actualice con los comandos de este apartado (B).
 - El `php` que se usa por SSH puede ser de una versión distinta del PHP elegido en el panel de administración del servidor. Compruebe con `php --version` que es la misma versión. Si no lo es, enlace `~/bin/php` a esa versión o ejecútelo escribiendo la ruta completa, como `/usr/bin/php8.3 artisan exment:update` ([Servidor de alquiler](/es/install_rental)).
 
 #### C. Actualización automática
@@ -251,6 +252,7 @@ php artisan exment:update
 ~~~
 
 - En Xserver, añada también `--ignore-platform-reqs` a `composer install`.
+- En Sakura Internet, añada también `--ignore-platform-req=ext-sodium` a `composer install`.
 - **Si vuelve a una versión de 6.2:** después de `composer install` y antes de restaurar, ejecute la línea de [Antes de restaurar en 6.2](/es/backup?id=restore-emoji-62).
 - La última línea, `php artisan exment:update`: en un sitio en producción (APP_ENV=production) responda yes cuando pregunte. No la omita: quedarían archivos de las pantallas de la versión nueva y las páginas después de iniciar sesión pueden dar un error (500).
 - Mientras vuelve atrás (desde `composer install` hasta el último `exment:update`), las páginas pueden dar un error (500). Se abren cuando se han ejecutado todas las líneas.

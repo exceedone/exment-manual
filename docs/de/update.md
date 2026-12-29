@@ -171,6 +171,7 @@ Prüfen Sie zum Schluss immer zweierlei: `php artisan migrate:status` zeigt kein
 **Auf einem Mietserver (Xserver usw.)**
 
 - Auf Xserver führen Sie statt `composer update` den Befehl `composer update --ignore-platform-reqs` aus. Denn auf Xserver ist die PHP-Erweiterung Sodium nicht von Anfang an installiert (wenn Sie sie unbedingt installieren möchten, fragen Sie den Support von Xserver).
+- Bei Sakura Internet führen Sie statt `composer update` den Befehl `nice -n 20 composer update --ignore-platform-req=ext-sodium` aus, denn dem PHP des Mietservers von Sakura fehlt die Erweiterung sodium. Auch das Update-Skript und die automatische Aktualisierung können aus demselben Grund anhalten. Aktualisieren Sie dann mit den Befehlen dieses Abschnitts (B).
 - Das `php`, das über SSH läuft, kann eine andere Version sein als das PHP, das im Verwaltungsbildschirm des Servers gewählt ist. Prüfen Sie mit `php --version`, ob es dieselbe Version ist. Wenn nicht, verlinken Sie `~/bin/php` auf diese Version oder schreiben Sie den Pfad ganz aus, zum Beispiel `/usr/bin/php8.3 artisan exment:update` ([Mietserver](/de/install_rental)).
 
 #### C. Automatische Aktualisierung
@@ -251,6 +252,7 @@ php artisan exment:update
 ~~~
 
 - Fügen Sie auf Xserver bei `composer install` auch `--ignore-platform-reqs` hinzu.
+- Fügen Sie bei Sakura Internet bei `composer install` auch `--ignore-platform-req=ext-sodium` hinzu.
 - **Wenn Sie zu einer Version von 6.2 zurückkehren:** Führen Sie nach `composer install` und vor der Wiederherstellung die Zeile unter [Vor dem Wiederherstellen auf 6.2](/de/backup?id=restore-emoji-62) aus.
 - Die letzte Zeile `php artisan exment:update`: Antworten Sie auf einer produktiven Website (APP_ENV=production) mit yes, wenn gefragt wird. Lassen Sie sie nicht weg: Sonst bleiben Bildschirmdateien der neueren Version liegen, und Seiten nach der Anmeldung können einen Fehler (500) zeigen.
 - Während der Rückkehr (von `composer install` bis zum letzten `exment:update`) können Seiten einen Fehler (500) zeigen. Nach der letzten Zeile öffnen sie sich wieder.
