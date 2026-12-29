@@ -151,6 +151,15 @@ v4.0.6에서 스케줄 실행을 위한 디버그 로그를 추가했습니다. 
 
 ~~~
 EXMENT_DEBUG_MODE_SCHEDULE=true
+LOG_LEVEL=debug
+~~~
+
+`LOG_LEVEL` 행이 이미 있으면 그 행을 변경합니다. `LOG_LEVEL`이 `error` 등이면 이 로그는 출력되지 않습니다(간편 설치용 zip에서는 기본값이 `error`입니다).
+
+- 다음 명령을 실행하여 설정을 읽어 들입니다.
+
+~~~
+php artisan config:clear
 ~~~
 
 - 이렇게 하면 스케줄을 정의했을 때와 실행했을 때 /storage/logs/laravel.log에 로그가 나오게 됩니다.  
@@ -171,7 +180,7 @@ EXMENT_DEBUG_MODE_SCHEDULE=true
 
 #### 주의점
 이 로그는 "스케줄에서 실행한 것인지, 일반 명령을 실행한 것인지"를 구별할 수 없습니다. 일반 명령을 실행했을 때도 로그가 나옵니다.  
-스케줄을 확인할 때가 아니면 설정값 EXMENT_DEBUG_MODE_SCHEDULE을 삭제하십시오.
+확인이 끝나면 설정값 EXMENT_DEBUG_MODE_SCHEDULE을 삭제하고 `LOG_LEVEL`을 원래 값으로 되돌린 후 `php artisan config:clear`를 다시 실행하십시오(설정 캐시를 사용하는 경우에는 `php artisan config:cache`).
 
 
 ### 명령을 직접 실행

@@ -151,6 +151,15 @@ En la v4.0.6 se añadió un registro de depuración para la ejecución programad
 
 ~~~
 EXMENT_DEBUG_MODE_SCHEDULE=true
+LOG_LEVEL=debug
+~~~
+
+Si ya existe la línea `LOG_LEVEL`, cambie esa línea. Este registro no se escribe cuando `LOG_LEVEL` es, por ejemplo, `error` (en el zip de la instalación fácil, el valor predeterminado es `error`).
+
+- Ejecute el siguiente comando para que se lean los ajustes.
+
+~~~
+php artisan config:clear
 ~~~
 
 - Con esto, al definir y al ejecutar la programación se escriben registros en /storage/logs/laravel.log.  
@@ -171,7 +180,7 @@ Compruébelos en orden, desde la parte superior de la tabla.
 
 #### Puntos de atención
 Este registro no distingue «si la ejecución viene de la programación o de un comando normal». También aparece al ejecutar un comando normal.  
-Salvo cuando esté comprobando la programación, borre el valor EXMENT_DEBUG_MODE_SCHEDULE.
+Cuando termine la comprobación, borre el valor EXMENT_DEBUG_MODE_SCHEDULE, devuelva `LOG_LEVEL` a su valor anterior y ejecute otra vez `php artisan config:clear` (`php artisan config:cache` si usa la caché de los ajustes).
 
 
 ### Ejecutar el comando directamente

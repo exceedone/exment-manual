@@ -151,6 +151,15 @@ v4.0.6 で、スケジュール実行用のデバッグログを追加しまし�
 
 ~~~
 EXMENT_DEBUG_MODE_SCHEDULE=true
+LOG_LEVEL=debug
+~~~
+
+`LOG_LEVEL` の行がすでにあるときは、その行を書きかえます。`LOG_LEVEL` が `error` などのときは、このログは出ません（かんたんインストール用の zip では、初期値が `error` です）。
+
+- 次のコマンドを実行し、設定を読みこみます。
+
+~~~
+php artisan config:clear
 ~~~
 
 - これで、スケジュールの定義時・実行時に、/storage/logs/laravel.log にログが出力されます。  
@@ -171,7 +180,7 @@ EXMENT_DEBUG_MODE_SCHEDULE=true
 
 #### 注意点
 このログでは、スケジュールからの実行か、通常のコマンド実行かを区別できません。通常のコマンドを実行した場合にも、ログが出力されます。  
-スケジュールの確認時以外は、設定値 EXMENT_DEBUG_MODE_SCHEDULE を削除してください。
+確認が終わったら、設定値 EXMENT_DEBUG_MODE_SCHEDULE を削除し、`LOG_LEVEL` を元の値に戻して、もう一度 `php artisan config:clear` を実行してください（設定のキャッシュを使っているときは `php artisan config:cache`）。
 
 
 ### 直接コマンドを実行
