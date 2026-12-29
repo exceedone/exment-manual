@@ -151,6 +151,15 @@ In v4.0.6 wurde ein Debug-Log für die Ausführung des Zeitplans hinzugefügt. P
 
 ~~~
 EXMENT_DEBUG_MODE_SCHEDULE=true
+LOG_LEVEL=debug
+~~~
+
+Gibt es die Zeile `LOG_LEVEL` bereits, ändern Sie diese Zeile. Steht `LOG_LEVEL` zum Beispiel auf `error`, wird dieses Protokoll nicht geschrieben (in der ZIP-Datei der einfachen Installation ist `error` voreingestellt).
+
+- Führen Sie den folgenden Befehl aus, damit die Einstellungen gelesen werden.
+
+~~~
+php artisan config:clear
 ~~~
 
 - Damit wird beim Definieren und beim Ausführen des Zeitplans ein Log in /storage/logs/laravel.log geschrieben.  
@@ -171,7 +180,7 @@ Prüfen Sie die Logs in der Reihenfolge der Tabelle von oben nach unten.
 
 #### Hinweise
 Dieses Log kann nicht unterscheiden, ob die Ausführung vom Zeitplan oder von einem normalen Befehl kommt. Es erscheint auch, wenn Sie einen normalen Befehl ausführen.  
-Löschen Sie den Einstellungswert EXMENT_DEBUG_MODE_SCHEDULE, außer wenn Sie den Zeitplan prüfen.
+Wenn Sie mit der Prüfung fertig sind, löschen Sie den Einstellungswert EXMENT_DEBUG_MODE_SCHEDULE, setzen Sie `LOG_LEVEL` auf den vorherigen Wert zurück und führen Sie `php artisan config:clear` noch einmal aus (wenn Sie den Einstellungs-Cache verwenden: `php artisan config:cache`).
 
 
 ### Befehl direkt ausführen

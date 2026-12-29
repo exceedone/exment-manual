@@ -151,6 +151,15 @@ Từ v4.0.6, đã thêm log debug cho việc chạy schedule. Hãy kiểm tra th
 
 ~~~
 EXMENT_DEBUG_MODE_SCHEDULE=true
+LOG_LEVEL=debug
+~~~
+
+Nếu đã có dòng `LOG_LEVEL` thì hãy sửa dòng đó. Khi `LOG_LEVEL` là `error` chẳng hạn, log này không được ghi (trong tệp zip của cài đặt đơn giản, giá trị ban đầu là `error`).
+
+- Chạy lệnh sau để đọc lại thiết lập.
+
+~~~
+php artisan config:clear
 ~~~
 
 - Nhờ đó, khi định nghĩa schedule và khi chạy schedule, log sẽ được ghi vào /storage/logs/laravel.log.  
@@ -171,7 +180,7 @@ Hãy kiểm tra lần lượt từ trên xuống theo bảng sau.
 
 #### Lưu ý
 Log này không phân biệt được "chạy từ schedule hay chạy lệnh thông thường". Khi chạy lệnh thông thường, log cũng được ghi.  
-Ngoài lúc kiểm tra schedule, hãy xóa giá trị thiết lập EXMENT_DEBUG_MODE_SCHEDULE.
+Khi kiểm tra xong, hãy xóa giá trị thiết lập EXMENT_DEBUG_MODE_SCHEDULE, đưa `LOG_LEVEL` về giá trị cũ rồi chạy lại `php artisan config:clear` (nếu dùng cache thiết lập thì chạy `php artisan config:cache`).
 
 
 ### Chạy lệnh trực tiếp

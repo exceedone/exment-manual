@@ -1,7 +1,12 @@
 # (For advanced users, beta version) Environment construction with Azure Web Apps
 These are the steps to put Exment on Azure App Service (Web Apps) on Linux, with Azure Database for MySQL.
 
-> **These steps were tried once on a real Azure subscription (December 2026: Exment 7.3.1, App Service Linux PHP 8.3 Basic B1, Azure Database for MySQL Flexible Server 8.4 Burstable B1ms).** The installation, the upload of 10MB files, and the backup from the command worked. On the Basic plan, the screens and the scheduled tasks were slow (see step 7). For production, the checked ways are to install Exment on a virtual machine (Linux) with [Environment construction using Linux](/install_linux), or to use [Docker](/install_docker).
+> **We tried these steps to the end on a real Azure subscription.**
+> - Date and size: December 30, 2026; Exment 7.3.23; App Service (Linux, PHP 8.3) on Basic B1; Azure Database for MySQL Flexible Server 8.4 on B1ms
+> - What worked: installation, opening the screens, the task schedule, backup and restore, and the update
+> - Not tried: pricing plans larger than B1, more than one instance of the web app, Azure Blob Storage, Redis, and a virtual network (VNet)
+>
+> On Basic B1, commands take time to start (step 7). For production, also consider installing Exment on a virtual machine (Linux) with [Environment construction using Linux](/install_linux), or using [Docker](/install_docker).
 
 The overall flow is as follows.
 
@@ -11,7 +16,7 @@ The overall flow is as follows.
 4. Set up PHP
 5. Put Exment on the web app
 6. Install
-7. Set up the scheduled tasks (scheduler)
+7. Set up the task schedule (WebJobs)
 8. Decide where files and sessions go (when you scale out)
 
 <figure class="dg" data-dg="azure_shape" role="group" aria-label="The finished setup on Azure">
@@ -19,20 +24,18 @@ The overall flow is as follows.
 <div class="dg-node c-teal h"><i class="dg-i i-globe"></i><div class="dg-t"><b>Browser</b><small>PC or phone of each user</small></div></div>
 <div class="dg-arrow" aria-hidden="true"></div>
 <div class="dg-group wide2 c-amber"><div class="dg-title"><i class="dg-i i-cloud"></i>Azure</div>
-<div class="dg-node c-blue main"><i class="dg-i i-server"></i><div class="dg-t"><b>App Service (web app)</b><small>nginx, PHP, Exment</small><small>Only what is under /home is kept</small></div></div>
+<div class="dg-group c-blue"><div class="dg-title"><i class="dg-i i-server"></i>App Service (web app)</div>
+<div class="dg-node c-blue h main"><i class="dg-i i-window"></i><div class="dg-t"><b>Exment</b><small>Runs on nginx and PHP</small></div></div>
+<div class="dg-row">
+<div class="dg-node c-blue"><i class="dg-i i-file"></i><div class="dg-t"><b>/home folder</b><small>Holds Exment and attachments</small><small>Kept after a restart</small></div></div>
+<div class="dg-node c-violet"><i class="dg-i i-clock"></i><div class="dg-t"><b>Scheduled tasks</b><small>Set WebJobs to call them every minute</small></div></div>
+</div>
+</div>
 <div class="dg-arrow down" aria-hidden="true"></div>
-<div class="dg-node c-green"><i class="dg-i i-data"></i><div class="dg-t"><b>Database</b><small>Azure Database for MySQL</small></div></div>
+<div class="dg-node c-green h"><i class="dg-i i-data"></i><div class="dg-t"><b>Database</b><small>Azure Database for MySQL</small></div></div>
 </div>
 </div>
-<div class="dg-row">
-<div class="dg-group dash c-gray"><div class="dg-title"><i class="dg-i i-puzzle"></i>Add only when you need it</div>
-<div class="dg-row">
-<div class="dg-node c-gray h ghost"><i class="dg-i i-file"></i><div class="dg-t"><b>Place for files</b><small>Azure Blob Storage</small></div></div>
-<div class="dg-node c-gray h ghost"><i class="dg-i i-clock"></i><div class="dg-t"><b>Login state</b><small>Azure Managed Redis</small><small>When you run several web apps</small></div></div>
-</div>
-</div>
-</div>
-<figcaption>Exment runs in the web app, and data goes into MySQL on Azure. Add places for files and the login state only when you need them</figcaption>
+<figcaption style="word-break:keep-all;overflow-wrap:anywhere">Exment runs in the web app, and data goes into MySQL on Azure. Changes made outside /home are lost when the app restarts</figcaption>
 </figure>
 
 ## Configuration
@@ -67,7 +70,7 @@ In the Azure portal, create an "Azure Database for MySQL flexible server".
 - Compute + storage: any (to start small, for example Burstable B1ms)
 - Admin user name and password: set your own
 - Networking: one of the following
-    - **Public access**: turn on "Allow public access from any Azure service within Azure to this server". Note: this setting allows all connections from Azure, including connections from the subscriptions of other customers. Be sure to limit who can connect with the user name and password.
+    - **Public access**: turn on "Allow public access from any Azure service within Azure to this server". Note: this setting allows all connections from Azure, including connections from the subscriptions of other customers. Be sure to set a password that is hard to guess. To limit the connections further, turn this setting off, and after you create the web app, add only the outbound IP addresses of the web app to the firewall rules.
     - **Private access (VNet integration)**: MySQL is placed inside a virtual network. The web app also needs "VNet integration" with the same virtual network.
 
 Note: if you select "MySQL - Flexible Server" on the "Database" tab of the screen that creates the web app, you can also create the web app, a virtual network, and MySQL (private) together (this is the way in Microsoft's tutorial).
@@ -97,12 +100,13 @@ In the Azure portal, select "App Service" → "Create" → "Web App", and create
 - Operating system: Linux
 - Region: any (the same region as MySQL)
 - Pricing plan: Basic or higher  
-Note: in our check on Basic B1, a screen took from 2 to more than 60 seconds to open, and one start of `php artisan` took 1 to 2.5 minutes, because the files of Exment are on the network storage of `/home`. For real use, consider a higher plan (we have not checked how much faster it is).
+Note: in our check on Basic B1, a screen mostly opened in 2 to 3 seconds and sometimes in 4 to 8 seconds, and a `php artisan` command took about 30 seconds just to start. The times change with how busy the service is. We have not checked the speed of plans larger than B1.  
+Note: on a new subscription, the pricing plans you can select may be limited (see "[When something goes wrong](/install_azure_web_apps?id=when-something-goes-wrong)").
 
 After creating it, open "Settings" → "Configuration" → "General settings" of the web app and set the following.
 
 - Always on: On  
-Note: if it stays Off (the default), the app is unloaded after 20 minutes without requests, and the scheduled tasks of step 7 do not run. Always on is available in the Basic pricing plan and higher.
+Note: if it stays Off (the default), the app is unloaded after 20 minutes without requests, and the task schedule of step 7 does not run. Always on is available in the Basic pricing plan and higher.
 - HTTPS Only: On
 
 To set it with the Azure CLI, use the following command.
@@ -200,7 +204,7 @@ az webapp config appsettings set --resource-group <resource-group-name> --name <
 Note: `/usr/local/etc/php/conf.d` is the original configuration folder. Do not remove it; add `/home/site/ini` after it, separated by `:`. If you remove the original folder, nginx returns 404.
 
 **(2) Create the .ini file in SSH.**  
-Open SSH with "Development Tools" → "SSH" → "Go" of the web app, and run the following commands. There is no editor such as vi in SSH, so write the file with `echo`.
+Open SSH with "Development Tools" → "SSH" → "Go" of the web app, and run the following commands. The file is written with `echo`.
 
 ~~~
 cd /home/site
@@ -282,7 +286,7 @@ az webapp config appsettings set --resource-group <resource-group-name> --name <
 
 - When you change app settings, the web app restarts.
 - **APP_KEY** is the key used to encrypt data. It is put in `.env` by `composer create-project`. To put it in app settings, copy the value of `.env` as it is. If it is empty, use a value made with `php artisan key:generate --show` on your PC. **If you change APP_KEY after the installation, encrypted data can no longer be read.**
-- We have not checked yet whether the scheduled tasks of step 7 can read the values of app settings. At first, we recommend writing them in `.env`.
+- We have not checked whether the task schedule of step 7 can read the values of app settings. At first, we recommend writing them in `.env`.
 
 #### (3) Zip and deploy
 Zip the **contents** of the Exment folder (not the folder itself: when you open the zip, `artisan` and `public` should be at the top). On Windows, run the following commands in WSL, Git Bash, or similar.
@@ -300,9 +304,22 @@ az webapp deploy --resource-group <resource-group-name> --name <app-name> --src-
 
 - By default, zip deployment does not run a build (`composer install`). In the steps above, `vendor` is in the zip, so this is fine (if you set the app setting `SCM_DO_BUILD_DURING_DEPLOYMENT=true`, `composer install` runs during deployment).
 - The size limit of the zip is 2,048 MB.
+- **After you change a setting or restart the web app, wait 2 to 3 minutes before you deploy.** A deployment in the middle of a restart can fail with a 502 error.
+- **When "504" or "GatewayTimeout" appears, do not start the deployment again right away.** On Basic B1, the command timed out after about 4 minutes, but the deployment went on and succeeded in about 6 minutes. Check that it has finished with the following command, or with "Logs" in "Deployment Center" of the portal.
+
+~~~
+az webapp log deployment list --resource-group <resource-group-name> --name <app-name>
+~~~
+
 - Other ways of deployment, such as GitHub Actions, are also fine.
 
-Note: you can also use the zip for [Easy installation](/quickstart_easy) (`https://exment.net/downloads/en/exment.zip`). When you extract it, an `exment` folder is made. Put `default` in it, zip the contents of the `exment` folder, and deploy it.
+Note: you can also use the zip for [Easy installation](/quickstart_easy) (`https://exment.net/downloads/en/exment.zip`). When you extract it, an `exment` folder is made. Go on in this order.
+
+1. Put the `default` file of step 3 in the `exment` folder.
+2. Open `.env` in the `exment` folder with an editor, and set the same values as in "(1) Make the Exment folder on your PC" above (`APP_URL`, `DB_…`, `MYSQL_ATTR_SSL_CA`, `ADMIN_…`). If a line with the same name is already there, change that line. For a line that is not there, first add a line break at the end of the file, and then write it on a new line.
+3. Zip the **contents** of the `exment` folder, and deploy it.
+
+If you deploy it without changing `.env`, the URLs of the screens become `http`, and the design of the screens may break.
 
 ### 6. Install
 Open SSH with "Development Tools" → "SSH" → "Go" of the web app, and run the following commands.
@@ -314,11 +331,13 @@ php artisan exment:install
 
 When the installation is finished, open `https://(web app name).azurewebsites.net/admin` in the browser and do the [initial settings](/first_setting). If it does not open with `/admin`, open it without.
 
-- If you used the zip for easy installation, open the URL of the web app (with `/admin` at the end) in the browser instead of running the SSH commands, and install by following the screen ([Easy installation](/quickstart_easy)).
+- If you used the zip for easy installation, you can also install from the browser instead of the SSH commands above: open the URL of the web app (with `/admin` at the end) and follow the screen ([Easy installation](/quickstart_easy)).
+- "Save" of the initial settings took about 40 seconds on Basic B1. Wait until it finishes, without closing the screen.
 - Of the files you change in SSH, only those under `/home` are kept.
 - If a permission error (Permission denied) appears, run `php artisan exment:setup-dir` in SSH ([File permission settings](/server?id=file-permission-settings)).
+- In `/home` of App Service, the permissions of files cannot be changed. For this reason, "Permissions of the important files" and "Logs and personal data" in the [Security Check](/security_check) stay at "Please fix". Let only the people who need it open SSH and "Advanced Tools (Kudu)".
 
-### 7. Scheduled tasks (scheduler)
+### 7. Set up the task schedule (WebJobs)
 Notifications, automatic backups, and other features of Exment need `php artisan schedule:run` to run every minute ([Task schedule](/additional_task_schedule)).  
 App Service (Linux) has no cron, so use **WebJobs** of App Service (scripts that run at set times).
 
@@ -361,14 +380,14 @@ zip exment-schedule.zip run.sh settings.job
 - Triggers: Scheduled
 - CRON Expression: `0 * * * * *`
 
-**(5) Check that it runs.** In the "Logs" of the WebJob, check that it runs every minute. On the Exment side, if you add `EXMENT_DEBUG_MODE_SCHEDULE=true` to `.env`, a log is written to `storage/logs/laravel.log` every minute ("Log output" in [Task schedule](/additional_task_schedule)). After checking, remove this setting. If you add the line with `echo` in SSH, first check that the last line of `.env` ends with a line break (after the installation it may not; then the new value is joined to the last line).
+**(5) Check that it runs.** In the "Logs" of the WebJob, check that it runs every minute. On the Exment side, add `EXMENT_DEBUG_MODE_SCHEDULE=true` to `.env`, set `LOG_LEVEL` to `debug`, and run `php artisan config:clear`; then a log is written to `storage/logs/laravel.log` every minute ("Log output" in [Task schedule](/additional_task_schedule)). After checking, remove the line you added, put `LOG_LEVEL` back to its value before, and run `php artisan config:clear` again (`php artisan config:cache` if you use the cache of the settings). If you add the line with `echo` in SSH, first check that the last line of `.env` ends with a line break (after the installation it may not; then the new value is joined to the last line).
 
 Notes on this way:
 
 - **Always on is required** (step 2). If it is Off, the app is unloaded after 20 minutes without requests, and the WebJob does not run either. Always on is available in the Basic pricing plan and higher.
 - A scheduled WebJob runs on only one of the instances, even when the web app runs on several instances (the same task does not run twice).
 - When the deployment is connected to source control such as GitHub, you cannot add a WebJob from the portal. In that case, put `run.sh` and `settings.job` in `App_Data/jobs/triggered/exment-schedule/` of the Exment folder and deploy them together.
-- Result of our check (Basic B1): the WebJob could run `php artisan schedule:run` with the PHP, files, and `.env` of Exment, and the tasks of Exment ran. But one start of `php artisan` took 1 to 2.5 minutes (the files are on the network storage of `/home`), so a run lasted 2 to 4 minutes, the next run waited for it, and the tasks ran only every 3 to 4 minutes. Check with (5) above how often it runs on your plan. **If it must run every minute, run `php artisan schedule:run` from cron on a small Linux virtual machine or with Docker.** In that case, files such as attachments kept in `/home` of App Service cannot be read from the other server, so they need to be kept in Azure Blob Storage (step 8).
+- Result of our check (Basic B1): most runs finished in 30 seconds to 1 minute, and most of the time the task ran every minute. During heavy work such as a deployment or a restore, a run took about 4 minutes or was aborted. When the service is busy, it may run only every 3 to 4 minutes. Check with (5) above how often it runs on your plan. **If it must run every minute, run `php artisan schedule:run` from cron on a small Linux virtual machine or with Docker.** In that case, files such as attachments kept in `/home` of App Service cannot be read from the other server, so they need to be kept in Azure Blob Storage (step 8).
 
 ### 8. Files and sessions (when you scale out)
 
@@ -392,18 +411,50 @@ When you run the web app on several instances (scale out), we recommend keeping 
 ~~~
 
 ### Backup
-The PHP environment of App Service includes the `mysql` and `mysqldump` commands (the MariaDB 10.11 client, as of December 2026). In our check, a backup with `php artisan exment:backup` against MySQL 8.4 finished without errors (we did not try the restore). See [Backup](/backup).  
+The PHP environment of App Service includes the `mysql` and `mysqldump` commands (the MariaDB 10.11 client, as of December 2026). In our check, a backup with `php artisan exment:backup` and a restore with `php artisan exment:restore` against MySQL 8.4 both finished without errors (with almost no data: about 2 minutes for the backup and about 4 minutes for the restore). See [Backup](/backup).  
 In addition, for the database, use the automatic backups of Azure Database for MySQL (taken every day by default and kept for 7 days; you can change it to 1 to 35 days; you can restore to any point in time). Save attachments and other files by copying `/home/site/wwwroot/storage` separately, or keep them in Azure Blob Storage.
 
 ### Update
-To update Exment, run `composer update` in the folder on your PC, zip and deploy it in the same way as step 5, and then run the following commands in SSH ([Update](/update)).
+
+<figure class="dg" data-dg="azure_update" role="group" aria-label="The flow of updating Exment on Azure">
+<div class="dg-row">
+<div class="dg-node c-teal h"><i class="dg-n corner">1</i><i class="dg-i i-zip"></i><div class="dg-t"><b>Take a backup</b><small>Also save .env and storage on the server</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-blue h"><i class="dg-n corner">2</i><i class="dg-i i-box"></i><div class="dg-t"><b>Prepare the zip of the new Exment</b><small>Leave .env and storage out of the zip</small></div></div>
+</div>
+<div class="dg-arrow down" aria-hidden="true"></div>
+<div class="dg-row">
+<div class="dg-node c-amber h main"><i class="dg-n corner">3</i><i class="dg-i i-upload"></i><div class="dg-t"><b>Deploy the zip to Azure</b><small>If “504” appears, do not retry right away. Check whether it has finished</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-violet h"><i class="dg-n corner">4</i><i class="dg-i i-terminal"></i><div class="dg-t"><b>Run the command in SSH</b><small>php artisan exment:update --force</small></div></div>
+</div>
+<div class="dg-arrow down" aria-hidden="true"></div>
+<div class="dg-row">
+<div class="dg-node c-green h"><i class="dg-n corner">5</i><i class="dg-i i-check"></i><div class="dg-t"><b>Check</b><small>Is the version the new one?</small><small>Do the screens open?</small></div></div>
+</div>
+<div class="dg-foot box" style="word-break:keep-all;overflow-wrap:anywhere">If .env and storage are not in the zip, the ones on the server stay as they are.</div>
+<figcaption style="word-break:keep-all;overflow-wrap:anywhere">Take a backup first, deploy the zip, and run the command last</figcaption>
+</figure>
+
+To update Exment, go on in this order. For details, see also [Update](/update).
+
+1. On the server, make a [backup](/backup). Also save the `.env` and the `storage` folder of the server on your PC.
+2. Run `composer update` in the folder on your PC.
+3. Zip the contents of the folder on your PC. **Do not put `.env` and the `storage` folder in the zip.** When they are not in the zip, the `.env` and the attachments on the server stay as they are.
+
+~~~
+zip -r ../exment-update.zip . -x ".env" "storage/*"
+~~~
+
+4. Deploy this zip with the same command as (3) of step 5.
+5. Run the following commands in SSH.
 
 ~~~
 cd /home/site/wwwroot
 php artisan exment:update --force
 ~~~
 
-Note: before deploying, save the `.env` and `storage` on the server. Take care not to overwrite them with an old `.env` or `storage` from your PC.
+Note: files that were only in the previous version stay on the server.
 
 ## When something goes wrong
 For logs, open "Monitoring" → "App Service logs" of the web app, set "Application logging" to File System, and then you can see them in "Log stream". The logs of Exment are also written to `/home/site/wwwroot/storage/logs/laravel.log`.
@@ -415,10 +466,12 @@ For logs, open "Monitoring" → "App Service logs" of the web app, set "Applicat
 | After adding `PHP_INI_SCAN_DIR`, everything returns 404 | Whether the value keeps the original folder, separated by `:`, as in `/usr/local/etc/php/conf.d:/home/site/ini` |
 | The php.ini values do not change | Whether the .ini file is in `/home/site/ini`, and whether you restarted the web app. SSH does not get the app settings, so `php -i` in SSH does not read `/home/site/ini`. Check with `PHP_INI_SCAN_DIR=/usr/local/etc/php/conf.d:/home/site/ini php -i` |
 | "Connections using insecure transport are prohibited" appears | Whether `MYSQL_ATTR_SSL_CA=/etc/ssl/certs/ca-certificates.crt` is in `.env` or app settings |
+| An "additional quota" error appears when you select a pricing plan | The number you can use on that subscription (the quota) is 0. Request an increase for App Service in "Quotas" of the portal, or select another pricing plan or region |
+| The deployment command ends with "502" or "504" | (3) of step 5. Do not start it again right away; check the result in the deployment logs |
 | Cannot connect to the database (timeout) | The network settings of MySQL (access allowed from Azure services, or VNet integration). Firewall changes can take about 5 minutes to take effect |
-| The URLs on the screen become http, or you are sent back after logging in | Whether `APP_URL` is https, and `ADMIN_HTTPS`, `ADMIN_USE_APP_URL`, `ADMIN_TRUST_PROXY_IPS` ([Reverse proxy](/additional_reverse_proxy)) |
+| The URLs on the screen become http, the design of the screens breaks, or you are sent back after logging in | Whether `APP_URL` is https, and `ADMIN_HTTPS`, `ADMIN_USE_APP_URL`, `ADMIN_TRUST_PROXY_IPS` ([Reverse proxy](/additional_reverse_proxy)) |
 | An error such as "No application encryption key has been specified." | Whether `APP_KEY` is in `.env` or app settings |
-| Notifications or automatic backups do not run | Whether Always on is On, whether `WEBSITE_SKIP_RUNNING_KUDUAGENT=false`, the WebJob logs, and the log of `EXMENT_DEBUG_MODE_SCHEDULE=true` (step 7) |
+| Notifications or automatic backups do not run | Whether Always on is On, whether `WEBSITE_SKIP_RUNNING_KUDUAGENT=false`, the WebJob logs, and the log of `EXMENT_DEBUG_MODE_SCHEDULE=true` and `LOG_LEVEL=debug` (step 7) |
 | Backup fails | The log in `storage/app/backup-runs`. For the database, you can also use the automatic backups of Azure Database for MySQL ("Backup" above) |
 | Files you changed in SSH went back after a restart | Files outside `/home` are not kept. Put settings under `/home`, and copy what is needed at every start with the startup command |
 | 404 for `GET /robots933456.txt` appears in the log | App Service uses it to check that the app is running. It is not a problem |
