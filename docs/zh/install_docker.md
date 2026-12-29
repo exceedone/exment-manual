@@ -103,43 +103,31 @@ git clone https://github.com/exceedone/exment-boilerplate.git
 - 不使用 git 时，把两者都用 zip 下载并解压，把 exment-boilerplate 的文件夹名改为“exment-boilerplate”（解压后会是“exment-boilerplate-master”），放到 docker-exment 的文件夹里。
 - 下面的命令在 docker-exment 的文件夹中执行。请执行您使用的数据库对应的命令。
 
+### 创建并启动容器
+请在您使用的数据库所在的行中，按“1. 创建”“2. 启动”的顺序执行命令。第 1 条命令结束后，再执行第 2 条。
 
+| 数据库 | 1. 创建 | 2. 启动 |
+| ---- | ---- | ---- |
+| MySQL | `make mysql-init` | `make mysql-up` |
+| MariaDB | `make mariadb-init` | `make mariadb-up` |
+| SQL Server | `make sqlsrv-init` | `make sqlsrv-up` |
 
-### 搭建 MySQL 环境
+MySQL 的示例：
 
-````bash
-$ make mysql-init
-````
+```bash
+make mysql-init
+make mysql-up
+```
 
-### 设置 MySQL 环境
+- 首次创建大约需要 5 到 10 分钟（因网速而异）。最后显示“Encryption keys generated successfully.”即完成。
+- 刚创建完时，容器已经在运行，所以启动命令会显示“Running”。
+- 确认已启动。名称以 `docker-exment` 开头的容器的“STATUS”为“Up …”即完成。
 
-````bash
-$ make mysql-up
-````
+```bash
+docker ps
+```
 
-### 搭建 MariaDB 环境
-
-````bash
-$ make mariadb-init
-````
-
-### 设置 MariaDB 环境
-
-````bash
-$ make mariadb-up
-````
-
-### 搭建 SQL Server 环境
-
-````bash
-$ make sqlsrv-init
-````
-
-### 设置 SQL Server 环境
-
-````bash
-$ make sqlsrv-up
-````
+- <span class="red bold">电脑或服务器重启后，Exment 不会自动启动。</span>请在 docker-exment 文件夹中执行“2. 启动”的命令（例如 `make mysql-up`）。数据会保留。
 
 ### Exment 初始设置
 - 请打开下面的 URL，进行 Exment 的初始设置。(※更改了 Web 服务器的端口时，请用那个端口打开)  
@@ -156,6 +144,11 @@ http://localhost
 | 数据库名 | exment_database |
 | 用户名 | exment_user |
 | 密码 | secret |
+
+主机名是 `mysql`（数据库容器的名称），而不是 `127.0.0.1` 或 `localhost`。
+
+- 编辑 `exment-boilerplate/.env` 时需要 `sudo`（例如 `sudo vi exment-boilerplate/.env`），因为创建命令会更改文件的所有者。
+- 保持最初的设置时，邮件无法送达。请参照[邮件发送设置](/zh/mailsend_setting)页面进行设置。
 
 
 ## 连接服务器的步骤
@@ -178,6 +171,17 @@ docker exec -it 123412341234 /bin/bash
 ```
 
 - 这样就可以连接到运行着 Exment 的 Web 服务器。
+
+
+## 无法正常运行时
+
+| 状态 | 要确认的内容 |
+| ---- | ---- |
+| 显示“permission denied”，docker 命令无法运行 | 执行 `sudo usermod -aG docker $USER` 后，是否退出 Ubuntu（Linux）并重新打开 |
+| 显示“Cannot connect to the Docker daemon” | Docker 是否在运行。执行 `sudo systemctl start docker` |
+| 显示“failed to bind host port 0.0.0.0:80/tcp” | 其他软件正在使用 80 端口。请在 docker-exment 的 `.env` 中写入 `EXMENT_DOCKER_HTTP_PORTS=8080`，重新启动后打开 http://localhost:8080 |
+| 运行非常慢（Windows） | 是否把文件放在了 C 盘（`/mnt/c/...`）。请改放到 Ubuntu 内（`~/`） |
+| 无法连接数据库 | 主机名是否为 `mysql` 等容器的名称，端口是否为容器内的编号 |
 
 
 ## 其他

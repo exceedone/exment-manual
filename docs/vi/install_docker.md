@@ -103,43 +103,31 @@ git clone https://github.com/exceedone/exment-boilerplate.git
 - Nếu không dùng git, hãy tải cả hai dưới dạng zip và giải nén, đổi tên thư mục của exment-boilerplate thành "exment-boilerplate" (khi giải nén sẽ là "exment-boilerplate-master"), rồi đặt vào trong thư mục docker-exment.
 - Các lệnh dưới đây được chạy trong thư mục docker-exment. Hãy chạy lệnh của cơ sở dữ liệu bạn dùng.
 
+### Tạo và khởi động container
+Chạy các lệnh ở hàng của cơ sở dữ liệu bạn dùng, theo thứ tự "1. Tạo", "2. Khởi động". Chạy lệnh thứ hai sau khi lệnh thứ nhất kết thúc.
 
+| Cơ sở dữ liệu | 1. Tạo | 2. Khởi động |
+| ---- | ---- | ---- |
+| MySQL | `make mysql-init` | `make mysql-up` |
+| MariaDB | `make mariadb-init` | `make mariadb-up` |
+| SQL Server | `make sqlsrv-init` | `make sqlsrv-up` |
 
-### Dựng môi trường MySQL
+Ví dụ với MySQL:
 
-````bash
-$ make mysql-init
-````
+```bash
+make mysql-init
+make mysql-up
+```
 
-### Thiết lập môi trường MySQL
+- Lần đầu, việc tạo mất khoảng 5 đến 10 phút (tùy tốc độ đường truyền). Khi cuối cùng hiển thị "Encryption keys generated successfully." là xong.
+- Ngay sau khi tạo, các container đã chạy sẵn, nên lệnh khởi động hiển thị "Running".
+- Kiểm tra đã khởi động chưa. Nếu "STATUS" của các container có tên bắt đầu bằng `docker-exment` là "Up …" là được.
 
-````bash
-$ make mysql-up
-````
+```bash
+docker ps
+```
 
-### Dựng môi trường MariaDB
-
-````bash
-$ make mariadb-init
-````
-
-### Thiết lập môi trường MariaDB
-
-````bash
-$ make mariadb-up
-````
-
-### Dựng môi trường SQL Server
-
-````bash
-$ make sqlsrv-init
-````
-
-### Thiết lập môi trường SQL Server
-
-````bash
-$ make sqlsrv-up
-````
+- **Khi máy tính hoặc máy chủ khởi động lại, Exment không tự khởi động.** Hãy chạy lệnh ở "2. Khởi động" (ví dụ `make mysql-up`) trong thư mục docker-exment. Dữ liệu vẫn còn.
 
 ### Thiết lập ban đầu của Exment
 - Mở URL sau và thực hiện thiết lập ban đầu của Exment. (※Nếu đã đổi cổng của máy chủ Web, hãy mở bằng cổng đó)  
@@ -156,6 +144,11 @@ http://localhost
 | Cơ sở dữ liệu | exment_database |
 | Tên người dùng | exment_user |
 | Mật khẩu | secret |
+
+Tên máy chủ là `mysql` (tên container của cơ sở dữ liệu), không phải `127.0.0.1` hay `localhost`.
+
+- Khi sửa `exment-boilerplate/.env`, cần có `sudo` (ví dụ `sudo vi exment-boilerplate/.env`), vì lệnh tạo đã đổi chủ sở hữu của các tệp.
+- Với thiết lập ban đầu, email không được gửi đến nơi. Hãy thiết lập theo trang [Thiết lập gửi email](/vi/mailsend_setting).
 
 
 ## Các bước kết nối vào máy chủ
@@ -178,6 +171,17 @@ docker exec -it 123412341234 /bin/bash
 ```
 
 - Như vậy là kết nối được vào máy chủ Web đang chạy Exment.
+
+
+## Khi không hoạt động
+
+| Hiện tượng | Điều cần kiểm tra |
+| ---- | ---- |
+| Hiển thị "permission denied" và lệnh docker không chạy | Sau khi chạy `sudo usermod -aG docker $USER`, đã đăng xuất khỏi Ubuntu (Linux) và mở lại chưa |
+| Hiển thị "Cannot connect to the Docker daemon" | Docker có đang chạy không. Chạy `sudo systemctl start docker` |
+| Hiển thị "failed to bind host port 0.0.0.0:80/tcp" | Phần mềm khác đang dùng cổng 80. Ghi `EXMENT_DOCKER_HTTP_PORTS=8080` vào `.env` của docker-exment, khởi động lại và mở http://localhost:8080 |
+| Chạy rất chậm (Windows) | Có đặt tệp ở ổ C (`/mnt/c/...`) không. Hãy đặt lại bên trong Ubuntu (`~/`) |
+| Không kết nối được cơ sở dữ liệu | Tên máy chủ có phải là tên container như `mysql` không, và cổng có phải là số bên trong container không |
 
 
 ## Khác

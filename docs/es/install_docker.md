@@ -103,43 +103,31 @@ git clone https://github.com/exceedone/exment-boilerplate.git
 - Si no usa git, descargue los dos en zip y descomprímalos, cambie el nombre de la carpeta de exment-boilerplate a «exment-boilerplate» (al descomprimir se llama «exment-boilerplate-master») y colóquela dentro de la carpeta de docker-exment.
 - Los comandos de abajo se ejecutan en la carpeta de docker-exment. Ejecute los de la base de datos que use.
 
+### Crear e iniciar los contenedores
+Ejecute los comandos de la fila de su base de datos en el orden «1. Crear», «2. Iniciar». Ejecute el segundo cuando haya terminado el primero.
 
+| Base de datos | 1. Crear | 2. Iniciar |
+| ---- | ---- | ---- |
+| MySQL | `make mysql-init` | `make mysql-up` |
+| MariaDB | `make mariadb-init` | `make mariadb-up` |
+| SQL Server | `make sqlsrv-init` | `make sqlsrv-up` |
 
-### Crear el entorno de MySQL
+Ejemplo para MySQL:
 
-````bash
-$ make mysql-init
-````
+```bash
+make mysql-init
+make mysql-up
+```
 
-### Preparar el entorno de MySQL
+- La primera vez, la creación tarda unos 5 a 10 minutos (depende de la conexión). Está terminada cuando al final aparece «Encryption keys generated successfully.».
+- Justo después de crearlos, los contenedores ya están en marcha, así que el comando de inicio muestra «Running».
+- Compruebe que se han iniciado. Está bien si el «STATUS» de los contenedores cuyo nombre empieza por `docker-exment` es «Up …».
 
-````bash
-$ make mysql-up
-````
+```bash
+docker ps
+```
 
-### Crear el entorno de MariaDB
-
-````bash
-$ make mariadb-init
-````
-
-### Preparar el entorno de MariaDB
-
-````bash
-$ make mariadb-up
-````
-
-### Crear el entorno de SQL Server
-
-````bash
-$ make sqlsrv-init
-````
-
-### Preparar el entorno de SQL Server
-
-````bash
-$ make sqlsrv-up
-````
+- **Cuando se reinicia el PC o el servidor, Exment no se inicia solo.** Ejecute el comando de «2. Iniciar» (por ejemplo `make mysql-up`) en la carpeta docker-exment. Los datos se conservan.
 
 ### Configuración inicial de Exment
 - Abra la URL siguiente y haga la configuración inicial de Exment. (※Si ha cambiado el puerto del servidor web, ábrala con ese puerto)  
@@ -156,6 +144,11 @@ http://localhost
 | Base de datos | exment_database |
 | Nombre de usuario | exment_user |
 | Contraseña | secret |
+
+El nombre de host es `mysql` (el nombre del contenedor de la base de datos), no `127.0.0.1` ni `localhost`.
+
+- Para editar `exment-boilerplate/.env` hace falta `sudo` (por ejemplo `sudo vi exment-boilerplate/.env`), porque el comando de creación cambia el propietario de los archivos.
+- Con la configuración inicial, los correos no llegan. Configúrelo siguiendo la página [Configuración del envío de correo](/es/mailsend_setting).
 
 
 ## Pasos para conectarse al servidor
@@ -178,6 +171,17 @@ docker exec -it 123412341234 /bin/bash
 ```
 
 - Con esto puede conectarse al servidor web donde funciona Exment.
+
+
+## Cuando no funciona
+
+| Qué se ve | Qué comprobar |
+| ---- | ---- |
+| Aparece «permission denied» y los comandos de docker no funcionan | Si cerró la sesión de Ubuntu (Linux) y lo volvió a abrir después de `sudo usermod -aG docker $USER` |
+| Aparece «Cannot connect to the Docker daemon» | Si Docker está en marcha. Ejecute `sudo systemctl start docker` |
+| Aparece «failed to bind host port 0.0.0.0:80/tcp» | Otro programa usa el puerto 80. Escriba `EXMENT_DOCKER_HTTP_PORTS=8080` en el `.env` de docker-exment, inicie otra vez y abra http://localhost:8080 |
+| Funciona muy lento (Windows) | Si los archivos están en la unidad C (`/mnt/c/...`). Colóquelos dentro de Ubuntu (`~/`) |
+| No se puede conectar con la base de datos | Si el nombre de host es el nombre del contenedor, por ejemplo `mysql`, y si el puerto es el número de dentro del contenedor |
 
 
 ## Otros
