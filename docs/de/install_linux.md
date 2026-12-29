@@ -10,11 +10,11 @@ Der grobe Ablauf ist der folgende.
 4. Im Browser die Erstinstallation von Exment ausführen
 
 ## Umgebung
-Die Schritte dieser Seite wurden in der folgenden Umgebung erstellt.  
-- Red Hat Enterprise Linux release 8.6
-- Apache 2.4.37
-- PHP 8.2.x
-- MySQL 8
+Die Schritte dieser Seite wurden in der folgenden Umgebung geprüft.  
+- AlmaLinux 9.9, Rocky Linux 9.9 (kompatibel mit Red Hat Enterprise Linux 9)
+- Apache 2.4.62
+- PHP 8.3.x (Remi-Repository)
+- MySQL 8.4
 
 ## Hinweise
 
@@ -50,42 +50,42 @@ dnf install -y wget firewalld unzip git
 - Installieren Sie das Konfigurationspaket des Remi-Repositorys und EPEL, das für dessen Verwendung nötig ist.
 
 ~~~
-dnf install -y https://dl.fedoraproject.org/pub/epel/epel-release-latest-8.noarch.rpm  
-dnf install -y https://rpms.remirepo.net/enterprise/remi-release-8.rpm
+dnf install -y https://dl.fedoraproject.org/pub/epel/epel-release-latest-9.noarch.rpm  
+dnf install -y https://rpms.remirepo.net/enterprise/remi-release-9.rpm
 ~~~
 
 - Wechseln Sie das Repository, das für die php-Pakete verwendet wird.
 
 ~~~
 dnf module reset php -y
-dnf module enable php:remi-8.2 -y
+dnf module enable php:remi-8.3 -y
 ~~~
 
 - Prüfen Sie die Liste der PHP-Pakete, die gerade verwendet werden und die verfügbar sind.  
-Wenn bei remi-8.2 ein [e] steht, ist alles in Ordnung.
+Wenn bei remi-8.3 ein [e] steht, ist alles in Ordnung.
 
 ~~~
 dnf module list php
 ~~~
 
-- Installieren Sie php und die zugehörigen Bibliotheken.
+- Installieren Sie Apache, PHP und die zugehörigen Bibliotheken.
 
 ~~~
-dnf install php php-cli php-common php-mbstring php-mysqli php-dom php-gd php-zip php-sodium -y php-process
+dnf install -y httpd php php-cli php-common php-fpm php-mbstring php-mysqlnd php-xml php-gd php-zip php-sodium php-intl php-bcmath php-opcache php-process
 ~~~
 
-- Prüfen Sie, dass die Version von PHP 8.2 ist.  
+- Prüfen Sie, dass die Version von PHP 8.3 ist.  
 
 ~~~
 php -v
 ~~~
 
-- Stellen Sie ein, dass Apache startet.
+- Starten Sie php-fpm und Apache und stellen Sie den automatischen Start ein.  
+Unter RHEL 9 und kompatiblen Systemen führt Apache PHP über php-fpm aus.
 
 ~~~
-systemctl enable httpd.service
-systemctl start httpd.service
-service httpd start
+systemctl enable php-fpm httpd
+systemctl start php-fpm httpd
 ~~~
 
 - Stellen Sie die Firewall ein.  
@@ -137,17 +137,16 @@ vi /etc/httpd/conf/httpd.conf
 <VirtualHost *:80>
   DocumentRoot /var/www/exment/public
   <Directory /var/www/exment/public>
-    Allow from all
     AllowOverride All
     Require all granted
   </Directory>
 </VirtualHost>
 ~~~
 
-- Starten Sie apache neu.
+- Starten Sie php-fpm und Apache neu. Auch wenn Sie php.ini ändern, müssen Sie php-fpm neu starten.
 
 ~~~
-service httpd restart
+systemctl restart php-fpm httpd
 ~~~
 
 - (Empfohlen) Fügen Sie den Anmeldebenutzer zur Gruppe apache hinzu. Dann kann der Anmeldebenutzer die Dateien im Ordner exment frei bearbeiten. Die Gruppe gilt, nachdem Sie sich per SSH neu verbunden haben.  
@@ -162,13 +161,8 @@ Auch wenn Sie MySQL nicht auf demselben Server installieren, müssen Sie den mys
 ※Wenn Sie MySQL auf demselben Server installieren, überspringen Sie diesen Schritt.
 
 ~~~
-rpm -ivh https://dev.mysql.com/get/mysql84-community-release-el8-2.noarch.rpm
+rpm -ivh https://dev.mysql.com/get/mysql84-community-release-el9-2.noarch.rpm
 rpm --import https://repo.mysql.com/RPM-GPG-KEY-mysql-2023
-
-# Hiermit prüfen, ob es mysql-community-client gibt
-dnf search mysql-community-client
-# Wenn der Befehl oben eine Meldung wie „Error: Unable to find a match: mysql-community-client“ ausgibt (nicht vorhanden), zuerst den folgenden Befehl ausführen
-dnf -y module disable mysql
 
 # mysql-community-client installieren
 dnf -y install mysql-community-client
