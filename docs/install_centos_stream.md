@@ -8,6 +8,7 @@ The overall flow is as follows.
 2. Put PHP, Apache and composer on the web server
 3. Place the Exment files and set the permissions
 4. Do the initial installation of Exment in the browser
+5. Set the task schedule (cron)
 
 <figure class="dg" data-dg="linux_shape" role="group" aria-label="The finished setup on Linux">
 <div class="dg-row">
@@ -54,61 +55,63 @@ Note: the steps have moved to the [MySQL installation procedure](/install_mysql)
 Note: the steps have moved to the [Driver change of session cache](/additional_session_cache_driver) page.
 
 ### Web Server
-- First, bring the current packages up to date and install the required libraries.  
+Go through the steps in this order. After each step, check that no error is shown.
 
-~~~
+#### 1. Update the packages and install the tools you need
+
+~~~ bash
 dnf -y upgrade
 dnf install -y wget firewalld unzip git
 ~~~
 
+#### 2. Install PHP 8.3
 
-- Install the configuration package of the Remi repository and the EPEL needed to use it.
+- Add the Remi repository, which provides PHP 8.3, and EPEL, which it needs.
 
-~~~
+~~~ bash
 dnf install epel-release -y
 dnf install https://rpms.remirepo.net/enterprise/remi-release-9.rpm -y
 dnf install dnf-utils -y
 ~~~
 
-- Switch the repository used for the php packages.
+- Switch to PHP 8.3.
 
-~~~
+~~~ bash
 dnf module reset php -y
 dnf module enable php:remi-8.3 -y
 ~~~
 
-- Check the list of the PHP packages in use now and the ones available.  
-It is OK if remi-8.3 has [e].
+- Check that it has been switched. It is OK if remi-8.3 has [e] in the list.
 
-~~~
+~~~ bash
 dnf module list php
 ~~~
 
-- Install php and the related libraries.
+- Install PHP and the related libraries.
 
-~~~
+~~~ bash
 dnf install php php-cli php-common php-mbstring php-mysqli php-dom php-gd php-zip php-sodium php-process -y
 ~~~
 
-- Check that the PHP version is 8.3.  
+- Check the version. You are done when "PHP 8.3.…" is shown.
 
-~~~
+~~~ bash
 php -v
 ~~~
 
-- Set Apache to start.
+#### 3. Install Apache and start it
+The second line makes Apache start by itself when the server is restarted.
 
-~~~
+~~~ bash
 dnf install httpd -y
 systemctl enable httpd.service
 systemctl start httpd.service
-service httpd start
 ~~~
 
-- Set the firewall.  
+#### 4. Allow web access in the firewall
 Note: change the settings according to the security you need.
 
-~~~
+~~~ bash
 systemctl start firewalld
 systemctl enable firewalld
 firewall-cmd --add-service=http --zone=public --permanent
@@ -116,20 +119,9 @@ firewall-cmd --add-service=https --zone=public --permanent
 systemctl reload firewalld
 ~~~
 
-- If necessary, disable SELinux.  
-Note: change the settings according to the security you need.
+#### 5. Install composer
 
-~~~
-vi /etc/selinux/config
-# Change to SELINUX=disabled
-
-setenforce 0
-service httpd restart
-~~~
-
-- Install composer.  
-
-~~~
+~~~ bash
 cd ~
 php -r "copy('https://getcomposer.org/installer', 'composer-setup.php');"
 php composer-setup.php
@@ -137,67 +129,99 @@ php -r "unlink('composer-setup.php');"
 mv composer.phar /usr/local/bin/composer
 ~~~
 
-- Edit php.ini as you need.  
-In particular, edit this file when you change the memory amount, the timeout time and so on described in [PHP setting value change](/additional_php_ini).
+- Set the SELinux label again, so that Apache can run composer too.
 
+~~~ bash
+restorecon /usr/local/bin/composer
 ~~~
-vi /etc/php.ini
+
+- Let PHP (php-fpm) find composer. Open the settings file, remove the `;` at the start of the line `;env[PATH] = /usr/local/bin:/usr/bin:/bin`, and save.
+
+~~~ bash
+vi /etc/php-fpm.d/www.conf
 ~~~
 
-- Edit httpd.conf.
+- Check it. You are done when the version is shown, such as "Composer version 2.…".
 
+~~~ bash
+sudo -u apache composer --version
 ~~~
-vi /etc/httpd/conf/httpd.conf
 
-# Add the following to the end
+Note: run composer as an ordinary user or as apache, not as root. As root it asks "Continue as root/super user [yes]?" and waits for an answer.
 
+#### 6. Change the PHP settings
+Make a settings file with the values recommended for Exment (see "Recommended settings" in [Server settings](/server?id=recommended-settings)).  
+Also edit this file when you change the memory amount, the timeout time and so on described in [PHP setting value change](/additional_php_ini).
+
+~~~ bash
+tee /etc/php.d/99-exment.ini <<'EOF'
+memory_limit = 512M
+max_input_vars = 10000
+upload_max_filesize = 10M
+post_max_size = 10M
+max_file_uploads = 100
+max_execution_time = 180
+EOF
+~~~
+
+#### 7. Publish only the "public" folder of Exment
+Make a settings file for Apache. <span class="red bold">Only the `public` folder of Exment is published on the web.</span> If you publish the `exment` folder, the settings file with the passwords (.env) can be read from outside.
+
+~~~ bash
+tee /etc/httpd/conf.d/exment.conf <<'EOF'
 <VirtualHost *:80>
   DocumentRoot /var/www/exment/public
   <Directory /var/www/exment/public>
-    Allow from all
     AllowOverride All
     Require all granted
   </Directory>
 </VirtualHost>
+EOF
 ~~~
 
-- Restart apache and PHP (php-fpm).
+#### 8. (Recommended) Add the login user to the apache group
+Then the login user can edit the files in the exment folder. The group takes effect after you reconnect by SSH.  
+Note: the example below is for when the login user is "ec2-user".
 
-~~~
-systemctl restart php-fpm httpd
-~~~
-
-- (Recommended) Add the login user to the apache group. Then the login user can freely edit the files in the exment folder. The group takes effect after you reconnect by SSH.  
-Note: the line below is for when the login user is "ec2-user".
-
-~~~
+~~~ bash
 usermod -aG apache ec2-user
 ~~~
 
-- **(Only if MySQL is not installed on the same server)**  
-Even when MySQL is not installed on the same server, the mysql client must be installed so that the mysql command can be run.  
-Note: if you install MySQL on the same server, skip this step.
+#### 9. (Only if the database is on another server) Install the mysql command
+Exment uses the commands `mysql` and `mysqldump`, for example for backups. If you install MySQL on the same server, skip this step.
 
-~~~
+- Add the MySQL repository.
+
+~~~ bash
 rpm -ivh https://dev.mysql.com/get/mysql84-community-release-el9-2.noarch.rpm
 rpm --import https://repo.mysql.com/RPM-GPG-KEY-mysql-2023
 dnf clean packages
 dnf update -y
+~~~
 
-# Run this to check whether mysql-community-client exists
+- Check that `mysql-community-client` is found.
+
+~~~ bash
 dnf search mysql-community-client
-# If the command above shows a message that it does not exist, such as "Error: Unable to find a match: mysql-community-client", run the following command first
-dnf -y module disable mysql
+~~~
 
-# Install mysql-community-client
+- Install it.
+
+~~~ bash
 dnf -y install mysql-community-client
 ~~~
 
+If "Error: Unable to find a match: mysql-community-client" is shown, run the following command and then install again.
 
-- Place Exment on the server. Download the latest Exment file and extract it.  
-Note: these are the steps of the easy installation. For a manual installation, place it by following the [manual installation](/quickstart_manual) page.
-
+~~~ bash
+dnf -y module disable mysql
 ~~~
+
+#### 10. Place the Exment files
+Download the latest Exment and extract it.  
+Note: these are the steps of the easy installation. For a manual installation, place the files by following the [manual installation](/quickstart_manual) page.
+
+~~~ bash
 cd /var/www
 wget https://exment.net/downloads/en/exment.zip
 unzip exment.zip
@@ -205,26 +229,109 @@ rm exment.zip -f
 cd exment
 ~~~
 
-- Set the file permissions. Run the following commands.
+#### 11. Set the file permissions
 
-~~~
-# Add the minimum permissions
+- Change the owner of the folder to the user that runs Apache (apache).
+
+~~~ bash
 chmod 0775 /var/www/exment
 chown -R apache:apache /var/www/exment
+~~~
 
-# Run the following command to give the user and group permissions of the folders. Do 1 or 2
-# Note: if the permissions are not enough, run it with stronger permissions, for example by adding sudo
-# 1. For the easy installation
+- Give permissions to the folders Exment writes to. Run **only one** of the two, depending on how you install.  
+You are asked for the user name and the group name. `[apache]` is shown, so just press Enter twice.
+
+~~~ bash
+# For the easy installation
 php artisan exment:setup-dir --easy=1
-# 2. For a manual installation
+~~~
+
+~~~ bash
+# For the manual installation
 php artisan exment:setup-dir
 ~~~
 
-- In the browser of your own PC, open the IP address of the web server you made and finish the initial installation of Exment.
+- Restart Apache and PHP (php-fpm).
 
-- Note: if you installed by the easy installation, run the following command when the initial installation is finished. It puts back the permissions that are needed only during installation.
-
+~~~ bash
+systemctl restart php-fpm httpd
 ~~~
+
+#### 12. Add the SELinux settings
+SELinux is a security function of Linux that limits where Apache can write and connect. <span class="red bold">You do not need to turn it off.</span> Add only what Exment needs.  
+Note: if `getenforce` answers "Disabled", skip this step.
+
+- Install the commands used for the settings.
+
+~~~ bash
+dnf install -y policycoreutils-python-utils
+~~~
+
+- Allow writing to the two folders Exment always writes to. This is needed to save logs, attachments, plugins and so on.
+
+~~~ bash
+semanage fcontext -a -t httpd_sys_rw_content_t "/var/www/exment/storage(/.*)?"
+semanage fcontext -a -t httpd_sys_rw_content_t "/var/www/exment/bootstrap/cache(/.*)?"
+~~~
+
+- (Only for the easy installation) Allow writing to the places used only during the installation. You take this back in step 14.
+
+~~~ bash
+semanage fcontext -a -t httpd_sys_rw_content_t "/var/www/exment/(app|config|public|resources)(/.*)?"
+semanage fcontext -a -t httpd_sys_rw_content_t "/var/www/exment/\.env"
+~~~
+
+- Apply the settings so far to the files.
+
+~~~ bash
+restorecon -R /var/www/exment
+~~~
+
+- Allow the connection to the database. This is needed even when the database is on the same server.
+
+~~~ bash
+setsebool -P httpd_can_network_connect_db on
+~~~
+
+- (Only if necessary) If you use functions that connect to the outside by https, such as webhooks or the Exment news on the top page, allow connections to the outside too.
+
+~~~ bash
+setsebool -P httpd_can_network_connect on
+~~~
+
+#### 13. Do the initial installation in the browser
+Open `http://(IP address of the server)/` in the browser of your own PC. When the installation screen is shown, follow the steps of the [easy installation](/quickstart_easy).
+
+#### 14. (Only for the easy installation) Put the permissions back
+When the initial installation is finished, run the following commands. They put back the permissions that are needed only during the installation.
+
+~~~ bash
+cd /var/www/exment
 php artisan exment:setup-dir --easy_clear=1
 ~~~
 
+Also remove the SELinux permissions that are needed only during the installation.
+
+~~~ bash
+semanage fcontext -d "/var/www/exment/(app|config|public|resources)(/.*)?"
+semanage fcontext -d "/var/www/exment/\.env"
+restorecon -R /var/www/exment
+~~~
+
+Note: before you restore a backup from the screen, add the permissions for "the places used only during the installation" in step 12 again.
+
+#### 15. Set the task schedule (cron)
+Notifications and automatic backups do not run unless cron is set. Set it by following the [Task schedule](/additional_task_schedule) page.
+
+## When it does not work
+
+| What you see | What to check |
+| --- | --- |
+| No answer when you open it in the browser | The firewall settings in step 4. On a cloud server, also allow port 80 in the settings of the cloud (such as the security group of AWS) |
+| The test page of Apache is shown instead of Exment | The contents of the settings file in step 7, and whether you ran `systemctl restart httpd` after making it |
+| "Permission denied", or an error that .env cannot be written | The permissions in step 11 and the SELinux settings in step 12 |
+| "Could not confirm the installation of Composer." is shown | `restorecon` in step 5, and the setting `env[PATH]` in www.conf. After correcting them, run `systemctl restart php-fpm` |
+| The version shown by `php -v` is not 8.3 | Start again from "Switch to PHP 8.3" in step 2 |
+| It cannot connect to the database | The host name, the port and the permissions of the user, and the `setsebool` setting in step 12. If the database is MariaDB, select "MariaDB" as the type |
+
+For other errors, see [Troubleshooting](/troubleshooting).
