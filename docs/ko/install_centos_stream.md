@@ -25,6 +25,15 @@ Web 서버의 설치부터 시작해서, 아무것도 없는 상태에서 만듭
 <figcaption>브라우저에서 웹 서버를 거쳐 Exment를 씁니다. 데이터는 데이터베이스에, 파일은 Exment 폴더에 들어갑니다</figcaption>
 </figure>
 
+<!-- mv:server_linux -->
+**동영상으로 보기(82초)**  
+빈 Linux 서버에 Exment를 설치하고 로그인하기까지의 흐름을 알 수 있습니다.
+
+<video class="mv" muted playsinline controls preload="none" poster="/media/howto/server_linux_en.webp" width="1280" height="720" aria-label="Linux로 환경 구축" style="max-width:100%;height:auto"><source src="/media/howto/server_linux_x.mp4" type="video/mp4"><track kind="captions" srclang="ko" label="한국어" src="/docs/media/howto/server_linux_ko.vtt" default></video>
+
+<small>음성: 영어, Kokoro(합성 음성), 한국어 자막. 화면의 데이터와 이름은 가상입니다.</small>
+<!-- /mv:server_linux -->
+
 ## 환경
 이 페이지의 절차는 다음 환경에서 만들었습니다.  
 - CentOS Stream

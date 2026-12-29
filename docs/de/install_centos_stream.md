@@ -25,6 +25,15 @@ Der grobe Ablauf ist der folgende.
 <figcaption>Exment wird im Browser über den Webserver genutzt. Daten liegen in der Datenbank, Dateien im Exment-Ordner</figcaption>
 </figure>
 
+<!-- mv:server_linux -->
+**Als Video ansehen (82 Sekunden)**  
+Der ganze Ablauf vom leeren Linux-Server bis zur ersten Anmeldung.
+
+<video class="mv" muted playsinline controls preload="none" poster="/media/howto/server_linux_en.webp" width="1280" height="720" aria-label="Aufbau unter Linux" style="max-width:100%;height:auto"><source src="/media/howto/server_linux_x.mp4" type="video/mp4"><track kind="captions" srclang="de" label="Deutsch" src="/docs/media/howto/server_linux_de.vtt" default></video>
+
+<small>Sprache: Englisch, Kokoro (synthetische Stimme), mit deutschen Untertiteln. Daten und Namen sind fiktiv.</small>
+<!-- /mv:server_linux -->
+
 ## Umgebung
 Die Schritte dieser Seite wurden in der folgenden Umgebung erstellt.  
 - CentOS Stream

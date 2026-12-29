@@ -25,6 +25,15 @@ Web サーバーのインストールから始めて、新しい環境を一か�
 <figcaption style="word-break:keep-all;overflow-wrap:anywhere">ブラウザーから Web サーバーを<wbr>通って Exment を<wbr>使う。<wbr>データは<wbr>データベースに、<wbr>ファイルは Exment の<wbr>フォルダーに<wbr>入る</figcaption>
 </figure>
 
+<!-- mv:server_linux -->
+**動画で見る（90秒）**  
+何もない Linux のサーバーに Exment を入れて、ログインするまでの流れが分かります。
+
+<video class="mv" muted playsinline controls preload="none" poster="/media/howto/server_linux_ja.webp" width="1280" height="720" aria-label="Linuxによる環境構築" style="max-width:100%;height:auto"><source src="/media/howto/server_linux_ja.mp4" type="video/mp4"><track kind="captions" srclang="ja" label="日本語" src="/docs/media/howto/server_linux_ja.vtt"></video>
+
+<small>声：VOICEVOX:四国めたん（合成音声）。画面のデータと名前は架空です。</small>
+<!-- /mv:server_linux -->
+
 ## 環境
 このページの手順は、次の環境で作っています。  
 - CentOS Stream

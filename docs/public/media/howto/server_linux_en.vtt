@@ -1,0 +1,60 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:05.312
+Install Exment
+on a Linux server
+
+00:00:06.312 --> 00:00:09.803
+First, install PHP
+and the Apache web server.
+
+00:00:12.003 --> 00:00:15.105
+Start Apache.
+If it says active, it is running.
+
+00:00:17.305 --> 00:00:21.029
+Let http and https
+through the firewall.
+
+00:00:23.229 --> 00:00:26.405
+Next, composer,
+the tool that installs the parts.
+
+00:00:28.605 --> 00:00:32.371
+Make only the public folder
+inside exment open to the web.
+
+00:00:34.571 --> 00:00:36.633
+Download Exment
+and unzip it.
+
+00:00:38.833 --> 00:00:42.441
+Set the permissions.
+When asked for names, press Enter twice.
+
+00:00:44.641 --> 00:00:48.011
+Keep SELinux on,
+and add the settings on this page.
+
+00:00:50.211 --> 00:00:53.221
+Open the server in a browser,
+and choose your language.
+
+00:00:55.421 --> 00:00:58.736
+Enter the name and password
+of the database you prepared.
+
+00:01:00.936 --> 00:01:04.633
+Check the server settings.
+Fix anything red before going on.
+
+00:01:06.833 --> 00:01:09.969
+Click Execute Install,
+and wait until it is done.
+
+00:01:12.169 --> 00:01:15.585
+When it is done, run this command
+to put the permissions back.
+
+00:01:17.785 --> 00:01:19.528
+Log in, and you are ready

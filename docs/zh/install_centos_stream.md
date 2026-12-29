@@ -25,6 +25,15 @@
 <figcaption>通过浏览器经 Web 服务器使用 Exment。数据存入数据库，文件存入 Exment 的文件夹</figcaption>
 </figure>
 
+<!-- mv:server_linux -->
+**观看视频（82秒）**  
+了解从空的 Linux 服务器到首次登录的全部流程。
+
+<video class="mv" muted playsinline controls preload="none" poster="/media/howto/server_linux_en.webp" width="1280" height="720" aria-label="用 Linux 搭建环境" style="max-width:100%;height:auto"><source src="/media/howto/server_linux_x.mp4" type="video/mp4"><track kind="captions" srclang="zh" label="简体中文" src="/docs/media/howto/server_linux_zh.vtt" default></video>
+
+<small>语音：英语，Kokoro（合成语音），附中文字幕。画面中的数据和名称均为虚构。</small>
+<!-- /mv:server_linux -->
+
 ## 环境
 本页的步骤是在下面的环境中编写的。  
 - CentOS Stream

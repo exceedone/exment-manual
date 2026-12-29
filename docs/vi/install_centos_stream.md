@@ -25,6 +25,15 @@ Trình tự chung như sau.
 <figcaption>Dùng Exment từ trình duyệt qua máy chủ Web. Dữ liệu vào cơ sở dữ liệu, tệp vào thư mục Exment</figcaption>
 </figure>
 
+<!-- mv:server_linux -->
+**Xem video (82 giây)**  
+Toàn bộ các bước, từ máy chủ Linux trống đến lần đăng nhập đầu tiên.
+
+<video class="mv" muted playsinline controls preload="none" poster="/media/howto/server_linux_en.webp" width="1280" height="720" aria-label="Dựng môi trường bằng Linux" style="max-width:100%;height:auto"><source src="/media/howto/server_linux_x.mp4" type="video/mp4"><track kind="captions" srclang="vi" label="Tiếng Việt" src="/docs/media/howto/server_linux_vi.vtt" default></video>
+
+<small>Giọng đọc: tiếng Anh, Kokoro (giọng tổng hợp), có phụ đề tiếng Việt. Dữ liệu và tên trên màn hình là giả định.</small>
+<!-- /mv:server_linux -->
+
 ## Môi trường
 Các bước ở trang này được dựng với môi trường sau.  
 - CentOS Stream

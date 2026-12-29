@@ -25,6 +25,15 @@ The overall flow is as follows.
 <figcaption>People use Exment from the browser through the web server. Data goes into the database, files into the Exment folder</figcaption>
 </figure>
 
+<!-- mv:server_linux -->
+**Watch the video (82 seconds)**  
+See the whole flow: from an empty Linux server to your first login.
+
+<video class="mv" muted playsinline controls preload="none" poster="/media/howto/server_linux_en.webp" width="1280" height="720" aria-label="Environment Setup with Linux" style="max-width:100%;height:auto"><source src="/media/howto/server_linux_en.mp4" type="video/mp4"><track kind="captions" srclang="en" label="English" src="/docs/media/howto/server_linux_en.vtt"></video>
+
+<small>Voice: Kokoro (synthetic voice). Data and names on the screens are fictional.</small>
+<!-- /mv:server_linux -->
+
 ## Environment
 The steps on this page were made with the following environment.  
 - CentOS Stream

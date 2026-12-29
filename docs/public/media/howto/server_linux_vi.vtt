@@ -1,0 +1,55 @@
+WEBVTT
+
+00:00:00.100 --> 00:00:05.762 line:56%
+Cài Exment lên máy chủ Linux
+
+00:00:05.912 --> 00:00:11.457 line:84% position:13% size:85% align:start
+Trước tiên, cài PHP và máy chủ web Apache.
+
+00:00:11.607 --> 00:00:16.759 line:84% position:13% size:85% align:start
+Khởi động Apache. Nếu
+hiện active là đang chạy.
+
+00:00:16.909 --> 00:00:22.683 line:84% position:13% size:85% align:start
+Cho phép http và https qua tường lửa.
+
+00:00:22.833 --> 00:00:28.059 line:84% position:13% size:85% align:start
+Tiếp theo là composer, công
+cụ cài các thành phần.
+
+00:00:28.209 --> 00:00:34.024 line:84% position:13% size:85% align:start
+Chỉ công khai thư mục
+public nằm trong exment.
+
+00:00:34.174 --> 00:00:38.286 line:84% position:13% size:85% align:start
+Tải Exment về và giải nén.
+
+00:00:38.436 --> 00:00:44.094 line:84% position:13% size:85% align:start
+Đặt quyền. Khi được hỏi
+tên, nhấn Enter hai lần.
+
+00:00:44.244 --> 00:00:49.664 line:84% position:13% size:85% align:start
+Không tắt SELinux, hãy thêm
+các thiết lập ở trang này.
+
+00:00:49.814 --> 00:00:54.874 line:84% position:13% size:85% align:start
+Mở máy chủ bằng trình
+duyệt và chọn ngôn ngữ.
+
+00:00:55.024 --> 00:01:00.389 line:84% position:13% size:85% align:start
+Nhập tên và mật khẩu của
+cơ sở dữ liệu đã chuẩn bị.
+
+00:01:00.539 --> 00:01:06.286 line:84% position:13% size:85% align:start
+Kiểm tra thiết lập máy chủ. Sửa
+mục màu đỏ rồi mới tiếp tục.
+
+00:01:06.436 --> 00:01:11.622 line:84% position:13% size:85% align:start
+Nhấn “Execute Install” và chờ đến khi xong.
+
+00:01:11.772 --> 00:01:17.238 line:84% position:13% size:85% align:start
+Khi xong, chạy lệnh này
+để đưa quyền về như cũ.
+
+00:01:17.388 --> 00:01:21.491 line:56%
+Đăng nhập được là xong

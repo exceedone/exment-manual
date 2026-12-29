@@ -1,0 +1,52 @@
+WEBVTT
+
+00:00:00.100 --> 00:00:05.762 line:56%
+Linux 서버에 Exment 설치하기
+
+00:00:05.912 --> 00:00:11.457 line:84% position:13% size:85% align:start
+먼저 PHP와 웹 서버 Apache를 설치합니다.
+
+00:00:11.607 --> 00:00:16.759 line:84% position:13% size:85% align:start
+Apache를 시작합니다.
+active가 나오면 작동 중입니다.
+
+00:00:16.909 --> 00:00:22.683 line:84% position:13% size:85% align:start
+방화벽에서 http와 https를 허용합니다.
+
+00:00:22.833 --> 00:00:28.059 line:84% position:13% size:85% align:start
+다음은 composer. 부품을 설치하는 도구입니다.
+
+00:00:28.209 --> 00:00:34.024 line:84% position:13% size:85% align:start
+공개하는 것은 exment 안의
+public 폴더뿐입니다.
+
+00:00:34.174 --> 00:00:38.286 line:84% position:13% size:85% align:start
+Exment를 내려받아 압축을 풉니다.
+
+00:00:38.436 --> 00:00:44.094 line:84% position:13% size:85% align:start
+권한을 설정합니다. 이름을 물으면
+Enter를 두 번 누릅니다.
+
+00:00:44.244 --> 00:00:49.664 line:84% position:13% size:85% align:start
+SELinux는 끄지 않고, 이
+페이지의 설정을 추가합니다.
+
+00:00:49.814 --> 00:00:54.874 line:84% position:13% size:85% align:start
+브라우저로 서버를 열고 언어를 고릅니다.
+
+00:00:55.024 --> 00:01:00.389 line:84% position:13% size:85% align:start
+준비한 데이터베이스의 이름과 비밀번호를 넣습니다.
+
+00:01:00.539 --> 00:01:06.286 line:84% position:13% size:85% align:start
+서버 설정을 확인합니다. 빨간
+표시는 고친 뒤 진행합니다.
+
+00:01:06.436 --> 00:01:11.622 line:84% position:13% size:85% align:start
+"Execute Install"을
+누르고 끝날 때까지 기다립니다.
+
+00:01:11.772 --> 00:01:17.238 line:84% position:13% size:85% align:start
+끝나면 이 명령으로 권한을 되돌립니다.
+
+00:01:17.388 --> 00:01:21.491 line:56%
+로그인하면 완성입니다

@@ -25,6 +25,15 @@ El flujo general es el siguiente.
 <figcaption>Exment se usa desde el navegador a través del servidor web. Los datos van a la base de datos y los archivos, a la carpeta de Exment</figcaption>
 </figure>
 
+<!-- mv:server_linux -->
+**Ver en vídeo (82 segundos)**  
+Todo el proceso, desde un servidor Linux vacío hasta el primer inicio de sesión.
+
+<video class="mv" muted playsinline controls preload="none" poster="/media/howto/server_linux_en.webp" width="1280" height="720" aria-label="Creación del entorno en Linux" style="max-width:100%;height:auto"><source src="/media/howto/server_linux_x.mp4" type="video/mp4"><track kind="captions" srclang="es" label="Español" src="/docs/media/howto/server_linux_es.vtt" default></video>
+
+<small>Voz: inglés, Kokoro (voz sintética), con subtítulos en español. Los datos y nombres son ficticios.</small>
+<!-- /mv:server_linux -->
+
 ## Entorno
 Los pasos de esta página se han preparado con el entorno siguiente.  
 - CentOS Stream
