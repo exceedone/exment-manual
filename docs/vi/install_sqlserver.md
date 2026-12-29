@@ -118,7 +118,7 @@ Trong danh sách cơ sở dữ liệu ở "Users mapped to this login", chọn c
 - Trong "SQL Server Configuration Manager", bấm chuột phải vào "TCP/IP" và bấm "Properties".  
 Sau đó mở tab "IP Addresses" và kiểm tra giá trị "TCP Dynamic Ports" ở dưới cùng. (Giá trị này sẽ dùng sau, ở phần thiết lập cơ sở dữ liệu của Exment.)  
 ![Cài đặt SQL Server](../img/database/sqlserver9.png)  
-![Cài đặt SQL Server](../img/database/sqlserver10.png)  
+![Cài đặt SQL Server](../img/database/sqlserver_tcpip.png)  
 
 
 ## Kiểm tra kết nối

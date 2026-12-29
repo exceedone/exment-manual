@@ -118,7 +118,7 @@ En «Pertenencia al rol de la base de datos», elija los siguientes.
 - En «Administrador de configuración de SQL Server», haga clic con el botón derecho en «TCP/IP» y haga clic en «Propiedades».  
 Después, abra la pestaña «Direcciones IP» y compruebe el valor de «Puertos dinámicos TCP», al final del todo. (Se usará después en la configuración de la base de datos de Exment.)  
 ![Instalación de SQL Server](../img/database/sqlserver9.png)  
-![Instalación de SQL Server](../img/database/sqlserver10.png)  
+![Instalación de SQL Server](../img/database/sqlserver_tcpip.png)  
 
 
 ## Comprobación de la conexión

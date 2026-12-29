@@ -39,7 +39,6 @@ XAMPP は、PHP・Apache・MySQL を一括でインストールできるソフ�
 ![XAMPPインストール画面](img/xampp/xampp_win.png)
 
 3. XAMPP のインストールを進めます。  
-![XAMPPインストール画面](img/xampp/xampp1.png)
 
 4. 途中で、XAMPP のコンポーネントを選択する画面が表示されます。Apache と MySQL を選択します。  
 「phpMyAdmin」にもチェックを付けます。  
@@ -133,7 +132,6 @@ EXMENT_MYSQL_BIN_DIR="C:/xampp/mysql/bin"
 </figure>
 
 1. フォルダー「C:\xampp」の中に、フォルダー「local」を作成します。  
-![サブドメイン設定](img/xampp/subdomain1.png)
 
 2. "C:\xampp\apache\conf\extra\httpd-vhosts.conf" を開きます。
 

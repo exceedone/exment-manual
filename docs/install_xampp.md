@@ -39,7 +39,6 @@ Go in this order.
 ![XAMPP installation screen](img/xampp/xampp_win.png)
 
 3. Proceed with the installation of XAMPP.  
-![XAMPP installation screen](img/xampp/xampp1.png)
 
 4. On the way, a screen for selecting the XAMPP components appears. Select Apache and MySQL.  
 Also check "phpMyAdmin".  
@@ -133,7 +132,6 @@ So we strongly recommend the settings that prevent this problem. Set them with t
 </figure>
 
 1. Create the folder "local" in the folder "C:\xampp".  
-![Subdomain settings](img/xampp/subdomain1.png)
 
 2. Open "C:\xampp\apache\conf\extra\httpd-vhosts.conf".
 

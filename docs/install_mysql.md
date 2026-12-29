@@ -42,28 +42,19 @@ Note: MySQL Installer is provided only for the MySQL 8.0 series. For MySQL 8.1 a
 - Run the downloaded MSI file and install by following the guidance on the screen (the wizard).
 	- On the Welcome screen, click "Next".
 
-		![MySQL installation screen](img/xampp/mysql30.png)
 	- Accept the License Agreement and click "Next".
 
-		![MySQL installation screen](img/xampp/mysql20.png)
 	- For Setup Type, select "Complete".
 
 		![MySQL installation screen](img/xampp/mysql21.png)
 	- Click "Install".
 
-		![MySQL installation screen](img/xampp/mysql22.png)
-	- When the installation is finished, click "Finish".
-
-		![MySQL installation screen](img/xampp/mysql23.png)
+	- When the installation is finished, make sure that "Run MySQL Configurator" is checked and click "Finish".
 
 - When the MSI installation is finished, MySQL Server Configurator opens by itself.
 	- On "Welcome to the MySQL Server Configurator", click "Next".
 
-		![MySQL installation screen](img/xampp/mysql31.png)
-
 - Data Directory: keep the first value and click "Next".
-
-	![MySQL installation screen](img/xampp/mysql32.png)
 
 - Type and Networking:
 	- Config Type: Development Computer
@@ -82,11 +73,7 @@ Note: MySQL Installer is provided only for the MySQL 8.0 series. For MySQL 8.1 a
 
 - Server File Permissions: keep the first value and click "Next".
 
-	![MySQL installation screen](img/xampp/mysql36.png)
-
 - Sample Databases: skip it and click "Next".
-
-	![MySQL installation screen](img/xampp/mysql37.png)
 
 - On Apply Configuration, click "Execute", and when it is finished click "Next" and "Finish".
 

@@ -42,28 +42,19 @@ net stop mysql80
 - 运行下载的 MSI 文件，按页面的向导进行安装。
 	- 在 Welcome 页面单击“Next”。
 
-		![MySQL 安装页面](../img/xampp/mysql30.png)
 	- 同意 License Agreement，单击“Next”。
 
-		![MySQL 安装页面](../img/xampp/mysql20.png)
 	- Setup Type 选择“Complete”。
 
 		![MySQL 安装页面](../img/xampp/mysql21.png)
 	- 单击“Install”。
 
-		![MySQL 安装页面](../img/xampp/mysql22.png)
-	- 安装完成后单击“Finish”。
-
-		![MySQL 安装页面](../img/xampp/mysql23.png)
+	- 安装完成后，确认已勾选“Run MySQL Configurator”，然后单击“Finish”。
 
 - MSI 安装完成后，MySQL Server Configurator 会自动打开。
 	- 在“Welcome to the MySQL Server Configurator”中单击“Next”。
 
-		![MySQL 安装页面](../img/xampp/mysql31.png)
-
 - Data Directory 保持最初的值，单击“Next”。
-
-	![MySQL 安装页面](../img/xampp/mysql32.png)
 
 - Type and Networking:
 	- Config Type: Development Computer
@@ -82,11 +73,7 @@ net stop mysql80
 
 - Server File Permissions 保持最初的值，单击“Next”。
 
-	![MySQL 安装页面](../img/xampp/mysql36.png)
-
 - Sample Databases 跳过，单击“Next”。
-
-	![MySQL 安装页面](../img/xampp/mysql37.png)
 
 - 在 Apply Configuration 中单击“Execute”，完成后单击“Next”“Finish”。
 

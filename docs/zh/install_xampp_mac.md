@@ -40,7 +40,6 @@ XAMPP 是可以一次装好 PHP、Apache、MySQL 的软件。从头搭建开发�
 ![XAMPP 安装页面](../img/xampp_mac/xampp_mac1.png)
 
 3. 继续安装 XAMPP。  
-![XAMPP 安装页面](../img/xampp_mac/xampp_mac2.png)
 
 4. 在选择 XAMPP 组件的页面中，两项都勾选，然后按 Next。  
 ![XAMPP 安装页面](../img/xampp_mac/xampp_mac3.png)
@@ -123,7 +122,6 @@ http://localhost/phpmyadmin/index.php
 </figure>
 
 1. 在文件夹“/Applications/XAMPP”中创建文件夹“local”。  
-![XAMPP 安装页面](../img/xampp_mac/xampp_mac9.png)
 
 2. 打开"/Applications/XAMPP/xamppfiles/etc/extra/httpd-xampp.conf"。
 

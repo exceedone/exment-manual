@@ -40,7 +40,6 @@ Gehen Sie in der folgenden Reihenfolge vor.
 ![XAMPP-Installationsbildschirm](../img/xampp_mac/xampp_mac1.png)
 
 3. Setzen Sie die Installation von XAMPP fort.  
-![XAMPP-Installationsbildschirm](../img/xampp_mac/xampp_mac2.png)
 
 4. Setzen Sie im Bildschirm zur Auswahl der XAMPP-Komponenten beide Häkchen und drücken Sie Next.  
 ![XAMPP-Installationsbildschirm](../img/xampp_mac/xampp_mac3.png)
@@ -123,7 +122,6 @@ Wir empfehlen deshalb dringend eine Einstellung, die dieses Problem verhindert. 
 </figure>
 
 1. Legen Sie im Ordner „/Applications/XAMPP“ den Ordner „local“ an.  
-![XAMPP-Installationsbildschirm](../img/xampp_mac/xampp_mac9.png)
 
 2. Öffnen Sie "/Applications/XAMPP/xamppfiles/etc/extra/httpd-xampp.conf".
 

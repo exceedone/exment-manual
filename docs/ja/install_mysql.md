@@ -42,28 +42,19 @@ net stop mysql80
 - ダウンロードした MSI ファイルを実行し、ウィザードに従ってインストールします。
 	- Welcome画面で「Next」をクリックします。
 
-		![MySQLインストール画面](img/xampp/mysql30.png)
 	- License Agreementに同意し、「Next」をクリックします。
 
-		![MySQLインストール画面](img/xampp/mysql20.png)
 	- Setup Type で「Complete」を選択します。
 
 		![MySQLインストール画面](img/xampp/mysql21.png)
 	- 「Install」をクリックします。
 
-		![MySQLインストール画面](img/xampp/mysql22.png)
-	- インストールが完了したら「Finish」をクリックします。
-
-		![MySQLインストール画面](img/xampp/mysql23.png)
+	- インストールが完了したら、「Run MySQL Configurator」にチェックが付いていることを確認し、「Finish」をクリックします。
 
 - MSI のインストールが完了すると、MySQL Server Configurator が自動的に起動します。
 	- 「Welcome to the MySQL Server Configurator」で「Next」をクリックします。
 
-		![MySQLインストール画面](img/xampp/mysql31.png)
-
 - Data Directory は既定値のまま「Next」をクリックします。
-
-	![MySQLインストール画面](img/xampp/mysql32.png)
 
 - Type and Networking:
 	- Config Type: Development Computer
@@ -82,11 +73,7 @@ net stop mysql80
 
 - Server File Permissions は既定値のまま「Next」をクリックします。
 
-	![MySQLインストール画面](img/xampp/mysql36.png)
-
 - Sample Databases はスキップして「Next」をクリックします。
-
-	![MySQLインストール画面](img/xampp/mysql37.png)
 
 - Apply Configuration で「Execute」をクリックし、完了したら「Next」「Finish」の順にクリックします。
 

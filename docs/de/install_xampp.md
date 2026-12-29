@@ -39,7 +39,6 @@ Gehen Sie in der folgenden Reihenfolge vor.
 ![XAMPP-Installationsbildschirm](../img/xampp/xampp_win.png)
 
 3. Setzen Sie die Installation von XAMPP fort.  
-![XAMPP-Installationsbildschirm](../img/xampp/xampp1.png)
 
 4. Unterwegs erscheint der Bildschirm zur Auswahl der XAMPP-Komponenten. Wählen Sie Apache und MySQL.  
 Setzen Sie auch bei „phpMyAdmin“ ein Häkchen.  
@@ -133,7 +132,6 @@ Wir empfehlen deshalb dringend eine Einstellung, die dieses Problem verhindert. 
 </figure>
 
 1. Legen Sie im Ordner „C:\xampp“ den Ordner „local“ an.  
-![Subdomain einrichten](../img/xampp/subdomain1.png)
 
 2. Öffnen Sie "C:\xampp\apache\conf\extra\httpd-vhosts.conf".
 

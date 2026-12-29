@@ -39,7 +39,6 @@ Tiến hành theo thứ tự sau.
 ![Màn hình cài đặt XAMPP](../img/xampp/xampp_win.png)
 
 3. Tiến hành cài đặt XAMPP.  
-![Màn hình cài đặt XAMPP](../img/xampp/xampp1.png)
 
 4. Giữa chừng sẽ có màn hình chọn các thành phần của XAMPP. Chọn Apache và MySQL.  
 Đánh dấu chọn cả "phpMyAdmin".  
@@ -133,7 +132,6 @@ Vì vậy, chúng tôi đặc biệt khuyến nghị thiết lập để vấn �
 </figure>
 
 1. Tạo thư mục "local" trong thư mục "C:\xampp".  
-![Thiết lập subdomain](../img/xampp/subdomain1.png)
 
 2. Mở "C:\xampp\apache\conf\extra\httpd-vhosts.conf".
 

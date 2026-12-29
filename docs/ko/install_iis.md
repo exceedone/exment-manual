@@ -155,7 +155,7 @@ PHP를 다운로드해서 설치합니다
     ```
     php -v
     ```
-    ![PHP의 실행](../img/iis/iis_php01.png)
+    "PHP 8.x.x (cli)"처럼 버전이 표시되면 PHP가 실행되는 것입니다
 
     Visual C++ 14.0 런타임을 찾을 수 없다는 오류가 나는 경우에는 [지원되는 최신 Visual C++ 다운로드
 ](https://learn.microsoft.com/ko-kr/cpp/windows/latest-supported-vc-redist) 에서 Visual Studio 2015, 2017 및 2019용 Visual C++ 재배포 가능 패키지 (vc_redist.x64.exe)를 다운로드·설치하십시오  
@@ -181,15 +181,14 @@ Exment에서 쓰는 MySQL을 설치하고 초기 구성을 합니다
    ![다운로드](../img/iis/iis_mysql03.png)
 5. \[Login Now or Sign Up for a free account.\]가 표시되면 맨 아래의 \[No thanks, just start my download.\]를 클릭합니다. 다운로드가 시작됩니다
 6. 다운로드한 ZIP 파일을 오른쪽 클릭해서 속성을 표시하고, \[일반\] 탭의 \[보안\]에 있는 "차단 해제"에 체크한 다음 \[확인\]을 클릭합니다  
-   ![차단 해제](../img/iis/iis_mysql04.png)
 7. ZIP 파일의 내용을 적당한 폴더(예 C:\MySQL)에 풉니다
 8. 관리자 명령 프롬프트를 시작하고, ZIP 파일을 푼 폴더 안의 mysql-8.4.xx-winx64\bin 폴더로 이동합니다
-   ![현재 폴더의 이동](../img/iis/iis_mysql05.png)
+   예: `cd C:\MySQL\mysql-8.4.xx-winx64\bin`
 9.  아래 명령을 실행해서 MySQL을 초기화합니다
     ```
     mysqld --initialize
     ```
-    ![MySQL의 초기화](../img/iis/iis_mysql06.png)
+    아무것도 표시되지 않고 다시 입력을 기다리는 상태로 돌아오면 초기화가 끝난 것입니다
 
     Visual C++ 12.0 런타임을 찾을 수 없다는 오류가 나는 경우에는 [지원되는 최신 Visual C++ 다운로드
 ](https://learn.microsoft.com/ko-kr/cpp/windows/latest-supported-vc-redist) 를 참조해서, \[Update for Visual C++ 2013 Redistributable Package\](https://support.microsoft.com/help/4032938/update-for-visual-c-2013-redistributable-package) 에서 일본어판 (Japanese)의 Visual Studio 2013용 Microsoft Visual C++ 재배포 가능 패키지 (vc_redist.x64.exe)를 다운로드·설치하십시오  
@@ -198,24 +197,22 @@ Exment에서 쓰는 MySQL을 설치하고 초기 구성을 합니다
     ```
     mysqld --console
     ```
-    ![MySQL의 시작](../img/iis/iis_mysql07.png)
 11. Ctrl + C를 눌러서 MySQL을 일단 멈춥니다
 12. MySQL을 Windows의 서비스로 설치합니다. 서비스로 설치하면 Windows가 시작될 때 자동으로 MySQL이 실행됩니다
     ```
     mysqld --install
     ```
-    ![서비스의 설치](../img/iis/iis_mysql08.png)
+    "Service successfully installed."라고 표시되면 완료입니다
 13. 바로 MySQL을 시작하기 위해 아래 명령을 실행합니다
     ```
     net start mysql
     ```
-    ![서비스의 시작](../img/iis/iis_mysql09.png)
+    MySQL 서비스가 시작되었다는 메시지가 표시되면 시작된 것입니다
 14. MySQL을 쓰기 위한 관리자 (root) 비밀번호의 초기값을 확인합니다  
     MySQL을 푼 폴더가 C:\MySQL인 경우 C:\MySQL\mysql-8.4.xx-winx64\data에 확장자가 .err인 파일이 있으므로, 이것을 메모장 등의 텍스트 편집기로 엽니다  
     > 아래 그림의 경우는 ExmentServer2.err라는 파일 이름입니다  
     ![err 파일](../img/iis/iis_mysql10.png)
-15. 파일의 앞부분 가까이에 "\[Note\] A temporary password is generated for root@localhost:"라고 적힌 줄이 있습니다 (아래 그림의 빨간 밑줄). 그 뒤에 적혀 있는 문자열 (아래 그림에서는 1fyr*IXeC2%w)이 초기 비밀번호입니다. 이 비밀번호를 적어 두십시오
-    ![초기 비밀번호](../img/iis/iis_mysql11.png)
+15. 파일의 앞부분 가까이에 "\[Note\] A temporary password is generated for root@localhost:"라고 적힌 줄이 있습니다. 그 뒤에 적혀 있는 문자열이 초기 비밀번호입니다. 이 비밀번호를 적어 두십시오
 16. 관리자 명령 프롬프트로 돌아가서 아래 명령을 실행해 MySQL의 초기 설정을 합니다
     ```
     mysql_secure_installation
@@ -296,7 +293,6 @@ Exment에 필요한 PHP 라이브러리 관리 도구 (Composer)를 설치합니
    ![Composer의 다운로드 페이지](../img/iis/iis_composer01.png)
 2.  다운로드한 Composer-Setup.exe를 실행합니다
 3.  "Install for all users"를 고릅니다  
-   ![Composer의 설치](../img/iis/iis_composer02.png)
 4.  "Developer Mode"에 체크하지 않고 다음으로 진행합니다  
    ![Composer의 설치](../img/iis/iis_composer03.png)
 5. "Setting Check"에 표시된 PHP의 경로가 올바른지 확인하고 다음으로 진행합니다  
@@ -308,9 +304,7 @@ Exment에 필요한 PHP 라이브러리 관리 도구 (Composer)를 설치합니
 8. 확인 화면이 표시되므로 \[Install\]을 클릭합니다  
    ![Composer의 설치](../img/iis/iis_composer07.png)
 9. "Information"이 표시되면 그대로 다음으로 진행합니다  
-    ![Composer의 설치](../img/iis/iis_composer08.png)
 10. \[Finish\]를 클릭해서 끝냅니다  
-    ![Composer의 설치](../img/iis/iis_composer09.png)
 
 ### Exment의 다운로드와 실행 준비
 
@@ -352,9 +346,8 @@ Exment에 필요한 PHP 라이브러리 관리 도구 (Composer)를 설치합니
 
 1. Exment의 설치 절차 페이지 ([https://exment.net/docs/#/ko/quickstart](https://exment.net/docs/#/ko/quickstart)) 에서 Exment zip 파일 (exment.zip)을 다운로드합니다
 2. 다운로드한 ZIP 파일을 오른쪽 클릭해서 속성을 표시하고, \[일반\] 탭의 \[보안\]에 있는 "차단 해제"에 체크한 다음 \[확인\]을 클릭합니다  
-   ![차단 해제](../img/iis/iis_exment01.png)
 3. ZIP 파일 안의 exment 폴더의 내용을 적당한 폴더(예 C:\exment)에 풉니다  
-   ![Exment의 압축 풀기](../img/iis/iis_exment02.png)  
+   C:\exment 바로 아래에 app, config, public, storage, vendor 등의 폴더가 있으면 올바르게 풀린 것입니다  
    **"inetpub\wwwroot" 폴더 바로 아래에는 절대로 풀지 마십시오. 데이터베이스의 설정값이나 메일의 비밀번호 등이 적힌 설정 파일 등이 밖에서 보이게 되어 중대한 정보 유출로 이어집니다**
 4. 가상 디렉터리를 만듭니다  
    IIS(인터넷 정보 서비스) 관리자를 열고, \[연결\] 창에서 \[(서버 이름)\] - \[사이트\]로 펼친 다음 \[Default Web Site\]를 오른쪽 클릭해서 \[가상 디렉터리 추가\]를 고릅니다  
@@ -408,8 +401,6 @@ Exment에 필요한 PHP 라이브러리 관리 도구 (Composer)를 설치합니
     Exment의 ZIP을 풀어서 가상 디렉터리를 구성한 폴더에 IIS의 실행 사용자 (IIS_IUSRS)의 쓰기 권한을 줍니다  
     > 예에서는 C:\exment
     
-    ![폴더 열기](../img/iis/iis_s19.png)
-
 16. IIS 실행 사용자 (IIS_IUSRS)에게 exment 폴더에 대한 쓰기 접근 권한을 추가합니다
     1. exment 폴더를 오른쪽 클릭하고 \[속성\]을 고릅니다
     2. \[보안\] 탭을 열고 \[편집\]을 클릭합니다
@@ -442,16 +433,22 @@ Exment에 필요한 PHP 라이브러리 관리 도구 (Composer)를 설치합니
     Exment의 설치 페이지가 표시됩니다.
 > Exment는 Internet Explorer에서의 표시를 지원하지 않습니다. Exment에 접속할 때는 Chrome 또는 Microsoft Edge를 쓰십시오
 
-   1. Language가 \[일본어\], Timezone이 \[(GMT+09:00)일본\]으로 되어 있는지 확인하고 \[Submit\]을 클릭합니다
-   ![설치 절차](../img/iis/iis_s22.png)
+   1. Language와 Timezone을 확인하고(예에서는 Language가 \[English\], Timezone이 \[(GMT+09:00) 日本\]) \[Next\]를 클릭합니다(표시되는 언어에 따라 \[다음\] 또는 \[次へ\])
+   ![설치 절차](../img/iis/iis_s22.webp)
 
-   2. 만들어 둔 데이터베이스에 관한 설정을 입력하고 \[전송\]을 클릭합니다
+   2. 만들어 둔 데이터베이스에 관한 설정을 입력하고 \[다음\]을 클릭합니다
    > 예에서는,<br />데이터베이스\[exment_database\] <br />사용자 이름\[exment_user\] <br />비밀번호\[M!p3~S$W7fLm\] 
 
-   ![설치 절차](../img/iis/iis_s23.png)
+   ![설치 절차](../img/iis/iis_s23.webp)
 
-   3. \[설치 실행\]을 클릭합니다  
-   ![설치 절차](../img/iis/iis_s24.png)
+   3. "시스템 요구 사항 확인" 화면에서 결과를 확인하고 \[다음\]을 클릭합니다  
+   오류(✗)가 있으면 다음 화면으로 나아갈 수 없습니다. 수정한 뒤 다시 확인하십시오.  
+   경고(⚠)만 있을 때는 "경고 항목이 있습니다. 이대로 설치하시겠습니까?"라고 표시됩니다. 내용을 보고 괜찮으면 \[OK\]를 클릭합니다.  
+   각 항목의 설명은 [서버 설정](/ko/server)을 보십시오
+
+   4. \[설치 실행\]을 클릭합니다  
+   ![설치 절차](../img/iis/iis_s24.webp)
+   화면이 "설치 중입니다"로 바뀌고 진행 상황이 표시됩니다.  
    설치가 올바르게 끝난 경우 Exment 초기 설정 화면이 표시됩니다.  
    초기 설정에 대해서는 [여기](/ko/first_setting)를 참조하십시오.
 
@@ -462,7 +459,6 @@ Exment에 필요한 PHP 라이브러리 관리 도구 (Composer)를 설치합니
    2. \[보안\] 탭을 열고 \[편집\]을 클릭합니다
    3. \[그룹 또는 사용자 이름\] 칸에서 \[IIS_IUSRS\]를 고릅니다
    4. \[사용 권한\]에서 \[이름 확인\]을 클릭하고, \[사용 권한\] 칸의 \[쓰기\]의 \[허용\]의 체크를 해제합니다
-   ![사용 권한의 편집](../img/iis/iis_s25.png)
    5. \[확인\]을 2번 클릭해서 속성을 닫습니다   
 
 19.  몇 개의 폴더에 쓰기 접근 권한을 추가합니다. 추가할 폴더·파일은 다음과 같습니다.
@@ -489,7 +485,6 @@ Exment에 필요한 PHP 라이브러리 관리 도구 (Composer)를 설치합니
    5. 표시가 (컴퓨터 이름)\IIS_IUSRS로 바뀌면 \[확인\]을 클릭합니다  
        ![사용자 추가](../img/iis/iis_s20_1.png)
    6. \[storage의 사용 권한\]으로 돌아가므로 \[그룹 또는 사용자 이름\] 칸에서 IIS_IUSRS를 클릭하고, \[사용 권한\] 칸의 \[쓰기\]의 \[허용\]에 체크합니다  
-    ![사용 권한의 편집](../img/iis/iis_s26.png)
    7. \[확인\]을 2번 클릭해서 속성을 닫습니다
 
 20.  업로드 파일을 임시로 보관할 수 있도록 php.ini의 upload_tmp_dir로 지정한 폴더에 대한 쓰기 접근 권한을 추가합니다
@@ -501,7 +496,6 @@ Exment에 필요한 PHP 라이브러리 관리 도구 (Composer)를 설치합니
    5. 표시가 (컴퓨터 이름)\IIS_IUSRS로 바뀌면 \[확인\]을 클릭합니다  
        ![사용자 추가](../img/iis/iis_s20_1.png)
    6. \[Temp의 사용 권한\]으로 돌아가므로 \[그룹 또는 사용자 이름\] 칸에서 IIS_IUSRS를 클릭하고, \[사용 권한\] 칸의 \[쓰기\]의 \[허용\]에 체크합니다  
-    ![사용 권한의 편집](../img/iis/iis_s27.png)
    7. \[확인\]을 2번 클릭해서 속성을 닫습니다
 
    > 설치 뒤의 초기 설정에 대해서는 [여기](/ko/first_setting)를 참조하십시오

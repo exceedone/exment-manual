@@ -42,28 +42,19 @@ net stop mysql80
 - Führen Sie die heruntergeladene MSI-Datei aus und installieren Sie nach den Anweisungen auf dem Bildschirm (Assistent).
 	- Klicken Sie im Bildschirm Welcome auf „Next“.
 
-		![MySQL-Installationsbildschirm](../img/xampp/mysql30.png)
 	- Stimmen Sie dem License Agreement zu und klicken Sie auf „Next“.
 
-		![MySQL-Installationsbildschirm](../img/xampp/mysql20.png)
 	- Wählen Sie als Setup Type „Complete“.
 
 		![MySQL-Installationsbildschirm](../img/xampp/mysql21.png)
 	- Klicken Sie auf „Install“.
 
-		![MySQL-Installationsbildschirm](../img/xampp/mysql22.png)
-	- Klicken Sie nach dem Ende der Installation auf „Finish“.
-
-		![MySQL-Installationsbildschirm](../img/xampp/mysql23.png)
+	- Prüfen Sie nach dem Ende der Installation, ob „Run MySQL Configurator“ angehakt ist, und klicken Sie auf „Finish“.
 
 - Wenn die Installation der MSI-Datei fertig ist, öffnet sich der MySQL Server Configurator von selbst.
 	- Klicken Sie bei „Welcome to the MySQL Server Configurator“ auf „Next“.
 
-		![MySQL-Installationsbildschirm](../img/xampp/mysql31.png)
-
 - Lassen Sie bei Data Directory den Anfangswert und klicken Sie auf „Next“.
-
-	![MySQL-Installationsbildschirm](../img/xampp/mysql32.png)
 
 - Type and Networking:
 	- Config Type: Development Computer
@@ -82,11 +73,7 @@ net stop mysql80
 
 - Lassen Sie bei Server File Permissions den Anfangswert und klicken Sie auf „Next“.
 
-	![MySQL-Installationsbildschirm](../img/xampp/mysql36.png)
-
 - Überspringen Sie Sample Databases und klicken Sie auf „Next“.
-
-	![MySQL-Installationsbildschirm](../img/xampp/mysql37.png)
 
 - Klicken Sie bei Apply Configuration auf „Execute“ und danach auf „Next“ und „Finish“.
 

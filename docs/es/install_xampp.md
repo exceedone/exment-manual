@@ -39,7 +39,6 @@ Siga este orden.
 ![Pantalla de instalación de XAMPP](../img/xampp/xampp_win.png)
 
 3. Siga con la instalación de XAMPP.  
-![Pantalla de instalación de XAMPP](../img/xampp/xampp1.png)
 
 4. Durante la instalación aparece una pantalla para elegir los componentes de XAMPP. Elija Apache y MySQL.  
 Marque también «phpMyAdmin».  
@@ -133,7 +132,6 @@ Por eso recomendamos encarecidamente una configuración que evita este problema.
 </figure>
 
 1. Cree la carpeta «local» en la carpeta «C:\xampp».  
-![Configuración del subdominio](../img/xampp/subdomain1.png)
 
 2. Abra "C:\xampp\apache\conf\extra\httpd-vhosts.conf".
 

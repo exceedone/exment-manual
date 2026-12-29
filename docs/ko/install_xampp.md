@@ -39,7 +39,6 @@ XAMPP는 PHP·Apache·MySQL을 한꺼번에 설치할 수 있는 소프트웨어
 ![XAMPP 설치 화면](../img/xampp/xampp_win.png)
 
 3. XAMPP 설치를 진행합니다.  
-![XAMPP 설치 화면](../img/xampp/xampp1.png)
 
 4. 도중에 XAMPP의 구성 요소를 선택하는 화면이 나옵니다. Apache, MySQL을 선택합니다.  
 "phpMyAdmin"에도 체크합니다.  
@@ -133,7 +132,6 @@ EXMENT_MYSQL_BIN_DIR="C:/xampp/mysql/bin"
 </figure>
 
 1. 폴더 "C:\xampp"에 폴더 "local"을 만듭니다.  
-![서브도메인 설정](../img/xampp/subdomain1.png)
 
 2. "C:\xampp\apache\conf\extra\httpd-vhosts.conf"를 엽니다.
 

@@ -40,7 +40,6 @@ XAMPP は、PHP・Apache・MySQL を一括でインストールできるソフ�
 ![XAMPPインストール画面](img/xampp_mac/xampp_mac1.png)
 
 3. XAMPP のインストールを進めます。  
-![XAMPPインストール画面](img/xampp_mac/xampp_mac2.png)
 
 4. コンポーネントの選択画面では、両方にチェックを付けて Next をクリックします。  
 ![XAMPPインストール画面](img/xampp_mac/xampp_mac3.png)
@@ -123,7 +122,6 @@ http://localhost/phpmyadmin/index.php
 </figure>
 
 1. 「/Applications/XAMPP」フォルダーに、「local」フォルダーを作成します。  
-![XAMPPインストール画面](img/xampp_mac/xampp_mac9.png)
 
 2. "/Applications/XAMPP/xamppfiles/etc/extra/httpd-xampp.conf"を開きます。
 

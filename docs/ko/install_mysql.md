@@ -42,28 +42,19 @@ net stop mysql80
 - 다운로드한 MSI 파일을 실행하고, 화면의 안내(마법사)에 따라 설치합니다.
 	- Welcome 화면에서 "Next"를 클릭합니다.
 
-		![MySQL 설치 화면](../img/xampp/mysql30.png)
 	- License Agreement에 동의하고 "Next"를 클릭합니다.
 
-		![MySQL 설치 화면](../img/xampp/mysql20.png)
 	- Setup Type은 "Complete"를 고릅니다.
 
 		![MySQL 설치 화면](../img/xampp/mysql21.png)
 	- "Install"을 클릭합니다.
 
-		![MySQL 설치 화면](../img/xampp/mysql22.png)
-	- 설치가 끝나면 "Finish"를 클릭합니다.
-
-		![MySQL 설치 화면](../img/xampp/mysql23.png)
+	- 설치가 끝나면 "Run MySQL Configurator"에 체크가 되어 있는지 확인하고 "Finish"를 클릭합니다.
 
 - MSI의 설치가 끝나면 MySQL Server Configurator가 자동으로 열립니다.
 	- "Welcome to the MySQL Server Configurator"에서 "Next"를 클릭합니다.
 
-		![MySQL 설치 화면](../img/xampp/mysql31.png)
-
 - Data Directory는 처음 값 그대로 "Next"를 클릭합니다.
-
-	![MySQL 설치 화면](../img/xampp/mysql32.png)
 
 - Type and Networking:
 	- Config Type: Development Computer
@@ -82,11 +73,7 @@ net stop mysql80
 
 - Server File Permissions는 처음 값 그대로 "Next"를 클릭합니다.
 
-	![MySQL 설치 화면](../img/xampp/mysql36.png)
-
 - Sample Databases는 건너뛰고 "Next"를 클릭합니다.
-
-	![MySQL 설치 화면](../img/xampp/mysql37.png)
 
 - Apply Configuration에서 "Execute"를 클릭하고, 끝나면 "Next" "Finish"를 클릭합니다.
 

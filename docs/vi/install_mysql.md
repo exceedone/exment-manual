@@ -42,28 +42,19 @@ net stop mysql80
 - Chạy tệp MSI đã tải và cài đặt theo hướng dẫn trên màn hình (wizard).
 	- Ở màn hình Welcome, bấm "Next".
 
-		![Màn hình cài đặt MySQL](../img/xampp/mysql30.png)
 	- Đồng ý với License Agreement và bấm "Next".
 
-		![Màn hình cài đặt MySQL](../img/xampp/mysql20.png)
 	- Ở Setup Type, chọn "Complete".
 
 		![Màn hình cài đặt MySQL](../img/xampp/mysql21.png)
 	- Bấm "Install".
 
-		![Màn hình cài đặt MySQL](../img/xampp/mysql22.png)
-	- Khi cài đặt xong, bấm "Finish".
-
-		![Màn hình cài đặt MySQL](../img/xampp/mysql23.png)
+	- Khi cài đặt xong, kiểm tra xem "Run MySQL Configurator" đã được đánh dấu chưa rồi bấm "Finish".
 
 - Khi cài đặt MSI xong, MySQL Server Configurator tự động mở.
 	- Ở "Welcome to the MySQL Server Configurator", bấm "Next".
 
-		![Màn hình cài đặt MySQL](../img/xampp/mysql31.png)
-
 - Ở Data Directory, để nguyên giá trị ban đầu và bấm "Next".
-
-	![Màn hình cài đặt MySQL](../img/xampp/mysql32.png)
 
 - Type and Networking:
 	- Config Type: Development Computer
@@ -82,11 +73,7 @@ net stop mysql80
 
 - Ở Server File Permissions, để nguyên giá trị ban đầu và bấm "Next".
 
-	![Màn hình cài đặt MySQL](../img/xampp/mysql36.png)
-
 - Bỏ qua Sample Databases và bấm "Next".
-
-	![Màn hình cài đặt MySQL](../img/xampp/mysql37.png)
 
 - Ở Apply Configuration, bấm "Execute"; khi xong, bấm "Next" rồi "Finish".
 
