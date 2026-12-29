@@ -1,7 +1,6 @@
 # Creación del entorno en AWS: configuración simple
-※Los pasos de esta página son para Amazon Linux 2. Los pasos actuales (para Amazon Linux 2023) están en la página en inglés: [Environment construction with AWS - single configuration](/install_aws_single).  
-Estos son los pasos para instalar Exment en Amazon Linux2 de AWS.  
-Se empieza por la instalación del servidor web y se crea todo desde cero.  
+Estos son los pasos para instalar Exment en Amazon Linux 2023 de AWS.  
+Empiezan por la instalación del servidor web y lo preparan todo desde cero.  
 Este procedimiento es para **una configuración sencilla, con 1 servidor web**.  
 ※Para la configuración de AWS con redundancia (varios servidores web), vea [Creación del entorno en AWS: configuración redundante](/es/install_aws).
 
@@ -19,21 +18,25 @@ Este procedimiento es para **una configuración sencilla, con 1 servidor web**.
 </figure>
 
 ## Entorno
-Los pasos de esta página se han preparado con el entorno siguiente.
-- Amazon Linux 2
-- Apache 2.4.53
-- PHP 8.2.x
-- MySQL 8.4.x
+Los pasos de esta página se han comprobado en el entorno siguiente.
+- Amazon Linux 2023
+    - La AMI más reciente de Amazon Linux 2023 (64 bits (x86))
+    - Tipo de instancia: cualquiera (ejemplo: t3.micro)
+- Apache 2.4.x
+- PHP 8.3.x (php-fpm)
+- MySQL 8.4.x (en otro servidor, como Amazon RDS)
 
 
 ## Puntos de atención
 
-- Según su entorno y sus versiones, puede que no se pueda configurar tal como dice este procedimiento. Le pedimos su comprensión.
+- Según su entorno y sus versiones, es posible que no pueda configurarlo exactamente como se indica aquí. Le rogamos su comprensión.
 
-- En esta página solo se escriben los pasos para que Exment funcione en Linux.  
-No se escriben conocimientos generales de informática, como SSH, la creación de la base de datos o los comandos de Linux. Le pedimos su comprensión.
+- En esta página solo se explican los pasos para que Exment funcione en Linux.  
+No se explican los conocimientos generales de informática, como SSH, la creación de la base de datos o los comandos de Linux. Le rogamos su comprensión.
 
-- Si aparece un error en la instalación, vea [Solución de problemas](/es/troubleshooting).
+- Si se produce un error durante la instalación, vea [Solución de problemas](/es/troubleshooting).
+
+- Estos pasos se basan en el [tutorial de AWS](https://docs.aws.amazon.com/linux/al2023/ug/ec2-lamp-amazon-linux-2023.html).
 
 
 ## Pasos de instalación en Linux
@@ -49,40 +52,25 @@ Hágalo solo si lo necesita. Son los pasos para instalar MySQL cuando el servido
 
 ### Servidor web
 
-- Primero, actualice los paquetes.
+- Ejecute los comandos siguientes para actualizar los paquetes e instalar el software necesario.
 
 ~~~
-sudo yum -y update
+sudo dnf -y update
+sudo dnf -y install httpd wget unzip mariadb1011-client-utils
+sudo dnf -y install php8.3 php8.3-fpm php8.3-mysqlnd php8.3-pdo php8.3-gd php8.3-mbstring php8.3-xml php8.3-intl php8.3-zip php8.3-bcmath php8.3-opcache php8.3-sodium
 ~~~
 
-- Compruebe las versiones de PHP que se pueden instalar.  
-※Si está activada (enabled) una versión distinta de PHP8.2, desactívela antes.
+※Se instala PHP 8.3 de acuerdo con el [entorno de funcionamiento](/es/server?id=entorno-de-funcionamiento) de Exment 7.3. `mariadb1011-client-utils` proporciona los comandos `mysql` y `mysqldump` (Exment los usa en las copias de seguridad). Estos comandos hacen falta aunque MySQL no se instale en el mismo servidor.
+
+- Ejecute los comandos siguientes para iniciar php-fpm y Apache y hacer que se inicien automáticamente.  
+En Amazon Linux 2023, Apache ejecuta PHP a través de php-fpm.
 
 ~~~
-sudo amazon-linux-extras | grep php
+sudo systemctl start php-fpm httpd
+sudo systemctl enable php-fpm httpd
 ~~~
 
-- Después de comprobar que existe «php8.2», instálelo.
-
-~~~
-sudo amazon-linux-extras install -y php8.2
-~~~
-
-- Instale las demás bibliotecas necesarias.
-
-~~~
-sudo yum install -y httpd git
-sudo yum -y install php-pecl-zip.x86_64 php-xml.x86_64 php-mbstring.x86_64 php-gd.x86_64 php-sodium.x86_64 php-dom.x86_64
-~~~
-
-- Ejecute los comandos siguientes para iniciar Apache y hacer que se inicie automáticamente.
-
-~~~
-sudo systemctl start httpd
-sudo systemctl enable httpd
-~~~
-
-- Cree el área de swap (un área del disco que se usa cuando falta memoria).
+- Cree un espacio de intercambio (swap: espacio del disco que se usa cuando falta memoria).
 
 ~~~
 sudo dd if=/dev/zero of=/swapfile bs=1M count=1024
@@ -91,7 +79,13 @@ sudo mkswap /swapfile
 sudo swapon /swapfile
 ~~~
 
-- Instale composer.
+- Haga que el espacio de intercambio se use también después de reiniciar el servidor.
+
+~~~
+echo '/swapfile none swap sw 0 0' | sudo tee -a /etc/fstab
+~~~
+
+- Instale Composer.
 
 ~~~
 cd ~
@@ -101,31 +95,51 @@ php -r "unlink('composer-setup.php');"
 sudo mv composer.phar /usr/local/bin/composer
 ~~~
 
-- Corrija php.ini según lo que necesite.  
-En especial, corrija este archivo si va a cambiar la cantidad de memoria, el tiempo de espera, etc., como se explica en [Cambiar los valores de PHP](/es/additional_php_ini).
+- Haga que PHP (php-fpm) encuentre Composer. Abra el archivo de configuración, quite el `;` del principio de la línea `;env[PATH] = /usr/local/bin:/usr/bin:/bin`, guarde y reinicie php-fpm.
 
 ~~~
-sudo vi /etc/php.ini
+sudo vi /etc/php-fpm.d/www.conf
 ~~~
 
-- Corrija httpd.conf.
+~~~
+sudo systemctl restart php-fpm
+~~~
+
+- Cambie los valores de PHP a los recomendados para Exment (vea [Ajustes recomendados](/es/server?id=ajustes-recomendados)). Los valores de OPcache (hace que PHP funcione más rápido) también se ajustan a lo que recomienda la página [Optimización](/es/tuning). Los comandos siguientes crean un archivo de configuración y reinician php-fpm.  
+Modifique también este archivo cuando cambie la cantidad de memoria, el tiempo de espera y los demás valores que se explican en [Cambiar los valores de PHP](/es/additional_php_ini).
+
+~~~
+sudo tee /etc/php.d/99-exment.ini <<'EOF'
+memory_limit = 512M
+max_input_vars = 10000
+upload_max_filesize = 10M
+post_max_size = 10M
+max_file_uploads = 100
+max_execution_time = 180
+opcache.memory_consumption = 256
+opcache.interned_strings_buffer = 16
+opcache.max_accelerated_files = 20000
+EOF
+sudo systemctl restart php-fpm
+~~~
+
+- Modifique httpd.conf.
 
 ~~~
 sudo vi /etc/httpd/conf/httpd.conf
 
-# Añada lo siguiente al final
+# Añadir lo siguiente al final
 
 <VirtualHost *:80>
   DocumentRoot /var/www/exment/public
   <Directory /var/www/exment/public>
-    Allow from all
     AllowOverride All
     Require all granted
   </Directory>
 </VirtualHost>
 ~~~
 
-- Reinicie apache.
+- Reinicie Apache.
 
 ~~~
 sudo systemctl restart httpd
@@ -136,23 +150,6 @@ sudo systemctl restart httpd
 ~~~
 # Añadir el usuario ec2-user al grupo apache
 sudo usermod -a -G apache ec2-user
-~~~
-
-- **(Solo si MySQL no se instala en el mismo servidor)**  
-Aunque MySQL no se instale en el mismo servidor, hay que instalar el cliente de mysql para poder ejecutar el comando mysql.  
-※Si MySQL se instala en el mismo servidor, sáltese este paso.
-
-~~~
-sudo rpm -ivh https://dev.mysql.com/get/mysql84-community-release-el7-2.noarch.rpm
-sudo rpm --import https://repo.mysql.com/RPM-GPG-KEY-mysql-2023
-
-# Ejecute esto para comprobar si existe mysql-community-client
-sudo yum search mysql-community-client
-# Si el comando de arriba muestra un mensaje de que no existe, como «Error: Unable to find a match: mysql-community-client», ejecute antes el comando siguiente
-sudo yum -y module disable mysql
-
-# Instalar mysql-community-client
-sudo yum -y install mysql-community-client
 ~~~
 
 - Coloque Exment en el servidor. Descargue los archivos de la última versión de Exment y descomprímalos.  
@@ -172,7 +169,6 @@ cd exment
 # Añadir los permisos mínimos
 sudo chmod 0775 /var/www/exment
 sudo chown -R ec2-user:apache /var/www/exment
-sudo setfacl -m u:apache:rwx -R /var/www/exment
 
 # Ejecute el comando siguiente para dar permisos a las carpetas. Haga 1 o 2
 # 1. Con la instalación fácil
@@ -181,9 +177,28 @@ sudo php artisan exment:setup-dir --easy=1
 sudo php artisan exment:setup-dir
 ~~~
 
+※`exment:setup-dir` pregunta el nombre de usuario y el nombre de grupo. Si dentro de `[ ]` aparecen `ec2-user` y `apache`, pulse Intro 2 veces sin escribir nada.
+
+- En el navegador de su propio PC, abra la dirección IP del servidor web que ha creado y complete la instalación inicial de Exment. La dirección es `http://(dirección IP del servidor)/admin`. Si no se abre con `/admin`, ábrala sin esa parte.  
+※Cuando la comprobación de los requisitos del sistema solo muestra advertencias, al continuar aparece «Algunos elementos tienen advertencias. ¿Está seguro de que desea instalar?». Lea las advertencias y, si no hay problema, pulse OK para seguir.
+
+- ※Si ha usado la instalación fácil, ejecute el comando siguiente cuando termine la instalación inicial. Retira los permisos que solo hacen falta durante la instalación.
+
+~~~
+cd /var/www/exment
+sudo php artisan exment:setup-dir --easy_clear=1
+~~~
+
+- Cuando termine la instalación inicial, haga que otras personas no puedan leer el archivo de configuración (`.env`).
+
+~~~
+cd /var/www/exment
+sudo chmod 640 .env
+~~~
+
 
 #### Servidor web: al cambiar la configuración
-- Cuando actualice Exment, cuando actualice archivos PHP o cuando cambie valores de configuración, ejecute el comando siguiente.
+- Cuando actualice Exment, cuando actualice archivos PHP o cuando cambie valores de configuración, ejecute el comando siguiente. PHP funciona con php-fpm, por eso se reinicia php-fpm.
 
 ~~~
 sudo systemctl restart php-fpm
@@ -194,61 +209,41 @@ sudo systemctl restart php-fpm
 ## Qué hacer al actualizar la versión de PHP
 Para cambiar la versión de PHP, actualícela con los pasos siguientes.  
 ※Durante la actualización no se puede acceder a Exment.  
-※El ejemplo de abajo son los pasos para actualizar de PHP8.0 a PHP8.2.  
-※Se supone que PHP se instaló con la Extras Library de Amazon Linux 2 (amazon-linux-extras).  
+※El ejemplo de abajo son los pasos para actualizar de PHP 8.2 a PHP 8.3 en Amazon Linux 2023. Con otras versiones los pasos son los mismos: cambie «8.2» y «8.3» en los comandos por sus versiones.  
+※En Amazon Linux 2023, cada versión de PHP tiene sus propios paquetes (php8.2, php8.3, etc.). Solo se puede tener instalada una versión a la vez, así que quite la antigua antes de instalar la nueva.  
+※Un servidor con Amazon Linux 2 no se puede pasar directamente a Amazon Linux 2023. Cree un servidor nuevo con Amazon Linux 2023, instale Exment con los pasos de esta página y pase después los datos con la [copia de seguridad](/es/backup).  
 ※La forma de actualizar puede ser distinta según el entorno, el momento de la instalación, la versión y el método de instalación.  
 
-- Compruebe que el paquete amazon-linux-extras está instalado.
-
-~~~
-which amazon-linux-extras
-# Si no está instalado, instálelo con el comando siguiente.
-# sudo yum install -y amazon-linux-extras
-~~~
-
-- Compruebe la versión de PHP y los temas (topics) de la Extras Library.  
-※Compruebe estas 3 cosas: que la versión de PHP es 8.0.X, que el tema de PHP8.0 está en enabled y que existe el tema de PHP8.2.
+- Compruebe la versión actual de PHP y los paquetes de PHP instalados.
 
 ~~~
 php -v
-amazon-linux-extras | grep php
+rpm -qa 'php*'
 ~~~
 
-- Desactive el tema de PHP8.0.  
+- Quite los paquetes instalados de PHP 8.2.  
+※Los valores escritos en `/etc/php.d/99-exment.ini` se conservan.
 
 ~~~
-sudo amazon-linux-extras disable php8.0
+sudo dnf -y remove 'php8.2*'
 ~~~
 
-- Vacíe la carpeta de PHP.  
+- Instale PHP 8.3 y las extensiones necesarias.
 
 ~~~
-sudo yum -y remove php\*
+sudo dnf -y install php8.3 php8.3-fpm php8.3-mysqlnd php8.3-pdo php8.3-gd php8.3-mbstring php8.3-xml php8.3-intl php8.3-zip php8.3-bcmath php8.3-opcache php8.3-sodium
 ~~~
 
-- Active el tema de PHP8.2 e instálelo.
-
-~~~
-sudo amazon-linux-extras enable php8.2
-sudo amazon-linux-extras install -y php8.2
-~~~
-
-- Instale las extensiones de PHP.  
-
-~~~
-sudo yum -y install php-xml.x86_64 php-mbstring.x86_64 php-gd.x86_64 php-sodium.x86_64 php-dom.x86_64
-~~~
-
-- Compruebe que la versión de PHP es 8.2.X, que el tema de PHP8.0 está en disabled y que el tema de PHP8.2 está en enabled.
+- Compruebe que la versión de PHP es 8.3.X.
 
 ~~~
 php -v
-amazon-linux-extras | grep php
 ~~~
 
-- Ejecute los comandos siguientes.
+- Ejecute los comandos siguientes. Al quitar php-fpm también se desactiva su inicio automático, así que actívelo de nuevo.
 
 ~~~
+sudo systemctl enable php-fpm
 sudo systemctl restart php-fpm
 sudo systemctl restart httpd
 ~~~

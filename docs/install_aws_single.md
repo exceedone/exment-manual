@@ -79,6 +79,12 @@ sudo mkswap /swapfile
 sudo swapon /swapfile
 ~~~
 
+- Make the swap space be used after the server is restarted, too.
+
+~~~
+echo '/swapfile none swap sw 0 0' | sudo tee -a /etc/fstab
+~~~
+
 - Install composer.
 
 ~~~
@@ -89,7 +95,17 @@ php -r "unlink('composer-setup.php');"
 sudo mv composer.phar /usr/local/bin/composer
 ~~~
 
-- Change the PHP setting values to the values recommended for Exment ("Recommended settings" of [Server](/server?id=recommended-settings)). Make a settings file with the following commands and restart php-fpm.  
+- Let PHP (php-fpm) find composer. Open the settings file, remove the `;` at the start of the line `;env[PATH] = /usr/local/bin:/usr/bin:/bin`, save, and restart php-fpm.
+
+~~~
+sudo vi /etc/php-fpm.d/www.conf
+~~~
+
+~~~
+sudo systemctl restart php-fpm
+~~~
+
+- Change the PHP setting values to the values recommended for Exment ("Recommended settings" of [Server](/server?id=recommended-settings)). The values of OPcache (it makes PHP faster) are set as recommended on the [Tuning](/tuning) page, too. Make a settings file with the following commands and restart php-fpm.  
 Edit this file also when you change the memory amount, the timeout time and so on described in [PHP setting value change](/additional_php_ini).
 
 ~~~
@@ -100,6 +116,9 @@ upload_max_filesize = 10M
 post_max_size = 10M
 max_file_uploads = 100
 max_execution_time = 180
+opcache.memory_consumption = 256
+opcache.interned_strings_buffer = 16
+opcache.max_accelerated_files = 20000
 EOF
 sudo systemctl restart php-fpm
 ~~~
@@ -158,13 +177,23 @@ sudo php artisan exment:setup-dir --easy=1
 sudo php artisan exment:setup-dir
 ~~~
 
-- In the browser of your own PC, open the IP address of the web server you made and finish the initial installation of Exment. The address to open is `http://(IP address of the server)/admin`. If it does not open with `/admin`, open it without.
+Note: `exment:setup-dir` asks for the user name and the group name. If `[ ]` shows `ec2-user` and `apache`, press Enter twice without typing anything.
+
+- In the browser of your own PC, open the IP address of the web server you made and finish the initial installation of Exment. The address to open is `http://(IP address of the server)/admin`. If it does not open with `/admin`, open it without.  
+Note: when the check of the system requirements shows only warnings, clicking the button to go on shows "Some items are warning. Are you sure you want to install?". Read the warnings, and if they are fine, press OK and go on.
 
 - Note: if you installed by the easy installation, run the following command when the initial installation is finished. It puts back the permissions that are needed only during installation.
 
 ~~~
 cd /var/www/exment
 sudo php artisan exment:setup-dir --easy_clear=1
+~~~
+
+- When the initial installation is finished, make the settings file (`.env`) unreadable to other people.
+
+~~~
+cd /var/www/exment
+sudo chmod 640 .env
 ~~~
 
 
