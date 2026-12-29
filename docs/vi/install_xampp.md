@@ -18,7 +18,7 @@ Tiến hành theo thứ tự sau.
 1. Tải XAMPP từ trang sau.  
 [Tải XAMPP](https://www.apachefriends.org/jp/download.html)
 
-2. Hãy chọn bản "PHP8.2" trở lên và tải về.  
+2. Hãy chọn bản "PHP8.3" hoặc "PHP8.4" và tải về. **Không chọn "PHP8.5" trở lên: không cài được Exment 7.3** (Exment 7.3 chạy với PHP 8.2 đến 8.4).  
 ![Màn hình cài đặt XAMPP](../img/xampp/xampp_win.png)
 
 3. Tiến hành cài đặt XAMPP.  

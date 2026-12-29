@@ -51,9 +51,9 @@ Wenn das Feature IIS auf dem Server nicht aktiviert ist, installieren Sie zuerst
 
 ### PHP vorbereiten
 Laden Sie PHP herunter und installieren Sie es
-1. Öffnen Sie https://windows.php.net/download/
-2. Laden Sie bei \[PHP 8.2\] die ZIP-Datei von \[VC15 x64 Non Thread Safe\] herunter  
-   > Wenn Sie unter Windows 10 ein 32-Bit-Windows verwenden, laden Sie die ZIP-Datei von \[VC15 x86 Non Thread Safe \] herunter
+1. Öffnen Sie https://windows.php.net/downloads/releases/ (die Liste der ZIP-Dateien von PHP für Windows)
+2. Laden Sie die ZIP-Datei `php-8.2.xx-nts-Win32-vs16-x64.zip` herunter (Non Thread Safe; „xx“ ist die neueste Nummer in der Liste). Wählen Sie nicht PHP 8.5 oder höher: Exment 7.3 lässt sich darauf nicht installieren  
+   > Wenn Sie unter Windows 10 ein 32-Bit-Windows verwenden, laden Sie `php-8.2.xx-nts-Win32-vs16-x86.zip` herunter
 3. Klicken Sie mit der rechten Maustaste auf die heruntergeladene ZIP-Datei und öffnen Sie die Eigenschaften. Setzen Sie auf der Registerkarte \[Allgemein\] unter \[Sicherheit\] das Häkchen bei „Zulassen“ und klicken Sie auf \[OK\]  
    ![Blockierung aufheben](../img/iis/iis_s04.png)
 4. Entpacken Sie den Inhalt der ZIP-Datei in einen passenden Ordner (Beispiel: C:\PHP)
@@ -424,9 +424,9 @@ Wenn Sie die Version von PHP ändern, aktualisieren Sie mit den folgenden Schrit
 
 - Laden Sie das neue PHP herunter.  
 
-   1. Öffnen Sie https://windows.php.net/download/
-   2. Laden Sie bei \[PHP 8.2\] die ZIP-Datei von \[VC15 x64 Non Thread Safe\] herunter  
-      > Wenn Sie unter Windows 10 ein 32-Bit-Windows verwenden, laden Sie die ZIP-Datei von \[VC15 x86 Non Thread Safe \] herunter
+   1. Öffnen Sie https://windows.php.net/downloads/releases/ (die Liste der ZIP-Dateien von PHP für Windows)
+   2. Laden Sie die ZIP-Datei `php-8.2.xx-nts-Win32-vs16-x64.zip` herunter (Non Thread Safe; „xx“ ist die neueste Nummer in der Liste). Wählen Sie nicht PHP 8.5 oder höher: Exment 7.3 lässt sich darauf nicht installieren  
+      > Wenn Sie unter Windows 10 ein 32-Bit-Windows verwenden, laden Sie `php-8.2.xx-nts-Win32-vs16-x86.zip` herunter
    3. Entpacken Sie den Inhalt der ZIP-Datei in denselben Pfad wie das frühere PHP.  
    ※ Es wird vorausgesetzt, dass der PATH in den Umgebungsvariablen gesetzt ist.  
 

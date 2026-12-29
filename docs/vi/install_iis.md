@@ -51,9 +51,9 @@ Nếu chức năng IIS chưa được bật trên máy chủ, trước tiên hã
 
 ### Chuẩn bị PHP
 Tải và cài PHP
-1. Truy cập https://windows.php.net/download/
-2. Tải tệp ZIP \[VS16 x64 Non Thread Safe\] của \[PHP 8.2\]  
-   > Nếu dùng Windows bản 32 bit trong môi trường Windows 10, hãy tải tệp ZIP \[VS16 x86 Non Thread Safe \]
+1. Mở https://windows.php.net/downloads/releases/ (danh sách các tệp ZIP của PHP cho Windows)
+2. Tải tệp ZIP `php-8.2.xx-nts-Win32-vs16-x64.zip` (loại Non Thread Safe; "xx" là số mới nhất trong danh sách). Không chọn PHP 8.5 trở lên: không cài được Exment 7.3  
+   > Nếu dùng Windows bản 32 bit trong môi trường Windows 10, hãy tải `php-8.2.xx-nts-Win32-vs16-x86.zip`
 3. Bấm chuột phải vào tệp ZIP đã tải để mở Properties, đánh dấu "Unblock" ở \[Security\] trong tab \[General\] rồi bấm \[OK\]  
    ![Unblock](../img/iis/iis_s04.png)
 4. Giải nén nội dung tệp ZIP vào một thư mục thích hợp (ví dụ C:\PHP)
@@ -422,9 +422,9 @@ Khi đổi phiên bản PHP, hãy nâng phiên bản theo các bước sau.
 
 - Tải PHP mới.  
 
-   1. Truy cập https://windows.php.net/download/
-   2. Tải tệp ZIP \[VS16 x64 Non Thread Safe\] của \[PHP 8.2\]  
-      > Nếu dùng Windows bản 32 bit trong môi trường Windows 10, hãy tải tệp ZIP \[VS16 x86 Non Thread Safe \]
+   1. Mở https://windows.php.net/downloads/releases/ (danh sách các tệp ZIP của PHP cho Windows)
+   2. Tải tệp ZIP `php-8.2.xx-nts-Win32-vs16-x64.zip` (loại Non Thread Safe; "xx" là số mới nhất trong danh sách). Không chọn PHP 8.5 trở lên: không cài được Exment 7.3  
+      > Nếu dùng Windows bản 32 bit trong môi trường Windows 10, hãy tải `php-8.2.xx-nts-Win32-vs16-x86.zip`
    3. Giải nén nội dung tệp ZIP vào cùng đường dẫn với PHP trước đó.  
    ※ Giả định rằng PATH đã được thiết lập bằng biến môi trường.  
 

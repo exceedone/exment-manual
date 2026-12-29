@@ -51,9 +51,9 @@ Windows Server의 관리·데이터베이스 만들기·명령 등 일반적인 
 
 ### PHP의 준비
 PHP를 다운로드해서 설치합니다
-1. https://windows.php.net/download/ 에 접속합니다
-2. \[PHP 8.2\]의 \[VC15 x64 Non Thread Safe\] ZIP 파일을 다운로드합니다  
-   > Windows 10 환경에서 32비트 버전 Windows를 쓰고 있는 경우에는 \[VC15 x86 Non Thread Safe \] ZIP 파일을 다운로드하십시오
+1. https://windows.php.net/downloads/releases/ 를 엽니다(Windows용 PHP의 ZIP 목록입니다)
+2. `php-8.2.xx-nts-Win32-vs16-x64.zip` ZIP 파일을 다운로드합니다(Non Thread Safe입니다. "xx"는 목록에 있는 가장 새로운 번호입니다). PHP 8.5 이상은 고르지 마십시오. Exment 7.3을 설치할 수 없습니다  
+   > Windows 10 환경에서 32비트 버전 Windows를 쓰고 있는 경우에는 `php-8.2.xx-nts-Win32-vs16-x86.zip` 를 다운로드하십시오
 3. 다운로드한 ZIP 파일을 오른쪽 클릭해서 속성을 표시하고, \[일반\] 탭의 \[보안\]에 있는 "차단 해제"에 체크한 다음 \[확인\]을 클릭합니다  
    ![차단 해제](../img/iis/iis_s04.png)
 4. ZIP 파일의 내용을 적당한 폴더(예 C:\PHP)에 풉니다
@@ -426,9 +426,9 @@ PHP의 버전을 바꿀 때는 다음 절차로 버전을 올리십시오.
 
 - 새 PHP를 다운로드합니다.  
 
-   1. https://windows.php.net/download/ 에 접속합니다
-   2. \[PHP 8.2\]의 \[VC15 x64 Non Thread Safe\] ZIP 파일을 다운로드합니다  
-      > Windows 10 환경에서 32비트 버전 Windows를 쓰고 있는 경우에는 \[VC15 x86 Non Thread Safe \] ZIP 파일을 다운로드하십시오
+   1. https://windows.php.net/downloads/releases/ 를 엽니다(Windows용 PHP의 ZIP 목록입니다)
+   2. `php-8.2.xx-nts-Win32-vs16-x64.zip` ZIP 파일을 다운로드합니다(Non Thread Safe입니다. "xx"는 목록에 있는 가장 새로운 번호입니다). PHP 8.5 이상은 고르지 마십시오. Exment 7.3을 설치할 수 없습니다  
+      > Windows 10 환경에서 32비트 버전 Windows를 쓰고 있는 경우에는 `php-8.2.xx-nts-Win32-vs16-x86.zip` 를 다운로드하십시오
    3. ZIP 파일의 내용을 이전 PHP와 같은 경로에 풉니다.  
    ※ 환경 변수로 PATH가 잡혀 있는 것이 전제입니다.  
 

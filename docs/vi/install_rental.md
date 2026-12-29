@@ -19,7 +19,7 @@ Cả hai đều có trình tự chung giống nhau.
 
 ## Lưu ý khi xây dựng trên máy chủ thuê
 - Exment cần môi trường sau.
-    1. PHP 8.2 trở lên
+    1. PHP 8.2 đến 8.4
     1. MySQL 8.0 trở lên (khuyến nghị: 8.4)  
     hoặc MariaDB 10.11 trở lên  
   <span class="red">Đặc biệt, tùy máy chủ thuê mà phiên bản MySQL có thể không đáp ứng điều kiện.  

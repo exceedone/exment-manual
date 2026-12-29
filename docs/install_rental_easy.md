@@ -5,7 +5,7 @@ It is for people who rent a server and want to install Exment on it themselves.
 To install it yourself with SSH, see [Rental server](/install_rental).
 
 ## What you need
-- PHP 8.2 or later (chosen in the control panel of the server)
+- PHP 8.2 to 8.4 (chosen in the control panel of the server)
     - From v7.3.3, the server check shows a ⚠ (the install goes on) when the security support of the PHP ends within 120 days or has ended. The security support of PHP 8.2 ends on 2026-12-31: choose 8.3 or later if the server has it.
 - An **empty** database: MySQL 8.0 or later, or MariaDB 10.11 or later
 - FTP, or the file manager of the server (to upload and open files)
@@ -14,7 +14,7 @@ To install it yourself with SSH, see [Rental server](/install_rental).
 ## Steps
 <div><figure class="dg" data-dg="install_rental_easy" role="group" aria-label="Easy install on a rental server">
 <div class="dg-row">
-<div class="dg-node c-gray"><i class="dg-n corner">1</i><i class="dg-i i-server"></i><div class="dg-t"><b>Prepare</b><small>PHP 8.2 or higher</small><small>An empty database</small></div></div>
+<div class="dg-node c-gray"><i class="dg-n corner">1</i><i class="dg-i i-server"></i><div class="dg-t"><b>Prepare</b><small>PHP 8.2 to 8.4</small><small>An empty database</small></div></div>
 <div class="dg-arrow" aria-hidden="true"></div>
 <div class="dg-node c-blue"><i class="dg-n corner">2</i><i class="dg-i i-upload"></i><div class="dg-t"><b>Upload the file</b><small>One file, exment-installer.php, to the public folder</small></div></div>
 <div class="dg-arrow" aria-hidden="true"></div>

@@ -51,9 +51,9 @@ Si la característica IIS no está habilitada en el servidor, instale primero la
 
 ### Preparación de PHP
 Descargue PHP e instálelo
-1. Acceda a https://windows.php.net/download/
-2. Descargue el archivo ZIP de \[VC15 x64 Non Thread Safe\] de \[PHP 8.2\]  
-   > Si usa Windows de 32 bits en un entorno Windows 10, descargue el archivo ZIP de \[VC15 x86 Non Thread Safe \]
+1. Abra https://windows.php.net/downloads/releases/ (la lista de los archivos ZIP de PHP para Windows)
+2. Descargue el archivo ZIP `php-8.2.xx-nts-Win32-vs16-x64.zip` (Non Thread Safe; «xx» es el número más reciente de la lista). No elija PHP 8.5 ni superior: Exment 7.3 no se puede instalar en ella  
+   > Si usa Windows de 32 bits en un entorno Windows 10, descargue `php-8.2.xx-nts-Win32-vs16-x86.zip`
 3. Haga clic con el botón derecho en el archivo ZIP descargado para ver las propiedades, marque «Desbloquear» en \[Seguridad\] de la pestaña \[General\] y haga clic en \[Aceptar\]  
    ![Desbloquear](../img/iis/iis_s04.png)
 4. Descomprima el contenido del archivo ZIP en una carpeta adecuada (ejemplo: C:\PHP)
@@ -424,9 +424,9 @@ Para cambiar la versión de PHP, actualícela con los pasos siguientes.
 
 - Descargue el PHP nuevo.  
 
-   1. Acceda a https://windows.php.net/download/
-   2. Descargue el archivo ZIP de \[VC15 x64 Non Thread Safe\] de \[PHP 8.2\]  
-      > Si usa Windows de 32 bits en un entorno Windows 10, descargue el archivo ZIP de \[VC15 x86 Non Thread Safe \]
+   1. Abra https://windows.php.net/downloads/releases/ (la lista de los archivos ZIP de PHP para Windows)
+   2. Descargue el archivo ZIP `php-8.2.xx-nts-Win32-vs16-x64.zip` (Non Thread Safe; «xx» es el número más reciente de la lista). No elija PHP 8.5 ni superior: Exment 7.3 no se puede instalar en ella  
+      > Si usa Windows de 32 bits en un entorno Windows 10, descargue `php-8.2.xx-nts-Win32-vs16-x86.zip`
    3. Descomprima el contenido del archivo ZIP en la misma ruta que el PHP anterior.  
    ※ Se supone que el PATH está puesto en las variables de entorno.  
 

@@ -18,7 +18,7 @@ Go in this order.
 1. Download XAMPP from the following site.  
 [XAMPP Download](https://www.apachefriends.org/jp/download.html)  
 
-2. From "XAMPP for OS X", select the one with "PHP8.2" and download it.  
+2. From "XAMPP for OS X", select a version with "PHP8.3" or "PHP8.4" and download it. **Do not choose "PHP8.5" or later: Exment 7.3 cannot be installed on it** (it runs on PHP 8.2 to 8.4).  
 
 ![XAMPP installation screen](img/xampp_mac/xampp_mac1.png)
 

@@ -18,7 +18,7 @@ XAMPP 是可以一次装好 PHP、Apache、MySQL 的软件。从头搭建开发�
 1. 从下面的网站下载 XAMPP。  
 [下载 XAMPP](https://www.apachefriends.org/jp/download.html)
 
-2. 请选择“PHP8.2”以上的版本下载。  
+2. 请选择“PHP8.3”或“PHP8.4”的版本下载。**请不要选择“PHP8.5”以上的版本，因为无法安装 Exment 7.3**（在 PHP 8.2～8.4 上运行）。  
 ![XAMPP 安装页面](../img/xampp/xampp_win.png)
 
 3. 继续安装 XAMPP。  

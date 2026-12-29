@@ -51,9 +51,9 @@ If the IIS feature is not enabled on the server, first install the IIS feature.
 
 ### Preparing PHP
 Download and install PHP
-1. Access https://windows.php.net/download/
-2. Download the ZIP file of \[VS16 x64 Non Thread Safe\] of \[PHP 8.2\]  
-   > If you use a 32-bit version of Windows in a Windows 10 environment, download the ZIP file of \[VS16 x86 Non Thread Safe \]
+1. Open https://windows.php.net/downloads/releases/ (the list of the ZIP files of PHP for Windows)
+2. Download the ZIP file `php-8.2.xx-nts-Win32-vs16-x64.zip` (Non Thread Safe; "xx" is the newest number in the list). Do not choose PHP 8.5 or later: Exment 7.3 cannot be installed on it  
+   > If you use a 32-bit version of Windows in a Windows 10 environment, download `php-8.2.xx-nts-Win32-vs16-x86.zip`
 3. Right-click the downloaded ZIP file and show its properties, check "Unblock" in \[Security\] on the \[General\] tab and click \[OK\]  
    ![Unblock](img/iis/iis_s04.png)
 4. Extract the contents of the ZIP file to a suitable folder (example: C:\PHP)
@@ -422,9 +422,9 @@ Note: the way to upgrade may differ depending on the environment, the time of in
 
 - Download the new PHP.  
 
-   1. Access https://windows.php.net/download/
-   2. Download the ZIP file of \[VS16 x64 Non Thread Safe\] of \[PHP 8.2\]  
-      > If you use a 32-bit version of Windows in a Windows 10 environment, download the ZIP file of \[VS16 x86 Non Thread Safe \]
+   1. Open https://windows.php.net/downloads/releases/ (the list of the ZIP files of PHP for Windows)
+   2. Download the ZIP file `php-8.2.xx-nts-Win32-vs16-x64.zip` (Non Thread Safe; "xx" is the newest number in the list). Do not choose PHP 8.5 or later: Exment 7.3 cannot be installed on it  
+      > If you use a 32-bit version of Windows in a Windows 10 environment, download `php-8.2.xx-nts-Win32-vs16-x86.zip`
    3. Extract the contents of the ZIP file to the same path as the previous PHP.  
    Note: this assumes that the PATH is set in the environment variables.  
 

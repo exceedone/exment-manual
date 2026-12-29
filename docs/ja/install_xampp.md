@@ -18,7 +18,7 @@ XAMPP は、PHP・Apache・MySQL を一括でインストールできるソフ�
 1. 次のサイトから、XAMPP をダウンロードします。  
 [XAMPPダウンロード](https://www.apachefriends.org/jp/download.html)
 
-2. 「PHP8.2」以上のバージョンを選択してダウンロードしてください。  
+2. 「PHP8.3」か「PHP8.4」のバージョンを選択してダウンロードしてください。**「PHP8.5」以上は選ばないでください。Exment 7.3 はインストールできません**（PHP 8.2〜8.4 で動きます）。  
 ![XAMPPインストール画面](img/xampp/xampp_win.png)
 
 3. XAMPP のインストールを進めます。  
