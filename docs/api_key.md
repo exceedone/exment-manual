@@ -21,6 +21,15 @@ This page is for users who want to use Exment from their own scripts or AI tools
 <figcaption>An administrator turns the feature on, a user makes a key and keeps it, a program or AI calls the API with the key, and the key is stopped when it is not needed</figcaption>
 </figure>
 
+<!-- mv:api_keys -->
+**Watch the video (82 seconds)**  
+See how to make an API key and let an AI read your data in Exment.
+
+<video class="mv" muted playsinline controls preload="none" poster="/media/howto/api_keys_en.webp" width="1280" height="720" aria-label="API keys" style="max-width:100%;height:auto"><source src="/media/howto/api_keys_en.mp4" type="video/mp4"><track kind="captions" srclang="en" label="English" src="/docs/media/howto/api_keys_en.vtt"></video>
+
+<small>Voice: Kokoro (synthetic voice). Data and names on the screens are fictional.</small>
+<!-- /mv:api_keys -->
+
 ## Making your own key
 1. Open "Settings" from the user menu at the top right, and click [API keys & MCP] (the URL is `/auth/api_keys`). System administrators can also open it with [API keys and MCP of the users] on the "API Setting" page.
 2. Fill in the items below under "Make a key".

@@ -1,0 +1,50 @@
+WEBVTT
+
+00:00:00.100 --> 00:00:04.986 line:56%
+Cómo actualizar Exment. Para la
+persona que trabaja en el servidor.
+
+00:00:05.136 --> 00:00:09.757 line:84% position:13% size:85% align:start
+En «Configuración del sistema»,
+compruebe su versión actual.
+
+00:00:09.907 --> 00:00:15.246 line:84% position:13% size:85% align:start
+Los pasos dependen de su versión.
+Búsquela en la tabla de esta página.
+
+00:00:15.396 --> 00:00:18.873 line:84% position:13% size:85% align:start
+Primero, haga una copia de seguridad.
+
+00:00:19.023 --> 00:00:23.890 line:84% position:13% size:85% align:start
+Cuando termine, descárguela
+y compruebe el contenido.
+
+00:00:24.040 --> 00:00:30.098 line:84% position:13% size:85% align:start
+Copie también estos dos archivos
+fuera de la carpeta de Exment.
+
+00:00:30.248 --> 00:00:35.820 line:84% position:13% size:85% align:start
+Anote cuántos registros tienen las tablas
+principales, para comparar después.
+
+00:00:35.970 --> 00:00:42.374 line:84% position:13% size:85% align:start
+En Linux, descargue el archivo de
+actualización. Solo la primera vez.
+
+00:00:42.524 --> 00:00:46.411 line:84% position:13% size:85% align:start
+Ejecútelo en la carpeta de Exment.
+
+00:00:46.561 --> 00:00:50.446 line:84% position:13% size:85% align:start
+En Windows, use este archivo.
+
+00:00:50.596 --> 00:00:56.600 line:84% position:13% size:85% align:start
+Al terminar, ejecute este comando y
+compruebe que no aparece «Pending».
+
+00:00:56.750 --> 00:01:00.500 line:84% position:13% size:85% align:start
+Recargue la pantalla y compruebe
+que la versión es la nueva.
+
+00:01:00.650 --> 00:01:06.614 line:56%
+Compruebe también el número de registros
+y las pantallas que usa a diario.

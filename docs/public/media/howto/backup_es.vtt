@@ -1,0 +1,47 @@
+WEBVTT
+
+00:00:00.100 --> 00:00:02.936 line:56%
+Cómo hacer una copia de seguridad
+de sus datos en Exment.
+
+00:00:03.086 --> 00:00:08.925 line:84% position:13% size:85% align:start
+Como administrador, abra «Settings: System»
+(Configuración: sistema) → «Backup».
+
+00:00:09.075 --> 00:00:12.704 line:84% position:13% size:85% align:start
+Haga clic en «Backup» (Copia de
+seguridad), arriba a la derecha.
+
+00:00:12.854 --> 00:00:16.058 line:84% position:13% size:85% align:start
+Haga clic en «Confirm» (Confirmar).
+
+00:00:16.208 --> 00:00:19.924 line:84% position:13% size:85% align:start
+Espere a que termine.
+
+00:00:20.074 --> 00:00:23.793 line:84% position:13% size:85% align:start
+Compruebe que aparece
+«Succeeded» (Correcta).
+
+00:00:23.943 --> 00:00:29.032 line:84% position:13% size:85% align:start
+Haga clic en el icono del extremo
+derecho para descargar el archivo.
+
+00:00:29.182 --> 00:00:36.336 line:84% position:13% size:85% align:start
+Abra el zip y compruébelo. Si un archivo
+.sql tiene 0 bytes, repita la copia.
+
+00:00:36.486 --> 00:00:42.451 line:84% position:13% size:85% align:start
+Con «Auto Backup» (automática) en YES,
+la copia se hace a una hora fija.
+
+00:00:42.601 --> 00:00:47.385 line:84% position:13% size:85% align:start
+Elija cada cuántos días y a
+qué hora, y pulse «Save».
+
+00:00:47.535 --> 00:00:52.237 line:84% position:13% size:85% align:start
+Para las copias automáticas, configure
+también la programación de tareas.
+
+00:00:52.387 --> 00:00:57.040 line:56%
+Haga también una copia antes de
+cualquier cambio importante.

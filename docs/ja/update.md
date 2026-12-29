@@ -3,6 +3,15 @@ Exment を新しいバージョンにアップデートする手順を説明し�
 各バージョンの変更内容は、[リリースノート](/ja/release_note)をご覧ください。  
 覚えるコマンドは `php artisan exment:update` だけです。版ごとの使い方は、[Exment の更新](/ja/update_vs_upgrade)をご覧ください。
 
+<!-- mv:update -->
+**動画で見る（77秒）**  
+更新の順番が分かります。先にバックアップを取り、最後にバージョンと件数をたしかめます。
+
+<video class="mv" muted playsinline controls preload="none" poster="/media/howto/update_ja.webp" width="1280" height="720" aria-label="アップデート" style="max-width:100%;height:auto"><source src="/media/howto/update_ja.mp4" type="video/mp4"><track kind="captions" srclang="ja" label="日本語" src="/docs/media/howto/update_ja.vtt"></video>
+
+<small>声：VOICEVOX:四国めたん（合成音声）。画面のデータと名前は架空です。</small>
+<!-- /mv:update -->
+
 ## アップデートの流れ
 1. **現在のバージョンを確認する**
 2. **バックアップを取る**

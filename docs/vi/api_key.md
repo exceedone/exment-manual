@@ -5,6 +5,15 @@ Người dùng tự tạo khóa API, và chương trình hoặc AI có thể g�
 ※Ban đầu là "Không sử dụng". Quản trị viên hệ thống hãy vào "Cài đặt: Hệ thống" → "[Quản lý tính năng](/vi/feature)", đặt "Khóa API của người dùng" thành sử dụng và chọn các nhóm vai trò được dùng.  
 ※Access token của OAuth ([Cài đặt API](/vi/api)) vẫn dùng được như trước.
 
+<!-- mv:api_keys -->
+**Xem video (82 giây)**  
+Cách tạo khóa API và để AI đọc dữ liệu trong Exment.
+
+<video class="mv" muted playsinline controls preload="none" poster="/media/howto/api_keys_en.webp" width="1280" height="720" aria-label="Khóa API" style="max-width:100%;height:auto"><source src="/media/howto/api_keys_x.mp4" type="video/mp4"><track kind="captions" srclang="vi" label="Tiếng Việt" src="/docs/media/howto/api_keys_vi.vtt" default></video>
+
+<small>Giọng đọc: tiếng Anh, Kokoro (giọng tổng hợp), có phụ đề tiếng Việt. Dữ liệu và tên trên màn hình là giả định.</small>
+<!-- /mv:api_keys -->
+
 ## Tạo khóa của mình
 Mở từ "Khóa API" trên màn hình "Cài đặt" của menu người dùng ở góc trên bên phải (URL là `/auth/api_keys`). Quản trị viên hệ thống cũng mở được từ danh sách của "Cài đặt ứng dụng API".
 

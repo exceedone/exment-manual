@@ -1,0 +1,40 @@
+WEBVTT
+
+00:00:00.100 --> 00:00:02.936 line:56%
+备份 Exment 数据的方法。
+
+00:00:03.086 --> 00:00:08.925 line:84% position:13% size:85% align:start
+以管理员身份打开“Settings: System”
+（设置：系统）中的“Backup”。
+
+00:00:09.075 --> 00:00:12.704 line:84% position:13% size:85% align:start
+点击右上角的“Backup”（备份）。
+
+00:00:12.854 --> 00:00:16.058 line:84% position:13% size:85% align:start
+点击“Confirm”（确认）。
+
+00:00:16.208 --> 00:00:19.924 line:84% position:13% size:85% align:start
+请等待完成。
+
+00:00:20.074 --> 00:00:23.793 line:84% position:13% size:85% align:start
+确认显示“Succeeded”（成功）。
+
+00:00:23.943 --> 00:00:29.032 line:84% position:13% size:85% align:start
+点击最右侧的图标，下载文件。
+
+00:00:29.182 --> 00:00:36.336 line:84% position:13% size:85% align:start
+打开 zip 检查。
+如果 .sql 文件是 0 字节，请重新备份。
+
+00:00:36.486 --> 00:00:42.451 line:84% position:13% size:85% align:start
+把“Auto Backup”（自动备份）设为 YES，
+就会在固定时间备份。
+
+00:00:42.601 --> 00:00:47.385 line:84% position:13% size:85% align:start
+设置间隔天数和时间，然后点击“Save”。
+
+00:00:47.535 --> 00:00:52.237 line:84% position:13% size:85% align:start
+自动备份还需要设置任务计划。
+
+00:00:52.387 --> 00:00:57.040 line:56%
+在进行较大的更改之前，也请先备份。

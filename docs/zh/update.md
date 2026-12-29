@@ -2,6 +2,15 @@
 这是把 Exment 升级到新版本的步骤。  
 哪个版本改变了什么，请看[发行说明](/release_note)（英语）。
 
+<!-- mv:update -->
+**观看视频（67秒）**  
+了解更新的顺序：先备份，最后确认版本和数据条数。
+
+<video class="mv" muted playsinline controls preload="none" poster="/media/howto/update_en.webp" width="1280" height="720" aria-label="更新" style="max-width:100%;height:auto"><source src="/media/howto/update_x.mp4" type="video/mp4"><track kind="captions" srclang="zh" label="简体中文" src="/docs/media/howto/update_zh.vtt" default></video>
+
+<small>语音：英语，Kokoro（合成语音），附中文字幕。画面中的数据和名称均为虚构。</small>
+<!-- /mv:update -->
+
 ## 更新的流程
 1. **确认现在的版本**
 2. **进行备份**

@@ -9,6 +9,15 @@ It is for system administrators and the people who run the server.
 | Bring the data back from a backup | Restore |
 | Do it by command | (Advanced) Command backup, (Advanced) Restore by command |
 
+<!-- mv:backup -->
+**Watch the video (57 seconds)**  
+See how to make a backup, check it, and run it automatically.
+
+<video class="mv" muted playsinline controls preload="none" poster="/media/howto/backup_en.webp" width="1280" height="720" aria-label="Backup and Restore" style="max-width:100%;height:auto"><source src="/media/howto/backup_en.mp4" type="video/mp4"><track kind="captions" srclang="en" label="English" src="/docs/media/howto/backup_en.vtt"></video>
+
+<small>Voice: Kokoro (synthetic voice). Data and names on the screens are fictional.</small>
+<!-- /mv:backup -->
+
 ## Overview
 Backup and restore are used in cases such as the following.
 

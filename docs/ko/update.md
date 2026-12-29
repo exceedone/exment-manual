@@ -2,6 +2,15 @@
 Exment를 새 버전으로 하는 절차입니다.  
 어느 버전에서 무엇이 바뀌었는지는 [릴리스 노트](/release_note)(영어)를 보십시오.
 
+<!-- mv:update -->
+**동영상으로 보기(67초)**  
+업데이트 순서를 알 수 있습니다. 먼저 백업하고, 마지막에 버전과 건수를 확인합니다.
+
+<video class="mv" muted playsinline controls preload="none" poster="/media/howto/update_en.webp" width="1280" height="720" aria-label="업데이트" style="max-width:100%;height:auto"><source src="/media/howto/update_x.mp4" type="video/mp4"><track kind="captions" srclang="ko" label="한국어" src="/docs/media/howto/update_ko.vtt" default></video>
+
+<small>음성: 영어, Kokoro(합성 음성), 한국어 자막. 화면의 데이터와 이름은 가상입니다.</small>
+<!-- /mv:update -->
+
 ## 업데이트의 흐름
 1. **지금의 버전을 확인한다**
 2. **백업을 받는다**

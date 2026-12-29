@@ -3,6 +3,15 @@ How to bring Exment to a newer version. This page is for the infrastructure staf
 See the [release notes](/release_note) for what changed in each version.  
 The one command to remember is `php artisan exment:update`. For what to run on each version, see [Updating Exment](/update_vs_upgrade).
 
+<!-- mv:update -->
+**Watch the video (67 seconds)**  
+See the order of an update: back up first, and check the version and records at the end.
+
+<video class="mv" muted playsinline controls preload="none" poster="/media/howto/update_en.webp" width="1280" height="720" aria-label="Update" style="max-width:100%;height:auto"><source src="/media/howto/update_en.mp4" type="video/mp4"><track kind="captions" srclang="en" label="English" src="/docs/media/howto/update_en.vtt"></video>
+
+<small>Voice: Kokoro (synthetic voice). Data and names on the screens are fictional.</small>
+<!-- /mv:update -->
+
 ## The steps
 1. **Check your current version**
 2. **Take a backup**
