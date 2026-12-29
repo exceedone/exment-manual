@@ -4,8 +4,8 @@ WEBVTT
 数据变化时发出通知
 
 00:00:04.577 --> 00:00:07.796 line:84% position:13% size:85% align:start
-从列表的齿轮打开“Notificat
-ion Setting”（通知设置）。
+从列表的齿轮打开
+“Notification Setting”（通知设置）。
 
 00:00:09.996 --> 00:00:11.562 line:84% position:13% size:85% align:start
 点击右上角的“New”（新建）。
@@ -14,8 +14,8 @@ ion Setting”（通知设置）。
 起一个容易明白的名称。
 
 00:00:17.021 --> 00:00:19.801 line:84% position:13% size:85% align:start
-在“Notify Trigge
-r”（触发条件）中选择何时通知。
+在“Notify Trigger”
+（触发条件）中选择何时通知。
 
 00:00:21.801 --> 00:00:25.560 line:84% position:13% size:85% align:start
 勾选通知时机：创建、更新、评论等。
