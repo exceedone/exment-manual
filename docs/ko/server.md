@@ -9,12 +9,64 @@ Exment를 설치하기 전에 준비하는 웹 서버와 데이터베이스의 �
 3. 데이터베이스를 준비한다(아래의 "데이터베이스")
 4. Exment 앱을 설치한다(아래의 "앱 설치")
 
+<figure class="dg" data-dg="server_order" role="group" aria-label="서버를 준비하는 순서 그림">
+<div class="dg-row">
+<div class="dg-node c-blue h"><i class="dg-n corner">1</i><i class="dg-i i-server"></i><div class="dg-t"><b>웹 서버</b><small>Apache·nginx·IIS와 PHP</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-blue h"><i class="dg-n corner">2</i><i class="dg-i i-box"></i><div class="dg-t"><b>composer</b><small>Exment의 부품을 설치하는 도구</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-blue h"><i class="dg-n corner">3</i><i class="dg-i i-data"></i><div class="dg-t"><b>데이터베이스</b><small>Exment용으로 비워서 만들기</small></div></div>
+</div>
+<div class="dg-arrow down" aria-hidden="true"></div>
+<div class="dg-row">
+<div class="dg-node c-violet h main"><i class="dg-n corner">4</i><i class="dg-i i-download"></i><div class="dg-t"><b>Exment 설치</b><small>"간편" 또는 "수동"으로</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-green h"><i class="dg-n corner">5</i><i class="dg-i i-check"></i><div class="dg-t"><b>확인하기</b><small>"시스템 요구 사항 확인" 보기</small></div></div>
+</div>
+<div class="dg-foot box">"간편 설치(임대 서버)"를 쓸 때는 2가 필요 없습니다.</div>
+<figcaption>웹 서버, composer, 데이터베이스 순으로 준비하고 Exment를 설치한 뒤 동작을 확인합니다</figcaption>
+</figure>
+
 필요한 PHP·데이터베이스의 버전은 아래의 "동작 환경"에 있습니다.
 
 - <span class="red bold">※ 설치 절차나 서버 구축에 관한 개별 문의는 받지 않습니다. 개별 대응이 필요할 때는 유상 지원을 이용하십시오.</span>　　
 - 아래 목록에 없는 환경의 매뉴얼은 준비되어 있지 않습니다. 양해해 주십시오.
 
+<!-- mv:server_choice -->
+**동영상으로 보기(67초)**  
+어디에 설치할지 고르는 법과 준비하는 순서를 알 수 있습니다.
+
+<video class="mv" muted playsinline controls preload="none" poster="/media/howto/server_choice_en.webp" width="1280" height="720" aria-label="서버 고르기와 준비 순서" style="max-width:100%;height:auto"><source src="/media/howto/server_choice_x.mp4" type="video/mp4"><track kind="captions" srclang="ko" label="한국어" src="/docs/media/howto/server_choice_ko.vtt" default></video>
+
+<small>음성: 영어, Kokoro(합성 음성), 한국어 자막. 화면의 데이터와 이름은 가상입니다.</small>
+<!-- /mv:server_choice -->
+
 ## 웹 서버
+
+<figure class="dg" data-dg="server_where" role="group" aria-label="어디에 설치할지 고르는 그림">
+<div class="dg-row">
+<div class="dg-group c-teal"><div class="dg-title"><i class="dg-i i-flag"></i>먼저 써 보고 싶을 때</div>
+<div class="dg-node c-teal"><i class="dg-i i-window"></i><div class="dg-t"><b>내 PC</b><span class="dg-chips"><span>명령 사용</span></span><small>개발·검증하는 분께</small><small>필요한 것: Windows 또는 Mac, XAMPP</small></div></div>
+<div class="dg-node c-teal"><i class="dg-i i-box"></i><div class="dg-t"><b>Docker</b><span class="dg-chips"><span>명령 사용</span></span><small>컨테이너로 돌리고 싶은 분께</small><small>필요한 것: Docker</small></div></div>
+</div>
+<div class="dg-group c-blue"><div class="dg-title"><i class="dg-i i-globe"></i>손쉽게 공개하고 싶을 때</div>
+<div class="dg-node c-blue"><i class="dg-i i-upload"></i><div class="dg-t"><b>임대 서버</b><span class="dg-chips"><span>화면 조작으로도 가능</span></span><small>서버를 만들지 않고 함께 쓰고 싶은 분께</small><small>필요한 것: PHP·데이터베이스 버전이 맞는 계약</small></div></div>
+</div>
+</div>
+<div class="dg-row">
+<div class="dg-group c-violet"><div class="dg-title"><i class="dg-i i-server"></i>우리 서버에 설치하고 싶을 때</div>
+<div class="dg-node c-violet"><i class="dg-i i-terminal"></i><div class="dg-t"><b>Linux</b><span class="dg-chips"><span>명령 사용</span></span><small>Linux를 관리할 수 있는 분께</small><small>필요한 것: 서버, 관리자 권한</small></div></div>
+<div class="dg-node c-violet"><i class="dg-i i-server"></i><div class="dg-t"><b>Windows Server</b><span class="dg-chips"><span>명령 사용</span></span><small>Windows 서버에 익숙한 분께</small><small>필요한 것: IIS, 관리자 권한</small></div></div>
+</div>
+<div class="dg-group c-amber"><div class="dg-title"><i class="dg-i i-cloud"></i>클라우드에 설치하고 싶을 때</div>
+<div class="dg-node c-amber"><i class="dg-i i-server"></i><div class="dg-t"><b>AWS(1대)</b><span class="dg-chips"><span>명령 사용</span></span><small>단순한 구성으로 시작하고 싶은 분께</small><small>필요한 것: AWS 계정</small></div></div>
+<div class="dg-node c-amber"><i class="dg-i i-share"></i><div class="dg-t"><b>AWS(이중화)</b><span class="dg-chips"><span>고급 사용자용</span></span><small>1대가 멈춰도 계속 쓰고 싶은 분께</small><small>필요한 것: AWS 계정과 네트워크 지식</small></div></div>
+<div class="dg-node c-amber"><i class="dg-i i-cloud"></i><div class="dg-t"><b>Azure</b><span class="dg-chips"><span>고급 사용자용</span></span><small>Azure를 쓰고 있는 분께</small><small>필요한 것: Azure 구독</small></div></div>
+</div>
+</div>
+<figcaption>하고 싶은 일에 맞춰 고르세요.<br>절차는 바로 아래에 있습니다</figcaption>
+</figure>
+
 다음 중 하나의 절차로 웹 서버를 준비하십시오.  
 ※ PHP·Apache·MySQL이 갖추어진 환경을 개발용으로 처음부터 만들 때는 XAMPP를 권장합니다.  
 
@@ -39,6 +91,8 @@ Exment를 설치하기 전에 준비하는 웹 서버와 데이터베이스의 �
 
 - [AWS에 구축 - 이중화](/ko/install_aws)  
 → Exment를 AWS에 이중화한 구성으로 설치할 때의 절차
+- [Azure Web Apps에 구축](/ko/install_azure_web_apps)  
+→ Exment를 Azure에 설치할 때의 절차(고급 사용자용)
 
 - [Docker로 구축](/ko/install_docker)  
 → Exment를 Docker로 동작시킬 때의 절차

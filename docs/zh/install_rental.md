@@ -17,6 +17,21 @@
 4. 只把 Exment 的“public”文件夹对 Web 公开
 5. 按照[安装步骤](/zh/quickstart)完成设置
 
+<figure class="dg" data-dg="rental_shape" role="group" aria-label="装在租用服务器上时的完成结构">
+<div class="dg-row">
+<div class="dg-node c-teal h"><i class="dg-i i-globe"></i><div class="dg-t"><b>浏览器</b><small>使用者的电脑、手机</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-group wide2 c-blue"><div class="dg-title"><i class="dg-i i-server"></i>租用服务器</div>
+<div class="dg-node c-green main"><i class="dg-i i-globe"></i><div class="dg-t"><b>公开的文件夹</b><small>public_html，或 www 里面</small><small>只公开 Exment 的 public</small></div></div>
+<div class="dg-arrow down" aria-hidden="true"></div>
+<div class="dg-node c-red"><i class="dg-i i-lock"></i><div class="dg-t"><b>不公开的文件夹</b><small>Exment 主体、设置、附件</small></div></div>
+<div class="dg-arrow down" aria-hidden="true"></div>
+<div class="dg-node c-green"><i class="dg-i i-data"></i><div class="dg-t"><b>数据库</b><small>在服务器的管理画面中创建</small></div></div>
+</div>
+</div>
+<figcaption>从互联网只能看到 public 文件夹。含有密码的设置放在不公开的文件夹里</figcaption>
+</figure>
+
 ## 用租用服务器搭建时的注意事项
 - Exment 需要下面的环境。
     1. PHP 8.2～8.4

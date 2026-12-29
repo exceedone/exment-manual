@@ -9,6 +9,20 @@ Docker(앱을 "컨테이너"라는 상자에서 움직이는 장치)로 Exment�
 3. 데이터베이스에 맞는 명령으로 환경의 구축과 설정을 한다
 4. 브라우저에서 Exment의 초기 설정을 한다
 
+<figure class="dg" data-dg="docker_shape" role="group" aria-label="Docker로 돌렸을 때의 완성 모습">
+<div class="dg-row">
+<div class="dg-node c-teal h"><i class="dg-i i-globe"></i><div class="dg-t"><b>브라우저</b><small>사용자의 PC·스마트폰</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-group wide2 c-blue"><div class="dg-title"><i class="dg-i i-box"></i>Docker가 설치된 PC 또는 서버</div>
+<div class="dg-node c-blue"><i class="dg-i i-globe"></i><div class="dg-t"><b>nginx</b><small>접속을 받음</small></div></div>
+<div class="dg-arrow down" aria-hidden="true"></div>
+<div class="dg-node c-violet main"><i class="dg-i i-code"></i><div class="dg-t"><b>PHP와 Exment</b><small>화면을 만들고 처리함</small></div></div>
+<div class="dg-arrow down" aria-hidden="true"></div>
+<div class="dg-node c-green"><i class="dg-i i-data"></i><div class="dg-t"><b>데이터베이스</b><small>3가지 중 하나를 고름</small></div></div>
+</div>
+</div>
+<figcaption>한 대 안에서 역할별로 나뉜 "컨테이너"가 동작합니다. 초기 설정에 넣는 호스트 이름은 데이터베이스 컨테이너의 이름입니다</figcaption>
+</figure>
 
 ## Special thanks!
 Docker 이미지는 [oreno4649 님의 docker 리포지토리](https://github.com/oreno4649/docker-exment)를 바탕으로 만들었습니다. 정말 감사합니다!

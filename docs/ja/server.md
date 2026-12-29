@@ -9,12 +9,64 @@ Exment を入れる前に用意する、Web サーバーとデータベースの
 3. データベースを用意する（下の「[データベース](/ja/server?id=データベース)」）
 4. Exment のアプリをインストールする（下の「[アプリのインストール](/ja/server?id=アプリのインストール)」）
 
+<figure class="dg" data-dg="server_order" role="group" aria-label="サーバーを用意する順番の図">
+<div class="dg-row">
+<div class="dg-node c-blue h"><i class="dg-n corner">1</i><i class="dg-i i-server"></i><div class="dg-t"><b>Web サーバー</b><small>Apache・nginx・IIS と PHP</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-blue h"><i class="dg-n corner">2</i><i class="dg-i i-box"></i><div class="dg-t"><b>composer</b><small>Exment の部品を入れる道具</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-blue h"><i class="dg-n corner">3</i><i class="dg-i i-data"></i><div class="dg-t"><b>データベース</b><small>Exment 用に、空で作る</small></div></div>
+</div>
+<div class="dg-arrow down" aria-hidden="true"></div>
+<div class="dg-row">
+<div class="dg-node c-violet h main"><i class="dg-n corner">4</i><i class="dg-i i-download"></i><div class="dg-t"><b>Exment を入れる</b><small>「かんたん」か「手動」で</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-green h"><i class="dg-n corner">5</i><i class="dg-i i-check"></i><div class="dg-t"><b>確かめる</b><small>「システム要件の確認」を見る</small></div></div>
+</div>
+<div class="dg-foot box" style="word-break:keep-all;overflow-wrap:anywhere">レンタルサーバーで<wbr>「かんたんインストール」を<wbr>使うときは、<wbr>2 は不要です。</div>
+<figcaption style="word-break:keep-all;overflow-wrap:anywhere">Web サーバー、<wbr>composer、<wbr>データベースの<wbr>順に<wbr>用意し、<wbr>Exment を<wbr>入れて、<wbr>動くかを<wbr>確かめる</figcaption>
+</figure>
+
 必要な PHP・データベースの版は、下の「[動作環境](/ja/server?id=動作環境)」にあります。
 
 - <span class="red bold">※インストール手順やサーバー構築についての個別のお問い合わせは、お受けしていません。個別の対応が必要なときは、有償のサポートをご利用ください。</span>
 - 下の一覧にない環境のマニュアルは、ご用意していません。ご了承ください。
 
+<!-- mv:server_choice -->
+**動画で見る（76秒）**  
+どこに入れるかの選び方と、用意する順番が分かります。
+
+<video class="mv" muted playsinline controls preload="none" poster="/media/howto/server_choice_ja.webp" width="1280" height="720" aria-label="サーバーの選び方と、用意の順番" style="max-width:100%;height:auto"><source src="/media/howto/server_choice_ja.mp4" type="video/mp4"><track kind="captions" srclang="ja" label="日本語" src="/docs/media/howto/server_choice_ja.vtt"></video>
+
+<small>声：VOICEVOX:四国めたん（合成音声）。画面のデータと名前は架空です。</small>
+<!-- /mv:server_choice -->
+
 ## Webサーバー
+
+<figure class="dg" data-dg="server_where" role="group" aria-label="どこに入れるかを選ぶ図">
+<div class="dg-row">
+<div class="dg-group c-teal"><div class="dg-title"><i class="dg-i i-flag"></i>まず試したい</div>
+<div class="dg-node c-teal"><i class="dg-i i-window"></i><div class="dg-t"><b>自分のパソコン</b><span class="dg-chips"><span>コマンドを使う</span></span><small>開発・検証をする人に</small><small>必要なもの：Windows か Mac、XAMPP</small></div></div>
+<div class="dg-node c-teal"><i class="dg-i i-box"></i><div class="dg-t"><b>Docker</b><span class="dg-chips"><span>コマンドを使う</span></span><small>コンテナで動かしたい人に</small><small>必要なもの：Docker</small></div></div>
+</div>
+<div class="dg-group c-blue"><div class="dg-title"><i class="dg-i i-globe"></i>手軽に公開したい</div>
+<div class="dg-node c-blue"><i class="dg-i i-upload"></i><div class="dg-t"><b>レンタルサーバー</b><span class="dg-chips"><span>画面の操作でもできる</span></span><small>サーバーを作らずに、みんなで使いたい人に</small><small>必要なもの：対応するバージョンの PHP とデータベースが使える契約</small></div></div>
+</div>
+</div>
+<div class="dg-row">
+<div class="dg-group c-violet"><div class="dg-title"><i class="dg-i i-server"></i>自分たちのサーバーに入れたい</div>
+<div class="dg-node c-violet"><i class="dg-i i-terminal"></i><div class="dg-t"><b>Linux</b><span class="dg-chips"><span>コマンドを使う</span></span><small>Linux を管理できる人に</small><small>必要なもの：サーバー、管理者の権限</small></div></div>
+<div class="dg-node c-violet"><i class="dg-i i-server"></i><div class="dg-t"><b>Windows Server</b><span class="dg-chips"><span>コマンドを使う</span></span><small>Windows のサーバーに慣れている人に</small><small>必要なもの：IIS、管理者の権限</small></div></div>
+</div>
+<div class="dg-group c-amber"><div class="dg-title"><i class="dg-i i-cloud"></i>クラウドに入れたい</div>
+<div class="dg-node c-amber"><i class="dg-i i-server"></i><div class="dg-t"><b>AWS（1 台）</b><span class="dg-chips"><span>コマンドを使う</span></span><small>シンプルな形で始めたい人に</small><small>必要なもの：AWS のアカウント</small></div></div>
+<div class="dg-node c-amber"><i class="dg-i i-share"></i><div class="dg-t"><b>AWS（冗長構成）</b><span class="dg-chips"><span>上級者向け</span></span><small>1 台が止まっても使い続けたい人に</small><small>必要なもの：AWS のアカウントとネットワークの知識</small></div></div>
+<div class="dg-node c-amber"><i class="dg-i i-cloud"></i><div class="dg-t"><b>Azure</b><span class="dg-chips"><span>上級者向け</span></span><small>Azure を使っている人に</small><small>必要なもの：Azure のサブスクリプション</small></div></div>
+</div>
+</div>
+<figcaption>したい事から選びます。<br>手順は、このすぐ下にあります</figcaption>
+</figure>
+
 次のどれかの手順で、Web サーバーを用意してください。
 
 | こんなとき | 手順 |
@@ -26,6 +78,7 @@ Exment を入れる前に用意する、Web サーバーとデータベースの
 | Windows の IIS に入れたい | [IISに構築](/ja/install_iis) |
 | AWS に 1 台で入れたい | [AWSに構築-シングル構成](/ja/install_aws_single) |
 | AWS に、止まりにくい形（冗長化）で入れたい | [AWSに構築-冗長化](/ja/install_aws)・[(上級者向け)冗長化](/ja/redundant) |
+| Azure に入れたい（上級者向け） | [Azure Web Appsに構築](/ja/install_azure_web_apps) |
 | Docker で動かしたい | [Dockerで構築](/ja/install_docker) |
 
 ※PHP・Apache・MySQL のそろった環境を、開発用にはじめから作るときは、XAMPP をおすすめします。

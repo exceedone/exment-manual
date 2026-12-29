@@ -17,6 +17,21 @@ En los dos casos, el proceso general es el mismo.
 4. Publicar en la web solo la carpeta «public» de Exment
 5. Terminar la configuración siguiendo los [Pasos de la instalación](/es/quickstart)
 
+<figure class="dg" data-dg="rental_shape" role="group" aria-label="Cómo queda en un servidor de alquiler">
+<div class="dg-row">
+<div class="dg-node c-teal h"><i class="dg-i i-globe"></i><div class="dg-t"><b>Navegador</b><small>PC o móvil de cada usuario</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-group wide2 c-blue"><div class="dg-title"><i class="dg-i i-server"></i>Servidor de alquiler</div>
+<div class="dg-node c-green main"><i class="dg-i i-globe"></i><div class="dg-t"><b>Carpeta pública</b><small>public_html o dentro de www</small><small>Solo muestra «public» de Exment</small></div></div>
+<div class="dg-arrow down" aria-hidden="true"></div>
+<div class="dg-node c-red"><i class="dg-i i-lock"></i><div class="dg-t"><b>Carpeta no pública</b><small>Exment, los ajustes y los adjuntos</small></div></div>
+<div class="dg-arrow down" aria-hidden="true"></div>
+<div class="dg-node c-green"><i class="dg-i i-data"></i><div class="dg-t"><b>Base de datos</b><small>Se crea en el panel del servidor</small></div></div>
+</div>
+</div>
+<figcaption>Desde internet solo se ve la carpeta «public». Los ajustes con contraseñas quedan en una carpeta que no es pública</figcaption>
+</figure>
+
 ## Notas para el montaje en un servidor de alquiler
 - Exment necesita el siguiente entorno.
     1. PHP 8.2 a 8.4

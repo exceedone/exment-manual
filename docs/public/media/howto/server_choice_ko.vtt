@@ -1,0 +1,43 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:03.726 line:56%
+어디에 설치하고 무엇부터 준비할지
+
+00:00:04.726 --> 00:00:06.888 line:84% position:13% size:85% align:start
+설치할 곳은 하고 싶은 일에 맞춰 고릅니다.
+
+00:00:08.888 --> 00:00:11.935 line:84% position:13% size:85% align:start
+먼저 써 보고 싶을 때는 내 PC나 Docker.
+
+00:00:13.935 --> 00:00:19.196 line:84% position:13% size:85% align:start
+손쉽게 공개하고 싶을 때는 임대 서버.
+
+00:00:21.196 --> 00:00:23.926 line:84% position:13% size:85% align:start
+우리 서버라면 Linux 또는
+Windows Server.
+
+00:00:25.926 --> 00:00:30.834 line:84% position:13% size:85% align:start
+클라우드라면 AWS나 Azure.
+이중화는 고급 사용자용입니다.
+
+00:00:33.034 --> 00:00:35.514 line:84% position:13% size:85% align:start
+정했으면 이 순서로 준비합니다.
+
+00:00:37.714 --> 00:00:41.813 line:84% position:13% size:85% align:start
+먼저 웹 서버. 다음은 부품을
+설치하는 도구 composer.
+
+00:00:44.013 --> 00:00:47.310 line:84% position:13% size:85% align:start
+데이터베이스는 비워서 만듭니다.
+이름과 비밀번호를 적어 둡니다.
+
+00:00:49.310 --> 00:00:52.758 line:84% position:13% size:85% align:start
+Exment를 설치합니다. 간편
+설치는 화면 안내에 따라 진행합니다.
+
+00:00:54.758 --> 00:00:58.708 line:84% position:13% size:85% align:start
+시스템 요구 사항을 확인합니다.
+빨간 표시는 고친 뒤 진행합니다.
+
+00:01:00.908 --> 00:01:05.331 line:56%
+정했으면 그곳의 절차로

@@ -5,6 +5,19 @@ Die Schritte beginnen mit der Installation des Webservers und bauen alles von Gr
 Diese Anleitung beschreibt einen **einfachen Aufbau mit 1 Webserver**.  
 ※Den redundanten Aufbau auf AWS (mit mehreren Webservern) finden Sie unter [Aufbau auf AWS – redundant](/de/install_aws).
 
+<figure class="dg" data-dg="aws_single_shape" role="group" aria-label="Der fertige Aufbau auf AWS mit einem Server">
+<div class="dg-row">
+<div class="dg-node c-teal h"><i class="dg-i i-globe"></i><div class="dg-t"><b>Browser</b><small>PC oder Smartphone der Nutzer</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-group wide2 c-amber"><div class="dg-title"><i class="dg-i i-cloud"></i>AWS</div>
+<div class="dg-node c-blue main"><i class="dg-i i-server"></i><div class="dg-t"><b>Ein Webserver (EC2)</b><small>Apache, PHP, Exment</small><small>Auch die Anhänge liegen auf diesem Server</small></div></div>
+<div class="dg-arrow down" aria-hidden="true"></div>
+<div class="dg-node c-green"><i class="dg-i i-data"></i><div class="dg-t"><b>Datenbank</b><small>Ein eigener Server, z. B. Amazon RDS</small></div></div>
+</div>
+</div>
+<figcaption>Es gibt einen Webserver. Fällt er aus, steht auch Exment. Für mehr Ausfallsicherheit siehe die Seite zum redundanten Aufbau</figcaption>
+</figure>
+
 ## Umgebung
 Die Schritte dieser Seite wurden in der folgenden Umgebung erstellt.
 - Amazon Linux 2

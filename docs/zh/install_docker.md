@@ -9,6 +9,20 @@
 3. 用与数据库对应的命令，搭建并设置环境
 4. 用浏览器进行 Exment 的初始设置
 
+<figure class="dg" data-dg="docker_shape" role="group" aria-label="用 Docker 运行时的完成结构">
+<div class="dg-row">
+<div class="dg-node c-teal h"><i class="dg-i i-globe"></i><div class="dg-t"><b>浏览器</b><small>使用者的电脑、手机</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-group wide2 c-blue"><div class="dg-title"><i class="dg-i i-box"></i>装有 Docker 的电脑或服务器</div>
+<div class="dg-node c-blue"><i class="dg-i i-globe"></i><div class="dg-t"><b>nginx</b><small>接收访问</small></div></div>
+<div class="dg-arrow down" aria-hidden="true"></div>
+<div class="dg-node c-violet main"><i class="dg-i i-code"></i><div class="dg-t"><b>PHP 和 Exment</b><small>生成画面并进行处理</small></div></div>
+<div class="dg-arrow down" aria-hidden="true"></div>
+<div class="dg-node c-green"><i class="dg-i i-data"></i><div class="dg-t"><b>数据库</b><small>从 3 种中选 1 种</small></div></div>
+</div>
+</div>
+<figcaption>一台机器里运行着按作用划分的“容器”。初始设置中填写的主机名，就是数据库容器的名称</figcaption>
+</figure>
 
 ## Special thanks!
 Docker 镜像是以 [oreno4649 先生的 docker 仓库](https://github.com/oreno4649/docker-exment)为基础制作的。非常感谢！

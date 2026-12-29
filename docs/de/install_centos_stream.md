@@ -9,6 +9,21 @@ Der grobe Ablauf ist der folgende.
 3. Die Dateien von Exment ablegen und die Berechtigungen einstellen
 4. Im Browser die Erstinstallation von Exment ausführen
 
+<figure class="dg" data-dg="linux_shape" role="group" aria-label="Der fertige Aufbau unter Linux">
+<div class="dg-row">
+<div class="dg-node c-teal h"><i class="dg-i i-globe"></i><div class="dg-t"><b>Browser</b><small>PC oder Smartphone der Nutzer</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-group wide2 c-blue"><div class="dg-title"><i class="dg-i i-server"></i>Linux-Server</div>
+<div class="dg-node c-blue main"><i class="dg-i i-globe"></i><div class="dg-t"><b>Apache und PHP</b><small>Von außen ist nur „public“ sichtbar</small></div></div>
+<div class="dg-arrow down" aria-hidden="true"></div>
+<div class="dg-node c-violet"><i class="dg-i i-folder"></i><div class="dg-t"><b>Exment</b><small>/var/www/exment</small><small>Auch die Anhänge liegen hier</small></div></div>
+<div class="dg-arrow down" aria-hidden="true"></div>
+<div class="dg-node c-green"><i class="dg-i i-data"></i><div class="dg-t"><b>Datenbank</b><small>MySQL. Auch auf einem anderen Server möglich</small></div></div>
+</div>
+</div>
+<figcaption>Exment wird im Browser über den Webserver genutzt. Daten liegen in der Datenbank, Dateien im Exment-Ordner</figcaption>
+</figure>
+
 ## Umgebung
 Die Schritte dieser Seite wurden in der folgenden Umgebung erstellt.  
 - CentOS Stream

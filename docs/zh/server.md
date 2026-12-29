@@ -9,12 +9,64 @@
 3. 准备数据库（下面的“数据库”）
 4. 安装 Exment 应用（下面的“安装应用”）
 
+<figure class="dg" data-dg="server_order" role="group" aria-label="准备服务器的顺序图">
+<div class="dg-row">
+<div class="dg-node c-blue h"><i class="dg-n corner">1</i><i class="dg-i i-server"></i><div class="dg-t"><b>Web 服务器</b><small>Apache、nginx 或 IIS，以及 PHP</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-blue h"><i class="dg-n corner">2</i><i class="dg-i i-box"></i><div class="dg-t"><b>composer</b><small>安装 Exment 组件的工具</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-blue h"><i class="dg-n corner">3</i><i class="dg-i i-data"></i><div class="dg-t"><b>数据库</b><small>为 Exment 新建一个空的</small></div></div>
+</div>
+<div class="dg-arrow down" aria-hidden="true"></div>
+<div class="dg-row">
+<div class="dg-node c-violet h main"><i class="dg-n corner">4</i><i class="dg-i i-download"></i><div class="dg-t"><b>安装 Exment</b><small>“简易”或“手动”</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-green h"><i class="dg-n corner">5</i><i class="dg-i i-check"></i><div class="dg-t"><b>确认</b><small>查看“确认系统要求”</small></div></div>
+</div>
+<div class="dg-foot box">使用“简易安装（租用服务器）”时，不需要第 2 步。</div>
+<figcaption>依次准备 Web 服务器、composer、数据库，安装 Exment，然后确认能否运行</figcaption>
+</figure>
+
 需要的 PHP 和数据库的版本在下面的“运行环境”中。
 
 - <span class="red bold">※不受理关于安装步骤和服务器搭建的个别咨询。需要个别处理时，请使用付费支持。</span>　　
 - 没有准备下面列表以外的环境的手册。敬请谅解。
 
+<!-- mv:server_choice -->
+**观看视频（67秒）**  
+了解如何选择安装位置，以及准备的顺序。
+
+<video class="mv" muted playsinline controls preload="none" poster="/media/howto/server_choice_en.webp" width="1280" height="720" aria-label="选择服务器和准备顺序" style="max-width:100%;height:auto"><source src="/media/howto/server_choice_x.mp4" type="video/mp4"><track kind="captions" srclang="zh" label="简体中文" src="/docs/media/howto/server_choice_zh.vtt" default></video>
+
+<small>语音：英语，Kokoro（合成语音），附中文字幕。画面中的数据和名称均为虚构。</small>
+<!-- /mv:server_choice -->
+
 ## Web服务器
+
+<figure class="dg" data-dg="server_where" role="group" aria-label="选择安装位置的图">
+<div class="dg-row">
+<div class="dg-group c-teal"><div class="dg-title"><i class="dg-i i-flag"></i>想先试用</div>
+<div class="dg-node c-teal"><i class="dg-i i-window"></i><div class="dg-t"><b>自己的电脑</b><span class="dg-chips"><span>需要使用命令</span></span><small>适合开发、验证</small><small>需要：Windows 或 Mac、XAMPP</small></div></div>
+<div class="dg-node c-teal"><i class="dg-i i-box"></i><div class="dg-t"><b>Docker</b><span class="dg-chips"><span>需要使用命令</span></span><small>适合想用容器运行的人</small><small>需要：Docker</small></div></div>
+</div>
+<div class="dg-group c-blue"><div class="dg-title"><i class="dg-i i-globe"></i>想方便地公开使用</div>
+<div class="dg-node c-blue"><i class="dg-i i-upload"></i><div class="dg-t"><b>租用服务器</b><span class="dg-chips"><span>也可以通过画面操作</span></span><small>适合不搭建服务器、想大家一起用的人</small><small>需要：PHP 和数据库版本符合要求的租用方案</small></div></div>
+</div>
+</div>
+<div class="dg-row">
+<div class="dg-group c-violet"><div class="dg-title"><i class="dg-i i-server"></i>想装在自己的服务器上</div>
+<div class="dg-node c-violet"><i class="dg-i i-terminal"></i><div class="dg-t"><b>Linux</b><span class="dg-chips"><span>需要使用命令</span></span><small>适合会管理 Linux 的人</small><small>需要：服务器、管理员权限</small></div></div>
+<div class="dg-node c-violet"><i class="dg-i i-server"></i><div class="dg-t"><b>Windows Server</b><span class="dg-chips"><span>需要使用命令</span></span><small>适合熟悉 Windows 服务器的人</small><small>需要：IIS、管理员权限</small></div></div>
+</div>
+<div class="dg-group c-amber"><div class="dg-title"><i class="dg-i i-cloud"></i>想装在云上</div>
+<div class="dg-node c-amber"><i class="dg-i i-server"></i><div class="dg-t"><b>AWS（1 台）</b><span class="dg-chips"><span>需要使用命令</span></span><small>适合想从简单结构开始的人</small><small>需要：AWS 账号</small></div></div>
+<div class="dg-node c-amber"><i class="dg-i i-share"></i><div class="dg-t"><b>AWS（冗余）</b><span class="dg-chips"><span>面向高级用户</span></span><small>适合一台停止也想继续使用的人</small><small>需要：AWS 账号和网络知识</small></div></div>
+<div class="dg-node c-amber"><i class="dg-i i-cloud"></i><div class="dg-t"><b>Azure</b><span class="dg-chips"><span>面向高级用户</span></span><small>适合正在使用 Azure 的人</small><small>需要：Azure 订阅</small></div></div>
+</div>
+</div>
+<figcaption>请按想做的事来选择。<br>步骤就在下面</figcaption>
+</figure>
+
 请按下面任意一个步骤准备 Web 服务器。  
 ※如果要从头搭建一个带有 PHP、Apache、MySQL 的开发用环境，推荐使用 XAMPP。  
 
@@ -39,6 +91,8 @@
 
 - [在 AWS 上搭建-冗余化](/zh/install_aws)  
 →在 AWS 上以冗余结构安装 Exment 时的步骤
+- [在 Azure Web Apps 上搭建](/zh/install_azure_web_apps)  
+→在 Azure 上安装 Exment 时的步骤（面向高级用户）
 
 - [用 Docker 搭建](/zh/install_docker)  
 →用 Docker 运行 Exment 时的步骤

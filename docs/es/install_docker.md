@@ -9,6 +9,20 @@ El flujo general es el siguiente.
 3. Crear y preparar el entorno con los comandos que corresponden a la base de datos
 4. Hacer la configuración inicial de Exment en el navegador
 
+<figure class="dg" data-dg="docker_shape" role="group" aria-label="Cómo queda con Docker">
+<div class="dg-row">
+<div class="dg-node c-teal h"><i class="dg-i i-globe"></i><div class="dg-t"><b>Navegador</b><small>PC o móvil de cada usuario</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-group wide2 c-blue"><div class="dg-title"><i class="dg-i i-box"></i>Un ordenador o servidor con Docker</div>
+<div class="dg-node c-blue"><i class="dg-i i-globe"></i><div class="dg-t"><b>nginx</b><small>Recibe los accesos</small></div></div>
+<div class="dg-arrow down" aria-hidden="true"></div>
+<div class="dg-node c-violet main"><i class="dg-i i-code"></i><div class="dg-t"><b>PHP y Exment</b><small>Crea las pantallas y procesa los datos</small></div></div>
+<div class="dg-arrow down" aria-hidden="true"></div>
+<div class="dg-node c-green"><i class="dg-i i-data"></i><div class="dg-t"><b>Base de datos</b><small>Elija uno de tres tipos</small></div></div>
+</div>
+</div>
+<figcaption>En una sola máquina funcionan «contenedores», uno por función. El nombre de host de la configuración inicial es el del contenedor de la base de datos</figcaption>
+</figure>
 
 ## Special thanks!
 La imagen de Docker se ha hecho a partir del [repositorio docker de oreno4649](https://github.com/oreno4649/docker-exment). ¡Muchas gracias!

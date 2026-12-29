@@ -4,6 +4,19 @@ They start from installing the web server and build everything from nothing.
 These steps are for **a simple configuration with one web server**.  
 Note: for a redundant AWS configuration (with several web servers), see [Environment construction with AWS - redundant configuration](/install_aws).
 
+<figure class="dg" data-dg="aws_single_shape" role="group" aria-label="The finished setup on AWS with one server">
+<div class="dg-row">
+<div class="dg-node c-teal h"><i class="dg-i i-globe"></i><div class="dg-t"><b>Browser</b><small>PC or phone of each user</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-group wide2 c-amber"><div class="dg-title"><i class="dg-i i-cloud"></i>AWS</div>
+<div class="dg-node c-blue main"><i class="dg-i i-server"></i><div class="dg-t"><b>One web server (EC2)</b><small>Apache, PHP, Exment</small><small>Attachments are on this server, too</small></div></div>
+<div class="dg-arrow down" aria-hidden="true"></div>
+<div class="dg-node c-green"><i class="dg-i i-data"></i><div class="dg-t"><b>Database</b><small>Another server, such as Amazon RDS</small></div></div>
+</div>
+</div>
+<figcaption>There is one web server. If it stops, Exment stops. To keep it running, see the page on the redundant configuration</figcaption>
+</figure>
+
 ## Environment
 The steps on this page were made with the following environment.
 - Amazon Linux 2023

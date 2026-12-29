@@ -9,12 +9,64 @@ Auf dieser Seite tun Sie die folgenden 4 Dinge.
 3. Die Datenbank vorbereiten („Datenbank“ unten)
 4. Die Exment-Anwendung installieren („Installation der Anwendung“ unten)
 
+<figure class="dg" data-dg="server_order" role="group" aria-label="Reihenfolge der Servervorbereitung">
+<div class="dg-row">
+<div class="dg-node c-blue h"><i class="dg-n corner">1</i><i class="dg-i i-server"></i><div class="dg-t"><b>Webserver</b><small>Apache, nginx oder IIS und PHP</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-blue h"><i class="dg-n corner">2</i><i class="dg-i i-box"></i><div class="dg-t"><b>composer</b><small>Werkzeug, das die Teile von Exment installiert</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-blue h"><i class="dg-n corner">3</i><i class="dg-i i-data"></i><div class="dg-t"><b>Datenbank</b><small>Leer anlegen, nur für Exment</small></div></div>
+</div>
+<div class="dg-arrow down" aria-hidden="true"></div>
+<div class="dg-row">
+<div class="dg-node c-violet h main"><i class="dg-n corner">4</i><i class="dg-i i-download"></i><div class="dg-t"><b>Exment installieren</b><small>Einfach oder manuell</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-green h"><i class="dg-n corner">5</i><i class="dg-i i-check"></i><div class="dg-t"><b>Prüfen</b><small>Siehe „Prüfung der Systemanforderungen“</small></div></div>
+</div>
+<div class="dg-foot box">Bei „Einfache Installation (Mietserver)“ entfällt Schritt 2.</div>
+<figcaption>Webserver, composer und Datenbank in dieser Reihenfolge vorbereiten, Exment installieren und prüfen, ob es läuft</figcaption>
+</figure>
+
 Die nötigen Versionen von PHP und der Datenbank stehen unten unter „Betriebsumgebung“.
 
 - <span class="red bold">※Individuelle Anfragen zu den Installationsschritten und zum Aufbau des Servers nehmen wir nicht an. Wenn Sie individuelle Hilfe brauchen, nutzen Sie bitte den kostenpflichtigen Support.</span>  
 - Für Umgebungen, die in der Liste unten fehlen, gibt es kein Handbuch. Wir bitten um Ihr Verständnis.
 
+<!-- mv:server_choice -->
+**Als Video ansehen (67 Sekunden)**  
+So wählen Sie den Ort für die Installation und bereiten alles der Reihe nach vor.
+
+<video class="mv" muted playsinline controls preload="none" poster="/media/howto/server_choice_en.webp" width="1280" height="720" aria-label="Server wählen und vorbereiten" style="max-width:100%;height:auto"><source src="/media/howto/server_choice_x.mp4" type="video/mp4"><track kind="captions" srclang="de" label="Deutsch" src="/docs/media/howto/server_choice_de.vtt" default></video>
+
+<small>Sprache: Englisch, Kokoro (synthetische Stimme), mit deutschen Untertiteln. Daten und Namen sind fiktiv.</small>
+<!-- /mv:server_choice -->
+
 ## Webserver
+
+<figure class="dg" data-dg="server_where" role="group" aria-label="Übersicht: Wo Exment installiert wird">
+<div class="dg-row">
+<div class="dg-group c-teal"><div class="dg-title"><i class="dg-i i-flag"></i>Erst einmal ausprobieren</div>
+<div class="dg-node c-teal"><i class="dg-i i-window"></i><div class="dg-t"><b>Eigener Computer</b><span class="dg-chips"><span>Mit Befehlen</span></span><small>Für Entwicklung und Tests</small><small>Nötig: Windows oder Mac, XAMPP</small></div></div>
+<div class="dg-node c-teal"><i class="dg-i i-box"></i><div class="dg-t"><b>Docker</b><span class="dg-chips"><span>Mit Befehlen</span></span><small>Für den Betrieb in Containern</small><small>Nötig: Docker</small></div></div>
+</div>
+<div class="dg-group c-blue"><div class="dg-title"><i class="dg-i i-globe"></i>Mit wenig Aufwand veröffentlichen</div>
+<div class="dg-node c-blue"><i class="dg-i i-upload"></i><div class="dg-t"><b>Mietserver</b><span class="dg-chips"><span>Auch über den Bildschirm möglich</span></span><small>Gemeinsam nutzen, ohne einen Server aufzubauen</small><small>Nötig: ein Tarif mit passender PHP- und Datenbankversion</small></div></div>
+</div>
+</div>
+<div class="dg-row">
+<div class="dg-group c-violet"><div class="dg-title"><i class="dg-i i-server"></i>Auf eigenem Server</div>
+<div class="dg-node c-violet"><i class="dg-i i-terminal"></i><div class="dg-t"><b>Linux</b><span class="dg-chips"><span>Mit Befehlen</span></span><small>Für alle, die Linux verwalten können</small><small>Nötig: Server, Administratorrechte</small></div></div>
+<div class="dg-node c-violet"><i class="dg-i i-server"></i><div class="dg-t"><b>Windows Server</b><span class="dg-chips"><span>Mit Befehlen</span></span><small>Für alle, die Windows-Server kennen</small><small>Nötig: IIS, Administratorrechte</small></div></div>
+</div>
+<div class="dg-group c-amber"><div class="dg-title"><i class="dg-i i-cloud"></i>In der Cloud</div>
+<div class="dg-node c-amber"><i class="dg-i i-server"></i><div class="dg-t"><b>AWS (ein Server)</b><span class="dg-chips"><span>Mit Befehlen</span></span><small>Für einen einfachen Anfang</small><small>Nötig: ein AWS-Konto</small></div></div>
+<div class="dg-node c-amber"><i class="dg-i i-share"></i><div class="dg-t"><b>AWS (redundant)</b><span class="dg-chips"><span>Für Fortgeschrittene</span></span><small>Weiterarbeiten, auch wenn ein Server ausfällt</small><small>Nötig: AWS-Konto und Netzwerkkenntnisse</small></div></div>
+<div class="dg-node c-amber"><i class="dg-i i-cloud"></i><div class="dg-t"><b>Azure</b><span class="dg-chips"><span>Für Fortgeschrittene</span></span><small>Für alle, die Azure nutzen</small><small>Nötig: ein Azure-Abonnement</small></div></div>
+</div>
+</div>
+<figcaption>Wählen Sie nach Ihrem Ziel.<br>Die Anleitungen stehen direkt darunter</figcaption>
+</figure>
+
 Bereiten Sie den Webserver nach einer der folgenden Anleitungen vor.  
 ※Wenn Sie eine Umgebung mit PHP, Apache und MySQL für die Entwicklung ganz neu aufbauen, empfehlen wir XAMPP.  
 
@@ -39,6 +91,8 @@ Bereiten Sie den Webserver nach einer der folgenden Anleitungen vor.
 
 - [Aufbau auf AWS – redundant](/de/install_aws)  
 →Die Schritte, um Exment auf AWS in einer redundanten Konfiguration zu installieren
+- [Aufbau mit Azure Web Apps](/de/install_azure_web_apps)  
+→Die Schritte, um Exment auf Azure zu installieren (für Fortgeschrittene)
 
 - [Aufbau mit Docker](/de/install_docker)  
 →Die Schritte, um Exment mit Docker zu betreiben

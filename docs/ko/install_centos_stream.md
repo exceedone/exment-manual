@@ -9,6 +9,21 @@ Web 서버의 설치부터 시작해서, 아무것도 없는 상태에서 만듭
 3. Exment의 파일을 두고 권한을 설정한다
 4. 브라우저에서 Exment의 초기 설치를 한다
 
+<figure class="dg" data-dg="linux_shape" role="group" aria-label="Linux에 설치했을 때의 완성 모습">
+<div class="dg-row">
+<div class="dg-node c-teal h"><i class="dg-i i-globe"></i><div class="dg-t"><b>브라우저</b><small>사용자의 PC·스마트폰</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-group wide2 c-blue"><div class="dg-title"><i class="dg-i i-server"></i>Linux 서버</div>
+<div class="dg-node c-blue main"><i class="dg-i i-globe"></i><div class="dg-t"><b>Apache와 PHP</b><small>밖에서 보이는 것은 public뿐</small></div></div>
+<div class="dg-arrow down" aria-hidden="true"></div>
+<div class="dg-node c-violet"><i class="dg-i i-folder"></i><div class="dg-t"><b>Exment</b><small>/var/www/exment</small><small>첨부 파일도 이 안에</small></div></div>
+<div class="dg-arrow down" aria-hidden="true"></div>
+<div class="dg-node c-green"><i class="dg-i i-data"></i><div class="dg-t"><b>데이터베이스</b><small>MySQL. 다른 서버여도 됩니다</small></div></div>
+</div>
+</div>
+<figcaption>브라우저에서 웹 서버를 거쳐 Exment를 씁니다. 데이터는 데이터베이스에, 파일은 Exment 폴더에 들어갑니다</figcaption>
+</figure>
+
 ## 환경
 이 페이지의 절차는 다음 환경에서 만들었습니다.  
 - CentOS Stream

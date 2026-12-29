@@ -5,6 +5,19 @@
 本步骤是**简单的、只有 1 台 Web 服务器的结构**。  
 ※冗余的（使用多台 Web 服务器的）AWS 结构，请看[用 AWS 搭建环境-冗余结构](/zh/install_aws)。
 
+<figure class="dg" data-dg="aws_single_shape" role="group" aria-label="在 AWS 上用 1 台安装时的完成结构">
+<div class="dg-row">
+<div class="dg-node c-teal h"><i class="dg-i i-globe"></i><div class="dg-t"><b>浏览器</b><small>使用者的电脑、手机</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-group wide2 c-amber"><div class="dg-title"><i class="dg-i i-cloud"></i>AWS</div>
+<div class="dg-node c-blue main"><i class="dg-i i-server"></i><div class="dg-t"><b>1 台 Web 服务器（EC2）</b><small>Apache、PHP、Exment</small><small>附件也在这台服务器里</small></div></div>
+<div class="dg-arrow down" aria-hidden="true"></div>
+<div class="dg-node c-green"><i class="dg-i i-data"></i><div class="dg-t"><b>数据库</b><small>Amazon RDS 等其他服务器</small></div></div>
+</div>
+</div>
+<figcaption>Web 服务器只有 1 台。它停止时，Exment 也会停止。想减少停机，请看冗余结构的页面</figcaption>
+</figure>
+
 ## 环境
 本页的步骤是在下面的环境中编写的。
 - Amazon Linux 2

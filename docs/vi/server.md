@@ -9,12 +9,64 @@ Trên trang này có 4 việc cần làm.
 3. Chuẩn bị cơ sở dữ liệu (mục "Cơ sở dữ liệu" ở dưới)
 4. Cài đặt ứng dụng Exment (mục "Cài đặt ứng dụng" ở dưới)
 
+<figure class="dg" data-dg="server_order" role="group" aria-label="Sơ đồ thứ tự chuẩn bị máy chủ">
+<div class="dg-row">
+<div class="dg-node c-blue h"><i class="dg-n corner">1</i><i class="dg-i i-server"></i><div class="dg-t"><b>Máy chủ Web</b><small>Apache, nginx hoặc IIS, và PHP</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-blue h"><i class="dg-n corner">2</i><i class="dg-i i-box"></i><div class="dg-t"><b>composer</b><small>Công cụ cài các thành phần của Exment</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-blue h"><i class="dg-n corner">3</i><i class="dg-i i-data"></i><div class="dg-t"><b>Cơ sở dữ liệu</b><small>Tạo mới, để trống, dành cho Exment</small></div></div>
+</div>
+<div class="dg-arrow down" aria-hidden="true"></div>
+<div class="dg-row">
+<div class="dg-node c-violet h main"><i class="dg-n corner">4</i><i class="dg-i i-download"></i><div class="dg-t"><b>Cài Exment</b><small>Đơn giản hoặc thủ công</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-green h"><i class="dg-n corner">5</i><i class="dg-i i-check"></i><div class="dg-t"><b>Kiểm tra</b><small>Xem “Kiểm tra yêu cầu hệ thống”</small></div></div>
+</div>
+<div class="dg-foot box">Khi dùng “Cài đặt dễ dàng (máy chủ thuê)”, không cần bước 2.</div>
+<figcaption>Chuẩn bị lần lượt máy chủ Web, composer, cơ sở dữ liệu, cài Exment rồi kiểm tra hoạt động</figcaption>
+</figure>
+
 Phiên bản PHP và cơ sở dữ liệu cần có được ghi ở mục "Môi trường hoạt động" ở dưới.
 
 - <span class="red bold">※Chúng tôi không nhận các câu hỏi riêng về các bước cài đặt và xây dựng máy chủ. Nếu cần hỗ trợ riêng, vui lòng dùng dịch vụ hỗ trợ có trả phí.</span>
 - Chúng tôi không có tài liệu hướng dẫn cho các môi trường không có trong danh sách dưới đây. Mong bạn thông cảm.
 
+<!-- mv:server_choice -->
+**Xem video (67 giây)**  
+Cách chọn nơi cài Exment và thứ tự chuẩn bị.
+
+<video class="mv" muted playsinline controls preload="none" poster="/media/howto/server_choice_en.webp" width="1280" height="720" aria-label="Chọn và chuẩn bị máy chủ" style="max-width:100%;height:auto"><source src="/media/howto/server_choice_x.mp4" type="video/mp4"><track kind="captions" srclang="vi" label="Tiếng Việt" src="/docs/media/howto/server_choice_vi.vtt" default></video>
+
+<small>Giọng đọc: tiếng Anh, Kokoro (giọng tổng hợp), có phụ đề tiếng Việt. Dữ liệu và tên trên màn hình là giả định.</small>
+<!-- /mv:server_choice -->
+
 ## Máy chủ Web
+
+<figure class="dg" data-dg="server_where" role="group" aria-label="Sơ đồ chọn nơi cài Exment">
+<div class="dg-row">
+<div class="dg-group c-teal"><div class="dg-title"><i class="dg-i i-flag"></i>Muốn dùng thử trước</div>
+<div class="dg-node c-teal"><i class="dg-i i-window"></i><div class="dg-t"><b>Máy tính của bạn</b><span class="dg-chips"><span>Dùng lệnh</span></span><small>Cho người phát triển, kiểm thử</small><small>Cần có: Windows hoặc Mac, XAMPP</small></div></div>
+<div class="dg-node c-teal"><i class="dg-i i-box"></i><div class="dg-t"><b>Docker</b><span class="dg-chips"><span>Dùng lệnh</span></span><small>Cho người muốn chạy bằng container</small><small>Cần có: Docker</small></div></div>
+</div>
+<div class="dg-group c-blue"><div class="dg-title"><i class="dg-i i-globe"></i>Muốn công khai dễ dàng</div>
+<div class="dg-node c-blue"><i class="dg-i i-upload"></i><div class="dg-t"><b>Máy chủ thuê</b><span class="dg-chips"><span>Có thể làm trên màn hình</span></span><small>Cho người muốn dùng chung mà không dựng máy chủ</small><small>Cần có: gói thuê có phiên bản PHP và cơ sở dữ liệu phù hợp</small></div></div>
+</div>
+</div>
+<div class="dg-row">
+<div class="dg-group c-violet"><div class="dg-title"><i class="dg-i i-server"></i>Cài trên máy chủ của mình</div>
+<div class="dg-node c-violet"><i class="dg-i i-terminal"></i><div class="dg-t"><b>Linux</b><span class="dg-chips"><span>Dùng lệnh</span></span><small>Cho người quản lý được Linux</small><small>Cần có: máy chủ, quyền quản trị</small></div></div>
+<div class="dg-node c-violet"><i class="dg-i i-server"></i><div class="dg-t"><b>Windows Server</b><span class="dg-chips"><span>Dùng lệnh</span></span><small>Cho người quen với máy chủ Windows</small><small>Cần có: IIS, quyền quản trị</small></div></div>
+</div>
+<div class="dg-group c-amber"><div class="dg-title"><i class="dg-i i-cloud"></i>Cài trên đám mây</div>
+<div class="dg-node c-amber"><i class="dg-i i-server"></i><div class="dg-t"><b>AWS (một máy chủ)</b><span class="dg-chips"><span>Dùng lệnh</span></span><small>Cho người muốn bắt đầu đơn giản</small><small>Cần có: tài khoản AWS</small></div></div>
+<div class="dg-node c-amber"><i class="dg-i i-share"></i><div class="dg-t"><b>AWS (dự phòng)</b><span class="dg-chips"><span>Cho người dùng nâng cao</span></span><small>Cho người muốn dùng tiếp khi một máy dừng</small><small>Cần có: tài khoản AWS và kiến thức mạng</small></div></div>
+<div class="dg-node c-amber"><i class="dg-i i-cloud"></i><div class="dg-t"><b>Azure</b><span class="dg-chips"><span>Cho người dùng nâng cao</span></span><small>Cho người đang dùng Azure</small><small>Cần có: gói đăng ký Azure</small></div></div>
+</div>
+</div>
+<figcaption>Chọn theo điều bạn muốn làm.<br>Các bước ở ngay bên dưới</figcaption>
+</figure>
+
 Hãy chuẩn bị máy chủ Web theo một trong các hướng dẫn dưới đây.  
 ※Nếu xây dựng từ đầu một môi trường có PHP, Apache và MySQL để làm môi trường phát triển, chúng tôi khuyến nghị sử dụng XAMPP.  
 
@@ -39,6 +91,8 @@ Hãy chuẩn bị máy chủ Web theo một trong các hướng dẫn dưới đ
 
 - [Xây dựng trên AWS - cấu hình dự phòng](/vi/install_aws)  
 →Các bước xây dựng Exment trên AWS với cấu hình dự phòng (redundancy)
+- [Xây dựng trên Azure Web Apps](/vi/install_azure_web_apps)  
+→Các bước xây dựng Exment trên Azure (dành cho người dùng nâng cao)
 
 - [Xây dựng bằng Docker](/vi/install_docker)  
 →Các bước xây dựng Exment bằng Docker

@@ -17,6 +17,21 @@ The rough flow is the same for both.
 4. Open only the "public" folder of Exment to the web
 5. Finish the settings by following the [installation steps](/quickstart)
 
+<figure class="dg" data-dg="rental_shape" role="group" aria-label="The finished setup on a rental server">
+<div class="dg-row">
+<div class="dg-node c-teal h"><i class="dg-i i-globe"></i><div class="dg-t"><b>Browser</b><small>PC or phone of each user</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-group wide2 c-blue"><div class="dg-title"><i class="dg-i i-server"></i>Rental server</div>
+<div class="dg-node c-green main"><i class="dg-i i-globe"></i><div class="dg-t"><b>Public folder</b><small>public_html, or inside www</small><small>Shows only “public” of Exment</small></div></div>
+<div class="dg-arrow down" aria-hidden="true"></div>
+<div class="dg-node c-red"><i class="dg-i i-lock"></i><div class="dg-t"><b>Private folder</b><small>Exment itself, settings, attachments</small></div></div>
+<div class="dg-arrow down" aria-hidden="true"></div>
+<div class="dg-node c-green"><i class="dg-i i-data"></i><div class="dg-t"><b>Database</b><small>Made in the server's control panel</small></div></div>
+</div>
+</div>
+<figcaption>Only the public folder can be seen from the internet. Settings with passwords stay in a folder that is not public</figcaption>
+</figure>
+
 ## Points to note when building on a rental server
 - Exment requires the following environment.
     1. PHP 8.2 to 8.4 (<span class="red">The security support of PHP 8.2 ends on December 31, 2026.</span> A future major version is planned to need PHP 8.3 or higher. When you prepare a new server, choose PHP 8.3 or higher. Please also check first whether PHP 8.3 or higher can be chosen on the control panel of the rental server)

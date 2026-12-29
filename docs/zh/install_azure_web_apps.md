@@ -4,6 +4,27 @@
 本页说明用 Azure Web Apps 搭建 Exment 的步骤。  
 这是创建并运行 Azure Web Apps 和 MySQL 的步骤。
 
+<figure class="dg" data-dg="azure_shape" role="group" aria-label="装在 Azure 上时的完成结构">
+<div class="dg-row">
+<div class="dg-node c-teal h"><i class="dg-i i-globe"></i><div class="dg-t"><b>浏览器</b><small>使用者的电脑、手机</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-group wide2 c-amber"><div class="dg-title"><i class="dg-i i-cloud"></i>Azure</div>
+<div class="dg-node c-blue main"><i class="dg-i i-server"></i><div class="dg-t"><b>App Service（Web 应用）</b><small>nginx、PHP、Exment</small><small>只有 /home 下的内容会保留</small></div></div>
+<div class="dg-arrow down" aria-hidden="true"></div>
+<div class="dg-node c-green"><i class="dg-i i-data"></i><div class="dg-t"><b>数据库</b><small>Azure Database for MySQL</small></div></div>
+</div>
+</div>
+<div class="dg-row">
+<div class="dg-group dash c-gray"><div class="dg-title"><i class="dg-i i-puzzle"></i>需要时才添加</div>
+<div class="dg-row">
+<div class="dg-node c-gray h ghost"><i class="dg-i i-file"></i><div class="dg-t"><b>文件存放处</b><small>Azure Blob Storage</small></div></div>
+<div class="dg-node c-gray h ghost"><i class="dg-i i-clock"></i><div class="dg-t"><b>登录状态</b><small>Azure Managed Redis</small><small>运行多个 Web 应用实例时</small></div></div>
+</div>
+</div>
+</div>
+<figcaption>Exment 在 Web 应用中运行，数据存入 Azure 的 MySQL。文件和登录状态的存放处，需要时才添加</figcaption>
+</figure>
+
 ## 注意事项
 
 - 根据您使用的环境和版本等，有时不能按本步骤正常设置。敬请谅解。

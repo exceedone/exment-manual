@@ -14,6 +14,27 @@ Trình tự chung như sau.
 7. Thiết lập xử lý định kỳ (scheduler)
 8. Quyết định nơi lưu tệp và phiên (khi scale out)
 
+<figure class="dg" data-dg="azure_shape" role="group" aria-label="Cấu hình hoàn chỉnh trên Azure">
+<div class="dg-row">
+<div class="dg-node c-teal h"><i class="dg-i i-globe"></i><div class="dg-t"><b>Trình duyệt</b><small>PC, điện thoại của người dùng</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-group wide2 c-amber"><div class="dg-title"><i class="dg-i i-cloud"></i>Azure</div>
+<div class="dg-node c-blue main"><i class="dg-i i-server"></i><div class="dg-t"><b>App Service (ứng dụng Web)</b><small>nginx, PHP, Exment</small><small>Chỉ phần trong /home được giữ lại</small></div></div>
+<div class="dg-arrow down" aria-hidden="true"></div>
+<div class="dg-node c-green"><i class="dg-i i-data"></i><div class="dg-t"><b>Cơ sở dữ liệu</b><small>Azure Database for MySQL</small></div></div>
+</div>
+</div>
+<div class="dg-row">
+<div class="dg-group dash c-gray"><div class="dg-title"><i class="dg-i i-puzzle"></i>Chỉ thêm khi cần</div>
+<div class="dg-row">
+<div class="dg-node c-gray h ghost"><i class="dg-i i-file"></i><div class="dg-t"><b>Nơi để tệp</b><small>Azure Blob Storage</small></div></div>
+<div class="dg-node c-gray h ghost"><i class="dg-i i-clock"></i><div class="dg-t"><b>Trạng thái đăng nhập</b><small>Azure Managed Redis</small><small>Khi chạy nhiều phiên bản ứng dụng</small></div></div>
+</div>
+</div>
+</div>
+<figcaption>Exment chạy trong ứng dụng Web, dữ liệu vào MySQL trên Azure. Nơi để tệp và trạng thái đăng nhập chỉ thêm khi cần</figcaption>
+</figure>
+
 ## Cấu hình
 Trang này dựng theo cấu hình sau.
 

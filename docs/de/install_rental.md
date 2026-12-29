@@ -17,6 +17,21 @@ Der grobe Ablauf ist bei beiden gleich.
 4. Nur den Ordner „public“ von Exment im Web veröffentlichen
 5. Die Einstellungen nach der [Installationsanleitung](/de/quickstart) abschließen
 
+<figure class="dg" data-dg="rental_shape" role="group" aria-label="Der fertige Aufbau auf einem Mietserver">
+<div class="dg-row">
+<div class="dg-node c-teal h"><i class="dg-i i-globe"></i><div class="dg-t"><b>Browser</b><small>PC oder Smartphone der Nutzer</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-group wide2 c-blue"><div class="dg-title"><i class="dg-i i-server"></i>Mietserver</div>
+<div class="dg-node c-green main"><i class="dg-i i-globe"></i><div class="dg-t"><b>Öffentlicher Ordner</b><small>public_html oder in www</small><small>Zeigt nur „public“ von Exment</small></div></div>
+<div class="dg-arrow down" aria-hidden="true"></div>
+<div class="dg-node c-red"><i class="dg-i i-lock"></i><div class="dg-t"><b>Nicht öffentlicher Ordner</b><small>Exment selbst, Einstellungen, Anhänge</small></div></div>
+<div class="dg-arrow down" aria-hidden="true"></div>
+<div class="dg-node c-green"><i class="dg-i i-data"></i><div class="dg-t"><b>Datenbank</b><small>Wird in der Serververwaltung angelegt</small></div></div>
+</div>
+</div>
+<figcaption>Aus dem Internet ist nur der Ordner „public“ sichtbar. Einstellungen mit Passwörtern liegen in einem nicht öffentlichen Ordner</figcaption>
+</figure>
+
 ## Hinweise zum Aufbau auf einem Mietserver
 - Exment braucht die folgende Umgebung.
     1. PHP 8.2 bis 8.4

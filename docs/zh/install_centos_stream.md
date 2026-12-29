@@ -9,6 +9,21 @@
 3. 放置 Exment 的文件，设置权限
 4. 用浏览器进行 Exment 的初始安装
 
+<figure class="dg" data-dg="linux_shape" role="group" aria-label="装在 Linux 上时的完成结构">
+<div class="dg-row">
+<div class="dg-node c-teal h"><i class="dg-i i-globe"></i><div class="dg-t"><b>浏览器</b><small>使用者的电脑、手机</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-group wide2 c-blue"><div class="dg-title"><i class="dg-i i-server"></i>Linux 服务器</div>
+<div class="dg-node c-blue main"><i class="dg-i i-globe"></i><div class="dg-t"><b>Apache 和 PHP</b><small>从外部只能看到 public</small></div></div>
+<div class="dg-arrow down" aria-hidden="true"></div>
+<div class="dg-node c-violet"><i class="dg-i i-folder"></i><div class="dg-t"><b>Exment</b><small>/var/www/exment</small><small>附件也在这里</small></div></div>
+<div class="dg-arrow down" aria-hidden="true"></div>
+<div class="dg-node c-green"><i class="dg-i i-data"></i><div class="dg-t"><b>数据库</b><small>MySQL。也可以放在其他服务器上</small></div></div>
+</div>
+</div>
+<figcaption>通过浏览器经 Web 服务器使用 Exment。数据存入数据库，文件存入 Exment 的文件夹</figcaption>
+</figure>
+
 ## 环境
 本页的步骤是在下面的环境中编写的。  
 - CentOS Stream

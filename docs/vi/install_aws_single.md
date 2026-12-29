@@ -4,6 +4,19 @@ Bắt đầu từ việc cài máy chủ Web, dựng từ chỗ chưa có gì.
 Các bước này dành cho **cấu hình đơn giản với 1 máy chủ Web**.  
 ※Với cấu hình AWS dự phòng (nhiều máy chủ Web), vui lòng xem [Dựng môi trường bằng AWS - Cấu hình dự phòng](/vi/install_aws).
 
+<figure class="dg" data-dg="aws_single_shape" role="group" aria-label="Cấu hình hoàn chỉnh trên AWS với một máy chủ">
+<div class="dg-row">
+<div class="dg-node c-teal h"><i class="dg-i i-globe"></i><div class="dg-t"><b>Trình duyệt</b><small>PC, điện thoại của người dùng</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-group wide2 c-amber"><div class="dg-title"><i class="dg-i i-cloud"></i>AWS</div>
+<div class="dg-node c-blue main"><i class="dg-i i-server"></i><div class="dg-t"><b>Một máy chủ Web (EC2)</b><small>Apache, PHP, Exment</small><small>Tệp đính kèm cũng ở máy chủ này</small></div></div>
+<div class="dg-arrow down" aria-hidden="true"></div>
+<div class="dg-node c-green"><i class="dg-i i-data"></i><div class="dg-t"><b>Cơ sở dữ liệu</b><small>Máy chủ khác, như Amazon RDS</small></div></div>
+</div>
+</div>
+<figcaption>Chỉ có một máy chủ Web. Nếu máy này dừng, Exment cũng dừng. Muốn ít bị gián đoạn hơn, hãy xem trang cấu hình dự phòng</figcaption>
+</figure>
+
 ## Môi trường
 Các bước ở trang này được dựng với môi trường sau.
 - Amazon Linux 2023

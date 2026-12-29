@@ -1,0 +1,49 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:03.726
+Where to install,
+and what to do first
+
+00:00:04.726 --> 00:00:06.888
+Choose the place
+by what you want to do.
+
+00:00:08.888 --> 00:00:11.935
+To try it first,
+use your own PC or Docker.
+
+00:00:13.935 --> 00:00:19.196
+To go online with less work,
+use a rental server.
+
+00:00:21.196 --> 00:00:23.926
+On your own server,
+Linux or Windows Server.
+
+00:00:25.926 --> 00:00:30.834
+In the cloud, AWS or Azure.
+The redundant setup is for experts.
+
+00:00:33.034 --> 00:00:35.514
+Once you have chosen,
+get ready in this order.
+
+00:00:37.714 --> 00:00:41.813
+First the web server, then composer,
+a tool that installs the parts.
+
+00:00:44.013 --> 00:00:47.310
+Make an empty database.
+Note its name and password.
+
+00:00:49.310 --> 00:00:52.758
+Install Exment. The easy way
+guides you on the screen.
+
+00:00:54.758 --> 00:00:58.708
+Check the system requirements.
+Fix anything red before going on.
+
+00:01:00.908 --> 00:01:05.331
+Next, open the guide
+for your place

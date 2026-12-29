@@ -1,0 +1,45 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:03.726 line:56%
+Wo installieren, und womit anfangen?
+
+00:00:04.726 --> 00:00:06.888 line:84% position:13% size:85% align:start
+Wählen Sie den Ort nach Ihrem Ziel.
+
+00:00:08.888 --> 00:00:11.935 line:84% position:13% size:85% align:start
+Zum Ausprobieren: eigener PC oder Docker.
+
+00:00:13.935 --> 00:00:19.196 line:84% position:13% size:85% align:start
+Mit wenig Aufwand
+veröffentlichen: Mietserver.
+
+00:00:21.196 --> 00:00:23.926 line:84% position:13% size:85% align:start
+Auf eigenem Server: Linux
+oder Windows Server.
+
+00:00:25.926 --> 00:00:30.834 line:84% position:13% size:85% align:start
+In der Cloud: AWS oder Azure. Der
+redundante Aufbau ist für Fortgeschrittene.
+
+00:00:33.034 --> 00:00:35.514 line:84% position:13% size:85% align:start
+Dann bereiten Sie alles in
+dieser Reihenfolge vor.
+
+00:00:37.714 --> 00:00:41.813 line:84% position:13% size:85% align:start
+Zuerst der Webserver, dann composer,
+das Werkzeug für die Teile.
+
+00:00:44.013 --> 00:00:47.310 line:84% position:13% size:85% align:start
+Leere Datenbank anlegen.
+Name und Passwort notieren.
+
+00:00:49.310 --> 00:00:52.758 line:84% position:13% size:85% align:start
+Exment installieren. Die einfache
+Installation führt Sie am Bildschirm.
+
+00:00:54.758 --> 00:00:58.708 line:84% position:13% size:85% align:start
+Systemanforderungen prüfen.
+Rotes zuerst beheben.
+
+00:01:00.908 --> 00:01:05.331 line:56%
+Weiter mit der Anleitung für Ihren Ort

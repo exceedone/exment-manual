@@ -1,0 +1,41 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:03.726 line:56%
+装在哪里，先准备什么
+
+00:00:04.726 --> 00:00:06.888 line:84% position:13% size:85% align:start
+按想做的事来选择安装位置。
+
+00:00:08.888 --> 00:00:11.935 line:84% position:13% size:85% align:start
+想先试用时，用自己的电脑或 Docker。
+
+00:00:13.935 --> 00:00:19.196 line:84% position:13% size:85% align:start
+想方便地公开使用时，用租用服务器。
+
+00:00:21.196 --> 00:00:23.926 line:84% position:13% size:85% align:start
+装在自己的服务器上时，
+用 Linux 或 Windows Server。
+
+00:00:25.926 --> 00:00:30.834 line:84% position:13% size:85% align:start
+装在云上时，用 AWS 或 Azure。
+冗余结构面向高级用户。
+
+00:00:33.034 --> 00:00:35.514 line:84% position:13% size:85% align:start
+选好后，按这个顺序准备。
+
+00:00:37.714 --> 00:00:41.813 line:84% position:13% size:85% align:start
+先准备 Web 服务器，
+再准备安装组件的工具 composer。
+
+00:00:44.013 --> 00:00:47.310 line:84% position:13% size:85% align:start
+新建一个空的数据库，记下名称和密码。
+
+00:00:49.310 --> 00:00:52.758 line:84% position:13% size:85% align:start
+安装 Exment。
+“简易安装”可按画面提示进行。
+
+00:00:54.758 --> 00:00:58.708 line:84% position:13% size:85% align:start
+确认系统要求。红色标记要先修正再继续。
+
+00:01:00.908 --> 00:01:05.331 line:56%
+接下来，打开对应位置的步骤

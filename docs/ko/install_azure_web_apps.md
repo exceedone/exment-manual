@@ -4,6 +4,27 @@
 이 페이지에는 Azure Web Apps로 Exment를 구축하는 절차를 적습니다.  
 Azure Web Apps와 MySQL을 만들어서 실행하기 위한 절차입니다.
 
+<figure class="dg" data-dg="azure_shape" role="group" aria-label="Azure에 설치했을 때의 완성 모습">
+<div class="dg-row">
+<div class="dg-node c-teal h"><i class="dg-i i-globe"></i><div class="dg-t"><b>브라우저</b><small>사용자의 PC·스마트폰</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-group wide2 c-amber"><div class="dg-title"><i class="dg-i i-cloud"></i>Azure</div>
+<div class="dg-node c-blue main"><i class="dg-i i-server"></i><div class="dg-t"><b>App Service(웹 앱)</b><small>nginx·PHP·Exment</small><small>남는 것은 /home 아래뿐</small></div></div>
+<div class="dg-arrow down" aria-hidden="true"></div>
+<div class="dg-node c-green"><i class="dg-i i-data"></i><div class="dg-t"><b>데이터베이스</b><small>Azure Database for MySQL</small></div></div>
+</div>
+</div>
+<div class="dg-row">
+<div class="dg-group dash c-gray"><div class="dg-title"><i class="dg-i i-puzzle"></i>필요할 때만 추가</div>
+<div class="dg-row">
+<div class="dg-node c-gray h ghost"><i class="dg-i i-file"></i><div class="dg-t"><b>파일을 두는 곳</b><small>Azure Blob Storage</small></div></div>
+<div class="dg-node c-gray h ghost"><i class="dg-i i-clock"></i><div class="dg-t"><b>로그인 상태</b><small>Azure Managed Redis</small><small>웹 앱을 여러 개로 할 때</small></div></div>
+</div>
+</div>
+</div>
+<figcaption>웹 앱 안에서 Exment가 동작하고 데이터는 Azure의 MySQL에 들어갑니다. 파일과 로그인 상태를 두는 곳은 필요할 때만 추가합니다</figcaption>
+</figure>
+
 ## 주의점
 
 - 사용하는 환경이나 버전 등에 따라 이 절차로는 올바르게 설정할 수 없는 경우가 있습니다. 양해해 주십시오.
