@@ -1,0 +1,45 @@
+WEBVTT
+
+00:00:00.100 --> 00:00:05.307 line:56%
+임대 서버에 Exment 설치하기
+
+00:00:05.457 --> 00:00:10.396 line:84% position:13% size:85% align:start
+내려받은 파일 하나를 공개 폴더에 둡니다.
+
+00:00:10.546 --> 00:00:15.801 line:84% position:13% size:85% align:start
+브라우저에서 그 파일을 열면 키를 묻습니다.
+
+00:00:15.951 --> 00:00:20.545 line:84% position:13% size:85% align:start
+키는 같은 폴더에 생긴 파일 안에 있습니다.
+
+00:00:20.695 --> 00:00:26.050 line:84% position:13% size:85% align:start
+서버를 확인합니다. 주의 표시는
+그대로도 진행할 수 있습니다.
+
+00:00:26.200 --> 00:00:31.365 line:84% position:13% size:85% align:start
+빨간 ✗는 고친 뒤 "Check
+again"을 누릅니다.
+
+00:00:31.515 --> 00:00:36.191 line:84% position:13% size:85% align:start
+"Download"를 누르고 끝날 때까지 기다립니다.
+
+00:00:36.341 --> 00:00:41.774 line:84% position:13% size:85% align:start
+멈추면 페이지를 다시 열고
+"Continue"를 누릅니다.
+
+00:00:41.924 --> 00:00:47.388 line:84% position:13% size:85% align:start
+데이터베이스 정보를 넣고 "Test
+the connection"을 누릅니다.
+
+00:00:47.538 --> 00:00:52.957 line:84% position:13% size:85% align:start
+Xserver에서는 다음 화면에서
+MariaDB를 고릅니다.
+
+00:00:53.107 --> 00:00:58.264 line:84% position:13% size:85% align:start
+연결되면 Exment 설치 화면으로 넘어갑니다.
+
+00:00:58.414 --> 00:01:04.392 line:84% position:13% size:85% align:start
+여기부터는 화면대로 언어와 데이터베이스 등을 넣습니다.
+
+00:01:04.542 --> 00:01:08.645 line:56%
+로그인하면 완성입니다

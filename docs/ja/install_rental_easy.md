@@ -4,6 +4,15 @@
 
 SSH を使って自分で入れるときは、[レンタルサーバーによる環境構築](/ja/install_rental)を見てください。
 
+<!-- mv:server_rental_easy -->
+**動画で見る（77秒）**  
+ファイルを 1 つ置いてから、Exment のインストール画面へ進むまでの流れが分かります。
+
+<video class="mv" muted playsinline controls preload="none" poster="/media/howto/server_rental_easy_ja.webp" width="1280" height="720" aria-label="かんたんインストール（レンタルサーバー）" style="max-width:100%;height:auto"><source src="/media/howto/server_rental_easy_ja.mp4" type="video/mp4"><track kind="captions" srclang="ja" label="日本語" src="/docs/media/howto/server_rental_easy_ja.vtt"></video>
+
+<small>声：VOICEVOX:四国めたん（合成音声）。画面のデータと名前は架空です。</small>
+<!-- /mv:server_rental_easy -->
+
 ## 要るもの
 - PHP 8.2〜8.4（サーバーの管理画面で選べます）
     - v7.3.3 から、PHP の安全のためのサポートが 120 日以内に終わるとき、または終わっているときは、サーバーのチェックに ⚠ が出ます（インストールは続けられます）。PHP 8.2 のサポートは 2026-12-31 で終わりです。サーバーで選べるなら 8.3 以上にしてください。

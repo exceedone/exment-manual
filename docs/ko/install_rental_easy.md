@@ -3,6 +3,15 @@
 
 SSH로 직접 설치할 때는 [임대 서버](/ko/install_rental)를 보십시오.
 
+<!-- mv:server_rental_easy -->
+**동영상으로 보기(69초)**  
+파일 하나를 두는 것부터 Exment 설치 화면까지의 흐름을 알 수 있습니다.
+
+<video class="mv" muted playsinline controls preload="none" poster="/media/howto/server_rental_easy_en.webp" width="1280" height="720" aria-label="간편 설치(임대 서버)" style="max-width:100%;height:auto"><source src="/media/howto/server_rental_easy_x.mp4" type="video/mp4"><track kind="captions" srclang="ko" label="한국어" src="/docs/media/howto/server_rental_easy_ko.vtt" default></video>
+
+<small>음성: 영어, Kokoro(합성 음성), 한국어 자막. 화면의 데이터와 이름은 가상입니다.</small>
+<!-- /mv:server_rental_easy -->
+
 ## 필요한 것
 - PHP 8.2~8.4(서버 관리 화면에서 선택할 수 있습니다)
 - MySQL 8.0 이상 또는 MariaDB 10.11 이상의 **빈** 데이터베이스(만드는 방법은 아래의 [서버별 주의 사항](/ko/install_rental_easy?id=서버별-주의-사항))

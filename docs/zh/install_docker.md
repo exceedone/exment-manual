@@ -24,6 +24,15 @@
 <figcaption>一台机器里运行着按作用划分的“容器”。初始设置中填写的主机名，就是数据库容器的名称</figcaption>
 </figure>
 
+<!-- mv:server_docker -->
+**观看视频（74秒）**  
+了解从准备 Docker 到首次登录 Exment 的全部流程。
+
+<video class="mv" muted playsinline controls preload="none" poster="/media/howto/server_docker_en.webp" width="1280" height="720" aria-label="用 Docker 搭建环境" style="max-width:100%;height:auto"><source src="/media/howto/server_docker_x.mp4" type="video/mp4"><track kind="captions" srclang="zh" label="简体中文" src="/docs/media/howto/server_docker_zh.vtt" default></video>
+
+<small>语音：英语，Kokoro（合成语音），附中文字幕。画面中的数据和名称均为虚构。</small>
+<!-- /mv:server_docker -->
+
 ## Special thanks!
 Docker 镜像是以 [oreno4649 先生的 docker 仓库](https://github.com/oreno4649/docker-exment)为基础制作的。非常感谢！
 

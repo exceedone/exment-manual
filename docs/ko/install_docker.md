@@ -24,6 +24,15 @@ Docker(앱을 "컨테이너"라는 상자에서 움직이는 장치)로 Exment�
 <figcaption>한 대 안에서 역할별로 나뉜 "컨테이너"가 동작합니다. 초기 설정에 넣는 호스트 이름은 데이터베이스 컨테이너의 이름입니다</figcaption>
 </figure>
 
+<!-- mv:server_docker -->
+**동영상으로 보기(74초)**  
+Docker 준비부터 Exment에 로그인하기까지의 흐름을 알 수 있습니다.
+
+<video class="mv" muted playsinline controls preload="none" poster="/media/howto/server_docker_en.webp" width="1280" height="720" aria-label="Docker로 환경 구축" style="max-width:100%;height:auto"><source src="/media/howto/server_docker_x.mp4" type="video/mp4"><track kind="captions" srclang="ko" label="한국어" src="/docs/media/howto/server_docker_ko.vtt" default></video>
+
+<small>음성: 영어, Kokoro(합성 음성), 한국어 자막. 화면의 데이터와 이름은 가상입니다.</small>
+<!-- /mv:server_docker -->
+
 ## Special thanks!
 Docker 이미지는 [oreno4649 님의 docker 리포지토리](https://github.com/oreno4649/docker-exment)를 바탕으로 만들었습니다. 정말 감사합니다!
 

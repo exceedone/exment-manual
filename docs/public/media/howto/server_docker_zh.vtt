@@ -1,0 +1,46 @@
+WEBVTT
+
+00:00:00.100 --> 00:00:05.061 line:56%
+用 Docker 运行 Exment
+
+00:00:05.211 --> 00:00:10.970 line:84% position:13% size:85% align:start
+首先安装 Docker。
+这是 Ubuntu 的命令。
+
+00:00:11.120 --> 00:00:16.655 line:84% position:13% size:85% align:start
+试着运行。显示这段文字，
+就表示 Docker 正在运行。
+
+00:00:16.805 --> 00:00:21.491 line:84% position:13% size:85% align:start
+接下来下载运行 Exment 所需的文件。
+
+00:00:21.641 --> 00:00:26.982 line:84% position:13% size:85% align:start
+在里面再放一个。不要更改文件夹名称。
+
+00:00:27.132 --> 00:00:32.624 line:84% position:13% size:85% align:start
+构建环境。第一次需要等待一段时间。
+
+00:00:32.774 --> 00:00:36.859 line:84% position:13% size:85% align:start
+然后用这个命令启动 Exment。
+
+00:00:37.009 --> 00:00:42.800 line:84% position:13% size:85% align:start
+这个错误表示其他软件正在使用同一个端口。
+
+00:00:42.950 --> 00:00:48.152 line:84% position:13% size:85% align:start
+更改 .env 中的端口号，然后重新启动。
+
+00:00:48.302 --> 00:00:53.730 line:84% position:13% size:85% align:start
+用浏览器打开 localhost，选择语言。
+
+00:00:53.880 --> 00:00:58.831 line:84% position:13% size:85% align:start
+数据库的主机名是 mysql。
+
+00:00:58.981 --> 00:01:04.167 line:84% position:13% size:85% align:start
+点击“Execute Install”，
+等待完成。
+
+00:01:04.317 --> 00:01:10.205 line:84% position:13% size:85% align:start
+重新启动电脑后，用同样的命令再次启动。
+
+00:01:10.355 --> 00:01:14.448 line:56%
+能登录就完成了

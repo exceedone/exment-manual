@@ -24,6 +24,15 @@ Docker（アプリケーションを「コンテナ」と呼ばれる単位で�
 <figcaption style="word-break:keep-all;overflow-wrap:anywhere">1 台の中で、<wbr>役目ごとに<wbr>分かれた<wbr>「コンテナ」が<wbr>動く。<wbr>初期設定で<wbr>入れる<wbr>ホスト名は、<wbr>データベースの<wbr>コンテナの名前</figcaption>
 </figure>
 
+<!-- mv:server_docker -->
+**動画で見る（85秒）**  
+Docker の準備から、Exment にログインするまでの流れが分かります。
+
+<video class="mv" muted playsinline controls preload="none" poster="/media/howto/server_docker_ja.webp" width="1280" height="720" aria-label="Dockerによる環境構築" style="max-width:100%;height:auto"><source src="/media/howto/server_docker_ja.mp4" type="video/mp4"><track kind="captions" srclang="ja" label="日本語" src="/docs/media/howto/server_docker_ja.vtt"></video>
+
+<small>声：VOICEVOX:四国めたん（合成音声）。画面のデータと名前は架空です。</small>
+<!-- /mv:server_docker -->
+
 ## Special thanks!
 Docker イメージは、[oreno4649氏によるdockerリポジトリ](https://github.com/oreno4649/docker-exment)をもとに作成しています。誠にありがとうございます！
 

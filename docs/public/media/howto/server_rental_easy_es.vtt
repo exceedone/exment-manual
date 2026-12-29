@@ -1,0 +1,51 @@
+WEBVTT
+
+00:00:00.100 --> 00:00:05.307 line:56%
+Instalar Exment en un servidor de alquiler
+
+00:00:05.457 --> 00:00:10.396 line:84% position:13% size:85% align:start
+Ponga un archivo descargado
+en la carpeta pública.
+
+00:00:10.546 --> 00:00:15.801 line:84% position:13% size:85% align:start
+Abra ese archivo en el
+navegador. Le pide una clave.
+
+00:00:15.951 --> 00:00:20.545 line:84% position:13% size:85% align:start
+La clave está en un archivo
+nuevo de la misma carpeta.
+
+00:00:20.695 --> 00:00:26.050 line:84% position:13% size:85% align:start
+Comprueba el servidor. Con
+un aviso, puede continuar.
+
+00:00:26.200 --> 00:00:31.365 line:84% position:13% size:85% align:start
+Corrija lo que tenga una cruz
+roja y pulse «Check again».
+
+00:00:31.515 --> 00:00:36.191 line:84% position:13% size:85% align:start
+Haga clic en «Download»
+y espere a que termine.
+
+00:00:36.341 --> 00:00:41.774 line:84% position:13% size:85% align:start
+Si se detiene, abra la página
+otra vez y pulse «Continue».
+
+00:00:41.924 --> 00:00:47.388 line:84% position:13% size:85% align:start
+Introduzca los datos de la base de
+datos y pulse «Test the connection».
+
+00:00:47.538 --> 00:00:52.957 line:84% position:13% size:85% align:start
+En Xserver, elija MariaDB en
+las pantallas siguientes.
+
+00:00:53.107 --> 00:00:58.264 line:84% position:13% size:85% align:start
+Cuando haya conexión, pase
+al instalador de Exment.
+
+00:00:58.414 --> 00:01:04.392 line:84% position:13% size:85% align:start
+Desde aquí, siga las pantallas:
+idioma, base de datos, etc.
+
+00:01:04.542 --> 00:01:08.645 line:56%
+Inicie sesión y ya está listo

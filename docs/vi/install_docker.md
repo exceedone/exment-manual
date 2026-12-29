@@ -24,6 +24,15 @@ Trình tự chung như sau.
 <figcaption>Trong một máy có các “container”, mỗi cái một nhiệm vụ. Tên máy chủ nhập ở thiết lập ban đầu là tên container cơ sở dữ liệu</figcaption>
 </figure>
 
+<!-- mv:server_docker -->
+**Xem video (74 giây)**  
+Toàn bộ các bước, từ chuẩn bị Docker đến lần đăng nhập đầu tiên.
+
+<video class="mv" muted playsinline controls preload="none" poster="/media/howto/server_docker_en.webp" width="1280" height="720" aria-label="Dựng môi trường bằng Docker" style="max-width:100%;height:auto"><source src="/media/howto/server_docker_x.mp4" type="video/mp4"><track kind="captions" srclang="vi" label="Tiếng Việt" src="/docs/media/howto/server_docker_vi.vtt" default></video>
+
+<small>Giọng đọc: tiếng Anh, Kokoro (giọng tổng hợp), có phụ đề tiếng Việt. Dữ liệu và tên trên màn hình là giả định.</small>
+<!-- /mv:server_docker -->
+
 ## Special thanks!
 Docker image được tạo dựa trên [repository docker của oreno4649](https://github.com/oreno4649/docker-exment). Xin chân thành cảm ơn!
 
