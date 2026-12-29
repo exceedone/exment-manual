@@ -100,17 +100,6 @@ firewall-cmd --add-service=https --zone=public --permanent
 systemctl reload firewalld
 ~~~
 
-- 需要时，关闭 SELinux。  
-※请根据需要的安全程度更改设置内容。
-
-~~~
-vi /etc/selinux/config
-# 改为 SELINUX=disabled
-
-setenforce 0
-service httpd restart
-~~~
-
 - 安装 composer。  
 
 ~~~
@@ -119,6 +108,9 @@ php -r "copy('https://getcomposer.org/installer', 'composer-setup.php');"
 php composer-setup.php
 php -r "unlink('composer-setup.php');"
 mv composer.phar /usr/local/bin/composer
+
+# 重新设置 SELinux 标签
+restorecon /usr/local/bin/composer
 ~~~
 
 - 根据需要修改 php.ini。  
@@ -191,9 +183,36 @@ chown -R apache:apache /var/www/exment
 # 执行下面的命令，给文件夹赋予用户和组的权限。执行 1 或 2  
 # ※权限不足等情况下，请加上 sudo 等，用较高的权限执行
 # 1. 简易安装时
-php artisan exment:setup-dir --easy=1
+php artisan exment:setup-dir --easy=1 --user=apache --group=apache
 # 2. 手动安装时
-php artisan exment:setup-dir
+php artisan exment:setup-dir --user=apache --group=apache
+~~~
+
+- 保持 SELinux（限制 Apache 可以写入的位置和可以连接的目标的 Linux 安全功能）启用，并添加 Exment 所需的许可。  
+※如果 `getenforce` 的结果是“Disabled”，则不需要这一步。
+
+~~~
+dnf install -y policycoreutils-python-utils
+
+# 允许写入 Exment 经常写入的文件夹
+semanage fcontext -a -t httpd_sys_rw_content_t "/var/www/exment/storage(/.*)?"
+semanage fcontext -a -t httpd_sys_rw_content_t "/var/www/exment/bootstrap/cache(/.*)?"
+
+# 仅简易安装时：允许写入只在安装期间使用的位置
+semanage fcontext -a -t httpd_sys_rw_content_t "/var/www/exment/(app|config|public|resources)(/.*)?"
+semanage fcontext -a -t httpd_sys_rw_content_t "/var/www/exment/\.env"
+
+# 将设置应用到文件
+restorecon -R /var/www/exment
+
+# 允许连接数据库（在同一台服务器上时也需要）
+setsebool -P httpd_can_network_connect_db on
+~~~
+
+- （仅在需要时）如果使用通过 https 连接外部的功能，例如 Webhook 或首页的 Exment 最新信息，也要允许连接外部。
+
+~~~
+setsebool -P httpd_can_network_connect on
 ~~~
 
 - 用手边电脑的浏览器打开搭建好的 Web 服务器的 IP 地址，完成 Exment 的初始安装。要打开的地址是 `http://(服务器的 IP 地址)/admin`。如果加 `/admin` 打不开，请去掉后再打开。
@@ -201,6 +220,20 @@ php artisan exment:setup-dir
 - ※用简易安装进行安装时，初始安装完成后，请执行下面的命令。把只在安装时需要的权限恢复原状。
 
 ~~~
-php artisan exment:setup-dir --easy_clear=1
+cd /var/www/exment
+php artisan exment:setup-dir --easy_clear=1 --user=apache --group=apache
+
+# 移除只在安装期间需要的 SELinux 许可
+semanage fcontext -d "/var/www/exment/(app|config|public|resources)(/.*)?"
+semanage fcontext -d "/var/www/exment/\.env"
+restorecon -R /var/www/exment
 ~~~
 
+※如果 SELinux 是“Disabled”，则不需要 `semanage` 和 `restorecon` 的行。
+※从画面还原备份之前，请再次添加“只在安装期间使用的位置”的许可。
+
+- 让其他人无法读取配置文件（`.env`）。
+
+~~~
+chmod 640 /var/www/exment/.env
+~~~

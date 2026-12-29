@@ -331,7 +331,14 @@ restorecon -R /var/www/exment
 
 Note: before you restore a backup from the screen, add the permissions for "the places used only during the installation" in step 12 again.
 
-#### 15. Set the task schedule (cron)
+#### 15. Set the permission of the settings file
+Make the settings file (`.env`) unreadable to other people.
+
+~~~ bash
+chmod 640 /var/www/exment/.env
+~~~
+
+#### 16. Set the task schedule (cron)
 Notifications and automatic backups do not run unless cron is set. Set it by following the [Task schedule](/additional_task_schedule) page.
 
 ## When it does not work

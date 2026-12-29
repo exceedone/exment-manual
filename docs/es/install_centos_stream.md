@@ -331,7 +331,14 @@ restorecon -R /var/www/exment
 
 ※Antes de restaurar una copia de seguridad desde la pantalla, añada otra vez los permisos de «los lugares que se usan solo durante la instalación» del paso 12.
 
-#### 15. Configurar la programación de tareas (cron)
+#### 15. Configurar los permisos del archivo de configuración
+Haga que otras personas no puedan leer el archivo de configuración (`.env`).
+
+~~~ bash
+chmod 640 /var/www/exment/.env
+~~~
+
+#### 16. Configurar la programación de tareas (cron)
 Las notificaciones y las copias de seguridad automáticas no funcionan si no se configura cron. Configúrelo siguiendo la página [Programación de tareas](/es/additional_task_schedule).
 
 ## Cuando no funciona

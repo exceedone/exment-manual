@@ -188,9 +188,9 @@ MySQL·MariaDB 에서는 서버의 `local_infile` 을 ON 으로 해 주십시오
 - Laravel12.X(Exment7.0.0부터 Laravel 버전이 12.X로 바뀌었습니다)
 - ※ Exment v6.x의 경우는 PHP 8.2, Laravel10.X입니다.
 - 데이터베이스: 다음 중 하나
-    - MySQL 8.0 이상
+    - MySQL 8.0 이상(MySQL 8.0의 지원은 2026년 4월에 끝났습니다. 새로 서버를 준비할 때는 MySQL 8.4를 권장합니다)
     - MariaDB 10.11 이상
-    - SQL Server 13.0.0 이상
+    - SQL Server 13.0.0 이상(SQL Server 2016 이상. SQL Server 2016의 연장 지원은 2026년 7월 14일에 끝났습니다. 새로 서버를 준비할 때는 더 새로운 버전을 권장합니다)
 - PHP의 gd 확장(FreeType 포함. `imagettftext`를 쓸 수 있을 것): 2차원 바코드 라벨의 PDF에 씁니다. 없으면 라벨의 PDF를 만들 때 오류가 납니다. 확인 방법과 설치 방법은 [2차원 바코드 설정](/ko/2d_barcode)을 보십시오.
 
 ### 동작 확인 브라우저

@@ -100,17 +100,6 @@ firewall-cmd --add-service=https --zone=public --permanent
 systemctl reload firewalld
 ~~~
 
-- If necessary, disable SELinux.  
-Note: change the settings according to the security you need.
-
-~~~
-vi /etc/selinux/config
-# Change to SELINUX=disabled
-
-setenforce 0
-service httpd restart
-~~~
-
 - Install composer.  
 
 ~~~
@@ -119,6 +108,9 @@ php -r "copy('https://getcomposer.org/installer', 'composer-setup.php');"
 php composer-setup.php
 php -r "unlink('composer-setup.php');"
 mv composer.phar /usr/local/bin/composer
+
+# Put the SELinux label back
+restorecon /usr/local/bin/composer
 ~~~
 
 - Edit php.ini as you need.  
@@ -191,9 +183,36 @@ chown -R apache:apache /var/www/exment
 # Run the following command to give the user and group permissions of the folders. Do 1 or 2
 # Note: if the permissions are not enough, run it with stronger permissions, for example by adding sudo
 # 1. For the easy installation
-php artisan exment:setup-dir --easy=1
+php artisan exment:setup-dir --easy=1 --user=apache --group=apache
 # 2. For a manual installation
-php artisan exment:setup-dir
+php artisan exment:setup-dir --user=apache --group=apache
+~~~
+
+- Leave SELinux (a security function of Linux that limits where Apache can write and connect) turned on, and add the permissions Exment needs.  
+Note: if `getenforce` answers "Disabled", skip this step.
+
+~~~
+dnf install -y policycoreutils-python-utils
+
+# Allow writing to the folders Exment always writes to
+semanage fcontext -a -t httpd_sys_rw_content_t "/var/www/exment/storage(/.*)?"
+semanage fcontext -a -t httpd_sys_rw_content_t "/var/www/exment/bootstrap/cache(/.*)?"
+
+# Only for the easy installation: allow writing to the places used only during the installation
+semanage fcontext -a -t httpd_sys_rw_content_t "/var/www/exment/(app|config|public|resources)(/.*)?"
+semanage fcontext -a -t httpd_sys_rw_content_t "/var/www/exment/\.env"
+
+# Apply the settings to the files
+restorecon -R /var/www/exment
+
+# Allow the connection to the database (needed even when it is on the same server)
+setsebool -P httpd_can_network_connect_db on
+~~~
+
+- (Only if necessary) If you use functions that connect to the outside by https, such as webhooks or the Exment news on the top page, allow connections to the outside too.
+
+~~~
+setsebool -P httpd_can_network_connect on
 ~~~
 
 - In the browser of your own PC, open the IP address of the web server you made and finish the initial installation of Exment. The address to open is `http://(IP address of the server)/admin`. If it does not open with `/admin`, open it without.
@@ -201,6 +220,20 @@ php artisan exment:setup-dir
 - Note: if you installed by the easy installation, run the following command when the initial installation is finished. It puts back the permissions that are needed only during installation.
 
 ~~~
-php artisan exment:setup-dir --easy_clear=1
+cd /var/www/exment
+php artisan exment:setup-dir --easy_clear=1 --user=apache --group=apache
+
+# Remove the SELinux permissions that are needed only during the installation
+semanage fcontext -d "/var/www/exment/(app|config|public|resources)(/.*)?"
+semanage fcontext -d "/var/www/exment/\.env"
+restorecon -R /var/www/exment
 ~~~
 
+Note: if SELinux is "Disabled", the lines with `semanage` and `restorecon` are not needed.
+Note: before you restore a backup from the screen, add the permissions for "the places used only during the installation" again.
+
+- Make the settings file (`.env`) unreadable to other people.
+
+~~~
+chmod 640 /var/www/exment/.env
+~~~

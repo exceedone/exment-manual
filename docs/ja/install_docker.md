@@ -158,6 +158,7 @@ http://localhost
 
 - `exment-boilerplate/.env` を編集するときは、`sudo` が必要です（例：`sudo vi exment-boilerplate/.env`）。作成のコマンドで、ファイルの所有者が変わるためです。
 - メールは、初めの設定のままでは届きません。[メール送信設定](/ja/mailsend_setting)のページを参照して設定してください。
+- この Docker の環境では、cron（決まった時刻に処理を動かす仕組み）は動いていません。通知と自動バックアップを使うときは、cron を別に用意してください（[タスクスケジュール](/ja/additional_task_schedule)）。
 
 
 ## サーバーに接続する手順

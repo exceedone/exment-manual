@@ -104,7 +104,7 @@ Laden Sie PHP herunter und installieren Sie es
     ```
     aus und prüfen Sie, dass der Pfad zum Ordner von PHP gesetzt ist
 11. Erstellen Sie die Konfigurationsdatei von PHP  
-    Kopieren Sie die Datei „php.ini-development“ im Ordner, in den Sie PHP entpackt haben, und erstellen Sie so die Datei php.ini
+    Kopieren Sie die Datei „php.ini-production“ im Ordner, in den Sie PHP entpackt haben, und erstellen Sie so die Datei php.ini
 12. Bearbeiten Sie die Datei php.ini und speichern Sie sie
     1.  Ändern Sie im Abschnitt "Paths and Directories"  
         ```
@@ -149,6 +149,15 @@ Laden Sie PHP herunter und installieren Sie es
     4. Fügen Sie am Ende der Datei die folgende Zeile hinzu.
         ```
         extension=php_fileinfo.dll
+        ```
+    5. Fügen Sie danach die für Exment empfohlenen Werte hinzu („[Empfohlene Einstellungen](/de/server?id=Empfohlene-Einstellungen)“ auf der Seite der Servereinstellungen).
+        ```
+        memory_limit = 512M
+        max_input_vars = 10000
+        upload_max_filesize = 10M
+        post_max_size = 10M
+        max_file_uploads = 100
+        max_execution_time = 180
         ```
 
 13. Führen Sie in der Eingabeaufforderung den folgenden Befehl aus und prüfen Sie, dass PHP läuft  

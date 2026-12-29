@@ -188,9 +188,9 @@ Cuando el entorno esté preparado, instale la aplicación Exment con uno de esto
 - Laravel12.X (desde Exment7.0.0, la versión de Laravel pasó a ser 12.X)
 - ※En Exment v6.x, es PHP 8.2 y Laravel10.X.
 - Base de datos: una de las siguientes
-    - MySQL 8.0 o superior
+    - MySQL 8.0 o superior (el soporte de MySQL 8.0 terminó en abril de 2026; para un servidor nuevo, se recomienda MySQL 8.4)
     - MariaDB 10.11 o superior
-    - SQL Server 13.0.0 o superior
+    - SQL Server 13.0.0 o superior (SQL Server 2016 o superior; el soporte extendido de SQL Server 2016 terminó el 14 de julio de 2026, así que para un servidor nuevo se recomienda una versión más reciente)
 - La extensión gd de PHP (con FreeType; tiene que poder usarse `imagettftext`): se usa para el PDF de las etiquetas de códigos de barras bidimensionales. Si falta, hay un error al crear el PDF de las etiquetas. Para ver cómo comprobarla e instalarla, consulte [Configuración de códigos de barras bidimensionales](/es/2d_barcode).
 
 ### Navegadores comprobados

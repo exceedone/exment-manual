@@ -104,7 +104,7 @@ Tải và cài PHP
     ```
     và kiểm tra rằng đường dẫn đến thư mục PHP đã được thiết lập
 11. Tạo tệp thiết lập của PHP  
-    Sao chép tệp "php.ini-development" trong thư mục đã giải nén PHP để tạo tệp php.ini
+    Sao chép tệp "php.ini-production" trong thư mục đã giải nén PHP để tạo tệp php.ini
 12. Sửa tệp php.ini rồi lưu
     1.  Trong phần "Paths and Directories", đổi  
         ```
@@ -149,6 +149,15 @@ Tải và cài PHP
     4. Thêm dòng sau vào cuối tệp.
         ```
         extension=php_fileinfo.dll
+        ```
+    5. Tiếp theo, thêm các giá trị khuyến nghị cho Exment ("[Thiết lập khuyến nghị](/vi/server?id=Thiết-lập-khuyến-nghị)" ở trang thiết lập máy chủ).
+        ```
+        memory_limit = 512M
+        max_input_vars = 10000
+        upload_max_filesize = 10M
+        post_max_size = 10M
+        max_file_uploads = 100
+        max_execution_time = 180
         ```
 
 13. Chạy lệnh sau trong Command Prompt và kiểm tra rằng PHP hoạt động  

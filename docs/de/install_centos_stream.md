@@ -331,7 +331,14 @@ restorecon -R /var/www/exment
 
 ※Bevor Sie eine Sicherung über den Bildschirm wiederherstellen, fügen Sie die Erlaubnisse für „die Orte, die nur während der Installation beschrieben werden“ aus Schritt 12 noch einmal hinzu.
 
-#### 15. Den Aufgabenplan (cron) einrichten
+#### 15. Die Berechtigung der Einstellungsdatei einstellen
+Stellen Sie die Einstellungsdatei (`.env`) so ein, dass andere sie nicht lesen können.
+
+~~~ bash
+chmod 640 /var/www/exment/.env
+~~~
+
+#### 16. Den Aufgabenplan (cron) einrichten
 Benachrichtigungen und automatische Sicherungen laufen nur, wenn cron eingerichtet ist. Richten Sie es nach der Seite [Aufgabenplan](/de/additional_task_schedule) ein.
 
 ## Wenn es nicht funktioniert

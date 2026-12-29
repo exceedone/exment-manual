@@ -104,7 +104,7 @@ Download and install PHP
     ```
     and check that the path to the PHP folder is set
 11. Create the PHP setting file  
-    Copy the "php.ini-development" file in the folder where you extracted PHP and create the php.ini file
+    Copy the "php.ini-production" file in the folder where you extracted PHP and create the php.ini file
 12. Edit the php.ini file and save it
     1.  In the "Paths and Directories" section, change  
         ```
@@ -149,6 +149,15 @@ Download and install PHP
     4. Add the following to the end of the file.
         ```
         extension=php_fileinfo.dll
+        ```
+    5. Next, add the values recommended for Exment ("[Recommended settings](/server#recommended-settings)" of the server settings).
+        ```
+        memory_limit = 512M
+        max_input_vars = 10000
+        upload_max_filesize = 10M
+        post_max_size = 10M
+        max_file_uploads = 100
+        max_execution_time = 180
         ```
 
 13. Run the following command at the Command Prompt and check that PHP works  

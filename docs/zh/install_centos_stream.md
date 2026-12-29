@@ -331,7 +331,14 @@ restorecon -R /var/www/exment
 
 ※从画面还原备份之前，请再次添加步骤 12 中“只在安装期间使用的位置”的许可。
 
-#### 15. 设置任务计划（cron）
+#### 15. 设置配置文件的权限
+让其他人无法读取配置文件（`.env`）。
+
+~~~ bash
+chmod 640 /var/www/exment/.env
+~~~
+
+#### 16. 设置任务计划（cron）
 不设置 cron，通知和自动备份就不会运行。请参照[任务计划](/zh/additional_task_schedule)页面进行设置。
 
 ## 无法正常运行时

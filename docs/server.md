@@ -178,9 +178,9 @@ When the environment is ready, install the Exment application by one of the foll
 - Laravel 12.X (from Exment 7.0.0, the Laravel version changed to 12.X)
 - Note: Exment v6.x uses PHP 8.2 and Laravel 10.X.
 - Database: one of the following
-    - MySQL 8.0 or higher
+    - MySQL 8.0 or higher (support for MySQL 8.0 ended in April 2026; for a new server, we recommend MySQL 8.4)
     - MariaDB 10.11 or higher
-    - SQL Server 13.0.0 or higher
+    - SQL Server 13.0.0 or higher (SQL Server 2016 or higher; extended support for SQL Server 2016 ended on July 14, 2026, so for a new server we recommend a newer version)
 - The gd extension of PHP (with FreeType; `imagettftext` must be usable): used for the PDF of 2D barcode labels. Without it, making the label PDF ends in an error. See [2D Barcode settings](/2d_barcode) for how to check and install it.
 - The dom, xmlreader, xmlwriter, simplexml, iconv, curl and mbstring extensions of PHP: used by [file sharing in WebDAV](/file_server_webdav) (v7.3.3 or later). Exment already needed all of them for Excel files and PDF (nothing new to install).
 

@@ -11,6 +11,7 @@ Der grobe Ablauf ist der folgende.
 3. EC2 anlegen und Exment auf Webserver A installieren
 4. Aus dem AMI von Webserver A den Webserver B anlegen
 5. Load Balancer anlegen (Amazon Elastic Load Balancing)
+6. Auf beiden Webservern A und B die Einstellungen für den Load Balancer vornehmen
 
 <figure class="dg" data-dg="aws_shape" role="group" aria-label="Der fertige redundante Aufbau auf AWS">
 <div class="dg-row">
@@ -31,6 +32,27 @@ Der grobe Ablauf ist der folgende.
 </div>
 <div class="dg-foot box">Für Arbeiten gelangen Sie über einen Bastion-Server auf die Webserver.</div>
 <figcaption>Beide Webserver nutzen dieselbe Datenbank, dieselben Dateien und denselben Anmeldestatus, damit bei einem Ausfall der andere weiterläuft</figcaption>
+</figure>
+
+<figure class="dg" data-dg="aws_order" role="group" aria-label="Reihenfolge beim redundanten Aufbau auf AWS und die Stellen, an denen .env bearbeitet wird">
+<div class="dg-row">
+<div class="dg-node c-blue h"><i class="dg-n corner">1</i><i class="dg-i i-share"></i><div class="dg-t"><b>Netzwerk anlegen</b><small>VPC, Subnetze, Routing-Tabellen, Sicherheitsgruppen</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-green h"><i class="dg-n corner">2</i><i class="dg-i i-data"></i><div class="dg-t"><b>Speicherorte anlegen</b><small>Dateien: Amazon S3</small><small>Datenbank: Amazon RDS</small><small>Anmeldestatus: ElastiCache (Redis)</small></div></div>
+</div>
+<div class="dg-arrow down" aria-hidden="true"></div>
+<div class="dg-row">
+<div class="dg-node c-amber h main"><i class="dg-n corner">3</i><i class="dg-i i-server"></i><div class="dg-t"><b>Webserver A anlegen</b><small>Werte für S3 und Redis in .env eintragen</small><small>Exment im Browser installieren</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-blue h"><i class="dg-n corner">4</i><i class="dg-i i-box"></i><div class="dg-t"><b>A kopieren und B anlegen</b><small>Aus dem AMI (Image) von A</small><small>.env ist gleich wie auf A</small></div></div>
+</div>
+<div class="dg-arrow down" aria-hidden="true"></div>
+<div class="dg-row">
+<div class="dg-node c-gray h"><i class="dg-n corner">5</i><i class="dg-i i-share"></i><div class="dg-t"><b>Load Balancer anlegen</b><small>A und B beide registrieren</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-amber h main"><i class="dg-n corner">6</i><i class="dg-i i-gear"></i><div class="dg-t"><b>Werte für den Load Balancer in .env ergänzen</b><small>Auf A und B dieselben Werte</small></div></div>
+</div>
+<figcaption>.env bearbeiten Sie in Schritt 3 und 6: in Schritt 3 nur auf A, in Schritt 6 auf A und B</figcaption>
 </figure>
 
 ## Umgebung
@@ -419,12 +441,9 @@ AWS_BUCKET_EXMENT=(Bucket von AWS S3 für die Anhänge)
 AWS_BUCKET_BACKUP=(Bucket von AWS S3 für die Sicherung)
 AWS_BUCKET_TEMPLATE=(Bucket von AWS S3 für die Vorlagen)
 AWS_BUCKET_PLUGIN=(Bucket von AWS S3 für die Plugins)
-
-# Wenn der Load Balancer HTTPS verwendet und die Verbindung zwischen ELB und EC2 HTTP
-ADMIN_HTTPS=true
 ~~~
 
-※Mit einem Load Balancer sind weitere Werte nötig. Nehmen Sie auch die [Einstellungen bei Verwendung eines Reverse Proxys](/de/additional_reverse_proxy) vor.
+※Fügen Sie die Werte für den Load Balancer hier noch nicht hinzu. Sie kommen nach dem Anlegen des Load Balancers unter „[Sonstiges](/de/install_aws?id=Sonstiges)“ hinzu.
 
 - Öffnen Sie im Browser Ihres eigenen PCs die IP-Adresse des angelegten Webservers und schließen Sie die Erstinstallation von Exment ab. Die Adresse lautet `http://(IP-Adresse des Servers)/admin`. Wenn sie sich mit `/admin` nicht öffnen lässt, öffnen Sie sie ohne diesen Zusatz.  
 ※Wenn die Prüfung der Systemanforderungen nur Warnungen zeigt, erscheint beim Weitergehen „Einige Punkte weisen Warnungen auf. Möchten Sie die Installation wirklich fortsetzen?“. Lesen Sie die Warnungen. Wenn nichts dagegen spricht, drücken Sie OK und fahren Sie fort.
@@ -489,8 +508,22 @@ Wenn die Einstellungen fertig sind, können Sie über den DNS-Namen des Load Bal
 
 
 ### Sonstiges
-Wenn Amazon Elastic Load Balancing als Reverse Proxy eingestellt ist, nehmen Sie die Einstellungen nach den Schritten der folgenden Seite vor.  
-[Einstellungen bei Verwendung eines Reverse Proxys](/de/additional_reverse_proxy)
+Nehmen Sie nach dem Anlegen des Load Balancers **auf beiden Webservern A und B** die Einstellungen für den Load Balancer vor.
+
+- Fügen Sie der Datei `.env` die Werte aus [Einstellungen bei Verwendung eines Reverse Proxys](/de/additional_reverse_proxy) hinzu. Verwenden Sie auf beiden Servern dieselben Werte.  
+Wenn der Listener des Load Balancers HTTPS und die Verbindung zu den Webservern HTTP verwendet, fügen Sie auch `ADMIN_HTTPS=true` hinzu.
+- Erstellen Sie den Konfigurations-Cache neu. Erst danach gelten die Änderungen in `.env`.
+
+~~~
+cd /var/www/exment
+sudo -u apache php artisan config:cache
+~~~
+
+- Starten Sie php-fpm neu.
+
+~~~
+sudo systemctl restart php-fpm
+~~~
 
 
 ## Vorgehen bei einem Versions-Upgrade von PHP

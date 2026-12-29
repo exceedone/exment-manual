@@ -158,6 +158,7 @@ Tên máy chủ là `mysql` (tên container của cơ sở dữ liệu), không 
 
 - Khi sửa `exment-boilerplate/.env`, cần có `sudo` (ví dụ `sudo vi exment-boilerplate/.env`), vì lệnh tạo đã đổi chủ sở hữu của các tệp.
 - Với thiết lập ban đầu, email không được gửi đến nơi. Hãy thiết lập theo trang [Thiết lập gửi email](/vi/mailsend_setting).
+- Trong môi trường Docker này, cron (cơ chế chạy xử lý vào giờ đã định) không chạy. Khi dùng thông báo và sao lưu tự động, hãy chuẩn bị cron riêng ([Task schedule](/vi/additional_task_schedule)).
 
 
 ## Các bước kết nối vào máy chủ

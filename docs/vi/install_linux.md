@@ -100,17 +100,6 @@ firewall-cmd --add-service=https --zone=public --permanent
 systemctl reload firewalld
 ~~~
 
-- Nếu cần, hãy tắt SELinux.  
-※Hãy đổi nội dung thiết lập cho phù hợp với mức bảo mật cần thiết.
-
-~~~
-vi /etc/selinux/config
-# Sửa thành SELINUX=disabled
-
-setenforce 0
-service httpd restart
-~~~
-
 - Cài composer.  
 
 ~~~
@@ -119,6 +108,9 @@ php -r "copy('https://getcomposer.org/installer', 'composer-setup.php');"
 php composer-setup.php
 php -r "unlink('composer-setup.php');"
 mv composer.phar /usr/local/bin/composer
+
+# Gắn lại nhãn SELinux
+restorecon /usr/local/bin/composer
 ~~~
 
 - Sửa php.ini khi cần.  
@@ -191,9 +183,36 @@ chown -R apache:apache /var/www/exment
 # Chạy lệnh sau để cấp quyền người dùng và nhóm cho thư mục. Thực hiện 1 hoặc 2
 # ※Khi thiếu quyền, hãy chạy với quyền mạnh hơn, ví dụ thêm sudo
 # 1. Với cài đặt đơn giản
-php artisan exment:setup-dir --easy=1
+php artisan exment:setup-dir --easy=1 --user=apache --group=apache
 # 2. Với cài đặt thủ công
-php artisan exment:setup-dir
+php artisan exment:setup-dir --user=apache --group=apache
+~~~
+
+- Giữ SELinux (chức năng bảo mật của Linux, giới hạn nơi Apache được ghi và được kết nối tới) ở trạng thái bật và thêm những quyền mà Exment cần.  
+※Nếu kết quả của `getenforce` là "Disabled" thì không cần bước này.
+
+~~~
+dnf install -y policycoreutils-python-utils
+
+# Cho phép ghi vào các thư mục mà Exment luôn ghi
+semanage fcontext -a -t httpd_sys_rw_content_t "/var/www/exment/storage(/.*)?"
+semanage fcontext -a -t httpd_sys_rw_content_t "/var/www/exment/bootstrap/cache(/.*)?"
+
+# Chỉ với cài đặt đơn giản: cho phép ghi vào những nơi chỉ dùng trong lúc cài đặt
+semanage fcontext -a -t httpd_sys_rw_content_t "/var/www/exment/(app|config|public|resources)(/.*)?"
+semanage fcontext -a -t httpd_sys_rw_content_t "/var/www/exment/\.env"
+
+# Áp dụng thiết lập vào các tệp
+restorecon -R /var/www/exment
+
+# Cho phép kết nối tới cơ sở dữ liệu (cần cả khi ở cùng máy chủ)
+setsebool -P httpd_can_network_connect_db on
+~~~
+
+- (Chỉ khi cần) Nếu dùng các chức năng kết nối ra ngoài bằng https, như Webhook hoặc tin mới của Exment trên trang đầu, hãy cho phép cả kết nối ra ngoài.
+
+~~~
+setsebool -P httpd_can_network_connect on
 ~~~
 
 - Trên trình duyệt của máy tính của bạn, mở địa chỉ IP của máy chủ Web đã tạo và hoàn tất cài đặt ban đầu của Exment. Địa chỉ cần mở là `http://(địa chỉ IP của máy chủ)/admin`. Nếu không mở được với `/admin`, hãy mở không có phần đó.
@@ -201,5 +220,20 @@ php artisan exment:setup-dir
 - ※Khi cài bằng cách cài đặt đơn giản, sau khi cài đặt ban đầu xong, hãy chạy lệnh sau. Lệnh này trả lại các quyền chỉ cần khi cài đặt.
 
 ~~~
-php artisan exment:setup-dir --easy_clear=1
+cd /var/www/exment
+php artisan exment:setup-dir --easy_clear=1 --user=apache --group=apache
+
+# Gỡ các quyền SELinux chỉ cần trong lúc cài đặt
+semanage fcontext -d "/var/www/exment/(app|config|public|resources)(/.*)?"
+semanage fcontext -d "/var/www/exment/\.env"
+restorecon -R /var/www/exment
+~~~
+
+※Nếu SELinux là "Disabled" thì không cần các dòng `semanage` và `restorecon`.
+※Trước khi khôi phục bản sao lưu từ màn hình, hãy thêm lại quyền cho "những nơi chỉ dùng trong lúc cài đặt".
+
+- Đặt quyền để người khác không đọc được tệp thiết lập (`.env`).
+
+~~~
+chmod 640 /var/www/exment/.env
 ~~~

@@ -158,6 +158,7 @@ http://localhost
 
 - 编辑 `exment-boilerplate/.env` 时需要 `sudo`（例如 `sudo vi exment-boilerplate/.env`），因为创建命令会更改文件的所有者。
 - 保持最初的设置时，邮件无法送达。请参照[邮件发送设置](/zh/mailsend_setting)页面进行设置。
+- 在这个 Docker 环境中，cron（在指定时间运行处理的机制）不会运行。使用通知和自动备份时，请另外准备 cron（[任务计划](/zh/additional_task_schedule)）。
 
 
 ## 连接服务器的步骤

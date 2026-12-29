@@ -100,17 +100,6 @@ firewall-cmd --add-service=https --zone=public --permanent
 systemctl reload firewalld
 ~~~
 
-- 필요하면 SELinux를 끕니다.  
-※필요한 보안에 맞추어 설정의 내용을 바꾸십시오.
-
-~~~
-vi /etc/selinux/config
-# SELINUX=disabled로 수정
-
-setenforce 0
-service httpd restart
-~~~
-
 - composer를 설치합니다.  
 
 ~~~
@@ -119,6 +108,9 @@ php -r "copy('https://getcomposer.org/installer', 'composer-setup.php');"
 php composer-setup.php
 php -r "unlink('composer-setup.php');"
 mv composer.phar /usr/local/bin/composer
+
+# SELinux 레이블을 다시 붙인다
+restorecon /usr/local/bin/composer
 ~~~
 
 - php.ini를 필요에 맞게 고칩니다.  
@@ -191,9 +183,36 @@ chown -R apache:apache /var/www/exment
 # 아래 명령을 실행해서 폴더의 사용자·그룹 권한을 준다. 1 또는 2를 실행한다  
 # ※권한이 모자란 경우 등에는 sudo를 붙이는 등 강한 권한으로 실행하십시오
 # 1. 간편 설치의 경우
-php artisan exment:setup-dir --easy=1
+php artisan exment:setup-dir --easy=1 --user=apache --group=apache
 # 2. 수동 설치의 경우
-php artisan exment:setup-dir
+php artisan exment:setup-dir --user=apache --group=apache
+~~~
+
+- SELinux(Apache가 쓸 수 있는 곳과 접속할 수 있는 곳을 제한하는 Linux의 보안 기능)는 켜 둔 채로 Exment에 필요한 허용을 추가합니다.  
+※`getenforce`의 결과가 "Disabled"이면 이 단계는 필요하지 않습니다.
+
+~~~
+dnf install -y policycoreutils-python-utils
+
+# Exment가 항상 쓰는 폴더에 쓰기를 허용한다
+semanage fcontext -a -t httpd_sys_rw_content_t "/var/www/exment/storage(/.*)?"
+semanage fcontext -a -t httpd_sys_rw_content_t "/var/www/exment/bootstrap/cache(/.*)?"
+
+# 간편 설치인 경우에만: 설치하는 동안에만 쓰는 곳을 허용한다
+semanage fcontext -a -t httpd_sys_rw_content_t "/var/www/exment/(app|config|public|resources)(/.*)?"
+semanage fcontext -a -t httpd_sys_rw_content_t "/var/www/exment/\.env"
+
+# 설정을 파일에 반영한다
+restorecon -R /var/www/exment
+
+# 데이터베이스 접속을 허용한다(같은 서버에 있는 경우에도 필요)
+setsebool -P httpd_can_network_connect_db on
+~~~
+
+- (필요한 경우에만) Webhook이나 첫 화면의 Exment 새 소식 등 https로 외부에 접속하는 기능을 사용하는 경우에는 외부 접속도 허용합니다.
+
+~~~
+setsebool -P httpd_can_network_connect on
 ~~~
 
 - 내 PC의 브라우저에서, 만든 Web 서버의 IP 주소를 열고 Exment의 초기 설치를 끝냅니다. 여는 주소는 `http://(서버의 IP 주소)/admin`입니다. `/admin`으로 열리지 않으면 붙이지 않고 여십시오.
@@ -201,6 +220,20 @@ php artisan exment:setup-dir
 - ※간편 설치로 설치했을 때는 초기 설치가 끝나면 다음 명령을 실행하십시오. 설치할 때만 필요한 권한을 원래대로 되돌립니다.
 
 ~~~
-php artisan exment:setup-dir --easy_clear=1
+cd /var/www/exment
+php artisan exment:setup-dir --easy_clear=1 --user=apache --group=apache
+
+# SELinux의 허용 중에서 설치하는 동안에만 필요한 것을 없앤다
+semanage fcontext -d "/var/www/exment/(app|config|public|resources)(/.*)?"
+semanage fcontext -d "/var/www/exment/\.env"
+restorecon -R /var/www/exment
 ~~~
 
+※SELinux가 "Disabled"이면 `semanage`와 `restorecon` 줄은 필요하지 않습니다.
+※백업을 화면에서 복원할 때는 "설치하는 동안에만 쓰는 곳"의 허용을 다시 추가하십시오.
+
+- 설정 파일(`.env`)을 다른 사람이 읽을 수 없도록 합니다.
+
+~~~
+chmod 640 /var/www/exment/.env
+~~~

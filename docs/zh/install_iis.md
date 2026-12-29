@@ -104,7 +104,7 @@ Windows Server 的管理、创建数据库、命令等一般的 IT 知识没有�
     ```
     确认 PHP 的文件夹已经加入路径
 11. 创建 PHP 的设置文件  
-    复制解压 PHP 的文件夹中的“php.ini-development”文件，创建 php.ini 文件
+    复制解压 PHP 的文件夹中的“php.ini-production”文件，创建 php.ini 文件
 12. 编辑并保存 php.ini 文件
     1.  把 "Paths and Directories" 部分的  
         ```
@@ -149,6 +149,15 @@ Windows Server 的管理、创建数据库、命令等一般的 IT 知识没有�
     4. 在文件的末尾添加下面的内容。
         ```
         extension=php_fileinfo.dll
+        ```
+    5. 接着，添加 Exment 的推荐值（服务器设置的“[推荐设置](/zh/server?id=推荐设置)”）。
+        ```
+        memory_limit = 512M
+        max_input_vars = 10000
+        upload_max_filesize = 10M
+        post_max_size = 10M
+        max_file_uploads = 100
+        max_execution_time = 180
         ```
 
 13. 在命令提示符中执行下面的命令，确认 PHP 可以运行  

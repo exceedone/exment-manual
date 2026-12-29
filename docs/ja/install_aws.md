@@ -11,6 +11,7 @@ Web サーバーのインストールから始め、ゼロから環境を構築�
 3. EC2 を作成し、Web サーバー A に Exment をインストールする
 4. Web サーバー A の AMI から、Web サーバー B を作成する
 5. ロードバランサー（Amazon Elastic Load Balancing）を作成する
+6. Web サーバー A・B の両方で、ロードバランサーを使うための設定をする
 
 <figure class="dg" data-dg="aws_shape" role="group" aria-label="AWS で止まりにくくしたときの、でき上がりの形">
 <div class="dg-row">
@@ -31,6 +32,27 @@ Web サーバーのインストールから始め、ゼロから環境を構築�
 </div>
 <div class="dg-foot box" style="word-break:keep-all;overflow-wrap:anywhere">作業のときは、<wbr>踏み台のサーバーを<wbr>通って Web サーバーに<wbr>入ります。</div>
 <figcaption style="word-break:keep-all;overflow-wrap:anywhere">どちらの Web サーバーも、<wbr>同じデータベース・<wbr>ファイル・<wbr>ログインの状態を<wbr>使う。<wbr>1 台が<wbr>止まっても、<wbr>もう 1 台で<wbr>使い続けるための形</figcaption>
+</figure>
+
+<figure class="dg" data-dg="aws_order" role="group" aria-label="AWS の冗長構成を作る順番と、.env を編集するところ">
+<div class="dg-row">
+<div class="dg-node c-blue h"><i class="dg-n corner">1</i><i class="dg-i i-share"></i><div class="dg-t"><b>ネットワークを<wbr>作る</b><small>VPC・サブネット・ルートテーブル・セキュリティグループ</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-green h"><i class="dg-n corner">2</i><i class="dg-i i-data"></i><div class="dg-t"><b>保存先を作る</b><small>ファイル：Amazon S3</small><small>データベース：Amazon RDS</small><small>ログインの状態：ElastiCache（Redis）</small></div></div>
+</div>
+<div class="dg-arrow down" aria-hidden="true"></div>
+<div class="dg-row">
+<div class="dg-node c-amber h main"><i class="dg-n corner">3</i><i class="dg-i i-server"></i><div class="dg-t"><b>Web サーバー A を<wbr>作る</b><small>.env に、S3 と Redis の値を書く</small><small>ブラウザーで Exment をインストールする</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-blue h"><i class="dg-n corner">4</i><i class="dg-i i-box"></i><div class="dg-t"><b>A をコピーして、<wbr>B を作る</b><small>A の AMI（イメージ）から作る</small><small>.env も、A と同じ</small></div></div>
+</div>
+<div class="dg-arrow down" aria-hidden="true"></div>
+<div class="dg-row">
+<div class="dg-node c-gray h"><i class="dg-n corner">5</i><i class="dg-i i-share"></i><div class="dg-t"><b>ロードバランサーを<wbr>作る</b><small>A と B の両方を登録する</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-amber h main"><i class="dg-n corner">6</i><i class="dg-i i-gear"></i><div class="dg-t"><b>.env に、ロードバランサー用の<wbr>値を足す</b><small>A と B の両方で、同じ値にする</small></div></div>
+</div>
+<figcaption style="word-break:keep-all;overflow-wrap:anywhere">.env を編集するのは、<wbr>3 と 6 です。<wbr>3 は A だけ、<wbr>6 は A と B の両方で<wbr>行います</figcaption>
 </figure>
 
 ## 環境
@@ -416,12 +438,9 @@ AWS_BUCKET_EXMENT=(添付ファイルで使用するAWS S3のバケット)
 AWS_BUCKET_BACKUP=(バックアップで使用するAWS S3のバケット)
 AWS_BUCKET_TEMPLATE=(テンプレートで使用するAWS S3のバケット)
 AWS_BUCKET_PLUGIN=(プラグインで使用するAWS S3のバケット)
-
-# ロードバランサーをHTTPS、ELBとEC2の通信をHTTPにする場合
-ADMIN_HTTPS=true
 ~~~
 
-※ロードバランサーを使うときは、ほかの値も必要です。[リバースプロキシを採用している場合の設定](/ja/additional_reverse_proxy)も行ってください。
+※ロードバランサーを使うための値は、ここでは追加しません。ロードバランサーを作成したあとに、「[その他](/ja/install_aws?id=その他)」の手順で追加します。
 
 - 手元の PC のブラウザーで、作成した Web サーバーの IP アドレスにアクセスし、Exment の初期インストールを完了させます。開くのは `http://(サーバーの IP アドレス)/admin` です。`/admin` で開かないときは、付けずに開いてください。  
 ※「システム要件の確認」に警告だけがあるときは、「次へ」を押すと「このままインストールしてもよろしいでしょうか？」と表示されます。内容を見て、よければ OK を押して進めてください。
@@ -486,8 +505,22 @@ Web サーバーの冗長化などに備えて、Web サーバーの AMI（サ�
 
 
 ### その他
-Amazon Elastic Load Balancing でリバースプロキシを構成している場合は、次のページの手順に従って設定してください。  
-[リバースプロキシを採用している場合の設定](/ja/additional_reverse_proxy)
+ロードバランサーを作成したら、**Web サーバー A・B の両方**で、ロードバランサーを使うための設定をします。
+
+- `.env` ファイルに、[リバースプロキシを採用している場合の設定](/ja/additional_reverse_proxy)の値を追加します。2 台とも、同じ値にしてください。  
+ロードバランサーのリスナーを HTTPS、Web サーバーとの通信を HTTP にする場合は、`ADMIN_HTTPS=true` も追加します。
+- 設定のキャッシュを作り直します。実行するまで、`.env` の変更は反映されません。
+
+~~~
+cd /var/www/exment
+sudo -u apache php artisan config:cache
+~~~
+
+- php-fpm を再起動します。
+
+~~~
+sudo systemctl restart php-fpm
+~~~
 
 
 ## PHPバージョンアップ時の対応

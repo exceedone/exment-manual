@@ -11,6 +11,7 @@ Trình tự chung như sau.
 3. Tạo EC2 và cài Exment vào máy chủ Web A
 4. Tạo máy chủ Web B từ AMI của máy chủ Web A
 5. Tạo load balancer (Amazon Elastic Load Balancing)
+6. Trên cả máy chủ Web A và B, thiết lập để dùng load balancer
 
 <figure class="dg" data-dg="aws_shape" role="group" aria-label="Cấu hình dự phòng hoàn chỉnh trên AWS">
 <div class="dg-row">
@@ -31,6 +32,27 @@ Trình tự chung như sau.
 </div>
 <div class="dg-foot box">Khi làm việc, bạn vào máy chủ Web qua một máy chủ trung gian (bastion).</div>
 <figcaption>Cả hai máy chủ Web dùng chung cơ sở dữ liệu, tệp và trạng thái đăng nhập, để khi một máy dừng vẫn dùng tiếp máy kia</figcaption>
+</figure>
+
+<figure class="dg" data-dg="aws_order" role="group" aria-label="Thứ tự tạo cấu hình dự phòng trên AWS và những chỗ sửa .env">
+<div class="dg-row">
+<div class="dg-node c-blue h"><i class="dg-n corner">1</i><i class="dg-i i-share"></i><div class="dg-t"><b>Tạo mạng</b><small>VPC, subnet, route table, security group</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-green h"><i class="dg-n corner">2</i><i class="dg-i i-data"></i><div class="dg-t"><b>Tạo nơi lưu trữ</b><small>Tệp: Amazon S3</small><small>Cơ sở dữ liệu: Amazon RDS</small><small>Trạng thái đăng nhập: ElastiCache (Redis)</small></div></div>
+</div>
+<div class="dg-arrow down" aria-hidden="true"></div>
+<div class="dg-row">
+<div class="dg-node c-amber h main"><i class="dg-n corner">3</i><i class="dg-i i-server"></i><div class="dg-t"><b>Tạo máy chủ Web A</b><small>Ghi giá trị của S3 và Redis vào .env</small><small>Cài đặt Exment trên trình duyệt</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-blue h"><i class="dg-n corner">4</i><i class="dg-i i-box"></i><div class="dg-t"><b>Sao chép A để tạo B</b><small>Tạo từ AMI (image) của A</small><small>.env cũng giống A</small></div></div>
+</div>
+<div class="dg-arrow down" aria-hidden="true"></div>
+<div class="dg-row">
+<div class="dg-node c-gray h"><i class="dg-n corner">5</i><i class="dg-i i-share"></i><div class="dg-t"><b>Tạo bộ cân bằng tải</b><small>Đăng ký cả A và B</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-amber h main"><i class="dg-n corner">6</i><i class="dg-i i-gear"></i><div class="dg-t"><b>Thêm giá trị cho bộ cân bằng tải vào .env</b><small>Dùng cùng giá trị trên A và B</small></div></div>
+</div>
+<figcaption>Bạn sửa .env ở bước 3 và 6: bước 3 chỉ trên A, bước 6 trên cả A và B</figcaption>
 </figure>
 
 ## Môi trường
@@ -416,12 +438,9 @@ AWS_BUCKET_EXMENT=(bucket AWS S3 dùng cho tệp đính kèm)
 AWS_BUCKET_BACKUP=(bucket AWS S3 dùng cho sao lưu)
 AWS_BUCKET_TEMPLATE=(bucket AWS S3 dùng cho template)
 AWS_BUCKET_PLUGIN=(bucket AWS S3 dùng cho plugin)
-
-# Khi load balancer là HTTPS, kết nối giữa ELB và EC2 là HTTP
-ADMIN_HTTPS=true
 ~~~
 
-※Khi dùng load balancer, cần thêm các giá trị khác. Hãy làm cả [Thiết lập khi dùng reverse proxy](/vi/additional_reverse_proxy).
+※Không thêm các giá trị dành cho load balancer ở đây. Hãy thêm ở mục "[Khác](/vi/install_aws?id=Khác)" sau khi đã tạo load balancer.
 
 - Trên trình duyệt của máy tính của bạn, mở địa chỉ IP của máy chủ Web đã tạo và hoàn tất cài đặt ban đầu của Exment. Địa chỉ cần mở là `http://(địa chỉ IP của máy chủ)/admin`. Nếu không mở được với `/admin`, hãy mở không có phần đó.  
 ※Khi phần kiểm tra yêu cầu hệ thống chỉ có cảnh báo, bấm nút để sang bước tiếp theo sẽ hiện "Có mục đang ở trạng thái cảnh báo. Bạn có chắc chắn muốn tiếp tục cài đặt không?". Hãy đọc nội dung cảnh báo, nếu không có vấn đề thì bấm OK để đi tiếp.
@@ -486,8 +505,22 @@ Khi thiết lập xong, có thể truy cập máy chủ Web thông qua DNS của
 
 
 ### Khác
-Khi Amazon Elastic Load Balancing được thiết lập làm reverse proxy, hãy xem các bước ở trang sau để thiết lập.  
-[Thiết lập khi dùng reverse proxy](/vi/additional_reverse_proxy)
+Sau khi tạo load balancer, hãy thiết lập để dùng load balancer trên **cả máy chủ Web A và B**.
+
+- Thêm các giá trị của [Thiết lập khi dùng reverse proxy](/vi/additional_reverse_proxy) vào tệp `.env`. Dùng cùng giá trị trên cả hai máy chủ.  
+Nếu listener của load balancer là HTTPS và kết nối với máy chủ Web là HTTP, hãy thêm cả `ADMIN_HTTPS=true`.
+- Tạo lại bộ nhớ đệm cấu hình. Thay đổi trong `.env` chỉ có hiệu lực sau khi chạy lệnh này.
+
+~~~
+cd /var/www/exment
+sudo -u apache php artisan config:cache
+~~~
+
+- Khởi động lại php-fpm.
+
+~~~
+sudo systemctl restart php-fpm
+~~~
 
 
 ## Xử lý khi nâng phiên bản PHP

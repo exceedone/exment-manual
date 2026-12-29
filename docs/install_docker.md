@@ -158,6 +158,7 @@ The host name is `mysql` (the name of the database container), not `127.0.0.1` o
 
 - To edit `exment-boilerplate/.env` you need `sudo` (for example `sudo vi exment-boilerplate/.env`), because the create command changes the owner of the files.
 - Mail does not arrive with the first settings. Set it by following the [Email sending settings](/mailsend_setting) page.
+- cron (the mechanism that runs jobs at set times) does not run in this Docker environment. To use notifications and automatic backups, prepare cron separately ([Task schedule](/additional_task_schedule)).
 
 
 ## Steps to connect to the server

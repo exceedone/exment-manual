@@ -104,7 +104,7 @@ PHP를 다운로드해서 설치합니다
     ```
     를 실행해서 PHP 폴더에 경로가 잡혀 있는지 확인하십시오
 11. PHP의 설정 파일을 만듭니다  
-    PHP를 푼 폴더 안의 "php.ini-development" 파일을 복사해서 php.ini 파일을 만듭니다
+    PHP를 푼 폴더 안의 "php.ini-production" 파일을 복사해서 php.ini 파일을 만듭니다
 12. php.ini 파일을 편집해서 저장합니다
     1.  "Paths and Directories" 섹션의  
         ```
@@ -149,6 +149,15 @@ PHP를 다운로드해서 설치합니다
     4. 파일의 끝에 아래 내용을 추가합니다.
         ```
         extension=php_fileinfo.dll
+        ```
+    5. 이어서 Exment의 권장값(서버 설정의 "[권장 설정](/ko/server?id=권장-설정)")을 추가합니다.
+        ```
+        memory_limit = 512M
+        max_input_vars = 10000
+        upload_max_filesize = 10M
+        post_max_size = 10M
+        max_file_uploads = 100
+        max_execution_time = 180
         ```
 
 13. 명령 프롬프트에서 아래 명령을 실행해서 PHP가 동작하는지 확인합니다  

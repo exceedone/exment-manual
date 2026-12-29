@@ -104,7 +104,7 @@ Descargue PHP e instálelo
     ```
     y compruebe que la carpeta de PHP está en la ruta
 11. Cree el archivo de configuración de PHP  
-    Copie el archivo «php.ini-development» de la carpeta donde descomprimió PHP para crear el archivo php.ini
+    Copie el archivo «php.ini-production» de la carpeta donde descomprimió PHP para crear el archivo php.ini
 12. Edite el archivo php.ini y guárdelo
     1.  En la sección "Paths and Directories", cambie  
         ```
@@ -149,6 +149,15 @@ Descargue PHP e instálelo
     4. Añada lo siguiente al final del archivo.
         ```
         extension=php_fileinfo.dll
+        ```
+    5. Después, añada los valores recomendados para Exment («[Ajustes recomendados](/es/server?id=Ajustes-recomendados)» de la configuración del servidor).
+        ```
+        memory_limit = 512M
+        max_input_vars = 10000
+        upload_max_filesize = 10M
+        post_max_size = 10M
+        max_file_uploads = 100
+        max_execution_time = 180
         ```
 
 13. Ejecute el comando siguiente en el símbolo del sistema y compruebe que PHP funciona  

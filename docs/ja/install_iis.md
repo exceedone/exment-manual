@@ -104,7 +104,7 @@ PHP をダウンロードしてインストールします
     ```
     を実行し、PHP のフォルダーにパスが通っていることを確認してください
 11. PHP の設定ファイルを作成します  
-    PHP を展開したフォルダー内の 「php.ini-development」ファイルをコピーして php.ini ファイルを作成します
+    PHP を展開したフォルダー内の 「php.ini-production」ファイルをコピーして php.ini ファイルを作成します
 12. php.ini ファイルを編集して保存します
     1.  "Paths and Directories" セクションの  
         ```
@@ -149,6 +149,15 @@ PHP をダウンロードしてインストールします
     4. ファイルの末尾に、以下の記述を追加します。
         ```
         extension=php_fileinfo.dll
+        ```
+    5. 続けて、Exment の推奨値（[サーバー設定の「推奨設定」](/ja/server?id=推奨設定)）を追加します。
+        ```
+        memory_limit = 512M
+        max_input_vars = 10000
+        upload_max_filesize = 10M
+        post_max_size = 10M
+        max_file_uploads = 100
+        max_execution_time = 180
         ```
 
 13. コマンドプロンプトで以下のコマンドを実行し、PHP が動作することを確認します  

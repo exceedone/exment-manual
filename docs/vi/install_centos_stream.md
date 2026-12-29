@@ -331,7 +331,14 @@ restorecon -R /var/www/exment
 
 ※Trước khi khôi phục bản sao lưu từ màn hình, hãy thêm lại quyền cho "những nơi chỉ dùng trong lúc cài đặt" ở bước 12.
 
-#### 15. Thiết lập Task schedule (cron)
+#### 15. Thiết lập quyền của tệp thiết lập
+Đặt quyền để người khác không đọc được tệp thiết lập (`.env`).
+
+~~~ bash
+chmod 640 /var/www/exment/.env
+~~~
+
+#### 16. Thiết lập Task schedule (cron)
 Thông báo và sao lưu tự động không chạy nếu chưa thiết lập cron. Hãy thiết lập theo trang [Task schedule](/vi/additional_task_schedule).
 
 ## Khi không hoạt động

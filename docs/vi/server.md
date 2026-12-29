@@ -188,9 +188,9 @@ Sau khi xây dựng môi trường xong, hãy cài đặt ứng dụng Exment th
 - Laravel12.X (từ Exment7.0.0, phiên bản Laravel đã được đổi thành 12.X)
 - ※Với Exment v6.x: PHP 8.2, Laravel10.X.
 - Cơ sở dữ liệu: một trong các loại sau
-    - MySQL 8.0 trở lên
+    - MySQL 8.0 trở lên (hỗ trợ cho MySQL 8.0 đã kết thúc vào tháng 4/2026; khi chuẩn bị máy chủ mới, khuyến nghị MySQL 8.4)
     - MariaDB 10.11 trở lên
-    - SQL Server 13.0.0 trở lên
+    - SQL Server 13.0.0 trở lên (SQL Server 2016 trở lên; hỗ trợ mở rộng của SQL Server 2016 đã kết thúc vào ngày 14/7/2026, nên khi chuẩn bị máy chủ mới, khuyến nghị phiên bản mới hơn)
 - Phần mở rộng gd của PHP (có FreeType, dùng được `imagettftext`): dùng cho PDF nhãn mã vạch 2 chiều. Nếu không có, việc tạo PDF nhãn sẽ báo lỗi. Cách kiểm tra và cách cài vui lòng xem [Thiết lập mã vạch 2 chiều](/vi/2d_barcode).
 - Các phần mở rộng dom, xmlreader, xmlwriter, simplexml, iconv, curl và mbstring của PHP: dùng cho [chia sẻ tệp qua WebDAV](/vi/file_server_webdav) (v7.3.3 trở lên). Exment vốn đã cần tất cả các phần mở rộng này cho tệp Excel và PDF (không cần cài thêm).
 

@@ -188,9 +188,9 @@ Exment 的数据库需要下面的任意一种。
 - Laravel12.X（从 Exment7.0.0 起，Laravel 的版本改为 12.X）
 - ※Exment v6.x 时，是 PHP 8.2、Laravel10.X。
 - 数据库：下面的任意一种
-    - MySQL 8.0 以上
+    - MySQL 8.0 以上（MySQL 8.0 的支持已于 2026 年 4 月结束。新准备服务器时，推荐 MySQL 8.4）
     - MariaDB 10.11 以上
-    - SQL Server 13.0.0 以上
+    - SQL Server 13.0.0 以上（SQL Server 2016 以上。SQL Server 2016 的扩展支持已于 2026 年 7 月 14 日结束。新准备服务器时，推荐更新的版本）
 - PHP 的 gd 扩展（带 FreeType。可以使用 `imagettftext`）：用于二维条码标签的 PDF。没有的话，创建标签的 PDF 时会出错。确认方法和安装方法请看[二维条码设置](/zh/2d_barcode)。
 
 ### 已确认可用的浏览器

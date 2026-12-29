@@ -11,6 +11,7 @@
 3. 创建 EC2，在 Web 服务器 A 上安装 Exment
 4. 用 Web 服务器 A 的 AMI 创建 Web 服务器 B
 5. 创建负载均衡器（Amazon Elastic Load Balancing）
+6. 在 Web 服务器 A、B 上都进行使用负载均衡器的设置
 
 <figure class="dg" data-dg="aws_shape" role="group" aria-label="在 AWS 上做冗余时的完成结构">
 <div class="dg-row">
@@ -31,6 +32,27 @@
 </div>
 <div class="dg-foot box">作业时，通过跳板服务器进入 Web 服务器。</div>
 <figcaption>两台 Web 服务器使用同一个数据库、文件和登录状态，目的是一台停止时可用另一台继续使用</figcaption>
+</figure>
+
+<figure class="dg" data-dg="aws_order" role="group" aria-label="在 AWS 上创建冗余结构的顺序，以及编辑 .env 的地方">
+<div class="dg-row">
+<div class="dg-node c-blue h"><i class="dg-n corner">1</i><i class="dg-i i-share"></i><div class="dg-t"><b>创建网络</b><small>VPC、子网、路由表、安全组</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-green h"><i class="dg-n corner">2</i><i class="dg-i i-data"></i><div class="dg-t"><b>创建保存位置</b><small>文件：Amazon S3</small><small>数据库：Amazon RDS</small><small>登录状态：ElastiCache（Redis）</small></div></div>
+</div>
+<div class="dg-arrow down" aria-hidden="true"></div>
+<div class="dg-row">
+<div class="dg-node c-amber h main"><i class="dg-n corner">3</i><i class="dg-i i-server"></i><div class="dg-t"><b>创建 Web 服务器 A</b><small>在 .env 中写入 S3 和 Redis 的值</small><small>在浏览器中安装 Exment</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-blue h"><i class="dg-n corner">4</i><i class="dg-i i-box"></i><div class="dg-t"><b>复制 A 来创建 B</b><small>用 A 的 AMI（镜像）创建</small><small>.env 也与 A 相同</small></div></div>
+</div>
+<div class="dg-arrow down" aria-hidden="true"></div>
+<div class="dg-row">
+<div class="dg-node c-gray h"><i class="dg-n corner">5</i><i class="dg-i i-share"></i><div class="dg-t"><b>创建负载均衡器</b><small>登记 A 和 B 两台</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-amber h main"><i class="dg-n corner">6</i><i class="dg-i i-gear"></i><div class="dg-t"><b>在 .env 中添加负载均衡器用的值</b><small>A 和 B 使用相同的值</small></div></div>
+</div>
+<figcaption>.env 在 3 和 6 编辑。3 只在 A 上，6 在 A 和 B 两台上进行</figcaption>
 </figure>
 
 ## 环境
@@ -419,12 +441,9 @@ AWS_BUCKET_EXMENT=(附件使用的 AWS S3 存储桶)
 AWS_BUCKET_BACKUP=(备份使用的 AWS S3 存储桶)
 AWS_BUCKET_TEMPLATE=(模板使用的 AWS S3 存储桶)
 AWS_BUCKET_PLUGIN=(插件使用的 AWS S3 存储桶)
-
-# 负载均衡器用 HTTPS、ELB 与 EC2 之间的通信用 HTTP 时
-ADMIN_HTTPS=true
 ~~~
 
-※使用负载均衡器时，还需要其他值。请同时进行[采用反向代理时的设置](/zh/additional_reverse_proxy)。
+※使用负载均衡器所需的值，不在这里添加。创建负载均衡器之后，在“[其他](/zh/install_aws?id=其他)”的步骤中添加。
 
 - 在您自己电脑的浏览器中，访问所建 Web 服务器的 IP 地址，完成 Exment 的初始安装。打开的地址是 `http://(服务器的 IP 地址)/admin`。加上 `/admin` 打不开时，请去掉它再打开。  
 ※系统要求的确认中只有警告时，进入下一步会显示“有项目处于警告状态。确定要继续安装吗？”。请查看内容，没有问题就按 OK 继续。
@@ -489,8 +508,22 @@ sudo systemctl restart php-fpm
 
 
 ### 其他
-Amazon Elastic Load Balancing 设置为反向代理时，请看下面页面的步骤进行设置。  
-[采用反向代理时的设置](/zh/additional_reverse_proxy)
+创建负载均衡器之后，在 **Web 服务器 A、B 两台**上都进行使用负载均衡器的设置。
+
+- 在 `.env` 文件中添加[采用反向代理时的设置](/zh/additional_reverse_proxy)中的值。两台服务器请使用相同的值。  
+如果负载均衡器的监听器用 HTTPS、与 Web 服务器之间的通信用 HTTP，还要添加 `ADMIN_HTTPS=true`。
+- 重新创建配置缓存。在执行之前，`.env` 的更改不会生效。
+
+~~~
+cd /var/www/exment
+sudo -u apache php artisan config:cache
+~~~
+
+- 重新启动 php-fpm。
+
+~~~
+sudo systemctl restart php-fpm
+~~~
 
 
 ## PHP 版本升级时的处理

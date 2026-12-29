@@ -158,6 +158,7 @@ http://localhost
 
 - `exment-boilerplate/.env`를 편집할 때는 `sudo`가 필요합니다(예: `sudo vi exment-boilerplate/.env`). 만들기 명령에서 파일의 소유자가 바뀌기 때문입니다.
 - 처음 설정 그대로는 메일이 도착하지 않습니다. [메일 전송 설정](/ko/mailsend_setting) 페이지를 보고 설정하십시오.
+- 이 Docker 환경에서는 cron(정해진 시각에 처리를 실행하는 기능)이 작동하지 않습니다. 알림과 자동 백업을 사용할 때는 cron을 따로 준비하십시오([작업 스케줄](/ko/additional_task_schedule)).
 
 
 ## 서버에 접속하는 절차
