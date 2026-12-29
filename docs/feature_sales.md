@@ -82,7 +82,7 @@ The lines you entered are shown on the "Search Relation Data" page of step 2. Th
 With `sales` in `EXMENT_FEATURES_LOCKED` of the server's `.env`, this feature stays off and is not shown on the initial setting screen either. See [Lock features on the server](/feature?id=lock-features-on-the-server).
 
 ## Totals and numbers: what to watch
-This concerns the versions up to v7.3.22. Until the corrected version is released, please do the following.
+This concerns the versions up to v7.3.23. Until the corrected version is released, please do the following.
 
 - **Quotations, orders, delivery notes and invoices that have only a total typed by hand, and no lines (or only lines with empty or 0 amounts) (since v7.3.0):** the next save makes the total 0 (also when only the note is changed). Put in one line first: any item name (for example "Set"), quantity 1, the former subtotal (without tax) as the unit price, and the former tax rate. Then check the total (it may differ by 1 yen). Use the total as the unit price with the tax rate "0% (exempt)" only when no tax applies (otherwise the tax on the paper is 0, and the invoice is wrong).
 - **Documents that have lines and whose total was changed by hand (since v7.3.0):** the next save sets the total back to the one calculated from the lines. The total on the printed paper and in the mail is the calculated one even before that save. Enter a discount or the like as a line.

@@ -78,7 +78,7 @@ You can also run it from the command line (`php artisan exment:db-maintenance st
 When data and logs pile up, lists, aggregation, saving and backups get slower. Move what is old and no longer used out of the database.
 
 ### Data archive
-<span class="red bold">Up to v7.3.22, when an error occurs during the archive, for example, the exported file, the deleted rows, attached files and comments may be lost. Until the corrected version is released, turn off "Data archive" in [Feature Management](/feature) (the automatic archive at night then does not run, either). The same happens when you run it by hand.</span>
+<span class="red bold">Up to v7.3.23, when an error occurs during the archive, for example, the exported file, the deleted rows, attached files and comments may be lost. Until the corrected version is released, turn off "Data archive" in [Feature Management](/feature) (the automatic archive at night then does not run, either). The same happens when you run it by hand.</span>
 
 Keeps old data in compressed files and deletes it from the database. The rows are deleted only after the file is read again and checked where it is stored. You can restore them from the screen.
 

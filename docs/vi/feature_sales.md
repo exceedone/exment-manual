@@ -82,7 +82,7 @@ Có thể xem các dòng đã nhập ở màn hình "Tìm kiếm dữ liệu li�
 Ghi `sales` vào `EXMENT_FEATURES_LOCKED` trong `.env` của máy chủ thì tính năng này bị cố định ở "không dùng" và cũng không hiện ở màn hình thiết lập ban đầu. Xem [Khóa tính năng bằng thiết lập máy chủ](/vi/feature?id=khóa-tính-năng-bằng-thiết-lập-máy-chủ).
 
 ## Những điều cần chú ý về tổng cộng và số chứng từ
-Các lỗi này có ở các phiên bản đến v7.3.22. Cho đến khi có bản sửa, hãy làm như sau.
+Các lỗi này có ở các phiên bản đến v7.3.23. Cho đến khi có bản sửa, hãy làm như sau.
 
 - **Báo giá, đơn hàng, phiếu giao hàng và hóa đơn chỉ nhập tổng cộng bằng tay, không có dòng chi tiết (hoặc các dòng có thành tiền trống hay bằng 0) (từ v7.3.0):** lần lưu tiếp theo sẽ làm tổng cộng thành 0 (kể cả chỉ sửa ghi chú). Hãy thêm một dòng chi tiết trước: tên hàng tùy ý (ví dụ "Trọn gói"), số lượng 1, đơn giá là tạm tính cũ (chưa thuế), thuế suất là thuế suất cũ, rồi kiểm tra tổng cộng (có thể lệch 1 yên). Chỉ nhập đơn giá bằng tổng cộng với thuế suất "0% (miễn thuế)" khi giao dịch không chịu thuế (nếu không, thuế trên bản in là 0 và hóa đơn bị sai).
 - **Chứng từ có dòng chi tiết và tổng cộng đã được sửa bằng tay (từ v7.3.0):** lần lưu tiếp theo sẽ đưa tổng cộng về số tính từ các dòng chi tiết. Tổng cộng trên bản in và trong email là số được tính, kể cả trước lần lưu đó. Khoản giảm giá, v.v. hãy nhập thành một dòng chi tiết.

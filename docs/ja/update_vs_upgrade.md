@@ -45,7 +45,7 @@ php artisan exment:update
 (composer config audit.ignore PKSA-2q83-1815-s24b || composer --version) && composer remove --no-update aacotroneo/laravel-saml2 onelogin/php-saml robrichards/xmlseclibs && composer remove --dev --no-update laravel/pint && composer require --no-update "exceedone/exment:~7.2.14" && composer update && php artisan exment:update --force
 ~~~
 
-- v7.3.22・v7.2.19 へ上げるときは、`php artisan exment:upgrade` を使わないでください。このコマンドは、SAML を使わないサイトにも SAML の部品を足すので、Composer 2.9 以上では止まります。
+- v7.3.22・v7.3.23・v7.2.19 へ上げるときは、`php artisan exment:upgrade` を使わないでください。このコマンドは、SAML を使わないサイトにも SAML の部品を足すので、Composer 2.9 以上では止まります。
 
 <details>
 <summary>この手順がしていること</summary>

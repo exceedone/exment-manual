@@ -82,7 +82,7 @@ Las líneas introducidas se ven en la página «Buscar datos relacionados» del 
 Con `sales` en `EXMENT_FEATURES_LOCKED` del `.env` del servidor, esta función queda en «no usar» y tampoco aparece en la pantalla de configuración inicial. Vea [Fijar con la configuración del servidor](/es/feature?id=Fijar-con-la-configuración-del-servidor).
 
 ## Totales y números: qué hay que tener en cuenta
-Esto ocurre en las versiones hasta la v7.3.22. Hasta que se publique la versión corregida, haga lo siguiente.
+Esto ocurre en las versiones hasta la v7.3.23. Hasta que se publique la versión corregida, haga lo siguiente.
 
 - **Presupuestos, pedidos, albaranes y facturas con solo un total escrito a mano y sin líneas, o con importes vacíos o de 0 en todas ellas (desde la v7.3.0):** al guardarlos la próxima vez, el total pasa a 0 (también si solo se cambia la nota). Introduzca antes una línea: cualquier nombre de artículo (por ejemplo, «Conjunto»), cantidad 1, el subtotal anterior (sin impuestos) como precio unitario y el tipo de impuesto anterior; después, compruebe el total (puede diferir en 1 yen). Use el total como precio unitario con el tipo «0 % (exento)» solo si la operación no lleva impuestos (si no, el impuesto del documento impreso es 0 y la factura es incorrecta).
 - **Documentos con líneas cuyo total se cambió a mano (desde la v7.3.0):** al guardarlos la próxima vez, el total vuelve al importe calculado a partir de las líneas. El total del documento impreso y del correo es el calculado incluso antes de guardar. Introduzca los descuentos y similares como una línea.

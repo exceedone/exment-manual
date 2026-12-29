@@ -5,7 +5,7 @@ Verwenden Sie normalerweise die neueste Version. Die folgende Tabelle zeigt, wie
 
 | Version | Neueste | PHP | Laravel | Datenbank | Inhalt der Korrekturen | Frist |
 |---|---|---|---|---|---|---|
-| 7.3 (neueste Version) | 7.3.22 | 8.2 bis 8.4 | 12 | MySQL 8.0 oder höher, MariaDB 10.11 oder höher, SQL Server 13.0 oder höher | Fehler, kleine Funktionen, Sicherheit | Bis 8.0 erscheint. Danach 6 Monate lang nur Sicherheit |
+| 7.3 (neueste Version) | 7.3.23 | 8.2 bis 8.4 | 12 | MySQL 8.0 oder höher, MariaDB 10.11 oder höher, SQL Server 13.0 oder höher | Fehler, kleine Funktionen, Sicherheit | Bis 8.0 erscheint. Danach 6 Monate lang nur Sicherheit |
 | 7.2 | 7.2.19 | 8.2 bis 8.4 | 12 | MySQL 8.0 oder höher, MariaDB 10.11 oder höher, SQL Server 13.0 oder höher | Nur Sicherheit | 2027-06-01 |
 | 7.1 | 7.1.7 | 8.2 bis 8.4 | 12 | wie oben | Nur Sicherheit | 2027-03-31 |
 | 7.0 | 7.0.10 | 8.2 bis 8.4 | 12 | wie oben | Nur Sicherheit | 2027-03-31 |
