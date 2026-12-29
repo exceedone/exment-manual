@@ -40,7 +40,7 @@ Al guardar, se abre la pantalla «Configuración de columnas personalizadas».
 Con [Nuevo], arriba a la derecha, añada una por una las siguientes columnas.  
 **En todas las columnas, ponga «Agregar a la vista predeterminada» en YES** (al principio está en NO). Sirve para que la columna aparezca en la lista de datos. «Agregar al formulario predeterminado» ya está en YES; déjelo así.
 
-| Nombre de la columna (alfanumérico) | Nombre visible de la columna | Tipo de columna | Otros ajustes |
+| Nombre de la columna<br>(alfanumérico) | Nombre visible<br>de la columna | Tipo de<br>columna | Otros ajustes |
 | --- | --- | --- | --- |
 | `customer_name` | Nombre del cliente | Texto de una línea | «Obligatorio», «Índice de búsqueda» e «Incluir en la búsqueda de texto libre» en YES |
 | `tel` | Teléfono | Texto de una línea | |

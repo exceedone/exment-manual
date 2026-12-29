@@ -40,7 +40,7 @@ Nach dem Speichern öffnet sich der Bildschirm „Einstellungen der benutzerdefi
 Fügen Sie oben rechts mit [Neu] die folgenden Spalten einzeln hinzu.  
 **Stellen Sie bei jeder Spalte „Zur Standardansicht hinzufügen“ auf YES** (am Anfang steht es auf NO). Damit erscheint die Spalte in der Datenliste. „Zum Standardformular hinzufügen“ steht schon auf YES und bleibt so.
 
-| Spaltenname (alphanumerisch) | Anzeigename der Spalte | Spaltentyp | Weitere Einstellungen |
+| Spaltenname<br>(alphanumerisch) | Anzeigename<br>der Spalte | Spaltentyp | Weitere Einstellungen |
 | --- | --- | --- | --- |
 | `customer_name` | Kundenname | Einzeiliger Text | „Erforderlich“, „Suchindex“ und „In Freitextsuche einbeziehen“ auf YES |
 | `tel` | Telefon | Einzeiliger Text | |
