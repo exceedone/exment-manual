@@ -10,11 +10,11 @@ Web 서버의 설치부터 시작해서, 아무것도 없는 상태에서 만듭
 4. 브라우저에서 Exment의 초기 설치를 한다
 
 ## 환경
-이 페이지의 절차는 다음 환경에서 만들었습니다.  
-- Red Hat Enterprise Linux release 8.6
-- Apache 2.4.37
-- PHP 8.2.x
-- MySQL 8
+이 페이지의 절차는 다음 환경에서 확인했습니다.  
+- AlmaLinux 9.9·Rocky Linux 9.9 (Red Hat Enterprise Linux 9 호환)
+- Apache 2.4.62
+- PHP 8.3.x (Remi 리포지토리)
+- MySQL 8.4
 
 ## 주의점
 
@@ -50,42 +50,42 @@ dnf install -y wget firewalld unzip git
 - Remi 리포지토리의 구성 패키지와, 그것을 쓰는 데 필요한 EPEL을 설치합니다.
 
 ~~~
-dnf install -y https://dl.fedoraproject.org/pub/epel/epel-release-latest-8.noarch.rpm  
-dnf install -y https://rpms.remirepo.net/enterprise/remi-release-8.rpm
+dnf install -y https://dl.fedoraproject.org/pub/epel/epel-release-latest-9.noarch.rpm  
+dnf install -y https://rpms.remirepo.net/enterprise/remi-release-9.rpm
 ~~~
 
 - php 패키지에서 쓰는 리포지토리를 바꿉니다.
 
 ~~~
 dnf module reset php -y
-dnf module enable php:remi-8.2 -y
+dnf module enable php:remi-8.3 -y
 ~~~
 
 - 지금 쓰고 있는 PHP 패키지와 쓸 수 있는 PHP 패키지의 목록을 확인합니다.  
-remi-8.2에 [e]가 붙어 있으면 됩니다.
+remi-8.3에 [e]가 붙어 있으면 됩니다.
 
 ~~~
 dnf module list php
 ~~~
 
-- php와 관련 라이브러리를 설치합니다.
+- Apache·PHP와 관련 라이브러리를 설치합니다.
 
 ~~~
-dnf install php php-cli php-common php-mbstring php-mysqli php-dom php-gd php-zip php-sodium -y php-process
+dnf install -y httpd php php-cli php-common php-fpm php-mbstring php-mysqlnd php-xml php-gd php-zip php-sodium php-intl php-bcmath php-opcache php-process
 ~~~
 
-- PHP의 버전이 8.2로 되어 있는지 확인합니다.  
+- PHP의 버전이 8.3으로 되어 있는지 확인합니다.  
 
 ~~~
 php -v
 ~~~
 
-- Apache가 시작되도록 설정합니다.
+- php-fpm과 Apache를 시작하고, 자동으로 시작되도록 설정합니다.  
+RHEL 9 계열에서는 Apache가 php-fpm을 통해 PHP를 실행합니다.
 
 ~~~
-systemctl enable httpd.service
-systemctl start httpd.service
-service httpd start
+systemctl enable php-fpm httpd
+systemctl start php-fpm httpd
 ~~~
 
 - 방화벽을 설정합니다.  
@@ -137,17 +137,16 @@ vi /etc/httpd/conf/httpd.conf
 <VirtualHost *:80>
   DocumentRoot /var/www/exment/public
   <Directory /var/www/exment/public>
-    Allow from all
     AllowOverride All
     Require all granted
   </Directory>
 </VirtualHost>
 ~~~
 
-- apache를 다시 시작합니다.
+- php-fpm과 Apache를 다시 시작합니다. php.ini를 변경했을 때도 php-fpm을 다시 시작해야 합니다.
 
 ~~~
-service httpd restart
+systemctl restart php-fpm httpd
 ~~~
 
 - (권장) 로그인 사용자를 apache 그룹에 추가합니다. 이렇게 하면 로그인 사용자가 exment 폴더 안의 파일을 자유롭게 편집할 수 있습니다. 그룹은 SSH로 다시 접속한 뒤에 반영됩니다.  
@@ -162,13 +161,8 @@ MySQL을 같은 서버에 설치하지 않을 때도 mysql 명령을 실행할 �
 ※MySQL을 같은 서버에 설치할 때는 이 절차를 건너뛰십시오.
 
 ~~~
-rpm -ivh https://dev.mysql.com/get/mysql84-community-release-el8-2.noarch.rpm
+rpm -ivh https://dev.mysql.com/get/mysql84-community-release-el9-2.noarch.rpm
 rpm --import https://repo.mysql.com/RPM-GPG-KEY-mysql-2023
-
-# 이것을 실행해서 mysql-community-client가 있는지 확인합니다
-dnf search mysql-community-client
-# 위 명령에서 "Error: Unable to find a match: mysql-community-client"처럼 없다는 메시지가 나온 경우에는 먼저 아래 명령을 실행하십시오
-dnf -y module disable mysql
 
 # mysql-community-client 설치
 dnf -y install mysql-community-client

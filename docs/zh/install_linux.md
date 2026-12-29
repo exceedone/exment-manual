@@ -10,11 +10,11 @@
 4. 用浏览器进行 Exment 的初始安装
 
 ## 环境
-本页的步骤是在下面的环境中编写的。  
-- Red Hat Enterprise Linux release 8.6
-- Apache 2.4.37
-- PHP 8.2.x
-- MySQL 8
+本页的步骤已在下面的环境中验证。  
+- AlmaLinux 9.9、Rocky Linux 9.9（与 Red Hat Enterprise Linux 9 兼容）
+- Apache 2.4.62
+- PHP 8.3.x（Remi 仓库）
+- MySQL 8.4
 
 ## 注意事项
 
@@ -50,42 +50,42 @@ dnf install -y wget firewalld unzip git
 - 安装 Remi 仓库的配置软件包，以及使用它所需要的 EPEL。
 
 ~~~
-dnf install -y https://dl.fedoraproject.org/pub/epel/epel-release-latest-8.noarch.rpm  
-dnf install -y https://rpms.remirepo.net/enterprise/remi-release-8.rpm
+dnf install -y https://dl.fedoraproject.org/pub/epel/epel-release-latest-9.noarch.rpm  
+dnf install -y https://rpms.remirepo.net/enterprise/remi-release-9.rpm
 ~~~
 
 - 切换 php 软件包使用的仓库。
 
 ~~~
 dnf module reset php -y
-dnf module enable php:remi-8.2 -y
+dnf module enable php:remi-8.3 -y
 ~~~
 
 - 确认现在使用的 PHP 软件包和可以使用的 PHP 软件包的列表。  
-remi-8.2 带有 [e] 就可以了。
+remi-8.3 带有 [e] 就可以了。
 
 ~~~
 dnf module list php
 ~~~
 
-- 安装 php 和相关的库。
+- 安装 Apache、PHP 和相关的库。
 
 ~~~
-dnf install php php-cli php-common php-mbstring php-mysqli php-dom php-gd php-zip php-sodium -y php-process
+dnf install -y httpd php php-cli php-common php-fpm php-mbstring php-mysqlnd php-xml php-gd php-zip php-sodium php-intl php-bcmath php-opcache php-process
 ~~~
 
-- 确认 PHP 的版本是 8.2。  
+- 确认 PHP 的版本是 8.3。  
 
 ~~~
 php -v
 ~~~
 
-- 设置为启动 Apache。
+- 启动 php-fpm 和 Apache，并设置为自动启动。  
+在 RHEL 9 系列中，Apache 通过 php-fpm 运行 PHP。
 
 ~~~
-systemctl enable httpd.service
-systemctl start httpd.service
-service httpd start
+systemctl enable php-fpm httpd
+systemctl start php-fpm httpd
 ~~~
 
 - 设置防火墙。  
@@ -137,17 +137,16 @@ vi /etc/httpd/conf/httpd.conf
 <VirtualHost *:80>
   DocumentRoot /var/www/exment/public
   <Directory /var/www/exment/public>
-    Allow from all
     AllowOverride All
     Require all granted
   </Directory>
 </VirtualHost>
 ~~~
 
-- 重新启动 apache。
+- 重新启动 php-fpm 和 Apache。更改 php.ini 后，也需要重新启动 php-fpm。
 
 ~~~
-service httpd restart
+systemctl restart php-fpm httpd
 ~~~
 
 - (推荐)把登录用户添加到 apache 组。这样，登录用户就可以自由编辑 exment 文件夹里的文件。组在用 SSH 重新连接后生效。  
@@ -162,13 +161,8 @@ usermod -aG apache ec2-user
 ※把 MySQL 安装在同一台服务器上时，请跳过这个步骤。
 
 ~~~
-rpm -ivh https://dev.mysql.com/get/mysql84-community-release-el8-2.noarch.rpm
+rpm -ivh https://dev.mysql.com/get/mysql84-community-release-el9-2.noarch.rpm
 rpm --import https://repo.mysql.com/RPM-GPG-KEY-mysql-2023
-
-# 执行这个命令，确认 mysql-community-client 是否存在
-dnf search mysql-community-client
-# 上面的命令显示“Error: Unable to find a match: mysql-community-client”这样表示不存在的消息时，请先执行下面的命令
-dnf -y module disable mysql
 
 # 安装 mysql-community-client
 dnf -y install mysql-community-client
