@@ -1,27 +1,27 @@
 WEBVTT
 
-00:00:00.500 --> 00:00:03.686 line:56%
+00:00:00.100 --> 00:00:04.136 line:56%
 只显示要用的功能
 
-00:00:04.686 --> 00:00:09.296 line:84% position:13% size:85% align:start
+00:00:04.286 --> 00:00:10.955 line:84% position:13% size:85% align:start
 以管理员身份打开“Settings: System”（系统）
 中的“Feature Management”（功能管理）。
 
-00:00:11.496 --> 00:00:13.269 line:84% position:13% size:85% align:start
+00:00:11.105 --> 00:00:14.929 line:84% position:13% size:85% align:start
 可以按名称查找功能。
 
-00:00:15.269 --> 00:00:17.244 line:84% position:13% size:85% align:start
+00:00:15.079 --> 00:00:18.902 line:84% position:13% size:85% align:start
 点击“Manual”（手册）可以了解它能做什么。
 
-00:00:19.244 --> 00:00:21.080 line:84% position:13% size:85% align:start
+00:00:19.052 --> 00:00:22.738 line:84% position:13% size:85% align:start
 在想用的功能上勾选“Use”（使用）。
 
-00:00:23.080 --> 00:00:26.211 line:84% position:13% size:85% align:start
+00:00:22.888 --> 00:00:27.876 line:84% position:13% size:85% align:start
 在“Who may use it”（可使用的人）中，
 可以限定只给特定的人使用。
 
-00:00:28.211 --> 00:00:30.043 line:84% position:13% size:85% align:start
+00:00:28.026 --> 00:00:31.704 line:84% position:13% size:85% align:start
 点击“Save”（保存）后即可使用。
 
-00:00:32.243 --> 00:00:34.872 line:56%
+00:00:31.854 --> 00:00:36.833 line:56%
 改回“不使用”，数据仍会保留
