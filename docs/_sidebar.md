@@ -110,6 +110,7 @@
   * 【Documents (quotes, invoices)】
     * [Make documents (Sales)](/plugin_sales)
     * [Document layouts](/document_layout)
+    * [Report designer](/report_designer)
     * [Issuers](/document_issuer)
     * [Send documents by mail](/sales_documents_send)
     * [Copy, combine, make monthly](/sales_documents_flow)

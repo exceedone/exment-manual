@@ -110,6 +110,7 @@
   * 【帳票（見積書・請求書）】
     * [帳票を作る画面（Sales）](/ja/plugin_sales)
     * [帳票のレイアウト](/ja/document_layout)
+    * [帳票デザイナー](/ja/report_designer)
     * [発行元](/ja/document_issuer)
     * [帳票をメールで送る](/ja/sales_documents_send)
     * [帳票を写す・まとめる・毎月作る](/ja/sales_documents_flow)
