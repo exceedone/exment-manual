@@ -153,7 +153,7 @@ vi /etc/php-fpm.d/www.conf
 - 进行确认。像“Composer version 2.…”这样显示版本即完成。
 
 ~~~ bash
-sudo -u apache composer --version
+sudo -u apache /usr/local/bin/composer --version
 ~~~
 
 ※请用普通用户或 apache 运行 composer，不要用 root。用 root 运行时会显示“Continue as root/super user [yes]?”，在回答之前会一直停住。
@@ -312,7 +312,8 @@ setsebool -P httpd_can_network_connect on
 用手边电脑的浏览器打开 `http://(服务器的 IP 地址)/`。显示安装画面后，请按[简易安装](/zh/quickstart_easy)的步骤进行。
 
 #### 14. （仅简易安装时）恢复权限
-初始安装完成后，请执行下面的命令，把只在安装时需要的权限恢复原状。
+初始安装完成后，请执行下面的命令，把只在安装时需要的权限恢复原状。  
+这里也会询问用户名和组名。直接按两次 Enter 即可。
 
 ~~~ bash
 cd /var/www/exment

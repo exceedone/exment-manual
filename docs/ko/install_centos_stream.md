@@ -153,7 +153,7 @@ vi /etc/php-fpm.d/www.conf
 - 확인합니다. "Composer version 2.…"처럼 버전이 표시되면 완료입니다.
 
 ~~~ bash
-sudo -u apache composer --version
+sudo -u apache /usr/local/bin/composer --version
 ~~~
 
 ※composer는 root가 아니라 일반 사용자나 apache로 실행하십시오. root로 실행하면 "Continue as root/super user [yes]?"라고 물으며, 답할 때까지 멈춥니다.
@@ -312,7 +312,8 @@ setsebool -P httpd_can_network_connect on
 내 PC의 브라우저에서 `http://(서버의 IP 주소)/`를 엽니다. 설치 화면이 나오면 [간편 설치](/ko/quickstart_easy)의 절차대로 진행하십시오.
 
 #### 14. (간편 설치인 경우에만) 권한을 되돌린다
-초기 설치가 끝나면 다음 명령을 실행하십시오. 설치할 때만 필요한 권한을 원래대로 되돌립니다.
+초기 설치가 끝나면 다음 명령을 실행하십시오. 설치할 때만 필요한 권한을 원래대로 되돌립니다.  
+여기에서도 사용자 이름과 그룹 이름을 묻습니다. 그대로 Enter를 두 번 누릅니다.
 
 ~~~ bash
 cd /var/www/exment

@@ -153,7 +153,7 @@ vi /etc/php-fpm.d/www.conf
 - Compruébelo. Si aparece la versión, por ejemplo «Composer version 2.…», este paso está terminado.
 
 ~~~ bash
-sudo -u apache composer --version
+sudo -u apache /usr/local/bin/composer --version
 ~~~
 
 ※Ejecute composer como un usuario normal o como apache, no como root. Como root pregunta «Continue as root/super user [yes]?» y se queda esperando la respuesta.
@@ -312,7 +312,8 @@ setsebool -P httpd_can_network_connect on
 Abra `http://(dirección IP del servidor)/` en el navegador de su PC. Cuando aparezca la pantalla de instalación, siga los pasos de la [instalación fácil](/es/quickstart_easy).
 
 #### 14. (Solo para la instalación fácil) Volver a los permisos normales
-Cuando termine la instalación inicial, ejecute los comandos siguientes. Quitan los permisos que solo hacen falta durante la instalación.
+Cuando termine la instalación inicial, ejecute los comandos siguientes. Quitan los permisos que solo hacen falta durante la instalación.  
+Aquí también se le preguntan el nombre de usuario y el nombre del grupo. Pulse Intro dos veces.
 
 ~~~ bash
 cd /var/www/exment

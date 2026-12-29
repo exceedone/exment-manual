@@ -153,7 +153,7 @@ vi /etc/php-fpm.d/www.conf
 - Kiểm tra. Nếu hiển thị phiên bản, ví dụ "Composer version 2.…", là xong.
 
 ~~~ bash
-sudo -u apache composer --version
+sudo -u apache /usr/local/bin/composer --version
 ~~~
 
 ※Hãy chạy composer bằng người dùng thường hoặc apache, không chạy bằng root. Nếu chạy bằng root, composer hỏi "Continue as root/super user [yes]?" và dừng cho đến khi bạn trả lời.
@@ -312,7 +312,8 @@ setsebool -P httpd_can_network_connect on
 Trên trình duyệt của máy tính của bạn, mở `http://(địa chỉ IP của máy chủ)/`. Khi màn hình cài đặt hiển thị, hãy làm theo các bước của [cài đặt đơn giản](/vi/quickstart_easy).
 
 #### 14. (Chỉ với cài đặt đơn giản) Trả lại quyền
-Sau khi cài đặt ban đầu xong, hãy chạy các lệnh sau. Các lệnh này trả lại những quyền chỉ cần khi cài đặt.
+Sau khi cài đặt ban đầu xong, hãy chạy các lệnh sau. Các lệnh này trả lại những quyền chỉ cần khi cài đặt.  
+Ở đây lệnh cũng hỏi tên người dùng và tên nhóm. Bạn chỉ cần nhấn Enter hai lần.
 
 ~~~ bash
 cd /var/www/exment

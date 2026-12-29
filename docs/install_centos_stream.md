@@ -153,7 +153,7 @@ vi /etc/php-fpm.d/www.conf
 - Check it. You are done when the version is shown, such as "Composer version 2.…".
 
 ~~~ bash
-sudo -u apache composer --version
+sudo -u apache /usr/local/bin/composer --version
 ~~~
 
 Note: run composer as an ordinary user or as apache, not as root. As root it asks "Continue as root/super user [yes]?" and waits for an answer.
@@ -312,7 +312,8 @@ setsebool -P httpd_can_network_connect on
 Open `http://(IP address of the server)/` in the browser of your own PC. When the installation screen is shown, follow the steps of the [easy installation](/quickstart_easy).
 
 #### 14. (Only for the easy installation) Put the permissions back
-When the initial installation is finished, run the following commands. They put back the permissions that are needed only during the installation.
+When the initial installation is finished, run the following commands. They put back the permissions that are needed only during the installation.  
+You are asked for the user name and the group name here too. Press Enter twice.
 
 ~~~ bash
 cd /var/www/exment

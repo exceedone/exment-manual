@@ -153,7 +153,7 @@ vi /etc/php-fpm.d/www.conf
 - 確認します。「Composer version 2.…」のように、バージョンが表示されれば完了です。
 
 ~~~ bash
-sudo -u apache composer --version
+sudo -u apache /usr/local/bin/composer --version
 ~~~
 
 ※composer は、root ではなく、一般のユーザーか apache で実行してください。root で実行すると「Continue as root/super user [yes]?」と表示され、答えるまで止まります。
@@ -312,7 +312,8 @@ setsebool -P httpd_can_network_connect on
 手元の PC のブラウザーで `http://(サーバーの IP アドレス)/` を開きます。インストールの画面が表示されたら、[かんたんインストール](/ja/quickstart_easy)の手順で進めてください。
 
 #### 14. （かんたんインストールの場合のみ）権限を元に戻す
-初期インストールが終わったら、次のコマンドを実行してください。インストールのときだけ必要な権限を、元に戻します。
+初期インストールが終わったら、次のコマンドを実行してください。インストールのときだけ必要な権限を、元に戻します。  
+ここでも、ユーザー名とグループ名を聞かれます。そのまま Enter を 2 回押します。
 
 ~~~ bash
 cd /var/www/exment
