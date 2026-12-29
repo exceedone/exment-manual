@@ -10,6 +10,15 @@
 
 템플릿을 가져오면, 사용자 정의 테이블 등을 처음부터 만드는 수고를 덜 수 있습니다.
 
+<!-- mv:templates -->
+**동영상으로 보기(47초)**  
+준비된 설정을 가져오는 법과 내 설정을 내보내는 법을 알 수 있습니다.
+
+<video class="mv" muted playsinline controls preload="none" poster="/media/howto/templates_en.webp" width="1280" height="720" aria-label="템플릿" style="max-width:100%;height:auto"><source src="/media/howto/templates_x.mp4" type="video/mp4"><track kind="captions" srclang="ko" label="한국어" src="/docs/media/howto/templates_ko.vtt" default></video>
+
+<small>음성: 영어, Kokoro(합성 음성), 한국어 자막. 화면의 데이터와 이름은 가상입니다.</small>
+<!-- /mv:templates -->
+
 ## 페이지 표시
 - 왼쪽 메뉴에서 "템플릿"을 선택합니다.  
 또는 아래의 URL에 접속하십시오.  

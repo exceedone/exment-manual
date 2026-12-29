@@ -7,6 +7,15 @@
 
 列を作成できるのは、システム管理者と、そのテーブルの「テーブル」の権限を持つユーザーです。
 
+<!-- mv:columns -->
+**動画で見る（57秒）**  
+「顧客」のテーブルに、選択肢の列を足します。
+
+<video class="mv" muted playsinline controls preload="none" poster="/media/howto/columns_ja.webp" width="1280" height="720" aria-label="カスタム列管理" style="max-width:100%;height:auto"><source src="/media/howto/columns_ja.mp4" type="video/mp4"><track kind="captions" srclang="ja" label="日本語" src="/docs/media/howto/columns_ja.vtt"></video>
+
+<small>声：VOICEVOX:四国めたん（合成音声）。画面のデータと名前は架空です。</small>
+<!-- /mv:columns -->
+
 ## どの列種類を選ぶか
 
 <figure class="dg" data-dg="column" role="group" aria-label="入力する内容と列種類">

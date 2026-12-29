@@ -12,6 +12,15 @@
 **※用这个功能发送邮件时，需要进行[邮件设置](/zh/system_setting)。**
 
 
+<!-- mv:notifications -->
+**观看视频（51秒）**  
+创建一个通知，在数据变化时显示在右上角的铃铛里。
+
+<video class="mv" muted playsinline controls preload="none" poster="/media/howto/notifications_en.webp" width="1280" height="720" aria-label="通知与邮件发送设置" style="max-width:100%;height:auto"><source src="/media/howto/notifications_x.mp4" type="video/mp4"><track kind="captions" srclang="zh" label="简体中文" src="/docs/media/howto/notifications_zh.vtt" default></video>
+
+<small>语音：英语，Kokoro（合成语音），附中文字幕。画面中的数据和名称均为虚构。</small>
+<!-- /mv:notifications -->
+
 ## 通知触发条件的种类
 通知触发条件是“什么时候通知”的契机。现在有下面这些种类。
 

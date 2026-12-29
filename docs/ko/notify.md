@@ -12,6 +12,15 @@
 **※이 기능으로 메일을 전송하는 경우, [메일 설정](/ko/system_setting)을 해야 합니다.**
 
 
+<!-- mv:notifications -->
+**동영상으로 보기(51초)**  
+데이터가 바뀌면 오른쪽 위의 종에 알리는 알림을 만듭니다.
+
+<video class="mv" muted playsinline controls preload="none" poster="/media/howto/notifications_en.webp" width="1280" height="720" aria-label="알림·메일 전송 설정" style="max-width:100%;height:auto"><source src="/media/howto/notifications_x.mp4" type="video/mp4"><track kind="captions" srclang="ko" label="한국어" src="/docs/media/howto/notifications_ko.vtt" default></video>
+
+<small>음성: 영어, Kokoro(합성 음성), 한국어 자막. 화면의 데이터와 이름은 가상입니다.</small>
+<!-- /mv:notifications -->
+
 ## 알림 트리거의 종류
 알림 트리거는 "언제 알릴지"의 계기입니다. 현재 아래의 종류가 있습니다.
 

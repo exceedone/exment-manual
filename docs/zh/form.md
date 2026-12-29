@@ -8,6 +8,15 @@
 - 按照选择的值筛选其他选项：下面的“关联筛选设置”
 - 按条件切换使用的表单：下面的“表单优先级设置”
 
+<!-- mv:forms -->
+**观看视频（44秒）**  
+了解如何更改输入画面中项目的顺序和位置。
+
+<video class="mv" muted playsinline controls preload="none" poster="/media/howto/forms_en.webp" width="1280" height="720" aria-label="自定义表单" style="max-width:100%;height:auto"><source src="/media/howto/forms_x.mp4" type="video/mp4"><track kind="captions" srclang="zh" label="简体中文" src="/docs/media/howto/forms_zh.vtt" default></video>
+
+<small>语音：英语，Kokoro（合成语音），附中文字幕。画面中的数据和名称均为虚构。</small>
+<!-- /mv:forms -->
+
 ## 显示页面
 - 在自定义表列表中，勾选要设置的表，点击右上角的“表详细设置”。  
 ![自定义表单页面](../img/form/form_grid3.png)

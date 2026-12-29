@@ -12,6 +12,15 @@ Thông báo được tạo bằng cách quyết định 3 điều sau.
 **※ Khi gửi email bằng chức năng này, cần thực hiện [thiết lập email](/vi/system_setting).**
 
 
+<!-- mv:notifications -->
+**Xem video (51 giây)**  
+Tạo thông báo đến biểu tượng chuông khi dữ liệu thay đổi.
+
+<video class="mv" muted playsinline controls preload="none" poster="/media/howto/notifications_en.webp" width="1280" height="720" aria-label="Thiết lập thông báo / gửi email" style="max-width:100%;height:auto"><source src="/media/howto/notifications_x.mp4" type="video/mp4"><track kind="captions" srclang="vi" label="Tiếng Việt" src="/docs/media/howto/notifications_vi.vtt" default></video>
+
+<small>Giọng đọc: tiếng Anh, Kokoro (giọng tổng hợp), có phụ đề tiếng Việt. Dữ liệu và tên trên màn hình là giả định.</small>
+<!-- /mv:notifications -->
+
 ## Các loại điều kiện kích hoạt thông báo
 Điều kiện kích hoạt thông báo là thời điểm "thông báo khi nào". Hiện có các loại sau.
 

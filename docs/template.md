@@ -25,6 +25,15 @@ This page is for system administrators who set up tables.
 <figcaption>Export tables and more from one Exment as a zip and import it into another Exment to get the same tables and menus; bundled templates and Excel files can be imported too</figcaption>
 </figure>
 
+<!-- mv:templates -->
+**Watch the video (47 seconds)**  
+How to bring in ready-made settings, and export your own.
+
+<video class="mv" muted playsinline controls preload="none" poster="/media/howto/templates_en.webp" width="1280" height="720" aria-label="Template" style="max-width:100%;height:auto"><source src="/media/howto/templates_en.mp4" type="video/mp4"><track kind="captions" srclang="en" label="English" src="/docs/media/howto/templates_en.vtt"></video>
+
+<small>Voice: Kokoro (synthetic voice). Data and names on the screens are fictional.</small>
+<!-- /mv:templates -->
+
 ## Page display
 - Select "Template" in the left menu.  
 Or open the following URL.  

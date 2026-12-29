@@ -5,6 +5,15 @@ Esta página explica cómo crear, modificar y eliminar tablas, y los ajustes de 
 - Si crea una tabla por primera vez: vea, en este orden, «Crear», «Detalle de los ajustes» y «Guardar», más abajo.
 - Para los ajustes que usan varias columnas, como la comprobación de duplicados o el texto que aparece en las sugerencias de búsqueda: vea «Configuración ampliada», más abajo.
 
+<!-- mv:tables -->
+**Ver en vídeo (45 segundos)**  
+Cómo crear una tabla, con los proveedores como ejemplo.
+
+<video class="mv" muted playsinline controls preload="none" poster="/media/howto/tables_en.webp" width="1280" height="720" aria-label="Configuración de tablas personalizadas" style="max-width:100%;height:auto"><source src="/media/howto/tables_x.mp4" type="video/mp4"><track kind="captions" srclang="es" label="Español" src="/docs/media/howto/tables_es.vtt" default></video>
+
+<small>Voz: inglés, Kokoro (voz sintética), con subtítulos en español. Los datos y nombres son ficticios.</small>
+<!-- /mv:tables -->
+
 ## Lista
 Pulse «Tabla personalizada» en el menú.  
 Aparece la lista de las tablas personalizadas que existen ahora.  

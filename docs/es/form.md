@@ -8,6 +8,15 @@ Lo que se configura aquí se refleja en la [pantalla del formulario de datos](/e
 - Reducir las opciones de otra selección según el valor elegido: «Configuración del filtro por relación», más abajo
 - Cambiar el formulario que se usa según una condición: «Configuración de condiciones de visualización del formulario», más abajo
 
+<!-- mv:forms -->
+**Ver en vídeo (44 segundos)**  
+Cómo cambiar el orden y el lugar de los campos del formulario.
+
+<video class="mv" muted playsinline controls preload="none" poster="/media/howto/forms_en.webp" width="1280" height="720" aria-label="Formulario personalizado" style="max-width:100%;height:auto"><source src="/media/howto/forms_x.mp4" type="video/mp4"><track kind="captions" srclang="es" label="Español" src="/docs/media/howto/forms_es.vtt" default></video>
+
+<small>Voz: inglés, Kokoro (voz sintética), con subtítulos en español. Los datos y nombres son ficticios.</small>
+<!-- /mv:forms -->
+
 ## Mostrar la página
 - En la lista de tablas personalizadas, marque la tabla que va a configurar y pulse «Configuración detallada de la tabla», arriba a la derecha.  
 ![Pantalla de formularios personalizados](../img/form/form_grid3.png)

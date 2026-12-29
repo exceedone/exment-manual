@@ -11,6 +11,15 @@ Exmentの[データフォーム画面](/ja/data_form.md)（データを入力す
 フォームを作成・編集できるのは、システム管理者と、そのテーブルの「フォーム」を設定する権限を持つユーザーです。
 部品を並べるだけで編集したい場合は、[スタジオ](/ja/studio)も利用できます。
 
+<!-- mv:forms -->
+**動画で見る（51秒）**  
+入力の画面の、項目の順番と置き場所の変え方が分かります。
+
+<video class="mv" muted playsinline controls preload="none" poster="/media/howto/forms_ja.webp" width="1280" height="720" aria-label="カスタムフォーム" style="max-width:100%;height:auto"><source src="/media/howto/forms_ja.mp4" type="video/mp4"><track kind="captions" srclang="ja" label="日本語" src="/docs/media/howto/forms_ja.vtt"></video>
+
+<small>声：VOICEVOX:四国めたん（合成音声）。画面のデータと名前は架空です。</small>
+<!-- /mv:forms -->
+
 ## やりたいことと設定
 | やりたいこと | 使う設定 |
 | --- | --- |

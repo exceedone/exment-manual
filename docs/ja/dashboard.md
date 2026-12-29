@@ -33,6 +33,15 @@
 ### ダッシュボードの表示例
 ![ダッシュボード画面](img/dashboard/dashboard_sample.png)
 
+<!-- mv:dashboards -->
+**動画で見る（46秒）**  
+一覧とグラフを、1 つの画面に置くまでの流れです。
+
+<video class="mv" muted playsinline controls preload="none" poster="/media/howto/dashboards_ja.webp" width="1280" height="720" aria-label="ダッシュボード" style="max-width:100%;height:auto"><source src="/media/howto/dashboards_ja.mp4" type="video/mp4"><track kind="captions" srclang="ja" label="日本語" src="/docs/media/howto/dashboards_ja.vtt"></video>
+
+<small>声：VOICEVOX:四国めたん（合成音声）。画面のデータと名前は架空です。</small>
+<!-- /mv:dashboards -->
+
 ## ダッシュボードの新規作成
 1. ダッシュボード画面右上にある「ダッシュボード新規作成」をクリックします。
 ![ダッシュボード画面](img/dashboard/dashboard_grid1.png)

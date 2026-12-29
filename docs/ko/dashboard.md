@@ -15,6 +15,15 @@
 ### 대시보드의 표시 예
 ![대시보드 화면](../img/dashboard/dashboard_sample.png)
 
+<!-- mv:dashboards -->
+**동영상으로 보기(40초)**  
+목록과 그래프를 한 화면에 놓기까지의 흐름입니다.
+
+<video class="mv" muted playsinline controls preload="none" poster="/media/howto/dashboards_en.webp" width="1280" height="720" aria-label="대시보드" style="max-width:100%;height:auto"><source src="/media/howto/dashboards_x.mp4" type="video/mp4"><track kind="captions" srclang="ko" label="한국어" src="/docs/media/howto/dashboards_ko.vtt" default></video>
+
+<small>음성: 영어, Kokoro(합성 음성), 한국어 자막. 화면의 데이터와 이름은 가상입니다.</small>
+<!-- /mv:dashboards -->
+
 ## 대시보드 새로 만들기
 1. 대시보드 화면 오른쪽 위에 있는 "대시보드 새로 만들기"를 클릭합니다.
 ![대시보드 화면](../img/dashboard/dashboard_grid1.png)

@@ -5,6 +5,15 @@
 - 有哪些种类的列：请看下面的“列类型”。
 - 各项目的说明：请看下面的“填写项目的详细说明(通用)”“填写项目的详细说明(按列类型)”。  
 
+<!-- mv:columns -->
+**观看视频（51秒）**  
+在“客户”表中添加一个选项列。
+
+<video class="mv" muted playsinline controls preload="none" poster="/media/howto/columns_en.webp" width="1280" height="720" aria-label="自定义列管理" style="max-width:100%;height:auto"><source src="/media/howto/columns_x.mp4" type="video/mp4"><track kind="captions" srclang="zh" label="简体中文" src="/docs/media/howto/columns_zh.vtt" default></video>
+
+<small>语音：英语，Kokoro（合成语音），附中文字幕。画面中的数据和名称均为虚构。</small>
+<!-- /mv:columns -->
+
 ## 设置页面
 - 在自定义表列表中，勾选 1 个想设置的表，点击右上角的“表详细设置”。  
 ![自定义列页面](../ja/img/column/column_grid4.png)

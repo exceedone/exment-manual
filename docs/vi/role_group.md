@@ -8,6 +8,15 @@ Trang này giải thích cách tạo nhóm vai trò, quyết định quyền và
 
 > Trước khi thiết lập nhóm vai trò, khuyến nghị xem trang [Tổng quan về vai trò và quyền trong Exment](/vi/permission).
 
+<!-- mv:roles -->
+**Xem video (49 giây)**  
+Cách tạo nhóm vai trò và chia sẻ riêng một bản ghi.
+
+<video class="mv" muted playsinline controls preload="none" poster="/media/howto/roles_en.webp" width="1280" height="720" aria-label="Nhóm vai trò / Thiết lập quyền" style="max-width:100%;height:auto"><source src="/media/howto/roles_x.mp4" type="video/mp4"><track kind="captions" srclang="vi" label="Tiếng Việt" src="/docs/media/howto/roles_vi.vtt" default></video>
+
+<small>Giọng đọc: tiếng Anh, Kokoro (giọng tổng hợp), có phụ đề tiếng Việt. Dữ liệu và tên trên màn hình là giả định.</small>
+<!-- /mv:roles -->
+
 ## Sơ đồ minh họa nhóm vai trò
 Có thể quyết định những việc được làm theo bộ phận và chức vụ của người dùng.  
 Ví dụ, phân quyền theo từng bộ phận và chức vụ như hình dưới đây.

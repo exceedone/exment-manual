@@ -15,6 +15,15 @@
 ### 仪表板的显示例
 ![仪表板画面](../img/dashboard/dashboard_sample.png)
 
+<!-- mv:dashboards -->
+**观看视频（40秒）**  
+从空的仪表板到把列表和图表放在一个画面上的流程。
+
+<video class="mv" muted playsinline controls preload="none" poster="/media/howto/dashboards_en.webp" width="1280" height="720" aria-label="仪表板" style="max-width:100%;height:auto"><source src="/media/howto/dashboards_x.mp4" type="video/mp4"><track kind="captions" srclang="zh" label="简体中文" src="/docs/media/howto/dashboards_zh.vtt" default></video>
+
+<small>语音：英语，Kokoro（合成语音），附中文字幕。画面中的数据和名称均为虚构。</small>
+<!-- /mv:dashboards -->
+
 ## 新建仪表板
 1. 点击仪表板画面右上角的“新建仪表板”。
 ![仪表板画面](../img/dashboard/dashboard_grid1.png)

@@ -5,6 +5,15 @@ Trang này giải thích cách tạo, sửa, xóa bảng và các thiết lập 
 - Khi tạo bảng lần đầu: vui lòng xem theo thứ tự "Tạo mới" → "Chi tiết các mục thiết lập" → "Lưu" ở dưới.
 - Các thiết lập dùng nhiều cột, như kiểm tra trùng lặp hay câu chữ hiện ở gợi ý tìm kiếm: vui lòng xem "Thiết lập mở rộng" ở dưới.
 
+<!-- mv:tables -->
+**Xem video (45 giây)**  
+Cách tạo bảng, lấy nhà cung cấp làm ví dụ.
+
+<video class="mv" muted playsinline controls preload="none" poster="/media/howto/tables_en.webp" width="1280" height="720" aria-label="Bảng tùy chỉnh" style="max-width:100%;height:auto"><source src="/media/howto/tables_x.mp4" type="video/mp4"><track kind="captions" srclang="vi" label="Tiếng Việt" src="/docs/media/howto/tables_vi.vtt" default></video>
+
+<small>Giọng đọc: tiếng Anh, Kokoro (giọng tổng hợp), có phụ đề tiếng Việt. Dữ liệu và tên trên màn hình là giả định.</small>
+<!-- /mv:tables -->
+
 ## Danh sách
 Bấm "Bảng tùy chỉnh" trong menu.  
 Danh sách các bảng tùy chỉnh đang có hiện ra.  

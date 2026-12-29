@@ -8,6 +8,15 @@
 
 > 在设置角色组之前，建议先阅读 [Exment 中角色与权限的概要](/zh/permission)页面。
 
+<!-- mv:roles -->
+**观看视频（49秒）**  
+了解如何创建角色组，以及如何只共享一条数据。
+
+<video class="mv" muted playsinline controls preload="none" poster="/media/howto/roles_en.webp" width="1280" height="720" aria-label="角色组与权限设置" style="max-width:100%;height:auto"><source src="/media/howto/roles_x.mp4" type="video/mp4"><track kind="captions" srclang="zh" label="简体中文" src="/docs/media/howto/roles_zh.vtt" default></video>
+
+<small>语音：英语，Kokoro（合成语音），附中文字幕。画面中的数据和名称均为虚构。</small>
+<!-- /mv:roles -->
+
 ## 角色组的示意图
 可以按用户的部门和职位决定能做的事。  
 例如像下图这样，按部门和职位分配权限。
