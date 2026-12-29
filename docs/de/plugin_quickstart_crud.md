@@ -1,4 +1,4 @@
-## Plugin (CRUD-Seite)
+# Plugin (CRUD-Seite)
 Dieses Plugin fügt Exment eine eigene CRUD-Seite hinzu.  
 **※ Das Plugin (CRUD) bietet viele Funktionen und Methoden. Einzelheiten finden Sie in der [Plugin-Referenz](/de/plugin_reference_crud).**  
 ※ Die Klassen der Bibliothek für die Verwaltungsoberfläche sind mit dem Namensraum ab Exment v7.0.0 („ExmentAdminCore\Admin“) angegeben. Wenn Sie v6.x oder älter verwenden, lesen Sie stattdessen „Encore\Admin“. Einzelheiten finden Sie [hier](/update/v7_0_0) (Englisch).  

@@ -124,7 +124,10 @@ Cuando el entorno esté preparado, instale la aplicación Exment con uno de esto
 
 ## Entorno de funcionamiento
 ### Servidor
-- PHP 8.2 o superior (`^8.2.0`. En Exment7.0.0 hace falta PHP8.2 o superior, según los requisitos de Laravel12, que es el que se usa)
+- PHP 8.2 o superior (`^8.2.0`). Desde Exment 7.0.0 hace falta PHP 8.2 o superior, según los requisitos de Laravel 12.
+    - <span class="red bold">El soporte de seguridad de PHP 8.2 termina el 31 de diciembre de 2026.</span> Actualice a PHP 8.3 o superior (se recomienda 8.4). Exment 7.3.x está comprobado con PHP 8.3 y 8.4. La 7.3.x no se puede instalar con PHP 8.5.
+    - Después de actualizar PHP, ejecute `composer install` en la carpeta de Exment y compruebe que se muestran las pantallas.
+    - Está previsto que una futura versión principal necesite PHP 8.3 o superior. Si prepara un servidor nuevo, elija PHP 8.3 o superior.
 - Laravel12.X (desde Exment7.0.0, la versión de Laravel pasó a ser 12.X)
 - ※En Exment v6.x, es PHP 8.2 y Laravel10.X.
 - Base de datos: una de las siguientes
@@ -140,9 +143,15 @@ Cuando el entorno esté preparado, instale la aplicación Exment con uno de esto
 
 ### Ajustes recomendados
 
-- Memoria máxima permitida de PHP: 512MB
-- Tamaño máximo de carga de archivos: 10MB
-- Tiempo de espera: 180 segundos
+| Elemento | Valor recomendado | Nombre en php.ini |
+| --- | --- | --- |
+| Memoria máxima permitida de PHP | 512MB o más | `memory_limit` |
+| Número máximo de parámetros POST a la vez | 10000 o más | `max_input_vars` |
+| Tamaño máximo de carga de archivos | 10MB (al menos 5MB) | `upload_max_filesize`, `post_max_size` |
+| Número de archivos que se pueden enviar al guardar una vez | 100 (el valor inicial de PHP es 20) | `max_file_uploads` |
+| Tiempo de espera | 180 segundos | `max_execution_time` |
+
+Para ver cómo cambiarlos, consulte [Cambio de los valores de configuración de PHP](/es/additional_php_ini).
 
 
 ## Comprobación de los requisitos del sistema

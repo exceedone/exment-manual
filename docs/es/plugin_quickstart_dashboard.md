@@ -1,4 +1,4 @@
-## Plugin (Panel)
+# Plugin (Panel)
 Este plugin crea una pantalla nueva en el panel de Exment.  
 Úselo cuando quiera usar una página propia como elemento del panel.  
 Esta página explica cómo crear un plugin (Panel), con el ejemplo de unos botones para fichar la entrada y la salida del trabajo.  

@@ -1,4 +1,4 @@
-## Plugin(View)
+# Plugin(View)
 This plugin adds a view with its own design and functions to the list screen of custom data.  
 Use it when you want something completely different from the standard views (list, aggregation and calendar views).
 

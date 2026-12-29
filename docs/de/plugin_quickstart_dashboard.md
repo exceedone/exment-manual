@@ -1,4 +1,4 @@
-## Plugin (Dashboard)
+# Plugin (Dashboard)
 Sie können auf dem Dashboard von Exment eine neue Ansicht erstellen.  
 Verwenden Sie dieses Plugin, wenn Sie eine eigene Seite als Element des Dashboards nutzen möchten.  
 Diese Seite erklärt die Erstellung eines Plugins (Dashboard) am Beispiel von Schaltflächen für die Zeiterfassung (Kommen und Gehen).  

@@ -1,4 +1,4 @@
-## Plugin (Página)
+# Plugin (Página)
 Este plugin crea una pantalla nueva en Exment.  
 Úselo cuando quiera una página totalmente distinta de las funciones estándar.  
 Esta página explica cómo crear un plugin (Página), con el ejemplo de una página que busca en YouTube.  

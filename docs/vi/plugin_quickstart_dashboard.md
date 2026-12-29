@@ -1,4 +1,4 @@
-## Plugin (Bảng điều khiển)
+# Plugin (Bảng điều khiển)
 Tạo được màn hình mới trên bảng điều khiển của Exment.  
 Hãy dùng khi muốn có trang riêng làm một mục của bảng điều khiển.  
 Trang này giải thích cách làm plugin (Bảng điều khiển), lấy ví dụ là các nút chấm công giờ vào ca và tan ca.  

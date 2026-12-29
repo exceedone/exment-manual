@@ -1,4 +1,4 @@
-## Plugin (API)
+# Plugin (API)
 Đây là plugin thêm API mới vào Exment.
 Hãy dùng khi muốn thêm chức năng không có trong [tài liệu tham khảo API](https://exment.net/reference/ja/webapi.html).
 

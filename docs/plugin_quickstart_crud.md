@@ -1,4 +1,4 @@
-## Plugin (CRUD page)
+# Plugin (CRUD page)
 Add your own CRUD page to Exment.  
 **Note: the plugin (CRUD) provides many features and functions. For details, see the [Plugin reference](/plugin_reference_crud).**  
 Note: the classes of the admin library are written with the namespace of Exment v7.0.0 or later ("ExmentAdminCore\Admin"). If you use v6.x or lower, read them as "Encore\Admin". For details, see [here](/update/v7_0_0).  

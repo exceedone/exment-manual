@@ -1,4 +1,4 @@
-## Plugin (Ansicht)
+# Plugin (Ansicht)
 Dieses Plugin fügt der Listenseite der benutzerdefinierten Daten eine Ansicht mit eigenem Design und eigenen Funktionen hinzu.
 Verwenden Sie es, wenn Sie Funktionen brauchen, die sich völlig von den Standardansichten (Listenansicht, Auswertungsansicht, Kalenderansicht) unterscheiden.
 

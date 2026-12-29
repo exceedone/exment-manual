@@ -124,7 +124,10 @@ MySQL·MariaDB 에서는 서버의 `local_infile` 을 ON 으로 해 주십시오
 
 ## 동작 환경
 ### 서버
-- PHP 8.2 이상(`^8.2.0`. Exment7.0.0에서는 쓰고 있는 Laravel12의 요건에 맞추어 PHP8.2 이상이 필요합니다)
+- PHP 8.2 이상(`^8.2.0`). Exment 7.0.0부터는 Laravel 12의 요건에 맞추어 PHP 8.2 이상이 필요합니다.
+    - <span class="red bold">PHP 8.2의 보안 지원은 2026년 12월 31일에 끝납니다.</span> PHP 8.3 이상(8.4 권장)으로 업데이트해 주십시오. Exment 7.3.x는 PHP 8.3·8.4에서 동작을 확인했습니다. 7.3.x는 PHP 8.5에서는 설치할 수 없습니다.
+    - PHP를 업데이트한 뒤에는 Exment 폴더에서 `composer install`을 실행하고, 화면이 표시되는지 확인해 주십시오.
+    - 앞으로 나올 메이저 버전에서는 PHP 8.3 이상이 필요해질 예정입니다. 서버를 새로 준비할 때는 PHP 8.3 이상을 선택해 주십시오.
 - Laravel12.X(Exment7.0.0부터 Laravel 버전이 12.X로 바뀌었습니다)
 - ※ Exment v6.x의 경우는 PHP 8.2, Laravel10.X입니다.
 - 데이터베이스: 다음 중 하나
@@ -140,9 +143,15 @@ MySQL·MariaDB 에서는 서버의 `local_infile` 을 ON 으로 해 주십시오
 
 ### 권장 설정
 
-- PHP 메모리 최대 허용값: 512MB
-- 파일 업로드 최댓값: 10MB
-- 타임아웃 시간: 180초
+| 항목 | 권장값 | php.ini의 이름 |
+| --- | --- | --- |
+| PHP 메모리 최대 허용값 | 512MB 이상 | `memory_limit` |
+| 한 번에 POST할 수 있는 최대 수 | 10000 이상 | `max_input_vars` |
+| 파일 업로드 최댓값 | 10MB(5MB 이상) | `upload_max_filesize`, `post_max_size` |
+| 한 번 저장할 때 보낼 수 있는 파일 수 | 100(PHP의 초깃값은 20) | `max_file_uploads` |
+| 타임아웃 시간 | 180초 | `max_execution_time` |
+
+바꾸는 방법은 [PHP 설정값 변경](/ko/additional_php_ini)을 보십시오.
 
 
 ## 시스템 요구 사항 확인

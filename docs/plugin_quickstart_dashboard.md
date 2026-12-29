@@ -1,4 +1,4 @@
-## Plugin (Dashboard)
+# Plugin (Dashboard)
 You can create a new screen on the Exment dashboard.  
 Use this when you want to use your own page as a dashboard item.  
 This page explains how to make a plugin (dashboard), with buttons for clocking in and out as the example.

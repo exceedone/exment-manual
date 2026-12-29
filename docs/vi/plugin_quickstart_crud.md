@@ -1,4 +1,4 @@
-## Plugin (trang CRUD)
+# Plugin (trang CRUD)
 Thêm trang CRUD riêng vào Exment.  
 **Lưu ý: plugin (CRUD) có sẵn rất nhiều chức năng và hàm. Chi tiết vui lòng xem [Tài liệu tham khảo plugin](/vi/plugin_reference_crud).**  
 Lưu ý: các class của thư viện màn hình quản trị được ghi theo namespace từ Exment v7.0.0 trở đi ("ExmentAdminCore\Admin"). Nếu bạn dùng v6.x trở về trước, hãy đọc thay bằng "Encore\Admin". Chi tiết vui lòng xem [tại đây](/update/v7_0_0).  
