@@ -16,6 +16,7 @@ Xserver と、さくらインターネットの手順を説明します。
 3. Web に公開されないフォルダーに、Exment をインストールする
 4. Exment の「public」フォルダーだけを、Web に公開する
 5. [インストール手順](/ja/quickstart)に従って、設定を完了する
+6. 決まった時間の処理（cron）を設定する
 
 ## レンタルサーバーで構築を行う際の注意点
 - Exment には、次の環境が必要です。
@@ -43,7 +44,16 @@ SSH、データベースの作成、Linux のコマンドなど、一般的な I
 
 **(1) MySQL データベースを作成する**
 
-あらかじめ、Exment 用の MySQL データベースを作成しておきます。
+あらかじめ、Exment 用の**空の** MySQL データベースを作成しておきます。サーバーパネルの「MySQL設定」で、データベースとユーザーを作り、ユーザーにデータベースのアクセス権を付けます。
+
+次の 4 つを控えておきます。手順 (6) のインストールの画面で入れます。
+
+| 控えるもの | 例 |
+|---|---|
+| ホスト名 | 「MySQL設定」に出ている名前 |
+| データベース名 | 作ったデータベースの名前 |
+| ユーザー名 | 作ったユーザーの名前 |
+| パスワード | ユーザーを作るときに決めたもの |
 
 **(2) コマンドで使う PHP のバージョンを、管理画面に合わせる**
 
@@ -61,28 +71,26 @@ Xserver では、管理画面で設定した PHP のバージョンと、SSH で
 3. SSH で Xserver に接続します。
 
 4. 次のコマンドで、Xserver にインストールされている PHP を確認します。  
-結果の中から、控えておいたバージョンの PHP のパスをコピーします。
+結果の中から、控えておいたバージョンの PHP のパスをコピーします。次の例の `8.3.x` は、実際に表示された番号に読みかえてください。
 
 ~~~ bash
 find /opt/php-*/bin -type f -name 'php'
 
-## /opt/php-8.2.9/bin/php ←今回の例ではこちら
+## /opt/php-8.3.x/bin/php ←今回の例ではこちら
 ~~~
 
 5. フォルダーを作成し、PHP へのシンボリックリンク（別の場所にあるファイルを指す、ショートカットのようなもの）を作成します。
 
 ~~~
-mkdir $HOME/bin
-ln -s /opt/php-8.2.9/bin/php $HOME/bin/php
+mkdir -p $HOME/bin
+ln -s /opt/php-8.3.x/bin/php $HOME/bin/php
 ~~~
 
-6. .bashrc ファイルを編集して、この PHP にパスを通します。
+6. .bashrc ファイルに 1 行足して、この PHP にパスを通します。
 
 ~~~ bash
-vi ~/.bashrc
-
-## 以下を最終行に記載し、「:wq!」で保存する
-export PATH=$HOME/bin:$PATH
+## ファイルの最後に 1 行足す
+echo 'export PATH=$HOME/bin:$PATH' >> ~/.bashrc
 
 ## 修正を反映させる
 source ~/.bashrc
@@ -103,7 +111,7 @@ curl -sS https://getcomposer.org/installer | php -- --install-dir=$HOME/bin/
 mv $HOME/bin/composer.phar $HOME/bin/composer
 ## 確認
 composer --version
-# Composer version 2.6.5 2023-10-06 10:11:52
+# 「Composer version 2.…」のように、版が表示されれば完了です
 ~~~
 
 **(4) Exment をインストールする**
@@ -133,14 +141,25 @@ mv $HOME/(ドメイン名)/public_html $HOME/(ドメイン名)/public_html_old
 ln -s $HOME/(ドメイン名)/laravel/exment/public $HOME/(ドメイン名)/public_html
 ~~~
 
+元のページに戻すときは、次のコマンドを実行します。1 行目で消えるのはリンクだけで、Exment のファイルは残ります。
+
+~~~ bash
+unlink $HOME/(ドメイン名)/public_html
+mv $HOME/(ドメイン名)/public_html_old $HOME/(ドメイン名)/public_html
+~~~
+
 **(6) インストールを進める**
 
 これで、Exment にアクセスする準備ができました。  
 [インストール手順](/ja/quickstart)に従って、設定を完了してください。  
+<span class="red bold">データベースの種類は「MariaDB」を選んでください。</span>Xserver のデータベースは MariaDB です。「MySQL」を選ぶと「お使いのデータベースはMariaDBですが…」と出て止まります。  
 ※v7.2.1 以降は、この URL で Exment が表示されます。`.env` の `ADMIN_ROUTE_PREFIX` に「admin」が設定されているサイト（以前のバージョンでインストールしたサイト）では、URL の末尾に「/admin」を付けてください。  
 
 
-#### コマンドと cron で使う PHP
+**(7) 決まった時間の処理（cron）を設定する**
+
+通知や自動バックアップは、cron を設定しないと動きません。インストールのあとで、必ず設定してください。
+
 Xserver では、Web で使われる PHP（管理画面の「PHP Ver.切替」で選択した PHP）と、SSH や cron で `php` を実行したときの PHP が<span class="red bold">異なります</span>。
 
 - SSH で `php` を実行すると、`~/bin/php`（上の手順でリンクした PHP）が動作します。リンクしていない場合は、サーバー標準の PHP（古いバージョンの場合があります）が動作します。
@@ -168,7 +187,7 @@ Xserver では、Web で使われる PHP（管理画面の「PHP Ver.切替」�
 PHP のバージョンを変更する場合は、次の手順で行ってください。
 
 - バージョンアップの作業中は、Exment にアクセスできなくなります。
-- 以下は、PHP7.4 から PHP8.2 へアップデートする場合の例です。
+- 以下は、PHP 8.2 から PHP 8.3 へ変更する場合の例です。
 - 環境や導入した時期、バージョンやインストールの方法によって、手順が異なる場合があります。
 
 1. Xserver の管理画面で、「PHP Ver.切替」をクリックします。  
@@ -186,27 +205,21 @@ PHP のバージョンを変更する場合は、次の手順で行ってくだ�
 php --version
 ~~~
 
-5. PHP へのシンボリックリンクを削除します。
-
-~~~
-unlink $HOME/bin/php
-~~~
-
-6. 「PHPバージョン切替」で選択したバージョンのパスを確認します。
+5. 「PHPバージョン切替」で選択したバージョンのパスを確認します。
 
 ~~~ bash
 find /opt/php-*/bin -type f -name 'php'
 
-## /opt/php-8.2.9/bin/php  ←今回の例ではこちら
+## /opt/php-8.3.x/bin/php  ←今回の例ではこちら
 ~~~
 
-7. 確認したパスへのシンボリックリンクを作成します。
+6. PHP へのシンボリックリンクを、確認したパスに付けかえます。
 
 ~~~
-ln -s /opt/php-8.2.9/bin/php $HOME/bin/php
+ln -sfn /opt/php-8.3.x/bin/php $HOME/bin/php
 ~~~
 
-8. PHP のバージョンを確認します。新しいバージョンになっていれば完了です。
+7. PHP のバージョンを確認します。新しいバージョンになっていれば完了です。cron に書いた PHP のパスも、新しいバージョンに変えてください。
 
 ~~~ 
 php --version
@@ -219,7 +232,16 @@ php --version
 
 **(1) MySQL データベースを作成する**
 
-あらかじめ、Exment 用の MySQL データベースを作成しておきます。
+あらかじめ、Exment 用の**空の** MySQL データベースを作成しておきます。コントロールパネルの「データベース」→「新規追加」で作ります（文字コードは utf8mb4）。
+
+次の 4 つを控えておきます。手順 (7) のインストールの画面で入れます。
+
+| 控えるもの | 例 |
+|---|---|
+| ホスト名 | 一覧に出ている `mysqlNNN.db.sakura.ne.jp` |
+| データベース名 | 作ったデータベースの名前 |
+| ユーザー名 | アカウント名 |
+| パスワード | データベースを作るときに決めたもの |
 
 **(2) 公開フォルダーを変更する**
 
@@ -244,14 +266,11 @@ chsh -s /usr/local/bin/bash
 # chsh: user information updated
 ~~~
 
-3. .bash_profile を編集します。
+3. .bash_profile に 1 行足します。
 
 ~~~ bash
-vi .bash_profile
-
-## 以下を記載し、「:wq!」で保存する
-PATH=$PATH:$HOME/bin:$HOME/usr/local/bin
-export PATH
+## ファイルの最後に 1 行足す
+echo 'export PATH=$PATH:$HOME/bin:$HOME/usr/local/bin' >> ~/.bash_profile
 ~~~
 
 4. いったん SSH の接続を切断し、再度 SSH で接続します。
@@ -266,7 +285,7 @@ curl -sS https://getcomposer.org/installer | php -- --install-dir=usr/local/bin/
 mv usr/local/bin/composer.phar usr/local/bin/composer
 ## 確認
 nice -n 20 composer --version
-# Composer version 2.6.5 2023-10-06 10:11:52
+# 「Composer version 2.…」のように、版が表示されれば完了です
 ~~~
 
 **(5) Exment をインストールする**
@@ -299,6 +318,9 @@ ln -s $HOME/laravel/exment/public $HOME/www/exment
 ※v7.2.1 以降は、この URL で Exment が表示されます。`.env` の `ADMIN_ROUTE_PREFIX` に「admin」が設定されているサイト（以前のバージョンでインストールしたサイト）では、URL の末尾に「/admin」を付けてください。  
 
 
+**(8) 決まった時間の処理（cron）を設定する**
+
+通知や自動バックアップは、cron を設定しないと動きません。[タスクスケジュール](/ja/additional_task_schedule)の「さくらインターネット」の例を見て、設定してください。
 
 #### PHPバージョンアップ時の対応
 PHP のバージョンを変更する場合は、次の手順で行ってください。
