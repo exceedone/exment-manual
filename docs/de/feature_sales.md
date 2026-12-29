@@ -82,7 +82,7 @@ Die eingegebenen Positionen sehen Sie auf der Seite „Verknüpfte Daten suchen�
 Mit `sales` in `EXMENT_FEATURES_LOCKED` der `.env` des Servers bleibt diese Funktion auf „Nicht verwenden“ und erscheint auch nicht im Bildschirm der Ersteinrichtung. Siehe [In der Einstellung des Servers festlegen](/de/feature?id=In-der-Einstellung-des-Servers-festlegen).
 
 ## Summen und Nummern: worauf zu achten ist
-Dies betrifft die Versionen bis v7.3.22. Bis die korrigierte Version erscheint, gehen Sie bitte wie folgt vor.
+Dies betrifft die Versionen bis v7.3.23. Bis die korrigierte Version erscheint, gehen Sie bitte wie folgt vor.
 
 - **Angebote, Aufträge, Lieferscheine und Rechnungen, bei denen nur die Summe von Hand eingegeben wurde und die keine Positionen (oder nur Positionen mit leeren oder 0 betragenden Beträgen) haben (seit v7.3.0):** Beim nächsten Speichern wird die Summe 0 (auch wenn nur die Bemerkung geändert wurde). Geben Sie zuerst eine Position ein: eine beliebige Bezeichnung (zum Beispiel „Pauschale“), Menge 1, die frühere Zwischensumme (ohne Steuer) als Einzelpreis und den früheren Steuersatz. Prüfen Sie dann die Summe (sie kann um 1 Yen abweichen). Die Summe als Einzelpreis mit dem Steuersatz „0 % (steuerfrei)“ geben Sie nur ein, wenn keine Steuer anfällt (sonst ist die Steuer auf dem gedruckten Dokument 0 und die Rechnung falsch).
 - **Dokumente mit Positionen, bei denen die Summe von Hand geändert wurde (seit v7.3.0):** Beim nächsten Speichern wird die Summe wieder auf den aus den Positionen berechneten Betrag gesetzt. Auf dem gedruckten Dokument und in der E-Mail steht schon vorher der berechnete Betrag. Geben Sie einen Rabatt oder Ähnliches als Position ein.
