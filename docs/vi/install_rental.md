@@ -16,6 +16,7 @@ Cả hai đều có trình tự chung giống nhau.
 3. Cài Exment vào thư mục không được công khai trên Web
 4. Chỉ công khai thư mục "public" của Exment trên Web
 5. Hoàn tất thiết lập theo [các bước cài đặt](/vi/quickstart)
+6. Thiết lập lịch tác vụ (cron)
 
 <figure class="dg" data-dg="rental_shape" role="group" aria-label="Cấu hình hoàn chỉnh trên máy chủ thuê">
 <div class="dg-row">
@@ -58,7 +59,16 @@ Trang này không viết về kiến thức IT chung như SSH, tạo cơ sở d�
 
 **(1) Tạo MySQL**
 
-Tạo trước MySQL cho Exment.
+Tạo trước một cơ sở dữ liệu MySQL **trống** cho Exment. Trong "MySQL設定" của bảng điều khiển máy chủ, hãy tạo cơ sở dữ liệu và người dùng, rồi cấp cho người dùng quyền truy cập cơ sở dữ liệu.
+
+Hãy ghi lại bốn thông tin sau. Bạn sẽ nhập chúng ở màn hình cài đặt trong bước (6).
+
+| Cần ghi lại | Ví dụ |
+|---|---|
+| Tên host | Tên hiển thị trong "MySQL設定" |
+| Tên cơ sở dữ liệu | Tên của cơ sở dữ liệu đã tạo |
+| Tên người dùng | Tên của người dùng đã tạo |
+| Mật khẩu | Mật khẩu đã đặt khi tạo người dùng |
 
 **(2) Đặt PHP dùng trong lệnh về cùng phiên bản với màn hình quản lý**
 
@@ -76,28 +86,29 @@ Sau đó chọn tên miền cần thiết lập.
 3. Kết nối tới Xserver bằng SSH.
 
 4. Dùng lệnh sau để tìm các PHP có trên Xserver.  
-Trong kết quả, hãy sao chép đường dẫn của PHP có phiên bản bạn đã ghi lại.
+Trong kết quả, hãy sao chép đường dẫn của PHP có phiên bản bạn đã ghi lại. Trong ví dụ dưới đây, hãy thay `8.3.x` bằng số thực tế hiển thị.
 
 ~~~ bash
 find /opt/php-*/bin -type f -name 'php'
 
-## /opt/php-8.2.9/bin/php ← trong ví dụ này là dòng này
+## /opt/php-8.3.x/bin/php ← trong ví dụ này là dòng này
 ~~~
 
 5. Tạo thư mục, rồi tạo symbolic link tới PHP (symbolic link giống như một lối tắt, trỏ tới tệp nằm ở nơi khác).
 
 ~~~
-mkdir $HOME/bin
-ln -s /opt/php-8.2.9/bin/php $HOME/bin/php
+mkdir -p $HOME/bin
+ln -s /opt/php-8.3.x/bin/php $HOME/bin/php
 ~~~
 
-6. Sửa tệp bashrc để thêm PHP này vào PATH.
+6. Thêm một dòng vào tệp .bashrc để đưa PHP này vào đường dẫn.
 
 ~~~ bash
-vi ~/.bashrc
+## Chỉ khi cuối tệp chưa có ký tự xuống dòng: thêm xuống dòng trước
+[ -z "$(tail -c1 ~/.bashrc)" ] || echo >> ~/.bashrc
 
-## Ghi dòng dưới đây vào dòng cuối cùng, rồi lưu bằng ":wq!"
-export PATH=$HOME/bin:$PATH
+## Thêm một dòng vào cuối tệp
+echo 'export PATH=$HOME/bin:$PATH' >> ~/.bashrc
 
 ## Áp dụng thay đổi
 source ~/.bashrc
@@ -118,7 +129,7 @@ curl -sS https://getcomposer.org/installer | php -- --install-dir=$HOME/bin/
 mv $HOME/bin/composer.phar $HOME/bin/composer
 ## Kiểm tra
 composer --version
-# Composer version 2.6.5 2023-10-06 10:11:52
+# Nếu phiên bản hiển thị, chẳng hạn "Composer version 2.…", là đã xong
 ~~~
 
 **(4) Cài Exment**
@@ -148,14 +159,25 @@ mv $HOME/(tên miền)/public_html $HOME/(tên miền)/public_html_old
 ln -s $HOME/(tên miền)/laravel/exment/public $HOME/(tên miền)/public_html
 ~~~
 
+Để trở lại trang cũ, hãy chạy các lệnh dưới đây. Dòng đầu chỉ xóa liên kết; các tệp của Exment vẫn còn.
+
+~~~ bash
+unlink $HOME/(tên miền)/public_html
+mv $HOME/(tên miền)/public_html_old $HOME/(tên miền)/public_html
+~~~
+
 **(6) Tiếp tục cài đặt**
 
 Đến đây đã sẵn sàng để mở Exment.  
 Hãy hoàn tất thiết lập theo [các bước cài đặt](/vi/quickstart).  
+<span class="red bold">Hãy chọn "MariaDB" làm cơ sở dữ liệu.</span> Cơ sở dữ liệu của Xserver là MariaDB; chọn "MySQL" sẽ dừng với thông báo "Cơ sở dữ liệu của bạn là MariaDB nhưng bạn đã chọn MySQL...".  
 ※ Từ v7.2.1 trở đi, Exment mở ở chính URL này. Với site có "admin" ở `ADMIN_ROUTE_PREFIX` trong `.env` (site đã cài bằng phiên bản trước), hãy thêm "/admin" vào cuối URL.  
 
 
-#### PHP dùng cho lệnh và cron
+**(7) Thiết lập lịch tác vụ (cron)**
+
+Nếu không thiết lập cron, thông báo và sao lưu tự động sẽ không hoạt động. Hãy nhớ thiết lập sau khi cài đặt.
+
 Trên Xserver, PHP của Web (PHP đã chọn ở "PHP Ver.切替" trên màn hình quản lý) và PHP khi gõ `php` trong SSH hoặc cron là <span class="red bold">khác nhau</span>.
 
 - Khi gõ `php` trong SSH, `~/bin/php` (PHP đã liên kết ở trên) sẽ chạy. Nếu chưa liên kết, PHP mặc định của máy chủ (có thể là phiên bản cũ) sẽ chạy.
@@ -183,7 +205,7 @@ Với hàng đợi ([thực thi trễ xử lý thông báo](/vi/additional_queue
 Khi đổi phiên bản PHP, hãy làm theo các bước sau.
 
 - Trong lúc nâng phiên bản, không truy cập được Exment.
-- Ví dụ dưới đây là các bước cập nhật từ PHP7.4 lên PHP8.2.
+- Ví dụ dưới đây là trường hợp đổi từ PHP 8.2 sang PHP 8.3.
 - Tùy môi trường, thời điểm cài, phiên bản và cách cài đặt mà các bước có thể khác.
 
 1. Ở màn hình quản lý của Xserver, bấm "PHP Ver.切替".  
@@ -201,27 +223,21 @@ Sau đó chọn tên miền cần thiết lập.
 php --version
 ~~~
 
-5. Gỡ symbolic link tới PHP.
-
-~~~
-unlink $HOME/bin/php
-~~~
-
-6. Tìm đường dẫn của phiên bản đã chọn ở "PHPバージョン切替".
+5. Tìm đường dẫn của phiên bản đã chọn ở "PHPバージョン切替".
 
 ~~~ bash
 find /opt/php-*/bin -type f -name 'php'
 
-## /opt/php-8.2.9/bin/php  ← trong ví dụ này là dòng này
+## /opt/php-8.3.x/bin/php  ← trong ví dụ này là dòng này
 ~~~
 
-7. Tạo symbolic link tới đường dẫn vừa tìm được.
+6. Đổi symbolic link tới PHP sang đường dẫn vừa tìm được.
 
 ~~~
-ln -s /opt/php-8.2.9/bin/php $HOME/bin/php
+ln -sfn /opt/php-8.3.x/bin/php $HOME/bin/php
 ~~~
 
-8. Kiểm tra phiên bản PHP. Nếu là phiên bản mới thì đã thành công.
+7. Kiểm tra phiên bản PHP. Nếu là phiên bản mới thì đã xong. Hãy đổi cả đường dẫn PHP ghi trong cron sang phiên bản mới.
 
 ~~~ 
 php --version
@@ -234,7 +250,16 @@ Vì vậy, hãy chạy kèm "nice -n 20", ví dụ "nice -n 20 composer".
 
 **(1) Tạo MySQL**
 
-Tạo trước MySQL cho Exment.
+Tạo trước một cơ sở dữ liệu MySQL **trống** cho Exment. Trong bảng điều khiển, mở phần cơ sở dữ liệu và thêm mới (bộ ký tự utf8mb4).
+
+Hãy ghi lại bốn thông tin sau. Bạn sẽ nhập chúng ở màn hình cài đặt trong bước (7).
+
+| Cần ghi lại | Ví dụ |
+|---|---|
+| Tên host | `mysqlNNN.db.sakura.ne.jp` hiển thị trong danh sách |
+| Tên cơ sở dữ liệu | Tên của cơ sở dữ liệu đã tạo |
+| Tên người dùng | Tên tài khoản |
+| Mật khẩu | Mật khẩu đã đặt khi tạo cơ sở dữ liệu |
 
 **(2) Đổi thư mục công khai**
 
@@ -259,14 +284,17 @@ chsh -s /usr/local/bin/bash
 # chsh: user information updated
 ~~~
 
-3. Sửa .bash_profile.
+3. Thêm một dòng vào .bash_profile.
 
 ~~~ bash
-vi .bash_profile
+## Chỉ khi chưa có .bash_profile: tạo tệp trước (để .profile vẫn được đọc)
+[ -f ~/.bash_profile ] || echo '[ -f ~/.profile ] && . ~/.profile' > ~/.bash_profile
 
-## Ghi các dòng dưới đây, rồi lưu bằng ":wq!"
-PATH=$PATH:$HOME/bin:$HOME/usr/local/bin
-export PATH
+## Chỉ khi cuối tệp chưa có ký tự xuống dòng: thêm xuống dòng trước
+[ -z "$(tail -c1 ~/.bash_profile)" ] || echo >> ~/.bash_profile
+
+## Thêm một dòng vào cuối tệp
+echo 'export PATH=$PATH:$HOME/bin:$HOME/usr/local/bin' >> ~/.bash_profile
 ~~~
 
 4. Ngắt SSH một lần, rồi kết nối lại bằng SSH.
@@ -281,7 +309,7 @@ curl -sS https://getcomposer.org/installer | php -- --install-dir=usr/local/bin/
 mv usr/local/bin/composer.phar usr/local/bin/composer
 ## Kiểm tra
 nice -n 20 composer --version
-# Composer version 2.6.5 2023-10-06 10:11:52
+# Nếu phiên bản hiển thị, chẳng hạn "Composer version 2.…", là đã xong
 ~~~
 
 **(5) Cài Exment**
@@ -314,6 +342,10 @@ Hãy hoàn tất thiết lập theo [các bước cài đặt](/vi/quickstart).
 ※ Từ v7.2.1 trở đi, Exment mở ở chính URL này. Với site có "admin" ở `ADMIN_ROUTE_PREFIX` trong `.env` (site đã cài bằng phiên bản trước), hãy thêm "/admin" vào cuối URL.  
 
 
+
+**(8) Thiết lập lịch tác vụ (cron)**
+
+Nếu không thiết lập cron, thông báo và sao lưu tự động sẽ không hoạt động. Hãy thiết lập theo ví dụ của "Sakura Internet" ở trang [Task schedule](/vi/additional_task_schedule).
 
 #### Việc cần làm khi nâng phiên bản PHP
 Khi đổi phiên bản PHP, hãy làm theo các bước sau.

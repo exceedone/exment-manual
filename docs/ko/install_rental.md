@@ -16,6 +16,7 @@ Xserver와 사쿠라 인터넷의 절차를 설명합니다.
 3. 웹에 공개되지 않는 폴더에 Exment를 설치한다
 4. Exment의 "public" 폴더만 웹에 공개한다
 5. [설치 절차](/ko/quickstart)대로 설정을 마친다
+6. 작업 스케줄(cron)을 설정한다
 
 <figure class="dg" data-dg="rental_shape" role="group" aria-label="임대 서버에 설치했을 때의 완성 모습">
 <div class="dg-row">
@@ -58,7 +59,16 @@ SSH, 데이터베이스 생성, Linux 명령 등 일반적인 IT 지식은 다�
 
 **(1) MySQL을 만든다**
 
-미리 Exment용 MySQL을 만들어 둡니다.
+미리 Exment용 **빈** MySQL 데이터베이스를 만들어 둡니다. 서버 패널의 "MySQL設定"에서 데이터베이스와 사용자를 만들고, 사용자에게 데이터베이스 접근 권한을 줍니다.
+
+다음 네 가지를 메모해 둡니다. 절차 (6)의 설치 화면에서 입력합니다.
+
+| 메모할 것 | 예 |
+|---|---|
+| 호스트 이름 | "MySQL設定"에 표시된 이름 |
+| 데이터베이스 이름 | 만든 데이터베이스의 이름 |
+| 사용자 이름 | 만든 사용자의 이름 |
+| 비밀번호 | 사용자를 만들 때 정한 것 |
 
 **(2) 명령에서 쓰는 PHP를 관리 화면과 같은 버전으로 맞춘다**
 
@@ -76,28 +86,29 @@ Xserver에서는 관리 화면에서 설정하는 PHP와, SSH로 접속하여 �
 3. Xserver에 SSH로 접속합니다.
 
 4. 다음 명령으로 Xserver에 들어 있는 PHP를 조사합니다.  
-결과 중에서 메모한 버전의 PHP 경로를 복사합니다.
+결과 중에서 메모한 버전의 PHP 경로를 복사합니다. 다음 예의 `8.3.x`는 실제로 표시된 번호로 바꾸어 읽으십시오.
 
 ~~~ bash
 find /opt/php-*/bin -type f -name 'php'
 
-## /opt/php-8.2.9/bin/php ←이번 예에서는 이것
+## /opt/php-8.3.x/bin/php ←이번 예에서는 이것
 ~~~
 
 5. 폴더를 만들고, PHP로 가는 심볼릭 링크(다른 곳에 있는 파일을 가리키는 지름길 같은 것)를 만듭니다.
 
 ~~~
-mkdir $HOME/bin
-ln -s /opt/php-8.2.9/bin/php $HOME/bin/php
+mkdir -p $HOME/bin
+ln -s /opt/php-8.3.x/bin/php $HOME/bin/php
 ~~~
 
-6. bashrc 파일을 고쳐서 이 PHP에 경로를 지정합니다.
+6. .bashrc 파일에 한 줄을 추가하여 이 PHP를 경로에 넣습니다.
 
 ~~~ bash
-vi ~/.bashrc
+## 파일 끝에 줄바꿈이 없을 때만 먼저 줄바꿈을 넣는다
+[ -z "$(tail -c1 ~/.bashrc)" ] || echo >> ~/.bashrc
 
-## 아래 내용을 마지막 줄에 적고 ":wq!"로 저장한다
-export PATH=$HOME/bin:$PATH
+## 파일 끝에 한 줄을 추가한다
+echo 'export PATH=$HOME/bin:$PATH' >> ~/.bashrc
 
 ## 수정 내용을 반영한다
 source ~/.bashrc
@@ -118,7 +129,7 @@ curl -sS https://getcomposer.org/installer | php -- --install-dir=$HOME/bin/
 mv $HOME/bin/composer.phar $HOME/bin/composer
 ## 확인
 composer --version
-# Composer version 2.6.5 2023-10-06 10:11:52
+# "Composer version 2.…"처럼 버전이 표시되면 완료입니다
 ~~~
 
 **(4) Exment를 설치한다**
@@ -148,14 +159,25 @@ mv $HOME/(도메인 이름)/public_html $HOME/(도메인 이름)/public_html_old
 ln -s $HOME/(도메인 이름)/laravel/exment/public $HOME/(도메인 이름)/public_html
 ~~~
 
+원래 페이지로 되돌리려면 다음 명령을 실행합니다. 첫 줄에서 지워지는 것은 링크뿐이며 Exment 파일은 남습니다.
+
+~~~ bash
+unlink $HOME/(도메인 이름)/public_html
+mv $HOME/(도메인 이름)/public_html_old $HOME/(도메인 이름)/public_html
+~~~
+
 **(6) 설치를 진행한다**
 
 이제 Exment를 열 준비가 되었습니다.  
 [설치 절차](/ko/quickstart)대로 설정을 마치십시오.  
+<span class="red bold">데이터베이스 종류는 "MariaDB"를 선택하십시오.</span> Xserver의 데이터베이스는 MariaDB입니다. "MySQL"을 선택하면 "사용 중인 데이터베이스는 MariaDB인데 MySQL을 선택했습니다…"라고 표시되며 멈춥니다.  
 ※ v7.2.1 이후에는 이 URL로 Exment가 열립니다. `.env`의 `ADMIN_ROUTE_PREFIX`에 "admin"이 있는 사이트(이전 버전에서 설치한 사이트)는 URL 끝에 "/admin"을 붙이십시오.  
 
 
-#### 명령과 cron에서 쓰는 PHP
+**(7) 작업 스케줄(cron)을 설정한다**
+
+알림과 자동 백업은 cron을 설정하지 않으면 동작하지 않습니다. 설치한 뒤 반드시 설정하십시오.
+
 Xserver에서는 웹(관리 화면의 "PHP Ver.切替"에서 선택한 PHP)과, SSH나 cron에서 `php`라고 입력했을 때의 PHP가 <span class="red bold">다릅니다</span>.
 
 - SSH에서 `php`라고 입력하면 `~/bin/php`(위에서 링크한 PHP)가 동작합니다. 링크하지 않았을 때는 서버의 표준 PHP(오래된 버전일 수 있습니다)가 동작합니다.
@@ -183,7 +205,7 @@ Xserver에서는 웹(관리 화면의 "PHP Ver.切替"에서 선택한 PHP)과, 
 PHP 버전을 바꿀 때는 다음 절차로 진행하십시오.
 
 - 버전을 올리는 작업 중에는 Exment에 접속할 수 없습니다.
-- 아래 예는 PHP7.4에서 PHP8.2로 업데이트하는 절차입니다.
+- 아래 예는 PHP 8.2에서 PHP 8.3으로 변경하는 경우입니다.
 - 환경, 도입한 시기, 버전, 설치 방법에 따라 절차가 다른 경우가 있습니다.
 
 1. Xserver 관리 화면에서 "PHP Ver.切替"(PHP 버전 전환)를 클릭합니다.  
@@ -201,27 +223,21 @@ PHP 버전을 바꿀 때는 다음 절차로 진행하십시오.
 php --version
 ~~~
 
-5. PHP로 가는 심볼릭 링크를 해제합니다.
-
-~~~
-unlink $HOME/bin/php
-~~~
-
-6. "PHPバージョン切替"(PHP 버전 전환)에서 선택한 버전의 경로를 조사합니다.
+5. "PHPバージョン切替"(PHP 버전 전환)에서 선택한 버전의 경로를 조사합니다.
 
 ~~~ bash
 find /opt/php-*/bin -type f -name 'php'
 
-## /opt/php-8.2.9/bin/php  ←이번 예에서는 이것
+## /opt/php-8.3.x/bin/php  ←이번 예에서는 이것
 ~~~
 
-7. 조사한 경로로 심볼릭 링크를 만듭니다.
+6. PHP로 가는 심볼릭 링크를 조사한 경로로 바꿉니다.
 
 ~~~
-ln -s /opt/php-8.2.9/bin/php $HOME/bin/php
+ln -sfn /opt/php-8.3.x/bin/php $HOME/bin/php
 ~~~
 
-8. PHP 버전을 확인합니다. 새 버전으로 되어 있으면 성공입니다.
+7. PHP 버전을 확인합니다. 새 버전으로 되어 있으면 완료입니다. cron에 적은 PHP 경로도 새 버전으로 바꾸십시오.
 
 ~~~ 
 php --version
@@ -234,7 +250,16 @@ php --version
 
 **(1) MySQL을 만든다**
 
-미리 Exment용 MySQL을 만들어 둡니다.
+미리 Exment용 **빈** MySQL 데이터베이스를 만들어 둡니다. 컨트롤 패널의 데이터베이스에서 새로 추가합니다(문자 코드 utf8mb4).
+
+다음 네 가지를 메모해 둡니다. 절차 (7)의 설치 화면에서 입력합니다.
+
+| 메모할 것 | 예 |
+|---|---|
+| 호스트 이름 | 목록에 표시된 `mysqlNNN.db.sakura.ne.jp` |
+| 데이터베이스 이름 | 만든 데이터베이스의 이름 |
+| 사용자 이름 | 계정 이름 |
+| 비밀번호 | 데이터베이스를 만들 때 정한 것 |
 
 **(2) 공개할 폴더를 바꾼다**
 
@@ -259,14 +284,17 @@ chsh -s /usr/local/bin/bash
 # chsh: user information updated
 ~~~
 
-3. .bash_profile을 고칩니다.
+3. .bash_profile에 한 줄을 추가합니다.
 
 ~~~ bash
-vi .bash_profile
+## .bash_profile이 없을 때만 먼저 만든다(.profile도 계속 읽히도록)
+[ -f ~/.bash_profile ] || echo '[ -f ~/.profile ] && . ~/.profile' > ~/.bash_profile
 
-## 아래 내용을 적고 ":wq!"로 저장한다
-PATH=$PATH:$HOME/bin:$HOME/usr/local/bin
-export PATH
+## 파일 끝에 줄바꿈이 없을 때만 먼저 줄바꿈을 넣는다
+[ -z "$(tail -c1 ~/.bash_profile)" ] || echo >> ~/.bash_profile
+
+## 파일 끝에 한 줄을 추가한다
+echo 'export PATH=$PATH:$HOME/bin:$HOME/usr/local/bin' >> ~/.bash_profile
 ~~~
 
 4. 한 번 SSH를 끊고 다시 SSH로 접속합니다.
@@ -281,7 +309,7 @@ curl -sS https://getcomposer.org/installer | php -- --install-dir=usr/local/bin/
 mv usr/local/bin/composer.phar usr/local/bin/composer
 ## 확인
 nice -n 20 composer --version
-# Composer version 2.6.5 2023-10-06 10:11:52
+# "Composer version 2.…"처럼 버전이 표시되면 완료입니다
 ~~~
 
 **(5) Exment를 설치한다**
@@ -314,6 +342,10 @@ ln -s $HOME/laravel/exment/public $HOME/www/exment
 ※ v7.2.1 이후에는 이 URL로 Exment가 열립니다. `.env`의 `ADMIN_ROUTE_PREFIX`에 "admin"이 있는 사이트(이전 버전에서 설치한 사이트)는 URL 끝에 "/admin"을 붙이십시오.  
 
 
+
+**(8) 작업 스케줄(cron)을 설정한다**
+
+알림과 자동 백업은 cron을 설정하지 않으면 동작하지 않습니다. [작업 스케줄](/ko/additional_task_schedule)의 "사쿠라 인터넷" 예를 보고 설정하십시오.
 
 #### PHP 버전을 올릴 때의 대응
 PHP 버전을 바꿀 때는 다음 절차로 진행하십시오.

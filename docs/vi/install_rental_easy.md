@@ -6,23 +6,24 @@ Cách cài Exment lên máy chủ thuê (Xserver, Sakura Internet, v.v.) chỉ b
 ## Cần có
 - PHP 8.2 đến 8.4 (chọn trong trang quản lý máy chủ)
     - Từ v7.3.3, phần kiểm tra máy chủ hiện ⚠ (vẫn cài tiếp được) khi hỗ trợ bảo mật của PHP sẽ kết thúc trong vòng 120 ngày hoặc đã kết thúc. Hỗ trợ bảo mật của PHP 8.2 kết thúc ngày 2026-12-31: nếu máy chủ có, hãy chọn 8.3 trở lên.
-- Một cơ sở dữ liệu **trống**: MySQL 8.0 trở lên, hoặc MariaDB 10.11 trở lên
+- Một cơ sở dữ liệu **trống**: MySQL 8.0 trở lên, hoặc MariaDB 10.11 trở lên (cách tạo: xem [Lưu ý theo máy chủ](/vi/install_rental_easy?id=lưu-ý-theo-máy-chủ) ở dưới)
 - FTP, hoặc trình quản lý tệp của máy chủ (để tải lên và mở tệp)
 - Khoảng 400 MB dung lượng trống
 
 ## Các bước
 1. Tải [exment-installer.zip](https://exment.net/downloads/installer/exment-installer.zip), giải nén và lấy tệp `exment-installer.php`.
-    SHA-256 của tệp zip được ghi trong [exment-installer.zip.sha256](https://exment.net/downloads/installer/exment-installer.zip.sha256) (hiện tại là `9954da9ff53685451ac2b9376063fd92fc6b5559bc9e010048ddde72b884e5f1`).
+    SHA-256 của tệp zip được ghi trong [exment-installer.zip.sha256](https://exment.net/downloads/installer/exment-installer.zip.sha256).
 2. Tải `exment-installer.php` lên thư mục muốn đặt Exment.
     - Dùng ở gốc tên miền: `public_html` (Sakura là `www`)
     - Dùng trong một thư mục: `public_html/exment`, v.v. Hãy dùng **thư mục trống**.
 3. Mở bằng trình duyệt (ví dụ `https://example.com/exment-installer.php`).
 4. **Nhập khóa.** Trình cài đặt tạo tệp `exment-installer-key.php` trong cùng thư mục. Mở tệp này bằng FTP hoặc trình quản lý tệp và nhập phần sau `KEY:`.  
-   Tệp này không hiện gì khi mở bằng trình duyệt: chỉ người xem được tệp (chủ máy chủ) mới tiếp tục được.
+   <span class="red bold">Tệp này không hiện gì khi mở bằng trình duyệt.</span> Nhờ vậy chỉ người xem được tệp (chủ máy chủ) mới tiếp tục được.
 5. Xem phần **kiểm tra máy chủ**. Nếu có ✗, hãy sửa theo hướng dẫn và nhấn "Kiểm tra lại" (phiên bản PHP, memory_limit, v.v.). ⚠ không chặn việc cài đặt.
 6. Nhấn "Tải xuống". Trình cài đặt tải Exment từ exment.net, kiểm tra nội dung (sha256), giải nén và đặt tệp. Mất vài phút. Nếu bị dừng giữa chừng, hãy mở lại trang và nhấn "Tiếp tục": nó sẽ tiếp tục từ chỗ đã dừng.
 7. **Cơ sở dữ liệu**: tạo cơ sở dữ liệu theo hướng dẫn trên trang và nhấn "Kiểm tra kết nối". Các giá trị không được lưu.
-8. Nhấn "Đến trình cài đặt của Exment". Trình cài đặt tự xóa (cả khóa và tệp làm việc) rồi mở trình cài đặt của Exment. Sau đó làm theo [các bước cài đặt](/vi/quickstart_easy).
+8. Nhấn "Đến trình cài đặt của Exment". Trình cài đặt tự xóa (cả khóa và tệp làm việc) rồi mở trình cài đặt của Exment. Sau đó làm theo [các bước cài đặt](/vi/quickstart_easy).  
+    <span class="red bold">Với Xserver, hãy chọn "MariaDB" làm cơ sở dữ liệu.</span>
 
 ## Nơi đặt Exment
 - Bản thân Exment được đặt trong thư mục **không công khai trên web** (ví dụ `exment` cạnh `public_html`; với `public_html/t721` là `exment_t721`).
@@ -49,6 +50,14 @@ Cách cài Exment lên máy chủ thuê (Xserver, Sakura Internet, v.v.) chỉ b
 
 ## Khi không thành công
 - **"Bản phát hành này cần PHP 8.x trở lên"**: nâng phiên bản PHP trong trang quản lý, mở lại trang và nhấn "Tiếp tục".
+- **Phần kiểm tra máy chủ hiện ⚠**: vẫn cài được, nhưng nên xử lý như sau để yên tâm hơn.
+
+    | Dòng có ⚠ | Nếu để nguyên | Cách xử lý |
+    |---|---|---|
+    | Hỗ trợ bảo mật của PHP | Các bản sửa lỗi bảo mật cho PHP không còn được cung cấp | Chọn phiên bản PHP mới hơn trong trang quản lý máy chủ |
+    | Phần mở rộng nên có | Không dùng được một số chức năng (đa ngôn ngữ, tính toán, mã hóa, v.v.) | Bật trong trang quản lý máy chủ |
+    | Bộ nhớ (memory_limit) | Khi xử lý dữ liệu lớn, quá trình có thể dừng giữa chừng | Đặt từ 256M trở lên (khuyến nghị 512M) |
+
 - **Nhập sai khóa quá nhiều lần**: đợi khoảng 10 phút rồi nhập lại.
 - **Muốn làm lại từ đầu**: nhấn "Làm lại từ đầu" ở cuối trang (các tệp Exment đã đặt cũng bị xóa).
 - Với lỗi khác, xem [Lỗi khi cài đặt](/vi/install_error).

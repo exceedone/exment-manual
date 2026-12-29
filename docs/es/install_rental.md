@@ -16,6 +16,7 @@ En los dos casos, el proceso general es el mismo.
 3. Instalar Exment en una carpeta que no se publica en la web
 4. Publicar en la web solo la carpeta «public» de Exment
 5. Terminar la configuración siguiendo los [Pasos de la instalación](/es/quickstart)
+6. Configurar la programación de tareas (cron)
 
 <figure class="dg" data-dg="rental_shape" role="group" aria-label="Cómo queda en un servidor de alquiler">
 <div class="dg-row">
@@ -58,7 +59,16 @@ No explica conocimientos generales de informática, como SSH, la creación de ba
 
 **(1) Crear el MySQL**
 
-Cree antes el MySQL para Exment.
+Cree antes una base de datos MySQL **vacía** para Exment. En «MySQL設定» del panel del servidor, cree una base de datos y un usuario, y dé al usuario acceso a la base de datos.
+
+Anote estos cuatro datos. Los introducirá en la pantalla de instalación, en el paso (6).
+
+| Qué anotar | Ejemplo |
+|---|---|
+| Host | El nombre que aparece en «MySQL設定» |
+| Nombre de la base de datos | El nombre de la base de datos creada |
+| Nombre de usuario | El nombre del usuario creado |
+| Contraseña | La que eligió al crear el usuario |
 
 **(2) Poner en los comandos la misma versión de PHP que en el panel de administración**
 
@@ -76,28 +86,29 @@ Después, elija el dominio.
 3. Conéctese a Xserver por SSH.
 
 4. Busque con el siguiente comando los PHP instalados en Xserver.  
-Copie del resultado la ruta del PHP de la versión que ha anotado.
+Copie del resultado la ruta del PHP de la versión que ha anotado. En el ejemplo siguiente, sustituya `8.3.x` por el número que aparezca realmente.
 
 ~~~ bash
 find /opt/php-*/bin -type f -name 'php'
 
-## /opt/php-8.2.9/bin/php ←en este ejemplo, esta
+## /opt/php-8.3.x/bin/php ←en este ejemplo, esta
 ~~~
 
 5. Cree una carpeta y cree un enlace simbólico a PHP (algo parecido a un atajo que apunta a un archivo que está en otro lugar).
 
 ~~~
-mkdir $HOME/bin
-ln -s /opt/php-8.2.9/bin/php $HOME/bin/php
+mkdir -p $HOME/bin
+ln -s /opt/php-8.3.x/bin/php $HOME/bin/php
 ~~~
 
-6. Modifique el archivo bashrc para añadir este PHP al PATH.
+6. Añada una línea al archivo .bashrc para incluir este PHP en la ruta.
 
 ~~~ bash
-vi ~/.bashrc
+## Solo si el archivo no termina con un salto de línea: añadirlo primero
+[ -z "$(tail -c1 ~/.bashrc)" ] || echo >> ~/.bashrc
 
-## Escriba lo siguiente en la última línea y guarde con «:wq!»
-export PATH=$HOME/bin:$PATH
+## Añadir una línea al final del archivo
+echo 'export PATH=$HOME/bin:$PATH' >> ~/.bashrc
 
 ## Aplicar el cambio
 source ~/.bashrc
@@ -118,7 +129,7 @@ curl -sS https://getcomposer.org/installer | php -- --install-dir=$HOME/bin/
 mv $HOME/bin/composer.phar $HOME/bin/composer
 ## Comprobar
 composer --version
-# Composer version 2.6.5 2023-10-06 10:11:52
+# Si aparece la versión, como «Composer version 2.…», ha terminado
 ~~~
 
 **(4) Instalar Exment**
@@ -148,14 +159,25 @@ mv $HOME/(nombre del dominio)/public_html $HOME/(nombre del dominio)/public_html
 ln -s $HOME/(nombre del dominio)/laravel/exment/public $HOME/(nombre del dominio)/public_html
 ~~~
 
+Para volver a las páginas anteriores, ejecute los comandos siguientes. La primera línea solo elimina el enlace; los archivos de Exment se conservan.
+
+~~~ bash
+unlink $HOME/(nombre del dominio)/public_html
+mv $HOME/(nombre del dominio)/public_html_old $HOME/(nombre del dominio)/public_html
+~~~
+
 **(6) Continuar con la instalación**
 
 Con esto ya está todo listo para abrir Exment.  
 Termine la configuración siguiendo los [Pasos de la instalación](/es/quickstart).  
+<span class="red bold">Elija «MariaDB» como base de datos.</span> Las bases de datos de Xserver son MariaDB; con «MySQL» se detiene con «Su base de datos es MariaDB, pero ha seleccionado MySQL...».  
 ※ Desde la v7.2.1, Exment se abre en esta URL. En los sitios que tienen «admin» en `ADMIN_ROUTE_PREFIX` de `.env` (sitios instalados con una versión anterior), añada «/admin» al final de la URL.  
 
 
-#### PHP que usan los comandos y cron
+**(7) Configurar la programación de tareas (cron)**
+
+Sin cron no funcionan las notificaciones ni las copias de seguridad automáticas. Configúrelo siempre después de la instalación.
+
 En Xserver, el PHP de la web (el elegido en «PHP Ver.切替» del panel de administración) y el PHP que se ejecuta al escribir `php` por SSH o en cron <span class="red bold">son distintos</span>.
 
 - Al escribir `php` por SSH, se ejecuta `~/bin/php` (el PHP enlazado arriba). Si no lo ha enlazado, se ejecuta el PHP estándar del servidor (puede ser una versión antigua).
@@ -183,7 +205,7 @@ Para la cola ([Ejecución diferida de las notificaciones](/es/additional_queue))
 Para cambiar la versión de PHP, siga estos pasos.
 
 - Durante el cambio de versión no se puede acceder a Exment.
-- El ejemplo de abajo son los pasos para actualizar de PHP7.4 a PHP8.2.
+- El ejemplo de abajo muestra el cambio de PHP 8.2 a PHP 8.3.
 - Los pasos pueden ser distintos según el entorno, el momento en que se instaló, la versión y la forma de instalación.
 
 1. En el panel de administración de Xserver, haga clic en «PHP Ver.切替» (cambio de versión de PHP).  
@@ -201,27 +223,21 @@ Después, elija el dominio.
 php --version
 ~~~
 
-5. Quite el enlace simbólico a PHP.
-
-~~~
-unlink $HOME/bin/php
-~~~
-
-6. Busque la ruta de la versión elegida en «PHPバージョン切替» (cambio de versión de PHP).
+5. Busque la ruta de la versión elegida en «PHPバージョン切替» (cambio de versión de PHP).
 
 ~~~ bash
 find /opt/php-*/bin -type f -name 'php'
 
-## /opt/php-8.2.9/bin/php  ←en este ejemplo, esta
+## /opt/php-8.3.x/bin/php  ←en este ejemplo, esta
 ~~~
 
-7. Cree el enlace simbólico a la ruta encontrada.
+6. Haga que el enlace simbólico a PHP apunte a la ruta encontrada.
 
 ~~~
-ln -s /opt/php-8.2.9/bin/php $HOME/bin/php
+ln -sfn /opt/php-8.3.x/bin/php $HOME/bin/php
 ~~~
 
-8. Compruebe la versión de PHP. Si es la versión nueva, ha salido bien.
+7. Compruebe la versión de PHP. Si es la versión nueva, ha terminado. Cambie también a la versión nueva la ruta de PHP escrita en cron.
 
 ~~~ 
 php --version
@@ -234,7 +250,16 @@ Por eso se ejecuta con «nice -n 20» delante, como «nice -n 20 composer».
 
 **(1) Crear el MySQL**
 
-Cree antes el MySQL para Exment.
+Cree antes una base de datos MySQL **vacía** para Exment. En el panel de control, abra las bases de datos y añada una (juego de caracteres utf8mb4).
+
+Anote estos cuatro datos. Los introducirá en la pantalla de instalación, en el paso (7).
+
+| Qué anotar | Ejemplo |
+|---|---|
+| Host | El `mysqlNNN.db.sakura.ne.jp` que aparece en la lista |
+| Nombre de la base de datos | El nombre de la base de datos creada |
+| Nombre de usuario | El nombre de su cuenta |
+| Contraseña | La que eligió al crear la base de datos |
 
 **(2) Cambiar la carpeta que se publica**
 
@@ -259,14 +284,17 @@ chsh -s /usr/local/bin/bash
 # chsh: user information updated
 ~~~
 
-3. Modifique .bash_profile.
+3. Añada una línea a .bash_profile.
 
 ~~~ bash
-vi .bash_profile
+## Solo si .bash_profile no existe: crearlo primero (para que .profile se siga leyendo)
+[ -f ~/.bash_profile ] || echo '[ -f ~/.profile ] && . ~/.profile' > ~/.bash_profile
 
-## Escriba lo siguiente y guarde con «:wq!»
-PATH=$PATH:$HOME/bin:$HOME/usr/local/bin
-export PATH
+## Solo si el archivo no termina con un salto de línea: añadirlo primero
+[ -z "$(tail -c1 ~/.bash_profile)" ] || echo >> ~/.bash_profile
+
+## Añadir una línea al final del archivo
+echo 'export PATH=$PATH:$HOME/bin:$HOME/usr/local/bin' >> ~/.bash_profile
 ~~~
 
 4. Cierre la conexión SSH una vez y vuelva a conectarse por SSH.
@@ -281,7 +309,7 @@ curl -sS https://getcomposer.org/installer | php -- --install-dir=usr/local/bin/
 mv usr/local/bin/composer.phar usr/local/bin/composer
 ## Comprobar
 nice -n 20 composer --version
-# Composer version 2.6.5 2023-10-06 10:11:52
+# Si aparece la versión, como «Composer version 2.…», ha terminado
 ~~~
 
 **(5) Instalar Exment**
@@ -314,6 +342,10 @@ Termine la configuración siguiendo los [Pasos de la instalación](/es/quickstar
 ※ Desde la v7.2.1, Exment se abre en esta URL. En los sitios que tienen «admin» en `ADMIN_ROUTE_PREFIX` de `.env` (sitios instalados con una versión anterior), añada «/admin» al final de la URL.  
 
 
+
+**(8) Configurar la programación de tareas (cron)**
+
+Sin cron no funcionan las notificaciones ni las copias de seguridad automáticas. Configúrelo según el ejemplo de «Sakura Internet» de la página [Programación de tareas](/es/additional_task_schedule).
 
 #### Qué hacer al subir la versión de PHP
 Para cambiar la versión de PHP, siga estos pasos.

@@ -7,7 +7,7 @@ To install it yourself with SSH, see [Rental server](/install_rental).
 ## What you need
 - PHP 8.2 to 8.4 (chosen in the control panel of the server)
     - From v7.3.3, the server check shows a ⚠ (the install goes on) when the security support of the PHP ends within 120 days or has ended. The security support of PHP 8.2 ends on 2026-12-31: choose 8.3 or later if the server has it.
-- An **empty** database: MySQL 8.0 or later, or MariaDB 10.11 or later
+- An **empty** database: MySQL 8.0 or later, or MariaDB 10.11 or later (how to make one: [Notes for each server](/install_rental_easy?id=notes-for-each-server) below)
 - FTP, or the file manager of the server (to upload and open files)
 - About 400 MB of free space
 
@@ -35,17 +35,18 @@ To install it yourself with SSH, see [Rental server](/install_rental).
 </figure></div>
 
 1. Download [exment-installer.zip](https://exment.net/downloads/installer/exment-installer.zip), unpack it, and take out `exment-installer.php`.
-    The SHA-256 of the zip is shown in [exment-installer.zip.sha256](https://exment.net/downloads/installer/exment-installer.zip.sha256) (now `9954da9ff53685451ac2b9376063fd92fc6b5559bc9e010048ddde72b884e5f1`).
+    The SHA-256 of the zip is shown in [exment-installer.zip.sha256](https://exment.net/downloads/installer/exment-installer.zip.sha256).
 2. Upload `exment-installer.php` into the folder Exment should be in.
     - At the top of the domain: `public_html` (`www` on Sakura)
     - In a folder: `public_html/exment` and so on. Use an **empty folder**.
 3. Open it in the browser (for example `https://example.com/exment-installer.php`).
 4. **Enter the key.** The installer makes `exment-installer-key.php` in the same folder. Open that file by FTP or with the file manager and enter what follows `KEY:`.  
-   This file shows nothing in a browser: only who can see the files (the owner of the server) can go on.
+   <span class="red bold">This file shows nothing in a browser.</span> This is so that only who can see the files (the owner of the server) can go on.
 5. Look at the **server check**. For a ✗, change what it says and press "Check again" (the PHP version, memory_limit and so on). A ⚠ does not stop the install.
 6. Press "Download". The installer downloads Exment from exment.net, checks its content (sha256), unpacks and places it. It takes a few minutes. If it stops, open the page again and press "Continue": it goes on where it stopped.
 7. **Database**: make the database as the page says and press "Test the connection". The values are not kept.
-8. Press "Go to the installer of Exment". The installer deletes itself (and its key and work files) and opens the installer of Exment. Then follow [Installation steps](/quickstart_easy).
+8. Press "Go to the installer of Exment". The installer deletes itself (and its key and work files) and opens the installer of Exment. Then follow [Installation steps](/quickstart_easy).  
+    <span class="red bold">On Xserver, choose "MariaDB" as the database.</span>
 
 ## Where it puts Exment
 - Exment itself goes into a folder **not published on the web** (for example `exment` next to `public_html`; for `public_html/t721`, `exment_t721`).
@@ -72,6 +73,14 @@ To install it yourself with SSH, see [Rental server](/install_rental).
 
 ## When it does not work
 - **"This release needs PHP 8.x or later"**: raise the PHP version in the control panel, open the page again and press "Continue".
+- **The server check shows a ⚠**: you can install Exment as it is, but it is safer to take care of it as follows.
+
+    | Line with the ⚠ | If you leave it | What to do |
+    |---|---|---|
+    | PHP security support | Security fixes for PHP are no longer provided | Choose a newer PHP version in the control panel of the server |
+    | Recommended extensions | Some features (languages, calculations, encryption and so on) cannot be used | Turn them on in the control panel of the server |
+    | Memory (memory_limit) | Work on large data may stop halfway | Set it to 256M or more (512M is recommended) |
+
 - **Too many wrong keys**: wait about 10 minutes and enter it again.
 - **To start again**: press "Start again" at the bottom of the page (the Exment files placed are deleted too).
 - For other errors, see [Errors at install](/install_error).

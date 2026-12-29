@@ -5,23 +5,24 @@ Para instalarlo usted mismo con SSH, consulte [Servidor de alquiler](/es/install
 
 ## Qué necesita
 - PHP 8.2 a 8.4 (se elige en el panel del servidor)
-- Una base de datos **vacía**: MySQL 8.0 o posterior, o MariaDB 10.11 o posterior
+- Una base de datos **vacía**: MySQL 8.0 o posterior, o MariaDB 10.11 o posterior (cómo crearla: [Notas por servidor](/es/install_rental_easy?id=Notas-por-servidor), más abajo)
 - FTP o el administrador de archivos del servidor (para subir y abrir archivos)
 - Unos 400 MB de espacio libre
 
 ## Pasos
 1. Descargue [exment-installer.zip](https://exment.net/downloads/installer/exment-installer.zip), descomprímalo y saque `exment-installer.php`.
-    El SHA-256 del zip está en [exment-installer.zip.sha256](https://exment.net/downloads/installer/exment-installer.zip.sha256) (ahora `9954da9ff53685451ac2b9376063fd92fc6b5559bc9e010048ddde72b884e5f1`).
+    El SHA-256 del zip está en [exment-installer.zip.sha256](https://exment.net/downloads/installer/exment-installer.zip.sha256).
 2. Suba `exment-installer.php` a la carpeta donde debe estar Exment.
     - En la raíz del dominio: `public_html` (`www` en Sakura)
     - En una carpeta: `public_html/exment`, etc. Use una **carpeta vacía**.
 3. Ábralo en el navegador (por ejemplo `https://example.com/exment-installer.php`).
 4. **Introduzca la clave.** El instalador crea `exment-installer-key.php` en la misma carpeta. Abra ese archivo por FTP o con el administrador de archivos e introduzca lo que sigue a `KEY:`.  
-   Este archivo no muestra nada en un navegador: solo quien puede ver los archivos (el dueño del servidor) puede continuar.
+   <span class="red bold">Este archivo no muestra nada en un navegador.</span> Así solo puede continuar quien puede ver los archivos (el dueño del servidor).
 5. Revise la **comprobación del servidor**. Si hay un ✗, cambie lo que indica y pulse «Comprobar de nuevo» (versión de PHP, memory_limit, etc.). Un ⚠ no detiene la instalación.
 6. Pulse «Descargar». El instalador descarga Exment de exment.net, comprueba su contenido (sha256), lo descomprime y lo coloca. Tarda unos minutos. Si se detiene, abra la página de nuevo y pulse «Continuar»: sigue donde se quedó.
 7. **Base de datos**: cree la base de datos como indica la página y pulse «Comprobar la conexión». Los valores no se guardan.
-8. Pulse «Ir al instalador de Exment». El instalador se elimina a sí mismo (con su clave y sus archivos de trabajo) y abre el instalador de Exment. Después siga los [pasos de instalación](/es/quickstart_easy).
+8. Pulse «Ir al instalador de Exment». El instalador se elimina a sí mismo (con su clave y sus archivos de trabajo) y abre el instalador de Exment. Después siga los [pasos de instalación](/es/quickstart_easy).  
+    <span class="red bold">En Xserver, elija «MariaDB» como base de datos.</span>
 
 ## Dónde coloca Exment
 - Exment se coloca en una carpeta **no publicada en la web** (por ejemplo `exment` junto a `public_html`; para `public_html/t721`, `exment_t721`).
@@ -48,6 +49,14 @@ Para instalarlo usted mismo con SSH, consulte [Servidor de alquiler](/es/install
 
 ## Si no funciona
 - **«Esta versión necesita PHP 8.x o posterior»**: suba la versión de PHP en el panel, abra la página de nuevo y pulse «Continuar».
+- **La comprobación del servidor muestra un ⚠**: puede instalar Exment igualmente, pero es más seguro resolverlo así.
+
+    | Línea con el ⚠ | Si lo deja así | Qué hacer |
+    |---|---|---|
+    | Soporte de seguridad de PHP | Dejan de ofrecerse correcciones de seguridad para PHP | Elija una versión más reciente de PHP en el panel del servidor |
+    | Extensiones recomendadas | Algunas funciones (idiomas, cálculos, cifrado, etc.) no se pueden usar | Actívelas en el panel del servidor |
+    | Memoria (memory_limit) | El proceso de datos grandes puede detenerse a la mitad | Ponga 256M o más (se recomienda 512M) |
+
 - **Demasiadas claves incorrectas**: espere unos 10 minutos e introdúzcala de nuevo.
 - **Para empezar de nuevo**: pulse «Empezar de nuevo» al final de la página (también se eliminan los archivos de Exment colocados).
 - Para otros errores, consulte [Errores en la instalación](/es/install_error).
