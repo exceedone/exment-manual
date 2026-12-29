@@ -24,20 +24,18 @@ Azure App Service（Web Apps）の Linux と、Azure Database for MySQL に Exme
 <div class="dg-node c-teal h"><i class="dg-i i-globe"></i><div class="dg-t"><b>ブラウザー</b><small>使う人の PC・スマホ</small></div></div>
 <div class="dg-arrow" aria-hidden="true"></div>
 <div class="dg-group wide2 c-amber"><div class="dg-title"><i class="dg-i i-cloud"></i>Azure</div>
-<div class="dg-node c-blue main"><i class="dg-i i-server"></i><div class="dg-t"><b>App Service（Web アプリ）</b><small>nginx・PHP・Exment</small><small>残るのは /home の下だけ</small></div></div>
+<div class="dg-group c-blue"><div class="dg-title"><i class="dg-i i-server"></i>App Service（Web アプリ）</div>
+<div class="dg-node c-blue h main"><i class="dg-i i-window"></i><div class="dg-t"><b>Exment</b><small>nginx と PHP で動く</small></div></div>
+<div class="dg-row">
+<div class="dg-node c-blue"><i class="dg-i i-file"></i><div class="dg-t"><b>/home フォルダー</b><small>Exment と添付ファイル</small><small>再起動しても残る</small></div></div>
+<div class="dg-node c-violet"><i class="dg-i i-clock"></i><div class="dg-t"><b>タスクスケジュール（cron）</b><small>WebJobs で、1 分ごとに呼び出す設定にする</small></div></div>
+</div>
+</div>
 <div class="dg-arrow down" aria-hidden="true"></div>
-<div class="dg-node c-green"><i class="dg-i i-data"></i><div class="dg-t"><b>データベース</b><small>Azure Database for MySQL</small></div></div>
+<div class="dg-node c-green h"><i class="dg-i i-data"></i><div class="dg-t"><b>データベース</b><small>Azure Database for MySQL</small></div></div>
 </div>
 </div>
-<div class="dg-row">
-<div class="dg-group dash c-gray"><div class="dg-title"><i class="dg-i i-puzzle"></i>必要なときだけ追加</div>
-<div class="dg-row">
-<div class="dg-node c-gray h ghost"><i class="dg-i i-file"></i><div class="dg-t"><b>ファイルの置き場所</b><small>Azure Blob Storage</small></div></div>
-<div class="dg-node c-gray h ghost"><i class="dg-i i-clock"></i><div class="dg-t"><b>ログインの状態</b><small>Azure Managed Redis</small><small>Web アプリを複数にするとき</small></div></div>
-</div>
-</div>
-</div>
-<figcaption style="word-break:keep-all;overflow-wrap:anywhere">Web アプリの中で Exment が<wbr>動き、<wbr>データは Azure の MySQL に<wbr>入る。<wbr>ファイルと<wbr>ログインの状態の<wbr>置き場所は、<wbr>必要なときだけ<wbr>追加する</figcaption>
+<figcaption style="word-break:keep-all;overflow-wrap:anywhere">Web アプリの中で Exment が動き、<wbr>データは Azure の MySQL に入ります。<wbr><span style="white-space:nowrap">/home の外に</span>加えた変更は、<wbr>再起動で消えます</figcaption>
 </figure>
 
 ## 構成
@@ -417,9 +415,30 @@ App Service の PHP の環境には、`mysql`・`mysqldump` のコマンドが�
 あわせてデータベースは、Azure Database for MySQL の自動バックアップを使ってください（初期値で毎日取られ、7 日間残ります。1〜35 日に変えられます。任意の時点に戻せます）。添付ファイルなどは、`/home/site/wwwroot/storage` を別に保存するか、Azure Blob Storage に置いてください。
 
 ### アップデート
+
+<figure class="dg" data-dg="azure_update" role="group" aria-label="Azure に入れた Exment を、アップデートする流れ">
+<div class="dg-row">
+<div class="dg-node c-teal h"><i class="dg-n corner">1</i><i class="dg-i i-zip"></i><div class="dg-t"><b>バックアップを取る</b><small>サーバーの .env と storage も保存する</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-blue h"><i class="dg-n corner">2</i><i class="dg-i i-box"></i><div class="dg-t"><b>新しい Exment の zip を用意する</b><small>zip に .env と storage を入れない</small></div></div>
+</div>
+<div class="dg-arrow down" aria-hidden="true"></div>
+<div class="dg-row">
+<div class="dg-node c-amber h main"><i class="dg-n corner">3</i><i class="dg-i i-upload"></i><div class="dg-t"><b>zip を Azure に置く</b><small>「504」が出ても、すぐにやり直さず、終わったかを確認する</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-violet h"><i class="dg-n corner">4</i><i class="dg-i i-terminal"></i><div class="dg-t"><b>SSH でコマンドを実行する</b><small>php artisan exment:update --force</small></div></div>
+</div>
+<div class="dg-arrow down" aria-hidden="true"></div>
+<div class="dg-row">
+<div class="dg-node c-green h"><i class="dg-n corner">5</i><i class="dg-i i-check"></i><div class="dg-t"><b>確認する</b><small>新しいバージョンになったか</small><small>画面が開くか</small></div></div>
+</div>
+<div class="dg-foot box" style="word-break:keep-all;overflow-wrap:anywhere">zip に .env と storage を<wbr>入れなければ、<wbr>サーバーにある 2 つは<wbr>そのまま残ります。</div>
+<figcaption style="word-break:keep-all;overflow-wrap:anywhere">先にバックアップを取り、<wbr><span style="white-space:nowrap">zip を置いてから、</span><wbr>最後にコマンドを実行します</figcaption>
+</figure>
+
 Exment をアップデートするときは、次の順に進めます。くわしくは[アップデート](/ja/update)もご覧ください。
 
-1. サーバーで、[バックアップ](/ja/backup)を取ります。サーバーの `.env` も、手元に保存します。
+1. サーバーで、[バックアップ](/ja/backup)を取ります。サーバーの `.env` と `storage` フォルダーも、手元に保存します。
 2. 手元のフォルダーで `composer update` を実行します。
 3. 手元のフォルダーの中身を zip にします。**このとき、`.env` と `storage` フォルダーは zip に入れません。** 入れなければ、サーバーの `.env` と添付ファイルは、そのまま残ります。
 
