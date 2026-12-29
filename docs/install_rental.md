@@ -89,6 +89,9 @@ ln -s /opt/php-8.3.x/bin/php $HOME/bin/php
 6. Add one line to the .bashrc file to put this PHP on the path.
 
 ~~~ bash
+## Add a line break first, only if the file does not end with one
+[ -z "$(tail -c1 ~/.bashrc)" ] || echo >> ~/.bashrc
+
 ## Add one line to the end of the file
 echo 'export PATH=$HOME/bin:$PATH' >> ~/.bashrc
 
@@ -269,6 +272,12 @@ chsh -s /usr/local/bin/bash
 3. Add one line to .bash_profile.
 
 ~~~ bash
+## Create .bash_profile first, only if it does not exist (so that .profile is still read)
+[ -f ~/.bash_profile ] || echo '[ -f ~/.profile ] && . ~/.profile' > ~/.bash_profile
+
+## Add a line break first, only if the file does not end with one
+[ -z "$(tail -c1 ~/.bash_profile)" ] || echo >> ~/.bash_profile
+
 ## Add one line to the end of the file
 echo 'export PATH=$PATH:$HOME/bin:$HOME/usr/local/bin' >> ~/.bash_profile
 ~~~

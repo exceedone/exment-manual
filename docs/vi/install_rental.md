@@ -89,6 +89,9 @@ ln -s /opt/php-8.3.x/bin/php $HOME/bin/php
 6. Thêm một dòng vào tệp .bashrc để đưa PHP này vào đường dẫn.
 
 ~~~ bash
+## Chỉ khi cuối tệp chưa có ký tự xuống dòng: thêm xuống dòng trước
+[ -z "$(tail -c1 ~/.bashrc)" ] || echo >> ~/.bashrc
+
 ## Thêm một dòng vào cuối tệp
 echo 'export PATH=$HOME/bin:$PATH' >> ~/.bashrc
 
@@ -269,6 +272,12 @@ chsh -s /usr/local/bin/bash
 3. Thêm một dòng vào .bash_profile.
 
 ~~~ bash
+## Chỉ khi chưa có .bash_profile: tạo tệp trước (để .profile vẫn được đọc)
+[ -f ~/.bash_profile ] || echo '[ -f ~/.profile ] && . ~/.profile' > ~/.bash_profile
+
+## Chỉ khi cuối tệp chưa có ký tự xuống dòng: thêm xuống dòng trước
+[ -z "$(tail -c1 ~/.bash_profile)" ] || echo >> ~/.bash_profile
+
 ## Thêm một dòng vào cuối tệp
 echo 'export PATH=$PATH:$HOME/bin:$HOME/usr/local/bin' >> ~/.bash_profile
 ~~~

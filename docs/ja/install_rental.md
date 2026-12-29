@@ -89,6 +89,9 @@ ln -s /opt/php-8.3.x/bin/php $HOME/bin/php
 6. .bashrc ファイルに 1 行足して、この PHP にパスを通します。
 
 ~~~ bash
+## ファイルの最後に改行がないときだけ、先に改行を入れる
+[ -z "$(tail -c1 ~/.bashrc)" ] || echo >> ~/.bashrc
+
 ## ファイルの最後に 1 行足す
 echo 'export PATH=$HOME/bin:$PATH' >> ~/.bashrc
 
@@ -269,6 +272,12 @@ chsh -s /usr/local/bin/bash
 3. .bash_profile に 1 行足します。
 
 ~~~ bash
+## .bash_profile がないときだけ、先に作る（.profile も読まれるようにする）
+[ -f ~/.bash_profile ] || echo '[ -f ~/.profile ] && . ~/.profile' > ~/.bash_profile
+
+## ファイルの最後に改行がないときだけ、先に改行を入れる
+[ -z "$(tail -c1 ~/.bash_profile)" ] || echo >> ~/.bash_profile
+
 ## ファイルの最後に 1 行足す
 echo 'export PATH=$PATH:$HOME/bin:$HOME/usr/local/bin' >> ~/.bash_profile
 ~~~

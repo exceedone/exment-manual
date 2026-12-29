@@ -89,6 +89,9 @@ ln -s /opt/php-8.3.x/bin/php $HOME/bin/php
 6. 在 .bashrc 文件中添加一行，把这个 PHP 加入路径。
 
 ~~~ bash
+## 仅当文件末尾没有换行时，先添加换行
+[ -z "$(tail -c1 ~/.bashrc)" ] || echo >> ~/.bashrc
+
 ## 在文件末尾添加一行
 echo 'export PATH=$HOME/bin:$PATH' >> ~/.bashrc
 
@@ -269,6 +272,12 @@ chsh -s /usr/local/bin/bash
 3. 在 .bash_profile 中添加一行。
 
 ~~~ bash
+## 仅当 .bash_profile 不存在时，先创建它（使 .profile 仍会被读取）
+[ -f ~/.bash_profile ] || echo '[ -f ~/.profile ] && . ~/.profile' > ~/.bash_profile
+
+## 仅当文件末尾没有换行时，先添加换行
+[ -z "$(tail -c1 ~/.bash_profile)" ] || echo >> ~/.bash_profile
+
 ## 在文件末尾添加一行
 echo 'export PATH=$PATH:$HOME/bin:$HOME/usr/local/bin' >> ~/.bash_profile
 ~~~

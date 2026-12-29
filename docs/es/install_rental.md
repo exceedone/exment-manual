@@ -89,6 +89,9 @@ ln -s /opt/php-8.3.x/bin/php $HOME/bin/php
 6. Añada una línea al archivo .bashrc para incluir este PHP en la ruta.
 
 ~~~ bash
+## Solo si el archivo no termina con un salto de línea: añadirlo primero
+[ -z "$(tail -c1 ~/.bashrc)" ] || echo >> ~/.bashrc
+
 ## Añadir una línea al final del archivo
 echo 'export PATH=$HOME/bin:$PATH' >> ~/.bashrc
 
@@ -269,6 +272,12 @@ chsh -s /usr/local/bin/bash
 3. Añada una línea a .bash_profile.
 
 ~~~ bash
+## Solo si .bash_profile no existe: crearlo primero (para que .profile se siga leyendo)
+[ -f ~/.bash_profile ] || echo '[ -f ~/.profile ] && . ~/.profile' > ~/.bash_profile
+
+## Solo si el archivo no termina con un salto de línea: añadirlo primero
+[ -z "$(tail -c1 ~/.bash_profile)" ] || echo >> ~/.bash_profile
+
 ## Añadir una línea al final del archivo
 echo 'export PATH=$PATH:$HOME/bin:$HOME/usr/local/bin' >> ~/.bash_profile
 ~~~

@@ -89,6 +89,9 @@ ln -s /opt/php-8.3.x/bin/php $HOME/bin/php
 6. .bashrc 파일에 한 줄을 추가하여 이 PHP를 경로에 넣습니다.
 
 ~~~ bash
+## 파일 끝에 줄바꿈이 없을 때만 먼저 줄바꿈을 넣는다
+[ -z "$(tail -c1 ~/.bashrc)" ] || echo >> ~/.bashrc
+
 ## 파일 끝에 한 줄을 추가한다
 echo 'export PATH=$HOME/bin:$PATH' >> ~/.bashrc
 
@@ -269,6 +272,12 @@ chsh -s /usr/local/bin/bash
 3. .bash_profile에 한 줄을 추가합니다.
 
 ~~~ bash
+## .bash_profile이 없을 때만 먼저 만든다(.profile도 계속 읽히도록)
+[ -f ~/.bash_profile ] || echo '[ -f ~/.profile ] && . ~/.profile' > ~/.bash_profile
+
+## 파일 끝에 줄바꿈이 없을 때만 먼저 줄바꿈을 넣는다
+[ -z "$(tail -c1 ~/.bash_profile)" ] || echo >> ~/.bash_profile
+
 ## 파일 끝에 한 줄을 추가한다
 echo 'export PATH=$PATH:$HOME/bin:$HOME/usr/local/bin' >> ~/.bash_profile
 ~~~

@@ -89,6 +89,9 @@ ln -s /opt/php-8.3.x/bin/php $HOME/bin/php
 6. Fügen Sie der Datei .bashrc eine Zeile hinzu, um dieses PHP in den Pfad aufzunehmen.
 
 ~~~ bash
+## Nur wenn die Datei nicht mit einem Zeilenumbruch endet: zuerst einen Zeilenumbruch einfügen
+[ -z "$(tail -c1 ~/.bashrc)" ] || echo >> ~/.bashrc
+
 ## Eine Zeile am Ende der Datei hinzufügen
 echo 'export PATH=$HOME/bin:$PATH' >> ~/.bashrc
 
@@ -269,6 +272,12 @@ chsh -s /usr/local/bin/bash
 3. Fügen Sie .bash_profile eine Zeile hinzu.
 
 ~~~ bash
+## Nur wenn .bash_profile noch nicht vorhanden ist: zuerst anlegen (damit .profile weiterhin gelesen wird)
+[ -f ~/.bash_profile ] || echo '[ -f ~/.profile ] && . ~/.profile' > ~/.bash_profile
+
+## Nur wenn die Datei nicht mit einem Zeilenumbruch endet: zuerst einen Zeilenumbruch einfügen
+[ -z "$(tail -c1 ~/.bash_profile)" ] || echo >> ~/.bash_profile
+
 ## Eine Zeile am Ende der Datei hinzufügen
 echo 'export PATH=$PATH:$HOME/bin:$HOME/usr/local/bin' >> ~/.bash_profile
 ~~~
