@@ -4,6 +4,27 @@
 En esta página se describen los pasos para crear Exment con Azure Web Apps.  
 Son los pasos para crear Azure Web Apps y MySQL y ponerlos en marcha.
 
+<figure class="dg" data-dg="azure_shape" role="group" aria-label="Cómo queda en Azure">
+<div class="dg-row">
+<div class="dg-node c-teal h"><i class="dg-i i-globe"></i><div class="dg-t"><b>Navegador</b><small>PC o móvil de cada usuario</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-group wide2 c-amber"><div class="dg-title"><i class="dg-i i-cloud"></i>Azure</div>
+<div class="dg-node c-blue main"><i class="dg-i i-server"></i><div class="dg-t"><b>App Service (aplicación web)</b><small>nginx, PHP, Exment</small><small>Solo se conserva lo que está en /home</small></div></div>
+<div class="dg-arrow down" aria-hidden="true"></div>
+<div class="dg-node c-green"><i class="dg-i i-data"></i><div class="dg-t"><b>Base de datos</b><small>Azure Database for MySQL</small></div></div>
+</div>
+</div>
+<div class="dg-row">
+<div class="dg-group dash c-gray"><div class="dg-title"><i class="dg-i i-puzzle"></i>Añadir solo si hace falta</div>
+<div class="dg-row">
+<div class="dg-node c-gray h ghost"><i class="dg-i i-file"></i><div class="dg-t"><b>Lugar para los archivos</b><small>Azure Blob Storage</small></div></div>
+<div class="dg-node c-gray h ghost"><i class="dg-i i-clock"></i><div class="dg-t"><b>Estado de la sesión</b><small>Azure Managed Redis</small><small>Si usa varias instancias de la aplicación</small></div></div>
+</div>
+</div>
+</div>
+<figcaption>Exment funciona dentro de la aplicación web y los datos van a MySQL en Azure. Añada lugares para los archivos y el estado de sesión solo si los necesita</figcaption>
+</figure>
+
 ## Puntos de atención
 
 - Según su entorno y sus versiones, puede que no se pueda configurar bien con este procedimiento. Le pedimos su comprensión.

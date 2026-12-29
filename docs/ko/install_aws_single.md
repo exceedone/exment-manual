@@ -5,6 +5,19 @@ Web 서버의 설치부터 시작해서, 아무것도 없는 상태에서 만듭
 이 절차는 **단순한, Web 서버 1대의 구성**입니다.  
 ※이중화한(Web 서버를 여러 대로 한) AWS 구성은 [AWS로 환경 구축 - 이중화 구성](/ko/install_aws)을 참조하십시오.
 
+<figure class="dg" data-dg="aws_single_shape" role="group" aria-label="AWS에 1대로 설치했을 때의 완성 모습">
+<div class="dg-row">
+<div class="dg-node c-teal h"><i class="dg-i i-globe"></i><div class="dg-t"><b>브라우저</b><small>사용자의 PC·스마트폰</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-group wide2 c-amber"><div class="dg-title"><i class="dg-i i-cloud"></i>AWS</div>
+<div class="dg-node c-blue main"><i class="dg-i i-server"></i><div class="dg-t"><b>웹 서버 1대(EC2)</b><small>Apache·PHP·Exment</small><small>첨부 파일도 이 서버 안에</small></div></div>
+<div class="dg-arrow down" aria-hidden="true"></div>
+<div class="dg-node c-green"><i class="dg-i i-data"></i><div class="dg-t"><b>데이터베이스</b><small>Amazon RDS 등 다른 서버</small></div></div>
+</div>
+</div>
+<figcaption>웹 서버는 1대입니다. 이 서버가 멈추면 Exment도 멈춥니다. 잘 멈추지 않게 하려면 이중화 구성 페이지를 보십시오</figcaption>
+</figure>
+
 ## 환경
 이 페이지의 절차는 다음 환경에서 만들었습니다.
 - Amazon Linux 2

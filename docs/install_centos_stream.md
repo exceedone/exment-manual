@@ -9,6 +9,21 @@ The overall flow is as follows.
 3. Place the Exment files and set the permissions
 4. Do the initial installation of Exment in the browser
 
+<figure class="dg" data-dg="linux_shape" role="group" aria-label="The finished setup on Linux">
+<div class="dg-row">
+<div class="dg-node c-teal h"><i class="dg-i i-globe"></i><div class="dg-t"><b>Browser</b><small>PC or phone of each user</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-group wide2 c-blue"><div class="dg-title"><i class="dg-i i-server"></i>Linux server</div>
+<div class="dg-node c-blue main"><i class="dg-i i-globe"></i><div class="dg-t"><b>Apache and PHP</b><small>Only “public” can be seen from outside</small></div></div>
+<div class="dg-arrow down" aria-hidden="true"></div>
+<div class="dg-node c-violet"><i class="dg-i i-folder"></i><div class="dg-t"><b>Exment</b><small>/var/www/exment</small><small>Attachments are here, too</small></div></div>
+<div class="dg-arrow down" aria-hidden="true"></div>
+<div class="dg-node c-green"><i class="dg-i i-data"></i><div class="dg-t"><b>Database</b><small>MySQL. It can be on another server</small></div></div>
+</div>
+</div>
+<figcaption>People use Exment from the browser through the web server. Data goes into the database, files into the Exment folder</figcaption>
+</figure>
+
 ## Environment
 The steps on this page were made with the following environment.  
 - CentOS Stream

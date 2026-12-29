@@ -13,6 +13,27 @@ El flujo general es el siguiente.
 4. Crear el servidor web B a partir de la AMI del servidor web A
 5. Crear el balanceador de carga (Amazon Elastic Load Balancing)
 
+<figure class="dg" data-dg="aws_shape" role="group" aria-label="Cómo queda en AWS con redundancia">
+<div class="dg-row">
+<div class="dg-node c-teal h"><i class="dg-i i-globe"></i><div class="dg-t"><b>Navegador</b><small>PC o móvil de cada usuario</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-gray h"><i class="dg-i i-share"></i><div class="dg-t"><b>Balanceador de carga</b><small>Reparte los accesos entre dos servidores</small></div></div>
+</div>
+<div class="dg-arrow down" aria-hidden="true"></div>
+<div class="dg-row">
+<div class="dg-node c-blue main"><i class="dg-i i-server"></i><div class="dg-t"><b>Servidor web A</b><small>Exment</small></div></div>
+<div class="dg-node c-blue main"><i class="dg-i i-server"></i><div class="dg-t"><b>Servidor web B</b><small>Se crea copiando A, con el mismo Exment</small></div></div>
+</div>
+<div class="dg-arrow down" aria-hidden="true"></div>
+<div class="dg-row">
+<div class="dg-node c-green"><i class="dg-i i-data"></i><div class="dg-t"><b>Base de datos</b><small>Amazon RDS</small></div></div>
+<div class="dg-node c-green"><i class="dg-i i-file"></i><div class="dg-t"><b>Archivos</b><small>Amazon S3</small></div></div>
+<div class="dg-node c-green"><i class="dg-i i-clock"></i><div class="dg-t"><b>Estado de la sesión</b><small>Amazon ElastiCache (Redis)</small></div></div>
+</div>
+<div class="dg-foot box">Para los trabajos, se entra en los servidores web a través de un servidor bastión.</div>
+<figcaption>Los dos servidores web usan la misma base de datos, los mismos archivos y el mismo estado de sesión, para poder seguir con uno si el otro se para</figcaption>
+</figure>
+
 ## Entorno
 Los pasos de esta página se han preparado con la estructura siguiente.
 - VPC

@@ -4,6 +4,19 @@ Web サーバーのインストールから始めて、新しい環境を一か�
 この手順は、**Web サーバー 1 台のシンプルな構成**です。  
 ※冗長化した（Web サーバーを複数台にした）AWS の構成については、[AWSによる環境構築-冗長構成](/ja/install_aws)をご覧ください。
 
+<figure class="dg" data-dg="aws_single_shape" role="group" aria-label="AWS に 1 台で入れたときの、でき上がりの形">
+<div class="dg-row">
+<div class="dg-node c-teal h"><i class="dg-i i-globe"></i><div class="dg-t"><b>ブラウザー</b><small>使う人の PC・スマホ</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-group wide2 c-amber"><div class="dg-title"><i class="dg-i i-cloud"></i>AWS</div>
+<div class="dg-node c-blue main"><i class="dg-i i-server"></i><div class="dg-t"><b>Web サーバー 1 台（EC2）</b><small>Apache・PHP・Exment</small><small>添付ファイルも、このサーバーの中</small></div></div>
+<div class="dg-arrow down" aria-hidden="true"></div>
+<div class="dg-node c-green"><i class="dg-i i-data"></i><div class="dg-t"><b>データベース</b><small>Amazon RDS など、別のサーバー</small></div></div>
+</div>
+</div>
+<figcaption style="word-break:keep-all;overflow-wrap:anywhere">Web サーバーは 1 台。<wbr>このサーバーが<wbr>止まると、<wbr>Exment も<wbr>止まる。<wbr>止まりにくくするには、<wbr>冗長構成の<wbr>ページへ</figcaption>
+</figure>
+
 ## 環境
 このページの手順は、次の環境で検証しています。
 - Amazon Linux 2023

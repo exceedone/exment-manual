@@ -9,6 +9,21 @@ El flujo general es el siguiente.
 3. Colocar los archivos de Exment y configurar los permisos
 4. Hacer la instalación inicial de Exment en el navegador
 
+<figure class="dg" data-dg="linux_shape" role="group" aria-label="Cómo queda en Linux">
+<div class="dg-row">
+<div class="dg-node c-teal h"><i class="dg-i i-globe"></i><div class="dg-t"><b>Navegador</b><small>PC o móvil de cada usuario</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-group wide2 c-blue"><div class="dg-title"><i class="dg-i i-server"></i>Servidor Linux</div>
+<div class="dg-node c-blue main"><i class="dg-i i-globe"></i><div class="dg-t"><b>Apache y PHP</b><small>Desde fuera solo se ve «public»</small></div></div>
+<div class="dg-arrow down" aria-hidden="true"></div>
+<div class="dg-node c-violet"><i class="dg-i i-folder"></i><div class="dg-t"><b>Exment</b><small>/var/www/exment</small><small>Los adjuntos también están aquí</small></div></div>
+<div class="dg-arrow down" aria-hidden="true"></div>
+<div class="dg-node c-green"><i class="dg-i i-data"></i><div class="dg-t"><b>Base de datos</b><small>MySQL. Puede estar en otro servidor</small></div></div>
+</div>
+</div>
+<figcaption>Exment se usa desde el navegador a través del servidor web. Los datos van a la base de datos y los archivos, a la carpeta de Exment</figcaption>
+</figure>
+
 ## Entorno
 Los pasos de esta página se han preparado con el entorno siguiente.  
 - CentOS Stream

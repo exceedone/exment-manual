@@ -9,6 +9,20 @@ Der grobe Ablauf ist der folgende.
 3. Mit den Befehlen für Ihre Datenbank die Umgebung aufbauen und einrichten
 4. Im Browser die Ersteinrichtung von Exment ausführen
 
+<figure class="dg" data-dg="docker_shape" role="group" aria-label="Der fertige Aufbau mit Docker">
+<div class="dg-row">
+<div class="dg-node c-teal h"><i class="dg-i i-globe"></i><div class="dg-t"><b>Browser</b><small>PC oder Smartphone der Nutzer</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-group wide2 c-blue"><div class="dg-title"><i class="dg-i i-box"></i>Computer oder Server mit Docker</div>
+<div class="dg-node c-blue"><i class="dg-i i-globe"></i><div class="dg-t"><b>nginx</b><small>Nimmt die Zugriffe entgegen</small></div></div>
+<div class="dg-arrow down" aria-hidden="true"></div>
+<div class="dg-node c-violet main"><i class="dg-i i-code"></i><div class="dg-t"><b>PHP und Exment</b><small>Erzeugt die Seiten und verarbeitet die Daten</small></div></div>
+<div class="dg-arrow down" aria-hidden="true"></div>
+<div class="dg-node c-green"><i class="dg-i i-data"></i><div class="dg-t"><b>Datenbank</b><small>Eine von drei Arten wählen</small></div></div>
+</div>
+</div>
+<figcaption>Auf einem Rechner laufen „Container“, je einer pro Aufgabe. Der Hostname in der Ersteinrichtung ist der Name des Datenbank-Containers</figcaption>
+</figure>
 
 ## Special thanks!
 Das Docker-Image beruht auf dem [docker-Repository von oreno4649](https://github.com/oreno4649/docker-exment). Vielen herzlichen Dank!

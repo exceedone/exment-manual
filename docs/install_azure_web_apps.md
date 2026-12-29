@@ -14,6 +14,27 @@ The overall flow is as follows.
 7. Set up the scheduled tasks (scheduler)
 8. Decide where files and sessions go (when you scale out)
 
+<figure class="dg" data-dg="azure_shape" role="group" aria-label="The finished setup on Azure">
+<div class="dg-row">
+<div class="dg-node c-teal h"><i class="dg-i i-globe"></i><div class="dg-t"><b>Browser</b><small>PC or phone of each user</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-group wide2 c-amber"><div class="dg-title"><i class="dg-i i-cloud"></i>Azure</div>
+<div class="dg-node c-blue main"><i class="dg-i i-server"></i><div class="dg-t"><b>App Service (web app)</b><small>nginx, PHP, Exment</small><small>Only what is under /home is kept</small></div></div>
+<div class="dg-arrow down" aria-hidden="true"></div>
+<div class="dg-node c-green"><i class="dg-i i-data"></i><div class="dg-t"><b>Database</b><small>Azure Database for MySQL</small></div></div>
+</div>
+</div>
+<div class="dg-row">
+<div class="dg-group dash c-gray"><div class="dg-title"><i class="dg-i i-puzzle"></i>Add only when you need it</div>
+<div class="dg-row">
+<div class="dg-node c-gray h ghost"><i class="dg-i i-file"></i><div class="dg-t"><b>Place for files</b><small>Azure Blob Storage</small></div></div>
+<div class="dg-node c-gray h ghost"><i class="dg-i i-clock"></i><div class="dg-t"><b>Login state</b><small>Azure Managed Redis</small><small>When you run several web apps</small></div></div>
+</div>
+</div>
+</div>
+<figcaption>Exment runs in the web app, and data goes into MySQL on Azure. Add places for files and the login state only when you need them</figcaption>
+</figure>
+
 ## Configuration
 This page builds the following configuration.
 

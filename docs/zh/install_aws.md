@@ -13,6 +13,27 @@
 4. 用 Web 服务器 A 的 AMI 创建 Web 服务器 B
 5. 创建负载均衡器（Amazon Elastic Load Balancing）
 
+<figure class="dg" data-dg="aws_shape" role="group" aria-label="在 AWS 上做冗余时的完成结构">
+<div class="dg-row">
+<div class="dg-node c-teal h"><i class="dg-i i-globe"></i><div class="dg-t"><b>浏览器</b><small>使用者的电脑、手机</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-gray h"><i class="dg-i i-share"></i><div class="dg-t"><b>负载均衡器</b><small>把访问分给 2 台</small></div></div>
+</div>
+<div class="dg-arrow down" aria-hidden="true"></div>
+<div class="dg-row">
+<div class="dg-node c-blue main"><i class="dg-i i-server"></i><div class="dg-t"><b>Web 服务器 A</b><small>Exment</small></div></div>
+<div class="dg-node c-blue main"><i class="dg-i i-server"></i><div class="dg-t"><b>Web 服务器 B</b><small>复制 A 来创建，Exment 也相同</small></div></div>
+</div>
+<div class="dg-arrow down" aria-hidden="true"></div>
+<div class="dg-row">
+<div class="dg-node c-green"><i class="dg-i i-data"></i><div class="dg-t"><b>数据库</b><small>Amazon RDS</small></div></div>
+<div class="dg-node c-green"><i class="dg-i i-file"></i><div class="dg-t"><b>文件</b><small>Amazon S3</small></div></div>
+<div class="dg-node c-green"><i class="dg-i i-clock"></i><div class="dg-t"><b>登录状态</b><small>Amazon ElastiCache（Redis）</small></div></div>
+</div>
+<div class="dg-foot box">作业时，通过跳板服务器进入 Web 服务器。</div>
+<figcaption>两台 Web 服务器使用同一个数据库、文件和登录状态，目的是一台停止时可用另一台继续使用</figcaption>
+</figure>
+
 ## 环境
 本页的步骤是按下面的结构编写的。
 - VPC

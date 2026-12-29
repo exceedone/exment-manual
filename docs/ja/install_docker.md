@@ -9,6 +9,20 @@ Docker（アプリケーションを「コンテナ」と呼ばれる単位で�
 3. データベースに応じたコマンドで、環境の構築とセットアップを行う
 4. ブラウザーで、Exment の初期設定を行う
 
+<figure class="dg" data-dg="docker_shape" role="group" aria-label="Docker で動かしたときの、でき上がりの形">
+<div class="dg-row">
+<div class="dg-node c-teal h"><i class="dg-i i-globe"></i><div class="dg-t"><b>ブラウザー</b><small>使う人の PC・スマホ</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-group wide2 c-blue"><div class="dg-title"><i class="dg-i i-box"></i>Docker の入ったパソコンかサーバー</div>
+<div class="dg-node c-blue"><i class="dg-i i-globe"></i><div class="dg-t"><b>nginx</b><small>アクセスを受ける</small></div></div>
+<div class="dg-arrow down" aria-hidden="true"></div>
+<div class="dg-node c-violet main"><i class="dg-i i-code"></i><div class="dg-t"><b>PHP と Exment</b><small>画面を作り、処理をする</small></div></div>
+<div class="dg-arrow down" aria-hidden="true"></div>
+<div class="dg-node c-green"><i class="dg-i i-data"></i><div class="dg-t"><b>データベース</b><small>3 つの種類から 1 つを選ぶ</small></div></div>
+</div>
+</div>
+<figcaption style="word-break:keep-all;overflow-wrap:anywhere">1 台の中で、<wbr>役目ごとに<wbr>分かれた<wbr>「コンテナ」が<wbr>動く。<wbr>初期設定で<wbr>入れる<wbr>ホスト名は、<wbr>データベースの<wbr>コンテナの名前</figcaption>
+</figure>
 
 ## Special thanks!
 Docker イメージは、[oreno4649氏によるdockerリポジトリ](https://github.com/oreno4649/docker-exment)をもとに作成しています。誠にありがとうございます！

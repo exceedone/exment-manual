@@ -4,6 +4,27 @@
 Auf dieser Seite steht, wie Sie Exment mit Azure Web Apps aufbauen.  
 Es sind die Schritte, um Azure Web Apps und MySQL anzulegen und auszuführen.
 
+<figure class="dg" data-dg="azure_shape" role="group" aria-label="Der fertige Aufbau auf Azure">
+<div class="dg-row">
+<div class="dg-node c-teal h"><i class="dg-i i-globe"></i><div class="dg-t"><b>Browser</b><small>PC oder Smartphone der Nutzer</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-group wide2 c-amber"><div class="dg-title"><i class="dg-i i-cloud"></i>Azure</div>
+<div class="dg-node c-blue main"><i class="dg-i i-server"></i><div class="dg-t"><b>App Service (Web-App)</b><small>nginx, PHP, Exment</small><small>Nur was unter /home liegt, bleibt erhalten</small></div></div>
+<div class="dg-arrow down" aria-hidden="true"></div>
+<div class="dg-node c-green"><i class="dg-i i-data"></i><div class="dg-t"><b>Datenbank</b><small>Azure Database for MySQL</small></div></div>
+</div>
+</div>
+<div class="dg-row">
+<div class="dg-group dash c-gray"><div class="dg-title"><i class="dg-i i-puzzle"></i>Nur bei Bedarf hinzufügen</div>
+<div class="dg-row">
+<div class="dg-node c-gray h ghost"><i class="dg-i i-file"></i><div class="dg-t"><b>Ablage für Dateien</b><small>Azure Blob Storage</small></div></div>
+<div class="dg-node c-gray h ghost"><i class="dg-i i-clock"></i><div class="dg-t"><b>Anmeldestatus</b><small>Azure Managed Redis</small><small>Bei mehreren Web-App-Instanzen</small></div></div>
+</div>
+</div>
+</div>
+<figcaption>Exment läuft in der Web-App, die Daten liegen in MySQL auf Azure. Ablagen für Dateien und Anmeldestatus nur bei Bedarf ergänzen</figcaption>
+</figure>
+
 ## Hinweise
 
 - Je nach Umgebung und Version lassen sich die Einstellungen mit dieser Anleitung möglicherweise nicht richtig vornehmen. Wir bitten um Verständnis.

@@ -13,6 +13,27 @@ Web 서버의 설치부터 시작해서, 아무것도 없는 상태에서 만듭
 4. Web 서버 A의 AMI로 Web 서버 B를 만든다
 5. 로드 밸런서(Amazon Elastic Load Balancing)를 만든다
 
+<figure class="dg" data-dg="aws_shape" role="group" aria-label="AWS에서 이중화했을 때의 완성 모습">
+<div class="dg-row">
+<div class="dg-node c-teal h"><i class="dg-i i-globe"></i><div class="dg-t"><b>브라우저</b><small>사용자의 PC·스마트폰</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-gray h"><i class="dg-i i-share"></i><div class="dg-t"><b>로드 밸런서</b><small>접속을 2대로 나눔</small></div></div>
+</div>
+<div class="dg-arrow down" aria-hidden="true"></div>
+<div class="dg-row">
+<div class="dg-node c-blue main"><i class="dg-i i-server"></i><div class="dg-t"><b>웹 서버 A</b><small>Exment</small></div></div>
+<div class="dg-node c-blue main"><i class="dg-i i-server"></i><div class="dg-t"><b>웹 서버 B</b><small>A를 복사해 만듦. Exment도 같음</small></div></div>
+</div>
+<div class="dg-arrow down" aria-hidden="true"></div>
+<div class="dg-row">
+<div class="dg-node c-green"><i class="dg-i i-data"></i><div class="dg-t"><b>데이터베이스</b><small>Amazon RDS</small></div></div>
+<div class="dg-node c-green"><i class="dg-i i-file"></i><div class="dg-t"><b>파일</b><small>Amazon S3</small></div></div>
+<div class="dg-node c-green"><i class="dg-i i-clock"></i><div class="dg-t"><b>로그인 상태</b><small>Amazon ElastiCache(Redis)</small></div></div>
+</div>
+<div class="dg-foot box">작업할 때는 배스천 서버를 거쳐 웹 서버에 들어갑니다.</div>
+<figcaption>두 웹 서버는 같은 데이터베이스·파일·로그인 상태를 씁니다. 1대가 멈춰도 다른 1대로 계속 쓰기 위한 구성입니다</figcaption>
+</figure>
+
 ## 환경
 이 페이지의 절차는 다음 구성으로 만들었습니다.
 - VPC

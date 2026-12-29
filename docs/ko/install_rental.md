@@ -17,6 +17,21 @@ Xserver와 사쿠라 인터넷의 절차를 설명합니다.
 4. Exment의 "public" 폴더만 웹에 공개한다
 5. [설치 절차](/ko/quickstart)대로 설정을 마친다
 
+<figure class="dg" data-dg="rental_shape" role="group" aria-label="임대 서버에 설치했을 때의 완성 모습">
+<div class="dg-row">
+<div class="dg-node c-teal h"><i class="dg-i i-globe"></i><div class="dg-t"><b>브라우저</b><small>사용자의 PC·스마트폰</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-group wide2 c-blue"><div class="dg-title"><i class="dg-i i-server"></i>임대 서버</div>
+<div class="dg-node c-green main"><i class="dg-i i-globe"></i><div class="dg-t"><b>공개하는 폴더</b><small>public_html 또는 www 안</small><small>보여 주는 것은 Exment의 public뿐</small></div></div>
+<div class="dg-arrow down" aria-hidden="true"></div>
+<div class="dg-node c-red"><i class="dg-i i-lock"></i><div class="dg-t"><b>공개하지 않는 폴더</b><small>Exment 본체·설정·첨부 파일</small></div></div>
+<div class="dg-arrow down" aria-hidden="true"></div>
+<div class="dg-node c-green"><i class="dg-i i-data"></i><div class="dg-t"><b>데이터베이스</b><small>서버 관리 화면에서 만듦</small></div></div>
+</div>
+</div>
+<figcaption>인터넷에서 보이는 것은 public 폴더뿐입니다. 비밀번호가 든 설정은 공개하지 않는 폴더에 둡니다</figcaption>
+</figure>
+
 ## 임대 서버에서 구축할 때의 주의점
 - Exment에는 다음 환경이 필요합니다.
     1. PHP 8.2~8.4

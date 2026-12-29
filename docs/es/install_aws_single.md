@@ -5,6 +5,19 @@ Se empieza por la instalación del servidor web y se crea todo desde cero.
 Este procedimiento es para **una configuración sencilla, con 1 servidor web**.  
 ※Para la configuración de AWS con redundancia (varios servidores web), vea [Creación del entorno en AWS: configuración redundante](/es/install_aws).
 
+<figure class="dg" data-dg="aws_single_shape" role="group" aria-label="Cómo queda en AWS con un servidor">
+<div class="dg-row">
+<div class="dg-node c-teal h"><i class="dg-i i-globe"></i><div class="dg-t"><b>Navegador</b><small>PC o móvil de cada usuario</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-group wide2 c-amber"><div class="dg-title"><i class="dg-i i-cloud"></i>AWS</div>
+<div class="dg-node c-blue main"><i class="dg-i i-server"></i><div class="dg-t"><b>Un servidor web (EC2)</b><small>Apache, PHP, Exment</small><small>Los adjuntos también están en este servidor</small></div></div>
+<div class="dg-arrow down" aria-hidden="true"></div>
+<div class="dg-node c-green"><i class="dg-i i-data"></i><div class="dg-t"><b>Base de datos</b><small>Otro servidor, como Amazon RDS</small></div></div>
+</div>
+</div>
+<figcaption>Hay un solo servidor web. Si se para, Exment también se para. Para reducir las paradas, vea la página de la configuración redundante</figcaption>
+</figure>
+
 ## Entorno
 Los pasos de esta página se han preparado con el entorno siguiente.
 - Amazon Linux 2

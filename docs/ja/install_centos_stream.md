@@ -9,6 +9,21 @@ Web サーバーのインストールから始めて、何もないところか�
 3. Exment のファイルを置いて、権限を設定する
 4. ブラウザーで、Exment の初期インストールを行う
 
+<figure class="dg" data-dg="linux_shape" role="group" aria-label="Linux に入れたときの、でき上がりの形">
+<div class="dg-row">
+<div class="dg-node c-teal h"><i class="dg-i i-globe"></i><div class="dg-t"><b>ブラウザー</b><small>使う人の PC・スマホ</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-group wide2 c-blue"><div class="dg-title"><i class="dg-i i-server"></i>Linux のサーバー</div>
+<div class="dg-node c-blue main"><i class="dg-i i-globe"></i><div class="dg-t"><b>Apache と PHP</b><small>外から見えるのは public だけ</small></div></div>
+<div class="dg-arrow down" aria-hidden="true"></div>
+<div class="dg-node c-violet"><i class="dg-i i-folder"></i><div class="dg-t"><b>Exment</b><small>/var/www/exment</small><small>添付ファイルも、この中</small></div></div>
+<div class="dg-arrow down" aria-hidden="true"></div>
+<div class="dg-node c-green"><i class="dg-i i-data"></i><div class="dg-t"><b>データベース</b><small>MySQL。別のサーバーでもよい</small></div></div>
+</div>
+</div>
+<figcaption style="word-break:keep-all;overflow-wrap:anywhere">ブラウザーから Web サーバーを<wbr>通って Exment を<wbr>使う。<wbr>データは<wbr>データベースに、<wbr>ファイルは Exment の<wbr>フォルダーに<wbr>入る</figcaption>
+</figure>
+
 ## 環境
 このページの手順は、次の環境で作っています。  
 - CentOS Stream

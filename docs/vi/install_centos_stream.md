@@ -9,6 +9,21 @@ Trình tự chung như sau.
 3. Đặt các tệp của Exment và thiết lập quyền
 4. Thực hiện cài đặt ban đầu của Exment trên trình duyệt
 
+<figure class="dg" data-dg="linux_shape" role="group" aria-label="Cấu hình hoàn chỉnh trên Linux">
+<div class="dg-row">
+<div class="dg-node c-teal h"><i class="dg-i i-globe"></i><div class="dg-t"><b>Trình duyệt</b><small>PC, điện thoại của người dùng</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-group wide2 c-blue"><div class="dg-title"><i class="dg-i i-server"></i>Máy chủ Linux</div>
+<div class="dg-node c-blue main"><i class="dg-i i-globe"></i><div class="dg-t"><b>Apache và PHP</b><small>Bên ngoài chỉ thấy thư mục public</small></div></div>
+<div class="dg-arrow down" aria-hidden="true"></div>
+<div class="dg-node c-violet"><i class="dg-i i-folder"></i><div class="dg-t"><b>Exment</b><small>/var/www/exment</small><small>Tệp đính kèm cũng ở đây</small></div></div>
+<div class="dg-arrow down" aria-hidden="true"></div>
+<div class="dg-node c-green"><i class="dg-i i-data"></i><div class="dg-t"><b>Cơ sở dữ liệu</b><small>MySQL. Có thể đặt ở máy chủ khác</small></div></div>
+</div>
+</div>
+<figcaption>Dùng Exment từ trình duyệt qua máy chủ Web. Dữ liệu vào cơ sở dữ liệu, tệp vào thư mục Exment</figcaption>
+</figure>
+
 ## Môi trường
 Các bước ở trang này được dựng với môi trường sau.  
 - CentOS Stream

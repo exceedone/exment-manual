@@ -12,6 +12,27 @@ The overall flow is as follows.
 4. Create web server B from the AMI of web server A
 5. Create the load balancer (Amazon Elastic Load Balancing)
 
+<figure class="dg" data-dg="aws_shape" role="group" aria-label="The finished redundant setup on AWS">
+<div class="dg-row">
+<div class="dg-node c-teal h"><i class="dg-i i-globe"></i><div class="dg-t"><b>Browser</b><small>PC or phone of each user</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-gray h"><i class="dg-i i-share"></i><div class="dg-t"><b>Load balancer</b><small>Shares the access between two servers</small></div></div>
+</div>
+<div class="dg-arrow down" aria-hidden="true"></div>
+<div class="dg-row">
+<div class="dg-node c-blue main"><i class="dg-i i-server"></i><div class="dg-t"><b>Web server A</b><small>Exment</small></div></div>
+<div class="dg-node c-blue main"><i class="dg-i i-server"></i><div class="dg-t"><b>Web server B</b><small>Made as a copy of A, with the same Exment</small></div></div>
+</div>
+<div class="dg-arrow down" aria-hidden="true"></div>
+<div class="dg-row">
+<div class="dg-node c-green"><i class="dg-i i-data"></i><div class="dg-t"><b>Database</b><small>Amazon RDS</small></div></div>
+<div class="dg-node c-green"><i class="dg-i i-file"></i><div class="dg-t"><b>Files</b><small>Amazon S3</small></div></div>
+<div class="dg-node c-green"><i class="dg-i i-clock"></i><div class="dg-t"><b>Login state</b><small>Amazon ElastiCache (Redis)</small></div></div>
+</div>
+<div class="dg-foot box">For maintenance, you enter the web servers through a bastion server.</div>
+<figcaption>Both web servers use the same database, files and login state, so that people can keep using one if the other stops</figcaption>
+</figure>
+
 ## Environment
 The steps on this page were made with the following configuration.
 - VPC

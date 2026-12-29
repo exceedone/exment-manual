@@ -14,6 +14,27 @@ Azure App Service（Web Apps）の Linux と、Azure Database for MySQL に Exme
 7. 決まった時間の処理（スケジュール）を設定する
 8. ファイル・セッションの置き場所を決める（スケールアウトするとき）
 
+<figure class="dg" data-dg="azure_shape" role="group" aria-label="Azure に入れたときの、でき上がりの形">
+<div class="dg-row">
+<div class="dg-node c-teal h"><i class="dg-i i-globe"></i><div class="dg-t"><b>ブラウザー</b><small>使う人の PC・スマホ</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-group wide2 c-amber"><div class="dg-title"><i class="dg-i i-cloud"></i>Azure</div>
+<div class="dg-node c-blue main"><i class="dg-i i-server"></i><div class="dg-t"><b>App Service（Web アプリ）</b><small>nginx・PHP・Exment</small><small>残るのは /home の下だけ</small></div></div>
+<div class="dg-arrow down" aria-hidden="true"></div>
+<div class="dg-node c-green"><i class="dg-i i-data"></i><div class="dg-t"><b>データベース</b><small>Azure Database for MySQL</small></div></div>
+</div>
+</div>
+<div class="dg-row">
+<div class="dg-group dash c-gray"><div class="dg-title"><i class="dg-i i-puzzle"></i>必要なときだけ追加</div>
+<div class="dg-row">
+<div class="dg-node c-gray h ghost"><i class="dg-i i-file"></i><div class="dg-t"><b>ファイルの置き場所</b><small>Azure Blob Storage</small></div></div>
+<div class="dg-node c-gray h ghost"><i class="dg-i i-clock"></i><div class="dg-t"><b>ログインの状態</b><small>Azure Managed Redis</small><small>Web アプリを複数にするとき</small></div></div>
+</div>
+</div>
+</div>
+<figcaption style="word-break:keep-all;overflow-wrap:anywhere">Web アプリの中で Exment が<wbr>動き、<wbr>データは Azure の MySQL に<wbr>入る。<wbr>ファイルと<wbr>ログインの状態の<wbr>置き場所は、<wbr>必要なときだけ<wbr>追加する</figcaption>
+</figure>
+
 ## 構成
 このページでは、次の構成で作ります。
 

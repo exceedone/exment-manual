@@ -12,6 +12,27 @@ Web サーバーのインストールから始め、ゼロから環境を構築�
 4. Web サーバー A の AMI から、Web サーバー B を作成する
 5. ロードバランサー（Amazon Elastic Load Balancing）を作成する
 
+<figure class="dg" data-dg="aws_shape" role="group" aria-label="AWS で止まりにくくしたときの、でき上がりの形">
+<div class="dg-row">
+<div class="dg-node c-teal h"><i class="dg-i i-globe"></i><div class="dg-t"><b>ブラウザー</b><small>使う人の PC・スマホ</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-gray h"><i class="dg-i i-share"></i><div class="dg-t"><b>ロードバランサー</b><small>アクセスを 2 台に分ける</small></div></div>
+</div>
+<div class="dg-arrow down" aria-hidden="true"></div>
+<div class="dg-row">
+<div class="dg-node c-blue main"><i class="dg-i i-server"></i><div class="dg-t"><b>Web サーバー A</b><small>Exment</small></div></div>
+<div class="dg-node c-blue main"><i class="dg-i i-server"></i><div class="dg-t"><b>Web サーバー B</b><small>A をコピーして作る。Exment も同じ</small></div></div>
+</div>
+<div class="dg-arrow down" aria-hidden="true"></div>
+<div class="dg-row">
+<div class="dg-node c-green"><i class="dg-i i-data"></i><div class="dg-t"><b>データベース</b><small>Amazon RDS</small></div></div>
+<div class="dg-node c-green"><i class="dg-i i-file"></i><div class="dg-t"><b>ファイル</b><small>Amazon S3</small></div></div>
+<div class="dg-node c-green"><i class="dg-i i-clock"></i><div class="dg-t"><b>ログインの状態</b><small>Amazon ElastiCache（Redis）</small></div></div>
+</div>
+<div class="dg-foot box" style="word-break:keep-all;overflow-wrap:anywhere">作業のときは、<wbr>踏み台のサーバーを<wbr>通って Web サーバーに<wbr>入ります。</div>
+<figcaption style="word-break:keep-all;overflow-wrap:anywhere">どちらの Web サーバーも、<wbr>同じデータベース・<wbr>ファイル・<wbr>ログインの状態を<wbr>使う。<wbr>1 台が<wbr>止まっても、<wbr>もう 1 台で<wbr>使い続けるための形</figcaption>
+</figure>
+
 ## 環境
 このページの手順は、次の構成で作成しています。
 - VPC

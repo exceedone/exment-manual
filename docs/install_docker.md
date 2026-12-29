@@ -9,6 +9,20 @@ The overall flow is as follows.
 3. Build and set up the environment with the commands for your database
 4. Do the initial settings of Exment in the browser
 
+<figure class="dg" data-dg="docker_shape" role="group" aria-label="The finished setup with Docker">
+<div class="dg-row">
+<div class="dg-node c-teal h"><i class="dg-i i-globe"></i><div class="dg-t"><b>Browser</b><small>PC or phone of each user</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-group wide2 c-blue"><div class="dg-title"><i class="dg-i i-box"></i>A computer or server with Docker</div>
+<div class="dg-node c-blue"><i class="dg-i i-globe"></i><div class="dg-t"><b>nginx</b><small>Receives the access</small></div></div>
+<div class="dg-arrow down" aria-hidden="true"></div>
+<div class="dg-node c-violet main"><i class="dg-i i-code"></i><div class="dg-t"><b>PHP and Exment</b><small>Builds the screens and does the work</small></div></div>
+<div class="dg-arrow down" aria-hidden="true"></div>
+<div class="dg-node c-green"><i class="dg-i i-data"></i><div class="dg-t"><b>Database</b><small>Choose one of three kinds</small></div></div>
+</div>
+</div>
+<figcaption>On one machine, “containers” run, one for each job. The host name you enter in the initial setup is the name of the database container</figcaption>
+</figure>
 
 ## Special thanks!
 The Docker image is made from the [docker repository by oreno4649](https://github.com/oreno4649/docker-exment). Thank you very much!

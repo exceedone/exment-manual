@@ -9,12 +9,64 @@ On this page you do the following four things.
 3. Prepare a database ("[Database](#database)" below)
 4. Install the Exment application ("[Installing the application](#installing-the-application)" below)
 
+<figure class="dg" data-dg="server_order" role="group" aria-label="The order to get the server ready">
+<div class="dg-row">
+<div class="dg-node c-blue h"><i class="dg-n corner">1</i><i class="dg-i i-server"></i><div class="dg-t"><b>Web server</b><small>Apache, nginx or IIS, and PHP</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-blue h"><i class="dg-n corner">2</i><i class="dg-i i-box"></i><div class="dg-t"><b>composer</b><small>A tool that installs the parts of Exment</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-blue h"><i class="dg-n corner">3</i><i class="dg-i i-data"></i><div class="dg-t"><b>Database</b><small>Make an empty one for Exment</small></div></div>
+</div>
+<div class="dg-arrow down" aria-hidden="true"></div>
+<div class="dg-row">
+<div class="dg-node c-violet h main"><i class="dg-n corner">4</i><i class="dg-i i-download"></i><div class="dg-t"><b>Install Exment</b><small>Easy or manual installation</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-green h"><i class="dg-n corner">5</i><i class="dg-i i-check"></i><div class="dg-t"><b>Check it</b><small>See “Check system requirements”</small></div></div>
+</div>
+<div class="dg-foot box">If you use “Easy install (rental server)”, you do not need step 2.</div>
+<figcaption>Prepare the web server, composer and the database in this order, install Exment, then check that it works</figcaption>
+</figure>
+
 The required versions of PHP and the database are in "[Operating environment](#operating-environment)" below.
 
 - <span class="red bold">Note: we do not accept individual inquiries about the installation steps or about building a server. If you need individual help, please use the paid support.</span>
 - We do not have manuals for environments that are not in the list below. Thank you for your understanding.
 
+<!-- mv:server_choice -->
+**Watch the video (67 seconds)**  
+How to choose where to install Exment, and what to prepare in which order.
+
+<video class="mv" muted playsinline controls preload="none" poster="/media/howto/server_choice_en.webp" width="1280" height="720" aria-label="Choose a server and get it ready" style="max-width:100%;height:auto"><source src="/media/howto/server_choice_en.mp4" type="video/mp4"><track kind="captions" srclang="en" label="English" src="/docs/media/howto/server_choice_en.vtt"></video>
+
+<small>Voice: Kokoro (synthetic voice). Data and names on the screens are fictional.</small>
+<!-- /mv:server_choice -->
+
 ## Web server
+
+<figure class="dg" data-dg="server_where" role="group" aria-label="A diagram to choose where to install Exment">
+<div class="dg-row">
+<div class="dg-group c-teal"><div class="dg-title"><i class="dg-i i-flag"></i>Just try it first</div>
+<div class="dg-node c-teal"><i class="dg-i i-window"></i><div class="dg-t"><b>Your own computer</b><span class="dg-chips"><span>Uses commands</span></span><small>For development and testing</small><small>You need: Windows or Mac, XAMPP</small></div></div>
+<div class="dg-node c-teal"><i class="dg-i i-box"></i><div class="dg-t"><b>Docker</b><span class="dg-chips"><span>Uses commands</span></span><small>To run it in containers</small><small>You need: Docker</small></div></div>
+</div>
+<div class="dg-group c-blue"><div class="dg-title"><i class="dg-i i-globe"></i>Go online with less work</div>
+<div class="dg-node c-blue"><i class="dg-i i-upload"></i><div class="dg-t"><b>Rental server</b><span class="dg-chips"><span>Can be done on the screen</span></span><small>To share it without building a server</small><small>You need: a plan with the right PHP and database versions</small></div></div>
+</div>
+</div>
+<div class="dg-row">
+<div class="dg-group c-violet"><div class="dg-title"><i class="dg-i i-server"></i>Use your own server</div>
+<div class="dg-node c-violet"><i class="dg-i i-terminal"></i><div class="dg-t"><b>Linux</b><span class="dg-chips"><span>Uses commands</span></span><small>For people who can manage Linux</small><small>You need: a server, administrator rights</small></div></div>
+<div class="dg-node c-violet"><i class="dg-i i-server"></i><div class="dg-t"><b>Windows Server</b><span class="dg-chips"><span>Uses commands</span></span><small>For people used to Windows servers</small><small>You need: IIS, administrator rights</small></div></div>
+</div>
+<div class="dg-group c-amber"><div class="dg-title"><i class="dg-i i-cloud"></i>Use the cloud</div>
+<div class="dg-node c-amber"><i class="dg-i i-server"></i><div class="dg-t"><b>AWS (one server)</b><span class="dg-chips"><span>Uses commands</span></span><small>To start with a simple setup</small><small>You need: an AWS account</small></div></div>
+<div class="dg-node c-amber"><i class="dg-i i-share"></i><div class="dg-t"><b>AWS (redundant)</b><span class="dg-chips"><span>For advanced users</span></span><small>To keep working if one server stops</small><small>You need: an AWS account and network skills</small></div></div>
+<div class="dg-node c-amber"><i class="dg-i i-cloud"></i><div class="dg-t"><b>Azure</b><span class="dg-chips"><span>For advanced users</span></span><small>For people who use Azure</small><small>You need: an Azure subscription</small></div></div>
+</div>
+</div>
+<figcaption>Choose by what you want to do.<br>The steps are just below</figcaption>
+</figure>
+
 Prepare a web server by one of the following steps.
 
 | When | Steps |
@@ -26,6 +78,7 @@ Prepare a web server by one of the following steps.
 | You want to install it on IIS of Windows | [Build on IIS](/install_iis) |
 | You want it on AWS with one server | [Build on AWS - single server](/install_aws_single) |
 | You want it on AWS so that it keeps running when a server stops (redundancy) | [Build on AWS - redundant](/install_aws) / [(For advanced users) Redundancy](/redundant) |
+| You want to install it on Azure (for advanced users) | [Build on Azure Web Apps](/install_azure_web_apps) |
 | You want to run it with Docker | [Build with Docker](/install_docker) |
 
 Note: when you build an environment with PHP, Apache and MySQL from scratch for development, we recommend XAMPP.

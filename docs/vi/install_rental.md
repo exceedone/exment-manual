@@ -17,6 +17,21 @@ Cả hai đều có trình tự chung giống nhau.
 4. Chỉ công khai thư mục "public" của Exment trên Web
 5. Hoàn tất thiết lập theo [các bước cài đặt](/vi/quickstart)
 
+<figure class="dg" data-dg="rental_shape" role="group" aria-label="Cấu hình hoàn chỉnh trên máy chủ thuê">
+<div class="dg-row">
+<div class="dg-node c-teal h"><i class="dg-i i-globe"></i><div class="dg-t"><b>Trình duyệt</b><small>PC, điện thoại của người dùng</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-group wide2 c-blue"><div class="dg-title"><i class="dg-i i-server"></i>Máy chủ thuê</div>
+<div class="dg-node c-green main"><i class="dg-i i-globe"></i><div class="dg-t"><b>Thư mục công khai</b><small>public_html hoặc trong www</small><small>Chỉ cho thấy public của Exment</small></div></div>
+<div class="dg-arrow down" aria-hidden="true"></div>
+<div class="dg-node c-red"><i class="dg-i i-lock"></i><div class="dg-t"><b>Thư mục không công khai</b><small>Exment, thiết lập, tệp đính kèm</small></div></div>
+<div class="dg-arrow down" aria-hidden="true"></div>
+<div class="dg-node c-green"><i class="dg-i i-data"></i><div class="dg-t"><b>Cơ sở dữ liệu</b><small>Tạo ở màn hình quản lý máy chủ</small></div></div>
+</div>
+</div>
+<figcaption>Từ internet chỉ thấy thư mục public. Thiết lập có mật khẩu nằm trong thư mục không công khai</figcaption>
+</figure>
+
 ## Lưu ý khi xây dựng trên máy chủ thuê
 - Exment cần môi trường sau.
     1. PHP 8.2 đến 8.4

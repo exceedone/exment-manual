@@ -17,6 +17,21 @@ Xserver と、さくらインターネットの手順を説明します。
 4. Exment の「public」フォルダーだけを、Web に公開する
 5. [インストール手順](/ja/quickstart)に従って、設定を完了する
 
+<figure class="dg" data-dg="rental_shape" role="group" aria-label="レンタルサーバーに入れたときの、でき上がりの形">
+<div class="dg-row">
+<div class="dg-node c-teal h"><i class="dg-i i-globe"></i><div class="dg-t"><b>ブラウザー</b><small>使う人の PC・スマホ</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-group wide2 c-blue"><div class="dg-title"><i class="dg-i i-server"></i>レンタルサーバー</div>
+<div class="dg-node c-green main"><i class="dg-i i-globe"></i><div class="dg-t"><b>公開するフォルダー</b><small>public_html や www の中</small><small>見せるのは Exment の public だけ</small></div></div>
+<div class="dg-arrow down" aria-hidden="true"></div>
+<div class="dg-node c-red"><i class="dg-i i-lock"></i><div class="dg-t"><b>公開しないフォルダー</b><small>Exment の本体・設定・添付ファイル</small></div></div>
+<div class="dg-arrow down" aria-hidden="true"></div>
+<div class="dg-node c-green"><i class="dg-i i-data"></i><div class="dg-t"><b>データベース</b><small>サーバーの管理画面で作る</small></div></div>
+</div>
+</div>
+<figcaption style="word-break:keep-all;overflow-wrap:anywhere">インターネットから<wbr>見えるのは public フォルダーだけ。<wbr>パスワードの<wbr>入った設定は、<wbr>公開しない<wbr>フォルダーに<wbr>置く</figcaption>
+</figure>
+
 ## レンタルサーバーで構築を行う際の注意点
 - Exment には、次の環境が必要です。
     1. PHP 8.2〜8.4（<span class="red">PHP 8.2 のセキュリティサポートは 2026 年 12 月 31 日に終了します。</span>今後の大きなバージョンでは、PHP 8.3 以上が必要になる予定です。新しくサーバーを用意するときは、PHP 8.3 以上を選んでください。レンタルサーバーの管理画面で PHP 8.3 以上を選べるかも、事前にご確認ください）

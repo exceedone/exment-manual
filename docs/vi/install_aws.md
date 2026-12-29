@@ -12,6 +12,27 @@ Trình tự chung như sau.
 4. Tạo máy chủ Web B từ AMI của máy chủ Web A
 5. Tạo load balancer (Amazon Elastic Load Balancing)
 
+<figure class="dg" data-dg="aws_shape" role="group" aria-label="Cấu hình dự phòng hoàn chỉnh trên AWS">
+<div class="dg-row">
+<div class="dg-node c-teal h"><i class="dg-i i-globe"></i><div class="dg-t"><b>Trình duyệt</b><small>PC, điện thoại của người dùng</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-gray h"><i class="dg-i i-share"></i><div class="dg-t"><b>Bộ cân bằng tải</b><small>Chia truy cập cho hai máy</small></div></div>
+</div>
+<div class="dg-arrow down" aria-hidden="true"></div>
+<div class="dg-row">
+<div class="dg-node c-blue main"><i class="dg-i i-server"></i><div class="dg-t"><b>Máy chủ Web A</b><small>Exment</small></div></div>
+<div class="dg-node c-blue main"><i class="dg-i i-server"></i><div class="dg-t"><b>Máy chủ Web B</b><small>Tạo bằng cách sao chép A, cùng Exment</small></div></div>
+</div>
+<div class="dg-arrow down" aria-hidden="true"></div>
+<div class="dg-row">
+<div class="dg-node c-green"><i class="dg-i i-data"></i><div class="dg-t"><b>Cơ sở dữ liệu</b><small>Amazon RDS</small></div></div>
+<div class="dg-node c-green"><i class="dg-i i-file"></i><div class="dg-t"><b>Tệp</b><small>Amazon S3</small></div></div>
+<div class="dg-node c-green"><i class="dg-i i-clock"></i><div class="dg-t"><b>Trạng thái đăng nhập</b><small>Amazon ElastiCache (Redis)</small></div></div>
+</div>
+<div class="dg-foot box">Khi làm việc, bạn vào máy chủ Web qua một máy chủ trung gian (bastion).</div>
+<figcaption>Cả hai máy chủ Web dùng chung cơ sở dữ liệu, tệp và trạng thái đăng nhập, để khi một máy dừng vẫn dùng tiếp máy kia</figcaption>
+</figure>
+
 ## Môi trường
 Các bước ở trang này được dựng với cấu hình sau.
 - VPC

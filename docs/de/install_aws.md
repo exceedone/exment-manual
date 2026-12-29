@@ -13,6 +13,27 @@ Der grobe Ablauf ist der folgende.
 4. Aus dem AMI von Webserver A den Webserver B anlegen
 5. Load Balancer anlegen (Amazon Elastic Load Balancing)
 
+<figure class="dg" data-dg="aws_shape" role="group" aria-label="Der fertige redundante Aufbau auf AWS">
+<div class="dg-row">
+<div class="dg-node c-teal h"><i class="dg-i i-globe"></i><div class="dg-t"><b>Browser</b><small>PC oder Smartphone der Nutzer</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-gray h"><i class="dg-i i-share"></i><div class="dg-t"><b>Load Balancer</b><small>Verteilt die Zugriffe auf zwei Server</small></div></div>
+</div>
+<div class="dg-arrow down" aria-hidden="true"></div>
+<div class="dg-row">
+<div class="dg-node c-blue main"><i class="dg-i i-server"></i><div class="dg-t"><b>Webserver A</b><small>Exment</small></div></div>
+<div class="dg-node c-blue main"><i class="dg-i i-server"></i><div class="dg-t"><b>Webserver B</b><small>Kopie von A, mit demselben Exment</small></div></div>
+</div>
+<div class="dg-arrow down" aria-hidden="true"></div>
+<div class="dg-row">
+<div class="dg-node c-green"><i class="dg-i i-data"></i><div class="dg-t"><b>Datenbank</b><small>Amazon RDS</small></div></div>
+<div class="dg-node c-green"><i class="dg-i i-file"></i><div class="dg-t"><b>Dateien</b><small>Amazon S3</small></div></div>
+<div class="dg-node c-green"><i class="dg-i i-clock"></i><div class="dg-t"><b>Anmeldestatus</b><small>Amazon ElastiCache (Redis)</small></div></div>
+</div>
+<div class="dg-foot box">Für Arbeiten gelangen Sie über einen Bastion-Server auf die Webserver.</div>
+<figcaption>Beide Webserver nutzen dieselbe Datenbank, dieselben Dateien und denselben Anmeldestatus, damit bei einem Ausfall der andere weiterläuft</figcaption>
+</figure>
+
 ## Umgebung
 Die Schritte dieser Seite wurden mit dem folgenden Aufbau erstellt.
 - VPC
