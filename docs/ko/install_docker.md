@@ -103,43 +103,31 @@ git clone https://github.com/exceedone/exment-boilerplate.git
 - git을 쓰지 않는 경우에는 둘 다 zip으로 다운로드해서 압축을 풀고, exment-boilerplate 폴더의 이름을 "exment-boilerplate"로 바꾸어(압축을 풀면 "exment-boilerplate-master"가 됩니다) docker-exment 폴더 안에 둡니다.
 - 아래 명령은 docker-exment 폴더에서 실행합니다. 사용하는 데이터베이스의 것을 실행하십시오.
 
+### 컨테이너를 만들고 시작한다
+사용하는 데이터베이스 줄의 명령을 "1. 만들기", "2. 시작"의 순서로 실행합니다. 첫 번째 명령이 끝난 뒤에 두 번째 명령을 실행하십시오.
 
+| 데이터베이스 | 1. 만들기 | 2. 시작 |
+| ---- | ---- | ---- |
+| MySQL | `make mysql-init` | `make mysql-up` |
+| MariaDB | `make mariadb-init` | `make mariadb-up` |
+| SQL Server | `make sqlsrv-init` | `make sqlsrv-up` |
 
-### MySQL 환경의 구축
+MySQL의 예:
 
-````bash
-$ make mysql-init
-````
+```bash
+make mysql-init
+make mysql-up
+```
 
-### MySQL 환경의 설정
+- 처음 만들 때는 5~10분 정도 걸립니다(회선 속도에 따라 다릅니다). 마지막에 "Encryption keys generated successfully."가 표시되면 완료입니다.
+- 만든 직후에는 컨테이너가 이미 실행 중이므로 시작 명령에 "Running"이라고 표시됩니다.
+- 시작되었는지 확인합니다. `docker-exment`로 시작하는 컨테이너의 "STATUS"가 "Up …"이면 완료입니다.
 
-````bash
-$ make mysql-up
-````
+```bash
+docker ps
+```
 
-### MariaDB 환경의 구축
-
-````bash
-$ make mariadb-init
-````
-
-### MariaDB 환경의 설정
-
-````bash
-$ make mariadb-up
-````
-
-### SQL Server 환경의 구축
-
-````bash
-$ make sqlsrv-init
-````
-
-### SQL Server 환경의 설정
-
-````bash
-$ make sqlsrv-up
-````
+- **PC나 서버를 다시 시작하면 Exment는 자동으로 시작되지 않습니다.** docker-exment 폴더에서 "2. 시작"의 명령(예: `make mysql-up`)을 실행하십시오. 데이터는 남아 있습니다.
 
 ### Exment 초기 설정
 - 다음 URL을 열어서 Exment의 초기 설정을 하십시오. (※Web 서버의 포트를 바꿨을 때는 그 포트로 여십시오)  
@@ -156,6 +144,11 @@ http://localhost
 | 데이터베이스 이름 | exment_database |
 | 사용자 이름 | exment_user |
 | 비밀번호 | secret |
+
+호스트 이름은 `127.0.0.1`이나 `localhost`가 아니라 `mysql`(데이터베이스 컨테이너의 이름)입니다.
+
+- `exment-boilerplate/.env`를 편집할 때는 `sudo`가 필요합니다(예: `sudo vi exment-boilerplate/.env`). 만들기 명령에서 파일의 소유자가 바뀌기 때문입니다.
+- 처음 설정 그대로는 메일이 도착하지 않습니다. [메일 전송 설정](/ko/mailsend_setting) 페이지를 보고 설정하십시오.
 
 
 ## 서버에 접속하는 절차
@@ -178,6 +171,17 @@ docker exec -it 123412341234 /bin/bash
 ```
 
 - 이것으로 Exment가 움직이고 있는 Web 서버에 접속할 수 있습니다.
+
+
+## 잘되지 않을 때
+
+| 상태 | 확인할 것 |
+| ---- | ---- |
+| "permission denied"라고 표시되고 docker 명령이 실행되지 않는다 | `sudo usermod -aG docker $USER`를 실행한 뒤 Ubuntu(Linux)에서 로그아웃하고 다시 열었는지 |
+| "Cannot connect to the Docker daemon"이라고 표시된다 | Docker가 실행 중인지. `sudo systemctl start docker`를 실행합니다 |
+| "failed to bind host port 0.0.0.0:80/tcp"라고 표시된다 | 다른 소프트웨어가 80번 포트를 사용하고 있습니다. docker-exment의 `.env`에 `EXMENT_DOCKER_HTTP_PORTS=8080`이라고 적고 다시 시작한 뒤 http://localhost:8080 을 엽니다 |
+| 매우 느리다(Windows) | 파일을 C 드라이브(`/mnt/c/...`)에 두지 않았는지. Ubuntu 안(`~/`)에 다시 둡니다 |
+| 데이터베이스에 접속할 수 없다 | 호스트 이름이 `mysql` 등 컨테이너의 이름인지, 포트가 컨테이너 안의 번호인지 |
 
 
 ## 기타

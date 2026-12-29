@@ -103,43 +103,31 @@ git clone https://github.com/exceedone/exment-boilerplate.git
 - git を使わない場合は、両方を zip でダウンロードして解凍します。exment-boilerplate のフォルダー名を「exment-boilerplate」に変更し（解凍すると「exment-boilerplate-master」になります）、docker-exment のフォルダーの中に配置します。
 - 以下のコマンドは、docker-exment のフォルダーで実行します。お使いのデータベースに対応するコマンドを実行してください。
 
+### コンテナの作成と起動
+お使いのデータベースの行のコマンドを、「1. 作成」「2. 起動」の順に実行します。1 つ目のコマンドが終わってから、2 つ目を実行してください。
 
+| データベース | 1. 作成 | 2. 起動 |
+| ---- | ---- | ---- |
+| MySQL | `make mysql-init` | `make mysql-up` |
+| MariaDB | `make mariadb-init` | `make mariadb-up` |
+| SQL Server | `make sqlsrv-init` | `make sqlsrv-up` |
 
-### MySQL環境の構築
+MySQL の場合の例：
 
-````bash
-$ make mysql-init
-````
+```bash
+make mysql-init
+make mysql-up
+```
 
-### MySQL環境のセットアップ
+- 作成には、初めは 5〜10 分ほどかかります（回線の速さで変わります）。最後に「Encryption keys generated successfully.」と表示されれば完了です。
+- 作成のすぐあとは、コンテナがもう起動しているので、起動のコマンドには「Running」と表示されます。
+- 起動したことを確認します。`docker-exment` で始まるコンテナの「STATUS」が「Up …」になっていれば完了です。
 
-````bash
-$ make mysql-up
-````
+```bash
+docker ps
+```
 
-### MariaDB 環境の構築
-
-````bash
-$ make mariadb-init
-````
-
-### MariaDB 環境のセットアップ
-
-````bash
-$ make mariadb-up
-````
-
-### SQL Server環境の構築
-
-````bash
-$ make sqlsrv-init
-````
-
-### SQL Server環境のセットアップ
-
-````bash
-$ make sqlsrv-up
-````
+- <span class="red bold">パソコンやサーバーを再起動すると、Exment は自動では起動しません。</span>docker-exment のフォルダーで、「2. 起動」のコマンド（例：`make mysql-up`）を実行してください。データは残ります。
 
 ### Exment初期設定
 - 次の URL にアクセスして、Exment の初期設定を行ってください。(※Web サーバーのポートを変更した場合は、そのポートでアクセスしてください)  
@@ -156,6 +144,11 @@ http://localhost
 | データベース名 | exment_database |
 | ユーザー名 | exment_user |
 | パスワード | secret |
+
+ホスト名は `127.0.0.1` や `localhost` ではなく、`mysql`（データベースのコンテナの名前）です。
+
+- `exment-boilerplate/.env` を編集するときは、`sudo` が必要です（例：`sudo vi exment-boilerplate/.env`）。作成のコマンドで、ファイルの所有者が変わるためです。
+- メールは、初めの設定のままでは届きません。[メール送信設定](/ja/mailsend_setting)のページを参照して設定してください。
 
 
 ## サーバーに接続する手順
@@ -178,6 +171,17 @@ docker exec -it 123412341234 /bin/bash
 ```
 
 - これで、Exment が動作している Web サーバーに接続できます。
+
+
+## うまくいかないとき
+
+| 状態 | 確認すること |
+| ---- | ---- |
+| 「permission denied」と表示され、docker のコマンドが動かない | `sudo usermod -aG docker $USER` を実行したあと、いったん Ubuntu（Linux）からログアウトして、開き直したか |
+| 「Cannot connect to the Docker daemon」と表示される | Docker が起動しているか。`sudo systemctl start docker` を実行します |
+| 「failed to bind host port 0.0.0.0:80/tcp」と表示される | 80 番ポートを、ほかのソフトウェアが使用しています。docker-exment の `.env` に `EXMENT_DOCKER_HTTP_PORTS=8080` と記述して、もう一度起動し、http://localhost:8080 にアクセスします |
+| 動作が非常に遅い（Windows） | ファイルを C ドライブ（`/mnt/c/...`）に配置していないか。Ubuntu 内（`~/`）に配置し直します |
+| データベースに接続できない | ホスト名が `mysql` などのコンテナの名前になっているか。ポートがコンテナ内の番号になっているか |
 
 
 ## その他
