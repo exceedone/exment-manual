@@ -309,7 +309,7 @@ setsebool -P httpd_can_network_connect on
 ~~~
 
 #### 13. Thực hiện cài đặt ban đầu trên trình duyệt
-Trên trình duyệt của máy tính của bạn, mở `http://(địa chỉ IP của máy chủ)/`. Khi màn hình cài đặt hiển thị, hãy làm theo các bước của [cài đặt đơn giản](/vi/quickstart_easy).
+Trên trình duyệt của máy tính của bạn, mở `http://(địa chỉ IP của máy chủ)/admin`. Khi màn hình cài đặt hiển thị, hãy làm theo các bước của [cài đặt đơn giản](/vi/quickstart_easy). Nếu không mở được với `/admin`, hãy mở không có phần đó.
 
 #### 14. (Chỉ với cài đặt đơn giản) Trả lại quyền
 Sau khi cài đặt ban đầu xong, hãy chạy các lệnh sau. Các lệnh này trả lại những quyền chỉ cần khi cài đặt.  

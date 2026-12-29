@@ -351,7 +351,7 @@ Cuando se conozcan los permisos mínimos, esta parte se revisará de acuerdo con
     7. Haga clic 2 veces en \[Aceptar\] para cerrar las propiedades
 -->
 
-17.  Inicie un navegador (Chrome o Microsoft Edge) y acceda a http://localhost/(alias del directorio virtual) (ejemplo: http://localhost/exment. Un sitio con «admin» en `ADMIN_ROUTE_PREFIX` está en http://localhost/exment/admin)  
+17.  Inicie un navegador (Chrome o Microsoft Edge) y acceda a http://localhost/(alias del directorio virtual)/admin (ejemplo: `http://localhost/exment/admin`). Si no se abre con `/admin`, ábrala sin él.  
     Se muestra la página de instalación de Exment.
 > Exment no es compatible con Internet Explorer. Use Chrome o Microsoft Edge para acceder a Exment
 

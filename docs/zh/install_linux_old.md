@@ -206,7 +206,7 @@ php artisan exment:setup-dir --easy=1
 php artisan exment:setup-dir
 ~~~
 
-- 用手边电脑的浏览器打开搭建好的 Web 服务器的 IP 地址，完成 Exment 的初始安装。
+- 用手边电脑的浏览器打开搭建好的 Web 服务器的 IP 地址，完成 Exment 的初始安装。要打开的地址是 `http://(服务器的 IP 地址)/admin`。如果加 `/admin` 打不开，请去掉后再打开。
 
 - ※用简易安装进行安装时，初始安装完成后，请执行下面的命令。把只在安装时需要的权限恢复原状。
 

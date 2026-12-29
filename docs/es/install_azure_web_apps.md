@@ -365,7 +365,7 @@ AWS_BUCKET_PLUGIN=(bucket de AWS S3 que se usa para los plugins)
 ADMIN_HTTPS=true
 ~~~
 
-- En el navegador de su PC, abra la dirección IP del servidor web creado y termine la instalación inicial de Exment.
+- En el navegador de su PC, abra la dirección IP del servidor web creado y termine la instalación inicial de Exment. La dirección es `http://(dirección IP del servidor)/admin`. Si no se abre con `/admin`, ábrala sin él.
 
 #### Servidor web: al cambiar la configuración
 - Cuando actualice Exment, cuando actualice archivos PHP o cuando cambie valores de configuración, ejecute el comando siguiente.

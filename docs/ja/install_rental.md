@@ -171,7 +171,7 @@ mv $HOME/(ドメイン名)/public_html_old $HOME/(ドメイン名)/public_html
 これで、Exment にアクセスする準備ができました。  
 [インストール手順](/ja/quickstart)に従って、設定を完了してください。  
 <span class="red bold">データベースの種類は「MariaDB」を選んでください。</span>Xserver のデータベースは MariaDB です。「MySQL」を選ぶと「お使いのデータベースはMariaDBですが…」と出て止まります。  
-※v7.2.1 以降は、この URL で Exment が表示されます。`.env` の `ADMIN_ROUTE_PREFIX` に「admin」が設定されているサイト（以前のバージョンでインストールしたサイト）では、URL の末尾に「/admin」を付けてください。  
+※はじめてインストールするときは、サイトの URL の末尾に「/admin」を付けて開きます。「/admin」で開かないときは、付けずに開いてください。インストールのあとの URL は、インストール画面の「URL の頭に付ける値」で決まります（空のときは「/admin」なし）。  
 
 
 **(7) タスクスケジュール（cron）を設定する**
@@ -339,7 +339,7 @@ ln -s $HOME/laravel/exment/public $HOME/www/exment
 
 これで、Exment にアクセスする準備ができました。  
 [インストール手順](/ja/quickstart)に従って、設定を完了してください。  
-※v7.2.1 以降は、この URL で Exment が表示されます。`.env` の `ADMIN_ROUTE_PREFIX` に「admin」が設定されているサイト（以前のバージョンでインストールしたサイト）では、URL の末尾に「/admin」を付けてください。  
+※はじめてインストールするときは、サイトの URL の末尾に「/admin」を付けて開きます。「/admin」で開かないときは、付けずに開いてください。インストールのあとの URL は、インストール画面の「URL の頭に付ける値」で決まります（空のときは「/admin」なし）。  
 
 
 **(8) タスクスケジュール（cron）を設定する**

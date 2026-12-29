@@ -77,7 +77,8 @@ Sie installieren Exment nach den Hinweisen auf dem Bildschirm.
 
 ### Den Installationsbildschirm öffnen
 Öffnen Sie zuerst im Browser die Seite von Exment.  
-Beispiel: http(s)://(URL Ihrer Website)  
+Beispiel: http(s)://(URL Ihrer Website)/admin  
+Öffnet sich die Seite mit `/admin` nicht, lassen Sie `/admin` weg.  
 
 
 ### Einstellung von Sprache und Zeitzone

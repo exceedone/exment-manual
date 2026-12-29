@@ -365,7 +365,7 @@ AWS_BUCKET_PLUGIN=(Bucket von AWS S3 für die Plugins)
 ADMIN_HTTPS=true
 ~~~
 
-- Geben Sie im Browser Ihres PCs die IP-Adresse des angelegten Webservers ein und schließen Sie die Erstinstallation von Exment ab.
+- Geben Sie im Browser Ihres PCs die IP-Adresse des angelegten Webservers ein und schließen Sie die Erstinstallation von Exment ab. Die Adresse ist `http://(IP-Adresse des Servers)/admin`. Öffnet sie sich mit `/admin` nicht, lassen Sie `/admin` weg.
 
 #### Webserver: bei geänderten Einstellungen
 - Führen Sie den folgenden Befehl aus, nachdem Sie Exment aktualisiert haben, wenn Sie PHP-Dateien aktualisiert haben oder wenn Sie Einstellungswerte geändert haben.

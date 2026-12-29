@@ -171,7 +171,7 @@ mv $HOME/(域名)/public_html_old $HOME/(域名)/public_html
 这样，打开 Exment 的准备就完成了。  
 请按照[安装步骤](/zh/quickstart)完成设置。  
 <span class="red bold">数据库类型请选择“MariaDB”。</span>Xserver 的数据库是 MariaDB；选择“MySQL”会显示“您使用的数据库是 MariaDB，但选择了 MySQL…”并停止。  
-※v7.2.1 以后，用这个 URL 就可以打开 Exment。`.env` 的 `ADMIN_ROUTE_PREFIX` 中有“admin”的站点（用以前的版本安装的站点），请在 URL 的末尾加上“/admin”。  
+※首次安装时，请在站点 URL 的末尾加上“/admin”打开。如果加“/admin”打不开，请去掉后再打开。安装后的 URL 由安装页面的“URL 前缀”决定（留空时没有“/admin”）。  
 
 
 **(7) 设置任务计划（cron）**
@@ -339,7 +339,7 @@ ln -s $HOME/laravel/exment/public $HOME/www/exment
 
 这样，打开 Exment 的准备就完成了。  
 请按照[安装步骤](/zh/quickstart)完成设置。  
-※v7.2.1 以后，用这个 URL 就可以打开 Exment。`.env` 的 `ADMIN_ROUTE_PREFIX` 中有“admin”的站点（用以前的版本安装的站点），请在 URL 的末尾加上“/admin”。  
+※首次安装时，请在站点 URL 的末尾加上“/admin”打开。如果加“/admin”打不开，请去掉后再打开。安装后的 URL 由安装页面的“URL 前缀”决定（留空时没有“/admin”）。  
 
 
 

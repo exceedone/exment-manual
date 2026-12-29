@@ -195,7 +195,7 @@ php artisan exment:setup-dir --easy=1
 php artisan exment:setup-dir
 ~~~
 
-- In the browser of your own PC, open the IP address of the web server you made and finish the initial installation of Exment.
+- In the browser of your own PC, open the IP address of the web server you made and finish the initial installation of Exment. The address to open is `http://(IP address of the server)/admin`. If it does not open with `/admin`, open it without.
 
 - Note: if you installed by the easy installation, run the following command when the initial installation is finished. It puts back the permissions that are needed only during installation.
 

@@ -171,7 +171,7 @@ mv $HOME/(도메인 이름)/public_html_old $HOME/(도메인 이름)/public_html
 이제 Exment를 열 준비가 되었습니다.  
 [설치 절차](/ko/quickstart)대로 설정을 마치십시오.  
 <span class="red bold">데이터베이스 종류는 "MariaDB"를 선택하십시오.</span> Xserver의 데이터베이스는 MariaDB입니다. "MySQL"을 선택하면 "사용 중인 데이터베이스는 MariaDB인데 MySQL을 선택했습니다…"라고 표시되며 멈춥니다.  
-※ v7.2.1 이후에는 이 URL로 Exment가 열립니다. `.env`의 `ADMIN_ROUTE_PREFIX`에 "admin"이 있는 사이트(이전 버전에서 설치한 사이트)는 URL 끝에 "/admin"을 붙이십시오.  
+※ 처음 설치할 때는 사이트 URL 끝에 "/admin"을 붙여 엽니다. "/admin"으로 열리지 않으면 붙이지 않고 여십시오. 설치 후의 URL은 설치 화면의 "URL 앞에 붙는 값"으로 정해집니다(비어 있으면 "/admin" 없음).  
 
 
 **(7) 작업 스케줄(cron)을 설정한다**
@@ -339,7 +339,7 @@ ln -s $HOME/laravel/exment/public $HOME/www/exment
 
 이제 Exment를 열 준비가 되었습니다.  
 [설치 절차](/ko/quickstart)대로 설정을 마치십시오.  
-※ v7.2.1 이후에는 이 URL로 Exment가 열립니다. `.env`의 `ADMIN_ROUTE_PREFIX`에 "admin"이 있는 사이트(이전 버전에서 설치한 사이트)는 URL 끝에 "/admin"을 붙이십시오.  
+※ 처음 설치할 때는 사이트 URL 끝에 "/admin"을 붙여 엽니다. "/admin"으로 열리지 않으면 붙이지 않고 여십시오. 설치 후의 URL은 설치 화면의 "URL 앞에 붙는 값"으로 정해집니다(비어 있으면 "/admin" 없음).  
 
 
 
