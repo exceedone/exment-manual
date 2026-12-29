@@ -170,7 +170,7 @@ So we strongly recommend the settings that prevent this problem. Set them with t
 `http://exment.localapp`
 
 ### Exment installation
-Install Exment by following the Exment [installation steps](/quickstart).  
+Install Exment by following the steps from ["zip Download / Extract" of the easy installation](/quickstart_easy?id=zip-download-extract) in order.  
 Exment is normally installed in the "C:\xampp\local" folder.  
 Here, we assume that it was installed in the "C:\xampp\local\exment" folder.  
 

@@ -1,6 +1,7 @@
-# Environment Setup with Linux
-These are the steps to put Exment on a Linux server.  
-They start from installing the web server and build everything from nothing.
+# Environment Setup with Linux (detailed steps)
+These are the steps to put Exment on a Linux server. You go on step by step, checking each one.  
+If you are used to Linux commands, you can also use the [short steps](/install_linux).  
+This page starts from installing the web server and builds everything from nothing.
 
 The overall flow is as follows.
 
@@ -190,10 +191,10 @@ EOF
 
 #### 8. (Recommended) Add the login user to the apache group
 Then the login user can edit the files in the exment folder. The group takes effect after you reconnect by SSH.  
-Note: the example below is for when the login user is "ec2-user".
+Note: replace `(login user name)` with your own user name.
 
 ~~~ bash
-usermod -aG apache ec2-user
+usermod -aG apache (login user name)
 ~~~
 
 #### 9. (Only if the database is on another server) Install the mysql command

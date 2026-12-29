@@ -180,7 +180,7 @@ Add the following items to the hosts file.
 ![XAMPP installation screen](img/xampp_mac/xampp_mac8.png)
 
 ### Exment installation
-Install Exment by following the Exment [installation steps](/quickstart).  
+Install Exment by following the steps from ["zip Download / Extract" of the easy installation](/quickstart_easy?id=zip-download-extract) in order.  
 Exment is normally installed in the "/Applications/XAMPP/local" folder.  
 Here, we assume that it was installed in the "/Applications/XAMPP/local/exment" folder.  
 

@@ -170,7 +170,7 @@ Wir empfehlen deshalb dringend eine Einstellung, die dieses Problem verhindert. 
 `http://exment.localapp`
 
 ### Exment installieren
-Installieren Sie Exment nach der [Installationsanleitung](/de/quickstart) von Exment.  
+Installieren Sie Exment, indem Sie der Reihe nach ab [„zip herunterladen und entpacken“ der einfachen Installation](/de/quickstart_easy?id=zip-herunterladen-und-entpacken) vorgehen.  
 Exment wird normalerweise im Ordner "C:\xampp\local" installiert.  
 Hier gehen wir davon aus, dass es im Ordner "C:\xampp\local\exment" installiert wurde.  
 

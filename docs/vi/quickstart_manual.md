@@ -38,7 +38,7 @@
 
 ## Lưu ý
 - Nếu xảy ra lỗi khi cài đặt, vui lòng tham khảo [Xử lý sự cố](/vi/troubleshooting).
-- ※ Rất xin lỗi, hiện tại chúng tôi không nhận các câu hỏi riêng về các bước cài đặt và việc xây dựng máy chủ. Nếu muốn được hỗ trợ riêng, vui lòng dùng dịch vụ hỗ trợ có phí.
+- ※Chúng tôi không nhận các câu hỏi riêng về các bước cài đặt và xây dựng máy chủ. Nếu cần hỗ trợ riêng, vui lòng dùng dịch vụ hỗ trợ có trả phí.
 
 ## Xây dựng máy chủ
 Nếu chưa tạo máy chủ, hãy chuẩn bị máy chủ Web và máy chủ cơ sở dữ liệu.  

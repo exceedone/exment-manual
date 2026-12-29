@@ -170,7 +170,7 @@ EXMENT_MYSQL_BIN_DIR="C:/xampp/mysql/bin"
 `http://exment.localapp`
 
 ### 安装 Exment
-按照 Exment 的[安装步骤](/zh/quickstart)安装 Exment。  
+请从[简易安装的“下载并解压 zip”](/zh/quickstart_easy?id=下载并解压-zip)开始依次进行，安装 Exment。  
 Exment 的安装通常在"C:\xampp\local"文件夹中进行。  
 这里假设安装在"C:\xampp\local\exment"文件夹中。  
 

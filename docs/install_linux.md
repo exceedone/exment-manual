@@ -1,6 +1,7 @@
-# Environment construction using Linux
-These are the steps to put Exment on a Linux server.  
-They start from installing the web server and build everything from nothing.
+# Environment construction using Linux (short steps)
+These are the steps to put Exment on a Linux server. They are short steps for people who are used to Linux commands.  
+If this is your first time, or you want to check each step as you go, see the [detailed steps](/install_centos_stream).  
+This page starts from installing the web server and builds everything from nothing.
 
 The overall flow is as follows.
 
@@ -150,10 +151,10 @@ systemctl restart php-fpm httpd
 ~~~
 
 - (Recommended) Add the login user to the apache group. Then the login user can freely edit the files in the exment folder. The group takes effect after you reconnect by SSH.  
-Note: the line below is for when the login user is "ec2-user".
+Note: replace `(login user name)` with your own user name.
 
 ~~~
-usermod -aG apache ec2-user
+usermod -aG apache (login user name)
 ~~~
 
 - **(Only if MySQL is not installed on the same server)**  

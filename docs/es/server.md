@@ -9,6 +9,9 @@ En esta página se hacen estas 4 cosas.
 3. Preparar la base de datos («Base de datos», más abajo)
 4. Instalar la aplicación Exment («Instalación de la aplicación», más abajo)
 
+**Primero, elija la página de su entorno en la lista de «[Servidor web](/es/server?id=servidor-web)», más abajo.** La página de cada entorno contiene los pasos hasta la instalación de Exment. Siga esa página hasta el final.  
+Los apartados de esta página a partir de «Instalación de composer» puede consultarlos cuando los necesite. En Linux y AWS, consulte antes «[Base de datos](/es/server?id=base-de-datos)» y prepare una base de datos vacía.
+
 <figure class="dg" data-dg="server_order" role="group" aria-label="Orden para preparar el servidor">
 <div class="dg-row">
 <div class="dg-node c-blue h"><i class="dg-n corner">1</i><i class="dg-i i-server"></i><div class="dg-t"><b>Servidor web</b><small>Apache, nginx o IIS, y PHP</small></div></div>
@@ -79,9 +82,9 @@ Prepare el servidor web con uno de estos procedimientos.
 - [Montaje en un servidor de alquiler](/es/install_rental)  
 →Si quiere publicar Exment y usarlo fácilmente también con otros miembros o desde un smartphone
 
-- [Montaje en Linux](/es/install_centos_stream)  
-→Los pasos para instalar Exment en Linux (CentOS Stream)  
- ※Si lo montó con CentOS8, vea [esta página](/es/install_linux)
+- [Montaje en Linux (pasos detallados)](/es/install_centos_stream)  
+→Si quiere instalar Exment en Linux  
+ ※Si está acostumbrado a los comandos de Linux, vea los [pasos resumidos](/es/install_linux)
 
 - [Montaje en IIS](/es/install_iis)  
 →Los pasos para instalar Exment en IIS

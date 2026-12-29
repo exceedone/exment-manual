@@ -199,7 +199,7 @@ extension=php_pdo_sqlsrv_83_ts_x64.dll
 
 
 ### Exment設定
-- 以降は、[インストール手順](/ja/quickstart)に従ってインストールを進めてください。
+- [かんたんインストールの「zipダウンロード・展開」](/ja/quickstart_easy?id=zipダウンロード・展開)から順に進めて、Exment をインストールします。
 
 - 「データベース設定」画面では、次の値を入力してください。
     - データベース種類 : SQL Server

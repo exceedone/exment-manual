@@ -70,7 +70,7 @@ Windows Server의 관리·데이터베이스 만들기·명령 등 일반적인 
    ![CGI의 추가](../img/iis/iis_s03.png)  
    그 밖의 역할(인증이나 압축 등)은 필요에 따라 추가하십시오(Exment 자체의 동작에는 추가할 필요가 없습니다)
 6. \[설치 선택 확인\]에서 "설치"를 클릭하고 설치가 끝나기를 기다립니다
-7. 설치가 끝나면 브라우저(Internet Explorer 등)를 시작하고 http://localhost 에 접속해서 IIS의 기본 페이지가 표시되는지 확인합니다
+7. 설치가 끝나면 브라우저(Microsoft Edge 등)를 시작하고 http://localhost 에 접속해서 IIS의 기본 페이지가 표시되는지 확인합니다
 
 > Windows 10에 설치하는 경우에는 \[제어판\] - \[프로그램\] -\[프로그램 및 기능\] - \[Windows 기능 켜기/끄기] 에서 "인터넷 정보 서비스"를 켜고, \[응용 프로그램 개발 기능\]에서 "CGI"를 켜십시오.
 
@@ -256,7 +256,7 @@ Exment에서 쓰는 MySQL을 설치하고 초기 구성을 합니다
 
 Exment를 실행하기 위한 IIS의 준비를 합니다
 1. URL Rewrite 모듈을 도입합니다.  
-   https://www.iis.net/downloads/microsoft/url-rewrite 에 접속해서 \[Install this extention\]을 클릭합니다
+   https://www.iis.net/downloads/microsoft/url-rewrite 에 접속해서 \[Install this extension\]을 클릭합니다
 2. urlrewrite2.exe가 다운로드되므로 실행하고, 화면의 안내에 따라 설치합니다
    1. \[설치\]를 클릭합니다  
       ![설치](../img/iis/IIS_WebPI01.png)
@@ -297,7 +297,7 @@ Exment에 필요한 PHP 라이브러리 관리 도구 (Composer)를 설치합니
    ![Composer의 설치](../img/iis/iis_composer03.png)
 5. "Setting Check"에 표시된 PHP의 경로가 올바른지 확인하고 다음으로 진행합니다  
    ![Composer의 설치](../img/iis/iis_composer04.png)
-6. "PHP Configration Error"가 표시되면 \[Create a php,ini file\] 또는 \[Update this php.ini\]에 체크하고 다음으로 진행합니다  
+6. "PHP Configuration Error"가 표시되면 \[Create a php.ini file\] 또는 \[Update this php.ini\]에 체크하고 다음으로 진행합니다  
    ![Composer의 설치](../img/iis/iis_composer05.png)
 7. "Proxy Settings"에서는 인터넷 접속에 쓰는 프록시를 지정합니다. 프록시를 쓰지 않는 경우에는 그대로 다음으로 진행합니다  
    ![Composer의 설치](../img/iis/iis_composer06.png)
@@ -365,7 +365,7 @@ Exment에 필요한 PHP 라이브러리 관리 도구 (Composer)를 설치합니
 8. index.php를 추가합니다  
    ![index.php의 추가](../img/iis/iis_s14.png)
 9.  Web.config에 URL 바꾸기 (Rewrite) 규칙을 추가합니다  
-   \[연결\] 창에서 "4."에서 추가한 가상 디렉터리 (예에서는 exment)를 고르고 \[URL 재작성\]을 더블 클릭으로 엽니다  
+   \[연결\] 창에서 위에서 추가한 가상 디렉터리 (예에서는 exment)를 고르고 \[URL 재작성\]을 더블 클릭으로 엽니다  
    ![가상 디렉터리 홈](../img/iis/iis_s15.png)
 10. \[작업\] 창에서 \[규칙 추가\]를 클릭합니다  
    ![URL 재작성](../img/iis/iis_s16.png)
@@ -458,7 +458,7 @@ Exment에 필요한 PHP 라이브러리 관리 도구 (Composer)를 설치합니
    > 예에서는 C:\exment  
    2. \[보안\] 탭을 열고 \[편집\]을 클릭합니다
    3. \[그룹 또는 사용자 이름\] 칸에서 \[IIS_IUSRS\]를 고릅니다
-   4. \[사용 권한\]에서 \[이름 확인\]을 클릭하고, \[사용 권한\] 칸의 \[쓰기\]의 \[허용\]의 체크를 해제합니다
+   4. \[사용 권한\] 칸의 \[쓰기\]의 \[허용\]의 체크를 해제합니다
    5. \[확인\]을 2번 클릭해서 속성을 닫습니다   
 
 19.  몇 개의 폴더에 쓰기 접근 권한을 추가합니다. 추가할 폴더·파일은 다음과 같습니다.

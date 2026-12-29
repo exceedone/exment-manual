@@ -337,10 +337,10 @@ Remove test database and access to it? : y # Eliminar la base de datos test
 Reload privilege tables now? : y #Volver a cargar las tablas de privilegios
 ~~~
 
-- Inicie sesión en MySQL.
+- Inicie sesión en MySQL. Cuando se le pida la contraseña, escriba la que ha definido antes.
 
 ~~~
-mysql -u root -p(contraseña)
+mysql -u root -p
 ~~~
 - Corrija my.cnf.
 
@@ -358,9 +358,22 @@ local-infile=1
 sudo systemctl restart mysqld
 ~~~
 
-- Cree la base de datos y el usuario para Exment.  
-※Aquí, la base de datos se llama «exment_database» y el usuario, «exment_user».  
-Además, la dirección IP de origen es «192.168.137.%».
+- Cree la base de datos y el usuario para Exment. Ejecute una de las dos opciones siguientes, según el servidor donde se instale Exment.  
+※Aquí, la base de datos se llama «exment_database» y el usuario, «exment_user».
+
+**Si Exment y MySQL están en el mismo servidor**
+
+~~~
+CREATE DATABASE exment_database;
+CREATE USER 'exment_user'@'localhost' IDENTIFIED BY '(contraseña para exment_user)';
+GRANT ALL ON exment_database.* TO 'exment_user'@'localhost';
+FLUSH PRIVILEGES;
+~~~
+
+Con esto, MySQL está listo. La configuración del cortafuegos que sigue no es necesaria.
+
+**Si Exment está en otro servidor**  
+※Aquí, la dirección IP de origen (el servidor de Exment) es «192.168.137.%».
 
 ~~~
 CREATE DATABASE exment_database;
@@ -369,7 +382,7 @@ GRANT ALL ON exment_database.* TO 'exment_user'@'192.168.137.%';
 FLUSH PRIVILEGES;
 ~~~
 
-- En la configuración del cortafuegos, permita el acceso a MySQL solo desde la dirección IP de origen.  
+- **(Solo si Exment está en otro servidor)** En la configuración del cortafuegos, permita el acceso a MySQL solo desde la dirección IP de origen.  
 ※Aquí, la dirección IP de origen es «192.168.137.%».
 
 ~~~

@@ -9,6 +9,9 @@
 3. 准备数据库（下面的“数据库”）
 4. 安装 Exment 应用（下面的“安装应用”）
 
+**首先，请从下面“[Web服务器](/zh/server?id=web服务器)”的列表中，选择适合您环境的页面。** 各环境的页面中，有直到安装 Exment 为止的步骤。请按照那个页面做到最后。  
+本页“安装composer”及其以下的内容，请在需要时查看。使用 Linux 和 AWS 时，请先查看“[数据库](/zh/server?id=数据库)”，准备好空的数据库。
+
 <figure class="dg" data-dg="server_order" role="group" aria-label="准备服务器的顺序图">
 <div class="dg-row">
 <div class="dg-node c-blue h"><i class="dg-n corner">1</i><i class="dg-i i-server"></i><div class="dg-t"><b>Web 服务器</b><small>Apache、nginx 或 IIS，以及 PHP</small></div></div>
@@ -79,9 +82,9 @@
 - [搭建租用服务器](/zh/install_rental)  
 →想公开 Exment，让其他成员和智能手机也能方便地使用时
 
-- [在 Linux 上搭建](/zh/install_centos_stream)  
-→在 Linux（CentOS Stream）上安装 Exment 时的步骤  
- ※用 CentOS8 搭建的用户请看[这里](/zh/install_linux)
+- [在 Linux 上搭建（详细步骤）](/zh/install_centos_stream)  
+→想在 Linux 上安装 Exment 时  
+ ※熟悉 Linux 命令的用户请看[简短步骤](/zh/install_linux)
 
 - [在 IIS 上搭建](/zh/install_iis)  
 →在 IIS 上安装 Exment 时的步骤

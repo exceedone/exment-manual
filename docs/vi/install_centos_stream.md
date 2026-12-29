@@ -1,5 +1,6 @@
-# Dựng môi trường bằng Linux
-Đây là các bước cài Exment trên máy chủ Linux.  
+# Dựng môi trường bằng Linux (các bước chi tiết)
+Đây là các bước cài Exment trên máy chủ Linux. Bạn làm từng bước một và kiểm tra ở mỗi bước.  
+Nếu đã quen với các lệnh Linux, bạn cũng có thể dùng [các bước ngắn gọn](/vi/install_linux).  
 Bắt đầu từ việc cài máy chủ Web, dựng từ chỗ chưa có gì.
 
 Trình tự chung như sau.
@@ -190,10 +191,10 @@ EOF
 
 #### 8. (Khuyến nghị) Thêm người dùng đăng nhập vào nhóm apache
 Khi đó người dùng đăng nhập có thể sửa các tệp trong thư mục exment. Nhóm có hiệu lực sau khi bạn kết nối lại bằng SSH.  
-※Ví dụ sau là khi người dùng đăng nhập là "ec2-user".
+※Hãy thay `(tên người dùng đăng nhập)` bằng tên người dùng của bạn.
 
 ~~~ bash
-usermod -aG apache ec2-user
+usermod -aG apache (tên người dùng đăng nhập)
 ~~~
 
 #### 9. (Chỉ khi cơ sở dữ liệu ở máy chủ khác) Cài lệnh mysql

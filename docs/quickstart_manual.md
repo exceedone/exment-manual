@@ -38,7 +38,7 @@ How to install Exment manually, one command at a time.
 
 ## important point
 - If an error occurs during installation, please refer to [Troubleshooting](/troubleshooting).
-- ※We are very sorry, but at present we do not accept individual inquiries about the installation procedure or server construction. If you would like individual support, please request paid support.
+- Note: we do not accept individual inquiries about the installation steps or about building a server. If you need individual help, please use the paid support.
 
 ## Server settings
 If you have not built a server yet, prepare a web server and a database server.  

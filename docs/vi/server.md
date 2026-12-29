@@ -9,6 +9,9 @@ Trên trang này có 4 việc cần làm.
 3. Chuẩn bị cơ sở dữ liệu (mục "Cơ sở dữ liệu" ở dưới)
 4. Cài đặt ứng dụng Exment (mục "Cài đặt ứng dụng" ở dưới)
 
+**Trước hết, hãy chọn trang dành cho môi trường của bạn trong danh sách ở mục "[Máy chủ Web](/vi/server?id=máy-chủ-web)" bên dưới.** Trang của từng môi trường có các bước cho đến khi cài xong Exment. Hãy làm theo trang đó đến hết.  
+Các mục từ "Cài đặt composer" trở xuống trên trang này, hãy xem khi cần. Với Linux và AWS, hãy xem mục "[Cơ sở dữ liệu](/vi/server?id=cơ-sở-dữ-liệu)" trước và chuẩn bị một cơ sở dữ liệu trống.
+
 <figure class="dg" data-dg="server_order" role="group" aria-label="Sơ đồ thứ tự chuẩn bị máy chủ">
 <div class="dg-row">
 <div class="dg-node c-blue h"><i class="dg-n corner">1</i><i class="dg-i i-server"></i><div class="dg-t"><b>Máy chủ Web</b><small>Apache, nginx hoặc IIS, và PHP</small></div></div>
@@ -79,9 +82,9 @@ Hãy chuẩn bị máy chủ Web theo một trong các hướng dẫn dưới đ
 - [Xây dựng trên máy chủ thuê](/vi/install_rental)  
 →Khi muốn công khai Exment và dễ dàng truy cập từ các thành viên khác hoặc từ điện thoại thông minh
 
-- [Xây dựng trên Linux](/vi/install_centos_stream)  
-→Các bước cài đặt Exment trên Linux (CentOS Stream)  
- ※Nếu bạn đã xây dựng trên CentOS8, vui lòng xem [tại đây](/vi/install_linux)
+- [Xây dựng trên Linux (các bước chi tiết)](/vi/install_centos_stream)  
+→Khi muốn cài đặt Exment trên Linux  
+ ※Nếu bạn đã quen với các lệnh Linux, hãy xem [các bước ngắn gọn](/vi/install_linux)
 
 - [Xây dựng trên IIS](/vi/install_iis)  
 →Các bước xây dựng Exment trên IIS

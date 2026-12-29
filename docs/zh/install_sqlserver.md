@@ -199,7 +199,7 @@ extension=php_pdo_sqlsrv_83_ts_x64.dll
 
 
 ### Exment 设置
-- 之后请按照[安装步骤](/zh/quickstart)继续安装。
+- 请从[简易安装的“下载并解压 zip”](/zh/quickstart_easy?id=下载并解压-zip)开始依次进行，安装 Exment。
 
 - 在数据库设置的页面中，请输入下面的值。
     - 数据库类型 : SQL Server

@@ -15,7 +15,7 @@ Cả hai đều có trình tự chung giống nhau.
 2. Kết nối tới máy chủ bằng SSH và cài composer
 3. Cài Exment vào thư mục không được công khai trên Web
 4. Chỉ công khai thư mục "public" của Exment trên Web
-5. Hoàn tất thiết lập theo [các bước cài đặt](/vi/quickstart)
+5. [Cài đặt dữ liệu ban đầu](/vi/quickstart_easy?id=cài-đặt-dữ-liệu-ban-đầu) bằng trình duyệt
 6. Thiết lập lịch tác vụ (cron)
 
 <figure class="dg" data-dg="rental_shape" role="group" aria-label="Cấu hình hoàn chỉnh trên máy chủ thuê">
@@ -169,7 +169,7 @@ mv $HOME/(tên miền)/public_html_old $HOME/(tên miền)/public_html
 **(6) Tiếp tục cài đặt**
 
 Đến đây đã sẵn sàng để mở Exment.  
-Hãy hoàn tất thiết lập theo [các bước cài đặt](/vi/quickstart).  
+Hãy mở trang bằng trình duyệt và làm theo các bước ở [mục "Cài đặt dữ liệu ban đầu" của cài đặt đơn giản](/vi/quickstart_easy?id=cài-đặt-dữ-liệu-ban-đầu).  
 <span class="red bold">Hãy chọn "MariaDB" làm cơ sở dữ liệu.</span> Cơ sở dữ liệu của Xserver là MariaDB; chọn "MySQL" sẽ dừng với thông báo "Cơ sở dữ liệu của bạn là MariaDB nhưng bạn đã chọn MySQL...".  
 ※ Khi cài đặt lần đầu, hãy mở URL của site với "/admin" ở cuối. Nếu không mở được với "/admin", hãy mở không có phần đó. URL sau khi cài đặt do mục "Tiền tố URL" trên màn hình cài đặt quyết định (để trống thì không có "/admin").  
 
@@ -339,7 +339,7 @@ ln -s $HOME/laravel/exment/public $HOME/www/exment
 **(7) Tiếp tục cài đặt**
 
 Đến đây đã sẵn sàng để mở Exment.  
-Hãy hoàn tất thiết lập theo [các bước cài đặt](/vi/quickstart).  
+Hãy mở trang bằng trình duyệt và làm theo các bước ở [mục "Cài đặt dữ liệu ban đầu" của cài đặt đơn giản](/vi/quickstart_easy?id=cài-đặt-dữ-liệu-ban-đầu).  
 ※ Khi cài đặt lần đầu, hãy mở URL của site với "/admin" ở cuối. Nếu không mở được với "/admin", hãy mở không có phần đó. URL sau khi cài đặt do mục "Tiền tố URL" trên màn hình cài đặt quyết định (để trống thì không có "/admin").  
 
 

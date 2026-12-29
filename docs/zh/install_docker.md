@@ -138,8 +138,8 @@ docker ps
 
 - <span class="red bold">电脑或服务器重启后，Exment 不会自动启动。</span>请在 docker-exment 文件夹中执行“2. 启动”的命令（例如 `make mysql-up`）。数据会保留。
 
-### Exment 初始设置
-- 请打开下面的 URL，进行 Exment 的初始设置。(※更改了 Web 服务器的端口时，请用那个端口打开)  
+### 安装 Exment
+- 请打开下面的 URL，安装 Exment。(※更改了 Web 服务器的端口时，请用那个端口打开)  
 http://localhost
 
 

@@ -1,5 +1,6 @@
-# 用 Linux 搭建环境
-这是在 Linux 服务器上安装 Exment 的步骤。  
+# 用 Linux 搭建环境（简短步骤）
+这是在 Linux 服务器上安装 Exment 的步骤。这是面向熟悉 Linux 命令的用户的简短步骤。  
+第一次安装的用户，或想一步一步确认着进行的用户，请看[详细步骤](/zh/install_centos_stream)。  
 从安装 Web 服务器开始，从零搭建。
 
 大致流程如下。
@@ -150,10 +151,10 @@ systemctl restart php-fpm httpd
 ~~~
 
 - (推荐)把登录用户添加到 apache 组。这样，登录用户就可以自由编辑 exment 文件夹里的文件。组在用 SSH 重新连接后生效。  
-※下面是登录用户为“ec2-user”的情况。
+※请把 `(登录用户名)` 换成您的用户名。
 
 ~~~
-usermod -aG apache ec2-user
+usermod -aG apache (登录用户名)
 ~~~
 
 - **(仅在不把 MySQL 安装在同一台服务器上时)**  

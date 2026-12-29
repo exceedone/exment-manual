@@ -337,10 +337,10 @@ Remove test database and access to it? : y # 删除 test 数据库
 Reload privilege tables now? : y #重新读取 privilege 表
 ~~~
 
-- 登录 MySQL。
+- 登录 MySQL。提示输入密码时，请输入上面设置的密码。
 
 ~~~
-mysql -u root -p(密码)
+mysql -u root -p
 ~~~
 - 修改 my.cnf。
 
@@ -358,9 +358,22 @@ local-infile=1
 sudo systemctl restart mysqld
 ~~~
 
-- 创建 Exment 用的数据库和用户。  
-※这里把数据库名设为“exment_database”，用户设为“exment_user”。  
-另外，把连接来源的 IP 地址设为“192.168.137.%”。
+- 创建 Exment 用的数据库和用户。请根据安装 Exment 的服务器，执行下面两种中的一种。  
+※这里把数据库名设为“exment_database”，用户设为“exment_user”。
+
+**在同一台服务器上使用 Exment 和 MySQL 时**
+
+~~~
+CREATE DATABASE exment_database;
+CREATE USER 'exment_user'@'localhost' IDENTIFIED BY '(exment_user 用的密码)';
+GRANT ALL ON exment_database.* TO 'exment_user'@'localhost';
+FLUSH PRIVILEGES;
+~~~
+
+这样，MySQL 就准备好了。不需要进行接下来的防火墙设置。
+
+**在另一台服务器上使用 Exment 时**  
+※这里把连接来源（Exment 的服务器）的 IP 地址设为“192.168.137.%”。
 
 ~~~
 CREATE DATABASE exment_database;
@@ -369,7 +382,7 @@ GRANT ALL ON exment_database.* TO 'exment_user'@'192.168.137.%';
 FLUSH PRIVILEGES;
 ~~~
 
-- 在防火墙的设置中，只允许从连接来源的 IP 地址访问 MySQL。  
+- **（仅在另一台服务器上使用 Exment 时）** 在防火墙的设置中，只允许从连接来源的 IP 地址访问 MySQL。  
 ※这里把连接来源的 IP 地址设为“192.168.137.%”。
 
 ~~~

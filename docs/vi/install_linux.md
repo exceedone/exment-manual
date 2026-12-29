@@ -1,5 +1,6 @@
-# Dựng môi trường bằng Linux
-Đây là các bước cài Exment trên máy chủ Linux.  
+# Dựng môi trường bằng Linux (các bước ngắn gọn)
+Đây là các bước cài Exment trên máy chủ Linux. Đây là các bước ngắn gọn dành cho người đã quen với các lệnh Linux.  
+Nếu bạn làm lần đầu, hoặc muốn vừa làm vừa kiểm tra từng bước, hãy xem [các bước chi tiết](/vi/install_centos_stream).  
 Bắt đầu từ việc cài máy chủ Web, dựng từ chỗ chưa có gì.
 
 Trình tự chung như sau.
@@ -150,10 +151,10 @@ systemctl restart php-fpm httpd
 ~~~
 
 - (Khuyến nghị) Thêm người dùng đăng nhập vào nhóm apache. Như vậy, người dùng đăng nhập có thể tự do sửa các tệp trong thư mục exment. Nhóm được áp dụng sau khi kết nối lại SSH.  
-※Dưới đây là trường hợp người dùng đăng nhập là "ec2-user".
+※Hãy thay `(tên người dùng đăng nhập)` bằng tên người dùng của bạn.
 
 ~~~
-usermod -aG apache ec2-user
+usermod -aG apache (tên người dùng đăng nhập)
 ~~~
 
 - **(Chỉ khi không cài MySQL trên cùng máy chủ)**  

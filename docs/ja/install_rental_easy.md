@@ -3,7 +3,7 @@
 > **2026 年 11 月 28 日から 2026 年 12 月 30 日までに「かんたんインストール」で Exment を入れた方へ**  
 > サーバーの設定によって、Exment の本体が、Web から見える場所に置かれていることがあります。[本体の場所の確認と移し方](/ja/installer_place)をご覧ください。確認は数分でできます。今の exment-installer.php（1.0.1 以上）では、直っています。
 
-レンタルサーバー（Xserver・さくらインターネット など）に、**ファイルを 1 つ上げてブラウザーで開くだけ**で Exment を入れる方法です。SSH や composer は使いません。  
+レンタルサーバー（Xserver・さくらインターネット など）に、**ファイルを 1 つアップロードして、ブラウザーで開くだけ**で Exment を入れる方法です。SSH や composer は使いません。  
 レンタルサーバーを借りて、自分で Exment を入れたい方のためのページです。
 
 SSH を使って自分で入れるときは、[レンタルサーバーによる環境構築](/ja/install_rental)を見てください。
@@ -21,7 +21,7 @@ SSH を使って自分で入れるときは、[レンタルサーバーによる
 - PHP 8.2〜8.4（サーバーの管理画面で選べます）
     - v7.3.3 から、PHP の安全のためのサポートが 120 日以内に終わるとき、または終わっているときは、サーバーのチェックに ⚠ が出ます（インストールは続けられます）。PHP 8.2 のサポートは 2026-12-31 で終わりです。サーバーで選べるなら 8.3 以上にしてください。
 - MySQL 8.0 以上、または MariaDB 10.11 以上の、**空の**データベース（作り方は、下の「[サーバーごとの注意](/ja/install_rental_easy?id=サーバーごとの注意)」）
-- FTP、またはサーバーのファイルマネージャー（ファイルを上げる・開くため）
+- FTP、またはサーバーのファイルマネージャー（ファイルをアップロードする・開くため）
 - 空き容量 400MB ほど
 
 ## 手順
@@ -49,7 +49,7 @@ SSH を使って自分で入れるときは、[レンタルサーバーによる
 
 1. [exment-installer.zip](https://exment.net/downloads/installer/exment-installer.zip) をダウンロードして展開し、中の `exment-installer.php` を取り出します。
     zip の SHA-256 は [exment-installer.zip.sha256](https://exment.net/downloads/installer/exment-installer.zip.sha256) に書いてあります。
-2. Exment を置きたいフォルダーに、`exment-installer.php` を上げます。
+2. Exment を置きたいフォルダーに、`exment-installer.php` をアップロードします。
     - ドメインのトップで使う：`public_html`（さくらは `www`）
     - 一部のフォルダーで使う：`public_html/exment` など。**空のフォルダー**にしてください。
 3. ブラウザーで開きます（例：`https://example.com/exment-installer.php`）。

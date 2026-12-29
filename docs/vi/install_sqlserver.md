@@ -199,7 +199,7 @@ Hãy cài driver ODBC và driver PHP cho từng hệ điều hành theo các bư
 
 
 ### Thiết lập Exment
-- Sau đó, hãy tiến hành cài đặt theo [các bước cài đặt](/vi/quickstart).
+- Hãy làm lần lượt từ [mục "Tải và giải nén tệp zip" của cài đặt đơn giản](/vi/quickstart_easy?id=tải-và-giải-nén-tệp-zip) để cài Exment.
 
 - Ở màn hình "Cài đặt cơ sở dữ liệu", hãy nhập các giá trị sau.
     - Loại cơ sở dữ liệu : SQL Server

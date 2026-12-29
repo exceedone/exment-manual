@@ -70,7 +70,7 @@ Windows Server 的管理、创建数据库、命令等一般的 IT 知识没有�
    ![添加 CGI](../img/iis/iis_s03.png)  
    其他角色（认证、压缩等）请根据需要添加（Exment 本身的运行不需要添加）
 6. 在 \[确认安装所选内容\] 中单击“安装”，等待安装完成
-7. 安装完成后，启动浏览器 (Internet Explorer 等)，访问 http://localhost ，确认可以显示 IIS 的默认页面
+7. 安装完成后，启动浏览器 (Microsoft Edge 等)，访问 http://localhost ，确认可以显示 IIS 的默认页面
 
 > 安装到 Windows 10 时，请在 \[控制面板\] - \[程序\] -\[程序和功能\] - \[启用或关闭 Windows 功能] 中启用“Internet Information Services”，并在 \[应用程序开发功能\] 中启用“CGI”。
 
@@ -256,7 +256,7 @@ Windows Server 的管理、创建数据库、命令等一般的 IT 知识没有�
 
 进行运行 Exment 所需的 IIS 准备
 1. 安装 URL Rewrite 模块。  
-   访问 https://www.iis.net/downloads/microsoft/url-rewrite ，单击 \[Install this extention\]
+   访问 https://www.iis.net/downloads/microsoft/url-rewrite ，单击 \[Install this extension\]
 2. 会下载 urlrewrite2.exe，请运行它，按页面的提示进行安装
    1. 单击 \[安装\]  
       ![安装](../img/iis/IIS_WebPI01.png)
@@ -297,7 +297,7 @@ Windows Server 的管理、创建数据库、命令等一般的 IT 知识没有�
    ![安装 Composer](../img/iis/iis_composer03.png)
 5. 确认 "Setting Check" 中显示的 PHP 路径正确，继续下一步  
    ![安装 Composer](../img/iis/iis_composer04.png)
-6. 显示 "PHP Configration Error" 时，勾选 \[Create a php,ini file\] 或 \[Update this php.ini\]，继续下一步  
+6. 显示 "PHP Configuration Error" 时，勾选 \[Create a php.ini file\] 或 \[Update this php.ini\]，继续下一步  
    ![安装 Composer](../img/iis/iis_composer05.png)
 7. 在 "Proxy Settings" 中指定连接互联网时使用的代理。不使用代理时，直接继续下一步  
    ![安装 Composer](../img/iis/iis_composer06.png)
@@ -365,7 +365,7 @@ Windows Server 的管理、创建数据库、命令等一般的 IT 知识没有�
 8. 添加 index.php  
    ![添加 index.php](../img/iis/iis_s14.png)
 9.  在 Web.config 中添加 URL 重写 (Rewrite) 的规则  
-   在 \[连接\] 窗格中选择在“4.”中添加的虚拟目录 (例子中是 exment)，双击打开 \[URL 重写\]  
+   在 \[连接\] 窗格中选择在上面添加的虚拟目录 (例子中是 exment)，双击打开 \[URL 重写\]  
    ![虚拟目录主页](../img/iis/iis_s15.png)
 10. 在 \[操作\] 窗格中单击 \[添加规则\]  
    ![URL 重写](../img/iis/iis_s16.png)
@@ -458,7 +458,7 @@ Windows Server 的管理、创建数据库、命令等一般的 IT 知识没有�
    > 例子中是 C:\exment  
    2. 打开 \[安全\] 选项卡，单击 \[编辑\]
    3. 在 \[组或用户名\] 栏中选择 \[IIS_IUSRS\]
-   4. 在 \[权限\] 中单击\[检查名称\]，取消勾选 \[权限\] 栏中 \[写入\] 的 \[允许\]
+   4. 取消勾选 \[权限\] 栏中 \[写入\] 的 \[允许\]
    5. 单击 2 次 \[确定\]，关闭属性   
 
 19.  给几个文件夹添加写入访问权限。要添加的文件夹和文件如下。

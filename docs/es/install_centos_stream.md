@@ -1,5 +1,6 @@
-# Creación del entorno en Linux
-Estos son los pasos para instalar Exment en un servidor Linux.  
+# Creación del entorno en Linux (pasos detallados)
+Estos son los pasos para instalar Exment en un servidor Linux. Se avanza paso a paso, comprobando cada uno.  
+Si está acostumbrado a los comandos de Linux, también puede usar los [pasos resumidos](/es/install_linux).  
 Se empieza por la instalación del servidor web y se crea todo desde cero.
 
 El flujo general es el siguiente.
@@ -190,10 +191,10 @@ EOF
 
 #### 8. (Recomendado) Añadir el usuario de inicio de sesión al grupo apache
 Así el usuario de inicio de sesión puede editar los archivos de la carpeta exment. El grupo tiene efecto después de volver a conectarse por SSH.  
-※El ejemplo siguiente es para el usuario «ec2-user».
+※Sustituya `(usuario de inicio de sesión)` por su nombre de usuario.
 
 ~~~ bash
-usermod -aG apache ec2-user
+usermod -aG apache (usuario de inicio de sesión)
 ~~~
 
 #### 9. (Solo si la base de datos está en otro servidor) Instalar el comando mysql

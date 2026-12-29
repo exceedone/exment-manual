@@ -9,6 +9,9 @@ Exment를 설치하기 전에 준비하는 웹 서버와 데이터베이스의 �
 3. 데이터베이스를 준비한다(아래의 "데이터베이스")
 4. Exment 앱을 설치한다(아래의 "앱 설치")
 
+**먼저 아래 "[웹 서버](/ko/server?id=웹-서버)"의 목록에서 쓰시는 환경의 페이지를 고르십시오.** 환경별 페이지에는 Exment를 설치하는 데까지의 절차가 있습니다. 그 페이지를 끝까지 진행하십시오.  
+이 페이지의 "composer 도입"부터 그 아래는 필요할 때 보십시오. Linux와 AWS에서는 먼저 "[데이터베이스](/ko/server?id=데이터베이스)"를 보고 빈 데이터베이스를 준비하십시오.
+
 <figure class="dg" data-dg="server_order" role="group" aria-label="서버를 준비하는 순서 그림">
 <div class="dg-row">
 <div class="dg-node c-blue h"><i class="dg-n corner">1</i><i class="dg-i i-server"></i><div class="dg-t"><b>웹 서버</b><small>Apache·nginx·IIS와 PHP</small></div></div>
@@ -79,9 +82,9 @@ Exment를 설치하기 전에 준비하는 웹 서버와 데이터베이스의 �
 - [임대 서버 구축](/ko/install_rental)  
 → Exment를 공개하여 다른 멤버나 스마트폰에서도 손쉽게 쓰고 싶을 때
 
-- [Linux에 구축](/ko/install_centos_stream)  
-→ Exment를 Linux(CentOS Stream)에 설치할 때의 절차  
- ※ CentOS8로 구축했던 분은 [여기](/ko/install_linux)
+- [Linux에 구축(자세한 절차)](/ko/install_centos_stream)  
+→ Exment를 Linux에 설치하고 싶을 때  
+ ※ Linux 명령에 익숙한 분은 [짧은 절차](/ko/install_linux)를 보십시오
 
 - [IIS에 구축](/ko/install_iis)  
 → Exment를 IIS에 설치할 때의 절차

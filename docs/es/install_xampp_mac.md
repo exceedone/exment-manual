@@ -181,7 +181,7 @@ Añada las siguientes líneas al archivo hosts.
 ![Pantalla de instalación de XAMPP](../img/xampp_mac/xampp_mac8.png)
 
 ### Instalación de Exment
-Instale Exment siguiendo los [Pasos de la instalación](/es/quickstart) de Exment.  
+Instale Exment siguiendo los pasos en orden, a partir de [«Descarga y descompresión del zip» de la instalación fácil](/es/quickstart_easy?id=descarga-y-descompresión-del-zip).  
 Normalmente, Exment se instala dentro de la carpeta "/Applications/XAMPP/local".  
 Aquí se supone que se ha instalado dentro de la carpeta "/Applications/XAMPP/local/exment".  
 

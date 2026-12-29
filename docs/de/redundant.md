@@ -51,7 +51,7 @@ EXMENT_DRIVER_EXMENT=s3 #Wohin Exment Dateien hochlädt. Auf s3 setzen
 AWS_ACCESS_KEY_ID=XXXXXX #Zugriffsschlüssel für S3 von AWS
 AWS_SECRET_ACCESS_KEY=XXXXXX #Geheimer Schlüssel für S3 von AWS
 AWS_DEFAULT_REGION=ap-northeast-1 #Region von S3 von AWS
-AWS_BUCKET=XXXXXX #Bucket-Name von S3 von AWS
+AWS_BUCKET_EXMENT=XXXXXX #Bucket-Name für Anhänge
 
 ###Verwaltung der Sessions
 SESSION_DRIVER=redis #Auf redis ändern

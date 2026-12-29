@@ -199,7 +199,7 @@ extension=php_pdo_sqlsrv_83_ts_x64.dll
 
 
 ### Exment 설정
-- 이후에는 [설치 절차](/ko/quickstart)대로 설치를 진행하십시오.
+- [간편 설치의 "zip 다운로드·압축 풀기"](/ko/quickstart_easy?id=zip-다운로드·압축-풀기)부터 차례대로 진행하여 Exment를 설치합니다.
 
 - 데이터베이스 설정 화면에서는 다음 값을 입력하십시오.
     - 데이터베이스 유형 : SQL Server

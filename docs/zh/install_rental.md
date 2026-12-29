@@ -15,7 +15,7 @@
 2. 用 SSH 连接服务器，安装 composer
 3. 把 Exment 安装到不对 Web 公开的文件夹中
 4. 只把 Exment 的“public”文件夹对 Web 公开
-5. 按照[安装步骤](/zh/quickstart)完成设置
+5. 在浏览器中进行[安装初始数据](/zh/quickstart_easy?id=安装初始数据)
 6. 设置任务计划（cron）
 
 <figure class="dg" data-dg="rental_shape" role="group" aria-label="装在租用服务器上时的完成结构">
@@ -169,7 +169,7 @@ mv $HOME/(域名)/public_html_old $HOME/(域名)/public_html
 **(6) 继续安装**
 
 这样，打开 Exment 的准备就完成了。  
-请按照[安装步骤](/zh/quickstart)完成设置。  
+请用浏览器打开网站，按照[简易安装的“安装初始数据”](/zh/quickstart_easy?id=安装初始数据)的步骤进行。  
 <span class="red bold">数据库类型请选择“MariaDB”。</span>Xserver 的数据库是 MariaDB；选择“MySQL”会显示“您使用的数据库是 MariaDB，但选择了 MySQL…”并停止。  
 ※首次安装时，请在站点 URL 的末尾加上“/admin”打开。如果加“/admin”打不开，请去掉后再打开。安装后的 URL 由安装页面的“URL 前缀”决定（留空时没有“/admin”）。  
 
@@ -339,7 +339,7 @@ ln -s $HOME/laravel/exment/public $HOME/www/exment
 **(7) 继续安装**
 
 这样，打开 Exment 的准备就完成了。  
-请按照[安装步骤](/zh/quickstart)完成设置。  
+请用浏览器打开网站，按照[简易安装的“安装初始数据”](/zh/quickstart_easy?id=安装初始数据)的步骤进行。  
 ※首次安装时，请在站点 URL 的末尾加上“/admin”打开。如果加“/admin”打不开，请去掉后再打开。安装后的 URL 由安装页面的“URL 前缀”决定（留空时没有“/admin”）。  
 
 

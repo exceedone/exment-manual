@@ -138,8 +138,8 @@ docker ps
 
 - **PC나 서버를 다시 시작하면 Exment는 자동으로 시작되지 않습니다.** docker-exment 폴더에서 "2. 시작"의 명령(예: `make mysql-up`)을 실행하십시오. 데이터는 남아 있습니다.
 
-### Exment 초기 설정
-- 다음 URL을 열어서 Exment의 초기 설정을 하십시오. (※Web 서버의 포트를 바꿨을 때는 그 포트로 여십시오)  
+### Exment 설치
+- 다음 URL을 열어서 Exment를 설치하십시오. (※Web 서버의 포트를 바꿨을 때는 그 포트로 여십시오)  
 http://localhost
 
 

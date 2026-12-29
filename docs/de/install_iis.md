@@ -70,7 +70,7 @@ Wenn das Feature IIS auf dem Server nicht aktiviert ist, installieren Sie zuerst
    ![CGI hinzufügen](../img/iis/iis_s03.png)  
    Fügen Sie andere Rollen (Authentifizierung, Komprimierung usw.) nach Bedarf hinzu (für den Betrieb von Exment selbst ist nichts weiter nötig)
 6. Klicken Sie bei \[Bestätigung\] auf „Installieren“ und warten Sie, bis die Installation fertig ist
-7. Starten Sie nach der Installation einen Browser (Internet Explorer oder Ähnliches), öffnen Sie http://localhost und prüfen Sie, dass die Standardseite von IIS angezeigt wird
+7. Starten Sie nach der Installation einen Browser (Microsoft Edge oder Ähnliches), öffnen Sie http://localhost und prüfen Sie, dass die Standardseite von IIS angezeigt wird
 
 > Wenn Sie unter Windows 10 installieren, aktivieren Sie unter \[Systemsteuerung\] - \[Programme\] -\[Programme und Features\] - \[Windows-Features aktivieren oder deaktivieren] die „Internetinformationsdienste“ und unter \[Anwendungsentwicklungsfeatures\] „CGI“.
 
@@ -254,7 +254,7 @@ Hier wird MySQL 8.4.X installiert
 
 Bereiten Sie IIS für die Ausführung von Exment vor
 1. Richten Sie das Modul URL Rewrite ein.  
-   Öffnen Sie https://www.iis.net/downloads/microsoft/url-rewrite und klicken Sie auf \[Install this extention\]
+   Öffnen Sie https://www.iis.net/downloads/microsoft/url-rewrite und klicken Sie auf \[Install this extension\]
 2. urlrewrite2.exe wird heruntergeladen. Führen Sie die Datei aus und installieren Sie nach den Anweisungen auf dem Bildschirm
    1. Klicken Sie auf \[Installieren\]  
       ![Installieren](../img/iis/IIS_WebPI01.png)
@@ -295,7 +295,7 @@ Installieren Sie das Verwaltungswerkzeug für PHP-Bibliotheken (Composer), das E
    ![Composer installieren](../img/iis/iis_composer03.png)
 5. Prüfen Sie, dass der bei "Setting Check" angezeigte Pfad von PHP richtig ist, und gehen Sie weiter  
    ![Composer installieren](../img/iis/iis_composer04.png)
-6. Wenn "PHP Configration Error" angezeigt wird, setzen Sie das Häkchen bei \[Create a php,ini file\] oder \[Update this php.ini\] und gehen Sie weiter  
+6. Wenn "PHP Configuration Error" angezeigt wird, setzen Sie das Häkchen bei \[Create a php.ini file\] oder \[Update this php.ini\] und gehen Sie weiter  
    ![Composer installieren](../img/iis/iis_composer05.png)
 7. Geben Sie bei "Proxy Settings" den Proxy an, den Sie für die Internetverbindung verwenden. Wenn Sie keinen Proxy verwenden, gehen Sie ohne Änderung weiter  
    ![Composer installieren](../img/iis/iis_composer06.png)
@@ -363,7 +363,7 @@ Installieren Sie das Verwaltungswerkzeug für PHP-Bibliotheken (Composer), das E
 8. Fügen Sie index.php hinzu  
    ![index.php hinzufügen](../img/iis/iis_s14.png)
 9.  Fügen Sie in Web.config eine Regel zum Umschreiben der URL (Rewrite) hinzu  
-   Wählen Sie im Bereich \[Verbindungen\] das unter „4.“ hinzugefügte virtuelle Verzeichnis (im Beispiel exment) und öffnen Sie \[URL Rewrite\] mit einem Doppelklick  
+   Wählen Sie im Bereich \[Verbindungen\] das oben hinzugefügte virtuelle Verzeichnis (im Beispiel exment) und öffnen Sie \[URL Rewrite\] mit einem Doppelklick  
    ![Startseite des virtuellen Verzeichnisses](../img/iis/iis_s15.png)
 10. Klicken Sie im Bereich \[Aktionen\] auf \[Regel(n) hinzufügen\]  
    ![URL Rewrite](../img/iis/iis_s16.png)
@@ -456,7 +456,7 @@ Sobald die mindestens nötigen Zugriffsrechte bekannt sind, wird dieser Teil ent
    > Im Beispiel C:\exment  
    2. Öffnen Sie die Registerkarte \[Sicherheit\] und klicken Sie auf \[Bearbeiten\]
    3. Wählen Sie im Feld \[Gruppen- oder Benutzernamen\] den Eintrag \[IIS_IUSRS\]
-   4. Klicken Sie bei \[Berechtigungen\] auf \[Namen überprüfen\] und entfernen Sie im Feld \[Berechtigungen\] bei \[Schreiben\] das Häkchen unter \[Zulassen\]
+   4. Entfernen Sie im Feld \[Berechtigungen\] bei \[Schreiben\] das Häkchen unter \[Zulassen\]
    5. Klicken Sie zweimal auf \[OK\], um die Eigenschaften zu schließen   
 
 19.  Fügen Sie für einige Ordner die Schreibberechtigung hinzu. Es sind die folgenden Ordner und Dateien.

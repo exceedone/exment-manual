@@ -1,5 +1,6 @@
-# Aufbau unter Linux
-Hier steht, wie Sie Exment auf einem Linux-Server installieren.  
+# Aufbau unter Linux (Kurzanleitung)
+Hier steht, wie Sie Exment auf einem Linux-Server installieren. Es ist eine Kurzanleitung für alle, die mit Linux-Befehlen vertraut sind.  
+Wenn Sie es zum ersten Mal machen oder jeden Schritt einzeln prüfen möchten, lesen Sie die [ausführliche Anleitung](/de/install_centos_stream).  
 Die Schritte beginnen mit der Installation des Webservers und bauen alles von Grund auf.
 
 Der grobe Ablauf ist der folgende.
@@ -150,10 +151,10 @@ systemctl restart php-fpm httpd
 ~~~
 
 - (Empfohlen) Fügen Sie den Anmeldebenutzer zur Gruppe apache hinzu. Dann kann der Anmeldebenutzer die Dateien im Ordner exment frei bearbeiten. Die Gruppe gilt, nachdem Sie sich per SSH neu verbunden haben.  
-※Unten steht der Fall, dass der Anmeldebenutzer „ec2-user“ ist.
+※Ersetzen Sie `(Anmeldebenutzer)` durch Ihren Benutzernamen.
 
 ~~~
-usermod -aG apache ec2-user
+usermod -aG apache (Anmeldebenutzer)
 ~~~
 
 - **(Nur wenn MySQL nicht auf demselben Server installiert wird)**  

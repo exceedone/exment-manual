@@ -70,7 +70,7 @@ Nếu chức năng IIS chưa được bật trên máy chủ, trước tiên hã
    ![Thêm CGI](../img/iis/iis_s03.png)  
    Các role khác (xác thực, nén, v.v.) hãy thêm khi cần (bản thân Exment không cần thêm gì để hoạt động)
 6. Ở \[Confirmation\], bấm "Install" và chờ cài đặt hoàn tất
-7. Khi cài đặt xong, khởi động trình duyệt (Internet Explorer, v.v.), truy cập http://localhost và kiểm tra rằng trang mặc định của IIS hiển thị được
+7. Khi cài đặt xong, khởi động trình duyệt (Microsoft Edge, v.v.), truy cập http://localhost và kiểm tra rằng trang mặc định của IIS hiển thị được
 
 > Khi cài trên Windows 10, hãy bật "Internet Information Services" ở \[Control Panel\] - \[Programs\] - \[Programs and Features\] - \[Turn Windows features on or off], rồi bật "CGI" ở \[Application Development Features\].
 
@@ -254,7 +254,7 @@ Cài MySQL dùng cho Exment và cấu hình ban đầu
 
 Chuẩn bị IIS để chạy Exment
 1. Cài module URL Rewrite.  
-   Truy cập https://www.iis.net/downloads/microsoft/url-rewrite và bấm \[Install this extention\]
+   Truy cập https://www.iis.net/downloads/microsoft/url-rewrite và bấm \[Install this extension\]
 2. urlrewrite2.exe được tải về; hãy chạy và cài đặt theo hướng dẫn trên màn hình
    1. Bấm \[Install\]  
       ![Cài đặt](../img/iis/IIS_WebPI01.png)
@@ -295,7 +295,7 @@ Cài công cụ quản lý thư viện PHP (Composer) mà Exment cần
    ![Cài Composer](../img/iis/iis_composer03.png)
 5. Kiểm tra rằng đường dẫn PHP hiển thị ở "Setting Check" là đúng rồi tiếp tục  
    ![Cài Composer](../img/iis/iis_composer04.png)
-6. Nếu "PHP Configration Error" hiện ra, đánh dấu \[Create a php,ini file\] hoặc \[Update this php.ini\] rồi tiếp tục  
+6. Nếu "PHP Configuration Error" hiện ra, đánh dấu \[Create a php.ini file\] hoặc \[Update this php.ini\] rồi tiếp tục  
    ![Cài Composer](../img/iis/iis_composer05.png)
 7. Ở "Proxy Settings", chỉ định proxy dùng để kết nối Internet. Nếu không dùng proxy thì cứ tiếp tục  
    ![Cài Composer](../img/iis/iis_composer06.png)
@@ -363,7 +363,7 @@ Cài công cụ quản lý thư viện PHP (Composer) mà Exment cần
 8. Thêm index.php  
    ![Thêm index.php](../img/iis/iis_s14.png)
 9.  Thêm quy tắc thay thế URL (Rewrite) vào Web.config  
-   Ở pane \[Connections\], chọn virtual directory đã thêm ở "4." (trong ví dụ là exment) rồi bấm đúp để mở \[URL Rewrite\]  
+   Ở pane \[Connections\], chọn virtual directory đã thêm ở trên (trong ví dụ là exment) rồi bấm đúp để mở \[URL Rewrite\]  
    ![Trang chủ của virtual directory](../img/iis/iis_s15.png)
 10. Ở pane \[Actions\], bấm \[Add Rule(s)\]  
    ![URL Rewrite](../img/iis/iis_s16.png)
@@ -454,7 +454,7 @@ Khi biết được quyền truy cập tối thiểu, phần này sẽ được 
    > Trong ví dụ là C:\exment  
    2. Mở tab \[Security\] và bấm \[Edit\]
    3. Chọn \[IIS_IUSRS\] ở ô \[Group or user names\]
-   4. Bấm \[Check Names\] ở \[Permissions\], rồi bỏ đánh dấu \[Allow\] của \[Write\] ở ô \[Permissions\]
+   4. Ở ô \[Permissions\], bỏ đánh dấu \[Allow\] của \[Write\]
    5. Bấm \[OK\] 2 lần để đóng Properties   
 
 19.  Thêm quyền truy cập ghi cho một số thư mục. Các thư mục và tệp cần thêm như sau.

@@ -138,8 +138,8 @@ docker ps
 
 - **Nach einem Neustart des Computers oder Servers startet Exment nicht von selbst.** Führen Sie im Ordner docker-exment den Befehl aus „2. Starten“ aus (zum Beispiel `make mysql-up`). Die Daten bleiben erhalten.
 
-### Ersteinrichtung von Exment
-- Öffnen Sie die folgende URL und führen Sie die Ersteinrichtung von Exment aus. (※Wenn Sie den Port des Webservers geändert haben, öffnen Sie sie mit diesem Port.)  
+### Installation von Exment
+- Öffnen Sie die folgende URL und installieren Sie Exment. (※Wenn Sie den Port des Webservers geändert haben, öffnen Sie sie mit diesem Port.)  
 http://localhost
 
 

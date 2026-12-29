@@ -21,7 +21,7 @@ Para ver el entorno de funcionamiento y los ajustes en detalle, consulte [Config
 |---|---|
 | Para probar en su propio ordenador | [XAMPP (Windows)](/es/install_xampp) y [XAMPP (Mac)](/es/install_xampp_mac) |
 | Servidor de alquiler (Xserver, etc.) | [Instalación fácil (servidor de alquiler)](/es/install_rental_easy)・[Servidor de alquiler (SSH)](/es/install_rental) |
-| Servidor Linux | [Linux](/es/install_linux) |
+| Servidor Linux | [Linux (pasos detallados)](/es/install_centos_stream) y [Linux (pasos resumidos)](/es/install_linux) |
 | Nube | [AWS](/es/install_aws), [AWS (1 servidor)](/es/install_aws_single) y [Azure Web Apps](/es/install_azure_web_apps) |
 | Docker | [Docker](/es/install_docker) |
 | Servidor Windows | [IIS](/es/install_iis) |

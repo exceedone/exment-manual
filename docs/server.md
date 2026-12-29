@@ -9,6 +9,9 @@ On this page you do the following four things.
 3. Prepare a database ("[Database](#database)" below)
 4. Install the Exment application ("[Installing the application](#installing-the-application)" below)
 
+**First, choose the page for your environment from the table in "[Web server](#web-server)" below.** The page for each environment has the steps up to installing Exment. Follow that page to the end.  
+See "Introduced composer" and the sections below it on this page when you need them. On Linux and AWS, see "[Database](#database)" first and prepare an empty database.
+
 <figure class="dg" data-dg="server_order" role="group" aria-label="The order to get the server ready">
 <div class="dg-row">
 <div class="dg-node c-blue h"><i class="dg-n corner">1</i><i class="dg-i i-server"></i><div class="dg-t"><b>Web server</b><small>Apache, nginx or IIS, and PHP</small></div></div>
@@ -74,7 +77,7 @@ Prepare a web server by one of the following steps.
 | You first want to try it on your own computer (Windows) | [XAMPP construction (development / verification environment) Windows](/install_xampp) |
 | You first want to try it on your own computer (Mac) | [XAMPP construction (development / verification environment) Mac](/install_xampp_mac) |
 | You want to publish it and use it easily from other members and from smartphones | [Rental server construction](/install_rental) (without SSH: [Easy install (rental server)](/install_rental_easy)) |
-| You want to install it on Linux (CentOS Stream and so on) | [Build on Linux](/install_centos_stream) (if you built it on CentOS 8, see [here](/install_linux)) |
+| You want to install it on Linux | [Build on Linux (detailed steps)](/install_centos_stream). If you are used to Linux commands: [short steps](/install_linux) |
 | You want to install it on IIS of Windows | [Build on IIS](/install_iis) |
 | You want it on AWS with one server | [Build on AWS - single server](/install_aws_single) |
 | You want it on AWS so that it keeps running when a server stops (redundancy) | [Build on AWS - redundant](/install_aws) / [(For advanced users) Redundancy](/redundant) |
@@ -155,6 +158,8 @@ CREATE DATABASE exment_database CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci
 CREATE USER 'exment_user'@'localhost' IDENTIFIED BY '(password)';
 GRANT ALL PRIVILEGES ON exment_database.* TO 'exment_user'@'localhost';
 ~~~
+
+Note: when Exment and the database are on different servers, change `localhost` to the IP address of the Exment server.
 
 ## Installing the application
 When the environment is ready, install the Exment application by one of the following two ways.

@@ -73,7 +73,10 @@ EXMENT_DRIVER_TEMPLATE=s3 #Where templates are kept
 AWS_ACCESS_KEY_ID=XXXXXX #AWS S3 access key
 AWS_SECRET_ACCESS_KEY=XXXXXX #AWS S3 secret key
 AWS_DEFAULT_REGION=ap-northeast-1 #AWS S3 region
-AWS_BUCKET=XXXXXX #AWS S3 bucket name
+AWS_BUCKET_EXMENT=XXXXXX #Bucket name for attachments
+AWS_BUCKET_BACKUP=XXXXXX #Bucket name for backups
+AWS_BUCKET_PLUGIN=XXXXXX #Bucket name for plugins
+AWS_BUCKET_TEMPLATE=XXXXXX #Bucket name for templates
 
 ###Session management
 SESSION_DRIVER=redis #Rewrite to redis

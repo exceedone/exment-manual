@@ -199,7 +199,7 @@ Installieren Sie nach der Anleitung [hier](https://docs.microsoft.com/en-us/sql/
 
 
 ### Exment einrichten
-- Setzen Sie danach die Installation nach der [Installationsanleitung](/de/quickstart) fort.
+- Installieren Sie Exment, indem Sie der Reihe nach ab [„zip herunterladen und entpacken“ der einfachen Installation](/de/quickstart_easy?id=zip-herunterladen-und-entpacken) vorgehen.
 
 - Geben Sie im Bildschirm der Datenbankeinstellungen die folgenden Werte ein.
     - Datenbanktyp : SQL Server

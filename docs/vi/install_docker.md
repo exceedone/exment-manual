@@ -138,8 +138,8 @@ docker ps
 
 - **Khi máy tính hoặc máy chủ khởi động lại, Exment không tự khởi động.** Hãy chạy lệnh ở "2. Khởi động" (ví dụ `make mysql-up`) trong thư mục docker-exment. Dữ liệu vẫn còn.
 
-### Thiết lập ban đầu của Exment
-- Mở URL sau và thực hiện thiết lập ban đầu của Exment. (※Nếu đã đổi cổng của máy chủ Web, hãy mở bằng cổng đó)  
+### Cài đặt Exment
+- Mở URL sau và cài đặt Exment. (※Nếu đã đổi cổng của máy chủ Web, hãy mở bằng cổng đó)  
 http://localhost
 
 
