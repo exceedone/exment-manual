@@ -67,6 +67,6 @@ Check the following page.
 | Notification emails do not arrive | Make the [email sending settings](/mailsend_setting) and send a test email |
 
 ## Next
-- Try it first: [Example: make a customer table](/table#example-make-a-customer-table)
+- **New to Exment? Go on to** (try it first): [Example: make a customer table](/table#example-make-a-customer-table)
 - Before everyone starts using it: [Additional settings](/quickstart_more) (above all the [task schedule](/additional_task_schedule))
 - To change the site name or the logo: [System Setting](/system_setting)

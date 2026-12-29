@@ -3,6 +3,8 @@
 El "Grupo de roles" es el mecanismo que decide quién puede hacer qué (los permisos).  
 En esta página se explica cómo crear un grupo de roles, decidir sus permisos y poner en él usuarios y organizaciones.
 
+> **Si empieza ahora**: el [ejemplo de más abajo](?id=example-customer-role-group) usa la tabla «Clientes» creada en la página anterior. Si todavía no la ha creado, vea primero [Ejemplo: crear una tabla de clientes](/es/table?id=example-customer-table).
+
 - Con los grupos de roles puede hacer que solo los usuarios indicados trabajen con ciertos datos o páginas.
 - Un usuario recién añadido, tal cual, casi no puede usar ninguna función aunque inicie sesión. El administrador del sistema debe asignarle el grupo de roles que le corresponda.
 
@@ -70,7 +72,7 @@ Los usuarios puestos aquí, al iniciar sesión, pueden hacer las operaciones de 
 <span class="red">※La configuración del administrador del sistema se hace en la [página de Configuración del sistema](/es/system_setting).</span>
 
 ### Lista
-Haga clic en "Grupo de roles" del menú.  
+Haga clic en "Configuración: usuarios y permisos" → "Grupo de roles" (en los sitios que se usan desde una versión anterior: "Configuración de administración" → "Grupo de roles") del menú.  
 Se muestra la pantalla de lista con los grupos de roles ya creados.  
 
 ![Pantalla de grupos de roles](../img/role/role_group2.png)
@@ -88,7 +90,7 @@ Se muestra la pantalla de lista con los grupos de roles ya creados.
 
 ### Cómo cambiar la configuración de permisos
 1. En la pantalla de lista de grupos de roles, haga clic en la fila del grupo de roles creado.  
-O bien haga clic en el enlace [Configuración de permisos].
+O bien haga clic en el icono [Configuración de permisos] (el nombre aparece al pasar el ratón por encima).
 ![Pantalla de grupos de roles](../img/role/role_group6.png)
 
 2. Se muestra la pantalla de configuración de permisos. Configure los permisos. Para los tipos de permisos, vea "Tipos de permisos y lista", más abajo.
@@ -217,7 +219,7 @@ Puede volver a mostrar los datos eliminados de forma lógica. ※Para restaurar 
 ### Cómo configurar los usuarios y las organizaciones
 Cómo cambiar los usuarios y las organizaciones que pertenecen a un grupo de roles.
 
-- En la pantalla de lista, haga clic en el enlace de usuarios.
+- En la pantalla de lista, haga clic en el icono [Configuración de usuarios/organizaciones] (personas).
 ![Pantalla de grupos de roles](../img/role/role_group8.png)  
 O bien haga clic en el botón [Configuración de usuarios/organizaciones], arriba a la derecha de la pantalla de configuración de permisos.  
 ![Pantalla de grupos de roles](../img/role/role_group9.png)  
@@ -226,7 +228,7 @@ O bien haga clic en el botón [Configuración de usuarios/organizaciones], arrib
 ![Pantalla de grupos de roles](../img/role/role_group10.png)
 
 ### Eliminar
-- En la pantalla de lista de grupos de roles, haga clic en el enlace [Eliminar].
+- En la pantalla de lista de grupos de roles, haga clic en el icono [Eliminar] (una papelera).
 ![Pantalla de grupos de roles](../img/role/role_group11.png)
 
 
@@ -260,3 +262,16 @@ Si a 1 usuario o a 1 organización se le ponen varios grupos de roles, sus permi
             - Ver todos los datos
         - Tabla 4
             - Editar datos asignados
+
+<a id="example-customer-role-group"></a>
+
+## Ejemplo: solo Ventas puede editar «Clientes»
+1. Con [Nuevo], cree un grupo de roles con `sales` en "Nombre del grupo de roles" y "Grupo de ventas" en "Nombre visible del grupo de roles".
+2. Abra la [Configuración de permisos] del "Grupo de ventas", marque "Editar todos los datos" y "Exportar" en "Clientes", dentro de los permisos de tabla, y haga clic en [Guardar]. Si no ve "Exportar", desplace la tabla hacia la derecha.
+3. En [Configuración de usuarios/organizaciones], elija la organización "Ventas" y haga clic en [Guardar].
+4. En la [Configuración de permisos] del "Grupo de usuarios", dé a "Clientes" el permiso "Ver todos los datos" y registre al resto del personal en [Configuración de usuarios/organizaciones].
+5. Inicie sesión con un usuario de Ventas y compruebe que puede editar "Clientes".
+
+## Página siguiente
+- **Si empieza ahora, siga con**: [Configuración adicional](/es/quickstart_more) (antes de que todos empiecen a usarlo)
+- [Configuración para portales externos](/es/multiuser)

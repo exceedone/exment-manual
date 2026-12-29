@@ -2,6 +2,8 @@
 Diese Seite gibt einen Überblick über die Rollen und Berechtigungen von Exment.  
 Berechtigungen sind ein wichtiges Konzept: Sie sorgen dafür, dass nur festgelegte Benutzer bestimmte Daten und Seiten bedienen können (Aktionen).
 
+> **Wenn Sie neu anfangen**: Das [Beispiel weiter unten](?id=example-customer-permission) verwendet die Tabelle „Kunden“ von der vorigen Seite. Wenn Sie sie noch nicht angelegt haben, lesen Sie zuerst [Beispiel: eine Kundentabelle anlegen](/de/table?id=example-customer-table).
+
 - Ein neu hinzugefügter Benutzer kann in der Anfangseinstellung nach der Anmeldung fast keine Funktion verwenden.  
 - Der Systemadministrator muss für hinzugefügte Benutzer die passenden Rollen und Berechtigungen einstellen.
 
@@ -16,7 +18,8 @@ Berechtigungen werden in den folgenden 3 Einheiten verwaltet. Einzelheiten finde
 
 ## Berechtigungen verwenden oder nicht
 Wenn Sie die Berechtigungseinstellungen nicht verwenden, stellen Sie in den [Systemeinstellungen](/de/system_setting) „Rollenverwaltung verwenden“ auf NO.  
-Dann kann jeder, der sich anmeldet, fast alles, was ein Systemadministrator kann: die Systemeinstellungen ändern, Plugins installieren und die Daten aller Tabellen ansehen und bearbeiten (einige Seiten wie die Datensicherung bleiben den als „Systemadministrator“ eingetragenen Benutzern vorbehalten: in allen Versionen von v7.3 und ab v7.2.19, v7.1.7, v7.0.10 und v6.2.24).  
+Dann kann jeder, der sich anmeldet, fast alles, was ein Systemadministrator kann: die Systemeinstellungen ändern, Plugins installieren und die Daten aller Tabellen ansehen und bearbeiten.  
+Einige Seiten wie die Datensicherung bleiben den als „Systemadministrator“ eingetragenen Benutzern vorbehalten: in allen Versionen von v7.3 und ab v7.2.19, v7.1.7, v7.0.10 und v6.2.24.  
 Wenn mehrere Personen die Website benutzen, stellen Sie „Rollenverwaltung verwenden“ auf YES.  
 
 ![Rollen und Berechtigungen](../img/role/role_system2.png)
@@ -196,9 +199,26 @@ Wenn aber auch Benutzer außerhalb der Firma Exment verwenden, kann es ein Probl
 Mit den [Einstellungen für externe Portale](/de/multiuser) können Sie das Abrufen und Ansehen von Benutzerinformationen anderer Firmen einschränken.
 
 
+<a id="example-customer-permission"></a>
+
+## Beispiel: Der Vertrieb bearbeitet Kunden, alle anderen sehen sie nur
+In diesem Beispiel dürfen die Benutzer im Vertrieb die Tabelle „Kunden“ bearbeiten. Die übrigen Mitarbeitenden dürfen sie nur ansehen.
+
+1. Legen Sie unter [Organisation](/de/organization) „Vertrieb“ an und ordnen Sie die Benutzer des Vertriebs zu.
+2. Klicken Sie im linken Menü bei „Einstellungen: Benutzer & Berechtigungen“ → „Rollengruppe“ auf [Neu] und legen Sie die „Gruppe Vertrieb“ an.
+3. Stellen Sie in den Berechtigungseinstellungen der „Gruppe Vertrieb“ bei den Tabellenberechtigungen für „Kunden“ **Alle Daten bearbeiten** ein.
+4. Nehmen Sie unter [Benutzer-/Organisationseinstellungen] die Organisation „Vertrieb“ auf.
+5. Stellen Sie in einer weiteren Rollengruppe (zum Beispiel „Benutzergruppe“) bei den Tabellenberechtigungen für „Kunden“ **Alle Daten anzeigen** ein und nehmen Sie die übrigen Mitarbeitenden auf (oder die Organisation des ganzen Unternehmens).
+
+Für die Benutzer im Vertrieb gelten die Berechtigungen beider Gruppen zusammen (Alle Daten bearbeiten). Die übrigen Mitarbeitenden können nur ansehen.  
+Wenn alle nur ansehen dürfen sollen, können Sie statt Schritt 5 in den Tabelleneinstellungen „Alle Benutzer können anzeigen“ auf YES stellen.
+
 ## Verwandte Seiten
 - [Systemeinstellungen](/de/system_setting)
 - [Rollengruppen-Einstellungen](/de/role_group)
 - [Bildschirm der Datendetails](/de/data_details)
 - [Organisationseinstellungen](/de/organization)
-- [Einstellungen für externe Portale](/de/multiuser)  
+- [Einstellungen für externe Portale](/de/multiuser)
+
+## Nächste Seite
+- **Wenn Sie neu anfangen, weiter mit**: [Benutzer und Login-Benutzer](/de/user)  

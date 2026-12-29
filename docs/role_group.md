@@ -3,6 +3,8 @@
 A "role group" decides who may do what (the permissions).  
 This page is for system administrators and for those who set the rights of users. It shows how to make a role group, set its permissions, and put users and organizations in it.
 
+> **New to Exment?** The [example below](?id=example-only-sales-can-edit-customer) uses the "Customer" table made on an earlier page. If you have not made it yet, see [Example: make a customer table](/table#example-make-a-customer-table) first.
+
 - With role groups, only the users you decide can handle certain data and pages.
 - A newly added user can log in, but can use almost nothing as it is. The system administrator puts the user into the role groups that fit.
 
@@ -70,7 +72,7 @@ When a user here logs in, the user can do what the role group allows. When you a
 <span class="red">Note: system administrators are not set with role groups. Set them under "System Administrator" in the [system setting](/system_setting).</span>
 
 ### List
-Click "Role group" in the left menu.  
+Click "Settings: Users & Permissions" → "Role group" ("Admin Setting" → "Role group" on sites used since older versions) in the left menu.  
 The list of role groups opens.
 
 ![Role group screen](img/role/role_group2.png)
@@ -88,7 +90,7 @@ The list of role groups opens.
 
 ### How to change permission settings
 1. In the list, click the row of the role group.  
-Or click the [Permission Setting] link.
+Or click the [Permission Setting] icon (its name appears when you point at it).
 ![Role group screen](img/role/role_group6.png)
 
 2. On the permission setting screen, check the rights and click [Save]. See "Type and list of permissions" below for the kinds.
@@ -204,14 +206,14 @@ For example:
 | Data sharing | Share data with other users and organizations. Note: the edit right for the record is also needed. |
 | Import | Import data from a csv or Excel file. Note: the edit right is also needed. |
 | Export | Export data to a csv or Excel file. Note: the view right is also needed. |
-| Show Trashed Data | Show data that was deleted (soft-deleted). Note: to restore it, the edit right for the record is needed. |
+| Show Trashed Data | Show data that was deleted ([Deleted data](/deleted_data)). Note: to restore it, the edit right for the record is needed. |
 | Show encrypted values | See the real value of an encrypted column with the "Show" button. Each time is recorded in the data access log. Note: the view right is also needed. (v7.3.0 or later) |
 
 
 ### User / organization setting method
 How to change the users and organizations in a role group.
 
-1. In the list, click the users link.
+1. In the list, click the [User/organization setting] icon (people).
 ![Role group screen](img/role/role_group8.png)  
 Or click the [User/organization setting] button at the top right of the permission setting screen.
 ![Role group screen](img/role/role_group9.png)  
@@ -222,7 +224,7 @@ Or click the [User/organization setting] button at the top right of the permissi
 You can also put a user into role groups from "Role Setting" on the user's edit screen ([User / Login user](/user)).
 
 ### Delete
-In the list of role groups, click the [Delete] link.
+In the list of role groups, click the [Delete] icon (a trash can).
 ![Role group screen](img/role/role_group11.png)
 
 
@@ -240,7 +242,7 @@ There is no setting that "takes away" a right. If any group gives a stronger rig
 
 ## Example: only Sales can edit "Customer"
 1. With [New], make a role group with Role Group Name "sales" and Role Group View Name "Sales group".
-2. Open [Permission Setting] of "Sales group", check "Edit All Data" and "Export" for "Customer" under "Table permissions", and click [Save].
+2. Open [Permission Setting] of "Sales group", check "Edit All Data" and "Export" for "Customer" under "Table permissions", and click [Save]. If you cannot see "Export", scroll the table to the right.
 3. With [User/organization setting], choose the organization "Sales" and click [Save].
 4. In [Permission Setting] of "General group", give "View All Data" for "Customer", and put the other staff in it with [User/organization setting].
 5. Log in as a user in Sales and check that "Customer" can be edited.
@@ -256,4 +258,5 @@ There is no setting that "takes away" a right. If any group gives a stronger rig
 | You want to make someone a system administrator | Not a role group: "System Administrator" in the [system setting](/system_setting) |
 
 ## Next
-[Settings for external portal sites](/multiuser)
+- **New to Exment? Go on to**: [Additional settings](/quickstart_more) (before everyone starts using it)
+- [Settings for external portal sites](/multiuser)

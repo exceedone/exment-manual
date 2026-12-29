@@ -1,6 +1,8 @@
 # Datenimport und -export
 Diese Seite erklärt den Bildschirm, mit dem Sie die Daten einer Tabelle in eine Datei (csv, xlsx) ausgeben (Export) und aus einer Datei einlesen (Import).
 
+> **Wenn Sie neu anfangen**: Das [Beispiel weiter unten](?id=example-customer-import) verwendet die Tabelle „Kunden“ von der vorigen Seite. Wenn Sie sie noch nicht angelegt haben, lesen Sie zuerst [Beispiel: eine Kundentabelle anlegen](/de/table?id=example-customer-table).
+
 | Was Sie tun möchten | Wo Sie nachsehen |
 |---|---|
 | Daten in eine Datei ausgeben (alle Spalten) | [Datenexport](/de/data_import_export?id=Datenexport) |
@@ -197,6 +199,13 @@ Der Ablauf ist wie folgt.
 > Zurzeit ist die Anzahl der Daten, die auf einmal importiert werden können, wegen der Leistung auf 5000 begrenzt.  
 Wenn Sie mehr als 5000 Daten auf einmal speichern möchten, prüfen Sie bitte die [Masseneinfügung großer Datenmengen](/de/data_bulk_insert).
 
+**Prüfen Sie vor dem Import die folgenden 4 Punkte.**
+
+- Erstellen Sie zuerst eine [Sicherung](/de/backup).
+- Verwenden Sie die Vorlage, die Sie auf dem Bildschirm exportiert haben. Die Reihenfolge der Spalten ist je Tabelle verschieden.
+- **Ein leeres Feld bedeutet „leer machen“.** Beim Aktualisieren gespeicherter Daten geht der bisherige Wert verloren. Spalten, die Sie nicht ändern möchten, löschen Sie als ganze Spalte aus der Datei ([Eingabe der benutzerdefinierten Spalten beim Import](?id=Eingabe-der-benutzerdefinierten-Spalten-beim-Import)).
+- Löschen Sie leere Zeilen mitten in der Datei. Die Zeilen danach werden sonst unter Umständen nicht importiert.
+
 ### Bedienung
 
 #### Vorlage exportieren
@@ -211,7 +220,7 @@ Gibt die Vorlagendatei zum Einlesen von Daten aus.
 - Klicken Sie unter „Vorlage exportieren“ des Imports auf [CSV] oder [Excel].
 ![Datenbildschirm](../img/data/data_import1.png)  
 
-- Die CSV- oder Excel-Datei zum Einlesen von Daten wird heruntergeladen.  
+- Die CSV- oder Excel-Datei zum Einlesen von Daten wird heruntergeladen. Wenn die CSV-Datei in einer ZIP-Datei liegt, entpacken Sie diese und öffnen Sie die CSV-Datei mit dem Namen der Tabelle (zum Beispiel `customer.csv`).  
 ![Datenbildschirm](../img/data/data_import2.png)  
 ※ Das Dateiformat ist dasselbe wie bei der Ausgabe mit „Export“.  
 Die Vorlage wird mit 0 Daten ausgegeben.
@@ -268,13 +277,14 @@ Sie führen den Import im Bildschirm aus.
 - Wählen Sie bei „Importdatei“ die Vorlagendatei, in die Sie die Daten geschrieben haben.  
   **Steht mitten in der Datei eine Zeile nur aus Kommas (`,,,,`) oder nur aus Leerzeichen, werden die Zeilen danach unter Umständen nicht importiert.** Es erscheint kein Fehler, sondern nur „Import erfolgreich!“. Wenn Sie in Excel eine Tabelle mit leeren Zeilen als CSV speichern, können Zeilen nur aus Kommas entstehen. Löschen Sie vor dem Import die leeren Zeilen in der Mitte und prüfen Sie nach dem Import die Anzahl der Daten.
 
-- Wählen Sie bei „Primärschlüssel“ den Primärschlüssel, an dem beim Einlesen erkannt wird, ob Daten neu sind oder aktualisiert werden.  
+- Wählen Sie bei „Primärschlüssel“ die Spalte, an der erkannt wird, ob es sich um schon gespeicherte Daten handelt. Gibt es dieselben Daten, werden sie aktualisiert, sonst werden sie neu hinzugefügt.  
 Einzelheiten finden Sie unten unter „Arten des Primärschlüssels“.
 
 - Wenn alles eingestellt ist, klicken Sie im Dialog auf [Absenden].
 
 - Wenn es ein Problem mit den Importdaten gibt, erscheinen unter „Fehlermeldung“ die Zeilennummer nach dem Kopf und der Inhalt des Fehlers.
-![Importfehler](../img/data/data_import8.png)
+![Importfehler](../img/data/data_import8.png)  
+※ Die Tabelle „Customer information“ im Bild hat andere Spalten als „Kunden“ im Beispiel dieser Seite (es gibt dort einen Kundencode).  
 ※ Wenn bei einem Feld, das in den Einstellungen der benutzerdefinierten Spalte „[Erforderlich](/de/column)“ ist, kein Wert steht, gelingt der Import nicht. Prüfen Sie, ob in der Vorlagendatei Eingaben fehlen.
 - Wenn das Einlesen richtig beendet ist, schließt sich der Dialog, und die Daten werden neu geladen.
 
@@ -386,3 +396,32 @@ Im Beispiel unten geben Sie den Wert von „Kundencode“ der referenzierten Tab
 
 #### Hinweise
 - Unterstützt wird nur das Einlesen im Excel-Format. Das CSV-Format wird zurzeit nicht unterstützt.
+
+<a id="example-customer-import"></a>
+
+## Beispiel: eine Kundenliste aus CSV einlesen
+Sie fügen der Tabelle „Kunden“ (Tabellenname `customer`) aus dem [Beispiel: eine Kundentabelle anlegen](/de/table?id=example-customer-table) 2 Datensätze aus einer CSV-Datei hinzu.
+
+1. Klicken Sie in der Datenliste von „Kunden“ auf [Import/Export] und dann unter „Vorlage exportieren“ des Imports auf [CSV].
+2. Eine ZIP-Datei wird heruntergeladen. Entpacken Sie sie und öffnen Sie darin `customer.csv` (`##setting##.csv` wird in diesem Beispiel nicht verwendet). Zeile 1 enthält die Spaltennamen, Zeile 2 die Anzeigenamen. Löschen Sie diese 2 Zeilen nicht und schreiben Sie ab Zeile 3. Systemspalten wie die ID bleiben leer. In „Zuständig“ gehört die ID eines Benutzers. Lassen Sie die Spalte hier leer.
+
+   ~~~
+   id,suuid,parent_id,parent_type,value.customer_name,value.tel,value.owner,created_at,updated_at,deleted_at
+   ID,System-ID (20-stellig),ID der übergeordneten Daten,Tabellenname der übergeordneten Daten,Kundenname,Telefon,Zuständig,Erstellt am,Aktualisiert am,Gelöscht am
+   ,,,,Testhandel,03-0000-0001,,,,
+   ,,,,Musterbetrieb,03-0000-0002,,,,
+   ~~~
+   ※ Anzahl und Reihenfolge der benutzerdefinierten Spalten sind je Tabelle verschieden. Verwenden Sie immer eine selbst exportierte Vorlage. Wenn Sie die [Spalte „Status“](/de/column?id=example-status-column) hinzugefügt haben, gibt es 1 Spalte „Status“ mehr. Sie kann beim Import leer bleiben.
+
+   ※ Wenn Sie `customer.csv` direkt in Excel öffnen, werden manche Zeichen eventuell falsch angezeigt. Wenn Sie Excel verwenden, klicken Sie in Schritt 1 auf [Excel] statt auf [CSV]. Die Eingaben sind dieselben.
+
+3. Speichern Sie die Datei, eine CSV-Datei mit der Zeichenkodierung UTF-8.
+4. Klicken Sie auf [Import/Export] → „Import“ und wählen Sie bei „Importdatei“ die gespeicherte Datei.
+5. Wählen Sie bei „Primärschlüssel“ „ID“. Zeilen ohne ID werden als neue Daten hinzugefügt. **Wenn Sie dieselbe Datei 2-mal importieren, ist jeder Kunde doppelt vorhanden.** Importieren Sie sie nur einmal und klicken Sie auf [Absenden].
+6. Wenn ein Fehler erscheint, korrigieren Sie die Zeile mit der Nummer aus „Fehlermeldung“ und importieren Sie noch einmal.
+
+Wenn Sie gespeicherte Kunden auf einmal ändern möchten, geben Sie zuerst die Daten mit „Export (alle System-/benutzerdefinierten Spalten)“ aus, lassen Sie die ID stehen, ändern Sie die Werte und importieren Sie die Datei auf dieselbe Weise.  
+Wenn Sie Kunden an einer Nummer wie einem Kundencode erkennen möchten, können Sie eine solche Spalte als Primärschlüssel verwenden (siehe [Arten des Primärschlüssels](?id=Arten-des-Primärschlüssels)).
+
+## Nächste Seite
+- **Wenn Sie neu anfangen, weiter mit**: [Überblick über Rollen und Berechtigungen](/de/permission)

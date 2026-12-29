@@ -1,6 +1,8 @@
 # Importación y exportación de datos
 Esta página explica las pantallas para sacar los datos de una tabla a un archivo (csv, xlsx) (exportar) y para meterlos desde un archivo (importar).
 
+> **Si empieza ahora**: el [ejemplo de más abajo](?id=example-customer-import) usa la tabla «Clientes» creada en la página anterior. Si todavía no la ha creado, vea primero [Ejemplo: crear una tabla de clientes](/es/table?id=example-customer-table).
+
 | Qué quiere hacer | Dónde mirar |
 |---|---|
 | Sacar los datos a un archivo (todas las columnas) | [Exportación de datos](/es/data_import_export?id=Exportación-de-datos) |
@@ -197,6 +199,13 @@ El flujo es el siguiente.
 > Ahora, por motivos de rendimiento, se pueden importar hasta 5000 datos de una vez.  
 Para registrar más de 5000 datos de una vez, considere la [inserción masiva de datos](/es/data_bulk_insert).
 
+**Antes de importar, compruebe estos 4 puntos.**
+
+- Haga primero una [copia de seguridad](/es/backup).
+- Use la plantilla exportada desde la pantalla. El orden de las columnas es distinto en cada tabla.
+- **Un campo vacío significa "dejarlo vacío".** Al actualizar datos ya registrados, se borra el valor que tenían. Si no quiere cambiar una columna, elimínela entera del archivo ([Cómo introducir las columnas personalizadas al importar](?id=Cómo-introducir-las-columnas-personalizadas-al-importar)).
+- Elimine las filas vacías que haya en medio del archivo. Es posible que no se importen las filas siguientes.
+
 ### Cómo se hace
 
 #### Exportar plantilla
@@ -211,7 +220,7 @@ Exporta el archivo de plantilla para importar datos.
 - Dentro de la exportación de plantilla de la importación, haga clic en [CSV] o [Excel].
 ![Pantalla de datos](../img/data/data_import1.png)  
 
-- Se descarga el archivo CSV o Excel para importar datos.  
+- Se descarga el archivo CSV o Excel para importar datos. Si el CSV viene dentro de un archivo zip, descomprímalo y abra el CSV con el nombre de la tabla (por ejemplo, `customer.csv`).  
 ![Pantalla de datos](../img/data/data_import2.png)  
 Nota: el formato del archivo es el mismo que al exportar con "Exportar".  
 La plantilla se exporta con 0 datos.
@@ -268,13 +277,14 @@ La importación se ejecuta desde la pantalla.
 - En "Archivo de importación", elija el archivo de plantilla de importación con los datos escritos.  
   **Si en medio del archivo hay una fila solo con comas (`,,,,`) o solo con espacios, es posible que no se importen las filas siguientes.** No aparece ningún error: la pantalla solo muestra "¡Importación completada!". Al guardar en Excel como CSV una tabla con filas vacías, pueden quedar filas solo con comas. Antes de importar, elimine las filas vacías intermedias, y después compruebe el número de datos.
 
-- En "Clave principal", elija la clave principal que sirve para distinguir, al importar, si el dato es nuevo o es una actualización.  
+- En "Clave principal", elija la columna que sirve para saber si el dato es el mismo que uno ya registrado. Si existe el mismo dato, se actualiza; si no, se añade como nuevo.  
 Para más detalles, consulte "Tipos de clave principal", más abajo.
 
 - Cuando esté configurado, haga clic en [Enviar] en el cuadro de diálogo.
 
 - Si hay algún problema en los datos importados, en "Mensaje de error" aparecen el número de fila (contado después del encabezado) y el contenido del error.
-![Error de importación](../img/data/data_import8.png)
+![Error de importación](../img/data/data_import8.png)  
+Nota: la tabla "Customer information" de la imagen tiene columnas distintas de las de "Clientes" del ejemplo de esta página (tiene un código de cliente).  
 Nota: si un campo configurado como "[Obligatorio](/es/column)" en la configuración de la columna personalizada no tiene valor, la importación no se completa. Compruebe que no falta ningún dato en el archivo de plantilla de importación.
 - Cuando la importación termina correctamente, el cuadro de diálogo se cierra y los datos se vuelven a cargar.
 
@@ -386,3 +396,32 @@ En el ejemplo de abajo se introduce el valor de "Código de cliente" de la tabla
 
 #### Puntos de atención
 - Solo se admite la importación en formato Excel. El formato CSV no se admite por ahora.
+
+<a id="example-customer-import"></a>
+
+## Ejemplo: meter una lista de clientes desde un CSV
+En la tabla «Clientes» (nombre de la tabla: `customer`) del [Ejemplo: crear una tabla de clientes](/es/table?id=example-customer-table), añada 2 datos desde un CSV.
+
+1. En la lista de datos de "Clientes", haga clic en [Importar/Exportar] y, en "Exportar plantilla" de la importación, haga clic en [CSV].
+2. Se descarga un archivo zip. Descomprímalo y abra `customer.csv` (en este ejemplo no se usa `##setting##.csv`). La fila 1 son los nombres de las columnas y la fila 2, los nombres visibles. No elimine estas 2 filas y escriba a partir de la fila 3. Deje vacías las columnas del sistema, como el ID. "Responsable" es una columna en la que se escribe el ID del usuario; aquí, déjela vacía.
+
+   ~~~
+   id,suuid,parent_id,parent_type,value.customer_name,value.tel,value.owner,created_at,updated_at,deleted_at
+   ID,ID del sistema (20 caracteres),ID de los datos principales,Nombre de la tabla de los datos principales,Nombre del cliente,Teléfono,Responsable,Fecha de creación,Fecha de actualización,Fecha de eliminación
+   ,,,,Comercial Ejemplo,03-0000-0001,,,,
+   ,,,,Industrias Muestra,03-0000-0002,,,,
+   ~~~
+   Nota: el número y el orden de las columnas personalizadas son distintos en cada tabla. Use siempre una plantilla exportada por usted. Si ha añadido la [columna «Estado»](/es/column?id=example-status-column), habrá 1 columna «Estado» más. Se puede importar vacía.
+
+   Nota: si abre `customer.csv` directamente en Excel, es posible que algunos caracteres no se vean bien. Si usa Excel, en el paso 1 haga clic en [Excel] en lugar de [CSV]. Los datos que debe escribir son los mismos.
+
+3. Guarde el archivo. Si es un CSV, guárdelo con la codificación UTF-8.
+4. Haga clic en [Importar/Exportar] → "Importar" y, en "Archivo de importación", elija el archivo guardado.
+5. En "Clave principal", elija "ID". Las filas con el ID vacío se añaden como datos nuevos. **Si importa 2 veces el mismo archivo, cada cliente quedará duplicado.** Impórtelo una sola vez: haga clic en [Enviar].
+6. Si aparece un error, corrija la fila con el número indicado en "Mensaje de error" e importe de nuevo.
+
+Para corregir de una vez clientes ya registrados, exporte primero los datos con "Exportar (todas las columnas del sistema y personalizadas)", corrija los valores sin quitar el ID e importe de la misma manera.  
+Si quiere distinguirlos por un número, como un código de cliente, puede usar esa columna como clave principal (consulte [Tipos de clave principal](?id=Tipos-de-clave-principal)).
+
+## Página siguiente
+- **Si empieza ahora, siga con**: [Resumen de roles y permisos](/es/permission)

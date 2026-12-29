@@ -2,7 +2,7 @@
 En Exment, los datos se gestionan dentro de «tablas personalizadas». Se crea una tabla para cada cosa que se quiere gestionar, como clientes, presupuestos o tareas.  
 Esta página explica cómo crear, modificar y eliminar tablas, y los ajustes de cada tabla (las funciones que se pueden usar con los datos, los permisos, etc.).
 
-- Si crea una tabla por primera vez: vea, en este orden, «Crear», «Detalle de los ajustes» y «Guardar», más abajo.
+- Si crea una tabla por primera vez: siga el [Ejemplo: crear una tabla de clientes](?id=example-customer-table), más abajo. El orden de toda la preparación está en [Pasos hasta empezar a trabajar con Exment](/es/start_flow).
 - Para los ajustes que usan varias columnas, como la comprobación de duplicados o el texto que aparece en las sugerencias de búsqueda: vea «Configuración ampliada», más abajo.
 
 <!-- mv:tables -->
@@ -13,6 +13,58 @@ Cómo crear una tabla, con los proveedores como ejemplo.
 
 <small>Voz: inglés, Kokoro (voz sintética), con subtítulos en español. Los datos y nombres son ficticios.</small>
 <!-- /mv:tables -->
+
+<a id="example-customer-table"></a>
+
+## Ejemplo: crear una tabla de clientes
+En este ejemplo se crea la tabla «Clientes» y se introduce un dato.
+
+**1. Abrir la pantalla para crear la tabla**
+
+Abra «Configuración: datos y pantallas» → «Tabla personalizada» en el menú de la izquierda y pulse [Nuevo], arriba a la derecha (en los sitios que se usan desde una versión anterior: «Configuración de administración» → «Tabla personalizada»).
+
+**2. Introducir los nombres**
+
+| Campo | Valor |
+| --- | --- |
+| Nombre de la tabla (alfanumérico) | `customer` (no se puede cambiar después) |
+| Nombre visible de la tabla | `Clientes` |
+
+**3. Mostrarla en el menú y guardar**
+
+Baje por la pantalla, ponga «Agregar al menú» en YES y pulse [Guardar]. Los demás campos pueden quedar como están.  
+Al guardar, se abre la pantalla «Configuración de columnas personalizadas».
+
+**4. Añadir las columnas**
+
+Con [Nuevo], arriba a la derecha, añada una por una las siguientes columnas.  
+**En todas las columnas, ponga «Agregar a la vista predeterminada» en YES** (al principio está en NO). Sirve para que la columna aparezca en la lista de datos. «Agregar al formulario predeterminado» ya está en YES; déjelo así.
+
+| Nombre de la columna (alfanumérico) | Nombre visible de la columna | Tipo de columna | Otros ajustes |
+| --- | --- | --- | --- |
+| `customer_name` | Nombre del cliente | Texto de una línea | «Obligatorio», «Índice de búsqueda» e «Incluir en la búsqueda de texto libre» en YES |
+| `tel` | Teléfono | Texto de una línea | |
+| `owner` | Responsable | Usuario | «Índice de búsqueda» y «Mostrar el botón "Asignarme"» en YES |
+
+- Índice de búsqueda: las columnas en YES se pueden usar en la búsqueda y en las condiciones y el orden de las vistas.
+- Incluir en la búsqueda de texto libre: las columnas en YES se pueden buscar escribiendo en la barra de búsqueda. Este ajuste aparece al poner «Índice de búsqueda» en YES.
+
+**5. Introducir un dato**
+
+Abra «Clientes» en el menú de la izquierda y pulse [Nuevo], arriba a la derecha. Escriba «Empresa de ejemplo» en el nombre del cliente y «03-0000-0000» en el teléfono, pulse [Asignarme] en el responsable y después pulse [Guardar].  
+Si la lista tiene una fila más, ya está.
+
+※Si «Clientes» no aparece en el menú de la izquierda, vuelva a cargar el navegador.
+
+**Qué hacer después**
+
+Siga con la tabla «Clientes» en este orden.
+
+1. Conocer los tipos y los ajustes de las columnas: [Gestión de columnas personalizadas](/es/column)
+2. Cambiar el aspecto de la lista: [Vista personalizada](/es/view)
+3. Buscar los datos registrados: [Búsqueda](/es/search)
+4. Meter de una vez los datos de Excel o CSV: [Importación y exportación de datos](/es/data_import_export)
+5. Decidir quién puede usarla: [Resumen de roles y permisos](/es/permission) → [Usuarios](/es/user) → [Grupos de roles](/es/role_group)
 
 ## Lista
 Pulse «Tabla personalizada» en el menú.  
@@ -141,8 +193,6 @@ Si introduce «200», en la actualización número 201 se borra el primer cambio
 
 #### Todos los usuarios pueden ver
 
-> Para ver un resumen de los permisos de las tablas, consulte primero la página [Resumen de roles y permisos en Exment](/es/permission).
-
 - Si lo pone en YES, todos los usuarios pueden ver todos los datos de esta tabla. Ya no hace falta dar permisos a cada usuario. El valor por defecto es NO.  
 
 ※Al instalar Exment, solo la tabla «Avisos» tiene «Todos los usuarios pueden ver» en YES como valor inicial. Es para que todos los usuarios puedan ver los avisos.  
@@ -151,8 +201,6 @@ En cambio, solo los administradores pueden editar los avisos.
 ![Pantalla de tablas personalizadas](../img/table/table_detail15.png)
 
 #### Todos los usuarios pueden consultar
-
-> Para ver un resumen de los permisos de las tablas, consulte primero la página [Resumen de roles y permisos en Exment](/es/permission).
 
 - Si lo pone en YES, todos los usuarios pueden consultar (referenciar) todos los datos de esta tabla. Ya no hace falta dar permisos a cada usuario. El valor por defecto es NO.  
 
@@ -164,8 +212,6 @@ Ejemplo: en la tabla «Impuesto sobre el consumo» no hace falta mostrar la pant
 
 #### Visible con los permisos de los datos principales
 
-> Para ver un resumen de los permisos de las tablas, consulte primero la página [Resumen de roles y permisos en Exment](/es/permission).
-
 - Si lo pone en YES, los datos se pueden ver con los permisos de los datos padre (uno a varios). Sin embargo, hay que tener en esta misma tabla un permiso como el de ver los datos de los que se es responsable. El valor por defecto es NO.  
 
 ※ Es una opción que solo aparece en las tablas hijas de una relación uno a varios.  
@@ -175,8 +221,6 @@ Ejemplo: en la tabla «Impuesto sobre el consumo» no hace falta mostrar la pant
 ![Pantalla de tablas personalizadas](../img/table/table_detail19.png)
 
 #### Requiere permiso de edición de los datos principales
-
-> Para ver un resumen de los permisos de las tablas, consulte primero la página [Resumen de roles y permisos en Exment](/es/permission).
 
 - Si lo pone en YES, para editar los datos de esta tabla hace falta el permiso de edición de los datos padre (uno a varios). El valor por defecto es YES.  
 
@@ -289,8 +333,7 @@ Si no quiere que se dejen sin introducir, hágalos obligatorios en la configurac
 
 - Si se intenta comparar mayor y menor con otros tipos de columna, siempre es true.
 
-- Si los tipos de las columnas no coinciden, no se puede comparar mayor y menor (por ejemplo, «Entero» y «Fecha y hora»). En realidad, debería haber un error al guardar esta configuración.  
-Sin embargo, ahora no se hace esta comprobación al guardar. Elija 2 columnas de tipos compatibles.
+- Si los tipos de las columnas no coinciden, no se puede comparar mayor y menor (por ejemplo, «Entero» y «Fecha y hora»). Al guardar esta configuración no aparece ningún error, así que elija 2 columnas de tipos compatibles.
 
 #### Otros
 - Si quiere comparar valores de 3 columnas o más, comparar con condiciones especiales, comparar con valores de otras tablas, etc., cree un [plugin de validación](/es/plugin_quickstart_validate).
@@ -373,7 +416,9 @@ Es el usuario o la organización con quien se comparte el dato.
 Elija si se comparte con permiso de edición o con permiso de visualización.
 
 
-#### Sincronización del uso compartido
+<a id="sincronizacion-del-uso-compartido"></a>
+
+#### Sincronizar la configuración de uso compartido automático al actualizar
 Con la configuración inicial, cuando el desencadenador es «Al actualizar», aunque cambie los usuarios u organizaciones de la columna de destino, el uso compartido con los usuarios u organizaciones que estaban antes no se quita, y siguen compartidos.  
 
 ![Pantalla de tablas personalizadas](../img/table/table_extended_share5.png)
@@ -442,3 +487,6 @@ ${value:user_name}&lt;${value:email}&gt;
 
 #### Otros
 - Si está configurado este formato de encabezado, la «Configuración de columnas de encabezado» no tiene efecto.
+
+## Página siguiente
+- **Si empieza ahora, siga con**: [Gestión de columnas personalizadas](/es/column)

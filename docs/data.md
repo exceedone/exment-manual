@@ -73,9 +73,9 @@ It is shown as a list of item names and values, for each block of the form.
 
 
 ## Editing data
-1. Click the [Edit] link of the row you want to edit.  
+1. Click the [Edit] icon (a pencil) of the row you want to edit.  
 
-Note: this link is not shown when the logged-in user does not have the "Edit" permission of that table.  
+Note: this icon is not shown when the logged-in user does not have the "Edit" permission of that table.  
 For how to assign permissions, see [Role group / Authority setting](/role_group) in the left menu.  
 ![Data screen](img/data/data_edit1.png)
 
@@ -89,7 +89,7 @@ For a detailed explanation of the edit screen, see [Data form](/data_form).
 ![Data screen](img/data/data_edit_error.png)
 
 ## View data
-1. Click the [View] link of the row you want to show.  
+1. Click the [View] icon (an eye) of the row you want to show.  
 
 ![Data screen](img/data/data_show1.png)
 
@@ -101,7 +101,7 @@ For a detailed explanation of the display screen, see [Data details](/data_detai
 
 
 ## Deleting data
-1. Click the [Delete] link of the row you want to delete.
+1. Click the [Delete] icon (a trash can) of the row you want to delete.
 ![Custom column screen](img/data/data_delete1.png)
 2. A message asks you to confirm. Check that it may be deleted, and go on.
 
@@ -136,5 +136,6 @@ What is copied and what is not:
 | You want deleted data back | Restore it from [Deleted data](/deleted_data) |
 
 ## Next
+- **New to Exment? Go on to**: [Custom view](/view)
 - [List of data](/data_grid)
 - [Data registration](/data_form)

@@ -2,6 +2,8 @@
 A view is "how the [data list screen](/data_grid) looks". Each view decides which columns are shown, which data is shown, and in what order.  
 This page explains the kinds of views, how to make a view, and its setting items.
 
+> **New to Exment?** The [example below](?id=example-see-only-the-customers-you-own) uses the "Customer" table made on an earlier page. If you have not made it yet, see [Example: make a customer table](/table#example-make-a-customer-table) first.
+
 The flow of the setting is as follows.
 
 1. Open the list of views ("Page display")  
@@ -100,7 +102,7 @@ A view used only for narrowing down. It is used for the notification conditions 
 ## Page display
 - In the custom table list, check one table you want to set, and click "Table Detail Setting" at the top right.  
 ![Custom view screen](ja/img/view/view_grid3.png)  
-- Or choose the table you want to set from the menu, and click "Table Detail Setting" at the top right in the same way.  
+- Or choose the table you want to set from the menu, and click "Table Detail Setting" (the gear icon) at the top right in the same way.  
 Note: the table must be shown in the menu beforehand.  
 ![Custom view screen](ja/img/view/view_grid4.png)  
 - On the Table Detail Setting screen, click the icon of the view setting.  
@@ -191,6 +193,7 @@ Adds a new display column to the view.
 
 #### View Filter
 The conditions that narrow down the data shown in the view.  
+Note: if the column you want is not offered in "Condition Item", set the [search index](/column#search-index) ("Index Enabled") of that column to YES.  
 Add a condition when you want to narrow down, such as "show only the ones within a period" or "show only the ones of a certain status".  
 Note: apart from this setting, the data is narrowed down so that only the data the logged-in user has permission for is shown. Data without permission is not shown, whatever this setting is.
 ![Example of View Filter](img/view/view_filter.png)
@@ -250,7 +253,8 @@ The data is shown in the view when its value is different from the logged-in use
 <a id="data-sorting"></a>
 
 #### Sort data
-Set the sorting (display order) of the data shown in the view.
+Set the sorting (display order) of the data shown in the view.  
+Note: if the column you want is not offered in "View target column", set the [search index](/column#search-index) ("Index Enabled") of that column to YES.  
 ![Example of Sort data](img/view/view_sort_order.png)
  
 ##### Target Column  
@@ -540,17 +544,17 @@ Note: this button is not shown when creating a new view.
 3. Add the users or organizations you want to share with, and click "Submit". The view is now shared.  
 ![The [Submit] button of the Share dialog, with a user and an organization added](img/view/view_share3.png)  
 
-## Example: see only the tasks "In progress", by due date
-Say a "Task" table has the columns "Subject", "Owner" (User), "Status" (Select: To do, In progress, Done) and "Due date" (Date).
+## Example: see only the customers you own
+In the "Customer" table from [Example: make a customer table](/table#example-make-a-customer-table), make a view that shows only your own customers, in the order of the customer name.
 
-1. Set the [search index](/column#search-index) of "Status" and "Due date" to YES (they are used in the conditions and sorting).
-2. In the list of views of the task table, press [New] and then "List view".
-3. Enter "Tasks in progress" as the view display name.
-4. In "Select view columns", add Subject, Owner and Due date.
-5. In "View Filter", add the condition item "Status", the search condition "Include search value" and the condition value "In progress".
-6. In "Sort data", add the target column "Due date" and "Ascending".
+1. Check that the [search index](/column#search-index) ("Index Enabled") of the columns "Customer name" and "Owner" is YES (they are used in the condition and the sorting).
+2. In the list of views of "Customer", press [New] and then "Create View".
+3. Enter "My customers" as the "View display name".
+4. In "Select view columns", add Customer name, Phone and Owner.
+5. In "View Filter", add the condition item "Owner" with the search condition "Match Login User".
+6. In "Sort data", add the target column "Customer name" and "Ascending".
 7. Check how it looks with [Preview] at the top right, then press [Save].
-8. On the data list screen, switch the view at the top right to "Tasks in progress".
+8. On the data list screen, switch the view at the top right to "My customers". Only the customers whose owner is you are shown.
 
 ## Common problems
 | Problem | Where to look |
@@ -562,6 +566,7 @@ Say a "Task" table has the columns "Subject", "Owner" (User), "Status" (Select: 
 | There is no [Preview] button | Summary, calendar and filter views have no preview |
 
 ## Next
+- **New to Exment? Go on to**: [Search](/search)
 - [Kanban view](/view_kanban)
 - [Gantt chart view](/view_gantt)
 - [Data list](/data_grid)

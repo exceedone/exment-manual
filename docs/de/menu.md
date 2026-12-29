@@ -153,11 +153,11 @@ Die Reihenfolge der gespeicherten Menüeinträge können Sie auf der Listenseite
 
 
 ### Bearbeiten
-Um ein Menü zu bearbeiten, klicken Sie in seiner Zeile auf den Link [Bearbeiten].  
+Um ein Menü zu bearbeiten, klicken Sie in seiner Zeile auf das Symbol [Bearbeiten] (Stift).  
 ![Seite des Menüs](../img/menu/menu_edit.png)
 
 ### Löschen
-Um ein Menü zu löschen, klicken Sie in seiner Zeile auf den Link [Löschen].  
+Um ein Menü zu löschen, klicken Sie in seiner Zeile auf das Symbol [Löschen] (Papierkorb).  
 ![Seite des Menüs](../img/menu/menu_delete.png)
 
 Wenn Sie ein übergeordnetes Menü löschen, werden auch die Menüs darin gelöscht. Verschieben Sie Menüs, die Sie behalten möchten, vorher nach außen. Tabellen und Daten werden beim Löschen eines Menüs nicht gelöscht.

@@ -2,6 +2,8 @@
 Esta página explica en líneas generales los roles y permisos de Exment.  
 Los permisos son una idea importante: sirven para que solo los usuarios decididos puedan actuar (hacer acciones) sobre determinados datos y páginas.
 
+> **Si empieza ahora**: el [ejemplo de más abajo](?id=example-customer-permission) usa la tabla «Clientes» creada en la página anterior. Si todavía no la ha creado, vea primero [Ejemplo: crear una tabla de clientes](/es/table?id=example-customer-table).
+
 - Con la configuración inicial, un usuario recién añadido no puede usar casi ninguna función aunque inicie sesión.  
 - El administrador del sistema tiene que configurar los roles y permisos adecuados para los usuarios añadidos.
 
@@ -16,7 +18,8 @@ Los permisos se gestionan en las 3 unidades siguientes. Para más detalles, cons
 
 ## Usar o no los permisos
 Si no va a usar la configuración de permisos, cambie "Usar la gestión de permisos" a No en la [Configuración del sistema](/es/system_setting).  
-Si no se usa, todas las personas que inician sesión pueden hacer casi lo mismo que un administrador del sistema: cambiar la configuración del sistema, instalar plugins y ver y editar los datos de todas las tablas (algunas pantallas, como la de copias de seguridad, quedan para los usuarios registrados como «Administrador del sistema»: en todas las versiones de la v7.3, y desde la v7.2.19, la v7.1.7, la v7.0.10 y la v6.2.24).  
+Si no se usa, todas las personas que inician sesión pueden hacer casi lo mismo que un administrador del sistema: cambiar la configuración del sistema, instalar plugins y ver y editar los datos de todas las tablas.  
+Algunas pantallas, como la de copias de seguridad, quedan para los usuarios registrados como «Administrador del sistema»: en todas las versiones de la v7.3, y desde la v7.2.19, la v7.1.7, la v7.0.10 y la v6.2.24.  
 Si varias personas usan el sitio, ponga "Usar la gestión de permisos" en YES.  
 
 ![Roles y permisos](../img/role/role_system2.png)
@@ -196,9 +199,26 @@ Pero cuando Exment lo usan también usuarios de fuera de la empresa, puede ser u
 Con la [configuración para portales externos](/es/multiuser) se puede limitar la obtención y la visualización de la información de usuarios de otras empresas.
 
 
+<a id="example-customer-permission"></a>
+
+## Ejemplo: Ventas edita los clientes y los demás solo los ven
+En este ejemplo, los usuarios de Ventas pueden editar la tabla «Clientes» y el resto del personal solo puede verla.
+
+1. En [Organización](/es/organization), cree "Ventas" y asigne a los usuarios de Ventas.
+2. En "Configuración: usuarios y permisos" → "Grupo de roles", en el menú de la izquierda, haga clic en [Nuevo] y cree el "Grupo de ventas".
+3. En la configuración de permisos del "Grupo de ventas", dentro de los permisos de tabla, dé a "Clientes" el permiso **Editar todos los datos**.
+4. En [Configuración de usuarios/organizaciones], registre la organización "Ventas".
+5. En otro grupo de roles (por ejemplo, "Grupo de usuarios"), dentro de los permisos de tabla, dé a "Clientes" el permiso **Ver todos los datos** y registre al resto del personal (o la organización de toda la empresa).
+
+A los usuarios de Ventas se les aplican los permisos de los 2 grupos juntos (Editar todos los datos). El resto del personal solo puede ver.  
+Si quiere que todos puedan solo ver, en lugar del paso 5 puede poner "Todos los usuarios pueden ver" en YES en la configuración de la tabla.
+
 ## Páginas relacionadas
 - [Configuración del sistema](/es/system_setting)
 - [Configuración de roles](/es/role_group)
 - [Pantalla de detalle de datos](/es/data_details)
 - [Configuración de organizaciones](/es/organization)
 - [Configuración para portales externos](/es/multiuser)
+
+## Página siguiente
+- **Si empieza ahora, siga con**: [Usuarios y usuarios con acceso](/es/user)

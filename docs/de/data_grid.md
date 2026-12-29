@@ -84,3 +84,6 @@ Wenn Sie mit den Kontrollkästchen links in jeder Zeile Zeilen wählen, erschein
 
 - Wenn Sie auf den Eintrag klicken, mit dem Sie aktualisieren möchten, erscheint eine Meldung mit der Frage, ob die Massenaktualisierung ausgeführt werden darf. Klicken Sie auf die Schaltfläche zum Bestätigen. Die Spalten, die in den [Einstellungen zur Massenaktualisierung](/de/operation) angegeben sind, bekommen den Aktualisierungswert.
 ![Datenbildschirm](../img/data/data_grid_mass_update2.png)
+
+## Nächste Seite
+- **Wenn Sie neu anfangen, weiter mit**: [Benutzerdefinierte Ansichten](/de/view)

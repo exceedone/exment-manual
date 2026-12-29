@@ -31,7 +31,7 @@ The flow until a person can log in to Exment is as in the figure above.
 The registered user can now log in to Exment.  
 
 > When the password is entered wrongly a set number of times at login, that user cannot log in for a while.  
-> By default, after 5 wrong tries the user cannot log in for 60 minutes. Change the count and the time with `EXMENT_MAX_ATTEMPTS` and `EXMENT_DECAY_MINUTES` in `.env` (`EXMENT_THROTTLE=false` turns the limit off).
+> By default, after 5 wrong tries the user cannot log in for 60 minutes. The administrator of the server can change the count and the time with `EXMENT_MAX_ATTEMPTS` and `EXMENT_DECAY_MINUTES` in the setting file `.env` (`EXMENT_THROTTLE=false` turns the limit off).
 
 ![User screen](img/user/user_restriction.png)
 
@@ -39,7 +39,7 @@ The registered user can now log in to Exment.
 How to manage the information of all users.  
 
 ### List screen display
-Click "User" in the left menu.  
+Click "Master" → "User" in the left menu.  
 Or open the following URL.  
 The user list screen is shown.
 http(s)://(Exment URL)/data/user  
@@ -72,13 +72,13 @@ For how to set it, see [Login user management](#login-user-management) below.
 After entering the settings, click [Save].
 
 ### Edit
-To edit a user, click the [Edit] link of that row.  
+To edit a user, click the [Edit] icon (a pencil) of that row.  
 ![User screen](img/user/user_edit.png)
 
 ### Delete
 **Before you delete a user that is in use:** when a record that has the user in it is opened and saved later, the field may become empty. Until the corrected version is released, do not delete the user of a person who has left; only stop the sign-in. For people who sign in with a password of Exment, edit the user in "Login user" and set "Login Authorization Granted" to NO. For people who sign in with SSO, stop it on the SSO side.
 
-To delete a user, click the [Delete] link of that row.  
+To delete a user, click the [Delete] icon (a trash can) of that row.  
 ![User screen](img/user/user_delete.png)
 
 
@@ -88,7 +88,7 @@ You can add a password, reissue a password, remove the login permission, and so 
 A person who is not a system administrator needs the "Manage login user" right of a role group to use this screen.
 
 ### Screen display
-Click "Login user" in the left menu.  
+Click "Settings: Users & Permissions" → "Login user" ("Admin Setting" → "Login user" on sites used since older versions) in the left menu.  
 Or open the following URL.  
 The login user setting screen is shown.
 http(s)://(Exment URL)/loginuser  
@@ -96,7 +96,7 @@ The users now registered in the system and their login information are shown.
 ![Login user screen](img/user/loginuser_grid1.png)
 
 ### Add login information
-Click the [Edit] link of the row of the user to add login information to.  
+Click the [Edit] icon (a pencil) of the row of the user to add login information to.  
 ![Login user screen](img/user/loginuser_grid2.png)
 
 - The screen for editing the login information is shown.  
@@ -132,7 +132,7 @@ It applies to newly registered users and to users whose password was reset.
 
 ### Delete login authority
 Removes the login permission.  
-On the list screen, click the [Edit] link of a user whose "Login User Setting" column is "YES".  
+On the list screen, click the [Edit] icon (a pencil) of a user whose "Login User Setting" column is "YES".  
 ![Login user screen](img/user/loginuser_grid3.png)  
 
 Change "Login Authorization Granted" to NO.  
@@ -155,7 +155,7 @@ The flow is as follows.
 First, add the users you want to give login information to on the [User management](#user-management) screen.
 
 #### Exporting login user information
-- Click "Login user" in the left menu.  
+- Click "Settings: Users & Permissions" → "Login user" in the left menu.  
 Or open the following URL.  
 The login user setting screen is shown.
 http(s)://(Exment URL)/loginuser  
@@ -256,9 +256,9 @@ The columns that can be entered can be edited and saved by the user.
 Note: in the example of the image, "user code" is View Only, and "user name" and "e-mail address" are Editable.
 
 ## Example: let a new employee log in
-1. Click [New] under "User" in the left menu.
+1. Click [New] under "Master" → "User" in the left menu.
 2. Enter `u0123` as "User Code", "Hanako Yamada" as "User Name", and the email address.
-3. Choose "Sales" in "Affiliation settings" and "Sales group" in "Role Setting".
+3. Choose "Sales" in "Affiliation settings" and "Sales group" in "Role Setting". If you have not made them yet, go on without choosing; you can add the person later on the [Organization](/organization) and [Role group](/role_group) screens.
 4. Set "Login Authorization Granted" to YES and "Auto-Create Password" to YES, and click [Save].
 5. Ms Yamada gets an email with the password. She logs in with her email address (or user code) and the password.
 
@@ -276,5 +276,5 @@ If the mail setting is not done yet, set "Auto-Create Password" to NO, enter a p
 | You want users to log in with SSO (Microsoft, Google and so on) | [Login setting](/login_setting) |
 
 ## Next
+- **New to Exment? Go on to**: [Role group / Authority setting](/role_group)
 - [Organization](/organization)
-- [Role group / Authority setting](/role_group)

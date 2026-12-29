@@ -34,7 +34,7 @@ Con esto, el usuario registrado puede iniciar sesión en Exment.
 Aquí se explica cómo gestionar la información de todos los usuarios.  
 
 ### Mostrar la pantalla de lista
-Haga clic en "Usuario" en el menú de la izquierda.  
+Haga clic en "Maestros" → "Usuario" en el menú de la izquierda.  
 O bien abra la siguiente URL.  
 Con esto se muestra la pantalla de lista de usuarios.
 http(s)://(URL de Exment)/data/user  
@@ -65,13 +65,13 @@ Para saber cómo se configura, consulte [Gestión de usuarios con acceso](/es/us
 Cuando haya introducido la configuración, haga clic en [Enviar].
 
 ### Editar
-Para editar un usuario, haga clic en el enlace [Editar] de su fila.  
+Para editar un usuario, haga clic en el icono [Editar] (un lápiz) de su fila.  
 ![Pantalla de usuarios](../img/user/user_edit.png)
 
 ### Eliminar
 **Antes de eliminar un usuario que está en uso:** si más tarde se abre y se guarda un registro que contiene ese usuario, el campo puede quedar vacío. Hasta que se publique la versión corregida, no elimine el usuario de una persona que se ha ido; impida solo el inicio de sesión. Para quienes inician sesión con una contraseña de Exment, edite el usuario en «Usuario con acceso» y ponga «Conceder acceso de inicio de sesión» en NO. Para quienes usan SSO, bloquéelo en el lado del SSO.
 
-Para eliminar un usuario, haga clic en el enlace [Eliminar] de su fila.  
+Para eliminar un usuario, haga clic en el icono [Eliminar] (una papelera) de su fila.  
 ![Pantalla de usuarios](../img/user/user_delete.png)
 
 
@@ -80,7 +80,7 @@ Aquí se gestionan como usuarios con acceso los usuarios creados en la pantalla 
 Se puede añadir una contraseña, volver a emitir la contraseña, quitar el acceso de inicio de sesión, etc.  
 
 ### Mostrar la pantalla
-Haga clic en "Usuarios con acceso" en el menú de la izquierda.  
+Haga clic en "Configuración: usuarios y permisos" → "Usuarios con acceso" (en los sitios que se usan desde una versión anterior: "Configuración de administración" → "Usuarios con acceso") en el menú de la izquierda.  
 O bien abra la siguiente URL.  
 Con esto se muestra la pantalla de configuración de usuarios con acceso.
 http(s)://(URL de Exment)/loginuser  
@@ -88,7 +88,7 @@ Aparecen los usuarios registrados ahora en el sistema y su información de inici
 ![Pantalla de usuarios con acceso](../img/user/loginuser_grid1.png)
 
 ### Añadir la información de inicio de sesión
-Haga clic en el enlace [Editar] de la fila del usuario al que quiere añadir la información de inicio de sesión.  
+Haga clic en el icono [Editar] (un lápiz) de la fila del usuario al que quiere añadir la información de inicio de sesión.  
 ![Pantalla de usuarios con acceso](../img/user/loginuser_grid2.png)
 
 - Aparece la pantalla de edición de la información de inicio de sesión.  
@@ -120,7 +120,7 @@ Se aplica a los usuarios recién registrados y a los usuarios a los que se ha re
 
 ### Quitar el acceso de inicio de sesión
 Quita el acceso de inicio de sesión.  
-En la pantalla de lista, haga clic en el enlace [Editar] de un usuario que tiene "YES" en la columna "Configuración de usuarios con acceso".  
+En la pantalla de lista, haga clic en el icono [Editar] (un lápiz) de un usuario que tiene "YES" en la columna "Configuración de usuarios con acceso".  
 ![Pantalla de usuarios con acceso](../img/user/loginuser_grid3.png)  
 
 Cambie "Conceder acceso de inicio de sesión" a NO.  
@@ -143,7 +143,7 @@ El flujo es el siguiente.
 Antes, añada en la pantalla de [Gestión de usuarios](/es/user?id=Gestión-de-usuarios) los usuarios a los que quiere dar información de inicio de sesión.
 
 #### Exportar la información de usuarios con acceso
-- Haga clic en "Usuarios con acceso" en el menú de la izquierda.  
+- Haga clic en "Configuración: usuarios y permisos" → "Usuarios con acceso" en el menú de la izquierda.  
 O bien abra la siguiente URL.  
 Con esto se muestra la pantalla de configuración de usuarios con acceso.
 http(s)://(URL de Exment)/loginuser  
@@ -242,3 +242,16 @@ Las columnas en las que se puede introducir las puede editar y guardar el propio
 
 ![Ver o editar la información personal](../ja/img/user/personal_information3.png)
 Nota: en el ejemplo de la imagen, "Código de usuario" está en solo lectura, y "Nombre de usuario" y "Correo electrónico", en editable.
+
+## Ejemplo: permitir que una persona nueva inicie sesión
+1. En "Maestros" → "Usuario", en el menú de la izquierda, haga clic en [Nuevo].
+2. Escriba `u0123` en "Código de usuario" y "Hanako Yamada" en "Nombre de usuario". Escriba también el "Correo electrónico".
+3. Elija "Ventas" en "Organizaciones a las que pertenece" y "Grupo de ventas" en "Configuración de roles". Si todavía no los ha creado, continúe sin elegir. Después podrá registrar a la persona en las pantallas de [organización](/es/organization) y de [grupos de roles](/es/role_group).
+4. Ponga en YES "Conceder acceso de inicio de sesión" y "Generar contraseña automáticamente", y haga clic en [Guardar].
+5. La persona nueva recibe un correo con la contraseña. Inicia sesión con su dirección de correo (o el código de usuario) y la contraseña.
+
+Si todavía no ha configurado el envío de correo, ponga "Generar contraseña automáticamente" en NO, escriba una contraseña y comuníquesela directamente. En ese caso, recomendamos poner en YES "Cambiar la contraseña en el primer inicio de sesión".
+
+## Página siguiente
+- **Si empieza ahora, siga con**: [Grupos de roles y configuración de permisos](/es/role_group)
+- [Organización](/es/organization)

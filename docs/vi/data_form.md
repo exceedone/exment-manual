@@ -27,13 +27,13 @@ Các mục hiển thị được quyết định bởi [cài đặt cột tùy c
 Nếu hiển thị không như mong muốn, hãy sửa thiết lập ở các trang trên.  
 
 ##### Bảng con  
-Nếu đã thiết lập 1:n hoặc n:n ở [bảng liên quan](/vi/relation), bạn cũng có thể thêm và thay đổi cùng lúc dữ liệu của bảng được thiết lập làm bảng liên quan. Chi tiết vui lòng xem "Bảng con" ở dưới.
+Bạn cũng có thể thêm và thay đổi cùng lúc dữ liệu của các bảng liên kết với nhau, như "Hợp đồng" và "Chi tiết hợp đồng". Chi tiết vui lòng xem "Bảng con" ở dưới.
 
 
 ## Chi tiết chức năng  
 
 ### Bảng con
-Nếu đã thiết lập 1:n hoặc n:n ở [bảng liên quan](/vi/relation), bạn cũng có thể thêm và thay đổi cùng lúc dữ liệu của bảng được thiết lập làm bảng liên quan.  
+Dữ liệu của bảng liên kết cũng có thể thêm và thay đổi ngay trên cùng màn hình (khi quản trị viên đã thiết lập 1:n hoặc n:n ở [bảng liên quan](/vi/relation)).  
 Ví dụ: khi bảng đang hiển thị là "Hợp đồng" và bảng con là "Chi tiết hợp đồng", bạn có thể đăng ký ngày thanh toán, thông tin khách hàng, đồng thời thêm và thay đổi dữ liệu chi tiết của hợp đồng đó.  
 ![Màn hình bảng con](../img/data/data_form2.png)  
   
@@ -61,3 +61,7 @@ Khi đánh dấu, màn hình mở ra sau khi lưu dữ liệu sẽ thay đổi.
 
 - Khi đánh dấu "Tiếp tục tạo mới" hoặc "Tiếp tục chỉnh sửa" rồi lưu, lần hiển thị form tiếp theo, "Tiếp tục tạo mới" hoặc "Tiếp tục chỉnh sửa" đã được đánh dấu sẵn.  
 - Từ v3.9.1, có thể chỉ định giá trị mặc định của các ô đánh dấu. Chi tiết vui lòng xem [Trang chuyển đến mặc định sau khi lưu dữ liệu](/vi/system_setting?id=data-submit-redirect-Đích-chuyển-hướng-mặc-định-sau-khi-lưu-dữ-liệu).
+
+## Trang tiếp theo
+- **Nếu mới bắt đầu, xem tiếp**: [View tùy chỉnh](/vi/view)
+- [Dữ liệu đã xóa](/vi/deleted_data)

@@ -2,7 +2,7 @@
 Trong Exment, dữ liệu được đưa vào "bảng tùy chỉnh" (bảng) để quản lý. Với mỗi thứ muốn quản lý, như khách hàng, báo giá, công việc, bạn tạo một bảng.  
 Trang này giải thích cách tạo, sửa, xóa bảng và các thiết lập của từng bảng (chức năng dùng được với dữ liệu, quyền, v.v.).
 
-- Khi tạo bảng lần đầu: vui lòng xem theo thứ tự "Tạo mới" → "Chi tiết các mục thiết lập" → "Lưu" ở dưới.
+- Khi tạo bảng lần đầu: vui lòng làm theo [Ví dụ: tạo bảng khách hàng](?id=example-customer-table) ở dưới. Thứ tự của toàn bộ công việc có ở trang [Quy trình cho đến khi bắt đầu sử dụng](/vi/start_flow).
 - Các thiết lập dùng nhiều cột, như kiểm tra trùng lặp hay câu chữ hiện ở gợi ý tìm kiếm: vui lòng xem "Thiết lập mở rộng" ở dưới.
 
 <!-- mv:tables -->
@@ -13,6 +13,58 @@ Cách tạo bảng, lấy nhà cung cấp làm ví dụ.
 
 <small>Giọng đọc: tiếng Anh, Kokoro (giọng tổng hợp), có phụ đề tiếng Việt. Dữ liệu và tên trên màn hình là giả định.</small>
 <!-- /mv:tables -->
+
+<a id="example-customer-table"></a>
+
+## Ví dụ: tạo bảng khách hàng
+Ví dụ này tạo bảng "Khách hàng" và nhập 1 dữ liệu.
+
+**1. Mở màn hình tạo bảng**
+
+Ở menu bên trái, mở "Cài đặt: Dữ liệu và màn hình" → "Bảng tùy chỉnh", rồi bấm [Tạo mới] ở góc trên bên phải (với site dùng từ phiên bản cũ: "Cài đặt quản trị" → "Bảng tùy chỉnh").
+
+**2. Nhập tên**
+
+| Mục | Giá trị nhập |
+| --- | --- |
+| Tên bảng (chữ và số) | `customer` (không đổi được về sau) |
+| Tên hiển thị bảng | `Khách hàng` |
+
+**3. Đưa vào menu rồi lưu**
+
+Kéo màn hình xuống dưới, đặt "Thêm vào menu" thành YES rồi bấm [Lưu]. Các mục khác có thể để nguyên.  
+Sau khi lưu, màn hình "Cài đặt cột tùy chỉnh" sẽ mở ra.
+
+**4. Thêm cột**
+
+Bấm [Tạo mới] ở góc trên bên phải và thêm lần lượt từng cột dưới đây.  
+**Với mọi cột, hãy đổi "Thêm vào chế độ xem mặc định" thành YES** (lúc đầu là NO). Đây là thiết lập để cột hiện ở màn hình danh sách. "Thêm vào biểu mẫu mặc định" đã là YES từ đầu nên hãy để nguyên.
+
+| Tên cột (chữ và số) | Tên hiển thị cột | Loại cột | Thiết lập khác |
+| --- | --- | --- | --- |
+| `customer_name` | Tên khách hàng | Văn bản một dòng | Đặt "Bắt buộc", "Chỉ mục tìm kiếm" và "Đối tượng tìm kiếm tự do" thành YES |
+| `tel` | Số điện thoại | Văn bản một dòng | |
+| `owner` | Người phụ trách | Người dùng | Đặt "Chỉ mục tìm kiếm" và "Hiển thị nút "Tôi phụ trách"" thành YES |
+
+- Chỉ mục tìm kiếm: cột đặt YES dùng được khi tìm kiếm, và trong điều kiện, sắp xếp của view.
+- Đối tượng tìm kiếm tự do: cột đặt YES tìm được bằng cách nhập chữ vào thanh tìm kiếm. Mục này hiện ra khi đặt "Chỉ mục tìm kiếm" thành YES.
+
+**5. Nhập 1 dữ liệu**
+
+Mở "Khách hàng" ở menu bên trái và bấm nút tạo mới ở góc trên bên phải. Nhập "Công ty Mẫu" vào tên khách hàng, "03-0000-0000" vào số điện thoại, bấm [Tôi phụ trách] ở người phụ trách, rồi bấm [Lưu].  
+Danh sách có thêm 1 dòng là hoàn tất.
+
+※Nếu "Khách hàng" không hiện ở menu bên trái, hãy tải lại trình duyệt.
+
+**Việc làm tiếp theo**
+
+Hãy dùng bảng "Khách hàng" và tiếp tục theo thứ tự sau.
+
+1. Tìm hiểu các loại cột và thiết lập: [Cột tùy chỉnh](/vi/column)
+2. Đổi cách hiển thị danh sách: [View tùy chỉnh](/vi/view)
+3. Tìm dữ liệu đã đăng ký: [Tìm kiếm](/vi/search)
+4. Đưa dữ liệu Excel hoặc CSV vào cùng lúc: [Nhập / xuất dữ liệu](/vi/data_import_export)
+5. Quyết định ai được sử dụng: [Tổng quan về vai trò và quyền](/vi/permission) → [Người dùng](/vi/user) → [Nhóm vai trò](/vi/role_group)
 
 ## Danh sách
 Bấm "Bảng tùy chỉnh" trong menu.  
@@ -141,8 +193,6 @@ Nếu nhập "200", ở lần cập nhật thứ 201, lịch sử thay đổi c�
 
 #### Visible to all users (Tất cả người dùng đều có thể xem)
 
-> Về tổng quan quyền của bảng, trước tiên vui lòng xem trang [Tổng quan về vai trò và quyền trong Exment](/vi/permission).
-
 - Đặt thành YES thì mọi người dùng đều xem được tất cả dữ liệu của bảng này. Không cần cấp quyền cho từng người dùng nữa. Giá trị mặc định là NO.  
 
 ※Khi cài đặt Exment, chỉ bảng "Tin tức" được đặt sẵn "Tất cả người dùng có thể xem" là YES. Đó là để mọi người dùng đều xem được tin tức.  
@@ -151,8 +201,6 @@ Mặt khác, chỉ quản trị viên mới chỉnh sửa được tin tức.
 ![Màn hình bảng tùy chỉnh](../img/table/table_detail15.png)
 
 #### Available to all users (Tất cả người dùng đều có thể tham chiếu)
-
-> Về tổng quan quyền của bảng, trước tiên vui lòng xem trang [Tổng quan về vai trò và quyền trong Exment](/vi/permission).
 
 - Đặt thành YES thì mọi người dùng đều tham chiếu được tất cả dữ liệu của bảng này. Không cần cấp quyền cho từng người dùng nữa. Giá trị mặc định là NO.  
 
@@ -164,8 +212,6 @@ Ví dụ: với bảng "Thuế tiêu dùng", không cần cho người dùng th�
 
 #### Viewable with permissions of parent data (Có thể xem bằng quyền của dữ liệu cha)
 
-> Về tổng quan quyền của bảng, trước tiên vui lòng xem trang [Tổng quan về vai trò và quyền trong Exment](/vi/permission).
-
 - Đặt thành YES thì xem được dữ liệu bằng quyền của dữ liệu cha (1:n). Tuy nhiên, người dùng phải có quyền với chính bảng này, như quyền xem của người phụ trách. Giá trị mặc định là NO.  
 
 ※Tùy chọn này chỉ hiện ở bảng con của quan hệ 1:n.  
@@ -175,8 +221,6 @@ Ví dụ: với bảng "Thuế tiêu dùng", không cần cho người dùng th�
 ![Màn hình bảng tùy chỉnh](../img/table/table_detail19.png)
 
 #### Need Edit permission for parent data (Cần có quyền chỉnh sửa dữ liệu cha)
-
-> Về tổng quan quyền của bảng, trước tiên vui lòng xem trang [Tổng quan về vai trò và quyền trong Exment](/vi/permission).
 
 - Đặt thành YES thì để chỉnh sửa dữ liệu của bảng này, cần có quyền chỉnh sửa dữ liệu cha (1:n). Giá trị mặc định là YES.  
 
@@ -289,8 +333,7 @@ Khi không muốn cho để trống, hãy đặt bắt buộc ở thiết lập 
 
 - Khi so sánh lớn nhỏ với các loại cột khác, kết quả luôn là true.
 
-- Khi loại của hai cột không giống nhau thì không so sánh lớn nhỏ được (ví dụ "Số nguyên" và "Ngày và giờ"). Đúng ra, đây là điều phải báo lỗi khi lưu thiết lập này.  
-Tuy nhiên, hiện nay việc kiểm tra này không được làm khi lưu. Hãy chọn 2 cột có loại hợp nhau.
+- Khi loại của hai cột không giống nhau thì không so sánh lớn nhỏ được (ví dụ "Số nguyên" và "Ngày và giờ"). Khi lưu thiết lập này sẽ không có lỗi hiện ra, vì vậy hãy chọn 2 cột có loại hợp nhau.
 
 #### Khác
 - Khi muốn so sánh giá trị của từ 3 cột trở lên, so sánh bằng điều kiện đặc biệt, so sánh dùng giá trị của bảng khác, v.v., hãy tạo [plugin validation](/vi/plugin_quickstart_validate).
@@ -373,7 +416,9 @@ Người dùng hoặc tổ chức là đối tượng được chia sẻ dữ li
 Chọn chia sẻ với quyền chỉnh sửa hay quyền xem.
 
 
-#### Thiết lập đồng bộ chia sẻ
+<a id="thiet-lap-đong-bo-chia-se"></a>
+
+#### Đồng bộ cài đặt tự động chia sẻ dữ liệu khi cập nhật
 Với thiết lập lúc đầu, khi thời điểm kích hoạt là "Khi cập nhật", dù đổi người dùng, tổ chức ở cột đối tượng, việc chia sẻ cho người dùng, tổ chức có ở đó trước đây không bị xóa và vẫn được chia sẻ.  
 
 ![Màn hình bảng tùy chỉnh](../img/table/table_extended_share5.png)
@@ -442,3 +487,6 @@ ${value:user_name}&lt;${value:email}&gt;
 
 #### Khác
 - Khi đã đặt thiết lập định dạng hiển thị tiêu đề này, "Thiết lập cột hiển thị tiêu đề" không còn hiệu lực.
+
+## Trang tiếp theo
+- **Nếu mới bắt đầu, xem tiếp**: [Cột tùy chỉnh](/vi/column)

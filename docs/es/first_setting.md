@@ -39,3 +39,6 @@ Al introducir los campos necesarios y pulsar el botón «Enviar», la configurac
 Con lo hecho hasta aquí ya puede empezar a usar Exment. Sin embargo, para usar algunas funciones hacen falta ajustes adicionales.  
 Consulte la siguiente página.  
 - [Configuración adicional](/es/quickstart_more)
+
+## Página siguiente
+- **Si empieza ahora, siga con**: [Ejemplo: crear una tabla de clientes](/es/table?id=example-customer-table)

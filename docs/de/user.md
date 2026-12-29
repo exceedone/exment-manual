@@ -34,7 +34,7 @@ Damit kann sich der gespeicherte Benutzer an Exment anmelden.
 Hier steht, wie Sie die Informationen aller Benutzer verwalten.  
 
 ### Liste anzeigen
-Klicken Sie im linken Menü auf „Benutzer“.  
+Klicken Sie im linken Menü auf „Stammdaten“ → „Benutzer“.  
 Oder öffnen Sie die folgende URL.  
 Damit erscheint die Liste der Benutzer.
 http(s)://(URL von Exment)/data/user  
@@ -65,13 +65,13 @@ Wie Sie das einstellen, finden Sie unten unter [Login-Benutzer verwalten](/de/us
 Wenn Sie die Einstellungen eingegeben haben, klicken Sie auf [Absenden].
 
 ### Bearbeiten
-Um einen Benutzer zu bearbeiten, klicken Sie in seiner Zeile auf den Link [Bearbeiten].  
+Um einen Benutzer zu bearbeiten, klicken Sie in seiner Zeile auf das Symbol [Bearbeiten] (Stift).  
 ![Benutzerbildschirm](../img/user/user_edit.png)
 
 ### Löschen
 **Bevor Sie einen Benutzer löschen, der in Daten verwendet wird:** Wird ein Datensatz mit diesem Benutzer später geöffnet und gespeichert, kann das Feld leer werden. Löschen Sie bis zum Erscheinen der korrigierten Version den Benutzer einer ausgeschiedenen Person nicht, sondern sperren Sie nur die Anmeldung. Bei Personen, die sich mit einem Passwort von Exment anmelden, bearbeiten Sie den Benutzer unter „Login-Benutzer“ und stellen „Anmeldeberechtigung erteilen“ auf NO. Bei Personen, die sich per SSO anmelden, sperren Sie die Anmeldung auf der Seite des SSO.
 
-Um einen Benutzer zu löschen, klicken Sie in seiner Zeile auf den Link [Löschen].  
+Um einen Benutzer zu löschen, klicken Sie in seiner Zeile auf das Symbol [Löschen] (Papierkorb).  
 ![Benutzerbildschirm](../img/user/user_delete.png)
 
 
@@ -80,7 +80,7 @@ Für die Benutzer, die im Bildschirm oben angelegt wurden, verwalten Sie hier di
 Sie können ein Passwort hinzufügen, ein Passwort neu ausgeben, die Anmeldeberechtigung löschen usw.  
 
 ### Bildschirm anzeigen
-Klicken Sie im linken Menü auf „Login-Benutzer“.  
+Klicken Sie im linken Menü auf „Einstellungen: Benutzer & Berechtigungen“ → „Login-Benutzer“ (bei Websites, die seit einer älteren Version genutzt werden: „Administratoreinstellungen“ → „Login-Benutzer“).  
 Oder öffnen Sie die folgende URL.  
 Damit erscheint der Bildschirm der Login-Benutzer-Einstellungen.
 http(s)://(URL von Exment)/loginuser  
@@ -88,7 +88,7 @@ Es erscheinen die Benutzer, die jetzt im System gespeichert sind, und ihre Anmel
 ![Bildschirm Login-Benutzer](../img/user/loginuser_grid1.png)
 
 ### Anmeldeinformationen hinzufügen
-Klicken Sie in der Zeile des Benutzers, dem Sie Anmeldeinformationen hinzufügen möchten, auf den Link [Bearbeiten].  
+Klicken Sie in der Zeile des Benutzers, dem Sie Anmeldeinformationen hinzufügen möchten, auf das Symbol [Bearbeiten] (Stift).  
 ![Bildschirm Login-Benutzer](../img/user/loginuser_grid2.png)
 
 - Der Bildschirm zum Bearbeiten der Anmeldeinformationen erscheint.  
@@ -120,7 +120,7 @@ Das gilt für neu gespeicherte Benutzer und für Benutzer, deren Passwort zurüc
 
 ### Anmeldeberechtigung löschen
 Löscht die Anmeldeberechtigung.  
-Klicken Sie in der Liste beim Benutzer, dessen Spalte „Login-Benutzer-Einstellungen“ auf „YES“ steht, auf den Link [Bearbeiten].  
+Klicken Sie in der Liste beim Benutzer, dessen Spalte „Login-Benutzer-Einstellungen“ auf „YES“ steht, auf das Symbol [Bearbeiten] (Stift).  
 ![Bildschirm Login-Benutzer](../img/user/loginuser_grid3.png)  
 
 Stellen Sie „Anmeldeberechtigung erteilen“ auf NO.  
@@ -143,7 +143,7 @@ Der Ablauf ist wie folgt.
 Fügen Sie zuerst die Benutzer, die Anmeldeinformationen bekommen sollen, im Bildschirm [Benutzer verwalten](/de/user?id=Benutzer-verwalten) hinzu.
 
 #### Login-Benutzer-Informationen ausgeben
-- Klicken Sie im linken Menü auf „Login-Benutzer“.  
+- Klicken Sie im linken Menü auf „Einstellungen: Benutzer & Berechtigungen“ → „Login-Benutzer“.  
 Oder öffnen Sie die folgende URL.  
 Damit erscheint der Bildschirm der Login-Benutzer-Einstellungen.
 http(s)://(URL von Exment)/loginuser  
@@ -242,3 +242,16 @@ Spalten, in die eine Eingabe möglich ist, kann der Benutzer selbst bearbeiten u
 
 ![Eigene Informationen anzeigen / bearbeiten](../ja/img/user/personal_information3.png)
 ※ Im Beispiel des Bildes ist „Benutzercode“ auf „Nur anzeigen“ gestellt, „Benutzername“ und „E-Mail“ auf „Bearbeitbar“.
+
+## Beispiel: Eine neue Person soll sich anmelden können
+1. Klicken Sie im linken Menü bei „Stammdaten“ → „Benutzer“ auf [Neu].
+2. Geben Sie bei „Benutzercode“ `u0123` und bei „Benutzername“ „Hanako Yamada“ ein. Geben Sie auch die „E-Mail“ ein.
+3. Wählen Sie bei „Zugehörige Organisationen“ „Vertrieb“ und bei „Rollengruppen-Einstellungen“ „Gruppe Vertrieb“. Wenn es sie noch nicht gibt, machen Sie ohne Auswahl weiter. Sie können die Person später in den Bildschirmen [Organisation](/de/organization) und [Rollengruppen](/de/role_group) aufnehmen.
+4. Stellen Sie „Anmeldeberechtigung erteilen“ und „Passwort automatisch generieren“ auf YES und klicken Sie auf [Speichern].
+5. Die neue Person bekommt eine E-Mail mit dem Passwort. Sie meldet sich mit der E-Mail-Adresse (oder dem Benutzercode) und dem Passwort an.
+
+Wenn der E-Mail-Versand noch nicht eingestellt ist, stellen Sie „Passwort automatisch generieren“ auf NO, geben Sie ein Passwort ein und teilen Sie es der Person direkt mit. Wir empfehlen, in diesem Fall „Passwortänderung bei der ersten Anmeldung“ auf YES zu stellen.
+
+## Nächste Seite
+- **Wenn Sie neu anfangen, weiter mit**: [Rollengruppen und Berechtigungen](/de/role_group)
+- [Organisation](/de/organization)

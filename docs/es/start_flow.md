@@ -28,28 +28,17 @@ Instala Exment en el servidor.
 Cuando sale una versión nueva de Exment, inicia sesión en el servidor y lo actualiza.  
 
 #### 【Administrador】
-- [Configuración inicial](/es/first_setting)  
-Justo después de instalar, registra los datos necesarios, como el nombre del sitio y el ID de inicio de sesión del primer administrador.
-
-- [Configuración de tablas personalizadas](/es/table)  
-Registra como tablas lo que quiere gestionar, como «Gestión de clientes» o «Gestión de tareas».  
-
-- [Configuración de columnas personalizadas](/es/column)  
-Registra como columnas los campos que quiere gestionar, como «Nombre del cliente», «Código postal» y «Dirección» de la tabla «Gestión de clientes».
-
-- [Plantilla](/es/template)  
-Con las plantillas preparadas puede añadir de una vez tablas y columnas personalizadas, sin crearlas desde cero.
-
-##### ■Otros ajustes necesarios
-
-- [Usuarios y usuarios de inicio de sesión](/es/user)  
-Configura el ID y la contraseña con los que los usuarios generales inician sesión en Exment.
-
-- [Roles y permisos](/es/permission)  
-Decide, para cada usuario, lo que puede hacer en Exment.
-
-- [Menú](/es/menu)  
-Gestiona los elementos del menú, que siempre se muestra a la izquierda de la pantalla.  
+1. [Configuración inicial](/es/first_setting): justo después de instalar, registre los datos necesarios, como el nombre del sitio y el ID de inicio de sesión del primer administrador.
+2. Cree las tablas. Elija una de estas dos formas.
+    - Con una [plantilla](/es/template) se añaden de una vez tablas y columnas personalizadas.
+    - Para su propio trabajo, cree usted las [tablas personalizadas](/es/table) (por ejemplo, «Clientes») y las [columnas personalizadas](/es/column) (por ejemplo, «Nombre del cliente»).
+3. Introduzca un dato para probar. Si empieza ahora, siga el [Ejemplo: crear una tabla de clientes](/es/table?id=example-customer-table), que va desde la creación de la tabla hasta el primer dato.
+4. Si hace falta, ajuste la pantalla de entrada ([formulario personalizado](/es/form)) y las listas ([vista personalizada](/es/view)), y compruebe con la [búsqueda](/es/search) que los datos se encuentran.
+5. [Importación](/es/data_import_export): si tiene datos en Excel o CSV, métalos de una vez.
+6. [Roles y permisos](/es/permission): decida quién puede ver y editar cada tabla.
+7. [Usuarios y usuarios con acceso](/es/user): registre a los usuarios y permítales iniciar sesión.
+8. [Grupos de roles](/es/role_group): configure los permisos decididos y registre a los usuarios.
+9. [Menú](/es/menu): sirve para ordenar por grupos el menú de la izquierda. Si al crear la tabla puso «Agregar al menú» en YES, no hace falta añadirla otra vez.
 
 #### 【Usuario (usuario general)】
 - [Datos](/es/data)  
@@ -62,3 +51,7 @@ Puede buscar fácilmente los datos registrados.
 #### 【Desarrollador】
 - [Plugin](/es/plugin_quickstart)  
 Cuando hace falta ampliar las funciones de Exment, sube plugins para añadir funciones.
+
+## Página siguiente
+- Si todavía no ha instalado Exment: [Instalación](/es/quickstart)
+- Si ya ha terminado la instalación: [Configuración inicial](/es/first_setting)

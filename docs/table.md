@@ -36,10 +36,12 @@ A table has columns, forms and views. After you make a table, set them up in thi
 | --- | --- | --- |
 | 1 | Make the table (this page) | Custom table |
 | 2 | Add the items (columns) | [Custom columns](/column) |
-| 3 | Link it to other tables (when needed) | [Relation settings](/relation) |
+| 3 | Link it to other tables (for example, customers and contracts; when needed) | [Relation settings](/relation) |
 | 4 | Arrange the entry screen | [Custom form](/form) |
 | 5 | Make the ways to see the list | [Custom view](/view) |
 | 6 | Decide who can use it | [Role groups](/role_group) |
+
+For the order of the whole preparation, see [Flow until starting business with Exment](/start_flow).
 
 > You can also make a table, its columns, a form and a view together by placing parts on a screen ([Studio](/studio)).
 > For common work, a [template](/template) saves you from building it from scratch.
@@ -84,28 +86,34 @@ After saving, the "Custom Column Detail Setting" screen opens.
 
 **4. Add columns**
 
-Add these columns one by one with [New] at the top right.
+Add these columns one by one with [New] at the top right.  
+**For every column, change "Add to the Default View" to YES** (it is NO at first). This makes the column appear in the list. "Add to the Default Form" is already YES, so leave it as it is.
 
-| Column name | Column view name | Column type | Other settings |
+| Column Name | Column View Name | Column Type | Other settings |
 | --- | --- | --- | --- |
-| `customer_name` | Customer name | One-Line Text | Required; Index Enabled set to YES |
+| `customer_name` | Customer name | One-Line Text | Set "Required", "Index Enabled" and "Freeword Search Target" to YES |
 | `tel` | Phone | One-Line Text | |
-| `owner` | Owner | User | Show an "assign to me" button |
+| `owner` | Owner | User | Set "Index Enabled" and "Show an "assign to me" button" to YES |
 
-If you set "Add to the Default Form" and "Add to the Default View" to YES, the column appears on the entry screen and in the list right away.
+- Index Enabled: a column set to YES can be used in searches and in the conditions and sorting of views.
+- Freeword Search Target: a column set to YES can be found by typing in the search bar. This item appears when "Index Enabled" is YES.
 
 **5. Enter one record**
 
-Open "Customer" in the left menu and press [New] at the top right. Enter the customer name and so on, and press [Save].  
+Open "Customer" in the left menu and press [New] at the top right. Enter "Sample Corporation" as the customer name and "03-0000-0000" as the phone, press [Assign to me] for the owner, and then press [Save].  
 When the list has one more row, you are done.
 
 Note: if "Customer" is not in the left menu, reload the browser.
 
 **What to do next**
 
-- Change how the list looks: [Views](/view)
-- Decide who can use it: [Role groups](/role_group)
-- Enter data from Excel or CSV at once: [Import and export of data](/data_import_export)
+Go on with the "Customer" table in this order.
+
+1. Learn about the types and settings of columns: [Custom columns](/column)
+2. Change how the list looks: [Custom views](/view)
+3. Find the data you saved: [Search](/search)
+4. Enter data from Excel or CSV at once: [Data import / export](/data_import_export)
+5. Decide who can use it: [Overview of roles and authorities](/permission) → [User](/user) → [Role group](/role_group)
 
 ## List
 Press "Custom Table" in the menu (the URL is `/table`).
@@ -264,8 +272,6 @@ Note: available from v7.1.0.
 
 #### Visible to all users
 
-> For an overview of table permissions, please see the [Overview of Roles / Permissions in Exment](/permission) page first.
-
 - When YES, all users can view all the data of this table. You no longer need to give permissions to each user. The default is NO.  
 
 Note: when Exment is installed, only the "Notice" table has "All Users Can View" set to YES at first. This is so that all users can view the notices.  
@@ -274,8 +280,6 @@ On the other hand, only administrators can edit the notices.
 ![Custom table screen](img/table/table_detail15.png)
 
 #### Available to all users
-
-> For an overview of table permissions, please see the [Overview of Roles / Permissions in Exment](/permission) page first.
 
 - When YES, all users can refer to all the data of this table. You no longer need to give permissions to each user. The default is NO.  
 
@@ -287,8 +291,6 @@ Example: the "Consumption tax" table does not need to show its list screen to ge
 
 #### Viewable with permissions of parent data
 
-> For an overview of table permissions, please see the [Overview of Roles / Permissions in Exment](/permission) page first.
-
 - When YES, the data can be viewed with the permissions of the parent data (1:N). However, the user must have a permission on this table itself, such as viewing as a person in charge. The default is NO.  
 
 Note: this option is shown only for the child table of a 1:N relation.  
@@ -298,8 +300,6 @@ Note: even with the edit permission of the parent data, the child data cannot be
 ![Custom table screen](img/table/table_detail19.png)
 
 #### Need Edit permission for parend data
-
-> For an overview of table permissions, please see the [Overview of Roles / Permissions in Exment](/permission) page first.
 
 - When YES, the edit permission of the parent data (1:N) is needed to edit the data of this table. The default is YES.  
 
@@ -429,8 +429,7 @@ If you do not want them left empty, make them required in the custom column sett
 
 - When you try a size comparison with other column types, it is always true.
 
-- When the column types are not the same, sizes cannot be compared (for example "Integer" and "Date and Time"). Strictly, this should be an error when this setting is saved.  
-However, at present this check is not done at saving. Select two columns whose types fit.
+- When the types of the two columns differ (for example "Integer" and "Date and Time"), they cannot be compared by size. No error is shown when this setting is saved, so choose two columns whose types match.
 
 #### Other
 - When you want a comparison of the values of three or more columns, a comparison with special conditions, a comparison with the values of another table and so on, make a [validation plugin](/plugin_quickstart_validate).
@@ -517,7 +516,9 @@ The user or organization the data is shared with.
 Select whether to share with the edit permission or the view permission.
 
 
-#### Share sync settings
+<a id="share-sync-settings"></a>
+
+#### Sync automatic data Sharing settings When Updating
 With the first settings, when the trigger is "Updated", changing the user or organization of the target column does not remove the sharing with the user or organization that was there before; the data stays shared with them.  
 
 ![Custom table screen](img/table/table_extended_share5.png)
@@ -596,9 +597,9 @@ ${value:user_name}&lt;${value:email}&gt;
 | A table cannot be deleted | System tables cannot be deleted. For a table that is the parent of a relation, delete the [relation](/relation) first. For a table referred to by a column of another table, check that column first |
 | A new table is not in the menu | Did you set "Add Menu" to YES? To add it later, use [Menu](/menu). It appears after you reload the browser |
 | Other users cannot open the table | Did you give rights in a [role group](/role_group), or set "All Users Can View" or a similar option to YES? |
-| The search bar does not find the data | Is "Search Enabled" YES, and is the [search index](/column#search-index) of the column YES? |
+| The search bar does not find the data | Is "Search Enabled" YES, and are the [search index](/column#search-index) ("Index Enabled") and "Freeword Search Target" of the column YES? |
 | You want to change the text shown when data is chosen | [Headline display column setting](#heading-display-column-setting) |
 
 ## Next
-- [Custom columns](/column)
+- **New to Exment? Go on to**: [Custom columns](/column)
 - [Relation settings](/relation)

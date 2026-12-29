@@ -6,6 +6,8 @@ Esta página explica cómo buscar los datos de Exment. Hay 2 grandes formas de b
 | La barra de búsqueda de la parte superior de la página | Todas las tablas que entran en la búsqueda |
 | La búsqueda de la pantalla de lista de datos (barra de búsqueda y filtro) | La tabla que está abierta |
 
+> **Si empieza ahora**: el [ejemplo de más abajo](?id=example-customer-search) usa la tabla «Clientes» creada en la página anterior. Si todavía no la ha creado, vea primero [Ejemplo: crear una tabla de clientes](/es/table?id=example-customer-table).
+
 - **Al principio, la búsqueda es por coincidencia al inicio** (se buscan los datos que empiezan por el texto introducido). Para cambiarla a coincidencia parcial, consulte "Cambiar la búsqueda de datos a coincidencia parcial", más abajo.
 
 ## Búsqueda con la barra de búsqueda (búsqueda de texto libre)
@@ -15,8 +17,9 @@ Al introducir una palabra en esta barra de búsqueda, se pueden buscar los datos
 Hay 2 tipos de búsqueda: "búsqueda por palabra" y "búsqueda de datos relacionados".  
 
 ### Búsqueda por palabra
-Es la búsqueda normal. En el resultado aparecen los datos que contienen la palabra introducida (por coincidencia al inicio).  
+Es la búsqueda normal. En el resultado aparecen los datos que empiezan por el texto introducido (con la configuración inicial).  
 ![Búsqueda 2](../img/search/search2.png)  
+Nota: la imagen muestra la pantalla en japonés. La tabla de clientes de la imagen tiene columnas distintas de las de "Clientes" del ejemplo de esta página (tiene un código de cliente).  
 
 Introduzca una palabra en la barra de búsqueda y haga clic directamente en el botón de búsqueda para buscar.  
 Primero aparece la lista de tablas que entran en la búsqueda y después se buscan los datos que coinciden.
@@ -28,19 +31,14 @@ Primero aparece la lista de tablas que entran en la búsqueda y después se busc
 - Columnas personalizadas: las columnas que tienen "Índice de búsqueda" en YES y también "Incluir en la búsqueda de texto libre" en YES en la configuración de columnas personalizadas.  
 Nota: las tablas que no tienen ninguna columna personalizada con "Índice de búsqueda" en YES no aparecen en el resultado de la búsqueda.  
 
-> Desde v3.4.0, para entrar en la búsqueda hace falta que "Incluir en la búsqueda de texto libre" esté en YES.  
-Antes se buscaba en todas las columnas con "Índice de búsqueda" en YES. Pero con 10 o 20 índices de búsqueda configurados el rendimiento puede bajar, así que se hizo posible limitar lo que entra en la búsqueda de texto libre.
-
 
 - Solo se busca en las tablas que el usuario tiene permiso para ver.  
-
-- **La configuración de búsqueda predeterminada es la coincidencia al inicio.** Es por la velocidad de la búsqueda.  
-Para cambiarla a coincidencia parcial, consulte "Cambiar la búsqueda de datos a coincidencia parcial", más abajo.
 
 **Resultado de la búsqueda**
 
 En los datos del resultado de la búsqueda aparecen los iconos [Ver], [Editar] y [Buscar datos relacionados].  
-![Búsqueda 3](../img/search/search3.png)    
+![Búsqueda 3](../img/search/search3.png)  
+Nota: la imagen muestra la pantalla en japonés. La tabla de clientes de la imagen tiene columnas distintas de las de "Clientes" del ejemplo de esta página (tiene un código de cliente).  
 Al hacer clic en el icono [Buscar datos relacionados], se hace la "Búsqueda de datos relacionados" descrita más abajo.  
 
 ### Búsqueda de datos relacionados
@@ -52,10 +50,12 @@ En ese caso, con esta "búsqueda de datos relacionados" se pueden ver en una lis
 La búsqueda de datos relacionados se hace en los siguientes casos.  
 - Al introducir una palabra en la barra de búsqueda y elegir uno de los candidatos que aparecen  
 ![Búsqueda 4](../img/search/search4.png)  
+Nota: la imagen muestra la pantalla en japonés. La tabla de clientes de la imagen tiene columnas distintas de las de "Clientes" del ejemplo de esta página (tiene un código de cliente).  
 >El texto que aparece en la lista de candidatos se puede cambiar en la [configuración de columnas de encabezado](/es/table).
 
 - Al hacer una búsqueda por palabra y elegir el icono [Buscar datos relacionados] que aparece en el resultado  
 ![Búsqueda 3](../img/search/search3.png)  
+Nota: la imagen muestra la pantalla en japonés. La tabla de clientes de la imagen tiene columnas distintas de las de "Clientes" del ejemplo de esta página (tiene un código de cliente).  
   
 En la lista de la búsqueda de datos relacionados aparecen los datos vinculados por las siguientes condiciones.  
 - Los datos que tienen elegido, en una columna personalizada de "selección", el dato elegido en la búsqueda (pero "Índice de búsqueda" debe estar en YES en la configuración de columnas personalizadas)  
@@ -64,6 +64,7 @@ En la lista de la búsqueda de datos relacionados aparecen los datos vinculados 
 En la búsqueda de datos relacionados aparecen en una lista el propio dato elegido y los datos relacionados por las condiciones anteriores.  
 En el ejemplo de abajo aparecen en una lista el dato del cliente elegido, "ABC, S.A.", y los contratos relacionados con ese cliente.  
 ![Búsqueda 5](../img/search/search5.png)  
+Nota: la imagen muestra la pantalla en japonés. La tabla de clientes de la imagen tiene columnas distintas de las de "Clientes" del ejemplo de esta página (tiene un código de cliente).  
 
 
 
@@ -84,15 +85,9 @@ Introduzca una palabra en la barra de búsqueda y haga clic directamente en el b
 
 - La búsqueda de texto libre es una función distinta de la vista personalizada elegida ahora.  
 Se busca en todos los datos de esa tabla, en todas las columnas de búsqueda de texto libre.  
-Por eso, el resultado no aparece con la forma de la vista personalizada elegida ahora, sino con la de la vista de todos los datos.
+Por eso, el resultado no aparece con la forma de la vista personalizada elegida ahora, sino con la de la vista de todos los datos (la crea el sistema automáticamente; consulte [Vista de todos los datos](/es/view?id=Vista-de-todos-los-datos)).
 
 - Las columnas personalizadas que entran en la búsqueda son las que tienen "Índice de búsqueda" en YES y también "Incluir en la búsqueda de texto libre" en YES en la configuración de columnas personalizadas.  
-
-> Desde v3.4.0, para entrar en la búsqueda hace falta que "Incluir en la búsqueda de texto libre" esté en YES.  
-Antes se buscaba en todas las columnas con "Índice de búsqueda" en YES. Pero con 10 o 20 índices de búsqueda configurados el rendimiento puede bajar, así que se hizo posible limitar lo que entra en la búsqueda de texto libre.
-
-- **La configuración de búsqueda predeterminada es la coincidencia al inicio.** Es por la velocidad de la búsqueda.  
-Para cambiarla a coincidencia parcial, consulte "Cambiar la búsqueda de datos a coincidencia parcial", más abajo.
 
 
 ### Búsqueda con filtro indicando columnas
@@ -113,6 +108,16 @@ Nota: de estos, el 1 y el 2 se pueden ocultar en la pantalla de configuración d
 ![Búsqueda 1](../ja/img/search/search12.png)  
 
 
+<a id="example-customer-search"></a>
+
+## Ejemplo: buscar un cliente
+Busque en la tabla «Clientes» del [Ejemplo: crear una tabla de clientes](/es/table?id=example-customer-table).
+
+1. Compruebe que, en la columna "Nombre del cliente", tanto "Índice de búsqueda" como "Incluir en la búsqueda de texto libre" están en YES.
+2. En la barra de búsqueda de la parte superior de la página, escriba el principio del nombre del cliente (por ejemplo, "Empresa") y haga clic en el botón de búsqueda. En "Clientes" del resultado aparecen los clientes cuyo nombre empieza así.
+3. Para buscar solo en "Clientes", abra la lista de datos de "Clientes" y escriba en la barra de búsqueda de esa pantalla.
+4. Para filtrar por responsable, haga clic en [Filtro] en la lista de datos, elija "Responsable" y busque.
+
 ## Información complementaria
 
 
@@ -121,7 +126,7 @@ La búsqueda de datos por palabra es, de forma predeterminada, por coincidencia 
 Es para que la búsqueda sea rápida. Con la coincidencia parcial, la búsqueda no alcanza una velocidad suficiente.  
   
 Pero se puede cambiar a coincidencia parcial.  
-En el menú "Configuración de administración > Configuración del sistema (configuración detallada)", cambie "Método de búsqueda de datos" a coincidencia parcial.  
+En el menú "Configuración: sistema" (en los sitios que se usan desde una versión anterior: "Configuración de administración") → "Configuración del sistema", abra la pestaña "Configuración detallada", arriba, y cambie "Método de búsqueda de datos" a coincidencia parcial.  
   
 ![Búsqueda 1](../ja/img/search/search13.png)  
 
@@ -183,3 +188,6 @@ Se puede buscar por el valor de la opción o por su etiqueta.
 
 ![Búsqueda 1](../ja/img/search/search20.png)  
 ![Búsqueda 1](../ja/img/search/search21.png)
+
+## Página siguiente
+- **Si empieza ahora, siga con**: [Importación y exportación de datos](/es/data_import_export)

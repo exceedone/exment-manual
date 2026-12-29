@@ -3,6 +3,8 @@
 Eine „Rollengruppe“ legt fest, wer was tun darf (Berechtigungen).  
 Diese Seite erklärt, wie Sie eine Rollengruppe anlegen, ihre Berechtigungen festlegen und Benutzer und Organisationen aufnehmen.
 
+> **Wenn Sie neu anfangen**: Das [Beispiel weiter unten](?id=example-customer-role-group) verwendet die Tabelle „Kunden“ von der vorigen Seite. Wenn Sie sie noch nicht angelegt haben, lesen Sie zuerst [Beispiel: eine Kundentabelle anlegen](/de/table?id=example-customer-table).
+
 - Mit Rollengruppen können Sie erreichen, dass nur bestimmte Benutzer mit bestimmten Daten oder Seiten arbeiten können.
 - Ein neu hinzugefügter Benutzer kann sich zwar anmelden, aber ohne weitere Einstellung fast keine Funktion nutzen. Der Systemadministrator weist dem Benutzer die passende Rollengruppe zu.
 
@@ -70,7 +72,7 @@ Die hier eingetragenen Benutzer können nach der Anmeldung alles tun, was die Be
 <span class="red">※ Den Systemadministrator legen Sie auf der [Seite Systemeinstellungen](/de/system_setting) fest.</span>
 
 ### Liste
-Klicken Sie im Menü auf „Rollengruppe“.  
+Klicken Sie im Menü auf „Einstellungen: Benutzer & Berechtigungen“ → „Rollengruppe“ (bei Websites, die seit einer älteren Version genutzt werden: „Administratoreinstellungen“ → „Rollengruppe“).  
 Die Listenseite der angelegten Rollengruppen erscheint.  
 
 ![Seite der Rollengruppen](../img/role/role_group2.png)
@@ -88,7 +90,7 @@ Die Listenseite der angelegten Rollengruppen erscheint.
 
 ### Berechtigungseinstellungen ändern
 1. Klicken Sie auf der Listenseite der Rollengruppen auf die Zeile der erstellten Rollengruppe.  
-Oder klicken Sie auf den Link [Berechtigungseinstellungen].
+Oder klicken Sie auf das Symbol [Berechtigungseinstellungen] (der Name erscheint, wenn Sie mit der Maus darauf zeigen).
 ![Seite der Rollengruppen](../img/role/role_group6.png)
 
 2. Die Seite der Berechtigungseinstellungen erscheint. Stellen Sie die Berechtigungen ein. Die Arten der Berechtigungen finden Sie unten unter „Arten und Liste der Berechtigungen“.
@@ -217,7 +219,7 @@ Sie können logisch gelöschte Daten wieder anzeigen. ※ Zum Wiederherstellen v
 ### Benutzer und Organisationen einstellen
 So ändern Sie die Benutzer und Organisationen, die zu einer Rollengruppe gehören.
 
-- Klicken Sie auf der Listenseite auf den Benutzer-Link.
+- Klicken Sie auf der Listenseite auf das Symbol [Benutzer-/Organisationseinstellungen] (Personen).
 ![Seite der Rollengruppen](../img/role/role_group8.png)  
 Oder klicken Sie auf der Seite der Berechtigungseinstellungen oben rechts auf die Schaltfläche [Benutzer-/Organisationseinstellungen].  
 ![Seite der Rollengruppen](../img/role/role_group9.png)  
@@ -226,7 +228,7 @@ Oder klicken Sie auf der Seite der Berechtigungseinstellungen oben rechts auf di
 ![Seite der Rollengruppen](../img/role/role_group10.png)
 
 ### Löschen
-- Klicken Sie auf der Listenseite der Rollengruppen auf den Link [Löschen].
+- Klicken Sie auf der Listenseite der Rollengruppen auf das Symbol [Löschen] (Papierkorb).
 ![Seite der Rollengruppen](../img/role/role_group11.png)
 
 
@@ -260,3 +262,16 @@ Wenn 1 Benutzer oder 1 Organisation mehrere Rollengruppen hat, gelten die Berech
             - Alle Daten anzeigen
         - Tabelle 4
             - Eigene Daten bearbeiten
+
+<a id="example-customer-role-group"></a>
+
+## Beispiel: Nur der Vertrieb darf „Kunden“ bearbeiten
+1. Legen Sie mit [Neu] eine Rollengruppe an: „Name der Rollengruppe (alphanumerisch)“ ist `sales`, „Anzeigename der Rollengruppe“ ist „Gruppe Vertrieb“.
+2. Öffnen Sie die [Berechtigungseinstellungen] der „Gruppe Vertrieb“, kreuzen Sie bei den Tabellenberechtigungen für „Kunden“ „Alle Daten bearbeiten“ und „Export“ an und klicken Sie auf [Speichern]. Wenn „Export“ nicht zu sehen ist, scrollen Sie die Tabelle nach rechts.
+3. Wählen Sie unter [Benutzer-/Organisationseinstellungen] die Organisation „Vertrieb“ und klicken Sie auf [Speichern].
+4. Stellen Sie in den [Berechtigungseinstellungen] der „Benutzergruppe“ für „Kunden“ „Alle Daten anzeigen“ ein und nehmen Sie unter [Benutzer-/Organisationseinstellungen] die übrigen Mitarbeitenden auf.
+5. Melden Sie sich als Benutzer des Vertriebs an und prüfen Sie, dass Sie „Kunden“ bearbeiten können.
+
+## Nächste Seite
+- **Wenn Sie neu anfangen, weiter mit**: [Zusätzliche Einstellungen](/de/quickstart_more) (bevor alle damit arbeiten)
+- [Einstellung für externe Portale](/de/multiuser)

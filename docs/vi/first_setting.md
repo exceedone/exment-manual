@@ -39,3 +39,6 @@ Khi bạn nhập các mục cần thiết rồi bấm nút "Gửi", thiết lậ
 Với các việc đã làm đến đây, bạn bắt đầu dùng được Exment. Tuy nhiên, để dùng một số chức năng thì cần thiết lập thêm.  
 Vui lòng xem trang sau.  
 - [Thiết lập bổ sung](/vi/quickstart_more)
+
+## Trang tiếp theo
+- **Nếu mới bắt đầu, xem tiếp**: [Ví dụ: tạo bảng khách hàng](/vi/table?id=example-customer-table)

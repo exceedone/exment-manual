@@ -20,7 +20,7 @@ So ändern Sie Reihenfolge und Platz der Felder im Formular.
 ## Die Seite anzeigen
 - Kreuzen Sie in der Liste der benutzerdefinierten Tabellen die Tabelle an, die Sie einstellen, und klicken Sie oben rechts auf „Tabellen-Detaileinstellungen“.  
 ![Bildschirm des benutzerdefinierten Formulars](../img/form/form_grid3.png)
-> ※ Sie können die Seite auch direkt aus der Datenliste oder dem Eingabebildschirm dieser benutzerdefinierten Tabelle öffnen. Klicken Sie auch dann oben rechts auf „Tabellen-Detaileinstellungen“.  
+> ※ Sie können die Seite auch direkt aus der Datenliste oder dem Eingabebildschirm dieser benutzerdefinierten Tabelle öffnen. Klicken Sie auch dann oben rechts auf „Tabellen-Detaileinstellungen“ (Zahnradsymbol).  
 ![Bildschirm des benutzerdefinierten Formulars](../img/form/form_grid4.png)
 - Wenn Sie im erscheinenden Bildschirm der Tabellen-Detaileinstellungen auf das Symbol der Formulareinstellungen klicken, erscheint die Liste der Formulare.  
 ※Für jede Tabelle ist von Anfang an 1 Standardformular angelegt.
@@ -28,7 +28,7 @@ So ändern Sie Reihenfolge und Platz der Felder im Formular.
 ![Bildschirm des benutzerdefinierten Formulars](../img/form/form_grid6.png)
 
 ## Formular bearbeiten
-Um ein Formular zu ändern, klicken Sie bei diesem Formular auf den Link [Bearbeiten].  
+Um ein Formular zu ändern, klicken Sie bei diesem Formular auf das Symbol [Bearbeiten] (Stift).  
 ![Bildschirm des benutzerdefinierten Formulars](../img/form/form_edit.png)
 
 ## Einstellungsfelder des benutzerdefinierten Formulars
@@ -325,3 +325,6 @@ Löscht die Anzeigebedingung des Formulars.
 
 ##### Schaltfläche [Neu]  
 Fügt eine neue Anzeigebedingung des Formulars hinzu.
+
+## Nächste Seite
+- **Wenn Sie neu anfangen, weiter mit**: [Benutzerdefinierte Ansichten](/de/view)

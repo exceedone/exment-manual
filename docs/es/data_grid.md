@@ -83,4 +83,7 @@ Al elegir filas con la casilla de la izquierda de cada fila, arriba a la izquier
 - Al hacer clic en el icono ▼, aparecen como opciones la eliminación masiva y las configuraciones de actualización masiva ya creadas.  
 
 - Al hacer clic en la opción del contenido que quiere actualizar, aparece un mensaje para confirmar si se puede hacer la actualización masiva. Haga clic en el botón de confirmación. Las columnas indicadas en la [Configuración de actualización masiva](/es/operation) cambian al valor de actualización.
-![Pantalla de datos](../img/data/data_grid_mass_update2.png)  
+![Pantalla de datos](../img/data/data_grid_mass_update2.png)
+
+## Página siguiente
+- **Si empieza ahora, siga con**: [Vista personalizada](/es/view)  

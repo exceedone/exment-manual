@@ -27,13 +27,13 @@ Los campos que aparecen dependen de la [Configuración de columnas personalizada
 Si no aparecen como esperaba, corrija la configuración en las páginas anteriores.  
 
 ##### Tabla secundaria  
-Si en las [tablas relacionadas](/es/relation) hay una configuración 1:n o n:n, también se pueden añadir y cambiar a la vez los datos de la tabla configurada como tabla relacionada. Para más detalles, consulte "Tabla secundaria", más abajo.
+También puede añadir y cambiar a la vez los datos de las tablas enlazadas, como "Contratos" y "Detalles del contrato". Para más detalles, consulte "Tabla secundaria", más abajo.
 
 
 ## Detalle de las funciones  
 
 ### Tabla secundaria
-Si en las [tablas relacionadas](/es/relation) hay una configuración 1:n o n:n, también se pueden añadir y cambiar a la vez los datos de la tabla configurada como tabla relacionada.  
+Los datos de las tablas enlazadas se pueden añadir y cambiar en la misma pantalla (si el administrador ha configurado 1:n o n:n en las [tablas relacionadas](/es/relation)).  
 Ejemplo: si la tabla que se muestra es "Contratos" y la tabla secundaria es "Detalles del contrato", al registrar la fecha de facturación o la información del cliente se pueden añadir y cambiar a la vez los datos de detalle de ese contrato.  
 ![Pantalla de tabla secundaria](../img/data/data_form2.png)  
   
@@ -61,3 +61,7 @@ Al marcar una, cambia la pantalla que se abre después de guardar el dato.
 
 - Si se guarda con "Seguir creando" o "Seguir editando" marcado, la próxima vez que se muestre el formulario "Seguir creando" o "Seguir editando" ya estará marcado desde el principio.  
 - Desde v3.9.1 se puede indicar el valor predeterminado de las casillas. Para más detalles, consulte "Destino predeterminado tras guardar datos" en [Configuración del sistema](/es/system_setting).
+
+## Página siguiente
+- **Si empieza ahora, siga con**: [Vista personalizada](/es/view)
+- [Datos eliminados](/es/deleted_data)

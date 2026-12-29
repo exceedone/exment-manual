@@ -2,6 +2,8 @@
 View là "cách hiển thị" của [màn hình danh sách dữ liệu](/vi/data_grid). Với mỗi view, bạn quyết định hiển thị cột nào, lọc dữ liệu nào và sắp xếp theo thứ tự nào.  
 Trang này giải thích các loại view, cách tạo view và các mục thiết lập.
 
+> **Dành cho người mới bắt đầu**: [ví dụ ở dưới](?id=example-customer-view) dùng bảng "Khách hàng" đã tạo ở trang trước. Nếu chưa tạo, vui lòng xem trước [Ví dụ: tạo bảng khách hàng](/vi/table?id=example-customer-table).
+
 Các bước thiết lập như sau.
 
 1. Mở danh sách view ("Hiển thị trang")  
@@ -71,7 +73,7 @@ Về cơ bản giống với view thông thường, nhưng có các đặc đi�
 ## Hiển thị trang
 - Trên danh sách bảng tùy chỉnh, hãy đánh dấu chọn một bảng muốn thiết lập, rồi nhấp vào "Cài đặt chi tiết bảng" ở phía trên bên phải.  
 ![Màn hình view tùy chỉnh](../ja/img/view/view_grid3.png)
-- Hoặc, sau khi chọn bảng muốn thiết lập từ menu, hãy nhấp vào "Cài đặt chi tiết bảng" ở phía trên bên phải theo cách tương tự.  
+- Hoặc, sau khi chọn bảng muốn thiết lập từ menu, hãy nhấp vào "Cài đặt chi tiết bảng" (biểu tượng bánh răng) ở phía trên bên phải theo cách tương tự.  
 ※Cần thiết lập trước để bảng đó được hiển thị trên menu.  
 ![Màn hình view tùy chỉnh](../ja/img/view/view_grid4.png)
 - Trên màn hình thiết lập chi tiết bảng vừa hiển thị, nhấp vào biểu tượng thiết lập view.
@@ -152,6 +154,7 @@ Thêm mới một cột hiển thị cho view.
 
 #### Data display conditions (Điều kiện hiển thị dữ liệu)
 Đây là điều kiện để lọc dữ liệu hiển thị trên view.  
+※Nếu cột muốn dùng không hiện ở "Mục điều kiện", hãy đặt [chỉ mục tìm kiếm](/vi/column?id=chỉ-mục-tìm-kiếm) của cột đó thành YES.  
 Hãy thêm điều kiện khi muốn thu hẹp nội dung hiển thị, chẳng hạn như chỉ hiển thị các mục trong một khoảng thời gian, hoặc chỉ hiển thị nội dung có trạng thái nhất định.  
 ※Ngoài thiết lập này, dữ liệu còn được lọc để chỉ hiển thị những dữ liệu mà người dùng đăng nhập có quyền. Dữ liệu không có quyền sẽ không được hiển thị, bất kể thiết lập này.
 ![Màn hình view tùy chỉnh](../img/view/view_filter.png)
@@ -203,7 +206,8 @@ Dữ liệu sẽ được hiển thị trên view khi giá trị đã đăng ký
 Dữ liệu sẽ được hiển thị trên view khi giá trị đã đăng ký không trùng với người dùng đang đăng nhập.  
 
 #### Data Sorting (Sắp xếp dữ liệu)
-Thiết lập cách sắp xếp (thứ tự hiển thị) của dữ liệu hiển thị trên view.
+Thiết lập cách sắp xếp (thứ tự hiển thị) của dữ liệu hiển thị trên view.  
+※Nếu cột muốn dùng không hiện ở "Cột đích", hãy đặt [chỉ mục tìm kiếm](/vi/column?id=chỉ-mục-tìm-kiếm) của cột đó thành YES.  
 ![Sắp xếp dữ liệu](../img/view/view_sort_order.png)
  
 ##### Target column (Cột đối tượng)  
@@ -436,19 +440,19 @@ Có thể kiểm tra nội dung hiển thị trước khi lưu thiết lập.
 - Trong "Chọn cột hiển thị", "Điều kiện hiển thị dữ liệu" và "Sắp xếp dữ liệu", những dòng chưa chọn cột đích hoặc điều kiện sẽ không được phản ánh trong bản xem trước. Khi đó, màn hình xem trước sẽ hiển thị thông báo "○ dòng trong cài đặt chế độ xem (cột hiển thị, điều kiện hiển thị, sắp xếp) không được áp dụng vào bản xem trước này vì chưa chọn cột đích hoặc điều kiện tìm kiếm.".
 
 ## Chỉnh sửa
-Khi muốn chỉnh sửa view, vui lòng nhấp vào liên kết [Chỉnh sửa] ở dòng tương ứng.  
+Khi muốn chỉnh sửa view, vui lòng nhấp vào biểu tượng [Chỉnh sửa] (hình bút chì) ở dòng tương ứng.  
 ![Màn hình view tùy chỉnh](../img/view/view_edit.png)
 
 ## Xóa
-Khi muốn xóa view, vui lòng nhấp vào liên kết [Xóa] ở dòng tương ứng.  
+Khi muốn xóa view, vui lòng nhấp vào biểu tượng [Xóa] (hình thùng rác) ở dòng tương ứng.  
 ![Màn hình view tùy chỉnh](../img/view/view_delete.png)
 
 ## Sao chép view tùy chỉnh
-Khi nhấp vào liên kết [Bản sao của Chế độ xem này], một view có cùng nội dung thiết lập, chỉ để trống tên hiển thị của view, sẽ được sao chép.
+Khi nhấp vào biểu tượng [Bản sao của Chế độ xem này] (tên hiện ra khi đưa chuột đến), một view có cùng nội dung thiết lập, chỉ để trống tên hiển thị của view, sẽ được sao chép.
 ![Màn hình view tùy chỉnh](../img/view/view_duplicate.png)
 
 ## Hiển thị danh sách dữ liệu
-Khi nhấp vào nút [Hiển thị danh sách dữ liệu bằng chế độ xem này], danh sách dữ liệu theo thiết lập của view đó sẽ được hiển thị.
+Khi nhấp vào biểu tượng [Hiển thị danh sách dữ liệu bằng chế độ xem này] (tên hiện ra khi đưa chuột đến), danh sách dữ liệu theo thiết lập của view đó sẽ được hiển thị.
 ![Màn hình view tùy chỉnh](../img/view/view_list.png)
 
 ## Chia sẻ view tùy chỉnh
@@ -466,3 +470,20 @@ Chia sẻ view tùy chỉnh đã tạo với người dùng hoặc tổ chức k
 
 3. Thêm người dùng hoặc tổ chức muốn chia sẻ, rồi nhấp vào "Gửi". Việc chia sẻ hoàn tất.  
 ![Màn hình dữ liệu](../img/view/view_share3.png)
+
+<a id="example-customer-view"></a>
+
+## Ví dụ: chỉ xem khách hàng do mình phụ trách
+Trên bảng "Khách hàng" đã tạo ở [Ví dụ: tạo bảng khách hàng](/vi/table?id=example-customer-table), hãy tạo view chỉ hiện khách hàng do mình phụ trách, sắp xếp theo tên khách hàng.
+
+1. Kiểm tra [chỉ mục tìm kiếm](/vi/column?id=chỉ-mục-tìm-kiếm) của cột "Tên khách hàng" và "Người phụ trách" đã là YES (vì dùng cho điều kiện và sắp xếp).
+2. Ở danh sách view của "Khách hàng", nhấp vào [Mới] → "Tạo chế độ xem mới".
+3. Nhập "Khách hàng của tôi" vào "Tên hiển thị của chế độ xem".
+4. Ở "Chọn cột hiển thị", thêm Tên khách hàng, Số điện thoại và Người phụ trách.
+5. Ở "Điều kiện hiển thị dữ liệu", thêm mục điều kiện "Người phụ trách" với điều kiện "Khớp với người dùng đăng nhập".
+6. Ở "Sắp xếp dữ liệu", thêm cột đích "Tên khách hàng" và "Tăng dần".
+7. Kiểm tra cách hiển thị bằng [Xem trước] ở phía trên bên phải, rồi nhấp vào [Lưu].
+8. Ở phía trên bên phải của màn hình danh sách dữ liệu, chuyển sang view "Khách hàng của tôi". Chỉ những khách hàng có bạn là người phụ trách hiện ra.
+
+## Trang tiếp theo
+- **Nếu mới bắt đầu, xem tiếp**: [Tìm kiếm](/vi/search)

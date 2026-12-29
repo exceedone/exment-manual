@@ -76,7 +76,7 @@ How to change the order and place of the fields on the input screen.
 ## Page display
 - In the custom table list, check the table you want to set and press "Table Detail Setting" at the top right.  
 ![Custom form page](img/form/form_grid3.png)
-> Note: you can also open it directly from the data list screen or the data entry screen of that custom table. In that case too, press "Table Detail Setting" at the top right.  
+> Note: you can also open it directly from the data list screen or the data entry screen of that custom table. In that case too, press "Table Detail Setting" (the gear icon) at the top right.  
 ![Custom form page](img/form/form_grid4.png)
 - On the Table Detail Setting screen that appears, press the icon of the form setting, and the list of forms appears.  
 Note: one default form is made for each table from the start.
@@ -84,7 +84,7 @@ Note: one default form is made for each table from the start.
 ![Custom form page](img/form/form_grid6.png)
 
 ## Form editing
-To change a form, press the [Edit] link of that form.  
+To change a form, press the [Edit] icon (a pencil) of that form.  
 ![Custom form page](img/form/form_edit.png)
 
 ## Custom form settings
@@ -406,5 +406,5 @@ Adds a new display condition of the form.
 | Data linkage does not fill in the value | Is the column chosen in "select column" on the same form? |
 
 ## Next
-- [Custom view](/view)
+- **New to Exment? Go on to**: [Custom view](/view)
 - [Data registration](/data_form)

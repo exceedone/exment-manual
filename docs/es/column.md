@@ -5,6 +5,8 @@ En esta página se crean, modifican y eliminan las columnas de las tablas person
 - Qué tipos de columna hay: vea «Tipo de columna», más abajo.
 - Explicación de cada campo: vea «Detalle de los campos (comunes)» y «Detalle de los campos (por tipo de columna)», más abajo.  
 
+> **Si empieza ahora**: el [ejemplo de más abajo](?id=example-status-column) usa la tabla «Clientes» creada en la página anterior. Si todavía no la ha creado, vea primero [Ejemplo: crear una tabla de clientes](/es/table?id=example-customer-table).
+
 <!-- mv:columns -->
 **Ver en vídeo (51 segundos)**  
 Se añade una columna de opciones a la tabla de clientes.
@@ -17,7 +19,7 @@ Se añade una columna de opciones a la tabla de clientes.
 ## Pantalla de configuración
 - En la lista de tablas personalizadas, marque 1 tabla, la que quiere configurar, y pulse «Configuración detallada de la tabla», arriba a la derecha.  
 ![Pantalla de columnas personalizadas](../ja/img/column/column_grid4.png)
-- O elija en el menú la tabla que quiere configurar y, de la misma forma, pulse «Configuración detallada de la tabla», arriba a la derecha.  
+- O elija en el menú la tabla que quiere configurar y, de la misma forma, pulse «Configuración detallada de la tabla» (icono del engranaje), arriba a la derecha.  
 ※Antes hace falta el ajuste para mostrar esa tabla en el menú.  
 ![Pantalla de columnas personalizadas](../ja/img/column/column_grid5.png)
 - En la pantalla de configuración detallada de la tabla que aparece, pulse el icono de las columnas personalizadas.
@@ -35,8 +37,19 @@ Se añade una columna de opciones a la tabla de clientes.
 ## Guardar
 Cuando haya introducido la configuración, pulse [Guardar].
 
+<a id="example-status-column"></a>
+
+## Ejemplo: añadir una columna «Estado»
+Este ejemplo añade a «Clientes» una columna en la que se elige entre valores fijos. Los ejemplos de las páginas siguientes no usan esta columna, así que puede saltarse este ejemplo.
+
+1. En la lista de datos de «Clientes», haga clic en el icono del engranaje («Configuración detallada de la tabla»), arriba a la derecha, y elija «Configuración de columnas personalizadas».
+2. Pulse [Nuevo], arriba a la derecha.
+3. Escriba `status` en «Nombre de la columna (alfanumérico)» y «Estado» en «Nombre visible de la columna». En «Tipo de columna», elija «Selección (valores fijos)».
+4. En «Opciones», escriba «Pendiente», «En curso» y «Terminado», uno por línea.
+5. Ponga «Índice de búsqueda» y «Agregar a la vista predeterminada» en YES y pulse [Guardar].
+
 ## Editar
-Si quiere modificar una columna, pulse el enlace [Editar] de su fila.  
+Si quiere modificar una columna, pulse el icono [Editar] (un lápiz) de su fila.  
 ![Pantalla de columnas personalizadas](../img/column/column_edit.png)
 
 ## Eliminar
@@ -44,7 +57,7 @@ Si quiere modificar una columna, pulse el enlace [Editar] de su fila.
 
 Antes de eliminarla, guarde los datos con la [exportación](/es/data_import_export) y haga una [copia de seguridad](/es/backup). Compruebe también que la columna no se usa en fórmulas de cálculo, notificaciones, etc.
 
-Si quiere eliminar una columna, pulse el enlace [Eliminar] de su fila.  
+Si quiere eliminar una columna, pulse el icono [Eliminar] (una papelera) de su fila.  
 ![Pantalla de columnas personalizadas](../img/column/column_delete.png)
 **<span style="color: red; ">※Sin embargo, las columnas instaladas por el sistema no se pueden eliminar.</span>**
 
@@ -285,7 +298,7 @@ Póngalo en YES para que se puedan elegir varios en los campos de imagen y archi
 ## Reglas del formato de numeración automática
 Si pone el tipo de columna «Numeración automática» y el tipo de numeración (Numeración automática) «Formato», puede poner números automáticamente con las reglas que usted decida.  
 
-Para ver las variables de parámetros que se pueden usar, consulte la siguiente página.  
+(Para usuarios avanzados) Las variables de parámetros que se pueden usar en el formato (textos que se sustituyen por la fecha, un número, etc.) están en la siguiente página.  
 [Variables de parámetros](/es/params)
 
 ## Índice de búsqueda
@@ -350,7 +363,7 @@ Ejecute también el comando `rotate` en [modo de mantenimiento](/es/maintenance)
 > En v1.3.0, este método de configuración cambió a la [configuración ampliada de las tablas personalizadas](/es/table).
 
 ## Expresión regular
-> Este ajuste solo aparece cuando está activado el [modo experto](/es/additional_expert).
+> (Para usuarios avanzados) Este ajuste solo aparece cuando está activado el [modo experto](/es/additional_expert).
 
 Cuando el tipo de columna personalizada es «Texto de una línea», puede comprobar lo introducido con una expresión regular.  
 
@@ -461,3 +474,6 @@ En ese caso, el campo del resultado queda vacío.
 ### Otros
 La lógica de las fórmulas de cálculo funciona al introducir datos en la pantalla.  
 Por ahora no funciona al registrar datos con funciones como la API o los plugins. Le pedimos su comprensión.
+
+## Página siguiente
+- **Si empieza ahora, siga con**: [Datos](/es/data)

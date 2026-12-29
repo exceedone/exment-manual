@@ -53,9 +53,9 @@ Aparece una lista de nombres de campo y valores, por cada bloque del formulario.
 
 
 ## Editar un dato
-1. Haga clic en el enlace [Editar] de la fila que quiere editar.  
+1. Haga clic en el icono [Editar] (un lápiz) de la fila que quiere editar.  
 
-Nota: si el usuario con sesión iniciada no tiene el permiso de "edición" de esa tabla, este enlace no aparece.  
+Nota: si el usuario con sesión iniciada no tiene el permiso de "edición" de esa tabla, este icono no aparece.  
 Para saber cómo asignar permisos, consulte [Grupos de roles y configuración de permisos](/es/role_group), en el menú de la izquierda.  
 ![Pantalla de datos](../img/data/data_edit1.png)
 
@@ -69,7 +69,7 @@ Para una explicación detallada de la pantalla de edición, consulte [Formulario
 ![Pantalla de datos](../img/data/data_edit_error.png)
 
 ## Mostrar un dato
-1. Haga clic en el enlace [Ver] de la fila que quiere mostrar.  
+1. Haga clic en el icono [Ver] (un ojo) de la fila que quiere mostrar.  
 
 ![Pantalla de datos](../img/data/data_show1.png)
 
@@ -81,7 +81,7 @@ Para una explicación detallada de la pantalla de visualización, consulte [Deta
 
 
 ## Eliminar un dato
-- Haga clic en el enlace [Eliminar] de la fila que quiere eliminar.  
+- Haga clic en el icono [Eliminar] (una papelera) de la fila que quiere eliminar.  
 ![Pantalla de columnas personalizadas](../img/data/data_delete1.png)
 
 
@@ -99,4 +99,7 @@ Nota: para que aparezca el enlace [Copiar] hay que cambiar un valor de configura
 Qué se copia y qué no:
 
 - Solo se copian los campos que están en el formulario.  
-- La numeración automática, los archivos, las imágenes, etc. no se copian.  
+- La numeración automática, los archivos, las imágenes, etc. no se copian.
+
+## Página siguiente
+- **Si empieza ahora, siga con**: [Vista personalizada](/es/view)  

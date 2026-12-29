@@ -27,13 +27,13 @@ Welche Felder erscheinen, ergibt sich aus den [Einstellungen der benutzerdefinie
 Wenn die Anzeige nicht Ihren Vorstellungen entspricht, ändern Sie die Einstellungen auf den oben genannten Seiten.  
 
 ##### Untergeordnete Tabelle  
-Wenn bei den [verknüpften Tabellen](/de/relation) 1:n oder n:n eingestellt ist, können Sie auch die Daten der verknüpften Tabelle zusammen hinzufügen und ändern. Einzelheiten finden Sie unten unter „Untergeordnete Tabelle“.
+Sie können auch die Daten verbundener Tabellen zusammen hinzufügen und ändern, zum Beispiel „Vertrag“ und „Vertragsposition“. Einzelheiten finden Sie unten unter „Untergeordnete Tabelle“.
 
 
 ## Einzelheiten der Funktionen  
 
 ### Untergeordnete Tabelle
-Wenn bei den [verknüpften Tabellen](/de/relation) 1:n oder n:n eingestellt ist, können Sie auch die Daten der verknüpften Tabelle zusammen hinzufügen und ändern.  
+Die Daten verbundener Tabellen können Sie im selben Bildschirm hinzufügen und ändern (wenn der Administrator bei den [verknüpften Tabellen](/de/relation) 1:n oder n:n eingestellt hat).  
 Beispiel: Die gezeigte Tabelle ist „Vertrag“, die untergeordnete Tabelle ist „Vertragsposition“. Dann können Sie gleichzeitig mit dem Rechnungsdatum und den Kundeninformationen auch die Positionsdaten dieses Vertrags hinzufügen und ändern.  
 ![Bildschirm der untergeordneten Tabelle](../img/data/data_form2.png)  
   
@@ -61,3 +61,7 @@ Wenn Sie eines ankreuzen, ändert sich der Bildschirm, der sich nach dem Speiche
 
 - Wenn Sie mit „Weiter erstellen“ oder „Weiter bearbeiten“ speichern, ist „Weiter erstellen“ oder „Weiter bearbeiten“ auch beim nächsten Öffnen des Formulars von Anfang an angekreuzt.  
 - Seit v3.9.1 können Sie den Standardwert der Kontrollkästchen angeben. Einzelheiten finden Sie unter „Standard-Weiterleitung nach dem Speichern“ in den [Systemeinstellungen](/de/system_setting).
+
+## Nächste Seite
+- **Wenn Sie neu anfangen, weiter mit**: [Benutzerdefinierte Ansichten](/de/view)
+- [Gelöschte Daten](/de/deleted_data)

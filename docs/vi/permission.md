@@ -2,6 +2,8 @@
 Trang này giải thích khái quát về vai trò và quyền của Exment.  
 Quyền là khái niệm quan trọng để chỉ những người dùng đã định mới thao tác (action) được với dữ liệu hoặc trang nhất định.
 
+> **Dành cho người mới bắt đầu**: [ví dụ ở dưới](?id=example-customer-permission) dùng bảng "Khách hàng" đã tạo ở trang trước. Nếu chưa tạo, vui lòng xem trước [Ví dụ: tạo bảng khách hàng](/vi/table?id=example-customer-table).
+
 - Với thiết lập ban đầu, người dùng mới thêm dù đăng nhập cũng hầu như không dùng được chức năng nào.  
 - Quản trị viên hệ thống cần thiết lập vai trò và quyền phù hợp cho người dùng đã thêm.
 
@@ -16,7 +18,8 @@ Quyền được quản lý theo 3 đơn vị sau. Chi tiết vui lòng xem "Đ�
 
 ## Có dùng quyền hay không
 Khi không dùng thiết lập quyền, hãy đổi "Sử dụng quản lý quyền" thành No ở [thiết lập hệ thống](/vi/system_setting).  
-Khi không dùng, mọi người đã đăng nhập làm được gần như mọi thao tác của quản trị viên hệ thống: đổi thiết lập hệ thống, cài plugin, xem và sửa dữ liệu của tất cả các bảng (một số màn hình như sao lưu vẫn chỉ dành cho người được đăng ký là "Quản trị viên hệ thống": ở mọi phiên bản v7.3, và từ v7.2.19, v7.1.7, v7.0.10, v6.2.24).  
+Khi không dùng, mọi người đã đăng nhập làm được gần như mọi thao tác của quản trị viên hệ thống: đổi thiết lập hệ thống, cài plugin, xem và sửa dữ liệu của tất cả các bảng.  
+Một số màn hình như sao lưu vẫn chỉ dành cho người được đăng ký là "Quản trị viên hệ thống": ở mọi phiên bản v7.3, và từ v7.2.19, v7.1.7, v7.0.10, v6.2.24.  
 Với site có nhiều người dùng, hãy đặt "Sử dụng quản lý quyền" thành YES.  
 
 ![Vai trò và quyền](../img/role/role_system2.png)
@@ -196,9 +199,26 @@ Tuy nhiên, khi cho cả người dùng ngoài công ty dùng Exment, việc l�
 Khi thực hiện [thiết lập dành cho site cổng thông tin bên ngoài](/vi/multiuser), có thể giới hạn việc lấy và xem thông tin người dùng của công ty khác.
 
 
+<a id="example-customer-permission"></a>
+
+## Ví dụ: phòng kinh doanh sửa được khách hàng, người khác chỉ xem
+Trong ví dụ này, người dùng của phòng kinh doanh chỉnh sửa được bảng "Khách hàng", còn các nhân viên khác chỉ xem.
+
+1. Ở [Tổ chức](/vi/organization), tạo "Phòng kinh doanh" và đưa người dùng của phòng kinh doanh vào đó.
+2. Ở "Cài đặt: Người dùng và quyền" → "Nhóm vai trò" trong menu bên trái, nhấp vào [Mới] và tạo "Nhóm kinh doanh".
+3. Trong cài đặt quyền của "Nhóm kinh doanh", ở quyền đối với bảng, đặt **Chỉnh sửa tất cả dữ liệu** cho "Khách hàng".
+4. Ở [Cài đặt người dùng/tổ chức], đăng ký tổ chức "Phòng kinh doanh".
+5. Ở một nhóm vai trò khác (ví dụ "Nhóm chung"), đặt **Xem tất cả dữ liệu** cho "Khách hàng" ở quyền đối với bảng, và đăng ký các nhân viên khác (hoặc tổ chức của toàn công ty).
+
+Người dùng của phòng kinh doanh được áp dụng quyền của cả 2 nhóm cộng lại (Chỉnh sửa tất cả dữ liệu). Các nhân viên khác chỉ xem được.  
+Nếu muốn mọi người chỉ được xem, thay cho bước 5, bạn cũng có thể đặt "Tất cả người dùng có thể xem" thành YES trong thiết lập bảng.
+
 ## Trang liên quan
 - [Thiết lập hệ thống](/vi/system_setting)
 - [Thiết lập nhóm vai trò](/vi/role_group)
 - [Màn hình chi tiết dữ liệu](/vi/data_details)
 - [Thiết lập tổ chức](/vi/organization)
 - [Thiết lập dành cho site cổng thông tin bên ngoài](/vi/multiuser)
+
+## Trang tiếp theo
+- **Nếu mới bắt đầu, xem tiếp**: [Người dùng / Người dùng đăng nhập](/vi/user)

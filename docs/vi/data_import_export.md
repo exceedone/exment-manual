@@ -1,6 +1,8 @@
 # Nhập / xuất dữ liệu
 Trang này giải thích màn hình dùng để xuất dữ liệu của bảng ra tệp (export) và nhập dữ liệu từ tệp (import). Tệp là csv hoặc xlsx.
 
+> **Dành cho người mới bắt đầu**: [ví dụ ở dưới](?id=example-customer-import) dùng bảng "Khách hàng" đã tạo ở trang trước. Nếu chưa tạo, vui lòng xem trước [Ví dụ: tạo bảng khách hàng](/vi/table?id=example-customer-table).
+
 | Việc muốn làm | Nơi xem |
 |---|---|
 | Xuất dữ liệu ra tệp (tất cả các cột) | [Xuất dữ liệu](/vi/data_import_export?id=xuất-dữ-liệu) |
@@ -197,6 +199,13 @@ Các bước như sau.
 > Hiện tại, vì lý do hiệu năng, số lượng nhập được trong 1 lần là tối đa 5000 dữ liệu.  
 Khi cần đăng ký hơn 5000 dữ liệu trong 1 lần, hãy cân nhắc [nạp dữ liệu lớn](/vi/data_bulk_insert).
 
+**Trước khi nhập, hãy kiểm tra 4 điểm sau.**
+
+- Hãy [sao lưu](/vi/backup) trước.
+- Hãy dùng tệp mẫu được xuất từ màn hình. Thứ tự các cột khác nhau tùy bảng.
+- **Ô trống có nghĩa là "làm cho trống".** Khi cập nhật dữ liệu đã đăng ký, giá trị đang có sẽ mất. Cột nào không muốn thay đổi, hãy xóa cả cột đó khỏi tệp ([Cách nhập cột tùy chỉnh khi nhập dữ liệu](?id=cách-nhập-cột-tùy-chỉnh-khi-nhập-dữ-liệu)).
+- Hãy xóa các dòng trống ở giữa tệp. Các dòng phía sau có thể không được nhập.
+
 ### Cách thao tác
 
 #### Xuất mẫu
@@ -211,7 +220,7 @@ Xuất tệp mẫu dùng để nhập dữ liệu.
 - Trong phần xuất mẫu của nhập dữ liệu, nhấp vào [CSV] hoặc [Excel].
 ![Màn hình dữ liệu](../img/data/data_import1.png)  
 
-- Tệp CSV hoặc Excel dùng để nhập dữ liệu được tải xuống.  
+- Tệp CSV hoặc Excel dùng để nhập dữ liệu được tải xuống. Nếu CSV nằm trong tệp zip, hãy giải nén rồi mở tệp CSV có tên của bảng (ví dụ `customer.csv`).  
 ![Màn hình dữ liệu](../img/data/data_import2.png)  
 ※Định dạng tệp giống với khi xuất bằng "Xuất".  
 Mẫu được xuất với 0 dữ liệu.
@@ -268,13 +277,14 @@ Thực hiện nhập từ màn hình.
 - Ở "Tệp nhập", chọn tệp mẫu đã ghi dữ liệu.  
   **Nếu giữa tệp có dòng chỉ gồm dấu phẩy (`,,,,`) hoặc chỉ gồm khoảng trắng, các dòng phía sau có thể không được nhập.** Màn hình không báo lỗi mà chỉ hiển thị "Nhập thành công!". Khi lưu bảng có dòng trống thành CSV trong Excel, có thể xuất hiện dòng chỉ gồm dấu phẩy. Trước khi nhập, hãy xóa các dòng trống ở giữa; sau khi nhập, hãy kiểm tra cả số lượng dữ liệu.
 
-- Ở "Khóa chính", chọn khóa chính dùng để phân biệt tạo mới hay cập nhật khi nhập.  
+- Ở "Khóa chính", chọn cột dùng để nhận biết dữ liệu có trùng với dữ liệu đã đăng ký hay không. Nếu có dữ liệu trùng thì cập nhật, nếu không thì thêm mới.  
 Chi tiết vui lòng xem "Các loại khóa chính" ở dưới.
 
 - Sau khi thiết lập, nhấp vào [Gửi] của hộp thoại.
 
 - Khi dữ liệu nhập có vấn đề, "Thông báo lỗi" hiển thị số dòng tính từ sau tiêu đề và nội dung lỗi.
-![Lỗi nhập](../img/data/data_import8.png)
+![Lỗi nhập](../img/data/data_import8.png)  
+※Bảng "Customer information" trong ảnh có các cột khác với "Khách hàng" trong ví dụ của trang này (có thêm mã khách hàng).  
 ※ Nếu mục được đặt là "[Bắt buộc](/vi/column?id=chi-tiết-các-mục-nhập-chung)" trong thiết lập cột tùy chỉnh không có giá trị, việc nhập sẽ không thành công. Hãy kiểm tra xem tệp mẫu có thiếu nội dung nhập không.
 - Khi nhập xong bình thường, hộp thoại đóng lại và dữ liệu được tải lại.
 
@@ -386,3 +396,32 @@ Trong ví dụ dưới đây, nhập giá trị "Mã khách hàng" của bảng 
 
 #### Lưu ý
 - Chỉ hỗ trợ nhập với định dạng Excel. Hiện chưa hỗ trợ định dạng CSV.
+
+<a id="example-customer-import"></a>
+
+## Ví dụ: đưa danh sách khách hàng vào từ CSV
+Thêm 2 dữ liệu từ CSV vào "Khách hàng" (tên bảng `customer`) đã tạo ở [Ví dụ: tạo bảng khách hàng](/vi/table?id=example-customer-table).
+
+1. Ở danh sách dữ liệu của "Khách hàng", nhấp vào [Nhập/Xuất], rồi nhấp vào [CSV] trong "Xuất mẫu" của phần nhập dữ liệu.
+2. Một tệp zip được tải xuống. Giải nén rồi mở `customer.csv` ở bên trong (ví dụ này không dùng `##setting##.csv`). Dòng 1 là tên cột, dòng 2 là tên hiển thị của cột. Không xóa 2 dòng này và nhập từ dòng 3. Để trống các cột hệ thống như ID. "Người phụ trách" là cột nhập ID của người dùng nên ở đây hãy để trống.
+
+   ~~~
+   id,suuid,parent_id,parent_type,value.customer_name,value.tel,value.owner,created_at,updated_at,deleted_at
+   ID,ID hệ thống (20 ký tự),ID dữ liệu cha,Tên bảng của dữ liệu cha,Tên khách hàng,Số điện thoại,Người phụ trách,Ngày giờ tạo,Ngày giờ cập nhật,Ngày giờ xóa
+   ,,,,Thương mại Ví dụ,03-0000-0001,,,,
+   ,,,,Công nghiệp Mẫu,03-0000-0002,,,,
+   ~~~
+   ※Số lượng và thứ tự cột tùy chỉnh khác nhau tùy bảng. Hãy luôn dùng tệp mẫu do chính bạn xuất ra. Nếu đã thêm [cột "Trạng thái"](/vi/column?id=example-status-column) thì sẽ có thêm 1 cột "Trạng thái". Có thể để trống khi nhập.
+
+   ※Nếu mở trực tiếp `customer.csv` bằng Excel, chữ có thể bị lỗi hiển thị. Nếu dùng Excel, ở bước 1 hãy nhấp vào [Excel] thay cho [CSV]. Nội dung cần nhập giống nhau.
+
+3. Lưu tệp. Với CSV, hãy lưu với bảng mã UTF-8.
+4. Nhấp vào [Nhập/Xuất] → "Nhập", rồi chọn tệp đã lưu ở "Tệp nhập".
+5. Ở "Khóa chính", chọn "ID". Dòng có ID trống được thêm thành dữ liệu mới. **Nếu nhập cùng một tệp 2 lần, mỗi khách hàng sẽ có 2 dữ liệu giống nhau.** Hãy chỉ nhập một lần và nhấp vào [Gửi].
+6. Nếu có lỗi, hãy sửa dòng có số được ghi ở "Thông báo lỗi" rồi nhập lại.
+
+Khi muốn sửa cùng lúc các khách hàng đã đăng ký, trước tiên xuất dữ liệu bằng "Xuất (tất cả cột hệ thống/cột tùy chỉnh)", giữ nguyên ID, sửa giá trị rồi nhập theo cùng cách.  
+Khi muốn phân biệt bằng số như mã khách hàng, có thể dùng cột đó làm khóa chính (xem [Các loại khóa chính](?id=các-loại-khóa-chính)).
+
+## Trang tiếp theo
+- **Nếu mới bắt đầu, xem tiếp**: [Tổng quan về vai trò và quyền](/vi/permission)

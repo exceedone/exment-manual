@@ -28,28 +28,17 @@ Exment wird auf dem Server installiert.
 Wenn eine neue Version von Exment erscheint, melden Sie sich am Server an und aktualisieren.  
 
 #### [Administrator]
-- [Ersteinrichtung](/de/first_setting)  
-Gleich nach der Installation tragen Sie die nötigen Angaben ein, zum Beispiel den Namen der Website und die Anmelde-ID des ersten Administrators.
-
-- [Einstellungen der benutzerdefinierten Tabelle](/de/table)  
-Sie legen das, was Sie verwalten möchten, als Tabelle an, zum Beispiel „Kundenverwaltung“ oder „Aufgabenverwaltung“.  
-
-- [Einstellungen der benutzerdefinierten Spalten](/de/column)  
-Sie legen die Angaben, die Sie verwalten möchten, als Spalten an, zum Beispiel „Kundenname“, „Postleitzahl“ und „Adresse“ in der Tabelle „Kundenverwaltung“.
-
-- [Vorlage](/de/template)  
-Mit den vorbereiteten Vorlagen fügen Sie benutzerdefinierte Tabellen und Spalten auf einmal hinzu, ohne sie von Grund auf anzulegen.
-
-##### Weitere nötige Einstellungen
-
-- [Benutzer und Login-Benutzer](/de/user)  
-Sie legen die ID und das Passwort fest, mit denen sich allgemeine Benutzer bei Exment anmelden.
-
-- [Rollen und Berechtigungen](/de/permission)  
-Sie legen für jeden Benutzer fest, was er in Exment tun darf.
-
-- [Menü](/de/menu)  
-Sie verwalten die Einträge des Menüs, das immer links auf dem Bildschirm steht.  
+1. [Ersteinrichtung](/de/first_setting): Gleich nach der Installation tragen Sie die nötigen Angaben ein, zum Beispiel den Namen der Website und die Anmelde-ID des ersten Administrators.
+2. Tabellen anlegen. Wählen Sie einen der beiden Wege.
+    - Mit einer [Vorlage](/de/template) fügen Sie benutzerdefinierte Tabellen und Spalten auf einmal hinzu.
+    - Für Ihre eigene Arbeit legen Sie [benutzerdefinierte Tabellen](/de/table) (zum Beispiel „Kunden“) und [benutzerdefinierte Spalten](/de/column) (zum Beispiel „Kundenname“) selbst an.
+3. Einen Datensatz eingeben und ausprobieren. Wenn Sie neu anfangen, folgen Sie dem [Beispiel: eine Kundentabelle anlegen](/de/table?id=example-customer-table). Es führt vom Anlegen der Tabelle bis zum ersten Datensatz.
+4. Bei Bedarf das Eingabeformular ([benutzerdefiniertes Formular](/de/form)) und die Listen ([benutzerdefinierte Ansichten](/de/view)) anpassen und mit der [Suche](/de/search) prüfen, ob sich die Daten finden lassen.
+5. [Import](/de/data_import_export): Wenn Sie Daten in Excel oder CSV haben, lesen Sie sie auf einmal ein.
+6. [Rollen und Berechtigungen](/de/permission): Legen Sie fest, wer welche Tabelle ansehen und bearbeiten darf.
+7. [Benutzer und Login-Benutzer](/de/user): Legen Sie die Benutzer an und ermöglichen Sie ihnen die Anmeldung.
+8. [Rollengruppen](/de/role_group): Stellen Sie die festgelegten Berechtigungen ein und nehmen Sie die Benutzer auf.
+9. [Menü](/de/menu): Damit ordnen Sie das linke Menü in Gruppen. Wenn beim Anlegen der Tabelle „Zum Menü hinzufügen“ auf YES stand, müssen Sie die Tabelle nicht noch einmal hinzufügen.
 
 #### [Benutzer (allgemeiner Benutzer)]
 - [Daten](/de/data)  
@@ -62,3 +51,7 @@ Gespeicherte Daten lassen sich leicht suchen.
 #### [Entwickler]
 - [Plugin](/de/plugin_quickstart)  
 Wenn die Funktionen von Exment erweitert werden müssen, laden Sie ein Plugin hoch und fügen so Funktionen hinzu.
+
+## Nächste Seite
+- Noch nicht installiert: [Installation](/de/quickstart)
+- Installation abgeschlossen: [Ersteinrichtung](/de/first_setting)

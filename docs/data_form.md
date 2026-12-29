@@ -29,13 +29,13 @@ The items shown are decided by the settings of the [custom column setting](/colu
 When they are not shown as you expect, correct the settings on the pages above.  
 
 ##### Child table  
-When 1:n or n:n is set in the [related tables](/relation), the data of the table set as the related table can be added and changed together. See "Child table" below for details.
+The data of linked tables, such as "Contract" and "Contract details", can also be added and changed together. See "Child table" below for details.
 
 
 ## detail of function
 
 ### Child table
-When 1:n or n:n is set in the [related tables](/relation), the data of the table set as the related table can be added and changed together.  
+The data of linked tables can be added and changed on the same screen (when the administrator has set 1:n or n:n in the [related tables](/relation)).  
 Example: when the table shown is "Contract" and the child table is "Contract details", the detail data of the contract can be added and changed at the same time as the billing date and the customer information are registered.  
 ![Child table screen](img/data/data_form2.png)  
   
@@ -73,4 +73,5 @@ Checking one changes the screen opened after the data is saved.
 | After saving, you always go to the same screen | Change the check boxes left of the save button (see the redirect after saving, above) |
 
 ## Next
-[Deleted data](/deleted_data)
+- **New to Exment? Go on to**: [Custom view](/view)
+- [Deleted data](/deleted_data)
