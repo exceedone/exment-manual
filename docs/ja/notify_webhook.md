@@ -22,10 +22,10 @@ https://api.slack.com/apps
 3. アプリの設定画面で「Incoming Webhooks」を開き、「Activate Incoming Webhooks」をオンにします。
 
 4. 「Add New Webhook to Workspace」をクリックし、通知先のチャンネルを選んで、アプリの投稿を許可します。  
-![通知](img/notify/notify_slack1.png)  
+![通知](img/notify/notify_slack1-b.png)  
 
 5. 「Webhook URLs for Your Workspace」に Webhook URL が作成されるので、コピーします。  
-![通知](img/notify/notify_slack2.png)  
+![通知](img/notify/notify_slack2-b.png)  
 
 6. コピーした Webhook URL を、Exment の通知設定に貼り付けます。
 
@@ -70,7 +70,7 @@ https://api.slack.com/apps
 ![通知](img/notify/notify_teams7.png)
 
 8. Webhook URL が作成されるので、URL をコピーし、「完了」をクリックします。  
-![通知](img/notify/notify_teams8.png)
+![通知](img/notify/notify_teams8-b.png)
 
 9. コピーした Webhook URL を、Exment の通知設定に貼り付けます。
 

@@ -227,7 +227,7 @@ Ngoài ra, tên class là "Plugin" và kế thừa PluginPageBase.
 
 - (3) Hàm "public function setCustomOptionForm(&$form)" là các mục hiển thị trên màn hình cài đặt của plugin.  
 Trong trường hợp này, access key cần để chạy YouTube Data API thiết lập được từ màn hình.  
-![Trang](../img/plugin/plugin_page1.png)
+![Trang](../img/plugin/plugin_page1-b.png)
 ※Để dùng thiết lập tùy chỉnh, hãy thêm "protected $useCustomOption = true;".  
 ※Để lấy giá trị đã thiết lập, hãy dùng hàm "$this->plugin->getCustomOption('tên tham số')".
 

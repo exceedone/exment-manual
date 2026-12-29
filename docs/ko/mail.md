@@ -11,7 +11,7 @@ v3.6.0 미만에서 설치한 버전에서는 일부 화면의 이름이 "메일
 또는 아래의 URL에 접속하십시오.  
 http(s)://(Exment의 URL)/data/mail_template  
 그러면 알림 템플릿 화면이 표시됩니다.  
-![알림 템플릿 화면](../img/mail/mail_grid1.png)  
+![알림 템플릿 화면](../img/mail/mail_grid1-b.png)  
 
 > ※URL은 "/admin"이 붙지 않는 표준 설정(v7.2.1 이후에 새로 설치한 사이트)의 경우입니다. `.env`의 `ADMIN_ROUTE_PREFIX`에 값이 있는 경우(이전 버전에서 설치한 사이트는 "admin")에는 사이트의 URL 뒤에 그 값을 붙이십시오(예: `http(s)://(Exment의 URL)/admin/data/mail_template`). 자세한 내용은 [URL에 포함된 "admin"의 변경·삭제](/ko/additional_prefix)를 보십시오.
 

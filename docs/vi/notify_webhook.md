@@ -21,10 +21,10 @@ https://api.slack.com/apps
 3. Trên trang cài đặt của ứng dụng, mở "Incoming Webhooks" và bật "Activate Incoming Webhooks".
 
 4. Bấm "Add New Webhook to Workspace", chọn kênh (channel) nhận thông báo và cho phép ứng dụng đăng tin.  
-![Thông báo](../img/notify/notify_slack1.png)  
+![Thông báo](../img/notify/notify_slack1-b.png)  
 
 5. Webhook URL được tạo trong mục "Webhook URLs for Your Workspace", hãy sao chép.  
-![Thông báo](../img/notify/notify_slack2.png)  
+![Thông báo](../img/notify/notify_slack2-b.png)  
 
 6. Dán Webhook URL đã sao chép vào cài đặt thông báo của Exment.
 
@@ -69,7 +69,7 @@ Webhook URL của hành động thông báo "Microsoft Teams" có thể là URL 
 ![Thông báo](../img/notify/notify_teams7.png)
 
 8. URL của Webhook được tạo; hãy sao chép URL và bấm "Done" (hoàn tất).  
-![Thông báo](../img/notify/notify_teams8.png)
+![Thông báo](../img/notify/notify_teams8-b.png)
 
 9. Dán Webhook URL đã sao chép vào cài đặt thông báo của Exment.
 

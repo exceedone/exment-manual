@@ -31,7 +31,7 @@ Exmentの開発・運用会社である株式会社カジトリは、Docurainの
 
 - トークン：Docurain実行トークン。トークンの発行については、[お問い合わせ](https://exment.net/inquiry)からご連絡ください
 
-![Docurain](img/docurain/docurain_setting2.png)  
+![Docurain](img/docurain/docurain_setting2-b.png)  
 
 - テーブル名と帳票ファイル名一覧： 帳票を出力するテーブル名、テンプレートファイル名、出力する帳票ファイル名、ボタンのラベルを、カンマ区切りで入力してください。複数ある場合は、改行で区切ってください。
 ※テンプレートファイル名に日本語は使用できません。（帳票ファイル名とボタンのラベルには使用できます）  

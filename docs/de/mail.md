@@ -11,7 +11,7 @@ Bei Installationen mit einer Version vor v3.6.0 heißt es auf einigen Seiten wei
 Oder rufen Sie die folgende URL auf.  
 http(s)://(URL von Exment)/data/mail_template  
 Damit erscheint die Seite der Benachrichtigungsvorlagen.  
-![Seite der Benachrichtigungsvorlagen](../img/mail/mail_grid1.png)  
+![Seite der Benachrichtigungsvorlagen](../img/mail/mail_grid1-b.png)  
 
 > ※ Die URL gilt für die Standardeinstellung ohne „/admin“ (Websites, die ab v7.2.1 neu installiert wurden). Wenn `ADMIN_ROUTE_PREFIX` in der `.env` einen Wert hat (bei Websites aus früheren Versionen „admin“), fügen Sie diesen Wert hinter der URL der Website ein (Beispiel: `http(s)://(URL von Exment)/admin/data/mail_template`). Einzelheiten finden Sie unter [„admin“ in der URL ändern oder entfernen](/de/additional_prefix).
 

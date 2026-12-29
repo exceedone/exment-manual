@@ -55,7 +55,7 @@
 想在插件的设置页面中添加插件自己的设置项目时使用。  
 例：在页面上设置执行 YouTube Data API 所需的访问密钥    
 
-![页面](../img/plugin/plugin_page1.png)
+![页面](../img/plugin/plugin_page1-b.png)
 
 - 把 Plugin.php 文件写成如下内容。
 

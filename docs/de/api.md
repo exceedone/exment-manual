@@ -86,7 +86,7 @@ http(s)://(URL von Exment)/api_setting
 - Nach dem Speichern erscheinen die Client ID und das Client Secret, die für die Authentifizierung nötig sind. Kopieren Sie beide.  
 ※Das Client Secret erscheint, wenn Sie auf das Augensymbol klicken.  
 
-![Seite der API-Authentifizierung](../img/api/api_setting3.png)  
+![Seite der API-Authentifizierung](../img/api/api_setting3-b.png)  
 
 - Bei Websites mit Exment bis 7.3, die mit Composer und nicht mit der offiziellen zip-Datei installiert wurden, erscheint nach der Anmeldung unter Umständen „Unauthenticated.“, und der Vorgang bleibt stehen. Erstellen Sie in diesem Fall im Exment-Projekt die Datei `config/passport.php` mit dem folgenden Inhalt und führen Sie `php artisan config:clear` aus. Wenn die Datei schon vorhanden ist, ändern Sie nur `guard` auf `admin`.
 
@@ -233,7 +233,7 @@ http(s)://(URL von Exment)/api_setting
 - Nach dem Speichern erscheinen die Client ID und das Client Secret, die für die Authentifizierung nötig sind. Kopieren Sie beide.  
 ※Das Client Secret erscheint, wenn Sie auf das Augensymbol klicken.  
 
-![Seite der API-Authentifizierung](../img/api/api_setting5.png)  
+![Seite der API-Authentifizierung](../img/api/api_setting5-b.png)  
 
 
 ##### Umsetzung im selbst entwickelten Programm
@@ -354,7 +354,7 @@ http(s)://(URL von Exment)/api_setting
 - Nach dem Speichern erscheinen die Client ID, das Client Secret und der API-Schlüssel, die für die Authentifizierung nötig sind. Kopieren Sie sie.  
 ※Das Client Secret und der API-Schlüssel erscheinen, wenn Sie auf das Augensymbol klicken.  
 
-![Seite der API-Authentifizierung](../ja/img/api/api_setting6.png)  
+![Seite der API-Authentifizierung](../ja/img/api/api_setting6-b.png)  
 
 
 ##### Umsetzung im selbst entwickelten Programm
@@ -514,7 +514,7 @@ code: def5020012c32121912561705255XXXXXXXX
 ~~~
   
 - Bei Erfolg kommt eine Antwort wie die folgende zurück.  
-![Seite der API-Authentifizierung](../img/api/authorize2.png)  
+![Seite der API-Authentifizierung](../img/api/authorize2-b.png)  
 Entnehmen Sie dem JSON dieser Antwort das access_token.  
 
 - Fügen Sie dieses Zugriffstoken dem Header der API hinzu und rufen Sie die API auf.  

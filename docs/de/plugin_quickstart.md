@@ -55,7 +55,7 @@ Neben der grundlegenden Erstellung gibt es besondere Einstellungen, die Sie nur 
 Verwenden Sie dies, wenn Sie der Einstellungsseite des Plugins eigene Einstellungen hinzufügen möchten.  
 Beispiel: Den Zugriffsschlüssel, der für die YouTube Data API nötig ist, auf der Seite einstellen    
 
-![Seite](../img/plugin/plugin_page1.png)
+![Seite](../img/plugin/plugin_page1-b.png)
 
 - Schreiben Sie die Datei Plugin.php wie folgt.
 

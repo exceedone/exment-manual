@@ -588,7 +588,7 @@ Amazon Simple Storage Service (Amazon S3)를 만드는 방법을 간단히 설�
 
 - 사용자를 만드는 데 성공하면 "액세스 키 ID"와 "비밀 액세스 키"가 표시됩니다.
 나중에 사용하므로 반드시 적어 두십시오.
-![S3 생성 가이드](../ja/img/quickstart/saveplace_s3_9.png)  
+![S3 생성 가이드](../ja/img/quickstart/saveplace_s3_9-b.png)  
 
 #### 버킷 만들기
 
@@ -630,10 +630,10 @@ Amazon Simple Storage Service (Amazon S3)를 만드는 방법을 간단히 설�
 ![Dropbox 생성 가이드](../ja/img/quickstart/saveplace_dropbox_6.png)  
 
 - Settings 탭의 "OAuth 2"의 "Generated access token" 메뉴에서 "Generate" 버튼을 클릭합니다.
-![Dropbox 생성 가이드](../ja/img/quickstart/saveplace_dropbox_3.png)  
+![Dropbox 생성 가이드](../ja/img/quickstart/saveplace_dropbox_3-b.png)  
 
 - 액세스 토큰이 새로 만들어집니다. 이 값을 설정 파일에 기입하십시오.
-![Dropbox 생성 가이드](../ja/img/quickstart/saveplace_dropbox_4.png)  
+![Dropbox 생성 가이드](../ja/img/quickstart/saveplace_dropbox_4-b.png)  
 
 
 [←추가 설정 목록으로 돌아가기](/ko/quickstart_more)

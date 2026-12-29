@@ -125,7 +125,7 @@ http(s)://(Exment URL)/api_setting
 - After saving, the Client ID and Client Secret required for authentication are displayed. Copy them.  
 ※The Client Secret is displayed by clicking the eye icon.
 
-![API authentication screen](img/api/api_setting3.png)  
+![API authentication screen](img/api/api_setting3-b.png)  
 
 - On a site with Exment 7.3 or earlier that was installed with Composer and not from the official zip, "Unauthenticated." may be shown after login and the process stops. In that case, create `config/passport.php` in the Exment project with the following content and run `php artisan config:clear`. If the file already exists, change only `guard` to `admin`.
 
@@ -274,7 +274,7 @@ http(s)://(Exment URL)/api_setting
 - After saving, the Client ID and Client Secret required for authentication are displayed. Copy them.  
 ※The Client Secret is displayed by clicking the eye icon.
 
-![API authentication screen](img/api/api_setting5.png)  
+![API authentication screen](img/api/api_setting5-b.png)  
 
 
 ##### Implementation of the program developed independently
@@ -395,7 +395,7 @@ http(s)://(Exment URL)/api_setting
 - After saving, the Client ID, Client Secret and API key required for authentication are displayed. Copy them.  
 ※The Client Secret and the API key are displayed by clicking the eye icon.
 
-![API authentication screen](ja/img/api/api_setting6.png)  
+![API authentication screen](ja/img/api/api_setting6-b.png)  
 
 
 ##### Implementation of the program developed independently
@@ -580,7 +580,7 @@ code: def5020012c32121912561705255XXXXXXXX
 ~~~
 
 - When it completes normally, a response like the following is returned.  
-![API authentication screen](img/api/authorize2.png)  
+![API authentication screen](img/api/authorize2-b.png)  
 Get the access_token from the json value of this response.
 
 - Add this access token to the header of the API and execute the API.

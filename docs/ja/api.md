@@ -125,7 +125,7 @@ http(s)://(ExmentのURL)/api_setting
 - 保存完了後、認証に必要なClient IDとClient Secretが表示されるので、コピーします。  
 ※Client Secretは、目のアイコンをクリックすると表示されます。  
 
-![API認証画面](img/api/api_setting3.png)  
+![API認証画面](img/api/api_setting3-b.png)  
 
 - Exment 7.3 までで、公式の zip を使わずに Composer でインストールしたサイトでは、ログインしたあとに「Unauthenticated.」と表示されて止まることがあります。その場合は、Exment のプロジェクトに `config/passport.php` を次の内容で作成し、`php artisan config:clear` を実行してください。このファイルがすでにある場合は、`guard` だけを `admin` に変更します。
 
@@ -274,7 +274,7 @@ http(s)://(ExmentのURL)/api_setting
 - 保存完了後、認証に必要なClient IDとClient Secretが表示されるので、コピーします。  
 ※Client Secretは、目のアイコンをクリックすると表示されます。  
 
-![API認証画面](img/api/api_setting5.png)  
+![API認証画面](img/api/api_setting5-b.png)  
 
 
 ##### 独自で開発するプログラム側の実装
@@ -395,7 +395,7 @@ http(s)://(ExmentのURL)/api_setting
 - 保存完了後、認証に必要なClient IDとClient Secret、APIキーが表示されるので、コピーします。  
 ※Client Secret、APIキーは、目のアイコンをクリックすると表示されます。  
 
-![API認証画面](img/api/api_setting6.png)  
+![API認証画面](img/api/api_setting6-b.png)  
 
 
 ##### 独自で開発するプログラム側の実装
@@ -580,7 +580,7 @@ code: def5020012c32121912561705255XXXXXXXX
 ~~~
   
 - 正常に完了すると、以下のようなレスポンスが返却されます。  
-![API認証画面](img/api/authorize2.png)  
+![API認証画面](img/api/authorize2-b.png)  
 このレスポンスのjson値より、access_tokenを取得します。  
 
 - このアクセストークンを、APIのヘッダに追加して、APIを実行します。  

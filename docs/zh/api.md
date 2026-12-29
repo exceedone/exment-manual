@@ -86,7 +86,7 @@ http(s)://(Exment的URL)/api_setting
 - 保存完成后，会显示认证所需的 Client ID 和 Client Secret，请复制。  
 ※点击眼睛图标可以显示 Client Secret。  
 
-![API 认证页面](../img/api/api_setting3.png)  
+![API 认证页面](../img/api/api_setting3-b.png)  
 
 - 在 Exment 7.3 及更早版本中，不使用官方 zip 而用 Composer 安装的站点，登录之后可能会显示“Unauthenticated.”并停止。这时，请在 Exment 的项目中按以下内容创建 `config/passport.php`，然后执行 `php artisan config:clear`。如果已有该文件，只需把 `guard` 改为 `admin`。
 
@@ -233,7 +233,7 @@ http(s)://(Exment的URL)/api_setting
 - 保存完成后，会显示认证所需的 Client ID 和 Client Secret，请复制。  
 ※点击眼睛图标可以显示 Client Secret。  
 
-![API 认证页面](../img/api/api_setting5.png)  
+![API 认证页面](../img/api/api_setting5-b.png)  
 
 
 ##### 自行开发的程序一侧的实现
@@ -354,7 +354,7 @@ http(s)://(Exment的URL)/api_setting
 - 保存完成后，会显示认证所需的 Client ID、Client Secret 和 API 密钥，请复制。  
 ※点击眼睛图标可以显示 Client Secret 和 API 密钥。  
 
-![API 认证页面（日语界面）](../ja/img/api/api_setting6.png)  
+![API 认证页面（日语界面）](../ja/img/api/api_setting6-b.png)  
 
 
 ##### 自行开发的程序一侧的实现
@@ -514,7 +514,7 @@ code: def5020012c32121912561705255XXXXXXXX
 ~~~
   
 - 正常完成后，会返回如下的响应。  
-![API 认证页面](../img/api/authorize2.png)  
+![API 认证页面](../img/api/authorize2-b.png)  
 从这个响应的 json 值中获取 access_token。  
 
 - 把这个访问令牌添加到 API 的请求头中，执行 API。  

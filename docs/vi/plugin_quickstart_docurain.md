@@ -31,7 +31,7 @@ Các bước vui lòng xem [tải plugin lên](/vi/plugin?id=tải-lên-plugin).
 
 - Token: token để chạy Docurain. Về việc phát hành token, vui lòng hỏi qua [trang liên hệ](https://exment.net/inquiry)
 
-![Docurain](../img/docurain/docurain_setting2.png)  
+![Docurain](../img/docurain/docurain_setting2-b.png)  
 
 - Danh sách tên bảng và tên tệp biểu mẫu: hãy nhập tên bảng sẽ xuất biểu mẫu, tên tệp template, tên tệp biểu mẫu xuất ra và nhãn của nút, cách nhau bằng dấu phẩy. Nếu có nhiều, hãy ngăn cách bằng xuống dòng.
 Lưu ý: không dùng được tiếng Nhật trong tên tệp template. (Dùng được trong tên tệp biểu mẫu và nhãn của nút)  

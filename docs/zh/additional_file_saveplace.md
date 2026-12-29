@@ -588,7 +588,7 @@ DROPBOX_ACCESS_TOKEN_PLUGIN=VVVVVV
 
 - 用户创建成功后，会显示“Access key ID”（访问密钥 ID）和“Secret access key”（秘密访问密钥）。
 后面会用到，请务必记下来。
-![S3 创建指南](../ja/img/quickstart/saveplace_s3_9.png)  
+![S3 创建指南](../ja/img/quickstart/saveplace_s3_9-b.png)  
 
 #### 创建存储桶
 
@@ -630,10 +630,10 @@ DROPBOX_ACCESS_TOKEN_PLUGIN=VVVVVV
 ![Dropbox 创建指南](../ja/img/quickstart/saveplace_dropbox_6.png)  
 
 - 在 Settings 选项卡的“OAuth 2”的“Generated access token”菜单中，单击“Generate”按钮。
-![Dropbox 创建指南](../ja/img/quickstart/saveplace_dropbox_3.png)  
+![Dropbox 创建指南](../ja/img/quickstart/saveplace_dropbox_3-b.png)  
 
 - 访问令牌新建完成。请把这个值填写到设置文件中。
-![Dropbox 创建指南](../ja/img/quickstart/saveplace_dropbox_4.png)  
+![Dropbox 创建指南](../ja/img/quickstart/saveplace_dropbox_4-b.png)  
 
 
 [←返回追加设置一览](/zh/quickstart_more)

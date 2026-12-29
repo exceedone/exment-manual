@@ -55,7 +55,7 @@ Además de la forma básica de crear un plugin, hay configuraciones especiales q
 Se usa cuando quiere añadir a la pantalla de configuración del plugin elementos de configuración propios del plugin.  
 Ejemplo: configurar desde la pantalla la clave de acceso necesaria para ejecutar YouTube Data API    
 
-![Página](../img/plugin/plugin_page1.png)
+![Página](../img/plugin/plugin_page1-b.png)
 
 - Escriba el archivo Plugin.php de la siguiente manera.
 

@@ -14,10 +14,10 @@ https://slack.com/services/new/incoming-webhook
 
 2. 알림을 보낼 채널을 선택합니다.  
 그런 다음 "수신 웹후크 통합 앱 추가"를 클릭합니다.  
-![알림](../img/notify/notify_slack1.png)  
+![알림](../img/notify/notify_slack1-b.png)  
 
 3. Webhook URL이 만들어지므로 복사합니다.  
-![알림](../img/notify/notify_slack2.png)  
+![알림](../img/notify/notify_slack2-b.png)  
 
 4. 복사한 Webhook URL을 Exment의 알림 설정에 붙여 넣습니다.
 
@@ -44,7 +44,7 @@ https://slack.com/services/new/incoming-webhook
 ![알림](../img/notify/notify_teams7.png)
 
 8. Webhook의 URL이 만들어지므로 URL을 복사하고 "완료"를 클릭합니다.  
-![알림](../img/notify/notify_teams8.png)
+![알림](../img/notify/notify_teams8-b.png)
 
 9. 복사한 Webhook URL을 Exment의 알림 설정에 붙여 넣습니다.
 

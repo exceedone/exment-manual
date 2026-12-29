@@ -11,7 +11,7 @@ Mẫu đã tạo được chọn để dùng ở [thiết lập thông báo](/vi
 Hoặc truy cập URL dưới đây.  
 http(s)://(URL của Exment)/data/mail_template  
 Khi đó, màn hình mẫu thông báo sẽ được hiển thị.  
-![Màn hình mẫu thông báo](../img/mail/mail_grid1.png)  
+![Màn hình mẫu thông báo](../img/mail/mail_grid1-b.png)  
 
 > ※ URL là theo thiết lập chuẩn không có "/admin" (site cài mới từ v7.2.1 trở đi). Nếu `ADMIN_ROUTE_PREFIX` trong `.env` có giá trị (site cài từ phiên bản trước là "admin"), hãy thêm giá trị đó sau URL của site (ví dụ: `http(s)://(URL của Exment)/admin/data/mail_template`). Chi tiết vui lòng xem [Thay đổi hoặc xóa "admin" trong URL](/vi/additional_prefix).
 

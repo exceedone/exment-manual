@@ -55,7 +55,7 @@ v6.x 이전을 사용하는 경우에는 "Encore\Admin"으로 바꿔 읽어 주�
 플러그인 독자적인 설정 항목을 플러그인의 설정 화면에 추가하고 싶은 경우에 사용합니다.  
 예: YouTube Data API를 실행하는 데 필요한 액세스 키를 화면에서 설정    
 
-![페이지](../img/plugin/plugin_page1.png)
+![페이지](../img/plugin/plugin_page1-b.png)
 
 - Plugin.php 파일을 아래와 같이 적습니다.
 

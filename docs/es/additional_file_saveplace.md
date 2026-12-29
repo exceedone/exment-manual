@@ -588,7 +588,7 @@ En "Seleccione el tipo de credenciales de AWS", marque "Clave de acceso: acceso 
 
 - Si el usuario se crea correctamente, se muestran el "ID de clave de acceso" y la "Clave de acceso secreta".
 Se usan más adelante, así que no olvide anotarlos.
-![Guía para crear S3](../ja/img/quickstart/saveplace_s3_9.png)  
+![Guía para crear S3](../ja/img/quickstart/saveplace_s3_9-b.png)  
 
 #### Crear el bucket
 
@@ -630,10 +630,10 @@ Haga clic en Servicios, en la parte superior izquierda de la consola, y seleccio
 ![Guía para crear Dropbox](../ja/img/quickstart/saveplace_dropbox_6.png)  
 
 - En la pestaña Settings, en el menú "Generated access token" de "OAuth 2", haga clic en el botón "Generate".
-![Guía para crear Dropbox](../ja/img/quickstart/saveplace_dropbox_3.png)  
+![Guía para crear Dropbox](../ja/img/quickstart/saveplace_dropbox_3-b.png)  
 
 - Se crea un token de acceso. Escriba este valor en el archivo de configuración.
-![Guía para crear Dropbox](../ja/img/quickstart/saveplace_dropbox_4.png)  
+![Guía para crear Dropbox](../ja/img/quickstart/saveplace_dropbox_4-b.png)  
 
 
 [←Volver a la lista de configuración adicional](/es/quickstart_more)

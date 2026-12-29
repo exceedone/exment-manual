@@ -621,7 +621,7 @@ In "Select AWS credential type", check "Access key - Programmatic access" and cl
 
 - When the user is created, the "Access key ID" and the "Secret access key" are displayed.
 You will use them later, so be sure to write them down.
-![S3 creation guide](ja/img/quickstart/saveplace_s3_9.png)  
+![S3 creation guide](ja/img/quickstart/saveplace_s3_9-b.png)  
 
 #### Create a bucket
 

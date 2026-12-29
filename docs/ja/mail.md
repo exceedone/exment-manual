@@ -12,7 +12,7 @@ v3.6.0未満でインストールしたバージョンでは、一部の画面�
 もしくは、以下のURLにアクセスしてください。  
 http(s)://(ExmentのURL)/data/mail_template  
 これにより、通知テンプレート画面が表示されます。  
-![通知テンプレート画面](img/mail/mail_grid1.png)  
+![通知テンプレート画面](img/mail/mail_grid1-b.png)  
 
 > ※URL は、「/admin」が付かない標準の設定（v7.2.1 以降に新しくインストールしたサイト）の場合です。`.env` の `ADMIN_ROUTE_PREFIX` に値がある場合（以前のバージョンでインストールしたサイトでは「admin」）は、サイトの URL のあとにその値を付けてください（例：`http(s)://(ExmentのURL)/admin/data/mail_template`）。詳しくは[URLに含む「admin」の変更・削除](/ja/additional_prefix)をご覧ください。
 

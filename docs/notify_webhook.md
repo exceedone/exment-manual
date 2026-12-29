@@ -22,10 +22,10 @@ https://api.slack.com/apps
 3. On the app settings page, open "Incoming Webhooks" and turn on "Activate Incoming Webhooks".
 
 4. Click "Add New Webhook to Workspace", select the channel to notify, and allow the app to post.  
-![Notification](img/notify/notify_slack1.png)  
+![Notification](img/notify/notify_slack1-b.png)  
 
 5. A Webhook URL is created under "Webhook URLs for Your Workspace". Copy it.  
-![Notification](img/notify/notify_slack2.png)  
+![Notification](img/notify/notify_slack2-b.png)  
 
 6. Paste the copied Webhook URL into the notification setting of Exment.
 
@@ -70,7 +70,7 @@ The Webhook URL of the notify action "Microsoft Teams" can be the URL of a Teams
 ![Notification](img/notify/notify_teams7.png)
 
 8. A Webhook URL is created. Copy the URL and click "Done".  
-![Notification](img/notify/notify_teams8.png)
+![Notification](img/notify/notify_teams8-b.png)
 
 9. Paste the copied Webhook URL into the notification setting of Exment.
 
