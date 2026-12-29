@@ -1,4 +1,8 @@
 # Easy install (rental server)
+> [!WARNING] Important
+> **If you installed Exment with the easy installer from November 28, 2026 to December 30, 2026**  
+> Depending on the settings of the server, Exment may be in a folder that is open to the web. See [Check where Exment is, and move it](/installer_place). The check takes a few minutes. The present exment-installer.php (1.0.1 or later) has this fixed.
+
 How to put Exment on a rental server (Xserver, Sakura Internet and others) by **uploading one file and opening it in the browser**. No SSH and no composer.  
 It is for people who rent a server and want to install Exment on it themselves.
 
@@ -60,7 +64,7 @@ See the flow: from placing one file to opening the installer of Exment.
 ## Where it puts Exment
 - Exment itself goes into a folder **not published on the web** (for example `exment` next to `public_html`; for `public_html/t721`, `exment_t721`).
 - Only the content of Exment's `public` goes into the published folder.
-- On a server that allows writing only in the published folder, Exment goes into `exment-app` inside it, closed to the web by `.htaccess`.
+- On a server that does not allow writing outside the published folder, Exment cannot be put in a safe place: the installer stops and says why.
 - The `.env` gets a key of its own (APP_KEY), `APP_ENV=production` and `APP_DEBUG=false`.
 
 ## Notes for each server

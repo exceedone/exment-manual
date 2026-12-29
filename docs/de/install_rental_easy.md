@@ -1,4 +1,8 @@
 # Einfache Installation (Mietserver)
+> [!WARNING] Wichtig
+> **Wenn Sie Exment vom 28.11.2026 bis 30.12.2026 mit der einfachen Installation installiert haben**  
+> Je nach Einstellung des Servers kann Exment in einem Ordner liegen, der im Web sichtbar ist. Siehe [Ablageort von Exment prüfen und ändern](/de/installer_place). Die Prüfung dauert wenige Minuten. In der aktuellen exment-installer.php (ab 1.0.1) ist dies behoben.
+
 So installieren Sie Exment auf einem Mietserver (Xserver, Sakura Internet usw.), indem Sie **eine Datei hochladen und im Browser öffnen**. Ohne SSH und ohne composer.
 
 Zur Installation mit SSH siehe [Mietserver](/de/install_rental).
@@ -36,7 +40,7 @@ Der Ablauf vom Ablegen einer Datei bis zum Installer von Exment.
 ## Wo Exment abgelegt wird
 - Exment selbst kommt in einen Ordner, der **nicht im Web veröffentlicht** ist (z. B. `exment` neben `public_html`; bei `public_html/t721` `exment_t721`).
 - In den veröffentlichten Ordner kommt nur der Inhalt von Exments `public`.
-- Erlaubt der Server nur das Schreiben im veröffentlichten Ordner, kommt Exment in `exment-app` darin, per `.htaccess` für das Web gesperrt.
+- Erlaubt der Server kein Schreiben außerhalb des veröffentlichten Ordners, kann Exment nicht sicher abgelegt werden: Der Installer hält an und nennt den Grund.
 - Die `.env` erhält einen eigenen Schlüssel (APP_KEY), `APP_ENV=production` und `APP_DEBUG=false`.
 
 ## Hinweise je Server

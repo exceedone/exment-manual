@@ -1,4 +1,8 @@
 # 简易安装（租用服务器）
+> [!WARNING] 重要
+> **致2026年11月28日至2026年12月30日期间使用简易安装安装 Exment 的用户**  
+> 根据服务器的设置，Exment 本体可能位于从 Web 可以看到的位置。请参阅[确认本体的位置和移动方法](/zh/installer_place)。确认只需几分钟。现在的 exment-installer.php（1.0.1 及以上）已修复此问题。
+
 在租用服务器（Xserver、Sakura Internet 等）上，**只需上传一个文件并用浏览器打开**即可安装 Exment。不使用 SSH 和 composer。
 
 如需用 SSH 自行安装，请参阅[租用服务器](/zh/install_rental)。
@@ -36,7 +40,7 @@
 ## 放置的位置
 - Exment 本体放在**不对 Web 公开的文件夹**中（例：`public_html` 旁边的 `exment`；若为 `public_html/t721` 则为 `exment_t721`）。
 - 公开文件夹中只放 Exment 的 `public` 中的内容。
-- 在只能写入公开文件夹的服务器上，Exment 放在其中的 `exment-app`，并通过 `.htaccess` 禁止 Web 访问。
+- 在无法写入公开文件夹之外的服务器上，本体无法放在安全的位置，因此安装程序会停止并显示原因。
 - `.env` 会生成该站点专用的密钥（APP_KEY），并设为 `APP_ENV=production`、`APP_DEBUG=false`。
 
 ## 各服务器的注意事项
