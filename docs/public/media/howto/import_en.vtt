@@ -1,0 +1,38 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:03.172
+Bring in your Excel data
+
+00:00:04.172 --> 00:00:07.074
+In the data list,
+click Import/Export.
+
+00:00:09.274 --> 00:00:12.594
+Under Export Template, click Excel
+to get the template.
+
+00:00:14.794 --> 00:00:17.339
+From row 3,
+write one record per row.
+
+00:00:19.339 --> 00:00:22.194
+For new data,
+leave the ID columns empty.
+
+00:00:24.394 --> 00:00:26.989
+Go back to the same screen
+and click Import.
+
+00:00:29.189 --> 00:00:32.690
+Choose your file.
+Up to 5,000 records at a time.
+
+00:00:34.690 --> 00:00:36.669
+Click Submit to start the import.
+
+00:00:38.669 --> 00:00:43.053
+If something is wrong, the row and reason
+appear here. Fix it and try again.
+
+00:00:45.253 --> 00:00:47.912
+After the import, check the count

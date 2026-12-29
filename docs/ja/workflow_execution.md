@@ -2,6 +2,15 @@
 ワークフローのアクション（申請・承認など）をユーザーが実行する手順です。  
 申請や承認を行うユーザー向けのページです。事前に、管理者が[ワークフロー設定](/ja/workflow_setting)を行っておく必要があります。
 
+<!-- mv:workflow -->
+**動画で見る（66秒）**  
+経費の申請を例に、申請する人と承認する人の操作が分かります。
+
+<video class="mv" muted playsinline controls preload="none" poster="/media/howto/workflow_ja.webp" width="1280" height="720" aria-label="ワークフロー実行" style="max-width:100%;height:auto"><source src="/media/howto/workflow_ja.mp4" type="video/mp4"><track kind="captions" srclang="ja" label="日本語" src="/docs/media/howto/workflow_ja.vtt"></video>
+
+<small>声：VOICEVOX:四国めたん（合成音声）。画面のデータと名前は架空です。</small>
+<!-- /mv:workflow -->
+
 ## どこで実行するか
 | 目的 | 操作する画面 |
 | --- | --- |

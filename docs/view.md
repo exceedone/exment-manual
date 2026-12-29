@@ -10,6 +10,15 @@ The flow of the setting is as follows.
 
 "System views", which everyone can use, are made by system administrators and by people who have the "Table" or "View" setting permission for the table. Personal "user views" can be made by others only when they are turned on (see "View permissions" below).
 
+<!-- mv:views -->
+**Watch the video (53 seconds)**  
+When to use the list, kanban, calendar, Gantt chart and summary views.
+
+<video class="mv" muted playsinline controls preload="none" poster="/media/howto/views_en.webp" width="1280" height="720" aria-label="Custom views" style="max-width:100%;height:auto"><source src="/media/howto/views_en.mp4" type="video/mp4"><track kind="captions" srclang="en" label="English" src="/docs/media/howto/views_en.vtt"></video>
+
+<small>Voice: Kokoro (synthetic voice). Data and names on the screens are fictional.</small>
+<!-- /mv:views -->
+
 ## View type
 Currently, there are the following kinds.
 

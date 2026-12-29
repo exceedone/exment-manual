@@ -351,7 +351,7 @@ Exment に必要な PHP ライブラリー管理ツール (Composer) をイン�
     7. \[OK\] を2回クリックしてプロパティを閉じます
 -->
 
-17.  ブラウザー (Chrome または Microsoft Edge) を起動し、http://localhost/(仮想ディレクトリのエイリアス) にアクセスします (例 http://localhost/exment。`ADMIN_ROUTE_PREFIX` に「admin」が設定されているサイトでは http://localhost/exment/admin)  
+17.  ブラウザー (Chrome または Microsoft Edge) を起動し、http://localhost/(仮想ディレクトリのエイリアス) にアクセスします (例 `http://localhost/exment`。`ADMIN_ROUTE_PREFIX` に「admin」が設定されているサイトでは http://localhost/exment/admin)  
     Exment のインストール ページが表示されます。
 > Exment は Internet Explorer に対応していません。Exment へのアクセスには Chrome または Microsoft Edge を使用してください
 

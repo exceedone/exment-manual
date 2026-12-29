@@ -8,6 +8,15 @@ Der Ablauf der Einstellung ist wie folgt.
 2. Mit [Neu] die Art der Ansicht wählen, die Sie anlegen möchten („Neue Ansicht hinzufügen“)  
 3. Die Einstellungen eingeben und auf [Speichern] klicken
 
+<!-- mv:views -->
+**Als Video ansehen (53 Sekunden)**  
+Wann Liste, Kanban, Kalender, Gantt-Diagramm und Auswertung passen.
+
+<video class="mv" muted playsinline controls preload="none" poster="/media/howto/views_en.webp" width="1280" height="720" aria-label="Benutzerdefinierte Ansichten" style="max-width:100%;height:auto"><source src="/media/howto/views_x.mp4" type="video/mp4"><track kind="captions" srclang="de" label="Deutsch" src="/docs/media/howto/views_de.vtt" default></video>
+
+<small>Sprache: Englisch, Kokoro (synthetische Stimme), mit deutschen Untertiteln. Daten und Namen sind fiktiv.</small>
+<!-- /mv:views -->
+
 ## Arten von Ansichten
 Zurzeit gibt es die folgenden Arten.
 

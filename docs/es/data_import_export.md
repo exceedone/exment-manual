@@ -9,6 +9,15 @@ Esta página explica las pantallas para sacar los datos de una tabla a un archiv
 | Importar y exportar con comandos | [Importación y exportación de datos con comandos](/es/data_cmd_import_export) |
 | Meter de una vez una gran cantidad de datos con un comando | [Inserción masiva de datos](/es/data_bulk_insert) |
 
+<!-- mv:import -->
+**Ver en vídeo (50 segundos)**  
+Desde rellenar la plantilla hasta importarla en la pantalla.
+
+<video class="mv" muted playsinline controls preload="none" poster="/media/howto/import_en.webp" width="1280" height="720" aria-label="Importación y exportación de datos" style="max-width:100%;height:auto"><source src="/media/howto/import_x.mp4" type="video/mp4"><track kind="captions" srclang="es" label="Español" src="/docs/media/howto/import_es.vtt" default></video>
+
+<small>Voz: inglés, Kokoro (voz sintética), con subtítulos en español. Los datos y nombres son ficticios.</small>
+<!-- /mv:import -->
+
 ## Tipos de funciones de exportación e importación de datos
 - Las funciones de exportación e importación tienen ahora los siguientes tipos.
     - <span class="heading_smaller_than_h5">Exportar</span>  

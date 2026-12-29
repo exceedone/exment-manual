@@ -3,6 +3,15 @@
 テーブルはシステム管理者が作成します。ユーザーは、そのテーブルに値を入力して保存します。  
 このページは、Exment でデータを入力・利用するユーザー（一般ユーザー）向けの説明です。
 
+<!-- mv:first_login -->
+**動画で見る（60秒）**  
+ログインのしかたと、メニュー・検索・通知の場所が分かります。
+
+<video class="mv" muted playsinline controls preload="none" poster="/media/howto/first_login_ja.webp" width="1280" height="720" aria-label="データ" style="max-width:100%;height:auto"><source src="/media/howto/first_login_ja.mp4" type="video/mp4"><track kind="captions" srclang="ja" label="日本語" src="/docs/media/howto/first_login_ja.vtt"></video>
+
+<small>声：VOICEVOX:四国めたん（合成音声）。画面のデータと名前は架空です。</small>
+<!-- /mv:first_login -->
+
 ## データの流れ
 <figure class="dg" data-dg="data" role="group" aria-label="データ画面の流れ">
 <div class="dg-row">

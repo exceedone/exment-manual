@@ -459,3 +459,6 @@
 @media print {
   .vp-doc figure.dg, .vp-doc figure.dgx, .vp-doc .home-hero { break-inside: avoid; }
 }
+
+/* the captions of the how-to videos: dark letters on the white band under the picture */
+video.mv::cue { background: #fff; color: #0b2447; }

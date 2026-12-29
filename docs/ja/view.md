@@ -10,6 +10,15 @@
 
 全ユーザーが使用できる「システムビュー」を作成できるのは、システム管理者と、そのテーブルの「テーブル」または「ビュー」の設定権限を持つユーザーです。自分専用の「ユーザービュー」は、利用する設定にした場合に限り、ほかのユーザーも作成できます（下の「ビュー権限」を参照）。
 
+<!-- mv:views -->
+**動画で見る（58秒）**  
+一覧・カンバン・カレンダー・ガントチャート・集計の使い分けが分かります。
+
+<video class="mv" muted playsinline controls preload="none" poster="/media/howto/views_ja.webp" width="1280" height="720" aria-label="カスタムビュー" style="max-width:100%;height:auto"><source src="/media/howto/views_ja.mp4" type="video/mp4"><track kind="captions" srclang="ja" label="日本語" src="/docs/media/howto/views_ja.vtt"></video>
+
+<small>声：VOICEVOX:四国めたん（合成音声）。画面のデータと名前は架空です。</small>
+<!-- /mv:views -->
+
 ## ビューの種類
 現在、次の種類があります。
 

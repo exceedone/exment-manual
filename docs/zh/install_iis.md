@@ -51,7 +51,7 @@ Windows Server 的管理、创建数据库、命令等一般的 IT 知识没有�
 
 ### 准备 PHP
 下载并安装 PHP
-1. 打开 https://windows.php.net/downloads/releases/（Windows 版 PHP 的 ZIP 文件列表）
+1. 打开 https://windows.php.net/downloads/releases/ （Windows 版 PHP 的 ZIP 文件列表）
 2. 下载 ZIP 文件 `php-8.3.xx-nts-Win32-vs16-x64.zip`（Non Thread Safe 版；“xx”是列表中最新的编号）。请不要选择 PHP 8.5 以上的版本，因为无法安装 Exment 7.3  
    > 在 Windows 10 环境中使用 32 位版 Windows 时，请下载 `php-8.3.xx-nts-Win32-vs16-x86.zip`
 3. 右键单击下载的 ZIP 文件，显示属性，勾选 \[常规\] 选项卡的\[安全\] 中的“解除锁定”，单击 \[确定\]  
@@ -434,7 +434,7 @@ Windows Server 的管理、创建数据库、命令等一般的 IT 知识没有�
 
 - 下载新的 PHP。  
 
-   1. 打开 https://windows.php.net/downloads/releases/（Windows 版 PHP 的 ZIP 文件列表）
+   1. 打开 https://windows.php.net/downloads/releases/ （Windows 版 PHP 的 ZIP 文件列表）
    2. 下载 ZIP 文件 `php-8.3.xx-nts-Win32-vs16-x64.zip`（Non Thread Safe 版；“xx”是列表中最新的编号）。请不要选择 PHP 8.5 以上的版本，因为无法安装 Exment 7.3  
       > 在 Windows 10 环境中使用 32 位版 Windows 时，请下载 `php-8.3.xx-nts-Win32-vs16-x86.zip`
    3. 把 ZIP 文件的内容解压到与以前的 PHP 相同的路径。  

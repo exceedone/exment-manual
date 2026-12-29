@@ -2,6 +2,15 @@
 The steps for a user to execute the actions of a workflow (apply, approve and so on).  
 It is for the people who apply and approve. The administrator must do the [workflow settings](/workflow_setting) beforehand.
 
+<!-- mv:workflow -->
+**Watch the video (57 seconds)**  
+An expense request as the example: what the applicant and the approver do.
+
+<video class="mv" muted playsinline controls preload="none" poster="/media/howto/workflow_en.webp" width="1280" height="720" aria-label="Workflow execution" style="max-width:100%;height:auto"><source src="/media/howto/workflow_en.mp4" type="video/mp4"><track kind="captions" srclang="en" label="English" src="/docs/media/howto/workflow_en.vtt"></video>
+
+<small>Voice: Kokoro (synthetic voice). Data and names on the screens are fictional.</small>
+<!-- /mv:workflow -->
+
 ## Where to run it
 | When | Use |
 | --- | --- |

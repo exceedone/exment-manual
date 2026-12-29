@@ -1,0 +1,39 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:04.455
+Which view to use
+
+00:00:05.455 --> 00:00:07.582
+Use View at the top right
+to switch.
+
+00:00:09.782 --> 00:00:13.542
+A list has one record per row.
+Good for comparing details.
+
+00:00:15.742 --> 00:00:20.038
+A kanban has a column for each stage,
+with counts and totals on top.
+
+00:00:22.038 --> 00:00:25.394
+Move a card to the next column,
+and its phase changes too.
+
+00:00:27.594 --> 00:00:30.167
+Use the calendar
+for due dates and schedules.
+
+00:00:32.367 --> 00:00:35.657
+A Gantt chart draws a bar
+from the start to the due date.
+
+00:00:37.657 --> 00:00:41.339
+The vertical line is today.
+You can spot work that is late.
+
+00:00:43.539 --> 00:00:47.093
+For totals and counts only,
+there is also the summary view.
+
+00:00:49.293 --> 00:00:51.135
+Start with a list or a kanban

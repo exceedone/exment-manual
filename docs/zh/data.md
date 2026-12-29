@@ -11,6 +11,15 @@
 | 删除数据 | [删除数据](/zh/data?id=删除数据) |
 | 复制数据来创建 | [复制数据](/zh/data?id=复制数据) |
 
+<!-- mv:first_login -->
+**观看视频（53秒）**  
+了解如何登录，以及菜单、搜索和通知的位置。
+
+<video class="mv" muted playsinline controls preload="none" poster="/media/howto/first_login_en.webp" width="1280" height="720" aria-label="数据" style="max-width:100%;height:auto"><source src="/media/howto/first_login_x.mp4" type="video/mp4"><track kind="captions" srclang="zh" label="简体中文" src="/docs/media/howto/first_login_zh.vtt" default></video>
+
+<small>语音：英语，Kokoro（合成语音），附中文字幕。画面中的数据和名称均为虚构。</small>
+<!-- /mv:first_login -->
+
 ## 数据列表
 该表中保存的数据的列表。  
 列表中显示的，是自己创建的数据，以及分配了权限给自己的数据。

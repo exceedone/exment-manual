@@ -2,6 +2,15 @@
 这里是用户执行工作流的操作（申请、批准等）的步骤。  
 需要管理员事先完成[工作流设置](/zh/workflow_setting)。
 
+<!-- mv:workflow -->
+**观看视频（57秒）**  
+以费用申请为例，了解申请人和审批人的操作。
+
+<video class="mv" muted playsinline controls preload="none" poster="/media/howto/workflow_en.webp" width="1280" height="720" aria-label="执行工作流" style="max-width:100%;height:auto"><source src="/media/howto/workflow_x.mp4" type="video/mp4"><track kind="captions" srclang="zh" label="简体中文" src="/docs/media/howto/workflow_zh.vtt" default></video>
+
+<small>语音：英语，Kokoro（合成语音），附中文字幕。画面中的数据和名称均为虚构。</small>
+<!-- /mv:workflow -->
+
 ## 进行工作流
 1. 打开数据后，会显示当前状态，以及下一步进行操作的处理用户和组织。
 ![工作流画面](../img/workflow/workflow_data2.png)  
