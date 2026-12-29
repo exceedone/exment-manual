@@ -71,7 +71,7 @@ dnf module list php
 - Apache・PHP と関連ライブラリをインストールします。
 
 ~~~
-dnf install -y httpd php php-cli php-common php-fpm php-mbstring php-mysqlnd php-xml php-gd php-zip php-sodium php-intl php-bcmath php-opcache
+dnf install -y httpd php php-cli php-common php-fpm php-mbstring php-mysqlnd php-xml php-gd php-zip php-sodium php-intl php-bcmath php-opcache php-process
 ~~~
 
 - PHP のバージョンが 8.3 になっていることを確認します。  

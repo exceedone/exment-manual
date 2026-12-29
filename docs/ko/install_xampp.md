@@ -171,7 +171,7 @@ php artisan config:cache
 PHP 버전을 바꿀 때는 다음 절차로 진행하십시오.
 
 - 버전을 올리는 작업 중에는 Exment에 접속할 수 없습니다.
-- 아래 예는 PHP7.4에서 PHP8.2로 업데이트하는 절차입니다. XAMPP 전체는 업데이트하지 않고 PHP만 바꿔 넣는 방법입니다.
+- 아래 예는 PHP 8.2에서 PHP 8.3으로 업데이트하는 절차입니다. XAMPP 전체는 업데이트하지 않고 PHP만 바꿔 넣는 방법입니다.
 - 환경, 도입한 시기, 버전, 설치 방법에 따라 절차가 다른 경우가 있습니다.
 
 1. 작업 준비로 Apache와 MySQL을 멈추고 XAMPP 제어판을 종료합니다.
@@ -192,7 +192,8 @@ PHP 버전을 바꿀 때는 다음 절차로 진행하십시오.
 
 5. XAMPP 제어판을 실행합니다.
 
-6. Apache의 config 버튼을 누르고 목록에서 "Apache(httpd-xampp.conf)"를 선택합니다. 
+6. Apache의 config 버튼을 누르고 목록에서 "Apache(httpd-xampp.conf)"를 선택합니다.  
+   ※절차 6과 7은 PHP 7에서 PHP 8로 바꿀 때만 합니다. PHP 8.2에서 PHP 8.3으로 바꾸는 것처럼 PHP 8 안에서 바꿀 때는 절차 8로 넘어가십시오.  
    ![XAMPP 선택 화면](../img/xampp/xampp9.png)
 
 7. httpd-xampp.conf를 편집합니다. 

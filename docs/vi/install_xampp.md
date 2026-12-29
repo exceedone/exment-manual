@@ -171,7 +171,7 @@ php artisan config:cache
 Khi đổi phiên bản PHP, hãy làm theo các bước sau.
 
 - Trong lúc nâng phiên bản, không truy cập được Exment.
-- Ví dụ dưới đây là các bước cập nhật từ PHP7.4 lên PHP8.2. Đây là cách chỉ thay PHP mà không cập nhật toàn bộ XAMPP.
+- Ví dụ dưới đây là các bước cập nhật từ PHP 8.2 lên PHP 8.3. Đây là cách chỉ thay PHP mà không cập nhật toàn bộ XAMPP.
 - Tùy môi trường, thời điểm cài, phiên bản và cách cài đặt mà các bước có thể khác.
 
 1. Để chuẩn bị, hãy dừng Apache và MySQL, rồi thoát XAMPP Control Panel.
@@ -192,7 +192,8 @@ Khi đổi phiên bản PHP, hãy làm theo các bước sau.
 
 5. Khởi động XAMPP Control Panel.
 
-6. Bấm nút config của Apache và chọn "Apache(httpd-xampp.conf)" trong danh sách thả xuống. 
+6. Bấm nút config của Apache và chọn "Apache(httpd-xampp.conf)" trong danh sách thả xuống.  
+   ※Chỉ làm bước 6 và 7 khi chuyển từ PHP 7 lên PHP 8. Khi chuyển trong cùng PHP 8, ví dụ từ PHP 8.2 lên PHP 8.3, hãy sang bước 8.  
    ![Màn hình chọn của XAMPP](../img/xampp/xampp9.png)
 
 7. Sửa httpd-xampp.conf. 

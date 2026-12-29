@@ -15,7 +15,7 @@ Trình tự chung như sau.
 Các bước ở trang này được dựng với môi trường sau.
 - Windows Server 2019 Standard bản tiếng Nhật
 - IIS 10
-- PHP 8.2.X
+- PHP 8.3.X
 - MySQL 8.4.X
 
 Những điểm khác khi dùng Windows 10 để kiểm thử được ghi ở từng chỗ.
@@ -52,8 +52,8 @@ Nếu chức năng IIS chưa được bật trên máy chủ, trước tiên hã
 ### Chuẩn bị PHP
 Tải và cài PHP
 1. Mở https://windows.php.net/downloads/releases/ (danh sách các tệp ZIP của PHP cho Windows)
-2. Tải tệp ZIP `php-8.2.xx-nts-Win32-vs16-x64.zip` (loại Non Thread Safe; "xx" là số mới nhất trong danh sách). Không chọn PHP 8.5 trở lên: không cài được Exment 7.3  
-   > Nếu dùng Windows bản 32 bit trong môi trường Windows 10, hãy tải `php-8.2.xx-nts-Win32-vs16-x86.zip`
+2. Tải tệp ZIP `php-8.3.xx-nts-Win32-vs16-x64.zip` (loại Non Thread Safe; "xx" là số mới nhất trong danh sách). Không chọn PHP 8.5 trở lên: không cài được Exment 7.3  
+   > Nếu dùng Windows bản 32 bit trong môi trường Windows 10, hãy tải `php-8.3.xx-nts-Win32-vs16-x86.zip`
 3. Bấm chuột phải vào tệp ZIP đã tải để mở Properties, đánh dấu "Unblock" ở \[Security\] trong tab \[General\] rồi bấm \[OK\]  
    ![Unblock](../img/iis/iis_s04.png)
 4. Giải nén nội dung tệp ZIP vào một thư mục thích hợp (ví dụ C:\PHP)
@@ -81,20 +81,28 @@ Tải và cài PHP
         ```
         thành
         ```
-        extension_dir = "đường dẫn của thư mục đã giải nén PHP\ext" (ví dụ extension_dir = "C:\PHP\ext")
+        extension_dir = "C:\PHP\ext"
         ```
-        (bỏ dấu ; ở đầu dòng để bỏ chú thích)
+        (bỏ dấu ; ở đầu dòng để bỏ chú thích; đổi "C:\PHP\ext" theo thư mục đã giải nén PHP)
     2. Trong phần "Dynamic Extension", đổi
         ```
+        ;extension=curl
         ;extension=gd
+        ;extension=mbstring
         ;extension=openssl
         ;extension=pdo_mysql
+        ;extension=sodium
+        ;extension=zip
         ```
         thành
         ```
+        extension=curl
         extension=gd
+        extension=mbstring
         extension=openssl
         extension=pdo_mysql
+        extension=sodium
+        extension=zip
         ```
         (bỏ dấu ; ở đầu dòng để bỏ chú thích)
     3.  Trong phần "File Uploads", đổi  
@@ -103,7 +111,7 @@ Tải và cài PHP
         ```
         thành
         ```
-        upload_tmp_dir = "đường dẫn của một thư mục làm việc tùy ý" (ví dụ upload_tmp_dir = "C:\Temp")
+        upload_tmp_dir = "C:\Temp"
         ```
         (bỏ dấu ; ở đầu dòng để bỏ chú thích)  
         ※Thư mục đã chỉ định sẽ là nơi lưu tạm khi tải tệp lên.
@@ -413,7 +421,7 @@ Ví dụ dưới đây là các bước thêm quyền cho thư mục storage.
 ## Xử lý khi nâng phiên bản PHP
 Khi đổi phiên bản PHP, hãy nâng phiên bản theo các bước sau.  
 ※Trong lúc nâng phiên bản, không truy cập được Exment.  
-※Ví dụ dưới đây là các bước nâng từ PHP7.4 lên PHP8.2.  
+※Ví dụ dưới đây là các bước nâng từ PHP 8.2 lên PHP 8.3.  
 ※Cách nâng phiên bản có thể khác nhau tùy theo môi trường, thời điểm đưa vào, phiên bản và cách cài đặt.  
 
 - Trước tiên, dừng IIS.
@@ -423,8 +431,8 @@ Khi đổi phiên bản PHP, hãy nâng phiên bản theo các bước sau.
 - Tải PHP mới.  
 
    1. Mở https://windows.php.net/downloads/releases/ (danh sách các tệp ZIP của PHP cho Windows)
-   2. Tải tệp ZIP `php-8.2.xx-nts-Win32-vs16-x64.zip` (loại Non Thread Safe; "xx" là số mới nhất trong danh sách). Không chọn PHP 8.5 trở lên: không cài được Exment 7.3  
-      > Nếu dùng Windows bản 32 bit trong môi trường Windows 10, hãy tải `php-8.2.xx-nts-Win32-vs16-x86.zip`
+   2. Tải tệp ZIP `php-8.3.xx-nts-Win32-vs16-x64.zip` (loại Non Thread Safe; "xx" là số mới nhất trong danh sách). Không chọn PHP 8.5 trở lên: không cài được Exment 7.3  
+      > Nếu dùng Windows bản 32 bit trong môi trường Windows 10, hãy tải `php-8.3.xx-nts-Win32-vs16-x86.zip`
    3. Giải nén nội dung tệp ZIP vào cùng đường dẫn với PHP trước đó.  
    ※ Giả định rằng PATH đã được thiết lập bằng biến môi trường.  
 
@@ -445,7 +453,7 @@ Khi đổi phiên bản PHP, hãy nâng phiên bản theo các bước sau.
 
 - Khởi động IIS.  
 
-- Trong Command Prompt, v.v., kiểm tra rằng phiên bản PHP là 8.2.X.
+- Trong Command Prompt, v.v., kiểm tra rằng phiên bản PHP là 8.3.X.
 
 ~~~
 php -v

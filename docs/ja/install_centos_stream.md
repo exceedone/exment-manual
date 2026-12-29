@@ -12,8 +12,8 @@ Web サーバーのインストールから始めて、何もないところか�
 ## 環境
 このページの手順は、次の環境で作っています。  
 - CentOS Stream
-- Apache 2.4.37
-- PHP 8.2.x
+- Apache 2.4
+- PHP 8.3.x
 - MySQL 8
 
 ## 注意点
@@ -59,11 +59,11 @@ dnf install dnf-utils -y
 
 ~~~
 dnf module reset php -y
-dnf module enable php:remi-8.2 -y
+dnf module enable php:remi-8.3 -y
 ~~~
 
 - いま使っている PHP パッケージと、使える PHP パッケージの一覧を確かめます。  
-remi-8.2 に [e] がついていれば OK です。
+remi-8.3 に [e] がついていれば OK です。
 
 ~~~
 dnf module list php
@@ -72,10 +72,10 @@ dnf module list php
 - php と、関連するライブラリをインストールします。
 
 ~~~
-dnf install php php-cli php-common php-mbstring php-mysqli php-dom php-gd php-zip php-sodium -y
+dnf install php php-cli php-common php-mbstring php-mysqli php-dom php-gd php-zip php-sodium php-process -y
 ~~~
 
-- PHP のバージョンが 8.2 になっていることを確かめます。  
+- PHP のバージョンが 8.3 になっていることを確かめます。  
 
 ~~~
 php -v

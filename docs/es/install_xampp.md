@@ -171,7 +171,7 @@ php artisan config:cache
 Para cambiar la versión de PHP, siga estos pasos.
 
 - Durante el cambio de versión no se puede acceder a Exment.
-- El ejemplo de abajo son los pasos para actualizar de PHP7.4 a PHP8.2. Es un método que sustituye solo PHP, sin actualizar todo XAMPP.
+- El ejemplo de abajo son los pasos para actualizar de PHP 8.2 a PHP 8.3. Es un método que sustituye solo PHP, sin actualizar todo XAMPP.
 - Los pasos pueden ser distintos según el entorno, el momento en que se instaló, la versión y la forma de instalación.
 
 1. Como preparación, detenga Apache y MySQL y cierre el panel de control de XAMPP.
@@ -192,7 +192,8 @@ Para cambiar la versión de PHP, siga estos pasos.
 
 5. Inicie el panel de control de XAMPP.
 
-6. Pulse el botón config de Apache y elija «Apache(httpd-xampp.conf)» en el menú desplegable. 
+6. Pulse el botón config de Apache y elija «Apache(httpd-xampp.conf)» en el menú desplegable.  
+   ※Los pasos 6 y 7 solo son necesarios al pasar de PHP 7 a PHP 8. Si cambia dentro de PHP 8, por ejemplo de PHP 8.2 a PHP 8.3, continúe con el paso 8.  
    ![Pantalla de selección de XAMPP](../img/xampp/xampp9.png)
 
 7. Edite httpd-xampp.conf. 

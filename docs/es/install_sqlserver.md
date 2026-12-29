@@ -138,28 +138,26 @@ extension_dir => C:\xampp\php\ext => C:\xampp\php\ext
 
 
 2. Descargue desde el siguiente sitio el controlador para conectar PHP con Microsoft SQL Server.  
-https://docs.microsoft.com/en-us/sql/connect/php/download-drivers-php-sql-server?view=sql-server-ver15
+https://docs.microsoft.com/en-us/sql/connect/php/download-drivers-php-sql-server?view=sql-server-ver15  
+Si usa PHP 8.3, descargue «Windows_5.13.3RTW.zip» de la [versión 5.13.3](https://github.com/microsoft/msphpsql/releases/tag/v5.13.3). La versión 5.14 y las posteriores son para PHP 8.4 o superior.
 
-3. Ejecute el archivo EXE descargado. Aparece un cuadro de diálogo como el siguiente.  
-![Instalación de SQL Server](../img/database/sqlserver2.png)
+3. Descomprima el archivo ZIP descargado y copie el archivo dll que corresponde a su PHP en la carpeta anotada en el paso 1.  
+El nombre del archivo dll tiene la forma `php_pdo_sqlsrv_83_ts_x64.dll`. Para saber cuál elegir, vea la explicación del paso 5.
 
-4. Pegue la ruta de archivo anotada en el paso 1 y haga clic en «OK».  
-![Instalación de SQL Server](../img/database/sqlserver3.png)
+4. Instale el [Microsoft ODBC Driver for SQL Server](https://learn.microsoft.com/es-es/sql/connect/odbc/download-odbc-driver-for-sql-server). El controlador de PHP lo usa para conectarse a SQL Server.
 
-5. Los archivos dll para conectar a SQL Server se colocan en la carpeta de bibliotecas de extensión de PHP.  
-![Instalación de SQL Server](../img/database/sqlserver4.png)
-
-6. Abra el archivo php.ini y escriba el siguiente contenido al final del archivo.  
-※ Cambie el nombre del archivo según lo que dicen los comentarios.
+5. Abra el archivo php.ini y escriba el siguiente contenido al final del archivo.  
+※ Cambie el nombre del archivo según las explicaciones de debajo del recuadro.
 
 ```
-extension=php_pdo_sqlsrv_82_ts_x64.dll
-# Parte "82": la versión de PHP que usa. Si usa PHP8.3, es 83
-# Parte "ts": al ejecutar el comando «php -i | find "Thread Safety"», escriba «ts» si aparece «enabled» y «nts» si aparece «disabled»
-# Parte "x64": al ejecutar el comando «php -v», escriba «x64» si la primera línea contiene «x64»; si no, escriba «x86»
+extension=php_pdo_sqlsrv_83_ts_x64.dll
 ```
 
-7. Reinicie PHP. Con esto termina la configuración en Windows.
+- Parte «83»: la versión de PHP que usa. Si usa PHP 8.4, es 84
+- Parte «ts»: ejecute el comando `php -i | find "Thread Safety"`. Escriba «ts» si aparece «enabled» y «nts» si aparece «disabled»
+- Parte «x64»: si la primera línea del resultado del comando `php -v` contiene «x64», escriba «x64»; si no, escriba «x86»
+
+6. Reinicie PHP. Con esto termina la configuración en Windows.
 
 
 #### Linux

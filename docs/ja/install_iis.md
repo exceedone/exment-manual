@@ -15,7 +15,7 @@ Web サーバーのインストールから始めて、新しい環境を一か�
 このページの手順は、次の環境で検証しています。
 - Windows Server 2019 Standard 日本語版
 - IIS 10
-- PHP 8.2.X
+- PHP 8.3.X
 - MySQL 8.4.X
 
 検証用に Windows 10 を使用する場合の違いは、該当する手順ごとに記載しています。
@@ -52,8 +52,8 @@ Windows Server の管理、データベースの作成、コマンドの操作�
 ### PHP の準備
 PHP をダウンロードしてインストールします
 1. https://windows.php.net/downloads/releases/ を開きます（Windows 用の PHP の ZIP の一覧です）
-2. `php-8.2.xx-nts-Win32-vs16-x64.zip` の ZIP ファイルをダウンロードします（Non Thread Safe の物です。「xx」は、一覧にあるいちばん新しい番号です）。PHP 8.5 以上は選ばないでください。Exment 7.3 はインストールできません  
-   > Windows 10 環境で 32 ビット版 Windows を使用している場合は、`php-8.2.xx-nts-Win32-vs16-x86.zip` をダウンロードしてください
+2. `php-8.3.xx-nts-Win32-vs16-x64.zip` の ZIP ファイルをダウンロードします（Non Thread Safe の物です。「xx」は、一覧にあるいちばん新しい番号です）。PHP 8.5 以上は選ばないでください。Exment 7.3 はインストールできません  
+   > Windows 10 環境で 32 ビット版 Windows を使用している場合は、`php-8.3.xx-nts-Win32-vs16-x86.zip` をダウンロードしてください
 3. ダウンロードした ZIP ファイルを右クリックしてプロパティを表示し、\[全般\] タブの\[セキュリティ\] にある「ブロックの解除」にチェックを入れて \[OK\] をクリックします  
    ![ブロックの解除](img/iis/iis_s04.png)
 4. ZIP ファイルの内容を適当なフォルダー（例 C:\PHP）に展開します
@@ -91,6 +91,7 @@ PHP をダウンロードしてインストールします
         ;extension=mbstring
         ;extension=openssl
         ;extension=pdo_mysql
+        ;extension=sodium
         ;extension=zip
         ```
         を
@@ -100,6 +101,7 @@ PHP をダウンロードしてインストールします
         extension=mbstring
         extension=openssl
         extension=pdo_mysql
+        extension=sodium
         extension=zip
         ```
         に変更 (行頭の ; を取ってコメントを外します)
@@ -421,7 +423,7 @@ Exment に必要な PHP ライブラリー管理ツール (Composer) をイン�
 ## PHPバージョンアップ時の対応
 PHP のバージョンを変えるときは、次の手順でバージョンアップしてください。  
 ※バージョンアップ作業中は、Exment にアクセスできません。  
-※以下は、PHP 7.4 から PHP 8.2 へバージョンアップする手順の例です。  
+※以下は、PHP 8.2 から PHP 8.3 へバージョンアップする手順の例です。  
 ※環境、導入時期、バージョン、インストール方法によって、バージョンアップの方法が異なる場合があります。  
 
 - 最初に、IIS を停止します。
@@ -431,8 +433,8 @@ PHP のバージョンを変えるときは、次の手順でバージョンア�
 - 新しい PHP をダウンロードします。  
 
    1. https://windows.php.net/downloads/releases/ を開きます（Windows 用の PHP の ZIP の一覧です）
-   2. `php-8.2.xx-nts-Win32-vs16-x64.zip` の ZIP ファイルをダウンロードします（Non Thread Safe の物です。「xx」は、一覧にあるいちばん新しい番号です）。PHP 8.5 以上は選ばないでください。Exment 7.3 はインストールできません  
-      > Windows 10 環境で 32 ビット版 Windows を使用している場合は、`php-8.2.xx-nts-Win32-vs16-x86.zip` をダウンロードしてください
+   2. `php-8.3.xx-nts-Win32-vs16-x64.zip` の ZIP ファイルをダウンロードします（Non Thread Safe の物です。「xx」は、一覧にあるいちばん新しい番号です）。PHP 8.5 以上は選ばないでください。Exment 7.3 はインストールできません  
+      > Windows 10 環境で 32 ビット版 Windows を使用している場合は、`php-8.3.xx-nts-Win32-vs16-x86.zip` をダウンロードしてください
    3. ZIP ファイルの内容を、以前の PHP と同じパスに展開します。  
    ※ 環境変数で PATH が通っていることが前提です。  
 
@@ -453,7 +455,7 @@ PHP のバージョンを変えるときは、次の手順でバージョンア�
 
 - IIS を起動します。  
 
-- コマンドプロンプトなどで、PHP のバージョンが 8.2.X になっていることを確認します。
+- コマンドプロンプトなどで、PHP のバージョンが 8.3.X になっていることを確認します。
 
 ~~~
 php -v

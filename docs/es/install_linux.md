@@ -71,7 +71,7 @@ dnf module list php
 - Instale php y las bibliotecas relacionadas.
 
 ~~~
-dnf install php php-cli php-common php-mbstring php-mysqli php-dom php-gd php-zip php-sodium -y
+dnf install php php-cli php-common php-mbstring php-mysqli php-dom php-gd php-zip php-sodium -y php-process
 ~~~
 
 - Compruebe que la versión de PHP es la 8.2.  

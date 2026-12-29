@@ -71,7 +71,7 @@ dnf module list php
 - php와 관련 라이브러리를 설치합니다.
 
 ~~~
-dnf install php php-cli php-common php-mbstring php-mysqli php-dom php-gd php-zip php-sodium -y
+dnf install php php-cli php-common php-mbstring php-mysqli php-dom php-gd php-zip php-sodium -y php-process
 ~~~
 
 - PHP의 버전이 8.2로 되어 있는지 확인합니다.  

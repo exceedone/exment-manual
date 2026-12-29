@@ -138,28 +138,26 @@ extension_dir => C:\xampp\php\ext => C:\xampp\php\ext
 
 
 2. Tải driver để PHP kết nối tới Microsoft SQL Server từ trang sau.  
-https://docs.microsoft.com/ja-jp/sql/connect/php/download-drivers-php-sql-server?view=sql-server-ver15
+https://docs.microsoft.com/ja-jp/sql/connect/php/download-drivers-php-sql-server?view=sql-server-ver15  
+Nếu dùng PHP 8.3, hãy tải "Windows_5.13.3RTW.zip" của [phiên bản 5.13.3](https://github.com/microsoft/msphpsql/releases/tag/v5.13.3). Từ bản 5.14 trở đi chỉ dành cho PHP 8.4 trở lên.
 
-3. Chạy tệp EXE đã tải. Hộp thoại như sau sẽ xuất hiện.  
-![Cài đặt SQL Server](../img/database/sqlserver2.png)
+3. Giải nén tệp ZIP đã tải và sao chép tệp dll phù hợp với PHP đang dùng vào thư mục đã ghi lại ở bước 1.  
+Tên tệp dll có dạng `php_pdo_sqlsrv_83_ts_x64.dll`. Để biết chọn tệp nào, hãy xem phần giải thích ở bước 5.
 
-4. Dán đường dẫn tệp đã ghi lại ở bước 1 và bấm "OK".  
-![Cài đặt SQL Server](../img/database/sqlserver3.png)
+4. Cài [Microsoft ODBC Driver for SQL Server](https://learn.microsoft.com/en-us/sql/connect/odbc/download-odbc-driver-for-sql-server). Driver của PHP dùng nó để kết nối tới SQL Server.
 
-5. Các tệp dll để kết nối tới SQL Server được đặt vào thư mục thư viện mở rộng của PHP.  
-![Cài đặt SQL Server](../img/database/sqlserver4.png)
-
-6. Mở tệp php.ini và ghi nội dung sau vào cuối tệp.  
-※ Hãy đổi tên tệp theo nội dung của các chú thích.
+5. Mở tệp php.ini và ghi nội dung sau vào cuối tệp.  
+※ Hãy đổi tên tệp theo phần giải thích bên dưới.
 
 ```
-extension=php_pdo_sqlsrv_82_ts_x64.dll
-# Phần "82": phiên bản PHP đang dùng. Nếu dùng PHP8.3 thì là 83
-# Phần "ts": khi chạy lệnh "php -i | find "Thread Safety"", nếu hiện "enabled" thì ghi "ts", nếu hiện "disabled" thì ghi "nts"
-# Phần "x64": khi chạy lệnh "php -v", nếu dòng đầu tiên có "x64" thì ghi "x64", nếu không thì ghi "x86"
+extension=php_pdo_sqlsrv_83_ts_x64.dll
 ```
 
-7. Khởi động lại PHP. Đến đây, thiết lập trên Windows đã xong.
+- Phần "83": phiên bản PHP đang dùng. Nếu dùng PHP 8.4 thì là 84
+- Phần "ts": khi chạy lệnh `php -i | find "Thread Safety"`, nếu hiện "enabled" thì ghi "ts", nếu hiện "disabled" thì ghi "nts"
+- Phần "x64": khi chạy lệnh `php -v`, nếu dòng đầu tiên có "x64" thì ghi "x64", nếu không thì ghi "x86"
+
+6. Khởi động lại PHP. Đến đây, thiết lập trên Windows đã xong.
 
 
 #### Linux

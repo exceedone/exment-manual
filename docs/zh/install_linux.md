@@ -71,7 +71,7 @@ dnf module list php
 - 安装 php 和相关的库。
 
 ~~~
-dnf install php php-cli php-common php-mbstring php-mysqli php-dom php-gd php-zip php-sodium -y
+dnf install php php-cli php-common php-mbstring php-mysqli php-dom php-gd php-zip php-sodium -y php-process
 ~~~
 
 - 确认 PHP 的版本是 8.2。  

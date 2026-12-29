@@ -138,28 +138,26 @@ extension_dir => C:\xampp\php\ext => C:\xampp\php\ext
 
 
 2. 다음 사이트에서 PHP에서 Microsoft SQL Server에 연결하기 위한 드라이버를 내려받습니다.  
-https://docs.microsoft.com/ko-kr/sql/connect/php/download-drivers-php-sql-server?view=sql-server-ver15
+https://docs.microsoft.com/ko-kr/sql/connect/php/download-drivers-php-sql-server?view=sql-server-ver15  
+PHP 8.3을 사용하는 경우 [버전 5.13.3](https://github.com/microsoft/msphpsql/releases/tag/v5.13.3)의 "Windows_5.13.3RTW.zip"을 내려받으십시오. 5.14부터는 PHP 8.4 이상이 대상입니다.
 
-3. 내려받은 EXE 파일을 실행합니다. 다음과 같은 대화 상자가 나옵니다.  
-![SQL Server 설치](../img/database/sqlserver2.png)
+3. 내려받은 ZIP 파일을 풀고, 사용하는 PHP에 맞는 dll 파일을 절차 1에서 메모한 폴더에 복사합니다.  
+dll 파일의 이름은 `php_pdo_sqlsrv_83_ts_x64.dll`과 같은 형태입니다. 어느 것을 고를지는 절차 5의 설명을 보십시오.
 
-4. 절차 1에서 메모한 파일 경로를 붙여 넣고 "OK"를 클릭합니다.  
-![SQL Server 설치](../img/database/sqlserver3.png)
+4. [Microsoft ODBC Driver for SQL Server](https://learn.microsoft.com/ko-kr/sql/connect/odbc/download-odbc-driver-for-sql-server)를 설치합니다. PHP 드라이버는 이것을 사용해 SQL Server에 연결합니다.
 
-5. SQL Server에 연결하기 위한 dll 파일이 PHP 확장 라이브러리 폴더에 놓입니다.  
-![SQL Server 설치](../img/database/sqlserver4.png)
-
-6. php.ini 파일을 열고 파일 끝에 다음 내용을 적습니다.  
-※ 파일 이름은 주석의 내용에 맞게 바꾸십시오.
+5. php.ini 파일을 열고 파일 끝에 다음 내용을 적습니다.  
+※ 파일 이름은 아래 설명에 맞게 바꾸십시오.
 
 ```
-extension=php_pdo_sqlsrv_82_ts_x64.dll
-# "82" 부분: 사용하는 PHP 버전. PHP8.3을 사용하면 83
-# "ts" 부분: 명령 "php -i | find "Thread Safety""를 실행했을 때 "enabled"라고 나오면 "ts"를, "disabled"라고 나오면 "nts"를 적는다
-# "x64" 부분: 명령 "php -v"를 실행했을 때 첫 줄에 "x64"가 들어 있으면 "x64"를, 그렇지 않으면 "x86"을 적는다
+extension=php_pdo_sqlsrv_83_ts_x64.dll
 ```
 
-7. PHP를 다시 시작합니다. 이것으로 Windows에서의 설정은 끝입니다.
+- "83" 부분: 사용하는 PHP 버전. PHP 8.4를 사용하면 84
+- "ts" 부분: 명령 `php -i | find "Thread Safety"`를 실행했을 때 "enabled"라고 나오면 "ts"를, "disabled"라고 나오면 "nts"를 적습니다
+- "x64" 부분: 명령 `php -v`를 실행했을 때 첫 줄에 "x64"가 들어 있으면 "x64"를, 그렇지 않으면 "x86"을 적습니다
+
+6. PHP를 다시 시작합니다. 이것으로 Windows에서의 설정은 끝입니다.
 
 
 #### Linux

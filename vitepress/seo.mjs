@@ -84,8 +84,10 @@ export function describe(source, max = 240) {
 export function pageDescription(srcDir, rel, title) {
   const file = join(srcDir, rel || '')
   if (!rel || !existsSync(file)) return ''
-  const d = describe(readFileSync(file, 'utf8'))
+  // VitePress writes the text into content="…" as it is: a straight quote would end it
+  const d = describe(readFileSync(file, 'utf8')).replace(/"([^"]*)"/g, '“$1”').replace(/"/g, '')
   if (!title) return d
+  title = title.replace(/"/g, '')
   // no sentence at the top (a page that moved), or a history that starts with the newest version: the title
   if (!d || /(^|\/)release_note\.md$/.test(rel)) return `${title} | Exment`
   return width(d) < 50 ? `${title} – ${d}` : d
