@@ -28,7 +28,7 @@ Chính sách của toàn trang.
 | Cách tinh giản | Chọn một trong ba cách bên dưới |
 | Số lượng giữ | Số phiên bản cũ giữ lại ở cách "Theo số lượng" |
 | Số ngày giữ | Ở cách "Theo thời gian", phiên bản cũ hơn số ngày này bị xóa. 0 là không xóa |
-| Tối đa | Số phiên bản cũ nhiều nhất giữ lại cho một tệp. Khi thay tệp, phần vượt quá bị xóa ngay |
+| Tối đa | Số phiên bản cũ nhiều nhất giữ lại cho một tệp. Khi thay tệp, phần vượt quá bị xóa hẳn ngay (không vào thùng rác và không khôi phục được) |
 | Số xóa mỗi đêm | Số phiên bản nhiều nhất chuyển vào thùng rác trong một đêm |
 | Số ngày trong thùng rác | Sau số ngày này, phiên bản bị xóa hẳn cùng với tệp |
 | Số ngày trước khi chuyển sang lưu trữ rẻ của S3 | Chỉ hiện khi tệp được lưu trên S3. Xem "Lưu trữ rẻ của S3" bên dưới |

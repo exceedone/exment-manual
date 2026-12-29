@@ -3,6 +3,8 @@ Offizielle Plugins sind kostenlose Plugins für Exment. Kajitori entwickelt, tes
 Pakete sind Sammlungen von Tabellen, Ansichten und Dashboards für ein Arbeitsgebiet, die in Exment selbst enthalten sind. Sie werden angelegt, wenn Sie sie in der „Funktionsverwaltung“ verwenden. Viele offizielle Plugins sind Fachanwendungen, die auf einem Paket aufbauen.  
 Diese Seite richtet sich an Systemadministratoren, die offizielle Plugins und Pakete auswählen, installieren und aktualisieren.
 
+> **Mit dem aktuellen Exment 7.3 können Sie über die „Funktionsverwaltung“ nur das Vertriebspaket hinzufügen.** Zu den anderen Paketen siehe den Anfang der Seite [Pakete](/de/pack). Das Vertragspaket und das Verwaltungspaket sind ab 8.0 verfügbar.
+
 ## Auswahl
 Wählen Sie nach der Arbeit, die Sie erledigen möchten. Für ein Plugin einer Fachanwendung installieren Sie zuerst das zugehörige Paket (das steht in der „Ersteinrichtung“ des Plugins).
 

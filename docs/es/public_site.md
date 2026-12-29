@@ -1,5 +1,9 @@
 # Creación de un sitio para usuarios finales
 
+> **Este ejemplo solo explica cómo crear el sitio.** Tal como está, cualquiera puede añadir datos, y cambiar o eliminar los datos cuyo "Indicador de visualización" es YES. Antes de publicarlo, añada una comprobación del inicio de sesión.
+
+> Si ya ha creado un sitio a partir de esta página, compruebe que solo las personas que han iniciado sesión puedan usar las pantallas de creación, edición y eliminación, y que se muestren únicamente los datos que se pueden mostrar.
+
 Esta página es para quienes desarrollan.  
 En Exment, si cambia el endpoint (la entrada de la URL), puede crear, además del sitio de Exment, un sitio para usuarios generales hecho por el propio desarrollador (sitio para usuarios finales).
 
@@ -28,6 +32,7 @@ Se puede acceder al sitio para usuarios finales también después de instalar Ex
 | "/" | Sitio para usuarios finales |
 
 - Para poner el sitio para usuarios finales en "/", ponga `ADMIN_ROUTE_PREFIX` de `.env` en "admin". Es porque, en las instalaciones nuevas de v7.2.1 o posterior, Exment está en "/" de forma estándar. Para más detalles, consulte [Cambiar o eliminar el "admin" incluido en la URL](/es/additional_prefix).
+- Si en `.env` hay una línea `EXMENT_MANAGE_ROUTE_PREFIX`, al abrir "/" se pasa a la pantalla de Exment. Para poner el sitio para usuarios finales en "/", elimine esa línea y ejecute `php artisan config:clear` y `php artisan route:clear`.
 
 ■ Endpoint "/"
 ![Pantalla de creación de un sitio para usuarios finales](../ja/img/public_site/public_site2.png)
@@ -81,6 +86,9 @@ En la carpeta app/Http/Controllers, cree IndexController.php y escriba lo siguie
 
 - CustomTable: es el Model que corresponde a la «tabla personalizada» de Exment.
 - CustomTable::getEloquent('information')->getValueModel(): es el Model para los datos de la tabla de Exment. Representa cada dato introducido por el usuario.
+- `publicItems()`: función que obtiene solo los datos que se pueden mostrar. Se usa en todas partes: lista, detalles, edición, actualización y eliminación.
+- `where('value->view_flg', '1')`: ejemplo de una condición que obtiene solo los datos cuyo "Indicador de visualización" es YES. Adapte la condición a su tabla para que aparezcan solo los datos que se pueden mostrar.
+- `withoutGlobalScope(CustomValueModelScope::class)`: Exment no devuelve datos a las personas que no han iniciado sesión. Para publicar los datos, aquí se quita esa comprobación. **Al quitarla, desaparece también la comprobación de permisos.** Ponga siempre una condición (`where`) para los datos que se pueden mostrar.
 
 Nota: para otras formas de escribir los controladores, consulte la [explicación de los controladores de Laravel](https://readouble.com/laravel/8.x/ja/controllers.html) (en japonés).
 
@@ -92,12 +100,20 @@ namespace App\Http\Controllers;
 use Illuminate\Routing\Controller as BaseController;
 use Illuminate\Http\Request;
 use Exceedone\Exment\Model\CustomTable;
+use Exceedone\Exment\Model\CustomValueModelScope;
 
 class IndexController extends BaseController
 {
+    // obtener solo los datos que se pueden mostrar (indicador de visualización en YES)
+    protected function publicItems(){
+        return CustomTable::getEloquent('information')->getValueModel()
+            ->withoutGlobalScope(CustomValueModelScope::class)
+            ->where('value->view_flg', '1');
+    }
+
     //Pantalla de lista
     public function index(Request $request){
-        $items = CustomTable::getEloquent('information')->getValueModel()->get();
+        $items = $this->publicItems()->get();
         return view('index', [
             'items' => $items,
         ]);
@@ -180,7 +196,7 @@ Nota: para otras formas de escribir Blade, consulte la [explicación de Blade de
         @foreach($items as $item)
             <tr>
                 <td>{{$item->id}}</td>
-                <td>{{$item->getValue('title', 'html')}}</td>
+                <td>{{$item->getValue('title')}}</td>
                 <td>{{$item->created_at}}</td>
                 <td>{{$item->updated_at}}</td>
                 <td><a href="{{asset($item->id)}}">Detalles</a></td>
@@ -202,7 +218,8 @@ Nota: los enlaces "Crear nuevo" y "Detalles" todavía no se pueden abrir en este
 ![Pantalla de creación de un sitio para usuarios finales](../ja/img/public_site/public_site5.png)
 
 #### Creación de la pantalla de detalle de los datos
-Se crea la pantalla de detalle de los datos. Añada lo siguiente en estos 3 archivos.
+Se crea la pantalla de detalle de los datos. Añada lo siguiente en estos 3 archivos.  
+※ Los datos cuyo "Indicador de visualización" es NO no aparecen ni en la lista ni en los detalles. Si guarda con NO al crear o editar, vuelve a la lista.
 
 routes/web.php
 ~~~
@@ -215,7 +232,7 @@ app/Http/Controllers/IndexController.php (añadir debajo de la función index)
 ~~~
   //Pantalla de detalle
     public function show(Request $request, $id){
-        $item = CustomTable::getEloquent('information')->getValueModel()->find($id);
+        $item = $this->publicItems()->find($id);
         if(!$item){
             return redirect('');
         }
@@ -240,7 +257,7 @@ resources/views/show.blade.php (archivo nuevo)
             </tr>
             <tr>
                 <th>Título</th>
-                <td>{{$item->getValue('title', 'html')}}</td>
+                <td>{{$item->getValue('title')}}</td>
             </tr>
             <tr>
                 <th>Contenido</th>
@@ -248,15 +265,15 @@ resources/views/show.blade.php (archivo nuevo)
             </tr>
             <tr>
                 <th>Indicador de visualización</th>
-                <td>{!! $item->getValue('view_flg', 'html') !!}</td>
+                <td>{{$item->getValue('view_flg', true)}}</td>
             </tr>
             <tr>
                 <th>Orden de visualización</th>
-                <td>{!! $item->getValue('order', 'html') !!}</td>
+                <td>{{$item->getValue('order', true)}}</td>
             </tr>
             <tr>
                 <th>Prioridad</th>
-                <td>{!! $item->getValue('priority', 'html') !!}</td>
+                <td>{{$item->getValue('priority', true)}}</td>
             </tr>
             <tr>
                 <th>Fecha de creación</th>
@@ -399,7 +416,7 @@ app/Http/Controllers/IndexController.php (añadir debajo de la función store)
 ~~~
  // Pantalla de edición
     public function edit(Request $request, $id){
-        $item = CustomTable::getEloquent('information')->getValueModel()->find($id);
+        $item = $this->publicItems()->find($id);
         if(!$item){
             return redirect('');
         }
@@ -411,7 +428,10 @@ app/Http/Controllers/IndexController.php (añadir debajo de la función store)
     // Ejecutar la edición
     public function update(Request $request, $id){
         // Crear el Model para guardar los datos
-        $custom_value = CustomTable::getEloquent('information')->getValueModel()->find($id);
+        $custom_value = $this->publicItems()->find($id);
+        if(!$custom_value){
+            return redirect('/');
+        }
 
         // Establecer los valores
         $custom_value->setValueStrictly([
@@ -447,19 +467,19 @@ resources/views/edit.blade.php (archivo nuevo)
             </tr>
             <tr>
                 <th>Título</th>
-                <td><input type="text" name="title" value="{{old('title', $item->getValue('title', 'html'))}}" /></td>
+                <td><input type="text" name="title" value="{{old('title', $item->getValue('title'))}}" /></td>
             </tr>
             <tr>
                 <th>Contenido</th>
                 <td>
-                    <textarea name="body">{{old('body', $item->getValue('body', 'html'))}}</textarea>
+                    <textarea name="body">{{old('body', $item->getValue('body'))}}</textarea>
                 </td>
             </tr>
             <tr>
                 <th>Indicador de visualización</th>
                 <td>
                     <select name="view_flg">
-                    <option value="{{old('view_flg', $item->getValue('view_flg', 'html'))}}" selected>{{old('view_flg', $item->getValue('view_flg', 'html'))}}</option>
+                    <option value="{{old('view_flg', $item->getValue('view_flg'))}}" selected>{{$item->getValue('view_flg', true)}}</option>
                             <option value="0">NO</option>
                             <option value="1">YES</option>
                     </select>
@@ -468,14 +488,14 @@ resources/views/edit.blade.php (archivo nuevo)
             <tr>
                 <th>Orden de visualización</th>
                 <td>
-                    <input type="number" name="order" value="{{old('order', $item->getValue('order', 'html'))}}"></input>
+                    <input type="number" name="order" value="{{old('order', $item->getValue('order'))}}"></input>
                 </td>
             </tr>
             <tr>
                 <th>Prioridad</th>
                 <td>
                     <select name="priority">
-                            <option value="{{old('priority', $item->getValue('priority', 'html'))}}" selected>{{old('priority', $item->getValue('priority', 'html'))}}</option>
+                            <option value="{{old('priority', $item->getValue('priority'))}}" selected>{{$item->getValue('priority', true)}}</option>
                             <option value="1">Muy baja</option>
                             <option value="2">Baja</option>
                             <option value="3">Normal</option>
@@ -524,12 +544,13 @@ resources/views/index.blade.php (cambiar el contenido de la etiqueta td)
 ![Pantalla de creación de un sitio para usuarios finales](../ja/img/public_site/public_site8.png)
 
 #### Pantalla de eliminación de datos
-Se hace que los datos se puedan eliminar. Añada (o cambie) lo siguiente en estos 4 archivos.
+Se hace que los datos se puedan eliminar. Añada (o cambie) lo siguiente en estos 4 archivos.  
+※ La eliminación se envía con un formulario (POST), no con un enlace (GET), porque con un enlace los datos se eliminarían con solo abrirlo.
 
 routes/web.php
 ~~~
 ///// Eliminación
-Route::get('/delete/{id}', [\App\Http\Controllers\IndexController::class, 'delete']);
+Route::delete('/{id}', [\App\Http\Controllers\IndexController::class, 'delete']);
 ~~~
 
 app/Http/Controllers/IndexController.php (añadir debajo de la función update)
@@ -537,7 +558,10 @@ app/Http/Controllers/IndexController.php (añadir debajo de la función update)
 // Ejecutar la eliminación
     public function delete(Request $request, $id){
         // Obtener el dato que se elimina
-        $custom_value = CustomTable::getEloquent('information')->getValueModel()->find($id);
+        $custom_value = $this->publicItems()->find($id);
+        if(!$custom_value){
+            return redirect('/');
+        }
 
         // Eliminar el dato
         $custom_value->delete();
@@ -551,13 +575,24 @@ resources/views/show.blade.php (cambiar el contenido de la primera etiqueta div)
 ~~~
     <div>
         <a href="{{asset('/edit/' . $item->id)}}">Editar</a>
-        &nbsp;&nbsp;<a href="{{asset('/delete/' . $item->id)}}">Eliminar</a>
+        &nbsp;&nbsp;
+        <form method="post" action="{{asset('/' . $item->id)}}" style="display:inline" onsubmit="return confirm('¿Eliminar estos datos?')">
+            @csrf
+            @method('DELETE')
+            <button type="submit">Eliminar</button>
+        </form>
     </div>
 ~~~
 
 resources/views/index.blade.php (cambiar el contenido de la etiqueta td)
 ~~~
-<td><a href="{{asset($item->id)}}">Detalles</a>&nbsp;&nbsp;<a href="{{asset('edit/'.$item->id)}}">Editar</a>&nbsp;&nbsp;<a href="{{asset('/delete/' . $item->id)}}">Eliminar</a></td>
+<td><a href="{{asset($item->id)}}">Detalles</a>&nbsp;&nbsp;<a href="{{asset('edit/'.$item->id)}}">Editar</a>&nbsp;&nbsp;
+    <form method="post" action="{{asset('/' . $item->id)}}" style="display:inline" onsubmit="return confirm('¿Eliminar estos datos?')">
+        @csrf
+        @method('DELETE')
+        <button type="submit">Eliminar</button>
+    </form>
+</td>
 ~~~
 
 #### Resultado

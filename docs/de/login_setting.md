@@ -86,10 +86,11 @@ Per Befehl können Sie das Passwort eines Benutzers zurücksetzen.
 - Der Systemadministrator führt in der Konsole den folgenden Befehl aus.
 
 ~~~
-php artisan exment:resetpassword --email=foobar@test.com --password=P@ssw0rd!
+php artisan exment:resetpassword --email=user@example.com --password=P@ssw0rd!
 ~~~
 
-- Dieser Befehl setzt für den Benutzer mit der E-Mail-Adresse "foobar@test.com" das Passwort "P@ssw0rd!".
+- Dieser Befehl setzt für den Benutzer mit der E-Mail-Adresse `user@example.com` das Passwort `P@ssw0rd!`.
+- Ein im Befehl angegebenes Passwort kann im Befehlsverlauf des Servers stehen bleiben. Wenn Sie das nicht möchten, verwenden Sie `--random=1` (siehe unten).
 
 
 ### Argumente des Befehls
@@ -142,8 +143,8 @@ php artisan exment:resetpassword --id=1 --password=P@ssw0rd!
 # Beispiel: dem Benutzer mit dem Benutzercode "user1" ein zufälliges Passwort setzen und per E-Mail senden
 php artisan exment:resetpassword --user_code=user1 --random=1 --send=1
 
-# Beispiel: dem Benutzer mit der E-Mail-Adresse "foobar@test.com" ein zufälliges Passwort setzen
-php artisan exment:resetpassword --email=foobar@test.com --random=1
+# Beispiel: dem Benutzer mit der E-Mail-Adresse "user@example.com" ein zufälliges Passwort setzen
+php artisan exment:resetpassword --email=user@example.com --random=1
 Das Passwort wurde zurückgesetzt. Neues Passwort: XXXXXXXXXX #Das geänderte Passwort wird in der Konsole ausgegeben
 ~~~
 

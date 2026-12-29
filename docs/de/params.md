@@ -124,12 +124,12 @@ Nur verwendbar, wenn jemand angemeldet ist. Bei Benachrichtigungen durch einen B
 | ${login_user:(Spaltenname)} | Der Wert der angegebenen Spalte des angemeldeten Benutzers wird gesetzt |
 
 #### Zurücksetzen des Passworts
-Nur beim Versand der E-Mail zum Zurücksetzen des Passworts verwendbar.
+Verwendbar in den E-Mails, die Benutzer über ihr Passwort informieren. In welcher E-Mail ein Element verwendbar ist, ist unterschiedlich.
 
 | Element | Beschreibung |
 | ---- | ---- |
-| ${system:password_reset_url} | URL des Systems zum Zurücksetzen des Passworts |
-| ${user:password} | Anmeldepasswort des Benutzers, an den die E-Mail geht |
+| ${system:password_reset_url} | URL des Systems zum Zurücksetzen des Passworts (nur in der E-Mail, wenn Benutzer ihr Passwort selbst zurücksetzen) |
+| ${user:password} | Anmeldepasswort des Benutzers, an den die E-Mail geht (nur in der Mitteilung an neue Benutzer und in der E-Mail, wenn ein Administrator das Passwort zurücksetzt) |
 
 #### Öffentliches Formular
 Nur in Benachrichtigungen des öffentlichen Formulars verwendbar.

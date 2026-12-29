@@ -56,6 +56,8 @@ Làm một trong hai việc sau có thể giải quyết được.
 Hãy tạo swap (vùng dùng đĩa thay cho bộ nhớ khi thiếu bộ nhớ) bằng các lệnh sau, rồi cài đặt hoặc cập nhật lại.  
 ※Tùy môi trường, hãy thêm "sudo" vào đầu lệnh.
 
+Ví dụ này tạo một tệp 4 GB. Trước tiên hãy kiểm tra dung lượng trống bằng `df -h` và swap hiện tại bằng `swapon --show`. Nếu đã có `/swapfile`, đừng chạy các lệnh này. Khi khởi động lại máy chủ, swap này sẽ bị tắt. Để tiếp tục dùng, hãy thêm dòng `/swapfile none swap sw 0 0` vào `/etc/fstab`.
+
 ~~~
 dd if=/dev/zero of=/swapfile bs=2M count=2048
 chmod 600 /swapfile
@@ -160,14 +162,21 @@ Khi chạy lệnh composer update, có thể xảy ra lỗi như sau.
 
 #### Trong trường hợp này, hãy tắt việc dùng API bằng các lệnh sau rồi tạo key của Laravel.
 
-```
-# Tắt việc dùng API.
+1. Trong cơ sở dữ liệu, chạy câu SQL sau (tắt việc dùng API).
+
+```sql
 UPDATE `systems` SET `system_value` = '0' WHERE `systems`.`system_name` = 'api_available';
+```
 
-# Tạo key của Laravel
-php artisan passport:keys	
+2. Trong thư mục của Exment, chạy lệnh sau (tạo key của Laravel).
 
-# Bật việc dùng API.
+```
+php artisan passport:keys
+```
+
+3. Trong cơ sở dữ liệu, chạy câu SQL sau (bật việc dùng API).
+
+```sql
 UPDATE `systems` SET `system_value` = '1' WHERE `systems`.`system_name` = 'api_available';
 ```
 
@@ -190,8 +199,8 @@ Khi chạy batch cập nhật hoặc lệnh composer require, có thể hiển t
 Trong trường hợp này, hãy bật extension của PHP (php extension) được hiển thị.
 #### Với Linux
 ~~~
-# Ubuntu server
-sudo apt-get install php8.2-gd php8.2-zip
+# Ubuntu server (theo phiên bản PHP đang dùng; ví dụ: PHP 8.3)
+sudo apt-get install php8.3-gd php8.3-zip
 
 # Centos server
 sudo yum install gd gd-devel php-gd php-pecl-zip.x86_64
@@ -222,7 +231,7 @@ extension=zip
 
 
 
-### Sau lần cài đặt đầu tiên, khi truy cập màn hình quản trị thì xảy ra lỗi "SQLSTATE[HY000][202] Permission denied"
+### Sau lần cài đặt đầu tiên, khi truy cập màn hình quản trị thì xảy ra lỗi "SQLSTATE[HY000][2002] Permission denied"
 Khi Apache truy cập MySQL, có thể cần thiết lập SELinux (chức năng bảo mật của Linux).  
 Khi gặp lỗi này, hãy chạy lệnh sau.
 
@@ -321,19 +330,6 @@ EXMENT_MYSQL_BIN_DIR=/usr/bin
 ```
 ※Nếu đặt đường dẫn trong dấu ngoặc kép như "EXMENT_MYSQL_BIN_DIR="C:\MySQL\bin"", ở một số môi trường có thể không được nhận đúng. Khuyến nghị ghi nguyên như "EXMENT_MYSQL_BIN_DIR=C:\MySQL\bin".
 
-#### Thêm "safe_mode=Off" vào php.ini
-※safe_mode là thiết lập đã bị bỏ ở PHP 5.4. Với Exment hiện tại (PHP 8.2 trở lên), không cần bước này. Chỉ kiểm tra nếu bạn đang dùng môi trường cũ.  
-
-Để chạy lệnh mysql và lệnh mysqldump từ máy chủ, cần đặt safe_mode thành Off.  
-Hãy thực hiện nội dung sau.
-
-- Mở tệp php.ini.
-- Thêm nội dung sau.
-
-```
-safe_mode=Off
-```
-
 ## Khác
 ### Gửi lượng lớn mục nhập thất bại
 Hiện nay, ở một số màn hình thiết lập, nếu 1 màn hình có rất nhiều mục nhập thì có thể không hoạt động bình thường.
@@ -346,6 +342,22 @@ Hiện đã xác nhận việc này dễ xảy ra ở các chức năng sau.
 - Ở cài đặt sử dụng quy trình làm việc, khi số bảng và số quy trình làm việc nhiều
 - Ở màn hình cài đặt biểu mẫu tùy chỉnh, khi số mục cột cần lưu rất nhiều
 - Ở màn hình nhập dữ liệu tùy chỉnh, khi số mục rất nhiều
+
+## Các bước cho phiên bản cũ
+Các bước này dành cho môi trường cũ. Exment hiện tại không cần.
+
+### Thêm "safe_mode=Off" vào php.ini
+※safe_mode là thiết lập đã bị bỏ ở PHP 5.4. Với Exment hiện tại (PHP 8.2 trở lên), không cần bước này. Chỉ kiểm tra nếu bạn đang dùng môi trường cũ.  
+
+Để chạy lệnh mysql và lệnh mysqldump từ máy chủ, cần đặt safe_mode thành Off.  
+Hãy thực hiện nội dung sau.
+
+- Mở tệp php.ini.
+- Thêm nội dung sau.
+
+```
+safe_mode=Off
+```
 
 ### Xuất hình ảnh thất bại khi xuất tài liệu dùng Excel làm mẫu
 Với chức năng plugin của Exment (xuất tài liệu hoặc xuất), khi xuất tài liệu bằng mẫu Excel có chứa hình ảnh, tệp được tạo có thể không có hình ảnh.  

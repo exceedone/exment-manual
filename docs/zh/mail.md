@@ -34,7 +34,8 @@ http(s)://(Exment的URL)/data/mail_template
 ### 删除
 想删除模板时，请点击相应行的［删除］链接。  
 ![通知模板画面](../img/mail/mail_delete.png)
-**<span style="color: red; ">※但是，已经在通知画面设置的模板不能删除。</span>**
+**<span style="color: red; ">※但是，已经在通知画面设置的模板不能删除。</span>**  
+Exment 自身使用的模板（重置密码、工作流通知等）也不能删除。
 
 ## 附件与自定义附件
 用邮件通知时，可以把设置在通知模板中的文件作为附件发送。  

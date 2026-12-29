@@ -209,14 +209,18 @@ Se pasa a la pantalla de edición, donde puede cambiar la configuración.
 
 
 ## Eliminar
+<span class="red bold">Al eliminar una tabla, se eliminan también todos sus datos, incluidos los que están en la papelera. No se pueden recuperar desde la pantalla.</span> También se eliminan los formularios, las vistas, las notificaciones y los elementos de menú de la tabla.
+
+Antes de eliminarla, guarde los datos con la [exportación](/es/data_import_export) y haga una [copia de seguridad](/es/backup). Puede recuperar la tabla restaurando la copia, pero entonces no solo esa tabla, sino todo el sitio, vuelve al estado del momento de la copia.
+
 - Si quiere eliminar una tabla, primero abra la pantalla de edición con los mismos pasos de «Editar», más arriba.
 
 - Después, pulse el botón [Eliminar], arriba a la derecha de la pantalla de edición.  
 
 ![Pantalla de tablas personalizadas](../img/table/table_delete.png)  
 
-- Aparece una pantalla de confirmación como la de la imagen de abajo. Al escribir delete me en el área de texto y pulsar el botón [Confirmar], la tabla se elimina.  
-**<span style="color: red; ">※Sin embargo, los siguientes tipos de tablas no se pueden eliminar.<br />- Tablas instaladas por el sistema<br />- Tablas configuradas como hijas en una relación</span>**
+- Aparece una pantalla de confirmación como la de la imagen de abajo. Compruebe que es la tabla correcta. Al escribir `delete me` en el área de texto y pulsar el botón [Confirmar], la tabla se elimina.  
+**<span style="color: red; ">※Sin embargo, los siguientes tipos de tablas no se pueden eliminar.<br />- Tablas instaladas por el sistema<br />- Tablas configuradas como padre en una relación<br />- Tablas a las que hace referencia una columna de otra tabla</span>**
 
 ![Pantalla de tablas personalizadas](../img/table/table_delete2.png)
 
@@ -372,6 +376,8 @@ Si cambia la configuración, al actualizar el dato se pueden quitar del uso comp
 Para ello, ponga en YES «Sincronizar la configuración de uso compartido automático al actualizar», en la configuración de opciones.
 
 ![Pantalla de tablas personalizadas](../img/table/table_extended_share7.png)
+
+Con YES, al actualizar el dato también se quitan del uso compartido las personas con las que lo compartió a mano. Este ajuste funciona cuando en «Configuración de uso compartido automático de datos» hay al menos una fila con el desencadenador «Al actualizar». No se quitan el usuario que actualiza ni sus organizaciones.
 
 
 ### Impedir la ejecución desde la pantalla

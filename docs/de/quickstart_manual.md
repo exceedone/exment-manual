@@ -51,26 +51,29 @@ composer config audit.ignore PKSA-2q83-1815-s24b
 | DB_CONNECTION | Der Wert hängt davon ab, ob Ihre Datenbank MySQL, MariaDB oder SQL Server ist |
 | Präfix der Tabellennamen (DB_PREFIX) | Kann nicht verwendet werden. Lassen Sie es leer, auch `prefix` in `config/database.php` |
 | APP_TIMEZONE, APP_LOCALE | Sprache und Zeitzone. Tragen Sie die Werte vor der Installation ein |
+| APP_ENV, APP_DEBUG | Für eine Website im echten Betrieb (Produktion) setzen Sie `APP_ENV=production` und `APP_DEBUG=false`. Mit `APP_DEBUG=true` werden bei einem Fehler die Einzelheiten auf dem Bildschirm angezeigt |
 | SESSION_DRIVER, CACHE_STORE, QUEUE_CONNECTION | Einstellungen für Sitzung, Cache und Warteschlange. Ändern Sie sie auf die Werte unten (den Grund lesen Sie gleich darunter) |
 
 - In Laravel12 ist der Anfangswert für Sitzung, Cache und Warteschlange „database“. Wenn das so bleibt, erscheint ein Fehler, sobald Sie vor der Installation den Bildschirm öffnen. Außerdem bleiben Benachrichtigungen wie der E-Mail-Versand in der Warteschlange liegen und werden nicht ausgeführt.
 - Ändern Sie die Werte wie unten, damit das Verhalten gleich ist wie bei v6.x oder älter (Laravel10). Wenn Sie die Warteschlange verwenden, lesen Sie bitte unter [Verzögerte Ausführung der Benachrichtigungen](/de/additional_queue) nach.
+- Das folgende Beispiel gilt für MySQL. Passen Sie `APP_URL` und die Werte, die mit `DB_` beginnen, an Ihre Umgebung an. Wenn `.env` schon eine Zeile mit demselben Namen enthält, ändern Sie diese Zeile (beginnt sie mit `#`, entfernen Sie das `#`).
 
 ~~~
 # Ab hier: erforderliche Einträge --------------------
 #Grundeinstellungen
 APP_URL=http://XXXX.com #URL, unter der die Website aufgerufen wird. "admin" ist nicht nötig
 
+# Einstellungen für die Produktion. Einzelheiten zu Fehlern werden nicht auf dem Bildschirm angezeigt
+APP_ENV=production
+APP_DEBUG=false
+
 # Einstellungswerte der Datenbank ändern
-# Bei MySQL der folgende Wert (das ist der Standardwert)
+# Schreiben Sie nur eine Zeile DB_CONNECTION.
+# mysql für MySQL, mariadb für MariaDB, sqlsrv für SQL Server
 DB_CONNECTION=mysql
-# Bei MariaDB auf den folgenden Wert ändern
-DB_CONNECTION=mariadb
-# Bei SQL Server auf den folgenden Wert ändern
-DB_CONNECTION=sqlsrv
 
 DB_HOST=127.0.0.1 #Hostname der Datenbank
-DB_PORT=3306 #Portnummer der Datenbank
+DB_PORT=3306 #Portnummer der Datenbank (Standardwert bei SQL Server: 1433)
 DB_DATABASE=homestead #Name der Datenbank für Exment
 DB_USERNAME=homestead #Benutzername der Datenbank für Exment
 DB_PASSWORD=secret #Passwort der Datenbank für Exment
@@ -87,8 +90,8 @@ QUEUE_CONNECTION=sync
 
 # Ab hier: optionale Einträge --------------------
 
-# Bei https-Verbindung hinzufügen
-ADMIN_HTTPS=true
+# Bei https-Verbindung das "# " am Anfang der nächsten Zeile entfernen
+# ADMIN_HTTPS=true
 
 # Rechenaufwand (Anzahl der Runden) für das Hashen der Passwörter (bcrypt). Optional, der Standardwert ist 12.
 # OWASP empfiehlt 10 oder mehr. Nur einstellen, wenn Sie den Standardwert ändern möchten.

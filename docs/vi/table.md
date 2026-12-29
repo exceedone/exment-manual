@@ -209,14 +209,18 @@ Màn hình chuyển sang màn hình chỉnh sửa, và bạn đổi được thi
 
 
 ## Xóa
+<span class="red bold">Khi xóa bảng, toàn bộ dữ liệu trong bảng, kể cả dữ liệu trong thùng rác, cũng bị xóa. Không thể khôi phục từ màn hình.</span> Form, view, thông báo và mục menu của bảng đó cũng bị xóa.
+
+Trước khi xóa, hãy lưu dữ liệu bằng [xuất dữ liệu](/vi/data_import_export) và tạo [bản sao lưu](/vi/backup). Bạn có thể lấy lại bảng bằng cách khôi phục bản sao lưu, nhưng khi đó không chỉ bảng này mà toàn bộ trang sẽ trở về trạng thái lúc sao lưu.
+
 - Khi muốn xóa bảng, trước tiên hãy mở màn hình chỉnh sửa theo cùng các bước như mục "Chỉnh sửa" ở trên.
 
 - Tiếp theo, hãy bấm nút [Xóa] ở góc trên bên phải của màn hình chỉnh sửa.  
 
 ![Màn hình bảng tùy chỉnh](../img/table/table_delete.png)  
 
-- Màn hình xác nhận như hình dưới đây hiện ra. Nhập delete me vào ô văn bản rồi bấm nút [Xác nhận] thì bảng bị xóa.  
-**<span style="color: red; ">※Tuy nhiên, không xóa được các loại bảng sau.<br />・Bảng được hệ thống cài đặt sẵn<br />・Bảng đang được đặt làm bảng con trong quan hệ (relation)</span>**
+- Màn hình xác nhận như hình dưới đây hiện ra. Hãy kiểm tra xem có đúng bảng cần xóa không. Nhập `delete me` vào ô văn bản rồi bấm nút [Xác nhận] thì bảng bị xóa.  
+**<span style="color: red; ">※Tuy nhiên, không xóa được các loại bảng sau.<br />・Bảng được hệ thống cài đặt sẵn<br />・Bảng đang được đặt làm bảng cha trong quan hệ (relation)<br />・Bảng đang được cột của bảng khác tham chiếu</span>**
 
 ![Màn hình bảng tùy chỉnh](../img/table/table_delete2.png)
 
@@ -372,6 +376,8 @@ Khi đổi thiết lập, lúc cập nhật dữ liệu, bạn bỏ được kh�
 Để làm vậy, hãy đặt "Đồng bộ cài đặt tự động chia sẻ dữ liệu khi cập nhật" ở phần thiết lập tùy chọn là YES.
 
 ![Màn hình bảng tùy chỉnh](../img/table/table_extended_share7.png)
+
+Khi đặt YES, những người mà bạn đã chia sẻ thủ công cũng bị bỏ khỏi phần chia sẻ khi cập nhật dữ liệu. Thiết lập này có tác dụng khi "Cài đặt tự động chia sẻ dữ liệu" có ít nhất một dòng có thời điểm kích hoạt là "Khi cập nhật". Người dùng đã cập nhật và các tổ chức của người đó không bị bỏ.
 
 
 ### Thiết lập không cho phép thực hiện từ màn hình

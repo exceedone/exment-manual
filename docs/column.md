@@ -85,6 +85,10 @@ When you want to change a column, press the [Edit] link of its row.
 ![Custom column screen](img/column/column_edit.png)
 
 ## Delete
+<span class="red bold">When you delete a column, the values entered in it are deleted from all the data. They cannot be restored from the screen.</span> The column in forms and views, and the settings that use it, such as the conditions, sort order and totals of views, are deleted as well.
+
+Before you delete it, save the data with [export](/data_import_export) and take a [backup](/backup). Also check that the column is not used in calculation formulas, notifications and so on.
+
 When you want to delete a column, press the [Delete] link of its row.  
 ![Custom column screen](img/column/column_delete.png)
 **<span style="color: red; ">Note: however, the columns installed by the system cannot be deleted.</span>**
@@ -412,7 +416,9 @@ An encrypted column cannot be used for a partial search, sorting, totals, charts
 - **To change a value, enter the whole new value.** A masked value that is not the masked form of the value there now (such as `****0000`) makes that row an error.
 
 ### Rotating the key
-Make a new key with `exment:data-key generate`, put it first in `DATA_ENCRYPTION_KEYS`, and run `php artisan exment:data-key rotate`: the values of the old keys are encrypted again with it. `php artisan exment:data-key status` shows how many values each key has. Remove an old key only when it has 0.
+Make a new key with `exment:data-key generate`, put it first in `DATA_ENCRYPTION_KEYS`, and run `php artisan exment:data-key rotate`: the values of the old keys are encrypted again with it. `php artisan exment:data-key status` shows how many values each key has. Remove an old key only when it has 0. However, to restore a backup made earlier, you also need the old key of that time (put the current key first in `DATA_ENCRYPTION_KEYS`, and the old key after it). A backup does not contain the keys. While you keep older backups, keep the old key in a separate safe place.
+
+**Before you remove the old key:** The secrets of two-step authentication, login settings, notifications, share links and others are encrypted with the same keys. `data-key status` does not count them, so the old key may still be needed even at 0. Make a [backup](/backup), and run `php artisan exment:app-key migrate`. Check that "to move", "not read" and "failed" of `php artisan exment:app-key status` are all 0 and that `php artisan exment:data-key status` shows 0 values for the old key. Then remove the old key.
 
 Run the `rotate` command in [maintenance mode](/maintenance) too, while nobody saves records: what is saved while it runs may be replaced by the former value.
 
@@ -431,17 +437,20 @@ When the custom column type is "One-Line Text", what is entered can be checked w
 
 #### Regular expression example
 ~~~
-# Phone number  
-^0\d{2,3}-\d{1,4}-\d{4}$
+# Phone number (with hyphens, e.g. 03-1234-5678, 090-1234-5678, 0120-000-000)
+^0\d{1,4}-\d{1,4}-\d{3,4}$
+
+# Phone number (without hyphens, e.g. 0312345678, 09012345678)
+^0\d{9,10}$
 
 # Postal code  
 ^\d{3}-\d{4}$
 
 # Hiragana only
-^[ぁ-ん]+$
+^[ぁ-んー]+$
 
 # Katakana only
-^[ァ-ヴ]+$
+^[ァ-ヴー]+$
 ~~~
 
 
@@ -505,7 +514,7 @@ Note: we recommend putting in variables with the buttons in the right column of 
 | ${value:(column name)} | ${value:mitsumori_zeigaku} | Another value in the same table is set.<br />(Example: when the quotation amount ${value:mitsumori_zeigaku} is written for the quotation detail table, the value entered in the item "Quotation amount" is set)  |
 | ${select_table:(column name).(column name of the referenced table)} | ${select_table:client.client_shikiri} | For the column types "Select (From Table)", "User" and "Organization" in the same table, the value of a column of the referenced data is set.<br />(Example: when the "Contract information (contract)" table has a "Customer (client)" column that refers to the "Customer information (client)" table, with ${select_table:client.client_shikiri} the value entered in the customer wholesale rate (client_shikiri) of the "Customer information (client)" table is set)  |
 | ${parent:(column name)} | ${parent:mitsumori_value} | Another value of the parent table is set.<br />(Example: when the quotation table and the quotation detail table have a 1:n relation, and the quotation amount of the parent table column ${parent:mitsumori_value} is written for a column of the quotation detail table, the value of the column "Quotation amount" entered in the parent data "Quotation amount" is set)  |
-| ${sum:(child table name).(column name of the child table)} | ${sum:mitsumori_detail.mitsumori_zeigaku} | When there is a 1:n relation and the form enters parent and child data at the same time, the total of the values of the given column of the child table is set.<br />(Example: when the quotation table and the quotation detail table have a 1:n relation, and the quotation detail amount of the child table column ${sum:mitsumori_detail:mitsumori_zeigaku} is written for a column of the quotation table, the total of the values entered in the child data "Quotation amount" over all data is set)  |
+| ${sum:(child table name).(column name of the child table)} | ${sum:mitsumori_detail.mitsumori_zeigaku} | When there is a 1:n relation and the form enters parent and child data at the same time, the total of the values of the given column of the child table is set.<br />(Example: when the quotation table and the quotation detail table have a 1:n relation, and the quotation detail amount of the child table column ${sum:mitsumori_detail.mitsumori_zeigaku} is written for a column of the quotation table, the total of the values entered in the child data "Quotation amount" over all data is set)  |
 | ${count:(child table name)} | ${count:mitsumori_detail} | When there is a 1:n relation and the form enters parent and child data at the same time, the number of data of the child table is set.<br />(Example: when the quotation table and the quotation detail table have a 1:n relation, the number of data of the child table is set)  |
 
 

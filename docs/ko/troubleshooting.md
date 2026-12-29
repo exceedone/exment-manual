@@ -56,6 +56,8 @@ Fatal error: Allowed memory size of XXXXXXXX bytes exhausted
 다음 명령으로 swap(메모리가 부족할 때 디스크를 메모리 대신 쓰는 영역)을 만든 다음, 다시 설치나 업데이트를 하십시오.  
 ※ 환경에 따라 명령 앞에 "sudo"를 추가하십시오.
 
+이 예에서는 4 GB의 파일을 만듭니다. 먼저 `df -h` 로 빈 용량을, `swapon --show` 로 지금의 swap을 확인하십시오. `/swapfile` 이 이미 있을 때는 이 명령을 실행하지 마십시오. 서버를 다시 시작하면 이 swap은 해제됩니다. 계속 사용하려면 `/etc/fstab` 에 `/swapfile none swap sw 0 0` 행을 추가하십시오.
+
 ~~~
 dd if=/dev/zero of=/swapfile bs=2M count=2048
 chmod 600 /swapfile
@@ -160,14 +162,21 @@ composer update 명령을 실행했을 때 다음과 같은 오류가 날 수 �
 
 #### 이 경우, 다음 명령으로 API 사용을 비활성화한 다음 Laravel의 키를 만드십시오.
 
-```
-# API 사용을 비활성화한다.
+1. 데이터베이스에서 다음 SQL을 실행합니다(API 사용을 비활성화).
+
+```sql
 UPDATE `systems` SET `system_value` = '0' WHERE `systems`.`system_name` = 'api_available';
+```
 
-# Laravel의 키를 만든다
-php artisan passport:keys	
+2. Exment 폴더에서 다음 명령을 실행합니다(Laravel의 키를 만들기).
 
-# API 사용을 활성화한다.
+```
+php artisan passport:keys
+```
+
+3. 데이터베이스에서 다음 SQL을 실행합니다(API 사용을 활성화).
+
+```sql
 UPDATE `systems` SET `system_value` = '1' WHERE `systems`.`system_name` = 'api_available';
 ```
 
@@ -190,8 +199,8 @@ UPDATE `systems` SET `system_value` = '1' WHERE `systems`.`system_name` = 'api_a
 이 경우, 표시된 PHP의 확장 기능(php extension)을 활성화하십시오.
 #### Linux의 경우
 ~~~
-# Ubuntu server
-sudo apt-get install php8.2-gd php8.2-zip
+# Ubuntu server (사용 중인 PHP 버전에 맞추십시오. 예: PHP 8.3)
+sudo apt-get install php8.3-gd php8.3-zip
 
 # Centos server
 sudo yum install gd gd-devel php-gd php-pecl-zip.x86_64
@@ -222,7 +231,7 @@ extension=zip
 
 
 
-### 처음 설치한 후 관리 화면에 접속할 때 "SQLSTATE[HY000][202] Permission denied" 오류가 발생한다
+### 처음 설치한 후 관리 화면에 접속할 때 "SQLSTATE[HY000][2002] Permission denied" 오류가 발생한다
 Apache에서 MySQL에 접속할 때, SELinux(Linux의 보안 기능)의 설정이 필요할 수 있습니다.  
 이 오류가 나면 다음 명령을 실행하십시오.
 
@@ -321,19 +330,6 @@ EXMENT_MYSQL_BIN_DIR=/usr/bin
 ```
 ※ "EXMENT_MYSQL_BIN_DIR="C:\MySQL\bin""처럼 경로를 큰따옴표로 감싸면 일부 환경에서 올바르게 인식되지 않을 수 있습니다. "EXMENT_MYSQL_BIN_DIR=C:\MySQL\bin"처럼 그대로 적는 것을 권장합니다.
 
-#### php.ini에 "safe_mode=Off"를 추가한다
-※ safe_mode는 PHP 5.4에서 없어진 설정입니다. 현재의 Exment(PHP 8.2 이상)에서는 이 절차가 필요 없습니다. 오래된 환경을 사용하는 경우에만 확인하십시오.  
-
-mysql 명령·mysqldump 명령을 서버에서 실행하기 위해 safe_mode를 Off로 해야 합니다.  
-다음 내용을 실행하십시오.
-
-- php.ini 파일을 연다.
-- 다음 내용을 추가한다.
-
-```
-safe_mode=Off
-```
-
 ## 기타
 ### 대량의 입력 항목 전송에 실패한다
 현재 일부 설정 화면에서, 한 화면에 입력 항목이 매우 많으면 정상적으로 동작하지 않을 수 있습니다.
@@ -346,6 +342,22 @@ safe_mode=Off
 - 워크플로 이용 설정에서 테이블 수·워크플로 수가 많을 때
 - 사용자 정의 폼 설정 화면에서 등록하는 열 항목의 건수가 매우 많은 경우
 - 사용자 정의 데이터 입력 화면에서 항목의 건수가 매우 많은 경우
+
+## 오래된 버전의 절차
+오래된 환경을 사용하는 분을 위한 절차입니다. 현재의 Exment에서는 필요 없습니다.
+
+### php.ini에 "safe_mode=Off"를 추가한다
+※ safe_mode는 PHP 5.4에서 없어진 설정입니다. 현재의 Exment(PHP 8.2 이상)에서는 이 절차가 필요 없습니다. 오래된 환경을 사용하는 경우에만 확인하십시오.  
+
+mysql 명령·mysqldump 명령을 서버에서 실행하기 위해 safe_mode를 Off로 해야 합니다.  
+다음 내용을 실행하십시오.
+
+- php.ini 파일을 연다.
+- 다음 내용을 추가한다.
+
+```
+safe_mode=Off
+```
 
 ### Excel을 템플릿으로 한 문서 출력에서 이미지 출력에 실패한다
 Exment의 플러그인(문서 출력 또는 내보내기) 기능에서 이미지가 들어 있는 Excel 템플릿을 사용하여 문서를 출력하면, 만들어진 파일에 이미지가 들어가지 않을 수 있습니다.  

@@ -131,6 +131,8 @@ Doing one of the following may solve it.
 Create swap (an area that uses the disk in place of memory when memory runs short) with the following commands, and then install or update again.  
 ※Add "sudo" to the beginning of the commands, depending on your environment.
 
+This example makes a 4 GB file. First check the free space with `df -h`, and the current swap with `swapon --show`. If `/swapfile` already exists, do not run these commands. The swap is turned off when the server restarts. To keep using it, add the line `/swapfile none swap sw 0 0` to `/etc/fstab`.
+
 ~~~
 dd if=/dev/zero of=/swapfile bs=2M count=2048
 chmod 600 /swapfile
@@ -235,14 +237,21 @@ When you run the composer update command, the following error may occur.
 
 #### In this case, please disable the use of the API and then create a Laravel key with the following command.
 
-```
-# Disable the use of the API.
+1. In the database, run the following SQL (disable the use of the API).
+
+```sql
 UPDATE `systems` SET `system_value` = '0' WHERE `systems`.`system_name` = 'api_available';
+```
 
-# Create the Laravel keys
-php artisan passport:keys	
+2. In the Exment folder, run the following command (create the Laravel keys).
 
-# Enable the use of the API.
+```
+php artisan passport:keys
+```
+
+3. In the database, run the following SQL (enable the use of the API).
+
+```sql
 UPDATE `systems` SET `system_value` = '1' WHERE `systems`.`system_name` = 'api_available';
 ```
 
@@ -265,8 +274,8 @@ When you run the update batch or the composer require command, the following may
 In this case, enable the PHP extension that is displayed.
 #### For Linux
 ~~~
-# Ubuntu server
-sudo apt-get install php8.2-gd php8.2-zip
+# Ubuntu server (match the version of PHP in use; for example, PHP 8.3)
+sudo apt-get install php8.3-gd php8.3-zip
 
 # Centos server
 sudo yum install gd gd-devel php-gd php-pecl-zip.x86_64
@@ -297,7 +306,7 @@ extension=zip
 
 
 
-### After the initial installation, when accessing the management screen, a "SQLSTATE [HY000] [202] Permission denied" error occurs.
+### After the initial installation, when accessing the management screen, a "SQLSTATE [HY000] [2002] Permission denied" error occurs.
 To access MySQL from Apache, a setting of SELinux (a security feature of Linux) may be required.  
 When this error occurs, run the following command.
 
@@ -398,19 +407,6 @@ EXMENT_MYSQL_BIN_DIR=/usr/bin
 ```
 ※If the path is enclosed in double quotes, like `EXMENT_MYSQL_BIN_DIR="C:\MySQL\bin"`, it may not be recognized correctly in some environments. We recommend writing it as it is, like `EXMENT_MYSQL_BIN_DIR=C:\MySQL\bin`.
 
-#### Add "safe_mode = Off" in php.ini
-※safe_mode is a setting that was removed in PHP 5.4. The current Exment (PHP 8.2 or higher) does not need this step. Check it only if you use an old environment.  
-
-To run the mysql command and the mysqldump command from the server, safe_mode has to be Off.  
-Please do the following.
-
-- Open the php.ini file.
-- Add the following.
-
-```
-safe_mode=Off
-```
-
 ## Others
 ### Sending a large number of input items fails
 At present, some setting screens may not work correctly when one screen has a very large number of input items.
@@ -427,6 +423,22 @@ At present, we have confirmed that it happens easily in the following functions.
 ### Some files are not saved when more than 20 files are attached at once
 - Cause: the default of the PHP setting "max_file_uploads" (the number of files that can be sent at one time) is 20. When one save sends more than 20 files, PHP does not take the files from the 21st on, and they are not saved.
 - What to do: [change the PHP settings](/additional_php_ini) and make `max_file_uploads` larger (for example 100), or save the files in groups of 20 or fewer.
+
+## Steps for old versions
+These steps are for old environments. The current Exment does not need them.
+
+### Add "safe_mode = Off" in php.ini
+※safe_mode is a setting that was removed in PHP 5.4. The current Exment (PHP 8.2 or higher) does not need this step. Check it only if you use an old environment.  
+
+To run the mysql command and the mysqldump command from the server, safe_mode has to be Off.  
+Please do the following.
+
+- Open the php.ini file.
+- Add the following.
+
+```
+safe_mode=Off
+```
 
 ### Image output fails in document output using Excel as a template
 When you output a document with the Exment plugin function (document output or export) using an Excel template that contains an image, the image may be missing from the created file.  

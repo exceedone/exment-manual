@@ -107,6 +107,11 @@ HTTP 请求的查询字符串，或 POST 的值。
         // LINE Messaging API 的频道信息
         'system_line_channel_token',
         'system_line_channel_secret',
+        // Teams（工作流）的 URL
+        'system_teams_workflow_url',
+        'system_teams_workflow_url_new',
+        // 使用 OAuth 2.0 发送邮件的密钥
+        'system_mail_oauth_client_secret',
         // 插件的数据库连接密码
         'custom_password',
         // 插件（CRUD 页面）的认证信息
@@ -116,6 +121,8 @@ HTTP 请求的查询字符串，或 POST 的值。
 
     // 只在特定页面、API 中掩码的项目名
     'mask_columns_by_uri' => [
+        // 使用 OAuth 2.0 发送邮件的连接页面
+        'mail_oauth_setting/*' => ['code', 'state'],
         // API 设置页面
         'api_setting*' => ['id', 'secret', 'client_api_key'],
         // OAuth 的令牌获取 API

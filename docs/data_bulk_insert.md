@@ -17,6 +17,8 @@ The flow is as follows.
 ## important point
 Bulk insert puts speed first. Therefore, please note the following points.
 
+- **Take a [backup](/backup) first.** Try with a file of only a few records, check the result on the screen, and then put in all the data.
+
 - **Even if the csv you made or the contents of the data have defects, detailed error checks are not done.** Check the files well when you make them. When a problem occurs, check by, for example, putting a part of the data in with the import from the screen.
 
 - "[Changing the method of specifying parent table data](/data_import_export?id=changing-the-method-of-specifying-parent-table-data)", which the [normal import](/data_import_export) can do, cannot be done with this function. Write the id in the column and import.
@@ -45,7 +47,7 @@ First, make the csv files for import.
 | value.(column name of the custom column) | The column name registered in the custom column setting. Be sure to put value. at the beginning |
 
 - Unless there is a particular reason, write only custom columns in the csv file (the other items are entered automatically).  
-- **Unlike the normal import, no update is done even if you specify the same id as existing data.**  
+- **Unlike the normal import, no update is done even if you specify the same id as existing data.** A row with the same id is skipped, and the existing data stays as it is. The number of skipped rows is not shown, so check the number of records when it is finished.  
 
 #### Sample file (client.csv)
 - A sample that puts data into the customer table (client). It enters the customer code (client_code) and the customer name (client_name), and, only for the third record, the deletion date and time (deleted_at) and the deleting user ID (deleted_user_id).  

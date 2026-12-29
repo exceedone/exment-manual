@@ -128,7 +128,7 @@ composer update
 php artisan exment:update
 ~~~
 
-**Để cập nhật mà vẫn ở dòng 7.2, 7.1 hoặc 7.0**, hãy chạy bốn dòng sau thay cho các lệnh ở trên (với 7.1 ghi `~7.1.0`, với 7.0 ghi `~7.0.0`). Tùy theo composer.json, chỉ riêng `composer update` cũng có thể đưa trang lên dòng mới hơn như 7.3.
+**Để cập nhật mà vẫn ở dòng 7.2, 7.1 hoặc 7.0, và để nâng từ 7.0 hoặc 7.1 lên 7.2**, hãy chạy bốn dòng sau thay cho các lệnh ở trên (để nâng lên 7.2, giữ nguyên `~7.2.0`; để ở lại 7.1 ghi `~7.1.0`, để ở lại 7.0 ghi `~7.0.0`). Tùy theo composer.json, chỉ riêng `composer update` cũng có thể đưa trang lên dòng mới hơn như 7.3.
 
 ~~~
 composer require --no-update "exceedone/exment:~7.2.0"
@@ -144,12 +144,12 @@ php artisan exment:update
 **Trang đang ở 6.2** chạy ba dòng sau. Không thêm `-W`, và không dùng `composer update` mà không ghi tên gói.
 
 ~~~
-composer require --no-update "exceedone/exment:~6.2.0"
+composer require --no-update "exceedone/exment:~6.2.24"
 composer update exceedone/exment exceedone/laravel-admin
 php artisan exment:update
 ~~~
 
-- Trang mà composer.json vẫn còn `aacotroneo/laravel-saml2`: hãy dùng các bước dành cho các trang đó trong [ghi chú phát hành](/release_note) của v6.2.24 (tiếng Anh).
+- Trang mà composer.json vẫn còn `aacotroneo/laravel-saml2`: hãy dùng các bước dành cho các trang đó trong [ghi chú phát hành](/release_note) của phiên bản 6.2 mới nhất (tiếng Anh).
 - Trên trang chạy thật (APP_ENV=production) với Exment 6.2, `php artisan exment:update` hỏi "Are you sure you want to run this command?". Lựa chọn ban đầu là No: hãy nhấn y, thấy hiện "● Yes" rồi mới nhấn Enter. Nếu chỉ nhấn Enter, sẽ hiện "Command cancelled." và cơ sở dữ liệu không được cập nhật: khi đó hãy chạy lại. Khi không có terminal (ví dụ cron), lệnh không hỏi mà hiện "Command cancelled." và cơ sở dữ liệu không được cập nhật (mã kết thúc là 0). Khi đó, hãy chạy tiếp `php artisan migrate --force`.
 
 Trong mọi trường hợp, cuối cùng hãy kiểm tra hai điều: `php artisan migrate:status` không còn Pending (chỉ xem phiên bản thì không biết cơ sở dữ liệu đã được cập nhật hay chưa), và phiên bản do `composer show exceedone/exment` hiển thị. Nếu chưa phải là bản mới nhất của dòng đang dùng, hãy xem [ghi chú phát hành](/release_note) (tiếng Anh) của phiên bản đó.
@@ -170,7 +170,7 @@ Mỗi ngày kiểm tra xem có phiên bản mới không, nếu có thì chạy 
 - Cập nhật tự động chỉ lên được trong phạm vi của cập nhật thông thường. **Không vượt qua phiên bản major, ví dụ từ v6 lên v7**. Xem "[Số phiên bản và phạm vi cập nhật](/vi/update?id=Số-phiên-bản-và-phạm-vi-cập-nhật)" ở dưới.
 
 #### D. Thay bằng zip (khi không dùng được lệnh composer)
-Trang cài từ zip: trước tiên hãy sao lưu, rồi làm như sau (zip của dòng phiên bản hiện tại, ví dụ trang 6.2 dùng `exment_v6_2_23.zip`; xem [trang tải về](https://exment.net/download/)).
+Trang cài từ zip: trước tiên hãy sao lưu, rồi làm như sau (zip của dòng phiên bản hiện tại; trang 6.2 dùng zip 6.2 mới nhất; hãy chọn tệp ở hàng của dòng phiên bản đang dùng trên [trang tải về](https://exment.net/download/)).
 
 <span class="red bold">Không giải nén đè lên thư mục hiện tại, cũng không giải nén bên cạnh nó (tệp `.env` trong zip sẽ thay thiết lập cơ sở dữ liệu và `APP_KEY`; thư mục trong zip tên là `exment`, nên giải nén bên cạnh cũng sẽ ghi đè).</span>
 

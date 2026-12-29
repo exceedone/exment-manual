@@ -207,7 +207,8 @@ Einzelheiten stehen bei den Einstellungen auf der Seite [Sicherheitsabfrage](/de
 
 ## IP-Filter-Einstellungen
 Sie legen die IP-Adressen fest, deren Zugriff erlaubt ist: als feste IP (Beispiel: 12.3.5.6) oder als Bereich (Beispiel: 123.4.5.0/24).  
-Ohne Einstellung sind alle IP-Adressen erlaubt.
+Ohne Einstellung sind alle IP-Adressen erlaubt.  
+Prüfen Sie vor dem Speichern, ob die IP-Adresse Ihres Geräts in der Liste „Webseite“ steht. Fehlt sie, können auch Sie die Bildschirme nicht mehr öffnen. In diesem Fall schalten Sie den Filter aus, indem Sie auf dem Server `EXMENT_DISABLE_IP_FILTER=true` in die `.env` schreiben.
 Einzelheiten stehen unter [IP-Filter](/de/additional_ip_filter).
 
 

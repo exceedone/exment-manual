@@ -25,7 +25,7 @@ This page is for users who want an AI tool to search and read Exment data, and f
 
 ### Steps (Claude Code, Claude Desktop)
 1. Open "Settings" from the user menu at the top right, and click [API keys & MCP].
-2. Under "Make a key", choose "For MCP" in "What it can do", give a name and an end date, and click [Make].
+2. Under "Make a key", choose "Connect from AI (MCP)" in "What is it for?", give a name and an end date, and click [Make].
 3. The box "Use with an AI (MCP)" shows the settings with the key you just made (shown only now, like the key).
 4. Paste the settings into the AI tool.
    - **Claude Code**: run the command shown, in a terminal.
@@ -63,7 +63,7 @@ This page is for users who want an AI tool to search and read Exment data, and f
 | "The MCP server is not used on this site, or not by you" is shown | Is "MCP (connect from an AI)" on in Feature Management, with your role group chosen? |
 | The AI tool gets nothing back | Is "API Available" YES in the system setting? |
 | 401 comes back | Check the end date of the key, whether it was stopped, and the allowed IP addresses ([API keys](/api_key)) |
-| A tool says a scope is missing | Make the key again with "For MCP", or add the scope of that tool with "Choose" |
+| A tool says a scope is missing | Make the key again with "Connect from AI (MCP)", or add the scope of that tool with "Choose" |
 | The data you want does not come up | Can that user see that data on the screen? Is the table among the tables chosen for the key? |
 | Claude Desktop does not connect | Is Node.js installed? (It uses `npx`) |
 

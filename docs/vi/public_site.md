@@ -1,5 +1,9 @@
 # Xây dựng site cho người dùng
 
+> **Ví dụ này chỉ để giải thích cách xây dựng.** Nếu để nguyên, bất kỳ ai cũng có thể thêm dữ liệu, và thay đổi hoặc xóa dữ liệu có "Cờ hiển thị" là YES. Trước khi công khai, vui lòng thêm bước kiểm tra đăng nhập.
+
+> Nếu bạn đã xây dựng site dựa theo trang này, vui lòng kiểm tra xem các màn hình tạo, chỉnh sửa và xóa có chỉ dành cho người đã đăng nhập hay không, và site có chỉ hiển thị những dữ liệu được phép công khai hay không.
+
 Trang này dành cho người phát triển.  
 Trong Exment, bằng cách đổi endpoint (lối vào của URL), ngoài site của Exment, bạn có thể tạo site dành cho người dùng thông thường do người phát triển tự làm (site cho người dùng).
 
@@ -28,6 +32,7 @@ Site cho người dùng vẫn truy cập được sau khi đã cài đặt Exmen
 | "/" | Site cho người dùng |
 
 - Để đặt site cho người dùng ở "/", hãy đặt `ADMIN_ROUTE_PREFIX` trong `.env` thành "admin". Lý do: với bản cài đặt mới từ v7.2.1 trở lên, mặc định Exment nằm ở "/". Chi tiết vui lòng xem [Thay đổi hoặc xóa "admin" trong URL](/vi/additional_prefix).
+- Nếu trong `.env` có dòng `EXMENT_MANAGE_ROUTE_PREFIX`, khi mở "/" bạn sẽ được chuyển đến màn hình Exment. Để đặt site cho người dùng ở "/", hãy xóa dòng này rồi chạy `php artisan config:clear` và `php artisan route:clear`.
 
 ■ Endpoint "/"
 ![Màn hình xây dựng site cho người dùng](../ja/img/public_site/public_site2.png)
@@ -81,6 +86,9 @@ Tạo IndexController.php trong thư mục app/Http/Controllers và viết như 
 
 - CustomTable: Model tương ứng với "bảng tùy chỉnh" của Exment.
 - CustomTable::getEloquent('information')->getValueModel(): Model dùng cho dữ liệu của bảng trong Exment. Nó biểu thị từng dữ liệu người dùng đã nhập.
+- `publicItems()`: hàm chỉ lấy những dữ liệu được phép hiển thị. Hàm này được dùng ở mọi nơi: danh sách, chi tiết, chỉnh sửa, cập nhật và xóa.
+- `where('value->view_flg', '1')`: ví dụ về điều kiện chỉ lấy dữ liệu có "Cờ hiển thị" là YES. Hãy sửa điều kiện cho hợp với bảng của bạn, để chỉ những dữ liệu được phép hiển thị mới xuất hiện.
+- `withoutGlobalScope(CustomValueModelScope::class)`: Exment không trả dữ liệu cho người chưa đăng nhập. Để công khai dữ liệu, ở đây bước kiểm tra này được bỏ đi. **Khi bỏ, việc kiểm tra quyền cũng không còn.** Hãy luôn thêm điều kiện (`where`) cho những dữ liệu được phép hiển thị.
 
 ※ Về các cách viết controller khác, vui lòng xem [giải thích về controller của Laravel](https://laravel.com/docs/12.x/controllers).
 
@@ -92,12 +100,20 @@ namespace App\Http\Controllers;
 use Illuminate\Routing\Controller as BaseController;
 use Illuminate\Http\Request;
 use Exceedone\Exment\Model\CustomTable;
+use Exceedone\Exment\Model\CustomValueModelScope;
 
 class IndexController extends BaseController
 {
+    // chỉ lấy dữ liệu được phép hiển thị (cờ hiển thị là YES)
+    protected function publicItems(){
+        return CustomTable::getEloquent('information')->getValueModel()
+            ->withoutGlobalScope(CustomValueModelScope::class)
+            ->where('value->view_flg', '1');
+    }
+
     //Màn hình danh sách
     public function index(Request $request){
-        $items = CustomTable::getEloquent('information')->getValueModel()->get();
+        $items = $this->publicItems()->get();
         return view('index', [
             'items' => $items,
         ]);
@@ -180,7 +196,7 @@ Tạo index.blade.php trong resources/views và viết như sau.
         @foreach($items as $item)
             <tr>
                 <td>{{$item->id}}</td>
-                <td>{{$item->getValue('title', 'html')}}</td>
+                <td>{{$item->getValue('title')}}</td>
                 <td>{{$item->created_at}}</td>
                 <td>{{$item->updated_at}}</td>
                 <td><a href="{{asset($item->id)}}">Chi tiết</a></td>
@@ -202,7 +218,8 @@ Nếu đã làm đúng đến đây, danh sách dữ liệu của bảng "Tin t�
 ![Màn hình xây dựng site cho người dùng](../ja/img/public_site/public_site5.png)
 
 #### Tạo màn hình chi tiết dữ liệu
-Tạo màn hình chi tiết dữ liệu. Viết thêm vào 3 tệp sau.
+Tạo màn hình chi tiết dữ liệu. Viết thêm vào 3 tệp sau.  
+※ Dữ liệu có "Cờ hiển thị" là NO không hiện trong danh sách lẫn trang chi tiết. Khi lưu với NO ở trang tạo mới hoặc chỉnh sửa, bạn sẽ quay lại danh sách.
 
 routes/web.php
 ~~~
@@ -215,7 +232,7 @@ app/Http/Controllers/IndexController.php (viết thêm bên dưới hàm index)
 ~~~
   //Màn hình chi tiết
     public function show(Request $request, $id){
-        $item = CustomTable::getEloquent('information')->getValueModel()->find($id);
+        $item = $this->publicItems()->find($id);
         if(!$item){
             return redirect('');
         }
@@ -240,7 +257,7 @@ resources/views/show.blade.php (tạo mới)
             </tr>
             <tr>
                 <th>Tiêu đề</th>
-                <td>{{$item->getValue('title', 'html')}}</td>
+                <td>{{$item->getValue('title')}}</td>
             </tr>
             <tr>
                 <th>Nội dung</th>
@@ -248,15 +265,15 @@ resources/views/show.blade.php (tạo mới)
             </tr>
             <tr>
                 <th>Cờ hiển thị</th>
-                <td>{!! $item->getValue('view_flg', 'html') !!}</td>
+                <td>{{$item->getValue('view_flg', true)}}</td>
             </tr>
             <tr>
                 <th>Thứ tự hiển thị</th>
-                <td>{!! $item->getValue('order', 'html') !!}</td>
+                <td>{{$item->getValue('order', true)}}</td>
             </tr>
             <tr>
                 <th>Mức độ quan trọng</th>
-                <td>{!! $item->getValue('priority', 'html') !!}</td>
+                <td>{{$item->getValue('priority', true)}}</td>
             </tr>
             <tr>
                 <th>Ngày giờ tạo</th>
@@ -399,7 +416,7 @@ app/Http/Controllers/IndexController.php (viết thêm bên dưới hàm store)
 ~~~
  // Màn hình chỉnh sửa
     public function edit(Request $request, $id){
-        $item = CustomTable::getEloquent('information')->getValueModel()->find($id);
+        $item = $this->publicItems()->find($id);
         if(!$item){
             return redirect('');
         }
@@ -411,7 +428,10 @@ app/Http/Controllers/IndexController.php (viết thêm bên dưới hàm store)
     // Thực hiện chỉnh sửa
     public function update(Request $request, $id){
         // Tạo Model để lưu dữ liệu
-        $custom_value = CustomTable::getEloquent('information')->getValueModel()->find($id);
+        $custom_value = $this->publicItems()->find($id);
+        if(!$custom_value){
+            return redirect('/');
+        }
 
         // Đặt giá trị
         $custom_value->setValueStrictly([
@@ -447,19 +467,19 @@ resources/views/edit.blade.php (tạo mới)
             </tr>
             <tr>
                 <th>Tiêu đề</th>
-                <td><input type="text" name="title" value="{{old('title', $item->getValue('title', 'html'))}}" /></td>
+                <td><input type="text" name="title" value="{{old('title', $item->getValue('title'))}}" /></td>
             </tr>
             <tr>
                 <th>Nội dung</th>
                 <td>
-                    <textarea name="body">{{old('body', $item->getValue('body', 'html'))}}</textarea>
+                    <textarea name="body">{{old('body', $item->getValue('body'))}}</textarea>
                 </td>
             </tr>
             <tr>
                 <th>Cờ hiển thị</th>
                 <td>
                     <select name="view_flg">
-                    <option value="{{old('view_flg', $item->getValue('view_flg', 'html'))}}" selected>{{old('view_flg', $item->getValue('view_flg', 'html'))}}</option>
+                    <option value="{{old('view_flg', $item->getValue('view_flg'))}}" selected>{{$item->getValue('view_flg', true)}}</option>
                             <option value="0">NO</option>
                             <option value="1">YES</option>
                     </select>
@@ -468,14 +488,14 @@ resources/views/edit.blade.php (tạo mới)
             <tr>
                 <th>Thứ tự hiển thị</th>
                 <td>
-                    <input type="number" name="order" value="{{old('order', $item->getValue('order', 'html'))}}"></input>
+                    <input type="number" name="order" value="{{old('order', $item->getValue('order'))}}"></input>
                 </td>
             </tr>
             <tr>
                 <th>Mức độ quan trọng</th>
                 <td>
                     <select name="priority">
-                            <option value="{{old('priority', $item->getValue('priority', 'html'))}}" selected>{{old('priority', $item->getValue('priority', 'html'))}}</option>
+                            <option value="{{old('priority', $item->getValue('priority'))}}" selected>{{$item->getValue('priority', true)}}</option>
                             <option value="1">Rất thấp</option>
                             <option value="2">Thấp</option>
                             <option value="3">Bình thường</option>
@@ -524,12 +544,13 @@ resources/views/index.blade.php (sửa lại nội dung trong thẻ td)
 ![Màn hình xây dựng site cho người dùng](../ja/img/public_site/public_site8.png)
 
 #### Màn hình xóa dữ liệu
-Làm cho dữ liệu có thể xóa được. Viết thêm vào (hoặc sửa lại) 4 tệp sau.
+Làm cho dữ liệu có thể xóa được. Viết thêm vào (hoặc sửa lại) 4 tệp sau.  
+※ Việc xóa được gửi bằng form (POST), không dùng liên kết (GET), vì nếu dùng liên kết thì chỉ cần mở là dữ liệu bị xóa.
 
 routes/web.php
 ~~~
 ///// Xóa
-Route::get('/delete/{id}', [\App\Http\Controllers\IndexController::class, 'delete']);
+Route::delete('/{id}', [\App\Http\Controllers\IndexController::class, 'delete']);
 ~~~
 
 app/Http/Controllers/IndexController.php (viết thêm bên dưới hàm update)
@@ -537,7 +558,10 @@ app/Http/Controllers/IndexController.php (viết thêm bên dưới hàm update)
 // Thực hiện xóa
     public function delete(Request $request, $id){
         // Lấy dữ liệu cần xóa
-        $custom_value = CustomTable::getEloquent('information')->getValueModel()->find($id);
+        $custom_value = $this->publicItems()->find($id);
+        if(!$custom_value){
+            return redirect('/');
+        }
 
         // Xóa dữ liệu
         $custom_value->delete();
@@ -551,13 +575,24 @@ resources/views/show.blade.php (sửa lại nội dung trong thẻ div thứ nh�
 ~~~
     <div>
         <a href="{{asset('/edit/' . $item->id)}}">Chỉnh sửa</a>
-        &nbsp;&nbsp;<a href="{{asset('/delete/' . $item->id)}}">Xóa</a>
+        &nbsp;&nbsp;
+        <form method="post" action="{{asset('/' . $item->id)}}" style="display:inline" onsubmit="return confirm('Xóa dữ liệu này?')">
+            @csrf
+            @method('DELETE')
+            <button type="submit">Xóa</button>
+        </form>
     </div>
 ~~~
 
 resources/views/index.blade.php (sửa lại nội dung trong thẻ td)
 ~~~
-<td><a href="{{asset($item->id)}}">Chi tiết</a>&nbsp;&nbsp;<a href="{{asset('edit/'.$item->id)}}">Chỉnh sửa</a>&nbsp;&nbsp;<a href="{{asset('/delete/' . $item->id)}}">Xóa</a></td>
+<td><a href="{{asset($item->id)}}">Chi tiết</a>&nbsp;&nbsp;<a href="{{asset('edit/'.$item->id)}}">Chỉnh sửa</a>&nbsp;&nbsp;
+    <form method="post" action="{{asset('/' . $item->id)}}" style="display:inline" onsubmit="return confirm('Xóa dữ liệu này?')">
+        @csrf
+        @method('DELETE')
+        <button type="submit">Xóa</button>
+    </form>
+</td>
 ~~~
 
 #### Kết quả hiển thị

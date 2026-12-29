@@ -209,14 +209,18 @@ Der Bearbeitungsbildschirm erscheint, und Sie können die Einstellungen ändern.
 
 
 ## Löschen
+<span class="red bold">Wenn Sie eine Tabelle löschen, werden auch alle Daten darin gelöscht, einschließlich der Daten im Papierkorb. Über den Bildschirm lassen sie sich nicht wiederherstellen.</span> Auch die Formulare, Ansichten, Benachrichtigungen und Menüeinträge der Tabelle werden gelöscht.
+
+Speichern Sie vor dem Löschen die Daten per [Export](/de/data_import_export) und legen Sie eine [Sicherung](/de/backup) an. Durch Wiederherstellen der Sicherung erhalten Sie die Tabelle zurück; dabei kehrt aber nicht nur diese Tabelle, sondern die ganze Website in den Zustand zum Zeitpunkt der Sicherung zurück.
+
 - Wenn Sie eine Tabelle löschen möchten, öffnen Sie zuerst wie oben unter „Bearbeiten“ den Bearbeitungsbildschirm.
 
 - Klicken Sie dann oben rechts im Bearbeitungsbildschirm auf die Schaltfläche [Löschen].  
 
 ![Bildschirm der benutzerdefinierten Tabellen](../img/table/table_delete.png)  
 
-- Ein Bestätigungsbildschirm wie im Bild unten erscheint. Wenn Sie in das Textfeld delete me eingeben und auf die Schaltfläche [Bestätigen] klicken, wird die Tabelle gelöscht.  
-**<span style="color: red; ">※Tabellen der folgenden Arten lassen sich aber nicht löschen.<br />• Tabellen, die vom System installiert wurden<br />• Tabellen, die in einer Relation als untergeordnete Tabelle eingestellt sind</span>**
+- Ein Bestätigungsbildschirm wie im Bild unten erscheint. Prüfen Sie, ob es die richtige Tabelle ist. Wenn Sie in das Textfeld `delete me` eingeben und auf die Schaltfläche [Bestätigen] klicken, wird die Tabelle gelöscht.  
+**<span style="color: red; ">※Tabellen der folgenden Arten lassen sich aber nicht löschen.<br />• Tabellen, die vom System installiert wurden<br />• Tabellen, die in einer Relation als übergeordnete Tabelle eingestellt sind<br />• Tabellen, auf die eine Spalte einer anderen Tabelle verweist</span>**
 
 ![Bildschirm der benutzerdefinierten Tabellen](../img/table/table_delete2.png)
 
@@ -372,6 +376,8 @@ Wenn Sie die Einstellung ändern, werden beim Aktualisieren der Daten alle Benut
 Setzen Sie dafür in den Optionseinstellungen „Einstellungen für automatisches Teilen beim Aktualisieren synchronisieren“ auf YES.
 
 ![Bildschirm der benutzerdefinierten Tabellen](../img/table/table_extended_share7.png)
+
+Bei YES werden beim Aktualisieren der Daten auch diejenigen aus der Freigabe entfernt, mit denen Sie die Daten von Hand geteilt haben. Die Einstellung wirkt, wenn unter „Einstellungen für automatisches Teilen von Daten“ mindestens eine Zeile mit dem Auslöser „Aktualisiert“ vorhanden ist. Der Benutzer, der aktualisiert hat, und dessen Organisationen werden nicht entfernt.
 
 
 ### Vorgänge über die Oberfläche sperren

@@ -227,7 +227,7 @@ Attachments can be registered at once in columns whose custom column type is "Im
 ![File import](ja/img/import/file_import1.png)  
 
 ### Specifications
-- When a new attachment is imported into a custom column that already has an attachment registered, the previous file is deleted.
+- When a new attachment is imported into a custom column that already has an attachment registered, the previous file is deleted. Download the files you need first. In a column that allows multiple files, the previous files remain and the new file is added.
 
 
 ### Preparing the import data
@@ -256,7 +256,7 @@ Note: the files in the folder are imported in order of name. Therefore, when the
     2. "(custom table name).(sequence number).csv"   Example: client.1.csv, client.002.csv
     3. "(sequence number).(custom table name).csv"   Example: 01.client.csv, 02.estimate.csv
 
-- For xlsx, the file name is free. Use the following format for the sheet name.  
+- For xlsx too, use one of the file name forms above, ending in ".xlsx" (example: client.xlsx). The table to import into is decided by the file name. Use the following format for the sheet name.  
 
     1. "(custom table name)"    Example: client
 
@@ -340,7 +340,7 @@ Note: the files in the folder are imported in order of name. Therefore, when the
     2. "(custom table name).(sequence number).csv"   Example: client.1.csv, client.002.csv
     3. "(sequence number).(custom table name).csv"   Example: 01.client.csv, 02.estimate.csv
 
-- For xlsx, the file name is free. Use the following format for the sheet name.  
+- For xlsx too, use one of the file name forms above, ending in ".xlsx" (example: client.xlsx). The table to import into is decided by the file name. Use the following format for the sheet name.  
 
     1. "(custom table name)"    Example: client
 

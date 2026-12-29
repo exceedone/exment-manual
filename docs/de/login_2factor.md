@@ -45,3 +45,7 @@ Wenn Sie den Authentifizierungscode richtig eingeben und absenden, ist die Anmel
 ![Bildschirm der Systemeinstellungen](../img/login/login_2factor7.png)  
 
 > Wenn Sie bei der Zwei-Faktor-Authentifizierung den Authentifizierungscode öfter als eine bestimmte Zahl von Malen falsch eingeben, wird die Anmeldung von der Verbindung gesperrt, über die die Authentifizierung lief. Bitte beachten Sie das.
+
+## Wenn Sie das Smartphone gewechselt oder verloren haben
+- **Smartphone gewechselt oder App gelöscht:** Klicken Sie auf der Seite für den Authentifizierungscode auf „Registrierungs-E-Mail für die Google-Zwei-Faktor-Authentifizierung erneut senden“. Öffnen Sie den Link in der E-Mail und lesen Sie den QR-Code mit dem neuen Smartphone ein. Das alte Smartphone zeigt weiterhin dieselben Codes an; löschen Sie deshalb den Eintrag, der dort noch vorhanden ist.
+- **Smartphone verloren oder gestohlen:** Wenden Sie sich sofort an den Administrator. Für Administratoren: [So wird die Registrierung wiederholt](/de/login_2factor_setting?id=reset-phone).

@@ -85,7 +85,7 @@ Cron 설정 화면이 나오므로 다음 내용을 적습니다.
 ~~~
 
 ###아래 내용을 추가
-(실행할 분) (실행할 시) * * * cd /(Exment의 루트 디렉터리); bash ExmentAutoUpdate.bash
+(실행할 분) (실행할 시) * * * cd /(Exment의 루트 디렉터리); bash ExmentAutoUpdate.bash >> storage/logs/ExmentAutoUpdate.log 2>&1
 # 예: 경로 /var/www/exment 아래의 Exment를 매일 3:00에 실행하는 경우
 0 3 * * * cd /var/www/exment; bash ExmentAutoUpdate.bash >> storage/logs/ExmentAutoUpdate.log  2>&1
 ~~~
@@ -114,12 +114,13 @@ home_path='/home/xxx'
 #### 설정 완료
 - 이제 매일 정해진 시간에 ExmentAutoUpdate.bash가 동작합니다. 최신 버전이 있으면 자동으로 버전을 올립니다.
 - 자동 업데이트의 실행 로그는 storage/logs/ExmentAutoUpdate.log에 남습니다.
+- 자동 업데이트 다음 날 아침에는 로그와 [Exment의 버전](/ko/update?id=1-지금의-버전을-확인한다)을 확인하십시오. 잘되지 않았을 때는 [업데이트 전 버전으로 되돌리기](/ko/update?id=업데이트-전-버전으로-되돌리기)의 절차로 되돌릴 수 있습니다.
 
 
 
 
 ### 설정 절차(Windows)
-지금은 ExmentUpdateWindows.bat를 직접 실행하십시오(자동으로 실행하도록 등록하는 방법은 나중에 추가합니다).
+Windows에는 자동으로 실행하기 위한 파일이 없습니다. 다음과 같이 직접 실행하십시오.
 
 1. [업데이트 배치 ExmentUpdateWindows.bat](https://exment.net/downloads/cmd/ExmentUpdateWindows.bat)를 내려받아 Exment의 프로젝트 폴더에 둡니다.
 

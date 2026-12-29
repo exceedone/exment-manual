@@ -51,7 +51,7 @@ An official plugin that shows, in one app, the status of your requests, the appr
 ## Install
 Note: being prepared for release (0.1.0). Once released, it is installed like the other official plugins, from "Free official plugins" of Feature Management or from [GitHub Releases](https://github.com/exceedone/exment-plugins/releases) ([Official plugins and packs](/plugin_official)).
 
-1. In "Settings: System" ("Admin Setting" on sites used since older versions) → "Feature Management", set "Requests and approvals" to "Use" to add the [Requests and approvals pack](/pack_request). Put the people who make requests in the role group "Applicants" and the people who approve in "Approvers".
+1. In "Settings: System" ("Admin Setting" on sites used since older versions) → "Feature Management", set "Requests and approvals" to "Use" to add the [Requests and approvals pack](/pack_request). Put the people who make requests in the role group "Applicants" and the people who approve in "Approvers". With the current Exment 7.3, add it by choosing "Request pack" on the [template screen](/template) (from "Feature Management" it is available from 8.0).
 2. Install the plugin and turn on "Request app" in "Settings: System" → "Feature Management" (off at first).
 3. When an administrator opens the home of the app, the role groups of the pack that do not have the permission yet are shown, with a button "Give these role groups the permission" (administrators only). After you press it and confirm, the members of those role groups can use the app, and it is written to the operation log. To change it later, use the role group page. Only opening the home changes no permission.
 
@@ -73,7 +73,7 @@ The list of requests you can approve or send back now. It is the same list as th
 
 ## Update and undo
 - Update to a new version from the notices in Feature Management ([Official plugins and packs](/plugin_official)).
-- When you move to a version of Exment that adds tables or columns to the requests and approvals pack, add them with [Update the pack] in Feature Management ([Packs](/pack)).
+- When you move to a version of Exment that adds tables or columns to the requests and approvals pack, add them with [Update the pack] in Feature Management ([Packs](/pack)). [Update the pack] is available from 8.0.
 
 ## FAQ
 | Problem | Where to look |

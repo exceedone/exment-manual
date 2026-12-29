@@ -88,6 +88,16 @@ http(s)://(Exment的URL)/api_setting
 
 ![API 认证页面](../img/api/api_setting3.png)  
 
+- 在 Exment 7.3 及更早版本中，不使用官方 zip 而用 Composer 安装的站点，登录之后可能会显示“Unauthenticated.”并停止。这时，请在 Exment 的项目中按以下内容创建 `config/passport.php`，然后执行 `php artisan config:clear`。如果已有该文件，只需把 `guard` 改为 `admin`。
+
+~~~ php
+<?php
+
+return [
+    'guard' => 'admin',
+];
+~~~
+
 ##### 自行开发的 Web 服务一侧的实现
 - 在 Web 服务一侧，创建用来调用 Exment 认证页面的端点。
 
@@ -103,18 +113,26 @@ scope: (用于访问的范围。列表见下文。有多个时用空格分隔)
 
 - 例：
 ~~~ php
+use Illuminate\Http\Request;
+use Illuminate\Support\Str;
+
 // Web 服务一侧的实现
-Route::get('/redirect', function () {
+Route::get('/redirect', function (Request $request) {
+    $request->session()->put('state', $state = Str::random(40));
+
     $query = http_build_query([
         'client_id' => '(复制的Client ID)',
         'redirect_uri' => '(填写的callback URL)',
         'response_type' => 'code',
         'scope' => 'me',
+        'state' => $state,
     ]);
 
     return redirect('(Exment的URL)/oauth/authorize?'.$query);
-}
+});
 ~~~
+
+- 上面例子中的 `scope` 只有 `me`（自己的信息）。还要获取数据时，请添加所需的范围，例如 `'scope' => 'me value_read'`。
 
 - 在 Web 服务一侧，创建 Exment 认证完成后用来获取访问令牌的端点。
 
@@ -131,10 +149,20 @@ Content-Type: application/json
 }
 ~~~
 
-- 例：
+- 例（与上面的例子写在同一个文件时，`use Illuminate\Http\Request;` 只写一次）：
 ~~~ php
+use Illuminate\Http\Request;
+
 // Web 服务一侧的实现。端点为填写的 callback URL
 Route::get('/callback', function (Request $request) {
+    $state = $request->session()->pull('state');
+
+    throw_unless(
+        strlen($state) > 0 && $state === $request->state,
+        InvalidArgumentException::class,
+        'Invalid state value.'
+    );
+
     $http = new GuzzleHttp\Client;
 
     $response = $http->post('(Exment的URL)/oauth/token', [

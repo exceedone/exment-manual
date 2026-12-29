@@ -24,6 +24,8 @@ Ein Arbeitsbereich ist der Ablageort für die Dateien eines Teams (er entspricht
 | Aufbewahrte Versionen | Die Anzahl der alten Versionen, die pro Datei aufbewahrt werden. |
 | Spalten (Metadaten) | Die Spalten, die die Dateien dieses Arbeitsbereichs erhalten. Siehe unten „Spalten (Metadaten)“. |
 
+„Arbeitsbereich löschen“ löscht alle Dateien, alten Versionen und Freigabelinks des Arbeitsbereichs. Sie kommen nicht in den Papierkorb und können nicht wiederhergestellt werden. Laden Sie benötigte Dateien vorher herunter.
+
 Auf der Startseite stehen die Liste der Arbeitsbereiche, die Sie öffnen können, sowie „Favoriten“, „Zuletzt geänderte Dateien“ und „Für mich freigegeben“.
 
 ## Ordner und Dateien

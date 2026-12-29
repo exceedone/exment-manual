@@ -12,7 +12,7 @@ Ein Erscheinungsbild (Theme) der Website für Unternehmensseiten und interne Por
 - Auch im Dunkelmodus bleiben die Farben des Themes erhalten.
 
 ## Voraussetzungen
-- Exment 7.3.3 oder neuer. „Seitendesign (Stufe 1)“ ist in der Funktionsverwaltung eingeschaltet.
+- Exment 7.3.3 oder neuer. „Menü in Arbeit und Verwaltung aufteilen“ ist in der Funktionsverwaltung eingeschaltet.
 
 ## Installation
 1. Installieren Sie das Plugin ([Offizielle Plugins und Pakete](/de/plugin_official)).

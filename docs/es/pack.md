@@ -1,6 +1,8 @@
 # Paquetes
-Un paquete es una función de Exment que añade de una vez las tablas, columnas, formularios, vistas, paneles, menús, notificaciones y grupos de roles que se usan en un trabajo (Exment 7.3 o posterior). Se añade cuando lo pone en "Usar" en "Configuración de administración" → "[Gestión de funciones](/es/feature)".  
+Un paquete es una función de Exment que añade de una vez las tablas, columnas, formularios, vistas, paneles, menús, notificaciones y grupos de roles que se usan en un trabajo (el paquete de ventas desde Exment 7.3; los demás, desde la 8.0). Se añade cuando lo pone en "Usar" en "Configuración de administración" → "[Gestión de funciones](/es/feature)".  
 Esta página es para los administradores del sistema que añaden, actualizan y deshacen los paquetes. Para las aplicaciones de trabajo (plugins oficiales) que funcionan sobre los paquetes, vea [Lista de plugins oficiales y paquetes](/es/plugin_official).
+
+> **Con la versión actual, Exment 7.3, el único paquete que se puede añadir desde la "Gestión de funciones" es el de ventas.** Añada los paquetes de activos, RR. HH. y solicitudes desde la [pantalla de plantillas](/es/template) (elija "Paquete de activos", "Paquete de RR. HH." o "Paquete de solicitudes"). Añadirlos desde la "Gestión de funciones", [Actualizar el paquete], deshacer la última actualización y las pantallas de resumen, como "Resumen de activos", están disponibles desde la 8.0.
 
 ## Lista de paquetes
 | Nombre en la Gestión de funciones | Qué añade | Aplicaciones de trabajo que funcionan sobre él |

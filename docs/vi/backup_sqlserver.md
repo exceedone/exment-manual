@@ -54,6 +54,13 @@ Tệp .env      : (thư mục gốc của dự án)/.env
 Đây là các bước đưa bản sao lưu SQL Server trở lại.  
 Nhất định phải kiểm tra rằng không có người dùng nào đang dùng Exment rồi mới thực hiện.  
 
+<span class="red bold">Khi khôi phục, dữ liệu hiện tại sẽ được thay bằng dữ liệu tại thời điểm sao lưu. Dữ liệu đã nhập hoặc thay đổi sau khi sao lưu sẽ bị mất.</span>
+
+Trước khi khôi phục, hãy làm các việc sau.
+
+1. **Sao lưu trạng thái hiện tại.** Lưu cả [bản sao lưu cơ sở dữ liệu](?id=sao-lưu-cơ-sở-dữ-liệu) và [bản sao lưu các loại tệp](?id=sao-lưu-các-loại-tệp) ở trên với tên khác. Nếu không thành công, khôi phục bản này sẽ trở về trạng thái hiện tại.
+2. **Kiểm tra tên và ngày của tệp sẽ khôi phục, cùng tên cơ sở dữ liệu đích.**
+
 - Khởi động Microsoft SQL Server Management Studio (SSMS).  
 **※Nhất định phải đăng nhập bằng thành viên có server role sysadmin hoặc dbcreator, hoặc bằng chủ sở hữu cơ sở dữ liệu (dbo).**
 ![Màn hình sao lưu](../img/backup/sqlserver1.png)  
@@ -94,6 +101,7 @@ Dùng Explorer, v.v. để đưa cả thư mục các tệp đã lưu trở lạ
 
 - Tệp plugin và tệp đính kèm gắn với dữ liệu trong cơ sở dữ liệu. Hãy khôi phục những tệp được sao lưu cùng lúc, cùng với cơ sở dữ liệu.
 - Với tệp log, không nên ghi đè trực tiếp mà nên đặt tên khác rồi lưu vào cùng thư mục.
+- Khi khôi phục sang máy chủ khác, hãy đặt `APP_KEY` trong `.env` của máy chủ đó giống giá trị trong `.env` trước. Nếu dùng mã hóa cột, hãy đặt cả `DATA_ENCRYPTION_KEYS` cùng giá trị. Nếu giá trị khác, không đọc được dữ liệu đã mã hóa.
   
 ~~~
 Tệp plugin    : (thư mục gốc của dự án)/storage/app/plugins

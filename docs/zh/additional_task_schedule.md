@@ -11,6 +11,8 @@
 ※只有“MEILISEARCH_REPAIR_ENABLED”为 true 时，才会在“MEILISEARCH_REPAIR_AT”的时刻执行。详细内容请看[全文搜索引擎(Meilisearch)的页面](/zh/additional_meilisearch)。
 
 ### 设置步骤(Linux)
+请用与 Web 服务器相同的用户运行。用其他用户运行时，画面一侧有时会无法写入日志等文件。例：Ubuntu 是 `www-data`（`sudo crontab -u www-data -e`），租用服务器是您自己的用户。
+
 **(1) 执行下面的命令。**
 
 ~~~
@@ -143,6 +145,8 @@ EXMENT_DEBUG_MODE_SCHEDULE=true
 
 ### 直接执行命令
 通知或备份不能正常运行时，也可以自己执行 Exment 的计划命令来确认。  
+**执行后，符合条件的通知会真的发送给对方，备份也会真的开始。** 请在对用户影响较小的时间执行。
+
 请执行下面的命令。
 
 ```

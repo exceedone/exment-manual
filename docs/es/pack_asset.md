@@ -1,5 +1,7 @@
 # Paquete de gestión de activos
-Un paquete para gestionar los activos de la empresa, como PC, mesas y máquinas, y sus préstamos, inventarios, solicitudes y mantenimiento (Exment 7.3 o posterior). Se añade cuando pone "Activos" en "Usar" en "Configuración de administración" → "Gestión de funciones". Para saber cómo añadirlo, actualizarlo y deshacerlo, vea [Paquetes](/es/pack).
+Un paquete para gestionar los activos de la empresa, como PC, mesas y máquinas, y sus préstamos, inventarios, solicitudes y mantenimiento (añadirlo desde la "Gestión de funciones" está disponible desde la 8.0). Se añade cuando pone "Activos" en "Usar" en "Configuración de administración" → "Gestión de funciones". Para saber cómo añadirlo, actualizarlo y deshacerlo, vea [Paquetes](/es/pack).
+
+> **Con la versión actual, Exment 7.3, elija "Paquete de activos" en la [pantalla de plantillas](/es/template) para añadirlo.** Añadirlo desde la "Gestión de funciones" y la pantalla "Resumen de activos" están disponibles desde la 8.0. El paquete de la 7.3 puede tener menos columnas que la tabla de esta página.
 
 ## Lo que añade
 | Tabla | Contenido |

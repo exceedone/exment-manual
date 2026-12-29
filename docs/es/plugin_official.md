@@ -3,6 +3,8 @@ Los plugins oficiales son plugins gratuitos de Exment creados, probados y manten
 Un paquete es un conjunto de tablas, vistas y paneles de trabajo que viene con Exment. Se añade cuando lo activa en "Gestión de funciones". Muchos plugins oficiales son aplicaciones de trabajo que funcionan sobre un paquete.  
 Esta página es para los administradores del sistema que eligen, instalan y actualizan los plugins oficiales y los paquetes.
 
+> **Con la versión actual, Exment 7.3, el único paquete que se puede añadir desde la "Gestión de funciones" es el de ventas.** Para los demás paquetes, vea el principio de la página [Paquetes](/es/pack). Los paquetes de contratos y de servicios generales están disponibles desde la 8.0.
+
 ## Cómo elegir
 Elija según el trabajo que quiere hacer. Para un plugin de aplicación de trabajo, añada primero su paquete (está escrito en "Primeros pasos" del plugin).
 

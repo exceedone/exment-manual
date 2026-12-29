@@ -46,8 +46,7 @@ Zur Wahl stehen „Tabelle“, „Menü“, „Dashboard“, „Rollengruppe“ 
 
 ##### Zu exportierende Tabellen
 Wenn Sie unter „Exportziel“ „Tabelle“, „Menü“, „Rollengruppe“ oder „Workflow“ gewählt haben, wird nur der Inhalt exportiert, der zu den hier gewählten Tabellen gehört.  
-Wählen Sie Tabellen, wenn die Vorlage nur den Inhalt zu Ihren selbst erstellten Tabellen enthalten soll.  
-※ Ohne Auswahl werden alle Punkte exportiert.
+※ Wählen Sie beim Exportieren immer die Tabellen aus. Wählen Sie keine Systemtabellen wie Benutzer und Organisationen aus. Wenn Sie ohne Auswahl von Tabellen exportieren, sind alle Tabellen enthalten.  
 ![Seite der Vorlagen](../img/template/template_export2.png)  
 
 ##### Speichern
@@ -60,6 +59,10 @@ Zurzeit gibt es die folgenden 3 Arten von Vorlagen, die importiert werden könne
 - Über die Seite hochgeladene Vorlagen
 - Früher in diesem System hochgeladene Vorlagen (sie können erneut importiert werden)
 ![Seite der Vorlagen](../img/template/template_import0.png)  
+
+> Erstellen Sie vor dem Import eine [Sicherung](/de/backup). Wenn Sie in eine Website importieren, in der es schon eine Tabelle mit demselben Tabellennamen (alphanumerisch) gibt, werden die Einstellungen dieser Tabelle und ihrer Spalten auf den Inhalt der Vorlage geändert.
+>
+> Wenn in einer Vorlage bestimmte Benutzer, Organisationen oder Daten in den Bedingungen von Ansichten, Workflows oder Formularen oder in den Standardwerten von Spalten ausgewählt sind, wählen Sie diese Bedingungen und Standardwerte nach dem Import neu aus.
 
 Führen Sie den Import auf einem der folgenden Wege aus.
 

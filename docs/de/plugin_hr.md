@@ -30,7 +30,7 @@ Personal: auf der Startseite Anzahl, Ein- und Austritte und den Fortschritt der 
 ## Installation
 ※Die Veröffentlichung wird vorbereitet (0.1.0). Danach können Sie es wie die anderen offiziellen Plugins unter „Kostenlose offizielle Plugins“ in der „Funktionsverwaltung“ und aus den [Releases auf GitHub](https://github.com/exceedone/exment-plugins/releases) installieren ([Offizielle Plugins und Pakete](/de/plugin_official)).
 
-1. Stellen Sie unter „Administratoreinstellungen“ → „Funktionsverwaltung“ „Personal“ auf „Verwenden“ und fügen Sie das [Personalpaket](/de/pack_hr) hinzu. Nehmen Sie die Personen der Personalabteilung in die Rollengruppe „Personal & Verwaltung“ und die Mitarbeiter in „Mitarbeiter“ auf.
+1. Stellen Sie unter „Administratoreinstellungen“ → „Funktionsverwaltung“ „Personal“ auf „Verwenden“ und fügen Sie das [Personalpaket](/de/pack_hr) hinzu. Nehmen Sie die Personen der Personalabteilung in die Rollengruppe „Personal & Verwaltung“ und die Mitarbeiter in „Mitarbeiter“ auf. Mit dem aktuellen Exment 7.3 fügen Sie es hinzu, indem Sie im [Bildschirm „Vorlagen“](/de/template) „Personal-Paket“ wählen (über die „Funktionsverwaltung“ ab 8.0 verfügbar).
 2. Installieren Sie das Plugin und schalten Sie unter Administratoreinstellungen → „Funktionsverwaltung“ „Personal-App“ ein (am Anfang ist sie aus).
 3. Wenn ein Administrator die Startseite der Anwendung öffnet, erscheinen die Rollengruppen des Pakets, die noch keine Berechtigung haben, und die Schaltfläche „Diesen Rollengruppen die Berechtigung geben“ (nur für Administratoren). Wenn Sie darauf klicken und bestätigen, können die Personen dieser Rollengruppen die Anwendung nutzen, und es wird im Vorgangsprotokoll festgehalten. Spätere Änderungen nehmen Sie auf der Seite der Rollengruppen vor. Nur durch das Öffnen ändern sich keine Berechtigungen.
 
@@ -66,7 +66,7 @@ Damit Führungskräfte die persönlichen Felder ihrer Mitarbeitenden sehen, klic
 
 ## Aktualisierung und Rückgängigmachen
 - Neue Versionen aktualisieren Sie über den Hinweis in der Funktionsverwaltung ([Offizielle Plugins und Pakete](/de/plugin_official)).
-- Wenn Sie auf eine Version von Exment aktualisieren, die dem Personalpaket Tabellen oder Spalten hinzufügt, fügen Sie sie in der Funktionsverwaltung mit [Paket aktualisieren] hinzu ([Pakete](/de/pack)).
+- Wenn Sie auf eine Version von Exment aktualisieren, die dem Personalpaket Tabellen oder Spalten hinzufügt, fügen Sie sie in der Funktionsverwaltung mit [Paket aktualisieren] hinzu ([Pakete](/de/pack)). [Paket aktualisieren] ist ab 8.0 verfügbar.
 
 ## Häufige Fragen
 | Problem | Was Sie prüfen |

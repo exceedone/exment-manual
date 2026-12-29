@@ -38,6 +38,7 @@ http(s)://(ExmentのURL)/auth/logs
 ![データ画面](img/logs/auth_logs1.png)  
 
 行をクリックすると、その操作の詳細が表示されます。  
+v7.3.0 から、送信した値は `***` で残ります（項目の名前だけが分かります）。値も残したいときは、「ログの管理」で「ログに入力の値を残す」をオンにしてください。
 
 ![データ画面](img/logs/auth_logs2.png)  
 
@@ -115,6 +116,11 @@ v7.3.21 以前の版を使っていたサイトでは、古い記録に秘密の
         // LINE Messaging APIのチャネル情報
         'system_line_channel_token',
         'system_line_channel_secret',
+        // Teams（ワークフロー）のURL
+        'system_teams_workflow_url',
+        'system_teams_workflow_url_new',
+        // OAuth 2.0のメール送信のシークレット
+        'system_mail_oauth_client_secret',
         // プラグインのデータベース接続パスワード
         'custom_password',
         // プラグイン(CRUDページ)の認証情報
@@ -124,6 +130,8 @@ v7.3.21 以前の版を使っていたサイトでは、古い記録に秘密の
 
     // 特定の画面・APIでのみマスクする項目名
     'mask_columns_by_uri' => [
+        // OAuth 2.0のメール送信の接続画面
+        'mail_oauth_setting/*' => ['code', 'state'],
         // API設定画面
         'api_setting*' => ['id', 'secret', 'client_api_key'],
         // OAuthのトークン取得API

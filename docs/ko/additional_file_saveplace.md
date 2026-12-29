@@ -48,10 +48,10 @@ EXMENT_DRIVER_BACKUP=(백업에서 사용할 드라이버의 키 이름)
 EXMENT_DRIVER_TEMPLATE=(템플릿에서 사용할 드라이버의 키 이름)
 EXMENT_DRIVER_PLUGIN=(플러그인에서 사용할 드라이버의 키 이름)
 
-// 예 1: 백업 위치만 FTP로 하려는 경우
+# 예 1: 백업 위치만 FTP로 하려는 경우
 EXMENT_DRIVER_BACKUP=ftp
 
-// 예 2: 모든 업로드 위치를 Amazon S3로 바꾸려는 경우
+# 예 2: 모든 업로드 위치를 Amazon S3로 바꾸려는 경우
 EXMENT_DRIVER_EXMENT=s3
 EXMENT_DRIVER_BACKUP=s3
 EXMENT_DRIVER_TEMPLATE=s3
@@ -149,10 +149,10 @@ FTP_ROOT_BACKUP=(백업에서 사용할 FTP의 루트 경로)
 FTP_ROOT_TEMPLATE=(템플릿에서 사용할 FTP의 루트 경로)
 FTP_ROOT_PLUGIN=(플러그인에서 사용할 FTP의 루트 경로)
 
-// 예 1: 백업의 FTP 루트 경로를 지정
+# 예 1: 백업의 FTP 루트 경로를 지정
 FTP_ROOT_BACKUP=/var/foo/exment/ftp/backup
 
-// 예 2: 모든 FTP 루트 경로를 지정
+# 예 2: 모든 FTP 루트 경로를 지정
 FTP_ROOT_EXMENT=/var/foo/exment/ftp/admin
 FTP_ROOT_BACKUP=/var/foo/exment/ftp/backup
 FTP_ROOT_TEMPLATE=/var/foo/exment/ftp/template
@@ -211,10 +211,10 @@ SFTP_ROOT_BACKUP=(백업에서 사용할 SFTP의 루트 경로)
 SFTP_ROOT_TEMPLATE=(템플릿에서 사용할 SFTP의 루트 경로)
 SFTP_ROOT_PLUGIN=(플러그인에서 사용할 SFTP의 루트 경로)
 
-// 예 1: 백업의 SFTP 루트 경로를 지정
+# 예 1: 백업의 SFTP 루트 경로를 지정
 SFTP_ROOT_BACKUP=/var/foo/exment/sftp/backup
 
-// 예 2: 모든 SFTP 루트 경로를 지정
+# 예 2: 모든 SFTP 루트 경로를 지정
 SFTP_ROOT_EXMENT=/var/foo/exment/sftp/admin
 SFTP_ROOT_BACKUP=/var/foo/exment/sftp/backup
 SFTP_ROOT_TEMPLATE=/var/foo/exment/sftp/template
@@ -274,14 +274,14 @@ AWS_BUCKET_BACKUP=(백업에서 사용할 AWS S3의 버킷)
 AWS_BUCKET_TEMPLATE=(템플릿에서 사용할 AWS S3의 버킷)
 AWS_BUCKET_PLUGIN=(플러그인에서 사용할 AWS S3의 버킷)
 
-// 예 1: 백업의 AWS S3 버킷을 지정
-AWS_BUCKET_BACKUP=exment_backup
+# 예 1: 백업의 AWS S3 버킷을 지정
+AWS_BUCKET_BACKUP=exment-backup
 
-// 예 2: 모든 AWS S3 버킷을 지정
-AWS_BUCKET_EXMENT=exment_default
-AWS_BUCKET_BACKUP=exment_backup
-AWS_BUCKET_TEMPLATE=exment_template
-AWS_BUCKET_PLUGIN=exment_plugin
+# 예 2: 모든 AWS S3 버킷을 지정
+AWS_BUCKET_EXMENT=exment-default
+AWS_BUCKET_BACKUP=exment-backup
+AWS_BUCKET_TEMPLATE=exment-template
+AWS_BUCKET_PLUGIN=exment-plugin
 ~~~
 
 - 첨부 파일의 저장 위치를 Amazon S3로 한 경우, 첨부 파일을 다운로드할 때는 Amazon S3의 임시 URL(서명된 URL)로 리디렉션됩니다. 브라우저가 Exment를 거치지 않고 Amazon S3에서 직접 파일을 다운로드합니다.  
@@ -328,14 +328,14 @@ AZURE_STORAGE_CONTAINER_BACKUP=(백업에서 사용할 Azure Blob의 컨테이�
 AZURE_STORAGE_CONTAINER_TEMPLATE=(템플릿에서 사용할 Azure Blob의 컨테이너)
 AZURE_STORAGE_CONTAINER_PLUGIN=(플러그인에서 사용할 Azure Blob의 컨테이너)
 
-// 예 1: 백업의 Azure Blob 컨테이너를 지정
-AZURE_STORAGE_CONTAINER_BACKUP=exment_backup
+# 예 1: 백업의 Azure Blob 컨테이너를 지정
+AZURE_STORAGE_CONTAINER_BACKUP=exment-backup
 
-// 예 2: 모든 Azure Blob 컨테이너를 지정
-AZURE_STORAGE_CONTAINER_EXMENT=exment_default
-AZURE_STORAGE_CONTAINER_BACKUP=exment_backup
-AZURE_STORAGE_CONTAINER_TEMPLATE=exment_template
-AZURE_STORAGE_CONTAINER_PLUGIN=exment_plugin
+# 예 2: 모든 Azure Blob 컨테이너를 지정
+AZURE_STORAGE_CONTAINER_EXMENT=exment-default
+AZURE_STORAGE_CONTAINER_BACKUP=exment-backup
+AZURE_STORAGE_CONTAINER_TEMPLATE=exment-template
+AZURE_STORAGE_CONTAINER_PLUGIN=exment-plugin
 ~~~
 
 

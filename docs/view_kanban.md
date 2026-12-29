@@ -179,7 +179,7 @@ The number of cards that may sit in a column at the same time. A column over its
 | Item | Content |
 | --- | --- |
 | Target column | The column the limit applies to (picked from the table's choices) |
-| Limit | How many cards may sit there (1 - 999, 5 when a row is added) |
+| Limit | How many cards may sit there (1 - 999, 5 when a row is added). 1 - 999 applies when the cards are counted. When "Count the WIP limit in (number column)" is chosen, enter the limit of the total of that column; it can be larger than 999 |
 
 #### Count the WIP limit in (number column)
 Counts the WIP limit as the total of this number column instead of a number of cards.  

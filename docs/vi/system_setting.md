@@ -211,7 +211,8 @@ Chi tiết vui lòng xem phần cài đặt xác nhận an toàn của [xác nh�
 
 ## Thiết lập bộ lọc IP
 Đặt các địa chỉ IP được phép kết nối, theo dạng IP cố định (ví dụ: 12.3.5.6) hoặc dạng chỉ định dải (ví dụ: 123.4.5.0/24).  
-Nếu chưa đặt, mọi địa chỉ IP đều được phép.
+Nếu chưa đặt, mọi địa chỉ IP đều được phép.  
+Trước khi lưu, vui lòng kiểm tra địa chỉ IP của thiết bị đang dùng có trong danh sách "Trang web" hay không. Nếu không có, chính bạn cũng không mở được màn hình. Khi đó, hãy ghi `EXMENT_DISABLE_IP_FILTER=true` vào `.env` trên máy chủ để tắt bộ lọc.
 Chi tiết vui lòng xem [Bộ lọc IP](/vi/additional_ip_filter.md).
 
 

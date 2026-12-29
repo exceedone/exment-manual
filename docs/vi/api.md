@@ -87,6 +87,16 @@ http(s)://(URL của Exment)/api_setting
 
 ![Màn hình xác thực API](../img/api/api_setting3.png)  
 
+- Với site dùng Exment 7.3 trở về trước được cài bằng Composer mà không dùng tệp zip chính thức, sau khi đăng nhập có thể hiện "Unauthenticated." và dừng lại. Trong trường hợp đó, hãy tạo `config/passport.php` trong dự án Exment với nội dung sau rồi chạy `php artisan config:clear`. Nếu tệp này đã có, chỉ đổi `guard` thành `admin`.
+
+~~~ php
+<?php
+
+return [
+    'guard' => 'admin',
+];
+~~~
+
 ##### Phần cài đặt ở dịch vụ web tự phát triển
 - Ở phía dịch vụ web, tạo endpoint để gọi màn hình xác thực của Exment.
 
@@ -102,18 +112,26 @@ Ví dụ: http://localhost/oauth/authorize?response_type=code&client_id=aaaaaaaa
 
 - Ví dụ:
 ~~~ php
+use Illuminate\Http\Request;
+use Illuminate\Support\Str;
+
 // Phần cài đặt ở phía dịch vụ web
-Route::get('/redirect', function () {
+Route::get('/redirect', function (Request $request) {
+    $request->session()->put('state', $state = Str::random(40));
+
     $query = http_build_query([
         'client_id' => '(Client ID đã sao chép)',
         'redirect_uri' => '(callback URL đã nhập)',
         'response_type' => 'code',
         'scope' => 'me',
+        'state' => $state,
     ]);
 
     return redirect('(URL của Exment)/oauth/authorize?'.$query);
-}
+});
 ~~~
+
+- `scope` trong ví dụ ở trên chỉ có `me` (thông tin của chính mình). Để lấy cả dữ liệu, hãy thêm các scope cần thiết, ví dụ `'scope' => 'me value_read'`.
 
 - Ở phía dịch vụ web, tạo endpoint để lấy access token sau khi xác thực Exment hoàn tất.
 
@@ -130,10 +148,20 @@ Content-Type: application/json
 }
 ~~~
 
-- Ví dụ:
+- Ví dụ (khi viết vào cùng tệp với ví dụ ở trên, chỉ ghi `use Illuminate\Http\Request;` một lần):
 ~~~ php
+use Illuminate\Http\Request;
+
 // Phần cài đặt ở phía dịch vụ web. Endpoint là callback URL đã nhập
 Route::get('/callback', function (Request $request) {
+    $state = $request->session()->pull('state');
+
+    throw_unless(
+        strlen($state) > 0 && $state === $request->state,
+        InvalidArgumentException::class,
+        'Invalid state value.'
+    );
+
     $http = new GuzzleHttp\Client;
 
     $response = $http->post('(URL của Exment)/oauth/token', [

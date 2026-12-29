@@ -146,7 +146,7 @@ Link your LINE account to receive and answer via LINE next time.
 ## Sending a safety check
 
 ### Opening the screen
-Click "Admin Setting" > "Safety Check" in the left menu (in v7.0 it is at the top of the left menu). You can also open it from the following URL.
+Click "Safety Check" in the left menu. You can also open it from the following URL.
 
 ~~~
 http(s)://(Exment URL)/safety_check
@@ -267,7 +267,7 @@ http(s)://(Exment URL)/data/safety_check_answer
 #### Examples of views
 Creating [custom views](/view) for the Safety Check Answers table makes the answers easier to check.
 
-- **List of users who have not answered** : Create a view (normal view) and add the condition "Answer Status" is "not_answered" to the data display conditions. Add a condition on "Event" to narrow down to a specific safety check.
+- **List of users who have not answered** : Create a view (normal view) and add the condition "Answer Status" is "Not Answered" to the data display conditions. Add a condition on "Event" to narrow down to a specific safety check.
 - **Number of users by answer status** : Create a summary view that groups by "Answer Status" and shows the count.
 
 ## Resending and closing

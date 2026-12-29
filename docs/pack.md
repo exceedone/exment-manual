@@ -1,6 +1,8 @@
 # Packs
-A pack is a feature of Exment itself that adds, at once, the tables, columns, forms, views, dashboards, menus, notices and role groups used for a kind of work (Exment 7.3 and later). Turn it on ("Use") in "Settings: System" ("Admin Setting" on sites used since older versions) → "[Feature Management](/feature)" to add it.  
+A pack is a feature of Exment itself that adds, at once, the tables, columns, forms, views, dashboards, menus, notices and role groups used for a kind of work (the sales pack from Exment 7.3, the other packs from 8.0). Turn it on ("Use") in "Settings: System" ("Admin Setting" on sites used since older versions) → "[Feature Management](/feature)" to add it.  
 This page is for system administrators who add, update and undo packs. For the business apps (official plugins) that work on the packs, see [Official plugins and packs](/plugin_official).
+
+> **With the current Exment 7.3, the sales pack is the only pack you can add from "Feature Management".** Add the asset, HR and request packs from the [template screen](/template) (choose "Asset pack", "HR pack" or "Request pack"). Adding them from "Feature Management", "Update the pack", undoing the last update, and the pages that count the tables, such as "Sales outlook", are available from 8.0.
 
 ## List of packs
 | Name in Feature Management | What it adds | Business apps that work on it |

@@ -10,6 +10,8 @@ El flujo es el siguiente.
 ## Puntos de atención
 La inserción masiva da prioridad a la velocidad. Por eso, tenga en cuenta lo siguiente.
 
+- **Haga primero una [copia de seguridad](/es/backup).** Pruebe con un archivo de solo unos pocos datos, compruebe el resultado en la pantalla y después introduzca todos los datos.
+
 - **Aunque el csv creado o el contenido de los datos tengan errores, no se hacen comprobaciones de errores detalladas.** Compruebe bien el archivo al crearlo. Si hay algún problema, compruébelo, por ejemplo, metiendo una parte de los datos con la importación desde la pantalla.
 
 - "[Cambiar la forma de indicar los datos de otra tabla](/es/data_import_export)", que se puede hacer con la [importación normal](/es/data_import_export), no se puede hacer con esta función. Escriba el id en la columna e importe.
@@ -38,7 +40,7 @@ Primero se crean los archivos csv para importar.
 | value.(nombre de columna de la columna personalizada) | Nombre de columna registrado en la configuración de columnas personalizadas. Ponga siempre value. delante |
 
 - Si no hay un motivo especial, escriba en el archivo csv solo las columnas personalizadas (los demás campos se rellenan automáticamente).  
-- **A diferencia de la importación normal, aunque se indique el mismo id que un dato existente, no se hace ninguna actualización.**  
+- **A diferencia de la importación normal, aunque se indique el mismo id que un dato existente, no se hace ninguna actualización.** La fila con el mismo id se omite y el dato existente queda como estaba. No se muestra cuántas filas se omitieron, así que al terminar compruebe el número de datos.  
 
 #### Archivo de ejemplo (client.csv)
 - Es un ejemplo que mete datos en la tabla de clientes (client). Se meten el código de cliente (client_code) y el nombre del cliente (client_name), y solo en el tercer dato se meten la fecha de eliminación (deleted_at) y el ID del usuario que eliminó (deleted_user_id).  

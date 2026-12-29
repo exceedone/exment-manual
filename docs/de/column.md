@@ -31,6 +31,10 @@ Wenn Sie eine Spalte ändern möchten, klicken Sie in ihrer Zeile auf den Link [
 ![Bildschirm der benutzerdefinierten Spalten](../img/column/column_edit.png)
 
 ## Löschen
+<span class="red bold">Wenn Sie eine Spalte löschen, werden die darin eingegebenen Werte aus allen Daten gelöscht. Über den Bildschirm lassen sie sich nicht wiederherstellen.</span> Auch die Spalte in Formularen und Ansichten sowie Einstellungen, die sie verwenden (Bedingungen, Sortierung und Summen der Ansichten usw.), werden gelöscht.
+
+Speichern Sie vor dem Löschen die Daten per [Export](/de/data_import_export) und legen Sie eine [Sicherung](/de/backup) an. Prüfen Sie auch, ob die Spalte in Berechnungsformeln, Benachrichtigungen usw. verwendet wird.
+
 Wenn Sie eine Spalte löschen möchten, klicken Sie in ihrer Zeile auf den Link [Löschen].  
 ![Bildschirm der benutzerdefinierten Spalten](../img/column/column_delete.png)
 **<span style="color: red; ">※Spalten, die vom System installiert wurden, lassen sich aber nicht löschen.</span>**
@@ -327,7 +331,9 @@ Eine verschlüsselte Spalte kann nicht für Teilsuche, Sortierung, Summen, Diagr
 - **Um einen Wert zu ändern, geben Sie den ganzen neuen Wert ein.** Ein anderer maskierter Wert (z. B. `****0000`) macht die Zeile zu einem Fehler.
 
 ### Schlüssel wechseln
-Erzeugen Sie mit `exment:data-key generate` einen neuen Schlüssel, setzen Sie ihn an den Anfang von `DATA_ENCRYPTION_KEYS` und führen Sie `php artisan exment:data-key rotate` aus. `php artisan exment:data-key status` zeigt die Anzahl der Werte je Schlüssel. Entfernen Sie einen alten Schlüssel erst bei 0.
+Erzeugen Sie mit `exment:data-key generate` einen neuen Schlüssel, setzen Sie ihn an den Anfang von `DATA_ENCRYPTION_KEYS` und führen Sie `php artisan exment:data-key rotate` aus. `php artisan exment:data-key status` zeigt die Anzahl der Werte je Schlüssel. Entfernen Sie einen alten Schlüssel erst bei 0. Zum Wiederherstellen einer früheren Sicherung brauchen Sie jedoch auch den damaligen alten Schlüssel (in `DATA_ENCRYPTION_KEYS` zuerst der aktuelle, danach der alte Schlüssel). Eine Sicherung enthält die Schlüssel nicht. Bewahren Sie den alten Schlüssel an einem anderen sicheren Ort auf, solange Sie frühere Sicherungen behalten.
+
+**Bevor Sie den alten Schlüssel entfernen:** Auch die Geheimnisse der Zwei-Faktor-Authentifizierung, der Anmeldeeinstellungen, der Benachrichtigungen, der Freigabelinks usw. sind mit denselben Schlüsseln verschlüsselt. `data-key status` zählt sie nicht mit; auch bei 0 kann der alte Schlüssel also noch nötig sein. Erstellen Sie eine [Sicherung](/de/backup) und führen Sie `php artisan exment:app-key migrate` aus. Prüfen Sie, dass bei `php artisan exment:app-key status` „to move“, „not read“ und „failed“ überall 0 sind und `php artisan exment:data-key status` für den alten Schlüssel 0 Werte zeigt. Entfernen Sie erst dann den alten Schlüssel.
 
 Führen Sie auch den Befehl `rotate` im [Wartungsmodus](/de/maintenance) aus, während niemand Daten speichert: Was währenddessen gespeichert wird, kann auf den früheren Wert zurückfallen.
 
@@ -343,17 +349,20 @@ Beim Spaltentyp „Einzeiliger Text“ lässt sich die Eingabe mit einem regulä
 
 #### Beispiele für reguläre Ausdrücke
 ~~~
-# Telefonnummer  
-^0\d{2,3}-\d{1,4}-\d{4}$
+# Telefonnummer (mit Bindestrichen, z. B. 03-1234-5678, 090-1234-5678, 0120-000-000)
+^0\d{1,4}-\d{1,4}-\d{3,4}$
+
+# Telefonnummer (ohne Bindestriche, z. B. 0312345678, 09012345678)
+^0\d{9,10}$
 
 # Postleitzahl  
 ^\d{3}-\d{4}$
 
 # Nur Hiragana
-^[ぁ-ん]+$
+^[ぁ-んー]+$
 
 # Nur Katakana
-^[ァ-ヴ]+$
+^[ァ-ヴー]+$
 ~~~
 
 
@@ -417,7 +426,7 @@ Wenn Sie im Eingabebildschirm der Daten die Felder ausfüllen, wird automatisch 
 | ${value:(Spaltenname)} | ${value:mitsumori_zeigaku} | Ein anderer Wert derselben Tabelle wird eingesetzt.<br />(Beispiel: Wenn Sie in der Tabelle der Angebotspositionen den Angebotsbetrag ${value:mitsumori_zeigaku} schreiben, wird der Wert eingesetzt, der im Feld „Angebotsbetrag“ steht)  |
 | ${select_table:(Spaltenname).(Spaltenname der referenzierten Tabelle)} | ${select_table:client.client_shikiri} | Bei Spalten derselben Tabelle mit dem Spaltentyp „Auswahl (aus Tabelle)“, „Benutzer“ oder „Organisation“ wird der Wert der referenzierten Spalte eingesetzt.<br />(Beispiel: Die Tabelle „Vertragsinformationen (contract)“ hat die Spalte „Kunde (client)“, die auf die Tabelle „Kundeninformationen (client)“ verweist. Mit ${select_table:client.client_shikiri} wird der Wert eingesetzt, der im Händlerpreis des Kunden (client_shikiri) der Tabelle „Kundeninformationen (client)“ steht)  |
 | ${parent:(Spaltenname)} | ${parent:mitsumori_value} | Ein Wert der übergeordneten Tabelle wird eingesetzt.<br />(Beispiel: Die Tabelle der Angebote und die Tabelle der Angebotspositionen haben eine 1:n-Relation. Wenn Sie für eine Spalte der Tabelle der Angebotspositionen den Angebotsbetrag der übergeordneten Tabelle ${parent:mitsumori_value} schreiben, wird der Wert der Spalte „Angebotsbetrag“ eingesetzt, der in den übergeordneten Daten steht)  |
-| ${sum:(Name der untergeordneten Tabelle).(Spaltenname der untergeordneten Tabelle)} | ${sum:mitsumori_detail.mitsumori_zeigaku} | Bei einer 1:n-Relation und einem Formular, in dem über- und untergeordnete Daten zugleich eingegeben werden, wird die Summe der Werte der angegebenen Spalte der untergeordneten Tabelle eingesetzt.<br />(Beispiel: Die Tabelle der Angebote und die Tabelle der Angebotspositionen haben eine 1:n-Relation. Wenn Sie für eine Spalte der Tabelle der Angebote den Positionsbetrag der untergeordneten Tabelle ${sum:mitsumori_detail:mitsumori_zeigaku} schreiben, wird die Summe der Werte „Angebotsbetrag“ aller untergeordneten Daten eingesetzt)  |
+| ${sum:(Name der untergeordneten Tabelle).(Spaltenname der untergeordneten Tabelle)} | ${sum:mitsumori_detail.mitsumori_zeigaku} | Bei einer 1:n-Relation und einem Formular, in dem über- und untergeordnete Daten zugleich eingegeben werden, wird die Summe der Werte der angegebenen Spalte der untergeordneten Tabelle eingesetzt.<br />(Beispiel: Die Tabelle der Angebote und die Tabelle der Angebotspositionen haben eine 1:n-Relation. Wenn Sie für eine Spalte der Tabelle der Angebote den Positionsbetrag der untergeordneten Tabelle ${sum:mitsumori_detail.mitsumori_zeigaku} schreiben, wird die Summe der Werte „Angebotsbetrag“ aller untergeordneten Daten eingesetzt)  |
 | ${count:(Name der untergeordneten Tabelle)} | ${count:mitsumori_detail} | Bei einer 1:n-Relation und einem Formular, in dem über- und untergeordnete Daten zugleich eingegeben werden, wird die Anzahl der Einträge der untergeordneten Tabelle eingesetzt.<br />(Beispiel: Wenn die Tabelle der Angebote und die Tabelle der Angebotspositionen eine 1:n-Relation haben, wird die Anzahl der Einträge der untergeordneten Tabelle eingesetzt)  |
 
 

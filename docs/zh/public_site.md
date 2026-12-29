@@ -1,5 +1,9 @@
 # 构建面向使用者的网站
 
+> **本示例仅用于说明制作方法。** 如果保持原样，任何人都可以添加数据，也可以更改或删除“显示标志”为 YES 的数据。公开之前，请加入登录确认。
+
+> 如果您已经参考本页制作了网站，请确认新建、编辑、删除页面是否只有已登录的人才能使用，以及是否只显示可公开的数据。
+
 本页面面向开发人员。  
 在 Exment 中，通过更改端点（URL 的入口），除了 Exment 的网站之外，还可以构建由开发人员自己制作的、面向普通用户的网站（面向使用者的网站）。
 
@@ -28,6 +32,7 @@
 | “/” | 面向使用者的网站 |
 
 - 要把面向使用者的网站放在“/”，请把 `.env` 的 `ADMIN_ROUTE_PREFIX` 设为“admin”。这是因为 v7.2.1 及以后的全新安装，默认情况下 Exment 位于“/”。详情请参阅[更改或删除 URL 中包含的“admin”](/zh/additional_prefix)。
+- 如果 `.env` 中有 `EXMENT_MANAGE_ROUTE_PREFIX` 这一行，打开“/”时会转到 Exment 的画面。要把面向使用者的网站放在“/”，请删除这一行，然后执行 `php artisan config:clear` 和 `php artisan route:clear`。
 
 ■端点“/”
 ![面向使用者的网站构建页面](../ja/img/public_site/public_site2.png)
@@ -81,6 +86,9 @@ Route::get('/', [\App\Http\Controllers\IndexController::class, 'index']);
 
 - CustomTable：相当于 Exment 的“自定义表”的 Model。
 - CustomTable::getEloquent('information')->getValueModel()：Exment 的表的数据用的 Model。表示用户输入的各条数据。
+- `publicItems()`：只取出可公开的数据的函数。列表、详情、编辑、更新、删除都使用它。
+- `where('value->view_flg', '1')`：只取出“显示标志”为 YES 的数据的条件示例。请根据所用的表修改条件，使页面只显示可公开的数据。
+- `withoutGlobalScope(CustomValueModelScope::class)`：Exment 不会向未登录的人返回数据。为了公开数据，这里去掉了这项确认。**去掉之后，权限的确认也不再进行。** 请务必加上可公开数据的条件（`where`）。
 
 ※其他控制器的写法，请参阅 [Laravel 的控制器说明](https://readouble.com/laravel/8.x/ja/controllers.html)（日语）。
 
@@ -92,12 +100,20 @@ namespace App\Http\Controllers;
 use Illuminate\Routing\Controller as BaseController;
 use Illuminate\Http\Request;
 use Exceedone\Exment\Model\CustomTable;
+use Exceedone\Exment\Model\CustomValueModelScope;
 
 class IndexController extends BaseController
 {
+    // 只取出可公开的数据（显示标志为 YES）
+    protected function publicItems(){
+        return CustomTable::getEloquent('information')->getValueModel()
+            ->withoutGlobalScope(CustomValueModelScope::class)
+            ->where('value->view_flg', '1');
+    }
+
     //列表页面
     public function index(Request $request){
-        $items = CustomTable::getEloquent('information')->getValueModel()->get();
+        $items = $this->publicItems()->get();
         return view('index', [
             'items' => $items,
         ]);
@@ -180,7 +196,7 @@ class IndexController extends BaseController
         @foreach($items as $item)
             <tr>
                 <td>{{$item->id}}</td>
-                <td>{{$item->getValue('title', 'html')}}</td>
+                <td>{{$item->getValue('title')}}</td>
                 <td>{{$item->created_at}}</td>
                 <td>{{$item->updated_at}}</td>
                 <td><a href="{{asset($item->id)}}">详情</a></td>
@@ -202,7 +218,8 @@ class IndexController extends BaseController
 ![面向使用者的网站构建页面](../ja/img/public_site/public_site5.png)
 
 #### 制作数据详情页面
-制作数据详情页面。在以下 3 个文件中追加内容。
+制作数据详情页面。在以下 3 个文件中追加内容。  
+※“显示标志”为 NO 的数据，不会出现在列表和详情中。在新建或编辑页面中以 NO 保存时，会返回列表。
 
 routes/web.php
 ~~~
@@ -215,7 +232,7 @@ app/Http/Controllers/IndexController.php（追加在 index 函数的下面）
 ~~~
   //详情页面
     public function show(Request $request, $id){
-        $item = CustomTable::getEloquent('information')->getValueModel()->find($id);
+        $item = $this->publicItems()->find($id);
         if(!$item){
             return redirect('');
         }
@@ -240,7 +257,7 @@ resources/views/show.blade.php（新建）
             </tr>
             <tr>
                 <th>标题</th>
-                <td>{{$item->getValue('title', 'html')}}</td>
+                <td>{{$item->getValue('title')}}</td>
             </tr>
             <tr>
                 <th>正文</th>
@@ -248,15 +265,15 @@ resources/views/show.blade.php（新建）
             </tr>
             <tr>
                 <th>显示标志</th>
-                <td>{!! $item->getValue('view_flg', 'html') !!}</td>
+                <td>{{$item->getValue('view_flg', true)}}</td>
             </tr>
             <tr>
                 <th>显示顺序</th>
-                <td>{!! $item->getValue('order', 'html') !!}</td>
+                <td>{{$item->getValue('order', true)}}</td>
             </tr>
             <tr>
                 <th>重要度</th>
-                <td>{!! $item->getValue('priority', 'html') !!}</td>
+                <td>{{$item->getValue('priority', true)}}</td>
             </tr>
             <tr>
                 <th>创建时间</th>
@@ -399,7 +416,7 @@ app/Http/Controllers/IndexController.php（追加在 store 函数的下面）
 ~~~
  // 编辑页面
     public function edit(Request $request, $id){
-        $item = CustomTable::getEloquent('information')->getValueModel()->find($id);
+        $item = $this->publicItems()->find($id);
         if(!$item){
             return redirect('');
         }
@@ -411,7 +428,10 @@ app/Http/Controllers/IndexController.php（追加在 store 函数的下面）
     // 执行编辑
     public function update(Request $request, $id){
         // 创建用于保存数据的 Model
-        $custom_value = CustomTable::getEloquent('information')->getValueModel()->find($id);
+        $custom_value = $this->publicItems()->find($id);
+        if(!$custom_value){
+            return redirect('/');
+        }
 
         // 设置值
         $custom_value->setValueStrictly([
@@ -447,19 +467,19 @@ resources/views/edit.blade.php（新建）
             </tr>
             <tr>
                 <th>标题</th>
-                <td><input type="text" name="title" value="{{old('title', $item->getValue('title', 'html'))}}" /></td>
+                <td><input type="text" name="title" value="{{old('title', $item->getValue('title'))}}" /></td>
             </tr>
             <tr>
                 <th>正文</th>
                 <td>
-                    <textarea name="body">{{old('body', $item->getValue('body', 'html'))}}</textarea>
+                    <textarea name="body">{{old('body', $item->getValue('body'))}}</textarea>
                 </td>
             </tr>
             <tr>
                 <th>显示标志</th>
                 <td>
                     <select name="view_flg">
-                    <option value="{{old('view_flg', $item->getValue('view_flg', 'html'))}}" selected>{{old('view_flg', $item->getValue('view_flg', 'html'))}}</option>
+                    <option value="{{old('view_flg', $item->getValue('view_flg'))}}" selected>{{$item->getValue('view_flg', true)}}</option>
                             <option value="0">NO</option>
                             <option value="1">YES</option>
                     </select>
@@ -468,14 +488,14 @@ resources/views/edit.blade.php（新建）
             <tr>
                 <th>显示顺序</th>
                 <td>
-                    <input type="number" name="order" value="{{old('order', $item->getValue('order', 'html'))}}"></input>
+                    <input type="number" name="order" value="{{old('order', $item->getValue('order'))}}"></input>
                 </td>
             </tr>
             <tr>
                 <th>重要度</th>
                 <td>
                     <select name="priority">
-                            <option value="{{old('priority', $item->getValue('priority', 'html'))}}" selected>{{old('priority', $item->getValue('priority', 'html'))}}</option>
+                            <option value="{{old('priority', $item->getValue('priority'))}}" selected>{{$item->getValue('priority', true)}}</option>
                             <option value="1">非常低</option>
                             <option value="2">低</option>
                             <option value="3">普通</option>
@@ -524,12 +544,13 @@ resources/views/index.blade.php（改写 td 标签的内容）
 ![面向使用者的网站构建页面](../ja/img/public_site/public_site8.png)
 
 #### 数据删除页面
-使数据可以删除。在以下 4 个文件中追加内容（或改写内容）。
+使数据可以删除。在以下 4 个文件中追加内容（或改写内容）。  
+※删除使用表单（POST）发送，而不是链接（GET）。因为如果用链接，只要打开链接，数据就会被删除。
 
 routes/web.php
 ~~~
 ///// 删除
-Route::get('/delete/{id}', [\App\Http\Controllers\IndexController::class, 'delete']);
+Route::delete('/{id}', [\App\Http\Controllers\IndexController::class, 'delete']);
 ~~~
 
 app/Http/Controllers/IndexController.php（追加在 update 函数的下面）
@@ -537,7 +558,10 @@ app/Http/Controllers/IndexController.php（追加在 update 函数的下面）
 // 执行删除
     public function delete(Request $request, $id){
         // 获取要删除的数据
-        $custom_value = CustomTable::getEloquent('information')->getValueModel()->find($id);
+        $custom_value = $this->publicItems()->find($id);
+        if(!$custom_value){
+            return redirect('/');
+        }
 
         // 删除数据
         $custom_value->delete();
@@ -551,13 +575,24 @@ resources/views/show.blade.php（改写第 1 个 div 标签的内容）
 ~~~
     <div>
         <a href="{{asset('/edit/' . $item->id)}}">编辑</a>
-        &nbsp;&nbsp;<a href="{{asset('/delete/' . $item->id)}}">删除</a>
+        &nbsp;&nbsp;
+        <form method="post" action="{{asset('/' . $item->id)}}" style="display:inline" onsubmit="return confirm('要删除吗？')">
+            @csrf
+            @method('DELETE')
+            <button type="submit">删除</button>
+        </form>
     </div>
 ~~~
 
 resources/views/index.blade.php（改写 td 标签的内容）
 ~~~
-<td><a href="{{asset($item->id)}}">详情</a>&nbsp;&nbsp;<a href="{{asset('edit/'.$item->id)}}">编辑</a>&nbsp;&nbsp;<a href="{{asset('/delete/' . $item->id)}}">删除</a></td>
+<td><a href="{{asset($item->id)}}">详情</a>&nbsp;&nbsp;<a href="{{asset('edit/'.$item->id)}}">编辑</a>&nbsp;&nbsp;
+    <form method="post" action="{{asset('/' . $item->id)}}" style="display:inline" onsubmit="return confirm('要删除吗？')">
+        @csrf
+        @method('DELETE')
+        <button type="submit">删除</button>
+    </form>
+</td>
 ~~~
 
 #### 显示结果

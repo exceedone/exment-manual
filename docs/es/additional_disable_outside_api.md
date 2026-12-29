@@ -6,6 +6,9 @@ Exment puede comunicarse con otros servidores para los siguientes fines.
 
 - Para saber si hay una versión más reciente de Exment, se comunica con el sistema de paquetes y obtiene la información de la última versión.
 - Para mostrarla en la "Lista de novedades de Exment" del panel, se comunica con el sitio oficial de Exment (exment.net) y obtiene las novedades.
+- Para actualizar automáticamente los datos de países y direcciones IP que se usan en la restricción por país.
+
+※ Este ajuste solo detiene la comunicación indicada arriba. No detiene el correo, los Webhook, las notificaciones a LINE, la sincronización de datos, etc. Si quiere detenerlos, hágalo en el ajuste de cada uno.
 
 ### Pasos de configuración 
 > Este procedimiento cambió a partir de v1.3.0.

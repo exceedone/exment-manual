@@ -90,7 +90,8 @@ php artisan exment:encrypt-column (Tabellenname) (Spaltenname)
 - Den Schlüssel wechseln:
   1. Mit `php artisan exment:data-key generate` einen neuen Schlüssel erstellen und **an den Anfang** von `DATA_ENCRYPTION_KEYS` setzen (den alten dahinter behalten). Beispiel: `DATA_ENCRYPTION_KEYS="k2:(neuer Schlüssel),k1:(alter Schlüssel)"`
   2. Mit `php artisan exment:data-key rotate` die Werte des alten Schlüssels mit dem neuen neu verschlüsseln. Führen Sie auch den Befehl `rotate` im [Wartungsmodus](/de/maintenance) aus, während niemand Daten speichert: Was währenddessen gespeichert wird, kann auf den früheren Wert zurückfallen.
-  3. Mit `php artisan exment:data-key status` prüfen, dass kein Wert mehr den alten Schlüssel verwendet, dann den alten Schlüssel entfernen.
+  3. Auch die Geheimnisse der Zwei-Faktor-Authentifizierung, der Anmeldeeinstellungen, der Benachrichtigungen, der Freigabelinks usw. sind mit denselben Schlüsseln verschlüsselt. `data-key status` zählt sie nicht mit; auch bei 0 kann der alte Schlüssel also noch nötig sein. Erstellen Sie eine [Sicherung](/de/backup) und führen Sie `php artisan exment:app-key migrate` aus.
+  4. Prüfen Sie, dass bei `php artisan exment:app-key status` „to move“, „not read“ und „failed“ überall 0 sind und `php artisan exment:data-key status` für den alten Schlüssel 0 Werte zeigt. Entfernen Sie erst dann den alten Schlüssel. Bewahren Sie eine Kopie des alten Schlüssels an einem sicheren Ort außerhalb des Servers auf, solange Sie frühere Sicherungen behalten.
 
 ## Parameter von Benachrichtigungen und Dokumenten
 - `${file:Spaltenname}` funktioniert nur für die Anhänge von Spalten des Typs „Datei“ und „Bild“. Jede andere Spalte (auch verschlüsselte) ergibt einen leeren Wert ([Parameter](/de/params)).

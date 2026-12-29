@@ -230,7 +230,7 @@ Se pueden registrar de una vez archivos adjuntos en las columnas personalizadas 
 ![Importación de archivos](../ja/img/import/file_import1.png)  
 
 ### Especificación
-- Si se importa un archivo adjunto nuevo en una columna personalizada que ya tiene un archivo adjunto registrado, el archivo anterior se elimina.
+- Si se importa un archivo adjunto nuevo en una columna personalizada que ya tiene un archivo adjunto registrado, el archivo anterior se elimina. Descargue antes los archivos que necesite. En las columnas que permiten varios archivos, los anteriores se conservan y se añade el nuevo.
 
 
 ### Preparación de los datos que se importan
@@ -259,7 +259,7 @@ Nota: los archivos de la carpeta se importan por orden de nombre. Por eso, cuand
     2. "(nombre de la tabla personalizada).(número correlativo).csv"   Ejemplo: client.1.csv, client.002.csv
     3. "(número correlativo).(nombre de la tabla personalizada).csv"   Ejemplo: 01.client.csv, 02.estimate.csv
 
-- Con xlsx, el nombre del archivo es libre. El nombre de la hoja debe tener el siguiente formato.  
+- También con xlsx, use una de las formas de nombre de archivo de arriba, terminada en ".xlsx" (ejemplo: client.xlsx). La tabla de destino se decide por el nombre del archivo. El nombre de la hoja debe tener el siguiente formato.  
 
     1. "(nombre de la tabla personalizada)"    Ejemplo: client
 
@@ -343,7 +343,7 @@ Nota: los archivos de la carpeta se importan por orden de nombre. Por eso, cuand
     2. "(nombre de la tabla personalizada).(número correlativo).csv"   Ejemplo: client.1.csv, client.002.csv
     3. "(número correlativo).(nombre de la tabla personalizada).csv"   Ejemplo: 01.client.csv, 02.estimate.csv
 
-- Con xlsx, el nombre del archivo es libre. El nombre de la hoja debe tener el siguiente formato.  
+- También con xlsx, use una de las formas de nombre de archivo de arriba, terminada en ".xlsx" (ejemplo: client.xlsx). La tabla de destino se decide por el nombre del archivo. El nombre de la hoja debe tener el siguiente formato.  
 
     1. "(nombre de la tabla personalizada)"    Ejemplo: client
 

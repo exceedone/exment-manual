@@ -24,7 +24,7 @@ EXMENT_ARCHIVE_MAIL_ATTACHMENT=1
 - Cài zip bằng lệnh quản lý package của hệ điều hành, như yum.
 
 ~~~
-// Trường hợp CentOS
+# Trường hợp CentOS
 yum install zip
 ~~~
 

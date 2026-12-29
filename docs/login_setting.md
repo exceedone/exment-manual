@@ -166,10 +166,11 @@ You can reset the password of a user by a command. It also brings back a system 
 - Log in to the server and run the following command in the Exment folder.
 
 ~~~
-php artisan exment:resetpassword --email=foobar@test.com --password=P@ssw0rd!
+php artisan exment:resetpassword --email=user@example.com --password=P@ssw0rd!
 ~~~
 
-- This command sets the password "P@ssw0rd!" for the user whose email address is "foobar@test.com".
+- This command sets the password `P@ssw0rd!` for the user whose email address is `user@example.com`.
+- A password written in the command may stay in the command history of the server. If you do not want that, use `--random=1` described below.
 
 
 ### Command arguments
@@ -217,8 +218,8 @@ php artisan exment:resetpassword --id=1 --password=P@ssw0rd!
 # Example: set a random password for the user with user code "user1" and send an email
 php artisan exment:resetpassword --user_code=user1 --random=1 --send=1
 
-# Example: set a random password for the user with email address "foobar@test.com"
-php artisan exment:resetpassword --email=foobar@test.com --random=1
+# Example: set a random password for the user with email address "user@example.com"
+php artisan exment:resetpassword --email=user@example.com --random=1
 Executed password reset. A new password is : XXXXXXXXXX #The new password is shown on the console
 ~~~
 

@@ -118,7 +118,8 @@ Là URI được mở khi nhấp.
 
 - Khi loại menu là "URL tùy chỉnh": hãy điền URI được mở khi nhấp.  
 ※ URL của trang thực tế được mở sẽ như sau.
-http(s)://(URL của Exment)/(URI đã điền)
+http(s)://(URL của Exment)/(URI đã điền)  
+Để mở trang khác, hãy điền nguyên URL bắt đầu bằng `https://` (mở trong tab mới).  
 ![Màn hình menu](../img/menu/menu_new8.png)
 
 > Ở site cài đặt lần đầu với phiên bản trước v3.0.2, giới hạn số ký tự đăng ký được cho URI được đặt dưới 50 ký tự. Khi đăng ký URI dài hơn, hãy xử lý theo [Sửa lỗi: URL của menu chỉ tối đa 50 ký tự](/patch/menu_uri_length).
@@ -170,5 +171,7 @@ Khi chỉnh sửa menu, hãy nhấp liên kết [Chỉnh sửa] ở dòng đó.
 ### Xóa
 Khi xóa menu, hãy nhấp liên kết [Xóa] ở dòng đó.  
 ![Màn hình menu](../img/menu/menu_delete.png)
+
+Khi xóa menu cha, các menu bên trong cũng bị xóa theo. Hãy chuyển những menu muốn giữ ra ngoài trước. Xóa menu không làm mất bảng và dữ liệu.
 
 > Ở site cài trước v7.2.1, **danh sách nhật ký thao tác** không hiển thị trong các mục menu. Khi cần, hãy thiết lập từ danh sách. Ở site cài mới từ v7.2.1 trở đi, nó được hiển thị ở "Cài đặt: Người dùng và quyền".

@@ -11,6 +11,8 @@ Der Aufgabenplan wird für Folgendes verwendet.
 ※Das läuft nur, wenn „MEILISEARCH_REPAIR_ENABLED“ auf true steht, und zwar zur Uhrzeit von „MEILISEARCH_REPAIR_AT“. Einzelheiten stehen auf der [Seite zur Volltextsuchmaschine (Meilisearch)](/de/additional_meilisearch).
 
 ### Einrichtung (Linux)
+Führen Sie ihn mit demselben Benutzer wie den Webserver aus. Bei einem anderen Benutzer kann die Weboberfläche möglicherweise nicht mehr in Dateien wie die Logs schreiben. Beispiele: `www-data` unter Ubuntu (`sudo crontab -u www-data -e`), auf einem Mietserver Ihr eigener Benutzer.
+
 **(1) Führen Sie den folgenden Befehl aus.**
 
 ~~~
@@ -143,6 +145,8 @@ Löschen Sie den Einstellungswert EXMENT_DEBUG_MODE_SCHEDULE, außer wenn Sie de
 
 ### Befehl direkt ausführen
 Wenn Benachrichtigung oder Sicherung nicht richtig laufen, können Sie auch den Zeitplan-Befehl von Exment selbst ausführen und so prüfen.  
+**Beim Ausführen werden passende Benachrichtigungen tatsächlich gesendet, und auch die Sicherung startet tatsächlich.** Führen Sie den Befehl zu einer Zeit aus, die die Benutzer wenig beeinträchtigt.
+
 Führen Sie den folgenden Befehl aus.
 
 ```

@@ -48,10 +48,10 @@ EXMENT_DRIVER_BACKUP=(Key name of the driver you want to use for backup)
 EXMENT_DRIVER_TEMPLATE=(Key name of the driver you want to use for templates)
 EXMENT_DRIVER_PLUGIN=(Key name of the driver you want to use for plugins)
 
-// Example 1: When you want to use FTP only for the backup destination
+# Example 1: When you want to use FTP only for the backup destination
 EXMENT_DRIVER_BACKUP=ftp
 
-// Example 2: When you want to change all upload destinations to Amazon S3
+# Example 2: When you want to change all upload destinations to Amazon S3
 EXMENT_DRIVER_EXMENT=s3
 EXMENT_DRIVER_BACKUP=s3
 EXMENT_DRIVER_TEMPLATE=s3
@@ -149,10 +149,10 @@ FTP_ROOT_BACKUP=(FTP root path used for backup)
 FTP_ROOT_TEMPLATE=(FTP root path used for templates)
 FTP_ROOT_PLUGIN=(FTP root path used for plugins)
 
-// Example 1: Specify the FTP root path of the backup
+# Example 1: Specify the FTP root path of the backup
 FTP_ROOT_BACKUP=/var/foo/exment/ftp/backup
 
-// Example 2: Specify all FTP root paths
+# Example 2: Specify all FTP root paths
 FTP_ROOT_EXMENT=/var/foo/exment/ftp/admin
 FTP_ROOT_BACKUP=/var/foo/exment/ftp/backup
 FTP_ROOT_TEMPLATE=/var/foo/exment/ftp/template
@@ -211,10 +211,10 @@ SFTP_ROOT_BACKUP=(SFTP root path used for backup)
 SFTP_ROOT_TEMPLATE=(SFTP root path used for templates)
 SFTP_ROOT_PLUGIN=(SFTP root path used for plugins)
 
-// Example 1: Specify the SFTP root path of the backup
+# Example 1: Specify the SFTP root path of the backup
 SFTP_ROOT_BACKUP=/var/foo/exment/sftp/backup
 
-// Example 2: Specify all SFTP root paths
+# Example 2: Specify all SFTP root paths
 SFTP_ROOT_EXMENT=/var/foo/exment/sftp/admin
 SFTP_ROOT_BACKUP=/var/foo/exment/sftp/backup
 SFTP_ROOT_TEMPLATE=/var/foo/exment/sftp/template
@@ -274,14 +274,14 @@ AWS_BUCKET_BACKUP=(AWS S3 bucket used for backup)
 AWS_BUCKET_TEMPLATE=(AWS S3 bucket used for templates)
 AWS_BUCKET_PLUGIN=(AWS S3 bucket used for plugins)
 
-// Example 1: Specify the AWS S3 bucket of the backup
-AWS_BUCKET_BACKUP=exment_backup
+# Example 1: Specify the AWS S3 bucket of the backup
+AWS_BUCKET_BACKUP=exment-backup
 
-// Example 2: Specify all AWS S3 buckets
-AWS_BUCKET_EXMENT=exment_default
-AWS_BUCKET_BACKUP=exment_backup
-AWS_BUCKET_TEMPLATE=exment_template
-AWS_BUCKET_PLUGIN=exment_plugin
+# Example 2: Specify all AWS S3 buckets
+AWS_BUCKET_EXMENT=exment-default
+AWS_BUCKET_BACKUP=exment-backup
+AWS_BUCKET_TEMPLATE=exment-template
+AWS_BUCKET_PLUGIN=exment-plugin
 ~~~
 
 - When the save destination of attachments is Amazon S3, downloading an attachment redirects to a temporary URL (signed URL) of Amazon S3. The browser downloads the file directly from Amazon S3, without going through Exment.  
@@ -328,14 +328,14 @@ AZURE_STORAGE_CONTAINER_BACKUP=(Azure Blob container used for backup)
 AZURE_STORAGE_CONTAINER_TEMPLATE=(Azure Blob container used for templates)
 AZURE_STORAGE_CONTAINER_PLUGIN=(Azure Blob container used for plugins)
 
-// Example 1: Specify the Azure Blob container of the backup
-AZURE_STORAGE_CONTAINER_BACKUP=exment_backup
+# Example 1: Specify the Azure Blob container of the backup
+AZURE_STORAGE_CONTAINER_BACKUP=exment-backup
 
-// Example 2: Specify all Azure Blob containers
-AZURE_STORAGE_CONTAINER_EXMENT=exment_default
-AZURE_STORAGE_CONTAINER_BACKUP=exment_backup
-AZURE_STORAGE_CONTAINER_TEMPLATE=exment_template
-AZURE_STORAGE_CONTAINER_PLUGIN=exment_plugin
+# Example 2: Specify all Azure Blob containers
+AZURE_STORAGE_CONTAINER_EXMENT=exment-default
+AZURE_STORAGE_CONTAINER_BACKUP=exment-backup
+AZURE_STORAGE_CONTAINER_TEMPLATE=exment-template
+AZURE_STORAGE_CONTAINER_PLUGIN=exment-plugin
 ~~~
 
 

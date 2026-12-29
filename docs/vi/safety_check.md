@@ -241,7 +241,7 @@ http(s)://(URL của Exment)/data/safety_check_answer
 #### Ví dụ tạo view
 Tạo [view tùy chỉnh](/vi/view) cho bảng Câu trả lời xác nhận an toàn sẽ giúp xem tình hình dễ hơn.
 
-- **Danh sách người chưa trả lời**: tạo view (Chế độ xem danh sách), và ở Điều kiện hiển thị dữ liệu, đặt điều kiện "Tình trạng an toàn" là "not_answered". Thêm điều kiện của "Sự kiện" thì lọc được theo một xác nhận an toàn cụ thể.
+- **Danh sách người chưa trả lời**: tạo view (Chế độ xem danh sách), và ở Điều kiện hiển thị dữ liệu, đặt điều kiện "Tình trạng an toàn" là "Chưa trả lời". Thêm điều kiện của "Sự kiện" thì lọc được theo một xác nhận an toàn cụ thể.
 - **Số người theo tình trạng an toàn**: tạo Chế độ xem tổng hợp, nhóm theo "Tình trạng an toàn" và hiển thị số lượng.
 
 ## Gửi lại và kết thúc

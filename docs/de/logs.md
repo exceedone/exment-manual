@@ -107,6 +107,11 @@ Unten stehen die Standardwerte von `operation_log` aus `config/exment.php`. (Ein
         // Kanaldaten der LINE Messaging API
         'system_line_channel_token',
         'system_line_channel_secret',
+        // URL von Teams (Workflow)
+        'system_teams_workflow_url',
+        'system_teams_workflow_url_new',
+        // Geheimnis für den E-Mail-Versand mit OAuth 2.0
+        'system_mail_oauth_client_secret',
         // Passwort der Datenbankverbindung eines Plugins
         'custom_password',
         // Anmeldedaten eines Plugins (CRUD-Seite)
@@ -116,6 +121,8 @@ Unten stehen die Standardwerte von `operation_log` aus `config/exment.php`. (Ein
 
     // Feldnamen, die nur auf bestimmten Seiten und in bestimmten APIs maskiert werden
     'mask_columns_by_uri' => [
+        // Bildschirm zum Verbinden des E-Mail-Versands mit OAuth 2.0
+        'mail_oauth_setting/*' => ['code', 'state'],
         // Seite der API-Einstellungen
         'api_setting*' => ['id', 'secret', 'client_api_key'],
         // API zum Abrufen des OAuth-Tokens

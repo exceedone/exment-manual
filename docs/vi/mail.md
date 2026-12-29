@@ -34,7 +34,8 @@ Khi muốn chỉnh sửa mẫu, hãy nhấp liên kết [Chỉnh sửa] ở dòn
 ### Xóa
 Khi muốn xóa mẫu, hãy nhấp liên kết [Xóa] ở dòng tương ứng.  
 ![Màn hình mẫu thông báo](../img/mail/mail_delete.png)
-**<span style="color: red; ">※ Tuy nhiên, mẫu đã được thiết lập ở màn hình thông báo thì không xóa được.</span>**
+**<span style="color: red; ">※ Tuy nhiên, mẫu đã được thiết lập ở màn hình thông báo thì không xóa được.</span>**  
+Các mẫu mà chính Exment sử dụng (như đặt lại mật khẩu, thông báo workflow) cũng không xóa được.
 
 ## Tệp đính kèm, tệp đính kèm tùy chỉnh
 Khi thông báo bằng email, có thể đính kèm và gửi các tệp đã thiết lập sẵn trong mẫu thông báo.  

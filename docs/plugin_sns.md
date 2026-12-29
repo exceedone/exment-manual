@@ -201,7 +201,7 @@ System administrators can do everything an SNS admin can. Users who are in none 
 - The channel secret and the access tokens are stored encrypted, apart from the tables you can see. They are never shown on the screens and never written to the logs (nor the body or headers of a request).
 - **Sending is off at first.** Nothing is sent until "Send to SNS" is turned on in Feature Management, and you can stop every send at once by turning it off.
 - A webhook request without a correct LINE signature is refused. Many bad requests from the same address are refused for 30 minutes.
-- When `APP_KEY` changes, `php artisan exment:app-key` moves the plugin's secrets too.
+- To change `APP_KEY`, do not use `php artisan key:generate` (the saved secrets could no longer be read). Take a backup, then run `php artisan exment:app-key rotate` and after it `php artisan exment:app-key migrate`. The plugin's secrets are moved too. For the details, see [Protecting secrets](/secrets?id=changing-app_key).
 - A friend's ID, display name, picture and messages are personal data. Write the purpose and a link to your terms in the greeting template. Consents can be kept in "SNS consents".
 
 ## Coming soon: Meta, X and Google

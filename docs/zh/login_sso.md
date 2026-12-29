@@ -175,6 +175,12 @@ EXMENT_CUSTOM_LOGIN_DISABLED=true
 
 进行这个设置后，登录画面会显示普通的 ID 和密码的登录表单。修改完成后，请删除这一行。
 
+没有 Exment 密码时，请在服务器上执行以下命令生成密码（`--random=1` 会自动生成密码）。
+
+~~~
+php artisan exment:resetpassword --user_code=(用户代码) --random=1
+~~~
+
 
 ### 关于 SSO 登录时的验证
 用 SSO 登录时，会按下面的规则检查（验证）从提供商收到的用户信息（以下称“提供商用户”）。  

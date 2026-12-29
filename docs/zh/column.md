@@ -31,6 +31,10 @@
 ![自定义列页面](../img/column/column_edit.png)
 
 ## 删除
+<span class="red bold">删除列后，所有数据中该列的值也会被删除，不能从画面上恢复。</span>表单和视图中的该列，以及视图的条件、排序、汇总等使用该列的设置也会被删除。
+
+删除之前，请用[导出](/zh/data_import_export)保存数据，并进行[备份](/zh/backup)。还请确认计算公式、通知等没有使用该列。
+
 想删除列时，请点击那一行的［删除］链接。  
 ![自定义列页面](../img/column/column_delete.png)
 **<span style="color: red; ">※不过，系统安装的列不能删除。</span>**
@@ -327,7 +331,9 @@ id,suuid,parent_id,parent_type,created_at,updated_at,deleted_at,created_user,upd
 - **要更改值时，请输入完整的新值。** 输入与当前值不同的遮盖形式（例如 `****0000`）时，该行会出错。
 
 ### 更换密钥
-用 `exment:data-key generate` 生成新密钥，放在 `DATA_ENCRYPTION_KEYS` 的最前面，然后运行 `php artisan exment:data-key rotate`。`php artisan exment:data-key status` 可以查看每个密钥的值的数量。旧密钥请在数量变为 0 之后再删除。
+用 `exment:data-key generate` 生成新密钥，放在 `DATA_ENCRYPTION_KEYS` 的最前面，然后运行 `php artisan exment:data-key rotate`。`php artisan exment:data-key status` 可以查看每个密钥的值的数量。旧密钥请在数量变为 0 之后再删除。但是，还原以前的备份时，还需要当时的旧密钥（在 `DATA_ENCRYPTION_KEYS` 中，最前面写当前密钥，后面写旧密钥）。备份中不包含密钥。在保留以前的备份期间，请把旧密钥保管在另一个安全的地方。
+
+**删除旧密钥之前：** 两步验证、登录设置、通知、共享链接等的机密信息也用同一密钥加密。`data-key status` 的数量不包含这些，因此即使为 0，也可能仍需要旧密钥。请先做好[备份](/zh/backup)，然后执行 `php artisan exment:app-key migrate`。确认 `php artisan exment:app-key status` 的“to move”“not read”“failed”全部为 0，并且 `php artisan exment:data-key status` 中旧密钥的值也为 0 之后，再移除旧密钥。
 
 `rotate` 命令也请在[维护模式](/zh/maintenance)中、没有人保存数据的期间执行。执行期间保存的内容可能会恢复为以前的值。
 
@@ -343,17 +349,20 @@ id,suuid,parent_id,parent_type,created_at,updated_at,deleted_at,created_user,upd
 
 #### 正则表达式的例子
 ~~~
-# 电话号码  
-^0\d{2,3}-\d{1,4}-\d{4}$
+# 电话号码（有连字符。例：03-1234-5678、090-1234-5678、0120-000-000）
+^0\d{1,4}-\d{1,4}-\d{3,4}$
+
+# 电话号码（无连字符。例：0312345678、09012345678）
+^0\d{9,10}$
 
 # 邮政编码  
 ^\d{3}-\d{4}$
 
 # 仅平假名
-^[ぁ-ん]+$
+^[ぁ-んー]+$
 
 # 仅片假名
-^[ァ-ヴ]+$
+^[ァ-ヴー]+$
 ~~~
 
 
@@ -417,7 +426,7 @@ id,suuid,parent_id,parent_type,created_at,updated_at,deleted_at,created_user,upd
 | ${value:(列名)} | ${value:mitsumori_zeigaku} | 设置同一个表内的其他值。<br />(例：对报价明细表填写报价额${value:mitsumori_zeigaku}时，会设置项目“报价额”中输入的值)  |
 | ${select_table:(列名).(引用的表的列名)} | ${select_table:client.client_shikiri} | 同一个表内的列类型为“从其他表中选择”“用户”“组织”时，设置引用的列的值。<br />(例：“合同信息(contract)”表中有“客户(client)”列，并引用“客户信息(client)”表时，设置${select_table:client.client_shikiri}，就会设置“客户信息(client)”表的客户折扣值(client_shikiri)中输入的值)  |
 | ${parent:(列名)} | ${parent:mitsumori_value} | 设置父表的其他值。<br />(例：报价表和报价明细表是 1:n 关联，对报价明细表的列填写父表列的报价额${parent:mitsumori_value}时，会设置父数据“报价额”中输入的列“报价额”的值)  |
-| ${sum:(子表名).(子表的列名)} | ${sum:mitsumori_detail.mitsumori_zeigaku} | 设置了 1:n 关联，并且是同时输入父子数据的表单时，设置子表中指定列的值的合计值。<br />(例：报价表和报价明细表是 1:n 关联，对报价表的列填写子表列的报价明细额${sum:mitsumori_detail:mitsumori_zeigaku}时，会设置子数据“报价额”的所有数据合计的值)  |
+| ${sum:(子表名).(子表的列名)} | ${sum:mitsumori_detail.mitsumori_zeigaku} | 设置了 1:n 关联，并且是同时输入父子数据的表单时，设置子表中指定列的值的合计值。<br />(例：报价表和报价明细表是 1:n 关联，对报价表的列填写子表列的报价明细额${sum:mitsumori_detail.mitsumori_zeigaku}时，会设置子数据“报价额”的所有数据合计的值)  |
 | ${count:(子表名)} | ${count:mitsumori_detail} | 设置了 1:n 关联，并且是同时输入父子数据的表单时，设置子表的条数。<br />(例：报价表和报价明细表是 1:n 关联时，设置子表的条数)  |
 
 

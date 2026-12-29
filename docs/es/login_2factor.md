@@ -45,3 +45,7 @@ Al introducir correctamente el código de autenticación y enviarlo, termina el 
 ![Pantalla de configuración del sistema](../img/login/login_2factor7.png)  
 
 > En la autenticación de dos factores, si se equivoca al introducir el código de autenticación más de un cierto número de veces, se bloquea el inicio de sesión desde la conexión con la que se hizo la autenticación. Tenga cuidado.
+
+## Si ha cambiado de smartphone o lo ha perdido
+- **Ha cambiado de smartphone o ha borrado la aplicación:** en la pantalla del código de autenticación, haga clic en «Reenviar el correo de registro de Google Authenticator.». Abra el enlace del correo y lea el código QR con el smartphone nuevo. El smartphone anterior sigue mostrando los mismos códigos, así que borre el registro que quede en él.
+- **Ha perdido el smartphone o se lo han robado:** avise enseguida al administrador. Para administradores: [cómo repetir el registro](/es/login_2factor_setting?id=reset-phone).

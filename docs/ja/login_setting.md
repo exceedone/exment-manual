@@ -166,10 +166,11 @@ EXMENT_SESSION_EXPIRE_ON_CLOSE=true
 - サーバーにログインし、Exment のフォルダーで、次のコマンドを実行します。
 
 ~~~
-php artisan exment:resetpassword --email=foobar@test.com --password=P@ssw0rd!
+php artisan exment:resetpassword --email=user@example.com --password=P@ssw0rd!
 ~~~
 
-- このコマンドは、Eメールアドレスが"foobar@test.com"のユーザーに、パスワード"P@ssw0rd!"を設定します。
+- このコマンドは、Eメールアドレスが`user@example.com`のユーザーに、パスワード`P@ssw0rd!`を設定します。
+- パスワードをコマンドに書くと、サーバーのコマンドの履歴に残ることがあります。残したくないときは、下の `--random=1` を使ってください。
 
 
 ### コマンドの引数
@@ -217,8 +218,8 @@ php artisan exment:resetpassword --id=1 --password=P@ssw0rd!
 # 例 : ユーザーコード"user1"のユーザーに、ランダムパスワードをセットし、メール送信する
 php artisan exment:resetpassword --user_code=user1 --random=1 --send=1
 
-# 例 : Eメールアドレス"foobar@test.com"のユーザーに、ランダムパスワードをセットする
-php artisan exment:resetpassword --email=foobar@test.com --random=1
+# 例 : Eメールアドレス"user@example.com"のユーザーに、ランダムパスワードをセットする
+php artisan exment:resetpassword --email=user@example.com --random=1
 パスワードをリセットしました。新しいパスワード：XXXXXXXXXX #変更後のパスワードがコンソール出力される
 ~~~
 

@@ -170,7 +170,7 @@ Systemadministratoren dürfen alles, was ein SNS-Administrator darf. Benutzer, d
 - Channel Secret und Access Tokens werden verschlüsselt und getrennt von den sichtbaren Tabellen gespeichert. Sie werden nie in den Bildschirmen angezeigt und nie in Protokolle geschrieben (auch nicht Inhalt oder Header einer Anfrage).
 - **Das Senden ist zunächst aus.** Bis „An SNS senden“ in der Funktionsverwaltung eingeschaltet ist, wird nichts gesendet; durch Ausschalten stoppen Sie jedes Senden sofort.
 - Eine Webhook-Anfrage ohne korrekte Signatur von LINE wird abgelehnt. Nach zu vielen ungültigen Anfragen von derselben Adresse wird diese 30 Minuten lang abgelehnt.
-- Wenn sich `APP_KEY` ändert, überträgt `php artisan exment:app-key` auch die Geheimnisse des Plugins.
+- Verwenden Sie zum Ändern von `APP_KEY` nicht `php artisan key:generate` (gespeicherte Geheimnisse wären nicht mehr lesbar). Erstellen Sie eine Sicherung und führen Sie dann `php artisan exment:app-key rotate` und danach `php artisan exment:app-key migrate` aus. Auch die Geheimnisse des Plugins werden übertragen.
 - ID, Anzeigename, Bild und Nachrichten eines Freundes sind personenbezogene Daten. Schreiben Sie den Zweck und einen Link zu Ihren Nutzungsbedingungen in die Begrüßungsvorlage. Einwilligungen können Sie in „SNS-Einwilligungen“ festhalten.
 
 ## Demnächst: Meta, X und Google

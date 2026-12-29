@@ -1,5 +1,7 @@
 # Anlagenpaket
-Ein Paket zur Verwaltung der Anlagen des Unternehmens wie PCs, Tische und Maschinen sowie ihrer Ausleihe, Inventur, Anträge und Wartung (ab Exment 7.3). Es wird hinzugefügt, wenn Sie unter „Administratoreinstellungen“ → „Funktionsverwaltung“ „Anlagen“ auf „Verwenden“ stellen. Wie Sie es hinzufügen, aktualisieren und rückgängig machen, steht unter [Pakete](/de/pack).
+Ein Paket zur Verwaltung der Anlagen des Unternehmens wie PCs, Tische und Maschinen sowie ihrer Ausleihe, Inventur, Anträge und Wartung (das Hinzufügen über die „Funktionsverwaltung“ ist ab 8.0 verfügbar). Es wird hinzugefügt, wenn Sie unter „Administratoreinstellungen“ → „Funktionsverwaltung“ „Anlagen“ auf „Verwenden“ stellen. Wie Sie es hinzufügen, aktualisieren und rückgängig machen, steht unter [Pakete](/de/pack).
+
+> **Mit dem aktuellen Exment 7.3 wählen Sie zum Hinzufügen bitte „Asset-Paket“ im [Bildschirm „Vorlagen“](/de/template).** Das Hinzufügen über die „Funktionsverwaltung“ und die Seite „Anlagenübersicht“ sind ab 8.0 verfügbar. Das Paket von 7.3 kann weniger Spalten enthalten als die Tabelle auf dieser Seite.
 
 ## Was hinzugefügt wird
 | Tabelle | Inhalt |

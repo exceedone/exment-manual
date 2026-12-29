@@ -2,6 +2,8 @@
 Estos son ejemplos de configuración de flujos de trabajo. Elija el ejemplo que más se parezca al flujo que quiere crear e introduzca los datos tal como se indica.  
 Para el significado de cada elemento, vea [Configuración del flujo de trabajo](/es/workflow_setting).
 
+En todos los ejemplos, después de introducir y guardar hasta el Step2, haga lo indicado en «[Después de la configuración](?id=después-de-la-configuración)» para que se pueda usar.
+
 | El flujo que quiere crear | Ejemplo |
 |---|---|
 | Un flujo sencillo: solo solicitar y aprobar o rechazar | [Solicitar → Aprobar / Rechazar](#example1) |
@@ -18,8 +20,8 @@ Para el significado de cada elemento, vea [Configuración del flujo de trabajo](
 Cómo configurar un flujo sencillo en el que se solicita un dato y se aprueba o se rechaza.  
 
 ![Pantalla del flujo de trabajo](../img/workflow/workflow1.png)  
-- El usuario hace la solicitud al departamento de administración
-- El departamento de administración aprueba la solicitud, o la rechaza
+- El usuario hace la solicitud al grupo de administración
+- El grupo de administración aprueba la solicitud, o la rechaza
 - Un dato aprobado ya no se puede modificar después
 
 
@@ -128,7 +130,10 @@ No permitir editar los datos: "YES"
 - **Configuración de acciones, fila 1**  
 Nombre de la acción: "Solicitar"  
 Estado antes de la ejecución: "Sin solicitar"  
-Configuración de acciones > Estado después de la ejecución: vea la imagen de abajo  
+Configuración de acciones > Estado después de la ejecución: configure las dos condiciones siguientes.
+
+- Condición 1: "En solicitud al director". "Importe", "Mayor o igual que el valor de búsqueda", "100000"
+- Condición 2 (márquela para usarla): "En solicitud al jefe de sección". "Importe", "Menor que el valor de búsqueda", "100000"
 
 ![Pantalla del flujo de trabajo](../img/workflow/workflow_example2_3.png)  
 >Si el tipo de columna del elemento de la condición es Selección (desde tabla), el texto que se muestra en el valor de la condición se puede cambiar en la [Configuración de columnas de encabezado](/es/table).
@@ -440,3 +445,8 @@ Configuración de opciones > Condición para avanzar al siguiente estado: "1 o m
 Configuración de opciones > Comentario: "Opcional"  
 Configuración de opciones > Acción especial: marcado  
 
+## Después de la configuración
+En todos los ejemplos, haga estas dos cosas después del Step2. Si no, los botones de acción no aparecen en la pantalla de los datos.
+
+1. Haga clic en [Completar configuración], arriba a la derecha de la página de configuración del flujo de trabajo ([Completar configuración](/es/workflow_setting?id=completar-configuración)). Después ya no se pueden añadir, eliminar ni reordenar estados, así que compruebe antes los estados.
+2. En la configuración de uso, marque «Usar» en la tabla que usa el flujo de trabajo y guarde ([Step4.Configuración de uso](/es/workflow_setting?id=step4-configuración-de-uso)).

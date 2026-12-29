@@ -88,6 +88,16 @@ http(s)://(URL von Exment)/api_setting
 
 ![Seite der API-Authentifizierung](../img/api/api_setting3.png)  
 
+- Bei Websites mit Exment bis 7.3, die mit Composer und nicht mit der offiziellen zip-Datei installiert wurden, erscheint nach der Anmeldung unter Umständen „Unauthenticated.“, und der Vorgang bleibt stehen. Erstellen Sie in diesem Fall im Exment-Projekt die Datei `config/passport.php` mit dem folgenden Inhalt und führen Sie `php artisan config:clear` aus. Wenn die Datei schon vorhanden ist, ändern Sie nur `guard` auf `admin`.
+
+~~~ php
+<?php
+
+return [
+    'guard' => 'admin',
+];
+~~~
+
 ##### Umsetzung im selbst entwickelten Webdienst
 - Erstellen Sie im Webdienst einen Endpunkt, der die Authentifizierungsseite von Exment aufruft.
 
@@ -103,18 +113,26 @@ Beispiel: http://localhost/oauth/authorize?response_type=code&client_id=aaaaaaaa
 
 - Beispiel:
 ~~~ php
+use Illuminate\Http\Request;
+use Illuminate\Support\Str;
+
 // Umsetzung im Webdienst
-Route::get('/redirect', function () {
+Route::get('/redirect', function (Request $request) {
+    $request->session()->put('state', $state = Str::random(40));
+
     $query = http_build_query([
         'client_id' => '(kopierte Client ID)',
         'redirect_uri' => '(eingegebene Callback-URL)',
         'response_type' => 'code',
         'scope' => 'me',
+        'state' => $state,
     ]);
 
     return redirect('(URL von Exment)/oauth/authorize?'.$query);
-}
+});
 ~~~
+
+- Der `scope` im Beispiel oben ist nur `me` (die eigenen Informationen). Um auch Daten abzurufen, ergänzen Sie die nötigen Scopes, zum Beispiel `'scope' => 'me value_read'`.
 
 - Erstellen Sie im Webdienst einen Endpunkt, der nach der Authentifizierung bei Exment das Zugriffstoken holt.
 
@@ -131,10 +149,20 @@ Content-Type: application/json
 }
 ~~~
 
-- Beispiel:
+- Beispiel (wenn Sie es in dieselbe Datei wie das Beispiel oben schreiben, schreiben Sie `use Illuminate\Http\Request;` nur einmal):
 ~~~ php
+use Illuminate\Http\Request;
+
 // Umsetzung im Webdienst. Der Endpunkt ist die eingegebene Callback-URL
 Route::get('/callback', function (Request $request) {
+    $state = $request->session()->pull('state');
+
+    throw_unless(
+        strlen($state) > 0 && $state === $request->state,
+        InvalidArgumentException::class,
+        'Invalid state value.'
+    );
+
     $http = new GuzzleHttp\Client;
 
     $response = $http->post('(URL von Exment)/oauth/token', [

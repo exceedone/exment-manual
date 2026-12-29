@@ -207,7 +207,8 @@ Note: For workflows, see [Workflow implementation](/workflow_execution).
 - Progress is shown, and the number of successes and failures at the end.
 
 Only columns with a picker are offered.  
-Each row is saved through the normal update path, so validation, workflow and revision history all behave as usual. Rows refused by a permission or a rule are counted as failures.
+Each row is saved through the normal update path, so validation, workflow and revision history all behave as usual. Rows refused by a permission or a rule are counted as failures.  
+There is no way to undo the update of all the rows together. Check the ticked rows first and, if you are not sure, export them to CSV or Excel beforehand.
 
 ### While a filter is on
 

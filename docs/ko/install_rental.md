@@ -125,9 +125,11 @@ rm exment.zip
 "$HOME/(도메인 이름)/public_html"을 방금 만든 "$HOME/(도메인 이름)/laravel/exment/public" 폴더로 가는 심볼릭 링크로 만듭니다.  
 이렇게 하면 Laravel 본체와 설정값은 웹에 공개되는 폴더 밖에 둔 채로, laravel의 public 폴더만 public_html에 있게 됩니다.
 
+<span class="red bold">이미 홈페이지 등을 공개하고 있는 도메인에서는 지금의 페이지가 표시되지 않게 됩니다.</span> 먼저 "public_html"의 내용을 확인하고 필요한 파일을 저장하십시오. 다음 명령은 지금의 "public_html"을 지우지 않고 "public_html_old"라는 이름으로 남깁니다.
+
 ~~~ bash
-## 기본 public_html 삭제
-rm -r $HOME/(도메인 이름)/public_html
+## 지금의 public_html을 다른 이름으로 남기기
+mv $HOME/(도메인 이름)/public_html $HOME/(도메인 이름)/public_html_old
 ln -s $HOME/(도메인 이름)/laravel/exment/public $HOME/(도메인 이름)/public_html
 ~~~
 

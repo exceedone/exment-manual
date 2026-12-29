@@ -45,3 +45,7 @@ Khi nhập đúng mã xác thực rồi gửi, việc đăng nhập bằng xác 
 ![Màn hình thiết lập hệ thống](../img/login/login_2factor7.png)  
 
 > Trong xác thực hai yếu tố, nếu nhập sai mã xác thực quá một số lần nhất định, việc đăng nhập từ kết nối đã xác thực đó sẽ bị chặn. Xin lưu ý.
+
+## Khi bạn đổi hoặc làm mất điện thoại
+- **Đổi điện thoại hoặc đã xóa ứng dụng:** trên màn hình mã xác thực, bấm "Gửi lại email đăng ký xác thực hai yếu tố Google.". Mở liên kết trong email và quét mã QR bằng điện thoại mới. Điện thoại cũ vẫn hiển thị cùng mã xác thực, vì vậy hãy xóa mục đăng ký còn lại trên điện thoại cũ.
+- **Điện thoại bị mất hoặc bị trộm:** hãy liên hệ ngay với quản trị viên. Dành cho quản trị viên: [cách đăng ký lại](/vi/login_2factor_setting?id=reset-phone).

@@ -48,10 +48,10 @@ EXMENT_DRIVER_BACKUP=(备份要使用的驱动的键名)
 EXMENT_DRIVER_TEMPLATE=(模板要使用的驱动的键名)
 EXMENT_DRIVER_PLUGIN=(插件要使用的驱动的键名)
 
-// 例1：只想把备份位置改为 FTP 时
+# 例1：只想把备份位置改为 FTP 时
 EXMENT_DRIVER_BACKUP=ftp
 
-// 例2：想把所有上传位置都改为 Amazon S3 时
+# 例2：想把所有上传位置都改为 Amazon S3 时
 EXMENT_DRIVER_EXMENT=s3
 EXMENT_DRIVER_BACKUP=s3
 EXMENT_DRIVER_TEMPLATE=s3
@@ -149,10 +149,10 @@ FTP_ROOT_BACKUP=(备份使用的 FTP 根路径)
 FTP_ROOT_TEMPLATE=(模板使用的 FTP 根路径)
 FTP_ROOT_PLUGIN=(插件使用的 FTP 根路径)
 
-// 例1：指定备份的 FTP 根路径
+# 例1：指定备份的 FTP 根路径
 FTP_ROOT_BACKUP=/var/foo/exment/ftp/backup
 
-// 例2：指定所有的 FTP 根路径
+# 例2：指定所有的 FTP 根路径
 FTP_ROOT_EXMENT=/var/foo/exment/ftp/admin
 FTP_ROOT_BACKUP=/var/foo/exment/ftp/backup
 FTP_ROOT_TEMPLATE=/var/foo/exment/ftp/template
@@ -211,10 +211,10 @@ SFTP_ROOT_BACKUP=(备份使用的 SFTP 根路径)
 SFTP_ROOT_TEMPLATE=(模板使用的 SFTP 根路径)
 SFTP_ROOT_PLUGIN=(插件使用的 SFTP 根路径)
 
-// 例1：指定备份的 SFTP 根路径
+# 例1：指定备份的 SFTP 根路径
 SFTP_ROOT_BACKUP=/var/foo/exment/sftp/backup
 
-// 例2：指定所有的 SFTP 根路径
+# 例2：指定所有的 SFTP 根路径
 SFTP_ROOT_EXMENT=/var/foo/exment/sftp/admin
 SFTP_ROOT_BACKUP=/var/foo/exment/sftp/backup
 SFTP_ROOT_TEMPLATE=/var/foo/exment/sftp/template
@@ -274,14 +274,14 @@ AWS_BUCKET_BACKUP=(备份使用的 AWS S3 存储桶)
 AWS_BUCKET_TEMPLATE=(模板使用的 AWS S3 存储桶)
 AWS_BUCKET_PLUGIN=(插件使用的 AWS S3 存储桶)
 
-// 例1：指定备份的 AWS S3 存储桶
-AWS_BUCKET_BACKUP=exment_backup
+# 例1：指定备份的 AWS S3 存储桶
+AWS_BUCKET_BACKUP=exment-backup
 
-// 例2：指定所有的 AWS S3 存储桶
-AWS_BUCKET_EXMENT=exment_default
-AWS_BUCKET_BACKUP=exment_backup
-AWS_BUCKET_TEMPLATE=exment_template
-AWS_BUCKET_PLUGIN=exment_plugin
+# 例2：指定所有的 AWS S3 存储桶
+AWS_BUCKET_EXMENT=exment-default
+AWS_BUCKET_BACKUP=exment-backup
+AWS_BUCKET_TEMPLATE=exment-template
+AWS_BUCKET_PLUGIN=exment-plugin
 ~~~
 
 - 把附件的保存位置设为 Amazon S3 后，下载附件时会重定向到 Amazon S3 的临时 URL（带签名的 URL）。浏览器不经过 Exment，直接从 Amazon S3 下载文件。  
@@ -328,14 +328,14 @@ AZURE_STORAGE_CONTAINER_BACKUP=(备份使用的 Azure Blob 容器)
 AZURE_STORAGE_CONTAINER_TEMPLATE=(模板使用的 Azure Blob 容器)
 AZURE_STORAGE_CONTAINER_PLUGIN=(插件使用的 Azure Blob 容器)
 
-// 例1：指定备份的 Azure Blob 容器
-AZURE_STORAGE_CONTAINER_BACKUP=exment_backup
+# 例1：指定备份的 Azure Blob 容器
+AZURE_STORAGE_CONTAINER_BACKUP=exment-backup
 
-// 例2：指定所有的 Azure Blob 容器
-AZURE_STORAGE_CONTAINER_EXMENT=exment_default
-AZURE_STORAGE_CONTAINER_BACKUP=exment_backup
-AZURE_STORAGE_CONTAINER_TEMPLATE=exment_template
-AZURE_STORAGE_CONTAINER_PLUGIN=exment_plugin
+# 例2：指定所有的 Azure Blob 容器
+AZURE_STORAGE_CONTAINER_EXMENT=exment-default
+AZURE_STORAGE_CONTAINER_BACKUP=exment-backup
+AZURE_STORAGE_CONTAINER_TEMPLATE=exment-template
+AZURE_STORAGE_CONTAINER_PLUGIN=exment-plugin
 ~~~
 
 

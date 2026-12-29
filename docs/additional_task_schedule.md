@@ -11,6 +11,8 @@ The task schedule is used for the following.
 Note: It runs at the time of "MEILISEARCH_REPAIR_AT", only when "MEILISEARCH_REPAIR_ENABLED" is true. For details, see [the page of the full-text search engine (Meilisearch)](/additional_meilisearch).
 
 ### Setup steps(Linux)
+Run it as the same user as the web server. With another user, the web screens may become unable to write to files such as the logs. For example: `www-data` on Ubuntu (`sudo crontab -u www-data -e`), your own user on a rental server.
+
 **(1) Run the following command.**
 
 ~~~
@@ -143,6 +145,8 @@ Remove the setting value EXMENT_DEBUG_MODE_SCHEDULE except when you are checking
 
 ### Run the command directly
 When notifications or backups do not work correctly, you can also run the schedule command of Exment yourself to check.  
+**When you run it, notifications that match are really sent, and the backup really starts.** Run it at a time that has little effect on the users.
+
 Run the following command.
 
 ```

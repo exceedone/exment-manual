@@ -175,6 +175,12 @@ EXMENT_CUSTOM_LOGIN_DISABLED=true
 
 Con este ajuste, en la pantalla de inicio de sesión aparece el formulario normal de ID y contraseña. Cuando termine de corregirlo, elimine esta línea.
 
+Si no tiene contraseña de Exment, créela con el siguiente comando en el servidor (`--random=1` genera la contraseña automáticamente).
+
+~~~
+php artisan exment:resetpassword --user_code=(código de usuario) --random=1
+~~~
+
 
 ### Validación al iniciar sesión con SSO
 Al iniciar sesión con SSO, los datos del usuario recibidos del proveedor (en adelante, «usuario del proveedor») se comprueban (validación) con las siguientes reglas.  

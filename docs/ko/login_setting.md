@@ -86,10 +86,11 @@ EXMENT_SESSION_EXPIRE_ON_CLOSE=true
 - 시스템 관리자가 콘솔에서 다음 명령을 실행합니다.
 
 ~~~
-php artisan exment:resetpassword --email=foobar@test.com --password=P@ssw0rd!
+php artisan exment:resetpassword --email=user@example.com --password=P@ssw0rd!
 ~~~
 
-- 이 명령은 이메일 주소가 "foobar@test.com"인 사용자에게 비밀번호 "P@ssw0rd!"를 설정합니다.
+- 이 명령은 이메일 주소가 `user@example.com`인 사용자에게 비밀번호 `P@ssw0rd!`를 설정합니다.
+- 명령에 비밀번호를 쓰면 서버의 명령 기록에 남을 수 있습니다. 남기고 싶지 않을 때는 아래의 `--random=1` 을 사용하십시오.
 
 
 ### 명령의 인수
@@ -142,8 +143,8 @@ php artisan exment:resetpassword --id=1 --password=P@ssw0rd!
 # 예: 사용자 코드 "user1"의 사용자에게 무작위 비밀번호를 설정하고 메일을 보낸다
 php artisan exment:resetpassword --user_code=user1 --random=1 --send=1
 
-# 예: 이메일 주소 "foobar@test.com"의 사용자에게 무작위 비밀번호를 설정한다
-php artisan exment:resetpassword --email=foobar@test.com --random=1
+# 예: 이메일 주소 "user@example.com"의 사용자에게 무작위 비밀번호를 설정한다
+php artisan exment:resetpassword --email=user@example.com --random=1
 비밀번호를 재설정했습니다. 새 비밀번호: XXXXXXXXXX #변경 후의 비밀번호가 콘솔에 출력된다
 ~~~
 

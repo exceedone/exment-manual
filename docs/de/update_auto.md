@@ -85,7 +85,7 @@ Der Bildschirm für die Cron-Einstellungen erscheint. Schreiben Sie den folgende
 ~~~
 
 ###Den folgenden Eintrag hinzufügen
-(Minute der Ausführung) (Stunde der Ausführung) * * * cd /(Stammverzeichnis von Exment); bash ExmentAutoUpdate.bash
+(Minute der Ausführung) (Stunde der Ausführung) * * * cd /(Stammverzeichnis von Exment); bash ExmentAutoUpdate.bash >> storage/logs/ExmentAutoUpdate.log 2>&1
 # Beispiel: Exment unter dem Pfad /var/www/exment jeden Tag um 3:00 ausführen
 0 3 * * * cd /var/www/exment; bash ExmentAutoUpdate.bash >> storage/logs/ExmentAutoUpdate.log  2>&1
 ~~~
@@ -114,12 +114,13 @@ home_path='/home/xxx'
 #### Einrichtung abgeschlossen
 - Damit läuft ExmentAutoUpdate.bash jeden Tag zu einer festen Zeit. Wenn es eine neuere Version gibt, wird automatisch aktualisiert.
 - Das Ausführungsprotokoll des automatischen Updates bleibt in storage/logs/ExmentAutoUpdate.log erhalten.
+- Prüfen Sie am Morgen nach einem automatischen Update das Protokoll und die [Version von Exment](/de/update?id=1-die-aktuelle-version-prüfen). Falls etwas nicht geklappt hat, folgen Sie den Schritten unter [Zur Version vor der Aktualisierung zurückkehren](/de/update?id=zur-version-vor-der-aktualisierung-zurückkehren).
 
 
 
 
 ### Einrichtung (Windows)
-Starten Sie ExmentUpdateWindows.bat zurzeit bitte von Hand (wie man es für den automatischen Start registriert, ergänzen wir später).
+Für Windows gibt es keine Datei für den automatischen Start. Führen Sie die Aktualisierung bitte wie folgt von Hand aus.
 
 1. Laden Sie das [Update-Skript ExmentUpdateWindows.bat](https://exment.net/downloads/cmd/ExmentUpdateWindows.bat) herunter und legen Sie es in den Projektordner von Exment.
 

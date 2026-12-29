@@ -125,12 +125,12 @@ These can be used only while logged in. They cannot be used for a notification b
 | ${login_user:(column name)} | The value of the specified column of the login user is set |
 
 #### Password Reset
-These can be used only when the password reset email is sent.
+These can be used in the emails that tell users about their password. The email in which each one can be used is different.
 
 | Item | Description |
 | ---- | ---- |
-| ${system:password_reset_url} | The password reset URL of the system |
-| ${user:password} | The login password of the user the email is sent to |
+| ${system:password_reset_url} | The password reset URL of the system (only in the email sent when users reset their own password) |
+| ${user:password} | The login password of the user the email is sent to (only in the notice to a new user and in the email sent when an administrator resets the password) |
 
 #### Public Form
 These can be used only in the notifications of a public form.

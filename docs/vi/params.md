@@ -124,12 +124,12 @@ Chỉ dùng được khi đang đăng nhập. Không dùng được khi thông b
 | ${login_user:(tên cột)} | Giá trị của cột đã chỉ định của người dùng đăng nhập được đặt vào |
 
 #### Đặt lại mật khẩu
-Chỉ dùng được khi gửi email đặt lại mật khẩu.
+Dùng được trong các email báo cho người dùng về mật khẩu. Mỗi mục dùng được ở email khác nhau.
 
 | Mục | Mô tả |
 | ---- | ---- |
-| ${system:password_reset_url} | URL đặt lại mật khẩu của hệ thống |
-| ${user:password} | Mật khẩu đăng nhập của người dùng nhận email |
+| ${system:password_reset_url} | URL đặt lại mật khẩu của hệ thống (chỉ dùng trong email gửi khi người dùng tự đặt lại mật khẩu) |
+| ${user:password} | Mật khẩu đăng nhập của người dùng nhận email (chỉ dùng trong thông báo cho người dùng mới và email gửi khi quản trị viên đặt lại mật khẩu) |
 
 #### Biểu mẫu công khai
 Chỉ dùng được với thông báo của biểu mẫu công khai.

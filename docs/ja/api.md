@@ -127,6 +127,16 @@ http(s)://(ExmentのURL)/api_setting
 
 ![API認証画面](img/api/api_setting3.png)  
 
+- Exment 7.3 までで、公式の zip を使わずに Composer でインストールしたサイトでは、ログインしたあとに「Unauthenticated.」と表示されて止まることがあります。その場合は、Exment のプロジェクトに `config/passport.php` を次の内容で作成し、`php artisan config:clear` を実行してください。このファイルがすでにある場合は、`guard` だけを `admin` に変更します。
+
+~~~ php
+<?php
+
+return [
+    'guard' => 'admin',
+];
+~~~
+
 ##### 独自で開発するWebサービス側の実装
 - Webサービス側で、Exment認証画面を呼び出すためのエンドポイントを作成します。
 
@@ -142,18 +152,26 @@ scope: (アクセスを行うためのスコープ。一覧は下記に記載。
 
 - 例：
 ~~~ php
+use Illuminate\Http\Request;
+use Illuminate\Support\Str;
+
 // Webサービス側の実装
-Route::get('/redirect', function () {
+Route::get('/redirect', function (Request $request) {
+    $request->session()->put('state', $state = Str::random(40));
+
     $query = http_build_query([
         'client_id' => '(コピーしたClient ID)',
         'redirect_uri' => '(入力したcallback URL)',
         'response_type' => 'code',
         'scope' => 'me',
+        'state' => $state,
     ]);
 
     return redirect('(ExmentのURL)/oauth/authorize?'.$query);
-}
+});
 ~~~
+
+- 上の例の `scope` は `me`（自分の情報）だけです。データも取得するときは、`'scope' => 'me value_read'` のように、必要なスコープを追加してください。
 
 - Exment認証完了後に、アクセストークンを取得するためのエンドポイントを、Webサービス側で作成します。
 
@@ -170,10 +188,20 @@ Content-Type: application/json
 }
 ~~~
 
-- 例：
+- 例（上の例と同じファイルに書くときは、`use Illuminate\Http\Request;` は 1 回だけにしてください）：
 ~~~ php
+use Illuminate\Http\Request;
+
 // Webサービス側の実装。エンドポイントは、入力したcallback URL
 Route::get('/callback', function (Request $request) {
+    $state = $request->session()->pull('state');
+
+    throw_unless(
+        strlen($state) > 0 && $state === $request->state,
+        InvalidArgumentException::class,
+        'Invalid state value.'
+    );
+
     $http = new GuzzleHttp\Client;
 
     $response = $http->post('(ExmentのURL)/oauth/token', [

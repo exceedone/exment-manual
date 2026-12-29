@@ -3,6 +3,8 @@ Plugin chính thức là các plugin miễn phí của Exment do Kajitori phát 
 Gói là tập hợp các bảng, view và dashboard cho nghiệp vụ, có sẵn trong Exment. Gói được cài khi bật "Sử dụng" trong "Quản lý tính năng". Nhiều plugin chính thức là ứng dụng nghiệp vụ chạy trên một gói.  
 Trang này dành cho quản trị viên hệ thống chọn, cài và cập nhật plugin chính thức và gói.
 
+> **Với Exment 7.3 hiện tại, gói duy nhất thêm được từ "Quản lý tính năng" là gói bán hàng.** Về các gói khác, vui lòng xem phần đầu của trang [Gói](/vi/pack). Gói quản lý hợp đồng và gói hành chính dùng được từ 8.0.
+
 ## Cách chọn
 Chọn theo nghiệp vụ bạn muốn làm. Với plugin ứng dụng nghiệp vụ, hãy cài gói của nó trước (có ghi trong phần "thiết lập ban đầu" của plugin).
 

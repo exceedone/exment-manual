@@ -85,7 +85,7 @@ Màn hình thiết lập Cron xuất hiện, hãy ghi nội dung sau.
 ~~~
 
 ###Thêm nội dung dưới đây
-(phút chạy) (giờ chạy) * * * cd /(thư mục gốc của Exment); bash ExmentAutoUpdate.bash
+(phút chạy) (giờ chạy) * * * cd /(thư mục gốc của Exment); bash ExmentAutoUpdate.bash >> storage/logs/ExmentAutoUpdate.log 2>&1
 # Ví dụ: chạy Exment nằm trong đường dẫn /var/www/exment vào 3:00 mỗi ngày
 0 3 * * * cd /var/www/exment; bash ExmentAutoUpdate.bash >> storage/logs/ExmentAutoUpdate.log  2>&1
 ~~~
@@ -114,12 +114,13 @@ home_path='/home/xxx'
 #### Hoàn tất thiết lập
 - Đến đây, ExmentAutoUpdate.bash sẽ chạy vào giờ cố định mỗi ngày. Nếu có phiên bản mới nhất, hệ thống tự động nâng phiên bản.
 - Log chạy của cập nhật tự động được lưu ở storage/logs/ExmentAutoUpdate.log.
+- Buổi sáng sau khi cập nhật tự động, hãy xem log và [phiên bản Exment](/vi/update?id=1-kiểm-tra-phiên-bản-hiện-tại). Nếu không thành công, bạn có thể quay lại theo các bước ở [Trở về phiên bản trước khi cập nhật](/vi/update?id=trở-về-phiên-bản-trước-khi-cập-nhật).
 
 
 
 
 ### Các bước thiết lập (Windows)
-Hiện tại, hãy chạy ExmentUpdateWindows.bat thủ công (cách đăng ký để chạy tự động sẽ được bổ sung sau).
+Trên Windows không có tệp để chạy tự động. Hãy thực hiện thủ công như sau.
 
 1. Tải [batch cập nhật ExmentUpdateWindows.bat](https://exment.net/downloads/cmd/ExmentUpdateWindows.bat) và đặt vào thư mục dự án của Exment.
 

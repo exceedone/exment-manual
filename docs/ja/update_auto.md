@@ -89,7 +89,7 @@ cron の設定画面が表示されるので、次の内容を記述します。
 ~~~
 
 ###以下の記述を追加
-(実行する分) (実行する時) * * * cd /(Exmentのルートディレクトリ); bash ExmentAutoUpdate.bash
+(実行する分) (実行する時) * * * cd /(Exmentのルートディレクトリ); bash ExmentAutoUpdate.bash >> storage/logs/ExmentAutoUpdate.log 2>&1
 # 例：パス/var/www/exment配下のExmentを、毎日3:00に実行する場合
 0 3 * * * cd /var/www/exment; bash ExmentAutoUpdate.bash >> storage/logs/ExmentAutoUpdate.log  2>&1
 ~~~
@@ -118,12 +118,13 @@ home_path='/home/xxx'
 #### 設定完了
 - 以上で、毎日決まった時刻に ExmentAutoUpdate.bash が実行されます。最新バージョンがあれば、自動でアップデートされます。
 - 自動アップデートの実行ログは、storage/logs/ExmentAutoUpdate.log に出力されます。
+- 自動アップデートのあとの朝は、ログと、[Exment の版](/ja/update?id=1-現在のバージョンを確認する)を見てください。うまくいかなかったときは、[更新の前の版に戻す](/ja/update?id=更新の前の版に戻す)の手順で戻せます。
 
 
 
 
 ### 設定手順(Windows)
-いまは、ExmentUpdateWindows.bat を手で動かしてください（自動の登録のしかたは、あとで足します）。
+Windows では、自動で動かすためのファイルはありません。次のように、手動で行ってください。
 
 1. [アップデートバッチ ExmentUpdateWindows.bat](https://exment.net/downloads/cmd/ExmentUpdateWindows.bat)をダウンロードし、Exment のプロジェクトフォルダーに配置します。
 

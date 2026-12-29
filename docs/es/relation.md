@@ -121,3 +121,5 @@ Si quiere editar una relación, haga clic en el enlace [Editar] de la fila corre
 ### Eliminar
 Si quiere eliminar una relación, haga clic en el enlace [Eliminar] de la fila correspondiente.  
 ![Pantalla de tablas relacionadas](../img/relation/relation_delete.png)
+
+Al eliminar una relación no se eliminan los datos de la tabla principal ni los de la secundaria. Sin embargo, se eliminan el bloque de la tabla secundaria en el formulario de la principal, y las columnas, condiciones y totales de la secundaria usados en las vistas de la principal. Compruebe antes dónde los usan los formularios y las vistas.

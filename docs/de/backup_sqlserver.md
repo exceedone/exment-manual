@@ -54,6 +54,13 @@ Einstellungsdateien  : (Stammverzeichnis des Projekts)/config
 Dies sind die Schritte, um eine Sicherung von SQL Server zurückzuspielen.  
 Prüfen Sie vorher unbedingt, dass kein Benutzer Exment verwendet.  
 
+<span class="red bold">Bei der Wiederherstellung werden die aktuellen Daten durch die Daten zum Zeitpunkt der Sicherung ersetzt. Daten, die nach der Sicherung eingegeben oder geändert wurden, gehen verloren.</span>
+
+Tun Sie vor der Wiederherstellung Folgendes.
+
+1. **Sichern Sie den aktuellen Stand.** Speichern Sie sowohl die [Datenbank](?id=datenbank-sichern) als auch die [einzelnen Dateien](?id=die-einzelnen-dateien-sichern) wie oben beschrieben unter einem anderen Namen. Falls etwas nicht klappt, können Sie damit den aktuellen Stand wiederherstellen.
+2. **Prüfen Sie Name und Datum der Sicherungsdatei und den Namen der Zieldatenbank.**
+
 - Starten Sie Microsoft SQL Server Management Studio (SSMS).  
 **※Melden Sie sich unbedingt mit einem Mitglied an, das die Serverrolle sysadmin oder dbcreator hat, oder als Besitzer der Datenbank (dbo).**
 ![Sicherungsbildschirm](../img/backup/sqlserver1.png)  
@@ -94,6 +101,7 @@ Legen Sie die gespeicherten Dateien als ganze Ordner zurück, zum Beispiel mit d
 
 - Plugin-Dateien und Anhänge hängen mit den Daten der Datenbank zusammen. Stellen Sie die Dateien, die zur selben Zeit gesichert wurden, zusammen mit der Datenbank wieder her.
 - Log-Dateien sollten Sie nicht einfach überschreiben. Wir empfehlen, sie unter einem anderen Namen im selben Ordner zu speichern.
+- Wenn Sie auf einem anderen Server wiederherstellen, setzen Sie `APP_KEY` in dessen `.env` auf denselben Wert wie in der bisherigen `.env`. Wenn Sie die Spaltenverschlüsselung verwenden, übernehmen Sie auch `DATA_ENCRYPTION_KEYS`. Mit anderen Werten sind verschlüsselte Daten nicht lesbar.
   
 ~~~
 Plugin-Dateien       : (Stammverzeichnis des Projekts)/storage/app/plugins

@@ -3,7 +3,7 @@ Open the workspaces of [file sharing](/file_server) from the Windows Explorer or
 This page is for system administrators who turn WebDAV on, and for people who open file sharing from their computer.
 
 Note: This feature is available in Exment v7.3.3 or later.  
-Note: It is off at first. A system administrator turns on both "File sharing" and "File server in WebDAV" in "Settings: System" ("Admin Setting" on sites used since older versions) → "[Feature Management](/feature)".
+Note: It is off at first. A system administrator turns on "File sharing", "File server in WebDAV" and "API keys of the users" in "Settings: System" ("Admin Setting" on sites used since older versions) → "[Feature Management](/feature)". For "API keys of the users", also choose the role groups that may use it, because the WebDAV password is made with that feature.
 
 ## What you can do
 It works with the same permissions as the screens. A workspace or folder you cannot see on the screens is not shown in WebDAV either.
@@ -11,7 +11,7 @@ It works with the same permissions as the screens. A workspace or folder you can
 | Action | In WebDAV |
 |---|---|
 | Open, download | As on the screens. Opening is written in the audit log, with "WebDAV" and the name of the app password |
-| Add a new file | The "upload" level or higher. In a folder that needs an approval, it becomes a draft, as on the screens |
+| Add a new file | The "upload" level or higher. In a folder that needs an approval, it waits for an approval, as on the screens |
 | Overwrite a file | The "edit" level or higher. It becomes a new version |
 | Make a folder | The "upload" level or higher |
 | Rename, move, copy | Within the same workspace only. Not between workspaces |
@@ -69,7 +69,7 @@ To sign in to WebDAV, use a **WebDAV app password**, not the password of the scr
 | Problem | Check |
 |---|---|
 | 401, it does not open | The user name is your email address or user code. The password is the WebDAV app password (not an API key nor the password of the screens), and it has not expired |
-| 404, it does not open | Both features are on in Feature Management. The URL ends with `/admin/dav/` |
+| 404, it does not open | "File sharing" and "File server in WebDAV" are on in Feature Management. The URL ends with `/admin/dav/` |
 | 429 | Too many wrong passwords. Wait a minute |
 | A file cannot be added (403) | You have the "upload" level or higher in that folder. In a folder that needs an approval, only managers can overwrite an approved file |
 | It cannot be saved (423) | Someone else is editing it (checked out) |

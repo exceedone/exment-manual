@@ -29,6 +29,8 @@ Note: the "Menu" column says "The menu it adds can be moved or removed on the me
 | Contracts | `sales_contract` | Contract, customer, deal, contract date, start date, end date, auto renewal, amount, contract document |
 | Activities | `sales_activity` | Type (visit, call, mail, next step), subject, date and time, customer, deal, owner (the login user by default), notes |
 
+The tables "Items", "Orders", "Order lines", "Delivery notes", "Delivery note lines", "Invoices", "Invoice lines", "Receipts", "Invoice schedules" and "Invoice schedule lines" are added too.
+
 ### Views
 - **Kanban by stage** (deals): a [kanban view](/view_kanban) of the deals by stage, with the sum of the expected amounts of each stage. Moving a card changes its stage.
 - The views used by the dashboard (its 5 boxes, below)
@@ -51,7 +53,7 @@ Note: if the site pointed the menu item "Sales dashboard" to another dashboard, 
 "Contract ending soon (30 days before)": at 9:00, 30 days before the end date of a contract, the user who made the contract and the users who may see it get a notice in Exment. The days and more can be changed on the [notify](/notify) page.
 
 ### Role group "Sales"
-A role group that may see, make and edit all the data of the 7 tables above. Add the users to it.
+A role group that may see, make and edit all the data of the tables above. Add the users to it.
 
 ## Notes
 - **If it fails partway**: what was made stays. The message "\"Sales (CRM / SFA)\" could not be added. Turn it on and save again; the log has the details." is shown, and the row is off again. Turning it on and saving again makes only what is missing (also the missing parts of a view or the dashboard made partway). If it fails on the initial setting screen, the initial setting still finishes; turn it on later in Feature Management.
@@ -64,6 +66,8 @@ A role group that may see, make and edit all the data of the 7 tables above. Add
 
 ## Enter the lines of an invoice schedule
 The page of "Invoice schedules" does not show a place for the lines. Enter them as follows.
+
+Note: to make invoices from the schedules, also set "Invoice schedules" to "Use" in [Feature Management](/feature). It is off at first.
 
 1. Open "Sales & customers" > "Invoice schedules" in the menu, and press "New". Enter "Schedule name", "Customer" and "Start date", check "Invoice day" and "Every how many months", and save.
 2. In the list, open the details of that schedule. Press "Search Relation Data" at the top right.

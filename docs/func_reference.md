@@ -754,9 +754,9 @@ Sends an email notification.
     NotifyService::notifyMail([
         'subject' => 'Test',
         'body' => 'This is the body',
-        'to' => 'foobar@test.com',
-        'cc' => 'foobar1@test.com,foobar2@test.com',
-        'bcc' => 'foobar3@test.com,foobar4@test.com',
+        'to' => 'user@example.com',
+        'cc' => 'user1@example.com,user2@example.com',
+        'bcc' => 'user3@example.com,user4@example.com',
     ]);
     
 
@@ -764,7 +764,7 @@ Sends an email notification.
     $mail_template = CustomTable::getEloquent('mail_template')->getValueModel()->where('value->mail_key_name', 'foobar')->first();
     NotifyService::notifyMail([
         'mail_template' => $mail_template,
-        'to' => 'foobar1@test.com',
+        'to' => 'user1@example.com',
     ]);
     
 
@@ -772,7 +772,7 @@ Sends an email notification.
     NotifyService::notifyMail([
         'subject' => 'Test ${prms1} ${prms2}',
         'body' => 'This is the body. ${prms3} ${prms4}',
-        'to' => 'foobar@test.com',
+        'to' => 'user@example.com',
         'prms' => [
             'prms1' => 'AAA',
             'prms2' => 'BBB',
@@ -788,7 +788,7 @@ Sends an email notification.
         'subject' => 'Test',
         'body' => 'This is the body. ${value:contract_code}', // Replaced with the value of contract_code of $custom_value
         'custom_value' => $custom_value,
-        'to' => 'foobar@test.com',
+        'to' => 'user@example.com',
     ]);
 ~~~
 

@@ -175,6 +175,12 @@ EXMENT_CUSTOM_LOGIN_DISABLED=true
 
 Khi làm thiết lập này, form đăng nhập thông thường bằng ID và mật khẩu hiện ra trên màn hình đăng nhập. Sửa xong thì hãy xóa dòng này.
 
+Nếu bạn không có mật khẩu Exment, hãy tạo bằng lệnh sau trên máy chủ (`--random=1` tự động tạo mật khẩu).
+
+~~~
+php artisan exment:resetpassword --user_code=(mã người dùng) --random=1
+~~~
+
 
 ### Về việc kiểm tra dữ liệu (validation) khi đăng nhập SSO
 Khi đăng nhập bằng SSO, thông tin người dùng nhận từ provider (sau đây gọi là "người dùng provider") được kiểm tra (validation) theo các quy tắc sau.  

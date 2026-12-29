@@ -31,6 +31,10 @@
 ![사용자 정의 열 화면](../img/column/column_edit.png)
 
 ## 삭제
+<span class="red bold">열을 삭제하면 모든 데이터에서 그 열에 입력한 값도 삭제됩니다. 화면에서 되돌릴 수 없습니다.</span>폼과 뷰의 그 열, 뷰의 조건·정렬·집계 등 그 열을 사용한 설정도 삭제됩니다.
+
+삭제하기 전에 [내보내기](/ko/data_import_export)로 데이터를 저장하고 [백업](/ko/backup)도 하십시오. 계산식이나 알림 등에서 그 열을 사용하고 있지 않은지도 확인하십시오.
+
 열을 지우고 싶을 때는 그 행의 [삭제] 링크를 누르십시오.  
 ![사용자 정의 열 화면](../img/column/column_delete.png)
 **<span style="color: red; ">※ 다만 시스템에서 설치한 열은 삭제할 수 없습니다.</span>**
@@ -327,7 +331,9 @@ YES로 하면 검색 바에 문자열을 넣어 검색을 할 때 검색 대상�
 - **값을 바꿀 때는 새 값을 전부 입력하세요.** 지금 값과 다른 가린 형태(예: `****0000`)를 넣으면 그 행은 오류가 됩니다.
 
 ### 키 교체
-`exment:data-key generate` 로 새 키를 만들어 `DATA_ENCRYPTION_KEYS` 의 맨 앞에 넣고, `php artisan exment:data-key rotate` 를 실행합니다. `php artisan exment:data-key status` 로 키별 값의 수를 알 수 있습니다. 오래된 키는 수가 0 이 된 뒤에 지우세요.
+`exment:data-key generate` 로 새 키를 만들어 `DATA_ENCRYPTION_KEYS` 의 맨 앞에 넣고, `php artisan exment:data-key rotate` 를 실행합니다. `php artisan exment:data-key status` 로 키별 값의 수를 알 수 있습니다. 오래된 키는 수가 0 이 된 뒤에 지우세요. 다만 이전에 만든 백업을 복원할 때는 그때의 오래된 키도 필요합니다(`DATA_ENCRYPTION_KEYS` 의 맨 앞에 지금의 키, 그 뒤에 오래된 키를 씁니다). 백업에는 키가 들어 있지 않습니다. 이전 백업을 남겨 두는 동안에는 오래된 키를 안전한 다른 곳에 보관하십시오.
+
+**이전 키를 지우기 전에:** 2단계 인증·로그인 설정·알림·공유 링크 등의 비밀 정보도 같은 키로 암호화되어 있습니다. `data-key status`의 수에는 포함되지 않으므로, 0이어도 이전 키가 필요할 수 있습니다. [백업](/ko/backup)을 만들고 `php artisan exment:app-key migrate`를 실행하십시오. `php artisan exment:app-key status`의 "to move", "not read", "failed"가 모두 0이고 `php artisan exment:data-key status`에서도 이전 키의 값이 0인 것을 확인한 뒤, 이전 키를 뺍니다.
 
 `rotate` 명령도 [유지보수 모드](/ko/maintenance)로 하고, 아무도 데이터를 저장하지 않는 동안에 실행하십시오. 실행 중에 저장한 내용이 이전 값으로 돌아갈 수 있습니다.
 
@@ -343,17 +349,20 @@ YES로 하면 검색 바에 문자열을 넣어 검색을 할 때 검색 대상�
 
 #### 정규 표현식의 예
 ~~~
-# 전화번호  
-^0\d{2,3}-\d{1,4}-\d{4}$
+# 전화번호(하이픈 있음. 예: 03-1234-5678, 090-1234-5678, 0120-000-000)
+^0\d{1,4}-\d{1,4}-\d{3,4}$
+
+# 전화번호(하이픈 없음. 예: 0312345678, 09012345678)
+^0\d{9,10}$
 
 # 우편번호  
 ^\d{3}-\d{4}$
 
 # 히라가나만
-^[ぁ-ん]+$
+^[ぁ-んー]+$
 
 # 가타카나만
-^[ァ-ヴ]+$
+^[ァ-ヴー]+$
 ~~~
 
 
@@ -417,7 +426,7 @@ YES로 하면 검색 바에 문자열을 넣어 검색을 할 때 검색 대상�
 | ${value:(열 이름)} | ${value:mitsumori_zeigaku} | 같은 테이블 안의 다른 값이 설정됩니다.<br />(예: 견적 명세 테이블에 대해 견적액 ${value:mitsumori_zeigaku}라고 기입한 경우, 항목 "견적액"에 입력된 값이 설정된다)  |
 | ${select_table:(열 이름).(참조하는 테이블의 열 이름)} | ${select_table:client.client_shikiri} | 같은 테이블 안의 열 종류 "선택 (테이블에서)", "사용자", "조직"의 경우, 참조하는 열의 값이 설정됩니다.<br />(예: "계약 정보(contract)" 테이블에 "고객(client)" 열이 있고 "고객 정보(client)" 테이블을 참조하는 경우, ${select_table:client.client_shikiri}라고 설정하면 "고객 정보(client)" 테이블의 고객 도매가(client_shikiri)에 입력된 값이 설정된다)  |
 | ${parent:(열 이름)} | ${parent:mitsumori_value} | 부모 테이블의 다른 값이 설정됩니다.<br />(예: 견적 테이블과 견적 명세 테이블이 1:n 관계이고, 견적 명세 테이블의 열에 대해 부모 테이블 열의 견적액 ${parent:mitsumori_value}라고 기입한 경우, 상위 데이터 "견적액"에 입력된 열 "견적액"의 값이 설정된다)  |
-| ${sum:(자식 테이블 이름).(자식 테이블의 열 이름)} | ${sum:mitsumori_detail.mitsumori_zeigaku} | 1:n 관계가 설정되어 있고 부모와 자식 데이터를 동시에 입력하는 폼의 경우, 자식 테이블의 지정한 열 값의 합계값이 설정됩니다.<br />(예: 견적 테이블과 견적 명세 테이블이 1:n 관계이고, 견적 테이블의 열에 대해 자식 테이블 열의 견적 명세액 ${sum:mitsumori_detail:mitsumori_zeigaku}라고 기입한 경우, 자식 데이터 "견적액"의 모든 데이터의 합계로 입력된 값이 설정된다)  |
+| ${sum:(자식 테이블 이름).(자식 테이블의 열 이름)} | ${sum:mitsumori_detail.mitsumori_zeigaku} | 1:n 관계가 설정되어 있고 부모와 자식 데이터를 동시에 입력하는 폼의 경우, 자식 테이블의 지정한 열 값의 합계값이 설정됩니다.<br />(예: 견적 테이블과 견적 명세 테이블이 1:n 관계이고, 견적 테이블의 열에 대해 자식 테이블 열의 견적 명세액 ${sum:mitsumori_detail.mitsumori_zeigaku}라고 기입한 경우, 자식 데이터 "견적액"의 모든 데이터의 합계로 입력된 값이 설정된다)  |
 | ${count:(자식 테이블 이름)} | ${count:mitsumori_detail} | 1:n 관계가 설정되어 있고 부모와 자식 데이터를 동시에 입력하는 폼의 경우, 자식 테이블의 건수가 설정됩니다.<br />(예: 견적 테이블과 견적 명세 테이블이 1:n 관계인 경우, 자식 테이블의 건수가 설정된다)  |
 
 

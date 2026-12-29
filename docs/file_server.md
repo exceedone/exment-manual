@@ -41,6 +41,8 @@ A workspace is where a team keeps its files (a site in SharePoint).
 | Versions kept | How many older versions of a file are kept. |
 | Columns (metadata) | Columns for the files of this workspace. See "Columns (metadata)" below. |
 
+"Delete the workspace" deletes all of its files, older versions and share links. They do not go to the trash and cannot be brought back. Download the files you need first.
+
 The top shows the workspaces you can open, "Favorites", "Files changed lately" and "Shared with me".
 
 ## Folders and files

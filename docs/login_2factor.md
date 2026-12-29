@@ -64,14 +64,15 @@ When you enter the authentication code correctly and send it, the login with two
 
 6. From the next time, you only enter the code shown in the app after the ID and password.
 
-> If you enter a wrong authentication code 5 times in a row, that user cannot log in for a while (60 minutes by default). Please be careful.
+> If you enter a wrong authentication code 5 times in a row, that user cannot log in for a while (60 minutes by default). To unlock the user at once, run `php artisan exment:login-unlock (user code or email address)` on the server.
 
 ## Common problems
 | Problem | What to do |
 | --- | --- |
 | The code email does not arrive | Look in the spam folder. If it is not there, ask the administrator to check your email address and the mail settings |
 | "Certification failed" appears | The code is wrong or has expired. An email code works for 10 minutes; log in again and use the new code |
-| You changed your smartphone or removed the app | Ask your administrator |
+| You changed your smartphone or removed the app | On the authentication code page, click "Resend Google 2-Step Verification System Registration Email.". Open the link in the email and scan the QR code with the new smartphone. The old smartphone keeps showing the same codes, so delete the entry that remains on it |
+| Your smartphone was lost or stolen | Contact your administrator at once. For administrators: [how to redo the registration](/login_2factor_setting?id=reset-phone) |
 | Too many wrong tries, and you cannot log in | Wait for a while and try again |
 
 ## Next

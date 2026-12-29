@@ -3,6 +3,8 @@ The official plugins are free plugins of Exment, made, tested and supported by K
 A pack is a set of business tables, views and dashboards that comes with Exment itself. It is added when you turn it on in "Feature Management". Many official plugins are business apps that work on top of a pack.  
 This page is for system administrators who choose, install and update the official plugins and packs.
 
+> **With the current Exment 7.3, the sales pack is the only pack you can add from "Feature Management".** For the other packs, see the start of the [Packs](/pack) page. The contract pack and the general affairs pack are available from 8.0.
+
 ## Choose by what you want to do
 | What you want to do | What to use |
 | --- | --- |

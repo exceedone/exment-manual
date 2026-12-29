@@ -125,9 +125,11 @@ rm exment.zip
 Convierta «$HOME/(nombre del dominio)/public_html» en un enlace simbólico a la carpeta «$HOME/(nombre del dominio)/laravel/exment/public» que acaba de crear.  
 Así, el núcleo de Laravel y los valores de configuración quedan fuera de la carpeta que se publica en la web, y solo la carpeta public de laravel está en public_html.
 
+<span class="red bold">Si ya hay un sitio web publicado en este dominio, sus páginas dejarán de mostrarse.</span> Compruebe antes el contenido de «public_html» y guarde los archivos que necesite. Los comandos siguientes no eliminan el «public_html» actual: lo conservan con el nombre «public_html_old».
+
 ~~~ bash
-## Eliminar el public_html predeterminado
-rm -r $HOME/(nombre del dominio)/public_html
+## Conservar el public_html actual con otro nombre
+mv $HOME/(nombre del dominio)/public_html $HOME/(nombre del dominio)/public_html_old
 ln -s $HOME/(nombre del dominio)/laravel/exment/public $HOME/(nombre del dominio)/public_html
 ~~~
 

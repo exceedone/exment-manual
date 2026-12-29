@@ -119,7 +119,8 @@ The URI that is opened when the menu is clicked.
 
 - When the menu type is "Custom URL": enter the URI that is opened when the menu is clicked.  
 Note: the URL of the page actually opened is as follows.
-http(s)://(URL of Exment)/(the URI you entered)
+http(s)://(URL of Exment)/(the URI you entered)  
+To open another site, enter its URL as it is, starting with `https://` (it opens in a new tab).  
 ![Menu screen](img/menu/menu_new8.png)
 
 > On a site first installed with a version lower than v3.0.2, the limit of the number of characters that can be registered in the URI was set to less than 50. To register a longer URI, follow [Bug fix: the menu URL is limited to 50 characters](/patch/menu_uri_length).
@@ -177,6 +178,8 @@ To edit a menu, click the [Edit] link in its row.
 ### Delete
 To delete a menu, click the [Delete] link in its row.  
 ![Menu screen](img/menu/menu_delete.png)
+
+When you delete a parent menu, the menus in it are deleted with it. Move the menus you want to keep out of it first. Deleting a menu does not delete the table or its data.
 
 > On a site installed before v7.2.1, the **operation log list** is not shown in the menu items. If you need it, set it from the list. On a site newly installed with v7.2.1 or later, it is shown under "Settings: Users & Permissions".
 

@@ -1,5 +1,7 @@
 # Paquete de solicitudes y aprobaciones
-Un paquete para gestionar las solicitudes de aprobación (ringi), reembolsos de gastos, viajes de trabajo, pagos y permisos, y su aprobación (Exment 7.3 o posterior). Se añade cuando pone "Solicitudes y aprobaciones" en "Usar" en "Configuración de administración" → "Gestión de funciones". Para saber cómo añadirlo, actualizarlo y deshacerlo, vea [Paquetes](/es/pack).
+Un paquete para gestionar las solicitudes de aprobación (ringi), reembolsos de gastos, viajes de trabajo, pagos y permisos, y su aprobación (añadirlo desde la "Gestión de funciones" está disponible desde la 8.0). Se añade cuando pone "Solicitudes y aprobaciones" en "Usar" en "Configuración de administración" → "Gestión de funciones". Para saber cómo añadirlo, actualizarlo y deshacerlo, vea [Paquetes](/es/pack).
+
+> **Con la versión actual, Exment 7.3, elija "Paquete de solicitudes" en la [pantalla de plantillas](/es/template) para añadirlo.** Añadirlo desde la "Gestión de funciones" y la pantalla "Resumen de gastos" están disponibles desde la 8.0. El paquete de la 7.3 puede tener menos columnas que la tabla de esta página.
 
 ## Lo que añade
 | Tabla | Contenido |

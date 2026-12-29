@@ -86,10 +86,11 @@ EXMENT_SESSION_EXPIRE_ON_CLOSE=true
 - 系统管理员在控制台中执行下面的命令。
 
 ~~~
-php artisan exment:resetpassword --email=foobar@test.com --password=P@ssw0rd!
+php artisan exment:resetpassword --email=user@example.com --password=P@ssw0rd!
 ~~~
 
-- 这个命令给电子邮件地址为"foobar@test.com"的用户设置密码"P@ssw0rd!"。
+- 这个命令给电子邮件地址为`user@example.com`的用户设置密码`P@ssw0rd!`。
+- 写在命令中的密码可能会留在服务器的命令历史中。不想留下时，请使用下面的 `--random=1`。
 
 
 ### 命令的参数
@@ -142,8 +143,8 @@ php artisan exment:resetpassword --id=1 --password=P@ssw0rd!
 # 例 : 给用户代码为"user1"的用户设置随机密码，并发送邮件
 php artisan exment:resetpassword --user_code=user1 --random=1 --send=1
 
-# 例 : 给电子邮件地址为"foobar@test.com"的用户设置随机密码
-php artisan exment:resetpassword --email=foobar@test.com --random=1
+# 例 : 给电子邮件地址为"user@example.com"的用户设置随机密码
+php artisan exment:resetpassword --email=user@example.com --random=1
 密码已重置。新密码：XXXXXXXXXX #更改后的密码会输出到控制台
 ~~~
 

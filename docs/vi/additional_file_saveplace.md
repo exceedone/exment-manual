@@ -48,10 +48,10 @@ EXMENT_DRIVER_BACKUP=(tên khóa của driver muốn dùng cho sao lưu)
 EXMENT_DRIVER_TEMPLATE=(tên khóa của driver muốn dùng cho mẫu)
 EXMENT_DRIVER_PLUGIN=(tên khóa của driver muốn dùng cho plugin)
 
-// Ví dụ 1: chỉ muốn đổi nơi sao lưu sang FTP
+# Ví dụ 1: chỉ muốn đổi nơi sao lưu sang FTP
 EXMENT_DRIVER_BACKUP=ftp
 
-// Ví dụ 2: muốn đổi tất cả nơi tải lên sang Amazon S3
+# Ví dụ 2: muốn đổi tất cả nơi tải lên sang Amazon S3
 EXMENT_DRIVER_EXMENT=s3
 EXMENT_DRIVER_BACKUP=s3
 EXMENT_DRIVER_TEMPLATE=s3
@@ -149,10 +149,10 @@ FTP_ROOT_BACKUP=(đường dẫn gốc của FTP dùng cho sao lưu)
 FTP_ROOT_TEMPLATE=(đường dẫn gốc của FTP dùng cho mẫu)
 FTP_ROOT_PLUGIN=(đường dẫn gốc của FTP dùng cho plugin)
 
-// Ví dụ 1: chỉ định đường dẫn gốc của FTP cho sao lưu
+# Ví dụ 1: chỉ định đường dẫn gốc của FTP cho sao lưu
 FTP_ROOT_BACKUP=/var/foo/exment/ftp/backup
 
-// Ví dụ 2: chỉ định tất cả đường dẫn gốc của FTP
+# Ví dụ 2: chỉ định tất cả đường dẫn gốc của FTP
 FTP_ROOT_EXMENT=/var/foo/exment/ftp/admin
 FTP_ROOT_BACKUP=/var/foo/exment/ftp/backup
 FTP_ROOT_TEMPLATE=/var/foo/exment/ftp/template
@@ -211,10 +211,10 @@ SFTP_ROOT_BACKUP=(đường dẫn gốc của SFTP dùng cho sao lưu)
 SFTP_ROOT_TEMPLATE=(đường dẫn gốc của SFTP dùng cho mẫu)
 SFTP_ROOT_PLUGIN=(đường dẫn gốc của SFTP dùng cho plugin)
 
-// Ví dụ 1: chỉ định đường dẫn gốc của SFTP cho sao lưu
+# Ví dụ 1: chỉ định đường dẫn gốc của SFTP cho sao lưu
 SFTP_ROOT_BACKUP=/var/foo/exment/sftp/backup
 
-// Ví dụ 2: chỉ định tất cả đường dẫn gốc của SFTP
+# Ví dụ 2: chỉ định tất cả đường dẫn gốc của SFTP
 SFTP_ROOT_EXMENT=/var/foo/exment/sftp/admin
 SFTP_ROOT_BACKUP=/var/foo/exment/sftp/backup
 SFTP_ROOT_TEMPLATE=/var/foo/exment/sftp/template
@@ -274,14 +274,14 @@ AWS_BUCKET_BACKUP=(bucket AWS S3 dùng cho sao lưu)
 AWS_BUCKET_TEMPLATE=(bucket AWS S3 dùng cho mẫu)
 AWS_BUCKET_PLUGIN=(bucket AWS S3 dùng cho plugin)
 
-// Ví dụ 1: chỉ định bucket AWS S3 cho sao lưu
-AWS_BUCKET_BACKUP=exment_backup
+# Ví dụ 1: chỉ định bucket AWS S3 cho sao lưu
+AWS_BUCKET_BACKUP=exment-backup
 
-// Ví dụ 2: chỉ định tất cả bucket AWS S3
-AWS_BUCKET_EXMENT=exment_default
-AWS_BUCKET_BACKUP=exment_backup
-AWS_BUCKET_TEMPLATE=exment_template
-AWS_BUCKET_PLUGIN=exment_plugin
+# Ví dụ 2: chỉ định tất cả bucket AWS S3
+AWS_BUCKET_EXMENT=exment-default
+AWS_BUCKET_BACKUP=exment-backup
+AWS_BUCKET_TEMPLATE=exment-template
+AWS_BUCKET_PLUGIN=exment-plugin
 ~~~
 
 - Khi nơi lưu tệp đính kèm là Amazon S3, lúc tải tệp đính kèm, người dùng được chuyển hướng đến URL tạm thời (URL có chữ ký) của Amazon S3. Trình duyệt tải tệp trực tiếp từ Amazon S3 mà không qua Exment.  
@@ -328,14 +328,14 @@ AZURE_STORAGE_CONTAINER_BACKUP=(container Azure Blob dùng cho sao lưu)
 AZURE_STORAGE_CONTAINER_TEMPLATE=(container Azure Blob dùng cho mẫu)
 AZURE_STORAGE_CONTAINER_PLUGIN=(container Azure Blob dùng cho plugin)
 
-// Ví dụ 1: chỉ định container Azure Blob cho sao lưu
-AZURE_STORAGE_CONTAINER_BACKUP=exment_backup
+# Ví dụ 1: chỉ định container Azure Blob cho sao lưu
+AZURE_STORAGE_CONTAINER_BACKUP=exment-backup
 
-// Ví dụ 2: chỉ định tất cả container Azure Blob
-AZURE_STORAGE_CONTAINER_EXMENT=exment_default
-AZURE_STORAGE_CONTAINER_BACKUP=exment_backup
-AZURE_STORAGE_CONTAINER_TEMPLATE=exment_template
-AZURE_STORAGE_CONTAINER_PLUGIN=exment_plugin
+# Ví dụ 2: chỉ định tất cả container Azure Blob
+AZURE_STORAGE_CONTAINER_EXMENT=exment-default
+AZURE_STORAGE_CONTAINER_BACKUP=exment-backup
+AZURE_STORAGE_CONTAINER_TEMPLATE=exment-template
+AZURE_STORAGE_CONTAINER_PLUGIN=exment-plugin
 ~~~
 
 

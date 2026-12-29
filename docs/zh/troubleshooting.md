@@ -56,6 +56,8 @@ Fatal error: Allowed memory size of XXXXXXXX bytes exhausted
 请用下面的命令创建 swap（内存不足时，用磁盘代替内存的区域），然后再次进行安装或更新。  
 ※请根据环境，在命令开头加上"sudo"。
 
+这个例子会创建一个 4 GB 的文件。请先用 `df -h` 确认剩余空间，用 `swapon --show` 确认当前的 swap。如果 `/swapfile` 已经存在，请不要执行这些命令。重启服务器后，这个 swap 会失效。要继续使用时，请在 `/etc/fstab` 中添加一行 `/swapfile none swap sw 0 0`。
+
 ~~~
 dd if=/dev/zero of=/swapfile bs=2M count=2048
 chmod 600 /swapfile
@@ -160,14 +162,21 @@ rm /usr/bin/composer
 
 #### 这时，请用下面的命令先禁用 API，再创建 Laravel 的密钥。
 
-```
-# 禁用 API。
+1. 在数据库中执行下面的 SQL（禁用 API）。
+
+```sql
 UPDATE `systems` SET `system_value` = '0' WHERE `systems`.`system_name` = 'api_available';
+```
 
-# 创建 Laravel 的密钥
-php artisan passport:keys	
+2. 在 Exment 的文件夹中执行下面的命令（创建 Laravel 的密钥）。
 
-# 启用 API。
+```
+php artisan passport:keys
+```
+
+3. 在数据库中执行下面的 SQL（启用 API）。
+
+```sql
 UPDATE `systems` SET `system_value` = '1' WHERE `systems`.`system_name` = 'api_available';
 ```
 
@@ -190,8 +199,8 @@ UPDATE `systems` SET `system_value` = '1' WHERE `systems`.`system_name` = 'api_a
 这时，请启用显示出来的 PHP 扩展（php extension）。
 #### Linux 时
 ~~~
-# Ubuntu server
-sudo apt-get install php8.2-gd php8.2-zip
+# Ubuntu server（请与所用的 PHP 版本一致。例：PHP 8.3）
+sudo apt-get install php8.3-gd php8.3-zip
 
 # Centos server
 sudo yum install gd gd-devel php-gd php-pecl-zip.x86_64
@@ -222,7 +231,7 @@ extension=zip
 
 
 
-### 首次安装后，访问管理页面时出现“SQLSTATE[HY000][202] Permission denied”错误
+### 首次安装后，访问管理页面时出现“SQLSTATE[HY000][2002] Permission denied”错误
 从 Apache 访问 MySQL 时，有时需要设置 SELinux（Linux 的安全功能）。  
 出现这个错误时，请执行下面的命令。
 
@@ -321,19 +330,6 @@ EXMENT_MYSQL_BIN_DIR=/usr/bin
 ```
 ※像“EXMENT_MYSQL_BIN_DIR="C:\MySQL\bin"”这样用双引号把路径括起来时，在一部分环境中可能无法正确识别。建议像“EXMENT_MYSQL_BIN_DIR=C:\MySQL\bin”这样直接写。
 
-#### 在 php.ini 中添加"safe_mode=Off"
-※safe_mode 是在 PHP 5.4 中取消的设置。现在的 Exment（PHP 8.2 以上）不需要这个步骤。只有使用旧环境时才请确认。  
-
-因为要从服务器执行 mysql 命令和 mysqldump 命令，所以需要把 safe_mode 设为 Off。  
-请进行下面的内容。
-
-- 打开 php.ini 文件。
-- 追加下面的内容。
-
-```
-safe_mode=Off
-```
-
 ## 其他
 ### 提交大量输入项目时失败
 目前，在一部分设置页面中，一个页面上的输入项目非常多时，可能无法正常运行。
@@ -346,6 +342,22 @@ safe_mode=Off
 - 在工作流使用设置中，表数、工作流数很多时
 - 在自定义表单设置页面中，登记的列项目件数非常多时
 - 在自定义数据输入页面中，项目件数非常多时
+
+## 旧版本的步骤
+这些步骤适用于旧环境。现在的 Exment 不需要。
+
+### 在 php.ini 中添加"safe_mode=Off"
+※safe_mode 是在 PHP 5.4 中取消的设置。现在的 Exment（PHP 8.2 以上）不需要这个步骤。只有使用旧环境时才请确认。  
+
+因为要从服务器执行 mysql 命令和 mysqldump 命令，所以需要把 safe_mode 设为 Off。  
+请进行下面的内容。
+
+- 打开 php.ini 文件。
+- 追加下面的内容。
+
+```
+safe_mode=Off
+```
 
 ### 以 Excel 为模板输出文档时，图片输出失败
 在 Exment 的插件（文档输出或导出）功能中，使用含图片的 Excel 模板输出文档时，生成的文件中可能没有图片。  

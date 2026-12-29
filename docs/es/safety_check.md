@@ -236,7 +236,7 @@ Nota: aunque "LINE no vinculado" sea SÍ, el usuario puede haber respondido por 
 #### Ejemplos de vistas
 Si crea una [vista personalizada](/es/view) en la tabla de respuestas de comprobación de seguridad, la situación se consulta con más facilidad.
 
-- **Lista de quienes no han respondido**: cree una vista (Vista normal) y, en "Filtro de la vista", ponga la condición de que "Estado de la respuesta" sea "not_answered". Si añade una condición sobre "Evento", se limita a una comprobación de seguridad concreta.
+- **Lista de quienes no han respondido**: cree una vista (Vista normal) y, en "Filtro de la vista", ponga la condición de que "Estado de la respuesta" sea "Sin respuesta". Si añade una condición sobre "Evento", se limita a una comprobación de seguridad concreta.
 - **Número de personas por estado de la respuesta**: cree una Vista de resumen, agrupe por "Estado de la respuesta" y muestre el número de datos.
 
 ## Reenvío y cierre

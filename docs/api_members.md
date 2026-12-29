@@ -15,27 +15,28 @@ Read, add and remove **the users of an organization** and **the users and organi
 | `role_group_write` | Also add and remove the users and organizations of role groups |
 
 ## Who may use it
-- System administrators, and users with the role group permission "all" or "users and organizations". Others get `403`.
+- System administrators, and users with the role group permission "Manage the entire role group" or "User/organization management". Others get `403`.
 - **A role group with the system permission** (the group of the system administrators) can be changed by system administrators only.
 - The calls are in the [operation log](/logs). After a change the caches of the permissions are cleared as on the pages: an added user has the permission from the next call.
+- On a site with "/admin" in its URL, put `/admin` before `/api` in the URLs below.
 
 ## The users of an organization
 | Method | URL | What |
 |---|---|---|
-| GET | `/admin/api/organization/{organization id}/users` | The organization and its users |
-| POST | `/admin/api/organization/{organization id}/users` | Add users (`{"users": [user id, ...]}`) |
-| DELETE | `/admin/api/organization/{organization id}/users` | Remove users (`{"users": [user id, ...]}`) |
-| GET | `/admin/api/user/{user id}/organizations` | The user and the organizations of the user |
+| GET | `/api/organization/{organization id}/users` | The organization and its users |
+| POST | `/api/organization/{organization id}/users` | Add users (`{"users": [user id, ...]}`) |
+| DELETE | `/api/organization/{organization id}/users` | Remove users (`{"users": [user id, ...]}`) |
+| GET | `/api/user/{user id}/organizations` | The user and the organizations of the user |
 
 Adding and removing answer the list after the change. A user who is in already is not added twice.
 
 ## Role groups
 | Method | URL | What |
 |---|---|---|
-| GET | `/admin/api/role_group` | The role groups (names, description, whether system, counts of users and organizations) |
-| GET | `/admin/api/role_group/{id}` | One role group (permissions, users, organizations) |
-| POST | `/admin/api/role_group/{id}/members` | Add users and organizations (`{"user": [..], "organization": [..]}`) |
-| DELETE | `/admin/api/role_group/{id}/members` | Remove them (the same form) |
+| GET | `/api/role_group` | The role groups (names, description, whether system, counts of users and organizations) |
+| GET | `/api/role_group/{id}` | One role group (permissions, users, organizations) |
+| POST | `/api/role_group/{id}/members` | Add users and organizations (`{"user": [..], "organization": [..]}`) |
+| DELETE | `/api/role_group/{id}/members` | Remove them (the same form) |
 
 `user` or `organization` alone is fine.
 

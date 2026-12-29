@@ -127,6 +127,16 @@ http(s)://(Exment URL)/api_setting
 
 ![API authentication screen](img/api/api_setting3.png)  
 
+- On a site with Exment 7.3 or earlier that was installed with Composer and not from the official zip, "Unauthenticated." may be shown after login and the process stops. In that case, create `config/passport.php` in the Exment project with the following content and run `php artisan config:clear`. If the file already exists, change only `guard` to `admin`.
+
+~~~ php
+<?php
+
+return [
+    'guard' => 'admin',
+];
+~~~
+
 ##### Web service side implementation developed independently
 - On the Web service side, create an endpoint for calling the Exment authentication screen.
 
@@ -142,18 +152,26 @@ Example: http://localhost/oauth/authorize?response_type=code&client_id=aaaaaaaa-
 
 - Example:
 ~~~ php
+use Illuminate\Http\Request;
+use Illuminate\Support\Str;
+
 // Web service side implementation
-Route::get('/redirect', function () {
+Route::get('/redirect', function (Request $request) {
+    $request->session()->put('state', $state = Str::random(40));
+
     $query = http_build_query([
         'client_id' => '(Client ID copied)',
         'redirect_uri' => '(Callback URL entered)',
         'response_type' => 'code',
         'scope' => 'me',
+        'state' => $state,
     ]);
 
     return redirect('(Exment URL)/oauth/authorize?'.$query);
-}
+});
 ~~~
+
+- The `scope` in the example above is only `me` (your own information). To get data as well, add the scopes you need, for example `'scope' => 'me value_read'`.
 
 - After the Exment authentication is completed, create an endpoint on the Web service side to get an access token.
 
@@ -170,10 +188,20 @@ Content-Type: application/json
 }
 ~~~
 
-- Example:
+- Example (when you write it in the same file as the example above, write `use Illuminate\Http\Request;` only once):
 ~~~ php
+use Illuminate\Http\Request;
+
 // Implementation on Web service side. The endpoint is the callback URL entered
 Route::get('/callback', function (Request $request) {
+    $state = $request->session()->pull('state');
+
+    throw_unless(
+        strlen($state) > 0 && $state === $request->state,
+        InvalidArgumentException::class,
+        'Invalid state value.'
+    );
+
     $http = new GuzzleHttp\Client;
 
     $response = $http->post('(Exment URL)/oauth/token', [

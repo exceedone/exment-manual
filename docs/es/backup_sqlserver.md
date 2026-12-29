@@ -54,6 +54,13 @@ Archivo .env               : (directorio raíz del proyecto)/.env
 Estos son los pasos para restaurar una copia de seguridad de SQL Server.  
 Hágalo siempre después de comprobar que no hay usuarios usando Exment.  
 
+<span class="red bold">Al restaurar, los datos actuales se sustituyen por los del momento de la copia de seguridad. Los datos introducidos o modificados después de la copia se pierden.</span>
+
+Antes de restaurar, haga lo siguiente.
+
+1. **Haga una copia del estado actual.** Guarde con otro nombre tanto la [copia de la base de datos](?id=copia-de-seguridad-de-la-base-de-datos) como la [copia de los archivos](?id=copia-de-seguridad-de-los-archivos) descritas arriba. Si algo sale mal, puede restaurarla para volver al estado actual.
+2. **Compruebe el nombre y la fecha del archivo que va a restaurar y el nombre de la base de datos de destino.**
+
 - Inicie Microsoft SQL Server Management Studio (SSMS).  
 **※Inicie sesión siempre con un miembro que tenga el rol de servidor sysadmin o dbcreator, o con el propietario de la base de datos (dbo).**
 ![Pantalla de copia de seguridad](../img/backup/sqlserver1.png)  
@@ -94,6 +101,7 @@ Devuelva a su sitio los archivos guardados, carpeta por carpeta, con el Explorad
 
 - Los archivos de plugins y los archivos adjuntos están unidos a los datos de la base de datos. Restaure, junto con la base de datos, los que se copiaron en el mismo momento.
 - Se recomienda no sobrescribir tal cual los archivos de registro, sino guardarlos con otro nombre en la misma carpeta.
+- Si restaura en otro servidor, ponga en `APP_KEY` del `.env` de ese servidor el mismo valor que en el `.env` anterior. Si usa el cifrado de columnas, ponga también el mismo valor en `DATA_ENCRYPTION_KEYS`. Con valores distintos no se pueden leer los datos cifrados.
   
 ~~~
 Archivos de plugins        : (directorio raíz del proyecto)/storage/app/plugins

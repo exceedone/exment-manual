@@ -1,5 +1,7 @@
 # Personalpaket
-Ein Paket zur Verwaltung der Mitarbeiterliste, der Ein- und Austrittsverfahren und der Aufgaben dieser Verfahren (ab Exment 7.3). Es wird hinzugefügt, wenn Sie unter „Administratoreinstellungen“ → „Funktionsverwaltung“ „Personal“ auf „Verwenden“ stellen. Wie Sie es hinzufügen, aktualisieren und rückgängig machen, steht unter [Pakete](/de/pack).
+Ein Paket zur Verwaltung der Mitarbeiterliste, der Ein- und Austrittsverfahren und der Aufgaben dieser Verfahren (das Hinzufügen über die „Funktionsverwaltung“ ist ab 8.0 verfügbar). Es wird hinzugefügt, wenn Sie unter „Administratoreinstellungen“ → „Funktionsverwaltung“ „Personal“ auf „Verwenden“ stellen. Wie Sie es hinzufügen, aktualisieren und rückgängig machen, steht unter [Pakete](/de/pack).
+
+> **Mit dem aktuellen Exment 7.3 wählen Sie zum Hinzufügen bitte „Personal-Paket“ im [Bildschirm „Vorlagen“](/de/template).** Das Hinzufügen über die „Funktionsverwaltung“ und die Seite „Personalübersicht“ sind ab 8.0 verfügbar. Das Paket von 7.3 kann weniger Spalten enthalten als die Tabelle auf dieser Seite.
 
 ## Was hinzugefügt wird
 | Tabelle | Inhalt |

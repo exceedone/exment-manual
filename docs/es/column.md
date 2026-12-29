@@ -31,6 +31,10 @@ Si quiere modificar una columna, pulse el enlace [Editar] de su fila.
 ![Pantalla de columnas personalizadas](../img/column/column_edit.png)
 
 ## Eliminar
+<span class="red bold">Al eliminar una columna, los valores introducidos en ella se eliminan de todos los datos. No se pueden recuperar desde la pantalla.</span> También se eliminan la columna en los formularios y las vistas, y los ajustes que la usan, como las condiciones, el orden y los totales de las vistas.
+
+Antes de eliminarla, guarde los datos con la [exportación](/es/data_import_export) y haga una [copia de seguridad](/es/backup). Compruebe también que la columna no se usa en fórmulas de cálculo, notificaciones, etc.
+
 Si quiere eliminar una columna, pulse el enlace [Eliminar] de su fila.  
 ![Pantalla de columnas personalizadas](../img/column/column_delete.png)
 **<span style="color: red; ">※Sin embargo, las columnas instaladas por el sistema no se pueden eliminar.</span>**
@@ -327,7 +331,9 @@ Una columna cifrada no se puede usar para búsqueda parcial, orden, totales, gr�
 - **Para cambiar un valor, escriba el valor nuevo completo.** Otro valor oculto (como `****0000`) hace que esa fila dé error.
 
 ### Cambiar la clave
-Cree una clave nueva con `exment:data-key generate`, póngala al principio de `DATA_ENCRYPTION_KEYS` y ejecute `php artisan exment:data-key rotate`. `php artisan exment:data-key status` muestra cuántos valores tiene cada clave. Quite una clave antigua solo cuando tenga 0.
+Cree una clave nueva con `exment:data-key generate`, póngala al principio de `DATA_ENCRYPTION_KEYS` y ejecute `php artisan exment:data-key rotate`. `php artisan exment:data-key status` muestra cuántos valores tiene cada clave. Quite una clave antigua solo cuando tenga 0. Sin embargo, para restaurar una copia de seguridad anterior también hace falta la clave antigua de ese momento (en `DATA_ENCRYPTION_KEYS`, primero la clave actual y después la antigua). La copia de seguridad no contiene las claves. Mientras conserve copias anteriores, guarde la clave antigua en otro lugar seguro.
+
+**Antes de quitar la clave antigua:** Los secretos de la autenticación en dos pasos, los ajustes de inicio de sesión, las notificaciones, los enlaces compartidos, etc. también se cifran con las mismas claves. `data-key status` no los cuenta, así que la clave antigua puede seguir siendo necesaria aunque muestre 0. Haga una [copia de seguridad](/es/backup) y ejecute `php artisan exment:app-key migrate`. Compruebe que «to move», «not read» y «failed» de `php artisan exment:app-key status` son todos 0 y que `php artisan exment:data-key status` muestra 0 valores para la clave antigua. Después quite la clave antigua.
 
 Ejecute también el comando `rotate` en [modo de mantenimiento](/es/maintenance), mientras nadie guarde datos: lo que se guarde mientras se ejecuta puede volver al valor anterior.
 
@@ -343,17 +349,20 @@ Cuando el tipo de columna personalizada es «Texto de una línea», puede compro
 
 #### Ejemplos de expresiones regulares
 ~~~
-# Número de teléfono  
-^0\d{2,3}-\d{1,4}-\d{4}$
+# Número de teléfono (con guiones, p. ej. 03-1234-5678, 090-1234-5678, 0120-000-000)
+^0\d{1,4}-\d{1,4}-\d{3,4}$
+
+# Número de teléfono (sin guiones, p. ej. 0312345678, 09012345678)
+^0\d{9,10}$
 
 # Código postal  
 ^\d{3}-\d{4}$
 
 # Solo hiragana
-^[ぁ-ん]+$
+^[ぁ-んー]+$
 
 # Solo katakana
-^[ァ-ヴ]+$
+^[ァ-ヴー]+$
 ~~~
 
 
@@ -417,7 +426,7 @@ Al introducir los campos en la pantalla de entrada de datos, se calcula automát
 | ${value:(nombre de la columna)} | ${value:mitsumori_zeigaku} | Se pone otro valor de la misma tabla.<br />(Ejemplo: si en la tabla de detalle del presupuesto escribe el importe del presupuesto ${value:mitsumori_zeigaku}, se pone el valor introducido en el campo «Importe del presupuesto»)  |
 | ${select_table:(nombre de la columna).(nombre de la columna de la tabla referenciada)} | ${select_table:client.client_shikiri} | En las columnas de la misma tabla de tipo «Selección (desde tabla)», «Usuario» u «Organización», se pone el valor de la columna referenciada.<br />(Ejemplo: si la tabla «Contratos (contract)» tiene una columna «Cliente (client)» que referencia la tabla «Datos de clientes (client)», al poner ${select_table:client.client_shikiri} se pone el valor introducido en el precio de venta al cliente (client_shikiri) de la tabla «Datos de clientes (client)»)  |
 | ${parent:(nombre de la columna)} | ${parent:mitsumori_value} | Se pone otro valor de la tabla padre.<br />(Ejemplo: si la tabla de presupuestos y la tabla de detalle del presupuesto tienen una relación 1:n y en una columna de la tabla de detalle escribe el importe del presupuesto de la tabla padre ${parent:mitsumori_value}, se pone el valor de la columna «Importe del presupuesto» introducido en el dato padre)  |
-| ${sum:(nombre de la tabla hija).(nombre de la columna de la tabla hija)} | ${sum:mitsumori_detail.mitsumori_zeigaku} | Cuando hay una relación 1:n y el formulario permite introducir a la vez los datos padre e hijo, se pone la suma de los valores de la columna indicada de la tabla hija.<br />(Ejemplo: si la tabla de presupuestos y la tabla de detalle del presupuesto tienen una relación 1:n y en una columna de la tabla de presupuestos escribe el importe del detalle de la tabla hija ${sum:mitsumori_detail:mitsumori_zeigaku}, se pone la suma de los valores introducidos en «Importe del presupuesto» de todos los datos hijo)  |
+| ${sum:(nombre de la tabla hija).(nombre de la columna de la tabla hija)} | ${sum:mitsumori_detail.mitsumori_zeigaku} | Cuando hay una relación 1:n y el formulario permite introducir a la vez los datos padre e hijo, se pone la suma de los valores de la columna indicada de la tabla hija.<br />(Ejemplo: si la tabla de presupuestos y la tabla de detalle del presupuesto tienen una relación 1:n y en una columna de la tabla de presupuestos escribe el importe del detalle de la tabla hija ${sum:mitsumori_detail.mitsumori_zeigaku}, se pone la suma de los valores introducidos en «Importe del presupuesto» de todos los datos hijo)  |
 | ${count:(nombre de la tabla hija)} | ${count:mitsumori_detail} | Cuando hay una relación 1:n y el formulario permite introducir a la vez los datos padre e hijo, se pone el número de datos de la tabla hija.<br />(Ejemplo: si la tabla de presupuestos y la tabla de detalle del presupuesto tienen una relación 1:n, se pone el número de datos de la tabla hija)  |
 
 

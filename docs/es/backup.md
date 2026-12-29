@@ -224,6 +224,14 @@ En la imagen PHP de docker-exment, `mysql` y `mysqldump` son el cliente de Maria
 ## Restaurar
 Hay 2 formas de restaurar (recuperar) los datos: "Elegir en la lista de copias de seguridad" y "Subir".  
 
+<span class="red bold">Al restaurar, los datos actuales se reemplazan por los datos del momento de la copia de seguridad. Los datos introducidos o cambiados después de esa copia se pierden.</span>
+
+Antes de restaurar, haga lo siguiente.
+
+1. **Haga una copia de seguridad del estado actual.** Si algo sale mal, puede restaurar esta copia para volver al estado actual.  
+En v7.3.0 o posterior, deje en YES la opción "Hacer una copia de los datos actuales (recomendado)" de la pantalla de restauración: antes de restaurar se hace una copia automáticamente (el nombre del archivo es "beforerestore" más la fecha y la hora). En versiones anteriores, haga primero una [copia de seguridad manual](/es/backup?id=Hacer-una-copia-de-seguridad-manual).
+2. **Compruebe el nombre y la fecha del archivo que va a restaurar.**
+
 ### Atención al restaurar
 - Si la versión de Exment con la que se hizo la copia de seguridad es distinta de la versión de Exment instalada ahora, después de restaurar hay que actualizar la base de datos.  
 Ejemplo: 
@@ -259,10 +267,12 @@ Al terminar la restauración, el modo de mantenimiento se quita automáticamente
 ### Elegir en la lista de copias de seguridad
 Es la forma de recuperar los datos eligiendo el archivo que se restaura en la lista de las copias de seguridad hechas antes.  
 
-- En la lista de copias de seguridad, haga clic en el enlace [Restaurar].  
+- En la lista de copias de seguridad, compruebe el nombre y la fecha del archivo que va a restaurar y haga clic en [Restaurar] en su fila.  
 ![Pantalla de copias de seguridad](../img/backup/restore1.png)  
 
-- Se muestra un cuadro de diálogo de confirmación. Haga clic en [Confirmar] y espere.  
+- Se muestra una pantalla de confirmación. Asegúrese de que los datos actuales se pueden reemplazar y siga las indicaciones de la pantalla.  
+En v7.3.0 o posterior se muestran "Qué se reemplaza" y "Hacer una copia de los datos actuales (recomendado)". Compruebe el contenido, escriba `restore me` en "Palabra clave" y envíe.
+- Cuando empiece la restauración, espere.  
 **※La restauración tarda mucho. Espere sin hacer nada.**
 ![Pantalla de copias de seguridad](../img/backup/restore2.png)  
 
@@ -277,7 +287,8 @@ Es la forma de recuperar los datos subiendo a Exment una copia de seguridad guar
 - Haga clic en el botón [Restaurar], arriba a la derecha de la página.  
 ![Pantalla de copias de seguridad](../img/backup/restore4.png)  
 
-- Se muestra el cuadro de diálogo de subida de archivos. Elija el archivo de copia de seguridad descargado en su equipo y haga clic en "Enviar".  
+- Se muestra el cuadro de diálogo de subida de archivos. Elija el archivo de copia de seguridad descargado en su equipo. Compruebe el nombre y la fecha del archivo y haga clic en "Enviar".  
+En v7.3.0 o posterior, antes de hacer clic en "Enviar", compruebe que "Hacer una copia de los datos actuales (recomendado)" está en YES y escriba `restore me` en "Palabra clave".  
 ![Pantalla de copias de seguridad](../img/backup/restore5.png)  
 
 - Después de hacer clic en el botón "Enviar", espere.  

@@ -33,7 +33,7 @@ Files can be attached on the data details screen.
 1. Click the [Browse] button and select the file you want to attach.  
 2. Click the [Upload] button.  
 
-An attached file can be deleted with the [Delete] button.
+An attached file can be deleted with the [Delete] button. A deleted file cannot be brought back, so download it first if you need it.
 
 #### Replace and older versions (v7.2.0 or later)
 Press [Replace] next to an attached file and select a file: the attachment is replaced with the new file.  

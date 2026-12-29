@@ -48,10 +48,10 @@ EXMENT_DRIVER_BACKUP=(Schlüsselname des Treibers, den Sie für die Sicherung ve
 EXMENT_DRIVER_TEMPLATE=(Schlüsselname des Treibers, den Sie für Vorlagen verwenden möchten)
 EXMENT_DRIVER_PLUGIN=(Schlüsselname des Treibers, den Sie für Plugins verwenden möchten)
 
-// Beispiel 1: nur das Sicherungsziel auf FTP stellen
+# Beispiel 1: nur das Sicherungsziel auf FTP stellen
 EXMENT_DRIVER_BACKUP=ftp
 
-// Beispiel 2: alle Upload-Ziele auf Amazon S3 ändern
+# Beispiel 2: alle Upload-Ziele auf Amazon S3 ändern
 EXMENT_DRIVER_EXMENT=s3
 EXMENT_DRIVER_BACKUP=s3
 EXMENT_DRIVER_TEMPLATE=s3
@@ -149,10 +149,10 @@ FTP_ROOT_BACKUP=(Stammpfad des FTP für die Sicherung)
 FTP_ROOT_TEMPLATE=(Stammpfad des FTP für Vorlagen)
 FTP_ROOT_PLUGIN=(Stammpfad des FTP für Plugins)
 
-// Beispiel 1: den Stammpfad des FTP für die Sicherung angeben
+# Beispiel 1: den Stammpfad des FTP für die Sicherung angeben
 FTP_ROOT_BACKUP=/var/foo/exment/ftp/backup
 
-// Beispiel 2: alle Stammpfade des FTP angeben
+# Beispiel 2: alle Stammpfade des FTP angeben
 FTP_ROOT_EXMENT=/var/foo/exment/ftp/admin
 FTP_ROOT_BACKUP=/var/foo/exment/ftp/backup
 FTP_ROOT_TEMPLATE=/var/foo/exment/ftp/template
@@ -211,10 +211,10 @@ SFTP_ROOT_BACKUP=(Stammpfad des SFTP für die Sicherung)
 SFTP_ROOT_TEMPLATE=(Stammpfad des SFTP für Vorlagen)
 SFTP_ROOT_PLUGIN=(Stammpfad des SFTP für Plugins)
 
-// Beispiel 1: den Stammpfad des SFTP für die Sicherung angeben
+# Beispiel 1: den Stammpfad des SFTP für die Sicherung angeben
 SFTP_ROOT_BACKUP=/var/foo/exment/sftp/backup
 
-// Beispiel 2: alle Stammpfade des SFTP angeben
+# Beispiel 2: alle Stammpfade des SFTP angeben
 SFTP_ROOT_EXMENT=/var/foo/exment/sftp/admin
 SFTP_ROOT_BACKUP=/var/foo/exment/sftp/backup
 SFTP_ROOT_TEMPLATE=/var/foo/exment/sftp/template
@@ -274,14 +274,14 @@ AWS_BUCKET_BACKUP=(Bucket von AWS S3 für die Sicherung)
 AWS_BUCKET_TEMPLATE=(Bucket von AWS S3 für Vorlagen)
 AWS_BUCKET_PLUGIN=(Bucket von AWS S3 für Plugins)
 
-// Beispiel 1: den Bucket von AWS S3 für die Sicherung angeben
-AWS_BUCKET_BACKUP=exment_backup
+# Beispiel 1: den Bucket von AWS S3 für die Sicherung angeben
+AWS_BUCKET_BACKUP=exment-backup
 
-// Beispiel 2: alle Buckets von AWS S3 angeben
-AWS_BUCKET_EXMENT=exment_default
-AWS_BUCKET_BACKUP=exment_backup
-AWS_BUCKET_TEMPLATE=exment_template
-AWS_BUCKET_PLUGIN=exment_plugin
+# Beispiel 2: alle Buckets von AWS S3 angeben
+AWS_BUCKET_EXMENT=exment-default
+AWS_BUCKET_BACKUP=exment-backup
+AWS_BUCKET_TEMPLATE=exment-template
+AWS_BUCKET_PLUGIN=exment-plugin
 ~~~
 
 - Wenn der Speicherort der Anhänge Amazon S3 ist, wird beim Herunterladen eines Anhangs auf eine temporäre URL (signierte URL) von Amazon S3 weitergeleitet. Der Browser lädt die Datei direkt von Amazon S3 herunter, ohne den Weg über Exment.  
@@ -328,14 +328,14 @@ AZURE_STORAGE_CONTAINER_BACKUP=(Container von Azure Blob für die Sicherung)
 AZURE_STORAGE_CONTAINER_TEMPLATE=(Container von Azure Blob für Vorlagen)
 AZURE_STORAGE_CONTAINER_PLUGIN=(Container von Azure Blob für Plugins)
 
-// Beispiel 1: den Container von Azure Blob für die Sicherung angeben
-AZURE_STORAGE_CONTAINER_BACKUP=exment_backup
+# Beispiel 1: den Container von Azure Blob für die Sicherung angeben
+AZURE_STORAGE_CONTAINER_BACKUP=exment-backup
 
-// Beispiel 2: alle Container von Azure Blob angeben
-AZURE_STORAGE_CONTAINER_EXMENT=exment_default
-AZURE_STORAGE_CONTAINER_BACKUP=exment_backup
-AZURE_STORAGE_CONTAINER_TEMPLATE=exment_template
-AZURE_STORAGE_CONTAINER_PLUGIN=exment_plugin
+# Beispiel 2: alle Container von Azure Blob angeben
+AZURE_STORAGE_CONTAINER_EXMENT=exment-default
+AZURE_STORAGE_CONTAINER_BACKUP=exment-backup
+AZURE_STORAGE_CONTAINER_TEMPLATE=exment-template
+AZURE_STORAGE_CONTAINER_PLUGIN=exment-plugin
 ~~~
 
 

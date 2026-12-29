@@ -31,6 +31,10 @@ Khi muốn sửa cột, hãy bấm liên kết [Chỉnh sửa] ở dòng đó.
 ![Màn hình cột tùy chỉnh](../img/column/column_edit.png)
 
 ## Xóa
+<span class="red bold">Khi xóa cột, giá trị đã nhập trong cột đó cũng bị xóa khỏi toàn bộ dữ liệu. Không thể khôi phục từ màn hình.</span> Cột đó trong form và view, cùng các thiết lập dùng cột đó như điều kiện, sắp xếp và tổng hợp của view, cũng bị xóa.
+
+Trước khi xóa, hãy lưu dữ liệu bằng [xuất dữ liệu](/vi/data_import_export) và tạo [bản sao lưu](/vi/backup). Hãy kiểm tra cả việc cột đó có đang được dùng trong công thức tính, thông báo, v.v. hay không.
+
 Khi muốn xóa cột, hãy bấm liên kết [Xóa] ở dòng đó.  
 ![Màn hình cột tùy chỉnh](../img/column/column_delete.png)
 **<span style="color: red; ">※Tuy nhiên, không xóa được các cột do hệ thống cài đặt sẵn.</span>**
@@ -327,7 +331,9 @@ Cột đã mã hóa không dùng được cho tìm kiếm một phần, sắp x�
 - **Để thay đổi giá trị, hãy nhập toàn bộ giá trị mới.** Một giá trị che khác (ví dụ `****0000`) sẽ làm dòng đó bị lỗi.
 
 ### Thay khóa
-Tạo khóa mới bằng `exment:data-key generate`, đặt nó ở đầu `DATA_ENCRYPTION_KEYS`, rồi chạy `php artisan exment:data-key rotate`. `php artisan exment:data-key status` cho biết số giá trị của từng khóa. Chỉ xóa khóa cũ khi số đó là 0.
+Tạo khóa mới bằng `exment:data-key generate`, đặt nó ở đầu `DATA_ENCRYPTION_KEYS`, rồi chạy `php artisan exment:data-key rotate`. `php artisan exment:data-key status` cho biết số giá trị của từng khóa. Chỉ xóa khóa cũ khi số đó là 0. Tuy nhiên, để khôi phục bản sao lưu đã tạo trước đó, bạn cũng cần khóa cũ của thời điểm đó (trong `DATA_ENCRYPTION_KEYS`, đặt khóa hiện tại ở đầu, rồi đến khóa cũ). Bản sao lưu không chứa khóa. Trong thời gian còn giữ các bản sao lưu cũ, hãy cất khóa cũ ở một nơi an toàn khác.
+
+**Trước khi bỏ khóa cũ:** Thông tin bí mật của xác thực hai bước, thiết lập đăng nhập, thông báo, liên kết chia sẻ, v.v. cũng được mã hóa bằng cùng khóa. `data-key status` không đếm chúng, nên dù là 0 vẫn có thể cần khóa cũ. Hãy tạo [bản sao lưu](/vi/backup) rồi chạy `php artisan exment:app-key migrate`. Kiểm tra rằng "to move", "not read" và "failed" của `php artisan exment:app-key status` đều là 0, và `php artisan exment:data-key status` cho thấy khóa cũ còn 0 giá trị. Sau đó mới bỏ khóa cũ.
 
 Cũng hãy chạy lệnh `rotate` trong [chế độ bảo trì](/vi/maintenance), khi không có ai lưu dữ liệu: nội dung được lưu trong lúc lệnh chạy có thể trở về giá trị cũ.
 
@@ -343,17 +349,20 @@ Khi loại cột tùy chỉnh là "Văn bản một dòng", bạn kiểm tra đ�
 
 #### Ví dụ về biểu thức chính quy
 ~~~
-# Số điện thoại  
-^0\d{2,3}-\d{1,4}-\d{4}$
+# Số điện thoại (có dấu gạch nối, ví dụ: 03-1234-5678, 090-1234-5678, 0120-000-000)
+^0\d{1,4}-\d{1,4}-\d{3,4}$
+
+# Số điện thoại (không có dấu gạch nối, ví dụ: 0312345678, 09012345678)
+^0\d{9,10}$
 
 # Mã bưu chính  
 ^\d{3}-\d{4}$
 
 # Chỉ chữ Hiragana
-^[ぁ-ん]+$
+^[ぁ-んー]+$
 
 # Chỉ chữ Katakana
-^[ァ-ヴ]+$
+^[ァ-ヴー]+$
 ~~~
 
 
@@ -417,7 +426,7 @@ Khi nhập các mục trên màn hình nhập dữ liệu, giá trị được t
 | ${value:(tên cột)} | ${value:mitsumori_zeigaku} | Giá trị của cột khác trong cùng bảng sẽ được thiết lập.<br />(Ví dụ: với bảng chi tiết báo giá, nếu nhập số tiền báo giá ${value:mitsumori_zeigaku} thì giá trị đang được nhập ở mục "Số tiền báo giá" sẽ được thiết lập)  |
 | ${select_table:(tên cột).(tên cột của bảng được tham chiếu)} | ${select_table:client.client_shikiri} | Với cột trong cùng bảng có loại cột là "Lựa chọn (từ bảng khác)", "Người dùng" hoặc "Tổ chức", giá trị của cột được tham chiếu sẽ được thiết lập.<br />(Ví dụ: bảng "Thông tin hợp đồng (contract)" có cột "Khách hàng (client)" tham chiếu đến bảng "Thông tin khách hàng (client)"; nếu thiết lập ${select_table:client.client_shikiri} thì giá trị đang được nhập ở cột giá bán sỉ cho khách hàng (client_shikiri) của bảng "Thông tin khách hàng (client)" sẽ được thiết lập)  |
 | ${parent:(tên cột)} | ${parent:mitsumori_value} | Giá trị của bảng cha sẽ được thiết lập.<br />(Ví dụ: bảng báo giá và bảng chi tiết báo giá có quan hệ 1:n; đối với cột của bảng chi tiết báo giá, nếu nhập số tiền báo giá của cột bảng cha ${parent:mitsumori_value} thì giá trị của cột "Số tiền báo giá" đang được nhập trong dữ liệu cha sẽ được thiết lập)  |
-| ${sum:(tên bảng con).(tên cột của bảng con)} | ${sum:mitsumori_detail.mitsumori_zeigaku} | Khi đã thiết lập quan hệ 1:n và form cho phép nhập đồng thời dữ liệu cha và con, tổng giá trị của cột được chỉ định trong bảng con sẽ được thiết lập.<br />(Ví dụ: bảng báo giá và bảng chi tiết báo giá có quan hệ 1:n; đối với cột của bảng báo giá, nếu nhập số tiền chi tiết báo giá của cột bảng con ${sum:mitsumori_detail:mitsumori_zeigaku} thì tổng các giá trị đang được nhập ở "Số tiền báo giá" của toàn bộ dữ liệu con sẽ được thiết lập)  |
+| ${sum:(tên bảng con).(tên cột của bảng con)} | ${sum:mitsumori_detail.mitsumori_zeigaku} | Khi đã thiết lập quan hệ 1:n và form cho phép nhập đồng thời dữ liệu cha và con, tổng giá trị của cột được chỉ định trong bảng con sẽ được thiết lập.<br />(Ví dụ: bảng báo giá và bảng chi tiết báo giá có quan hệ 1:n; đối với cột của bảng báo giá, nếu nhập số tiền chi tiết báo giá của cột bảng con ${sum:mitsumori_detail.mitsumori_zeigaku} thì tổng các giá trị đang được nhập ở "Số tiền báo giá" của toàn bộ dữ liệu con sẽ được thiết lập)  |
 | ${count:(tên bảng con)} | ${count:mitsumori_detail} | Khi đã thiết lập quan hệ 1:n và form cho phép nhập đồng thời dữ liệu cha và con, số bản ghi của bảng con sẽ được thiết lập.<br />(Ví dụ: nếu bảng báo giá và bảng chi tiết báo giá có quan hệ 1:n thì số bản ghi của bảng con sẽ được thiết lập)  |
 
 

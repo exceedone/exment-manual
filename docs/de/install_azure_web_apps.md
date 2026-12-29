@@ -301,7 +301,7 @@ sudo chown -R ec2-user:apache /var/www/exment
 
 ~~~
 mysql -u (Benutzername von MySQL) -p(Passwort) -h (Hostname)
-// Als MySQL-Befehl ausführen
+# Als MySQL-Befehl ausführen
 create database exment;
 ~~~
 

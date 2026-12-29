@@ -24,7 +24,7 @@ EXMENT_ARCHIVE_MAIL_ATTACHMENT=1
 - Install zip using the package command of the OS, such as yum.
 
 ~~~
-// For CentOS
+# For CentOS
 yum install zip
 ~~~
 

@@ -30,7 +30,7 @@ Jeden Morgen: Startseite der Verwaltung öffnen → Überschrittenes und bald F�
 ## Installation und erste Einstellungen
 ※Die Veröffentlichung wird vorbereitet. Danach können Sie es wie die anderen offiziellen Plugins unter „Kostenlose offizielle Plugins“ in der „Funktionsverwaltung“ und aus den [Releases auf GitHub](https://github.com/exceedone/exment-plugins/releases) installieren ([Offizielle Plugins und Pakete](/de/plugin_official)).
 
-1. Stellen Sie in der Funktionsverwaltung die Pakete, die Sie nutzen (Verträge, Verwaltung, Anlagen), auf „Verwenden“ ([Pakete](/de/pack)). Nehmen Sie die Personen der Verwaltung in die Rollengruppe „Verwaltung“ und die Mitarbeiter in „Mitarbeiter“ auf. Die Verwaltung sieht alles, Mitarbeiter sehen nur das, wofür sie zuständig sind.
+1. Stellen Sie in der Funktionsverwaltung die Pakete, die Sie nutzen (Verträge, Verwaltung, Anlagen), auf „Verwenden“ ([Pakete](/de/pack)). Nehmen Sie die Personen der Verwaltung in die Rollengruppe „Verwaltung“ und die Mitarbeiter in „Mitarbeiter“ auf. Die Verwaltung sieht alles, Mitarbeiter sehen nur das, wofür sie zuständig sind. Das Vertragspaket und das Verwaltungspaket sind ab 8.0 verfügbar. Das Anlagenpaket fügen Sie mit dem aktuellen Exment 7.3 hinzu, indem Sie im [Bildschirm „Vorlagen“](/de/template) „Asset-Paket“ wählen.
 2. Installieren Sie das Plugin und schalten Sie unter „Administratoreinstellungen“ → „Funktionsverwaltung“ „Verwaltungs-App“ ein (am Anfang ist sie aus).
 3. Wenn ein Administrator die Startseite der Anwendung öffnet, erscheinen die Rollengruppen des Pakets, die noch keine Berechtigung haben, und die Schaltfläche [Diesen Rollengruppen die Berechtigung geben] (nur für Administratoren). Wenn Sie darauf klicken und bestätigen, können die Personen dieser Rollengruppen die Anwendung nutzen, und es wird im Vorgangsprotokoll festgehalten. Spätere Änderungen nehmen Sie auf der Seite der Rollengruppen vor. Nur durch das Öffnen ändern sich keine Berechtigungen.
 
@@ -45,7 +45,7 @@ Jeden Morgen: Startseite der Verwaltung öffnen → Überschrittenes und bald F�
 
 ## Aktualisierung und Rückgängigmachen
 - Neue Versionen aktualisieren Sie über den Hinweis in der Funktionsverwaltung ([Offizielle Plugins und Pakete](/de/plugin_official)).
-- Wenn Sie auf eine Version von Exment aktualisieren, die einem Paket Tabellen oder Spalten hinzufügt, fügen Sie sie in der Funktionsverwaltung mit [Paket aktualisieren] hinzu ([Pakete](/de/pack)).
+- Wenn Sie auf eine Version von Exment aktualisieren, die einem Paket Tabellen oder Spalten hinzufügt, fügen Sie sie in der Funktionsverwaltung mit [Paket aktualisieren] hinzu ([Pakete](/de/pack)). [Paket aktualisieren] ist ab 8.0 verfügbar.
 
 ## Häufige Fragen
 | Problem | Was Sie prüfen |

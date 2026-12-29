@@ -168,7 +168,7 @@ Enter the text freely and display it on the screen.
 ![Dashboard screen](img/dashboard/dashboard_system4.png)
 
 - ##### HTML
-Enter the content in HTML format and display it on the screen. *Scripts will also be executed.
+Enter the content in HTML format and display it on the screen. *Scripts will also be executed. Do not paste HTML from an unknown source; enter only content you have checked.
 ![Dashboard screen](img/dashboard/dashboard_system5.png)
 
 - ##### 2D/JAN Barcode  

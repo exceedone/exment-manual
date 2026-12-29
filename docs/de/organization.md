@@ -45,6 +45,8 @@ Um eine Organisation zu ändern, klicken Sie in ihrer Zeile auf den Link [Bearbe
 ### Löschen
 Um eine Organisation zu löschen, klicken Sie in ihrer Zeile auf den Link [Löschen].  
 
+Beim Löschen einer Organisation werden ihre Benutzer nicht gelöscht. Wird die Organisation endgültig gelöscht, entfällt sie aus den Rollengruppen und aus der Zugehörigkeit der Benutzer. Prüfen Sie vorher anhand von „[Wo Organisationen verwendet werden](?id=wo-organisationen-verwendet-werden)“ unten, wo sie verwendet wird.
+
 ## Wo Organisationen verwendet werden
 Registrierte Organisationen können Sie an den folgenden Stellen verwenden.
 

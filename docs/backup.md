@@ -264,6 +264,14 @@ In the PHP image of docker-exment, `mysql` and `mysqldump` are the MariaDB clien
 ## Restore
 There are two ways to restore the data: "select from the backup list" and "upload".
 
+<span class="red bold">When you restore, the current data is replaced with the data at the time of the backup. Data entered or changed after that backup is lost.</span>
+
+Before you restore, do the following.
+
+1. **Back up the current state.** If something goes wrong, you can restore this backup to return to the current state.  
+In v7.3.0 or later, leave "Back up the current data (recommended)" on the restore screen set to YES, and a backup is taken automatically before the restore (the file name is "beforerestore" plus the date and time). In earlier versions, take a [manual backup](#perform-manual-backup) first.
+2. **Check the name and the date of the file to restore.**
+
 ### Notes on Restoration
 - When the version of Exment at the time of the backup differs from the version of Exment installed now, the database must be brought up to date after the restore.  
 Example:
@@ -306,10 +314,12 @@ When the restore ends, maintenance mode is released automatically. If maintenanc
 ### Select from backup list
 The way to restore the data by selecting the file to restore from the list of backups taken in the past.
 
-- In the backup list, click the [Restore] link.  
+- In the backup list, check the name and the date of the file to restore, then click [Restore] on its row.  
 ![Backup screen](img/backup/restore1.png)  
 
-- A confirmation dialog is displayed. Click [Confirm] and wait.  
+- A confirmation screen is displayed. Make sure that the current data may be replaced, and follow the instructions on the screen.  
+In v7.3.0 or later, "What is replaced" and "Back up the current data (recommended)" are displayed. Check them, enter `restore me` in "Keyword", and submit.
+- When the restore starts, wait.  
 **Note: a restore takes a very long time. Wait without operating.**
 ![Backup screen](img/backup/restore2.png)  
 
@@ -324,7 +334,8 @@ The way to restore the data by uploading a backup saved at hand (locally) to Exm
 - Click the [Restore] button at the top right of the page.  
 ![Backup screen](img/backup/restore4.png)  
 
-- A file upload dialog is displayed. Select the backup file downloaded locally and click "Submit".  
+- A file upload dialog is displayed. Select the backup file downloaded locally. Check its name and date, then click "Submit".  
+In v7.3.0 or later, before you click "Submit", make sure that "Back up the current data (recommended)" is set to YES, and enter `restore me` in "Keyword".  
 ![Backup screen](img/backup/restore5.png)  
 
 - After clicking the "Submit" button, wait.  
@@ -481,7 +492,7 @@ Especially on rental servers, **FTP and so on may be restricted by the settings 
 
 ![The warning of a view (the record of the run)](img/backup/view_unreadable.png)
 
-On MySQL and MariaDB, a view of the database keeps the user who made it (DEFINER). On a site moved to another server or another database user, that user may not exist, and the view cannot be read. From v7.3.3, the views are checked before a backup, and a warning is shown for a view that cannot be read. The backup goes on without the views (since v7.2.9, a backup does not include the views).
+On MySQL and MariaDB, a view of the database keeps the user who made it (DEFINER). On a site moved to another server or another database user, that user may not exist, and the view cannot be read. From v7.3.3, the views are checked before a backup, and a warning is shown for a view that cannot be read. The backup goes on without the views (since v7.2.10, a backup does not include the views).
 
 - **A view of Exment** (`view_workflow_start`, `view_workflow_value_unions`): the workflow screens may not open. Run the following command on the server to make the views again as the current database user.
 

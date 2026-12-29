@@ -107,6 +107,11 @@ v7.3.21 이전 버전을 사용한 사이트에서는 이전 기록에 비밀 �
         // LINE Messaging API의 채널 정보
         'system_line_channel_token',
         'system_line_channel_secret',
+        // Teams(워크플로)의 URL
+        'system_teams_workflow_url',
+        'system_teams_workflow_url_new',
+        // OAuth 2.0 메일 전송의 시크릿
+        'system_mail_oauth_client_secret',
         // 플러그인의 데이터베이스 접속 비밀번호
         'custom_password',
         // 플러그인(CRUD 페이지)의 인증 정보
@@ -116,6 +121,8 @@ v7.3.21 이전 버전을 사용한 사이트에서는 이전 기록에 비밀 �
 
     // 특정 화면·API에서만 마스킹하는 항목 이름
     'mask_columns_by_uri' => [
+        // OAuth 2.0 메일 전송의 연결 화면
+        'mail_oauth_setting/*' => ['code', 'state'],
         // API 설정 화면
         'api_setting*' => ['id', 'secret', 'client_api_key'],
         // OAuth의 토큰 취득 API

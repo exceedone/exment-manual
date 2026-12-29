@@ -3,7 +3,7 @@ Mở các không gian làm việc (workspace) của [chia sẻ tệp](/vi/file_s
 Trang này dành cho quản trị viên hệ thống bật WebDAV, và cho người dùng muốn mở chia sẻ tệp từ máy tính.
 
 ※ Tính năng này dùng được từ Exment v7.3.3 trở lên.  
-※ Ban đầu tính năng này tắt. Quản trị viên hệ thống bật cả "Chia sẻ tệp" và "Máy chủ tệp qua WebDAV" trong "Cài đặt hệ thống" > "[Quản lý tính năng](/vi/feature)".
+※ Ban đầu tính năng này tắt. Quản trị viên hệ thống bật "Chia sẻ tệp", "Máy chủ tệp qua WebDAV" và "Khóa API của người dùng" trong "Cài đặt hệ thống" > "[Quản lý tính năng](/vi/feature)". Với "Khóa API của người dùng", hãy chọn cả các nhóm vai trò được dùng, vì mật khẩu WebDAV được tạo bằng tính năng này.
 
 ## Những gì có thể làm
 Hoạt động với cùng quyền như trên màn hình. Workspace hoặc thư mục không xem được trên màn hình thì cũng không hiện trong WebDAV.
@@ -11,7 +11,7 @@ Hoạt động với cùng quyền như trên màn hình. Workspace hoặc thư 
 | Thao tác | Trong WebDAV |
 |---|---|
 | Mở, tải xuống | Như trên màn hình. Việc mở được ghi vào nhật ký kiểm tra, kèm "WebDAV" và tên của mật khẩu ứng dụng |
-| Thêm tệp mới | Quyền "tải lên" trở lên. Trong thư mục cần phê duyệt, tệp thành bản nháp như trên màn hình |
+| Thêm tệp mới | Quyền "tải lên" trở lên. Trong thư mục cần phê duyệt, tệp ở trạng thái chờ phê duyệt như trên màn hình |
 | Ghi đè tệp | Quyền "chỉnh sửa" trở lên. Tạo phiên bản mới |
 | Tạo thư mục | Quyền "tải lên" trở lên |
 | Đổi tên, di chuyển, sao chép | Chỉ trong cùng một workspace. Không thể giữa các workspace |
@@ -69,7 +69,7 @@ Khi Word hoặc Excel mở một tệp, tệp đó bị khóa.
 | Sự cố | Cần kiểm tra |
 |---|---|
 | 401, không mở được | Tên người dùng là email hoặc mã người dùng. Mật khẩu là mật khẩu ứng dụng WebDAV (không phải khóa API hay mật khẩu màn hình) và chưa hết hạn |
-| 404, không mở được | Cả hai tính năng đã bật trong Quản lý tính năng. URL kết thúc bằng `/admin/dav/` |
+| 404, không mở được | "Chia sẻ tệp" và "Máy chủ tệp qua WebDAV" đã bật trong Quản lý tính năng. URL kết thúc bằng `/admin/dav/` |
 | 429 | Sai mật khẩu quá nhiều lần. Hãy đợi một phút |
 | Không thêm được tệp (403) | Bạn có quyền "tải lên" trở lên trong thư mục đó. Trong thư mục cần phê duyệt, chỉ người quản lý mới ghi đè được tệp đã phê duyệt |
 | Không lưu được (423) | Người khác đang chỉnh sửa (đang check-out) |

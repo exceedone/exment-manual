@@ -224,6 +224,14 @@ Trong image PHP của docker-exment, `mysql` và `mysqldump` là trình khách M
 ## Khôi phục
 Có 2 cách khôi phục (phục hồi) dữ liệu: "chọn từ danh sách bản sao lưu" và "tải lên".  
 
+<span class="red bold">Khi khôi phục, dữ liệu hiện tại sẽ được thay bằng dữ liệu lúc sao lưu. Dữ liệu đã nhập hoặc thay đổi sau lần sao lưu đó sẽ bị mất.</span>
+
+Trước khi khôi phục, hãy làm những việc sau.
+
+1. **Sao lưu trạng thái hiện tại.** Nếu có trục trặc, bạn có thể khôi phục bản sao lưu này để trở về trạng thái hiện tại.  
+Từ v7.3.0 trở đi, nếu để "Sao lưu dữ liệu hiện tại (khuyến nghị)" trên màn hình khôi phục ở YES, hệ thống sẽ tự động sao lưu trước khi khôi phục (tên tệp là "beforerestore" kèm ngày giờ). Với các phiên bản cũ hơn, hãy [sao lưu thủ công](/vi/backup?id=thực-hiện-sao-lưu-thủ-công) trước.
+2. **Kiểm tra tên và ngày của tệp cần khôi phục.**
+
 ### Lưu ý khi khôi phục
 - Khi phiên bản Exment lúc sao lưu khác với phiên bản Exment đang cài, sau khi khôi phục cần cập nhật cơ sở dữ liệu lên mới nhất.  
 Ví dụ: 
@@ -266,10 +274,12 @@ Khi khôi phục xong, chế độ bảo trì tự động được hủy. Nếu
 ### Chọn từ danh sách bản sao lưu
 Đây là cách chọn tệp cần khôi phục từ danh sách các bản sao lưu đã thực hiện trước đây để phục hồi dữ liệu.  
 
-- Từ danh sách bản sao lưu, nhấp liên kết [Khôi phục].  
+- Trong danh sách bản sao lưu, kiểm tra tên và ngày của tệp cần khôi phục, rồi nhấp [Khôi phục] ở dòng đó.  
 ![Màn hình sao lưu](../img/backup/restore1.png)  
 
-- Hộp thoại xác nhận hiển thị, hãy nhấp [Xác nhận] rồi chờ.  
+- Màn hình xác nhận hiển thị. Hãy chắc chắn rằng dữ liệu hiện tại có thể được thay thế, rồi làm theo hướng dẫn trên màn hình.  
+Từ v7.3.0 trở đi, "Nội dung sẽ bị thay thế" và "Sao lưu dữ liệu hiện tại (khuyến nghị)" sẽ hiển thị. Hãy kiểm tra nội dung, nhập `restore me` vào "Từ khóa" rồi gửi.
+- Khi việc khôi phục bắt đầu, hãy chờ.  
 **※ Khôi phục mất rất nhiều thời gian. Xin đừng thao tác gì và hãy chờ.**
 ![Màn hình sao lưu](../img/backup/restore2.png)  
 
@@ -284,7 +294,8 @@ Màn hình tự động chuyển đến trang đăng nhập.
 - Nhấp nút [Khôi phục] ở phía trên bên phải trang.  
 ![Màn hình sao lưu](../img/backup/restore4.png)  
 
-- Hộp thoại tải tệp lên hiển thị, hãy chọn tệp sao lưu đã tải về máy rồi nhấp "Gửi".  
+- Hộp thoại tải tệp lên hiển thị, hãy chọn tệp sao lưu đã tải về máy. Kiểm tra tên và ngày của tệp rồi nhấp "Gửi".  
+Từ v7.3.0 trở đi, trước khi nhấp "Gửi", hãy kiểm tra "Sao lưu dữ liệu hiện tại (khuyến nghị)" đang ở YES và nhập `restore me` vào "Từ khóa".  
 ![Màn hình sao lưu](../img/backup/restore5.png)  
 
 - Sau khi nhấp nút "Gửi", hãy chờ.  
@@ -437,7 +448,7 @@ Cũng có thể đặt tệp sao lưu ở nơi khác. Nếu đặt ở nơi khá
 
 ![Cảnh báo về view (nhật ký thực thi)](img/backup/view_unreadable.png)
 
-Trên MySQL và MariaDB, view của cơ sở dữ liệu lưu người dùng đã tạo ra nó (DEFINER). Ở site đã chuyển sang máy chủ khác hoặc người dùng cơ sở dữ liệu khác, người dùng đó có thể không tồn tại và view không đọc được. Từ v7.3.3, các view được kiểm tra trước khi sao lưu, và view không đọc được sẽ hiển thị cảnh báo. Việc sao lưu vẫn tiếp tục mà không gồm view (từ v7.2.9, bản sao lưu không gồm view).
+Trên MySQL và MariaDB, view của cơ sở dữ liệu lưu người dùng đã tạo ra nó (DEFINER). Ở site đã chuyển sang máy chủ khác hoặc người dùng cơ sở dữ liệu khác, người dùng đó có thể không tồn tại và view không đọc được. Từ v7.3.3, các view được kiểm tra trước khi sao lưu, và view không đọc được sẽ hiển thị cảnh báo. Việc sao lưu vẫn tiếp tục mà không gồm view (từ v7.2.10, bản sao lưu không gồm view).
 
 - **View của Exment** (`view_workflow_start`, `view_workflow_value_unions`): màn hình quy trình có thể không mở được. Chạy lệnh sau trên máy chủ để tạo lại view bằng người dùng cơ sở dữ liệu hiện tại.
 

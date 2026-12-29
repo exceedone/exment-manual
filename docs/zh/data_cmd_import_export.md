@@ -230,7 +230,7 @@ php artisan exment:import {文件夹名}
 ![文件导入](../ja/img/import/file_import1.png)  
 
 ### 规格
-- 向已经登记了附件的自定义列导入新的附件时，之前的文件会被删除。
+- 向已经登记了附件的自定义列导入新的附件时，之前的文件会被删除。请先下载需要的文件。在允许多个文件的列中，之前的文件会保留，并添加新文件。
 
 
 ### 准备导入数据
@@ -259,7 +259,7 @@ php artisan exment:import {文件夹名}
     2. “(自定义表的名称).(序号).csv”   ※例：client.1.csv、client.002.csv
     3. “(序号).(自定义表的名称).csv”   ※例：01.client.csv、02.estimate.csv
 
-- xlsx 时，文件名不限。请把工作表名设为以下格式。  
+- xlsx 时，文件名也请使用上面的格式，并以“.xlsx”结尾（例：client.xlsx）。导入到哪个表，由文件名决定。请把工作表名设为以下格式。  
 
     1. “(自定义表的名称)”    ※例：client
 
@@ -343,7 +343,7 @@ php artisan exment:file-import {文件夹名}
     2. “(自定义表的名称).(序号).csv”   ※例：client.1.csv、client.002.csv
     3. “(序号).(自定义表的名称).csv”   ※例：01.client.csv、02.estimate.csv
 
-- xlsx 时，文件名不限。请把工作表名设为以下格式。  
+- xlsx 时，文件名也请使用上面的格式，并以“.xlsx”结尾（例：client.xlsx）。导入到哪个表，由文件名决定。请把工作表名设为以下格式。  
 
     1. “(自定义表的名称)”    ※例：client
 

@@ -30,7 +30,7 @@ Cada mañana: abrir el inicio de servicios generales → resolver de arriba abaj
 ## Instalación y primeros ajustes
 Nota: está en preparación para su publicación. Cuando se publique, se podrá instalar como los demás plugins oficiales, desde "Plugins oficiales gratuitos (incluidos con Exment)" de la "Gestión de funciones" y desde [Releases de GitHub](https://github.com/exceedone/exment-plugins/releases) ([Lista de plugins oficiales y paquetes](/es/plugin_official)).
 
-1. En la Gestión de funciones, ponga en "Usar" los paquetes que va a usar (contratos, servicios generales, activos) ([Paquetes](/es/pack)). Añada a las personas de servicios generales al grupo de roles "Servicios generales" y a los empleados a "Personal". Servicios generales ve todo; el personal ve solo aquello de lo que es responsable.
+1. En la Gestión de funciones, ponga en "Usar" los paquetes que va a usar (contratos, servicios generales, activos) ([Paquetes](/es/pack)). Añada a las personas de servicios generales al grupo de roles "Servicios generales" y a los empleados a "Personal". Servicios generales ve todo; el personal ve solo aquello de lo que es responsable. Los paquetes de contratos y de servicios generales están disponibles desde la 8.0. Con la versión actual, Exment 7.3, añada el de activos eligiendo "Paquete de activos" en la [pantalla de plantillas](/es/template).
 2. Instale el plugin y active "App de administración general" en "Configuración de administración" → "Gestión de funciones" (al principio está desactivada).
 3. Cuando un administrador abre el inicio de la aplicación, aparecen los grupos de roles del paquete que aún no tienen permiso y el botón [Dar el permiso a estos grupos de roles] (solo para administradores). Al pulsarlo y confirmarlo, las personas de esos grupos de roles pueden usar la aplicación, y queda en el registro de operaciones. Para cambiarlo después, use la pantalla de grupos de roles. Solo con abrirla, los permisos no cambian.
 
@@ -45,7 +45,7 @@ Nota: está en preparación para su publicación. Cuando se publique, se podrá 
 
 ## Actualizar y deshacer
 - Las versiones nuevas se actualizan desde el aviso de la Gestión de funciones ([Lista de plugins oficiales y paquetes](/es/plugin_official)).
-- Si pasa a una versión de Exment que añade tablas o columnas a los paquetes, añádalas con [Actualizar el paquete] en la Gestión de funciones ([Paquetes](/es/pack)).
+- Si pasa a una versión de Exment que añade tablas o columnas a los paquetes, añádalas con [Actualizar el paquete] en la Gestión de funciones ([Paquetes](/es/pack)). [Actualizar el paquete] está disponible desde la 8.0.
 
 ## Preguntas frecuentes
 | Problema | Dónde mirar |

@@ -27,7 +27,7 @@ Aprobador: bandeja de aprobación del inicio → [Abrir] → aprobar / devolver 
 ## Instalación
 Nota: está en preparación para su publicación (0.1.0). Cuando se publique, se podrá instalar como los demás plugins oficiales, desde "Plugins oficiales gratuitos (incluidos con Exment)" de la "Gestión de funciones" y desde [Releases de GitHub](https://github.com/exceedone/exment-plugins/releases) ([Lista de plugins oficiales y paquetes](/es/plugin_official)).
 
-1. En "Configuración de administración" → "Gestión de funciones", ponga "Solicitudes y aprobaciones" en "Usar" para añadir el [paquete de solicitudes y aprobaciones](/es/pack_request). Añada a las personas que hacen solicitudes al grupo de roles "Solicitantes" y a las que aprueban a "Aprobadores".
+1. En "Configuración de administración" → "Gestión de funciones", ponga "Solicitudes y aprobaciones" en "Usar" para añadir el [paquete de solicitudes y aprobaciones](/es/pack_request). Añada a las personas que hacen solicitudes al grupo de roles "Solicitantes" y a las que aprueban a "Aprobadores". Con la versión actual, Exment 7.3, añádalo eligiendo "Paquete de solicitudes" en la [pantalla de plantillas](/es/template) (desde la "Gestión de funciones" está disponible desde la 8.0).
 2. Instale el plugin y active "App de solicitudes" en Configuración de administración → "Gestión de funciones" (al principio está desactivada).
 3. Cuando un administrador abre el inicio de la aplicación, aparecen los grupos de roles del paquete que aún no tienen permiso y el botón "Dar el permiso a estos grupos de roles" (solo para administradores). Al pulsarlo y confirmarlo, las personas de esos grupos de roles pueden usar la aplicación, y queda en el registro de operaciones. Para cambiarlo después, use la pantalla de grupos de roles. Solo con abrirla, los permisos no cambian.
 
@@ -49,7 +49,7 @@ Con "Abrir" se abre la pantalla de datos de Exment. La aprobación y la devoluci
 
 ## Actualizar y deshacer
 - Las versiones nuevas se actualizan desde el aviso de la Gestión de funciones ([Lista de plugins oficiales y paquetes](/es/plugin_official)).
-- Si pasa a una versión de Exment que añade tablas o columnas al paquete de solicitudes y aprobaciones, añádalas con [Actualizar el paquete] en la Gestión de funciones ([Paquetes](/es/pack)).
+- Si pasa a una versión de Exment que añade tablas o columnas al paquete de solicitudes y aprobaciones, añádalas con [Actualizar el paquete] en la Gestión de funciones ([Paquetes](/es/pack)). [Actualizar el paquete] está disponible desde la 8.0.
 
 ## Preguntas frecuentes
 | Problema | Dónde mirar |

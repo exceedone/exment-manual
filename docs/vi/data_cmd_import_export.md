@@ -226,7 +226,7 @@ Có thể đăng ký cùng lúc tệp đính kèm vào các cột có loại c�
 ![Nhập tệp](../ja/img/import/file_import1.png)  
 
 ### Quy cách
-- Khi nhập tệp đính kèm mới vào cột tùy chỉnh đã có tệp đính kèm, tệp trước sẽ bị xóa.
+- Khi nhập tệp đính kèm mới vào cột tùy chỉnh đã có tệp đính kèm, tệp trước sẽ bị xóa. Vui lòng tải các tệp cần thiết về trước. Với cột cho phép nhiều tệp, tệp trước được giữ lại và tệp mới được thêm vào.
 
 
 ### Chuẩn bị dữ liệu nhập
@@ -255,7 +255,7 @@ Có thể đăng ký cùng lúc tệp đính kèm vào các cột có loại c�
     2. "(tên của bảng tùy chỉnh).(số thứ tự).csv"   ※Ví dụ: client.1.csv, client.002.csv
     3. "(số thứ tự).(tên của bảng tùy chỉnh).csv"   ※Ví dụ: 01.client.csv, 02.estimate.csv
 
-- Với xlsx, tên tệp tùy ý. Hãy đặt tên sheet theo dạng sau.  
+- Với xlsx cũng vậy, hãy đặt tên tệp theo một trong các dạng ở trên, kết thúc bằng ".xlsx" (ví dụ: client.xlsx). Bảng cần nhập được xác định theo tên tệp. Hãy đặt tên sheet theo dạng sau.  
 
     1. "(tên của bảng tùy chỉnh)"    ※Ví dụ: client
 
@@ -339,7 +339,7 @@ Có thể đăng ký cùng lúc các tệp vào document (tệp đính kèm) c�
     2. "(tên của bảng tùy chỉnh).(số thứ tự).csv"   ※Ví dụ: client.1.csv, client.002.csv
     3. "(số thứ tự).(tên của bảng tùy chỉnh).csv"   ※Ví dụ: 01.client.csv, 02.estimate.csv
 
-- Với xlsx, tên tệp tùy ý. Hãy đặt tên sheet theo dạng sau.  
+- Với xlsx cũng vậy, hãy đặt tên tệp theo một trong các dạng ở trên, kết thúc bằng ".xlsx" (ví dụ: client.xlsx). Bảng cần nhập được xác định theo tên tệp. Hãy đặt tên sheet theo dạng sau.  
 
     1. "(tên của bảng tùy chỉnh)"    ※Ví dụ: client
 

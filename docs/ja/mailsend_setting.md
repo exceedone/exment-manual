@@ -117,7 +117,7 @@ Set-CASMailbox -Identity "<送るメールボックス>" -SmtpClientAuthenticati
 
 1. [Google Cloud コンソール](https://console.cloud.google.com/)でプロジェクトを作成し、「OAuth 同意画面」を設定します。Google Workspace の場合は、ユーザーの種類を「内部」にすると簡単です。
 「外部」で「テスト」のままだと、更新トークンが 7 日で失効します。「本番」にしてください。
-2. 「認証情報」→「認証情報を作成」→「OAuth クライアント ID」で、種類「ウェブ アプリケーション」のクライアントを作成します。「承認済みのリダイレクト URI」には、Exment の「メールの OAuth 認証」画面に表示される URI（`https://（Exment の URL）/admin/mail_oauth_setting/google/callback`）を入力します。クライアント ID とクライアントシークレットを控えておきます。
+2. 「認証情報」→「認証情報を作成」→「OAuth クライアント ID」で、種類「ウェブ アプリケーション」のクライアントを作成します。「承認済みのリダイレクト URI」には、Exment の「メールの OAuth 認証」画面に表示される URI を、そのままコピーして入力します（標準の設定では `https://（Exment の URL）/mail_oauth_setting/google/callback` です。[URL に「admin」が付くサイト](/ja/additional_prefix)では、`https://（Exment の URL）/admin/mail_oauth_setting/google/callback` です）。クライアント ID とクライアントシークレットを控えておきます。
 3. Exment の「メールの OAuth 認証」で、「認証のしかた」に「Google（Workspace・Gmail）」を選択し、クライアント ID・クライアントシークレットを入力して保存します。
 4. ［Google でつなぐ］をクリックし、送信に使用するメールボックス（システム設定のユーザー名）で Google にログインして、アクセスを許可します。画面に「メールボックスをつないでいます」と表示されれば完了です。
 5. [テストメール](#テストメール送信)を送信して確認します。

@@ -2,6 +2,8 @@
 Đây là các ví dụ thiết lập workflow. Hãy chọn ví dụ gần với luồng bạn muốn tạo và nhập đúng như vậy.  
 Về ý nghĩa của từng mục, vui lòng xem [thiết lập workflow](/vi/workflow_setting).
 
+Với mọi ví dụ, sau khi nhập và lưu đến Step2, hãy làm theo "[Việc cần làm sau khi thiết lập](?id=việc-cần-làm-sau-khi-thiết-lập)" để có thể sử dụng.
+
 | Luồng muốn tạo | Ví dụ |
 |---|---|
 | Luồng đơn giản, chỉ gửi yêu cầu rồi phê duyệt hoặc từ chối | [Gửi yêu cầu → Phê duyệt / Từ chối](/vi/workflow_example?id=example1) |
@@ -18,8 +20,8 @@ Về ý nghĩa của từng mục, vui lòng xem [thiết lập workflow](/vi/wo
 Cách thiết lập luồng đơn giản: gửi yêu cầu cho dữ liệu rồi phê duyệt hoặc từ chối.  
 
 ![Màn hình workflow](../img/workflow/workflow1.png)  
-- Người dùng gửi yêu cầu đến bộ phận quản lý
-- Bộ phận quản lý phê duyệt yêu cầu, hoặc từ chối
+- Người dùng gửi yêu cầu đến nhóm quản lý
+- Nhóm quản lý phê duyệt yêu cầu, hoặc từ chối
 - Dữ liệu đã được phê duyệt thì từ đó không thể sửa
 
 
@@ -128,7 +130,10 @@ Không cho chỉnh sửa dữ liệu: "YES"
 - **Cài đặt hành động dòng 1**  
 Tên hành động: "Gửi yêu cầu"  
 Trạng thái trước khi thực thi: "Chưa gửi yêu cầu"  
-Cài đặt hành động > Trạng thái sau khi thực thi: xem hình dưới đây  
+Cài đặt hành động > Trạng thái sau khi thực thi: đặt hai điều kiện sau.
+
+- Điều kiện 1: "Đang gửi trưởng bộ phận". "Số tiền", "Lớn hơn hoặc bằng giá trị tìm kiếm", "100000"
+- Điều kiện 2 (đánh dấu chọn để dùng): "Đang gửi trưởng phòng". "Số tiền", "Nhỏ hơn giá trị tìm kiếm", "100000"
 
 ![Màn hình workflow](../img/workflow/workflow_example2_3.png)  
 >Khi loại cột của mục điều kiện là "Lựa chọn (từ bảng khác)", nội dung hiển thị ở giá trị điều kiện có thể thay đổi tại [Cài đặt cột hiển thị tiêu đề](/vi/table).
@@ -440,3 +445,8 @@ Cài đặt tùy chọn > Điều kiện chuyển sang trạng thái tiếp theo
 Cài đặt tùy chọn > Bình luận : "Tùy chọn"  
 Cài đặt tùy chọn > Hành động đặc biệt : có đánh dấu  
 
+## Việc cần làm sau khi thiết lập
+Với mọi ví dụ, sau Step2 hãy làm hai việc sau. Nếu không, các nút hành động sẽ không hiển thị ở màn hình dữ liệu.
+
+1. Nhấp [Hoàn tất cài đặt] ở phía trên bên phải của trang thiết lập workflow ([Hoàn tất thiết lập](/vi/workflow_setting?id=hoàn-tất-thiết-lập)). Sau đó không thể thêm, xóa, thay đổi thứ tự trạng thái, nên hãy kiểm tra các trạng thái trước.
+2. Ở phần thiết lập sử dụng, đánh dấu chọn "Sử dụng" cho bảng sẽ dùng workflow rồi lưu ([Step4. Usage settings](/vi/workflow_setting?id=step4-usage-settings-thiết-lập-sử-dụng)).

@@ -125,9 +125,11 @@ rm exment.zip
 把“$HOME/(域名)/public_html”做成指向刚才创建的“$HOME/(域名)/laravel/exment/public”文件夹的符号链接。  
 这样，Laravel 的主体和设置值仍然放在对 Web 公开的文件夹之外，只有 laravel 的 public 文件夹位于 public_html 中。
 
+<span class="red bold">如果该域名下已经公开了网站，原来的页面将不再显示。</span>请先确认“public_html”中的内容，并保存需要的文件。以下命令不会删除现有的“public_html”，而是以“public_html_old”的名称保留。
+
 ~~~ bash
-## 删除默认的 public_html
-rm -r $HOME/(域名)/public_html
+## 将现有的 public_html 改名保留
+mv $HOME/(域名)/public_html $HOME/(域名)/public_html_old
 ln -s $HOME/(域名)/laravel/exment/public $HOME/(域名)/public_html
 ~~~
 

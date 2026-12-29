@@ -12,7 +12,7 @@
 - Giữ màu của theme cả ở chế độ tối.
 
 ## Yêu cầu
-- Exment 7.3.3 trở lên. "Thiết kế site (giai đoạn 1)" được bật trong Quản lý tính năng.
+- Exment 7.3.3 trở lên. "Tách menu thành công việc và quản trị" được bật trong Quản lý tính năng.
 
 ## Cách cài đặt
 1. Cài plugin ([Danh sách plugin chính thức và gói](/vi/plugin_official)).

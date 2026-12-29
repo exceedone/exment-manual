@@ -51,26 +51,29 @@ composer config audit.ignore PKSA-2q83-1815-s24b
 | DB_CONNECTION | 사용하는 데이터베이스가 MySQL인지, MariaDB인지, SQL Server인지에 따라 값이 다릅니다 |
 | 테이블 이름의 접두사(DB_PREFIX) | 사용할 수 없습니다. 비워 두십시오(`config/database.php`의 `prefix`도 같습니다) |
 | APP_TIMEZONE, APP_LOCALE | 언어와 시간대입니다. 설치하기 전에 값을 넣으십시오 |
+| APP_ENV, APP_DEBUG | 실제로 사용하는 사이트(운영 환경)에서는 `APP_ENV=production`, `APP_DEBUG=false`로 합니다. `APP_DEBUG=true`로 두면 오류가 났을 때 오류의 자세한 내용이 화면에 표시됩니다 |
 | SESSION_DRIVER, CACHE_STORE, QUEUE_CONNECTION | 세션·캐시·큐의 설정입니다. 아래의 값으로 바꾸십시오(이유는 바로 아래를 보십시오) |
 
 - Laravel12에서는 세션·캐시·큐의 초기값이 "database"로 되어 있습니다. 이대로 두면 설치하기 전에 화면을 열었을 때 오류가 나옵니다. 또한 메일 전송 등의 알림이 큐에 쌓인 채 실행되지 않습니다.
 - v6.x 이전(Laravel10)과 같은 동작으로 하기 위해 아래의 값으로 바꾸십시오. 큐를 쓰는 경우는 [알림 처리의 지연 실행](/ko/additional_queue)을 참조하십시오.
+- 다음 예는 MySQL의 경우입니다. `APP_URL`과 `DB_`로 시작하는 값을 사용하는 환경에 맞게 바꾸십시오. `.env`에 같은 이름의 행이 있을 때는 그 행을 바꿉니다(행의 처음에 `#`가 있을 때는 `#`를 지웁니다).
 
 ~~~
 # 아래는 필수 설정 항목 --------------------
 #기본 설정
 APP_URL=http://XXXX.com #그 사이트에 접속하는 URL. "admin"은 필요 없음
 
+# 운영 사이트의 설정. 오류의 자세한 내용을 화면에 표시하지 않습니다
+APP_ENV=production
+APP_DEBUG=false
+
 # 데이터베이스의 설정값 변경
-# MySQL의 경우 아래의 설정값(기본값입니다)
+# DB_CONNECTION은 1행만 씁니다.
+# MySQL의 경우는 mysql, MariaDB의 경우는 mariadb, SQL Server의 경우는 sqlsrv
 DB_CONNECTION=mysql
-# MariaDB의 경우 아래의 설정값으로 고칩니다
-DB_CONNECTION=mariadb
-# SQL Server의 경우 아래의 설정값으로 고칩니다
-DB_CONNECTION=sqlsrv
 
 DB_HOST=127.0.0.1 #데이터베이스의 호스트 이름
-DB_PORT=3306 #데이터베이스의 포트 번호
+DB_PORT=3306 #데이터베이스의 포트 번호(SQL Server의 기본값은 1433)
 DB_DATABASE=homestead #Exment용 데이터베이스 이름
 DB_USERNAME=homestead #Exment용 데이터베이스의 사용자 이름
 DB_PASSWORD=secret #Exment용 데이터베이스의 비밀번호
@@ -87,8 +90,8 @@ QUEUE_CONNECTION=sync
 
 # 아래는 임의 설정 항목 --------------------
 
-# https 통신의 경우에 추가
-ADMIN_HTTPS=true
+# https 통신의 경우는 다음 행의 처음에 있는 "# "를 지웁니다
+# ADMIN_HTTPS=true
 
 # 비밀번호 해시화(bcrypt)의 계산 비용(라운드 수). 임의 설정이며 기본값은 12입니다.
 # OWASP는 10 이상을 권장합니다. 기본값을 바꾸고 싶은 경우에만 설정하십시오.

@@ -168,7 +168,7 @@ Configura para cada columna "el número máximo de tarjetas que puede tener a la
 | Elemento | Contenido |
 | --- | --- |
 | Columna de destino | La columna a la que se pone el límite (se elige entre las opciones de la tabla) |
-| Límite | Cantidad que se puede tener a la vez en esa columna (de 1 a 999; al añadir una fila, 5) |
+| Límite | Cantidad que se puede tener a la vez en esa columna (de 1 a 999; al añadir una fila, 5). De 1 a 999 es cuando se cuentan las tarjetas. Si elige "Contar el límite WIP con (columna numérica)", introduzca el límite del total de esa columna, que puede ser mayor que 999 |
 
 #### Contar el límite WIP con (columna numérica)
 El límite WIP se cuenta con la suma de este campo numérico, y no con el "número de tarjetas".  

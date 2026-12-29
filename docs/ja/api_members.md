@@ -15,22 +15,23 @@ API で、**組織に所属するユーザー**と、**役割グループのユ�
 | `role_group_write` | 上に加えて、役割グループにユーザー・組織を足す・外す |
 
 ## 使える人
-- システム管理者と、役割グループの権限「すべて」か「ユーザー・組織」を持つ人だけです。ほかの人は `403` になります。
+- システム管理者と、役割グループの権限「役割グループ全体の管理」か「ユーザー・組織管理」を持つ人だけです。ほかの人は `403` になります。
 - **システムの権限を持つ役割グループ**（システム管理者のグループ）は、システム管理者だけが変えられます。
 - 呼び出しは、[操作ログ](/ja/logs)に残ります。変えたあとは、画面で変えたときと同じく、権限のキャッシュを消します。足した人は、次の呼び出しから権限を持ちます。
+- URL に「/admin」が付いているサイトでは、下の URL の `/api` の前に `/admin` を付けてください。
 
 ## 組織のユーザー
 | メソッド | URL | 中身 |
 |---|---|---|
-| GET | `/admin/api/organization/{組織の ID}/users` | 組織と、所属するユーザーの一覧 |
-| POST | `/admin/api/organization/{組織の ID}/users` | ユーザーを足す（`{"users": [ユーザーの ID, ...]}`） |
-| DELETE | `/admin/api/organization/{組織の ID}/users` | ユーザーを外す（`{"users": [ユーザーの ID, ...]}`） |
-| GET | `/admin/api/user/{ユーザーの ID}/organizations` | ユーザーと、所属する組織の一覧 |
+| GET | `/api/organization/{組織の ID}/users` | 組織と、所属するユーザーの一覧 |
+| POST | `/api/organization/{組織の ID}/users` | ユーザーを足す（`{"users": [ユーザーの ID, ...]}`） |
+| DELETE | `/api/organization/{組織の ID}/users` | ユーザーを外す（`{"users": [ユーザーの ID, ...]}`） |
+| GET | `/api/user/{ユーザーの ID}/organizations` | ユーザーと、所属する組織の一覧 |
 
 足す・外すは、変えたあとの一覧を返します。もう入っている人を足しても、2 回は入りません。
 
 ~~~
-POST /admin/api/organization/2/users
+POST /api/organization/2/users
 {"users": [3, 5]}
 
 {"organization": {"id": 2, "label": "開発部", "organization_code": "dev", "organization_name": "開発部"},
@@ -40,10 +41,10 @@ POST /admin/api/organization/2/users
 ## 役割グループ
 | メソッド | URL | 中身 |
 |---|---|---|
-| GET | `/admin/api/role_group` | 役割グループの一覧（名前・説明・システムの権限か・ユーザーと組織の数） |
-| GET | `/admin/api/role_group/{ID}` | 1 つの役割グループ（権限・ユーザー・組織） |
-| POST | `/admin/api/role_group/{ID}/members` | ユーザー・組織を足す（`{"user": [..], "organization": [..]}`） |
-| DELETE | `/admin/api/role_group/{ID}/members` | ユーザー・組織を外す（同じ形） |
+| GET | `/api/role_group` | 役割グループの一覧（名前・説明・システムの権限か・ユーザーと組織の数） |
+| GET | `/api/role_group/{ID}` | 1 つの役割グループ（権限・ユーザー・組織） |
+| POST | `/api/role_group/{ID}/members` | ユーザー・組織を足す（`{"user": [..], "organization": [..]}`） |
+| DELETE | `/api/role_group/{ID}/members` | ユーザー・組織を外す（同じ形） |
 
 `user` と `organization` は、どちらか片方だけでもかまいません。
 

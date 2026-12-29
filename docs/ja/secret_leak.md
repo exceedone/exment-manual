@@ -112,11 +112,8 @@ php artisan exment:app-key forget-previous
 
     `rotate` のコマンドも、[メンテナンスモード](/ja/maintenance)にして、だれもデータを保存しない間に実行してください。実行の間に保存した内容が、前の値にもどることがあります。
 
-4. 前の鍵を使う値がなくなったのを確かめてから、前の鍵を `.env` から消します。
-
-    ```
-    php artisan exment:data-key status
-    ```
+4. 2 段階認証・ログイン設定・通知・共有リンクなどの秘密も、同じ鍵で暗号化しています。`data-key status` の数には入らないので、0 でも前の鍵が要ることがあります。[バックアップ](/ja/backup)を取り、`php artisan exment:app-key migrate` を実行してください。
+5. `php artisan exment:app-key status` の「to move」「not read」「failed」がすべて 0 で、`php artisan exment:data-key status` でも前の鍵の値が 0 なのを確かめてから、前の鍵を外します。前のバックアップを残す間は、前の鍵の写しを、サーバーとは別の安全な場所に残してください。
 
 - 鍵を AWS KMS・AWS Secrets Manager・Vault に置いているときは、[暗号化の鍵の置き場所](/ja/data_key_provider)の「鍵の入れ替え」を見てください。サーバーに入られたときは、そのサーバーの鍵のサービスの権限（IAM ロール・Vault のトークンなど）も見なおします。
 - 鍵とデータベースの両方が漏れたかもしれないときは、暗号化の列の値も漏れたと考えます。入れかえても、もう読まれた値は戻りません。

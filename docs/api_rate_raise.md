@@ -1,7 +1,7 @@
 # Temporary raise of the API rate limit
 Lets a user or an API client make more API requests per minute until a time. Use it for an import, or a move from another system, without any work on the server. After that time the usual limit applies again.
 
-Open it from "Settings: API setting" with the button "API rate limit raises" above the list (URL `/api_rate_raises`).
+Open it from "Settings: Users & Permissions" ("Admin Setting" on sites used since older versions) → "API Setting" with the button "API rate limit raises" above the list (URL `/api_rate_raises`).
 
 * This feature is available in Exment v7.2.6 or later.  
 * Only system administrators can use this page.

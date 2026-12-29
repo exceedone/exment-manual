@@ -56,7 +56,7 @@ Không xóa hàng loạt tất cả; cách xóa thay đổi tùy theo loại d�
 
 ### Dữ liệu bị xóa toàn bộ và số thứ tự id trở về 1
 - Dữ liệu trong bảng tùy chỉnh được chỉ định
-- Nếu bảng tùy chỉnh được chỉ định là phía cha của quan hệ 1:n: dữ liệu trong bảng tùy chỉnh phía con
+- Nếu bảng tùy chỉnh được chỉ định là phía cha của quan hệ 1:n: dữ liệu trong bảng tùy chỉnh phía con. ※ Chỉ bảng con trực tiếp bị xóa dữ liệu. Dữ liệu của bảng cháu vẫn còn và có thể gắn vào dữ liệu khác được tạo sau này. Nếu có bảng cháu, hãy chỉ định cùng lúc (ví dụ: `"parent,child,grandchild"`).
 - Nếu bảng tùy chỉnh được chỉ định là phía cha hoặc phía con của quan hệ n:n: thông tin dữ liệu quan hệ n:n. ※ Bản thân dữ liệu trong bảng tùy chỉnh ở đầu kia của quan hệ thì không bị xóa.
 
 ### Chỉ xóa dữ liệu liên quan đến bảng bị xóa (bao gồm cả bảng nội bộ)

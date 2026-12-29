@@ -128,7 +128,7 @@ composer update
 php artisan exment:update
 ~~~
 
-**Wenn Sie bei 7.2, 7.1 oder 7.0 bleiben möchten**, führen Sie statt der obigen Befehle diese vier Zeilen aus (für 7.1 `~7.1.0`, für 7.0 `~7.0.0`). Je nach composer.json bringt `composer update` allein die Website auf eine neuere Linie wie 7.3.
+**Wenn Sie bei 7.2, 7.1 oder 7.0 bleiben oder von 7.0 oder 7.1 auf 7.2 aktualisieren möchten**, führen Sie statt der obigen Befehle diese vier Zeilen aus (für 7.2 unverändert `~7.2.0`; um bei 7.1 zu bleiben `~7.1.0`, um bei 7.0 zu bleiben `~7.0.0`). Je nach composer.json bringt `composer update` allein die Website auf eine neuere Linie wie 7.3.
 
 ~~~
 composer require --no-update "exceedone/exment:~7.2.0"
@@ -144,12 +144,12 @@ php artisan exment:update
 **Websites mit 6.2** führen diese drei Zeilen aus. Fügen Sie kein `-W` hinzu und verwenden Sie kein `composer update` ohne Paketnamen.
 
 ~~~
-composer require --no-update "exceedone/exment:~6.2.0"
+composer require --no-update "exceedone/exment:~6.2.24"
 composer update exceedone/exment exceedone/laravel-admin
 php artisan exment:update
 ~~~
 
-- Websites, deren composer.json noch `aacotroneo/laravel-saml2` enthält: Verwenden Sie die Schritte dafür in den [Versionshinweisen](/release_note) von v6.2.24 (Englisch).
+- Websites, deren composer.json noch `aacotroneo/laravel-saml2` enthält: Verwenden Sie die Schritte dafür in den [Versionshinweisen](/release_note) der neuesten Version von 6.2 (Englisch).
 - Auf einer produktiven Website (APP_ENV=production) mit Exment 6.2 fragt `php artisan exment:update` „Are you sure you want to run this command?“. „No“ ist vorausgewählt: Drücken Sie y, prüfen Sie, dass „● Yes“ angezeigt wird, und drücken Sie dann die Eingabetaste. Nur mit der Eingabetaste erscheint „Command cancelled.“, und die Datenbank wird nicht aktualisiert: Führen Sie den Befehl dann noch einmal aus. Ohne Terminal (zum Beispiel cron) wird nicht gefragt: Es erscheint „Command cancelled.“, und die Datenbank wird nicht aktualisiert (der Exit-Code ist 0). Führen Sie in diesem Fall direkt danach `php artisan migrate --force` aus.
 
 Prüfen Sie zum Schluss immer zweierlei: `php artisan migrate:status` zeigt keine Einträge mit „Pending“ (die Version allein zeigt nicht, ob die Datenbank aktualisiert wurde), und `composer show exceedone/exment` zeigt die Version. Ist es nicht die neueste Ihrer Linie, sehen Sie in den [Versionshinweisen](/release_note) (Englisch) nach.
@@ -170,7 +170,7 @@ Jeden Tag wird geprüft, ob es eine neue Version gibt. Wenn ja, läuft das Updat
 - Die automatische Aktualisierung reicht nur so weit wie die „Normale Aktualisierung“. **Große Versionswechsel wie von v6 auf v7 macht sie nicht**. Einzelheiten stehen unten unter „[Versionsnummern und Reichweite einer Aktualisierung](/de/update?id=Versionsnummern-und-Reichweite-einer-Aktualisierung)“.
 
 #### D. Dateien mit dem Zip ersetzen (wenn Composer-Befehle nicht nutzbar sind)
-Mit dem Zip installierte Sites: erst eine Sicherung anlegen, dann so vorgehen (das Zip der Reihe Ihrer jetzigen Version, z. B. `exment_v6_2_23.zip` für 6.2; siehe [Download](https://exment.net/download/)).
+Mit dem Zip installierte Sites: erst eine Sicherung anlegen, dann so vorgehen (das Zip der Reihe Ihrer jetzigen Version, bei 6.2 also das neueste Zip von 6.2; wählen Sie die Datei unter [Download](https://exment.net/download/) in der Zeile Ihrer Reihe).
 
 <span class="red bold">Weder über noch neben dem jetzigen Ordner entpacken (die `.env` im Zip würde die Datenbankeinstellungen und den `APP_KEY` ersetzen; der Ordner im Zip heißt `exment`, daneben entpackt überschreibt er den jetzigen ebenso).</span>
 

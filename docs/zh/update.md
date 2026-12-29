@@ -128,7 +128,7 @@ composer update
 php artisan exment:update
 ~~~
 
-**要保持在 7.2、7.1 或 7.0 系列内更新时**，请执行下面 4 行来代替上面的命令（7.1 写 `~7.1.0`，7.0 写 `~7.0.0`）。根据 composer.json 的写法，仅执行 `composer update` 就可能使站点升级到 7.3 等更新的系列。
+**要保持在 7.2、7.1 或 7.0 系列内更新时，以及从 7.0、7.1 升级到 7.2 时**，请执行下面 4 行来代替上面的命令（升级到 7.2 时保持 `~7.2.0` 不变；停留在 7.1 时写 `~7.1.0`，停留在 7.0 时写 `~7.0.0`）。根据 composer.json 的写法，仅执行 `composer update` 就可能使站点升级到 7.3 等更新的系列。
 
 ~~~
 composer require --no-update "exceedone/exment:~7.2.0"
@@ -144,12 +144,12 @@ php artisan exment:update
 **6.2 的站点**执行下面 3 行。不要加 `-W`，也不要使用不写包名的 `composer update`。
 
 ~~~
-composer require --no-update "exceedone/exment:~6.2.0"
+composer require --no-update "exceedone/exment:~6.2.24"
 composer update exceedone/exment exceedone/laravel-admin
 php artisan exment:update
 ~~~
 
-- composer.json 中仍有 `aacotroneo/laravel-saml2` 的站点，请使用 v6.2.24 [发行说明](/release_note)（英文）中针对这些站点的步骤。
+- composer.json 中仍有 `aacotroneo/laravel-saml2` 的站点，请使用 6.2 最新版本的[发行说明](/release_note)（英文）中针对这些站点的步骤。
 - 6.2 的生产站点（APP_ENV=production）中，`php artisan exment:update` 会询问“Are you sure you want to run this command?”。最初选中的是 No，请按 y，看到显示“● Yes”后再按 Enter。如果直接按 Enter，会显示“Command cancelled.”，数据库不会更新（这时请重新执行）。在没有终端的环境（如 cron）中，不会询问，而是显示“Command cancelled.”，数据库不会更新（退出代码为 0）。这时请接着执行 `php artisan migrate --force`。
 
 无论哪种情况，最后都请确认两点：`php artisan migrate:status` 中没有 Pending（只看版本无法知道数据库是否已更新），以及 `composer show exceedone/exment` 显示的版本。如果不是该系列的最新版本，请参阅该版本的[发行说明](/release_note)（英文）。
@@ -170,7 +170,7 @@ php artisan exment:update
 - 自动更新能升级的只是“普通的更新”能升级的范围。**像 v6 到 v7 这样的大版本交替不会升级**。详情请看下面的“[版本号和升级的范围](/zh/update?id=版本号和升级的范围)”。
 
 #### D. 用 zip 替换（无法使用 composer 命令时）
-用 zip 安装的站点，请先备份，然后按以下步骤进行（使用当前版本系列的 zip，例如 6.2 站点用 `exment_v6_2_23.zip`；请参阅[下载](https://exment.net/download/)）。
+用 zip 安装的站点，请先备份，然后按以下步骤进行（使用当前版本系列的 zip，6.2 站点用 6.2 最新的 zip；请在[下载](https://exment.net/download/)的表中，从您使用的系列的行选择文件）。
 
 <span class="red bold">请不要解压到当前文件夹上，也不要解压到它旁边（zip 中的 `.env` 会替换数据库设置和 `APP_KEY`；zip 中的文件夹名为 `exment`，解压到旁边也会覆盖）。</span>
 

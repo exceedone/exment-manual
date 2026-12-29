@@ -301,7 +301,7 @@ sudo chown -R ec2-user:apache /var/www/exment
 
 ~~~
 mysql -u (MySQL의 사용자 이름) -p(비밀번호) -h (호스트 이름)
-// MySQL 명령으로 실행
+# MySQL 명령으로 실행
 create database exment;
 ~~~
 

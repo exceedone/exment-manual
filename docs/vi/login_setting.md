@@ -86,10 +86,11 @@ Bạn đặt lại được mật khẩu của người dùng bằng lệnh.
 - Quản trị viên hệ thống chạy lệnh sau trên console.
 
 ~~~
-php artisan exment:resetpassword --email=foobar@test.com --password=P@ssw0rd!
+php artisan exment:resetpassword --email=user@example.com --password=P@ssw0rd!
 ~~~
 
-- Lệnh này đặt mật khẩu "P@ssw0rd!" cho người dùng có địa chỉ email "foobar@test.com".
+- Lệnh này đặt mật khẩu `P@ssw0rd!` cho người dùng có địa chỉ email `user@example.com`.
+- Mật khẩu viết trong lệnh có thể còn lại trong lịch sử lệnh của máy chủ. Nếu không muốn vậy, hãy dùng `--random=1` được nêu ở dưới.
 
 
 ### Tham số của lệnh
@@ -142,7 +143,7 @@ php artisan exment:resetpassword --id=1 --password=P@ssw0rd!
 # Ví dụ: đặt mật khẩu ngẫu nhiên cho người dùng có mã người dùng "user1" và gửi email
 php artisan exment:resetpassword --user_code=user1 --random=1 --send=1
 
-# Ví dụ: đặt mật khẩu ngẫu nhiên cho người dùng có địa chỉ email "foobar@test.com"
-php artisan exment:resetpassword --email=foobar@test.com --random=1
+# Ví dụ: đặt mật khẩu ngẫu nhiên cho người dùng có địa chỉ email "user@example.com"
+php artisan exment:resetpassword --email=user@example.com --random=1
 Đã đặt lại mật khẩu. Mật khẩu mới: XXXXXXXXXX #Mật khẩu sau khi đổi được xuất ra console
 ~~~
