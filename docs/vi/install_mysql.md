@@ -144,6 +144,23 @@ Các bước khác nhau tùy theo việc MySQL5.7 đã được cài hay chưa.
 | Đã cài MySQL5.7 | "Khi đã có MySQL5.7 (cập nhật MySQL5.7 → MySQL8.4)" |
 | Chưa cài MySQL5.7 | "Khi chưa có MySQL5.7 (cài mới MySQL8.4)" |
 
+<figure class="dg" data-dg="mysql_choose" role="group" aria-label="Cách chọn phương pháp cài MySQL (Linux)">
+<div class="dg-row">
+<div class="dg-group wide c-gray"><div class="dg-title"><i class="dg-i i-data"></i>Đã cài MySQL 5.7</div>
+<div class="dg-node c-green main"><i class="dg-i i-share"></i><div class="dg-t"><b>Có thể chuẩn bị máy chủ mới</b><span class="dg-chips"><span>Khuyến nghị</span></span><small>Cách A: chuyển dữ liệu</small><small>Máy chủ cũ vẫn giữ nguyên</small></div></div>
+<div class="dg-node c-amber"><i class="dg-i i-update"></i><div class="dg-t"><b>Chỉ có một máy chủ</b><small>Cách B: nâng cấp máy chủ hiện tại</small><small>Theo thứ tự 5.7 → 8.0 → 8.4. Không thể bỏ qua 8.0</small></div></div>
+</div>
+<div class="dg-group c-gray"><div class="dg-title"><i class="dg-i i-server"></i>Chưa cài MySQL 5.7</div>
+<div class="dg-node c-blue main"><i class="dg-i i-download"></i><div class="dg-t"><b>Cài mới</b><small>Đến mục cài mới MySQL 8.4</small></div></div>
+</div>
+</div>
+<div class="dg-row">
+<div class="dg-node c-green h"><i class="dg-i i-check"></i><div class="dg-t"><b>Sao lưu trước tiên</b><span class="dg-chips"><span>Nên</span></span><small>Bản dump cơ sở dữ liệu và toàn bộ thư mục Exment</small><small>Kiểm tra các tệp không rỗng</small></div></div>
+<div class="dg-node c-red h"><i class="dg-i i-warn"></i><div class="dg-t"><b>Cài thẳng 8.4 khi vẫn giữ dữ liệu của 5.7</b><span class="dg-chips"><span>Không nên</span></span><small>MySQL sẽ không khởi động</small></div></div>
+</div>
+<figcaption>Chọn cách theo tình trạng hiện tại và số máy chủ có thể dùng. Nếu có dữ liệu của 5.7, hãy sao lưu trước</figcaption>
+</figure>
+
 ### Khi đã có MySQL5.7 (cập nhật MySQL5.7 → MySQL8.4)
 **Không cài thẳng 8.4 khi vẫn giữ dữ liệu của MySQL 5.7. MySQL sẽ không khởi động.** Nếu muốn dùng tiếp dữ liệu của 5.7, hãy chuyển theo một trong hai cách dưới đây.
 
@@ -153,6 +170,22 @@ Các bước khác nhau tùy theo việc MySQL5.7 đã được cài hay chưa.
 
 #### Cách A (khuyến nghị): chuẩn bị máy chủ mới và chuyển dữ liệu
 Máy chủ cũ không bị động đến nên đây là cách an toàn nhất. Máy chủ mới có thể là một cổng khác trên cùng máy hoặc một máy chủ khác. Trong ví dụ, cơ sở dữ liệu là `exment_database`, người dùng là `exment_user`; hãy đổi theo `.env` của trang bạn.
+
+<figure class="dg" data-dg="mysql_move" role="group" aria-label="Toàn cảnh cách A">
+<div class="dg-row">
+<div class="dg-node c-gray"><i class="dg-i i-data"></i><div class="dg-t"><b>Máy chủ cũ</b><small>MySQL 5.7</small><small>Giữ lại một thời gian</small></div></div>
+<div class="dg-arrow"><span>Tạo bản dump<em>mysqldump</em></span></div>
+<div class="dg-node c-teal"><i class="dg-i i-file"></i><div class="dg-t"><b>exment.sql</b><small>Kiểm tra dòng cuối là “Dump completed on …”</small></div></div>
+<div class="dg-arrow"><span>Nạp bản dump<em>mysql</em></span></div>
+<div class="dg-node c-blue main"><i class="dg-i i-data"></i><div class="dg-t"><b>Máy chủ mới</b><small>MySQL 8.4</small><small>Tạo trước cơ sở dữ liệu trống và người dùng</small></div></div>
+</div>
+<div class="dg-arrow down" aria-hidden="true"></div>
+<div class="dg-row">
+<div class="dg-node c-violet h main"><i class="dg-i i-gear"></i><div class="dg-t"><b>.env của Exment</b><small>Đổi DB_HOST sang máy chủ mới</small></div></div>
+</div>
+<div class="dg-foot box">Khi muốn quay lại, đổi DB_HOST về máy chủ cũ. Dữ liệu nhập sau khi chuyển không có trên máy chủ cũ.</div>
+<figcaption>Không động đến máy chủ cũ, chỉ sao chép dữ liệu sang. Cuối cùng chuyển kết nối của Exment</figcaption>
+</figure>
 
 1. **Chuẩn bị máy chủ mới.** Cách cài máy chủ mới xem mục "Khi chưa có MySQL5.7 (cài mới MySQL8.4)" bên dưới. Chạy lệnh sau trên cả hai máy chủ và kiểm tra **múi giờ giống nhau**. Nếu khác, sau khi chuyển, ngày giờ tạo và cập nhật sẽ hiện bị lệch.
 

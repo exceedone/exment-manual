@@ -23,6 +23,18 @@ Exment에서 메일을 보내기 위한 설정과, 설정한 뒤에 테스트 �
     - [config 파일이나 env 파일로 설정](/ko/mailsend_setting?id=설정-방법-config-파일이나-env-파일로-설정):  
     Amazon SES 등 SMTP가 아닌 방법으로 메일을 보낼 때 씁니다. 서버에서 설정 파일을 고치거나 composer를 쓰거나 합니다. ※ 상급자용입니다.
 
+<figure class="dg" data-dg="mail_choose" role="group" aria-label="메일 전송 방법의 선택">
+<div class="dg-row">
+<div class="dg-node c-green main"><i class="dg-i i-window"></i><div class="dg-t"><b>보통의 메일 서버(SMTP)</b><span class="dg-chips"><span>보통은 이쪽</span></span><small>시스템 설정 화면에 입력한다</small></div></div>
+<div class="dg-node c-gray"><i class="dg-i i-terminal"></i><div class="dg-t"><b>Amazon SES 등</b><span class="dg-chips"><span>상급자용</span></span><small>SMTP가 아닌 방법</small><small>서버의 .env에서 설정한다</small></div></div>
+</div>
+<div class="dg-arrow down" aria-hidden="true"></div>
+<div class="dg-row">
+<div class="dg-node c-teal h"><i class="dg-i i-mail"></i><div class="dg-t"><b>테스트 메일을 보낸다</b><small>도착하는지 확인한다</small></div></div>
+</div>
+<figcaption style="word-break:keep-all">사용하는 메일 서비스에 맞추어 하나를 고릅니다. 어느 방법이든 마지막에 테스트 메일로 확인합니다</figcaption>
+</figure>
+
 ### 설정 방법-화면에서 설정
 - 시스템 관리자가 시스템 설정 화면을 엽니다.
 
@@ -69,6 +81,17 @@ MAIL_FROM_NAME=(보낸 사람으로 표시되는 이름)
 ## 테스트 메일 전송
 - 위의 설정으로 테스트 메일을 보낼 수 있습니다.  
 화면에서도 명령으로도 보낼 수 있습니다.
+
+<figure class="dg" data-dg="mail_test" role="group" aria-label="테스트 메일 전에 확인할 것">
+<div class="dg-row">
+<div class="dg-node c-green h"><i class="dg-i i-check"></i><div class="dg-t"><b>저장한 뒤에 테스트 메일을 보낸다</b><span class="dg-chips"><span>좋은 예</span></span><small>저장한 설정으로 보내진다</small></div></div>
+<div class="dg-node c-red h"><i class="dg-i i-warn"></i><div class="dg-t"><b>저장하기 전에 테스트 메일을 보낸다</b><span class="dg-chips"><span>나쁜 예</span></span><small>저장하지 않은 설정은 쓰이지 않는다</small></div></div>
+</div>
+<div class="dg-row">
+<div class="dg-node c-amber h"><i class="dg-i i-mail"></i><div class="dg-t"><b>오류는 없는데 도착하지 않을 때</b><small>스팸 메일함과 도메인의 SPF 레코드를 확인한다</small></div></div>
+</div>
+<figcaption style="word-break:keep-all">테스트 메일이 잘되지 않을 때는 이 2가지부터 확인합니다</figcaption>
+</figure>
 
 ### 화면에서 실행
 - 시스템 관리자가 시스템 설정 화면을 엽니다.

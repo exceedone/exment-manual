@@ -18,6 +18,27 @@ Unten stehen die zusätzlichen Einstellungen für den Reverse-Proxy-Server und f
 
 
 
+<figure class="dg" data-dg="proxy_shape" role="group" aria-label="Datenverkehr und Orte der Einstellung mit Reverse Proxy">
+<div class="dg-row">
+<div class="dg-node c-teal"><i class="dg-i i-globe"></i><div class="dg-t"><b>Browser</b><small>PC oder Smartphone der Benutzer</small></div></div>
+<div class="dg-arrow"><span>HTTPS</span></div>
+<div class="dg-node c-blue main"><i class="dg-i i-shield"></i><div class="dg-t"><b>Reverse-Proxy-Server</b><small>Load Balancer, nginx usw.</small></div></div>
+<div class="dg-arrow"><span>HTTP</span></div>
+<div class="dg-node c-violet main"><i class="dg-i i-server"></i><div class="dg-t"><b>Webserver</b><small>Exment</small></div></div>
+</div>
+<div class="dg-row">
+<div class="dg-group c-blue"><div class="dg-title"><i class="dg-i i-shield"></i>Einstellungen am Reverse Proxy</div>
+<div class="dg-node c-blue"><i class="dg-i i-share"></i><div class="dg-t"><b>Beim Weiterleiten 4 Header mitgeben</b><small>X-Forwarded-Host: geöffneter Hostname</small><small>X-Forwarded-For: IP-Adresse des Benutzers</small><small>X-Forwarded-Proto: http oder https</small><small>X-Forwarded-Port: Port</small></div></div>
+</div>
+<div class="dg-group c-violet"><div class="dg-title"><i class="dg-i i-gear"></i>Einstellungen bei Exment (.env)</div>
+<div class="dg-node c-violet sm"><i class="dg-i i-link"></i><div class="dg-t"><b>APP_URL</b><small>Die URL, die Benutzer öffnen, beginnend mit https://. Ohne „admin“</small></div></div>
+<div class="dg-node c-violet sm"><i class="dg-i i-lock"></i><div class="dg-t"><b>ADMIN_HTTPS und ADMIN_USE_APP_URL</b><small>Beide auf true setzen</small></div></div>
+<div class="dg-node c-violet sm"><i class="dg-i i-check"></i><div class="dg-t"><b>ADMIN_TRUST_PROXY_IPS</b><small>IP-Adresse des Reverse-Proxy-Servers</small></div></div>
+</div>
+</div>
+<figcaption>Beim Webserver kommt HTTP an. Beide Einstellungen teilen Exment mit, dass der Benutzer die Seite mit https geöffnet hat</figcaption>
+</figure>
+
 ### Einrichtung - Exment
 
 - Ändern Sie die Datei .env.

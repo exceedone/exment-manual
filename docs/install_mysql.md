@@ -144,6 +144,23 @@ The steps differ depending on whether MySQL5.7 is already installed.
 | MySQL5.7 is installed | "If MySQL5.7 exists (update from MySQL5.7 to MySQL8.4)" |
 | MySQL5.7 is not installed | "If MySQL5.7 does not exist (new installation of MySQL8.4)" |
 
+<figure class="dg" data-dg="mysql_choose" role="group" aria-label="How to choose the way to install MySQL (Linux)">
+<div class="dg-row">
+<div class="dg-group wide c-gray"><div class="dg-title"><i class="dg-i i-data"></i>MySQL 5.7 is installed</div>
+<div class="dg-node c-green main"><i class="dg-i i-share"></i><div class="dg-t"><b>You can prepare a new server</b><span class="dg-chips"><span>Recommended</span></span><small>Way A: move the data</small><small>The old server stays as it is</small></div></div>
+<div class="dg-node c-amber"><i class="dg-i i-update"></i><div class="dg-t"><b>You have only one server</b><small>Way B: update the present server</small><small>In the order 5.7 → 8.0 → 8.4. You cannot skip 8.0</small></div></div>
+</div>
+<div class="dg-group c-gray"><div class="dg-title"><i class="dg-i i-server"></i>MySQL 5.7 is not installed</div>
+<div class="dg-node c-blue main"><i class="dg-i i-download"></i><div class="dg-t"><b>Install it new</b><small>Go to the new installation of MySQL 8.4</small></div></div>
+</div>
+</div>
+<div class="dg-row">
+<div class="dg-node c-green h"><i class="dg-i i-check"></i><div class="dg-t"><b>Take a backup first</b><span class="dg-chips"><span>Good</span></span><small>A dump of the database, and the whole Exment folder</small><small>Check that the files are not empty</small></div></div>
+<div class="dg-node c-red h"><i class="dg-i i-warn"></i><div class="dg-t"><b>Install 8.4 directly while keeping the data of 5.7</b><span class="dg-chips"><span>Avoid</span></span><small>MySQL does not start</small></div></div>
+</div>
+<figcaption>Choose by the present state and the number of servers you can use. If you have data of 5.7, take a backup first</figcaption>
+</figure>
+
 ### If MySQL5.7 exists (update from MySQL5.7 to MySQL8.4)
 **Do not install 8.4 directly while keeping the data of MySQL 5.7. MySQL does not start.** To go on using the data of 5.7, move it in one of the two ways below.
 
@@ -153,6 +170,22 @@ The steps differ depending on whether MySQL5.7 is already installed.
 
 #### Way A (recommended): prepare a new server and move the data
 The old server is not touched, so this is the safest way. The new one may be another port of the same machine or another server. In the examples the database is `exment_database` and the user `exment_user`; change them to those in the `.env` of your site.
+
+<figure class="dg" data-dg="mysql_move" role="group" aria-label="Overview of way A">
+<div class="dg-row">
+<div class="dg-node c-gray"><i class="dg-i i-data"></i><div class="dg-t"><b>Old server</b><small>MySQL 5.7</small><small>Keep it for a while</small></div></div>
+<div class="dg-arrow"><span>Take the dump<em>mysqldump</em></span></div>
+<div class="dg-node c-teal"><i class="dg-i i-file"></i><div class="dg-t"><b>exment.sql</b><small>Check that the last line is “Dump completed on …”</small></div></div>
+<div class="dg-arrow"><span>Load the dump<em>mysql</em></span></div>
+<div class="dg-node c-blue main"><i class="dg-i i-data"></i><div class="dg-t"><b>New server</b><small>MySQL 8.4</small><small>Make an empty database and the user first</small></div></div>
+</div>
+<div class="dg-arrow down" aria-hidden="true"></div>
+<div class="dg-row">
+<div class="dg-node c-violet h main"><i class="dg-i i-gear"></i><div class="dg-t"><b>.env of Exment</b><small>Change DB_HOST to the new server</small></div></div>
+</div>
+<div class="dg-foot box">To go back, set DB_HOST to the old server again. What was entered after the switch is not on the old server.</div>
+<figcaption>The old server is not touched: the data is copied to the new one. At the end, switch the connection of Exment</figcaption>
+</figure>
 
 1. **Prepare the new server.** For installing the new server, see "If MySQL5.7 does not exist (new installation of MySQL8.4)" below. Run this on both servers and check that **the time zone is the same**. If it differs, the created and updated times are shown shifted after the move.
 

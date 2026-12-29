@@ -144,6 +144,23 @@ Los pasos son distintos según si MySQL5.7 ya está instalado o no.
 | MySQL5.7 está instalado | «Si existe MySQL5.7 (actualizar de MySQL5.7 a MySQL8.4)» |
 | MySQL5.7 no está instalado | «Si no existe MySQL5.7 (instalación nueva de MySQL8.4)» |
 
+<figure class="dg" data-dg="mysql_choose" role="group" aria-label="Cómo elegir el método para instalar MySQL (Linux)">
+<div class="dg-row">
+<div class="dg-group wide c-gray"><div class="dg-title"><i class="dg-i i-data"></i>MySQL 5.7 está instalado</div>
+<div class="dg-node c-green main"><i class="dg-i i-share"></i><div class="dg-t"><b>Puede preparar un servidor nuevo</b><span class="dg-chips"><span>Recomendado</span></span><small>Método A: pasar los datos</small><small>El servidor antiguo queda como está</small></div></div>
+<div class="dg-node c-amber"><i class="dg-i i-update"></i><div class="dg-t"><b>Solo tiene un servidor</b><small>Método B: actualizar el propio servidor</small><small>En el orden 5.7 → 8.0 → 8.4. No se puede saltar la 8.0</small></div></div>
+</div>
+<div class="dg-group c-gray"><div class="dg-title"><i class="dg-i i-server"></i>MySQL 5.7 no está instalado</div>
+<div class="dg-node c-blue main"><i class="dg-i i-download"></i><div class="dg-t"><b>Instalarlo desde cero</b><small>Vaya a la instalación nueva de MySQL 8.4</small></div></div>
+</div>
+</div>
+<div class="dg-row">
+<div class="dg-node c-green h"><i class="dg-i i-check"></i><div class="dg-t"><b>Hacer primero una copia de seguridad</b><span class="dg-chips"><span>Correcto</span></span><small>Un volcado de la base de datos y toda la carpeta de Exment</small><small>Compruebe que los archivos no están vacíos</small></div></div>
+<div class="dg-node c-red h"><i class="dg-i i-warn"></i><div class="dg-t"><b>Instalar la 8.4 directamente conservando los datos de la 5.7</b><span class="dg-chips"><span>Evitar</span></span><small>MySQL no arranca</small></div></div>
+</div>
+<figcaption>Elija según el estado actual y el número de servidores que puede usar. Si tiene datos de la 5.7, haga primero una copia de seguridad</figcaption>
+</figure>
+
 ### Si existe MySQL5.7 (actualizar de MySQL5.7 a MySQL8.4)
 **No instale la 8.4 directamente conservando los datos de MySQL 5.7: MySQL no arranca.** Para seguir usando los datos de la 5.7, páselos con uno de los dos métodos de abajo.
 
@@ -153,6 +170,22 @@ Los pasos son distintos según si MySQL5.7 ya está instalado o no.
 
 #### Método A (recomendado): preparar un servidor nuevo y pasar los datos
 El servidor antiguo no se toca, por lo que es el método más seguro. El nuevo puede ser otro puerto de la misma máquina u otro servidor. En los ejemplos la base de datos es `exment_database` y el usuario `exment_user`; cámbielos por los del `.env` de su sitio.
+
+<figure class="dg" data-dg="mysql_move" role="group" aria-label="Vista general del método A">
+<div class="dg-row">
+<div class="dg-node c-gray"><i class="dg-i i-data"></i><div class="dg-t"><b>Servidor antiguo</b><small>MySQL 5.7</small><small>Consérvelo un tiempo</small></div></div>
+<div class="dg-arrow"><span>Hacer el volcado<em>mysqldump</em></span></div>
+<div class="dg-node c-teal"><i class="dg-i i-file"></i><div class="dg-t"><b>exment.sql</b><small>Compruebe que la última línea es «Dump completed on …»</small></div></div>
+<div class="dg-arrow"><span>Cargar el volcado<em>mysql</em></span></div>
+<div class="dg-node c-blue main"><i class="dg-i i-data"></i><div class="dg-t"><b>Servidor nuevo</b><small>MySQL 8.4</small><small>Cree antes una base de datos vacía y el usuario</small></div></div>
+</div>
+<div class="dg-arrow down" aria-hidden="true"></div>
+<div class="dg-row">
+<div class="dg-node c-violet h main"><i class="dg-i i-gear"></i><div class="dg-t"><b>.env de Exment</b><small>Cambiar DB_HOST al servidor nuevo</small></div></div>
+</div>
+<div class="dg-foot box">Para volver atrás, ponga otra vez en DB_HOST el servidor antiguo. Lo que se introdujo después del cambio no está en el servidor antiguo.</div>
+<figcaption>El servidor antiguo no se toca: los datos se copian al nuevo. Al final se cambia la conexión de Exment</figcaption>
+</figure>
 
 1. **Prepare el servidor nuevo.** Para instalar el servidor nuevo, consulte más abajo «Si no existe MySQL5.7 (instalación nueva de MySQL8.4)». Ejecute esto en los dos servidores y compruebe que **la zona horaria es la misma**. Si es distinta, las fechas y horas de creación y actualización se muestran desplazadas después del cambio.
 

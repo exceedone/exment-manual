@@ -10,6 +10,25 @@ The task schedule is used for the following.
 - When the full-text search engine (Meilisearch) is used, repair the difference between the database and the index automatically once a day (the "exment:meili-reconcile" command).  
 Note: It runs at the time of "MEILISEARCH_REPAIR_AT", only when "MEILISEARCH_REPAIR_ENABLED" is true. For details, see [the page of the full-text search engine (Meilisearch)](/additional_meilisearch).
 
+<figure class="dg" data-dg="cron_how" role="group" aria-label="How the task schedule works">
+<div class="dg-row">
+<div class="dg-node c-blue"><i class="dg-i i-clock"></i><div class="dg-t"><b>Timer of the server</b><small>Linux: cron</small><small>Windows: Task Scheduler</small></div></div>
+<div class="dg-arrow"><span>Every minute<em>schedule:run</em></span></div>
+<div class="dg-node c-violet main"><i class="dg-i i-box"></i><div class="dg-t"><b>Exment</b><small>Checks whether there is something to run now</small></div></div>
+<div class="dg-arrow"><span>At the fixed time</span></div>
+<div class="dg-col wide">
+<div class="dg-node c-green sm"><i class="dg-i i-data"></i><div class="dg-t"><b>Auto backup</b><small>Every day at a fixed time</small></div></div>
+<div class="dg-node c-green sm"><i class="dg-i i-bell"></i><div class="dg-t"><b>Notification mail</b><small>To the people related to the matching data</small></div></div>
+<div class="dg-node c-green sm"><i class="dg-i i-warn"></i><div class="dg-t"><b>Safety check</b><small>When an earthquake matches the conditions</small></div></div>
+</div>
+</div>
+<div class="dg-row">
+<div class="dg-node c-green h"><i class="dg-i i-check"></i><div class="dg-t"><b>Run it as the same user as the web server</b><span class="dg-chips"><span>Good</span></span><small>Example: www-data on Ubuntu</small><small>On a rental server: your own user</small></div></div>
+<div class="dg-node c-red h"><i class="dg-i i-warn"></i><div class="dg-t"><b>Run it as another user</b><span class="dg-chips"><span>Avoid</span></span><small>The web screens may become unable to write to files such as the logs</small></div></div>
+</div>
+<figcaption>On the server you only set “call Exment every minute”. Exment decides what to run and when</figcaption>
+</figure>
+
 ### Setup steps(Linux)
 Run it as the same user as the web server. With another user, the web screens may become unable to write to files such as the logs. For example: `www-data` on Ubuntu (`sudo crontab -u www-data -e`), your own user on a rental server.
 
@@ -103,6 +122,25 @@ When it does not work, find where the cause is by the following two ways.
 | ---- | ---- |
 | Log output | Whether the schedule is called from cron or the Task Scheduler |
 | Run the command directly | Whether the notification and backup settings themselves are correct |
+
+<figure class="dg" data-dg="cron_check" role="group" aria-label="How to check when it does not work">
+<div class="dg-row">
+<div class="dg-node c-blue h main"><i class="dg-n corner">1</i><i class="dg-i i-file"></i><div class="dg-t"><b>Output the log</b><small>Add this line to .env</small><small>EXMENT_DEBUG_MODE_<wbr>SCHEDULE=true</small><small>Look at storage/logs/laravel.log</small></div></div>
+</div>
+<div class="dg-arrow down" aria-hidden="true"></div>
+<div class="dg-row">
+<div class="dg-group c-red"><div class="dg-title"><i class="dg-i i-clock"></i>No log every minute</div>
+<div class="dg-node c-red"><i class="dg-i i-gear"></i><div class="dg-t"><b>Check the settings of cron or the Task Scheduler</b><small>Exment is not being called</small></div></div>
+</div>
+<div class="dg-group wide c-green"><div class="dg-title"><i class="dg-i i-check"></i>There is a log every minute</div>
+<div class="dg-node c-blue"><i class="dg-n corner">2</i><i class="dg-i i-terminal"></i><div class="dg-t"><b>Run the command directly</b><small>php artisan exment:schedule</small></div></div>
+<div class="dg-arrow down" aria-hidden="true"></div>
+<div class="dg-node c-amber"><i class="dg-i i-pencil"></i><div class="dg-t"><b>It does not work as you expect</b><small>Check the settings of the notification or the backup</small></div></div>
+</div>
+</div>
+<div class="dg-foot box">When you run the command directly, notifications that match are really sent, and the backup really starts. Do it at a time that has little effect on the users.</div>
+<figcaption>First check whether Exment is called every minute. If it is, check the settings of the notification or the backup</figcaption>
+</figure>
 
 ### Log output
 We recommend checking while writing logs.  

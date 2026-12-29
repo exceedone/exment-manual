@@ -12,6 +12,18 @@
 Cách thay đổi vui lòng xem "[Cách thiết lập](/vi/additional_php_ini?id=cách-thiết-lập)" ở dưới.
 
 
+<figure class="dg" data-dg="phpini_which" role="group" aria-label="Chọn thiết lập cần đổi theo vấn đề gặp phải">
+<div class="dg-row">
+<div class="dg-node c-amber h"><i class="dg-i i-upload"></i><div class="dg-t"><b>Không tải lên được tệp lớn</b><span class="dg-chips"><span>upload_max_filesize và post_max_size</span></span><small>Giới hạn cho một tệp và cho toàn bộ lần gửi</small></div></div>
+<div class="dg-node c-amber h"><i class="dg-i i-clock"></i><div class="dg-t"><b>Nhập dữ liệu hoặc sao lưu bị dừng giữa chừng</b><span class="dg-chips"><span>max_execution_time</span></span><small>Thời gian trước khi xử lý bị ngắt</small></div></div>
+</div>
+<div class="dg-row">
+<div class="dg-node c-amber h"><i class="dg-i i-form"></i><div class="dg-t"><b>Màn hình có nhiều mục không lưu đúng</b><span class="dg-chips"><span>max_input_vars</span></span><small>Số mục có thể gửi một lần</small></div></div>
+<div class="dg-node c-amber h"><i class="dg-i i-server"></i><div class="dg-t"><b>Muốn tăng bộ nhớ mà PHP dùng</b><span class="dg-chips"><span>memory_limit</span></span><small>Đặt quá lớn có thể ảnh hưởng đến máy chủ</small></div></div>
+</div>
+<figcaption>Chỉ đổi thiết lập phù hợp với vấn đề. Sau khi đổi, hãy khởi động lại máy chủ</figcaption>
+</figure>
+
 #### Thay đổi dung lượng tải tệp lên tối đa
 Exment có chức năng tải tệp lên từ màn hình.  
 Dung lượng tệp có thể tải lên có giới hạn tùy theo từng máy chủ.  
@@ -41,6 +53,23 @@ Quyết định số mục tối đa có thể POST (gửi từ màn hình) tron
 ## Cách thiết lập
 Hãy thiết lập theo một trong hai cách 1 hoặc 2.
 
+
+<figure class="dg" data-dg="phpini_way" role="group" aria-label="Cách chọn phương pháp thiết lập">
+<div class="dg-row">
+<div class="dg-group c-green"><div class="dg-title"><i class="dg-i i-file"></i>Cách 1: php.ini</div>
+<div class="dg-node c-green main"><i class="dg-i i-server"></i><div class="dg-t"><b>Sửa tệp thiết lập của PHP</b><small>Dùng cách này trên máy chủ PHP-FPM, v.v.</small></div></div>
+</div>
+<div class="dg-group c-gray"><div class="dg-title"><i class="dg-i i-file"></i>Cách 2: public/.htaccess</div>
+<div class="dg-node c-gray"><i class="dg-i i-server"></i><div class="dg-t"><b>Chỉ khi Apache chạy PHP dưới dạng module</b><small>Trường hợp mod_php</small></div></div>
+<div class="dg-node c-red"><i class="dg-i i-warn"></i><div class="dg-t"><b>Dùng với PHP-FPM, v.v. có thể xảy ra lỗi 500</b><span class="dg-chips"><span>Không nên</span></span><small>Xóa các dòng đã thêm để trở lại như cũ</small></div></div>
+</div>
+</div>
+<div class="dg-arrow down" aria-hidden="true"></div>
+<div class="dg-row">
+<div class="dg-node c-blue h main"><i class="dg-i i-update"></i><div class="dg-t"><b>Khởi động lại máy chủ</b><small>Bước cuối của cả hai cách</small></div></div>
+</div>
+<figcaption>Chỉ dùng một trong hai cách</figcaption>
+</figure>
 
 ### Cách 1: sửa php.ini
 

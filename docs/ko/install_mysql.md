@@ -144,6 +144,23 @@ MySQL5.7이 이미 들어 있는지 없는지에 따라 절차가 다릅니다.
 | MySQL5.7이 들어 있다 | "MySQL5.7이 있는 경우(MySQL5.7→MySQL8.4로 업데이트)" |
 | MySQL5.7이 들어 있지 않다 | "MySQL5.7이 없는 경우(MySQL8.4의 새 설치)" |
 
+<figure class="dg" data-dg="mysql_choose" role="group" aria-label="MySQL을 설치하는 방법의 선택(Linux)">
+<div class="dg-row">
+<div class="dg-group wide c-gray"><div class="dg-title"><i class="dg-i i-data"></i>MySQL 5.7이 설치되어 있다</div>
+<div class="dg-node c-green main"><i class="dg-i i-share"></i><div class="dg-t"><b>새 서버를 준비할 수 있다</b><span class="dg-chips"><span>권장</span></span><small>방법 A: 데이터를 옮긴다</small><small>이전 서버는 그대로 남는다</small></div></div>
+<div class="dg-node c-amber"><i class="dg-i i-update"></i><div class="dg-t"><b>서버를 1대만 쓸 수 있다</b><small>방법 B: 지금의 서버를 올린다</small><small>5.7 → 8.0 → 8.4 순서로. 8.0은 건너뛸 수 없다</small></div></div>
+</div>
+<div class="dg-group c-gray"><div class="dg-title"><i class="dg-i i-server"></i>MySQL 5.7이 없다</div>
+<div class="dg-node c-blue main"><i class="dg-i i-download"></i><div class="dg-t"><b>새로 설치한다</b><small>MySQL 8.4의 새 설치로 간다</small></div></div>
+</div>
+</div>
+<div class="dg-row">
+<div class="dg-node c-green h"><i class="dg-i i-check"></i><div class="dg-t"><b>먼저 백업을 만든다</b><span class="dg-chips"><span>좋은 예</span></span><small>데이터베이스의 덤프와 Exment 폴더 전체</small><small>크기가 0이 아닌지도 확인한다</small></div></div>
+<div class="dg-node c-red h"><i class="dg-i i-warn"></i><div class="dg-t"><b>5.7의 데이터를 남겨 둔 채 바로 8.4를 설치한다</b><span class="dg-chips"><span>나쁜 예</span></span><small>MySQL이 시작되지 않는다</small></div></div>
+</div>
+<figcaption style="word-break:keep-all">지금의 상태와 쓸 수 있는 서버의 수로 방법을 고릅니다. 5.7의 데이터가 있을 때는 먼저 백업을 만듭니다</figcaption>
+</figure>
+
 ### MySQL5.7이 있는 경우(MySQL5.7→MySQL8.4로 업데이트)
 **MySQL 5.7의 데이터를 남겨 둔 채 바로 8.4를 설치하지 마십시오. MySQL이 시작되지 않습니다.** 5.7의 데이터를 계속 사용할 때는 아래 두 방법 중 하나로 옮깁니다.
 
@@ -153,6 +170,22 @@ MySQL5.7이 이미 들어 있는지 없는지에 따라 절차가 다릅니다.
 
 #### 방법 A(권장): 새 서버를 준비하여 데이터를 옮기기
 이전 서버를 건드리지 않으므로 가장 안전합니다. 같은 컴퓨터의 다른 포트여도, 다른 서버여도 됩니다. 예의 데이터베이스 이름은 `exment_database`, 사용자 이름은 `exment_user`입니다. 자신의 사이트의 `.env`에 맞추어 바꾸십시오.
+
+<figure class="dg" data-dg="mysql_move" role="group" aria-label="방법 A의 전체 그림">
+<div class="dg-row">
+<div class="dg-node c-gray"><i class="dg-i i-data"></i><div class="dg-t"><b>이전 서버</b><small>MySQL 5.7</small><small>한동안 지우지 않고 남긴다</small></div></div>
+<div class="dg-arrow"><span>덤프를 만든다<em>mysqldump</em></span></div>
+<div class="dg-node c-teal"><i class="dg-i i-file"></i><div class="dg-t"><b>exment.sql</b><small>마지막 줄이 "Dump completed on …"인지 확인한다</small></div></div>
+<div class="dg-arrow"><span>덤프를 넣는다<em>mysql</em></span></div>
+<div class="dg-node c-blue main"><i class="dg-i i-data"></i><div class="dg-t"><b>새 서버</b><small>MySQL 8.4</small><small>빈 데이터베이스와 사용자를 먼저 만든다</small></div></div>
+</div>
+<div class="dg-arrow down" aria-hidden="true"></div>
+<div class="dg-row">
+<div class="dg-node c-violet h main"><i class="dg-i i-gear"></i><div class="dg-t"><b>Exment의 .env</b><small>DB_HOST를 새 서버로 바꾼다</small></div></div>
+</div>
+<div class="dg-foot box" style="word-break:keep-all">되돌릴 때는 DB_HOST를 이전 서버로 되돌립니다. 전환한 뒤에 넣은 데이터는 이전 서버에 없습니다.</div>
+<figcaption style="word-break:keep-all">이전 서버는 건드리지 않고 데이터를 복사하여 옮깁니다. 마지막에 Exment의 접속 대상을 바꿉니다</figcaption>
+</figure>
 
 1. **새 서버를 준비합니다.** 새 서버를 설치하는 방법은 아래 "MySQL5.7이 없는 경우(MySQL8.4의 새 설치)"를 보십시오. 두 서버에서 다음을 실행하여 **시간대 설정이 같은지** 확인합니다. 다르면 옮긴 뒤에 생성 일시와 수정 일시가 어긋나 표시됩니다.
 

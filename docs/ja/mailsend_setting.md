@@ -23,6 +23,19 @@ Exment は、次のような場面でシステムからメールを送信しま�
 | [画面から設定(既定)](/ja/mailsend_setting?id=設定方法-画面から設定) | 一般的な SMTP でメールを送信する場合。システム設定画面で SMTP の設定を入力します |
 | [configファイルやenvファイルで設定](/ja/mailsend_setting?id=設定方法-configファイルやenvファイルで設定) | Amazon SES など、SMTP 以外の方法でメールを送信する場合。サーバー上で設定ファイルを編集したり、composer を使用したりします。※上級者向けです |
 
+<figure class="dg" data-dg="mail_choose" role="group" aria-label="メールの送信方法の選び方">
+<div class="dg-row">
+<div class="dg-node c-green main"><i class="dg-i i-window"></i><div class="dg-t"><b>一般的なメールサーバー（SMTP）</b><span class="dg-chips"><span>通常は、こちら</span></span><small>システム設定の画面で入力する</small><small>ホスト名・ポート・ユーザー名・パスワード</small></div></div>
+<div class="dg-node c-blue"><i class="dg-i i-key"></i><div class="dg-t"><b>Microsoft 365・Google</b><small>パスワードを使わない OAuth 2.0</small><small>機能の管理で有効にしてから、画面で設定する</small></div></div>
+<div class="dg-node c-gray"><i class="dg-i i-terminal"></i><div class="dg-t"><b>Amazon SES など</b><span class="dg-chips"><span>上級者向け</span></span><small>SMTP 以外の方法</small><small>サーバーの .env で設定する</small></div></div>
+</div>
+<div class="dg-arrow down" aria-hidden="true"></div>
+<div class="dg-row">
+<div class="dg-node c-teal h"><i class="dg-i i-mail"></i><div class="dg-t"><b>テストメールを送信する</b><small>届くことを確認する</small></div></div>
+</div>
+<figcaption style="word-break:keep-all;overflow-wrap:anywhere">使用するメールのサービスに合わせて、<wbr>1 つを選びます。<wbr>どの方法でも、<wbr>最後にテストメールで確認します</figcaption>
+</figure>
+
 ### 設定方法-画面から設定
 1. システム管理者が、「設定：システム」→「システム設定」を開き、右上のボタンで［詳細設定］に切り替えます。
 2. 「システムメール設定」に、次の項目を入力します。
@@ -134,6 +147,21 @@ Set-CASMailbox -Identity "<送るメールボックス>" -SmtpClientAuthenticati
 
 ## テストメール送信
 上記の設定を行ったら、テストメールを送信できます。画面からもコマンドからも送信できます。
+
+<figure class="dg" data-dg="mail_test" role="group" aria-label="テストメールの前に確認すること">
+<div class="dg-row">
+<div class="dg-node c-green h"><i class="dg-i i-check"></i><div class="dg-t"><b>ポートと暗号化形式を合わせる</b><span class="dg-chips"><span>よい</span></span><small>587 のときは tls</small><small>465 のときは ssl</small></div></div>
+<div class="dg-node c-red h"><i class="dg-i i-warn"></i><div class="dg-t"><b>ポートと暗号化形式が合っていない</b><span class="dg-chips"><span>よくない</span></span><small>例：587 なのに ssl。テストメールがエラーになることがある</small></div></div>
+</div>
+<div class="dg-row">
+<div class="dg-node c-green h"><i class="dg-i i-check"></i><div class="dg-t"><b>保存してから、テストメールを送信する</b><span class="dg-chips"><span>よい</span></span><small>保存した設定で送信される</small></div></div>
+<div class="dg-node c-red h"><i class="dg-i i-warn"></i><div class="dg-t"><b>入力の途中で、テストメールを送信する</b><span class="dg-chips"><span>よくない</span></span><small>入力中の設定は使用されない</small></div></div>
+</div>
+<div class="dg-row">
+<div class="dg-node c-amber h"><i class="dg-i i-mail"></i><div class="dg-t"><b>エラーは出ないのに、届かないとき</b><small>迷惑メールフォルダーと、ドメインの SPF レコードを確認する</small></div></div>
+</div>
+<figcaption style="word-break:keep-all;overflow-wrap:anywhere">テストメールがうまくいかないときは、<wbr>この 3 つから確認します</figcaption>
+</figure>
 
 ### 画面から実行
 1. システム管理者が、システム設定画面の［詳細設定］を開きます。

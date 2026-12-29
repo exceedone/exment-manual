@@ -10,6 +10,25 @@ Der Aufgabenplan wird für Folgendes verwendet.
 - Bei Verwendung der Volltextsuchmaschine (Meilisearch) einmal am Tag automatisch die Unterschiede zwischen Datenbank und Index reparieren (Befehl „exment:meili-reconcile“).  
 ※Das läuft nur, wenn „MEILISEARCH_REPAIR_ENABLED“ auf true steht, und zwar zur Uhrzeit von „MEILISEARCH_REPAIR_AT“. Einzelheiten stehen auf der [Seite zur Volltextsuchmaschine (Meilisearch)](/de/additional_meilisearch).
 
+<figure class="dg" data-dg="cron_how" role="group" aria-label="So funktioniert der Aufgabenplan">
+<div class="dg-row">
+<div class="dg-node c-blue"><i class="dg-i i-clock"></i><div class="dg-t"><b>Zeitgeber des Servers</b><small>Linux: cron</small><small>Windows: Aufgabenplanung</small></div></div>
+<div class="dg-arrow"><span>Jede Minute<em>schedule:run</em></span></div>
+<div class="dg-node c-violet main"><i class="dg-i i-box"></i><div class="dg-t"><b>Exment</b><small>Prüft, ob jetzt etwas auszuführen ist</small></div></div>
+<div class="dg-arrow"><span>Zur festen Zeit</span></div>
+<div class="dg-col wide">
+<div class="dg-node c-green sm"><i class="dg-i i-data"></i><div class="dg-t"><b>Automatische Sicherung</b><small>Jeden Tag zu einer festen Zeit</small></div></div>
+<div class="dg-node c-green sm"><i class="dg-i i-bell"></i><div class="dg-t"><b>Benachrich&shy;tigung per E‑Mail</b><small>An die Beteiligten der passenden Daten</small></div></div>
+<div class="dg-node c-green sm"><i class="dg-i i-warn"></i><div class="dg-t"><b>Sicherheits&shy;abfrage</b><small>Bei einem Erdbeben, das zur Bedingung passt</small></div></div>
+</div>
+</div>
+<div class="dg-row">
+<div class="dg-node c-green h"><i class="dg-i i-check"></i><div class="dg-t"><b>Mit demselben Benutzer wie der Webserver ausführen</b><span class="dg-chips"><span>Richtig</span></span><small>Beispiel: www-data unter Ubuntu</small><small>Auf einem Mietserver: Ihr eigener Benutzer</small></div></div>
+<div class="dg-node c-red h"><i class="dg-i i-warn"></i><div class="dg-t"><b>Mit einem anderen Benutzer ausführen</b><span class="dg-chips"><span>Vermeiden</span></span><small>Die Weboberfläche kann möglicherweise nicht mehr in Dateien wie die Logs schreiben</small></div></div>
+</div>
+<figcaption>Auf dem Server stellen Sie nur ein, dass Exment jede Minute aufgerufen wird. Was wann läuft, entscheidet Exment</figcaption>
+</figure>
+
 ### Einrichtung (Linux)
 Führen Sie ihn mit demselben Benutzer wie den Webserver aus. Bei einem anderen Benutzer kann die Weboberfläche möglicherweise nicht mehr in Dateien wie die Logs schreiben. Beispiele: `www-data` unter Ubuntu (`sudo crontab -u www-data -e`), auf einem Mietserver Ihr eigener Benutzer.
 
@@ -103,6 +122,25 @@ Wenn es nicht richtig funktioniert, prüfen Sie mit den folgenden 2 Methoden, wo
 | ---- | ---- |
 | Log-Ausgabe | Ob der Zeitplan von cron oder der Aufgabenplanung aufgerufen wird |
 | Befehl direkt ausführen | Ob die Einstellungen der Benachrichtigung oder der Sicherung selbst richtig sind |
+
+<figure class="dg" data-dg="cron_check" role="group" aria-label="So prüfen Sie, wenn es nicht funktioniert">
+<div class="dg-row">
+<div class="dg-node c-blue h main"><i class="dg-n corner">1</i><i class="dg-i i-file"></i><div class="dg-t"><b>Log ausgeben</b><small>Diese Zeile in die .env eintragen</small><small>EXMENT_DEBUG_MODE_<wbr>SCHEDULE=true</small><small>storage/logs/laravel.log ansehen</small></div></div>
+</div>
+<div class="dg-arrow down" aria-hidden="true"></div>
+<div class="dg-row">
+<div class="dg-group c-red"><div class="dg-title"><i class="dg-i i-clock"></i>Kein Eintrag pro Minute</div>
+<div class="dg-node c-red"><i class="dg-i i-gear"></i><div class="dg-t"><b>Einstellungen von cron oder Aufgabenplanung prüfen</b><small>Exment wird nicht aufgerufen</small></div></div>
+</div>
+<div class="dg-group wide c-green"><div class="dg-title"><i class="dg-i i-check"></i>Ein Eintrag pro Minute</div>
+<div class="dg-node c-blue"><i class="dg-n corner">2</i><i class="dg-i i-terminal"></i><div class="dg-t"><b>Befehl direkt ausführen</b><small>php artisan exment:schedule</small></div></div>
+<div class="dg-arrow down" aria-hidden="true"></div>
+<div class="dg-node c-amber"><i class="dg-i i-pencil"></i><div class="dg-t"><b>Es läuft nicht wie erwartet</b><small>Einstellungen der Benachrichtigung oder Sicherung prüfen</small></div></div>
+</div>
+</div>
+<div class="dg-foot box">Beim direkten Ausführen werden passende Benachrichtigungen tatsächlich gesendet, und auch die Sicherung startet tatsächlich. Wählen Sie eine Zeit, die die Benutzer wenig beeinträchtigt.</div>
+<figcaption>Prüfen Sie zuerst, ob Exment jede Minute aufgerufen wird. Wenn ja, prüfen Sie die Einstellungen der Benachrichtigung oder Sicherung</figcaption>
+</figure>
 
 ### Log-Ausgabe
 Wir empfehlen, bei der Prüfung Logs auszugeben.  

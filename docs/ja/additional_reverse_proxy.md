@@ -18,6 +18,27 @@ Exment 側とリバースプロキシサーバー側の、2 つの設定を行�
 
 
 
+<figure class="dg" data-dg="proxy_shape" role="group" aria-label="リバースプロキシがあるときの、通信と設定する場所">
+<div class="dg-row">
+<div class="dg-node c-teal"><i class="dg-i i-globe"></i><div class="dg-t"><b>ブラウザー</b><small>利用者の PC・スマホ</small></div></div>
+<div class="dg-arrow"><span>HTTPS</span></div>
+<div class="dg-node c-blue main"><i class="dg-i i-shield"></i><div class="dg-t"><b>リバースプロキシ<wbr>サーバー</b><small>ロードバランサー、nginx など</small></div></div>
+<div class="dg-arrow"><span>HTTP</span></div>
+<div class="dg-node c-violet main"><i class="dg-i i-server"></i><div class="dg-t"><b>Web サーバー</b><small>Exment</small></div></div>
+</div>
+<div class="dg-row">
+<div class="dg-group c-blue"><div class="dg-title"><i class="dg-i i-shield"></i>リバースプロキシ側の設定</div>
+<div class="dg-node c-blue"><i class="dg-i i-share"></i><div class="dg-t"><b>転送するときに、4&nbsp;つのヘッダーを付ける</b><small>X-Forwarded-Host：開いたホスト名</small><small>X-Forwarded-For：利用者の IP アドレス</small><small>X-Forwarded-Proto：http か https</small><small>X-Forwarded-Port：ポート</small></div></div>
+</div>
+<div class="dg-group c-violet"><div class="dg-title"><i class="dg-i i-gear"></i>Exment 側の設定（.env）</div>
+<div class="dg-node c-violet sm"><i class="dg-i i-link"></i><div class="dg-t"><b>APP_URL</b><small>https:// で始まる、利用者が開く URL。「admin」は不要</small></div></div>
+<div class="dg-node c-violet sm"><i class="dg-i i-lock"></i><div class="dg-t"><b>ADMIN_HTTPS と ADMIN_USE_APP_URL</b><small>どちらも true にする</small></div></div>
+<div class="dg-node c-violet sm"><i class="dg-i i-check"></i><div class="dg-t"><b>ADMIN_TRUST_PROXY_IPS</b><small>リバースプロキシサーバーの IP アドレス</small></div></div>
+</div>
+</div>
+<figcaption style="word-break:keep-all;overflow-wrap:anywhere">Web サーバーに届く通信は HTTP なので、<wbr>「利用者は https で開いている」ことを、<wbr>両方の設定で Exment に伝えます</figcaption>
+</figure>
+
 ### 設定手順 - Exment
 
 - .env ファイルを修正します。

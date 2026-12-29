@@ -13,6 +13,29 @@
 
 <span class="red bold">3 の `.env` の変更は、必ず 4 の前に行ってください。</span>
 
+<figure class="dg" data-dg="manual_order" role="group" aria-label="手動インストールの順番">
+<div class="dg-row">
+<div class="dg-node c-blue h"><i class="dg-n corner">1</i><i class="dg-i i-server"></i><div class="dg-t"><b>サーバーを準備する</b><small>Web サーバーとデータベース</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-blue h"><i class="dg-n corner">2</i><i class="dg-i i-terminal"></i><div class="dg-t"><b>Laravel のプロジェクトを作成する</b><small>composer のコマンドで</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-amber h main"><i class="dg-n corner">3</i><i class="dg-i i-pencil"></i><div class="dg-t"><b>.env を編集する</b><small>データベース・言語・タイムゾーン</small></div></div>
+</div>
+<div class="dg-arrow down" aria-hidden="true"></div>
+<div class="dg-row">
+<div class="dg-node c-violet h"><i class="dg-n corner">4</i><i class="dg-i i-download"></i><div class="dg-t"><b>Exment を<wbr>インストール</b><small>composer require</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-violet h"><i class="dg-n corner">5</i><i class="dg-i i-terminal"></i><div class="dg-t"><b>コマンドを実行する</b><small>php artisan exment:install など</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-green h"><i class="dg-n corner">6</i><i class="dg-i i-check"></i><div class="dg-t"><b>初期設定をする</b><small>ブラウザーで</small></div></div>
+</div>
+<div class="dg-row">
+<div class="dg-node c-green h"><i class="dg-i i-check"></i><div class="dg-t"><b>3 のあとに、4 を行う</b><span class="dg-chips"><span>よい</span></span><small>.env のデータベースの設定を、使用するものに変えてから、Exment をインストールする</small></div></div>
+<div class="dg-node c-red h"><i class="dg-i i-warn"></i><div class="dg-t"><b>4 を、3 より先に行う</b><span class="dg-chips"><span>よくない</span></span><small>データベースの設定が、初期値の sqlite のままなので、エラーが表示される</small></div></div>
+</div>
+<figcaption style="word-break:keep-all;overflow-wrap:anywhere">まちがえやすいのは、<wbr>3 と 4 の順番です。<wbr>.env の編集は、<wbr>必ず Exment のインストールの前に行います</figcaption>
+</figure>
+
 ## 注意点
 - インストールでエラーが出た場合は、[トラブルシューティング](/ja/troubleshooting)をご参照ください。
 - ※現在、大変申し訳ございませんが、インストール手順やサーバー構築についての個別のお問い合わせは承っておりません。個別対応をご希望の場合は、有償サポートをご利用ください。　　

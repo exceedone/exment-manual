@@ -144,6 +144,23 @@ MySQL5.7 がインストール済みかどうかによって、手順が異な�
 | MySQL5.7 がインストールされている | 「MySQL5.7が存在する場合（MySQL5.7→MySQL8.4へアップデート）」 |
 | MySQL5.7 がインストールされていない | 「MySQL5.7が存在しない場合（MySQL8.4の新規インストール）」 |
 
+<figure class="dg" data-dg="mysql_choose" role="group" aria-label="MySQL を入れる方法の選び方（Linux）">
+<div class="dg-row">
+<div class="dg-group wide c-gray"><div class="dg-title"><i class="dg-i i-data"></i>MySQL 5.7 がインストールされている</div>
+<div class="dg-node c-green main"><i class="dg-i i-share"></i><div class="dg-t"><b>新しいサーバーを用意できる</b><span class="dg-chips"><span>おすすめ</span></span><small>方法 A：データを移す</small><small>古いサーバーは、そのまま残る</small></div></div>
+<div class="dg-node c-amber"><i class="dg-i i-update"></i><div class="dg-t"><b>サーバーを 1 台しか使えない</b><small>方法 B：今のサーバーを上げる</small><small>5.7 → 8.0 → 8.4 の順に。8.0 はとばせない</small></div></div>
+</div>
+<div class="dg-group c-gray"><div class="dg-title"><i class="dg-i i-server"></i>MySQL 5.7 がインストールされていない</div>
+<div class="dg-node c-blue main"><i class="dg-i i-download"></i><div class="dg-t"><b>新しくインストールする</b><small>MySQL 8.4 の新規インストールへ進む</small></div></div>
+</div>
+</div>
+<div class="dg-row">
+<div class="dg-node c-green h"><i class="dg-i i-check"></i><div class="dg-t"><b>はじめに、バックアップを取る</b><span class="dg-chips"><span>よい</span></span><small>データベースのダンプと、Exment のフォルダー全体</small><small>大きさが 0 でないことも確認する</small></div></div>
+<div class="dg-node c-red h"><i class="dg-i i-warn"></i><div class="dg-t"><b>5.7 のデータを残したまま、8.4 を直接入れる</b><span class="dg-chips"><span>よくない</span></span><small>MySQL が起動しなくなる</small></div></div>
+</div>
+<figcaption style="word-break:keep-all;overflow-wrap:anywhere">今の状態と、<wbr>使えるサーバーの数で、<wbr>方法を選びます。<wbr>5.7 のデータがあるときは、<wbr>はじめにバックアップを取ります</figcaption>
+</figure>
+
 ### MySQL5.7が存在する場合（MySQL5.7→MySQL8.4へアップデート）
 **MySQL 5.7 のデータを残したまま、直接 8.4 を入れないでください。MySQL が起動しなくなります。** 5.7 のデータを使い続けるときは、下のどちらかの方法で移します。
 
@@ -153,6 +170,22 @@ MySQL5.7 がインストール済みかどうかによって、手順が異な�
 
 #### 方法 A（おすすめ）：新しいサーバーを用意して、データを移す
 古いサーバーに手を付けないので、いちばん安全です。同じパソコンの別のポートでも、別のサーバーでもかまいません。例のデータベース名は `exment_database`、ユーザー名は `exment_user` です。自分のサイトの `.env` に合わせて変えてください。
+
+<figure class="dg" data-dg="mysql_move" role="group" aria-label="方法 A の全体図">
+<div class="dg-row">
+<div class="dg-node c-gray"><i class="dg-i i-data"></i><div class="dg-t"><b>古いサーバー</b><small>MySQL 5.7</small><small>しばらく消さずに残す</small></div></div>
+<div class="dg-arrow"><span>ダンプを取る<em>mysqldump</em></span></div>
+<div class="dg-node c-teal"><i class="dg-i i-file"></i><div class="dg-t"><b>exment.sql</b><small>最後の行が「Dump completed on …」か、確認する</small></div></div>
+<div class="dg-arrow"><span>ダンプを入れる<em>mysql</em></span></div>
+<div class="dg-node c-blue main"><i class="dg-i i-data"></i><div class="dg-t"><b>新しいサーバー</b><small>MySQL 8.4</small><small>空のデータベースとユーザーを、先に作る</small></div></div>
+</div>
+<div class="dg-arrow down" aria-hidden="true"></div>
+<div class="dg-row">
+<div class="dg-node c-violet h main"><i class="dg-i i-gear"></i><div class="dg-t"><b>Exment の .env</b><small>DB_HOST を、新しいサーバーに変える</small></div></div>
+</div>
+<div class="dg-foot box" style="word-break:keep-all;overflow-wrap:anywhere">元に戻すときは、<wbr>DB_HOST を古いサーバーに戻します。<wbr>切り替えたあとに入れたデータは、<wbr>古いサーバーには入っていません。</div>
+<figcaption style="word-break:keep-all;overflow-wrap:anywhere">古いサーバーには手を付けず、<wbr>データをコピーして移します。<wbr>最後に、<wbr>Exment の接続先を切り替えます</figcaption>
+</figure>
 
 1. **新しいサーバーを用意します。** 新しいサーバーの入れ方は、下の「MySQL5.7が存在しない場合（MySQL8.4の新規インストール）」をご覧ください。両方のサーバーで次を実行し、**時刻の設定（タイムゾーン）が同じ**ことを確かめます。ちがうと、移したあとに、作成日時や更新日時がずれて表示されます。
 

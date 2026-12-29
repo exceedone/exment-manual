@@ -13,6 +13,29 @@
 
 <span class="red bold">3 的 `.env` 的更改，请一定在 4 之前进行。</span>
 
+<figure class="dg" data-dg="manual_order" role="group" aria-label="手动安装的顺序">
+<div class="dg-row">
+<div class="dg-node c-blue h"><i class="dg-n corner">1</i><i class="dg-i i-server"></i><div class="dg-t"><b>准备服务器</b><small>Web 服务器和数据库</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-blue h"><i class="dg-n corner">2</i><i class="dg-i i-terminal"></i><div class="dg-t"><b>创建 Laravel 的项目</b><small>用 composer 命令</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-amber h main"><i class="dg-n corner">3</i><i class="dg-i i-pencil"></i><div class="dg-t"><b>更改 .env</b><small>数据库、语言、时区</small></div></div>
+</div>
+<div class="dg-arrow down" aria-hidden="true"></div>
+<div class="dg-row">
+<div class="dg-node c-violet h"><i class="dg-n corner">4</i><i class="dg-i i-download"></i><div class="dg-t"><b>安装 Exment</b><small>composer require</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-violet h"><i class="dg-n corner">5</i><i class="dg-i i-terminal"></i><div class="dg-t"><b>执行命令</b><small>php artisan exment:install 等</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-green h"><i class="dg-n corner">6</i><i class="dg-i i-check"></i><div class="dg-t"><b>进行初始设置</b><small>在浏览器中</small></div></div>
+</div>
+<div class="dg-row">
+<div class="dg-node c-green h"><i class="dg-i i-check"></i><div class="dg-t"><b>在 3 之后进行 4</b><span class="dg-chips"><span>正确</span></span><small>先把 .env 的数据库设置改为您使用的数据库，<wbr>再安装 Exment</small></div></div>
+<div class="dg-node c-red h"><i class="dg-i i-warn"></i><div class="dg-t"><b>在 3 之前进行 4</b><span class="dg-chips"><span>避免</span></span><small>数据库仍是初始值 sqlite，因此会显示错误</small></div></div>
+</div>
+<figcaption style="word-break:keep-all;overflow-wrap:anywhere">容易弄错的是 3 和 4 的顺序。<wbr>请一定在安装 Exment 之前更改 .env</figcaption>
+</figure>
+
 ## 注意事项
 - 安装时出现错误的话，请参考[故障排除](/zh/troubleshooting)。
 - ※非常抱歉，目前不受理关于安装步骤和服务器搭建的个别咨询。需要个别支持时，请申请收费的支持服务。　　

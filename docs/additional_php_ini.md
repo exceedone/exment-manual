@@ -13,6 +13,21 @@ These are the steps to change the PHP setting values. You can change these five.
 For how to change them, see "[How to set](/additional_php_ini?id=how-to-set)" below.
 
 
+<figure class="dg" data-dg="phpini_which" role="group" aria-label="Choose the setting to change from your problem">
+<div class="dg-row">
+<div class="dg-node c-amber h"><i class="dg-i i-upload"></i><div class="dg-t"><b>You cannot upload a large file</b><span class="dg-chips"><span>upload_max_filesize and post_max_size</span></span><small>The limit for one file, and for the whole POST</small></div></div>
+<div class="dg-node c-amber h"><i class="dg-i i-clock"></i><div class="dg-t"><b>An import or a backup stops halfway</b><span class="dg-chips"><span>max_execution_time</span></span><small>The time until a process is cut off</small></div></div>
+</div>
+<div class="dg-row">
+<div class="dg-node c-amber h"><i class="dg-i i-form"></i><div class="dg-t"><b>A screen with many items is not saved correctly</b><span class="dg-chips"><span>max_input_vars</span></span><small>The number of items that can be sent at once</small></div></div>
+<div class="dg-node c-amber h"><i class="dg-i i-file"></i><div class="dg-t"><b>Some of many attached files are not saved</b><span class="dg-chips"><span>max_file_uploads</span></span><small>The number of files in one save. The default is 20</small></div></div>
+</div>
+<div class="dg-row">
+<div class="dg-node c-amber h"><i class="dg-i i-server"></i><div class="dg-t"><b>You want PHP to use more memory</b><span class="dg-chips"><span>memory_limit</span></span><small>Too large a value may affect the server</small></div></div>
+</div>
+<figcaption>Change only the setting that fits your problem. After the change, restart the server</figcaption>
+</figure>
+
 #### Change file upload limit size
 Exment has a function to upload files from the screen.  
 The size of a file that can be uploaded has an upper limit on each server.  
@@ -48,6 +63,23 @@ Note: the files sent in one save must fit together in `post_max_size` of "Change
 ## How to set
 Set it by either way 1 or way 2.
 
+
+<figure class="dg" data-dg="phpini_way" role="group" aria-label="How to choose the way to set">
+<div class="dg-row">
+<div class="dg-group c-green"><div class="dg-title"><i class="dg-i i-file"></i>Way 1: php.ini</div>
+<div class="dg-node c-green main"><i class="dg-i i-server"></i><div class="dg-t"><b>Edit the setting file of PHP</b><small>Use this on a server with PHP-FPM or similar</small></div></div>
+</div>
+<div class="dg-group c-gray"><div class="dg-title"><i class="dg-i i-file"></i>Way 2: public/.htaccess</div>
+<div class="dg-node c-gray"><i class="dg-i i-server"></i><div class="dg-t"><b>Only when Apache runs PHP as a module</b><small>With mod_php</small></div></div>
+<div class="dg-node c-red"><i class="dg-i i-warn"></i><div class="dg-t"><b>With PHP-FPM or similar, it may cause a 500 error</b><span class="dg-chips"><span>Avoid</span></span><small>Delete the lines you added to go back</small></div></div>
+</div>
+</div>
+<div class="dg-arrow down" aria-hidden="true"></div>
+<div class="dg-row">
+<div class="dg-node c-blue h main"><i class="dg-i i-update"></i><div class="dg-t"><b>Restart the server</b><small>The last step in both ways</small></div></div>
+</div>
+<figcaption>Use one of the two ways</figcaption>
+</figure>
 
 ### Way 1: edit php.ini
 
