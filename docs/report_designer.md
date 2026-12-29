@@ -6,6 +6,8 @@ Arrange custom table data on a page and print a PDF. For example, show one row p
 
 An administrator enables Report designer in [feature management](/feature) and selects the role groups that can use it. It is off by default. Check read and export access to the source and each related table. Designers also need permission to manage system views on the source table.
 
+Under Reports, set role groups separately for viewing, using data sources, creating, editing, deleting, publishing, duplicating, printing, batch export, scheduling, output history and template export. Allow viewing, data sources and printing for print operators. Add batch export for multiple records and scheduling for jobs. Opening a draft requires editing. Designers can read the definition in their browser. Keep sensitive information out of fixed text and images.
+
 ## Print order lines
 
 1. Select orders in the list, open Report designer, click **New** and enter a report name.
@@ -25,7 +27,13 @@ An administrator enables Report designer in [feature management](/feature) and s
 - For a printed form, choose a PNG, JPEG or PDF background. PDF backgrounds require FPDI on the server. Match the paper size and orientation to the original. Page one repeats on every sheet. Check PDF preview and print at actual size.
 - Choose a barcode format and supply a field or fixed text. Use EAN8 or EAN13 for JAN codes. Omit the check digit to calculate it automatically. Test a physical print with the intended scanner.
 
+Set the four page margins independently in millimetres. Align the tops and heights of adjacent subreports. Elements below move down to accommodate the longest one. Parent amounts count toward the page on which the parent line starts.
+
 ## Scheduling and troubleshooting
+
+Set Records per file to 1–100 and choose Queue in parts. With no selection the system takes all visible records in ID order at scheduling time, up to 2,000 files. An explicit selection or saved view accepts up to 2,000 records. Each part has independent page numbers and totals. Passwords and email are unavailable for this option. Refresh jobs to see progress and download finished files. Parts with no matches count as processed. Retry failed parts or cancel the remainder. If one file exceeds 100 pages, schedule fewer records per file.
+
+If a deleted field prevents opening a report, the author of the last saved revision can open it and select replacement fields. Resolve all references, preview, save and publish again. Contact an administrator if access to the source has changed.
 
 Schedule a published report for a particular time. Recurring jobs need the server scheduler. Scheduling a saved view selects its records at scheduling time. Files expire one day after generation. Generate a new copy if data or access has changed.
 
