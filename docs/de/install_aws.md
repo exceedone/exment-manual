@@ -1,6 +1,5 @@
 # (Für Fortgeschrittene, Beta) Aufbau auf AWS – redundant
-※Die Schritte auf dieser Seite gelten für Amazon Linux 2. Die aktuellen Schritte (für Amazon Linux 2023) finden Sie auf der englischen Seite: [(For advanced users, beta version) Environment construction with AWS - Redundant configuration](/install_aws).  
-Hier steht, wie Sie Exment auf Amazon Linux2 von AWS installieren.  
+Hier steht, wie Sie Exment auf Amazon Linux 2023 von AWS installieren.  
 Die Schritte beginnen mit der Installation des Webservers und bauen alles von Grund auf.  
 Diese Anleitung beschreibt einen **Aufbau mit redundantem Webserver (mehrere Server)**.  
 ※Den einfachen Aufbau mit 1 Server finden Sie unter [Aufbau auf AWS – Einzelserver](/de/install_aws_single).
@@ -47,17 +46,17 @@ Die Schritte dieser Seite wurden mit dem folgenden Aufbau erstellt.
 - Amazon RDS
     - MySQL 8.4.x
 - Amazon ElastiCache
-    - Redis 5.0.5
-- Amazon Linux2-A
-    - amzn2-ami-hvm-2.0.20191116.0-x86_64-gp2
-    - Apache 2.4.41
-    - PHP 8.2.x
-- Amazon Linux2-B
-    - amzn2-ami-hvm-2.0.20191116.0-x86_64-gp2
-    - Apache 2.4.41
-    - PHP 8.2.x
-- Amazon Linux2-Sprungserver
-    - amzn2-ami-hvm-2.0.20191116.0-x86_64-gp2
+    - Redis OSS 7.1
+- Amazon Linux 2023-A
+    - Das neueste AMI von Amazon Linux 2023
+    - Apache 2.4.x
+    - PHP 8.3.x (php-fpm)
+- Amazon Linux 2023-B
+    - Das neueste AMI von Amazon Linux 2023
+    - Apache 2.4.x
+    - PHP 8.3.x (php-fpm)
+- Amazon Linux 2023-Sprungserver
+    - Das neueste AMI von Amazon Linux 2023
 - Amazon Elastic Load Balancing
     - Application Load Balancer
 
@@ -73,7 +72,7 @@ Allgemeines IT-Wissen wie AWS, SSH, das Anlegen einer Datenbank und Linux-Befehl
 
 - Wenn bei der Installation ein Fehler auftritt, lesen Sie [Häufige Fragen und Fehlerbehebung](/de/troubleshooting).
 
-- Diese Anleitung beruht auf dem [AWS-Tutorial](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-lamp-amazon-linux-2.html#setting-file-permissions-2).
+- Diese Anleitung beruht auf dem [AWS-Tutorial](https://docs.aws.amazon.com/linux/al2023/ug/ec2-lamp-amazon-linux-2023.html).
 
 ## Schritte
 
@@ -81,7 +80,7 @@ Allgemeines IT-Wissen wie AWS, SSH, das Anlegen einer Datenbank und Linux-Befehl
 Legen Sie die VPC mit den folgenden Einstellungen an.
 
 - Name : beliebig (Beispiel : exment-vpc)
-- IPv4-CIDR-Block : XXX.XXX.0.0/16 (Beispiel : 172.32.0.0/16)
+- IPv4-CIDR-Block : XXX.XXX.0.0/16 (Beispiel : 172.31.0.0/16)
 - IPv6-CIDR-Block : keiner
 - Tenancy : Standard
 - Wenn DNS-Auflösung und DNS-Hostnamen ausgeschaltet sind, ändern Sie beide auf „Aktiviert“
@@ -93,13 +92,13 @@ Legen Sie die Subnetze mit den folgenden Einstellungen an.
 - Name : beliebig (Beispiel : exment-subnet-public1)
 - VPC : die oben angelegte VPC
 - Availability Zone : ap-northeast-1a
-- IPv4-CIDR-Block : XXX.XXX.1.0/24 (Beispiel : 172.32.1.0/24)
+- IPv4-CIDR-Block : XXX.XXX.1.0/24 (Beispiel : 172.31.1.0/24)
 
 #### Öffentliches Subnetz B
 - Name : beliebig (Beispiel : exment-subnet-public2)
 - VPC : die oben angelegte VPC
 - Availability Zone : ap-northeast-1c
-- IPv4-CIDR-Block : XXX.XXX.2.0/24 (Beispiel : 172.32.2.0/24)
+- IPv4-CIDR-Block : XXX.XXX.2.0/24 (Beispiel : 172.31.2.0/24)
 
 
 ### Internet-Gateway
@@ -151,6 +150,11 @@ Legen Sie die Sicherheitsgruppen mit den folgenden Einstellungen an.
 - Port : 80
 - Quelle : 0.0.0.0/0, ::/0
 
+Wenn der Listener des Load Balancers HTTPS ist, fügen Sie auch diese Regel hinzu.
+- Typ : HTTPS
+- Port : 443
+- Quelle : 0.0.0.0/0, ::/0
+
 #### Sicherheitsgruppe-MySQL
 - Name : beliebig (Beispiel : exment-sg-mysql)
 - Beschreibung : beliebig (Beispiel : exment-sg-mysql)
@@ -182,9 +186,9 @@ Führen Sie „IAM für S3 anlegen“ und „Bucket anlegen“ aus der URL oben 
 Wie Sie MySQL auf einem Server installieren, steht unter [MySQL-Installation](/de/install_mysql).
 
 - Engine : MySQL
-- Version : 8.0.x
+- Version : 8.4.x
 - Instance-Kennung : beliebig (Beispiel : exment-db)
-- DB-Instance-Klasse : beliebig (Beispiel : db.t2.micro)
+- DB-Instance-Klasse : beliebig (Beispiel : db.t4g.micro)
 - Benutzername, Passwort : jeweils selbst festlegen
 - Virtual Private Cloud : die vorhin angelegte VPC
 - Zusätzliche Verbindungseinstellungen
@@ -196,11 +200,11 @@ Wie Sie MySQL auf einem Server installieren, steht unter [MySQL-Installation](/d
 > Hier stehen die Einstellungen, wenn Sie Redis mit ElastiCache anlegen. Sie können auch eine eigene Instanz anlegen, dort Redis installieren und von jedem Webserver aus verbinden.  
 ※Wie Sie Redis auf einem Server installieren, steht jetzt auf der Seite [Treiber für Sitzung und Cache ändern](/de/additional_session_cache_driver).
 
-- Cluster-Engine : Redis
+- Cluster-Engine : Redis OSS
 - Name : beliebig (Beispiel : exment-redis)
-- Kompatibilität der Engine-Version : 5.0.5
+- Kompatibilität der Engine-Version : 7.1
 - Port : 6379
-- Knotentyp : beliebig (Beispiel : cache.t2.micro)
+- Knotentyp : beliebig (Beispiel : cache.t4g.micro)
 - Subnetzgruppe : neu anlegen
     - Name : beliebig (Beispiel : exment-redis-subnet)
     - VPC : die vorhin angelegte VPC
@@ -213,8 +217,8 @@ Sie legen 2 Arten von EC2-Instanzen an. (Den Sprungserver und 1 Webserver. Den 2
 Der Sprungserver ist der Server, mit dem Sie sich zuerst verbinden, wenn Sie per SSH auf einen Webserver gehen.
 
 #### Sprungserver
-- AMI : Amazon Linux 2 AMI x86
-- Instance-Größe : beliebig (Beispiel : t2.nano)
+- AMI : Amazon Linux 2023 AMI (64 Bit (x86), das neueste)
+- Instance-Größe : beliebig (Beispiel : t3.nano)
 - Anzahl der Instances : 1
 - Netzwerk : die vorhin angelegte VPC
 - Subnetz : beliebig
@@ -223,8 +227,8 @@ Der Sprungserver ist der Server, mit dem Sie sich zuerst verbinden, wenn Sie per
 - Sicherheitsgruppe : Sicherheitsgruppe-SSH
 
 #### Webserver
-- AMI : Amazon Linux 2 AMI x86
-- Instance-Größe : beliebig (Beispiel : t2.micro)
+- AMI : Amazon Linux 2023 AMI (64 Bit (x86), das neueste)
+- Instance-Größe : beliebig (Beispiel : t3.micro)
 - Anzahl der Instances : 1
 - Netzwerk : die vorhin angelegte VPC
 - Subnetz : Öffentliches Subnetz A
@@ -257,17 +261,19 @@ ssh -i ~/exment_key.pem ec2-user@(private IP-Adresse von Webserver A)
 - Führen Sie die folgenden Befehle aus. Sie aktualisieren die Pakete und installieren die nötige Software.
 
 ~~~
-sudo yum -y update
-sudo amazon-linux-extras install -y php8.2
-sudo yum install -y httpd mysql
-sudo yum -y install php-pecl-zip.x86_64 php-xml.x86_64 php-mbstring.x86_64 php-gd.x86_64 php-sodium.x86_64 php-dom.x86_64
+sudo dnf -y update
+sudo dnf -y install httpd wget unzip mariadb1011-client-utils
+sudo dnf -y install php8.3 php8.3-fpm php8.3-mysqlnd php8.3-pdo php8.3-gd php8.3-mbstring php8.3-xml php8.3-intl php8.3-zip php8.3-bcmath php8.3-opcache php8.3-sodium
 ~~~
 
-- Führen Sie die folgenden Befehle aus. Sie starten Apache und stellen ein, dass er automatisch startet.
+※PHP 8.3 wird passend zur [Betriebsumgebung](/de/server?id=betriebsumgebung) von Exment 7.3 installiert. `mariadb1011-client-utils` liefert die Befehle `mysql` und `mysqldump` (Exment verwendet sie für die Sicherung). Diese Befehle sind auch dann nötig, wenn MySQL nicht auf demselben Server installiert wird.
+
+- Führen Sie die folgenden Befehle aus. Sie starten php-fpm und Apache und stellen ein, dass beide automatisch starten.  
+Unter Amazon Linux 2023 führt Apache PHP über php-fpm aus.
 
 ~~~
-sudo systemctl start httpd
-sudo systemctl enable httpd
+sudo systemctl start php-fpm httpd
+sudo systemctl enable php-fpm httpd
 ~~~
 
 - Legen Sie einen Swap-Bereich an (einen Bereich der Festplatte, der verwendet wird, wenn der Speicher nicht reicht).
@@ -279,13 +285,48 @@ sudo mkswap /swapfile
 sudo swapon /swapfile
 ~~~
 
-- Installieren Sie composer.
+- Stellen Sie ein, dass der Swap-Bereich auch nach einem Neustart des Servers verwendet wird.
+
+~~~
+echo '/swapfile none swap sw 0 0' | sudo tee -a /etc/fstab
+~~~
+
+- Installieren Sie Composer.
+
 ~~~
 cd ~
 php -r "copy('https://getcomposer.org/installer', 'composer-setup.php');"
 php composer-setup.php
 php -r "unlink('composer-setup.php');"
 sudo mv composer.phar /usr/local/bin/composer
+~~~
+
+- Sorgen Sie dafür, dass PHP (php-fpm) Composer findet. Öffnen Sie die Einstellungsdatei, löschen Sie das `;` am Anfang der Zeile `;env[PATH] = /usr/local/bin:/usr/bin:/bin`, speichern Sie und starten Sie php-fpm neu.
+
+~~~
+sudo vi /etc/php-fpm.d/www.conf
+~~~
+
+~~~
+sudo systemctl restart php-fpm
+~~~
+
+- Ändern Sie die Einstellungswerte von PHP auf die für Exment empfohlenen Werte (siehe [Empfohlene Einstellungen](/de/server?id=empfohlene-einstellungen)). Auch die Werte von OPcache (macht PHP schneller) werden so gesetzt, wie es die Seite [Optimierung](/de/tuning) empfiehlt. Die folgenden Befehle legen eine Einstellungsdatei an und starten php-fpm neu.  
+Ändern Sie diese Datei auch dann, wenn Sie die unter [PHP-Einstellungswerte ändern](/de/additional_php_ini) beschriebenen Werte anpassen, zum Beispiel die Speichermenge oder die Timeout-Zeit.
+
+~~~
+sudo tee /etc/php.d/99-exment.ini <<'EOF'
+memory_limit = 512M
+max_input_vars = 10000
+upload_max_filesize = 10M
+post_max_size = 10M
+max_file_uploads = 100
+max_execution_time = 180
+opcache.memory_consumption = 256
+opcache.interned_strings_buffer = 16
+opcache.max_accelerated_files = 20000
+EOF
+sudo systemctl restart php-fpm
 ~~~
 
 - Ändern Sie httpd.conf.
@@ -298,14 +339,14 @@ sudo vi /etc/httpd/conf/httpd.conf
 <VirtualHost *:80>
   DocumentRoot /var/www/exment/public
   <Directory /var/www/exment/public>
-    Allow from all
     AllowOverride All
     Require all granted
   </Directory>
 </VirtualHost>
 ~~~
 
-- Starten Sie apache neu.
+- Starten Sie Apache neu.
+
 ~~~
 sudo systemctl restart httpd
 ~~~
@@ -342,6 +383,8 @@ sudo php artisan exment:setup-dir --easy=1
 sudo php artisan exment:setup-dir
 ~~~
 
+※`exment:setup-dir` fragt nach dem Benutzernamen und dem Gruppennamen. Wenn in `[ ]` `ec2-user` und `apache` stehen, drücken Sie zweimal die Eingabetaste, ohne etwas einzugeben.
+
 - Führen Sie für die Verbindung zu Redis und AWS S3 die folgenden Befehle aus.
 
 ~~~
@@ -355,7 +398,8 @@ composer require predis/predis
 ~~~
 
 # Vorhandene Einstellungswerte ändern
-CACHE_STORE=redis #Wenn Sie den Speicherort des Caches ändern. Auf redis ändern
+CACHE_STORE=redis #Speicherort des Caches. Verwendet wird nur der Name, den config/cache.php der Site liest. Tragen Sie deshalb beide ein
+CACHE_DRIVER=redis
 SESSION_DRIVER=redis #Wenn Sie den Speicherort der Sitzung ändern. Auf redis ändern
 REDIS_CLIENT=predis #Mit dem oben installierten „predis“ zu Redis verbinden
 REDIS_HOST=127.0.0.1 #Hostname von redis
@@ -380,12 +424,23 @@ AWS_BUCKET_PLUGIN=(Bucket von AWS S3 für die Plugins)
 ADMIN_HTTPS=true
 ~~~
 
-- Öffnen Sie im Browser Ihres PCs die IP-Adresse des angelegten Webservers und schließen Sie die Erstinstallation von Exment ab. Die Adresse ist `http://(IP-Adresse des Servers)/admin`. Öffnet sie sich mit `/admin` nicht, lassen Sie `/admin` weg.
+※Mit einem Load Balancer sind weitere Werte nötig. Nehmen Sie auch die [Einstellungen bei Verwendung eines Reverse Proxys](/de/additional_reverse_proxy) vor.
 
-- ※Wenn Sie mit der einfachen Installation installiert haben, führen Sie nach der Erstinstallation den folgenden Befehl aus. Er nimmt die Berechtigungen zurück, die nur bei der Installation nötig sind.
+- Öffnen Sie im Browser Ihres eigenen PCs die IP-Adresse des angelegten Webservers und schließen Sie die Erstinstallation von Exment ab. Die Adresse lautet `http://(IP-Adresse des Servers)/admin`. Wenn sie sich mit `/admin` nicht öffnen lässt, öffnen Sie sie ohne diesen Zusatz.  
+※Wenn die Prüfung der Systemanforderungen nur Warnungen zeigt, erscheint beim Weitergehen „Einige Punkte weisen Warnungen auf. Möchten Sie die Installation wirklich fortsetzen?“. Lesen Sie die Warnungen. Wenn nichts dagegen spricht, drücken Sie OK und fahren Sie fort.
+
+- ※Wenn Sie die einfache Installation verwendet haben, führen Sie nach der Erstinstallation den folgenden Befehl aus. Er nimmt die Berechtigungen zurück, die nur während der Installation nötig sind.
 
 ~~~
-php artisan exment:setup-dir --easy_clear=1
+cd /var/www/exment
+sudo php artisan exment:setup-dir --easy_clear=1
+~~~
+
+- Stellen Sie nach der Erstinstallation ein, dass andere die Einstellungsdatei (`.env`) nicht lesen können.
+
+~~~
+cd /var/www/exment
+sudo chmod 640 .env
 ~~~
 
 #### Webserver: bei geänderten Einstellungen
@@ -411,7 +466,7 @@ Für die Redundanz des Webservers und ähnliche Fälle erstellen Sie ein AMI (ei
 - Wählen Sie unter „AMI“ im linken Menü das oben erstellte Image und klicken Sie auf die Schaltfläche „Starten“.
 
 Legen Sie den Webserver mit den folgenden Einstellungen an.
-  - Instance-Größe : beliebig (Beispiel : t2.micro)
+  - Instance-Größe : beliebig (Beispiel : t3.micro)
   - Anzahl der Instances : 1
   - Netzwerk : die vorhin angelegte VPC
   - Subnetz : Öffentliches Subnetz B

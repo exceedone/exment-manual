@@ -1,6 +1,5 @@
 # (고급 사용자용, 베타 버전) AWS로 환경 구축 - 이중화 구성
-※ 이 페이지의 절차는 Amazon Linux 2용입니다. 현재의 절차(Amazon Linux 2023용)는 영어 페이지 [(For advanced users, beta version) Environment construction with AWS - Redundant configuration](/install_aws)를 보십시오.  
-AWS의 Amazon Linux2에 Exment를 설치하는 절차입니다.  
+AWS의 Amazon Linux 2023에 Exment를 설치하는 절차입니다.  
 Web 서버의 설치부터 시작해서, 아무것도 없는 상태에서 만듭니다.  
 이 절차는 **Web 서버를 이중화한(여러 대로 한) 구성**입니다.  
 ※단순한 1대 구성은 [AWS로 환경 구축 - 단일 구성](/ko/install_aws_single)을 참조하십시오.
@@ -47,17 +46,17 @@ Web 서버의 설치부터 시작해서, 아무것도 없는 상태에서 만듭
 - Amazon RDS
     - MySQL 8.4.x
 - Amazon ElastiCache
-    - Redis 5.0.5
-- Amazon Linux2-A
-    - amzn2-ami-hvm-2.0.20191116.0-x86_64-gp2
-    - Apache 2.4.41
-    - PHP 8.2.x
-- Amazon Linux2-B
-    - amzn2-ami-hvm-2.0.20191116.0-x86_64-gp2
-    - Apache 2.4.41
-    - PHP 8.2.x
-- Amazon Linux2-배스천(경유 서버)
-    - amzn2-ami-hvm-2.0.20191116.0-x86_64-gp2
+    - Redis OSS 7.1
+- Amazon Linux 2023-A
+    - 최신 Amazon Linux 2023 AMI
+    - Apache 2.4.x
+    - PHP 8.3.x(php-fpm)
+- Amazon Linux 2023-B
+    - 최신 Amazon Linux 2023 AMI
+    - Apache 2.4.x
+    - PHP 8.3.x(php-fpm)
+- Amazon Linux 2023-배스천(경유 서버)
+    - 최신 Amazon Linux 2023 AMI
 - Amazon Elastic Load Balancing
     - Application Load Balancer
 
@@ -73,7 +72,7 @@ AWS·SSH·데이터베이스 만들기·Linux 명령 등 일반적인 IT 지식�
 
 - 설치에서 오류가 났을 때는 [문제 해결](/ko/troubleshooting)을 참조하십시오.
 
-- 이 절차는 [AWS 자습서](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-lamp-amazon-linux-2.html#setting-file-permissions-2)를 바탕으로 만들었습니다.
+- 이 절차는 [AWS 자습서](https://docs.aws.amazon.com/linux/al2023/ug/ec2-lamp-amazon-linux-2023.html)를 바탕으로 만들었습니다.
 
 ## 절차
 
@@ -81,7 +80,7 @@ AWS·SSH·데이터베이스 만들기·Linux 명령 등 일반적인 IT 지식�
 VPC를 다음 설정으로 만듭니다.
 
 - 이름 : 임의 (예 : exment-vpc)
-- IPv4 CIDR 블록 : XXX.XXX.0.0/16 (예 : 172.32.0.0/16)
+- IPv4 CIDR 블록 : XXX.XXX.0.0/16 (예 : 172.31.0.0/16)
 - IPv6 CIDR 블록 : 없음
 - 테넌시 : 기본값
 - DNS 확인, DNS 호스트 이름이 비활성화되어 있는 경우 각각 "활성화"로 변경
@@ -93,13 +92,13 @@ VPC를 다음 설정으로 만듭니다.
 - 이름 : 임의 (예 : exment-subnet-public1)
 - VPC : 위에서 만든 VPC
 - 가용 영역 : ap-northeast-1a
-- IPv4 CIDR 블록 : XXX.XXX.1.0/24 (예 : 172.32.1.0/24)
+- IPv4 CIDR 블록 : XXX.XXX.1.0/24 (예 : 172.31.1.0/24)
 
 #### 퍼블릭 서브넷 B
 - 이름 : 임의 (예 : exment-subnet-public2)
 - VPC : 위에서 만든 VPC
 - 가용 영역 : ap-northeast-1c
-- IPv4 CIDR 블록 : XXX.XXX.2.0/24 (예 : 172.32.2.0/24)
+- IPv4 CIDR 블록 : XXX.XXX.2.0/24 (예 : 172.31.2.0/24)
 
 
 ### 인터넷 게이트웨이
@@ -151,6 +150,11 @@ Name은 편집할 수 있습니다. (예 : exment-rt)
 - 포트 : 80
 - 소스 : 0.0.0.0/0, ::/0
 
+로드 밸런서의 리스너를 HTTPS로 할 때는 다음 규칙도 추가합니다.
+- 유형 : HTTPS
+- 포트 : 443
+- 소스 : 0.0.0.0/0, ::/0
+
 #### 보안 그룹-MySQL
 - 이름 : 임의 (예 : exment-sg-mysql)
 - 설명 : 임의 (예 : exment-sg-mysql)
@@ -182,9 +186,9 @@ Name은 편집할 수 있습니다. (예 : exment-rt)
 MySQL을 서버에 설치하는 방법은 [MySQL 설치 절차](/ko/install_mysql)를 참조하십시오.
 
 - 엔진 : MySQL
-- 버전 : 8.0.x
+- 버전 : 8.4.x
 - 인스턴스 식별자 : 임의 (예 : exment-db)
-- DB 인스턴스 클래스 : 임의 (예 : db.t2.micro)
+- DB 인스턴스 클래스 : 임의 (예 : db.t4g.micro)
 - 사용자 이름, 비밀번호 : 각자 설정
 - Virtual Private Cloud : 앞에서 만든 VPC
 - 추가 연결 설정
@@ -196,11 +200,11 @@ MySQL을 서버에 설치하는 방법은 [MySQL 설치 절차](/ko/install_mysq
 > 여기서는 ElastiCache로 Redis를 만들 때의 설정을 적었습니다. 인스턴스를 따로 만들어 Redis를 설치하고, 각 Web 서버에서 접속하는 방법으로도 만들 수 있습니다.  
 ※Redis를 서버에 설치하는 방법은 [세션·캐시의 드라이버 변경](/ko/additional_session_cache_driver) 페이지로 옮겼습니다.
 
-- 클러스터 엔진 : Redis
+- 클러스터 엔진 : Redis OSS
 - 이름 : 임의 (예 : exment-redis)
-- 엔진 버전 호환성 : 5.0.5
+- 엔진 버전 호환성 : 7.1
 - 포트 : 6379
-- 노드 유형 : 임의 (예 : cache.t2.micro)
+- 노드 유형 : 임의 (예 : cache.t4g.micro)
 - 서브넷 그룹 : 새로 만들기
     - 이름 : 임의 (예 : exment-redis-subnet)
     - VPC : 앞에서 만든 VPC
@@ -213,8 +217,8 @@ EC2 인스턴스를 2종류 만듭니다. (배스천 서버와 Web 서버 1대. 
 배스천 서버(경유 서버)는 Web 서버에 SSH로 접속할 때 먼저 접속하는 서버입니다.
 
 #### 배스천 서버
-- AMI : Amazon Linux 2 AMI x86
-- 인스턴스 크기 : 임의 (예 : t2.nano)
+- AMI : Amazon Linux 2023 AMI(64비트(x86), 최신)
+- 인스턴스 크기 : 임의 (예 : t3.nano)
 - 인스턴스 수 : 1
 - 네트워크 : 앞에서 만든 VPC
 - 서브넷 : 임의
@@ -223,8 +227,8 @@ EC2 인스턴스를 2종류 만듭니다. (배스천 서버와 Web 서버 1대. 
 - 보안 그룹 : 보안 그룹-SSH
 
 #### Web 서버
-- AMI : Amazon Linux 2 AMI x86
-- 인스턴스 크기 : 임의 (예 : t2.micro)
+- AMI : Amazon Linux 2023 AMI(64비트(x86), 최신)
+- 인스턴스 크기 : 임의 (예 : t3.micro)
 - 인스턴스 수 : 1
 - 네트워크 : 앞에서 만든 VPC
 - 서브넷 : 퍼블릭 서브넷 A
@@ -254,23 +258,25 @@ ssh -i ~/exment_key.pem ec2-user@(Web 서버 A의 프라이빗 IP 주소)
 
 #### Web 서버 설정
 
-- 다음 명령을 실행해서 패키지를 최신으로 하고 필요한 소프트웨어를 설치합니다.
+- 다음 명령을 실행해서 패키지를 업데이트하고 필요한 소프트웨어를 설치합니다.
 
 ~~~
-sudo yum -y update
-sudo amazon-linux-extras install -y php8.2
-sudo yum install -y httpd mysql
-sudo yum -y install php-pecl-zip.x86_64 php-xml.x86_64 php-mbstring.x86_64 php-gd.x86_64 php-sodium.x86_64 php-dom.x86_64
+sudo dnf -y update
+sudo dnf -y install httpd wget unzip mariadb1011-client-utils
+sudo dnf -y install php8.3 php8.3-fpm php8.3-mysqlnd php8.3-pdo php8.3-gd php8.3-mbstring php8.3-xml php8.3-intl php8.3-zip php8.3-bcmath php8.3-opcache php8.3-sodium
 ~~~
 
-- 다음 명령을 실행해서 Apache를 시작하고, 자동으로 시작하도록 설정합니다.
+※PHP는 Exment 7.3의 [동작 환경](/ko/server?id=동작-환경)에 맞춰 8.3을 설치합니다. `mariadb1011-client-utils`로 `mysql`과 `mysqldump` 명령이 설치됩니다(Exment의 백업에서 사용합니다). MySQL을 같은 서버에 설치하지 않을 때도 이 명령은 필요합니다.
+
+- 다음 명령을 실행해서 php-fpm과 Apache를 시작하고 자동 시작을 켭니다.  
+Amazon Linux 2023에서는 Apache가 php-fpm을 통해 PHP를 실행합니다.
 
 ~~~
-sudo systemctl start httpd
-sudo systemctl enable httpd
+sudo systemctl start php-fpm httpd
+sudo systemctl enable php-fpm httpd
 ~~~
 
-- swap 영역(메모리가 모자랄 때 쓰는 디스크의 영역)을 만듭니다.
+- 스왑 영역(메모리가 부족할 때 사용하는 디스크 영역)을 만듭니다.
 
 ~~~
 sudo dd if=/dev/zero of=/swapfile bs=1M count=1024
@@ -279,7 +285,14 @@ sudo mkswap /swapfile
 sudo swapon /swapfile
 ~~~
 
-- composer를 설치합니다.
+- 서버를 다시 시작한 뒤에도 스왑 영역이 사용되도록 합니다.
+
+~~~
+echo '/swapfile none swap sw 0 0' | sudo tee -a /etc/fstab
+~~~
+
+- Composer를 설치합니다.
+
 ~~~
 cd ~
 php -r "copy('https://getcomposer.org/installer', 'composer-setup.php');"
@@ -288,24 +301,52 @@ php -r "unlink('composer-setup.php');"
 sudo mv composer.phar /usr/local/bin/composer
 ~~~
 
-- httpd.conf를 고칩니다.
+- PHP(php-fpm)가 Composer를 찾을 수 있게 합니다. 설정 파일을 열고 `;env[PATH] = /usr/local/bin:/usr/bin:/bin` 줄의 맨 앞에 있는 `;`를 지운 뒤 저장하고 php-fpm을 다시 시작합니다.
+
+~~~
+sudo vi /etc/php-fpm.d/www.conf
+~~~
+
+~~~
+sudo systemctl restart php-fpm
+~~~
+
+- PHP의 설정값을 Exment의 권장값으로 바꿉니다([권장 설정](/ko/server?id=권장-설정)). OPcache(PHP를 빠르게 하는 기능)의 값도 [튜닝](/ko/tuning) 페이지의 권장값에 맞춥니다. 다음 명령으로 설정 파일을 만들고 php-fpm을 다시 시작합니다.  
+[PHP 설정값 변경](/ko/additional_php_ini)에서 설명하는 메모리 사용량이나 타임아웃 시간 등을 바꿀 때도 이 파일을 고치십시오.
+
+~~~
+sudo tee /etc/php.d/99-exment.ini <<'EOF'
+memory_limit = 512M
+max_input_vars = 10000
+upload_max_filesize = 10M
+post_max_size = 10M
+max_file_uploads = 100
+max_execution_time = 180
+opcache.memory_consumption = 256
+opcache.interned_strings_buffer = 16
+opcache.max_accelerated_files = 20000
+EOF
+sudo systemctl restart php-fpm
+~~~
+
+- httpd.conf를 수정합니다.
 
 ~~~
 sudo vi /etc/httpd/conf/httpd.conf
 
-# 아래 내용을 끝에 추가
+# 아래 내용을 맨 끝에 추가
 
 <VirtualHost *:80>
   DocumentRoot /var/www/exment/public
   <Directory /var/www/exment/public>
-    Allow from all
     AllowOverride All
     Require all granted
   </Directory>
 </VirtualHost>
 ~~~
 
-- apache를 다시 시작합니다.
+- Apache를 다시 시작합니다.
+
 ~~~
 sudo systemctl restart httpd
 ~~~
@@ -342,6 +383,8 @@ sudo php artisan exment:setup-dir --easy=1
 sudo php artisan exment:setup-dir
 ~~~
 
+※`exment:setup-dir`은 사용자 이름과 그룹 이름을 묻습니다. `[ ]` 안에 `ec2-user`와 `apache`가 표시되어 있으면 아무것도 입력하지 않고 Enter를 2번 누르십시오.
+
 - Redis와 AWS S3에 접속하기 위해 다음 명령을 실행합니다.
 
 ~~~
@@ -355,7 +398,8 @@ composer require predis/predis
 ~~~
 
 # 이미 있는 설정값의 변경
-CACHE_STORE=redis #캐시의 저장 위치를 바꾸는 경우. redis로 바꿔 씀
+CACHE_STORE=redis #캐시의 저장 위치. 사이트의 config/cache.php가 읽는 이름만 사용되므로 둘 다 씁니다
+CACHE_DRIVER=redis
 SESSION_DRIVER=redis #세션의 저장 위치를 바꾸는 경우. redis로 바꿔 씀
 REDIS_CLIENT=predis #위에서 설치한 "predis"를 써서 Redis에 접속한다
 REDIS_HOST=127.0.0.1 #redis의 호스트 이름
@@ -380,12 +424,23 @@ AWS_BUCKET_PLUGIN=(플러그인에 쓰는 AWS S3의 버킷)
 ADMIN_HTTPS=true
 ~~~
 
-- 내 PC의 브라우저에서, 만든 Web 서버의 IP 주소를 열고 Exment의 초기 설치를 끝냅니다. 여는 주소는 `http://(서버의 IP 주소)/admin`입니다. `/admin`으로 열리지 않으면 붙이지 않고 여십시오.
+※로드 밸런서를 쓸 때는 다른 값도 필요합니다. [리버스 프록시를 쓰는 경우의 설정](/ko/additional_reverse_proxy)도 하십시오.
 
-- ※간편 설치로 설치했을 때는 초기 설치가 끝나면 다음 명령을 실행하십시오. 설치할 때만 필요한 권한을 원래대로 되돌립니다.
+- 사용하시는 PC의 브라우저에서 만든 Web 서버의 IP 주소에 접속해서 Exment의 초기 설치를 마칩니다. 여는 주소는 `http://(서버의 IP 주소)/admin`입니다. `/admin`으로 열리지 않으면 붙이지 않고 여십시오.  
+※시스템 요구 사항 확인에 경고만 있을 때는 다음으로 넘어갈 때 "경고 항목이 있습니다. 이대로 설치하시겠습니까?"라고 표시됩니다. 내용을 보고 괜찮으면 OK를 눌러 진행하십시오.
+
+- ※간편 설치로 설치한 경우에는 초기 설치가 끝난 뒤에 다음 명령을 실행하십시오. 설치할 때만 필요한 권한을 원래대로 되돌립니다.
 
 ~~~
-php artisan exment:setup-dir --easy_clear=1
+cd /var/www/exment
+sudo php artisan exment:setup-dir --easy_clear=1
+~~~
+
+- 초기 설치가 끝난 뒤에 설정 파일(`.env`)을 다른 사람이 읽을 수 없게 합니다.
+
+~~~
+cd /var/www/exment
+sudo chmod 640 .env
 ~~~
 
 #### Web 서버 설정을 바꿀 때
@@ -411,7 +466,7 @@ Web 서버를 이중화할 때 등을 위해 Web 서버의 AMI(서버의 이미�
 - 왼쪽 메뉴의 "AMI"에서 위에서 만든 이미지를 고르고 "시작" 버튼을 클릭합니다.
 
 다음 설정으로 Web 서버를 만듭니다.
-  - 인스턴스 크기 : 임의 (예 : t2.micro)
+  - 인스턴스 크기 : 임의 (예 : t3.micro)
   - 인스턴스 수 : 1
   - 네트워크 : 앞에서 만든 VPC
   - 서브넷 : 퍼블릭 서브넷 B
