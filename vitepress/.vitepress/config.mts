@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { slugifySource } from '../slug.mjs'
 import { moved } from '../moved.mjs'
+import { SITE, isMoved, pageDescription, seoHead } from '../seo.mjs'
 
 // made by prepare.mjs from the _sidebar.md of each language
 const sidebar = JSON.parse(readFileSync(fileURLToPath(new URL('./sidebar.json', import.meta.url)), 'utf8'))
@@ -149,7 +150,16 @@ export default defineConfig({
   srcDir: 'src',
   base,
   title: 'Exment',
+  // used only by a page that has no text and no title (seo.mjs makes the description of the others)
+  description: 'The manual of Exment',
   lastUpdated: false,
+  // for the search engines: /docs/sitemap.xml, and in every page its description, its URL and the other languages
+  sitemap: { hostname: SITE + base, transformItems: (items) => items.filter((i) => !isMoved(i.url)) },
+  transformPageData(pageData, { siteConfig }) {
+    const description = pageDescription(siteConfig.srcDir, pageData.relativePath, pageData.title)
+    return description ? { description } : undefined
+  },
+  transformHead: ({ pageData, siteConfig }) => seoHead(siteConfig.srcDir, base, pageData.relativePath) as any,
   // a link to a page that is not there stops the build (ISS02820: no dead links)
   ignoreDeadLinks: process.env.MANUAL_DEAD_LINKS === 'ignore' ? true : 'localhostLinks',
   head: [
