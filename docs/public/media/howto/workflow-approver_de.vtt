@@ -1,0 +1,33 @@
+WEBVTT
+
+00:00:00.100 --> 00:00:05.659
+Es gibt drei Wege festzulegen, wer genehmigt.
+Sehen wir uns an, wann welcher passt.
+
+00:00:05.809 --> 00:00:12.709
+1. Auswahl durch den Ausführenden der vorherigen Aktion.
+Der Antragsteller wählt jedes Mal, wer genehmigt.
+
+00:00:12.859 --> 00:00:19.923
+2. Vorab festlegen. Für Fälle, in denen immer
+dieselbe Person oder Organisation genehmigt.
+
+00:00:20.073 --> 00:00:28.765
+3. Aus Informationen des ausführenden Benutzers ermitteln.
+Wenn es von der Person abhängt, etwa vom Vorgesetzten.
+
+00:00:28.915 --> 00:00:36.992
+Vor Weg 3 fügen Sie der Tabelle „Benutzer“ eine Spalte für den
+Vorgesetzten hinzu und stellen „Suchindex“ auf YES.
+
+00:00:37.142 --> 00:00:41.373
+Den Weg wählen Sie auf der Seite
+„Ausführende Benutzer“.
+
+00:00:41.523 --> 00:00:48.849
+Bei der ersten Aktion geht nur „Vorab festlegen“.
+Vor dem Antrag gibt es noch niemanden, der wählen könnte.
+
+00:00:48.999 --> 00:00:56.340
+Jedes Mal wählen, immer gleich oder je nach Person:
+Wählen Sie, was zu Ihrer Arbeit passt.

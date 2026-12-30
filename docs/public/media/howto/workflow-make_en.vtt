@@ -1,0 +1,44 @@
+WEBVTT
+
+00:00:00.100 --> 00:00:06.330
+How to build a workflow: an expense request
+that reaches the person who approves it.
+
+00:00:06.480 --> 00:00:12.148
+A status is where the request is now.
+An action moves it to the next status.
+
+00:00:12.298 --> 00:00:18.362
+In Step 1, enter the statuses:
+Not applied, Applying and Completed.
+
+00:00:18.512 --> 00:00:25.907
+Set "Cannot Edit Data" to YES for Applying and Completed.
+The record can no longer be changed.
+
+00:00:26.057 --> 00:00:31.433
+In Step 2, enter the actions:
+Apply, Approve and Send back.
+
+00:00:31.583 --> 00:00:36.912
+For each action, choose the status
+before it and the status after it.
+
+00:00:37.062 --> 00:00:41.864
+Choose who can execute it, too.
+Here, Accounting approves.
+
+00:00:42.014 --> 00:00:49.259
+Click [Setting Complete] at the top right.
+After this, statuses cannot be added or deleted.
+
+00:00:49.409 --> 00:00:53.863
+In Step 4, check the table that will use it,
+then save.
+
+00:00:54.013 --> 00:00:59.331
+Open a record. If the [Apply] button is there,
+your workflow is ready.
+
+00:00:59.481 --> 00:01:06.775
+Set the statuses and actions, then choose the table

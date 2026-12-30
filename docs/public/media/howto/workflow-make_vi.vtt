@@ -1,0 +1,45 @@
+WEBVTT
+
+00:00:00.100 --> 00:00:06.330
+Cách tạo workflow: đưa yêu cầu chi phí
+đến người phê duyệt.
+
+00:00:06.480 --> 00:00:12.148
+Trạng thái cho biết tình trạng hiện tại.
+Hành động đưa sang trạng thái tiếp theo.
+
+00:00:12.298 --> 00:00:18.362
+Ở Step1, nhập các trạng thái:
+chưa gửi yêu cầu, đang gửi yêu cầu, hoàn tất.
+
+00:00:18.512 --> 00:00:25.907
+Đặt "Không cho chỉnh sửa dữ liệu" là YES cho "đang gửi yêu cầu"
+và "hoàn tất". Nội dung sẽ không thể thay đổi.
+
+00:00:26.057 --> 00:00:31.433
+Ở Step2, nhập các hành động:
+gửi yêu cầu, phê duyệt, trả lại.
+
+00:00:31.583 --> 00:00:36.912
+Với mỗi hành động, chọn trạng thái trước
+và trạng thái sau khi thực hiện.
+
+00:00:37.062 --> 00:00:41.864
+Chọn cả người dùng có thể thực hiện.
+Trong ví dụ này, phòng kế toán phê duyệt.
+
+00:00:42.014 --> 00:00:49.259
+Nhấp [Hoàn tất cài đặt] ở góc trên bên phải.
+Sau đó, không thể thêm hoặc xóa trạng thái.
+
+00:00:49.409 --> 00:00:53.863
+Ở Step4, đánh dấu chọn bảng sẽ sử dụng
+rồi lưu.
+
+00:00:54.013 --> 00:00:59.331
+Mở một dữ liệu. Nếu có nút gửi yêu cầu
+thì workflow đã sẵn sàng.
+
+00:00:59.481 --> 00:01:06.775
+Quyết định trạng thái và hành động, rồi chọn bảng.
+Vậy là dùng được workflow.
