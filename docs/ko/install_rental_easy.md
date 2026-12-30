@@ -1,4 +1,8 @@
 # 간편 설치(임대 서버)
+> [!WARNING] 중요
+> **2026년 11월 28일부터 2026년 12월 30일까지 간편 설치로 Exment를 설치하신 분께**  
+> 서버 설정에 따라 Exment 본체가 웹에서 보이는 곳에 놓여 있을 수 있습니다. [본체 위치 확인과 옮기는 방법](/ko/installer_place)을 보십시오. 확인은 몇 분이면 됩니다. 현재의 exment-installer.php(1.0.1 이상)에서는 수정되었습니다.
+
 임대 서버(Xserver, Sakura Internet 등)에 **파일 하나를 올리고 브라우저로 열기만 하면** Exment를 설치하는 방법입니다. SSH나 composer는 사용하지 않습니다.
 
 SSH로 직접 설치할 때는 [임대 서버](/ko/install_rental)를 보십시오.
@@ -36,7 +40,7 @@ SSH로 직접 설치할 때는 [임대 서버](/ko/install_rental)를 보십시�
 ## 배치되는 위치
 - Exment 본체는 **웹에 공개되지 않는 폴더**에 둡니다(예: `public_html` 옆의 `exment`, `public_html/t721`이면 `exment_t721`).
 - 공개 폴더에는 Exment의 `public` 내용만 둡니다.
-- 공개 폴더 밖에 쓸 수 없는 서버에서는 공개 폴더 안의 `exment-app`에 두고, `.htaccess`로 웹에서 보이지 않게 합니다.
+- 공개 폴더 밖에 쓸 수 없는 서버에서는 본체를 안전한 곳에 둘 수 없으므로, 설치를 멈추고 이유를 표시합니다.
 - `.env`에는 그 사이트만의 키(APP_KEY)를 만들고 `APP_ENV=production`, `APP_DEBUG=false`로 합니다.
 
 ## 서버별 주의 사항

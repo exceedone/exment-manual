@@ -1,4 +1,8 @@
 # Cài đặt dễ dàng (máy chủ thuê)
+> [!WARNING] Quan trọng
+> **Nếu bạn đã cài Exment bằng cách cài đặt dễ dàng từ 28/11/2026 đến 30/12/2026**  
+> Tùy thiết lập của máy chủ, Exment có thể đang nằm trong thư mục mà web nhìn thấy được. Xem [Kiểm tra nơi đặt Exment và cách chuyển](/vi/installer_place). Việc kiểm tra chỉ mất vài phút. Tệp exment-installer.php hiện nay (1.0.1 trở lên) đã sửa lỗi này.
+
 Cách cài Exment lên máy chủ thuê (Xserver, Sakura Internet, v.v.) chỉ bằng cách **tải lên một tệp và mở bằng trình duyệt**. Không dùng SSH hay composer.
 
 Để tự cài bằng SSH, xem [Máy chủ thuê](/vi/install_rental).
@@ -37,7 +41,7 @@ Các bước, từ khi đặt một tệp đến khi mở màn hình cài đặt
 ## Nơi đặt Exment
 - Bản thân Exment được đặt trong thư mục **không công khai trên web** (ví dụ `exment` cạnh `public_html`; với `public_html/t721` là `exment_t721`).
 - Thư mục công khai chỉ chứa nội dung của `public` của Exment.
-- Với máy chủ chỉ cho ghi trong thư mục công khai, Exment được đặt trong `exment-app` bên trong đó, chặn truy cập web bằng `.htaccess`.
+- Với máy chủ không cho ghi ra ngoài thư mục công khai, không thể đặt Exment ở nơi an toàn, nên trình cài đặt dừng lại và cho biết lý do.
 - Tệp `.env` có khóa riêng (APP_KEY), `APP_ENV=production` và `APP_DEBUG=false`.
 
 ## Lưu ý theo máy chủ

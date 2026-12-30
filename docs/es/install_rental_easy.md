@@ -1,4 +1,8 @@
 # Instalación fácil (servidor de alquiler)
+> [!WARNING] Importante
+> **Si instaló Exment con la instalación fácil del 28/11/2026 al 30/12/2026**  
+> Según la configuración del servidor, Exment puede estar en una carpeta visible desde la web. Consulte [Comprobar dónde está Exment y moverlo](/es/installer_place). La comprobación lleva unos minutos. En el exment-installer.php actual (1.0.1 o posterior) ya está corregido.
+
 Cómo instalar Exment en un servidor de alquiler (Xserver, Sakura Internet, etc.) **subiendo un archivo y abriéndolo en el navegador**. Sin SSH ni composer.
 
 Para instalarlo usted mismo con SSH, consulte [Servidor de alquiler](/es/install_rental).
@@ -36,7 +40,7 @@ El proceso, desde colocar un archivo hasta abrir el instalador de Exment.
 ## Dónde coloca Exment
 - Exment se coloca en una carpeta **no publicada en la web** (por ejemplo `exment` junto a `public_html`; para `public_html/t721`, `exment_t721`).
 - En la carpeta publicada solo va el contenido de `public` de Exment.
-- En un servidor que solo permite escribir en la carpeta publicada, Exment va en `exment-app` dentro de ella, cerrada a la web con `.htaccess`.
+- En un servidor que no permite escribir fuera de la carpeta publicada, Exment no puede colocarse en un lugar seguro: el instalador se detiene e indica el motivo.
 - El `.env` recibe una clave propia (APP_KEY), `APP_ENV=production` y `APP_DEBUG=false`.
 
 ## Notas por servidor
