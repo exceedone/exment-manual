@@ -196,7 +196,7 @@ Aquí solo se describen las condiciones que necesitan explicación.
 El dato aparece en la vista cuando su fecha está dentro de ese intervalo.  
 
 Ejemplo: la fecha actual es el 15/1 y el valor de la condición registrado es "8"  
-![Pantalla de vista personalizada](../img/view/view_filter_day.png)
+![Pantalla de vista personalizada](../img/view/view_filter_day.webp)
 
 ##### Cuando el tipo de la columna de destino es "Usuario"
 - Coincide con el usuario con acceso  

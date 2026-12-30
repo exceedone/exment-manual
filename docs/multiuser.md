@@ -26,7 +26,7 @@ Originally, Exment was mainly intended for the following uses.
 
 For these uses, it is not a big problem if people can see who is using the system and which organizations and companies are registered. Rather, it is natural that they can see it.
 
-![Role / Authority](img/user/multi_user7.png)
+![Role / Authority](img/user/multi_user7.webp)
 
 However, for the following uses, **"being able to get the information of other users"** can be a problem.
 
@@ -35,7 +35,7 @@ However, for the following uses, **"being able to get the information of other u
 
 For such uses, **being able to view and get the user information and the company / organization information outside each user's own company can sometimes be a problem.**
   
-![Role / Authority](img/user/multi_user8.png)
+![Role / Authority](img/user/multi_user8.webp)
 
 As an example, suppose Exment is configured as follows.
 

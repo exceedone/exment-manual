@@ -44,7 +44,7 @@ Khi nhấp vào biểu tượng [Tìm kiếm dữ liệu liên quan], "Tìm ki�
 ### Tìm kiếm dữ liệu liên quan
 Tìm kiếm dữ liệu liên quan là chức năng tìm các dữ liệu gắn với một dữ liệu nào đó.  
 Ví dụ, khi có bảng "Khách hàng", có lúc bạn muốn xem danh sách dữ liệu "Hợp đồng" gắn với khách hàng đó.  
-![Tìm kiếm 6](../img/search/search6.png)  
+![Tìm kiếm 6](../img/search/search6.webp)  
 Khi đó, dùng "Tìm kiếm dữ liệu liên quan" này, bạn có thể xem danh sách dữ liệu hợp đồng gắn với khách hàng.  
 
 Tìm kiếm dữ liệu liên quan được thực hiện trong các trường hợp sau.  

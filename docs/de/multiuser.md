@@ -13,7 +13,7 @@ Ursprünglich war Exment vor allem für folgende Zwecke gedacht.
 
 Bei diesen Zwecken ist es kein großes Problem, wenn man sieht, wer das System nutzt und welche Organisationen und Unternehmen registriert sind. Es ist sogar natürlicher, wenn man es sieht.  
 
-![Rollen und Berechtigungen](../img/user/multi_user7.png)
+![Rollen und Berechtigungen](../img/user/multi_user7.webp)
 
 Bei den folgenden Zwecken kann es aber zum Problem werden, dass **„die Daten anderer Benutzer abgerufen werden können“**.  
 
@@ -22,7 +22,7 @@ Bei den folgenden Zwecken kann es aber zum Problem werden, dass **„die Daten a
 
 Bei solchen Zwecken **kann es zum Problem werden, dass ein Benutzer die Daten von Benutzern, Unternehmen und Organisationen außerhalb seines eigenen Unternehmens ansehen und abrufen kann.**  
   
-![Rollen und Berechtigungen](../img/user/multi_user8.png)
+![Rollen und Berechtigungen](../img/user/multi_user8.webp)
 
 Nehmen wir als Beispiel an, Exment ist wie folgt aufgebaut.  
 

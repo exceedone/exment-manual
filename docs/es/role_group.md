@@ -45,7 +45,7 @@ Es el grupo para los usuarios que no entran en ninguno de los anteriores.
 
 ## Estructura de datos del grupo de roles
 Un grupo de roles está formado por 2 partes: "(1) Configuración de permisos" y "(2) Usuarios y organizaciones".
-![Roles y permisos](../img/role/role_group1.png)
+![Roles y permisos](../img/role/role_group1.webp)
 
 ### (1) Configuración de permisos
 Un permiso decide si en Exment se puede hacer o no una operación.  

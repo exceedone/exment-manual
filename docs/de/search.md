@@ -44,7 +44,7 @@ Mit einem Klick auf das Symbol [Verknüpfte Daten suchen] wird die Suche „Verk
 ### Verknüpfte Daten suchen
 Diese Funktion sucht die Daten, die mit bestimmten Daten verknüpft sind.  
 Wenn es zum Beispiel eine Tabelle „Kunde“ gibt, möchten Sie vielleicht die Liste der „Verträge“ sehen, die mit diesem Kunden verknüpft sind.  
-![Suche 6](../img/search/search6.png)  
+![Suche 6](../img/search/search6.webp)  
 Mit „Verknüpfte Daten suchen“ sehen Sie dann die Vertragsdaten, die mit dem Kunden verknüpft sind, als Liste.  
 
 „Verknüpfte Daten suchen“ wird in den folgenden Fällen ausgeführt.  

@@ -20,7 +20,7 @@ Es, entre los usuarios, una persona que puede iniciar sesión en Exment.
 Como la información del usuario lleva una contraseña, puede iniciar sesión desde la pantalla de inicio de sesión de Exment y registrar datos, consultarlos, etc.  
 
 #### Procedimiento de configuración de usuarios y usuarios con acceso
-![Pantalla de usuarios](../img/user/user_loginuser_flow.png)
+![Pantalla de usuarios](../img/user/user_loginuser_flow.webp)
 El flujo hasta poder iniciar sesión en Exment es el de la figura de arriba.  
 (1) En la pantalla de gestión de usuarios, registre el código de usuario, el nombre de usuario y la dirección de correo electrónico del usuario.  
 (2) En la pantalla de gestión de usuarios con acceso, configure la contraseña del usuario registrado en (1).  
@@ -157,7 +157,7 @@ Después, haga clic en "Exportar".
 
 - Se exportan la información de los usuarios registrados y la información de acceso de esos usuarios.
 
-![Pantalla de usuarios con acceso](../img/user/loginuser_import_export1.png)  
+![Pantalla de usuarios con acceso](../img/user/loginuser_import_export1.webp)  
 
 #### Contenido de cada columna
 - id  

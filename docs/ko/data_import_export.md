@@ -65,7 +65,7 @@
     ※ 댓글의 출력은 보기 위한 것입니다. 가져올 때 "comment" 시트(파일)는 가져오지 않습니다.
 
 - ［CSV］ 또는 ［Excel］ 버튼을 클릭하면 데이터가 파일로 다운로드됩니다.  
-![내보내기 파일](../img/data/data_export3.png)
+![내보내기 파일](../img/data/data_export3.webp)
 
 ### 출력 항목 목록
 ##### ID  
@@ -90,24 +90,24 @@
 - 관계 설정의 "1:n"의 "1"로 등록한 테이블에서 데이터 내보내기를 하면, **관계된 "n"의 데이터 목록도 동시에 내보내집니다.**  
 
 예: "계약 정보"를 1, "계약 명세 정보"를 n으로 하여 관계 설정을 저장한 경우  
-![1:n 관계](../img/data/data_export4.png)  
+![1:n 관계](../img/data/data_export4.webp)  
 - "계약 정보" 화면에서 데이터 내보내기를 실행한 경우(※ 그림의 "고객"은 테스트 데이터입니다)  
 ![1:n 관계](../img/data/data_export5.png)  
 - "계약 정보"와 "계약 명세 정보"의 데이터가 둘 다 출력됩니다.
-![1:n 관계](../img/data/data_export6.png)  
-![1:n 관계](../img/data/data_export7.png)  
+![1:n 관계](../img/data/data_export6.webp)  
+![1:n 관계](../img/data/data_export7.webp)  
 - "n"의 데이터 목록의 "상위 데이터 ID", "상위 데이터 테이블 이름"에는 관계 대상인 부모 테이블의 ID, 테이블 이름이 출력됩니다.
 
 ### n:n 관계의 내보내기
 - 관계 설정의 "n:n"의 기준이 되는 n으로 등록한 테이블에서 데이터 내보내기를 하면, **관계 대상인 "n"과의 관련 정보도 동시에 내보내집니다.**  
 
 예: "조직 정보"와 "사용자 정보"를 n:n으로 하여 관계 설정을 저장한 경우  
-![n:n 관계](../img/data/data_export8.png)  
+![n:n 관계](../img/data/data_export8.webp)  
 - "조직 정보" 화면에서 데이터 내보내기를 실행한 경우,  
 ![n:n 관계](../img/data/data_export9.png)  
 - "조직 정보"의 데이터가 출력됩니다. 또한 "사용자 정보"와 "조직 정보"를 관련짓는 데이터도 출력됩니다.
-![n:n 관계](../img/data/data_export10.png)  
-![n:n 관계](../img/data/data_export11.png)  
+![n:n 관계](../img/data/data_export10.webp)  
+![n:n 관계](../img/data/data_export11.webp)  
 - "parent_id"에는 부모가 되는 조직 정보의 ID, "child_id"에는 자식이 되는 사용자 정보의 ID가 나옵니다.  
 
 
@@ -132,10 +132,10 @@
 3. 그다음 데이터를 내보내면 출력 값이 id 대신 고른 사용자 정의 열의 값이 됩니다. 
 
 ※ 보통 때
-![데이터 화면](../img/data/data_import_column2.png)  
+![데이터 화면](../img/data/data_import_column2.webp)  
   
 ※ "내보내기 시 키 열"을 지정했을 때
-![데이터 화면](../img/data/data_import_column3.png)  
+![데이터 화면](../img/data/data_import_column3.webp)  
 
 #### "선택 (테이블에서)", "사용자", "조직"의 경우
 1. 그 열의 사용자 정의 열 설정 화면을 엽니다.
@@ -146,10 +146,10 @@
 3. 그다음 참조하는 쪽의 테이블에서 데이터를 내보내면 출력 값이 id 대신 고른 사용자 정의 열의 값이 됩니다. 
 
 ※ 보통 때
-![데이터 화면](../img/data/data_export_column2.png)  
+![데이터 화면](../img/data/data_export_column2.webp)  
   
 ※ "내보내기 시 키 열"을 지정했을 때
-![데이터 화면](../img/data/data_export_column3.png)  
+![데이터 화면](../img/data/data_export_column3.webp)  
 
 
 
@@ -179,7 +179,7 @@
     지금 열려 있는 페이지의 데이터 목록을 출력합니다.
 
 - ［CSV］ 또는 ［Excel］ 버튼을 클릭하면 데이터가 파일로 다운로드됩니다. 지금 표시하고 있는 뷰의 항목이 그대로 출력됩니다.  
-![내보내기 파일](../img/data/data_viewexport2.png)
+![내보내기 파일](../img/data/data_viewexport2.webp)
 
 
 
@@ -221,7 +221,7 @@
 ![데이터 화면](../img/data/data_import1.png)  
 
 - 데이터 가져오기용 CSV 또는 Excel 파일이 다운로드됩니다. CSV가 zip 파일로 묶여 있으면 압축을 풀고 테이블 이름의 CSV(예: `customer.csv`)를 엽니다.  
-![데이터 화면](../img/data/data_import2.png)  
+![데이터 화면](../img/data/data_import2.webp)  
 ※ 파일의 형식은 "내보내기"로 출력했을 때와 같습니다.  
 템플릿은 데이터가 0건인 상태로 출력됩니다.
 
@@ -241,13 +241,13 @@
 ##### 상위 데이터 ID  
 보통은 빈칸으로 둡니다.  
 가져올 테이블을 관계 설정의 "1:n"의 n으로 등록했을 때는 부모 테이블의 id를 입력하십시오.  
-![데이터 화면](../img/data/data_import11.png)  
+![데이터 화면](../img/data/data_import11.webp)  
 ※ 처음 설정에서는 부모 테이블 데이터의 ID를 지정하지만, **사용자 정의 열을 지정하여 가져올 수도 있습니다**. 자세한 내용은 "[다른 테이블 데이터의 지정 방법 변경](/ko/data_import_export?id=다른-테이블-데이터의-지정-방법-변경)"을 참고하십시오.  
 
 ##### 상위 데이터 테이블 이름  
 보통은 빈칸으로 둡니다.  
 그 테이블을 관계 설정의 "1:n"의 n으로 등록했을 때는 부모 테이블 이름(영숫자)을 입력합니다.  
-![데이터 화면](../img/data/data_import12.png)  
+![데이터 화면](../img/data/data_import12.webp)  
 
 ##### 사용자 정의 열 목록  
 사용자 정의 열로 등록할 값을 적으십시오.  
@@ -304,13 +304,13 @@
 ※ 기본 키는 가져올 때 고릅니다. 아래의 "기본 키의 종류"를 참고하십시오
 
 - 가져올 때 시스템은 가져올 데이터의 ID 열의 값을 봅니다.
-![데이터 화면](../img/data/data_import3.png)  
+![데이터 화면](../img/data/data_import3.webp)  
 
     - 가져올 데이터의 ID가 빈칸일 때는 새로 추가할 데이터로 다룹니다.
-![데이터 화면](../img/data/data_import4.png)  
+![데이터 화면](../img/data/data_import4.webp)  
 
     - 가져올 데이터의 ID에 값이 있을 때는, 이미 등록된 데이터 중에 같은 ID의 데이터가 있는지 찾습니다.  
-![데이터 화면](../img/data/data_import5.png)  
+![데이터 화면](../img/data/data_import5.webp)  
     같은 ID의 데이터가 있으면 그 데이터를 가져올 데이터의 내용으로 업데이트합니다.  
     없으면 가져올 데이터를 새로 추가합니다. 그때 ID는 가져올 데이터의 ID가 됩니다.  
 
@@ -340,7 +340,7 @@
 
 ##### 선택 (테이블에서), 사용자, 조직  
 **참조 대상 테이블의 ID**를 입력하십시오.  
-![데이터 화면](../img/data/data_import10.png)  
+![데이터 화면](../img/data/data_import10.webp)  
 ※ 처음 설정에서는 참조 대상 테이블 데이터의 ID를 지정하지만, **사용자 정의 열을 지정하여 가져올 수도 있습니다**. 자세한 내용은 "[다른 테이블 데이터의 지정 방법 변경](/ko/data_import_export?id=다른-테이블-데이터의-지정-방법-변경)"을 참고하십시오.  
 
 ##### YES/NO  
@@ -366,13 +366,13 @@
 ![데이터 화면](../img/data/data_import13.png)
 
 3. 그다음 자식 테이블에서 가져오기용 Excel 파일을 다운로드합니다. "##setting##" 시트에 자식 테이블 이름, "parent_id", 지정한 부모 테이블의 사용자 정의 열 이름이 출력되어 있습니다.  
-![데이터 화면](../img/data/data_import14.png)  
+![데이터 화면](../img/data/data_import14.webp)  
 
 4. 이 시트의 내용은 바꾸지 말고, 자식 테이블의 시트에 가져올 데이터를 적으십시오.  
 그때 "parent_id" 열에는 **가져오기 시 키 열**로 등록한 사용자 정의 열의 값을 적습니다.  
 아래 예에서는 부모 테이블 "계약 정보"의 "계약 코드" 값을 입력합니다.
-![데이터 화면](../img/data/data_import15.png)  
-![데이터 화면](../img/data/data_import16.png)  
+![데이터 화면](../img/data/data_import15.webp)  
+![데이터 화면](../img/data/data_import16.webp)  
 
 5. 그다음 가져오기를 실행합니다.
 
@@ -384,13 +384,13 @@
 ![데이터 화면](../img/data/data_import17.png)
 
 3. 그다음 참조하는 쪽의 테이블에서 가져오기용 Excel 파일을 다운로드합니다. "##setting##" 시트에 참조하는 쪽의 테이블 이름, "value." + 참조하는 쪽의 사용자 정의 열 이름, 참조 대상의 사용자 정의 열 이름이 출력되어 있습니다.  
-![데이터 화면](../img/data/data_import18.png)  
+![데이터 화면](../img/data/data_import18.webp)  
 
 4. 이 시트의 내용은 바꾸지 말고, 참조하는 쪽 테이블의 시트에 가져올 데이터를 적으십시오.  
 그때 참조하는 쪽의 사용자 정의 열에는 **가져오기 시 키 열**로 등록한, 참조 대상의 사용자 정의 열 값을 적습니다.  
 아래 예에서는 참조 대상 테이블 "고객 마스터"의 "고객 코드" 값을 입력합니다.
-![데이터 화면](../img/data/data_import19.png)  
-![데이터 화면](../img/data/data_import20.png)  
+![데이터 화면](../img/data/data_import19.webp)  
+![데이터 화면](../img/data/data_import20.webp)  
 
 5. 그다음 가져오기를 실행합니다.
 

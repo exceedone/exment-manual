@@ -20,7 +20,7 @@ Là người, trong số các người dùng, đăng nhập được vào Exment
 Vì thông tin người dùng có mật khẩu, người này có thể đăng nhập từ màn hình đăng nhập của Exment và đăng ký, tham chiếu dữ liệu, v.v.  
 
 #### Trình tự thiết lập người dùng và người dùng đăng nhập
-![Màn hình người dùng](../img/user/user_loginuser_flow.png)
+![Màn hình người dùng](../img/user/user_loginuser_flow.webp)
 Các bước cho đến khi đăng nhập được vào Exment như hình trên.  
 ① Trên màn hình quản lý người dùng, đăng ký mã người dùng, tên người dùng và địa chỉ email của người dùng.  
 ② Trên màn hình quản lý người dùng đăng nhập, thiết lập mật khẩu cho người dùng đã đăng ký ở ①.  
@@ -157,7 +157,7 @@ Sau đó, nhấp vào "Xuất".
 
 - Thông tin người dùng đã đăng ký và thông tin người dùng đăng nhập của các người dùng đó được xuất ra.
 
-![Màn hình người dùng đăng nhập](../img/user/loginuser_import_export1.png)  
+![Màn hình người dùng đăng nhập](../img/user/loginuser_import_export1.webp)  
 
 #### Nội dung của từng cột
 - id  

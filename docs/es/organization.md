@@ -88,7 +88,7 @@ Si el usuario que ha iniciado sesión pertenece a esa organización, recibe el p
 ## Sobre la jerarquía de organizaciones
 En Exment, las organizaciones pueden tener una jerarquía de niveles superiores e inferiores, como en la figura de abajo.
 
-![Jerarquía de organizaciones](../img/organization/organization1.png)
+![Jerarquía de organizaciones](../img/organization/organization1.webp)
 
 
 ### (Para usuarios avanzados) Tipos de jerarquía

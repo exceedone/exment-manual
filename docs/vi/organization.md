@@ -88,7 +88,7 @@ Nếu người dùng đăng nhập thuộc tổ chức đó, quyền đối vớ
 ## Về phân cấp tổ chức
 Trong Exment, có thể đặt phân cấp cha và con cho tổ chức như hình dưới đây.
 
-![Phân cấp tổ chức](../img/organization/organization1.png)
+![Phân cấp tổ chức](../img/organization/organization1.webp)
 
 
 ### (Dành cho người dùng nâng cao) Các loại phân cấp

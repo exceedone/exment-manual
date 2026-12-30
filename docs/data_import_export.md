@@ -106,7 +106,7 @@ The file format is csv or xlsx (recommended).
     Note: the comment output is for reading. On import, the "comment" sheet (file) is not taken in.
 
 - Click the [CSV] or [Excel] button to download the data as a file.  
-![Export file](img/data/data_export3.png)
+![Export file](img/data/data_export3.webp)
 
 ### Output item list
 ##### ID  
@@ -131,24 +131,24 @@ The date and time the data was created, updated and deleted are each output.
 - When you export data on a table registered as the "1" of a "1:n" relation setting, **the data list of the related "n" is exported at the same time.**  
 
 Example: a relation setting is saved with "Contract information" as 1 and "Contract detail information" as n  
-![1:n relation](img/data/data_export4.png)  
+![1:n relation](img/data/data_export4.webp)  
 - When the data export is run on the "Contract information" screen (note: the "customers" in the image are test data)  
 ![The [Import/Export] button on the list of contracts](img/data/data_export5.png)  
 - The data of both "Contract information" and "Contract detail information" is output.
-![1:n relation](img/data/data_export6.png)  
-![1:n relation](img/data/data_export7.png)  
+![1:n relation](img/data/data_export6.webp)  
+![1:n relation](img/data/data_export7.webp)  
 - "Parent Data ID" and "Parent Data Table Name" of the "n" data list hold the ID and the table name of the related parent table.
 
 ### Export n: n relation
 - When you export data on a table registered as the original n of an "n:n" relation setting, **the link information with the related "n" is exported at the same time.**  
 
 Example: a relation setting is saved with "Organization information" and "User information" as n:n  
-![n:n relation](img/data/data_export8.png)  
+![n:n relation](img/data/data_export8.webp)  
 - When the data export is run on the "Organization information" screen,  
 ![The [Import/Export] button on the list of organizations](img/data/data_export9.png)  
 - the data of "Organization information" is output. In addition, the data that links "User information" and "Organization information" is output.
-![n:n relation](img/data/data_export10.png)  
-![n:n relation](img/data/data_export11.png)  
+![n:n relation](img/data/data_export10.webp)  
+![n:n relation](img/data/data_export11.webp)  
 - "parent_id" holds the ID of the parent organization information, and "child_id" the ID of the child user information.  
 
 
@@ -174,10 +174,10 @@ The steps are written below.
 3. When you export data after that, the output value is the value of the selected custom column instead of the id. 
 
 Usually:
-![Data screen](img/data/data_import_column2.png)  
+![Data screen](img/data/data_import_column2.webp)  
   
 With "Key column when exporting" specified:
-![Data screen](img/data/data_import_column3.png)  
+![Data screen](img/data/data_import_column3.webp)  
 
 #### For "Select (From Table)", "User" and "Organization"
 1. Open the custom column setting screen of that column.
@@ -188,10 +188,10 @@ With "Key column when exporting" specified:
 3. When you export data on the referring table after that, the output value is the value of the selected custom column instead of the id. 
 
 Usually:
-![Data screen](img/data/data_export_column2.png)  
+![Data screen](img/data/data_export_column2.webp)  
   
 With "Key column when exporting" specified:
-![Data screen](img/data/data_export_column3.png)  
+![Data screen](img/data/data_export_column3.webp)  
 
 
 
@@ -221,7 +221,7 @@ The file format is csv or xlsx (recommended).
     Outputs the data list of the page now open.
 
 - Click the [CSV] or [Excel] button to download the data as a file. The items of the view now shown are output as they are.  
-![Export file](img/data/data_viewexport2.png)
+![Export file](img/data/data_viewexport2.webp)
 
 
 
@@ -256,7 +256,7 @@ Output the template file for taking data in.
 ![Data screen](img/data/data_import1.png)  
 
 - The CSV or Excel file for taking data in is downloaded. If the CSV comes in a zip file, extract it and open the CSV with the name of the table (for example `customer.csv`).  
-![Data screen](img/data/data_import2.png)  
+![Data screen](img/data/data_import2.webp)  
 Note: the file format is the same as when output with "Export".  
 The template is output with 0 records.
 
@@ -276,13 +276,13 @@ When you do not need to decide it, leave it blank. The system enters a value aut
 ##### Parent Data ID  
 Usually, leave it blank.  
 When the table to import is registered as the n of a "1:n" relation setting, enter the id of the parent table.  
-![Data screen](img/data/data_import11.png)  
+![Data screen](img/data/data_import11.webp)  
 Note: by default the ID of the data of the parent table is specified, but **a custom column can also be specified for the import**. See "[Changing the method of specifying parent table data](#changing-the-method-of-specifying-parent-table-data)" for details.  
 
 ##### Parent Data Table Name  
 Usually, leave it blank.  
 When that table is registered as the n of a "1:n" relation setting, enter the parent table name (alphanumeric).  
-![Data screen](img/data/data_import12.png)  
+![Data screen](img/data/data_import12.webp)  
 
 ##### Custom columns  
 Write the values to register as custom columns.  
@@ -346,13 +346,13 @@ This is how it is judged.
 Note: the primary key is selected at import. See "Primary key type" below.
 
 - On import, the system looks at the value of the ID column of the import data.
-![Data screen](img/data/data_import3.png)  
+![Data screen](img/data/data_import3.webp)  
 
     - When the ID of the import data is blank, it is treated as data to add newly.
-![Data screen](img/data/data_import4.png)  
+![Data screen](img/data/data_import4.webp)  
 
     - When the ID of the import data has a value, the system looks for data with the same ID among the data already registered.  
-![Data screen](img/data/data_import5.png)  
+![Data screen](img/data/data_import5.webp)  
     If there is data with the same ID, that data is updated with the contents of the import data.  
     If there is none, the import data is added newly. Its ID is then the ID of the import data.  
 
@@ -382,7 +382,7 @@ Enter the "value" registered in the database, or the "label" shown on the screen
 
 ##### Select (From Table), User, Organization  
 Enter the **ID of the referenced table**.  
-![Data screen](img/data/data_import10.png)  
+![Data screen](img/data/data_import10.webp)  
 Note: by default the ID of the data of the referenced table is specified, but **a custom column can also be specified for the import**. See "[Changing the method of specifying parent table data](#changing-the-method-of-specifying-parent-table-data)" for details.  
 
 ##### YES/NO  
@@ -409,13 +409,13 @@ Note: only columns specified as "Index Enabled" (search index) in the custom col
 ![Data screen](img/data/data_import13.png)
 
 3. After that, download the Excel file for import on the child table. The "##setting##" sheet holds the child table name, "parent_id", and the custom column name of the parent table you specified.  
-![Data screen](img/data/data_import14.png)  
+![Data screen](img/data/data_import14.webp)  
 
 4. Without changing the contents of this sheet, write the import data in the sheet of the child table.  
 In the "parent_id" column, write the value of the custom column registered in **Key column when importing**.  
 In the example below, the value of "Contract code" of the parent table "Contract information" is entered.
-![Data screen](img/data/data_import15.png)  
-![Data screen](img/data/data_import16.png)  
+![Data screen](img/data/data_import15.webp)  
+![Data screen](img/data/data_import16.webp)  
 
 5. After that, run the import.
 
@@ -427,13 +427,13 @@ Note: only columns specified as "Index Enabled" (search index) in the custom col
 ![Data screen](img/data/data_import17.png)
 
 3. After that, download the Excel file for import on the referring table. The "##setting##" sheet holds the referring table name, "value." + the custom column name of the referring table, and the custom column name of the referenced table.  
-![Data screen](img/data/data_import18.png)  
+![Data screen](img/data/data_import18.webp)  
 
 4. Without changing the contents of this sheet, write the import data in the sheet of the referring table.  
 In the custom column of the referring table, write the value of the custom column of the referenced table registered in **Key column when importing**.  
 In the example below, the value of "Customer code" of the referenced table "Customer master" is entered.
-![Data screen](img/data/data_import19.png)  
-![Data screen](img/data/data_import20.png)  
+![Data screen](img/data/data_import19.webp)  
+![Data screen](img/data/data_import20.webp)  
 
 5. After that, run the import.
 

@@ -65,7 +65,7 @@ Die Dateiformate sind csv und xlsx (empfohlen).
     ※ Die Ausgabe der Kommentare dient zum Ansehen. Beim Import wird das Blatt (die Datei) „comment“ nicht eingelesen.
 
 - Mit einem Klick auf die Schaltfläche [CSV] oder [Excel] werden die Daten als Datei heruntergeladen.  
-![Exportdatei](../img/data/data_export3.png)
+![Exportdatei](../img/data/data_export3.webp)
 
 ### Liste der ausgegebenen Felder
 ##### ID  
@@ -90,24 +90,24 @@ Es werden jeweils der Zeitpunkt der Erstellung, der Aktualisierung und der Lösc
 - Wenn Sie den Datenexport in einer Tabelle ausführen, die in den Relationseinstellungen als „1“ von „1:n“ eingetragen ist, **wird auch die Datenliste der verknüpften „n“-Tabelle gleichzeitig exportiert.**  
 
 Beispiel: Die Relationseinstellung ist mit „Vertragsinformationen“ als 1 und „Vertragspositionen“ als n gespeichert  
-![1:n-Relation](../img/data/data_export4.png)  
+![1:n-Relation](../img/data/data_export4.webp)  
 - Wenn Sie im Bildschirm „Vertragsinformationen“ den Datenexport ausführen (※ „Kunde“ im Bild sind Testdaten)  
 ![1:n-Relation](../img/data/data_export5.png)  
 - werden die Daten von „Vertragsinformationen“ und von „Vertragspositionen“ beide ausgegeben.
-![1:n-Relation](../img/data/data_export6.png)  
-![1:n-Relation](../img/data/data_export7.png)  
+![1:n-Relation](../img/data/data_export6.webp)  
+![1:n-Relation](../img/data/data_export7.webp)  
 - In „ID der übergeordneten Daten“ und „Tabellenname der übergeordneten Daten“ der „n“-Datenliste stehen die ID und der Tabellenname der verknüpften übergeordneten Tabelle.
 
 ### Export bei einer n:n-Relation
 - Wenn Sie den Datenexport in einer Tabelle ausführen, die in den Relationseinstellungen als Ausgangs-n von „n:n“ eingetragen ist, **werden auch die Verknüpfungsinformationen zur verknüpften „n“-Tabelle gleichzeitig exportiert.**  
 
 Beispiel: Die Relationseinstellung ist mit „Organisationsinformationen“ und „Benutzerinformationen“ als n:n gespeichert  
-![n:n-Relation](../img/data/data_export8.png)  
+![n:n-Relation](../img/data/data_export8.webp)  
 - Wenn Sie im Bildschirm „Organisationsinformationen“ den Datenexport ausführen,  
 ![n:n-Relation](../img/data/data_export9.png)  
 - werden die Daten von „Organisationsinformationen“ ausgegeben. Außerdem werden die Daten ausgegeben, die „Benutzerinformationen“ und „Organisationsinformationen“ verknüpfen.
-![n:n-Relation](../img/data/data_export10.png)  
-![n:n-Relation](../img/data/data_export11.png)  
+![n:n-Relation](../img/data/data_export10.webp)  
+![n:n-Relation](../img/data/data_export11.webp)  
 - In „parent_id“ steht die ID der übergeordneten Organisationsinformationen, in „child_id“ die ID der untergeordneten Benutzerinformationen.  
 
 
@@ -132,10 +132,10 @@ Die Schritte dazu stehen unten.
 3. Wenn Sie danach Daten exportieren, ist der Ausgabewert statt der id der Wert der gewählten benutzerdefinierten Spalte. 
 
 ※ Normal
-![Datenbildschirm](../img/data/data_import_column2.png)  
+![Datenbildschirm](../img/data/data_import_column2.webp)  
   
 ※ Mit „Schlüsselspalte beim Export“
-![Datenbildschirm](../img/data/data_import_column3.png)  
+![Datenbildschirm](../img/data/data_import_column3.webp)  
 
 #### Bei „Auswahl (aus Tabelle)“, „Benutzer“, „Organisation“
 1. Öffnen Sie den Bildschirm der Einstellungen dieser benutzerdefinierten Spalte.
@@ -146,10 +146,10 @@ Die Schritte dazu stehen unten.
 3. Wenn Sie danach in der referenzierenden Tabelle Daten exportieren, ist der Ausgabewert statt der id der Wert der gewählten benutzerdefinierten Spalte. 
 
 ※ Normal
-![Datenbildschirm](../img/data/data_export_column2.png)  
+![Datenbildschirm](../img/data/data_export_column2.webp)  
   
 ※ Mit „Schlüsselspalte beim Export“
-![Datenbildschirm](../img/data/data_export_column3.png)  
+![Datenbildschirm](../img/data/data_export_column3.webp)  
 
 
 
@@ -179,7 +179,7 @@ Die Dateiformate sind csv und xlsx (empfohlen).
     Gibt die Datenliste der gerade geöffneten Seite aus.
 
 - Mit einem Klick auf die Schaltfläche [CSV] oder [Excel] werden die Daten als Datei heruntergeladen. Die Felder der gerade gezeigten Ansicht werden unverändert ausgegeben.  
-![Exportdatei](../img/data/data_viewexport2.png)
+![Exportdatei](../img/data/data_viewexport2.webp)
 
 
 
@@ -221,7 +221,7 @@ Gibt die Vorlagendatei zum Einlesen von Daten aus.
 ![Datenbildschirm](../img/data/data_import1.png)  
 
 - Die CSV- oder Excel-Datei zum Einlesen von Daten wird heruntergeladen. Wenn die CSV-Datei in einer ZIP-Datei liegt, entpacken Sie diese und öffnen Sie die CSV-Datei mit dem Namen der Tabelle (zum Beispiel `customer.csv`).  
-![Datenbildschirm](../img/data/data_import2.png)  
+![Datenbildschirm](../img/data/data_import2.webp)  
 ※ Das Dateiformat ist dasselbe wie bei der Ausgabe mit „Export“.  
 Die Vorlage wird mit 0 Daten ausgegeben.
 
@@ -241,13 +241,13 @@ Wenn Sie sie nicht festlegen müssen, lassen Sie das Feld leer. Das System träg
 ##### ID der übergeordneten Daten  
 Normalerweise bleibt das Feld leer.  
 Wenn die Tabelle, in die Sie einlesen, in den Relationseinstellungen als n von „1:n“ eingetragen ist, geben Sie die id der übergeordneten Tabelle ein.  
-![Datenbildschirm](../img/data/data_import11.png)  
+![Datenbildschirm](../img/data/data_import11.webp)  
 ※ In der Anfangseinstellung geben Sie die ID der Daten der übergeordneten Tabelle an. Sie können aber **auch eine benutzerdefinierte Spalte angeben und damit einlesen**. Einzelheiten finden Sie unter „[Angabe der Daten einer anderen Tabelle ändern](/de/data_import_export?id=Angabe-der-Daten-einer-anderen-Tabelle-ändern)“.  
 
 ##### Tabellenname der übergeordneten Daten  
 Normalerweise bleibt das Feld leer.  
 Wenn die Tabelle in den Relationseinstellungen als n von „1:n“ eingetragen ist, geben Sie den Namen der übergeordneten Tabelle (alphanumerisch) ein.  
-![Datenbildschirm](../img/data/data_import12.png)  
+![Datenbildschirm](../img/data/data_import12.webp)  
 
 ##### Liste der benutzerdefinierten Spalten  
 Schreiben Sie die Werte, die als benutzerdefinierte Spalten gespeichert werden.  
@@ -304,13 +304,13 @@ Hier steht, wie das erkannt wird.
 ※ Den Primärschlüssel wählen Sie beim Einlesen. Sehen Sie unten „Arten des Primärschlüssels“
 
 - Beim Einlesen sieht das System den Wert der Spalte ID der Importdaten an.
-![Datenbildschirm](../img/data/data_import3.png)  
+![Datenbildschirm](../img/data/data_import3.webp)  
 
     - Wenn die ID der Importdaten leer ist, werden die Daten als neue Daten behandelt.
-![Datenbildschirm](../img/data/data_import4.png)  
+![Datenbildschirm](../img/data/data_import4.webp)  
 
     - Wenn die ID der Importdaten einen Wert hat, sucht das System in den schon gespeicherten Daten nach Daten mit derselben ID.  
-![Datenbildschirm](../img/data/data_import5.png)  
+![Datenbildschirm](../img/data/data_import5.webp)  
     Gibt es Daten mit derselben ID, werden diese Daten mit dem Inhalt der Importdaten aktualisiert.  
     Gibt es keine, werden die Importdaten neu hinzugefügt. Die ID ist dann die ID der Importdaten.  
 
@@ -340,7 +340,7 @@ Geben Sie den „Wert“ ein, der in der Datenbank gespeichert wird, oder die �
 
 ##### Auswahl (aus Tabelle), Benutzer, Organisation  
 Geben Sie die **ID der referenzierten Tabelle** ein.  
-![Datenbildschirm](../img/data/data_import10.png)  
+![Datenbildschirm](../img/data/data_import10.webp)  
 ※ In der Anfangseinstellung geben Sie die ID der Daten der referenzierten Tabelle an. Sie können aber **auch eine benutzerdefinierte Spalte angeben und damit einlesen**. Einzelheiten finden Sie unter „[Angabe der Daten einer anderen Tabelle ändern](/de/data_import_export?id=Angabe-der-Daten-einer-anderen-Tabelle-ändern)“.  
 
 ##### JA/NEIN  
@@ -366,13 +366,13 @@ Die Schritte dazu stehen unten.
 ![Datenbildschirm](../img/data/data_import13.png)
 
 3. Laden Sie danach in der untergeordneten Tabelle die Excel-Datei zum Einlesen herunter. Im Blatt „##setting##“ stehen der Name der untergeordneten Tabelle, „parent_id“ und der Name der angegebenen benutzerdefinierten Spalte der übergeordneten Tabelle.  
-![Datenbildschirm](../img/data/data_import14.png)  
+![Datenbildschirm](../img/data/data_import14.webp)  
 
 4. Ändern Sie den Inhalt dieses Blatts nicht. Schreiben Sie die Importdaten in das Blatt der untergeordneten Tabelle.  
 In die Spalte „parent_id“ schreiben Sie dabei den Wert der benutzerdefinierten Spalte, die als **Schlüsselspalte beim Import** eingetragen ist.  
 Im Beispiel unten geben Sie den Wert von „Vertragscode“ der übergeordneten Tabelle „Vertragsinformationen“ ein.
-![Datenbildschirm](../img/data/data_import15.png)  
-![Datenbildschirm](../img/data/data_import16.png)  
+![Datenbildschirm](../img/data/data_import15.webp)  
+![Datenbildschirm](../img/data/data_import16.webp)  
 
 5. Führen Sie danach den Import aus.
 
@@ -384,13 +384,13 @@ Im Beispiel unten geben Sie den Wert von „Vertragscode“ der übergeordneten 
 ![Datenbildschirm](../img/data/data_import17.png)
 
 3. Laden Sie danach in der referenzierenden Tabelle die Excel-Datei zum Einlesen herunter. Im Blatt „##setting##“ stehen der Name der referenzierenden Tabelle, „value.“ + Name der benutzerdefinierten Spalte der referenzierenden Tabelle und der Name der benutzerdefinierten Spalte der referenzierten Tabelle.  
-![Datenbildschirm](../img/data/data_import18.png)  
+![Datenbildschirm](../img/data/data_import18.webp)  
 
 4. Ändern Sie den Inhalt dieses Blatts nicht. Schreiben Sie die Importdaten in das Blatt der referenzierenden Tabelle.  
 In die benutzerdefinierte Spalte der referenzierenden Tabelle schreiben Sie dabei den Wert der benutzerdefinierten Spalte der referenzierten Tabelle, die als **Schlüsselspalte beim Import** eingetragen ist.  
 Im Beispiel unten geben Sie den Wert von „Kundencode“ der referenzierten Tabelle „Kundenstamm“ ein.
-![Datenbildschirm](../img/data/data_import19.png)  
-![Datenbildschirm](../img/data/data_import20.png)  
+![Datenbildschirm](../img/data/data_import19.webp)  
+![Datenbildschirm](../img/data/data_import20.webp)  
 
 5. Führen Sie danach den Import aus.
 

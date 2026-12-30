@@ -179,7 +179,7 @@ Exment 的组织、用户设置的概况。
 #### 组织的层级设置
 在 Exment 中，可以按层级管理组织。  
 
-![角色、权限](../img/organization/organization1.png)
+![角色、权限](../img/organization/organization1.webp)
 
 对组织进行[角色组设置](/zh/role_group)或数据共享时，可以指定是否包括组织层级的“上下级”“上级”“下级”。  
 设置方法请确认[组织设置](/zh/organization)。
@@ -189,11 +189,11 @@ Exment 的组织、用户设置的概况。
 #### 关于其他组织的用户、组织信息的获取范围
 把 Exment 当作公司内部门户网站使用时，即使其他用户能看到“哪些用户在使用”“登记了哪些组织、哪些公司”，也不会成为大问题。
 
-![角色、权限](../img/user/multi_user7.png)
+![角色、权限](../img/user/multi_user7.webp)
 
 但是，让公司外部的用户也使用 Exment 时，能够获取、查看其他公司的用户信息，有时会成为问题。
 
-![角色、权限](../img/user/multi_user8.png)
+![角色、权限](../img/user/multi_user8.webp)
 
   
 进行[面向外部门户网站的设置](/zh/multiuser)后，可以限制获取、查看其他公司的用户信息。

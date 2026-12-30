@@ -443,12 +443,12 @@ This setting decides from which columns' values the text (heading) shown in the 
   
 For example, suppose there is a table called "Customer information" like the one below.  
 The customer information table has columns such as "Customer code", "Customer name", "Phone number" and "Email address".  
-![Headline display column setting](img/table/label1.png)    
+![Headline display column setting](img/table/label1.webp)    
 
 When you enter a search word in the search bar, search suggestions appear.  
 Suppose you want the suggestions shown like this.  
 "(Customer code) (Customer name)"  
-![Headline display column setting](img/table/label2.png)    
+![Headline display column setting](img/table/label2.webp)    
   
 In that case, on the extended settings screen of the custom table, register the columns you want in the heading as follows.  
 !["Customer code" and "Customer name" as the headline columns](img/table/label3.png)  
@@ -521,11 +521,11 @@ Select whether to share with the edit permission or the view permission.
 #### Sync automatic data Sharing settings When Updating
 With the first settings, when the trigger is "Updated", changing the user or organization of the target column does not remove the sharing with the user or organization that was there before; the data stays shared with them.  
 
-![Custom table screen](img/table/table_extended_share5.png)
+![Custom table screen](img/table/table_extended_share5.webp)
 
 By changing the setting, the users and organizations other than "the users and organizations in the column" and "the user who updated" can be removed from the sharing when the data is updated.
 
-![Custom table screen](img/table/table_extended_share6.png)
+![Custom table screen](img/table/table_extended_share6.webp)
 
 To do so, set "Sync automatic data Sharing settings When Updating" in the option settings to YES.
 

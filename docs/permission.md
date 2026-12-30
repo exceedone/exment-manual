@@ -230,7 +230,7 @@ When you do not use organizations, switch "Use Organization Management" to NO in
 #### Organizational hierarchy settings
 Exment can manage organizations in a hierarchy.
 
-![Roles and permissions](img/organization/organization1.png)
+![Roles and permissions](img/organization/organization1.webp)
 
 When you give a [role group](/role_group) or data sharing to an organization, you can choose whether to include the "parent and child", the "parent" or the "child" organizations.  
 See [Organization](/organization) for how to set it.
@@ -240,11 +240,11 @@ See [Organization](/organization) for how to set it.
 #### About the acquisition range of user / organization information of another organization
 When Exment is used like an in-house portal, it is not a big problem if users can see "who uses it" and "which organizations and companies are registered".
 
-![Roles and permissions](img/user/multi_user7.png)
+![Roles and permissions](img/user/multi_user7.webp)
 
 But when people outside the company also use Exment, seeing the users of other companies can be a problem.
 
-![Roles and permissions](img/user/multi_user8.png)
+![Roles and permissions](img/user/multi_user8.webp)
 
 With the [settings for external portal sites](/multiuser), you can limit getting and viewing the users of other companies.
 

@@ -196,7 +196,7 @@ Hier stehen nur die Filterbedingungen, die eine Erklärung brauchen.
 Die Daten erscheinen in der Ansicht, wenn ihr Datum in diesem Bereich liegt.  
 
 Beispiel: Das aktuelle Datum ist der 15.1., und als Wert ist „8“ gespeichert  
-![Bildschirm der benutzerdefinierten Ansicht](../img/view/view_filter_day.png)
+![Bildschirm der benutzerdefinierten Ansicht](../img/view/view_filter_day.webp)
 
 ##### Wenn der Typ der Zielspalte „Benutzer“ ist
 - Entspricht Login-Benutzer  

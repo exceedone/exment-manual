@@ -45,7 +45,7 @@
 
 ## 角色组的数据构成
 角色组由“(1)权限设置”和“(2)用户/组织”两部分构成。
-![角色与权限](../img/role/role_group1.png)
+![角色与权限](../img/role/role_group1.webp)
 
 ### (1)权限设置
 权限（permission）用来决定在 Exment 中能不能进行某项操作。  

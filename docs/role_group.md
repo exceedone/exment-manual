@@ -45,7 +45,7 @@ Note: at first it has no rights.
 
 ## Role group data structure
 A role group has two parts: "(1) Authority setting" and "(2) Users and organizations".
-![Role / Authority](img/role/role_group1.png)
+![Role / Authority](img/role/role_group1.webp)
 
 ### (1) Authority setting
 A permission decides whether an operation may be done.  
