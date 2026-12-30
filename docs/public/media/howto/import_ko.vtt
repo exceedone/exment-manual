@@ -1,36 +1,36 @@
 WEBVTT
 
-00:00:00.100 --> 00:00:03.628 line:56%
+00:00:00.100 --> 00:00:03.749 line:56%
 Excel 데이터를 한꺼번에 넣기
 
-00:00:03.778 --> 00:00:08.730 line:84% position:13% size:85% align:start
+00:00:03.899 --> 00:00:09.022 line:84% position:13% size:85% align:start
 데이터 목록에서
 "Import/Export"(가져오기·내보내기)를 누릅니다.
 
-00:00:08.880 --> 00:00:14.250 line:84% position:13% size:85% align:start
+00:00:09.172 --> 00:00:14.725 line:84% position:13% size:85% align:start
 "Export Template"의
 "Excel"을 눌러 양식을 받습니다.
 
-00:00:14.400 --> 00:00:18.995 line:84% position:13% size:85% align:start
+00:00:14.875 --> 00:00:19.549 line:84% position:13% size:85% align:start
 양식의 3행부터 한 줄에 한 건씩 씁니다.
 
-00:00:19.145 --> 00:00:23.849 line:84% position:13% size:85% align:start
+00:00:19.699 --> 00:00:24.657 line:84% position:13% size:85% align:start
 새 데이터라면 ID 열은 비워 두어도 됩니다.
 
-00:00:23.999 --> 00:00:28.644 line:84% position:13% size:85% align:start
+00:00:24.807 --> 00:00:29.633 line:84% position:13% size:85% align:start
 같은 화면으로 돌아가
 "Import"(가져오기)를 누릅니다.
 
-00:00:28.794 --> 00:00:34.345 line:84% position:13% size:85% align:start
+00:00:29.783 --> 00:00:35.579 line:84% position:13% size:85% align:start
 작성한 파일을 고릅니다. 한
 번에 5,000건까지입니다.
 
-00:00:34.495 --> 00:00:38.324 line:84% position:13% size:85% align:start
+00:00:35.729 --> 00:00:39.574 line:84% position:13% size:85% align:start
 "Submit"(전송)을 누르면 가져오기가 시작됩니다.
 
-00:00:38.474 --> 00:00:44.708 line:84% position:13% size:85% align:start
+00:00:39.724 --> 00:00:46.318 line:84% position:13% size:85% align:start
 잘못된 곳이 있으면 행 번호와 이유가
 여기에 나옵니다. 고쳐서 다시 해 보세요.
 
-00:00:44.858 --> 00:00:49.867 line:56%
+00:00:46.468 --> 00:00:51.585 line:56%
 가져온 뒤에는 건수를 확인하세요

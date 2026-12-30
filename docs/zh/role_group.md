@@ -11,10 +11,10 @@
 > 在设置角色组之前，建议先阅读 [Exment 中角色与权限的概要](/zh/permission)页面。
 
 <!-- mv:roles -->
-**观看视频（49秒）**  
+**观看视频（51秒）**  
 了解如何创建角色组，以及如何只共享一条数据。
 
-<video class="mv" muted playsinline controls preload="none" poster="/media/howto/roles_en.webp" width="1280" height="720" aria-label="角色组与权限设置" style="max-width:100%;height:auto"><source src="/media/howto/roles_x.mp4" type="video/mp4"><track kind="captions" srclang="zh" label="简体中文" src="/docs/media/howto/roles_zh.vtt" default></video>
+<video class="mv" muted playsinline controls preload="none" poster="/media/howto/roles_en.webp" width="1280" height="720" aria-label="角色组与权限设置" style="max-width:100%;height:auto"><source src="/media/howto/roles_x.mp4?v=b1" type="video/mp4"><track kind="captions" srclang="zh" label="简体中文" src="/docs/media/howto/roles_zh.vtt?v=b1" default></video>
 
 <small>语音：英语，Kokoro（合成语音），附中文字幕。画面中的数据和名称均为虚构。</small>
 <!-- /mv:roles -->

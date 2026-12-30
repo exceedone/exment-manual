@@ -13,10 +13,10 @@ Una notificación se crea decidiendo estas 3 cosas.
 
 
 <!-- mv:notifications -->
-**Ver en vídeo (51 segundos)**  
+**Ver en vídeo (53 segundos)**  
 Cree un aviso que llega a la campana cuando cambian los datos.
 
-<video class="mv" muted playsinline controls preload="none" poster="/media/howto/notifications_en.webp" width="1280" height="720" aria-label="Configuración de notificaciones y envío de correo" style="max-width:100%;height:auto"><source src="/media/howto/notifications_x.mp4" type="video/mp4"><track kind="captions" srclang="es" label="Español" src="/docs/media/howto/notifications_es.vtt" default></video>
+<video class="mv" muted playsinline controls preload="none" poster="/media/howto/notifications_en.webp" width="1280" height="720" aria-label="Configuración de notificaciones y envío de correo" style="max-width:100%;height:auto"><source src="/media/howto/notifications_x.mp4?v=b1" type="video/mp4"><track kind="captions" srclang="es" label="Español" src="/docs/media/howto/notifications_es.vtt?v=b1" default></video>
 
 <small>Voz: inglés, Kokoro (voz sintética), con subtítulos en español. Los datos y nombres son ficticios.</small>
 <!-- /mv:notifications -->

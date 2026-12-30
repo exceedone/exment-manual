@@ -5,10 +5,10 @@ Exment được dùng ở rất nhiều trang, nên tính năng mới lúc đầ
 ※Màn hình này dùng được từ Exment v7.2.1 trở đi.
 
 <!-- mv:features -->
-**Xem video (37 giây)**  
+**Xem video (38 giây)**  
 Cách chỉ bật tính năng cần dùng và chọn ai được dùng.
 
-<video class="mv" muted playsinline controls preload="none" poster="/media/howto/features_en.webp" width="1280" height="720" aria-label="Quản lý tính năng" style="max-width:100%;height:auto"><source src="/media/howto/features_x.mp4" type="video/mp4"><track kind="captions" srclang="vi" label="Tiếng Việt" src="/docs/media/howto/features_vi.vtt" default></video>
+<video class="mv" muted playsinline controls preload="none" poster="/media/howto/features_en.webp" width="1280" height="720" aria-label="Quản lý tính năng" style="max-width:100%;height:auto"><source src="/media/howto/features_x.mp4?v=b1" type="video/mp4"><track kind="captions" srclang="vi" label="Tiếng Việt" src="/docs/media/howto/features_vi.vtt?v=b1" default></video>
 
 <small>Giọng đọc: tiếng Anh, Kokoro (giọng tổng hợp), có phụ đề tiếng Việt. Dữ liệu và tên trên màn hình là giả định.</small>
 <!-- /mv:features -->

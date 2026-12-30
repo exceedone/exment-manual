@@ -13,10 +13,10 @@
 
 
 <!-- mv:notifications -->
-**동영상으로 보기(51초)**  
+**동영상으로 보기(53초)**  
 데이터가 바뀌면 오른쪽 위의 종에 알리는 알림을 만듭니다.
 
-<video class="mv" muted playsinline controls preload="none" poster="/media/howto/notifications_en.webp" width="1280" height="720" aria-label="알림·메일 전송 설정" style="max-width:100%;height:auto"><source src="/media/howto/notifications_x.mp4" type="video/mp4"><track kind="captions" srclang="ko" label="한국어" src="/docs/media/howto/notifications_ko.vtt" default></video>
+<video class="mv" muted playsinline controls preload="none" poster="/media/howto/notifications_en.webp" width="1280" height="720" aria-label="알림·메일 전송 설정" style="max-width:100%;height:auto"><source src="/media/howto/notifications_x.mp4?v=b1" type="video/mp4"><track kind="captions" srclang="ko" label="한국어" src="/docs/media/howto/notifications_ko.vtt?v=b1" default></video>
 
 <small>음성: 영어, Kokoro(합성 음성), 한국어 자막. 화면의 데이터와 이름은 가상입니다.</small>
 <!-- /mv:notifications -->

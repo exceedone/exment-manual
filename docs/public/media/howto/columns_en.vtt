@@ -1,37 +1,37 @@
 WEBVTT
 
-00:00:00.500 --> 00:00:04.107
+00:00:00.500 --> 00:00:04.349
 Add a column
 
-00:00:05.107 --> 00:00:07.086
+00:00:05.349 --> 00:00:07.330
 In the data list, click the gear.
 
-00:00:09.286 --> 00:00:11.130
+00:00:09.530 --> 00:00:11.386
 Choose Column Detail Setting.
 
-00:00:13.330 --> 00:00:15.825
+00:00:13.586 --> 00:00:16.257
 You see the columns you have now.
 Click New.
 
-00:00:18.025 --> 00:00:22.640
+00:00:18.457 --> 00:00:23.286
 Column Name: letters and numbers.
 Column View Name is what people see.
 
-00:00:24.640 --> 00:00:28.465
+00:00:25.286 --> 00:00:29.358
 Choose the Column Type.
 Name and type cannot be changed later.
 
-00:00:30.665 --> 00:00:33.599
+00:00:31.558 --> 00:00:34.627
 For a Select column,
 write one choice per line.
 
-00:00:35.799 --> 00:00:39.598
+00:00:36.827 --> 00:00:40.904
 To use it in search or view filters,
 turn on the search index.
 
-00:00:41.798 --> 00:00:44.197
+00:00:43.104 --> 00:00:45.608
 Save, and the new column
 is in the list.
 
-00:00:46.397 --> 00:00:49.009
+00:00:47.808 --> 00:00:50.599
 Next, tidy up the form

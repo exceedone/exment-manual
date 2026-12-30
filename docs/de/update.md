@@ -3,10 +3,10 @@ Dies sind die Schritte, um Exment auf eine neue Version zu bringen.
 Was sich in welcher Version geändert hat, steht in den [Versionshinweisen](/release_note) (Englisch).
 
 <!-- mv:update -->
-**Als Video ansehen (67 Sekunden)**  
+**Als Video ansehen (69 Sekunden)**  
 Der Ablauf eines Updates: zuerst sichern, am Ende Version und Datensätze prüfen.
 
-<video class="mv" muted playsinline controls preload="none" poster="/media/howto/update_en.webp" width="1280" height="720" aria-label="Aktualisierung" style="max-width:100%;height:auto"><source src="/media/howto/update_x.mp4" type="video/mp4"><track kind="captions" srclang="de" label="Deutsch" src="/docs/media/howto/update_de.vtt" default></video>
+<video class="mv" muted playsinline controls preload="none" poster="/media/howto/update_en.webp" width="1280" height="720" aria-label="Aktualisierung" style="max-width:100%;height:auto"><source src="/media/howto/update_x.mp4?v=b1" type="video/mp4"><track kind="captions" srclang="de" label="Deutsch" src="/docs/media/howto/update_de.vtt?v=b1" default></video>
 
 <small>Sprache: Englisch, Kokoro (synthetische Stimme), mit deutschen Untertiteln. Daten und Namen sind fiktiv.</small>
 <!-- /mv:update -->

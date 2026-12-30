@@ -6,10 +6,10 @@ Benutzer erstellen selbst API-Schlüssel. Damit rufen Programme oder eine KI die
 ※OAuth-Zugriffstoken ([API-Einstellungen](/de/api)) funktionieren wie bisher.
 
 <!-- mv:api_keys -->
-**Als Video ansehen (82 Sekunden)**  
+**Als Video ansehen (86 Sekunden)**  
 So erstellen Sie einen API-Schlüssel und lassen eine KI Ihre Daten in Exment lesen.
 
-<video class="mv" muted playsinline controls preload="none" poster="/media/howto/api_keys_en.webp" width="1280" height="720" aria-label="API-Schlüssel" style="max-width:100%;height:auto"><source src="/media/howto/api_keys_x.mp4" type="video/mp4"><track kind="captions" srclang="de" label="Deutsch" src="/docs/media/howto/api_keys_de.vtt" default></video>
+<video class="mv" muted playsinline controls preload="none" poster="/media/howto/api_keys_en.webp" width="1280" height="720" aria-label="API-Schlüssel" style="max-width:100%;height:auto"><source src="/media/howto/api_keys_x.mp4?v=b1" type="video/mp4"><track kind="captions" srclang="de" label="Deutsch" src="/docs/media/howto/api_keys_de.vtt?v=b1" default></video>
 
 <small>Sprache: Englisch, Kokoro (synthetische Stimme), mit deutschen Untertiteln. Daten und Namen sind fiktiv.</small>
 <!-- /mv:api_keys -->

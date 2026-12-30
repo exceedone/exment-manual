@@ -12,10 +12,10 @@ Trang này giải thích màn hình dùng để xuất dữ liệu của bảng 
 | Đưa lượng lớn dữ liệu vào cùng lúc bằng lệnh | [Nạp hàng loạt dữ liệu lớn](/vi/data_bulk_insert) |
 
 <!-- mv:import -->
-**Xem video (50 giây)**  
+**Xem video (52 giây)**  
 Từ khi điền vào mẫu đến khi nhập trên màn hình.
 
-<video class="mv" muted playsinline controls preload="none" poster="/media/howto/import_en.webp" width="1280" height="720" aria-label="Nhập / xuất dữ liệu" style="max-width:100%;height:auto"><source src="/media/howto/import_x.mp4" type="video/mp4"><track kind="captions" srclang="vi" label="Tiếng Việt" src="/docs/media/howto/import_vi.vtt" default></video>
+<video class="mv" muted playsinline controls preload="none" poster="/media/howto/import_en.webp" width="1280" height="720" aria-label="Nhập / xuất dữ liệu" style="max-width:100%;height:auto"><source src="/media/howto/import_x.mp4?v=b1" type="video/mp4"><track kind="captions" srclang="vi" label="Tiếng Việt" src="/docs/media/howto/import_vi.vtt?v=b1" default></video>
 
 <small>Giọng đọc: tiếng Anh, Kokoro (giọng tổng hợp), có phụ đề tiếng Việt. Dữ liệu và tên trên màn hình là giả định.</small>
 <!-- /mv:import -->

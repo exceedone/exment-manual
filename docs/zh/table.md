@@ -6,10 +6,10 @@
 - 重复检查、显示在搜索候选中的文字等使用多个列的设置：请看下面的“扩展设置”。
 
 <!-- mv:tables -->
-**观看视频（45秒）**  
+**观看视频（47秒）**  
 以“供应商”为例，了解如何创建表。
 
-<video class="mv" muted playsinline controls preload="none" poster="/media/howto/tables_en.webp" width="1280" height="720" aria-label="自定义表设置" style="max-width:100%;height:auto"><source src="/media/howto/tables_x.mp4" type="video/mp4"><track kind="captions" srclang="zh" label="简体中文" src="/docs/media/howto/tables_zh.vtt" default></video>
+<video class="mv" muted playsinline controls preload="none" poster="/media/howto/tables_en.webp" width="1280" height="720" aria-label="自定义表设置" style="max-width:100%;height:auto"><source src="/media/howto/tables_x.mp4?v=b1" type="video/mp4"><track kind="captions" srclang="zh" label="简体中文" src="/docs/media/howto/tables_zh.vtt?v=b1" default></video>
 
 <small>语音：英语，Kokoro（合成语音），附中文字幕。画面中的数据和名称均为虚构。</small>
 <!-- /mv:tables -->

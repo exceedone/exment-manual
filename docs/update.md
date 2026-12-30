@@ -4,10 +4,10 @@ See the [release notes](/release_note) for what changed in each version.
 The one command to remember is `php artisan exment:update`. For what to run on each version, see [Updating Exment](/update_vs_upgrade).
 
 <!-- mv:update -->
-**Watch the video (67 seconds)**  
+**Watch the video (69 seconds)**  
 See the order of an update: back up first, and check the version and records at the end.
 
-<video class="mv" muted playsinline controls preload="none" poster="/media/howto/update_en.webp" width="1280" height="720" aria-label="Update" style="max-width:100%;height:auto"><source src="/media/howto/update_en.mp4" type="video/mp4"><track kind="captions" srclang="en" label="English" src="/docs/media/howto/update_en.vtt"></video>
+<video class="mv" muted playsinline controls preload="none" poster="/media/howto/update_en.webp" width="1280" height="720" aria-label="Update" style="max-width:100%;height:auto"><source src="/media/howto/update_en.mp4?v=b1" type="video/mp4"><track kind="captions" srclang="en" label="English" src="/docs/media/howto/update_en.vtt?v=b1"></video>
 
 <small>Voice: Kokoro (synthetic voice). Data and names on the screens are fictional.</small>
 <!-- /mv:update -->

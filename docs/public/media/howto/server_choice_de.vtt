@@ -1,45 +1,45 @@
 WEBVTT
 
-00:00:00.100 --> 00:00:04.176 line:56%
+00:00:00.100 --> 00:00:04.350 line:56%
 Wo installieren, und womit anfangen?
 
-00:00:04.326 --> 00:00:08.547 line:84% position:13% size:85% align:start
+00:00:04.500 --> 00:00:08.841 line:84% position:13% size:85% align:start
 Wählen Sie den Ort nach Ihrem Ziel.
 
-00:00:08.697 --> 00:00:13.594 line:84% position:13% size:85% align:start
+00:00:08.991 --> 00:00:14.113 line:84% position:13% size:85% align:start
 Zum Ausprobieren: eigener PC oder Docker.
 
-00:00:13.744 --> 00:00:20.855 line:84% position:13% size:85% align:start
+00:00:14.263 --> 00:00:22.052 line:84% position:13% size:85% align:start
 Mit wenig Aufwand
 veröffentlichen: Mietserver.
 
-00:00:21.005 --> 00:00:25.584 line:84% position:13% size:85% align:start
+00:00:22.202 --> 00:00:26.956 line:84% position:13% size:85% align:start
 Auf eigenem Server: Linux
 oder Windows Server.
 
-00:00:25.734 --> 00:00:32.490 line:84% position:13% size:85% align:start
+00:00:27.106 --> 00:00:34.371 line:84% position:13% size:85% align:start
 In der Cloud: AWS oder Azure. Der
 redundante Aufbau ist für Fortgeschrittene.
 
-00:00:32.640 --> 00:00:37.170 line:84% position:13% size:85% align:start
+00:00:34.521 --> 00:00:39.276 line:84% position:13% size:85% align:start
 Dann bereiten Sie alles in
 dieser Reihenfolge vor.
 
-00:00:37.320 --> 00:00:43.473 line:84% position:13% size:85% align:start
+00:00:39.426 --> 00:00:46.166 line:84% position:13% size:85% align:start
 Zuerst der Webserver, dann composer,
 das Werkzeug für die Teile.
 
-00:00:43.623 --> 00:00:48.970 line:84% position:13% size:85% align:start
+00:00:46.316 --> 00:00:51.866 line:84% position:13% size:85% align:start
 Leere Datenbank anlegen.
 Name und Passwort notieren.
 
-00:00:49.120 --> 00:00:54.418 line:84% position:13% size:85% align:start
+00:00:52.016 --> 00:00:57.517 line:84% position:13% size:85% align:start
 Exment installieren. Die einfache
 Installation führt Sie am Bildschirm.
 
-00:00:54.568 --> 00:01:00.368 line:84% position:13% size:85% align:start
+00:00:57.667 --> 00:01:03.834 line:84% position:13% size:85% align:start
 Systemanforderungen prüfen.
 Rotes zuerst beheben.
 
-00:01:00.518 --> 00:01:07.291 line:56%
+00:01:03.984 --> 00:01:10.971 line:56%
 Weiter mit der Anleitung für Ihren Ort

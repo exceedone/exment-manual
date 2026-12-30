@@ -25,10 +25,10 @@ The overall flow is as follows.
 </figure>
 
 <!-- mv:server_docker -->
-**Watch the video (75 seconds)**  
+**Watch the video (77 seconds)**  
 See the whole flow: from setting up Docker to your first login.
 
-<video class="mv" muted playsinline controls preload="none" poster="/media/howto/server_docker_en.webp" width="1280" height="720" aria-label="Environment construction using Docker" style="max-width:100%;height:auto"><source src="/media/howto/server_docker_en.mp4" type="video/mp4"><track kind="captions" srclang="en" label="English" src="/docs/media/howto/server_docker_en.vtt"></video>
+<video class="mv" muted playsinline controls preload="none" poster="/media/howto/server_docker_en.webp" width="1280" height="720" aria-label="Environment construction using Docker" style="max-width:100%;height:auto"><source src="/media/howto/server_docker_en.mp4?v=b1" type="video/mp4"><track kind="captions" srclang="en" label="English" src="/docs/media/howto/server_docker_en.vtt?v=b1"></video>
 
 <small>Voice: Kokoro (synthetic voice). Data and names on the screens are fictional.</small>
 <!-- /mv:server_docker -->

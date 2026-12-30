@@ -12,10 +12,10 @@ Forms are made and changed by system administrators and by people who have the f
 To change a form just by placing parts, you can also use the [Studio](/studio).
 
 <!-- mv:forms -->
-**Watch the video (44 seconds)**  
+**Watch the video (46 seconds)**  
 How to change the order and place of the fields on the input screen.
 
-<video class="mv" muted playsinline controls preload="none" poster="/media/howto/forms_en.webp" width="1280" height="720" aria-label="Custom form" style="max-width:100%;height:auto"><source src="/media/howto/forms_en.mp4" type="video/mp4"><track kind="captions" srclang="en" label="English" src="/docs/media/howto/forms_en.vtt"></video>
+<video class="mv" muted playsinline controls preload="none" poster="/media/howto/forms_en.webp" width="1280" height="720" aria-label="Custom form" style="max-width:100%;height:auto"><source src="/media/howto/forms_en.mp4?v=b1" type="video/mp4"><track kind="captions" srclang="en" label="English" src="/docs/media/howto/forms_en.vtt?v=b1"></video>
 
 <small>Voice: Kokoro (synthetic voice). Data and names on the screens are fictional.</small>
 <!-- /mv:forms -->

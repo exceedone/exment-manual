@@ -11,10 +11,10 @@
 3. 输入设置项目，点击［保存］
 
 <!-- mv:views -->
-**观看视频（53秒）**  
+**观看视频（55秒）**  
 了解列表、看板、日历、甘特图和汇总的使用场合。
 
-<video class="mv" muted playsinline controls preload="none" poster="/media/howto/views_en.webp" width="1280" height="720" aria-label="自定义视图" style="max-width:100%;height:auto"><source src="/media/howto/views_x.mp4" type="video/mp4"><track kind="captions" srclang="zh" label="简体中文" src="/docs/media/howto/views_zh.vtt" default></video>
+<video class="mv" muted playsinline controls preload="none" poster="/media/howto/views_en.webp" width="1280" height="720" aria-label="自定义视图" style="max-width:100%;height:auto"><source src="/media/howto/views_x.mp4?v=b1" type="video/mp4"><track kind="captions" srclang="zh" label="简体中文" src="/docs/media/howto/views_zh.vtt?v=b1" default></video>
 
 <small>语音：英语，Kokoro（合成语音），附中文字幕。画面中的数据和名称均为虚构。</small>
 <!-- /mv:views -->

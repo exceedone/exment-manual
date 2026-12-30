@@ -8,10 +8,10 @@ Cómo instalar Exment en un servidor de alquiler (Xserver, Sakura Internet, etc.
 Para instalarlo usted mismo con SSH, consulte [Servidor de alquiler](/es/install_rental).
 
 <!-- mv:server_rental_easy -->
-**Ver en vídeo (69 segundos)**  
+**Ver en vídeo (71 segundos)**  
 El proceso, desde colocar un archivo hasta abrir el instalador de Exment.
 
-<video class="mv" muted playsinline controls preload="none" poster="/media/howto/server_rental_easy_en.webp" width="1280" height="720" aria-label="Instalación fácil (servidor de alquiler)" style="max-width:100%;height:auto"><source src="/media/howto/server_rental_easy_x.mp4" type="video/mp4"><track kind="captions" srclang="es" label="Español" src="/docs/media/howto/server_rental_easy_es.vtt" default></video>
+<video class="mv" muted playsinline controls preload="none" poster="/media/howto/server_rental_easy_en.webp" width="1280" height="720" aria-label="Instalación fácil (servidor de alquiler)" style="max-width:100%;height:auto"><source src="/media/howto/server_rental_easy_x.mp4?v=b1" type="video/mp4"><track kind="captions" srclang="es" label="Español" src="/docs/media/howto/server_rental_easy_es.vtt?v=b1" default></video>
 
 <small>Voz: inglés, Kokoro (voz sintética), con subtítulos en español. Los datos y nombres son ficticios.</small>
 <!-- /mv:server_rental_easy -->

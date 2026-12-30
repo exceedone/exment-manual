@@ -3,10 +3,10 @@
 Quản trị viên cần thực hiện [thiết lập workflow](/vi/workflow_setting) từ trước.
 
 <!-- mv:workflow -->
-**Xem video (57 giây)**  
+**Xem video (59 giây)**  
 Ví dụ yêu cầu chi phí: thao tác của người gửi và người phê duyệt.
 
-<video class="mv" muted playsinline controls preload="none" poster="/media/howto/workflow_en.webp" width="1280" height="720" aria-label="Thực hiện workflow" style="max-width:100%;height:auto"><source src="/media/howto/workflow_x.mp4" type="video/mp4"><track kind="captions" srclang="vi" label="Tiếng Việt" src="/docs/media/howto/workflow_vi.vtt" default></video>
+<video class="mv" muted playsinline controls preload="none" poster="/media/howto/workflow_en.webp" width="1280" height="720" aria-label="Thực hiện workflow" style="max-width:100%;height:auto"><source src="/media/howto/workflow_x.mp4?v=b1" type="video/mp4"><track kind="captions" srclang="vi" label="Tiếng Việt" src="/docs/media/howto/workflow_vi.vtt?v=b1" default></video>
 
 <small>Giọng đọc: tiếng Anh, Kokoro (giọng tổng hợp), có phụ đề tiếng Việt. Dữ liệu và tên trên màn hình là giả định.</small>
 <!-- /mv:workflow -->

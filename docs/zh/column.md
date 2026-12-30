@@ -8,10 +8,10 @@
 > **初次使用的用户**：[下面的示例](?id=example-status-column)使用前面页面中创建的“客户”表。如果还没有创建，请先看[示例：创建客户表](/zh/table?id=example-customer-table)。
 
 <!-- mv:columns -->
-**观看视频（51秒）**  
+**观看视频（53秒）**  
 在“客户”表中添加一个选项列。
 
-<video class="mv" muted playsinline controls preload="none" poster="/media/howto/columns_en.webp" width="1280" height="720" aria-label="自定义列管理" style="max-width:100%;height:auto"><source src="/media/howto/columns_x.mp4" type="video/mp4"><track kind="captions" srclang="zh" label="简体中文" src="/docs/media/howto/columns_zh.vtt" default></video>
+<video class="mv" muted playsinline controls preload="none" poster="/media/howto/columns_en.webp" width="1280" height="720" aria-label="自定义列管理" style="max-width:100%;height:auto"><source src="/media/howto/columns_x.mp4?v=b1" type="video/mp4"><track kind="captions" srclang="zh" label="简体中文" src="/docs/media/howto/columns_zh.vtt?v=b1" default></video>
 
 <small>语音：英语，Kokoro（合成语音），附中文字幕。画面中的数据和名称均为虚构。</small>
 <!-- /mv:columns -->

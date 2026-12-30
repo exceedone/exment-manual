@@ -11,10 +11,10 @@
 导入模板，可以省去从头创建自定义表等的工夫。
 
 <!-- mv:templates -->
-**观看视频（47秒）**  
+**观看视频（49秒）**  
 了解如何导入现成的设置，以及如何导出自己的设置。
 
-<video class="mv" muted playsinline controls preload="none" poster="/media/howto/templates_en.webp" width="1280" height="720" aria-label="模板" style="max-width:100%;height:auto"><source src="/media/howto/templates_x.mp4" type="video/mp4"><track kind="captions" srclang="zh" label="简体中文" src="/docs/media/howto/templates_zh.vtt" default></video>
+<video class="mv" muted playsinline controls preload="none" poster="/media/howto/templates_en.webp" width="1280" height="720" aria-label="模板" style="max-width:100%;height:auto"><source src="/media/howto/templates_x.mp4?v=b1" type="video/mp4"><track kind="captions" srclang="zh" label="简体中文" src="/docs/media/howto/templates_zh.vtt?v=b1" default></video>
 
 <small>语音：英语，Kokoro（合成语音），附中文字幕。画面中的数据和名称均为虚构。</small>
 <!-- /mv:templates -->

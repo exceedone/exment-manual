@@ -1,42 +1,42 @@
 WEBVTT
 
-00:00:00.100 --> 00:00:04.986 line:56%
+00:00:00.100 --> 00:00:05.125 line:56%
 更新 Exment 的步骤。
 面向在服务器上操作的人员。
 
-00:00:05.136 --> 00:00:09.757 line:84% position:13% size:85% align:start
+00:00:05.275 --> 00:00:10.021 line:84% position:13% size:85% align:start
 在系统设置中确认当前版本。
 
-00:00:09.907 --> 00:00:15.246 line:84% position:13% size:85% align:start
+00:00:10.171 --> 00:00:15.784 line:84% position:13% size:85% align:start
 步骤因版本而异。请在本页的表格中查找您的版本。
 
-00:00:15.396 --> 00:00:18.873 line:84% position:13% size:85% align:start
+00:00:15.934 --> 00:00:19.559 line:84% position:13% size:85% align:start
 首先进行备份。
 
-00:00:19.023 --> 00:00:23.890 line:84% position:13% size:85% align:start
+00:00:19.709 --> 00:00:24.780 line:84% position:13% size:85% align:start
 完成后下载，并检查里面的内容。
 
-00:00:24.040 --> 00:00:30.098 line:84% position:13% size:85% align:start
+00:00:24.930 --> 00:00:31.217 line:84% position:13% size:85% align:start
 这两个文件也要复制到 Exment 文件夹之外。
 
-00:00:30.248 --> 00:00:35.820 line:84% position:13% size:85% align:start
+00:00:31.367 --> 00:00:37.186 line:84% position:13% size:85% align:start
 记下主要表的数据条数，以便更新后比较。
 
-00:00:35.970 --> 00:00:42.374 line:84% position:13% size:85% align:start
+00:00:37.336 --> 00:00:44.088 line:84% position:13% size:85% align:start
 在 Linux 上下载更新用的文件。
 只需第一次操作。
 
-00:00:42.524 --> 00:00:46.411 line:84% position:13% size:85% align:start
+00:00:44.238 --> 00:00:48.099 line:84% position:13% size:85% align:start
 在 Exment 文件夹中运行。
 
-00:00:46.561 --> 00:00:50.446 line:84% position:13% size:85% align:start
+00:00:48.249 --> 00:00:52.253 line:84% position:13% size:85% align:start
 在 Windows 上使用这个文件。
 
-00:00:50.596 --> 00:00:56.600 line:84% position:13% size:85% align:start
+00:00:52.403 --> 00:00:58.578 line:84% position:13% size:85% align:start
 完成后运行此命令，确认没有“Pending”。
 
-00:00:56.750 --> 00:01:00.500 line:84% position:13% size:85% align:start
+00:00:58.728 --> 00:01:02.836 line:84% position:13% size:85% align:start
 重新加载页面，确认版本已更新。
 
-00:01:00.650 --> 00:01:06.614 line:56%
+00:01:02.986 --> 00:01:09.132 line:56%
 还要检查数据条数和平时使用的页面。

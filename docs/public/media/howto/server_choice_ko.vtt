@@ -1,43 +1,43 @@
 WEBVTT
 
-00:00:00.100 --> 00:00:04.176 line:56%
+00:00:00.100 --> 00:00:04.350 line:56%
 어디에 설치하고 무엇부터 준비할지
 
-00:00:04.326 --> 00:00:08.547 line:84% position:13% size:85% align:start
+00:00:04.500 --> 00:00:08.841 line:84% position:13% size:85% align:start
 설치할 곳은 하고 싶은 일에 맞춰 고릅니다.
 
-00:00:08.697 --> 00:00:13.594 line:84% position:13% size:85% align:start
+00:00:08.991 --> 00:00:14.113 line:84% position:13% size:85% align:start
 먼저 써 보고 싶을 때는 내 PC나 Docker.
 
-00:00:13.744 --> 00:00:20.855 line:84% position:13% size:85% align:start
+00:00:14.263 --> 00:00:22.052 line:84% position:13% size:85% align:start
 손쉽게 공개하고 싶을 때는 임대 서버.
 
-00:00:21.005 --> 00:00:25.584 line:84% position:13% size:85% align:start
+00:00:22.202 --> 00:00:26.956 line:84% position:13% size:85% align:start
 우리 서버라면 Linux 또는
 Windows Server.
 
-00:00:25.734 --> 00:00:32.490 line:84% position:13% size:85% align:start
+00:00:27.106 --> 00:00:34.371 line:84% position:13% size:85% align:start
 클라우드라면 AWS나 Azure.
 이중화는 고급 사용자용입니다.
 
-00:00:32.640 --> 00:00:37.170 line:84% position:13% size:85% align:start
+00:00:34.521 --> 00:00:39.276 line:84% position:13% size:85% align:start
 정했으면 이 순서로 준비합니다.
 
-00:00:37.320 --> 00:00:43.473 line:84% position:13% size:85% align:start
+00:00:39.426 --> 00:00:46.166 line:84% position:13% size:85% align:start
 먼저 웹 서버. 다음은 부품을
 설치하는 도구 composer.
 
-00:00:43.623 --> 00:00:48.970 line:84% position:13% size:85% align:start
+00:00:46.316 --> 00:00:51.866 line:84% position:13% size:85% align:start
 데이터베이스는 비워서 만듭니다.
 이름과 비밀번호를 적어 둡니다.
 
-00:00:49.120 --> 00:00:54.418 line:84% position:13% size:85% align:start
+00:00:52.016 --> 00:00:57.517 line:84% position:13% size:85% align:start
 Exment를 설치합니다. 간편
 설치는 화면 안내에 따라 진행합니다.
 
-00:00:54.568 --> 00:01:00.368 line:84% position:13% size:85% align:start
+00:00:57.667 --> 00:01:03.834 line:84% position:13% size:85% align:start
 시스템 요구 사항을 확인합니다.
 빨간 표시는 고친 뒤 진행합니다.
 
-00:01:00.518 --> 00:01:07.291 line:56%
+00:01:03.984 --> 00:01:10.971 line:56%
 정했으면 그곳의 절차로

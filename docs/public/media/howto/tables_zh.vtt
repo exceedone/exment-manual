@@ -1,33 +1,33 @@
 WEBVTT
 
-00:00:00.100 --> 00:00:04.036 line:56%
+00:00:00.100 --> 00:00:04.169 line:56%
 创建表
 
-00:00:04.186 --> 00:00:10.612 line:84% position:13% size:85% align:start
+00:00:04.319 --> 00:00:11.072 line:84% position:13% size:85% align:start
 在菜单“Settings: Data & Screens”（数据和画面）中，
 打开“Custom Table”（表）。
 
-00:00:10.762 --> 00:00:14.378 line:84% position:13% size:85% align:start
+00:00:11.222 --> 00:00:14.841 line:84% position:13% size:85% align:start
 点击右上角的“New”（新建）。
 
-00:00:14.528 --> 00:00:20.607 line:84% position:13% size:85% align:start
+00:00:14.991 --> 00:00:21.270 line:84% position:13% size:85% align:start
 “Table Name”（表名）用字母和数字，
 以后不能更改。
 
-00:00:20.757 --> 00:00:25.644 line:84% position:13% size:85% align:start
+00:00:21.420 --> 00:00:26.478 line:84% position:13% size:85% align:start
 “Table View Name”
 （显示名称）是画面上显示的名称。
 
-00:00:25.794 --> 00:00:31.122 line:84% position:13% size:85% align:start
+00:00:26.628 --> 00:00:32.121 line:84% position:13% size:85% align:start
 要显示在菜单中，
 请把“Add Menu”（添加到菜单）设为 YES。
 
-00:00:31.272 --> 00:00:34.131 line:84% position:13% size:85% align:start
+00:00:32.271 --> 00:00:35.145 line:84% position:13% size:85% align:start
 点击“Save”（保存）。
 
-00:00:34.281 --> 00:00:39.756 line:84% position:13% size:85% align:start
+00:00:35.295 --> 00:00:41.015 line:84% position:13% size:85% align:start
 接着会打开列的画面。
 用“New”（新建）添加项目。
 
-00:00:39.906 --> 00:00:45.285 line:56%
+00:00:41.165 --> 00:00:46.621 line:56%
 表建好后，来添加列

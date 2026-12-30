@@ -25,10 +25,10 @@ Docker(앱을 "컨테이너"라는 상자에서 움직이는 장치)로 Exment�
 </figure>
 
 <!-- mv:server_docker -->
-**동영상으로 보기(74초)**  
+**동영상으로 보기(77초)**  
 Docker 준비부터 Exment에 로그인하기까지의 흐름을 알 수 있습니다.
 
-<video class="mv" muted playsinline controls preload="none" poster="/media/howto/server_docker_en.webp" width="1280" height="720" aria-label="Docker로 환경 구축" style="max-width:100%;height:auto"><source src="/media/howto/server_docker_x.mp4" type="video/mp4"><track kind="captions" srclang="ko" label="한국어" src="/docs/media/howto/server_docker_ko.vtt" default></video>
+<video class="mv" muted playsinline controls preload="none" poster="/media/howto/server_docker_en.webp" width="1280" height="720" aria-label="Docker로 환경 구축" style="max-width:100%;height:auto"><source src="/media/howto/server_docker_x.mp4?v=b1" type="video/mp4"><track kind="captions" srclang="ko" label="한국어" src="/docs/media/howto/server_docker_ko.vtt?v=b1" default></video>
 
 <small>음성: 영어, Kokoro(합성 음성), 한국어 자막. 화면의 데이터와 이름은 가상입니다.</small>
 <!-- /mv:server_docker -->

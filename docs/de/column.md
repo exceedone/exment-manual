@@ -8,10 +8,10 @@ Auf dieser Seite legen Sie die Spalten einer benutzerdefinierten Tabelle („ben
 > **Wenn Sie neu anfangen**: Das [Beispiel weiter unten](?id=example-status-column) verwendet die Tabelle „Kunden“ von der vorigen Seite. Wenn Sie sie noch nicht angelegt haben, lesen Sie zuerst [Beispiel: eine Kundentabelle anlegen](/de/table?id=example-customer-table).
 
 <!-- mv:columns -->
-**Als Video ansehen (51 Sekunden)**  
+**Als Video ansehen (53 Sekunden)**  
 Die Kundentabelle bekommt eine Spalte mit Auswahl.
 
-<video class="mv" muted playsinline controls preload="none" poster="/media/howto/columns_en.webp" width="1280" height="720" aria-label="Verwaltung der benutzerdefinierten Spalten" style="max-width:100%;height:auto"><source src="/media/howto/columns_x.mp4" type="video/mp4"><track kind="captions" srclang="de" label="Deutsch" src="/docs/media/howto/columns_de.vtt" default></video>
+<video class="mv" muted playsinline controls preload="none" poster="/media/howto/columns_en.webp" width="1280" height="720" aria-label="Verwaltung der benutzerdefinierten Spalten" style="max-width:100%;height:auto"><source src="/media/howto/columns_x.mp4?v=b1" type="video/mp4"><track kind="captions" srclang="de" label="Deutsch" src="/docs/media/howto/columns_de.vtt?v=b1" default></video>
 
 <small>Sprache: Englisch, Kokoro (synthetische Stimme), mit deutschen Untertiteln. Daten und Namen sind fiktiv.</small>
 <!-- /mv:columns -->

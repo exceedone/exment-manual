@@ -22,10 +22,10 @@ This page is for users who want to use Exment from their own scripts or AI tools
 </figure>
 
 <!-- mv:api_keys -->
-**Watch the video (82 seconds)**  
+**Watch the video (86 seconds)**  
 See how to make an API key and let an AI read your data in Exment.
 
-<video class="mv" muted playsinline controls preload="none" poster="/media/howto/api_keys_en.webp" width="1280" height="720" aria-label="API keys" style="max-width:100%;height:auto"><source src="/media/howto/api_keys_en.mp4" type="video/mp4"><track kind="captions" srclang="en" label="English" src="/docs/media/howto/api_keys_en.vtt"></video>
+<video class="mv" muted playsinline controls preload="none" poster="/media/howto/api_keys_en.webp" width="1280" height="720" aria-label="API keys" style="max-width:100%;height:auto"><source src="/media/howto/api_keys_en.mp4?v=b1" type="video/mp4"><track kind="captions" srclang="en" label="English" src="/docs/media/howto/api_keys_en.vtt?v=b1"></video>
 
 <small>Voice: Kokoro (synthetic voice). Data and names on the screens are fictional.</small>
 <!-- /mv:api_keys -->

@@ -6,10 +6,10 @@ Diese Seite erklärt, wie Sie Tabellen anlegen, ändern und löschen, und die Ei
 - Einstellungen, die mehrere Spalten nutzen, zum Beispiel die Prüfung auf Duplikate oder der Text der Suchvorschläge: Lesen Sie unten „Erweiterte Einstellungen“.
 
 <!-- mv:tables -->
-**Als Video ansehen (45 Sekunden)**  
+**Als Video ansehen (47 Sekunden)**  
 So legen Sie eine Tabelle an, am Beispiel der Lieferanten.
 
-<video class="mv" muted playsinline controls preload="none" poster="/media/howto/tables_en.webp" width="1280" height="720" aria-label="Einstellungen der benutzerdefinierten Tabelle" style="max-width:100%;height:auto"><source src="/media/howto/tables_x.mp4" type="video/mp4"><track kind="captions" srclang="de" label="Deutsch" src="/docs/media/howto/tables_de.vtt" default></video>
+<video class="mv" muted playsinline controls preload="none" poster="/media/howto/tables_en.webp" width="1280" height="720" aria-label="Einstellungen der benutzerdefinierten Tabelle" style="max-width:100%;height:auto"><source src="/media/howto/tables_x.mp4?v=b1" type="video/mp4"><track kind="captions" srclang="de" label="Deutsch" src="/docs/media/howto/tables_de.vtt?v=b1" default></video>
 
 <small>Sprache: Englisch, Kokoro (synthetische Stimme), mit deutschen Untertiteln. Daten und Namen sind fiktiv.</small>
 <!-- /mv:tables -->

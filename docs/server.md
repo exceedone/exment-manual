@@ -36,10 +36,10 @@ The required versions of PHP and the database are in "[Operating environment](#o
 - We do not have manuals for environments that are not in the list below. Thank you for your understanding.
 
 <!-- mv:server_choice -->
-**Watch the video (67 seconds)**  
+**Watch the video (71 seconds)**  
 How to choose where to install Exment, and what to prepare in which order.
 
-<video class="mv" muted playsinline controls preload="none" poster="/media/howto/server_choice_en.webp" width="1280" height="720" aria-label="Choose a server and get it ready" style="max-width:100%;height:auto"><source src="/media/howto/server_choice_en.mp4" type="video/mp4"><track kind="captions" srclang="en" label="English" src="/docs/media/howto/server_choice_en.vtt"></video>
+<video class="mv" muted playsinline controls preload="none" poster="/media/howto/server_choice_en.webp" width="1280" height="720" aria-label="Choose a server and get it ready" style="max-width:100%;height:auto"><source src="/media/howto/server_choice_en.mp4?v=b1" type="video/mp4"><track kind="captions" srclang="en" label="English" src="/docs/media/howto/server_choice_en.vtt?v=b1"></video>
 
 <small>Voice: Kokoro (synthetic voice). Data and names on the screens are fictional.</small>
 <!-- /mv:server_choice -->

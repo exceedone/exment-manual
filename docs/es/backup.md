@@ -9,10 +9,10 @@ Aquí se explica cómo hacer la "copia de seguridad", que guarda los datos de Ex
 | Hacerlo con comandos | (Para usuarios avanzados) Copia de seguridad con comandos y (Para usuarios avanzados) Restauración con comandos |
 
 <!-- mv:backup -->
-**Ver en vídeo (57 segundos)**  
+**Ver en vídeo (59 segundos)**  
 Cómo hacer una copia de seguridad, comprobarla y automatizarla.
 
-<video class="mv" muted playsinline controls preload="none" poster="/media/howto/backup_en.webp" width="1280" height="720" aria-label="Copia de seguridad y restauración" style="max-width:100%;height:auto"><source src="/media/howto/backup_x.mp4" type="video/mp4"><track kind="captions" srclang="es" label="Español" src="/docs/media/howto/backup_es.vtt" default></video>
+<video class="mv" muted playsinline controls preload="none" poster="/media/howto/backup_en.webp" width="1280" height="720" aria-label="Copia de seguridad y restauración" style="max-width:100%;height:auto"><source src="/media/howto/backup_x.mp4?v=b1" type="video/mp4"><track kind="captions" srclang="es" label="Español" src="/docs/media/howto/backup_es.vtt?v=b1" default></video>
 
 <small>Voz: inglés, Kokoro (voz sintética), con subtítulos en español. Los datos y nombres son ficticios.</small>
 <!-- /mv:backup -->

@@ -1,35 +1,35 @@
 WEBVTT
 
-00:00:00.100 --> 00:00:04.027 line:56%
+00:00:00.100 --> 00:00:04.177 line:56%
 데이터가 바뀌면 알리기
 
-00:00:04.177 --> 00:00:09.446 line:84% position:13% size:85% align:start
+00:00:04.327 --> 00:00:09.757 line:84% position:13% size:85% align:start
 목록의 톱니바퀴에서 "Notification
 Setting"(알림 설정)을 엽니다.
 
-00:00:09.596 --> 00:00:13.211 line:84% position:13% size:85% align:start
+00:00:09.907 --> 00:00:13.525 line:84% position:13% size:85% align:start
 오른쪽 위의 "New"(새로 만들기)를 누릅니다.
 
-00:00:13.361 --> 00:00:16.671 line:84% position:13% size:85% align:start
+00:00:13.675 --> 00:00:17.000 line:84% position:13% size:85% align:start
 알기 쉬운 이름을 붙입니다.
 
-00:00:16.821 --> 00:00:21.454 line:84% position:13% size:85% align:start
+00:00:17.150 --> 00:00:21.934 line:84% position:13% size:85% align:start
 "Notify Trigger"(실행
 트리거)에서 언제 알릴지 고릅니다.
 
-00:00:21.604 --> 00:00:27.211 line:84% position:13% size:85% align:start
+00:00:22.084 --> 00:00:27.924 line:84% position:13% size:85% align:start
 만들기, 업데이트, 댓글 등 알릴 때에 표시합니다.
 
-00:00:27.361 --> 00:00:33.415 line:84% position:13% size:85% align:start
+00:00:28.074 --> 00:00:34.503 line:84% position:13% size:85% align:start
 "Notify Action"(실행 동작)은 방법입니다.
 종에 알리려면 "In-system alert"로.
 
-00:00:33.565 --> 00:00:37.973 line:84% position:13% size:85% align:start
+00:00:34.653 --> 00:00:39.262 line:84% position:13% size:85% align:start
 "Notify Target"(알림 대상)에서
 누구에게 알릴지 고르고 저장합니다.
 
-00:00:38.123 --> 00:00:42.937 line:84% position:13% size:85% align:start
+00:00:39.412 --> 00:00:44.435 line:84% position:13% size:85% align:start
 데이터가 바뀌면 종에 도착합니다.
 
-00:00:43.087 --> 00:00:51.212 line:56%
+00:00:44.585 --> 00:00:53.312 line:56%
 내가 한 조작은 처음에는 알리지 않습니다

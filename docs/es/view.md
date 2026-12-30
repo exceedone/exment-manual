@@ -11,10 +11,10 @@ El flujo de configuración es el siguiente.
 3. Rellenar las opciones y hacer clic en [Guardar]
 
 <!-- mv:views -->
-**Ver en vídeo (53 segundos)**  
+**Ver en vídeo (55 segundos)**  
 Cuándo usar la lista, el kanban, el calendario, el diagrama de Gantt y el resumen.
 
-<video class="mv" muted playsinline controls preload="none" poster="/media/howto/views_en.webp" width="1280" height="720" aria-label="Vista personalizada" style="max-width:100%;height:auto"><source src="/media/howto/views_x.mp4" type="video/mp4"><track kind="captions" srclang="es" label="Español" src="/docs/media/howto/views_es.vtt" default></video>
+<video class="mv" muted playsinline controls preload="none" poster="/media/howto/views_en.webp" width="1280" height="720" aria-label="Vista personalizada" style="max-width:100%;height:auto"><source src="/media/howto/views_x.mp4?v=b1" type="video/mp4"><track kind="captions" srclang="es" label="Español" src="/docs/media/howto/views_es.vtt?v=b1" default></video>
 
 <small>Voz: inglés, Kokoro (voz sintética), con subtítulos en español. Los datos y nombres son ficticios.</small>
 <!-- /mv:views -->

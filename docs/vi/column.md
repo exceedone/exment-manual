@@ -8,10 +8,10 @@
 > **Dành cho người mới bắt đầu**: [ví dụ ở dưới](?id=example-status-column) dùng bảng "Khách hàng" đã tạo ở trang trước. Nếu chưa tạo, vui lòng xem trước [Ví dụ: tạo bảng khách hàng](/vi/table?id=example-customer-table).
 
 <!-- mv:columns -->
-**Xem video (51 giây)**  
+**Xem video (53 giây)**  
 Thêm một cột lựa chọn vào bảng khách hàng.
 
-<video class="mv" muted playsinline controls preload="none" poster="/media/howto/columns_en.webp" width="1280" height="720" aria-label="Cột tùy chỉnh" style="max-width:100%;height:auto"><source src="/media/howto/columns_x.mp4" type="video/mp4"><track kind="captions" srclang="vi" label="Tiếng Việt" src="/docs/media/howto/columns_vi.vtt" default></video>
+<video class="mv" muted playsinline controls preload="none" poster="/media/howto/columns_en.webp" width="1280" height="720" aria-label="Cột tùy chỉnh" style="max-width:100%;height:auto"><source src="/media/howto/columns_x.mp4?v=b1" type="video/mp4"><track kind="captions" srclang="vi" label="Tiếng Việt" src="/docs/media/howto/columns_vi.vtt?v=b1" default></video>
 
 <small>Giọng đọc: tiếng Anh, Kokoro (giọng tổng hợp), có phụ đề tiếng Việt. Dữ liệu và tên trên màn hình là giả định.</small>
 <!-- /mv:columns -->

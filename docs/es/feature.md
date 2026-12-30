@@ -5,10 +5,10 @@ Exment se usa en muchos sitios, así que las funciones nuevas están al principi
 ※Esta pantalla se puede usar en Exment v7.2.1 o posterior.
 
 <!-- mv:features -->
-**Ver en vídeo (37 segundos)**  
+**Ver en vídeo (38 segundos)**  
 Cómo mostrar solo las funciones que necesita y decidir quién puede usarlas.
 
-<video class="mv" muted playsinline controls preload="none" poster="/media/howto/features_en.webp" width="1280" height="720" aria-label="Gestión de funciones" style="max-width:100%;height:auto"><source src="/media/howto/features_x.mp4" type="video/mp4"><track kind="captions" srclang="es" label="Español" src="/docs/media/howto/features_es.vtt" default></video>
+<video class="mv" muted playsinline controls preload="none" poster="/media/howto/features_en.webp" width="1280" height="720" aria-label="Gestión de funciones" style="max-width:100%;height:auto"><source src="/media/howto/features_x.mp4?v=b1" type="video/mp4"><track kind="captions" srclang="es" label="Español" src="/docs/media/howto/features_es.vtt?v=b1" default></video>
 
 <small>Voz: inglés, Kokoro (voz sintética), con subtítulos en español. Los datos y nombres son ficticios.</small>
 <!-- /mv:features -->

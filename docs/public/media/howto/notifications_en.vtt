@@ -1,38 +1,38 @@
 WEBVTT
 
-00:00:00.500 --> 00:00:03.577
+00:00:00.500 --> 00:00:03.727
 Tell people when data changes
 
-00:00:04.577 --> 00:00:07.796
+00:00:04.727 --> 00:00:08.107
 From the gear in the list,
 open Notification Setting.
 
-00:00:09.996 --> 00:00:11.562
+00:00:10.307 --> 00:00:11.876
 Click New at the top right.
 
-00:00:13.762 --> 00:00:15.021
+00:00:14.076 --> 00:00:15.350
 Give it a clear name.
 
-00:00:17.021 --> 00:00:19.801
+00:00:17.350 --> 00:00:20.281
 Notify Trigger:
 choose when to tell people.
 
-00:00:21.801 --> 00:00:25.560
+00:00:22.281 --> 00:00:26.273
 Tick the moments: created, updated,
 comment and so on.
 
-00:00:27.760 --> 00:00:31.764
+00:00:28.473 --> 00:00:32.852
 Notify Action is how.
 For the bell, use In-system alert.
 
-00:00:33.764 --> 00:00:36.322
+00:00:34.852 --> 00:00:37.611
 Notify Target is who.
 Then save.
 
-00:00:38.522 --> 00:00:41.285
+00:00:39.811 --> 00:00:42.783
 When the data changes,
 it arrives at the bell.
 
-00:00:43.485 --> 00:00:49.259
+00:00:44.983 --> 00:00:51.359
 Your own changes
 are not sent to you

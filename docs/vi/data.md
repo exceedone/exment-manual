@@ -12,10 +12,10 @@ Bảng do quản trị viên hệ thống tạo. Người dùng nhập giá tr�
 | Tạo dữ liệu bằng cách sao chép | [Sao chép dữ liệu](/vi/data?id=sao-chép-dữ-liệu) |
 
 <!-- mv:first_login -->
-**Xem video (53 giây)**  
+**Xem video (54 giây)**  
 Cách đăng nhập, và vị trí của menu, tìm kiếm và thông báo.
 
-<video class="mv" muted playsinline controls preload="none" poster="/media/howto/first_login_en.webp" width="1280" height="720" aria-label="Dữ liệu" style="max-width:100%;height:auto"><source src="/media/howto/first_login_x.mp4" type="video/mp4"><track kind="captions" srclang="vi" label="Tiếng Việt" src="/docs/media/howto/first_login_vi.vtt" default></video>
+<video class="mv" muted playsinline controls preload="none" poster="/media/howto/first_login_en.webp" width="1280" height="720" aria-label="Dữ liệu" style="max-width:100%;height:auto"><source src="/media/howto/first_login_x.mp4?v=b1" type="video/mp4"><track kind="captions" srclang="vi" label="Tiếng Việt" src="/docs/media/howto/first_login_vi.vtt?v=b1" default></video>
 
 <small>Giọng đọc: tiếng Anh, Kokoro (giọng tổng hợp), có phụ đề tiếng Việt. Dữ liệu và tên trên màn hình là giả định.</small>
 <!-- /mv:first_login -->

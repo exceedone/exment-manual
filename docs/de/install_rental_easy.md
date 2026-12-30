@@ -8,10 +8,10 @@ So installieren Sie Exment auf einem Mietserver (Xserver, Sakura Internet usw.),
 Zur Installation mit SSH siehe [Mietserver](/de/install_rental).
 
 <!-- mv:server_rental_easy -->
-**Als Video ansehen (69 Sekunden)**  
+**Als Video ansehen (71 Sekunden)**  
 Der Ablauf vom Ablegen einer Datei bis zum Installer von Exment.
 
-<video class="mv" muted playsinline controls preload="none" poster="/media/howto/server_rental_easy_en.webp" width="1280" height="720" aria-label="Einfache Installation (Mietserver)" style="max-width:100%;height:auto"><source src="/media/howto/server_rental_easy_x.mp4" type="video/mp4"><track kind="captions" srclang="de" label="Deutsch" src="/docs/media/howto/server_rental_easy_de.vtt" default></video>
+<video class="mv" muted playsinline controls preload="none" poster="/media/howto/server_rental_easy_en.webp" width="1280" height="720" aria-label="Einfache Installation (Mietserver)" style="max-width:100%;height:auto"><source src="/media/howto/server_rental_easy_x.mp4?v=b1" type="video/mp4"><track kind="captions" srclang="de" label="Deutsch" src="/docs/media/howto/server_rental_easy_de.vtt?v=b1" default></video>
 
 <small>Sprache: Englisch, Kokoro (synthetische Stimme), mit deutschen Untertiteln. Daten und Namen sind fiktiv.</small>
 <!-- /mv:server_rental_easy -->

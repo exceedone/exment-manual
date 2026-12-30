@@ -10,10 +10,10 @@ This page is for making, changing and deleting the columns of a custom table ("c
 Columns are made by system administrators and by people who have the "Table" permission for the table.
 
 <!-- mv:columns -->
-**Watch the video (51 seconds)**  
+**Watch the video (53 seconds)**  
 Add a column with choices to the customers table.
 
-<video class="mv" muted playsinline controls preload="none" poster="/media/howto/columns_en.webp" width="1280" height="720" aria-label="Custom column management" style="max-width:100%;height:auto"><source src="/media/howto/columns_en.mp4" type="video/mp4"><track kind="captions" srclang="en" label="English" src="/docs/media/howto/columns_en.vtt"></video>
+<video class="mv" muted playsinline controls preload="none" poster="/media/howto/columns_en.webp" width="1280" height="720" aria-label="Custom column management" style="max-width:100%;height:auto"><source src="/media/howto/columns_en.mp4?v=b1" type="video/mp4"><track kind="captions" srclang="en" label="English" src="/docs/media/howto/columns_en.vtt?v=b1"></video>
 
 <small>Voice: Kokoro (synthetic voice). Data and names on the screens are fictional.</small>
 <!-- /mv:columns -->

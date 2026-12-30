@@ -1,37 +1,37 @@
 WEBVTT
 
-00:00:00.100 --> 00:00:04.905 line:56%
+00:00:00.100 --> 00:00:05.129 line:56%
 Nên dùng chế độ xem nào
 
-00:00:05.055 --> 00:00:09.232 line:84% position:13% size:85% align:start
+00:00:05.279 --> 00:00:09.454 line:84% position:13% size:85% align:start
 Dùng “View” ở góc trên bên phải để chuyển.
 
-00:00:09.382 --> 00:00:15.192 line:84% position:13% size:85% align:start
+00:00:09.604 --> 00:00:15.725 line:84% position:13% size:85% align:start
 Danh sách: mỗi dòng một dữ liệu.
 Phù hợp khi so sánh chi tiết.
 
-00:00:15.342 --> 00:00:21.688 line:84% position:13% size:85% align:start
+00:00:15.875 --> 00:00:22.547 line:84% position:13% size:85% align:start
 Kanban có một cột cho mỗi giai đoạn,
 phía trên là số lượng và tổng.
 
-00:00:21.838 --> 00:00:27.044 line:84% position:13% size:85% align:start
+00:00:22.697 --> 00:00:28.285 line:84% position:13% size:85% align:start
 Kéo thẻ sang cột bên cạnh, giai
 đoạn của dữ liệu cũng đổi theo.
 
-00:00:27.194 --> 00:00:31.819 line:84% position:13% size:85% align:start
+00:00:28.435 --> 00:00:33.178 line:84% position:13% size:85% align:start
 Dùng lịch để xem hạn và ngày dự kiến.
 
-00:00:31.969 --> 00:00:37.309 line:84% position:13% size:85% align:start
+00:00:33.328 --> 00:00:38.950 line:84% position:13% size:85% align:start
 Biểu đồ Gantt vẽ một thanh
 từ ngày bắt đầu đến hạn.
 
-00:00:37.459 --> 00:00:42.991 line:84% position:13% size:85% align:start
+00:00:39.100 --> 00:00:44.807 line:84% position:13% size:85% align:start
 Đường dọc là hôm nay. Bạn
 dễ nhận ra việc bị trễ.
 
-00:00:43.141 --> 00:00:48.745 line:84% position:13% size:85% align:start
+00:00:44.957 --> 00:00:50.761 line:84% position:13% size:85% align:start
 Nếu chỉ cần tổng và số lượng,
 còn có chế độ xem tổng hợp.
 
-00:00:48.895 --> 00:00:53.087 line:56%
+00:00:50.911 --> 00:00:55.161 line:56%
 Hãy bắt đầu với danh sách hoặc kanban

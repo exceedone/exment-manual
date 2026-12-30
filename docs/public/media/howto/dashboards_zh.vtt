@@ -1,26 +1,26 @@
 WEBVTT
 
-00:00:00.100 --> 00:00:04.337 line:56%
+00:00:00.100 --> 00:00:04.625 line:56%
 想看的内容，放在一个画面
 
-00:00:04.487 --> 00:00:09.223 line:84% position:13% size:85% align:start
+00:00:04.775 --> 00:00:09.738 line:84% position:13% size:85% align:start
 从右上角的“Dashboard”（仪表板）新建。
 
-00:00:09.373 --> 00:00:12.579 line:84% position:13% size:85% align:start
+00:00:09.888 --> 00:00:13.120 line:84% position:13% size:85% align:start
 填写显示名称。
 
-00:00:12.729 --> 00:00:17.409 line:84% position:13% size:85% align:start
+00:00:13.270 --> 00:00:18.164 line:84% position:13% size:85% align:start
 选择每行放几个，最多 4 个。
 
-00:00:17.559 --> 00:00:23.617 line:84% position:13% size:85% align:start
+00:00:18.314 --> 00:00:24.619 line:84% position:13% size:85% align:start
 保存后出现空框。点击“New”（新建），
 选择要放置的内容。
 
-00:00:23.767 --> 00:00:28.585 line:84% position:13% size:85% align:start
+00:00:24.769 --> 00:00:29.719 line:84% position:13% size:85% align:start
 数据列表只需选择表和视图。
 
-00:00:28.735 --> 00:00:33.464 line:84% position:13% size:85% align:start
+00:00:29.869 --> 00:00:34.652 line:84% position:13% size:85% align:start
 图表把汇总视图的数字变成图形。
 
-00:00:33.614 --> 00:00:39.622 line:56%
+00:00:34.802 --> 00:00:41.043 line:56%
 先创建汇总视图会更快
