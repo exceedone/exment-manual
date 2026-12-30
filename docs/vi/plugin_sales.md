@@ -2,6 +2,8 @@
 "Chứng từ" là màn hình lập báo giá, xác nhận đơn hàng, phiếu giao hàng, hóa đơn và biên lai. Bạn nhập ở bên trái và vừa lập vừa xem trang A4 hiện ngay bên phải. Dữ liệu được lưu vào các bảng của gói bán hàng của Exment, nên có thể dùng nguyên danh sách, API, tìm kiếm, quyền và quy trình làm việc thông thường. Miễn phí.  
 Trang này dành cho quản trị viên hệ thống cài đặt và thiết lập màn hình chứng từ, và cho người lập chứng từ hằng ngày.
 
+※Đang chuẩn bị phát hành (0.1.0). Sau khi phát hành, giống các plugin chính thức khác, có thể cài từ "Plugin chính thức miễn phí (đi kèm Exment)" trong "Quản lý tính năng" và từ [Releases trên GitHub](https://github.com/exceedone/exment-plugins/releases) ([Danh sách plugin chính thức và gói](/vi/plugin_official)).
+
 - Mã nguồn và tài liệu: [exceedone/exment-plugins (sales)](https://github.com/exceedone/exment-plugins/tree/main/sales)
 - Tên: Exment Plugin Sales（帳票）. Tên nội bộ là `ExmentSales`, URL là `/plugins/exment_sales`.
 - Đang phát triển. Hiện có màn hình tạo và sửa, và danh sách các chứng từ gần đây.

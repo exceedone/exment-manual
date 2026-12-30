@@ -2,6 +2,8 @@
 "Bán hàng" là ứng dụng bán hàng chạy trên gói bán hàng của Exment. Trên trang chủ, pipeline và trang cơ hội bán hàng, bạn vừa làm việc vừa xem tiến độ của các cơ hội và các con số. Dữ liệu vẫn nằm trong các bảng thông thường của Exment, nên có thể dùng nguyên các mục, chế độ xem, quyền và API. Miễn phí.  
 Trang này dành cho quản trị viên hệ thống cài đặt và thiết lập ứng dụng bán hàng, và cho nhân viên bán hàng dùng hằng ngày.
 
+※Đang chuẩn bị phát hành (0.1.0). Sau khi phát hành, giống các plugin chính thức khác, có thể cài từ "Plugin chính thức miễn phí (đi kèm Exment)" trong "Quản lý tính năng" và từ [Releases trên GitHub](https://github.com/exceedone/exment-plugins/releases) ([Danh sách plugin chính thức và gói](/vi/plugin_official)).
+
 - Mã nguồn và tài liệu: [exceedone/exment-plugins (crm)](https://github.com/exceedone/exment-plugins/tree/main/crm)
 - Tên: Exment Plugin CRM（営業）. Tên nội bộ là `ExmentCRM`, URL là `/plugins/exment_crm`.
 - Đang phát triển. Hiện có trang chủ, pipeline và trang cơ hội bán hàng. Trang chuyến thăm và theo dõi hôm nay, và trang mục tiêu so với thực tế sẽ có từ phiên bản sau.

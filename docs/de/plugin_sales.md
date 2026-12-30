@@ -2,6 +2,8 @@
 „Dokumente“ ist eine Seite, auf der Sie Angebote, Auftragsbestätigungen, Lieferscheine, Rechnungen und Quittungen erstellen. Sie geben links ein und sehen rechts sofort die A4-Seite. Die Daten werden in den Tabellen des Vertriebspakets von Exment gespeichert, daher können Sie die normalen Listen, die API, die Suche, die Berechtigungen und Workflows wie gewohnt nutzen. Das Plugin ist kostenlos.  
 Diese Seite richtet sich an Systemadministratoren, die die Seite der Dokumente installieren und einrichten, und an alle, die täglich Dokumente erstellen.
 
+※Die Veröffentlichung wird vorbereitet (0.1.0). Danach können Sie es wie die anderen offiziellen Plugins unter „Kostenlose offizielle Plugins“ in der „Funktionsverwaltung“ und aus den [Releases auf GitHub](https://github.com/exceedone/exment-plugins/releases) installieren ([Offizielle Plugins und Pakete](/de/plugin_official)).
+
 - Quellcode und Beschreibung: [exceedone/exment-plugins (sales)](https://github.com/exceedone/exment-plugins/tree/main/sales)
 - Name: Exment Plugin Sales (Dokumente). Der interne Name ist `ExmentSales`, die URL `/plugins/exment_sales`.
 - Das Plugin ist in Entwicklung. Derzeit gibt es die Seite zum Erstellen und Ändern und eine Liste der letzten Dokumente.

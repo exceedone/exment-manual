@@ -104,7 +104,7 @@ Stop a link sent by mistake, or replaced by a new sending.
 A stopped link cannot be turned back on. To send again, make a new sending.
 
 ## Send from the documents plugin (ExmentSales)
-Everything above is in Exment itself. With the official plugin "Exment Plugin Sales" (ExmentSales) you can also:
+Everything above is in Exment itself. With the official plugin "Exment Plugin Sales" (ExmentSales, being prepared for release) you can also:
 
 - **Send from the editor**: "Send by mail" at the top of the editor opens the "Send documents by mail" page above.
 - **Send many from the list**: check the documents in the list and press "Send the chosen by mail".

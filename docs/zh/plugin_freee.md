@@ -1,6 +1,8 @@
 # freee（ExmentFreee・官方插件）
 这是一个通过[数据同步](/zh/sync)连接 freee 会计与 Exment [销售包](/zh/feature_sales)的插件（Exment 7.3.1 及以上）。交换往来单位和品目，把发票作为销售交易发送，并导入收款状态。免费。
 
+※正在准备公开（0.1.0）。公开后，和其他官方插件一样，可以从“功能管理”的“免费官方插件”和 [GitHub 的 Releases](https://github.com/exceedone/exment-plugins/releases) 加入（[官方插件与包一览](/zh/plugin_official)）。
+
 - 内部名称是 `ExmentFreee`。
 - 源代码：[exceedone/exment-plugins（freee）](https://github.com/exceedone/exment-plugins/tree/main/freee)
 - 正在开发中（0.1.0）。

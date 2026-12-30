@@ -2,6 +2,8 @@
 „Vertrieb“ ist eine Vertriebsanwendung, die auf dem Vertriebspaket von Exment läuft. Auf der Startseite, der Pipeline und der Seite einer Verkaufschance arbeiten Sie, während Sie den Fortschritt der Verkaufschancen und die Zahlen im Blick haben. Die Daten bleiben normale Tabellen von Exment, daher können Sie Felder, Ansichten, Berechtigungen und die API wie gewohnt nutzen. Das Plugin ist kostenlos.  
 Diese Seite richtet sich an Systemadministratoren, die die Vertriebsanwendung installieren und einrichten, und an die Vertriebsmitarbeiter, die sie täglich nutzen.
 
+※Die Veröffentlichung wird vorbereitet (0.1.0). Danach können Sie es wie die anderen offiziellen Plugins unter „Kostenlose offizielle Plugins“ in der „Funktionsverwaltung“ und aus den [Releases auf GitHub](https://github.com/exceedone/exment-plugins/releases) installieren ([Offizielle Plugins und Pakete](/de/plugin_official)).
+
 - Quellcode und Beschreibung: [exceedone/exment-plugins (crm)](https://github.com/exceedone/exment-plugins/tree/main/crm)
 - Name: Exment Plugin CRM（営業）. Der interne Name ist `ExmentCRM`, die URL `/plugins/exment_crm`.
 - Das Plugin ist in Entwicklung. Derzeit gibt es die Startseite, die Pipeline und die Seite einer Verkaufschance. Die Seiten für die Besuche und Nachfassaktionen des Tages sowie für Soll und Ist kommen mit den nächsten Versionen.

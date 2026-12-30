@@ -4,7 +4,7 @@ Trang này dành cho người soạn chứng từ, và cho quản trị viên h�
 
 ※ Tính năng này dùng được từ Exment v7.3.3 trở lên.  
 ※ Hãy bật "Bán hàng (CRM / SFA)" trong [Quản lý tính năng](/vi/feature). Với hóa đơn hằng tháng, bật thêm "Tự động tạo hóa đơn".  
-※ Phần được ghi "ExmentSales" trong trang này cần plugin chính thức "Exment Plugin Sales" (ExmentSales). Phần còn lại là tính năng của chính Exment.
+※ Phần được ghi "ExmentSales" trong trang này cần plugin chính thức "Exment Plugin Sales" (ExmentSales, đang chuẩn bị phát hành). Phần còn lại là tính năng của chính Exment.
 
 | Việc | Dùng |
 |---|---|

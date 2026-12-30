@@ -18,16 +18,16 @@
 ## 业务应用
 | 插件 | 可以做的事 | 使用的包 | 版本 | 费用 |
 | --- | --- | --- | --- | --- |
-| [项目管理](/zh/plugin_pm)（ExmentPM） | 项目和课题（工单）、看板、甘特图、Wiki、文件、从 Backlog 导入 | 无（自行创建表） | 1.12 | 免费 |
+| [项目管理](/zh/plugin_pm)（ExmentPM） | 项目和课题（工单）、看板、甘特图、Wiki、文件、从 Backlog 导入 | 无（自行创建表） | 1.15 | 免费 |
 | [支持服务台](/zh/plugin_support_desk)（ExmentSupportDesk） | IT 支持与咨询窗口。邮件受理、无需登录即可共享进展、客户门户、SLA、知识库、接收监控告警 | 无（自行创建表） | 1.3 | 免费 |
 | [Groupware](/zh/plugin_groupware)（ExmentGroupware） | Web 邮件、在浏览器中打开和编辑 Office 文件、聊天（通话）、日历对接（ICS、Google、Microsoft 365） | 无 | 0.6 | 免费 |
-| [SNS 工具](/zh/plugin_sns)（ExmentSns） | 通过社交媒体账号向客户发送消息（目前为 LINE 官方账号，Meta、X 和 Google 正在准备中）：好友、标签、消息模板、发送给单个好友、按标签筛选的群发、分步消息、退订、记录、仪表板 | 无（自行创建表） | 0.2（Exment 7.3.3 及以上版本） | 免费 |
-| [销售](/zh/plugin_crm)（ExmentCRM） | 首页、销售管道、商机详情、今天的拜访和跟进、预算与实绩 | 销售包 | 0.1 | 免费 |
-| [单据](/zh/plugin_sales)（ExmentSales） | 在左侧输入、在右侧 A4 预览中查看，制作报价单、订单确认书、送货单、发票、收据 | 销售包 | 0.1 | 免费 |
+| [SNS 工具](/zh/plugin_sns)（ExmentSns） | 通过社交媒体账号向客户发送消息（目前为 LINE 官方账号，Meta、X 和 Google 正在准备中）：好友、标签、消息模板、发送给单个好友、按标签筛选的群发、分步消息、退订、记录、仪表板 | 无（自行创建表） | 正在准备公开（Exment 7.3.3 及以上版本） | 免费 |
+| [销售](/zh/plugin_crm)（ExmentCRM） | 首页、销售管道、商机详情、今天的拜访和跟进、预算与实绩 | 销售包 | 正在准备公开 | 免费 |
+| [单据](/zh/plugin_sales)（ExmentSales） | 在左侧输入、在右侧 A4 预览中查看，制作报价单、订单确认书、送货单、发票、收据 | 销售包 | 正在准备公开 | 免费 |
 | [资产管理](/zh/plugin_assets) | 资产数量、借出与归还、盘点（QR）、维护期限 | 资产包 | 正在准备公开 | 免费 |
-| [申请与审批](/zh/plugin_requests)（ExmentRequests） | 自己的申请状态、审批收件箱（Exment 的工作流）、费用汇总 | 申请包 | 0.1（Exment 7.3.0 及以上） | 免费 |
-| [人事](/zh/plugin_hr)（ExmentHR） | 精简项目的名册、员工页面（个人项目只有本人、上级和人事可见）、人事的数量和手续 | 人事包 | 0.1（Exment 7.3.0 及以上） | 免费 |
-| [总务](/zh/plugin_ga)（ExmentGA） | 汇总合同、文书、检查、资产维护期限的首页 | 合同管理包、总务包、资产包 | 0.1（Exment 7.3.0 及以上） | 免费 |
+| [申请与审批](/zh/plugin_requests)（ExmentRequests） | 自己的申请状态、审批收件箱（Exment 的工作流）、费用汇总 | 申请包 | 正在准备公开（Exment 7.3.0 及以上） | 免费 |
+| [人事](/zh/plugin_hr)（ExmentHR） | 精简项目的名册、员工页面（个人项目只有本人、上级和人事可见）、人事的数量和手续 | 人事包 | 正在准备公开（Exment 7.3.0 及以上） | 免费 |
+| [总务](/zh/plugin_ga)（ExmentGA） | 汇总合同、文书、检查、资产维护期限的首页 | 合同管理包、总务包、资产包 | 正在准备公开（Exment 7.3.0 及以上） | 免费 |
 
 ## 包（Exment 本体）
 | 包 | 包含的内容 | 使用它的业务应用 | 页面 |
@@ -53,8 +53,8 @@
 ## 外观与工具
 | 插件 | 可以做的事 | 版本 | 页面 |
 | --- | --- | --- | --- |
-| 企业主题（ExmentThemeCorporate） | 面向公司网站和内部门户的外观（深蓝色、藏青色左侧菜单、两栏的登录画面） | 0.1 | [企业主题](/zh/plugin_theme_corporate) |
-| 附件批量下载（ExmentAttachmentExport） | 在数据列表中，把附件按数据分文件夹，汇总成一个 zip | 0.1 | [附件批量下载](/zh/plugin_attachment_export) |
+| 企业主题（ExmentThemeCorporate） | 面向公司网站和内部门户的外观（深蓝色、藏青色左侧菜单、两栏的登录画面） | 正在准备公开 | [企业主题](/zh/plugin_theme_corporate) |
+| 附件批量下载（ExmentAttachmentExport） | 在数据列表中，把附件按数据分文件夹，汇总成一个 zip | 正在准备公开 | [附件批量下载](/zh/plugin_attachment_export) |
 
 版本是编写本页时（2026 年 12 月）公开的版本。当前安装的版本可以在“管理员设置”→“[插件](/zh/plugin)”中确认。
 

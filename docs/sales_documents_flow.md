@@ -4,7 +4,7 @@ This page is for people who write the documents, and for system administrators w
 
 Note: This feature is available in Exment v7.3.3 or later.  
 Note: Turn on "Sales (CRM / SFA)" in [Feature Management](/feature). For the monthly invoices, also turn on "Invoice schedules".  
-Note: What this page marks "ExmentSales" needs the official plugin "Exment Plugin Sales" (ExmentSales). The rest is in Exment itself.
+Note: What this page marks "ExmentSales" needs the official plugin "Exment Plugin Sales" (ExmentSales, being prepared for release). The rest is in Exment itself.
 
 | What | Where |
 |---|---|

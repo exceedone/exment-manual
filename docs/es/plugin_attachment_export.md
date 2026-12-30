@@ -1,6 +1,8 @@
 # Descarga en bloque de archivos adjuntos (ExmentAttachmentExport, plugin oficial)
 Un plugin que descarga en un solo zip los archivos adjuntos de los datos que se muestran en la lista de datos. Es gratuito.
 
+Nota: está en preparación para su publicación (0.1.0). Cuando se publique, se podrá instalar como los demás plugins oficiales, desde "Plugins oficiales gratuitos (incluidos con Exment)" de la "Gestión de funciones" y desde [Releases de GitHub](https://github.com/exceedone/exment-plugins/releases) ([Lista de plugins oficiales y paquetes](/es/plugin_official)).
+
 - Nombre: Exment Plugin Attachment Export（添付ファイルの一括ダウンロード）. El nombre interno es `ExmentAttachmentExport` y el tipo es exportación.
 - Código fuente: [exceedone/exment-plugins (attachment-export)](https://github.com/exceedone/exment-plugins/tree/main/attachment-export)
 - Está en desarrollo (0.1.0).

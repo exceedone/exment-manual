@@ -2,6 +2,8 @@
 "Documents" is a screen to make quotes, order confirmations, delivery notes, invoices and receipts. You enter on the left while you see the A4 page on the right as you type. The data is saved in the tables of the sales pack of Exment, so the normal lists, API, search, permissions and workflow work as they are. It is free.  
 This page is for system administrators who install and set up the documents screen, and for people who make documents every day.
 
+Note: being prepared for release (0.1.0). Once released, it is installed like the other official plugins, from "Free official plugins" of Feature Management or from [GitHub Releases](https://github.com/exceedone/exment-plugins/releases) ([Official plugins and packs](/plugin_official)).
+
 - Source code and description: [exceedone/exment-plugins (sales)](https://github.com/exceedone/exment-plugins/tree/main/sales)
 - Name: Exment Plugin Sales (documents). The internal name is `ExmentSales`, and the URL is `/plugins/exment_sales`.
 - It is under development. What it has now is the screen to make and edit, and the list of recent ones.

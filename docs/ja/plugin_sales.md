@@ -2,6 +2,8 @@
 「帳票」は、見積・注文請書・納品書・請求書・領収書を作る画面です。左に入力して、右にその場の A4 を見ながら作ります。データは Exment の営業パックのテーブルに保存されるので、ふつうの一覧・API・検索・権限・ワークフローはそのまま使えます。無料です。  
 このページは、帳票の画面を入れて設定するシステム管理者と、毎日帳票を作る人のためのページです。
 
+※公開の準備中です（0.1.0）。公開したら、ほかの公式プラグインと同じく「機能の管理」の「無料の公式プラグイン」と [GitHub の Releases](https://github.com/exceedone/exment-plugins/releases) から入れられます（[公式プラグインとパックの一覧](/ja/plugin_official)）。
+
 - ソースコード・説明：[exceedone/exment-plugins（sales）](https://github.com/exceedone/exment-plugins/tree/main/sales)
 - 名前：Exment Plugin Sales（帳票）。内部名は `ExmentSales`、URL は `/plugins/exment_sales` です。
 - 開発中です。いまあるのは、作る・直す画面と、最近のものの一覧です。

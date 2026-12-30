@@ -1,6 +1,8 @@
 # Anhänge gesammelt herunterladen (ExmentAttachmentExport, offizielles Plugin)
 Ein Plugin, das die Anhänge der Daten, die in der Datenliste angezeigt werden, als eine ZIP-Datei herunterlädt. Es ist kostenlos.
 
+※Die Veröffentlichung wird vorbereitet (0.1.0). Danach können Sie es wie die anderen offiziellen Plugins unter „Kostenlose offizielle Plugins“ in der „Funktionsverwaltung“ und aus den [Releases auf GitHub](https://github.com/exceedone/exment-plugins/releases) installieren ([Offizielle Plugins und Pakete](/de/plugin_official)).
+
 - Name: Exment Plugin Attachment Export（添付ファイルの一括ダウンロード）. Der interne Name ist `ExmentAttachmentExport`, der Typ ist Export.
 - Quellcode: [exceedone/exment-plugins (attachment-export)](https://github.com/exceedone/exment-plugins/tree/main/attachment-export)
 - Das Plugin ist in Entwicklung (0.1.0).

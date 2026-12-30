@@ -1,6 +1,8 @@
 # Giao diện doanh nghiệp (ExmentThemeCorporate, plugin chính thức)
 Đây là giao diện (theme) của site, dành cho site công ty hoặc cổng thông tin nội bộ. Miễn phí.
 
+※Đang chuẩn bị phát hành (0.1.0). Sau khi phát hành, giống các plugin chính thức khác, có thể cài từ "Plugin chính thức miễn phí (đi kèm Exment)" trong "Quản lý tính năng" và từ [Releases trên GitHub](https://github.com/exceedone/exment-plugins/releases) ([Danh sách plugin chính thức và gói](/vi/plugin_official)).
+
 - Tên: Exment Plugin Theme Corporate (Doanh nghiệp). Tên nội bộ là `ExmentThemeCorporate`, loại là theme.
 - Mã nguồn: [exceedone/exment-plugins (theme-corporate)](https://github.com/exceedone/exment-plugins/tree/main/theme-corporate)
 - Đang phát triển (0.1.0).

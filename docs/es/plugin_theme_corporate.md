@@ -1,6 +1,8 @@
 # Tema corporativo (ExmentThemeCorporate, plugin oficial)
 El aspecto del sitio (tema) pensado para el sitio de una empresa o un portal interno. Es gratuito.
 
+Nota: está en preparación para su publicación (0.1.0). Cuando se publique, se podrá instalar como los demás plugins oficiales, desde "Plugins oficiales gratuitos (incluidos con Exment)" de la "Gestión de funciones" y desde [Releases de GitHub](https://github.com/exceedone/exment-plugins/releases) ([Lista de plugins oficiales y paquetes](/es/plugin_official)).
+
 - Nombre: Exment Plugin Theme Corporate (Empresa). El nombre interno es `ExmentThemeCorporate` y el tipo es tema.
 - Código fuente: [exceedone/exment-plugins (theme-corporate)](https://github.com/exceedone/exment-plugins/tree/main/theme-corporate)
 - Está en desarrollo (0.1.0).

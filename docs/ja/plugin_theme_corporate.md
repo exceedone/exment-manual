@@ -1,6 +1,8 @@
 # 企業テーマ（ExmentThemeCorporate・公式プラグイン）
 会社のサイトや社内ポータル向けの、サイトの見た目（テーマ）です。無料です。
 
+※公開の準備中です（0.1.0）。公開したら、ほかの公式プラグインと同じく「機能の管理」の「無料の公式プラグイン」と [GitHub の Releases](https://github.com/exceedone/exment-plugins/releases) から入れられます（[公式プラグインとパックの一覧](/ja/plugin_official)）。
+
 - 名前：Exment Plugin Theme Corporate（企業）。内部名は `ExmentThemeCorporate`、種類はテーマです。
 - ソースコード：[exceedone/exment-plugins（theme-corporate）](https://github.com/exceedone/exment-plugins/tree/main/theme-corporate)
 - 開発中です（0.1.0）。

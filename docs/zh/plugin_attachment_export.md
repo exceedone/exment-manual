@@ -1,6 +1,8 @@
 # 附件批量下载（ExmentAttachmentExport・官方插件）
 把数据列表中显示的数据的附件打包成 1 个 zip 下载的插件。免费。
 
+※正在准备公开（0.1.0）。公开后，和其他官方插件一样，可以从“功能管理”的“免费官方插件”和 [GitHub 的 Releases](https://github.com/exceedone/exment-plugins/releases) 加入（[官方插件与包一览](/zh/plugin_official)）。
+
 - 名称：Exment Plugin Attachment Export（添付ファイルの一括ダウンロード，即“附件批量下载”）。内部名称为 `ExmentAttachmentExport`，类型为导出。
 - 源代码：[exceedone/exment-plugins（attachment-export）](https://github.com/exceedone/exment-plugins/tree/main/attachment-export)
 - 正在开发中（0.1.0）。

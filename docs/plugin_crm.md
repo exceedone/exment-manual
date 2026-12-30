@@ -2,6 +2,8 @@
 "Sales" is a sales app that works on the sales pack of Exment. On its home, pipeline and deal pages, you move your work forward while you see the progress of the deals and the numbers. The data stays in normal Exment tables, so the fields, views, permissions and API work as they are. It is free.  
 This page is for system administrators who install and set up the sales app, and for sales staff who use it every day.
 
+Note: being prepared for release (0.1.0). Once released, it is installed like the other official plugins, from "Free official plugins" of Feature Management or from [GitHub Releases](https://github.com/exceedone/exment-plugins/releases) ([Official plugins and packs](/plugin_official)).
+
 - Source code and description: [exceedone/exment-plugins (crm)](https://github.com/exceedone/exment-plugins/tree/main/crm)
 - Name: Exment Plugin CRM (Sales). The internal name is `ExmentCRM`, and the URL is `/plugins/exment_crm`.
 - It is under development. What it has now is the home, the pipeline and the deal page. The pages of today's visits and follow-ups and of target and actual come in the next version.

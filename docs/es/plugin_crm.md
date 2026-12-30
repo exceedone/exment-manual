@@ -2,6 +2,8 @@
 "Ventas" es una aplicación de ventas que funciona sobre el paquete de ventas de Exment. En el inicio, el embudo de ventas (pipeline) y la página de la oportunidad, se trabaja viendo el avance de las oportunidades y las cifras. Los datos se quedan en tablas normales de Exment, así que los campos, las vistas, los permisos y la API se pueden usar tal cual. Es gratuito.  
 Esta página es para los administradores del sistema que instalan y configuran la aplicación de ventas, y para las personas de ventas que la usan cada día.
 
+Nota: está en preparación para su publicación (0.1.0). Cuando se publique, se podrá instalar como los demás plugins oficiales, desde "Plugins oficiales gratuitos (incluidos con Exment)" de la "Gestión de funciones" y desde [Releases de GitHub](https://github.com/exceedone/exment-plugins/releases) ([Lista de plugins oficiales y paquetes](/es/plugin_official)).
+
 - Código fuente y explicación: [exceedone/exment-plugins (crm)](https://github.com/exceedone/exment-plugins/tree/main/crm)
 - Nombre: Exment Plugin CRM（営業）. El nombre interno es `ExmentCRM` y la URL es `/plugins/exment_crm`.
 - Está en desarrollo. Por ahora tiene el inicio, el embudo de ventas y la página de la oportunidad. Las visitas y seguimientos de hoy y la página de presupuesto y real llegarán en las próximas versiones.

@@ -1,6 +1,8 @@
 # Nhập từ Misoca (ExmentMisoca, plugin chính thức)
 Plugin này nhập đối tác, mặt hàng, báo giá, hóa đơn và phiếu giao hàng của Misoca vào các bảng của [gói bán hàng](/vi/feature_sales) trong Exment (connector của [Đồng bộ dữ liệu](/vi/sync)). Từ Exment 7.3.1, cũng có thể gửi đối tác, mặt hàng và chứng từ của Exment sang Misoca. Plugin miễn phí.
 
+※Đang chuẩn bị phát hành (0.1.0). Sau khi phát hành, giống các plugin chính thức khác, có thể cài từ "Plugin chính thức miễn phí (đi kèm Exment)" trong "Quản lý tính năng" và từ [Releases trên GitHub](https://github.com/exceedone/exment-plugins/releases) ([Danh sách plugin chính thức và gói](/vi/plugin_official)).
+
 - Tên: Exment Plugin Misoca 取りこみ. Tên nội bộ là `ExmentMisoca`.
 - Mã nguồn: [exceedone/exment-plugins (misoca)](https://github.com/exceedone/exment-plugins/tree/main/misoca)
 - Đang phát triển (0.1.0). Việc kiểm tra với Misoca thật sẽ làm sau.

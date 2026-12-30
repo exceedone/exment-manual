@@ -47,16 +47,16 @@ Choose by the work you want to do. For a business app plugin, add its pack first
 ## Business apps
 | Plugin | What it does | Pack it uses | Version | Price |
 | --- | --- | --- | --- | --- |
-| [Project Management](/plugin_pm) (ExmentPM) | Projects and issues (tickets), boards, Gantt charts, wiki, files, import from Backlog | None (it makes its own tables) | 1.12 | Free |
+| [Project Management](/plugin_pm) (ExmentPM) | Projects and issues (tickets), boards, Gantt charts, wiki, files, import from Backlog | None (it makes its own tables) | 1.15 | Free |
 | [Support Desk](/plugin_support_desk) (ExmentSupportDesk) | A desk for IT support and inquiries. Requests by mail, progress shared without login, a customer portal, SLA, knowledge, an intake for monitoring alerts | None (it makes its own tables) | 1.3 | Free |
 | [Groupware](/plugin_groupware) (ExmentGroupware) | Web mail, opening and editing Office files in the browser, chat (calls), calendar links (ICS, Google, Microsoft 365) | None | 0.6 | Free |
-| [SNS tool](/plugin_sns) (ExmentSns) | Messages to customers through your SNS accounts (LINE Official Account today; Meta, X and Google coming soon): friends, tags, templates, a message to one friend, broadcasts narrowed by tags, step messages, opt-out, logs, a dashboard | None (it makes its own tables) | 0.2 (Exment 7.3.3 or later) | Free |
-| [Sales](/plugin_crm) (ExmentCRM) | Home, pipeline, deal details, today's visits and follow-ups, budget and actual | Sales pack | 0.1 | Free |
-| [Documents](/plugin_sales) (ExmentSales) | Make quotes, order confirmations, delivery notes, invoices and receipts: enter on the left and see the A4 page on the right | Sales pack | 0.1 | Free |
+| [SNS tool](/plugin_sns) (ExmentSns) | Messages to customers through your SNS accounts (LINE Official Account today; Meta, X and Google coming soon): friends, tags, templates, a message to one friend, broadcasts narrowed by tags, step messages, opt-out, logs, a dashboard | None (it makes its own tables) | Being prepared for release (Exment 7.3.3 or later) | Free |
+| [Sales](/plugin_crm) (ExmentCRM) | Home, pipeline, deal details, today's visits and follow-ups, budget and actual | Sales pack | Being prepared for release | Free |
+| [Documents](/plugin_sales) (ExmentSales) | Make quotes, order confirmations, delivery notes, invoices and receipts: enter on the left and see the A4 page on the right | Sales pack | Being prepared for release | Free |
 | [Assets](/plugin_assets) | The numbers of assets, lending and returning, stocktakes (QR), maintenance dates | Asset pack | Being prepared for release | Free |
-| [Requests and approvals](/plugin_requests) (ExmentRequests) | The status of your requests, the approval inbox (the workflow of Exment), expense totals | Request pack | 0.1 (Exment 7.3.0 or later) | Free |
-| [HR](/plugin_hr) (ExmentHR) | A directory with limited fields, the page of an employee (personal fields only for self, manager and HR), HR numbers and procedures | HR pack | 0.1 (Exment 7.3.0 or later) | Free |
-| [General affairs](/plugin_ga) (ExmentGA) | A home with the deadlines of contracts, documents, inspections and asset maintenance | Contract pack, general affairs pack, asset pack | 0.1 (Exment 7.3.0 or later) | Free |
+| [Requests and approvals](/plugin_requests) (ExmentRequests) | The status of your requests, the approval inbox (the workflow of Exment), expense totals | Request pack | Being prepared for release (Exment 7.3.0 or later) | Free |
+| [HR](/plugin_hr) (ExmentHR) | A directory with limited fields, the page of an employee (personal fields only for self, manager and HR), HR numbers and procedures | HR pack | Being prepared for release (Exment 7.3.0 or later) | Free |
+| [General affairs](/plugin_ga) (ExmentGA) | A home with the deadlines of contracts, documents, inspections and asset maintenance | Contract pack, general affairs pack, asset pack | Being prepared for release (Exment 7.3.0 or later) | Free |
 
 ## Packs (Exment itself)
 | Pack | What it adds | Business apps that use it | Page |
@@ -83,8 +83,8 @@ For how to add, update and undo a pack, see [Packs](/pack).
 ## Look and tools
 | Plugin | What it does | Version | Page |
 | --- | --- | --- | --- |
-| Corporate theme (ExmentThemeCorporate) | A look for company sites and in-house portals (dark blue, a navy left menu, a two-column login screen) | 0.1 | [Corporate theme](/plugin_theme_corporate) |
-| Bulk download of attachments (ExmentAttachmentExport) | From the data list, puts the attachments in one folder per data, all in one zip | 0.1 | [Bulk download of attachments](/plugin_attachment_export) |
+| Corporate theme (ExmentThemeCorporate) | A look for company sites and in-house portals (dark blue, a navy left menu, a two-column login screen) | Being prepared for release | [Corporate theme](/plugin_theme_corporate) |
+| Bulk download of attachments (ExmentAttachmentExport) | From the data list, puts the attachments in one folder per data, all in one zip | Being prepared for release | [Bulk download of attachments](/plugin_attachment_export) |
 
 The versions are the released versions when this page was written (December 2026). You can check the version installed now in "Settings: System" ("Admin Setting" on sites used since older versions) → "[Plugin](/plugin)".
 

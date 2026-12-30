@@ -1,6 +1,8 @@
 # Liên kết kintone (ExmentKintone, plugin chính thức)
 Plugin này nhập bản ghi của ứng dụng kintone vào bảng của Exment theo giờ cố định (connector của [Đồng bộ dữ liệu](/vi/sync)). Cũng có thể dùng để chuyển từ kintone sang Exment. Plugin miễn phí.
 
+※Đang chuẩn bị phát hành (0.1.0). Sau khi phát hành, giống các plugin chính thức khác, có thể cài từ "Plugin chính thức miễn phí (đi kèm Exment)" trong "Quản lý tính năng" và từ [Releases trên GitHub](https://github.com/exceedone/exment-plugins/releases) ([Danh sách plugin chính thức và gói](/vi/plugin_official)).
+
 - Tên: Exment Plugin kintone 連携. Tên nội bộ là `ExmentKintone`.
 - Mã nguồn: [exceedone/exment-plugins (kintone)](https://github.com/exceedone/exment-plugins/tree/main/kintone)
 - Đang phát triển (0.1.0).

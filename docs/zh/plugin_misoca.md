@@ -1,6 +1,8 @@
 # Misoca 导入（ExmentMisoca・官方插件）
 这是一个把 Misoca 的往来单位、品目、报价单、发票、送货单导入 Exment [销售包](/zh/feature_sales)的表的插件（[数据同步](/zh/sync)的连接器）。在 Exment 7.3.1 及以上版本中，也可以把 Exment 的客户、品目和单据发送到 Misoca。免费。
 
+※正在准备公开（0.1.0）。公开后，和其他官方插件一样，可以从“功能管理”的“免费官方插件”和 [GitHub 的 Releases](https://github.com/exceedone/exment-plugins/releases) 加入（[官方插件与包一览](/zh/plugin_official)）。
+
 - 名称：Exment Plugin Misoca 取りこみ。内部名称是 `ExmentMisoca`。
 - 源代码：[exceedone/exment-plugins（misoca）](https://github.com/exceedone/exment-plugins/tree/main/misoca)
 - 正在开发中（0.1.0）。在真实 Misoca 上的确认尚未进行。

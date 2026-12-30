@@ -2,6 +2,8 @@
 "영업"은 Exment의 영업 팩 위에서 동작하는 영업 앱입니다. 홈·파이프라인·영업 기회 페이지에서 영업 기회의 진행 상황과 숫자를 보면서 일을 진행합니다. 데이터는 Exment의 일반 테이블 그대로이므로 항목·뷰·권한·API를 그대로 쓸 수 있습니다. 무료입니다.  
 이 페이지는 영업 앱을 넣고 설정하는 시스템 관리자와, 매일 사용하는 영업 담당자를 위한 페이지입니다.
 
+※공개 준비 중입니다(0.1.0). 공개되면 다른 공식 플러그인과 마찬가지로 "기능 관리"의 "무료 공식 플러그인"과 [GitHub의 Releases](https://github.com/exceedone/exment-plugins/releases)에서 넣을 수 있습니다([공식 플러그인과 팩 목록](/ko/plugin_official)).
+
 - 소스 코드·설명: [exceedone/exment-plugins(crm)](https://github.com/exceedone/exment-plugins/tree/main/crm)
 - 이름: Exment Plugin CRM(영업). 내부 이름은 `ExmentCRM`, URL은 `/plugins/exment_crm` 입니다.
 - 개발 중입니다. 지금 있는 것은 홈·파이프라인·영업 기회 페이지입니다. 오늘의 방문과 후속 조치·예산 대비 실적 페이지는 다음 버전부터 들어갑니다.

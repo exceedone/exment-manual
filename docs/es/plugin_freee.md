@@ -1,6 +1,8 @@
 # freee (ExmentFreee, plugin oficial)
 Este plugin conecta freee Contabilidad con el [paquete de ventas](/es/feature_sales) de Exment mediante la [Sincronización de datos](/es/sync) (Exment 7.3.1 o posterior). Intercambia clientes y artículos, envía las facturas como operaciones de venta e importa el estado de los cobros. Es gratuito.
 
+Nota: está en preparación para su publicación (0.1.0). Cuando se publique, se podrá instalar como los demás plugins oficiales, desde "Plugins oficiales gratuitos (incluidos con Exment)" de la "Gestión de funciones" y desde [Releases de GitHub](https://github.com/exceedone/exment-plugins/releases) ([Lista de plugins oficiales y paquetes](/es/plugin_official)).
+
 - El nombre interno es `ExmentFreee`.
 - Código fuente: [exceedone/exment-plugins (freee)](https://github.com/exceedone/exment-plugins/tree/main/freee)
 - Está en desarrollo (0.1.0).

@@ -1,6 +1,8 @@
 # 첨부 파일 일괄 다운로드(ExmentAttachmentExport·공식 플러그인)
 데이터 목록에서 표시하고 있는 데이터의 첨부 파일을 하나의 zip으로 다운로드하는 플러그인입니다. 무료입니다.
 
+※공개 준비 중입니다(0.1.0). 공개되면 다른 공식 플러그인과 마찬가지로 "기능 관리"의 "무료 공식 플러그인"과 [GitHub의 Releases](https://github.com/exceedone/exment-plugins/releases)에서 넣을 수 있습니다([공식 플러그인과 팩 목록](/ko/plugin_official)).
+
 - 이름: Exment Plugin Attachment Export(첨부 파일 일괄 다운로드). 내부 이름은 `ExmentAttachmentExport`, 종류는 내보내기입니다.
 - 소스 코드: [exceedone/exment-plugins(attachment-export)](https://github.com/exceedone/exment-plugins/tree/main/attachment-export)
 - 개발 중입니다(0.1.0).

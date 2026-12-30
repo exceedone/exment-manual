@@ -1,6 +1,8 @@
 # Misoca 取りこみ（ExmentMisoca・公式プラグイン）
 Misoca の取引先・品目・見積書・請求書・納品書を、Exment の[営業パック](/ja/feature_sales)のテーブルに取りこむプラグインです（[データ同期](/ja/sync)のコネクタ）。Exment 7.3.1 以降は、Exment の取引先・品目・帳票を Misoca に送ることもできます。無料です。
 
+※公開の準備中です（0.1.0）。公開したら、ほかの公式プラグインと同じく「機能の管理」の「無料の公式プラグイン」と [GitHub の Releases](https://github.com/exceedone/exment-plugins/releases) から入れられます（[公式プラグインとパックの一覧](/ja/plugin_official)）。
+
 - 名前：Exment Plugin Misoca 取りこみ。内部名は `ExmentMisoca` です。
 - ソースコード：[exceedone/exment-plugins（misoca）](https://github.com/exceedone/exment-plugins/tree/main/misoca)
 - 開発中です（0.1.0）。本物の Misoca での確かめは、これからです。
