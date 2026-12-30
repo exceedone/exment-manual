@@ -1,0 +1,37 @@
+WEBVTT
+
+00:00:00.100 --> 00:00:09.011
+Tổ chức có thể có quan hệ cha và con.
+Dưới Công ty A là Phòng Kinh doanh, rồi Phòng Kinh doanh 1 và 2.
+
+00:00:09.161 --> 00:00:15.495
+Khi cấp quyền cho Phòng Kinh doanh,
+chọn một trong bốn loại để quyết định bao gồm đến ai.
+
+00:00:15.645 --> 00:00:20.720
+1. Chỉ tổ chức đó.
+Chỉ có Trưởng phòng Kinh doanh.
+
+00:00:20.870 --> 00:00:26.177
+2. Bao gồm cả cấp cha.
+Có thêm Giám đốc công ty A.
+
+00:00:26.327 --> 00:00:32.542
+3. Bao gồm cả cấp con.
+Có thêm người của Phòng Kinh doanh 1 và 2.
+
+00:00:32.692 --> 00:00:39.039
+4. Cả cấp cha và cấp con.
+Dù vậy, Phòng Kỹ thuật bên cạnh vẫn không được bao gồm.
+
+00:00:39.189 --> 00:00:43.481
+Thiết lập này dùng được cho nhóm vai trò
+và chia sẻ dữ liệu.
+
+00:00:43.631 --> 00:00:50.650
+Khi chuyển đổi form và trong workflow,
+chỉ tính tổ chức mà người dùng trực thuộc.
+
+00:00:50.800 --> 00:00:57.747
+Quyết định bao gồm đến đâu,
+rồi thiết lập chung theo từng tổ chức.

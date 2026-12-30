@@ -1,0 +1,37 @@
+WEBVTT
+
+00:00:00.100 --> 00:00:09.011
+Las organizaciones pueden tener niveles superiores e inferiores:
+Empresa A, Departamento de Ventas, Ventas 1 y Ventas 2.
+
+00:00:09.161 --> 00:00:15.495
+Al dar un permiso al Departamento de Ventas,
+elija entre cuatro tipos a quién incluye.
+
+00:00:15.645 --> 00:00:20.720
+1. Solo esa organización.
+Entra solo el Director de Ventas.
+
+00:00:20.870 --> 00:00:26.177
+2. Incluir el nivel superior.
+Entra también el Presidente de la empresa A.
+
+00:00:26.327 --> 00:00:32.542
+3. Incluir los niveles inferiores.
+Entran también las personas de Ventas 1 y Ventas 2.
+
+00:00:32.692 --> 00:00:39.039
+4. Incluir ambos.
+Aun así, el Departamento Técnico, al lado, no entra.
+
+00:00:39.189 --> 00:00:43.481
+Este ajuste sirve para los grupos de roles
+y para compartir datos.
+
+00:00:43.631 --> 00:00:50.650
+Al cambiar de formulario y en los flujos de trabajo
+solo cuenta la organización a la que pertenece el usuario.
+
+00:00:50.800 --> 00:00:57.747
+Decida hasta dónde incluir
+y configure todo junto por organización.

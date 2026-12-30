@@ -1,0 +1,36 @@
+WEBVTT
+
+00:00:00.100 --> 00:00:03.987
+A new user can use almost nothing at first.
+
+00:00:04.137 --> 00:00:10.316
+Permissions are set at three levels:
+the whole system, tables, and single records.
+
+00:00:10.466 --> 00:00:18.088
+Most of the time, you use a role group.
+Put users or organizations in it, and set permissions once.
+
+00:00:18.238 --> 00:00:23.507
+For example, the Sales group
+gets "Edit All Data" for Customer.
+
+00:00:23.657 --> 00:00:28.382
+The other staff go in the General group,
+with "View All Data".
+
+00:00:28.532 --> 00:00:33.422
+A person in both groups
+gets the permissions of both together.
+
+00:00:33.572 --> 00:00:39.194
+To show just one record, use "Share".
+Choose the people for each record.
+
+00:00:39.344 --> 00:00:46.090
+A person with no permission for that table
+cannot open the record, even when it is shared.
+
+00:00:46.240 --> 00:00:53.086
+Set the rules with role groups,
+and share single records when you need to.

@@ -1,0 +1,35 @@
+WEBVTT
+
+00:00:00.100 --> 00:00:05.482
+Registering a user is not enough to log in.
+There are two steps.
+
+00:00:05.632 --> 00:00:12.707
+1. Register the user. The user code, user name
+and e-mail address are required.
+
+00:00:12.857 --> 00:00:17.721
+If needed, choose the organization
+and the role group too.
+
+00:00:17.871 --> 00:00:22.648
+2. Set "Login Authorization Granted" to YES.
+
+00:00:22.798 --> 00:00:29.789
+The password can be created automatically
+and sent by e-mail, or you can enter it yourself.
+
+00:00:29.939 --> 00:00:34.097
+To send it automatically,
+set up e-mail first.
+
+00:00:34.247 --> 00:00:36.908
+Now the user can log in.
+
+00:00:37.058 --> 00:00:42.296
+What they can use depends on permissions.
+Do not forget the role group.
+
+00:00:42.446 --> 00:00:49.889
+Register the user, then allow the login.
+Two steps, and they can log in.

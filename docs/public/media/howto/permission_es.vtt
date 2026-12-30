@@ -1,0 +1,37 @@
+WEBVTT
+
+00:00:00.100 --> 00:00:03.987
+Al principio, un usuario nuevo
+casi no puede usar ninguna función.
+
+00:00:04.137 --> 00:00:10.316
+Los permisos se deciden en tres unidades:
+todo el sistema, la tabla y el dato.
+
+00:00:10.466 --> 00:00:18.088
+Lo habitual es usar un grupo de roles. Se incluyen usuarios
+u organizaciones y se les dan los permisos juntos.
+
+00:00:18.238 --> 00:00:23.507
+Por ejemplo, el "Grupo de ventas" recibe
+"Editar todos los datos" en "Clientes".
+
+00:00:23.657 --> 00:00:28.382
+El resto del personal va en otro grupo,
+con "Ver todos los datos".
+
+00:00:28.532 --> 00:00:33.422
+Quien está en los dos grupos
+recibe los permisos de ambos juntos.
+
+00:00:33.572 --> 00:00:39.194
+Para mostrar un solo dato, use "Compartir".
+En cada dato puede elegir con quién.
+
+00:00:39.344 --> 00:00:46.090
+Quien no tiene ningún permiso en esa tabla
+no puede abrir el dato, aunque se comparta.
+
+00:00:46.240 --> 00:00:53.086
+Decida las reglas con los grupos de roles
+y use "Compartir" para las excepciones.

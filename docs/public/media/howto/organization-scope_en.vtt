@@ -1,0 +1,37 @@
+WEBVTT
+
+00:00:00.100 --> 00:00:09.011
+Organizations can have parents and children.
+Company A, the Sales Department, then Sales 1 and 2.
+
+00:00:09.161 --> 00:00:15.495
+When you give a permission to the Sales Department,
+choose who is included, from four types.
+
+00:00:15.645 --> 00:00:20.720
+1. Only that organization.
+Just the Sales Manager.
+
+00:00:20.870 --> 00:00:26.177
+2. Include the parent.
+The President of Company A is added.
+
+00:00:26.327 --> 00:00:32.542
+3. Include the children.
+The people in Sales 1 and 2 are added.
+
+00:00:32.692 --> 00:00:39.039
+4. Include both.
+The Technical Department next to it is still not included.
+
+00:00:39.189 --> 00:00:43.481
+This setting works for role groups
+and for data sharing.
+
+00:00:43.631 --> 00:00:50.650
+For switching forms and for workflows,
+only the organization a user belongs to counts.
+
+00:00:50.800 --> 00:00:57.747
+Decide how far to include,
+then set things up by organization.

@@ -1,0 +1,35 @@
+WEBVTT
+
+00:00:00.100 --> 00:00:05.482
+Registrar el usuario no basta para iniciar sesión.
+Son dos pasos.
+
+00:00:05.632 --> 00:00:12.707
+(1) Registre el usuario. El código de usuario, el nombre
+y el correo electrónico son obligatorios.
+
+00:00:12.857 --> 00:00:17.721
+Si hace falta, elija también
+la organización y el grupo de roles.
+
+00:00:17.871 --> 00:00:22.648
+(2) Ponga "Conceder acceso de inicio de sesión" en YES.
+
+00:00:22.798 --> 00:00:29.789
+La contraseña se puede crear automáticamente y enviar
+por correo, o la puede escribir usted.
+
+00:00:29.939 --> 00:00:34.097
+Para el envío automático,
+primero hay que configurar el correo.
+
+00:00:34.247 --> 00:00:36.908
+Ya puede iniciar sesión.
+
+00:00:37.058 --> 00:00:42.296
+Lo que puede usar depende de los permisos.
+No olvide configurar el grupo de roles.
+
+00:00:42.446 --> 00:00:49.889
+Registrar el usuario y permitir el acceso.
+Con estos dos pasos ya puede iniciar sesión.

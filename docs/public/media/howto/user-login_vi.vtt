@@ -1,0 +1,35 @@
+WEBVTT
+
+00:00:00.100 --> 00:00:05.482
+Chỉ đăng ký người dùng thì chưa đăng nhập được.
+Có hai bước.
+
+00:00:05.632 --> 00:00:12.707
+① Đăng ký người dùng. Bắt buộc có mã người dùng,
+tên người dùng và địa chỉ email.
+
+00:00:12.857 --> 00:00:17.721
+Nếu cần, chọn cả tổ chức trực thuộc
+và nhóm vai trò.
+
+00:00:17.871 --> 00:00:22.648
+② Đặt "Cấp quyền đăng nhập" là YES.
+
+00:00:22.798 --> 00:00:29.789
+Mật khẩu có thể được tạo tự động và gửi qua email,
+hoặc tự nhập.
+
+00:00:29.939 --> 00:00:34.097
+Để gửi tự động,
+trước hết cần thiết lập email.
+
+00:00:34.247 --> 00:00:36.908
+Vậy là đăng nhập được.
+
+00:00:37.058 --> 00:00:42.296
+Chức năng dùng được do quyền quyết định.
+Đừng quên thiết lập nhóm vai trò.
+
+00:00:42.446 --> 00:00:49.889
+Đăng ký, rồi cho phép đăng nhập.
+Với hai bước này là đăng nhập được.
