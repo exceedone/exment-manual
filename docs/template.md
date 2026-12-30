@@ -164,7 +164,7 @@ After importing, put the sales staff in **Sales** in "Role Group".
 | What it adds | Contents |
 |---|---|
 | Tables | Staff (staff no., user, department, position, employment type, joined on, extension, work location, status active / on leave / left), joining & leaving (type, person, date, status to do / in progress / done; lines: task, assignee, due, done) |
-| Role groups | HR & general affairs (see, make and edit everything), Staff (see the staff list) |
+| Role groups | HR & general affairs (see, make and edit everything), Staff (in packs added with v7.3.4 or later, it has no permissions on the staff list or the procedures. See "Permissions of the staff list" in [HR pack](/pack_hr)) |
 | Menu | HR & general affairs ▸ Staff, Joining & leaving (shown only to the two role groups and system administrators) |
 
 The staff list is a table of its own linked by a "User" column; no column is added to the login users. For someone without a user yet (before joining), write the name in "Person".
