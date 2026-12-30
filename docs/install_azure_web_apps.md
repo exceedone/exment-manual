@@ -1,4 +1,4 @@
-# (For advanced users, beta version) Environment construction with Azure Web Apps
+# (For advanced users) Environment construction with Azure Web Apps
 These are the steps to put Exment on Azure App Service (Web Apps) on Linux, with Azure Database for MySQL.
 
 > **We tried these steps to the end on a real Azure subscription.**

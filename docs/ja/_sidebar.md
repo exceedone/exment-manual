@@ -11,6 +11,7 @@
     * [Docker](/ja/install_docker)
     * [AWS（1 台の構成）](/ja/install_aws_single)
     * [AWS（冗長構成・ベータ版）](/ja/install_aws)
+    * [Azure Web Apps](/ja/install_azure_web_apps)
     * [XAMPP（Windows）](/ja/install_xampp)
     * [XAMPP（Mac）](/ja/install_xampp_mac)
     * [MySQL を入れる](/ja/install_mysql)

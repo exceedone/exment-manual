@@ -1,4 +1,4 @@
-# (Dành cho người dùng nâng cao, bản beta) Dựng môi trường bằng Azure Web Apps
+# (Dành cho người dùng nâng cao) Dựng môi trường bằng Azure Web Apps
 Đây là các bước cài Exment trên Azure App Service (Web Apps) chạy Linux, cùng với Azure Database for MySQL.
 
 > **Chúng tôi đã chạy thử các bước này đến cuối trên Azure thực tế.**

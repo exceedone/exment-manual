@@ -1,4 +1,4 @@
-# (面向高级用户、测试版)用 Azure Web Apps 搭建环境
+# (面向高级用户)用 Azure Web Apps 搭建环境
 本页说明在 Azure App Service（Web Apps）的 Linux 和 Azure Database for MySQL 上安装 Exment 的步骤。
 
 > **我们在实际的 Azure 上从头到尾试过这些步骤。**

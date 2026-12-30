@@ -75,8 +75,8 @@
 
 ## 鍵の入れ替え
 - KMS の鍵：KMS の自動ローテーションを使用します。以前のラップした鍵も、そのまま復号できます。Exment の設定を変更する必要はありません。
-- データの鍵：`php artisan exment:data-key generate` で新しい鍵を生成して先頭に追加し、`php artisan config:cache` を実行します。キューのワーカーを使っているサイトは、続けて `php artisan queue:restart` も実行します。そのあと、`php artisan exment:data-key rotate` を実行します。暗号化した列の値と、下記の設定の秘密情報が、新しい鍵で暗号化し直されます。古い鍵は、`php artisan exment:data-key status` で件数が 0 になったことを確認してから削除します。`rotate` のコマンドも、[メンテナンスモード](/ja/maintenance)にして、だれもデータを保存しない間に実行してください。実行の間に保存した内容が、前の値にもどることがあります。
-- 古い鍵を消す前に：2 段階認証・ログイン設定・通知・共有リンクなどの秘密も、同じ鍵で暗号化しています。`data-key status` の数には入らないので、0 でも前の鍵が要ることがあります。[バックアップ](/ja/backup)を取り、`php artisan exment:app-key migrate` を実行してください。`php artisan exment:app-key status` の「to move」「not read」「failed」がすべて 0 で、`php artisan exment:data-key status` でも前の鍵の値が 0 なのを確かめてから、前の鍵を外し、もう一度 `php artisan config:cache` を実行します。キューのワーカーを使っているサイトは、続けて `php artisan queue:restart` も実行します。前のバックアップを残す間は、前の鍵の写しを、サーバーとは別の安全な場所に残してください。前の鍵の値が 0 でないときは、前の鍵を外さないでください。外すと、その値が読めなくなります。
+- データの鍵：`php artisan exment:data-key generate` で新しい鍵を生成して先頭に追加し、`php artisan config:cache` を実行します。キューのワーカーを使っているサイトは、続けて `php artisan queue:restart` も実行します。そのあと、`php artisan exment:data-key rotate` を実行します。暗号化した列の値と、下記の設定の秘密情報が、新しい鍵で暗号化し直されます。`php artisan exment:data-key status` で古い鍵の件数が 0 になっても、すぐには削除しないでください（下の「古い鍵を消す前に」をご覧ください）。`rotate` のコマンドも、[メンテナンスモード](/ja/maintenance)にして、だれもデータを保存しない間に実行してください。実行の間に保存した内容が、前の値にもどることがあります。
+- 古い鍵を消す前に：2 段階認証・ログイン設定・通知・共有リンクなどの秘密も、同じ鍵で暗号化しています。`data-key status` の数には入らないので、0 でも前の鍵が要ることがあります。[バックアップ](/ja/backup)を取り、`php artisan exment:app-key migrate` を実行してください。`php artisan exment:app-key status` の「to move」「not read」「failed」がすべて 0 で、`php artisan exment:data-key status` でも前の鍵の値が 0 なのを確かめます。0 になっても、すぐには外さないでください。もう一度 `php artisan exment:data-key rotate` を実行し、「left as they are」を含む注意が 1 つも表示されないことを確認してから、前の鍵を外し、もう一度 `php artisan config:cache` を実行します。キューのワーカーを使っているサイトは、続けて `php artisan queue:restart` も実行します。前のバックアップを残す間は、前の鍵の写しを、サーバーとは別の安全な場所に残してください。前の鍵の値が 0 でないときや、この注意が表示されたときは、前の鍵を残してください。外すと、読めなくなる値があります。分からないときは、[お問い合わせ](https://exment.net/inquiry/)ください。
 
 ## 鍵のサービスにつながらないとき
 - 暗号化した列だけ「今は読めません」と表示されます。ほかの画面や列は通常どおり使用できます。
