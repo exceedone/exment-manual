@@ -194,7 +194,7 @@ El servidor antiguo no se toca, por lo que es el método más seguro. El nuevo p
    mysqldump -h (servidor antiguo) -u root -p --single-transaction --routines --triggers --hex-blob --default-character-set=utf8mb4 --result-file=exment.sql exment_database
    ~~~
 
-   **Si hace el volcado de un servidor MariaDB**, añada también `--skip-add-locks` ([detalles](/es/backup?id=mysqldump-mariadb)).
+   **Si hace el volcado de un servidor MariaDB**, añada también `--skip-add-locks`. En 10.11.17 a 10.11.19 y 11.4.11 a 11.4.13, añada además `--skip-disable-keys` ([detalles](/es/backup?id=mysqldump-mariadb)).
 
    <span class="red bold">Si el servidor nuevo está en el mismo equipo con otro puerto, añada `-h 127.0.0.1 -P (puerto)` a todos los comandos.</span> Si no, puede cargar el volcado en el servidor antiguo.
 

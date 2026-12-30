@@ -201,6 +201,20 @@ Haben Sie schon einen Dump, lassen Sie beim Einspielen die Zeilen weg, die die T
 sed -e '/^LOCK TABLES `.*` WRITE;$/d' -e '/^UNLOCK TABLES;$/d' exment.sql | mariadb -h (Server) -u root -p --default-character-set=utf8mb4 exment_database
 ~~~
 
+<a id="mariadb-dump-memory"></a>
+
+**Unter MariaDB 10.11.17 bis 10.11.19 und 11.4.11 bis 11.4.13 kann der Speicherbedarf der Datenbank beim Einspielen eines Dumps immer weiter wachsen, bis die Datenbank anhält.** Er wächst auch nach dem Ende des Einspielens weiter.
+
+- Wir empfehlen **10.11.20 oder neuer für 10.11 und 11.4.14 oder neuer für 11.4**. Bei unseren Prüfungen mit 10.11.20 und 11.4.14 trat es nicht auf.
+- Wenn Sie einen Dump in eine der oben genannten Versionen einspielen müssen, erstellen Sie ihn neu mit `--skip-add-locks` und `--skip-disable-keys`. Bei unserer Prüfung mit 11.4.12 trat es so nicht auf (in einem Linux-Terminal ausführen).
+
+~~~
+mariadb-dump --single-transaction --skip-add-locks --skip-disable-keys (Datenbankname) > exment.sql
+~~~
+
+- Ist es schon aufgetreten, half ein Neustart der Datenbank (geprüft mit 11.4.12). Führen Sie einen der beiden Punkte oben aus, bevor Sie denselben Dump noch einmal einspielen.
+- Bei der Wiederherstellung mit `php artisan exment:restore` trat es nicht auf (geprüft mit 11.4.12).
+
 #### Optionen für mysqldump und mysql
 Passen die TLS-Einstellungen von Client und Server nicht zusammen, können Sie Optionen in der `.env` ergänzen (ab v7.2.9).
 

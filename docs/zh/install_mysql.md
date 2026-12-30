@@ -194,7 +194,7 @@ net start MySQL84
    mysqldump -h (旧服务器) -u root -p --single-transaction --routines --triggers --hex-blob --default-character-set=utf8mb4 --result-file=exment.sql exment_database
    ~~~
 
-   **对 MariaDB 服务器做转储时**，请同时加上 `--skip-add-locks`（[详细](/zh/backup?id=mysqldump-mariadb)）。
+   **对 MariaDB 服务器做转储时**，请同时加上 `--skip-add-locks`。在 10.11.17～10.11.19 和 11.4.11～11.4.13 中，还要加上 `--skip-disable-keys`（[详细](/zh/backup?id=mysqldump-mariadb)）。
 
    <span class="red bold">新服务器在同一台电脑的另一个端口上时，请在所有命令中加上 `-h 127.0.0.1 -P (端口)`。</span>否则可能会把转储导入到旧服务器。
 

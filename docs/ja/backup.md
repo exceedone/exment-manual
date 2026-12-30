@@ -229,6 +229,20 @@ mysqldump -h (サーバー) -u root -p --single-transaction --routines --trigger
 sed -e '/^LOCK TABLES `.*` WRITE;$/d' -e '/^UNLOCK TABLES;$/d' exment.sql | mariadb -h (サーバー) -u root -p --default-character-set=utf8mb4 exment_database
 ~~~
 
+<a id="mariadb-dump-memory"></a>
+
+**MariaDB 10.11.17〜10.11.19 と 11.4.11〜11.4.13 では、ダンプを戻すと、データベースのメモリーが増え続けて、止まることがあります。** 戻し終わったあとも増え続けます。
+
+- おすすめは、**10.11 は 10.11.20 以上、11.4 は 11.4.14 以上**です。10.11.20 と 11.4.14 で確かめたところ、起きませんでした。
+- このバージョンのまま戻すときは、`--skip-add-locks` と `--skip-disable-keys` の 2 つを付けて、ダンプを取り直してください。11.4.12 で確かめたところ、起きませんでした（Linux の端末で実行します）。
+
+~~~
+mariadb-dump --single-transaction --skip-add-locks --skip-disable-keys (データベース名) > exment.sql
+~~~
+
+- 起きてしまったときは、データベースを再起動すると止まりました（11.4.12 で確認）。同じダンプをもう一度戻す前に、上のどちらかを行ってください。
+- `php artisan exment:restore` での復元では、起きませんでした（11.4.12 で確認）。
+
 #### mysqldump・mysql にオプションを渡す
 クライアントとサーバーで TLS の設定が合わないときは、`.env` でオプションを足せます（v7.2.9 から）。
 
