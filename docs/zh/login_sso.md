@@ -209,6 +209,8 @@ php artisan exment:resetpassword --user_code=(用户代码) --random=1
 EXMENT_SESSION_EXPIRE_ON_CLOSE=true
 ~~~
 
+- 写好后，执行 `php artisan config:cache`（[使修改生效](/zh/config?id=使修改生效)）。
+
 ## 常见问题
 | 症状 | 要确认的事项 |
 | --- | --- |

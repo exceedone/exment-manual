@@ -241,7 +241,7 @@ EXMENT_DB_RESTORE_OPTIONS=--skip-ssl-verify-server-cert
 
 - MariaDB のクライアント：`--skip-ssl-verify-server-cert`（my.cnf の `[client]` に `skip-ssl-verify-server-cert` と書いてもかまいません）
 - MySQL のクライアント：`--ssl-mode=DISABLED`、または CA のファイルを指定して `--ssl-mode=VERIFY_CA --ssl-ca=...`
-- 書いたあとは `php artisan config:clear`（`config:cache` を使っているときは `php artisan config:cache`）を実行してください。
+- 書いたあとは、`php artisan config:cache` を実行します（[書きかえを反映する](/ja/config?id=書きかえを反映する)）。
 
 #### MySQL 8 で local_infile が OFF の場合
 MySQL 8 では、`local_infile` は初期値で OFF です。この環境では、v7.2.8 までのリストアで、テーブルを入れかえたあとで `LOAD DATA LOCAL INFILE` が失敗し、途中でテーブルが空になることがありました。**この環境では、v7.2.8 までのリストアは使わず、v7.2.9 に上げてから行ってください。**

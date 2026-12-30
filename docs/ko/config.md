@@ -26,6 +26,7 @@ php artisan config:cache
 
 - Linux에서는 웹 서버를 실행하는 사용자로 실행합니다. 사용자가 `apache`이면 `sudo -u apache php artisan config:cache`입니다.
 - Windows의 XAMPP인 경우에는 [설정 캐시 만들기(권장)](/ko/install_xampp)를 참조하십시오.
+- 명령을 실행할 수 없는 서버에서는 [튜닝](/ko/tuning) 화면의 [설정 캐시 생성] 버튼으로 다시 만들 수 있습니다.
 - 설정 캐시를 사용하지 않는 사이트에서는 대신 `php artisan config:clear`를 실행합니다. 캐시를 삭제하는 명령입니다.
 - Exment 화면에서 ".env"를 쓴 경우에는 캐시가 자동으로 삭제되므로 이 단계는 필요하지 않습니다.
 

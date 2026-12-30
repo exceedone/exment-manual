@@ -30,7 +30,7 @@ Ví dụ: cho phép tối đa 120 lần mỗi phút
 EXMENT_API_MAX_RATE_LIMIT=120
 ~~~
 
-**(3)** Nếu đang dùng cache của cấu hình, hãy chạy lại "php artisan config:cache".
+**(3)** Chạy `php artisan config:cache` trong thư mục của Exment. Trước khi chạy, thay đổi sẽ không có hiệu lực. Xem chi tiết ở [Áp dụng thay đổi](/vi/config?id=Áp-dụng-thay-đổi).
 
 > Chi tiết về giá trị thiết lập, vui lòng xem [Danh sách giá trị thiết lập của Exment](/vi/config?id=giới-hạn-số-lần-truy-cập-api).
 

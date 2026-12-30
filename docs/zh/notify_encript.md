@@ -28,4 +28,7 @@ EXMENT_ARCHIVE_MAIL_ATTACHMENT=1
 yum install zip
 ~~~
 
+## 使修改生效
+- 更改 `.env` 之后，请执行 `php artisan config:cache`（[使修改生效](/zh/config?id=使修改生效)）。
+
 这样，设置就完成了。

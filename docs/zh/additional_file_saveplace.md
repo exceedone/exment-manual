@@ -42,7 +42,8 @@
 ### 通用设置
 <span class="red bold">在已有文件的网站上，更改保存位置后，以前的文件不会自动移动。</span>如果只更改设置，以前的附件等将无法打开。请先做好[备份](/zh/backup)，再把现有保存位置的文件按原来的文件夹结构复制到新的保存位置。更改后请确认以前的附件能否打开，确认之前请不要删除原文件。
 
-- 打开“.env”，按要更改的文件种类指定驱动。
+- 打开“.env”，按要更改的文件种类指定驱动。  
+在 .env 中，请先写好下面各驱动设置中的连接设置，最后再指定保存位置的种类（因为在不使用设置缓存的网站上，保存后会立即切换）。
 
 ~~~
 EXMENT_DRIVER_EXMENT=(附件要使用的驱动的键名)
@@ -161,6 +162,8 @@ FTP_ROOT_TEMPLATE=/var/foo/exment/ftp/template
 FTP_ROOT_PLUGIN=/var/foo/exment/ftp/plugin
 ~~~
 
+- 设置完成后，执行 `php artisan config:cache`（[使修改生效](/zh/config?id=使修改生效)）。
+
 
 
 #### SFTP
@@ -222,6 +225,8 @@ SFTP_ROOT_BACKUP=/var/foo/exment/sftp/backup
 SFTP_ROOT_TEMPLATE=/var/foo/exment/sftp/template
 SFTP_ROOT_PLUGIN=/var/foo/exment/sftp/plugin
 ~~~
+
+- 设置完成后，执行 `php artisan config:cache`（[使修改生效](/zh/config?id=使修改生效)）。
 
 
 #### Amazon S3
@@ -286,6 +291,8 @@ AWS_BUCKET_TEMPLATE=exment-template
 AWS_BUCKET_PLUGIN=exment-plugin
 ~~~
 
+- 设置完成后，执行 `php artisan config:cache`（[使修改生效](/zh/config?id=使修改生效)）。
+
 - 把附件的保存位置设为 Amazon S3 后，下载附件时会重定向到 Amazon S3 的临时 URL（带签名的 URL）。浏览器不经过 Exment，直接从 Amazon S3 下载文件。  
 因此，用户的浏览器必须能连接到 Amazon S3（的端点）。  
 ※临时 URL 的有效期限（分钟）可以用“.env”的“EXMENT_FILE_DOWNLOAD_TEMPORARY_URL_MINUTES”更改（默认值为 15）。详情请查看[这里](/zh/config)。
@@ -340,6 +347,8 @@ AZURE_STORAGE_CONTAINER_TEMPLATE=exment-template
 AZURE_STORAGE_CONTAINER_PLUGIN=exment-plugin
 ~~~
 
+- 设置完成后，执行 `php artisan config:cache`（[使修改生效](/zh/config?id=使修改生效)）。
+
 
 ### （2 不推荐）各驱动的设置 - 在 config 中分别指定
 这种方法按文件种类，把各驱动的信息详细地设置在 config 中。
@@ -370,6 +379,8 @@ AZURE_STORAGE_CONTAINER_PLUGIN=exment-plugin
 - 打开“.env”，添加上面“env”函数中写的设置值。
 
 - 要更改其他文件种类的驱动时，请在“.env”文件中添加设置。
+
+- 设置完成后，执行 `php artisan config:cache`（[使修改生效](/zh/config?id=使修改生效)）。
 
 
 ### 注意事项

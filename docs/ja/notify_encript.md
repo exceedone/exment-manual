@@ -28,4 +28,7 @@ EXMENT_ARCHIVE_MAIL_ATTACHMENT=1
 yum install zip
 ~~~
 
+## 書きかえを反映する
+- `.env` を書きかえたあとは、`php artisan config:cache` を実行します（[書きかえを反映する](/ja/config?id=書きかえを反映する)）。
+
 これで設定は完了です。

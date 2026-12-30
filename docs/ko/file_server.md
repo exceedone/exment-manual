@@ -82,7 +82,7 @@ Groupware의 ibisOffice라면 LibreOffice도 Docker도 필요 없고, 임대 서
 - 공유 링크의 주소를 볼 수 있는 것은 그 링크를 만든 사람과, 그 파일·폴더의 관리 권한이 있는 사람뿐입니다.
 - 사내의 사람에게 건넬 때는 "사내 링크 복사"를 씁니다. 열 수 있는 것은 그 파일을 볼 권한이 있는 사람뿐입니다.
 - 외부 공유 링크를 쓰지 못하게 할 때는 `.env`에 `EXMENT_FILE_SERVER_EXTERNAL_SHARE=false`를 적습니다. 유효 기한의 상한은 `EXMENT_FILE_SERVER_SHARE_MAX_DAYS`로 바꿀 수 있습니다.
-- 공유 링크(`/share/...`)는 사외의 사람에게 건네는 것이므로, 평소에는 시스템 설정의 웹 IP 필터를 적용하지 않습니다. 사내에서만 열게 하고 싶을 때는 `.env`에 `EXMENT_FILE_SERVER_SHARE_WEB_IP_FILTER=true`를 적습니다. 라우트를 만들 때 읽는 설정이므로, `php artisan route:cache`를 쓰는 사이트는 바꾼 뒤에 다시 한 번 실행하십시오.
+- 공유 링크(`/share/...`)는 사외의 사람에게 건네는 것이므로, 평소에는 시스템 설정의 웹 IP 필터를 적용하지 않습니다. 사내에서만 열게 하고 싶을 때는 `.env`에 `EXMENT_FILE_SERVER_SHARE_WEB_IP_FILTER=true`를 적습니다. 적은 뒤에는 `php artisan config:cache`를 실행합니다([변경을 적용한다](/ko/config?id=변경을-적용한다)).
 
 ## 열(메타데이터)
 작업 공간 설정에서 파일에 붙이는 열("고객" "종류" 등)을 만들 수 있습니다.

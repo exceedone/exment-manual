@@ -373,6 +373,8 @@ public function boot(): void
 OKTA_BASE_URL='https://<OKTA的域名>'
 ```
 
+- 在 Exment 的文件夹中执行 `php artisan config:cache`。执行之前，修改不会生效。详情请参阅[使修改生效](/zh/config?id=使修改生效)。
+
 > 本来，Socialite 要求 config/services.php 的 "client_id"、"client_secret"、"redirect" 设置值是必填的，而 Exment 的 OAuth 认证会自动加上在页面上设置的值。  
 想输入提供商特有的设置值时，请像上面那样在 config/services.php 中添加值。
 

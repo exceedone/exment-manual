@@ -209,6 +209,8 @@ SSO でログインする際、プロバイダから受け取ったユーザー�
 EXMENT_SESSION_EXPIRE_ON_CLOSE=true
 ~~~
 
+- 書いたあと、`php artisan config:cache` を実行します（[書きかえを反映する](/ja/config?id=書きかえを反映する)）。
+
 ## よくある問題
 | 症状 | 確認すること |
 | --- | --- |

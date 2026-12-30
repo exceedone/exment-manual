@@ -69,6 +69,8 @@ Add the following to the .env file.
 EXMENT_API_APPEND_LABEL=true
 ~~~
 
+When you have written it, run `php artisan config:cache` ([Apply the change](/config#apply-the-change)).
+
 ### Method 2: Add "label=1" to the request values
 The label column is added for that request only.  
 When you call the API, add "label=1". Where to add it is as follows.

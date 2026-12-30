@@ -42,7 +42,8 @@
 ### 共通設定
 <span class="red bold">すでにファイルがあるサイトでは、保存先を変えても、前のファイルは自動では移りません。</span>そのまま変えると、前の添付ファイルなどが開けなくなります。先に[バックアップ](/ja/backup)を取り、今の保存先のファイルを、フォルダーの形を変えずに新しい保存先へコピーしてください。変えたあとに前の添付ファイルが開けるか確かめ、確かめるまで元のファイルは消さないでください。
 
-- ".env"を開き、変更したいファイルの種類ごとに、ドライバを指定します。
+- ".env"を開き、変更したいファイルの種類ごとに、ドライバを指定します。  
+.env には、先に下の「ドライバごとの設定」の接続の設定を書き、保存先の種類の指定は最後に書きます（設定のキャッシュを使っていないサイトでは、保存するとすぐに切りかわるため）。
 
 ~~~
 EXMENT_DRIVER_EXMENT=(添付ファイルで使用したいドライバのキー名)
@@ -161,6 +162,8 @@ FTP_ROOT_TEMPLATE=/var/foo/exment/ftp/template
 FTP_ROOT_PLUGIN=/var/foo/exment/ftp/plugin
 ~~~
 
+- 設定が終わったら、`php artisan config:cache` を実行します（[書きかえを反映する](/ja/config?id=書きかえを反映する)）。
+
 
 
 #### SFTP
@@ -222,6 +225,8 @@ SFTP_ROOT_BACKUP=/var/foo/exment/sftp/backup
 SFTP_ROOT_TEMPLATE=/var/foo/exment/sftp/template
 SFTP_ROOT_PLUGIN=/var/foo/exment/sftp/plugin
 ~~~
+
+- 設定が終わったら、`php artisan config:cache` を実行します（[書きかえを反映する](/ja/config?id=書きかえを反映する)）。
 
 
 #### Amazon S3
@@ -286,6 +291,8 @@ AWS_BUCKET_TEMPLATE=exment-template
 AWS_BUCKET_PLUGIN=exment-plugin
 ~~~
 
+- 設定が終わったら、`php artisan config:cache` を実行します（[書きかえを反映する](/ja/config?id=書きかえを反映する)）。
+
 - 添付ファイルの保存先をAmazon S3にした場合、添付ファイルのダウンロード時は、Amazon S3の一時URL(署名付きURL)へリダイレクトされます。ブラウザが、Exmentを経由せずに、Amazon S3から直接ファイルをダウンロードします。  
 そのため、ユーザーのブラウザから、Amazon S3(のエンドポイント)へ接続できる必要があります。  
 ※一時URLの有効期限(分)は、".env"の「EXMENT_FILE_DOWNLOAD_TEMPORARY_URL_MINUTES」で変更できます(既定値は15)。詳細は[こちら](/ja/config?id=ファイルダウンロード時の一時urlの有効期限)をご確認ください。
@@ -340,6 +347,8 @@ AZURE_STORAGE_CONTAINER_TEMPLATE=exment-template
 AZURE_STORAGE_CONTAINER_PLUGIN=exment-plugin
 ~~~
 
+- 設定が終わったら、`php artisan config:cache` を実行します（[書きかえを反映する](/ja/config?id=書きかえを反映する)）。
+
 
 ### (2 非推奨)ドライバごとの設定 - configに個別に指定
 ファイルの種類ごとに、各ドライバ情報をconfigに細かく設定する方法です。
@@ -370,6 +379,8 @@ AZURE_STORAGE_CONTAINER_PLUGIN=exment-plugin
 - ".env"を開き、上記の「env」関数内に記載の設定値を追加します。
 
 - 他のファイル種類のドライバを変更する場合は、".env"ファイルに設定を追加してください。
+
+- 設定が終わったら、`php artisan config:cache` を実行します（[書きかえを反映する](/ja/config?id=書きかえを反映する)）。
 
 
 ### 注意事項
@@ -585,6 +596,8 @@ DROPBOX_APP_KEY=XXXXXX
 DROPBOX_APP_SECRET=YYYYYY
 DROPBOX_REFRESH_TOKEN=ZZZZZZ
 ```
+
+- 設定が終わったら、`php artisan config:cache` を実行します（[書きかえを反映する](/ja/config?id=書きかえを反映する)）。
 
 以上で実装は完了です。
 

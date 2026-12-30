@@ -26,7 +26,8 @@ php artisan exment:data-key generate
 ```
 DATA_ENCRYPTION_KEYS="k1:(khóa đã in ra)"
 ```
-3. **Hãy giữ một bản sao của khóa ở nơi an toàn, tách khỏi máy chủ.** Nếu mất khóa, sẽ không bao giờ đọc lại được các giá trị đã mã hóa.
+3. Chạy `php artisan config:cache` trong thư mục của Exment. Trước khi chạy, thay đổi sẽ không có hiệu lực. Xem chi tiết ở [Áp dụng thay đổi](/vi/config?id=Áp-dụng-thay-đổi).
+4. **Hãy giữ một bản sao của khóa ở nơi an toàn, tách khỏi máy chủ.** Nếu mất khóa, sẽ không bao giờ đọc lại được các giá trị đã mã hóa.
 
 Khóa cũng có thể đặt ở AWS KMS, AWS Secrets Manager hoặc Vault (`EXMENT_DATA_KEY_PROVIDER`). Xem phần chú thích trong `config/exment.php`.
 
@@ -89,9 +90,9 @@ php artisan exment:encrypt-column (tên bảng) (tên cột)
 - Đổi `APP_KEY` không ảnh hưởng đến cột mã hóa (các thiết lập mã hóa khác cần đặt lại).
 - Khi đổi khóa:
   1. Tạo khóa mới bằng `php artisan exment:data-key generate` và đặt nó **ở đầu** `DATA_ENCRYPTION_KEYS` (giữ khóa cũ ở phía sau). Ví dụ: `DATA_ENCRYPTION_KEYS="k2:(khóa mới),k1:(khóa cũ)"`
-  2. Chạy `php artisan exment:data-key rotate` để mã hóa lại các giá trị của khóa cũ bằng khóa mới. Cũng hãy chạy lệnh `rotate` trong [chế độ bảo trì](/vi/maintenance), khi không có ai lưu dữ liệu: nội dung được lưu trong lúc lệnh chạy có thể trở về giá trị cũ.
+  2. Chạy `php artisan config:cache`. Nếu trang dùng queue worker, chạy tiếp `php artisan queue:restart` ngay sau đó. Sau đó chạy `php artisan exment:data-key rotate` để mã hóa lại các giá trị của khóa cũ bằng khóa mới. Cũng hãy chạy lệnh `rotate` trong [chế độ bảo trì](/vi/maintenance), khi không có ai lưu dữ liệu: nội dung được lưu trong lúc lệnh chạy có thể trở về giá trị cũ.
   3. Thông tin bí mật của xác thực hai bước, thiết lập đăng nhập, thông báo, liên kết chia sẻ, v.v. cũng được mã hóa bằng cùng khóa. `data-key status` không đếm chúng, nên dù là 0 vẫn có thể cần khóa cũ. Hãy tạo [bản sao lưu](/vi/backup) rồi chạy `php artisan exment:app-key migrate`.
-  4. Kiểm tra rằng "to move", "not read" và "failed" của `php artisan exment:app-key status` đều là 0, và `php artisan exment:data-key status` cho thấy khóa cũ còn 0 giá trị. Sau đó mới bỏ khóa cũ. Trong thời gian còn giữ các bản sao lưu cũ, hãy giữ một bản sao của khóa cũ ở nơi an toàn ngoài máy chủ.
+  4. Kiểm tra rằng "to move", "not read" và "failed" của `php artisan exment:app-key status` đều là 0, và `php artisan exment:data-key status` cho thấy khóa cũ còn 0 giá trị. Sau đó mới bỏ khóa cũ và chạy lại `php artisan config:cache`. Nếu trang dùng queue worker, chạy lại cả `php artisan queue:restart` ngay sau đó. Trong thời gian còn giữ các bản sao lưu cũ, hãy giữ một bản sao của khóa cũ ở nơi an toàn ngoài máy chủ.
 
 ## Tham số của thông báo và tài liệu
 - `${file:tên cột}` chỉ dùng được cho tệp đính kèm của cột "Tệp" và "Hình ảnh". Các cột khác (kể cả cột mã hóa) cho giá trị trống ([Tham số](/vi/params)).

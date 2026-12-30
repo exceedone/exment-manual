@@ -354,6 +354,8 @@ which composer
 EXMENT_COMPOSER_PATH=/usr/local/bin/composer
 ```
 
+- 書いたあと、`php artisan config:cache` を実行します（[書きかえを反映する](/ja/config?id=書きかえを反映する)）。
+
 - これにより、composerまでのパスが通ります。
 
 

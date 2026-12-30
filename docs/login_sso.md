@@ -209,6 +209,8 @@ Note: see [Setting value list](/config) for how to edit the setting file.
 EXMENT_SESSION_EXPIRE_ON_CLOSE=true
 ~~~
 
+- When you have written it, run `php artisan config:cache` ([Apply the change](/config#apply-the-change)).
+
 ## Common problems
 | Problem | Where to look |
 | --- | --- |

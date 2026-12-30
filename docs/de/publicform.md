@@ -404,6 +404,8 @@ Wenn die Anfangswerte dieser Spalten nicht per ID, sondern per suuid (zufällige
 EXMENT_PUBLICFORM_URLPARAM_SUUID=true
 ```
 
+- Führen Sie danach `php artisan config:cache` aus ([Änderung übernehmen](/de/config?id=Änderung-übernehmen)).
+
 - Mit dieser Einstellung wird für die Anfangswerte der Spalten „Auswahl (aus Tabelle)“ nur noch die suuid zugelassen.
 
 - Die suuid der einzelnen Daten finden Sie auf einem dieser Wege.
@@ -427,6 +429,8 @@ EXMENT_PUBLICFORM_URLPARAM_SUUID=true
 EXMENT_PUBLICFORM_ROUTE_PREFIX=afiewqbfwehghwb
 # http://localhost/afiewqbfwehghwb/(UUID) wird zur URL des öffentlichen Formulars
 ~~~
+
+- Führen Sie im Exment-Ordner `php artisan config:cache` aus. Bis dahin wird die Änderung nicht wirksam. Näheres steht unter [Änderung übernehmen](/de/config?id=Änderung-übernehmen).
 
 ※ Bitte beachten Sie: Dieses Handbuch geht überall von „publicform“ aus.
 

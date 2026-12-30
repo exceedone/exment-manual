@@ -69,6 +69,8 @@ label列を取得したい場合は、このページの設定を行ってくだ
 EXMENT_API_APPEND_LABEL=true
 ~~~
 
+書いたあと、`php artisan config:cache` を実行します（[書きかえを反映する](/ja/config?id=書きかえを反映する)）。
+
 ### 方法2 ： リクエスト値に「label=1」追加
 そのリクエストのみ、label列を追加します。  
 API の実行時に、「label=1」を追加してください。追加する場所は、次のとおりです。

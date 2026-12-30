@@ -279,6 +279,8 @@ which composer
 EXMENT_COMPOSER_PATH=/usr/local/bin/composer
 ```
 
+- 写好后，执行 `php artisan config:cache`（[使修改生效](/zh/config?id=使修改生效)）。
+
 - 这样，到 composer 的路径就设置好了。
 
 

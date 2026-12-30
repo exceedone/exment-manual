@@ -209,6 +209,8 @@ Bạn đặt được để tự động đăng xuất khi đóng trình duyệt
 EXMENT_SESSION_EXPIRE_ON_CLOSE=true
 ~~~
 
+- Ghi xong, chạy `php artisan config:cache` ([Áp dụng thay đổi](/vi/config?id=Áp-dụng-thay-đổi)).
+
 ## Sự cố thường gặp
 | Triệu chứng | Cần kiểm tra |
 | --- | --- |

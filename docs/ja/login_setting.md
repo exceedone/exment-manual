@@ -157,7 +157,9 @@ v3.6.0以降では、ブラウザを閉じたときに自動でログアウト�
 EXMENT_SESSION_EXPIRE_ON_CLOSE=true
 ~~~
 
-- パスワードを 5 回続けて間違えると、そのユーザー名と接続元からは 60 分間ログインできなくなります。回数と時間は、`.env` の `EXMENT_MAX_ATTEMPTS`・`EXMENT_DECAY_MINUTES` で変更できます。`EXMENT_THROTTLE=false` にすると、この制限を無効にします（詳しくは[設定値一覧](/ja/config)）。
+- 書いたあと、`php artisan config:cache` を実行します（[書きかえを反映する](/ja/config?id=書きかえを反映する)）。
+
+- パスワードを 5 回続けて間違えると、そのユーザー名と接続元からは 60 分間ログインできなくなります。回数と時間は、`.env` の `EXMENT_MAX_ATTEMPTS`・`EXMENT_DECAY_MINUTES` で変更できます。`EXMENT_THROTTLE=false` にすると、この制限を無効にします（詳しくは[設定値一覧](/ja/config)）。変更したあとは、`php artisan config:cache` を実行します（[書きかえを反映する](/ja/config?id=書きかえを反映する)）。
 
 
 ## パスワードリセットコマンド

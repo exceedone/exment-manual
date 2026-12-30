@@ -77,6 +77,8 @@ v3.6.0 이후에서는 브라우저를 닫았을 때 자동으로 로그아웃�
 EXMENT_SESSION_EXPIRE_ON_CLOSE=true
 ~~~
 
+- 적은 뒤에는 `php artisan config:cache`를 실행합니다([변경을 적용한다](/ko/config?id=변경을-적용한다)).
+
 
 
 

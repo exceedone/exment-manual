@@ -375,11 +375,10 @@ php artisan migrate
 >
 > 显示“Migration already exists.”时，说明这个迁移已经存在，请忽略错误，继续执行下一个命令。
 
-- 执行下面的命令，删除设置内容的缓存。  
-※使用设置缓存时，请再次执行“php artisan config:cache”。
+- 执行下面的命令，使“.env”的修改生效。详情请参阅[使修改生效](/zh/config?id=使修改生效)。
 
 ```
-php artisan config:clear
+php artisan config:cache
 ```
 
 ### 系统设置
@@ -650,7 +649,7 @@ php artisan exment:meili-reconcile
 ### 只反映设置
 - 在“搜索词典设置”页面保存了同义词、停用词时，设置会经过队列自动反映到索引。不需要执行命令。  
 ※队列工作进程停止时不会反映。这时，请执行下面的命令。
-- 在“.env”中更改了“MEILISEARCH_LOCALES”“MEILISEARCH_PERMISSION_SCAN_CAP”“MEILISEARCH_MAX_FACET_VALUES”时，请执行下面的命令。不用重新创建索引，就可以反映设置。  
+- 在“.env”中更改了“MEILISEARCH_LOCALES”“MEILISEARCH_PERMISSION_SCAN_CAP”“MEILISEARCH_MAX_FACET_VALUES”时，请先执行 `php artisan config:cache`，再执行下面的命令。不用重新创建索引，就可以反映设置。  
 ※指定“--show”时，显示当前的设置内容。
 
 ```
@@ -661,7 +660,7 @@ php artisan exment:meili-settings --show
 
 ## 系统更新时和更改设置时
 队列工作进程是长时间运行的进程，所以不重启就不会反映代码和设置的更改。  
-进行了 Exment 的更新，或更改了 Meilisearch 的设置(“.env”中以“MEILISEARCH_”开头的设置值，或“系统设置(详细设置)”的“Meilisearch（全文搜索）设置”)时，请执行下面的命令，重启队列工作进程。
+进行了 Exment 的更新，或更改了 Meilisearch 的设置(“.env”中以“MEILISEARCH_”开头的设置值，或“系统设置(详细设置)”的“Meilisearch（全文搜索）设置”)时，请执行下面的命令，重启队列工作进程。更改了“.env”时，请在此之前执行 `php artisan config:cache`。
 
 - Linux 的情况
 

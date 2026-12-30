@@ -104,7 +104,7 @@ Give files and folders to people outside who do not log in, or receive files fro
 - The address of a share link is shown only to the user who made it and to the users with Manage on the file or folder.
 - For people inside, use "Copy the internal link": only those who may see the file can open it.
 - To turn share links off, set `EXMENT_FILE_SERVER_EXTERNAL_SHARE=false` in `.env`. The longest period can be changed with `EXMENT_FILE_SERVER_SHARE_MAX_DAYS`.
-- Share links (`/share/...`) are for people outside, so the web IP filter of the system settings is not applied to them by default. To let them open only from inside, set `EXMENT_FILE_SERVER_SHARE_WEB_IP_FILTER=true` in `.env`. It is read when the routes are made: a site that uses `php artisan route:cache` runs it again after the change.
+- Share links (`/share/...`) are for people outside, so the web IP filter of the system settings is not applied to them by default. To let them open only from inside, set `EXMENT_FILE_SERVER_SHARE_WEB_IP_FILTER=true` in `.env`. When you have written it, run `php artisan config:cache` ([Apply the change](/config#apply-the-change)).
 
 ## Columns (metadata)
 In the workspace settings, make columns for the files (as "Customer" or "Kind").

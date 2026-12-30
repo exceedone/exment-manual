@@ -372,6 +372,8 @@ OAuth サインインのプロバイダによっては、追加の設定が必�
 OKTA_BASE_URL='https://<OKTAのドメイン>'
 ```
 
+- Exment のフォルダーで `php artisan config:cache` を実行します。実行するまで、書きかえは反映されません。くわしくは[書きかえを反映する](/ja/config?id=書きかえを反映する)をご覧ください。
+
 > 本来、Socialiteでは、config/services.phpの"client_id", "client_secret", "redirect"の設定値を必須としており、ExmentのOAuth認証では、画面で設定した値を、自動的に付与するようになっています。  
 プロバイダ独自の設定値を入力したい場合は、config/services.phpに、上記のように値を追加するようにしてください。
 

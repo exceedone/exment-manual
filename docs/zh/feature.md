@@ -139,7 +139,7 @@ EXMENT_FEATURES_LOCKED=file_server,studio
 
 固定的功能在这个页面显示为“此环境中不可用”。
 
-※更改 `.env` 之后，在使用设置缓存的服务器上，请执行 `php artisan config:clear`（或 `php artisan config:cache`）。
+※更改 `.env` 之后，请执行 `php artisan config:cache`（[使修改生效](/zh/config?id=使修改生效)）。
 
 ## 决定的顺序
 能否使用，按从上到下的顺序决定。下面的设置不能比上面的设置放得更宽。

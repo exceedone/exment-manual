@@ -87,7 +87,7 @@ MAIL_FROM_ADDRESS=(Absenderadresse)
 MAIL_FROM_NAME=(Name, der als Absender angezeigt wird)
 ~~~
 
-- Wenn Sie den config-Cache verwenden, erstellen Sie ihn mit `php artisan config:cache` neu.
+- Führen Sie im Exment-Ordner `php artisan config:cache` aus. Bis dahin wird die Änderung nicht wirksam. Näheres steht unter [Änderung übernehmen](/de/config?id=Änderung-übernehmen).
 
 ## Senden mit OAuth 2.0 (Microsoft 365, Google)
 ※Diese Funktion ist ab Exment v7.3.0 verfügbar.

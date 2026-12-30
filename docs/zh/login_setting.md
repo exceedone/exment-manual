@@ -77,6 +77,8 @@ v3.6.0 以后，可以设置为关闭浏览器时自动退出登录。请打开�
 EXMENT_SESSION_EXPIRE_ON_CLOSE=true
 ~~~
 
+- 写好后，执行 `php artisan config:cache`（[使修改生效](/zh/config?id=使修改生效)）。
+
 
 
 

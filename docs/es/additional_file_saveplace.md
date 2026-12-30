@@ -42,7 +42,8 @@ Actualmente, Exment admite los siguientes destinos de subida (controladores).
 ### Configuración común
 <span class="red bold">En un sitio que ya tiene archivos, cambiar el lugar no los mueve automáticamente.</span> Si solo cambia el ajuste, los archivos adjuntos anteriores dejarán de abrirse. Haga antes una [copia de seguridad](/es/backup) y copie los archivos al nuevo lugar sin cambiar la estructura de carpetas. Después compruebe que se abren los adjuntos anteriores y no elimine los archivos originales hasta haberlo comprobado.
 
-- Abra ".env" e indique el controlador para cada tipo de archivo que quiera cambiar.
+- Abra ".env" e indique el controlador para cada tipo de archivo que quiera cambiar.  
+En .env, escriba primero los datos de conexión de la configuración de cada controlador (más abajo) y deje para el final la indicación del controlador de cada tipo de archivo (en un sitio sin caché de configuración, el cambio se produce en cuanto se guarda).
 
 ~~~
 EXMENT_DRIVER_EXMENT=(nombre de la clave del controlador que quiere usar para los archivos adjuntos)
@@ -161,6 +162,8 @@ FTP_ROOT_TEMPLATE=/var/foo/exment/ftp/template
 FTP_ROOT_PLUGIN=/var/foo/exment/ftp/plugin
 ~~~
 
+- Cuando termine la configuración, ejecute `php artisan config:cache` ([Aplicar el cambio](/es/config?id=Aplicar-el-cambio)).
+
 
 
 #### SFTP
@@ -222,6 +225,8 @@ SFTP_ROOT_BACKUP=/var/foo/exment/sftp/backup
 SFTP_ROOT_TEMPLATE=/var/foo/exment/sftp/template
 SFTP_ROOT_PLUGIN=/var/foo/exment/sftp/plugin
 ~~~
+
+- Cuando termine la configuración, ejecute `php artisan config:cache` ([Aplicar el cambio](/es/config?id=Aplicar-el-cambio)).
 
 
 #### Amazon S3
@@ -286,6 +291,8 @@ AWS_BUCKET_TEMPLATE=exment-template
 AWS_BUCKET_PLUGIN=exment-plugin
 ~~~
 
+- Cuando termine la configuración, ejecute `php artisan config:cache` ([Aplicar el cambio](/es/config?id=Aplicar-el-cambio)).
+
 - Si el lugar de guardado de los archivos adjuntos es Amazon S3, al descargar un archivo adjunto se redirige a una URL temporal (URL firmada) de Amazon S3. El navegador descarga el archivo directamente desde Amazon S3, sin pasar por Exment.  
 Por eso, el navegador del usuario tiene que poder conectarse a Amazon S3 (a su punto de conexión).  
 ※El tiempo de validez (en minutos) de la URL temporal se puede cambiar con "EXMENT_FILE_DOWNLOAD_TEMPORARY_URL_MINUTES" de ".env" (el valor predeterminado es 15). Para más detalles, consulte [esta página](/es/config).
@@ -340,6 +347,8 @@ AZURE_STORAGE_CONTAINER_TEMPLATE=exment-template
 AZURE_STORAGE_CONTAINER_PLUGIN=exment-plugin
 ~~~
 
+- Cuando termine la configuración, ejecute `php artisan config:cache` ([Aplicar el cambio](/es/config?id=Aplicar-el-cambio)).
+
 
 ### (2 No recomendado) Configuración por controlador: indicarlo por separado en config
 Es la forma en la que los datos de cada controlador se configuran en detalle en config, para cada tipo de archivo.
@@ -370,6 +379,8 @@ Es la forma en la que los datos de cada controlador se configuran en detalle en 
 - Abra ".env" y añada los valores de configuración escritos dentro de la función "env" de arriba.
 
 - Si quiere cambiar el controlador de otros tipos de archivo, añada la configuración al archivo ".env".
+
+- Cuando termine la configuración, ejecute `php artisan config:cache` ([Aplicar el cambio](/es/config?id=Aplicar-el-cambio)).
 
 
 ### Puntos a tener en cuenta

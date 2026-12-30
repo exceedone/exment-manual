@@ -161,7 +161,7 @@ Exment 没有邮件服务器。和 Outlook 一样，通过 **IMAP**（接收）�
 - 其他日历的 URL，以及 Google、Microsoft 的令牌，加密保存，不会显示在画面和日志中（画面中只显示主机名）。
 - Google 只请求 `calendar.readonly`，Microsoft 只请求 `Calendars.Read`、`offline_access` 权限（只读）。
 - 其他日历只读取互联网地址的 80、443、8080、8443 端口。不经过 HTTP 代理。
-- 如果有路由缓存（`php artisan route:cache`），导出的 URL 可能无法使用。使用缓存的站点，请在安装插件之后重新生成缓存。
+- 如果有路由缓存（`php artisan route:cache`），导出的 URL 可能无法使用。Exment 不使用路由缓存。如果有，请用 `php artisan route:clear` 删除。
 
 ## 功能管理（Exment v7.2.1 及以上版本）
 - Web 邮件在“管理员设置”→“[功能管理](/zh/feature)”中显示为“邮件”（`exment_groupware.mail`）。由系统管理员选择使用或不使用，以及可以使用的角色组。

@@ -13,6 +13,8 @@ In expert mode, the following settings become available.
 EXMENT_EXPART_MODE=true
 ~~~
 
+- Run `php artisan config:cache` in the Exment folder. Until then, the change does not apply. See [Apply the change](/config#apply-the-change) for details.
+
 - As a result, the setting items above are displayed on screens such as the custom table setting and custom column setting screens.
 
 

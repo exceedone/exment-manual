@@ -97,7 +97,7 @@ EXMENT_LOGIN_USE_2FACTOR=false
 ~~~
 
 With this setting, two-factor authentication is off even when "Use Two-Step Authentication" is set on the screen.  
-On a site that uses the configuration cache, run `php artisan config:cache` again after changing `.env`.
+Run `php artisan config:cache` in the Exment folder. Until then, the change does not apply. See [Apply the change](/config#apply-the-change) for details.
 
 <a id="reset-phone"></a>
 
@@ -114,7 +114,7 @@ After these steps, the old password, the API keys that the user made and the OAu
 ## Common problems
 | Problem | Where to look |
 | --- | --- |
-| No "Two-Step Authentication" box on the login setting screen | Is `EXMENT_LOGIN_USE_2FACTOR=true` in `.env`? If you use the config cache, run `php artisan config:cache` again |
+| No "Two-Step Authentication" box on the login setting screen | Is `EXMENT_LOGIN_USE_2FACTOR=true` in `.env`? Did you run `php artisan config:cache` after the change? |
 | [Authentication code transmission] gives an error | [System mail settings](/system_setting#system-mail-settings). Check with [Send test email](/mailsend_setting#send-test-email) that email arrives |
 | The code email does not arrive | The spam folder. Does the user have an email address in Exment? |
 | "Google 2-Step Verification" gives an error | Did you run `composer require pragmarx/google2fa`? |

@@ -13,6 +13,8 @@
 EXMENT_EXPART_MODE=true
 ~~~
 
+- 在 Exment 的文件夹中执行 `php artisan config:cache`。执行之前，修改不会生效。详情请参阅[使修改生效](/zh/config?id=使修改生效)。
+
 - 这样，自定义表设置、自定义列设置等页面上会显示上面的设置项目。
 
 

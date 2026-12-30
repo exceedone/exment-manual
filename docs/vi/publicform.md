@@ -404,6 +404,8 @@ Khi muốn giá trị mặc định của các cột này được chỉ định
 EXMENT_PUBLICFORM_URLPARAM_SUUID=true
 ```
 
+- Ghi xong, chạy `php artisan config:cache` ([Áp dụng thay đổi](/vi/config?id=Áp-dụng-thay-đổi)).
+
 - Với thiết lập này, giá trị mặc định của cột "Lựa chọn (từ bảng khác)" chỉ chấp nhận suuid.
 
 - Suuid trong các bước có thể kiểm tra bằng các cách sau.
@@ -427,6 +429,8 @@ EXMENT_PUBLICFORM_URLPARAM_SUUID=true
 EXMENT_PUBLICFORM_ROUTE_PREFIX=afiewqbfwehghwb
 # http://localhost/afiewqbfwehghwb/(UUID) sẽ là URL của biểu mẫu công khai
 ~~~
+
+- Chạy `php artisan config:cache` trong thư mục của Exment. Trước khi chạy, thay đổi sẽ không có hiệu lực. Xem chi tiết ở [Áp dụng thay đổi](/vi/config?id=Áp-dụng-thay-đổi).
 
 ※ Lưu ý, toàn bộ tài liệu hướng dẫn này được viết với giả định là "publicform".
 

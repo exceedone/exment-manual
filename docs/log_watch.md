@@ -148,7 +148,7 @@ The key and where the copies of the logs go are set on the server (`.env`). No p
     ~~~
 
 3. Write where the copies of the logs go in `.env` (see "Send copies of the logs" below). It is recommended.
-4. When the configuration cache is used, run `php artisan config:cache` again.
+4. Run `php artisan config:cache` in the Exment folder. Until then, the change does not apply. See [Apply the change](/config#apply-the-change) for details.
 5. In "Settings: System" > "[Feature Management](/feature)", turn on "Tamper detection of the logs", turn on "Show" under "Menu", and press [Save].
 6. Open "Settings: System" > "Tamper detection of the logs" and check that "Key" says "Set (1)".
 
@@ -173,6 +173,8 @@ The key and where the copies of the logs go are set on the server (`.env`). No p
     ~~~
     EXMENT_LOG_INTEGRITY_KEYS="k2:(new key),k1:(old key)"
     ~~~
+
+    When you have written it, run `php artisan config:cache` ([Apply the change](/config#apply-the-change)).
 
 2. The rows chained from now on use the first key (k2). The rows chained before are checked with the old key (k1).
 

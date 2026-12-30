@@ -18,7 +18,7 @@ Exment의 API를 호출했을 때, 429 오류(429 Too Many Requests)가 날 수 
 EXMENT_API_MAX_RATE_LIMIT=120
 ~~~
 
-**(3)** 설정 캐시를 사용하고 있으면 "php artisan config:cache"를 다시 실행하십시오.
+**(3)** Exment 폴더에서 `php artisan config:cache`를 실행합니다. 실행할 때까지 변경이 적용되지 않습니다. 자세한 내용은 [변경을 적용한다](/ko/config?id=변경을-적용한다)를 참조하십시오.
 
 > 설정값의 자세한 내용은 [Exment 설정값 목록](/ko/config)을 확인하십시오.
 

@@ -279,6 +279,8 @@ which composer
 EXMENT_COMPOSER_PATH=/usr/local/bin/composer
 ```
 
+- 적은 뒤에는 `php artisan config:cache`를 실행합니다([변경을 적용한다](/ko/config?id=변경을-적용한다)).
+
 - 이렇게 하면 composer까지의 경로가 잡힙니다.
 
 

@@ -27,6 +27,8 @@ ADMIN_ROUTE_PREFIX=admin184628
 # http://localhost/admin184628 が、ExmentのURLになる
 ~~~
 
+- Exment のフォルダーで `php artisan config:cache` を実行します。実行するまで、書きかえは反映されません。くわしくは[書きかえを反映する](/ja/config?id=書きかえを反映する)をご覧ください。
+
 - 「admin」が付いていたサイトを何も付けない設定に変更した場合、古い URL（`/admin/...`）を開くと、同じページ（`/...`）へリダイレクトされます（GET の場合のみ。v7.2.1 以降）。ブックマークや、メールに記載されたリンクも開けます。
 - 「admin」を付けると、「admin」が付いていない URL（[http://localhost](http://localhost)）には、Exment とは別のページ（使用しているフレームワークの標準ページ）が表示されます。ここに、ログイン不要の一般利用者向けサイトを作成することもできます（[利用者向けサイト](/ja/public_site)）。
 ![Prefix変更](img/quickstart/route_prefix1.png)

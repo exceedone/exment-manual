@@ -372,6 +372,8 @@ Ví dụ: trường hợp [OKTA](https://github.com/SocialiteProviders/Okta)
 OKTA_BASE_URL='https://<tên miền của OKTA>'
 ```
 
+- Chạy `php artisan config:cache` trong thư mục của Exment. Trước khi chạy, thay đổi sẽ không có hiệu lực. Xem chi tiết ở [Áp dụng thay đổi](/vi/config?id=Áp-dụng-thay-đổi).
+
 > Vốn dĩ Socialite bắt buộc phải có các giá trị thiết lập "client_id", "client_secret", "redirect" trong config/services.php; trong xác thực OAuth của Exment, các giá trị đã thiết lập trên màn hình được tự động gán vào.  
 Nếu muốn nhập giá trị thiết lập riêng của nhà cung cấp, hãy thêm giá trị vào config/services.php như trên.
 

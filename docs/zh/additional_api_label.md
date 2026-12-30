@@ -69,6 +69,8 @@
 EXMENT_API_APPEND_LABEL=true
 ~~~
 
+写好后，执行 `php artisan config:cache`（[使修改生效](/zh/config?id=使修改生效)）。
+
 ### 方法2：在请求值中添加“label=1”
 只在该请求中添加 label 列。  
 执行 API 时，请添加“label=1”。添加的位置如下。

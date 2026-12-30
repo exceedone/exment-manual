@@ -62,6 +62,8 @@ ADMIN_TRUST_PROXY_IPS=172.0.1.1,172.0.1.2
 ADMIN_TRUST_PROXY_HEADERS=HEADER_X_FORWARDED_AWS_ELB
 ~~~
 
+- Exment 폴더에서 `php artisan config:cache`를 실행합니다. 실행할 때까지 변경이 적용되지 않습니다. 자세한 내용은 [변경을 적용한다](/ko/config?id=변경을-적용한다)를 참조하십시오.
+
 - [SAML 인증](/ko/login_saml)을 쓰고 있을 때는 "옵션 설정"에서 "프록시 사용"을 YES로 하십시오.
 ![리버스 프록시](../img/quickstart/reverse_proxy2.png)
 
@@ -92,6 +94,8 @@ ADMIN_TRUST_PROXY_HEADERS=HEADER_X_FORWARDED_AWS_ELB
 ```
 EXMENT_DEBUG_MODE_REQUEST=1
 ```
+
+- 적은 뒤에는 `php artisan config:cache`를 실행합니다. 확인이 끝나면 이 줄을 삭제하고 `php artisan config:cache`를 다시 실행하십시오.
 
 
 [←추가 설정 목록으로 돌아가기](/ko/quickstart_more)

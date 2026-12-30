@@ -148,7 +148,7 @@ Khóa và nơi gửi bản sao nhật ký được đặt trong cấu hình máy
     ~~~
 
 3. Ghi nơi gửi bản sao nhật ký vào `.env` (xem "Gửi bản sao nhật ký" bên dưới). Nên làm.
-4. Nếu đang dùng bộ nhớ đệm cấu hình, chạy lại `php artisan config:cache`.
+4. Chạy `php artisan config:cache` trong thư mục của Exment. Trước khi chạy, thay đổi sẽ không có hiệu lực. Xem chi tiết ở [Áp dụng thay đổi](/vi/config?id=Áp-dụng-thay-đổi).
 5. Trong "Cài đặt: Hệ thống" > "[Quản lý tính năng](/vi/feature)", bật "Phát hiện giả mạo nhật ký", bật "Hiển thị" ở "Menu" và nhấn [Lưu].
 6. Mở "Cài đặt: Hệ thống" > "Phát hiện giả mạo nhật ký" và kiểm tra "Khóa" hiện "Có (1)".
 
@@ -173,6 +173,8 @@ Khóa và nơi gửi bản sao nhật ký được đặt trong cấu hình máy
     ~~~
     EXMENT_LOG_INTEGRITY_KEYS="k2:(khóa mới),k1:(khóa cũ)"
     ~~~
+
+    Ghi xong, chạy `php artisan config:cache` ([Áp dụng thay đổi](/vi/config?id=Áp-dụng-thay-đổi)).
 
 2. Các dòng nối từ nay dùng khóa đầu tiên (k2). Các dòng đã nối trước đó được kiểm tra bằng khóa cũ (k1).
 

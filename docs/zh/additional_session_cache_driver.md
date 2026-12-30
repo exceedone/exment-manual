@@ -78,5 +78,9 @@ REDIS_PORT=6379 #redis 的端口号，只在不是 6379 时填写
 
 - 不写“REDIS_CLIENT=predis”时，会尝试用 PHP 的扩展“phpredis”连接，因此会出现“Class "Redis" not found”的错误。
 
+**(3) 使修改生效。**
+
+- 在 Exment 的文件夹中执行 `php artisan config:cache`。执行之前，修改不会生效。详情请参阅[使修改生效](/zh/config?id=使修改生效)。
+
 
 [←返回追加设置一览](/zh/quickstart_more)

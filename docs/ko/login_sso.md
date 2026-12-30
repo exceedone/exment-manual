@@ -209,6 +209,8 @@ SSO로 로그인할 때 프로바이더에서 받은 사용자 정보(이하 "�
 EXMENT_SESSION_EXPIRE_ON_CLOSE=true
 ~~~
 
+- 적은 뒤에는 `php artisan config:cache`를 실행합니다([변경을 적용한다](/ko/config?id=변경을-적용한다)).
+
 ## 자주 있는 문제
 | 증상 | 확인할 것 |
 | --- | --- |

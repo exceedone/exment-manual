@@ -69,6 +69,8 @@ Hãy thêm dòng sau vào tệp .env.
 EXMENT_API_APPEND_LABEL=true
 ~~~
 
+Ghi xong, chạy `php artisan config:cache` ([Áp dụng thay đổi](/vi/config?id=Áp-dụng-thay-đổi)).
+
 ### Cách 2: thêm "label=1" vào giá trị request
 Chỉ thêm cột label ở request đó.  
 Khi chạy API, hãy thêm "label=1". Vị trí thêm như sau.

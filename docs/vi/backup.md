@@ -213,7 +213,7 @@ EXMENT_DB_RESTORE_OPTIONS=--skip-ssl-verify-server-cert
 
 - Trình khách MariaDB: `--skip-ssl-verify-server-cert` (hoặc ghi `skip-ssl-verify-server-cert` trong `[client]` của my.cnf)
 - Trình khách MySQL: `--ssl-mode=DISABLED`, hoặc `--ssl-mode=VERIFY_CA --ssl-ca=...` với tệp CA
-- Sau đó, chạy `php artisan config:clear` (hoặc `php artisan config:cache` nếu bạn lưu cấu hình vào cache).
+- Ghi xong, chạy `php artisan config:cache` ([Áp dụng thay đổi](/vi/config?id=Áp-dụng-thay-đổi)).
 
 #### MySQL 8 với local_infile là OFF
 Trên MySQL 8, `local_infile` mặc định là OFF. Khi đó, việc khôi phục ở v7.2.8 trở về trước có thể làm trống các bảng giữa chừng: `LOAD DATA LOCAL INFILE` thất bại sau khi các bảng đã bị thay thế. **Trên máy chủ như vậy, đừng khôi phục bằng v7.2.8 trở về trước; hãy cập nhật lên v7.2.9 trước.**

@@ -91,7 +91,7 @@ CACHE_DRIVER=redis
 ~~~
 
 - For the details of where files are kept, see [Change File Save Location](/additional_file_saveplace).
-- After changing `.env`, if you use the config cache, make it again with `php artisan config:cache`.
+- After changing `.env`, run `php artisan config:cache` on every web server ([Apply the change](/config#apply-the-change)).
 
 ## Common problems
 | Problem | Where to look |

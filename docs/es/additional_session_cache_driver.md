@@ -78,5 +78,9 @@ REDIS_PORT=6379 #Número de puerto de redis; escríbalo solo si no es 6379
 
 - Si no escribe «REDIS_CLIENT=predis», se intenta conectar con la extensión de PHP «phpredis» y aparece el error «Class "Redis" not found».
 
+**(3) Aplique el cambio.**
+
+- Ejecute `php artisan config:cache` en la carpeta de Exment. Hasta entonces, el cambio no se aplica. Para más detalles, consulte [Aplicar el cambio](/es/config?id=Aplicar-el-cambio).
+
 
 [← Volver a la lista de ajustes adicionales](/es/quickstart_more)

@@ -82,7 +82,7 @@ Puede entregar archivos y carpetas a personas de fuera de la empresa que no inic
 - La dirección de un enlace para compartir solo la pueden ver quien creó ese enlace y quien tiene el permiso Administrar sobre ese archivo o carpeta.
 - Para entregarlo a alguien de la empresa, use "Copiar enlace interno". Solo lo pueden abrir las personas que tienen permiso para ver ese archivo.
 - Para que no se usen los enlaces para compartir con personas externas, escriba `EXMENT_FILE_SERVER_EXTERNAL_SHARE=false` en `.env`. El máximo de la caducidad se cambia con `EXMENT_FILE_SERVER_SHARE_MAX_DAYS`.
-- Los enlaces para compartir (`/share/...`) son para entregarlos a personas de fuera, así que normalmente no se les aplica el filtro de IP web de la Configuración del sistema. Si quiere que solo se abran desde dentro de la empresa, escriba `EXMENT_FILE_SERVER_SHARE_WEB_IP_FILTER=true` en `.env`. Es un ajuste que se lee al crear las rutas, así que en los sitios que usan `php artisan route:cache` hay que ejecutarlo otra vez después de cambiarlo.
+- Los enlaces para compartir (`/share/...`) son para entregarlos a personas de fuera, así que normalmente no se les aplica el filtro de IP web de la Configuración del sistema. Si quiere que solo se abran desde dentro de la empresa, escriba `EXMENT_FILE_SERVER_SHARE_WEB_IP_FILTER=true` en `.env`. Después, ejecute `php artisan config:cache` ([Aplicar el cambio](/es/config?id=Aplicar-el-cambio)).
 
 ## Columnas (metadatos)
 En la configuración del espacio de trabajo puede crear columnas para los archivos ("Cliente", "Tipo", etc.).

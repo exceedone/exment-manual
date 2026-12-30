@@ -167,7 +167,7 @@ Có thể xem lịch của mình bằng phần mềm lịch khác (xuất), và 
 - URL của lịch khác và token của Google, Microsoft được mã hóa khi lưu, và không hiện trên màn hình và log (màn hình chỉ hiện tên host).
 - Chỉ yêu cầu quyền `calendar.readonly` với Google, và `Calendars.Read`, `offline_access` với Microsoft (chỉ đọc).
 - Lịch khác chỉ được đọc qua cổng 80, 443, 8080, 8443 của địa chỉ trên Internet. Không đi qua proxy HTTP.
-- URL xuất có thể không chạy khi có cache route (`php artisan route:cache`). Site có dùng cache thì hãy tạo lại cache sau khi cài plugin.
+- URL xuất có thể không chạy khi có cache route (`php artisan route:cache`). Exment không dùng cache route. Nếu có, hãy xóa bằng `php artisan route:clear`.
 
 ## Quản lý tính năng (Exment v7.2.1 trở đi)
 - Web mail hiện thành "Thư" (`exment_groupware.mail`) trong "Cài đặt quản trị" → "[Quản lý tính năng](/vi/feature)". Quản trị viên hệ thống chọn sử dụng / không sử dụng và các nhóm vai trò được dùng.

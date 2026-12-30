@@ -26,6 +26,7 @@ php artisan config:cache
 
 - Trên Linux, hãy chạy bằng người dùng chạy máy chủ Web. Khi người dùng là `apache`, lệnh là `sudo -u apache php artisan config:cache`.
 - Với XAMPP trên Windows, hãy xem [Tạo bộ nhớ đệm cấu hình (khuyến nghị)](/vi/install_xampp).
+- Ở máy chủ không chạy được lệnh, có thể tạo lại bằng nút [Tạo bộ nhớ đệm cấu hình] trong màn hình [Tinh chỉnh hiệu năng](/vi/tuning).
 - Với trang không dùng bộ nhớ đệm cấu hình, hãy chạy `php artisan config:clear` thay thế. Lệnh này xóa bộ nhớ đệm.
 - Khi Exment ghi ".env" từ màn hình của Exment, bộ nhớ đệm sẽ tự động được xóa nên không cần bước này.
 

@@ -375,11 +375,10 @@ php artisan migrate
 >
 > Si aparece «Migration already exists.», esa migración ya existe; no haga caso del error y pase al comando siguiente.
 
-- Ejecute el comando siguiente para borrar la caché de la configuración.  
-※Si usa la caché de configuración, ejecute otra vez «php artisan config:cache».
+- Ejecute el comando siguiente para aplicar el cambio de «.env». Para más detalles, consulte [Aplicar el cambio](/es/config?id=Aplicar-el-cambio).
 
 ```
-php artisan config:clear
+php artisan config:cache
 ```
 
 ### Configuración del sistema
@@ -650,7 +649,7 @@ php artisan exment:meili-reconcile
 ### Aplicar solo la configuración
 - Cuando se guardan sinónimos o palabras vacías en la pantalla «Configuración del diccionario de búsqueda», la configuración llega automáticamente al índice a través de la cola. No hace falta ejecutar ningún comando.  
 ※Si el worker de la cola está detenido, no se aplica. En ese caso, ejecute el comando siguiente.
-- Si ha cambiado «MEILISEARCH_LOCALES», «MEILISEARCH_PERMISSION_SCAN_CAP» o «MEILISEARCH_MAX_FACET_VALUES» en «.env», ejecute el comando siguiente. La configuración se aplica sin volver a crear el índice.  
+- Si ha cambiado «MEILISEARCH_LOCALES», «MEILISEARCH_PERMISSION_SCAN_CAP» o «MEILISEARCH_MAX_FACET_VALUES» en «.env», ejecute primero `php artisan config:cache` y después el comando siguiente. La configuración se aplica sin volver a crear el índice.  
 ※Con «--show» se muestra la configuración actual.
 
 ```
@@ -661,7 +660,7 @@ php artisan exment:meili-settings --show
 
 ## Al actualizar el sistema o cambiar la configuración
 El worker de la cola es un proceso que funciona durante mucho tiempo; mientras no se reinicie, no aplica los cambios del código ni de la configuración.  
-Cuando actualice Exment y cuando cambie la configuración de Meilisearch (los valores de «.env» que empiezan por «MEILISEARCH_» o «Configuración de Meilisearch (búsqueda de texto completo)» de «Configuración del sistema (Configuración detallada)»), ejecute el comando siguiente para reiniciar el worker de la cola.
+Cuando actualice Exment y cuando cambie la configuración de Meilisearch (los valores de «.env» que empiezan por «MEILISEARCH_» o «Configuración de Meilisearch (búsqueda de texto completo)» de «Configuración del sistema (Configuración detallada)»), ejecute el comando siguiente para reiniciar el worker de la cola. Si ha cambiado «.env», ejecute antes `php artisan config:cache`.
 
 - En Linux
 

@@ -78,5 +78,9 @@ REDIS_PORT=6379 #redis의 포트 번호. 6379가 아닌 경우에만 적음
 
 - "REDIS_CLIENT=predis"를 적지 않으면 PHP의 확장 기능 "phpredis"로 접속하려고 하므로 "Class "Redis" not found" 오류가 납니다.
 
+**(3) 변경을 적용합니다.**
+
+- Exment 폴더에서 `php artisan config:cache`를 실행합니다. 실행할 때까지 변경이 적용되지 않습니다. 자세한 내용은 [변경을 적용한다](/ko/config?id=변경을-적용한다)를 참조하십시오.
+
 
 [←추가 설정 목록으로 돌아가기](/ko/quickstart_more)

@@ -62,6 +62,8 @@ ADMIN_TRUST_PROXY_IPS=172.0.1.1,172.0.1.2
 ADMIN_TRUST_PROXY_HEADERS=HEADER_X_FORWARDED_AWS_ELB
 ~~~
 
+- Exment のフォルダーで `php artisan config:cache` を実行します。実行するまで、書きかえは反映されません。くわしくは[書きかえを反映する](/ja/config?id=書きかえを反映する)をご覧ください。
+
 - [SAML認証](/ja/login_saml)を使用している場合は、「オプション設定」の「Proxy使用」を YES にしてください。
 ![リバースプロキシ](img/quickstart/reverse_proxy2.png)
 
@@ -93,6 +95,8 @@ ADMIN_TRUST_PROXY_HEADERS=HEADER_X_FORWARDED_AWS_ELB
 ```
 EXMENT_DEBUG_MODE_REQUEST=1
 ```
+
+- 書いたあと、`php artisan config:cache` を実行します。確認が終わったら、この行を削除して、もう一度 `php artisan config:cache` を実行してください。
 
 
 [←追加設定一覧へ戻る](/ja/quickstart_more)

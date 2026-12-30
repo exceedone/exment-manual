@@ -139,7 +139,7 @@ EXMENT_FEATURES_LOCKED=file_server,studio
 
 고정한 기능은 이 화면에서 "이 환경에서는 사용할 수 없습니다"라고 나옵니다.
 
-※ `.env`를 바꾼 뒤에는, 설정의 캐시를 쓰는 서버에서는 `php artisan config:clear`(또는 `php artisan config:cache`)를 실행하십시오.
+※`.env`를 바꾼 뒤에는 `php artisan config:cache`를 실행합니다([변경을 적용한다](/ko/config?id=변경을-적용한다)).
 
 ## 정해지는 순서
 쓸 수 있는지 없는지는 위에서부터 차례로 정해집니다. 아래의 설정으로 위의 설정보다 넓힐 수는 없습니다.

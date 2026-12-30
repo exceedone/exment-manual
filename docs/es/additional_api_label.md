@@ -69,6 +69,8 @@ Añada lo siguiente al archivo .env.
 EXMENT_API_APPEND_LABEL=true
 ~~~
 
+Después, ejecute `php artisan config:cache` ([Aplicar el cambio](/es/config?id=Aplicar-el-cambio)).
+
 ### Método 2: añadir "label=1" a los valores de la petición
 La columna label se añade solo en esa petición.  
 Al ejecutar la API, añada "label=1". El lugar donde se añade es el siguiente.

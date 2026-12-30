@@ -166,7 +166,7 @@ EXMENT_FEATURES_LOCKED=file_server,studio
 
 Tính năng đã cố định sẽ hiện "Không khả dụng trong môi trường này" trên màn hình này.
 
-※Sau khi đổi `.env`, ở máy chủ có dùng cache của thiết lập, hãy chạy `php artisan config:clear` (hoặc `php artisan config:cache`).
+※Sau khi đổi `.env`, hãy chạy `php artisan config:cache` ([Áp dụng thay đổi](/vi/config?id=Áp-dụng-thay-đổi)).
 
 ## Thứ tự quyết định
 Việc dùng được hay không được quyết định theo thứ tự từ trên xuống. Thiết lập ở dưới không mở rộng được hơn thiết lập ở trên.

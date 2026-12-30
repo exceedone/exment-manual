@@ -26,7 +26,8 @@ php artisan exment:data-key generate
 ```
 DATA_ENCRYPTION_KEYS="k1:(the key printed)"
 ```
-3. **Keep a copy of the key in a safe place away from the server.** If the key is lost, the encrypted values can never be read again.
+3. Run `php artisan config:cache` in the Exment folder. Until then, the change does not apply. See [Apply the change](/config#apply-the-change) for details.
+4. **Keep a copy of the key in a safe place away from the server.** If the key is lost, the encrypted values can never be read again.
 
 The keys can also be kept in AWS KMS, AWS Secrets Manager or Vault (`EXMENT_DATA_KEY_PROVIDER`). See the comments in `config/exment.php`.
 
@@ -89,9 +90,9 @@ php artisan exment:encrypt-column (table name) (column name)
 - Changing `APP_KEY` does not affect the encrypted columns (other encrypted settings need to be set again).
 - To change the key:
   1. Make a new key with `php artisan exment:data-key generate` and put it **first** in `DATA_ENCRYPTION_KEYS` (keep the old one after it). Example: `DATA_ENCRYPTION_KEYS="k2:(new key),k1:(old key)"`
-  2. Run `php artisan exment:data-key rotate` to encrypt the values of the old key again with the new one. Run the `rotate` command in [maintenance mode](/maintenance) too, while nobody saves records: what is saved while it runs may be replaced by the former value.
+  2. Run `php artisan config:cache`. If the site uses queue workers, run `php artisan queue:restart` right after it. Then run `php artisan exment:data-key rotate` to encrypt the values of the old key again with the new one. Run the `rotate` command in [maintenance mode](/maintenance) too, while nobody saves records: what is saved while it runs may be replaced by the former value.
   3. The secrets of two-step authentication, login settings, notifications, share links and others are encrypted with the same keys. `data-key status` does not count them, so the old key may still be needed even at 0. Make a [backup](/backup), and run `php artisan exment:app-key migrate`.
-  4. Check that "to move", "not read" and "failed" of `php artisan exment:app-key status` are all 0 and that `php artisan exment:data-key status` shows 0 values for the old key. Then remove the old key. While you keep older backups, keep a copy of the old key in a safe place outside the server.
+  4. Check that "to move", "not read" and "failed" of `php artisan exment:app-key status` are all 0 and that `php artisan exment:data-key status` shows 0 values for the old key. Then remove the old key and run `php artisan config:cache` again. If the site uses queue workers, run `php artisan queue:restart` again too. While you keep older backups, keep a copy of the old key in a safe place outside the server.
 
 ## Parameters of notifications and documents
 - `${file:column name}` works only for the attachments of "File" and "Image" columns. Any other column (encrypted ones too) gives an empty value ([Parameters](/params)).

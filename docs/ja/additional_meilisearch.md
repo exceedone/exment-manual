@@ -382,11 +382,10 @@ php artisan migrate
 >
 > 「Migration already exists.」と表示された場合は、そのマイグレーションがすでに存在しています。エラーは無視して、次のコマンドに進んでください。
 
-- 以下のコマンドを実行し、設定のキャッシュを削除します。  
-※設定のキャッシュを使用している場合は、「php artisan config:cache」を再度実行してください。
+- 以下のコマンドを実行し、「.env」の書きかえを反映します。くわしくは[書きかえを反映する](/ja/config?id=書きかえを反映する)をご覧ください。
 
 ```
-php artisan config:clear
+php artisan config:cache
 ```
 
 ### システム設定
@@ -658,7 +657,7 @@ php artisan exment:meili-reconcile
 ### 設定のみの反映
 - 「検索辞書設定」画面でシノニム・ストップワードを保存すると、設定はキューを経由して自動的にインデックスに反映されます。コマンドの実行は不要です。  
 ※キューワーカが停止している場合は反映されません。その場合は、以下のコマンドを実行してください。
-- 「.env」の「MEILISEARCH_LOCALES」「MEILISEARCH_PERMISSION_SCAN_CAP」「MEILISEARCH_MAX_FACET_VALUES」を変更した場合は、以下のコマンドを実行してください。インデックスを作成しなおさずに、設定を反映できます。  
+- 「.env」の「MEILISEARCH_LOCALES」「MEILISEARCH_PERMISSION_SCAN_CAP」「MEILISEARCH_MAX_FACET_VALUES」を変更した場合は、先に `php artisan config:cache` を実行してから、以下のコマンドを実行してください。インデックスを作成しなおさずに、設定を反映できます。  
 ※「--show」を指定した場合、現在の設定内容を表示します。
 
 ```
@@ -669,7 +668,7 @@ php artisan exment:meili-settings --show
 
 ## システムのアップデート時・設定変更時
 キューワーカは常駐するプロセスのため、再起動するまで、コードや設定の変更は反映されません。  
-Exmentをアップデートした場合や、Meilisearchの設定(「.env」の「MEILISEARCH_」で始まる設定値、または「Meilisearch（全文検索）設定」画面の項目)を変更した場合は、以下のコマンドを実行してキューワーカを再起動してください。
+Exmentをアップデートした場合や、Meilisearchの設定(「.env」の「MEILISEARCH_」で始まる設定値、または「Meilisearch（全文検索）設定」画面の項目)を変更した場合は、以下のコマンドを実行してキューワーカを再起動してください。「.env」を変更したときは、その前に `php artisan config:cache` を実行します。
 
 - Linuxの場合
 

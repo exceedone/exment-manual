@@ -91,7 +91,7 @@ EXMENT_LOGIN_USE_2FACTOR=false
 ~~~
 
 进行这个设置后，即使在页面上设为“使用双重验证”，双重验证也会停用。  
-使用配置缓存的站点，更改 `.env` 后请重新执行 `php artisan config:cache`。
+在 Exment 的文件夹中执行 `php artisan config:cache`。执行之前，修改不会生效。详情请参阅[使修改生效](/zh/config?id=使修改生效)。
   
   
 <a id="reset-phone"></a>

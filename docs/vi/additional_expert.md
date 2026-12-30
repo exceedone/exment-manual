@@ -13,6 +13,8 @@ Khi bật chế độ chuyên gia, bạn có thể dùng các thiết lập sau.
 EXMENT_EXPART_MODE=true
 ~~~
 
+- Chạy `php artisan config:cache` trong thư mục của Exment. Trước khi chạy, thay đổi sẽ không có hiệu lực. Xem chi tiết ở [Áp dụng thay đổi](/vi/config?id=Áp-dụng-thay-đổi).
+
 - Nhờ đó, các mục thiết lập ở trên sẽ được hiển thị trên các màn hình như thiết lập bảng tùy chỉnh, thiết lập cột tùy chỉnh.
 
 

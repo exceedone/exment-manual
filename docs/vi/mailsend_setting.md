@@ -87,7 +87,7 @@ MAIL_FROM_ADDRESS=(địa chỉ người gửi)
 MAIL_FROM_NAME=(tên hiển thị của người gửi)
 ~~~
 
-- Nếu đang dùng cache của config, hãy tạo lại bằng `php artisan config:cache`.
+- Chạy `php artisan config:cache` trong thư mục của Exment. Trước khi chạy, thay đổi sẽ không có hiệu lực. Xem chi tiết ở [Áp dụng thay đổi](/vi/config?id=Áp-dụng-thay-đổi).
 
 ## Gửi bằng OAuth 2.0 (Microsoft 365, Google)
 ※Chức năng này dùng được từ Exment v7.3.0.

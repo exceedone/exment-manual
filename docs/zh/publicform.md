@@ -404,6 +404,8 @@ http://localhost/publicform/ab3d55e4-1afc-d1de-ac1b-bc64c51d4d7d?value.title=关
 EXMENT_PUBLICFORM_URLPARAM_SUUID=true
 ```
 
+- 写好后，执行 `php artisan config:cache`（[使修改生效](/zh/config?id=使修改生效)）。
+
 - 通过这项设置，“选项(从其他表中选择)”列的初始值只允许 suuid。
 
 - 另外，suuid 请用下面的方法确认。
@@ -427,6 +429,8 @@ EXMENT_PUBLICFORM_URLPARAM_SUUID=true
 EXMENT_PUBLICFORM_ROUTE_PREFIX=afiewqbfwehghwb
 # http://localhost/afiewqbfwehghwb/(UUID) 成为公开表单的 URL
 ~~~
+
+- 在 Exment 的文件夹中执行 `php artisan config:cache`。执行之前，修改不会生效。详情请参阅[使修改生效](/zh/config?id=使修改生效)。
 
 ※另外，本手册全部以“publicform”为前提记述，请谅解。
 

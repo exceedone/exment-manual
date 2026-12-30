@@ -26,6 +26,7 @@ php artisan config:cache
 
 - En Linux, ejecútelo con el usuario con el que funciona el servidor web. Si el usuario es `apache`, el comando es `sudo -u apache php artisan config:cache`.
 - Para XAMPP en Windows, consulte [Crear la caché de configuración (recomendado)](/es/install_xampp).
+- En un servidor en el que no pueda ejecutar comandos, vuelva a crear la caché con el botón [Crear la caché de configuración] de la página [Optimización](/es/tuning).
 - En un sitio que no usa la caché de configuración, ejecute en su lugar `php artisan config:clear`. Este comando elimina la caché.
 - Cuando Exment escribe «.env» desde sus pantallas, la caché se elimina automáticamente y este paso no hace falta.
 

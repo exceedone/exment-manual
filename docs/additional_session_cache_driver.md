@@ -93,5 +93,9 @@ REDIS_PORT=6379 #redis port number, write it only if it is not 6379
 
 - Without "REDIS_CLIENT=predis", the connection is tried with the PHP extension "phpredis", and the error "Class "Redis" not found" occurs.
 
+**(3) Apply the change.**
+
+- Run `php artisan config:cache` in the Exment folder. Until then, the change does not apply. See [Apply the change](/config#apply-the-change) for details.
+
 
 [←Back to list of additional settings](/quickstart_more)

@@ -213,7 +213,7 @@ You can see your calendar in other calendar software (export), and read other ca
 - The URLs of other calendars and the Google and Microsoft tokens are stored encrypted, and are not shown on the screen or in the logs (only the host name is shown on the screen).
 - Google asks only for `calendar.readonly`, and Microsoft only for `Calendars.Read` and `offline_access` (read only).
 - Other calendars are read only from internet addresses on ports 80, 443, 8080 and 8443. HTTP proxies are not used.
-- The export URL may not work when there is a route cache (`php artisan route:cache`). On a site that caches routes, make the cache again after installing the plugin.
+- The export URL may not work when there is a route cache (`php artisan route:cache`). Exment does not use the route cache. If there is one, delete it with `php artisan route:clear`.
 
 ## Feature Management (Exment v7.2.1 or later)
 - The web mail is shown in "Settings: System" ("Admin Setting" on sites used since older versions) → "[Feature Management](/feature)" as "Mail" (`exment_groupware.mail`). A system administrator chooses whether to use it, and the role groups that may use it.

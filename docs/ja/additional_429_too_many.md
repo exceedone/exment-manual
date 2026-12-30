@@ -30,7 +30,7 @@ ExmentのAPIを呼び出したときに、429エラー(429 Too Many Requests)が
 EXMENT_API_MAX_RATE_LIMIT=120
 ~~~
 
-**(3)** 設定をキャッシュしている場合は、「php artisan config:cache」を再度実行してください。
+**(3)** Exment のフォルダーで `php artisan config:cache` を実行します。実行するまで、書きかえは反映されません。くわしくは[書きかえを反映する](/ja/config?id=書きかえを反映する)をご覧ください。
 
 > 設定値の詳細は、[Exment設定値一覧](/ja/config?id=apiのアクセス回数上限)をご確認ください。
 

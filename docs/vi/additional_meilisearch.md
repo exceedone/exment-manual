@@ -375,11 +375,10 @@ php artisan migrate
 >
 > Khi hiện "Migration already exists." thì migration đó đã có sẵn, vì vậy hãy bỏ qua lỗi và chuyển sang lệnh tiếp theo.
 
-- Chạy lệnh sau để xóa cache của nội dung thiết lập.  
-※Nếu đang dùng cache của thiết lập, hãy chạy lại "php artisan config:cache".
+- Chạy lệnh sau để áp dụng thay đổi của ".env". Xem chi tiết ở [Áp dụng thay đổi](/vi/config?id=Áp-dụng-thay-đổi).
 
 ```
-php artisan config:clear
+php artisan config:cache
 ```
 
 ### Cài đặt hệ thống
@@ -651,7 +650,7 @@ php artisan exment:meili-reconcile
 ### Chỉ phản ánh thiết lập
 - Khi lưu từ đồng nghĩa hoặc từ dừng ở màn hình "Cài đặt từ điển tìm kiếm", thiết lập được tự động phản ánh vào chỉ mục thông qua queue. Không cần chạy lệnh.  
 ※Khi queue worker đang dừng thì không được phản ánh. Khi đó, hãy chạy lệnh dưới đây.
-- Khi đã đổi "MEILISEARCH_LOCALES", "MEILISEARCH_PERMISSION_SCAN_CAP" hoặc "MEILISEARCH_MAX_FACET_VALUES" trong ".env", hãy chạy lệnh dưới đây. Có thể phản ánh thiết lập mà không cần tạo lại chỉ mục.  
+- Khi đã đổi "MEILISEARCH_LOCALES", "MEILISEARCH_PERMISSION_SCAN_CAP" hoặc "MEILISEARCH_MAX_FACET_VALUES" trong ".env", hãy chạy `php artisan config:cache` trước, rồi chạy lệnh dưới đây. Có thể phản ánh thiết lập mà không cần tạo lại chỉ mục.  
 ※Khi chỉ định "--show", lệnh hiển thị nội dung thiết lập hiện tại.
 
 ```
@@ -662,7 +661,7 @@ php artisan exment:meili-settings --show
 
 ## Khi cập nhật hệ thống và khi đổi thiết lập
 Queue worker là process chạy trong thời gian dài, nên nếu không khởi động lại thì thay đổi của mã nguồn và thiết lập không được phản ánh.  
-Khi đã cập nhật Exment, hoặc khi đã đổi thiết lập của Meilisearch (các giá trị thiết lập bắt đầu bằng "MEILISEARCH_" trong ".env", hoặc các mục của màn hình "Cài đặt Meilisearch (tìm kiếm toàn văn)"), hãy chạy lệnh sau để khởi động lại queue worker.
+Khi đã cập nhật Exment, hoặc khi đã đổi thiết lập của Meilisearch (các giá trị thiết lập bắt đầu bằng "MEILISEARCH_" trong ".env", hoặc các mục của màn hình "Cài đặt Meilisearch (tìm kiếm toàn văn)"), hãy chạy lệnh sau để khởi động lại queue worker. Nếu đã đổi ".env", hãy chạy `php artisan config:cache` trước đó.
 
 - Với Linux
 

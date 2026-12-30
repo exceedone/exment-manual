@@ -334,7 +334,7 @@ YES로 하면 검색 바에 문자열을 넣어 검색을 할 때 검색 대상�
 한 줄·여러 줄 텍스트, 메일, URL 열은 값을 데이터베이스 안에서 암호화하여 저장할 수 있습니다. 데이터베이스나 백업 파일만으로는 값을 읽을 수 없습니다.
 
 ### 사용 전 준비
-1. 서버에서 `php artisan exment:data-key generate` 를 실행하고, 출력된 한 줄을 `.env` 의 `DATA_ENCRYPTION_KEYS` 에 넣습니다.
+1. 서버에서 `php artisan exment:data-key generate` 를 실행하고, 출력된 한 줄을 `.env` 의 `DATA_ENCRYPTION_KEYS` 에 넣은 뒤, `php artisan config:cache`를 실행합니다([변경을 적용한다](/ko/config?id=변경을-적용한다)).
     - 이 키는 데이터베이스와 백업에 들어가지 않습니다. **키를 잃으면 암호화한 값은 다시 읽을 수 없습니다.** 키의 사본을 서버와 다른 안전한 곳에 보관하세요.
 2. 「기능 관리」에서 「열 암호화」를 켭니다(처음에는 꺼져 있습니다).
 3. 열 설정에서 「암호화하여 저장」을 YES 로 합니다. 기존 값도 백그라운드에서 암호화합니다(바로 할 때: `php artisan exment:encrypt-column 테이블명 열명`). NO 로 되돌리면 원래대로 돌립니다.
@@ -353,9 +353,9 @@ YES로 하면 검색 바에 문자열을 넣어 검색을 할 때 검색 대상�
 - **값을 바꿀 때는 새 값을 전부 입력하세요.** 지금 값과 다른 가린 형태(예: `****0000`)를 넣으면 그 행은 오류가 됩니다.
 
 ### 키 교체
-`exment:data-key generate` 로 새 키를 만들어 `DATA_ENCRYPTION_KEYS` 의 맨 앞에 넣고, `php artisan exment:data-key rotate` 를 실행합니다. `php artisan exment:data-key status` 로 키별 값의 수를 알 수 있습니다. 오래된 키는 수가 0 이 된 뒤에 지우세요. 다만 이전에 만든 백업을 복원할 때는 그때의 오래된 키도 필요합니다(`DATA_ENCRYPTION_KEYS` 의 맨 앞에 지금의 키, 그 뒤에 오래된 키를 씁니다). 백업에는 키가 들어 있지 않습니다. 이전 백업을 남겨 두는 동안에는 오래된 키를 안전한 다른 곳에 보관하십시오.
+`exment:data-key generate` 로 새 키를 만들어 `DATA_ENCRYPTION_KEYS` 의 맨 앞에 넣고 `php artisan config:cache`를 실행한 뒤, `php artisan exment:data-key rotate` 를 실행합니다. `php artisan exment:data-key status` 로 키별 값의 수를 알 수 있습니다. 오래된 키는 수가 0 이 된 뒤에 지우세요. 다만 이전에 만든 백업을 복원할 때는 그때의 오래된 키도 필요합니다(`DATA_ENCRYPTION_KEYS` 의 맨 앞에 지금의 키, 그 뒤에 오래된 키를 씁니다). 백업에는 키가 들어 있지 않습니다. 이전 백업을 남겨 두는 동안에는 오래된 키를 안전한 다른 곳에 보관하십시오.
 
-**이전 키를 지우기 전에:** 2단계 인증·로그인 설정·알림·공유 링크 등의 비밀 정보도 같은 키로 암호화되어 있습니다. `data-key status`의 수에는 포함되지 않으므로, 0이어도 이전 키가 필요할 수 있습니다. [백업](/ko/backup)을 만들고 `php artisan exment:app-key migrate`를 실행하십시오. `php artisan exment:app-key status`의 "to move", "not read", "failed"가 모두 0이고 `php artisan exment:data-key status`에서도 이전 키의 값이 0인 것을 확인한 뒤, 이전 키를 뺍니다.
+**이전 키를 지우기 전에:** 2단계 인증·로그인 설정·알림·공유 링크 등의 비밀 정보도 같은 키로 암호화되어 있습니다. `data-key status`의 수에는 포함되지 않으므로, 0이어도 이전 키가 필요할 수 있습니다. [백업](/ko/backup)을 만들고 `php artisan exment:app-key migrate`를 실행하십시오. `php artisan exment:app-key status`의 "to move", "not read", "failed"가 모두 0이고 `php artisan exment:data-key status`에서도 이전 키의 값이 0인 것을 확인한 뒤, 이전 키를 빼고 `php artisan config:cache`를 다시 실행합니다.
 
 `rotate` 명령도 [유지보수 모드](/ko/maintenance)로 하고, 아무도 데이터를 저장하지 않는 동안에 실행하십시오. 실행 중에 저장한 내용이 이전 값으로 돌아갈 수 있습니다.
 

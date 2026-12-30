@@ -62,6 +62,8 @@ ADMIN_TRUST_PROXY_IPS=172.0.1.1,172.0.1.2
 ADMIN_TRUST_PROXY_HEADERS=HEADER_X_FORWARDED_AWS_ELB
 ~~~
 
+- Ejecute `php artisan config:cache` en la carpeta de Exment. Hasta entonces, el cambio no se aplica. Para más detalles, consulte [Aplicar el cambio](/es/config?id=Aplicar-el-cambio).
+
 - Si usa la [autenticación SAML](/es/login_saml), en «Ajustes de opciones» ponga «Usar proxy» en YES.
 ![Proxy inverso](../img/quickstart/reverse_proxy2.png)
 
@@ -92,6 +94,8 @@ Compruebe que las cabeceras están puestas.
 ```
 EXMENT_DEBUG_MODE_REQUEST=1
 ```
+
+- Después, ejecute `php artisan config:cache`. Cuando termine la comprobación, elimine esta línea y ejecute otra vez `php artisan config:cache`.
 
 
 [← Volver a la lista de ajustes adicionales](/es/quickstart_more)

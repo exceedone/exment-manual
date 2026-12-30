@@ -87,7 +87,7 @@ MAIL_FROM_ADDRESS=(dirección del remitente)
 MAIL_FROM_NAME=(nombre que se muestra como remitente)
 ~~~
 
-- Si usa la caché de config, vuelva a crearla con `php artisan config:cache`.
+- Ejecute `php artisan config:cache` en la carpeta de Exment. Hasta entonces, el cambio no se aplica. Para más detalles, consulte [Aplicar el cambio](/es/config?id=Aplicar-el-cambio).
 
 ## Envío con OAuth 2.0 (Microsoft 365, Google)
 ※Esta función se puede usar a partir de Exment v7.3.0.

@@ -26,7 +26,8 @@ php artisan exment:data-key generate
 ```
 DATA_ENCRYPTION_KEYS="k1:(出た鍵)"
 ```
-3. **鍵の写しを、サーバーとは別の安全な場所にも残してください。** 鍵をなくすと、暗号化した値は二度と読めません。
+3. Exment のフォルダーで `php artisan config:cache` を実行します。実行するまで、書きかえは反映されません。くわしくは[書きかえを反映する](/ja/config?id=書きかえを反映する)をご覧ください。
+4. **鍵の写しを、サーバーとは別の安全な場所にも残してください。** 鍵をなくすと、暗号化した値は二度と読めません。
 
 鍵は、AWS KMS・AWS Secrets Manager・Vault に置くこともできます（`EXMENT_DATA_KEY_PROVIDER`）。くわしくは `config/exment.php` の説明を見てください。
 
@@ -89,9 +90,9 @@ php artisan exment:encrypt-column (テーブル名) (列名)
 - `APP_KEY` を変えても、暗号化の列は読めます（ほかの暗号化した設定は、設定し直しが要ります）。
 - 鍵を新しくするとき：
   1. `php artisan exment:data-key generate` で新しい鍵を作り、`DATA_ENCRYPTION_KEYS` の**先頭**に足します（前の鍵は消さずに、うしろに残します）。例：`DATA_ENCRYPTION_KEYS="k2:(新しい鍵),k1:(前の鍵)"`
-  2. `php artisan exment:data-key rotate` で、前の鍵の値を新しい鍵で暗号化し直します。`rotate` のコマンドも、[メンテナンスモード](/ja/maintenance)にして、だれもデータを保存しない間に実行してください。実行の間に保存した内容が、前の値にもどることがあります。
+  2. `php artisan config:cache` を実行します。キューのワーカーを使っているサイトは、続けて `php artisan queue:restart` も実行します。そのあと、`php artisan exment:data-key rotate` で、前の鍵の値を新しい鍵で暗号化し直します。`rotate` のコマンドも、[メンテナンスモード](/ja/maintenance)にして、だれもデータを保存しない間に実行してください。実行の間に保存した内容が、前の値にもどることがあります。
   3. 2 段階認証・ログイン設定・通知・共有リンクなどの秘密も、同じ鍵で暗号化しています。`data-key status` の数には入らないので、0 でも前の鍵が要ることがあります。[バックアップ](/ja/backup)を取り、`php artisan exment:app-key migrate` を実行してください。
-  4. `php artisan exment:app-key status` の「to move」「not read」「failed」がすべて 0 で、`php artisan exment:data-key status` でも前の鍵の値が 0 なのを確かめてから、前の鍵を外します。前のバックアップを残す間は、前の鍵の写しを、サーバーとは別の安全な場所に残してください。
+  4. `php artisan exment:app-key status` の「to move」「not read」「failed」がすべて 0 で、`php artisan exment:data-key status` でも前の鍵の値が 0 なのを確かめてから、前の鍵を外し、もう一度 `php artisan config:cache` を実行します。キューのワーカーを使っているサイトは、続けて `php artisan queue:restart` も実行します。前のバックアップを残す間は、前の鍵の写しを、サーバーとは別の安全な場所に残してください。
 
 ## 通知・帳票のパラメーター
 - `${file:列名}` は、「ファイル」「画像」の列の添付ファイルだけに使えます。ほかの列（暗号化の列も）を書くと、空になります（[パラメーター](/ja/params)）。

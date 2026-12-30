@@ -42,7 +42,8 @@
 ### 공통 설정
 <span class="red bold">이미 파일이 있는 사이트에서는 저장 위치를 바꿔도 이전 파일이 자동으로 옮겨지지 않습니다.</span> 설정만 바꾸면 이전 첨부 파일 등을 열 수 없게 됩니다. 먼저 [백업](/ko/backup)을 만들고, 지금 저장 위치의 파일을 폴더 구조 그대로 새 저장 위치에 복사하십시오. 바꾼 뒤 이전 첨부 파일이 열리는지 확인하고, 확인할 때까지 원래 파일은 지우지 마십시오.
 
-- ".env"를 열고, 바꾸려는 파일의 종류별로 드라이버를 지정합니다.
+- ".env"를 열고, 바꾸려는 파일의 종류별로 드라이버를 지정합니다.  
+.env에는 먼저 아래의 드라이버별 설정에 있는 접속 설정을 적고, 저장 위치의 종류는 마지막에 지정합니다(설정 캐시를 사용하지 않는 사이트에서는 저장하면 바로 바뀌기 때문입니다).
 
 ~~~
 EXMENT_DRIVER_EXMENT=(첨부 파일에서 사용할 드라이버의 키 이름)
@@ -161,6 +162,8 @@ FTP_ROOT_TEMPLATE=/var/foo/exment/ftp/template
 FTP_ROOT_PLUGIN=/var/foo/exment/ftp/plugin
 ~~~
 
+- 설정이 끝나면 `php artisan config:cache`를 실행합니다([변경을 적용한다](/ko/config?id=변경을-적용한다)).
+
 
 
 #### SFTP
@@ -222,6 +225,8 @@ SFTP_ROOT_BACKUP=/var/foo/exment/sftp/backup
 SFTP_ROOT_TEMPLATE=/var/foo/exment/sftp/template
 SFTP_ROOT_PLUGIN=/var/foo/exment/sftp/plugin
 ~~~
+
+- 설정이 끝나면 `php artisan config:cache`를 실행합니다([변경을 적용한다](/ko/config?id=변경을-적용한다)).
 
 
 #### Amazon S3
@@ -286,6 +291,8 @@ AWS_BUCKET_TEMPLATE=exment-template
 AWS_BUCKET_PLUGIN=exment-plugin
 ~~~
 
+- 설정이 끝나면 `php artisan config:cache`를 실행합니다([변경을 적용한다](/ko/config?id=변경을-적용한다)).
+
 - 첨부 파일의 저장 위치를 Amazon S3로 한 경우, 첨부 파일을 다운로드할 때는 Amazon S3의 임시 URL(서명된 URL)로 리디렉션됩니다. 브라우저가 Exment를 거치지 않고 Amazon S3에서 직접 파일을 다운로드합니다.  
 그래서 사용자의 브라우저에서 Amazon S3(의 엔드포인트)에 접속할 수 있어야 합니다.  
 ※ 임시 URL의 유효 기간(분)은 ".env"의 "EXMENT_FILE_DOWNLOAD_TEMPORARY_URL_MINUTES"로 바꿀 수 있습니다(기본값은 15). 자세한 내용은 [여기](/ko/config)를 확인하십시오.
@@ -340,6 +347,8 @@ AZURE_STORAGE_CONTAINER_TEMPLATE=exment-template
 AZURE_STORAGE_CONTAINER_PLUGIN=exment-plugin
 ~~~
 
+- 설정이 끝나면 `php artisan config:cache`를 실행합니다([변경을 적용한다](/ko/config?id=변경을-적용한다)).
+
 
 ### (2 비권장) 드라이버별 설정 - config에 개별로 지정
 파일의 종류별로 각 드라이버 정보를 config에 세밀하게 설정하는 방법입니다.
@@ -370,6 +379,8 @@ AZURE_STORAGE_CONTAINER_PLUGIN=exment-plugin
 - ".env"를 열고, 위의 "env" 함수 안에 적힌 설정값을 추가합니다.
 
 - 다른 파일 종류의 드라이버를 바꾸려면 ".env" 파일에 설정을 추가하십시오.
+
+- 설정이 끝나면 `php artisan config:cache`를 실행합니다([변경을 적용한다](/ko/config?id=변경을-적용한다)).
 
 
 ### 주의 사항

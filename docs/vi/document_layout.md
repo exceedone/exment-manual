@@ -271,7 +271,7 @@ Khi "Bố cục chứng từ" đang bật, các bảng của gói bán hàng (b�
 - Thành tiền của một dòng là số lượng × đơn giá. Tạm tính, thuế và tổng được tính từ các dòng.
 - Số hoặc hạn thanh toán do người hoặc plugin nhập không bao giờ bị đổi.
 
-Để đổi dạng số, quản trị viên máy chủ sửa `config/exment.php` (không đổi được bằng `.env`). Nếu trang chưa có `config/exment.php`, hãy sao chép `vendor/exceedone/exment/config/exment.php` thành `config/exment.php` trước, rồi sửa `document_layout.number_formats`. Nếu đang dùng bộ nhớ đệm cấu hình, chạy `php artisan config:cache` sau đó.
+Để đổi dạng số, quản trị viên máy chủ sửa `config/exment.php` (không đổi được bằng `.env`). Nếu trang chưa có `config/exment.php`, hãy sao chép `vendor/exceedone/exment/config/exment.php` thành `config/exment.php` trước, rồi sửa `document_layout.number_formats`. Sau đó chạy `php artisan config:cache`. Trước khi chạy, thay đổi sẽ không có hiệu lực.
 
 ## Giới hạn
 | Mục | Giới hạn |
