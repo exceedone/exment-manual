@@ -92,7 +92,7 @@ php artisan exment:encrypt-column (테이블 이름) (열 이름)
   1. `php artisan exment:data-key generate` 로 새 키를 만들고, `DATA_ENCRYPTION_KEYS` 의 **맨 앞**에 추가합니다(이전 키는 지우지 말고 뒤에 남깁니다). 예: `DATA_ENCRYPTION_KEYS="k2:(새 키),k1:(이전 키)"`
   2. 먼저 `php artisan config:cache`를 실행합니다. 큐 워커를 사용하는 사이트는 이어서 `php artisan queue:restart`도 실행합니다. 그런 다음 `php artisan exment:data-key rotate` 로 이전 키의 값을 새 키로 다시 암호화합니다. `rotate` 명령도 [유지보수 모드](/ko/maintenance)로 하고, 아무도 데이터를 저장하지 않는 동안에 실행하십시오. 실행 중에 저장한 내용이 이전 값으로 돌아갈 수 있습니다.
   3. 2단계 인증·로그인 설정·알림·공유 링크 등의 비밀 정보도 같은 키로 암호화되어 있습니다. `data-key status`의 수에는 포함되지 않으므로, 0이어도 이전 키가 필요할 수 있습니다. [백업](/ko/backup)을 만들고 `php artisan exment:app-key migrate`를 실행하십시오.
-  4. `php artisan exment:app-key status`의 "to move", "not read", "failed"가 모두 0이고 `php artisan exment:data-key status`에서도 이전 키의 값이 0인 것을 확인한 뒤, 이전 키를 빼고 `php artisan config:cache`를 다시 실행합니다. 큐 워커를 사용하는 사이트는 이어서 `php artisan queue:restart`도 다시 실행합니다. 이전 백업을 남겨 두는 동안에는 이전 키의 사본을 서버와 다른 안전한 곳에 보관하십시오.
+  4. `php artisan exment:app-key status`의 "to move", "not read", "failed"가 모두 0이고 `php artisan exment:data-key status`에서도 이전 키의 값이 0인 것을 확인한 뒤, 이전 키를 빼고 `php artisan config:cache`를 다시 실행합니다. 큐 워커를 사용하는 사이트는 이어서 `php artisan queue:restart`도 다시 실행합니다. 이전 백업을 남겨 두는 동안에는 이전 키의 사본을 서버와 다른 안전한 곳에 보관하십시오. 이전 키의 값이 0이 아니면 이전 키를 빼지 마십시오. 빼면 그 값을 읽을 수 없게 됩니다.
 
 ## 알림·문서의 매개변수
 - `${file:열 이름}` 은 「파일」「이미지」 열의 첨부 파일에만 사용할 수 있습니다. 다른 열(암호화 열도)을 쓰면 빈 값이 됩니다([매개변수](/ko/params)).

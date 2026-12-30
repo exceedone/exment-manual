@@ -92,7 +92,7 @@ php artisan exment:encrypt-column (テーブル名) (列名)
   1. `php artisan exment:data-key generate` で新しい鍵を作り、`DATA_ENCRYPTION_KEYS` の**先頭**に足します（前の鍵は消さずに、うしろに残します）。例：`DATA_ENCRYPTION_KEYS="k2:(新しい鍵),k1:(前の鍵)"`
   2. `php artisan config:cache` を実行します。キューのワーカーを使っているサイトは、続けて `php artisan queue:restart` も実行します。そのあと、`php artisan exment:data-key rotate` で、前の鍵の値を新しい鍵で暗号化し直します。`rotate` のコマンドも、[メンテナンスモード](/ja/maintenance)にして、だれもデータを保存しない間に実行してください。実行の間に保存した内容が、前の値にもどることがあります。
   3. 2 段階認証・ログイン設定・通知・共有リンクなどの秘密も、同じ鍵で暗号化しています。`data-key status` の数には入らないので、0 でも前の鍵が要ることがあります。[バックアップ](/ja/backup)を取り、`php artisan exment:app-key migrate` を実行してください。
-  4. `php artisan exment:app-key status` の「to move」「not read」「failed」がすべて 0 で、`php artisan exment:data-key status` でも前の鍵の値が 0 なのを確かめてから、前の鍵を外し、もう一度 `php artisan config:cache` を実行します。キューのワーカーを使っているサイトは、続けて `php artisan queue:restart` も実行します。前のバックアップを残す間は、前の鍵の写しを、サーバーとは別の安全な場所に残してください。
+  4. `php artisan exment:app-key status` の「to move」「not read」「failed」がすべて 0 で、`php artisan exment:data-key status` でも前の鍵の値が 0 なのを確かめてから、前の鍵を外し、もう一度 `php artisan config:cache` を実行します。キューのワーカーを使っているサイトは、続けて `php artisan queue:restart` も実行します。前のバックアップを残す間は、前の鍵の写しを、サーバーとは別の安全な場所に残してください。前の鍵の値が 0 でないときは、前の鍵を外さないでください。外すと、その値が読めなくなります。
 
 ## 通知・帳票のパラメーター
 - `${file:列名}` は、「ファイル」「画像」の列の添付ファイルだけに使えます。ほかの列（暗号化の列も）を書くと、空になります（[パラメーター](/ja/params)）。
