@@ -194,7 +194,7 @@ MySQL5.7 がインストール済みかどうかによって、手順が異な�
    mysqldump -h (古いサーバー) -u root -p --single-transaction --routines --triggers --hex-blob --default-character-set=utf8mb4 --result-file=exment.sql exment_database
    ~~~
 
-   **MariaDB のサーバーのダンプを取るとき**は、`--skip-add-locks` も付けてください（[くわしく](/ja/backup?id=mysqldump-mariadb)）。
+   **MariaDB のサーバーのダンプを取るとき**は、`--skip-add-locks` も付けてください。10.11.17〜10.11.19・11.4.11〜11.4.13 では、`--skip-disable-keys` も付けます（[くわしく](/ja/backup?id=mysqldump-mariadb)）。
 
    <span class="red bold">新しいサーバーを同じパソコンの別のポートで動かすときは、どのコマンドにも `-h 127.0.0.1 -P (ポート)` を付けてください。</span>付けないと、古いサーバーに入れてしまうことがあります。
 

@@ -194,7 +194,7 @@ Der alte Server bleibt unberührt, deshalb ist dies der sicherste Weg. Der neue 
    mysqldump -h (alter Server) -u root -p --single-transaction --routines --triggers --hex-blob --default-character-set=utf8mb4 --result-file=exment.sql exment_database
    ~~~
 
-   **Wenn Sie den Dump eines MariaDB-Servers erstellen**, ergänzen Sie auch `--skip-add-locks` ([Einzelheiten](/de/backup?id=mysqldump-mariadb)).
+   **Wenn Sie den Dump eines MariaDB-Servers erstellen**, ergänzen Sie auch `--skip-add-locks`. Bei 10.11.17 bis 10.11.19 und 11.4.11 bis 11.4.13 ergänzen Sie zusätzlich `--skip-disable-keys` ([Einzelheiten](/de/backup?id=mysqldump-mariadb)).
 
    <span class="red bold">Läuft der neue Server auf demselben Computer an einem anderen Port, ergänzen Sie bei allen Befehlen `-h 127.0.0.1 -P (Port)`.</span> Ohne diese Angabe laden Sie den Dump womöglich in den alten Server.
 

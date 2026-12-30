@@ -230,6 +230,20 @@ If you already have a dump, leave out the lines that lock the tables while you l
 sed -e '/^LOCK TABLES `.*` WRITE;$/d' -e '/^UNLOCK TABLES;$/d' exment.sql | mariadb -h (server) -u root -p --default-character-set=utf8mb4 exment_database
 ~~~
 
+<a id="mariadb-dump-memory"></a>
+
+**On MariaDB 10.11.17 to 10.11.19 and 11.4.11 to 11.4.13, the memory of the database can keep growing when you load a dump, until the database stops.** It keeps growing even after the loading has ended.
+
+- We recommend **10.11.20 or later for 10.11, and 11.4.14 or later for 11.4**. In our checks on 10.11.20 and 11.4.14, it did not happen.
+- To load a dump on one of the versions above, take the dump again with both `--skip-add-locks` and `--skip-disable-keys`. In our check on 11.4.12, it did not happen (run this in a Linux terminal).
+
+~~~
+mariadb-dump --single-transaction --skip-add-locks --skip-disable-keys (database name) > exment.sql
+~~~
+
+- When it happens, restarting the database stopped it (checked on 11.4.12). Do one of the two things above before you load the same dump again.
+- It did not happen with the restore by `php artisan exment:restore` (checked on 11.4.12).
+
 #### Options for mysqldump and mysql
 When the TLS settings of the client and the server don't match, you can add options in `.env` (from v7.2.9).
 

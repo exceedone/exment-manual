@@ -201,6 +201,20 @@ mysqldump -h (服务器) -u root -p --single-transaction --routines --triggers -
 sed -e '/^LOCK TABLES `.*` WRITE;$/d' -e '/^UNLOCK TABLES;$/d' exment.sql | mariadb -h (服务器) -u root -p --default-character-set=utf8mb4 exment_database
 ~~~
 
+<a id="mariadb-dump-memory"></a>
+
+**在 MariaDB 10.11.17～10.11.19 和 11.4.11～11.4.13 中，导入转储时，数据库的内存占用可能会不断增加，直到数据库停止。** 导入结束后仍会继续增加。
+
+- 建议 **10.11 使用 10.11.20 以上，11.4 使用 11.4.14 以上**。我们在 10.11.20 和 11.4.14 上确认过，没有发生。
+- 要在上述版本中导入时，请同时加上 `--skip-add-locks` 和 `--skip-disable-keys` 重新做转储。我们在 11.4.12 上确认过，没有发生（请在 Linux 终端中执行）。
+
+~~~
+mariadb-dump --single-transaction --skip-add-locks --skip-disable-keys (数据库名) > exment.sql
+~~~
+
+- 已经发生时，重启数据库后内存停止增加（在 11.4.12 上确认）。再次导入同一个转储之前，请先采取上面两种方法之一。
+- 使用 `php artisan exment:restore` 还原时没有发生（在 11.4.12 上确认）。
+
 #### 给 mysqldump・mysql 传递选项
 客户端与服务器的 TLS 设置不一致时，可以在 `.env` 中添加选项（v7.2.9 起）。
 

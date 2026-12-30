@@ -194,7 +194,7 @@ MySQL5.7이 이미 들어 있는지 없는지에 따라 절차가 다릅니다.
    mysqldump -h (이전 서버) -u root -p --single-transaction --routines --triggers --hex-blob --default-character-set=utf8mb4 --result-file=exment.sql exment_database
    ~~~
 
-   **MariaDB 서버의 덤프를 만들 때**는 `--skip-add-locks`도 붙이십시오([자세히](/ko/backup?id=mysqldump-mariadb)).
+   **MariaDB 서버의 덤프를 만들 때**는 `--skip-add-locks`도 붙이십시오. 10.11.17~10.11.19와 11.4.11~11.4.13에서는 `--skip-disable-keys`도 붙입니다([자세히](/ko/backup?id=mysqldump-mariadb)).
 
    <span class="red bold">같은 컴퓨터의 다른 포트에 새 서버를 둘 때는 모든 명령에 `-h 127.0.0.1 -P (포트)`를 붙이십시오.</span> 붙이지 않으면 덤프를 이전 서버에 넣어 버릴 수 있습니다.
 

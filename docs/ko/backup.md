@@ -201,6 +201,20 @@ mysqldump -h (서버) -u root -p --single-transaction --routines --triggers --he
 sed -e '/^LOCK TABLES `.*` WRITE;$/d' -e '/^UNLOCK TABLES;$/d' exment.sql | mariadb -h (서버) -u root -p --default-character-set=utf8mb4 exment_database
 ~~~
 
+<a id="mariadb-dump-memory"></a>
+
+**MariaDB 10.11.17~10.11.19와 11.4.11~11.4.13에서는 덤프를 넣으면 데이터베이스의 메모리 사용량이 계속 늘어나 데이터베이스가 멈출 수 있습니다.** 다 넣은 뒤에도 계속 늘어납니다.
+
+- **10.11은 10.11.20 이상, 11.4는 11.4.14 이상**을 권장합니다. 10.11.20과 11.4.14에서 확인한 결과, 일어나지 않았습니다.
+- 위 버전 그대로 넣을 때는 `--skip-add-locks`와 `--skip-disable-keys` 두 가지를 붙여 덤프를 다시 만드십시오. 11.4.12에서 확인한 결과, 일어나지 않았습니다(Linux 터미널에서 실행합니다).
+
+~~~
+mariadb-dump --single-transaction --skip-add-locks --skip-disable-keys (데이터베이스 이름) > exment.sql
+~~~
+
+- 이미 일어났을 때는 데이터베이스를 재시작하니 멈췄습니다(11.4.12에서 확인). 같은 덤프를 다시 넣기 전에 위의 두 가지 중 하나를 하십시오.
+- `php artisan exment:restore`로 복원할 때는 일어나지 않았습니다(11.4.12에서 확인).
+
 #### mysqldump·mysql에 옵션 전달하기
 클라이언트와 서버의 TLS 설정이 맞지 않을 때는 `.env`에서 옵션을 추가할 수 있습니다(v7.2.9부터).
 

@@ -201,6 +201,20 @@ Với bản dump đã có, hãy bỏ các dòng khóa bảng trong khi nạp. Ch
 sed -e '/^LOCK TABLES `.*` WRITE;$/d' -e '/^UNLOCK TABLES;$/d' exment.sql | mariadb -h (máy chủ) -u root -p --default-character-set=utf8mb4 exment_database
 ~~~
 
+<a id="mariadb-dump-memory"></a>
+
+**Trên MariaDB 10.11.17 đến 10.11.19 và 11.4.11 đến 11.4.13, khi nạp dump, bộ nhớ của cơ sở dữ liệu có thể tăng liên tục cho đến khi cơ sở dữ liệu dừng lại.** Bộ nhớ vẫn tiếp tục tăng cả sau khi đã nạp xong.
+
+- Chúng tôi khuyên dùng **10.11.20 trở lên với 10.11 và 11.4.14 trở lên với 11.4**. Khi kiểm tra trên 10.11.20 và 11.4.14, việc này không xảy ra.
+- Nếu cần nạp dump trên các phiên bản nói trên, hãy lấy lại dump với cả `--skip-add-locks` và `--skip-disable-keys`. Khi kiểm tra trên 11.4.12, việc này không xảy ra (chạy trong terminal Linux).
+
+~~~
+mariadb-dump --single-transaction --skip-add-locks --skip-disable-keys (tên cơ sở dữ liệu) > exment.sql
+~~~
+
+- Khi đã xảy ra, khởi động lại cơ sở dữ liệu thì bộ nhớ ngừng tăng (đã kiểm tra trên 11.4.12). Trước khi nạp lại cùng bản dump đó, hãy làm một trong hai cách trên.
+- Khi khôi phục bằng `php artisan exment:restore` thì không xảy ra (đã kiểm tra trên 11.4.12).
+
 #### Truyền tùy chọn cho mysqldump và mysql
 Khi cài đặt TLS của trình khách và máy chủ không khớp, bạn có thể thêm tùy chọn trong `.env` (từ v7.2.9).
 

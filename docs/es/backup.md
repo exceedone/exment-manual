@@ -201,6 +201,20 @@ Si ya tiene un volcado, omita al cargarlo las líneas que bloquean las tablas. E
 sed -e '/^LOCK TABLES `.*` WRITE;$/d' -e '/^UNLOCK TABLES;$/d' exment.sql | mariadb -h (servidor) -u root -p --default-character-set=utf8mb4 exment_database
 ~~~
 
+<a id="mariadb-dump-memory"></a>
+
+**En MariaDB 10.11.17 a 10.11.19 y 11.4.11 a 11.4.13, al cargar un volcado la memoria de la base de datos puede crecer sin parar hasta que la base de datos se detiene.** Sigue creciendo incluso después de terminar la carga.
+
+- Recomendamos **10.11.20 o posterior para 10.11, y 11.4.14 o posterior para 11.4**. En nuestras pruebas con 10.11.20 y 11.4.14 no ocurrió.
+- Si tiene que cargar un volcado en una de las versiones anteriores, vuelva a hacer el volcado con `--skip-add-locks` y `--skip-disable-keys`. En nuestra prueba con 11.4.12 no ocurrió (ejecútelo en una terminal de Linux).
+
+~~~
+mariadb-dump --single-transaction --skip-add-locks --skip-disable-keys (nombre de la base de datos) > exment.sql
+~~~
+
+- Si ya ha ocurrido, al reiniciar la base de datos se detuvo el crecimiento (comprobado en 11.4.12). Haga una de las dos cosas anteriores antes de volver a cargar el mismo volcado.
+- No ocurrió con la restauración mediante `php artisan exment:restore` (comprobado en 11.4.12).
+
 #### Opciones para mysqldump y mysql
 Si la configuración TLS del cliente y del servidor no coincide, puede añadir opciones en `.env` (desde v7.2.9).
 

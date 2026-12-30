@@ -194,7 +194,7 @@ Máy chủ cũ không bị động đến nên đây là cách an toàn nhất. 
    mysqldump -h (máy chủ cũ) -u root -p --single-transaction --routines --triggers --hex-blob --default-character-set=utf8mb4 --result-file=exment.sql exment_database
    ~~~
 
-   **Khi lấy dump của máy chủ MariaDB**, hãy thêm cả `--skip-add-locks` ([chi tiết](/vi/backup?id=mysqldump-mariadb)).
+   **Khi lấy dump của máy chủ MariaDB**, hãy thêm cả `--skip-add-locks`. Với 10.11.17 đến 10.11.19 và 11.4.11 đến 11.4.13, hãy thêm cả `--skip-disable-keys` ([chi tiết](/vi/backup?id=mysqldump-mariadb)).
 
    <span class="red bold">Nếu máy chủ mới nằm trên cùng máy tính với cổng khác, hãy thêm `-h 127.0.0.1 -P (cổng)` vào mọi lệnh.</span> Nếu không, bạn có thể nạp nhầm bản dump vào máy chủ cũ.
 
