@@ -180,7 +180,7 @@ Hãy thêm các mục sau vào tệp hosts.
 ![Màn hình cài đặt XAMPP](../img/xampp_mac/xampp_mac8.png)
 
 ### Cài đặt Exment
-Cài Exment theo [các bước cài đặt](/vi/quickstart) của Exment.  
+Hãy làm lần lượt từ [mục "Tải và giải nén tệp zip" của cài đặt đơn giản](/vi/quickstart_easy?id=tải-và-giải-nén-tệp-zip) để cài Exment.  
 Việc cài Exment thường được làm trong thư mục "/Applications/XAMPP/local".  
 Ở đây coi như đã cài vào trong thư mục "/Applications/XAMPP/local/exment".  
 

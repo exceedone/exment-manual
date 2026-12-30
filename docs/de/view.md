@@ -2,6 +2,8 @@
 Eine Ansicht legt fest, wie die [Datenliste](/de/data_grid) aussieht. Jede Ansicht bestimmt, welche Spalten erscheinen, welche Daten herausgefiltert werden und in welcher Reihenfolge sie stehen.  
 Diese Seite erklärt die Arten von Ansichten, das Anlegen einer Ansicht und die Einstellungen.
 
+> **Wenn Sie neu anfangen**: Das [Beispiel weiter unten](?id=example-customer-view) verwendet die Tabelle „Kunden“ von der vorigen Seite. Wenn Sie sie noch nicht angelegt haben, lesen Sie zuerst [Beispiel: eine Kundentabelle anlegen](/de/table?id=example-customer-table).
+
 Der Ablauf der Einstellung ist wie folgt.
 
 1. Die Liste der Ansichten öffnen („Seite öffnen“)  
@@ -71,7 +73,7 @@ Eine Ansicht, die nur zum Filtern verwendet wird. Sie wird für die Bedingungen 
 ## Seite öffnen
 - Setzen Sie in der Liste der benutzerdefinierten Tabellen genau ein Häkchen bei der Tabelle, die Sie einstellen möchten, und klicken Sie oben rechts auf „Tabellen-Detaileinstellungen“.  
 ![Bildschirm der benutzerdefinierten Ansicht](../ja/img/view/view_grid3.png)  
-- Oder wählen Sie die Tabelle im Menü und klicken Sie dann ebenso oben rechts auf „Tabellen-Detaileinstellungen“.  
+- Oder wählen Sie die Tabelle im Menü und klicken Sie dann ebenso oben rechts auf „Tabellen-Detaileinstellungen“ (Zahnradsymbol).  
 ※ Die Tabelle muss dafür vorher in das Menü aufgenommen sein.  
 ![Bildschirm der benutzerdefinierten Ansicht](../ja/img/view/view_grid4.png)  
 - Klicken Sie im Bildschirm der Tabellen-Detaileinstellungen auf das Symbol für die Ansichtseinstellungen.  
@@ -152,6 +154,7 @@ Fügt eine neue Anzeigespalte der Ansicht hinzu.
 
 #### Filter der Ansicht
 Die Bedingungen, mit denen die Daten der Ansicht gefiltert werden.  
+※ Wenn eine Spalte nicht unter „Bedingungsfeld“ erscheint, stellen Sie bei dieser Spalte den [Suchindex](/de/column?id=Suchindex-1) auf YES.  
 Fügen Sie Bedingungen hinzu, wenn Sie zum Beispiel „nur Daten in einem Zeitraum zeigen“ oder „nur Daten mit einem bestimmten Status zeigen“ möchten.  
 ※ Unabhängig von dieser Einstellung wird so gefiltert, dass nur Daten erscheinen, für die der angemeldete Benutzer eine Berechtigung hat. Daten ohne Berechtigung erscheinen nicht, egal was hier eingestellt ist.
 ![Bildschirm der benutzerdefinierten Ansicht](../img/view/view_filter.png)
@@ -203,7 +206,8 @@ Die Daten erscheinen in der Ansicht, wenn ihr Wert gleich dem angemeldeten Benut
 Die Daten erscheinen in der Ansicht, wenn ihr Wert nicht gleich dem angemeldeten Benutzer ist.  
 
 #### Daten sortieren
-Stellen Sie die Sortierung (Anzeigereihenfolge) der Daten in der Ansicht ein.
+Stellen Sie die Sortierung (Anzeigereihenfolge) der Daten in der Ansicht ein.  
+※ Wenn eine Spalte nicht unter „Zielspalte“ erscheint, stellen Sie bei dieser Spalte den [Suchindex](/de/column?id=Suchindex-1) auf YES.  
 ![Daten sortieren](../img/view/view_sort_order.png)
  
 ##### Zielspalte  
@@ -436,19 +440,19 @@ So können Sie das Aussehen prüfen, bevor Sie die Einstellungen speichern.
 - Zeilen unter „Anzeigespalten auswählen“, „Filter der Ansicht“ und „Daten sortieren“, in denen keine Zielspalte oder Bedingung gewählt ist, werden in der Vorschau nicht berücksichtigt. In diesem Fall erscheint im Vorschaubildschirm: „○ Zeile(n) der Ansichtseinstellungen (Ansichtsspalten, Anzeigefilter, Sortierungen) werden in dieser Vorschau nicht berücksichtigt, da ihre Zielspalte oder Filterbedingung noch nicht gewählt ist.“
 
 ## Bearbeiten
-Um eine Ansicht zu bearbeiten, klicken Sie in ihrer Zeile auf den Link [Bearbeiten].  
+Um eine Ansicht zu bearbeiten, klicken Sie in ihrer Zeile auf das Symbol [Bearbeiten] (Stift).  
 ![Bildschirm der benutzerdefinierten Ansicht](../img/view/view_edit.png)
 
 ## Löschen
-Um eine Ansicht zu löschen, klicken Sie in ihrer Zeile auf den Link [Löschen].  
+Um eine Ansicht zu löschen, klicken Sie in ihrer Zeile auf das Symbol [Löschen] (Papierkorb).  
 ![Bildschirm der benutzerdefinierten Ansicht](../img/view/view_delete.png)
 
 ## Benutzerdefinierte Ansicht kopieren
-Wenn Sie auf den Link [Kopie von Ansicht] klicken, wird eine Ansicht mit denselben Einstellungen angelegt, bei der nur der Anzeigename der Ansicht leer ist.
+Wenn Sie auf das Symbol [Kopie von Ansicht] (der Name erscheint, wenn Sie mit der Maus darauf zeigen) klicken, wird eine Ansicht mit denselben Einstellungen angelegt, bei der nur der Anzeigename der Ansicht leer ist.
 ![Bildschirm der benutzerdefinierten Ansicht](../img/view/view_duplicate.png)
 
 ## Datenliste anzeigen
-Wenn Sie auf die Schaltfläche [Daten in dieser Ansicht auflisten] klicken, erscheint die Datenliste mit den Einstellungen dieser Ansicht.
+Wenn Sie auf das Symbol [Daten in dieser Ansicht auflisten] (der Name erscheint, wenn Sie mit der Maus darauf zeigen) klicken, erscheint die Datenliste mit den Einstellungen dieser Ansicht.
 ![Bildschirm der benutzerdefinierten Ansicht](../img/view/view_list.png)
 
 ## Benutzerdefinierte Ansicht teilen
@@ -466,3 +470,20 @@ Sie teilen eine angelegte benutzerdefinierte Ansicht mit anderen Benutzern und O
 
 3. Fügen Sie die Benutzer oder Organisationen hinzu, mit denen Sie teilen möchten, und klicken Sie auf „Absenden“. Damit ist die Ansicht geteilt.  
 ![Datenbildschirm](../img/view/view_share3.png)
+
+<a id="example-customer-view"></a>
+
+## Beispiel: nur die Kunden sehen, für die ich zuständig bin
+Für die Tabelle „Kunden“ aus dem [Beispiel: eine Kundentabelle anlegen](/de/table?id=example-customer-table) legen Sie eine Ansicht an, die nur Ihre eigenen Kunden zeigt, sortiert nach Kundenname.
+
+1. Prüfen Sie, dass bei den Spalten „Kundenname“ und „Zuständig“ der [Suchindex](/de/column?id=Suchindex-1) auf YES steht (sie werden für die Bedingung und die Sortierung verwendet).
+2. Klicken Sie in der Liste der Ansichten von „Kunden“ auf [Neu] → „Neue Ansicht“.
+3. Geben Sie bei „Anzeigename der Ansicht“ „Meine Kunden“ ein.
+4. Fügen Sie bei „Anzeigespalten auswählen“ Kundenname, Telefon und Zuständig hinzu.
+5. Fügen Sie bei „Filter der Ansicht“ das Bedingungsfeld „Zuständig“ mit der Bedingung „Entspricht Login-Benutzer“ hinzu.
+6. Fügen Sie bei „Daten sortieren“ die Zielspalte „Kundenname“ und „Aufsteigend“ hinzu.
+7. Prüfen Sie das Aussehen oben rechts mit [Vorschau] und klicken Sie dann auf [Speichern].
+8. Wechseln Sie in der Datenliste oben rechts zur Ansicht „Meine Kunden“. Es erscheinen nur die Kunden, bei denen Sie als zuständig eingetragen sind.
+
+## Nächste Seite
+- **Wenn Sie neu anfangen, weiter mit**: [Suche](/de/search)

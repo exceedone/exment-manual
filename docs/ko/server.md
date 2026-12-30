@@ -9,6 +9,9 @@ Exment를 설치하기 전에 준비하는 웹 서버와 데이터베이스의 �
 3. 데이터베이스를 준비한다(아래의 "데이터베이스")
 4. Exment 앱을 설치한다(아래의 "앱 설치")
 
+**먼저 아래 "[웹 서버](/ko/server?id=웹-서버)"의 목록에서 쓰시는 환경의 페이지를 고르십시오.** 환경별 페이지에는 Exment를 설치하는 데까지의 절차가 있습니다. 그 페이지를 끝까지 진행하십시오.  
+이 페이지의 "composer 도입"부터 그 아래는 필요할 때 보십시오. Linux와 AWS에서는 먼저 "[데이터베이스](/ko/server?id=데이터베이스)"를 보고 빈 데이터베이스를 준비하십시오.
+
 <figure class="dg" data-dg="server_order" role="group" aria-label="서버를 준비하는 순서 그림">
 <div class="dg-row">
 <div class="dg-node c-blue h"><i class="dg-n corner">1</i><i class="dg-i i-server"></i><div class="dg-t"><b>웹 서버</b><small>Apache·nginx·IIS와 PHP</small></div></div>
@@ -79,9 +82,9 @@ Exment를 설치하기 전에 준비하는 웹 서버와 데이터베이스의 �
 - [임대 서버 구축](/ko/install_rental)  
 → Exment를 공개하여 다른 멤버나 스마트폰에서도 손쉽게 쓰고 싶을 때
 
-- [Linux에 구축](/ko/install_centos_stream)  
-→ Exment를 Linux(CentOS Stream)에 설치할 때의 절차  
- ※ CentOS8로 구축했던 분은 [여기](/ko/install_linux)
+- [Linux에 구축(자세한 절차)](/ko/install_centos_stream)  
+→ Exment를 Linux에 설치하고 싶을 때  
+ ※ Linux 명령에 익숙한 분은 [짧은 절차](/ko/install_linux)를 보십시오
 
 - [IIS에 구축](/ko/install_iis)  
 → Exment를 IIS에 설치할 때의 절차
@@ -126,12 +129,13 @@ Exment의 프로젝트 폴더 중 다음 폴더·파일에는 웹 서버를 실�
 php artisan exment:setup-dir {--user=} {--group=} {--easy=0} {--easy_clear=0}
 
 # 수동 설치의 경우
-php artisan exment:setup-dir
+php artisan exment:setup-dir --user=apache --group=apache
 # 간편 설치의 경우
-php artisan exment:setup-dir --easy=1
+php artisan exment:setup-dir --easy=1 --user=apache --group=apache
 # 간편 설치가 끝난 뒤 폴더 권한을 원래의 것으로 되돌리는 경우
-php artisan exment:setup-dir --easy_clear=1
+php artisan exment:setup-dir --easy_clear=1 --user=apache --group=apache
 ```
+※`apache`는 예입니다. 웹 서버를 실행하는 사용자 이름과 그룹 이름으로 바꾸십시오.
 
 
 
@@ -185,9 +189,9 @@ MySQL·MariaDB 에서는 서버의 `local_infile` 을 ON 으로 해 주십시오
 - Laravel12.X(Exment7.0.0부터 Laravel 버전이 12.X로 바뀌었습니다)
 - ※ Exment v6.x의 경우는 PHP 8.2, Laravel10.X입니다.
 - 데이터베이스: 다음 중 하나
-    - MySQL 8.0 이상
+    - MySQL 8.0 이상(MySQL 8.0의 지원은 2026년 4월에 끝났습니다. 새로 서버를 준비할 때는 MySQL 8.4를 권장합니다)
     - MariaDB 10.11 이상
-    - SQL Server 13.0.0 이상
+    - SQL Server 13.0.0 이상(SQL Server 2016 이상. SQL Server 2016의 연장 지원은 2026년 7월 14일에 끝났습니다. 새로 서버를 준비할 때는 더 새로운 버전을 권장합니다)
 - PHP의 gd 확장(FreeType 포함. `imagettftext`를 쓸 수 있을 것): 2차원 바코드 라벨의 PDF에 씁니다. 없으면 라벨의 PDF를 만들 때 오류가 납니다. 확인 방법과 설치 방법은 [2차원 바코드 설정](/ko/2d_barcode)을 보십시오.
 
 ### 동작 확인 브라우저

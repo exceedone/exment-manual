@@ -170,7 +170,7 @@ Vì vậy, chúng tôi đặc biệt khuyến nghị thiết lập để vấn �
 `http://exment.localapp`
 
 ### Cài đặt Exment
-Cài Exment theo [các bước cài đặt](/vi/quickstart) của Exment.  
+Hãy làm lần lượt từ [mục "Tải và giải nén tệp zip" của cài đặt đơn giản](/vi/quickstart_easy?id=tải-và-giải-nén-tệp-zip) để cài Exment.  
 Việc cài Exment thường được làm trong thư mục "C:\xampp\local".  
 Ở đây coi như đã cài vào trong thư mục "C:\xampp\local\exment".  
 

@@ -1,5 +1,6 @@
-# Linuxによる環境構築
-Linux のサーバーに、Exment をインストールする手順です。  
+# Linuxによる環境構築（くわしい手順）
+Linux のサーバーに、Exment をインストールする手順です。1 つずつ確認しながら進めます。  
+Linux のコマンドに慣れている方は、[短い手順](/ja/install_linux)もご利用いただけます。  
 Web サーバーのインストールから始めて、新しい環境を一から構築します。
 
 大きな流れは、次のとおりです。
@@ -190,10 +191,10 @@ EOF
 
 #### 8. （推奨）ログインユーザーを apache グループに追加する
 ログインユーザーが、exment フォルダーの中のファイルを編集できるようになります。グループは、SSH で接続し直したあとに反映されます。  
-※次の例は、ログインユーザーが「ec2-user」の場合です。
+※`(ログインユーザー名)` は、お使いのユーザー名に置き換えてください。
 
 ~~~ bash
-usermod -aG apache ec2-user
+usermod -aG apache (ログインユーザー名)
 ~~~
 
 #### 9. （データベースが別のサーバーにある場合のみ）mysql コマンドをインストールする
@@ -247,17 +248,16 @@ chmod 0775 /var/www/exment
 chown -R apache:apache /var/www/exment
 ~~~
 
-- Exment が書き込むフォルダーに、権限を付けます。インストールの方法に合わせて、**どちらか 1 つだけ**実行してください。  
-ユーザー名とグループ名を聞かれます。`[apache]` と表示されているので、そのまま Enter を 2 回押します。
+- Exment が書き込むフォルダーに、権限を付けます。インストールの方法に合わせて、**どちらか 1 つだけ**実行してください。
 
 ~~~ bash
 # かんたんインストールの場合
-php artisan exment:setup-dir --easy=1
+php artisan exment:setup-dir --easy=1 --user=apache --group=apache
 ~~~
 
 ~~~ bash
 # 手動インストールの場合
-php artisan exment:setup-dir
+php artisan exment:setup-dir --user=apache --group=apache
 ~~~
 
 - Apache と PHP（php-fpm）を再起動します。
@@ -312,12 +312,11 @@ setsebool -P httpd_can_network_connect on
 手元の PC のブラウザーで `http://(サーバーの IP アドレス)/admin` を開きます。インストールの画面が表示されたら、[かんたんインストール](/ja/quickstart_easy)の手順で進めてください。`/admin` で開かないときは、付けずに開いてください。
 
 #### 14. （かんたんインストールの場合のみ）権限を元に戻す
-初期インストールが終わったら、次のコマンドを実行してください。インストールのときだけ必要な権限を、元に戻します。  
-ここでも、ユーザー名とグループ名を聞かれます。そのまま Enter を 2 回押します。
+初期インストールが終わったら、次のコマンドを実行してください。インストールのときだけ必要な権限を、元に戻します。
 
 ~~~ bash
 cd /var/www/exment
-php artisan exment:setup-dir --easy_clear=1
+php artisan exment:setup-dir --easy_clear=1 --user=apache --group=apache
 ~~~
 
 SELinux の許可のうち、インストールの間だけ必要なものも外します。
@@ -330,7 +329,14 @@ restorecon -R /var/www/exment
 
 ※バックアップを画面からリストアするときは、手順 12 の「インストールの間だけ書き込む場所」の許可を、もう一度追加してください。
 
-#### 15. タスクスケジュール（cron）を設定する
+#### 15. 設定ファイルの権限を設定する
+設定ファイル（`.env`）を、ほかの人が読めないようにします。
+
+~~~ bash
+chmod 640 /var/www/exment/.env
+~~~
+
+#### 16. タスクスケジュール（cron）を設定する
 通知や自動バックアップは、cron を設定しないと動きません。[タスクスケジュール](/ja/additional_task_schedule)のページを参照して、設定してください。
 
 ## うまくいかないとき

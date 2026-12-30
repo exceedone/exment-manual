@@ -11,6 +11,7 @@ The overall flow is as follows.
 3. Create the EC2 instances and put Exment on web server A
 4. Create web server B from the AMI of web server A
 5. Create the load balancer (Amazon Elastic Load Balancing)
+6. On both web servers A and B, make the settings for using the load balancer
 
 <figure class="dg" data-dg="aws_shape" role="group" aria-label="The finished redundant setup on AWS">
 <div class="dg-row">
@@ -31,6 +32,27 @@ The overall flow is as follows.
 </div>
 <div class="dg-foot box">For maintenance, you enter the web servers through a bastion server.</div>
 <figcaption>Both web servers use the same database, files and login state, so that people can keep using one if the other stops</figcaption>
+</figure>
+
+<figure class="dg" data-dg="aws_order" role="group" aria-label="Order of building the redundant setup on AWS, and where to edit .env">
+<div class="dg-row">
+<div class="dg-node c-blue h"><i class="dg-n corner">1</i><i class="dg-i i-share"></i><div class="dg-t"><b>Create the network</b><small>VPC, subnets, route tables, security groups</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-green h"><i class="dg-n corner">2</i><i class="dg-i i-data"></i><div class="dg-t"><b>Create the storage</b><small>Files: Amazon S3</small><small>Database: Amazon RDS</small><small>Login state: ElastiCache (Redis)</small></div></div>
+</div>
+<div class="dg-arrow down" aria-hidden="true"></div>
+<div class="dg-row">
+<div class="dg-node c-amber h main"><i class="dg-n corner">3</i><i class="dg-i i-server"></i><div class="dg-t"><b>Create web server A</b><small>Write the S3 and Redis values in .env</small><small>Install Exment in the browser</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-blue h"><i class="dg-n corner">4</i><i class="dg-i i-box"></i><div class="dg-t"><b>Copy A to create B</b><small>Created from the AMI (image) of A</small><small>.env is also the same as on A</small></div></div>
+</div>
+<div class="dg-arrow down" aria-hidden="true"></div>
+<div class="dg-row">
+<div class="dg-node c-gray h"><i class="dg-n corner">5</i><i class="dg-i i-share"></i><div class="dg-t"><b>Create the load balancer</b><small>Register both A and B</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-amber h main"><i class="dg-n corner">6</i><i class="dg-i i-gear"></i><div class="dg-t"><b>Add the load balancer values to .env</b><small>Use the same values on A and B</small></div></div>
+</div>
+<figcaption>You edit .env in steps 3 and 6: step 3 on A only, step 6 on both A and B</figcaption>
 </figure>
 
 ## Environment
@@ -416,12 +438,9 @@ AWS_BUCKET_EXMENT=(AWS S3 bucket used for attachments)
 AWS_BUCKET_BACKUP=(AWS S3 bucket used for backups)
 AWS_BUCKET_TEMPLATE=(AWS S3 bucket used for templates)
 AWS_BUCKET_PLUGIN=(AWS S3 bucket used for plugins)
-
-# When the load balancer uses HTTPS and the communication between ELB and EC2 uses HTTP
-ADMIN_HTTPS=true
 ~~~
 
-Note: with a load balancer, other values are needed too. Also follow [Settings when using a reverse proxy](/additional_reverse_proxy).
+Note: do not add the values for the load balancer here. Add them in "[Others](/install_aws#others)" after you have created the load balancer.
 
 - In the browser of your own PC, open the IP address of the web server you made and finish the initial installation of Exment. The address to open is `http://(IP address of the server)/admin`. If it does not open with `/admin`, open it without.  
 Note: when the check of the system requirements shows only warnings, clicking the button to go on shows "Some items are warning. Are you sure you want to install?". Read the warnings, and if they are fine, press OK and go on.
@@ -486,8 +505,22 @@ When the settings are done, the web servers can be accessed through the DNS of t
 
 
 ### Others
-If Amazon Elastic Load Balancing is set up as a reverse proxy, set it by following the steps on the following page.  
-[Settings when using a reverse proxy](/additional_reverse_proxy)
+After creating the load balancer, make the settings for using it on **both web servers A and B**.
+
+- Add the values of [Settings when using a reverse proxy](/additional_reverse_proxy) to the `.env` file. Use the same values on both servers.  
+If the listener of the load balancer uses HTTPS and the communication with the web servers uses HTTP, also add `ADMIN_HTTPS=true`.
+- Make the configuration cache again. The changes in `.env` do not take effect until you do this.
+
+~~~
+cd /var/www/exment
+sudo -u apache php artisan config:cache
+~~~
+
+- Restart php-fpm.
+
+~~~
+sudo systemctl restart php-fpm
+~~~
 
 
 ## Correspondence when upgrading PHP version

@@ -170,7 +170,7 @@ EXMENT_MYSQL_BIN_DIR="C:/xampp/mysql/bin"
 `http://exment.localapp`
 
 ### Exment 설치
-Exment의 [설치 절차](/ko/quickstart)대로 Exment를 설치합니다.  
+[간편 설치의 "zip 다운로드·압축 풀기"](/ko/quickstart_easy?id=zip-다운로드·압축-풀기)부터 차례대로 진행하여 Exment를 설치합니다.  
 Exment 설치는 보통 "C:\xampp\local" 폴더 안에서 진행합니다.  
 여기서는 "C:\xampp\local\exment" 폴더 안에 설치한 것으로 합니다.  
 

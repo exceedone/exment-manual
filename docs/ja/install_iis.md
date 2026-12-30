@@ -70,7 +70,7 @@ Windows Server の管理、データベースの作成、コマンドの操作�
    ![CGIの追加](img/iis/iis_s03.png)  
    その他の役割（認証や圧縮など）は、必要に応じて追加してください（Exment の動作自体には必要ありません）
 6. \[インストール オプションの確認\] で「インストール」をクリックし、インストールが完了するのを待ちます
-7. インストールが完了したらブラウザー (Internet Explorer など) を起動し、http://localhost にアクセスして IIS の既定のページが表示されることを確認します
+7. インストールが完了したらブラウザー (Microsoft Edge など) を起動し、http://localhost にアクセスして IIS の既定のページが表示されることを確認します
 
 > Windows 10 にインストールする場合は、\[コントロール パネル\] - \[プログラム\] -\[プログラムと機能\] - \[Windows の機能の有効化または無効化] で「インターネット インフォメーション サービス」を有効にし、\[アプリケーション開発機能\] で「CGI」を有効にしてください。
 
@@ -87,7 +87,7 @@ PHP をダウンロードしてインストールします
    > Windows 10 環境で 32 ビット版 Windows を使用している場合は、`php-8.3.xx-nts-Win32-vs16-x86.zip` をダウンロードしてください
 3. ダウンロードした ZIP ファイルを右クリックしてプロパティを表示し、\[全般\] タブの\[セキュリティ\] にある「ブロックの解除」にチェックを入れて \[OK\] をクリックします  
    ![ブロックの解除](img/iis/iis_s04.png)
-4. ZIP ファイルの内容を適当なフォルダー（例 C:\PHP）に展開します
+4. ZIP ファイルの内容を任意のフォルダー（例 C:\PHP）に展開します
 5. PHP を実行するための環境変数を設定します  
    \[ファイル名を指定して実行\] で sysdm.cpl を実行し、\[システムのプロパティ\] を表示します
 6. \[詳細設定\] タブで \[環境変数\] を開きます  
@@ -104,7 +104,7 @@ PHP をダウンロードしてインストールします
     ```
     を実行し、PHP のフォルダーにパスが通っていることを確認してください
 11. PHP の設定ファイルを作成します  
-    PHP を展開したフォルダー内の 「php.ini-development」ファイルをコピーして php.ini ファイルを作成します
+    PHP を展開したフォルダー内の 「php.ini-production」ファイルをコピーして php.ini ファイルを作成します
 12. php.ini ファイルを編集して保存します
     1.  "Paths and Directories" セクションの  
         ```
@@ -150,6 +150,15 @@ PHP をダウンロードしてインストールします
         ```
         extension=php_fileinfo.dll
         ```
+    5. 続けて、Exment の推奨値（[サーバー設定の「推奨設定」](/ja/server?id=推奨設定)）を追加します。
+        ```
+        memory_limit = 512M
+        max_input_vars = 10000
+        upload_max_filesize = 10M
+        post_max_size = 10M
+        max_file_uploads = 100
+        max_execution_time = 180
+        ```
 
 13. コマンドプロンプトで以下のコマンドを実行し、PHP が動作することを確認します  
     ```
@@ -181,7 +190,7 @@ Exment で使用する MySQL をインストールし、初期設定を行いま
    ![ダウンロード](img/iis/iis_mysql03.png)
 5. \[Login Now or Sign Up for a free account.\] が表示されたら、一番下の \[No thanks, just start my download.\] をクリックします。ダウンロードが開始されます
 6. ダウンロードした ZIP ファイルを右クリックしてプロパティを表示し、\[全般\] タブの\[セキュリティ\] にある「ブロックの解除」にチェックを入れて \[OK\] をクリックします  
-7. ZIP ファイルの内容を適当なフォルダー（例 C:\MySQL）に展開します
+7. ZIP ファイルの内容を任意のフォルダー（例 C:\MySQL）に展開します
 8. 管理者コマンドプロンプトを起動し、ZIP ファイルを展開したフォルダー内の mysql-8.4.xx-winx64\bin フォルダーに移動します
    例：`cd C:\MySQL\mysql-8.4.xx-winx64\bin`
 9.  以下のコマンドを実行して MySQL の初期化を行います
@@ -256,7 +265,7 @@ Exment で使用する MySQL をインストールし、初期設定を行いま
 
 Exment を実行するために IIS を準備します
 1. URL Rewrite モジュールを導入します。  
-   https://www.iis.net/downloads/microsoft/url-rewrite にアクセスし、\[Install this extention\] をクリックします
+   https://www.iis.net/downloads/microsoft/url-rewrite にアクセスし、\[Install this extension\] をクリックします
 2. ダウンロードされた urlrewrite2.exe を実行し、画面の指示に従ってインストールします
    1. \[インストール\] をクリックします  
       ![インストール](img/iis/IIS_WebPI01.png)
@@ -297,7 +306,7 @@ Exment に必要な PHP ライブラリー管理ツール (Composer) をイン�
    ![Composerのインストール](img/iis/iis_composer03.png)
 5. "Setting Check" で表示されている PHP のパスが正しいことを確認し、次に進みます  
    ![Composerのインストール](img/iis/iis_composer04.png)
-6. "PHP Configration Error" が表示されたら、\[Create a php,ini file\] または \[Update this php.ini\] にチェックを入れて次に進みます  
+6. "PHP Configuration Error" が表示されたら、\[Create a php.ini file\] または \[Update this php.ini\] にチェックを入れて次に進みます  
    ![Composerのインストール](img/iis/iis_composer05.png)
 7. "Proxy Settings" では、インターネット接続に使用するプロキシを指定します。プロキシを使用していない場合は、そのまま次に進みます  
    ![Composerのインストール](img/iis/iis_composer06.png)
@@ -346,7 +355,7 @@ Exment に必要な PHP ライブラリー管理ツール (Composer) をイン�
 
 1. Exment のインストール手順のページ ([https://exment.net/docs/#/ja/quickstart](https://exment.net/docs/#/ja/quickstart)) から Exment zipファイル (exment.zip) をダウンロードします
 2. ダウンロードした ZIP ファイルを右クリックしてプロパティを表示し、\[全般\] タブの\[セキュリティ\] にある「ブロックの解除」にチェックを入れて \[OK\] をクリックします  
-3. ZIP ファイル内の exment フォルダーの内容を適当なフォルダー（例 C:\exment）に展開します  
+3. ZIP ファイル内の exment フォルダーの内容を任意のフォルダー（例 C:\exment）に展開します  
    C:\exment のすぐ下に、app・config・public・storage・vendor などのフォルダーが並んでいれば、正しく展開できています  
    **「inetpub\wwwroot」フォルダーの直下には、決して展開しないでください。データベースの設定値やメールのパスワードなどが書かれた設定ファイルが外部から閲覧できる状態になり、重大な情報漏えいにつながります**
 4. 仮想ディレクトリを作成します  
@@ -365,7 +374,7 @@ Exment に必要な PHP ライブラリー管理ツール (Composer) をイン�
 8. index.php を追加します  
    ![index.php の追加](img/iis/iis_s14.png)
 9.  Web.config に URL 書き換え (Rewrite) の規則を追加します  
-   \[接続\] ペインで「4.」で追加した仮想ディレクトリ (例では exment) を選択し、\[URL書き換え\] をダブルクリックで開きます  
+   \[接続\] ペインで上で追加した仮想ディレクトリ (例では exment) を選択し、\[URL書き換え\] をダブルクリックで開きます  
    ![仮想ディレクトリ ホーム](img/iis/iis_s15.png)
 10. \[操作\] ペインで \[規則の追加\] をクリックします  
    ![URL 書き換え](img/iis/iis_s16.png)
@@ -456,7 +465,7 @@ Exment に必要な PHP ライブラリー管理ツール (Composer) をイン�
    > 例では C:\exment  
    2. \[セキュリティ\] タブを開き、\[編集\] をクリックします
    3. \[グループ名またはユーザー名\] 欄で \[IIS_IUSRS\] を選択します
-   4. \[アクセス許可\] で\[名前の確認\] をクリックし、\[アクセス許可\] 欄の \[書き込み\] の \[許可\] のチェックを外します
+   4. \[アクセス許可\] 欄の \[書き込み\] の \[許可\] のチェックを外します
    5. \[OK\] を2回クリックしてプロパティを閉じます   
 
 19.  一部のフォルダーとファイルに、書き込みアクセス権限を追加します。対象は次のとおりです。

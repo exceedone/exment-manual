@@ -15,7 +15,7 @@ Der grobe Ablauf ist bei beiden gleich.
 2. Per SSH mit dem Server verbinden und composer installieren
 3. Exment in einem Ordner installieren, der nicht im Web veröffentlicht ist
 4. Nur den Ordner „public“ von Exment im Web veröffentlichen
-5. Die Einstellungen nach der [Installationsanleitung](/de/quickstart) abschließen
+5. Im Browser die [Installation der Anfangsdaten](/de/quickstart_easy?id=installation-der-anfangsdaten) ausführen
 6. Den Aufgabenplan (cron) einrichten
 
 <figure class="dg" data-dg="rental_shape" role="group" aria-label="Der fertige Aufbau auf einem Mietserver">
@@ -169,7 +169,7 @@ mv $HOME/(Domainname)/public_html_old $HOME/(Domainname)/public_html
 **(6) Die Installation fortsetzen**
 
 Jetzt ist alles bereit, um Exment zu öffnen.  
-Schließen Sie die Einstellungen nach der [Installationsanleitung](/de/quickstart) ab.  
+Öffnen Sie die Site im Browser und folgen Sie den Schritten unter [„Installation der Anfangsdaten“ der einfachen Installation](/de/quickstart_easy?id=installation-der-anfangsdaten).  
 <span class="red bold">Wählen Sie als Datenbank „MariaDB“.</span> Die Datenbanken von Xserver sind MariaDB; mit „MySQL“ bricht die Installation mit „Ihre Datenbank ist MariaDB, aber MySQL ist ausgewählt…“ ab.  
 ※Öffnen Sie bei der ersten Installation die URL der Website mit „/admin“ am Ende. Öffnet sich die Seite mit „/admin“ nicht, lassen Sie es weg. Die URL nach der Installation bestimmt „Präfix vor den URLs“ im Installationsbildschirm (leer: ohne „/admin“).  
 
@@ -339,7 +339,7 @@ ln -s $HOME/laravel/exment/public $HOME/www/exment
 **(7) Die Installation fortsetzen**
 
 Jetzt ist alles bereit, um Exment zu öffnen.  
-Schließen Sie die Einstellungen nach der [Installationsanleitung](/de/quickstart) ab.  
+Öffnen Sie die Site im Browser und folgen Sie den Schritten unter [„Installation der Anfangsdaten“ der einfachen Installation](/de/quickstart_easy?id=installation-der-anfangsdaten).  
 ※Öffnen Sie bei der ersten Installation die URL der Website mit „/admin“ am Ende. Öffnet sich die Seite mit „/admin“ nicht, lassen Sie es weg. Die URL nach der Installation bestimmt „Präfix vor den URLs“ im Installationsbildschirm (leer: ohne „/admin“).  
 
 

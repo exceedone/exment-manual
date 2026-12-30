@@ -1,5 +1,6 @@
-# Creación del entorno en Linux
-Estos son los pasos para instalar Exment en un servidor Linux.  
+# Creación del entorno en Linux (pasos detallados)
+Estos son los pasos para instalar Exment en un servidor Linux. Se avanza paso a paso, comprobando cada uno.  
+Si está acostumbrado a los comandos de Linux, también puede usar los [pasos resumidos](/es/install_linux).  
 Se empieza por la instalación del servidor web y se crea todo desde cero.
 
 El flujo general es el siguiente.
@@ -190,10 +191,10 @@ EOF
 
 #### 8. (Recomendado) Añadir el usuario de inicio de sesión al grupo apache
 Así el usuario de inicio de sesión puede editar los archivos de la carpeta exment. El grupo tiene efecto después de volver a conectarse por SSH.  
-※El ejemplo siguiente es para el usuario «ec2-user».
+※Sustituya `(usuario de inicio de sesión)` por su nombre de usuario.
 
 ~~~ bash
-usermod -aG apache ec2-user
+usermod -aG apache (usuario de inicio de sesión)
 ~~~
 
 #### 9. (Solo si la base de datos está en otro servidor) Instalar el comando mysql
@@ -247,17 +248,16 @@ chmod 0775 /var/www/exment
 chown -R apache:apache /var/www/exment
 ~~~
 
-- Dé permisos a las carpetas en las que escribe Exment. Ejecute **solo uno** de los dos comandos, según el tipo de instalación.  
-Se le preguntan el nombre de usuario y el nombre del grupo. Ya aparece `[apache]`, así que pulse Intro dos veces.
+- Dé permisos a las carpetas en las que escribe Exment. Ejecute **solo uno** de los dos comandos, según el tipo de instalación.
 
 ~~~ bash
 # Para la instalación fácil
-php artisan exment:setup-dir --easy=1
+php artisan exment:setup-dir --easy=1 --user=apache --group=apache
 ~~~
 
 ~~~ bash
 # Para la instalación manual
-php artisan exment:setup-dir
+php artisan exment:setup-dir --user=apache --group=apache
 ~~~
 
 - Reinicie Apache y PHP (php-fpm).
@@ -312,12 +312,11 @@ setsebool -P httpd_can_network_connect on
 Abra `http://(dirección IP del servidor)/admin` en el navegador de su PC. Cuando aparezca la pantalla de instalación, siga los pasos de la [instalación fácil](/es/quickstart_easy). Si no se abre con `/admin`, ábrala sin él.
 
 #### 14. (Solo para la instalación fácil) Volver a los permisos normales
-Cuando termine la instalación inicial, ejecute los comandos siguientes. Quitan los permisos que solo hacen falta durante la instalación.  
-Aquí también se le preguntan el nombre de usuario y el nombre del grupo. Pulse Intro dos veces.
+Cuando termine la instalación inicial, ejecute los comandos siguientes. Quitan los permisos que solo hacen falta durante la instalación.
 
 ~~~ bash
 cd /var/www/exment
-php artisan exment:setup-dir --easy_clear=1
+php artisan exment:setup-dir --easy_clear=1 --user=apache --group=apache
 ~~~
 
 Quite también los permisos de SELinux que solo hacen falta durante la instalación.
@@ -330,7 +329,14 @@ restorecon -R /var/www/exment
 
 ※Antes de restaurar una copia de seguridad desde la pantalla, añada otra vez los permisos de «los lugares que se usan solo durante la instalación» del paso 12.
 
-#### 15. Configurar la programación de tareas (cron)
+#### 15. Configurar los permisos del archivo de configuración
+Haga que otras personas no puedan leer el archivo de configuración (`.env`).
+
+~~~ bash
+chmod 640 /var/www/exment/.env
+~~~
+
+#### 16. Configurar la programación de tareas (cron)
 Las notificaciones y las copias de seguridad automáticas no funcionan si no se configura cron. Configúrelo siguiendo la página [Programación de tareas](/es/additional_task_schedule).
 
 ## Cuando no funciona

@@ -201,9 +201,9 @@ chown -R apache:apache /var/www/exment
 # Chạy lệnh sau để cấp quyền người dùng và nhóm cho thư mục. Thực hiện 1 hoặc 2
 # ※Khi thiếu quyền, hãy chạy với quyền mạnh hơn, ví dụ thêm sudo
 # 1. Với cài đặt đơn giản
-php artisan exment:setup-dir --easy=1
+php artisan exment:setup-dir --easy=1 --user=apache --group=apache
 # 2. Với cài đặt thủ công
-php artisan exment:setup-dir
+php artisan exment:setup-dir --user=apache --group=apache
 ~~~
 
 - Trên trình duyệt của máy tính của bạn, mở địa chỉ IP của máy chủ Web đã tạo và hoàn tất cài đặt ban đầu của Exment. Địa chỉ cần mở là `http://(địa chỉ IP của máy chủ)/admin`. Nếu không mở được với `/admin`, hãy mở không có phần đó.
@@ -211,7 +211,7 @@ php artisan exment:setup-dir
 - ※Khi cài bằng cách cài đặt đơn giản, sau khi cài đặt ban đầu xong, hãy chạy lệnh sau. Lệnh này trả lại các quyền chỉ cần khi cài đặt.
 
 ~~~
-php artisan exment:setup-dir --easy_clear=1
+php artisan exment:setup-dir --easy_clear=1 --user=apache --group=apache
 ~~~
 
 

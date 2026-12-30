@@ -199,7 +199,7 @@ Siga los pasos de [esta página](https://docs.microsoft.com/en-us/sql/connect/ph
 
 
 ### Configuración de Exment
-- A partir de aquí, siga con la instalación según los [Pasos de la instalación](/es/quickstart).
+- Instale Exment siguiendo los pasos en orden, a partir de [«Descarga y descompresión del zip» de la instalación fácil](/es/quickstart_easy?id=descarga-y-descompresión-del-zip).
 
 - En la pantalla de configuración de la base de datos, escriba los siguientes valores.
     - Tipo de base de datos : SQL Server

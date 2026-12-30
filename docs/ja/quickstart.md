@@ -71,7 +71,7 @@ Exment は、PHP が動作する Web サーバーとデータベースがあれ�
 |---|---|
 | 自分のパソコンで試す | [XAMPP（Windows）](/ja/install_xampp)・[XAMPP（Mac）](/ja/install_xampp_mac) |
 | レンタルサーバー（Xserver など） | [かんたんインストール（レンタルサーバー）](/ja/install_rental_easy)・[レンタルサーバー（SSH）](/ja/install_rental) |
-| Linux サーバー | [Linux](/ja/install_linux) |
+| Linux サーバー | [Linux（くわしい手順）](/ja/install_centos_stream)・[Linux（短い手順）](/ja/install_linux) |
 | クラウド | [AWS](/ja/install_aws)・[AWS（1 台）](/ja/install_aws_single) |
 | Docker | [Docker](/ja/install_docker) |
 | Windows サーバー | [IIS](/ja/install_iis) |

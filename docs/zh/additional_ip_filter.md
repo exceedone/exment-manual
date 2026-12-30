@@ -44,5 +44,8 @@
 EXMENT_DISABLE_IP_FILTER=true
 ~~~
 
+- 在 Exment 的文件夹中执行 `php artisan config:cache`。执行之前，修改不会生效。详情请参阅[使修改生效](/zh/config?id=使修改生效)。
+- 改正 IP 地址的设置后，请删除这一行，并再次执行 `php artisan config:cache`。
+
 
 [←返回追加设置一览](/zh/quickstart_more)

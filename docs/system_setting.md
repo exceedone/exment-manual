@@ -274,7 +274,7 @@ See [Use of the full-text search engine (Meilisearch)](/additional_meilisearch) 
 ## IP filter settings
 Set the IP addresses that are allowed to communicate, separately for "Web Page" and "API", as a fixed IP (example: 12.3.5.6) or in the range format (example: 123.4.5.0/24). Put several on separate lines.  
 If not set, all IP addresses are allowed.  
-Before you save, check that the IP address of the device you are using is in the "Web Page" list. If it is not, you cannot open the screens either. If that happens, write `EXMENT_DISABLE_IP_FILTER=true` in `.env` on the server to stop the filter.  
+Before you save, check that the IP address of the device you are using is in the "Web Page" list. If it is not, you cannot open the screens either. If that happens, write `EXMENT_DISABLE_IP_FILTER=true` in `.env` on the server and run `php artisan config:cache` to stop the filter ([Apply the change](/config#apply-the-change)). When you have fixed the IP address setting, remove this line and run `php artisan config:cache` again.  
 See [IP filter](/additional_ip_filter) for details.
 From 7.3.0 you can also choose users, organizations and role groups exempt from the IP filter (see "Users exempt from the IP filter" in [IP filter](/additional_ip_filter)).  
 Who may use the API is chosen here too (see "Who may use the API" in [API settings](/api)).

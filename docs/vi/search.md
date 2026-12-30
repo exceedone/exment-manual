@@ -6,6 +6,8 @@ Trang này giải thích các cách tìm dữ liệu của Exment. Có 2 cách t
 | Thanh tìm kiếm ở phía trên của trang | Tất cả các bảng được đặt là đối tượng tìm kiếm |
 | Tìm kiếm trên màn hình danh sách dữ liệu (thanh tìm kiếm, bộ lọc) | Bảng đang mở |
 
+> **Dành cho người mới bắt đầu**: [ví dụ ở dưới](?id=example-customer-search) dùng bảng "Khách hàng" đã tạo ở trang trước. Nếu chưa tạo, vui lòng xem trước [Ví dụ: tạo bảng khách hàng](/vi/table?id=example-customer-table).
+
 - **Tìm kiếm lúc đầu là khớp phần đầu** (tìm dữ liệu bắt đầu bằng các ký tự đã nhập). Về cách đổi thành khớp một phần, vui lòng xem "Chuyển tìm kiếm dữ liệu sang khớp một phần" ở dưới.
 
 ## Tìm kiếm bằng thanh tìm kiếm (tìm kiếm tự do)
@@ -15,8 +17,9 @@ Khi nhập từ vào thanh tìm kiếm này, bạn có thể tìm dữ liệu đ
 Có 2 loại tìm kiếm: "tìm kiếm theo từ" và "tìm kiếm dữ liệu liên quan".  
 
 ### Tìm kiếm theo từ
-Đây là tìm kiếm thông thường. Dữ liệu chứa từ đã nhập (khớp phần đầu) hiển thị trong kết quả.  
+Đây là tìm kiếm thông thường. Dữ liệu bắt đầu bằng chữ đã nhập hiển thị trong kết quả (với thiết lập ban đầu).  
 ![Tìm kiếm 2](../img/search/search2.png)  
+※Ảnh là màn hình tiếng Nhật. Bảng khách hàng trong ảnh có các cột khác với "Khách hàng" trong ví dụ của trang này (có thêm mã khách hàng).  
 
 Nhập từ vào thanh tìm kiếm rồi nhấp ngay vào nút tìm kiếm thì việc tìm kiếm được thực hiện.  
 Trước tiên danh sách các bảng là đối tượng tìm kiếm hiển thị, sau đó hệ thống tìm các dữ liệu phù hợp.
@@ -28,19 +31,14 @@ Trước tiên danh sách các bảng là đối tượng tìm kiếm hiển th�
 - Cột tùy chỉnh: cột có "Chỉ mục tìm kiếm" là YES và "Đối tượng tìm kiếm tự do" cũng là YES trong cài đặt cột tùy chỉnh.  
 ※Bảng không có cột tùy chỉnh nào có "Chỉ mục tìm kiếm" là YES sẽ không hiển thị trong kết quả tìm kiếm.  
 
-> Từ v3.4.0, điều kiện để là đối tượng tìm kiếm cần thêm "Đối tượng tìm kiếm tự do" là YES.  
-Trước đó, việc tìm kiếm được thực hiện trên tất cả các cột có "Chỉ mục tìm kiếm" là YES. Tuy nhiên, khi có 10–20 chỉ mục tìm kiếm được thiết lập, hiệu năng có thể giảm, nên đã cho phép thu hẹp đối tượng của tìm kiếm tự do.
-
 
 - Chỉ những bảng mà người dùng có quyền xem mới được tìm kiếm.  
-
-- **Thiết lập tìm kiếm mặc định là khớp phần đầu**. Đó là vì tốc độ tìm kiếm.  
-Khi muốn đổi thành khớp một phần, vui lòng xem "Chuyển tìm kiếm dữ liệu sang khớp một phần" ở dưới.
 
 **Kết quả tìm kiếm**
 
 Dữ liệu trong kết quả tìm kiếm có các biểu tượng [Xem], [Chỉnh sửa] và [Tìm kiếm dữ liệu liên quan].  
-![Tìm kiếm 3](../img/search/search3.png)    
+![Tìm kiếm 3](../img/search/search3.png)  
+※Ảnh là màn hình tiếng Nhật. Bảng khách hàng trong ảnh có các cột khác với "Khách hàng" trong ví dụ của trang này (có thêm mã khách hàng).  
 Khi nhấp vào biểu tượng [Tìm kiếm dữ liệu liên quan], "Tìm kiếm dữ liệu liên quan" ở dưới được thực hiện.  
 
 ### Tìm kiếm dữ liệu liên quan
@@ -52,10 +50,12 @@ Khi đó, dùng "Tìm kiếm dữ liệu liên quan" này, bạn có thể xem d
 Tìm kiếm dữ liệu liên quan được thực hiện trong các trường hợp sau.  
 - Khi nhập từ vào thanh tìm kiếm rồi chọn gợi ý hiện ra  
 ![Tìm kiếm 4](../img/search/search4.png)  
+※Ảnh là màn hình tiếng Nhật. Bảng khách hàng trong ảnh có các cột khác với "Khách hàng" trong ví dụ của trang này (có thêm mã khách hàng).  
 >Chữ hiển thị trong danh sách gợi ý có thể đổi ở [thiết lập cột hiển thị tiêu đề](/vi/table?id=thiết-lập-cột-hiển-thị-tiêu-đề).
 
 - Khi thực hiện tìm kiếm theo từ rồi chọn biểu tượng [Tìm kiếm dữ liệu liên quan] trong kết quả  
 ![Tìm kiếm 3](../img/search/search3.png)  
+※Ảnh là màn hình tiếng Nhật. Bảng khách hàng trong ảnh có các cột khác với "Khách hàng" trong ví dụ của trang này (có thêm mã khách hàng).  
   
 Trong tìm kiếm dữ liệu liên quan, danh sách hiển thị các dữ liệu gắn với nhau theo các điều kiện sau.  
 - Dữ liệu chọn dữ liệu đã chọn khi tìm kiếm ở "lựa chọn" của cột tùy chỉnh (tuy nhiên, "Chỉ mục tìm kiếm" trong cài đặt cột tùy chỉnh phải là YES)  
@@ -64,6 +64,7 @@ Trong tìm kiếm dữ liệu liên quan, danh sách hiển thị các dữ li�
 Trong tìm kiếm dữ liệu liên quan, chính dữ liệu đã chọn và các dữ liệu liên quan theo điều kiện trên hiển thị dưới dạng danh sách.  
 Trong ví dụ dưới đây, dữ liệu của khách hàng đã chọn "Công ty cổ phần ABC" và các hợp đồng liên quan đến khách hàng đó hiển thị dưới dạng danh sách.  
 ![Tìm kiếm 5](../img/search/search5.png)  
+※Ảnh là màn hình tiếng Nhật. Bảng khách hàng trong ảnh có các cột khác với "Khách hàng" trong ví dụ của trang này (có thêm mã khách hàng).  
 
 
 
@@ -84,15 +85,9 @@ Nhập từ vào thanh tìm kiếm rồi nhấp ngay vào nút tìm kiếm thì 
 
 - Tìm kiếm tự do là chức năng riêng với view tùy chỉnh đang chọn.  
 Phạm vi tìm là tất cả dữ liệu của bảng đó. Việc tìm kiếm được thực hiện trên tất cả các cột tìm kiếm tự do.  
-Vì vậy, kết quả hiển thị theo dạng của view toàn bộ dữ liệu, không phải view tùy chỉnh đang chọn.
+Vì vậy, kết quả hiển thị theo dạng của view toàn bộ dữ liệu (view do hệ thống tạo tự động, xem [View toàn bộ dữ liệu](/vi/view?id=view-toàn-bộ-dữ-liệu)), không phải view tùy chỉnh đang chọn.
 
 - Cột tùy chỉnh là đối tượng tìm kiếm là cột có "Chỉ mục tìm kiếm" là YES và "Đối tượng tìm kiếm tự do" cũng là YES trong cài đặt cột tùy chỉnh.  
-
-> Từ v3.4.0, điều kiện để là đối tượng tìm kiếm cần thêm "Đối tượng tìm kiếm tự do" là YES.  
-Trước đó, việc tìm kiếm được thực hiện trên tất cả các cột có "Chỉ mục tìm kiếm" là YES. Tuy nhiên, khi có 10–20 chỉ mục tìm kiếm được thiết lập, hiệu năng có thể giảm, nên đã cho phép thu hẹp đối tượng của tìm kiếm tự do.
-
-- **Thiết lập tìm kiếm mặc định là khớp phần đầu**. Đó là vì tốc độ tìm kiếm.  
-Khi muốn đổi thành khớp một phần, vui lòng xem "Chuyển tìm kiếm dữ liệu sang khớp một phần" ở dưới.
 
 
 ### Tìm kiếm bằng bộ lọc có chỉ định cột
@@ -113,6 +108,16 @@ Khi nhấp vào nút "Bộ lọc", hộp dùng để chỉ định cột và tì
 ![Tìm kiếm 1](../ja/img/search/search12.png)  
 
 
+<a id="example-customer-search"></a>
+
+## Ví dụ: tìm khách hàng
+Hãy tìm trong bảng "Khách hàng" đã tạo ở [Ví dụ: tạo bảng khách hàng](/vi/table?id=example-customer-table).
+
+1. Kiểm tra cột "Tên khách hàng" có cả "Chỉ mục tìm kiếm" và "Đối tượng tìm kiếm tự do" là YES.
+2. Nhập phần đầu của tên khách hàng (ví dụ "Công ty") vào thanh tìm kiếm ở phía trên trang rồi nhấp vào nút tìm kiếm. Ở mục "Khách hàng" của kết quả, những khách hàng có tên bắt đầu như vậy sẽ hiện ra.
+3. Khi chỉ muốn tìm trong "Khách hàng", hãy mở danh sách dữ liệu của "Khách hàng" và nhập vào thanh tìm kiếm trên màn hình đó.
+4. Khi muốn lọc theo người phụ trách, nhấp vào [Bộ lọc] ở màn hình danh sách dữ liệu, chọn "Người phụ trách" rồi tìm.
+
 ## Bổ sung
 
 
@@ -121,7 +126,7 @@ Tìm kiếm theo từ của dữ liệu mặc định là khớp phần đầu.
 Đó là để tìm kiếm nhanh. Với khớp một phần, tốc độ tìm kiếm không đủ nhanh.  
   
 Tuy nhiên, có thể chuyển sang khớp một phần.  
-Ở menu "Cài đặt quản trị > Cài đặt hệ thống (cài đặt chi tiết)", hãy đổi "Phương thức tìm kiếm dữ liệu" thành khớp một phần.  
+Ở menu "Cài đặt: Hệ thống" (với site dùng từ phiên bản cũ: "Cài đặt quản trị") → "Cài đặt hệ thống", mở tab "Cài đặt chi tiết" ở phía trên rồi hãy đổi "Phương thức tìm kiếm dữ liệu" thành khớp một phần.  
   
 ![Tìm kiếm 1](../ja/img/search/search13.png)  
 
@@ -182,5 +187,8 @@ Có thể tìm kiếm bằng chuỗi 0/1 hoặc NO/YES.
 Có thể tìm kiếm bằng giá trị hoặc nhãn của lựa chọn.  
 
 ![Tìm kiếm 1](../ja/img/search/search20.png)  
-![Tìm kiếm 1](../ja/img/search/search21.png)  
+![Tìm kiếm 1](../ja/img/search/search21.png)
+
+## Trang tiếp theo
+- **Nếu mới bắt đầu, xem tiếp**: [Nhập / xuất dữ liệu](/vi/data_import_export)  
 

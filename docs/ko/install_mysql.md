@@ -337,10 +337,10 @@ Remove test database and access to it? : y # test 데이터베이스의 삭제
 Reload privilege tables now? : y #privilege 테이블을 다시 읽음
 ~~~
 
-- MySQL에 로그인합니다.
+- MySQL에 로그인합니다. 비밀번호를 물으면 위에서 설정한 비밀번호를 입력합니다.
 
 ~~~
-mysql -u root -p(비밀번호)
+mysql -u root -p
 ~~~
 - my.cnf를 수정합니다.
 
@@ -358,9 +358,22 @@ local-infile=1
 sudo systemctl restart mysqld
 ~~~
 
-- Exment용 데이터베이스와 사용자를 만듭니다.  
-※여기서는 데이터베이스 이름을 "exment_database", 사용자를 "exment_user"라고 합니다.  
-또 접속하는 쪽의 IP 주소를 "192.168.137.%"라고 합니다.
+- Exment용 데이터베이스와 사용자를 만듭니다. Exment를 설치하는 서버에 맞추어 다음 중 하나를 실행하십시오.  
+※여기서는 데이터베이스 이름을 "exment_database", 사용자를 "exment_user"라고 합니다.
+
+**Exment와 MySQL을 같은 서버에서 쓰는 경우**
+
+~~~
+CREATE DATABASE exment_database;
+CREATE USER 'exment_user'@'localhost' IDENTIFIED BY '(exment_user용 비밀번호)';
+GRANT ALL ON exment_database.* TO 'exment_user'@'localhost';
+FLUSH PRIVILEGES;
+~~~
+
+이것으로 MySQL 준비가 끝났습니다. 다음의 방화벽 설정은 필요 없습니다.
+
+**Exment를 다른 서버에서 쓰는 경우**  
+※여기서는 접속하는 쪽(Exment 서버)의 IP 주소를 "192.168.137.%"라고 합니다.
 
 ~~~
 CREATE DATABASE exment_database;
@@ -369,7 +382,7 @@ GRANT ALL ON exment_database.* TO 'exment_user'@'192.168.137.%';
 FLUSH PRIVILEGES;
 ~~~
 
-- 방화벽 설정에서, 접속하는 쪽의 IP 주소에서 오는 MySQL 접속만 허용합니다.  
+- **(Exment를 다른 서버에서 쓰는 경우에만)** 방화벽 설정에서, 접속하는 쪽의 IP 주소에서 오는 MySQL 접속만 허용합니다.  
 ※여기서는 접속하는 쪽의 IP 주소를 "192.168.137.%"라고 합니다.
 
 ~~~

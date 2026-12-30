@@ -51,7 +51,7 @@ EXMENT_DRIVER_EXMENT=s3 #Nơi Exment tải tệp lên. Đặt là s3
 AWS_ACCESS_KEY_ID=XXXXXX #Access key của AWS S3
 AWS_SECRET_ACCESS_KEY=XXXXXX #Secret key của AWS S3
 AWS_DEFAULT_REGION=ap-northeast-1 #Region của AWS S3
-AWS_BUCKET=XXXXXX #Tên bucket của AWS S3
+AWS_BUCKET_EXMENT=XXXXXX #Tên bucket dùng cho tệp đính kèm
 
 ###Quản lý phiên
 SESSION_DRIVER=redis #Đổi thành redis

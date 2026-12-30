@@ -16,7 +16,20 @@ EXMENT_SEARCH_KEEP_DEFAULT_VIEW=true
 
 ※「=」の前後にはスペースを入れないようにしてください。
 
-※設定のキャッシュ（初期設定やチューニングの画面の「設定のキャッシュを作成」、`php artisan config:cache`）があるときは、「.env」を書きかえたあとに `php artisan config:clear`（または `php artisan config:cache`）を実行してください。実行するまで、書きかえが効きません。Exment の画面から「.env」を書いたときは、キャッシュは自動で消えます。詳しくは[チューニング](/ja/tuning)をご覧ください。
+### 書きかえを反映する
+「.env」を書きかえたあとは、Exment のフォルダーで次のコマンドを実行し、設定のキャッシュを作り直してください。実行するまで、書きかえは反映されません。画面からインストールしたサイトには、初めから設定のキャッシュがあることがあります。
+
+~~~
+cd (Exment のフォルダー)
+php artisan config:cache
+~~~
+
+- Linux では、Web サーバーを動かすユーザーで実行します。ユーザーが `apache` のときは、`sudo -u apache php artisan config:cache` です。
+- Windows の XAMPP のときは、[設定のキャッシュを作成する（おすすめ）](/ja/install_xampp)をご覧ください。
+- 設定のキャッシュを使わないサイトでは、代わりに `php artisan config:clear` を実行します。キャッシュを削除するコマンドです。
+- Exment の画面から「.env」を書いたときは、キャッシュは自動で消えるので、この手順は不要です。
+
+詳しくは[チューニング](/ja/tuning)をご覧ください。
 
 ## 設定値一覧
 

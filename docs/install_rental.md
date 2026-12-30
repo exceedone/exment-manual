@@ -15,7 +15,7 @@ The rough flow is the same for both.
 2. Connect to the server by SSH and install composer
 3. Install Exment in a folder that is not open to the web
 4. Open only the "public" folder of Exment to the web
-5. Finish the settings by following the [installation steps](/quickstart)
+5. Do the [installation of initial data](/quickstart_easy?id=installation-of-initial-data) in the browser
 6. Set up the task schedule (cron)
 
 <figure class="dg" data-dg="rental_shape" role="group" aria-label="The finished setup on a rental server">
@@ -169,7 +169,7 @@ mv $HOME/(domain name)/public_html_old $HOME/(domain name)/public_html
 **(6) Continue the installation**
 
 Now you are ready to open Exment.  
-Please finish the settings by following the [installation steps](/quickstart).  
+Open the site in the browser and follow the steps of ["Installation of initial data" of the easy installation](/quickstart_easy?id=installation-of-initial-data).  
 <span class="red bold">Choose "MariaDB" as the database.</span> The databases of Xserver are MariaDB; with "MySQL" it stops with "Your database is MariaDB, but MySQL is selected...".  
 ※For the first installation, open the URL of the site with "/admin" at the end. If it does not open with "/admin", open it without. The URL after the installation is decided by "Value in front of the URLs" on the installation screen (no "/admin" when it is empty).  
 
@@ -339,7 +339,7 @@ ln -s $HOME/laravel/exment/public $HOME/www/exment
 **(7) Continue the installation**
 
 Now you are ready to open Exment.  
-Please finish the settings by following the [installation steps](/quickstart).  
+Open the site in the browser and follow the steps of ["Installation of initial data" of the easy installation](/quickstart_easy?id=installation-of-initial-data).  
 ※For the first installation, open the URL of the site with "/admin" at the end. If it does not open with "/admin", open it without. The URL after the installation is decided by "Value in front of the URLs" on the installation screen (no "/admin" when it is empty).  
 
 

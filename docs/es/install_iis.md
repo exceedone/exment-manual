@@ -70,7 +70,7 @@ Si la característica IIS no está habilitada en el servidor, instale primero la
    ![Agregar CGI](../img/iis/iis_s03.png)  
    Agregue los demás roles (autenticación, compresión, etc.) según lo necesite (no hace falta agregar nada más para que funcione Exment)
 6. En \[Confirmación\], haga clic en «Instalar» y espere a que termine la instalación
-7. Cuando termine la instalación, inicie un navegador (Internet Explorer, etc.), acceda a http://localhost y compruebe que se muestra la página predeterminada de IIS
+7. Cuando termine la instalación, inicie un navegador (Microsoft Edge, etc.), acceda a http://localhost y compruebe que se muestra la página predeterminada de IIS
 
 > Si instala en Windows 10, habilite «Internet Information Services» en \[Panel de control\] - \[Programas\] -\[Programas y características\] - \[Activar o desactivar las características de Windows] y habilite «CGI» en \[Características de desarrollo de aplicaciones\].
 
@@ -104,7 +104,7 @@ Descargue PHP e instálelo
     ```
     y compruebe que la carpeta de PHP está en la ruta
 11. Cree el archivo de configuración de PHP  
-    Copie el archivo «php.ini-development» de la carpeta donde descomprimió PHP para crear el archivo php.ini
+    Copie el archivo «php.ini-production» de la carpeta donde descomprimió PHP para crear el archivo php.ini
 12. Edite el archivo php.ini y guárdelo
     1.  En la sección "Paths and Directories", cambie  
         ```
@@ -149,6 +149,15 @@ Descargue PHP e instálelo
     4. Añada lo siguiente al final del archivo.
         ```
         extension=php_fileinfo.dll
+        ```
+    5. Después, añada los valores recomendados para Exment («[Ajustes recomendados](/es/server?id=Ajustes-recomendados)» de la configuración del servidor).
+        ```
+        memory_limit = 512M
+        max_input_vars = 10000
+        upload_max_filesize = 10M
+        post_max_size = 10M
+        max_file_uploads = 100
+        max_execution_time = 180
         ```
 
 13. Ejecute el comando siguiente en el símbolo del sistema y compruebe que PHP funciona  
@@ -254,7 +263,7 @@ Aquí se instala MySQL 8.4.X
 
 Prepare IIS para ejecutar Exment
 1. Instale el módulo URL Rewrite.  
-   Acceda a https://www.iis.net/downloads/microsoft/url-rewrite y haga clic en \[Install this extention\]
+   Acceda a https://www.iis.net/downloads/microsoft/url-rewrite y haga clic en \[Install this extension\]
 2. Se descarga urlrewrite2.exe. Ejecútelo e instale siguiendo las indicaciones de la pantalla
    1. Haga clic en \[Instalar\]  
       ![Instalar](../img/iis/IIS_WebPI01.png)
@@ -295,7 +304,7 @@ Instale la herramienta de gestión de bibliotecas de PHP (Composer) que necesita
    ![Instalación de Composer](../img/iis/iis_composer03.png)
 5. Compruebe que la ruta de PHP que se muestra en "Setting Check" es correcta y continúe  
    ![Instalación de Composer](../img/iis/iis_composer04.png)
-6. Si aparece "PHP Configration Error", marque \[Create a php,ini file\] o \[Update this php.ini\] y continúe  
+6. Si aparece "PHP Configuration Error", marque \[Create a php.ini file\] o \[Update this php.ini\] y continúe  
    ![Instalación de Composer](../img/iis/iis_composer05.png)
 7. En "Proxy Settings" se indica el proxy que se usa para la conexión a Internet. Si no usa proxy, continúe sin cambiar nada  
    ![Instalación de Composer](../img/iis/iis_composer06.png)
@@ -363,7 +372,7 @@ Instale la herramienta de gestión de bibliotecas de PHP (Composer) que necesita
 8. Añada index.php  
    ![Agregar index.php](../img/iis/iis_s14.png)
 9.  Añada a Web.config la regla de reescritura de URL (Rewrite)  
-   En el panel \[Conexiones\], seleccione el directorio virtual añadido en «4.» (en el ejemplo, exment) y abra \[Reescritura de direcciones URL\] con doble clic  
+   En el panel \[Conexiones\], seleccione el directorio virtual añadido antes (en el ejemplo, exment) y abra \[Reescritura de direcciones URL\] con doble clic  
    ![Inicio del directorio virtual](../img/iis/iis_s15.png)
 10. En el panel \[Acciones\], haga clic en \[Agregar reglas\]  
    ![Reescritura de direcciones URL](../img/iis/iis_s16.png)
@@ -456,7 +465,7 @@ Cuando se conozcan los permisos mínimos, esta parte se revisará de acuerdo con
    > En el ejemplo, C:\exment  
    2. Abra la pestaña \[Seguridad\] y haga clic en \[Editar\]
    3. En el campo \[Nombres de grupos o usuarios\], seleccione \[IIS_IUSRS\]
-   4. En \[Permisos\], haga clic en \[Comprobar nombres\] y, en el campo \[Permisos\], desmarque \[Permitir\] de \[Escritura\]
+   4. En el campo \[Permisos\], desmarque \[Permitir\] de \[Escritura\]
    5. Haga clic 2 veces en \[Aceptar\] para cerrar las propiedades   
 
 19.  Añada el permiso de escritura en algunas carpetas. Las carpetas y los archivos donde se añade son los siguientes.

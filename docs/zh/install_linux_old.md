@@ -201,9 +201,9 @@ chown -R apache:apache /var/www/exment
 # 执行下面的命令，给文件夹赋予用户和组的权限。执行 1 或 2  
 # ※权限不足等情况下，请加上 sudo 等，用较高的权限执行
 # 1. 简易安装时
-php artisan exment:setup-dir --easy=1
+php artisan exment:setup-dir --easy=1 --user=apache --group=apache
 # 2. 手动安装时
-php artisan exment:setup-dir
+php artisan exment:setup-dir --user=apache --group=apache
 ~~~
 
 - 用手边电脑的浏览器打开搭建好的 Web 服务器的 IP 地址，完成 Exment 的初始安装。要打开的地址是 `http://(服务器的 IP 地址)/admin`。如果加 `/admin` 打不开，请去掉后再打开。
@@ -211,7 +211,7 @@ php artisan exment:setup-dir
 - ※用简易安装进行安装时，初始安装完成后，请执行下面的命令。把只在安装时需要的权限恢复原状。
 
 ~~~
-php artisan exment:setup-dir --easy_clear=1
+php artisan exment:setup-dir --easy_clear=1 --user=apache --group=apache
 ~~~
 
 

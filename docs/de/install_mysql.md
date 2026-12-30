@@ -337,10 +337,10 @@ Remove test database and access to it? : y # Datenbank test entfernen
 Reload privilege tables now? : y #privilege-Tabellen neu laden
 ~~~
 
-- Melden Sie sich bei MySQL an.
+- Melden Sie sich bei MySQL an. Geben Sie bei der Passwortabfrage das oben festgelegte Passwort ein.
 
 ~~~
-mysql -u root -p(Passwort)
+mysql -u root -p
 ~~~
 - Ändern Sie my.cnf.
 
@@ -358,9 +358,22 @@ local-infile=1
 sudo systemctl restart mysqld
 ~~~
 
-- Legen Sie die Datenbank und den Benutzer für Exment an.  
-※Hier heißt die Datenbank „exment_database“ und der Benutzer „exment_user“.  
-Die IP-Adresse, von der die Verbindung kommt, ist hier „192.168.137.%“.
+- Legen Sie die Datenbank und den Benutzer für Exment an. Führen Sie eine der beiden folgenden Varianten aus, passend zu dem Server, auf dem Exment installiert wird.  
+※Hier heißt die Datenbank „exment_database“ und der Benutzer „exment_user“.
+
+**Wenn Exment und MySQL auf demselben Server laufen**
+
+~~~
+CREATE DATABASE exment_database;
+CREATE USER 'exment_user'@'localhost' IDENTIFIED BY '(Passwort für exment_user)';
+GRANT ALL ON exment_database.* TO 'exment_user'@'localhost';
+FLUSH PRIVILEGES;
+~~~
+
+Damit ist MySQL bereit. Die folgenden Firewall-Einstellungen sind nicht nötig.
+
+**Wenn Exment auf einem anderen Server läuft**  
+※Hier ist die IP-Adresse, von der die Verbindung kommt (der Exment-Server), „192.168.137.%“.
 
 ~~~
 CREATE DATABASE exment_database;
@@ -369,7 +382,7 @@ GRANT ALL ON exment_database.* TO 'exment_user'@'192.168.137.%';
 FLUSH PRIVILEGES;
 ~~~
 
-- Erlauben Sie in den Einstellungen der Firewall nur den Zugriff auf MySQL von der IP-Adresse, von der die Verbindung kommt.  
+- **(Nur wenn Exment auf einem anderen Server läuft)** Erlauben Sie in den Einstellungen der Firewall nur den Zugriff auf MySQL von der IP-Adresse, von der die Verbindung kommt.  
 ※Hier ist die IP-Adresse, von der die Verbindung kommt, „192.168.137.%“.
 
 ~~~

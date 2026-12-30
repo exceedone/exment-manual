@@ -170,7 +170,7 @@ Por eso recomendamos encarecidamente una configuración que evita este problema.
 `http://exment.localapp`
 
 ### Instalación de Exment
-Instale Exment siguiendo los [Pasos de la instalación](/es/quickstart) de Exment.  
+Instale Exment siguiendo los pasos en orden, a partir de [«Descarga y descompresión del zip» de la instalación fácil](/es/quickstart_easy?id=descarga-y-descompresión-del-zip).  
 Normalmente, Exment se instala dentro de la carpeta "C:\xampp\local".  
 Aquí se supone que se ha instalado dentro de la carpeta "C:\xampp\local\exment".  
 

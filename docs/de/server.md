@@ -9,6 +9,9 @@ Auf dieser Seite tun Sie die folgenden 4 Dinge.
 3. Die Datenbank vorbereiten („Datenbank“ unten)
 4. Die Exment-Anwendung installieren („Installation der Anwendung“ unten)
 
+**Wählen Sie zuerst unten in der Liste unter „[Webserver](/de/server?id=webserver)“ die Seite für Ihre Umgebung aus.** Die Seite der jeweiligen Umgebung enthält die Schritte bis zur Installation von Exment. Folgen Sie dieser Seite bis zum Ende.  
+Die Abschnitte ab „composer einrichten“ auf dieser Seite lesen Sie bei Bedarf. Bei Linux und AWS lesen Sie zuerst „[Datenbank](/de/server?id=datenbank)“ und bereiten eine leere Datenbank vor.
+
 <figure class="dg" data-dg="server_order" role="group" aria-label="Reihenfolge der Servervorbereitung">
 <div class="dg-row">
 <div class="dg-node c-blue h"><i class="dg-n corner">1</i><i class="dg-i i-server"></i><div class="dg-t"><b>Webserver</b><small>Apache, nginx oder IIS und PHP</small></div></div>
@@ -79,9 +82,9 @@ Bereiten Sie den Webserver nach einer der folgenden Anleitungen vor.
 - [Aufbau auf einem Mietserver](/de/install_rental)  
 →Wenn Sie Exment veröffentlichen und bequem auch mit anderen Mitgliedern und vom Smartphone aus nutzen möchten
 
-- [Aufbau unter Linux](/de/install_centos_stream)  
-→Die Schritte, um Exment unter Linux (CentOS Stream) zu installieren  
- ※Wer mit CentOS8 aufgebaut hat, liest [hier](/de/install_linux)
+- [Aufbau unter Linux (ausführliche Anleitung)](/de/install_centos_stream)  
+→Wenn Sie Exment unter Linux installieren möchten  
+ ※Wenn Sie mit Linux-Befehlen vertraut sind: [Kurzanleitung](/de/install_linux)
 
 - [Aufbau unter IIS](/de/install_iis)  
 →Die Schritte, um Exment unter IIS zu installieren
@@ -126,12 +129,13 @@ Im Projektordner von Exment braucht der Benutzer, unter dem der Webserver läuft
 php artisan exment:setup-dir {--user=} {--group=} {--easy=0} {--easy_clear=0}
 
 # Bei der manuellen Installation
-php artisan exment:setup-dir
+php artisan exment:setup-dir --user=apache --group=apache
 # Bei der einfachen Installation
-php artisan exment:setup-dir --easy=1
+php artisan exment:setup-dir --easy=1 --user=apache --group=apache
 # Um nach der einfachen Installation die Ordnerrechte auf die eigentlichen Werte zurückzusetzen
-php artisan exment:setup-dir --easy_clear=1
+php artisan exment:setup-dir --easy_clear=1 --user=apache --group=apache
 ```
+※`apache` ist ein Beispiel. Ersetzen Sie es durch den Benutzernamen und den Gruppennamen, unter denen Ihr Webserver läuft.
 
 
 
@@ -185,9 +189,9 @@ Wenn die Umgebung bereit ist, installieren Sie die Exment-Anwendung auf einem de
 - Laravel12.X (ab Exment7.0.0 ist die Laravel-Version 12.X)
 - ※Bei Exment v6.x: PHP 8.2 und Laravel10.X.
 - Datenbank: eine der folgenden
-    - MySQL 8.0 oder höher
+    - MySQL 8.0 oder höher (der Support für MySQL 8.0 endete im April 2026; für einen neuen Server empfehlen wir MySQL 8.4)
     - MariaDB 10.11 oder höher
-    - SQL Server 13.0.0 oder höher
+    - SQL Server 13.0.0 oder höher (SQL Server 2016 oder höher; der erweiterte Support für SQL Server 2016 endete am 14. Juli 2026, für einen neuen Server empfehlen wir eine neuere Version)
 - Die PHP-Erweiterung gd (mit FreeType. `imagettftext` muss nutzbar sein): Sie wird für das PDF der Etiketten mit 2D-Barcode gebraucht. Ohne sie gibt es beim Erzeugen des Etiketten-PDF einen Fehler. Wie Sie das prüfen und installieren, steht unter [Einstellungen für 2D-Barcodes](/de/2d_barcode).
 
 ### Geprüfte Browser

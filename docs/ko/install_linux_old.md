@@ -201,9 +201,9 @@ chown -R apache:apache /var/www/exment
 # 아래 명령을 실행해서 폴더의 사용자·그룹 권한을 준다. 1 또는 2를 실행한다  
 # ※권한이 모자란 경우 등에는 sudo를 붙이는 등 강한 권한으로 실행하십시오
 # 1. 간편 설치의 경우
-php artisan exment:setup-dir --easy=1
+php artisan exment:setup-dir --easy=1 --user=apache --group=apache
 # 2. 수동 설치의 경우
-php artisan exment:setup-dir
+php artisan exment:setup-dir --user=apache --group=apache
 ~~~
 
 - 내 PC의 브라우저에서, 만든 Web 서버의 IP 주소를 열고 Exment의 초기 설치를 끝냅니다. 여는 주소는 `http://(서버의 IP 주소)/admin`입니다. `/admin`으로 열리지 않으면 붙이지 않고 여십시오.
@@ -211,7 +211,7 @@ php artisan exment:setup-dir
 - ※간편 설치로 설치했을 때는 초기 설치가 끝나면 다음 명령을 실행하십시오. 설치할 때만 필요한 권한을 원래대로 되돌립니다.
 
 ~~~
-php artisan exment:setup-dir --easy_clear=1
+php artisan exment:setup-dir --easy_clear=1 --user=apache --group=apache
 ~~~
 
 

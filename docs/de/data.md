@@ -53,9 +53,9 @@ Er erscheint je Block des Formulars als Liste von Feldnamen und Werten.
 
 
 ## Daten bearbeiten
-1. Klicken Sie in der Zeile, die Sie bearbeiten möchten, auf den Link [Bearbeiten].  
+1. Klicken Sie in der Zeile, die Sie bearbeiten möchten, auf das Symbol [Bearbeiten] (Stift).  
 
-※ Wenn der angemeldete Benutzer für diese Tabelle keine Berechtigung „Bearbeiten“ hat, erscheint dieser Link nicht.  
+※ Wenn der angemeldete Benutzer für diese Tabelle keine Berechtigung „Bearbeiten“ hat, erscheint dieses Symbol nicht.  
 Wie Berechtigungen zugewiesen werden, finden Sie im linken Menü unter [Rollengruppen und Berechtigungen](/de/role_group).  
 ![Datenbildschirm](../img/data/data_edit1.png)
 
@@ -69,7 +69,7 @@ Eine genaue Erklärung des Bearbeitungsbildschirms finden Sie unter [Datenformul
 ![Datenbildschirm](../img/data/data_edit_error.png)
 
 ## Daten anzeigen
-1. Klicken Sie in der Zeile, die Sie anzeigen möchten, auf den Link [Anzeigen].  
+1. Klicken Sie in der Zeile, die Sie anzeigen möchten, auf das Symbol [Anzeigen] (Auge).  
 
 ![Datenbildschirm](../img/data/data_show1.png)
 
@@ -81,7 +81,7 @@ Eine genaue Erklärung des Anzeigebildschirms finden Sie unter [Datendetails](/d
 
 
 ## Daten löschen
-- Klicken Sie in der Zeile, die Sie löschen möchten, auf den Link [Löschen].  
+- Klicken Sie in der Zeile, die Sie löschen möchten, auf das Symbol [Löschen] (Papierkorb).  
 ![Bildschirm der benutzerdefinierten Spalten](../img/data/data_delete1.png)
 
 
@@ -99,4 +99,7 @@ Eine genaue Erklärung des Anzeigebildschirms finden Sie unter [Datendetails](/d
 Was kopiert wird und was nicht:
 
 - Kopiert werden nur die Felder, die im Formular stehen.  
-- Automatische Nummerierung, Dateien, Bilder usw. werden nicht kopiert.  
+- Automatische Nummerierung, Dateien, Bilder usw. werden nicht kopiert.
+
+## Nächste Seite
+- **Wenn Sie neu anfangen, weiter mit**: [Benutzerdefinierte Ansichten](/de/view)  

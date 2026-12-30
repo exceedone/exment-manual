@@ -293,10 +293,10 @@ Remove test database and access to it? : y # test データベースの削除
 Reload privilege tables now? : y #privilegeテーブルを再読込
 ~~~
 
-- MySQL にログインします。
+- MySQL にログインします。パスワードを聞かれるので、上で設定したパスワードを入力します。
 
 ~~~
-mysql -u root -p(パスワード)
+mysql -u root -p
 ~~~
 - (任意)パスワードポリシーを無効化します。ログインした状態で、次のコマンドを実行します。  
 ※MySQL 8.4 では、パスワードポリシーはコンポーネント（validate_password）で動いています。my.cnf に「validate_password=OFF」と書くと、MySQL が起動しなくなります。
@@ -320,9 +320,22 @@ local-infile=1
 sudo systemctl restart mysqld
 ~~~
 
-- Exment 用のデータベースとユーザーを作成します。  
-※ここでは、データベース名を「exment_database」、ユーザーを「exment_user」とします。  
-また、接続元の IP アドレスを「192.168.137.%」とします。
+- Exment 用のデータベースとユーザーを作成します。Exment を入れるサーバーに合わせて、どちらか 1 つを実行してください。  
+※ここでは、データベース名を「exment_database」、ユーザーを「exment_user」とします。
+
+**Exment と MySQL を、同じサーバーで使用する場合**
+
+~~~
+CREATE DATABASE exment_database;
+CREATE USER 'exment_user'@'localhost' IDENTIFIED BY '(exment_user用のパスワード)';
+GRANT ALL ON exment_database.* TO 'exment_user'@'localhost';
+FLUSH PRIVILEGES;
+~~~
+
+これで、MySQL の準備は完了です。次のファイアウォールの設定は不要です。
+
+**Exment を、別のサーバーで使用する場合**  
+※ここでは、接続元（Exment のサーバー）の IP アドレスを「192.168.137.%」とします。
 
 ~~~
 CREATE DATABASE exment_database;
@@ -331,7 +344,7 @@ GRANT ALL ON exment_database.* TO 'exment_user'@'192.168.137.%';
 FLUSH PRIVILEGES;
 ~~~
 
-- ファイアウォールを設定し、接続元の IP アドレスからの MySQL へのアクセスのみを許可します。  
+- **（Exment を別のサーバーで使用する場合のみ）** ファイアウォールを設定し、接続元の IP アドレスからの MySQL へのアクセスのみを許可します。  
 ※ここでは、接続元の IP アドレスを「192.168.137.%」とします。
 
 ~~~

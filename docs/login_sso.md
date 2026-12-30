@@ -173,7 +173,9 @@ Note: see [Setting value list](/config) for how to edit the setting file.
 EXMENT_CUSTOM_LOGIN_DISABLED=true
 ~~~
 
-With this setting, the ordinary login form with ID and password is shown on the login screen. When you have fixed the setting, remove the line.
+- Run `php artisan config:cache` in the Exment folder. Until then, the change does not apply. See [Apply the change](/config#apply-the-change) for details.
+
+With this setting, the ordinary login form with ID and password is shown on the login screen. When you have fixed the setting, remove the line and run `php artisan config:cache` again.
 
 If you have no Exment password, make one with the following command on the server (`--random=1` makes the password automatically).
 

@@ -39,3 +39,6 @@ Wenn Sie die nötigen Felder ausfüllen und auf die Schaltfläche „Absenden“
 Mit den Schritten bis hier können Sie Exment nutzen. Für einige Funktionen sind aber zusätzliche Einstellungen nötig.  
 Bitte lesen Sie die folgende Seite.  
 - [Zusätzliche Einstellungen](/de/quickstart_more)
+
+## Nächste Seite
+- **Wenn Sie neu anfangen, weiter mit**: [Beispiel: eine Kundentabelle anlegen](/de/table?id=example-customer-table)

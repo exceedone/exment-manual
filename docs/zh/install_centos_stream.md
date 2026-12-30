@@ -1,5 +1,6 @@
-# 用 Linux 搭建环境
-这是在 Linux 服务器上安装 Exment 的步骤。  
+# 用 Linux 搭建环境（详细步骤）
+这是在 Linux 服务器上安装 Exment 的步骤。一步一步地确认着进行。  
+熟悉 Linux 命令的用户，也可以使用[简短步骤](/zh/install_linux)。  
 从安装 Web 服务器开始，从零搭建。
 
 大致流程如下。
@@ -190,10 +191,10 @@ EOF
 
 #### 8. （推荐）将登录用户添加到 apache 组
 这样登录用户就能编辑 exment 文件夹中的文件。重新用 SSH 连接后，组才会生效。  
-※下面的例子是登录用户为“ec2-user”的情况。
+※请把 `(登录用户名)` 换成您的用户名。
 
 ~~~ bash
-usermod -aG apache ec2-user
+usermod -aG apache (登录用户名)
 ~~~
 
 #### 9. （仅当数据库在其他服务器上时）安装 mysql 命令
@@ -247,17 +248,16 @@ chmod 0775 /var/www/exment
 chown -R apache:apache /var/www/exment
 ~~~
 
-- 为 Exment 要写入的文件夹设置权限。请根据安装方法，**只执行其中一个**命令。  
-会询问用户名和组名。因为已显示 `[apache]`，直接按两次 Enter 即可。
+- 为 Exment 要写入的文件夹设置权限。请根据安装方法，**只执行其中一个**命令。
 
 ~~~ bash
 # 简易安装时
-php artisan exment:setup-dir --easy=1
+php artisan exment:setup-dir --easy=1 --user=apache --group=apache
 ~~~
 
 ~~~ bash
 # 手动安装时
-php artisan exment:setup-dir
+php artisan exment:setup-dir --user=apache --group=apache
 ~~~
 
 - 重启 Apache 和 PHP（php-fpm）。
@@ -312,12 +312,11 @@ setsebool -P httpd_can_network_connect on
 用手边电脑的浏览器打开 `http://(服务器的 IP 地址)/admin`。显示安装画面后，请按[简易安装](/zh/quickstart_easy)的步骤进行。如果加 `/admin` 打不开，请去掉后再打开。
 
 #### 14. （仅简易安装时）恢复权限
-初始安装完成后，请执行下面的命令，把只在安装时需要的权限恢复原状。  
-这里也会询问用户名和组名。直接按两次 Enter 即可。
+初始安装完成后，请执行下面的命令，把只在安装时需要的权限恢复原状。
 
 ~~~ bash
 cd /var/www/exment
-php artisan exment:setup-dir --easy_clear=1
+php artisan exment:setup-dir --easy_clear=1 --user=apache --group=apache
 ~~~
 
 在 SELinux 的许可中，只在安装期间需要的也要移除。
@@ -330,7 +329,14 @@ restorecon -R /var/www/exment
 
 ※从画面还原备份之前，请再次添加步骤 12 中“只在安装期间使用的位置”的许可。
 
-#### 15. 设置任务计划（cron）
+#### 15. 设置配置文件的权限
+让其他人无法读取配置文件（`.env`）。
+
+~~~ bash
+chmod 640 /var/www/exment/.env
+~~~
+
+#### 16. 设置任务计划（cron）
 不设置 cron，通知和自动备份就不会运行。请参照[任务计划](/zh/additional_task_schedule)页面进行设置。
 
 ## 无法正常运行时

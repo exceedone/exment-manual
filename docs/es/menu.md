@@ -153,11 +153,11 @@ El orden de los elementos de menú guardados se puede cambiar en la pantalla de 
 
 
 ### Editar
-Para editar un menú, haga clic en el enlace [Editar] de su fila.  
+Para editar un menú, haga clic en el icono [Editar] (un lápiz) de su fila.  
 ![Pantalla del menú](../img/menu/menu_edit.png)
 
 ### Eliminar
-Para eliminar un menú, haga clic en el enlace [Eliminar] de su fila.  
+Para eliminar un menú, haga clic en el icono [Eliminar] (una papelera) de su fila.  
 ![Pantalla del menú](../img/menu/menu_delete.png)
 
 Al eliminar un menú superior, se eliminan también los menús que contiene. Saque antes de él los menús que quiera conservar. Al eliminar un menú no se eliminan la tabla ni sus datos.

@@ -15,7 +15,7 @@ En los dos casos, el proceso general es el mismo.
 2. Conectarse al servidor por SSH e instalar composer
 3. Instalar Exment en una carpeta que no se publica en la web
 4. Publicar en la web solo la carpeta «public» de Exment
-5. Terminar la configuración siguiendo los [Pasos de la instalación](/es/quickstart)
+5. Hacer la [instalación de los datos iniciales](/es/quickstart_easy?id=instalación-de-los-datos-iniciales) en el navegador
 6. Configurar la programación de tareas (cron)
 
 <figure class="dg" data-dg="rental_shape" role="group" aria-label="Cómo queda en un servidor de alquiler">
@@ -169,7 +169,7 @@ mv $HOME/(nombre del dominio)/public_html_old $HOME/(nombre del dominio)/public_
 **(6) Continuar con la instalación**
 
 Con esto ya está todo listo para abrir Exment.  
-Termine la configuración siguiendo los [Pasos de la instalación](/es/quickstart).  
+Abra el sitio en el navegador y siga los pasos de [«Instalación de los datos iniciales» de la instalación fácil](/es/quickstart_easy?id=instalación-de-los-datos-iniciales).  
 <span class="red bold">Elija «MariaDB» como base de datos.</span> Las bases de datos de Xserver son MariaDB; con «MySQL» se detiene con «Su base de datos es MariaDB, pero ha seleccionado MySQL...».  
 ※ En la primera instalación, abra la URL del sitio con «/admin» al final. Si no se abre con «/admin», ábrala sin él. La URL después de la instalación la decide «Valor que se antepone a las URL» de la pantalla de instalación (sin «/admin» si está vacío).  
 
@@ -339,7 +339,7 @@ ln -s $HOME/laravel/exment/public $HOME/www/exment
 **(7) Continuar con la instalación**
 
 Con esto ya está todo listo para abrir Exment.  
-Termine la configuración siguiendo los [Pasos de la instalación](/es/quickstart).  
+Abra el sitio en el navegador y siga los pasos de [«Instalación de los datos iniciales» de la instalación fácil](/es/quickstart_easy?id=instalación-de-los-datos-iniciales).  
 ※ En la primera instalación, abra la URL del sitio con «/admin» al final. Si no se abre con «/admin», ábrala sin él. La URL después de la instalación la decide «Valor que se antepone a las URL» de la pantalla de instalación (sin «/admin» si está vacío).  
 
 

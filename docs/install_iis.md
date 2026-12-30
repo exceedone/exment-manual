@@ -70,7 +70,7 @@ If the IIS feature is not enabled on the server, first install the IIS feature.
    ![Adding CGI](img/iis/iis_s03.png)  
    Add other roles (authentication, compression and so on) as you need (nothing more is needed for Exment itself to run)
 6. In \[Confirmation\], click "Install" and wait for the installation to finish
-7. When the installation is finished, start a browser (Internet Explorer or the like), access http://localhost and check that the default page of IIS is shown
+7. When the installation is finished, start a browser (Microsoft Edge or the like), access http://localhost and check that the default page of IIS is shown
 
 > To install on Windows 10, enable "Internet Information Services" in \[Control Panel\] - \[Programs\] - \[Programs and Features\] - \[Turn Windows features on or off], and enable "CGI" in \[Application Development Features\].
 
@@ -104,7 +104,7 @@ Download and install PHP
     ```
     and check that the path to the PHP folder is set
 11. Create the PHP setting file  
-    Copy the "php.ini-development" file in the folder where you extracted PHP and create the php.ini file
+    Copy the "php.ini-production" file in the folder where you extracted PHP and create the php.ini file
 12. Edit the php.ini file and save it
     1.  In the "Paths and Directories" section, change  
         ```
@@ -149,6 +149,15 @@ Download and install PHP
     4. Add the following to the end of the file.
         ```
         extension=php_fileinfo.dll
+        ```
+    5. Next, add the values recommended for Exment ("[Recommended settings](/server#recommended-settings)" of the server settings).
+        ```
+        memory_limit = 512M
+        max_input_vars = 10000
+        upload_max_filesize = 10M
+        post_max_size = 10M
+        max_file_uploads = 100
+        max_execution_time = 180
         ```
 
 13. Run the following command at the Command Prompt and check that PHP works  
@@ -254,7 +263,7 @@ Here MySQL 8.4.X is installed
 
 Prepare IIS for running Exment
 1. Install the URL Rewrite module.  
-   Access https://www.iis.net/downloads/microsoft/url-rewrite and click \[Install this extention\]
+   Access https://www.iis.net/downloads/microsoft/url-rewrite and click \[Install this extension\]
 2. urlrewrite2.exe is downloaded. Run it and install by following the guidance on the screen
    1. Click \[Install\]  
       ![Installation](img/iis/IIS_WebPI01.png)
@@ -295,7 +304,7 @@ Install the PHP library management tool (Composer) that Exment needs
    ![Installing Composer](img/iis/iis_composer03.png)
 5. Check that the PHP path shown in "Setting Check" is correct, and go on  
    ![Installing Composer](img/iis/iis_composer04.png)
-6. If "PHP Configration Error" is shown, check \[Create a php,ini file\] or \[Update this php.ini\] and go on  
+6. If "PHP Configuration Error" is shown, check \[Create a php.ini file\] or \[Update this php.ini\] and go on  
    ![Installing Composer](img/iis/iis_composer05.png)
 7. In "Proxy Settings", specify the proxy used for the internet connection. If you do not use a proxy, go on as it is  
    ![Installing Composer](img/iis/iis_composer06.png)
@@ -363,7 +372,7 @@ Install the PHP library management tool (Composer) that Exment needs
 8. Add index.php  
    ![Adding index.php](img/iis/iis_s14.png)
 9.  Add a URL rewrite rule to Web.config  
-   In the \[Connections\] pane, select the virtual directory added in "4." (exment in the example) and open \[URL Rewrite\] by double-clicking it  
+   In the \[Connections\] pane, select the virtual directory added above (exment in the example) and open \[URL Rewrite\] by double-clicking it  
    ![Virtual directory home](img/iis/iis_s15.png)
 10. In the \[Actions\] pane, click \[Add Rule(s)\]  
    ![URL Rewrite](img/iis/iis_s16.png)
@@ -454,7 +463,7 @@ When the minimum access rights are known, this part will be revised to match.
    > C:\exment in the example  
    2. Open the \[Security\] tab and click \[Edit\]
    3. Select \[IIS_IUSRS\] in the \[Group or user names\] field
-   4. Click \[Check Names\] in \[Permissions\], and uncheck \[Allow\] of \[Write\] in the \[Permissions\] field
+   4. In the \[Permissions\] field, uncheck \[Allow\] of \[Write\]
    5. Click \[OK\] twice to close the properties   
 
 19.  Add the write access permission to some folders. The folders and files to add it to are as follows.

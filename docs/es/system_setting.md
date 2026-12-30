@@ -208,7 +208,7 @@ Para más detalles, consulte la configuración en [Comprobación de seguridad de
 ## Configuración del filtro de IP
 Configure las direcciones IP con las que se permite la comunicación, como IP fija (ejemplo: 12.3.5.6) o en formato de rango (ejemplo: 123.4.5.0/24).  
 Si no se configura, se permiten todas las direcciones IP.  
-Antes de guardar, compruebe que la dirección IP del dispositivo que está usando figure en la lista "Página web". Si no figura, tampoco usted podrá abrir las pantallas. Si le ocurre, escriba `EXMENT_DISABLE_IP_FILTER=true` en el `.env` del servidor para desactivar el filtro.
+Antes de guardar, compruebe que la dirección IP del dispositivo que está usando figure en la lista "Página web". Si no figura, tampoco usted podrá abrir las pantallas. Si le ocurre, escriba `EXMENT_DISABLE_IP_FILTER=true` en el `.env` del servidor y ejecute `php artisan config:cache` para desactivar el filtro ([Aplicar el cambio](/es/config?id=Aplicar-el-cambio)). Cuando haya corregido la configuración de las direcciones IP, elimine esta línea y ejecute otra vez `php artisan config:cache`.
 Para más detalles, consulte [Filtro de IP](/es/additional_ip_filter).
 
 

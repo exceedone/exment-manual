@@ -172,11 +172,11 @@ The order of the saved menu items can be changed on the list screen.
 
 
 ### Edit
-To edit a menu, click the [Edit] link in its row.  
+To edit a menu, click the [Edit] icon (a pencil) in its row.  
 ![Menu screen](img/menu/menu_edit.png)
 
 ### Delete
-To delete a menu, click the [Delete] link in its row.  
+To delete a menu, click the [Delete] icon (a trash can) in its row.  
 ![Menu screen](img/menu/menu_delete.png)
 
 When you delete a parent menu, the menus in it are deleted with it. Move the menus you want to keep out of it first. Deleting a menu does not delete the table or its data.

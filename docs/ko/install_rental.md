@@ -15,7 +15,7 @@ Xserver와 사쿠라 인터넷의 절차를 설명합니다.
 2. SSH로 서버에 접속하여 composer를 설치한다
 3. 웹에 공개되지 않는 폴더에 Exment를 설치한다
 4. Exment의 "public" 폴더만 웹에 공개한다
-5. [설치 절차](/ko/quickstart)대로 설정을 마친다
+5. 브라우저에서 [초기 데이터 설치](/ko/quickstart_easy?id=초기-데이터-설치)를 한다
 6. 작업 스케줄(cron)을 설정한다
 
 <figure class="dg" data-dg="rental_shape" role="group" aria-label="임대 서버에 설치했을 때의 완성 모습">
@@ -169,7 +169,7 @@ mv $HOME/(도메인 이름)/public_html_old $HOME/(도메인 이름)/public_html
 **(6) 설치를 진행한다**
 
 이제 Exment를 열 준비가 되었습니다.  
-[설치 절차](/ko/quickstart)대로 설정을 마치십시오.  
+브라우저로 사이트를 열고 [간편 설치의 "초기 데이터 설치"](/ko/quickstart_easy?id=초기-데이터-설치) 절차대로 진행하십시오.  
 <span class="red bold">데이터베이스 종류는 "MariaDB"를 선택하십시오.</span> Xserver의 데이터베이스는 MariaDB입니다. "MySQL"을 선택하면 "사용 중인 데이터베이스는 MariaDB인데 MySQL을 선택했습니다…"라고 표시되며 멈춥니다.  
 ※ 처음 설치할 때는 사이트 URL 끝에 "/admin"을 붙여 엽니다. "/admin"으로 열리지 않으면 붙이지 않고 여십시오. 설치 후의 URL은 설치 화면의 "URL 앞에 붙는 값"으로 정해집니다(비어 있으면 "/admin" 없음).  
 
@@ -339,7 +339,7 @@ ln -s $HOME/laravel/exment/public $HOME/www/exment
 **(7) 설치를 진행한다**
 
 이제 Exment를 열 준비가 되었습니다.  
-[설치 절차](/ko/quickstart)대로 설정을 마치십시오.  
+브라우저로 사이트를 열고 [간편 설치의 "초기 데이터 설치"](/ko/quickstart_easy?id=초기-데이터-설치) 절차대로 진행하십시오.  
 ※ 처음 설치할 때는 사이트 URL 끝에 "/admin"을 붙여 엽니다. "/admin"으로 열리지 않으면 붙이지 않고 여십시오. 설치 후의 URL은 설치 화면의 "URL 앞에 붙는 값"으로 정해집니다(비어 있으면 "/admin" 없음).  
 
 

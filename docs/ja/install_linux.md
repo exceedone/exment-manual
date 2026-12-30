@@ -1,5 +1,6 @@
-# Linuxによる環境構築
-Linux サーバーに Exment をインストールする手順です。  
+# Linuxによる環境構築（短い手順）
+Linux サーバーに Exment をインストールする手順です。Linux のコマンドに慣れている方のための、短い手順です。  
+初めての方や、1 つずつ確認しながら進めたい方は、[くわしい手順](/ja/install_centos_stream)をご覧ください。  
 Web サーバーのインストールから始めて、新しい環境を一から構築します。
 
 全体の流れは次のとおりです。
@@ -99,17 +100,6 @@ firewall-cmd --add-service=https --zone=public --permanent
 systemctl reload firewalld
 ~~~
 
-- 必要に応じて、SELinux を無効にします。  
-※必要なセキュリティ要件に応じて、設定内容を変更してください。
-
-~~~
-vi /etc/selinux/config
-# SELINUX=disabledに修正
-
-setenforce 0
-service httpd restart
-~~~
-
 - Composer をインストールします。  
 
 ~~~
@@ -118,6 +108,9 @@ php -r "copy('https://getcomposer.org/installer', 'composer-setup.php');"
 php composer-setup.php
 php -r "unlink('composer-setup.php');"
 mv composer.phar /usr/local/bin/composer
+
+# SELinux のラベルを付け直す
+restorecon /usr/local/bin/composer
 ~~~
 
 - 必要に応じて php.ini を修正します。  
@@ -150,10 +143,10 @@ systemctl restart php-fpm httpd
 ~~~
 
 - (推奨)ログインユーザーを apache グループに追加します。これにより、ログインユーザーが exment フォルダー内のファイルを自由に編集できるようになります。グループの変更は、SSH で再接続した後に反映されます。  
-※以下は、ログインユーザーが「ec2-user」の場合の例です。
+※`(ログインユーザー名)` は、お使いのユーザー名に置き換えてください。
 
 ~~~
-usermod -aG apache ec2-user
+usermod -aG apache (ログインユーザー名)
 ~~~
 
 - **(MySQLを同サーバーにインストールしない場合のみ)**  
@@ -190,9 +183,36 @@ chown -R apache:apache /var/www/exment
 # 以下のコマンドを実行し、フォルダーのユーザー・グループ権限を付与する。1もしくは2を実施する  
 # ※権限が不足している場合などは、sudoを付与するなど、強い権限で実行をお願いします
 # 1. かんたんインストールの場合
-php artisan exment:setup-dir --easy=1
+php artisan exment:setup-dir --easy=1 --user=apache --group=apache
 # 2. 手動インストールの場合
-php artisan exment:setup-dir
+php artisan exment:setup-dir --user=apache --group=apache
+~~~
+
+- SELinux（Apache が書き込める場所や接続先を制限する、Linux のセキュリティ機能）は有効のままにして、Exment に必要な許可を追加します。  
+※`getenforce` の結果が「Disabled」の場合、この手順は不要です。
+
+~~~
+dnf install -y policycoreutils-python-utils
+
+# Exment がいつも書き込むフォルダーへの書き込みを許可する
+semanage fcontext -a -t httpd_sys_rw_content_t "/var/www/exment/storage(/.*)?"
+semanage fcontext -a -t httpd_sys_rw_content_t "/var/www/exment/bootstrap/cache(/.*)?"
+
+# かんたんインストールの場合のみ：インストールの間だけ書き込む場所を許可する
+semanage fcontext -a -t httpd_sys_rw_content_t "/var/www/exment/(app|config|public|resources)(/.*)?"
+semanage fcontext -a -t httpd_sys_rw_content_t "/var/www/exment/\.env"
+
+# 設定をファイルに反映する
+restorecon -R /var/www/exment
+
+# データベースへの接続を許可する（同じサーバーにある場合も必要）
+setsebool -P httpd_can_network_connect_db on
+~~~
+
+- （必要な場合のみ）Webhook や、トップページの「新着情報」など、https で外部に接続する機能を使う場合は、外部への接続も許可します。
+
+~~~
+setsebool -P httpd_can_network_connect on
 ~~~
 
 - 手元の PC のブラウザーで、構築した Web サーバーの IP アドレスにアクセスし、Exment の初期インストールを完了させます。開くのは `http://(サーバーの IP アドレス)/admin` です。`/admin` で開かないときは、付けずに開いてください。
@@ -200,6 +220,20 @@ php artisan exment:setup-dir
 - ※かんたんインストールを使用した場合は、初期インストールの完了後に次のコマンドを実行してください。インストール時にのみ必要な権限を元に戻します。
 
 ~~~
-php artisan exment:setup-dir --easy_clear=1
+cd /var/www/exment
+php artisan exment:setup-dir --easy_clear=1 --user=apache --group=apache
+
+# SELinux の許可のうち、インストールの間だけ必要なものを外す
+semanage fcontext -d "/var/www/exment/(app|config|public|resources)(/.*)?"
+semanage fcontext -d "/var/www/exment/\.env"
+restorecon -R /var/www/exment
 ~~~
 
+※SELinux が「Disabled」の場合、`semanage` と `restorecon` の行は不要です。  
+※バックアップを画面からリストアするときは、「インストールの間だけ書き込む場所」の許可を、もう一度追加してください。
+
+- 設定ファイル（`.env`）を、ほかの人が読めないようにします。
+
+~~~
+chmod 640 /var/www/exment/.env
+~~~

@@ -3,6 +3,8 @@
 "Nhóm vai trò" là cơ chế quyết định ai được làm gì (quyền).  
 Trang này giải thích cách tạo nhóm vai trò, quyết định quyền và đưa người dùng, tổ chức vào nhóm.
 
+> **Dành cho người mới bắt đầu**: [ví dụ ở dưới](?id=example-customer-role-group) dùng bảng "Khách hàng" đã tạo ở trang trước. Nếu chưa tạo, vui lòng xem trước [Ví dụ: tạo bảng khách hàng](/vi/table?id=example-customer-table).
+
 - Khi dùng nhóm vai trò, bạn có thể để những dữ liệu hoặc trang nhất định chỉ do những người dùng đã định xử lý.
 - Người dùng mới được thêm, nếu để nguyên, thì dù đăng nhập cũng hầu như không dùng được chức năng nào. Quản trị viên hệ thống hãy gán nhóm vai trò phù hợp cho người dùng đó.
 
@@ -70,7 +72,7 @@ Người dùng được đưa vào đây, khi đăng nhập, sẽ thực hiện 
 <span class="red">※Vui lòng thiết lập quản trị viên hệ thống tại [trang Cài đặt hệ thống](/vi/system_setting).</span>
 
 ### Danh sách
-Vui lòng nhấp vào "Nhóm vai trò" trên menu.  
+Vui lòng nhấp vào "Cài đặt: Người dùng và quyền" → "Nhóm vai trò" (với site dùng từ phiên bản cũ: "Cài đặt quản trị" → "Nhóm vai trò") trên menu.  
 Màn hình danh sách các thiết lập nhóm vai trò đã tạo sẽ hiển thị.  
 
 ![Màn hình nhóm vai trò](../img/role/role_group2.png)
@@ -88,7 +90,7 @@ Màn hình danh sách các thiết lập nhóm vai trò đã tạo sẽ hiển t
 
 ### Cách thay đổi thiết lập quyền
 1. Trên màn hình danh sách nhóm vai trò, nhấp vào dòng của nhóm vai trò đã tạo.  
-Hoặc nhấp vào liên kết [Cài đặt quyền].
+Hoặc nhấp vào biểu tượng [Cài đặt quyền] (tên hiện ra khi đưa chuột đến).
 ![Màn hình nhóm vai trò](../img/role/role_group6.png)
 
 2. Màn hình thiết lập quyền sẽ hiển thị, hãy thiết lập quyền. Về các loại quyền, vui lòng xem "Các loại quyền và danh sách quyền" ở dưới.
@@ -223,7 +225,7 @@ Có thể xem giá trị thật của cột đã mã hóa bằng nút "Hiện". 
 ### Cách thiết lập người dùng / tổ chức
 Cách thay đổi người dùng và tổ chức thuộc nhóm vai trò.
 
-- Trên màn hình danh sách, nhấp vào liên kết người dùng.
+- Trên màn hình danh sách, nhấp vào biểu tượng [Cài đặt người dùng/tổ chức] (hình người).
 ![Màn hình nhóm vai trò](../img/role/role_group8.png)  
 Hoặc nhấp vào nút [Cài đặt người dùng/tổ chức] ở phía trên bên phải của màn hình thiết lập quyền.  
 ![Màn hình nhóm vai trò](../img/role/role_group9.png)  
@@ -232,7 +234,7 @@ Hoặc nhấp vào nút [Cài đặt người dùng/tổ chức] ở phía trên
 ![Màn hình nhóm vai trò](../img/role/role_group10.png)
 
 ### Xóa
-- Trên màn hình danh sách nhóm vai trò, nhấp vào liên kết [Xóa].
+- Trên màn hình danh sách nhóm vai trò, nhấp vào biểu tượng [Xóa] (hình thùng rác).
 ![Màn hình nhóm vai trò](../img/role/role_group11.png)
 
 
@@ -266,3 +268,16 @@ Khi gán nhiều nhóm vai trò cho một người dùng hoặc một tổ chứ
             - Xem toàn bộ dữ liệu
         - Bảng 4
             - Chỉnh sửa dữ liệu được phụ trách
+
+<a id="example-customer-role-group"></a>
+
+## Ví dụ: chỉ phòng kinh doanh sửa được "Khách hàng"
+1. Bằng [Mới], tạo nhóm vai trò có "Tên nhóm vai trò (chữ và số)" là `sales` và "Tên hiển thị nhóm vai trò" là "Nhóm kinh doanh".
+2. Mở [Cài đặt quyền] của "Nhóm kinh doanh", ở quyền đối với bảng, đánh dấu "Chỉnh sửa tất cả dữ liệu" và "Xuất" cho "Khách hàng", rồi nhấp vào [Lưu]. Nếu không thấy "Xuất", hãy cuộn bảng sang phải.
+3. Ở [Cài đặt người dùng/tổ chức], chọn tổ chức "Phòng kinh doanh" rồi nhấp vào [Lưu].
+4. Ở [Cài đặt quyền] của "Nhóm chung", đặt "Xem tất cả dữ liệu" cho "Khách hàng", và đăng ký các nhân viên khác ở [Cài đặt người dùng/tổ chức].
+5. Đăng nhập bằng người dùng của phòng kinh doanh và kiểm tra xem có chỉnh sửa được "Khách hàng" không.
+
+## Trang tiếp theo
+- **Nếu mới bắt đầu, xem tiếp**: [Thiết lập bổ sung](/vi/quickstart_more) (trước khi mọi người bắt đầu sử dụng)
+- [Thiết lập cho site cổng thông tin bên ngoài](/vi/multiuser)

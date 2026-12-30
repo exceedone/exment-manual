@@ -9,6 +9,9 @@ On this page you do the following four things.
 3. Prepare a database ("[Database](#database)" below)
 4. Install the Exment application ("[Installing the application](#installing-the-application)" below)
 
+**First, choose the page for your environment from the table in "[Web server](#web-server)" below.** The page for each environment has the steps up to installing Exment. Follow that page to the end.  
+See "Introduced composer" and the sections below it on this page when you need them. On Linux and AWS, see "[Database](#database)" first and prepare an empty database.
+
 <figure class="dg" data-dg="server_order" role="group" aria-label="The order to get the server ready">
 <div class="dg-row">
 <div class="dg-node c-blue h"><i class="dg-n corner">1</i><i class="dg-i i-server"></i><div class="dg-t"><b>Web server</b><small>Apache, nginx or IIS, and PHP</small></div></div>
@@ -74,7 +77,7 @@ Prepare a web server by one of the following steps.
 | You first want to try it on your own computer (Windows) | [XAMPP construction (development / verification environment) Windows](/install_xampp) |
 | You first want to try it on your own computer (Mac) | [XAMPP construction (development / verification environment) Mac](/install_xampp_mac) |
 | You want to publish it and use it easily from other members and from smartphones | [Rental server construction](/install_rental) (without SSH: [Easy install (rental server)](/install_rental_easy)) |
-| You want to install it on Linux (CentOS Stream and so on) | [Build on Linux](/install_centos_stream) (if you built it on CentOS 8, see [here](/install_linux)) |
+| You want to install it on Linux | [Build on Linux (detailed steps)](/install_centos_stream). If you are used to Linux commands: [short steps](/install_linux) |
 | You want to install it on IIS of Windows | [Build on IIS](/install_iis) |
 | You want it on AWS with one server | [Build on AWS - single server](/install_aws_single) |
 | You want it on AWS so that it keeps running when a server stops (redundancy) | [Build on AWS - redundant](/install_aws) / [(For advanced users) Redundancy](/redundant) |
@@ -111,12 +114,13 @@ The folder structure and the permissions needed at first can also be made with t
 php artisan exment:setup-dir {--user=} {--group=} {--easy=0} {--easy_clear=0}
 
 # For the manual installation
-php artisan exment:setup-dir
+php artisan exment:setup-dir --user=apache --group=apache
 # For the easy installation
-php artisan exment:setup-dir --easy=1
+php artisan exment:setup-dir --easy=1 --user=apache --group=apache
 # To return the folder permissions to the original ones after the easy installation is finished
-php artisan exment:setup-dir --easy_clear=1
+php artisan exment:setup-dir --easy_clear=1 --user=apache --group=apache
 ```
+Note: `apache` is an example. Change it to the user name and the group name that run your web server.
 
 ## Introduced composer
 To use Exment, composer must be installed on the web server. composer is used to install the packages that Exment needs and to update Exment.  
@@ -156,6 +160,8 @@ CREATE USER 'exment_user'@'localhost' IDENTIFIED BY '(password)';
 GRANT ALL PRIVILEGES ON exment_database.* TO 'exment_user'@'localhost';
 ~~~
 
+Note: when Exment and the database are on different servers, change `localhost` to the IP address of the Exment server.
+
 ## Installing the application
 When the environment is ready, install the Exment application by one of the following two ways.
 
@@ -173,9 +179,9 @@ When the environment is ready, install the Exment application by one of the foll
 - Laravel 12.X (from Exment 7.0.0, the Laravel version changed to 12.X)
 - Note: Exment v6.x uses PHP 8.2 and Laravel 10.X.
 - Database: one of the following
-    - MySQL 8.0 or higher
+    - MySQL 8.0 or higher (support for MySQL 8.0 ended in April 2026; for a new server, we recommend MySQL 8.4)
     - MariaDB 10.11 or higher
-    - SQL Server 13.0.0 or higher
+    - SQL Server 13.0.0 or higher (SQL Server 2016 or higher; extended support for SQL Server 2016 ended on July 14, 2026, so for a new server we recommend a newer version)
 - The gd extension of PHP (with FreeType; `imagettftext` must be usable): used for the PDF of 2D barcode labels. Without it, making the label PDF ends in an error. See [2D Barcode settings](/2d_barcode) for how to check and install it.
 - The dom, xmlreader, xmlwriter, simplexml, iconv, curl and mbstring extensions of PHP: used by [file sharing in WebDAV](/file_server_webdav) (v7.3.3 or later). Exment already needed all of them for Excel files and PDF (nothing new to install).
 

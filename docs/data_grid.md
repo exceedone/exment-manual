@@ -97,5 +97,6 @@ When you select rows with the checkbox at the left of each row, the number of se
 | Searching for part of a word finds nothing | It is a prefix match at first. "Data search method" in the [system settings](/system_setting) can make it a partial match |
 
 ## Next
+- **New to Exment? Go on to**: [Custom view](/view)
 - [Data list tools](/data_grid_tools)
 - [Search](/search)

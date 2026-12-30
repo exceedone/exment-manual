@@ -16,7 +16,20 @@ EXMENT_SEARCH_KEEP_DEFAULT_VIEW=true
 
 ※Please do not put a space before or after "=".
 
-*When the config cache is made (the "config cache" of the setup screen or of the tuning page, or `php artisan config:cache`), run `php artisan config:clear` (or `php artisan config:cache`) after editing ".env". Until then, the change does not apply. When Exment writes ".env" from its screens, the cache is removed by itself. See [Tuning](/tuning).
+### Apply the change
+After you edit ".env", run the following commands in the Exment folder to make the config cache again. Until then, the change does not apply. A site installed from the screen may have the config cache from the beginning.
+
+~~~
+cd (Exment folder)
+php artisan config:cache
+~~~
+
+- On Linux, run it as the user that runs the web server. When the user is `apache`, the command is `sudo -u apache php artisan config:cache`.
+- For XAMPP on Windows, see [Make the config cache (recommended)](/install_xampp).
+- On a site that does not use the config cache, run `php artisan config:clear` instead. It removes the cache.
+- When Exment writes ".env" from its screens, the cache is removed by itself, so this step is not needed.
+
+See [Tuning](/tuning) for details.
 
 ## List of set values
 

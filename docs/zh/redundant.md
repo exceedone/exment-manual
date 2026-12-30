@@ -51,7 +51,7 @@ EXMENT_DRIVER_EXMENT=s3 #Exment 上传文件的目标。设为 s3
 AWS_ACCESS_KEY_ID=XXXXXX #AWS 的 S3 的访问密钥
 AWS_SECRET_ACCESS_KEY=XXXXXX #AWS 的 S3 的私密密钥
 AWS_DEFAULT_REGION=ap-northeast-1 #AWS 的 S3 的区域
-AWS_BUCKET=XXXXXX #AWS 的 S3 的存储桶名
+AWS_BUCKET_EXMENT=XXXXXX #附件用的存储桶名
 
 ###会话管理
 SESSION_DRIVER=redis #改写为 redis

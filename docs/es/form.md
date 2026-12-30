@@ -20,7 +20,7 @@ Cómo cambiar el orden y el lugar de los campos del formulario.
 ## Mostrar la página
 - En la lista de tablas personalizadas, marque la tabla que va a configurar y pulse «Configuración detallada de la tabla», arriba a la derecha.  
 ![Pantalla de formularios personalizados](../img/form/form_grid3.png)
-> ※ También se puede abrir directamente desde la pantalla de lista de datos o la pantalla de registro de datos de esa tabla personalizada. En ese caso, pulse también «Configuración detallada de la tabla», arriba a la derecha.  
+> ※ También se puede abrir directamente desde la pantalla de lista de datos o la pantalla de registro de datos de esa tabla personalizada. En ese caso, pulse también «Configuración detallada de la tabla» (icono del engranaje), arriba a la derecha.  
 ![Pantalla de formularios personalizados](../img/form/form_grid4.png)
 - En la pantalla de configuración detallada de la tabla que aparece, pulse el icono de la configuración de formularios y aparece la lista de formularios.  
 ※Cada tabla tiene 1 formulario predeterminado creado desde el principio.
@@ -28,7 +28,7 @@ Cómo cambiar el orden y el lugar de los campos del formulario.
 ![Pantalla de formularios personalizados](../img/form/form_grid6.png)
 
 ## Editar un formulario
-Para modificar un formulario, pulse el enlace [Editar] de ese formulario.  
+Para modificar un formulario, pulse el icono [Editar] (un lápiz) de ese formulario.  
 ![Pantalla de formularios personalizados](../img/form/form_edit.png)
 
 ## Ajustes del formulario personalizado
@@ -325,3 +325,6 @@ Elimina una condición de visualización del formulario.
 
 ##### Botón [Nuevo]  
 Añade una condición de visualización del formulario.
+
+## Página siguiente
+- **Si empieza ahora, siga con**: [Vista personalizada](/es/view)

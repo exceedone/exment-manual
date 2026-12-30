@@ -20,7 +20,7 @@ Cách đổi thứ tự và vị trí các mục trên màn hình nhập.
 ## Hiển thị trang
 - Ở danh sách bảng tùy chỉnh, đánh dấu bảng sẽ thiết lập rồi bấm "Cài đặt chi tiết bảng" ở góc trên bên phải.  
 ![Màn hình form tùy chỉnh](../img/form/form_grid3.png)
-> ※ Cũng mở trực tiếp được từ màn hình danh sách dữ liệu hoặc màn hình đăng ký dữ liệu của bảng tùy chỉnh đó. Khi đó, cũng hãy bấm "Cài đặt chi tiết bảng" ở góc trên bên phải.  
+> ※ Cũng mở trực tiếp được từ màn hình danh sách dữ liệu hoặc màn hình đăng ký dữ liệu của bảng tùy chỉnh đó. Khi đó, cũng hãy bấm "Cài đặt chi tiết bảng" (biểu tượng bánh răng) ở góc trên bên phải.  
 ![Màn hình form tùy chỉnh](../img/form/form_grid4.png)
 - Trên màn hình cài đặt chi tiết bảng hiện ra, bấm biểu tượng thiết lập form thì danh sách form hiện ra.  
 ※Mỗi bảng có 1 form mặc định được tạo sẵn từ đầu.
@@ -28,7 +28,7 @@ Cách đổi thứ tự và vị trí các mục trên màn hình nhập.
 ![Màn hình form tùy chỉnh](../img/form/form_grid6.png)
 
 ## Chỉnh sửa form
-Khi sửa form, bấm liên kết [Chỉnh sửa] của form đó.  
+Khi sửa form, bấm biểu tượng [Chỉnh sửa] (hình bút chì) của form đó.  
 ![Màn hình form tùy chỉnh](../img/form/form_edit.png)
 
 ## Các mục thiết lập của form tùy chỉnh
@@ -326,3 +326,6 @@ Xóa điều kiện hiển thị của form.
 
 ##### Nút [New]  
 Thêm mới điều kiện hiển thị của form.
+
+## Trang tiếp theo
+- **Nếu mới bắt đầu, xem tiếp**: [View tùy chỉnh](/vi/view)

@@ -52,10 +52,13 @@ In some companies one person has several roles; for example, the infrastructure 
    | You want to start from common work, such as customers or requests | [Templates](/template) (they add tables, columns, forms and menus together) |
    | You want to build it from scratch for your own work | [Custom tables](/table) and [custom columns](/column) |
 
-3. If needed, adjust the entry screen ([custom form](/form)) and the lists ([custom view](/view)).
-4. [Users and login users](/user): add the people who will use it and let them log in.
-5. [Roles and permissions](/permission): decide who can see or change which table.
-6. [Menu](/menu): put the tables you made in the menu on the left.
+3. Enter one record and try it. If you are new to Exment, follow [Example: make a customer table](/table#example-make-a-customer-table): it takes you from making the table to the first record.
+4. If needed, adjust the entry screen ([custom form](/form)) and the lists ([custom view](/view)), and check with [search](/search) that the data can be found.
+5. [Import](/data_import_export): if you have data in Excel or CSV, put it in at once.
+6. [Overview of roles and authorities](/permission): decide who can see and edit which table.
+7. [User / Login user](/user): add the people who will use it and let them log in.
+8. [Role group](/role_group): set the permissions you decided, and put the users in.
+9. [Menu](/menu): use this when you want to divide the left menu into groups. If you set "Add Menu" to YES when making the table, you do not need to add the table again.
 
 ### User (general user)
 - [Data](/data): add, update, view and delete data in the tables.
@@ -73,4 +76,5 @@ In some companies one person has several roles; for example, the infrastructure 
 | A page does not open, or shows an error | [Troubleshooting](/troubleshooting) |
 
 ## Next
-[Installation (start here)](/quickstart)
+- Not installed yet: [Installation (start here)](/quickstart)
+- Installation finished: [Initial setting](/first_setting)

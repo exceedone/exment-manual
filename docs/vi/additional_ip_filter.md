@@ -44,6 +44,9 @@ Từ Exment 7.3.0, có thể nhập cả địa chỉ và dải IPv6, cùng vớ
 EXMENT_DISABLE_IP_FILTER=true
 ~~~
 
+- Chạy `php artisan config:cache` trong thư mục của Exment. Trước khi chạy, thay đổi sẽ không có hiệu lực. Xem chi tiết ở [Áp dụng thay đổi](/vi/config?id=Áp-dụng-thay-đổi).
+- Sau khi sửa xong thiết lập địa chỉ IP, hãy xóa dòng này và chạy lại `php artisan config:cache`.
+
 
 #### Giới hạn truy cập theo quốc gia
 Bạn cũng có thể giới hạn truy cập theo quốc gia của địa chỉ IP (từ v7.3.3 trở đi). Xem [Giới hạn truy cập theo quốc gia](/vi/country_filter).

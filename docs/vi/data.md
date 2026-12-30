@@ -53,9 +53,9 @@ Nội dung được hiển thị dưới dạng danh sách tên mục và giá t
 
 
 ## Chỉnh sửa dữ liệu
-1. Nhấp vào liên kết [Chỉnh sửa] ở dòng muốn chỉnh sửa.  
+1. Nhấp vào biểu tượng [Chỉnh sửa] (hình bút chì) ở dòng muốn chỉnh sửa.  
 
-※Nếu người dùng đăng nhập không có quyền "Chỉnh sửa" đối với bảng đó, liên kết này sẽ không hiển thị.  
+※Nếu người dùng đăng nhập không có quyền "Chỉnh sửa" đối với bảng đó, biểu tượng này sẽ không hiển thị.  
 Về cách gán quyền, vui lòng xem [Nhóm vai trò / Thiết lập quyền](/vi/role_group) ở menu bên trái.  
 ![Màn hình dữ liệu](../img/data/data_edit1.png)
 
@@ -69,7 +69,7 @@ Về chi tiết của màn hình chỉnh sửa, vui lòng xem [Form dữ liệu]
 ![Màn hình dữ liệu](../img/data/data_edit_error.png)
 
 ## Hiển thị dữ liệu
-1. Nhấp vào liên kết [Xem] ở dòng muốn hiển thị.  
+1. Nhấp vào biểu tượng [Xem] (hình con mắt) ở dòng muốn hiển thị.  
 
 ![Màn hình dữ liệu](../img/data/data_show1.png)
 
@@ -81,7 +81,7 @@ Về chi tiết của màn hình hiển thị, vui lòng xem [Chi tiết dữ li
 
 
 ## Xóa dữ liệu
-- Nhấp vào liên kết [Xóa] ở dòng muốn xóa.  
+- Nhấp vào biểu tượng [Xóa] (hình thùng rác) ở dòng muốn xóa.  
 ![Màn hình cột tùy chỉnh](../img/data/data_delete1.png)
 
 
@@ -99,4 +99,7 @@ Về chi tiết của màn hình hiển thị, vui lòng xem [Chi tiết dữ li
 Những gì được và không được sao chép:
 
 - Chỉ những mục có trên form mới được sao chép.  
-- Số tự động (đánh số tự động), tệp, hình ảnh, v.v. không được sao chép.  
+- Số tự động (đánh số tự động), tệp, hình ảnh, v.v. không được sao chép.
+
+## Trang tiếp theo
+- **Nếu mới bắt đầu, xem tiếp**: [View tùy chỉnh](/vi/view)  

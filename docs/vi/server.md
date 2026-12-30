@@ -9,6 +9,9 @@ Trên trang này có 4 việc cần làm.
 3. Chuẩn bị cơ sở dữ liệu (mục "Cơ sở dữ liệu" ở dưới)
 4. Cài đặt ứng dụng Exment (mục "Cài đặt ứng dụng" ở dưới)
 
+**Trước hết, hãy chọn trang dành cho môi trường của bạn trong danh sách ở mục "[Máy chủ Web](/vi/server?id=máy-chủ-web)" bên dưới.** Trang của từng môi trường có các bước cho đến khi cài xong Exment. Hãy làm theo trang đó đến hết.  
+Các mục từ "Cài đặt composer" trở xuống trên trang này, hãy xem khi cần. Với Linux và AWS, hãy xem mục "[Cơ sở dữ liệu](/vi/server?id=cơ-sở-dữ-liệu)" trước và chuẩn bị một cơ sở dữ liệu trống.
+
 <figure class="dg" data-dg="server_order" role="group" aria-label="Sơ đồ thứ tự chuẩn bị máy chủ">
 <div class="dg-row">
 <div class="dg-node c-blue h"><i class="dg-n corner">1</i><i class="dg-i i-server"></i><div class="dg-t"><b>Máy chủ Web</b><small>Apache, nginx hoặc IIS, và PHP</small></div></div>
@@ -79,9 +82,9 @@ Hãy chuẩn bị máy chủ Web theo một trong các hướng dẫn dưới đ
 - [Xây dựng trên máy chủ thuê](/vi/install_rental)  
 →Khi muốn công khai Exment và dễ dàng truy cập từ các thành viên khác hoặc từ điện thoại thông minh
 
-- [Xây dựng trên Linux](/vi/install_centos_stream)  
-→Các bước cài đặt Exment trên Linux (CentOS Stream)  
- ※Nếu bạn đã xây dựng trên CentOS8, vui lòng xem [tại đây](/vi/install_linux)
+- [Xây dựng trên Linux (các bước chi tiết)](/vi/install_centos_stream)  
+→Khi muốn cài đặt Exment trên Linux  
+ ※Nếu bạn đã quen với các lệnh Linux, hãy xem [các bước ngắn gọn](/vi/install_linux)
 
 - [Xây dựng trên IIS](/vi/install_iis)  
 →Các bước xây dựng Exment trên IIS
@@ -126,12 +129,13 @@ Trong thư mục dự án của Exment, các thư mục và tệp dưới đây 
 php artisan exment:setup-dir {--user=} {--group=} {--easy=0} {--easy_clear=0}
 
 # Trường hợp cài đặt thủ công
-php artisan exment:setup-dir
+php artisan exment:setup-dir --user=apache --group=apache
 # Trường hợp cài đặt đơn giản
-php artisan exment:setup-dir --easy=1
+php artisan exment:setup-dir --easy=1 --user=apache --group=apache
 # Trường hợp đưa quyền thư mục về như ban đầu sau khi hoàn tất cài đặt đơn giản
-php artisan exment:setup-dir --easy_clear=1
+php artisan exment:setup-dir --easy_clear=1 --user=apache --group=apache
 ```
+※`apache` là ví dụ. Hãy đổi thành tên người dùng và tên nhóm chạy máy chủ Web của bạn.
 
 
 
@@ -185,9 +189,9 @@ Sau khi xây dựng môi trường xong, hãy cài đặt ứng dụng Exment th
 - Laravel12.X (từ Exment7.0.0, phiên bản Laravel đã được đổi thành 12.X)
 - ※Với Exment v6.x: PHP 8.2, Laravel10.X.
 - Cơ sở dữ liệu: một trong các loại sau
-    - MySQL 8.0 trở lên
+    - MySQL 8.0 trở lên (hỗ trợ cho MySQL 8.0 đã kết thúc vào tháng 4/2026; khi chuẩn bị máy chủ mới, khuyến nghị MySQL 8.4)
     - MariaDB 10.11 trở lên
-    - SQL Server 13.0.0 trở lên
+    - SQL Server 13.0.0 trở lên (SQL Server 2016 trở lên; hỗ trợ mở rộng của SQL Server 2016 đã kết thúc vào ngày 14/7/2026, nên khi chuẩn bị máy chủ mới, khuyến nghị phiên bản mới hơn)
 - Phần mở rộng gd của PHP (có FreeType, dùng được `imagettftext`): dùng cho PDF nhãn mã vạch 2 chiều. Nếu không có, việc tạo PDF nhãn sẽ báo lỗi. Cách kiểm tra và cách cài vui lòng xem [Thiết lập mã vạch 2 chiều](/vi/2d_barcode).
 - Các phần mở rộng dom, xmlreader, xmlwriter, simplexml, iconv, curl và mbstring của PHP: dùng cho [chia sẻ tệp qua WebDAV](/vi/file_server_webdav) (v7.3.3 trở lên). Exment vốn đã cần tất cả các phần mở rộng này cho tệp Excel và PDF (không cần cài thêm).
 

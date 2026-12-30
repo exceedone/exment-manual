@@ -1,5 +1,6 @@
-# Aufbau unter Linux
-Hier steht, wie Sie Exment auf einem Linux-Server installieren.  
+# Aufbau unter Linux (Kurzanleitung)
+Hier steht, wie Sie Exment auf einem Linux-Server installieren. Es ist eine Kurzanleitung für alle, die mit Linux-Befehlen vertraut sind.  
+Wenn Sie es zum ersten Mal machen oder jeden Schritt einzeln prüfen möchten, lesen Sie die [ausführliche Anleitung](/de/install_centos_stream).  
 Die Schritte beginnen mit der Installation des Webservers und bauen alles von Grund auf.
 
 Der grobe Ablauf ist der folgende.
@@ -99,17 +100,6 @@ firewall-cmd --add-service=https --zone=public --permanent
 systemctl reload firewalld
 ~~~
 
-- Schalten Sie bei Bedarf SELinux aus.  
-※Ändern Sie den Inhalt der Einstellungen passend zur nötigen Sicherheit.
-
-~~~
-vi /etc/selinux/config
-# Auf SELINUX=disabled ändern
-
-setenforce 0
-service httpd restart
-~~~
-
 - Installieren Sie composer.  
 
 ~~~
@@ -118,6 +108,9 @@ php -r "copy('https://getcomposer.org/installer', 'composer-setup.php');"
 php composer-setup.php
 php -r "unlink('composer-setup.php');"
 mv composer.phar /usr/local/bin/composer
+
+# Das SELinux-Label neu setzen
+restorecon /usr/local/bin/composer
 ~~~
 
 - Ändern Sie php.ini nach Bedarf.  
@@ -150,10 +143,10 @@ systemctl restart php-fpm httpd
 ~~~
 
 - (Empfohlen) Fügen Sie den Anmeldebenutzer zur Gruppe apache hinzu. Dann kann der Anmeldebenutzer die Dateien im Ordner exment frei bearbeiten. Die Gruppe gilt, nachdem Sie sich per SSH neu verbunden haben.  
-※Unten steht der Fall, dass der Anmeldebenutzer „ec2-user“ ist.
+※Ersetzen Sie `(Anmeldebenutzer)` durch Ihren Benutzernamen.
 
 ~~~
-usermod -aG apache ec2-user
+usermod -aG apache (Anmeldebenutzer)
 ~~~
 
 - **(Nur wenn MySQL nicht auf demselben Server installiert wird)**  
@@ -190,9 +183,36 @@ chown -R apache:apache /var/www/exment
 # Den folgenden Befehl ausführen und die Benutzer- und Gruppenberechtigungen der Ordner vergeben. 1 oder 2 ausführen  
 # ※Wenn die Berechtigungen nicht reichen, mit stärkeren Berechtigungen ausführen, zum Beispiel mit sudo
 # 1. Bei der einfachen Installation
-php artisan exment:setup-dir --easy=1
+php artisan exment:setup-dir --easy=1 --user=apache --group=apache
 # 2. Bei der manuellen Installation
-php artisan exment:setup-dir
+php artisan exment:setup-dir --user=apache --group=apache
+~~~
+
+- Lassen Sie SELinux (eine Sicherheitsfunktion von Linux, die begrenzt, wohin Apache schreiben und sich verbinden darf) eingeschaltet und fügen Sie die Erlaubnisse hinzu, die Exment braucht.  
+※Wenn `getenforce` „Disabled“ ausgibt, ist dieser Schritt nicht nötig.
+
+~~~
+dnf install -y policycoreutils-python-utils
+
+# Das Schreiben in die Ordner erlauben, in die Exment immer schreibt
+semanage fcontext -a -t httpd_sys_rw_content_t "/var/www/exment/storage(/.*)?"
+semanage fcontext -a -t httpd_sys_rw_content_t "/var/www/exment/bootstrap/cache(/.*)?"
+
+# Nur bei der einfachen Installation: das Schreiben an den Orten erlauben, die nur während der Installation beschrieben werden
+semanage fcontext -a -t httpd_sys_rw_content_t "/var/www/exment/(app|config|public|resources)(/.*)?"
+semanage fcontext -a -t httpd_sys_rw_content_t "/var/www/exment/\.env"
+
+# Die Einstellungen auf die Dateien anwenden
+restorecon -R /var/www/exment
+
+# Die Verbindung zur Datenbank erlauben (auch nötig, wenn sie auf demselben Server liegt)
+setsebool -P httpd_can_network_connect_db on
+~~~
+
+- (Nur bei Bedarf) Wenn Sie Funktionen nutzen, die sich per https nach außen verbinden, zum Beispiel Webhooks oder die Exment-Neuigkeiten auf der Startseite, erlauben Sie auch Verbindungen nach außen.
+
+~~~
+setsebool -P httpd_can_network_connect on
 ~~~
 
 - Öffnen Sie im Browser Ihres PCs die IP-Adresse des angelegten Webservers und schließen Sie die Erstinstallation von Exment ab. Die Adresse ist `http://(IP-Adresse des Servers)/admin`. Öffnet sie sich mit `/admin` nicht, lassen Sie `/admin` weg.
@@ -200,6 +220,20 @@ php artisan exment:setup-dir
 - ※Wenn Sie mit der einfachen Installation installiert haben, führen Sie nach der Erstinstallation den folgenden Befehl aus. Er nimmt die Berechtigungen zurück, die nur bei der Installation nötig sind.
 
 ~~~
-php artisan exment:setup-dir --easy_clear=1
+cd /var/www/exment
+php artisan exment:setup-dir --easy_clear=1 --user=apache --group=apache
+
+# Die SELinux-Erlaubnisse entfernen, die nur während der Installation nötig sind
+semanage fcontext -d "/var/www/exment/(app|config|public|resources)(/.*)?"
+semanage fcontext -d "/var/www/exment/\.env"
+restorecon -R /var/www/exment
 ~~~
 
+※Wenn SELinux „Disabled“ ist, sind die Zeilen mit `semanage` und `restorecon` nicht nötig.
+※Bevor Sie eine Sicherung über den Bildschirm wiederherstellen, fügen Sie die Erlaubnisse für „die Orte, die nur während der Installation beschrieben werden“ noch einmal hinzu.
+
+- Stellen Sie die Einstellungsdatei (`.env`) so ein, dass andere sie nicht lesen können.
+
+~~~
+chmod 640 /var/www/exment/.env
+~~~

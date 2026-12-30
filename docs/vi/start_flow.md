@@ -28,28 +28,17 @@ Cài đặt Exment lên máy chủ.
 Khi Exment có phiên bản mới, đăng nhập vào máy chủ và cập nhật.  
 
 #### 【Quản trị viên】
-- [Thiết lập ban đầu](/vi/first_setting)  
-Ngay sau khi cài đặt, đăng ký các mục cần thiết như tên trang và ID đăng nhập của quản trị viên đầu tiên.
-
-- [Thiết lập bảng tùy chỉnh](/vi/table)  
-Đăng ký những thứ muốn quản lý, như "quản lý khách hàng" hay "quản lý tác vụ", thành bảng.  
-
-- [Thiết lập cột tùy chỉnh](/vi/column)  
-Đăng ký các mục muốn quản lý, như "tên khách hàng", "mã bưu chính", "địa chỉ" của bảng "quản lý khách hàng", thành cột.
-
-- [Template](/vi/template)  
-Dùng template có sẵn thì bạn thêm được nhiều bảng tùy chỉnh và cột tùy chỉnh cùng lúc, không phải tạo từ đầu.
-
-##### ■Các thiết lập cần thiết khác
-
-- [Người dùng / Người dùng đăng nhập](/vi/user)  
-Thiết lập ID và mật khẩu để người dùng thông thường đăng nhập vào Exment.
-
-- [Vai trò / Quyền](/vi/permission)  
-Quyết định phạm vi mà từng người dùng thao tác được trong Exment.
-
-- [Menu](/vi/menu)  
-Quản lý các mục của menu luôn hiển thị ở bên trái màn hình.  
+1. [Thiết lập ban đầu](/vi/first_setting): ngay sau khi cài đặt, đăng ký các mục cần thiết như tên trang và ID đăng nhập của quản trị viên đầu tiên.
+2. Tạo bảng. Hãy chọn một trong hai cách.
+    - Dùng [template](/vi/template) để thêm nhiều bảng tùy chỉnh và cột tùy chỉnh cùng lúc.
+    - Tự tạo [bảng tùy chỉnh](/vi/table) (ví dụ "Khách hàng") và [cột tùy chỉnh](/vi/column) (ví dụ "Tên khách hàng") theo công việc của mình.
+3. Nhập 1 dữ liệu để thử. Nếu mới bắt đầu, hãy làm theo [Ví dụ: tạo bảng khách hàng](/vi/table?id=example-customer-table), từ tạo bảng đến đăng ký dữ liệu đầu tiên.
+4. Khi cần, điều chỉnh màn hình nhập ([form tùy chỉnh](/vi/form)) và danh sách ([view tùy chỉnh](/vi/view)), rồi dùng [tìm kiếm](/vi/search) để kiểm tra xem có tìm được dữ liệu không.
+5. [Nhập dữ liệu](/vi/data_import_export): nếu có dữ liệu Excel hoặc CSV, hãy đưa vào cùng lúc.
+6. [Vai trò / Quyền](/vi/permission): quyết định ai được xem và chỉnh sửa bảng nào.
+7. [Người dùng / Người dùng đăng nhập](/vi/user): đăng ký người sử dụng và cho họ đăng nhập được.
+8. [Nhóm vai trò](/vi/role_group): thiết lập các quyền đã quyết định và đăng ký người dùng.
+9. [Menu](/vi/menu): dùng khi muốn chia menu bên trái theo nhóm. Nếu khi tạo bảng đã đặt "Thêm vào menu" thành YES thì không cần thêm bảng lần nữa.
 
 #### 【Người dùng (người dùng thông thường)】
 - [Dữ liệu](/vi/data)  
@@ -62,3 +51,7 @@ Tìm dữ liệu đã đăng ký một cách dễ dàng.
 #### 【Nhà phát triển】
 - [Plugin](/vi/plugin_quickstart)  
 Khi cần mở rộng chức năng của Exment, bạn tải plugin lên để thêm chức năng.
+
+## Trang tiếp theo
+- Nếu chưa cài đặt: [Cài đặt](/vi/quickstart)
+- Nếu đã cài đặt xong: [Thiết lập ban đầu](/vi/first_setting)

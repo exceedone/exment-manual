@@ -173,7 +173,9 @@ Dùng khi, chẳng hạn, cài đặt SSO bị sai và không ai đăng nhập �
 EXMENT_CUSTOM_LOGIN_DISABLED=true
 ~~~
 
-Khi làm thiết lập này, form đăng nhập thông thường bằng ID và mật khẩu hiện ra trên màn hình đăng nhập. Sửa xong thì hãy xóa dòng này.
+- Chạy `php artisan config:cache` trong thư mục của Exment. Trước khi chạy, thay đổi sẽ không có hiệu lực. Xem chi tiết ở [Áp dụng thay đổi](/vi/config?id=Áp-dụng-thay-đổi).
+
+Khi làm thiết lập này, form đăng nhập thông thường bằng ID và mật khẩu hiện ra trên màn hình đăng nhập. Sửa xong thì hãy xóa dòng này và chạy lại `php artisan config:cache`.
 
 Nếu bạn không có mật khẩu Exment, hãy tạo bằng lệnh sau trên máy chủ (`--random=1` tự động tạo mật khẩu).
 

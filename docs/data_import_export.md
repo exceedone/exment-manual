@@ -2,6 +2,8 @@
 This page explains the screens for putting the data of a table out to a file (csv, xlsx) (export) and for putting data in from a file (import).  
 It is for people who want to move data from Excel and other places into Exment, and for those who want to use Exment data in a spreadsheet.
 
+> **New to Exment?** The [example below](?id=example-import-a-customer-list-from-csv) uses the "Customer" table made on an earlier page. If you have not made it yet, see [Example: make a customer table](/table#example-make-a-customer-table) first.
+
 | What you want to do | Where to look |
 |---|---|
 | Put data out to a file (all columns) | [Data export](/data_import_export?id=data-export) |
@@ -34,6 +36,13 @@ Both file formats can be imported.
 | CSV | Importing one table only, or using a file made by another system |
 
 ## The flow of an import
+**Check these four points before you import.**
+
+- Make a [backup](/backup) first.
+- Use the template you output from the screen. The order of the columns differs for each table.
+- **An empty cell means "make it empty".** When you update saved data, the value it has now is lost. If you do not want to change a column, delete the whole column from the file ([Custom column input method when importing](?id=custom-column-input-method-when-importing)).
+- Delete the empty rows in the middle of the file. The rows after them may not be imported.
+
 <figure class="dg" data-dg="data_import_export" role="group" aria-label="The flow of an import on the screen">
 <div class="dg-row">
 <div class="dg-node c-blue"><i class="dg-n corner">1</i><i class="dg-i i-download"></i><div class="dg-t"><b>Output the template</b><small>[Import/Export] on the list</small><small>Choose CSV or Excel</small></div></div>
@@ -246,7 +255,7 @@ Output the template file for taking data in.
 - Under the template output of the import, click [CSV] or [Excel].
 ![Data screen](img/data/data_import1.png)  
 
-- The CSV or Excel file for taking data in is downloaded.  
+- The CSV or Excel file for taking data in is downloaded. If the CSV comes in a zip file, extract it and open the CSV with the name of the table (for example `customer.csv`).  
 ![Data screen](img/data/data_import2.png)  
 Note: the file format is the same as when output with "Export".  
 The template is output with 0 records.
@@ -303,7 +312,7 @@ Run the import from the screen.
 - In "Import File", select the import template file in which you wrote the data.  
   **When there is a row of only commas (`,,,,`) or only blanks in the middle of the file, the rows after it may not be imported.** No error is shown: the screen just says "Success Import!". Saving a sheet that has empty rows as CSV in Excel can make rows of only commas. Delete the empty rows in the middle before you import, and check the number of records after the import.
 
-- In "Promary Key" (primary key), select the primary key used to tell new data from updated data on import.  
+- In "Promary Key" (primary key), select the column used to tell whether the data is the same as data already saved. If the same data exists it is updated; if not, it is added as new data.  
 For details, check "Primary key type" below.
 
 - When the settings are done, click [Submit] of the dialog.
@@ -316,7 +325,8 @@ For details, check "Primary key type" below.
   | Import Plugin | To import a file of your own format, choose an [import plugin](/plugin_quickstart_import) uploaded beforehand (when there is one) |
 
 - When there is a problem in the import data, "Error Message" shows the row number after the header and the contents of the error. When even one row has an error, no data is imported, not even the correct rows. Correct the file and import it again.
-![Error messages in the import dialog](img/data/data_import8.png)
+![Error messages in the import dialog](img/data/data_import8.png)  
+Note: the table "Customer information" in the picture has different columns from "Customer" in the example of this page (it has a customer code).  
 Note: the import does not succeed when an item set as "[Required](/column?id=entry-details-common)" in the custom column setting has no value. Check that nothing is missing in the import template file.
 - When the import ends correctly, the dialog closes and the data is loaded again.
 
@@ -431,23 +441,28 @@ In the example below, the value of "Customer code" of the referenced table "Cust
 - Only import in the Excel format is supported. The CSV format is not supported at present.
 
 ## Example: import a customer list from CSV
-Say the "Customer" table (table name `client`) has the columns "Customer code" (`client_code`, Unique and Index Enabled are YES) and "Customer name" (`client_name`).
+Add two records from a CSV file to the "Customer" table (table name `customer`) from [Example: make a customer table](/table#example-make-a-customer-table).
 
-1. In the list of "Customer", press [Import/Export] → [CSV] of the import template output.
-2. Open the downloaded CSV. Row 1 is the column names and row 2 the display names. Keep these two rows and write from row 3. Leave the system columns such as ID empty.
+1. In the data list of "Customer", press [Import/Export] → [CSV] of the import template output ("Export Template").
+2. A zip file is downloaded. Extract it and open `customer.csv` (this example does not use `##setting##.csv`). Row 1 is the column names and row 2 the display names. Do not delete these two rows, and write from row 3. Leave the system columns such as ID empty. "Owner" is a column where you enter the ID of a user; leave it empty here.
 
    ~~~
-   id,suuid,parent_id,parent_type,value.client_code,value.client_name,created_at,updated_at,deleted_at
-   ID,System ID(20-length),Parent Data ID,Parent Data Table Name,Customer code,Customer name,Created At,Updated At,Deleted At
-   ,,,,C001,Sample Corporation,,,
-   ,,,,C002,Sample Trading,,,
+   id,suuid,parent_id,parent_type,value.customer_name,value.tel,value.owner,created_at,updated_at,deleted_at
+   ID,System ID(20-length),Parent Data ID,Parent Data Table Name,Customer name,Phone,Owner,Created At,Updated At,Deleted At
+   ,,,,Example Trading,03-0000-0001,,,,
+   ,,,,Demo Industries,03-0000-0002,,,,
    ~~~
-   Note: the number and order of the custom columns differ for each table. Always use a template you output yourself.
+   Note: the number and order of the custom columns differ for each table. Always use a template you output yourself. If you added the [status column](/column#example-add-a-status-column), there is one more column, "Status". You can import it empty.
 
-3. Save it in UTF-8.
-4. Press [Import/Export] → "Import" and choose the saved CSV in "Import File".
-5. Choose "Customer code" as the primary key and press [Submit]. If data with the same customer code exists it is updated; if not, it is added.
-6. If errors are shown, fix the rows with the numbers in "Error Message" and import again.
+   Note: if you open `customer.csv` directly in Excel, some characters may not be shown correctly. If you use Excel, press [Excel] instead of [CSV] in step 1. What you enter is the same.
+
+3. Save the file. Save a CSV in UTF-8.
+4. Press [Import/Export] → "Import" and choose the saved file in "Import File".
+5. Choose "ID" in "Promary Key". Rows whose ID is empty are added as new data. **If you import the same file twice, every customer is added twice.** Import it only once, and press [Submit].
+6. If an error is shown, fix the row with the number in "Error Message" and import again.
+
+To correct saved customers at once, first output the data with "Export(All System/Custom Columns)", keep the ID, correct the values and import the file in the same way.  
+To tell customers apart by a number such as a customer code, you can use that column as the primary key (see "Primary key type" above).
 
 ## Common problems
 | Problem | Where to look |
@@ -460,5 +475,6 @@ Say the "Customer" table (table name `client`) has the columns "Customer code" (
 | CSV or Excel is not in the menu | Check that the [settings](/config#import-export) do not hide them |
 
 ## Next
+- **New to Exment? Go on to**: [Overview of roles and authorities](/permission)
 - [Data import / export (command)](/data_cmd_import_export)
 - [Bulk data insert](/data_bulk_insert)

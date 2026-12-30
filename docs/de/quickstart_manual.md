@@ -38,7 +38,7 @@ Hier steht, wie Sie Exment mit Befehlen Schritt für Schritt manuell installiere
 
 ## Hinweise
 - Wenn bei der Installation ein Fehler auftritt, lesen Sie bitte unter [Fehlerbehebung](/de/troubleshooting) nach.
-- ※Es tut uns sehr leid, aber derzeit nehmen wir keine einzelnen Anfragen zu den Installationsschritten oder zum Aufbau des Servers an. Wenn Sie eine individuelle Betreuung wünschen, nutzen Sie bitte den kostenpflichtigen Support.  
+- ※Individuelle Anfragen zu den Installationsschritten und zum Aufbau des Servers nehmen wir nicht an. Wenn Sie individuelle Hilfe brauchen, nutzen Sie bitte den kostenpflichtigen Support.  
 
 ## Server aufbauen
 Wenn Sie noch keinen Server haben, stellen Sie einen Webserver und einen Datenbankserver bereit.  

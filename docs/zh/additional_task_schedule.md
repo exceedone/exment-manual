@@ -151,6 +151,15 @@ v4.0.6 中添加了用于计划执行的调试日志。请按下面的步骤确�
 
 ~~~
 EXMENT_DEBUG_MODE_SCHEDULE=true
+LOG_LEVEL=debug
+~~~
+
+如果已有 `LOG_LEVEL` 这一行，请修改该行。`LOG_LEVEL` 为 `error` 等值时，不会输出此日志（简易安装用的 zip 中，默认值为 `error`）。
+
+- 执行以下命令，重新读取设置。
+
+~~~
+php artisan config:clear
 ~~~
 
 - 这样，定义计划时和执行计划时，/storage/logs/laravel.log 中会输出日志。  
@@ -171,7 +180,7 @@ EXMENT_DEBUG_MODE_SCHEDULE=true
 
 #### 注意事项
 这个日志不能区分“是从计划执行的，还是普通的命令执行的”。执行普通的命令时，也会输出日志。  
-除了确认计划的时候以外，请删除设置值 EXMENT_DEBUG_MODE_SCHEDULE。
+确认结束后，请删除设置值 EXMENT_DEBUG_MODE_SCHEDULE，将 `LOG_LEVEL` 恢复为原来的值，然后再次执行 `php artisan config:clear`（使用设置缓存时，执行 `php artisan config:cache`）。
 
 
 ### 直接执行命令

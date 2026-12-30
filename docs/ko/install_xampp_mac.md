@@ -181,7 +181,7 @@ hosts 파일에 다음 항목을 추가하십시오.
 ![XAMPP 설치 화면](../img/xampp_mac/xampp_mac8.png)
 
 ### Exment 설치
-Exment의 [설치 절차](/ko/quickstart)대로 Exment를 설치합니다.  
+[간편 설치의 "zip 다운로드·압축 풀기"](/ko/quickstart_easy?id=zip-다운로드·압축-풀기)부터 차례대로 진행하여 Exment를 설치합니다.  
 Exment 설치는 보통 "/Applications/XAMPP/local" 폴더 안에서 진행합니다.  
 여기서는 "/Applications/XAMPP/local/exment" 폴더 안에 설치한 것으로 합니다.  
 

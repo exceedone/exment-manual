@@ -5,6 +5,8 @@
 - Có những loại cột nào: vui lòng xem "Loại cột" ở dưới.
 - Giải thích về từng mục: vui lòng xem "Chi tiết các mục nhập (chung)" và "Giải thích chi tiết các mục nhập (theo loại cột)" ở dưới.  
 
+> **Dành cho người mới bắt đầu**: [ví dụ ở dưới](?id=example-status-column) dùng bảng "Khách hàng" đã tạo ở trang trước. Nếu chưa tạo, vui lòng xem trước [Ví dụ: tạo bảng khách hàng](/vi/table?id=example-customer-table).
+
 <!-- mv:columns -->
 **Xem video (51 giây)**  
 Thêm một cột lựa chọn vào bảng khách hàng.
@@ -17,7 +19,7 @@ Thêm một cột lựa chọn vào bảng khách hàng.
 ## Màn hình thiết lập
 - Ở danh sách bảng tùy chỉnh, đánh dấu 1 bảng muốn thiết lập rồi bấm "Cài đặt chi tiết bảng" ở góc trên bên phải.  
 ![Màn hình cột tùy chỉnh](../ja/img/column/column_grid4.png)
-- Hoặc, sau khi chọn bảng muốn thiết lập từ menu, cũng bấm "Cài đặt chi tiết bảng" ở góc trên bên phải.  
+- Hoặc, sau khi chọn bảng muốn thiết lập từ menu, cũng bấm "Cài đặt chi tiết bảng" (biểu tượng bánh răng) ở góc trên bên phải.  
 ※Trước đó, cần thiết lập để bảng đó hiện trên menu.  
 ![Màn hình cột tùy chỉnh](../ja/img/column/column_grid5.png)
 - Trên màn hình cài đặt chi tiết bảng hiện ra, bấm biểu tượng cột tùy chỉnh.
@@ -35,8 +37,19 @@ Thêm một cột lựa chọn vào bảng khách hàng.
 ## Lưu
 Nhập thiết lập xong, hãy bấm [Lưu].
 
+<a id="example-status-column"></a>
+
+## Ví dụ: thêm cột "Trạng thái"
+Ví dụ này thêm vào "Khách hàng" một cột để chọn từ các giá trị cố định. Các ví dụ ở những trang sau không dùng cột này. Bạn có thể bỏ qua ví dụ này.
+
+1. Ở danh sách dữ liệu của "Khách hàng", bấm biểu tượng bánh răng ("Cài đặt chi tiết bảng") ở góc trên bên phải và chọn "Cài đặt cột tùy chỉnh".
+2. Bấm [Tạo mới] ở góc trên bên phải.
+3. Nhập `status` vào "Tên cột (chữ và số)", "Trạng thái" vào "Tên hiển thị cột", và chọn "Lựa chọn (giá trị cố định)" ở "Loại cột".
+4. Ở "Lựa chọn", nhập "Chưa xử lý", "Đang xử lý", "Hoàn thành", mỗi dòng 1 giá trị.
+5. Đặt "Chỉ mục tìm kiếm" và "Thêm vào chế độ xem mặc định" thành YES rồi bấm [Lưu].
+
 ## Chỉnh sửa
-Khi muốn sửa cột, hãy bấm liên kết [Chỉnh sửa] ở dòng đó.  
+Khi muốn sửa cột, hãy bấm biểu tượng [Chỉnh sửa] (hình bút chì) ở dòng đó.  
 ![Màn hình cột tùy chỉnh](../img/column/column_edit.png)
 
 ## Xóa
@@ -44,7 +57,7 @@ Khi muốn sửa cột, hãy bấm liên kết [Chỉnh sửa] ở dòng đó.
 
 Trước khi xóa, hãy lưu dữ liệu bằng [xuất dữ liệu](/vi/data_import_export) và tạo [bản sao lưu](/vi/backup). Hãy kiểm tra cả việc cột đó có đang được dùng trong công thức tính, thông báo, v.v. hay không.
 
-Khi muốn xóa cột, hãy bấm liên kết [Xóa] ở dòng đó.  
+Khi muốn xóa cột, hãy bấm biểu tượng [Xóa] (hình thùng rác) ở dòng đó.  
 ![Màn hình cột tùy chỉnh](../img/column/column_delete.png)
 **<span style="color: red; ">※Tuy nhiên, không xóa được các cột do hệ thống cài đặt sẵn.</span>**
 
@@ -285,7 +298,7 @@ Hãy đặt YES khi muốn chọn được nhiều cái ở các mục hình ả
 ## Quy tắc định dạng đánh số tự động
 Khi đặt loại cột là "Đánh số tự động" và loại đánh số tự động là "Định dạng", bạn cho gắn số tự động theo quy tắc tự đặt.  
 
-Các biến tham số đặt được vui lòng xem ở trang sau.  
+(Dành cho người đã quen) Các biến tham số dùng được trong định dạng (chữ được thay bằng ngày tháng, số, v.v.) vui lòng xem ở trang sau.  
 [Biến tham số](/vi/params)
 
 ## Chỉ mục tìm kiếm
@@ -350,7 +363,7 @@ Cũng hãy chạy lệnh `rotate` trong [chế độ bảo trì](/vi/maintenance
 > Ở v1.3.0, cách thiết lập này đã được đổi sang [thiết lập mở rộng của bảng tùy chỉnh](/vi/table?id=thiết-lập-cột-hiển-thị-tiêu-đề).
 
 ## Biểu thức chính quy
-> Thiết lập này chỉ hiện khi đã bật [chế độ chuyên gia (expert mode)](/vi/additional_expert).
+> (Dành cho người đã quen) Thiết lập này chỉ hiện khi đã bật [chế độ chuyên gia (expert mode)](/vi/additional_expert).
 
 Khi loại cột tùy chỉnh là "Văn bản một dòng", bạn kiểm tra được nội dung nhập bằng biểu thức chính quy.  
 
@@ -461,3 +474,6 @@ Khi đó, mục kết quả để trống.
 ### Khác
 Logic của công thức tính hỗ trợ việc nhập dữ liệu trên màn hình.  
 Hiện nay, nó chưa hỗ trợ việc đăng ký dữ liệu bằng các chức năng như API và plugin. Mong bạn thông cảm.
+
+## Trang tiếp theo
+- **Nếu mới bắt đầu, xem tiếp**: [Dữ liệu](/vi/data)

@@ -39,3 +39,6 @@ Exment 中预先准备了模板。
 做到这里，就可以开始使用 Exment 了。不过，要使用一部分功能，还需要追加设置。  
 请确认下面的页面。  
 - [追加设置](/zh/quickstart_more)
+
+## 下一页
+- **初次使用的用户，请继续看**：[示例：创建客户表](/zh/table?id=example-customer-table)

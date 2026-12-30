@@ -2,6 +2,8 @@
 This page explains how Exment decides "who may do what, and how far".  
 It is for system administrators and for those who set the rights of users. Read it first, before you set role groups, organizations and data sharing.
 
+> **New to Exment?** The [example below](?id=example-sales-can-edit-customers-everyone-else-only-views) uses the "Customer" table made on an earlier page. If you have not made it yet, see [Example: make a customer table](/table#example-make-a-customer-table) first.
+
 - With the initial settings, a newly added user can use almost nothing, even after logging in.
 - The system administrator gives each user the roles and rights that fit.
 
@@ -54,7 +56,7 @@ Rights are managed in the following three units. See "Authority management unit"
 An example where the people in Sales can edit the "Customer" table, and the other staff can only view it.
 
 1. In [Organization](/organization), make "Sales" and put the sales staff in it.
-2. Open "Role Group" in the left menu, click [New] and make "Sales group".
+2. Open "Settings: Users & Permissions" → "Role group" in the left menu, click [New] and make "Sales group".
 3. In the permission setting of "Sales group", give **Edit All Data** for "Customer" under "Table permissions".
 4. With [User/organization setting], add the organization "Sales".
 5. In another group, for example "General group", give **View All Data** for "Customer", and put the other staff (or the organization of the whole company) in it.
@@ -64,7 +66,8 @@ If everyone should get view only, you can set "All Users Can View" to YES in the
 
 ## Whether to use authority
 When you do not use rights at all, switch "Use Role Management" to NO in the [system setting](/system_setting).  
-Then everybody who logs in can do almost everything a system administrator can: change the system settings, install plugins, and see and edit the data of all tables (some screens, such as Backup, stay for the users set as "System Administrator": in every version of v7.3, and from v7.2.19, v7.1.7, v7.0.10 and v6.2.24).  
+Then everybody who logs in can do almost everything a system administrator can: change the system settings, install plugins, and see and edit the data of all tables.  
+Some screens, such as Backup, stay for the users set as "System Administrator": in every version of v7.3, and from v7.2.19, v7.1.7, v7.0.10 and v6.2.24.  
 When several people use the site, set "Use Role Management" to YES.
 
 ![Roles and permissions](img/role/role_system2.png)
@@ -263,4 +266,4 @@ With the [settings for external portal sites](/multiuser), you can limit getting
 - [Settings for external portal sites](/multiuser)
 
 ## Next
-[User / Login user](/user)
+- **New to Exment? Go on to**: [User / Login user](/user)

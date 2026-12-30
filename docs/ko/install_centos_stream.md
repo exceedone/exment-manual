@@ -1,5 +1,6 @@
-# Linux로 환경 구축
-Linux 서버에 Exment를 설치하는 절차입니다.  
+# Linux로 환경 구축(자세한 절차)
+Linux 서버에 Exment를 설치하는 절차입니다. 하나씩 확인하면서 진행합니다.  
+Linux 명령에 익숙한 분은 [짧은 절차](/ko/install_linux)도 이용하실 수 있습니다.  
 Web 서버의 설치부터 시작해서, 아무것도 없는 상태에서 만듭니다.
 
 큰 흐름은 다음과 같습니다.
@@ -190,10 +191,10 @@ EOF
 
 #### 8. (권장) 로그인 사용자를 apache 그룹에 추가한다
 로그인 사용자가 exment 폴더 안의 파일을 편집할 수 있게 됩니다. 그룹은 SSH로 다시 접속한 뒤에 반영됩니다.  
-※다음 예는 로그인 사용자가 "ec2-user"인 경우입니다.
+※`(로그인 사용자 이름)`은 쓰시는 사용자 이름으로 바꾸십시오.
 
 ~~~ bash
-usermod -aG apache ec2-user
+usermod -aG apache (로그인 사용자 이름)
 ~~~
 
 #### 9. (데이터베이스가 다른 서버에 있는 경우에만) mysql 명령을 설치한다
@@ -247,17 +248,16 @@ chmod 0775 /var/www/exment
 chown -R apache:apache /var/www/exment
 ~~~
 
-- Exment가 쓰는 폴더에 권한을 줍니다. 설치 방법에 맞추어 **둘 중 하나만** 실행하십시오.  
-사용자 이름과 그룹 이름을 묻습니다. `[apache]`라고 표시되어 있으므로 그대로 Enter를 두 번 누릅니다.
+- Exment가 쓰는 폴더에 권한을 줍니다. 설치 방법에 맞추어 **둘 중 하나만** 실행하십시오.
 
 ~~~ bash
 # 간편 설치인 경우
-php artisan exment:setup-dir --easy=1
+php artisan exment:setup-dir --easy=1 --user=apache --group=apache
 ~~~
 
 ~~~ bash
 # 수동 설치인 경우
-php artisan exment:setup-dir
+php artisan exment:setup-dir --user=apache --group=apache
 ~~~
 
 - Apache와 PHP(php-fpm)를 다시 시작합니다.
@@ -312,12 +312,11 @@ setsebool -P httpd_can_network_connect on
 내 PC의 브라우저에서 `http://(서버의 IP 주소)/admin`를 엽니다. 설치 화면이 나오면 [간편 설치](/ko/quickstart_easy)의 절차대로 진행하십시오. `/admin`으로 열리지 않으면 붙이지 않고 여십시오.
 
 #### 14. (간편 설치인 경우에만) 권한을 되돌린다
-초기 설치가 끝나면 다음 명령을 실행하십시오. 설치할 때만 필요한 권한을 원래대로 되돌립니다.  
-여기에서도 사용자 이름과 그룹 이름을 묻습니다. 그대로 Enter를 두 번 누릅니다.
+초기 설치가 끝나면 다음 명령을 실행하십시오. 설치할 때만 필요한 권한을 원래대로 되돌립니다.
 
 ~~~ bash
 cd /var/www/exment
-php artisan exment:setup-dir --easy_clear=1
+php artisan exment:setup-dir --easy_clear=1 --user=apache --group=apache
 ~~~
 
 SELinux의 허용 중에서 설치하는 동안에만 필요한 것도 없앱니다.
@@ -330,7 +329,14 @@ restorecon -R /var/www/exment
 
 ※백업을 화면에서 복원할 때는 12단계의 "설치하는 동안에만 쓰는 곳"의 허용을 다시 추가하십시오.
 
-#### 15. 작업 스케줄(cron)을 설정한다
+#### 15. 설정 파일의 권한을 설정한다
+설정 파일(`.env`)을 다른 사람이 읽을 수 없도록 합니다.
+
+~~~ bash
+chmod 640 /var/www/exment/.env
+~~~
+
+#### 16. 작업 스케줄(cron)을 설정한다
 알림과 자동 백업은 cron을 설정하지 않으면 작동하지 않습니다. [작업 스케줄](/ko/additional_task_schedule) 페이지를 보고 설정하십시오.
 
 ## 잘되지 않을 때

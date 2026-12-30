@@ -9,6 +9,9 @@
 3. 准备数据库（下面的“数据库”）
 4. 安装 Exment 应用（下面的“安装应用”）
 
+**首先，请从下面“[Web服务器](/zh/server?id=web服务器)”的列表中，选择适合您环境的页面。** 各环境的页面中，有直到安装 Exment 为止的步骤。请按照那个页面做到最后。  
+本页“安装composer”及其以下的内容，请在需要时查看。使用 Linux 和 AWS 时，请先查看“[数据库](/zh/server?id=数据库)”，准备好空的数据库。
+
 <figure class="dg" data-dg="server_order" role="group" aria-label="准备服务器的顺序图">
 <div class="dg-row">
 <div class="dg-node c-blue h"><i class="dg-n corner">1</i><i class="dg-i i-server"></i><div class="dg-t"><b>Web 服务器</b><small>Apache、nginx 或 IIS，以及 PHP</small></div></div>
@@ -79,9 +82,9 @@
 - [搭建租用服务器](/zh/install_rental)  
 →想公开 Exment，让其他成员和智能手机也能方便地使用时
 
-- [在 Linux 上搭建](/zh/install_centos_stream)  
-→在 Linux（CentOS Stream）上安装 Exment 时的步骤  
- ※用 CentOS8 搭建的用户请看[这里](/zh/install_linux)
+- [在 Linux 上搭建（详细步骤）](/zh/install_centos_stream)  
+→想在 Linux 上安装 Exment 时  
+ ※熟悉 Linux 命令的用户请看[简短步骤](/zh/install_linux)
 
 - [在 IIS 上搭建](/zh/install_iis)  
 →在 IIS 上安装 Exment 时的步骤
@@ -126,12 +129,13 @@ Exment 的项目文件夹中，下面的文件夹和文件需要运行 Web 服�
 php artisan exment:setup-dir {--user=} {--group=} {--easy=0} {--easy_clear=0}
 
 # 手动安装时
-php artisan exment:setup-dir
+php artisan exment:setup-dir --user=apache --group=apache
 # 简易安装时
-php artisan exment:setup-dir --easy=1
+php artisan exment:setup-dir --easy=1 --user=apache --group=apache
 # 简易安装完成后，把文件夹权限恢复为原来的权限时
-php artisan exment:setup-dir --easy_clear=1
+php artisan exment:setup-dir --easy_clear=1 --user=apache --group=apache
 ```
+※`apache` 是示例。请改为运行您的 Web 服务器的用户名和组名。
 
 
 
@@ -185,9 +189,9 @@ Exment 的数据库需要下面的任意一种。
 - Laravel12.X（从 Exment7.0.0 起，Laravel 的版本改为 12.X）
 - ※Exment v6.x 时，是 PHP 8.2、Laravel10.X。
 - 数据库：下面的任意一种
-    - MySQL 8.0 以上
+    - MySQL 8.0 以上（MySQL 8.0 的支持已于 2026 年 4 月结束。新准备服务器时，推荐 MySQL 8.4）
     - MariaDB 10.11 以上
-    - SQL Server 13.0.0 以上
+    - SQL Server 13.0.0 以上（SQL Server 2016 以上。SQL Server 2016 的扩展支持已于 2026 年 7 月 14 日结束。新准备服务器时，推荐更新的版本）
 - PHP 的 gd 扩展（带 FreeType。可以使用 `imagettftext`）：用于二维条码标签的 PDF。没有的话，创建标签的 PDF 时会出错。确认方法和安装方法请看[二维条码设置](/zh/2d_barcode)。
 
 ### 已确认可用的浏览器

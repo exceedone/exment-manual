@@ -165,11 +165,11 @@ Thứ tự của các mục menu đã lưu có thể đổi trên màn hình dan
 
 
 ### Chỉnh sửa
-Khi chỉnh sửa menu, hãy nhấp liên kết [Chỉnh sửa] ở dòng đó.  
+Khi chỉnh sửa menu, hãy nhấp biểu tượng [Chỉnh sửa] (hình bút chì) ở dòng đó.  
 ![Màn hình menu](../img/menu/menu_edit.png)
 
 ### Xóa
-Khi xóa menu, hãy nhấp liên kết [Xóa] ở dòng đó.  
+Khi xóa menu, hãy nhấp biểu tượng [Xóa] (hình thùng rác) ở dòng đó.  
 ![Màn hình menu](../img/menu/menu_delete.png)
 
 Khi xóa menu cha, các menu bên trong cũng bị xóa theo. Hãy chuyển những menu muốn giữ ra ngoài trước. Xóa menu không làm mất bảng và dữ liệu.

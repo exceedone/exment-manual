@@ -1,5 +1,6 @@
-# Dựng môi trường bằng Linux
-Đây là các bước cài Exment trên máy chủ Linux.  
+# Dựng môi trường bằng Linux (các bước chi tiết)
+Đây là các bước cài Exment trên máy chủ Linux. Bạn làm từng bước một và kiểm tra ở mỗi bước.  
+Nếu đã quen với các lệnh Linux, bạn cũng có thể dùng [các bước ngắn gọn](/vi/install_linux).  
 Bắt đầu từ việc cài máy chủ Web, dựng từ chỗ chưa có gì.
 
 Trình tự chung như sau.
@@ -190,10 +191,10 @@ EOF
 
 #### 8. (Khuyến nghị) Thêm người dùng đăng nhập vào nhóm apache
 Khi đó người dùng đăng nhập có thể sửa các tệp trong thư mục exment. Nhóm có hiệu lực sau khi bạn kết nối lại bằng SSH.  
-※Ví dụ sau là khi người dùng đăng nhập là "ec2-user".
+※Hãy thay `(tên người dùng đăng nhập)` bằng tên người dùng của bạn.
 
 ~~~ bash
-usermod -aG apache ec2-user
+usermod -aG apache (tên người dùng đăng nhập)
 ~~~
 
 #### 9. (Chỉ khi cơ sở dữ liệu ở máy chủ khác) Cài lệnh mysql
@@ -247,17 +248,16 @@ chmod 0775 /var/www/exment
 chown -R apache:apache /var/www/exment
 ~~~
 
-- Cấp quyền cho các thư mục mà Exment ghi vào. Tùy cách cài đặt, **chỉ chạy một trong hai** lệnh sau.  
-Lệnh sẽ hỏi tên người dùng và tên nhóm. Vì đã hiển thị sẵn `[apache]`, bạn chỉ cần nhấn Enter hai lần.
+- Cấp quyền cho các thư mục mà Exment ghi vào. Tùy cách cài đặt, **chỉ chạy một trong hai** lệnh sau.
 
 ~~~ bash
 # Với cài đặt đơn giản
-php artisan exment:setup-dir --easy=1
+php artisan exment:setup-dir --easy=1 --user=apache --group=apache
 ~~~
 
 ~~~ bash
 # Với cài đặt thủ công
-php artisan exment:setup-dir
+php artisan exment:setup-dir --user=apache --group=apache
 ~~~
 
 - Khởi động lại Apache và PHP (php-fpm).
@@ -312,12 +312,11 @@ setsebool -P httpd_can_network_connect on
 Trên trình duyệt của máy tính của bạn, mở `http://(địa chỉ IP của máy chủ)/admin`. Khi màn hình cài đặt hiển thị, hãy làm theo các bước của [cài đặt đơn giản](/vi/quickstart_easy). Nếu không mở được với `/admin`, hãy mở không có phần đó.
 
 #### 14. (Chỉ với cài đặt đơn giản) Trả lại quyền
-Sau khi cài đặt ban đầu xong, hãy chạy các lệnh sau. Các lệnh này trả lại những quyền chỉ cần khi cài đặt.  
-Ở đây lệnh cũng hỏi tên người dùng và tên nhóm. Bạn chỉ cần nhấn Enter hai lần.
+Sau khi cài đặt ban đầu xong, hãy chạy các lệnh sau. Các lệnh này trả lại những quyền chỉ cần khi cài đặt.
 
 ~~~ bash
 cd /var/www/exment
-php artisan exment:setup-dir --easy_clear=1
+php artisan exment:setup-dir --easy_clear=1 --user=apache --group=apache
 ~~~
 
 Cũng gỡ các quyền SELinux chỉ cần trong lúc cài đặt.
@@ -330,7 +329,14 @@ restorecon -R /var/www/exment
 
 ※Trước khi khôi phục bản sao lưu từ màn hình, hãy thêm lại quyền cho "những nơi chỉ dùng trong lúc cài đặt" ở bước 12.
 
-#### 15. Thiết lập Task schedule (cron)
+#### 15. Thiết lập quyền của tệp thiết lập
+Đặt quyền để người khác không đọc được tệp thiết lập (`.env`).
+
+~~~ bash
+chmod 640 /var/www/exment/.env
+~~~
+
+#### 16. Thiết lập Task schedule (cron)
 Thông báo và sao lưu tự động không chạy nếu chưa thiết lập cron. Hãy thiết lập theo trang [Task schedule](/vi/additional_task_schedule).
 
 ## Khi không hoạt động

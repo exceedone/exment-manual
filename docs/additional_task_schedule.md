@@ -151,6 +151,15 @@ v4.0.6 added debug logs for the schedule run. Check by the following steps.
 
 ~~~
 EXMENT_DEBUG_MODE_SCHEDULE=true
+LOG_LEVEL=debug
+~~~
+
+If there is already a `LOG_LEVEL` line, change that line. This log is not written when `LOG_LEVEL` is `error` or similar (in the zip for easy installation, the default is `error`).
+
+- Run the following command so that the settings are read.
+
+~~~
+php artisan config:clear
 ~~~
 
 - With this, logs are written to /storage/logs/laravel.log when the schedule is defined and when it runs.  
@@ -171,7 +180,7 @@ Check them from the top of this table.
 
 #### Notes
 This log cannot tell "a run from the schedule" from "a run of an ordinary command". A log is also written when you run an ordinary command.  
-Remove the setting value EXMENT_DEBUG_MODE_SCHEDULE except when you are checking the schedule.
+When you have finished checking, remove the setting value EXMENT_DEBUG_MODE_SCHEDULE, put `LOG_LEVEL` back to its value before, and run `php artisan config:clear` again (`php artisan config:cache` if you use the cache of the settings).
 
 
 ### Run the command directly

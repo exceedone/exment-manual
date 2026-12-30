@@ -293,10 +293,10 @@ Remove test database and access to it? : y # Xóa cơ sở dữ liệu test
 Reload privilege tables now? : y #Đọc lại bảng privilege
 ~~~
 
-- Đăng nhập MySQL.
+- Đăng nhập MySQL. Khi được hỏi mật khẩu, hãy nhập mật khẩu đã đặt ở trên.
 
 ~~~
-mysql -u root -p(mật khẩu)
+mysql -u root -p
 ~~~
 - (Tùy chọn) Tắt chính sách mật khẩu. Khi đang đăng nhập, hãy chạy lệnh sau.  
 ※Trong MySQL 8.4, chính sách mật khẩu hoạt động dưới dạng component (validate_password). Nếu ghi "validate_password=OFF" vào my.cnf, MySQL sẽ không khởi động được.
@@ -320,9 +320,22 @@ local-infile=1
 sudo systemctl restart mysqld
 ~~~
 
-- Tạo cơ sở dữ liệu và người dùng cho Exment.  
-※Ở đây, tên cơ sở dữ liệu là "exment_database", người dùng là "exment_user".  
-Ngoài ra, địa chỉ IP của nơi kết nối là "192.168.137.%".
+- Tạo cơ sở dữ liệu và người dùng cho Exment. Hãy chạy một trong hai cách dưới đây, tùy theo máy chủ cài Exment.  
+※Ở đây, tên cơ sở dữ liệu là "exment_database", người dùng là "exment_user".
+
+**Khi dùng Exment và MySQL trên cùng một máy chủ**
+
+~~~
+CREATE DATABASE exment_database;
+CREATE USER 'exment_user'@'localhost' IDENTIFIED BY '(mật khẩu cho exment_user)';
+GRANT ALL ON exment_database.* TO 'exment_user'@'localhost';
+FLUSH PRIVILEGES;
+~~~
+
+Vậy là MySQL đã sẵn sàng. Không cần thiết lập tường lửa ở bước tiếp theo.
+
+**Khi dùng Exment trên máy chủ khác**  
+※Ở đây, địa chỉ IP của nơi kết nối (máy chủ Exment) là "192.168.137.%".
 
 ~~~
 CREATE DATABASE exment_database;
@@ -331,7 +344,7 @@ GRANT ALL ON exment_database.* TO 'exment_user'@'192.168.137.%';
 FLUSH PRIVILEGES;
 ~~~
 
-- Trong thiết lập tường lửa, chỉ cho phép truy cập MySQL từ địa chỉ IP của nơi kết nối.  
+- **(Chỉ khi dùng Exment trên máy chủ khác)** Trong thiết lập tường lửa, chỉ cho phép truy cập MySQL từ địa chỉ IP của nơi kết nối.  
 ※Ở đây, địa chỉ IP của nơi kết nối là "192.168.137.%".
 
 ~~~

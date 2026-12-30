@@ -5,6 +5,8 @@ This page is for making, changing and deleting the columns of a custom table ("c
 - What types of columns there are: see "Column type" below.
 - The explanation of each item: see "Entry details (common)" and "Detailed explanation of entry items (by column type)" below.
 
+> **New to Exment?** The [example below](?id=example-add-a-status-column) uses the "Customer" table made on an earlier page. If you have not made it yet, see [Example: make a customer table](/table#example-make-a-customer-table) first.
+
 Columns are made by system administrators and by people who have the "Table" permission for the table.
 
 <!-- mv:columns -->
@@ -89,8 +91,17 @@ Note: the setting that shows the table in the menu is needed beforehand.
 ## Save
 After entering the settings, press [Save].
 
+## Example: add a status column
+This example adds a column to "Customer" where you choose from fixed choices. The examples on the later pages do not use this column. You can skip this example.
+
+1. In the data list of "Customer", click the gear icon ("Table Detail Setting") at the top right and choose "Column Detail Setting".
+2. Click [New] at the top right.
+3. Enter `status` in "Column Name" and "Status" in "Column View Name", and choose "Select (From Static Value)" in "Column Type".
+4. In "Select Choice", enter "To do", "In progress" and "Done", one on each line.
+5. Set "Index Enabled" and "Add to the Default View" to YES, and press [Save].
+
 ## Edit
-When you want to change a column, press the [Edit] link of its row.  
+When you want to change a column, press the [Edit] icon (a pencil) of its row.  
 ![Custom column screen](img/column/column_edit.png)
 
 ## Delete
@@ -98,7 +109,7 @@ When you want to change a column, press the [Edit] link of its row.
 
 Before you delete it, save the data with [export](/data_import_export) and take a [backup](/backup). Also check that the column is not used in calculation formulas, notifications and so on.
 
-When you want to delete a column, press the [Delete] link of its row.  
+When you want to delete a column, press the [Delete] icon (a trash can) of its row.  
 ![Custom column screen](img/column/column_delete.png)
 **<span style="color: red; ">Note: however, the columns installed by the system cannot be deleted.</span>**
 
@@ -370,7 +381,7 @@ Depending on the column type, these items also appear.
 ## Automatic numbering format rules
 When the column type is "Auto Number" and the Auto Number Type (Auto Number) is "Format", numbers can be given automatically by a rule you decide.  
 
-See the following page for the parameter variables that can be set.  
+(For advanced users) The parameter variables that can be used in the format (text that is replaced with the date, a number and so on) are on the following page.  
 [Parameter variables](/params)
 
 ## Search index
@@ -438,7 +449,7 @@ Besides `.env`, the keys can be kept in AWS KMS, Secrets Manager or HashiCorp Va
 > In v1.3.0, this setting method was changed to the [extended settings of the custom table](/table?id=heading-display-column-setting).
 
 ## Regular expression
-> This setting appears only if you have enabled [expert mode](/additional_expert).
+> (For advanced users) This setting appears only if you have enabled [expert mode](/additional_expert).
 
 When the custom column type is "One-Line Text", what is entered can be checked with a regular expression.  
 
@@ -561,6 +572,7 @@ At present it does not work when data is saved by features such as the API and p
 | A calc formula does not work | It is calculated only when data is entered on the screen; import and the API do not calculate it (see "Other" in [Calc formula](#calc-formula)) |
 
 ## Next
+- **New to Exment? Go on to**: [Data](/data)
 - [Relation settings](/relation)
 - [Custom form](/form)
 - Details of each column type: [Custom column reference](/column_reference)

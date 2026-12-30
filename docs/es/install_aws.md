@@ -11,6 +11,7 @@ El flujo general es el siguiente.
 3. Crear EC2 e instalar Exment en el servidor web A
 4. Crear el servidor web B a partir de la AMI del servidor web A
 5. Crear el balanceador de carga (Amazon Elastic Load Balancing)
+6. En los dos servidores web, A y B, hacer la configuración para usar el balanceador de carga
 
 <figure class="dg" data-dg="aws_shape" role="group" aria-label="Cómo queda en AWS con redundancia">
 <div class="dg-row">
@@ -31,6 +32,27 @@ El flujo general es el siguiente.
 </div>
 <div class="dg-foot box">Para los trabajos, se entra en los servidores web a través de un servidor bastión.</div>
 <figcaption>Los dos servidores web usan la misma base de datos, los mismos archivos y el mismo estado de sesión, para poder seguir con uno si el otro se para</figcaption>
+</figure>
+
+<figure class="dg" data-dg="aws_order" role="group" aria-label="Orden para crear la configuración redundante en AWS y dónde se edita .env">
+<div class="dg-row">
+<div class="dg-node c-blue h"><i class="dg-n corner">1</i><i class="dg-i i-share"></i><div class="dg-t"><b>Crear la red</b><small>VPC, subredes, tablas de rutas, grupos de seguridad</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-green h"><i class="dg-n corner">2</i><i class="dg-i i-data"></i><div class="dg-t"><b>Crear los lugares de almacenamiento</b><small>Archivos: Amazon S3</small><small>Base de datos: Amazon RDS</small><small>Estado de la sesión: ElastiCache (Redis)</small></div></div>
+</div>
+<div class="dg-arrow down" aria-hidden="true"></div>
+<div class="dg-row">
+<div class="dg-node c-amber h main"><i class="dg-n corner">3</i><i class="dg-i i-server"></i><div class="dg-t"><b>Crear el servidor web A</b><small>Escribir en .env los valores de S3 y Redis</small><small>Instalar Exment en el navegador</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-blue h"><i class="dg-n corner">4</i><i class="dg-i i-box"></i><div class="dg-t"><b>Copiar A para crear B</b><small>Se crea con la AMI (imagen) de A</small><small>.env también es igual que en A</small></div></div>
+</div>
+<div class="dg-arrow down" aria-hidden="true"></div>
+<div class="dg-row">
+<div class="dg-node c-gray h"><i class="dg-n corner">5</i><i class="dg-i i-share"></i><div class="dg-t"><b>Crear el balanceador de carga</b><small>Registrar A y B</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-amber h main"><i class="dg-n corner">6</i><i class="dg-i i-gear"></i><div class="dg-t"><b>Añadir a .env los valores del balanceador</b><small>Los mismos valores en A y B</small></div></div>
+</div>
+<figcaption>.env se edita en los pasos 3 y 6: en el 3 solo en A, y en el 6 en A y en B</figcaption>
 </figure>
 
 ## Entorno
@@ -419,12 +441,9 @@ AWS_BUCKET_EXMENT=(bucket de AWS S3 que se usa para los archivos adjuntos)
 AWS_BUCKET_BACKUP=(bucket de AWS S3 que se usa para la copia de seguridad)
 AWS_BUCKET_TEMPLATE=(bucket de AWS S3 que se usa para las plantillas)
 AWS_BUCKET_PLUGIN=(bucket de AWS S3 que se usa para los plugins)
-
-# Si el balanceador de carga usa HTTPS y la comunicación entre ELB y EC2 es HTTP
-ADMIN_HTTPS=true
 ~~~
 
-※Con un balanceador de carga hacen falta más valores. Haga también la [Configuración cuando se usa un proxy inverso](/es/additional_reverse_proxy).
+※No añada aquí los valores para el balanceador de carga. Añádalos en «[Otros](/es/install_aws?id=Otros)» después de crear el balanceador.
 
 - En el navegador de su propio PC, abra la dirección IP del servidor web que ha creado y complete la instalación inicial de Exment. La dirección es `http://(dirección IP del servidor)/admin`. Si no se abre con `/admin`, ábrala sin esa parte.  
 ※Cuando la comprobación de los requisitos del sistema solo muestra advertencias, al continuar aparece «Algunos elementos tienen advertencias. ¿Está seguro de que desea instalar?». Lea las advertencias y, si no hay problema, pulse OK para seguir.
@@ -489,8 +508,22 @@ Cuando termina la configuración, se puede acceder a los servidores web a travé
 
 
 ### Otros
-Si Amazon Elastic Load Balancing está configurado como proxy inverso, configure siguiendo los pasos de la página siguiente.  
-[Configuración cuando se usa un proxy inverso](/es/additional_reverse_proxy)
+Después de crear el balanceador de carga, haga la configuración para usarlo **en los dos servidores web, A y B**.
+
+- Añada al archivo `.env` los valores de [Configuración cuando se usa un proxy inverso](/es/additional_reverse_proxy). Use los mismos valores en los dos servidores.  
+Si el agente de escucha (listener) del balanceador usa HTTPS y la comunicación con los servidores web es HTTP, añada también `ADMIN_HTTPS=true`.
+- Vuelva a crear la caché de configuración. Hasta que lo haga, los cambios de `.env` no tienen efecto.
+
+~~~
+cd /var/www/exment
+sudo -u apache php artisan config:cache
+~~~
+
+- Reinicie php-fpm.
+
+~~~
+sudo systemctl restart php-fpm
+~~~
 
 
 ## Qué hacer al actualizar la versión de PHP

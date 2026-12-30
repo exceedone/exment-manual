@@ -293,10 +293,10 @@ Remove test database and access to it? : y # Remove the test database
 Reload privilege tables now? : y #Reload the privilege tables
 ~~~
 
-- Log in to MySQL.
+- Log in to MySQL. You are asked for the password: enter the one you set above.
 
 ~~~
-mysql -u root -p(password)
+mysql -u root -p
 ~~~
 - (Optional) Disable the password policy. While logged in, run the following command.  
 Note: in MySQL 8.4, the password policy works as a component (validate_password). If you write "validate_password=OFF" in my.cnf, MySQL does not start.
@@ -320,9 +320,22 @@ local-infile=1
 sudo systemctl restart mysqld
 ~~~
 
-- Create the database and the user for Exment.  
-Note: here, the database name is "exment_database" and the user is "exment_user".  
-The IP address of the connection source is "192.168.137.%".
+- Create the database and the user for Exment. Run one of the two below, to match the server Exment goes on.  
+Note: here, the database name is "exment_database" and the user is "exment_user".
+
+**When Exment and MySQL are on the same server**
+
+~~~
+CREATE DATABASE exment_database;
+CREATE USER 'exment_user'@'localhost' IDENTIFIED BY '(password for exment_user)';
+GRANT ALL ON exment_database.* TO 'exment_user'@'localhost';
+FLUSH PRIVILEGES;
+~~~
+
+MySQL is now ready. You do not need the next firewall settings.
+
+**When Exment is on another server**  
+Note: here, the IP address of the connection source (the Exment server) is "192.168.137.%".
 
 ~~~
 CREATE DATABASE exment_database;
@@ -331,7 +344,7 @@ GRANT ALL ON exment_database.* TO 'exment_user'@'192.168.137.%';
 FLUSH PRIVILEGES;
 ~~~
 
-- In the firewall settings, allow access to MySQL only from the IP address of the connection source.  
+- **(Only when Exment is on another server)** In the firewall settings, allow access to MySQL only from the IP address of the connection source.  
 Note: here, the IP address of the connection source is "192.168.137.%".
 
 ~~~

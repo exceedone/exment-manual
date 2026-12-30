@@ -44,5 +44,8 @@ Mit diesen Schritten schalten Sie die IP-Einschränkung aus, zum Beispiel wenn S
 EXMENT_DISABLE_IP_FILTER=true
 ~~~
 
+- Führen Sie im Exment-Ordner `php artisan config:cache` aus. Bis dahin wird die Änderung nicht wirksam. Näheres steht unter [Änderung übernehmen](/de/config?id=Änderung-übernehmen).
+- Wenn Sie die Einstellung der IP-Adressen korrigiert haben, löschen Sie diese Zeile wieder und führen Sie `php artisan config:cache` noch einmal aus.
+
 
 [←Zurück zur Liste der zusätzlichen Einstellungen](/de/quickstart_more)

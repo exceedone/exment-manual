@@ -201,9 +201,9 @@ chown -R apache:apache /var/www/exment
 # 以下のコマンドを実行し、フォルダーのユーザー・グループ権限を付与する。1もしくは2を実施する  
 # ※権限が不足している場合などは、sudoを付与するなど、強い権限で実行をお願いします
 # 1. かんたんインストールの場合
-php artisan exment:setup-dir --easy=1
+php artisan exment:setup-dir --easy=1 --user=apache --group=apache
 # 2. 手動インストールの場合
-php artisan exment:setup-dir
+php artisan exment:setup-dir --user=apache --group=apache
 ~~~
 
 - 手元の PC のブラウザーで、作った Web サーバーの IP アドレスを開き、Exment の初期インストールを終わらせます。開くのは `http://(サーバーの IP アドレス)/admin` です。`/admin` で開かないときは、付けずに開いてください。
@@ -211,7 +211,7 @@ php artisan exment:setup-dir
 - ※かんたんインストールでインストールしたときは、初期インストールが終わったら、次のコマンドを実行してください。インストールのときだけ必要な権限を、元に戻します。
 
 ~~~
-php artisan exment:setup-dir --easy_clear=1
+php artisan exment:setup-dir --easy_clear=1 --user=apache --group=apache
 ~~~
 
 

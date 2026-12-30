@@ -51,7 +51,7 @@ EXMENT_DRIVER_EXMENT=s3 #Destino de la subida de archivos de Exment. Se pone s3
 AWS_ACCESS_KEY_ID=XXXXXX #Clave de acceso de S3 de AWS
 AWS_SECRET_ACCESS_KEY=XXXXXX #Clave secreta de S3 de AWS
 AWS_DEFAULT_REGION=ap-northeast-1 #Región de S3 de AWS
-AWS_BUCKET=XXXXXX #Nombre del bucket de S3 de AWS
+AWS_BUCKET_EXMENT=XXXXXX #Nombre del bucket para los archivos adjuntos
 
 ###Gestión de sesiones
 SESSION_DRIVER=redis #Se cambia a redis

@@ -11,6 +11,7 @@ Web 서버의 설치부터 시작해서, 아무것도 없는 상태에서 만듭
 3. EC2를 만들고 Web 서버 A에 Exment를 설치한다
 4. Web 서버 A의 AMI로 Web 서버 B를 만든다
 5. 로드 밸런서(Amazon Elastic Load Balancing)를 만든다
+6. Web 서버 A와 B 모두에 로드 밸런서를 쓰기 위한 설정을 한다
 
 <figure class="dg" data-dg="aws_shape" role="group" aria-label="AWS에서 이중화했을 때의 완성 모습">
 <div class="dg-row">
@@ -31,6 +32,27 @@ Web 서버의 설치부터 시작해서, 아무것도 없는 상태에서 만듭
 </div>
 <div class="dg-foot box">작업할 때는 배스천 서버를 거쳐 웹 서버에 들어갑니다.</div>
 <figcaption>두 웹 서버는 같은 데이터베이스·파일·로그인 상태를 씁니다. 1대가 멈춰도 다른 1대로 계속 쓰기 위한 구성입니다</figcaption>
+</figure>
+
+<figure class="dg" data-dg="aws_order" role="group" aria-label="AWS에서 이중화 구성을 만드는 순서와 .env를 편집하는 곳">
+<div class="dg-row">
+<div class="dg-node c-blue h"><i class="dg-n corner">1</i><i class="dg-i i-share"></i><div class="dg-t"><b>네트워크를 만든다</b><small>VPC·서브넷·라우팅 테이블·보안 그룹</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-green h"><i class="dg-n corner">2</i><i class="dg-i i-data"></i><div class="dg-t"><b>저장할 곳을 만든다</b><small>파일: Amazon S3</small><small>데이터베이스: Amazon RDS</small><small>로그인 상태: ElastiCache(Redis)</small></div></div>
+</div>
+<div class="dg-arrow down" aria-hidden="true"></div>
+<div class="dg-row">
+<div class="dg-node c-amber h main"><i class="dg-n corner">3</i><i class="dg-i i-server"></i><div class="dg-t"><b>웹 서버 A를 만든다</b><small>.env에 S3와 Redis의 값을 쓴다</small><small>브라우저에서 Exment를 설치한다</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-blue h"><i class="dg-n corner">4</i><i class="dg-i i-box"></i><div class="dg-t"><b>A를 복사해 B를 만든다</b><small>A의 AMI(이미지)로 만든다</small><small>.env도 A와 같음</small></div></div>
+</div>
+<div class="dg-arrow down" aria-hidden="true"></div>
+<div class="dg-row">
+<div class="dg-node c-gray h"><i class="dg-n corner">5</i><i class="dg-i i-share"></i><div class="dg-t"><b>로드 밸런서를 만든다</b><small>A와 B를 모두 등록한다</small></div></div>
+<div class="dg-arrow" aria-hidden="true"></div>
+<div class="dg-node c-amber h main"><i class="dg-n corner">6</i><i class="dg-i i-gear"></i><div class="dg-t"><b>.env에 로드 밸런서용 값을 추가한다</b><small>A와 B 모두 같은 값으로 한다</small></div></div>
+</div>
+<figcaption style="word-break:keep-all;overflow-wrap:anywhere">.env를 편집하는 것은 3과 6입니다. 3은 A에서만, 6은 A와 B 모두에서 합니다</figcaption>
 </figure>
 
 ## 환경
@@ -419,12 +441,9 @@ AWS_BUCKET_EXMENT=(첨부 파일에 쓰는 AWS S3의 버킷)
 AWS_BUCKET_BACKUP=(백업에 쓰는 AWS S3의 버킷)
 AWS_BUCKET_TEMPLATE=(템플릿에 쓰는 AWS S3의 버킷)
 AWS_BUCKET_PLUGIN=(플러그인에 쓰는 AWS S3의 버킷)
-
-# 로드 밸런서를 HTTPS, ELB와 EC2의 통신을 HTTP로 하는 경우
-ADMIN_HTTPS=true
 ~~~
 
-※로드 밸런서를 쓸 때는 다른 값도 필요합니다. [리버스 프록시를 쓰는 경우의 설정](/ko/additional_reverse_proxy)도 하십시오.
+※로드 밸런서를 쓰기 위한 값은 여기에서 추가하지 않습니다. 로드 밸런서를 만든 뒤에 "[기타](/ko/install_aws?id=기타)"의 절차에서 추가합니다.
 
 - 사용하시는 PC의 브라우저에서 만든 Web 서버의 IP 주소에 접속해서 Exment의 초기 설치를 마칩니다. 여는 주소는 `http://(서버의 IP 주소)/admin`입니다. `/admin`으로 열리지 않으면 붙이지 않고 여십시오.  
 ※시스템 요구 사항 확인에 경고만 있을 때는 다음으로 넘어갈 때 "경고 항목이 있습니다. 이대로 설치하시겠습니까?"라고 표시됩니다. 내용을 보고 괜찮으면 OK를 눌러 진행하십시오.
@@ -489,8 +508,22 @@ Web 서버를 이중화할 때 등을 위해 Web 서버의 AMI(서버의 이미�
 
 
 ### 기타
-Amazon Elastic Load Balancing에서 리버스 프록시 설정이 되어 있을 때는 다음 페이지의 절차를 보고 설정하십시오.  
-[리버스 프록시를 쓰는 경우의 설정](/ko/additional_reverse_proxy)
+로드 밸런서를 만들었으면 **Web 서버 A와 B 모두**에 로드 밸런서를 쓰기 위한 설정을 합니다.
+
+- `.env` 파일에 [리버스 프록시를 쓰는 경우의 설정](/ko/additional_reverse_proxy)의 값을 추가합니다. 두 대 모두 같은 값으로 하십시오.  
+로드 밸런서의 리스너를 HTTPS, Web 서버와의 통신을 HTTP로 하는 경우에는 `ADMIN_HTTPS=true`도 추가합니다.
+- 설정 캐시를 다시 만듭니다. 실행할 때까지 `.env`의 변경은 반영되지 않습니다.
+
+~~~
+cd /var/www/exment
+sudo -u apache php artisan config:cache
+~~~
+
+- php-fpm을 다시 시작합니다.
+
+~~~
+sudo systemctl restart php-fpm
+~~~
 
 
 ## PHP 버전을 올릴 때의 대응

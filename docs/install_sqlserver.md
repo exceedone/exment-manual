@@ -199,7 +199,7 @@ Follow the procedure [here](https://docs.microsoft.com/en-us/sql/connect/php/ins
 
 
 ### Exment settings
-- After that, proceed with the installation by following the [installation steps](/quickstart).
+- Install Exment by following the steps from ["zip Download / Extract" of the easy installation](/quickstart_easy?id=zip-download-extract) in order.
 
 - On the database settings screen, enter the following values.
     - Database Type : SQL Server

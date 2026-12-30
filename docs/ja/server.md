@@ -9,6 +9,9 @@ Exment を入れる前に用意する、Web サーバーとデータベースの
 3. データベースを用意する（下の「[データベース](/ja/server?id=データベース)」）
 4. Exment のアプリをインストールする（下の「[アプリのインストール](/ja/server?id=アプリのインストール)」）
 
+**はじめに、下の「[Webサーバー](/ja/server?id=webサーバー)」の表から、お使いの環境のページを選んでください。** 環境ごとのページには、Exment をインストールするところまでの手順があります。そのページを、最後まで進めてください。  
+このページの「composer導入」から下は、必要なときにご覧ください。Linux と AWS では、先に「[データベース](/ja/server?id=データベース)」を見て、空のデータベースを用意してください。
+
 <figure class="dg" data-dg="server_order" role="group" aria-label="サーバーを用意する順番の図">
 <div class="dg-row">
 <div class="dg-node c-blue h"><i class="dg-n corner">1</i><i class="dg-i i-server"></i><div class="dg-t"><b>Web サーバー</b><small>Apache・nginx・IIS と PHP</small></div></div>
@@ -74,7 +77,7 @@ Exment を入れる前に用意する、Web サーバーとデータベースの
 | まずは手持ちのパソコンに入れてみたい（Windows） | [XAMPP構築(開発・検証環境) Windows](/ja/install_xampp) |
 | まずは手持ちのパソコンに入れてみたい（Mac） | [XAMPP構築(開発・検証環境) Mac](/ja/install_xampp_mac) |
 | 公開して、ほかのメンバーやスマートフォンからも手軽に使いたい | [レンタルサーバー構築](/ja/install_rental)（SSH なしで入れるときは[かんたんインストール（レンタルサーバー）](/ja/install_rental_easy)） |
-| Linux（CentOS Stream など）に入れたい | [Linuxに構築](/ja/install_centos_stream)（CentOS 8 で構築していた方は[こちら](/ja/install_linux)） |
+| Linux に入れたい | [Linuxに構築（くわしい手順）](/ja/install_centos_stream)。Linux のコマンドに慣れている方は[短い手順](/ja/install_linux) |
 | Windows の IIS に入れたい | [IISに構築](/ja/install_iis) |
 | AWS に 1 台で入れたい | [AWSに構築-シングル構成](/ja/install_aws_single) |
 | AWS に、止まりにくい形（冗長化）で入れたい | [AWSに構築-冗長化](/ja/install_aws)・[(上級者向け)冗長化](/ja/redundant) |
@@ -111,12 +114,13 @@ Exment のプロジェクトフォルダのうち、次のフォルダ・ファ�
 php artisan exment:setup-dir {--user=} {--group=} {--easy=0} {--easy_clear=0}
 
 # 手動インストールの場合
-php artisan exment:setup-dir
+php artisan exment:setup-dir --user=apache --group=apache
 # かんたんインストールの場合
-php artisan exment:setup-dir --easy=1
+php artisan exment:setup-dir --easy=1 --user=apache --group=apache
 # かんたんインストール完了後、フォルダ権限を本来のものに戻す場合
-php artisan exment:setup-dir --easy_clear=1
+php artisan exment:setup-dir --easy_clear=1 --user=apache --group=apache
 ```
+※`apache` は例です。Web サーバーを動かすユーザー名とグループ名に変えてください。
 
 ## composer導入
 Exment を使うには、Web サーバーに composer を入れる必要があります。composer は、Exment に必要なパッケージのインストールと、Exment のアップデートに使います。  
@@ -139,7 +143,7 @@ Exment のデータベースには、次のどれかが必要です。
 MySQL・MariaDB では、サーバーで `local_infile` を ON にしてください（my.cnf の `[mysqld]` に `local_infile=1`、または `SET GLOBAL local_infile=1;`）。リストアは、カスタムテーブルのデータを `LOAD DATA LOCAL INFILE` で入れます。MySQL 8 では初期値が OFF で、そのままだとリストアはデータベースを変える前に止まります。クライアント側（PDO のオプション `PDO::MYSQL_ATTR_LOCAL_INFILE`）は Exment が自分で ON にします。[MySQL](/ja/install_mysql)・[バックアップ](/ja/backup)もご覧ください。
 
 ### データベース環境構築
-データベースサーバーをまだ用意していないときは、先に用意してください（すでにあるときは、いりません）。手順は、次のページをご覧ください。
+データベースサーバーをまだ用意していないときは、先に用意してください（すでにあるときは、不要です）。手順は、次のページをご覧ください。
 
 - [MySQL](/ja/install_mysql)
 - [SQL Server](/ja/install_sqlserver)
@@ -155,6 +159,8 @@ CREATE DATABASE exment_database CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci
 CREATE USER 'exment_user'@'localhost' IDENTIFIED BY '(パスワード)';
 GRANT ALL PRIVILEGES ON exment_database.* TO 'exment_user'@'localhost';
 ~~~
+
+※Exment とデータベースが別のサーバーにあるときは、`localhost` を、Exment のサーバーの IP アドレスに変えてください。
 
 ## アプリのインストール
 環境の用意ができたら、次のどちらかの手順で、Exment のアプリをインストールしてください。
@@ -173,9 +179,9 @@ GRANT ALL PRIVILEGES ON exment_database.* TO 'exment_user'@'localhost';
 - Laravel 12.X（Exment 7.0.0 から、Laravel のバージョンが 12.X になりました）
 - ※Exment v6.x の場合は、PHP 8.2、Laravel 10.X です。
 - データベース：以下のいずれか
-    - MySQL 8.0以上
+    - MySQL 8.0以上（MySQL 8.0 のサポートは、2026 年 4 月に終了しました。新しくサーバーを用意するときは、MySQL 8.4 をおすすめします）
     - MariaDB 10.11以上
-    - SQL Server 13.0.0以上
+    - SQL Server 13.0.0以上（SQL Server 2016 以上。SQL Server 2016 の延長サポートは、2026 年 7 月 14 日に終了しました。新しくサーバーを用意するときは、より新しいバージョンをおすすめします）
 - PHP の gd 拡張（FreeType 付き。`imagettftext` が使えること）：二次元バーコードのラベルの PDF に使います。ないと、ラベルの PDF を作るときにエラーになります。確かめ方と入れ方は[二次元バーコード設定](/ja/2d_barcode)をご覧ください。
 - PHP の dom・xmlreader・xmlwriter・simplexml・iconv・curl・mbstring 拡張：[ファイル共有を WebDAV で開く](/ja/file_server_webdav)（v7.3.3 以降）で使います。どれも、Excel の読み書きや PDF のために、前から Exment に必要な拡張です（新しく入れるものはありません）。
 
@@ -270,11 +276,11 @@ php artisan exment:checkrequire
 ```
 
 ## よくある問題
-| こまったこと | 見るところ |
+| 症状 | 確認すること |
 | --- | --- |
 | 画面に `.env` の中身や、ファイルの一覧が出てしまう | Web サーバーの公開フォルダー（ドキュメントルート）を、Exment の `public` にしてください |
 | 書き込めないというエラーが出る | 上の[ファイルパーミッション設定](/ja/server?id=ファイルパーミッション設定)。`exment:setup-dir` で直せます |
-| コマンドの PHP と画面の PHP のバージョンがちがう | [PHP のバージョン](/ja/server?id=php-のバージョン)。レンタルサーバーでは、PHP の場所を全部書いて動かします |
+| コマンドの PHP と画面の PHP のバージョンがちがう | [PHP のバージョン](/ja/server?id=php-のバージョン)。レンタルサーバーでは、PHP をフルパスで指定して実行します |
 | データベースにつながらない | ホスト名・ポート・ユーザーの権限。MariaDB を使うときは、データベースの種類に「MariaDB」を選びます |
 
 ## 次のページ

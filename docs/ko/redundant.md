@@ -51,7 +51,7 @@ EXMENT_DRIVER_EXMENT=s3 #Exment에서 파일을 업로드하는 곳. s3로 설�
 AWS_ACCESS_KEY_ID=XXXXXX #AWS S3의 액세스 키
 AWS_SECRET_ACCESS_KEY=XXXXXX #AWS S3의 시크릿 키
 AWS_DEFAULT_REGION=ap-northeast-1 #AWS S3의 리전
-AWS_BUCKET=XXXXXX #AWS S3의 버킷 이름
+AWS_BUCKET_EXMENT=XXXXXX #첨부 파일용 버킷 이름
 
 ###세션 관리
 SESSION_DRIVER=redis #redis로 바꿔 쓴다

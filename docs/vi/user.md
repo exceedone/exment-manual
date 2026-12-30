@@ -34,7 +34,7 @@ Như vậy, người dùng đã đăng ký đăng nhập được vào Exment.
 Phần này ghi cách quản lý thông tin của tất cả người dùng.  
 
 ### Hiển thị màn hình danh sách
-Nhấp vào "Người dùng" ở menu bên trái.  
+Nhấp vào "Danh mục" → "Người dùng" ở menu bên trái.  
 Hoặc mở URL sau.  
 Khi đó, màn hình danh sách người dùng sẽ hiển thị.
 http(s)://(URL của Exment)/data/user  
@@ -65,13 +65,13 @@ Về cách thiết lập, vui lòng xem [Quản lý người dùng đăng nhập
 Sau khi nhập các thiết lập, vui lòng nhấp vào [Gửi].
 
 ### Chỉnh sửa
-Để chỉnh sửa người dùng, vui lòng nhấp vào liên kết [Chỉnh sửa] ở dòng tương ứng.  
+Để chỉnh sửa người dùng, vui lòng nhấp vào biểu tượng [Chỉnh sửa] (hình bút chì) ở dòng tương ứng.  
 ![Màn hình người dùng](../img/user/user_edit.png)
 
 ### Xóa
 **Trước khi xóa người dùng đang được sử dụng:** khi mở và lưu lại dữ liệu có người dùng đó, ô đó có thể bị trống. Cho đến khi có bản sửa, đừng xóa người dùng của người đã nghỉ mà chỉ dừng việc đăng nhập. Với người đăng nhập bằng mật khẩu của Exment, hãy sửa người dùng trong "Người dùng đăng nhập" và đặt "Cấp quyền đăng nhập" thành NO. Với người đăng nhập bằng SSO, hãy dừng ở phía SSO.
 
-Để xóa người dùng, vui lòng nhấp vào liên kết [Xóa] ở dòng tương ứng.  
+Để xóa người dùng, vui lòng nhấp vào biểu tượng [Xóa] (hình thùng rác) ở dòng tương ứng.  
 ![Màn hình người dùng](../img/user/user_delete.png)
 
 
@@ -80,7 +80,7 @@ Quản lý người dùng đăng nhập đối với các người dùng đã t�
 Có thể thêm mật khẩu, cấp lại mật khẩu, xóa quyền đăng nhập, v.v.  
 
 ### Hiển thị màn hình
-Nhấp vào "Người dùng đăng nhập" ở menu bên trái.  
+Nhấp vào "Cài đặt: Người dùng và quyền" → "Người dùng đăng nhập" (với site dùng từ phiên bản cũ: "Cài đặt quản trị" → "Người dùng đăng nhập") ở menu bên trái.  
 Hoặc mở URL sau.  
 Khi đó, màn hình cài đặt người dùng đăng nhập sẽ hiển thị.
 http(s)://(URL của Exment)/loginuser  
@@ -88,7 +88,7 @@ Các người dùng hiện đang đăng ký trong hệ thống và thông tin đ
 ![Màn hình người dùng đăng nhập](../img/user/loginuser_grid1.png)
 
 ### Thêm thông tin đăng nhập
-Vui lòng nhấp vào liên kết [Chỉnh sửa] ở dòng của người dùng cần thêm thông tin đăng nhập.  
+Vui lòng nhấp vào biểu tượng [Chỉnh sửa] (hình bút chì) ở dòng của người dùng cần thêm thông tin đăng nhập.  
 ![Màn hình người dùng đăng nhập](../img/user/loginuser_grid2.png)
 
 - Màn hình chỉnh sửa thông tin đăng nhập hiển thị.  
@@ -120,7 +120,7 @@ Thiết lập này có hiệu lực với người dùng mới đăng ký và ng
 
 ### Xóa quyền đăng nhập
 Xóa quyền đăng nhập.  
-Trên màn hình danh sách, vui lòng nhấp vào liên kết [Chỉnh sửa] của người dùng có cột "Cài đặt người dùng đăng nhập" là "YES".  
+Trên màn hình danh sách, vui lòng nhấp vào biểu tượng [Chỉnh sửa] (hình bút chì) của người dùng có cột "Cài đặt người dùng đăng nhập" là "YES".  
 ![Màn hình người dùng đăng nhập](../img/user/loginuser_grid3.png)  
 
 Đổi "Cấp quyền đăng nhập" thành NO.  
@@ -143,7 +143,7 @@ Các bước như sau.
 Trước tiên, hãy thêm các người dùng cần cấp thông tin đăng nhập ở màn hình [Quản lý người dùng](/vi/user?id=quản-lý-người-dùng).
 
 #### Xuất thông tin người dùng đăng nhập
-- Nhấp vào "Người dùng đăng nhập" ở menu bên trái.  
+- Nhấp vào "Cài đặt: Người dùng và quyền" → "Người dùng đăng nhập" ở menu bên trái.  
 Hoặc mở URL sau.  
 Khi đó, màn hình cài đặt người dùng đăng nhập sẽ hiển thị.
 http(s)://(URL của Exment)/loginuser  
@@ -241,7 +241,20 @@ Các cột nhập được thì chính người dùng có thể chỉnh sửa v�
 
 
 ![Xem và chỉnh sửa thông tin của chính mình](../ja/img/user/personal_information3.png)
-※Trong ví dụ ở hình, "Mã người dùng" được đặt là chỉ xem, còn "Tên người dùng" và "Email" được đặt là có thể chỉnh sửa.  
+※Trong ví dụ ở hình, "Mã người dùng" được đặt là chỉ xem, còn "Tên người dùng" và "Email" được đặt là có thể chỉnh sửa.
+
+## Ví dụ: cho nhân viên mới đăng nhập được
+1. Ở "Danh mục" → "Người dùng" trong menu bên trái, nhấp vào [Mới].
+2. Nhập `u0123` vào "Mã người dùng", "Hanako Yamada" vào "Tên người dùng", và nhập cả "Email".
+3. Chọn "Phòng kinh doanh" ở "Cài đặt tổ chức trực thuộc" và "Nhóm kinh doanh" ở "Cài đặt nhóm vai trò". Nếu chưa tạo, hãy tiếp tục mà không chọn. Sau này có thể đăng ký ở màn hình [Tổ chức](/vi/organization) và [Nhóm vai trò](/vi/role_group).
+4. Đặt "Cấp quyền đăng nhập" và "Tự động tạo mật khẩu" thành YES rồi nhấp vào [Lưu].
+5. Nhân viên mới nhận được email có ghi mật khẩu, và đăng nhập bằng địa chỉ email (hoặc mã người dùng) và mật khẩu đó.
+
+Nếu chưa thiết lập gửi email, hãy đặt "Tự động tạo mật khẩu" thành NO, nhập mật khẩu và báo trực tiếp cho nhân viên đó. Khi đó, nên đặt "Yêu cầu đổi mật khẩu khi đăng nhập lần đầu" thành YES.
+
+## Trang tiếp theo
+- **Nếu mới bắt đầu, xem tiếp**: [Nhóm vai trò / Thiết lập quyền](/vi/role_group)
+- [Tổ chức](/vi/organization)  
 
 
 

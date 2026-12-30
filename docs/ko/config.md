@@ -16,7 +16,20 @@ EXMENT_FILTER_SEARCH_FULL=true
 
 ※"="의 앞뒤에는 공백을 넣지 마십시오.
 
-※설정 캐시가 있는 경우(초기 설정 또는 튜닝 화면, 또는 `php artisan config:cache`), ".env"를 수정한 뒤 `php artisan config:clear`(또는 `php artisan config:cache`)를 실행하십시오. 실행할 때까지 변경이 적용되지 않습니다. Exment 화면에서 ".env"를 쓴 경우에는 캐시가 자동으로 삭제됩니다. 자세한 내용은 [튜닝](/ko/tuning)을 참조하십시오.
+### 변경을 적용한다
+".env"를 수정한 뒤에는 Exment 폴더에서 다음 명령을 실행하여 설정 캐시를 다시 만드십시오. 실행할 때까지 변경이 적용되지 않습니다. 화면에서 설치한 사이트에는 처음부터 설정 캐시가 있을 수 있습니다.
+
+~~~
+cd (Exment 폴더)
+php artisan config:cache
+~~~
+
+- Linux에서는 웹 서버를 실행하는 사용자로 실행합니다. 사용자가 `apache`이면 `sudo -u apache php artisan config:cache`입니다.
+- Windows의 XAMPP인 경우에는 [설정 캐시 만들기(권장)](/ko/install_xampp)를 참조하십시오.
+- 설정 캐시를 사용하지 않는 사이트에서는 대신 `php artisan config:clear`를 실행합니다. 캐시를 삭제하는 명령입니다.
+- Exment 화면에서 ".env"를 쓴 경우에는 캐시가 자동으로 삭제되므로 이 단계는 필요하지 않습니다.
+
+자세한 내용은 [튜닝](/ko/tuning)을 참조하십시오.
 
 ## 설정값 목록
 

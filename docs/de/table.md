@@ -2,7 +2,7 @@
 In Exment verwalten Sie Daten in „benutzerdefinierten Tabellen“. Für alles, was Sie verwalten möchten, zum Beispiel Kunden, Angebote oder Aufgaben, legen Sie eine Tabelle an.  
 Diese Seite erklärt, wie Sie Tabellen anlegen, ändern und löschen, und die Einstellungen je Tabelle (Funktionen für die Daten, Berechtigungen usw.).
 
-- Wenn Sie zum ersten Mal eine Tabelle anlegen: Lesen Sie unten „Neu anlegen“ → „Die Einstellungsfelder im Einzelnen“ → „Speichern“.
+- Wenn Sie zum ersten Mal eine Tabelle anlegen: Folgen Sie unten dem [Beispiel: eine Kundentabelle anlegen](?id=example-customer-table). Die Reihenfolge der gesamten Einrichtung steht unter [Der Weg bis zum Arbeitsbeginn mit Exment](/de/start_flow).
 - Einstellungen, die mehrere Spalten nutzen, zum Beispiel die Prüfung auf Duplikate oder der Text der Suchvorschläge: Lesen Sie unten „Erweiterte Einstellungen“.
 
 <!-- mv:tables -->
@@ -13,6 +13,58 @@ So legen Sie eine Tabelle an, am Beispiel der Lieferanten.
 
 <small>Sprache: Englisch, Kokoro (synthetische Stimme), mit deutschen Untertiteln. Daten und Namen sind fiktiv.</small>
 <!-- /mv:tables -->
+
+<a id="example-customer-table"></a>
+
+## Beispiel: eine Kundentabelle anlegen
+In diesem Beispiel legen Sie die Tabelle „Kunden“ an und geben einen Datensatz ein.
+
+**1. Den Bildschirm zum Anlegen öffnen**
+
+Öffnen Sie im linken Menü „Einstellungen: Daten & Bildschirme“ → „Benutzerdefinierte Tabelle“ und klicken Sie oben rechts auf [Neu] (bei Websites, die seit einer älteren Version genutzt werden: „Administratoreinstellungen“ → „Benutzerdefinierte Tabelle“).
+
+**2. Die Namen eingeben**
+
+| Feld | Eingabe |
+| --- | --- |
+| Tabellenname (alphanumerisch) | `customer` (kann später nicht geändert werden) |
+| Anzeigename der Tabelle | `Kunden` |
+
+**3. Im Menü anzeigen und speichern**
+
+Gehen Sie auf der Seite nach unten, stellen Sie „Zum Menü hinzufügen“ auf YES und klicken Sie auf [Speichern]. Die anderen Felder können so bleiben.  
+Nach dem Speichern öffnet sich der Bildschirm „Einstellungen der benutzerdefinierten Spalten“.
+
+**4. Spalten hinzufügen**
+
+Fügen Sie oben rechts mit [Neu] die folgenden Spalten einzeln hinzu.  
+**Stellen Sie bei jeder Spalte „Zur Standardansicht hinzufügen“ auf YES** (am Anfang steht es auf NO). Damit erscheint die Spalte in der Datenliste. „Zum Standardformular hinzufügen“ steht schon auf YES und bleibt so.
+
+| Spaltenname<br>(alphanumerisch) | Anzeigename<br>der Spalte | Spaltentyp | Weitere Einstellungen |
+| --- | --- | --- | --- |
+| `customer_name` | Kundenname | Einzeiliger Text | „Erforderlich“, „Suchindex“ und „In Freitextsuche einbeziehen“ auf YES |
+| `tel` | Telefon | Einzeiliger Text | |
+| `owner` | Zuständig | Benutzer | „Suchindex“ und „Schaltfläche „Mir zuweisen“ anzeigen“ auf YES |
+
+- Suchindex: Spalten mit YES können Sie für die Suche sowie für Bedingungen und Sortierung von Ansichten verwenden.
+- In Freitextsuche einbeziehen: Spalten mit YES werden durchsucht, wenn Sie Text in die Suchleiste eingeben. Das Feld erscheint, wenn „Suchindex“ auf YES steht.
+
+**5. Einen Datensatz eingeben**
+
+Öffnen Sie im linken Menü „Kunden“ und klicken Sie oben rechts auf [Neu]. Geben Sie als Kundennamen „Beispielfirma“ und als Telefon „03-0000-0000“ ein, klicken Sie bei „Zuständig“ auf [Mir zuweisen] und dann auf [Speichern].  
+Wenn in der Liste eine Zeile mehr steht, sind Sie fertig.
+
+※ Wenn „Kunden“ nicht im linken Menü steht, laden Sie den Browser neu.
+
+**Wie es weitergeht**
+
+Gehen Sie mit der Tabelle „Kunden“ in dieser Reihenfolge weiter.
+
+1. Spaltentypen und Einstellungen kennenlernen: [Verwaltung der benutzerdefinierten Spalten](/de/column)
+2. Das Aussehen der Liste ändern: [Benutzerdefinierte Ansichten](/de/view)
+3. Gespeicherte Daten finden: [Suche](/de/search)
+4. Daten aus Excel oder CSV auf einmal einlesen: [Datenimport und -export](/de/data_import_export)
+5. Festlegen, wer die Tabelle nutzen darf: [Überblick über Rollen und Berechtigungen](/de/permission) → [Benutzer](/de/user) → [Rollengruppen](/de/role_group)
 
 ## Liste
 Klicken Sie im Menü auf „Benutzerdefinierte Tabelle“.  
@@ -141,8 +193,6 @@ Bei „200“ wird mit der 201. Aktualisierung der Eintrag der 1. Aktualisierung
 
 #### Alle Benutzer können anzeigen
 
-> Für einen Überblick über die Berechtigungen der Tabellen lesen Sie bitte zuerst die Seite [Überblick über Rollen und Berechtigungen in Exment](/de/permission).
-
 - Bei YES können alle Benutzer alle Daten dieser Tabelle anzeigen. Sie müssen dann keine Berechtigungen je Benutzer vergeben. Der Standardwert ist NO.  
 
 ※Bei der Installation von Exment steht nur bei der Tabelle „Information“ „Alle Benutzer können anzeigen“ von Anfang an auf YES. So können alle Benutzer die Informationen lesen.  
@@ -151,8 +201,6 @@ Bearbeiten können die Informationen dagegen nur Administratoren.
 ![Bildschirm der benutzerdefinierten Tabellen](../img/table/table_detail15.png)
 
 #### Alle Benutzer können referenzieren
-
-> Für einen Überblick über die Berechtigungen der Tabellen lesen Sie bitte zuerst die Seite [Überblick über Rollen und Berechtigungen in Exment](/de/permission).
 
 - Bei YES können alle Benutzer alle Daten dieser Tabelle referenzieren. Sie müssen dann keine Berechtigungen je Benutzer vergeben. Der Standardwert ist NO.  
 
@@ -164,8 +212,6 @@ Beispiel: Die Tabelle „Umsatzsteuer“ müssen allgemeine Benutzer nicht als L
 
 #### Mit Berechtigungen der übergeordneten Daten anzeigbar
 
-> Für einen Überblick über die Berechtigungen der Tabellen lesen Sie bitte zuerst die Seite [Überblick über Rollen und Berechtigungen in Exment](/de/permission).
-
 - Bei YES können die Daten mit den Berechtigungen der übergeordneten Daten (1:n) angezeigt werden. Sie brauchen aber für diese Tabelle selbst eine Berechtigung wie die Leseberechtigung der Zuständigen. Der Standardwert ist NO.  
 
 ※ Diese Option erscheint nur bei untergeordneten Tabellen einer 1:n-Relation.  
@@ -175,8 +221,6 @@ Beispiel: Die Tabelle „Umsatzsteuer“ müssen allgemeine Benutzer nicht als L
 ![Bildschirm der benutzerdefinierten Tabellen](../img/table/table_detail19.png)
 
 #### Bearbeitungsberechtigung für übergeordnete Daten erforderlich
-
-> Für einen Überblick über die Berechtigungen der Tabellen lesen Sie bitte zuerst die Seite [Überblick über Rollen und Berechtigungen in Exment](/de/permission).
 
 - Bei YES brauchen Sie zum Bearbeiten der Daten dieser Tabelle die Bearbeitungsberechtigung für die übergeordneten Daten (1:n). Der Standardwert ist YES.  
 
@@ -289,8 +333,7 @@ Wenn Felder nicht leer bleiben dürfen, machen Sie sie in den Einstellungen der 
 
 - Ein Größenvergleich bei anderen Spaltentypen ergibt immer true.
 
-- Wenn die Spaltentypen nicht zusammenpassen, ist kein Größenvergleich möglich (zum Beispiel „Ganzzahl“ und „Datum und Uhrzeit“). Eigentlich müsste das beim Speichern dieser Einstellung einen Fehler geben.  
-Derzeit wird das beim Speichern aber nicht geprüft. Wählen Sie 2 Spalten mit passenden Typen.
+- Wenn die Spaltentypen nicht zusammenpassen, ist kein Größenvergleich möglich (zum Beispiel „Ganzzahl“ und „Datum und Uhrzeit“). Beim Speichern dieser Einstellung erscheint kein Fehler. Wählen Sie deshalb 2 Spalten mit passenden Typen.
 
 #### Sonstiges
 - Für Vergleiche mit 3 oder mehr Spalten, Vergleiche mit besonderen Bedingungen, Vergleiche mit Werten anderer Tabellen usw. erstellen Sie eine [Validierung als Plugin](/de/plugin_quickstart_validate).
@@ -373,7 +416,9 @@ Der Benutzer oder die Organisation, mit denen die Daten geteilt werden.
 Sie wählen, ob mit Bearbeitungsberechtigung oder mit Leseberechtigung geteilt wird.
 
 
-#### Synchronisierung der Freigabe
+<a id="synchronisierung-der-freigabe"></a>
+
+#### Einstellungen für automatisches Teilen beim Aktualisieren synchronisieren
 In der Anfangseinstellung bleibt beim Auslöser „Aktualisiert“ die Freigabe für die vorher eingetragenen Benutzer und Organisationen bestehen, auch wenn Sie die Benutzer und Organisationen der Zielspalte ändern.  
 
 ![Bildschirm der benutzerdefinierten Tabellen](../img/table/table_extended_share5.png)
@@ -442,3 +487,6 @@ ${value:user_name}&lt;${value:email}&gt;
 
 #### Sonstiges
 - Wenn diese Einstellungen des Überschriftenformats gesetzt sind, sind die „Einstellungen der Überschriftenspalten“ unwirksam.
+
+## Nächste Seite
+- **Wenn Sie neu anfangen, weiter mit**: [Verwaltung der benutzerdefinierten Spalten](/de/column)

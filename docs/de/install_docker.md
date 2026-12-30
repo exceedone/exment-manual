@@ -138,8 +138,8 @@ docker ps
 
 - **Nach einem Neustart des Computers oder Servers startet Exment nicht von selbst.** Führen Sie im Ordner docker-exment den Befehl aus „2. Starten“ aus (zum Beispiel `make mysql-up`). Die Daten bleiben erhalten.
 
-### Ersteinrichtung von Exment
-- Öffnen Sie die folgende URL und führen Sie die Ersteinrichtung von Exment aus. (※Wenn Sie den Port des Webservers geändert haben, öffnen Sie sie mit diesem Port.)  
+### Installation von Exment
+- Öffnen Sie die folgende URL und installieren Sie Exment. (※Wenn Sie den Port des Webservers geändert haben, öffnen Sie sie mit diesem Port.)  
 http://localhost
 
 
@@ -158,6 +158,7 @@ Der Hostname ist `mysql` (der Name des Datenbank-Containers), nicht `127.0.0.1` 
 
 - Zum Bearbeiten von `exment-boilerplate/.env` brauchen Sie `sudo` (zum Beispiel `sudo vi exment-boilerplate/.env`), weil der Befehl zum Erstellen den Eigentümer der Dateien ändert.
 - Mit den ersten Einstellungen kommen keine E-Mails an. Richten Sie den Versand nach der Seite [Einstellungen für den E-Mail-Versand](/de/mailsend_setting) ein.
+- In dieser Docker-Umgebung läuft cron (führt Aufgaben zu festgelegten Zeiten aus) nicht. Wenn Sie Benachrichtigungen und automatische Sicherungen nutzen, richten Sie cron getrennt ein ([Aufgabenplan](/de/additional_task_schedule)).
 
 
 ## Mit dem Server verbinden

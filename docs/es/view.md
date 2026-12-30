@@ -2,6 +2,8 @@
 Una vista es la "forma de mostrar" la [pantalla de lista de datos](/es/data_grid). En cada vista se decide qué columnas se muestran, qué datos se filtran y en qué orden aparecen.  
 Esta página explica los tipos de vista, cómo crear una vista y sus opciones de configuración.
 
+> **Si empieza ahora**: el [ejemplo de más abajo](?id=example-customer-view) usa la tabla «Clientes» creada en la página anterior. Si todavía no la ha creado, vea primero [Ejemplo: crear una tabla de clientes](/es/table?id=example-customer-table).
+
 El flujo de configuración es el siguiente.
 
 1. Abrir la lista de vistas ("Abrir la página")  
@@ -71,7 +73,7 @@ Es una vista que se usa solo para filtrar. Se usa en las condiciones de una [not
 ## Abrir la página
 - En la lista de tablas personalizadas, marque una sola tabla (la que quiere configurar) y haga clic en "Configuración detallada de la tabla", arriba a la derecha.  
 ![Pantalla de vista personalizada](../ja/img/view/view_grid3.png)  
-- O bien elija en el menú la tabla que quiere configurar y, del mismo modo, haga clic en "Configuración detallada de la tabla", arriba a la derecha.  
+- O bien elija en el menú la tabla que quiere configurar y, del mismo modo, haga clic en "Configuración detallada de la tabla" (icono del engranaje), arriba a la derecha.  
 Nota: Esa tabla debe estar añadida al menú de antemano.  
 ![Pantalla de vista personalizada](../ja/img/view/view_grid4.png)  
 - En la pantalla de configuración detallada de la tabla, haga clic en el icono de configuración de vistas.  
@@ -152,6 +154,7 @@ Añade una columna nueva a la vista.
 
 #### Filtro de la vista
 Son las condiciones para filtrar los datos que se muestran en la vista.  
+Nota: si la columna que quiere usar no aparece en "Elemento de condición", ponga en YES el [índice de búsqueda](/es/column?id=Índice-de-búsqueda-1) de esa columna.  
 Añada condiciones cuando quiera filtrar, por ejemplo, "mostrar solo lo que está dentro de un periodo" o "mostrar solo lo que tiene un estado concreto".  
 Nota: Aparte de esta configuración, se aplica un filtro para mostrar solo los datos sobre los que el usuario con sesión iniciada tiene permiso. Los datos sin permiso no aparecen, sea cual sea esta configuración.
 ![Pantalla de vista personalizada](../img/view/view_filter.png)
@@ -203,7 +206,8 @@ El dato aparece en la vista cuando su valor es el usuario con sesión iniciada.
 El dato aparece en la vista cuando su valor no es el usuario con sesión iniciada.  
 
 #### Ordenar datos
-Configura la ordenación (orden de visualización) de los datos de la vista.
+Configura la ordenación (orden de visualización) de los datos de la vista.  
+Nota: si la columna que quiere usar no aparece en "Columna de destino", ponga en YES el [índice de búsqueda](/es/column?id=Índice-de-búsqueda-1) de esa columna.  
 ![Ordenar datos](../img/view/view_sort_order.png)
  
 ##### Columna de destino  
@@ -436,19 +440,19 @@ Así se puede comprobar el aspecto antes de guardar la configuración.
 - Las filas de "Seleccionar columnas de la vista", "Filtro de la vista" y "Ordenar datos" que no tienen elegida la columna de destino o la condición no se reflejan en la vista previa. En ese caso, la pantalla de vista previa muestra un mensaje que indica que ○ fila(s) se omiten en esta vista previa porque aún no se ha elegido su columna de destino o su condición de filtro.
 
 ## Editar
-Para editar una vista, haga clic en el enlace [Editar] de su fila.  
+Para editar una vista, haga clic en el icono [Editar] (un lápiz) de su fila.  
 ![Pantalla de vista personalizada](../img/view/view_edit.png)
 
 ## Eliminar
-Para eliminar una vista, haga clic en el enlace [Eliminar] de su fila.  
+Para eliminar una vista, haga clic en el icono [Eliminar] (una papelera) de su fila.  
 ![Pantalla de vista personalizada](../img/view/view_delete.png)
 
 ## Duplicar una vista personalizada
-Al hacer clic en el enlace [Copia de esta vista], se crea una vista con la misma configuración y solo el nombre visible de la vista en blanco.
+Al hacer clic en el icono [Copia de esta vista] (el nombre aparece al pasar el ratón por encima), se crea una vista con la misma configuración y solo el nombre visible de la vista en blanco.
 ![Pantalla de vista personalizada](../img/view/view_duplicate.png)
 
 ## Mostrar la lista de datos
-Al hacer clic en el botón [Mostrar la lista de datos con esta vista], aparece la lista de datos con la configuración de esa vista.
+Al hacer clic en el icono [Mostrar la lista de datos con esta vista] (el nombre aparece al pasar el ratón por encima), aparece la lista de datos con la configuración de esa vista.
 ![Pantalla de vista personalizada](../img/view/view_list.png)
 
 ## Compartir una vista personalizada
@@ -466,3 +470,20 @@ Nota: Este botón no aparece al crear una vista nueva.
 
 3. Añada los usuarios u organizaciones con los que quiere compartir y haga clic en "Enviar". Con esto queda compartida.  
 ![Pantalla de datos](../img/view/view_share3.png)
+
+<a id="example-customer-view"></a>
+
+## Ejemplo: ver solo los clientes de los que soy responsable
+En la tabla «Clientes» del [Ejemplo: crear una tabla de clientes](/es/table?id=example-customer-table), cree una vista que muestre solo sus propios clientes, ordenados por el nombre del cliente.
+
+1. Compruebe que el [índice de búsqueda](/es/column?id=Índice-de-búsqueda-1) de las columnas "Nombre del cliente" y "Responsable" está en YES (se usan en la condición y en el orden).
+2. En la lista de vistas de "Clientes", haga clic en [Nuevo] → "Crear vista".
+3. En "Nombre visible de la vista", escriba "Mis clientes".
+4. En "Seleccionar columnas de la vista", añada Nombre del cliente, Teléfono y Responsable.
+5. En "Filtro de la vista", añada el elemento de condición "Responsable" con la condición "Coincide con el usuario con acceso".
+6. En "Ordenar datos", añada la columna de destino "Nombre del cliente" y "Ascendente".
+7. Compruebe el aspecto con [Vista previa], arriba a la derecha, y después haga clic en [Guardar].
+8. En la lista de datos, cambie arriba a la derecha a la vista "Mis clientes". Aparecen solo los clientes en los que usted es el responsable.
+
+## Página siguiente
+- **Si empieza ahora, siga con**: [Búsqueda](/es/search)

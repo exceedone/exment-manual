@@ -21,7 +21,7 @@ Môi trường hoạt động và thiết lập chi tiết vui lòng xem [Thiế
 |---|---|
 | Thử trên máy tính của mình | [XAMPP (Windows)](/vi/install_xampp), [XAMPP (Mac)](/vi/install_xampp_mac) |
 | Máy chủ thuê (Xserver, v.v.) | [Cài đặt dễ dàng (máy chủ thuê)](/vi/install_rental_easy)・[Máy chủ thuê (SSH)](/vi/install_rental) |
-| Máy chủ Linux | [Linux](/vi/install_linux) |
+| Máy chủ Linux | [Linux (các bước chi tiết)](/vi/install_centos_stream), [Linux (các bước ngắn gọn)](/vi/install_linux) |
 | Đám mây | [AWS](/vi/install_aws), [AWS (1 máy)](/vi/install_aws_single) |
 | Docker | [Docker](/vi/install_docker) |
 | Máy chủ Windows | [IIS](/vi/install_iis) |

@@ -19,7 +19,7 @@ Web サーバーを 2 台以上にして、1 台が停止しても利用を続�
 <div class="dg-arrow down" aria-hidden="true"></div>
 <div class="dg-row">
 <div class="dg-node c-blue main"><i class="dg-i i-server"></i><div class="dg-t"><b>Web サーバー 1</b><small>Exment</small></div></div>
-<div class="dg-node c-blue main"><i class="dg-i i-server"></i><div class="dg-t"><b>Web サーバー 2</b><small>Exment（同じ版・同じ .env）</small></div></div>
+<div class="dg-node c-blue main"><i class="dg-i i-server"></i><div class="dg-t"><b>Web サーバー 2</b><small>Exment（同じバージョン・同じ .env）</small></div></div>
 </div>
 <div class="dg-arrow down" aria-hidden="true"></div>
 <div class="dg-row">
@@ -73,7 +73,10 @@ EXMENT_DRIVER_TEMPLATE=s3 #テンプレートの置き場所
 AWS_ACCESS_KEY_ID=XXXXXX #AWSのS3のアクセスキー
 AWS_SECRET_ACCESS_KEY=XXXXXX #AWSのS3のシークレットキー
 AWS_DEFAULT_REGION=ap-northeast-1 #AWSのS3のリージョン
-AWS_BUCKET=XXXXXX #AWSのS3のバケット名
+AWS_BUCKET_EXMENT=XXXXXX #添付ファイル用のバケット名
+AWS_BUCKET_BACKUP=XXXXXX #バックアップ用のバケット名
+AWS_BUCKET_PLUGIN=XXXXXX #プラグイン用のバケット名
+AWS_BUCKET_TEMPLATE=XXXXXX #テンプレート用のバケット名
 
 ###セッション管理
 SESSION_DRIVER=redis #redisに書き換え

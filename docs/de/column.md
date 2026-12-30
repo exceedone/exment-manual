@@ -5,6 +5,8 @@ Auf dieser Seite legen Sie die Spalten einer benutzerdefinierten Tabelle („ben
 - Welche Spaltentypen es gibt: Lesen Sie unten „Spaltentyp“.
 - Erklärung der einzelnen Felder: Lesen Sie unten „Die Eingabefelder im Einzelnen (gemeinsam)“ und „Die Eingabefelder im Einzelnen (je Spaltentyp)“.  
 
+> **Wenn Sie neu anfangen**: Das [Beispiel weiter unten](?id=example-status-column) verwendet die Tabelle „Kunden“ von der vorigen Seite. Wenn Sie sie noch nicht angelegt haben, lesen Sie zuerst [Beispiel: eine Kundentabelle anlegen](/de/table?id=example-customer-table).
+
 <!-- mv:columns -->
 **Als Video ansehen (51 Sekunden)**  
 Die Kundentabelle bekommt eine Spalte mit Auswahl.
@@ -17,7 +19,7 @@ Die Kundentabelle bekommt eine Spalte mit Auswahl.
 ## Einstellungsbildschirm
 - Kreuzen Sie in der Liste der benutzerdefinierten Tabellen genau 1 Tabelle an, die Sie einstellen möchten, und klicken Sie oben rechts auf „Tabellen-Detaileinstellungen“.  
 ![Bildschirm der benutzerdefinierten Spalten](../ja/img/column/column_grid4.png)
-- Oder wählen Sie die Tabelle im Menü und klicken Sie ebenso oben rechts auf „Tabellen-Detaileinstellungen“.  
+- Oder wählen Sie die Tabelle im Menü und klicken Sie ebenso oben rechts auf „Tabellen-Detaileinstellungen“ (Zahnradsymbol).  
 ※Dafür muss die Tabelle vorher im Menü eingerichtet sein.  
 ![Bildschirm der benutzerdefinierten Spalten](../ja/img/column/column_grid5.png)
 - Klicken Sie im erscheinenden Bildschirm der Tabellen-Detaileinstellungen auf das Symbol der benutzerdefinierten Spalten.
@@ -35,8 +37,19 @@ Die Kundentabelle bekommt eine Spalte mit Auswahl.
 ## Speichern
 Wenn Sie die Einstellungen eingegeben haben, klicken Sie auf [Speichern].
 
+<a id="example-status-column"></a>
+
+## Beispiel: eine Spalte „Status“ hinzufügen
+Dieses Beispiel fügt der Tabelle „Kunden“ eine Spalte hinzu, in der man aus festen Werten wählt. Die Beispiele auf den späteren Seiten verwenden diese Spalte nicht. Sie können dieses Beispiel überspringen.
+
+1. Klicken Sie in der Datenliste von „Kunden“ oben rechts auf das Zahnradsymbol („Tabellen-Detaileinstellungen“) und wählen Sie „Spalteneinstellungen“.
+2. Klicken Sie oben rechts auf [Neu].
+3. Geben Sie bei „Spaltenname (alphanumerisch)“ `status` und bei „Anzeigename der Spalte“ „Status“ ein. Wählen Sie bei „Spaltentyp“ „Auswahl (feste Werte)“.
+4. Geben Sie bei „Auswahloptionen“ „Offen“, „In Arbeit“ und „Erledigt“ ein, je 1 Wert pro Zeile.
+5. Stellen Sie „Suchindex“ und „Zur Standardansicht hinzufügen“ auf YES und klicken Sie auf [Speichern].
+
 ## Bearbeiten
-Wenn Sie eine Spalte ändern möchten, klicken Sie in ihrer Zeile auf den Link [Bearbeiten].  
+Wenn Sie eine Spalte ändern möchten, klicken Sie in ihrer Zeile auf das Symbol [Bearbeiten] (Stift).  
 ![Bildschirm der benutzerdefinierten Spalten](../img/column/column_edit.png)
 
 ## Löschen
@@ -44,7 +57,7 @@ Wenn Sie eine Spalte ändern möchten, klicken Sie in ihrer Zeile auf den Link [
 
 Speichern Sie vor dem Löschen die Daten per [Export](/de/data_import_export) und legen Sie eine [Sicherung](/de/backup) an. Prüfen Sie auch, ob die Spalte in Berechnungsformeln, Benachrichtigungen usw. verwendet wird.
 
-Wenn Sie eine Spalte löschen möchten, klicken Sie in ihrer Zeile auf den Link [Löschen].  
+Wenn Sie eine Spalte löschen möchten, klicken Sie in ihrer Zeile auf das Symbol [Löschen] (Papierkorb).  
 ![Bildschirm der benutzerdefinierten Spalten](../img/column/column_delete.png)
 **<span style="color: red; ">※Spalten, die vom System installiert wurden, lassen sich aber nicht löschen.</span>**
 
@@ -285,7 +298,7 @@ Wählen Sie YES, wenn bei Bildern und Dateien oder bei Feldern der Auswahltypen 
 ## Regeln für das Format der automatischen Nummerierung
 Wenn der Spaltentyp „Automatische Nummerierung“ und die Art der Nummerierung (Automatische Nummerierung) „Format“ ist, werden Nummern automatisch nach einer Regel vergeben, die Sie selbst festlegen.  
 
-Die einstellbaren Parametervariablen stehen auf der folgenden Seite.  
+(Für Fortgeschrittene) Die Parametervariablen für das Format (Zeichen, die zum Beispiel durch das Datum oder eine Nummer ersetzt werden) stehen auf der folgenden Seite.  
 [Parametervariablen](/de/params)
 
 ## Suchindex
@@ -350,7 +363,7 @@ Führen Sie auch den Befehl `rotate` im [Wartungsmodus](/de/maintenance) aus, w�
 > Diese Einstellung wurde in v1.3.0 in die [erweiterten Einstellungen der benutzerdefinierten Tabelle](/de/table) verlegt.
 
 ## Regulärer Ausdruck
-> Diese Einstellung erscheint nur, wenn der [Expertenmodus](/de/additional_expert) aktiviert ist.
+> (Für Fortgeschrittene) Diese Einstellung erscheint nur, wenn der [Expertenmodus](/de/additional_expert) aktiviert ist.
 
 Beim Spaltentyp „Einzeiliger Text“ lässt sich die Eingabe mit einem regulären Ausdruck prüfen.  
 
@@ -461,3 +474,6 @@ Dann bleibt das Ergebnisfeld leer.
 ### Sonstiges
 Die Logik der Berechnungsformeln gilt für die Dateneingabe am Bildschirm.  
 Für das Anlegen von Daten über Funktionen wie API und Plugins gilt sie derzeit nicht. Wir bitten um Ihr Verständnis.
+
+## Nächste Seite
+- **Wenn Sie neu anfangen, weiter mit**: [Daten](/de/data)
