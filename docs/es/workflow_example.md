@@ -19,7 +19,7 @@ En todos los ejemplos, después de introducir y guardar hasta el Step2, haga lo 
 
 Cómo configurar un flujo sencillo en el que se solicita un dato y se aprueba o se rechaza.  
 
-![Pantalla del flujo de trabajo](../img/workflow/workflow1.png)  
+![Si se aprueba, la solicitud queda completada; si se rechaza, vuelve a "Sin realizar"](img/workflow/fig-example1.webp)  
 - El usuario hace la solicitud al grupo de administración
 - El grupo de administración aprueba la solicitud, o la rechaza
 - Un dato aprobado ya no se puede modificar después
@@ -90,7 +90,7 @@ Configuración de opciones > Acción especial: marcado
 
 Cómo configurar el flujo cuando la acción y el responsable se separan según el importe del dato solicitado.    
 
-![Pantalla del flujo de trabajo](../img/workflow/workflow_example2_0.png)
+![Desde 100,000 yenes va al director; por debajo, al jefe de sección. Si se rechaza, vuelve a "Sin realizar"](img/workflow/fig-example2.webp)
   
 - El usuario solicita un gasto
 - Si el "Importe" del dato solicitado es de 100,000 yenes o más, se asigna automáticamente al director, y si es de menos de 100,000 yenes, al jefe de sección
@@ -195,7 +195,7 @@ Configuración de opciones > Acción especial: marcado
 
 Cómo configurar el flujo "Sin solicitar → Revisión 1 → Revisión 2 → Completado". Los usuarios ejecutores de las acciones se obtienen "de la información del primer usuario ejecutor".   
 
-![Pantalla del flujo de trabajo](../ja/img/workflow/workflow_example4_1.png)
+![La Revisión 1 la ejecuta el superior 1 del solicitante, y la Revisión 2, el superior 2](img/workflow/fig-example4.webp)
   
 - La acción "Revisión 1" la puede ejecutar el usuario puesto en la columna "Superior 1" del solicitante (el primer usuario ejecutor del flujo)
 - La acción "Revisión 2" la puede ejecutar el usuario puesto en la columna "Superior 2" del solicitante (el primer usuario ejecutor del flujo)
@@ -225,7 +225,7 @@ Después, edite la información de cada usuario y registre los elementos de las 
 
 ※Si en el usuario "Usuario ejecutor" los datos están registrados como arriba, el flujo de trabajo se ejecuta de la siguiente manera.
 
-![Pantalla del flujo de trabajo](../ja/img/workflow/workflow_example4_7.png)  
+![La Revisión 1 la ejecuta el jefe de sección (superior 1), y la Revisión 2, el director (superior 2)](img/workflow/fig-example4-run.webp)  
 
 ### Step1.Configuración de estados
 
@@ -297,7 +297,7 @@ Configuración de opciones > Acción especial: sin marcar
 
 Cómo configurar el flujo "Sin solicitar → Revisión 1 → Revisión 2 → Completado". Los usuarios ejecutores de las acciones se obtienen con "Obtener de la información del usuario ejecutor".   
 
-![Pantalla del flujo de trabajo](../ja/img/workflow/workflow_example5_1.png)
+![La Revisión 1 la ejecuta el superior del solicitante, y la Revisión 2, el superior de esa persona](img/workflow/fig-example5.webp)
   
 - La acción "Revisión 1" la puede ejecutar el usuario puesto en la columna "Superior" del solicitante (el primer usuario ejecutor del flujo)
 - La acción "Revisión 2" la puede ejecutar el usuario puesto en la columna "Superior" del usuario que ejecutó la acción "Revisión 1"
@@ -328,7 +328,7 @@ Además, deje los datos del usuario "Jefe de equipo" como sigue.
 
 ※Si los datos están registrados como arriba, el flujo de trabajo se ejecuta de la siguiente manera.
 
-![Pantalla del flujo de trabajo](../ja/img/workflow/workflow_example5_7.png)  
+![La Revisión 1 la ejecuta el jefe de equipo (superior del usuario ejecutor), y la Revisión 2, el presidente (superior del jefe de equipo)](img/workflow/fig-example5-run.webp)  
 
 ### Step1.Configuración de estados
 
@@ -403,7 +403,7 @@ Configuración de opciones > Acción especial: sin marcar
 
 Cómo configurar el flujo cuando quiere bloquear un dato concreto (que no se pueda editar ni eliminar).  
 
-![Pantalla del flujo de trabajo](../img/workflow/workflow3.png)  
+![El creador bloquea el dato con "Bloquear" y lo devuelve a "Sin realizar" con "Desbloquear"](img/workflow/fig-lock.webp)  
 - El creador bloquea o desbloquea el dato
 - Un dato bloqueado no se puede modificar hasta que se desbloquea
 

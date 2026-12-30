@@ -14,12 +14,17 @@ The flow of the settings is as follows.
 
 Note: statuses and actions can also be created and edited directly on the flow chart. See [Flow designer](/workflow_design) for details.
 
+**Watch the video (67 seconds)**  
+An expense request as the example: the steps to build a workflow.
+
+<video class="mv" muted playsinline controls preload="none" poster="/media/howto/workflow-make_en.webp" width="1280" height="720" aria-label="How to build a workflow" style="max-width:100%;height:auto"><source src="/media/howto/workflow-make_en.mp4" type="video/mp4"><track kind="captions" srclang="en" label="English" src="/docs/media/howto/workflow-make_en.vtt"></video>
+
 ## What is a workflow?
 A workflow is "the flow of a series of exchanges in a business task".  
 Many tasks have a flow of "who starts it, who judges and processes it, and how it is completed".  
 When you set a workflow in Exment, you can execute a flow such as the following.
 
-![Workflow screen](img/workflow/workflow1.png)  
+![A request goes to the administration department. Approved, it is completed; rejected, it returns to Not applied](img/workflow/fig-flow.webp)  
 - A user applies to the administration department for expenses
 - The administration department approves the expense application, or rejects it
 - The data of approved expenses cannot be modified afterwards
@@ -41,7 +46,7 @@ Drawn with statuses (boxes) and actions (arrows), it looks like this.
 ## Glossary
 The terms used in the workflow of Exment.
 
-![Workflow screen](img/workflow/workflow2.png)  
+![Platforms are statuses and arrows are actions. The person on Applying is the working user](img/workflow/fig-terms.webp)  
 
 ##### Workflow  
 The whole flow of a task, such as application and approval.
@@ -62,6 +67,8 @@ The user whose turn it is to execute the next action.
 The system administrator clicks "Settings: Data & Screens" ("Admin Setting" on sites used since older versions) → "Workflow" in the menu.  
 A list of the saved workflows is displayed.
 
+
+![The list of saved workflows](img/workflow/workflow1.png)
 
 ## Create New
 
@@ -159,15 +166,20 @@ There are three ways to choose.
 
 Note: the first action (the one that leaves the start status, such as "Apply") can only use "Set in advance". Before the first action there is no "previous action" whose user could choose.
 
+**Watch the video (56 seconds)**  
+The three ways to decide who approves, and when to use each one.
+
+<video class="mv" muted playsinline controls preload="none" poster="/media/howto/workflow-approver_en.webp" width="1280" height="720" aria-label="Three ways to decide who approves" style="max-width:100%;height:auto"><source src="/media/howto/workflow-approver_en.mp4" type="video/mp4"><track kind="captions" srclang="en" label="English" src="/docs/media/howto/workflow-approver_en.vtt"></video>
+
 ##### Executable user: Selected by the user who executed the previous action
 The user who executes the action chooses, each time, which user or organization it goes to.
   
-![Workflow screen](ja/img/workflow/workflow_action8.png)
+![The executor chooses the user each time](img/workflow/fig-user-select.webp)
 
 ##### Executable user: Set in advance
 The administrator decides beforehand which user or organization it goes to. The flow proceeds as set.
   
-![Workflow screen](ja/img/workflow/workflow_action9.png)
+![The order is set in advance: the administration department, then the general manager](img/workflow/fig-user-preset.webp)
 
 **■ Setting items**
 
@@ -190,7 +202,7 @@ The destination is decided from the information of the user who executes the wor
 - Example 1: when the superior of User A is "General manager X", the action goes to General manager X
 - Example 2: when the superiors of User B are "General manager Y" and "General manager Z", the action goes to General managers Y and Z
   
-![Workflow screen](ja/img/workflow/workflow_action10.png)
+![The superior of User A is General manager X; the superiors of User B are General managers Y and Z](img/workflow/fig-user-info.webp)
 
 Note: for this function, the system administrator must add columns of the custom column type "User" or "Organization" to the "User" table beforehand. Also, "Index Enabled" must be YES for these columns.
 

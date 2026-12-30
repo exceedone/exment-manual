@@ -19,7 +19,7 @@ Führen Sie bei jedem Beispiel nach der Eingabe und dem Speichern von Schritt 2 
 
 So richten Sie einen einfachen Ablauf ein: Daten beantragen und genehmigen oder ablehnen.  
 
-![Workflow-Seite](../img/workflow/workflow1.png)  
+![Nach der Genehmigung ist der Antrag abgeschlossen, nach einer Ablehnung wieder „Nicht ausgeführt“](img/workflow/fig-example1.webp)  
 - Der Benutzer stellt bei der Verwaltungsgruppe einen Antrag
 - Die Verwaltungsgruppe genehmigt den Antrag oder lehnt ihn ab
 - Genehmigte Daten können danach nicht mehr geändert werden
@@ -90,7 +90,7 @@ Optionseinstellungen > Sonderaktion: Häkchen gesetzt
 
 So richten Sie es ein, wenn Aktion und Verantwortlicher vom Betrag der beantragten Daten abhängen sollen.    
 
-![Workflow-Seite](../img/workflow/workflow_example2_0.png)
+![Ab 100.000 Yen geht der Antrag an den Bereichsleiter, darunter an den Abteilungsleiter. Bei Ablehnung geht er zurück](img/workflow/fig-example2.webp)
   
 - Der Benutzer beantragt Spesen
 - Wenn der „Betrag“ der Antragsdaten 100.000 Yen oder mehr beträgt, geht der Antrag automatisch an den Bereichsleiter, unter 100.000 Yen an den Abteilungsleiter
@@ -195,7 +195,7 @@ Optionseinstellungen > Sonderaktion: Häkchen gesetzt
 
 So richten Sie den Ablauf „Nicht beantragt → Prüfung 1 → Prüfung 2 → Abgeschlossen“ ein. Die ausführenden Benutzer der Aktionen werden „aus Informationen des ersten ausführenden Benutzers ermittelt“.   
 
-![Workflow-Seite](../ja/img/workflow/workflow_example4_1.png)
+![Prüfung 1 führt der Vorgesetzte 1 des Antragstellers aus, Prüfung 2 der Vorgesetzte 2](img/workflow/fig-example4.webp)
   
 - Die Aktion „Prüfung 1“ kann der Benutzer ausführen, der beim Antragsteller (dem ersten ausführenden Benutzer des Ablaufs) in der Spalte „Vorgesetzter 1“ steht
 - Die Aktion „Prüfung 2“ kann der Benutzer ausführen, der beim Antragsteller (dem ersten ausführenden Benutzer des Ablaufs) in der Spalte „Vorgesetzter 2“ steht
@@ -225,7 +225,7 @@ Bearbeiten Sie danach die Daten der einzelnen Benutzer und tragen Sie die Spalte
 
 ※ Wenn beim Benutzer „Ausführender Benutzer“ die Daten wie oben eingetragen sind, läuft der Workflow wie folgt ab.
 
-![Workflow-Seite](../ja/img/workflow/workflow_example4_7.png)  
+![Prüfung 1 führt der Abteilungsleiter (Vorgesetzter 1) aus, Prüfung 2 der Bereichsleiter (Vorgesetzter 2)](img/workflow/fig-example4-run.webp)  
 
 ### Schritt 1: Statuseinstellungen
 
@@ -297,7 +297,7 @@ Optionseinstellungen > Sonderaktion: kein Häkchen
 
 So richten Sie den Ablauf „Nicht beantragt → Prüfung 1 → Prüfung 2 → Abgeschlossen“ ein. Die ausführenden Benutzer der Aktionen werden „aus Informationen des ausführenden Benutzers ermittelt“.   
 
-![Workflow-Seite](../ja/img/workflow/workflow_example5_1.png)
+![Prüfung 1 führt der Vorgesetzte des Antragstellers aus, Prüfung 2 dessen Vorgesetzter](img/workflow/fig-example5.webp)
   
 - Die Aktion „Prüfung 1“ kann der Benutzer ausführen, der beim Antragsteller (dem ersten ausführenden Benutzer des Ablaufs) in der Spalte „Vorgesetzter“ steht
 - Die Aktion „Prüfung 2“ kann der Benutzer ausführen, der bei dem Benutzer, der die Aktion „Prüfung 1“ ausgeführt hat, in der Spalte „Vorgesetzter“ steht
@@ -328,7 +328,7 @@ Stellen Sie außerdem die Daten des Benutzers „Gruppenleiter“ wie folgt ein.
 
 ※ Wenn die Daten wie oben eingetragen sind, läuft der Workflow wie folgt ab.
 
-![Workflow-Seite](../ja/img/workflow/workflow_example5_7.png)  
+![Prüfung 1 führt der Gruppenleiter (Vorgesetzter des ausführenden Benutzers) aus, Prüfung 2 der Präsident (Vorgesetzter des Gruppenleiters)](img/workflow/fig-example5-run.webp)  
 
 ### Schritt 1: Statuseinstellungen
 
@@ -403,7 +403,7 @@ Optionseinstellungen > Sonderaktion: kein Häkchen
 
 So richten Sie es ein, wenn bestimmte Daten gesperrt werden sollen (nicht bearbeitbar, nicht löschbar).  
 
-![Workflow-Seite](../img/workflow/workflow3.png)  
+![Der Ersteller sperrt die Daten mit „Sperren“ und hebt die Sperre mit „Sperre aufheben“ auf](img/workflow/fig-lock.webp)  
 - Der Ersteller sperrt die Daten oder hebt die Sperre auf
 - Gesperrte Daten können nicht geändert werden, bis die Sperre aufgehoben ist
 

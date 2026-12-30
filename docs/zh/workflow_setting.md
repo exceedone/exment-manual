@@ -11,12 +11,17 @@
 
 ※状态和操作也可以直接在流程图上创建和编辑。详情请参阅[流程设计器](/zh/workflow_design)。
 
+**观看视频（67秒）**  
+以经费申请为例，了解创建工作流的步骤。
+
+<video class="mv" muted playsinline controls preload="none" poster="/media/howto/workflow-make_en.webp" width="1280" height="720" aria-label="工作流的创建方法" style="max-width:100%;height:auto"><source src="/media/howto/workflow-make_x.mp4" type="video/mp4"><track kind="captions" srclang="zh" label="简体中文" src="/docs/media/howto/workflow-make_zh.vtt" default></video>
+
 ## 什么是工作流
 工作流是指“业务中一连串往来的流程”。  
 很多业务都有“由谁开始、由谁判断或处理、怎样完成”这样的流程。  
 在 Exment 中设置工作流后，就可以执行例如下面这样的流程。
 
-![工作流画面](../img/workflow/workflow1.png)  
+![申请会送到管理部，批准后完成；驳回则回到未申请](img/workflow/fig-flow.webp)  
 - 用户向管理部申请经费
 - 管理部批准经费申请，或者驳回
 - 已批准的经费，之后不能再修改数据
@@ -25,7 +30,7 @@
 ## 术语表
 这里是 Exment 的工作流中使用的术语。
 
-![工作流画面](../img/workflow/workflow2.png)  
+![台子表示状态，箭头表示操作。站在“申请中”上的人是处理用户](img/workflow/fig-terms.webp)  
 
 ##### 工作流  
 表示申请、批准等整个业务流程。  
@@ -46,6 +51,8 @@
 由系统管理员点击菜单的“管理员设置 > 工作流”。  
 画面上会显示已保存的工作流列表。
 
+
+![已保存的工作流列表](../img/workflow/workflow1.png)
 
 ## 新建
 
@@ -123,15 +130,20 @@
 选择可以执行这个操作的用户、组织等。点击［更改］按钮来更改设置。
 ![工作流画面](../img/workflow/workflow_action4.png)  
 
+**观看视频（56秒）**  
+了解决定由谁批准的 3 种方法，以及各在什么时候使用。
+
+<video class="mv" muted playsinline controls preload="none" poster="/media/howto/workflow-approver_en.webp" width="1280" height="720" aria-label="决定由谁批准的 3 种方法" style="max-width:100%;height:auto"><source src="/media/howto/workflow-approver_x.mp4" type="video/mp4"><track kind="captions" srclang="zh" label="简体中文" src="/docs/media/howto/workflow-approver_zh.vtt" default></video>
+
 ##### 可执行用户：由上一操作的执行用户选择
 由执行操作的用户每次选择发给哪个用户或组织。  
   
-![工作流画面](../ja/img/workflow/workflow_action8.png)
+![由执行者每次选择发给哪个用户](img/workflow/fig-user-select.webp)
 
 ##### 可执行用户：预先设置
 发给哪个用户或组织，由管理员事先决定。流程按这个设置进行。  
   
-![工作流画面](../ja/img/workflow/workflow_action9.png)
+![发送顺序已预先设置：先管理部，后部长](img/workflow/fig-user-preset.webp)
 
 **■设置项目**
 
@@ -154,7 +166,7 @@
 - 例1：用户A的上级是“部长X”时，向部长X执行操作
 - 例2：用户B的上级是“部长Y”“部长Z”时，向部长Y、部长Z执行操作
   
-![工作流画面](../ja/img/workflow/workflow_action10.png)
+![用户A的上级是部长X，用户B的上级是部长Y和部长Z](img/workflow/fig-user-info.webp)
 
 ※要实现这个功能，系统管理员需要事先在“用户”表中添加自定义列类型为“用户”“组织”的列。另外，这些列的“搜索索引”需要设为 YES。
 

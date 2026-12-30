@@ -11,12 +11,17 @@
 
 ※상태와 액션은 플로 그림 위에서 직접 만들고 편집할 수도 있습니다. 자세한 내용은 [플로 디자이너](/ko/workflow_design)를 참조하십시오.
 
+**동영상으로 보기(67초)**  
+경비 신청을 예로, 워크플로를 만드는 순서를 알 수 있습니다.
+
+<video class="mv" muted playsinline controls preload="none" poster="/media/howto/workflow-make_en.webp" width="1280" height="720" aria-label="워크플로를 만드는 방법" style="max-width:100%;height:auto"><source src="/media/howto/workflow-make_x.mp4" type="video/mp4"><track kind="captions" srclang="ko" label="한국어" src="/docs/media/howto/workflow-make_ko.vtt" default></video>
+
 ## 워크플로란
 워크플로란 "업무에서 주고받는 일련의 흐름"을 말합니다.  
 많은 업무에는 "누가 시작하고, 누가 판단이나 처리를 하고, 어떻게 완료하는가"라는 흐름이 있습니다.  
 Exment에서 워크플로를 설정하면, 예를 들어 다음과 같은 흐름을 실행할 수 있습니다.
 
-![워크플로 화면](../img/workflow/workflow1.png)  
+![신청하면 관리부에 전달되고, 승인되면 완료. 반려되면 미신청으로 돌아간다](img/workflow/fig-flow.webp)  
 - 사용자는 관리부에 경비를 신청한다
 - 관리부는 경비 신청을 승인한다. 또는 반려한다
 - 승인된 경비는 그 뒤로 데이터를 수정할 수 없다
@@ -25,7 +30,7 @@ Exment에서 워크플로를 설정하면, 예를 들어 다음과 같은 흐름
 ## 용어집
 Exment의 워크플로에서 쓰는 용어입니다.
 
-![워크플로 화면](../img/workflow/workflow2.png)  
+![받침대는 상태, 화살표는 액션. 신청 중에 있는 사람이 작업 사용자](img/workflow/fig-terms.webp)  
 
 ##### 워크플로  
 신청이나 승인 등, 업무의 흐름 전체를 나타냅니다.  
@@ -46,6 +51,8 @@ Exment의 워크플로에서 쓰는 용어입니다.
 시스템 관리자가 메뉴의 "관리자 설정 > 워크플로"를 클릭합니다.  
 저장되어 있는 워크플로의 목록이 표시됩니다.
 
+
+![저장되어 있는 워크플로의 목록](../img/workflow/workflow1.png)
 
 ## 새로 만들기
 
@@ -123,15 +130,20 @@ Exment의 워크플로에서 쓰는 용어입니다.
 이 액션을 실행할 수 있는 사용자·조직 등을 선택합니다. [변경] 버튼을 클릭하여 설정을 변경합니다.
 ![워크플로 화면](../img/workflow/workflow_action4.png)  
 
+**동영상으로 보기(56초)**  
+승인하는 사람을 정하는 세 가지 방법과, 언제 쓰는지를 알 수 있습니다.
+
+<video class="mv" muted playsinline controls preload="none" poster="/media/howto/workflow-approver_en.webp" width="1280" height="720" aria-label="승인하는 사람을 정하는 세 가지 방법" style="max-width:100%;height:auto"><source src="/media/howto/workflow-approver_x.mp4" type="video/mp4"><track kind="captions" srclang="ko" label="한국어" src="/docs/media/howto/workflow-approver_ko.vtt" default></video>
+
 ##### 실행 가능 사용자: 이전 액션의 실행 사용자가 선택
 액션을 실행하는 사용자가 그때마다 어느 사용자·조직 앞으로 할지를 고릅니다.  
   
-![워크플로 화면](../ja/img/workflow/workflow_action8.png)
+![실행자가 받을 사용자를 그때마다 고른다](img/workflow/fig-user-select.webp)
 
 ##### 실행 가능 사용자: 사전에 설정
 어느 사용자·조직 앞으로 할지를 관리자가 미리 정해 둡니다. 플로는 그 설정대로 진행됩니다.  
   
-![워크플로 화면](../ja/img/workflow/workflow_action9.png)
+![받는 순서는 미리 정한 대로 관리부, 부장이다](img/workflow/fig-user-preset.webp)
 
 **■설정 항목**
 
@@ -154,7 +166,7 @@ Exment의 워크플로에서 쓰는 용어입니다.
 - 예1: 사용자A의 상사가 "부장X"인 경우, 부장X에게 액션을 실행
 - 예2: 사용자B의 상사가 "부장Y" "부장Z"인 경우, 부장Y·부장Z에게 액션을 실행
   
-![워크플로 화면](../ja/img/workflow/workflow_action10.png)
+![사용자A의 상사는 부장X, 사용자B의 상사는 부장Y와 부장Z](img/workflow/fig-user-info.webp)
 
 ※이 기능을 쓰려면 시스템 관리자가 미리 "사용자" 테이블에 사용자 정의 열 종류 "사용자" "조직"의 열을 추가해야 합니다. 또한 이 열들은 "검색 인덱스"를 YES로 해야 합니다.
 

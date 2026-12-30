@@ -14,12 +14,17 @@
 
 ※ステータスとアクションは、フロー図の上で直接作成・編集することもできます。詳細は[フロー デザイナー](/ja/workflow_design.md)をご参照ください。
 
+**動画で見る（76秒）**  
+経費の申請を例に、ワークフローを作る手順が分かります。
+
+<video class="mv" muted playsinline controls preload="none" poster="/media/howto/workflow-make_ja.webp" width="1280" height="720" aria-label="ワークフローの作り方" style="max-width:100%;height:auto"><source src="/media/howto/workflow-make_ja.mp4" type="video/mp4"><track kind="captions" srclang="ja" label="日本語" src="/docs/media/howto/workflow-make_ja.vtt"></video>
+
 ## ワークフローとは
 ワークフローとは、「業務の一連のやりとりの流れ」のことです。  
 多くの業務には、「誰が起票し、誰が判断・処理し、どのように完了するか」という流れがあります。  
 Exmentでワークフローを設定すると、たとえば次のような流れを実現できます。
 
-![ワークフロー画面](img/workflow/workflow1.png)  
+![申請すると管理部に届き、承認されると完了。却下されると未申請に戻る](img/workflow/fig-flow.webp)  
 - ユーザーは、管理部に経費を申請する
 - 管理部は、経費申請を承認する。もしくは却下する
 - 承認された経費は、以降データを修正できない
@@ -41,7 +46,7 @@ Exmentでワークフローを設定すると、たとえば次のような流�
 ## 用語集
 Exmentのワークフローで使う用語です。
 
-![ワークフロー画面](img/workflow/workflow2.png)  
+![ステータスは台、アクションは矢印。申請中の台にいる人が、作業ユーザー](img/workflow/fig-terms.webp)  
 
 ##### ワークフロー  
 申請や承認など、業務の流れ全体を表します。  
@@ -62,6 +67,8 @@ Exmentのワークフローで使う用語です。
 システム管理者が、メニューの「設定：データと画面」（以前のバージョンから使っているサイトでは「管理者設定」）→「ワークフロー」をクリックします。  
 保存されているワークフローの一覧が表示されます。
 
+
+![保存されているワークフローの一覧画面](img/workflow/workflow1.png)
 
 ## 新規作成
 
@@ -159,15 +166,20 @@ Exmentのワークフローで使う用語です。
 
 ※最初のアクション（開始ステータスから出るアクション。例：申請）では、「事前に設定」のみ使用できます。申請前には、実行可能ユーザーを選択する「前のアクション」が存在しないためです。
 
+**動画で見る（62秒）**  
+承認する人を決める 3 つの方法と、使い分けが分かります。
+
+<video class="mv" muted playsinline controls preload="none" poster="/media/howto/workflow-approver_ja.webp" width="1280" height="720" aria-label="承認する人を決める 3 つの方法" style="max-width:100%;height:auto"><source src="/media/howto/workflow-approver_ja.mp4" type="video/mp4"><track kind="captions" srclang="ja" label="日本語" src="/docs/media/howto/workflow-approver_ja.vtt"></video>
+
 ##### 実行可能ユーザー：前アクションの実行ユーザーが選択
 アクションを実行するユーザーが、実行のたびに、宛先とするユーザー・組織を選択します。  
   
-![ワークフロー画面](img/workflow/workflow_action8.png)
+![実行者が、宛先のユーザーをその都度選ぶ](img/workflow/fig-user-select.webp)
 
 ##### 実行可能ユーザー：事前に設定
 宛先とするユーザー・組織を、管理者があらかじめ設定しておきます。フローは、その設定に従って進みます。  
   
-![ワークフロー画面](img/workflow/workflow_action9.png)
+![宛先は、あらかじめ設定した管理部、部長の順に決まっている](img/workflow/fig-user-preset.webp)
 
 **■設定項目**
 
@@ -190,7 +202,7 @@ Exmentのワークフローで使う用語です。
 - 例1：ユーザーAの上長が「部長X」の場合、部長Xにアクションを実行
 - 例2：ユーザーBの上長が「部長Y」「部長Z」の場合、部長Y・部長Zにアクションを実行
   
-![ワークフロー画面](img/workflow/workflow_action10.png)
+![ユーザーAの上長は部長X、ユーザーBの上長は部長Yと部長Z](img/workflow/fig-user-info.webp)
 
 ※この機能を使用するには、システム管理者があらかじめ「ユーザー」テーブルに、カスタム列種類「ユーザー」「組織」の列を追加しておく必要があります。また、これらの列の「検索インデックス」をYESにする必要があります。
 

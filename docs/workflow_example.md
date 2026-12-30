@@ -21,7 +21,7 @@ In every example, after you enter up to Step2 and save, do "[What to do after th
 
 How to set a simple flow where data is applied for, and approved or rejected.
 
-![Workflow screen](img/workflow/workflow1.png)  
+![Approved, the request is completed; rejected, it returns to Not done](img/workflow/fig-example1.webp)  
 - A user applies to the administration group
 - The administration group approves the application, or rejects it
 - Approved data cannot be modified afterwards
@@ -105,7 +105,7 @@ Option Setting > Special action : checked
 
 How to set a flow where the action and the person in charge are divided by the amount of the applied data.
 
-![Workflow screen](img/workflow/workflow_example2_0.png)
+![100,000 yen or more goes to the general manager, less than that to the section manager. Rejected, it returns to Not done](img/workflow/fig-example2.webp)
   
 - A user applies for expenses
 - When the "Amount" of the applied data is 100,000 yen or more, it goes to the general manager automatically; when it is less than 100,000 yen, to the section manager
@@ -212,7 +212,7 @@ Option Setting > Special action : checked
 
 How to set the flow "Not applied → Check 1 → Check 2 → Completed". The executable users of the actions are "obtained from the information of the first execution user".
 
-![Workflow screen](ja/img/workflow/workflow_example4_1.png)
+![The superior 1 of the applicant executes Check 1, and the superior 2 executes Check 2](img/workflow/fig-example4.webp)
   
 - The action "Check 1" can be executed by the user set in the column "Superior 1" of the applicant (the first execution user of the flow)
 - The action "Check 2" can be executed by the user set in the column "Superior 2" of the applicant (the first execution user of the flow)
@@ -242,7 +242,7 @@ Then edit the information of each user and register the items of the columns "Su
 
 Note: when the data of the user "Execution user" is registered as above, the workflow is executed as follows.
 
-![Workflow screen](ja/img/workflow/workflow_example4_7.png)  
+![The section manager (superior 1) executes Check 1, and the general manager (superior 2) executes Check 2](img/workflow/fig-example4-run.webp)  
 
 ### Step1. Status setting
 
@@ -316,7 +316,7 @@ Option Setting > Special action : not checked
 
 How to set the flow "Not applied → Check 1 → Check 2 → Completed". The executable users of the actions are "Obtained from execution user information".
 
-![Workflow screen](ja/img/workflow/workflow_example5_1.png)
+![The superior of the applicant executes Check 1; the superior of that person executes Check 2](img/workflow/fig-example5.webp)
   
 - The action "Check 1" can be executed by the user set in the column "Superior" of the applicant (the first execution user of the flow)
 - The action "Check 2" can be executed by the user set in the column "Superior" of the user who executed the action "Check 1"
@@ -347,7 +347,7 @@ Also make the data of the user "Subsection chief" as follows.
 
 Note: when the data is registered as above, the workflow is executed as follows.
 
-![Workflow screen](ja/img/workflow/workflow_example5_7.png)  
+![The subsection chief (superior of the execution user) executes Check 1; the president (superior of the chief) executes Check 2](img/workflow/fig-example5-run.webp)  
 
 ### Step1. Status setting
 
@@ -424,7 +424,7 @@ Option Setting > Special action : not checked
 
 How to set a flow for locking specific data (so that it cannot be edited or deleted).
 
-![Workflow screen](img/workflow/workflow3.png)  
+![The creator locks the data with Lock, and Unlock returns it to Not done](img/workflow/fig-lock.webp)  
 - The creator locks and unlocks the data
 - Locked data cannot be modified until it is unlocked
 

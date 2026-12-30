@@ -11,12 +11,17 @@ Der Ablauf der Einstellung ist wie folgt.
 
 ※ Status und Aktionen können Sie auch direkt im Ablaufdiagramm erstellen und bearbeiten. Einzelheiten finden Sie unter [Ablauf-Designer](/de/workflow_design).
 
+**Als Video ansehen (67 Sekunden)**  
+Am Beispiel eines Spesenantrags: die Schritte zum Einrichten eines Workflows.
+
+<video class="mv" muted playsinline controls preload="none" poster="/media/howto/workflow-make_en.webp" width="1280" height="720" aria-label="Workflow einrichten" style="max-width:100%;height:auto"><source src="/media/howto/workflow-make_x.mp4" type="video/mp4"><track kind="captions" srclang="de" label="Deutsch" src="/docs/media/howto/workflow-make_de.vtt" default></video>
+
 ## Was ist ein Workflow?
 Ein Workflow ist „der Ablauf einer Reihe von Arbeitsschritten“.  
 Viele Arbeiten haben einen Ablauf: Wer beginnt, wer entscheidet oder bearbeitet, und wie wird abgeschlossen.  
 Wenn Sie in Exment einen Workflow einrichten, können Sie zum Beispiel den folgenden Ablauf ausführen.
 
-![Workflow-Seite](../img/workflow/workflow1.png)  
+![Ein Antrag geht an die Verwaltung. Nach der Genehmigung ist er abgeschlossen, nach einer Ablehnung wieder „Nicht beantragt“](img/workflow/fig-flow.webp)  
 - Der Benutzer beantragt bei der Verwaltung Spesen
 - Die Verwaltung genehmigt den Spesenantrag oder lehnt ihn ab
 - Genehmigte Spesen können danach nicht mehr geändert werden
@@ -25,7 +30,7 @@ Wenn Sie in Exment einen Workflow einrichten, können Sie zum Beispiel den folge
 ## Glossar
 Die Begriffe, die der Workflow von Exment verwendet.
 
-![Workflow-Seite](../img/workflow/workflow2.png)  
+![Die Podeste sind Status, die Pfeile Aktionen. Die Person auf „Beantragt“ ist der Bearbeiter](img/workflow/fig-terms.webp)  
 
 ##### Workflow  
 Der gesamte Ablauf der Arbeit, zum Beispiel Antrag und Genehmigung.  
@@ -46,6 +51,8 @@ Der Benutzer, der mit der nächsten Aktion an der Reihe ist.
 Der Systemadministrator klickt im Menü auf „Administratoreinstellungen > Workflow“.  
 Die Liste der gespeicherten Workflows erscheint.
 
+
+![Liste der gespeicherten Workflows](../img/workflow/workflow1.png)
 
 ## Neu erstellen
 
@@ -123,15 +130,20 @@ Sie legen die Bedingungen für das Ausführen der Aktion und den Status danach f
 Hier wählen Sie die Benutzer, Organisationen usw., die diese Aktion ausführen können. Mit der Schaltfläche [Ändern] ändern Sie die Einstellung.
 ![Workflow-Seite](../img/workflow/workflow_action4.png)  
 
+**Als Video ansehen (56 Sekunden)**  
+Die drei Wege festzulegen, wer genehmigt, und wann welcher passt.
+
+<video class="mv" muted playsinline controls preload="none" poster="/media/howto/workflow-approver_en.webp" width="1280" height="720" aria-label="Drei Wege festzulegen, wer genehmigt" style="max-width:100%;height:auto"><source src="/media/howto/workflow-approver_x.mp4" type="video/mp4"><track kind="captions" srclang="de" label="Deutsch" src="/docs/media/howto/workflow-approver_de.vtt" default></video>
+
 ##### Ausführende Benutzer: Auswahl durch den Ausführenden der vorherigen Aktion
 Der Benutzer, der die Aktion ausführt, wählt jedes Mal selbst, an welche Benutzer und Organisationen es weitergeht.  
   
-![Workflow-Seite](../ja/img/workflow/workflow_action8.png)
+![Der Ausführende wählt den Benutzer jedes Mal selbst](img/workflow/fig-user-select.webp)
 
 ##### Ausführende Benutzer: Vorab festlegen
 Der Administrator legt im Voraus fest, an welche Benutzer und Organisationen es weitergeht. Der Ablauf folgt dieser Einstellung.  
   
-![Workflow-Seite](../ja/img/workflow/workflow_action9.png)
+![Die Reihenfolge ist vorab festgelegt: erst die Verwaltung, dann der Bereichsleiter](img/workflow/fig-user-preset.webp)
 
 **■ Einstellpunkte**
 
@@ -154,7 +166,7 @@ Das Ziel wird aus den Daten des Benutzers bestimmt, der den Workflow ausführt. 
 - Beispiel 1: Wenn der Vorgesetzte von Benutzer A „Leiter X“ ist, geht die Aktion an Leiter X
 - Beispiel 2: Wenn die Vorgesetzten von Benutzer B „Leiter Y“ und „Leiter Z“ sind, geht die Aktion an Leiter Y und Leiter Z
   
-![Workflow-Seite](../ja/img/workflow/workflow_action10.png)
+![Vorgesetzter von Benutzer A ist Leiter X, Vorgesetzte von Benutzer B sind Leiter Y und Leiter Z](img/workflow/fig-user-info.webp)
 
 ※ Für diese Funktion muss der Systemadministrator vorher in der Tabelle „Benutzer“ Spalten mit dem Spaltentyp „Benutzer“ oder „Organisation“ hinzufügen. Außerdem muss bei diesen Spalten „Suchindex“ auf YES stehen.
 

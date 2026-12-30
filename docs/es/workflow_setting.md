@@ -11,12 +11,17 @@ El orden de la configuración es el siguiente.
 
 ※Los estados y las acciones también se pueden crear y editar directamente sobre el diagrama de flujo. Para más detalles, vea [Diseñador de flujos](/es/workflow_design).
 
+**Ver en vídeo (67 segundos)**  
+Con una solicitud de gastos como ejemplo: los pasos para crear un flujo de trabajo.
+
+<video class="mv" muted playsinline controls preload="none" poster="/media/howto/workflow-make_en.webp" width="1280" height="720" aria-label="Cómo crear un flujo de trabajo" style="max-width:100%;height:auto"><source src="/media/howto/workflow-make_x.mp4" type="video/mp4"><track kind="captions" srclang="es" label="Español" src="/docs/media/howto/workflow-make_es.vtt" default></video>
+
 ## Qué es un flujo de trabajo
 Un flujo de trabajo es "la secuencia de intercambios de un trabajo".  
 Muchos trabajos tienen una secuencia: "quién empieza, quién decide o tramita, y cómo se termina".  
 Si configura un flujo de trabajo en Exment, puede ejecutar, por ejemplo, una secuencia como esta.
 
-![Pantalla del flujo de trabajo](../img/workflow/workflow1.png)  
+![La solicitud llega al departamento de administración. Si se aprueba, queda completada; si se rechaza, vuelve a "Sin solicitar"](img/workflow/fig-flow.webp)  
 - El usuario solicita un gasto al departamento de administración
 - El departamento de administración aprueba la solicitud de gasto, o la rechaza
 - Un gasto aprobado ya no se puede modificar después
@@ -25,7 +30,7 @@ Si configura un flujo de trabajo en Exment, puede ejecutar, por ejemplo, una sec
 ## Glosario
 Estos son los términos que se usan en los flujos de trabajo de Exment.
 
-![Pantalla del flujo de trabajo](../img/workflow/workflow2.png)  
+![Las plataformas son estados y las flechas, acciones. La persona en "En solicitud" es el usuario responsable](img/workflow/fig-terms.webp)  
 
 ##### Flujo de trabajo  
 Representa toda la secuencia del trabajo, como la solicitud y la aprobación.  
@@ -46,6 +51,8 @@ Es el usuario al que le toca ejecutar la siguiente acción.
 El administrador del sistema hace clic en "Configuración de administración > Flujo de trabajo" del menú.  
 Se muestra la lista de los flujos de trabajo guardados.
 
+
+![Lista de los flujos de trabajo guardados](../img/workflow/workflow1.png)
 
 ## Crear uno nuevo
 
@@ -123,15 +130,20 @@ Se ponen las condiciones para ejecutar la acción y el estado después de la eje
 Aquí se eligen los usuarios, las organizaciones, etc. que pueden ejecutar esta acción. Para cambiar la configuración, haga clic en el botón [Cambiar].
 ![Pantalla del flujo de trabajo](../img/workflow/workflow_action4.png)  
 
+**Ver en vídeo (56 segundos)**  
+Las tres formas de decidir quién aprueba y cuándo usar cada una.
+
+<video class="mv" muted playsinline controls preload="none" poster="/media/howto/workflow-approver_en.webp" width="1280" height="720" aria-label="Tres formas de decidir quién aprueba" style="max-width:100%;height:auto"><source src="/media/howto/workflow-approver_x.mp4" type="video/mp4"><track kind="captions" srclang="es" label="Español" src="/docs/media/howto/workflow-approver_es.vtt" default></video>
+
 ##### Usuarios ejecutores: Los selecciona el usuario que ejecutó la acción anterior
 El usuario que ejecuta la acción elige cada vez a qué usuario u organización se dirige.  
   
-![Pantalla del flujo de trabajo](../ja/img/workflow/workflow_action8.png)
+![El ejecutor elige cada vez al usuario](img/workflow/fig-user-select.webp)
 
 ##### Usuarios ejecutores: Establecer de antemano
 El administrador decide de antemano a qué usuario u organización se dirige. El flujo avanza según esa configuración.  
   
-![Pantalla del flujo de trabajo](../ja/img/workflow/workflow_action9.png)
+![El orden está establecido de antemano: administración y después el director](img/workflow/fig-user-preset.webp)
 
 **■Elementos de configuración**
 
@@ -154,7 +166,7 @@ El destino se decide a partir de la información del usuario que ejecuta el fluj
 - Ejemplo 1: si el superior del Usuario A es el "Director X", la acción se dirige al Director X
 - Ejemplo 2: si los superiores del Usuario B son el "Director Y" y el "Director Z", la acción se dirige al Director Y y al Director Z
   
-![Pantalla del flujo de trabajo](../ja/img/workflow/workflow_action10.png)
+![El superior del Usuario A es el Director X; los del Usuario B son los Directores Y y Z](img/workflow/fig-user-info.webp)
 
 ※Para usar esta función, el administrador del sistema tiene que añadir antes, en la tabla "Usuario", columnas del tipo de columna personalizada "Usuario" u "Organización". Además, esas columnas deben tener "Índice de búsqueda" en YES.
 
