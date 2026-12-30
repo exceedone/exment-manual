@@ -56,7 +56,7 @@ opcache.revalidate_freq=60
 ~~~
 
 ### PHP version
-Newer PHP runs faster. PHP 8.2 gets security fixes only until 2026-12-31. Upgrading to PHP 8.3 or later is recommended.
+Newer PHP runs faster. The security support of PHP 8.2 ended on 2026-12-31. Upgrading to PHP 8.3 or later is recommended.
 
 ### Debug mode (APP_DEBUG)
 In debug mode every request collects details and errors are shown on the screen. Turn it off in production.

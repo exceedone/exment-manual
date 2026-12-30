@@ -25,7 +25,7 @@ Normalmente, use la versión más reciente. La tabla siguiente muestra el period
 
 ## Soporte del framework y de PHP
 - <span class="red bold">Las correcciones de seguridad de Laravel 10 terminaron el 4 de febrero de 2025.</span> La 6.2 funciona sobre un framework cuyo soporte ya terminó. Pase a v7 lo antes posible.
-- Las correcciones de seguridad de PHP 8.2 duran hasta el 31 de diciembre de 2026. Considere el cambio a PHP 8.3 o 8.4 (la 6.2 solo funciona con PHP 8.2).
+- Las correcciones de seguridad de PHP 8.2 terminaron el 31 de diciembre de 2026. Considere el cambio a PHP 8.3 o 8.4 (la 6.2 solo funciona con PHP 8.2).
 - Está previsto que las correcciones de seguridad de Laravel 12 (v7) duren hasta el 24 de febrero de 2027.
 
 Fuentes: [PHP Supported Versions](https://www.php.net/supported-versions.php) y [Laravel Support Policy](https://laravel.com/docs/12.x/releases#support-policy)

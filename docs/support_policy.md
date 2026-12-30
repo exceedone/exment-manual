@@ -36,7 +36,7 @@ This page is for the people who run the server and plan the updates.
 
 ## Framework and PHP support
 - <span class="red bold">Laravel 10 security fixes ended on February 4, 2025.</span> 6.2 runs on a framework that is no longer supported. Please move to v7 as soon as you can.
-- PHP 8.2 security support ends on December 31, 2026. Please plan a move to PHP 8.3 or 8.4 (6.2 runs on PHP 8.2 only).
+- PHP 8.2 security support ended on December 31, 2026. Please plan a move to PHP 8.3 or 8.4 (6.2 runs on PHP 8.2 only).
 - Laravel 12 (v7) security fixes are planned until February 24, 2027.
 
 Sources: [PHP Supported Versions](https://www.php.net/supported-versions.php), [Laravel Support Policy](https://laravel.com/docs/12.x/releases#support-policy)

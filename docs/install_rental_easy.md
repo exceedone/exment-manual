@@ -19,7 +19,7 @@ See the flow: from placing one file to opening the installer of Exment.
 
 ## What you need
 - PHP 8.2 to 8.4 (chosen in the control panel of the server)
-    - From v7.3.3, the server check shows a ⚠ (the install goes on) when the security support of the PHP ends within 120 days or has ended. The security support of PHP 8.2 ends on 2026-12-31: choose 8.3 or later if the server has it.
+    - From v7.3.3, the server check shows a ⚠ (the install goes on) when the security support of the PHP ends within 120 days or has ended. The security support of PHP 8.2 ended on 2026-12-31: choose 8.3 or later if the server has it.
 - An **empty** database: MySQL 8.0 or later, or MariaDB 10.11 or later (how to make one: [Notes for each server](/install_rental_easy?id=notes-for-each-server) below)
 - FTP, or the file manager of the server (to upload and open files)
 - About 400 MB of free space

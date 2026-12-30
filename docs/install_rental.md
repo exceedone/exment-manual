@@ -35,7 +35,7 @@ The rough flow is the same for both.
 
 ## Points to note when building on a rental server
 - Exment requires the following environment.
-    1. PHP 8.2 to 8.4 (<span class="red">The security support of PHP 8.2 ends on December 31, 2026.</span> A future major version is planned to need PHP 8.3 or higher. When you prepare a new server, choose PHP 8.3 or higher. Please also check first whether PHP 8.3 or higher can be chosen on the control panel of the rental server)
+    1. PHP 8.2 to 8.4 (<span class="red">The security support of PHP 8.2 ended on December 31, 2026.</span> A future major version is planned to need PHP 8.3 or higher. When you prepare a new server, choose PHP 8.3 or higher. Please also check first whether PHP 8.3 or higher can be chosen on the control panel of the rental server)
     1. MySQL 8.0 or higher (recommended: 8.4)  
     or MariaDB 10.11 or higher  
   <span class="red">In particular, the MySQL version of some rental servers does not meet the requirements.  

@@ -48,7 +48,7 @@ opcache.revalidate_freq=60
 ~~~
 
 ### Phiên bản PHP
-PHP càng mới thì chạy càng nhanh. PHP 8.2 được hỗ trợ bảo mật đến ngày 2026-12-31. Chúng tôi khuyên nâng lên PHP 8.3 trở lên.
+PHP càng mới thì chạy càng nhanh. Hỗ trợ bảo mật của PHP 8.2 đã kết thúc ngày 2026-12-31. Chúng tôi khuyên nâng lên PHP 8.3 trở lên.
 
 ### Chế độ gỡ lỗi (APP_DEBUG)
 Ở chế độ gỡ lỗi, mỗi request đều thu thập thông tin chi tiết và hiện chi tiết lỗi trên màn hình. Ở môi trường production, hãy tắt.

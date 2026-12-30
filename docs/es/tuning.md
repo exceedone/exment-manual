@@ -48,7 +48,7 @@ opcache.revalidate_freq=60
 ~~~
 
 ### Versión de PHP
-Cuanto más nuevo es PHP, más rápido funciona. El soporte de seguridad de PHP 8.2 termina el 2026-12-31. Se recomienda actualizar a PHP 8.3 o posterior.
+Cuanto más nuevo es PHP, más rápido funciona. El soporte de seguridad de PHP 8.2 terminó el 2026-12-31. Se recomienda actualizar a PHP 8.3 o posterior.
 
 ### Modo de depuración (APP_DEBUG)
 En modo de depuración, cada petición recopila información detallada y los detalles de los errores se muestran en la pantalla. En producción se pone en OFF.
