@@ -90,7 +90,7 @@ Configuración de opciones > Acción especial: marcado
 
 Cómo configurar el flujo cuando la acción y el responsable se separan según el importe del dato solicitado.    
 
-![Desde 100,000 yenes va al director; por debajo, al jefe de sección. Si se rechaza, vuelve a "Sin realizar"](img/workflow/fig-example2.webp)
+![Desde 100,000 yenes va al director; por debajo, al jefe de sección. Si se rechaza, vuelve a "Sin solicitar"](img/workflow/fig-example2.webp)
   
 - El usuario solicita un gasto
 - Si el "Importe" del dato solicitado es de 100,000 yenes o más, se asigna automáticamente al director, y si es de menos de 100,000 yenes, al jefe de sección

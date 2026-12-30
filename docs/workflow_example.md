@@ -105,7 +105,7 @@ Option Setting > Special action : checked
 
 How to set a flow where the action and the person in charge are divided by the amount of the applied data.
 
-![100,000 yen or more goes to the general manager, less than that to the section manager. Rejected, it returns to Not done](img/workflow/fig-example2.webp)
+![100,000 yen or more goes to the general manager, less than that to the section manager. Rejected, it returns to Not applied](img/workflow/fig-example2.webp)
   
 - A user applies for expenses
 - When the "Amount" of the applied data is 100,000 yen or more, it goes to the general manager automatically; when it is less than 100,000 yen, to the section manager

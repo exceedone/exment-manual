@@ -90,7 +90,7 @@ Cài đặt tùy chọn > Hành động đặc biệt : có đánh dấu
 
 Cách thiết lập khi chia hành động và người phụ trách theo số tiền của dữ liệu đã gửi yêu cầu.    
 
-![Từ 100.000 yên gửi đến trưởng bộ phận, dưới mức đó gửi đến trưởng phòng. Khi từ chối thì trở về "Chưa thực hiện"](img/workflow/fig-example2.webp)
+![Từ 100.000 yên gửi đến trưởng bộ phận, dưới mức đó gửi đến trưởng phòng. Khi từ chối thì trở về "Chưa gửi yêu cầu"](img/workflow/fig-example2.webp)
   
 - Người dùng gửi yêu cầu chi phí
 - Nếu "Số tiền" của dữ liệu yêu cầu từ 100.000 yên trở lên thì tự động chuyển đến trưởng bộ phận, dưới 100.000 yên thì chuyển đến trưởng phòng
