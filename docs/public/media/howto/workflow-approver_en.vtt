@@ -1,0 +1,32 @@
+WEBVTT
+
+00:00:00.100 --> 00:00:05.659
+There are three ways to decide who approves.
+Let's see when to use each one.
+
+00:00:05.809 --> 00:00:12.709
+1. The user of the previous action chooses.
+The applicant picks an approver each time.
+
+00:00:12.859 --> 00:00:19.923
+2. Set in advance. Use this when the same person
+or organization always approves.
+
+00:00:20.073 --> 00:00:28.765
+3. Obtained from execution user information.
+Use this when it depends on the person, such as their supervisor.
+
+00:00:28.915 --> 00:00:36.992
+Before using 3, add a Supervisor column to the User table,
+and set "Index Enabled" to YES.
+
+00:00:37.142 --> 00:00:41.373
+Choose the way
+on the "Work User" screen.
+
+00:00:41.523 --> 00:00:48.849
+The first action can only use "Set in advance".
+No one has acted yet, so no one can choose.
+
+00:00:48.999 --> 00:00:56.340
+Each time, always the same, or by person

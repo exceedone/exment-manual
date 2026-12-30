@@ -19,7 +19,7 @@ Với mọi ví dụ, sau khi nhập và lưu đến Step2, hãy làm theo "[Vi�
 
 Cách thiết lập luồng đơn giản: gửi yêu cầu cho dữ liệu rồi phê duyệt hoặc từ chối.  
 
-![Màn hình workflow](../img/workflow/workflow1.png)  
+![Khi phê duyệt thì hoàn tất, khi từ chối thì trở về "Chưa thực hiện"](img/workflow/fig-example1.webp)  
 - Người dùng gửi yêu cầu đến nhóm quản lý
 - Nhóm quản lý phê duyệt yêu cầu, hoặc từ chối
 - Dữ liệu đã được phê duyệt thì từ đó không thể sửa
@@ -90,7 +90,7 @@ Cài đặt tùy chọn > Hành động đặc biệt : có đánh dấu
 
 Cách thiết lập khi chia hành động và người phụ trách theo số tiền của dữ liệu đã gửi yêu cầu.    
 
-![Màn hình workflow](../img/workflow/workflow_example2_0.png)
+![Từ 100.000 yên gửi đến trưởng bộ phận, dưới mức đó gửi đến trưởng phòng. Khi từ chối thì trở về "Chưa gửi yêu cầu"](img/workflow/fig-example2.webp)
   
 - Người dùng gửi yêu cầu chi phí
 - Nếu "Số tiền" của dữ liệu yêu cầu từ 100.000 yên trở lên thì tự động chuyển đến trưởng bộ phận, dưới 100.000 yên thì chuyển đến trưởng phòng
@@ -195,7 +195,7 @@ Cài đặt tùy chọn > Hành động đặc biệt : có đánh dấu
 
 Cách thiết lập luồng "Chưa gửi yêu cầu → Xác nhận 1 → Xác nhận 2 → Hoàn tất". Người dùng có thể thực thi của hành động là "lấy từ thông tin người thực thi đầu tiên".   
 
-![Màn hình workflow](../ja/img/workflow/workflow_example4_1.png)
+![Xác nhận 1 do cấp trên 1 của người gửi yêu cầu thực hiện, Xác nhận 2 do cấp trên 2](img/workflow/fig-example4.webp)
   
 - Hành động "Xác nhận 1" do người dùng được đặt ở cột "Cấp trên 1" của người gửi yêu cầu (người thực thi đầu tiên của luồng) thực hiện được
 - Hành động "Xác nhận 2" do người dùng được đặt ở cột "Cấp trên 2" của người gửi yêu cầu (người thực thi đầu tiên của luồng) thực hiện được
@@ -225,7 +225,7 @@ Sau đó, hãy chỉnh sửa thông tin của từng người dùng và đăng k
 
 ※ Khi dữ liệu của người dùng "Người thực thi" được đăng ký như trên, workflow sẽ được thực hiện như sau.
 
-![Màn hình workflow](../ja/img/workflow/workflow_example4_7.png)  
+![Xác nhận 1 do trưởng phòng (cấp trên 1) thực hiện, Xác nhận 2 do trưởng bộ phận (cấp trên 2)](img/workflow/fig-example4-run.webp)  
 
 ### Step1. Thiết lập trạng thái
 
@@ -297,7 +297,7 @@ Cài đặt tùy chọn > Hành động đặc biệt : không đánh dấu
 
 Cách thiết lập luồng "Chưa gửi yêu cầu → Xác nhận 1 → Xác nhận 2 → Hoàn tất". Người dùng có thể thực thi của hành động là "Lấy từ thông tin người thực thi".   
 
-![Màn hình workflow](../ja/img/workflow/workflow_example5_1.png)
+![Xác nhận 1 do cấp trên của người gửi yêu cầu thực hiện, Xác nhận 2 do cấp trên của người đó](img/workflow/fig-example5.webp)
   
 - Hành động "Xác nhận 1" do người dùng được đặt ở cột "Cấp trên" của người gửi yêu cầu (người thực thi đầu tiên của luồng) thực hiện được
 - Hành động "Xác nhận 2" do người dùng được đặt ở cột "Cấp trên" của người đã thực hiện hành động "Xác nhận 1" thực hiện được
@@ -328,7 +328,7 @@ Ngoài ra, đặt dữ liệu của người dùng "Tổ trưởng" như sau.
 
 ※ Khi dữ liệu được đăng ký như trên, workflow sẽ được thực hiện như sau.
 
-![Màn hình workflow](../ja/img/workflow/workflow_example5_7.png)  
+![Xác nhận 1 do tổ trưởng (cấp trên của người thực thi) thực hiện, Xác nhận 2 do giám đốc (cấp trên của tổ trưởng)](img/workflow/fig-example5-run.webp)  
 
 ### Step1. Thiết lập trạng thái
 
@@ -403,7 +403,7 @@ Cài đặt tùy chọn > Hành động đặc biệt : không đánh dấu
 
 Cách thiết lập khi muốn khóa (không cho chỉnh sửa, xóa) dữ liệu nhất định.  
 
-![Màn hình workflow](../img/workflow/workflow3.png)  
+![Người tạo khóa dữ liệu bằng "Thực hiện khóa" và đưa về "Chưa thực hiện" bằng "Mở khóa"](img/workflow/fig-lock.webp)  
 - Người tạo khóa / mở khóa dữ liệu
 - Dữ liệu đã khóa không thể sửa cho đến khi mở khóa
 

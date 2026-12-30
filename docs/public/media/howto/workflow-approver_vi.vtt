@@ -1,0 +1,33 @@
+WEBVTT
+
+00:00:00.100 --> 00:00:05.659
+Có ba cách quyết định người phê duyệt.
+Hãy xem khi nào dùng cách nào.
+
+00:00:05.809 --> 00:00:12.709
+1. Do người dùng thực hiện hành động trước chọn.
+Mỗi lần gửi yêu cầu, có thể chọn người phê duyệt.
+
+00:00:12.859 --> 00:00:19.923
+2. Thiết lập trước. Dùng khi người hoặc tổ chức
+phê duyệt luôn cố định.
+
+00:00:20.073 --> 00:00:28.765
+3. Lấy từ thông tin người dùng thực hiện.
+Dùng khi thay đổi theo từng người, như cấp trên của người gửi.
+
+00:00:28.915 --> 00:00:36.992
+Trước khi dùng cách 3, thêm cột cấp trên vào bảng "Người dùng"
+và đặt "Chỉ mục tìm kiếm" là YES.
+
+00:00:37.142 --> 00:00:41.373
+Chọn cách dùng ở màn hình
+"Người dùng có thể thực hiện".
+
+00:00:41.523 --> 00:00:48.849
+Hành động đầu tiên chỉ dùng được "Thiết lập trước".
+Trước khi gửi yêu cầu, chưa có ai để chọn.
+
+00:00:48.999 --> 00:00:56.340
+Chọn mỗi lần, luôn giống nhau, hoặc tùy từng người.
+Hãy chọn cách phù hợp với công việc.

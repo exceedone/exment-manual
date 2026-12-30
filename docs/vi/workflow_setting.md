@@ -11,12 +11,17 @@ Trình tự thiết lập như sau.
 
 ※ Cũng có thể tạo và chỉnh sửa trạng thái và hành động trực tiếp trên sơ đồ luồng. Chi tiết vui lòng xem [Trình thiết kế quy trình](/vi/workflow_design).
 
+**Xem video (67 giây)**  
+Ví dụ yêu cầu chi phí: các bước tạo workflow.
+
+<video class="mv" muted playsinline controls preload="none" poster="/media/howto/workflow-make_en.webp" width="1280" height="720" aria-label="Cách tạo workflow" style="max-width:100%;height:auto"><source src="/media/howto/workflow-make_x.mp4" type="video/mp4"><track kind="captions" srclang="vi" label="Tiếng Việt" src="/docs/media/howto/workflow-make_vi.vtt" default></video>
+
 ## Workflow là gì
 Workflow là "luồng của một chuỗi trao đổi trong công việc".  
 Nhiều công việc có một luồng: "ai bắt đầu, ai quyết định và xử lý, rồi hoàn tất ra sao".  
 Khi thiết lập workflow trong Exment, có thể thực hiện, ví dụ, luồng như sau.
 
-![Màn hình workflow](../img/workflow/workflow1.png)  
+![Yêu cầu được gửi đến bộ phận quản lý. Khi phê duyệt thì hoàn tất, khi từ chối thì trở về "Chưa gửi yêu cầu"](img/workflow/fig-flow.webp)  
 - Người dùng gửi yêu cầu thanh toán chi phí đến bộ phận quản lý
 - Bộ phận quản lý phê duyệt yêu cầu thanh toán chi phí, hoặc từ chối
 - Đối với chi phí đã được phê duyệt, không thể sửa dữ liệu kể từ thời điểm đó
@@ -25,7 +30,7 @@ Khi thiết lập workflow trong Exment, có thể thực hiện, ví dụ, lu�
 ## Bảng thuật ngữ
 Các thuật ngữ dùng trong workflow của Exment.
 
-![Màn hình workflow](../img/workflow/workflow2.png)  
+![Bục là trạng thái, mũi tên là hành động. Người ở "Đang gửi yêu cầu" là người dùng xử lý](img/workflow/fig-terms.webp)  
 
 ##### Workflow  
 Chỉ toàn bộ luồng công việc, chẳng hạn như gửi yêu cầu và phê duyệt.  
@@ -46,6 +51,8 @@ Là người dùng đến lượt thực hiện hành động tiếp theo.
 Quản trị viên hệ thống nhấp vào "Cài đặt quản trị > Quy trình làm việc" trên menu.  
 Danh sách các workflow đã lưu sẽ hiển thị.
 
+
+![Danh sách các workflow đã lưu](../img/workflow/workflow1.png)
 
 ## Tạo mới
 
@@ -123,15 +130,20 @@ Thiết lập điều kiện thực hiện hành động và trạng thái sau k
 Chọn người dùng, tổ chức, v.v. có thể thực hiện hành động này. Nhấp vào nút [Thay đổi] để thay đổi thiết lập.
 ![Màn hình workflow](../img/workflow/workflow_action4.png)  
 
+**Xem video (56 giây)**  
+Ba cách quyết định người phê duyệt và khi nào dùng cách nào.
+
+<video class="mv" muted playsinline controls preload="none" poster="/media/howto/workflow-approver_en.webp" width="1280" height="720" aria-label="Ba cách quyết định người phê duyệt" style="max-width:100%;height:auto"><source src="/media/howto/workflow-approver_x.mp4" type="video/mp4"><track kind="captions" srclang="vi" label="Tiếng Việt" src="/docs/media/howto/workflow-approver_vi.vtt" default></video>
+
 ##### Người dùng có thể thực hiện: do người dùng thực hiện hành động trước chọn
 Người dùng thực hiện hành động, mỗi lần, sẽ chọn gửi đến người dùng hoặc tổ chức nào.  
   
-![Màn hình workflow](../ja/img/workflow/workflow_action8.png)
+![Người thực hiện chọn người dùng nhận mỗi lần](img/workflow/fig-user-select.webp)
 
 ##### Người dùng có thể thực hiện: thiết lập trước
 Quản trị viên quyết định sẵn sẽ gửi đến người dùng hoặc tổ chức nào. Luồng tiến theo đúng thiết lập đó.  
   
-![Màn hình workflow](../ja/img/workflow/workflow_action9.png)
+![Thứ tự đã thiết lập trước: bộ phận quản lý, rồi trưởng bộ phận](img/workflow/fig-user-preset.webp)
 
 **■Các mục thiết lập**
 
@@ -154,7 +166,7 @@ Quyết định nơi gửi từ thông tin của người dùng thực hiện wo
 - Ví dụ 1: Khi cấp trên của người dùng A là "Trưởng bộ phận X", hành động được gửi đến Trưởng bộ phận X
 - Ví dụ 2: Khi cấp trên của người dùng B là "Trưởng bộ phận Y" và "Trưởng bộ phận Z", hành động được gửi đến Trưởng bộ phận Y và Trưởng bộ phận Z
   
-![Màn hình workflow](../ja/img/workflow/workflow_action10.png)
+![Cấp trên của người dùng A là Trưởng bộ phận X; của người dùng B là Trưởng bộ phận Y và Z](img/workflow/fig-user-info.webp)
 
 ※Để sử dụng chức năng này, quản trị viên hệ thống cần thêm trước vào bảng "Người dùng" các cột có loại cột tùy chỉnh là "Người dùng" hoặc "Tổ chức". Ngoài ra, cần đặt "Chỉ mục tìm kiếm" của các cột này là YES.
 
