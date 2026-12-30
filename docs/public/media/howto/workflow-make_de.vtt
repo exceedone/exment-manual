@@ -1,0 +1,45 @@
+WEBVTT
+
+00:00:00.100 --> 00:00:06.330
+So richten Sie einen Workflow ein: Ein Spesenantrag
+gelangt zu der Person, die ihn genehmigt.
+
+00:00:06.480 --> 00:00:12.148
+Ein Status zeigt den aktuellen Zustand.
+Eine Aktion führt zum nächsten Status.
+
+00:00:12.298 --> 00:00:18.362
+In Schritt 1 geben Sie die Status ein:
+„Nicht beantragt“, „Beantragt“ und „Abgeschlossen“.
+
+00:00:18.512 --> 00:00:25.907
+Stellen Sie „Daten nicht bearbeitbar“ bei „Beantragt“
+und „Abgeschlossen“ auf YES. Der Inhalt ist dann gesperrt.
+
+00:00:26.057 --> 00:00:31.433
+In Schritt 2 geben Sie die Aktionen ein:
+„Antrag“, „Genehmigung“ und „Zurückweisung“.
+
+00:00:31.583 --> 00:00:36.912
+Wählen Sie für jede Aktion den Status vorher
+und den Status nachher.
+
+00:00:37.062 --> 00:00:41.864
+Wählen Sie auch, wer sie ausführen kann.
+Hier genehmigt die Buchhaltung.
+
+00:00:42.014 --> 00:00:49.259
+Klicken Sie oben rechts auf [Einstellung abschließen].
+Danach können Sie keine Status hinzufügen oder löschen.
+
+00:00:49.409 --> 00:00:53.863
+In Schritt 4 setzen Sie das Häkchen bei der Tabelle,
+die ihn verwendet, und speichern.
+
+00:00:54.013 --> 00:00:59.331
+Öffnen Sie einen Datensatz. Erscheint die Schaltfläche
+für den Antrag, ist der Workflow fertig.
+
+00:00:59.481 --> 00:01:06.775
+Status und Aktionen festlegen, dann die Tabelle wählen.
+Mehr ist nicht nötig.

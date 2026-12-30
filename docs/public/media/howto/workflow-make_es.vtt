@@ -1,0 +1,45 @@
+WEBVTT
+
+00:00:00.100 --> 00:00:06.330
+Cómo crear un flujo de trabajo: una solicitud de gastos
+que llega a la persona que la aprueba.
+
+00:00:06.480 --> 00:00:12.148
+El estado es la situación actual.
+La acción lo lleva al siguiente estado.
+
+00:00:12.298 --> 00:00:18.362
+En Step1, introduzca los estados:
+"Sin solicitar", "En solicitud" y "Completado".
+
+00:00:18.512 --> 00:00:25.907
+Ponga "No permitir editar los datos" en YES en "En solicitud"
+y "Completado". El contenido ya no se podrá cambiar.
+
+00:00:26.057 --> 00:00:31.433
+En Step2, introduzca las acciones:
+"Solicitar", "Aprobar" y "Devolver".
+
+00:00:31.583 --> 00:00:36.912
+En cada acción, elija el estado anterior
+y el estado posterior.
+
+00:00:37.062 --> 00:00:41.864
+Elija también quién puede ejecutarla.
+En este ejemplo aprueba Contabilidad.
+
+00:00:42.014 --> 00:00:49.259
+Haga clic en [Completar configuración], arriba a la derecha.
+Después ya no se pueden añadir ni eliminar estados.
+
+00:00:49.409 --> 00:00:53.863
+En Step4, marque la tabla que lo va a usar
+y guarde.
+
+00:00:54.013 --> 00:00:59.331
+Abra un dato. Si aparece el botón para solicitar,
+el flujo de trabajo está listo.
+
+00:00:59.481 --> 00:01:06.775
+Decida los estados y las acciones, y elija la tabla.
+Eso es todo.

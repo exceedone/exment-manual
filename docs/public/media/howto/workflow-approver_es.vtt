@@ -1,0 +1,33 @@
+WEBVTT
+
+00:00:00.100 --> 00:00:05.659
+Hay tres formas de decidir quién aprueba.
+Veamos cuándo usar cada una.
+
+00:00:05.809 --> 00:00:12.709
+1. Los selecciona el usuario que ejecutó la acción anterior.
+Quien solicita elige cada vez quién aprueba.
+
+00:00:12.859 --> 00:00:19.923
+2. Establecer de antemano. Para cuando siempre aprueba
+la misma persona u organización.
+
+00:00:20.073 --> 00:00:28.765
+3. Obtener de la información del usuario ejecutor.
+Para cuando depende de la persona, como su superior.
+
+00:00:28.915 --> 00:00:36.992
+Antes de usar la 3, añada una columna para el superior en la tabla
+"Usuario" y ponga "Índice de búsqueda" en YES.
+
+00:00:37.142 --> 00:00:41.373
+La forma se elige en la pantalla
+"Usuarios ejecutores".
+
+00:00:41.523 --> 00:00:48.849
+En la primera acción solo se puede "Establecer de antemano".
+Antes de solicitar, todavía no hay nadie que pueda elegir.
+
+00:00:48.999 --> 00:00:56.340
+Elegir cada vez, siempre igual o según la persona.
+Elija lo que se ajuste a su trabajo.
