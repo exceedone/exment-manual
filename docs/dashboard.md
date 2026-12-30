@@ -34,10 +34,10 @@ This page has the following contents.
 ![Dashboard screen](img/dashboard/dashboard_sample.png)
 
 <!-- mv:dashboards -->
-**Watch the video (40 seconds)**  
+**Watch the video (41 seconds)**  
 From an empty dashboard to a list and a chart on one screen.
 
-<video class="mv" muted playsinline controls preload="none" poster="/media/howto/dashboards_en.webp" width="1280" height="720" aria-label="Dashboard" style="max-width:100%;height:auto"><source src="/media/howto/dashboards_en.mp4" type="video/mp4"><track kind="captions" srclang="en" label="English" src="/docs/media/howto/dashboards_en.vtt"></video>
+<video class="mv" muted playsinline controls preload="none" poster="/media/howto/dashboards_en.webp" width="1280" height="720" aria-label="Dashboard" style="max-width:100%;height:auto"><source src="/media/howto/dashboards_en.mp4?v=b1" type="video/mp4"><track kind="captions" srclang="en" label="English" src="/docs/media/howto/dashboards_en.vtt?v=b1"></video>
 
 <small>Voice: Kokoro (synthetic voice). Data and names on the screens are fictional.</small>
 <!-- /mv:dashboards -->

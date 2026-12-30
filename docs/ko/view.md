@@ -11,10 +11,10 @@
 3. 설정 항목을 입력하고 ［저장］을 클릭합니다.
 
 <!-- mv:views -->
-**동영상으로 보기(53초)**  
+**동영상으로 보기(55초)**  
 목록·칸반·캘린더·간트 차트·집계를 구분해서 쓰는 법을 알 수 있습니다.
 
-<video class="mv" muted playsinline controls preload="none" poster="/media/howto/views_en.webp" width="1280" height="720" aria-label="사용자 정의 뷰" style="max-width:100%;height:auto"><source src="/media/howto/views_x.mp4" type="video/mp4"><track kind="captions" srclang="ko" label="한국어" src="/docs/media/howto/views_ko.vtt" default></video>
+<video class="mv" muted playsinline controls preload="none" poster="/media/howto/views_en.webp" width="1280" height="720" aria-label="사용자 정의 뷰" style="max-width:100%;height:auto"><source src="/media/howto/views_x.mp4?v=b1" type="video/mp4"><track kind="captions" srclang="ko" label="한국어" src="/docs/media/howto/views_ko.vtt?v=b1" default></video>
 
 <small>음성: 영어, Kokoro(합성 음성), 한국어 자막. 화면의 데이터와 이름은 가상입니다.</small>
 <!-- /mv:views -->

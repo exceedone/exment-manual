@@ -5,10 +5,10 @@ Exment wird auf vielen Websites genutzt. Deshalb steht eine neue Funktion am Anf
 ※Dieser Bildschirm ist ab Exment v7.2.1 nutzbar.
 
 <!-- mv:features -->
-**Als Video ansehen (37 Sekunden)**  
+**Als Video ansehen (38 Sekunden)**  
 So blenden Sie nur die nötigen Funktionen ein und legen fest, wer sie nutzen darf.
 
-<video class="mv" muted playsinline controls preload="none" poster="/media/howto/features_en.webp" width="1280" height="720" aria-label="Funktionsverwaltung" style="max-width:100%;height:auto"><source src="/media/howto/features_x.mp4" type="video/mp4"><track kind="captions" srclang="de" label="Deutsch" src="/docs/media/howto/features_de.vtt" default></video>
+<video class="mv" muted playsinline controls preload="none" poster="/media/howto/features_en.webp" width="1280" height="720" aria-label="Funktionsverwaltung" style="max-width:100%;height:auto"><source src="/media/howto/features_x.mp4?v=b1" type="video/mp4"><track kind="captions" srclang="de" label="Deutsch" src="/docs/media/howto/features_de.vtt?v=b1" default></video>
 
 <small>Sprache: Englisch, Kokoro (synthetische Stimme), mit deutschen Untertiteln. Daten und Namen sind fiktiv.</small>
 <!-- /mv:features -->

@@ -9,10 +9,10 @@
 - 按条件切换使用的表单：下面的“表单优先级设置”
 
 <!-- mv:forms -->
-**观看视频（44秒）**  
+**观看视频（46秒）**  
 了解如何更改输入画面中项目的顺序和位置。
 
-<video class="mv" muted playsinline controls preload="none" poster="/media/howto/forms_en.webp" width="1280" height="720" aria-label="自定义表单" style="max-width:100%;height:auto"><source src="/media/howto/forms_x.mp4" type="video/mp4"><track kind="captions" srclang="zh" label="简体中文" src="/docs/media/howto/forms_zh.vtt" default></video>
+<video class="mv" muted playsinline controls preload="none" poster="/media/howto/forms_en.webp" width="1280" height="720" aria-label="自定义表单" style="max-width:100%;height:auto"><source src="/media/howto/forms_x.mp4?v=b1" type="video/mp4"><track kind="captions" srclang="zh" label="简体中文" src="/docs/media/howto/forms_zh.vtt?v=b1" default></video>
 
 <small>语音：英语，Kokoro（合成语音），附中文字幕。画面中的数据和名称均为虚构。</small>
 <!-- /mv:forms -->

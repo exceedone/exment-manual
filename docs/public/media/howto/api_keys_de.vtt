@@ -1,59 +1,59 @@
 WEBVTT
 
-00:00:00.100 --> 00:00:04.944 line:56%
+00:00:00.100 --> 00:00:05.149 line:56%
 Einen API-Schlüssel erstellen und eine
 KI Ihre Daten in Exment lesen lassen.
 
-00:00:05.094 --> 00:00:11.803 line:84% position:13% size:85% align:start
+00:00:05.299 --> 00:00:12.378 line:84% position:13% size:85% align:start
 Zuerst aktiviert ein Administrator die
 API-Schlüssel in der Funktionsverwaltung.
 
-00:00:11.953 --> 00:00:16.842 line:84% position:13% size:85% align:start
+00:00:12.528 --> 00:00:17.541 line:84% position:13% size:85% align:start
 Aktivieren Sie im Reiter „AI“ (KI) auch MCP.
 
-00:00:16.992 --> 00:00:19.852 line:84% position:13% size:85% align:start
+00:00:17.691 --> 00:00:20.565 line:84% position:13% size:85% align:start
 Auf „Save“ (Speichern) klicken.
 
-00:00:20.002 --> 00:00:25.853 line:84% position:13% size:85% align:start
+00:00:20.715 --> 00:00:26.816 line:84% position:13% size:85% align:start
 Systemeinstellungen: „API Available“
 (API verwenden) auf YES stellen.
 
-00:00:26.003 --> 00:00:33.850 line:84% position:13% size:85% align:start
+00:00:26.966 --> 00:00:35.359 line:84% position:13% size:85% align:start
 Nun öffnet die nutzende Person ihre
 Einstellungen und klickt auf „API keys & MCP“.
 
-00:00:34.000 --> 00:00:38.747 line:84% position:13% size:85% align:start
+00:00:35.509 --> 00:00:40.475 line:84% position:13% size:85% align:start
 „Connect from AI (MCP)“ (Aus einer KI
 verbinden) wählen, Namen eingeben.
 
-00:00:38.897 --> 00:00:43.538 line:84% position:13% size:85% align:start
+00:00:40.625 --> 00:00:45.520 line:84% position:13% size:85% align:start
 Sie können wählen, welche
 Tabellen die KI sehen darf.
 
-00:00:43.688 --> 00:00:48.132 line:84% position:13% size:85% align:start
+00:00:45.670 --> 00:00:50.288 line:84% position:13% size:85% align:start
 Geben Sie Ihr aktuelles Passwort
 ein und klicken Sie auf „Make“.
 
-00:00:48.282 --> 00:00:53.242 line:84% position:13% size:85% align:start
+00:00:50.438 --> 00:00:55.541 line:84% position:13% size:85% align:start
 Der Schlüssel wird nur jetzt
 angezeigt. Kopieren Sie ihn sofort.
 
-00:00:53.392 --> 00:00:58.544 line:84% position:13% size:85% align:start
+00:00:55.691 --> 00:01:01.149 line:84% position:13% size:85% align:start
 Geben Sie den Schlüssel niemandem. Bei
 Verlust: stoppen und einen neuen erstellen.
 
-00:00:58.694 --> 00:01:03.158 line:84% position:13% size:85% align:start
+00:01:01.299 --> 00:01:06.012 line:84% position:13% size:85% align:start
 Tragen Sie die unten gezeigten
 Einstellungen in Ihr KI-Tool ein.
 
-00:01:03.308 --> 00:01:08.980 line:84% position:13% size:85% align:start
+00:01:06.162 --> 00:01:12.119 line:84% position:13% size:85% align:start
 Bitten Sie die KI um die Liste der Tabellen.
 Antwortet sie, steht die Verbindung.
 
-00:01:09.130 --> 00:01:13.903 line:84% position:13% size:85% align:start
+00:01:12.269 --> 00:01:17.334 line:84% position:13% size:85% align:start
 Brauchen Sie einen Schlüssel nicht
 mehr, stoppen Sie ihn in dieser Liste.
 
-00:01:14.053 --> 00:01:21.777 line:56%
+00:01:17.484 --> 00:01:25.528 line:56%
 Geben Sie der KI nur, was sie braucht.
 Tabellen und Ablauf wählen Sie beim Erstellen.

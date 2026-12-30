@@ -1,50 +1,50 @@
 WEBVTT
 
-00:00:00.500 --> 00:00:04.538
+00:00:00.500 --> 00:00:04.677
 Update Exment
 to a new version
 
-00:00:05.538 --> 00:00:08.109
+00:00:05.677 --> 00:00:08.373
 In System Setting,
 check your current version.
 
-00:00:10.309 --> 00:00:14.798
+00:00:10.573 --> 00:00:15.336
 The steps depend
 on your version
 
-00:00:15.798 --> 00:00:17.225
+00:00:16.336 --> 00:00:17.911
 First, make a backup.
 
-00:00:19.425 --> 00:00:22.242
+00:00:20.111 --> 00:00:23.132
 When it is done, download it,
 and check inside.
 
-00:00:24.442 --> 00:00:28.442
+00:00:25.332 --> 00:00:29.561
 Copy these two files too,
 to a place outside the Exment folder.
 
-00:00:30.642 --> 00:00:35.364
+00:00:31.761 --> 00:00:36.730
 Write down how many
 records you have
 
-00:00:36.364 --> 00:00:40.698
+00:00:37.730 --> 00:00:42.412
 On Linux, download the update file.
 You do this only the first time.
 
-00:00:42.898 --> 00:00:44.734
+00:00:44.612 --> 00:00:46.422
 Run it in the Exment folder.
 
-00:00:46.934 --> 00:00:48.769
+00:00:48.622 --> 00:00:50.576
 On Windows, use this file.
 
-00:00:50.969 --> 00:00:54.922
+00:00:52.776 --> 00:00:56.900
 When it is done, run this command,
 and check that nothing says Pending.
 
-00:00:57.122 --> 00:01:00.022
+00:00:59.100 --> 00:01:02.358
 Reload the screen,
 and check the version
 
-00:01:00.822 --> 00:01:04.636
+00:01:03.158 --> 00:01:07.154
 Check the number of records,
 and the screens you use

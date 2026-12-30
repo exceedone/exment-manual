@@ -6,10 +6,10 @@
 ※OAuth 액세스 토큰([API 설정](/ko/api))은 지금까지와 같이 사용할 수 있습니다.
 
 <!-- mv:api_keys -->
-**동영상으로 보기(82초)**  
+**동영상으로 보기(86초)**  
 API 키를 만들어 AI가 Exment의 데이터를 읽기까지의 흐름을 알 수 있습니다.
 
-<video class="mv" muted playsinline controls preload="none" poster="/media/howto/api_keys_en.webp" width="1280" height="720" aria-label="API 키" style="max-width:100%;height:auto"><source src="/media/howto/api_keys_x.mp4" type="video/mp4"><track kind="captions" srclang="ko" label="한국어" src="/docs/media/howto/api_keys_ko.vtt" default></video>
+<video class="mv" muted playsinline controls preload="none" poster="/media/howto/api_keys_en.webp" width="1280" height="720" aria-label="API 키" style="max-width:100%;height:auto"><source src="/media/howto/api_keys_x.mp4?v=b1" type="video/mp4"><track kind="captions" srclang="ko" label="한국어" src="/docs/media/howto/api_keys_ko.vtt?v=b1" default></video>
 
 <small>음성: 영어, Kokoro(합성 음성), 한국어 자막. 화면의 데이터와 이름은 가상입니다.</small>
 <!-- /mv:api_keys -->

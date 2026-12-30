@@ -9,10 +9,10 @@ So legen Sie eine „Sicherung“ der Daten von Exment an und stellen mit den ge
 | Per Befehl ausführen | (Für Fortgeschrittene) Sicherung per Befehl, (Für Fortgeschrittene) Wiederherstellung per Befehl |
 
 <!-- mv:backup -->
-**Als Video ansehen (57 Sekunden)**  
+**Als Video ansehen (59 Sekunden)**  
 So erstellen und prüfen Sie eine Sicherung und lassen sie automatisch laufen.
 
-<video class="mv" muted playsinline controls preload="none" poster="/media/howto/backup_en.webp" width="1280" height="720" aria-label="Sicherung/Wiederherstellung" style="max-width:100%;height:auto"><source src="/media/howto/backup_x.mp4" type="video/mp4"><track kind="captions" srclang="de" label="Deutsch" src="/docs/media/howto/backup_de.vtt" default></video>
+<video class="mv" muted playsinline controls preload="none" poster="/media/howto/backup_en.webp" width="1280" height="720" aria-label="Sicherung/Wiederherstellung" style="max-width:100%;height:auto"><source src="/media/howto/backup_x.mp4?v=b1" type="video/mp4"><track kind="captions" srclang="de" label="Deutsch" src="/docs/media/howto/backup_de.vtt?v=b1" default></video>
 
 <small>Sprache: Englisch, Kokoro (synthetische Stimme), mit deutschen Untertiteln. Daten und Namen sind fiktiv.</small>
 <!-- /mv:backup -->

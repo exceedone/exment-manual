@@ -16,10 +16,10 @@ Nội dung của trang này như sau.
 ![Màn hình dashboard](../img/dashboard/dashboard_sample.png)
 
 <!-- mv:dashboards -->
-**Xem video (40 giây)**  
+**Xem video (41 giây)**  
 Từ dashboard trống đến khi có danh sách và biểu đồ trên một màn hình.
 
-<video class="mv" muted playsinline controls preload="none" poster="/media/howto/dashboards_en.webp" width="1280" height="720" aria-label="Dashboard" style="max-width:100%;height:auto"><source src="/media/howto/dashboards_x.mp4" type="video/mp4"><track kind="captions" srclang="vi" label="Tiếng Việt" src="/docs/media/howto/dashboards_vi.vtt" default></video>
+<video class="mv" muted playsinline controls preload="none" poster="/media/howto/dashboards_en.webp" width="1280" height="720" aria-label="Dashboard" style="max-width:100%;height:auto"><source src="/media/howto/dashboards_x.mp4?v=b1" type="video/mp4"><track kind="captions" srclang="vi" label="Tiếng Việt" src="/docs/media/howto/dashboards_vi.vtt?v=b1" default></video>
 
 <small>Giọng đọc: tiếng Anh, Kokoro (giọng tổng hợp), có phụ đề tiếng Việt. Dữ liệu và tên trên màn hình là giả định.</small>
 <!-- /mv:dashboards -->

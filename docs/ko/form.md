@@ -9,10 +9,10 @@ Exment의 [데이터 폼 화면](/ko/data_form)(데이터를 입력하는 화면
 - 조건에 따라 쓰는 폼을 전환한다: 아래의 "폼 표시 조건 설정"
 
 <!-- mv:forms -->
-**동영상으로 보기(44초)**  
+**동영상으로 보기(46초)**  
 입력 화면의 항목 순서와 위치를 바꾸는 법을 알 수 있습니다.
 
-<video class="mv" muted playsinline controls preload="none" poster="/media/howto/forms_en.webp" width="1280" height="720" aria-label="사용자 정의 폼" style="max-width:100%;height:auto"><source src="/media/howto/forms_x.mp4" type="video/mp4"><track kind="captions" srclang="ko" label="한국어" src="/docs/media/howto/forms_ko.vtt" default></video>
+<video class="mv" muted playsinline controls preload="none" poster="/media/howto/forms_en.webp" width="1280" height="720" aria-label="사용자 정의 폼" style="max-width:100%;height:auto"><source src="/media/howto/forms_x.mp4?v=b1" type="video/mp4"><track kind="captions" srclang="ko" label="한국어" src="/docs/media/howto/forms_ko.vtt?v=b1" default></video>
 
 <small>음성: 영어, Kokoro(합성 음성), 한국어 자막. 화면의 데이터와 이름은 가상입니다.</small>
 <!-- /mv:forms -->

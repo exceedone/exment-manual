@@ -36,10 +36,10 @@ Die nötigen Versionen von PHP und der Datenbank stehen unten unter „Betriebsu
 - Für Umgebungen, die in der Liste unten fehlen, gibt es kein Handbuch. Wir bitten um Ihr Verständnis.
 
 <!-- mv:server_choice -->
-**Als Video ansehen (67 Sekunden)**  
+**Als Video ansehen (71 Sekunden)**  
 So wählen Sie den Ort für die Installation und bereiten alles der Reihe nach vor.
 
-<video class="mv" muted playsinline controls preload="none" poster="/media/howto/server_choice_en.webp" width="1280" height="720" aria-label="Server wählen und vorbereiten" style="max-width:100%;height:auto"><source src="/media/howto/server_choice_x.mp4" type="video/mp4"><track kind="captions" srclang="de" label="Deutsch" src="/docs/media/howto/server_choice_de.vtt" default></video>
+<video class="mv" muted playsinline controls preload="none" poster="/media/howto/server_choice_en.webp" width="1280" height="720" aria-label="Server wählen und vorbereiten" style="max-width:100%;height:auto"><source src="/media/howto/server_choice_x.mp4?v=b1" type="video/mp4"><track kind="captions" srclang="de" label="Deutsch" src="/docs/media/howto/server_choice_de.vtt?v=b1" default></video>
 
 <small>Sprache: Englisch, Kokoro (synthetische Stimme), mit deutschen Untertiteln. Daten und Namen sind fiktiv.</small>
 <!-- /mv:server_choice -->

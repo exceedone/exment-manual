@@ -1,28 +1,28 @@
 WEBVTT
 
-00:00:00.100 --> 00:00:04.136 line:56%
+00:00:00.100 --> 00:00:04.296 line:56%
 쓰는 기능만 켜기
 
-00:00:04.286 --> 00:00:10.955 line:84% position:13% size:85% align:start
+00:00:04.446 --> 00:00:11.390 line:84% position:13% size:85% align:start
 관리자로 로그인해 "Settings: System"(시스템)의
 "Feature Management"(기능 관리)를 엽니다.
 
-00:00:11.105 --> 00:00:14.929 line:84% position:13% size:85% align:start
+00:00:11.540 --> 00:00:15.362 line:84% position:13% size:85% align:start
 기능은 이름으로 찾을 수 있습니다.
 
-00:00:15.079 --> 00:00:18.902 line:84% position:13% size:85% align:start
+00:00:15.512 --> 00:00:19.345 line:84% position:13% size:85% align:start
 무엇을 할 수 있는지는
 "Manual"(매뉴얼)에서 읽을 수 있습니다.
 
-00:00:19.052 --> 00:00:22.738 line:84% position:13% size:85% align:start
+00:00:19.495 --> 00:00:23.112 line:84% position:13% size:85% align:start
 쓰고 싶은 기능의 "Use"(사용)에 표시합니다.
 
-00:00:22.888 --> 00:00:27.876 line:84% position:13% size:85% align:start
+00:00:23.262 --> 00:00:28.476 line:84% position:13% size:85% align:start
 "Who may use it"(쓸 수 있는
 사람)를 고르면 정한 사람만 쓸 수 있습니다.
 
-00:00:28.026 --> 00:00:31.704 line:84% position:13% size:85% align:start
+00:00:28.626 --> 00:00:32.464 line:84% position:13% size:85% align:start
 "Save"(저장)를 누르면 쓸 수 있게 됩니다.
 
-00:00:31.854 --> 00:00:36.833 line:56%
+00:00:32.614 --> 00:00:37.799 line:56%
 "사용 안 함"으로 되돌려도 데이터는 남습니다

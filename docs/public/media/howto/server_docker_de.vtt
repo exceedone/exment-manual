@@ -1,53 +1,53 @@
 WEBVTT
 
-00:00:00.100 --> 00:00:05.061 line:56%
+00:00:00.100 --> 00:00:05.331 line:56%
 Exment mit Docker betreiben
 
-00:00:05.211 --> 00:00:10.970 line:84% position:13% size:85% align:start
+00:00:05.481 --> 00:00:11.495 line:84% position:13% size:85% align:start
 Installieren Sie zuerst Docker.
 Dies sind die Befehle für Ubuntu.
 
-00:00:11.120 --> 00:00:16.655 line:84% position:13% size:85% align:start
+00:00:11.645 --> 00:00:17.514 line:84% position:13% size:85% align:start
 Testen Sie es. Erscheint
 diese Meldung, läuft Docker.
 
-00:00:16.805 --> 00:00:21.491 line:84% position:13% size:85% align:start
+00:00:17.664 --> 00:00:22.598 line:84% position:13% size:85% align:start
 Laden Sie dann die Dateien
 herunter, mit denen Exment läuft.
 
-00:00:21.641 --> 00:00:26.982 line:84% position:13% size:85% align:start
+00:00:22.748 --> 00:00:28.261 line:84% position:13% size:85% align:start
 Legen Sie noch eines hinein.
 Ändern Sie den Ordnernamen nicht.
 
-00:00:27.132 --> 00:00:32.624 line:84% position:13% size:85% align:start
+00:00:28.411 --> 00:00:34.083 line:84% position:13% size:85% align:start
 Bauen Sie die Umgebung auf. Beim
 ersten Mal dauert es etwas.
 
-00:00:32.774 --> 00:00:36.859 line:84% position:13% size:85% align:start
+00:00:34.233 --> 00:00:38.312 line:84% position:13% size:85% align:start
 Starten Sie Exment dann mit diesem Befehl.
 
-00:00:37.009 --> 00:00:42.800 line:84% position:13% size:85% align:start
+00:00:38.462 --> 00:00:44.573 line:84% position:13% size:85% align:start
 Dieser Fehler heißt: Ein anderes
 Programm nutzt denselben Port.
 
-00:00:42.950 --> 00:00:48.152 line:84% position:13% size:85% align:start
+00:00:44.723 --> 00:00:50.128 line:84% position:13% size:85% align:start
 Ändern Sie die Portnummer in
 der .env und starten Sie neu.
 
-00:00:48.302 --> 00:00:53.730 line:84% position:13% size:85% align:start
+00:00:50.278 --> 00:00:55.888 line:84% position:13% size:85% align:start
 Öffnen Sie localhost im Browser
 und wählen Sie die Sprache.
 
-00:00:53.880 --> 00:00:58.831 line:84% position:13% size:85% align:start
+00:00:56.038 --> 00:01:01.188 line:84% position:13% size:85% align:start
 Der Hostname der Datenbank ist mysql.
 
-00:00:58.981 --> 00:01:04.167 line:84% position:13% size:85% align:start
+00:01:01.338 --> 00:01:06.703 line:84% position:13% size:85% align:start
 Klicken Sie auf „Execute Install“
 und warten Sie bis zum Ende.
 
-00:01:04.317 --> 00:01:10.205 line:84% position:13% size:85% align:start
+00:01:06.853 --> 00:01:13.050 line:84% position:13% size:85% align:start
 Nach einem Neustart des Computers
 mit demselben Befehl wieder starten.
 
-00:01:10.355 --> 00:01:14.448 line:56%
+00:01:13.200 --> 00:01:17.415 line:56%
 Anmelden, und es ist fertig

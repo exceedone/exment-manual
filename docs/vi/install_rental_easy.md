@@ -8,10 +8,10 @@ Cách cài Exment lên máy chủ thuê (Xserver, Sakura Internet, v.v.) chỉ b
 Để tự cài bằng SSH, xem [Máy chủ thuê](/vi/install_rental).
 
 <!-- mv:server_rental_easy -->
-**Xem video (69 giây)**  
+**Xem video (71 giây)**  
 Các bước, từ khi đặt một tệp đến khi mở màn hình cài đặt Exment.
 
-<video class="mv" muted playsinline controls preload="none" poster="/media/howto/server_rental_easy_en.webp" width="1280" height="720" aria-label="Cài đặt dễ dàng (máy chủ thuê)" style="max-width:100%;height:auto"><source src="/media/howto/server_rental_easy_x.mp4" type="video/mp4"><track kind="captions" srclang="vi" label="Tiếng Việt" src="/docs/media/howto/server_rental_easy_vi.vtt" default></video>
+<video class="mv" muted playsinline controls preload="none" poster="/media/howto/server_rental_easy_en.webp" width="1280" height="720" aria-label="Cài đặt dễ dàng (máy chủ thuê)" style="max-width:100%;height:auto"><source src="/media/howto/server_rental_easy_x.mp4?v=b1" type="video/mp4"><track kind="captions" srclang="vi" label="Tiếng Việt" src="/docs/media/howto/server_rental_easy_vi.vtt?v=b1" default></video>
 
 <small>Giọng đọc: tiếng Anh, Kokoro (giọng tổng hợp), có phụ đề tiếng Việt. Dữ liệu và tên trên màn hình là giả định.</small>
 <!-- /mv:server_rental_easy -->

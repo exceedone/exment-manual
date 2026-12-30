@@ -1,55 +1,55 @@
 WEBVTT
 
-00:00:00.100 --> 00:00:05.762 line:56%
+00:00:00.100 --> 00:00:06.076 line:56%
 Cài Exment lên máy chủ Linux
 
-00:00:05.912 --> 00:00:11.457 line:84% position:13% size:85% align:start
+00:00:06.226 --> 00:00:11.867 line:84% position:13% size:85% align:start
 Trước tiên, cài PHP và máy chủ web Apache.
 
-00:00:11.607 --> 00:00:16.759 line:84% position:13% size:85% align:start
+00:00:12.017 --> 00:00:17.376 line:84% position:13% size:85% align:start
 Khởi động Apache. Nếu
 hiện active là đang chạy.
 
-00:00:16.909 --> 00:00:22.683 line:84% position:13% size:85% align:start
+00:00:17.526 --> 00:00:23.591 line:84% position:13% size:85% align:start
 Cho phép http và https qua tường lửa.
 
-00:00:22.833 --> 00:00:28.059 line:84% position:13% size:85% align:start
+00:00:23.741 --> 00:00:29.178 line:84% position:13% size:85% align:start
 Tiếp theo là composer, công
 cụ cài các thành phần.
 
-00:00:28.209 --> 00:00:34.024 line:84% position:13% size:85% align:start
+00:00:29.328 --> 00:00:35.368 line:84% position:13% size:85% align:start
 Chỉ công khai thư mục
 public nằm trong exment.
 
-00:00:34.174 --> 00:00:38.286 line:84% position:13% size:85% align:start
+00:00:35.518 --> 00:00:39.702 line:84% position:13% size:85% align:start
 Tải Exment về và giải nén.
 
-00:00:38.436 --> 00:00:44.094 line:84% position:13% size:85% align:start
+00:00:39.852 --> 00:00:45.815 line:84% position:13% size:85% align:start
 Đặt quyền. Khi được hỏi
 tên, nhấn Enter hai lần.
 
-00:00:44.244 --> 00:00:49.664 line:84% position:13% size:85% align:start
+00:00:45.965 --> 00:00:51.625 line:84% position:13% size:85% align:start
 Không tắt SELinux, hãy thêm
 các thiết lập ở trang này.
 
-00:00:49.814 --> 00:00:54.874 line:84% position:13% size:85% align:start
+00:00:51.775 --> 00:00:57.130 line:84% position:13% size:85% align:start
 Mở máy chủ bằng trình
 duyệt và chọn ngôn ngữ.
 
-00:00:55.024 --> 00:01:00.389 line:84% position:13% size:85% align:start
+00:00:57.280 --> 00:01:02.996 line:84% position:13% size:85% align:start
 Nhập tên và mật khẩu của
 cơ sở dữ liệu đã chuẩn bị.
 
-00:01:00.539 --> 00:01:06.286 line:84% position:13% size:85% align:start
+00:01:03.146 --> 00:01:09.108 line:84% position:13% size:85% align:start
 Kiểm tra thiết lập máy chủ. Sửa
 mục màu đỏ rồi mới tiếp tục.
 
-00:01:06.436 --> 00:01:11.622 line:84% position:13% size:85% align:start
+00:01:09.258 --> 00:01:14.623 line:84% position:13% size:85% align:start
 Nhấn “Execute Install” và chờ đến khi xong.
 
-00:01:11.772 --> 00:01:17.238 line:84% position:13% size:85% align:start
+00:01:14.773 --> 00:01:20.499 line:84% position:13% size:85% align:start
 Khi xong, chạy lệnh này
 để đưa quyền về như cũ.
 
-00:01:17.388 --> 00:01:21.491 line:56%
+00:01:20.649 --> 00:01:24.873 line:56%
 Đăng nhập được là xong

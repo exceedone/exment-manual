@@ -1,40 +1,40 @@
 WEBVTT
 
-00:00:00.100 --> 00:00:02.936 line:56%
+00:00:00.100 --> 00:00:02.993 line:56%
 备份 Exment 数据的方法。
 
-00:00:03.086 --> 00:00:08.925 line:84% position:13% size:85% align:start
+00:00:03.143 --> 00:00:09.222 line:84% position:13% size:85% align:start
 以管理员身份打开“Settings: System”
 （设置：系统）中的“Backup”。
 
-00:00:09.075 --> 00:00:12.704 line:84% position:13% size:85% align:start
+00:00:09.372 --> 00:00:13.009 line:84% position:13% size:85% align:start
 点击右上角的“Backup”（备份）。
 
-00:00:12.854 --> 00:00:16.058 line:84% position:13% size:85% align:start
+00:00:13.159 --> 00:00:16.345 line:84% position:13% size:85% align:start
 点击“Confirm”（确认）。
 
-00:00:16.208 --> 00:00:19.924 line:84% position:13% size:85% align:start
+00:00:16.495 --> 00:00:20.208 line:84% position:13% size:85% align:start
 请等待完成。
 
-00:00:20.074 --> 00:00:23.793 line:84% position:13% size:85% align:start
+00:00:20.358 --> 00:00:24.016 line:84% position:13% size:85% align:start
 确认显示“Succeeded”（成功）。
 
-00:00:23.943 --> 00:00:29.032 line:84% position:13% size:85% align:start
+00:00:24.166 --> 00:00:29.562 line:84% position:13% size:85% align:start
 点击最右侧的图标，下载文件。
 
-00:00:29.182 --> 00:00:36.336 line:84% position:13% size:85% align:start
+00:00:29.712 --> 00:00:37.416 line:84% position:13% size:85% align:start
 打开 zip 检查。
 如果 .sql 文件是 0 字节，请重新备份。
 
-00:00:36.486 --> 00:00:42.451 line:84% position:13% size:85% align:start
+00:00:37.566 --> 00:00:43.853 line:84% position:13% size:85% align:start
 把“Auto Backup”（自动备份）设为 YES，
 就会在固定时间备份。
 
-00:00:42.601 --> 00:00:47.385 line:84% position:13% size:85% align:start
+00:00:44.003 --> 00:00:48.933 line:84% position:13% size:85% align:start
 设置间隔天数和时间，然后点击“Save”。
 
-00:00:47.535 --> 00:00:52.237 line:84% position:13% size:85% align:start
+00:00:49.083 --> 00:00:54.059 line:84% position:13% size:85% align:start
 自动备份还需要设置任务计划。
 
-00:00:52.387 --> 00:00:57.040 line:56%
+00:00:54.209 --> 00:00:58.970 line:56%
 在进行较大的更改之前，也请先备份。

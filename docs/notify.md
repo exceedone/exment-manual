@@ -3,10 +3,10 @@ This page explains how to set up notifications: Exment tells users, or given ema
 It is for administrators who set up tables.
 
 <!-- mv:notifications -->
-**Watch the video (51 seconds)**  
+**Watch the video (53 seconds)**  
 Make a notification that arrives at the bell when data changes.
 
-<video class="mv" muted playsinline controls preload="none" poster="/media/howto/notifications_en.webp" width="1280" height="720" aria-label="Notification / Email sending settings" style="max-width:100%;height:auto"><source src="/media/howto/notifications_en.mp4" type="video/mp4"><track kind="captions" srclang="en" label="English" src="/docs/media/howto/notifications_en.vtt"></video>
+<video class="mv" muted playsinline controls preload="none" poster="/media/howto/notifications_en.webp" width="1280" height="720" aria-label="Notification / Email sending settings" style="max-width:100%;height:auto"><source src="/media/howto/notifications_en.mp4?v=b1" type="video/mp4"><track kind="captions" srclang="en" label="English" src="/docs/media/howto/notifications_en.vtt?v=b1"></video>
 
 <small>Voice: Kokoro (synthetic voice). Data and names on the screens are fictional.</small>
 <!-- /mv:notifications -->

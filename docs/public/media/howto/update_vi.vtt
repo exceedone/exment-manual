@@ -1,49 +1,49 @@
 WEBVTT
 
-00:00:00.100 --> 00:00:04.986 line:56%
+00:00:00.100 --> 00:00:05.125 line:56%
 Cách cập nhật Exment, dành cho
 người làm việc trên máy chủ.
 
-00:00:05.136 --> 00:00:09.757 line:84% position:13% size:85% align:start
+00:00:05.275 --> 00:00:10.021 line:84% position:13% size:85% align:start
 Trong “Cài đặt hệ thống”,
 kiểm tra phiên bản hiện tại.
 
-00:00:09.907 --> 00:00:15.246 line:84% position:13% size:85% align:start
+00:00:10.171 --> 00:00:15.784 line:84% position:13% size:85% align:start
 Các bước tùy theo phiên bản. Tìm phiên
 bản của bạn trong bảng ở trang này.
 
-00:00:15.396 --> 00:00:18.873 line:84% position:13% size:85% align:start
+00:00:15.934 --> 00:00:19.559 line:84% position:13% size:85% align:start
 Trước tiên, hãy sao lưu.
 
-00:00:19.023 --> 00:00:23.890 line:84% position:13% size:85% align:start
+00:00:19.709 --> 00:00:24.780 line:84% position:13% size:85% align:start
 Khi xong, tải về và kiểm tra bên trong.
 
-00:00:24.040 --> 00:00:30.098 line:84% position:13% size:85% align:start
+00:00:24.930 --> 00:00:31.217 line:84% position:13% size:85% align:start
 Sao chép cả hai tệp này
 ra ngoài thư mục Exment.
 
-00:00:30.248 --> 00:00:35.820 line:84% position:13% size:85% align:start
+00:00:31.367 --> 00:00:37.186 line:84% position:13% size:85% align:start
 Ghi lại số dữ liệu của các bảng
 chính để so sánh sau khi cập nhật.
 
-00:00:35.970 --> 00:00:42.374 line:84% position:13% size:85% align:start
+00:00:37.336 --> 00:00:44.088 line:84% position:13% size:85% align:start
 Trên Linux, tải tệp cập
 nhật. Chỉ cần làm lần đầu.
 
-00:00:42.524 --> 00:00:46.411 line:84% position:13% size:85% align:start
+00:00:44.238 --> 00:00:48.099 line:84% position:13% size:85% align:start
 Chạy tệp trong thư mục Exment.
 
-00:00:46.561 --> 00:00:50.446 line:84% position:13% size:85% align:start
+00:00:48.249 --> 00:00:52.253 line:84% position:13% size:85% align:start
 Trên Windows, dùng tệp này.
 
-00:00:50.596 --> 00:00:56.600 line:84% position:13% size:85% align:start
+00:00:52.403 --> 00:00:58.578 line:84% position:13% size:85% align:start
 Khi xong, chạy lệnh này và
 kiểm tra không còn “Pending”.
 
-00:00:56.750 --> 00:01:00.500 line:84% position:13% size:85% align:start
+00:00:58.728 --> 00:01:02.836 line:84% position:13% size:85% align:start
 Tải lại màn hình và kiểm
 tra phiên bản đã mới chưa.
 
-00:01:00.650 --> 00:01:06.614 line:56%
+00:01:02.986 --> 00:01:09.132 line:56%
 Kiểm tra cả số dữ liệu và
 các màn hình dùng hằng ngày.

@@ -3,10 +3,10 @@ Cách đưa Exment lên phiên bản mới hơn.
 Về những thay đổi của từng phiên bản, vui lòng xem [release note](/release_note).
 
 <!-- mv:update -->
-**Xem video (67 giây)**  
+**Xem video (69 giây)**  
 Thứ tự cập nhật: sao lưu trước, cuối cùng kiểm tra phiên bản và số dữ liệu.
 
-<video class="mv" muted playsinline controls preload="none" poster="/media/howto/update_en.webp" width="1280" height="720" aria-label="Cập nhật" style="max-width:100%;height:auto"><source src="/media/howto/update_x.mp4" type="video/mp4"><track kind="captions" srclang="vi" label="Tiếng Việt" src="/docs/media/howto/update_vi.vtt" default></video>
+<video class="mv" muted playsinline controls preload="none" poster="/media/howto/update_en.webp" width="1280" height="720" aria-label="Cập nhật" style="max-width:100%;height:auto"><source src="/media/howto/update_x.mp4?v=b1" type="video/mp4"><track kind="captions" srclang="vi" label="Tiếng Việt" src="/docs/media/howto/update_vi.vtt?v=b1" default></video>
 
 <small>Giọng đọc: tiếng Anh, Kokoro (giọng tổng hợp), có phụ đề tiếng Việt. Dữ liệu và tên trên màn hình là giả định.</small>
 <!-- /mv:update -->

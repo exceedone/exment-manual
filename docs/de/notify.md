@@ -13,10 +13,10 @@ Eine Benachrichtigung entsteht aus den folgenden 3 Festlegungen.
 
 
 <!-- mv:notifications -->
-**Als Video ansehen (51 Sekunden)**  
+**Als Video ansehen (53 Sekunden)**  
 Eine Benachrichtigung anlegen, die bei Änderungen an der Glocke erscheint.
 
-<video class="mv" muted playsinline controls preload="none" poster="/media/howto/notifications_en.webp" width="1280" height="720" aria-label="Benachrichtigungen und E-Mail-Versand einstellen" style="max-width:100%;height:auto"><source src="/media/howto/notifications_x.mp4" type="video/mp4"><track kind="captions" srclang="de" label="Deutsch" src="/docs/media/howto/notifications_de.vtt" default></video>
+<video class="mv" muted playsinline controls preload="none" poster="/media/howto/notifications_en.webp" width="1280" height="720" aria-label="Benachrichtigungen und E-Mail-Versand einstellen" style="max-width:100%;height:auto"><source src="/media/howto/notifications_x.mp4?v=b1" type="video/mp4"><track kind="captions" srclang="de" label="Deutsch" src="/docs/media/howto/notifications_de.vtt?v=b1" default></video>
 
 <small>Sprache: Englisch, Kokoro (synthetische Stimme), mit deutschen Untertiteln. Daten und Namen sind fiktiv.</small>
 <!-- /mv:notifications -->

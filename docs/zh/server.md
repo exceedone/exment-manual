@@ -36,10 +36,10 @@
 - 没有准备下面列表以外的环境的手册。敬请谅解。
 
 <!-- mv:server_choice -->
-**观看视频（67秒）**  
+**观看视频（71秒）**  
 了解如何选择安装位置，以及准备的顺序。
 
-<video class="mv" muted playsinline controls preload="none" poster="/media/howto/server_choice_en.webp" width="1280" height="720" aria-label="选择服务器和准备顺序" style="max-width:100%;height:auto"><source src="/media/howto/server_choice_x.mp4" type="video/mp4"><track kind="captions" srclang="zh" label="简体中文" src="/docs/media/howto/server_choice_zh.vtt" default></video>
+<video class="mv" muted playsinline controls preload="none" poster="/media/howto/server_choice_en.webp" width="1280" height="720" aria-label="选择服务器和准备顺序" style="max-width:100%;height:auto"><source src="/media/howto/server_choice_x.mp4?v=b1" type="video/mp4"><track kind="captions" srclang="zh" label="简体中文" src="/docs/media/howto/server_choice_zh.vtt?v=b1" default></video>
 
 <small>语音：英语，Kokoro（合成语音），附中文字幕。画面中的数据和名称均为虚构。</small>
 <!-- /mv:server_choice -->

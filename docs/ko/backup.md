@@ -9,10 +9,10 @@ Exment의 데이터를 저장해 두는 "백업"과, 저장한 데이터로 원�
 | 명령으로 한다 | (상급자용)명령에 의한 백업·(상급자용)명령에 의한 복원 |
 
 <!-- mv:backup -->
-**동영상으로 보기(57초)**  
+**동영상으로 보기(59초)**  
 백업하는 방법, 확인하는 방법, 자동 백업 설정을 알 수 있습니다.
 
-<video class="mv" muted playsinline controls preload="none" poster="/media/howto/backup_en.webp" width="1280" height="720" aria-label="백업·복원" style="max-width:100%;height:auto"><source src="/media/howto/backup_x.mp4" type="video/mp4"><track kind="captions" srclang="ko" label="한국어" src="/docs/media/howto/backup_ko.vtt" default></video>
+<video class="mv" muted playsinline controls preload="none" poster="/media/howto/backup_en.webp" width="1280" height="720" aria-label="백업·복원" style="max-width:100%;height:auto"><source src="/media/howto/backup_x.mp4?v=b1" type="video/mp4"><track kind="captions" srclang="ko" label="한국어" src="/docs/media/howto/backup_ko.vtt?v=b1" default></video>
 
 <small>음성: 영어, Kokoro(합성 음성), 한국어 자막. 화면의 데이터와 이름은 가상입니다.</small>
 <!-- /mv:backup -->

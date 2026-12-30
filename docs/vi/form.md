@@ -9,10 +9,10 @@ Nội dung thiết lập ở đây được áp dụng vào [màn hình form d�
 - Chuyển form được dùng theo điều kiện: "Thiết lập thứ tự ưu tiên form" ở dưới
 
 <!-- mv:forms -->
-**Xem video (44 giây)**  
+**Xem video (46 giây)**  
 Cách đổi thứ tự và vị trí các mục trên màn hình nhập.
 
-<video class="mv" muted playsinline controls preload="none" poster="/media/howto/forms_en.webp" width="1280" height="720" aria-label="Form tùy chỉnh" style="max-width:100%;height:auto"><source src="/media/howto/forms_x.mp4" type="video/mp4"><track kind="captions" srclang="vi" label="Tiếng Việt" src="/docs/media/howto/forms_vi.vtt" default></video>
+<video class="mv" muted playsinline controls preload="none" poster="/media/howto/forms_en.webp" width="1280" height="720" aria-label="Form tùy chỉnh" style="max-width:100%;height:auto"><source src="/media/howto/forms_x.mp4?v=b1" type="video/mp4"><track kind="captions" srclang="vi" label="Tiếng Việt" src="/docs/media/howto/forms_vi.vtt?v=b1" default></video>
 
 <small>Giọng đọc: tiếng Anh, Kokoro (giọng tổng hợp), có phụ đề tiếng Việt. Dữ liệu và tên trên màn hình là giả định.</small>
 <!-- /mv:forms -->

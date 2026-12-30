@@ -1,43 +1,43 @@
 WEBVTT
 
-00:00:00.100 --> 00:00:04.176 line:56%
+00:00:00.100 --> 00:00:04.350 line:56%
 Cài ở đâu, chuẩn bị gì trước
 
-00:00:04.326 --> 00:00:08.547 line:84% position:13% size:85% align:start
+00:00:04.500 --> 00:00:08.841 line:84% position:13% size:85% align:start
 Chọn nơi cài theo điều bạn muốn làm.
 
-00:00:08.697 --> 00:00:13.594 line:84% position:13% size:85% align:start
+00:00:08.991 --> 00:00:14.113 line:84% position:13% size:85% align:start
 Muốn dùng thử: máy tính của bạn hoặc Docker.
 
-00:00:13.744 --> 00:00:20.855 line:84% position:13% size:85% align:start
+00:00:14.263 --> 00:00:22.052 line:84% position:13% size:85% align:start
 Muốn công khai dễ dàng: máy chủ thuê.
 
-00:00:21.005 --> 00:00:25.584 line:84% position:13% size:85% align:start
+00:00:22.202 --> 00:00:26.956 line:84% position:13% size:85% align:start
 Trên máy chủ của mình:
 Linux hoặc Windows Server.
 
-00:00:25.734 --> 00:00:32.490 line:84% position:13% size:85% align:start
+00:00:27.106 --> 00:00:34.371 line:84% position:13% size:85% align:start
 Trên đám mây: AWS hoặc Azure. Cấu hình
 dự phòng dành cho người dùng nâng cao.
 
-00:00:32.640 --> 00:00:37.170 line:84% position:13% size:85% align:start
+00:00:34.521 --> 00:00:39.276 line:84% position:13% size:85% align:start
 Chọn xong, hãy chuẩn bị theo thứ tự này.
 
-00:00:37.320 --> 00:00:43.473 line:84% position:13% size:85% align:start
+00:00:39.426 --> 00:00:46.166 line:84% position:13% size:85% align:start
 Trước là máy chủ Web, sau đó
 composer, công cụ cài các thành phần.
 
-00:00:43.623 --> 00:00:48.970 line:84% position:13% size:85% align:start
+00:00:46.316 --> 00:00:51.866 line:84% position:13% size:85% align:start
 Tạo cơ sở dữ liệu trống.
 Ghi lại tên và mật khẩu.
 
-00:00:49.120 --> 00:00:54.418 line:84% position:13% size:85% align:start
+00:00:52.016 --> 00:00:57.517 line:84% position:13% size:85% align:start
 Cài Exment. Cách cài đơn giản
 có hướng dẫn trên màn hình.
 
-00:00:54.568 --> 00:01:00.368 line:84% position:13% size:85% align:start
+00:00:57.667 --> 00:01:03.834 line:84% position:13% size:85% align:start
 Kiểm tra yêu cầu hệ thống. Sửa
 mục màu đỏ rồi mới tiếp tục.
 
-00:01:00.518 --> 00:01:07.291 line:56%
+00:01:03.984 --> 00:01:10.971 line:56%
 Tiếp theo, mở hướng dẫn cho nơi bạn chọn

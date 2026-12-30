@@ -6,10 +6,10 @@ Nota: al principio no se usa. El administrador del sistema debe activar "Claves 
 Nota: los tokens de acceso de OAuth ([Configuración de la API](/es/api)) se pueden usar como hasta ahora.
 
 <!-- mv:api_keys -->
-**Ver en vídeo (82 segundos)**  
+**Ver en vídeo (86 segundos)**  
 Cómo crear una clave de API y dejar que una IA lea sus datos en Exment.
 
-<video class="mv" muted playsinline controls preload="none" poster="/media/howto/api_keys_en.webp" width="1280" height="720" aria-label="Claves de API" style="max-width:100%;height:auto"><source src="/media/howto/api_keys_x.mp4" type="video/mp4"><track kind="captions" srclang="es" label="Español" src="/docs/media/howto/api_keys_es.vtt" default></video>
+<video class="mv" muted playsinline controls preload="none" poster="/media/howto/api_keys_en.webp" width="1280" height="720" aria-label="Claves de API" style="max-width:100%;height:auto"><source src="/media/howto/api_keys_x.mp4?v=b1" type="video/mp4"><track kind="captions" srclang="es" label="Español" src="/docs/media/howto/api_keys_es.vtt?v=b1" default></video>
 
 <small>Voz: inglés, Kokoro (voz sintética), con subtítulos en español. Los datos y nombres son ficticios.</small>
 <!-- /mv:api_keys -->

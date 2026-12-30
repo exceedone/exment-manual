@@ -1,28 +1,28 @@
 WEBVTT
 
-00:00:00.100 --> 00:00:04.337 line:56%
+00:00:00.100 --> 00:00:04.625 line:56%
 보고 싶은 것을 한 화면에
 
-00:00:04.487 --> 00:00:09.223 line:84% position:13% size:85% align:start
+00:00:04.775 --> 00:00:09.738 line:84% position:13% size:85% align:start
 오른쪽 위의 "Dashboard"(대시보드)에서
 새로 만듭니다.
 
-00:00:09.373 --> 00:00:12.579 line:84% position:13% size:85% align:start
+00:00:09.888 --> 00:00:13.120 line:84% position:13% size:85% align:start
 표시 이름을 붙입니다.
 
-00:00:12.729 --> 00:00:17.409 line:84% position:13% size:85% align:start
+00:00:13.270 --> 00:00:18.164 line:84% position:13% size:85% align:start
 한 줄에 몇 개를 놓을지 고릅니다.
 4개까지 놓을 수 있습니다.
 
-00:00:17.559 --> 00:00:23.617 line:84% position:13% size:85% align:start
+00:00:18.314 --> 00:00:24.619 line:84% position:13% size:85% align:start
 저장하면 빈 상자가 생깁니다. "New"(새로
 만들기)에서 놓을 것을 고릅니다.
 
-00:00:23.767 --> 00:00:28.585 line:84% position:13% size:85% align:start
+00:00:24.769 --> 00:00:29.719 line:84% position:13% size:85% align:start
 데이터 목록은 테이블과 뷰만 고르면 됩니다.
 
-00:00:28.735 --> 00:00:33.464 line:84% position:13% size:85% align:start
+00:00:29.869 --> 00:00:34.652 line:84% position:13% size:85% align:start
 차트는 집계 뷰의 숫자를 그래프로 보여 줍니다.
 
-00:00:33.614 --> 00:00:39.622 line:56%
+00:00:34.802 --> 00:00:41.043 line:56%
 먼저 집계 뷰를 만들면 빠릅니다

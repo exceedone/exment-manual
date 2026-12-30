@@ -8,10 +8,10 @@ En esta página se crean, modifican y eliminan las columnas de las tablas person
 > **Si empieza ahora**: el [ejemplo de más abajo](?id=example-status-column) usa la tabla «Clientes» creada en la página anterior. Si todavía no la ha creado, vea primero [Ejemplo: crear una tabla de clientes](/es/table?id=example-customer-table).
 
 <!-- mv:columns -->
-**Ver en vídeo (51 segundos)**  
+**Ver en vídeo (53 segundos)**  
 Se añade una columna de opciones a la tabla de clientes.
 
-<video class="mv" muted playsinline controls preload="none" poster="/media/howto/columns_en.webp" width="1280" height="720" aria-label="Gestión de columnas personalizadas" style="max-width:100%;height:auto"><source src="/media/howto/columns_x.mp4" type="video/mp4"><track kind="captions" srclang="es" label="Español" src="/docs/media/howto/columns_es.vtt" default></video>
+<video class="mv" muted playsinline controls preload="none" poster="/media/howto/columns_en.webp" width="1280" height="720" aria-label="Gestión de columnas personalizadas" style="max-width:100%;height:auto"><source src="/media/howto/columns_x.mp4?v=b1" type="video/mp4"><track kind="captions" srclang="es" label="Español" src="/docs/media/howto/columns_es.vtt?v=b1" default></video>
 
 <small>Voz: inglés, Kokoro (voz sintética), con subtítulos en español. Los datos y nombres son ficticios.</small>
 <!-- /mv:columns -->

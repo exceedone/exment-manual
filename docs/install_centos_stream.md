@@ -27,10 +27,10 @@ The overall flow is as follows.
 </figure>
 
 <!-- mv:server_linux -->
-**Watch the video (82 seconds)**  
+**Watch the video (85 seconds)**  
 See the whole flow: from an empty Linux server to your first login.
 
-<video class="mv" muted playsinline controls preload="none" poster="/media/howto/server_linux_en.webp" width="1280" height="720" aria-label="Environment Setup with Linux" style="max-width:100%;height:auto"><source src="/media/howto/server_linux_en.mp4" type="video/mp4"><track kind="captions" srclang="en" label="English" src="/docs/media/howto/server_linux_en.vtt"></video>
+<video class="mv" muted playsinline controls preload="none" poster="/media/howto/server_linux_en.webp" width="1280" height="720" aria-label="Environment Setup with Linux" style="max-width:100%;height:auto"><source src="/media/howto/server_linux_en.mp4?v=b1" type="video/mp4"><track kind="captions" srclang="en" label="English" src="/docs/media/howto/server_linux_en.vtt?v=b1"></video>
 
 <small>Voice: Kokoro (synthetic voice). Data and names on the screens are fictional.</small>
 <!-- /mv:server_linux -->

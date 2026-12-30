@@ -1,59 +1,59 @@
 WEBVTT
 
-00:00:00.100 --> 00:00:05.762 line:56%
+00:00:00.100 --> 00:00:06.076 line:56%
 Exment auf einem Linux-Server installieren
 
-00:00:05.912 --> 00:00:11.457 line:84% position:13% size:85% align:start
+00:00:06.226 --> 00:00:11.867 line:84% position:13% size:85% align:start
 Installieren Sie zuerst PHP
 und den Webserver Apache.
 
-00:00:11.607 --> 00:00:16.759 line:84% position:13% size:85% align:start
+00:00:12.017 --> 00:00:17.376 line:84% position:13% size:85% align:start
 Starten Sie Apache. Steht
 dort „active“, läuft er.
 
-00:00:16.909 --> 00:00:22.683 line:84% position:13% size:85% align:start
+00:00:17.526 --> 00:00:23.591 line:84% position:13% size:85% align:start
 Geben Sie http und https
 in der Firewall frei.
 
-00:00:22.833 --> 00:00:28.059 line:84% position:13% size:85% align:start
+00:00:23.741 --> 00:00:29.178 line:84% position:13% size:85% align:start
 Dann composer, das Werkzeug,
 das die Teile installiert.
 
-00:00:28.209 --> 00:00:34.024 line:84% position:13% size:85% align:start
+00:00:29.328 --> 00:00:35.368 line:84% position:13% size:85% align:start
 Veröffentlichen Sie nur den
 Ordner „public“ in exment.
 
-00:00:34.174 --> 00:00:38.286 line:84% position:13% size:85% align:start
+00:00:35.518 --> 00:00:39.702 line:84% position:13% size:85% align:start
 Laden Sie Exment herunter
 und entpacken Sie es.
 
-00:00:38.436 --> 00:00:44.094 line:84% position:13% size:85% align:start
+00:00:39.852 --> 00:00:45.815 line:84% position:13% size:85% align:start
 Setzen Sie die Rechte. Bei der Frage
 nach Namen zweimal Enter drücken.
 
-00:00:44.244 --> 00:00:49.664 line:84% position:13% size:85% align:start
+00:00:45.965 --> 00:00:51.625 line:84% position:13% size:85% align:start
 Lassen Sie SELinux an und ergänzen
 Sie die Einstellungen dieser Seite.
 
-00:00:49.814 --> 00:00:54.874 line:84% position:13% size:85% align:start
+00:00:51.775 --> 00:00:57.130 line:84% position:13% size:85% align:start
 Öffnen Sie den Server im Browser
 und wählen Sie die Sprache.
 
-00:00:55.024 --> 00:01:00.389 line:84% position:13% size:85% align:start
+00:00:57.280 --> 00:01:02.996 line:84% position:13% size:85% align:start
 Geben Sie Name und Passwort der
 vorbereiteten Datenbank ein.
 
-00:01:00.539 --> 00:01:06.286 line:84% position:13% size:85% align:start
+00:01:03.146 --> 00:01:09.108 line:84% position:13% size:85% align:start
 Prüfen Sie die Servereinstellungen.
 Rotes zuerst beheben.
 
-00:01:06.436 --> 00:01:11.622 line:84% position:13% size:85% align:start
+00:01:09.258 --> 00:01:14.623 line:84% position:13% size:85% align:start
 Klicken Sie auf „Execute Install“
 und warten Sie bis zum Ende.
 
-00:01:11.772 --> 00:01:17.238 line:84% position:13% size:85% align:start
+00:01:14.773 --> 00:01:20.499 line:84% position:13% size:85% align:start
 Setzen Sie danach mit diesem
 Befehl die Rechte zurück.
 
-00:01:17.388 --> 00:01:21.491 line:56%
+00:01:20.649 --> 00:01:24.873 line:56%
 Anmelden, und es ist fertig

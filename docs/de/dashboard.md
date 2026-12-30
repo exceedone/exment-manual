@@ -16,10 +16,10 @@ Diese Seite hat folgenden Inhalt.
 ![Dashboard-Seite](../img/dashboard/dashboard_sample.png)
 
 <!-- mv:dashboards -->
-**Als Video ansehen (40 Sekunden)**  
+**Als Video ansehen (41 Sekunden)**  
 Vom leeren Dashboard bis zu Liste und Diagramm auf einem Bildschirm.
 
-<video class="mv" muted playsinline controls preload="none" poster="/media/howto/dashboards_en.webp" width="1280" height="720" aria-label="Dashboard" style="max-width:100%;height:auto"><source src="/media/howto/dashboards_x.mp4" type="video/mp4"><track kind="captions" srclang="de" label="Deutsch" src="/docs/media/howto/dashboards_de.vtt" default></video>
+<video class="mv" muted playsinline controls preload="none" poster="/media/howto/dashboards_en.webp" width="1280" height="720" aria-label="Dashboard" style="max-width:100%;height:auto"><source src="/media/howto/dashboards_x.mp4?v=b1" type="video/mp4"><track kind="captions" srclang="de" label="Deutsch" src="/docs/media/howto/dashboards_de.vtt?v=b1" default></video>
 
 <small>Sprache: Englisch, Kokoro (synthetische Stimme), mit deutschen Untertiteln. Daten und Namen sind fiktiv.</small>
 <!-- /mv:dashboards -->

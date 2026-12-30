@@ -1,41 +1,41 @@
 WEBVTT
 
-00:00:00.100 --> 00:00:02.936 line:56%
+00:00:00.100 --> 00:00:02.993 line:56%
 Exment의 데이터를 백업하는 방법입니다.
 
-00:00:03.086 --> 00:00:08.925 line:84% position:13% size:85% align:start
+00:00:03.143 --> 00:00:09.222 line:84% position:13% size:85% align:start
 관리자로 "Settings: System"(설정:
 시스템)의 "Backup"을 엽니다.
 
-00:00:09.075 --> 00:00:12.704 line:84% position:13% size:85% align:start
+00:00:09.372 --> 00:00:13.009 line:84% position:13% size:85% align:start
 오른쪽 위의 "Backup"(백업)을 누릅니다.
 
-00:00:12.854 --> 00:00:16.058 line:84% position:13% size:85% align:start
+00:00:13.159 --> 00:00:16.345 line:84% position:13% size:85% align:start
 "Confirm"(확인)을 누릅니다.
 
-00:00:16.208 --> 00:00:19.924 line:84% position:13% size:85% align:start
+00:00:16.495 --> 00:00:20.208 line:84% position:13% size:85% align:start
 끝날 때까지 그대로 기다립니다.
 
-00:00:20.074 --> 00:00:23.793 line:84% position:13% size:85% align:start
+00:00:20.358 --> 00:00:24.016 line:84% position:13% size:85% align:start
 "Succeeded"(성공)라고 나오는지 확인합니다.
 
-00:00:23.943 --> 00:00:29.032 line:84% position:13% size:85% align:start
+00:00:24.166 --> 00:00:29.562 line:84% position:13% size:85% align:start
 맨 오른쪽 아이콘을 눌러 파일을 내려받습니다.
 
-00:00:29.182 --> 00:00:36.336 line:84% position:13% size:85% align:start
+00:00:29.712 --> 00:00:37.416 line:84% position:13% size:85% align:start
 zip을 열어 확인합니다. .sql
 파일이 0바이트이면 백업을 다시 합니다.
 
-00:00:36.486 --> 00:00:42.451 line:84% position:13% size:85% align:start
+00:00:37.566 --> 00:00:43.853 line:84% position:13% size:85% align:start
 "Auto Backup"(자동 백업)을
 YES로 하면 정해진 시각에 백업합니다.
 
-00:00:42.601 --> 00:00:47.385 line:84% position:13% size:85% align:start
+00:00:44.003 --> 00:00:48.933 line:84% position:13% size:85% align:start
 며칠마다, 몇 시에 할지 정하고
 "Save"를 누릅니다.
 
-00:00:47.535 --> 00:00:52.237 line:84% position:13% size:85% align:start
+00:00:49.083 --> 00:00:54.059 line:84% position:13% size:85% align:start
 자동 백업에는 작업 스케줄 설정도 필요합니다.
 
-00:00:52.387 --> 00:00:57.040 line:56%
+00:00:54.209 --> 00:00:58.970 line:56%
 큰 변경을 하기 전에도 백업해 둡니다.

@@ -36,10 +36,10 @@ Las versiones necesarias de PHP y de la base de datos están en «Entorno de fun
 - No tenemos manuales para los entornos que no están en la lista de abajo. Le pedimos su comprensión.
 
 <!-- mv:server_choice -->
-**Ver en vídeo (67 segundos)**  
+**Ver en vídeo (71 segundos)**  
 Cómo elegir dónde instalar Exment y en qué orden prepararlo todo.
 
-<video class="mv" muted playsinline controls preload="none" poster="/media/howto/server_choice_en.webp" width="1280" height="720" aria-label="Elegir y preparar el servidor" style="max-width:100%;height:auto"><source src="/media/howto/server_choice_x.mp4" type="video/mp4"><track kind="captions" srclang="es" label="Español" src="/docs/media/howto/server_choice_es.vtt" default></video>
+<video class="mv" muted playsinline controls preload="none" poster="/media/howto/server_choice_en.webp" width="1280" height="720" aria-label="Elegir y preparar el servidor" style="max-width:100%;height:auto"><source src="/media/howto/server_choice_x.mp4?v=b1" type="video/mp4"><track kind="captions" srclang="es" label="Español" src="/docs/media/howto/server_choice_es.vtt?v=b1" default></video>
 
 <small>Voz: inglés, Kokoro (voz sintética), con subtítulos en español. Los datos y nombres son ficticios.</small>
 <!-- /mv:server_choice -->

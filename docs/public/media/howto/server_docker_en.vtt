@@ -1,56 +1,56 @@
 WEBVTT
 
-00:00:00.500 --> 00:00:04.611
+00:00:00.500 --> 00:00:04.881
 Run Exment
 with Docker
 
-00:00:05.611 --> 00:00:09.320
+00:00:05.881 --> 00:00:09.845
 First, install Docker.
 These are the commands for Ubuntu.
 
-00:00:11.520 --> 00:00:15.005
+00:00:12.045 --> 00:00:15.864
 Try it out. If you see this message,
 Docker is working.
 
-00:00:17.205 --> 00:00:19.850
+00:00:18.064 --> 00:00:20.957
 Next, download the files
 that run Exment.
 
-00:00:22.050 --> 00:00:25.341
+00:00:23.157 --> 00:00:26.620
 Put one more inside it.
 Do not change the folder name.
 
-00:00:27.541 --> 00:00:30.983
+00:00:28.820 --> 00:00:32.442
 Build the environment.
 The first time, it takes a while.
 
-00:00:33.183 --> 00:00:35.218
+00:00:34.642 --> 00:00:36.671
 Then start Exment
 with this command.
 
-00:00:37.418 --> 00:00:41.159
+00:00:38.871 --> 00:00:42.932
 This error means that another program
 is using the same port.
 
-00:00:43.359 --> 00:00:46.517
+00:00:45.132 --> 00:00:48.493
 Change the port number in .env,
 and start it again.
 
-00:00:48.717 --> 00:00:52.095
+00:00:50.693 --> 00:00:54.253
 Open localhost in a browser,
 and choose your language.
 
-00:00:54.295 --> 00:00:57.196
+00:00:56.453 --> 00:00:59.553
 The host name of the database
 is mysql.
 
-00:00:59.396 --> 00:01:02.532
+00:01:01.753 --> 00:01:05.068
 Click Execute Install,
 and wait until it is done.
 
-00:01:04.732 --> 00:01:08.570
+00:01:07.268 --> 00:01:11.415
 After restarting the computer,
 start it again with the same command.
 
-00:01:10.770 --> 00:01:12.512
+00:01:13.615 --> 00:01:15.479
 Log in, and you are ready

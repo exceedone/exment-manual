@@ -9,10 +9,10 @@ It is for people who rent a server and want to install Exment on it themselves.
 To install it yourself with SSH, see [Rental server](/install_rental).
 
 <!-- mv:server_rental_easy -->
-**Watch the video (69 seconds)**  
+**Watch the video (71 seconds)**  
 See the flow: from placing one file to opening the installer of Exment.
 
-<video class="mv" muted playsinline controls preload="none" poster="/media/howto/server_rental_easy_en.webp" width="1280" height="720" aria-label="Easy install (rental server)" style="max-width:100%;height:auto"><source src="/media/howto/server_rental_easy_en.mp4" type="video/mp4"><track kind="captions" srclang="en" label="English" src="/docs/media/howto/server_rental_easy_en.vtt"></video>
+<video class="mv" muted playsinline controls preload="none" poster="/media/howto/server_rental_easy_en.webp" width="1280" height="720" aria-label="Easy install (rental server)" style="max-width:100%;height:auto"><source src="/media/howto/server_rental_easy_en.mp4?v=b1" type="video/mp4"><track kind="captions" srclang="en" label="English" src="/docs/media/howto/server_rental_easy_en.vtt?v=b1"></video>
 
 <small>Voice: Kokoro (synthetic voice). Data and names on the screens are fictional.</small>
 <!-- /mv:server_rental_easy -->

@@ -1,39 +1,39 @@
 WEBVTT
 
-00:00:00.100 --> 00:00:04.905 line:56%
+00:00:00.100 --> 00:00:05.129 line:56%
 Qué vista usar
 
-00:00:05.055 --> 00:00:09.232 line:84% position:13% size:85% align:start
+00:00:05.279 --> 00:00:09.454 line:84% position:13% size:85% align:start
 Cambie con «View» (Vista),
 arriba a la derecha.
 
-00:00:09.382 --> 00:00:15.192 line:84% position:13% size:85% align:start
+00:00:09.604 --> 00:00:15.725 line:84% position:13% size:85% align:start
 La lista muestra un registro por
 fila. Ideal para comparar detalles.
 
-00:00:15.342 --> 00:00:21.688 line:84% position:13% size:85% align:start
+00:00:15.875 --> 00:00:22.547 line:84% position:13% size:85% align:start
 El kanban tiene una columna por
 etapa, con recuento y total arriba.
 
-00:00:21.838 --> 00:00:27.044 line:84% position:13% size:85% align:start
+00:00:22.697 --> 00:00:28.285 line:84% position:13% size:85% align:start
 Mueva una tarjeta a la columna
 siguiente y su fase también cambia.
 
-00:00:27.194 --> 00:00:31.819 line:84% position:13% size:85% align:start
+00:00:28.435 --> 00:00:33.178 line:84% position:13% size:85% align:start
 Use el calendario para
 vencimientos y fechas previstas.
 
-00:00:31.969 --> 00:00:37.309 line:84% position:13% size:85% align:start
+00:00:33.328 --> 00:00:38.950 line:84% position:13% size:85% align:start
 El diagrama de Gantt dibuja una barra
 desde el inicio hasta el vencimiento.
 
-00:00:37.459 --> 00:00:42.991 line:84% position:13% size:85% align:start
+00:00:39.100 --> 00:00:44.807 line:84% position:13% size:85% align:start
 La línea vertical es hoy. Así
 detecta el trabajo retrasado.
 
-00:00:43.141 --> 00:00:48.745 line:84% position:13% size:85% align:start
+00:00:44.957 --> 00:00:50.761 line:84% position:13% size:85% align:start
 Si solo necesita totales y recuentos,
 también existe la vista de resumen.
 
-00:00:48.895 --> 00:00:53.087 line:56%
+00:00:50.911 --> 00:00:55.161 line:56%
 Empiece con una lista o un kanban

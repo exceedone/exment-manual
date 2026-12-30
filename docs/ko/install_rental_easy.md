@@ -8,10 +8,10 @@
 SSH로 직접 설치할 때는 [임대 서버](/ko/install_rental)를 보십시오.
 
 <!-- mv:server_rental_easy -->
-**동영상으로 보기(69초)**  
+**동영상으로 보기(71초)**  
 파일 하나를 두는 것부터 Exment 설치 화면까지의 흐름을 알 수 있습니다.
 
-<video class="mv" muted playsinline controls preload="none" poster="/media/howto/server_rental_easy_en.webp" width="1280" height="720" aria-label="간편 설치(임대 서버)" style="max-width:100%;height:auto"><source src="/media/howto/server_rental_easy_x.mp4" type="video/mp4"><track kind="captions" srclang="ko" label="한국어" src="/docs/media/howto/server_rental_easy_ko.vtt" default></video>
+<video class="mv" muted playsinline controls preload="none" poster="/media/howto/server_rental_easy_en.webp" width="1280" height="720" aria-label="간편 설치(임대 서버)" style="max-width:100%;height:auto"><source src="/media/howto/server_rental_easy_x.mp4?v=b1" type="video/mp4"><track kind="captions" srclang="ko" label="한국어" src="/docs/media/howto/server_rental_easy_ko.vtt?v=b1" default></video>
 
 <small>음성: 영어, Kokoro(합성 음성), 한국어 자막. 화면의 데이터와 이름은 가상입니다.</small>
 <!-- /mv:server_rental_easy -->

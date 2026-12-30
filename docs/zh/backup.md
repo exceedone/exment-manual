@@ -9,10 +9,10 @@
 | 用命令进行 | (面向高级用户)用命令备份、(面向高级用户)用命令还原 |
 
 <!-- mv:backup -->
-**观看视频（57秒）**  
+**观看视频（59秒）**  
 了解如何备份、检查备份，以及设置自动备份。
 
-<video class="mv" muted playsinline controls preload="none" poster="/media/howto/backup_en.webp" width="1280" height="720" aria-label="备份与还原" style="max-width:100%;height:auto"><source src="/media/howto/backup_x.mp4" type="video/mp4"><track kind="captions" srclang="zh" label="简体中文" src="/docs/media/howto/backup_zh.vtt" default></video>
+<video class="mv" muted playsinline controls preload="none" poster="/media/howto/backup_en.webp" width="1280" height="720" aria-label="备份与还原" style="max-width:100%;height:auto"><source src="/media/howto/backup_x.mp4?v=b1" type="video/mp4"><track kind="captions" srclang="zh" label="简体中文" src="/docs/media/howto/backup_zh.vtt?v=b1" default></video>
 
 <small>语音：英语，Kokoro（合成语音），附中文字幕。画面中的数据和名称均为虚构。</small>
 <!-- /mv:backup -->
