@@ -81,7 +81,7 @@ To use this way, make the following settings. Note: for advanced users.
     MAIL_FROM_NAME=(name shown as the sender)
     ~~~
 
-4. If you use the config cache, make it again with `php artisan config:cache`.
+4. Run `php artisan config:cache` in the Exment folder. Until then, the change does not apply. See [Apply the change](/config#apply-the-change) for details.
 
 ## Sending with OAuth 2.0 (Microsoft 365, Google)
 * This feature is available in Exment v7.3.0 and later.

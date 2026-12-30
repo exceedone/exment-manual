@@ -334,7 +334,7 @@ En una tabla se recomiendan hasta 10 «Índice de búsqueda», y el máximo es 2
 Una columna de texto de una o varias líneas, correo o URL puede guardar sus valores cifrados en la base de datos. La base de datos o un archivo de copia de seguridad por sí solos no pueden leerlos.
 
 ### Antes de usarlo
-1. Ejecute `php artisan exment:data-key generate` en el servidor y ponga la línea que muestra en `DATA_ENCRYPTION_KEYS` de `.env`.
+1. Ejecute `php artisan exment:data-key generate` en el servidor y ponga la línea que muestra en `DATA_ENCRYPTION_KEYS` de `.env`. Después ejecute `php artisan config:cache` ([Aplicar el cambio](/es/config?id=Aplicar-el-cambio)).
     - La clave no está en la base de datos ni en una copia de seguridad. **Si se pierde la clave, los valores cifrados no se pueden volver a leer.** Guarde una copia en un lugar seguro, aparte del servidor.
 2. Active «Columnas cifradas» en la gestión de funciones (desactivada al principio).
 3. Ponga «Guardar cifrado» de la columna en SÍ. Los valores existentes se cifran en segundo plano (al momento: `php artisan exment:encrypt-column nombre_tabla nombre_columna`). NO los vuelve a convertir.
@@ -353,9 +353,9 @@ Una columna cifrada no se puede usar para búsqueda parcial, orden, totales, gr�
 - **Para cambiar un valor, escriba el valor nuevo completo.** Otro valor oculto (como `****0000`) hace que esa fila dé error.
 
 ### Cambiar la clave
-Cree una clave nueva con `exment:data-key generate`, póngala al principio de `DATA_ENCRYPTION_KEYS` y ejecute `php artisan exment:data-key rotate`. `php artisan exment:data-key status` muestra cuántos valores tiene cada clave. Quite una clave antigua solo cuando tenga 0. Sin embargo, para restaurar una copia de seguridad anterior también hace falta la clave antigua de ese momento (en `DATA_ENCRYPTION_KEYS`, primero la clave actual y después la antigua). La copia de seguridad no contiene las claves. Mientras conserve copias anteriores, guarde la clave antigua en otro lugar seguro.
+Cree una clave nueva con `exment:data-key generate`, póngala al principio de `DATA_ENCRYPTION_KEYS`, ejecute `php artisan config:cache` y, después, `php artisan exment:data-key rotate`. `php artisan exment:data-key status` muestra cuántos valores tiene cada clave. Quite una clave antigua solo cuando tenga 0. Sin embargo, para restaurar una copia de seguridad anterior también hace falta la clave antigua de ese momento (en `DATA_ENCRYPTION_KEYS`, primero la clave actual y después la antigua). La copia de seguridad no contiene las claves. Mientras conserve copias anteriores, guarde la clave antigua en otro lugar seguro.
 
-**Antes de quitar la clave antigua:** Los secretos de la autenticación en dos pasos, los ajustes de inicio de sesión, las notificaciones, los enlaces compartidos, etc. también se cifran con las mismas claves. `data-key status` no los cuenta, así que la clave antigua puede seguir siendo necesaria aunque muestre 0. Haga una [copia de seguridad](/es/backup) y ejecute `php artisan exment:app-key migrate`. Compruebe que «to move», «not read» y «failed» de `php artisan exment:app-key status` son todos 0 y que `php artisan exment:data-key status` muestra 0 valores para la clave antigua. Después quite la clave antigua.
+**Antes de quitar la clave antigua:** Los secretos de la autenticación en dos pasos, los ajustes de inicio de sesión, las notificaciones, los enlaces compartidos, etc. también se cifran con las mismas claves. `data-key status` no los cuenta, así que la clave antigua puede seguir siendo necesaria aunque muestre 0. Haga una [copia de seguridad](/es/backup) y ejecute `php artisan exment:app-key migrate`. Compruebe que «to move», «not read» y «failed» de `php artisan exment:app-key status` son todos 0 y que `php artisan exment:data-key status` muestra 0 valores para la clave antigua. Después quite la clave antigua y ejecute otra vez `php artisan config:cache`.
 
 Ejecute también el comando `rotate` en [modo de mantenimiento](/es/maintenance), mientras nadie guarde datos: lo que se guarde mientras se ejecuta puede volver al valor anterior.
 

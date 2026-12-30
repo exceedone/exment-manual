@@ -42,7 +42,8 @@ Zurzeit unterstützt Exment die folgenden Upload-Ziele (Treiber).
 ### Gemeinsame Einstellung
 <span class="red bold">Auf einer Website mit vorhandenen Dateien werden diese beim Ändern des Speicherorts nicht automatisch verschoben.</span> Wenn Sie nur die Einstellung ändern, lassen sich frühere Anhänge nicht mehr öffnen. Erstellen Sie zuerst eine [Sicherung](/de/backup) und kopieren Sie die Dateien mit unveränderter Ordnerstruktur an den neuen Ort. Prüfen Sie danach, ob sich frühere Anhänge öffnen lassen, und löschen Sie die Originaldateien erst dann.
 
-- Öffnen Sie ".env" und geben Sie für jede Dateiart, die Sie ändern möchten, den Treiber an.
+- Öffnen Sie ".env" und geben Sie für jede Dateiart, die Sie ändern möchten, den Treiber an.  
+Tragen Sie in der .env zuerst die Verbindungseinstellungen aus den Treibereinstellungen weiter unten ein und geben Sie den Treiber der Dateiarten zuletzt an (auf einer Website ohne Konfigurations-Cache wird sofort beim Speichern umgeschaltet).
 
 ~~~
 EXMENT_DRIVER_EXMENT=(Schlüsselname des Treibers, den Sie für Anhänge verwenden möchten)
@@ -161,6 +162,8 @@ FTP_ROOT_TEMPLATE=/var/foo/exment/ftp/template
 FTP_ROOT_PLUGIN=/var/foo/exment/ftp/plugin
 ~~~
 
+- Wenn alle Einstellungen eingetragen sind, führen Sie `php artisan config:cache` aus ([Änderung übernehmen](/de/config?id=Änderung-übernehmen)).
+
 
 
 #### SFTP
@@ -222,6 +225,8 @@ SFTP_ROOT_BACKUP=/var/foo/exment/sftp/backup
 SFTP_ROOT_TEMPLATE=/var/foo/exment/sftp/template
 SFTP_ROOT_PLUGIN=/var/foo/exment/sftp/plugin
 ~~~
+
+- Wenn alle Einstellungen eingetragen sind, führen Sie `php artisan config:cache` aus ([Änderung übernehmen](/de/config?id=Änderung-übernehmen)).
 
 
 #### Amazon S3
@@ -286,6 +291,8 @@ AWS_BUCKET_TEMPLATE=exment-template
 AWS_BUCKET_PLUGIN=exment-plugin
 ~~~
 
+- Wenn alle Einstellungen eingetragen sind, führen Sie `php artisan config:cache` aus ([Änderung übernehmen](/de/config?id=Änderung-übernehmen)).
+
 - Wenn der Speicherort der Anhänge Amazon S3 ist, wird beim Herunterladen eines Anhangs auf eine temporäre URL (signierte URL) von Amazon S3 weitergeleitet. Der Browser lädt die Datei direkt von Amazon S3 herunter, ohne den Weg über Exment.  
 Deshalb muss der Browser des Benutzers eine Verbindung zu Amazon S3 (zu dessen Endpunkt) herstellen können.  
 ※Die Gültigkeitsdauer (Minuten) der temporären URL können Sie mit „EXMENT_FILE_DOWNLOAD_TEMPORARY_URL_MINUTES“ in ".env" ändern (der Standardwert ist 15). Einzelheiten finden Sie [hier](/de/config).
@@ -340,6 +347,8 @@ AZURE_STORAGE_CONTAINER_TEMPLATE=exment-template
 AZURE_STORAGE_CONTAINER_PLUGIN=exment-plugin
 ~~~
 
+- Wenn alle Einstellungen eingetragen sind, führen Sie `php artisan config:cache` aus ([Änderung übernehmen](/de/config?id=Änderung-übernehmen)).
+
 
 ### (2 nicht empfohlen) Einstellungen je Treiber - einzeln in config angeben
 Bei dieser Methode stellen Sie für jede Dateiart die Angaben des jeweiligen Treibers im Einzelnen in config ein.
@@ -370,6 +379,8 @@ Bei dieser Methode stellen Sie für jede Dateiart die Angaben des jeweiligen Tre
 - Öffnen Sie ".env" und fügen Sie die Einstellungswerte hinzu, die oben in der Funktion „env“ stehen.
 
 - Wenn Sie den Treiber einer anderen Dateiart ändern, fügen Sie die Einstellung in der Datei ".env" hinzu.
+
+- Wenn alle Einstellungen eingetragen sind, führen Sie `php artisan config:cache` aus ([Änderung übernehmen](/de/config?id=Änderung-übernehmen)).
 
 
 ### Hinweise

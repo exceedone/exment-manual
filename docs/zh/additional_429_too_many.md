@@ -18,7 +18,7 @@
 EXMENT_API_MAX_RATE_LIMIT=120
 ~~~
 
-**(3)** 如果使用了设置的缓存，请再执行一次“php artisan config:cache”。
+**(3)** 在 Exment 的文件夹中执行 `php artisan config:cache`。执行之前，修改不会生效。详情请参阅[使修改生效](/zh/config?id=使修改生效)。
 
 > 设置值的详细说明，请查看 [Exment 设置值一览](/zh/config)。
 

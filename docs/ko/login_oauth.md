@@ -373,6 +373,8 @@ OAuth 로그인 공급자에 따라서는 추가 설정이 필요합니다.
 OKTA_BASE_URL='https://<OKTA의 도메인>'
 ```
 
+- Exment 폴더에서 `php artisan config:cache`를 실행합니다. 실행할 때까지 변경이 적용되지 않습니다. 자세한 내용은 [변경을 적용한다](/ko/config?id=변경을-적용한다)를 참조하십시오.
+
 > 원래 Socialite에서는 config/services.php의 "client_id", "client_secret", "redirect" 설정값을 필수로 하고 있으며, Exment의 OAuth 인증에서는 화면에서 설정한 값을 자동으로 넣어 주게 되어 있습니다.  
 공급자 고유의 설정값을 입력하고 싶은 경우에는 config/services.php에 위와 같이 값을 추가하십시오.
 

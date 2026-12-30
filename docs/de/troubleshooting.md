@@ -279,6 +279,8 @@ which composer
 EXMENT_COMPOSER_PATH=/usr/local/bin/composer
 ```
 
+- Führen Sie danach `php artisan config:cache` aus ([Änderung übernehmen](/de/config?id=Änderung-übernehmen)).
+
 - Damit ist der Pfad zu composer gesetzt.
 
 

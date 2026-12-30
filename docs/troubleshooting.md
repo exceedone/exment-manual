@@ -354,6 +354,8 @@ which composer
 EXMENT_COMPOSER_PATH=/usr/local/bin/composer
 ```
 
+- When you have written it, run `php artisan config:cache` ([Apply the change](/config#apply-the-change)).
+
 - With this, the path to composer is set.
 
 

@@ -209,6 +209,8 @@ Sie können einstellen, dass beim Schließen des Browsers automatisch abgemeldet
 EXMENT_SESSION_EXPIRE_ON_CLOSE=true
 ~~~
 
+- Führen Sie danach `php artisan config:cache` aus ([Änderung übernehmen](/de/config?id=Änderung-übernehmen)).
+
 ## Häufige Probleme
 | Problem | Was Sie prüfen |
 | --- | --- |

@@ -91,7 +91,7 @@ EXMENT_LOGIN_USE_2FACTOR=false
 ~~~
 
 Con este ajuste, la autenticación de dos factores queda desactivada aunque en la pantalla esté puesto «Usar autenticación de dos factores».  
-En los sitios que usan la caché de configuración, vuelva a ejecutar `php artisan config:cache` después de cambiar `.env`.
+Ejecute `php artisan config:cache` en la carpeta de Exment. Hasta entonces, el cambio no se aplica. Para más detalles, consulte [Aplicar el cambio](/es/config?id=Aplicar-el-cambio).
   
   
 <a id="reset-phone"></a>

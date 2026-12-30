@@ -85,7 +85,7 @@ Có thể đưa tệp, thư mục cho người bên ngoài không đăng nhập,
 - Chỉ người đã tạo liên kết và người có quyền Quản lý với tệp, thư mục đó mới xem được địa chỉ của liên kết chia sẻ.
 - Khi đưa cho người trong công ty, hãy dùng "Sao chép liên kết nội bộ". Chỉ người có quyền xem tệp đó mới mở được.
 - Khi không muốn cho dùng liên kết chia sẻ cho người bên ngoài, ghi `EXMENT_FILE_SERVER_EXTERNAL_SHARE=false` vào `.env`. Giới hạn của thời hạn hiệu lực đổi được bằng `EXMENT_FILE_SERVER_SHARE_MAX_DAYS`.
-- Liên kết chia sẻ (`/share/...`) là thứ đưa cho người bên ngoài, nên bình thường không áp dụng bộ lọc IP của Web trong Cài đặt hệ thống. Khi muốn chỉ cho mở từ trong công ty, ghi `EXMENT_FILE_SERVER_SHARE_WEB_IP_FILTER=true` vào `.env`. Đây là thiết lập được đọc khi tạo route, nên site đang dùng `php artisan route:cache` hãy chạy lại lệnh đó sau khi đổi.
+- Liên kết chia sẻ (`/share/...`) là thứ đưa cho người bên ngoài, nên bình thường không áp dụng bộ lọc IP của Web trong Cài đặt hệ thống. Khi muốn chỉ cho mở từ trong công ty, ghi `EXMENT_FILE_SERVER_SHARE_WEB_IP_FILTER=true` vào `.env`. Ghi xong, chạy `php artisan config:cache` ([Áp dụng thay đổi](/vi/config?id=Áp-dụng-thay-đổi)).
 
 ## Cột (metadata)
 Trong cài đặt không gian làm việc, có thể tạo các cột gắn cho tệp (như "Khách hàng", "Loại").

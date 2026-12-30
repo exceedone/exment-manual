@@ -498,6 +498,8 @@ When you want the initial values of these columns given by suuid (a random strin
 EXMENT_PUBLICFORM_URLPARAM_SUUID=true
 ```
 
+- When you have written it, run `php artisan config:cache` ([Apply the change](/config#apply-the-change)).
+
 - With this setting, only suuid is allowed for the initial values of "Select (from another table)" columns.
 
 - You can check the suuid in the following ways.
@@ -521,6 +523,8 @@ Note: this string is the same for all public forms. It cannot be changed for eac
 EXMENT_PUBLICFORM_ROUTE_PREFIX=afiewqbfwehghwb
 # http://localhost/afiewqbfwehghwb/(UUID) becomes the URL of the public form
 ~~~
+
+- Run `php artisan config:cache` in the Exment folder. Until then, the change does not apply. See [Apply the change](/config#apply-the-change) for details.
 
 Note: this manual is written throughout on the assumption of "publicform".
 

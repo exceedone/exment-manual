@@ -87,7 +87,7 @@ MAIL_FROM_ADDRESS=(发件人地址)
 MAIL_FROM_NAME=(显示为发件人的名称)
 ~~~
 
-- 使用 config 缓存时，请用 `php artisan config:cache` 重新生成。
+- 在 Exment 的文件夹中执行 `php artisan config:cache`。执行之前，修改不会生效。详情请参阅[使修改生效](/zh/config?id=使修改生效)。
 
 ## 用 OAuth 2.0 发送（Microsoft 365、Google）
 ※这个功能可以在 Exment v7.3.0 及以后的版本中使用。

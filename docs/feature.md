@@ -182,7 +182,7 @@ EXMENT_FEATURES_LOCKED=file_server,studio
 
 A locked feature shows "Not available in this environment" on this page.
 
-Note: after changing `.env` on a server that caches its configuration, run `php artisan config:clear` (or `php artisan config:cache`).
+Note: after changing `.env`, run `php artisan config:cache` ([Apply the change](/config#apply-the-change)).
 
 ## The order of the rules
 Whether a feature can be used is decided from the top. A lower rule never opens more than the one above it.

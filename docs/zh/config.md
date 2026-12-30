@@ -26,6 +26,7 @@ php artisan config:cache
 
 - 在 Linux 上，请用运行 Web 服务器的用户执行。用户是 `apache` 时，命令是 `sudo -u apache php artisan config:cache`。
 - 使用 Windows 的 XAMPP 时，请参阅[创建配置缓存（推荐）](/zh/install_xampp)。
+- 在无法执行命令的服务器上，可以用[性能调优](/zh/tuning)页面的［创建配置缓存］按钮重新创建。
 - 不使用设置缓存的网站，请改为执行 `php artisan config:clear`。这是删除缓存的命令。
 - 通过 Exment 的画面写入“.env”时，缓存会自动删除，因此不需要这一步。
 

@@ -161,7 +161,7 @@ Sie können Ihren Kalender in anderen Kalenderprogrammen ansehen (Export) und an
 - Die URLs anderer Kalender und die Token von Google und Microsoft werden verschlüsselt gespeichert und erscheinen weder auf Seiten noch in Protokollen (auf der Seite steht nur der Hostname).
 - Bei Google wird nur `calendar.readonly` angefordert, bei Microsoft nur `Calendars.Read` und `offline_access` (nur lesen).
 - Andere Kalender werden nur über die Ports 80, 443, 8080 und 8443 von Adressen im Internet eingelesen. HTTP-Proxys werden nicht verwendet.
-- Die Export-URL funktioniert unter Umständen nicht, wenn es einen Routen-Cache gibt (`php artisan route:cache`). Auf Websites mit Cache erstellen Sie ihn nach der Installation des Plugins neu.
+- Die Export-URL funktioniert unter Umständen nicht, wenn es einen Routen-Cache gibt (`php artisan route:cache`). Exment verwendet keinen Routen-Cache. Falls es einen gibt, löschen Sie ihn mit `php artisan route:clear`.
 
 ## Funktionsverwaltung (ab Exment v7.2.1)
 - Webmail erscheint unter „Administratoreinstellungen“ → „[Funktionsverwaltung](/de/feature)“ als „E-Mail“ (`exment_groupware.mail`). Ein Systemadministrator wählt „Verwenden“ oder „Nicht verwenden“ und die Rollengruppen, die es nutzen dürfen.

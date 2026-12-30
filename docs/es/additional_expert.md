@@ -13,6 +13,8 @@ Con el modo experto se pueden hacer los siguientes ajustes.
 EXMENT_EXPART_MODE=true
 ~~~
 
+- Ejecute `php artisan config:cache` en la carpeta de Exment. Hasta entonces, el cambio no se aplica. Para más detalles, consulte [Aplicar el cambio](/es/config?id=Aplicar-el-cambio).
+
 - Con esto, los ajustes de arriba se muestran en pantallas como la configuración de tablas personalizadas y la configuración de columnas personalizadas.
 
 

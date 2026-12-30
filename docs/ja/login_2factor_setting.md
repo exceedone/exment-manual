@@ -97,7 +97,7 @@ EXMENT_LOGIN_USE_2FACTOR=false
 ~~~
 
 この設定を行うと、画面で「2段階認証を使用する」を YES にしていても、2段階認証は無効になります。  
-設定のキャッシュを使っているサイトでは、`.env` を変えたあとに `php artisan config:cache` をもう一度実行してください。
+Exment のフォルダーで `php artisan config:cache` を実行します。実行するまで、書きかえは反映されません。くわしくは[書きかえを反映する](/ja/config?id=書きかえを反映する)をご覧ください。
 
 <a id="reset-phone"></a>
 
@@ -114,7 +114,7 @@ Google認証システムを使っている人がスマートフォンをなく�
 ## よくある問題
 | 症状 | 確認すること |
 | --- | --- |
-| ログイン設定画面に「2段階認証」の枠が表示されない | `.env` に `EXMENT_LOGIN_USE_2FACTOR=true` があるか。設定のキャッシュを使用している場合、変更後に `php artisan config:cache` を再実行したか |
+| ログイン設定画面に「2段階認証」の枠が表示されない | `.env` に `EXMENT_LOGIN_USE_2FACTOR=true` があるか。変更後に `php artisan config:cache` を実行したか |
 | ［認証コード送信］でエラーになる | [システムメール設定](/ja/system_setting#システムメール設定)。[テストメール送信](/ja/mailsend_setting#テストメール送信)で、メールが届くかを確認します |
 | 認証コードのメールが届かない | 迷惑メールフォルダー。ユーザーにメールアドレスが登録されているか |
 | 「Google認証システム」でエラーになる | `composer require pragmarx/google2fa` を実行したか |

@@ -20,6 +20,8 @@ Mainly the following data is cached.
 EXMENT_USE_CACHE=true
 ~~~
 
+- Run `php artisan config:cache` in the Exment folder. Until then, the change does not apply. See [Apply the change](/config#apply-the-change) for details.
+
 ### If you want to delete the cache
 - The cache is updated regularly. If you want to delete it immediately, run the following command.
 

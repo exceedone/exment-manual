@@ -62,6 +62,8 @@ ADMIN_TRUST_PROXY_IPS=172.0.1.1,172.0.1.2
 ADMIN_TRUST_PROXY_HEADERS=HEADER_X_FORWARDED_AWS_ELB
 ~~~
 
+- Run `php artisan config:cache` in the Exment folder. Until then, the change does not apply. See [Apply the change](/config#apply-the-change) for details.
+
 - If you use [SAML authentication](/login_saml), set "Use Proxy" to YES in "Option Setting".
 ![Reverse proxy](img/quickstart/reverse_proxy2.png)
 
@@ -93,6 +95,8 @@ Note: set the port that users open in their browsers. This example is for nginx 
 ```
 EXMENT_DEBUG_MODE_REQUEST=1
 ```
+
+- When you have written it, run `php artisan config:cache`. When you have finished checking, remove this line and run `php artisan config:cache` again.
 
 
 [←Back to list of additional settings](/quickstart_more)

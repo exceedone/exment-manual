@@ -404,6 +404,8 @@ http://localhost/publicform/ab3d55e4-1afc-d1de-ac1b-bc64c51d4d7d?value.title=문
 EXMENT_PUBLICFORM_URLPARAM_SUUID=true
 ```
 
+- 적은 뒤에는 `php artisan config:cache`를 실행합니다([변경을 적용한다](/ko/config?id=변경을-적용한다)).
+
 - 이 설정으로, "선택 (테이블에서)" 열의 초기값을 suuid만 허용하게 됩니다.
 
 - 또한 각 순서의 suuid는 아래의 순서로 확인하십시오.
@@ -427,6 +429,8 @@ EXMENT_PUBLICFORM_URLPARAM_SUUID=true
 EXMENT_PUBLICFORM_ROUTE_PREFIX=afiewqbfwehghwb
 # http://localhost/afiewqbfwehghwb/(UUID) 가 공개 폼의 URL이 된다
 ~~~
+
+- Exment 폴더에서 `php artisan config:cache`를 실행합니다. 실행할 때까지 변경이 적용되지 않습니다. 자세한 내용은 [변경을 적용한다](/ko/config?id=변경을-적용한다)를 참조하십시오.
 
 ※또한 이 매뉴얼에서는 모두 "publicform"을 전제로 적고 있으므로 양해해 주십시오.
 

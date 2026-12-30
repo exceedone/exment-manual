@@ -404,6 +404,8 @@ Si quiere que el valor inicial de estas columnas se indique con el suuid (cadena
 EXMENT_PUBLICFORM_URLPARAM_SUUID=true
 ```
 
+- Después, ejecute `php artisan config:cache` ([Aplicar el cambio](/es/config?id=Aplicar-el-cambio)).
+
 - Con este ajuste, el valor inicial de las columnas "Selección (desde tabla)" solo admite el suuid.
 
 - El suuid se puede consultar de las siguientes maneras.
@@ -427,6 +429,8 @@ EXMENT_PUBLICFORM_URLPARAM_SUUID=true
 EXMENT_PUBLICFORM_ROUTE_PREFIX=afiewqbfwehghwb
 # http://localhost/afiewqbfwehghwb/(UUID) pasa a ser la URL del formulario público
 ~~~
+
+- Ejecute `php artisan config:cache` en la carpeta de Exment. Hasta entonces, el cambio no se aplica. Para más detalles, consulte [Aplicar el cambio](/es/config?id=Aplicar-el-cambio).
 
 ※Tenga en cuenta que en este manual todo está escrito suponiendo "publicform".
 

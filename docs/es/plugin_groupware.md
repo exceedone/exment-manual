@@ -161,7 +161,7 @@ Puede ver su calendario en otro programa de calendario (exportación) y leer otr
 - Las URL de los otros calendarios y los tokens de Google y Microsoft se guardan cifrados y no aparecen en la pantalla ni en los registros (en la pantalla solo aparece el nombre del host).
 - Solo se piden los permisos `calendar.readonly` en Google y `Calendars.Read` y `offline_access` en Microsoft (solo lectura).
 - Los otros calendarios solo se leen de los puertos 80, 443, 8080 y 8443 de direcciones de Internet. No se pasa por proxies HTTP.
-- La URL de exportación puede no funcionar si hay caché de rutas (`php artisan route:cache`). En los sitios que la usan, vuelva a crearla después de instalar el plugin.
+- La URL de exportación puede no funcionar si hay caché de rutas (`php artisan route:cache`). Exment no usa la caché de rutas. Si existe, bórrela con `php artisan route:clear`.
 
 ## Gestión de funciones (Exment v7.2.1 o posterior)
 - El correo web aparece en "Configuración de administración" → "[Gestión de funciones](/es/feature)" como "Correo" (`exment_groupware.mail`). El administrador del sistema elige si se usa o no y los grupos de roles que pueden usarlo.

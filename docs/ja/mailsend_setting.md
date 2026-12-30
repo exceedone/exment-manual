@@ -81,7 +81,7 @@ Amazon SES など、SMTP 以外の方法でメールを送信したい場合は�
     MAIL_FROM_NAME=(送信元に表示される名前)
     ~~~
 
-4. 設定のキャッシュを使用している場合は、`php artisan config:cache` で再作成します。
+4. Exment のフォルダーで `php artisan config:cache` を実行します。実行するまで、書きかえは反映されません。くわしくは[書きかえを反映する](/ja/config?id=書きかえを反映する)をご覧ください。
 
 ## OAuth 2.0 で送る（Microsoft 365・Google）
 ※この機能は、Exment v7.3.0 以降で使用できます。

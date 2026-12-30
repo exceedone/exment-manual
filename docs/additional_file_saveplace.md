@@ -42,7 +42,8 @@ Currently, Exment supports the following upload destinations (drivers).
 ### Common setting
 <span class="red bold">On a site that already has files, changing the place does not move them.</span> If you only change the setting, attachments saved before can no longer be opened. Make a [backup](/backup) first, and copy the files to the new place without changing the folder structure. After the change, check that earlier attachments open, and do not delete the original files until you have checked.
 
-- Open ".env" and specify the driver for each file type you want to change.
+- Open ".env" and specify the driver for each file type you want to change.  
+In .env, write the connection settings of "Driver settings" below first, and specify the driver of each file type last (on a site without the config cache, the change takes place as soon as you save).
 
 ~~~
 EXMENT_DRIVER_EXMENT=(Key name of the driver you want to use for attachments)
@@ -161,6 +162,8 @@ FTP_ROOT_TEMPLATE=/var/foo/exment/ftp/template
 FTP_ROOT_PLUGIN=/var/foo/exment/ftp/plugin
 ~~~
 
+- When the settings are done, run `php artisan config:cache` ([Apply the change](/config#apply-the-change)).
+
 
 
 #### SFTP
@@ -222,6 +225,8 @@ SFTP_ROOT_BACKUP=/var/foo/exment/sftp/backup
 SFTP_ROOT_TEMPLATE=/var/foo/exment/sftp/template
 SFTP_ROOT_PLUGIN=/var/foo/exment/sftp/plugin
 ~~~
+
+- When the settings are done, run `php artisan config:cache` ([Apply the change](/config#apply-the-change)).
 
 
 #### Amazon S3
@@ -286,6 +291,8 @@ AWS_BUCKET_TEMPLATE=exment-template
 AWS_BUCKET_PLUGIN=exment-plugin
 ~~~
 
+- When the settings are done, run `php artisan config:cache` ([Apply the change](/config#apply-the-change)).
+
 - When the save destination of attachments is Amazon S3, downloading an attachment redirects to a temporary URL (signed URL) of Amazon S3. The browser downloads the file directly from Amazon S3, without going through Exment.  
 Therefore, the user's browser must be able to connect to Amazon S3 (its endpoint).  
 ※The validity period (minutes) of the temporary URL can be changed with "EXMENT_FILE_DOWNLOAD_TEMPORARY_URL_MINUTES" in ".env" (the default value is 15). Please check [here](/config?id=validity-period-of-the-temporary-url-when-downloading-a-file) for details.
@@ -340,6 +347,8 @@ AZURE_STORAGE_CONTAINER_TEMPLATE=exment-template
 AZURE_STORAGE_CONTAINER_PLUGIN=exment-plugin
 ~~~
 
+- When the settings are done, run `php artisan config:cache` ([Apply the change](/config#apply-the-change)).
+
 
 ### (2 not recommended) Settings for each driver-individually specified in config  
 In this way, you set the information of each driver in detail in config, for each file type.
@@ -370,6 +379,8 @@ In this way, you set the information of each driver in detail in config, for eac
 - Open ".env" and add the setting values written in the "env" functions above.
 
 - To change the driver of another file type, add the settings to the ".env" file.
+
+- When the settings are done, run `php artisan config:cache` ([Apply the change](/config#apply-the-change)).
 
 
 ### Notes
@@ -585,6 +596,8 @@ DROPBOX_APP_KEY=XXXXXX
 DROPBOX_APP_SECRET=YYYYYY
 DROPBOX_REFRESH_TOKEN=ZZZZZZ
 ```
+
+- When the settings are done, run `php artisan config:cache` ([Apply the change](/config#apply-the-change)).
 
 The implementation is now complete.
 

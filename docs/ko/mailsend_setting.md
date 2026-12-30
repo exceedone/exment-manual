@@ -87,7 +87,7 @@ MAIL_FROM_ADDRESS=(보낸 사람 주소)
 MAIL_FROM_NAME=(보낸 사람으로 표시되는 이름)
 ~~~
 
-- config 캐시를 쓰고 있으면 `php artisan config:cache`로 다시 만드십시오.
+- Exment 폴더에서 `php artisan config:cache`를 실행합니다. 실행할 때까지 변경이 적용되지 않습니다. 자세한 내용은 [변경을 적용한다](/ko/config?id=변경을-적용한다)를 참조하십시오.
 
 ## OAuth 2.0으로 보내기(Microsoft 365, Google)
 ※ 이 기능은 Exment v7.3.0부터 쓸 수 있습니다.

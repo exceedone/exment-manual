@@ -119,8 +119,8 @@ php artisan exment:country-filter --disable
 EXMENT_COUNTRY_FILTER_DISABLED=true
 ~~~
 
-- Sau khi đổi `.env`, ở máy chủ có dùng cache của thiết lập, hãy chạy `php artisan config:clear` (hoặc `php artisan config:cache`).
-- Trong khi `.env` đang tắt, màn hình hiện "Giới hạn truy cập theo quốc gia đang tắt do cài đặt máy chủ (EXMENT_COUNTRY_FILTER_DISABLED)." Sau khi sửa xong cài đặt, hãy xóa dòng đó khỏi `.env`.
+- Chạy `php artisan config:cache` trong thư mục của Exment. Trước khi chạy, thay đổi sẽ không có hiệu lực. Xem chi tiết ở [Áp dụng thay đổi](/vi/config?id=Áp-dụng-thay-đổi).
+- Trong khi `.env` đang tắt, màn hình hiện "Giới hạn truy cập theo quốc gia đang tắt do cài đặt máy chủ (EXMENT_COUNTRY_FILTER_DISABLED)." Sau khi sửa xong cài đặt, hãy xóa dòng đó khỏi `.env` và chạy lại `php artisan config:cache`.
 - Nếu đã dùng "Ghi cả vào .htaccess của Apache", Apache chặn trước PHP nên chỉ sửa `.env` thì chưa vào lại được ngay. Sau khi ghi `.env`, hãy chạy `php artisan exment:country-filter` để xóa ngay các dòng trong `.htaccess`. Chạy `--disable` cũng xóa. Bạn cũng có thể tự xóa các dòng từ "# BEGIN Exment Country Filter" đến "# END Exment Country Filter" trong `public/.htaccess`.
 
 ## Khi ở sau proxy hoặc bộ cân bằng tải
@@ -221,7 +221,7 @@ RemoteIPInternalProxy 10.0.0.0/8
 | `EXMENT_COUNTRY_FILTER_HTACCESS_PATH` | không có (`public/.htaccess`) | Tệp `.htaccess` được ghi |
 | `EXMENT_COUNTRY_FILTER_HTACCESS_MAX` | `5000` | Số dải tối đa ghi vào `.htaccess` |
 
-※ Sau khi đổi `.env`, ở máy chủ có dùng cache của thiết lập, hãy chạy `php artisan config:clear` (hoặc `php artisan config:cache`).
+※ Sau khi đổi `.env`, hãy chạy `php artisan config:cache` ([Áp dụng thay đổi](/vi/config?id=Áp-dụng-thay-đổi)).
 
 ## Điều cần lưu ý
 - **Quốc gia là nơi được cấp địa chỉ IP.** Không phải để tìm nơi người dùng đang ở. IP của dịch vụ đám mây tính theo quốc gia đã đăng ký.

@@ -62,6 +62,8 @@ ADMIN_TRUST_PROXY_IPS=172.0.1.1,172.0.1.2
 ADMIN_TRUST_PROXY_HEADERS=HEADER_X_FORWARDED_AWS_ELB
 ~~~
 
+- Chạy `php artisan config:cache` trong thư mục của Exment. Trước khi chạy, thay đổi sẽ không có hiệu lực. Xem chi tiết ở [Áp dụng thay đổi](/vi/config?id=Áp-dụng-thay-đổi).
+
 - Khi dùng [xác thực SAML](/vi/login_saml), hãy đặt "Sử dụng proxy" thành YES ở "Cài đặt tùy chọn".
 ![Reverse proxy](../img/quickstart/reverse_proxy2.png)
 
@@ -92,6 +94,8 @@ Hãy kiểm tra xem các header đã được gắn chưa.
 ```
 EXMENT_DEBUG_MODE_REQUEST=1
 ```
+
+- Ghi xong, chạy `php artisan config:cache`. Sau khi kiểm tra xong, hãy xóa dòng này và chạy lại `php artisan config:cache`.
 
 
 [←Quay lại danh sách thiết lập bổ sung](/vi/quickstart_more)

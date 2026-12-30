@@ -82,7 +82,7 @@
 - 可以看到共享链接地址的，只有创建该链接的人和对该文件或文件夹有管理权限的人。
 - 交给公司内部的人时，使用“复制内部链接”。只有有权查看该文件的人可以打开。
 - 不想让人使用外部共享链接时，在 `.env` 中写入 `EXMENT_FILE_SERVER_EXTERNAL_SHARE=false`。有效期的上限可以用 `EXMENT_FILE_SERVER_SHARE_MAX_DAYS` 更改。
-- 共享链接（`/share/...`）是交给外部人员的，所以平时不应用系统设置的 Web 的 IP 筛选。只想让公司内部打开时，在 `.env` 中写入 `EXMENT_FILE_SERVER_SHARE_WEB_IP_FILTER=true`。这是创建路由时读取的设置，所以使用 `php artisan route:cache` 的站点，请在更改后再执行一次。
+- 共享链接（`/share/...`）是交给外部人员的，所以平时不应用系统设置的 Web 的 IP 筛选。只想让公司内部打开时，在 `.env` 中写入 `EXMENT_FILE_SERVER_SHARE_WEB_IP_FILTER=true`。写好后，执行 `php artisan config:cache`（[使修改生效](/zh/config?id=使修改生效)）。
 
 ## 列（元数据）
 在工作区设置中，可以创建加在文件上的列（“客户”“类型”等）。

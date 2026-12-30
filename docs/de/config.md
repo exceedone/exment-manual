@@ -26,6 +26,7 @@ php artisan config:cache
 
 - Unter Linux führen Sie den Befehl als der Benutzer aus, unter dem der Webserver läuft. Ist das `apache`, lautet der Befehl `sudo -u apache php artisan config:cache`.
 - Für XAMPP unter Windows siehe [Den Konfigurations-Cache erstellen (empfohlen)](/de/install_xampp).
+- Auf einem Server, auf dem Sie keine Befehle ausführen können, erstellen Sie den Cache auf der Seite [Optimierung](/de/tuning) mit der Schaltfläche [Konfigurations-Cache erstellen] neu.
 - Auf einer Website ohne Konfigurations-Cache führen Sie stattdessen `php artisan config:clear` aus. Der Befehl löscht den Cache.
 - Wenn Exment „.env“ über seine Bildschirme schreibt, wird der Cache automatisch entfernt. Dieser Schritt ist dann nicht nötig.
 

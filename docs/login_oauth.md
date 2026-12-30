@@ -372,6 +372,8 @@ Example: [OKTA](https://github.com/SocialiteProviders/Okta)
 OKTA_BASE_URL='https://<OKTA domain>'
 ```
 
+- Run `php artisan config:cache` in the Exment folder. Until then, the change does not apply. See [Apply the change](/config#apply-the-change) for details.
+
 > Socialite itself requires the setting values "client_id", "client_secret" and "redirect" in config/services.php. In the OAuth authentication of Exment, the values set on the screen are given to them automatically.  
 If you want to enter setting values that are special to the provider, add the values to config/services.php as above.
 

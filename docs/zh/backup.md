@@ -213,7 +213,7 @@ EXMENT_DB_RESTORE_OPTIONS=--skip-ssl-verify-server-cert
 
 - MariaDB 客户端：`--skip-ssl-verify-server-cert`（也可以在 my.cnf 的 `[client]` 中写 `skip-ssl-verify-server-cert`）
 - MySQL 客户端：`--ssl-mode=DISABLED`，或指定 CA 文件 `--ssl-mode=VERIFY_CA --ssl-ca=...`
-- 修改后请执行 `php artisan config:clear`（使用 `config:cache` 时执行 `php artisan config:cache`）。
+- 写好后，执行 `php artisan config:cache`（[使修改生效](/zh/config?id=使修改生效)）。
 
 #### MySQL 8 中 local_infile 为 OFF 时
 在 MySQL 8 中，`local_infile` 默认为 OFF。在这样的环境中，v7.2.8 及之前的还原，有时会在替换表之后 `LOAD DATA LOCAL INFILE` 失败，导致表在中途被清空。**在这样的服务器上，请不要使用 v7.2.8 及之前的还原，请先升级到 v7.2.9。**

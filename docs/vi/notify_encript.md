@@ -28,4 +28,7 @@ EXMENT_ARCHIVE_MAIL_ATTACHMENT=1
 yum install zip
 ~~~
 
+## Áp dụng thay đổi
+- Sau khi đổi `.env`, hãy chạy `php artisan config:cache` ([Áp dụng thay đổi](/vi/config?id=Áp-dụng-thay-đổi)).
+
 Đến đây, thiết lập đã xong.

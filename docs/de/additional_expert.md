@@ -13,6 +13,8 @@ Im Expertenmodus sind die folgenden Einstellungen möglich.
 EXMENT_EXPART_MODE=true
 ~~~
 
+- Führen Sie im Exment-Ordner `php artisan config:cache` aus. Bis dahin wird die Änderung nicht wirksam. Näheres steht unter [Änderung übernehmen](/de/config?id=Änderung-übernehmen).
+
 - Dadurch werden die oben genannten Einstellungen auf Seiten wie „Einstellungen der benutzerdefinierten Tabelle“ und „Einstellungen der benutzerdefinierten Spalten“ angezeigt.
 
 

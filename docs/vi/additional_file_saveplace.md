@@ -42,7 +42,8 @@ Hiện nay Exment hỗ trợ các nơi tải lên (driver) sau.
 ### Thiết lập chung
 <span class="red bold">Với trang web đã có tệp, việc đổi nơi lưu không tự động chuyển các tệp cũ.</span> Nếu chỉ đổi thiết lập, sẽ không mở được các tệp đính kèm trước đây. Trước tiên hãy tạo [bản sao lưu](/vi/backup), rồi sao chép các tệp sang nơi lưu mới, giữ nguyên cấu trúc thư mục. Sau khi đổi, hãy kiểm tra các tệp đính kèm cũ có mở được không, và không xóa tệp gốc cho đến khi kiểm tra xong.
 
-- Mở ".env" và chỉ định driver cho từng loại tệp muốn thay đổi.
+- Mở ".env" và chỉ định driver cho từng loại tệp muốn thay đổi.  
+Trong .env, hãy ghi trước các thiết lập kết nối ở phần thiết lập từng driver bên dưới, rồi chỉ định driver cho từng loại tệp sau cùng (vì ở trang không dùng bộ nhớ đệm cấu hình, nơi lưu sẽ đổi ngay khi lưu tệp).
 
 ~~~
 EXMENT_DRIVER_EXMENT=(tên khóa của driver muốn dùng cho tệp đính kèm)
@@ -161,6 +162,8 @@ FTP_ROOT_TEMPLATE=/var/foo/exment/ftp/template
 FTP_ROOT_PLUGIN=/var/foo/exment/ftp/plugin
 ~~~
 
+- Khi thiết lập xong, chạy `php artisan config:cache` ([Áp dụng thay đổi](/vi/config?id=Áp-dụng-thay-đổi)).
+
 
 
 #### SFTP
@@ -222,6 +225,8 @@ SFTP_ROOT_BACKUP=/var/foo/exment/sftp/backup
 SFTP_ROOT_TEMPLATE=/var/foo/exment/sftp/template
 SFTP_ROOT_PLUGIN=/var/foo/exment/sftp/plugin
 ~~~
+
+- Khi thiết lập xong, chạy `php artisan config:cache` ([Áp dụng thay đổi](/vi/config?id=Áp-dụng-thay-đổi)).
 
 
 #### Amazon S3
@@ -286,6 +291,8 @@ AWS_BUCKET_TEMPLATE=exment-template
 AWS_BUCKET_PLUGIN=exment-plugin
 ~~~
 
+- Khi thiết lập xong, chạy `php artisan config:cache` ([Áp dụng thay đổi](/vi/config?id=Áp-dụng-thay-đổi)).
+
 - Khi nơi lưu tệp đính kèm là Amazon S3, lúc tải tệp đính kèm, người dùng được chuyển hướng đến URL tạm thời (URL có chữ ký) của Amazon S3. Trình duyệt tải tệp trực tiếp từ Amazon S3 mà không qua Exment.  
 Vì vậy, trình duyệt của người dùng cần kết nối được đến Amazon S3 (endpoint của Amazon S3).  
 ※Thời hạn hiệu lực (phút) của URL tạm thời thay đổi được bằng "EXMENT_FILE_DOWNLOAD_TEMPORARY_URL_MINUTES" trong ".env" (giá trị mặc định là 15). Chi tiết vui lòng xem [tại đây](/vi/config?id=thời-hạn-của-url-tạm-thời-khi-tải-tệp).
@@ -340,6 +347,8 @@ AZURE_STORAGE_CONTAINER_TEMPLATE=exment-template
 AZURE_STORAGE_CONTAINER_PLUGIN=exment-plugin
 ~~~
 
+- Khi thiết lập xong, chạy `php artisan config:cache` ([Áp dụng thay đổi](/vi/config?id=Áp-dụng-thay-đổi)).
+
 
 ### (2 Không khuyến nghị) Thiết lập theo từng driver - chỉ định riêng trong config
 Đây là cách thiết lập chi tiết thông tin của từng driver trong config cho từng loại tệp.
@@ -370,6 +379,8 @@ AZURE_STORAGE_CONTAINER_PLUGIN=exment-plugin
 - Mở ".env" và thêm các giá trị thiết lập được ghi trong hàm "env" ở trên.
 
 - Khi đổi driver của loại tệp khác, hãy thêm thiết lập vào tệp ".env".
+
+- Khi thiết lập xong, chạy `php artisan config:cache` ([Áp dụng thay đổi](/vi/config?id=Áp-dụng-thay-đổi)).
 
 
 ### Lưu ý
@@ -586,6 +597,8 @@ DROPBOX_APP_KEY=XXXXXX
 DROPBOX_APP_SECRET=YYYYYY
 DROPBOX_REFRESH_TOKEN=ZZZZZZ
 ```
+
+- Khi thiết lập xong, chạy `php artisan config:cache` ([Áp dụng thay đổi](/vi/config?id=Áp-dụng-thay-đổi)).
 
 Như vậy là đã triển khai xong.
 

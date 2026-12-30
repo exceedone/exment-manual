@@ -27,6 +27,8 @@ ADMIN_ROUTE_PREFIX=admin184628
 # http://localhost/admin184628 wird die URL von Exment
 ~~~
 
+- Führen Sie im Exment-Ordner `php artisan config:cache` aus. Bis dahin wird die Änderung nicht wirksam. Näheres steht unter [Änderung übernehmen](/de/config?id=Änderung-übernehmen).
+
 - Wenn Sie eine Website mit „admin“ auf die Einstellung ohne Präfix umstellen, führt eine alte URL (`/admin/...`) beim Öffnen auf dieselbe Seite (`/...`) (nur bei GET. Ab v7.2.1). Auch Lesezeichen und Links in E-Mails lassen sich weiter öffnen.
 - Mit „admin“ erscheint unter der URL ohne „admin“ ([http://localhost](http://localhost)) eine andere Seite als Exment (die Standardseite des verwendeten Frameworks). Dort können Sie auch eine Website für allgemeine Benutzer ohne Anmeldung aufbauen ([Website für Endbenutzer](/de/public_site)).
 ![Präfix ändern](../img/quickstart/route_prefix1.png)

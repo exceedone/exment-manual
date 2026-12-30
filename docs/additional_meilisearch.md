@@ -376,11 +376,10 @@ php artisan migrate
 >
 > If "Migration already exists." is displayed, that migration already exists, so ignore the error and proceed to the next command.
 
-- Execute the following command to delete the cache of the setting contents.  
-*If you are using the cache of settings, please execute "php artisan config:cache" again.
+- Run the following command to apply the change of ".env". See [Apply the change](/config#apply-the-change) for details.
 
 ```
-php artisan config:clear
+php artisan config:cache
 ```
 
 ### System settings
@@ -652,7 +651,7 @@ php artisan exment:meili-reconcile
 ### Reflecting only the settings
 - When you save synonyms and stop words on the "Search Dictionary Setting" screen, the settings are reflected in the index automatically through the queue. It is not necessary to execute the command.  
 *If the queue worker has stopped, they are not reflected. In that case, please execute the following command.
-- When you have changed "MEILISEARCH_LOCALES", "MEILISEARCH_PERMISSION_SCAN_CAP" or "MEILISEARCH_MAX_FACET_VALUES" in the ".env", please execute the following command. The settings can be reflected without recreating the index.  
+- When you have changed "MEILISEARCH_LOCALES", "MEILISEARCH_PERMISSION_SCAN_CAP" or "MEILISEARCH_MAX_FACET_VALUES" in the ".env", first run `php artisan config:cache`, then execute the following command. The settings can be reflected without recreating the index.  
 *When "--show" is specified, the current setting contents are displayed.
 
 ```
@@ -663,7 +662,7 @@ php artisan exment:meili-settings --show
 
 ## When updating the system or changing the settings
 Since the queue worker is a long-lived process, it will not reflect changes in the code or the settings unless it is restarted.  
-When you have updated Exment, or when you have changed the settings of Meilisearch (the setting values starting with "MEILISEARCH_" in the ".env", or the items of the "Meilisearch (full-text search) settings" screen), execute the following command and restart the queue worker.
+When you have updated Exment, or when you have changed the settings of Meilisearch (the setting values starting with "MEILISEARCH_" in the ".env", or the items of the "Meilisearch (full-text search) settings" screen), execute the following command and restart the queue worker. When you have changed the ".env", run `php artisan config:cache` before that.
 
 - For Linux
 

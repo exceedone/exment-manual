@@ -334,7 +334,7 @@ Số "Chỉ mục tìm kiếm" đặt được trong 1 bảng được khuyến 
 Cột văn bản một dòng, nhiều dòng, email hoặc URL có thể lưu giá trị ở dạng mã hóa trong cơ sở dữ liệu. Chỉ có cơ sở dữ liệu hoặc tệp sao lưu thì không đọc được giá trị.
 
 ### Chuẩn bị trước khi dùng
-1. Chạy `php artisan exment:data-key generate` trên máy chủ và đưa dòng được in ra vào `DATA_ENCRYPTION_KEYS` trong `.env`.
+1. Chạy `php artisan exment:data-key generate` trên máy chủ và đưa dòng được in ra vào `DATA_ENCRYPTION_KEYS` trong `.env`. Sau đó chạy `php artisan config:cache` ([Áp dụng thay đổi](/vi/config?id=Áp-dụng-thay-đổi)).
     - Khóa không nằm trong cơ sở dữ liệu và bản sao lưu. **Nếu mất khóa, các giá trị đã mã hóa sẽ không đọc lại được.** Hãy giữ một bản sao ở nơi an toàn, tách khỏi máy chủ.
 2. Bật "Mã hóa cột" trong Quản lý chức năng (mặc định tắt).
 3. Đặt "Lưu ở dạng mã hóa" của cột là YES. Các giá trị đã có được mã hóa ở chế độ nền (làm ngay: `php artisan exment:encrypt-column tên_bảng tên_cột`). Chọn NO sẽ chuyển lại.
@@ -353,9 +353,9 @@ Cột đã mã hóa không dùng được cho tìm kiếm một phần, sắp x�
 - **Để thay đổi giá trị, hãy nhập toàn bộ giá trị mới.** Một giá trị che khác (ví dụ `****0000`) sẽ làm dòng đó bị lỗi.
 
 ### Thay khóa
-Tạo khóa mới bằng `exment:data-key generate`, đặt nó ở đầu `DATA_ENCRYPTION_KEYS`, rồi chạy `php artisan exment:data-key rotate`. `php artisan exment:data-key status` cho biết số giá trị của từng khóa. Chỉ xóa khóa cũ khi số đó là 0. Tuy nhiên, để khôi phục bản sao lưu đã tạo trước đó, bạn cũng cần khóa cũ của thời điểm đó (trong `DATA_ENCRYPTION_KEYS`, đặt khóa hiện tại ở đầu, rồi đến khóa cũ). Bản sao lưu không chứa khóa. Trong thời gian còn giữ các bản sao lưu cũ, hãy cất khóa cũ ở một nơi an toàn khác.
+Tạo khóa mới bằng `exment:data-key generate`, đặt nó ở đầu `DATA_ENCRYPTION_KEYS`, chạy `php artisan config:cache`, rồi chạy `php artisan exment:data-key rotate`. `php artisan exment:data-key status` cho biết số giá trị của từng khóa. Chỉ xóa khóa cũ khi số đó là 0. Tuy nhiên, để khôi phục bản sao lưu đã tạo trước đó, bạn cũng cần khóa cũ của thời điểm đó (trong `DATA_ENCRYPTION_KEYS`, đặt khóa hiện tại ở đầu, rồi đến khóa cũ). Bản sao lưu không chứa khóa. Trong thời gian còn giữ các bản sao lưu cũ, hãy cất khóa cũ ở một nơi an toàn khác.
 
-**Trước khi bỏ khóa cũ:** Thông tin bí mật của xác thực hai bước, thiết lập đăng nhập, thông báo, liên kết chia sẻ, v.v. cũng được mã hóa bằng cùng khóa. `data-key status` không đếm chúng, nên dù là 0 vẫn có thể cần khóa cũ. Hãy tạo [bản sao lưu](/vi/backup) rồi chạy `php artisan exment:app-key migrate`. Kiểm tra rằng "to move", "not read" và "failed" của `php artisan exment:app-key status` đều là 0, và `php artisan exment:data-key status` cho thấy khóa cũ còn 0 giá trị. Sau đó mới bỏ khóa cũ.
+**Trước khi bỏ khóa cũ:** Thông tin bí mật của xác thực hai bước, thiết lập đăng nhập, thông báo, liên kết chia sẻ, v.v. cũng được mã hóa bằng cùng khóa. `data-key status` không đếm chúng, nên dù là 0 vẫn có thể cần khóa cũ. Hãy tạo [bản sao lưu](/vi/backup) rồi chạy `php artisan exment:app-key migrate`. Kiểm tra rằng "to move", "not read" và "failed" của `php artisan exment:app-key status` đều là 0, và `php artisan exment:data-key status` cho thấy khóa cũ còn 0 giá trị. Sau đó mới bỏ khóa cũ và chạy lại `php artisan config:cache`.
 
 Cũng hãy chạy lệnh `rotate` trong [chế độ bảo trì](/vi/maintenance), khi không có ai lưu dữ liệu: nội dung được lưu trong lúc lệnh chạy có thể trở về giá trị cũ.
 

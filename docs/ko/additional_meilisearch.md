@@ -375,11 +375,10 @@ php artisan migrate
 >
 > "Migration already exists."라고 표시된 경우에는 그 마이그레이션이 이미 있으므로, 오류를 무시하고 다음 명령으로 넘어가십시오.
 
-- 아래 명령을 실행해서 설정 내용의 캐시를 삭제합니다.  
-※설정의 캐시를 쓰고 있는 경우 "php artisan config:cache"를 다시 실행하십시오.
+- 아래 명령을 실행해서 ".env"의 변경을 적용합니다. 자세한 내용은 [변경을 적용한다](/ko/config?id=변경을-적용한다)를 참조하십시오.
 
 ```
-php artisan config:clear
+php artisan config:cache
 ```
 
 ### 시스템 설정
@@ -650,7 +649,7 @@ php artisan exment:meili-reconcile
 ### 설정만 반영
 - "검색 사전 설정" 화면에서 시노님·불용어를 저장한 경우, 설정은 큐를 거쳐 자동으로 인덱스에 반영됩니다. 명령을 실행할 필요는 없습니다.  
 ※큐 워커가 멈춰 있는 경우에는 반영되지 않습니다. 그 경우에는 아래 명령을 실행하십시오.
-- ".env"에서 "MEILISEARCH_LOCALES" "MEILISEARCH_PERMISSION_SCAN_CAP" "MEILISEARCH_MAX_FACET_VALUES"를 바꾼 경우에는 아래 명령을 실행하십시오. 인덱스를 다시 만들지 않고 설정을 반영할 수 있습니다.  
+- ".env"에서 "MEILISEARCH_LOCALES" "MEILISEARCH_PERMISSION_SCAN_CAP" "MEILISEARCH_MAX_FACET_VALUES"를 바꾼 경우에는 먼저 `php artisan config:cache`를 실행한 뒤 아래 명령을 실행하십시오. 인덱스를 다시 만들지 않고 설정을 반영할 수 있습니다.  
 ※"--show"를 지정한 경우 현재의 설정 내용을 표시합니다.
 
 ```
@@ -661,7 +660,7 @@ php artisan exment:meili-settings --show
 
 ## 시스템을 업데이트할 때·설정을 바꿀 때
 큐 워커는 오랜 시간 움직이는 프로세스이므로, 다시 시작하지 않는 한 코드나 설정의 변경을 반영하지 않습니다.  
-Exment의 업데이트를 한 경우 및 Meilisearch의 설정(".env"의 "MEILISEARCH_"로 시작하는 설정값, 또는 "시스템 설정(상세 설정)"의 "Meilisearch(전문 검색) 설정")을 바꾼 경우, 아래 명령을 실행해서 큐 워커를 다시 시작하십시오.
+Exment의 업데이트를 한 경우 및 Meilisearch의 설정(".env"의 "MEILISEARCH_"로 시작하는 설정값, 또는 "시스템 설정(상세 설정)"의 "Meilisearch(전문 검색) 설정")을 바꾼 경우, 아래 명령을 실행해서 큐 워커를 다시 시작하십시오. ".env"를 바꾼 경우에는 그 전에 `php artisan config:cache`를 실행합니다.
 
 - Linux의 경우
 

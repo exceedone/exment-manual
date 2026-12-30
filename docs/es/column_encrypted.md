@@ -26,7 +26,8 @@ php artisan exment:data-key generate
 ```
 DATA_ENCRYPTION_KEYS="k1:(la clave mostrada)"
 ```
-3. **Guarde una copia de la clave en un lugar seguro fuera del servidor.** Si se pierde la clave, los valores cifrados no se podrán leer nunca más.
+3. Ejecute `php artisan config:cache` en la carpeta de Exment. Hasta entonces, el cambio no se aplica. Para más detalles, consulte [Aplicar el cambio](/es/config?id=Aplicar-el-cambio).
+4. **Guarde una copia de la clave en un lugar seguro fuera del servidor.** Si se pierde la clave, los valores cifrados no se podrán leer nunca más.
 
 Las claves también se pueden guardar en AWS KMS, AWS Secrets Manager o Vault (`EXMENT_DATA_KEY_PROVIDER`). Vea los comentarios de `config/exment.php`.
 
@@ -89,9 +90,9 @@ php artisan exment:encrypt-column (nombre de tabla) (nombre de columna)
 - Cambiar `APP_KEY` no afecta a las columnas cifradas (otros ajustes cifrados hay que volver a configurarlos).
 - Para cambiar la clave:
   1. Cree una clave nueva con `php artisan exment:data-key generate` y póngala **al principio** de `DATA_ENCRYPTION_KEYS` (deje la antigua detrás). Ejemplo: `DATA_ENCRYPTION_KEYS="k2:(clave nueva),k1:(clave antigua)"`
-  2. Ejecute `php artisan exment:data-key rotate` para volver a cifrar con la nueva los valores de la antigua. Ejecute también el comando `rotate` en [modo de mantenimiento](/es/maintenance), mientras nadie guarde datos: lo que se guarde mientras se ejecuta puede volver al valor anterior.
+  2. Ejecute `php artisan config:cache`. Si el sitio usa workers de cola, ejecute justo después también `php artisan queue:restart`. A continuación, ejecute `php artisan exment:data-key rotate` para volver a cifrar con la nueva los valores de la antigua. Ejecute también el comando `rotate` en [modo de mantenimiento](/es/maintenance), mientras nadie guarde datos: lo que se guarde mientras se ejecuta puede volver al valor anterior.
   3. Los secretos de la autenticación en dos pasos, los ajustes de inicio de sesión, las notificaciones, los enlaces compartidos, etc. también se cifran con las mismas claves. `data-key status` no los cuenta, así que la clave antigua puede seguir siendo necesaria aunque muestre 0. Haga una [copia de seguridad](/es/backup) y ejecute `php artisan exment:app-key migrate`.
-  4. Compruebe que «to move», «not read» y «failed» de `php artisan exment:app-key status` son todos 0 y que `php artisan exment:data-key status` muestra 0 valores para la clave antigua. Después quite la clave antigua. Mientras conserve copias anteriores, guarde una copia de la clave antigua en un lugar seguro fuera del servidor.
+  4. Compruebe que «to move», «not read» y «failed» de `php artisan exment:app-key status` son todos 0 y que `php artisan exment:data-key status` muestra 0 valores para la clave antigua. Después quite la clave antigua y ejecute otra vez `php artisan config:cache`. Si el sitio usa workers de cola, ejecute después también `php artisan queue:restart` otra vez. Mientras conserve copias anteriores, guarde una copia de la clave antigua en un lugar seguro fuera del servidor. Si la clave antigua no muestra 0 valores, no la quite: esos valores ya no se podrían leer.
 
 ## Parámetros de notificaciones y documentos
 - `${file:nombre de columna}` solo funciona con los adjuntos de las columnas «Archivo» e «Imagen». Cualquier otra columna (también las cifradas) da un valor vacío ([Parámetros](/es/params)).

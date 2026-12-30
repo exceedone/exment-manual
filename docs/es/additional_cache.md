@@ -20,6 +20,8 @@ Se guardan en la caché, principalmente, los siguientes datos.
 EXMENT_USE_CACHE=true
 ~~~
 
+- Ejecute `php artisan config:cache` en la carpeta de Exment. Hasta entonces, el cambio no se aplica. Para más detalles, consulte [Aplicar el cambio](/es/config?id=Aplicar-el-cambio).
+
 ### Si quiere eliminar la caché 
 - La caché se actualiza periódicamente. Si quiere eliminarla enseguida, ejecute el siguiente comando.
 

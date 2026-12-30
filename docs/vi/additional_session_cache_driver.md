@@ -90,5 +90,9 @@ REDIS_PORT=6379 #Số cổng của redis, chỉ ghi khi không phải 6379
 
 - Nếu không ghi "REDIS_CLIENT=predis", hệ thống sẽ thử kết nối bằng extension "phpredis" của PHP, nên xảy ra lỗi "Class "Redis" not found".
 
+**(3) Áp dụng thay đổi.**
+
+- Chạy `php artisan config:cache` trong thư mục của Exment. Trước khi chạy, thay đổi sẽ không có hiệu lực. Xem chi tiết ở [Áp dụng thay đổi](/vi/config?id=Áp-dụng-thay-đổi).
+
 
 [←Quay lại danh sách thiết lập bổ sung](/vi/quickstart_more)

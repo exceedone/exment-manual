@@ -20,6 +20,8 @@ Chủ yếu các dữ liệu sau được đưa vào cache.
 EXMENT_USE_CACHE=true
 ~~~
 
+- Chạy `php artisan config:cache` trong thư mục của Exment. Trước khi chạy, thay đổi sẽ không có hiệu lực. Xem chi tiết ở [Áp dụng thay đổi](/vi/config?id=Áp-dụng-thay-đổi).
+
 ### Khi muốn xóa cache 
 - Cache được cập nhật định kỳ. Nếu muốn xóa ngay, hãy chạy lệnh sau.
 

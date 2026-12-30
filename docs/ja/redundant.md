@@ -91,7 +91,7 @@ CACHE_DRIVER=redis
 ~~~
 
 - ファイル保存先の詳しい設定は、[ファイル保存先変更](/ja/additional_file_saveplace)をご覧ください。
-- `.env` を変更したあと、設定のキャッシュを使用している場合は、`php artisan config:cache` で再作成します。
+- `.env` を変更したあとは、どの Web サーバーでも `php artisan config:cache` を実行します（[書きかえを反映する](/ja/config?id=書きかえを反映する)）。
 
 ## よくある問題
 | 症状 | 確認すること |

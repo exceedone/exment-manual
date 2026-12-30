@@ -40,7 +40,7 @@ The data key (32 bytes) is wrapped by a KMS key and only the wrapped one is put 
    EXMENT_DATA_KEY_AWS_REGION=ap-northeast-1
    EXMENT_DATA_KEY_CONTEXT=(the name of the site; the tenant on SaaS)
    ```
-5. Run `php artisan exment:data-key generate`. It makes a data key with KMS and prints only the wrapped one. Put the `EXMENT_DATA_KEY_WRAPPED="k1:..."` it prints in `.env`.
+5. Run `php artisan config:cache` ([Apply the change](/config#apply-the-change)). Then run `php artisan exment:data-key generate`. It makes a data key with KMS and prints only the wrapped one. Put the `EXMENT_DATA_KEY_WRAPPED="k1:..."` it prints in `.env`, and run `php artisan config:cache` again.
 
 - A key is opened with the encryption context `app=exment`, `key_id` and `site` (`EXMENT_DATA_KEY_CONTEXT`). A wrapped key copied to another site does not open. The IAM condition `kms:EncryptionContext:site` can keep the sites apart.
 - `EXMENT_DATA_KEY_WRAPPED` is kept in a backup (only wrapped keys, which cannot be read without KMS).
@@ -54,6 +54,7 @@ The data key (32 bytes) is wrapped by a KMS key and only the wrapped one is put 
    EXMENT_DATA_KEY_PROVIDER=aws_secrets_manager
    EXMENT_DATA_KEY_SECRET_ID=exment/data-keys
    ```
+5. Run `php artisan config:cache` ([Apply the change](/config#apply-the-change)).
 
 ## HashiCorp Vault (vault)
 1. Enable Transit in Vault and make a key (for example `vault write -f transit/keys/exment`).
@@ -67,15 +68,15 @@ The data key (32 bytes) is wrapped by a KMS key and only the wrapped one is put 
    EXMENT_DATA_KEY_VAULT_ROLE_ID=(role_id)
    DATA_KEY_VAULT_SECRET_ID=(secret_id)
    ```
-3. Run `php artisan exment:data-key generate` and put the `EXMENT_DATA_KEY_WRAPPED="k1:vault:v1:..."` it prints in `.env`.
+3. Run `php artisan config:cache` ([Apply the change](/config#apply-the-change)). Then run `php artisan exment:data-key generate`, put the `EXMENT_DATA_KEY_WRAPPED="k1:vault:v1:..."` it prints in `.env`, and run `php artisan config:cache` again.
 
 - The token and the secret_id are not named `EXMENT_*`, so a backup does not keep them.
 - A Transit mount other than `transit`: `EXMENT_DATA_KEY_VAULT_MOUNT`; a namespace: `EXMENT_DATA_KEY_VAULT_NAMESPACE`.
 
 ## Rotating the keys
 - The KMS key: use the automatic rotation of KMS. The wrapped keys made before still open. Nothing changes in Exment.
-- The data key: make a new one with `php artisan exment:data-key generate`, put it first, and run `php artisan exment:data-key rotate`. The values of the encrypted columns and the secrets of the settings below are encrypted again with it. Remove an old key only when `php artisan exment:data-key status` shows 0 for it. Run the `rotate` command in [maintenance mode](/maintenance) too, while nobody saves records: what is saved while it runs may be replaced by the former value.
-- Before you remove an old key: The secrets of two-step authentication, login settings, notifications, share links and others are encrypted with the same keys. `data-key status` does not count them, so the old key may still be needed even at 0. Make a [backup](/backup), and run `php artisan exment:app-key migrate`. Check that "to move", "not read" and "failed" of `php artisan exment:app-key status` are all 0 and that `php artisan exment:data-key status` shows 0 values for the old key. Then remove the old key. While you keep older backups, keep a copy of the old key in a safe place outside the server.
+- The data key: make a new one with `php artisan exment:data-key generate`, put it first, and run `php artisan config:cache`. If the site uses queue workers, run `php artisan queue:restart` right after it. Then run `php artisan exment:data-key rotate`. The values of the encrypted columns and the secrets of the settings below are encrypted again with it. Remove an old key only when `php artisan exment:data-key status` shows 0 for it. Run the `rotate` command in [maintenance mode](/maintenance) too, while nobody saves records: what is saved while it runs may be replaced by the former value.
+- Before you remove an old key: The secrets of two-step authentication, login settings, notifications, share links and others are encrypted with the same keys. `data-key status` does not count them, so the old key may still be needed even at 0. Make a [backup](/backup), and run `php artisan exment:app-key migrate`. Check that "to move", "not read" and "failed" of `php artisan exment:app-key status` are all 0 and that `php artisan exment:data-key status` shows 0 values for the old key. Then remove the old key and run `php artisan config:cache` again. If the site uses queue workers, run `php artisan queue:restart` again too. While you keep older backups, keep a copy of the old key in a safe place outside the server. If the old key does not show 0 values, do not remove it: those values could no longer be read.
 
 ## When the key service is not reached
 - Only the encrypted columns show "cannot be read now". The other pages and columns work as usual.

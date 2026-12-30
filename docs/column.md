@@ -417,7 +417,7 @@ Note: the upper limit of search indexes can be changed by a [setting value](/con
 A one-line text, multi-line text, email or URL column can keep its values encrypted in the database. The database or a backup file alone cannot read them.
 
 ### Before you use it
-1. Run `php artisan exment:data-key generate` on the server and put the line it prints in `DATA_ENCRYPTION_KEYS` of `.env`.
+1. Run `php artisan exment:data-key generate` on the server and put the line it prints in `DATA_ENCRYPTION_KEYS` of `.env`. Then run `php artisan config:cache` ([Apply the change](/config#apply-the-change)).
     - The key is not in the database and not in a backup. **If the key is lost, the encrypted values cannot be read again.** Keep a copy of it in a safe place apart from the server.
 2. Turn on "Encrypted columns" in Feature management (off at first).
 3. Set "Store encrypted" of the column to YES. The values already there are encrypted in the background (to do it at once: `php artisan exment:encrypt-column table_name column_name`). NO converts them back.
@@ -436,9 +436,9 @@ An encrypted column cannot be used for a partial search, sorting, totals, charts
 - **To change a value, enter the whole new value.** A masked value that is not the masked form of the value there now (such as `****0000`) makes that row an error.
 
 ### Rotating the key
-Make a new key with `exment:data-key generate`, put it first in `DATA_ENCRYPTION_KEYS`, and run `php artisan exment:data-key rotate`: the values of the old keys are encrypted again with it. `php artisan exment:data-key status` shows how many values each key has. Remove an old key only when it has 0. However, to restore a backup made earlier, you also need the old key of that time (put the current key first in `DATA_ENCRYPTION_KEYS`, and the old key after it). A backup does not contain the keys. While you keep older backups, keep the old key in a separate safe place.
+Make a new key with `exment:data-key generate`, put it first in `DATA_ENCRYPTION_KEYS`, run `php artisan config:cache`, and then run `php artisan exment:data-key rotate`: the values of the old keys are encrypted again with it. `php artisan exment:data-key status` shows how many values each key has. Remove an old key only when it has 0. However, to restore a backup made earlier, you also need the old key of that time (put the current key first in `DATA_ENCRYPTION_KEYS`, and the old key after it). A backup does not contain the keys. While you keep older backups, keep the old key in a separate safe place.
 
-**Before you remove the old key:** The secrets of two-step authentication, login settings, notifications, share links and others are encrypted with the same keys. `data-key status` does not count them, so the old key may still be needed even at 0. Make a [backup](/backup), and run `php artisan exment:app-key migrate`. Check that "to move", "not read" and "failed" of `php artisan exment:app-key status` are all 0 and that `php artisan exment:data-key status` shows 0 values for the old key. Then remove the old key.
+**Before you remove the old key:** The secrets of two-step authentication, login settings, notifications, share links and others are encrypted with the same keys. `data-key status` does not count them, so the old key may still be needed even at 0. Make a [backup](/backup), and run `php artisan exment:app-key migrate`. Check that "to move", "not read" and "failed" of `php artisan exment:app-key status` are all 0 and that `php artisan exment:data-key status` shows 0 values for the old key. Then remove the old key and run `php artisan config:cache` again.
 
 Run the `rotate` command in [maintenance mode](/maintenance) too, while nobody saves records: what is saved while it runs may be replaced by the former value.
 

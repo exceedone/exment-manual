@@ -26,7 +26,8 @@ php artisan exment:data-key generate
 ```
 DATA_ENCRYPTION_KEYS="k1:(ausgegebener Schlüssel)"
 ```
-3. **Bewahren Sie eine Kopie des Schlüssels an einem sicheren Ort außerhalb des Servers auf.** Geht der Schlüssel verloren, lassen sich die verschlüsselten Werte nie wieder lesen.
+3. Führen Sie im Exment-Ordner `php artisan config:cache` aus. Bis dahin wird die Änderung nicht wirksam. Näheres steht unter [Änderung übernehmen](/de/config?id=Änderung-übernehmen).
+4. **Bewahren Sie eine Kopie des Schlüssels an einem sicheren Ort außerhalb des Servers auf.** Geht der Schlüssel verloren, lassen sich die verschlüsselten Werte nie wieder lesen.
 
 Die Schlüssel können auch in AWS KMS, AWS Secrets Manager oder Vault liegen (`EXMENT_DATA_KEY_PROVIDER`). Siehe die Kommentare in `config/exment.php`.
 
@@ -89,9 +90,9 @@ php artisan exment:encrypt-column (Tabellenname) (Spaltenname)
 - Eine Änderung von `APP_KEY` betrifft die verschlüsselten Spalten nicht (andere verschlüsselte Einstellungen müssen neu gesetzt werden).
 - Den Schlüssel wechseln:
   1. Mit `php artisan exment:data-key generate` einen neuen Schlüssel erstellen und **an den Anfang** von `DATA_ENCRYPTION_KEYS` setzen (den alten dahinter behalten). Beispiel: `DATA_ENCRYPTION_KEYS="k2:(neuer Schlüssel),k1:(alter Schlüssel)"`
-  2. Mit `php artisan exment:data-key rotate` die Werte des alten Schlüssels mit dem neuen neu verschlüsseln. Führen Sie auch den Befehl `rotate` im [Wartungsmodus](/de/maintenance) aus, während niemand Daten speichert: Was währenddessen gespeichert wird, kann auf den früheren Wert zurückfallen.
+  2. Zuerst `php artisan config:cache` ausführen. Wenn die Website Queue-Worker verwendet, direkt danach auch `php artisan queue:restart` ausführen. Anschließend mit `php artisan exment:data-key rotate` die Werte des alten Schlüssels mit dem neuen neu verschlüsseln. Führen Sie auch den Befehl `rotate` im [Wartungsmodus](/de/maintenance) aus, während niemand Daten speichert: Was währenddessen gespeichert wird, kann auf den früheren Wert zurückfallen.
   3. Auch die Geheimnisse der Zwei-Faktor-Authentifizierung, der Anmeldeeinstellungen, der Benachrichtigungen, der Freigabelinks usw. sind mit denselben Schlüsseln verschlüsselt. `data-key status` zählt sie nicht mit; auch bei 0 kann der alte Schlüssel also noch nötig sein. Erstellen Sie eine [Sicherung](/de/backup) und führen Sie `php artisan exment:app-key migrate` aus.
-  4. Prüfen Sie, dass bei `php artisan exment:app-key status` „to move“, „not read“ und „failed“ überall 0 sind und `php artisan exment:data-key status` für den alten Schlüssel 0 Werte zeigt. Entfernen Sie erst dann den alten Schlüssel. Bewahren Sie eine Kopie des alten Schlüssels an einem sicheren Ort außerhalb des Servers auf, solange Sie frühere Sicherungen behalten.
+  4. Prüfen Sie, dass bei `php artisan exment:app-key status` „to move“, „not read“ und „failed“ überall 0 sind und `php artisan exment:data-key status` für den alten Schlüssel 0 Werte zeigt. Entfernen Sie erst dann den alten Schlüssel und führen Sie `php artisan config:cache` noch einmal aus. Wenn die Website Queue-Worker verwendet, führen Sie danach auch `php artisan queue:restart` noch einmal aus. Bewahren Sie eine Kopie des alten Schlüssels an einem sicheren Ort außerhalb des Servers auf, solange Sie frühere Sicherungen behalten. Zeigt der alte Schlüssel nicht 0 Werte, entfernen Sie ihn nicht: Diese Werte wären dann nicht mehr lesbar.
 
 ## Parameter von Benachrichtigungen und Dokumenten
 - `${file:Spaltenname}` funktioniert nur für die Anhänge von Spalten des Typs „Datei“ und „Bild“. Jede andere Spalte (auch verschlüsselte) ergibt einen leeren Wert ([Parameter](/de/params)).

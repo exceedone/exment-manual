@@ -161,7 +161,7 @@ Exment 안에서 내 일정을 만들고, 다른 사람의 일정을 볼 수 있
 - 다른 캘린더의 URL과 Google·Microsoft의 토큰은 암호화하여 저장하고, 화면과 로그에는 표시하지 않습니다(화면에 나오는 것은 호스트 이름뿐).
 - Google은 `calendar.readonly`, Microsoft는 `Calendars.Read`·`offline_access` 권한만 요청합니다(읽기만).
 - 다른 캘린더는 인터넷 주소의 80·443·8080·8443번 포트만 읽습니다. HTTP 프록시는 거치지 않습니다.
-- 내보내기 URL은 라우트 캐시(`php artisan route:cache`)가 있으면 동작하지 않을 수 있습니다. 캐시하고 있는 사이트는 플러그인을 설치한 뒤에 다시 만듭니다.
+- 내보내기 URL은 라우트 캐시(`php artisan route:cache`)가 있으면 동작하지 않을 수 있습니다. 라우트 캐시는 사용하지 않습니다. 있으면 `php artisan route:clear`로 삭제하십시오.
 
 ## 기능 관리(Exment v7.2.1 이상)
 - 웹 메일은 "관리자 설정" → "[기능 관리](/ko/feature)"에 "메일"(`exment_groupware.mail`)로 표시됩니다. 시스템 관리자가 사용·사용 안 함과, 사용할 수 있는 역할 그룹을 선택합니다.

@@ -91,7 +91,7 @@ EXMENT_LOGIN_USE_2FACTOR=false
 ~~~
 
 Khi làm thiết lập này, dù trên màn hình đã đặt "Sử dụng xác thực hai yếu tố", xác thực hai yếu tố vẫn bị tắt.  
-Với site dùng bộ nhớ đệm cấu hình, hãy chạy lại `php artisan config:cache` sau khi sửa `.env`.
+Chạy `php artisan config:cache` trong thư mục của Exment. Trước khi chạy, thay đổi sẽ không có hiệu lực. Xem chi tiết ở [Áp dụng thay đổi](/vi/config?id=Áp-dụng-thay-đổi).
   
   
 <a id="reset-phone"></a>

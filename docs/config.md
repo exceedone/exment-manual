@@ -26,6 +26,7 @@ php artisan config:cache
 
 - On Linux, run it as the user that runs the web server. When the user is `apache`, the command is `sudo -u apache php artisan config:cache`.
 - For XAMPP on Windows, see [Make the config cache (recommended)](/install_xampp).
+- On a server where you cannot run commands, make the cache again with the [Make the config cache] button on the [Tuning](/tuning) page.
 - On a site that does not use the config cache, run `php artisan config:clear` instead. It removes the cache.
 - When Exment writes ".env" from its screens, the cache is removed by itself, so this step is not needed.
 

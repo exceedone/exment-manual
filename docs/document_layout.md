@@ -271,7 +271,7 @@ While "Document layouts" is on, the tables of the sales pack (quote, order, deli
 - The amount of a line is quantity × unit price. The subtotal, tax and total come from the lines.
 - A number or a due date entered by a person or a plugin is never changed.
 
-To change the form of the numbers, the server administrator changes `config/exment.php` (not `.env`). If the site has no `config/exment.php`, copy `vendor/exceedone/exment/config/exment.php` to `config/exment.php` first, then change `document_layout.number_formats`. If the config is cached, run `php artisan config:cache` afterwards.
+To change the form of the numbers, the server administrator changes `config/exment.php` (not `.env`). If the site has no `config/exment.php`, copy `vendor/exceedone/exment/config/exment.php` to `config/exment.php` first, then change `document_layout.number_formats`. Then run `php artisan config:cache`. Until then, the change does not apply.
 
 ## Limits
 | Item | Limit |

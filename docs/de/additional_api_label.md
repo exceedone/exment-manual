@@ -69,6 +69,8 @@ Fügen Sie der .env-Datei Folgendes hinzu.
 EXMENT_API_APPEND_LABEL=true
 ~~~
 
+Führen Sie danach `php artisan config:cache` aus ([Änderung übernehmen](/de/config?id=Änderung-übernehmen)).
+
 ### Methode 2: Den Anfragewerten „label=1“ hinzufügen
 Die Spalte label wird nur bei dieser Anfrage hinzugefügt.  
 Fügen Sie beim Ausführen der API „label=1“ hinzu. Wo Sie es hinzufügen, zeigt die folgende Tabelle.

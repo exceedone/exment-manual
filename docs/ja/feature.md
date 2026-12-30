@@ -182,7 +182,7 @@ EXMENT_FEATURES_LOCKED=file_server,studio
 
 固定した機能は、この画面で「この環境では使えません」と表示されます。
 
-※`.env`を変更した後は、設定のキャッシュを使用しているサーバーでは`php artisan config:clear`（または`php artisan config:cache`）を実行してください。
+※`.env` を変更したあとは、`php artisan config:cache` を実行します（[書きかえを反映する](/ja/config?id=書きかえを反映する)）。
 
 ## 利用可否の判定順序
 利用できるかどうかは、次の1〜4の順に判定されます。後の段階の設定で、前の段階の設定の範囲を超えて許可を広げることはできません。

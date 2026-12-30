@@ -157,7 +157,9 @@ Note: see [Setting value list](/config) for how to edit the setting file.
 EXMENT_SESSION_EXPIRE_ON_CLOSE=true
 ~~~
 
-- After 5 wrong passwords in a row, that user name cannot log in from that place for 60 minutes. Change the number and the time with `EXMENT_MAX_ATTEMPTS` and `EXMENT_DECAY_MINUTES` in `.env`; `EXMENT_THROTTLE=false` turns this off (see [Setting value list](/config)).
+- When you have written it, run `php artisan config:cache` ([Apply the change](/config#apply-the-change)).
+
+- After 5 wrong passwords in a row, that user name cannot log in from that place for 60 minutes. Change the number and the time with `EXMENT_MAX_ATTEMPTS` and `EXMENT_DECAY_MINUTES` in `.env`; `EXMENT_THROTTLE=false` turns this off (see [Setting value list](/config)). After the change, run `php artisan config:cache` ([Apply the change](/config#apply-the-change)).
 
 
 ## Password reset command

@@ -69,6 +69,8 @@ API로 데이터 목록을 가져올 때나 데이터를 새로 만들거나 업
 EXMENT_API_APPEND_LABEL=true
 ~~~
 
+적은 뒤에는 `php artisan config:cache`를 실행합니다([변경을 적용한다](/ko/config?id=변경을-적용한다)).
+
 ### 방법 2: 요청 값에 "label=1" 추가
 그 요청에만 label 열을 추가합니다.  
 API를 실행할 때 "label=1"을 추가하십시오. 추가하는 위치는 다음과 같습니다.

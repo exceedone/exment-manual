@@ -119,8 +119,8 @@ php artisan exment:country-filter --disable
 EXMENT_COUNTRY_FILTER_DISABLED=true
 ~~~
 
-- After changing `.env`, run `php artisan config:clear` (or `php artisan config:cache`) on a server that caches its configuration.
-- While `.env` turns it off, the page shows "The access by country is turned off by the server (EXMENT_COUNTRY_FILTER_DISABLED)." Delete the line from `.env` when you have fixed the settings.
+- Run `php artisan config:cache` in the Exment folder. Until then, the change does not apply. See [Apply the change](/config#apply-the-change) for details.
+- While `.env` turns it off, the page shows "The access by country is turned off by the server (EXMENT_COUNTRY_FILTER_DISABLED)." When you have fixed the settings, delete the line from `.env` and run `php artisan config:cache` again.
 - If "Also Apache's .htaccess" was used, Apache stops requests before PHP, so `.env` alone does not bring you back at once. After writing `.env`, run `php artisan exment:country-filter` to take the lines of `.htaccess` away at once. `--disable` also takes them away. You may also delete the lines from "# BEGIN Exment Country Filter" to "# END Exment Country Filter" in `public/.htaccess` by hand.
 
 ## Behind a proxy or a load balancer
@@ -221,7 +221,7 @@ RemoteIPInternalProxy 10.0.0.0/8
 | `EXMENT_COUNTRY_FILTER_HTACCESS_PATH` | none (`public/.htaccess`) | The `.htaccess` file written |
 | `EXMENT_COUNTRY_FILTER_HTACCESS_MAX` | `5000` | The most ranges written in `.htaccess` |
 
-Note: After changing `.env`, run `php artisan config:clear` (or `php artisan config:cache`) on a server that caches its configuration.
+Note: After changing `.env`, run `php artisan config:cache` ([Apply the change](/config#apply-the-change)).
 
 ## Things to know
 - **The country is the one the IP address was given to.** It does not find where the person is. A cloud IP is in the country it was registered in.

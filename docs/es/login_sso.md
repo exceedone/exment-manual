@@ -209,6 +209,8 @@ Puede hacer que la sesión se cierre automáticamente al cerrar el navegador. Ab
 EXMENT_SESSION_EXPIRE_ON_CLOSE=true
 ~~~
 
+- Después, ejecute `php artisan config:cache` ([Aplicar el cambio](/es/config?id=Aplicar-el-cambio)).
+
 ## Problemas frecuentes
 | Síntoma | Qué comprobar |
 | --- | --- |

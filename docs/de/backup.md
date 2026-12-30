@@ -213,7 +213,7 @@ EXMENT_DB_RESTORE_OPTIONS=--skip-ssl-verify-server-cert
 
 - MariaDB-Client: `--skip-ssl-verify-server-cert` (oder `skip-ssl-verify-server-cert` unter `[client]` in der my.cnf)
 - MySQL-Client: `--ssl-mode=DISABLED` oder `--ssl-mode=VERIFY_CA --ssl-ca=...` mit der CA-Datei
-- Führen Sie danach `php artisan config:clear` aus (bzw. `php artisan config:cache`, wenn Sie die Konfiguration zwischenspeichern).
+- Führen Sie danach `php artisan config:cache` aus ([Änderung übernehmen](/de/config?id=Änderung-übernehmen)).
 
 #### MySQL 8 mit local_infile OFF
 Bei MySQL 8 ist `local_infile` standardmäßig OFF. Dort konnte eine Wiederherstellung bis v7.2.8 Tabellen mittendrin leeren: `LOAD DATA LOCAL INFILE` schlug fehl, nachdem die Tabellen ersetzt worden waren. **Stellen Sie auf einem solchen Server nicht mit v7.2.8 oder älter wieder her, sondern aktualisieren Sie zuerst auf v7.2.9.**

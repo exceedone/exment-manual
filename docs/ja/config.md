@@ -26,6 +26,7 @@ php artisan config:cache
 
 - Linux では、Web サーバーを動かすユーザーで実行します。ユーザーが `apache` のときは、`sudo -u apache php artisan config:cache` です。
 - Windows の XAMPP のときは、[設定のキャッシュを作成する（おすすめ）](/ja/install_xampp)をご覧ください。
+- コマンドを使えないサーバーでは、[チューニング](/ja/tuning)の画面の［設定のキャッシュを作成］ボタンで作り直せます。
 - 設定のキャッシュを使わないサイトでは、代わりに `php artisan config:clear` を実行します。キャッシュを削除するコマンドです。
 - Exment の画面から「.env」を書いたときは、キャッシュは自動で消えるので、この手順は不要です。
 

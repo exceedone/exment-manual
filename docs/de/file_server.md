@@ -84,7 +84,7 @@ Sie können Dateien und Ordner an externe Personen ohne Anmeldung weitergeben un
 - Die Adresse eines Freigabelinks sehen nur die Person, die den Link erstellt hat, und Personen mit der Berechtigung Verwalten für die Datei oder den Ordner.
 - Für die Weitergabe an interne Personen verwenden Sie „Link kopieren“ (interner Link). Öffnen können ihn nur Personen, die die Datei ansehen dürfen.
 - Wenn Freigabelinks für externe Personen nicht verwendet werden sollen, schreiben Sie `EXMENT_FILE_SERVER_EXTERNAL_SHARE=false` in die `.env`. Den Höchstwert des Ablaufdatums ändern Sie mit `EXMENT_FILE_SERVER_SHARE_MAX_DAYS`.
-- Freigabelinks (`/share/...`) sind für externe Personen gedacht. Deshalb gilt für sie normalerweise der Web-IP-Filter der Systemeinstellungen nicht. Wenn sie nur von intern geöffnet werden sollen, schreiben Sie `EXMENT_FILE_SERVER_SHARE_WEB_IP_FILTER=true` in die `.env`. Die Einstellung wird beim Erstellen der Routen gelesen. Websites, die `php artisan route:cache` verwenden, müssen den Befehl nach der Änderung noch einmal ausführen.
+- Freigabelinks (`/share/...`) sind für externe Personen gedacht. Deshalb gilt für sie normalerweise der Web-IP-Filter der Systemeinstellungen nicht. Wenn sie nur von intern geöffnet werden sollen, schreiben Sie `EXMENT_FILE_SERVER_SHARE_WEB_IP_FILTER=true` in die `.env`. Führen Sie danach `php artisan config:cache` aus ([Änderung übernehmen](/de/config?id=Änderung-übernehmen)).
 
 ## Spalten (Metadaten)
 In den Einstellungen des Arbeitsbereichs können Sie Spalten anlegen, die die Dateien erhalten (zum Beispiel „Kunde“ oder „Art“).

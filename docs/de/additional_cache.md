@@ -20,6 +20,8 @@ In den Cache kommen vor allem die folgenden Daten.
 EXMENT_USE_CACHE=true
 ~~~
 
+- Führen Sie im Exment-Ordner `php artisan config:cache` aus. Bis dahin wird die Änderung nicht wirksam. Näheres steht unter [Änderung übernehmen](/de/config?id=Änderung-übernehmen).
+
 ### Wenn Sie den Cache löschen möchten 
 - Der Cache wird regelmäßig aktualisiert. Wenn Sie ihn sofort löschen möchten, führen Sie den folgenden Befehl aus.
 

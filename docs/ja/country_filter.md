@@ -119,8 +119,8 @@ php artisan exment:country-filter --disable
 EXMENT_COUNTRY_FILTER_DISABLED=true
 ~~~
 
-- `.env` を変えたあとは、設定のキャッシュを使っているサーバーでは `php artisan config:clear`（または `php artisan config:cache`）を実行してください。
-- `.env` で止めているあいだは、画面に「サーバーの設定（EXMENT_COUNTRY_FILTER_DISABLED）で、国別のアクセス制限は止まっています。」と出ます。直したら、`.env` の行を消してください。
+- Exment のフォルダーで `php artisan config:cache` を実行します。実行するまで、書きかえは反映されません。くわしくは[書きかえを反映する](/ja/config?id=書きかえを反映する)をご覧ください。
+- `.env` で止めているあいだは、画面に「サーバーの設定（EXMENT_COUNTRY_FILTER_DISABLED）で、国別のアクセス制限は止まっています。」と出ます。直したら、`.env` の行を消して、もう一度 `php artisan config:cache` を実行してください。
 - 「Apache の .htaccess にも書く」を使っていたときは、Apache が PHP の前で止めるので、`.env` だけではすぐには戻りません。`.env` に書いたあと、`php artisan exment:country-filter` を実行すると、`.htaccess` の行をすぐ消します。`--disable` を実行しても消えます。`public/.htaccess` の「# BEGIN Exment Country Filter」〜「# END Exment Country Filter」の行を、手で消してもかまいません。
 
 ## プロキシ・ロードバランサーの後ろにあるとき
@@ -221,7 +221,7 @@ RemoteIPInternalProxy 10.0.0.0/8
 | `EXMENT_COUNTRY_FILTER_HTACCESS_PATH` | なし（`public/.htaccess`） | 書く `.htaccess` の場所 |
 | `EXMENT_COUNTRY_FILTER_HTACCESS_MAX` | `5000` | `.htaccess` に書く範囲の上限 |
 
-※`.env` を変えたあとは、設定のキャッシュを使っているサーバーでは `php artisan config:clear`（または `php artisan config:cache`）を実行してください。
+※`.env` を変えたあとは、`php artisan config:cache` を実行します（[書きかえを反映する](/ja/config?id=書きかえを反映する)）。
 
 ## 気をつけること
 - **国は、IP アドレスを割り当てた国です。** 人がいる場所を調べるものではありません。クラウドの IP は、登録した国になります。

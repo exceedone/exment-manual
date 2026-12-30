@@ -27,6 +27,8 @@ ADMIN_ROUTE_PREFIX=admin184628
 # http://localhost/admin184628 sẽ là URL của Exment
 ~~~
 
+- Chạy `php artisan config:cache` trong thư mục của Exment. Trước khi chạy, thay đổi sẽ không có hiệu lực. Xem chi tiết ở [Áp dụng thay đổi](/vi/config?id=Áp-dụng-thay-đổi).
+
 - Khi chuyển site đang có "admin" sang thiết lập không thêm gì, nếu mở URL cũ (`/admin/...`) thì sẽ được chuyển đến cùng trang đó (`/...`) (chỉ với GET; từ v7.2.1 trở đi). Bookmark và liên kết ghi trong email cũng mở được.
 - Khi thêm "admin", ở URL không có "admin" ([http://localhost](http://localhost)) sẽ hiện một trang khác với Exment (trang mặc định của framework đang dùng). Bạn cũng có thể tạo ở đây một site dành cho người dùng thông thường, không cần đăng nhập ([site dành cho người dùng](/vi/public_site)).
 ![Thay đổi prefix](../img/quickstart/route_prefix1.png)

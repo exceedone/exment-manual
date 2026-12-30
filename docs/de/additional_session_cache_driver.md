@@ -78,5 +78,9 @@ REDIS_PORT=6379 #Portnummer von redis, nur eintragen, wenn sie nicht 6379 ist
 
 - Wenn Sie „REDIS_CLIENT=predis“ nicht eintragen, wird versucht, mit der PHP-Erweiterung „phpredis“ zu verbinden. Dann tritt der Fehler „Class "Redis" not found“ auf.
 
+**(3) Übernehmen Sie die Änderung.**
+
+- Führen Sie im Exment-Ordner `php artisan config:cache` aus. Bis dahin wird die Änderung nicht wirksam. Näheres steht unter [Änderung übernehmen](/de/config?id=Änderung-übernehmen).
+
 
 [←Zurück zur Liste der zusätzlichen Einstellungen](/de/quickstart_more)

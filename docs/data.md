@@ -110,7 +110,7 @@ Note: when `EXMENT_DELETE_FORCE_CUSTOM_VALUE=true` is in the `.env` of the serve
 
 
 ## Copy data
-Note: the [Copy] link is not shown at first. To show it, write `EXMENT_GRIDROW_SHOW_COPY_BUTTON=true` in the `.env` of the server. See [Display custom data copy link](/config?id=display-custom-data-copy-link).  
+Note: the [Copy] link is not shown at first. To show it, write `EXMENT_GRIDROW_SHOW_COPY_BUTTON=true` in the `.env` of the server and run `php artisan config:cache` ([Apply the change](/config#apply-the-change)). See [Display custom data copy link](/config?id=display-custom-data-copy-link).  
 Note: to copy chosen columns to another table, use the [data copy settings](/copy).    
 
 1. Click the [Copy] link of the row you want to copy.  

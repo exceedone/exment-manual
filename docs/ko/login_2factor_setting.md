@@ -91,7 +91,7 @@ EXMENT_LOGIN_USE_2FACTOR=false
 ~~~
 
 이 설정을 하면 화면에서 "2단계 인증 사용"으로 해 두어도 2단계 인증은 비활성이 됩니다.  
-설정 캐시를 사용하는 사이트에서는 `.env`를 바꾼 뒤 `php artisan config:cache`를 다시 실행하십시오.
+Exment 폴더에서 `php artisan config:cache`를 실행합니다. 실행할 때까지 변경이 적용되지 않습니다. 자세한 내용은 [변경을 적용한다](/ko/config?id=변경을-적용한다)를 참조하십시오.
   
   
 <a id="reset-phone"></a>

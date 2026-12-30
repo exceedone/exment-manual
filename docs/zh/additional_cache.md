@@ -20,6 +20,8 @@
 EXMENT_USE_CACHE=true
 ~~~
 
+- 在 Exment 的文件夹中执行 `php artisan config:cache`。执行之前，修改不会生效。详情请参阅[使修改生效](/zh/config?id=使修改生效)。
+
 ### 想删除缓存时 
 - 缓存会定期更新。想马上删除时，请执行下面的命令。
 

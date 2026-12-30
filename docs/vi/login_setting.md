@@ -77,6 +77,8 @@ Từ v3.6.0 trở đi, bạn đặt được để tự động đăng xuất kh
 EXMENT_SESSION_EXPIRE_ON_CLOSE=true
 ~~~
 
+- Ghi xong, chạy `php artisan config:cache` ([Áp dụng thay đổi](/vi/config?id=Áp-dụng-thay-đổi)).
+
 
 
 

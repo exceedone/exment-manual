@@ -503,6 +503,8 @@ http://localhost/publicform/ab3d55e4-1afc-d1de-ac1b-bc64c51d4d7d?value.title=問
 EXMENT_PUBLICFORM_URLPARAM_SUUID=true
 ```
 
+- 書いたあと、`php artisan config:cache` を実行します（[書きかえを反映する](/ja/config?id=書きかえを反映する)）。
+
 - この設定により、「選択肢(他のテーブルから選択)」の列の初期値を、suuidのみ許容するようになります。
 
 - なお、各手順のsuuidは、以下の手順でご確認ください。
@@ -526,6 +528,8 @@ EXMENT_PUBLICFORM_URLPARAM_SUUID=true
 EXMENT_PUBLICFORM_ROUTE_PREFIX=afiewqbfwehghwb
 # http://localhost/afiewqbfwehghwb/(UUID) が、公開フォームのURLになる
 ~~~
+
+- Exment のフォルダーで `php artisan config:cache` を実行します。実行するまで、書きかえは反映されません。くわしくは[書きかえを反映する](/ja/config?id=書きかえを反映する)をご覧ください。
 
 ※なお、本マニュアルではすべて、「publicform」の前提で記載しておりますので、ご了承ください。
 

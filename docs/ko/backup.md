@@ -213,7 +213,7 @@ EXMENT_DB_RESTORE_OPTIONS=--skip-ssl-verify-server-cert
 
 - MariaDB 클라이언트: `--skip-ssl-verify-server-cert` (my.cnf의 `[client]`에 `skip-ssl-verify-server-cert`라고 써도 됩니다)
 - MySQL 클라이언트: `--ssl-mode=DISABLED`, 또는 CA 파일을 지정해 `--ssl-mode=VERIFY_CA --ssl-ca=...`
-- 설정한 뒤 `php artisan config:clear`(`config:cache`를 쓰는 경우에는 `php artisan config:cache`)를 실행하세요.
+- 적은 뒤에는 `php artisan config:cache`를 실행합니다([변경을 적용한다](/ko/config?id=변경을-적용한다)).
 
 #### MySQL 8에서 local_infile이 OFF인 경우
 MySQL 8에서는 `local_infile`이 기본값으로 OFF입니다. 이 환경에서는 v7.2.8까지의 복원에서, 테이블을 바꾼 뒤 `LOAD DATA LOCAL INFILE`이 실패해 도중에 테이블이 비는 경우가 있었습니다. **이 환경에서는 v7.2.8까지의 복원을 쓰지 말고, v7.2.9로 올린 뒤 복원하세요.**

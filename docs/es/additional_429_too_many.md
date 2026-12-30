@@ -18,7 +18,7 @@ Ejemplo: para permitir hasta 120 veces por minuto
 EXMENT_API_MAX_RATE_LIMIT=120
 ~~~
 
-**(3)** Si usa la caché de configuración, ejecute otra vez "php artisan config:cache".
+**(3)** Ejecute `php artisan config:cache` en la carpeta de Exment. Hasta entonces, el cambio no se aplica. Para más detalles, consulte [Aplicar el cambio](/es/config?id=Aplicar-el-cambio).
 
 > Para más detalles sobre el valor de configuración, consulte la [Lista de valores de configuración de Exment](/es/config).
 

@@ -213,7 +213,7 @@ Office を初めて開いたとき、ibisOffice が約 100MB のフォントの�
 - ほかのカレンダーの URL と、Google・Microsoft のトークンは、暗号化して保存し、画面とログには出しません（画面に出るのはホスト名だけ）。
 - Google は `calendar.readonly`、Microsoft は `Calendars.Read`・`offline_access` の許可だけを求めます（読むだけ）。
 - ほかのカレンダーは、インターネットのアドレスの 80・443・8080・8443 番だけを読みます。HTTP のプロキシは通しません。
-- 書き出しの URL はルートのキャッシュ（`php artisan route:cache`）があると動かないことがあります。キャッシュしているサイトは、プラグインを入れたあとに作りなおします。
+- 書き出しの URL はルートのキャッシュ（`php artisan route:cache`）があると動かないことがあります。ルートのキャッシュは使いません。あるときは、`php artisan route:clear` で消してください。
 
 ## 機能の管理（Exment v7.2.1 以降）
 - Web メールは、「設定：システム」（以前のバージョンから使っているサイトでは「管理者設定」）→「[機能の管理](/ja/feature)」に「メール」（`exment_groupware.mail`）として表示されます。システム管理者が、使う・使わないと、利用できる役割グループを選択します。

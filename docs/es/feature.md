@@ -139,7 +139,7 @@ EXMENT_FEATURES_LOCKED=file_server,studio
 
 Las funciones fijadas aparecen en esta pantalla como «No disponible en este entorno».
 
-※Después de cambiar `.env`, en los servidores que usan la caché de la configuración ejecute `php artisan config:clear` (o `php artisan config:cache`).
+※Después de cambiar `.env`, ejecute `php artisan config:cache` ([Aplicar el cambio](/es/config?id=Aplicar-el-cambio)).
 
 ## Orden en que se decide
 Si algo se puede usar o no se decide en orden, de arriba abajo. Un ajuste de abajo no puede ampliar lo que permite un ajuste de arriba.

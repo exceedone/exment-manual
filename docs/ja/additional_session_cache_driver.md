@@ -93,5 +93,9 @@ REDIS_PORT=6379 #redisのポート番号、6379でない場合のみ記述
 
 - 「REDIS_CLIENT=predis」を記述しないと、PHP の拡張機能「phpredis」で接続しようとするため、「Class "Redis" not found」のエラーになります。
 
+**(3) 書きかえを反映します。**
+
+- Exment のフォルダーで `php artisan config:cache` を実行します。実行するまで、書きかえは反映されません。くわしくは[書きかえを反映する](/ja/config?id=書きかえを反映する)をご覧ください。
+
 
 [←追加設定一覧へ戻る](/ja/quickstart_more)

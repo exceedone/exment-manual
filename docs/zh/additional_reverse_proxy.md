@@ -62,6 +62,8 @@ ADMIN_TRUST_PROXY_IPS=172.0.1.1,172.0.1.2
 ADMIN_TRUST_PROXY_HEADERS=HEADER_X_FORWARDED_AWS_ELB
 ~~~
 
+- 在 Exment 的文件夹中执行 `php artisan config:cache`。执行之前，修改不会生效。详情请参阅[使修改生效](/zh/config?id=使修改生效)。
+
 - 使用 [SAML 认证](/zh/login_saml)时，请在“选项设置”中把“使用代理”设为 YES。
 ![反向代理](../img/quickstart/reverse_proxy2.png)
 
@@ -92,6 +94,8 @@ ADMIN_TRUST_PROXY_HEADERS=HEADER_X_FORWARDED_AWS_ELB
 ```
 EXMENT_DEBUG_MODE_REQUEST=1
 ```
+
+- 写好后，执行 `php artisan config:cache`。确认完成后，请删除这一行，并再次执行 `php artisan config:cache`。
 
 
 [←返回追加设置一览](/zh/quickstart_more)
