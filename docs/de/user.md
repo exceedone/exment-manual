@@ -39,7 +39,7 @@ Oder öffnen Sie die folgende URL.
 Damit erscheint die Liste der Benutzer.
 http(s)://(URL von Exment)/data/user  
 Es erscheint die Liste der Benutzer, die jetzt im System gespeichert sind.
-![Benutzerbildschirm](../img/user/user_grid1.png)
+![Benutzerbildschirm](../img/user/user_grid1-b.png)
 
 > ※ Diese URL gilt für die Standardeinstellung ohne „/admin“ (Sites, die mit v7.2.1 oder später neu installiert wurden). Wenn `ADMIN_ROUTE_PREFIX` in der `.env` einen Wert hat (bei Sites, die mit einer früheren Version installiert wurden: „admin“), hängen Sie diesen Wert an die URL der Site an (Beispiel: `http(s)://(URL von Exment)/admin/data/user`). Einzelheiten finden Sie unter [„admin“ in der URL ändern oder entfernen](/de/additional_prefix).
 
@@ -66,13 +66,13 @@ Wenn Sie die Einstellungen eingegeben haben, klicken Sie auf [Absenden].
 
 ### Bearbeiten
 Um einen Benutzer zu bearbeiten, klicken Sie in seiner Zeile auf das Symbol [Bearbeiten] (Stift).  
-![Benutzerbildschirm](../img/user/user_edit.png)
+![Benutzerbildschirm](../img/user/user_edit-b.png)
 
 ### Löschen
 **Bevor Sie einen Benutzer löschen, der in Daten verwendet wird:** Wird ein Datensatz mit diesem Benutzer später geöffnet und gespeichert, kann das Feld leer werden. Löschen Sie bis zum Erscheinen der korrigierten Version den Benutzer einer ausgeschiedenen Person nicht, sondern sperren Sie nur die Anmeldung. Bei Personen, die sich mit einem Passwort von Exment anmelden, bearbeiten Sie den Benutzer unter „Login-Benutzer“ und stellen „Anmeldeberechtigung erteilen“ auf NO. Bei Personen, die sich per SSO anmelden, sperren Sie die Anmeldung auf der Seite des SSO.
 
 Um einen Benutzer zu löschen, klicken Sie in seiner Zeile auf das Symbol [Löschen] (Papierkorb).  
-![Benutzerbildschirm](../img/user/user_delete.png)
+![Benutzerbildschirm](../img/user/user_delete-b.png)
 
 
 ## Login-Benutzer verwalten
@@ -85,14 +85,14 @@ Oder öffnen Sie die folgende URL.
 Damit erscheint der Bildschirm der Login-Benutzer-Einstellungen.
 http(s)://(URL von Exment)/loginuser  
 Es erscheinen die Benutzer, die jetzt im System gespeichert sind, und ihre Anmeldeinformationen.  
-![Bildschirm Login-Benutzer](../img/user/loginuser_grid1.png)
+![Bildschirm Login-Benutzer](../img/user/loginuser_grid1-b.png)
 
 ### Anmeldeinformationen hinzufügen
 Klicken Sie in der Zeile des Benutzers, dem Sie Anmeldeinformationen hinzufügen möchten, auf das Symbol [Bearbeiten] (Stift).  
-![Bildschirm Login-Benutzer](../img/user/loginuser_grid2.png)
+![Bildschirm Login-Benutzer](../img/user/loginuser_grid2-b.png)
 
 - Der Bildschirm zum Bearbeiten der Anmeldeinformationen erscheint.  
-![Bildschirm Login-Benutzer](../img/user/loginuser_edit1.png)  
+![Bildschirm Login-Benutzer](../img/user/loginuser_edit1-b.png)  
 Um die Anmeldeberechtigung hinzuzufügen, stellen Sie „Anmeldeberechtigung erteilen“ auf YES.  
 Bei YES erscheint das Feld „Passwort automatisch generieren“.
 
@@ -121,7 +121,7 @@ Das gilt für neu gespeicherte Benutzer und für Benutzer, deren Passwort zurüc
 ### Anmeldeberechtigung löschen
 Löscht die Anmeldeberechtigung.  
 Klicken Sie in der Liste beim Benutzer, dessen Spalte „Login-Benutzer-Einstellungen“ auf „YES“ steht, auf das Symbol [Bearbeiten] (Stift).  
-![Bildschirm Login-Benutzer](../img/user/loginuser_grid3.png)  
+![Bildschirm Login-Benutzer](../img/user/loginuser_grid3-b.png)  
 
 Stellen Sie „Anmeldeberechtigung erteilen“ auf NO.  
 ![Bildschirm Login-Benutzer](../img/user/loginuser_remove.png)  
@@ -148,7 +148,7 @@ Oder öffnen Sie die folgende URL.
 Damit erscheint der Bildschirm der Login-Benutzer-Einstellungen.
 http(s)://(URL von Exment)/loginuser  
 Es erscheinen die Benutzer, die jetzt im System gespeichert sind, und ihre Anmeldeinformationen.  
-![Bildschirm Login-Benutzer](../img/user/loginuser_grid1.png)
+![Bildschirm Login-Benutzer](../img/user/loginuser_grid1-b.png)
 
 - Klicken Sie oben rechts im Bildschirm auf die Schaltfläche „Import/Export“.  
 Klicken Sie danach auf „Export“.

@@ -168,7 +168,7 @@ With the settings above, you can send a test email, from the screen or by a comm
 2. Save "System mail settings" first (settings still being typed are not used).
 3. In "Send TestMail" at the very bottom of the screen, enter the destination in "TestMail Send To" and press [Send TestMail].
 
-![System setting screen](img/system_setting/system_setting_mail_testmail.png)
+![System setting screen](img/system_setting/system_setting_mail_testmail-b.png)
 
 ### Execute from command
 Run the following command in the root folder of the project.

@@ -39,7 +39,7 @@
 这样就会显示用户的列表页面。
 http(s)://(Exment的URL)/data/user  
 显示当前登记在系统中的用户的列表。
-![用户页面](../img/user/user_grid1.png)
+![用户页面](../img/user/user_grid1-b.png)
 
 > ※这个 URL 是不带“/admin”的标准设置（v7.2.1 及以后新安装的站点）时的 URL。`.env` 的 `ADMIN_ROUTE_PREFIX` 有值时（以前的版本安装的站点为“admin”），请在站点的 URL 后面加上该值（例：`http(s)://(Exment的URL)/admin/data/user`）。详情请参阅[更改、删除 URL 中的“admin”](/zh/additional_prefix)。
 
@@ -66,13 +66,13 @@ http(s)://(Exment的URL)/data/user
 
 ### 编辑
 要编辑用户，请点击该行的［编辑］图标（铅笔）。  
-![用户页面](../img/user/user_edit.png)
+![用户页面](../img/user/user_edit-b.png)
 
 ### 删除
 **删除正在使用的用户之前：** 之后打开并保存含有该用户的数据时，该栏可能变为空。在修正版发布之前，请不要删除已离职人员的用户，只停止其登录。使用 Exment 密码登录的人，请在“登录用户”的编辑中将“授予登录权限”设为 NO。使用 SSO 登录的人，请在 SSO 一侧停止。
 
 要删除用户，请点击该行的［删除］图标（垃圾桶）。  
-![用户页面](../img/user/user_delete.png)
+![用户页面](../img/user/user_delete-b.png)
 
 
 ## 登录用户管理
@@ -85,14 +85,14 @@ http(s)://(Exment的URL)/data/user
 这样就会显示登录用户设置页面。
 http(s)://(Exment的URL)/loginuser  
 显示当前登记在系统中的用户及其登录信息。  
-![登录用户页面](../img/user/loginuser_grid1.png)
+![登录用户页面](../img/user/loginuser_grid1-b.png)
 
 ### 添加登录信息
 请点击要添加登录信息的用户所在行的［编辑］图标（铅笔）。  
-![登录用户页面](../img/user/loginuser_grid2.png)
+![登录用户页面](../img/user/loginuser_grid2-b.png)
 
 - 显示登录信息编辑页面。  
-![登录用户页面](../img/user/loginuser_edit1.png)  
+![登录用户页面](../img/user/loginuser_edit1-b.png)  
 要添加登录权限时，把“授予登录权限”设为 YES。  
 设为 YES 后，会显示“自动生成密码”项目。
 
@@ -121,7 +121,7 @@ http(s)://(Exment的URL)/loginuser
 ### 删除登录权限
 删除登录权限。  
 请在列表页面，点击“登录用户设置”列为“YES”的用户的［编辑］图标（铅笔）。  
-![登录用户页面](../img/user/loginuser_grid3.png)  
+![登录用户页面](../img/user/loginuser_grid3-b.png)  
 
 把“授予登录权限”改为 NO。  
 ![登录用户页面](../img/user/loginuser_remove.png)  
@@ -148,7 +148,7 @@ http(s)://(Exment的URL)/loginuser
 这样就会显示登录用户设置页面。
 http(s)://(Exment的URL)/loginuser  
 显示当前登记在系统中的用户及其登录信息。  
-![登录用户页面](../img/user/loginuser_grid1.png)
+![登录用户页面](../img/user/loginuser_grid1-b.png)
 
 - 点击页面右上角的“导入/导出”按钮。  
 然后点击“导出”。

@@ -44,7 +44,7 @@ Or open the following URL.
 The user list screen is shown.
 http(s)://(Exment URL)/data/user  
 The list of the users now registered in the system is shown.
-![User screen](img/user/user_grid1.png)
+![User screen](img/user/user_grid1-b.png)
 
 > Note: the URL is for the default setting without "/admin" (a site newly installed with v7.2.1 or later). If `ADMIN_ROUTE_PREFIX` in `.env` has a value (a site installed with an earlier version has "admin"), add that value after the URL of the site (e.g. `http(s)://(Exment URL)/admin/data/user`). For details, see [Change / delete "admin" included in URL](/additional_prefix).
 
@@ -73,13 +73,13 @@ After entering the settings, click [Save].
 
 ### Edit
 To edit a user, click the [Edit] icon (a pencil) of that row.  
-![User screen](img/user/user_edit.png)
+![User screen](img/user/user_edit-b.png)
 
 ### Delete
 **Before you delete a user that is in use:** when a record that has the user in it is opened and saved later, the field may become empty. Until the corrected version is released, do not delete the user of a person who has left; only stop the sign-in. For people who sign in with a password of Exment, edit the user in "Login user" and set "Login Authorization Granted" to NO. For people who sign in with SSO, stop it on the SSO side.
 
 To delete a user, click the [Delete] icon (a trash can) of that row.  
-![User screen](img/user/user_delete.png)
+![User screen](img/user/user_delete-b.png)
 
 
 ## Login user management
@@ -93,14 +93,14 @@ Or open the following URL.
 The login user setting screen is shown.
 http(s)://(Exment URL)/loginuser  
 The users now registered in the system and their login information are shown.  
-![Login user screen](img/user/loginuser_grid1.png)
+![Login user screen](img/user/loginuser_grid1-b.png)
 
 ### Add login information
 Click the [Edit] icon (a pencil) of the row of the user to add login information to.  
-![Login user screen](img/user/loginuser_grid2.png)
+![Login user screen](img/user/loginuser_grid2-b.png)
 
 - The screen for editing the login information is shown.  
-![Login user screen](img/user/loginuser_edit1.png)  
+![Login user screen](img/user/loginuser_edit1-b.png)  
 To add the login permission, set "Login Authorization Granted" to YES.  
 When it is YES, the item "Auto-Create Password" is shown.
 
@@ -133,7 +133,7 @@ It applies to newly registered users and to users whose password was reset.
 ### Delete login authority
 Removes the login permission.  
 On the list screen, click the [Edit] icon (a pencil) of a user whose "Login User Setting" column is "YES".  
-![Login user screen](img/user/loginuser_grid3.png)  
+![Login user screen](img/user/loginuser_grid3-b.png)  
 
 Change "Login Authorization Granted" to NO.  
 ![Login user screen](img/user/loginuser_remove.png)  
@@ -160,7 +160,7 @@ Or open the following URL.
 The login user setting screen is shown.
 http(s)://(Exment URL)/loginuser  
 The users now registered in the system and their login information are shown.  
-![Login user screen](img/user/loginuser_grid1.png)
+![Login user screen](img/user/loginuser_grid1-b.png)
 
 - Click the "Import/Export" button at the top right of the screen.  
 Then click "Export".

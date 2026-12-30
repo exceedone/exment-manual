@@ -39,7 +39,7 @@ Exment에 로그인할 수 있게 되기까지의 순서는 위 그림과 같습
 이렇게 하면 사용자의 목록 화면이 표시됩니다.
 http(s)://(Exment의 URL)/data/user  
 지금 시스템에 등록된 사용자의 목록이 나옵니다.
-![사용자 화면](../img/user/user_grid1.png)
+![사용자 화면](../img/user/user_grid1-b.png)
 
 > ※ URL은 "/admin"이 붙지 않는 표준 설정(v7.2.1 이후에 새로 설치한 사이트)인 경우입니다. `.env`의 `ADMIN_ROUTE_PREFIX`에 값이 있는 경우(이전 버전에서 설치한 사이트는 "admin")에는 사이트 URL 뒤에 그 값을 붙이십시오(예: `http(s)://(Exment의 URL)/admin/data/user`). 자세한 내용은 [URL에 포함된 "admin"의 변경·삭제](/ko/additional_prefix)를 참고하십시오.
 
@@ -66,13 +66,13 @@ http(s)://(Exment의 URL)/data/user
 
 ### 편집
 사용자를 편집하려면 그 행의 ［편집］ 아이콘(연필)을 클릭하십시오.  
-![사용자 화면](../img/user/user_edit.png)
+![사용자 화면](../img/user/user_edit-b.png)
 
 ### 삭제
 **사용 중인 사용자를 삭제하기 전에:** 그 사용자가 들어 있는 데이터를 나중에 열어 저장하면 그 칸이 비게 될 수 있습니다. 고친 버전이 나올 때까지, 퇴사한 사람의 사용자는 삭제하지 말고 로그인만 막으십시오. Exment 비밀번호로 로그인하는 사람은 "로그인 사용자"의 편집에서 "로그인 권한 부여"를 NO로 합니다. SSO로 로그인하는 사람은 SSO 쪽에서 막습니다.
 
 사용자를 삭제하려면 그 행의 ［삭제］ 아이콘(휴지통)을 클릭하십시오.  
-![사용자 화면](../img/user/user_delete.png)
+![사용자 화면](../img/user/user_delete-b.png)
 
 
 ## 로그인 사용자 관리
@@ -85,14 +85,14 @@ http(s)://(Exment의 URL)/data/user
 이렇게 하면 로그인 사용자 설정 화면이 표시됩니다.
 http(s)://(Exment의 URL)/loginuser  
 지금 시스템에 등록된 사용자와 그 로그인 정보가 나옵니다.  
-![로그인 사용자 화면](../img/user/loginuser_grid1.png)
+![로그인 사용자 화면](../img/user/loginuser_grid1-b.png)
 
 ### 로그인 정보 추가
 로그인 정보를 추가할 사용자의 행에서 ［편집］ 아이콘(연필)을 클릭하십시오.  
-![로그인 사용자 화면](../img/user/loginuser_grid2.png)
+![로그인 사용자 화면](../img/user/loginuser_grid2-b.png)
 
 - 로그인 정보 편집 화면이 나옵니다.  
-![로그인 사용자 화면](../img/user/loginuser_edit1.png)  
+![로그인 사용자 화면](../img/user/loginuser_edit1-b.png)  
 로그인 권한을 추가할 때는 "로그인 권한 부여"를 YES로 합니다.  
 YES로 하면 "비밀번호 자동 생성" 항목이 나옵니다.
 
@@ -121,7 +121,7 @@ YES로 하면 사용자가 처음 로그인했을 때 비밀번호를 바꾸는 
 ### 로그인 권한 삭제
 로그인 권한을 삭제합니다.  
 목록 화면에서 열 "로그인 사용자 설정"이 "YES"인 사용자의 ［편집］ 아이콘(연필)을 클릭하십시오.  
-![로그인 사용자 화면](../img/user/loginuser_grid3.png)  
+![로그인 사용자 화면](../img/user/loginuser_grid3-b.png)  
 
 "로그인 권한 부여"를 NO로 바꿉니다.  
 ![로그인 사용자 화면](../img/user/loginuser_remove.png)  
@@ -148,7 +148,7 @@ YES로 하면 사용자가 처음 로그인했을 때 비밀번호를 바꾸는 
 이렇게 하면 로그인 사용자 설정 화면이 표시됩니다.
 http(s)://(Exment의 URL)/loginuser  
 지금 시스템에 등록된 사용자와 그 로그인 정보가 나옵니다.  
-![로그인 사용자 화면](../img/user/loginuser_grid1.png)
+![로그인 사용자 화면](../img/user/loginuser_grid1-b.png)
 
 - 화면 오른쪽 위의 "가져오기/내보내기" 버튼을 클릭합니다.  
 그다음 "내보내기"를 클릭합니다.
