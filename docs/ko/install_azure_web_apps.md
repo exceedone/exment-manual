@@ -1,4 +1,4 @@
-# (고급 사용자용, 베타 버전) Azure Web Apps로 환경 구축
+# (고급 사용자용) Azure Web Apps로 환경 구축
 Azure App Service(Web Apps)의 Linux와 Azure Database for MySQL에 Exment를 설치하는 절차입니다.
 
 > **이 절차는 실제 Azure에서 끝까지 시험했습니다.**

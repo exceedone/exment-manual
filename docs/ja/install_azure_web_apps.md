@@ -1,4 +1,4 @@
-# (上級者向け、ベータ版)Azure Web Appsによる環境構築
+# (上級者向け)Azure Web Appsによる環境構築
 Azure App Service（Web Apps）の Linux と、Azure Database for MySQL に Exment をインストールする手順です。
 
 > **この手順は、実際の Azure で最後まで試しました。**

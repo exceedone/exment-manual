@@ -177,7 +177,7 @@ Se puede enviar desde la pantalla o con un comando.
 
 - Introduzca el destinatario en el campo «Destinatario del correo de prueba» y pulse [Enviar correo de prueba].
 
-![Pantalla de configuración del sistema](../img/system_setting/system_setting_mail_testmail.png)  
+![Pantalla de configuración del sistema](../img/system_setting/system_setting_mail_testmail-b.png)  
 
 ※Antes hay que guardar la «Configuración del correo del sistema», que está más arriba en la página. Guarde una vez y después envíe el correo de prueba.
 

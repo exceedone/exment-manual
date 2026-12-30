@@ -177,7 +177,7 @@ Das geht am Bildschirm und per Befehl.
 
 - Geben Sie im Feld „Empfänger der Test-E-Mail“ den Empfänger ein und klicken Sie auf [Test-E-Mail senden].
 
-![Bildschirm der Systemeinstellungen](../img/system_setting/system_setting_mail_testmail.png)  
+![Bildschirm der Systemeinstellungen](../img/system_setting/system_setting_mail_testmail-b.png)  
 
 ※Vorher müssen die „System-E-Mail-Einstellungen“ weiter oben auf der Seite gespeichert sein. Speichern Sie einmal und senden Sie dann die Test-E-Mail.
 

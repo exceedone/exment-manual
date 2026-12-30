@@ -11,6 +11,7 @@
     * [Docker](/zh/install_docker)
     * [AWS（单机结构）](/zh/install_aws_single)
     * [AWS（冗余结构、测试版）](/zh/install_aws)
+    * [Azure Web Apps](/zh/install_azure_web_apps)
     * [XAMPP（Windows）](/zh/install_xampp)
     * [XAMPP（Mac）](/zh/install_xampp_mac)
     * [安装 MySQL](/zh/install_mysql)

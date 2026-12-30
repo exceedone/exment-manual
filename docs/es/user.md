@@ -39,7 +39,7 @@ O bien abra la siguiente URL.
 Con esto se muestra la pantalla de lista de usuarios.
 http(s)://(URL de Exment)/data/user  
 Aparece la lista de usuarios registrados ahora en el sistema.
-![Pantalla de usuarios](../img/user/user_grid1.png)
+![Pantalla de usuarios](../img/user/user_grid1-b.png)
 
 > Nota: la URL corresponde a la configuración estándar sin "/admin" (sitios instalados de nuevo con v7.2.1 o posterior). Si `ADMIN_ROUTE_PREFIX` tiene un valor en `.env` (en los sitios instalados con una versión anterior es "admin"), añada ese valor después de la URL del sitio (ejemplo: `http(s)://(URL de Exment)/admin/data/user`). Para más detalles, consulte [Cambiar o quitar "admin" de la URL](/es/additional_prefix).
 
@@ -66,13 +66,13 @@ Cuando haya introducido la configuración, haga clic en [Enviar].
 
 ### Editar
 Para editar un usuario, haga clic en el icono [Editar] (un lápiz) de su fila.  
-![Pantalla de usuarios](../img/user/user_edit.png)
+![Pantalla de usuarios](../img/user/user_edit-b.png)
 
 ### Eliminar
 **Antes de eliminar un usuario que está en uso:** si más tarde se abre y se guarda un registro que contiene ese usuario, el campo puede quedar vacío. Hasta que se publique la versión corregida, no elimine el usuario de una persona que se ha ido; impida solo el inicio de sesión. Para quienes inician sesión con una contraseña de Exment, edite el usuario en «Usuario con acceso» y ponga «Conceder acceso de inicio de sesión» en NO. Para quienes usan SSO, bloquéelo en el lado del SSO.
 
 Para eliminar un usuario, haga clic en el icono [Eliminar] (una papelera) de su fila.  
-![Pantalla de usuarios](../img/user/user_delete.png)
+![Pantalla de usuarios](../img/user/user_delete-b.png)
 
 
 ## Gestión de usuarios con acceso
@@ -85,14 +85,14 @@ O bien abra la siguiente URL.
 Con esto se muestra la pantalla de configuración de usuarios con acceso.
 http(s)://(URL de Exment)/loginuser  
 Aparecen los usuarios registrados ahora en el sistema y su información de inicio de sesión.  
-![Pantalla de usuarios con acceso](../img/user/loginuser_grid1.png)
+![Pantalla de usuarios con acceso](../img/user/loginuser_grid1-b.png)
 
 ### Añadir la información de inicio de sesión
 Haga clic en el icono [Editar] (un lápiz) de la fila del usuario al que quiere añadir la información de inicio de sesión.  
-![Pantalla de usuarios con acceso](../img/user/loginuser_grid2.png)
+![Pantalla de usuarios con acceso](../img/user/loginuser_grid2-b.png)
 
 - Aparece la pantalla de edición de la información de inicio de sesión.  
-![Pantalla de usuarios con acceso](../img/user/loginuser_edit1.png)  
+![Pantalla de usuarios con acceso](../img/user/loginuser_edit1-b.png)  
 Para añadir el acceso de inicio de sesión, ponga "Conceder acceso de inicio de sesión" en YES.  
 Con YES aparece el campo "Generar contraseña automáticamente".
 
@@ -121,7 +121,7 @@ Se aplica a los usuarios recién registrados y a los usuarios a los que se ha re
 ### Quitar el acceso de inicio de sesión
 Quita el acceso de inicio de sesión.  
 En la pantalla de lista, haga clic en el icono [Editar] (un lápiz) de un usuario que tiene "YES" en la columna "Configuración de usuarios con acceso".  
-![Pantalla de usuarios con acceso](../img/user/loginuser_grid3.png)  
+![Pantalla de usuarios con acceso](../img/user/loginuser_grid3-b.png)  
 
 Cambie "Conceder acceso de inicio de sesión" a NO.  
 ![Pantalla de usuarios con acceso](../img/user/loginuser_remove.png)  
@@ -148,7 +148,7 @@ O bien abra la siguiente URL.
 Con esto se muestra la pantalla de configuración de usuarios con acceso.
 http(s)://(URL de Exment)/loginuser  
 Aparecen los usuarios registrados ahora en el sistema y su información de inicio de sesión.  
-![Pantalla de usuarios con acceso](../img/user/loginuser_grid1.png)
+![Pantalla de usuarios con acceso](../img/user/loginuser_grid1-b.png)
 
 - Haga clic en el botón "Importar/Exportar", arriba a la derecha de la pantalla.  
 Después, haga clic en "Exportar".

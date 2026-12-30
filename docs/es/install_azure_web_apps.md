@@ -1,4 +1,4 @@
-# (Para usuarios avanzados, versión beta) Creación del entorno con Azure Web Apps
+# (Para usuarios avanzados) Creación del entorno con Azure Web Apps
 En esta página se explica cómo instalar Exment en Azure App Service (Web Apps) sobre Linux, con Azure Database for MySQL.
 
 > **Hemos probado estos pasos hasta el final en una suscripción real de Azure.**

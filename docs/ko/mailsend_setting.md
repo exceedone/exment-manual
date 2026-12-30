@@ -177,7 +177,7 @@ DKIM과 DMARC도 설정하면 메일이 더 확실하게 도착합니다.
 
 - "테스트 메일 받는 사람" 항목에 받는 사람을 입력하고 [테스트 메일 전송]을 누릅니다.
 
-![시스템 설정 화면](../img/system_setting/system_setting_mail_testmail.png)  
+![시스템 설정 화면](../img/system_setting/system_setting_mail_testmail-b.png)  
 
 ※ 먼저 페이지 위쪽에 있는 "시스템 메일 설정"을 저장해야 합니다. 한 번 저장한 뒤에 테스트 메일을 보내십시오.
 

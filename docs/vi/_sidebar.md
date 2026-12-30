@@ -11,6 +11,7 @@
     * [Docker](/vi/install_docker)
     * [AWS (cấu hình đơn)](/vi/install_aws_single)
     * [AWS (dự phòng, beta)](/vi/install_aws)
+    * [Azure Web Apps](/vi/install_azure_web_apps)
     * [XAMPP (Windows)](/vi/install_xampp)
     * [XAMPP (Mac)](/vi/install_xampp_mac)
     * [Cài đặt MySQL](/vi/install_mysql)

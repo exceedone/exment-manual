@@ -11,6 +11,7 @@
     * [Docker](/ko/install_docker)
     * [AWS(단일 구성)](/ko/install_aws_single)
     * [AWS(이중화 구성, 베타)](/ko/install_aws)
+    * [Azure Web Apps](/ko/install_azure_web_apps)
     * [XAMPP(Windows)](/ko/install_xampp)
     * [XAMPP(Mac)](/ko/install_xampp_mac)
     * [MySQL 설치](/ko/install_mysql)

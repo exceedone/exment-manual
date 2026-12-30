@@ -177,7 +177,7 @@ Gửi được từ màn hình hoặc bằng lệnh.
 
 - Nhập địa chỉ nhận vào mục "Địa chỉ nhận email thử" rồi bấm [Gửi email thử].
 
-![Màn hình Cài đặt hệ thống](../img/system_setting/system_setting_mail_testmail.png)  
+![Màn hình Cài đặt hệ thống](../img/system_setting/system_setting_mail_testmail-b.png)  
 
 ※Trước đó, cần lưu "Cài đặt email hệ thống" ở phía trên của trang. Hãy lưu một lần rồi mới gửi email thử.
 

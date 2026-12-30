@@ -39,7 +39,7 @@ Hoặc mở URL sau.
 Khi đó, màn hình danh sách người dùng sẽ hiển thị.
 http(s)://(URL của Exment)/data/user  
 Danh sách người dùng hiện đang đăng ký trong hệ thống sẽ hiển thị.
-![Màn hình người dùng](../img/user/user_grid1.png)
+![Màn hình người dùng](../img/user/user_grid1-b.png)
 
 > ※URL này là của thiết lập chuẩn không có "/admin" (site cài mới từ v7.2.1 trở đi). Nếu `ADMIN_ROUTE_PREFIX` trong `.env` có giá trị (site cài từ phiên bản trước là "admin"), hãy thêm giá trị đó sau URL của site (ví dụ: `http(s)://(URL của Exment)/admin/data/user`). Chi tiết vui lòng xem [Thay đổi hoặc xóa "admin" trong URL](/vi/additional_prefix).
 
@@ -66,13 +66,13 @@ Sau khi nhập các thiết lập, vui lòng nhấp vào [Gửi].
 
 ### Chỉnh sửa
 Để chỉnh sửa người dùng, vui lòng nhấp vào biểu tượng [Chỉnh sửa] (hình bút chì) ở dòng tương ứng.  
-![Màn hình người dùng](../img/user/user_edit.png)
+![Màn hình người dùng](../img/user/user_edit-b.png)
 
 ### Xóa
 **Trước khi xóa người dùng đang được sử dụng:** khi mở và lưu lại dữ liệu có người dùng đó, ô đó có thể bị trống. Cho đến khi có bản sửa, đừng xóa người dùng của người đã nghỉ mà chỉ dừng việc đăng nhập. Với người đăng nhập bằng mật khẩu của Exment, hãy sửa người dùng trong "Người dùng đăng nhập" và đặt "Cấp quyền đăng nhập" thành NO. Với người đăng nhập bằng SSO, hãy dừng ở phía SSO.
 
 Để xóa người dùng, vui lòng nhấp vào biểu tượng [Xóa] (hình thùng rác) ở dòng tương ứng.  
-![Màn hình người dùng](../img/user/user_delete.png)
+![Màn hình người dùng](../img/user/user_delete-b.png)
 
 
 ## Quản lý người dùng đăng nhập
@@ -85,14 +85,14 @@ Hoặc mở URL sau.
 Khi đó, màn hình cài đặt người dùng đăng nhập sẽ hiển thị.
 http(s)://(URL của Exment)/loginuser  
 Các người dùng hiện đang đăng ký trong hệ thống và thông tin đăng nhập của họ sẽ hiển thị.  
-![Màn hình người dùng đăng nhập](../img/user/loginuser_grid1.png)
+![Màn hình người dùng đăng nhập](../img/user/loginuser_grid1-b.png)
 
 ### Thêm thông tin đăng nhập
 Vui lòng nhấp vào biểu tượng [Chỉnh sửa] (hình bút chì) ở dòng của người dùng cần thêm thông tin đăng nhập.  
-![Màn hình người dùng đăng nhập](../img/user/loginuser_grid2.png)
+![Màn hình người dùng đăng nhập](../img/user/loginuser_grid2-b.png)
 
 - Màn hình chỉnh sửa thông tin đăng nhập hiển thị.  
-![Màn hình người dùng đăng nhập](../img/user/loginuser_edit1.png)  
+![Màn hình người dùng đăng nhập](../img/user/loginuser_edit1-b.png)  
 Khi thêm quyền đăng nhập, đặt "Cấp quyền đăng nhập" là YES.  
 Khi đặt là YES, mục "Tự động tạo mật khẩu" hiển thị.
 
@@ -121,7 +121,7 @@ Thiết lập này có hiệu lực với người dùng mới đăng ký và ng
 ### Xóa quyền đăng nhập
 Xóa quyền đăng nhập.  
 Trên màn hình danh sách, vui lòng nhấp vào biểu tượng [Chỉnh sửa] (hình bút chì) của người dùng có cột "Cài đặt người dùng đăng nhập" là "YES".  
-![Màn hình người dùng đăng nhập](../img/user/loginuser_grid3.png)  
+![Màn hình người dùng đăng nhập](../img/user/loginuser_grid3-b.png)  
 
 Đổi "Cấp quyền đăng nhập" thành NO.  
 ![Màn hình người dùng đăng nhập](../img/user/loginuser_remove.png)  
@@ -148,7 +148,7 @@ Hoặc mở URL sau.
 Khi đó, màn hình cài đặt người dùng đăng nhập sẽ hiển thị.
 http(s)://(URL của Exment)/loginuser  
 Các người dùng hiện đang đăng ký trong hệ thống và thông tin đăng nhập của họ sẽ hiển thị.  
-![Màn hình người dùng đăng nhập](../img/user/loginuser_grid1.png)
+![Màn hình người dùng đăng nhập](../img/user/loginuser_grid1-b.png)
 
 - Nhấp vào nút "Nhập/Xuất" ở phía trên bên phải màn hình.  
 Sau đó, nhấp vào "Xuất".

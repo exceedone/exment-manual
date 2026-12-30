@@ -177,7 +177,7 @@ Set-CASMailbox -Identity "<用来发送的邮箱>" -SmtpClientAuthenticationDisa
 
 - 在“测试邮件收件人”的项目中输入收件人，然后点击［发送测试邮件］。
 
-![系统设置页面](../img/system_setting/system_setting_mail_testmail.png)  
+![系统设置页面](../img/system_setting/system_setting_mail_testmail-b.png)  
 
 ※需要先保存页面上方的“系统邮件设置”。请保存一次之后再发送测试邮件。
 

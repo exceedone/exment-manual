@@ -353,9 +353,9 @@ id,suuid,parent_id,parent_type,created_at,updated_at,deleted_at,created_user,upd
 - **要更改值时，请输入完整的新值。** 输入与当前值不同的遮盖形式（例如 `****0000`）时，该行会出错。
 
 ### 更换密钥
-用 `exment:data-key generate` 生成新密钥，放在 `DATA_ENCRYPTION_KEYS` 的最前面，执行 `php artisan config:cache` 之后，再运行 `php artisan exment:data-key rotate`。`php artisan exment:data-key status` 可以查看每个密钥的值的数量。旧密钥请在数量变为 0 之后再删除。但是，还原以前的备份时，还需要当时的旧密钥（在 `DATA_ENCRYPTION_KEYS` 中，最前面写当前密钥，后面写旧密钥）。备份中不包含密钥。在保留以前的备份期间，请把旧密钥保管在另一个安全的地方。
+用 `exment:data-key generate` 生成新密钥，放在 `DATA_ENCRYPTION_KEYS` 的最前面，执行 `php artisan config:cache` 之后，再运行 `php artisan exment:data-key rotate`。`php artisan exment:data-key status` 可以查看每个密钥的值的数量。即使数量变为 0，也请不要立即删除旧密钥（请参阅下面的“删除旧密钥之前”）。但是，还原以前的备份时，还需要当时的旧密钥（在 `DATA_ENCRYPTION_KEYS` 中，最前面写当前密钥，后面写旧密钥）。备份中不包含密钥。在保留以前的备份期间，请把旧密钥保管在另一个安全的地方。
 
-**删除旧密钥之前：** 两步验证、登录设置、通知、共享链接等的机密信息也用同一密钥加密。`data-key status` 的数量不包含这些，因此即使为 0，也可能仍需要旧密钥。请先做好[备份](/zh/backup)，然后执行 `php artisan exment:app-key migrate`。确认 `php artisan exment:app-key status` 的“to move”“not read”“failed”全部为 0，并且 `php artisan exment:data-key status` 中旧密钥的值也为 0 之后，再移除旧密钥，并再次执行 `php artisan config:cache`。
+**删除旧密钥之前：** 两步验证、登录设置、通知、共享链接等的机密信息也用同一密钥加密。`data-key status` 的数量不包含这些，因此即使为 0，也可能仍需要旧密钥。请先做好[备份](/zh/backup)，然后执行 `php artisan exment:app-key migrate`。确认 `php artisan exment:app-key status` 的“to move”“not read”“failed”全部为 0，并且 `php artisan exment:data-key status` 中旧密钥的值也为 0。即使为 0，也请不要立即移除。请再次执行 `php artisan exment:data-key rotate`，确认没有显示任何包含“left as they are”的警告之后，再移除旧密钥，并再次执行 `php artisan config:cache`。如果旧密钥的值不为 0，或者显示了此警告，请保留旧密钥。移除后，有些值将无法读取。如果不清楚，请[联系我们](https://exment.net/zh/inquiry/)。
 
 `rotate` 命令也请在[维护模式](/zh/maintenance)中、没有人保存数据的期间执行。执行期间保存的内容可能会恢复为以前的值。
 

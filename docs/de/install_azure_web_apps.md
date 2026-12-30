@@ -1,4 +1,4 @@
-# (Für Fortgeschrittene, Beta) Aufbau mit Azure Web Apps
+# (Für Fortgeschrittene) Aufbau mit Azure Web Apps
 Auf dieser Seite steht, wie Sie Exment auf Azure App Service (Web Apps) unter Linux mit Azure Database for MySQL installieren.
 
 > **Wir haben diese Schritte auf einem echten Azure-Abonnement bis zum Ende ausprobiert.**

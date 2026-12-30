@@ -11,6 +11,7 @@
     * [Docker](/de/install_docker)
     * [AWS (Einzelserver)](/de/install_aws_single)
     * [AWS (redundant, Beta)](/de/install_aws)
+    * [Azure Web Apps](/de/install_azure_web_apps)
     * [XAMPP (Windows)](/de/install_xampp)
     * [XAMPP (Mac)](/de/install_xampp_mac)
     * [MySQL installieren](/de/install_mysql)
