@@ -55,7 +55,7 @@ This example makes a "Customer" table and enters one record.
 <div class="dg-arrow" aria-hidden="true"></div>
 <div class="dg-node c-blue"><i class="dg-n corner">2</i><i class="dg-i i-pencil"></i><div class="dg-t"><b>Enter the names</b><small>Table Name: customer</small><small>Table View Name: Customer</small></div></div>
 <div class="dg-arrow" aria-hidden="true"></div>
-<div class="dg-node c-blue"><i class="dg-n corner">3</i><i class="dg-i i-list"></i><div class="dg-t"><b>Show it in the menu and save</b><small>Set "Add Menu" to YES → press [Save]</small></div></div>
+<div class="dg-node c-blue"><i class="dg-n corner">3</i><i class="dg-i i-list"></i><div class="dg-t"><b>Show it in the menu and save</b><small>Set "Add Menu" to YES → select "Target Parent Menu" → [Save]</small></div></div>
 </div>
 <div class="dg-arrow down" aria-hidden="true"></div>
 <div class="dg-row">
@@ -81,7 +81,8 @@ Open "Settings: Data & Screens" → "Custom Table" in the left menu and press [N
 
 **3. Show it in the menu and save**
 
-Go down the screen, set "Add Menu" to YES and press [Save]. You can leave the other items as they are.  
+Go down the screen and set "Add Menu" to YES. In "Target Parent Menu", which appears just below, select "ROOT" (the top level of the menu), and press [Save]. You can leave the other items as they are.  
+**If "Target Parent Menu" is left empty, the table is not added to the menu.**  
 After saving, the "Custom Column Detail Setting" screen opens.
 
 **4. Add columns**
@@ -315,7 +316,8 @@ Note: this item appears only when the table is newly made. To change the menu se
 ![Custom table screen](img/table/table_detail17.png)
 
 #### Parent menu to add to
-- This item appears when "Add Menu" is YES. Select the name of the menu that becomes the parent of the menu to add.  
+- This item appears when "Add Menu" is YES. Select the name of the menu that becomes the parent of the menu to add. To add it at the top level, select "ROOT".  
+- If you save without selecting one, the table is made, but it is not added to the menu.
 
 Example: when you newly make a "Manual" table and select "Admin Setting" as the parent menu, the menu of the "Manual" table is made at the bottom inside "Admin Setting", as in the images.
 
@@ -595,7 +597,7 @@ ${value:user_name}&lt;${value:email}&gt;
 | --- | --- |
 | You want to change the table name | "Table Name" cannot be changed later; the view name can. If you really need another name, make a new table with [Copy a table](#copy-a-table) |
 | A table cannot be deleted | System tables cannot be deleted. For a table that is the parent of a relation, delete the [relation](/relation) first. For a table referred to by a column of another table, check that column first |
-| A new table is not in the menu | Did you set "Add Menu" to YES? To add it later, use [Menu](/menu). It appears after you reload the browser |
+| A new table is not in the menu | Did you set "Add Menu" to YES and select "Target Parent Menu"? To add it later, use [Menu](/menu). It appears after you reload the browser |
 | Other users cannot open the table | Did you give rights in a [role group](/role_group), or set "All Users Can View" or a similar option to YES? |
 | The search bar does not find the data | Is "Search Enabled" YES, and are the [search index](/column#search-index) ("Index Enabled") and "Freeword Search Target" of the column YES? |
 | You want to change the text shown when data is chosen | [Headline display column setting](#heading-display-column-setting) |
