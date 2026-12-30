@@ -2,6 +2,8 @@
 "Documentos" es una pantalla para crear presupuestos, confirmaciones de pedido, albaranes, facturas y recibos. Se escribe a la izquierda y se crea viendo en el momento la página A4 a la derecha. Los datos se guardan en las tablas del paquete de ventas de Exment, así que las listas normales, la API, la búsqueda, los permisos y el flujo de trabajo se pueden usar tal cual. Es gratuito.  
 Esta página es para los administradores del sistema que instalan y configuran la pantalla de documentos, y para las personas que crean documentos cada día.
 
+Nota: está en preparación para su publicación (0.1.0). Cuando se publique, se podrá instalar como los demás plugins oficiales, desde "Plugins oficiales gratuitos (incluidos con Exment)" de la "Gestión de funciones" y desde [Releases de GitHub](https://github.com/exceedone/exment-plugins/releases) ([Lista de plugins oficiales y paquetes](/es/plugin_official)).
+
 - Código fuente y explicación: [exceedone/exment-plugins (sales)](https://github.com/exceedone/exment-plugins/tree/main/sales)
 - Nombre: Exment Plugin Sales（帳票）. El nombre interno es `ExmentSales` y la URL es `/plugins/exment_sales`.
 - Está en desarrollo. Por ahora tiene la pantalla de crear y corregir, y la lista de los documentos recientes.

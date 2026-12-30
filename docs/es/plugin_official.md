@@ -18,16 +18,16 @@ Decida el trabajo que quiere hacer
 ## Aplicaciones de trabajo
 | Plugin | Qué permite hacer | Paquete que usa | Versión | Precio |
 | --- | --- | --- | --- | --- |
-| [Gestión de proyectos](/es/plugin_pm) (ExmentPM) | Proyectos e incidencias (tickets), tablero, diagrama de Gantt, Wiki, archivos e importación desde Backlog | Ninguno (crea sus propias tablas) | 1.12 | Gratis |
+| [Gestión de proyectos](/es/plugin_pm) (ExmentPM) | Proyectos e incidencias (tickets), tablero, diagrama de Gantt, Wiki, archivos e importación desde Backlog | Ninguno (crea sus propias tablas) | 1.15 | Gratis |
 | [Mesa de soporte](/es/plugin_support_desk) (ExmentSupportDesk) | Mesa para soporte de TI y consultas. Recepción por correo, avance compartido sin iniciar sesión, portal de clientes, SLA, conocimiento y recepción de alertas de monitorización | Ninguno (crea sus propias tablas) | 1.3 | Gratis |
 | [Groupware](/es/plugin_groupware) (ExmentGroupware) | Correo web, abrir y editar archivos de Office en el navegador, chat (llamadas) y enlace con calendarios (ICS, Google, Microsoft 365) | Ninguno | 0.6 | Gratis |
-| [Herramienta SNS](/es/plugin_sns) (ExmentSns) | Mensajes a los clientes mediante sus cuentas de redes sociales (hoy, la cuenta oficial de LINE; Meta, X y Google, próximamente): amigos, etiquetas, plantillas, un mensaje a un amigo, difusiones acotadas por etiquetas, mensajes por pasos, baja, registros, panel | Ninguno (crea sus propias tablas) | 0.2 (Exment 7.3.3 o posterior) | Gratis |
-| [Ventas](/es/plugin_crm) (ExmentCRM) | Inicio, embudo de ventas, detalle de oportunidades, visitas y seguimientos de hoy, presupuesto y real | Paquete de ventas | 0.1 | Gratis |
-| [Documentos comerciales](/es/plugin_sales) (ExmentSales) | Crear presupuestos, confirmaciones de pedido, albaranes, facturas y recibos: se introduce a la izquierda y se ve la página A4 a la derecha | Paquete de ventas | 0.1 | Gratis |
+| [Herramienta SNS](/es/plugin_sns) (ExmentSns) | Mensajes a los clientes mediante sus cuentas de redes sociales (hoy, la cuenta oficial de LINE; Meta, X y Google, próximamente): amigos, etiquetas, plantillas, un mensaje a un amigo, difusiones acotadas por etiquetas, mensajes por pasos, baja, registros, panel | Ninguno (crea sus propias tablas) | En preparación para su publicación (Exment 7.3.3 o posterior) | Gratis |
+| [Ventas](/es/plugin_crm) (ExmentCRM) | Inicio, embudo de ventas, detalle de oportunidades, visitas y seguimientos de hoy, presupuesto y real | Paquete de ventas | En preparación para su publicación | Gratis |
+| [Documentos comerciales](/es/plugin_sales) (ExmentSales) | Crear presupuestos, confirmaciones de pedido, albaranes, facturas y recibos: se introduce a la izquierda y se ve la página A4 a la derecha | Paquete de ventas | En preparación para su publicación | Gratis |
 | [Gestión de activos](/es/plugin_assets) | Cifras de activos, préstamo y devolución, inventario (QR) y fechas de mantenimiento | Paquete de activos | En preparación para su publicación | Gratis |
-| [Solicitudes y aprobaciones](/es/plugin_requests) (ExmentRequests) | Estado de sus solicitudes, bandeja de aprobaciones (el flujo de trabajo de Exment) y totales de gastos | Paquete de solicitudes | 0.1 (Exment 7.3.0 o posterior) | Gratis |
-| [RR. HH.](/es/plugin_hr) (ExmentHR) | Directorio con campos limitados, página del empleado (los campos personales solo para el propio empleado, su superior y RR. HH.), cifras y trámites de RR. HH. | Paquete de RR. HH. | 0.1 (Exment 7.3.0 o posterior) | Gratis |
-| [Servicios generales](/es/plugin_ga) (ExmentGA) | Una página de inicio con los plazos de contratos, documentos, inspecciones y mantenimiento de activos | Paquete de contratos, paquete de servicios generales, paquete de activos | 0.1 (Exment 7.3.0 o posterior) | Gratis |
+| [Solicitudes y aprobaciones](/es/plugin_requests) (ExmentRequests) | Estado de sus solicitudes, bandeja de aprobaciones (el flujo de trabajo de Exment) y totales de gastos | Paquete de solicitudes | En preparación para su publicación (Exment 7.3.0 o posterior) | Gratis |
+| [RR. HH.](/es/plugin_hr) (ExmentHR) | Directorio con campos limitados, página del empleado (los campos personales solo para el propio empleado, su superior y RR. HH.), cifras y trámites de RR. HH. | Paquete de RR. HH. | En preparación para su publicación (Exment 7.3.0 o posterior) | Gratis |
+| [Servicios generales](/es/plugin_ga) (ExmentGA) | Una página de inicio con los plazos de contratos, documentos, inspecciones y mantenimiento de activos | Paquete de contratos, paquete de servicios generales, paquete de activos | En preparación para su publicación (Exment 7.3.0 o posterior) | Gratis |
 
 ## Paquetes (Exment)
 | Paquete | Qué añade | Aplicaciones de trabajo que lo usan | Página |
@@ -53,8 +53,8 @@ Para saber cómo añadir, actualizar y deshacer un paquete, vea [Paquetes](/es/p
 ## Apariencia y herramientas
 | Plugin | Qué permite hacer | Versión | Página |
 | --- | --- | --- | --- |
-| Tema corporativo (ExmentThemeCorporate) | Una apariencia para sitios de empresa y portales internos (azul oscuro, menú izquierdo azul marino, pantalla de inicio de sesión de 2 columnas) | 0.1 | [Tema corporativo](/es/plugin_theme_corporate) |
-| Descarga masiva de adjuntos (ExmentAttachmentExport) | Desde la lista de datos, reúne los adjuntos en una carpeta por cada dato, todo en un solo zip | 0.1 | [Descarga masiva de adjuntos](/es/plugin_attachment_export) |
+| Tema corporativo (ExmentThemeCorporate) | Una apariencia para sitios de empresa y portales internos (azul oscuro, menú izquierdo azul marino, pantalla de inicio de sesión de 2 columnas) | En preparación para su publicación | [Tema corporativo](/es/plugin_theme_corporate) |
+| Descarga masiva de adjuntos (ExmentAttachmentExport) | Desde la lista de datos, reúne los adjuntos en una carpeta por cada dato, todo en un solo zip | En preparación para su publicación | [Descarga masiva de adjuntos](/es/plugin_attachment_export) |
 
 Las versiones son las publicadas cuando se escribió esta página (diciembre de 2026). Puede comprobar la versión instalada ahora en "Configuración de administración" → "[Plugin](/es/plugin)".
 

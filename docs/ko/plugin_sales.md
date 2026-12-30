@@ -2,6 +2,8 @@
 "장표"는 견적서·주문 확인서·납품서·청구서·영수증을 만드는 화면입니다. 왼쪽에 입력하고, 오른쪽에서 바로 A4를 보면서 만듭니다. 데이터는 Exment의 영업 팩 테이블에 저장되므로 일반 목록·API·검색·권한·워크플로를 그대로 쓸 수 있습니다. 무료입니다.  
 이 페이지는 장표 화면을 넣고 설정하는 시스템 관리자와, 매일 장표를 만드는 사람을 위한 페이지입니다.
 
+※공개 준비 중입니다(0.1.0). 공개되면 다른 공식 플러그인과 마찬가지로 "기능 관리"의 "무료 공식 플러그인"과 [GitHub의 Releases](https://github.com/exceedone/exment-plugins/releases)에서 넣을 수 있습니다([공식 플러그인과 팩 목록](/ko/plugin_official)).
+
 - 소스 코드·설명: [exceedone/exment-plugins(sales)](https://github.com/exceedone/exment-plugins/tree/main/sales)
 - 이름: Exment Plugin Sales(장표). 내부 이름은 `ExmentSales`, URL은 `/plugins/exment_sales` 입니다.
 - 개발 중입니다. 지금 있는 것은 만들기·고치기 화면과 최근 것의 목록입니다.

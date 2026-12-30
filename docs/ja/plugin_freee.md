@@ -1,6 +1,8 @@
 # freee（ExmentFreee・公式プラグイン）
 freee 会計と Exment の[営業パック](/ja/feature_sales)を、[データ同期](/ja/sync)でつなぐプラグインです（Exment 7.3.1 以降）。取引先・品目をやりとりし、請求書を売上の取引として送って、入金の状態を取りこみます。無料です。
 
+※公開の準備中です（0.1.0）。公開したら、ほかの公式プラグインと同じく「機能の管理」の「無料の公式プラグイン」と [GitHub の Releases](https://github.com/exceedone/exment-plugins/releases) から入れられます（[公式プラグインとパックの一覧](/ja/plugin_official)）。
+
 - 内部名は `ExmentFreee` です。
 - ソースコード：[exceedone/exment-plugins（freee）](https://github.com/exceedone/exment-plugins/tree/main/freee)
 - 開発中です（0.1.0）。

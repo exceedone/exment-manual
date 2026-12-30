@@ -1,6 +1,8 @@
 # freee (ExmentFreee, official plugin)
 A plugin that connects freee Accounting and Exment's [sales pack](/feature_sales) with [Data sync](/sync) (Exment 7.3.1 or later). It exchanges contacts and items, sends invoices as sales deals, and imports the payment status. It is free.
 
+Note: being prepared for release (0.1.0). Once released, it is installed like the other official plugins, from "Free official plugins" of Feature Management or from [GitHub Releases](https://github.com/exceedone/exment-plugins/releases) ([Official plugins and packs](/plugin_official)).
+
 - The internal name is `ExmentFreee`.
 - Source code: [exceedone/exment-plugins (freee)](https://github.com/exceedone/exment-plugins/tree/main/freee)
 - It is under development (0.1.0).

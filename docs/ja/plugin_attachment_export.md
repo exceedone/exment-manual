@@ -1,6 +1,8 @@
 # 添付ファイルの一括ダウンロード（ExmentAttachmentExport・公式プラグイン）
 データの一覧で表示しているデータの添付ファイルを、1 つの zip でダウンロードするプラグインです。無料です。
 
+※公開の準備中です（0.1.0）。公開したら、ほかの公式プラグインと同じく「機能の管理」の「無料の公式プラグイン」と [GitHub の Releases](https://github.com/exceedone/exment-plugins/releases) から入れられます（[公式プラグインとパックの一覧](/ja/plugin_official)）。
+
 - 名前：Exment Plugin Attachment Export（添付ファイルの一括ダウンロード）。内部名は `ExmentAttachmentExport`、種類はエクスポートです。
 - ソースコード：[exceedone/exment-plugins（attachment-export）](https://github.com/exceedone/exment-plugins/tree/main/attachment-export)
 - 開発中です（0.1.0）。

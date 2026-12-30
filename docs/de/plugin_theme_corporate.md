@@ -1,6 +1,8 @@
 # Unternehmensdesign (ExmentThemeCorporate, offizielles Plugin)
 Ein Erscheinungsbild (Theme) der Website für Unternehmensseiten und interne Portale. Es ist kostenlos.
 
+※Die Veröffentlichung wird vorbereitet (0.1.0). Danach können Sie es wie die anderen offiziellen Plugins unter „Kostenlose offizielle Plugins“ in der „Funktionsverwaltung“ und aus den [Releases auf GitHub](https://github.com/exceedone/exment-plugins/releases) installieren ([Offizielle Plugins und Pakete](/de/plugin_official)).
+
 - Name: Exment Plugin Theme Corporate（企業）. Der interne Name ist `ExmentThemeCorporate`, der Typ ist Theme.
 - Quellcode: [exceedone/exment-plugins (theme-corporate)](https://github.com/exceedone/exment-plugins/tree/main/theme-corporate)
 - Das Plugin ist in Entwicklung (0.1.0).

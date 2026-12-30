@@ -18,16 +18,16 @@ Die gewünschte Arbeit festlegen
 ## Fachanwendungen
 | Plugin | Was es kann | Verwendetes Paket | Version | Preis |
 | --- | --- | --- | --- | --- |
-| [Projektverwaltung](/de/plugin_pm) (ExmentPM) | Projekte und Aufgaben (Tickets), Board, Gantt-Diagramm, Wiki, Dateien, Übernahme aus Backlog | Keines (Sie legen die Tabellen selbst an) | 1.12 | Kostenlos |
+| [Projektverwaltung](/de/plugin_pm) (ExmentPM) | Projekte und Aufgaben (Tickets), Board, Gantt-Diagramm, Wiki, Dateien, Übernahme aus Backlog | Keines (Sie legen die Tabellen selbst an) | 1.15 | Kostenlos |
 | [Support-Desk](/de/plugin_support_desk) (ExmentSupportDesk) | Anlaufstelle für IT-Support und Anfragen. Annahme per E-Mail, Fortschritt ohne Anmeldung teilen, Kundenportal, SLA, Wissensdatenbank, Annahme von Überwachungsalarmen | Keines (Sie legen die Tabellen selbst an) | 1.3 | Kostenlos |
 | [Groupware](/de/plugin_groupware) (ExmentGroupware) | Webmail, Office-Dateien im Browser öffnen und bearbeiten, Chat (Anrufe), Kalenderanbindung (ICS, Google, Microsoft 365) | Keines | 0.6 | Kostenlos |
-| [SNS-Werkzeug](/de/plugin_sns) (ExmentSns) | Nachrichten an Kunden über Ihre SNS-Konten (heute das offizielle LINE-Konto; Meta, X und Google folgen): Freunde, Tags, Nachrichtenvorlagen, eine Nachricht an einen Freund, nach Tags eingegrenzte Rundsendungen, Schritt-Nachrichten, Abmeldung, Protokolle, Dashboard | Keines (Sie legen die Tabellen selbst an) | 0.2 (ab Exment 7.3.3) | Kostenlos |
-| [Vertrieb](/de/plugin_crm) (ExmentCRM) | Startseite, Pipeline, Details der Verkaufschance, heutige Besuche und Nachfassaktionen, Plan und Ist | Vertriebspaket | 0.1 | Kostenlos |
-| [Belege](/de/plugin_sales) (ExmentSales) | Angebote, Auftragsbestätigungen, Lieferscheine, Rechnungen und Quittungen erstellen: links eingeben, rechts auf A4 ansehen | Vertriebspaket | 0.1 | Kostenlos |
+| [SNS-Werkzeug](/de/plugin_sns) (ExmentSns) | Nachrichten an Kunden über Ihre SNS-Konten (heute das offizielle LINE-Konto; Meta, X und Google folgen): Freunde, Tags, Nachrichtenvorlagen, eine Nachricht an einen Freund, nach Tags eingegrenzte Rundsendungen, Schritt-Nachrichten, Abmeldung, Protokolle, Dashboard | Keines (Sie legen die Tabellen selbst an) | Veröffentlichung in Vorbereitung (ab Exment 7.3.3) | Kostenlos |
+| [Vertrieb](/de/plugin_crm) (ExmentCRM) | Startseite, Pipeline, Details der Verkaufschance, heutige Besuche und Nachfassaktionen, Plan und Ist | Vertriebspaket | Veröffentlichung in Vorbereitung | Kostenlos |
+| [Belege](/de/plugin_sales) (ExmentSales) | Angebote, Auftragsbestätigungen, Lieferscheine, Rechnungen und Quittungen erstellen: links eingeben, rechts auf A4 ansehen | Vertriebspaket | Veröffentlichung in Vorbereitung | Kostenlos |
 | [Anlagenverwaltung](/de/plugin_assets) | Anzahl der Anlagen, Ausleihe und Rückgabe, Inventur (QR), Wartungsfristen | Anlagenpaket | Veröffentlichung in Vorbereitung | Kostenlos |
-| [Anträge und Genehmigungen](/de/plugin_requests) (ExmentRequests) | Status der eigenen Anträge, Eingang der Genehmigungen (Workflow von Exment), Zusammenfassung der Spesen | Antragspaket | 0.1 (ab Exment 7.3.0) | Kostenlos |
-| [Personal](/de/plugin_hr) (ExmentHR) | Verzeichnis mit wenigen Feldern, Mitarbeiterseite (persönliche Felder nur für die Person selbst, Vorgesetzte und die Personalabteilung), Kennzahlen und Abläufe der Personalabteilung | Personalpaket | 0.1 (ab Exment 7.3.0) | Kostenlos |
-| [Verwaltung](/de/plugin_ga) (ExmentGA) | Startseite mit Verträgen, Dokumenten, Prüfungen und Wartungsfristen der Anlagen | Vertragspaket, Verwaltungspaket, Anlagenpaket | 0.1 (ab Exment 7.3.0) | Kostenlos |
+| [Anträge und Genehmigungen](/de/plugin_requests) (ExmentRequests) | Status der eigenen Anträge, Eingang der Genehmigungen (Workflow von Exment), Zusammenfassung der Spesen | Antragspaket | Veröffentlichung in Vorbereitung (ab Exment 7.3.0) | Kostenlos |
+| [Personal](/de/plugin_hr) (ExmentHR) | Verzeichnis mit wenigen Feldern, Mitarbeiterseite (persönliche Felder nur für die Person selbst, Vorgesetzte und die Personalabteilung), Kennzahlen und Abläufe der Personalabteilung | Personalpaket | Veröffentlichung in Vorbereitung (ab Exment 7.3.0) | Kostenlos |
+| [Verwaltung](/de/plugin_ga) (ExmentGA) | Startseite mit Verträgen, Dokumenten, Prüfungen und Wartungsfristen der Anlagen | Vertragspaket, Verwaltungspaket, Anlagenpaket | Veröffentlichung in Vorbereitung (ab Exment 7.3.0) | Kostenlos |
 
 ## Pakete (Exment selbst)
 | Paket | Was angelegt wird | Verwendende Fachanwendung | Seite |
@@ -53,8 +53,8 @@ Wie Sie Pakete installieren, aktualisieren und zurücksetzen, steht unter [Paket
 ## Aussehen und Werkzeuge
 | Plugin | Was es kann | Version | Seite |
 | --- | --- | --- | --- |
-| Unternehmensdesign (ExmentThemeCorporate) | Aussehen für Firmenwebsites und interne Portale (tiefes Blau, dunkelblaues linkes Menü, zweispaltiger Anmeldebildschirm) | 0.1 | [Unternehmensdesign](/de/plugin_theme_corporate) |
-| Anhänge gesammelt herunterladen (ExmentAttachmentExport) | Fasst aus der Datenliste die Anhänge in einem Ordner pro Datensatz in einer ZIP-Datei zusammen | 0.1 | [Anhänge gesammelt herunterladen](/de/plugin_attachment_export) |
+| Unternehmensdesign (ExmentThemeCorporate) | Aussehen für Firmenwebsites und interne Portale (tiefes Blau, dunkelblaues linkes Menü, zweispaltiger Anmeldebildschirm) | Veröffentlichung in Vorbereitung | [Unternehmensdesign](/de/plugin_theme_corporate) |
+| Anhänge gesammelt herunterladen (ExmentAttachmentExport) | Fasst aus der Datenliste die Anhänge in einem Ordner pro Datensatz in einer ZIP-Datei zusammen | Veröffentlichung in Vorbereitung | [Anhänge gesammelt herunterladen](/de/plugin_attachment_export) |
 
 Die Versionen sind die veröffentlichten Versionen zum Zeitpunkt, als diese Seite geschrieben wurde (Dezember 2026). Die installierte Version sehen Sie unter „Administratoreinstellungen“ → „[Plugin](/de/plugin)“.
 

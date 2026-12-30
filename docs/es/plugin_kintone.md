@@ -1,6 +1,8 @@
 # Enlace con kintone (ExmentKintone, plugin oficial)
 Este plugin importa a horas fijas los registros de una aplicación de kintone en una tabla de Exment (es un conector de la [Sincronización de datos](/es/sync)). También sirve para pasarse de kintone a Exment. Es gratuito.
 
+Nota: está en preparación para su publicación (0.1.0). Cuando se publique, se podrá instalar como los demás plugins oficiales, desde "Plugins oficiales gratuitos (incluidos con Exment)" de la "Gestión de funciones" y desde [Releases de GitHub](https://github.com/exceedone/exment-plugins/releases) ([Lista de plugins oficiales y paquetes](/es/plugin_official)).
+
 - Nombre: Exment Plugin kintone 連携. El nombre interno es `ExmentKintone`.
 - Código fuente: [exceedone/exment-plugins (kintone)](https://github.com/exceedone/exment-plugins/tree/main/kintone)
 - Está en desarrollo (0.1.0).

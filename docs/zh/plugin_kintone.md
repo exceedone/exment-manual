@@ -1,6 +1,8 @@
 # kintone 对接（ExmentKintone・官方插件）
 这是一个按固定时间把 kintone 应用的记录导入 Exment 表的插件（[数据同步](/zh/sync)的连接器）。也可以用于从 kintone 迁移到 Exment。免费。
 
+※正在准备公开（0.1.0）。公开后，和其他官方插件一样，可以从“功能管理”的“免费官方插件”和 [GitHub 的 Releases](https://github.com/exceedone/exment-plugins/releases) 加入（[官方插件与包一览](/zh/plugin_official)）。
+
 - 名称：Exment Plugin kintone 連携。内部名称是 `ExmentKintone`。
 - 源代码：[exceedone/exment-plugins（kintone）](https://github.com/exceedone/exment-plugins/tree/main/kintone)
 - 正在开发中（0.1.0）。

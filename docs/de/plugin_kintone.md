@@ -1,6 +1,8 @@
 # kintone-Anbindung (ExmentKintone, offizielles Plugin)
 Dieses Plugin übernimmt die Datensätze einer kintone-App zu festen Zeiten in eine Tabelle von Exment (ein Konnektor der [Datensynchronisierung](/de/sync)). Sie können es auch für den Umstieg von kintone auf Exment verwenden. Es ist kostenlos.
 
+※Die Veröffentlichung wird vorbereitet (0.1.0). Danach können Sie es wie die anderen offiziellen Plugins unter „Kostenlose offizielle Plugins“ in der „Funktionsverwaltung“ und aus den [Releases auf GitHub](https://github.com/exceedone/exment-plugins/releases) installieren ([Offizielle Plugins und Pakete](/de/plugin_official)).
+
 - Name: Exment Plugin kintone 連携 (kintone-Anbindung). Der interne Name ist `ExmentKintone`.
 - Quellcode: [exceedone/exment-plugins (kintone)](https://github.com/exceedone/exment-plugins/tree/main/kintone)
 - In Entwicklung (0.1.0).

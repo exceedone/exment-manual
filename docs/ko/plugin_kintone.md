@@ -1,6 +1,8 @@
 # kintone 연계(ExmentKintone·공식 플러그인)
 kintone 앱의 레코드를 Exment의 테이블로 정해진 시간에 가져오는 플러그인입니다([데이터 동기화](/ko/sync)의 커넥터). kintone에서 Exment로 옮겨 갈 때도 사용할 수 있습니다. 무료입니다.
 
+※공개 준비 중입니다(0.1.0). 공개되면 다른 공식 플러그인과 마찬가지로 "기능 관리"의 "무료 공식 플러그인"과 [GitHub의 Releases](https://github.com/exceedone/exment-plugins/releases)에서 넣을 수 있습니다([공식 플러그인과 팩 목록](/ko/plugin_official)).
+
 - 이름: Exment Plugin kintone 연계. 내부 이름은 `ExmentKintone` 입니다.
 - 소스 코드: [exceedone/exment-plugins(kintone)](https://github.com/exceedone/exment-plugins/tree/main/kintone)
 - 개발 중입니다(0.1.0).

@@ -1,6 +1,8 @@
 # Corporate theme (ExmentThemeCorporate, official plugin)
 A look of the site (theme) for company sites and internal portals. It is free.
 
+Note: being prepared for release (0.1.0). Once released, it is installed like the other official plugins, from "Free official plugins" of Feature Management or from [GitHub Releases](https://github.com/exceedone/exment-plugins/releases) ([Official plugins and packs](/plugin_official)).
+
 - Name: Exment Plugin Theme Corporate (Corporate). The internal name is `ExmentThemeCorporate`, and the type is theme.
 - Source code: [exceedone/exment-plugins (theme-corporate)](https://github.com/exceedone/exment-plugins/tree/main/theme-corporate)
 - It is under development (0.1.0).

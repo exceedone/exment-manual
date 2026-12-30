@@ -1,6 +1,8 @@
 # freee(ExmentFreee·공식 플러그인)
 freee 회계와 Exment의 [영업 팩](/ko/feature_sales)을 [데이터 동기화](/ko/sync)로 연결하는 플러그인입니다(Exment 7.3.1 이상). 거래처·품목을 주고받고, 청구서를 매출 거래로 보내고, 입금 상태를 가져옵니다. 무료입니다.
 
+※공개 준비 중입니다(0.1.0). 공개되면 다른 공식 플러그인과 마찬가지로 "기능 관리"의 "무료 공식 플러그인"과 [GitHub의 Releases](https://github.com/exceedone/exment-plugins/releases)에서 넣을 수 있습니다([공식 플러그인과 팩 목록](/ko/plugin_official)).
+
 - 내부 이름은 `ExmentFreee` 입니다.
 - 소스 코드: [exceedone/exment-plugins(freee)](https://github.com/exceedone/exment-plugins/tree/main/freee)
 - 개발 중입니다(0.1.0).

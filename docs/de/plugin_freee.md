@@ -1,6 +1,8 @@
 # freee (ExmentFreee, offizielles Plugin)
 Dieses Plugin verbindet freee Accounting mit dem [Vertriebspaket](/de/feature_sales) von Exment über die [Datensynchronisierung](/de/sync) (ab Exment 7.3.1). Es tauscht Kunden und Artikel aus, sendet Rechnungen als Umsatzbuchungen und übernimmt den Status der Zahlungseingänge. Es ist kostenlos.
 
+※Die Veröffentlichung wird vorbereitet (0.1.0). Danach können Sie es wie die anderen offiziellen Plugins unter „Kostenlose offizielle Plugins“ in der „Funktionsverwaltung“ und aus den [Releases auf GitHub](https://github.com/exceedone/exment-plugins/releases) installieren ([Offizielle Plugins und Pakete](/de/plugin_official)).
+
 - Der interne Name ist `ExmentFreee`.
 - Quellcode: [exceedone/exment-plugins (freee)](https://github.com/exceedone/exment-plugins/tree/main/freee)
 - In Entwicklung (0.1.0).

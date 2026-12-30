@@ -2,6 +2,8 @@
 “单据”是创建报价单、订单确认书、送货单、请款单和收据的页面。在左侧填写，同时在右侧实时查看 A4 页面进行制作。数据保存在 Exment 的销售包的表中，所以普通的列表、API、搜索、权限和工作流都可以照常使用。免费。  
 本页面向加入并设置单据页面的系统管理员，以及每天制作单据的人。
 
+※正在准备公开（0.1.0）。公开后，和其他官方插件一样，可以从“功能管理”的“免费官方插件”和 [GitHub 的 Releases](https://github.com/exceedone/exment-plugins/releases) 加入（[官方插件与包一览](/zh/plugin_official)）。
+
 - 源代码和说明：[exceedone/exment-plugins（sales）](https://github.com/exceedone/exment-plugins/tree/main/sales)
 - 名称：Exment Plugin Sales（单据）。内部名称为 `ExmentSales`，URL 为 `/plugins/exment_sales`。
 - 正在开发中。目前有创建和修改的页面，以及最近单据的列表。

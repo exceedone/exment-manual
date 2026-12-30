@@ -1,6 +1,8 @@
 # Misoca import (ExmentMisoca, official plugin)
 A plugin that imports the contacts, items, estimates, invoices and delivery slips of Misoca into the tables of Exment's [sales pack](/feature_sales) (a connector of [Data sync](/sync)). From Exment 7.3.1, it can also send Exment's contacts, items and documents to Misoca. It is free.
 
+Note: being prepared for release (0.1.0). Once released, it is installed like the other official plugins, from "Free official plugins" of Feature Management or from [GitHub Releases](https://github.com/exceedone/exment-plugins/releases) ([Official plugins and packs](/plugin_official)).
+
 - Name: Exment Plugin Misoca import. The internal name is `ExmentMisoca`.
 - Source code: [exceedone/exment-plugins (misoca)](https://github.com/exceedone/exment-plugins/tree/main/misoca)
 - It is under development (0.1.0). It has not been checked with the real Misoca yet.

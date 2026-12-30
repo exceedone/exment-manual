@@ -2,6 +2,8 @@
 “销售”是在 Exment 的销售包之上运行的销售应用。在首页、管道和商机页面中，一边查看商机的进展和数字一边推进工作。数据仍然是 Exment 的普通表，所以项目、视图、权限和 API 都可以照常使用。免费。  
 本页面向加入并设置销售应用的系统管理员，以及每天使用它的销售人员。
 
+※正在准备公开（0.1.0）。公开后，和其他官方插件一样，可以从“功能管理”的“免费官方插件”和 [GitHub 的 Releases](https://github.com/exceedone/exment-plugins/releases) 加入（[官方插件与包一览](/zh/plugin_official)）。
+
 - 源代码和说明：[exceedone/exment-plugins（crm）](https://github.com/exceedone/exment-plugins/tree/main/crm)
 - 名称：Exment Plugin CRM（営業，即“销售”）。内部名称为 `ExmentCRM`，URL 为 `/plugins/exment_crm`。
 - 正在开发中。目前有首页、管道和商机页面。今天的拜访与跟进、预算与实绩的页面将从下一个版本开始加入。

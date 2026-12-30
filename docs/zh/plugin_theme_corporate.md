@@ -1,6 +1,8 @@
 # 企业主题（ExmentThemeCorporate・官方插件）
 面向公司网站或内部门户的站点外观（主题）。免费。
 
+※正在准备公开（0.1.0）。公开后，和其他官方插件一样，可以从“功能管理”的“免费官方插件”和 [GitHub 的 Releases](https://github.com/exceedone/exment-plugins/releases) 加入（[官方插件与包一览](/zh/plugin_official)）。
+
 - 名称：Exment Plugin Theme Corporate（企业）。内部名称为 `ExmentThemeCorporate`，类型为主题。
 - 源代码：[exceedone/exment-plugins（theme-corporate）](https://github.com/exceedone/exment-plugins/tree/main/theme-corporate)
 - 正在开发中（0.1.0）。

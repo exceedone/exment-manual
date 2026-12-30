@@ -1,6 +1,8 @@
 # kintone link (ExmentKintone, official plugin)
 A plugin that imports the records of a kintone app into an Exment table at set times (a connector of [Data sync](/sync)). You can also use it to move from kintone to Exment. It is free.
 
+Note: being prepared for release (0.1.0). Once released, it is installed like the other official plugins, from "Free official plugins" of Feature Management or from [GitHub Releases](https://github.com/exceedone/exment-plugins/releases) ([Official plugins and packs](/plugin_official)).
+
 - Name: Exment Plugin kintone link. The internal name is `ExmentKintone`.
 - Source code: [exceedone/exment-plugins (kintone)](https://github.com/exceedone/exment-plugins/tree/main/kintone)
 - It is under development (0.1.0).

@@ -18,16 +18,16 @@ Quyết định nghiệp vụ muốn làm
 ## Ứng dụng nghiệp vụ
 | Plugin | Chức năng | Gói dùng | Phiên bản | Phí |
 | --- | --- | --- | --- | --- |
-| [Quản lý dự án](/vi/plugin_pm) (ExmentPM) | Dự án và công việc (ticket), bảng, biểu đồ Gantt, wiki, tệp, nhập từ Backlog | Không có (tự tạo bảng) | 1.12 | Miễn phí |
+| [Quản lý dự án](/vi/plugin_pm) (ExmentPM) | Dự án và công việc (ticket), bảng, biểu đồ Gantt, wiki, tệp, nhập từ Backlog | Không có (tự tạo bảng) | 1.15 | Miễn phí |
 | [Bộ phận hỗ trợ](/vi/plugin_support_desk) (ExmentSupportDesk) | Bộ phận hỗ trợ IT và tiếp nhận yêu cầu. Tiếp nhận qua email, chia sẻ tiến độ không cần đăng nhập, cổng khách hàng, SLA, kho kiến thức, tiếp nhận cảnh báo giám sát | Không có (tự tạo bảng) | 1.3 | Miễn phí |
 | [Groupware](/vi/plugin_groupware) (ExmentGroupware) | Web mail, mở và sửa tệp Office trên trình duyệt, chat (gọi), liên kết lịch (ICS, Google, Microsoft 365) | Không có | 0.6 | Miễn phí |
-| [Công cụ SNS](/vi/plugin_sns) (ExmentSns) | Gửi tin nhắn đến khách hàng qua tài khoản mạng xã hội (hiện là Tài khoản LINE chính thức; Meta, X và Google đang chuẩn bị): bạn bè, thẻ, mẫu tin nhắn, gửi cho một người, gửi hàng loạt theo thẻ, tin nhắn theo bước, từ chối nhận, nhật ký, bảng điều khiển | Không có (tự tạo bảng) | 0.2 (Exment 7.3.3 trở lên) | Miễn phí |
-| [Bán hàng](/vi/plugin_crm) (ExmentCRM) | Trang chủ, pipeline, chi tiết cơ hội, lượt thăm và việc theo dõi hôm nay, kế hoạch và thực tế | Gói bán hàng | 0.1 | Miễn phí |
-| [Chứng từ](/vi/plugin_sales) (ExmentSales) | Tạo báo giá, xác nhận đơn hàng, phiếu giao hàng, hóa đơn, biên lai: nhập ở bên trái, xem bản A4 ở bên phải | Gói bán hàng | 0.1 | Miễn phí |
+| [Công cụ SNS](/vi/plugin_sns) (ExmentSns) | Gửi tin nhắn đến khách hàng qua tài khoản mạng xã hội (hiện là Tài khoản LINE chính thức; Meta, X và Google đang chuẩn bị): bạn bè, thẻ, mẫu tin nhắn, gửi cho một người, gửi hàng loạt theo thẻ, tin nhắn theo bước, từ chối nhận, nhật ký, bảng điều khiển | Không có (tự tạo bảng) | Đang chuẩn bị phát hành (Exment 7.3.3 trở lên) | Miễn phí |
+| [Bán hàng](/vi/plugin_crm) (ExmentCRM) | Trang chủ, pipeline, chi tiết cơ hội, lượt thăm và việc theo dõi hôm nay, kế hoạch và thực tế | Gói bán hàng | Đang chuẩn bị phát hành | Miễn phí |
+| [Chứng từ](/vi/plugin_sales) (ExmentSales) | Tạo báo giá, xác nhận đơn hàng, phiếu giao hàng, hóa đơn, biên lai: nhập ở bên trái, xem bản A4 ở bên phải | Gói bán hàng | Đang chuẩn bị phát hành | Miễn phí |
 | [Quản lý tài sản](/vi/plugin_assets) | Số lượng tài sản, cho mượn và trả, kiểm kê (QR), hạn bảo trì | Gói tài sản | Đang chuẩn bị phát hành | Miễn phí |
-| [Đề nghị và phê duyệt](/vi/plugin_requests) (ExmentRequests) | Trạng thái đề nghị của mình, hộp phê duyệt (workflow của Exment), tổng hợp chi phí | Gói đề nghị | 0.1 (Exment 7.3.0 trở đi) | Miễn phí |
-| [Nhân sự](/vi/plugin_hr) (ExmentHR) | Danh sách nhân viên với ít mục, trang nhân viên (mục cá nhân chỉ bản thân, cấp trên và nhân sự xem được), số liệu và thủ tục nhân sự | Gói nhân sự | 0.1 (Exment 7.3.0 trở đi) | Miễn phí |
-| [Hành chính](/vi/plugin_ga) (ExmentGA) | Trang chủ gom hạn của hợp đồng, văn bản, kiểm tra và bảo trì tài sản | Gói quản lý hợp đồng, gói hành chính, gói tài sản | 0.1 (Exment 7.3.0 trở đi) | Miễn phí |
+| [Đề nghị và phê duyệt](/vi/plugin_requests) (ExmentRequests) | Trạng thái đề nghị của mình, hộp phê duyệt (workflow của Exment), tổng hợp chi phí | Gói đề nghị | Đang chuẩn bị phát hành (Exment 7.3.0 trở đi) | Miễn phí |
+| [Nhân sự](/vi/plugin_hr) (ExmentHR) | Danh sách nhân viên với ít mục, trang nhân viên (mục cá nhân chỉ bản thân, cấp trên và nhân sự xem được), số liệu và thủ tục nhân sự | Gói nhân sự | Đang chuẩn bị phát hành (Exment 7.3.0 trở đi) | Miễn phí |
+| [Hành chính](/vi/plugin_ga) (ExmentGA) | Trang chủ gom hạn của hợp đồng, văn bản, kiểm tra và bảo trì tài sản | Gói quản lý hợp đồng, gói hành chính, gói tài sản | Đang chuẩn bị phát hành (Exment 7.3.0 trở đi) | Miễn phí |
 
 ## Gói (Exment)
 | Gói | Nội dung | Ứng dụng nghiệp vụ dùng | Trang |
@@ -53,8 +53,8 @@ Về cách cài, cập nhật và hoàn tác gói, vui lòng xem [Gói](/vi/pack
 ## Giao diện và công cụ
 | Plugin | Chức năng | Phiên bản | Trang |
 | --- | --- | --- | --- |
-| Theme doanh nghiệp (ExmentThemeCorporate) | Giao diện cho trang web công ty và cổng nội bộ (màu xanh đậm, menu trái màu xanh tím than, màn hình đăng nhập 2 cột) | 0.1 | [Theme doanh nghiệp](/vi/plugin_theme_corporate) |
-| Tải hàng loạt tệp đính kèm (ExmentAttachmentExport) | Từ danh sách dữ liệu, gom tệp đính kèm vào thư mục theo từng dữ liệu, thành 1 tệp zip | 0.1 | [Tải hàng loạt tệp đính kèm](/vi/plugin_attachment_export) |
+| Theme doanh nghiệp (ExmentThemeCorporate) | Giao diện cho trang web công ty và cổng nội bộ (màu xanh đậm, menu trái màu xanh tím than, màn hình đăng nhập 2 cột) | Đang chuẩn bị phát hành | [Theme doanh nghiệp](/vi/plugin_theme_corporate) |
+| Tải hàng loạt tệp đính kèm (ExmentAttachmentExport) | Từ danh sách dữ liệu, gom tệp đính kèm vào thư mục theo từng dữ liệu, thành 1 tệp zip | Đang chuẩn bị phát hành | [Tải hàng loạt tệp đính kèm](/vi/plugin_attachment_export) |
 
 Phiên bản là phiên bản đã phát hành lúc viết trang này (tháng 12 năm 2026). Phiên bản đang cài có thể xem ở "Cài đặt quản trị" → "[Plugin](/vi/plugin)".
 

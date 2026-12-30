@@ -1,6 +1,8 @@
 # 기업 테마(ExmentThemeCorporate·공식 플러그인)
 회사 사이트나 사내 포털용 사이트 외관(테마)입니다. 무료입니다.
 
+※공개 준비 중입니다(0.1.0). 공개되면 다른 공식 플러그인과 마찬가지로 "기능 관리"의 "무료 공식 플러그인"과 [GitHub의 Releases](https://github.com/exceedone/exment-plugins/releases)에서 넣을 수 있습니다([공식 플러그인과 팩 목록](/ko/plugin_official)).
+
 - 이름: Exment Plugin Theme Corporate(기업). 내부 이름은 `ExmentThemeCorporate`, 종류는 테마입니다.
 - 소스 코드: [exceedone/exment-plugins(theme-corporate)](https://github.com/exceedone/exment-plugins/tree/main/theme-corporate)
 - 개발 중입니다(0.1.0).

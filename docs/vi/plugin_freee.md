@@ -1,6 +1,8 @@
 # freee (ExmentFreee, plugin chính thức)
 Plugin này kết nối freee 会計 (kế toán freee) với [gói bán hàng](/vi/feature_sales) của Exment bằng [Đồng bộ dữ liệu](/vi/sync) (Exment 7.3.1 trở đi). Plugin trao đổi đối tác và mặt hàng, gửi hóa đơn thành giao dịch doanh thu, và nhập trạng thái thanh toán. Plugin miễn phí.
 
+※Đang chuẩn bị phát hành (0.1.0). Sau khi phát hành, giống các plugin chính thức khác, có thể cài từ "Plugin chính thức miễn phí (đi kèm Exment)" trong "Quản lý tính năng" và từ [Releases trên GitHub](https://github.com/exceedone/exment-plugins/releases) ([Danh sách plugin chính thức và gói](/vi/plugin_official)).
+
 - Tên nội bộ là `ExmentFreee`.
 - Mã nguồn: [exceedone/exment-plugins (freee)](https://github.com/exceedone/exment-plugins/tree/main/freee)
 - Đang phát triển (0.1.0).

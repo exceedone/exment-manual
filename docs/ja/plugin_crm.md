@@ -2,6 +2,8 @@
 「営業」は、Exment の営業パックの上で動く、営業のアプリです。ホーム・パイプライン・案件のページで、案件の進み具合と数字を見ながら仕事を進めます。データは Exment のふつうのテーブルのままなので、項目・ビュー・権限・API はそのまま使えます。無料です。  
 このページは、営業のアプリを入れて設定するシステム管理者と、毎日使う営業の人のためのページです。
 
+※公開の準備中です（0.1.0）。公開したら、ほかの公式プラグインと同じく「機能の管理」の「無料の公式プラグイン」と [GitHub の Releases](https://github.com/exceedone/exment-plugins/releases) から入れられます（[公式プラグインとパックの一覧](/ja/plugin_official)）。
+
 - ソースコード・説明：[exceedone/exment-plugins（crm）](https://github.com/exceedone/exment-plugins/tree/main/crm)
 - 名前：Exment Plugin CRM（営業）。内部名は `ExmentCRM`、URL は `/plugins/exment_crm` です。
 - 開発中です。いまあるのは、ホーム・パイプライン・案件のページです。今日の訪問とフォロー・予実のページは、次の版から入ります。

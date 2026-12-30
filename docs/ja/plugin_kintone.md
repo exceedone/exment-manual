@@ -1,6 +1,8 @@
 # kintone 連携（ExmentKintone・公式プラグイン）
 kintone のアプリのレコードを、Exment のテーブルに、決まった時間に取りこむプラグインです（[データ同期](/ja/sync)のコネクタ）。kintone から Exment への乗り換えにも使えます。無料です。
 
+※公開の準備中です（0.1.0）。公開したら、ほかの公式プラグインと同じく「機能の管理」の「無料の公式プラグイン」と [GitHub の Releases](https://github.com/exceedone/exment-plugins/releases) から入れられます（[公式プラグインとパックの一覧](/ja/plugin_official)）。
+
 - 名前：Exment Plugin kintone 連携。内部名は `ExmentKintone` です。
 - ソースコード：[exceedone/exment-plugins（kintone）](https://github.com/exceedone/exment-plugins/tree/main/kintone)
 - 開発中です（0.1.0）。

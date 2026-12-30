@@ -1,6 +1,8 @@
 # Attachment export (ExmentAttachmentExport, official plugin)
 A plugin that downloads, as one zip, the attachments of the data shown in a data list. It is free.
 
+Note: being prepared for release (0.1.0). Once released, it is installed like the other official plugins, from "Free official plugins" of Feature Management or from [GitHub Releases](https://github.com/exceedone/exment-plugins/releases) ([Official plugins and packs](/plugin_official)).
+
 - Name: Exment Plugin Attachment Export (download the attachments at once). The internal name is `ExmentAttachmentExport`, and the type is export.
 - Source code: [exceedone/exment-plugins (attachment-export)](https://github.com/exceedone/exment-plugins/tree/main/attachment-export)
 - It is under development (0.1.0).
