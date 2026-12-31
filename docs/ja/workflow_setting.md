@@ -19,6 +19,8 @@
 
 <video class="mv" muted playsinline controls preload="none" poster="/media/howto/workflow-make_ja.webp" width="1280" height="720" aria-label="ワークフローの作り方" style="max-width:100%;height:auto"><source src="/media/howto/workflow-make_ja.mp4" type="video/mp4"><track kind="captions" srclang="ja" label="日本語" src="/docs/media/howto/workflow-make_ja.vtt"></video>
 
+<small>声：VOICEVOX:四国めたん（合成音声）。画面のデータと名前は架空です。</small>
+
 ## ワークフローとは
 ワークフローとは、「業務の一連のやりとりの流れ」のことです。  
 多くの業務には、「誰が起票し、誰が判断・処理し、どのように完了するか」という流れがあります。  
@@ -170,6 +172,8 @@ Exmentのワークフローで使う用語です。
 承認する人を決める 3 つの方法と、使い分けが分かります。
 
 <video class="mv" muted playsinline controls preload="none" poster="/media/howto/workflow-approver_ja.webp" width="1280" height="720" aria-label="承認する人を決める 3 つの方法" style="max-width:100%;height:auto"><source src="/media/howto/workflow-approver_ja.mp4" type="video/mp4"><track kind="captions" srclang="ja" label="日本語" src="/docs/media/howto/workflow-approver_ja.vtt"></video>
+
+<small>声：VOICEVOX:四国めたん（合成音声）。画面のデータと名前は架空です。</small>
 
 ##### 実行可能ユーザー：前アクションの実行ユーザーが選択
 アクションを実行するユーザーが、実行のたびに、宛先とするユーザー・組織を選択します。  

@@ -16,6 +16,8 @@
 
 <video class="mv" muted playsinline controls preload="none" poster="/media/howto/workflow-make_en.webp" width="1280" height="720" aria-label="워크플로를 만드는 방법" style="max-width:100%;height:auto"><source src="/media/howto/workflow-make_x.mp4" type="video/mp4"><track kind="captions" srclang="ko" label="한국어" src="/docs/media/howto/workflow-make_ko.vtt" default></video>
 
+<small>음성: 영어, Kokoro(합성 음성), 한국어 자막. 화면의 데이터와 이름은 가상입니다.</small>
+
 ## 워크플로란
 워크플로란 "업무에서 주고받는 일련의 흐름"을 말합니다.  
 많은 업무에는 "누가 시작하고, 누가 판단이나 처리를 하고, 어떻게 완료하는가"라는 흐름이 있습니다.  
@@ -134,6 +136,8 @@ Exment의 워크플로에서 쓰는 용어입니다.
 승인하는 사람을 정하는 세 가지 방법과, 언제 쓰는지를 알 수 있습니다.
 
 <video class="mv" muted playsinline controls preload="none" poster="/media/howto/workflow-approver_en.webp" width="1280" height="720" aria-label="승인하는 사람을 정하는 세 가지 방법" style="max-width:100%;height:auto"><source src="/media/howto/workflow-approver_x.mp4" type="video/mp4"><track kind="captions" srclang="ko" label="한국어" src="/docs/media/howto/workflow-approver_ko.vtt" default></video>
+
+<small>음성: 영어, Kokoro(합성 음성), 한국어 자막. 화면의 데이터와 이름은 가상입니다.</small>
 
 ##### 실행 가능 사용자: 이전 액션의 실행 사용자가 선택
 액션을 실행하는 사용자가 그때마다 어느 사용자·조직 앞으로 할지를 고릅니다.  

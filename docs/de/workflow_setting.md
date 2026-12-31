@@ -16,6 +16,8 @@ Am Beispiel eines Spesenantrags: die Schritte zum Einrichten eines Workflows.
 
 <video class="mv" muted playsinline controls preload="none" poster="/media/howto/workflow-make_en.webp" width="1280" height="720" aria-label="Workflow einrichten" style="max-width:100%;height:auto"><source src="/media/howto/workflow-make_x.mp4" type="video/mp4"><track kind="captions" srclang="de" label="Deutsch" src="/docs/media/howto/workflow-make_de.vtt" default></video>
 
+<small>Sprache: Englisch, Kokoro (synthetische Stimme), mit deutschen Untertiteln. Daten und Namen sind fiktiv.</small>
+
 ## Was ist ein Workflow?
 Ein Workflow ist „der Ablauf einer Reihe von Arbeitsschritten“.  
 Viele Arbeiten haben einen Ablauf: Wer beginnt, wer entscheidet oder bearbeitet, und wie wird abgeschlossen.  
@@ -134,6 +136,8 @@ Hier wählen Sie die Benutzer, Organisationen usw., die diese Aktion ausführen 
 Die drei Wege festzulegen, wer genehmigt, und wann welcher passt.
 
 <video class="mv" muted playsinline controls preload="none" poster="/media/howto/workflow-approver_en.webp" width="1280" height="720" aria-label="Drei Wege festzulegen, wer genehmigt" style="max-width:100%;height:auto"><source src="/media/howto/workflow-approver_x.mp4" type="video/mp4"><track kind="captions" srclang="de" label="Deutsch" src="/docs/media/howto/workflow-approver_de.vtt" default></video>
+
+<small>Sprache: Englisch, Kokoro (synthetische Stimme), mit deutschen Untertiteln. Daten und Namen sind fiktiv.</small>
 
 ##### Ausführende Benutzer: Auswahl durch den Ausführenden der vorherigen Aktion
 Der Benutzer, der die Aktion ausführt, wählt jedes Mal selbst, an welche Benutzer und Organisationen es weitergeht.  
