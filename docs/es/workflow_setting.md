@@ -16,6 +16,8 @@ Con una solicitud de gastos como ejemplo: los pasos para crear un flujo de traba
 
 <video class="mv" muted playsinline controls preload="none" poster="/media/howto/workflow-make_en.webp" width="1280" height="720" aria-label="Cómo crear un flujo de trabajo" style="max-width:100%;height:auto"><source src="/media/howto/workflow-make_x.mp4" type="video/mp4"><track kind="captions" srclang="es" label="Español" src="/docs/media/howto/workflow-make_es.vtt" default></video>
 
+<small>Voz: inglés, Kokoro (voz sintética), con subtítulos en español. Los datos y nombres son ficticios.</small>
+
 ## Qué es un flujo de trabajo
 Un flujo de trabajo es "la secuencia de intercambios de un trabajo".  
 Muchos trabajos tienen una secuencia: "quién empieza, quién decide o tramita, y cómo se termina".  
@@ -134,6 +136,8 @@ Aquí se eligen los usuarios, las organizaciones, etc. que pueden ejecutar esta 
 Las tres formas de decidir quién aprueba y cuándo usar cada una.
 
 <video class="mv" muted playsinline controls preload="none" poster="/media/howto/workflow-approver_en.webp" width="1280" height="720" aria-label="Tres formas de decidir quién aprueba" style="max-width:100%;height:auto"><source src="/media/howto/workflow-approver_x.mp4" type="video/mp4"><track kind="captions" srclang="es" label="Español" src="/docs/media/howto/workflow-approver_es.vtt" default></video>
+
+<small>Voz: inglés, Kokoro (voz sintética), con subtítulos en español. Los datos y nombres son ficticios.</small>
 
 ##### Usuarios ejecutores: Los selecciona el usuario que ejecutó la acción anterior
 El usuario que ejecuta la acción elige cada vez a qué usuario u organización se dirige.  

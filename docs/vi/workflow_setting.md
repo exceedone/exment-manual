@@ -16,6 +16,8 @@ Ví dụ yêu cầu chi phí: các bước tạo workflow.
 
 <video class="mv" muted playsinline controls preload="none" poster="/media/howto/workflow-make_en.webp" width="1280" height="720" aria-label="Cách tạo workflow" style="max-width:100%;height:auto"><source src="/media/howto/workflow-make_x.mp4" type="video/mp4"><track kind="captions" srclang="vi" label="Tiếng Việt" src="/docs/media/howto/workflow-make_vi.vtt" default></video>
 
+<small>Giọng đọc: tiếng Anh, Kokoro (giọng tổng hợp), có phụ đề tiếng Việt. Dữ liệu và tên trên màn hình là giả định.</small>
+
 ## Workflow là gì
 Workflow là "luồng của một chuỗi trao đổi trong công việc".  
 Nhiều công việc có một luồng: "ai bắt đầu, ai quyết định và xử lý, rồi hoàn tất ra sao".  
@@ -134,6 +136,8 @@ Chọn người dùng, tổ chức, v.v. có thể thực hiện hành động n
 Ba cách quyết định người phê duyệt và khi nào dùng cách nào.
 
 <video class="mv" muted playsinline controls preload="none" poster="/media/howto/workflow-approver_en.webp" width="1280" height="720" aria-label="Ba cách quyết định người phê duyệt" style="max-width:100%;height:auto"><source src="/media/howto/workflow-approver_x.mp4" type="video/mp4"><track kind="captions" srclang="vi" label="Tiếng Việt" src="/docs/media/howto/workflow-approver_vi.vtt" default></video>
+
+<small>Giọng đọc: tiếng Anh, Kokoro (giọng tổng hợp), có phụ đề tiếng Việt. Dữ liệu và tên trên màn hình là giả định.</small>
 
 ##### Người dùng có thể thực hiện: do người dùng thực hiện hành động trước chọn
 Người dùng thực hiện hành động, mỗi lần, sẽ chọn gửi đến người dùng hoặc tổ chức nào.  

@@ -19,6 +19,8 @@ An expense request as the example: the steps to build a workflow.
 
 <video class="mv" muted playsinline controls preload="none" poster="/media/howto/workflow-make_en.webp" width="1280" height="720" aria-label="How to build a workflow" style="max-width:100%;height:auto"><source src="/media/howto/workflow-make_en.mp4" type="video/mp4"><track kind="captions" srclang="en" label="English" src="/docs/media/howto/workflow-make_en.vtt"></video>
 
+<small>Voice: Kokoro (synthetic voice). Data and names on the screens are fictional.</small>
+
 ## What is a workflow?
 A workflow is "the flow of a series of exchanges in a business task".  
 Many tasks have a flow of "who starts it, who judges and processes it, and how it is completed".  
@@ -170,6 +172,8 @@ Note: the first action (the one that leaves the start status, such as "Apply") c
 The three ways to decide who approves, and when to use each one.
 
 <video class="mv" muted playsinline controls preload="none" poster="/media/howto/workflow-approver_en.webp" width="1280" height="720" aria-label="Three ways to decide who approves" style="max-width:100%;height:auto"><source src="/media/howto/workflow-approver_en.mp4" type="video/mp4"><track kind="captions" srclang="en" label="English" src="/docs/media/howto/workflow-approver_en.vtt"></video>
+
+<small>Voice: Kokoro (synthetic voice). Data and names on the screens are fictional.</small>
 
 ##### Executable user: Selected by the user who executed the previous action
 The user who executes the action chooses, each time, which user or organization it goes to.

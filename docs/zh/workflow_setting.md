@@ -16,6 +16,8 @@
 
 <video class="mv" muted playsinline controls preload="none" poster="/media/howto/workflow-make_en.webp" width="1280" height="720" aria-label="工作流的创建方法" style="max-width:100%;height:auto"><source src="/media/howto/workflow-make_x.mp4" type="video/mp4"><track kind="captions" srclang="zh" label="简体中文" src="/docs/media/howto/workflow-make_zh.vtt" default></video>
 
+<small>语音：英语，Kokoro（合成语音），附中文字幕。画面中的数据和名称均为虚构。</small>
+
 ## 什么是工作流
 工作流是指“业务中一连串往来的流程”。  
 很多业务都有“由谁开始、由谁判断或处理、怎样完成”这样的流程。  
@@ -134,6 +136,8 @@
 了解决定由谁批准的 3 种方法，以及各在什么时候使用。
 
 <video class="mv" muted playsinline controls preload="none" poster="/media/howto/workflow-approver_en.webp" width="1280" height="720" aria-label="决定由谁批准的 3 种方法" style="max-width:100%;height:auto"><source src="/media/howto/workflow-approver_x.mp4" type="video/mp4"><track kind="captions" srclang="zh" label="简体中文" src="/docs/media/howto/workflow-approver_zh.vtt" default></video>
+
+<small>语音：英语，Kokoro（合成语音），附中文字幕。画面中的数据和名称均为虚构。</small>
 
 ##### 可执行用户：由上一操作的执行用户选择
 由执行操作的用户每次选择发给哪个用户或组织。  
