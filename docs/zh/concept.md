@@ -1,6 +1,6 @@
 # Exment 的理念
 
-![告别 Excel 和零散的文件](../ja/img/concept/concept_hero.png)
+![告别 Excel 和零散的文件](../ja/img/concept/concept_hero_zh.svg)
 
 ## 什么是 Exment
 Exment 是**不写程序就能做出适合自己公司业务的应用的 Web 数据库**。  

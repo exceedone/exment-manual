@@ -1,6 +1,6 @@
 # Das Konzept von Exment
 
-![Schluss mit Excel und verstreuten Dateien](../ja/img/concept/concept_hero.png)
+![Schluss mit Excel und verstreuten Dateien](../ja/img/concept/concept_hero_de.svg)
 
 ## Was ist Exment
 Exment ist eine **Webdatenbank, mit der Sie ohne Programmieren Anwendungen bauen, die zur Arbeit Ihres Unternehmens passen**.  

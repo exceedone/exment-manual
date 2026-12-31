@@ -1,6 +1,6 @@
 # Exment의 콘셉트
 
-![Excel과 흩어진 파일에서 벗어납시다](../ja/img/concept/concept_hero.png)
+![Excel과 흩어진 파일에서 벗어납시다](../ja/img/concept/concept_hero_ko.svg)
 
 ## Exment란
 Exment는 **프로그램을 쓰지 않고 우리 회사의 업무에 맞는 앱을 만들 수 있는 웹 데이터베이스**입니다.  

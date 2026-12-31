@@ -1,6 +1,6 @@
 # Khái niệm của Exment
 
-![Tạm biệt Excel và những tệp rời rạc](../ja/img/concept/concept_hero.png)
+![Tạm biệt Excel và những tệp rời rạc](../ja/img/concept/concept_hero_vi.svg)
 
 ## Exment là gì
 Exment là **cơ sở dữ liệu Web giúp bạn tạo ứng dụng hợp với công việc của công ty mình mà không cần viết chương trình**.  

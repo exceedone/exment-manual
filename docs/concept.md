@@ -1,6 +1,6 @@
 # Exment concept
 
-![Move your work out of spreadsheets and scattered files](ja/img/concept/concept_hero.png)
+![Move your work out of scattered spreadsheets](ja/img/concept/concept_hero_en.svg)
 
 ## What is Exment
 Exment is a **web database for building apps that fit your own business, without writing programs**.  
