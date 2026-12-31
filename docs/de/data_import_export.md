@@ -196,6 +196,10 @@ Der Ablauf ist wie folgt.
 2. Die Daten, die Sie einlesen möchten, in die Vorlage schreiben („Liste der Importfelder“)  
 3. Den Import ausführen („Datenimport ausführen“)
 
+![1 Vorlage ausgeben, 2 Daten eintragen, 3 Import, 4 Ergebnis prüfen](img/data/fig-import.webp)
+
+Nach dem Import wird die Liste neu geladen. Tritt ein Fehler auf, korrigieren Sie die betreffenden Zeilen und importieren Sie die Datei erneut.
+
 > Zurzeit ist die Anzahl der Daten, die auf einmal importiert werden können, wegen der Leistung auf 5000 begrenzt.  
 Wenn Sie mehr als 5000 Daten auf einmal speichern möchten, prüfen Sie bitte die [Masseneinfügung großer Datenmengen](/de/data_bulk_insert).
 

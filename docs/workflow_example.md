@@ -26,18 +26,6 @@ How to set a simple flow where data is applied for, and approved or rejected.
 - The administration group approves the application, or rejects it
 - Approved data cannot be modified afterwards
 
-<figure class="dg" data-dg="workflow_example" role="group" aria-label="The flow of Apply → Approve / Reject">
-<div class="dg-row">
-<div class="dg-node c-gray"><i class="dg-i i-pencil"></i><div class="dg-t"><b>Not done</b><small>start status</small></div></div>
-<div class="dg-two"><div class="dg-arrow"><span>Apply <em>created user</em></span></div><div class="dg-arrow back c-amber"><span>Reject <em>Administration group, special action</em></span></div></div>
-<div class="dg-node c-blue main"><i class="dg-i i-lock"></i><div class="dg-t"><b>Applying</b><small>cannot be edited</small></div></div>
-<div class="dg-arrow c-green"><span>Approve <em>2 of the group</em></span></div>
-<div class="dg-node c-green"><i class="dg-i i-lock"></i><div class="dg-t"><b>Completed</b><small>cannot be edited</small></div></div>
-</div>
-<figcaption>From Not done, "Apply" leads to Applying; from Applying, "Approve" leads to Completed and "Reject" returns to Not done</figcaption>
-</figure>
-
-
 ### Step1. Status setting
 
 ![Step1. Status setting, filled in for this example](img/workflow/workflow_example_status1.png)  

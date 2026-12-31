@@ -31,6 +31,10 @@ Gesichert wird Folgendes.
 - Protokolldateien
 - Konfigurationsdateien
 
+![Datenbank und Dateien kommen in eine zip-Datei. Laden Sie sie herunter und bewahren Sie sie auch an einem anderen Ort auf. Wiederhergestellt wird aus der zip-Datei](img/backup/fig-backup.webp)
+
+Die zip-Datei der Sicherung liegt auf dem Server unter `storage/app/backup/list`. Laden Sie sie herunter und bewahren Sie sie auch an einem anderen Ort auf, falls der Server ausfällt. Beim Wiederherstellen wählen Sie die zip-Datei aus der Liste oder laden sie hoch.
+
 ## Achtung
 - Bei der Übertragung in eine andere Umgebung kann es je nach Umgebung vorkommen, dass der Vorgang nicht richtig abgeschlossen wird.  
 Vor allem bei einem anderen Betriebssystem (Windows oder Linux), einer anderen Art von Datenbank (MySQL oder MariaDB) oder einer anderen Datenbankversion kann der Vorgang aus vielen Gründen scheitern.  

@@ -3,22 +3,16 @@
 データの一覧・グラフ・カレンダーなどを自由に配置して、Exmentで管理している情報をひと目で確認できるようにします。  
 このページは、ダッシュボードを作成するユーザー（全ユーザー向けのものはシステム管理者）を対象としています。
 
-<figure class="dg" data-dg="dashboard" role="group" aria-label="ダッシュボードのしくみ">
-<div class="dg-row">
-<div class="dg-node c-teal"><i class="dg-i i-table"></i><div class="dg-t"><b>テーブル・ビュー</b><small>表示するデータ</small><small>（ビューで絞り込む）</small></div></div>
-<div class="dg-arrow" aria-hidden="true"></div>
-<div class="dg-group c-blue wide3"><div class="dg-title"><i class="dg-i i-home"></i>ダッシュボード（行×列）</div><div class="dg-node c-blue sm main"><i class="dg-i i-search"></i><div class="dg-t"><b>フィルターバー（ダッシュボードフィルター）</b></div></div>
-<div class="dg-row keep">
-<div class="dg-node c-green sm"><i class="dg-i i-list"></i><div class="dg-t"><b>データ一覧</b><small>ビューの一覧</small></div></div>
-<div class="dg-node c-green sm"><i class="dg-i i-chart"></i><div class="dg-t"><b>チャート</b><small>18 種類のグラフ</small></div></div>
-</div>
-<div class="dg-row keep">
-<div class="dg-node c-green sm"><i class="dg-i i-calendar"></i><div class="dg-t"><b>カレンダー</b><small>月・リスト</small></div></div>
-<div class="dg-node c-green sm"><i class="dg-i i-window"></i><div class="dg-t"><b>システム</b><small>案内・HTML など</small></div></div>
-</div></div>
-</div>
-<figcaption>テーブルとビューのデータを、ダッシュボードの行と列に配置したアイテム（データ一覧・チャート・カレンダー・システム）で表示する。上部のフィルターバーで、チャートをまとめて絞り込む</figcaption>
-</figure>
+![テーブルとビューのデータを、ダッシュボードにデータ一覧・チャート・カレンダーなどで表示する](img/dashboard/fig-dashboard.webp)
+
+テーブルとビューのデータを、ダッシュボードの行と列に配置したアイテムで表示します。
+
+- **データ一覧**：ビューの一覧を表示します。
+- **チャート**：18 種類のグラフから選べます。
+- **カレンダー**：月またはリストの形で表示します。
+- **システム**：案内や HTML などを表示します。
+
+上部のフィルターバー（ダッシュボードフィルター）で、チャートをまとめて絞り込めます。
 
 このページの内容は、次のとおりです。
 

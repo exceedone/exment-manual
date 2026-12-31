@@ -1,10 +1,10 @@
 # 安装的流程
 这是把 Exment 安装到自己的服务器上、直到开始使用的流程。一共有 4 个步骤。
 
-![开始使用 Exment 之前](../ja/img/quickstart/quickstart_first1.png)
+![1 准备服务器，2 安装，3 初始设置，4 开始使用](img/quickstart/fig-quickstart.webp)
 
 > **不想准备服务器时**  
-> 也有不用安装就能使用的 **Exment SaaS**（不需要上面的 01、02）。想先试用一下时，请使用[演示](https://exment.net/zh/demo-env/)。详情请看[价格和支持](https://exment.net/en/plan/)。
+> 也有不用安装就能使用的 **Exment SaaS**（不需要上面的 1、2）。想先试用一下时，请使用[演示](https://exment.net/zh/demo-env/)。详情请看[价格和支持](https://exment.net/en/plan/)。
 
 ## 1. 准备服务器
 只要有能运行 PHP 的 Web 服务器和数据库，Exment 就能运行。

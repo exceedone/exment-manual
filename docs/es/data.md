@@ -20,6 +20,10 @@ Cómo iniciar sesión y dónde están el menú, el buscador y las notificaciones
 <small>Voz: inglés, Kokoro (voz sintética), con subtítulos en español. Los datos y nombres son ficticios.</small>
 <!-- /mv:first_login -->
 
+![Los datos guardados en el formulario pasan a la lista de datos. Los datos eliminados se pueden restaurar](img/data/fig-data.webp)
+
+Desde la lista de datos se crean, editan, copian, muestran y eliminan los datos. Los datos eliminados pasan a «Datos eliminados» y, al restaurarlos, vuelven a la lista.
+
 ## Lista de datos
 Es la lista de los datos guardados en esa tabla.  
 En la lista aparecen los datos que uno mismo ha creado y los datos sobre los que tiene permisos asignados.

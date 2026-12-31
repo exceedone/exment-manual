@@ -26,18 +26,6 @@
 - 管理グループは、申請を承認する。もしくは却下する
 - 承認されたデータは、以降修正することはできない
 
-<figure class="dg" data-dg="workflow_example" role="group" aria-label="申請 → 承認・却下のフロー">
-<div class="dg-row">
-<div class="dg-node c-gray"><i class="dg-i i-pencil"></i><div class="dg-t"><b>未実施</b><small>開始ステータス</small></div></div>
-<div class="dg-two"><div class="dg-arrow"><span>申請 <em>作成ユーザー</em></span></div><div class="dg-arrow back c-amber"><span>却下 <em>管理グループ・特殊なアクション</em></span></div></div>
-<div class="dg-node c-blue main"><i class="dg-i i-lock"></i><div class="dg-t"><b>申請中</b><small>編集不可</small></div></div>
-<div class="dg-arrow c-green"><span>承認 <em>管理グループ 2 人</em></span></div>
-<div class="dg-node c-green"><i class="dg-i i-lock"></i><div class="dg-t"><b>完了</b><small>編集不可</small></div></div>
-</div>
-<figcaption>未実施から「申請」で申請中へ、申請中から「承認」で完了へ進む。申請中から「却下」で未実施に戻る</figcaption>
-</figure>
-
-
 ### Step1.ステータス設定
 
 ![Step1.ステータス設定の入力例](img/workflow/workflow_example_status1.png)  

@@ -2,20 +2,12 @@
 This is the path from installing Exment on your own server to entering the first record.  
 It is for the infrastructure staff and administrators who install Exment for the first time. There are four steps in all.
 
-<figure class="dg" data-dg="quickstart_steps" role="group" aria-label="Until you start using Exment">
-<div class="dg-row">
-<div class="dg-node c-blue h"><i class="dg-n corner">1</i><i class="dg-i i-server"></i><div class="dg-t"><b>Prepare the server</b><span class="dg-chips"><span>Server administrator</span></span><small>Web server (Apache, nginx, IIS)</small><small>PHP 8.2 to 8.4</small><small>MySQL, MariaDB, SQL Server</small><small>Also Docker, rental servers, AWS</small></div></div>
-<div class="dg-arrow" aria-hidden="true"></div>
-<div class="dg-node c-blue h"><i class="dg-n corner">2</i><i class="dg-i i-download"></i><div class="dg-t"><b>Install</b><span class="dg-chips"><span>Server administrator</span></span><small>Unpack the zip (easy)</small><small>composer (manual), Docker</small><small>Set the database on the screen</small><small>URL prefix (no /admin by default)</small></div></div>
-</div>
-<div class="dg-arrow down" aria-hidden="true"></div>
-<div class="dg-row">
-<div class="dg-node c-teal h"><i class="dg-n corner">3</i><i class="dg-i i-user"></i><div class="dg-t"><b>Initial setting</b><span class="dg-chips"><span>System administrator</span></span><small>Company name, administrator account</small><small>Recommended settings (speed, safety)</small><small>Choose a template</small><small>Security check, tuning</small></div></div>
-<div class="dg-arrow" aria-hidden="true"></div>
-<div class="dg-node c-green h main"><i class="dg-n corner">4</i><i class="dg-i i-rocket"></i><div class="dg-t"><b>Start using it</b><span class="dg-chips"><span>Everyone</span></span><small>Make tables, forms and views</small><small>Requests and approvals, notifications, dashboard</small><small>Choose the features to use in Feature Management</small><small>Official plugins (free, bundled)</small></div></div>
-</div>
-<figcaption>Prepare a server, put the zip there, and follow the screen. With SaaS you do not need 1 and 2.</figcaption>
-</figure>
+![1 Prepare the server, 2 Install, 3 Initial setting, 4 Start using it](img/quickstart/fig-quickstart.webp)
+
+1. **Prepare the server** (server administrator): a web server (Apache, nginx, IIS), PHP 8.2 to 8.4, and MySQL, MariaDB or SQL Server. You can also use Docker, a rental server or AWS.
+2. **Install** (server administrator): unpack the zip, or use composer or Docker, then set the database on the screen.
+3. **Initial setting** (system administrator): set the company name, the administrator account, the recommended settings and a template, then do the security check and tuning.
+4. **Start using it** (everyone): make tables, forms and views, and choose the features to use in Feature Management.
 
 > **When you want to use it without preparing a server**  
 > There is also **Exment SaaS**, which you can use without installing (you do not need to prepare a server or install anything). If you want to try it first, use the [demo](https://exment.net/en/demo-env/). See [Plans and support](https://exment.net/en/plan/) for details.

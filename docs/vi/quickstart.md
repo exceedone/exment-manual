@@ -1,10 +1,10 @@
 # Quy trình cài đặt
 Đây là quy trình từ lúc cài Exment lên máy chủ của bạn đến lúc bắt đầu dùng. Toàn bộ gồm 4 bước.
 
-![Cho đến khi bắt đầu dùng Exment](../ja/img/quickstart/quickstart_first1.png)
+![1 Chuẩn bị máy chủ, 2 Cài đặt, 3 Thiết lập ban đầu, 4 Sử dụng](img/quickstart/fig-quickstart.webp)
 
 > **Khi muốn dùng mà không chuẩn bị máy chủ**  
-> Cũng có **Exment SaaS**, dùng được mà không cần cài đặt (không cần bước 01 và 02 ở trên). Nếu trước tiên muốn dùng thử, mời bạn xem [demo](https://exment.net/demo-env/). Chi tiết vui lòng xem [giá và hỗ trợ](https://exment.net/plan/).
+> Cũng có **Exment SaaS**, dùng được mà không cần cài đặt (không cần bước 1 và 2 ở trên). Nếu trước tiên muốn dùng thử, mời bạn xem [demo](https://exment.net/demo-env/). Chi tiết vui lòng xem [giá và hỗ trợ](https://exment.net/plan/).
 
 ## 1. Chuẩn bị máy chủ
 Exment chạy được khi có máy chủ Web chạy PHP và cơ sở dữ liệu.

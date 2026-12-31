@@ -4,6 +4,10 @@ Nội dung tệp được đặt ở nơi lưu tệp của Exment (máy cục b�
 
 ※Tính năng này dùng được từ Exment v7.2.1 trở đi.
 
+![Thư mục và tệp trong không gian làm việc kế thừa quyền của cấp trên. Người bên ngoài nhận liên kết có thời hạn và mật khẩu](img/file_server/fig-file-server.webp)
+
+Không gian làm việc có thành viên và quyền. Thư mục và tệp kế thừa quyền của cấp trên. Với người bên ngoài, bạn gửi liên kết chia sẻ có thời hạn và mật khẩu.
+
 ## Bắt đầu sử dụng
 Chia sẻ tệp ban đầu là "Không sử dụng". Khi quản trị viên hệ thống đặt "Chia sẻ tệp" thành "Sử dụng" ở "Cài đặt quản trị" → "[Quản lý tính năng](/vi/feature)", mục "Chia sẻ tệp" sẽ hiện trên menu bên trái. Người được dùng (nhóm vai trò) cũng chọn được trong Quản lý tính năng.
 

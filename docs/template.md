@@ -11,19 +11,9 @@ A "template" puts the settings of tables, columns, forms, menus, dashboards and 
 When you import a template, you do not need to create custom tables and so on from scratch.  
 This page is for system administrators who set up tables.
 
-<figure class="dg" data-dg="template" role="group" aria-label="Exporting and importing a template">
-<div class="dg-row">
-<div class="dg-node c-teal"><i class="dg-i i-server"></i><div class="dg-t"><b>Source Exment</b><small>tables, menus, workflows...</small></div></div>
-<div class="dg-arrow"><span>export</span></div>
-<div class="dg-col wide">
-<div class="dg-node c-blue main v"><i class="dg-i i-zip"></i><div class="dg-t"><b>Template (zip)</b><small>settings only, no data</small></div></div>
-<div class="dg-node c-gray ghost v"><i class="dg-i i-file"></i><div class="dg-t"><b>bundled templates, Excel</b></div></div>
-</div>
-<div class="dg-arrow"><span>import</span></div>
-<div class="dg-node c-green"><i class="dg-i i-server"></i><div class="dg-t"><b>Target Exment</b><small>gets the same settings</small></div></div>
-</div>
-<figcaption>Export tables and more from one Exment as a zip and import it into another Exment to get the same tables and menus; bundled templates and Excel files can be imported too</figcaption>
-</figure>
+![Export a template from the source Exment and import it into the target Exment](img/template/fig-template.webp)
+
+Export tables and more from one Exment as a zip and import it into another Exment to get the same tables, menus, workflows and so on. A template has only settings, no data. The bundled templates and Excel files can be imported too.
 
 <!-- mv:templates -->
 **Watch the video (49 seconds)**  

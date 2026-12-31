@@ -20,6 +20,10 @@ Cách đăng nhập, và vị trí của menu, tìm kiếm và thông báo.
 <small>Giọng đọc: tiếng Anh, Kokoro (giọng tổng hợp), có phụ đề tiếng Việt. Dữ liệu và tên trên màn hình là giả định.</small>
 <!-- /mv:first_login -->
 
+![Dữ liệu lưu bằng biểu mẫu vào danh sách dữ liệu. Dữ liệu đã xóa có thể khôi phục](img/data/fig-data.webp)
+
+Từ danh sách dữ liệu, bạn thêm mới, chỉnh sửa, sao chép, hiển thị và xóa dữ liệu. Dữ liệu đã xóa chuyển sang "Dữ liệu đã xóa"; khi khôi phục, dữ liệu trở lại danh sách.
+
 ## Danh sách dữ liệu
 Đây là danh sách dữ liệu được lưu trong bảng đó.  
 Danh sách hiển thị những dữ liệu do chính bạn tạo và những dữ liệu mà bạn được gán quyền.

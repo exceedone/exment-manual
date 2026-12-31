@@ -10,6 +10,10 @@ Eine „Vorlage“ fasst Einstellungen wie Tabellen, Spalten, Formulare, Menüs 
 
 Wenn Sie eine Vorlage einlesen, müssen Sie benutzerdefinierte Tabellen usw. nicht von Grund auf erstellen.
 
+![Eine Vorlage aus dem Exment der Quelle exportieren und im Exment des Ziels importieren](img/template/fig-template.webp)
+
+Wenn Sie Tabellen usw. aus einem Exment als zip exportieren und in ein anderes Exment importieren, entstehen dort die gleichen Tabellen, Menüs, Workflows usw. Eine Vorlage enthält nur die Einstellungen, keine Daten.
+
 <!-- mv:templates -->
 **Als Video ansehen (49 Sekunden)**  
 So übernehmen Sie fertige Einstellungen und exportieren eigene.

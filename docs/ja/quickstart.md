@@ -2,20 +2,12 @@
 Exment を自社のサーバーにインストールし、最初のデータを入れるまでの流れです。  
 初めて Exment をインストールするインフラ担当者・管理者向けのページです。全体は 4 つの手順に分かれます。
 
-<figure class="dg" data-dg="quickstart_steps" role="group" aria-label="Exment を使い始めるまで">
-<div class="dg-row">
-<div class="dg-node c-blue h"><i class="dg-n corner">1</i><i class="dg-i i-server"></i><div class="dg-t"><b>サーバーの準備</b><span class="dg-chips"><span>サーバーの管理者</span></span><small>Web サーバー（Apache・nginx・IIS）</small><small>PHP 8.2〜8.4</small><small>MySQL・MariaDB・SQL Server</small><small>Docker・レンタルサーバー・AWS も</small></div></div>
-<div class="dg-arrow" aria-hidden="true"></div>
-<div class="dg-node c-blue h"><i class="dg-n corner">2</i><i class="dg-i i-download"></i><div class="dg-t"><b>インストール</b><span class="dg-chips"><span>サーバーの管理者</span></span><small>zip を展開（かんたん）</small><small>composer（手動）・Docker</small><small>画面でデータベースを設定</small><small>URL の頭の値（/admin なしが標準）</small></div></div>
-</div>
-<div class="dg-arrow down" aria-hidden="true"></div>
-<div class="dg-row">
-<div class="dg-node c-teal h"><i class="dg-n corner">3</i><i class="dg-i i-user"></i><div class="dg-t"><b>初期設定</b><span class="dg-chips"><span>システム管理者</span></span><small>会社名・管理者のアカウント</small><small>おすすめの設定（速さ・安全）</small><small>テンプレートを選ぶ</small><small>セキュリティチェック・チューニング</small></div></div>
-<div class="dg-arrow" aria-hidden="true"></div>
-<div class="dg-node c-green h main"><i class="dg-n corner">4</i><i class="dg-i i-rocket"></i><div class="dg-t"><b>使い始める</b><span class="dg-chips"><span>みんな</span></span><small>テーブル・フォーム・ビューを作る</small><small>申請・承認、通知、ダッシュボード</small><small>機能の管理で使う機能を選ぶ</small><small>公式プラグイン（無料・同梱）</small></div></div>
-</div>
-<figcaption>サーバーを用意して、zip を置いて、画面の案内どおりに進めるだけ。SaaS なら 1・2 は不要です。</figcaption>
-</figure>
+![1 サーバーの準備、2 インストール、3 初期設定、4 使い始める](img/quickstart/fig-quickstart.webp)
+
+1. **サーバーの準備**（サーバーの管理者）：Web サーバー（Apache・nginx・IIS）、PHP 8.2〜8.4、MySQL・MariaDB・SQL Server のどれかを用意します。Docker・レンタルサーバー・AWS も使えます。
+2. **インストール**（サーバーの管理者）：zip を展開するか、composer・Docker でインストールし、画面でデータベースを設定します。
+3. **初期設定**（システム管理者）：会社名・管理者のアカウント・おすすめの設定・テンプレートを決め、セキュリティチェックとチューニングをします。
+4. **使い始める**（みんな）：テーブル・フォーム・ビューを作り、「機能の管理」で使う機能を選びます。
 
 > **サーバーを用意せずに使いたい場合**  
 > インストール不要で使える **Exment SaaS** もあります（サーバーの準備とインストールは不要です）。まず試してみたい場合は、[デモ](https://exment.net/demo-env/)をご利用ください。詳しくは[料金・サポート](https://exment.net/plan/)をご覧ください。

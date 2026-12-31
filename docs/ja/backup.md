@@ -32,23 +32,9 @@ Exmentのデータを保存しておく「バックアップ」と、保存し�
 - ログファイル
 - 設定ファイル
 
-<figure class="dg" data-dg="backup" role="group" aria-label="バックアップに入るものと置き場所">
-<div class="dg-row">
-<div class="dg-group c-gray wide"><div class="dg-title">バックアップ対象</div><div class="dg-node c-gray sm"><i class="dg-i i-data"></i><div class="dg-t"><b>データベース</b></div></div>
-<div class="dg-node c-gray sm"><i class="dg-i i-plug"></i><div class="dg-t"><b>プラグインファイル</b></div></div>
-<div class="dg-node c-gray sm"><i class="dg-i i-file"></i><div class="dg-t"><b>添付ファイル</b></div></div>
-<div class="dg-node c-gray sm"><i class="dg-i i-list"></i><div class="dg-t"><b>ログファイル</b></div></div>
-<div class="dg-node c-gray sm"><i class="dg-i i-gear"></i><div class="dg-t"><b>設定ファイル</b></div></div></div>
-<div class="dg-arrow"><span>まとめる</span></div>
-<div class="dg-node c-blue main v"><i class="dg-i i-zip"></i><div class="dg-t"><b>バックアップの zip</b><small>storage/app/backup/list</small></div></div>
-<div class="dg-arrow" aria-hidden="true"></div>
-<div class="dg-col wide">
-<div class="dg-node c-teal"><i class="dg-i i-download"></i><div class="dg-t"><b>ダウンロード</b><small>ほかの場所にも残す</small><small>サーバーが壊れたときのため</small></div></div>
-<div class="dg-node c-green"><i class="dg-i i-restore"></i><div class="dg-t"><b>リストア</b><small>一覧から選ぶ・アップロード</small><small>一覧にないときは、zip をアップロードする</small></div></div>
-</div>
-</div>
-<figcaption>データベース・プラグイン・添付ファイル・ログ・設定ファイルを 1 つの zip にし、サーバーの storage/app/backup/list に置く。ダウンロードしてほかの場所にも残し、リストアでは zip から元に戻す</figcaption>
-</figure>
+![データベースやファイルを 1 つの zip にまとめ、ダウンロードしてほかの場所にも残す。リストアでは zip から元に戻す](img/backup/fig-backup.webp)
+
+バックアップの zip は、サーバーの `storage/app/backup/list` に置かれます。サーバーが壊れたときのために、ダウンロードして、ほかの場所にも残してください。リストアでは、一覧から zip を選んで元に戻します。一覧にないときは、zip をアップロードします。
 
 ## 注意
 - 別の環境に移行するときは、環境によっては、正常に完了しないことがあります。  

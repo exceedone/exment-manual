@@ -20,6 +20,10 @@ So melden Sie sich an und finden Menü, Suche und Benachrichtigungen.
 <small>Sprache: Englisch, Kokoro (synthetische Stimme), mit deutschen Untertiteln. Daten und Namen sind fiktiv.</small>
 <!-- /mv:first_login -->
 
+![Im Formular gespeicherte Daten kommen in die Datenliste. Gelöschte Daten lassen sich wiederherstellen](img/data/fig-data.webp)
+
+Von der Datenliste aus erstellen, bearbeiten, kopieren, öffnen und löschen Sie Daten. Gelöschte Daten kommen zu „Gelöschte Daten“; nach dem Wiederherstellen stehen sie wieder in der Liste.
+
 ## Datenliste
 Die Liste der Daten, die in dieser Tabelle gespeichert sind.  
 In der Liste erscheinen die Daten, die Sie selbst angelegt haben, und die Daten, für die Ihnen eine Berechtigung zugewiesen ist.

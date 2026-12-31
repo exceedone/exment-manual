@@ -4,6 +4,10 @@ El contenido de los archivos se guarda en el lugar de almacenamiento de archivos
 
 ※Esta función se puede usar desde Exment v7.2.1. <!-- TODO: corregir según la versión en la que Archivos compartidos entre en master -->
 
+![Las carpetas y los archivos del espacio de trabajo heredan los permisos del nivel superior. A las personas externas se les da un enlace con caducidad y contraseña](img/file_server/fig-file-server.webp)
+
+Un espacio de trabajo tiene miembros y permisos. Las carpetas y los archivos heredan los permisos del nivel superior. A las personas externas se les da un enlace para compartir con caducidad y contraseña.
+
 ## Empezar a usarlo
 Al principio, Archivos compartidos está en "no usar". Cuando el administrador del sistema pone "Archivos compartidos" en "Usar" en "Configuración de administración" → "[Gestión de funciones](/es/feature)", aparece "Archivos compartidos" en el menú de la izquierda. Quién puede usarlo (grupos de roles) también se elige en Gestión de funciones.
 

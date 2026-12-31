@@ -11,19 +11,9 @@
 テンプレートを取り込むと、カスタムテーブルなどを一から作成する手間を省けます。  
 このページは、テーブルを設定するシステム管理者向けです。
 
-<figure class="dg" data-dg="template" role="group" aria-label="テンプレートの書き出しと取り込み">
-<div class="dg-row">
-<div class="dg-node c-teal"><i class="dg-i i-server"></i><div class="dg-t"><b>作成元の Exment</b><small>テーブル・メニュー・ワークフローなど</small></div></div>
-<div class="dg-arrow"><span>エクスポート</span></div>
-<div class="dg-col wide">
-<div class="dg-node c-blue main v"><i class="dg-i i-zip"></i><div class="dg-t"><b>テンプレート（zip）</b><small>設定のみ（データは含まない）</small></div></div>
-<div class="dg-node c-gray ghost v"><i class="dg-i i-file"></i><div class="dg-t"><b>用意されたテンプレート・Excel</b></div></div>
-</div>
-<div class="dg-arrow"><span>インポート</span></div>
-<div class="dg-node c-green"><i class="dg-i i-server"></i><div class="dg-t"><b>導入先の Exment</b><small>同じ設定を再現</small></div></div>
-</div>
-<figcaption>ある Exment でテーブルなどを zip にエクスポートし、ほかの Exment でインポートすると、同じテーブル・メニューなどが作成される。Exment が用意したテンプレートや Excel ファイルからもインポートできる</figcaption>
-</figure>
+![作成元の Exment からテンプレートをエクスポートし、導入先の Exment でインポートする](img/template/fig-template.webp)
+
+ある Exment でテーブルなどを zip にエクスポートし、ほかの Exment でインポートすると、同じテーブル・メニュー・ワークフローなどが作成されます。テンプレートに入るのは設定だけで、データは含まれません。Exment が用意したテンプレートや Excel ファイルからもインポートできます。
 
 <!-- mv:templates -->
 **動画で見る（53秒）**  

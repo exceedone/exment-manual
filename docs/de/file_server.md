@@ -4,6 +4,10 @@ Der Inhalt der Dateien liegt am Speicherort für Dateien von Exment (lokal, S3, 
 
 ※ Diese Funktion gibt es ab Exment v7.2.1.<!-- TODO: an die Version anpassen, in der die Dateifreigabe in master kommt -->
 
+![Ordner und Dateien im Arbeitsbereich übernehmen die Berechtigungen der übergeordneten Ebene. Externe erhalten einen Link mit Ablaufdatum und Passwort](img/file_server/fig-file-server.webp)
+
+Ein Arbeitsbereich hat Mitglieder und Berechtigungen. Ordner und Dateien übernehmen die Berechtigungen der übergeordneten Ebene. Externe Personen erhalten einen Freigabelink mit Ablaufdatum und Passwort.
+
 ## Erste Schritte
 Die Dateifreigabe steht am Anfang auf „Nicht verwenden“. Wenn der Systemadministrator unter „Administratoreinstellungen“ → „[Funktionsverwaltung](/de/feature)“ die „Dateifreigabe“ auf „Verwenden“ stellt, erscheint im linken Menü „Dateifreigabe“. Auch wer sie verwenden darf (Rollengruppen), wählen Sie in der Funktionsverwaltung.
 

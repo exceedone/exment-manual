@@ -13,23 +13,9 @@ How to log in, and where to find the menu, search and notifications.
 <!-- /mv:first_login -->
 
 ## How the data screens connect
-<figure class="dg" data-dg="data" role="group" aria-label="How the data screens connect">
-<div class="dg-row">
-<div class="dg-node c-blue main v"><i class="dg-i i-list"></i><div class="dg-t"><b>List of data</b><small>only what you may see</small></div></div>
-<div class="dg-arrow" aria-hidden="true"></div>
-<div class="dg-col wide3">
-<div class="dg-node c-teal"><i class="dg-i i-pencil"></i><div class="dg-t"><b>New, edit, copy</b><small>enter in the form, save</small></div></div>
-<div class="dg-node c-green"><i class="dg-i i-eye"></i><div class="dg-t"><b>Show</b><small>details, comments, history</small></div></div>
-<div class="dg-row">
-<div class="dg-node c-amber h"><i class="dg-i i-file"></i><div class="dg-t"><b>Delete</b><small>from the list or details</small></div></div>
-<div class="dg-arrow" aria-hidden="true"></div>
-<div class="dg-node c-gray h"><i class="dg-i i-box"></i><div class="dg-t"><b>Deleted data</b><small>restore, delete for good</small></div></div>
-</div>
-</div>
-</div>
-<div class="dg-foot box"><i class="dg-i sm i-restore"></i> restored data is back in the list</div>
-<figcaption>From the list of data you go to new, edit, show and delete. Deleted data goes to the deleted data and can be restored</figcaption>
-</figure>
+![Data saved in a form goes to the list of data. Deleted data moves to Deleted data, and restoring brings it back](img/data/fig-data.webp)
+
+From the list of data you go to new, edit, copy, show and delete. The list has only the data you may see. Deleted data moves to "Deleted data"; when you restore it, it is back in the list.
 
 | What you want to do | Where to look |
 |---|---|

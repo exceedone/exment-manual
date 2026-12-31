@@ -31,6 +31,10 @@ Sao lưu và khôi phục được dùng, ví dụ, trong những lúc sau.
 - Tệp nhật ký
 - Tệp cấu hình
 
+![Cơ sở dữ liệu và các tệp được gom vào một tệp zip. Tải xuống và giữ thêm ở nơi khác. Khôi phục từ tệp zip](img/backup/fig-backup.webp)
+
+Tệp zip sao lưu nằm ở `storage/app/backup/list` trên máy chủ. Hãy tải xuống và giữ thêm một bản ở nơi khác, phòng khi máy chủ hỏng. Khi khôi phục, chọn tệp zip trong danh sách hoặc tải tệp lên.
+
 ## Lưu ý
 - Khi chuyển sang môi trường khác, tùy môi trường mà có thể không hoàn tất bình thường.  
 Đặc biệt, khi chuyển sang hệ điều hành khác (Windows hay Linux), loại cơ sở dữ liệu khác (MySQL hay MariaDB), phiên bản cơ sở dữ liệu khác, vì nhiều nguyên nhân mà có thể không hoàn tất bình thường.  
