@@ -476,3 +476,28 @@ video.mv::cue { background: #fff; color: #0b2447; }
 .vp-doc .home-hero .home-actions a:first-child:hover { background: #174fb8; }
 .vp-doc .home-hero .home-art { max-width: 440px; }
 .vp-doc .home-hero img.home-art { padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; cursor: default; }
+
+/* 箱の図：明るい画面でも暗い画面でも、同じ明るい地と読みやすい字（manual.css の最後に足す） */
+.vp-doc figure.dg, .vp-doc figure.dgx {
+  --dg-canvas: linear-gradient(180deg, #dfeaff 0%, #f7faff 78%);
+  --dg-card: #ffffff; --dg-line: #c4d5f2; --dg-ink: #12233f; --dg-sub: #40506e; --dg-arrow: #c98a00;
+  --dg-shadow: 0 3px 0 #c9d8f2, 0 8px 16px rgba(29, 83, 194, 0.12);
+  --dg-blue: #1d5fd6;   --dg-blue-bg: #e6efff;   --dg-blue-soft: #f0f5ff;
+  --dg-teal: #0b7280;   --dg-teal-bg: #dcf3f5;   --dg-teal-soft: #eefafa;
+  --dg-amber: #945800;  --dg-amber-bg: #fdeecd;  --dg-amber-soft: #fff8e8;
+  --dg-green: #187443;  --dg-green-bg: #dcf3e5;  --dg-green-soft: #effaf3;
+  --dg-red: #b52f28;    --dg-red-bg: #fde3e0;    --dg-red-soft: #fff3f1;
+  --dg-gray: #55607a;   --dg-gray-bg: #e9edf5;   --dg-gray-soft: #f5f7fb;
+  --dg-violet: #6a48c9; --dg-violet-bg: #ebe4fb; --dg-violet-soft: #f6f2ff;
+  border-color: #c4d5f2;
+}
+.vp-doc figure.dg > figcaption, .vp-doc figure.dgx > figcaption { font-size: 14.5px; }
+.vp-doc .dg-t > b { font-size: 16.5px; }
+.vp-doc .dg-node.sm .dg-t > b, .vp-doc .dg-title { font-size: 15px; }
+.vp-doc .dg-t > small, .vp-doc .dg-node.sm .dg-t > small, .vp-doc .dg-group > small, .vp-doc .dg-foot { font-size: 14px; }
+.vp-doc .dg-chips > span, .vp-doc .dg-arrow, .vp-doc .dg-arrow > span > em { font-size: 13px; }
+.vp-doc .dg-node > .dg-i, .vp-doc .dg-title > .dg-i { background: var(--c, var(--dg-blue)); }
+.vp-doc .dg-node > .dg-i::before, .vp-doc .dg-title > .dg-i::before { background: #fff; }
+.vp-doc figure.dg a { color: #1747c9; }
+.vp-doc figure.dg code { color: #12233f; background: #e6efff; }
+
