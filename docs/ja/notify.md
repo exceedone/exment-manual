@@ -14,20 +14,12 @@
 ## 通知のしくみ
 通知は、次の 3 つを設定して作成します。
 
-<figure class="dg" data-dg="notify" role="group" aria-label="通知のしくみ">
-<div class="dg-row">
-<div class="dg-node c-amber"><i class="dg-i i-clock"></i><div class="dg-t"><b>通知トリガー</b><span class="dg-chips"><span>いつ</span></span><small>時間の経過・保存・ボタンなど</small></div></div>
-<div class="dg-arrow" aria-hidden="true"></div>
-<div class="dg-node c-teal"><i class="dg-i i-list"></i><div class="dg-t"><b>対象ビュー</b><span class="dg-chips"><span>どのデータ（任意）</span></span><small>条件ビューで絞り込む</small></div></div>
-<div class="dg-arrow" aria-hidden="true"></div>
-<div class="dg-node c-blue main"><i class="dg-i i-bell"></i><div class="dg-t"><b>通知アクション</b><span class="dg-chips"><span>何で・だれに</span></span><small>Eメール・アラート・Slack など</small></div></div>
-<div class="dg-arrow" aria-hidden="true"></div>
-<div class="dg-node c-violet"><i class="dg-i i-mail"></i><div class="dg-t"><b>通知テンプレート</b><span class="dg-chips"><span>件名・本文</span></span><small>変数でデータを埋め込む</small></div></div>
-</div>
-<div class="dg-foot">1 つの通知に、複数の通知アクションを設定できます（例：Eメールとシステム内アラート）</div>
-<div class="dg-foot box">メールは、先に「メール設定」が必要です。期限の通知は、先に「タスクスケジュール」が必要です。</div>
-<figcaption>通知トリガーでいつ通知するかを決め、通知対象と通知アクションでだれに何で通知するかを決め、通知テンプレートの件名と本文で送信する</figcaption>
-</figure>
+![通知のしくみ：通知トリガー（いつ）、対象ビュー（どのデータ・任意）、通知アクション（何で・だれに）、通知テンプレート（件名・本文）](img/notify/fig-notify-parts.webp)
+
+- **対象ビュー**（任意）：条件ビューで、対象のデータを絞り込みます。
+- 1 つの通知に、複数の通知アクションを設定できます（例：Eメールとシステム内アラート）。
+- 通知テンプレートの件名と本文には、変数でデータの値を埋め込めます。
+- 期限の通知を使う場合は、先に[タスクスケジュール](/ja/additional_task_schedule)を設定してください。
 
 | 設定する内容 | 説明 | 参照先 |
 |---|---|---|

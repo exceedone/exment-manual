@@ -9,6 +9,13 @@ Una notificación se crea decidiendo estas 3 cosas.
 | Acción de notificación | Con qué se avisa (correo electrónico, alerta en el sistema, Slack, etc.) y a quién se avisa (destinatarios de la notificación) | Tipos de acciones de notificación |
 | Plantilla de notificación | El asunto y el cuerpo | [Plantilla de notificación](/es/mail) |
 
+![Cómo funciona una notificación: disparador (cuándo), vista de destino (qué datos, opcional), acción (cómo y a quién), plantilla (asunto y cuerpo)](img/notify/fig-notify-parts.webp)
+
+- **Vista de destino** (opcional): con una vista de condiciones se limitan los datos sobre los que se avisa.
+- Una notificación puede tener varias acciones, por ejemplo, correo electrónico y alerta en el sistema.
+- En el asunto y el cuerpo de la plantilla se pueden insertar valores de los datos mediante variables.
+- Para las notificaciones por fecha límite, configure antes la [programación de tareas](/es/additional_task_schedule).
+
 **※Para enviar correos con esta función, hay que hacer la [configuración del correo](/es/system_setting).**
 
 

@@ -14,6 +14,17 @@ Cómo crear una tabla, con los proveedores como ejemplo.
 <small>Voz: inglés, Kokoro (voz sintética), con subtítulos en español. Los datos y nombres son ficticios.</small>
 <!-- /mv:tables -->
 
+## Relación entre tabla, columnas, formulario y vista
+
+![Relación entre la tabla, las columnas, el formulario, la vista y los datos](img/table/fig-table-parts.webp)
+
+Una tabla contiene columnas. Los datos introducidos con un formulario se ven en una vista.
+
+- **Formulario personalizado**: la pantalla de entrada. Se configura qué columnas aparecen y cómo se colocan.
+- **Columnas personalizadas**: campos como el nombre, el teléfono y el encargado. Se configuran el tipo y las reglas de entrada de cada campo.
+- **Datos**: cada uno de los clientes. En cada registro se pueden guardar archivos adjuntos, comentarios e historial.
+- **Vista personalizada**: la pantalla de lista. Se configura qué columnas se muestran y con qué condiciones.
+
 <a id="example-customer-table"></a>
 
 ## Ejemplo: crear una tabla de clientes

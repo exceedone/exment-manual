@@ -14,20 +14,12 @@ Make a notification that arrives at the bell when data changes.
 ## How a notification works
 A notification is made of three things.
 
-<figure class="dg" data-dg="notify" role="group" aria-label="How a notification works">
-<div class="dg-row">
-<div class="dg-node c-amber"><i class="dg-i i-clock"></i><div class="dg-t"><b>Notify trigger</b><span class="dg-chips"><span>when</span></span><small>time, save, button and more</small></div></div>
-<div class="dg-arrow" aria-hidden="true"></div>
-<div class="dg-node c-teal"><i class="dg-i i-list"></i><div class="dg-t"><b>Target view</b><span class="dg-chips"><span>which data (optional)</span></span><small>narrowed by a filter view</small></div></div>
-<div class="dg-arrow" aria-hidden="true"></div>
-<div class="dg-node c-blue main"><i class="dg-i i-bell"></i><div class="dg-t"><b>Notify action</b><span class="dg-chips"><span>how, and to whom</span></span><small>email, alert, Slack and more</small></div></div>
-<div class="dg-arrow" aria-hidden="true"></div>
-<div class="dg-node c-violet"><i class="dg-i i-mail"></i><div class="dg-t"><b>Template</b><span class="dg-chips"><span>subject and body</span></span><small>variables for the data</small></div></div>
-</div>
-<div class="dg-foot">One notification can have several actions (for example email and an in-system alert)</div>
-<div class="dg-foot box">Email needs the mail setting first. Notifications by due date need the task schedule first.</div>
-<figcaption>The trigger decides when, the target and the action decide who and how, and the template gives the subject and body</figcaption>
-</figure>
+![How a notification works: notify trigger (when), target view (which data, optional), notify action (how and to whom), template (subject and body)](img/notify/fig-notify-parts.webp)
+
+- **Target view** (optional): narrows down the data with a filter view.
+- One notification can have several actions (for example email and an in-system alert).
+- Variables put values from the data into the subject and body of the template.
+- For notifications by due date, set up the [task schedule](/additional_task_schedule) first.
 
 | What to decide | Contents | Where to look |
 |---|---|---|

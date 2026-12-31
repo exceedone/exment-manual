@@ -14,6 +14,17 @@ Cách tạo bảng, lấy nhà cung cấp làm ví dụ.
 <small>Giọng đọc: tiếng Anh, Kokoro (giọng tổng hợp), có phụ đề tiếng Việt. Dữ liệu và tên trên màn hình là giả định.</small>
 <!-- /mv:tables -->
 
+## Quan hệ giữa bảng, cột, biểu mẫu và view
+
+![Quan hệ giữa bảng, cột, biểu mẫu, view và dữ liệu](img/table/fig-table-parts.webp)
+
+Trong bảng có các cột. Dữ liệu nhập bằng biểu mẫu được xem trong view.
+
+- **Biểu mẫu tùy chỉnh**: màn hình nhập. Bạn thiết lập hiển thị cột nào và sắp xếp ra sao.
+- **Cột tùy chỉnh**: các mục như tên, điện thoại, người phụ trách. Bạn thiết lập loại và quy tắc nhập của từng mục.
+- **Dữ liệu**: từng khách hàng. Tệp đính kèm, bình luận và lịch sử cũng có thể được lưu theo từng dữ liệu.
+- **View tùy chỉnh**: màn hình danh sách. Bạn thiết lập hiển thị cột nào, theo điều kiện nào.
+
 <a id="example-customer-table"></a>
 
 ## Ví dụ: tạo bảng khách hàng

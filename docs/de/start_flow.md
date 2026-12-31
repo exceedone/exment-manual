@@ -2,6 +2,10 @@
 Dies ist der Weg von der Installation von Exment bis zum Einsatz in der täglichen Arbeit.  
 Wer was tut, ist nach Rollen geordnet.
 
+![Der Weg bis zum Arbeitsbeginn: 1 Installation, 2 Ersteinrichtung, 3 Tabellen und Spalten, 4 Benutzer und Berechtigungen, 5 Nutzung](img/start_flow/fig-start-flow.webp)
+
+Der Weg führt von der Installation über die Ersteinrichtung, das Anlegen von Tabellen und Spalten und das Einstellen von Benutzern und Berechtigungen bis zur Eingabe und Nutzung der Daten. Tabellen und Spalten können Sie auch gesammelt mit einer Vorlage hinzufügen. Nur bei Bedarf ergänzt ein Entwickler Funktionen mit Plugins.
+
 ### Rollen
 Es gibt die folgenden 4 Rollen rund um Exment. Die jeweils zuständige Person nimmt die Einstellungen von Exment vor.  
 ※Je nach Unternehmen hat eine Person mehrere Rollen, zum Beispiel ist der Infrastrukturverantwortliche auch Administrator.

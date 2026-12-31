@@ -9,6 +9,13 @@ Eine Benachrichtigung entsteht aus den folgenden 3 Festlegungen.
 | Benachrichtigungsaktion | Womit informiert wird (E-Mail, Systeminterne Meldung, Slack usw.) und wer informiert wird (Benachrichtigungsziel) | Arten der Benachrichtigungsaktionen |
 | Benachrichtigungsvorlage | Betreff und Text | [Benachrichtigungsvorlage](/de/mail) |
 
+![So funktioniert eine Benachrichtigung: Auslöser (wann), Zielansicht (welche Daten, optional), Aktion (womit und an wen), Vorlage (Betreff und Text)](img/notify/fig-notify-parts.webp)
+
+- **Zielansicht** (optional): Mit einer Bedingungsansicht grenzen Sie die Daten ein, für die benachrichtigt wird.
+- Eine Benachrichtigung kann mehrere Aktionen haben, zum Beispiel E-Mail und systeminterne Meldung.
+- In den Betreff und den Text der Vorlage können Sie mit Variablen Werte aus den Daten einsetzen.
+- Für Benachrichtigungen nach Fälligkeit richten Sie zuerst den [Aufgabenplan](/de/additional_task_schedule) ein.
+
 **※ Wenn mit dieser Funktion E-Mails gesendet werden, müssen die [E-Mail-Einstellungen](/de/system_setting) vorgenommen sein.**
 
 

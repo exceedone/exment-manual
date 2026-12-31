@@ -32,6 +32,10 @@ Hiện tại có các loại view sau đây.
 | View toàn bộ dữ liệu | View do hệ thống tự tạo, có dạng giống view thông thường |
 | View điều kiện | Chỉ dùng để lọc, ví dụ trong điều kiện thông báo |
 
+![Cùng một dữ liệu hiển thị bằng view thông thường, view tổng hợp, view lịch, view Kanban và biểu đồ Gantt](img/view/fig-view-kinds.webp)
+
+Cùng một dữ liệu được hiển thị dưới dạng danh sách (view thông thường), tổng và số lượng theo từng nhóm (view tổng hợp), lịch tháng (view lịch), thẻ theo từng trạng thái (view Kanban) hoặc thanh ngang theo khoảng thời gian (view biểu đồ Gantt).
+
 ### View (view thông thường)
 ![Màn hình view tùy chỉnh](../img/view/view_sample1.png)
 Đây là view thông thường, hiển thị danh sách dữ liệu.  

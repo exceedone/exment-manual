@@ -19,17 +19,14 @@ Exment では、データを「カスタムテーブル」（表）に格納し�
 ## テーブル・列・フォーム・ビューの関係
 1 つのテーブルには、列・フォーム・ビューが関連付いています。テーブルを作成したら、次の順に設定します。
 
-<figure class="dg" data-dg="table" role="group" aria-label="テーブルと列・フォーム・ビュー・データの関係">
-<div class="dg-row">
-<div class="dg-node c-teal"><i class="dg-i i-form"></i><div class="dg-t"><b>カスタムフォーム</b><small>入力画面：どの列を、どう並べるか</small></div></div>
-<div class="dg-arrow"><span>入力</span></div>
-<div class="dg-group c-blue wide"><div class="dg-title"><i class="dg-i i-table"></i>カスタムテーブル（例：顧客）</div><div class="dg-node c-blue main"><i class="dg-i i-column"></i><div class="dg-t"><b>カスタム列</b><span class="dg-chips"><span>顧客名</span><span>電話番号</span><span>担当者…</span></span><small>項目の種類と入力のルール</small></div></div>
-<div class="dg-node c-blue"><i class="dg-i i-data"></i><div class="dg-t"><b>データ</b><small>1 件 1 件の顧客</small><small>添付ファイル・コメント・履歴</small></div></div></div>
-<div class="dg-arrow"><span>閲覧</span></div>
-<div class="dg-node c-green"><i class="dg-i i-list"></i><div class="dg-t"><b>カスタムビュー</b><small>一覧画面：どの列を、どの条件で</small></div></div>
-</div>
-<figcaption>テーブルの中に列があり、フォームは列を並べた入力画面、ビューは列を並べた一覧画面。フォームで入力したデータを、ビューで閲覧できる</figcaption>
-</figure>
+![テーブルと列・フォーム・ビュー・データの関係](img/table/fig-table-parts.webp)
+
+テーブルの中に列があります。フォームで入力したデータを、ビューで閲覧できます。
+
+- **カスタムフォーム**：入力画面です。どの列を、どう並べるかを設定します。
+- **カスタム列**：顧客名・電話番号・担当者などの項目です。項目の種類と入力のルールを設定します。
+- **データ**：1 件 1 件の顧客です。添付ファイル・コメント・履歴も、データごとに残せます。
+- **カスタムビュー**：一覧画面です。どの列を、どの条件で表示するかを設定します。
 
 | 順番 | 設定 | ページ |
 | --- | --- | --- |
@@ -438,12 +435,12 @@ Note: v7.3.0 以降で使用できます。
   
 たとえば、次のような「顧客情報」というテーブルがあるとします。  
 顧客情報テーブルには、「顧客コード」「顧客名」「電話番号」「メールアドレス」といった列があります。  
-![見出し表示列設定](img/table/label1.png)    
+![顧客のテーブルの例：顧客コード・顧客名・電話番号・メールアドレス](img/table/label1.webp)    
 
 検索バーに検索ワードを入力すると、検索候補が表示されます。  
 この候補を、次のように表示したいとします。  
 「(顧客コード) (顧客名)」  
-![見出し表示列設定](img/table/label2.png)    
+![見出しに、顧客コードと顧客名を表示した例](img/table/label2.webp)    
   
 その場合は、カスタムテーブルの拡張設定画面で、見出しに表示したい列を次のように登録します。  
 ![見出し表示列に「顧客コード」「顧客名」を登録した例](img/table/label3.png)  
@@ -514,11 +511,11 @@ Note: v7.3.0 以降で使用できます。
 #### 更新時、データ自動共有設定を同期する
 初期設定では、トリガーが「更新時」の場合、対象列のユーザー・組織を変更しても、変更前のユーザー・組織への共有は解除されず、そのまま残ります。  
 
-![カスタムテーブル画面](img/table/table_extended_share5.png)
+![担当者を user1 から user2 に変更したとき、user2 に権限を追加し、user1 の権限も残す](img/table/table_extended_share5.webp)
 
 設定を変更すると、データの更新時に、「列に設定されているユーザー・組織」と「更新したユーザー」以外のユーザー・組織を、共有から外せます。
 
-![カスタムテーブル画面](img/table/table_extended_share6.png)
+![担当者を user1 から user2 に変更したとき、user2 に権限を追加し、user1 の権限を削除する](img/table/table_extended_share6.webp)
 
 そのためには、オプション設定の「更新時、データ自動共有設定を同期する」をYESにしてください。
 

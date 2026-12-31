@@ -32,6 +32,10 @@ Actualmente existen los siguientes tipos.
 | Vista de todos los datos | Vista con la misma forma que la vista normal, creada automáticamente por el sistema |
 | Vista de condiciones | Se usa solo para filtrar, por ejemplo en las condiciones de una notificación |
 
+![Los mismos datos en vista normal, vista de resumen, vista de calendario, vista Kanban y diagrama de Gantt](img/view/fig-view-kinds.webp)
+
+Los mismos datos se muestran como lista (vista normal), totales y recuentos por grupo (vista de resumen), calendario mensual (vista de calendario), tarjetas por estado (vista Kanban) o barras horizontales del período (vista de diagrama de Gantt).
+
 ### Vista (vista normal)
 ![Pantalla de vista personalizada](../img/view/view_sample1.png)
 Es la vista habitual: una lista de datos.  

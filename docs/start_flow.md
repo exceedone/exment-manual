@@ -3,28 +3,9 @@ This is the path from installing Exment to using it in your daily work.
 It is for people who install Exment for the first time, and for those who get it ready for their company. It shows who does what, and in which order.
 
 ## The whole flow
-<figure class="dg" data-dg="start_flow" role="group" aria-label="The flow until you start using Exment">
-<div class="dg-row">
-<div class="dg-node c-gray"><i class="dg-n corner">1</i><i class="dg-i i-server"></i><div class="dg-t"><b>Install</b><small>Infrastructure staff</small></div></div>
-<div class="dg-arrow" aria-hidden="true"></div>
-<div class="dg-node c-blue"><i class="dg-n corner">2</i><i class="dg-i i-gear"></i><div class="dg-t"><b>Initial setting</b><small>Administrator</small></div></div>
-</div>
-<div class="dg-arrow down" aria-hidden="true"></div>
-<div class="dg-row">
-<div class="dg-col wide3">
-<div class="dg-row">
-<div class="dg-node c-blue"><i class="dg-n corner">3</i><i class="dg-i i-table"></i><div class="dg-t"><b>Tables, columns</b><small>Admin (or a template)</small></div></div>
-<div class="dg-arrow" aria-hidden="true"></div>
-<div class="dg-node c-blue"><i class="dg-n corner">4</i><i class="dg-i i-users"></i><div class="dg-t"><b>Users, rights</b><small>Administrator</small></div></div>
-</div>
-<div class="dg-arrow back" aria-hidden="true"></div>
-<div class="dg-node c-violet ghost"><i class="dg-i i-code"></i><div class="dg-t"><b>Developer (only when needed)</b><small>adds features with plugins</small></div></div>
-</div>
-<div class="dg-arrow" aria-hidden="true"></div>
-<div class="dg-node c-green main"><i class="dg-n corner">5</i><i class="dg-i i-check"></i><div class="dg-t"><b>Use it</b><small>Users</small></div></div>
-</div>
-<figcaption>Install, initial setting, make tables and columns, decide users and permissions, then put data in and use it</figcaption>
-</figure>
+![The flow until you start using Exment: 1 Install, 2 Initial setting, 3 Tables and columns, 4 Users and permissions, 5 Use it](img/start_flow/fig-start-flow.webp)
+
+Install Exment, do the initial setting, make tables and columns, decide users and permissions, then put data in and use it. You can also add tables and columns together with a template. A developer adds features with plugins only when they are needed.
 
 ## Role
 Four roles take part in Exment.  

@@ -37,20 +37,9 @@ Currently, there are the following kinds.
 
 ### Which one to choose
 
-<figure class="dg" data-dg="view" role="group" aria-label="View type">
-<div class="dg-node c-blue main"><i class="dg-i i-data"></i><div class="dg-t"><b>The same data</b></div></div>
-<div class="dg-arrow down" aria-hidden="true"></div>
-<div class="dg-row">
-<div class="dg-node c-green"><i class="dg-i i-list"></i><div class="dg-t"><b>Normal view</b><small>See the data as a list</small></div></div>
-<div class="dg-node c-green"><i class="dg-i i-chart"></i><div class="dg-t"><b>Summary view</b><small>Totals and counts for each group</small></div></div>
-<div class="dg-node c-green"><i class="dg-i i-calendar"></i><div class="dg-t"><b>Calendar view</b><small>Plans and due dates as a month</small></div></div>
-</div>
-<div class="dg-row">
-<div class="dg-node c-green"><i class="dg-i i-kanban"></i><div class="dg-t"><b>Kanban view</b><small>Cards, in one column per state</small></div></div>
-<div class="dg-node c-green"><i class="dg-i i-gantt"></i><div class="dg-t"><b>Gantt chart view</b><small>The period of work as bars</small></div></div>
-</div>
-<figcaption>The same data can be seen as a list (normal view), totals and counts (summary view), a month (calendar view), cards by state (kanban view) or bars (Gantt chart view)</figcaption>
-</figure>
+![The same data shown as a normal view, summary view, calendar view, kanban view and Gantt chart](img/view/fig-view-kinds.webp)
+
+The same data can be seen as a list (normal view), totals and counts for each group (summary view), a month (calendar view), cards by state (kanban view) or bars for the period of work (Gantt chart view).
 
 | What you want | Kind |
 | --- | --- |
