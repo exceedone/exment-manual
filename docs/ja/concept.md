@@ -1,6 +1,6 @@
 # Exmentのコンセプト
 
-![Excel とバラバラのファイルから、卒業しよう](img/concept/concept_hero.png)
+![Excel とバラバラのファイルから、卒業しよう](img/concept/concept_hero_ja.svg)
 
 ## Exment とは
 Exment は、**プログラムを書かずに、自社の業務に合ったアプリを構築できる Web データベース**です。  

@@ -1,6 +1,6 @@
 # El concepto de Exment
 
-![Deje atrás Excel y los archivos dispersos](../ja/img/concept/concept_hero.png)
+![Deje atrás Excel y los archivos dispersos](../ja/img/concept/concept_hero_es.svg)
 
 ## Qué es Exment
 Exment es una **base de datos web con la que puede crear aplicaciones a la medida del trabajo de su empresa sin escribir programas**.  
