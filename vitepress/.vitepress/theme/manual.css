@@ -462,3 +462,17 @@
 
 /* the captions of the how-to videos: dark letters on the white band under the picture */
 video.mv::cue { background: #fff; color: #0b2447; }
+
+/* マニュアルのトップの頭：明るい地（manual.css の最後に足す） */
+.vp-doc .home-hero { background: linear-gradient(135deg, #f4f8ff 0%, #dfeaff 100%); color: #12233f; border: 1px solid #c4d5f2; box-shadow: none; }
+.vp-doc .home-hero::before { display: none; }
+.vp-doc .home-hero .home-kicker { border-color: #8fb0ee; color: #1747c9; background: #fff; }
+.vp-doc .home-hero h1 { color: #12233f; }
+.vp-doc .home-hero p { color: #33496d; }
+.vp-doc .home-hero p strong { color: #12233f; }
+.vp-doc .home-hero .home-actions a { border-color: #1d5fd6; color: #1747c9; background: #fff; }
+.vp-doc .home-hero .home-actions a:first-child { border-color: #1d5fd6; background: #1d5fd6; color: #fff; }
+.vp-doc .home-hero .home-actions a:hover { background: #e6efff; }
+.vp-doc .home-hero .home-actions a:first-child:hover { background: #174fb8; }
+.vp-doc .home-hero .home-art { max-width: 440px; }
+.vp-doc .home-hero img.home-art { padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; cursor: default; }

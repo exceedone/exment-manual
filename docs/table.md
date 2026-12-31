@@ -20,17 +20,14 @@ How to make a table, with suppliers as the example.
 ## How tables, columns, forms and views fit together
 A table has columns, forms and views. After you make a table, set them up in this order.
 
-<figure class="dg" data-dg="table" role="group" aria-label="How a table, its columns, forms, views and data fit together">
-<div class="dg-row">
-<div class="dg-node c-teal"><i class="dg-i i-form"></i><div class="dg-t"><b>Custom form</b><small>entry screen: which columns, what layout</small></div></div>
-<div class="dg-arrow"><span>enter</span></div>
-<div class="dg-group c-blue wide"><div class="dg-title"><i class="dg-i i-table"></i>Custom table (e.g. Customer)</div><div class="dg-node c-blue main"><i class="dg-i i-column"></i><div class="dg-t"><b>Custom columns</b><span class="dg-chips"><span>name</span><span>phone</span><span>owner...</span></span><small>type and input rules of each item</small></div></div>
-<div class="dg-node c-blue"><i class="dg-i i-data"></i><div class="dg-t"><b>Data</b><small>each customer</small><small>attachments, comments, history</small></div></div></div>
-<div class="dg-arrow"><span>see</span></div>
-<div class="dg-node c-green"><i class="dg-i i-list"></i><div class="dg-t"><b>Custom view</b><small>list: which columns, which filters</small></div></div>
-</div>
-<figcaption>A table holds columns. A form places columns on the entry screen, a view places columns on the list. Data entered with a form is seen in a view</figcaption>
-</figure>
+![How a table, its columns, forms, views and data fit together](img/table/fig-table-parts.webp)
+
+A table holds columns. Data entered with a form is seen in a view.
+
+- **Custom form**: the entry screen. You set which columns it shows and how they are laid out.
+- **Custom columns**: items such as name, phone and owner. You set the type and the input rules of each item.
+- **Data**: each customer. Attachments, comments and history can be kept for each record.
+- **Custom view**: the list. You set which columns and which filters it uses.
 
 | Order | Setting | Page |
 | --- | --- | --- |

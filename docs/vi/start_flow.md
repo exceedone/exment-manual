@@ -2,6 +2,10 @@
 Đây là quy trình từ lúc cài Exment đến lúc bắt đầu dùng trong công việc.  
 Ai làm gì được tóm tắt theo từng vai trò.
 
+![Quy trình cho đến khi bắt đầu sử dụng: 1 Cài đặt, 2 Thiết lập ban đầu, 3 Bảng và cột, 4 Người dùng và quyền, 5 Sử dụng](img/start_flow/fig-start-flow.webp)
+
+Thứ tự thực hiện là: cài đặt, thiết lập ban đầu, tạo bảng và cột, thiết lập người dùng và quyền, rồi đăng ký dữ liệu và sử dụng. Bạn cũng có thể thêm bảng và cột cùng lúc bằng mẫu (template). Chỉ khi cần, nhà phát triển mới thêm chức năng bằng plugin.
+
 ### Vai trò
 Những người liên quan đến Exment có 4 vai trò sau. Người phụ trách của từng vai trò thực hiện các thiết lập của Exment.  
 ※Tùy theo công ty, một người có thể giữ nhiều vai trò, ví dụ người phụ trách hạ tầng đồng thời là quản trị viên.

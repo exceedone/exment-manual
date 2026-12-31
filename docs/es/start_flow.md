@@ -2,6 +2,10 @@
 Estos son los pasos desde que se instala Exment hasta que se empieza a usar en el trabajo.  
 Se resume quién hace qué, por rol.
 
+![Pasos hasta empezar a trabajar: 1 Instalación, 2 Configuración inicial, 3 Tablas y columnas, 4 Usuarios y permisos, 5 Uso](img/start_flow/fig-start-flow.webp)
+
+El orden es: instalar, hacer la configuración inicial, crear las tablas y columnas, configurar los usuarios y permisos y, por último, registrar los datos y usarlos. También puede añadir las tablas y columnas juntas con una plantilla. Solo cuando hace falta, un desarrollador añade funciones con plugins.
+
 ### Roles
 Las personas que participan en Exment tienen estos 4 roles. Cada responsable hace su parte de la configuración de Exment.  
 ※Según la empresa, una persona puede tener varios roles; por ejemplo, el responsable de infraestructura puede ser también el administrador.

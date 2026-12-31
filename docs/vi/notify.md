@@ -9,6 +9,13 @@ Thông báo được tạo bằng cách quyết định 3 điều sau.
 | Hành động thông báo | Báo bằng gì (Email, Cảnh báo trong hệ thống, Slack, v.v.) và báo cho ai (đối tượng nhận thông báo) | Các loại hành động thông báo |
 | Mẫu thông báo | Tiêu đề, nội dung | [Mẫu thông báo](/vi/mail) |
 
+![Cách hoạt động của thông báo: điều kiện kích hoạt (khi nào), view đối tượng (dữ liệu nào, tùy chọn), hành động thông báo (bằng gì, cho ai), mẫu thông báo (tiêu đề, nội dung)](img/notify/fig-notify-parts.webp)
+
+- **View đối tượng** (tùy chọn): dùng view điều kiện để lọc dữ liệu cần thông báo.
+- Một thông báo có thể có nhiều hành động thông báo (ví dụ: email và cảnh báo trong hệ thống).
+- Trong tiêu đề và nội dung của mẫu thông báo, bạn có thể chèn giá trị của dữ liệu bằng biến.
+- Để dùng thông báo theo thời hạn, hãy thiết lập [lịch tác vụ](/vi/additional_task_schedule) trước.
+
 **※ Khi gửi email bằng chức năng này, cần thực hiện [thiết lập email](/vi/system_setting).**
 
 

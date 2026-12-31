@@ -32,6 +32,10 @@ Zurzeit gibt es die folgenden Arten.
 | Ansicht aller Daten | Eine Ansicht in der Form der normalen Ansicht, die das System automatisch anlegt |
 | Bedingungsansicht | Wird nur zum Filtern verwendet, zum Beispiel in den Bedingungen einer Benachrichtigung |
 
+![Dieselben Daten als normale Ansicht, Auswertungsansicht, Kalenderansicht, Kanban-Ansicht und Gantt-Diagramm](img/view/fig-view-kinds.webp)
+
+Dieselben Daten erscheinen als Liste (normale Ansicht), als Summen und Anzahlen je Gruppe (Auswertungsansicht), als Monatskalender (Kalenderansicht), als Karten je Zustand (Kanban-Ansicht) oder als Balken für den Zeitraum (Gantt-Diagramm-Ansicht).
+
 ### Ansicht (normale Ansicht)
 ![Bildschirm der benutzerdefinierten Ansicht](../img/view/view_sample1.png)
 Das ist die gewöhnliche Ansicht: eine Datenliste.  

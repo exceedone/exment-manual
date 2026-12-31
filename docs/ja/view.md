@@ -37,20 +37,9 @@
 
 ### どれを選ぶか
 
-<figure class="dg" data-dg="view" role="group" aria-label="ビューの種類">
-<div class="dg-node c-blue main"><i class="dg-i i-data"></i><div class="dg-t"><b>同じデータ</b></div></div>
-<div class="dg-arrow down" aria-hidden="true"></div>
-<div class="dg-row">
-<div class="dg-node c-green"><i class="dg-i i-list"></i><div class="dg-t"><b>通常ビュー</b><small>一覧で表示する</small></div></div>
-<div class="dg-node c-green"><i class="dg-i i-chart"></i><div class="dg-t"><b>集計ビュー</b><small>グループごとに合計・件数</small></div></div>
-<div class="dg-node c-green"><i class="dg-i i-calendar"></i><div class="dg-t"><b>カレンダービュー</b><small>予定や期限を月で見る</small></div></div>
-</div>
-<div class="dg-row">
-<div class="dg-node c-green"><i class="dg-i i-kanban"></i><div class="dg-t"><b>カンバンビュー</b><small>状態ごとの列にカード</small></div></div>
-<div class="dg-node c-green"><i class="dg-i i-gantt"></i><div class="dg-t"><b>ガントチャート</b><small>期間を横棒で見る</small></div></div>
-</div>
-<figcaption>同じデータを、通常ビューは一覧、集計ビューは合計・件数、カレンダービューは月のカレンダー、カンバンビューは状態ごとのカード、ガントチャートビューは期間の横棒で表示する</figcaption>
-</figure>
+![同じデータを、通常ビュー・集計ビュー・カレンダービュー・カンバンビュー・ガントチャートで表示する図](img/view/fig-view-kinds.webp)
+
+同じデータを、通常ビューは一覧、集計ビューはグループごとの合計や件数、カレンダービューは月のカレンダー、カンバンビューは状態ごとのカード、ガントチャートビューは期間の横棒で表示します。
 
 | 目的 | 選択する種類 |
 | --- | --- |

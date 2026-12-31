@@ -14,6 +14,17 @@ So legen Sie eine Tabelle an, am Beispiel der Lieferanten.
 <small>Sprache: Englisch, Kokoro (synthetische Stimme), mit deutschen Untertiteln. Daten und Namen sind fiktiv.</small>
 <!-- /mv:tables -->
 
+## So hängen Tabelle, Spalten, Formular und Ansicht zusammen
+
+![Zusammenhang von Tabelle, Spalten, Formular, Ansicht und Daten](img/table/fig-table-parts.webp)
+
+Eine Tabelle enthält Spalten. Daten, die Sie über ein Formular eingeben, sehen Sie in einer Ansicht.
+
+- **Benutzerdefiniertes Formular**: der Eingabebildschirm. Sie legen fest, welche Spalten erscheinen und wie sie angeordnet sind.
+- **Benutzerdefinierte Spalten**: Felder wie Name, Telefon und Zuständigkeit. Sie legen den Typ und die Eingaberegeln fest.
+- **Daten**: die einzelnen Kunden. Anhänge, Kommentare und der Verlauf können je Datensatz gespeichert werden.
+- **Benutzerdefinierte Ansicht**: die Liste. Sie legen fest, welche Spalten unter welchen Bedingungen erscheinen.
+
 <a id="example-customer-table"></a>
 
 ## Beispiel: eine Kundentabelle anlegen

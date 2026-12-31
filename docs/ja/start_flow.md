@@ -3,28 +3,9 @@ Exment をインストールしてから、業務で使い始めるまでの流�
 初めて Exment を導入する方や、社内での利用開始に向けて準備する方向けのページです。だれが・何を・どの順に行うかをまとめています。
 
 ## 全体の流れ
-<figure class="dg" data-dg="start_flow" role="group" aria-label="業務を始めるまでの流れ">
-<div class="dg-row">
-<div class="dg-node c-gray"><i class="dg-n corner">1</i><i class="dg-i i-server"></i><div class="dg-t"><b>インストール</b><small>インフラ担当者</small></div></div>
-<div class="dg-arrow" aria-hidden="true"></div>
-<div class="dg-node c-blue"><i class="dg-n corner">2</i><i class="dg-i i-gear"></i><div class="dg-t"><b>初期設定</b><small>管理者</small></div></div>
-</div>
-<div class="dg-arrow down" aria-hidden="true"></div>
-<div class="dg-row">
-<div class="dg-col wide3">
-<div class="dg-row">
-<div class="dg-node c-blue"><i class="dg-n corner">3</i><i class="dg-i i-table"></i><div class="dg-t"><b>テーブル・列</b><small>管理者（テンプレートも）</small></div></div>
-<div class="dg-arrow" aria-hidden="true"></div>
-<div class="dg-node c-blue"><i class="dg-n corner">4</i><i class="dg-i i-users"></i><div class="dg-t"><b>ユーザー・権限</b><small>管理者</small></div></div>
-</div>
-<div class="dg-arrow back" aria-hidden="true"></div>
-<div class="dg-node c-violet ghost"><i class="dg-i i-code"></i><div class="dg-t"><b>開発者（必要なときだけ）</b><small>プラグインで機能を追加</small></div></div>
-</div>
-<div class="dg-arrow" aria-hidden="true"></div>
-<div class="dg-node c-green main"><i class="dg-n corner">5</i><i class="dg-i i-check"></i><div class="dg-t"><b>利用</b><small>ユーザー</small></div></div>
-</div>
-<figcaption>インストール、初期設定、テーブルと列の作成、ユーザーと権限の設定、データの登録と利用、の順に進む</figcaption>
-</figure>
+![業務を始めるまでの流れ：1 インストール、2 初期設定、3 テーブル・列、4 ユーザー・権限、5 利用](img/start_flow/fig-start-flow.webp)
+
+インストール、初期設定、テーブルと列の作成、ユーザーと権限の設定、データの登録と利用、の順に進みます。テーブルと列は、テンプレートでまとめて追加することもできます。必要なときだけ、開発者がプラグインで機能を追加します。
 
 ## 役割
 Exment に関わる人の役割は、次の 4 つです。  
