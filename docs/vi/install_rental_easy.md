@@ -18,7 +18,7 @@ Các bước, từ khi đặt một tệp đến khi mở màn hình cài đặt
 
 ## Cần có
 - PHP 8.2 đến 8.4 (chọn trong trang quản lý máy chủ)
-    - Từ v7.3.3, phần kiểm tra máy chủ hiện ⚠ (vẫn cài tiếp được) khi hỗ trợ bảo mật của PHP sẽ kết thúc trong vòng 120 ngày hoặc đã kết thúc. Hỗ trợ bảo mật của PHP 8.2 kết thúc ngày 2026-12-31: nếu máy chủ có, hãy chọn 8.3 trở lên.
+    - Từ v7.3.3, phần kiểm tra máy chủ hiện ⚠ (vẫn cài tiếp được) khi hỗ trợ bảo mật của PHP sẽ kết thúc trong vòng 120 ngày hoặc đã kết thúc. Hỗ trợ bảo mật của PHP 8.2 đã kết thúc ngày 2026-12-31: nếu máy chủ có, hãy chọn 8.3 trở lên.
 - Một cơ sở dữ liệu **trống**: MySQL 8.0 trở lên, hoặc MariaDB 10.11 trở lên (cách tạo: xem [Lưu ý theo máy chủ](/vi/install_rental_easy?id=lưu-ý-theo-máy-chủ) ở dưới)
 - FTP, hoặc trình quản lý tệp của máy chủ (để tải lên và mở tệp)
 - Khoảng 400 MB dung lượng trống

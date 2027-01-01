@@ -179,7 +179,7 @@ Khi không dùng thiết lập tổ chức, hãy đổi "Sử dụng quản lý 
 #### Thiết lập phân cấp của tổ chức
 Ở Exment, tổ chức có thể quản lý theo phân cấp.  
 
-![Vai trò và quyền](../img/organization/organization1.png)
+![Vai trò và quyền](../img/organization/organization1.webp)
 
 Khi thực hiện [thiết lập nhóm vai trò](/vi/role_group) hoặc chia sẻ dữ liệu cho tổ chức, có thể chỉ định có bao gồm "cha và con", "cha", "con" trong phân cấp của tổ chức hay không.  
 Về cách thiết lập, vui lòng xem [thiết lập tổ chức](/vi/organization).
@@ -189,11 +189,11 @@ Về cách thiết lập, vui lòng xem [thiết lập tổ chức](/vi/organiza
 #### Về phạm vi lấy thông tin người dùng và tổ chức của tổ chức khác
 Khi dùng Exment như site cổng thông tin nội bộ, việc người dùng khác thấy được "người dùng nào đang dùng", "tổ chức nào, công ty nào đã đăng ký" không phải là vấn đề lớn.
 
-![Vai trò và quyền](../img/user/multi_user7.png)
+![Vai trò và quyền](../img/user/multi_user7.webp)
 
 Tuy nhiên, khi cho cả người dùng ngoài công ty dùng Exment, việc lấy và xem được thông tin người dùng của công ty khác có thể trở thành vấn đề.
 
-![Vai trò và quyền](../img/user/multi_user8.png)
+![Vai trò và quyền](../img/user/multi_user8.webp)
 
   
 Khi thực hiện [thiết lập dành cho site cổng thông tin bên ngoài](/vi/multiuser), có thể giới hạn việc lấy và xem thông tin người dùng của công ty khác.

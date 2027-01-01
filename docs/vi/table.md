@@ -356,12 +356,12 @@ Khi không muốn cho để trống, hãy đặt bắt buộc ở thiết lập 
   
 Ví dụ, giả sử có bảng "Thông tin khách hàng" như dưới đây.  
 Bảng thông tin khách hàng có các cột như "Mã khách hàng", "Tên khách hàng", "Số điện thoại", "Địa chỉ email".  
-![Thiết lập cột hiển thị tiêu đề](../img/table/label1.png)    
+![Thiết lập cột hiển thị tiêu đề](../img/table/label1.webp)    
 
 Khi nhập từ khóa vào thanh tìm kiếm, các gợi ý tìm kiếm hiện ra.  
 Giả sử bạn muốn gợi ý này hiện như sau.  
 "(Mã khách hàng) (Tên khách hàng)"  
-![Thiết lập cột hiển thị tiêu đề](../img/table/label2.png)    
+![Thiết lập cột hiển thị tiêu đề](../img/table/label2.webp)    
   
 Khi đó, trên màn hình thiết lập mở rộng của bảng tùy chỉnh, bạn đăng ký các cột muốn hiện làm tiêu đề như sau.  
 ![Thiết lập cột hiển thị tiêu đề](../img/table/label3.png)  
@@ -432,11 +432,11 @@ Chọn chia sẻ với quyền chỉnh sửa hay quyền xem.
 #### Đồng bộ cài đặt tự động chia sẻ dữ liệu khi cập nhật
 Với thiết lập lúc đầu, khi thời điểm kích hoạt là "Khi cập nhật", dù đổi người dùng, tổ chức ở cột đối tượng, việc chia sẻ cho người dùng, tổ chức có ở đó trước đây không bị xóa và vẫn được chia sẻ.  
 
-![Màn hình bảng tùy chỉnh](../img/table/table_extended_share5.png)
+![Màn hình bảng tùy chỉnh](../img/table/table_extended_share5.webp)
 
 Khi đổi thiết lập, lúc cập nhật dữ liệu, bạn bỏ được khỏi phần chia sẻ những người dùng, tổ chức không phải là "người dùng, tổ chức đang có ở cột" và "người dùng đã cập nhật".
 
-![Màn hình bảng tùy chỉnh](../img/table/table_extended_share6.png)
+![Màn hình bảng tùy chỉnh](../img/table/table_extended_share6.webp)
 
 Để làm vậy, hãy đặt "Đồng bộ cài đặt tự động chia sẻ dữ liệu khi cập nhật" ở phần thiết lập tùy chọn là YES.
 

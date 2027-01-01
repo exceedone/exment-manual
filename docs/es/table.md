@@ -356,12 +356,12 @@ Es el ajuste que decide con los valores de qué columnas se crea el texto (encab
   
 Por ejemplo, suponga que hay una tabla «Datos de clientes» como la de abajo.  
 La tabla de datos de clientes tiene columnas como «Código de cliente», «Nombre del cliente», «Teléfono» y «Correo electrónico».  
-![Configuración de columnas de encabezado](../img/table/label1.png)    
+![Configuración de columnas de encabezado](../img/table/label1.webp)    
 
 Al introducir una palabra en la barra de búsqueda, aparecen las sugerencias de búsqueda.  
 Suponga que quiere que esas sugerencias aparezcan así.  
 «(código de cliente) (nombre del cliente)»  
-![Configuración de columnas de encabezado](../img/table/label2.png)    
+![Configuración de columnas de encabezado](../img/table/label2.webp)    
   
 En ese caso, en la pantalla de configuración ampliada de la tabla personalizada, registre así las columnas que quiere mostrar en el encabezado.  
 ![Configuración de columnas de encabezado](../img/table/label3.png)  
@@ -432,11 +432,11 @@ Elija si se comparte con permiso de edición o con permiso de visualización.
 #### Sincronizar la configuración de uso compartido automático al actualizar
 Con la configuración inicial, cuando el desencadenador es «Al actualizar», aunque cambie los usuarios u organizaciones de la columna de destino, el uso compartido con los usuarios u organizaciones que estaban antes no se quita, y siguen compartidos.  
 
-![Pantalla de tablas personalizadas](../img/table/table_extended_share5.png)
+![Pantalla de tablas personalizadas](../img/table/table_extended_share5.webp)
 
 Si cambia la configuración, al actualizar el dato se pueden quitar del uso compartido los usuarios y organizaciones que no sean «los usuarios y organizaciones que están en la columna» ni «el usuario que actualiza».
 
-![Pantalla de tablas personalizadas](../img/table/table_extended_share6.png)
+![Pantalla de tablas personalizadas](../img/table/table_extended_share6.webp)
 
 Para ello, ponga en YES «Sincronizar la configuración de uso compartido automático al actualizar», en la configuración de opciones.
 

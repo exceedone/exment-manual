@@ -45,7 +45,7 @@ Nhóm dùng để đưa vào những người dùng không thuộc nhóm nào �
 
 ## Cấu trúc dữ liệu của nhóm vai trò
 Nhóm vai trò gồm 2 phần: "(1) Thiết lập quyền" và "(2) Người dùng / tổ chức".
-![Vai trò / Quyền](../img/role/role_group1.png)
+![Vai trò / Quyền](../img/role/role_group1.webp)
 
 ### (1) Thiết lập quyền
 Quyền (permission) quyết định có được phép thực hiện một thao tác nhất định trong Exment hay không.  

@@ -179,7 +179,7 @@ Wenn Sie die Organisationseinstellungen nicht verwenden, stellen Sie in den [Sys
 #### Hierarchie der Organisationen
 In Exment können Sie Organisationen in einer Hierarchie verwalten.  
 
-![Rollen und Berechtigungen](../img/organization/organization1.png)
+![Rollen und Berechtigungen](../img/organization/organization1.webp)
 
 Wenn Sie einer Organisation [Rollengruppen-Einstellungen](/de/role_group) oder eine Datenfreigabe geben, können Sie angeben, ob „Eltern und Kinder“, „Eltern“ oder „Kinder“ der Hierarchie eingeschlossen sind.  
 Wie Sie das einstellen, finden Sie unter [Organisationseinstellungen](/de/organization).
@@ -189,11 +189,11 @@ Wie Sie das einstellen, finden Sie unter [Organisationseinstellungen](/de/organi
 #### Abrufbereich von Benutzer- und Organisationsinformationen anderer Organisationen
 Wenn Sie Exment wie ein internes Portal verwenden, ist es kein großes Problem, wenn andere Benutzer sehen, „welche Benutzer es verwenden“ und „welche Organisationen und Firmen gespeichert sind“.
 
-![Rollen und Berechtigungen](../img/user/multi_user7.png)
+![Rollen und Berechtigungen](../img/user/multi_user7.webp)
 
 Wenn aber auch Benutzer außerhalb der Firma Exment verwenden, kann es ein Problem sein, dass Benutzerinformationen anderer Firmen abgerufen und angesehen werden können.
 
-![Rollen und Berechtigungen](../img/user/multi_user8.png)
+![Rollen und Berechtigungen](../img/user/multi_user8.webp)
 
   
 Mit den [Einstellungen für externe Portale](/de/multiuser) können Sie das Abrufen und Ansehen von Benutzerinformationen anderer Firmen einschränken.

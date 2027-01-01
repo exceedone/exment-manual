@@ -183,7 +183,7 @@ Exment 的数据库需要下面的任意一种。
 ## 运行环境
 ### 服务器
 - PHP 8.2 以上（`^8.2.0`）。从 Exment 7.0.0 起，按照 Laravel 12 的要求，需要 PHP 8.2 以上。
-    - <span class="red bold">PHP 8.2 的安全支持将于 2026 年 12 月 31 日结束。</span>请更新到 PHP 8.3 以上（推荐 8.4）。Exment 7.3.x 已在 PHP 8.3、8.4 上确认可以运行。7.3.x 无法在 PHP 8.5 上安装。
+    - <span class="red bold">PHP 8.2 的安全支持已于 2026 年 12 月 31 日结束。</span>请更新到 PHP 8.3 以上（推荐 8.4）。Exment 7.3.x 已在 PHP 8.3、8.4 上确认可以运行。7.3.x 无法在 PHP 8.5 上安装。
     - 更新 PHP 之后，请在 Exment 的文件夹中执行 `composer install`，并确认页面能够显示。
     - 今后的大版本预计需要 PHP 8.3 以上。准备新服务器时，请选择 PHP 8.3 以上。
 - Laravel12.X（从 Exment7.0.0 起，Laravel 的版本改为 12.X）

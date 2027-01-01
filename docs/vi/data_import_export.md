@@ -65,7 +65,7 @@ Xuất (export) dữ liệu của bảng ra tệp.
     ※Bình luận được xuất ra là để xem. Khi nhập, sheet (tệp) "comment" không được đưa vào.
 
 - Khi nhấp vào nút [CSV] hoặc [Excel], dữ liệu được tải xuống dưới dạng tệp.  
-![Tệp xuất](../img/data/data_export3.png)
+![Tệp xuất](../img/data/data_export3.webp)
 
 ### Danh sách các mục xuất
 ##### ID  
@@ -90,24 +90,24 @@ Ngày giờ tạo, ngày giờ cập nhật và ngày giờ xóa dữ liệu đ�
 - Khi xuất dữ liệu ở bảng được đăng ký là "1" của "1:n" trong cài đặt quan hệ, **danh sách dữ liệu của "n" có quan hệ cũng được xuất cùng lúc**.  
 
 Ví dụ: khi đã lưu cài đặt quan hệ với "Thông tin hợp đồng" là 1 và "Thông tin chi tiết hợp đồng" là n  
-![Quan hệ 1:n](../img/data/data_export4.png)  
+![Quan hệ 1:n](../img/data/data_export4.webp)  
 - Khi thực hiện xuất dữ liệu ở màn hình "Thông tin hợp đồng" (※"Khách hàng" trong hình là dữ liệu thử)  
 ![Quan hệ 1:n](../img/data/data_export5.png)  
 - Cả dữ liệu của "Thông tin hợp đồng" và "Thông tin chi tiết hợp đồng" đều được xuất.
-![Quan hệ 1:n](../img/data/data_export6.png)  
-![Quan hệ 1:n](../img/data/data_export7.png)  
+![Quan hệ 1:n](../img/data/data_export6.webp)  
+![Quan hệ 1:n](../img/data/data_export7.webp)  
 - Ở "ID dữ liệu cha" và "Tên bảng của dữ liệu cha" của danh sách dữ liệu "n", ID và tên bảng của bảng cha có quan hệ được xuất.
 
 ### Xuất quan hệ n:n
 - Khi xuất dữ liệu ở bảng được đăng ký là n gốc của "n:n" trong cài đặt quan hệ, **thông tin liên kết với "n" có quan hệ cũng được xuất cùng lúc**.  
 
 Ví dụ: khi đã lưu cài đặt quan hệ n:n giữa "Thông tin tổ chức" và "Thông tin người dùng"  
-![Quan hệ n:n](../img/data/data_export8.png)  
+![Quan hệ n:n](../img/data/data_export8.webp)  
 - Khi thực hiện xuất dữ liệu ở màn hình "Thông tin tổ chức",  
 ![Quan hệ n:n](../img/data/data_export9.png)  
 - Dữ liệu của "Thông tin tổ chức" được xuất. Ngoài ra, dữ liệu liên kết "Thông tin người dùng" với "Thông tin tổ chức" cũng được xuất.
-![Quan hệ n:n](../img/data/data_export10.png)  
-![Quan hệ n:n](../img/data/data_export11.png)  
+![Quan hệ n:n](../img/data/data_export10.webp)  
+![Quan hệ n:n](../img/data/data_export11.webp)  
 - "parent_id" là ID của thông tin tổ chức làm cha, "child_id" là ID của thông tin người dùng làm con.  
 
 
@@ -132,10 +132,10 @@ Các bước được ghi ở dưới.
 3. Sau đó, khi xuất dữ liệu, giá trị xuất là giá trị của cột tùy chỉnh đã chọn, thay cho id. 
 
 ※Thông thường
-![Màn hình dữ liệu](../img/data/data_import_column2.png)  
+![Màn hình dữ liệu](../img/data/data_import_column2.webp)  
   
 ※Khi chỉ định "Cột khóa khi xuất"
-![Màn hình dữ liệu](../img/data/data_import_column3.png)  
+![Màn hình dữ liệu](../img/data/data_import_column3.webp)  
 
 #### Trường hợp "Lựa chọn (từ bảng khác)", "Người dùng", "Tổ chức"
 1. Mở màn hình cài đặt cột tùy chỉnh của cột đó.
@@ -146,10 +146,10 @@ Các bước được ghi ở dưới.
 3. Sau đó, khi xuất dữ liệu ở bảng nguồn tham chiếu, giá trị xuất là giá trị của cột tùy chỉnh đã chọn, thay cho id. 
 
 ※Thông thường
-![Màn hình dữ liệu](../img/data/data_export_column2.png)  
+![Màn hình dữ liệu](../img/data/data_export_column2.webp)  
   
 ※Khi chỉ định "Cột khóa khi xuất"
-![Màn hình dữ liệu](../img/data/data_export_column3.png)  
+![Màn hình dữ liệu](../img/data/data_export_column3.webp)  
 
 
 
@@ -179,7 +179,7 @@ Xuất (export) dữ liệu của bảng ra tệp, theo dạng của view đang 
     Xuất danh sách dữ liệu của trang đang mở.
 
 - Khi nhấp vào nút [CSV] hoặc [Excel], dữ liệu được tải xuống dưới dạng tệp. Các mục của view đang hiển thị được xuất nguyên như vậy.  
-![Tệp xuất](../img/data/data_viewexport2.png)
+![Tệp xuất](../img/data/data_viewexport2.webp)
 
 
 
@@ -225,7 +225,7 @@ Xuất tệp mẫu dùng để nhập dữ liệu.
 ![Màn hình dữ liệu](../img/data/data_import1.png)  
 
 - Tệp CSV hoặc Excel dùng để nhập dữ liệu được tải xuống. Nếu CSV nằm trong tệp zip, hãy giải nén rồi mở tệp CSV có tên của bảng (ví dụ `customer.csv`).  
-![Màn hình dữ liệu](../img/data/data_import2.png)  
+![Màn hình dữ liệu](../img/data/data_import2.webp)  
 ※Định dạng tệp giống với khi xuất bằng "Xuất".  
 Mẫu được xuất với 0 dữ liệu.
 
@@ -245,13 +245,13 @@ Khi không cần quyết định, hãy để trống. Hệ thống tự động 
 ##### ID dữ liệu cha  
 Thông thường để trống.  
 Khi bảng cần nhập được đăng ký là n của "1:n" trong cài đặt quan hệ, hãy nhập id của bảng cha.  
-![Màn hình dữ liệu](../img/data/data_import11.png)  
+![Màn hình dữ liệu](../img/data/data_import11.webp)  
 ※Với thiết lập ban đầu, ID của dữ liệu ở bảng cha được chỉ định, nhưng **cũng có thể chỉ định cột tùy chỉnh để nhập**. Chi tiết vui lòng xem "[Thay đổi cách chỉ định dữ liệu của bảng khác](/vi/data_import_export?id=thay-đổi-cách-chỉ-định-dữ-liệu-của-bảng-khác)".  
 
 ##### Tên bảng của dữ liệu cha  
 Thông thường để trống.  
 Khi bảng đó được đăng ký là n của "1:n" trong cài đặt quan hệ, hãy nhập tên bảng cha (chữ và số).  
-![Màn hình dữ liệu](../img/data/data_import12.png)  
+![Màn hình dữ liệu](../img/data/data_import12.webp)  
 
 ##### Danh sách cột tùy chỉnh  
 Hãy ghi các giá trị cần đăng ký làm cột tùy chỉnh.  
@@ -308,13 +308,13 @@ Cách phân biệt như sau.
 ※Khóa chính được chọn khi nhập. Vui lòng xem "Các loại khóa chính" ở dưới
 
 - Khi nhập, hệ thống xem giá trị của cột ID trong dữ liệu nhập.
-![Màn hình dữ liệu](../img/data/data_import3.png)  
+![Màn hình dữ liệu](../img/data/data_import3.webp)  
 
     - Khi ID của dữ liệu nhập để trống, dữ liệu được xử lý là dữ liệu thêm mới.
-![Màn hình dữ liệu](../img/data/data_import4.png)  
+![Màn hình dữ liệu](../img/data/data_import4.webp)  
 
     - Khi ID của dữ liệu nhập có giá trị, hệ thống tìm xem trong các dữ liệu đã đăng ký có dữ liệu cùng ID không.  
-![Màn hình dữ liệu](../img/data/data_import5.png)  
+![Màn hình dữ liệu](../img/data/data_import5.webp)  
     Nếu có dữ liệu cùng ID, dữ liệu đó được cập nhật bằng nội dung của dữ liệu nhập.  
     Nếu không có, dữ liệu nhập được thêm mới. Khi đó, ID là ID của dữ liệu nhập.  
 
@@ -344,7 +344,7 @@ Hãy nhập "giá trị" đăng ký trong cơ sở dữ liệu, hoặc "nhãn" h
 
 ##### Lựa chọn (từ bảng khác), Người dùng, Tổ chức  
 Hãy nhập **ID của bảng tham chiếu**.  
-![Màn hình dữ liệu](../img/data/data_import10.png)  
+![Màn hình dữ liệu](../img/data/data_import10.webp)  
 ※Với thiết lập ban đầu, ID của dữ liệu ở bảng tham chiếu được chỉ định, nhưng **cũng có thể chỉ định cột tùy chỉnh để nhập**. Chi tiết vui lòng xem "[Thay đổi cách chỉ định dữ liệu của bảng khác](/vi/data_import_export?id=thay-đổi-cách-chỉ-định-dữ-liệu-của-bảng-khác)".  
 
 ##### YES/NO  
@@ -370,13 +370,13 @@ Các bước được ghi ở dưới.
 ![Màn hình dữ liệu](../img/data/data_import13.png)
 
 3. Sau đó, tải xuống tệp Excel dùng để nhập ở bảng con. Sheet "##setting##" có sẵn tên bảng con, "parent_id" và tên cột tùy chỉnh đã chỉ định của bảng cha.  
-![Màn hình dữ liệu](../img/data/data_import14.png)  
+![Màn hình dữ liệu](../img/data/data_import14.webp)  
 
 4. Không đổi nội dung của sheet này, hãy ghi dữ liệu nhập vào sheet của bảng con.  
 Khi đó, ở cột "parent_id", ghi giá trị của cột tùy chỉnh đã đăng ký ở **Cột khóa khi nhập**.  
 Trong ví dụ dưới đây, nhập giá trị "Mã hợp đồng" của bảng cha "Thông tin hợp đồng".
-![Màn hình dữ liệu](../img/data/data_import15.png)  
-![Màn hình dữ liệu](../img/data/data_import16.png)  
+![Màn hình dữ liệu](../img/data/data_import15.webp)  
+![Màn hình dữ liệu](../img/data/data_import16.webp)  
 
 5. Sau đó, thực hiện nhập.
 
@@ -388,13 +388,13 @@ Trong ví dụ dưới đây, nhập giá trị "Mã hợp đồng" của bảng
 ![Màn hình dữ liệu](../img/data/data_import17.png)
 
 3. Sau đó, tải xuống tệp Excel dùng để nhập ở bảng nguồn tham chiếu. Sheet "##setting##" có sẵn tên bảng nguồn tham chiếu, "value." + tên cột tùy chỉnh của bảng nguồn tham chiếu, và tên cột tùy chỉnh của bảng tham chiếu.  
-![Màn hình dữ liệu](../img/data/data_import18.png)  
+![Màn hình dữ liệu](../img/data/data_import18.webp)  
 
 4. Không đổi nội dung của sheet này, hãy ghi dữ liệu nhập vào sheet của bảng nguồn tham chiếu.  
 Khi đó, ở cột tùy chỉnh của bảng nguồn tham chiếu, ghi giá trị của cột tùy chỉnh ở bảng tham chiếu đã đăng ký ở **Cột khóa khi nhập**.  
 Trong ví dụ dưới đây, nhập giá trị "Mã khách hàng" của bảng tham chiếu "Master khách hàng".
-![Màn hình dữ liệu](../img/data/data_import19.png)  
-![Màn hình dữ liệu](../img/data/data_import20.png)  
+![Màn hình dữ liệu](../img/data/data_import19.webp)  
+![Màn hình dữ liệu](../img/data/data_import20.webp)  
 
 5. Sau đó, thực hiện nhập.
 

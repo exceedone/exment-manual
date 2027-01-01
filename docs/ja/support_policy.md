@@ -36,7 +36,7 @@
 
 ## フレームワークと PHP のサポート
 - <span class="red bold">Laravel 10 のセキュリティ修正は 2025 年 2 月 4 日に終了しています。</span>6.2 は、サポートが終了したフレームワーク上で動作しています。できるだけ早く v7 へアップデートしてください。
-- PHP 8.2 のセキュリティ修正は 2026 年 12 月 31 日までです。PHP 8.3・8.4 への切り替えをご検討ください（6.2 は PHP 8.2 でのみ動作します）。
+- PHP 8.2 のセキュリティ修正は、2026 年 12 月 31 日で終わりました。PHP 8.3・8.4 への切り替えをご検討ください（6.2 は PHP 8.2 でのみ動作します）。
 - Laravel 12（v7）のセキュリティ修正は 2027 年 2 月 24 日までの予定です。
 
 出典：[PHP Supported Versions](https://www.php.net/supported-versions.php)・[Laravel Support Policy](https://laravel.com/docs/12.x/releases#support-policy)

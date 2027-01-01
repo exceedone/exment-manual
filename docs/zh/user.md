@@ -20,7 +20,7 @@
 用户信息带有密码，所以可以从 Exment 的登录页面登录，进行数据的登记和查看等。  
 
 #### 用户、登录用户的设置步骤
-![用户页面](../img/user/user_loginuser_flow.png)
+![用户页面](../img/user/user_loginuser_flow.webp)
 到可以登录 Exment 为止的流程如上图所示。  
 ①在用户管理页面，登记用户的用户代码、用户名、电子邮件地址。  
 ②在登录用户管理页面，设置①中登记的用户的密码。  
@@ -157,7 +157,7 @@ http(s)://(Exment的URL)/loginuser
 
 - 输出已登记的用户信息，以及这些用户的登录用户信息。
 
-![登录用户页面](../img/user/loginuser_import_export1.png)  
+![登录用户页面](../img/user/loginuser_import_export1.webp)  
 
 #### 各列的内容
 - id  

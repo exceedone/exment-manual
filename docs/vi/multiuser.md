@@ -13,7 +13,7 @@ Ban đầu, Exment chủ yếu được nghĩ đến cho các mục đích sau.
 
 Với các mục đích này, việc nhìn thấy ai đang dùng, tổ chức hay công ty nào đã được đăng ký không phải là vấn đề lớn. Trái lại, nhìn thấy được thì tự nhiên hơn.  
 
-![Vai trò / Quyền](../img/user/multi_user7.png)
+![Vai trò / Quyền](../img/user/multi_user7.webp)
 
 Tuy nhiên, với các mục đích như sau, việc **"lấy được thông tin của người dùng khác"** có thể trở thành vấn đề.  
 
@@ -22,7 +22,7 @@ Tuy nhiên, với các mục đích như sau, việc **"lấy được thông ti
 
 Với các mục đích như vậy, **việc xem và lấy được thông tin người dùng, thông tin công ty, tổ chức ngoài công ty của mình đôi khi là vấn đề.**  
   
-![Vai trò / Quyền](../img/user/multi_user8.png)
+![Vai trò / Quyền](../img/user/multi_user8.webp)
 
 Ví dụ, giả sử Exment được cấu hình như sau.  
 

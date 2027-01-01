@@ -44,7 +44,7 @@ Al hacer clic en el icono [Buscar datos relacionados], se hace la "Búsqueda de 
 ### Búsqueda de datos relacionados
 La búsqueda de datos relacionados es una función para buscar los datos vinculados a un dato.  
 Por ejemplo, si hay una tabla "Clientes", a veces se quiere ver la lista de datos de "Contratos" vinculados a un cliente.  
-![Búsqueda 6](../img/search/search6.png)  
+![Búsqueda 6](../img/search/search6.webp)  
 En ese caso, con esta "búsqueda de datos relacionados" se pueden ver en una lista los datos de contratos vinculados al cliente.  
 
 La búsqueda de datos relacionados se hace en los siguientes casos.  

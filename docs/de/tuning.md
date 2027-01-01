@@ -48,7 +48,7 @@ opcache.revalidate_freq=60
 ~~~
 
 ### PHP-Version
-Je neuer PHP ist, desto schneller läuft es. Die Sicherheitsunterstützung von PHP 8.2 endet am 2026-12-31. Wir empfehlen ein Upgrade auf PHP 8.3 oder höher.
+Je neuer PHP ist, desto schneller läuft es. Die Sicherheitsunterstützung von PHP 8.2 ist am 2026-12-31 ausgelaufen. Wir empfehlen ein Upgrade auf PHP 8.3 oder höher.
 
 ### Debug-Modus (APP_DEBUG)
 Im Debug-Modus werden bei jeder Anfrage ausführliche Informationen gesammelt, und Fehlerdetails erscheinen auf dem Bildschirm. Im Produktivbetrieb schalten Sie ihn aus.

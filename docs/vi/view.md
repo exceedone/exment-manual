@@ -200,7 +200,7 @@ Các lựa chọn của điều kiện sẽ thay đổi tùy theo loại của c
 Dữ liệu sẽ được hiển thị trên view khi ngày đã đăng ký của dữ liệu nằm trong phạm vi tương ứng.  
 
 Ví dụ: khi ngày hiện tại là 15/1 và giá trị tìm kiếm được đăng ký là "8"  
-![Màn hình view tùy chỉnh](../img/view/view_filter_day.png)
+![Màn hình view tùy chỉnh](../img/view/view_filter_day.webp)
 
 ##### Khi loại của cột đối tượng là "User" (người dùng)
 - Khớp với người dùng đăng nhập  

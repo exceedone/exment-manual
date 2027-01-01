@@ -24,7 +24,7 @@ Among the users, a person who can log in to Exment.
 A password is attached to the user information, so the person can log in from the login screen of Exment and register and refer to data and so on.  
 
 #### User and login user setting procedure
-![User screen](img/user/user_loginuser_flow.png)
+![User screen](img/user/user_loginuser_flow.webp)
 The flow until a person can log in to Exment is as in the figure above.  
 (1) On the user management screen, register the user code, user name and e-mail address of the user.  
 (2) On the login user management screen, set the password of the user registered in (1).  
@@ -169,7 +169,7 @@ Then click "Export".
 
 - The registered user information and the login user information of those users are output.
 
-![Login user screen](img/user/loginuser_import_export1.png)  
+![Login user screen](img/user/loginuser_import_export1.webp)  
 
 #### Contents of each column
 - id  

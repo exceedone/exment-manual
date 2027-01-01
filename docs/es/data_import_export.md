@@ -65,7 +65,7 @@ El formato del archivo es csv o xlsx (recomendado).
     Nota: la exportación de comentarios es para consulta. Al importar, la hoja (archivo) "comment" no se importa.
 
 - Al hacer clic en el botón [CSV] o [Excel], los datos se descargan en un archivo.  
-![Archivo de exportación](../img/data/data_export3.png)
+![Archivo de exportación](../img/data/data_export3.webp)
 
 ### Lista de campos exportados
 ##### ID  
@@ -90,24 +90,24 @@ Se exportan la fecha y hora en que se creó, se actualizó y se eliminó el dato
 - Al exportar datos en una tabla registrada como el "1" de una configuración de relaciones "1:n", **también se exporta a la vez la lista de datos de la "n" relacionada.**  
 
 Ejemplo: se ha guardado una configuración de relaciones con "Información de contratos" como 1 e "Información de detalles de contrato" como n  
-![Relación 1:n](../img/data/data_export4.png)  
+![Relación 1:n](../img/data/data_export4.webp)  
 - Si se ejecuta la exportación de datos en la pantalla "Información de contratos" (el "cliente" de la imagen es un dato de prueba)  
 ![Relación 1:n](../img/data/data_export5.png)  
 - Se exportan los datos de "Información de contratos" y también los de "Información de detalles de contrato".
-![Relación 1:n](../img/data/data_export6.png)  
-![Relación 1:n](../img/data/data_export7.png)  
+![Relación 1:n](../img/data/data_export6.webp)  
+![Relación 1:n](../img/data/data_export7.webp)  
 - En "ID de los datos principales" y "Nombre de la tabla de los datos principales" de la lista de datos de la "n" se exportan el ID y el nombre de la tabla principal relacionada.
 
 ### Exportación de una relación n:n
 - Al exportar datos en una tabla registrada como la n de origen de una configuración de relaciones "n:n", **también se exporta a la vez la información de relación con la "n" relacionada.**  
 
 Ejemplo: se ha guardado una configuración de relaciones n:n entre "Información de organizaciones" e "Información de usuarios"  
-![Relación n:n](../img/data/data_export8.png)  
+![Relación n:n](../img/data/data_export8.webp)  
 - Si se ejecuta la exportación de datos en la pantalla "Información de organizaciones",  
 ![Relación n:n](../img/data/data_export9.png)  
 - Se exportan los datos de "Información de organizaciones". Además, se exportan los datos que relacionan "Información de usuarios" con "Información de organizaciones".
-![Relación n:n](../img/data/data_export10.png)  
-![Relación n:n](../img/data/data_export11.png)  
+![Relación n:n](../img/data/data_export10.webp)  
+![Relación n:n](../img/data/data_export11.webp)  
 - En "parent_id" aparece el ID de la información de organización principal, y en "child_id", el ID de la información de usuario secundaria.  
 
 
@@ -132,10 +132,10 @@ El procedimiento se explica a continuación.
 3. Después, al exportar los datos, el valor exportado es el de la columna personalizada elegida, en lugar del id. 
 
 Nota: caso normal
-![Pantalla de datos](../img/data/data_import_column2.png)  
+![Pantalla de datos](../img/data/data_import_column2.webp)  
   
 Nota: con "Columna clave al exportar" indicada
-![Pantalla de datos](../img/data/data_import_column3.png)  
+![Pantalla de datos](../img/data/data_import_column3.webp)  
 
 #### En el caso de "Selección (desde tabla)", "Usuario" y "Organización"
 1. Abra la pantalla de configuración de columnas personalizadas de esa columna.
@@ -146,10 +146,10 @@ Nota: con "Columna clave al exportar" indicada
 3. Después, al exportar los datos en la tabla de origen de la referencia, el valor exportado es el de la columna personalizada elegida, en lugar del id. 
 
 Nota: caso normal
-![Pantalla de datos](../img/data/data_export_column2.png)  
+![Pantalla de datos](../img/data/data_export_column2.webp)  
   
 Nota: con "Columna clave al exportar" indicada
-![Pantalla de datos](../img/data/data_export_column3.png)  
+![Pantalla de datos](../img/data/data_export_column3.webp)  
 
 
 
@@ -179,7 +179,7 @@ El formato del archivo es csv o xlsx (recomendado).
     Exporta la lista de datos de la página abierta ahora.
 
 - Al hacer clic en el botón [CSV] o [Excel], los datos se descargan en un archivo. Los campos de la vista que se está mostrando se exportan tal cual.  
-![Archivo de exportación](../img/data/data_viewexport2.png)
+![Archivo de exportación](../img/data/data_viewexport2.webp)
 
 
 
@@ -225,7 +225,7 @@ Exporta el archivo de plantilla para importar datos.
 ![Pantalla de datos](../img/data/data_import1.png)  
 
 - Se descarga el archivo CSV o Excel para importar datos. Si el CSV viene dentro de un archivo zip, descomprímalo y abra el CSV con el nombre de la tabla (por ejemplo, `customer.csv`).  
-![Pantalla de datos](../img/data/data_import2.png)  
+![Pantalla de datos](../img/data/data_import2.webp)  
 Nota: el formato del archivo es el mismo que al exportar con "Exportar".  
 La plantilla se exporta con 0 datos.
 
@@ -245,13 +245,13 @@ Si no hace falta decidirlo, déjelo vacío. El sistema pone el valor automática
 ##### ID de los datos principales  
 Normalmente se deja vacío.  
 Si la tabla que se importa está registrada como la n de una configuración de relaciones "1:n", introduzca el id de la tabla principal.  
-![Pantalla de datos](../img/data/data_import11.png)  
+![Pantalla de datos](../img/data/data_import11.webp)  
 Nota: con la configuración inicial se indica el ID del dato de la tabla principal, pero **también se puede importar indicando una columna personalizada**. Para más detalles, consulte "[Cambiar la forma de indicar los datos de otra tabla](/es/data_import_export?id=Cambiar-la-forma-de-indicar-los-datos-de-otra-tabla)".  
 
 ##### Nombre de la tabla de los datos principales  
 Normalmente se deja vacío.  
 Si esa tabla está registrada como la n de una configuración de relaciones "1:n", introduzca el nombre (alfanumérico) de la tabla principal.  
-![Pantalla de datos](../img/data/data_import12.png)  
+![Pantalla de datos](../img/data/data_import12.webp)  
 
 ##### Lista de columnas personalizadas  
 Escriba los valores que se registran como columnas personalizadas.  
@@ -308,13 +308,13 @@ Aquí se explica cómo se distingue.
 Nota: la clave principal se elige al importar. Consulte "Tipos de clave principal", más abajo
 
 - Al importar, el sistema mira el valor de la columna ID de los datos importados.
-![Pantalla de datos](../img/data/data_import3.png)  
+![Pantalla de datos](../img/data/data_import3.webp)  
 
     - Si el ID del dato importado está vacío, se trata como un dato que se añade.
-![Pantalla de datos](../img/data/data_import4.png)  
+![Pantalla de datos](../img/data/data_import4.webp)  
 
     - Si el ID del dato importado tiene valor, se busca entre los datos ya registrados si hay uno con el mismo ID.  
-![Pantalla de datos](../img/data/data_import5.png)  
+![Pantalla de datos](../img/data/data_import5.webp)  
     Si hay un dato con el mismo ID, ese dato se actualiza con el contenido del dato importado.  
     Si no lo hay, el dato importado se añade como nuevo. En ese caso, el ID es el del dato importado.  
 
@@ -344,7 +344,7 @@ Introduzca el "valor" que se registra en la base de datos o la "etiqueta" que ap
 
 ##### Selección (desde tabla), Usuario, Organización  
 Introduzca **el ID de la tabla de referencia**.  
-![Pantalla de datos](../img/data/data_import10.png)  
+![Pantalla de datos](../img/data/data_import10.webp)  
 Nota: con la configuración inicial se indica el ID del dato de la tabla de referencia, pero **también se puede importar indicando una columna personalizada**. Para más detalles, consulte "[Cambiar la forma de indicar los datos de otra tabla](/es/data_import_export?id=Cambiar-la-forma-de-indicar-los-datos-de-otra-tabla)".  
 
 ##### SÍ/NO  
@@ -370,13 +370,13 @@ Nota: solo se pueden indicar las columnas marcadas como "Índice de búsqueda" e
 ![Pantalla de datos](../img/data/data_import13.png)
 
 3. Después, descargue el archivo Excel de importación en la tabla secundaria. En la hoja "##setting##" aparecen el nombre de la tabla secundaria, "parent_id" y el nombre de la columna personalizada indicada de la tabla principal.  
-![Pantalla de datos](../img/data/data_import14.png)  
+![Pantalla de datos](../img/data/data_import14.webp)  
 
 4. Sin cambiar el contenido de esta hoja, escriba los datos que se importan en la hoja de la tabla secundaria.  
 En la columna "parent_id" escriba el valor de la columna personalizada registrada en **Columna clave al importar**.  
 En el ejemplo de abajo se introduce el valor de "Código de contrato" de la tabla principal "Información de contratos".
-![Pantalla de datos](../img/data/data_import15.png)  
-![Pantalla de datos](../img/data/data_import16.png)  
+![Pantalla de datos](../img/data/data_import15.webp)  
+![Pantalla de datos](../img/data/data_import16.webp)  
 
 5. Después, ejecute la importación.
 
@@ -388,13 +388,13 @@ Nota: solo se pueden indicar las columnas marcadas como "Índice de búsqueda" e
 ![Pantalla de datos](../img/data/data_import17.png)
 
 3. Después, descargue el archivo Excel de importación en la tabla de origen de la referencia. En la hoja "##setting##" aparecen el nombre de la tabla de origen de la referencia, "value." + el nombre de la columna personalizada de origen y el nombre de la columna personalizada de referencia.  
-![Pantalla de datos](../img/data/data_import18.png)  
+![Pantalla de datos](../img/data/data_import18.webp)  
 
 4. Sin cambiar el contenido de esta hoja, escriba los datos que se importan en la hoja de la tabla de origen de la referencia.  
 En la columna personalizada de origen escriba el valor de la columna personalizada de referencia registrada en **Columna clave al importar**.  
 En el ejemplo de abajo se introduce el valor de "Código de cliente" de la tabla de referencia "Maestro de clientes".
-![Pantalla de datos](../img/data/data_import19.png)  
-![Pantalla de datos](../img/data/data_import20.png)  
+![Pantalla de datos](../img/data/data_import19.webp)  
+![Pantalla de datos](../img/data/data_import20.webp)  
 
 5. Después, ejecute la importación.
 

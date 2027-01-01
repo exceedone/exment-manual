@@ -45,7 +45,7 @@ Eine Gruppe für Benutzer, auf die keine der oberen Gruppen zutrifft.
 
 ## Aufbau der Daten einer Rollengruppe
 Eine Rollengruppe besteht aus 2 Teilen: „(1) Berechtigungseinstellungen“ und „(2) Benutzer und Organisationen“.
-![Rollen und Berechtigungen](../img/role/role_group1.png)
+![Rollen und Berechtigungen](../img/role/role_group1.webp)
 
 ### (1) Berechtigungseinstellungen
 Eine Berechtigung (Permission) legt fest, ob eine bestimmte Bedienung in Exment erlaubt ist.  

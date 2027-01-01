@@ -53,7 +53,7 @@ Click the [Search Relation Data] icon to do the "Search Relation Data" below.
 ### Related data search
 The related data search is a function that finds the data linked to a certain record.  
 For example, when there is a "Customer" table, you may want to see the list of "Contract" data linked to that customer.  
-![Search 6](img/search/search6.png)  
+![Search 6](img/search/search6.webp)  
 In that case, with this "Search Relation Data", you can see the contract data linked to the customer as a list.  
 
 The related data search is done in the following cases.  

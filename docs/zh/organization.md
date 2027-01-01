@@ -88,7 +88,7 @@ http(s)://(Exment的URL)/data/organization
 ## 关于组织层级
 在 Exment 中，可以像下图这样给组织设置上下级的层级。
 
-![组织层级](../img/organization/organization1.png)
+![组织层级](../img/organization/organization1.webp)
 
 
 ### (面向高级用户)层级的种类

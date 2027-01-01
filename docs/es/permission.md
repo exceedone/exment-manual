@@ -179,7 +179,7 @@ Si no va a usar la configuración de organizaciones, cambie "Usar la gestión de
 #### Configuración de la jerarquía de organizaciones
 En Exment, las organizaciones se pueden gestionar por jerarquía.  
 
-![Roles y permisos](../img/organization/organization1.png)
+![Roles y permisos](../img/organization/organization1.webp)
 
 Al hacer una [Configuración de roles](/es/role_group) o compartir datos con una organización, se puede indicar si se incluyen "padres e hijos", "padres" o "hijos" de la jerarquía de organizaciones.  
 Para saber cómo se configura, consulte [Configuración de organizaciones](/es/organization).
@@ -189,11 +189,11 @@ Para saber cómo se configura, consulte [Configuración de organizaciones](/es/o
 #### Alcance de la obtención de información de usuarios y organizaciones de otras organizaciones
 Cuando Exment se usa como un portal interno de la empresa, no es un gran problema que otros usuarios vean "qué usuarios lo usan" o "qué organizaciones y empresas están registradas".
 
-![Roles y permisos](../img/user/multi_user7.png)
+![Roles y permisos](../img/user/multi_user7.webp)
 
 Pero cuando Exment lo usan también usuarios de fuera de la empresa, puede ser un problema que se pueda obtener y ver la información de usuarios de otras empresas.
 
-![Roles y permisos](../img/user/multi_user8.png)
+![Roles y permisos](../img/user/multi_user8.webp)
 
   
 Con la [configuración para portales externos](/es/multiuser) se puede limitar la obtención y la visualización de la información de usuarios de otras empresas.

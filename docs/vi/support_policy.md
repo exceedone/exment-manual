@@ -25,7 +25,7 @@ Thông thường hãy dùng bản mới nhất. Bảng dưới cho biết mỗi 
 
 ## Hỗ trợ của framework và PHP
 - <span class="red bold">Laravel 10 đã ngừng sửa lỗi bảo mật từ ngày 4/2/2025.</span> 6.2 chạy trên framework không còn được hỗ trợ. Hãy nâng cấp lên v7 sớm nhất có thể.
-- PHP 8.2 được sửa lỗi bảo mật đến ngày 31/12/2026. Hãy cân nhắc chuyển sang PHP 8.3 hoặc 8.4 (6.2 chỉ chạy trên PHP 8.2).
+- Việc sửa lỗi bảo mật cho PHP 8.2 đã kết thúc ngày 31/12/2026. Hãy cân nhắc chuyển sang PHP 8.3 hoặc 8.4 (6.2 chỉ chạy trên PHP 8.2).
 - Laravel 12 (v7) dự kiến được sửa lỗi bảo mật đến ngày 24/2/2027.
 
 Nguồn: [PHP Supported Versions](https://www.php.net/supported-versions.php), [Laravel Support Policy](https://laravel.com/docs/12.x/releases#support-policy)

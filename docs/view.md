@@ -228,7 +228,7 @@ Only the search conditions that need an explanation are written here.
 The data is shown in the view when its date is in that range.  
 
 Example: the current date is 1/15 and the condition value is registered as "8"  
-![Custom view screen](img/view/view_filter_day.png)
+![Custom view screen](img/view/view_filter_day.webp)
 
 <a id="when-the-target-column-type-is-user"></a>
 

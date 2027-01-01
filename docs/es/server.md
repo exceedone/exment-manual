@@ -183,7 +183,7 @@ Cuando el entorno esté preparado, instale la aplicación Exment con uno de esto
 ## Entorno de funcionamiento
 ### Servidor
 - PHP 8.2 o superior (`^8.2.0`). Desde Exment 7.0.0 hace falta PHP 8.2 o superior, según los requisitos de Laravel 12.
-    - <span class="red bold">El soporte de seguridad de PHP 8.2 termina el 31 de diciembre de 2026.</span> Actualice a PHP 8.3 o superior (se recomienda 8.4). Exment 7.3.x está comprobado con PHP 8.3 y 8.4. La 7.3.x no se puede instalar con PHP 8.5.
+    - <span class="red bold">El soporte de seguridad de PHP 8.2 terminó el 31 de diciembre de 2026.</span> Actualice a PHP 8.3 o superior (se recomienda 8.4). Exment 7.3.x está comprobado con PHP 8.3 y 8.4. La 7.3.x no se puede instalar con PHP 8.5.
     - Después de actualizar PHP, ejecute `composer install` en la carpeta de Exment y compruebe que se muestran las pantallas.
     - Está previsto que una futura versión principal necesite PHP 8.3 o superior. Si prepara un servidor nuevo, elija PHP 8.3 o superior.
 - Laravel12.X (desde Exment7.0.0, la versión de Laravel pasó a ser 12.X)

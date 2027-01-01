@@ -88,7 +88,7 @@ Gehört der Login-Benutzer zu dieser Organisation, erhält er die Berechtigung f
 ## Über die Organisationshierarchie
 In Exment können Organisationen, wie im Bild unten, eine Hierarchie aus über- und untergeordneten Organisationen haben.
 
-![Organisationshierarchie](../img/organization/organization1.png)
+![Organisationshierarchie](../img/organization/organization1.webp)
 
 
 ### (Für Fortgeschrittene) Arten der Hierarchie

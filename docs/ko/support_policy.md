@@ -25,7 +25,7 @@
 
 ## 프레임워크와 PHP의 지원
 - <span class="red bold">Laravel 10의 보안 수정은 2025년 2월 4일에 끝났습니다.</span> 6.2는 지원이 끝난 프레임워크 위에서 동작하고 있습니다. 가능한 한 빨리 v7로 올려 주십시오.
-- PHP 8.2의 보안 수정은 2026년 12월 31일까지입니다. PHP 8.3·8.4로의 전환을 검토해 주십시오(6.2는 PHP 8.2에서만 동작합니다).
+- PHP 8.2의 보안 수정은 2026년 12월 31일에 끝났습니다. PHP 8.3·8.4로의 전환을 검토해 주십시오(6.2는 PHP 8.2에서만 동작합니다).
 - Laravel 12(v7)의 보안 수정은 2027년 2월 24일까지로 예정되어 있습니다.
 
 출처: [PHP Supported Versions](https://www.php.net/supported-versions.php)·[Laravel Support Policy](https://laravel.com/docs/12.x/releases#support-policy)

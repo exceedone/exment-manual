@@ -65,7 +65,7 @@
     ※评论的输出是用来查看的。导入时，“comment”工作表(文件)不会被导入。
 
 - 点击［CSV］或［Excel］按钮，数据会以文件下载。  
-![导出文件](../img/data/data_export3.png)
+![导出文件](../img/data/data_export3.webp)
 
 ### 输出项目一览
 ##### ID  
@@ -90,24 +90,24 @@
 - 在关联设置中登记为“1:n”的“1”的表中导出数据时，**所关联的“n”的数据列表也会同时导出。**  
 
 例：把“合同信息”作为1、“合同明细信息”作为 n，保存了关联设置时  
-![1:n 关联](../img/data/data_export4.png)  
+![1:n 关联](../img/data/data_export4.webp)  
 - 在“合同信息”页面执行数据导出时（※图片中的“客户”是测试数据）  
 ![1:n 关联](../img/data/data_export5.png)  
 - “合同信息”和“合同明细信息”的数据都会输出。
-![1:n 关联](../img/data/data_export6.png)  
-![1:n 关联](../img/data/data_export7.png)  
+![1:n 关联](../img/data/data_export6.webp)  
+![1:n 关联](../img/data/data_export7.webp)  
 - “n”的数据列表的“父数据ID”“父数据表名”中，输出关联的父表的ID、表名。
 
 ### n:n 关联的导出
 - 在关联设置中登记为“n:n”的主 n 的表中导出数据时，**与关联的“n”之间的关联信息也会同时导出。**  
 
 例：把“组织信息”和“用户信息”作为 n:n，保存了关联设置时  
-![n:n 关联](../img/data/data_export8.png)  
+![n:n 关联](../img/data/data_export8.webp)  
 - 在“组织信息”页面执行数据导出时，  
 ![n:n 关联](../img/data/data_export9.png)  
 - 输出“组织信息”的数据。另外，还会输出把“用户信息”和“组织信息”关联起来的数据。
-![n:n 关联](../img/data/data_export10.png)  
-![n:n 关联](../img/data/data_export11.png)  
+![n:n 关联](../img/data/data_export10.webp)  
+![n:n 关联](../img/data/data_export11.webp)  
 - “parent_id”中是作为父的组织信息的ID，“child_id”中是作为子的用户信息的ID。  
 
 
@@ -132,10 +132,10 @@
 3. 之后导出数据时，输出值不再是 id，而是所选自定义列的值。 
 
 ※通常时
-![数据页面](../img/data/data_import_column2.png)  
+![数据页面](../img/data/data_import_column2.webp)  
   
 ※指定了“导出时的键列”时
-![数据页面](../img/data/data_import_column3.png)  
+![数据页面](../img/data/data_import_column3.webp)  
 
 #### “选项（从其他表中选择）”“用户”“组织”的情况
 1. 打开该列的自定义列设置页面。
@@ -146,10 +146,10 @@
 3. 之后在引用方的表中导出数据时，输出值不再是 id，而是所选自定义列的值。 
 
 ※通常时
-![数据页面](../img/data/data_export_column2.png)  
+![数据页面](../img/data/data_export_column2.webp)  
   
 ※指定了“导出时的键列”时
-![数据页面](../img/data/data_export_column3.png)  
+![数据页面](../img/data/data_export_column3.webp)  
 
 
 
@@ -179,7 +179,7 @@
     输出当前打开的页面的数据列表。
 
 - 点击［CSV］或［Excel］按钮，数据会以文件下载。当前显示的视图的项目会原样输出。  
-![导出文件](../img/data/data_viewexport2.png)
+![导出文件](../img/data/data_viewexport2.webp)
 
 
 
@@ -225,7 +225,7 @@
 ![数据页面](../img/data/data_import1.png)  
 
 - 下载用于导入数据的 CSV 或 Excel 文件。如果 CSV 打包在 zip 文件中，请解压后打开以表名命名的 CSV（例：`customer.csv`）。  
-![数据页面](../img/data/data_import2.png)  
+![数据页面](../img/data/data_import2.webp)  
 ※文件的格式与用“导出”输出时相同。  
 模板以0条数据输出。
 
@@ -245,13 +245,13 @@
 ##### 父数据ID  
 通常留空。  
 要导入的表在关联设置中登记为“1:n”的 n 时，请输入父表的 id。  
-![数据页面](../img/data/data_import11.png)  
+![数据页面](../img/data/data_import11.webp)  
 ※初始设置中指定的是父表数据的ID，但 **也可以指定自定义列来导入**。详情请参阅“[更改其他表数据的指定方法](/zh/data_import_export?id=更改其他表数据的指定方法)”。  
 
 ##### 父数据表名  
 通常留空。  
 该表在关联设置中登记为“1:n”的 n 时，输入父表名（字母数字）。  
-![数据页面](../img/data/data_import12.png)  
+![数据页面](../img/data/data_import12.webp)  
 
 ##### 自定义列一览  
 请写入要作为自定义列登记的值。  
@@ -308,13 +308,13 @@
 ※主键在导入时选择。请看下面的“主键的种类”
 
 - 导入时，系统查看导入数据的 ID 列的值。
-![数据页面](../img/data/data_import3.png)  
+![数据页面](../img/data/data_import3.webp)  
 
     - 导入数据的 ID 为空时，作为要新增的数据处理。
-![数据页面](../img/data/data_import4.png)  
+![数据页面](../img/data/data_import4.webp)  
 
     - 导入数据的 ID 有值时，在已登记的数据中查找有没有相同 ID 的数据。  
-![数据页面](../img/data/data_import5.png)  
+![数据页面](../img/data/data_import5.webp)  
     有相同 ID 的数据时，用导入数据的内容更新该数据。  
     没有时，新增导入数据。这时，ID 为导入数据的 ID。  
 
@@ -344,7 +344,7 @@
 
 ##### 选项（从其他表中选择）、用户、组织  
 请输入 **引用表的ID**。  
-![数据页面](../img/data/data_import10.png)  
+![数据页面](../img/data/data_import10.webp)  
 ※初始设置中指定的是引用表数据的ID，但 **也可以指定自定义列来导入**。详情请参阅“[更改其他表数据的指定方法](/zh/data_import_export?id=更改其他表数据的指定方法)”。  
 
 ##### YES/NO  
@@ -370,13 +370,13 @@
 ![数据页面](../img/data/data_import13.png)
 
 3. 之后，在子表中下载导入用的 Excel 文件。“##setting##”工作表中输出了子表名、“parent_id”、所指定的父表的自定义列名。  
-![数据页面](../img/data/data_import14.png)  
+![数据页面](../img/data/data_import14.webp)  
 
 4. 不要更改这个工作表的内容，请在子表的工作表中写入导入数据。  
 这时，“parent_id”列中写入在 **导入时的键列** 中登记的自定义列的值。  
 在下面的例子中，输入父表“合同信息”的“合同代码”的值。
-![数据页面](../img/data/data_import15.png)  
-![数据页面](../img/data/data_import16.png)  
+![数据页面](../img/data/data_import15.webp)  
+![数据页面](../img/data/data_import16.webp)  
 
 5. 之后，执行导入。
 
@@ -388,13 +388,13 @@
 ![数据页面](../img/data/data_import17.png)
 
 3. 之后，在引用方的表中下载导入用的 Excel 文件。“##setting##”工作表中输出了引用方的表名、“value.” + 引用方的自定义列名、引用表的自定义列名。  
-![数据页面](../img/data/data_import18.png)  
+![数据页面](../img/data/data_import18.webp)  
 
 4. 不要更改这个工作表的内容，请在引用方的表的工作表中写入导入数据。  
 这时，引用方的自定义列中写入在 **导入时的键列** 中登记的、引用表的自定义列的值。  
 在下面的例子中，输入引用表“客户主数据”的“客户代码”的值。
-![数据页面](../img/data/data_import19.png)  
-![数据页面](../img/data/data_import20.png)  
+![数据页面](../img/data/data_import19.webp)  
+![数据页面](../img/data/data_import20.webp)  
 
 5. 之后，执行导入。
 

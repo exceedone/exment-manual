@@ -95,7 +95,7 @@ When the logged-in user belongs to that organization, the permission for the cus
 ## About organization hierarchy
 In Exment, organizations can have a parent and child hierarchy, as in the figure below.
 
-![Organization hierarchy](img/organization/organization1.png)
+![Organization hierarchy](img/organization/organization1.webp)
 
 
 ### (For advanced users) Type of hierarchy

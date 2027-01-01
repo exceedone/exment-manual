@@ -20,7 +20,7 @@ Die Benutzer, die sich an Exment anmelden können.
 Weil die Benutzerinformationen ein Passwort bekommen, können sie sich im Anmeldebildschirm von Exment anmelden und Daten speichern, ansehen usw.  
 
 #### Schritte zum Einstellen von Benutzern und Login-Benutzern
-![Benutzerbildschirm](../img/user/user_loginuser_flow.png)
+![Benutzerbildschirm](../img/user/user_loginuser_flow.webp)
 Der Ablauf, bis die Anmeldung an Exment möglich ist, steht im Bild oben.  
 ① Im Bildschirm der Benutzerverwaltung speichern Sie Benutzercode, Benutzername und E-Mail-Adresse des Benutzers.  
 ② Im Bildschirm der Login-Benutzer-Verwaltung stellen Sie das Passwort des in ① gespeicherten Benutzers ein.  
@@ -157,7 +157,7 @@ Klicken Sie danach auf „Export“.
 
 - Die gespeicherten Benutzerinformationen und die Login-Benutzer-Informationen dieser Benutzer werden ausgegeben.
 
-![Bildschirm Login-Benutzer](../img/user/loginuser_import_export1.png)  
+![Bildschirm Login-Benutzer](../img/user/loginuser_import_export1.webp)  
 
 #### Inhalt der Spalten
 - id  

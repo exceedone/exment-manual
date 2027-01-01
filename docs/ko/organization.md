@@ -88,7 +88,7 @@ http(s)://(Exment의 URL)/data/organization
 ## 조직 계층에 대하여
 Exment에서는 아래 그림처럼 조직에 상위와 하위의 계층을 붙일 수 있습니다.
 
-![조직 계층](../img/organization/organization1.png)
+![조직 계층](../img/organization/organization1.webp)
 
 
 ### (상급자용)계층의 종류

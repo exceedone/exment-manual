@@ -20,7 +20,7 @@
 사용자 정보에 비밀번호가 붙으므로, Exment의 로그인 화면에서 로그인하여 데이터를 등록하거나 참조하는 등의 일을 할 수 있습니다.  
 
 #### 사용자, 로그인 사용자의 설정 절차
-![사용자 화면](../img/user/user_loginuser_flow.png)
+![사용자 화면](../img/user/user_loginuser_flow.webp)
 Exment에 로그인할 수 있게 되기까지의 순서는 위 그림과 같습니다.  
 ① 사용자 관리 화면에서 사용자의 사용자 코드, 사용자 이름, 이메일 주소를 등록합니다.  
 ② 로그인 사용자 관리 화면에서 ①에서 등록한 사용자의 비밀번호를 설정합니다.  
@@ -157,7 +157,7 @@ http(s)://(Exment의 URL)/loginuser
 
 - 등록된 사용자 정보와 그 사용자의 로그인 사용자 정보가 출력됩니다.
 
-![로그인 사용자 화면](../img/user/loginuser_import_export1.png)  
+![로그인 사용자 화면](../img/user/loginuser_import_export1.webp)  
 
 #### 각 열의 내용
 - id  

@@ -356,12 +356,12 @@ Hier legen Sie fest, aus den Werten welcher Spalten der Text (die Überschrift) 
   
 Angenommen, es gibt eine Tabelle „Kundeninformationen“ wie unten.  
 Die Tabelle Kundeninformationen hat Spalten wie „Kundencode“, „Kundenname“, „Telefonnummer“ und „E-Mail-Adresse“.  
-![Einstellungen der Überschriftenspalten](../img/table/label1.png)    
+![Einstellungen der Überschriftenspalten](../img/table/label1.webp)    
 
 Wenn Sie ein Suchwort in die Suchleiste eingeben, erscheinen Suchvorschläge.  
 Diese Vorschläge sollen so aussehen:  
 „(Kundencode) (Kundenname)“  
-![Einstellungen der Überschriftenspalten](../img/table/label2.png)    
+![Einstellungen der Überschriftenspalten](../img/table/label2.webp)    
   
 Dann tragen Sie im Bildschirm der erweiterten Einstellungen der benutzerdefinierten Tabelle die Spalten für die Überschrift wie folgt ein.  
 ![Einstellungen der Überschriftenspalten](../img/table/label3.png)  
@@ -432,11 +432,11 @@ Sie wählen, ob mit Bearbeitungsberechtigung oder mit Leseberechtigung geteilt w
 #### Einstellungen für automatisches Teilen beim Aktualisieren synchronisieren
 In der Anfangseinstellung bleibt beim Auslöser „Aktualisiert“ die Freigabe für die vorher eingetragenen Benutzer und Organisationen bestehen, auch wenn Sie die Benutzer und Organisationen der Zielspalte ändern.  
 
-![Bildschirm der benutzerdefinierten Tabellen](../img/table/table_extended_share5.png)
+![Bildschirm der benutzerdefinierten Tabellen](../img/table/table_extended_share5.webp)
 
 Wenn Sie die Einstellung ändern, werden beim Aktualisieren der Daten alle Benutzer und Organisationen aus der Freigabe entfernt, außer den „Benutzern und Organisationen, die in der Spalte stehen“ und dem „Benutzer, der aktualisiert hat“.
 
-![Bildschirm der benutzerdefinierten Tabellen](../img/table/table_extended_share6.png)
+![Bildschirm der benutzerdefinierten Tabellen](../img/table/table_extended_share6.webp)
 
 Setzen Sie dafür in den Optionseinstellungen „Einstellungen für automatisches Teilen beim Aktualisieren synchronisieren“ auf YES.
 
