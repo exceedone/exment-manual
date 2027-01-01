@@ -32,23 +32,9 @@ The following are backed up. You can choose them in "Target Backup" on the scree
 - Log files
 - Config files
 
-<figure class="dg" data-dg="backup" role="group" aria-label="What a backup holds and where it goes">
-<div class="dg-row">
-<div class="dg-group c-gray wide"><div class="dg-title">Backup targets</div><div class="dg-node c-gray sm"><i class="dg-i i-data"></i><div class="dg-t"><b>Database</b></div></div>
-<div class="dg-node c-gray sm"><i class="dg-i i-plug"></i><div class="dg-t"><b>Plugin files</b></div></div>
-<div class="dg-node c-gray sm"><i class="dg-i i-file"></i><div class="dg-t"><b>Attached files</b></div></div>
-<div class="dg-node c-gray sm"><i class="dg-i i-list"></i><div class="dg-t"><b>Log files</b></div></div>
-<div class="dg-node c-gray sm"><i class="dg-i i-gear"></i><div class="dg-t"><b>Config files</b></div></div></div>
-<div class="dg-arrow"><span>zip</span></div>
-<div class="dg-node c-blue main v"><i class="dg-i i-zip"></i><div class="dg-t"><b>Backup zip</b><small>storage/app/backup/list</small></div></div>
-<div class="dg-arrow" aria-hidden="true"></div>
-<div class="dg-col wide">
-<div class="dg-node c-teal"><i class="dg-i i-download"></i><div class="dg-t"><b>Download</b><small>keep a copy elsewhere</small><small>in case the server breaks</small></div></div>
-<div class="dg-node c-green"><i class="dg-i i-restore"></i><div class="dg-t"><b>Restore</b><small>from the list or an upload</small><small>If it is not in the list, upload the zip</small></div></div>
-</div>
-</div>
-<figcaption>The database, plugins, attached files, logs and config files are put in one zip in storage/app/backup/list on the server; download it to keep a copy elsewhere; a restore brings everything back from the zip</figcaption>
-</figure>
+![The database and files are put in one zip. Download it to keep a copy in another place. A restore brings everything back from the zip](img/backup/fig-backup.webp)
+
+The backup zip is put in `storage/app/backup/list` on the server. Download it and keep a copy in another place in case the server breaks. To restore, choose a zip from the list. If it is not in the list, upload the zip.
 
 ## Caution
 - When you move to another environment, it may not complete correctly, depending on the environment.  

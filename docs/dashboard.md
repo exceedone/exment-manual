@@ -3,22 +3,16 @@ The dashboard is the screen shown when you log in to Exment, or when you click "
 You can freely arrange data lists, charts, calendars and so on, so that the information managed in Exment can be seen at a glance.  
 This page is for people who build dashboards (system administrators for the ones everyone sees).
 
-<figure class="dg" data-dg="dashboard" role="group" aria-label="How a dashboard is built">
-<div class="dg-row">
-<div class="dg-node c-teal"><i class="dg-i i-table"></i><div class="dg-t"><b>Tables, views</b><small>the data to show</small><small>(narrowed by views)</small></div></div>
-<div class="dg-arrow" aria-hidden="true"></div>
-<div class="dg-group c-blue wide3"><div class="dg-title"><i class="dg-i i-home"></i>Dashboard (rows x columns)</div><div class="dg-node c-blue sm main"><i class="dg-i i-search"></i><div class="dg-t"><b>Filter bar (dashboard filter)</b></div></div>
-<div class="dg-row keep">
-<div class="dg-node c-green sm"><i class="dg-i i-list"></i><div class="dg-t"><b>Data list</b><small>a view as a list</small></div></div>
-<div class="dg-node c-green sm"><i class="dg-i i-chart"></i><div class="dg-t"><b>Chart</b><small>18 chart types</small></div></div>
-</div>
-<div class="dg-row keep">
-<div class="dg-node c-green sm"><i class="dg-i i-calendar"></i><div class="dg-t"><b>Calendar</b><small>month or list</small></div></div>
-<div class="dg-node c-green sm"><i class="dg-i i-window"></i><div class="dg-t"><b>System</b><small>guide, HTML...</small></div></div>
-</div></div>
-</div>
-<figcaption>Data of tables and views is shown by items placed in the rows and columns of a dashboard (data list, chart, calendar, system); the filter bar at the top narrows all charts together</figcaption>
-</figure>
+![Data of tables and views is shown on a dashboard as a data list, chart, calendar and more](img/dashboard/fig-dashboard.webp)
+
+The data of tables and views is shown by items placed in the rows and columns of a dashboard.
+
+- **Data list**: shows a view as a list.
+- **Chart**: 18 chart types.
+- **Calendar**: by month or as a list.
+- **System**: guide, HTML and so on.
+
+The filter bar (dashboard filter) at the top narrows all charts together.
 
 This page has the following contents.
 

@@ -12,6 +12,10 @@ Diese Seite hat folgenden Inhalt.
 | Anderen Benutzern und Organisationen zeigen | Dashboard teilen |
 | Auf der Seite filtern, das Diagramm wechseln und sortieren | Dashboard bedienen |
   
+![Daten aus Tabellen und Ansichten erscheinen im Dashboard als Datenliste, Diagramm, Kalender usw.](img/dashboard/fig-dashboard.webp)
+
+Die Daten der Tabellen und Ansichten werden mit Elementen angezeigt, die Sie in den Zeilen und Spalten des Dashboards anordnen. Mit der Filterleiste oben filtern Sie alle Diagramme auf einmal.
+
 ### Beispiel für ein Dashboard
 ![Dashboard-Seite](../img/dashboard/dashboard_sample.png)
 

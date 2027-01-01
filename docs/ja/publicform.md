@@ -8,28 +8,12 @@
 このページは、公開フォームを作る管理者のためのページです。
 
 ## 公開フォームのしくみ
-<figure class="dg" data-dg="publicform" role="group" aria-label="公開フォームのしくみの図">
-<div class="dg-foot box"><i class="dg-i sm i-link"></i> 公開フォームの URL： http(s)://(ExmentのURL)/publicform/(UUID)</div>
-<div class="dg-row">
-<div class="dg-node c-teal"><i class="dg-i i-user"></i><div class="dg-t"><b>訪問者</b><small>ログインしない</small></div></div>
-<div class="dg-arrow" aria-hidden="true"></div>
-<div class="dg-node c-blue main"><i class="dg-i i-form"></i><div class="dg-t"><b>入力画面</b><small>カスタムフォーム</small></div></div>
-<div class="dg-arrow" aria-hidden="true"></div>
-<div class="dg-node c-gray ghost"><i class="dg-i i-eye"></i><div class="dg-t"><b>確認画面</b><small>使うときだけ</small></div></div>
-<div class="dg-arrow" aria-hidden="true"></div>
-<div class="dg-node c-green"><i class="dg-i i-check"></i><div class="dg-t"><b>完了画面</b><small>ここで保存</small></div></div>
-</div>
-<div class="dg-arrow down" aria-hidden="true"></div>
-<div class="dg-row">
-<div class="dg-node c-blue main h"><i class="dg-i i-data"></i><div class="dg-t"><b>テーブルにデータを保存</b><small>作成ユーザー・更新ユーザーは「実行ユーザー」</small></div></div>
-<div class="dg-arrow" aria-hidden="true"></div>
-<div class="dg-col">
-<div class="dg-node c-teal sm"><i class="dg-i i-mail"></i><div class="dg-t"><b>入力した人にメール</b><small>完了通知(一般ユーザー)</small></div></div>
-<div class="dg-node c-amber sm"><i class="dg-i i-bell"></i><div class="dg-t"><b>担当者に通知</b><small>完了通知(管理者)</small></div></div>
-</div>
-</div>
-<figcaption>公開フォームの URL を開いた人が、入力画面、確認画面（使うときだけ）、完了画面と進む。データは実行ユーザーとしてテーブルに保存され、一般ユーザーと管理者に完了通知が送られる</figcaption>
-</figure>
+![入力画面、確認画面（使うときだけ）、完了画面と進み、データがテーブルに保存される](img/form/fig-publicform.webp)
+
+公開フォームの URL は、`http(s)://(ExmentのURL)/publicform/(UUID)` です。ログインしていない人が URL を開き、入力画面、確認画面（使うときだけ）、完了画面と進みます。
+
+- データは、完了画面に進むときに、「実行ユーザー」が作成・更新したデータとしてテーブルに保存されます。
+- 設定すると、入力した人（一般ユーザー）と担当者（管理者）に、完了通知を送れます。
 
 ## 公開フォーム設定の仕様について
 

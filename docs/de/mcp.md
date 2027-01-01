@@ -5,6 +5,10 @@ Eine KI wie Claude kann die Daten von Exment mit den Berechtigungen des Benutzer
 ※Am Anfang steht sie auf „Nicht verwenden“. Ein Systemadministrator stellt unter „Einstellungen: System“ → „[Funktionsverwaltung](/de/feature)“ die Funktion „MCP (Verbindung von einer KI)“ auf „Verwenden“ und wählt die Rollengruppen, die sie nutzen dürfen.  
 ※Möglich ist **nur das Lesen**.
 
+![Ein KI-Tool verbindet sich mit einem API-Schlüssel mit dem MCP-Server und nutzt nur Daten im Rahmen der Berechtigungen. Aufrufe werden protokolliert](img/mcp/fig-mcp.webp)
+
+Ein KI-Tool ruft den MCP-Server mit einem API-Schlüssel auf. Der MCP-Server arbeitet als dieser Benutzer und verwendet deshalb nur die Tabellen und Daten, die der Benutzer sehen kann. Die Aufrufe stehen im Vorgangsprotokoll.
+
 ## Verbinden
 - Adresse: `https://(URL von Exment)/api/mcp` (bei Websites mit „/admin“ in der URL: `/admin/api/mcp`)
 - Anmeldung: Senden Sie einen [API-Schlüssel](/de/api_key) (oder ein OAuth-Zugriffstoken) als `Authorization: Bearer ...`

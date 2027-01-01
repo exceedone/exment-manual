@@ -5,6 +5,10 @@ Nota: esta función se puede usar desde Exment v7.2.1.
 Nota: al principio no se usa. El administrador del sistema debe activar "MCP (conexión desde una IA)" en "Configuración: sistema" → "[Gestión de funciones](/es/feature)" y elegir los grupos de roles que pueden usarla.  
 Nota: **solo se puede leer**.
 
+![Una herramienta de IA se conecta al servidor MCP con una clave de API y usa solo los datos permitidos. Las llamadas quedan registradas](img/mcp/fig-mcp.webp)
+
+Una herramienta de IA llama al servidor MCP con una clave de API. El servidor MCP funciona como ese usuario, por lo que solo se usan las tablas y los datos que ese usuario puede ver. Las llamadas quedan en el registro de operaciones.
+
 ## Cómo conectar
 - Dirección: `https://(URL de Exment)/api/mcp` (en un sitio que lleva "/admin", `/admin/api/mcp`)
 - Inicio de sesión: envíe una [clave de API](/es/api_key) (o un token de acceso de OAuth) como `Authorization: Bearer ...`

@@ -13,23 +13,9 @@
 <!-- /mv:first_login -->
 
 ## データの流れ
-<figure class="dg" data-dg="data" role="group" aria-label="データ画面の流れ">
-<div class="dg-row">
-<div class="dg-node c-blue main v"><i class="dg-i i-list"></i><div class="dg-t"><b>データ一覧</b><small>閲覧できるデータのみ</small></div></div>
-<div class="dg-arrow" aria-hidden="true"></div>
-<div class="dg-col wide3">
-<div class="dg-node c-teal"><i class="dg-i i-pencil"></i><div class="dg-t"><b>新規・編集・コピー</b><small>フォームで入力して保存</small></div></div>
-<div class="dg-node c-green"><i class="dg-i i-eye"></i><div class="dg-t"><b>表示</b><small>データ詳細・コメント・履歴</small></div></div>
-<div class="dg-row">
-<div class="dg-node c-amber h"><i class="dg-i i-file"></i><div class="dg-t"><b>削除</b><small>一覧・詳細から</small></div></div>
-<div class="dg-arrow" aria-hidden="true"></div>
-<div class="dg-node c-gray h"><i class="dg-i i-box"></i><div class="dg-t"><b>削除済データ</b><small>復元・完全に削除</small></div></div>
-</div>
-</div>
-</div>
-<div class="dg-foot box"><i class="dg-i sm i-restore"></i> 復元すると一覧に戻る</div>
-<figcaption>データ一覧から新規・編集・表示・削除に進みます。削除したデータは削除済データに移り、復元できます</figcaption>
-</figure>
+![フォームで保存したデータはデータ一覧に入り、削除すると削除済データに移る。復元すると一覧に戻る](img/data/fig-data.webp)
+
+データ一覧から、新規・編集・コピー・表示・削除に進みます。一覧に出るのは、自分が閲覧できるデータだけです。削除したデータは「削除済データ」に移り、復元すると一覧に戻ります。
 
 | したいこと | 参照先 |
 |---|---|

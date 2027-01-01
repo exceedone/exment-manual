@@ -10,6 +10,10 @@ Una "plantilla" reúne en 1 archivo la configuración de tablas, columnas, formu
 
 Al incorporar una plantilla, se ahorra el trabajo de crear desde cero las tablas personalizadas, etc.
 
+![Exportar una plantilla del Exment de origen e importarla en el Exment de destino](img/template/fig-template.webp)
+
+Si exporta las tablas, etc. de un Exment en un zip y las importa en otro Exment, se crean las mismas tablas, menús, flujos de trabajo, etc. La plantilla contiene solo la configuración, no los datos.
+
 <!-- mv:templates -->
 **Ver en vídeo (49 segundos)**  
 Cómo importar ajustes ya preparados y exportar los suyos.

@@ -31,20 +31,6 @@ Exmentでワークフローを設定すると、たとえば次のような流�
 - 管理部は、経費申請を承認する。もしくは却下する
 - 承認された経費は、以降データを修正できない
 
-ステータス（四角）とアクション（矢印）で表すと、次のようになります。
-
-<figure class="dg" data-dg="workflow" role="group" aria-label="経費申請のワークフローの図">
-<div class="dg-row">
-<div class="dg-node c-gray"><i class="dg-i i-pencil"></i><div class="dg-t"><b>未申請</b><small>開始ステータス</small></div></div>
-<div class="dg-two"><div class="dg-arrow"><span>申請<em>作成ユーザー</em></span></div><div class="dg-arrow back c-amber"><span>差し戻し<em>経理部・特殊なアクション</em></span></div></div>
-<div class="dg-node c-blue main"><i class="dg-i i-clock"></i><div class="dg-t"><b>申請中</b><small>データの編集不可：YES</small></div></div>
-<div class="dg-arrow c-green"><span>承認<em>経理部</em></span></div>
-<div class="dg-node c-green"><i class="dg-i i-check"></i><div class="dg-t"><b>完了</b><small>表の最終行</small></div></div>
-</div>
-<figcaption>未申請から「申請」で申請中へ、申請中から「承認」で完了へ進む。申請中から「差し戻し」で未申請に戻る</figcaption>
-</figure>
-
-
 ## 用語集
 Exmentのワークフローで使う用語です。
 

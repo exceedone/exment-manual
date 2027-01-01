@@ -43,23 +43,12 @@ Excel などで管理しているデータを Exment に移行したい場合や
 - **空の欄は、「空にする」という指定になります。** 登録済みのデータを更新するときは、いま入っている値が消えます。変えたくない列は、ファイルから列ごと削除してください（[インポート時のカスタム列入力方法](?id=インポート時のカスタム列入力方法)）。
 - ファイルの途中にある空の行は、消してください。そこから先の行が取り込まれないことがあります。
 
-<figure class="dg" data-dg="data_import_export" role="group" aria-label="画面からインポートする流れ">
-<div class="dg-row">
-<div class="dg-node c-blue"><i class="dg-n corner">1</i><i class="dg-i i-download"></i><div class="dg-t"><b>テンプレートを出力する</b><small>一覧の［インポート・エクスポート］</small><small>CSV か Excel を選ぶ</small></div></div>
-<div class="dg-arrow" aria-hidden="true"></div>
-<div class="dg-node c-teal"><i class="dg-n corner">2</i><i class="dg-i i-pencil"></i><div class="dg-t"><b>データを書く</b><small>3 行目から、1 行に 1 件</small></div></div>
-</div>
-<div class="dg-arrow down" aria-hidden="true"></div>
-<div class="dg-row">
-<div class="dg-node c-blue main"><i class="dg-n corner">3</i><i class="dg-i i-import"></i><div class="dg-t"><b>インポートする</b><small>ファイルと「主キー」を選ぶ</small><small>1 回 5,000 件まで</small></div></div>
-<div class="dg-arrow" aria-hidden="true"></div>
-<div class="dg-node c-green"><i class="dg-n corner">4</i><i class="dg-i i-check"></i><div class="dg-t"><b>結果を確認する</b><small>一覧が読み込み直される</small></div></div>
-</div>
-<div class="dg-row">
-<div class="dg-node c-amber h ghost"><i class="dg-i i-warn"></i><div class="dg-t"><b>エラーが出たとき</b><small>出た行を直して、3 からやり直す</small></div></div>
-</div>
-<figcaption>テンプレートを出力し、データを記入してインポートします。エラーがあれば修正して再度インポートします</figcaption>
-</figure>
+![1 テンプレートを出力、2 データを書く、3 インポート、4 結果を確認](img/data/fig-import.webp)
+
+1. **テンプレートを出力する**：一覧の［インポート・エクスポート］をクリックし、CSV か Excel を選びます。
+2. **データを書く**：3 行目から、1 行に 1 件ずつ書きます。
+3. **インポートする**：ファイルと「主キー」を選びます。1 回に 5,000 件までです。
+4. **結果を確認する**：終わると、一覧が読み込み直されます。エラーが出たときは、その行を直して、3 からやり直します。
 
 ## データエクスポート・インポート機能の種類
 - エクスポート・インポートには、現在、次の種類があります。

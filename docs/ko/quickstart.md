@@ -1,10 +1,10 @@
 # 설치의 흐름
 Exment를 자신의 서버에 설치하고 쓰기 시작하기까지의 흐름입니다. 전체는 4가지 절차입니다.
 
-![Exment를 쓰기 시작하기까지](../ja/img/quickstart/quickstart_first1.png)
+![1 서버 준비, 2 설치, 3 초기 설정, 4 사용 시작](img/quickstart/fig-quickstart.webp)
 
 > **서버를 준비하지 않고 쓰고 싶을 때**  
-> 설치 없이 쓸 수 있는 **Exment SaaS**도 있습니다(위의 01·02가 필요 없습니다). 먼저 써 보고 싶을 때는 [데모](https://exment.net/ko/demo-env/)를 이용하십시오. 자세한 내용은 [요금·지원](https://exment.net/en/plan/)을 보십시오.
+> 설치 없이 쓸 수 있는 **Exment SaaS**도 있습니다(위의 1·2가 필요 없습니다). 먼저 써 보고 싶을 때는 [데모](https://exment.net/ko/demo-env/)를 이용하십시오. 자세한 내용은 [요금·지원](https://exment.net/en/plan/)을 보십시오.
 
 ## 1. 서버를 준비한다
 Exment는 PHP가 동작하는 웹 서버와 데이터베이스가 있으면 동작합니다.

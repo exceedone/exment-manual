@@ -1,10 +1,10 @@
 # Ablauf der Installation
 Dies ist der Weg, um Exment auf dem eigenen Server zu installieren und mit der Nutzung zu beginnen. Insgesamt sind es 4 Schritte.
 
-![Bis zur Nutzung von Exment](../ja/img/quickstart/quickstart_first1.png)
+![1 Server vorbereiten, 2 Installation, 3 Ersteinrichtung, 4 Nutzung](img/quickstart/fig-quickstart.webp)
 
 > **Wenn Sie Exment ohne eigenen Server nutzen möchten**  
-> Es gibt auch **Exment SaaS**, das Sie ohne Installation nutzen können (die Schritte 01 und 02 oben entfallen). Wenn Sie Exment zuerst ausprobieren möchten, nutzen Sie die [Demo](https://exment.net/de/demo-env/). Einzelheiten stehen unter [Preise und Support](https://exment.net/en/plan/).
+> Es gibt auch **Exment SaaS**, das Sie ohne Installation nutzen können (die Schritte 1 und 2 oben entfallen). Wenn Sie Exment zuerst ausprobieren möchten, nutzen Sie die [Demo](https://exment.net/de/demo-env/). Einzelheiten stehen unter [Preise und Support](https://exment.net/en/plan/).
 
 ## 1. Den Server vorbereiten
 Exment läuft, sobald ein Webserver mit PHP und eine Datenbank vorhanden sind.

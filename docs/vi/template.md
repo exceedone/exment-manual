@@ -10,6 +10,10 @@
 
 Khi đưa mẫu vào, bạn đỡ công tạo bảng tùy chỉnh, v.v. từ đầu.
 
+![Xuất mẫu từ Exment nguồn và nhập vào Exment đích](img/template/fig-template.webp)
+
+Khi xuất bảng, v.v. từ một Exment ra tệp zip rồi nhập vào Exment khác, các bảng, menu, quy trình làm việc (workflow), v.v. giống hệt sẽ được tạo. Mẫu chỉ chứa thiết lập, không chứa dữ liệu.
+
 <!-- mv:templates -->
 **Xem video (49 giây)**  
 Cách nhập thiết lập có sẵn và xuất thiết lập của mình.

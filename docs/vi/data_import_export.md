@@ -196,6 +196,10 @@ Các bước như sau.
 2. Ghi dữ liệu muốn nhập vào mẫu ("Danh sách các mục nhập")  
 3. Thực hiện nhập ("Thực hiện nhập dữ liệu")
 
+![1 Xuất mẫu, 2 Ghi dữ liệu, 3 Nhập, 4 Kiểm tra kết quả](img/data/fig-import.webp)
+
+Khi nhập xong, danh sách được tải lại. Nếu có lỗi, hãy sửa các dòng đó rồi nhập lại.
+
 > Hiện tại, vì lý do hiệu năng, số lượng nhập được trong 1 lần là tối đa 5000 dữ liệu.  
 Khi cần đăng ký hơn 5000 dữ liệu trong 1 lần, hãy cân nhắc [nạp dữ liệu lớn](/vi/data_bulk_insert).
 

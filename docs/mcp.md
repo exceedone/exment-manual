@@ -6,18 +6,9 @@ This page is for users who want an AI tool to search and read Exment data, and f
 ※It is off at first. A system administrator sets "MCP (connect from an AI)" to be used in "Settings: System" > "[Feature Management](/feature)" and chooses the role groups that may use it. "API Available" in the system setting must be YES too.  
 ※It **only reads**.
 
-<figure class="dg" data-dg="mcp" role="group" aria-label="How the MCP server works">
-<div class="dg-row">
-<div class="dg-node c-violet"><i class="dg-i i-ai"></i><div class="dg-t"><b>AI tool</b><small>Claude Code, Claude Desktop</small></div></div>
-<div class="dg-arrow"><span>API key</span></div>
-<div class="dg-group c-blue wide3"><div class="dg-title"><i class="dg-i i-server"></i>Exment</div><div class="dg-row">
-<div class="dg-node c-blue main"><i class="dg-i i-plug"></i><div class="dg-t"><b>MCP server</b><small>/api/mcp, read only</small><small>"MCP" in the operation log</small></div></div>
-<div class="dg-arrow" aria-hidden="true"></div>
-<div class="dg-node c-green"><i class="dg-i i-data"></i><div class="dg-t"><b>Tables and data</b><small>only what the user can see</small></div></div>
-</div></div>
-</div>
-<figcaption>An AI tool calls the MCP server with an API key; the MCP server reads, as that user, only the tables and data the user can see</figcaption>
-</figure>
+![An AI tool connects to the MCP server with an API key and uses only the data within the permissions. Calls are kept in the operation log](img/mcp/fig-mcp.webp)
+
+An AI tool (such as Claude Code or Claude Desktop) calls the MCP server with an API key. The MCP server works as that user, so only the tables and data the user can see are used. Calls are kept in the operation log as "MCP".
 
 ## Connecting
 - Address: `https://(Exment URL)/api/mcp` (`/admin/api/mcp` on a site with "/admin")

@@ -6,20 +6,9 @@
 
 ※この機能は、Exment v7.2.1 以降で使えます。
 
-<figure class="dg" data-dg="file_server" role="group" aria-label="ワークスペース・フォルダー・ファイルと権限">
-<div class="dg-row">
-<div class="dg-node c-blue main v"><i class="dg-i i-users"></i><div class="dg-t"><b>ワークスペース</b><small>メンバー（ユーザー・組織）</small><small>閲覧・アップロード・編集・管理</small></div></div>
-<div class="dg-arrow" aria-hidden="true"></div>
-<div class="dg-group c-teal"><div class="dg-node c-teal v"><i class="dg-i i-folder"></i><div class="dg-t"><b>フォルダー</b><small>親の権限を引き継ぐ</small></div></div>
-<div class="dg-arrow" aria-hidden="true"></div>
-<div class="dg-node c-amber v"><i class="dg-i i-lock"></i><div class="dg-t"><b>権限の継承をやめる</b><small>そのフォルダーだけの権限</small></div></div></div>
-<div class="dg-arrow" aria-hidden="true"></div>
-<div class="dg-group c-teal"><div class="dg-node c-teal v"><i class="dg-i i-file"></i><div class="dg-t"><b>ファイル</b><small>版・チェックアウト・プレビュー</small></div></div>
-<div class="dg-arrow" aria-hidden="true"></div>
-<div class="dg-node c-green ghost v"><i class="dg-i i-share"></i><div class="dg-t"><b>社外への共有リンク</b><small>期限・パスワード付き</small></div></div></div>
-</div>
-<figcaption>ワークスペースにメンバーと権限があり、フォルダーとファイルは親の権限を引き継ぐ。継承をやめると、そこだけの権限になる。社外へは共有リンクで渡す</figcaption>
-</figure>
+![ワークスペースの中のフォルダーとファイルは親の権限を引き継ぎ、社外の人には期限とパスワードの付いたリンクで渡す](img/file_server/fig-file-server.webp)
+
+ワークスペースには、メンバー（ユーザー・組織）と権限（閲覧・アップロード・編集・管理）があります。フォルダーとファイルは、親の権限を引き継ぎます。「権限の継承をやめる」を使うと、そこだけの権限にできます。社外の人には、期限とパスワードを付けた共有リンクで渡します。
 
 ## はじめに使う
 ファイル共有は、はじめは「使わない」です。システム管理者が「設定：システム」（以前のバージョンから使っているサイトでは「管理者設定」）→「[機能の管理](/ja/feature)」で「ファイル共有」を「使う」にすると、左のメニューに「ファイル共有」が出ます。使える人（役割グループ）も、機能の管理で選べます。

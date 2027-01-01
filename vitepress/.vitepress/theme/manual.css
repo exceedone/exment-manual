@@ -501,3 +501,8 @@ video.mv::cue { background: #fff; color: #0b2447; }
 .vp-doc figure.dg a { color: #1747c9; }
 .vp-doc figure.dg code { color: #12233f; background: #e6efff; }
 
+
+/* 図の下の注：最後の 1〜2 字だけが次の行に落ちないように */
+figure.dg .dg-foot { text-wrap: balance; }
+/* 韓国語：言葉の途中で行を変えない（長い URL などは変える） */
+html[lang^="ko"] figure.dg { word-break: keep-all; overflow-wrap: anywhere; }

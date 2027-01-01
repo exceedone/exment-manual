@@ -31,20 +31,6 @@ When you set a workflow in Exment, you can execute a flow such as the following.
 - The administration department approves the expense application, or rejects it
 - The data of approved expenses cannot be modified afterwards
 
-Drawn with statuses (boxes) and actions (arrows), it looks like this.
-
-<figure class="dg" data-dg="workflow" role="group" aria-label="An expense request workflow">
-<div class="dg-row">
-<div class="dg-node c-gray"><i class="dg-i i-pencil"></i><div class="dg-t"><b>Not applied</b><small>start status</small></div></div>
-<div class="dg-two"><div class="dg-arrow"><span>Apply<em>created user</em></span></div><div class="dg-arrow back c-amber"><span>Send back<em>Accounting, special action</em></span></div></div>
-<div class="dg-node c-blue main"><i class="dg-i i-clock"></i><div class="dg-t"><b>Applying</b><small>Cannot Edit Data: YES</small></div></div>
-<div class="dg-arrow c-green"><span>Approve<em>Accounting</em></span></div>
-<div class="dg-node c-green"><i class="dg-i i-check"></i><div class="dg-t"><b>Completed</b><small>last row of the table</small></div></div>
-</div>
-<figcaption>From Not applied, "Apply" leads to Applying; from Applying, "Approve" leads to Completed and "Send back" returns to Not applied</figcaption>
-</figure>
-
-
 ## Glossary
 The terms used in the workflow of Exment.
 

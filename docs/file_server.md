@@ -6,20 +6,9 @@ This page is for system administrators who start using file sharing, and for peo
 
 Note: This feature is available in Exment v7.2.1 or later.
 
-<figure class="dg" data-dg="file_server" role="group" aria-label="Workspaces, folders, files and permissions">
-<div class="dg-row">
-<div class="dg-node c-blue main v"><i class="dg-i i-users"></i><div class="dg-t"><b>Workspace</b><small>members (users, organizations)</small><small>view, upload, edit, manage</small></div></div>
-<div class="dg-arrow" aria-hidden="true"></div>
-<div class="dg-group c-teal"><div class="dg-node c-teal v"><i class="dg-i i-folder"></i><div class="dg-t"><b>Folder</b><small>takes the parent's permissions</small></div></div>
-<div class="dg-arrow" aria-hidden="true"></div>
-<div class="dg-node c-amber v"><i class="dg-i i-lock"></i><div class="dg-t"><b>Stop inheriting</b><small>own permissions for it</small></div></div></div>
-<div class="dg-arrow" aria-hidden="true"></div>
-<div class="dg-group c-teal"><div class="dg-node c-teal v"><i class="dg-i i-file"></i><div class="dg-t"><b>File</b><small>versions, check-out, preview</small></div></div>
-<div class="dg-arrow" aria-hidden="true"></div>
-<div class="dg-node c-green ghost v"><i class="dg-i i-share"></i><div class="dg-t"><b>External share link</b><small>expiry and password</small></div></div></div>
-</div>
-<figcaption>A workspace has members and permissions; folders and files take the permissions of their parent; stopping inheritance gives a folder its own permissions; share links give files to people outside</figcaption>
-</figure>
+![Folders and files in a workspace take the permissions of their parent. People outside get a link with an expiry and a password](img/file_server/fig-file-server.webp)
+
+A workspace has members (users and organizations) and permissions (view, upload, edit, manage). Folders and files take the permissions of their parent. "Stop inheriting permissions" gives a folder or file permissions of its own. People outside get a share link with an expiry and a password.
 
 ## Getting started
 File sharing is off at first. When a system administrator turns "File sharing" on in "Settings: System" ("Admin Setting" on sites used since older versions) → "[Feature Management](/feature)", "File sharing" appears in the side menu. Who may use it (role groups) is also chosen in Feature Management.

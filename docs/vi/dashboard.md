@@ -12,6 +12,10 @@ Nội dung của trang này như sau.
 | Cho người dùng, tổ chức khác xem | Chia sẻ dashboard |
 | Lọc, đổi loại biểu đồ, sắp xếp ngay trên màn hình | Thao tác trên dashboard |
   
+![Dữ liệu của bảng và view hiển thị trên dashboard dưới dạng danh sách dữ liệu, biểu đồ, lịch, v.v.](img/dashboard/fig-dashboard.webp)
+
+Dữ liệu của bảng và view được hiển thị bằng các item đặt ở các hàng và cột của dashboard. Bộ lọc dashboard ở phía trên lọc tất cả biểu đồ cùng lúc.
+
 ### Ví dụ hiển thị dashboard
 ![Màn hình dashboard](../img/dashboard/dashboard_sample.png)
 

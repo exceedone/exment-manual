@@ -5,6 +5,10 @@ Puede crear encuestas, formularios de contacto, formularios de solicitud, etc., 
 - La [pantalla del formulario de datos](/es/data_form) normal necesita que se preparen antes los usuarios y que estos inicien sesión con su ID y su contraseña.
 - En el formulario público, cualquiera puede introducir datos sin iniciar sesión.
 
+![Pantalla de entrada, de confirmación (solo si se usa) y de finalización; después, los datos quedan guardados en la tabla](img/form/fig-publicform.webp)
+
+Una persona que no ha iniciado sesión abre la URL y pasa por la pantalla de entrada, la de confirmación (solo si se usa) y la de finalización. Los datos se guardan en la tabla. Si lo configura, se envían notificaciones de finalización a quien rellenó el formulario y al encargado.
+
 ## Sobre el comportamiento de la configuración del formulario público
 
 <span class="red bold">En los datos introducidos desde un formulario público, el usuario que registró la configuración del formulario público queda como usuario creador y usuario de actualización.</span>  

@@ -8,28 +8,12 @@ You can make questionnaires, inquiry forms, application forms and so on, share t
 This page is for administrators who make public forms.
 
 ## How a public form works
-<figure class="dg" data-dg="publicform" role="group" aria-label="How a public form works">
-<div class="dg-foot box"><i class="dg-i sm i-link"></i> URL of the public form: http(s)://(Exment URL)/publicform/(UUID)</div>
-<div class="dg-row">
-<div class="dg-node c-teal"><i class="dg-i i-user"></i><div class="dg-t"><b>Visitor</b><small>not logged in</small></div></div>
-<div class="dg-arrow" aria-hidden="true"></div>
-<div class="dg-node c-blue main"><i class="dg-i i-form"></i><div class="dg-t"><b>Entry screen</b><small>a custom form</small></div></div>
-<div class="dg-arrow" aria-hidden="true"></div>
-<div class="dg-node c-gray ghost"><i class="dg-i i-eye"></i><div class="dg-t"><b>Confirmation</b><small>only when used</small></div></div>
-<div class="dg-arrow" aria-hidden="true"></div>
-<div class="dg-node c-green"><i class="dg-i i-check"></i><div class="dg-t"><b>Completion</b><small>saved here</small></div></div>
-</div>
-<div class="dg-arrow down" aria-hidden="true"></div>
-<div class="dg-row">
-<div class="dg-node c-blue main h"><i class="dg-i i-data"></i><div class="dg-t"><b>The data is saved in the table</b><small>created and updated by the "execution user"</small></div></div>
-<div class="dg-arrow" aria-hidden="true"></div>
-<div class="dg-col">
-<div class="dg-node c-teal sm"><i class="dg-i i-mail"></i><div class="dg-t"><b>Mail to the sender</b><small>to the general user</small></div></div>
-<div class="dg-node c-amber sm"><i class="dg-i i-bell"></i><div class="dg-t"><b>Notify the staff</b><small>to the administrator</small></div></div>
-</div>
-</div>
-<figcaption>A visitor opens the URL of the public form and goes through the entry screen, the confirmation screen (only when used) and the completion screen. The data is saved in the table as the execution user, and completion notifications go to the person who sent it and to the administrator</figcaption>
-</figure>
+![Entry, confirmation (only when used) and completion screens, then the data is saved in the table](img/form/fig-publicform.webp)
+
+The URL of a public form is `http(s)://(Exment URL)/publicform/(UUID)`. A person who is not logged in opens the URL and goes through the entry screen, the confirmation screen (only when used) and the completion screen.
+
+- The data is saved in the table on the way to the completion screen, as data created and updated by the "execution user".
+- If you set them, completion notifications go to the person who sent the form (general user) and to the staff (administrator).
 
 ## About public form setting specifications
 

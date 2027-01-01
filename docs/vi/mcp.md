@@ -5,6 +5,10 @@ AI như Claude có thể đọc dữ liệu của Exment bằng đúng quyền c
 ※Ban đầu là "Không sử dụng". Quản trị viên hệ thống hãy vào "Cài đặt: Hệ thống" → "[Quản lý tính năng](/vi/feature)", đặt "MCP (kết nối từ AI)" thành sử dụng và chọn các nhóm vai trò được dùng.  
 ※Chỉ làm được **việc đọc**.
 
+![Công cụ AI kết nối với máy chủ MCP bằng khóa API và chỉ dùng dữ liệu trong phạm vi quyền. Các lần gọi được lưu vào nhật ký](img/mcp/fig-mcp.webp)
+
+Công cụ AI gọi máy chủ MCP bằng khóa API. Máy chủ MCP hoạt động với tư cách người dùng đó, nên chỉ dùng được các bảng và dữ liệu mà người dùng đó xem được. Các lần gọi được lưu trong nhật ký thao tác.
+
 ## Cách kết nối
 - Địa chỉ: `https://(URL của Exment)/api/mcp` (với site có "/admin" trong URL là `/admin/api/mcp`)
 - Đăng nhập: gửi [khóa API](/vi/api_key) (hoặc access token của OAuth) bằng `Authorization: Bearer ...`

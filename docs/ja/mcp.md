@@ -6,18 +6,9 @@ Claude などの AI から、ユーザーの権限で Exment のデータを読�
 ※初期状態では「使わない」に設定されています。システム管理者が「設定：システム」→「[機能の管理](/ja/feature)」で「MCP（AI から接続）」を「使う」に設定し、利用できる役割グループを選択してください。あわせて、「システム設定」の「APIを使用する」も YES にします。  
 ※できるのは**データの読み取りだけ**です。
 
-<figure class="dg" data-dg="mcp" role="group" aria-label="MCP サーバーのしくみ">
-<div class="dg-row">
-<div class="dg-node c-violet"><i class="dg-i i-ai"></i><div class="dg-t"><b>AI ツール</b><small>Claude Code・Claude Desktop</small></div></div>
-<div class="dg-arrow"><span>API キー</span></div>
-<div class="dg-group c-blue wide3"><div class="dg-title"><i class="dg-i i-server"></i>Exment</div><div class="dg-row">
-<div class="dg-node c-blue main"><i class="dg-i i-plug"></i><div class="dg-t"><b>MCP サーバー</b><small>/api/mcp・読み取り専用</small><small>操作ログに「MCP」</small></div></div>
-<div class="dg-arrow" aria-hidden="true"></div>
-<div class="dg-node c-green"><i class="dg-i i-data"></i><div class="dg-t"><b>テーブル・データ</b><small>そのユーザーが閲覧できるものだけ</small></div></div>
-</div></div>
-</div>
-<figcaption>AI ツールが API キーを付けて MCP サーバーを呼び出し、MCP サーバーはそのユーザーとして、閲覧できるテーブルとデータだけを読み取る</figcaption>
-</figure>
+![AI ツールが API キーで MCP サーバーにつながり、権限の範囲のデータだけを使う。呼び出しは操作ログに残る](img/mcp/fig-mcp.webp)
+
+AI ツール（Claude Code・Claude Desktop など）は、API キーを付けて MCP サーバーを呼び出します。MCP サーバーはそのユーザーとして動くので、使えるのは、そのユーザーが閲覧できるテーブルとデータだけです。呼び出しは、操作ログに「MCP」として残ります。
 
 ## つなぎかた
 - アドレス：`https://(ExmentのURL)/api/mcp`（URL に「/admin」が付いているサイトでは `/admin/api/mcp`）

@@ -31,6 +31,10 @@ Lo que se guarda en la copia de seguridad es lo siguiente.
 - Archivos de registro
 - Archivos de configuración
 
+![La base de datos y los archivos se reúnen en un zip. Descárguelo y guárdelo también en otro lugar. La restauración se hace desde el zip](img/backup/fig-backup.webp)
+
+El zip de la copia de seguridad se guarda en `storage/app/backup/list` del servidor. Descárguelo y guárdelo también en otro lugar, por si falla el servidor. Para restaurar, elija el zip en la lista o súbalo.
+
 ## Atención
 - Al migrar a otro entorno, según el entorno, puede que no termine bien.  
 En especial, al migrar a otro sistema operativo (Windows o Linux), a otro tipo de base de datos (MySQL o MariaDB) o a otra versión de la base de datos, puede que no termine bien por distintos motivos.  

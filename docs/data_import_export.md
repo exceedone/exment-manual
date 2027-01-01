@@ -43,23 +43,12 @@ Both file formats can be imported.
 - **An empty cell means "make it empty".** When you update saved data, the value it has now is lost. If you do not want to change a column, delete the whole column from the file ([Custom column input method when importing](?id=custom-column-input-method-when-importing)).
 - Delete the empty rows in the middle of the file. The rows after them may not be imported.
 
-<figure class="dg" data-dg="data_import_export" role="group" aria-label="The flow of an import on the screen">
-<div class="dg-row">
-<div class="dg-node c-blue"><i class="dg-n corner">1</i><i class="dg-i i-download"></i><div class="dg-t"><b>Output the template</b><small>[Import/Export] on the list</small><small>Choose CSV or Excel</small></div></div>
-<div class="dg-arrow" aria-hidden="true"></div>
-<div class="dg-node c-teal"><i class="dg-n corner">2</i><i class="dg-i i-pencil"></i><div class="dg-t"><b>Write the data</b><small>From the 3rd row, one record a row</small></div></div>
-</div>
-<div class="dg-arrow down" aria-hidden="true"></div>
-<div class="dg-row">
-<div class="dg-node c-blue main"><i class="dg-n corner">3</i><i class="dg-i i-import"></i><div class="dg-t"><b>Import</b><small>Choose the file and the primary key</small><small>Up to 5,000 records at a time</small></div></div>
-<div class="dg-arrow" aria-hidden="true"></div>
-<div class="dg-node c-green"><i class="dg-n corner">4</i><i class="dg-i i-check"></i><div class="dg-t"><b>Check the result</b><small>The list is loaded again</small></div></div>
-</div>
-<div class="dg-row">
-<div class="dg-node c-amber h ghost"><i class="dg-i i-warn"></i><div class="dg-t"><b>When there is an error</b><small>Fix those rows and do 3 again</small></div></div>
-</div>
-<figcaption>Output the template, write the data, import, and if there are errors fix them and import again</figcaption>
-</figure>
+![1 Output the template, 2 Write the data, 3 Import, 4 Check the result](img/data/fig-import.webp)
+
+1. **Output the template**: click [Import/Export] on the list and choose CSV or Excel.
+2. **Write the data**: from the 3rd row, one record a row.
+3. **Import**: choose the file and the primary key. Up to 5,000 records at a time.
+4. **Check the result**: the list is loaded again. When there is an error, fix those rows and do step 3 again.
 
 ## Types of data export / import functions
 - Currently, the export and import functions are of the following kinds.

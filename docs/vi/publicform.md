@@ -5,6 +5,10 @@ Bạn có thể tạo khảo sát, biểu mẫu liên hệ, biểu mẫu đăng 
 - [Màn hình biểu mẫu dữ liệu](/vi/data_form) thông thường cần chuẩn bị người dùng trước và để họ đăng nhập bằng ID, mật khẩu.
 - Với biểu mẫu công khai, ai cũng nhập được dữ liệu mà không cần đăng nhập.
 
+![Màn hình nhập, màn hình xác nhận (chỉ khi sử dụng), màn hình hoàn tất, rồi dữ liệu được lưu vào bảng](img/form/fig-publicform.webp)
+
+Người chưa đăng nhập mở URL và đi qua màn hình nhập, màn hình xác nhận (chỉ khi sử dụng) và màn hình hoàn tất. Dữ liệu được lưu vào bảng. Nếu thiết lập, thông báo hoàn tất sẽ được gửi cho người đã nhập và người phụ trách.
+
 ## Về cách hoạt động của cài đặt biểu mẫu công khai
 
 <span class="red bold">Dữ liệu nhập từ biểu mẫu công khai được đăng ký với người tạo, người cập nhật là người dùng đã đăng ký cài đặt biểu mẫu công khai.</span>  

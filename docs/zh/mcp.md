@@ -5,6 +5,10 @@ Claude 等 AI 可以保持用户的权限，读取 Exment 的数据。Exment 内
 ※初始为“不使用”。请由系统管理员在“设置：系统”→“[功能管理](/zh/feature)”中把“MCP（从 AI 连接）”设为使用，并选择可以使用的角色组。  
 ※能做的**只有读取**。
 
+![AI 工具用 API 密钥连接 MCP 服务器，只使用权限范围内的数据，调用会记录到操作日志](img/mcp/fig-mcp.webp)
+
+AI 工具带着 API 密钥调用 MCP 服务器。MCP 服务器以该用户的身份运行，因此能使用的只有该用户可以查看的表和数据。调用会记录到操作日志。
+
 ## 连接方法
 - 地址：`https://(Exment的URL)/api/mcp`（在带有“/admin”的站点上为 `/admin/api/mcp`）
 - 登录：用 `Authorization: Bearer ...` 发送 [API 密钥](/zh/api_key)（或 OAuth 的访问令牌）

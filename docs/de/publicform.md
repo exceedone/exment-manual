@@ -5,6 +5,10 @@ Sie können Umfragen, Kontaktformulare, Antragsformulare usw. erstellen, die URL
 - Für die normale [Seite des Datenformulars](/de/data_form) müssen vorher Benutzer angelegt werden, die sich mit ID und Passwort anmelden.
 - Ein öffentliches Formular kann jeder ohne Anmeldung ausfüllen.
 
+![Eingabeseite, Bestätigungsseite (nur bei Verwendung) und Abschlussseite, danach stehen die Daten in der Tabelle](img/form/fig-publicform.webp)
+
+Eine Person ohne Anmeldung öffnet die URL und geht durch die Eingabeseite, die Bestätigungsseite (nur bei Verwendung) und die Abschlussseite. Die Daten werden in der Tabelle gespeichert. Auf Wunsch gehen Benachrichtigungen über den Abschluss an die absendende Person und an die Zuständigen.
+
 ## Verhalten der Einstellungen für öffentliche Formulare
 
 <span class="red bold">Bei Daten, die über ein öffentliches Formular eingegeben werden, wird der Benutzer, der die Einstellung des öffentlichen Formulars registriert hat, als Ersteller und als Bearbeiter eingetragen.</span>  

@@ -196,6 +196,10 @@ El flujo es el siguiente.
 2. Escribir en la plantilla los datos que se quieren importar ("Lista de campos importados")  
 3. Ejecutar la importación ("Ejecutar la importación de datos")
 
+![1 Sacar la plantilla, 2 Escribir los datos, 3 Importar, 4 Comprobar el resultado](img/data/fig-import.webp)
+
+Al terminar la importación, la lista se vuelve a cargar. Si aparece un error, corrija esas filas e importe de nuevo el archivo.
+
 > Ahora, por motivos de rendimiento, se pueden importar hasta 5000 datos de una vez.  
 Para registrar más de 5000 datos de una vez, considere la [inserción masiva de datos](/es/data_bulk_insert).
 

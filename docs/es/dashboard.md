@@ -12,6 +12,10 @@ El contenido de esta página es el siguiente.
 | Mostrarlo a otros usuarios u organizaciones | Compartir el panel |
 | Filtrar, cambiar de gráfico y ordenar desde la pantalla | Operaciones en el panel |
   
+![Los datos de las tablas y vistas se muestran en el panel como lista de datos, gráfico, calendario, etc.](img/dashboard/fig-dashboard.webp)
+
+Los datos de las tablas y vistas se muestran con los elementos que se colocan en las filas y columnas del panel. Con la barra de filtros de arriba se filtran todos los gráficos a la vez.
+
 ### Ejemplo de panel
 ![Pantalla del panel](../img/dashboard/dashboard_sample.png)
 
